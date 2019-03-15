@@ -89,15 +89,15 @@ public class GtTstStationDAO extends BaseDAO{
         }
     }
     
-    public Boolean deleteDtTstStation(String businessUnit, String toolNum) {
+    public Boolean deleteDtTstStation(String businessUnit, String toolNum, String subToolNum) {
         Session session = sessionFactory.getCurrentSession();
 
         StringBuilder sb = new StringBuilder(2000);
-        sb.append("DELETE FROM GT_TST_STATION \n"
-                + "WHERE BUSINESS_UNIT = :BUSINESS_UNIT AND TOOL_NUM = : TOOL_NUM");
+        sb.append("DELETE FROM GT_TST_STATION WHERE BUSINESS_UNIT = :businessUnit AND TOOL_NUM = :toolNum AND SUB_TOOL_NUM = :subToolNum");
         SQLQuery query = session.createSQLQuery(sb.toString());
-        query.setParameter("BUSINESS_UNIT", businessUnit);
-        query.setParameter("TOOL_NUM", toolNum);
+        query.setParameter("businessUnit", businessUnit);
+        query.setParameter("toolNum", toolNum);
+        query.setParameter("subToolNum", subToolNum);
         query.executeUpdate();
         return true;
     }

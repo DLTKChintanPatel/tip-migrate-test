@@ -9478,3 +9478,5 @@ DM_REVERSE_CHILD_DOCUMENTS = You have selected to Reverse a Parent document that
 DM_REVERSE_PARENT_DOCUMENTS = You have selected to Reverse a Child Document that is 'Owned' by a Parent Document. Reversing this document will reverse the Parent Document as well. Do you wish to continue?
 RELEASED = Released
 WAITING_RELEASE = Waiting Release
+DOCUMENT_REASSIGNMENTS = Document Reassignments 
+PLEASE_ENTER_REASSIGN_COMMENTS = Please enter a Reason for Reassignment Comment before continuing.

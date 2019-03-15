@@ -1,4 +1,4 @@
-// LINT_TAG 14B1510789F7CB69DFE1B10005BF0B4B38F2A04A92D52910581E223DA966D322
+// LINT_TAG FA1990CC6E75E009CBAE63F7D56325A5E3919C969BD1FF8E24A6659BD3211724
 package com.tiptech.tipqaweb.controller;
 
 import com.tiptech.tipqadatamodel.domain.GTransactLog;
@@ -276,7 +276,6 @@ public class LoginController {
             ts = new Timestamp(startTime);
             System.out.println("####### Validating credential started at : "+ ts.toString());
             Object credentialObj = authentication.getCredentials();
-            logger.info("credential :"+ ((credentialObj == null) ? "Credential is NULL" : credentialObj)); 
             SAMLCredential credential = (SAMLCredential)credentialObj;
             logger.info("credential attribute:"+ credential.getAttributes().toString()); 
             logger.info("credential loginid:"+ credential.getAttributeAsString("loginId"));

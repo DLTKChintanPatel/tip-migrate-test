@@ -20,6 +20,8 @@ import com.tiptech.tipqadatamodel.domain.ChProductAudit;
 import com.tiptech.tipqadatamodel.domain.ChProductStdAudit;
 import com.tiptech.tipqadatamodel.domain.CorrectHist;
 import com.tiptech.tipqadatamodel.domain.DmChildDocsHist;
+import com.tiptech.tipqadatamodel.domain.GtMasterHist;
+import com.tiptech.tipqadatamodel.domain.GtStdUsedHist;
 import com.tiptech.tipqadatamodel.domain.GtTstStationHst;
 import com.tiptech.tipqadatamodel.domain.IpFirstReceiptAudit;
 import com.tiptech.tipqadatamodel.domain.IpRecordAudit;
@@ -171,6 +173,8 @@ public class AuditTrailService {
         // GT audit trail config
         Map gtTstStationHistTables = new LinkedHashMap();
         gtTstStationHistTables.put( GtTstStationHst.class, "toolNum" );
+        gtTstStationHistTables.put( GtStdUsedHist.class, "toolNum" );
+        gtTstStationHistTables.put( GtMasterHist.class, "toolNum" );
         auditTrailTableByModule.put(EnumTypes.MODULE_NAME.GT_MASTER.toString(), gtTstStationHistTables);
     }
 
