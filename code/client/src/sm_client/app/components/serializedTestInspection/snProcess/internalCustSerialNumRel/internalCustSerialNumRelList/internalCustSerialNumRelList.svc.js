@@ -21,7 +21,7 @@ class internalCustSerialNumRelListService {
           
             {
                 alignment: 'center',
-                dataField: 'serial',
+                dataField: 'serialnum',
                 caption: lang.INTERNAL_SERIAL_NUMBER,
             },
             {            
@@ -86,7 +86,7 @@ class internalCustSerialNumRelListService {
             },
             {            
                 alignment: 'center',
-                dataField: 'lastOp',
+                dataField: 'lastOperation',
                 caption: lang.LAST_OPERATION
             },
             {            

@@ -118,21 +118,21 @@ class InternalCustSerialNumRelController extends ComponentController {
         if(this.domain.selectedListRow){
             this.domain.selectedListRow.commentsText = this.removeHeadAndBodyTagsFromHTML(this.domain.selectedListRow.commentsText);
             let params = {
-                "snTransCurr":             this.domain.selectedListRow,
-                "businessUnit":             this.domain.selectedListRow.businessUnit,
-                "isUpdating":               this.domain.selectedListRow.snTransCurrPk > 0 ? true : false,
+            "gSerialAssignRecord":              this.domain.selectedListRow,
+                "businessUnit":                 this.domain.selectedListRow.businessUnit,
+                "isUpdating":                   this.domain.selectedListRow.gserialAssignPk > 0 ? true : false,
             };
-            this.dataService.updateDelInternalCustSerialNumRel( params ).then( data =>{
+            this.dataService.updateInternalCustSerialNumRel( params ).then( data =>{
                 $log.info( "saveDataToDb result: ", data );
                 if ( data.data.message ) {
                     this.warningMessage = this.vari[0][data.data.message] ? this.vari[0][data.data.message] : data.data.message;
                     angular.element( "#internalCustSerialNumRelParentWarningModal" ).modal( "show" );
                 } else {
                     if ( params.isUpdating) {
-                        this.domain.currentGridResults[this.domain.currentInternalCustSerialNumRelRecordIndex] = data.data.snTransCurr;
+                        this.domain.currentGridResults[this.domain.currentInternalCustSerialNumRelRecordIndex] = data.data.gSerialAssignRecord;
                     }
                     
-                    this.setRecord( data.data.snTransCurr, this.Scope );
+                    this.setRecord( data.data.gSerialAssignRecord, this.Scope );
                 }
             });
         }
@@ -145,6 +145,8 @@ class InternalCustSerialNumRelController extends ComponentController {
         this.domain.deleteDisable = false;
         this.domain.dataChanged = false;
         this.domain.selectedListRow = angular.copy(this.domain.originalRecord);
+        this.domain.selectedListRow.isCustSnAttachmentRevised = "F";
+        this.domain.selectedListRow.isCustSnTextRevised = "F";
         this.parentScope.$broadcast( 'RECORD_CHANGED_OR_SAVED_OR_CANCELED' );
     }
 

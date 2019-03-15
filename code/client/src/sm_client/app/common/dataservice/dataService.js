@@ -6793,6 +6793,15 @@ class DataService {
         return this.doPut('sn/updateDelTraceElementStatus', params); 
     }
 
+    // Internal Cust/Serial Num rel 
+    getInternalCustSerialNumRelQueryResultList(params){
+        return this.doPut('sn/getInternalCustSerialNumRelQueryResultList', params); 
+    }
+
+    updateInternalCustSerialNumRel(params){
+        return this.doPut('sn/updateInternalCustSerialNumRel', params); 
+    }
+
     saveOrUpdateRecordToolUsages(params) {
         return this.doPut('gt/saveOrUpdateRecordToolUsages', params);
     }

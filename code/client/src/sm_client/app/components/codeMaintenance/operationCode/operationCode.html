@@ -19,24 +19,35 @@
         </div>
     </div>
     <div class="row margin-btn-rows">
-        <div class="col-md-5 col-sm-5">
+        <div class="col-md-4 col-sm-3">
             <div class="row">
                 <div class="col-md-3">
                     <label>{{ vm.vari[0].OPERATION_CODE}}</label>
-                </div>    
-                <div class="col-md-5">
-                    <input type="text" ng-model="vm.domain.currentSelectedOperationRecord.operationCode" class="form-control" readonly>
+                </div>
+                <div class="col-md-3">
+                    <input type="text" ng-model="vm.domain.currentSelectedOperationRecord.operationCode"
+                        class="form-control" readonly>
                 </div>
             </div>
         </div>
-        <div class="col-md-5 col-sm-5">
+        <div class="col-md-4 col-sm-5">
             <div class="row">
                 <div class="col-md-3">
                     <label>{{ vm.vari[0].DESCRIPTION}}</label>
-                </div>    
+                </div>
                 <div class="col-md-7">
-                    <input type="text" ng-model="vm.domain.currentSelectedOperationRecord.operationDesc" class="form-control" readonly>
-                </div >
+                    <input type="text" ng-model="vm.domain.currentSelectedOperationRecord.operationDesc"
+                        class="form-control" readonly>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4 col-sm-4">
+            <div class="row">
+                <div class="col-md-7">
+                    <button class="btn btn-md btn-primary"
+                        ng-disabled="(!vm.userData.menuAccessMap.SNfrmSnSpecInstruct218.accessType || vm.userData.menuAccessMap.SNfrmSnSpecInstruct218.accessType == 'N' || vm.domain.currentSelectedOperationRecord.rstatus == 'I')"
+                        ng-click="vm.openSpecificInstructions()">{{vm.vari[0].SPECIFIC_INSTRUCTIONS}}</button>
+                </div>
             </div>
         </div>
     </div>
