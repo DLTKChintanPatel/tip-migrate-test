@@ -1,4 +1,4 @@
-// LINT_TAG 53EA42C109DCE9203B79C0DE22E5A952562571A7286CCE4909B8CE0F7A0696DA
+// LINT_TAG C9A57A89B1BD6B486E91CD9331D1EC641956626AA67ECC12322C3D005E7E36C8
 'use strict';
 import $log from 'hlog';
 import ReceivingInspectionController from '../../receivingInspection.controller';
@@ -318,7 +318,7 @@ class RIInitiationController extends ReceivingInspectionController {
                 "supplier": this.inspectionParams.supplier
             };
             this.dataService.getSupplierName(params).then(data => {
-                this.inspectionParams.siteCodeList = data.data.siteCodeList;
+                this.inspectionParams.siteCodeList = data.data.siteCodeList ? data.data.siteCodeList : [];
                 if (this.inspectionParams.siteCodeList && this.inspectionParams.siteCode && this.inspectionParams.siteCodeList.indexOf(this.inspectionParams.siteCode) < 0) {
                     this.inspectionParams.siteCode = "";
                 }

@@ -1,4 +1,4 @@
-// LINT_TAG 93CE5858B313CD6EE1B6518BD0CF407F17DE45A2A8CD6656FBAF2DBA6BF476E2
+// LINT_TAG 8753BC0241C05D47D8235E8E236407E38FDB1C635F89D5532BFBC394E230DD92
 'use strict';
 import $log from 'hlog';
 import RiMasterRelationController from '../riMasterRelation.controller';
@@ -157,7 +157,7 @@ class RiMasterRelationQueryController extends RiMasterRelationController {
                 "supplier": this.domain.queryObject.supplier
             };
             this.dataService.getSupplierName(params).then(data => {
-                    this.siteCodeArray = data.data.siteCodeList;
+                    this.siteCodeArray = data.data.siteCodeList ? data.data.siteCodeList : [];
             });
         }
     }

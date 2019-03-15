@@ -1,4 +1,4 @@
-// LINT_TAG 52C31E8500A18124AA26CAC195FED5EB4A9C3F46F5265AE679B7763D9502123E
+// LINT_TAG 4B96EA1C1D7A00D33C3161BB19E0FEE5C444E8832CD5BF43729FC09F62D20F1
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -6822,6 +6822,10 @@ class DataService {
 
     documentReverse(params) {
         return this.doPut('dm/documentReverse', params);
+    }
+
+    reassignDmDocument(params) {
+        return this.doPut('dm/reassignDmDocument', params);
     }
 
     static factory($q, $http, restService) {

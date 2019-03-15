@@ -1,4 +1,4 @@
-// LINT_TAG AA99D3739DA5E16E431FA0FDFC229BFDD8B0B8E0A2D44B1E827C47FF641EDE27
+// LINT_TAG 1A8324486363B021FB314E2D7D383FD51D8B41CF385BD11986EAD0339C43AE0C
 'use strict';
 import $log from 'hlog';
 //import documentManagementController from '../documentManagement.controller';
@@ -804,6 +804,9 @@ class dmProcessController extends ComponentController {
         if(!this.domain.dmData.dmRecord || !this.domain.saveDataDisable || !this.pwAdmin){
             return true;
         }
+        if(!this.domain.dmData.dmType){
+            return true;
+        }
         //reverse document from status other (WR & WA)
         if(this.pwAdmin.alwRvrsRvsOther == "T"){
             if(this.$state.current.name.includes("dmevaluation") && (this.domain.dmData.dmRecord.dmStatus === "WA" || this.domain.dmData.dmRecord.dmStatus === "WR")){
@@ -938,6 +941,99 @@ class dmProcessController extends ComponentController {
                 this.Scope.$broadcast("SELECTED_ROW_CHANGED");
             }
         });
+    }
+
+    allowReassign(){
+        //defaults no record or record edited
+        if(!this.domain.dmData.dmRecord || !this.domain.saveDataDisable || !this.pwAdmin){
+            return true;
+        }
+        if(!this.domain.dmData.dmType){
+            return true;
+        }
+        if( this.pwAdmin && this.pwAdmin.alwReassign === "T" ){
+            return false;
+        } else {
+            return true;
+        }
+    }
+
+    toggleReassign(){
+        this.documentReassignCommentModel = "";
+        this.errorMessageShow = false;
+        this.reassign = {};
+        this.promptForCommentsReassign = this.domain.dmData.dmType.promptForCommentsReassign === "T" ? true : false;
+        angular.element("#reassignCommentsModal").modal("show");
+    }
+
+    reassignRestore(){
+        this.documentReassignCommentModel = "";
+        this.errorMessageShow = false;
+        this.reassign = {};
+        angular.element("#reassignCommentsModal").modal("show");
+    }
+
+    assigneeLoginIdFindForm(){
+        angular.element("#findAssigneeModel").modal("show");
+        openReassignModal("DM", this, "DM");
+    }
+
+    approvalGroupFindFormGridClickOK(resp){
+        angular.element("#findAssigneeModel").modal("hide");
+        this.reassign.loginId = resp;
+    }
+
+    emailIdFindForm(){
+        angular.element("#loginIdQuery").modal("show");
+        openLoginIdFindForm(this, false);
+    }
+
+    loginIdFindFormGridClickOK(rows){
+        angular.element("#loginIdQuery").modal("hide");
+        this.reassign.emailId = rows[0].loginId;
+    }
+
+    reassignCommentsClick(){
+        if(this.domain.dmData.dmType.forceReassignComment === "T"){
+            if(this.documentReassignCommentModel == ""){
+                this.errorMessageShow = true;
+                angular.element("#reassignCommentsModal").modal("show");
+            } else {
+               this.reassignDm(); 
+               angular.element("#reassignCommentsModal").modal("hide");
+            }
+        } else {
+            this.reassignDm();
+            angular.element("#reassignCommentsModal").modal("hide");
+        }
+    }
+
+    reassignDm(){
+        let reverseComments = $('#documentReassignComments').html();
+
+        let params = {
+            businessUnit: this.userData.businessUnit,
+            dmsn: this.domain.dmData.dmRecord.dmsn,
+            newDmWhoResp: this.reassign.loginId,
+            emailResp: this.reassign.emailId,
+            comments: reverseComments,
+        };
+
+        this.dataService.reassignDmDocument(params).then(data => {
+            if (data.data.message) {
+            } else {
+
+                //set new dmRecord
+                this.domain.dmData.dmRecord = angular.copy(data.data.dmDocument);
+
+                //reset domain copy
+                this.domain.makeDmCopy();
+
+                this.Scope.$broadcast("SELECTED_ROW_CHANGED");
+
+            }
+        });
+
     }
 
    
