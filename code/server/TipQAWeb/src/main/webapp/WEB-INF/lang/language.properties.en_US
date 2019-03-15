@@ -9480,3 +9480,5 @@ RELEASED = Released
 WAITING_RELEASE = Waiting Release
 DOCUMENT_REASSIGNMENTS = Document Reassignments 
 PLEASE_ENTER_REASSIGN_COMMENTS = Please enter a Reason for Reassignment Comment before continuing.
+ENABLE_TRANSACTION_LOGGING = Enable Transaction Logging
+ENABLE_TRANSACTION_LOG_WARNING_MESSAGE = Warning: When Transaction Logging is enabled, the database size would grow due to logging.  Please work with your DBA to cleanup G_TRANSACT_LOG table as needed.

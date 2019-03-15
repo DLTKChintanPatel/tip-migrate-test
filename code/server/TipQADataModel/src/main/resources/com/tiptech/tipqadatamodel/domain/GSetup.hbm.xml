@@ -248,5 +248,8 @@
         <property name="clientEnabledModules" type="java.lang.Long">
             <column name="CLIENT_ENABLED_MODULES" precision="10" scale="0"/>
         </property>
+        <property name="enableTransactionLogging" type="string">
+            <column length="1" name="ENABLE_TRANSACTION_LOGGING" />
+        </property>
     </class>
 </hibernate-mapping>

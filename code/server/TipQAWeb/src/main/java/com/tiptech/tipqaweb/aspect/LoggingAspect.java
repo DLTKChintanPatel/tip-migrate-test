@@ -1,4 +1,4 @@
-// LINT_TAG 14D38B2D5AA3CE0C283CF0581ED007134EB4C2B4E9BBE341298AB801F05A6580
+// LINT_TAG 7D19EDB3228060252042822203FE4A034C2C3E740F90BA2DE4A3DAFFE82FE545
 package com.tiptech.tipqaweb.aspect;
 
 import com.tiptech.tipqadatamodel.dao.GSetupDAO;
@@ -10,6 +10,7 @@ import com.tiptech.tipqaservices.service.UserInfo;
 import java.sql.Clob;
 import java.sql.Timestamp;
 import java.util.Arrays;
+import java.util.Objects;
 import org.apache.commons.lang3.StringUtils;
 import org.aspectj.lang.ProceedingJoinPoint;
 import org.aspectj.lang.annotation.Around;
@@ -55,7 +56,7 @@ public class LoggingAspect {
         
         if (gSetup != null && "T".equals(gSetup.getEnableTransactionLogging())) {
             String request = ((joinPoint.getArgs().length > 0) ? joinPoint.getArgs()[0].toString() : "");
-            String response = result.toString();
+            String response = (Objects.isNull(result) ? "" : result.toString());
             GTransactLog transactLog = new GTransactLog();
             transactLog.setBusinessUnit(userInfo.getBusinessUnit());
             transactLog.setLoginId(userInfo.getLoginId());
