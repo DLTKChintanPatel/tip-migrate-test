@@ -133,17 +133,20 @@
                                 </div>
                                 <div class="col-sm-12">
                                     <div class="col-sm-4">
-                                        <label>{{vm.vari[0].PO_NUMBER}}</label><span class="required">*</span>
+                                        <label>{{vm.vari[0].PO_NUMBER}}</label><span class="required" ng-show="vm.appliesToSiPoNumber && !vm.siPoLock && vm.poValidate == 'V' && ((vm.releaseNum || vm.releaseNum == 0) && !vm.siPoLineLock)">*</span>
                                     </div>
                                     <div class="col-sm-8">
                                         <input type="text" ng-model="vm.poNumber" ng-blur="vm.populateFields()" class="form-control uppercase">
                                         <span ng-click="vm.insertPoNumber()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback "><i class="fa fa-ellipsis-v"/></span>
+                                        <div ng-show="vm.invalidPO" class="alert alert-danger">
+                                            <strong>{{vm.vari[0].ENTER_VALID_PO}}</strong>
+                                        </div>
                                         <br/>
                                     </div>
                                 </div>
                                 <div class="col-sm-12">
                                     <div class="col-sm-4">
-                                        <label>{{vm.vari[0].RELEASE_NUM}}</label><span ng-show="!vm.siPoLineLock" class="required">*</span>
+                                        <label>{{vm.vari[0].RELEASE_NUM}}</label><!-- <span ng-show="!vm.siPoLineLock" class="required">*</span>-->
                                     </div>
                                     <div class="col-sm-8">
                                         <input type="number" ng-model="vm.releaseNum" ng-blur="vm.populateFields()" class="form-control uppercase" ng-disabled="vm.siPoLineLock">
@@ -152,12 +155,12 @@
                                 </div>
                                 <div class="col-sm-12">
                                     <div class="col-sm-4">
-                                        <label>{{vm.vari[0].PO_LINE_NUMBER}}</label><span ng-show="!vm.siPoLineLock" class="required">*</span>
+                                        <label>{{vm.vari[0].PO_LINE_NUMBER}}</label><span ng-show="vm.reqPoLineSI && vm.appliesToSiNumber && !vm.siPoLineLock" class="required">*</span>
                                     </div>
                                     <div class="col-sm-8">
                                         <input type="text" ng-model="vm.poLineNumber" ng-blur="vm.populateFields()" class="form-control uppercase" ng-disabled="vm.siPoLineLock">
-                                        <div ng-show="vm.invalidPO" class="alert alert-danger">
-                                            <strong>{{vm.vari[0].ENTER_VALID_PO_POLINE}}</strong>
+                                        <div ng-show="vm.invalidPOLine" class="alert alert-danger">
+                                            <strong>{{vm.vari[0].ENTER_VALID_POLINE}}</strong>
                                         </div>
                                         <br/>
                                     </div>
@@ -317,6 +320,22 @@
                 <div class="modal-footer">
                     <button type="button" class="btn btn-primary" data-dismiss="modal" ng-click="vm.siDbCreate()" ng-attr-title="{{vm.vari[0].YES }}"><div class="fixed-length" style="width: 30px;">{{vm.vari[0].YES }}</div></button>
                     <button type="button" class="btn btn-primary" data-dismiss="modal" ng-attr-title="{{vm.vari[0].NO }}"><div class="fixed-length" style="width: 30px;">{{vm.vari[0].NO }}</div></button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- PO Validation soft warning  -->
+    <div class="modal fade" id="poValidationWarn" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel"
+        style="z-index: 2010;">
+        <div class="modal-dialog" role="document" style="margin-top: 160px;">
+            <div class="modal-content">
+                <div class="modal-body" style="white-space:pre-line;">
+                    {{vm.warningMessage}}
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-primary" data-dismiss="modal" ng-click="vm.poResolve(true)" ng-attr-title="{{vm.vari[0].YES }}"><div class="fixed-length" style="width: 30px;">{{vm.vari[0].YES }}</div></button>
+                    <button type="button" class="btn btn-primary" data-dismiss="modal" ng-click="vm.po0Reject(vm.warningMessage)" ng-attr-title="{{vm.vari[0].NO }}"><div class="fixed-length" style="width: 30px;">{{vm.vari[0].NO }}</div></button>
                 </div>
             </div>
         </div>

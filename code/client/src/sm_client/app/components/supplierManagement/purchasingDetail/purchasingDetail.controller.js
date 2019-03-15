@@ -1,4 +1,4 @@
-// LINT_TAG 5B2319052740A71349D2A3F4887074C4C552E57AFEFEA76AD95862743C9150C9
+// LINT_TAG 71237981471C336E42CF4033C12A9C9137CDD8307A4ED641DA120FBEF0858F13
 'use strict';
 import $log from 'hlog';
 import SupplierManagementController from '../supplierManagement.controller';
@@ -34,30 +34,37 @@ class PurchasingDetailController extends SupplierManagementController{
         this.pdService.canDelete = false;
         this.pdService.canSave = false;
 
-        if (!this.userData.menuAccessMap.SRfrmRiPoLineItem3) {
+        if (!this.userData.menuAccessMap.RIfrmRiPoLineItem2 && !this.userData.menuAccessMap.PSfrmRiPoLineItem3) {
             this.pdService.userCanEdit = false;
             this.warningMessage = "You are not authorized to access Purchasing Detail";
-            this.$state.go('error', { data: this.warningMessage });  
-        } else if (this.userData.menuAccessMap.SRfrmRiPoLineItem3.accessType == "E") {
-            this.pdService.userCanEdit = true;
+            this.$state.go('error', { data: this.warningMessage });
         } else {
-            this.pdService.userCanEdit = false;
-        }
-        $log.info("SRfrmRiPoLineItem3: " + this.userData.menuAccessMap.SRfrmRiPoLineItem3.accessType);
-        if (this.userData.restrictSupplier) {
-            this.pdService.userCanEdit = false;
-        }
-
-        if ( this.pdService.currentPOLine.shipments ) {
-            $log.info("shipments: " + this.pdService.currentPOLine.shipments.length);
-            if (this.pdService.currentPOLine.shipments.length > 0) {
-                this.moveToFirstShipment();
+            if (this.userData.menuAccessMap.RIfrmRiPoLineItem2.accessType == "E" || this.userData.menuAccessMap.PSfrmRiPoLineItem3.accessType == "E") {
+                this.pdService.userCanEdit = true;
+            } else {
+                this.pdService.userCanEdit = false;
             }
+            if(this.userData.menuAccessMap.RIfrmRiPoLineItem2) {
+                $log.info("RIfrmRiPoLineItem2: " + this.userData.menuAccessMap.RIfrmRiPoLineItem2.accessType);
+            }
+            if(this.userData.menuAccessMap.PSfrmRiPoLineItem3) {
+                $log.info("PSfrmRiPoLineItem3: " + this.userData.menuAccessMap.PSfrmRiPoLineItem3.accessType);
+            }
+            if (this.userData.restrictSupplier) {
+                this.pdService.userCanEdit = false;
+            }
+
+            if (this.pdService.currentPOLine.shipments) {
+                $log.info("shipments: " + this.pdService.currentPOLine.shipments.length);
+                if (this.pdService.currentPOLine.shipments.length > 0) {
+                    this.moveToFirstShipment();
+                }
+            }
+
+            this.pdService.getRouteCodeList({ businessUnit: this.userData.businessUnit });
+
+            this.pdService.canDelete = this.pdService.userCanEdit
         }
-
-        this.pdService.getRouteCodeList({ businessUnit: this.userData.businessUnit });
-
-        this.pdService.canDelete = this.pdService.userCanEdit
     }
 
     moveToFirstShipment(){

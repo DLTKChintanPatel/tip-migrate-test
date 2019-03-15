@@ -1,4 +1,4 @@
-// LINT_TAG D2119A5B731714097FF0B370E9DEEF92BCAFD98708218B0DB6C4F67BC28A23E0
+// LINT_TAG 7E88B716241F10C3738DB564F2EC3649A8E357229B79B8467C04DBD4B3AFA740
 'use strict';
 import cloneDataController from '../cloneData.controller';
 class exportDataController extends cloneDataController {
@@ -25,7 +25,8 @@ class exportDataController extends cloneDataController {
         let params = {
             connectionName: this.exportRequestData.connectionName,
             fieldName: this.exportRequestData.fieldName,
-            fieldValue: this.exportRequestData.fieldValue
+            fieldValue: this.exportRequestData.fieldValue,
+            startingTableName: this.exportRequestData.startingTableName
         };
         this.exportDataService.cloneDataExport(params);
     }

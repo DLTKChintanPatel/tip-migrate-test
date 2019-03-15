@@ -1,4 +1,4 @@
-// LINT_TAG 67BC66D066B68D88399BCAEF02D9D133817ADC50783A6CDFE2CB2A036809E483
+// LINT_TAG F9617A5B9B4FACCA2782F2A4309849FF6E5831E28C2059F1BD33C9C62E0CB5AD
 'use strict';
 import $log from 'hlog';
 import AuditObjectiveCommentsController from './auditObjectiveComments.controller';
@@ -6,8 +6,8 @@ import AuditObjectiveCommentsController from './auditObjectiveComments.controlle
 //This controller is used by the documentViewer directive.  It just passes the name to AuditTypeToCommmonRelationrController
 //Place any required functionality for AuditTypeToCommmonRelation state in AuditTypeToCommmonRelationController, not here.
 class AuditObjectiveCommentsStateController extends AuditObjectiveCommentsController {
-    constructor(dataService, auditobjectivecommentsdomain, auditobjectivecommentsservice, $state, $stateParams, $q, $scope, $timeout) {
-        super('auditobjectivecomments', dataService, auditobjectivecommentsdomain, auditobjectivecommentsservice, $state, $stateParams, $q, $scope, $timeout);
+    constructor(dataService, auditobjectivecommentsdomain, auditobjectivecommentsservice, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService) {
+        super('auditobjectivecomments', dataService, auditobjectivecommentsdomain, auditobjectivecommentsservice, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService);
         this.scope = $scope;
         this.activate();
         $log.info("AuditObjectiveCommentsStateController");

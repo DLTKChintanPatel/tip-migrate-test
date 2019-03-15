@@ -1,4 +1,4 @@
-// LINT_TAG 8D1B1E692B4DE52903892165E3B784ABA4C8A271AFC095C4F281C70A539BF0A6
+// LINT_TAG 7D8A34CF9301BC33C57B19EE3630153880CC27D6AEA05D6762CDE65383F2C86C
 'use strict';
 import $log from 'hlog';
 import ComplaintHandlingController from '../complaintHandling.controller';
@@ -2217,18 +2217,6 @@ class ChProductComplaintController extends ComplaintHandlingController {
         } else {
             setTimeout(() => checkModifyChProductComplaint(), 0);
         }
-    }
-
-    getChProductComplaint ( index ) {
-        // this.resetMemoTextFlags();
-        if ( index > -1 ) {
-            if ( this.chData.chProductComplaint && this.chData.chProductComplaint.length > 0 ) {
-                this.scope.currentNumber = index;
-                return this.chData.chProductComplaint[index];
-            }
-        }
-        this.scope.currentNumber = -1;
-        return {};
     }
 
     getLetterFromNumber ( currentNumber ) {

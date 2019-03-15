@@ -1,9 +1,9 @@
-// LINT_TAG A58E32B8942ABAF624C3F7ED8034676096AD90D43F98681BC11AA861310F964F
+// LINT_TAG 298B71734F5C965A7F16700F5FC056C708CE23487C51FB8178F7AA74A8E204E2
 'use strict';
 import $log from 'hlog';
 import AuditObjectiveCommentsController from '../auditObjectiveComments.controller';
 import GridController from '../../../grid/grid.controller';
-import { gridGetSelectedRowKeys, getGridInstance, gridDoubleClick } from '../../../grid/grid.controller';
+import { getGridInstance, gridDoubleClick } from '../../../grid/grid.controller';
 
 class AuditObjectiveCommentsListController extends AuditObjectiveCommentsController {
     constructor(auditObjectiveCommentsListService, dataService, $state, auditobjectivecommentsdomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService) {
@@ -27,6 +27,10 @@ class AuditObjectiveCommentsListController extends AuditObjectiveCommentsControl
             self.changeSelectedRow();
         });
 
+        $scope.$on('AOC_RECORD_DELETE', function (event, arg) {
+            let dataGrid = getGridInstance(self.aocListGridContainer);
+            dataGrid.refresh();
+        });
     }
 
     getGridConfig() {
@@ -43,7 +47,7 @@ class AuditObjectiveCommentsListController extends AuditObjectiveCommentsControl
         gridConfig.bindingOptions = {
             dataSource: 'vm.results',
         }
-        
+
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
             superOnContentReady(e);
@@ -81,6 +85,7 @@ class AuditObjectiveCommentsListController extends AuditObjectiveCommentsControl
         }
         gridConfig.onRowClick = (e) => {
             $log.info('onRowClick', e);
+            self.domain.currentRecordIndex = e.rowIndex;
             if (gridDoubleClick(e)) {
                 self.changeState();
             }
@@ -90,7 +95,7 @@ class AuditObjectiveCommentsListController extends AuditObjectiveCommentsControl
 
     changeSelectedRow() {
         let dataGrid = getGridInstance(this.aocListGridContainer);
-        dataGrid.selectRows(this.domain.currentAOCRecord, false);
+        dataGrid.selectRows(this.domain.origAOCRecord, false);
     }
 
     isEmpty(obj) {
@@ -103,21 +108,34 @@ class AuditObjectiveCommentsListController extends AuditObjectiveCommentsControl
     }
 
     runQuery() {
+        if (this.domain.recordChanged) {
+            let warningMessage = this.vari[0].SAVE_DATA_WARNING;
+            this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+            return;
+        }
         let params = {};
         params.businessUnit = this.userData.businessUnit;
         params.description = this.domain.descQuery;
         params.rStatus = this.domain.activeQuery ? 'A' : 'I';
-        
-        this.auditObjectiveCommentsListService.getObjectiveComments(params).then( data => {
+
+        var self = this;
+        this.auditObjectiveCommentsListService.getObjectiveComments(params).then(data => {
             $log.info("getObjectiveComments results: ", data);
-            if(data.message) {
-                let warningMessage = this.getVariMessage(data.message);
-                this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+            if (data.message) {
+                let warningMessage = self.getVariMessage(data.message);
+                self.messageDialogBoxService.show(warningMessage, self.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
-                this.domain.aocListGridData = data.objectiveComments;
-                if(data.maxExceeded) {
-                    let warningMessage = this.vari[0].RESULT_EXCEEDED_MAX_RECORD_COUNT;
-                    this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                self.domain.aocListGridData = data.objectiveComments;
+                if (self.domain.aocListGridData && self.domain.aocListGridData.length) {
+                    self.domain.currentRecordIndex = 0;
+                    self.domain.setCurrentAOC(self.domain.aocListGridData[self.domain.currentRecordIndex]);
+                } else {
+                    self.domain.currentRecordIndex = -1;
+                    self.domain.clearCurrent()
+                }
+                if (data.maxExceeded) {
+                    let warningMessage = self.vari[0].RESULT_EXCEEDED_MAX_RECORD_COUNT;
+                    self.messageDialogBoxService.show(warningMessage, self.enums.MESSAGE_DIALOG_BOX.OK);
                 }
             }
         });
