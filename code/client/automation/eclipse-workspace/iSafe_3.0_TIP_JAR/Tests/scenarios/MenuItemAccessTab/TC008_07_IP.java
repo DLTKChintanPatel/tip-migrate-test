@@ -169,6 +169,7 @@ public class TC008_07_IP extends ApplicationKeywords{
 		clickOnButton("Module Setup");
 		accessControl.verifyAccessControlSetupFormisDisplayed(formName);
 		accessControl.verifyCheckboxDefaultValueisFalse(formName,checkBox18);
+		accessControl.verifyCheckboxDefaultValueisFalse(formName,checkBox18);
 		
 
 		
