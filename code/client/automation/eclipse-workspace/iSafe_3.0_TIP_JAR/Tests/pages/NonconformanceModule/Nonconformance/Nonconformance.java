@@ -3823,6 +3823,26 @@ try
 
 
 	}
+
+	public void clickOnSideExpand(String optionToExpand) {
+		try {
+		String expand = "Expand Xpath#xpath=//span[contains(text(),'"+optionToExpand+"')]";
+		
+		if (isElementPresent(expand)) {
+			
+			testStepPassed(optionToExpand +" is present");
+			clickOn(expand);
+			
+		} else {
+			testStepFailed(optionToExpand +" is not present");
+
+		}
+		}catch (Exception e) {
+			testStepFailed(optionToExpand +" is not present");
+		}
+	}
+}
+
 public void CreateNC_MandatoryFieldsInIdentificationTab1(String NCtype, String NCsummary, String Ponumber,
 		String lotqty, String DrawingNumber) {
 	try {
@@ -3831,7 +3851,14 @@ public void CreateNC_MandatoryFieldsInIdentificationTab1(String NCtype, String N
 			testStepPassed("Click on New NC button is  performed");
 		} else {
 			testStepFailed("Failed loclick on New NC button ");
+
+
+
+
+
 		}
+
+
 		clickOnNonConformanceExistingRow("NC Type", NCtype, "NcTypeSelect");
 		/*
 		 * String NC_type =
@@ -4583,8 +4610,4 @@ public void clickonAccessDropdownOption(String dropdownValue) {
 
 }
 
-
-
-
-}
 
