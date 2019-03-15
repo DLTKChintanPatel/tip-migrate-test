@@ -1,4 +1,4 @@
-// LINT_TAG FE562AA4839C6B6B5E8B750F71D3760B307E57A3262AE4540F92D425BEFF1AB7
+// LINT_TAG 9498D9333897638DC0D8C2A3E9278B763DCDF67D558D8E3D123F2A0D9036EB9A
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -350,7 +350,7 @@ class QueryBuilderController extends ComponentController {
                                 "id": choice.id
                             }
                             if ( choice.name && choice.name.length > 0 ) {
-                                newSelect.name = this.lang[choice.name];
+                                newSelect.name = this.getVariMessage(choice.name);
                             } else {
                                 newSelect.name = choice.id;
                             }
