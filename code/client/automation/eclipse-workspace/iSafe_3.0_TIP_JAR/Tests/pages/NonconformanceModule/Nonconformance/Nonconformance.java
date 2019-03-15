@@ -121,6 +121,8 @@ public class Nonconformance extends ApplicationKeywords {
 	private static final String popupAcLogin = "Ac login Pop up Xpath#xpath=//div[contains(text(),'A duplicate Supplier')]";
 	private static final String popupOkAcLogin = "Ac login Pop up Ok button Xpath#xpath=//button[@class='btn btn-primary ng-scope ng-isolate-scope']";
 	private static final String disble1 = "Checbox #xpath=//input[@id='detailTaskPlanReq']";
+	
+	
 	String Nc_number;
 	String value;
 	String Sitecode;
