@@ -25,13 +25,13 @@ public class SM_REQ_925  extends ApplicationKeywords {
 		String password= retrieve("password");			
 		String lotval = retrieve("lotno");
 		String drano= retrieve("drawno");			
-		String nctype = retrieve("headerName");
-		String ncval= retrieve("ncName");			
-		String linequant = retrieve("Line_quanitty");
+		String nctype = retrieve("Dropdown1WireFrame");
+		String ncval= retrieve("Dropdown2WireFrame");			
+		String linequant = retrieve("Line_quantity");
 		String defquan= retrieve("defect_quantity");	
-		String dropdownval = retrieve("dropdownVal");
-		String processcode = retrieve("Process_code");
-		String updatedProcesscode=retrieve("UpdatedProcesscode");
+		String dropdownval = retrieve("dropdownval");
+		String processcode = retrieve("process_code");
+		String updatedProcesscode=retrieve("Updatedprocesscode");
 		String status=retrieve("value");
 		String swpd=retrieve("value1");
 
