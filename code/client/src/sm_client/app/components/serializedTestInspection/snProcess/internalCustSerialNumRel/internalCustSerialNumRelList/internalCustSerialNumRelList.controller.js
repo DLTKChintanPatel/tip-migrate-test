@@ -78,7 +78,7 @@ class InternalCustSerialNumRelListController extends InternalCustSerialNumRelCon
 
     listGetGridConfig ( self ) {
         let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
-        gridConfig.columns = this.internalCustSerialNumRelListService.getListGridColumns( this.vari[0] );
+        gridConfig.columns = this.internalCustSerialNumRelListService.getListGridColumns( this.vari[0], this.domain.snPwadmin.allowSecControlData);
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.selection = { mode: 'single' };

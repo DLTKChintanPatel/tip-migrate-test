@@ -53,7 +53,7 @@ class InternalCustSerialNumRelFormViewController extends InternalCustSerialNumRe
     initAttachmentBars () {
         this.snAttachmentSettings = {
             "isViewOnly":          false,
-            "moduleType":          "G",
+            "moduleType":          "SN",
             "canInsertAttachment": true,
             "maxAttachmentSize":   0,
             "allowProprietary":    false,
@@ -80,7 +80,7 @@ class InternalCustSerialNumRelFormViewController extends InternalCustSerialNumRe
             this.snAttachmentSettings.attachmentGrp = this.domain.selectedListRow.custSnAttachmentGrp;
             this.snAttachmentSettings.isViewOnly = this.isInternalCustSerialNumRelViewOnly();
             let memoTextReqDto = {
-                "moduleType": "G",
+                "moduleType": "SN",
                 "rStatus": "A",
                 "mtsn": this.domain.selectedListRow.custSnMtsn,
                 "businessUnit": this.domain.selectedListRow.businessUnit

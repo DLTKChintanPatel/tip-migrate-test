@@ -6,7 +6,7 @@ class internalCustSerialNumRelListService {
         this.dataService = dataService;
     }
 
-    getListGridColumns(lang){
+    getListGridColumns(lang, allowSecControlData){
         let columns = [
             {
                 alignment: 'center',
@@ -63,38 +63,40 @@ class internalCustSerialNumRelListService {
                 alignment: 'center',
                 dataField: 'assetNumber',
                 caption: lang.ASSET_NUMBER
-            },
-            {            
+            }
+        ];
+        if(allowSecControlData == "T"){
+            columns.push(  {            
                 alignment: 'center',
                 dataField: 'project',
                 caption: lang.PROJECT
-            },
-            {            
+            })
+            columns.push({            
                 alignment: 'center',
                 dataField: 'contract',
                 caption: lang.CONTRACT
-            },
-            {            
+            })
+            columns.push( {            
                 alignment: 'center',
                 dataField: 'contractLine',
                 caption: lang.CONTRACT_LINE
-            },
-            {            
+            })
+            columns.push({            
                 alignment: 'center',
                 dataField: 'customerNumber',
                 caption: lang.CUSTOMER_NUMBER
-            },
-            {            
+            })
+            columns.push({            
                 alignment: 'center',
                 dataField: 'lastOperation',
                 caption: lang.LAST_OPERATION
-            },
-            {            
+            })
+            columns.push({            
                 alignment: 'center',
                 dataField: 'locateCode',
                 caption: lang.LOCATION_CODE
-            }
-        ];
+            })
+        }
         return columns;
     }
 

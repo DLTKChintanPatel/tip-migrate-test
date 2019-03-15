@@ -104,7 +104,7 @@
                     <input type="text" class="form-control"  ng-model="vm.domain.queryObject.assetNumber" >
                 </div>
             </div>
-            <div class="row margin-btn-rows">
+            <div class="row margin-btn-rows" ng-if="vm.domain.snPwadmin && vm.domain.snPwadmin.allowSecControlData == 'T'">
                 <div class="col-md-12">
                     <fieldset class="scheduler-border">
                         <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].SECURITY_CONTROLLED_DATA}}">{{vm.vari[0].SECURITY_CONTROLLED_DATA}}</legend>

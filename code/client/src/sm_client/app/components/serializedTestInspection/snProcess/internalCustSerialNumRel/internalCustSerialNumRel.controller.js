@@ -39,6 +39,28 @@ class InternalCustSerialNumRelController extends ComponentController {
             }
         });
 
+        this.getPwadmin();
+
+    }
+
+    //get SN PwAdmin Data
+    getPwadmin () {
+        if(!this.domain.snPwadmin || !this.domain.snPwadmin.businessUnit){
+            let params = {
+                "loginId":      this.userData.loginId,
+                "businessUnit": this.userData.businessUnit
+            };
+            return this.dataService.getSnPwAdmin( params )
+                .then( data => {
+                    $log.info( 'getSnPwAdmin: ', data.data );
+                    if ( data.data.message ) {
+                        this.warningMessage = data.data.message;
+                        angular.element( "#internalCustSerialNumRelParentWarningModal" ).modal( "show" );
+                    } else {
+                        this.domain.snPwadmin = data.data.snPwadmin;
+                    }
+                } );
+        }
     }
 
 

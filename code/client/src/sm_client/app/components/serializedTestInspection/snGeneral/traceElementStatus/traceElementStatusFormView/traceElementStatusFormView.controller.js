@@ -45,12 +45,14 @@ class TraceElementStatusFormViewController extends TraceElementStatusController 
         } );
 
         $scope.$on('RECORD_CHANGED_OR_SAVED_OR_CANCELED', function(event,arg){
-            self.recordChanged();
+            self.loadDates();
          });
+
+         this.loadDates();
 
     }
 
-    recordChanged(){
+    loadDates(){
         if(this.domain.selectedListRow){
             this.domain.selectedListRow.opdatetime = this.domain.selectedListRow ? this.frmtDateToDate(this.domain.selectedListRow.opdatetime) : null;
             this.domain.selectedListRow.dateModifiedString = this.domain.selectedListRow ? this.dateToFrmtDateDetailed(this.domain.selectedListRow.dateModified) : "";

@@ -6743,7 +6743,7 @@ class DataService {
         return this.doPut('sn/updateSnSetup', params);
     }
 
-    // SN Process Report Type
+    // SN Process Report Type Start
     getSnProcReportTypeList(){
         return this.doPut('sn/getSnProcReportTypeList');
     }
@@ -6751,6 +6751,8 @@ class DataService {
     saveUpdateDelSnProcRptType(params){
         return this.doPut('sn/saveUpdateDelSnProcRptType', params);
     }
+
+       // SN Process Report Type End
 
     getAuditListFindForm(params) {
         return this.doPut('find/getAuditListForFindForm', params);
@@ -6784,7 +6786,7 @@ class DataService {
         return this.doPut('gt/getAssetStatusList', params);
     }
 
-    // Trace Element Status
+    // Trace Element Status Start
     getTraceElementStatusQueryResult(params){
         return this.doPut('sn/getTraceElementStatusQueryResult', params); 
     }
@@ -6793,7 +6795,13 @@ class DataService {
         return this.doPut('sn/updateDelTraceElementStatus', params); 
     }
 
-    // Internal Cust/Serial Num rel 
+    getTraceElementStatusHistory(params){
+        return this.doPut('sn/getTraceElementStatusHistory', params); 
+    }
+
+    // Trace Element Status End
+
+    // Internal Cust/Serial Num rel Start
     getInternalCustSerialNumRelQueryResultList(params){
         return this.doPut('sn/getInternalCustSerialNumRelQueryResultList', params); 
     }
@@ -6801,6 +6809,12 @@ class DataService {
     updateInternalCustSerialNumRel(params){
         return this.doPut('sn/updateInternalCustSerialNumRel', params); 
     }
+
+    getGSerialAssignHistList(params){
+        return this.doPut('sn/getGSerialAssignHistList', params); 
+    }
+
+    // Internal Cust/Serial Num rel End
 
     saveOrUpdateRecordToolUsages(params) {
         return this.doPut('gt/saveOrUpdateRecordToolUsages', params);
