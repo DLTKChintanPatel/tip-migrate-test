@@ -22,29 +22,15 @@ public class SM_REQ_1635  extends ApplicationKeywords{
 		obj.driver = driver;
 		accessControl = new AccessControl(obj);
 		nonconformance = new Nonconformance(obj);
-	
-     
-		
-		/*String loginIdFieldName = retrieve("LoginIdFieldName");
-		String loginId = retrieve("LoginId");
-		clickOnSideTab("Access Control");
-		clickOnAccessControlTab("LogIn Id");	
-		accessControl.enterQueryDetails(loginIdFieldName, loginId);
-		clickOnButton("Ok");
-		*/
-		
 		login("presup1","presup1");
-		
 		clickOnSideTab("Nonconformance");
 		clickOnAccessControlTab("Nonconformance");
-		
 		String NC_type = retrieve("nctype");
 		String NCsummary = retrieve("NCsummary");
 		String Ponumber = retrieve("Ponumber");
 		String lotqty = retrieve("lotqty");
 		String DrawingNumber = retrieve("DrawingNumber");
 		//String PoLinenumber = retrieve("PoLinenumber");
-		
 		String defectcode = retrieve("defectcode");
 		String Quantity = retrieve("Quantity");
 		String predisposition = retrieve("predisposition");
