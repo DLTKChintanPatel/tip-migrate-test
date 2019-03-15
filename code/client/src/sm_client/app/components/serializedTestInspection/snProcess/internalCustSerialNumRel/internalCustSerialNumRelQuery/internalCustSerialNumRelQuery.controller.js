@@ -104,7 +104,7 @@ class InternalCustSerialNumRelQueryController extends InternalCustSerialNumRelCo
             }
             else{
                 this.domain.clear();
-                this.domain.internalCustSerialNumRelGridData = data.internalCustSerialNumRelList || [];
+                this.domain.internalCustSerialNumRelGridData = data.internalCustSnRelList || [];
                 this.$state.go( 'app.internalcustserialnumrel.internalcustserialnumrellist' );
             }
         })
@@ -130,7 +130,7 @@ class InternalCustSerialNumRelQueryController extends InternalCustSerialNumRelCo
         openModelNumberFindForm(this);
     }
 
-    modelNumberFindFormGridClickOK(){
+    modelNumberFindFormGridClickOK(selectedListRow){
         angular.element("#modelNumberQuery").modal("hide")
         if(selectedListRow){
             this.domain.queryObject.endUsePartModelNumber = selectedListRow.modelNumber;
@@ -218,11 +218,37 @@ class InternalCustSerialNumRelQueryController extends InternalCustSerialNumRelCo
     }
 
     customerFindFormGridClickOK(selectedRows){
-        angular.element('#contractQuery').modal("hide")
+        angular.element('#customerQuery').modal("hide")
         if(selectedRows && selectedRows.length > 0){
             this.domain.queryObject.customer = selectedRows[0].customer;
         }
     }
+
+    cleanup ( eventType, event ) {
+        $log.info( "cleanup eventType =" + eventType );
+        var doLogout = true;
+        switch ( eventType ) {
+            case "stateChange":
+                super.cleanup();
+                $log.info( "goingtostate=", super.getGoingToState() );
+                if (this.domain.dataChanged && !super.getGoingToState().includes("internalcustserialnumrel") ) {
+                    event.preventDefault();
+                    this.warningMessage = this.vari[0].SAVE_DATA_WARNING;
+                    angular.element( '#warningMessInternalCustSerialNumRelQueryModal' ).modal( 'show' );
+                }
+                doLogout = false;
+                break;
+            case "tip:download":
+                doLogout = false;
+                break;
+            case "unloadHandler":
+            case "tip:logout":
+                $log.info( "unloadHandler" );
+                doLogout = false;
+                break;
+        }
+        return doLogout;
+     }
   
 }
 

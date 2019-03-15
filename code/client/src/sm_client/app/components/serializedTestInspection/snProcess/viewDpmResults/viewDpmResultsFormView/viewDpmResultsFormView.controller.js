@@ -35,7 +35,9 @@ class ViewDpmResultsFormViewController extends ViewDpmResultsController {
 
         $scope.$on( 'RECORD_CHANGED', () => {
             $log.info("viewDpmResultsFormView tip:logout");
-            self.domain.selectedListRow.calcDateString = self.dateToFrmtDateDetailed(self.domain.selectedListRow.calcDate);
+            if(self.domain.selectedListRow){
+                self.domain.selectedListRow.calcDateString = self.domain.selectedListRow ? self.dateToFrmtDateDetailed(self.domain.selectedListRow.calcDate) : "";
+            }
         });
 
     }

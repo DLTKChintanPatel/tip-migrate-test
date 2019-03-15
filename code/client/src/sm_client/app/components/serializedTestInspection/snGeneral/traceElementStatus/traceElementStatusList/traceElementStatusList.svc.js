@@ -180,7 +180,7 @@ class traceElementStatusListService {
                 dataField: 'itemType',
                 caption: lang.ITEM_TYPE,
                 "calculateCellValue": function ( data ) {
-                    let cellvalue = ( data.itemType == 'E') ? this.vari[0].ENGINEERING : data.itemType == 'M' ? this.vari[0].MANUFACTURING : this.vari[0].PHANTOM;
+                    let cellvalue = ( data.itemType == 'E') ? lang.ENGINEERING : data.itemType == 'M' ? lang.MANUFACTURING : lang.PHANTOM;
                     return cellvalue;
                 },
             },

@@ -55,7 +55,7 @@ class viewDpmResultsListService {
                 dataField: 'appliesTo',
                 caption: lang.APPLIES_TO,
                 "calculateCellValue": function ( data ) {
-                    let cellvalue = ( data.appliesTo == 'B') ? this.vari[0].ALL : data.appliesTo == 'I' ? this.vari[0].IP_MODULE : this.vari[0].SN_MODULE;
+                    let cellvalue = ( data.appliesTo == 'B') ? lang.ALL : data.appliesTo == 'I' ? lang.IP_MODULE : lang.SN_MODULE;
                     return cellvalue;
                 },
             },

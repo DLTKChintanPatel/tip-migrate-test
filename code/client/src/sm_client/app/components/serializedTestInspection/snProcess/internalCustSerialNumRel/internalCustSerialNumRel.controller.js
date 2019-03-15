@@ -120,7 +120,7 @@ class InternalCustSerialNumRelController extends ComponentController {
             let params = {
             "gSerialAssignRecord":              this.domain.selectedListRow,
                 "businessUnit":                 this.domain.selectedListRow.businessUnit,
-                "isUpdating":                   this.domain.selectedListRow.GSerialAssignPk > 0 ? true : false,
+                "isUpdating":                   this.domain.selectedListRow.gserialAssignPk > 0 ? true : false,
             };
             this.dataService.updateInternalCustSerialNumRel( params ).then( data =>{
                 $log.info( "saveDataToDb result: ", data );
@@ -145,6 +145,8 @@ class InternalCustSerialNumRelController extends ComponentController {
         this.domain.deleteDisable = false;
         this.domain.dataChanged = false;
         this.domain.selectedListRow = angular.copy(this.domain.originalRecord);
+        this.domain.selectedListRow.isCustSnAttachmentRevised = "F";
+        this.domain.selectedListRow.isCustSnTextRevised = "F";
         this.parentScope.$broadcast( 'RECORD_CHANGED_OR_SAVED_OR_CANCELED' );
     }
 

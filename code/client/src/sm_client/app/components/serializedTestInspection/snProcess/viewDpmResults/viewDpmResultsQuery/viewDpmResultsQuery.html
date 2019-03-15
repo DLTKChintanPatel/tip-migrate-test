@@ -53,7 +53,7 @@
                     <label class="wrap-lablel" style="width:170px;float: right" ng-attr-title="{{vm.vari[0].ONE_POINT_DPM}}">{{vm.vari[0].ONE_POINT_DPM}}</label>
                 </div>
                 <div class="col-md-5 col-sm-6">
-                    <input type="number" class="form-control"  ng-model="vm.domain.queryObject.onePointDpm" capitalize="true">
+                    <input type="number" class="form-control"  ng-model="vm.domain.queryObject.onePointDpm" >
                 </div>
             </div>
             <div class="row margin-btn-rows">
@@ -61,7 +61,7 @@
                     <label class="wrap-lablel" style="width:170px;float: right" ng-attr-title="{{vm.vari[0].THRE_POINT_DPM}}">{{vm.vari[0].THREE_POINT_DPM}}</label>
                 </div>
                 <div class="col-md-5 col-sm-6">
-                    <input type="number" class="form-control"  ng-model="vm.domain.queryObject.threePointDpm" capitalize="true">
+                    <input type="number" class="form-control"  ng-model="vm.domain.queryObject.threePointDpm" >
                 </div>
             </div>
             <div class="row margin-btn-rows">
@@ -86,17 +86,17 @@
                         <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].APPLIES_TO_MODULE_OR_SCREEN}}">{{vm.vari[0].APPLIES_TO_MODULE_OR_SCREEN}}</legend>
                         <div class="row margin-btn-rows">
                             <div class="col-md-12">
-                                <input type="checkbox" ng-model="vm.queryObject.appliesToAll" > <label>{{vm.vari[0].ALL}} </label> 
+                                <input type="checkbox" ng-model="vm.domain.queryObject.appliesToAll" > <label>{{vm.vari[0].ALL}} </label> 
                             </div>
                         </div>
                         <div class="row margin-btn-rows">
                             <div class="col-md-12">
-                                <input type="checkbox" ng-model="vm.queryObject.appliesToIp" ><label>{{vm.vari[0].IP_MODULE}} </label> 
+                                <input type="checkbox" ng-model="vm.domain.queryObject.appliesToIp" ><label>{{vm.vari[0].IP_MODULE}} </label> 
                             </div>
                         </div>
                         <div class="row margin-btn-rows">
                             <div class="col-md-12">
-                                <input type="checkbox" ng-model="vm.queryObject.appliesToSn" ><label>{{vm.vari[0].SN_MODULE}} </label> 
+                                <input type="checkbox" ng-model="vm.domain.queryObject.appliesToSn" ><label>{{vm.vari[0].SN_MODULE}} </label> 
                             </div>
                         </div>
                     </fieldset>
