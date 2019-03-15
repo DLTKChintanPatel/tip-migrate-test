@@ -60,7 +60,7 @@
 				nonConformance.selectDropdownValueinNonconformance("disposition","MRB - mrb");
 				nonConformance.selectDropdownValueinNonconformance("processCode","PROCESS LBU - process code");
 				nonConformance.selectDropdownValueinNonconformance("causeCode","ARL - air leak");
-				nonConformance.enterDatainTextFields("ncDesc", "Testing");		
+				nonConformance.enterDatainTextField("ncDesc", "Testing");		
 				clickOnConfigurationButton("Save", "ncPageContainer");	
 		
 		
@@ -124,31 +124,5 @@
 				}
 	
 			}
-		
-		
-		
-		
-		
-		
-		
-		
-		
-		
-		
-		
-		
-		
-		
-		
-		
-		
-		
-		
-		
-		
-		
-		
-		
-		
-		
+
 		}

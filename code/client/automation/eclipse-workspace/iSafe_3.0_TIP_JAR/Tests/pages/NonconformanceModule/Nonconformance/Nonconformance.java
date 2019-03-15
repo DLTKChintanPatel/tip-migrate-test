@@ -1424,21 +1424,6 @@ public class Nonconformance extends ApplicationKeywords {
 
 	}
 
-
-	public void clickOnNcTypeOkButton(String buttonName) {
-		try {
-			String buttonXpath = "" + buttonName + " Button#xpath=//div[@id='NcTypeSelect']//h5[text()='Please Select an NC Type']/parent::div/parent::div/div[@class='modal-footer']/button[text()='"+buttonName+"']";
-			if (isElementDisplayed(buttonXpath)) {
-				clickOn(buttonXpath);
-			} else {
-				testStepFailed("[" + buttonName + "] button is not available");
-			}
-		} catch (Exception e) {
-			testStepFailed("Click on button [" + buttonName + "]");
-		}
-
-	}
-
 	public void clickOnNcCheck(String buttonName) {
 		try {
 			String buttonXpath = "" + buttonName + " Button#xpath=(//button[normalize-space(text())='" + buttonName + "'])[20]";
@@ -3579,24 +3564,26 @@ public void verifyEditfielddata(String filedid,String fieldValue) {
   }
 }
 
+public void enterDatainTextField(String id, String inputValue) {
+String textarea = "Textarea#xpath=//textarea[@id='"+id+"']";
 String textfield = "textfield#xpath=//input[@id='"+id+"']";
 
-	try {
-		if(isElementPresent(textarea)) {
-		
-		typeIn(textarea, inputValue);
-		}
-		else if(isElementPresent(textfield)) {
-			typeIn(textfield, inputValue);
-		}
-		else {
-			testStepFailed("No field is Displayed");
-		}
-	}
-	
-	catch(Exception e) {
-		e.printStackTrace();
-	}
+try {
+if(isElementPresent(textarea)) {
+
+typeIn(textarea, inputValue);
+}
+else if(isElementPresent(textfield)) {
+typeIn(textfield, inputValue);
+}
+else {
+testStepFailed("No field is Displayed");
+}
+}
+
+catch(Exception e) {
+e.printStackTrace();
+}
 }
 
 public void ncTypemenus(String value) {
@@ -3836,32 +3823,6 @@ public void ncTypemenus(String value) {
 
 	}
 
-public void enterDatainTextField(String id, String inputValue) {
-	String textfield = "textfield#xpath=//input[@id='"+id+"']";
-
-	try {
-		if(isElementPresent(textfield)) {
-			typeIn(textfield, inputValue);
-		}
-		else {
-			testStepFailed("No field is Displayed");
-		}
-	}
-	
-	catch(Exception e) {
-		e.printStackTrace();
-	}
-}
-
-
-
-
-
-
-
-
-
-
         public void VerifyreviseddateandUser(String user,String id ,String loginId) {
 	    try {
 	    	
@@ -3973,53 +3934,7 @@ public void enterDatainTextField(String id, String inputValue) {
         	}
 
         }
-        
-        
-        public void clickOnNonconformanceExistingRowV2(String buttonName,String headerName, String expectedResult, String id) {
-
-    		waitTime(8);
-    		String ColumnField = null;
-    		String actualResult = null;
-    		String table = "Table#xpath=//div[@id='" + id + "']";
-    		try {
-    			int coloumnheaderIndex = getTableColumnIndexs(id, table, tableHeader, headerName);
-    			int rowindex = getTableRowIndexs(id, tableHeader, headerName, expectedResult);
-    			List<WebElement> tableRows = getTableRows(table, tableRow);
-    			if (!tableRows.isEmpty()) {
-    				for (WebElement tableRow : tableRows) {
-    					ColumnField = " Column#xpath=//div[@id='" + id + "']//tr[contains(@class,'dx-data-row')]["
-    							+ rowindex + "]//td[" + coloumnheaderIndex + "]";
-    					actualResult = tableRow
-    							.findElement(By.xpath("//div[@id='" + id + "']//tr[contains(@class,'dx-data-row')]["
-    									+ rowindex + "]//td[" + coloumnheaderIndex + "]"))
-    							.getText();
-    					if (!actualResult.equals("")) {
-    						clickOn(ColumnField);
-    						waitTime(4);
-    						clickOnNcTypeOkButton(buttonName);
-    						break;
-    					} else {
-    						JavascriptExecutor js = (JavascriptExecutor) driver;
-    						WebElement scrollBar = driver
-    								.findElement(By.xpath("//div[@id='" + id + "']//tr[contains(@class,'dx-data-row')]["
-    										+ rowindex + "]//td[" + coloumnheaderIndex + "]"));
-    						js.executeScript("arguments[0].scrollIntoView();", scrollBar);
-    					}
-    				}
-    			} else {
-    				testStepFailed("No row may be present in grid containing table");
-    			}
-    		}
-
-    		catch (Exception e) {
-    			testStepFailed("Validate Grid Cointaining details functionality failed.ERROR :" + e.getClass());
-    			e.printStackTrace();
-    		}
-
-    	}
-        
-        
-        
+         
         public void disableCheckbox(String fieldid) {
       
        try {

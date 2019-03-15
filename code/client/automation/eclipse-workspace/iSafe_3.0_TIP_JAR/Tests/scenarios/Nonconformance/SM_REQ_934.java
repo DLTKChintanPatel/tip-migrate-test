@@ -67,7 +67,7 @@ public class SM_REQ_934 extends ApplicationKeywords {
 		nonConformance.selectDropdownValueinNonconformance("defectCode","CRACKS - cracks");
 		nonConformance.selectDropdownValueinNonconformance("defectLocation","MBU DEFECT LOCATION");
 		nonConformance.selectDropdownValueinNonconformance("causeCode","ARL - air leak");
-		nonConformance.enterDatainTextFields("ncDesc", "Testing");
+		nonConformance.enterDatainTextField("ncDesc", "Testing");
 		clickOnConfigurationButton("Save", "ncPageContainer");
 		
 	
@@ -81,7 +81,7 @@ public class SM_REQ_934 extends ApplicationKeywords {
 		nonConformance.selectDropdownValueinNonconformance("defectCode","CRACKS - cracks");
 		nonConformance.selectDropdownValueinNonconformance("defectLocation","MBU DEFECT LOCATION");
 		nonConformance.selectDropdownValueinNonconformance("causeCode","ARL - air leak");
-		nonConformance.enterDatainTextFields("ncDesc", "Testing");
+		nonConformance.enterDatainTextField("ncDesc", "Testing");
 
 		clickOnConfigurationButton("Save", "ncPageContainer");	
 		nonConformance.VerifyreviseddateandUser(username,"loginid","ndate");
@@ -96,7 +96,7 @@ public class SM_REQ_934 extends ApplicationKeywords {
 		nonConformance.selectDropdownValueinNonconformance("defectCode","CRACKS - cracks");
 		nonConformance.selectDropdownValueinNonconformance("defectLocation","MBU DEFECT LOCATION");
 		nonConformance.selectDropdownValueinNonconformance("causeCode","ARL - air leak");
-		nonConformance.enterDatainTextFields("ncDesc", "Testing");
+		nonConformance.enterDatainTextField("ncDesc", "Testing");
 
 		clickOnConfigurationButton("Save", "ncPageContainer");	
 		nonConformance.insertOrDeleteButton("backward ");

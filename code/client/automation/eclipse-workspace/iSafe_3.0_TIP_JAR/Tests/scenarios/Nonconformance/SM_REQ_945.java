@@ -66,7 +66,7 @@ public class SM_REQ_945 extends ApplicationKeywords {
 		nonConformance.selectDropdownValueinNonconformance("disposition",dropdownval);
 		nonConformance.selectDropdownValueinNonconformance("processCode",updatedProcesscode);
 		nonConformance.selectDropdownValueinNonconformance("causeCode",causecode);
-		nonConformance.enterDatainTextFields("ncDesc", nonconftext);
+		nonConformance.enterDatainTextField("ncDesc", nonconftext);
 	
 		clickOnConfigurationButton("Save", "ncPageContainer");
 	
