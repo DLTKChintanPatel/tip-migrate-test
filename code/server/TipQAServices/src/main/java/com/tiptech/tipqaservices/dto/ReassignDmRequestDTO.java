@@ -1,4 +1,4 @@
-// LINT_TAG 4412472E86A34D9F87A29D22E08B441788708CF0C4FB8E42ACB949F5CD713EF9
+// LINT_TAG FE8B13AE09E18234B9FFD150F035B441E600C263030561D8035CEB73D27E186
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -14,11 +14,26 @@ public class ReassignDmRequestDTO {
     private String loginId;
     private String businessUnit;
     private long dmsn;
-    private String dmType;
-    private String supplierNumber;
-    private String reassignComntText;
     private String newDmWhoResp;
-    private boolean isSupplier;
+    private String emailResp;
+
+    public String getEmailResp() {
+        return emailResp;
+    }
+
+    public void setEmailResp(String emailResp) {
+        this.emailResp = emailResp;
+    }
+    
+    private String  comments;
+
+    public String getComments() {
+        return comments;
+    }
+
+    public void setComments(String comments) {
+        this.comments = comments;
+    }
 
     public String getLoginId() {
         return loginId;
@@ -42,38 +57,6 @@ public class ReassignDmRequestDTO {
 
     public void setDmsn(long dmsn) {
         this.dmsn = dmsn;
-    }
-
-    public String getSupplierNumber() {
-        return supplierNumber;
-    }
-
-    public void setSupplierNumber(String supplierNumber) {
-        this.supplierNumber = supplierNumber;
-    }
-
-    public String getReassignComntText() {
-        return reassignComntText;
-    }
-
-    public void setReassignComntText(String reassignComntText) {
-        this.reassignComntText = reassignComntText;
-    }
-
-    public boolean isIsSupplier() {
-        return isSupplier;
-    }
-
-    public void setIsSupplier(boolean isSupplier) {
-        this.isSupplier = isSupplier;
-    }
-
-    public String getDmType() {
-        return dmType;
-    }
-
-    public void setDmType(String dmType) {
-        this.dmType = dmType;
     }
 
     public String getNewDmWhoResp() {
