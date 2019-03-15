@@ -944,6 +944,13 @@ class dmProcessController extends ComponentController {
     }
 
     allowReassign(){
+        //defaults no record or record edited
+        if(!this.domain.dmData.dmRecord || !this.domain.saveDataDisable || !this.pwAdmin){
+            return true;
+        }
+        if(!this.domain.dmData.dmType){
+            return true;
+        }
         if( this.pwAdmin && this.pwAdmin.alwReassign === "T" ){
             return false;
         } else {
