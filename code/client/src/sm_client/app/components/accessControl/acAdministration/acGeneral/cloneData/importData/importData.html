@@ -3,7 +3,7 @@
         <div class="col-md-12">
             <div class="pull-right">
                 <button class="btn btn-md btn-primary" ng-click="vm.clearImportRequestData()">{{vm.vari[0].CLEAR}}</button>
-                <button class="btn btn-md btn-primary" ng-click="vm.importData()">{{vm.vari[0].OK}}</button>
+                <button class="btn btn-md btn-primary" ng-disabled= "vm.disableOK" ng-click="vm.importData()">{{vm.vari[0].OK}}</button>
             </div>
         </div>
     </div>
@@ -32,6 +32,19 @@
                     <label>{{vm.vari[0].FILE_LOCATION}}</label>
                     <input type="text" class="form-control" ng-model="vm.importRequestData.fileLocation"/>
                 </div>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- Import Start Modal -->
+<div class="modal2" id="importStartModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+    <div class="modal-dialog" role="document" style="margin-top: 160px;">
+        <div class="modal-content">
+            <div class="modal-body" style="white-space:pre-line;">
+                {{vm.importStartMessage}}
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-primary" data-dismiss="modal" ng-attr-title="{{vm.vari[0].OK}}"><div class="fixed-length" style="width: 30px;">{{vm.vari[0].OK}}</div></button>
             </div>
         </div>
     </div>

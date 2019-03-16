@@ -9,6 +9,7 @@ class exportDataController extends cloneDataController {
         this.domain = clonedatadomain;
         this.exportDataService = exportDataService;
         this.userData = this.dataService.getUser().getUserData();
+        this.disableOK = false;
 
         this.fieldName = ["BUSINESS_UNIT"];
         this.exportRequestData = {};
@@ -18,10 +19,14 @@ class exportDataController extends cloneDataController {
 
     clearExportRequestData(){
         this.exportRequestData = {};
+        this.disableOK = false;
         this.exportRequestData.fieldName = "BUSINESS_UNIT";
     }
 
     exportData() {
+        this.disableOK = true;
+        this.exportStartMessage = this.vari[0].EXPORT_START_MESSAGE;
+        angular.element("#exportStartModal").modal("show"); 
         let params = {
             connectionName: this.exportRequestData.connectionName,
             fieldName: this.exportRequestData.fieldName,

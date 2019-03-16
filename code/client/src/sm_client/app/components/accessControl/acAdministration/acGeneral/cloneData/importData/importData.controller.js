@@ -9,15 +9,20 @@ class importDataController extends cloneDataController {
         this.domain = clonedatadomain;
         this.importDataService = importDataService;
         this.userData = this.dataService.getUser().getUserData();
+        this.disableOK = false;
 
         this.importRequestData = {};
     }
 
     clearImportRequestData(){
+        this.disableOK = false;
         this.importRequestData = {};
     }
 
     importData() {
+        this.disableOK = true;
+        this.importStartMessage = this.vari[0].IMPORT_START_MESSAGE;
+        angular.element("#importStartModal").modal("show");
         this.importRequestData.fileLocation = this.importRequestData.fileLocation.replace(/\\/g, "\\\\");
         let params = {
             connectionName: this.importRequestData.connectionName,

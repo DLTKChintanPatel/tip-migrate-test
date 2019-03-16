@@ -3,7 +3,7 @@
         <div class="col-md-12">
             <div class="pull-right">
                 <button class="btn btn-md btn-primary" ng-click="vm.clearExportRequestData()">{{vm.vari[0].CLEAR}}</button>
-                <button class="btn btn-md btn-primary" ng-click="vm.exportData()">{{vm.vari[0].OK}}</button>
+                <button class="btn btn-md btn-primary" ng-disabled= "vm.disableOK" ng-click="vm.exportData()">{{vm.vari[0].OK}}</button>
             </div>
         </div>
     </div>
@@ -42,6 +42,19 @@
                     <label>{{vm.vari[0].STARTING_TABLE_NAME}}</label>
                     <input type="text" class="form-control uppercase" ng-model="vm.exportRequestData.startingTableName"/>
                 </div>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- Export Start Modal -->
+<div class="modal2" id="exportStartModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+    <div class="modal-dialog" role="document" style="margin-top: 160px;">
+        <div class="modal-content">
+            <div class="modal-body" style="white-space:pre-line;">
+                {{vm.exportStartMessage}}
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-primary" data-dismiss="modal" ng-attr-title="{{vm.vari[0].OK}}"><div class="fixed-length" style="width: 30px;">{{vm.vari[0].OK}}</div></button>
             </div>
         </div>
     </div>
