@@ -8,6 +8,8 @@ import { openOperationFindForm } from '../../../../common/operationFindForm/oper
 import { openFactoryFindForm } from '../../../../common/factoryFindForm/factoryFindForm.controller';
 import { openLocationFindForm } from '../../../../common/locationFindForm/locationFindForm.controller';
 import { openWorkCenterFindForm } from '../../../../common/workCenterFind/workCenterFind.controller';
+import GridController from '../../../../grid/grid.controller';
+import { getGridInstance, getToolBarConfig, initGridStateStoring, activatePivotGrid, updatePivotGridConfig, gridDoubleClick, gridGetSelectedRowsDataAll } from '../../../../grid/grid.controller';
 
 
 class TraceElementStatusFormViewController extends TraceElementStatusController {
@@ -22,6 +24,10 @@ class TraceElementStatusFormViewController extends TraceElementStatusController 
         this.parentScope = $scope.$parent.$parent.vm;
         this.userData = this.dataService.getUser().getUserData();
         this.dataService = dataService
+
+        this.historyListGridContainer = this.enums.INTERNAL_CUST_SN_REL_HISTORY_LIST_GRID_CONTAINER;
+        this.historyListGenericName = this.enums.INTERNAL_CUST_SN_REL_HISTORY_LIST_GENERIC_NAME;
+        this.historyList = [];
 
         var self = this;
 
@@ -141,6 +147,63 @@ class TraceElementStatusFormViewController extends TraceElementStatusController 
             this.domain.selectedListRow.workCenter = selectedListRow.workCenter;
             this.dataModified();
         }
+    }
+
+    openAuditTrail(){
+        if(this.domain.selectedListRow){
+            let params ={
+                snsn: this.domain.selectedListRow.snsn,
+                businessUnit: this.domain.selectedListRow.businessUnit
+            }
+            this.traceElementStatusFormViewService.getTraceElementStatusHistory(params).then(data =>{
+                if(data.message){
+                    this.warningMessage = data.message
+                    angular.element("#traceElementStatusFormViewWarningModal").modal("show");
+                }
+                else{
+                    angular.element("#traceElementStatusAuditModal").modal("show");
+                    this.traceElementStatusHistoryListGridConfig = this.getHistoryListGridConfig();
+                    this.historyList = data.snTransCurrAuditList;
+                    getGridInstance(this.historyListGridContainer).refresh();
+                }
+            });
+        }
+    }
+
+    getHistoryListGridConfig (  ) {
+        let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
+        gridConfig.columns = this.traceElementStatusFormViewService.getHistoryListGridColumns( this.vari[0] );
+        gridConfig.columnAutoWidth = true;
+        gridConfig.wordWrapEnabled = true;
+        gridConfig.export = {
+            "enabled": true
+        };
+        gridConfig.paging = {
+            "enabled": false
+        };
+        gridConfig.scrolling = {
+            "mode": "virtual"
+        };
+        gridConfig.height = 300;
+        gridConfig.pageSize = 10;
+        gridConfig.bindingOptions = {
+            'dataSource':            'vm.results',
+            'editing.allowUpdating': false,
+            'editing.allowDeleting': false,
+            'editing.allowAdding':   false,
+        };
+        let superOnContentReady = gridConfig.onContentReady;
+        gridConfig.onContentReady = ( e ) => {
+            $log.info( 'onContentReady', e );
+            superOnContentReady(e); 
+        };
+        gridConfig.stateStoring = initGridStateStoring( this, this.historyListGridContainer, this.historyListGenericName );
+        gridConfig.onToolbarPreparing = ( e ) => {
+            getToolBarConfig( e, this, this.historyListGridContainer, this.historyListGenericName, this.gridConfigList, this.vari[0], false );
+            //Add pivot grid button
+            activatePivotGrid( e, this.vari[0], this.pivotGridConfig, this.historyList );
+        };
+        return gridConfig;
     }
 
 

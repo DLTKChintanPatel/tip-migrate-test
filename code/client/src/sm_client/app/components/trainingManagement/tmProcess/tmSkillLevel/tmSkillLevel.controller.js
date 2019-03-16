@@ -287,9 +287,9 @@ class TmSkillLevelController extends ComponentController {
                 angular.element("#tmSkillLevelParentWarningModal").modal("show");
             }
             else{
+                angular.element("#skillLevelAuditModal").modal("show");
                 this.skillLevelHistoryListGridConfig = this.getSkillLevelHistoryListGridConfig(this);
                 this.domain.skillLevelHistoryList = data.data.skillLevelHistoryList;
-                angular.element("#skillLevelAuditModal").modal("show");
             }
         });
     }

@@ -6,6 +6,8 @@ import { openLocationFindForm } from '../../../../common/locationFindForm/locati
 import { openProjectFindForm } from '../../../../common/projectFindForm/projectFindForm.controller';
 import { openContractFindForm } from '../../../../common/contractFindForm/contractFindForm.controller';
 import { openCustomerFindForm } from '../../../../common/customerFindForm/customerFindForm.controller';
+import GridController from '../../../../grid/grid.controller';
+import { getGridInstance, getToolBarConfig, initGridStateStoring, activatePivotGrid, updatePivotGridConfig, gridDoubleClick, gridGetSelectedRowsDataAll } from '../../../../grid/grid.controller';
 
 
 class InternalCustSerialNumRelFormViewController extends InternalCustSerialNumRel {
@@ -21,7 +23,12 @@ class InternalCustSerialNumRelFormViewController extends InternalCustSerialNumRe
         this.userData = this.dataService.getUser().getUserData();
         this.dataService = dataService
 
+        this.historyListGridContainer = this.enums.INTERNAL_CUST_SN_REL_HISTORY_LIST_GRID_CONTAINER;
+        this.historyListGenericName = this.enums.INTERNAL_CUST_SN_REL_HISTORY_LIST_GENERIC_NAME;
+        this.historyList = [];
+
         var self = this;
+        
 
         $scope.$on( 'tip:logout', () => {
             $log.info("internalCustSerialNumRelFormView tip:logout");
@@ -172,6 +179,61 @@ class InternalCustSerialNumRelFormViewController extends InternalCustSerialNumRe
         }
     }
 
+    openAuditTrail(){
+        let params ={
+            partNumber: this.domain.selectedListRow.partNumber,
+            serialnum: this.domain.selectedListRow.serialnum,
+            businessUnit: this.domain.selectedListRow.businessUnit
+        }
+        this.internalcustserialnumrelservice.getGSerialAssignHistList(params).then(data =>{
+            if(data.message){
+                this.warningMessage = data.message
+                angular.element("#warningMessTraceElementStatusQueryModal").modal("show");
+            }
+            else{
+                angular.element("#internalCustSnRelAuditModal").modal("show");
+                this.internalCustSnRelHistoryListGridConfig = this.getHistoryListGridConfig(this);
+                this.historyList = data.gSerialAssignAuditList;
+                getGridInstance(this.historyListGridContainer).refresh();
+            }
+        });
+    }
+
+    getHistoryListGridConfig (  ) {
+        let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
+        gridConfig.columns = this.internalcustserialnumrelservice.getHistoryListGridColumns( this.vari[0] );
+        gridConfig.columnAutoWidth = true;
+        gridConfig.wordWrapEnabled = true;
+        gridConfig.export = {
+            "enabled": true
+        };
+        gridConfig.paging = {
+            "enabled": false
+        };
+        gridConfig.scrolling = {
+            "mode": "virtual"
+        };
+        gridConfig.height = 300;
+        gridConfig.pageSize = 10;
+        gridConfig.bindingOptions = {
+            'dataSource':            'vm.results',
+            'editing.allowUpdating': false,
+            'editing.allowDeleting': false,
+            'editing.allowAdding':   false,
+        };
+        let superOnContentReady = gridConfig.onContentReady;
+        gridConfig.onContentReady = ( e ) => {
+            $log.info( 'onContentReady', e );
+            superOnContentReady(e); 
+        };
+        gridConfig.stateStoring = initGridStateStoring( this, this.historyListGridContainer, this.historyListGenericName );
+        gridConfig.onToolbarPreparing = ( e ) => {
+            getToolBarConfig( e, this, this.historyListGridContainer, this.historyListGenericName, this.gridConfigList, this.vari[0], false );
+            //Add pivot grid button
+            activatePivotGrid( e, this.vari[0], this.pivotGridConfig, this.historyList );
+        };
+        return gridConfig;
+    }
    
 
     cleanup ( eventType, event ) {

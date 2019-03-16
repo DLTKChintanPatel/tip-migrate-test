@@ -1,0 +1,482 @@
+
+<div id="queryScreen" class="white-bk" style="padding:20px">
+    <div class="row margin-btn-rows">   
+        <div class="col-md-offset-9 col-md-3 col-sm-12">
+            <button class="btn btn-md btn-default" ng-click="vm.clearScreen()">{{ vm.vari[0].CLEAR }}</button>
+            <button class="btn btn-md btn-primary" ng-click="vm.performQuery()">{{ vm.vari[0].QUERY }}</button>
+        </div>
+    </div>
+    <div class="row margin-btn-rows">   
+        <div class="col-md-6 col-sm-12">
+            <div class="row margin-btn-rows">
+                <div class="col-md-4 col-sm-6">
+                    <label class="wrap-lablel" style="width:170px;float: right" ng-attr-title="{{vm.vari[0].SERIAL_NUMBER}}">{{vm.vari[0].SERIAL_NUMBER}}</label>
+                </div>
+                <div class="col-md-3 col-sm-6">
+                    <input type="text" class="form-control"  ng-model="vm.domain.queryObject.serialNumber" capitalize="true">
+                </div>
+            </div>
+            <div class="row margin-btn-rows">
+                <div class="col-md-4 col-sm-6">
+                    <label class="wrap-lablel" style="width:170px;float: right" ng-attr-title="{{vm.vari[0].SEQUENCE_NUMBER}}">{{vm.vari[0].SEQUENCE_NUMBER}}</label>
+                </div>
+                <div class="col-md-3 col-sm-6">
+                    <input type="number" class="form-control"  ng-model="vm.domain.queryObject.sequenceNumber" >
+                </div>
+            </div>
+            <div class="row margin-btn-rows">
+                <div class="col-md-4 col-sm-6">
+                    <label class="wrap-lablel" style="width:170px;float: right" ng-attr-title="{{vm.vari[0].DATE_CODE}}">{{vm.vari[0].DATE_CODE}}</label>
+                </div>
+                <div class="col-md-6 col-sm-6 has-feedback">
+                    <input type="text" class="form-control"  ng-model="vm.domain.queryObject.dateCode" capitalize="true"><span ng-click="vm.openSerialAssignFindFormModal()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                </div>
+            </div>
+            <div class="row margin-btn-rows">
+                <div class="col-md-4 col-sm-6">
+                    <label class="wrap-lablel" style="width:170px;float: right" ng-attr-title="{{vm.vari[0].LOT_CODE}}">{{vm.vari[0].LOT_CODE}}</label>
+                </div>
+                <div class="col-md-3 col-sm-6 has-feedback">
+                    <input type="text" class="form-control"  ng-model="vm.domain.queryObject.lotCode" capitalize="true">
+                </div>
+            </div>
+            <div class="row margin-btn-rows">
+                <div class="col-md-4 col-sm-6">
+                    <label class="wrap-lablel" style="width:170px;float: right" ng-attr-title="{{vm.vari[0].HEAT_CODE}}">{{vm.vari[0].HEAT_CODE}}</label>
+                </div>
+                <div class="col-md-6 col-sm-6">
+                    <input type="text" class="form-control"  ng-model="vm.domain.queryObject.heatCode" capitalize="true">
+                </div>
+            </div>
+            <div class="row margin-btn-rows">
+                <div class="col-md-4 col-sm-6">
+                    <label class="wrap-lablel" style="width:170px;float: right" ng-attr-title="{{vm.vari[0].TRACE_CODE}}">{{vm.vari[0].TRACE_CODE}}</label>
+                </div>
+                <div class="col-md-6 col-sm-6">
+                    <input type="text" class="form-control"  ng-model="vm.domain.queryObject.traceCode" capitalize="true">
+                </div>
+            </div>
+            <div class="row margin-btn-rows">
+                <div class="col-md-4 col-sm-6">
+                    <label class="wrap-lablel" style="width:170px;float: right" ng-attr-title="{{vm.vari[0].PART_NUMBER}}">{{vm.vari[0].PART_NUMBER}}</label>
+                </div>
+                <div class="col-md-3 col-sm-6">
+                    <input type="text" class="form-control"  ng-model="vm.domain.queryObject.partNumber" capitalize="true"><span ng-click="vm.openWorkOrderFindFormModal()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                </div>
+            </div>
+            <div class="row margin-btn-rows">
+                <div class="col-md-4 col-sm-6">
+                    <label class="wrap-lablel" style="width:170px;float: right" ng-attr-title="{{vm.vari[0].WORK_ORDER}}">{{vm.vari[0].WORK_ORDER}}</label>
+                </div>
+                <div class="col-md-3 col-sm-6">
+                    <input type="text" class="form-control"  ng-model="vm.domain.queryObject.workOrder" capitalize="true">
+                </div>
+            </div>
+            <div class="row margin-btn-rows">
+                <div class="col-md-4 col-sm-6">
+                    <label class="wrap-lablel" style="width:170px;float: right" ng-attr-title="{{vm.vari[0].PREVIOUS_WORK_ORDER}}">{{vm.vari[0].PREVIOUS_WORK_ORDER}}</label>
+                </div>
+                <div class="col-md-6 col-sm-6">
+                    <input type="text" class="form-control"  ng-model="vm.domain.queryObject.prevWorkOrder" capitalize="true">
+                </div>
+            </div>
+            <div class="row margin-btn-rows">
+                <div class="col-md-4 col-sm-6">
+                    <label class="wrap-lablel" style="width:170px;float: right" ng-attr-title="{{vm.vari[0].WORK_CENTER}}">{{vm.vari[0].WORK_CENTER}}</label>
+                </div>
+                <div class="col-md-6 col-sm-6 ">
+                    <input type="date" class="form-control"  ng-model="vm.domain.queryObject.workCenter" capitalize="true">
+                </div>
+            </div>
+            <div class="row margin-btn-rows">
+                <div class="col-md-4 col-sm-6">
+                    <label class="wrap-lablel" style="width:170px;float: right" ng-attr-title="{{vm.vari[0].FACTORY_CODE}}">{{vm.vari[0].FACTORY_CODE}}</label>
+                </div>
+                <div class="col-md-6 col-sm-6">
+                    <input type="date" class="form-control"  ng-model="vm.domain.queryObject.factoryCode" capitalize="true">
+                </div>
+            </div>
+            <div class="row margin-btn-rows">
+                <div class="col-md-4 col-sm-6">
+                    <label class="wrap-lablel" style="width:170px;float: right" ng-attr-title="{{vm.vari[0].LOCATION_CODE}}">{{vm.vari[0].LOCATION_CODE}}</label>
+                </div>
+                <div class="col-md-3 col-sm-6">
+                    <input type="text" class="form-control"  ng-model="vm.domain.queryObject.locationCode" capitalize="true">
+                </div>
+            </div>
+            <div class="row margin-btn-rows">
+                <div class="col-md-4 col-sm-6">
+                    <label class="wrap-lablel" style="width:170px;float: right" ng-attr-title="{{vm.vari[0].TOOL_NUMBER}}">{{vm.vari[0].TOOL_NUMBER}}</label>
+                </div>
+                <div class="col-md-3 col-sm-6">
+                    <input type="text" class="form-control"  ng-model="vm.domain.queryObject.toolNumber" capitalize="true">
+                </div>
+            </div>
+            <!-- <div class="row margin-btn-rows" ng-if="vm.domain.snPwadmin && vm.domain.snPwadmin.allowSecControlData == 'T'">
+                <div class="col-md-12">
+                    <fieldset class="scheduler-border">
+                        <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].SECURITY_CONTROLLED_DATA}}">{{vm.vari[0].SECURITY_CONTROLLED_DATA}}</legend>
+                        <div class="row margin-btn-rows">
+                            <div class="col-md-4 col-sm-6">
+                                <label class="wrap-lablel" style="width:170px;float: right" ng-attr-title="{{vm.vari[0].PROJECT}}">{{vm.vari[0].PROJECT}}</label>
+                            </div>
+                            <div class="col-md-6 col-sm-6 has-feedback">
+                                <input type="text" class="form-control"  ng-model="vm.domain.queryObject.project" capitalize="true"><span ng-click="vm.openProjectFindFormModal()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                            </div>
+                        </div>
+                        <div class="row margin-btn-rows">
+                            <div class="col-md-4 col-sm-6">
+                                <label class="wrap-lablel" style="width:170px;float: right" ng-attr-title="{{vm.vari[0].CONTRACT}}">{{vm.vari[0].CONTRACT}}</label>
+                            </div>
+                            <div class="col-md-6 col-sm-6 has-feedback">
+                                <input type="text" class="form-control"  ng-model="vm.domain.queryObject.contract" capitalize="true"><span ng-click="vm.openContractFindFormModal()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                            </div>
+                        </div>
+                        <div class="row margin-btn-rows">
+                            <div class="col-md-4 col-sm-6">
+                                <label class="wrap-lablel" style="width:170px;float: right" ng-attr-title="{{vm.vari[0].CONTRACT_LINE}}">{{vm.vari[0].CONTRACT_LINE}}</label>
+                            </div>
+                            <div class="col-md-6 col-sm-6">
+                                <input type="number" class="form-control"  ng-model="vm.domain.queryObject.contractLine">
+                            </div>
+                        </div>
+                        <div class="row margin-btn-rows">
+                            <div class="col-md-4 col-sm-6">
+                                <label class="wrap-lablel" style="width:170px;float: right" ng-attr-title="{{vm.vari[0].CUSTOMER}}">{{vm.vari[0].CUSTOMER}}</label>
+                            </div>
+                            <div class="col-md-6 col-sm-6 has-feedback">
+                                <input type="text" class="form-control"  ng-model="vm.domain.queryObject.customer" capitalize="true"><span ng-click="vm.openCustomerFindFormModal()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                            </div>
+                        </div>
+                        <div class="row margin-btn-rows">
+                            <div class="col-md-4 col-sm-6">
+                                <label class="wrap-lablel" style="width:170px;float: right" ng-attr-title="{{vm.vari[0].LAST_OPERATION}}">{{vm.vari[0].LAST_OPERATION}}</label>
+                            </div>
+                            <div class="col-md-6 col-sm-6">
+                                <input type="text" class="form-control"  ng-model="vm.domain.queryObject.lastOperation" capitalize="true"><span ng-click="vm.openOperationFindFormModal()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                            </div>
+                        </div>
+                        <div class="row margin-btn-rows">
+                            <div class="col-md-4 col-sm-6">
+                                <label class="wrap-lablel" style="width:170px;float: right" ng-attr-title="{{vm.vari[0].LOCATION_CODE}}">{{vm.vari[0].LOCATION_CODE}}</label>
+                            </div>
+                            <div class="col-md-6 col-sm-6 has-feedback">
+                                <input type="text" class="form-control"  ng-model="vm.domain.queryObject.locationCode" capitalize="true"><span ng-click="vm.openLocationFindFormModal()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+
+                            </div>
+                        </div>
+                    </fieldset>
+                </div>
+            </div> -->
+        </div>
+        <div class="col-md-6 col-sm-12">
+            <div class="row margin-btn-rows">
+                <div class="col-md-4 col-sm-6">
+                    <label class="wrap-lablel" style="width:170px;float: right" ng-attr-title="{{vm.vari[0].OPERATOR}}">{{vm.vari[0].OPERATOR}}</label>
+                </div>
+                <div class="col-md-6 col-sm-6">
+                    <input type="text" class="form-control"  ng-model="vm.domain.queryObject.operator" >
+                </div>
+            </div>
+            <div class="row margin-btn-rows">
+                <div class="col-md-4 col-sm-6">
+                    <label class="wrap-lablel" style="width:170px;float: right" ng-attr-title="{{vm.vari[0].QUEUE_HOURS}}">{{vm.vari[0].QUEUE_HOURS}}</label>
+                </div>
+                <div class="col-md-6 col-sm-6">
+                    <input type="text" class="form-control"  ng-model="vm.domain.queryObject.queueHours">
+                </div>
+            </div>
+            <div class="row margin-btn-rows">
+                <div class="col-md-4 col-sm-6">
+                    <label class="wrap-lablel" style="width:170px;float: right" ng-attr-title="{{vm.vari[0].PART_REVISION}}">{{vm.vari[0].PART_REVISION}}</label>
+                </div>
+                <div class="col-md-6 col-sm-6">
+                    <input type="text" class="form-control"  ng-model="vm.domain.queryObject.partRevision" capitalize="true">
+                </div>
+            </div>
+            <div class="row margin-btn-rows">
+                <div class="col-md-4 col-sm-6">
+                    <label class="wrap-lablel" style="width:170px;float: right" ng-attr-title="{{vm.vari[0].INSPECTION_PART_REVISION}}">{{vm.vari[0].INSPECTION_PART_REVISION}}</label>
+                </div>
+                <div class="col-md-6 col-sm-6">
+                    <input type="text" class="form-control"  ng-model="vm.domain.queryObject.inspectionPartRevision" capitalize="true">
+                </div>
+            </div>
+            <div class="row margin-btn-rows">
+                <div class="col-md-4 col-sm-6">
+                    <label class="wrap-lablel" style="width:170px;float: right" ng-attr-title="{{vm.vari[0].OPERATION_CODE}}">{{vm.vari[0].OPERATION_CODE}}</label>
+                </div>
+                <div class="col-md-6 col-sm-6">
+                    <input type="text" class="form-control"  ng-model="vm.domain.queryObject.inspectionPartRevision" capitalize="true">
+                </div>
+            </div>
+            <div class="row margin-btn-rows">
+                <div class="col-md-4 col-sm-6">
+                    <label class="wrap-lablel" style="width:170px;float: right" ng-attr-title="{{vm.vari[0].STEP_ORDER}}">{{vm.vari[0].STEP_ORDER}}</label>
+                </div>
+                <div class="col-md-6 col-sm-6">
+                    <input type="number" class="form-control"  ng-model="vm.domain.queryObject.stepOrder">
+                </div>
+            </div>
+            <div class="row margin-btn-rows">
+                <div class="col-md-4 col-sm-6">
+                    <label class="wrap-lablel" style="width:170px;float: right" ng-attr-title="{{vm.vari[0].SUB_STEP_ORDER}}">{{vm.vari[0].SUB_STEP_ORDER}}</label>
+                </div>
+                <div class="col-md-6 col-sm-6">
+                    <input type="number" class="form-control"  ng-model="vm.domain.queryObject.subStepOrder">
+                </div>
+            </div>
+            <div class="row margin-btn-rows">
+                <div class="col-md-12">
+                    <fieldset class="scheduler-border">
+                        <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].OPERATION_CONTROL}}">{{vm.vari[0].OPERATION_CONTROL}}</legend>
+                        <div class="row margin-btn-rows">
+                            <div class="col-md-4">
+                                <label>{{vm.vari[0].INSPECTION}} <div id="inspection" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}'   ng-model="vm.domain.queryObject.inspection"></div> </label>
+                            </div>
+                            <div class="col-md-4">
+                                <label>{{vm.vari[0].MANUFACTURING}} <div id="manufacturing" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}'   ng-model="vm.domain.queryObject.manuf"></div> </label>
+                            </div>
+                            <div class="col-md-4">
+                                <label>{{vm.vari[0].OSP}} <div id="osp" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}'   ng-model="vm.domain.queryObject.osp"></div> </label>
+                            </div>
+                        </div>
+                    </fieldset>
+                </div>
+            </div>
+            <div class="row margin-btn-rows">
+                <div class="col-md-4 col-sm-6">
+                    <label class="wrap-lablel" style="width:170px;float: right" ng-attr-title="{{vm.vari[0].NEXT_OPERATION_CODE}}">{{vm.vari[0].NEXT_OPERATION_CODE}}</label>
+                </div>
+                <div class="col-md-6 col-sm-6">
+                    <input type="text" class="form-control"  ng-model="vm.domain.queryObject.nextOperationCode" capitalize="true">
+                </div>
+            </div>
+            <div class="row margin-btn-rows">
+                <div class="col-md-4 col-sm-6">
+                    <label class="wrap-lablel" style="width:170px;float: right" ng-attr-title="{{vm.vari[0].NEXT_OPERATION_STEP_ORDER}}">{{vm.vari[0].NEXT_OPERATION_STEP_ORDER}}</label>
+                </div>
+                <div class="col-md-6 col-sm-6">
+                    <input type="number" class="form-control"  ng-model="vm.domain.queryObject.nextOperationStepOrder">
+                </div>
+            </div>
+            <div class="row margin-btn-rows">
+                <div class="col-md-4 col-sm-6">
+                    <label class="wrap-lablel" style="width:170px;float: right" ng-attr-title="{{vm.vari[0].NEXT_OPERATION_SUB_STEP_ORDER}}">{{vm.vari[0].NEXT_OPERATION_SUB_STEP_ORDER}}</label>
+                </div>
+                <div class="col-md-6 col-sm-6">
+                    <input type="number" class="form-control"  ng-model="vm.domain.queryObject.nextOperationSubStepOrder">
+                </div>
+            </div>
+            <div class="row margin-btn-rows">
+                <div class="col-md-4 col-sm-6">
+                    <label class="wrap-lablel" style="width:170px;float: right" ng-attr-title="{{vm.vari[0].DATE_OF_OPERATION_FROM}}">{{vm.vari[0].DATE_OF_OPERATION_FROM}}</label>
+                </div>
+                <div class="col-md-6 col-sm-6">
+                    <input type="date" class="form-control"  ng-model="vm.domain.queryObject.dateOfOperationFrom">
+                </div>
+            </div>
+            <div class="row margin-btn-rows">
+                <div class="col-md-4 col-sm-6">
+                    <label class="wrap-lablel" style="width:170px;float: right" ng-attr-title="{{vm.vari[0].DATE_OF_OPERATION_TO}}">{{vm.vari[0].DATE_OF_OPERATION_TO}}</label>
+                </div>
+                <div class="col-md-6 col-sm-6">
+                    <input type="date" class="form-control"  ng-model="vm.domain.queryObject.dateOfOperationTo">
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="row margin-btn-rows"> 
+        <div class="col-md-6 col-sm-12">
+            <fieldset class="scheduler-border">
+                <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].COMPONENT_DETAILS}}">{{vm.vari[0].COMPONENT_DETAILS}}</legend>
+    
+                <div class="row margin-btn-rows"> 
+                    <div class="col-md-4 col-sm-6">
+                        <label class="wrap-lablel" style="width:170px;float: right" ng-attr-title="{{vm.vari[0].NC_NUMBER}}">{{vm.vari[0].NC_NUMBER}}</label>
+                    </div>
+                    <div class="col-md-3 col-sm-6">
+                        <input type="text" class="form-control"  ng-model="vm.domain.queryObject.ncNumber">
+                    </div>
+                </div>
+                <div class="row margin-btn-rows"> 
+                    <div class="col-md-4 col-sm-6">
+                        <label class="wrap-lablel" style="width:170px;float: right" ng-attr-title="{{vm.vari[0].OPERATOR_RESPONSIBLE}}">{{vm.vari[0].OPERATOR_RESPONSIBLE}}</label>
+                    </div>
+                    <div class="col-md-3 col-sm-6">
+                        <input type="text" class="form-control"  ng-model="vm.domain.queryObject.operatorResponsible">
+                    </div>
+                </div>
+                <div class="row margin-btn-rows"> 
+                    <div class="col-md-4 col-sm-6">
+                        <label class="wrap-lablel" style="width:170px;float: right" ng-attr-title="{{vm.vari[0].DEFECT_CODE}}">{{vm.vari[0].DEFECT_CODE}}</label>
+                    </div>
+                    <div class="col-md-3 col-sm-6">
+                        <input type="text" class="form-control"  ng-model="vm.domain.queryObject.defectCode" capitalize="true">
+                    </div>
+                </div>
+                <div class="row margin-btn-rows"> 
+                    <div class="col-md-4 col-sm-6">
+                        <label class="wrap-lablel" style="width:170px;float: right" ng-attr-title="{{vm.vari[0].DEFECT_QUALITY}}">{{vm.vari[0].DEFECT_QUALITY}}</label>
+                    </div>
+                    <div class="col-md-3 col-sm-6">
+                        <input type="number" class="form-control"  ng-model="vm.domain.queryObject.defectQuality">
+                    </div>
+                </div>
+                <div class="row margin-btn-rows"> 
+                    <div class="col-md-4 col-sm-6">
+                        <label class="wrap-lablel" style="width:170px;float: right" ng-attr-title="{{vm.vari[0].REFERENCE_DESIGNATOR}}">{{vm.vari[0].REFERENCE_DESIGNATOR}}</label>
+                    </div>
+                    <div class="col-md-3 col-sm-6">
+                        <input type="text" class="form-control"  ng-model="vm.domain.queryObject.referenceDesigntor" capitalize="true">
+                    </div>
+                </div>
+                <div class="row margin-btn-rows"> 
+                    <div class="col-md-12 col-sm-12">
+                        <fieldset class="scheduler-border">
+                            <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].COMPONENT_DETAILS}}">{{vm.vari[0].COMPONENT_DETAILS}}</legend>
+                            <div class="row margin-btn-rows"> 
+                                <div class="col-md-4 col-sm-6">
+                                    <label class="wrap-lablel" style="width:170px;float: right" ng-attr-title="{{vm.vari[0].PART_NUMBER}}">{{vm.vari[0].PART_NUMBER}}</label>
+                                </div>
+                                <div class="col-md-3 col-sm-6">
+                                    <input type="text" class="form-control"  ng-model="vm.domain.queryObject.partNumber" capitalize="true">
+                                </div>
+                            </div>
+                            <div class="row margin-btn-rows"> 
+                                <div class="col-md-4 col-sm-6">
+                                    <label class="wrap-lablel" style="width:170px;float: right" ng-attr-title="{{vm.vari[0].SUPPLIER}}">{{vm.vari[0].SUPPLIER}}</label>
+                                </div>
+                                <div class="col-md-3 col-sm-6">
+                                    <input type="text" class="form-control"  ng-model="vm.domain.queryObject.supplier" capitalize="true">
+                                </div>
+                            </div>
+                            <div class="row margin-btn-rows"> 
+                                <div class="col-md-4 col-sm-6">
+                                    <label class="wrap-lablel" style="width:170px;float: right" ng-attr-title="{{vm.vari[0].SITE_CODE}}">{{vm.vari[0].SITE_CODE}}</label>
+                                </div>
+                                <div class="col-md-3 col-sm-6">
+                                    <input type="text" class="form-control"  ng-model="vm.domain.queryObject.siteCode" capitalize="true">
+                                </div>
+                            </div>
+                        </fieldset>
+                    </div>
+                </div>
+            </fieldset>
+        </div>
+        <div class="col-md-6 col-sm-12">
+            <fieldset class="scheduler-border">
+                <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].WORK_ORDER_FIELDS}}">{{vm.vari[0].WORK_ORDER_FIELDS}}</legend>
+                <div class="row margin-btn-rows"> 
+                    <div class="col-md-4 col-sm-6">
+                        <label class="wrap-lablel" style="width:170px;float: right" ng-attr-title="{{vm.vari[0].PROJECT}}">{{vm.vari[0].PROJECT}}</label>
+                    </div>
+                    <div class="col-md-3 col-sm-6">
+                        <input type="text" class="form-control"  ng-model="vm.domain.queryObject.project" capitalize="true">
+                    </div>
+                </div>
+                <div class="row margin-btn-rows"> 
+                    <div class="col-md-4 col-sm-6">
+                        <label class="wrap-lablel" style="width:170px;float: right" ng-attr-title="{{vm.vari[0].ROUTING_TEMPLATE_USED}}">{{vm.vari[0].ROUTING_TEMPLATE_USED}}</label>
+                    </div>
+                    <div class="col-md-3 col-sm-6">
+                        <input type="text" class="form-control"  ng-model="vm.domain.queryObject.routingTempUsed" capitalize="true">
+                    </div>
+                </div>
+                <div class="row margin-btn-rows"> 
+                    <div class="col-md-4 col-sm-6">
+                        <label class="wrap-lablel" style="width:170px;float: right" ng-attr-title="{{vm.vari[0].ROUTING_TEMPLATE_REV}}">{{vm.vari[0].ROUTING_TEMPLATE_REV}}</label>
+                    </div>
+                    <div class="col-md-3 col-sm-6">
+                        <input type="number" class="form-control"  ng-model="vm.domain.queryObject.routingTempRev">
+                    </div>
+                </div>
+                <div class="row margin-btn-rows"> 
+                    <div class="col-md-4 col-sm-6">
+                        <label class="wrap-lablel" style="width:170px;float: right" ng-attr-title="{{vm.vari[0].PLANNER}}">{{vm.vari[0].PLANNER}}</label>
+                    </div>
+                    <div class="col-md-3 col-sm-6">
+                        <input type="text" class="form-control"  ng-model="vm.domain.queryObject.planner">
+                    </div>
+                </div>
+                <div class="row margin-btn-rows"> 
+                    <div class="col-md-4 col-sm-6">
+                        <label class="wrap-lablel" style="width:170px;float: right" ng-attr-title="{{vm.vari[0].DATE_RELEASED_FROM}}">{{vm.vari[0].DATE_RELEASED_FROM}}</label>
+                    </div>
+                    <div class="col-md-3 col-sm-6">
+                        <input type="date" class="form-control"  ng-model="vm.domain.queryObject.dateReleasedFrom">
+                    </div>
+                </div>
+                <div class="row margin-btn-rows"> 
+                    <div class="col-md-4 col-sm-6">
+                        <label class="wrap-lablel" style="width:170px;float: right" ng-attr-title="{{vm.vari[0].DATE_RELEASED_TO}}">{{vm.vari[0].DATE_RELEASED_TO}}</label>
+                    </div>
+                    <div class="col-md-3 col-sm-6">
+                        <input type="date" class="form-control"  ng-model="vm.domain.queryObject.dateReleasedTo">
+                    </div>
+                </div>
+                <div class="row margin-btn-rows"> 
+                    <div class="col-md-4 col-sm-6">
+                        <label class="wrap-lablel" style="width:170px;float: right" ng-attr-title="{{vm.vari[0].DATE_COMPLETION_SCHEDULED_FROM}}">{{vm.vari[0].DATE_COMPLETION_SCHEDULED_FROM}}</label>
+                    </div>
+                    <div class="col-md-3 col-sm-6">
+                        <input type="date" class="form-control"  ng-model="vm.domain.queryObject.dateCompletionScheduledFrom">
+                    </div>
+                </div>
+                <div class="row margin-btn-rows"> 
+                    <div class="col-md-4 col-sm-6">
+                        <label class="wrap-lablel" style="width:170px;float: right" ng-attr-title="{{vm.vari[0].DATE_COMPLETION_SCHEDULED_TO}}">{{vm.vari[0].DATE_COMPLETION_SCHEDULED_TO}}</label>
+                    </div>
+                    <div class="col-md-3 col-sm-6">
+                        <input type="date" class="form-control"  ng-model="vm.domain.queryObject.dateCompletionScheduledTo">
+                    </div>
+                </div>
+                <div class="row margin-btn-rows">
+                    <div class="col-md-4 col-sm-6">
+                        <label class="wrap-lablel" style="width:170px;float: right" ng-attr-title="{{vm.vari[0].WORK_ORDER_STATUS}}">{{vm.vari[0].WORK_ORDER_STATUS}}</label>
+                    </div>
+                    <div class="col-md-6 col-sm-6">
+                        <select class="form-control" ng-model="vm.domain.queryObject.workOrderStatus">
+                            <option ng-repeat="select in ['','PLN','REL','WIP','CLS']" value="{{select}}">{{select}}</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="row margin-btn-rows">
+                    <div class="col-md-4 col-sm-6">
+                        <label class="wrap-lablel" style="width:170px;float: right" ng-attr-title="{{vm.vari[0].PRIORITY}}">{{vm.vari[0].PRIORITY}}</label>
+                    </div>
+                    <div class="col-md-6 col-sm-6">
+                        <select class="form-control" ng-model="vm.domain.queryObject.priority">
+                            <option ng-repeat='select in ["1","2","3"]' value="{{select}}">{{select}}</option>
+                        </select>
+                    </div>
+                </div>
+            </fieldset>
+        </div>
+    </div>
+</div>
+
+<tippartnumberfindform lang='vm.vari[0]' pagescope='vm'></tippartnumberfindform>
+<tipoperationfindform lang='vm.vari[0]' pagescope='vm'></tipoperationfindform>
+<tipworkorderfindform lang='vm.vari[0]' pagescope='vm'></tipworkorderfindform>
+<tiplocationfindform lang='vm.vari[0]' pagescope='vm'></tiplocationfindform>
+<tipmodelnumberfindform lang='vm.vari[0]' pagescope='vm'></tipmodelnumberfindform>
+<tipserialassignfindform lang='vm.vari[0]' pagescope='vm'></tipserialassignfindform>
+<tipprojectfindform lang='vm.vari[0]' pagescope='vm'></tipprojectfindform>
+<tipcontractfindform lang='vm.vari[0]' pagescope='vm'></tipcontractfindform>
+<tipcustomerfindform lang='vm.vari[0]' pagescope='vm'></tipcustomerfindform>
+
+
+<!-- Warning Modal -->
+<div class="modal fade" id="warningMessTraceEleTransactQueryModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+    <div class="modal-dialog" role="document" style="margin-top: 160px;">
+        <div class="modal-content">
+            <div class="modal-body" style="white-space:pre-line;">
+                {{vm.warningMessage}}
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-primary" data-dismiss="modal" ng-attr-title="{{vm.vari[0].OK}}"><div class="fixed-length" style="width: 30px;">{{vm.vari[0].OK}}</div></button>
+            </div>
+        </div>
+    </div>
+</div>

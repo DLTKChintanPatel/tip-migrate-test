@@ -16,7 +16,6 @@ let traceableelementtransactionsformview = angular.module( 'traceableelementtran
 
         $stateProvider
             .state( 'app.traceableelementtransactions.traceableelementtransactionsformview', {
-                //"abstract": true,
                 "url":      '/traceableelementtransactionsformview',
                 "template": '<traceableelementtransactionsformview></traceableelementtransactionsformview>'
             } );

@@ -1,0 +1,335 @@
+// LINT_TAG 5E146FC29E798401BF12DBB3D9A246BFE597A508D433E081537A6A5D466263AD
+'use strict';
+import $log from 'hlog';
+import traceableElementTransactionsController from '../traceableElementTransactions.controller';
+
+class traceableElementTransactionsQueryController extends traceableElementTransactionsController {
+    constructor(traceableElementTransactionsQueryService, dataService, $state, traceableelementtransactionsdomain, $stateParams, $q, $scope, $timeout, $compile, shopfloorexecutiondomain) {
+        super('traceableElementTransactionsQuery', dataService, traceableelementtransactionsdomain, traceableElementTransactionsQueryService, $state, $stateParams, $q, $scope, $timeout, $compile, shopfloorexecutiondomain);
+
+        this.scope = $scope;
+        this.location =  $location;
+        this.fromState = $stateParams.fromState;
+        this.domain = internalcustserialnumreldomain;
+        this.traceableElementTransactionsQueryService = traceableElementTransactionsQueryService;
+        this.parentScope = $scope.$parent.$parent.vm;
+        if($stateParams && $stateParams.accessType){
+            this.domain.accessType = $stateParams.accessType
+        }
+        this.userData = this.dataService.getUser().getUserData();
+        var self = this;
+
+        $scope.checkBoxToggled = function (e) {
+            $log.info(e);
+            if (e.value == undefined) {
+                /**
+                 * Return - in this case, else we get into a loop
+                 *  and go out of stack.
+                 */
+                return;
+            }
+            if (e.previousValue) {
+                /** Handles the case when the previous value is true */
+                $("#" + e.element.context.id).dxCheckBox({
+                    "value": false
+                });
+            } else {
+                if (e.previousValue === false) {
+                    /** Handles the case when the previous value is defined and is false */
+                    $("#" + e.element.context.id).dxCheckBox({
+                        "value": undefined
+                    });
+                } else {
+                    /** Handles the case when the previous value is undefined */
+                    $("#" + e.element.context.id).dxCheckBox({
+                        "value": true
+                    });
+                }
+            }
+        };
+
+
+        $scope.$on( 'tip:logout', () => {
+            $log.info("traceableElementTransactionsQuery tip:logout");
+            self.removeOrAddListeners(false);
+            var doLogout = self.cleanup("tip:logout");
+            if ( angular.isUndefined(doLogout) ) {
+                doLogout = true;
+            }
+            if (doLogout) {
+                self.logout(true);
+            } else {
+                self.springlogout();
+            }
+        });
+
+        $scope.$on('LANGUAGE_READY', function (event, arg) {
+            this.vari = this.dataService.returnLanguage();
+        }, this);
+        
+        if (!this.$state.previousState.name.includes('traceableelementtransactions')) {
+            this.initializeVariables();
+        }
+
+        // this.domain.setCurrentGridResults(this.domain.internalCustSerialNumRelGridData);
+
+    }
+
+
+    initializeVariables(){
+        this.domain.queryObject.serialNumber = "";
+        this.domain.queryObject.dateCode ="";
+        this.domain.queryObject.lotCode = "";
+        this.domain.queryObject.heatCode = "";
+        this.domain.queryObject.traceCode = "";
+        this.domain.queryObject.partNumber = "";
+        this.domain.queryObject.workOrder = "";
+        this.domain.queryObject.prevWorkOrder = "";
+        this.domain.queryObject.workCenter = "";
+        this.domain.queryObject.factoryCode = "";
+        this.domain.queryObject.locationCode = "";
+        this.domain.queryObject.toolNumber = "";
+        this.domain.queryObject.sequenceNumber = null;
+        this.domain.queryObject.operator = "";
+        this.domain.queryObject.queueHours = null;
+        this.domain.queryObject.partRevision = "";
+        this.domain.queryObject.inspectionPartRevision = "";
+        this.domain.queryObject.operationCode = "";
+        this.domain.queryObject.stepOrder = null;
+        this.domain.queryObject.subStepOrder = null;
+        this.domain.queryObject.inspection = undefined;
+        this.domain.queryObject.manuf = undefined;
+        this.domain.queryObject.osp = undefined;
+        this.domain.queryObject.nextOperationCode = "";
+        this.domain.queryObject.nextOperationStepOrder = null;
+        this.domain.queryObject.nextOperationSubStepOrder = null;
+        this.domain.queryObject.dateOfOperationFrom = null;
+        this.domain.queryObject.dateOfOperationTo = null;
+        this.domain.queryObject.ncNumber = "";
+        this.domain.queryObject.operatorResponsible = "";
+        this.domain.queryObject.defectCode = "";
+        this.domain.queryObject.referenceDesignator = "";
+        this.domain.queryObject.defectQuantity = null;
+        this.domain.queryObject.partNumber = "";
+        this.domain.queryObject.supplier = "";
+        this.domain.queryObject.siteCode = "";
+        this.domain.queryObject.project = "";
+        this.domain.queryObject.routingTempUsed = "";
+        this.domain.queryObject.routingTempRev = null;
+        this.domain.queryObject.planner = "";
+        this.domain.queryObject.dateReleasedFrom = null;
+        this.domain.queryObject.dateReleasedTo = null;
+        this.domain.queryObject.dateCompletionScheduledFrom = null;
+        this.domain.queryObject.dateCompletionScheduledTo = null;
+        this.domain.queryObject.workOrderStatus = "";
+        this.domain.queryObject.priority = "";
+
+    }
+
+    performQuery(){
+        let params ={
+            businessUnit: this.userData.businessUnit,
+            serialNumber :this.domain.queryObject.serialNumber ,
+            dateCode :this.domain.queryObject.dateCode,
+            lotCode :this.domain.queryObject.lotCode ,
+            heatCode :this.domain.queryObject.heatCode ,
+            traceCode :this.domain.queryObject.traceCode ,
+            partNumber :this.domain.queryObject.partNumber ,
+            workOrder :this.domain.queryObject.workOrder ,
+            prevWorkOrder :this.domain.queryObject.prevWorkOrder ,
+            workCenter :this.domain.queryObject.workCenter ,
+            factoryCode :this.domain.queryObject.factoryCode ,
+            locationCode :this.domain.queryObject.locationCode ,
+            toolNumber :this.domain.queryObject.toolNumber ,
+            sequenceNumber :this.domain.queryObject.sequenceNumber ,
+            operator :this.domain.queryObject.operator ,
+            queueHours :this.domain.queryObject.queueHours ,
+            partRevision :this.domain.queryObject.partRevision ,
+            inspectionPartRevision :this.domain.queryObject.inspectionPartRevision ,
+            operationCode :this.domain.queryObject.operationCode ,
+            stepOrder :this.domain.queryObject.stepOrder ,
+            subStepOrder :this.domain.queryObject.subStepOrder ,
+            inspection :this.domain.queryObject.inspection ,
+            manuf :this.domain.queryObject.manuf ,
+            osp :this.domain.queryObject.osp ,
+            nextOperationCode :this.domain.queryObject.nextOperationCode ,
+            nextOperationStepOrder :this.domain.queryObject.nextOperationStepOrder ,
+            nextOperationSubStepOrder :this.domain.queryObject.nextOperationSubStepOrder ,
+            dateOfOperationFrom : this.domain.queryObject.dateOfOperationFrom ? this.dateToFrmtDate(this.domain.queryObject.dateOfOperationFrom) : this.domain.queryObject.dateOfOperationFrom,
+            dateOfOperationTo : this.domain.queryObject.dateOfOperationTo ? this.dateToFrmtDate(this.domain.queryObject.dateOfOperationTo) : this.domain.queryObject.dateOfOperationTo,
+            ncNumber :this.domain.queryObject.ncNumber ,
+            operatorResponsible :this.domain.queryObject.operatorResponsible ,
+            defectCode :this.domain.queryObject.defectCode ,
+            referenceDesignator :this.domain.queryObject.referenceDesignator ,
+            defectQuantity :this.domain.queryObject.defectQuantity ,
+            partNumber :this.domain.queryObject.partNumber ,
+            supplier :this.domain.queryObject.supplier ,
+            siteCode :this.domain.queryObject.siteCode ,
+            project :this.domain.queryObject.project ,
+            routingTempUsed :this.domain.queryObject.routingTempUsed ,
+            routingTempRev :this.domain.queryObject.routingTempRev ,
+            planner :this.domain.queryObject.planner ,
+            dateReleasedFrom : this.domain.queryObject.dateReleasedFrom ? this.dateToFrmtDate(this.domain.queryObject.dateReleasedFrom) : this.domain.queryObject.dateReleasedFrom,
+            dateReleasedTo : this.domain.queryObject.dateReleasedTo ? this.dateToFrmtDate(this.domain.queryObject.dateReleasedTo) : this.domain.queryObject.dateReleasedTo,
+            dateCompletionScheduledFrom : this.domain.queryObject.dateCompletionScheduledFrom ? this.dateToFrmtDate(this.domain.queryObject.dateCompletionScheduledFrom) : this.domain.queryObject.dateCompletionScheduledFrom,
+            dateCompletionScheduledTo : this.domain.queryObject.dateCompletionScheduledTo ? this.dateToFrmtDate(this.domain.queryObject.dateCompletionScheduledTo) : this.domain.queryObject.dateCompletionScheduledTo,
+            workOrderStatus :this.domain.queryObject.workOrderStatus ,
+            priority :this.domain.queryObject.priority 
+        }
+        this.traceableElementTransactionsQueryService.getInternalCustSerialNumRelQueryResultList(params).then(data =>{
+            if(data.message){
+                this.warningMessage = data.message;
+                angular.element("#warningMessTraceEleTransactQueryModal").modal("show")
+            }
+            else{
+                this.domain.clear();
+                // this.domain.internalCustSerialNumRelGridData = data.internalCustSnRelList || [];
+                // this.$state.go( 'app.internalcustserialnumrel.internalcustserialnumrellist' );
+            }
+        })
+    }
+
+    clearScreen(){
+        this.initializeVariables();
+    }
+
+    openPartNumberFindFormModal(){
+        openPartNumberFindForm(this, true);
+    }
+
+    partNumberFindFormGridClickOK(selectedRows){
+        angular.element( '#partNumberQuery' ).modal( 'hide' );
+        if(selectedRows && selectedRows.length > 0){
+            this.domain.queryObject.partNumber = selectedRows[0].partNumber;
+        }
+    }
+
+    openModelNumberFindFormModal(){
+        angular.element("#modelNumberQuery").modal("show");
+        openModelNumberFindForm(this);
+    }
+
+    modelNumberFindFormGridClickOK(selectedListRow){
+        angular.element("#modelNumberQuery").modal("hide")
+        if(selectedListRow){
+            this.domain.queryObject.endUsePartModelNumber = selectedListRow.modelNumber;
+        }
+    }
+
+    openWorkOrderFindFormModal(){
+        angular.element("#WorkOrderFind").modal("show")
+        openWorkOrderFindForm(this, null, null);
+    }
+
+    selectWorkOrderFind(selectedListRow){
+        angular.element("#WorkOrderFind").modal("hide")
+        if(selectedListRow){
+            this.domain.queryObject.workOrder = selectedListRow.workOrder;
+        }
+    }
+
+    openOperationFindFormModal(){
+        angular.element("#OperationFind").modal("show")
+        let params ={
+            appliesTo:[]
+        }
+        openOperationFindForm(this, params, false);
+    }
+
+    selectOperationFind(selectedListRows){
+        if(selectedListRows && selectedListRows.length > 0){
+            this.domain.queryObject.lastOperation = selectedListRows[0].operationCode;
+        }
+    }
+
+    openLocationFindFormModal(){
+        angular.element("#locationQuery").modal("show");
+        openLocationFindForm(this, {"moduleType" : "SN"}, false);
+    }
+
+    locationFindFormGridClickOK(selectedRows){
+        angular.element('#locationQuery').modal("hide")
+        if(selectedRows && selectedRows.length > 0){
+            this.domain.queryObject.locationCode = selectedRows[0].locateCode;
+        }
+    }
+
+    openSerialAssignFindFormModal(){
+        angular.element("#serialAssignQuery").modal("show")
+        openSerialAssignFindForm(this, null, null);
+    }
+
+    serialAssignFindFormGridClickOK(selectedListRow){
+        angular.element('#serialAssignQuery').modal('hide');
+        if(selectedListRow){
+            this.domain.queryObject.internalSerialNumber = selectedListRow.serialnum;
+        }
+
+    }
+
+    openProjectFindFormModal(){
+        angular.element("#projectQuery").modal("show")
+        openProjectFindForm(this, {}, false, false);
+    }
+
+    projectFindFormGridClickOK(selectedRows){
+        angular.element('#projectQuery').modal("hide")
+        if(selectedRows && selectedRows.length > 0){
+            this.domain.queryObject.project = selectedRows[0].project;
+        }
+    }
+
+    openContractFindFormModal(){
+        angular.element("#contractQuery").modal("show")
+        openContractFindForm(this, false);
+    }
+
+    contractFindFormGridClickOK(selectedRows){
+        angular.element('#contractQuery').modal("hide")
+        if(selectedRows && selectedRows.length > 0){
+            this.domain.queryObject.contract = selectedRows[0].contract;
+        }
+    }
+
+    openCustomerFindFormModal(){
+        angular.element("#customerQuery").modal("show")
+        openCustomerFindForm(this);
+    }
+
+    customerFindFormGridClickOK(selectedRows){
+        angular.element('#customerQuery').modal("hide")
+        if(selectedRows && selectedRows.length > 0){
+            this.domain.queryObject.customer = selectedRows[0].customer;
+        }
+    }
+
+    // cleanup ( eventType, event ) {
+    //     $log.info( "cleanup eventType =" + eventType );
+    //     var doLogout = true;
+    //     switch ( eventType ) {
+    //         case "stateChange":
+    //             super.cleanup();
+    //             $log.info( "goingtostate=", super.getGoingToState() );
+    //             if (this.domain.dataChanged && !super.getGoingToState().includes("internalcustserialnumrel") ) {
+    //                 event.preventDefault();
+    //                 this.warningMessage = this.vari[0].SAVE_DATA_WARNING;
+    //                 angular.element( '#warningMessInternalCustSerialNumRelQueryModal' ).modal( 'show' );
+    //             }
+    //             doLogout = false;
+    //             break;
+    //         case "tip:download":
+    //             doLogout = false;
+    //             break;
+    //         case "unloadHandler":
+    //         case "tip:logout":
+    //             $log.info( "unloadHandler" );
+    //             doLogout = false;
+    //             break;
+    //     }
+    //     return doLogout;
+    //  }
+
+
+}
+
+export default traceableElementTransactionsQueryController;
