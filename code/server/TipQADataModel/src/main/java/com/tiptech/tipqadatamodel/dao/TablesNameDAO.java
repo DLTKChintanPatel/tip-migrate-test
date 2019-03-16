@@ -1,4 +1,4 @@
-// LINT_TAG 826C185499A47933093BA124D3B409DDE3F0A29E00C2FB8E49EE55748C550475
+// LINT_TAG 401EC3C94670230F98B25E28FE9672B6CABCA3D7975DFC0429A879D84944A343
 package com.tiptech.tipqadatamodel.dao;
 
 import com.opencsv.CSVReader;
@@ -52,6 +52,7 @@ public class TablesNameDAO {
     public List<String> getAllTablesName(String fieldName) {
 
         List<String> list = new ArrayList<String>();
+        List<String> tableList = new ArrayList<String>();
         SessionImpl sessionImpl = (SessionImpl) sessionFactory.openSession();
         try {
 
@@ -59,10 +60,18 @@ public class TablesNameDAO {
             DatabaseMetaData databaseMetaData = connection.getMetaData();
             String schemaName = connection.getSchema();
             String catalogName = connection.getCatalog();
+            String tableName;
             logger.debug( "Getting table list - catalogName: " + catalogName + ", schemaName: " + schemaName + " fieldName: " + fieldName );
-            ResultSet resultSet = databaseMetaData.getColumns(catalogName, schemaName, null, fieldName);
+            ResultSet resultSet = databaseMetaData.getTables(catalogName, schemaName, null, new String[]{"TABLE"});
             while (resultSet.next()) {
-                list.add(resultSet.getString("TABLE_NAME"));
+                tableList.add(resultSet.getString("TABLE_NAME"));
+            }
+            resultSet = databaseMetaData.getColumns(catalogName, schemaName, null, fieldName);
+            while (resultSet.next()) {
+                tableName = resultSet.getString("TABLE_NAME");
+                if (tableList.contains(tableName)) {
+                    list.add(tableName);
+                }
             }
 
             TablesNameDAO.close(resultSet, sessionImpl, connection);
