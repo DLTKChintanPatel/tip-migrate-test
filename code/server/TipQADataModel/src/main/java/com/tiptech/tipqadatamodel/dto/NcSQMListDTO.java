@@ -1,4 +1,4 @@
-// LINT_TAG C4B349C1B738AA104CE853D09C8D08F5794412557D248A72EB4E59D91AA89D6
+// LINT_TAG 439BCAAE1F6CDEE6B1B06706410906F808522C66429E01F74FEF515761DFE280
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -105,6 +105,8 @@ public class NcSQMListDTO {
     private String hasCause;
     private String allowPortalViewWoCause;
     private List<CustomDataDTO> additionalFields;
+    private BigDecimal ncPnCost;
+    private BigDecimal partExtendedCost;
 
     public String getNcSupplier() {
         return ncSupplier;
@@ -591,6 +593,22 @@ public class NcSQMListDTO {
 
     public void setAdditionalFields(List<CustomDataDTO> additionalFields) {
         this.additionalFields = additionalFields;
+    }
+
+    public BigDecimal getNcPnCost() {
+        return ncPnCost;
+    }
+
+    public void setNcPnCost(BigDecimal ncPnCost) {
+        this.ncPnCost = ncPnCost;
+    }
+
+    public BigDecimal getPartExtendedCost() {
+        return partExtendedCost;
+    }
+
+    public void setPartExtendedCost(BigDecimal partExtendedCost) {
+        this.partExtendedCost = partExtendedCost;
     }
 
 }
