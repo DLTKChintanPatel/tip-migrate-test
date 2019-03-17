@@ -30,7 +30,7 @@ class AppController extends ComponentController {
         this.recursiveSelectionEnabled = false;
         this.treeViewListGridContainer = 'treeViewListGridContainer';
 
-        this.module = ["AC", "AM", "CA", "CH", "DM", "IP", "MD", "NC", "RI", "SN", "SPC", "SM", "TM"];
+        this.module = ["AC", "AM", "CA", "CH", "DM", "IP", "MD", "NC", "RI", "SN", "SPC", "SM", "TM", "TCM"];
         this.selectedModule = this.module[0];
 
         this.getFavoriteTreeView = function (selectedModule) {
@@ -86,6 +86,10 @@ class AppController extends ComponentController {
                 }
                 case 'MD': {
                     self.dmTreeGridList = self.favorite.mdMenu;
+                    break;
+                }
+                case 'TCM': {
+                    self.dmTreeGridList = self.favorite.tcmMenu;
                     break;
                 }
                 default: {
@@ -1263,6 +1267,9 @@ class AppController extends ComponentController {
                     availableMenuItems = this.getSFEMenu();
                     break;
                 }
+                case 'TCM': {
+                    availableMenuItems = this.getTCMMenu();
+                }
                 default:
                     availableMenuItems = [];
                     break;
@@ -1286,7 +1293,7 @@ class AppController extends ComponentController {
     getDefaultFavoriteMenu() {
         this.favorite.acMenu = this.favorite.amMenu = this.favorite.caMenu = this.favorite.chMenu = this.favorite.dmMenu =
         this.favorite.ipMenu = this.favorite.ncMenu = this.favorite.riMenu = this.favorite.smMenu = this.favorite.snMenu =
-        this.favorite.spcMenu = this.favorite.tmMenu = this.favorite.mdMenu = [];
+        this.favorite.spcMenu = this.favorite.tmMenu = this.favorite.tcmMenu = this.favorite.mdMenu = [];
         if (this.vari) {
             this.favorite.acMenu = this.getACMenu();
             this.favorite.amMenu = this.getAMMenu();
@@ -1301,6 +1308,7 @@ class AppController extends ComponentController {
             this.favorite.spcMenu = this.getSPCMenu();
             this.favorite.tmMenu = this.getTMMenu();
             this.favorite.mdMenu = this.getMDMenu();
+            this.favorite.tcmMenu = this.getTCMMenu();
         }
     }
 
@@ -1326,6 +1334,11 @@ class AppController extends ComponentController {
 
     getRIMenu() {
         let menu = this.getReceivingInspection(this.vari[0]).megaMenu.menuItem;
+        return this.buildFavoritesMenu(menu);
+    }
+
+    getTCMMenu() {
+        let menu = this.getTemperatureControlledMaterial(this.vari[0]).megaMenu.menuItem;
         return this.buildFavoritesMenu(menu);
     }
 
@@ -1631,6 +1644,10 @@ class AppController extends ComponentController {
             }
             case 'SFE': {
                 this.megaMenuItem = this.getShopFloorExecution(this.vari[0]);
+                break;
+            }
+            case 'TCM': {
+                this.megaMenuItem = this.getTemperatureControlledMaterial(this.vari[0]);
                 break;
             }
             case 'Favorites': {
@@ -2112,6 +2129,31 @@ class AppController extends ComponentController {
         return megaMenu;
     }
 
+    getTemperatureControlledMaterial(lang) {
+
+        const megaMenu = {
+            "megaMenu": {
+                "heading": lang.TEMPERATURE_CONTROLLED_MATERIAL,
+                "menuItem": [
+                    {
+                        "menuName": lang.PROCESS,
+                    },
+                    {
+                        "menuName": lang.REPORTS
+                    },
+                    {
+                        "menuName": lang.CODE_MAINTENANCE
+                    },
+                    {
+                        "menuName": lang.SET_UP
+                    }
+                ]
+            }
+        };
+
+        return megaMenu;
+    }
+    
     getInProcessInspection(lang) {
         let megaMenu = {
             "megaMenu": {
