@@ -1,3 +1,4 @@
+// LINT_TAG A0D1B488B50EE01771022E97128AF15B3024A78763E414AACA63DDED16F80B5A
 //Matthew P. Menze, Saturn Systems - 2016
 package com.tiptech.tipqadatamodel.dto;
 
@@ -11,6 +12,7 @@ public class VersionInfoResponse extends BaseDTO{
     private String tipQADBCompatibleVersion;
     private String createdBy;
     private String buildJDK;
+    private String clientGitHash;
 
     public String getManifestVersion() {
         return manifestVersion;
@@ -74,5 +76,13 @@ public class VersionInfoResponse extends BaseDTO{
 
     public void setBuildJDK(String buildJDK) {
         this.buildJDK = buildJDK;
+    }
+
+    public String getClientGitHash() {
+        return clientGitHash;
+    }
+
+    public void setClientGitHash(String clientGitHash) {
+        this.clientGitHash = clientGitHash;
     }
 }
