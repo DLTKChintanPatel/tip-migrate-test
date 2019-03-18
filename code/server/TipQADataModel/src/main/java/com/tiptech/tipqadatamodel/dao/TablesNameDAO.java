@@ -1,4 +1,4 @@
-// LINT_TAG 401EC3C94670230F98B25E28FE9672B6CABCA3D7975DFC0429A879D84944A343
+// LINT_TAG C28A1DB8820840CB5D984C1F62273FCD09E4442B60A698096DE7253A877DD9EF
 package com.tiptech.tipqadatamodel.dao;
 
 import com.opencsv.CSVReader;
@@ -127,6 +127,7 @@ public class TablesNameDAO {
 
             System.out.println();//to change the line
             fileWriter.append(System.getProperty("line.separator"));
+            logger.debug( "Start building export data list." );
             while (rset.next()) {
 
                 String[] arr = new String[rsmd.getColumnCount()];
@@ -165,9 +166,12 @@ public class TablesNameDAO {
 
                 list.add(arr);
             }
+            logger.debug( "Finished building export data list." );
             // create CSVWriter object filewriter object as parameter 
             CSVWriter writer = new CSVWriter(fileWriter);
+            logger.debug( "Writing " + list.size() + " records to the csv file." );
             writer.writeAll(list);
+            logger.debug( "Finished writing records to the csv file." );
 
             // closing  connection 
             writer.close();

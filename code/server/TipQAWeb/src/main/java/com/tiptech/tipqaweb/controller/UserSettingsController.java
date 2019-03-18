@@ -1,4 +1,4 @@
-// LINT_TAG 6DD589FD8EE802FC8D6E08124B47DAEE9EDDF70555856ABB89B1E0703DF6B001
+// LINT_TAG 528B5EEF2AD815F87590448A75BDEEC37A1664E66A9D4BF4417C0A415020C49C
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -12,7 +12,6 @@ import com.tiptech.tipqaservices.dto.UserSettingsGenericRequestDTO;
 import com.tiptech.tipqaservices.dto.UserSettingsRequestDTO;
 import com.tiptech.tipqaservices.dto.UserSettingsResponseDTO;
 import com.tiptech.tipqaservices.service.UserSettingsService;
-import com.tiptech.tipqadatamodel.aspect.Loggable;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -70,7 +69,7 @@ public class UserSettingsController {
         }
         return response;
     }
-    @Loggable
+    
     @RequestMapping(value = "web/getMRUItems", method = RequestMethod.PUT)
     public @ResponseBody
     UserSettingsResponseDTO getMRUItems(@RequestBody UserSettingsRequestDTO req) {

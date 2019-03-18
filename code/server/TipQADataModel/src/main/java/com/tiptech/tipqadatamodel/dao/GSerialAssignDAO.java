@@ -1,3 +1,4 @@
+// LINT_TAG 69FD42B91040D22D6651092DB835104624F196E69E1CB50DD16455D5567CAD60
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -13,9 +14,10 @@ import com.tiptech.tipqadatamodel.dto.AssignedSerialNumberForWorkOrderResponseDT
 import com.tiptech.tipqadatamodel.dto.FindFormSerialAssignRequestDTO;
 import com.tiptech.tipqadatamodel.dto.InternalCustSerialNumRelQueryResponseObj;
 import com.tiptech.tipqadatamodel.dto.InternalCustSerialNumRelQueryResultListResponseDTO;
+import com.tiptech.tipqadatamodel.dto.TraceElemTransactionsQueryResponseDTO;
+import com.tiptech.tipqadatamodel.dto.TraceElemTransactionsQueryResponseObj;
 import com.tiptech.tipqadatamodel.util.ProjectAccess;
 
-import com.tiptech.tipqadatamodel.util.StringHelper;
 import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
 import edu.emory.mathcs.backport.java.util.Collections;
 import java.util.ArrayList;
@@ -199,28 +201,28 @@ public class GSerialAssignDAO {
     public List<GSerialAssign> getSerialAssignList(FindFormSerialAssignRequestDTO req, List<String> businessUnits){
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(GSerialAssign.class);
-        if(!StringHelper.isNullorEmpty(req.getInternalSn())){
+        if(!isNullorEmpty(req.getInternalSn())){
             if(req.getInternalSn().contains("%") || req.getInternalSn().contains("_")){
                 cr.add(Restrictions.like("serialnum", req.getInternalSn()));
             }else{
                 cr.add(Restrictions.eq("serialnum", req.getInternalSn()));
             }
         }
-        if(!StringHelper.isNullorEmpty(req.getPartNumber())){
+        if(!isNullorEmpty(req.getPartNumber())){
             if(req.getPartNumber().contains("%") || req.getPartNumber().contains("_")){
                 cr.add(Restrictions.like("partNumber", req.getPartNumber()));
             }else{
                 cr.add(Restrictions.eq("partNumber", req.getPartNumber()));
             }
         }
-        if(!StringHelper.isNullorEmpty(req.getWorkOrder())){
+        if(!isNullorEmpty(req.getWorkOrder())){
             if(req.getWorkOrder().contains("%") || req.getWorkOrder().contains("_")){
                 cr.add(Restrictions.like("workOrder", req.getWorkOrder()));
             }else{
                 cr.add(Restrictions.eq("workOrder", req.getWorkOrder()));
             }
         }
-        if(!StringHelper.isNullorEmpty(req.getOperator())){
+        if(!isNullorEmpty(req.getOperator())){
             if(req.getOperator().contains("%") || req.getOperator().contains("_")){
                 cr.add(Restrictions.like("operator", req.getOperator()));
             }else{
@@ -230,14 +232,14 @@ public class GSerialAssignDAO {
         if(req.getDateOfOperation() != null){
             cr.add(Restrictions.eq("opdatetime", req.getDateOfOperation()));
         }
-        if(!StringHelper.isNullorEmpty(req.getLastOperation())){
+        if(!isNullorEmpty(req.getLastOperation())){
             if(req.getLastOperation().contains("%") || req.getLastOperation().contains("_")){
                 cr.add(Restrictions.like("lastOperation", req.getLastOperation()));
             }else{
                 cr.add(Restrictions.eq("lastOperation", req.getLastOperation()));
             }
         }
-        if(!StringHelper.isNullorEmpty(req.getCustomerSerialNumber())){
+        if(!isNullorEmpty(req.getCustomerSerialNumber())){
             if(req.getCustomerSerialNumber().contains("%") || req.getCustomerSerialNumber().contains("_")){
                 cr.add(Restrictions.like("custSerialNumber", req.getCustomerSerialNumber()));
             }else{
@@ -267,7 +269,7 @@ public class GSerialAssignDAO {
 
     public boolean checkForDuplicateSerials(List<String> serialNums, String snUniqueOrSnPn, String partNumber, String businessUnit){
         StringBuilder sql = new StringBuilder(2048);
-        boolean includePart = (!StringHelper.isNullorEmpty(snUniqueOrSnPn) && "P".equals(snUniqueOrSnPn));
+        boolean includePart = (!isNullorEmpty(snUniqueOrSnPn) && "P".equals(snUniqueOrSnPn));
         sql.append("SELECT SERIALNUM " +
                     " FROM G_SERIAL_ASSIGN " +
                     " WHERE SERIALNUM = :serialNum " +
@@ -523,7 +525,7 @@ public class GSerialAssignDAO {
             sql.append(" AND (G_SERIAL_ASSIGN.OPDATETIME <= :dateOfOperationTo) \n");
         }
         if("T".equals(checkProjectAccess)){
-            sql.append(" AND (").append(projectAccess.createProjectSQL("G_SERIAL_ASSIGN.PROJECT", loginId, businessUnit, true)).append(" )");
+            sql.append(projectAccess.createProjectSQL("G_SERIAL_ASSIGN.PROJECT", loginId, businessUnit, true));
         }
 
        
@@ -606,5 +608,451 @@ public class GSerialAssignDAO {
         ca.addOrder(Order.desc("revision"));
         List<GSerialAssignAudit> records = ca.list();
         return records;
+    }
+    
+    public TraceElemTransactionsQueryResponseDTO getTraceElemTransactionsQueryResult(String businessUnit, List<String> businessUnitList, String serialnum, String dateCode, String lotCode, String heatCode, String traceCode, String partNumber, String operator, String operation, Long stepOrder, Long subStepOrder,
+                                    String opControlInsp, String opControlManuf, String opControlOsp, String nextOperationCode, Long nextOpStepOrder, Long nextOpSubStepOrder, Long snsn, Date opDatetimeFrom, Date opDatetimeTo, Long defectQty, String designate, String component, String supplier, String siteCode,
+                                    String workOrder, String prevWorkOrder, String partRev, String inspectPartRev, String workCenter, String factoryCode, String locateCode, String priority, String workOrderStatus, String project, String routeTempUsed, Long routeTempRev, String planner, Date dateReleasedFrom, Date dateReleasedTo,
+                                    Date schedCompDateFrom, Date schedCompDateTo, String rStatus, String toolNumber, String ncNumber, String operatorResp){
+        
+        Session session = sessionFactory.getCurrentSession();
+        StringBuilder sql = new StringBuilder( 2048 );
+        sql.append( "SELECT SN_TRANS_HIST.*,\n" +
+                    "         G_WORK_ORDERS.PROJECT,\n" +
+                    "         G_WORK_ORDERS.TEMPLATE_ROUTE_CODE_USED,\n" +
+                    "         G_WORK_ORDERS.TEMPLATE_ROUTE_REV_USED,\n" +
+                    "         G_WORK_ORDERS.PLANNER,\n" +
+                    "         G_WORK_ORDERS.JOBDATE,\n" +
+                    "         G_WORK_ORDERS.SCH_COMPLETE_DATE,\n" +
+                    "         G_WORK_ORDERS.WORK_ORDER_STATUS,\n" +
+                    "         (SELECT ITEM_TYPE\n" +
+                    "            FROM G_ITEM_MASTER\n" +
+                    "           WHERE     SN_TRANS_HIST.PART_NUMBER = G_ITEM_MASTER.PART_NUMBER\n" +
+                    "                 AND (G_ITEM_MASTER.BUSINESS_UNIT IN (:businessUnitList)))\n" +
+                    "             AS ITEM_TYPE,\n" +
+                    "         (SELECT NCNUMBER\n" +
+                    "            FROM NONCONFORM\n" +
+                    "           WHERE     SN_TRANS_HIST.NCSN = NONCONFORM.NCSN\n" +
+                    "                 AND (NONCONFORM.BUSINESS_UNIT IN (:businessUnitList)))\n" +
+                    "             AS GEN_NCNUMBER,\n" +
+                    "         (SELECT PRIORITY\n" +
+                    "            FROM SFE_PRIORITY\n" +
+                    "           WHERE     SN_TRANS_HIST.WORK_ORDER = SFE_PRIORITY.WORK_ORDER\n" +
+                    "                 AND (SFE_PRIORITY.BUSINESS_UNIT IN (:businessUnitList)))\n" +
+                    "             AS PRIORITY FROM SN_TRANS_HIST SN_TRANS_HIST \n" );
+        if(!isNullorEmpty(ncNumber)){
+            sql.append("  LEFT JOIN SN_TRANS_HIST_TOOLS SN_TRANS_HIST_TOOLS\n" +
+                        "             ON     (SN_TRANS_HIST.SNSN = SN_TRANS_HIST_TOOLS.SNSN)\n" +
+                        "                AND (SN_TRANS_HIST.BUSINESS_UNIT =\n" +
+                        "                         SN_TRANS_HIST_TOOLS.BUSINESS_UNIT) \n");
+        }
+        sql.append(" LEFT JOIN G_WORK_ORDERS G_WORK_ORDERS\n" +
+                    "             ON     (SN_TRANS_HIST.WORK_ORDER = G_WORK_ORDERS.WORK_ORDER)\n" +
+                    "                AND (G_WORK_ORDERS.BUSINESS_UNIT IN (:businessUnitList)) \n");
+        
+        
+        sql.append(" WHERE  1 = 1 \n");
+        if(!isNullorEmpty(serialnum)){
+            if(serialnum.contains("%") || serialnum.contains("_")){
+                sql.append(" AND (SN_TRANS_HIST.SERIALNUM like :serialnum) \n");
+            }
+            else{
+                sql.append(" AND (SN_TRANS_HIST.SERIALNUM = :serialnum) \n");
+            }
+        }
+        if(!isNullorEmpty(dateCode)){
+            if(dateCode.contains("%") || dateCode.contains("_")){
+                sql.append(" AND (SN_TRANS_HIST.DATE_CODE like :dateCode) \n");
+            }
+            else{
+                sql.append(" AND (SN_TRANS_HIST.DATE_CODE = :dateCode) \n");
+            }
+        }
+        if(!isNullorEmpty(lotCode)){
+            if(lotCode.contains("%") || lotCode.contains("_")){
+                sql.append(" AND (SN_TRANS_HIST.LOT_CODE like :lotCode) \n");
+            }
+            else{
+                sql.append(" AND (SN_TRANS_HIST.LOT_CODE = :lotCode) \n");
+            }
+        }
+        if(!isNullorEmpty(heatCode)){
+            if(heatCode.contains("%") || heatCode.contains("_")){
+                sql.append(" AND (SN_TRANS_HIST.HEAT_CODE like :heatCode) \n");
+            }
+            else{
+                sql.append(" AND (SN_TRANS_HIST.HEAT_CODE = :heatCode) \n");
+            }
+        }
+        if(!isNullorEmpty(traceCode)){
+            if(traceCode.contains("%") || traceCode.contains("_")){
+                sql.append(" AND (SN_TRANS_HIST.TRACE_CODE like :traceCode) \n");
+            }
+            else{
+                sql.append(" AND (SN_TRANS_HIST.TRACE_CODE = :traceCode) \n");
+            }
+        }
+        if(!isNullorEmpty(partNumber)){
+            if(partNumber.contains("%") || partNumber.contains("_")){
+                sql.append(" AND (SN_TRANS_HIST.PART_NUMBER like :partNumber) \n");
+            }
+            else{
+                sql.append(" AND (SN_TRANS_HIST.PART_NUMBER = :partNumber) \n");
+            }
+        }
+        if(!isNullorEmpty(operator)){
+            if(operator.contains("%") || operator.contains("_")){
+                sql.append(" AND (SN_TRANS_HIST.OPERATOR like :operator) \n");
+            }
+            else{
+                sql.append(" AND (SN_TRANS_HIST.OPERATOR = :operator) \n");
+            }
+        }
+        if(!isNullorEmpty(operation)){
+            if(operation.contains("%") || workOrder.contains("_")){
+                sql.append(" AND (SN_TRANS_HIST.OPERATION like :operation) \n");
+            }
+            else{
+                sql.append(" AND (SN_TRANS_HIST.OPERATION = :operation) \n");
+            }
+        }   
+        if(stepOrder != null && stepOrder > 0){
+            sql.append(" AND (SN_TRANS_HIST.STEP_ORDER = :stepOrder) \n");
+        }
+        if(subStepOrder != null && subStepOrder > 0){
+            sql.append(" AND (SN_TRANS_HIST.STEP_ORDER_SUB = :stepOrderSub) \n");
+        }
+        if(!isNullorEmpty(opControlInsp)){
+            sql.append(" AND (SN_TRANS_HIST.OP_CONTROL_INSPECTION = :opControlInsp) \n");
+        }
+        if(!isNullorEmpty(opControlManuf)){
+            sql.append(" AND (SN_TRANS_HIST.OP_CONTROL_MANUFACTURING = :opControlManuf) \n");
+        }
+        if(!isNullorEmpty(opControlOsp)){
+            sql.append(" AND (SN_TRANS_HIST.OP_CONTROL_OSP = :opControlOsp) \n");
+        }
+        if(!isNullorEmpty(nextOperationCode)){
+            sql.append(" AND (SN_TRANS_HIST.NEXT_OPERATION = :nextOperationCode) \n");
+        }
+        if(nextOpStepOrder != null && nextOpStepOrder > 0){
+            sql.append(" AND (SN_TRANS_HIST.NEXT_OPERATION_STEP_ORDER = :nextOpStepOrder) \n");
+        }
+        if(nextOpSubStepOrder != null && nextOpSubStepOrder > 0){
+            sql.append(" AND (SN_TRANS_HIST.NEXT_OPERATION_STEP_ORDER_SUB = :nextOpSubStepOrder) \n");
+        }
+        if(snsn != null && snsn > 0){
+            sql.append(" AND (SN_TRANS_HIST.SNSN = :snsn) \n");
+        }
+        if(defectQty != null && defectQty > 0){
+            sql.append(" AND (SN_TRANS_HIST.DEFECT_QTY = :defectQty) \n");
+        }
+        if(!isNullorEmpty(designate)){
+            if(designate.contains("%") || designate.contains("_")){
+                sql.append(" AND (SN_TRANS_HIST.DESIGNATE like :designate) \n");
+            }
+            else{
+                sql.append(" AND (SN_TRANS_HIST.DESIGNATE = :designate) \n");
+            }
+        }
+        if(!isNullorEmpty(component)){
+            if(component.contains("%") || component.contains("_")){
+                sql.append(" AND (SN_TRANS_HIST.COMPONENT like :component) \n");
+            }
+            else{
+                sql.append(" AND (SN_TRANS_HIST.COMPONENT = :component) \n");
+            }
+        }
+        if(!isNullorEmpty(operatorResp)){
+            if(operatorResp.contains("%") || operatorResp.contains("_")){
+                sql.append(" AND (SN_TRANS_HIST.OPERRESP like :operatorResp) \n");
+            }
+            else{
+                sql.append(" AND (SN_TRANS_HIST.OPERRESP = :operatorResp) \n");
+            }
+        }
+        if(!isNullorEmpty(supplier)){
+            if(supplier.contains("%") || supplier.contains("_")){
+                sql.append(" AND (SN_TRANS_HIST.COMPVEND like :supplier) \n");
+            }
+            else{
+                sql.append(" AND (SN_TRANS_HIST.COMPVEND = :supplier) \n");
+            }
+        }
+        if(!isNullorEmpty(siteCode)){
+            if(siteCode.contains("%") || siteCode.contains("_")){
+                sql.append(" AND (SN_TRANS_HIST.SITE_CODE like :siteCode) \n");
+            }
+            else{
+                sql.append(" AND (SN_TRANS_HIST.SITE_CODE = :siteCode) \n");
+            }
+        }
+        if(!isNullorEmpty(workOrder)){
+            if(workOrder.contains("%") || workOrder.contains("_")){
+                sql.append(" AND (SN_TRANS_HIST.WORK_ORDER like :workOrder) \n");
+            }
+            else{
+                sql.append(" AND (SN_TRANS_HIST.WORK_ORDER = :workOrder) \n");
+            }
+        }
+        if(!isNullorEmpty(prevWorkOrder)){
+            if(prevWorkOrder.contains("%") || prevWorkOrder.contains("_")){
+                sql.append(" AND (SN_TRANS_HIST.PREV_WORK_ORDER like :prevWorkOrder) \n");
+            }
+            else{
+                sql.append(" AND (SN_TRANS_HIST.PREV_WORK_ORDER = :prevWorkOrder) \n");
+            }
+        }
+        if(!isNullorEmpty(partRev)){
+            if(partRev.contains("%") || partRev.contains("_")){
+                sql.append(" AND (SN_TRANS_HIST.PART_REV like :partRev) \n");
+            }
+            else{
+                sql.append(" AND (SN_TRANS_HIST.PART_REV = :partRev) \n");
+            }
+        }
+        if(!isNullorEmpty(inspectPartRev)){
+            if(inspectPartRev.contains("%") || inspectPartRev.contains("_")){
+                sql.append(" AND (SN_TRANS_HIST.INSPECT_PART_REVISION like :inspectPartRev) \n");
+            }
+            else{
+                sql.append(" AND (SN_TRANS_HIST.INSPECT_PART_REVISION = :inspectPartRev) \n");
+            }
+        }
+        if(!isNullorEmpty(workCenter)){
+            if(workCenter.contains("%") || workCenter.contains("_")){
+                sql.append(" AND (SN_TRANS_HIST.WORK_CENTER like :workCenter) \n");
+            }
+            else{
+                sql.append(" AND (SN_TRANS_HIST.WORK_CENTER = :workCenter) \n");
+            }
+        }
+        if(!isNullorEmpty(factoryCode)){
+            if(factoryCode.contains("%") || factoryCode.contains("_")){
+                sql.append(" AND (SN_TRANS_HIST.FACTORY_CODE like :factoryCode) \n");
+            }
+            else{
+                sql.append(" AND (SN_TRANS_HIST.FACTORY_CODE = :factoryCode) \n");
+            }
+        }
+        if(!isNullorEmpty(locateCode)){
+            if(locateCode.contains("%") || locateCode.contains("_")){
+                sql.append(" AND (SN_TRANS_HIST.LOCATE_CODE like :locateCode) \n");
+            }
+            else{
+                sql.append(" AND (SN_TRANS_HIST.LOCATE_CODE = :locateCode) \n");
+            }
+        }
+        if(!isNullorEmpty(priority)){
+            sql.append(" AND (G_WORK_ORDERS.WORK_ORDER IN\n" +
+                        "                  (SELECT WORK_ORDER\n" +
+                        "                     FROM SFE_PRIORITY\n" +
+                        "                    WHERE     (SFE_PRIORITY.PRIORITY = :priority)\n" +
+                        "                          AND (SFE_PRIORITY.BUSINESS_UNIT = 'ORA'))) \n");
+        }
+        if(!isNullorEmpty(workOrderStatus)){
+            sql.append(" AND (G_WORK_ORDERS.WORK_ORDER_STATUS = :workOrderStatus) \n");
+        }
+        if(!isNullorEmpty(project)){
+            if(project.contains("%") || project.contains("_")){
+                sql.append(" AND (G_WORK_ORDERS.PROJECT like :project) \n");
+            }
+            else{
+                sql.append(" AND (G_WORK_ORDERS.PROJECT = :project) \n");
+            }
+        }
+        if(!isNullorEmpty(routeTempUsed)){
+            if(routeTempUsed.contains("%") || routeTempUsed.contains("_")){
+                sql.append(" AND (G_WORK_ORDERS.TEMPLATE_ROUTE_CODE_USED like :routeTempUsed) \n");
+            }
+            else{
+                sql.append(" AND (G_WORK_ORDERS.TEMPLATE_ROUTE_CODE_USED = :routeTempUsed) \n");
+            }
+        }
+        if(!isNull(routeTempRev) && routeTempRev > 0){
+           sql.append(" AND (G_WORK_ORDERS.TEMPLATE_ROUTE_REV_USED = :routeTempRev) \n");
+        }
+        if(!isNullorEmpty(planner)){
+            if(planner.contains("%") || planner.contains("_")){
+                sql.append(" AND (G_WORK_ORDERS.PLANNER like :planner) \n");
+            }
+            else{
+                sql.append(" AND (G_WORK_ORDERS.PLANNER = :planner) \n");
+            }
+        }
+        if(!isNull(opDatetimeFrom)){
+            sql.append(" AND (SN_TRANS_HIST.OPDATETIME >= :opDatetimeFrom) \n");
+        }
+        if(!isNull(opDatetimeTo)){
+            sql.append(" AND (SN_TRANS_HIST.OPDATETIME <= :opDatetimeTo) \n");
+        }
+        if(!isNull(dateReleasedFrom)){
+            sql.append(" AND (G_WORK_ORDERS.JOBDATE >= :dateReleasedFrom) \n");
+        }
+        if(!isNull(dateReleasedTo)){
+            sql.append(" AND (G_WORK_ORDERS.JOBDATE <= :dateReleasedTo) \n");
+        }
+        if(!isNull(schedCompDateFrom)){
+            sql.append(" AND (G_WORK_ORDERS.SCH_COMPLETE_DATE >= :schedCompDateFrom) \n");
+        }
+        if(!isNull(schedCompDateTo)){
+            sql.append(" AND (G_WORK_ORDERS.SCH_COMPLETE_DATE <= :schedCompDateTo) \n");
+        }
+        if(!isNullorEmpty(toolNumber)){
+            if(toolNumber.contains("%") || toolNumber.contains("_")){
+                sql.append(" AND (SN_TRANS_HIST_TOOLS.TOOL_NUM like :toolNumber) \n");
+            }
+            else{
+                sql.append(" AND (SN_TRANS_HIST_TOOLS.TOOL_NUM = :toolNumber) \n");
+            }
+        }
+        
+
+        sql.append(" AND (SN_TRANS_HIST.BUSINESS_UNIT = :businessUnit) \n");
+        sql.append(" AND (SN_TRANS_HIST.R_STATUS = :rStatus) ORDER BY SN_TRANS_HIST.SERIALNUM,\n" +
+                    "         SN_TRANS_HIST.PART_NUMBER,\n" +
+                    "         SN_TRANS_HIST.OPDATETIME \n");
+        NativeQuery query = session.createNativeQuery(sql.toString());
+        query.setParameter("businessUnit", businessUnit);
+        query.setParameterList("businessUnitList", businessUnitList);
+        if(!isNullorEmpty(serialnum)){
+            query.setParameter("serialnum", serialnum);
+        }
+        if(!isNullorEmpty(heatCode)){
+            query.setParameter("heatCode", heatCode);
+        }
+        if(!isNullorEmpty(dateCode)){
+            query.setParameter("dateCode", dateCode);
+        }
+        if(!isNullorEmpty(lotCode)){
+            query.setParameter("lotCode", lotCode);
+        }
+        if(!isNullorEmpty(traceCode)){
+            query.setParameter("traceCode", traceCode);
+        }
+        if(!isNullorEmpty(partNumber)){
+            query.setParameter("partNumber", partNumber);
+        }
+        if(!isNullorEmpty(operator)){
+            query.setParameter("operator", operator);
+        }
+        if(!isNullorEmpty(operation)){
+            query.setParameter("operation", operation);
+        }
+        if(!isNull(stepOrder) && stepOrder >0){
+            query.setParameter("stepOrder", stepOrder);
+        }
+        if(!isNull(subStepOrder) && subStepOrder>0){
+            query.setParameter("subStepOrder", subStepOrder);
+        }
+        if(!isNullorEmpty(opControlInsp)){
+            query.setParameter("opControlInsp", opControlInsp);
+        }
+        if(!isNullorEmpty(opControlManuf)){
+            query.setParameter("opControlManuf", opControlManuf);
+        }
+        if(!isNullorEmpty(opControlOsp)){
+            query.setParameter("opControlOsp", opControlOsp);
+        }     
+        if(!isNullorEmpty(nextOperationCode)){
+            query.setParameter("nextOperationCode", nextOperationCode);
+        } 
+        if(!isNull(nextOpStepOrder) && nextOpStepOrder > 0){
+            query.setParameter("nextOpStepOrder", nextOpStepOrder);
+        } 
+        if(!isNull(nextOpSubStepOrder) && nextOpSubStepOrder > 0){
+            query.setParameter("nextOpSubStepOrder", nextOpSubStepOrder);
+        } 
+        if(!isNull(snsn) && snsn > 0){
+            query.setParameter("snsn", snsn);
+        }
+        if(!isNull(defectQty) && defectQty > 0){
+            query.setParameter("defectQty", defectQty);
+        }
+        if(!isNullorEmpty(designate)){
+            query.setParameter("designate", designate);
+        }
+        if(!isNullorEmpty(component)){
+            query.setParameter("component", component);
+        }
+        if(!isNullorEmpty(operatorResp)){
+            query.setParameter("operatorResp", operatorResp);
+        }
+        if(!isNullorEmpty(workCenter)){
+            query.setParameter("workCenter", workCenter);
+        }
+        if(!isNullorEmpty(supplier)){
+            query.setParameter("supplier", supplier);
+        }
+        if(!isNullorEmpty(siteCode)){
+            query.setParameter("siteCode", siteCode);
+        }
+        if(!isNullorEmpty(workOrder)){
+            query.setParameter("project", project);
+        }
+        if(!isNullorEmpty(prevWorkOrder)){
+            query.setParameter("prevWorkOrder", prevWorkOrder);
+        }
+        if(!isNullorEmpty(partRev)){
+            query.setParameter("partRev", partRev);
+        }
+        if(!isNullorEmpty(inspectPartRev)){
+            query.setParameter("inspectPartRev", inspectPartRev);
+        }
+        if(!isNullorEmpty(workCenter)){
+            query.setParameter("workCenter", workCenter);
+        }
+        if(!isNullorEmpty(factoryCode)){
+            query.setParameter("factoryCode", factoryCode);
+        }
+        if(!isNullorEmpty(locateCode)){
+            query.setParameter("locateCode", locateCode);
+        }
+        if(!isNullorEmpty(priority)){
+            query.setParameter("priority", priority);
+        }
+        if(!isNullorEmpty(workOrderStatus)){
+            query.setParameter("workOrderStatus", workOrderStatus);
+        }
+        if(!isNullorEmpty(project)){
+            query.setParameter("project", project);
+        }
+        if(!isNullorEmpty(routeTempUsed)){
+            query.setParameter("routeTempUsed", routeTempUsed);
+        }
+        if(!isNull(routeTempRev) && routeTempRev > 0){
+            query.setParameter("routeTempRev", routeTempRev);
+        }
+        if(!isNullorEmpty(planner)){
+            query.setParameter("planner", planner);
+        }
+        if(!isNull(opDatetimeFrom)){
+            query.setParameter("opDatetimeFrom", opDatetimeFrom);
+        }
+        if(!isNull(opDatetimeTo)){
+            query.setParameter("opDatetimeTo", opDatetimeTo);
+        }
+        if(!isNull(dateReleasedFrom)){
+            query.setParameter("dateReleasedFrom", dateReleasedFrom);
+        }
+        if(!isNull(dateReleasedTo)){
+            query.setParameter("dateReleasedTo", dateReleasedTo);
+        }
+        if(!isNull(schedCompDateFrom)){
+            query.setParameter("schedCompDateFrom", schedCompDateFrom);
+        }
+        if(!isNull(schedCompDateTo)){
+            query.setParameter("schedCompDateTo", schedCompDateTo);
+        }
+        query.setParameter("rStatus", rStatus);
+        
+        List<Object[]> qlist = query.list();
+        TraceElemTransactionsQueryResponseDTO response = new TraceElemTransactionsQueryResponseDTO();
+        List<TraceElemTransactionsQueryResponseObj> traceElementTransactionsList = new ArrayList();
+        for(Object[] element: qlist){
+            TraceElemTransactionsQueryResponseObj record =  new TraceElemTransactionsQueryResponseObj(element);
+            traceElementTransactionsList.add(record);
+        }
+        response.setTraceElementTransactionsList(traceElementTransactionsList);
+        return response;
     }
 }
