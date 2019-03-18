@@ -5795,6 +5795,25 @@ public class TestCases {
 		sM_REQ_481.logout();
 		TestEnd();
 	}
+	
+	
+	@Test(alwaysRun = true)
+	public void NC_Type_Creation(Method method) {
+
+		TestStart(method.getName());
+		NC_Type_Creation nC_Type_Creation = new NC_Type_Creation(obj);
+		nC_Type_Creation.login();
+		for (int i = 0; i < nC_Type_Creation.iterationCount.size(); i++) {
+			
+			nC_Type_Creation.dataRowNo = Integer.parseInt(nC_Type_Creation.iterationCount.get(i).toString());
+			nC_Type_Creation.testStepInfo(
+					"################################DataSet: " + (i + 1) + "################################");
+			nC_Type_Creation.nC_Type_Creation();
+		}
+		obj.testFailure = nC_Type_Creation.testFailure;
+		nC_Type_Creation.logout();
+		TestEnd();
+	}
 
 @Test(alwaysRun = true)
 public void SM_REQ_945(Method method) {
