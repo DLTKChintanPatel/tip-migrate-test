@@ -1,4 +1,4 @@
-// LINT_TAG 4B96EA1C1D7A00D33C3161BB19E0FEE5C444E8832CD5BF43729FC09F62D20F1
+// LINT_TAG B089C8D50B938E87DA85EC61CA2E2C564E5F21DD50F7E3A3BFE32EC2CEBE87F8
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -5817,8 +5817,8 @@ class DataService {
     getgtMasterPreventiveMaintenance(params) {
         return this.doPut("gt/getGtPreventMaintenance", params);
     }
-    getgtMasterStnRelation(params) {
-        return this.doPut("gt/getGtStnRelation", params);
+    getgtMasterStnToolRelation(params) {
+        return this.doPut("gt/getGtStdUsed", params);
     }
     getgtMasterTestStation(params) {
         return this.doPut("gt/getGtTstStation", params);
@@ -5867,6 +5867,10 @@ class DataService {
     }
     saveAndUpdateGtTstStation(params) {
         return this.doPut('gt/saveAndUpdateGtTstStation', params);
+    }
+
+    saveAndUpdareGtStdUsed(params) {
+        return this.doPut('gt/saveAndUpdareGtStdUsed', params);
     }
 
     getDmDocumentHistoryList(params) {
