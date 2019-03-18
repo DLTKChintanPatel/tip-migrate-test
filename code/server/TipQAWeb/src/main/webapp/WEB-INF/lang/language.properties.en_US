@@ -7065,6 +7065,7 @@ N_STOCK_NUMBER = N. Stock Number
 TOOL_LIMITATION_CODE = Tool Limitation Code
 DATE_OF_INVENTORY = Date of Inventory
 AUTHORIZING_DOCUMENT_NO = Authorizing Document Number
+INVENTORY_AUTHORIZING_DOCUMENT = Inventory Authorizing Document
 DATE_OF_AUTHORIZING_DOCUMENT = Date of Authorizing Document
 CALIBRATION_DUE_DATE_STATUS = Calibration Due Date Status
 RECALCULATED_CALIBRATION_STATUS_DATE = Recalculate Calibration Status Date
