@@ -3,6 +3,8 @@ package pages.NonconformanceModule.Nonconformance;
 import java.util.ArrayList;
 import java.util.List;
 
+import org.apache.commons.collections4.functors.CatchAndRethrowClosure;
+import org.hamcrest.core.IsNull;
 import org.openqa.selenium.By;
 import org.openqa.selenium.JavascriptExecutor;
 import org.openqa.selenium.Keys;
@@ -83,6 +85,9 @@ public class Nonconformance extends ApplicationKeywords {
 	private static final String popupAcLogin = "Ac login Pop up Xpath#xpath=//div[contains(text(),'A duplicate Supplier')]";
 	private static final String popupOkAcLogin = "Ac login Pop up Ok button Xpath#xpath=//button[@class='btn btn-primary ng-scope ng-isolate-scope']";
 
+	private static final String correctiveActionPopUp="Checking for the pop up #xpath=//div[@class='modal-content']//div[@class='modal-body ng-binding' and normalize-space()='Corrective Action required and found empty for letter: A']";
+	private static final String correctiveActionPopupAlert="Selcting ok button #xpath=//div[@id='warningMessNcCause']//div[@class='modal-footer']//button[@title='Ok']//div[text()='Ok']";
+	
 	//////////////////
 	String Nc_number;
 	String value;
@@ -331,14 +336,22 @@ public class Nonconformance extends ApplicationKeywords {
 
 	public void verifyFieldsDisabled(String id) {
 		try {
-			String fieldXpath = "Field#xpath=//input[@id='" + id + "']";
+			String fieldXpath = "Field #xpath=//input[@id='"+id+"']";
 			String getAttributeField = getAttributeValue(fieldXpath, "readonly");
+			
 
-			if (getAttributeField.equals("true") || getAttributeField.equals("readonly")) {
+			if (getAttributeField.isEmpty() || getAttributeField.equals("null")) {
+				
 				testStepPassed("The field is disabled");
-			} else
+			} 
+			else if (getAttributeField.contains("readonly") || getAttributeField.contains("true")) {
 				testStepFailed("The field is not disabled");
-
+				
+			}
+			
+			else {
+				testStepFailed("The field is not disabled");
+			}
 		} catch (Exception e) {
 			testStepFailed(e.getMessage());
 		}
@@ -594,7 +607,7 @@ public class Nonconformance extends ApplicationKeywords {
 	public void isReadOnly(String id, String field) {
 		try {
 			WebElement e = driver.findElementByXPath("//input[@id='" + id + "']");
-			if (e.getAttribute("readOnly").contains("true"))
+			if (e.getAttribute("readonly").contains("true"))
 				// if(!e.isEnabled())
 				testStepPassed(field + " field is read only ");
 			else
@@ -1103,10 +1116,12 @@ public class Nonconformance extends ApplicationKeywords {
 			clickOn(addbutton);
 			waitTime(3);
 			clickOnNonconformanceExistingRow(headerName, expectedResult, id);
-			// clickOn(PopOkbutton);
+			waitTime(4);
+			//clickOn(PopOkbutton);
 
 		} catch (Exception e) {
 			e.printStackTrace();
+			testStepFailed("nCAddtionCheckWithLogin method failed");
 		}
 	}
 
@@ -1118,7 +1133,7 @@ public class Nonconformance extends ApplicationKeywords {
 			typeIn(quantitylot, "1");
 			clickOn(NC_save);
 
-			waitTime(10);
+			waitTime(6);
 			if (isElementDisplayed(modalId)) {
 
 				System.out.println("Modal box is present and saved");
@@ -1131,26 +1146,11 @@ public class Nonconformance extends ApplicationKeywords {
 				testStepFailed("No modal box present");
 			}
 
-			/*
-			 * if(isElementDisplayed("#xpath=//label[@title='Not Traceable']")) {
-			 * if(driver.findElement(By.
-			 * xpath("//div[@class='modal-content']//div[@class='col-sm-12 '][3]/input")).
-			 * isSelected()) {
-			 */
-
-			/*
-			 * }
-			 * 
-			 * else { driver.findElement(By.
-			 * xpath("//div[@class='modal-content']//div[@class='col-sm-12 '][3]/input")).
-			 * click(); clickOn(Nc_confirmation_save); }
-			 * 
-			 * 
-			 * }
-			 */
+		
 
 		} catch (Exception e) {
-			e.printStackTrace();
+			
+			testStepFailed("identification method failed");
 		}
 	}
 
@@ -1891,6 +1891,7 @@ public void filterrevert (String filtername,String username, String password,Str
 			public void enterTab() {
 				try {
 					clickOn(Releasenumber_txt);
+				
 					
 					WebElement webElement = driver.findElement(By.xpath("//input[@id='releaseNum']"));
 					webElement.sendKeys(Keys.TAB);
@@ -1902,28 +1903,9 @@ public void filterrevert (String filtername,String username, String password,Str
 				
 					
 				}
-			public void readbleAutoPopulate(String value) {
-				
-				
-				try {
-					
-					String id="id's of each readble text box #xpath=//input[@id='"+value+"']";
-					testStepInfo(id);
-					
-				} catch (Exception e) {
-					e.printStackTrace();
-				}
-			}
 			
-			public void editable_check() {
-				try {
-					
-					
-				} catch (Exception e) {
-					e.printStackTrace();
-				}
-			}
 			
+		
 
 
 	public void ncTypeAdditionP(String ncName, String value1, String value2) {
@@ -2199,7 +2181,8 @@ public void filterrevert (String filtername,String username, String password,Str
 				testStepInfo(buttonName + " button not present");
 			}
 		} catch (Exception e) {
-			e.printStackTrace();
+			
+			testStepFailed("ncActionButtons method failed");
 		}
 
 	}
@@ -2393,5 +2376,397 @@ public void filterrevert (String filtername,String username, String password,Str
 			e.printStackTrace();
 		}
 	}
+	
+	
 
+	
+	public void relaseNumber() {
+		try {
+			
+			clickOn(Releasenumber_txt);
+			clearEditBox(Releasenumber_txt);
+			String a="select #xpath=//input[@id='releaseNum' and contains(@class,'ng-empty')]";
+			
+			if(isElementPresent(a)) {
+				testStepInfo("The release number is empty");
+				testStepPassed("Release number field is empty");
+			}
+			else {
+				testStepFailed("Release number field is not empty");
+			}
+			identification();
+			
+			
+			
+		} catch (Exception e) {
+			e.printStackTrace();
+		}
+	}
+	
+	public void queryPoNumber(String headerNameNC, String expectedResultNC, String idNC) {
+		try {
+			clickOn(PO_number_field_Overflow_in_NonConfirmance);
+			clickOn(query);
+
+			List<WebElement> rowcount = driver.findElements(By.xpath(
+					"//table[@class='dx-datagrid-table dx-datagrid-table-fixed']//tr[contains(@class,'dx-data-row')]"));
+			int countrows = rowcount.size();
+
+			if (countrows > 0) {
+				clickOnNonConformanceExistingRow(headerNameNC, expectedResultNC, idNC);
+				clickOn(queryOkbuton);
+			}
+
+			else {
+				testStepFailed("No data to select");
+			}
+
+
+		} catch (Exception e) {
+			e.printStackTrace();
+		}
+	}
+	public void codeUsageCheck() {
+		try {
+			
+			String usage="Selecitng the checkbox #xpath=//label[text()='Corrective Action']//parent::div//input";
+			
+			if (isCheckBoxSelected(usage)) {
+				
+				testStepInfo("Checkbox is selected");
+				
+			} else {
+				clickOn(usage);
+				testStepInfo("CheckBox is selected");
+
+			}
+		} catch (Exception e) {
+			e.printStackTrace();
+		}
+	}
+	
+	
+	
+	public void codeUsageUnCheck() {
+		try {
+			
+			String usage="Selecitng the checkbox #xpath=//label[text()='Corrective Action']//parent::div//input[contains(@class,'ng-not-empty')]";
+			
+			if (isElementDisplayed(usage)) {
+				clickOn(usage);
+				testStepInfo("Checkbox is Unselected");
+				testStepPassed("Checkbox is deselected");
+				
+			} else {
+				testStepInfo("CheckBox is selected");
+				testStepFailed("CheckBox is not deselected");
+
+			}
+		} catch (Exception e) {
+			e.printStackTrace();
+		}
+	}
+	
+	public void popUpCheck() {
+		try {
+			if (isElementDisplayed(correctiveActionPopUp)) {
+				clickOn(correctiveActionPopupAlert);
+				testStepPassed("Pop up is visible and the corrective action is red borderd");
+			} else {
+
+				testStepInfo("No pop up occurs");
+				testStepFailed("No alert and it is not highlighted in red border");
+			}
+		} catch (Exception e) {
+			e.printStackTrace();
+		}
+	}
+	
+	public void ncType_ForcecodeUsageMenuOptions(String values) {
+		try {
+			String button="Selecting the buttons #xpath=//button[@class='btn' and @title='"+values+"']";
+			clickOn(button);
+			
+		} catch (Exception e) {
+			e.printStackTrace();
+		}
+	}
+	
+	public void clickOnCreateNcSubButton(String btnName) {
+		try {
+		String btn = "Button xpath#xpath=//button[@class='btn btn-default']//span[@class='glyphicon glyphicon-"+btnName+"']";
+		 
+		if (isElementPresent(btn)) {
+			testStepInfo("Button is present");
+			clickOn(btn);
+			
+		} else {
+			testStepInfo("Button is not present");
+
+		}
+		
+
+	}catch (Exception e) {
+		
+		testStepFailed("clickOnCreateNcSubButton Method failed");
+	}
+
+
+}
+	
+	public void attachementLinkbutton() {
+		try {
+			String attachment_link="Selcting link button #xpath=//div[@id='NCCauseParentId']/div[contains(@class,'ng-not-empty')]/div[9]/tipqaui[1]/div[1]/div[2]/div[1]/attachmentbar[1]/div[1]/div[1]/button";
+			clickOn(attachment_link);
+			
+		} catch (Exception e) {
+			e.printStackTrace();
+		}
+	}
+	
+	
+	public void uploadAttachment(String option, String fieldValue) {
+		String radioButton = "" + option + " radio Button name#xpath=//div[@id='pageContent']//div[@class='btn-group dropdown open']//label[normalize-space(text()) ='" + option + "']/preceding-sibling::input[@type='radio']";
+		String okButton = "" + fieldValue + " button#xpath=//div[@class='btn-group dropdown open']//fieldset//button[contains(text(),'" + fieldValue + "')]";
+		String configButton = " Configuration button#xpath=//div[@id='homeScreenComments']/parent::fieldset//button[@id='attachment-management' and @title='Maintain Attachments']";
+
+		try {
+			clickOn(configButton);
+			clickOn(radioButton);
+			clickOn(okButton);
+			String currentDirectory = System.getProperty("user.dir");
+			Process p = Runtime.getRuntime().exec("" + currentDirectory + "\\AutoIt\\fileupload.exe" + " " + currentDirectory + "\\ToUpload\\Automation Test.txt");
+			p.waitFor();
+			//clickOn(yesButton);
+		} catch (Exception e) {
+			e.printStackTrace();
+		}
+
+	}
+
+	public void verifyFileMayInsert(String fileName) {
+
+		String fileSource = "" + fileName + " file#xpath=//button[contains(@title,'" + fileName + "')]";
+		if (isElementPresent(fileSource)) {
+			testStepPassed(fileName + " file is inserted");
+		} else {
+			testStepFailed(fileName + " file is not inserted");
+
+		}
+	}
+
+	public void multipleLetterDiscrepency() {
+		try {
+			
+			createNcTypeIn("defectQty", "1");
+			createNcTypeIn("lineQty", "2");
+			clickOnDropdownBox("disposition");
+			selectDropdownValueinNonconformance("disposition", "A - accept");
+			clickOnDropdownBox("defectLocation");
+			selectDropdownValueinNonconformance("defectLocation", "DEF ERP LOC");
+			clickOnDropdownBox("processCode");
+			selectDropdownValueinNonconformance("processCode", "NO AM - ");
+			selectDropdownValueinNonconformance("causeCode", "CA - Cause Code");
+			String NC_dec="type in in nc_Desc #xpath=//textarea[@id='ncDesc']";
+			typeIn(NC_dec, "Test");
+			
+		} catch (Exception e) {
+			
+			testStepFailed("multipleLetterDiscrepency method failed");
+		}
+	}
+	
+	public void taskPlanningCheckBox() {
+		try {
+			
+			String checkBox="Checkbox in discrepancy tab #xpath=//input[@id='detailTaskPlanReq']";
+			
+			if (isElementDisplayed(checkBox)) {
+				testStepInfo("Check Box is available");
+				testStepPassed("CheckBox is available");
+				if (isCheckBoxSelected(checkBox)) {
+					testStepInfo("Check Box is selected");
+					testStepPassed("CheckBox is selected");
+					
+				} else {
+					clickOn(checkBox);
+					} 
+			
+			}
+			else
+			{
+				testStepFailed("No checkBox is available");
+			}
+			
+		} catch (Exception e) {
+			e.printStackTrace();
+		}
+	}
+	
+	public void taskPlanningUnCheckBox() {
+		try {
+			
+			String checkBox="Checkbox in discrepancy tab #xpath=//input[@id='detailTaskPlanReq']";
+			
+			if (!isCheckBoxSelected(checkBox)) {
+				
+				testStepInfo("Check Box is selected");
+				testStepFailed("CheckBox is selected");
+				
+			} else {
+				clickOn(checkBox);
+				testStepInfo("CheckBox is not selected");
+				testStepPassed("Check Box is not selected");
+
+			}
+			
+		} catch (Exception e) {
+			
+			testStepFailed("taskPlanningUnCheckBox method failed");
+		}
+	}
+	
+	public void readOnlySpr(String option,String fieldValue) {
+		try {
+			
+		
+			WebElement e = driver.findElement(By.xpath("//div[@id='NCCauseParentId']/div[contains(@class,'ng-not-empty')]/div[9]/tipqaui[1]/div[1]/div[2]/div[1]/attachmentbar[1]/div[1]/div[1]/button"));
+			System.out.println(e);
+			if (e.getAttribute("disabled").contains("true") || e == null) {
+				
+				testStepInfo("Field is read only");
+				testStepFailed(" field is read only ");
+			}
+			else
+			{
+				attachementLinkbutton();
+				uploadAttachment(option, fieldValue);
+				verifyFileMayInsert(fileName);
+			}
+
+		} catch (Exception e) {
+
+			e.printStackTrace();
+			testStepFailed("readOnlySpr method failed");
+		}
+				
+			
+			
+		
+	}
+	
+	public void nC_Type_Creation(String checkboxname) {
+		
+		try {
+			clickOnSideTab("Nonconformance");
+			clickOnAccessControlTab(" NC Type Setup ");
+			verifyDataNotInGrid("NC Type", "VR", "ncTypeListGridContainer");
+			clickOnConfigurationButton("New", "pageContent");
+			enterNC_Type("NC Type", "VM");
+			enterNC_Type("Description", "NCtype Indium");
+		
+          		  String ele ="Checkbox in nctype#xpath=//label[normalize-space()='" +checkboxname+ "']/..//input[@type='checkbox']";
+          	String val=	  findWebElement(ele).getAttribute("class");
+          		  if(val.contains("not")) {
+          			  testStepPassed("Check box is selected");        			  
+          		  }
+          		  else {
+          			  clickOn(ele);
+          			  testStepPassed("it is unselected so i am checking");
+          		  }
+          		  
+          		  
+          	
+          
+			clickOnConfigurationButton("Save", "pageContent");
+
+
+		}catch (Exception e) {
+			testStepFailed("nc type method failed");
+		}
+			
+	}
+	
+		public void enterNC_Type(String fieldName, String value) {
+			try {
+				String textEnter = "" + fieldName + " Tab name#xpath=//label[text()='"+fieldName+"']/../following-sibling::div//input[@id='ncTypeFld']";
+				
+				
+				clickOn(textEnter);
+				typeIn(textEnter, value);
+				String txt_value = driver.findElement(By.xpath("//label[text()='" + fieldName + "']/../following-sibling::div//input[@id='ncTypeFld']"))
+						.getAttribute("value");
+				if (txt_value.equalsIgnoreCase(value)) {
+					testStepPassed("Successfully text entered in '" + fieldName + "' ");
+
+				} else {
+					testStepFailed("Not entered data in '" + fieldName + "' field");
+				}
+			} catch (Exception e) {
+				e.printStackTrace();
+			}
+
+		}
+		
+		public void verifyDataNotInGrid(String headerName, String expectedResult, String id) {
+			//String columnField = null;
+			String actualResult = null;
+			String table = "Table#xpath=//div[@id='"+id+"']";
+			try {
+				int coloumnheaderIndex = getTableColumnIndexs(id, table, tableHeader, headerName);
+				int rowindex = getTableRowIndexs(id, tableHeader, headerName,expectedResult);
+				List<WebElement> tableRows = getTableRows(table, tableRow);
+				if(!tableRows.isEmpty()) {
+					for (WebElement tableRow : tableRows) {
+						//columnField = " Column#xpath=//div[@id='"+id+"']//tr[contains(@class,'dx-data-row')]["+rowindex+"]//td["+coloumnheaderIndex+"]";
+						actualResult = tableRow.findElement(By.xpath("//div[@id='"+id+"']//tr[contains(@class,'dx-data-row')]["+rowindex+"]//td["+coloumnheaderIndex+"]")).getText();
+						if(actualResult.equals("")) {
+
+							testStepPassed("Canceled data not present in grid containing table successfully");
+						}
+						else {
+							testStepFailed("Canceled data present in grid containing table");
+						}
+
+					}
+				}
+			}
+			catch(Exception e) {
+				e.printStackTrace();
+			}
+		}
+		
+		public void clickOnStatusCheckBox(String checkboxText) {
+			try {
+					String btn_tabName = "Tab name#xpath=//div[@class='col-md-5']//label[text()='"+checkboxText+"']//..//input";
+					if(!isCheckBoxSelected(btn_tabName)) {
+						
+					clickOn(btn_tabName);
+					testStepInfo("checkbox is clicked");
+					}else {
+						
+						testStepInfo("Checkbox is already selected");
+					}
+			
+		}catch(Exception e) {
+			e.getMessage();
+			
+		}
+			
+			
+		}
+		
+		public void delete_Created_NC_Type() {
+			try {
+				clickOnSideTab("Nonconformance");
+				clickOnAccessControlTab(" NC Type Setup ");
+				clickOnTab("NC Type List");
+				verifyDataAddedInGrid("NC Type","VR", "ncTypeListGridContainer");
+				clickOnConfigurationButton("Delete", "pageContent");
+				
+				
+			} catch (Exception e) {
+				testStepFailed("delete_Created_NC_Type method failed");
+			}
+		}
 }

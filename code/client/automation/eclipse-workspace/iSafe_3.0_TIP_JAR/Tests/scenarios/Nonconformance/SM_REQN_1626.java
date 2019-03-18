@@ -28,7 +28,7 @@ public class SM_REQN_1626 extends ApplicationKeywords {
 
 	}
 
-	public void SM_REQN_1626() {
+	public void sM_REQN_1626() {
 		obj.driver = driver;
 		accessControl = new AccessControl(obj);
 		setup = new Setup(obj); 

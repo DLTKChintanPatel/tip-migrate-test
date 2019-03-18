@@ -23,15 +23,23 @@ public class TC008_05_CH extends ApplicationKeywords{
 		obj.driver = driver;
 		accessControl = new AccessControl(obj);
 		String loginIdFieldName = retrieve("LoginIdFieldName");
-		String loginId = retrieve("LoginId");
+		String logInId = retrieve("logIn Id");
 		String fieldValue = retrieve("FieldValue");
 		String tabelColumndata = retrieve("TabelColumndata");
+		String pageTitle = retrieve("pageTitle");
+		String contents = retrieve("contents");
+		String id = retrieve("id");
+		String action = retrieve("action");
+		String action1= retrieve("action1");
+		
 		clickOnSideTab("Access Control");
-		clickOnAccessControlTab("Login ID");	
-		accessControl.enterQueryDetails(loginIdFieldName, loginId);
+		clickOnAccessControlTab("LogIn Id");	
+		accessControl.enterQueryDetails(loginIdFieldName, logInId);
 		clickOnButton("Ok");
 		clickOnSideTab("Access Control");
 		clickOnAccessControlTab("Menu Item Access");	
+		
+		//Ruban
 		
 		//WR-V-35484-0014.01
 		testStepInfo("WR-V-35484-0014.01");
@@ -39,6 +47,9 @@ public class TC008_05_CH extends ApplicationKeywords{
 		accessControl.selectDropdownMenuItemAccessValue("CH");
 		clickOnTab("Menu Item Access");
 
+		
+		/*	
+		
 		//WR-V-35484-0014.02 Base Script Developed We want to insert Model Name not yet Tested. Developed on 9/1/2019
 		testStepInfo("WR-V-35484-0014.02");
 		accessControl.verifyDefaultDropdownOption("N");
@@ -131,6 +142,34 @@ public class TC008_05_CH extends ApplicationKeywords{
 		//WR-V-35484-0014.25 Base Script Developed We want to insert Model Name not yet Tested. Developed on 11/1/2019
 		testStepInfo("WR-V-35484-0014.25");
 		accessControl.verifyCheckboxDefaultingtoFalseInMenuItemAccess("","Allow Subscription of Documents to any Login ID");
+		*/
+		
+		//Vasanth
+		
+		//WR-V-35484-0014.03 12/03/2019
+		testStepInfo("WR-V-35484-0014.03");
+		clickOnButton("Module Setup");
+		accessControl.verifyPage(pageTitle);
+		accessControl.okAndCancelButton(id, action);
+		
+		
+		
+		//WR-V-35484-0014.26 12/03/2019
+		testStepInfo("WR-V-35484-0014.26");
+		clickOnButton("Module Setup");
+		accessControl.moduleSetUpSingleCheckBoxUnCheck(contents, action, id);
+		clickOnButton("Module Setup");
+		accessControl.moduleSetUpSingleCheckBox(contents, action, id);
+		
+		
+		
+		
+		//WR-V-35484-0014.27 12/03/2019
+				testStepInfo("WR-V-35484-0014.27");
+				clickOnButton("Module Setup");
+				accessControl.moduleSetUpSingleCheckBoxUnCheck(contents, action1, id);
+				clickOnButton("Module Setup");
+				accessControl.moduleSetUpSingleCheckBox(contents, action, id);
 		
 		
 		if(accessControl.testFailure) {

@@ -2,7 +2,7 @@
   <test id="1" name="Desktop1">
     <parameter name="selenium.machinename" value="Desktop1"/>
     <parameter name="selenium.host" value="localhost"/>
-    <parameter name="selenium.port" value="6767"/>
+    <parameter name="selenium.port" value="6769"/>
     <parameter name="selenium.browser" value="Chrome"/>
     <parameter id="1" name="selenium.url" value="http://10.0.1.189:8080/TipQAWeb/views/login.html"/>
     <parameter id="1" name="selenium.os" value="Windows"/>
@@ -33,8 +33,8 @@
         <exclude name="TC008_01"/>
         <exclude name="TC008_02_AC"/>
         <exclude name="TC008_03_AM"/>
-        <exclude name="TC008_04_CA"/>
-        <exclude name="TC008_05_CH"/>
+        <include name="TC008_04_CA"/>
+        <include name="TC008_05_CH"/>
         <exclude name="TC008_06_GT"/>
         <exclude name="TC008_07_IP"/>
         <exclude name="TC008_08_NC"/>
@@ -43,7 +43,7 @@
         <exclude name="TC008_11_SN"/>
         <exclude name="TC008_12_SPC"/>
         <exclude name="TC008_13_SR"/>
-        <exclude name="TC008_14_TM"/>
+        <include name="TC008_14_TM"/>
         <exclude name="TC008_15_MD"/>
         <exclude name="TC008_16_DM"/>
         <exclude name="TC009_01_QueryTab"/>
@@ -238,22 +238,15 @@
         <exclude name="SQM_35371_0501"/>
         <exclude name="SM_REQ_474"/>
         <exclude name="SM_REQN_1592"/>
-        <exclude name="SM_REQN_1550_1"/>
+        <exclude name="SM_REQN_1550"/>
         <exclude name="SQM_35371_0507"/>
-        <exclude name="SQM_35371_0431"/>
-        <exclude name="SQM_35371_0485"/>
-        <exclude name="SQM_35371_0433"/>
-        <exclude name="SM_REQN_1603"/>
-        <exclude name="SM_REQ_856"/>
-        <exclude name="SM_REQN_1596"/>
-        <exclude name="SM_REQN_1568"/>
-        <exclude name="SM_REQN_1544"/>
-        <exclude name="SM_REQ_1490"/>
-        <exclude name="P2SM_REQ_491"/>
-        <exclude name="P2SM_REQ_493"/>
-        <exclude name="SM_REQ_857"/>
-        <include name="SM_REQN_1625"/>
-        <exclude name="SM_REQ_925"/>
+        <exclude name="SM_REQN_1602"/>
+        <exclude name="SM_REQN_2103"/>
+        <exclude name="SM_REQN_1658"/>
+        <exclude name="SM_REQ_947"/>
+        <exclude name="SM_REQN_1675"/>
+        <exclude name="SM_REQN_1676"/>
+        <exclude name="SM_REQN_2014"/>
       </methods>
     </classes>
   </test>

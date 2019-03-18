@@ -100,7 +100,7 @@ public class AccessControl extends ApplicationKeywords {
 	 */
 	public void enterQueryDetails(String fieldName, String inputData) {
 		try {
-			String fieldXpath = "" + fieldName + " Field Name#xpath=//label[normalize-space(text()) ='" + fieldName + "']/following-sibling::input";
+			String fieldXpath = "" + fieldName + " Field Name #xpath=//label[normalize-space(text()) ='" + fieldName + "']/following-sibling::input";
 			typeIn(fieldXpath, inputData);
 		} catch (Exception e) {
 			testStepFailed("Entering data in field name [" + fieldName + "] failed.ERROR :" + e.getMessage());
@@ -2379,5 +2379,282 @@ catch (Exception e) {
 }
 }
 
+public void moduleSetUpSingleCheckBox(String contents, String action, String id) {
+	try {
+		
+		String checkbox ="Checking the checkbox #xpath=//label[normalize-space()='"+contents+"']//span[@class='dx-checkbox-icon']";
+		testStepInfo(checkbox);
+		
+		if (isCheckBoxSelected(checkbox)) {
+			testStepInfo("Checkbox is already selected");
+			
 
+
+		} else {
+
+			testStepInfo("CheckBox is not selected upto this step");
+			clickOn(checkbox);
+		}
+		
+		JavascriptExecutor js = (JavascriptExecutor) driver;
+		WebElement scrollBar = driver
+				.findElement(By.xpath("//div[@id='"+id+"']//button[text()='"+action+"']"));
+		js.executeScript("arguments[0].scrollIntoView(true);", scrollBar);
+		scrollBar.click();
+
+		
+		
+	} catch (Exception e) {
+		e.printStackTrace();
+	}
+}
+
+public void moduleSetUpSingleCheckBoxUnCheck(String contents, String action, String id) {
+	try {
+		
+		String checkbox ="Checking the checkbox #xpath=//label[normalize-space()='"+contents+"']//span[@class='dx-checkbox-icon']";
+		testStepInfo(checkbox);
+		
+		if (isCheckBoxSelected(checkbox)) {
+			
+			clickOn(checkbox);
+
+		} else {
+
+			testStepInfo("Checkbox is not selected upto this");
+			clickOn(checkbox);
+
+			
+		}
+		
+		JavascriptExecutor js = (JavascriptExecutor) driver;
+		WebElement scrollBar = driver
+				.findElement(By.xpath("//div[@id='"+id+"']//button[text()='"+action+"']"));
+		js.executeScript("arguments[0].scrollIntoView(true);", scrollBar);
+		scrollBar.click();
+
+		
+		
+	} catch (Exception e) {
+		e.printStackTrace();
+	}
+}
+
+
+public void verifyPage(String pageTitle) {
+	try {
+		String pageDisplay="Checking the page content #xpath=//div[@class='modal-header']//h3[text()='"+pageTitle+"']";
+		
+		
+		if (isElementDisplayed(pageDisplay)) {
+			testStepInfo("Page is correct ");
+			testStepPassed("The pop up is opened");
+			
+		} else {
+			testStepInfo("Page is incorrect");
+			testStepFailed("No such title exists");
+
+		}
+		
+	
+		
+	} catch (Exception e) {
+		e.printStackTrace();
+		testStepFailed("Verify Page method failed");
+	}
+	
+}
+
+public void verifyPageTitles(String pageTitle, String id, String action) {
+	try {
+		String pageDisplay="Checking the page content #xpath=//div[@class='modal-header']//h5[@class='modal-title text-center']//b[normalize-space()='"+pageTitle+"']";
+		
+		
+		if (isElementDisplayed(pageDisplay)) {
+			testStepInfo("Page name is as expected ");
+			testStepPassed("The form up is opened");
+			
+		} else {
+			testStepInfo("Page is incorrect");
+			testStepFailed("No form opened");
+
+		}
+		
+		
+		
+	} catch (Exception e) {
+		e.printStackTrace();
+		testStepFailed("Verify Page method failed");
+	}
+	
+}
+
+public void verifymoduleSetUpSingleCheckBoxUnChecked(String contents, String action) {
+	try {
+		String checkbox ="Checking the checkbox #xpath=//div[@id='correctiveActionModule']//label[normalize-space()='"+contents+"']//span[@class='dx-checkbox-icon']";
+		testStepInfo(checkbox);
+		
+		if (isCheckBoxSelected(checkbox)) {
+			testStepInfo("Checkbox is unselected");
+			testStepPassed("Checkbox is unselected");
+			
+		} else {
+			testStepFailed("Checkbox is selected already");
+			
+
+		}
+		
+		JavascriptExecutor js = (JavascriptExecutor) driver;
+		WebElement scrollBar = driver
+				.findElement(By.xpath("//div[@id='correctiveActionModule']//button[text()='"+action+"']"));
+		js.executeScript("arguments[0].scrollIntoView(true);", scrollBar);
+		scrollBar.click();
+
+		
+	} catch (Exception e) {
+		e.printStackTrace();
+	}
+}
+
+public void innerText(String values) {
+	try {
+		
+		
+		
+		String titles="All titles in the page #xpath=//legend[text()='"+values+"']";
+		if (isElementDisplayed(titles)) {
+			testStepInfo("Page contains this title ");
+			testStepPassed("The page contains this title");
+			
+		} else {
+			testStepInfo("Page doesnt contains this title ");
+			testStepFailed("Page doesnt contains this title");
+
+		}
+		
+		
+	} catch (Exception e) {
+	e.printStackTrace();
+	}
+}
+
+public void contentTitle(String values1) {
+	try {
+		
+		String title=" title #xpath=//b[normalize-space()='"+values1+"']";
+		
+		if (isElementDisplayed(title)) {
+			testStepInfo("Page contains this title ");
+			testStepPassed("The page contains this title");
+			
+		} else {
+			testStepInfo("Page doesnt contains this title ");
+			testStepFailed("Page doesnt contains this title");
+
+		}
+		
+	} catch (Exception e) {
+		e.printStackTrace();
+	}
+}
+
+public void personalMasterOptions(String option1, String option2 , String option3) {
+	try {
+		
+		List<WebElement> options= driver.findElements(By.xpath("//div[@id='trainingManagementModule']//div[@class='col-sm-4']//label"));
+		
+		int count = options.size();
+		System.out.println(count);
+		
+		
+		for(int index=1;index<=count;index++) {
+			String lists ="#xpath=(//div[@id='trainingManagementModule']//div[@class='col-sm-4']//label)["+index+"]";
+			
+			
+			
+			System.out.println(lists);
+			String list=getText(lists);
+		
+		
+			
+			if (list.equals(option1) || list.equals(option2) || list.equals(option3)) {
+				testStepInfo("The option and radio button is present");
+				testStepPassed("Option and radio button is present");
+				
+			}
+			
+			else {
+				testStepFailed("No such radio button and option is available");
+			}
+			
+		
+		}
+		
+		
+		
+		
+	} catch (Exception e) {
+		e.printStackTrace();
+	}
+}
+
+public void defaultCheckBox(String value1) {
+	try {
+		
+		String checkbox="checking the default one #xpath=//div[@id='trainingManagementModule']//div[@class='col-sm-4']//input[contains(@class,'ng-touched ng-dirty')]";
+		if (isCheckBoxSelected(checkbox)) {
+			String value= getText(checkbox);
+			System.out.println(value);
+			
+			if(checkbox.equals(value1)) {
+				System.out.println(checkbox);
+				testStepPassed("Defaul value is been checked");
+			}
+			
+			else {
+			testStepFailed("Default value is some other value");
+			}
+			
+		} else {
+			
+			testStepFailed("No checkbox is been selected");
+
+		}
+	} catch (Exception e) {
+		e.printStackTrace();
+	}
+}
+
+public void checkBoxOptions(String checkbox1) {
+	try {
+		
+		String options ="Options #xpath=//h5/child::b[normalize-space()='Training Management Setup']/../parent::div/..//label[normalize-space()='"+checkbox1+"']/div";
+		
+		if (!isCheckBoxSelected(options)) {
+			
+			testStepFailed("Check box is selected");
+			
+			
+		} else {
+			
+			testStepPassed("Checkbox isnt selected");
+
+		}
+	} catch (Exception e) {
+		// TODO: handle exception
+	}
+}
+
+public void okAndCancelButton(String id, String action) {
+	try {
+		JavascriptExecutor js = (JavascriptExecutor) driver;
+		WebElement scrollBar = driver
+				.findElement(By.xpath("//div[@id='"+id+"']//button[text()='"+action+"']"));
+		js.executeScript("arguments[0].scrollIntoView(true);", scrollBar);
+		scrollBar.click();
+		
+	} catch (Exception e) {
+		e.printStackTrace();
+	}
+}
 }

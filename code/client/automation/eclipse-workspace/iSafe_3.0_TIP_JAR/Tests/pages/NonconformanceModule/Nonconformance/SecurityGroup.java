@@ -1,6 +1,10 @@
 package pages.NonconformanceModule.Nonconformance;
 
 
+import org.openqa.selenium.By;
+import org.openqa.selenium.JavascriptExecutor;
+import org.openqa.selenium.WebElement;
+
 import baseClass.BaseClass;
 import iSAFE.ApplicationKeywords;
 
@@ -36,6 +40,68 @@ public void CheckboxInNCTypeRelation(String rowindex,String ColIndex) {
 	
 	String NcTypeRelation_Checkbox= "check box in NC Type Relation tab in security group//table//tbody[@role='presentation']//tr[@aria-rowindex='"+rowindex+"']//td[@aria-colindex='"+ColIndex+"']/div";
     clickOn(NcTypeRelation_Checkbox);
+}
+
+public void moduleSetUpSingleCheckBox(String values) {
+	try {
+		
+		String checkbox ="Checking the checkbox #xpath=//label[normalize-space()='"+values+"']//span[@class='dx-checkbox-icon']";
+		testStepInfo(checkbox);
+		
+		if (isCheckBoxSelected(checkbox)) {
+			testStepInfo("Checkbox is already selected");
+		
+
+		} else {
+
+			
+			clickOn(checkbox);
+		}
+		
+		JavascriptExecutor js = (JavascriptExecutor) driver;
+		WebElement scrollBar = driver
+				.findElement(By.xpath("//div[@id='nonConformanceModule']//button[@id='okButton']"));
+		js.executeScript("arguments[0].scrollIntoView(true);", scrollBar);
+		scrollBar.click();
+
+		
+		
+	} catch (Exception e) {
+		e.printStackTrace();
+	}
+}
+
+
+
+public void moduleSetUpSingleCheckBoxTasking(String values) {
+	try {
+		
+		
+		WebElement checkbox =driver.findElement(By.xpath("//label[normalize-space()='"+values+"']/div"));
+		
+		
+		if (checkbox.isEnabled()) {
+			testStepInfo("Checkbox is already selected");
+		
+
+		} else {
+
+			
+			checkbox.click();
+		}
+		
+		JavascriptExecutor js = (JavascriptExecutor) driver;
+		WebElement scrollBar = driver
+				.findElement(By.xpath("//div[@id='nonConformanceModule']//button[@id='okButton']"));
+		js.executeScript("arguments[0].scrollIntoView(true);", scrollBar);
+		scrollBar.click();
+
+		
+		
+	} catch (Exception e) {
+		e.printStackTrace();
+		testStepFailed("moduleSetUpSingleCheckBoxTasking method failed");
+	}
 }
 
 }
