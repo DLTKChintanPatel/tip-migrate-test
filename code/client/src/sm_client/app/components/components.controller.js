@@ -1,4 +1,4 @@
-// LINT_TAG B7D48C1F9ACE6CBCF3D6AE6E3B23ADB10043A3D809E1598B2E22237D46CAD577
+// LINT_TAG 1C2A46895F05770C350E2CB5082F41D490600C6083BE14E1AF91F887F8B6070B
 /**
  * Base controller class
  */
@@ -851,7 +851,7 @@ class ComponentController {
         for (let config in self.configListMap[gridContainer]) {
             if (self.configListMap[gridContainer][config].configName === self.selectedGridLayoutConfig[gridContainer].configName) {
                 if (!confirm) {
-                    this.warningMessage = this.lang.CONFIG_OVERRIDE_WARN;
+                    this.warningMessage = this.lang.CONFIG_OVERWRITE_WARN;
                     angular.element('#' + gridContainer + 'SavePrompt').modal('show');
                     return;
                 } else {
