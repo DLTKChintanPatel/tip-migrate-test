@@ -1,9 +1,12 @@
-// LINT_TAG EB446B712142B27693DDBC71D1C52E40ADEDEB151D9E3D60C18491B302F5C673
+// LINT_TAG 237A7016888A94A2F5BF7F4D4E06D2F959D12A2B7944BA2A61501B5042BCB538
 'use strict';
 import GTMasterController from '../gtMaster.controller'
 import $log from 'hlog';
 import { openPartNumberFindForm } from '../../../common/partNumberFindForm/partNumberFindForm.controller';
 import { openManufacturerFindForm } from '../../../common/manufacturerFindForm/manufacturerFindForm.controller';
+import { openContractFindForm } from '../../../common/contractFindForm/contractFindForm.controller';
+import { openCustomerFindForm } from '../../../common/customerFindForm/customerFindForm.controller';
+import { openDepartmentFindForm } from '../../../common/departmentFindForm/departmentFindForm.controller';
 
 class GTMasterIdentificationController extends GTMasterController {
     constructor(gtMasterIdentificationService, dataService, $state, gtmasterdomain, $stateParams, $q, $scope, $location, $timeout, $compile, gtmasterservice) {
@@ -972,6 +975,34 @@ class GTMasterIdentificationController extends GTMasterController {
                 "ngChangeEventName": "dataModified"
             },
             {
+                "id": "fedSupplyCode",
+                "elementType": "codeWithDescription",
+                "displayLabelID": "FEDERAL_SUPPLY_CODE",
+                "isVisible": true,
+                "drawRedBorder": false,
+                "isReadOnly": false,
+                "dataSourceName": "domain.gtMaster",
+                "dropdownselection": "fedSupplyCodeList",
+                "bindValue":         "fedSupplyCode",
+                "codePropertyName":  "fedSupplyCode",
+                "descriptionPropertyName":  "fedSupplyCodeDesc",
+                "ngChangeEventName": "dataModified"
+            },
+            {
+                "id": "fedSupplyClass",
+                "elementType": "codeWithDescription",
+                "displayLabelID": "FEDERAL_SUPPLY_CLASSIFICATION",
+                "isVisible": true,
+                "drawRedBorder": false,
+                "isReadOnly": false,
+                "dataSourceName": "domain.gtMaster",
+                "dropdownselection": "fedSupplyClassificationList",
+                "bindValue":         "fedSupplyClass",
+                "codePropertyName":  "fedSupplyClass",
+                "descriptionPropertyName":  "fedSupplyClassDesc",
+                "ngChangeEventName": "dataModified"
+            },
+            {
                 "id": "manufacturer",
                 "elementType": "searchableinput",
                 "displayLabelID": "MANUFACTURER",
@@ -1061,14 +1092,86 @@ class GTMasterIdentificationController extends GTMasterController {
                 "ngChangeEventName": "dataModified"
             },
             {
+                "id": "cost",
+                "elementType": "number",
+                "displayLabelID": "COST",
+                "isVisible": true,
+                "drawRedBorder": false,
+                "isReadOnly": true,
+                "dataSourceName": "domain.gtMaster",
+                "bindValue": "cost",
+                "ngChangeEventName": "dataModified"
+            },
+            {
+                "id": "extendedCost",
+                "elementType": "number",
+                "displayLabelID": "EXTENDED_COST",
+                "isVisible": true,
+                "drawRedBorder": false,
+                "isReadOnly": true,
+                "dataSourceName": "domain.gtMaster",
+                "bindValue": "extendedCost",
+                "ngChangeEventName": "dataModified"
+            },
+            {
                 "id": "unitOfMeasure",
-                "elementType": "input",
+                "elementType": "mixedcaseinput",
                 "displayLabelID": "UNIT_OF_MEASURE",
                 "isVisible": true,
                 "drawRedBorder": false,
                 "isReadOnly": false,
                 "dataSourceName": "domain.gtMaster",
                 "bindValue": "unitOfMeasure",
+                "ngChangeEventName": "dataModified"
+            },
+            {
+                "id": "weight",
+                "elementType": "number",
+                "displayLabelID": "WEIGHT",
+                "isVisible": true,
+                "drawRedBorder": false,
+                "isReadOnly": false,
+                "dataSourceName": "domain.gtMaster",
+                "bindValue": "weight",
+                "ngChangeEventName": "dataModified"
+            },
+            {
+                "id": "toolClass",
+                "elementType": "codeWithDescription",
+                "displayLabelID": "ASSET_CLASSIFICATION",
+                "isVisible": true,
+                "drawRedBorder": false,
+                "isReadOnly": false,
+                "dataSourceName": "domain.gtMaster",
+                "dropdownselection": "assetClassificationList",
+                "bindValue":         "toolClass",
+                "codePropertyName":  "toolClass",
+                "descriptionPropertyName":  "toolClassDesc",
+                "ngChangeEventName": "dataModified"
+            },
+            {
+                "id": "loantype",
+                "elementType": "input",
+                "displayLabelID": "UK_MD_LOAN_TYPE",
+                "isVisible": true,
+                "drawRedBorder": false,
+                "isReadOnly": false,
+                "dataSourceName": "domain.gtMaster",
+                "bindValue": "loantype",
+                "ngChangeEventName": "dataModified"
+            },
+            {
+                "id": "toolClass",
+                "elementType": "codeWithDescription",
+                "displayLabelID": "INDUSTRIAL_SECURITY_CLASSIFICATION",
+                "isVisible": true,
+                "drawRedBorder": false,
+                "isReadOnly": false,
+                "dataSourceName": "domain.gtMaster",
+                "dropdownselection": "securityClassificationList",
+                "bindValue":         "industrialSecClass",
+                "codePropertyName":  "industrialSecClass",
+                "descriptionPropertyName":  "industrialSecClassDesc",
                 "ngChangeEventName": "dataModified"
             }
         ];
@@ -1120,7 +1223,19 @@ class GTMasterIdentificationController extends GTMasterController {
                 "dataSourceName": "domain.gtMaster",
                 "bindValue": "owningContract",
                 "ngChangeEventName": "dataModified",
-                "ngClickEventName" : "insertPartNumber"
+                "ngClickEventName" : "openContractFindForm"
+            }, 
+            {
+                "id": "owningDepartment",
+                "elementType": "searchableinput",
+                "displayLabelID": "OWNING_DEPARTMENT",
+                "isVisible": true,
+                "drawRedBorder": false,
+                "isReadOnly": false,
+                "dataSourceName": "domain.gtMaster",
+                "bindValue": "owningDepartment",
+                "ngChangeEventName": "dataModified",
+                "ngClickEventName" : "openDepartmentFindForm"
             }, 
             {
                 "id": "contractAuthDoc",
@@ -1194,8 +1309,8 @@ class GTMasterIdentificationController extends GTMasterController {
             },
             {
                 "id": "invRefDoc",
-                "elementType": "date",
-                "displayLabelID": "AUTHORIZING_DOCUMENT_NUMBER",
+                "elementType": "input",
+                "displayLabelID": "INVENTORY_AUTHORIZING_DOCUMENT",
                 "isVisible": true,
                 "drawRedBorder": false,
                 "isReadOnly": false,
@@ -1213,7 +1328,18 @@ class GTMasterIdentificationController extends GTMasterController {
                 "dataSourceName": "domain.gtMaster",
                 "bindValue": "invRefDocDate",
                 "ngChangeEventName": "dataModified"
-            }            
+            }, 
+            {
+                "id": "invLastAccounted",
+                "elementType": "checkbox",
+                "displayLabelID": "ACCOUNT_DURING_LAST_INV",
+                "isVisible": true,
+                "drawRedBorder": false,
+                "isReadOnly": true,
+                "dataSourceName": "domain.gtMaster",
+                "bindValue": "invLastAccounted",
+                "ngChangeEventName": "dataModified"
+            }
         ];
 
         this.commentsView = [
@@ -1388,45 +1514,86 @@ class GTMasterIdentificationController extends GTMasterController {
             this.domain.gtMaster.gtCategoryList = this.domain.gtCategoryList;
         }
         
-        // if(this.domain.gtMaster.customerTypes) {
-        //     this.domain.gtMaster.customerTypeList = this.domain.gtMaster.customerTypes;
-        // } else {
-        //     let params = {
-        //         "rStatus": "A",
-        //         "businessUnit": this.userData.businessUnit
-        //     };
-        //     this.dataService.getCustomerTypeList(params).then(data => {
-        //         if (data.data.message) {
-        //             this.warningMessage = data.data.message;
-        //             angular.element('#warningMess').modal('show');
-        //         } else {
-        //             self.domain.gtMaster.customerTypeList = data.data.customerTypeList;
-        //         }
-        //     });
-        // }
+        if(!this.domain.assetClassificationList) {
+            let params = {
+                status: "A",
+                businessUnit: this.userData.businessUnit
+            };
+            this.dataService.listAssetClassification( params )
+                .then( data => {
+                    data = data.data;
+                    if ( data.message ) {
+                        this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
+                        angular.element('#warningMessGTMasterIdentification').modal('show');
+                    } else {
+                        this.domain.assetClassificationList = data.gtToolClassList;
+                        this.domain.gtMaster.assetClassificationList = data.gtToolClassList
+                    }
+                } );
+        } else {
+            this.domain.gtMaster.assetClassificationList = this.domain.assetClassificationList;
+        }
 
-        // this.domain.gtMaster.fracasIdentifierList = [""];
+        if(!this.domain.securityClassificationList) {
+            let params = {
+                status: "A",
+                businessUnit: this.userData.businessUnit
+            };
+            this.dataService.listIndustrialSecurityClassification( params )
+                .then( data => {
+                    data = data.data;
+                    if ( data.message ) {
+                        this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
+                        angular.element('#warningMessGTMasterIdentification').modal('show');
+                    } else {
+                        this.domain.securityClassificationList = data.gtIndustrialSecClassList;
+                        this.domain.gtMaster.securityClassificationList = data.gtIndustrialSecClassList
+                    }
+                } );
+        } else {
+            this.domain.gtMaster.securityClassificationList = this.domain.securityClassificationList;
+        }
 
-        // if (!super.objectIsEmpty(this.domain.gtMaster) && this.domain.gtMaster.gFracasIdentifierList) {
-        //     this.domain.gtMaster.gFracasIdentifierList.forEach(function (code) {
-        //         self.domain.gtMaster.fracasIdentifierList.push(code.fracasIdentifier);
-        //     });
-        // } else {
-        //     let params = {
-        //         "rStatus": "A",
-        //         "businessUnit": this.userData.businessUnit
-        //     };
-        //     this.dataService.getFracasIdentifierList(params).then(data => {
-        //         if (data.data.message) {
-        //             this.warningMessage = data.data.message;
-        //             angular.element('#warningMess').modal('show');
-        //         } else {
-        //             data.data.fracasIdentifierStringList.forEach(function (code) {
-        //                 self.domain.gtMaster.fracasIdentifierList.push(code);
-        //             });
-        //         }
-        //     });
-        // }
+        if(!this.domain.fedSupplyCodeList) {
+            let params = {
+                status: "A",
+                businessUnit: this.userData.businessUnit
+            };
+            this.dataService.listFederalSupplyCode( params )
+                .then( data => {
+                    data = data.data;
+                    if ( data.message ) {
+                        this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
+                        angular.element('#warningMessGTMasterIdentification').modal('show');
+                    } else {
+                        this.domain.fedSupplyCodeList = data.gtFedSupplyCodeList;
+                        this.domain.gtMaster.fedSupplyCodeList = data.gtFedSupplyCodeList
+                    }
+                } );
+        } else {
+            this.domain.gtMaster.fedSupplyCodeList = this.domain.fedSupplyCodeList;
+        }
+
+        if(!this.domain.fedSupplyClassificationList) {
+            let params = {
+                status: "A",
+                businessUnit: this.userData.businessUnit
+            };
+            this.dataService.listFederalSupplyClassification( params )
+                .then( data => {
+                    data = data.data;
+                    if ( data.message ) {
+                        this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
+                        angular.element('#warningMessGTMasterIdentification').modal('show');
+                    } else {
+                        this.domain.fedSupplyClassificationList = data.gtFedSupplyClassList;
+                        this.domain.gtMaster.fedSupplyClassificationList = data.gtFedSupplyClassList
+                    }
+                } );
+        } else {
+            this.domain.gtMaster.fedSupplyClassificationList = this.domain.fedSupplyClassificationList;
+        }
+       
     }
 
     getCurrentDate() {
@@ -1580,6 +1747,39 @@ class GTMasterIdentificationController extends GTMasterController {
     manufacturerFindFormGridClickOK(selectedRow) {
         angular.element('#manufacturerQuery').modal('hide');
         this.domain.gtMaster.manufacturer = selectedRow[0].manufacturer;
+    }
+
+    openContractFindForm() {
+        angular.element('#contractQuery').modal('show');
+        openContractFindForm(this);
+    }
+    
+    contractFindFormGridClickOK(selectedRow) {
+        angular.element('#contractQuery').modal('hide');
+        this.domain.gtMaster.owningContract = selectedRow[0].contract;
+    }
+
+    openCustomerFindForm() {
+        angular.element('#customerQuery').modal('show');
+        openCustomerFindForm(this);
+    }
+
+    customerFindFormGridClickOK(selectedRow) {
+        angular.element('#customerQuery').modal('hide');
+        this.domain.gtMaster.owningOrganization = selectedRow[0].customer;
+        this.dataModified();
+    }
+
+    openDepartmentFindForm() {
+        angular.element('#departmentQuery').modal('show');
+        openDepartmentFindForm(this);
+    }
+
+    departmentFindFormGridClickOK(selectedRows) {
+        if (selectedRows != null && selectedRows[0] != null) {
+            this.domain.gtMaster.owningDepartment = selectedRows[0].deptNumber;
+        }
+        angular.element('#departmentQuery').modal('hide');
     }
 
 }
