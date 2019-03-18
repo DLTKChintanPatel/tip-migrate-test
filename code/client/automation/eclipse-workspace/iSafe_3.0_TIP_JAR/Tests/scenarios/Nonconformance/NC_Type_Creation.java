@@ -38,7 +38,8 @@ public class NC_Type_Creation  extends ApplicationKeywords {
 		
 		clickOnSideTab("Nonconformance");
 		clickOnAccessControlTab(" NC Type Setup ");
-		//nc_CommonFunctionality.verifyDataNotInGrid("NC Type", "VR", "ncTypeListGridContainer");
+		nc_CommonFunctionality.nC_Type_Creation("QQ", "data new for NC", "SPR - Supervisor Review");
+		/*//nc_CommonFunctionality.verifyDataNotInGrid("NC Type", "VR", "ncTypeListGridContainer");
 		clickOnConfigurationButton("New", "pageContent");
 		nc_CommonFunctionality.enterNC_Type("NC Type", "NN");
 		//nc_CommonFunctionality.enterNC_Type("Description", "NCtype Indium");
@@ -53,7 +54,7 @@ public class NC_Type_Creation  extends ApplicationKeywords {
 		clickOnTab("NC Type List");
 		nc_CommonFunctionality.verifyDataAddedInGrid("NC Type","VR", "ncTypeListGridContainer");
 		//clickOnConfigurationButton("Delete", "pageContent");
-		
+		*/
 		
 		if (accessControl.testFailure || setup.testFailure|| nonConformance.testFailure ) {
 			this.testFailure = true;

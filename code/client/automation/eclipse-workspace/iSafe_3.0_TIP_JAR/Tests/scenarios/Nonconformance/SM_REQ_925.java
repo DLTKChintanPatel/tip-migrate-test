@@ -98,5 +98,34 @@ public class SM_REQ_925  extends ApplicationKeywords {
 
 	}
 
+	public void login() {
+
+
+		try {
+			login_logout = new Login_Logout(obj);
+			login_logout.Login(getConfigProperty("UserName"), getConfigProperty("Password"));
+			if (login_logout.testFailure) {
+				this.testFailure = true;
+			}
+		} catch (Exception e) {
+			testStepFailed("Login functionality failed.ERROR :" + e.getMessage());
+			e.printStackTrace();
+		}
+
+	}
+
+	public void logout() {
+		try {
+			login_logout = new Login_Logout(obj);
+			login_logout.logout();
+			if (login_logout.testFailure) {
+				this.testFailure = true;
+			}
+		} catch (Exception e) {
+			testStepFailed("Logout functionality failed. ERROR :" + e.getMessage());
+			e.printStackTrace();
+		}
+
+}
 
 }

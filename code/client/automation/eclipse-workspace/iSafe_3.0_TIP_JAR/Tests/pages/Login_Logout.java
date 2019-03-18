@@ -1,5 +1,9 @@
 package pages;
 
+import java.text.DateFormat;
+import java.text.SimpleDateFormat;
+import java.util.Date;
+
 import baseClass.BaseClass;
 import iSAFE.ApplicationKeywords;
 
@@ -16,6 +20,7 @@ public class Login_Logout extends ApplicationKeywords{
 	private static final String login_logo="This is the home Page#xpath=//img[@alt='logo']";
 	
 	public void enterUsername(String username){
+
 		typeIn(txt_username, username);
 	}
 	

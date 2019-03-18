@@ -59,7 +59,6 @@ public class SM_REQN_2016 extends ApplicationKeywords {
 			supplierManagement.associatesubtierscheck(Value);
 			supplierManagement.verifytierdata(Value, suppliername, Tierheader, id);
 
-			//supplierManagement.existingdatacheck("Supplier Name", "Tier", "SMListParentId");
 			
 		} catch (Exception e) {
 			e.printStackTrace();

@@ -13,6 +13,10 @@ public class NC_CommonFunctionality extends ApplicationKeywords {
 	
 	private static final String tableHeader = "Table Header Xpath#xpath=//div[@class='dx-datagrid-headers']//tr//td";
 	private static final String tableRow = "List Table Rows#xpath=//tr[contains(@class,'dx-data-row')]";
+	private static final String ncTypePlus_Button="Button Plus#xpath=//div[@id='pageContent']//button[@title='New']";
+	private static final String NC_Type="Nc_type#xpath=//label[text()='NC Type']/../following-sibling::div//input[@id='ncTypeFld']";
+	private static final String ncTypeSaveButton="Button save#xpath=//div[@id='pageContent']//button[@title='Save']";
+	private static final String NC_Description="Description#xpath=//label[text()='Description']/../following-sibling::div//input";
 	
 	public NC_CommonFunctionality(BaseClass obj) {
 		super(obj);
@@ -125,7 +129,14 @@ public class NC_CommonFunctionality extends ApplicationKeywords {
 		}
 	}
 
-	public void nC_Type_Creation() {
+	public void nC_Type_Creation(String nC_value,String descrip ,String checkboxText) {
+		clickOn(ncTypePlus_Button);
+		typeIn(NC_Type,nC_value);
+		typeIn(NC_Description, descrip);
+		clickOnStatusCheckBox(checkboxText);
+		clickOn(ncTypeSaveButton);
+		clickOnTab("NC Type List");
+		verifyDataAddedInGrid("NC Type",nC_value, "ncTypeListGridContainer");
 		
 	}
 }
