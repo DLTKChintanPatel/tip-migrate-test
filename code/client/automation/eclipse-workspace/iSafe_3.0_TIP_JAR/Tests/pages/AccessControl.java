@@ -3,6 +3,7 @@ package pages;
 import java.util.ArrayList;
 import java.util.List;
 import java.text.DateFormat;
+import java.text.NumberFormat;
 import java.text.SimpleDateFormat;
 import java.util.Date;
 import org.openqa.selenium.By;
@@ -37,6 +38,8 @@ public class AccessControl extends ApplicationKeywords {
 	private static final String table_process_FindForm = "Access Control Table#xpath=//div[@id='findSupplierQueryResult']";
 	private static final String table_CUBAuditTrail = "Current business unit Table#xpath=//div[@id='currentBusinessUnitAuditTrailListGridContainer']";
 
+	
+	
 
 	public AccessControl(BaseClass obj) {
 		super(obj);
@@ -1515,7 +1518,9 @@ public class AccessControl extends ApplicationKeywords {
 	}
 	public void verifyMenuItemAccessTabModulefieldHeader(String popupMessages) {
 		String popupMessage = "Popup Message#xpath=//label[contains(text(),'" + popupMessages + "')]";
+	
 		WebElement MenuItemAccessXpath = findWebElement(menuItemAccessPopup);
+		 
 		List < WebElement > tabsXpath = findWebElementsFrom(MenuItemAccessXpath, popupMessage);
 		for (WebElement element: tabsXpath) {
 			String popupMessageMenuItemAccess = element.getText().trim();
@@ -1822,7 +1827,82 @@ public class AccessControl extends ApplicationKeywords {
 		}
 
 	}
+	public void clickOnButton1(String buttonName, String id) {
+		try {
+			String buttonXpath = "" + buttonName + " Button#xpath=//div[@id='"+id+"']//button[text()='"+buttonName+"']";
+			moveToElement(buttonXpath);
+			if (isElementDisplayed(buttonXpath)) {
+				clickOn(buttonXpath);
+			} else {
+				testStepFailed("[" + buttonName + "] button is not available");
+			}
+		} catch (Exception e) {
+			testStepFailed("Click on button [" + buttonName);
+					
+		}
+	}
 
+	
+
+	
+	
+	
+	public void VerifyCheckboxstatus(String checkboxValue) {
+		//String checkBox = "Checkbox#xpath=//label[contains(text(),'" + fieldName + "')]/..//div[@role='checkbox']";
+		String checkbox = "Checkbox#xpath=//h3[text()='Audit Management Setup']/parent::div/..//label[normalize-space()='"+checkboxValue+"']/div[@role='checkbox']";
+		//WebElement acCheckbox = findWebElement(checkbox);
+
+		String check = findWebElement(checkbox).getAttribute("aria-checked");
+		if(check.equalsIgnoreCase("true")) {
+			testStepPassed(checkboxValue+" checkbox is defaulty to true");
+			clickOn(checkbox);
+			testStepInfo(checkboxValue+"successfully unchecked");
+		}
+		else {
+			testStepFailed(checkboxValue+" checkbox is not defaulty to true");
+		}
+		
+
+	}
+	
+	public void VerifyCheckboxstatus1(String checkboxValue,String moduleid) {
+		
+		//String checkBox = "Checkbox#xpath=//label[contains(text(),'" + fieldName + "')]/..//div[@role='checkbox']";
+		String checkbox = "Checkbox#xpath=//h3[text()='"+moduleid+"']/parent::div/..//label[normalize-space()='"+checkboxValue+"']/div[@role='checkbox']";
+		//WebElement acCheckbox = findWebElement(checkbox);
+
+		String check = findWebElement(checkbox).getAttribute("aria-checked");
+		if(check.equalsIgnoreCase("true")) {
+			testStepPassed(checkboxValue+" checkbox is defaulty to true");
+			clickOn(checkbox);
+			testStepInfo(checkboxValue+"successfully unchecked");
+		}
+		else {
+			testStepFailed(checkboxValue+" checkbox is not defaulty to true");
+		}
+		
+
+	}
+
+	public void Selectcheckbox(String checkboxValue) {
+		String checkbox = "Checkbox#xpath=//h3[text()='Audit Management Setup']/parent::div/..//label[normalize-space()='"+checkboxValue+"']/div[@role='checkbox']";
+
+		WebElement acCheckbox = findWebElement(checkbox);
+
+		clickOn(checkbox);
+		testStepPassed("selected the checkbox");
+
+	}
+	public void Selectcheckbox1(String popupheader,String checkboxValue) {
+		String checkbox = "Checkbox#xpath=//h3[text()='"+popupheader+"']/parent::div/..//label[normalize-space()='"+checkboxValue+"']/div[@role='checkbox']";
+
+		WebElement acCheckbox = findWebElement(checkbox);
+
+		clickOn(checkbox);
+		testStepPassed("selected the checkbox");
+
+	}
+	
 	public void verifyCheckboxDefaultingtoTrue(String fieldName) {
 
 		String checkBox = "Checkbox#xpath=//label[contains(text(),'" + fieldName + "')]/..//div[@role='checkbox']";
@@ -1924,9 +2004,9 @@ public class AccessControl extends ApplicationKeywords {
 
 	public void verifyCheckboxDefaultingtoFalse(String fieldName) {
 
-		String checkBox = "Checkbox#xpath=//label[contains(text(),'" + fieldName + "')]/preceding-sibling::div";
+		String checkbox = "Checkbox#xpath=//h3[text()='Audit Management Setup']/parent::div/..//label[normalize-space()='"+fieldName+"']/div[@role='checkbox']";
 
-		String checkboxs = findWebElement(checkBox).getAttribute("aria-checked");
+		String checkboxs = findWebElement(checkbox).getAttribute("aria-checked");
 
 		if (checkboxs.equals("false")) {
 			testStepPassed(fieldName + " checkbox is been defaulting to False");
@@ -2259,6 +2339,7 @@ public void verifyDateFieldisDisplayed(String fieldName) {
 	}
 }*/
 
+
 public void verifyButtonisDisabledInSM() {
 	try
 	{
@@ -2377,6 +2458,10 @@ catch (Exception e) {
 	testStepFailed("Validate checkbox functionality failed.ERROR :" + e.getClass());
 	e.printStackTrace();
 }
+
+
+
+
 }
 
 
