@@ -1,8 +1,10 @@
 package scenarios.MenuItemAccessTab;
 
 import baseClass.BaseClass;
+
 import iSAFE.ApplicationKeywords;
 import pages.AccessControl;
+import pages.AccessControl_MenuItemAccess;
 import pages.Login_Logout;
 
 public class TC008_09_RI extends ApplicationKeywords{
@@ -10,6 +12,7 @@ public class TC008_09_RI extends ApplicationKeywords{
 	BaseClass obj;
 	AccessControl accessControl;
 	Login_Logout login_logout;
+	AccessControl_MenuItemAccess accessControl_MenuItemAccess;
 
 	public TC008_09_RI(BaseClass obj) 
 	{
@@ -22,10 +25,14 @@ public class TC008_09_RI extends ApplicationKeywords{
 	{
 		obj.driver = driver;
 		accessControl = new AccessControl(obj);
+		accessControl_MenuItemAccess = new AccessControl_MenuItemAccess(obj);
+		
 		String loginIdFieldName = retrieve("LoginIdFieldName");
 		String loginId = retrieve("LoginId");
 		String fieldValue = retrieve("FieldValue");
 		String tabelColumndata = retrieve("TabelColumndata");
+		
+		String checkBox=retrieve("checkBox1");
 		clickOnSideTab("Access Control");
 		clickOnAccessControlTab("Login ID");	
 		accessControl.enterQueryDetails(loginIdFieldName, loginId);
@@ -141,8 +148,23 @@ public class TC008_09_RI extends ApplicationKeywords{
 		testStepInfo("WR-V-35484-0020.31");
 		accessControl.verifyCheckboxDefaultingtoFalseInMenuItemAccess("","Allow user to check First Article Inspection Complete");	
 
+		
+		//WR-V-35484-0020.32
+		testStepInfo("WR-V-35484-0020.32");
+		clickOnButton("Module Setup");
+		accessControl_MenuItemAccess.clickOnCheckBox(checkBox);
+		accessControl_MenuItemAccess.clickOnButton("Ok","receivingInspectionModule");
+		clickOnButton("Module Setup");
+		accessControl_MenuItemAccess.clickOnCheckBox(checkBox);
+		accessControl_MenuItemAccess.clickOnButton("Ok","receivingInspectionModule");
+		
+		//WR-V-35484-0020.33
+		testStepInfo("WR-V-35484-0020.33");
+		clickOnButton("Module Setup");
+		accessControl_MenuItemAccess.clickOnCheckBox(checkBox);
+		accessControl_MenuItemAccess.clickOnButton("Cancel","receivingInspectionModule");
 				
-		if(accessControl.testFailure) {
+		if(accessControl.testFailure||accessControl_MenuItemAccess.testFailure) {
 			this.testFailure = true;
 		}
 		

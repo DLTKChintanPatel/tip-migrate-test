@@ -805,17 +805,39 @@ catch(Exception e) {
 
 	public void clickonDropdownOption(String headerName, String dropdownValue) {
 		String actualResult = null;
+		int index = 1;
 		try {
-			List < WebElement > tableRows = getTableRows(table_List, tableRow);
+			String list = "#xpath=(//div[@role='option']//div[contains(@class,'dx-item-content')])";
+			List < WebElement > tableRows = findWebElements(list);
 			if (!tableRows.isEmpty()) {
-				actualResult = "Dropdown Value#xpath=//div[@role='option']//div[text()='" + dropdownValue + "']";
-				if (isElementDisplayed(actualResult)) {
-					clickOn(actualResult);
+				for(WebElement tableRow : tableRows) {
+
+				String dropdownOptions = "DropdownOptions#xpath=(//div[@role='option']//div[contains(@class,'dx-item-content')])["+index+"]";
+				actualResult = findWebElement(dropdownOptions).getText().trim();
+				
+				if (actualResult.equals(dropdownValue)) {
+					waitTime(2);
+					clickOn(dropdownOptions);
 					testStepPassed(dropdownValue + " isDropdown Option is clicked");
-				} else {
-					testStepFailed("The field is already contains some data");
+				} else if(actualResult.equals("")){
+					WebElement scrollBar = driver.findElement(By.xpath("(//div[@role='option']//div[contains(@class,'dx-item-content')])["+index+"]"));
+					((JavascriptExecutor) driver).executeScript("arguments[0].scrollIntoView({behavior: 'instant', block: 'start', inline: 'start'});", scrollBar);
+					clickonDropdownIcon("NC Type");
+					actualResult = findWebElement(dropdownOptions).getText().trim();
+					if (actualResult.equals(dropdownValue)) {
+						clickOn(actualResult);
+						testStepPassed(dropdownValue + " isDropdown Option is clicked");
+					}
+					else {
+						index++;
+					}
+				
 				}
-			} else {
+				else {
+						index++;
+				}
+			}			}
+			else {
 				testStepFailed("No row is be present in grid containing table");
 			}
 		} catch (Exception e) {
@@ -1073,12 +1095,18 @@ catch(Exception e) {
 
 	public void clickonDeletePopupButton(String popupText, String value) {
 
-		String button = "" + value + " button#xpath=//div[contains(text(),'" + popupText + "')]/..//button[text()='" + value + "']";
+		String button1 = "" + value + " button#xpath=//div[contains(text(),'" + popupText + "')]/..//button[text()='" + value + "']";
+		String button2 = "" + value + " button#xpath=//div[contains(text(),'" + popupText + "')]/..//button/div[text()='" + value + "']";
 
-		if (isElementDisplayed(button)) {
-			clickOn(button);
+		if (isElementPresent(button1)) {
+			clickOn(button1);
 			testStepPassed("Record has been sucessfully deleted");
-		} else {
+		}
+		else if(isElementPresent(button2)) {
+			clickOn(button2);
+			testStepPassed("Record has been sucessfully deleted");
+		}
+		else {
 			testStepFailed("Record has not yet been deleted");
 
 		}
@@ -2426,7 +2454,6 @@ try {
 		}
 
 	}
-
 	public void verifyFileMayInsert(String fileName) {
 
 		String fileSource = "" + fileName + " file#xpath=//button[contains(@title,'" + fileName + "')]";
@@ -2437,6 +2464,25 @@ try {
 
 		}
 	}
+
+
+	public void verifyFileInsert(String id,String fileName) {
+		try
+		{
+
+		String fileSource = "" + fileName + " file#xpath=//div[@id='"+id+"']//button[@title='"+fileName+"']";
+		if (isElementPresent(fileSource)) {
+			testStepPassed(fileName + " file is inserted");
+		} else {
+			testStepFailed(fileName + " file is not inserted");
+
+		}
+	
+	} catch (Exception e) {
+		e.printStackTrace();
+	}
+
+}
 
 	public void deleteAttachment(String option, String fieldValue, String warningPopup) {
 		String radioButton = "" + option + " radio Button name#xpath=//div[@id='pageContent']//div[@class='btn-group dropdown open']//label[normalize-space(text()) ='" + option + "']/preceding-sibling::input[@type='radio']";
@@ -4084,20 +4130,67 @@ public void verifySecurityGroupAssociationWithLoginID(String headerName, String 
 }
 
 public void verifySideTabNotPresent(String tabName) {
-	String lnk_sideTab = "Side tab#xpath=//span[contains(text(),'" + tabName + "')]";
-	if (!isElementPresent(lnk_sideTab)) {
-		testStepPassed("The " + tabName + " is not present");
+	try
+	{
+		String lnk_sideTab = "Side tab#xpath=//span[contains(text(),'" + tabName + "')]";
+		if (!isElementPresent(lnk_sideTab)) {
+			testStepPassed("The " + tabName + " is not present");
+		} else {
+			testStepFailed("The " + tabName + " is present");
+
+		}
+	}
+	
+	catch (Exception e) {
+		// TODO: handle exception
+		e.printStackTrace();
+	}
+	
+}
+public void clickonAttachmentButton(String id) {
+try
+{
+	String removeAttachmentButton = "button#xpath=//div[@id='approvalCommentsModel']//button[@id='"+id+"']";
+
+	if (isElementDisplayed(removeAttachmentButton)) {
+		clickOn(removeAttachmentButton);
+		
+		testStepPassed("pop up displayed");
 	} else {
-		testStepFailed("The " + tabName + " is present");
+		testStepFailed("pop up not displayed");
 
 	}
 }
+catch (Exception e) {
+	// TODO: handle exception
+	e.printStackTrace();
+}
 
-public void verifyLockedRecordisDisplayed() {
+}
 	
+
+public void clickOnAddOrRemoveAttachmentRadioButton(String buttonName, String value) {
+try
+{
+	String attachmentButton = "button#xpath=//label[contains(text(),'"+buttonName+"')]/..//input[@value='"+value+"']";
+
+	if (isElementDisplayed(attachmentButton)) {
+		clickOn(attachmentButton);
+		
+		testStepPassed("pop up displayed");
+	} else {
+		testStepFailed("pop up not displayed");
+
+	}
+}
+catch (Exception e) {
+	// TODO: handle exception
+	e.printStackTrace();
+}
+
+}
 }
 
 
 
 
-}

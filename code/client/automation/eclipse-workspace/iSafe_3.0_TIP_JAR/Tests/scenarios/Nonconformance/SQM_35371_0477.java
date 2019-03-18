@@ -14,6 +14,7 @@ public class SQM_35371_0477 extends ApplicationKeywords {
 	Login_Logout login_logout;
 	Nonconformance nonconformance;
 	SupplierManagement supplierManagement;
+
 	Administration administration;
 	public SQM_35371_0477(BaseClass obj) 
 	{

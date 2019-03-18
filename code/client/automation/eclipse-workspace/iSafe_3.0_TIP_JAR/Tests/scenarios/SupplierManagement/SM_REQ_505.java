@@ -66,8 +66,8 @@ public class SM_REQ_505   extends ApplicationKeywords {
 		String txt_contactPhone=retrieve("contactPhone");
 		String txt_contactPhoneValue=retrieve("contactPhone Value");
 		
-		String txt_City=retrieve("City");
-		String txt_CityValue=retrieve("City Value");
+		//String txt_City=retrieve("City");
+		//String txt_CityValue=retrieve("City Value");
 		
 		String txt_ContactEmail=retrieve("ContactEmail");
 		String txt_ContactEmailValue=retrieve("ContactEmail Value");
@@ -99,7 +99,7 @@ public class SM_REQ_505   extends ApplicationKeywords {
 		supplierMaster.enterText(txt_purchasing,txt_purchasingValue);
 		supplierMaster.enterText(txt_Cage,txt_CageValue);
 		supplierMaster.enterText(txt_contactPhone,txt_contactPhoneValue);
-		supplierMaster.enterText(txt_City,txt_CityValue);
+		//supplierMaster.enterText(txt_City,txt_CityValue);
 		supplierMaster.enterText(txt_ContactEmail,txt_ContactEmailValue);
 		supplierMaster.enterText(txt_state,txt_stateValue);		
 		

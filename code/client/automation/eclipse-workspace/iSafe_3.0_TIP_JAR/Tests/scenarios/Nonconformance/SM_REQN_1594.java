@@ -42,24 +42,31 @@ public class SM_REQN_1594  extends ApplicationKeywords{
 		securitygroup.CreateNC_TypeRelation();
 	    
 		String ncDescription = retrieve("ncDescription");
-		
-	     administration.verifyDataIsAlreadyExist("Description", ncDescription, "tab_secGrpToNcType", "Delete", "Delete Record","Yes");
-	 	clickOnConfigurationButton("New","tab_secGrpToNcType" );
+		administration.deleteExistingGridRow("Description", "tab_secGrpToNcType", "Delete", "Delete Record","Yes");
+		waitTime(10);
+	     
+	     clickOnConfigurationButton("New","tab_secGrpToNcType" );
 	 	administration.verifyNewRowMayInserted("NC Type");
 
-	 	//WR-V-35484-0180.12
-	 //	testStepInfo("WR-V-35484-0180.12");
+	 	
+	 
 	 	administration.clickonColumn("NC Type");
 	 	administration.clickonDropdownIcon("NC Type");
-		
+	 //	securitygroup.SelectFromDropDownNCType();
+	 	
 	 	String ncType = retrieve("ncType");
 	 	
 	 	administration.clickonDropdownOption("NC Type", ncType);
 	 	
-	 	String RowIndex = retrieve("RowIndex");
-	 	String ColIndex = retrieve("ColIndex");
+	 	clickOnConfigurationButton("Save","tab_secGrpToNcType");
+
+/*	 	
+	 	String NCType = retrieve("NCType");
+	 	String AllowAbilityToCreate = retrieve("AllowAbilityToCreate");
+*/
+	 	 
 	 	
-	 	securitygroup.CheckboxInNCTypeRelation(RowIndex,ColIndex);
+	 	securitygroup.CheckboxInNCTypeRelation("gridListContainer","Allow Ability To Create",ncType,"NC Type");
 	 	
 	 	clickOnConfigurationButton("Save","tab_secGrpToNcType");
 	 	

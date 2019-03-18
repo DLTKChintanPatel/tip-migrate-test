@@ -1,7 +1,4 @@
-
 package scenarios.Nonconformance;
-
-
 
 import baseClass.BaseClass;
 
@@ -38,7 +35,7 @@ public class SM_REQN_1626 extends ApplicationKeywords {
 		String loginIdFieldName = retrieve("LoginIdFieldName");
 		String loginId = retrieve("LoginId");
 		
-		
+
 		clickOnSideTab("Access Control");
 		clickOnAccessControlTab("LogIn Id");
 		accessControl.enterQueryDetails(loginIdFieldName, loginId);
@@ -61,8 +58,8 @@ public class SM_REQN_1626 extends ApplicationKeywords {
 		ncSetup.typeInputLabel("PO Number", "CriticalView", "18520");
 		ncSetup.typeInputLabel("Drawing Number", "StandardView", "123");
 		ncSetup.typeInputLabel("Lot", "QuantityView", "1");
-		ncSetup.typeInputLabel("Nonconforming", "QuantityView", "2");//Work Order
-		ncSetup.typeInputLabel("Work Order", "QuantityView", "05.01.1.2");//ncPageContainer
+		ncSetup.typeInputLabel("Nonconforming", "QuantityView", "2");
+		ncSetup.typeInputLabel("Work Order", "CriticalView", "05.01.1.2");
 		clickOnConfigurationButton("Save", "ncPageContainer");
 		nonConformance.selectAlertPopUp("tracebility", "Save");
 		sManagement.navigatedTabCheckv2("Discrepancy");
@@ -70,56 +67,24 @@ public class SM_REQN_1626 extends ApplicationKeywords {
 		ncSetup.labelDropdownSelection("Predisposition", "GeneralView", 1);
 		ncSetup.typeInputLabel("Quantity", "GeneralView", "1");
 		ncSetup.typeInputLabel("Nonconformance Description", "StandardView", "Automation Testing");	
+		clickOnConfigurationButton("Save", "pageContent");
 		clickOnButton("Process");
 		nonConformance.getTextNc("SPR");
-		ncSetup.setLabelMandatoryVerifications("GeneralView", "Process Code");
+		clickOnButton("Process");
 		nonConformance.getTextNc("WCA");
 		clickOnButton("Process");
 		nonConformance.getTextNc("WPD");
 		ncSetup.setLabelMandatoryVerifications("GeneralView", "Process Code");
-		
-		
-		
-		
-		
-		
-		
-		
-		
-		
-		
-		
-		
-		
-		
-		
-		
-		///
-		ncSetup.deSelectLabelUIConfigurationMIcons("CriticalView", "PO Number", "lock");
-		ncSetup.SelectLabelUIConfigurationMIcons("CriticalView", "PO Number", "shield");
-		nonConformance.clickOnButton("Save Configuration");
-		clickOnSideTab("Nonconformance");
-		waitTime(3);
-		clickOnAccessControlTab(" Nonconformance ");
-		clickOnTab("Identification");
-		clickOnConfigurationButton("Save","ncPageContainer");
-		warningVerification("Please enter a valid PO Number before continuing");
-		ncSetup.warningkOk();
-		ncSetup.typeInputLabel("PO Number", "CriticalView", "ABC");
-		clickOnConfigurationButton("Save","ncPageContainer");
-		warningVerification("Please enter a valid PO Number before continuing");
-		ncSetup.warningkOk();
-		//Reset the Configuration
+		//Reset the Configurations
 		clickOnSideTab("Nonconformance");	
 		waitTime(3);
 		clickOnAccessControlTab(" NC Type Setup ");
-		ncSetup.ClickYesorNo("Yes");
-		nonConformance.clickOnNonconformanceExistingRow("NC Type", "VR", "ncTypeListGridContainer");
-		clickOnTab("UI Configuration");
-		ncSetup.deSelectLabelUIConfigurationMIcons("CriticalView", "PO Number", "shield");
-		nonConformance.clickOnButton("Save Configuration");
-
-		
+		nonConformance.clickOnNonconformanceExistingRow("NC Type","VR","ncTypeListGridContainer");
+		clickOnTab("Code Usage");
+		ncSetup.UncheckbeforeProcessingFollowingStatus("Status NEW", "Process Code");
+		ncSetup.UncheckbeforeProcessingFollowingStatus("Status WPD", "Process Code");
+		ncSetup.UncheckbeforeProcessingFollowingStatus("Status SPR", "Process Code");
+		clickOnConfigurationButton("Save", "pageContent");
 
 		if (accessControl.testFailure || setup.testFailure|| nonConformance.testFailure || obj.testFailure || ncSetup.testFailure ) {
 			this.testFailure = true;
