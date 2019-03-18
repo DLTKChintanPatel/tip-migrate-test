@@ -261,7 +261,7 @@ public class TraceableConfigurationListDAO extends BaseDAO{
             sql.append(join);
             sql.append("\n");
         }
-        sql.append("WHERE SN_UPPER_LEVEL.BUSINESS_UNIT = :businessUnit ");
+        sql.append("WHERE SN_UPPER_LEVEL.BUSINESS_UNIT = :businessUnit AND SN_UPPER_LEVEL.R_STATUS = 'A' ");
 
         for(String crit : qOptions.getCriteria()) {
             sql.append(crit);
