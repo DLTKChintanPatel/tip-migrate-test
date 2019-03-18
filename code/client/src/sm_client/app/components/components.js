@@ -1,4 +1,4 @@
-// LINT_TAG 7D2D4F9EE0228D1447D0A48800A1539A488DA60ACE0D5E4B5143FC2E650B71CD
+// LINT_TAG 29EF5615206A567617BAA1538F032307D4E2C8014B9C7FFD203092E3EA5D568
 // import '../../styles/devExTheme.css!';
 import angular from 'angular';
 import './nonconformance/nonconformance';
@@ -100,6 +100,7 @@ import './trainingManagement/tmProcess/tmPersonnelToSkillRelation/tmPersonnelToS
 import './auditAdministration/amCommonCriteria/amCommonCriteria';
 import './auditAdministration/amSpecificCriteria/amSpecificCriteria';
 import './auditAdministration/auditObjectiveComments/auditObjectiveComments';
+import './auditAdministration/amPassFailCode/amPassFailCode';
 import './codeMaintenance/specificCalibration/specificCalibration';
 import './codeMaintenance/commonCalibration/commonCalibration';
 import './receivingInspection/riProcess/riMaintainLocByInspection/riMaintainLocByInspection';
@@ -233,6 +234,7 @@ export default angular.module('app.components', [
     'app.amcommoncriteria',
     'app.amspecificcriteria',
     'app.auditobjectivecomments',
+    'app.ampassfailcode',
     'app.riparameters',
     'app.rifai',
     'app.ricommoncriteria',

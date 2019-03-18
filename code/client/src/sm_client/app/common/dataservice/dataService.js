@@ -1,4 +1,4 @@
-// LINT_TAG 2E1671C1A4BE10386E059C6816FDA80B990EF7E7CA19BAFFBFEF663C40C09815
+// LINT_TAG A155F9235F6C57BD398F8843612EBC6CABA1A5B37567E023DFA617104228DE92
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -1560,6 +1560,14 @@ class DataService {
 
     saveAmObjectiveComment(params) {
         return this.doPut('audit/saveAmObjectiveComment', params);
+    }
+
+    getAmPassFailCodes(params) {
+        return this.doPut('audit/amPassFailCodes', params);
+    }
+
+    saveAmPassFailCode(params) {
+        return this.doPut('audit/saveAmPassFailCode', params);
     }
 
     getLocationCodeList(params) {
