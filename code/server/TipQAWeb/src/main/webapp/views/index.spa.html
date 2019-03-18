@@ -29,7 +29,7 @@
                 type: 'PUT',
                 success: function (response) {
 
-                    var url = "app.min.js?v=" + response.buildNumber;
+                    var url = "app.min.js?v=" + response.clientGitHash;
                     $.ajax({
                         url: url,
                         type: 'GET',

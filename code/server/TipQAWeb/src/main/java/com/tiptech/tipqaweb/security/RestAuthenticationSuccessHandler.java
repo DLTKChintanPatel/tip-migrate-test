@@ -1,3 +1,4 @@
+// LINT_TAG 710C1FA12D47753F831DD86050380D0479C40E030A5CD1F35720855BC5C36836
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -11,10 +12,8 @@ import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
 import org.springframework.security.core.Authentication;
 import org.springframework.security.web.authentication.SimpleUrlAuthenticationSuccessHandler;
-import org.springframework.security.web.savedrequest.HttpSessionRequestCache;
+//import org.springframework.security.web.savedrequest.HttpSessionRequestCache;
 import org.springframework.security.web.savedrequest.RequestCache;
-import org.springframework.security.web.savedrequest.SavedRequest;
-import org.springframework.util.StringUtils;
 
 /**
  *
@@ -22,7 +21,7 @@ import org.springframework.util.StringUtils;
  */
 public class RestAuthenticationSuccessHandler extends SimpleUrlAuthenticationSuccessHandler{
 
-    private RequestCache requestCache = new HttpSessionRequestCache();
+//    private RequestCache requestCache = new HttpSessionRequestCache();
     
     @Override
     public void onAuthenticationSuccess(HttpServletRequest request, HttpServletResponse response, Authentication authentication) throws IOException, ServletException {
@@ -46,6 +45,6 @@ public class RestAuthenticationSuccessHandler extends SimpleUrlAuthenticationSuc
      public void setRequestCache(final RequestCache requestCache) {
         System.out.println("setRequestCache");
 
-        this.requestCache = requestCache;
+        //this.requestCache = requestCache;
     }
 }

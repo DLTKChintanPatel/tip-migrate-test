@@ -1,4 +1,4 @@
-// LINT_TAG EC6F0F86921B6E8116C8E5E5C010A0E99CFF191DBD9BD6834EB8E37F2E1BC1C1
+// LINT_TAG 52C6778A7554DDF85CE4E4D29B65C7EE3BB2C739F759EF93C39ACA4BE3DB0854
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -58,7 +58,9 @@ import com.tiptech.tipqaservices.dto.NcBaseDTO;
 import com.tiptech.tipqaservices.dto.NcTypeHistoryListResponseDTO;
 import com.tiptech.tipqaservices.dto.NcTypeRequestDTO;
 import com.tiptech.tipqaservices.dto.UpdateTaskPlanTemplateListForNcTypeResponseDTO;
+import java.util.Collections;
 import java.util.ArrayList;
+import java.util.Comparator;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
@@ -141,6 +143,11 @@ public class NcTypeService {
         Map<String, List<String>> allowDenyMap = userInfo.getAllowDenyMap();
         List<String> caTypesToCreate = allowDenyMap.get("CATypesCreate");
         List<CaType> caTypes = caTypeDAO.getCaTypesToCreate(caTypesToCreate, businessUnitList, "");
+        Collections.sort(caTypes, (Comparator) (Object o1, Object o2) -> {
+            CaType caType1 = (CaType) o1;
+            CaType caType2 = (CaType) o2;
+            return (caType1.getType().compareTo(caType2.getType()));
+        });
         response.setCaTypeList(caTypes);
         return response;
     }

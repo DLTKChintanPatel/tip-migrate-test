@@ -1,3 +1,4 @@
+// LINT_TAG 2B6FE56778C5B5FEE6C0FB66D673602D0121ED3D7F566C14D41843E227D4A8FD
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -25,7 +26,7 @@ public class RestLogoutHandler extends SimpleUrlLogoutSuccessHandler {
         Authentication authentication) throws IOException, ServletException {
         
         response.getWriter().append("\"Success\"");
-        response.setStatus(HttpServletResponse.SC_OK, "Logout Success");
+        response.setStatus(HttpServletResponse.SC_OK);
 //        super.onLogoutSuccess(request, response, authentication);       
     }
 }
