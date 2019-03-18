@@ -2172,10 +2172,6 @@ public class Nonconformance extends ApplicationKeywords {
 		
 
 		}
-		
-
-
-	}
 	public void readbleAutoPopulate(String value) {
 
 
@@ -3235,24 +3231,6 @@ public class Nonconformance extends ApplicationKeywords {
 		}
 	}
 
-	public void clickOnCreateNcSubButton(String btnName) {
-		try {
-			String btn = "Button xpath#xpath=//button[@class='btn btn-default']//span[@class='glyphicon glyphicon-"+btnName+"']";
-
-			if (isElementPresent(btn)) {
-				testStepInfo("Button is present");
-				clickOn(btn);
-			} 
-			else {
-				testStepInfo("Button is not present");
-
-			}
-		}catch (Exception e) {
-			testStepFailed(e.getMessage());
-		}
-
-
-	}
 
 	public String letterGetText(String id) {
 		try {
@@ -3375,55 +3353,6 @@ public class Nonconformance extends ApplicationKeywords {
 			scrollBar.click();
 
 
-
-		} catch (Exception e) {
-			e.printStackTrace();
-		}
-	}
-
-	public void taskPlanningCheckBox() {
-		try {
-
-			String checkBox="Checkbox in discrepancy tab #xpath=//input[@id='detailTaskPlanReq']";
-
-			if (isElementDisplayed(checkBox)) {
-				testStepInfo("Check Box is available");
-				testStepPassed("CheckBox is available");
-				if (isCheckBoxSelected(checkBox)) {
-					testStepInfo("Check Box is selected");
-					testStepPassed("CheckBox is selected");
-
-				} else {
-					clickOn(checkBox);
-				} 
-
-			}
-			else
-			{
-				testStepFailed("No checkBox is available");
-			}
-
-		} catch (Exception e) {
-			e.printStackTrace();
-		}
-	}
-
-	public void taskPlanningUnCheckBox() {
-		try {
-
-			String checkBox="Checkbox in discrepancy tab #xpath=//input[@id='detailTaskPlanReq']";
-
-			if (!isCheckBoxSelected(checkBox)) {
-
-				testStepInfo("Check Box is selected");
-				testStepFailed("CheckBox is selected");
-
-			} else {
-				clickOn(checkBox);
-				testStepInfo("CheckBox is not selected");
-				testStepPassed("Check Box is not selected");
-
-			}
 
 		} catch (Exception e) {
 			e.printStackTrace();
@@ -3603,20 +3532,6 @@ public class Nonconformance extends ApplicationKeywords {
 			testStepInfo(menu_options);
 
 		} catch (Exception e) {
-			e.printStackTrace();
-		}
-	}
-	public void enterLOT_QTY(String lotqty) {
-		try {
-			if(isElementPresent(quantitylot)) {
-				typeIn(quantitylot,lotqty);
-				testStepPassed("Succesfully entered lotQty ");
-			}
-			else {
-				testStepFailed("Failed to  enter lotQty ");
-			}
-		}
-		catch(Exception e) {
 			e.printStackTrace();
 		}
 	}
@@ -5068,8 +4983,6 @@ public void relaseNumber() {
 		
 		testStepFailed("clickOnCreateNcSubButton Method failed");
 	}
-
-}
 
 }
 	
