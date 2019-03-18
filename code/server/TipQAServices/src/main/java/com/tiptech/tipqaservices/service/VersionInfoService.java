@@ -1,3 +1,4 @@
+// LINT_TAG C9360591CBB595822C169E847ADA6DA6892D0E62BCCFACFDF9F989F05A6C60B8
 //Matthew P. Menze, Saturn Systems - 2016
 package com.tiptech.tipqaservices.service;
 
@@ -26,6 +27,7 @@ public class VersionInfoService {
         response.setTipQADBCompatibleVersion(info.get("TipQA-DB-Compatible-Version"));
         response.setCreatedBy(info.get("Created-By"));
         response.setBuildJDK(info.get("Build-Jdk"));
+        response.setClientGitHash(info.get("ClientGitHash"));
         return response;
     }
 }
