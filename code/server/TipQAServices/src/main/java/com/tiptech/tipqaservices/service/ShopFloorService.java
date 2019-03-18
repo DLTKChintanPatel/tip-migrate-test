@@ -1,4 +1,4 @@
-// LINT_TAG 835F92AEFBAD249612303DF7BB8F794874E61B4A983D9486B687A71FD08D1855
+// LINT_TAG 7756D9CD0BAE7BF95B868CA3A4AE450A9FB6A27A6D70A3F908C54D04D3F71FC0
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -633,7 +633,7 @@ public class ShopFloorService {
             }
 
             if (request.isIsSpecificInstructionCommentUpdated()) {
-                specificInstructionToSave.setSpecInstMtsn(memoService.saveMemoHtml("SN", specificInstructionToSave.getBusinessUnit(), request.getSpecificInstructionCommentText(), 0L));
+                specificInstructionToSave.setSpecInstMtsn(memoService.saveMemoHtml("SN", specificInstructionToSave.getBusinessUnit(), request.getSpecificInstructionCommentText(), 0L, false));
             }
 
             specificInstructionToSave.setDateModified(dateUtils.getCurrentDBDate());

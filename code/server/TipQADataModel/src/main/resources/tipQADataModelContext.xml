@@ -11,7 +11,7 @@
                 http://www.springframework.org/schema/aop/spring-aop-3.0.xsd">
  
     <aop:aspectj-autoproxy />
-    <bean id="loggingDAOAspect" class="com.tiptech.tipqaweb.aspect.LoggingAspect" />
+    <bean id="loggingAspect" class="com.tiptech.tipqaweb.aspect.LoggingAspect" />
 
     <!-- Configure annotated beans -->
     <context:annotation-config />
