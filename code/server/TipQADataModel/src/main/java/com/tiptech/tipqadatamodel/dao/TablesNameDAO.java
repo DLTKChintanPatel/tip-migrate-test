@@ -127,6 +127,7 @@ public class TablesNameDAO {
 
             System.out.println();//to change the line
             fileWriter.append(System.getProperty("line.separator"));
+            logger.debug( "Start building export data list." );
             while (rset.next()) {
 
                 String[] arr = new String[rsmd.getColumnCount()];
@@ -165,9 +166,12 @@ public class TablesNameDAO {
 
                 list.add(arr);
             }
+            logger.debug( "Finished building export data list." );
             // create CSVWriter object filewriter object as parameter 
             CSVWriter writer = new CSVWriter(fileWriter);
+            logger.debug( "Writing " + list.size() + " records to the csv file." );
             writer.writeAll(list);
+            logger.debug( "Finished writing records to the csv file." );
 
             // closing  connection 
             writer.close();
