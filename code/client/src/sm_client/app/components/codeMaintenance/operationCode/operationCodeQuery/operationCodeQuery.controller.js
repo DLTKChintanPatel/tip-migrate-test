@@ -1,4 +1,4 @@
-// LINT_TAG 7C47AD357C8B34583AB7DF1869248FD91B9536AF53386F2DD880A293E6D1C670
+// LINT_TAG 6A5B7986084F331CDB8C5A438934DFC01FF40895E311C53C801955E2DD1D80C4
 'use strict';
 import $log from 'hlog';
 import OperationCodeController from '../operationCode.controller';
@@ -21,12 +21,16 @@ class OperationCodeQueryController extends OperationCodeController {
             this.domain.accessType = $stateParams.accessType
         }
         this.initializeVariables();
+        
         let self1= this;
         $scope.$on('LANGUAGE_READY', function (event, arg) {
             self1.vari = self.dataService.returnLanguage();
         });
-
-
+        
+        if($stateParams.operationCode) {
+            this.operationCode = $stateParams.operationCode;
+            this.performQuery();
+        }
     }
 
     initializeVariables(){

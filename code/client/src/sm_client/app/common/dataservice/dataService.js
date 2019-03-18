@@ -1,4 +1,4 @@
-// LINT_TAG A155F9235F6C57BD398F8843612EBC6CABA1A5B37567E023DFA617104228DE92
+// LINT_TAG 4FA3069F16B056926CAB816029B0CE2E1D8A3F23275676DEE127BE9C2B0EADE
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -417,7 +417,7 @@ class DataService {
     */
     }
 
-    /** Convert date object into mm/dd/yyyy format */
+    //Convert date object into detailed date string (mm/dd/yyy hh:mm:ss)
     dateToFrmtDate(dateObj) {
         if (dateObj) {
             let date = new Date(dateObj);
@@ -5844,8 +5844,8 @@ class DataService {
     getgtMasterPreventiveMaintenance(params) {
         return this.doPut("gt/getGtPreventMaintenance", params);
     }
-    getgtMasterStnRelation(params) {
-        return this.doPut("gt/getGtStnRelation", params);
+    getgtMasterStnToolRelation(params) {
+        return this.doPut("gt/getGtStdUsed", params);
     }
     getgtMasterTestStation(params) {
         return this.doPut("gt/getGtTstStation", params);
@@ -5894,6 +5894,10 @@ class DataService {
     }
     saveAndUpdateGtTstStation(params) {
         return this.doPut('gt/saveAndUpdateGtTstStation', params);
+    }
+
+    saveAndUpdareGtStdUsed(params) {
+        return this.doPut('gt/saveAndUpdareGtStdUsed', params);
     }
 
     getDmDocumentHistoryList(params) {

@@ -1,3 +1,4 @@
+// LINT_TAG 299C9DF2396D13BB70F275C75E09A44782DD451F77B330E50806F22F44B7E4C4
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -18,7 +19,10 @@ let specificInstructionQuery = angular.module('specificinstructionquery', [
     $stateProvider
         .state('app.codemaintenance.specificinstruction.specificinstructionquery', {
             url: '/specificinstructionquery',
-            template: '<specificinstructionquery></specificinstructionquery>'
+            template: '<specificinstructionquery></specificinstructionquery>',
+            params: {
+                operationCode : null,   //Used on create of new NC
+            },
         });
 })
 .directive('specificinstructionquery', specificInstructionQueryComponent)
