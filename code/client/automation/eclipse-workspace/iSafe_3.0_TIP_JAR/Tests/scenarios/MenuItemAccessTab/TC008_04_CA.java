@@ -37,7 +37,7 @@ public class TC008_04_CA extends ApplicationKeywords{
 		String id = retrieve("id");
 		clickOnSideTab("Access Control");
 		clickOnAccessControlTab("LogIn Id");	
-		accessControl.enterQueryDetails(loginIdFieldName, loginId);
+		accessControl.enterQueryDetails(loginIdFieldName, logInId);
 		clickOnButton("Ok");
 		clickOnSideTab("Access Control");
 		clickOnAccessControlTab("Menu Item Access");	
@@ -223,7 +223,7 @@ public class TC008_04_CA extends ApplicationKeywords{
 		//WR-V-35484-0013.45 Base Script Developed We want to insert Model Name not yet Tested. Developed on 10/1/2019
 		testStepInfo("WR-V-35484-0013.45");
 		accessControl_MenuItemAccess.verifyCheckboxDefaultValueisFalse("Corrective Action Setup","Allow Mass Comments in CA");
-		*/
+	
 		
 		
 		// Vasanth

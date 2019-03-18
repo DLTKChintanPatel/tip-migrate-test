@@ -2668,6 +2668,7 @@ public class AccessControl extends ApplicationKeywords {
 		catch (Exception e) {
 			testStepPassed("Failed to display the form name");
 		}
+ }
 
 	public void verifyMenuItemAccessTabPopupGroupNames(String popupMessages) {
 		try
@@ -2701,7 +2702,7 @@ public class AccessControl extends ApplicationKeywords {
 				testStepFailed("Failed to check the checkbox");
 				}
 			}
-	}
+	
 public void moduleSetUpSingleCheckBox(String contents, String action, String id) {
 	try {
 		
@@ -2713,12 +2714,7 @@ public void moduleSetUpSingleCheckBox(String contents, String action, String id)
 			
 
 }
-
-
-
-
-
-		} else {
+	else {
 
 			testStepInfo("CheckBox is not selected upto this step");
 			clickOn(checkbox);
