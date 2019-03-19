@@ -1,4 +1,4 @@
-// LINT_TAG 26012A8F178928F4467B6C760BBF648268A7C6A6264D12081F61E5457132498
+// LINT_TAG BCF19A76B482DA4D10CAA32B6E7D88E037B31E5B5A4B980BA623E32D4FBFC0B
 package com.tiptech.tipqaservices.service;
 
 import com.habarisoft.scroogexhtml.ScroogeXHTML;
@@ -79,8 +79,9 @@ public class MemoService {
                  * display the RTF text. Do check out the rtfToHtml method below
                  * - it does spit out html code.
                  */
-
-                if (req.isIsConvertFromRTF()) {
+                htmlText = memoTextClob.getSubString(1, (int) memoTextClob.length());
+                
+                if (htmlText.startsWith("{\\rtf1")) {
                     inForText = memoTextClob.getAsciiStream();
                     inForHtml = memoTextClob.getAsciiStream();
                     RTFEditorKit rtfParser = new RTFEditorKit();
