@@ -42,7 +42,7 @@ public class SM_REQN_1599 extends ApplicationKeywords {
 		clickOnSideTab("Nonconformance");
 		waitTime(3);
 		clickOnAccessControlTab(" NC Type Setup ");
-		nonConformance.clickOnNonconformanceExistingRow("NC Type", "VR", "ncTypeListGridContainer");
+		nonConformance.clickOnNonconformanceExistingRow("NC Type","VR","ncTypeListGridContainer");
 		clickOnTab("UI Configuration");
 		ncSetup.deSelectLabelUIConfigurationMIcons("CriticalView", "PO Number", "lock");
 		ncSetup.SelectLabelUIConfigurationMIcons("CriticalView", "PO Number", "shield");

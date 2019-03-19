@@ -235,9 +235,9 @@ public class ApplicationKeywords extends APIKeywords {
 				}
 				else {
 					if (rowData.equals(expectedResult)) {
-						/*WebElement scrolltoBegining = driver.findElement(By.xpath("//div[@id='"+id+"']//tr[contains(@class,'dx-data-row')][1]//td[1]"));
+						WebElement scrolltoBegining = driver.findElement(By.xpath("//div[@id='"+id+"']//tr[contains(@class,'dx-data-row')][1]//td[1]"));
 						((JavascriptExecutor) driver).executeScript("arguments[0].scrollIntoView({behavior: 'instant', block: 'start', inline: 'start'});", scrolltoBegining);
-						 */break;
+						 break;
 					} else {
 						index++;
 					}
@@ -255,8 +255,8 @@ public class ApplicationKeywords extends APIKeywords {
 
 
 	public int getTableColumnIndexs(String id, String table, String tableHeader, String headerName) {
-		int index = 1;
-		try { 
+			int index = 1;
+			try { 
 
 			WebElement tableXpath=findWebElement(table);
 			List<WebElement> tableHeadersXpath = findWebElementsFrom(tableXpath, tableHeader);
@@ -414,17 +414,26 @@ public class ApplicationKeywords extends APIKeywords {
 
 	public void clickOnSideTab(String tabName) {
 		boolean flag = true;
-		String lnk_sideTab = "Side tab#xpath=//span[contains(text(),'" + tabName + "')]";
-		String module_drpdwn = "module dropdown#xpath=//div[@id='headingTwo']//span[text()='Modules']";
-		if(isElementDisplayed(lnk_sideTab)) {
-			flag = false;
+		try {
+			String lnk_sideTab = "Side tab#xpath=//span[normalize-space()='"+tabName+"']";
+			String module_drpdwn = "module dropdown#xpath=//div[@id='headingTwo']//span[text()='Modules']";
+			if(isElementDisplayed(lnk_sideTab)) {
+				testStepInfo("Old Side Panel UI");
+				flag = false;
+			}
+			if(flag == true) {
+				testStepInfo("NEW Side Panel Module UI Filter");
+				clickOn(module_drpdwn);
+				
+			}
+			clickOn(lnk_sideTab);
+			testStepPassed("Click on side tab "+tabName);
+		
 		}
-		if(flag == true) {
-			clickOn(module_drpdwn);
-
+		catch(Exception e) {
+			testStepFailed(""+tabName+" tab is not present in side panel" +e.getMessage());
 		}
-		clickOn(lnk_sideTab);
-		testStepPassed("Click on side tab "+tabName);
+		
 	}
 
 	public void moveToElement(String objectLocator) {
@@ -451,6 +460,7 @@ public class ApplicationKeywords extends APIKeywords {
 	}
 
 	public void clickOnConfigurationButton(String titleName,String id) {
+		//id code usage = pageContent
 
 		String buttonXpath = ""+titleName+" Button#xpath=//div[@id='"+id+"']//button[@title='"+titleName+"']";
 		if(isElementDisplayed(buttonXpath))
@@ -844,4 +854,54 @@ public class ApplicationKeywords extends APIKeywords {
 			testStepFailed("Warning Verification Failed");
 		}		
 	}
+	
+	public void scrollToTheElement(String titleName,String id)
+	{
+		String buttonXpath = ""+titleName+" Button#xpath=//div[@id='"+id+"']//button[@title='"+titleName+"']";
+		try {
+			if(isElementDisplayed(buttonXpath))
+			{
+			WebElement Element = findWebElement(buttonXpath);
+			JavascriptExecutor js = (JavascriptExecutor) driver;
+			js.executeScript("arguments[0].scrollIntoView();", Element);
+		} 
+		}catch (Exception e) {
+			testStepFailed("Failed to scroll to an Element");
+		}
+	}
+	
+	
+	public void scrollToTop()
+	{
+		/*String buttonXpath = ""+titleName+" Button#xpath=//div[@id='"+id+"']//button[@title='"+titleName+"']";*/
+		try {
+			//if(isElementDisplayed(buttonXpath))
+			//{
+			JavascriptExecutor js = (JavascriptExecutor) driver;
+			js.executeScript("window.scrollTo(0, 0);");
+		//} 
+		}catch (Exception e) {
+			testStepFailed("Failed to scroll to an Top");
+		}
+	}
+	
+	public void click(String tag , String value )
+	{
+		String clicksOn = ""+value+"#xpath=//"+tag+"[normalize-space()='"+value+"']";
+		
+		try {
+			if(isElementDisplayed(clicksOn))
+			{
+				clickOn(clicksOn);
+			}else
+			{
+				testStepFailed("Failed to click on "+value);
+			}
+			
+		} catch (Exception e) {
+			// TODO: handle exception
+			testStepFailed("Failed in Click Operation");
+		}
+	}
+	
 }
