@@ -63,6 +63,7 @@ public class GtStdUsedRequestDTO extends BaseDTO {
     private Date lastCalDate;
     private String partRevision;
     private boolean isNew;
+    private boolean isDeleted;
 
     /**
      * @return the toolNum
@@ -582,4 +583,12 @@ public class GtStdUsedRequestDTO extends BaseDTO {
         this.isNew = isNew;
     }
 
+    public boolean isIsDeleted() {
+        return isDeleted;
+    }
+
+    public void setIsDeleted(boolean isDeleted) {
+        this.isDeleted = isDeleted;
+    }
+    
 }

@@ -1,4 +1,4 @@
-// LINT_TAG C76FF64407F8F79AF141E06D7B51544ED57470A28E84C79BB8BE0C2C02385991
+// LINT_TAG 5C2C5BBC5B97EAC3FDB94C0DF3A206C5E923F40CD9CFFFB1C88CF5A4396E7EBE
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -34,6 +34,7 @@ import com.tiptech.tipqadatamodel.dao.GRepairOrdersDAO;
 import com.tiptech.tipqadatamodel.dao.GRouteCodeDAO;
 import com.tiptech.tipqadatamodel.dao.GSerialAssignDAO;
 import com.tiptech.tipqadatamodel.dao.GVendorDAO;
+import com.tiptech.tipqadatamodel.dao.GWorkOrderOperationStepsDAO;
 import com.tiptech.tipqadatamodel.dao.GtMasterDAO;
 import com.tiptech.tipqadatamodel.dao.ItemDAO;
 import com.tiptech.tipqadatamodel.dao.ModelNumberDAO;
@@ -205,6 +206,8 @@ import com.tiptech.tipqaservices.dto.FindFormAssetNumberResponseDTO;
 import com.tiptech.tipqaservices.dto.FindFormDmNumberResponseDTO;
 import com.tiptech.tipqaservices.dto.FindFormDmTypeRequestDTO;
 import com.tiptech.tipqaservices.dto.FindFormDmTypeResponseDTO;
+import com.tiptech.tipqaservices.dto.GetGWorkOrderOperationStepsListRequestDTO;
+import com.tiptech.tipqaservices.dto.GetGWorkOrderOperationStepsListResponseDTO;
 import com.tiptech.tipqaservices.dto.PersonnelIdFindFormRequestDTO;
 import com.tiptech.tipqaservices.dto.SecurityGroupFindFormResponseDTO;
 import com.tiptech.tipqaservices.dto.SourceCodeFindFormRequestDTO;
@@ -392,6 +395,9 @@ public class LookupService {
     
     @Autowired
     private GtMasterDAO gtMasterDAO;
+    
+    @Autowired
+    private GWorkOrderOperationStepsDAO gWorkOrderOperationStepsDAO;
     
     final static Logger logger = LogManager.getLogger(LookupService.class);
     
@@ -1138,6 +1144,14 @@ public class LookupService {
     public FindFormAssetNumberResponseDTO findAssetNumberList(FindFormAssetNumberRequestDTO request) {
         FindFormAssetNumberResponseDTO response = new FindFormAssetNumberResponseDTO();
         response.setGtMasterList(gtMasterDAO.findAssetNumberList(request, "A"));
+        return response;
+    }
+    
+    public GetGWorkOrderOperationStepsListResponseDTO getWorkOrderOperationStepsListFindForm(GetGWorkOrderOperationStepsListRequestDTO request){
+        GetGWorkOrderOperationStepsListResponseDTO response = new GetGWorkOrderOperationStepsListResponseDTO();
+        List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
+        response.setOperationCodeList(gWorkOrderOperationStepsDAO.getWorkOrderOperationStepsList(request.getWorkOrder(), 
+                request.getOperationCode(), request.getOperationDesc(), businessUnitList));
         return response;
     }
 }

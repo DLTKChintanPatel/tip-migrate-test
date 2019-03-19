@@ -89,7 +89,7 @@ public class GtTstStationDAO extends BaseDAO{
         }
     }
     
-    public Boolean deleteDtTstStation(String businessUnit, String toolNum, String subToolNum) {
+    public Boolean deleteGtTstStation(String businessUnit, String toolNum, String subToolNum) {
         Session session = sessionFactory.getCurrentSession();
 
         StringBuilder sb = new StringBuilder(2000);
