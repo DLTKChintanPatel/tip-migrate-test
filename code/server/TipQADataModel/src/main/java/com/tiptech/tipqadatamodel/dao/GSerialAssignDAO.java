@@ -613,7 +613,7 @@ public class GSerialAssignDAO {
     public TraceElemTransactionsQueryResponseDTO getTraceElemTransactionsQueryResult(String businessUnit, List<String> businessUnitList, String serialnum, String dateCode, String lotCode, String heatCode, String traceCode, String partNumber, String operator, String operation, Long stepOrder, Long subStepOrder,
                                     String opControlInsp, String opControlManuf, String opControlOsp, String nextOperationCode, Long nextOpStepOrder, Long nextOpSubStepOrder, Long snsn, Date opDatetimeFrom, Date opDatetimeTo, Long defectQty, String designate, String component, String supplier, String siteCode,
                                     String workOrder, String prevWorkOrder, String partRev, String inspectPartRev, String workCenter, String factoryCode, String locateCode, String priority, String workOrderStatus, String project, String routeTempUsed, Long routeTempRev, String planner, Date dateReleasedFrom, Date dateReleasedTo,
-                                    Date schedCompDateFrom, Date schedCompDateTo, String rStatus, String toolNumber, String ncNumber, String operatorResp){
+                                    Date schedCompDateFrom, Date schedCompDateTo, String rStatus, String toolNumber, String ncNumber, String operatorResp, Long queueHours){
         
         Session session = sessionFactory.getCurrentSession();
         StringBuilder sql = new StringBuilder( 2048 );
@@ -720,7 +720,7 @@ public class GSerialAssignDAO {
             sql.append(" AND (SN_TRANS_HIST.STEP_ORDER = :stepOrder) \n");
         }
         if(subStepOrder != null && subStepOrder > 0){
-            sql.append(" AND (SN_TRANS_HIST.STEP_ORDER_SUB = :stepOrderSub) \n");
+            sql.append(" AND (SN_TRANS_HIST.STEP_ORDER_SUB = :subStepOrder) \n");
         }
         if(!isNullorEmpty(opControlInsp)){
             sql.append(" AND (SN_TRANS_HIST.OP_CONTROL_INSPECTION = :opControlInsp) \n");
@@ -905,7 +905,9 @@ public class GSerialAssignDAO {
                 sql.append(" AND (SN_TRANS_HIST_TOOLS.TOOL_NUM = :toolNumber) \n");
             }
         }
-        
+        if(!isNull(queueHours) && queueHours > 0){
+           sql.append(" AND (SN_TRANS_HIST.QUE_TIME_HRS = :queueHours) \n");
+        }
 
         sql.append(" AND (SN_TRANS_HIST.BUSINESS_UNIT = :businessUnit) \n");
         sql.append(" AND (SN_TRANS_HIST.R_STATUS = :rStatus) ORDER BY SN_TRANS_HIST.SERIALNUM,\n" +
@@ -987,7 +989,7 @@ public class GSerialAssignDAO {
             query.setParameter("siteCode", siteCode);
         }
         if(!isNullorEmpty(workOrder)){
-            query.setParameter("project", project);
+            query.setParameter("workOrder", workOrder);
         }
         if(!isNullorEmpty(prevWorkOrder)){
             query.setParameter("prevWorkOrder", prevWorkOrder);
@@ -1025,6 +1027,9 @@ public class GSerialAssignDAO {
         if(!isNullorEmpty(planner)){
             query.setParameter("planner", planner);
         }
+        if(!isNullorEmpty(toolNumber)){
+            query.setParameter("toolNumber", toolNumber);
+        }
         if(!isNull(opDatetimeFrom)){
             query.setParameter("opDatetimeFrom", opDatetimeFrom);
         }
@@ -1042,6 +1047,9 @@ public class GSerialAssignDAO {
         }
         if(!isNull(schedCompDateTo)){
             query.setParameter("schedCompDateTo", schedCompDateTo);
+        }
+        if(!isNull(queueHours) && queueHours > 0){
+            query.setParameter("queueHours", queueHours);
         }
         query.setParameter("rStatus", rStatus);
         

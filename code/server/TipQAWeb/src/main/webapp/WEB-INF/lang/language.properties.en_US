@@ -9442,7 +9442,7 @@ DOCUMENT_CLASSIFICATION = Document Classification
 PLEASE_ENTER_VALID_DM_TYPE = Please enter valid DM Type value. The DM Type has to be atleast two characters long.
 WORK_OREDER_PROJECT = Work Order Project
 DATE_OF_OPERATION_FROM = Date of Operation From
-DATE_OF_OPERATION_To = Date of Operation To
+DATE_OF_OPERATION_TO = Date of Operation To
 WORK_ORDER_FIELDS = Work Order Fields
 ROUTING_TEMPLATE_REVISION = Routing Template Revision
 DATE_RELEASED_FROM = Date Released From
@@ -9486,3 +9486,7 @@ ENABLE_TRANSACTION_LOG_WARNING_MESSAGE = Warning: When Transaction Logging is en
 SERIAL_NUMBER_ASSIGNMENT_HISTORY = Serial Number Assignment History
 SERIAL_NUMBER_STATUS_HISTORY = Serial Number Status HistoryTEMPERATURE_CONTROLLED_MATERIAL = Temperature Controlled Material
 CONFIG_OVERWRITE_WARN = A saved query with that name already exists. Press OK to update it ?
+TRACEABLE_ELEMENT_TRANSACTIONS = Traceable Element Transactions
+INSPECTION_PART_REVISION = Inspection Part Revision
+NEXT_OPERATION_CODE = Next Operation Code
+PREVIOUS_WORK_ORDER = Previous Work Order

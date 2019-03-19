@@ -5,7 +5,11 @@
  */
 package com.tiptech.tipqaservices.dto;
 
+import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
+import com.fasterxml.jackson.databind.annotation.JsonSerialize;
 import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
+import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
+import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
 import java.util.Date;
 
 /**
@@ -39,7 +43,11 @@ public class TraceElemTransactionsQueryRequestDTO extends BaseRequestDTO{
     private String nextOperationCode ;
     private Long nextOperationStepOrder ;
     private Long nextOperationSubStepOrder ;
+    @JsonSerialize(using=JsonDateSerializer.class)
+    @JsonDeserialize(using=JsonDateDeserializer.class)
     private Date dateOfOperationFrom ;
+    @JsonSerialize(using=JsonDateSerializer.class)
+    @JsonDeserialize(using=JsonDateDeserializer.class)
     private Date dateOfOperationTo ;
     private String ncNumber ;
     private String operatorResponsible ;
@@ -52,9 +60,17 @@ public class TraceElemTransactionsQueryRequestDTO extends BaseRequestDTO{
     private String routingTempUsed ;
     private Long routingTempRev ;
     private String planner ;
+    @JsonSerialize(using=JsonDateSerializer.class)
+    @JsonDeserialize(using=JsonDateDeserializer.class)
     private Date dateReleasedFrom ;
+    @JsonSerialize(using=JsonDateSerializer.class)
+    @JsonDeserialize(using=JsonDateDeserializer.class)
     private Date dateReleasedTo ;
+    @JsonSerialize(using=JsonDateSerializer.class)
+    @JsonDeserialize(using=JsonDateDeserializer.class)
     private Date dateCompletionScheduledFrom ;
+    @JsonSerialize(using=JsonDateSerializer.class)
+    @JsonDeserialize(using=JsonDateDeserializer.class)
     private Date dateCompletionScheduledTo ;
     private String workOrderStatus ;
     private String priority ;

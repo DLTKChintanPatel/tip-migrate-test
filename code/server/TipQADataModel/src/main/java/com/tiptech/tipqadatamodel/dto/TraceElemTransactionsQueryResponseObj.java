@@ -15,7 +15,7 @@ import java.util.Date;
 public class TraceElemTransactionsQueryResponseObj extends SnTransHist{
     private String project;
     private String tempCodeUsed;
-    private String tempCodeRev;
+    private Long tempCodeRev;
     private String planner;
     private Date jobDate;
     private Date schCompleteDate;
@@ -104,7 +104,7 @@ public class TraceElemTransactionsQueryResponseObj extends SnTransHist{
         this.overrideAttachmentGrp = element[76] != null? ((Number)element[76]).longValue() : null;
         this.project = (String) element[77];
         this.tempCodeUsed = (String) element[78];
-        this.tempCodeRev = (String) element[79];
+        this.tempCodeRev = element[79] != null? ((Number)element[79]).longValue() : null;
         this.planner = (String) element[80];
         this.jobDate = (Date) element[81];
         this.schCompleteDate = (Date) element[82];
@@ -130,13 +130,15 @@ public class TraceElemTransactionsQueryResponseObj extends SnTransHist{
         this.tempCodeUsed = tempCodeUsed;
     }
 
-    public String getTempCodeRev() {
+    public Long getTempCodeRev() {
         return tempCodeRev;
     }
 
-    public void setTempCodeRev(String tempCodeRev) {
+    public void setTempCodeRev(Long tempCodeRev) {
         this.tempCodeRev = tempCodeRev;
     }
+
+
 
     public String getPlanner() {
         return planner;
