@@ -1,11 +1,11 @@
-// LINT_TAG 22B9D17C018E9B8207ECF5F543FBA2262CBA63DAC115614B1A33FD61306EA5FC
+// LINT_TAG 5F953139DD1197A6DF7D20FC839F6F0860EB17B7A1FBF594CDA06B8189AC100F
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
 
 //insert code here
 class AmPassFailCodeController extends ComponentController {
-    constructor(name, dataService, ampassfailcodedomain, amPassFailCodeService, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService) {
+    constructor(name, dataService, ampassfailcodedomain, ampassfailcodeservice, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService) {
         super(name, dataService, $state, $q, $scope, $timeout);
         this.domain = ampassfailcodedomain;
         this.messageDialogBoxService = messageDialogBoxService;
@@ -15,7 +15,7 @@ class AmPassFailCodeController extends ComponentController {
         // this.$stateParams = $stateParams;
         this.dataService = dataService;
         this.userData = this.dataService.getUser().getUserData();
-        this.amPassFailCodeService = amPassFailCodeService;
+        this.ampassfailcodeservice = ampassfailcodeservice;
         this.vari = this.dataService.returnLanguage();
 
         if (!this.vari) {
@@ -150,19 +150,19 @@ class AmPassFailCodeController extends ComponentController {
         });
     }
 
-    saveAmPfCode(request) {
-        return this.dataService.saveAmPassFailCode(request).then(result => result.data);
+    saveAmPassFailCode() {
+        this.relationScope.$broadcast('AMPF_RECORD_SAVE');
     }
 
-    saveObjectiveComment() {
-        this.relationScope.$broadcast('AMPF_RECORD_SAVE');
+    saveAmPfCode(request) {
+        return this.dataService.saveAmPassFailCode(request).then(result => result.data);
     }
 
     cancelChanges() {
         this.relationScope.$broadcast('AMPF_RECORD_CANCEL');
     }
 
-    reactivateComment() {
+    reactivateAmPfCode() {
         let params = angular.copy(this.domain.currentAmPfRecord);
         params.rStatus = 'A';
         var self = this;
