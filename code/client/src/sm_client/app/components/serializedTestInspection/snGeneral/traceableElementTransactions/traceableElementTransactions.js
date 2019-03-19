@@ -8,7 +8,7 @@ import traceableElementTransactionsComponent from './traceableElementTransaction
 import traceableElementTransactionsDomain from './traceableElementTransactions.domain.js';
 import traceableElementTransactionsService from './traceableElementTransactions.svc.js';
 import 'angular-ui-sortable';
-//import traceableElementTransactionsQuery from './traceableElementTransactionsQuery/traceableElementTransactionsQuery.js';
+import traceableElementTransactionsQuery from './traceableElementTransactionsQuery/traceableElementTransactionsQuery.js';
 import traceableElementTransactionsList from './traceableElementTransactionsList/traceableElementTransactionsList.js';
 import traceableElementTransactionsFormView from './traceableElementTransactionsFormView/traceableElementTransactionsFormView.js';
 import TipAdminUIDrawer from '../../../common/adminUiDrawer/adminUiDrawer';
@@ -21,7 +21,7 @@ let traceableElementTransactions = angular.module( 'app.traceableelementtransact
     'ui.router',
     'ui.bootstrap',
     traceableElementTransactionsList.name,
-    //traceableElementTransactionsQuery.name,
+    traceableElementTransactionsQuery.name,
     traceableElementTransactionsFormView.name
     
 ] )

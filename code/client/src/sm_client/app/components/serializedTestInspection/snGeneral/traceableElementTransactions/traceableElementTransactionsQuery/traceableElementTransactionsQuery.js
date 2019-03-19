@@ -7,7 +7,7 @@ import 'angular-sanitize';
 import traceableElementTransactionsQueryComponent from './traceableElementTransactionsQuery.component';
 import traceableElementTransactionsQueryService from './traceableElementTransactionsQuery.svc';
 
-let traceableelementtransactionsformview = angular.module( 'traceableelementtransactionsformview', [
+let traceableelementtransactionsquery = angular.module( 'traceableelementtransactionsquery', [
     'ui.router',
     'ui.bootstrap'
 ] )
@@ -15,12 +15,14 @@ let traceableelementtransactionsformview = angular.module( 'traceableelementtran
         $urlRouterProvider.otherwise( '/' );
 
         $stateProvider
-            .state( 'app.traceableelementtransactions.traceableelementtransactionsformview', {
-                //"abstract": true,
-                "url":      '/traceableelementtransactionsformview',
-                "template": '<traceableelementtransactionsformview></traceableelementtransactionsformview>'
+            .state( 'app.traceableelementtransactions.traceableelementtransactionsquery', {
+                "url":      '/traceableelementtransactionsquery',
+                "template": '<traceableelementtransactionsquery></traceableelementtransactionsquery>',
+                params: {
+                    accessType : null, 
+                },
             } );
     } )
-    .directive( 'traceableelementtransactionsformview', traceableElementTransactionsQueryComponent )
+    .directive( 'traceableelementtransactionsquery', traceableElementTransactionsQueryComponent )
     .factory( 'traceableElementTransactionsQueryService', traceableElementTransactionsQueryService.factory );
-export default traceableelementtransactionsformview;
+export default traceableelementtransactionsquery;

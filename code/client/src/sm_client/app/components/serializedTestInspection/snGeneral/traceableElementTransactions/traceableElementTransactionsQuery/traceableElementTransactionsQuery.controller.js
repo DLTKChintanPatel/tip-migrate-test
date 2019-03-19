@@ -8,9 +8,8 @@ class traceableElementTransactionsQueryController extends traceableElementTransa
         super('traceableElementTransactionsQuery', dataService, traceableelementtransactionsdomain, traceableElementTransactionsQueryService, $state, $stateParams, $q, $scope, $timeout, $compile, shopfloorexecutiondomain);
 
         this.scope = $scope;
-        this.location =  $location;
         this.fromState = $stateParams.fromState;
-        this.domain = internalcustserialnumreldomain;
+        this.domain = traceableelementtransactionsdomain;
         this.traceableElementTransactionsQueryService = traceableElementTransactionsQueryService;
         this.parentScope = $scope.$parent.$parent.vm;
         if($stateParams && $stateParams.accessType){
@@ -18,6 +17,10 @@ class traceableElementTransactionsQueryController extends traceableElementTransa
         }
         this.userData = this.dataService.getUser().getUserData();
         var self = this;
+
+        if($stateParams && $stateParams.accessType){
+            this.domain.accessType = $stateParams.accessType
+        }
 
         $scope.checkBoxToggled = function (e) {
             $log.info(e);
@@ -110,7 +113,7 @@ class traceableElementTransactionsQueryController extends traceableElementTransa
         this.domain.queryObject.defectCode = "";
         this.domain.queryObject.referenceDesignator = "";
         this.domain.queryObject.defectQuantity = null;
-        this.domain.queryObject.partNumber = "";
+        this.domain.queryObject.component = "";
         this.domain.queryObject.supplier = "";
         this.domain.queryObject.siteCode = "";
         this.domain.queryObject.project = "";
@@ -129,6 +132,8 @@ class traceableElementTransactionsQueryController extends traceableElementTransa
     performQuery(){
         let params ={
             businessUnit: this.userData.businessUnit,
+            RStatus : "A",
+            rStatus : "A",
             serialNumber :this.domain.queryObject.serialNumber ,
             dateCode :this.domain.queryObject.dateCode,
             lotCode :this.domain.queryObject.lotCode ,
@@ -149,9 +154,9 @@ class traceableElementTransactionsQueryController extends traceableElementTransa
             operationCode :this.domain.queryObject.operationCode ,
             stepOrder :this.domain.queryObject.stepOrder ,
             subStepOrder :this.domain.queryObject.subStepOrder ,
-            inspection :this.domain.queryObject.inspection ,
-            manuf :this.domain.queryObject.manuf ,
-            osp :this.domain.queryObject.osp ,
+            inspection :this.domain.queryObject.inspection == true ? "T" :(this.domain.queryObject.inspection == false)? "F" : undefined,
+            manuf :this.domain.queryObject.manuf == true ? "T" :(this.domain.queryObject.manuf == false)? "F" : undefined ,
+            osp :this.domain.queryObject.osp == true ? "T" :(this.domain.queryObject.osp == false)? "F" : undefined ,
             nextOperationCode :this.domain.queryObject.nextOperationCode ,
             nextOperationStepOrder :this.domain.queryObject.nextOperationStepOrder ,
             nextOperationSubStepOrder :this.domain.queryObject.nextOperationSubStepOrder ,
@@ -162,7 +167,7 @@ class traceableElementTransactionsQueryController extends traceableElementTransa
             defectCode :this.domain.queryObject.defectCode ,
             referenceDesignator :this.domain.queryObject.referenceDesignator ,
             defectQuantity :this.domain.queryObject.defectQuantity ,
-            partNumber :this.domain.queryObject.partNumber ,
+            component :this.domain.queryObject.component ,
             supplier :this.domain.queryObject.supplier ,
             siteCode :this.domain.queryObject.siteCode ,
             project :this.domain.queryObject.project ,
@@ -176,15 +181,17 @@ class traceableElementTransactionsQueryController extends traceableElementTransa
             workOrderStatus :this.domain.queryObject.workOrderStatus ,
             priority :this.domain.queryObject.priority 
         }
-        this.traceableElementTransactionsQueryService.getInternalCustSerialNumRelQueryResultList(params).then(data =>{
+        this.traceableElementTransactionsQueryService.getTraceElemTransactionsQueryResult(params).then(data =>{
             if(data.message){
                 this.warningMessage = data.message;
                 angular.element("#warningMessTraceEleTransactQueryModal").modal("show")
             }
             else{
                 this.domain.clear();
-                // this.domain.internalCustSerialNumRelGridData = data.internalCustSnRelList || [];
-                // this.$state.go( 'app.internalcustserialnumrel.internalcustserialnumrellist' );
+                this.domain.traceElementTransactionsListFromDb = data.traceElementTransactionsList || [];
+                this.domain.selectedGridRow = null;
+                this.domain.transDataGridResults = null;
+                this.$state.go( 'app.traceableelementtransactions.traceableelementtransactionslist' );
             }
         })
     }

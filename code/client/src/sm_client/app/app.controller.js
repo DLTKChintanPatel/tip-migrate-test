@@ -1902,6 +1902,12 @@ class AppController extends ComponentController {
                                         "name": lang.TRACEABLE_ELEMENT_STATUS, 
                                         "url": "app.traceelementstatus.traceelementstatusquery",
                                         "accessType": this.userData.menuAccessMap.SNfrmSnItemStatus214 ? this.userData.menuAccessMap.SNfrmSnItemStatus214.accessType : "N"
+                                    },
+                                    {
+                                        "isVisible": this.userCanViewPage('SNfrmSnTransHist214'),
+                                        "name": lang.TRACEABLE_ELEMENT_TRANSACTIONS, 
+                                        "url": "app.traceableelementtransactions.traceableelementtransactionsquery",
+                                        "accessType": this.userData.menuAccessMap.SNfrmSnTransHist214 ? this.userData.menuAccessMap.SNfrmSnTransHist214.accessType : "N"
                                     }
                                 ]
                             }

@@ -6816,6 +6816,22 @@ class DataService {
 
     // Internal Cust/Serial Num rel End
 
+    // Trace Elem Transactions Start
+    getTraceElemTransactionsQueryResult(params){
+        return this.doPut('sn/getTraceElemTransactionsQueryResult', params); 
+    }
+
+    // updateInternalCustSerialNumRel(params){
+    //     return this.doPut('sn/updateInternalCustSerialNumRel', params); 
+    // }
+
+    // getGSerialAssignHistList(params){
+    //     return this.doPut('sn/getGSerialAssignHistList', params); 
+    // }
+    
+    // Trace Elem Transactions End
+
+
     saveOrUpdateRecordToolUsages(params) {
         return this.doPut('gt/saveOrUpdateRecordToolUsages', params);
     }
