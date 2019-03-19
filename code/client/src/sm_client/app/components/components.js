@@ -1,4 +1,4 @@
-// LINT_TAG 29EF5615206A567617BAA1538F032307D4E2C8014B9C7FFD203092E3EA5D568
+// LINT_TAG 8A69E71F7657F7C5E14B54DFD2FC58D1F933A3BE8193056099D88A24D1492157
 // import '../../styles/devExTheme.css!';
 import angular from 'angular';
 import './nonconformance/nonconformance';
@@ -157,6 +157,7 @@ import './gtProcess/gtProcess';
 import './workOrderTraveller/workOrderTraveller';
 import './configurationInterface/configurationInterface';
 //import approvalGroup from './codeMaintenance/approvalGroup/approvalGroup';
+import recordToolUsage from './gageAndTool/process/transactions/recordToolUsage/recordToolUsage';
 
 export default angular.module('app.components', [
     'app.nonconformance',
@@ -305,6 +306,7 @@ export default angular.module('app.components', [
     'app.snparams',
     'app.snprocreporttype',
     'app.traceelementstatus',
-    'app.internalcustserialnumrel'
+    'app.internalcustserialnumrel',
+    recordToolUsage.name
 ])
     .controller('ComponentController', ComponentController);

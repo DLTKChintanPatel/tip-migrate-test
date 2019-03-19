@@ -1,4 +1,4 @@
-// LINT_TAG D5293DB88169B8B198A5CF916132FCEF0BAFE430E021FC9CD5CE98C12323CAA2
+// LINT_TAG D550514AB9DF6861B7B872A7441C085988986BB95657352545DDD1470C06EE36
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../../../components.controller';
@@ -9,7 +9,7 @@ import {
     initGridStateStoring
 } from '../../../../../components/grid/grid.controller';
 
-import {openOperationFindForm} from '../../../../../components/common/operationFindForm/operationFindForm.controller';
+import {openWorkOrderOperationStepsFindForm} from '../../../../common/workOrderOperationStepsFindForm/workOrderOperationStepsFindForm.controller';
 import {openWorkOrderFindForm} from '../../../../common/workOrderFindForm/workOrderFindForm.controller';
 import {openAssetNumberFindForm} from '../../../../common/assetNumberFindForm/assetNumberFindForm.controller';
 
@@ -193,18 +193,18 @@ class RecordToolUsageController extends ComponentController {
         angular.element('#WorkOrderFind').modal('hide');
     }
 
-    openOperationFindForm() {
-        angular.element('#operationQuery').modal('show');
+    openWorkOrderOperationStepsFindForm() {
+        angular.element('#workOrderOperationStepsQuery').modal('show');
         let findFormParams = {};
-        findFormParams.appliesTo = [];
-        findFormParams.appliesTo.push('APPLIES_TO_GT');
         findFormParams.workOrder = this.domain.workOrder;
-        openOperationFindForm(this, findFormParams);
+        openWorkOrderOperationStepsFindForm(this, false, findFormParams);
     }
 
-    selectOperationFind(data) {
+    workOrderOperationStepsFindFormGridClickOK(data) {
         this.domain.operationCode = data[0].operationCode;
-        angular.element('#operationQuery').modal('hide');
+        this.domain.stepOrder = data[0].stepOrder;
+        this.domain.subStepOrder = data[0].stepOrderSub;
+        angular.element('#workOrderOperationStepsQuery').modal('hide');
     }
 
     assetNumberFindFormGridClickOK(selectedRows) {
