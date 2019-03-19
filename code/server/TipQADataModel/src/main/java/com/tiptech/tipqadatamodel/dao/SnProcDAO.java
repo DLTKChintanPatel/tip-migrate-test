@@ -1552,4 +1552,50 @@ public class SnProcDAO extends BaseDAO {
         return records;
     }
     
+    public SnTransHist getSnTransHistRecord(long snsn, String businessUnit){
+        Session session = sessionFactory.getCurrentSession();
+        Criteria ca = session.createCriteria(SnTransHist.class);
+        ca.add(Restrictions.eq("businessUnit", businessUnit));
+        ca.add(Restrictions.eq("snsn", snsn));
+        SnTransHist record = (SnTransHist) ca.uniqueResult();
+        return record;
+    }
+    
+    public void updateSnTransHistRecord ( SnTransHist snTransHist, boolean isDelete, String whoModified ) throws Exception {
+        Transaction tx = null;
+        Session session = sessionFactory.openSession();
+        try {
+            SnTransHistAudit snTransHistAudit = new SnTransHistAudit();
+            tx = session.beginTransaction();
+            tx.setTimeout( 1000 );
+            if(isDelete){
+                snTransHist.setRStatus("I");
+            }
+            snTransHist.setWhoModified(whoModified);
+            snTransHist.setRevision(snTransHist.getRevision() + 1);
+            snTransHist.setDateModified(dateUtils.getCurrentDBDate());
+            PropertyHelper.copyProperties( snTransHist, snTransHistAudit );
+            session.update(snTransHist);
+            session.save(snTransHistAudit);
+            tx.commit();
+            session.close();
+        } catch ( Exception e ) {
+            if ( tx != null ) {
+                tx.rollback();
+            }
+            session.close();
+            throw e;
+        }
+    }
+    
+    public List<SnTransHistAudit> getSnTransHistAuditTrail(long snsn, String businessUnit){
+        Session session = sessionFactory.getCurrentSession();
+        Criteria ca = session.createCriteria(SnTransHistAudit.class);
+        ca.add(Restrictions.eq("businessUnit", businessUnit));
+        ca.add(Restrictions.eq("snsn", snsn));
+        ca.addOrder(Order.desc("revision"));
+        List<SnTransHistAudit> records = ca.list();
+        return records;
+    }
+    
 }

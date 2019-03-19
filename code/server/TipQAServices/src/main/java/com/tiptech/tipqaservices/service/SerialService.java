@@ -221,7 +221,7 @@ public class SerialService {
         GSerialAssignAudit serialAssignAudit = new GSerialAssignAudit();
         BeanUtils.copyProperties( serialAssignAudit, serialAssign );
         gSerialAssignDAO.updateGSerialAssign( serialAssign );
-        gSerialAssignDAO.addGSerialAssignAudit( serialAssignAudit );
+//        gSerialAssignDAO.addGSerialAssignAudit( serialAssignAudit );
 
         response.setSerialAssign( serialAssign );
         return response;

@@ -88,6 +88,9 @@ public class SnTransHist  extends DomainBase {
      protected Long overrideAttachmentGrp;
      protected String overrideBy;
      protected Long overrideMtsn;
+     
+     // Non Db fields
+     private String commentText;
 
     public SnTransHist() {
     }
@@ -811,6 +814,14 @@ public class SnTransHist  extends DomainBase {
 
     public void setOverrideMtsn(Long overrideMtsn) {
         this.overrideMtsn = overrideMtsn;
+    }
+
+    public String getCommentText() {
+        return commentText;
+    }
+
+    public void setCommentText(String commentText) {
+        this.commentText = commentText;
     }
     
     

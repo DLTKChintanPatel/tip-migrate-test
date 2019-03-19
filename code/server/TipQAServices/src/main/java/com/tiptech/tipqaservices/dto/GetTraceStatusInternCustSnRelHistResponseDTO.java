@@ -7,6 +7,7 @@ package com.tiptech.tipqaservices.dto;
 
 import com.tiptech.tipqadatamodel.domain.GSerialAssignAudit;
 import com.tiptech.tipqadatamodel.domain.SnTransCurrAudit;
+import com.tiptech.tipqadatamodel.domain.SnTransHistAudit;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import java.util.List;
 
@@ -17,6 +18,7 @@ import java.util.List;
 public class GetTraceStatusInternCustSnRelHistResponseDTO extends BaseDTO{
     private List<GSerialAssignAudit> gSerialAssignAuditList;
     private List<SnTransCurrAudit> snTransCurrAuditList;
+    private List<SnTransHistAudit> snTransHistAuditList;
 
     public List<GSerialAssignAudit> getgSerialAssignAuditList() {
         return gSerialAssignAuditList;
@@ -34,7 +36,12 @@ public class GetTraceStatusInternCustSnRelHistResponseDTO extends BaseDTO{
         this.snTransCurrAuditList = snTransCurrAuditList;
     }
 
+    public List<SnTransHistAudit> getSnTransHistAuditList() {
+        return snTransHistAuditList;
+    }
 
-    
+    public void setSnTransHistAuditList(List<SnTransHistAudit> snTransHistAuditList) {
+        this.snTransHistAuditList = snTransHistAuditList;
+    }
     
 }
