@@ -1,4 +1,4 @@
-// LINT_TAG DA22A6464BF8B73EA0DDCC596730211864D81A0A956022031D1868CCA2825351
+// LINT_TAG 744CDB4A4C724F51607B3A549FE26CA505B71A1D6C25B70ACD1B3BF5464CFF04
 'use strict';
 import angular from 'angular';
 import 'angular-ui-router';
@@ -14,7 +14,10 @@ let gtMasterIdentification = angular.module('gtMasterIdentification', [
         $stateProvider
             .state('app.gtmaster.gtmasteridentification', {
                 url: '/gtmasteridentification',
-                template: '<gtmasteridentification></gtmasteridentification>'
+                template: '<gtmasteridentification></gtmasteridentification>',
+                params: {
+                    creationInitiated : false
+                }
             });
     })
 .directive('gtmasteridentification', gtMasterIdentificationComponent)

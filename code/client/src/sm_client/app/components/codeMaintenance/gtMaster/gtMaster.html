@@ -84,7 +84,7 @@
                     {{vm.vari[0].TEST_STATION }}
                 </a>
             </li>
-            <li role="presentation" ui-sref-active="active">
+            <li role="presentation" ui-sref-active="active" ng-if="vm.userData.gtData.gtTypeObj.maintScreen == 0">
                 <a id="tab_10" ng-attr-title="{{vm.vari[0].PROPERTY_RECORD }}" class="inner_tab wrap-lablel" ui-sref="app.gtmaster.gtmasterpropertyrecord"
                     aria-controls="tab_disposition" role="tab">
                     {{vm.vari[0].PROPERTY_RECORD }}
