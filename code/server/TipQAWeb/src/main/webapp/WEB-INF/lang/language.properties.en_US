@@ -9485,3 +9485,6 @@ PLEASE_ENTER_REASSIGN_COMMENTS = Please enter a Reason for Reassignment Comment 
 ENABLE_TRANSACTION_LOGGING = Enable Transaction Logging
 ENABLE_TRANSACTION_LOG_WARNING_MESSAGE = Warning: When Transaction Logging is enabled, the database size would grow due to logging.  Please work with your DBA to cleanup G_TRANSACT_LOG table as needed.
 TEMPERATURE_CONTROLLED_MATERIAL = Temperature Controlled Material
+DM_SUBSCRIPTIONS = DM Subscriptions
+DUPLICATE_LOGIN_ID = Duplicate Login Id Exists
+CAN_ONLY_SUB_OWN_LOGIN = Your security is set up so that you may only Subscribe / Unsubscribe your own Login Id

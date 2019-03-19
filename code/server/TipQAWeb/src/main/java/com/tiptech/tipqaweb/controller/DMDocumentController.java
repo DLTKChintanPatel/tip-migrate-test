@@ -1,4 +1,4 @@
-// LINT_TAG FBBFD5CAD712AE97B91685B0054A5A70E0B5B0021C64D86FCB574737769B340D
+// LINT_TAG 63426DCF9DB4A428CE4CE56AEAE9CD2BFF09412F69BC22BE7F7B870327CD20A9
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -76,6 +76,9 @@ import com.tiptech.tipqaservices.dto.UpdateDmEscalationResponseDTO;
 import com.tiptech.tipqaservices.service.DMDocumentService;
 import com.tiptech.tipqadatamodel.aspect.Loggable;
 import com.tiptech.tipqadatamodel.dto.DmDocumentReverseRequestDTO;
+import com.tiptech.tipqadatamodel.dto.DmGetDocumentSubscriptionRelRequestDTO;
+import com.tiptech.tipqadatamodel.dto.DmGetDocumentSubscriptionRelResponseDTO;
+import com.tiptech.tipqadatamodel.dto.DmUpdateSubscriptionRelRequestDTO;
 import java.util.ArrayList;
 import java.util.List;
 import org.apache.logging.log4j.LogManager;
@@ -929,6 +932,36 @@ public class DMDocumentController {
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
             response = new DmDocumentNextStatusResponseDTO();
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "dm/getDocumentSubscriptionRel", method = RequestMethod.PUT)
+    public DmGetDocumentSubscriptionRelResponseDTO getDocumentSubscriptionRel(@RequestBody DmGetDocumentSubscriptionRelRequestDTO req) throws Exception, Throwable {
+        DmGetDocumentSubscriptionRelResponseDTO response = null;
+        try {
+            if (req != null) {
+                response = dmDocumentService.getDocumentSubscriptionRel(req);
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new DmGetDocumentSubscriptionRelResponseDTO();
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "dm/updateDmSubscription", method = RequestMethod.PUT)
+    public DmGetDocumentSubscriptionRelResponseDTO updateDmSubscription(@RequestBody DmUpdateSubscriptionRelRequestDTO req) throws Exception, Throwable {
+        DmGetDocumentSubscriptionRelResponseDTO response = null;
+        try {
+            if (req != null) {
+                response = dmDocumentService.updateDmSubscription(req);
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new DmGetDocumentSubscriptionRelResponseDTO();
             response.setMessage(e.getMessage());
         }
         return response;
