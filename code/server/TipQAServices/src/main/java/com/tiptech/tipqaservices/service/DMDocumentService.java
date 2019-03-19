@@ -1,4 +1,4 @@
-// LINT_TAG C9C9054A6DA6BBDFA7216D3EBF790BAEBBA4E1174BD7B2C0B64CD366877308F6
+// LINT_TAG B0EBA9456A348832EB2C0D161387A94329F8C79C6F18E8CDE8F6ABE497C6524D
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -802,8 +802,8 @@ public class DMDocumentService {
             if(req.isCheckOut()) {
                 if(dmDocument.getDateCheckedout() != null) {
                     response.setMessage("DM_DOCUMENT_IS_ALREADY_CHECKED_OUT");
-        return response;
-    }
+                    return response;
+                }
                 dmDocument.setDateCheckedout(now);
                 dmDocument.setCheckedoutBy(req.getLoginId());
                 dmDocument.setDocPath("Web Download");
@@ -824,6 +824,13 @@ public class DMDocumentService {
                 dmDocument.setDateFileModifiedPrimary(now);
                 dmDocument.setDateCheckedin(now);
                 dmDocument.setCheckedinBy(req.getLoginId());
+                updateAging = true;
+            } else if(req.isUnCheckOut()) {
+                dmDocument.setDateCheckedout(null);
+                dmDocument.setCheckedoutBy(null);
+                dmDocument.setDocPath(null);
+                dmDocument.setDateCheckedin(null);
+                dmDocument.setCheckedinBy(null);
                 updateAging = true;
             } else {
                 response.setMessage("INVALID_REQUEST");
@@ -1191,21 +1198,38 @@ public class DMDocumentService {
                 dmDocument.setRevision(dmDocument.getRevision() + 1);  
                 dmDocument.setNextEscDate(setDmEscDate("WA",dmDocument.getDmTypeCode(),req.getBusinessUnit()));
                 
-                //update approvals
-                List<DmAppr> approvalList = getDmWaApprovalList(dmDocument.getDmTypeCode(), dmDocument.getDmsn(), dmDocument.getDocRev(), req.getBusinessUnit(), dmDocument.getDeptNumber());
-                for(DmAppr tempGrp : approvalList){
-                    dmApprDAO.saveOrUpdate(tempGrp);   
+                if(("T").equals(dmType.getAutoReleaseDoc())){
+                    dmDocument.setDmStatus("REL");
+                    dmDocument.setNextEscDate(setDmEscDate("REL",dmDocument.getDmTypeCode(),req.getBusinessUnit()));
+                    DmAppr tempAppr = new DmAppr(0, dmDocument.getDmsn(), userInfo.getLoginId(), dmDocument.getDocRev(), 1L, userInfo.getLoginId(), dateUtils.getCurrentDBDate(), "ACC", dmDocument.getBusinessUnit());
+                    dmApprDAO.saveOrUpdate(tempAppr); 
+                    dmDocument.setWhoResp(userInfo.getLoginId());
+                    dmDocument.setDocReviewDate(nextDateInRange.calculateNextDate(dateUtils.getCurrentDBDate(), dmType.getFrequencyNumber(), dmDocument.getBusinessUnit()));
+                    //updates current and saves current into hist
+                    dmDocumentDAO.saveDmDocument(dmDocument);  
+                } else {
+                    //update approvals
+                    List<DmAppr> approvalList = getDmWaApprovalList(dmDocument.getDmTypeCode(), dmDocument.getDmsn(), dmDocument.getDocRev(), req.getBusinessUnit(), dmDocument.getDeptNumber());
+                    for(DmAppr tempGrp : approvalList){
+                        dmApprDAO.saveOrUpdate(tempGrp);   
+                    }
+                    List<DmAppr> approvalResponse = dmApprDAO.getDmAppr(businessUnits, dmDocument.getDmsn());
+                    dmDocument.setWhoResp(approvalResponse.get(0).getPresp());
+
+                    //updates current and saves current into hist
+                    dmDocumentDAO.saveDmDocument(dmDocument);
+
+                    //Email
+
+                    String dmsn = Long.toString(dmDocument.getDmsn());
+                    emailService.createEmailRecord(null,dmsn, "DM", dmDocument.getWhoResp(), dmDocument.getDmStatus(),
+                              userInfo.getLoginId(), dmDocument.getBusinessUnit(), null, null,
+                              null, dmDocument.getDmsn(), 0, null,  null,
+                              null, null,  false, false, "", "", "");
+
+                    response.setDmApprGroup(approvalResponse);
                 }
-                List<DmAppr> approvalResponse = dmApprDAO.getDmAppr(businessUnits, dmDocument.getDmsn());
-                dmDocument.setWhoResp(approvalResponse.get(0).getPresp());
                 
-                //updates current and saves current into hist
-                dmDocumentDAO.saveDmDocument(dmDocument);
-                
-//                email TODO
-//                emailService.createEmailRecord();
-                
-                response.setDmApprGroup(approvalResponse);
                 response.setDmDocument(dmDocument);
                 break;
             case "WA":
