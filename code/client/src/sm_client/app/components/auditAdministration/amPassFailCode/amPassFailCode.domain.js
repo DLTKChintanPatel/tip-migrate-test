@@ -1,4 +1,4 @@
-// LINT_TAG FC0966321030BB75B9E47D410F4B9F69B87D05FBE29FBA6A2E930B3660488882
+// LINT_TAG 3FE9294977F38B7BD155C6EB1F82F2A53AA9016C864FA7905829C1119BBACDF7
 'use strict';
 import $log from 'hlog';
 
@@ -38,7 +38,7 @@ class AmPassFailCodeDomain {
 
     setNotCurBU(rec, curBU) {
         if (rec && rec.businessUnit) {
-            this.notCurBU = (this.currentAmPfRecord.businessUnit != curBU);
+            this.notCurBU = (rec.businessUnit != curBU);
         } else {
             this.notCurBU = true;
         }
