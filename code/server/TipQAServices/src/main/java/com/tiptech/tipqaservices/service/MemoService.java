@@ -1,4 +1,4 @@
-// LINT_TAG 3521B1CCADDD2CABEC6B254A84CFE1A92BA6493F21388CE41AF2F92B89B899EF
+// LINT_TAG 26012A8F178928F4467B6C760BBF648268A7C6A6264D12081F61E5457132498
 package com.tiptech.tipqaservices.service;
 
 import com.habarisoft.scroogexhtml.ScroogeXHTML;
@@ -16,6 +16,7 @@ import java.io.InputStream;
 import java.io.StringReader;
 import java.io.StringWriter;
 import java.security.InvalidParameterException;
+import java.sql.Clob;
 import javax.swing.text.Document;
 import static java.util.Objects.isNull;
 import javax.swing.text.rtf.RTFEditorKit;
@@ -66,8 +67,11 @@ public class MemoService {
         if (memoTextIntfc != null && memoTextIntfc.getMemoText() != null) {
             InputStream inForText = null;
             InputStream inForHtml = null;
+            String text = null;
+            String htmlText = null;
             try {
                 BeanUtils.copyProperties(memoResponseDTO, memoTextIntfc);
+                Clob memoTextClob = memoTextIntfc.getMemoText();
                 /**
                  * Changing the code below to convert RTF to plain text. This
                  * change is required till the RTF display is fixed. TODO !!! :
@@ -75,28 +79,34 @@ public class MemoService {
                  * display the RTF text. Do check out the rtfToHtml method below
                  * - it does spit out html code.
                  */
-                inForText = memoTextIntfc.getMemoText().getAsciiStream();
-                inForHtml = memoTextIntfc.getMemoText().getAsciiStream();
 
-                RTFEditorKit rtfParser = new RTFEditorKit();
-                Document document = rtfParser.createDefaultDocument();
-                rtfParser.read(inForText, document, 0);
-                String text = document.getText(0, document.getLength());
-                String rtfText = IOUtils.toString(inForHtml, "UTF-8");
-                // create a converter instance
-                ScroogeXHTML scrooge = new ScroogeXHTML();
+                if (req.isIsConvertFromRTF()) {
+                    inForText = memoTextClob.getAsciiStream();
+                    inForHtml = memoTextClob.getAsciiStream();
+                    RTFEditorKit rtfParser = new RTFEditorKit();
+                    Document document = rtfParser.createDefaultDocument();
+                    rtfParser.read(inForText, document, 0);
+                    text = document.getText(0, document.getLength());
+                    String rtfText = IOUtils.toString(inForHtml, "UTF-8");
+                    // create a converter instance
+                    ScroogeXHTML scrooge = new ScroogeXHTML();
 //                 configure conversion options
-                scrooge.setAddOuterHTML(true);
-                scrooge.setConvertTables(true);
-                scrooge.setDocumentType(DocumentType.HTML5); 
-                String htmlText = scrooge.convert(rtfText);
-                if(!isNull(htmlText)){ // DDD 2/21/2018: Need to remove title tag from appearing in the memo text to user
+                    scrooge.setAddOuterHTML(true);
+                    scrooge.setConvertTables(true);
+                    scrooge.setDocumentType(DocumentType.HTML5);
+                    htmlText = scrooge.convert(rtfText);
+                } else {
+                    htmlText = memoTextClob.getSubString(1, (int) memoTextClob.length());
+                    text = htmlText;
+                }
+
+                if (!isNull(htmlText)) { // DDD 2/21/2018: Need to remove title tag from appearing in the memo text to user
                     htmlText = htmlText.replace("<title>Untitled document</title>", "");
                 }
                 if (text.length() == 0) {
                     StringWriter w = new StringWriter();
                     IOUtils.copy(memoTextIntfc.getMemoText().getCharacterStream(), w);
-                    text = w.toString(); 
+                    text = w.toString();
                     htmlText = text;
                 }
                 memoResponseDTO.setText(text);
@@ -225,9 +235,15 @@ public class MemoService {
         }
         return response;
     }
+    public long saveMemoHtml(String moduleType, String businessUnit,String htmlStringMemo, Long instMtsn) throws InvalidParameterException, IOException {
+        return this.saveMemoHtml(moduleType, businessUnit, htmlStringMemo, instMtsn, true);
+    }
     
-    public long saveMemoHtml(String moduleType, String businessUnit,String htmlStringMemo, Long instMtsn) throws InvalidParameterException, IOException{
-        String instTextInRtf = isNullorEmpty(htmlStringMemo)? "" : htmlToRtfConverter.covertHTMLToRTF((htmlStringMemo));
+    public long saveMemoHtml(String moduleType, String businessUnit,String htmlStringMemo, Long instMtsn, boolean isConvertToRTF) throws InvalidParameterException, IOException{
+        String instTextInRtf = isNullorEmpty(htmlStringMemo)? "" : htmlStringMemo;
+        if(isConvertToRTF && !isNullorEmpty(htmlStringMemo)) {
+            instTextInRtf = htmlToRtfConverter.covertHTMLToRTF((htmlStringMemo));
+        }
         long tempMtsn;
 
         if (instMtsn == null) {

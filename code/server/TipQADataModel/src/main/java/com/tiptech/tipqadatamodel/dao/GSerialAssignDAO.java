@@ -1,3 +1,4 @@
+// LINT_TAG 69FD42B91040D22D6651092DB835104624F196E69E1CB50DD16455D5567CAD60
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -17,7 +18,6 @@ import com.tiptech.tipqadatamodel.dto.TraceElemTransactionsQueryResponseDTO;
 import com.tiptech.tipqadatamodel.dto.TraceElemTransactionsQueryResponseObj;
 import com.tiptech.tipqadatamodel.util.ProjectAccess;
 
-import com.tiptech.tipqadatamodel.util.StringHelper;
 import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
 import edu.emory.mathcs.backport.java.util.Collections;
 import java.util.ArrayList;
@@ -201,28 +201,28 @@ public class GSerialAssignDAO {
     public List<GSerialAssign> getSerialAssignList(FindFormSerialAssignRequestDTO req, List<String> businessUnits){
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(GSerialAssign.class);
-        if(!StringHelper.isNullorEmpty(req.getInternalSn())){
+        if(!isNullorEmpty(req.getInternalSn())){
             if(req.getInternalSn().contains("%") || req.getInternalSn().contains("_")){
                 cr.add(Restrictions.like("serialnum", req.getInternalSn()));
             }else{
                 cr.add(Restrictions.eq("serialnum", req.getInternalSn()));
             }
         }
-        if(!StringHelper.isNullorEmpty(req.getPartNumber())){
+        if(!isNullorEmpty(req.getPartNumber())){
             if(req.getPartNumber().contains("%") || req.getPartNumber().contains("_")){
                 cr.add(Restrictions.like("partNumber", req.getPartNumber()));
             }else{
                 cr.add(Restrictions.eq("partNumber", req.getPartNumber()));
             }
         }
-        if(!StringHelper.isNullorEmpty(req.getWorkOrder())){
+        if(!isNullorEmpty(req.getWorkOrder())){
             if(req.getWorkOrder().contains("%") || req.getWorkOrder().contains("_")){
                 cr.add(Restrictions.like("workOrder", req.getWorkOrder()));
             }else{
                 cr.add(Restrictions.eq("workOrder", req.getWorkOrder()));
             }
         }
-        if(!StringHelper.isNullorEmpty(req.getOperator())){
+        if(!isNullorEmpty(req.getOperator())){
             if(req.getOperator().contains("%") || req.getOperator().contains("_")){
                 cr.add(Restrictions.like("operator", req.getOperator()));
             }else{
@@ -232,14 +232,14 @@ public class GSerialAssignDAO {
         if(req.getDateOfOperation() != null){
             cr.add(Restrictions.eq("opdatetime", req.getDateOfOperation()));
         }
-        if(!StringHelper.isNullorEmpty(req.getLastOperation())){
+        if(!isNullorEmpty(req.getLastOperation())){
             if(req.getLastOperation().contains("%") || req.getLastOperation().contains("_")){
                 cr.add(Restrictions.like("lastOperation", req.getLastOperation()));
             }else{
                 cr.add(Restrictions.eq("lastOperation", req.getLastOperation()));
             }
         }
-        if(!StringHelper.isNullorEmpty(req.getCustomerSerialNumber())){
+        if(!isNullorEmpty(req.getCustomerSerialNumber())){
             if(req.getCustomerSerialNumber().contains("%") || req.getCustomerSerialNumber().contains("_")){
                 cr.add(Restrictions.like("custSerialNumber", req.getCustomerSerialNumber()));
             }else{
@@ -269,7 +269,7 @@ public class GSerialAssignDAO {
 
     public boolean checkForDuplicateSerials(List<String> serialNums, String snUniqueOrSnPn, String partNumber, String businessUnit){
         StringBuilder sql = new StringBuilder(2048);
-        boolean includePart = (!StringHelper.isNullorEmpty(snUniqueOrSnPn) && "P".equals(snUniqueOrSnPn));
+        boolean includePart = (!isNullorEmpty(snUniqueOrSnPn) && "P".equals(snUniqueOrSnPn));
         sql.append("SELECT SERIALNUM " +
                     " FROM G_SERIAL_ASSIGN " +
                     " WHERE SERIALNUM = :serialNum " +
