@@ -1,4 +1,4 @@
-// LINT_TAG 50B57CD8E07792986BBE86A6D43158FF8D99210FD5A3F9442618521B8CF4591C
+// LINT_TAG 1F44042C660AAF64413AE9F62C5F30F606DE8C8138086819415DC0D9E59D855B
 'use strict';
 import $log from 'hlog';
 
@@ -312,6 +312,16 @@ class ncListService {
                 alignment: 'center',
                 dataField: 'ncContract',
                 caption: lang.CONTRACT
+            },
+            {
+                alignment: 'center',
+                dataField: 'ncPnCost',
+                caption: lang.PART_COST
+            },
+            {
+                alignment: 'center',
+                dataField: 'partExtendedCost',
+                caption: lang.PART_EXTENDED_COST
             },
             {
                 alignment: 'center',

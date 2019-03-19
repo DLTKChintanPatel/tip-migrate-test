@@ -1,4 +1,4 @@
-// LINT_TAG 7B9E245860D1CD6B1DF421D09B6C9B010D881D9E7C4E32FFAF6946B1C0E7D3ED
+// LINT_TAG 952E26404715AC82412E801FDDA99166D2AFEFE259E955A47EB00018821A1644
 'use strict';
 import $log from 'hlog';
 import ComponentController from './components/components.controller';
@@ -30,7 +30,7 @@ class AppController extends ComponentController {
         this.recursiveSelectionEnabled = false;
         this.treeViewListGridContainer = 'treeViewListGridContainer';
 
-        this.module = ["AC", "AM", "CA", "CH", "DM", "IP", "MD", "NC", "RI", "SN", "SPC", "SM", "TM"];
+        this.module = ["AC", "AM", "CA", "CH", "DM", "IP", "MD", "NC", "RI", "SN", "SPC", "SM", "TM", "TCM"];
         this.selectedModule = this.module[0];
 
         this.getFavoriteTreeView = function (selectedModule) {
@@ -86,6 +86,10 @@ class AppController extends ComponentController {
                 }
                 case 'MD': {
                     self.dmTreeGridList = self.favorite.mdMenu;
+                    break;
+                }
+                case 'TCM': {
+                    self.dmTreeGridList = self.favorite.tcmMenu;
                     break;
                 }
                 default: {
@@ -1263,6 +1267,9 @@ class AppController extends ComponentController {
                     availableMenuItems = this.getSFEMenu();
                     break;
                 }
+                case 'TCM': {
+                    availableMenuItems = this.getTCMMenu();
+                }
                 default:
                     availableMenuItems = [];
                     break;
@@ -1286,7 +1293,7 @@ class AppController extends ComponentController {
     getDefaultFavoriteMenu() {
         this.favorite.acMenu = this.favorite.amMenu = this.favorite.caMenu = this.favorite.chMenu = this.favorite.dmMenu =
         this.favorite.ipMenu = this.favorite.ncMenu = this.favorite.riMenu = this.favorite.smMenu = this.favorite.snMenu =
-        this.favorite.spcMenu = this.favorite.tmMenu = this.favorite.mdMenu = [];
+        this.favorite.spcMenu = this.favorite.tmMenu = this.favorite.tcmMenu = this.favorite.mdMenu = [];
         if (this.vari) {
             this.favorite.acMenu = this.getACMenu();
             this.favorite.amMenu = this.getAMMenu();
@@ -1301,6 +1308,7 @@ class AppController extends ComponentController {
             this.favorite.spcMenu = this.getSPCMenu();
             this.favorite.tmMenu = this.getTMMenu();
             this.favorite.mdMenu = this.getMDMenu();
+            this.favorite.tcmMenu = this.getTCMMenu();
         }
     }
 
@@ -1326,6 +1334,11 @@ class AppController extends ComponentController {
 
     getRIMenu() {
         let menu = this.getReceivingInspection(this.vari[0]).megaMenu.menuItem;
+        return this.buildFavoritesMenu(menu);
+    }
+
+    getTCMMenu() {
+        let menu = this.getTemperatureControlledMaterial(this.vari[0]).megaMenu.menuItem;
         return this.buildFavoritesMenu(menu);
     }
 
@@ -1631,6 +1644,10 @@ class AppController extends ComponentController {
             }
             case 'SFE': {
                 this.megaMenuItem = this.getShopFloorExecution(this.vari[0]);
+                break;
+            }
+            case 'TCM': {
+                this.megaMenuItem = this.getTemperatureControlledMaterial(this.vari[0]);
                 break;
             }
             case 'Favorites': {
@@ -2118,6 +2135,31 @@ class AppController extends ComponentController {
         return megaMenu;
     }
 
+    getTemperatureControlledMaterial(lang) {
+
+        const megaMenu = {
+            "megaMenu": {
+                "heading": lang.TEMPERATURE_CONTROLLED_MATERIAL,
+                "menuItem": [
+                    {
+                        "menuName": lang.PROCESS,
+                    },
+                    {
+                        "menuName": lang.REPORTS
+                    },
+                    {
+                        "menuName": lang.CODE_MAINTENANCE
+                    },
+                    {
+                        "menuName": lang.SET_UP
+                    }
+                ]
+            }
+        };
+
+        return megaMenu;
+    }
+    
     getInProcessInspection(lang) {
         let megaMenu = {
             "megaMenu": {
@@ -3280,7 +3322,7 @@ class AppController extends ComponentController {
                                 "name": lang.CLONE_DATA,
                                 "url": "app.accesscontrol.clonedata.exportdata",
                                 "isVisible": this.userData.consolidatedSecurityGroup.allowProprietaryAttachments == "T", //TODO - Need to create menu item access
-                                "accessType": this.userData.menuAccessMap.ACfrmSecGroupMaint326 ? this.userData.menuAccessMap.ACfrmSecGroupMaint326.accessType : "N"    //TODO - Need to create menu item access
+                                "accessType": this.userData.menuAccessMap.ACfrmSecGroupMaint326 ? this.userData.menuAccessMap.ACfrmSecGroupMaint326.accessType : "N" //TODO - Need to create menu item access
                             },{
                                 "name": lang.RECORD_LOCK,
                                 "url": "app.codemaintenance.recordlock.recordlockquery",
@@ -3599,6 +3641,12 @@ class AppController extends ComponentController {
                                         "name": lang.AUDIT_OBJECTIVE_COMMENTS,
                                         "url": "app.auditobjectivecomments.auditobjectivecommentslist",
                                         "accessType": this.userData.menuAccessMap.AMfrmAmObjectiveComments398 ? this.userData.menuAccessMap.AMfrmAmObjectiveComments398.accessType : "N"
+                                    },
+                                    {
+                                        "isVisible": this.userCanViewPage('AMfrmAmPassFailCodes398'),
+                                        "name": lang.PASS_OR_FAIL_CODE,
+                                        "url": "app.ampassfailcode.ampassfailcodelist",
+                                        "accessType": this.userData.menuAccessMap.AMfrmAmPassFailCodes398 ? this.userData.menuAccessMap.AMfrmAmPassFailCodes398.accessType : "N"
                                     }
                                 ]
                                     },

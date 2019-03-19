@@ -1,4 +1,4 @@
-// LINT_TAG 32FAC261E4F985C67014642914312762B45E38AED34E553CC97DA7F3972B8AE1
+// LINT_TAG 4F6FCFB8F5F630632004C8A9B4B30F35F02B682E021353A669C5146E8A449A3
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -139,6 +139,11 @@ class SpecificInstructionController extends ComponentController{
         var year = pad.substring(0, pad.length - str.length) + str;
         let frmtDate = (month + '/' + day + '/' + year);
         return frmtDate;
+    }
+
+    openOperationCodeDetails() {
+        this.$state.go("app.operationcode.operationcodequery", 
+        {operationCode : (this.domain.currentSelectedSpecificInstructionRecord ? this.domain.currentSelectedSpecificInstructionRecord.operationCode : null)});
     }
 
 }

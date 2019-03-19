@@ -1,4 +1,4 @@
-// LINT_TAG 298B71734F5C965A7F16700F5FC056C708CE23487C51FB8178F7AA74A8E204E2
+// LINT_TAG F95860B0414EEDA40D275B6ECCE3F50971B2B69D7535E5ED567217059DA9CC7F
 'use strict';
 import $log from 'hlog';
 import AuditObjectiveCommentsController from '../auditObjectiveComments.controller';
@@ -87,7 +87,7 @@ class AuditObjectiveCommentsListController extends AuditObjectiveCommentsControl
             $log.info('onRowClick', e);
             self.domain.currentRecordIndex = e.rowIndex;
             if (gridDoubleClick(e)) {
-                self.changeState();
+                this.$state.go('app.auditobjectivecomments.auditobjectivecommentsform', {}, { "reload": 'app.auditobjectivecomments.auditobjectivecommentsform' });
             }
         }
         return gridConfig;

@@ -1,4 +1,4 @@
-// LINT_TAG 4B96EA1C1D7A00D33C3161BB19E0FEE5C444E8832CD5BF43729FC09F62D20F1
+// LINT_TAG 4FA3069F16B056926CAB816029B0CE2E1D8A3F23275676DEE127BE9C2B0EADE
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -415,6 +415,25 @@ class DataService {
         //return the promise
         return promise;
     */
+    }
+
+    //Convert date object into detailed date string (mm/dd/yyy hh:mm:ss)
+    dateToFrmtDate(dateObj) {
+        if (dateObj) {
+            let date = new Date(dateObj);
+            let str = "" + (date.getMonth() + 1);
+            let pad = "00";
+            let month = pad.substring(0, pad.length - str.length) + str;
+            str = "" + date.getDate();
+            let day = pad.substring(0, pad.length - str.length) + str;
+            pad = "0000";
+            str = "" + date.getFullYear();
+            let year = pad.substring(0, pad.length - str.length) + str;
+            let frmtDate = (month + '/' + day + '/' + year);
+            return frmtDate;
+        } else {
+            return null;
+        }
     }
 
     //Convert date object into detailed date string (mm/dd/yyy hh:mm:ss)
@@ -1541,6 +1560,14 @@ class DataService {
 
     saveAmObjectiveComment(params) {
         return this.doPut('audit/saveAmObjectiveComment', params);
+    }
+
+    getAmPassFailCodes(params) {
+        return this.doPut('audit/amPassFailCodes', params);
+    }
+
+    saveAmPassFailCode(params) {
+        return this.doPut('audit/saveAmPassFailCode', params);
     }
 
     getLocationCodeList(params) {
@@ -5817,8 +5844,8 @@ class DataService {
     getgtMasterPreventiveMaintenance(params) {
         return this.doPut("gt/getGtPreventMaintenance", params);
     }
-    getgtMasterStnRelation(params) {
-        return this.doPut("gt/getGtStnRelation", params);
+    getgtMasterStnToolRelation(params) {
+        return this.doPut("gt/getGtStdUsed", params);
     }
     getgtMasterTestStation(params) {
         return this.doPut("gt/getGtTstStation", params);
@@ -5867,6 +5894,10 @@ class DataService {
     }
     saveAndUpdateGtTstStation(params) {
         return this.doPut('gt/saveAndUpdateGtTstStation', params);
+    }
+
+    saveAndUpdareGtStdUsed(params) {
+        return this.doPut('gt/saveAndUpdareGtStdUsed', params);
     }
 
     getDmDocumentHistoryList(params) {

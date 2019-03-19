@@ -1,4 +1,4 @@
-// LINT_TAG 33DCE1C3BECE0E6F11BC43ABD5307EF71B499263907B2B099626427EADE516C9
+// LINT_TAG 5E509087E5740E4688F2FBF3DA464ADD4F6481FE29911263AC44CBFD77ACBDE9
 'use strict';
 import $log from 'hlog';
 import SpecificInstructionController from '../specificInstruction.controller';
@@ -374,6 +374,7 @@ class SpecificInstructionDetailsController extends SpecificInstructionController
                 "moduleType":   "SN",
                 "rStatus":      "A",
                 "mtsn":         this.specificInstructionRecord.specInstMtsn,
+                "isConvertFromRTF": false,
                 "businessUnit": this.userData.businessUnit
             };
             if ( specificInstrucionRequestDto.mtsn != null && specificInstrucionRequestDto.mtsn != 0 ) {
