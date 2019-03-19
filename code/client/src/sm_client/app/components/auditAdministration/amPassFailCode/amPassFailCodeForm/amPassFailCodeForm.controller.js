@@ -1,11 +1,11 @@
-// LINT_TAG 45041D927BEF1E055CE0BA9C8018B070205598E5E37C6E29ECA41C53DAF634F3
+// LINT_TAG 3491DB3D6E6D55CC976196747F50C90796D309100CF2276B9E87923E56BEBCC2
 'use strict';
 import $log from 'hlog';
 import AmPassFailCodeController from '../amPassFailCode.controller';
 
 class AmPassFailCodeFormController extends AmPassFailCodeController {
-    constructor(amPassFailCodeFormService, dataService, $state, auditobjectivecommentsdomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService) {
-        super('amPassFailCodeForm', dataService, auditobjectivecommentsdomain, amPassFailCodeFormService, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService);
+    constructor(amPassFailCodeFormService, dataService, $state, ampassfailcodedomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService) {
+        super('amPassFailCodeForm', dataService, ampassfailcodedomain, amPassFailCodeFormService, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService);
 
         this.amPassFailCodeFormService = amPassFailCodeFormService;
 
@@ -37,6 +37,7 @@ class AmPassFailCodeFormController extends AmPassFailCodeController {
         let result = false;
         if (this.domain.currentAmPfRecord) {
             let rec = this.domain.currentAmPfRecord;
+            rec.pfCode = rec.pfCode.toUpperCase();
             if (rec.businessUnit && rec.pfCode && rec.pfCodeStatus && rec.businessUnit == this.userData.businessUnit) {
                 result = true;
             }
@@ -73,22 +74,6 @@ class AmPassFailCodeFormController extends AmPassFailCodeController {
                 }
             });
         }
-    }
-
-    enableRecord() {
-        let params = angular.copy(this.domain.currentAmPfRecord);
-        params.rStatus = 'A';
-
-        this.amPassFailCodeFormService.saveComment().then(data => {
-            self.domain.recordChanged = false;
-
-            self.domain.amPfListGridData.splice(self.domain.currentRecordIndex, 1);
-            if (self.domain.amPfListGridData.length == self.domain.currentRecordIndex) {
-                self.domain.currentRecordIndex--;
-            }
-            self.domain.origAmPfRecord = self.domain.amPfListGridData[self.domain.currentRecordIndex];
-            self.domain.currentAmPfRecord = angular.copy(self.domain.origAmPfRecord);
-        });
     }
 
     changeCancel() {

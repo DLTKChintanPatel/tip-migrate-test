@@ -3,7 +3,7 @@
         <div class="row">
             <div class="col-md-6 col-sm-12">
                 <label>{{vm.vari[0].PASS_OR_FAIL_CODE}}</label>
-                <input type="text" id="desc" ng-model="vm.domain.pfCodeQuery">
+                <input id="desc" type="text" class="uppercase" ng-model="vm.domain.pfCodeQuery">
             </div>
             <div class="col-md-3 col-sm-12">
                 <input type="checkbox" ng-model="vm.domain.activeQuery" class="sqm-checkbox">
@@ -25,7 +25,7 @@
         <div class="row">
             <div class="col-md-6 col-sm-12">
                 <label>{{vm.vari[0].STATUS}}</label>
-                <select class="form-control input-sm" ng-model="vm.domain.pfCodeStatQuery" ng-options="x for x in ['','P','F','N']" style="width:80px; display:inline"></select>
+                <select class="form-control input-sm" ng-model="vm.domain.pfCodeStatQuery" ng-options="x for x in ['','P','F','N']" style="width:80px; display:inline-block"></select>
             </div>
         </div>
     </div>

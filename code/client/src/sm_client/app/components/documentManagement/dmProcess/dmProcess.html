@@ -26,7 +26,8 @@
                         ng-disabled="vm.domain.obsoleteDis" ng-click="vm.showDmObosolete()">{{vm.vari[0].OBOSOLETE}}</button>
                     <button class="btn btn-sm btn-primary" type="button" name="button" title="{{vm.vari[0].UPDATE}}"
                         ng-disabled="vm.updateDisable()" ng-click="vm.processDm()">{{vm.vari[0].UPDATE}}</button>
-                    <!-- <button class="btn btn-sm btn-primary" type="button" name="button" title="{{vm.vari[0].SUBSCRIBE}}" ng-disabled="" ng-click="">{{vm.vari[0].SUBSCRIBE}}</button> -->
+                    <button class="btn btn-sm btn-primary" type="button" name="button" title="{{vm.vari[0].SUBSCRIBE}}"
+                        ng-disabled="vm.subscribeDisable()" ng-click="vm.toggleSubscribe()">{{vm.vari[0].SUBSCRIBE}}</button>
                     <button class="btn btn-sm btn-primary" type="button" name="button" ng-click="vm.processDm()"
                         ng-disabled="vm.processDisable()">{{vm.vari[0].PROCESS}}</button>
                 </div>
@@ -557,6 +558,39 @@
                 <button type="button" class="btn btn-default" ng-click="vm.reassignRestore()">{{vm.vari[0].RESTORE}}</button>
                 <button type="button" class="btn btn-default" data-dismiss="modal">{{vm.vari[0].CANCEL}}</button>
                 <button type="button" class="btn btn-primary" ng-click="vm.reassignCommentsClick()">{{vm.vari[0].OK}}</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Subscription Modal -->
+<div class="modal fade" id="dmSubscriptionModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+    <div class="modal-dialog modal-lg" role="document" style="margin-top: 50px;">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title text-center">{{vm.vari[0].DM_SUBSCRIPTIONS}}</h5>
+            </div>
+            <div class="modal-body">
+                <div class="row">
+                    <div class="col-md-12">
+                        <div class="pull-right">
+                            <button class="btn" title="New" ng-disabled="vm.subEdited" ng-click="vm.addSubRelation()"><i class="glyphicon glyphicon-plus noMargin"></i></button>
+                            <button class="btn" title="Delete" ng-disabled="vm.subEdited" ng-click="vm.toggleSubDelete()"><i class="glyphicon glyphicon-minus noMargin"></i></button>
+                            <button class="btn" title="Save" ng-disabled="!vm.subEdited" ng-click="vm.saveSubRelationChanges()"><i class="glyphicon glyphicon-ok noMargin"></i></button>
+                            <button class="btn" title="Cancel" ng-disabled="!vm.subEdited" ng-click="vm.toggleSubscribe()"><i class="glyphicon glyphicon-remove noMargin"></i></button>     
+                        </div>
+                    </div>
+                </div>
+                <br>
+                <div class="row">
+                    <div class="col-md-12">
+                        <tipgrid gridcontainer="vm.dmSubscriptionGridContainer" gridconfig="vm.dmSubscriptionGridConfig"
+                            results="vm.dmSubscriptionGridData"></tipgrid>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-primary" ng-disabled="vm.subEdited" data-dismiss="modal">{{vm.vari[0].OK}}</button>
             </div>
         </div>
     </div>
