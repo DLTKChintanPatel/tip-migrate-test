@@ -12,6 +12,7 @@ import com.tiptech.tipqadatamodel.util.PropertyHelper;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import java.util.List;
 import org.hibernate.Criteria;
+import org.hibernate.SQLQuery;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
 import org.hibernate.Transaction;
@@ -86,5 +87,18 @@ public class GtStdUsedDAO extends BaseDAO{
             throw e;
         }
     }
+       
+    public Boolean deleteGtStdUsed(String businessUnit, String toolNum, String subToolNum) {
+        Session session = sessionFactory.getCurrentSession();
+
+        StringBuilder sb = new StringBuilder(2000);
+        sb.append("DELETE FROM GT_STD_USED WHERE BUSINESS_UNIT = :businessUnit AND TOOL_NUM = :toolNum AND SUB_TOOL_NUM = :subToolNum");
+        SQLQuery query = session.createSQLQuery(sb.toString());
+        query.setParameter("businessUnit", businessUnit);
+        query.setParameter("toolNum", toolNum);
+        query.setParameter("subToolNum", subToolNum);
+        query.executeUpdate();
+        return true;
+    }   
     
 }

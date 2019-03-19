@@ -4096,7 +4096,7 @@ public class CommonCodeMaintService {
 
                 //     gtMasterDAO.saveOrUpdate(gtMaster, req.isIsNew());
             } else if(req.isIsDeleted()){
-                gtTstStationDAO.deleteDtTstStation(req.getBusinessUnit(), req.getToolNum(), req.getSubToolNum());
+                gtTstStationDAO.deleteGtTstStation(req.getBusinessUnit(), req.getToolNum(), req.getSubToolNum());
             }else {
 
                 gtTstStation.setToolNum(toolNum);
@@ -4216,7 +4216,9 @@ public class CommonCodeMaintService {
                     gtStdUsed = new GtStdUsed(0, toolNum, req.getStdToolNum(), req.getAppliesToCalibration(), req.getAppliesToPm(), null, whoModified, null, req.getBusinessUnit());
                     gtStdUsedDAO.saveOrUpdate(gtStdUsed, req.isIsNew());
                     //    gtMasterDAO.saveOrUpdate(gtMaster, req.isIsNew());
-                } else {
+                } else if(req.isIsDeleted()){
+                    gtTstStationDAO.deleteDtTstStation(req.getBusinessUnit(), req.getToolNum(), req.getSubToolNum());
+                }else {
                     gtStdUsed.setToolNum(toolNum);
                     gtStdUsed.setStdToolNum(req.getStdToolNum());
                     gtStdUsed.setAppliesToCalibration(req.getAppliesToCalibration());
