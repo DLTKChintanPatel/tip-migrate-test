@@ -12,6 +12,7 @@ class traceableElementTransactionsListController extends traceableElementTransac
         this.dataService = dataService;
         this.$scope = $scope;
         this.$compile = $compile;
+        this.$state = $state;
         this.domain = traceableelementtransactionsdomain;
         this.traceableElementTransactionsListService = traceableElementTransactionsListService;
         this.userData = this.dataService.getUser().getUserData();
@@ -165,7 +166,8 @@ class traceableElementTransactionsListController extends traceableElementTransac
                 }
             }
             else{
-                this.changeSelectedRow()
+                let dataGrid = getGridInstance( this.transGridContainer );
+                dataGrid.selectRows( this.domain.selectedGridRow, false );
             }
         };
         gridConfig.onSelectionChanged = ( e ) => {
@@ -178,6 +180,9 @@ class traceableElementTransactionsListController extends traceableElementTransac
             this.setSelectedGridRow(this.selectedGridRow);
             this.domain.originalRecord = angular.copy(this.domain.selectedGridRow);
             this.changeSelectedRow();
+            if (gridDoubleClick(e)) {
+                this.navigateToFormViewTab();
+            }
         };
         gridConfig.stateStoring = initGridStateStoring( self, self.transGridContainer, self.transGenericName );
         gridConfig.onToolbarPreparing = ( e ) => {
@@ -237,12 +242,13 @@ class traceableElementTransactionsListController extends traceableElementTransac
         }
     }
 
-    navigateToListTab() {
-        this.$state.go('app.traceableelementtransactions.traceableelementtransactionslist');
-    }
-
     navigateToFormViewTab() {
-        this.$state.go('app.traceableelementtransactions.traceableelementtransactionsformview');
+        if(this.$state.current.name.includes("sfetransactions")){
+            this.$state.go('app.shopfloorexecution.sfetransactions.sfetraceableelementtransactionsformview');
+        }
+        else{
+            this.$state.go('app.traceableelementtransactions.traceableelementtransactionsformview');
+        }
     }
 }
 

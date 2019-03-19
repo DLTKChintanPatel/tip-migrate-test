@@ -1,5 +1,35 @@
 <div id="print-view-container">
     <div id="" class="white-bk">
-        
+        <div style="display: inline-block;" ng-attr-title="{{vm.vari[0].TRACEABLE_CONFIGURATION_INDENTURED_VIEW}}">{{vm.vari[0].TRACEABLE_CONFIGURATION_INDENTURED_VIEW}}</div>
+        <button class="btn btn-md btn-sm btn-default; pull-right" ui-sref="app.traceableconfiguration.tcdetail" >{{vm.vari[0].OK}}</button>
+        <div class="row margin-btn-rows">
+            <div class="{{vm.chartWidth}}">
+                <div class="white-bk">
+                    <div>
+                        <button class="btn btn-md btn-sm btn-default" ng-click="vm.toggleCharts()"> <span class="fa fa-arrows-h"></span> </button>
+                        <input type="radio" id="showTreeView" name="switchView" ng-model="vm.showChartView" value="true" checked>
+                        <label for="showTreeView">{{vm.vari[0].SHOW_TREE_VIEW}}</label>
+                        <input type="radio" id="showNodeView" name="switchView" ng-model="vm.showChartView" value="false">
+                        <label for="showNodeView">{{vm.vari[0].SHOW_NODE_VIEW}}</label> 
+                    </div>
+
+                    <div id="showChart" ng-hide="vm.showChartView == 'false'">
+                        <tiptreelist treelistcontainer="vm.treeViewListGridContainer" treelistconfig="vm.treeListOptions" results="vm.tcIndenturedGridList"></tiptreelist>
+                    </div>
+                    <div id="showNode" ng-hide="vm.showChartView == 'true'">
+                        <div>
+                            <input type="radio" id="showNcTrue" name="showNc" ng-model="vm.showNc" value="hide" ng-change='vm.ncNodeView(vm.showNc)'>
+                            <label for="showNcTrue">{{vm.vari[0].EXCLUDE_NONCONFORMANCE}}</label>
+                            <input type="radio" id="showNcFalse" name="showNc" ng-model="vm.showNc" value="show" ng-change='vm.ncNodeView(vm.showNc)'>
+                            <label for="showNcFalse">{{vm.vari[0].INCLUDE_NONCONFORMANCE}}</label> 
+                        </div>
+                        <div id="chart-container"></div>
+                    </div>
+                </div>
+            </div>
+            <div class="{{vm.pageWidth}}" ng-hide="vm.pageWidth == 'hide'">          
+                <ui-view></ui-view>
+            </div>
+        </div>
     </div>
 </div>

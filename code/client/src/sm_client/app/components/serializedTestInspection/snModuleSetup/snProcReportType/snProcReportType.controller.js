@@ -151,7 +151,7 @@ class SnProcReportTypeController extends ComponentController {
                     this.warningMessage = this.vari[0][data.data.message] ? this.vari[0][data.data.message] : data.data.message;
                     angular.element( "#snProcReportTypeParentWarningModal" ).modal( "show" );
                 } else {
-                    if ( params.isUpdating && !params.isReactivating) {
+                    if ( params.isUpdating ) {
                         this.domain.currentGridResults[this.domain.currentSnProcReportTypeRecordIndex] = data.data.snProcRptRec;
                     } else if(params.isCreating) {
                         this.domain.currentGridResults.push( data.data.snProcRptRec );

@@ -13,7 +13,7 @@ class traceableElementTransactionsDomain{
         
         this.createNewDisable = false;
         this.deleteDisable = false;
-        this.recordCreationInProcess = false;
+        // this.recordCreationInProcess = false;
 
         this.newQueryExecuted = false;
         this.saveDataDisable = true;

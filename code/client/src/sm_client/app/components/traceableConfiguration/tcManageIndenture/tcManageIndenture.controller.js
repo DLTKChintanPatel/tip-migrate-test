@@ -67,10 +67,10 @@ class TcManageIndentureController extends TraceableConfigurationController {
     removeNcNode(listData){
         let tcIndenturedNodeListWithoutNc = [];
         tcIndenturedNodeListWithoutNc = angular.copy(listData);
-        // var filtered = tcIndenturedNodeListWithoutNc.children.filter(function(value, index, arr){
-        //     return value.ncnumber == null;
-        // });
-        // tcIndenturedNodeListWithoutNc.children = angular.copy(filtered);
+        var filtered = tcIndenturedNodeListWithoutNc.children.filter(function(value, index, arr){
+            return value.ncnumber == null;
+        });
+        tcIndenturedNodeListWithoutNc.children = angular.copy(filtered);
         this.nodeView.nodeViewConfig(tcIndenturedNodeListWithoutNc, this.state, true);
     }
 

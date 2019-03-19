@@ -6852,9 +6852,9 @@ class DataService {
         return this.doPut('sn/getTraceElemTransactionsQueryResult', params); 
     }
 
-    // updateInternalCustSerialNumRel(params){
-    //     return this.doPut('sn/updateInternalCustSerialNumRel', params); 
-    // }
+    getTraceElementTransactionsAuditTrail(params){
+        return this.doPut('sn/getTraceElementTransactionsAuditTrail', params); 
+    }
 
     // getGSerialAssignHistList(params){
     //     return this.doPut('sn/getGSerialAssignHistList', params); 
