@@ -1,4 +1,4 @@
-// LINT_TAG 217EF8ACB8D3DB5446E82D9B351803F909C00966CDD0099E46282C82D4410045
+// LINT_TAG 52B1AE3FC7D3FCF1332305AC1A559A3AF9F291EBA4F1BA3564020C7197BA3BA2
 'use strict';
 import $log from 'hlog';
 import GTMasterController from '../gtMaster.controller'
@@ -134,7 +134,7 @@ class GTMasterGridViewController extends GTMasterController {
         this.queryGtMaster(params).then( data => {
             $log.info("loadGTMasterData results: ", data);
             if ( data.message ) {
-                self.warningMessage = self.getVariMessages(data.message);
+                self.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
                 angular.element('#warningMessGTMasterQuery').modal('show');
             } else {
                 self.domain.originalGridData = data.gtMasterResponseList;

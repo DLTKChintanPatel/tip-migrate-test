@@ -1,4 +1,4 @@
-// LINT_TAG 4FA3069F16B056926CAB816029B0CE2E1D8A3F23275676DEE127BE9C2B0EADE
+// LINT_TAG F1E0EF97C4F6EB43ADCD2F9A66D0EB6C82D63CA5CC94F8B2DD7FC538983D068B
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -3516,6 +3516,10 @@ class DataService {
         return this.doPut('find/sourceCode', params);
     }
 
+    findWorkOrderOperationStepsList(params){
+        return this.doPut('find/getWorkOrderOperationStepsListFindForm', params);
+    }
+
     //PwAdmins
     getIPPwAdmin() {
         return this.doPut('ip/pwAdmin');
@@ -6873,6 +6877,14 @@ class DataService {
 
     reassignDmDocument(params) {
         return this.doPut('dm/reassignDmDocument', params);
+    }
+
+    getDocumentSubscriptionRel(params) {
+        return this.doPut('dm/getDocumentSubscriptionRel', params);
+    }
+
+    updateDmSubscription(params) {
+        return this.doPut('dm/updateDmSubscription', params);
     }
 
     static factory($q, $http, restService) {

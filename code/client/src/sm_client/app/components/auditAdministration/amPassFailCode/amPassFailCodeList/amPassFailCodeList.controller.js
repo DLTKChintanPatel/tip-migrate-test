@@ -1,4 +1,4 @@
-// LINT_TAG 5AEACB646DBEB3B0B59B8512CBA44A0C84578020F38C6625B023BDBAA2F6DF11
+// LINT_TAG 2D8FE8CBED21A5A3D915A5FD820205033EE41E730442C905940ADFDA33D918F1
 'use strict';
 import $log from 'hlog';
 import AmPassFailCodeController from '../amPassFailCode.controller';
@@ -87,7 +87,8 @@ class AmPassFailCodeListController extends AmPassFailCodeController {
             $log.info('onRowClick', e);
             self.domain.currentRecordIndex = e.rowIndex;
             if (gridDoubleClick(e)) {
-                this.$state.go('app.ampassfailcode.ampassfailcodeform', {}, { "reload": 'app.ampassfailcode.ampassfailcodeform' });
+                self.domain.setCurrentAmPf(self.domain.amPfListGridData[self.domain.currentRecordIndex], self.userData.businessUnit);
+                self.$state.go('app.ampassfailcode.ampassfailcodeform', {}, { "reload": 'app.ampassfailcode.ampassfailcodeform' });
             }
         }
         return gridConfig;

@@ -1,4 +1,4 @@
-// LINT_TAG AE8808B353B138ABA3A9FEC03712B90245BA7E90C9B02C5B9C3A86BA9F9AF295
+// LINT_TAG 627869AB1C834DD7C17BAA08F2AB96A2D938658D5C03427BFC01C2E19B952EC7
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -9,6 +9,7 @@ import recordToolUsageService from './recordToolUsage.svc';
 import recordToolUsageDomain from './recordToolUsage.domain';
 import workOrderFindFormModule from '../../../../common/workOrderFindForm/workOrderFindForm';
 import operationFindFormModule from '../../../../common/operationFindForm/operationFindForm';
+import workOrderOperationStepsModule from '../../../../common/workOrderOperationStepsFindForm/workOrderOperationStepsFindForm';
 import assetNumberFindFormModule from '../../../../common/assetNumberFindForm/assetNumberFindForm';
 import messageDialogboxService from '../../../../../components/messageDialogBox/messageDialogBox';
 
@@ -18,7 +19,8 @@ let recordToolUsage = angular.module('app.recordToolUsage', [
     workOrderFindFormModule.name,
     operationFindFormModule.name,
     messageDialogboxService.name,
-    assetNumberFindFormModule.name
+    assetNumberFindFormModule.name,
+    workOrderOperationStepsModule.name
 ])
     .config(($stateProvider, $urlRouterProvider) => {
         $urlRouterProvider.otherwise('/');
