@@ -1,4 +1,4 @@
-// LINT_TAG 1A8324486363B021FB314E2D7D383FD51D8B41CF385BD11986EAD0339C43AE0C
+// LINT_TAG 6DAE333D6753003B655F7924BE694751C9E6A7FAB9F29D438A4E8B5071EEFC9E
 'use strict';
 import $log from 'hlog';
 //import documentManagementController from '../documentManagement.controller';
@@ -421,7 +421,7 @@ class dmProcessController extends ComponentController {
         }
         this.dataService.saveMultipleDmDocuments(params).then(data => {
             if (data.data.message) {
-                this.warningMessage = this.vari[0].data.message;
+                this.warningMessage = data.data.message;
                 angular.element("#warningMessDm").modal("show");
             } else {
 
@@ -442,7 +442,7 @@ class dmProcessController extends ComponentController {
             this.dataService.saveOrUpdateDmDocument(params).then(data => {
                 $log.info("saveOrUpdateDmDocument response: ", data);
                 if (data.data.message) {
-                    this.warningMessage = this.vari[0].data.message;
+                    this.warningMessage = data.data.message;
                     angular.element("#warningMessDm").modal("show");
                 } else if(data.data.dmDocument) {
                     this.domain.dmData.dmRecord = data.data.dmDocument;
@@ -561,6 +561,18 @@ class dmProcessController extends ComponentController {
         } else if ( this.loginIdFindForm == "owner" ) {
             this.createDm.owner = rows[0].loginId;
             this.createMultipleModified();
+        } else if (this.loginIdFindForm == "email") {
+            this.reassign.emailId = rows[0].loginId;
+        } else if (this.loginIdFindForm == "sub") {
+            this.dmSubscriptionGridData[this.subIndex].loginId = rows[0].loginId;
+            this.dmSubscriptionGridData[this.subIndex].departmentNumber = rows[0].deptNum;
+            this.dmSubscriptionGridData[this.subIndex].firstName = rows[0].firstName;
+            this.dmSubscriptionGridData[this.subIndex].lastName = rows[0].lastName;
+            this.dmSubscriptionGridData[this.subIndex].phone = rows[0].phone;
+            this.dmSubscriptionGridData[this.subIndex].email = rows[0].email;
+            let dataGrid = getGridInstance(this.dmSubscriptionGridContainer);
+            dataGrid.selectRowsByIndexes(this.subIndex);
+            this.subEdited = true;
         }
         
     }
@@ -630,7 +642,7 @@ class dmProcessController extends ComponentController {
                                             this.dmProcessValid.byPassUpdateChild = "T";
                                             this.processDm();};
                 } else {
-                    this.warningMessage = this.vari[0].data.message;
+                    this.warningMessage = data.data.message;
                     angular.element("#warningMessDm").modal("show");
                 }
 
@@ -914,7 +926,7 @@ class dmProcessController extends ComponentController {
                     this.noAction = () => { angular.element('#warningMessYesNoDm').modal('hide');};
                     angular.element("#warningMessYesNoDm").modal("show");
                 } else {
-                    this.warningMessage = this.vari[0].data.message;
+                    this.warningMessage = data.data.message;
                     angular.element("#warningMessDm").modal("show");
                 }
             } else {
@@ -985,12 +997,8 @@ class dmProcessController extends ComponentController {
 
     emailIdFindForm(){
         angular.element("#loginIdQuery").modal("show");
+        this.loginIdFindForm = "email";
         openLoginIdFindForm(this, false);
-    }
-
-    loginIdFindFormGridClickOK(rows){
-        angular.element("#loginIdQuery").modal("hide");
-        this.reassign.emailId = rows[0].loginId;
     }
 
     reassignCommentsClick(){
@@ -1034,6 +1042,293 @@ class dmProcessController extends ComponentController {
             }
         });
 
+    }
+
+    subscribeDisable(){
+        //defaults no record or record edited
+        if(!this.domain.dmData.dmRecord || !this.domain.saveDataDisable || !this.pwAdmin){
+            return true;
+        }
+        if(this.pwAdmin.allowSubscribeOwnLogin === "T" || this.pwAdmin.allowSubscribeAllLogin === "T"){
+            return false;
+        }
+        return true;
+    }
+
+    toggleSubscribe(){
+        this.dmSubscriptionGridContainer = 'dmSubscriptionGridContainer';
+        this.dmSubscriptionGridData = [];
+        this.subEdited = false;
+        this.subIndex = null;
+        let params = {
+            businessUnit: this.userData.businessUnit,
+            dmsn: this.domain.dmData.dmRecord.dmsn,
+        };
+        this.dataService.getDocumentSubscriptionRel(params).then(data => {
+            if (data.data.message) {
+                this.warningMessage = data.data.message;
+                angular.element("#warningMessDm").modal("show");
+            } else {
+                this.dmSubscriptionGridData = data.data.dmSubscriptionRel;
+                this.dmSubscriptionIdentData = data.data.subscriptionIdent;
+                this.dmSubscriptionGridConfig = this.getDmSubscriptionGridConfig();
+                angular.element("#dmSubscriptionModal").modal("show");
+            }
+        });
+    }
+
+    getDmSubscriptionGridConfig() {
+        let self = this;
+        let gridConfig = new GridController().getGridDefaultConfig();   //Load default config from Grid Component
+        gridConfig['columns'] = this.getDmSubscriptionGridGridColumns(this.vari[0]);
+        gridConfig['columnAutoWidth'] = true;
+        gridConfig['wordWrapEnabled'] = true;
+        gridConfig['bindingOptions'] =  {
+            dataSource: 'vm.results'
+        }
+        gridConfig.editing = {
+            "mode": 'cell',
+            "allowUpdating": true,
+        };
+        gridConfig['height'] = 320;
+        let superOnContentReady = gridConfig['onContentReady'];
+        gridConfig['onContentReady'] = (e) => {   
+            $log.info('onContentReady'); 
+            if(self.dmSubscriptionGridData && self.dmSubscriptionGridData.length > 0){
+                if(!self.subIndex){       
+                    self.subIndex = 0;
+                    self.subRecord = self.dmSubscriptionGridData[self.subIndex];
+                    e.component.selectRowsByIndexes(0);
+                } else {
+                    if(self.subIndex == -1){
+                        self.subIndex = 0;
+                        self.subRecord = self.dmSubscriptionGridData[self.subIndex];
+                    }
+                    e.component.selectRowsByIndexes(self.subIndex);
+                }
+            }
+        }
+        gridConfig.onSelectionChanged = (e) => {
+            $log.info('onSelectionChanged', e);
+            if (self.subEdited == false) {
+                self.subIndex = self.dmSubscriptionGridData.indexOf(e.selectedRowsData[0]);
+                self.subRecord = self.dmSubscriptionGridData[self.subIndex];
+            } else {
+                e.component.selectRowsByIndexes(self.subIndex);
+            }
+        };
+        gridConfig.onCellClick = (e) => {
+            if (self.subEdited == false) {
+                if (e.data) {
+                    self.subIndex = self.dmSubscriptionGridData.indexOf(e.data);
+                    e.component.selectRowsByIndexes(self.subIndex);
+                }
+            } else {
+                e.cancel = true;
+            }
+        }
+        gridConfig['onRowClick'] = (e) => {
+            $log.info('onRowClick', e);
+        }
+        let superCustomizeColumns = gridConfig.customizeColumns;
+        gridConfig.customizeColumns = (columns, refreshColumnOnly) => {
+            superCustomizeColumns(columns);
+            if (refreshColumnOnly) {
+                return;
+            }
+            $.each(columns, function (index, col) {
+                if (col.dataField === 'loginId') {
+                    col.cellTemplate = (container, options) => {
+                        if (options.data.loginId) {
+                            container.append(`${options.data.loginId} `);
+                        } else {
+                            container.append(`${""} `);
+                        }
+                        if (options.data.businessUnit == self.userData.businessUnit) {
+                            container.append(self.$compile(`<i class="fa fa-ellipsis-v pull-right" ng-click="vm.openLoginIdFindForm(${options.rowIndex})"></i>`)(self.scope));
+                        }
+                    };
+                }
+                if (col.dataField === 'subscriptionIdent') {
+                    col.lookup = {
+                        dataSource: function (options) {
+                            var dataSourceConfiguration = {
+                                store: self.dmSubscriptionIdentData
+                            };
+                            return dataSourceConfiguration;
+                        },
+                        valueExpr: 'subscriptionIdent',
+                        displayExpr: 'subscriptionIdent'
+                    }
+                }
+            });
+        };
+        gridConfig.onEditorPreparing = (e) => {
+            $log.info('onEditorPreparing', e);
+            if (e.dataField == "loginId") {
+                e.editorOptions.onValueChanged = function (args) {
+                    $log.info('onValueChanged', args);
+                    e.row.data.loginId = args.value;
+                    self.subEdited = true;
+                };
+            }
+            if (e.dataField == "subscriptionIdent") {
+                e.editorOptions.onValueChanged = function (args) {
+                    $log.info('onValueChanged', args);
+                    e.row.data.subscriptionIdent = args.value;
+                    self.subEdited = true;
+                };
+            }
+        };
+        return gridConfig;
+    }
+
+    getDmSubscriptionGridGridColumns(lang) {
+        let columns = [
+            {
+                alignment: 'center',
+                dataField: 'loginId',
+                caption: lang.LOGIN_ID,
+                allowEditing: true,
+            },
+            {
+                alignment: 'center',
+                dataField: 'subscriptionIdent',
+                caption: lang.SUBSCRIPTION_IDENTIFER,
+                allowEditing: true,
+            },
+            {
+                alignment: 'center',
+                dataField: 'firstName',
+                caption: lang.FIRST_NAME,
+                allowEditing: false,
+                cssClass: 'readonly'
+            },
+            {
+                alignment: 'center',
+                dataField: 'lastName',
+                caption: lang.LAST_NAME,
+                allowEditing: false,
+                cssClass: 'readonly'
+            },
+            {
+                alignment: 'center',
+                dataField: 'departmentNumber',
+                caption: lang.DEPARTMENT_NUMBER,
+                allowEditing: false,
+                cssClass: 'readonly'
+            },
+            {
+                alignment: 'center',
+                dataField: 'departmentName',
+                caption: lang.DEPARTMENT_NAME,
+                allowEditing: false,
+                cssClass: 'readonly'
+            },
+            {
+                alignment: 'center',
+                dataField: 'phone',
+                caption: lang.PHONE_NUMBER,
+                allowEditing: false,
+                cssClass: 'readonly'
+            },
+            {
+                alignment: 'center',
+                dataField: 'email',
+                caption: lang.EMAIL_ADDRESS,
+                allowEditing: false,
+                cssClass: 'readonly'
+            },
+            {
+                alignment: 'center',
+                dataField: 'personnelTitle',
+                caption: lang.TITLE_OCCUPATION,
+                allowEditing: false,
+                cssClass: 'readonly'
+            },
+            {
+                alignment: 'center',
+                dataField: 'dateModified',
+                caption: lang.DATE_REVISED,
+                allowEditing: false,
+                cssClass: 'readonly'
+            },
+            {
+                alignment: 'center',
+                dataField: 'whoModified',
+                caption: lang.REVISED_BY,
+                allowEditing: false,
+                cssClass: 'readonly'
+            },
+        ];
+        return columns;
+    }
+
+    openLoginIdFindForm(index){
+        this.loginIdFindForm = "sub";
+        openLoginIdFindForm(this, false);
+        angular.element( '#loginIdQuery' ).modal( 'show' )
+    }
+
+    addSubRelation(){
+        this.subEdited = true;
+        let newRelation = {
+            loginId: "",
+            dmsn: this.domain.dmData.dmRecord.dmsn,
+            businessUnit: this.userData.businessUnit,
+            subscriptionIdent: "",
+            dmSubscriptionRelationPk: 0,
+        }
+        this.dmSubscriptionGridData.push(newRelation);
+        this.subRecord = newRelation;
+        this.subIndex = this.dmSubscriptionGridData.length - 1;
+        let dataGrid = getGridInstance(this.dmSubscriptionGridContainer);
+        dataGrid.selectRowsByIndexes(this.subIndex);
+    }
+
+    saveSubRelationChanges(del) {
+        let params = {
+            dmsn: this.domain.dmData.dmRecord.dmsn,
+            isDeleting: del,
+            dmSubscriptionRel: angular.copy(this.subRecord),
+            businessUnit: this.userData.businessUnit,
+        };
+        if(this.subRecord.loginId != null && this.subRecord.loginId != ""){
+            this.dataService.updateDmSubscription(params).then(data => {
+                if (data.data.message) {
+                    if(data.data.message == "CAN_ONLY_SUB_OWN_LOGIN"){
+                        this.warningMessage = this.vari[0].CAN_ONLY_SUB_OWN_LOGIN;
+                    }
+                    else if(data.data.message == "DUPLICATE_LOGIN_ID"){
+                        this.warningMessage = this.vari[0].DUPLICATE_LOGIN_ID;
+                    }
+                    else if(data.data.message == "ENTER_VALID_LOGINID"){
+                        this.warningMessage = this.vari[0].ENTER_VALID_LOGINID;
+                    } else {
+                        this.warningMessage = data.data.message;
+                    }
+                    
+                    angular.element("#warningMessDm").modal("show");
+                } else {
+                    this.dmSubscriptionGridData = data.data.dmSubscriptionRel;
+                    this.dmSubscriptionGridConfig = this.getDmSubscriptionGridConfig();
+                    this.subEdited = false;
+                }
+            });    
+        } else {
+            this.warningMessage = this.vari[0].ENTER_VALID_LOGINID;
+            angular.element("#warningMessDm").modal("show");
+        }
+    }
+
+    toggleSubDelete(){
+        this.warningMessage = this.vari[0].DELETE_RECORD_CONFIRM;
+        //bypass secondary warning and reprocess
+        this.yesAction = () => { angular.element('#warningMessYesNoDm').modal('hide'); 
+                                this.saveSubRelationChanges(true)};
+        //cancel process
+        this.noAction = () => { angular.element('#warningMessYesNoDm').modal('hide');};
+        angular.element("#warningMessYesNoDm").modal("show");
     }
 
    

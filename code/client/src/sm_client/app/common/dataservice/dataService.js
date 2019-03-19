@@ -1,4 +1,4 @@
-// LINT_TAG 4B96EA1C1D7A00D33C3161BB19E0FEE5C444E8832CD5BF43729FC09F62D20F1
+// LINT_TAG 6F00996D88C4ED37F1B3B05A1F95BF726A1C82F76CBA5868AEFAC9A1D2ECD5A
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -6826,6 +6826,14 @@ class DataService {
 
     reassignDmDocument(params) {
         return this.doPut('dm/reassignDmDocument', params);
+    }
+
+    getDocumentSubscriptionRel(params) {
+        return this.doPut('dm/getDocumentSubscriptionRel', params);
+    }
+
+    updateDmSubscription(params) {
+        return this.doPut('dm/updateDmSubscription', params);
     }
 
     static factory($q, $http, restService) {
