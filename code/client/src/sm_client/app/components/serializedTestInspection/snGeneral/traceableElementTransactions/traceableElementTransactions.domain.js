@@ -9,6 +9,15 @@ class traceableElementTransactionsDomain{
         AP.set( this, {} );
         this.templateNameDataEdited = false;
         this.caCodeDataEdited = false;
+        this.queryObject = {};
+        
+        this.createNewDisable = false;
+        this.deleteDisable = false;
+        this.recordCreationInProcess = false;
+
+        this.newQueryExecuted = false;
+        this.saveDataDisable = true;
+        this.dataChanged = false;
     }
     
     

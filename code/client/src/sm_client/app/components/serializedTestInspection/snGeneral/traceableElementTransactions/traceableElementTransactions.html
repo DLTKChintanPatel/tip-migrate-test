@@ -1,29 +1,66 @@
 <div class="white-bk">
     <div role="tabpanel" class="tab-pane active">
         <div class="white-bk" id="panelTest">
-            <div class="row">
-                <div class="col-md-10">
-                    <div class="tipitem margin-betn-divs" ui-sortable="vm.sortableOptionsStandardView" ng-model="vm.standardView"
+            <div class="row margin-btn-rows">
+                <div class="col-md-8">
+                    <!-- <div class="tipitem margin-betn-divs" ui-sortable="vm.sortableOptionsStandardView" ng-model="vm.standardView"
                         style="border:none !important;margin-top:0px !important">
                         <div ng-class="{'form-group col-xs-10 col-sm-5 col-md-3': element.width == null && element.isVisible,'form-group {{element.width}}': element.width != null && element.isVisible}"
                             ng-if="element.isVisible" ng-repeat="element in vm.standardView">
                             <tipqaui element="element" lang="vm.vari[0]"></tipqaui>
                         </div>
                         <div style="clear: both;"></div>
+                    </div> -->
+                    <div class="row margin-btn-rows">
+                        <div class="col-md-4">
+                            <label>{{vm.vari[0].SERIAL_NUMBER}}</label>
+                            <input type="text" class="form-control" ng-model="vm.domain.selectedGridRow.serialnum" readonly>
+                        </div>
+                        <div class="col-md-4">
+                            <label>{{vm.vari[0].LOT_CODE}}</label>
+                            <input type="text" class="form-control" ng-model="vm.domain.selectedGridRow.lotCode" readonly>
+                        </div>
+                        <div class="col-md-4">
+                            <label>{{vm.vari[0].DATE_CODE}}</label>
+                            <input type="text" class="form-control" ng-model="vm.domain.selectedGridRow.dateCode" readonly>
+                        </div>
+                        <div class="col-md-4">
+                            <label>{{vm.vari[0].HEAT_CODE}}</label>
+                            <input type="text" class="form-control" ng-model="vm.domain.selectedGridRow.heatCode" readonly>
+                        </div>
+                        <div class="col-md-4">
+                            <label>{{vm.vari[0].TRACE_CODE}}</label>
+                            <input type="text" class="form-control" ng-model="vm.domain.selectedGridRow.traceCode" readonly>
+                        </div>
+                        <div class="col-md-4">
+                            <label>{{vm.vari[0].PART_NUMBER}}</label>
+                            <input type="text" class="form-control" ng-model="vm.domain.selectedGridRow.partNumber" readonly>
+                        </div>
                     </div>
                 </div>
-                <div class="col-md-2">
+                <div class="col-md-4">
                     <div class="pull-right">
                         <button class="btn" title="Beginning" ng-disabled="!vm.allowPrev()" ng-click="vm.firstRecord()"><i class="glyphicon glyphicon-step-backward noMargin"></i></button>
                         <button class="btn" title="Back" ng-disabled="!vm.allowPrev()" ng-click="vm.prevRecord()"><i class="glyphicon glyphicon-backward noMargin"></i></button>
                         <button class="btn" title="Forward" ng-disabled="!vm.allowNext()" ng-click="vm.nextRecord()"><i class="glyphicon glyphicon-forward noMargin"></i></button>
                         <button class="btn" title="End" ng-disabled="!vm.allowNext()" ng-click="vm.lastRecord()"><i class="glyphicon glyphicon-step-forward noMargin"></i></button>
+                        <button class="btn" title="New" ng-click="vm.createNewRecord()" ng-hide="vm.isFromSFE()" ng-disabled="!vm.checkSaveDataFlag()  || vm.domain.accessType != 'E' || !vm.domain.selectedListRow" ><i class="glyphicon glyphicon-plus noMargin"></i></button>
+                        <button class="btn" title="Delete" ng-click="vm.deleteWarning()" ng-hide="vm.isFromSFE()" ng-disabled="!vm.checkSaveDataFlag()  || vm.domain.accessType !='E' || !vm.domain.selectedListRow || vm.domain.selectedListRow.snsn == 0" ><i class="glyphicon glyphicon-minus noMargin"></i></button>
+                        <button class="btn" title="Save" ng-click="vm.saveDataToDb(false)" ng-hide="vm.isFromSFE()" ng-disabled="vm.checkSaveDataFlag() || vm.domain.accessType != 'E'" ><i class="glyphicon glyphicon-ok noMargin"></i></button>
+                        <button class="btn" title="Cancel" ng-click="vm.cancelEdit()" ng-hide="vm.isFromSFE()" ng-disabled="vm.checkSaveDataFlag() || vm.domain.accessType != 'E'" ><i class="glyphicon glyphicon-remove noMargin"></i></button>                      
                 </div>
             </div>
             <div class="Header-drawable-wrapper">
                 <div class="row">
                     <div class="col-md-12">
                         <ul class="nav nav-tabs" role="tablist">
+                            <li id="result" role="presentation" ui-sref-active="active" style="max-width:18em">
+                                <a id="tab_0" ng-attr-title="{{vm.vari[0].QUERY}}" class="inner_tab wrap-lablel"
+                                    ui-sref="app.traceableelementtransactions.traceableelementtransactionsquery"
+                                    aria-controls="" role="tab">
+                                    {{vm.vari[0].QUERY}}
+                                </a>
+                            </li>
                             <li id="list" role="presentation" ui-sref-active="active" style="max-width:18em">
                                 <a id="tab_1" ng-attr-title="{{vm.vari[0].LIST}}" class="inner_tab wrap-lablel" ui-sref="app.traceableelementtransactions.traceableelementtransactionslist"
                                     aria-controls="" role="tab">
@@ -47,7 +84,7 @@
 </div>
 
 <!-- General warning model -->
-<div class="modal" id="warningMess" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+<div class="modal" id="warningMessTraceElemTransParent" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
     <div class="white-bk" role="document" style="margin-top: 160px;">
         <div class="modal-content">
             <div class="modal-body" style="white-space:pre-line;">
@@ -57,6 +94,21 @@
                 <button type="button" class="btn btn-primary" data-dismiss="modal" ng-attr-title="{{vm.vari[0].OK }}">
                     <div class="fixed-length" style="width: 30px;">{{vm.vari[0].OK }}</div>
                 </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Yes/No Modal -->
+<div class="modal2 fade" id="warningMessYesNoTraceElemTransParent" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+    <div class="modal-dialog" role="document" style="margin-top: 160px;">
+        <div class="modal-content">
+            <div class="modal-body" style="white-space:pre-line;">
+                {{vm.warningYesNoMessage}}
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-default" data-dismiss="modal" ng-attr-title="{{vm.vari[0].NO}}" ng-click="vm.softWarningMessageClickNo()"><div class="fixed-length" >{{vm.vari[0].NO}}</div></button>
+                <button type="button" class="btn btn-primary" data-dismiss="modal" ng-attr-title="{{vm.vari[0].YES}}" ng-click="vm.softWarningMessageClickYes()"><div class="fixed-length" >{{vm.vari[0].YES}}</div></button>
             </div>
         </div>
     </div>

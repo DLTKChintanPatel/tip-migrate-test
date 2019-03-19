@@ -7,6 +7,10 @@ class traceableElementTransactionsQueryService {
         this.dataService = dataService;
     }
 
+    getTraceElemTransactionsQueryResult(request){
+        return this.dataService.getTraceElemTransactionsQueryResult(request).then(result => result.data);
+    }
+
     static factory (dataService) {
         return new traceableElementTransactionsQueryService(dataService);
     }

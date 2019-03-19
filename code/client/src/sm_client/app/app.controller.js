@@ -1,4 +1,4 @@
-// LINT_TAG 7B9E245860D1CD6B1DF421D09B6C9B010D881D9E7C4E32FFAF6946B1C0E7D3ED
+// LINT_TAG 952E26404715AC82412E801FDDA99166D2AFEFE259E955A47EB00018821A1644
 'use strict';
 import $log from 'hlog';
 import ComponentController from './components/components.controller';
@@ -1919,6 +1919,12 @@ class AppController extends ComponentController {
                                         "name": lang.TRACEABLE_ELEMENT_STATUS, 
                                         "url": "app.traceelementstatus.traceelementstatusquery",
                                         "accessType": this.userData.menuAccessMap.SNfrmSnItemStatus214 ? this.userData.menuAccessMap.SNfrmSnItemStatus214.accessType : "N"
+                                    },
+                                    {
+                                        "isVisible": this.userCanViewPage('SNfrmSnTransHist214'),
+                                        "name": lang.TRACEABLE_ELEMENT_TRANSACTIONS, 
+                                        "url": "app.traceableelementtransactions.traceableelementtransactionsquery",
+                                        "accessType": this.userData.menuAccessMap.SNfrmSnTransHist214 ? this.userData.menuAccessMap.SNfrmSnTransHist214.accessType : "N"
                                     }
                                 ]
                             }
@@ -3316,7 +3322,7 @@ class AppController extends ComponentController {
                                 "name": lang.CLONE_DATA,
                                 "url": "app.accesscontrol.clonedata.exportdata",
                                 "isVisible": this.userData.consolidatedSecurityGroup.allowProprietaryAttachments == "T", //TODO - Need to create menu item access
-                                "accessType": this.userData.menuAccessMap.ACfrmSecGroupMaint326 ? this.userData.menuAccessMap.ACfrmSecGroupMaint326.accessType : "N"    //TODO - Need to create menu item access
+                                "accessType": this.userData.menuAccessMap.ACfrmSecGroupMaint326 ? this.userData.menuAccessMap.ACfrmSecGroupMaint326.accessType : "N" //TODO - Need to create menu item access
                             },{
                                 "name": lang.RECORD_LOCK,
                                 "url": "app.codemaintenance.recordlock.recordlockquery",
@@ -3635,6 +3641,12 @@ class AppController extends ComponentController {
                                         "name": lang.AUDIT_OBJECTIVE_COMMENTS,
                                         "url": "app.auditobjectivecomments.auditobjectivecommentslist",
                                         "accessType": this.userData.menuAccessMap.AMfrmAmObjectiveComments398 ? this.userData.menuAccessMap.AMfrmAmObjectiveComments398.accessType : "N"
+                                    },
+                                    {
+                                        "isVisible": this.userCanViewPage('AMfrmAmPassFailCodes398'),
+                                        "name": lang.PASS_OR_FAIL_CODE,
+                                        "url": "app.ampassfailcode.ampassfailcodelist",
+                                        "accessType": this.userData.menuAccessMap.AMfrmAmPassFailCodes398 ? this.userData.menuAccessMap.AMfrmAmPassFailCodes398.accessType : "N"
                                     }
                                 ]
                                     },

@@ -1,4 +1,4 @@
-// LINT_TAG 7D2D4F9EE0228D1447D0A48800A1539A488DA60ACE0D5E4B5143FC2E650B71CD
+// LINT_TAG 8A69E71F7657F7C5E14B54DFD2FC58D1F933A3BE8193056099D88A24D1492157
 // import '../../styles/devExTheme.css!';
 import angular from 'angular';
 import './nonconformance/nonconformance';
@@ -100,6 +100,7 @@ import './trainingManagement/tmProcess/tmPersonnelToSkillRelation/tmPersonnelToS
 import './auditAdministration/amCommonCriteria/amCommonCriteria';
 import './auditAdministration/amSpecificCriteria/amSpecificCriteria';
 import './auditAdministration/auditObjectiveComments/auditObjectiveComments';
+import './auditAdministration/amPassFailCode/amPassFailCode';
 import './codeMaintenance/specificCalibration/specificCalibration';
 import './codeMaintenance/commonCalibration/commonCalibration';
 import './receivingInspection/riProcess/riMaintainLocByInspection/riMaintainLocByInspection';
@@ -156,6 +157,7 @@ import './gtProcess/gtProcess';
 import './workOrderTraveller/workOrderTraveller';
 import './configurationInterface/configurationInterface';
 //import approvalGroup from './codeMaintenance/approvalGroup/approvalGroup';
+import recordToolUsage from './gageAndTool/process/transactions/recordToolUsage/recordToolUsage';
 
 export default angular.module('app.components', [
     'app.nonconformance',
@@ -233,6 +235,7 @@ export default angular.module('app.components', [
     'app.amcommoncriteria',
     'app.amspecificcriteria',
     'app.auditobjectivecomments',
+    'app.ampassfailcode',
     'app.riparameters',
     'app.rifai',
     'app.ricommoncriteria',
@@ -303,6 +306,7 @@ export default angular.module('app.components', [
     'app.snparams',
     'app.snprocreporttype',
     'app.traceelementstatus',
-    'app.internalcustserialnumrel'
+    'app.internalcustserialnumrel',
+    recordToolUsage.name
 ])
     .controller('ComponentController', ComponentController);

@@ -59,6 +59,7 @@ class traceableElementTransactionsFormViewController extends traceableElementTra
     }
 
     loadData(){
+        this.isSfeReadOnly = false;
         if(this.domain.selectedGridRow){
             this.record = this.domain.selectedGridRow;
             this.convertDate(this.record);
