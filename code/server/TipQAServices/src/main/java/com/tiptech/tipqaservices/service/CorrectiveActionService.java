@@ -1,4 +1,4 @@
-// LINT_TAG DBA003C6DC76521AFFC1B08B3BDB813F7BC26EA1EBCBE5A7B0280C1E22489FC5
+// LINT_TAG D7FCC85E2A9AF7064DDE9A5BCC7099690E36475CCB70C4F9E3D7BA11CC8D41E8
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -372,7 +372,8 @@ public class CorrectiveActionService extends BaseDAO {
         //Filter those which doesn't have cause code
         for (CAListResultDTO caRecord : caRecordsWithCauseCode) {
             CaTypeHist caTypes = caTypeDAO.getCaType(businessUnitList, caRecord.getTypeRev(), caRecord.getCaType());
-            if ("T".equalsIgnoreCase(caTypes.getAllowPortalViewWoCause()) || request.getLoginId().equals(caRecord.getCaWhoResp())) {
+            if (("T".equalsIgnoreCase(caTypes.getAllowPortalViewWoCause()) || userInfo.getLoginId().equals(caRecord.getCaWhoResp())) && 
+                    !isNullorEmpty(userInfo.getRestrictSupplier())) {
                 caRecords.add(caRecord);
             } else {
                 List<CalineCaCo> calineCaCo = calineCaCoDAO.getCalineCaCoForCa(caRecord.getBusinessUnit(), caRecord.getCasn());
@@ -601,7 +602,8 @@ public class CorrectiveActionService extends BaseDAO {
         for (CAListResultDTO caRecord : caRecordsWithCauseCode) {
             boolean hasSite = utilService.hasSupplierSiteCodeAccess(caRecord.getCaSupplier(), caRecord.getSiteCode());
             CaTypeHist caTypes = caTypeDAO.getCaType(businessUnitList, caRecord.getTypeRev(), caRecord.getCaType());
-            if ("T".equalsIgnoreCase(caTypes.getAllowPortalViewWoCause()) || userInfo.getLoginId().equals(caRecord.getCaWhoResp())) {
+            if (("T".equalsIgnoreCase(caTypes.getAllowPortalViewWoCause()) || userInfo.getLoginId().equals(caRecord.getCaWhoResp())) && 
+                    !isNullorEmpty(userInfo.getRestrictSupplier())) {
                 if (hasSite) {
                     caRecords.add(caRecord);
                 }

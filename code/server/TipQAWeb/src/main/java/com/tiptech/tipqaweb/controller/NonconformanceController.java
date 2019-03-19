@@ -1,4 +1,4 @@
-// LINT_TAG 91F7AF62318411CD7A6B828AFAE2739D86D9F34E441AB979E753B39E12FC0DF8
+// LINT_TAG 4234B3B35A13C21B5AE967A1F397109A3125834C4EEF145AD1FF4A73B66473F0
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -100,7 +100,6 @@ import com.tiptech.tipqaservices.service.StandardClosureService;
 import com.tiptech.tipqaservices.service.UserService;
 import com.tiptech.tipqaservices.service.ValidationService;
 import com.tiptech.tipqadatamodel.aspect.Loggable;
-//import com.tiptech.tipqaweb.aspect.Loggable;
 import java.util.ArrayList;
 import java.util.List;
 import javax.servlet.ServletContext;
@@ -1473,7 +1472,6 @@ public class NonconformanceController {
         return response;
     }
 
-    @Loggable
     @RequestMapping(value = "nc/pwAdmin", method = RequestMethod.PUT)
     public @ResponseBody
     ncPwAdminResponseDTO getPwAdmin(@RequestBody pwAdminRequestDTO req) {

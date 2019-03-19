@@ -1,4 +1,4 @@
-// LINT_TAG 8AC885EDD8E4D49C944EC2B4786108118EF2F43DAC8622A3C7F29AC5E73B2422
+// LINT_TAG 156707B695C06437D5C5587C12AE92B672C564F44FCF7E0F61564D2E891FD1FC
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -664,6 +664,7 @@ public class GageAndToolService {
                     response.setMessage("PLEASE_ENTER_A_DESCRIPTION_BEFORE_CONTINUING");
                     return response;
                 }
+                this.updateMemoText(req, gtMaster);
                 Transaction tx = null;
                 try(Session session = sessionFactory.openSession()) {
                     tx = session.beginTransaction();
@@ -691,6 +692,7 @@ public class GageAndToolService {
                     req.setDateConfirmed(now);
                     req.setToolNumRev(gtMaster.getToolNumRev() + 1);
                     PropertyHelper.copyProperties(req, gtMaster);
+                    this.updateMemoText(req, gtMaster);
                     gtMasterDAO.saveOrUpdateGtMaster(gtMaster, req.isIsNew());
                     gtMaster = gtMasterDAO.getGtMaster(req.getBusinessUnit(), gtMaster.getToolNum());
                 }
@@ -698,6 +700,20 @@ public class GageAndToolService {
         }
         BeanUtils.copyProperties(gtMaster, response);
         return response;
+    }
+    
+    private void updateMemoText(GtMasterRequestDTO req, GtMaster gtMaster) {
+        if(req.isIsCommentUpdated()) {
+            long memo = memoService.saveMemo("GT", req.getBusinessUnit(), req.getCommentText(), req.getGtMasterMtsn());
+            gtMaster.setGtMasterMtsn(memo);
+            gtMaster.setIsTextRevised("T");
+        } else {
+            gtMaster.setIsTextRevised("F");
+        }
+        if(req.isIsCatalogUpdated()) {
+            long memo = memoService.saveMemo("GT", req.getBusinessUnit(), req.getCatalogText(), req.getCatalogMtsn());
+            gtMaster.setCatalogMtsn(memo);
+        }
     }
     
     private String getPaddedSn(long toolNum) {

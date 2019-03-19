@@ -1,4 +1,4 @@
-// LINT_TAG 401EC3C94670230F98B25E28FE9672B6CABCA3D7975DFC0429A879D84944A343
+// LINT_TAG B41F479D04BE03267B6B1BDD32C7759C0491045ECDCB42B6526F8F677F13A6BB
 package com.tiptech.tipqadatamodel.dao;
 
 import com.opencsv.CSVReader;
@@ -87,7 +87,6 @@ public class TablesNameDAO {
     public synchronized void generateCsvFile(String tableName, String fieldName, String fieldValue) {
         SessionImpl sessionImpl = (SessionImpl) sessionFactory.openSession();
 
-        List<String[]> list = new ArrayList<>();
         try (Connection conn = sessionImpl.connection()){
             conn.setAutoCommit(false);
             Statement stmt = conn.createStatement();
@@ -127,7 +126,11 @@ public class TablesNameDAO {
 
             System.out.println();//to change the line
             fileWriter.append(System.getProperty("line.separator"));
+            logger.debug( "Start writing export data to the csv file." );
+            CSVWriter writer = new CSVWriter(fileWriter);
+            int recordNum = 0;
             while (rset.next()) {
+                recordNum++;
 
                 String[] arr = new String[rsmd.getColumnCount()];
                 for (int i = 0; i < rsmd.getColumnCount(); i++) {
@@ -163,12 +166,11 @@ public class TablesNameDAO {
                     }
                 }
 
-                list.add(arr);
+                writer.writeNext(arr);
             }
-            // create CSVWriter object filewriter object as parameter 
-            CSVWriter writer = new CSVWriter(fileWriter);
-            writer.writeAll(list);
-
+            logger.debug( "Finished writing export data to the csv file." );
+            logger.debug( recordNum + " records were written to the csv file." );
+            
             // closing  connection 
             writer.close();
             stmt.close();

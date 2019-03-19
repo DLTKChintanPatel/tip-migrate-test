@@ -1,4 +1,4 @@
-// LINT_TAG FA6591C5FB48732C50A67B777CCBDE2359B45EAF556DD83EDC1BFDB8F0B46209
+// LINT_TAG A2125F7FE2ED265A3A41F4A8046E39F9307C79DED3CD692FA0EBD237CD9BAC3F
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AttachmentsDAO;
@@ -40,6 +40,7 @@ import com.tiptech.tipqadatamodel.dto.OpenNcSnListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.OpenNcSnListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.SnRefDesignatorDTO;
 import com.tiptech.tipqadatamodel.dto.SupplierSiteDTO;
+import com.tiptech.tipqadatamodel.dto.TraceElemTransactionsQueryResponseDTO;
 import com.tiptech.tipqadatamodel.dto.TraceElementQueryResponseObj;
 import com.tiptech.tipqadatamodel.dto.TraceElementStatusQueryResponseDTO;
 import com.tiptech.tipqadatamodel.dto.ViewDpmResultsQueryResponseDTO;
@@ -75,6 +76,7 @@ import com.tiptech.tipqaservices.dto.SupplierFromReceiverRequestDTO;
 import com.tiptech.tipqaservices.dto.SupplierFromReceiverResponseDTO;
 import com.tiptech.tipqaservices.dto.TestInspectCreateSetupRequestDTO;
 import com.tiptech.tipqaservices.dto.TestInspectCreateSetupResponseDTO;
+import com.tiptech.tipqaservices.dto.TraceElemTransactionsQueryRequestDTO;
 import com.tiptech.tipqaservices.dto.TraceElementStatusQueryRequestDTO;
 import com.tiptech.tipqaservices.dto.TraceElementStatusUpdateDeleteRequestDTO;
 import com.tiptech.tipqaservices.dto.UpdateSnSetupRequestDTO;
@@ -780,5 +782,23 @@ public class TestInspectService {
             response.setgSerialAssignRecord(gSerialAssignRec);
         }
         return response;   
+    }
+    
+    public TraceElemTransactionsQueryResponseDTO getTraceElementTransactionsQueryResult(TraceElemTransactionsQueryRequestDTO request) throws Exception{
+        TraceElemTransactionsQueryResponseDTO response = null;
+        List<String> businessUnitList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
+        response = gSerialAssignDAO.getTraceElemTransactionsQueryResult(request.getBusinessUnit(), businessUnitList, request.getSerialNumber(), request.getDateCode(), request.getLotCode(), request.getHeatCode(), request.getTraceCode(), request.getPartNumber(), request.getOperator(), request.getOperationCode(), request.getStepOrder(), request.getSubStepOrder(), request.getInspection(), request.getManuf(), request.getOsp(), request.getNextOperationCode(), request.getNextOperationStepOrder(), request.getNextOperationSubStepOrder(), request.getSequenceNumber(), request.getDateOfOperationFrom(), request.getDateOfOperationTo(), request.getDefectQuantity(), request.getReferenceDesignator(), request.getComponent(), request.getSupplier(), request.getSiteCode(), request.getWorkOrder(), request.getPrevWorkOrder(), 
+                    request.getPartRevision(), request.getInspectionPartRevision(), request.getWorkCenter(), request.getFactoryCode(), request.getLocationCode(), request.getPriority(), request.getWorkOrderStatus(), request.getProject(), request.getRoutingTempUsed(), request.getRoutingTempRev(), request.getPlanner(), request.getDateReleasedFrom(), request.getDateReleasedTo(), request.getDateCompletionScheduledFrom(), request.getDateCompletionScheduledTo(), request.getrStatus(), request.getToolNumber(), request.getNcNumber(), request.getOperatorResponsible(), request.getQueueHours());
+//                if(response != null && response.getTraceElementStatusList() != null){
+//            List<TraceElementQueryResponseObj> traceElementStatusListTemp = response.getTraceElementStatusList();
+//            List<TraceElementQueryResponseObj> traceElementStatusList = new ArrayList<>();
+//            for(TraceElementQueryResponseObj traceElementQueryResponseObj : traceElementStatusListTemp){
+//                if(!exportLicenseSvc.exportRestricted(traceElementQueryResponseObj.getPartNumber(), "", Boolean.TRUE)){
+//                    traceElementStatusList.add(traceElementQueryResponseObj);
+//                }
+//            }
+//            response.setTraceElementStatusList(traceElementStatusList);
+//        }
+        return response;
     }
 }

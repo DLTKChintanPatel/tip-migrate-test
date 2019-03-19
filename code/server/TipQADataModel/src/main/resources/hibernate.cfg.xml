@@ -49,6 +49,7 @@
         <mapping resource="com/tiptech/tipqadatamodel/domain/AmMemoHist.hbm.xml"/>
         <mapping resource="com/tiptech/tipqadatamodel/domain/AmMemoText.hbm.xml"/>
         <mapping resource="com/tiptech/tipqadatamodel/domain/AmObjComments.hbm.xml"/>
+        <mapping resource="com/tiptech/tipqadatamodel/domain/AmPfCodes.hbm.xml"/>
         <mapping resource="com/tiptech/tipqadatamodel/domain/AmPgrpToCrit.hbm.xml"/>
         <mapping resource="com/tiptech/tipqadatamodel/domain/AmProcessToCrit.hbm.xml"/>
         <mapping resource="com/tiptech/tipqadatamodel/domain/AmProcessToCritHist.hbm.xml"/>
