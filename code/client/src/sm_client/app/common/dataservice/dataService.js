@@ -6879,6 +6879,14 @@ class DataService {
         return this.doPut('dm/reassignDmDocument', params);
     }
 
+    getDocumentSubscriptionRel(params) {
+        return this.doPut('dm/getDocumentSubscriptionRel', params);
+    }
+
+    updateDmSubscription(params) {
+        return this.doPut('dm/updateDmSubscription', params);
+    }
+
     static factory($q, $http, restService) {
         // http://www.sitepoint.com/writing-angularjs-apps-using-es6/
         return new DataService($q, $http, restService);

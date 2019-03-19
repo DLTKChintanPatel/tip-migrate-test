@@ -1,4 +1,4 @@
-// LINT_TAG 5D1F6ADFC6F3E8F00CC3108383D81FB6BF1CD1AD91E4D241F802F15A87D11F8B
+// LINT_TAG 295CB6D40C45DCD6472BD55EBE7067A3621634DAEF1212B88BEC8FF25908013
 'use strict';
 import $log from 'hlog';
 //import dmProcessController from '../../dmProcess.controller';
@@ -768,11 +768,30 @@ class DmParentDocumentController extends dmEvaluationController {
                 } else if (data.data.dmDocument) {
                     this.agingCommentModel = "";
                     this.domain.dmData.dmRecord = data.data.dmDocument;
+                    this.loadUILayout(this.domain.dmData.dmType.dmTypeCode);
                 }
             });
         } else {
             this.selectFilesForCheckIn();
         }
+    }
+
+    undoCheckOut() {
+        let params = {
+            dmsn: this.domain.dmData.dmRecord.dmsn,
+            businessUnit: this.domain.dmData.dmRecord.businessUnit,
+            loginId: this.userData.loginId,
+            unCheckOut: true,
+        }
+        this.dataService.checkInCheckOutDmDocument(params).then(data => {
+            if (data.data.message) {
+                this.warningMessage = this.getVariMessage(data.data.message);
+                angular.element("#warningMess").modal("show");
+            } else if (data.data.dmDocument) {
+                this.domain.dmData.dmRecord = data.data.dmDocument;
+                this.loadUILayout(this.domain.dmData.dmType.dmTypeCode);
+            }
+        });
     }
 
     checkOutPrepare(confirm) {
@@ -939,7 +958,7 @@ class DmParentDocumentController extends dmEvaluationController {
     }
 
     allowUndoCheckout() {
-
+        return (!this.screenIsViewOnly && this.domain.dmData && this.domain.dmData.dmRecord && this.domain.dmData.dmRecord.dateCheckedout && this.domain.pwAdmin && this.domain.pwAdmin.allowChkinChkout == 'T');
     }
 
     allowViewFamily() {
@@ -952,10 +971,6 @@ class DmParentDocumentController extends dmEvaluationController {
 
     allowTaskPlanning() {
         return (this.domain && this.domain.dmData && this.domain.dmData.dmRecord && this.domain.dmData.dmRecord.detailTaskPlanReq === 'T');
-    }
-
-    undoCheckOut() {
-
     }
 
     viewDocFamily() {
