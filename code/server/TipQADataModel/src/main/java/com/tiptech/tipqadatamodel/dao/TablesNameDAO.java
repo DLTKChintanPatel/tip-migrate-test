@@ -1,4 +1,4 @@
-// LINT_TAG C28A1DB8820840CB5D984C1F62273FCD09E4442B60A698096DE7253A877DD9EF
+// LINT_TAG B41F479D04BE03267B6B1BDD32C7759C0491045ECDCB42B6526F8F677F13A6BB
 package com.tiptech.tipqadatamodel.dao;
 
 import com.opencsv.CSVReader;
@@ -87,7 +87,6 @@ public class TablesNameDAO {
     public synchronized void generateCsvFile(String tableName, String fieldName, String fieldValue) {
         SessionImpl sessionImpl = (SessionImpl) sessionFactory.openSession();
 
-        List<String[]> list = new ArrayList<>();
         try (Connection conn = sessionImpl.connection()){
             conn.setAutoCommit(false);
             Statement stmt = conn.createStatement();
@@ -127,8 +126,11 @@ public class TablesNameDAO {
 
             System.out.println();//to change the line
             fileWriter.append(System.getProperty("line.separator"));
-            logger.debug( "Start building export data list." );
+            logger.debug( "Start writing export data to the csv file." );
+            CSVWriter writer = new CSVWriter(fileWriter);
+            int recordNum = 0;
             while (rset.next()) {
+                recordNum++;
 
                 String[] arr = new String[rsmd.getColumnCount()];
                 for (int i = 0; i < rsmd.getColumnCount(); i++) {
@@ -164,15 +166,11 @@ public class TablesNameDAO {
                     }
                 }
 
-                list.add(arr);
+                writer.writeNext(arr);
             }
-            logger.debug( "Finished building export data list." );
-            // create CSVWriter object filewriter object as parameter 
-            CSVWriter writer = new CSVWriter(fileWriter);
-            logger.debug( "Writing " + list.size() + " records to the csv file." );
-            writer.writeAll(list);
-            logger.debug( "Finished writing records to the csv file." );
-
+            logger.debug( "Finished writing export data to the csv file." );
+            logger.debug( recordNum + " records were written to the csv file." );
+            
             // closing  connection 
             writer.close();
             stmt.close();
