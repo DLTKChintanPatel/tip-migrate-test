@@ -1,4 +1,4 @@
-// LINT_TAG 79CC864CEA69CAC7699112130FD8A5C638200DC39E08BDD8245D0DD932F2303A
+// LINT_TAG C7B4C661A0AB02E8334AB698DF19B7759D32AC0D7146B1E1445CAE29C322D2E5
 package com.tiptech.tipqaservices.dto;
 
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
@@ -8,8 +8,7 @@ public class MemoRequestDTO extends BaseDTO {
     private String rStatus;
     private long mtsn;
     private String businessUnit;
-    private boolean isConvertFromRTF = true;
-
+    
     public MemoRequestDTO() {
     }
 
@@ -50,16 +49,6 @@ public class MemoRequestDTO extends BaseDTO {
         return moduleType;
     }
     
-    public boolean isIsConvertFromRTF() {
-        return isConvertFromRTF;
-    }
-
-    public void setIsConvertFromRTF(boolean isConvertFromRTF) {
-        this.isConvertFromRTF = isConvertFromRTF;
-    }
-
-
-    
     @Override
     public String toString(){
         StringBuilder strBu = new StringBuilder(100)
@@ -71,8 +60,6 @@ public class MemoRequestDTO extends BaseDTO {
                 .append(this.rStatus)
                 .append("/n mtsn : ")
                 .append(this.mtsn)
-                .append("/n isConvertFromRTF : ")
-                .append(this.isConvertFromRTF)
                 .append("/n businessUnit : ")
                 .append(this.businessUnit);
                 

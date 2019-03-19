@@ -1,4 +1,4 @@
-// LINT_TAG 58894511E0F05C0794C2983F6FD58A0962CE1F46EC8C4282B7E4568719F34AE4
+// LINT_TAG C9C9054A6DA6BBDFA7216D3EBF790BAEBBA4E1174BD7B2C0B64CD366877308F6
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -19,6 +19,7 @@ import com.tiptech.tipqadatamodel.dao.DmReleasedDAO;
 import com.tiptech.tipqadatamodel.dao.EmailDAO;
 import com.tiptech.tipqadatamodel.dao.KeywordDAO;
 import com.tiptech.tipqadatamodel.dao.SecurityDAO;
+import com.tiptech.tipqadatamodel.dao.SubscriptionDAO;
 import com.tiptech.tipqadatamodel.dao.UserDAO;
 import com.tiptech.tipqadatamodel.domain.AcIds;
 import com.tiptech.tipqadatamodel.domain.DmAging;
@@ -33,6 +34,7 @@ import com.tiptech.tipqadatamodel.domain.DmNotifications;
 import com.tiptech.tipqadatamodel.domain.DmPwadmin;
 import com.tiptech.tipqadatamodel.domain.DmReleased;
 import com.tiptech.tipqadatamodel.domain.DmRepository;
+import com.tiptech.tipqadatamodel.domain.DmSubscriptionRelation;
 import com.tiptech.tipqadatamodel.domain.DmType;
 import com.tiptech.tipqadatamodel.domain.DmTypeHist;
 import com.tiptech.tipqadatamodel.domain.DmTypePageHeaderRequestDTO;
@@ -67,14 +69,18 @@ import com.tiptech.tipqadatamodel.dto.DmDocumentListResultDTO;
 import com.tiptech.tipqadatamodel.dto.DmDocumentManagementRequestDTO;
 import com.tiptech.tipqadatamodel.dto.DmDocumentRequestDTO;
 import com.tiptech.tipqadatamodel.dto.DmDocumentReverseRequestDTO;
+import com.tiptech.tipqadatamodel.dto.DmGetDocumentSubscriptionRelRequestDTO;
+import com.tiptech.tipqadatamodel.dto.DmGetDocumentSubscriptionRelResponseDTO;
 import com.tiptech.tipqadatamodel.dto.DmItemDTO;
 import com.tiptech.tipqadatamodel.dto.DmNotificationsRequestDTO;
 import com.tiptech.tipqadatamodel.dto.DmRecordGetRequestDTO;
 import com.tiptech.tipqadatamodel.dto.DmRecordGetResponseDTO;
+import com.tiptech.tipqadatamodel.dto.DmSubscriptionDTO;
 import com.tiptech.tipqadatamodel.dto.DmSupplierDTO;
 import com.tiptech.tipqadatamodel.dto.DmTypeListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.DmTypeToAprovalsRequestDTO;
 import com.tiptech.tipqadatamodel.dto.DmTypeToCatRelRequestDTO;
+import com.tiptech.tipqadatamodel.dto.DmUpdateSubscriptionRelRequestDTO;
 import com.tiptech.tipqadatamodel.dto.DmValidateFilesRequestDTO;
 import com.tiptech.tipqadatamodel.dto.DocumentFamilyNodeView;
 import com.tiptech.tipqadatamodel.dto.DocumentFamilyTreeView;
@@ -212,6 +218,9 @@ public class DMDocumentService {
     
     @Autowired
     private NextDateInRange nextDateInRange;
+    
+    @Autowired
+    private SubscriptionDAO subscriptionDAO;
     
     public List<DmDocumentResultDTO> getDmDocumentList ( DMDocumentQueryRequestDTO req ) throws Exception {
 
@@ -1837,5 +1846,46 @@ public class DMDocumentService {
         String response = leading + end;
         return response;
      }
-        
+    
+    public DmGetDocumentSubscriptionRelResponseDTO getDocumentSubscriptionRel(DmGetDocumentSubscriptionRelRequestDTO req){
+        DmGetDocumentSubscriptionRelResponseDTO response = new DmGetDocumentSubscriptionRelResponseDTO();
+        List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit());
+        response.setDmSubscriptionRel(dmDocumentDAO.getDmSubscriptionList(req.getDmsn(), req.getBusinessUnit()));
+        response.setSubscriptionIdent(subscriptionDAO.getSubscriptionIdents(null, null, "A", businessUnits));
+        return response;
+    }
+    
+    public DmGetDocumentSubscriptionRelResponseDTO updateDmSubscription(DmUpdateSubscriptionRelRequestDTO req) throws SQLException, Exception{
+        DmGetDocumentSubscriptionRelResponseDTO response = new DmGetDocumentSubscriptionRelResponseDTO();
+        List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit());
+        DmSubscriptionDTO dmSubscriptionRel = req.getDmSubscriptionRel();
+        DmPwadmin dmPwAdmin = securityDAO.getPwadmin(userInfo.getSecurityGroups(), userInfo.getBusinessUnit(), DmPwadmin.class);
+        if("T".equals(dmPwAdmin.getAllowSubscribeOwnLogin()) && !dmSubscriptionRel.getLoginId().equals(userInfo.getLoginId())){
+            response.setMessage("CAN_ONLY_SUB_OWN_LOGIN");
+            return response;
+        }
+        if(!req.isIsDeleting()){
+            List<DmSubscriptionRelation> subList = dmDocumentDAO.getDmSubscriptionRel(req.getDmsn(), req.getDmSubscriptionRel().getLoginId(), businessUnits);
+            if(subList != null && subList.size() > 0 && dmSubscriptionRel.getDmSubscriptionRelationPk() == 0){
+                response.setMessage("DUPLICATE_LOGIN_ID");
+            } else {
+                AcIds acId = userDAO.getAcIds(req.getDmSubscriptionRel().getLoginId());
+                if(acId == null){
+                    response.setMessage("ENTER_VALID_LOGINID");
+                    return response;
+                }
+                DmSubscriptionRelation saveRel = new DmSubscriptionRelation(dmSubscriptionRel.getDmSubscriptionRelationPk(), req.getDmsn(),
+                        dmSubscriptionRel.getLoginId(), req.getBusinessUnit(), dateUtils.getCurrentDBDate(), userInfo.getLoginId(), 
+                        dmSubscriptionRel.getSubscriptionIdent());
+                dmDocumentDAO.saveOrUpdate(saveRel);
+            }
+        } else {
+            DmSubscriptionRelation delSub = dmDocumentDAO.getDmSubscriptionRel(req.getDmSubscriptionRel().getDmSubscriptionRelationPk(),businessUnits);
+            if(delSub != null){
+                dmDocumentDAO.deleteObject(delSub);
+            }
+        }
+        response.setDmSubscriptionRel(dmDocumentDAO.getDmSubscriptionList(req.getDmsn(), req.getBusinessUnit()));
+        return response;
+    }      
 }
