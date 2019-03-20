@@ -235,9 +235,9 @@ public class ApplicationKeywords extends APIKeywords {
 				}
 				else {
 					if (rowData.equals(expectedResult)) {
-						/*WebElement scrolltoBegining = driver.findElement(By.xpath("//div[@id='"+id+"']//tr[contains(@class,'dx-data-row')][1]//td[1]"));
+						WebElement scrolltoBegining = driver.findElement(By.xpath("//div[@id='"+id+"']//tr[contains(@class,'dx-data-row')][1]//td[1]"));
 						((JavascriptExecutor) driver).executeScript("arguments[0].scrollIntoView({behavior: 'instant', block: 'start', inline: 'start'});", scrolltoBegining);
-						 */break;
+						 break;
 					} else {
 						index++;
 					}
@@ -593,7 +593,24 @@ public class ApplicationKeywords extends APIKeywords {
 		}
 	}
 
-
+	public String windowsOpenDialogPopUpWindow(String fileNameWithExtension) {
+		String fileLocation=null;
+		try {
+			Path currentRelativePath = Paths.get(""); 
+			String absolutePath = currentRelativePath.toAbsolutePath().toString()+"\\AutoIt\\fileupload.exe";
+			String filePathWithExtension=currentRelativePath.toAbsolutePath().toString()+"\\ToUpload\\"+fileNameWithExtension;
+			String[] inputArguments= {absolutePath,filePathWithExtension};
+//			fileLocation=inputArguments[2];
+			Process saveDialog= Runtime.getRuntime().exec(inputArguments);
+			saveDialog.waitFor();
+			saveDialog.destroyForcibly();
+		}
+		catch (Exception e) {
+			// TODO: handle exception
+			e.printStackTrace();
+		}
+		return fileLocation;
+	}
 
 	public String windowsSaveDialogPopUpWindow(String fileNameWithExtension,Boolean clickSave) {
 		String fileLocation=null;

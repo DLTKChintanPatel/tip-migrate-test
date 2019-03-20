@@ -34,10 +34,7 @@ public class SM_REQ_482  extends ApplicationKeywords {
 			String loginId = retrieve("LoginId");
 			String dropdown1WireFrame = retrieve("dropdown1WireFrame");
 			String dropdown2WireFrame = retrieve("dropdown2WireFrame");
-		
 			String CommodityHeaderName= retrieve("CommodityHeaderName");
-
-		
 			String Approvalstatus= retrieve("Approvalstatus");
 			String Approvalheader=retrieve("Approvalheader");
 			String anothercommoditydropdown= retrieve("anothercommoditydropdown");

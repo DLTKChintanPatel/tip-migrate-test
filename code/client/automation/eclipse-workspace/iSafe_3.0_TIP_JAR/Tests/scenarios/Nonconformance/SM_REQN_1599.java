@@ -77,8 +77,6 @@ public class SM_REQN_1599 extends ApplicationKeywords {
 	}
 
 	public void login() {
-
-
 		try {
 			login_logout = new Login_Logout(obj);
 			login_logout.Login(getConfigProperty("UserName"), getConfigProperty("Password"));

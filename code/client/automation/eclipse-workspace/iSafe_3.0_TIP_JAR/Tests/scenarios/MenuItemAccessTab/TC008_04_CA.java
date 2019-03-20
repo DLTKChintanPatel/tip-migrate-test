@@ -26,22 +26,31 @@ public class TC008_04_CA extends ApplicationKeywords{
 		accessControl = new AccessControl(obj);
 		accessControl_MenuItemAccess = new AccessControl_MenuItemAccess(obj);
 		String loginIdFieldName = retrieve("LoginIdFieldName");
-		String loginId = retrieve("LoginId");
+		String logInId = retrieve("logIn Id");
 		String fieldValue = retrieve("FieldValue");
 		String tabelColumndata = retrieve("TabelColumndata");
+		String titilevalues=retrieve("values");
+		String contents = retrieve("contents");
+		String action = retrieve("action");
+		String pageTitle= retrieve("pageTitle");
+		String action1= retrieve("action1");
+		String id = retrieve("id");
 		clickOnSideTab("Access Control");
 		clickOnAccessControlTab("LogIn Id");	
-		accessControl.enterQueryDetails(loginIdFieldName, loginId);
+		accessControl.enterQueryDetails(loginIdFieldName, logInId);
 		clickOnButton("Ok");
 		clickOnSideTab("Access Control");
 		clickOnAccessControlTab("Menu Item Access");	
+		
+		
+		// Ruban
 		
 		//WR-V-35484-0013.01
 		testStepInfo("WR-V-35484-0013.01");
 		accessControl.validateDropdownFields(fieldValue);
 		accessControl.selectDropdownMenuItemAccessValue("CA");
 		clickOnTab("Menu Item Access");
-
+/*
 	/*	//WR-V-35484-0013.02  Base Script Developed We want to insert Model Name not yet Tested. Developed on 9/1/2019
 		testStepInfo("WR-V-35484-0013.02");
 		accessControl.verifyDefaultDropdownOption("N");
@@ -214,7 +223,44 @@ public class TC008_04_CA extends ApplicationKeywords{
 		//WR-V-35484-0013.45 Base Script Developed We want to insert Model Name not yet Tested. Developed on 10/1/2019
 		testStepInfo("WR-V-35484-0013.45");
 		accessControl_MenuItemAccess.verifyCheckboxDefaultValueisFalse("Corrective Action Setup","Allow Mass Comments in CA");
+	
+		
+		
+		// Vasanth
+		
+		// access control WR-V-35484-0013.03 12/03/2019
+		testStepInfo("WR-V-35484-0013.03");
+		clickOnButton("Module Setup");
+		accessControl.verifyPage(pageTitle);
+		accessControl.okAndCancelButton(id, action);
+		
 
+		// access control WR-V-35484-0013.04 12/03/2019
+		testStepInfo("WR-V-35484-0013.04");
+		clickOnButton("Module Setup");
+		accessControl.verifyPage(pageTitle);
+		accessControl.innerText(titilevalues);
+		accessControl.okAndCancelButton(id, action);
+		
+		// access control WR-V-35484-0013.46 12/03/2019
+
+		testStepInfo("WR-V-35484-0013.46");
+		clickOnButton("Module Setup");
+		accessControl.verifyPage(pageTitle);
+		accessControl.moduleSetUpSingleCheckBoxUnCheck(contents, action, id);
+		clickOnButton("Module Setup");
+		accessControl.verifymoduleSetUpSingleCheckBoxUnChecked(contents,action);
+		accessControl.moduleSetUpSingleCheckBox(contents, action,id);
+		
+		// access control WR-V-35484-0013.47 12/03/2019
+		testStepInfo("WR-V-35484-0013.47");
+		clickOnButton("Module Setup");
+		accessControl.verifyPage(pageTitle);
+		accessControl.moduleSetUpSingleCheckBoxUnCheck(contents, action1,id);
+		clickOnButton("Module Setup");
+		accessControl.moduleSetUpSingleCheckBox(contents, action,id);
+		
+		
 		if(accessControl.testFailure) {
 			this.testFailure = true;
 		}

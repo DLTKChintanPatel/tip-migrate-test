@@ -150,12 +150,12 @@ public class NC_Type_Setup extends ApplicationKeywords{
 	{
 		try {
 			String inputField = ""+labelName+" #xpath=//div[@ui-sortable='vm.sortableOptions"+uisortableValue+"']//following-sibling::label[text()='"+labelName+"']/parent::div/input |//div[@ui-sortable='vm.sortableOptions"+uisortableValue+"']//following-sibling::label[text()='"+labelName+"']/parent::div/textarea";
-			System.out.println("Input Field");
+			System.out.println(inputField);
 			typeIn(inputField, ""+inputValue+"");	
 		}
 		catch (Exception e) {
 			testStepFailed("Failed to Enter the Value in the Input Field");
-			// TODO: handle exception
+			
 		}
 	}
 	
