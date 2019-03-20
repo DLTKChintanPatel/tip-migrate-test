@@ -1,4 +1,4 @@
-// LINT_TAG FAE9CE02AAB40D9CE0D51D349068070AE4E2E905986FEBC54AE4291FCC3C277C
+// LINT_TAG 3B0E0CDD101F49DFBD9A7266ECE3502943AE3D5083FB192AF2BAC108889B3302
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -401,7 +401,7 @@ public class UserService {
             userLoginResponseDTO.setIsSupplier(true); 
             userLoginResponseDTO.setRestrictSupplier(defaultAcIdSupplierRel.getSupplierNumber());
             userLoginResponseDTO.setRestrictSupplierSite(defaultAcIdSupplierRel.getSiteCode());
-            userLoginResponseDTO.setVendorName(gVendorDAO.getGVendor(defaultAcIdSupplierRel.getSupplierNumber(), gBusinessUnit.getBusinessUnit()).getVName());
+            userLoginResponseDTO.setVendorName(gVendorDAO.getGVendor(defaultAcIdSupplierRel.getSupplierNumber(), businessUnits).getVName());
         }else{
             userLoginResponseDTO.setIsSupplier(false);
         }
