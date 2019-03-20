@@ -1,182 +1,143 @@
-<div role="tabpanel" class="tab-pane active" id="tab_identification" style="margin-bottom: 100px">
-    <div id="dmProcessPageContainer">
-        <div>
+<div id="dmProcessPageContainer">
+    <div class="page-bar">
+        <ul class="page-breadcrumb">
+            <li>
+                <a ui-sref="app.dashboard">{{vm.vari[0].HOME}}</a>
+                <i class="fa fa-circle"></i>
+            </li>
+            <li>
+                <a ui-sref="app.documentmanagement.dmprocess.dmlist">{{vm.vari[0].DOCUMENT_MANAGEMENT}}</a>
+            </li>
+        </ul>
+    </div>
+    <div class="row">
+        <div class="col-md-12">
             <h4 class="header-contents" style="margin: 0px;">
-                <div class="hidden-xs" style="display: inline-block;" ng-attr-title="{{vm.vari[0].DOCUMENT_MANAGEMENT}}">{{vm.vari[0].DOCUMENT_MANAGEMENT}}
-                    : &nbsp;</div>
+                <div class="row" style="display:inherit">
+                    <div class="col-md-12">
+                        <div class="hidden-xs" style="display: inline-block;">
+                            <span class="left-menu-icon">
+                                <img src="images/icons/black_icons/document_management_black.png" title="DocumentManagement">
+                            </span>
+                        </div>
+                        <div class="hidden-xs" style="display: inline-block;" ng-attr-title="{{vm.vari[0].DM_NUMBER}}">{{vm.vari[0].DM_NUMBER}} : &nbsp;</div>
+                        <div class="blue-text" style="max-width: 8em; display: inline-block;" ng-attr-title="{{vm.domain.dmData.dmRecord.dmsn}}">{{vm.domain.dmData.dmRecord.dmsn}}</div>
+                        <div class="header-contents fixed-length" style="display: inline-block;">&ensp;|&ensp;</div>
+                        <div class="hidden-xs" style="display: inline-block;" ng-attr-title="{{vm.vari[0].DM_REVISION}}">{{vm.vari[0].DM_REVISION}} : &nbsp;</div>
+                        <div class="blue-text" style="max-width: 8em; display: inline-block;" ng-attr-title="{{vm.domain.dmData.dmRecord.docRev}}">{{vm.domain.dmData.dmRecord.docRev}}</div>
+                        <div class="header-contents fixed-length" style="display: inline-block;">&ensp;|&ensp;</div>
+                        <div class="hidden-xs" style="display: inline-block;" ng-attr-title="{{vm.vari[0].STATUS}}">{{vm.vari[0].STATUS}} : &nbsp;</div>
+                        <div class="blue-text" style="max-width: 4em; display: inline-block;" ng-attr-title="{{vm.domain.dmData.dmRecord.dmStatus}">{{vm.domain.dmData.dmRecord.dmStatus}}</div>
+                        <div class="header-contents fixed-length" style="display: inline-block;">&ensp;|&ensp;</div>
+                        <div class="hidden-xs" style="display: inline-block;" ng-attr-title="{{vm.vari[0].ASSIGNED_TO}}">{{vm.vari[0].ASSIGNED_TO}} : &nbsp;</div>
+                        <div class="blue-text" style="max-width: 8em; display: inline-block;" ng-attr-title="{{vm.domain.dmData.dmRecord.whoResp}}">{{vm.domain.dmData.dmRecord.whoResp}}</div>
+                        <div class="hidden-xs" style="display: inline-block;">
+                            <a class="open-assignTo" ng-click="vm.drilldownAssignedTo()"><i class="glyphicon glyphicon-info-sign"></i></a>
+                        </div>
+                        <div class="hidden-xs" style="display: inline-block;">
+                            <a class="open-detail" data-toggle="modal" data-target="#DmHeaderDetail"><i class="glyphicon glyphicon-th-list"></i></a>
+                        </div>
+
+                        <div class="pull-right">
+                            <button class="btn" title="Beginning" ng-disabled="!vm.allowPrev()" ng-click="vm.firstRecord()"><i class="glyphicon glyphicon-step-backward noMargin"></i></button>
+                            <button class="btn" title="Back" ng-disabled="!vm.allowPrev()" ng-click="vm.prevRecord()"><i class="glyphicon glyphicon-backward noMargin"></i></button>
+                            <button class="btn" title="Forward" ng-disabled="!vm.allowNext()" ng-click="vm.nextRecord()"><i class="glyphicon glyphicon-forward noMargin"></i></button>
+                            <button class="btn" title="End" ng-disabled="!vm.allowNext()" ng-click="vm.lastRecord()"><i class="glyphicon glyphicon-step-forward noMargin"></i></button>
+                            <button class="btn" title="CREATE" ng-click="vm.findDmTypeCodes()" ng-disabled="vm.allowCreate()"><i class="glyphicon glyphicon-plus noMargin"></i></button>
+                            <button class="btn" title="Save" ng-click="vm.saveData()" ng-disabled="vm.domain.saveDataDisable"><i class="glyphicon glyphicon-ok noMargin"></i></button>
+                            <button class="btn" title="Cancel" ng-click="vm.cancelChanges()" ng-disabled="vm.domain.saveDataDisable"><i class="glyphicon glyphicon-remove noMargin"></i></button>
+                        </div>
+                    </div>
+                </div>
+                <div class="row" style="display:inherit">
+                    <div class="col-md-12">
+                        <div class="hidden-xs" style="display: inline-block;" ng-attr-title="{{vm.vari[0].TITLE}}">{{vm.vari[0].TITLE}} : &nbsp;</div>
+                        <div class="blue-text" style="max-width: 8em; display: inline-block;" ng-attr-title="{{vm.domain.dmData.dmRecord.docTitle}}">{{vm.domain.dmData.dmRecord.docTitle}}</div>
+                        <div class="pull-right">
+                            <button class="btn btn-sm btn-primary" type="button" name="button" ng-click="vm.toggleReassign()" ng-disabled="vm.allowReassign()">{{vm.vari[0].REASSIGN}}</button>
+                            <button class="btn btn-sm btn-primary" type="button" name="button" title="{{vm.vari[0].REVERSE}}" ng-disabled="vm.allowReverse()" ng-click="vm.toggleReverseDm()">{{vm.vari[0].REVERSE}}</button>
+                            <button class="btn btn-sm btn-primary" type="button" name="button" title="{{vm.vari[0].OBOSOLETE}}" ng-disabled="vm.domain.obsoleteDis" ng-click="vm.showDmObosolete()">{{vm.vari[0].OBOSOLETE}}</button>
+                            <button class="btn btn-sm btn-primary" type="button" name="button" title="{{vm.vari[0].UPDATE}}" ng-disabled="vm.updateDisable()" ng-click="vm.processDm()">{{vm.vari[0].UPDATE}}</button>
+                            <button class="btn btn-sm btn-primary" type="button" name="button" title="{{vm.vari[0].SUBSCRIBE}}" ng-disabled="vm.subscribeDisable()" ng-click="vm.toggleSubscribe()">{{vm.vari[0].SUBSCRIBE}}</button>
+                            <button class="btn btn-sm btn-primary" type="button" name="button" ng-click="vm.processDm()" ng-disabled="vm.processDisable()">{{vm.vari[0].PROCESS}}</button>
+                        </div>
+                    </div>
+                </div>
             </h4>
         </div>
+    </div>
+    <div class="Header-drawable-wrapper">
+        <ul class="nav nav-tabs" role="tablist">
+            <li id="dmList" role="presentation" ui-sref-active="active">
+                <a id="tab_1" ng-attr-title="{{vm.vari[0].LIST}}" class="inner_tab wrap-lablel" ui-sref="app.documentmanagement.dmprocess.dmlist"
+                    aria-controls="tab_disposition" role="tab">
+                    {{vm.vari[0].LIST}}
+                </a>
+            </li>
+            <li id="dmEvaluation" role="presentation" ui-sref-active="active">
+                <a id="tab_2" ng-attr-title="{{vm.vari[0].EVALUATION}}" class="inner_tab wrap-lablel" ui-sref="app.documentmanagement.dmprocess.dmevaluation.dmparentdocument"
+                    aria-controls="tab_disposition" role="tab">
+                    {{vm.vari[0].EVALUATION}}
+                </a>
+            </li>
+            <li id="dmApprovals" role="presentation" ui-sref-active="active">
+                <a id="tab_3" ng-attr-title="{{vm.vari[0].APPROVALS}}" class="inner_tab wrap-lablel" ui-sref="app.documentmanagement.dmprocess.dmapprovals"
+                    aria-controls="tab_disposition" role="tab">
+                    {{vm.vari[0].APPROVALS}}
+                </a>
+            </li>
+            <li id="dmRelease" role="presentation" ui-sref-active="active">
+                <a id="tab_4" ng-attr-title="{{vm.vari[0].RELEASE}}" class="inner_tab wrap-lablel" ui-sref="app.documentmanagement.dmprocess.dmrelease"
+                    aria-controls="tab_disposition" role="tab">
+                    {{vm.vari[0].RELEASE}}
+                </a>
+            </li>
+            <li id="dmReleasedDocument" role="presentation" ui-sref-active="active">
+                <a id="tab_5" ng-attr-title="{{vm.vari[0].RELEASED_DOCUMENT }}" class="inner_tab wrap-lablel"
+                    ui-sref="app.documentmanagement.dmprocess.dmreleaseddocument" aria-controls="tab_disposition"
+                    role="tab">
+                    {{vm.vari[0].RELEASED_DOCUMENT }}
+                </a>
+            </li>
+            <li id="dmActionHistory" role="presentation" ui-sref-active="active">
+                <a id="tab_8" ng-attr-title="{{vm.vari[0].ACTION_HISTORY}}" class="inner_tab wrap-lablel" ui-sref="app.documentmanagement.dmprocess.dmactionhistory"
+                    aria-controls="tab_disposition" role="tab">
+                    {{vm.vari[0].ACTION_HISTORY}}
+                </a>
+            </li>
+        </ul>
+    </div>
+    <ui-view></ui-view>
+</div>
 
-        <div class="row">
-            <div class="col-md-12">
-                <div class="pull-left">
-                    <button class="btn" title="Beginning" ng-disabled="!vm.allowPrev()" ng-click="vm.firstRecord()"><i class="glyphicon glyphicon-step-backward noMargin"></i></button>
-                    <button class="btn" title="Back" ng-disabled="!vm.allowPrev()" ng-click="vm.prevRecord()"><i class="glyphicon glyphicon-backward noMargin"></i></button>
-                    <button class="btn" title="Forward" ng-disabled="!vm.allowNext()" ng-click="vm.nextRecord()"><i class="glyphicon glyphicon-forward noMargin"></i></button>
-                    <button class="btn" title="End" ng-disabled="!vm.allowNext()" ng-click="vm.lastRecord()"><i class="glyphicon glyphicon-step-forward noMargin"></i></button>
+<div class="modal" id="DmHeaderDetail" tabindex="-1" role="dialog" data-backdrop="static">
+    <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
+        <div class="modal-content">
+            <div class="modal-body">
+                <div class="row">
+                    <div class="col-sm-6">
+                        {{vm.vari[0].DM_NUMBER}}: <span class="blue-text">{{vm.domain.dmData.dmRecord.dmsn}}</span>
+                    </div>
+                    <div class="col-sm-6">
+                        {{vm.vari[0].DM_REVISION}}: <span class="blue-text">{{vm.domain.dmData.dmRecord.docRev}}</span>
+                    </div>
                 </div>
-                <div class="margin-btn-rows pull-right" style="margin-left: 0px;margin-right: 0px">
-                    <button class="btn btn-sm btn-primary" type="button" name="button" ng-click="vm.findDmTypeCodes()"
-                        ng-disabled="vm.allowCreate()">{{vm.vari[0].CREATE_DM}}</button>
-                    <button class="btn btn-sm btn-primary" type="button" name="button" ng-click="vm.toggleReassign()" 
-                        ng-disabled="vm.allowReassign()">{{vm.vari[0].REASSIGN}}</button>
-                    <button class="btn btn-sm btn-primary" type="button" name="button" title="{{vm.vari[0].REVERSE}}" 
-                        ng-disabled="vm.allowReverse()" ng-click="vm.toggleReverseDm()">{{vm.vari[0].REVERSE}}</button>
-                    <button class="btn btn-sm btn-primary" type="button" name="button" title="{{vm.vari[0].OBOSOLETE}}"
-                        ng-disabled="vm.domain.obsoleteDis" ng-click="vm.showDmObosolete()">{{vm.vari[0].OBOSOLETE}}</button>
-                    <button class="btn btn-sm btn-primary" type="button" name="button" title="{{vm.vari[0].UPDATE}}"
-                        ng-disabled="vm.updateDisable()" ng-click="vm.processDm()">{{vm.vari[0].UPDATE}}</button>
-                    <button class="btn btn-sm btn-primary" type="button" name="button" title="{{vm.vari[0].SUBSCRIBE}}"
-                        ng-disabled="vm.subscribeDisable()" ng-click="vm.toggleSubscribe()">{{vm.vari[0].SUBSCRIBE}}</button>
-                    <button class="btn btn-sm btn-primary" type="button" name="button" ng-click="vm.processDm()"
-                        ng-disabled="vm.processDisable()">{{vm.vari[0].PROCESS}}</button>
+                <div class="row">
+                    <div class="col-sm-6">
+                        {{vm.vari[0].STATUS}}: <span class="blue-text">{{vm.domain.dmData.dmRecord.dmStatus}}</span>
+                    </div>
+                    <div class="col-sm-6">
+                        {{vm.vari[0].ASSIGNED_TO}}: <span class="blue-text">{{vm.domain.dmData.dmRecord.whoResp}}</span><a class="open-assignTo" ng-click="vm.drilldownAssignedTo()"><i class="glyphicon glyphicon-info-sign"></i></a>
+                    </div>
                 </div>
             </div>
-        </div>
-
-        <div class="row margin-btn-rows">
-            <div class="col-md-4 col-sm-4 has-feedback">
-                <label>{{ vm.vari[0].DM_NUMBER}}</label>
-                <input type="text" id="operationCode" ng-model="vm.domain.dmData.dmRecord.dmsn" class="form-control"
-                    ng-disabled="!vm.domain.recordCreationInProcess || vm.domain.headerDisable" capitalize="true"><span
-                    ng-click="(vm.domain.recordCreationInProcess && !vm.domain.headerDisable) && vm.openOperationFind()"
-                    style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i
-                        class="fa fa-ellipsis-v"></i></span>
-            </div>
-            <div class="col-md-4 col-sm-4">
-                <label>{{ vm.vari[0].DM_REVISION}}</label>
-                <input type="text" ng-model="vm.domain.dmData.dmRecord.docRev" class="form-control" ng-disabled="!vm.domain.recordCreationInProcess || vm.domain.headerDisable">
-            </div>
-            <div class="col-md-4 col-sm-4">
-                <label>{{ vm.vari[0].STATUS}}</label>
-                <input type="text" ng-model="vm.domain.dmData.dmRecord.dmStatus" class="form-control" ng-disabled="!vm.domain.recordCreationInProcess || vm.domain.headerDisable">
+            <div class="modal-footer">
+                <button type="button" class="btn-sm" data-dismiss="modal">{{vm.vari[0].DONE}}</button>
             </div>
         </div>
-        <div class="row margin-btn-rows">
-            <div class="col-md-4 col-sm-4 has-feedback">
-                <label>{{ vm.vari[0].ASSIGNED_TO}}</label>
-                <input type="text" ng-model="vm.domain.dmData.dmRecord.whoResp" class="form-control" ng-disabled="!vm.domain.recordCreationInProcess || vm.domain.headerDisable"
-                    capitalize="true"><span ng-click="(vm.domain.recordCreationInProcess && !vm.domain.headerDisable) && vm.openCustomerFindForm()"
-                    style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i
-                        class="fa fa-ellipsis-v"></i></span>
-            </div>
-            <div class="col-md-8 col-sm-8 has-feedback">
-                <label>{{ vm.vari[0].TITLE}}</label>
-                <input id="docTitle" type="text" ng-model="vm.domain.dmData.dmRecord.docTitle" class="form-control"
-                    ng-disabled="!vm.domain.recordCreationInProcess || vm.domain.headerDisable" capitalize="true">
-            </div>
-        </div>
-        <br><br>
-        <div class="Header-drawable-wrapper">
-            <ul class="nav nav-tabs" role="tablist">
-                <li id="dmList" role="presentation" ui-sref-active="active">
-                    <a id="tab_1" ng-attr-title="{{vm.vari[0].LIST}}" class="inner_tab wrap-lablel" ui-sref="app.documentmanagement.dmprocess.dmlist"
-                        aria-controls="tab_disposition" role="tab">
-                        {{vm.vari[0].LIST}}
-                    </a>
-                </li>
-                <li id="dmEvaluation" role="presentation" ui-sref-active="active">
-                    <a id="tab_2" ng-attr-title="{{vm.vari[0].EVALUATION}}" class="inner_tab wrap-lablel" ui-sref="app.documentmanagement.dmprocess.dmevaluation.dmparentdocument"
-                        aria-controls="tab_disposition" role="tab">
-                        {{vm.vari[0].EVALUATION}}
-                    </a>
-                </li>
-                <li id="dmApprovals" role="presentation" ui-sref-active="active">
-                    <a id="tab_3" ng-attr-title="{{vm.vari[0].APPROVALS}}" class="inner_tab wrap-lablel" ui-sref="app.documentmanagement.dmprocess.dmapprovals"
-                        aria-controls="tab_disposition" role="tab">
-                        {{vm.vari[0].APPROVALS}}
-                    </a>
-                </li>
-                <!-- <li id="dmTaskPlan" role="presentation" ui-sref-active="active">
-                    <a id="tab_3" ng-attr-title="{{vm.vari[0].TASK_PLANNING}}" class="inner_tab wrap-lablel" ui-sref="app.documentmanagement.dmprocess.dmtaskplan"
-                        aria-controls="tab_disposition" role="tab">
-                        {{vm.vari[0].TASK_PLANNING}}
-                    </a>
-                </li> -->
-                <li id="dmRelease" role="presentation" ui-sref-active="active">
-                    <a id="tab_4" ng-attr-title="{{vm.vari[0].RELEASE}}" class="inner_tab wrap-lablel" ui-sref="app.documentmanagement.dmprocess.dmrelease"
-                        aria-controls="tab_disposition" role="tab">
-                        {{vm.vari[0].RELEASE}}
-                    </a>
-                </li>
-                <li id="dmReleasedDocument" role="presentation" ui-sref-active="active">
-                    <a id="tab_5" ng-attr-title="{{vm.vari[0].RELEASED_DOCUMENT }}" class="inner_tab wrap-lablel"
-                        ui-sref="app.documentmanagement.dmprocess.dmreleaseddocument" aria-controls="tab_disposition"
-                        role="tab">
-                        {{vm.vari[0].RELEASED_DOCUMENT }}
-                    </a>
-                </li>
-                <li id="dmActionHistory" role="presentation" ui-sref-active="active">
-                    <a id="tab_8" ng-attr-title="{{vm.vari[0].ACTION_HISTORY}}" class="inner_tab wrap-lablel" ui-sref="app.documentmanagement.dmprocess.dmactionhistory"
-                        aria-controls="tab_disposition" role="tab">
-                        {{vm.vari[0].ACTION_HISTORY}}
-                    </a>
-                </li>
-            </ul>
-        </div>
-        <ui-view></ui-view>
     </div>
 </div>
 
-<!-- <div class="modal" id="NcHeaderDetail" tabindex="-1" role="dialog" data-backdrop="static">
-        <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
-            <div class="modal-content">
-                <div class="modal-body">
-                    <div class="row">
-                        <div class="col-sm-6">
-                            {{vm.vari[0].SEQUENCE_NUMBER}}: <span class="blue-text">{{vm.ncsn}}</span>
-                        </div>
-                        <div class="col-sm-6">
-                            {{vm.vari[0].STATUS}}: <span class="blue-text">{{vm.ncStatus}}</span>
-                        </div>
-                    </div>
-                    <div class="row">
-                        <div class="col-sm-6">
-                            {{vm.vari[0].REVISION}}: <span class="blue-text">{{vm.revision}}</span>
-                        </div>
-                        <div class="col-sm-6">
-                            {{vm.vari[0].ASSIGNED_TO}}: <span class="blue-text">{{vm.ncWhoResp}}</span><a class="open-assignTo" ng-click="vm.drilldownAssignedTo()"><i class="glyphicon glyphicon-info-sign"></i></a>
-                        </div>
-                    </div>
-                    <div class="row">
-                        <div class="col-sm-6">
-                            {{vm.vari[0].NC_TYPE}}: <span class="blue-text">{{vm.ncType}}</span>
-                        </div>
-                        <div class="col-sm-6">
-                            {{vm.vari[0].DATE_REVISED}}: <span class="blue-text">{{vm.dateModified}}</span>
-                        </div>
-                    </div>
-                    <div class="row">
-                        <div class="col-sm-6">
-                            {{vm.vari[0].TYPE_REVISION}}: <span class="blue-text">{{vm.ncTypeRev}}</span>
-                        </div>
-                        <div class="col-sm-6">
-                            {{vm.vari[0].REVISED_BY}}: <span class="blue-text">{{vm.whoModified}}</span><a class="open-assignTo" ng-click="vm.drilldownRevisedBy()"><i class="glyphicon glyphicon-info-sign"></i></a>
-                        </div>
-                    </div>
-                    <div class="row">
-                        <div class="col-sm-6">
-                            {{vm.vari[0].SUPPLIER_NUMBER}}: <span class="blue-text">{{vm.ncSupplier}}</span>
-                        </div>
-                        <div class="col-sm-6">
-                            {{vm.vari[0].BUSINESS_UNIT}}: <span class="blue-text">{{vm.businessUnit}}</span>
-                        </div>
-                    </div>
-                    <div class="row">
-                        <div class="col-sm-6">
-                            {{vm.vari[0].SITE_CODE}}: <span class="blue-text">{{vm.siteCode}}</span>
-                        </div>
-                        <div class="col-sm-6">
-                            {{vm.vari[0].GENERATED_FROM}}: <span class="blue-text">{{vm.modLinkFrom}}</span>
-                        </div>
-                    </div>
-                </div>
-                <div class="modal-footer">
-                    <button type="button" class="btn-sm" data-dismiss="modal">{{vm.vari[0].DONE}}</button>
-                </div>
-            </div>
-        </div>
-    </div> -->
 
 <!-- DM Type Select -->
 <div class="modal" id="DmTypeSelect" tabindex="-1" role="dialog" data-backdrop="static">

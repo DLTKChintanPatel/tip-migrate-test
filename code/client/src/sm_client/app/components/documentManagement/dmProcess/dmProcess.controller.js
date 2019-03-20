@@ -1331,6 +1331,18 @@ class dmProcessController extends ComponentController {
         angular.element("#warningMessYesNoDm").modal("show");
     }
 
+    saveData(){
+        this.Scope.$broadcast("DM_SAVE_CHANGES");
+    }
+
+    cancelChanges(){
+        this.Scope.$broadcast("DM_CANCEL_CHANGES");
+    }
+
+    drilldownAssignedTo() {
+        this.viewInfoDrilldown(this.domain.dmData.dmRecord.whoResp, this.vari[0].ASSIGNED_TO, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
+    }
+
    
 }
 
