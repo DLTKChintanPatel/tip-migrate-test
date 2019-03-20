@@ -1,4 +1,4 @@
-// LINT_TAG 295CB6D40C45DCD6472BD55EBE7067A3621634DAEF1212B88BEC8FF25908013
+// LINT_TAG 9A300C739307030F4E78E9C5346740CC6C171C0098CD8F708A585F8C187DDF7
 'use strict';
 import $log from 'hlog';
 //import dmProcessController from '../../dmProcess.controller';
@@ -94,7 +94,15 @@ class DmParentDocumentController extends dmEvaluationController {
            
         $scope.$on('SELECTED_ROW_CHANGED', () => {
             self.$state.go( self.stateName, {}, { "reload": self.stateName } );
-        });     
+        });  
+
+        $scope.$on('DM_SAVE_CHANGES', () => {
+            this.saveData();
+        }); 
+
+        $scope.$on('DM_CANCEL_CHANGES', () => {
+            this.cancelChanges();
+        });  
 
         if (self.vari) {
             self.keywordDmGridConfig = self.getKeywordDmGridConfig();

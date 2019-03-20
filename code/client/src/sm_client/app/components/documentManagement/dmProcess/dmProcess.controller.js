@@ -1,4 +1,4 @@
-// LINT_TAG 6DAE333D6753003B655F7924BE694751C9E6A7FAB9F29D438A4E8B5071EEFC9E
+// LINT_TAG 677AF14C73BC00F3FA6B46D3681E9749B0F61A922636FC5B87C4FA9F08187709
 'use strict';
 import $log from 'hlog';
 //import documentManagementController from '../documentManagement.controller';
@@ -1329,6 +1329,18 @@ class dmProcessController extends ComponentController {
         //cancel process
         this.noAction = () => { angular.element('#warningMessYesNoDm').modal('hide');};
         angular.element("#warningMessYesNoDm").modal("show");
+    }
+
+    saveData(){
+        this.Scope.$broadcast("DM_SAVE_CHANGES");
+    }
+
+    cancelChanges(){
+        this.Scope.$broadcast("DM_CANCEL_CHANGES");
+    }
+
+    drilldownAssignedTo() {
+        this.viewInfoDrilldown(this.domain.dmData.dmRecord.whoResp, this.vari[0].ASSIGNED_TO, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
     }
 
    
