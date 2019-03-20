@@ -1,4 +1,4 @@
-// LINT_TAG 49E995551E163A0374440D43A2C52E3AF3F4CC79EC673FB1DB56989120A29C1B
+// LINT_TAG E6DCD2B67661BF2D278FFC8111A76DCD6C9C59168BB331966927771026811475
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -102,10 +102,14 @@ import com.tiptech.tipqaservices.service.ProcessCodeService;
 import com.tiptech.tipqaservices.service.RecordLockingService;
 import com.tiptech.tipqaservices.service.UserService;
 import com.tiptech.tipqadatamodel.aspect.Loggable;
+import com.tiptech.tipqaservices.dto.AmEscalationListRequestDTO;
+import com.tiptech.tipqaservices.dto.AmEscalationListResponseDTO;
+import com.tiptech.tipqaservices.dto.AmEscalationRequestDTO;
 import com.tiptech.tipqaservices.dto.AmPassFailCodeSaveRequestDTO;
 import com.tiptech.tipqaservices.dto.AmPassFailCodeSaveResponseDTO;
 import com.tiptech.tipqaservices.dto.AmPassFailCodesRequestDTO;
 import com.tiptech.tipqaservices.dto.AmPassFailCodesResponseDTO;
+import com.tiptech.tipqaservices.dto.SuccessDTO;
 import java.util.List;
 import javax.servlet.ServletContext;
 import javax.servlet.http.HttpServletRequest;
@@ -1415,6 +1419,40 @@ public class AuditController {
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }
         
+        return response;
+    }
+    
+    @RequestMapping(value = "audit/getEscalationList", method = RequestMethod.PUT)
+    public @ResponseBody AmEscalationListResponseDTO getEscalationList(@RequestBody AmEscalationListRequestDTO request) {
+        AmEscalationListResponseDTO response = null;
+        try {
+            if (request != null && request.validate()) {
+                response = auditService.getEscalationList(request);
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new AmEscalationListResponseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+            return response;
+        }   
+        return response;
+    }
+    
+    @RequestMapping(value = "audit/updateEscalation", method = RequestMethod.PUT)
+    public @ResponseBody SuccessDTO updateEscalation(@RequestBody AmEscalationRequestDTO request) {
+        SuccessDTO response = null;
+        try {
+            if (request != null && request.validate()) {
+                response = auditService.updateEscalation(request);
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new SuccessDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+            return response;
+        }   
         return response;
     }
 }

@@ -1,4 +1,4 @@
-// LINT_TAG DFE99DBE271CEC858FE53C51E13072385C4251B63DD5E35BD1B06BE85FE9F517
+// LINT_TAG F958BC78D41DC6E360CDE208E5B874E28937E89434FB91B9E6C2129E299AFBF1
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1335,6 +1335,7 @@ public class CustomDataCaptureService {
         return response;
     }
     
+    @Transactional
     public CustomElementCreateResponseDTO createOrUpdateCustomElement(CustomElementCreateRequestDTO request) throws SQLException{
         CustomElementCreateResponseDTO response = new CustomElementCreateResponseDTO();
         this.saveElement(request, response);
