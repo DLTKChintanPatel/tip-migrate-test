@@ -1,4 +1,4 @@
-// LINT_TAG 51BA43CBAA2ED8DB7CE4D446EA7DB227F57E38F9DBD53822DC33CF6A475A38A0
+// LINT_TAG 74012C15B53F1B0B177E130E3A568AE672CF6F9695D31A41F707049910B36ACE
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -419,31 +419,26 @@ public class CustomElementDAO extends BaseDAO {
         return success;
     }
     
+    @Transactional
     public boolean createCustomElement(GUiElements uiEelement, String attributes) {
-        Transaction tx = null;
-        Session session = sessionFactory.openSession();
+        return createCustomElement(sessionFactory.getCurrentSession(), uiEelement, attributes);
+    }
+    
+    public boolean createCustomElement(Session session, GUiElements uiEelement, String attributes) {
         if(attributes != null){
             Clob clob = org.hibernate.Hibernate.getLobCreator(session).createClob(attributes);
             uiEelement.setAttributes(clob);
         }
         Boolean success = false;
         try{
-           tx = session.beginTransaction();
-           tx.setTimeout(1000);
            session.saveOrUpdate(uiEelement);
            if(uiEelement.getElementId() == 0){
                 uiEelement.setElementId(uiEelement.getGUiElementsPk());
            }
-           tx.commit();
            success = true;
         }catch(Exception e){
-            if(tx != null){
-                tx.rollback();
-            }
             success = false;
             throw e;
-        } finally {
-            session.close();
         }
         return success;
     }

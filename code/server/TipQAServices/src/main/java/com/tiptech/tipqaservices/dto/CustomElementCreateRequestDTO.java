@@ -1,4 +1,4 @@
-// LINT_TAG 53E13220CA3C2DB70C87FF9A3DA836A6EC6BE55319A127A1E7D377103E671F1E
+// LINT_TAG 6428BF2BFE828B1DCA741332ECA8697C832AD467483EA0F3267C904E1B6617FD
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -15,6 +15,7 @@ public class CustomElementCreateRequestDTO extends CustomElementDTO{
 //    private long moduleRev;
     private String loginId;
 //    private String moduleName;
+    private boolean nonUpdateRevision;
 
 
 //    public long getModuleFk() {
@@ -39,6 +40,14 @@ public class CustomElementCreateRequestDTO extends CustomElementDTO{
 
     public void setLoginId(String loginId) {
         this.loginId = loginId;
+    }
+
+    public boolean isNonUpdateRevision() {
+        return nonUpdateRevision;
+    }
+
+    public void setNonUpdateRevision(boolean nonUpdateRevision) {
+        this.nonUpdateRevision = nonUpdateRevision;
     }
 
 //    public String getModuleName() {

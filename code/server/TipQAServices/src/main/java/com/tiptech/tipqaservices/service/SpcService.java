@@ -1,4 +1,4 @@
-// LINT_TAG 4A7B93FCA8F7A92050A204A3242509E6100A05215F857FA7FFE0F8D55E86D2E4
+// LINT_TAG 70A8138EEF1D12660EB79192562407100040E650599452501024E09D7D65217C
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -44,11 +44,15 @@ import com.tiptech.tipqaservices.dto.SpcSessionUpdateRequestDTO;
 import com.tiptech.tipqaservices.dto.SpcSessionUpdateResponseDTO;
 import com.tiptech.tipqaservices.dto.SpcSubgroupListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.SpcSubgroupListRequestDTO;
+import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqaservices.dto.SpcPointListResponseDTO;
 import com.tiptech.tipqaservices.dto.SpcSetupListRequestDTO;
 import com.tiptech.tipqaservices.dto.SpcSetupListResponseDTO;
 import com.tiptech.tipqaservices.dto.SpcSetupSaveRequestDTO;
 import com.tiptech.tipqaservices.dto.SpcSetupSaveResponseDTO;
+import com.tiptech.tipqaservices.dto.SpcSfeCommCritUpdateRequestDTO;
+import com.tiptech.tipqaservices.dto.SpcSfeCommCritUpdateResponseDTO;
+import com.tiptech.tipqaservices.dto.SpcSfeCommCritValidationDTO;
 import java.math.BigDecimal;
 import java.math.MathContext;
 import java.math.RoundingMode;
@@ -56,6 +60,7 @@ import java.util.ArrayList;
 import java.util.List;
 import static java.util.Objects.isNull;
 import java.util.StringJoiner;
+import org.hibernate.Session;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
@@ -65,33 +70,33 @@ import org.springframework.stereotype.Service;
  */
 @Service(value = "SpcService")
 public class SpcService {
-
+    
     @Autowired
     private UserInfo userInfo;
 
     @Autowired
     private SpcDAO spcDAO;
-    
+
     @Autowired
     private SpcSetupDAO spcSetupDAO;
-    
+
     @Autowired
     private SpcMachineDAO spcMachineDAO;
-    
+
     @Autowired
     private BusinessUnitService businessUnitService;
-    
+
     @Autowired
     private MemoService memoService;
-    
+
     @Autowired
     private EmailService emailService;
-    
+
     @Autowired
     private UtilDAO utilDAO;
-    
+
     private static final MathContext mathContext = new MathContext(13);
-    
+
     public SpcSetupListResponseDTO listSpcSetups(SpcSetupListRequestDTO request) {
         List<String> businessUnits = new ArrayList<>();
         businessUnits.add(request.getBusinessUnit());
@@ -101,19 +106,19 @@ public class SpcService {
         response.setSpcSetupList(spcSetupDTOs);
         return response;
     }
-    
+
     public SpcSetupSaveResponseDTO saveSpcSetup(SpcSetupSaveRequestDTO request) {
         SpcSetupSaveResponseDTO response = new SpcSetupSaveResponseDTO();
         SpcSetupDTO dto = new SpcSetupDTO();
         copyProperties(request.getSpcSetup(), dto);
         dto.setRevisedBy(userInfo.getLoginId());
-        if(dto.isCommentsUpdated()) {
+        if (dto.isCommentsUpdated()) {
             dto.setCommentsMtsn(memoService.saveMemo("SPC", dto.getBusinessUnit(), dto.getCommentsText(), dto.getCommentsMtsn()));
         }
         response.setSpcSetup(spcSetupDAO.saveSpcSetup(dto));
         return response;
     }
-    
+
     public SpcMachineListResponseDTO listSpcMachines(SpcMachineListRequestDTO req) {
         SpcMachineListResponseDTO response = new SpcMachineListResponseDTO();
         List<String> businessUnits = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
@@ -121,10 +126,10 @@ public class SpcService {
         response.setSpcMachineList(spcMachines);
         return response;
     }
-    
+
     public SpcMachineUpdateResponseDTO updateSaveSpcMachine(SpcMachineUpdateRequestDTO request) throws Exception {
         SpcMachineUpdateResponseDTO response = new SpcMachineUpdateResponseDTO();
-        if(!isNullorEmpty(request.getSpcMachine().getMachine()) && !request.getSpcMachine().getMachine().trim().isEmpty()) {
+        if (!isNullorEmpty(request.getSpcMachine().getMachine()) && !request.getSpcMachine().getMachine().trim().isEmpty()) {
             List<String> businessUnits = new ArrayList<>();
             businessUnits.add(request.getBusinessUnit());
             SpcMachineListRequestDTO listRequest = new SpcMachineListRequestDTO();
@@ -151,11 +156,11 @@ public class SpcService {
         }
         return response;
     }
-    
+
     public BaseDTO deleteOrReactivateSpcMachine(SpcMachineDeleteOrReactivateRequestDTO request) {
         return spcMachineDAO.deleteOrReactivateSpcMachine(request);
     }
-    
+
     public SpcPointListResponseDTO listPoints(SpcPointListRequestDTO request) {
         List<String> businessUnits = new ArrayList<>();
         businessUnits.add(request.getBusinessUnit());
@@ -165,7 +170,7 @@ public class SpcService {
         response.setSpcPointList(pointList);
         return response;
     }
-    
+
     public SpcSubgroupListResponseDTO listSubgroups(SpcSubgroupListRequestDTO request) {
         List<String> businessUnits = new ArrayList<>();
         businessUnits.add(request.getBusinessUnit());
@@ -175,7 +180,7 @@ public class SpcService {
         response.setSpcSubgroupList(subgroupList);
         return response;
     }
-    
+
     public SpcCriteriaListResponseDTO listCriteria(SpcCriteriaListRequestDTO request) {
         List<String> businessUnits = new ArrayList<>();
         businessUnits.add(request.getBusinessUnit());
@@ -185,7 +190,7 @@ public class SpcService {
         response.setSpcCriteriaList(criteriaList);
         return response;
     }
-    
+
     public SpcSessionListResponseDTO listSessions(SpcSessionListRequestDTO request) {
         List<String> businessUnits = new ArrayList<>();
         businessUnits.add(request.getBusinessUnit());
@@ -195,7 +200,7 @@ public class SpcService {
         response.setSpcSessionList(sessionList);
         return response;
     }
-    
+
     public SpcCriteriaUpdateResponseDTO updateSaveCriteria(SpcCriteriaUpdateRequestDTO request) {
         SpcCriteriaUpdateResponseDTO response = new SpcCriteriaUpdateResponseDTO();
         List<String> businessUnits = new ArrayList<>();
@@ -205,13 +210,12 @@ public class SpcService {
             response.setMessage("DUPLICATE_SPC_CRITERIA");
         } else {
             SpcCriteriaDTO criteria;
+            criteria = criteriaList.get(criteriaList.size() - 1);
+            String[] excluded = {"spcCriteriaPk", "critSn", "critRev"};
+            copyProperties(request.getSpcCriteria(), criteria, excluded);
             if (!criteriaList.isEmpty() && !request.isIsNew()) {
-                criteria = criteriaList.get(criteriaList.size() - 1);
-                String[] excluded = {"spcCriteriaPk", "critSn", "critRev"};
-                copyProperties(request.getSpcCriteria(), criteria, excluded);
                 criteria.setCritRev(criteria.getCritRev() + 1);
             } else {
-                criteria = new SpcCriteriaDTO();                                                                 
                 criteria.setCritRev(1);
             }
             criteria.setCritDate(utilDAO.getDBCurrentDate());
@@ -224,7 +228,7 @@ public class SpcService {
         }
         return response;
     }
-    
+
     public SpcSessionUpdateResponseDTO updateSaveSession(SpcSessionUpdateRequestDTO request) {
         SpcSessionUpdateResponseDTO response = new SpcSessionUpdateResponseDTO();
         List<String> businessUnits = new ArrayList<>();
@@ -239,7 +243,7 @@ public class SpcService {
                 String[] excluded = {"spcSessionPk", "sessionSn"};
                 copyProperties(request.getSpcSession(), session, excluded);
             } else {
-                session = new SpcSession();                                                                 
+                session = new SpcSession();
                 String[] excluded = {"spcSessionPk", "sessionSn", "employee", "sessionDate"};
                 copyProperties(request.getSpcSession(), session, excluded);
                 session.setEmployee(userInfo.getLoginId());
@@ -253,7 +257,7 @@ public class SpcService {
         }
         return response;
     }
-    
+
     public SpcNumResultListResponseDTO listNumResults(SpcNumResultListRequestDTO request) {
         SpcNumResultListResponseDTO response = new SpcNumResultListResponseDTO();
         List<SpcNumResult> numResultList;
@@ -261,7 +265,7 @@ public class SpcService {
         response.setSpcNumResultList(numResultList);
         return response;
     }
-    
+
     public SpcNumResultRegisterResponseDTO registerNumResult(SpcNumResultRegisterRequestDTO request) {
         String businessUnit = request.getBusinessUnit();
         long sessionSn = request.getSessionSn();
@@ -271,27 +275,27 @@ public class SpcService {
         businessUnits.add(businessUnit);
         SpcSession session = spcDAO.getSession(businessUnit, sessionSn);
         SpcCriteria criterion = spcDAO.getCriteria(businessUnit, request.getCritSn());
-        if(!isNull(criterion)) {
+        if (!isNull(criterion)) {
             SpcCommCrit commonCriterion = spcDAO.getComCriteria(businessUnit, request.getCritSn());
-            if(!isNull(commonCriterion)) {
+            if (!isNull(commonCriterion)) {
                 criterion = new SpcCriteria();
                 copyProperties(commonCriterion, criterion);
             }
         }
         List<SpcSetupDTO> setups = spcSetupDAO.listSpcSetups(businessUnits, null);
         SpcSetupDTO setup = setups.get(0);
-        if(!isNull(criterion)) {
+        if (!isNull(criterion)) {
             long critSn = criterion.getCritSn();
             spcDAO.registerNumResult(businessUnit, sessionSn, critSn, measure);
             List<SpcSession> allSessions = spcDAO.listSessions(businessUnits, null, criterion.getPartNumber(), criterion.getPartRevision(), criterion.getOperationCode(), 25);
-            if(allSessions.isEmpty()) {
+            if (allSessions.isEmpty()) {
                 allSessions = spcDAO.listSessions(businessUnits, null, session.getPartNumber(), session.getPartRevision(), session.getOperationCode(), 25);
             }
             List<List<SpcNumResult>> numResultSubgroups = new ArrayList<>();
             for (SpcSession aSession : allSessions) {
-                if("T".equals(setup.getSkipObviousOut()) && !isNull(setup.getMaxMinFactor()) && sessionSn == aSession.getSessionSn()) {
+                if ("T".equals(setup.getSkipObviousOut()) && !isNull(setup.getMaxMinFactor()) && sessionSn == aSession.getSessionSn()) {
                     List<SpcNumResult> numResults = spcDAO.listNumResults(businessUnit, aSession.getSessionSn(), critSn, null);
-                    if(numResults.size() > 0) {
+                    if (numResults.size() > 0) {
                         BigDecimal minMax = criterion.getSpecMax().subtract(criterion.getSpecMin()).multiply(new BigDecimal(setup.getMaxMinFactor()));
                         SpcNumResult lastResult = numResults.get(numResults.size() - 1);
                         if (lastResult.getMeasure().compareTo(minMax.subtract(criterion.getTarget())) > 0
@@ -299,7 +303,7 @@ public class SpcService {
                             numResults.remove(numResults.size() - 1);
                         }
                     }
-                    if(numResults.size() > 0) {
+                    if (numResults.size() > 0) {
                         numResultSubgroups.add(numResults);
                     }
                 } else {
@@ -328,11 +332,11 @@ public class SpcService {
             List<BigDecimal> subgroupsMax = calculateSubgroupsMax(subgroups);
             List<BigDecimal> subgroupsRange = calculateSubgroupsRange(subgroupsMin, subgroupsMax);
             BigDecimal xbarBar = BigDecimal.ZERO;
-            if(!subgroupsXbar.isEmpty()) {
+            if (!subgroupsXbar.isEmpty()) {
                 xbarBar = calculateAverage(subgroupsXbar);
             }
             BigDecimal Rbar = BigDecimal.ZERO;
-            if(!subgroupsRange.isEmpty()) {
+            if (!subgroupsRange.isEmpty()) {
                 Rbar = calculateAverage(subgroupsRange);
             }
             BigDecimal xbarSigma = calculateStdDeviation(pointMeasures, xbarBar);
@@ -345,17 +349,17 @@ public class SpcService {
             BigDecimal rucl = Rbar.add(rangeSigmaTimes3);
             BigDecimal rlcl = Rbar.subtract(xbarSigmaTimes3).max(BigDecimal.ZERO);
             BigDecimal Cp;
-            if(xbarSigma.compareTo(new BigDecimal("0.000001")) > 0 || xbarSigma.compareTo(new BigDecimal("-0.000001")) < 0) {
+            if (xbarSigma.compareTo(new BigDecimal("0.000001")) > 0 || xbarSigma.compareTo(new BigDecimal("-0.000001")) < 0) {
                 Cp = criterion.getSpecMax().subtract(criterion.getSpecMin()).divide(xbarSigma.multiply(new BigDecimal("6")), mathContext);
-            } else if(criterion.getSpecMax().subtract(criterion.getSpecMin()).compareTo(BigDecimal.ZERO) >= 0) {
+            } else if (criterion.getSpecMax().subtract(criterion.getSpecMin()).compareTo(BigDecimal.ZERO) >= 0) {
                 Cp = new BigDecimal("9999999.999999");
             } else {
                 Cp = new BigDecimal("-9999999.999999");
             }
             BigDecimal Cpk;
-            if(xbarSigmaTimes3.compareTo(new BigDecimal("0.000001")) > 0 || xbarSigmaTimes3.compareTo(new BigDecimal("-0.000001")) < 0) {
+            if (xbarSigmaTimes3.compareTo(new BigDecimal("0.000001")) > 0 || xbarSigmaTimes3.compareTo(new BigDecimal("-0.000001")) < 0) {
                 Cpk = xbarBar.subtract(criterion.getSpecMin()).divide(xbarSigmaTimes3, mathContext).min(criterion.getSpecMax().subtract(xbarBar).divide(xbarSigmaTimes3, mathContext));
-            } else if(xbarBar.subtract(criterion.getSpecMin()).min(criterion.getSpecMax().subtract(xbarBar)).compareTo(BigDecimal.ZERO) >= 0) {
+            } else if (xbarBar.subtract(criterion.getSpecMin()).min(criterion.getSpecMax().subtract(xbarBar)).compareTo(BigDecimal.ZERO) >= 0) {
                 Cpk = new BigDecimal("9999999.999999");
             } else {
                 Cpk = new BigDecimal("-9999999.999999");
@@ -422,13 +426,13 @@ public class SpcService {
                 response.setWecoResult(wecoResults.get(0));
             }
             List<SpcNumResult> numResults = spcDAO.listNumResults(businessUnit, sessionSn, critSn, 1);
-            if(!numResults.isEmpty()) {
+            if (!numResults.isEmpty()) {
                 response.setNumResult(numResults.get(0));
             }
         }
         return response;
     }
-    
+
     private SpcWecoResult newWecoResult(String businessUnit, long sessionSn, long critSn, Long resultId) {
         SpcWecoResult wecoResult = new SpcWecoResult();
         wecoResult.setBusinessUnit(businessUnit);
@@ -453,119 +457,119 @@ public class SpcService {
         wecoResult.setRange15ConsInZoneC("F");
         return wecoResult;
     }
-    
+
     private <T> long nestedCount(List<List<T>> nested) {
         long count = 0;
-        for(List<T> inside : nested) {
+        for (List<T> inside : nested) {
             count += inside.size();
         }
         return count;
     }
-    
+
     private void sendWecoEmails(SpcSession session, SpcCriteria criterion, SpcSetupDTO setup, List<SpcWecoResult> wecoResults) {
         List<String> events = new ArrayList<>();
         SpcWecoResult lastWecoResult = wecoResults.get(wecoResults.size() - 1);
-        if("T".equals(lastWecoResult.getXbar1OutsideZoneA())) {
+        if ("T".equals(lastWecoResult.getXbar1OutsideZoneA())) {
             events.add("XBAR_WECO_1_OUTSIDE_ZONE_A");
         }
-        if("T".equals(lastWecoResult.getXbar2Of3SuccInZoneA())) {
+        if ("T".equals(lastWecoResult.getXbar2Of3SuccInZoneA())) {
             events.add("XBAR_WECO_2_OF_3_SUCC_IN_ZONE_A");
         }
-        if("T".equals(lastWecoResult.getXbar4Of5SuccInZoneB())) {
+        if ("T".equals(lastWecoResult.getXbar4Of5SuccInZoneB())) {
             events.add("XBAR_WECO_4_OF_5_SUCC_IN_ZONE_B");
         }
-        if("T".equals(lastWecoResult.getXbar8SuccInZoneC())) {
+        if ("T".equals(lastWecoResult.getXbar8SuccInZoneC())) {
             events.add("XBAR_WECO_8_SUCC_IN_ZONE_C");
         }
-        if("T".equals(lastWecoResult.getXbar6ConsTrend())) {
+        if ("T".equals(lastWecoResult.getXbar6ConsTrend())) {
             events.add("XBAR_WECO_6_CONS_TREND");
         }
-        if("T".equals(lastWecoResult.getXbar14ConsAlt())) {
+        if ("T".equals(lastWecoResult.getXbar14ConsAlt())) {
             events.add("XBAR_WECO_14_CONS_ALT");
         }
-        if("T".equals(lastWecoResult.getXbar8ConsNotInZoneC())) {
+        if ("T".equals(lastWecoResult.getXbar8ConsNotInZoneC())) {
             events.add("XBAR_WECO_8_CONS_NOT_IN_ZONE_C");
         }
-        if("T".equals(lastWecoResult.getXbar8ConsNotInZoneC())) {
+        if ("T".equals(lastWecoResult.getXbar8ConsNotInZoneC())) {
             events.add("XBAR_WECO_8_CONS_NOT_IN_ZONE_C");
         }
-        if("T".equals(lastWecoResult.getXbar15ConsInZoneC())) {
+        if ("T".equals(lastWecoResult.getXbar15ConsInZoneC())) {
             events.add("XBAR_WECO_15_CONS_IN_ZONE_C");
         }
-        if("T".equals(lastWecoResult.getRange1OutsideZoneA())) {
+        if ("T".equals(lastWecoResult.getRange1OutsideZoneA())) {
             events.add("RANGE_WECO_1_OUTSIDE_ZONE_A");
         }
-        if("T".equals(lastWecoResult.getRange2Of3SuccInZoneA())) {
+        if ("T".equals(lastWecoResult.getRange2Of3SuccInZoneA())) {
             events.add("RANGE_WECO_2_OF_3_SUCC_IN_ZONE_A");
         }
-        if("T".equals(lastWecoResult.getRange4Of5SuccInZoneB())) {
+        if ("T".equals(lastWecoResult.getRange4Of5SuccInZoneB())) {
             events.add("RANGE_WECO_4_OF_5_SUCC_IN_ZONE_B");
         }
-        if("T".equals(lastWecoResult.getRange8SuccInZoneC())) {
+        if ("T".equals(lastWecoResult.getRange8SuccInZoneC())) {
             events.add("RANGE_WECO_8_SUCC_IN_ZONE_C");
         }
-        if("T".equals(lastWecoResult.getRange6ConsTrend())) {
+        if ("T".equals(lastWecoResult.getRange6ConsTrend())) {
             events.add("RANGE_WECO_6_CONS_TREND");
         }
-        if("T".equals(lastWecoResult.getRange14ConsAlt())) {
+        if ("T".equals(lastWecoResult.getRange14ConsAlt())) {
             events.add("RANGE_WECO_14_CONS_ALT");
         }
-        if("T".equals(lastWecoResult.getRange8ConsNotInZoneC())) {
+        if ("T".equals(lastWecoResult.getRange8ConsNotInZoneC())) {
             events.add("RANGE_WECO_8_CONS_NOT_IN_ZONE_C");
         }
-        if("T".equals(lastWecoResult.getRange8ConsNotInZoneC())) {
+        if ("T".equals(lastWecoResult.getRange8ConsNotInZoneC())) {
             events.add("RANGE_WECO_8_CONS_NOT_IN_ZONE_C");
         }
-        if("T".equals(lastWecoResult.getRange15ConsInZoneC())) {
+        if ("T".equals(lastWecoResult.getRange15ConsInZoneC())) {
             events.add("RANGE_WECO_15_CONS_IN_ZONE_C");
         }
-        if(!events.isEmpty()) {
-            if("FROMRI".equals(session.getMachine()) && "T".equals(setup.getSendRiViolationEmail())) {
+        if (!events.isEmpty()) {
+            if ("FROMRI".equals(session.getMachine()) && "T".equals(setup.getSendRiViolationEmail())) {
                 sendEmail(setup.getRiEmailRecipient(), events, session, criterion);
             }
-            if("FROMIP".equals(session.getMachine()) && "T".equals(setup.getSendIpViolationEmail())) {
+            if ("FROMIP".equals(session.getMachine()) && "T".equals(setup.getSendIpViolationEmail())) {
                 sendEmail(setup.getIpEmailRecipient(), events, session, criterion);
             }
-            if("FRSHOP".equals(session.getMachine()) && "T".equals(setup.getSendShopViolationEmail())) {
+            if ("FROSFE".equals(session.getMachine()) && "T".equals(setup.getSendShopViolationEmail())) {
                 sendEmail(setup.getShopEmailRecipient(), events, session, criterion);
             }
         }
     }
-    
+
     private void executeWecoTests(List<BigDecimal> subgroups, BigDecimal mean, BigDecimal sigma, SpcSetupDTO setup, List<SpcWecoResult> wecoResults, boolean forRange) {
-        if("T".equals(setup.getWeco1OutsideZoneA())) {
+        if ("T".equals(setup.getWeco1OutsideZoneA())) {
             testWeco1OutsideZoneA(subgroups, mean, sigma, wecoResults, forRange);
-        } else if("T".equals(setup.getWeco2Of3SuccInZoneA())) {
+        } else if ("T".equals(setup.getWeco2Of3SuccInZoneA())) {
             testWeco2Of3SuccInZoneA(subgroups, mean, sigma, wecoResults, forRange);
-        } else if("T".equals(setup.getWeco4Of5SuccInZoneB())) {
+        } else if ("T".equals(setup.getWeco4Of5SuccInZoneB())) {
             testWeco4Of5SuccInZoneB(subgroups, mean, sigma, wecoResults, forRange);
-        } else if("T".equals(setup.getWeco8SuccInZoneC())) {
+        } else if ("T".equals(setup.getWeco8SuccInZoneC())) {
             testWeco8SuccInZoneC(subgroups, mean, wecoResults, forRange);
-        } else if("T".equals(setup.getWeco6ConsTrend())) {
+        } else if ("T".equals(setup.getWeco6ConsTrend())) {
             testWeco6ConsTrend(subgroups, wecoResults, forRange);
-        } else if("T".equals(setup.getWeco14ConsAlt())) {
+        } else if ("T".equals(setup.getWeco14ConsAlt())) {
             testWeco14ConsAlt(subgroups, mean, wecoResults, forRange);
-        } else if("T".equals(setup.getWeco8ConsNotInZoneC())) {
+        } else if ("T".equals(setup.getWeco8ConsNotInZoneC())) {
             testWeco8ConsNotInZoneC(subgroups, mean, sigma, wecoResults, forRange);
-        } else if("T".equals(setup.getWeco15ConsInZoneC())) {
+        } else if ("T".equals(setup.getWeco15ConsInZoneC())) {
             testWeco15ConsInZoneC(subgroups, mean, sigma, wecoResults, forRange);
         }
     }
-        
+
     private void testWeco1OutsideZoneA(List<BigDecimal> subgroups, BigDecimal mean, BigDecimal sigma, List<SpcWecoResult> wecoResults, boolean forRange) {
-        if(subgroups.size() < 1) {
+        if (subgroups.size() < 1) {
             return;
         }
         BigDecimal point = subgroups.get(subgroups.size() - 1);
         BigDecimal sigmaTimes3 = sigma.multiply(new BigDecimal("3"));
-        if((point.compareTo(mean.subtract(sigmaTimes3)) < 0) || (point.compareTo(mean.add(sigmaTimes3)) > 0)) {
+        if ((point.compareTo(mean.subtract(sigmaTimes3)) < 0) || (point.compareTo(mean.add(sigmaTimes3)) > 0)) {
             setTestWeco1OutsideZoneFail(-1, wecoResults, forRange);
         }
     }
-    
+
     private void setTestWeco1OutsideZoneFail(int offset, List<SpcWecoResult> wecoResults, boolean forRange) {
         SpcWecoResult wecoResult = wecoResults.get(wecoResults.size() + offset);
-        if(forRange) {
+        if (forRange) {
             wecoResult.setRange1OutsideZoneA("T");
         } else {
             wecoResult.setXbar1OutsideZoneA("T");
@@ -575,123 +579,123 @@ public class SpcService {
 
     private void testWeco2Of3SuccInZoneA(List<BigDecimal> subgroups, BigDecimal mean, BigDecimal sigma, List<SpcWecoResult> wecoResults, boolean forRange) {
         int start = -2;
-        if(subgroups.size() < 2) {
+        if (subgroups.size() < 2) {
             return;
-        } else if(subgroups.size() >= 3) {
+        } else if (subgroups.size() >= 3) {
             start = -3;
         }
         BigDecimal sigmaTimes2 = sigma.multiply(new BigDecimal("2"));
         List<Integer> indices = new ArrayList<>(3);
-        for(int i = start; i < 0; i++) {
+        for (int i = start; i < 0; i++) {
             BigDecimal point = subgroups.get(subgroups.size() + i);
-            if((point.compareTo(mean.subtract(sigmaTimes2)) < 0) || (point.compareTo(mean.add(sigmaTimes2)) > 0)) {
+            if ((point.compareTo(mean.subtract(sigmaTimes2)) < 0) || (point.compareTo(mean.add(sigmaTimes2)) > 0)) {
                 indices.add(i);
             }
         }
-        if(indices.size() >= 2) {
-            for(Integer i : indices) {
+        if (indices.size() >= 2) {
+            for (Integer i : indices) {
                 setTestWeco2Of3SuccInZoneAFail(i, wecoResults, forRange);
             }
         }
     }
-    
+
     private void setTestWeco2Of3SuccInZoneAFail(int offset, List<SpcWecoResult> wecoResults, boolean forRange) {
         SpcWecoResult wecoResult = wecoResults.get(wecoResults.size() + offset);
-        if(forRange) {
+        if (forRange) {
             wecoResult.setRange2Of3SuccInZoneA("T");
         } else {
             wecoResult.setXbar2Of3SuccInZoneA("T");
         }
         spcDAO.updateSaveWecoResult(wecoResult);
     }
-    
+
     private void testWeco4Of5SuccInZoneB(List<BigDecimal> subgroups, BigDecimal mean, BigDecimal sigma, List<SpcWecoResult> wecoResults, boolean forRange) {
         int start = -4;
-        if(subgroups.size() < 4) {
+        if (subgroups.size() < 4) {
             return;
-        } else if(subgroups.size() >= 5) {
+        } else if (subgroups.size() >= 5) {
             start = -5;
         }
         List<Integer> indices = new ArrayList<>(5);
-        for(int i = start; i < 0; i++) {
+        for (int i = start; i < 0; i++) {
             BigDecimal point = subgroups.get(subgroups.size() + i);
-            if((point.compareTo(mean.subtract(sigma)) < 0) || (point.compareTo(mean.add(sigma)) > 0)) {
+            if ((point.compareTo(mean.subtract(sigma)) < 0) || (point.compareTo(mean.add(sigma)) > 0)) {
                 indices.add(i);
             }
         }
-        if(indices.size() >= 4) {
-            for(Integer i : indices) {
+        if (indices.size() >= 4) {
+            for (Integer i : indices) {
                 setTestWeco4Of5SuccInZoneBFail(i, wecoResults, forRange);
             }
         }
     }
-    
+
     private void setTestWeco4Of5SuccInZoneBFail(int offset, List<SpcWecoResult> wecoResults, boolean forRange) {
         SpcWecoResult wecoResult = wecoResults.get(wecoResults.size() + offset);
-        if(forRange) {
+        if (forRange) {
             wecoResult.setRange4Of5SuccInZoneB("T");
         } else {
             wecoResult.setXbar4Of5SuccInZoneB("T");
         }
         spcDAO.updateSaveWecoResult(wecoResult);
     }
-    
+
     private void testWeco8SuccInZoneC(List<BigDecimal> subgroups, BigDecimal mean, List<SpcWecoResult> wecoResults, boolean forRange) {
-        if(subgroups.size() < 8) {
+        if (subgroups.size() < 8) {
             return;
         }
         int countBelow = 0;
         int countAbove = 0;
-        for(int i = -8; i < 0; i++) {
+        for (int i = -8; i < 0; i++) {
             BigDecimal point = subgroups.get(subgroups.size() + i);
-            if(point.compareTo(mean) < 0) {
+            if (point.compareTo(mean) < 0) {
                 countBelow++;
-            } else if(point.compareTo(mean) > 0) {
+            } else if (point.compareTo(mean) > 0) {
                 countAbove++;
             }
         }
-        if((countBelow == 8) || (countAbove == 8)) {
-            for(int i = -8; i < 0; i++) {
+        if ((countBelow == 8) || (countAbove == 8)) {
+            for (int i = -8; i < 0; i++) {
                 setTestWeco8SuccInZoneCFail(i, wecoResults, forRange);
             }
         }
     }
-    
+
     private void setTestWeco8SuccInZoneCFail(int offset, List<SpcWecoResult> wecoResults, boolean forRange) {
         SpcWecoResult wecoResult = wecoResults.get(wecoResults.size() + offset);
-        if(forRange) {
+        if (forRange) {
             wecoResult.setRange8SuccInZoneC("T");
         } else {
             wecoResult.setXbar8SuccInZoneC("T");
         }
         spcDAO.updateSaveWecoResult(wecoResult);
     }
-    
+
     private void testWeco6ConsTrend(List<BigDecimal> subgroups, List<SpcWecoResult> wecoResults, boolean forRange) {
-        if(subgroups.size() < 6) {
+        if (subgroups.size() < 6) {
             return;
         }
         int countBelow = 0;
         int countAbove = 0;
-        for(int i = -4; i < 0; i++) {
+        for (int i = -4; i < 0; i++) {
             BigDecimal pointBefore = subgroups.get(subgroups.size() + (i - 1));
             BigDecimal pointAfter = subgroups.get(subgroups.size() + i);
-            if(pointAfter.compareTo(pointBefore) < 0) {
+            if (pointAfter.compareTo(pointBefore) < 0) {
                 countBelow++;
-            } else if(pointAfter.compareTo(pointBefore) > 0) {
+            } else if (pointAfter.compareTo(pointBefore) > 0) {
                 countAbove++;
             }
         }
-        if((countBelow == 5) || (countAbove == 5)) {
-            for(int i = -5; i < 0; i++) {
+        if ((countBelow == 5) || (countAbove == 5)) {
+            for (int i = -5; i < 0; i++) {
                 setTestWeco6ConsTrendFail(i, wecoResults, forRange);
             }
         }
     }
-    
+
     private void setTestWeco6ConsTrendFail(int offset, List<SpcWecoResult> wecoResults, boolean forRange) {
         SpcWecoResult wecoResult = wecoResults.get(wecoResults.size() + offset);
-        if(forRange) {
+        if (forRange) {
             wecoResult.setRange6ConsTrend("T");
         } else {
             wecoResult.setXbar6ConsTrend("T");
@@ -700,141 +704,141 @@ public class SpcService {
     }
 
     private void testWeco14ConsAlt(List<BigDecimal> subgroups, BigDecimal mean, List<SpcWecoResult> wecoResults, boolean forRange) {
-        if(subgroups.size() < 14) {
+        if (subgroups.size() < 14) {
             return;
         }
         BigDecimal point0 = subgroups.get(subgroups.size() - 14);
         int count = 0;
-        if(point0.compareTo(mean) < 0) {
-            for(int i = -13; i < 0; i += 2) {
+        if (point0.compareTo(mean) < 0) {
+            for (int i = -13; i < 0; i += 2) {
                 count += subgroups.get(subgroups.size() + i).compareTo(mean) > 0 ? 1 : 0;
             }
-            for(int i = -12; i < 0; i += 2) {
+            for (int i = -12; i < 0; i += 2) {
                 count += subgroups.get(subgroups.size() + i).compareTo(mean) < 0 ? 1 : 0;
             }
-        } else if(point0.compareTo(mean) > 0) {
-            for(int i = -13; i < 0; i += 2) {
+        } else if (point0.compareTo(mean) > 0) {
+            for (int i = -13; i < 0; i += 2) {
                 count += subgroups.get(subgroups.size() + i).compareTo(mean) < 0 ? 1 : 0;
             }
-            for(int i = -12; i < 0; i += 2) {
+            for (int i = -12; i < 0; i += 2) {
                 count += subgroups.get(subgroups.size() + i).compareTo(mean) > 0 ? 1 : 0;
             }
         }
-        if(count == 13) {
-            for(int i = -14; i < 0; i++) {
+        if (count == 13) {
+            for (int i = -14; i < 0; i++) {
                 setTestWeco14ConsAltFail(i, wecoResults, forRange);
             }
         }
     }
-    
+
     private void setTestWeco14ConsAltFail(int offset, List<SpcWecoResult> wecoResults, boolean forRange) {
         SpcWecoResult wecoResult = wecoResults.get(wecoResults.size() + offset);
-        if(forRange) {
+        if (forRange) {
             wecoResult.setRange14ConsAlt("T");
         } else {
             wecoResult.setXbar14ConsAlt("T");
         }
         spcDAO.updateSaveWecoResult(wecoResult);
     }
-    
+
     private void testWeco8ConsNotInZoneC(List<BigDecimal> subgroups, BigDecimal mean, BigDecimal sigma, List<SpcWecoResult> wecoResults, boolean forRange) {
-        if(subgroups.size() < 8) {
+        if (subgroups.size() < 8) {
             return;
         }
         int count = 0;
-        for(int i = -8; i < 0; i++) {
+        for (int i = -8; i < 0; i++) {
             BigDecimal point = subgroups.get(subgroups.size() + i);
-            if((point.compareTo(mean.subtract(sigma)) < 0) || (point.compareTo(mean.add(sigma)) > 0)) {
+            if ((point.compareTo(mean.subtract(sigma)) < 0) || (point.compareTo(mean.add(sigma)) > 0)) {
                 count++;
             }
         }
-        if(count == 8) {
-            for(int i = -8; i < 0; i++) {
+        if (count == 8) {
+            for (int i = -8; i < 0; i++) {
                 setTestWeco8ConsNotInZoneCFail(i, wecoResults, forRange);
             }
         }
     }
-    
+
     private void setTestWeco8ConsNotInZoneCFail(int offset, List<SpcWecoResult> wecoResults, boolean forRange) {
         SpcWecoResult wecoResult = wecoResults.get(wecoResults.size() + offset);
-        if(forRange) {
+        if (forRange) {
             wecoResult.setRange8ConsNotInZoneC("T");
         } else {
             wecoResult.setXbar8ConsNotInZoneC("T");
         }
         spcDAO.updateSaveWecoResult(wecoResult);
     }
-    
+
     private void testWeco15ConsInZoneC(List<BigDecimal> subgroups, BigDecimal mean, BigDecimal sigma, List<SpcWecoResult> wecoResults, boolean forRange) {
-        if(subgroups.size() < 15) {
+        if (subgroups.size() < 15) {
             return;
         }
         int count = 0;
-        for(int i = -15; i < 0; i++) {
+        for (int i = -15; i < 0; i++) {
             BigDecimal point = subgroups.get(subgroups.size() + i);
-            if((point.compareTo(mean.subtract(sigma)) >= 0) && (point.compareTo(mean.add(sigma)) <= 0)) {
+            if ((point.compareTo(mean.subtract(sigma)) >= 0) && (point.compareTo(mean.add(sigma)) <= 0)) {
                 count++;
             }
         }
-        if(count == 15) {
-            for(int i = -15; i < 0; i++) {
+        if (count == 15) {
+            for (int i = -15; i < 0; i++) {
                 setTestWeco15ConsInZoneCFail(i, wecoResults, forRange);
             }
         }
     }
-    
+
     private void setTestWeco15ConsInZoneCFail(int offset, List<SpcWecoResult> wecoResults, boolean forRange) {
         SpcWecoResult wecoResult = wecoResults.get(wecoResults.size() + offset);
-        if(forRange) {
+        if (forRange) {
             wecoResult.setRange15ConsInZoneC("T");
         } else {
             wecoResult.setXbar15ConsInZoneC("T");
         }
         spcDAO.updateSaveWecoResult(wecoResult);
     }
-    
+
     private void sendEmail(String recipient, List<String> events, SpcSession session, SpcCriteria criterion) {
         StringJoiner eventJoiner = new StringJoiner(" ");
-        for(String event : events) {
+        for (String event : events) {
             eventJoiner.add(event);
         }
-        String criterionInfo = !isNull(criterion.getCritCode()) ? criterion.getCritCode() : ((Long)criterion.getCritSn()).toString();
+        String criterionInfo = !isNull(criterion.getCritCode()) ? criterion.getCritCode() : ((Long) criterion.getCritSn()).toString();
         try {
-            emailService.createEmailRecord(null, criterionInfo + " " + session.getSessionSn(), "SPC", recipient, eventJoiner.toString(), 
-                                             userInfo.getLoginId(), criterion.getBusinessUnit(), "", new ArrayList<>(), 
-                                              "", 0, 0, null, null, null, null, false, false, "", "", "");
-        } catch(Exception e) {
+            emailService.createEmailRecord(null, criterionInfo + " " + session.getSessionSn(), "SPC", recipient, eventJoiner.toString(),
+                    userInfo.getLoginId(), criterion.getBusinessUnit(), "", new ArrayList<>(),
+                    "", 0, 0, null, null, null, null, false, false, "", "", "");
+        } catch (Exception e) {
             throw new RuntimeException(e);
         }
     }
-    
+
     private BigDecimal calculateStdDeviation(List<BigDecimal> values, BigDecimal average) {
         BigDecimal acc = BigDecimal.ZERO;
-        for(BigDecimal value : values) {
+        for (BigDecimal value : values) {
             acc = acc.add(value.subtract(average).pow(2));
         }
-        return bigSqrt(acc.divide(new BigDecimal(values.size()), mathContext));        
+        return bigSqrt(acc.divide(new BigDecimal(values.size()), mathContext));
     }
-    
+
     private BigDecimal calculateAverage(List<BigDecimal> values) {
         BigDecimal sum = BigDecimal.ZERO;
-        for(BigDecimal value : values) {
+        for (BigDecimal value : values) {
             sum = sum.add(value);
         }
         return sum.divide(new BigDecimal(values.size()), mathContext);
     }
-        
+
     private List<BigDecimal> calculateSubgroupsXbar(List<List<BigDecimal>> subgroups) {
         List<BigDecimal> results = new ArrayList<>(subgroups.size());
-        for(List<BigDecimal> subgroup : subgroups) {
+        for (List<BigDecimal> subgroup : subgroups) {
             results.add(calculateAverage(subgroup));
         }
         return results;
     }
-    
+
     private List<BigDecimal> calculateSubgroupsMin(List<List<BigDecimal>> subgroups) {
         List<BigDecimal> results = new ArrayList<>(subgroups.size());
-        for(List<BigDecimal> subgroup : subgroups) {
+        for (List<BigDecimal> subgroup : subgroups) {
             results.add(calculateMin(subgroup));
         }
         return results;
@@ -842,15 +846,15 @@ public class SpcService {
 
     private BigDecimal calculateMin(List<BigDecimal> numResults) {
         BigDecimal minimum = numResults.get(0);
-        for(BigDecimal numResult : numResults) {
+        for (BigDecimal numResult : numResults) {
             minimum = minimum.min(numResult);
         }
         return minimum;
     }
-    
+
     private List<BigDecimal> calculateSubgroupsMax(List<List<BigDecimal>> subgroups) {
         List<BigDecimal> results = new ArrayList<>(subgroups.size());
-        for(List<BigDecimal> subgroup : subgroups) {
+        for (List<BigDecimal> subgroup : subgroups) {
             results.add(calculateMax(subgroup));
         }
         return results;
@@ -858,23 +862,23 @@ public class SpcService {
 
     private BigDecimal calculateMax(List<BigDecimal> numResults) {
         BigDecimal maximum = numResults.get(0);
-        for(BigDecimal numResult : numResults) {
+        for (BigDecimal numResult : numResults) {
             maximum = maximum.max(numResult);
         }
         return maximum;
     }
-    
+
     private List<BigDecimal> calculateSubgroupsRange(List<BigDecimal> mins, List<BigDecimal> maxs) {
-        if(mins.size() != maxs.size()) {
+        if (mins.size() != maxs.size()) {
             throw new IllegalArgumentException("Number of minimum and maximum values must match");
         }
         List<BigDecimal> results = new ArrayList<>(mins.size());
-        for(int i = 0; i < mins.size(); i++) { 
+        for (int i = 0; i < mins.size(); i++) {
             results.add(maxs.get(i).subtract(mins.get(i)));
         }
         return results;
     }
-    
+
     private static final BigDecimal SQRT_DIG = new BigDecimal(150);
     private static final BigDecimal SQRT_PRE = BigDecimal.TEN.pow(SQRT_DIG.intValue());
 
@@ -909,76 +913,228 @@ public class SpcService {
     public static BigDecimal bigSqrt(BigDecimal c) {
         return sqrtNewtonRaphson(c, BigDecimal.ONE, BigDecimal.ONE.divide(SQRT_PRE, mathContext));
     }
-    
-    public Long createIpSpcCriteria(SpcCriteria criterion){
+
+    public Long createIpSpcCriteria(SpcCriteria criterion) {
         criterion.setModLinkFrom("IP");
         criterion.setWhoModified(userInfo.getLoginId());
-        if(isNullorEmpty(criterion.getPartNumber())){
+        if (isNullorEmpty(criterion.getPartNumber())) {
             criterion.setPartNumber("N/A");
         }
-        if(isNullorEmpty(criterion.getOperationCode())){
+        if (isNullorEmpty(criterion.getOperationCode())) {
             criterion.setOperationCode("N/A");
         }
-        if(isNullorEmpty(criterion.getMeasurementReq())){
+        if (isNullorEmpty(criterion.getMeasurementReq())) {
             criterion.setMeasurementReq("T");
         }
-        if(isNullorEmpty(criterion.getChartType())){
+        if (isNullorEmpty(criterion.getChartType())) {
             criterion.setChartType("X");
         }
-        if(isNullorEmpty(criterion.getPchartPlotLcl())){
+        if (isNullorEmpty(criterion.getPchartPlotLcl())) {
             criterion.setPchartPlotLcl("N");
         }
-        if(isNullorEmpty(criterion.getChartSubtype())){
+        if (isNullorEmpty(criterion.getChartSubtype())) {
             criterion.setChartSubtype("V");
         }
-        if(criterion.getAql() == null){
+        if (criterion.getAql() == null) {
             criterion.setAql(BigDecimal.ZERO);
         }
-        if(isNullorEmpty(criterion.getUnits2())){
+        if (isNullorEmpty(criterion.getUnits2())) {
             criterion.setUnits2("in");
         }
-        if(criterion.getDisplayOrder() == null){
+        if (criterion.getDisplayOrder() == null) {
             criterion.setDisplayOrder(0L);
         }
-        if(criterion.getInstMtsn() == null){
+        if (criterion.getInstMtsn() == null) {
             criterion.setInstMtsn(0L);
         }
-        if(isNullorEmpty(criterion.getChartLimitStyle())){
+        if (isNullorEmpty(criterion.getChartLimitStyle())) {
             criterion.setChartLimitStyle("N");
         }
         criterion.setCritDate(utilDAO.getDBCurrentDate());
         long response = spcDAO.updateSaveCriteria(criterion, true);
         return response;
     }
-    
-    public Long createIpSpcComCriteria(SpcCommCrit criterion){
+
+    public Long createIpSpcComCriteria(SpcCommCrit criterion) {
         criterion.setModLinkFrom("IP");
         criterion.setWhoModified(userInfo.getLoginId());
-        if(isNullorEmpty(criterion.getMeasurementReq())){
+        if (isNullorEmpty(criterion.getMeasurementReq())) {
             criterion.setMeasurementReq("T");
         }
-        if(isNullorEmpty(criterion.getChartType())){
+        if (isNullorEmpty(criterion.getChartType())) {
             criterion.setChartType("X");
         }
-        if(isNullorEmpty(criterion.getPchartPlotLcl())){
+        if (isNullorEmpty(criterion.getPchartPlotLcl())) {
             criterion.setPchartPlotLcl("N");
         }
-        if(isNullorEmpty(criterion.getChartSubtype())){
+        if (isNullorEmpty(criterion.getChartSubtype())) {
             criterion.setChartSubtype("V");
         }
-        if(criterion.getAql() == null){
+        if (criterion.getAql() == null) {
             criterion.setAql(BigDecimal.ZERO);
         }
-        if(isNullorEmpty(criterion.getUnits2())){
+        if (isNullorEmpty(criterion.getUnits2())) {
             criterion.setUnits2("in");
         }
-        if(criterion.getDisplayOrder() == null){
+        if (criterion.getDisplayOrder() == null) {
             criterion.setDisplayOrder(0L);
         }
-        if(criterion.getInstMtsn() == null){
+        if (criterion.getInstMtsn() == null) {
             criterion.setInstMtsn(0L);
         }
-        if(isNullorEmpty(criterion.getChartLimitStyle())){
+        if (isNullorEmpty(criterion.getChartLimitStyle())) {
+            criterion.setChartLimitStyle("N");
+        }
+        criterion.setCritDate(utilDAO.getDBCurrentDate());
+        long response = spcDAO.updateSaveComCriteria(criterion, true);
+        return response;
+    }
+    
+    public SpcSfeCommCritUpdateResponseDTO updateSaveSfeSpcComCriteria(Session session, SpcSfeCommCritUpdateRequestDTO req) {
+        SpcSfeCommCritUpdateResponseDTO response = new SpcSfeCommCritUpdateResponseDTO();
+
+        List<String> businessUnits = new ArrayList<>();
+        businessUnits.add(req.getBusinessUnit());
+        List<SpcCriteriaDTO> dtoList = spcDAO.listCriteriaExt(session, businessUnits, null, null, null, null, req.getLabel(), "SFE");
+        SpcCriteriaDTO dto = null;
+        for(SpcCriteriaDTO currentDto : dtoList) {
+            if("C".equals(currentDto.getCritType())) {
+                if (isNull(dto) && !req.isIsNew()) {
+                    dto = currentDto;
+                } else {
+                    response.setMessage("INVALID_SFE_CRIT_CODE");
+                    response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+                    return response;
+                }
+            }
+        }
+        if(req.isIsNew()) {
+            dto = new SpcCriteriaDTO();
+            dto.setCritRev(1);
+            dto.setDisplayOrder(0L);
+            dto.setInstMtsn(0L);
+        } else {
+            dto.setCritRev(dto.getCritRev() + 1);
+        }
+        if(isNullorEmpty(dto.getCritCode())) {
+            dto.setCritCode(req.getLabel());
+        }
+        if(isNullorEmpty(dto.getCritDesc())) {
+            dto.setCritDesc(req.getLabel());
+        }
+        if(isNullorEmpty(dto.getModLinkFrom())) {
+            dto.setModLinkFrom("SFE");
+        }
+        if(isNullorEmpty(dto.getMeasurementReq())) {
+            dto.setMeasurementReq("T");
+        }
+        if(isNullorEmpty(dto.getChartType())) {
+            dto.setChartType("X");
+        }
+        if(isNullorEmpty(dto.getPchartPlotLcl())) {
+            dto.setPchartPlotLcl("N");
+        }
+        if(isNullorEmpty(dto.getChartSubtype())) {
+            dto.setChartSubtype("V");
+        }
+        if(isNull(dto.getAql())) {
+            dto.setAql(BigDecimal.ZERO);
+        }
+        if(isNullorEmpty(dto.getChartLimitStyle())) {
+            dto.setChartLimitStyle("N");
+        }
+        if(isNullorEmpty(dto.getBusinessUnit())) {
+            dto.setBusinessUnit(req.getBusinessUnit());
+        }
+        if (isNullorEmpty(dto.getPartNumber())) {
+            dto.setPartNumber("N/A");
+        }
+        if (isNullorEmpty(dto.getOperationCode())) {
+            dto.setOperationCode("N/A");
+        }
+        dto.setCritType("C");
+        dto.setWhoModified(userInfo.getLoginId());
+        dto.setCritDate(utilDAO.getDBCurrentDate());
+        dto.setSpecMin(req.getMinimum());
+        dto.setTarget(req.getTarget());
+        dto.setSpecMax(req.getMaximum());
+        dto.setSampleSize(req.getSampleSize());
+        dto.setUnits2(req.getUnits2());
+        dto.setMethod(req.getMethod());
+        spcDAO.updateSaveCriteriaExt(dto, req.isIsNew());
+        response.setCritSn(dto.getCritSn());
+        return response;
+    }
+
+    public Long createRiSpcCriteria(SpcCriteria criterion) {
+        criterion.setModLinkFrom("RI");
+        criterion.setWhoModified(userInfo.getLoginId());
+        if (isNullorEmpty(criterion.getPartNumber())) {
+            criterion.setPartNumber("N/A");
+        }
+        if (isNullorEmpty(criterion.getOperationCode())) {
+            criterion.setOperationCode("N/A");
+        }
+        if (isNullorEmpty(criterion.getMeasurementReq())) {
+            criterion.setMeasurementReq("T");
+        }
+        if (isNullorEmpty(criterion.getChartType())) {
+            criterion.setChartType("X");
+        }
+        if (isNullorEmpty(criterion.getPchartPlotLcl())) {
+            criterion.setPchartPlotLcl("N");
+        }
+        if (isNullorEmpty(criterion.getChartSubtype())) {
+            criterion.setChartSubtype("V");
+        }
+        if (criterion.getAql() == null) {
+            criterion.setAql(BigDecimal.ZERO);
+        }
+        if (isNullorEmpty(criterion.getUnits2())) {
+            criterion.setUnits2("in");
+        }
+        if (criterion.getDisplayOrder() == null) {
+            criterion.setDisplayOrder(0L);
+        }
+        if (criterion.getInstMtsn() == null) {
+            criterion.setInstMtsn(0L);
+        }
+        if (isNullorEmpty(criterion.getChartLimitStyle())) {
+            criterion.setChartLimitStyle("N");
+        }
+        criterion.setCritDate(utilDAO.getDBCurrentDate());
+        long response = spcDAO.updateSaveCriteria(criterion, true);
+        return response;
+    }
+
+    public Long createRiSpcComCriteria(SpcCommCrit criterion) {
+        criterion.setModLinkFrom("RI");
+        criterion.setWhoModified(userInfo.getLoginId());
+        if (isNullorEmpty(criterion.getMeasurementReq())) {
+            criterion.setMeasurementReq("T");
+        }
+        if (isNullorEmpty(criterion.getChartType())) {
+            criterion.setChartType("X");
+        }
+        if (isNullorEmpty(criterion.getPchartPlotLcl())) {
+            criterion.setPchartPlotLcl("N");
+        }
+        if (isNullorEmpty(criterion.getChartSubtype())) {
+            criterion.setChartSubtype("V");
+        }
+        if (criterion.getAql() == null) {
+            criterion.setAql(BigDecimal.ZERO);
+        }
+        if (isNullorEmpty(criterion.getUnits2())) {
+            criterion.setUnits2("in");
+        }
+        if (criterion.getDisplayOrder() == null) {
+            criterion.setDisplayOrder(0L);
+        }
+        if (criterion.getInstMtsn() == null) {
+            criterion.setInstMtsn(0L);
+        }
+        if (isNullorEmpty(criterion.getChartLimitStyle())) {
             criterion.setChartLimitStyle("N");
         }
         criterion.setCritDate(utilDAO.getDBCurrentDate());
@@ -986,79 +1142,54 @@ public class SpcService {
         return response;
     }
 
-    public Long createRiSpcCriteria(SpcCriteria criterion){
-        criterion.setModLinkFrom("RI");
-        criterion.setWhoModified(userInfo.getLoginId());
-        if(isNullorEmpty(criterion.getPartNumber())){
-            criterion.setPartNumber("N/A");
+    public BaseDTO validateSfeCommCrit(Session session, SpcSfeCommCritValidationDTO req, boolean isNew) {
+        BaseDTO response = new BaseDTO();
+        if (isNull(req.getMinimum())) {
+            response.setMessage("INVALID_MINIMUM");
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+            return response;
         }
-        if(isNullorEmpty(criterion.getOperationCode())){
-            criterion.setOperationCode("N/A");
+        if (isNull(req.getTarget())) {
+            response.setMessage("INVALID_TARGET");
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+            return response;
         }
-        if(isNullorEmpty(criterion.getMeasurementReq())){
-            criterion.setMeasurementReq("T");
+        if (isNull(req.getMaximum())) {
+            response.setMessage("INVALID_MAXIMUM");
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+            return response;
         }
-        if(isNullorEmpty(criterion.getChartType())){
-            criterion.setChartType("X");
+        if (isNull(req.getSampleSize())) {
+            response.setMessage("INVALID_SAMPLE_SIZE");
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+            return response;
         }
-        if(isNullorEmpty(criterion.getPchartPlotLcl())){
-            criterion.setPchartPlotLcl("N");
+        if (req.getMinimum().compareTo(req.getTarget()) > 0) {
+            response.setMessage("INVALID_MINIMUM");
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+            return response;
         }
-        if(isNullorEmpty(criterion.getChartSubtype())){
-            criterion.setChartSubtype("V");
+        if (req.getMaximum().compareTo(req.getTarget()) < 0) {
+            response.setMessage("INVALID_MAXIMUM");
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+            return response;
         }
-        if(criterion.getAql() == null){
-            criterion.setAql(BigDecimal.ZERO);
+        if (req.getSampleSize() <= 0) {
+            response.setMessage("INVALID_SAMPLE_SIZE");
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+            return response;
         }
-        if(isNullorEmpty(criterion.getUnits2())){
-            criterion.setUnits2("in");
+        if(isNew) {
+            List<SpcCommCrit> commCriteria =
+                spcDAO.getComCriteria(session, req.getBusinessUnit(), req.getLabel());
+            for(SpcCommCrit commCrit : commCriteria) {
+                if("SFE".equals(commCrit.getModLinkFrom())) {
+                    response.setMessage("INVALID_SFE_CRIT_CODE");
+                    response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+                    return response;
+                }
+            }
         }
-        if(criterion.getDisplayOrder() == null){
-            criterion.setDisplayOrder(0L);
-        }
-        if(criterion.getInstMtsn() == null){
-            criterion.setInstMtsn(0L);
-        }
-        if(isNullorEmpty(criterion.getChartLimitStyle())){
-            criterion.setChartLimitStyle("N");
-        }
-        criterion.setCritDate(utilDAO.getDBCurrentDate());
-        long response = spcDAO.updateSaveCriteria(criterion, true);
-        return response;
-    }
-    
-    public Long createRiSpcComCriteria(SpcCommCrit criterion){
-        criterion.setModLinkFrom("RI");
-        criterion.setWhoModified(userInfo.getLoginId());
-        if(isNullorEmpty(criterion.getMeasurementReq())){
-            criterion.setMeasurementReq("T");
-        }
-        if(isNullorEmpty(criterion.getChartType())){
-            criterion.setChartType("X");
-        }
-        if(isNullorEmpty(criterion.getPchartPlotLcl())){
-            criterion.setPchartPlotLcl("N");
-        }
-        if(isNullorEmpty(criterion.getChartSubtype())){
-            criterion.setChartSubtype("V");
-        }
-        if(criterion.getAql() == null){
-            criterion.setAql(BigDecimal.ZERO);
-        }
-        if(isNullorEmpty(criterion.getUnits2())){
-            criterion.setUnits2("in");
-        }
-        if(criterion.getDisplayOrder() == null){
-            criterion.setDisplayOrder(0L);
-        }
-        if(criterion.getInstMtsn() == null){
-            criterion.setInstMtsn(0L);
-        }
-        if(isNullorEmpty(criterion.getChartLimitStyle())){
-            criterion.setChartLimitStyle("N");
-        }
-        criterion.setCritDate(utilDAO.getDBCurrentDate());
-        long response = spcDAO.updateSaveComCriteria(criterion, true);
         return response;
     }
 }

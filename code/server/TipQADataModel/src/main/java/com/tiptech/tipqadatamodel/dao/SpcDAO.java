@@ -1,4 +1,4 @@
-// LINT_TAG 504F572DC28C36F682D2D12EC135E87E3188D2B1EEA8F833BB06820086380801
+// LINT_TAG 1512A49712561395703BE8436E6654000B554B41DDF83C51DBBEA1DF9A1F8A71
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -142,9 +142,13 @@ public class SpcDAO extends BaseDAO {
             return query.getResultList();
         }
     }
-
+    
+    @Transactional
     public List<SpcCriteriaDTO> listCriteriaExt(List<String> businessUnits, Long critSn, String partNumber, String partRevision, String operationCode, String critCode) {
-        Session session = sessionFactory.getCurrentSession();
+        return this.listCriteriaExt(sessionFactory.getCurrentSession(), businessUnits, critSn, partNumber, partRevision, operationCode, critCode, null);
+    }
+
+    public List<SpcCriteriaDTO> listCriteriaExt(Session session, List<String> businessUnits, Long critSn, String partNumber, String partRevision, String operationCode, String critCode, String modLinkFrom) {
         StringBuffer sb = new StringBuffer(2048);
         sb.append("SELECT\n");
         sb.append("       C.CRIT_SN,\n");
@@ -178,15 +182,16 @@ public class SpcDAO extends BaseDAO {
         sb.append("       C.ATTACHMENT_GRP,\n");
         sb.append("       C.BUSINESS_UNIT,\n");
         sb.append("       E.STEP_ORDER,\n");
-        sb.append("       E.SUB_STEP_ORDER,n");
+        sb.append("       E.STEP_ORDER_SUB,\n");
         sb.append("       C.SPC_CRITERIA_PK,\n");
         sb.append("       E.SPC_CRITERIA_EXT_PK,\n");
-        sb.append("       'S'\n");
-        sb.append("FROM SPC_CRITERIA C INNER JOIN SPC_CRITERIA_EXT E ON\n");
+        sb.append("       'S',\n");
+        sb.append("       E.METHOD\n");
+        sb.append(" FROM SPC_CRITERIA C INNER JOIN SPC_CRITERIA_EXT E ON\n");
         sb.append("         C.BUSINESS_UNIT = E.BUSINESS_UNIT\n");
         sb.append("     AND C.CRIT_SN = E.CRIT_SN\n");
         sb.append("     AND C.CRIT_REV = E.CRIT_REV\n");
-        sb.append("WHERE     C.BUSINESS_UNIT IN (:businessUnits)\n");
+        sb.append(" WHERE     C.BUSINESS_UNIT IN (:businessUnits)\n");
         if (!isNull(critSn)) {
             sb.append("      AND C.CRIT_SN = :critSn\n");
         }
@@ -218,12 +223,19 @@ public class SpcDAO extends BaseDAO {
                 sb.append("      AND C.CRIT_CODE = :critCode\n");
             }
         }
-        sb.append("UNION\n");
-        sb.append("SELECT\n");
+        if (!isNullorEmpty(modLinkFrom)) {
+            if (modLinkFrom.contains("%") || modLinkFrom.contains("_")) {
+                sb.append("      AND C.MOD_LINK_FROM LIKE :modLinkFrom\n");
+            } else {
+                sb.append("      AND C.MOD_LINK_FROM = :modLinkFrom\n");
+            }
+        }
+        sb.append(" UNION\n");
+        sb.append(" SELECT\n");
         sb.append("       CC.CRIT_SN,\n");
-        sb.append("       CC.PART_NUMBER,\n");
-        sb.append("       CC.PART_REVISION,\n");
-        sb.append("       CC.OPERATION_CODE,\n");
+        sb.append("       NULL,\n");
+        sb.append("       NULL,\n");
+        sb.append("       NULL,\n");
         sb.append("       CC.CRIT_CODE,\n");
         sb.append("       CC.CRIT_DESC,\n");
         sb.append("       CC.CRIT_REV,\n");
@@ -251,15 +263,16 @@ public class SpcDAO extends BaseDAO {
         sb.append("       CC.ATTACHMENT_GRP,\n");
         sb.append("       CC.BUSINESS_UNIT,\n");
         sb.append("       EE.STEP_ORDER,\n");
-        sb.append("       EE.SUB_STEP_ORDER,n");
+        sb.append("       EE.STEP_ORDER_SUB,\n");
         sb.append("       CC.SPC_COMM_CRIT_PK,\n");
         sb.append("       EE.SPC_CRITERIA_EXT_PK,\n");
-        sb.append("       'C'\n");
-        sb.append("FROM SPC_COMM_CRIT C INNER JOIN SPC_CRITERIA_EXT E ON\n");
+        sb.append("       'C',\n");
+        sb.append("       EE.METHOD\n");
+        sb.append(" FROM SPC_COMM_CRIT CC INNER JOIN SPC_CRITERIA_EXT EE ON\n");
         sb.append("         CC.BUSINESS_UNIT = EE.BUSINESS_UNIT\n");
         sb.append("     AND CC.CRIT_SN = EE.CRIT_SN\n");
         sb.append("     AND CC.CRIT_REV = EE.CRIT_REV\n");
-        sb.append("WHERE     CC.BUSINESS_UNIT IN (:businessUnits)\n");
+        sb.append(" WHERE     CC.BUSINESS_UNIT IN (:businessUnits)\n");
         if (!isNull(critSn)) {
             sb.append("      AND CC.CRIT_SN = :critSn\n");
         }
@@ -291,6 +304,13 @@ public class SpcDAO extends BaseDAO {
                 sb.append("      AND CC.CRIT_CODE = :critCode\n");
             }
         }
+        if (!isNullorEmpty(modLinkFrom)) {
+            if (modLinkFrom.contains("%") || modLinkFrom.contains("_")) {
+                sb.append("      AND CC.MOD_LINK_FROM LIKE :modLinkFrom\n");
+            } else {
+                sb.append("      AND CC.MOD_LINK_FROM = :modLinkFrom\n");
+            }
+        }
         sb.append("ORDER BY DISPLAY_ORDER\n");
         NativeQuery query = session.createNativeQuery(sb.toString());
         query.setParameterList("businessUnits", businessUnits);
@@ -308,6 +328,9 @@ public class SpcDAO extends BaseDAO {
         }
         if (!isNullorEmpty(critCode)) {
             query.setParameter("critCode", critCode);
+        }
+        if (!isNullorEmpty(modLinkFrom)) {
+            query.setParameter("modLinkFrom", modLinkFrom);
         }
 
         List<Object[]> results = query.list();
@@ -350,6 +373,8 @@ public class SpcDAO extends BaseDAO {
                 dto.setSubStepOrder(!isNull(result[31]) ? Long.parseLong(((Number) result[31]).toString()) : null);
                 dto.setSpcCriteriaPk(Long.parseLong(((Number) result[32]).toString()));
                 dto.setSpcCriteriaExtPk(Long.parseLong(((Number) result[33]).toString()));
+                dto.setCritType(!isNull(result[34]) ? result[34].toString() : null);
+                dto.setMethod((String) result[35]);
                 response.add(dto);
             }
             return response;
@@ -1066,6 +1091,23 @@ public class SpcDAO extends BaseDAO {
         } else {
             return null;
         }
+    }
+    
+    @Transactional
+    public List<SpcCommCrit> getComCriteria(String businessUnit, String critCode) {
+        Session session = sessionFactory.getCurrentSession();
+        return getComCriteria(session, businessUnit, critCode);
+    }
+    
+    public List<SpcCommCrit> getComCriteria(Session session, String businessUnit, String critCode) {
+        CriteriaBuilder builder = session.getCriteriaBuilder();
+        CriteriaQuery<SpcCommCrit> criteria = builder.createQuery(SpcCommCrit.class);
+        Root<SpcCommCrit> root = criteria.from(SpcCommCrit.class);
+        final List<Predicate> predicates = new ArrayList<>(2);
+        predicates.add(builder.equal(root.get("businessUnit"), businessUnit));
+        predicates.add(builder.equal(root.get("critCode"), critCode));
+        criteria.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
+        return session.createQuery(criteria).getResultList();
     }
     
     public SpcCriteria getCriteria(String businessUnit, long critSn) {
