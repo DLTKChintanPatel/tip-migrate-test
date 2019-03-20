@@ -1,3 +1,4 @@
+// LINT_TAG D483EB9A48A856E10E7CCB5EF600DE98F612CDA7D77F1328A7E038FBF9A7E279
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -18,7 +19,11 @@ let specificInstructionDetails = angular.module('specificinstructiondetails', [
     $stateProvider
         .state('app.codemaintenance.specificinstruction.specificinstructiondetails', {
             url: '/specificinstructiondetails',
-            template: '<specificinstructiondetails></specificinstructiondetails>'
+            template: '<specificinstructiondetails></specificinstructiondetails>',
+            params: {
+                invokeCreateNew : false,
+                initialValues: null
+            }
         });
 })
 .directive('specificinstructiondetails', specificInstructionDetailsComponent)
