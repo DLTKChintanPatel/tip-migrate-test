@@ -94,7 +94,15 @@ class DmParentDocumentController extends dmEvaluationController {
            
         $scope.$on('SELECTED_ROW_CHANGED', () => {
             self.$state.go( self.stateName, {}, { "reload": self.stateName } );
-        });     
+        });  
+
+        $scope.$on('DM_SAVE_CHANGES', () => {
+            this.saveData();
+        }); 
+
+        $scope.$on('DM_CANCEL_CHANGES', () => {
+            this.cancelChanges();
+        });  
 
         if (self.vari) {
             self.keywordDmGridConfig = self.getKeywordDmGridConfig();

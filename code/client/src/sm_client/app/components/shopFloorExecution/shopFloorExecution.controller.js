@@ -1,4 +1,4 @@
-// LINT_TAG 885C10AAC586D89D7C4D88573BF1D5A0659E88D9BFE60357832FD416C1B194B8
+// LINT_TAG 8C416FA0A140639E4DA6D6C563D8BEB06EBA9D9C3A2FCEC000CD24E9DB7A7C2A
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -2381,7 +2381,7 @@ class ShopFloorExecutionController extends ComponentController {
         if(workOrderOperationStep.operationStatus === 'C') {
             this.submitAllSpcData().then(() => {
                 this.actuallyUpdateCompletionQuantities(workOrderOperationStep, serialNumberList);
-            }).catch(() => {});
+            });
         } else {
             this.actuallyUpdateCompletionQuantities(workOrderOperationStep, serialNumberList);
         }
@@ -3410,7 +3410,7 @@ class ShopFloorExecutionController extends ComponentController {
                 }
             }
             let promises = [];
-            for (element of spcDataEntries) {
+            for (let element of spcDataEntries) {
                 element.spcDataEntryCanEdit = false;
                 promises.push(this.submitSpcData(element));
             }
@@ -3421,12 +3421,11 @@ class ShopFloorExecutionController extends ComponentController {
     submitSpcData(element) {
         return new Promise((resolve, reject) => {
             let spcCritSn = [];
-            this.initializeSpcSession(result).then(sessionSn => {
+            this.initializeSpcSession().then(sessionSn => {
                 let iterate = (i) => {
                     if(i < element.spcDataEntryList.length) {
                         let result = element.spcDataEntryList[i];
-                        let countLeft = spcCritSnCount.get(result.spcCritSn);
-                        spcCritSnCount.set(result.spcCritSn, countLeft - 1);
+                        let countLeft = element.spcDataEntryList.length - i;
                         this.actuallySubmitSpcData(element.spcCritSn, sessionSn, result.variable, countLeft).then(() => {
                             iterate(i + 1);
                         }).catch((err) => {
@@ -3443,7 +3442,7 @@ class ShopFloorExecutionController extends ComponentController {
         });
     }
 
-    initializeSpcSession(result) {
+    initializeSpcSession() {
         return new Promise((resolve, reject) => {
             let params = {
                 spcSession: {
@@ -3554,8 +3553,6 @@ class ShopFloorExecutionController extends ComponentController {
                             } else {
                                 resolve([]);
                             }
-                        } else {
-                            reject('SPC_NO_CRITERIA');
                         }
                     }
                 }).catch(err => reject(err));

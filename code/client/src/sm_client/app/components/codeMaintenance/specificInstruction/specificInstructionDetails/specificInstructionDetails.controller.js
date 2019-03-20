@@ -1,4 +1,4 @@
-// LINT_TAG 8D47FFA80A2CBA12C7216784F3E0D893B1E2621E4833F592C0389AD0FB325148
+// LINT_TAG 474EF9B0FEDBF4ED493FACAA47C008E150F5E9E5CE3269CFE48585D8A0ADE675
 'use strict';
 import $log from 'hlog';
 import SpecificInstructionController from '../specificInstruction.controller';
@@ -17,7 +17,7 @@ class SpecificInstructionDetailsController extends SpecificInstructionController
         this.initializeVariables();
         this.getSnSetUp ();
         let self = this;
-
+        this.stateParams = $stateParams;
         $scope.$on( 'tip:logout', () => {
             $log.info( "specificInstructionDetail tip:logout" );
             self.removeOrAddListeners( false );
@@ -31,7 +31,9 @@ class SpecificInstructionDetailsController extends SpecificInstructionController
                 self.springlogout();
             }
         } );
-
+        if(this.stateParams.invokeCreateNew) {
+            self.createNewSpecificInstruction(false, this.stateParams.initialValues ? this.stateParams.initialValues : {});
+        }
         $scope.$on( 'SAVE_DATA', function ( event, arg ) {
             self.saveData();
         } );
@@ -87,24 +89,27 @@ class SpecificInstructionDetailsController extends SpecificInstructionController
         this.saveData();
     }
 
-    createNewSpecificInstruction ( isForCopyHeader ) {
+    createNewSpecificInstruction ( isForCopyHeader, initialValues ) {
         this.originalSpecificInstruction = this.domain.currentSelectedSpecificInstructionRecord;
         this.domain.currentSelectedSpecificInstructionRecord = {};
         this.specificInstructionRecord = this.domain.currentSelectedSpecificInstructionRecord;
         this.specificInstructionRecord.snSpecInstructionsPk = 0;
-        this.specificInstructionRecord.partNumber = isForCopyHeader ? this.originalSpecificInstruction.partNumber : "";
-        this.specificInstructionRecord.operationCode = isForCopyHeader ? this.originalSpecificInstruction.operationCode : "";
+        this.specificInstructionRecord.partNumber = isForCopyHeader ? this.originalSpecificInstruction.partNumber : ((initialValues && initialValues.partNumber)? initialValues.partNumber : "");
+        this.specificInstructionRecord.operationCode = isForCopyHeader ? this.originalSpecificInstruction.operationCode : ((initialValues && initialValues.operationCode)? initialValues.operationCode : "");
         this.specificInstructionRecord.RStatus = "A";
         this.specificInstructionRecord.businessUnit = this.userData.businessUnit;
         this.specificInstructionRecord.routeCode = null;
-        this.specificInstructionRecord.workOrder = isForCopyHeader ? this.originalSpecificInstruction.workOrder : "";
-        this.specificInstructionRecord.partRevision = isForCopyHeader ? this.originalSpecificInstruction.partRevision : "";
+        this.specificInstructionRecord.workOrder = isForCopyHeader ? this.originalSpecificInstruction.workOrder : ((initialValues && initialValues.workOrder)? initialValues.workOrder : "");
+        this.specificInstructionRecord.partRevision = isForCopyHeader ? this.originalSpecificInstruction.partRevision : ((initialValues && initialValues.partRevision)? initialValues.partRevision : "");
         this.specificInstructionRecord.specInstRev = 1;
         this.specificInstructionRecord.whoModified = this.userData.loginId;
         this.dateModified = "";
         if ( isForCopyHeader ) {
             this.specificInstructionRecord.stepOrder = this.originalSpecificInstruction.stepOrder;
             this.specificInstructionRecord.stepOrderSub = this.originalSpecificInstruction.stepOrderSub;
+        } else {
+            this.specificInstructionRecord.stepOrder = (initialValues && initialValues.stepOrder)? initialValues.stepOrder : null;
+            this.specificInstructionRecord.stepOrderSub = (initialValues && initialValues.stepOrderSub)? initialValues.stepOrderSub : null;
         }
         this.initAttachmentBars();
 
