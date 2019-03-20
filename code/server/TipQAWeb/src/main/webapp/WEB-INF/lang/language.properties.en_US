@@ -9505,3 +9505,4 @@ PASS_OR_FAIL_CODE = Pass or Fail CodeTEMPERATURE_CONTROLLED_MATERIAL = Temperatu
 DM_SUBSCRIPTIONS = DM Subscriptions
 DUPLICATE_LOGIN_ID = Duplicate Login Id Exists
 CAN_ONLY_SUB_OWN_LOGIN = Your security is set up so that you may only Subscribe / Unsubscribe your own Login Id
+CERTIFICATE_NUMBER = Certificate Number
