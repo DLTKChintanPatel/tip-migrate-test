@@ -1,4 +1,4 @@
-// LINT_TAG D012D5CC3134A0E31EE3E029EE26F2F9C1C5405C00F80366866CC2DB3B9742D
+// LINT_TAG 8E34D5684AC32C87AD4EE9EA7427AB0B1B96F6D458F1CBB5618B0DEA6AC9680A
 package com.tiptech.tipqadatamodel.dao;
 
 import com.chilkatsoft.CkGlobal;
@@ -44,6 +44,11 @@ public class UserDAO extends BaseDAO {
     DateUtils dateUtils;
     
     public AcIds getAcIds(String loginId) {
+        Session session = sessionFactory.getCurrentSession();
+        return getAcIds(session, loginId);
+    }
+    
+    public AcIds getAcIds(Session session, String loginId) {
         //CriteriaBuilder builder = entityManager.getCriteriaBuilder();
         //CriteriaQuery<AcIds> criteria = builder.createQuery( AcIds.class );
         //Root<AcIds> root = criteria.from( AcIds.class );
@@ -51,7 +56,7 @@ public class UserDAO extends BaseDAO {
         //criteria.where( builder.equal( root.get( AcIds_.loginid ), loginId ) );
         //List<AcIds> AcIdsList = entityManager.createQuery( criteria ).getResultList();
 
-        Session session = sessionFactory.getCurrentSession();
+        
         Criteria cr = session.createCriteria(AcIds.class);
         cr.add(Restrictions.eq("loginid", loginId));
         AcIds acIds = (AcIds)cr.uniqueResult();
