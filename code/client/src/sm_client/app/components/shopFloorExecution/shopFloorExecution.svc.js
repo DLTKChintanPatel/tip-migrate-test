@@ -1,10 +1,26 @@
-// LINT_TAG 2584AB880491D48E8B1F98C1647BD71157CAEFF2F66DC17A730624AF4761B77E
+// LINT_TAG 192F0EB3653C1E8BDB9F1A2A293AA1D31226388CDA72BFE64910C32B19FFEDEB
 'use strict';
 import $log from 'hlog';
 
 class ShopFloorExecutionService {
     constructor(dataService) {
         this.dataService = dataService;
+    }
+
+    saveOrUpdateSpcSession(request) {
+        return this.dataService.saveOrUpdateSpcSession(request).then(result => result.data);
+    }
+
+    registerSpcNumResult(request) {
+        return this.dataService.registerSpcNumResult(request).then(result => result.data);
+    }
+
+    listSpcSetups(request) {
+        return this.dataService.listSpcSetups(request).then(result => result.data);
+    }
+
+    listSpcCriteria(request) {
+        return this.dataService.listCriteria(request).then(result => result.data);
     }
 
     validateUserSkillLevelForOperation(request) {
@@ -57,18 +73,6 @@ class ShopFloorExecutionService {
 
     startWorkOrderOperation(request) {
         return this.dataService.startWorkOrderOperation(request).then(result => result.data);
-    }
-
-    saveOrUpdateSpcSession(request) {
-        return this.dataService.saveOrUpdateSpcSession(request).then(result => result.data);
-    }
-
-    registerSpcNumResult(request) {
-        return this.dataService.registerSpcNumResult(request).then(result => result.data);
-    }
-
-    listSpcSetups(request) {
-        return this.dataService.listSpcSetups(request).then(result => result.data);
     }
 
     getLoginIdQueryResult(params) {
@@ -389,6 +393,44 @@ class ShopFloorExecutionService {
                     }
                 }
             }
+        ];
+        return columns;
+    }
+
+    getSpcDataEntryGridColumns(lang) {
+        let columns = [
+            {
+                "alignment": 'center',
+                "dataField": 'piece',
+                "allowEditing": false,
+                "visible": true,
+                "caption": lang.PIECE,
+                "cssClass": 'readonly'
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'variable',
+                "dataType": 'number',
+                "allowEditing": true,
+                "visible": true,
+                "caption": lang.VARIABLE
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'whoModified',
+                "allowEditing": false,
+                "visible": true,
+                "caption": lang.REVISED_BY,
+                "cssClass": 'readonly'
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'dateModified',
+                "allowEditing": false,
+                "visible": true,
+                "caption": lang.DATE_REVISED,
+                "cssClass": 'readonly'
+            },
         ];
         return columns;
     }

@@ -1,3 +1,4 @@
+// LINT_TAG 182279B7EA6B1D729B92CA1AED8DF7A7AA987267462FBE08E1BBBAC4D6CFDE9A
 'use strict';
 import $log from 'hlog';
 import TcManageIndentureController from '../tcManageIndenture.controller';

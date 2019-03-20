@@ -1,4 +1,4 @@
-// LINT_TAG 74432DA56F1CEBA66B70B5869549FC2020F281C17182EB31506A97075B1CB1D7
+// LINT_TAG 8ACE30ABBBF073C1EC24FDCCBC6CDEB129827443ED95C8D29DFA70A5B0BA6BE4
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -28,7 +28,8 @@ import sfeTraceableConfiguration from './sfeTraceableConfiguration/sfeTraceableC
 import TwoPaneForm from '../common/twoPaneForm/twoPaneForm';
 import zoommemoform from '../common/zoomMemoForm/zoomMemoForm';
 import sfeClock from '../common/sfeClock/sfeClock';
-import  assetNumberFindFormModule  from '../common/assetNumberFindForm/assetNumberFindForm';
+import assetNumberFindFormModule  from '../common/assetNumberFindForm/assetNumberFindForm';
+import spcPastResultDetailsStandalone from '../statisticalProcessControl/spcProcess/spcPastResults/spcPastResultsDetails/spcPastResultsDetails.standalone';
 import 'angular-ui-sortable';
 
 let shopFloorExecution = angular.module( 'app.shopfloorexecution', [
@@ -52,7 +53,8 @@ let shopFloorExecution = angular.module( 'app.shopfloorexecution', [
     'infodrilldownform',
     'twopaneform',
     'zoommemoform',
-    'sfeclock'
+    'sfeclock',
+    spcPastResultDetailsStandalone.name
 ] )
     .config( ( $stateProvider, $urlRouterProvider )=>{
         $urlRouterProvider.otherwise( '/' );

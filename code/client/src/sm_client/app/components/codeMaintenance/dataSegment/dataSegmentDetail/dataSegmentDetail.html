@@ -8,11 +8,11 @@
             <div>
                 <div class="equal-margin">
                     <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].SEGMENT_NAME}}">{{vm.vari[0].SEGMENT_NAME}}</label>
-                    <input type="text" id="label" class="form-control" ng-model="vm.segmentRecord.label" maxlength="40" ng-change="vm.dataModified(); vm.updatePreviewElement();" ng-readonly="vm.screenIsViewOnly">
+                    <input type="text" id="label" class="form-control" ng-model="vm.segmentRecord.label" maxlength="40" ng-change="vm.dataModified(); vm.updatePreviewElement();" ng-readonly="vm.screenIsViewOnly || !vm.newRecord" capitalize="true">
                 </div>
                 <div class="equal-margin">
                     <label>{{vm.vari[0].SEGMENT_TYPE }}</label>
-                    <select ng-model="vm.selectedElementType" class="form-control" ng-options="option.name for option in vm.segmentTypeList track by option.id" ng-disabled="vm.screenIsViewOnly || vm.segmentRecord.guiElementsPk" ng-change="vm.dataModified(); vm.updatePreviewElement();"></select>
+                    <select ng-model="vm.selectedElementType" class="form-control" ng-options="option.name for option in vm.filterSegmentTypeList() track by option.id" ng-disabled="vm.screenIsViewOnly || vm.segmentRecord.guiElementsPk" ng-change="vm.dataModified(); vm.updatePreviewElement();"></select>
                 </div>  
                 <div class="equal-margin" ng-show="vm.selectedElementType.id == 'number'">
                     <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].NUMERIC_MINIMUM_VALUE}}">{{vm.vari[0].NUMERIC_MINIMUM_VALUE}}</label>
@@ -95,14 +95,61 @@
         </div>
         <div class="col-md-8 col-sm-8">
             <div class="equal-margin">
-                <div class="row">
+                <div class="row equal-margin">
                     <label class="col-xs-12 col-sm-12 col-md-12">{{vm.vari[0].DATA_SEGMENT_PREVIEW}}</label>
+                </div>
+                <div class="row equal-margin" ng-show="vm.selectedElementType.id != 'spcDataEntry'">
                     <div class="form-group {{element.width}}" ng-class="{'col-xs-12 col-sm-6 col-md-6': element.width == null}" ng-repeat="element in vm.customDataCaptureView" ng-if="vm.customDataCaptureView.length > 0">
                         <div>
                             <div class="col-sm-12 tipqaui-dotted-border">
                                 <tipqaui element="element" lang="vm.vari[0]"></tipqaui>
                             </div>
                         </div>
+                    </div>
+                </div>
+                <div class="row equal-margin" ng-show="vm.selectedElementType.id == 'spcDataEntry'">
+                    <label class="col-xs-12 col-sm-12 col-md-12">{{vm.vari[0].SAMPLING}}</label>
+                </div>
+            </div>
+            <div class="equal-margin" ng-show="vm.selectedElementType.id == 'spcDataEntry'">
+                <div class="col-sm-6">
+                    <div class="equal-margin" ng-show="vm.selectedElementType.id == 'spcDataEntry'">
+                        <label class="wrap-lable1" style="width:170px;" ng-attr-title="{{vm.vari[0].MINIMUM}}">{{vm.vari[0].MINIMUM}}<span class="required" ng-hide="vm.screenIsViewOnly">*</span></label>
+                        <input type="number" class="form-control" id="spcMinimum" ng-model="vm.segmentRecord.minimum" ng-disabled="vm.screenIsViewOnly" ng-change="vm.dataModified(); vm.updatePreviewEvent();">
+                    </div>
+                    <div class="equal-margin" ng-show="vm.selectedElementType.id == 'spcDataEntry'">
+                        <label class="wrap-lable1" style="width:170px;" ng-attr-title="{{vm.vari[0].TARGET_}}">{{vm.vari[0].TARGET_}}<span class="required" ng-hide="vm.screenIsViewOnly">*</span></label>
+                        <input type="number" class="form-control" id="spcTarget" ng-model="vm.segmentRecord.target" ng-disabled="vm.screenIsViewOnly" ng-change="vm.dataModified(); vm.updatePreviewEvent();">
+                    </div>
+                    <div class="equal-margin" ng-show="vm.selectedElementType.id == 'spcDataEntry'">
+                        <label class="wrap-lable1" style="width:170px;" ng-attr-title="{{vm.vari[0].MINIMUM}}">{{vm.vari[0].MAXIMUM}}<span class="required" ng-hide="vm.screenIsViewOnly">*</span></label>
+                        <input type="number" class="form-control" id="spcMaximum" ng-model="vm.segmentRecord.maximum" ng-disabled="vm.screenIsViewOnly" ng-change="vm.dataModified(); vm.updatePreviewEvent();">
+                    </div>
+                </div>
+                <div class="col-sm-6">
+                    <div class="equal-margin" ng-show="vm.selectedElementType.id == 'spcDataEntry'">
+                        <label class="wrap-lable1" style="width:170px;" ng-attr-title="{{vm.vari[0].UNIT_OF_MEASURE}}">{{vm.vari[0].UNIT_OF_MEASURE}}</label>
+                        <input type="text" class="form-control" id="spcUnits2" ng-model="vm.segmentRecord.units2" ng-disabled="vm.screenIsViewOnly" ng-change="vm.dataModified(); vm.updatePreviewEvent();">
+                    </div>
+                    <div class="equal-margin" ng-show="vm.selectedElementType.id == 'spcDataEntry'">
+                        <label class="wrap-lable1" style="width:170px;" ng-attr-title="{{vm.vari[0].SAMPLE_METHOD}}">{{vm.vari[0].SAMPLE_METHOD}}<span class="required" ng-hide="vm.screenIsViewOnly">*</span></label>
+                        <div class="row no-gutters">
+                            <div class="col-xs-5 col-sm-5 col-lg-5 col-md-5">
+                                <select ng-model="vm.segmentRecord.method" ng-disabled="vm.isScreenReadOnly" ng-change="vm.dataModified(); vm.updatePreviewEvent(); vm.methodChanged();"
+                                    class="form-control" ng-options="method for method in vm.methods"></select>
+                            </div>
+                            <div class="col-xs-7 col-sm-7 col-lg-7 col-md-7">
+                                <input type="text" class="form-control" ng-model="vm.methodDesc" ng-disabled="true" />
+                            </div>
+                        </div>
+                     </div>
+                    <div class="equal-margin" ng-show="vm.selectedElementType.id == 'spcDataEntry'">
+                        <label class="wrap-lable1" style="width:170px;" ng-attr-title="{{vm.vari[0].SAMPLE_SIZE}}">{{vm.vari[0].SAMPLE_SIZE}}<span class="required" ng-hide="vm.screenIsViewOnly">*</span></label>
+                        <input type="number" step="1" min="0"class="form-control" id="spcSampleSize" ng-model="vm.segmentRecord.sampleSize" ng-disabled="vm.screenIsViewOnly" ng-change="vm.dataModified(); vm.updatePreviewEvent();">
+                    </div>
+                    <div class="equal-margin" ng-show="vm.selectedElementType.id == 'spcDataEntry'">
+                        <label class="wrap-lable1" style="width:170px;" ng-attr-title="{{vm.vari[0].CRITERIA_CODE_SEQUENCE}}">{{vm.vari[0].CRITERIA_CODE_SEQUENCE}}</label>
+                        <input type="number" class="form-control" id="spcCritSn" ng-model="vm.segmentRecord.spcCritSn" ng-disabled="true">
                     </div>
                 </div>
             </div>

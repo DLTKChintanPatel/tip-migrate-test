@@ -1,4 +1,4 @@
-// LINT_TAG C6BBECE728D247D7862318BD1EC1DA020B122F06549060B4E943C1B64250FD8E
+// LINT_TAG 3AD12C3BEF2083C2359F22FFE0803FE4A027FCCDF56FF091C0A590EA2FB495C6
 'use strict';
 import $log from 'hlog';
 import ReceivingInspectionController from '../receivingInspection.controller';
@@ -11,6 +11,8 @@ import {
     updatePivotGridConfig
 } from '../../grid/grid.controller';
 import { openRiNcHistoryModal } from "../receivingInspectionModals/RiNcHistory/RiNcHistory.controller";
+import { openStandaloneSpcPastResultsDetails } from '../../statisticalProcessControl/spcProcess/spcPastResults/spcPastResultsDetails/spcPastResultsDetailsStandalone.controller';
+
 // For handling the common functionality
 class RIResultController extends ReceivingInspectionController {
     constructor(name, resultService, dataService, $state, receivingInspectionDomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService, receivingInspectionService) {

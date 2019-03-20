@@ -6891,6 +6891,10 @@ class DataService {
         return this.doPut('dm/reassignDmDocument', params);
     }
 
+    updateSaveSfeSpcDataEntry(params) {
+        return this.doPut('dataCapture/updateSaveSfeSpcDataEntry', params);
+    }
+
     getDocumentSubscriptionRel(params) {
         return this.doPut('dm/getDocumentSubscriptionRel', params);
     }

@@ -1,4 +1,4 @@
-// LINT_TAG 68C02E5B59315E99ED32A50A7366548D433C5ED041246C2E1A578714F307F55F
+// LINT_TAG 9D397BA2E6627FAA535C6388B5D114C2607F79BCBE160D4D2B3C7F169BB6BBF8
 'use strict';
 import $log from 'hlog';
 import traceableElementTransactionsController from '../traceableElementTransactions.controller';
@@ -166,7 +166,6 @@ class traceableElementTransactionsListController extends traceableElementTransac
                 }
             }
             else{
-                let dataGrid = getGridInstance( this.transGridContainer );
                 dataGrid.selectRows( this.domain.selectedGridRow, false );
             }
         };

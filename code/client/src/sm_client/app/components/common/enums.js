@@ -957,6 +957,11 @@ class Enums {
             'NULL_ALLOW': 'N',
             'DISABLED': 'D'
         };
+
+        // SPC Data Entry constants
+        this.SPC_DATA_ENTRY_LIST_CONTAINER = "spcDataEntryListContainer";
+        this.SPC_DATA_ENTRY_GENERIC_NAME = "spcDataEntryGenericName";
+
     }
 }
 
