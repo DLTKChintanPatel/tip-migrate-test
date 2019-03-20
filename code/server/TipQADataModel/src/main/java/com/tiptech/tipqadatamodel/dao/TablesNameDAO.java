@@ -1,4 +1,4 @@
-// LINT_TAG B41F479D04BE03267B6B1BDD32C7759C0491045ECDCB42B6526F8F677F13A6BB
+// LINT_TAG A2D1E1429DC917F1A6EE665DD902D4D1EF06C8A275EE6A7BDC0093E1C083CB6B
 package com.tiptech.tipqadatamodel.dao;
 
 import com.opencsv.CSVReader;
@@ -187,6 +187,7 @@ public class TablesNameDAO {
         SessionImpl sessionImpl = (SessionImpl) sessionFactory.openSession();
         
         try (Connection connection = sessionImpl.connection()){
+            connection.setAutoCommit(false);
             DatabaseMetaData databaseMetaData = connection.getMetaData();
             String schemaName = connection.getSchema();
             String catalogName = connection.getCatalog();
@@ -197,9 +198,8 @@ public class TablesNameDAO {
             // Change from int to Double to get decimal
             Double oldParentFieldValue = 0.0;
             Double newParentFieldValue = 0.0;
+            
             //Reading csv file
-            //File file = new File("C:\\TipQA\\csvFiles\\"+fileName+".csv");
-         
             CSVReader reader = new CSVReader(new FileReader(file), ',');
             // read line by line
             String[] record = null;
@@ -276,9 +276,14 @@ public class TablesNameDAO {
                 oraclePstmt = connection.prepareCall(query);
                 oraclePstmt.registerOutParameter(columnCount + 1, OracleTypes.NUMBER);
             }
-            System.out.println("Query created Successfully");
+            logger.debug("Query created Successfully");
 
             int j = 0;
+            int rowCount = 0;
+            int recordCount = 0;
+            int[] updatedRowCount = null;
+            int len = 0;
+            logger.debug(tableName + " Csv Import Started" );
             //Read Record from CSV file
             while ((record = reader.readNext()) != null) {
 
@@ -430,9 +435,17 @@ public class TablesNameDAO {
                     oraclePstmt.execute();
                     newParentFieldValue = oraclePstmt.getDouble(columnCount + 1);  
                     oldNewDataMap.put(parentFieldName, oldParentFieldValue, newParentFieldValue);
+                    recordCount++;
                 } else {
                     // Add it to the batch
+                    rowCount++;
                     Pstmt.addBatch();
+                    if (rowCount % 100 == 0) {
+                        updatedRowCount = Pstmt.executeBatch();
+                        len = updatedRowCount.length;
+                        recordCount = recordCount + len;
+                        rowCount = 0;
+                    }
                 }
                 j=0;
                 //if (oraclePstmt == null){
@@ -441,17 +454,14 @@ public class TablesNameDAO {
             }//end of while
             
             if (oraclePstmt == null){
-                logger.debug( "Before executing the batch - tableName: " + tableName );
-                System.out.println("Before executing the batch");
-                int[] updatedRowCount = Pstmt.executeBatch();
-                int len = updatedRowCount.length;
-                logger.debug( "Batch executed successfully - tableName: " + tableName );
-                System.out.println("Batch executed successfully ");
-                logger.debug(len + " Row Updated" );
-                System.out.println(len + " Row Updated");
+                updatedRowCount = Pstmt.executeBatch();
+                len = updatedRowCount.length;
+                recordCount = recordCount + len;
             }
+            logger.debug( "Commiting database transactions" );
+            connection.commit();
             logger.debug(tableName + " Csv Imported Successfully" );
-            System.out.println(tableName + " Csv Imported Successfully");
+            logger.debug(recordCount + " Row(s) Inserted" );
             
             rset.close();
             stmt.close();

@@ -1,4 +1,4 @@
-// LINT_TAG 55C8DE587BFDC45F28B04F0D9B239CE6EADF13986479CF227D5CA44B16CC5609
+// LINT_TAG EEA5F41123A3AF004D3D8DD0AC6899146C1893B376C67B4437C5B3A72424B903
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -547,6 +547,10 @@ import com.tiptech.tipqaservices.dto.TitleOccupationQueryRequestDTO;
 import com.tiptech.tipqaservices.dto.TitleOccupationQueryResponseDTO;
 import com.tiptech.tipqaservices.dto.ValudateIpTypeResponseDTO;
 import java.io.File;
+import java.io.FileFilter;
+import java.nio.file.Files;
+import java.nio.file.Paths;
+import static java.nio.file.StandardCopyOption.REPLACE_EXISTING;
 import java.security.InvalidParameterException;
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -4916,12 +4920,24 @@ public class CommonCodeMaintService {
                     String businessUnit = request.getFieldValue();
 
                     File folder = new File(folderName);
-                    File[] listOfFiles = folder.listFiles();
+                    //Get a list of files in the folder.  The FileFilter is used
+                    //to make sure we are only getting files - ie no sub-directories
+                    File[] listOfFiles = folder.listFiles(new FileFilter() {
+                        @Override
+                        public boolean accept(File pathname) {
+                            return pathname.isFile();
+                        }                        
+                    });
                     Arrays.sort(listOfFiles);
 
                     Boolean gSkillLevelOverrideExists = false;
                     File gSkillLevelOverrideFile = null;
                     String fileName = "";
+                    
+                    File processedDir = new File(folderName + "\\ProcessedCsvFiles");
+                    if (!processedDir.exists()) {
+                        processedDir.mkdir();
+                    }
 
                     for (int i = 0; i < listOfFiles.length; i++) {
                         fileName = listOfFiles[i].getName();
@@ -4930,10 +4946,15 @@ public class CommonCodeMaintService {
                         if ("G_SKILL_LEVEL_OVERRIDE.csv".equals(fileName)) {
                             gSkillLevelOverrideExists = true;
                             gSkillLevelOverrideFile = listOfFiles[i];
+                        } else {
+                            logger.debug( "Moving csv file to the processed csv files folder." );
+                            Files.move(listOfFiles[i].toPath(), Paths.get(processedDir + "\\" + fileName), REPLACE_EXISTING);
                         }
                     }
                     if ((gSkillLevelOverrideExists) && (gSkillLevelOverrideFile != null)) {
-                        tablesNameDAO.readCSVSaveToDatabse(gSkillLevelOverrideFile, businessUnit, parentTables, childTables, sequenceOnlyTables, oldNewDataMap, true);            
+                        tablesNameDAO.readCSVSaveToDatabse(gSkillLevelOverrideFile, businessUnit, parentTables, childTables, sequenceOnlyTables, oldNewDataMap, true); 
+                        logger.debug( "Moving csv file to the processed csv files folder." );
+                        Files.move(gSkillLevelOverrideFile.toPath(), Paths.get(processedDir + "\\" + fileName), REPLACE_EXISTING);
                     }
                     logger.debug( "Clone Data Import Completed. " );
                 } catch (Exception e) {
