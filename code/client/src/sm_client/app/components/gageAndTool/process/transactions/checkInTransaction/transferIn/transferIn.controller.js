@@ -1,4 +1,4 @@
-// LINT_TAG 12BC32089D8B01F752318C48498F0D6E3F1BEB5759F432DD684F788CFFECCFD5
+// LINT_TAG 28FCD99B3BC169695667963FCA456FF38F0BB6405BFEFCD92886B271B86DE787
 'use strict';
 import CheckInTransactionController from '../checkInTransaction.controller';
 import TreeListController from "../../../../../treeList/treeList.controller";
@@ -10,7 +10,7 @@ class TransferInController extends CheckInTransactionController {
         this.fromState = $stateParams.fromState;
         this.gtInTransferInService = gtInTransferInService;
         this.parentScope = $scope.$parent.$parent.vm;
-        this.treeListContainer = this.enums.GT_IN_TRANSFER_IN_TREE_LIST_CONTAINER;
+        this.domain.treeListContainer = this.enums.GT_IN_TRANSFER_IN_TREE_LIST_CONTAINER;
         this.domain.originalTreeListData = [];
         this.parentIdExpr = 'testStationNum';
         this.domain.selectedRows = [];
@@ -35,7 +35,7 @@ class TransferInController extends CheckInTransactionController {
     }
 
     saveChanges() {
-        let treeList = getTreeListInstance(this.treeListContainer);
+        let treeList = getTreeListInstance(this.domain.treeListContainer);
         let gridRow = treeList.getNodeByKey(this.currentSelectedKey).data;
         gridRow.calDueDate = this.currentSelectedRecord.calDueDate;
         gridRow.location = this.currentSelectedRecord.location;

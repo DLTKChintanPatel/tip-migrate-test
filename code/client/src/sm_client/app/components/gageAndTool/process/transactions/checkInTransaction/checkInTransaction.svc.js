@@ -1,4 +1,4 @@
-// LINT_TAG A4C04345A765F70BB2A85BCA0EE99FC727C219CBD81C9C8731F10B666D2FAD67
+// LINT_TAG 5B4240E23D60DD7E35F52DEDB1D076E8EDB0DB16B0B0C7A418757594E4FDFF16
 'use strict';
 
 class CheckInTransactionService {
@@ -32,6 +32,18 @@ class CheckInTransactionService {
 
     saveGtTransactionInFromSupplier(params) {
         return this.dataService.saveGtTransactionInFromSupplier(params).then(result => result.data);
+    }
+
+    saveGtTransactionInFromCustomer(params) {
+        return this.dataService.saveGtTransactionInFromCustomer(params).then(result => result.data);
+    }
+
+    checkInTransactionInByEmployee(params) {
+        return this.dataService.checkInTransactionInByEmployee(params).then(result => result.data);
+    }
+
+    saveGtTransactionInTransferIn(params) {
+        return this.dataService.saveGtTransactionInTransferIn(params).then(result => result.data);
     }
     
     static factory ( dataService ) {

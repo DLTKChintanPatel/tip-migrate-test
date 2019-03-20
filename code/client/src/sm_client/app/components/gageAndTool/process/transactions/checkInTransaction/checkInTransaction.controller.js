@@ -1,4 +1,4 @@
-// LINT_TAG 829B89EAB7B02DFFA9D9B5EDB3A14D131A6B138C3B4778EAB5D6A34212996968
+// LINT_TAG B441D2C3B5086415530DF1B2D6C5DF2634FAC760270E2BECAFF464E3B8F621A0
 'use strict';
 import $log from 'hlog';
 import { openLoginIdFindForm } from '../../../../common/loginIdFindForm/loginIdFindForm.controller';
@@ -247,7 +247,7 @@ class CheckInTransactionController extends ComponentController {
 
     cancelChanges() {
         this.domain.recordEdited = false;
-        let treeList = getTreeListInstance(this.treeListContainer);
+        let treeList = getTreeListInstance(this.domain.treeListContainer);
         this.currentSelectedRecord = angular.copy(treeList.getNodeByKey(this.currentSelectedKey).data);
     }
 
@@ -267,7 +267,7 @@ class CheckInTransactionController extends ComponentController {
             superContentReady(e);
             if(this.selectAll) {
                 this.selectAll = false;
-                let treeList = getTreeListInstance(this.treeListContainer);
+                let treeList = getTreeListInstance(this.domain.treeListContainer);
                 treeList.selectAll();
             }
         }
@@ -309,7 +309,7 @@ class CheckInTransactionController extends ComponentController {
     }
 
     selectTreeListRows(list) {
-        let treeList = getTreeListInstance(this.treeListContainer);
+        let treeList = getTreeListInstance(this.domain.treeListContainer);
         treeList.selectRows(list.map(row => row.toolNum), false);
     }
 
@@ -340,7 +340,7 @@ class CheckInTransactionController extends ComponentController {
     }
 
     navigateGrid(index) {
-        let treeList = getTreeListInstance(this.treeListContainer);
+        let treeList = getTreeListInstance(this.domain.treeListContainer);
         treeList.selectRowsByIndexes(index);
         this.currentSelectedKey = treeList.getKeyByRowIndex(index);
         this.currentSelectedRecord = angular.copy(treeList.getNodeByKey(this.currentSelectedKey).data);
@@ -351,19 +351,19 @@ class CheckInTransactionController extends ComponentController {
     }
 
     lastRecord() {
-        let treeList = getTreeListInstance(this.treeListContainer);
+        let treeList = getTreeListInstance(this.domain.treeListContainer);
         let index = treeList.totalCount() - 1;
         this.navigateGrid(index);
     }
 
     nextRecord() {
-        let treeList = getTreeListInstance(this.treeListContainer);
+        let treeList = getTreeListInstance(this.domain.treeListContainer);
         let index = treeList.getRowIndexByKey(this.currentSelectedKey) + 1;
         this.navigateGrid(index);
     }
 
     prevRecord() {
-        let treeList = getTreeListInstance(this.treeListContainer);
+        let treeList = getTreeListInstance(this.domain.treeListContainer);
         let index = treeList.getRowIndexByKey(this.currentSelectedKey) - 1;
         this.navigateGrid(index);
     }
@@ -376,7 +376,7 @@ class CheckInTransactionController extends ComponentController {
         if(this.domain.recordEdited){
             return false;
         } else if (this.currentSelectedKey) {
-            let treeList = getTreeListInstance(this.treeListContainer);
+            let treeList = getTreeListInstance(this.domain.treeListContainer);
             let index = treeList.getRowIndexByKey(this.currentSelectedKey);
             if (index == -1) {
                 return false;
@@ -394,7 +394,7 @@ class CheckInTransactionController extends ComponentController {
         if(this.domain.recordEdited){
             return false;
         } else if (this.currentSelectedKey) {
-            let treeList = getTreeListInstance(this.treeListContainer);
+            let treeList = getTreeListInstance(this.domain.treeListContainer);
             let index = treeList.getRowIndexByKey(this.currentSelectedKey);
             if (index == -1) {
                 return false;
@@ -578,7 +578,8 @@ class CheckInTransactionController extends ComponentController {
             gtType: this.userData.gtData.gtype,
             stockRoom: this.userData.gtData.stockRoom,
             employee: this.domain.header.loginId,
-            warningAccepted: warningAccepted
+            warningAccepted: warningAccepted,
+            businessUnit: this.userData.businessUnit
         };
 
         let response = this.checkInTransactionDataResponse(params);
@@ -610,11 +611,11 @@ class CheckInTransactionController extends ComponentController {
             let fails = failsList[tool];
             for(let field in fails) {
                 if(fails[field] == this.enums.VALIDATION_TYPE.VALIDATION) {
-                    if (!preventList.include(field)) {
+                    if (!preventList.includes(field)) {
                         preventList.push(field);
                     }
-                    if (!preventToolList.include(tool)) {
-                        preventList.push(tool);
+                    if (!preventToolList.includes(tool)) {
+                        preventToolList.push(tool);
                     }
                     continue;
                 }
@@ -629,8 +630,8 @@ class CheckInTransactionController extends ComponentController {
             message = message.replace('%1%', preventList.map(field => this.fieldLabels[field]).join(', '));
             this.showWarningMessage(message);
             this.deSelectRowsByKeys(preventToolList);
-        } else if (Object.keys(this.mapFieldToTools).length) {
-            let failList = Object.keys(this.mapFieldToTools);
+        } else if (Object.keys(mapFieldToTools).length) {
+            let failList = Object.keys(mapFieldToTools);
             this.showNextWarningMessage(0, failList, mapFieldToTools);
         }
     }
@@ -646,28 +647,27 @@ class CheckInTransactionController extends ComponentController {
         this.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(res => {
             if(res == this.enums.MESSAGE_DIALOG_BOX.YES) {
                 acceptedWarnings.push(field);
-                showNextWarningMessage(index + 1, failList, mapFieldToTools, acceptedWarnings);
+                this.showNextWarningMessage(index + 1, failList, mapFieldToTools, acceptedWarnings);
             }
             this.deSelectRowsByKeys(mapFieldToTools[field]);
         });
     }
 
     deSelectRowsByKeys(keys = []) {
-        let treeList = getTreeListInstance(this.treeListContainer);
+        let treeList = getTreeListInstance(this.domain.treeListContainer);
         treeList.deselectRows(keys);
     }
 
     checkInTransactionDataResponse(params) {
         if (this.domain.screenName == "FromSupplier") {
             return this.checkInTransactionService.saveGtTransactionInFromSupplier(params);
-        } 
-        // else if (this.domain.screenName == "TransferIn") {
-        //     return this.checkInTransactionService.getTransactionInFromTransferList(params);
-        // } else if (this.domain.screenName == "ByEmployee") {
-        //     return this.checkInTransactionService.getTransactionInByEmployeeList(params);
-        // } else if (this.domain.screenName == "FromCustomer") {
-        //     return this.checkInTransactionService.getTransactionInFromCustomerList(params);
-        // }
+        } else if (this.domain.screenName == "TransferIn") {
+            return this.checkInTransactionService.saveGtTransactionInTransferIn(params);
+        } else if (this.domain.screenName == "ByEmployee") {
+            return this.checkInTransactionService.checkInTransactionInByEmployee(params);
+        } else if (this.domain.screenName == "FromCustomer") {
+            return this.checkInTransactionService.saveGtTransactionInFromCustomer(params);
+        }
         return null;
     }
 

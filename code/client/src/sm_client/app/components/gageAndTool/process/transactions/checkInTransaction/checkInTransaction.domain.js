@@ -1,4 +1,4 @@
-// LINT_TAG DD43AFED4B7FF7FB62E7F330EFFD051C2E0E91DDBDE577EBC35B35F2832B526B
+// LINT_TAG 953CA2E5E60294F30B9D4BEDE4765A9836A73C827FDDC8C6B98130DC2E24232B
 'use strict';
 import $log from 'hlog';
 
@@ -25,6 +25,7 @@ class CheckInTransactionDomain {
         this.originalTreeListData = [];
         this.selectedRows = [];
         this.header = {};
+        this.treeListContainer = '';
     }
 
     clearTab() {

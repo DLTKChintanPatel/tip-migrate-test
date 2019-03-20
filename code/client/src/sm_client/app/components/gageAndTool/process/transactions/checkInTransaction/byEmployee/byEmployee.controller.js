@@ -1,4 +1,4 @@
-// LINT_TAG 35D46B0FFE0C1BDD77924F69260D12CF1D5425B35C123B6DA444C30D097A45C6
+// LINT_TAG 7993DDA56D1753F0317D5DC9B2BFB995197E043B8325F5BE8E24B265D4F7595
 'use strict';
 import CheckInTransactionController from '../checkInTransaction.controller';
 import { getTreeListInstance } from "../../../../../treeList/treeList.controller";
@@ -16,7 +16,7 @@ class ByEmployeeController extends CheckInTransactionController {
         this.fromState = $stateParams.fromState;
         this.gtInByEmployeeService = gtInByEmployeeService;
         this.parentScope = $scope.$parent.$parent.vm;
-        this.treeListContainer = this.enums.GT_IN_BY_EMPLOYEE_TREE_LIST_CONTAINER;
+        this.domain.treeListContainer = this.enums.GT_IN_BY_EMPLOYEE_TREE_LIST_CONTAINER;
         this.domain.originalTreeListData = [];
         this.parentIdExpr = 'testStationNum';
         this.domain.selectedRows = [];
@@ -55,7 +55,7 @@ class ByEmployeeController extends CheckInTransactionController {
     }
 
     saveChanges() {
-        let treeList = getTreeListInstance(this.treeListContainer);
+        let treeList = getTreeListInstance(this.domain.treeListContainer);
         let gridRow = treeList.getNodeByKey(this.currentSelectedKey).data;
 
         gridRow.calDueDate = this.currentSelectedRecord.calDueDate;

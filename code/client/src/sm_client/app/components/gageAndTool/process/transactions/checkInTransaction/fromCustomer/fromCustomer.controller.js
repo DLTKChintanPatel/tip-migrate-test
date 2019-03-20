@@ -1,4 +1,4 @@
-// LINT_TAG 8A8B0D6FE7D6D627AC719445763EB6450B5331EF303580D13EA87A7C8206A776
+// LINT_TAG 5B32494BDC0C63EB03A7599F7D2C388E806EC01FB9E7450C842EB969D409EE0A
 'use strict';
 import CheckInTransactionController from '../checkInTransaction.controller';
 import TreeListController from "../../../../../treeList/treeList.controller";
@@ -12,7 +12,7 @@ class FromCustomerController extends CheckInTransactionController {
         this.fromState = $stateParams.fromState;
         this.gtInFromCustomerService = gtInFromCustomerService;
         this.parentScope = $scope.$parent.$parent.vm;
-        this.treeListContainer = this.enums.GT_IN_FROM_CUSTOMER_TREE_LIST_CONTAINER;
+        this.domain.treeListContainer = this.enums.GT_IN_FROM_CUSTOMER_TREE_LIST_CONTAINER;
         this.domain.originalTreeListData = [];
         this.parentIdExpr = 'testStationNum';
         this.domain.selectedRows = [];
@@ -37,9 +37,10 @@ class FromCustomerController extends CheckInTransactionController {
     }
 
     saveChanges() {
-        let treeList = getTreeListInstance(this.treeListContainer);
+        let treeList = getTreeListInstance(this.domain.treeListContainer);
         let gridRow = treeList.getNodeByKey(this.currentSelectedKey).data; 
-        gridRow.owningOrganization = this.currentSelectedRecord.owningOrganization;
+        gridRow.customerNumber = this.currentSelectedRecord.customerNumber;
+        gridRow.customerName = this.currentSelectedRecord.customerName;
         gridRow.owningContract = this.currentSelectedRecord.owningContract;
         gridRow.programCode = this.currentSelectedRecord.programCode;
         gridRow.receivingDocument = this.currentSelectedRecord.receivingDocument;
@@ -57,10 +58,12 @@ class FromCustomerController extends CheckInTransactionController {
         openCustomerFindForm(this);
     }
     
-    customerFindFormGridClickOK(data) {
-        this.currentSelectedRecord.owningOrganization = data[0].customer;
-        this.currentSelectedRecord.customerName = data[0].customerName;
-        this.valueChanged();
+    customerFindFormGridClickOK(selectedRows) {
+        if(selectedRows && selectedRows.length > 0) {
+            this.currentSelectedRecord.customerNumber = selectedRows[0].customer;
+            this.currentSelectedRecord.customerName = selectedRows[0].customerName;
+            this.valueChanged();
+        }
         this.hideModal('customerQuery');
     }
 
