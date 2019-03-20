@@ -17,6 +17,7 @@ public class SnTransHistUpdateDelRequestDTO extends BaseRequestDTO{
     private SnTransHist snTransHistRecord;
     private boolean isDeleting;
     private boolean isUpdating;
+    private boolean isReactivating;
 
     public SnTransHist getSnTransHistRecord() {
         return snTransHistRecord;
@@ -40,6 +41,14 @@ public class SnTransHistUpdateDelRequestDTO extends BaseRequestDTO{
 
     public void setIsUpdating(boolean isUpdating) {
         this.isUpdating = isUpdating;
+    }
+
+    public boolean isIsReactivating() {
+        return isReactivating;
+    }
+
+    public void setIsReactivating(boolean isReactivating) {
+        this.isReactivating = isReactivating;
     }
     
     

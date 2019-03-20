@@ -3,6 +3,12 @@ package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
 
+import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
+import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
+import com.tiptech.tipqadatamodel.util.JsonDateDetailedDeserializer;
+import com.tiptech.tipqadatamodel.util.JsonDateDetailedSerializer;
+import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
 import java.util.Date;
 
 /**
@@ -15,6 +21,8 @@ public class SnTransHist  extends DomainBase {
      protected String serialnum;
      protected String partNumber;
      protected String operation;
+     @JsonSerialize(using=JsonDateSerializer.class)
+     @JsonDeserialize(using=JsonDateDeserializer.class)
      protected Date opdatetime;
      protected String operator;
      protected String defectnum;
@@ -54,6 +62,8 @@ public class SnTransHist  extends DomainBase {
      protected String lotCode;
      protected long revision;
      protected String whoModified;
+     @JsonSerialize(using=JsonDateDetailedSerializer.class)
+     @JsonDeserialize(using=JsonDateDetailedDeserializer.class)
      protected Date dateModified;
      protected String isTextRevised;
      protected String isAttachmentRevised;
@@ -79,6 +89,8 @@ public class SnTransHist  extends DomainBase {
      protected Long nextOperationStepOrderSub;
      protected String reworkStep;
      protected String uidConfirmed;
+     @JsonSerialize(using=JsonDateDetailedSerializer.class)
+     @JsonDeserialize(using=JsonDateDetailedDeserializer.class)
      protected Date dateUidConfirmed;
      protected String whoUidConfirmed;
      protected String opControlInspection;
@@ -90,7 +102,8 @@ public class SnTransHist  extends DomainBase {
      protected Long overrideMtsn;
      
      // Non Db fields
-     private String commentText;
+     protected String commentText;
+     protected String isCommentRevised;
 
     public SnTransHist() {
     }
@@ -822,6 +835,14 @@ public class SnTransHist  extends DomainBase {
 
     public void setCommentText(String commentText) {
         this.commentText = commentText;
+    }
+
+    public String getIsCommentRevised() {
+        return isCommentRevised;
+    }
+
+    public void setIsCommentRevised(String isCommentRevised) {
+        this.isCommentRevised = isCommentRevised;
     }
     
     
