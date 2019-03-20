@@ -80,6 +80,7 @@ class traceableElementTransactionsQueryController extends traceableElementTransa
 
 
     initializeVariables(){
+        this.domain.queryObject.rstatus = "T";
         this.domain.queryObject.serialNumber = "";
         this.domain.queryObject.dateCode ="";
         this.domain.queryObject.lotCode = "";
@@ -132,8 +133,7 @@ class traceableElementTransactionsQueryController extends traceableElementTransa
     performQuery(){
         let params ={
             businessUnit: this.userData.businessUnit,
-            RStatus : "A",
-            rStatus : "A",
+            rStatus : this.domain.queryObject.rstatus == "T"? "A": "I",
             serialNumber :this.domain.queryObject.serialNumber ,
             dateCode :this.domain.queryObject.dateCode,
             lotCode :this.domain.queryObject.lotCode ,
@@ -191,6 +191,10 @@ class traceableElementTransactionsQueryController extends traceableElementTransa
                 this.domain.traceElementTransactionsListFromDb = data.traceElementTransactionsList || [];
                 this.domain.selectedGridRow = null;
                 this.domain.transDataGridResults = null;
+                this.domain.saveDataDisable = true;
+                this.domain.createNewDisable = false;
+                this.domain.deleteDisable = false;
+                this.domain.dataChanged = false;
                 this.$state.go( 'app.traceableelementtransactions.traceableelementtransactionslist' );
             }
         })
@@ -245,7 +249,7 @@ class traceableElementTransactionsQueryController extends traceableElementTransa
 
     selectOperationFind(selectedListRows){
         if(selectedListRows && selectedListRows.length > 0){
-            this.domain.queryObject.lastOperation = selectedListRows[0].operationCode;
+            this.domain.queryObject.operationCode = selectedListRows[0].operationCode;
         }
     }
 

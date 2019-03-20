@@ -6872,9 +6872,13 @@ class DataService {
         return this.doPut('sn/getTraceElementTransactionsAuditTrail', params); 
     }
 
-    // getGSerialAssignHistList(params){
-    //     return this.doPut('sn/getGSerialAssignHistList', params); 
-    // }
+    updateDelTraceElemTransactions(params){
+        return this.doPut('sn/updateDelTraceElemTransactions', params); 
+    }
+
+    getSnSpecInstructionsForSnTransHist(params){
+        return this.doPut('sn/getSnSpecInstructionsForSnTransHist', params); 
+    }
     
     // Trace Elem Transactions End
 

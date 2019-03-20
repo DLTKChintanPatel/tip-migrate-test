@@ -67,7 +67,8 @@ class traceableElementTransactionsListService {
              {
                  alignment: 'center',
                  dataField: 'opdatetime',
-                 caption: lang.DATE_OF_OPERATION
+                 caption: lang.DATE_OF_OPERATION,
+                 dataType : 'date'
              },
              {
                  alignment: 'center',
@@ -93,7 +94,8 @@ class traceableElementTransactionsListService {
              {
                  alignment: 'center',
                  dataField: 'dateModified',
-                 caption: lang.DATE_REVISED
+                 caption: lang.DATE_REVISED,
+                 dataType : 'date'
              },
              {
                  alignment: 'center',
