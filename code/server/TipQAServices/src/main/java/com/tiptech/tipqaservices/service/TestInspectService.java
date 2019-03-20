@@ -1,4 +1,4 @@
-// LINT_TAG A2125F7FE2ED265A3A41F4A8046E39F9307C79DED3CD692FA0EBD237CD9BAC3F
+// LINT_TAG 55E5431849730446D5CB6D4661408C4BCC4D61477FC1226FF5EADA5FCC8F6DF7
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AttachmentsDAO;
@@ -32,6 +32,8 @@ import com.tiptech.tipqadatamodel.domain.SnSetup;
 import com.tiptech.tipqadatamodel.domain.SnSpecInstructions;
 import com.tiptech.tipqadatamodel.domain.SnTransCurr;
 import com.tiptech.tipqadatamodel.domain.SnTransCurrAudit;
+import com.tiptech.tipqadatamodel.domain.SnTransHist;
+import com.tiptech.tipqadatamodel.domain.SnTransHistAudit;
 import com.tiptech.tipqadatamodel.dto.AttachmentRequestDTO;
 import com.tiptech.tipqadatamodel.dto.AttachmentResponseDTO;
 import com.tiptech.tipqadatamodel.dto.InternalCustSerialNumRelQueryResponseObj;
@@ -71,6 +73,7 @@ import com.tiptech.tipqaservices.dto.SnParamsHistListResponseDTO;
 import com.tiptech.tipqaservices.dto.SnProcReportTypeListDTO;
 import com.tiptech.tipqaservices.dto.SnProcReportTypeSaveUpdateDeleteRequestDTO;
 import com.tiptech.tipqaservices.dto.SnPwAdminResponseDTO;
+import com.tiptech.tipqaservices.dto.SnTransHistUpdateDelRequestDTO;
 import com.tiptech.tipqaservices.dto.SpecInstructionsDTO;
 import com.tiptech.tipqaservices.dto.SupplierFromReceiverRequestDTO;
 import com.tiptech.tipqaservices.dto.SupplierFromReceiverResponseDTO;
@@ -787,8 +790,9 @@ public class TestInspectService {
     public TraceElemTransactionsQueryResponseDTO getTraceElementTransactionsQueryResult(TraceElemTransactionsQueryRequestDTO request) throws Exception{
         TraceElemTransactionsQueryResponseDTO response = null;
         List<String> businessUnitList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
+        GBusinessUnit gBuObj = businessUnitDAO.getGBusinessUnit(request.getBusinessUnit());
         response = gSerialAssignDAO.getTraceElemTransactionsQueryResult(request.getBusinessUnit(), businessUnitList, request.getSerialNumber(), request.getDateCode(), request.getLotCode(), request.getHeatCode(), request.getTraceCode(), request.getPartNumber(), request.getOperator(), request.getOperationCode(), request.getStepOrder(), request.getSubStepOrder(), request.getInspection(), request.getManuf(), request.getOsp(), request.getNextOperationCode(), request.getNextOperationStepOrder(), request.getNextOperationSubStepOrder(), request.getSequenceNumber(), request.getDateOfOperationFrom(), request.getDateOfOperationTo(), request.getDefectQuantity(), request.getReferenceDesignator(), request.getComponent(), request.getSupplier(), request.getSiteCode(), request.getWorkOrder(), request.getPrevWorkOrder(), 
-                    request.getPartRevision(), request.getInspectionPartRevision(), request.getWorkCenter(), request.getFactoryCode(), request.getLocationCode(), request.getPriority(), request.getWorkOrderStatus(), request.getProject(), request.getRoutingTempUsed(), request.getRoutingTempRev(), request.getPlanner(), request.getDateReleasedFrom(), request.getDateReleasedTo(), request.getDateCompletionScheduledFrom(), request.getDateCompletionScheduledTo(), request.getrStatus(), request.getToolNumber(), request.getNcNumber(), request.getOperatorResponsible(), request.getQueueHours());
+                    request.getPartRevision(), request.getInspectionPartRevision(), request.getWorkCenter(), request.getFactoryCode(), request.getLocationCode(), request.getPriority(), request.getWorkOrderStatus(), request.getProject(), request.getRoutingTempUsed(), request.getRoutingTempRev(), request.getPlanner(), request.getDateReleasedFrom(), request.getDateReleasedTo(), request.getDateCompletionScheduledFrom(), request.getDateCompletionScheduledTo(), request.getrStatus(), request.getToolNumber(), request.getNcNumber(), request.getOperatorResponsible(), request.getQueueHours(), userInfo.getLoginId(), gBuObj.getActivateProjAccs());
 //                if(response != null && response.getTraceElementStatusList() != null){
 //            List<TraceElementQueryResponseObj> traceElementStatusListTemp = response.getTraceElementStatusList();
 //            List<TraceElementQueryResponseObj> traceElementStatusList = new ArrayList<>();
@@ -801,4 +805,61 @@ public class TestInspectService {
 //        }
         return response;
     }
+    
+        
+    public SnTransHistUpdateDelRequestDTO updateDelTraceElementTransactionsRecord(SnTransHistUpdateDelRequestDTO request) throws Exception {
+        SnTransHistUpdateDelRequestDTO response = new SnTransHistUpdateDelRequestDTO();
+        SnTransHist requestData = request.getSnTransHistRecord();
+        SnTransHist snTransHistRec = null;
+        long SnTransHistPk = 0;
+        if(request.isIsDeleting()){
+            snTransHistRec = snProcDAO.getSnTransHistRecord(requestData.getSnsn(), request.getBusinessUnit());
+            snProcDAO.updateSnTransHistRecord(snTransHistRec, true, userInfo.getLoginId());
+        }
+        else if(request.isIsUpdating()){
+            snTransHistRec = snProcDAO.getSnTransHistRecord(requestData.getSnsn(), request.getBusinessUnit());
+            if(!isNull(snTransHistRec)){
+                SnTransHistPk = snTransHistRec.getSnTransHistPk();
+            }
+            else{
+                response.setMessage("SN_TRANS_HIST_NOT_FOUND");
+                response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+                return response;
+            }
+        }
+        
+        if(snTransHistRec != null && isNullorEmpty(request.getMessage()) && !request.isIsDeleting()){
+
+            if(SnTransHistPk != 0){
+                snTransHistRec.setSnTransHistPk(SnTransHistPk);
+            }
+
+            String[] excluded = {"snTransHistPk","commentText", "dateModified"};
+            if(request.isIsUpdating()){
+                String[] excludedProperties = {"snTransHistPk", "commentText", "dateModified"};
+                boolean canSave = (PropertyHelper.isModified(snTransHistRec, requestData, false, excludedProperties));
+                if(canSave){
+                    BeanUtils.copyProperties(requestData, snTransHistRec, excluded);
+                    if("T".equalsIgnoreCase(requestData.getIsTextRevised())){
+                        snTransHistRec.setTransHistMtsn(memoService.saveMemoHtml("SN", snTransHistRec.getBusinessUnit(), requestData.getCommentText(), snTransHistRec.getTransHistMtsn()));
+                    }
+                    snProcDAO.updateSnTransHistRecord(snTransHistRec, false, userInfo.getLoginId());
+                }
+                else{
+                    response.setMessage("NO_CHANGES_MADE");
+                    response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
+                }
+            }
+            response.setSnTransHistRecord(snTransHistRec);
+        }
+        return response;   
+    }
+    
+    public GetTraceStatusInternCustSnRelHistResponseDTO getTraceElemTransactionsHistory(GetTraceStatusInternCustSnRelHistRequestDTO request) throws Exception{
+        GetTraceStatusInternCustSnRelHistResponseDTO response = new GetTraceStatusInternCustSnRelHistResponseDTO();
+        List<SnTransHistAudit> listRecords = snProcDAO.getSnTransHistAuditTrail(request.getSnsn(), request.getBusinessUnit());
+        response.setSnTransHistAuditList(listRecords);
+        return response;
+    }
+    
 }

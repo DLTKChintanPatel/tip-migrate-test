@@ -1,4 +1,4 @@
-// LINT_TAG 4B7B11B714565FE82F503A6975868C17B7E35A50BDA81762024B3691B96D1AA9
+// LINT_TAG DFE99DBE271CEC858FE53C51E13072385C4251B63DD5E35BD1B06BE85FE9F517
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -9,6 +9,8 @@ package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
+import com.fasterxml.jackson.databind.node.LongNode;
+import com.fasterxml.jackson.databind.node.ObjectNode;
 import com.google.gson.Gson;
 import com.tiptech.tipqadatamodel.dao.ConditionalFormatDAO;
 import com.tiptech.tipqadatamodel.dao.CustomElementDAO;
@@ -30,6 +32,7 @@ import com.tiptech.tipqadatamodel.domain.QOpGroup;
 import com.tiptech.tipqadatamodel.domain.QOperation;
 import com.tiptech.tipqadatamodel.domain.QTypeFields;
 import com.tiptech.tipqadatamodel.domain.SnCustomData;
+import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import com.tiptech.tipqadatamodel.dto.ChoicePairDTO;
 import com.tiptech.tipqadatamodel.dto.GNotificationCreateUpdateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.OperationCodeQueryRequestDTO;
@@ -65,6 +68,11 @@ import com.tiptech.tipqaservices.dto.NcCustomDataGetRequestDTO;
 import com.tiptech.tipqaservices.dto.NcCustomDataGetResponseDTO;
 import com.tiptech.tipqaservices.dto.NcCustomDataSaveRequestDTO;
 import com.tiptech.tipqaservices.dto.NcCustomElementDataDTO;
+import com.tiptech.tipqaservices.dto.SfeSpcDataEntryUpdateRequestDTO;
+import com.tiptech.tipqaservices.dto.SfeSpcDataEntryUpdateResponseDTO;
+import com.tiptech.tipqaservices.dto.SpcSfeCommCritUpdateRequestDTO;
+import com.tiptech.tipqaservices.dto.SpcSfeCommCritUpdateResponseDTO;
+import com.tiptech.tipqaservices.dto.SpcSfeCommCritValidationDTO;
 import java.sql.Clob;
 import java.sql.SQLException;
 import java.util.ArrayList;
@@ -87,6 +95,8 @@ import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Scope;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
+import static java.util.Objects.isNull;
 
 
 @Service(value = "CustomDataCaptureService")
@@ -127,6 +137,9 @@ public class CustomDataCaptureService {
     
     @Autowired
     private UtilDAO utilDAO;
+    
+    @Autowired
+    private SpcService spcService;
     
     @Autowired
     private ZGlobalIdDAO zGlobalIdDAO;
@@ -620,17 +633,71 @@ public class CustomDataCaptureService {
         return response;
     }
     
+    @Transactional
     public void saveElement(CustomElementCreateRequestDTO request, CustomElementCreateResponseDTO response) throws SQLException {
+        Session session = sessionFactory.getCurrentSession();
+        saveElement(session, request, response);
+    }
+    
+    public void saveElement(Session session, CustomElementCreateRequestDTO request, CustomElementCreateResponseDTO response) throws SQLException {
         if(request.getGUiElementsPk() == 0){//Create
-            List<GUiElements> customElements = customElementDao.findCustomElements(request.getLabel(), request.getElementType(), request.getBusinessUnit(), request.getAppliesToOperation(), request.getAppliesToNc(), request.getAppliesToRi(), request.getAppliesToIp(), request.getAppliesToCh());
+            List<GUiElements> customElements = customElementDao.findCustomElements(session, request.getLabel(), request.getElementType(), request.getBusinessUnit(), request.getAppliesToOperation(), request.getAppliesToNc(), request.getAppliesToRi(), request.getAppliesToIp(), request.getAppliesToCh());
             if(!customElements.isEmpty()) {
                 response.setMessage("DUPLICATE_DATA_SEGMENT_ALREADY_EXIST");
             } else {
-                this.createNewElement(request, response);
+                this.createNewElement(session, request, response);
             }
         }else{//Update
-            this.updateElement(request, response);
+            this.updateElement(session, request, response);
         }
+    }
+    
+    @Transactional
+    public SfeSpcDataEntryUpdateResponseDTO updateSaveSfeSpcDataEntry(SfeSpcDataEntryUpdateRequestDTO req) throws Exception {
+        Session session = sessionFactory.getCurrentSession();
+        SfeSpcDataEntryUpdateResponseDTO response = new SfeSpcDataEntryUpdateResponseDTO();
+        SpcSfeCommCritValidationDTO validationReq = new SpcSfeCommCritValidationDTO();
+        BeanUtils.copyProperties(req, validationReq);
+        BaseDTO validationResponse = spcService.validateSfeCommCrit(session, validationReq, req.isIsNew());
+        if(!isNull(validationResponse.getMessage())) {
+            BeanUtils.copyProperties(validationResponse, response);
+            return response;
+        }
+        CustomElementCreateRequestDTO customElementCreateReq = new CustomElementCreateRequestDTO();
+        CustomElementCreateResponseDTO customElementCreateResponse = new CustomElementCreateResponseDTO();
+        BeanUtils.copyProperties(req, customElementCreateReq);
+        customElementCreateReq.setNonUpdateRevision(false);
+        saveElement(customElementCreateReq, customElementCreateResponse);
+        if(!isNull(customElementCreateResponse.getMessage())) {
+            BeanUtils.copyProperties(customElementCreateResponse, response);
+            return response;
+        }
+        SpcSfeCommCritUpdateRequestDTO insertReq = new SpcSfeCommCritUpdateRequestDTO();
+        BeanUtils.copyProperties(req, insertReq);
+        SpcSfeCommCritUpdateResponseDTO insertResponse = spcService.updateSaveSfeSpcComCriteria(session, insertReq);
+        if(!isNull(insertResponse.getMessage())) {
+            BeanUtils.copyProperties(insertResponse, response);
+            return response;
+        }
+        ObjectMapper mapper = new ObjectMapper();
+        ObjectNode root = (ObjectNode)mapper.readTree(req.getAttributes());
+        root.set("spcCritSn", new LongNode(insertResponse.getCritSn()));
+        customElementCreateReq = new CustomElementCreateRequestDTO();
+        customElementCreateResponse = new CustomElementCreateResponseDTO();
+        req.setAttributes(root.toString());
+        BeanUtils.copyProperties(req, customElementCreateReq);
+        customElementCreateReq.setNonUpdateRevision(true);
+        if(customElementCreateReq.getGUiElementsPk() == 0) {
+            List<GUiElements> customElements = customElementDao.findCustomElements(session, customElementCreateReq.getLabel(), customElementCreateReq.getElementType(), customElementCreateReq.getBusinessUnit(), customElementCreateReq.getAppliesToOperation(), customElementCreateReq.getAppliesToNc(), customElementCreateReq.getAppliesToRi(), customElementCreateReq.getAppliesToIp(), customElementCreateReq.getAppliesToCh());
+            if(customElements.size() > 0) {
+                customElementCreateReq.setGUiElementsPk(customElements.get(0).getGUiElementsPk());
+                customElementCreateReq.setRevision(customElements.get(0).getRevision());
+                customElementCreateReq.setElementId(customElements.get(0).getElementId());
+            }
+        }
+        saveElement(customElementCreateReq, customElementCreateResponse);
+        BeanUtils.copyProperties(customElementCreateResponse, response);
+        return response;
     }
     
     //For ShopData
@@ -695,26 +762,39 @@ public class CustomDataCaptureService {
         response.setSuccess(success);
         return response;
     }
-       
+    
+    @Transactional
     public void createNewElement(CustomElementCreateRequestDTO request, CustomElementCreateResponseDTO response) throws SQLException{
+        createNewElement(sessionFactory.getCurrentSession(), request, response);
+    }
+    
+    public void createNewElement(Session session, CustomElementCreateRequestDTO request, CustomElementCreateResponseDTO response) throws SQLException{
         GUiElements uiElement = new GUiElements();
         this.initializeCustomElement(uiElement, request);
         uiElement.setRevision(1);
-        boolean success = customElementDao.createCustomElement(uiElement, request.getAttributes());
+        boolean success = customElementDao.createCustomElement(session, uiElement, request.getAttributes());
         CustomElementDTO elementDto = new CustomElementDTO();
         PropertyHelper.copyProperties(uiElement, elementDto);
         response.setElement(elementDto);
         response.setSuccess(success);
     }
     
+    @Transactional
     public void updateElement(CustomElementCreateRequestDTO request, CustomElementCreateResponseDTO response) throws SQLException{
-        GUiElements oldUiElement = customElementDao.getUiElementByPk(request.getGUiElementsPk());   
+        updateElement(sessionFactory.getCurrentSession(), request, response);
+    }
+    
+    public void updateElement(Session session, CustomElementCreateRequestDTO request, CustomElementCreateResponseDTO response) throws SQLException{
+        GUiElements oldUiElement = customElementDao.getUiElementByPk(session, request.getGUiElementsPk());   
         //Create new element with updated data
-        GUiElements uiElement = new GUiElements();
+        //GUiElements uiElement = new GUiElements();
+        GUiElements uiElement = oldUiElement;
         this.initializeCustomElement(uiElement, request);
-        uiElement.setElementId(oldUiElement.getElementId());
-        uiElement.setRevision(oldUiElement.getRevision()+1);
-        boolean success = customElementDao.createCustomElement(uiElement, request.getAttributes());
+        //uiElement.setElementId(oldUiElement.getElementId());
+        if(!request.isNonUpdateRevision()) {
+            uiElement.setRevision(oldUiElement.getRevision()+1);
+        }
+        boolean success = customElementDao.createCustomElement(session, uiElement, request.getAttributes());
         CustomElementDTO elementDto = new CustomElementDTO();
         PropertyHelper.copyProperties(uiElement, elementDto);
         response.setElement(elementDto);

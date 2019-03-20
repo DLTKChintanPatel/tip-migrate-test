@@ -1,4 +1,4 @@
-// LINT_TAG 5C2C5BBC5B97EAC3FDB94C0DF3A206C5E923F40CD9CFFFB1C88CF5A4396E7EBE
+// LINT_TAG 9821BB9E9940A147A9C78725D54FBB21E9BA8EC920B7BCDE5F9BF5448A56BADB
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -917,19 +917,17 @@ public class LookupService {
         }
         
         List<GOperation> operations = operationDAO.getOperationCodes(opRequest, businessUnits);
-        if(req.getAppliesTo() != null && !req.getAppliesTo().isEmpty()){
-            if(req.getAppliesTo().get(0).equals("APPLIES_TO_SN")){
-                SnPwadmin snPwadmin = securityDAO.getPwadmin(userInfo.getSecurityGroups(), userInfo.getBusinessUnit(), SnPwadmin.class);
-                if(snPwadmin.getAllowLimitOpcodeConfigs().equals("F") ){
-                    List<GOperation> filteredList = new ArrayList<>();
-                    for(GOperation opRecord:  operations){
-                        if(opRecord.getLimitConfigAccess().equals("F") ){
-                            filteredList.add(opRecord);
-                        } 
+        if(req.getAppliesTo() != null && !req.getAppliesTo().isEmpty() && req.getAppliesTo().get(0).equals("APPLIES_TO_SN")){
+            SnPwadmin snPwadmin = securityDAO.getPwadmin(userInfo.getSecurityGroups(), userInfo.getBusinessUnit(), SnPwadmin.class);
+            if (snPwadmin.getAllowLimitOpcodeConfigs().equals("F")) {
+                List<GOperation> filteredList = new ArrayList<>();
+                for (GOperation opRecord : operations) {
+                    if (opRecord.getLimitConfigAccess().equals("F")) {
+                        filteredList.add(opRecord);
                     }
-                    response.setOperationList(filteredList);
-                    return response;
                 }
+                response.setOperationList(filteredList);
+                return response;
             }
         }
         

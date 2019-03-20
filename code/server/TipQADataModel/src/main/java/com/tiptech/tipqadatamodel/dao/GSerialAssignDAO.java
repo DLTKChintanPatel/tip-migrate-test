@@ -1,4 +1,4 @@
-// LINT_TAG 69FD42B91040D22D6651092DB835104624F196E69E1CB50DD16455D5567CAD60
+// LINT_TAG E12042C5C618039B99506BC5C564CE4B9B543108BA45BB355D9D638D826BDE02
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -613,7 +613,7 @@ public class GSerialAssignDAO {
     public TraceElemTransactionsQueryResponseDTO getTraceElemTransactionsQueryResult(String businessUnit, List<String> businessUnitList, String serialnum, String dateCode, String lotCode, String heatCode, String traceCode, String partNumber, String operator, String operation, Long stepOrder, Long subStepOrder,
                                     String opControlInsp, String opControlManuf, String opControlOsp, String nextOperationCode, Long nextOpStepOrder, Long nextOpSubStepOrder, Long snsn, Date opDatetimeFrom, Date opDatetimeTo, Long defectQty, String designate, String component, String supplier, String siteCode,
                                     String workOrder, String prevWorkOrder, String partRev, String inspectPartRev, String workCenter, String factoryCode, String locateCode, String priority, String workOrderStatus, String project, String routeTempUsed, Long routeTempRev, String planner, Date dateReleasedFrom, Date dateReleasedTo,
-                                    Date schedCompDateFrom, Date schedCompDateTo, String rStatus, String toolNumber, String ncNumber, String operatorResp, Long queueHours){
+                                    Date schedCompDateFrom, Date schedCompDateTo, String rStatus, String toolNumber, String ncNumber, String operatorResp, Long queueHours, String loginId, String checkProjectAccess){
         
         Session session = sessionFactory.getCurrentSession();
         StringBuilder sql = new StringBuilder( 2048 );
@@ -909,6 +909,9 @@ public class GSerialAssignDAO {
            sql.append(" AND (SN_TRANS_HIST.QUE_TIME_HRS = :queueHours) \n");
         }
 
+        if("T".equals(checkProjectAccess)){
+            sql.append(projectAccess.createProjectSQL("G_WORK_ORDERS.PROJECT", loginId, businessUnit, true));
+        }
         sql.append(" AND (SN_TRANS_HIST.BUSINESS_UNIT = :businessUnit) \n");
         sql.append(" AND (SN_TRANS_HIST.R_STATUS = :rStatus) ORDER BY SN_TRANS_HIST.SERIALNUM,\n" +
                     "         SN_TRANS_HIST.PART_NUMBER,\n" +

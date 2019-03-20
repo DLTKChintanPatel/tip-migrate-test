@@ -1,4 +1,4 @@
-// LINT_TAG 39C9C38F61EAEF74290423F59636861124978848904E55B4692905F8A42FBD82
+// LINT_TAG 7EA3D1D50CCB46FC4E438F108D9B2C6D7ADFCEEC6FF7BA5DDDFCDC467CB04BA9
 package com.tiptech.tipqaweb.controller;
 
 import com.tiptech.tipqadatamodel.dto.OpenNcSnListRequestDTO;
@@ -43,6 +43,7 @@ import com.tiptech.tipqaservices.dto.GetTraceStatusInternCustSnRelHistRequestDTO
 import com.tiptech.tipqaservices.dto.GetTraceStatusInternCustSnRelHistResponseDTO;
 import com.tiptech.tipqaservices.dto.InternalCustSerialNumRelQueryRequestDTO;
 import com.tiptech.tipqaservices.dto.InternalCustSerialNumRelUpdateRequestDTO;
+import com.tiptech.tipqaservices.dto.SnTransHistUpdateDelRequestDTO;
 import com.tiptech.tipqaservices.dto.TraceElemTransactionsQueryRequestDTO;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -424,6 +425,38 @@ public class TestInspectController {
             }
         } catch (Exception e) {
             response = new TraceElemTransactionsQueryResponseDTO();
+            logger.error(e.getMessage(), e);
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "sn/updateDelTraceElemTransactions", method = RequestMethod.PUT)
+    public @ResponseBody
+    SnTransHistUpdateDelRequestDTO updateDelTraceElemTransactions(@RequestBody SnTransHistUpdateDelRequestDTO request) {
+        SnTransHistUpdateDelRequestDTO response = null;
+        try {
+            if (request != null && request.validate()) {
+                response = testInspectService.updateDelTraceElementTransactionsRecord(request);
+            }
+        } catch (Exception e) {
+            response = new SnTransHistUpdateDelRequestDTO();
+            logger.error(e.getMessage(), e);
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "sn/getTraceElementTransactionsAuditTrail", method = RequestMethod.PUT)
+    public @ResponseBody
+    GetTraceStatusInternCustSnRelHistResponseDTO getTraceElementTransactionsAuditTrail(@RequestBody GetTraceStatusInternCustSnRelHistRequestDTO request) {
+        GetTraceStatusInternCustSnRelHistResponseDTO response = null;
+        try {
+            if (request != null && request.validate()) {
+                response = testInspectService.getTraceElemTransactionsHistory(request);
+            }
+        } catch (Exception e) {
+            response = new GetTraceStatusInternCustSnRelHistResponseDTO();
             logger.error(e.getMessage(), e);
             response.setMessage(e.getMessage());
         }

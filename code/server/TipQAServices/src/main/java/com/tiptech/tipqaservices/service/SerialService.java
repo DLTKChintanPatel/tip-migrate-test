@@ -1,3 +1,4 @@
+// LINT_TAG B8098A153737983890219882B0DF9B1E11031E0E04438137E2B518A6F98E9397
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
@@ -184,11 +185,9 @@ public class SerialService {
             }
             //
             IpTransact it = inspectionDAO.getLastIpTransact( buList, partList, serialNum );
-            if ( it != null ) {
-                if ( "S".equals( it.getMrpStatus() ) ) {
-                    response.add( serialNum );
-                    continue;
-                }
+            if ( it != null && "S".equals( it.getMrpStatus() ) ) {
+                response.add(serialNum);
+                continue;
             }
             //
             RiTransact rt = riTransactDAO.getLastRiTransact( buList, partList, serialNum );
@@ -221,7 +220,7 @@ public class SerialService {
         GSerialAssignAudit serialAssignAudit = new GSerialAssignAudit();
         BeanUtils.copyProperties( serialAssignAudit, serialAssign );
         gSerialAssignDAO.updateGSerialAssign( serialAssign );
-        gSerialAssignDAO.addGSerialAssignAudit( serialAssignAudit );
+//        gSerialAssignDAO.addGSerialAssignAudit( serialAssignAudit );
 
         response.setSerialAssign( serialAssign );
         return response;
@@ -249,7 +248,6 @@ public class SerialService {
             businessUnit = userInfo.getBusinessUnit();
         }
         GBusinessUnit bu = businessUnitDAO.getGBusinessUnit( businessUnit );
-        StringBuilder sb = new StringBuilder( 100 );
         if ( bu != null && "T".equals( bu.getActivateSnSpecialChars() ) ) {
             String sc = bu.getSpecialCharacters();
             if ( org.apache.commons.lang.StringUtils.isNotEmpty( sc ) ) {

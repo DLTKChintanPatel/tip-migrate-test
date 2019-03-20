@@ -1,4 +1,4 @@
-// LINT_TAG 1AAE142488879F821FEFAF3BDADC223651FDBA9210B2208C30BD815CA1C883D3
+// LINT_TAG E3E8C061290711E6899868D645CFF890637BA48B3ABD0E38DB0AF983F1FB0DE5
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -34,6 +34,8 @@ import com.tiptech.tipqaservices.dto.NcCustomDataGetResponseDTO;
 import com.tiptech.tipqaservices.dto.NcCustomDataSaveRequestDTO;
 import com.tiptech.tipqaservices.service.CustomDataCaptureService;
 import com.tiptech.tipqadatamodel.aspect.Loggable;
+import com.tiptech.tipqaservices.dto.SfeSpcDataEntryUpdateRequestDTO;
+import com.tiptech.tipqaservices.dto.SfeSpcDataEntryUpdateResponseDTO;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -225,6 +227,21 @@ public class CustomDataCaptureController {
             }
         } catch (Exception e) {
             response = new CustomElementCreateResponseDTO();
+            logger.error(e.getMessage(), e);
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "/dataCapture/updateSaveSfeSpcDataEntry", method = RequestMethod.PUT)
+    public SfeSpcDataEntryUpdateResponseDTO updateSaveSfeSpcDataEntry(@RequestBody SfeSpcDataEntryUpdateRequestDTO request) {
+        SfeSpcDataEntryUpdateResponseDTO response = new SfeSpcDataEntryUpdateResponseDTO();
+        try {
+            if(request != null && request.validate()){
+                response = customDataCaptureService.updateSaveSfeSpcDataEntry(request);
+            }
+        } catch (Exception e) {
+            response = new SfeSpcDataEntryUpdateResponseDTO();
             logger.error(e.getMessage(), e);
             response.setMessage(e.getMessage());
         }

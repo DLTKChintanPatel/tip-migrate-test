@@ -1,4 +1,4 @@
-// LINT_TAG 5D5239CA37CBDB5E81A4A724E6DD5E6DB12CE19976572EAD5F2BB1D4A96D2C9D
+// LINT_TAG 8FF812EAE7905753C4D0A7CDB7D9D4D80D28164C7C1AC2C7178FC646E6CAE1F
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -26,7 +26,6 @@ import com.tiptech.tipqadatamodel.dto.TraceElementQueryResponseObj;
 import com.tiptech.tipqadatamodel.dto.TraceElementStatusQueryResponseDTO;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
-import com.tiptech.tipqadatamodel.util.StringHelper;
 import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
 import java.math.BigDecimal;
 import java.util.ArrayList;
@@ -91,7 +90,7 @@ public class SnProcDAO extends BaseDAO {
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria( SnTransCurr.class );
 
-        if ( !StringHelper.isNullorEmpty( serialnum ) ) {
+        if ( !isNullorEmpty( serialnum ) ) {
             cr.add( Restrictions.eq( "serialnum", serialnum ) );
             if ( Objects.equals( dfltReAsgnOpcde, aRequest.getOperationCode() ) ) {
                 cr.add( Restrictions.eq( "partNumber", aRequest.getComponentPart() ) );
@@ -99,26 +98,26 @@ public class SnProcDAO extends BaseDAO {
                 cr.add( Restrictions.eq( "partNumber", aRequest.getPartNumber() ) );
             }
         } else {
-            if ( !StringHelper.isNullorEmpty( aRequest.getWorkOrder() ) ) {
+            if ( !isNullorEmpty( aRequest.getWorkOrder() ) ) {
                 cr.add( Restrictions.eq( "workOrder", aRequest.getWorkOrder() ) );
             } else {
                 cr.add( Restrictions.or( Restrictions.isNull( "workOrder" ), Restrictions.eq( "workOrder", "" ) ) );
-                if ( !StringHelper.isNullorEmpty( aRequest.getHeatCode() ) ) {
+                if ( !isNullorEmpty( aRequest.getHeatCode() ) ) {
                     cr.add( Restrictions.eq( "heatCode", aRequest.getHeatCode() ) );
                 } else {
                     cr.add( Restrictions.or( Restrictions.isNull( "heatCode" ), Restrictions.eq( "heatCode", "" ) ) );
                 }
-                if ( !StringHelper.isNullorEmpty( aRequest.getDateCode() ) ) {
+                if ( !isNullorEmpty( aRequest.getDateCode() ) ) {
                     cr.add( Restrictions.eq( "dateCode", aRequest.getHeatCode() ) );
                 } else {
                     cr.add( Restrictions.or( Restrictions.isNull( "dateCode" ), Restrictions.eq( "dateCode", "" ) ) );
                 }
-                if ( !StringHelper.isNullorEmpty( aRequest.getLotCode() ) ) {
+                if ( !isNullorEmpty( aRequest.getLotCode() ) ) {
                     cr.add( Restrictions.eq( "lotCode", aRequest.getLotCode() ) );
                 } else {
                     cr.add( Restrictions.or( Restrictions.isNull( "lotCode" ), Restrictions.eq( "lotCode", "" ) ) );
                 }
-                if ( !StringHelper.isNullorEmpty( aRequest.getTraceCode() ) ) {
+                if ( !isNullorEmpty( aRequest.getTraceCode() ) ) {
                     cr.add( Restrictions.eq( "traceCode", aRequest.getTraceCode() ) );
                 } else {
                     cr.add( Restrictions.or( Restrictions.isNull( "traceCode" ), Restrictions.eq( "traceCode", "" ) ) );
@@ -373,7 +372,7 @@ public class SnProcDAO extends BaseDAO {
         String workOrder;
         long revision = 0;
 
-        if ( StringHelper.isNullorEmpty( overrideWorkOrder ) ) {
+        if ( isNullorEmpty( overrideWorkOrder ) ) {
             workOrder = aRequest.getWorkOrder();
         } else {
             workOrder = overrideWorkOrder;
@@ -463,7 +462,7 @@ public class SnProcDAO extends BaseDAO {
         StringBuilder sql = new StringBuilder( 200 );
         sql.append( "SELECT Count(*) as TotalCount FROM G_SERIAL_ASSIGN " );
         sql.append( "where (WORK_ORDER = :WORK_ORDER) and (PART_NUMBER = :PART_NUMBER) " );
-        if ( !StringHelper.isNullorEmpty( dfltUnAsgnOpCde ) ) {
+        if ( !isNullorEmpty( dfltUnAsgnOpCde ) ) {
             sql.append( "AND LAST_OPERATION = :LAST_OPERATION " );
         }
         sql.append( " and (BUSINESS_UNIT = :BUSINESS_UNIT) " );
@@ -471,7 +470,7 @@ public class SnProcDAO extends BaseDAO {
         SQLQuery query = session.createSQLQuery( sql.toString() );
         query.setParameter( "WORK_ORDER", aRequest.getWorkOrder() );
         query.setParameter( "PART_NUMBER", aRequest.getPartNumber() );
-        if ( !StringHelper.isNullorEmpty( dfltUnAsgnOpCde ) ) {
+        if ( !isNullorEmpty( dfltUnAsgnOpCde ) ) {
             query.setParameter( "LAST_OPERATION", dfltUnAsgnOpCde );
         }
         query.setParameter( "BUSINESS_UNIT", aRequest.getBusinessUnit() );
@@ -832,7 +831,7 @@ public class SnProcDAO extends BaseDAO {
         }
 
         for ( GSerialAssignDTO serialAssignment : request ) {
-            if ( "N".equals( snSetup.getCustSnValidate() ) && StringHelper.isNullorEmpty( serialAssignment.getCustSerialNumber() ) ) {
+            if ( "N".equals( snSetup.getCustSnValidate() ) && isNullorEmpty( serialAssignment.getCustSerialNumber() ) ) {
                 continue;
             }
 
@@ -1549,6 +1548,52 @@ public class SnProcDAO extends BaseDAO {
         ca.add(Restrictions.eq("snsn", snsn));
         ca.addOrder(Order.desc("revision"));
         List<SnTransCurrAudit> records = ca.list();
+        return records;
+    }
+    
+    public SnTransHist getSnTransHistRecord(long snsn, String businessUnit){
+        Session session = sessionFactory.getCurrentSession();
+        Criteria ca = session.createCriteria(SnTransHist.class);
+        ca.add(Restrictions.eq("businessUnit", businessUnit));
+        ca.add(Restrictions.eq("snsn", snsn));
+        SnTransHist record = (SnTransHist) ca.uniqueResult();
+        return record;
+    }
+    
+    public void updateSnTransHistRecord ( SnTransHist snTransHist, boolean isDelete, String whoModified ) throws Exception {
+        Transaction tx = null;
+        Session session = sessionFactory.openSession();
+        try {
+            SnTransHistAudit snTransHistAudit = new SnTransHistAudit();
+            tx = session.beginTransaction();
+            tx.setTimeout( 1000 );
+            if(isDelete){
+                snTransHist.setRStatus("I");
+            }
+            snTransHist.setWhoModified(whoModified);
+            snTransHist.setRevision(snTransHist.getRevision() + 1);
+            snTransHist.setDateModified(dateUtils.getCurrentDBDate());
+            PropertyHelper.copyProperties( snTransHist, snTransHistAudit );
+            session.update(snTransHist);
+            session.save(snTransHistAudit);
+            tx.commit();
+            session.close();
+        } catch ( Exception e ) {
+            if ( tx != null ) {
+                tx.rollback();
+            }
+            session.close();
+            throw e;
+        }
+    }
+    
+    public List<SnTransHistAudit> getSnTransHistAuditTrail(long snsn, String businessUnit){
+        Session session = sessionFactory.getCurrentSession();
+        Criteria ca = session.createCriteria(SnTransHistAudit.class);
+        ca.add(Restrictions.eq("businessUnit", businessUnit));
+        ca.add(Restrictions.eq("snsn", snsn));
+        ca.addOrder(Order.desc("revision"));
+        List<SnTransHistAudit> records = ca.list();
         return records;
     }
     

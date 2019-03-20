@@ -1,4 +1,4 @@
-// LINT_TAG 5E39B5A65608979F8A63E708059CC1FC3AC07DD3F401EC44206C44021829C58A
+// LINT_TAG 310347CD142FE9CAB6B3AB1ABE0252AC89078419FBD32B85BBC647980F40DDF3
 package com.tiptech.tipqadatamodel.dto;
 
 import java.math.BigDecimal;
@@ -42,6 +42,7 @@ public class SpcCriteriaDTO {
     private long spcCriteriaPk;
     private long spcCriteriaExtPk;
     private String critType; // "S" for specific criteria, "C" for common criteria
+    private String method; // "%" for percentage, "FIXED" for fixed sample size
 
     public long getSpcCriteriaPk() {
         return spcCriteriaPk;
@@ -329,6 +330,14 @@ public class SpcCriteriaDTO {
 
     public void setCritType(String critType) {
         this.critType = critType;
+    }
+
+    public String getMethod() {
+        return method;
+    }
+
+    public void setMethod(String method) {
+        this.method = method;
     }
 
 }
