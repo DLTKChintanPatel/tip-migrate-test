@@ -1,4 +1,4 @@
-// LINT_TAG 98ED822BC5312F4E3426A9C38ED465D94767F15FFFE9DB6E69954257BF232B7
+// LINT_TAG 7B9D89748251D49A927C883EAFCDF6CFDD1F7ABFDFDE0EB93B880F29EAB1392B
 'use strict';
 import $log from 'hlog';
 import DataSegmentController from './../dataSegment.controller';
@@ -6,18 +6,22 @@ import GridController from './../../../grid/grid.controller';
 import { getGridInstance, getToolBarConfig, initGridStateStoring, activatePivotGrid, updatePivotGridConfig } from './../../../grid/grid.controller';
 
 class DataSegmentDetailController extends DataSegmentController {
-    constructor(dataSegmentDetailService, dataService, $state, datasegmentdomain, $stateParams, $q, $scope, $location, $timeout, datasegmentservice) {
-        super('dataSegmentDetail', dataService, datasegmentdomain, dataSegmentDetailService, $state, $stateParams, $q, $scope, $timeout, $location);
+    constructor(dataSegmentDetailService, dataService, $state, datasegmentdomain, $stateParams, $q, $scope, $location, $timeout, datasegmentservice, messageDialogBoxService) {
+        super('dataSegmentDetail', dataService, datasegmentdomain, dataSegmentDetailService, $state, $stateParams, $q, $scope, $timeout, $location, messageDialogBoxService);
         this.scope = $scope;
         this.location = $location;
         this.$state = $state;
         this.fromState = $stateParams.fromState;
         this.dataSegmentDetailService = dataSegmentDetailService;
         this.parentScope = $scope.$parent.$parent.vm;
+        this.messageDialogBoxService = messageDialogBoxService;
         this.dataSegmentService = datasegmentservice;
         this.domain = datasegmentdomain;
         this.dataSegmentHistoryGridContainer = this.enums.DATA_SEGMENT_HISTORY_GRID_CONTAINER;
         this.dataSegmentHistoryGenericName = this.enums.DATA_SEGMENT_HISTORY_GENERIC_NAME;
+        this.methods = ['%', 'F'];
+        this.methodDescs = { '%': this.vari[0].PERCENTAGE, 'F': this.vari[0].FIXED_SIZE }
+        this.methodDesc = '';
         super.activate();
         this.segmentTypeList = this.dataSegmentService.getSegmentTypeList(this.vari[0]);
         this.loadData();
@@ -50,6 +54,22 @@ class DataSegmentDetailController extends DataSegmentController {
         };
     }
 
+    methodChanged() {
+        this.methodDesc = this.segmentRecord && this.segmentRecord.method && this.methodDescs[this.segmentRecord.method] ? this.methodDescs[this.segmentRecord.method] : '';
+    }
+
+    filterSegmentTypeList() {
+        if(this.segmentRecord.appliesToOperation == 'T' &&
+           this.segmentRecord.appliesToNc != 'T' &&
+           this.segmentRecord.appliesToRi != 'T' &&
+           this.segmentRecord.appliesToIp != 'T' &&
+           this.segmentRecord.appliesToCh != 'T') {
+            return this.segmentTypeList;
+        } else {
+            return this.segmentTypeList.filter(segmentType => segmentType.id != 'spcDataEntry');
+        }
+    }
+
     setUserAccess() {
         this.screenIsViewOnly = false;
         if(this.segmentRecord && !angular.equals(this.segmentRecord, {})) {
@@ -76,9 +96,11 @@ class DataSegmentDetailController extends DataSegmentController {
             this.segmentRecord.radioGroupOptions = this.segmentRecord.radioGroupOptions && this.segmentRecord.radioGroupOptions.length > 0 ? this.segmentRecord.radioGroupOptions.join() : "";
             this.segmentRecord.dropDownOptions = this.segmentRecord.dropdownselection && this.segmentRecord.dropdownselection.length > 0 ? this.segmentRecord.dropdownselection.join() : "";
             this.updatePreviewElement();
+            this.methodChanged();
         } else {
             this.segmentRecord = {};
         }
+        this.newRecord = false;
     }
 
     updatePreviewElement() {
@@ -108,6 +130,7 @@ class DataSegmentDetailController extends DataSegmentController {
         this.segmentRecord.appliesToRi = "F";
         this.segmentRecord.appliesToIp = "F";
         this.screenIsViewOnly = false;
+        this.newRecord = true;
     }
 
     dataModified() {
@@ -153,6 +176,80 @@ class DataSegmentDetailController extends DataSegmentController {
     }
 
     addCustomElement () {
+        if(this.selectedElementType.id == 'spcDataEntry') {
+            let newElement = {};
+            newElement.moduleName = "SN";
+            newElement.guiElementsPk = this.segmentRecord.guiElementsPk;
+            newElement.loginId = this.userData.loginId;
+            newElement.elementType = this.selectedElementType.id;
+            newElement.label = this.segmentRecord.label;
+            newElement.isVisible = true;
+            newElement.canDelete = true;
+            newElement.mruCapable = this.segmentRecord.mruCapable;
+            newElement.appliesToOperation = this.segmentRecord.appliesToOperation;
+            newElement.appliesToNc = this.segmentRecord.appliesToNc;
+            newElement.appliesToCh = this.segmentRecord.appliesToCh;
+            newElement.appliesToRi = this.segmentRecord.appliesToRi;
+            newElement.appliesToIp = this.segmentRecord.appliesToIp;
+            //Prepare data to send to server-- start
+            let params = angular.copy(newElement);
+            //create clob---Start
+            let customAttributes = {};
+            customAttributes.minimum = this.segmentRecord.minimum;
+            customAttributes.target = this.segmentRecord.target;
+            customAttributes.maximum = this.segmentRecord.maximum;
+            customAttributes.method = this.segmentRecord.method;
+            customAttributes.units2 = this.segmentRecord.units2;
+            customAttributes.sampleSize = this.segmentRecord.sampleSize;
+            params.attributes = JSON.stringify(customAttributes);
+            //create clob---End
+            params.businessUnit = this.userData.businessUnit;
+            params.minimum = this.segmentRecord.minimum;
+            params.target = this.segmentRecord.target;
+            params.maximum = this.segmentRecord.maximum;
+            params.method = this.segmentRecord.method;
+            params.sampleSize = this.segmentRecord.sampleSize;
+            params.units2 = this.segmentRecord.units2;
+            params.isNew = this.newRecord;
+            this.dataSegmentDetailService.updateSaveSfeSpcDataEntry(params).then(data => {
+                if(data.message) {
+                    this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
+                        if(data.message == 'INVALID_SFE_CRIT_CODE') {
+                            setTimeout(() => { $('#label').focus(); }, 0);
+                        } else if(data.message == 'INVALID_MINIMUM') {
+                            setTimeout(() => { $('#spcMinimum').focus(); }, 0);
+                        } else if(data.message == 'INVALID_TARGET') {
+                            setTimeout(() => { $('#spcTarget').focus(); }, 0);
+                        } else if(data.message == 'INVALID_MAXIMUM') {
+                            setTimeout(() => { $('#spcMaximum').focus(); }, 0);
+                        } else if(data.message == 'INVALID_SAMPLE_SIZE') {
+                            setTimeout(() => { $('#spcSampleSize').focus(); }, 0);
+                        }
+                    });
+                } else {
+                    if (data.element) {
+                        this.segmentRecord.guiElementsPk = data.element.guiElementsPk;
+                        this.segmentRecord.dateModified = data.element.dateModified;
+                        this.segmentRecord.dateModified = data.element.dateModified;
+                        this.segmentRecord.whoModified = data.element.whoModified;
+                        this.segmentRecord.revision = data.element.revision;
+                        this.segmentRecord.spcCritSn = data.element.spcCritSn;
+                        this.domain.currentSelectedDataSegment = angular.copy(this.segmentRecord);
+                        this.newRecord = false;
+                    }
+                    this.domain.saveDataDisable = true;
+                    //Redirect to previsous state when needed
+                    if (this.redirectToState) {
+                        this.$state.go(this.redirectToState);
+                    }
+                }
+            });
+        } else {
+            this.continueCreateOrUpdateCustomElement();
+        }
+    }
+
+    continueCreateOrUpdateCustomElement () {
         let newElement = {};
         newElement.moduleName = "SN";
         newElement.guiElementsPk = this.segmentRecord.guiElementsPk;
@@ -215,11 +312,12 @@ class DataSegmentDetailController extends DataSegmentController {
                     this.segmentRecord.whoModified = data.element.whoModified;
                     this.segmentRecord.revision = data.element.revision;
                     this.domain.currentSelectedDataSegment = angular.copy(this.segmentRecord);
+                    this.newRecord = false;
                 }
                 this.domain.saveDataDisable = true;
                 //Redirect to previsous state when needed
-                if( this.redirectToState ) {
-                    this.$state.go( this.redirectToState );
+                if (this.redirectToState) {
+                    this.$state.go(this.redirectToState);
                 }
             }
         } );

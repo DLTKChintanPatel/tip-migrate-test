@@ -1,4 +1,4 @@
-// LINT_TAG 17062948D9B6624838877C172F16239DED235D179EEC86CD084360C93D638B81
+// LINT_TAG CF4F29597409ECD373701803EEE1F4661B6DD90700CF24B619B1FDF895B2915C
 'use strict';
 
 class Enums {
@@ -952,6 +952,11 @@ class Enums {
             'NULL_ALLOW': 'N',
             'DISABLED': 'D'
         };
+
+        // SPC Data Entry constants
+        this.SPC_DATA_ENTRY_LIST_CONTAINER = "spcDataEntryListContainer";
+        this.SPC_DATA_ENTRY_GENERIC_NAME = "spcDataEntryGenericName";
+
     }
 }
 

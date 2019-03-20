@@ -1,4 +1,4 @@
-// LINT_TAG 2E1671C1A4BE10386E059C6816FDA80B990EF7E7CA19BAFFBFEF663C40C09815
+// LINT_TAG 233728B0C1A71D9B4EC3773D6DD0AE154FAA4282AAD844361053C50EA816904B
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -6845,6 +6845,10 @@ class DataService {
 
     reassignDmDocument(params) {
         return this.doPut('dm/reassignDmDocument', params);
+    }
+
+    updateSaveSfeSpcDataEntry(params) {
+        return this.doPut('dataCapture/updateSaveSfeSpcDataEntry', params);
     }
 
     static factory($q, $http, restService) {

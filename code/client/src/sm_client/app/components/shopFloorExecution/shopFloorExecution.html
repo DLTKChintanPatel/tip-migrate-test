@@ -701,6 +701,21 @@
     </div>
 </div>
 
+<!-- Custome data Warning Model -->
+<div class="modal3" id="viewSpcPastResultsWarningMessYesNo" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-body" style="white-space:pre-line;">
+                {{vm.vari[0].INSPECTION_NOT_COMPLETE_SPC_WILL_NOT_INCLUDE_DATA}}
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-primary" data-dismiss="modal" ng-click="vm.actuallyViewSpcPastResults()">{{vm.vari[0].YES}}</button>
+                <button type="button" class="btn btn-primary" data-dismiss="modal">{{vm.vari[0].NO}}</button>
+            </div>
+        </div>
+    </div>
+</div>
+
 <!-- Work Order Find Form -->
 <tipworkorderfindform lang="vm.vari[0]" pagescope="vm" ></tipworkorderfindform>
 
@@ -1066,3 +1081,4 @@
 <tipzoommemoform lang='vm.vari[0]' pagescope='vm' style="z-index: 1080;"></tipzoommemoform>
 <tipsfeclock lang='vm.vari[0]' pagescope='vm' style="z-index: 1080;"></tipsfeclock>
 <tipassetnumberfindform lang="vm.vari[0]" pagescope="vm"></tipassetnumberfindform>
+<tipspcpastresultsdetails lang='vm.vari[0]' pagescope='vm'></tipspcpastresultsdetails>

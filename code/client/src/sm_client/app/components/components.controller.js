@@ -1,4 +1,4 @@
-// LINT_TAG 1C2A46895F05770C350E2CB5082F41D490600C6083BE14E1AF91F887F8B6070B
+// LINT_TAG 1B2A2C1CB1BE02259C8D52754367836CDC816F4B04FAC8B06CCD81F251D416B2
 /**
  * Base controller class
  */
@@ -619,9 +619,9 @@ class ComponentController {
                         this[element.startSessionEventName](id);
                     };
                 }
-                if (element.submitDataEventName) {
-                    element.submitDataEvent = (id) => {
-                        this[element.submitDataEventName](id);
+                if (element.viewPastResultsEventName) {
+                    element.viewPastResultsEvent = (id) => {
+                        this[element.viewPastResultsEventName](id);
                     };
                 }
             });

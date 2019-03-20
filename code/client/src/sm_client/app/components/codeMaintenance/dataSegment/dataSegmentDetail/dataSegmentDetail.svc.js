@@ -1,4 +1,4 @@
-// LINT_TAG E5E9F947E741B0F6FFA422A6961A8E7E0E114FCB5B140954CD97DC41AEE14CBB
+// LINT_TAG C3D2393F2BF374BEB0F8DF014153777A2C7771E0E54A8AF85A1BF995E4615DB8
 'use strict';
 
 class dataSegmentDetailService {
@@ -8,6 +8,10 @@ class dataSegmentDetailService {
 
     customElementAuditTrail( params ) {
         return this.dataService.customElementAuditTrail( params ).then( result => result.data );
+    }
+    
+    updateSaveSfeSpcDataEntry (params) {
+        return this.dataService.updateSaveSfeSpcDataEntry(params).then(result => result.data);
     }
 
     getHistoryGridColumns (lang, segmentTypeList) {

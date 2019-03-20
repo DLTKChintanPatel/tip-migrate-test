@@ -1,4 +1,4 @@
-// LINT_TAG 5BD14D61D79A0A20A9A9D0B9626579813FBA8C2E52A605C0D93FF9B71FB06612
+// LINT_TAG C1C7C6A64C6C27E69F932BB706967E6B72F6C045A7F0D663F972CC0AF0CE2C4D
 'use strict';
 import angular from 'angular';
 import 'angular-ui-router';
@@ -9,9 +9,10 @@ import * as dx from 'DevExpress';
 import Grid from './../../../grid/grid';
 import dataSegmentDetailComponent from './dataSegmentDetail.component';
 import dataSegmentDetailService from './dataSegmentDetail.svc';
+import messageDialogBox from '../../../messageDialogBox/messageDialogBox';
 
 let dataSegmentDetail = angular.module('dataSegmentDetail', [
-	'ui.router','dx','ngSanitize','app.common', 'grid'
+	'ui.router','dx','ngSanitize','app.common', 'grid', messageDialogBox.name
 ])
     .config(($stateProvider, $urlRouterProvider)=>{
         $urlRouterProvider.otherwise('/');

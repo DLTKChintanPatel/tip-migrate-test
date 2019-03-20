@@ -112,34 +112,80 @@
  	</div>
 </div>
 <div ng-if="vm.element.elementType == 'spcDataEntry'" ng-show="vm.element.isVisible">
-	<label>{{vm.lang[vm.element.displayLabelID] || vm.element.label}}</label><span ng-show="vm.element.isRequired" class="required">*</span>
-	<div class="row has-feedback">
-		<div class="row" style="margin-bottom: 5px;">
-			<div class="col-sm-12">
-				<input id="{{vm.element.id}}+'input1'" type="number" placeholder="{{vm.lang.DATA}}" ng-click="vm.element.ngClickEvent(vm.element)" maxlength="{{vm.element.maxlength}}" ng-model="vm.element.measure" ng-attr-title="{{vm.element.measure}}" class="form-control col-md-6 {{vm.element.cssClass}}" ng-class="{'required-field': vm.element.drawRedBorder}" ng-change="vm.element.ngChangeEvent()" ng-blur="vm.element.ngBlurEvent()" ng-disabled="vm.element.isReadOnly || vm.element.currentSessionSn === undefined" ng-enter="vm.element.ngEnterEvent()"/>
+	<div class="col-sm-12">
+		<div class="row">
+			<div class="col-sm-6">
+				<div class="equal-margin">
+					<label class="wrap-lable1" style="width:100px;" ng-attr-title="{{vm.lang.SEGMENT_NAME}}">{{vm.lang.SEGMENT_NAME}}</label>
+					<input type="text" class="form-control" style="width:100px;" ng-model="vm.element.label" ng-disabled="true">
+				</div>
+			</div>
+			<div class="col-sm-6">
+				<div class="equal-margin">
+					<label class="wrap-lable1" style="width:100px;" ng-attr-title="{{vm.lang.CRITERIA_CODE_SEQUENCE}}">{{vm.lang.CRITERIA_CODE_SEQUENCE}}</label>
+					<input type="text" class="form-control" style="width:100px;" ng-model="vm.element.spcCritSn" ng-disabled="true">
+				</div>
 			</div>
 		</div>
 		<div class="row">
-			<div class="col-sm-6"><label>{{vm.lang.SPC_CRITERION}}</label></div>
-			<div class="col-sm-6"><label ng-show="vm.element.currentSessionSn === undefined">{{vm.lang.SPC_SAMPLE_SIZE}}</label><label ng-show="vm.element.currentSessionSn !== undefined">{{vm.lang.SPC_SAMPLES_LEFT}}</label></div>
-		</div>
-		<div class="row" style="margin-bottom: 5px;">
-			<div class="col-sm-6"><input id="{{vm.element.id}}+'input2'" type="number" min="1" step="1" ng-model="vm.element.critSn" class="form-control col-md-6 {{vm.element.cssClass}}" style="width: 100px;" ng-disabled="vm.element.currentSessionSn !== undefined"/></div>
 			<div class="col-sm-6">
-				<input id="{{vm.element.id}}+'input2'" type="number" min="1" step="1" ng-model="vm.element.sampleSize" class="form-control col-md-6 {{vm.element.cssClass}}" style="width: 100px;" ng-show="vm.element.currentSessionSn === undefined"/>
-				<input id="{{vm.element.id}}+'display1'" type="number" ng-model="vm.element.samplesLeft" class="form-control col-md-6 {{vm.element.cssClass}}" style="width: 100px;" ng-show="vm.element.currentSessionSn !== undefined" readonly/>
+				<div class="equal-margin">
+					<label class="wrap-lable1" style="width:100px;" ng-attr-title="{{vm.lang.SAMPLE_METHOD}}">{{vm.lang.SAMPLE_METHOD}}</label>
+					<input type="text" class="form-control" style="width:100px;" ng-model="vm.element.methodDesc" ng-disabled="true">
+				</div>
+				<div class="equal-margin">
+					<label class="wrap-lable1" style="width:100px;" ng-attr-title="{{vm.lang.MINIMUM}}">{{vm.lang.MINIMUM}}</label>
+					<input type="text" class="form-control" style="width:100px;" ng-model="vm.element.minimum" ng-disabled="true">
+				</div>
+				<div class="equal-margin">
+					<label class="wrap-lable1" style="width:100px;" ng-attr-title="{{vm.lang.TARGET_}}">{{vm.lang.TARGET_}}</label>
+					<input type="text" class="form-control" style="width:100px;" ng-model="vm.element.target" ng-disabled="true">
+				</div>
+				<div class="equal-margin">
+					<label class="wrap-lable1" style="width:100px;" ng-attr-title="{{vm.lang.MAXIMUM}}">{{vm.lang.MAXIMUM}}</label>
+					<input type="text" class="form-control" style="width:100px;" ng-model="vm.element.maximum" ng-disabled="true">
+				</div>
+			</div>
+			<div class="col-sm-6"></div>
+				<div class="equal-margin">
+					<label class="wrap-lable1" style="width:100px;" ng-attr-title="{{vm.lang.SAMPLE_SIZE}}">{{vm.lang.SAMPLE_SIZE}}</label>
+					<input type="text" class="form-control" style="width:100px;" ng-model="vm.element.sampleQty" ng-disabled="true">
+				</div>
+				<div class="equal-margin">
+					<label class="wrap-lable1" style="width:100px;" ng-attr-title="{{vm.lang.SAMPLE_QUANTITY}}">{{vm.lang.SAMPLE_QUANTITY}}</label>
+					<input type="text" class="form-control" style="width:100px;" style="width:100px;" ng-model="vm.element.sampleSize" ng-disabled="true">
+				</div>
 			</div>
 		</div>
-		<div class="row" style="margin-bottom: 5px;">
+		<div class="row" style="margin-top: 10px; margin-bottom: 10px;">
+			<div class="col-sm-6">
+				<div class="equal-margin">
+					<button class="btn btn-primary" ng-attr-title="{{vm.lang.INITIATE_DATA_ENTRY}}" ng-disabled="vm.element.isReadOnly" ng-click="vm.element.startSessionEvent(vm.element)">{{vm.lang.INITIATE_DATA_ENTRY}}</button>
+				</div>
+			</div>
+			<div class="col-sm-6">
+				<div class="equal-margin">
+					<button class="btn btn-primary" ng-attr-title="{{vm.lang.VIEW_PAST_RESULTS}}" ng-click="vm.element.viewPastResultsEvent(vm.element)">{{vm.lang.VIEW_PAST_RESULTS}}</button>
+				</div>
+			</div>
+		</div>
+		<div class="row" ng-show="vm.element.showSpcDataEntryGrid">
 			<div class="col-sm-12">
-				<span>
-					<button class="btn btn-default btn-sm" ng-disabled="vm.element.isReadOnly" ng-click="vm.element.startSessionEvent(vm.element)">
-						{{vm.lang.START}}
-					</button>
-					<button class="btn btn-default btn-sm" ng-disabled="vm.element.isReadOnly || vm.element.currentSessionSn === undefined" ng-click="vm.element.submitDataEvent(vm.element)">
-						{{vm.lang.SUBMIT}}
-					</button>
-				</span>			
+				<div class="equal-margin" style="width: 100%;">
+					<tipgrid 
+		                gridcontainer="vm.element.spcDataEntryListContainer" 
+		                gridconfig="vm.element.spcDataEntryListConfig" 
+		                results="vm.element.spcDataEntryList"
+						gridcanedit="vm.element.spcDataEntryCanEdit" 
+		                stategenericname="vm.element.spcDataEntryGenericName"
+		                selectedgridlayoutconfig="vm.selectedGridLayoutConfig[vm.element.spcDataEntryListContainer]"
+		                lang="vm.vari[0]"
+		                securitygroups= "vm.securityGroups"
+		                savestate="vm.saveGridConfigOkClick"
+		                deletestate="vm.onGridConfigDeleteClick"
+		                pagescope="vm">
+		            </tipgrid>
+				</div>
 			</div>
 		</div>
 	</div>
