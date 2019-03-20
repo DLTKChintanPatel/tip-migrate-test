@@ -1,4 +1,4 @@
-// LINT_TAG 2C98DAE2ADD1A6938FEF8579FF9615DB4351D23C10C622BAB5BE506327E307D8
+// LINT_TAG 83112643D28C445E82E433FF4ABF450B0A9086C36AB8BE1B828F38965B1C2986
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -293,8 +293,8 @@ public class SupplierMasterDAO {
             date = DateUtils.getDateFromISOString((String)item[20]);
             supplier.setDateReceivedOnDock(date);
             supplier.setRStatus((String)item[21]);
-            supplier.setLastMonthRated((item[23] != null)?((BigDecimal)item[23]) : null);
-            supplier.setLastYearRated((item[24] != null)?((BigDecimal)item[24]) : null);
+            supplier.setLastMonthRated((item[22] != null)?((BigDecimal)item[22]) : null);
+            supplier.setLastYearRated((item[23] != null)?((BigDecimal)item[23]) : null);
 //            supplier.setOverall6Month((item[26] != null)?((BigDecimal)item[26]) : null);
 //            supplier.setQuality6Month((item[27] != null)?((BigDecimal)item[27]) : null);
             supplier.setBusinessUnit((String)item[28]);
