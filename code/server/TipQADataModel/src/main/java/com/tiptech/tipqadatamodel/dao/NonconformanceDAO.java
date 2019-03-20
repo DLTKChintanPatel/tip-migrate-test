@@ -1,4 +1,4 @@
-// LINT_TAG 780F91E8D6FC499DEBBD935551C8DF685D0E2F141887FC2FF8C3556053BE2CB1
+// LINT_TAG B30A22F1E344B97EC7DE3EA5B1E22F405B42D0563FADE825031C2499352FED99
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -3292,23 +3292,30 @@ public class NonconformanceDAO extends BaseDAO {
       List<Nonconform> response = new ArrayList<>();
       
         StringBuilder sb = new StringBuilder(1024);
-        sb.append("SELECT *  \n");
-        sb.append("FROM nonconform n, nc_serial_master nsm  \n");
-        sb.append("WHERE n.business_unit = :businessUnit  \n");
-        sb.append("AND n.business_unit = nsm.business_unit  \n");
-        sb.append("AND  n.ncsn = nsm.ncsn  \n");
+        sb.append(" SELECT *  \n");
+        sb.append(" FROM nonconform n, nc_serial_master nsm  \n");
+        sb.append(" WHERE n.business_unit = :businessUnit  \n");
+        sb.append(" AND n.business_unit = nsm.business_unit  \n");
+        sb.append(" AND  n.ncsn = nsm.ncsn  \n");
+        
+        if ( StringUtils.isNotEmpty( pn ) ) {
+          sb.append(" AND n.NC_PN = :pn  \n");  
+        }
         
         if ( StringUtils.isNotEmpty( sn ) ) {
-          sb.append("AND nsm.sn = :sn  \n");  
+          sb.append(" AND nsm.sn = :sn  \n");  
         }
+        
         if ( StringUtils.isNotEmpty( lotCode ) ) {
-          sb.append("AND nsm.lot_code = :lotCode  \n");  
-        } 
-        if ( StringUtils.isNotEmpty( heatCode ) ) {
-          sb.append("AND nsm.heat_code = :heatCode  \n");  
+          sb.append(" AND nsm.lot_code = :lotCode  \n");  
         }
+        
+        if ( StringUtils.isNotEmpty( heatCode ) ) {
+          sb.append(" AND nsm.heat_code = :heatCode  \n");  
+        }
+        
         if ( StringUtils.isNotEmpty( dateCode ) ) {
-          sb.append("AND nsm.date_code = :dateCode  \n");  
+          sb.append(" AND nsm.date_code = :dateCode  \n");  
         }
         
         Session session = sessionFactory.getCurrentSession();
@@ -3318,6 +3325,9 @@ public class NonconformanceDAO extends BaseDAO {
         
         if ( StringUtils.isNotEmpty( sn ) ) {
           query.setParameter("sn", sn);  
+        }
+        if ( StringUtils.isNotEmpty( pn ) ) {
+          query.setParameter("pn", pn);  
         }
         if ( StringUtils.isNotEmpty( lotCode ) ) {
           query.setParameter("lotCode", lotCode);   
