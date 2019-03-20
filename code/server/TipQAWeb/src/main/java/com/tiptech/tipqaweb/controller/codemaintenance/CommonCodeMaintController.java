@@ -1,4 +1,4 @@
-// LINT_TAG DC92C3F0F4A7EDD81915D07455C130F61096A8B2030148B230FEF316C8591D1D
+// LINT_TAG 8A46FB88D5880ACFF13BF0862ECB73375DC4B668FD278F1A03719B8E12B5E192
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -365,7 +365,6 @@ public class CommonCodeMaintController {
     private AspectUtils aspectUtils;
     
     
-    @Loggable
     @RequestMapping(value = "gt/getGtPwadmin", method = RequestMethod.PUT)
     public GtPwadminResponseDTO getGtPwadmin(@RequestBody GtPwadminRequestDTO req) {
         GtPwadminResponseDTO response = null;

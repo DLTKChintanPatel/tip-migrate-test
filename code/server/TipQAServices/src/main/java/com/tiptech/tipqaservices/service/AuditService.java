@@ -1,4 +1,4 @@
-// LINT_TAG E3B93872FA3CC9040DECA4C07CEA0A2842F8FE3B6BBBD7C856D8EF4C4A5C76BC
+// LINT_TAG 90964E37148A3BA48F72EA07D19D2C2CFBE20B8EE012302341C5F3D2BB89AACD
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -40,6 +40,7 @@ import com.tiptech.tipqadatamodel.domain.AmCommCrit;
 import com.tiptech.tipqadatamodel.domain.AmCommToCrit;
 import com.tiptech.tipqadatamodel.domain.AmCriteria;
 import com.tiptech.tipqadatamodel.domain.AmObjComments;
+import com.tiptech.tipqadatamodel.domain.AmPfCodes;
 import com.tiptech.tipqadatamodel.domain.AmPgrpToCrit;
 import com.tiptech.tipqadatamodel.domain.AmProcessToCrit;
 import com.tiptech.tipqadatamodel.domain.AmPwadmin;
@@ -174,6 +175,10 @@ import com.tiptech.tipqaservices.dto.UpdateCriteriaRequestDTO;
 import com.tiptech.tipqaservices.dto.ValidateFieldsResponseDTO;
 import com.tiptech.tipqaservices.dto.AmObjectiveCommentsRequestDTO;
 import com.tiptech.tipqaservices.dto.AmObjectiveCommentsResponseDTO;
+import com.tiptech.tipqaservices.dto.AmPassFailCodeSaveRequestDTO;
+import com.tiptech.tipqaservices.dto.AmPassFailCodeSaveResponseDTO;
+import com.tiptech.tipqaservices.dto.AmPassFailCodesRequestDTO;
+import com.tiptech.tipqaservices.dto.AmPassFailCodesResponseDTO;
 import com.tiptech.tipqaservices.util.DebugUtility;
 import com.tiptech.tipqaservices.util.NextDateInRange;
 import java.lang.reflect.InvocationTargetException;
@@ -2015,6 +2020,32 @@ public class AuditService {
         return response;
     }
     
+    public AmPassFailCodesResponseDTO getAmPassFailCodes(AmPassFailCodesRequestDTO req) {
+        AmPassFailCodesResponseDTO response = new AmPassFailCodesResponseDTO();
+        
+        List<String> buList = businessUnitService.getAmListOfCBUAndMBU();
+
+        GSetup gSetup = gSetupDAO.getGSetup();
+
+        String rStatus = req.getrStatus();
+        if(StringUtils.isEmpty(rStatus)) {
+            rStatus = "A";
+        }
+
+        List<AmPfCodes> result = auditDAO.getAmPfCodes(req.getPfCode(), req.getPfCodeDesc(), req.getPfCodeStatus(), req.getrStatus(), buList);
+        
+        int max = (int)gSetup.getMaxRecordCount();
+        if(max > 0 && result.size() > max) {
+            response.setAmPfCodes(result.subList(0, max));
+            response.setMaxExceeded(true);
+        } else {
+            response.setAmPfCodes(result);
+            response.setMaxExceeded(false);
+        }
+        
+        return response;
+    }
+    
     public AmObjectiveCommentsResponseDTO getObjectiveComments(AmObjectiveCommentsRequestDTO req) {
         AmObjectiveCommentsResponseDTO response = new AmObjectiveCommentsResponseDTO();
 
@@ -2041,12 +2072,62 @@ public class AuditService {
     }
     
     @Transactional
+    public AmPassFailCodeSaveResponseDTO saveAmPassFailCode(AmPassFailCodeSaveRequestDTO req) {
+        AmPassFailCodeSaveResponseDTO response = new AmPassFailCodeSaveResponseDTO();
+        
+        Session session = sessionFactory.getCurrentSession();
+        
+        List<String> buList = businessUnitService.getRelatedBusinessUnits(session, req.getBusinessUnit());
+        
+        AmPfCodes rec = null;
+        boolean isNew = false;
+        if(req.getAmPfCodesPk() > 0) {
+            // get existing record
+            rec = auditDAO.getAmPfCode(session, req.getAmPfCodesPk());
+            if(rec == null) {
+                response.setMessage("RECORD_NOT_FOUND");
+                return response;
+            }
+            if(!req.getPfCode().equals(rec.getPfCode())) {
+                List<AmPfCodes> existList = auditDAO.getAmPfCodes(req.getPfCode(), null, null, null, buList);
+                if(!existList.isEmpty()) {
+                    response.setMessage("DUP_PASS_FAIL_EXISTS");
+                    return response;
+                }
+            }
+            rec.setrStatus(req.getrStatus());
+        } else {
+            // new record
+            List<AmPfCodes> existList = auditDAO.getAmPfCodes(req.getPfCode(), null, null, null, buList);
+            if(!existList.isEmpty()) {
+                response.setMessage("DUP_PASS_FAIL_EXISTS");
+                return response;
+            }
+            rec = new AmPfCodes();
+            isNew = true;
+            rec.setBusinessUnit(userInfo.getBusinessUnit());
+            rec.setrStatus("A");
+        }
+        
+        rec.setPfCode(req.getPfCode());
+        rec.setPfCodeDesc(req.getPfCodeDesc());
+        rec.setPfCodeStatus(req.getPfCodeStatus());
+        
+        auditDAO.saveAmPfCode(session, rec, isNew);
+
+        response.setAmPfCodesRec(rec);
+        response.setSuccess(true);
+
+        return response;
+    }
+    
+    @Transactional
     public AmObjectiveCommentSaveResponseDTO saveAmObjectiveComment(AmObjectiveCommentSaveRequestDTO req) throws Throwable {
         AmObjectiveCommentSaveResponseDTO response = new AmObjectiveCommentSaveResponseDTO();
         
-        List<String> buList = businessUnitService.getAmListOfCBUAndMBU();
-        
         Session session = sessionFactory.getCurrentSession();
+        
+        List<String> buList = businessUnitService.getRelatedBusinessUnits(session, req.getBusinessUnit());
         
         AmObjComments rec = null;
         boolean isNew = false;

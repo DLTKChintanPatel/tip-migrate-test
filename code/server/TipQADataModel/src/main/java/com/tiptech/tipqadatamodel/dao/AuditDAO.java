@@ -1,4 +1,4 @@
-// LINT_TAG 5A5A6C5745D65ECC8F310C2ACE7A613A28A0260F3EE051F650FC8C64FF44E587
+// LINT_TAG 4E3136112C4F83C2A6CAF4402A4631E6B7739FF1E63CB640B93BFCC69E97BA05
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -15,6 +15,7 @@ import com.tiptech.tipqadatamodel.domain.AmAuditToProc;
 import com.tiptech.tipqadatamodel.domain.AmCommCrit;
 import com.tiptech.tipqadatamodel.domain.AmCriteria;
 import com.tiptech.tipqadatamodel.domain.AmObjComments;
+import com.tiptech.tipqadatamodel.domain.AmPfCodes;
 import com.tiptech.tipqadatamodel.domain.AmRecord;
 import com.tiptech.tipqadatamodel.domain.AmRecordHist;
 import com.tiptech.tipqadatamodel.domain.AmResult;
@@ -1759,6 +1760,94 @@ public class AuditDAO extends BaseDAO{
         return amTypeList;
     }
     
+    public AmPfCodes getAmPfCode(Session session, long pk) {
+        CriteriaBuilder builder = session.getCriteriaBuilder();
+        CriteriaQuery<AmPfCodes> criteria = builder.createQuery(AmPfCodes.class);
+        Root<AmPfCodes> root = criteria.from(AmPfCodes.class);
+
+        final List<Predicate> predicates = new ArrayList<>(1);
+
+        predicates.add(builder.equal(root.get("amPfCodesPk"), pk));
+        
+        criteria.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
+        
+        List<AmPfCodes> response = session.createQuery(criteria).getResultList();
+        if(response != null && !response.isEmpty()) {
+            return response.get(0);
+        }
+        return null;
+    }
+    
+    public List<AmPfCodes> getAmPfCodes(String pfCode, String pfCodeDesc, String pfCodeStatus, String rStatus, List<String> buList) {
+        Session session = sessionFactory.getCurrentSession();
+        return getAmPfCodes(session, pfCode, pfCodeDesc, pfCodeStatus, rStatus, buList);
+    }
+    
+    public List<AmPfCodes> getAmPfCodes(Session session, String pfCode, String pfCodeDesc, String pfCodeStatus, String rStatus, List<String> buList) {
+        List<AmPfCodes> response = new ArrayList<>();
+        
+        StringBuilder sql = new StringBuilder(2048);
+        sql.append("SELECT AM_PF_CODES.AM_PF_CODES_PK, \n");
+        sql.append("AM_PF_CODES.BUSINESS_UNIT, \n");
+        sql.append("AM_PF_CODES.PF_CODE, \n");
+        sql.append("AM_PF_CODES.PF_CODE_DESC, \n");
+        sql.append("AM_PF_CODES.PF_CODE_STATUS, \n");
+        sql.append("AM_PF_CODES.R_STATUS \n");
+        sql.append("FROM AM_PF_CODES \n");
+        sql.append("WHERE AM_PF_CODES.BUSINESS_UNIT IN ( :buList ) \n");
+        if(StringUtils.isNotEmpty(rStatus)) {
+            sql.append("AND AM_PF_CODES.R_STATUS = :rstat \n");
+        }
+        if(StringUtils.isNotEmpty(pfCode)) {
+            if(pfCode.contains("_") || pfCode.contains("%")) {
+                sql.append("AND (AM_PF_CODES.PF_CODE LIKE :pfCode)\n");
+            } else {
+                sql.append("AND (AM_PF_CODES.PF_CODE = :pfCode)\n");
+            }
+        }
+        if(StringUtils.isNotEmpty(pfCodeDesc)) {
+            if(pfCodeDesc.contains("_") || pfCodeDesc.contains("%")) {
+                sql.append("AND (AM_PF_CODES.PF_CODE_DESC LIKE :pfCodeDesc)\n");
+            } else {
+                sql.append("AND (AM_PF_CODES.PF_CODE_DESC = :pfCodeDesc)\n");
+            }
+        }
+        if(StringUtils.isNotEmpty(pfCodeStatus)) {
+            sql.append("AND (AM_PF_CODES.PF_CODE_STATUS LIKE :pfCodeStatus)\n");
+        } 
+        
+        NativeQuery query = session.createNativeQuery(sql.toString());
+
+        query.setParameterList("buList", buList);
+        
+        if(StringUtils.isNotEmpty(rStatus)) {
+            query.setParameter("rstat", rStatus);
+        }
+        if(StringUtils.isNotEmpty(pfCode)) {
+            query.setParameter("pfCode", pfCode);
+        }
+        if(StringUtils.isNotEmpty(pfCodeDesc)) {
+            query.setParameter("pfCodeDesc", pfCodeDesc);
+        }
+        if(StringUtils.isNotEmpty(pfCodeStatus)) {
+            query.setParameter("pfCodeStatus", pfCodeStatus);
+        }
+
+        List<Object[]> queryResponse = query.list();
+        for(Object item[] : queryResponse) {
+            AmPfCodes temp = new AmPfCodes();
+            temp.setAmPfCodesPk(((Number)item[0]).longValue());
+            temp.setBusinessUnit((String)item[1]);
+            temp.setPfCode((String)item[2]);
+            temp.setPfCodeDesc((String)item[3]);
+            temp.setPfCodeStatus((String)item[4]);
+            temp.setrStatus((String)item[5]);
+            response.add(temp);
+        }
+
+        return response;
+    }
+    
     public List<AmObjComments> getObjectiveComments(String description, List<String> buList, String rStatus) {
         Session session = sessionFactory.getCurrentSession();
         return getObjectiveComments(session, description, buList, rStatus);
@@ -1837,6 +1926,17 @@ public class AuditDAO extends BaseDAO{
             return response.get(0);
         }
         return null;
+    }
+    
+    public boolean saveAmPfCode(Session session, AmPfCodes rec, boolean isNew) {
+        if(isNew){
+            session.save(rec); 
+        }
+        else {
+            session.update(rec); 
+        }
+        
+        return true;
     }
     
     public boolean saveObjectiveComment(Session session, AmObjComments rec, boolean isNew) {

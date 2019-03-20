@@ -1,4 +1,4 @@
-// LINT_TAG 2E18F2778407070BABF1B62C46166A7EA4A789EDA1984D658861504D0C3FE5AE
+// LINT_TAG 83FD20BCA336EF507BAB6E42F56BF728B775C955B5E700A6362E999E9C4ED2CC
 package com.tiptech.tipqaservices.dto;
 
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
@@ -8,7 +8,7 @@ public class MemoRequestDTO extends BaseDTO {
     private String rStatus;
     private long mtsn;
     private String businessUnit;
-
+    
     public MemoRequestDTO() {
     }
 
@@ -48,7 +48,6 @@ public class MemoRequestDTO extends BaseDTO {
     public String getModuleType() {
         return moduleType;
     }
-    
     
     @Override
     public String toString(){

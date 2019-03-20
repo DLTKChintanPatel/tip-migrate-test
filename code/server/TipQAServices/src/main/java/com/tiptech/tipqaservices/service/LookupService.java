@@ -1,4 +1,4 @@
-// LINT_TAG C76FF64407F8F79AF141E06D7B51544ED57470A28E84C79BB8BE0C2C02385991
+// LINT_TAG 9821BB9E9940A147A9C78725D54FBB21E9BA8EC920B7BCDE5F9BF5448A56BADB
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -34,6 +34,7 @@ import com.tiptech.tipqadatamodel.dao.GRepairOrdersDAO;
 import com.tiptech.tipqadatamodel.dao.GRouteCodeDAO;
 import com.tiptech.tipqadatamodel.dao.GSerialAssignDAO;
 import com.tiptech.tipqadatamodel.dao.GVendorDAO;
+import com.tiptech.tipqadatamodel.dao.GWorkOrderOperationStepsDAO;
 import com.tiptech.tipqadatamodel.dao.GtMasterDAO;
 import com.tiptech.tipqadatamodel.dao.ItemDAO;
 import com.tiptech.tipqadatamodel.dao.ModelNumberDAO;
@@ -205,6 +206,8 @@ import com.tiptech.tipqaservices.dto.FindFormAssetNumberResponseDTO;
 import com.tiptech.tipqaservices.dto.FindFormDmNumberResponseDTO;
 import com.tiptech.tipqaservices.dto.FindFormDmTypeRequestDTO;
 import com.tiptech.tipqaservices.dto.FindFormDmTypeResponseDTO;
+import com.tiptech.tipqaservices.dto.GetGWorkOrderOperationStepsListRequestDTO;
+import com.tiptech.tipqaservices.dto.GetGWorkOrderOperationStepsListResponseDTO;
 import com.tiptech.tipqaservices.dto.PersonnelIdFindFormRequestDTO;
 import com.tiptech.tipqaservices.dto.SecurityGroupFindFormResponseDTO;
 import com.tiptech.tipqaservices.dto.SourceCodeFindFormRequestDTO;
@@ -392,6 +395,9 @@ public class LookupService {
     
     @Autowired
     private GtMasterDAO gtMasterDAO;
+    
+    @Autowired
+    private GWorkOrderOperationStepsDAO gWorkOrderOperationStepsDAO;
     
     final static Logger logger = LogManager.getLogger(LookupService.class);
     
@@ -911,19 +917,17 @@ public class LookupService {
         }
         
         List<GOperation> operations = operationDAO.getOperationCodes(opRequest, businessUnits);
-        if(req.getAppliesTo() != null && !req.getAppliesTo().isEmpty()){
-            if(req.getAppliesTo().get(0).equals("APPLIES_TO_SN")){
-                SnPwadmin snPwadmin = securityDAO.getPwadmin(userInfo.getSecurityGroups(), userInfo.getBusinessUnit(), SnPwadmin.class);
-                if(snPwadmin.getAllowLimitOpcodeConfigs().equals("F") ){
-                    List<GOperation> filteredList = new ArrayList<>();
-                    for(GOperation opRecord:  operations){
-                        if(opRecord.getLimitConfigAccess().equals("F") ){
-                            filteredList.add(opRecord);
-                        } 
+        if(req.getAppliesTo() != null && !req.getAppliesTo().isEmpty() && req.getAppliesTo().get(0).equals("APPLIES_TO_SN")){
+            SnPwadmin snPwadmin = securityDAO.getPwadmin(userInfo.getSecurityGroups(), userInfo.getBusinessUnit(), SnPwadmin.class);
+            if (snPwadmin.getAllowLimitOpcodeConfigs().equals("F")) {
+                List<GOperation> filteredList = new ArrayList<>();
+                for (GOperation opRecord : operations) {
+                    if (opRecord.getLimitConfigAccess().equals("F")) {
+                        filteredList.add(opRecord);
                     }
-                    response.setOperationList(filteredList);
-                    return response;
                 }
+                response.setOperationList(filteredList);
+                return response;
             }
         }
         
@@ -1138,6 +1142,14 @@ public class LookupService {
     public FindFormAssetNumberResponseDTO findAssetNumberList(FindFormAssetNumberRequestDTO request) {
         FindFormAssetNumberResponseDTO response = new FindFormAssetNumberResponseDTO();
         response.setGtMasterList(gtMasterDAO.findAssetNumberList(request, "A"));
+        return response;
+    }
+    
+    public GetGWorkOrderOperationStepsListResponseDTO getWorkOrderOperationStepsListFindForm(GetGWorkOrderOperationStepsListRequestDTO request){
+        GetGWorkOrderOperationStepsListResponseDTO response = new GetGWorkOrderOperationStepsListResponseDTO();
+        List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
+        response.setOperationCodeList(gWorkOrderOperationStepsDAO.getWorkOrderOperationStepsList(request.getWorkOrder(), 
+                request.getOperationCode(), request.getOperationDesc(), businessUnitList));
         return response;
     }
 }

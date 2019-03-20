@@ -1,4 +1,4 @@
-// LINT_TAG CD1489BA92C45545BEC9F17B52DD4CFF97D792260E3E3AD78A45FA5D96685E14
+// LINT_TAG C7D886E83190028A2068E1BE3C77442333455613DD54F38B55C821E480ADAFFA
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -15,7 +15,6 @@ import com.tiptech.tipqaservices.dto.QuerySetupResponseDTO;
 import com.tiptech.tipqaservices.dto.QueryUserSavedRequestDTO;
 import com.tiptech.tipqaservices.dto.QueryUserSavedResponseDTO;
 import com.tiptech.tipqaservices.service.QueryService;
-import com.tiptech.tipqadatamodel.aspect.Loggable;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -40,7 +39,6 @@ public class QueryController {
     public QueryController() { 
     }
     
-    @Loggable
     @RequestMapping(value = "query/getQuerySetup", method = RequestMethod.PUT)
     public QuerySetupResponseDTO getQuerySetup(@RequestBody QuerySetupRequestDTO req) {
         QuerySetupResponseDTO response = null;

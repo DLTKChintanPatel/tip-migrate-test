@@ -1,4 +1,4 @@
-// LINT_TAG FAB00CB22B0DA953A6F95E9F2046A9EE1C61E6F9BCA04EFCC71280DC5FAE4E7C
+// LINT_TAG 9675BBFAB14A3F605F33E4D0393BF2E668C8539680D5855C5DA105710226374A
 package com.tiptech.tipqaweb.controller;
 
 import com.tiptech.tipqadatamodel.dto.AcMenuItemListResponseDTO;
@@ -51,7 +51,6 @@ import com.tiptech.tipqaservices.dto.SfePwAdminResponseDTO;
 import com.tiptech.tipqaservices.service.AccessControlService;
 import com.tiptech.tipqaservices.service.AccessService;
 import com.tiptech.tipqaservices.service.UserService;
-import com.tiptech.tipqadatamodel.aspect.Loggable;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -430,7 +429,6 @@ public class AccessController {
         return response;
     }
     
-    @Loggable
     @RequestMapping(value = "/ac/pwAdmin", method = RequestMethod.PUT)
     public @ResponseBody
     AcPwadminResponseDTO getAcPwadmin(@RequestBody pwAdminRequestDTO request) {

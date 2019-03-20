@@ -1,4 +1,4 @@
-// LINT_TAG 130E71C305077F6B89BBAF96BC83A8E959A9A1F2A60ED2C1651052A8AE4D3E20
+// LINT_TAG 3B3E12F43306DE6B05230E56E95FBDA856A0B139BB66D0032F34A76D70926277
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
@@ -14,25 +14,25 @@ public class AmPfCodes  extends DomainBase {
      private String pfCode;
      private String pfCodeDesc;
      private String pfCodeStatus;
-     private String RStatus;
+     private String rStatus;
      private String businessUnit;
 
     public AmPfCodes() {
     }
 
 	
-    public AmPfCodes(long amPfCodesPk, String pfCode, String RStatus, String businessUnit) {
+    public AmPfCodes(long amPfCodesPk, String pfCode, String rStatus, String businessUnit) {
         this.amPfCodesPk = amPfCodesPk;
         this.pfCode = pfCode;
-        this.RStatus = RStatus;
+        this.rStatus = rStatus;
         this.businessUnit = businessUnit;
     }
-    public AmPfCodes(long amPfCodesPk, String pfCode, String pfCodeDesc, String pfCodeStatus, String RStatus, String businessUnit) {
+    public AmPfCodes(long amPfCodesPk, String pfCode, String pfCodeDesc, String pfCodeStatus, String rStatus, String businessUnit) {
        this.amPfCodesPk = amPfCodesPk;
        this.pfCode = pfCode;
        this.pfCodeDesc = pfCodeDesc;
        this.pfCodeStatus = pfCodeStatus;
-       this.RStatus = RStatus;
+       this.rStatus = rStatus;
        this.businessUnit = businessUnit;
     }
    
@@ -64,12 +64,12 @@ public class AmPfCodes  extends DomainBase {
     public void setPfCodeStatus(String pfCodeStatus) {
         this.pfCodeStatus = pfCodeStatus;
     }
-    public String getRStatus() {
-        return this.RStatus;
+    public String getrStatus() {
+        return this.rStatus;
     }
     
-    public void setRStatus(String RStatus) {
-        this.RStatus = RStatus;
+    public void setrStatus(String rStatus) {
+        this.rStatus = rStatus;
     }
     public String getBusinessUnit() {
         return this.businessUnit;

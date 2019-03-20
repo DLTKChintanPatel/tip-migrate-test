@@ -1,4 +1,4 @@
-// LINT_TAG A88207ADD9B7DBB6EE205B555A3B162F2F1EFFA57B98BCEBA849DD5AAF804111
+// LINT_TAG 7028CE76A55AAA6C75A1A9EE08350EF9D47112A2D32A69CA10DE39E9DD4A3284
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -235,6 +235,36 @@ public class BusinessUnitService {
         
         return businessUnitList;
         
+    }
+    
+    @Transactional
+    public List<String> getRelatedBusinessUnits(String businessUnit) {
+        Session session = sessionFactory.getCurrentSession();
+    
+        return getRelatedBusinessUnits(session, businessUnit);
+    }
+    
+    public List<String> getRelatedBusinessUnits(Session session, String businessUnit) {
+        Set<String> bus = new HashSet<>();
+        
+        GBusinessUnit bu = businessUnitDao.getGBusinessUnit(businessUnit, session);
+        
+        
+        if(bu != null) {
+            bus.add(bu.getBusinessUnit());
+            List<String> res = businessUnitDao.getChildBusinessUnits(session, businessUnit);
+            bus.addAll(res);
+            String parent = bu.getParentBu();
+            if(StringUtils.isNotEmpty(parent) ) { 
+                res = businessUnitDao.getChildBusinessUnits(session, parent);
+                bus.addAll(res);
+            }
+        }
+        
+        List<String> response = new ArrayList<>();
+        response.addAll(bus);
+        
+        return response;
     }
     
     public List<String> getChildBusinessUnits(String businessUnit){

@@ -1,4 +1,4 @@
-// LINT_TAG 63513EE802BD950D70FCE91ABEB4897EE41C550509EB1B261854F8ED4B2B2572
+// LINT_TAG 49E995551E163A0374440D43A2C52E3AF3F4CC79EC673FB1DB56989120A29C1B
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -102,6 +102,10 @@ import com.tiptech.tipqaservices.service.ProcessCodeService;
 import com.tiptech.tipqaservices.service.RecordLockingService;
 import com.tiptech.tipqaservices.service.UserService;
 import com.tiptech.tipqadatamodel.aspect.Loggable;
+import com.tiptech.tipqaservices.dto.AmPassFailCodeSaveRequestDTO;
+import com.tiptech.tipqaservices.dto.AmPassFailCodeSaveResponseDTO;
+import com.tiptech.tipqaservices.dto.AmPassFailCodesRequestDTO;
+import com.tiptech.tipqaservices.dto.AmPassFailCodesResponseDTO;
 import java.util.List;
 import javax.servlet.ServletContext;
 import javax.servlet.http.HttpServletRequest;
@@ -836,6 +840,39 @@ public class AuditController {
         return response;
     }
     
+    @RequestMapping(value = "audit/amPassFailCodes", method = RequestMethod.PUT)
+    public @ResponseBody AmPassFailCodesResponseDTO getAmPassFailCodes(@RequestBody AmPassFailCodesRequestDTO req) {
+        AmPassFailCodesResponseDTO response = null;
+        try {
+            if (req != null && req.validate()) {
+                response = auditService.getAmPassFailCodes(req);
+            }
+        } catch (Throwable e) {
+            logger.error(e.getMessage(), e);
+            response = new AmPassFailCodesResponseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+            return response;
+        }   
+        return response;
+    }
+    
+    @RequestMapping(value = "audit/saveAmPassFailCode", method = RequestMethod.PUT)
+    public @ResponseBody AmPassFailCodeSaveResponseDTO saveAmPassFailCode(@RequestBody AmPassFailCodeSaveRequestDTO req) {
+        AmPassFailCodeSaveResponseDTO response = null;
+        try {
+            if (req != null && req.validate()) {
+                response = auditService.saveAmPassFailCode(req);
+            }
+        } catch (Throwable e) {
+            logger.error(e.getMessage(), e);
+            response = new AmPassFailCodeSaveResponseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+            return response;
+        }   
+        return response;
+    }
         
     @RequestMapping(value = "audit/amObjectiveComments", method = RequestMethod.PUT)
     public @ResponseBody AmObjectiveCommentsResponseDTO getObjectiveComments(@RequestBody AmObjectiveCommentsRequestDTO req) {

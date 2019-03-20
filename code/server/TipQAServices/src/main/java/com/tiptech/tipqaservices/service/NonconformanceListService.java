@@ -1,8 +1,7 @@
-// LINT_TAG BBB2DDCF98B13080D933F18BC670FDCCC1432076D75DADF737FC66124E5AD822
+// LINT_TAG FD7A06FB20496F974650E7C037EA0880447E6C3A98AFEE7630122964EA6EDF8D
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqaservices.service;
 
-import com.tiptech.tipqadatamodel.dao.NcTypeDAO;
 import com.tiptech.tipqadatamodel.dao.NonconformanceDAO;
 import com.tiptech.tipqadatamodel.dao.NonconformanceListDAO;
 import com.tiptech.tipqadatamodel.dao.SecurityDAO;
@@ -18,6 +17,7 @@ import com.tiptech.tipqaservices.dto.NonconformanceListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.QueryRequestDTO;
 import com.tiptech.tipqadatamodel.dto.QuerySpecificDTO;
 import com.tiptech.tipqadatamodel.dto.SelectDTO;
+import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
 import com.tiptech.tipqaservices.dto.NcVoidDataRequestDTO;
 import com.tiptech.tipqaservices.dto.NcVoidDataResponseDTO;
 import static com.tiptech.tipqaservices.util.DebugUtility.objToString;
@@ -52,9 +52,6 @@ public class NonconformanceListService {
     
     @Autowired
     NonconformanceDAO nonconformanceDAO;
-    
-    @Autowired
-    private NcTypeDAO ncTypeDAO;
     
     @Autowired
     private ExportLicenseService exportLicenseSvc;
@@ -883,10 +880,10 @@ public class NonconformanceListService {
         logger.debug("queryList showLine: " + Long.toString(System.currentTimeMillis()));
         
         // handle showLine
-        if(showLine != null && showLine.booleanValue()) {
+        if(showLine != null && showLine) {
             addShowLineJoins(qOptions);
             // handle showTrace
-            if(showTrace != null && showTrace.booleanValue()) {
+            if(showTrace != null && showTrace) {
                 addShowTrace(qOptions);
                 addShowTraceJoins(qOptions);
             }
@@ -922,7 +919,8 @@ public class NonconformanceListService {
                 if(!hasSite) {
                     continue;
                 }
-                if( "T".equalsIgnoreCase(ncRecord.getAllowPortalViewWoCause()) || userInfo.getLoginId().equals(ncRecord.getNcWhoResp())) {
+                if( ("T".equalsIgnoreCase(ncRecord.getAllowPortalViewWoCause()) || userInfo.getLoginId().equals(ncRecord.getNcWhoResp())) && 
+                    !isNullorEmpty(userInfo.getRestrictSupplier())) {
                     ncRecords.add(ncRecord);
                 } else if("T".equals(ncRecord.getHasCause()) && hasSite) {
                     ncRecords.add(ncRecord);
@@ -986,7 +984,7 @@ public class NonconformanceListService {
     private void buildQuery(NcVoidDataRequestDTO req, QueryOptionsDTO qOptions) {
         List<String> crit = qOptions.getCriteria();
         Map<String,List> lists = qOptions.getLists();
-        StringBuffer sb;
+        
         String temp = req.getNcnumber();
         if ( StringUtils.isNotEmpty(temp)) {
             crit.add(getStringQuery("NCNUMBER", temp));

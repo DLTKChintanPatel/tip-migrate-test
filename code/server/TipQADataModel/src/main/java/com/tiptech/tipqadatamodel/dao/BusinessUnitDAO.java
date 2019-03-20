@@ -1,4 +1,4 @@
-// LINT_TAG 8B9758F44E5D480BE9DD7C82082C29DC0EB8A5F8B314C5F9A936115AB830728F
+// LINT_TAG 124FE25442748A18D23134364533164514D7EF81390570348F49353E0B1885DC
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.AcIdSecgrpRel;
@@ -346,8 +346,11 @@ public class BusinessUnitDAO extends BaseDAO {
     //If businessUnit is MBU, it returns all the childrens of the MBU and not the MBU.
     @Transactional
     public List<String> getChildBusinessUnits(String businessUnit) {
-        
         Session session = sessionFactory.getCurrentSession();
+        return getChildBusinessUnits(session, businessUnit);
+    }
+    
+    public List<String> getChildBusinessUnits(Session session, String businessUnit) {
         StringBuilder sql = new StringBuilder(2048);
         String selectSql = "select BUSINESS_UNIT from G_BUSINESS_UNIT ";
         String whereSql = "where (R_STATUS = 'A') ";

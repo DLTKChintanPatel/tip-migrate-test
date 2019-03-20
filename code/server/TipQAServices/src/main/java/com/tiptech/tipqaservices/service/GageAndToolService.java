@@ -1,4 +1,4 @@
-// LINT_TAG 8AC885EDD8E4D49C944EC2B4786108118EF2F43DAC8622A3C7F29AC5E73B2422
+// LINT_TAG FE82749FC1863616B5DE52D0FEF832D83965DBE4BD056CABFEC9CEBBFAAF6D82
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -664,6 +664,7 @@ public class GageAndToolService {
                     response.setMessage("PLEASE_ENTER_A_DESCRIPTION_BEFORE_CONTINUING");
                     return response;
                 }
+                this.updateMemoText(req, gtMaster);
                 Transaction tx = null;
                 try(Session session = sessionFactory.openSession()) {
                     tx = session.beginTransaction();
@@ -691,6 +692,7 @@ public class GageAndToolService {
                     req.setDateConfirmed(now);
                     req.setToolNumRev(gtMaster.getToolNumRev() + 1);
                     PropertyHelper.copyProperties(req, gtMaster);
+                    this.updateMemoText(req, gtMaster);
                     gtMasterDAO.saveOrUpdateGtMaster(gtMaster, req.isIsNew());
                     gtMaster = gtMasterDAO.getGtMaster(req.getBusinessUnit(), gtMaster.getToolNum());
                 }
@@ -698,6 +700,20 @@ public class GageAndToolService {
         }
         BeanUtils.copyProperties(gtMaster, response);
         return response;
+    }
+    
+    private void updateMemoText(GtMasterRequestDTO req, GtMaster gtMaster) {
+        if(req.isIsCommentUpdated()) {
+            long memo = memoService.saveMemo("GT", req.getBusinessUnit(), req.getCommentText(), req.getGtMasterMtsn());
+            gtMaster.setGtMasterMtsn(memo);
+            gtMaster.setIsTextRevised("T");
+        } else {
+            gtMaster.setIsTextRevised("F");
+        }
+        if(req.isIsCatalogUpdated()) {
+            long memo = memoService.saveMemo("GT", req.getBusinessUnit(), req.getCatalogText(), req.getCatalogMtsn());
+            gtMaster.setCatalogMtsn(memo);
+        }
     }
     
     private String getPaddedSn(long toolNum) {
@@ -970,9 +986,11 @@ public class GageAndToolService {
                 gtVendUse.setInDate(currentDbDate); // TODO: Confused. Transaction Date or current date? Items specific or global?
                 gtVendUse.setInStockRoom(gtMaster.getStockRoom());
                 gtVendUse.setInLocation(transaction.getLocation());
-                gtVendUse.setInPrimaryGtLocContact(gtLocation.getPrimaryGtLocationContact());
-                gtVendUse.setInSecondaryGtLocContact(gtLocation.getSecondaryGtLocationContact());
-                gtVendUse.setInAlternateGtLocContact(gtLocation.getAlternateGtLocationContact());
+                if(gtLocation != null) {
+                    gtVendUse.setInPrimaryGtLocContact(gtLocation.getPrimaryGtLocationContact());
+                    gtVendUse.setInSecondaryGtLocContact(gtLocation.getSecondaryGtLocationContact());
+                    gtVendUse.setInAlternateGtLocContact(gtLocation.getAlternateGtLocationContact());
+                }
                 // TODO: gtVendUse save memo text
                 gtVendUse.setSupplierAuthDoc(transaction.getSupplierAuthDoc());
                 gtVendUse.setSupplierAuthDate(transaction.getSupplierAuthDate());
@@ -1024,9 +1042,11 @@ public class GageAndToolService {
                 gtCustTrans.setInDate(currentDbDate); // TODO: Confused. Transaction Date or current date? Items specific or global?
                 gtCustTrans.setInStockRoom(gtMaster.getStockRoom());
                 gtCustTrans.setInLocation(transaction.getLocation());
-                gtCustTrans.setInPrimaryGtLocContact(gtLocation.getPrimaryGtLocationContact());
-                gtCustTrans.setInSecondaryGtLocContact(gtLocation.getSecondaryGtLocationContact());
-                gtCustTrans.setInAlternateGtLocContact(gtLocation.getAlternateGtLocationContact());
+                if(gtLocation != null) {
+                    gtCustTrans.setInPrimaryGtLocContact(gtLocation.getPrimaryGtLocationContact());
+                    gtCustTrans.setInSecondaryGtLocContact(gtLocation.getSecondaryGtLocationContact());
+                    gtCustTrans.setInAlternateGtLocContact(gtLocation.getAlternateGtLocationContact());
+                }
                 if(!StringHelper.isNullorEmpty(transaction.getCommentInText())) {
                     gtCustTrans.setCustUseInMtsn(
                             memoService.saveMemo("GT", gtCustTrans.getBusinessUnit(), transaction.getCommentInText(), 0L)
@@ -1065,14 +1085,11 @@ public class GageAndToolService {
         
         if(failsList.isEmpty()){
             for(GtTransactionInByEmployeeRequestDTO transaction : transactionList){
-
                 GtToolUse gtToolUse = gtToolUseDAO.getGtToolUse(transaction.getGtToolUsePk());
                 GtMaster gtMaster = gtMasterDAO.getGtMasterByPk(transaction.getGtMasterPk());
-
                 if(transaction.isToolUseInUpdated() && (!StringHelper.isNullorEmpty(transaction.getToolUseInText()))){
                     gtToolUse.setToolUseInMtsn(memoService.saveMemo("GT", gtToolUse.getBusinessUnit(), transaction.getToolUseInText(), gtToolUse.getToolUseInMtsn()));
                 }
-
                 gtToolUse.setToolNumStatus("I");
                 gtToolUse.setInEmployee(transaction.getInEmployee());
                 gtToolUse.setInDate(currentDbDate);
@@ -1084,15 +1101,14 @@ public class GageAndToolService {
 //                gtToolUse.setInSecondaryLocContact(gLocationCodes.getSecondaryLocationContact());
 //                gtToolUse.setInAlternateLocContact(gLocationCodes.getAlternateLocationContact());
 
-                
                 GtLocation gtLocation = gtLocationdao.getStockRoomLocation(transaction.getLocation(), request.getGtType(),
                         request.getStockRoom(), "A", businessUnitList);
-                gtToolUse.setInPrimaryGtLocContact(gtLocation.getPrimaryGtLocationContact());
-                gtToolUse.setInSecondaryGtLocContact(gtLocation.getSecondaryGtLocationContact());
-                gtToolUse.setInAlternateGtLocContact(gtLocation.getAlternateGtLocationContact());
+                if(gtLocation != null) {
+                    gtToolUse.setInPrimaryGtLocContact(gtLocation.getPrimaryGtLocationContact());
+                    gtToolUse.setInSecondaryGtLocContact(gtLocation.getSecondaryGtLocationContact());
+                    gtToolUse.setInAlternateGtLocContact(gtLocation.getAlternateGtLocationContact());
+                }
                 gtToolUse.setGtStatusCode("IE");
-
-
                 gtMaster.setToolNumRev(gtMaster.getToolNumRev() + 1);
                 gtMaster.setStockRoom(transaction.getInStockRoom());
                 gtMaster.setLocation(transaction.getLocation()); 
@@ -1161,9 +1177,11 @@ public class GageAndToolService {
                     gtTransUse.setTransUseInMtsn(memoService.saveMemo("GT", gtTransUse.getBusinessUnit(), transaction.getCommentInText(), 0L));
                 }
                 gtTransUse.setInLocation(transaction.getLocation());
-                gtTransUse.setInPrimaryGtLocContact(gtLocation.getPrimaryGtLocationContact());
-                gtTransUse.setInSecondaryGtLocContact(gtLocation.getSecondaryGtLocationContact());
-                gtTransUse.setInAlternateGtLocContact(gtLocation.getAlternateGtLocationContact());
+                if(gtLocation != null) {
+                    gtTransUse.setInPrimaryGtLocContact(gtLocation.getPrimaryGtLocationContact());
+                    gtTransUse.setInSecondaryGtLocContact(gtLocation.getSecondaryGtLocationContact());
+                    gtTransUse.setInAlternateGtLocContact(gtLocation.getAlternateGtLocationContact());
+                }
                 gtTransUse.setGtStatusCode("TI");
                 
                 gtMasterDAO.saveOrUpdateTransactionInAndGtMaster(gtTransUse, gtMaster);

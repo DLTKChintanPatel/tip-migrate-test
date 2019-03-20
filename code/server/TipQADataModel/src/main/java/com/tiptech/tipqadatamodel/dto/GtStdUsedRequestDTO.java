@@ -1,4 +1,4 @@
-// LINT_TAG A1ADE27E44D2E3103DA18A31E1491EC61728CB50D7F890C56E0FEF14D3593CC
+// LINT_TAG 700DE6231C9FDAA240DE721E0D5E70B631C2B934F3A27F2A4432FBD8B49B04B
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -63,6 +63,7 @@ public class GtStdUsedRequestDTO extends BaseDTO {
     private Date lastCalDate;
     private String partRevision;
     private boolean isNew;
+    private boolean isDeleted;
 
     /**
      * @return the toolNum
@@ -582,4 +583,12 @@ public class GtStdUsedRequestDTO extends BaseDTO {
         this.isNew = isNew;
     }
 
+    public boolean isIsDeleted() {
+        return isDeleted;
+    }
+
+    public void setIsDeleted(boolean isDeleted) {
+        this.isDeleted = isDeleted;
+    }
+    
 }

@@ -1,4 +1,4 @@
-// LINT_TAG 6C4DA8416F60D14FF2BFDA30B075B47E9D633FC98F1D989997A1D0DA9C913F0E
+// LINT_TAG F654F4743C3B42B17EE8D1DF311A5B7A70220D038A85E05583FD672E5A16104A
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -136,6 +136,8 @@ import com.tiptech.tipqaservices.service.LocationService;
 import com.tiptech.tipqaservices.service.LookupService;
 import com.tiptech.tipqaservices.service.ValidationService;
 import com.tiptech.tipqadatamodel.aspect.Loggable;
+import com.tiptech.tipqaservices.dto.GetGWorkOrderOperationStepsListRequestDTO;
+import com.tiptech.tipqaservices.dto.GetGWorkOrderOperationStepsListResponseDTO;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -1175,6 +1177,22 @@ public class LookupController {
             logger.error(e.getMessage(), e);
             response = new FindFormAssetNumberResponseDTO();
             response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "/find/getWorkOrderOperationStepsListFindForm", method = RequestMethod.PUT)
+    public GetGWorkOrderOperationStepsListResponseDTO getWorkOrderOperationStepsListFindForm(@RequestBody GetGWorkOrderOperationStepsListRequestDTO request) {
+        GetGWorkOrderOperationStepsListResponseDTO response = null;
+        try {
+            if (request != null && request.validate()) {
+                response = lookupService.getWorkOrderOperationStepsListFindForm(request);
+            }
+        } catch (Exception e) {
+            logger.error("Exception Occured : " + e.getMessage(), e);
+            response = new GetGWorkOrderOperationStepsListResponseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }
         return response;
     }

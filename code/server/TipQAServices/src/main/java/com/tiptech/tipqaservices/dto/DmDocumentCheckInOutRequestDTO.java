@@ -1,4 +1,4 @@
-// LINT_TAG 529EDE74067017176D100C97BF17AC7C533D53BCB966475DE88954A71C015128
+// LINT_TAG 8DFB29FC054C1595B28E534E372141B3910A97385A912A9BBC0951ECAA5C6C20
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -16,8 +16,17 @@ public class DmDocumentCheckInOutRequestDTO {
     private String agingComments;
     private boolean checkIn;
     private boolean checkOut;
+    private boolean unCheckOut;
     private String filename;
     private byte[] attachment;
+
+    public boolean isUnCheckOut() {
+        return unCheckOut;
+    }
+
+    public void setUnCheckOut(boolean unCheckOut) {
+        this.unCheckOut = unCheckOut;
+    }
 
     public long getDmsn() {
         return dmsn;

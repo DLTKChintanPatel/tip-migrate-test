@@ -1,4 +1,4 @@
-// LINT_TAG BABC573928B9EF95B13A0B0EE5985BEBF05AFA5DE6D54B7BD7D7AEBACFEBB1BC
+// LINT_TAG 10B78FB913C8343B327F4610325B11695974DA1A62FBE597615EE847833AAD04
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -16,6 +16,7 @@ import com.tiptech.tipqadatamodel.domain.DmDocumentToKeyword;
 import com.tiptech.tipqadatamodel.domain.DmNotifications;
 import com.tiptech.tipqadatamodel.domain.DmPwadmin;
 import com.tiptech.tipqadatamodel.domain.DmReleased;
+import com.tiptech.tipqadatamodel.domain.DmSubscriptionRelation;
 import com.tiptech.tipqadatamodel.domain.DmType;
 import com.tiptech.tipqadatamodel.domain.DmTypeHist;
 import com.tiptech.tipqadatamodel.domain.DmTypeToCatRel;
@@ -29,6 +30,7 @@ import com.tiptech.tipqadatamodel.dto.DmChildDocsResponseDTO;
 import com.tiptech.tipqadatamodel.dto.DmCustomersDTO;
 import com.tiptech.tipqadatamodel.dto.DmDocumentResultDTO;
 import com.tiptech.tipqadatamodel.dto.DmItemDTO;
+import com.tiptech.tipqadatamodel.dto.DmSubscriptionDTO;
 import com.tiptech.tipqadatamodel.dto.DmSupplierDTO;
 import com.tiptech.tipqadatamodel.dto.FindFormDmNumberRecordDTO;
 import com.tiptech.tipqadatamodel.dto.FindFormDmNumberRequestDTO;
@@ -1212,6 +1214,25 @@ public class DMDocumentDAO extends BaseDAO {
         DmChildDocs dmChildDocs = (DmChildDocs) ca.uniqueResult();
         return dmChildDocs;
     }
+    
+    public List<DmSubscriptionRelation> getDmSubscriptionRel(long dmsn, String loginid, List<String> businessUnits) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria ca = session.createCriteria(DmSubscriptionRelation.class);
+        ca.add(Restrictions.eq("dmsn", dmsn));
+        ca.add(Restrictions.eq("loginid", loginid));
+        ca.add(Restrictions.in("businessUnit", businessUnits));
+        List<DmSubscriptionRelation> response = ca.list();
+        return response;
+    }
+    
+    public DmSubscriptionRelation getDmSubscriptionRel(long dmSubscriptionRelationPk, List<String> businessUnits) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria ca = session.createCriteria(DmSubscriptionRelation.class);
+        ca.add(Restrictions.eq("dmSubscriptionRelationPk", dmSubscriptionRelationPk));
+        ca.add(Restrictions.in("businessUnit", businessUnits));
+        DmSubscriptionRelation response = (DmSubscriptionRelation) ca.uniqueResult();
+        return response;
+    }
 
     public Boolean deleteDmChildDocument(long dmsn,long chilDmsn) {
         Session session = sessionFactory.getCurrentSession();
@@ -1998,6 +2019,31 @@ public class DMDocumentDAO extends BaseDAO {
         query.setParameter( "BUSINESS_UNIT", businessUnit );
         query.setParameter( "DMSN", dmsn );
         query.executeUpdate();
+    }
+    
+    public List<DmSubscriptionDTO> getDmSubscriptionList(long dmsn, String BusinessUnit) {
+
+        StringBuilder sql = new StringBuilder(2048);
+        sql.append(" SELECT sub.LOGINID, sub.BUSINESS_UNIT, sub.DATE_MODIFIED, sub.WHO_MODIFIED, \n"
+                + " sub.SUBSCRIPTION_IDENT, id.PHONE, id.EMAIL, bom.PERSONNEL_TITLE, bom.DEPT_NUM, dpt.DEPT_NAME, id.FIRSTNAME, id.LASTNAME, sub.DMSN, sub.DM_SUBSCRIPTION_RELATION_PK \n"
+                + " FROM DM_SUBSCRIPTION_RELATION sub \n"
+                + " LEFT JOIN AC_IDS id ON (id.LOGINID = sub.LOGINID) \n"
+                + " LEFT JOIN AC_IDS_BUM bom ON (bom.LOGINID = sub.LOGINID) \n"
+                + " LEFT JOIN G_DEPARTMENTS dpt ON ( dpt.DEPT_NUMBER = bom.DEPT_NUM AND dpt.BUSINESS_UNIT = bom.BUSINESS_UNIT) \n"
+                + " WHERE sub.DMSN = :DMSN \n"
+                + " AND bom.BUSINESS_UNIT = :BU \n");
+        
+        Session session = sessionFactory.getCurrentSession();
+        SQLQuery query = session.createSQLQuery(sql.toString());
+        List<DmSubscriptionDTO> result = new ArrayList<>();
+        query.setParameter("DMSN", dmsn);
+        query.setParameter("BU", BusinessUnit);
+        List<Object[]> resultList = query.list();
+        for (Object[] element : resultList) {
+            DmSubscriptionDTO record = new DmSubscriptionDTO(element);
+            result.add(record);
+        }
+        return result;
     }
     
 }

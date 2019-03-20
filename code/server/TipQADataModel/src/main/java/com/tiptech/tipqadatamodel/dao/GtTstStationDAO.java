@@ -1,3 +1,4 @@
+// LINT_TAG DEFBF0A2CA92BB822409585F4B42A2C137726D499D46E98F4D41649715469F56
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -89,7 +90,7 @@ public class GtTstStationDAO extends BaseDAO{
         }
     }
     
-    public Boolean deleteDtTstStation(String businessUnit, String toolNum, String subToolNum) {
+    public Boolean deleteGtTstStation(String businessUnit, String toolNum, String subToolNum) {
         Session session = sessionFactory.getCurrentSession();
 
         StringBuilder sb = new StringBuilder(2000);

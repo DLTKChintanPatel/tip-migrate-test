@@ -1,4 +1,4 @@
-// LINT_TAG 1305357750CF6C2FFE8CBF07977BFA488DB8CA3CCF898828623C73ECE1CCF11A
+// LINT_TAG 7EA3D1D50CCB46FC4E438F108D9B2C6D7ADFCEEC6FF7BA5DDDFCDC467CB04BA9
 package com.tiptech.tipqaweb.controller;
 
 import com.tiptech.tipqadatamodel.dto.OpenNcSnListRequestDTO;
@@ -38,10 +38,13 @@ import com.tiptech.tipqaservices.service.TestInspectSaveService;
 import com.tiptech.tipqaservices.service.TestInspectService;
 import com.tiptech.tipqadatamodel.aspect.Loggable;
 import com.tiptech.tipqadatamodel.dto.InternalCustSerialNumRelQueryResultListResponseDTO;
+import com.tiptech.tipqadatamodel.dto.TraceElemTransactionsQueryResponseDTO;
 import com.tiptech.tipqaservices.dto.GetTraceStatusInternCustSnRelHistRequestDTO;
 import com.tiptech.tipqaservices.dto.GetTraceStatusInternCustSnRelHistResponseDTO;
 import com.tiptech.tipqaservices.dto.InternalCustSerialNumRelQueryRequestDTO;
 import com.tiptech.tipqaservices.dto.InternalCustSerialNumRelUpdateRequestDTO;
+import com.tiptech.tipqaservices.dto.SnTransHistUpdateDelRequestDTO;
+import com.tiptech.tipqaservices.dto.TraceElemTransactionsQueryRequestDTO;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -403,6 +406,54 @@ public class TestInspectController {
         try {
             if (request != null && request.validate()) {
                 response = testInspectService.getGSerialAssignHist(request);
+            }
+        } catch (Exception e) {
+            response = new GetTraceStatusInternCustSnRelHistResponseDTO();
+            logger.error(e.getMessage(), e);
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "sn/getTraceElemTransactionsQueryResult", method = RequestMethod.PUT)
+    public @ResponseBody
+    TraceElemTransactionsQueryResponseDTO getTraceElementTransactionsQueryResultList(@RequestBody TraceElemTransactionsQueryRequestDTO request) {
+        TraceElemTransactionsQueryResponseDTO response = null;
+        try {
+            if (request != null && request.validate()) {
+                response = testInspectService.getTraceElementTransactionsQueryResult(request);
+            }
+        } catch (Exception e) {
+            response = new TraceElemTransactionsQueryResponseDTO();
+            logger.error(e.getMessage(), e);
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "sn/updateDelTraceElemTransactions", method = RequestMethod.PUT)
+    public @ResponseBody
+    SnTransHistUpdateDelRequestDTO updateDelTraceElemTransactions(@RequestBody SnTransHistUpdateDelRequestDTO request) {
+        SnTransHistUpdateDelRequestDTO response = null;
+        try {
+            if (request != null && request.validate()) {
+                response = testInspectService.updateDelTraceElementTransactionsRecord(request);
+            }
+        } catch (Exception e) {
+            response = new SnTransHistUpdateDelRequestDTO();
+            logger.error(e.getMessage(), e);
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "sn/getTraceElementTransactionsAuditTrail", method = RequestMethod.PUT)
+    public @ResponseBody
+    GetTraceStatusInternCustSnRelHistResponseDTO getTraceElementTransactionsAuditTrail(@RequestBody GetTraceStatusInternCustSnRelHistRequestDTO request) {
+        GetTraceStatusInternCustSnRelHistResponseDTO response = null;
+        try {
+            if (request != null && request.validate()) {
+                response = testInspectService.getTraceElemTransactionsHistory(request);
             }
         } catch (Exception e) {
             response = new GetTraceStatusInternCustSnRelHistResponseDTO();
