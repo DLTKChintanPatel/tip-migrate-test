@@ -1,4 +1,4 @@
-// LINT_TAG 98EBECF04CC87C8F51E87A930F03D0153C4BD89B4709B2BF5F4A186BAAFBF80F
+// LINT_TAG 62A5247156CB269ACA6C033C502EA9AAFF3CC9C1963B11B175C0AC165B4CB720
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -1568,6 +1568,14 @@ class DataService {
 
     saveAmPassFailCode(params) {
         return this.doPut('audit/saveAmPassFailCode', params);
+    }
+
+    getAmEscalationList(params) {
+        return this.doPut('audit/getEscalationList', params);
+    }
+
+    updateAmEscalation(params) {
+        return this.doPut('audit/updateEscalation', params);
     }
 
     getLocationCodeList(params) {

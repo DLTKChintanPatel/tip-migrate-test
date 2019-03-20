@@ -1,4 +1,4 @@
-// LINT_TAG 1E03C44C3BD242DD9B6C7854BB0BE500336BAB019D044775A9FE8415E3355C9
+// LINT_TAG C5D658296922E826A3D44137D1637F39754A44F2B9B6A215EFADEA270CE658B6
 'use strict';
 import $log from 'hlog';
 import ComponentController from './components/components.controller';
@@ -3688,6 +3688,12 @@ class AppController extends ComponentController {
                                         "name": lang.SPECIFIC_CRITERIA,
                                         "url": "app.amspecificcriteria.amspecificcriteriaquery",
                                         "accessType": this.userData.menuAccessMap.AMfrmAmCriteria389 ? this.userData.menuAccessMap.AMfrmAmCriteria389.accessType : "N"
+                                    },
+                                    {
+                                        "isVisible": this.userCanViewPage('AMfrmAmEscalation389'),
+                                        "name": lang.ESCALATION,
+                                        "url": "app.amescalation.amescalationlist",
+                                        "accessType": this.userData.menuAccessMap.AMfrmAmEscalation389 ? this.userData.menuAccessMap.AMfrmAmEscalation389.accessType : "N"
                                     }
                                 ]
                             }

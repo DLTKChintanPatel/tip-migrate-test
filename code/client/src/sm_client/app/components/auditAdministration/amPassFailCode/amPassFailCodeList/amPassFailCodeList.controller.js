@@ -1,4 +1,4 @@
-// LINT_TAG EA02C1E9F164983BA7D13C2524F3A7D07CE50888977E47EA9628B099669A2BFD
+// LINT_TAG 82A0EF0AA45AD7C78F8E86A9534D4EE6727C7FD87DC71A7A8348533F662EF20B
 'use strict';
 import $log from 'hlog';
 import AmPassFailCodeController from '../amPassFailCode.controller';
@@ -7,7 +7,7 @@ import { getGridInstance, gridDoubleClick } from '../../../grid/grid.controller'
 
 class AmPassFailCodeListController extends AmPassFailCodeController {
     constructor(amPassFailCodeListService, dataService, $state, ampassfailcodedomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService) {
-        super('auditObjectiveCommentsList', dataService, ampassfailcodedomain, amPassFailCodeListService, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService);
+        super('amPassFailCodeList', dataService, ampassfailcodedomain, amPassFailCodeListService, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService);
         // super.activate();
         this.ampfListGridContainer = 'ampfListGridContainer';
         this.dataService = dataService;
