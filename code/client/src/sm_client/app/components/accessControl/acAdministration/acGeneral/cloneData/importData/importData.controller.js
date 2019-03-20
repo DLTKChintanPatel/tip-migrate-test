@@ -1,4 +1,4 @@
-// LINT_TAG 70983EC61AD1885225C2C267B9564049C240191773B3CA93D4020BB9D491BA09
+// LINT_TAG F34EFD1CCC9CE65BAFD1F01FCB6F788DC89593684631B5F002A6D11CF978EFCD
 'use strict';
 import cloneDataController from '../cloneData.controller';
 class importDataController extends cloneDataController {
@@ -20,18 +20,27 @@ class importDataController extends cloneDataController {
     }
 
     importData() {
-        this.disableOK = true;
-        this.importStartMessage = this.vari[0].IMPORT_START_MESSAGE;
-        angular.element("#importStartModal").modal("show");
-        this.importRequestData.fileLocation = this.importRequestData.fileLocation.replace(/\\/g, "\\\\");
-        let params = {
-            connectionName: this.importRequestData.connectionName,
-            fieldValue: this.importRequestData.fieldValue,
-            fileLocation: this.importRequestData.fileLocation
-        };
-        this.importDataService.cloneDataImport(params);
+        if (this.importRequestData.fieldValue == null){
+            this.importStartMessage = this.vari[0].ENTER_NEW_BUSINESS_UNIT;
+            angular.element("#importStartModal").modal("show"); 
+        } else {
+            if (this.importRequestData.fileLocation == null){
+                this.importStartMessage = this.vari[0].ENTER_FILE_LOCATION;
+                angular.element("#importStartModal").modal("show");
+            } else {
+                this.disableOK = true;
+                this.importStartMessage = this.vari[0].IMPORT_START_MESSAGE;
+                angular.element("#importStartModal").modal("show");
+                this.importRequestData.fileLocation = this.importRequestData.fileLocation.replace(/\\/g, "\\\\");
+                let params = {
+                    connectionName: this.importRequestData.connectionName,
+                    fieldValue: this.importRequestData.fieldValue,
+                    fileLocation: this.importRequestData.fileLocation
+                };
+                this.importDataService.cloneDataImport(params);
+            }
+        } 
     }
-
 }
 
 export default importDataController;
