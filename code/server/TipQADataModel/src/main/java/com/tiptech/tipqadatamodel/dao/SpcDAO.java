@@ -1,4 +1,4 @@
-// LINT_TAG 48E39B41A81A8F11A0E843A95D20D2372023A0B2DF7115AAB2D6DC093D0795B0
+// LINT_TAG EFFED5691E02318C951D0C7172850B6EB68F5C9BF4CC4279D08A80D9EB61316E
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -652,9 +652,9 @@ public class SpcDAO extends BaseDAO {
         }
         if (!isNullorEmpty(request.getCritCode())) {
             if (request.getCritCode().contains("%") || request.getCritCode().contains("_")) {
-                sb.append("      AND ((C.CRIT_CODE LIKE :critCode) OR (CC.CRIT_CODE LIKE :critCode))\n");
+                sb.append("      AND CRIT_CODE LIKE :critCode\n");
             } else {
-                sb.append("      AND ((C.CRIT_CODE = :critCode) OR (CC.CRIT_CODE = :critCode))\n");
+                sb.append("      AND CRIT_CODE = :critCode\n");
             }
         }
         sb.append("ORDER BY S.SPC_SESSION_PK ASC, N.RESULT_COUNTER ASC, N.SPC_NUM_RESULT_PK ASC\n");
@@ -924,9 +924,9 @@ public class SpcDAO extends BaseDAO {
         }
         if (!isNullorEmpty(request.getCritCode())) {
             if (request.getCritCode().contains("%") || request.getCritCode().contains("_")) {
-                sb.append("      AND ((C.CRIT_CODE LIKE :critCode) OR (CC.CRIT_CODE LIKE :critCode))\n");
+                sb.append("      AND CRIT_CODE LIKE :critCode\n");
             } else {
-                sb.append("      AND ((C.CRIT_CODE = :critCode) OR (CC.CRIT_CODE = :critCode))\n");
+                sb.append("      AND CRIT_CODE = :critCode\n");
             }
         }
         sb.append("ORDER BY R.RESULT_ID\n");
