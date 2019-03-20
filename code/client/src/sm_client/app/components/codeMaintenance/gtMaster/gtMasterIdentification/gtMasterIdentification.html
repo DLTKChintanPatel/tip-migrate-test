@@ -9,40 +9,40 @@
                 </div>
                 <div style="clear: both;"></div>
             </div>
-            <div class="tipitem margin-betn-divs" ui-sortable="vm.sortableOptionsPoDetailView" ng-model="vm.poDetailView">
-                <b>{{vm.vari[0].PURCHASE_ORDER_DETAILS}}</b><br /><br />
-                <div ng-class="{'form-group col-xs-12 col-sm-6 col-md-4 col-lg-3': element.width == null && element.isVisible,'form-group {{element.width}}': element.width != null && element.isVisible}"  ng-repeat="element in vm.poDetailView">
+            <fieldset class="scheduler-border tipitem" ng-show="(vm.gtType.maintScreen == 5 && vm.poDetailView && vm.poDetailView.length > 0)" ui-sortable="vm.sortableOptionsPoDetailView" ng-model="vm.poDetailView">
+                <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].PURCHASE_ORDER_DETAILS}}">{{vm.vari[0].PURCHASE_ORDER_DETAILS}}</legend>
+                <div ng-class="{'form-group col-xs-12 col-sm-6 col-md-4': element.width == null && element.isVisible,'form-group {{element.width}}': element.width != null && element.isVisible}"  ng-if="element.isVisible" ng-repeat="element in vm.criticalView">
                     <tipqaui element="element" lang="vm.vari[0]"></tipqaui>
                 </div>
                 <div style="clear: both;"></div>
-            </div>
-            <div class="tipitem margin-betn-divs" ui-sortable="vm.sortableOptionsContractView" ng-model="vm.contractView">
-                <b>{{vm.vari[0].CONTRACT}}</b><br /><br />
+            </fieldset>
+            <fieldset class="scheduler-border tipitem" ng-show="(vm.gtType.maintScreen == 5 && vm.contractView && vm.contractView.length > 0)" ui-sortable="vm.sortableOptionsContractView" ng-model="vm.contractView">
+                <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].CONTRACT}}">{{vm.vari[0].CONTRACT}}</legend>
                 <div ng-class="{'form-group col-xs-12 col-sm-6 col-md-4 col-lg-3': element.width == null && element.isVisible,'form-group {{element.width}}': element.width != null && element.isVisible}"  ng-repeat="element in vm.contractView">
                     <tipqaui element="element" lang="vm.vari[0]"></tipqaui>
                 </div>
                 <div style="clear: both;"></div>
-            </div>
-            <div class="tipitem margin-betn-divs" ui-sortable="vm.sortableOptionsInventoryView" ng-model="vm.inventoryView">
-                <b>{{vm.vari[0].INVENTORY}}</b><br /><br />
+            </fieldset>
+            <fieldset class="scheduler-border tipitem" ng-show="(vm.gtType.maintScreen == 5 && vm.inventoryView && vm.inventoryView.length > 0)" ui-sortable="vm.sortableOptionsInventoryView" ng-model="vm.inventoryView">
+                <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].INVENTORY}}">{{vm.vari[0].INVENTORY}}</legend>
                 <div ng-class="{'form-group col-xs-12 col-sm-6 col-md-4 col-lg-3': element.width == null && element.isVisible,'form-group {{element.width}}': element.width != null && element.isVisible}"  ng-repeat="element in vm.inventoryView">
                     <tipqaui element="element" lang="vm.vari[0]"></tipqaui>
                 </div>
                 <div style="clear: both;"></div>
-            </div>
+            </fieldset>
             <div class="tipitem margin-betn-divs" ui-sortable="vm.sortableOptionsCommentsView" ng-model="vm.commentsView">
                 <div ng-class="{'form-group col-xs-12 col-sm-6 col-md-4 col-lg-3': element.width == null && element.isVisible,'form-group {{element.width}}': element.width != null && element.isVisible}"  ng-repeat="element in vm.commentsView">
                     <tipqaui element="element" lang="vm.vari[0]"></tipqaui>
                 </div>
                 <div style="clear: both;"></div>
             </div>
-            <div class="tipitem margin-betn-divs" ui-sortable="vm.sortableOptionsRevisionHistoryView" ng-model="vm.revisionHistoryView">
-                <b>{{vm.vari[0].REVISION_HISTORY}}</b><br /><br />
+            <fieldset class="scheduler-border tipitem" ng-show="(vm.revisionHistoryView && vm.revisionHistoryView.length > 0)" ui-sortable="vm.sortableOptionsRevisionHistoryView" ng-model="vm.revisionHistoryView">
+                <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].REVISION_HISTORY}}">{{vm.vari[0].REVISION_HISTORY}}</legend>
                 <div ng-class="{'form-group col-xs-12 col-sm-6 col-md-4 col-lg-3': element.width == null && element.isVisible,'form-group {{element.width}}': element.width != null && element.isVisible}"  ng-repeat="element in vm.revisionHistoryView">
                     <tipqaui element="element" lang="vm.vari[0]"></tipqaui>
                 </div>
                 <div style="clear: both;"></div>
-            </div>
+            </fieldset>
         </div>
         <div ng-include="'./app/common/html/global/validationTypeInfo.html'" ng-show="vm.isFromGtUIConfig && vm.userData.isWebAdmin"></div>
         <div class="fixed-footer-button" ng-show="vm.isFromGtUIConfig && vm.userData.isWebAdmin">
@@ -109,3 +109,6 @@
 
 <tippartnumberfindform lang="vm.vari[0]" pagescope="vm"></tippartnumberfindform>
 <tipmanufacturerfindform lang="vm.vari[0]" pagescope="vm"></tipmanufacturerfindform>
+<tipcontractfindform lang="vm.vari[0]" pagescope="vm"></tipcontractfindform>
+<tipcustomerfindform lang="vm.vari[0]" pagescope="vm"></tipcustomerfindform>
+<tipdepartmentfindform lang="vm.vari[0]" pagescope="vm"></tipdepartmentfindform>

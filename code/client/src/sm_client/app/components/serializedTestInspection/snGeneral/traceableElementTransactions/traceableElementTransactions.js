@@ -1,4 +1,4 @@
-// LINT_TAG 2406C76EBF942FF1AEEE5CB5909513F11BFB0F087446D6976F16084061CFE932
+// LINT_TAG 2CFF66B371526EF873C11D4F92378CE8D0598F847D72D667A347999E1753FBDD
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -8,7 +8,7 @@ import traceableElementTransactionsComponent from './traceableElementTransaction
 import traceableElementTransactionsDomain from './traceableElementTransactions.domain.js';
 import traceableElementTransactionsService from './traceableElementTransactions.svc.js';
 import 'angular-ui-sortable';
-//import traceableElementTransactionsQuery from './traceableElementTransactionsQuery/traceableElementTransactionsQuery.js';
+import traceableElementTransactionsQuery from './traceableElementTransactionsQuery/traceableElementTransactionsQuery.js';
 import traceableElementTransactionsList from './traceableElementTransactionsList/traceableElementTransactionsList.js';
 import traceableElementTransactionsFormView from './traceableElementTransactionsFormView/traceableElementTransactionsFormView.js';
 import TipAdminUIDrawer from '../../../common/adminUiDrawer/adminUiDrawer';
@@ -21,7 +21,7 @@ let traceableElementTransactions = angular.module( 'app.traceableelementtransact
     'ui.router',
     'ui.bootstrap',
     traceableElementTransactionsList.name,
-    //traceableElementTransactionsQuery.name,
+    traceableElementTransactionsQuery.name,
     traceableElementTransactionsFormView.name
     
 ] )

@@ -22,7 +22,7 @@
                             <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].OPERATION_CODE}}">{{vm.vari[0].OPERATION_CODE}}</label>
                             <input id="operationCode" type="text" min="0" class="form-control"
                                    ng-model="vm.domain.operationCode"><span
-                            ng-click="vm.openOperationFindForm()"
+                            ng-click="vm.openWorkOrderOperationStepsFindForm()"
                             style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 73px"
                             class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                         </div>
@@ -91,7 +91,7 @@
     </div>
 
     <!-- Find Forms -->
-    <tipoperationfindform lang="vm.vari[0]" pagescope="vm"></tipoperationfindform>
+    <tipworkorderoperationstepsfindform lang="vm.vari[0]" pagescope="vm"></tipworkorderoperationstepsfindform>
     <tipworkorderfindform lang="vm.vari[0]" pagescope="vm"></tipworkorderfindform>
     <tipassetnumberfindform lang="vm.vari[0]" pagescope="vm"></tipassetnumberfindform>
 </div>

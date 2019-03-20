@@ -1,4 +1,4 @@
-// LINT_TAG 215BD7804257B46A8115DEC6062917E5ADD8071123D51736E19E00BCBD68F12D
+// LINT_TAG 18547785BBE5726AAAF290A8FC273F5F6EA7EB563ECEC727BEB3016D9713FB48
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../../components.controller';
@@ -151,7 +151,7 @@ class SnProcReportTypeController extends ComponentController {
                     this.warningMessage = this.vari[0][data.data.message] ? this.vari[0][data.data.message] : data.data.message;
                     angular.element( "#snProcReportTypeParentWarningModal" ).modal( "show" );
                 } else {
-                    if ( params.isUpdating && !params.isReactivating) {
+                    if ( params.isUpdating ) {
                         this.domain.currentGridResults[this.domain.currentSnProcReportTypeRecordIndex] = data.data.snProcRptRec;
                     } else if(params.isCreating) {
                         this.domain.currentGridResults.push( data.data.snProcRptRec );

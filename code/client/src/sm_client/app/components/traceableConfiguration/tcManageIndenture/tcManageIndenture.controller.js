@@ -1,4 +1,4 @@
-// LINT_TAG 61B69EFA43A71303BF1F2827F212EF137F550AC937083AD44C0973DC872E9DBA
+// LINT_TAG 8938C0D7499FD228CE6C07BF12999E240D197EFB0948F7C184AD161A4FF2CAFD
 'use strict';
 import $log from 'hlog';
 import TraceableConfigurationController from '../traceableConfiguration.controller';
@@ -67,10 +67,10 @@ class TcManageIndentureController extends TraceableConfigurationController {
     removeNcNode(listData){
         let tcIndenturedNodeListWithoutNc = [];
         tcIndenturedNodeListWithoutNc = angular.copy(listData);
-        // var filtered = tcIndenturedNodeListWithoutNc.children.filter(function(value, index, arr){
-        //     return value.ncnumber == null;
-        // });
-        // tcIndenturedNodeListWithoutNc.children = angular.copy(filtered);
+        var filtered = tcIndenturedNodeListWithoutNc.children.filter(function(value, index, arr){
+            return value.ncnumber == null;
+        });
+        tcIndenturedNodeListWithoutNc.children = angular.copy(filtered);
         this.nodeView.nodeViewConfig(tcIndenturedNodeListWithoutNc, this.state, true);
     }
 

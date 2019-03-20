@@ -1,7 +1,10 @@
-// LINT_TAG 7462D643457B619A3B0EFD4A67E77A371CE6F4A874B37DBF96CC3D5DE3C47B7D
+// LINT_TAG C29D716C2BCFA50A307BEF5A9325FE2CC0CB59C48E275F1CCBD05771A05AA219
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
+import {
+    openSpecificInstructionsForm
+} from "../specificInstruction/specificInstructionQuery/specificInstructionQuery.controller";
 
 class OperationCodeController extends ComponentController{
     constructor(name, dataService, operationcodedomain, operationcodeservice, $state, $stateParams, $q, $scope) {
@@ -210,7 +213,8 @@ class OperationCodeController extends ComponentController{
     }
 
     openSpecificInstructions() {
-        this.$state.go("app.codemaintenance.specificinstruction.specificinstructionquery")
+        this.$state.go("app.codemaintenance.specificinstruction.specificinstructionquery", 
+        {operationCode : (this.domain.currentSelectedOperationRecord ? this.domain.currentSelectedOperationRecord.operationCode : null)});
     }
 
 

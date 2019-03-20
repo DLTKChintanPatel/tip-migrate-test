@@ -1,4 +1,4 @@
-// LINT_TAG 68C02E5B59315E99ED32A50A7366548D433C5ED041246C2E1A578714F307F55F
+// LINT_TAG 9D397BA2E6627FAA535C6388B5D114C2607F79BCBE160D4D2B3C7F169BB6BBF8
 'use strict';
 import $log from 'hlog';
 import traceableElementTransactionsController from '../traceableElementTransactions.controller';
@@ -12,6 +12,7 @@ class traceableElementTransactionsListController extends traceableElementTransac
         this.dataService = dataService;
         this.$scope = $scope;
         this.$compile = $compile;
+        this.$state = $state;
         this.domain = traceableelementtransactionsdomain;
         this.traceableElementTransactionsListService = traceableElementTransactionsListService;
         this.userData = this.dataService.getUser().getUserData();
@@ -28,7 +29,7 @@ class traceableElementTransactionsListController extends traceableElementTransac
         var self = this;
 
         $scope.$on( 'RECORD_CHANGED', function ( ) {
-            self.updateGridRow();
+            self.changeSelectedRow();
         } );
 
         $scope.$on('tip:logout', () => {
@@ -64,6 +65,19 @@ class traceableElementTransactionsListController extends traceableElementTransac
             }
         }else{
             //TODO for Standalone. 
+            this.transGridData = this.domain.transDataGridResults || this.domain.traceElementTransactionsListFromDb || [];
+            this.mapSource = new DevExpress.data.DataSource( {
+                "store":    this.transGridData,
+                "paginate": false
+            } );
+            this.transDataGridResults = this.transGridData;
+            this.domain.transDataGridResults = this.transDataGridResults;
+            // if(this.domain.newQueryExecuted){
+            //     this.firstLoad = true;
+            //     this.repaintGrid = true;
+            //     this.domain.newQueryExecuted = false;
+            //     this.domain.currentRecordIndex = 0;
+            // }
         }
 
     }
@@ -122,32 +136,37 @@ class traceableElementTransactionsListController extends traceableElementTransac
             superOnContentReady( e );
             var dataGrid = getGridInstance( this.transGridContainer );
 
-            e.component.selectRowsByIndexes( 0 );
-            if ( e.component.getSelectedRowsData( 0 )[0] ) {
-                this.domain.currentRecordIndex = 0;
-                this.selectedGridRow = e.component.getSelectedRowsData( 0 )[0];
-                this.setSelectedGridRow(this.selectedGridRow);
-                this.updateViews();
+            if(!this.domain.selectedGridRow){
+                e.component.selectRowsByIndexes( 0 );
+                if ( e.component.getSelectedRowsData( 0 )[0] ) {
+                    this.domain.currentRecordIndex = 0;
+                    this.selectedGridRow = e.component.getSelectedRowsData( 0 )[0];
+                    this.setSelectedGridRow(this.selectedGridRow);
+                    // this.updateViews();
+                }
+
+                let filter = dataGrid.getCombinedFilter();
+                let sortOptions = dataGrid.getDataSource() ? dataGrid.getDataSource().sort() : null;
+
+                this.mapSource.filter( filter ? filter : null );
+                this.mapSource.sort( sortOptions ? sortOptions : null );
+
+                var self_ = this;
+                if ( filter || sortOptions ) {
+                    this.mapSource.load()
+                        .done( function ( items ) {
+                            $log.info( 'My filtered datasource', items );
+                            self_.domain.currentRecordIndex = 0;
+                            self_.domain.transDataGridResults = items;
+                            self_.selectedGridRow = items[0];
+                            self_.setSelectedGridRow(self_.selectedGridRow);
+                            dataGrid.selectRows( self_.selectedGridRow, false );
+                            // self_.updateViews();
+                        } );
+                }
             }
-
-            let filter = dataGrid.getCombinedFilter();
-            let sortOptions = dataGrid.getDataSource() ? dataGrid.getDataSource().sort() : null;
-
-            this.mapSource.filter( filter ? filter : null );
-            this.mapSource.sort( sortOptions ? sortOptions : null );
-
-            var self_ = this;
-            if ( filter || sortOptions ) {
-                this.mapSource.load()
-                    .done( function ( items ) {
-                        $log.info( 'My filtered datasource', items );
-                        self_.domain.currentRecordIndex = 0;
-                        self_.domain.transDataGridResults = items;
-                        self_.selectedGridRow = items[0];
-                        self_.setSelectedGridRow(self_.selectedGridRow);
-                        dataGrid.selectRows( self_.selectedGridRow, false );
-                        self_.updateViews();
-                    } );
+            else{
+                dataGrid.selectRows( this.domain.selectedGridRow, false );
             }
         };
         gridConfig.onSelectionChanged = ( e ) => {
@@ -158,7 +177,11 @@ class traceableElementTransactionsListController extends traceableElementTransac
             this.domain.currentRecordIndex = e.dataIndex;
             this.selectedGridRow = e.data;
             this.setSelectedGridRow(this.selectedGridRow);
-            this.updateViews();
+            this.domain.originalRecord = angular.copy(this.domain.selectedGridRow);
+            this.changeSelectedRow();
+            if (gridDoubleClick(e)) {
+                this.navigateToFormViewTab();
+            }
         };
         gridConfig.stateStoring = initGridStateStoring( self, self.transGridContainer, self.transGenericName );
         gridConfig.onToolbarPreparing = ( e ) => {
@@ -169,6 +192,23 @@ class traceableElementTransactionsListController extends traceableElementTransac
 
     setSelectedGridRow(data){
         this.domain.selectedGridRow = data;
+    }
+
+    changeSelectedRow () {
+        let dataGrid = getGridInstance( this.transGridContainer );
+        dataGrid.selectRows( this.domain.selectedGridRow, false );
+        this.scrollToSelectedListRow( dataGrid, this.domain.currentRecordIndex );
+    }
+
+    // www.devexpress.com/Support/Center/Question/Details/T501746/dxdatagrid-how-to-scroll-to-the-selected-row-on-another-page
+    scrollToSelectedListRow ( dataGrid, rowIndex ) {
+        if ( rowIndex >= 0 ) {
+            let pgSize = dataGrid.pageSize();
+            let pageIndex = Math.floor( rowIndex / pgSize );
+            if ( pageIndex !== dataGrid.pageIndex() ) {
+                dataGrid.pageIndex( pageIndex );
+            }
+        }
     }
 
     drilldownOperator ( index ) {
@@ -201,12 +241,13 @@ class traceableElementTransactionsListController extends traceableElementTransac
         }
     }
 
-    navigateToListTab() {
-        this.$state.go('app.traceableelementtransactions.traceableelementtransactionslist');
-    }
-
     navigateToFormViewTab() {
-        this.$state.go('app.traceableelementtransactions.traceableelementtransactionsformview');
+        if(this.$state.current.name.includes("sfetransactions")){
+            this.$state.go('app.shopfloorexecution.sfetransactions.sfetraceableelementtransactionsformview');
+        }
+        else{
+            this.$state.go('app.traceableelementtransactions.traceableelementtransactionsformview');
+        }
     }
 }
 

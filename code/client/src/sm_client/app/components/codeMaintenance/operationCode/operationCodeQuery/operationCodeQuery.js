@@ -1,4 +1,4 @@
-// LINT_TAG 6FA96CFB3405D18197D57B1DEE53B2E96156A1BC17AC813A5AC7C7C0A25B042A
+// LINT_TAG 5142AE0012829BCF6D844BD7603790A961D4821D79DF50BEE1CFAAB2762EE6E4
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -27,7 +27,8 @@ let operationCodeQuery = angular.module('operationcodequery', [
                 url: '/operationcodequery',
                 template: '<operationcodequery></operationcodequery>',
                 params: {
-                    accessType : null, 
+                    accessType : null,
+                    operationCode : null,
                 },
             });
     })

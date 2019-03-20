@@ -1,0 +1,38 @@
+// LINT_TAG A8443C4ADA7C321C0744FECC70EDEEA4BA5BF2F05488F74F1F4681E24C47FD64
+'use strict';
+import angular from 'angular';
+import 'angular-ui';
+import 'angular-ui-router';
+import amPassFailCodeComponent from './amPassFailCode.component';
+
+import 'angular-sanitize';
+import * as jQuery from 'jquery';
+import * as Globalize from 'jquery/globalize';
+import * as dx from 'DevExpress';
+import amPassFailCodeDomain from './amPassFailCode.domain';
+import amPassFailCodeService from './amPassFailCode.svc';
+import amPassFailCodeList from './amPassFailCodeList/amPassFailCodeList';
+import amPassFailCodeForm from './amPassFailCodeForm/amPassFailCodeForm';
+
+import 'angular-ui-sortable';
+
+let amPassFailCode = angular.module( 'app.ampassfailcode', [
+    'ui.router',
+    'ui.bootstrap',
+    amPassFailCodeList.name,
+    amPassFailCodeForm.name
+] )
+    .config( ( $stateProvider, $urlRouterProvider )=>{
+        $urlRouterProvider.otherwise( '/' );
+
+        $stateProvider
+            .state( 'app.ampassfailcode', {
+                "abstract": true,
+                "url":      '/ampassfailcode',
+                "template": '<ampassfailcode></ampassfailcode>'
+            } );
+    } )
+    .directive( 'ampassfailcode', amPassFailCodeComponent )
+    .factory( 'ampassfailcodedomain', amPassFailCodeDomain.factory )
+    .factory( 'ampassfailcodeservice', amPassFailCodeService.factory );
+export default amPassFailCode;

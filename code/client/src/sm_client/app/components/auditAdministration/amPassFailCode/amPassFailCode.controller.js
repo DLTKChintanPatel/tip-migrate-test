@@ -1,0 +1,181 @@
+// LINT_TAG 8CE19E4E5041C4833C33987291C2CE425688E539967E7E645509C8A942281044
+'use strict';
+import $log from 'hlog';
+import ComponentController from '../../components.controller';
+
+//insert code here
+class AmPassFailCodeController extends ComponentController {
+    constructor(name, dataService, ampassfailcodedomain, ampassfailcodeservice, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService) {
+        super(name, dataService, $state, $q, $scope, $timeout);
+        this.domain = ampassfailcodedomain;
+        this.messageDialogBoxService = messageDialogBoxService;
+        this.relationScope = $scope;
+        this.Scope = $scope.vm;
+        this.state = $state;
+        // this.$stateParams = $stateParams;
+        this.dataService = dataService;
+        this.userData = this.dataService.getUser().getUserData();
+        this.ampassfailcodeservice = ampassfailcodeservice;
+        this.vari = this.dataService.returnLanguage();
+
+        if (!this.vari) {
+            this.initLanguage($timeout);
+        }
+
+        if (this.userData.menuAccessMap.AMfrmAmPassFailCodes398.accessType == 'E') {
+            this.domain.readOnly = false;
+        } else if (this.userData.menuAccessMap.AMfrmAmPassFailCodes398.accessType == 'V') {
+            this.domain.readOnly = true;
+        } else {
+            // shouldn't be here
+        }
+
+        var self = this;
+
+        $scope.$on('tip:logout', () => {
+            $log.info("amPassFailCode tip:logout");
+            self.removeOrAddListeners(false);
+            var doLogout = self.cleanup("tip:logout");
+            if (angular.isUndefined(doLogout)) {
+                doLogout = true;
+            }
+            if (doLogout) {
+                self.logout(true);
+            } else {
+                self.springlogout();
+            }
+        });
+
+        $scope.$on('$stateChangeStart', function (event, toState, toParams, fromState, fromParams) {
+            if (self.domain.recordChanged) {
+                event.preventDefault();
+                self.warningMessage = self.vari[0].SAVE_DATA_WARNING;
+                self.messageDialogBoxService.show(self.warningMessage, self.enums.MESSAGE_DIALOG_BOX.OK);
+            }
+        });
+    }
+
+    setRecord(record) {
+        this.domain.setCurrentAmPf(record, this.userData.businessUnit);
+        this.relationScope.$broadcast('AMPF_RECORD_CHANGED');
+    }
+
+    // Navigation
+    prevRecord() {
+        if (this.domain.amPfListGridData && this.domain.amPfListGridData.length && this.domain.currentRecordIndex > 0) {
+            this.domain.currentRecordIndex--;
+            this.setRecord(this.domain.amPfListGridData[this.domain.currentRecordIndex]);
+        }
+    }
+
+    nextRecord() {
+        if (this.domain.amPfListGridData && this.domain.amPfListGridData.length && this.domain.currentRecordIndex < this.domain.amPfListGridData.length - 1) {
+            this.domain.currentRecordIndex++;
+            this.setRecord(this.domain.amPfListGridData[this.domain.currentRecordIndex]);
+        }
+    }
+
+    firstRecord() {
+        if (this.domain.amPfListGridData && this.domain.amPfListGridData.length) {
+            this.domain.currentRecordIndex = 0;
+            this.setRecord(this.domain.amPfListGridData[this.domain.currentRecordIndex]);
+        }
+    }
+
+    lastRecord() {
+        if (this.domain.amPfListGridData && this.domain.amPfListGridData.length) {
+            this.domain.currentRecordIndex = this.domain.amPfListGridData.length - 1;
+            this.setRecord(this.domain.amPfListGridData[this.domain.currentRecordIndex]);
+        }
+    }
+
+    allowPrev() {
+        return this.domain.amPfListGridData && this.domain.amPfListGridData.length && this.domain.currentRecordIndex > 0 && !this.domain.recordChanged;
+    }
+
+    allowNext() {
+        return this.domain.amPfListGridData && this.domain.amPfListGridData.length && this.domain.currentRecordIndex < (this.domain.amPfListGridData.length - 1) && !this.domain.recordChanged;
+    }
+
+    createNewPfCode() {
+        this.domain.currentAmPfRecord = {};
+        this.domain.currentAmPfRecord.whoModified = this.userData.loginId;
+        this.domain.currentAmPfRecord.dateModified = new Date();
+        this.domain.currentAmPfRecord.businessUnit = this.userData.businessUnit;
+        this.domain.setNotCurBU(this.domain.currentAmPfRecord, this.userData.businessUnit);
+        this.domain.markChanged(false);
+    }
+
+    addAmPassFailCode() {
+        let params = {}
+        params.isNew = true;
+        this.$state.go('app.ampassfailcode.ampassfailcodeform', params, { "reload": 'app.ampassfailcode.ampassfailcodeform' });
+        this.relationScope.$broadcast('AMPF_RECORD_CREATE');
+    }
+
+    clickDelete() {
+        let warningMessage = this.vari[0].DELETE_REC_YES_NO;
+        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
+            if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                this.deleteAmPassFailCode();
+            }
+        });
+    }
+
+    deleteCurrentRow(self) {
+        self.domain.amPfListGridData.splice(self.domain.currentRecordIndex, 1);
+        if (self.domain.amPfListGridData.length == self.domain.currentRecordIndex) {
+            self.domain.currentRecordIndex--;
+        }
+        if (self.domain.currentRecordIndex > -1) {
+            self.domain.setCurrentAmPf(self.domain.amPfListGridData[self.domain.currentRecordIndex], self.userData.businessUnit);
+        } else {
+            self.domain.clearCurrent(self.userData.businessUnit);
+        }
+        this.relationScope.$broadcast('AMPF_RECORD_DELETE');
+    }
+
+    deleteAmPassFailCode() {
+        let params = angular.copy(this.domain.currentAmPfRecord);
+        params.rStatus = 'I';
+        var self = this;
+        this.saveAmPfCode(params).then(data => {
+            $log.info("delete result: ", data);
+            if (data.message) {
+                let warningMessage = self.getVariMessage(data.message);
+                self.messageDialogBoxService.show(warningMessage, self.enums.MESSAGE_DIALOG_BOX.OK);
+            } else {
+                self.deleteCurrentRow(self);
+            }
+        });
+    }
+
+    saveAmPassFailCode() {
+        this.relationScope.$broadcast('AMPF_RECORD_SAVE');
+    }
+
+    saveAmPfCode(request) {
+        return this.dataService.saveAmPassFailCode(request).then(result => result.data);
+    }
+
+    cancelChanges() {
+        this.relationScope.$broadcast('AMPF_RECORD_CANCEL');
+    }
+
+    reactivateAmPfCode() {
+        let params = angular.copy(this.domain.currentAmPfRecord);
+        params.rStatus = 'A';
+        var self = this;
+        this.saveAmPfCode(params).then(data => {
+            $log.info("Reactivate result: ", data);
+            if (data.message) {
+                let warningMessage = self.getVariMessage(data.message);
+                self.messageDialogBoxService.show(warningMessage, self.enums.MESSAGE_DIALOG_BOX.OK);
+            } else {
+                self.deleteCurrentRow(self);
+            }
+        });
+    }
+}
+
+export default AmPassFailCodeController;

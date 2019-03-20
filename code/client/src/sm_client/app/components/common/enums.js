@@ -1,4 +1,4 @@
-// LINT_TAG CF4F29597409ECD373701803EEE1F4661B6DD90700CF24B619B1FDF895B2915C
+// LINT_TAG F2EC607BF60E9F3EE5507CD239867A9B5B9E22C475B775DB3EE330050D6AA0F2
 'use strict';
 
 class Enums {
@@ -143,6 +143,9 @@ class Enums {
         this.GT_MASTER_TEST_LIST_GRID_CONTAINER = 'gtMasterTestListGridContainer';
         this.GT_MASTER_TEST_LIST_GENERIC_NAME = 'gtMasterTestList';
 
+        this.GT_MASTER_STANDARD_GRID_CONTAINER = 'gtMasterStandardListGridContainer';
+        this.GT_MASTER_STANDARD_GENERIC_NAME = 'gtMasterStandardList';
+
         //SN
         this.SN_RANGE_GRID_CONTAINER = 'snRangeGridContainer';
         this.SN_RANGE_GENERIC_NAME = 'snRangeGenericName';
@@ -158,6 +161,8 @@ class Enums {
         this.INTERNAL_CUST_SN_REL_HISTORY_LIST_GENERIC_NAME = "internalCustSnRelHistoryListGenericName";
         this.TRACE_ELEMENT_STATUS_HISTORY_LIST_GRID_CONTAINER = "traceElementStatusHistoryListGridContainer";
         this.TRACE_ELEMENT_STATUS_HISTORY_LIST_GENERIC_NAME = "traceElementStatusHistoryListGenericName";
+        this.TRACE_ELEMENT_TRANS_HISTORY_LIST_GRID_CONTAINER = "traceElementTransHistoryListGridContainer";
+        this.TRACE_ELEMENT_TRANS_HISTORY_LIST_GENERIC_NAME = "traceElementTransHistoryListGenericName";
 
         this.GT_TOOL_USAGE_LIST_GRID_CONTAINER = 'gtToolUsageListGridContainer';
         this.GT_TOOL_USAGE_LIST_GENERIC_NAME = 'gtToolUsageList';

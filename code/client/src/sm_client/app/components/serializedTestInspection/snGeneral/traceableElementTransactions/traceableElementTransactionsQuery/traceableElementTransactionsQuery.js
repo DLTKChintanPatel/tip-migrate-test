@@ -1,4 +1,4 @@
-// LINT_TAG ECD9E49A851931D93CDF45C1D4DAED8E23C30E1A0CBADE97CA0C48D82EF5BD7F
+// LINT_TAG 118FEDB1A64D6A220E0653F76F89A4274C84F7BDBE83FCC57E91684FBC191514
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -7,7 +7,7 @@ import 'angular-sanitize';
 import traceableElementTransactionsQueryComponent from './traceableElementTransactionsQuery.component';
 import traceableElementTransactionsQueryService from './traceableElementTransactionsQuery.svc';
 
-let traceableelementtransactionsformview = angular.module( 'traceableelementtransactionsformview', [
+let traceableelementtransactionsquery = angular.module( 'traceableelementtransactionsquery', [
     'ui.router',
     'ui.bootstrap'
 ] )
@@ -15,12 +15,14 @@ let traceableelementtransactionsformview = angular.module( 'traceableelementtran
         $urlRouterProvider.otherwise( '/' );
 
         $stateProvider
-            .state( 'app.traceableelementtransactions.traceableelementtransactionsformview', {
-                //"abstract": true,
-                "url":      '/traceableelementtransactionsformview',
-                "template": '<traceableelementtransactionsformview></traceableelementtransactionsformview>'
+            .state( 'app.traceableelementtransactions.traceableelementtransactionsquery', {
+                "url":      '/traceableelementtransactionsquery',
+                "template": '<traceableelementtransactionsquery></traceableelementtransactionsquery>',
+                params: {
+                    accessType : null, 
+                },
             } );
     } )
-    .directive( 'traceableelementtransactionsformview', traceableElementTransactionsQueryComponent )
+    .directive( 'traceableelementtransactionsquery', traceableElementTransactionsQueryComponent )
     .factory( 'traceableElementTransactionsQueryService', traceableElementTransactionsQueryService.factory );
-export default traceableelementtransactionsformview;
+export default traceableelementtransactionsquery;

@@ -1,4 +1,4 @@
-// LINT_TAG F946454A4D606DDF805DB92E23A9D1FF5135E5DC58AC587312F8632F6D56CB17
+// LINT_TAG 43ED28A7ED711C1363313A3F1DBE62F50273B471C2635E99E7BC83EF3799821F
 'use strict';
 import $log from 'hlog';
 import SpecificInstructionController from '../specificInstruction.controller';
@@ -7,7 +7,6 @@ import { gridGetSelectedRowKeys , getGridInstance } from '../../../grid/grid.con
 import { openPartNumberFindForm } from '../../../common/partNumberFindForm/partNumberFindForm.controller'
 import { openOperationFindForm } from '../../../common/operationFindForm/operationFindForm.controller';
 import { openWorkOrderFindForm } from '../../../common/workOrderFindForm/workOrderFindForm.controller';
-
 
 class SpecificInstructionQueryController extends SpecificInstructionController {
     constructor(specificInstructionQueryService, dataService, $state, specificInstructionDomain, $stateParams, $q, $scope, $location, $timeout) {
@@ -24,7 +23,6 @@ class SpecificInstructionQueryController extends SpecificInstructionController {
         this.domain.auditTrailDisable = true;
         this.domain.isCreatingNewSpecificInstruction = false;
         this.vari = this.dataService.returnLanguage();
-        
         let self = this;
         
         $scope.$on( 'tip:logout', () => {
@@ -45,6 +43,10 @@ class SpecificInstructionQueryController extends SpecificInstructionController {
             this.domain.clearDomain();
         }
         this.initializeVariables();
+        if ( $stateParams.operationCode) {
+            this.specificInstructionQuery.operationCode = $stateParams.operationCode;
+            this.performQuery();
+        }
     }
 
     initializeVariables() {
@@ -129,5 +131,4 @@ class SpecificInstructionQueryController extends SpecificInstructionController {
         this.specificInstructionQuery.workOrder = selectedRow.workOrder;
     }
 }
-
 export default SpecificInstructionQueryController

@@ -1,4 +1,4 @@
-// LINT_TAG A27CC85EAD37AEEA0010F4DF50EE6DCA54E30009998012E56B4E21157D5670F7
+// LINT_TAG D1E0980329B835FBCE12EBC8638DBCB96D71A4901F9684C34CC98891D022F1DB
 'use strict';
 import $log from 'hlog';
 import CodeMaintenanceController from '../codeMaintenance.controller';
@@ -101,7 +101,7 @@ class GTMasterController extends CodeMaintenanceController {
     createNewSegment() {
         this.domain.createRecord();
         // this.getGtType().then(() => {    //TODO Remove
-            this.navToFormViewTab(true);
+            this.navToFormViewTab(true, {creationInitiated : true});
             // this.segmentScope.$broadcast('CREATE_DATA');
         // })
     }
@@ -129,6 +129,94 @@ class GTMasterController extends CodeMaintenanceController {
             })
     }
 
+    getAssetClassificationList() {
+        if(!this.domain.assetClassificationList) {
+            let params = {
+                status: "A",
+                businessUnit: this.userData.businessUnit
+            };
+            this.dataService.listAssetClassification( params )
+                .then( data => {
+                    data = data.data;
+                    if ( data.message ) {
+                        this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
+                        angular.element('#warningMessGTMasterIdentification').modal('show');
+                    } else {
+                        this.domain.assetClassificationList = data.gtToolClassList;
+                        this.domain.gtMaster.assetClassificationList = data.gtToolClassList
+                    }
+                } );
+        } else {
+            this.domain.gtMaster.assetClassificationList = this.domain.assetClassificationList;
+        }
+    }
+
+    getFedSupplyCodeList() {
+        if(!this.domain.fedSupplyCodeList) {
+            let params = {
+                status: "A",
+                businessUnit: this.userData.businessUnit
+            };
+            this.dataService.listFederalSupplyCode( params )
+                .then( data => {
+                    data = data.data;
+                    if ( data.message ) {
+                        this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
+                        angular.element('#warningMessGTMasterIdentification').modal('show');
+                    } else {
+                        this.domain.fedSupplyCodeList = data.gtFedSupplyCodeList;
+                        this.domain.gtMaster.fedSupplyCodeList = data.gtFedSupplyCodeList
+                    }
+                } );
+        } else {
+            this.domain.gtMaster.fedSupplyCodeList = this.domain.fedSupplyCodeList;
+        }
+    }
+
+    getFedSupplyClassificationList() {
+        if(!this.domain.fedSupplyClassificationList) {
+            let params = {
+                status: "A",
+                businessUnit: this.userData.businessUnit
+            };
+            this.dataService.listFederalSupplyClassification( params )
+                .then( data => {
+                    data = data.data;
+                    if ( data.message ) {
+                        this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
+                        angular.element('#warningMessGTMasterIdentification').modal('show');
+                    } else {
+                        this.domain.fedSupplyClassificationList = data.gtFedSupplyClassList;
+                        this.domain.gtMaster.fedSupplyClassificationList = data.gtFedSupplyClassList
+                    }
+                } );
+        } else {
+            this.domain.gtMaster.fedSupplyClassificationList = this.domain.fedSupplyClassificationList;
+        }
+    }
+    
+    getSecurityClassificationList() {
+        if(!this.domain.securityClassificationList) {
+            let params = {
+                status: "A",
+                businessUnit: this.userData.businessUnit
+            };
+            this.dataService.listIndustrialSecurityClassification( params )
+                .then( data => {
+                    data = data.data;
+                    if ( data.message ) {
+                        this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
+                        angular.element('#warningMessGTMasterIdentification').modal('show');
+                    } else {
+                        this.domain.securityClassificationList = data.gtIndustrialSecClassList;
+                        this.domain.gtMaster.securityClassificationList = data.gtIndustrialSecClassList
+                    }
+                } );
+        } else {
+            this.domain.gtMaster.securityClassificationList = this.domain.securityClassificationList;
+        }
+    }
+    
     deleteSegment() {
 
         let params = {
@@ -245,8 +333,13 @@ class GTMasterController extends CodeMaintenanceController {
         this.$state.go('app.codemaintenance.gtmaster.gtmasterquery');
     }
 
-    navToFormViewTab( forceReload ) {
-        this.$state.go('app.gtmaster.gtmasteridentification', { reload: forceReload } );
+    navToFormViewTab( forceReload, params ) {
+        let pagePath = 'app.gtmaster.gtmasteridentification';
+        if (forceReload) {
+            this.$state.go(pagePath, params, { reload: pagePath } );
+        } else {
+            this.$state.go(pagePath, params);
+        }
     }
 
     convertCheckbox(value) {

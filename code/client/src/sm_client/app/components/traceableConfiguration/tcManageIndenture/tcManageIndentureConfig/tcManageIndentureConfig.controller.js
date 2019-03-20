@@ -1,3 +1,4 @@
+// LINT_TAG 182279B7EA6B1D729B92CA1AED8DF7A7AA987267462FBE08E1BBBAC4D6CFDE9A
 'use strict';
 import $log from 'hlog';
 import TcManageIndentureController from '../tcManageIndenture.controller';
@@ -18,9 +19,9 @@ class TcManageIndentureConfigController extends TcManageIndentureController {
         this.initAttachmentBars();
 
         if(this.traceableconfigurationdomain.manageIndenturedListsData){
-            this.manageIndenturedConfig = this.traceableconfigurationdomain.manageIndenturedListsData.serialRelation;
+            this.manageIndenturedConfig = angular.copy(this.traceableconfigurationdomain.manageIndenturedListsData.serialRelation);
             if(this.manageIndenturedConfig) {
-                this.serialAssignAttachSettings.attachmentGrp = this.manageIndenturedConfig.custSnAttachmentGrp;
+                this.serialAssignAttachSettings.attachmentGrp = angular.copy(this.manageIndenturedConfig.custSnAttachmentGrp);
             }
             this.memoText = this.traceableconfigurationdomain.manageIndenturedMemoText;
             if(!this.traceableconfigurationdomain.manageIndenturedListsData.serialRelation){
@@ -30,18 +31,18 @@ class TcManageIndentureConfigController extends TcManageIndentureController {
             this.setScreenViewOnly();
         }
         if(this.traceableconfigurationdomain.manageIndenturedSelectedRow){
-            this.manageIndenturedSelectedRow = this.traceableconfigurationdomain.manageIndenturedSelectedRow;
+            this.manageIndenturedSelectedRow = angular.copy(this.traceableconfigurationdomain.manageIndenturedSelectedRow);
         }
         this.loadUi();
         
 
         $scope.$on( 'tcManageIndentureRowChange', () => {
-            this.manageIndenturedSelectedRow = this.traceableconfigurationdomain.manageIndenturedSelectedRow;
-            this.manageIndenturedConfig = this.traceableconfigurationdomain.manageIndenturedListsData.serialRelation;
+            this.manageIndenturedSelectedRow = angular.copy(this.traceableconfigurationdomain.manageIndenturedSelectedRow);
+            this.manageIndenturedConfig = angular.copy(this.traceableconfigurationdomain.manageIndenturedListsData.serialRelation);
             this.serialAssignAttachSettings.attachmentGrp = 0;
             this.memoText = this.traceableconfigurationdomain.manageIndenturedMemoText;
             if(this.traceableconfigurationdomain.manageIndenturedListsData.serialRelation){
-                this.serialAssignAttachSettings.attachmentGrp = this.manageIndenturedConfig.custSnAttachmentGrp;
+                this.serialAssignAttachSettings.attachmentGrp = angular.copy(this.manageIndenturedConfig.custSnAttachmentGrp);
             }else{
                 this.setScreenViewOnly();
             }

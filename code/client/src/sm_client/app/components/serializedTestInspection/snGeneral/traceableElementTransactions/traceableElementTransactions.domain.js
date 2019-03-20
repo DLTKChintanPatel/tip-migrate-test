@@ -1,4 +1,4 @@
-// LINT_TAG B132B341BF135426090AAC9D9C7B038864AE295CDD9D2AF5D8607764027E70EA
+// LINT_TAG 5D756D89F599364860EA3EB21C9AB9928E31A8F94D17C763FB2D42C9225F9D29
 'use strict';
 import $log from 'hlog';
 // import Enums from '../../../../common/enums';
@@ -9,6 +9,15 @@ class traceableElementTransactionsDomain{
         AP.set( this, {} );
         this.templateNameDataEdited = false;
         this.caCodeDataEdited = false;
+        this.queryObject = {};
+        
+        this.createNewDisable = false;
+        this.deleteDisable = false;
+        // this.recordCreationInProcess = false;
+
+        this.newQueryExecuted = false;
+        this.saveDataDisable = true;
+        this.dataChanged = false;
     }
     
     

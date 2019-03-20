@@ -1,4 +1,4 @@
-// LINT_TAG 233728B0C1A71D9B4EC3773D6DD0AE154FAA4282AAD844361053C50EA816904B
+// LINT_TAG 98EBECF04CC87C8F51E87A930F03D0153C4BD89B4709B2BF5F4A186BAAFBF80F
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -417,7 +417,7 @@ class DataService {
     */
     }
 
-    /** Convert date object into mm/dd/yyyy format */
+    //Convert date object into detailed date string (mm/dd/yyy hh:mm:ss)
     dateToFrmtDate(dateObj) {
         if (dateObj) {
             let date = new Date(dateObj);
@@ -1560,6 +1560,14 @@ class DataService {
 
     saveAmObjectiveComment(params) {
         return this.doPut('audit/saveAmObjectiveComment', params);
+    }
+
+    getAmPassFailCodes(params) {
+        return this.doPut('audit/amPassFailCodes', params);
+    }
+
+    saveAmPassFailCode(params) {
+        return this.doPut('audit/saveAmPassFailCode', params);
     }
 
     getLocationCodeList(params) {
@@ -3506,6 +3514,10 @@ class DataService {
 
     findSourceCodeList(params) {
         return this.doPut('find/sourceCode', params);
+    }
+
+    findWorkOrderOperationStepsList(params){
+        return this.doPut('find/getWorkOrderOperationStepsListFindForm', params);
     }
 
     //PwAdmins
@@ -5836,8 +5848,8 @@ class DataService {
     getgtMasterPreventiveMaintenance(params) {
         return this.doPut("gt/getGtPreventMaintenance", params);
     }
-    getgtMasterStnRelation(params) {
-        return this.doPut("gt/getGtStnRelation", params);
+    getgtMasterStnToolRelation(params) {
+        return this.doPut("gt/getGtStdUsed", params);
     }
     getgtMasterTestStation(params) {
         return this.doPut("gt/getGtTstStation", params);
@@ -5886,6 +5898,10 @@ class DataService {
     }
     saveAndUpdateGtTstStation(params) {
         return this.doPut('gt/saveAndUpdateGtTstStation', params);
+    }
+
+    saveAndUpdareGtStdUsed(params) {
+        return this.doPut('gt/saveAndUpdareGtStdUsed', params);
     }
 
     getDmDocumentHistoryList(params) {
@@ -6797,6 +6813,18 @@ class DataService {
         return this.doPut('gt/saveGtTransactionInFromSupplier', params);
     }
 
+    saveGtTransactionInFromCustomer(params) {
+        return this.doPut('gt/saveGtTransactionInFromCustomer', params);
+    }
+
+    checkInTransactionInByEmployee(params) {
+        return this.doPut('gt/checkInTransactionInByEmployee', params);
+    }
+
+    saveGtTransactionInTransferIn(params) {
+        return this.doPut('gt/saveGtTransactionInTransferIn', params);
+    }
+
     findAssetNumberList(params) {
         return this.doPut('find/getAssetNumberList', params);
     }
@@ -6835,6 +6863,22 @@ class DataService {
 
     // Internal Cust/Serial Num rel End
 
+    // Trace Elem Transactions Start
+    getTraceElemTransactionsQueryResult(params){
+        return this.doPut('sn/getTraceElemTransactionsQueryResult', params); 
+    }
+
+    getTraceElementTransactionsAuditTrail(params){
+        return this.doPut('sn/getTraceElementTransactionsAuditTrail', params); 
+    }
+
+    // getGSerialAssignHistList(params){
+    //     return this.doPut('sn/getGSerialAssignHistList', params); 
+    // }
+    
+    // Trace Elem Transactions End
+
+
     saveOrUpdateRecordToolUsages(params) {
         return this.doPut('gt/saveOrUpdateRecordToolUsages', params);
     }
@@ -6849,6 +6893,14 @@ class DataService {
 
     updateSaveSfeSpcDataEntry(params) {
         return this.doPut('dataCapture/updateSaveSfeSpcDataEntry', params);
+    }
+
+    getDocumentSubscriptionRel(params) {
+        return this.doPut('dm/getDocumentSubscriptionRel', params);
+    }
+
+    updateDmSubscription(params) {
+        return this.doPut('dm/updateDmSubscription', params);
     }
 
     static factory($q, $http, restService) {

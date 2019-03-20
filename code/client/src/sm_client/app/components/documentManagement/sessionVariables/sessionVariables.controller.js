@@ -1,4 +1,4 @@
-// LINT_TAG 6DA3ED58F464FFD917DAAD5C5C8EBC08B6DF6AAA138FF74D1F5343A8E83691C4
+// LINT_TAG 9784B64D6D483A26D71688CE2E0DD1B36BD83E00085D2E482FB68BFC55ECBAEB
 'use strict';
 import $log from 'hlog';
 import documentManagementController from '../documentManagement.controller';
@@ -70,7 +70,7 @@ class SessionVariablesController extends documentManagementController {
         }
         this.dataService.getDmType(params).then(data => {
             if (data.data.message) {
-                this.warningMessage = this.vari[0].data.message;
+                this.warningMessage = data.data.message;
                 angular.element("#sessionVariable").modal("show");
             } else {
                 if(data.data.dmType){
