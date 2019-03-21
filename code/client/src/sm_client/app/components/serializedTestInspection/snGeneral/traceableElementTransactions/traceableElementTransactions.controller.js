@@ -167,7 +167,7 @@ class TraceableElementTransactionsController extends ComponentController {
 
     isTraceElemTransactionsViewOnly(){
         let isViewOnly = false;
-        if(this.domain.accessType != 'E' || !this.domain.selectedGridRow || this.domain.selectedGridRow.businessUnit != this.userData.businessUnit){
+        if(this.domain.accessType != 'E' || !this.domain.selectedGridRow || this.domain.selectedGridRow.rstatus != 'A' || this.domain.selectedGridRow.businessUnit != this.userData.businessUnit){
             isViewOnly = true;
         }
         return isViewOnly;
@@ -180,31 +180,35 @@ class TraceableElementTransactionsController extends ComponentController {
     }
 
     deleteRecord(){
-        this.saveDataToDb(true);
+        this.saveDataToDb(true, false);
     }
 
-    saveDataToDb (isDeleting) {
+    saveDataToDb (isDeleting, isReactivating) {
         $log.info( "saveDataToDb" );
         if(this.domain.selectedGridRow){
-            this.domain.selectedGridRow.bodyText = this.removeHeadAndBodyTagsFromHTML(this.domain.selectedGridRow.bodyText);
+            this.domain.selectedGridRow.opdatetime = this.dateToFrmtDate(this.domain.selectedGridRow.opdatetime);
+            this.domain.selectedGridRow.commentText = this.removeHeadAndBodyTagsFromHTML(this.domain.selectedGridRow.commentText);
             let params = {
-                "snTransHist":             this.domain.selectedGridRow,
-                "businessUnit":             this.domain.selectedGridRow.businessUnit,
-                "isUpdating":               !isDeleting && this.domain.selectedGridRow.snTransHistPk > 0 ? true : false,
-                "isDeleting" :              isDeleting? true: false,
+                "snTransHistRecord":             this.domain.selectedGridRow,
+                "businessUnit":            this.domain.selectedGridRow.businessUnit,
+                "isReactivating":           isReactivating? true: false,
+                "isUpdating":              !isDeleting && this.domain.selectedGridRow.snTransHistPk > 0 ? true : false,
+                "isDeleting" :             isDeleting? true: false,
             };
             // if((params.isUpdating) && !this.validateData()){
             //     return;
             // }
-            this.dataService.saveUpdateDelSnProcRptType( params ).then( data =>{
+            this.dataService.updateDelTraceElemTransactions( params ).then( data =>{
                 $log.info( "saveDataToDb result: ", data );
                 if ( data.data.message ) {
-                    this.warningMessage = this.vari[0][data.data.message] ? this.vari[0][data.data.message] : data.data.message;
-                    angular.element( "#snProcReportTypeParentWarningModal" ).modal( "show" );
+                    if(data.data.message != "NO_CHANGES_MADE"){
+                        this.warningMessage = this.vari[0][data.data.message] ? this.vari[0][data.data.message] : data.data.message;
+                        angular.element( "#warningMessTraceElemTransParent" ).modal( "show" );
+                    }
                 } else {
                     if ( params.isUpdating && !params.isReactivating) {
-                        this.domain.transDataGridResults[this.domain.currentSnProcReportTypeRecordIndex] = data.data.snProcRptRec;
-                    } else if(params.isDeleting) {
+                        this.domain.transDataGridResults[this.domain.currentRecordIndex] = data.data.snTransHistRecord;
+                    } else if(params.isDeleting || params.isReactivating) {
                         if ( this.domain.transDataGridResults && this.domain.transDataGridResults.length > 0 ) {
                             let rowIndex = this.domain.transDataGridResults.indexOf( this.domain.selectedGridRow );
                             if ( rowIndex > -1 ) {
@@ -213,11 +217,11 @@ class TraceableElementTransactionsController extends ComponentController {
                         }
                         this.domain.selectedGridRow = null;
                         this.domain.originalRecord = null;
-                        this.$state.go( "app.snprocreporttype.snprocreporttypelist", {},  { "reload": 'app.snprocreporttype.snprocreporttypelist' } );
+                        this.$state.go( "app.traceableelementtransactions.traceableelementtransactionslist", {},  { "reload": 'app.traceableelementtransactions.traceableelementtransactionslist' } );
                         return;
                     }
                     
-                    this.setRecord( data.data.snProcRptRec);
+                    this.setRecord( data.data.snTransHistRecord);
                 }
             });
         }

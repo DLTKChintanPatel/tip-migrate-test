@@ -230,6 +230,10 @@ class DataService {
         return this.doPut('changeOtherUserPassword', userInfo);
     }
 
+    validatePassword(params) {
+        return this.doPut('validatePassword', params);
+    }
+
     getBUObject(businessUnit) {
         return this.doPut("getBUObj", businessUnit);
     }
@@ -1568,6 +1572,14 @@ class DataService {
 
     saveAmPassFailCode(params) {
         return this.doPut('audit/saveAmPassFailCode', params);
+    }
+
+    getAmEscalationList(params) {
+        return this.doPut('audit/getEscalationList', params);
+    }
+
+    updateAmEscalation(params) {
+        return this.doPut('audit/updateEscalation', params);
     }
 
     getLocationCodeList(params) {
@@ -6876,9 +6888,13 @@ class DataService {
         return this.doPut('sn/getTraceElementTransactionsAuditTrail', params); 
     }
 
-    // getGSerialAssignHistList(params){
-    //     return this.doPut('sn/getGSerialAssignHistList', params); 
-    // }
+    updateDelTraceElemTransactions(params){
+        return this.doPut('sn/updateDelTraceElemTransactions', params); 
+    }
+    
+    getSnSpecInstructionsForSnTransHist(params){
+        return this.doPut('sn/getSnSpecInstructionsForSnTransHist', params); 
+    }
     
     // Trace Elem Transactions End
 
@@ -6905,6 +6921,18 @@ class DataService {
 
     updateDmSubscription(params) {
         return this.doPut('dm/updateDmSubscription', params);
+    }
+
+    getDmProcessReportList(params) {
+        return this.doPut('dm/getDmProcessReportList', params);
+    }
+
+    deleteDmHeaderPage(params) {
+        return this.doPut('dm/deleteDmProcessReport', params);
+    }
+
+    saveUpdateDmHeaderPage(params) {
+        return this.doPut('dm/saveOrUpdateDmProcessReport', params);
     }
 
     static factory($q, $http, restService) {

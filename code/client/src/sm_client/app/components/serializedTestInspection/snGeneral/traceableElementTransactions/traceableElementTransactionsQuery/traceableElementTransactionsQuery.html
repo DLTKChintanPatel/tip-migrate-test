@@ -2,6 +2,7 @@
 <div id="queryScreen" class="white-bk" style="padding:20px">
     <div class="row margin-btn-rows">   
         <div class="col-md-offset-9 col-md-3 col-sm-12">
+            <label> <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'" ng-model="vm.domain.queryObject.rstatus" >{{vm.vari[0].ACTIVE}}</label> 
             <button class="btn btn-md btn-default" ng-click="vm.clearScreen()">{{ vm.vari[0].CLEAR }}</button>
             <button class="btn btn-md btn-primary" ng-click="vm.performQuery()">{{ vm.vari[0].QUERY }}</button>
         </div>
@@ -207,7 +208,7 @@
                     <label class="wrap-lablel" style="width:170px;float: right" ng-attr-title="{{vm.vari[0].OPERATION_CODE}}">{{vm.vari[0].OPERATION_CODE}}</label>
                 </div>
                 <div class="col-md-6 col-sm-6">
-                    <input type="text" class="form-control"  ng-model="vm.domain.queryObject.inspectionPartRevision" capitalize="true">
+                    <input type="text" class="form-control"  ng-model="vm.domain.queryObject.operationCode" capitalize="true">
                 </div>
             </div>
             <div class="row margin-btn-rows">

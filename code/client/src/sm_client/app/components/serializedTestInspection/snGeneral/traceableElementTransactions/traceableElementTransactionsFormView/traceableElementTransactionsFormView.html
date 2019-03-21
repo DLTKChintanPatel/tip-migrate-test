@@ -15,7 +15,7 @@
             </div>
             <div class="col-md-4 col-sm-12">
                 <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DATE_REVISED}}">{{vm.vari[0].DATE_REVISED}}</label>
-                <input type="date"  class="form-control" ng-model="vm.record.dateModified" ng-disabled ="true">
+                <input type="text"  class="form-control" ng-model="vm.dateModifiedString" ng-disabled ="true">
             </div>
         </fieldset>
     </div>
@@ -321,7 +321,6 @@
                                         id="instructionsMemo" class="form-control textarea-smaller" rows="7" ng-model="vm.caCodeNotes"
                                         ></textarea> -->
                                     <div id="snComments" contenteditable="true" ng-model="vm.snComments" ng-change="vm.commentChanged()"   class="form-control input-md" style="overflow:auto;resize:both;height:200px"></div>
-
                                 </div>
                             </div>
                             <div class="row">
@@ -336,15 +335,15 @@
                             <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].SPECIFIC_INSTRUCTIONS}}">{{vm.vari[0].SPECIFIC_INSTRUCTIONS}}</legend>
                             <div class="row">
                                 <div class="col-sm-12 col-md-12 col-lg-12" id="approvalsContainer">
-                                    <textarea ng-change="vm.updateText()" ng-disabled ="vm.isSfeReadOnly || vm.isTraceElemTransactionsViewOnly()"
+                                    <!-- <textarea ng-change="vm.updateText()" ng-disabled ="vm.isSfeReadOnly || vm.isTraceElemTransactionsViewOnly()"
                                         id="instructionsMemo" class="form-control textarea-smaller" rows="7" ng-model="vm.caCodeNotes"
-                                        ng-attr-title="{{vm.validations.resultRemarks.tooltip}}"></textarea>
+                                        ng-attr-title="{{vm.validations.resultRemarks.tooltip}}"></textarea> -->
+                                        <div id="snSpecInst" contenteditable="false" ng-model="vm.snSpecInstText" class="form-control input-md" style="overflow:auto;resize:both;height:200px"></div>
                                 </div>
                             </div>
                             <div class="row">
                                 <div class="col-sm-12 col-md-12 col-lg-12">
-                                    <attachmentbar settings="vm.commentsAttachSettings"
-                                    ng-disabled ="vm.isSfeReadOnly || vm.isTraceElemTransactionsViewOnly()"></attachmentbar>
+                                    <attachmentbar settings="vm.snSpecInstAttachSettings"></attachmentbar>
                                 </div>
                             </div>
                         </fieldset>
@@ -364,13 +363,13 @@
                 </div>
                 <div class="col-md-4 col-md-12">
                     <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DATE_UID_CONFIRMED}}">{{vm.vari[0].DATE_UID_CONFIRMED}}</label>
-                    <input type="date" class="form-control" ng-model="vm.record.dateUidConfirmed" ng-disabled ="true" >
+                    <input type="text" class="form-control" ng-model="vm.record.dateUidConfirmed" ng-disabled ="true" >
                 </div>
             </div>
             <div class="row">
                 <div class="col-sm-12 col-md-12 col-lg-12">
-                    <attachmentbar settings="vm.commentsAttachSettings" save-parent="vm.saveAttachments(attachmentGrp)"
-                    ng-disabled ="vm.isSfeReadOnly || vm.isTraceElemTransactionsViewOnly()"></attachmentbar>
+                    <label>{{ vm.vari[0].SPEC_INS_VISIBALE_ATTACHMENT }}</label>
+                    <attachmentbar settings="vm.visibleAttachmentSettings"></attachmentbar>
                 </div>
             </div>
             <div class="row">
@@ -424,14 +423,14 @@
     <div class="modal-dialog modal-lg" role="document" style="margin-top: 160px;">
         <div class="modal-content">
             <div class="modal-header">
-                <!-- <h5 class="modal-title">{{vm.vari[0].}}</h5> -->
+                <h5 class="modal-title">{{vm.vari[0].TRACEABLE_ELEMENT_TRANSACTION_HISTORY}}</h5>
             </div>
             <div class="modal-body" >
                 <div class="row margin-btn-rows">   
                     <div class="col-md-12 col-sm-12 col-xs-12">
                         <tipgrid 
                             gridcontainer= "vm.historyListGridContainer" 
-                            gridconfig= "vm.traceElementStatusHistoryListGridConfig" 
+                            gridconfig= "vm.traceElementTransHistoryListGridConfig" 
                             results= "vm.historyList" 
                             gridcanedit= "false"
                             stategenericname= "vm.historyListGenericName"
@@ -442,6 +441,15 @@
                             deletestate= "vm.onGridConfigDeleteClick"
                             pagescope= "vm">
                         </tipgrid>
+                    </div>
+                </div>
+                <div class="row margin-btn-rows">   
+                    <div class="col-md-12 col-sm-12 col-xs-12">
+                        <fieldset class="scheduler-border">
+                            <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].COMMENTS}}">{{vm.vari[0].COMMENTS}}</legend>
+                            <div id="snCommentsHist" contenteditable="false" ng-model="vm.snCommentsHist" class="form-control input-md" style="overflow:auto;resize:both;height:200px"></div>
+                            <attachmentbar settings="vm.commentsHistAttachSettings"></attachmentbar>
+                        </fieldset>
                     </div>
                 </div>
             </div>

@@ -1,4 +1,4 @@
-// LINT_TAG 63F18DF752BF006D669CA694600AF2B5392A83AE5525B4CC437D83C2E6BDD4BF
+// LINT_TAG 10CA8A106A8971E876E7CD9770B723E97E017F6C43E42A519D9E44C1C95789D5
 'use strict';
 import $log from 'hlog';
 //import documentManagementController from '../documentManagement.controller';
@@ -7,6 +7,9 @@ import GridController from '../../grid/grid.controller';
 import { getGridInstance, gridDoubleClick, initGridStateStoring  } from '../../grid/grid.controller';
 import { openReassignModal } from '../../common/reassigneeFindForm/reassigneeFindForm.controller';
 import { openLoginIdFindForm } from '../../common/loginIdFindForm/loginIdFindForm.controller';
+import { openAuditFindForm } from '../../common/auditFindForm/auditFindForm.controller';
+import { openReceiverFindForm } from '../../common/receiverFindForm/receiverFindForm.controller';
+import { openPoNumberFindForm } from '../../common/poNumberFindForm/poNumberFindForm.controller'
 
 class dmProcessController extends ComponentController {
     constructor(name, dmProcessService, dataService, $state, dmprocessdomain, $stateParams, $q, $scope, $compile, $location, $timeout, messageDialogBoxService, $http) {
@@ -194,7 +197,15 @@ class dmProcessController extends ComponentController {
         let selectedRows = dataGrid.getSelectedRowsData();
         this.createDm.dmTypeCode = selectedRows[0].dmTypeCode;
         this.createDm.type = selectedRows[0];
+        if(this.createDm.type.autoLinkDoc != "O"){
+            this.selectAutoLink();
+        } else {
+            this.createDocRevision();
+        }
+        
+    }
 
+    createDocRevision(){
         let sessionVar = this.domain.getSessionVariables();
         if(this.useSession && sessionVar.enableRev === "T"){
             this.createDm.docRev = sessionVar.enableRev;
@@ -203,9 +214,52 @@ class dmProcessController extends ComponentController {
             if(!this.createDm.docRev || this.createDm.docRev == '') {
                 this.createDm.docRev = '1A';
             }
-           angular.element( '#DmRevisionSelect' ).modal( 'show' ); 
+            angular.element( '#DmRevisionSelect' ).modal( 'show' ); 
         }
-        
+    }
+
+    selectAutoLink(){
+        if(this.createDm.type.autoLinkDoc === "A"){
+            this.openAuditFindForm();
+        } else if(this.createDm.type.autoLinkDoc === "R"){
+            this.openReceiverFindForm();
+        } else if(this.createDm.type.autoLinkDoc === "P"){
+            this.openPoNumberFindForm();
+        }
+    }
+
+    openAuditFindForm(){
+        angular.element('#auditQuery').modal('show');
+        openAuditFindForm(this, false);
+    }
+
+    auditFindFormGridClickOK(rows){
+        angular.element('#auditQuery').modal('hide');
+        this.createDm.docLinkSn = rows[0].amsn;
+        this.createDocRevision();
+    }
+
+    openReceiverFindForm(){
+        angular.element('#receiverQuery').modal('show');
+        openReceiverFindForm(this);
+    }
+
+    receiverFindFormGridClickOK(row){
+        angular.element('#receiverQuery').modal('hide');
+        this.createDm.docLinkSn = row.risn;
+        this.createDocRevision();
+    }
+
+    openPoNumberFindForm(){
+        angular.element('#poNumberQuery').modal('show');
+        openPoNumberFindForm(this);
+    }
+
+    poNumberFindFormGridClickOK(rows){
+        angular.element('#poNumberQuery').modal('hide');
+        this.createDm.poNumber = rows[0].poNumber;
+        this.createDm.poLine = rows[0].poLine;
+        this.createDocRevision();
     }
 
     revisionOk() {
@@ -1340,7 +1394,9 @@ class dmProcessController extends ComponentController {
     }
 
     drilldownAssignedTo() {
-        this.viewInfoDrilldown(this.domain.dmData.dmRecord.whoResp, this.vari[0].ASSIGNED_TO, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
+        if(this.domain.dmData && this.domain.dmData.dmRecord && this.domain.dmData.dmRecord.whoResp){
+            this.viewInfoDrilldown(this.domain.dmData.dmRecord.whoResp, this.vari[0].ASSIGNED_TO, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
+        }
     }
 
    

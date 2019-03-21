@@ -1,4 +1,4 @@
-// LINT_TAG 7E88B716241F10C3738DB564F2EC3649A8E357229B79B8467C04DBD4B3AFA740
+// LINT_TAG B0C01D939C9DB2B12A961142FE54B5F08C748292BC1A1F25C8C37A7C0C408781
 'use strict';
 import cloneDataController from '../cloneData.controller';
 class exportDataController extends cloneDataController {
@@ -24,16 +24,34 @@ class exportDataController extends cloneDataController {
     }
 
     exportData() {
-        this.disableOK = true;
-        this.exportStartMessage = this.vari[0].EXPORT_START_MESSAGE;
-        angular.element("#exportStartModal").modal("show"); 
-        let params = {
-            connectionName: this.exportRequestData.connectionName,
-            fieldName: this.exportRequestData.fieldName,
-            fieldValue: this.exportRequestData.fieldValue,
-            startingTableName: this.exportRequestData.startingTableName
-        };
-        this.exportDataService.cloneDataExport(params);
+        if (this.exportRequestData.fieldName == null){
+            this.exportStartMessage = this.vari[0].ENTER_FIELD_NAME;
+            angular.element("#exportStartModal").modal("show"); 
+        } else {
+            if (this.exportRequestData.fieldValue == null){
+                this.exportStartMessage = this.vari[0].ENTER_FIELD_VALUE;
+                angular.element("#exportStartModal").modal("show"); 
+            } else {
+                if (this.exportRequestData.fileLocation == null){
+                    this.exportStartMessage = this.vari[0].ENTER_FILE_LOCATION;
+                    angular.element("#exportStartModal").modal("show");
+                } else {
+                    this.disableOK = true;
+                    this.exportStartMessage = this.vari[0].EXPORT_START_MESSAGE;
+                    angular.element("#exportStartModal").modal("show"); 
+                    this.exportRequestData.fileLocation = this.exportRequestData.fileLocation.replace(/\\/g, "\\\\");
+                    let params = {
+                        connectionName: this.exportRequestData.connectionName,
+                        fieldName: this.exportRequestData.fieldName,
+                        fieldValue: this.exportRequestData.fieldValue,
+                        startingTableName: this.exportRequestData.startingTableName,
+                        fileLocation: this.exportRequestData.fileLocation
+                    };
+                    this.exportDataService.cloneDataExport(params);
+                }
+            }
+        }
+        
     }
 
 }

@@ -3,15 +3,15 @@
 import template from './dmHeaderPageList.html!text';
 import controller from './dmHeaderPageList.controller';
 
-let dmHeaderPageListComponent = function(){
-	return {
-		template,
-		controller,
-		restrict: 'E',
-		controllerAs: 'vm',
-		scope: {},
-		bindToController: true
-	};
+let dmHeaderPageListComponent = function () {
+    return {
+        template,
+        controller,
+        restrict: 'E',
+        controllerAs: 'vm',
+        scope: {},
+        bindToController: true
+    };
 };
 
 export default dmHeaderPageListComponent;
