@@ -1,4 +1,4 @@
-// LINT_TAG 777F805449EBC5873E9BA86966352155CBB8A26FDDB76EBA1BCF0C5882F57EE9
+// LINT_TAG 8A0987FFDE90BD35142A5E28095190783582BD66DE152053E772999865F72D6F
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -2213,6 +2213,10 @@ class DataService {
 
     getChSerialMaster(params) {
         return this.doPut('ch/getChSerialMasterList', params);
+    }
+
+    updateChSerialEvaluation(params) {
+        return this.doPut('ch/updateChSerialEvaluation', params);
     }
 
     unlockCh(params, cleanup) {
@@ -6887,7 +6891,7 @@ class DataService {
     updateDelTraceElemTransactions(params){
         return this.doPut('sn/updateDelTraceElemTransactions', params); 
     }
-
+    
     getSnSpecInstructionsForSnTransHist(params){
         return this.doPut('sn/getSnSpecInstructionsForSnTransHist', params); 
     }
