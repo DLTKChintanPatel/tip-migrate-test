@@ -1,4 +1,4 @@
-// LINT_TAG 92193313B435E87C47090CAF2C7EE225399B8EE82B556E1FD898F60F60336585
+// LINT_TAG 7A1ED0114B3F4C3A32B20C07BB0AE2948465BF4AB42243FEEA2D1C3964587546
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -37,7 +37,7 @@ class AssetFamilyFindFormController {
         return false
     }
 
-    findAssetFamilyCodes() {
+    findAssetFamily() {
         angular.element('#assetFamilyListTab').trigger('click');
         this.assetFamilyListGridData = [];
         let params = {
@@ -96,13 +96,13 @@ class AssetFamilyFindFormController {
         let columns = [
             {
                 alignment: 'center',
-                dataField: 'assetFamily',
+                dataField: 'toolFamily',
                 caption: lang.ASSET_FAMILY,
             },
             {
                 alignment: 'center',
-                dataField: '',
-                caption: 'Description'
+                dataField: 'toolFamilyDesc',
+                caption: lang.DESCRIPTION
             },
 
         ];

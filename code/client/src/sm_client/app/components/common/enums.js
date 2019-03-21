@@ -965,6 +965,10 @@ class Enums {
         this.SPC_DATA_ENTRY_LIST_CONTAINER = "spcDataEntryListContainer";
         this.SPC_DATA_ENTRY_GENERIC_NAME = "spcDataEntryGenericName";
 
+        // DM module setup
+        this.DM_HEADER_PAGE_LIST_GRID_CONTAINER = "dmHeaderPageListGridContainer";
+        this.DM_HEADER_PAGE_LIST_GRID_GENERIC_NAME = "dmHeaderPageListGridGenericName";
+
     }
 }
 

@@ -1,4 +1,4 @@
-// LINT_TAG 9F35BF85D8D8252E97D5076EC49065A8ACC0C3D5BBD262EDE3E855E582DB388D
+// LINT_TAG AAFC5C62993B81B74F66EAAA8979F3982243C74A87544472435E01081BFC2DB4
 'use strict';
 import $log from 'hlog';
 import ComplaintHandlingController from '../complainthandling.controller';
@@ -91,6 +91,11 @@ class chCauseCorrectiveActionController extends ComplaintHandlingController {
         $scope.$on( 'CREATE_LINKED_CA', function () {
             //Called from UI config tab of CH Type Setup
             self.createCa(self.scope.currentNumber);
+        } );
+
+        $scope.$on( 'CREATE_LINKED_NC', function () {
+            //Called from UI config tab of CH Type Setup
+            self.createNc(self.scope.currentNumber);
         } );
 
         var displayAdminPane = false;

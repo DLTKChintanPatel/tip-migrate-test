@@ -1,4 +1,4 @@
-// LINT_TAG 43ED28A7ED711C1363313A3F1DBE62F50273B471C2635E99E7BC83EF3799821F
+// LINT_TAG 6857617524BAC9FBE0A559F2D58ABE26A4AC4F00F7BDF1F96827E8DCFD9BC13F
 'use strict';
 import $log from 'hlog';
 import SpecificInstructionController from '../specificInstruction.controller';
@@ -45,7 +45,7 @@ class SpecificInstructionQueryController extends SpecificInstructionController {
         this.initializeVariables();
         if ( $stateParams.operationCode) {
             this.specificInstructionQuery.operationCode = $stateParams.operationCode;
-            this.performQuery();
+            this.performQuery(true);
         }
     }
 
@@ -63,7 +63,7 @@ class SpecificInstructionQueryController extends SpecificInstructionController {
 
     }
 
-    performQuery() {
+    performQuery(fromOperationScreen) {
         let params = {
             operationCode: this.specificInstructionQuery.operationCode,
 	        stepOrder: this.specificInstructionQuery.stepOrder,
@@ -89,9 +89,17 @@ class SpecificInstructionQueryController extends SpecificInstructionController {
                 if(this.domain.specificInstructionGridData.length == 1) {
                     this.domain.currentSelectedSpecificInstructionRecord = this.domain.specificInstructionGridData[0];
                     this.$state.go("app.codemaintenance.specificinstruction.specificinstructiondetails");
-                } else {
+                } else if(this.domain.specificInstructionGridData.length > 1) {
                     this.domain.currentSelectedSpecificInstructionRecord = {};
                     this.$state.go("app.codemaintenance.specificinstruction.specificinstructionlist");
+                } else if(this.domain.specificInstructionGridData.length == 0 && fromOperationScreen) {
+                    let stateParams = {
+                        invokeCreateNew : true,
+                        initialValues : {
+                            operationCode : this.specificInstructionQuery.operationCode
+                        }
+                    }
+                    this.$state.go("app.codemaintenance.specificinstruction.specificinstructiondetails", stateParams);
                 }
             }
         })

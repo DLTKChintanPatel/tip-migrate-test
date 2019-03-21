@@ -1,0 +1,61 @@
+<div class="modal" id="ncTypeModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+    <div class="modal-dialog" role="document" style="margin-top: 160px; width:70%;">
+        <div class="modal-content">
+            <div class="modal-header">
+                <div class="col-sm-6">
+                    <h4 class="modal-title">{{vm.vari[0].SEL_NC_TYPE}}</h4>
+                </div>
+                <div class="col-sm-6">
+                    <div class="pull-right">
+                        <button class="btn btn-md btn-primary" data-dismiss="modal">{{vm.vari[0].CANCEL}}</button>
+                        <button class="btn btn-md btn-primary" data-dismiss="modal" ng-click="vm.selectedNcType()">{{vm.vari[0].OK}}</button>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-body">
+                <div class='col-sm-12'>
+                    <tipgrid gridcontainer="vm.ncTypeGridContainerLinkedNc" gridconfig="vm.ncTypeListGridConfig" results="vm.ncTypeListGridData"></tipgrid> 
+                </div>
+                <div style="clear: both;"></div>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- General warning model -->
+<div class="modal2 fade" id="warningMessLinedNcCreate" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel" style="margin-top: 40px;">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-body" style="white-space:pre-line;">
+                {{vm.warningMessage}}
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-primary" data-dismiss="modal" ng-attr-title="{{vm.vari[0].OK }}" ng-click="vm.warningClickOk()"><div class="fixed-length" style="width: 30px;">{{ vm.vari[0].OK }}</div></button>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- Select NC Letter Modal -->
+<div class="modal" id="letterSelectForNc" tabindex="-1" role="dialog" data-backdrop="static">
+    <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title text-center">{{vm.vari[0].CREATE_NC}}</h5>
+            </div>
+            <div class="modal-body">
+                <div class="row">
+                    <div class="col-sm-12">
+                        <div class="row">
+                            <div class="col-sm-12">
+                                <tipgrid gridcontainer="vm.letterDataGridContainer" gridconfig="vm.letterDataGridConfig" results="vm.lettersForCreateNCListData"></tipgrid>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-md btn-primary" data-dismiss="modal">{{vm.vari[0].CANCEL}}</button>
+                <button class="btn btn-md btn-primary" data-dismiss="modal" ng-click="vm.insertLetterForNC()">{{vm.vari[0].OK}}</button>
+            </div>
+        </div>
+    </div>
+</div>

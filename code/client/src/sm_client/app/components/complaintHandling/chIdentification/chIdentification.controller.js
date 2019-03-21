@@ -191,7 +191,6 @@ class ChIdentificationController extends ComplaintHandlingController {
                         // this.domain.setSelectedListRow( row );
                         this.updateWithChRecord(self.chRecord); // TESTING THIS
                         this.setAccess();
-                        this.enableDisableFields();
                         this.initUISortingOptions();
                         this.loadChIdentificationData();
                     }

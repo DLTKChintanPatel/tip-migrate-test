@@ -1,4 +1,4 @@
-// LINT_TAG 23EAAC7A2ED625591F68B9F415558A185806DEB10D3634DC645DF6847E4232B5
+// LINT_TAG 622C370807370DA7AC77226682E4F8103A581599F4E7DFF5DC1D5028D9212F86
 'use strict';
 import angular from 'angular';
 import 'angular-ui-router';
@@ -26,6 +26,9 @@ import dmTaskPlan from './dmTaskPlan/dmTaskPlan';
 
 import infoDrilldownForm from '../../common/infoDrilldownForm/infoDrilldownForm';
 import LoginIdFindForm from '../../common/loginIdFindForm/loginIdFindForm';
+import  AuditFindForm from '../../common/auditFindForm/auditFindForm';
+import  ReceiverFindForm from '../../common/receiverFindForm/receiverFindForm';
+import  PoNumberFindForm from '../../common/poNumberFindForm/poNumberFindForm';
 
 let dmProcess = angular.module('dmProcess', [
     'ui.router','dx','ngSanitize','app.common',
@@ -44,7 +47,10 @@ let dmProcess = angular.module('dmProcess', [
     dmAssociatedSuppliers.name,
     dmParentDocument.name,
     dmSecondaryDocument.name,
-    dmTaskPlan.name
+    dmTaskPlan.name,
+    AuditFindForm.name,
+    ReceiverFindForm.name,
+    PoNumberFindForm.name,
 ])
     .config(($stateProvider, $urlRouterProvider)=>{
         $urlRouterProvider.otherwise('/');

@@ -1,0 +1,189 @@
+<div class=" white-bk" style="padding:20px">
+
+    <div class="row">
+        <div class="col-md-12">
+            <div>
+                <fieldset>
+                    <legend>{{vm.vari[0].BODY}}</legend>
+                    <div class="row">
+                        <div class="col-md-4 col-lg-4">
+
+                            <div class="row">
+                                <div class="col-lg-6 col-md-10 col-sm-12">
+                                    <div class="pull-right">
+                                        <label>{{vm.vari[0].SHOW_DOCUMENT_TITLE}}</label>
+                                        <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}"
+                                             ng-change="vm.dataModified()"
+                                             ng-model="vm.domain.currentSelectedRecord.showTitle"></div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-lg-6 col-md-10 col-sm-12">
+                                    <div class="pull-right">
+                                        <label>{{vm.vari[0].SHOW_DOCUMENT_TYPE}}</label>
+                                        <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}"
+                                             ng-change="vm.dataModified()"
+                                             ng-model="vm.domain.currentSelectedRecord.showType"></div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-lg-6 col-md-10 col-sm-12">
+                                    <div class="pull-right">
+                                        <label>{{vm.vari[0].SHOW_DOCUMENT_REVISION}}</label>
+                                        <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}"
+                                             ng-change="vm.dataModified()"
+                                             ng-model="vm.domain.currentSelectedRecord.showRevision"></div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-lg-6 col-md-10 col-sm-12">
+                                    <div class="pull-right">
+                                        <label>{{vm.vari[0].SHOW_DOCUMENT_CATEGORY}}</label>
+                                        <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}"
+                                             ng-change="vm.dataModified()"
+                                             ng-model="vm.domain.currentSelectedRecord.showCategory"></div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-lg-6 col-md-10 col-sm-12">
+                                    <div class="pull-right">
+                                        <label>{{vm.vari[0].SHOW_DOCUMENT_DEPARTMENT}}</label>
+                                        <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}"
+                                             ng-change="vm.dataModified()"
+                                             ng-model="vm.domain.currentSelectedRecord.showDepartment"></div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-lg-6 col-md-10 col-sm-12">
+                                    <div class="pull-right">
+                                        <label>{{vm.vari[0].SHOW_CHECK_OUTIN_DETAILS}}</label>
+                                        <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}"
+                                             ng-change="vm.dataModified()"
+                                             ng-model="vm.domain.currentSelectedRecord.showChkoutinDetails"></div>
+                                    </div>
+                                </div>
+                            </div>
+
+                        </div>
+
+                        <div class="col-md-4 col-lg-4">
+                            <div class="row">
+                                <div class="col-lg-6 col-md-10 col-sm-12">
+                                    <div class="pull-right">
+                                        <label>{{vm.vari[0].SHOW_DOCUMENT_AUTHOR}}</label>
+                                        <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}"
+                                             ng-change="vm.dataModified()"
+                                             ng-model="vm.domain.currentSelectedRecord.showAuthor"></div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-lg-6 col-md-10 col-sm-12">
+                                    <div class="pull-right">
+                                        <label>{{vm.vari[0].SHOW_DOCUMENT_OWNER}}</label>
+                                        <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}"
+                                             ng-change="vm.dataModified()"
+                                             ng-model="vm.domain.currentSelectedRecord.showOwner"></div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-lg-6 col-md-10 col-sm-12">
+                                    <div class="pull-right">
+                                        <label>{{vm.vari[0].SHOW_DOCUMENT_PROJECT}}</label>
+                                        <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}"
+                                             ng-change="vm.dataModified()"
+                                             ng-model="vm.domain.currentSelectedRecord.showProject"></div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-lg-6 col-md-10 col-sm-12">
+                                    <div class="pull-right">
+                                        <label>{{vm.vari[0].SHOW_DATE_RELEASED}}</label>
+                                        <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}"
+                                             ng-change="vm.dataModified()"
+                                             ng-model="vm.domain.currentSelectedRecord.showDateReleased"></div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-lg-6 col-md-10 col-sm-12">
+                                    <div class="pull-right">
+                                        <label>{{vm.vari[0].SHOW_DM_REVISION}}</label>
+                                        <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}"
+                                             ng-change="vm.dataModified()"
+                                             ng-model="vm.domain.currentSelectedRecord.showDmRevision"></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </fieldset>
+            </div>
+            <div class="col-md-4 col-lg-4">
+                <fieldset>
+                    <legend>{{vm.vari[0].SIGNATURE}}</legend>
+                    <div class="row">
+                        <div class="col-lg-6 col-md-10 col-sm-12">
+                            <div class="pull-right">
+                                <label>{{vm.vari[0].SHOW_DOCUMENT_APPROVALS}}</label>
+                                <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}"
+                                     ng-change="vm.dataModified()"
+                                     ng-model="vm.domain.currentSelectedRecord.showApprovals"></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-sm-3">
+                        <fieldset class="scheduler-border">
+                            <div class="row">
+                                <div class="col-sm-12">
+                                    <label><input type="radio" ng-disabled="vm.domain.isScreenReadOnly"
+                                                  ng-change="vm.dataModified()"
+                                                  ng-model="vm.domain.currentSelectedRecord.reportApprovalType" value="T"
+                                                  id="T"/> {{vm.vari[0].LATEST_REVISION_APPROVALS}}
+                                    </label>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-sm-12">
+                                    <label><input type="radio" ng-disabled="vm.domain.isScreenReadOnly"
+                                                  ng-change="vm.dataModified()"
+                                                  ng-model="vm.domain.currentSelectedRecord.reportApprovalType" value="F"
+                                                  id="F"/> {{vm.vari[0].COMPLETE_REVISION_APPROVAL_LIST}}
+                                    </label>
+                                </div>
+                            </div>
+                        </fieldset>
+                    </div>
+                </fieldset>
+            </div>
+            <div class="row">
+                <div class="col-sm-12">
+                    <fieldset class="scheduler-border">
+                        <legend class="scheduler-border">{{vm.vari[0].REPORT_FOOTER}}</legend>
+                        <div class="row">
+                            <div class="col-sm-2 text-right">
+                                <label>{{vm.vari[0].SHOW_FOOTER}}</label>
+                                <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}"
+                                     ng-change="vm.dataModified()"
+                                     ng-model="vm.domain.currentSelectedRecord.addPageFooter"></div>
+                            </div>
+                            <div class="col-sm-9">
+                                <div id="pageFooterMemo" contenteditable="true" class="form-control input-md"
+                                     style="overflow:auto;resize:both;height:100px"
+                                     ng-model="vm.domain.currentSelectedRecord.pageFooterText"></div>
+                            </div>
+                        </div>
+                    </fieldset>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

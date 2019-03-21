@@ -1,4 +1,4 @@
-// LINT_TAG EE3D1B189EDBAFB4F41597D3B2C11A60AD78880B99D2FBEA3B09A1FF1D3E5E01
+// LINT_TAG 90FAC6563B461196E1CF4318196C7DAEF3F3BEECE1B263DE2D374C59650D708D
 'use strict';
 import $log from 'hlog';
 
@@ -83,6 +83,9 @@ class DmProcessDomain {
             "dmTypeCode": dmType.type.dmTypeCode,
             "documentRevision": dmType.documentRevision,
             "whoResp": userData.loginId,
+            "factoryCode": dmType.factoryCode ? dmType.factoryCode : null,
+            "programCode": dmType.programCode ? dmType.programCode : null,
+            "location": dmType.location ? dmType.location : null,
             "dmDocumentToKeywordList": []
         }
         if(dmType.type.autoAssignDocAuthor === "T"){
@@ -96,6 +99,19 @@ class DmProcessDomain {
             this.dmData.dmRecord.docTitle = filename;
         }
         this.dmData.dmType = dmType.type;
+        if(dmType.type.autoLinkDoc != "O"){
+            if(dmType.type.autoLinkDoc === "A"){
+                this.dmData.dmRecord.docLinkFrom = "AM";
+                this.dmData.dmRecord.docLinkSn = dmType.docLinkSn
+            } else if(dmType.type.autoLinkDoc === "R"){
+                this.dmData.dmRecord.docLinkFrom = "RI";
+                this.dmData.dmRecord.docLinkSn = dmType.docLinkSn
+            } else if(dmType.type.autoLinkDoc === "P"){
+                this.dmData.dmRecord.poNumber = "PO";
+                this.dmData.dmRecord.poNumber = dmType.poNumber;
+                this.dmData.dmRecord.poLine = dmType.poLine;
+            }
+        }
     }
 
     clear() {

@@ -1,4 +1,4 @@
-// LINT_TAG 7B9D89748251D49A927C883EAFCDF6CFDD1F7ABFDFDE0EB93B880F29EAB1392B
+// LINT_TAG CA1B64D3F053B5886A1298A6B0BCA7ED5E4626A89B561455F50722F6B413BA82
 'use strict';
 import $log from 'hlog';
 import DataSegmentController from './../dataSegment.controller';
@@ -126,7 +126,7 @@ class DataSegmentDetailController extends DataSegmentController {
         this.segmentRecord.mruCapable = "F";
         this.segmentRecord.appliesToOperation = "F";
         this.segmentRecord.appliesToNc = "F";
-        this.segmentRecord.appliesToCh = "T";
+        this.segmentRecord.appliesToCh = "F";
         this.segmentRecord.appliesToRi = "F";
         this.segmentRecord.appliesToIp = "F";
         this.screenIsViewOnly = false;

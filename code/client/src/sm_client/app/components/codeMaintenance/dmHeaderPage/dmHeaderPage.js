@@ -5,25 +5,24 @@ import 'angular-ui';
 import 'angular-ui-router';
 import dmHeaderPageComponent from './dmHeaderPage.component';
 import 'angular-sanitize';
-import * as jQuery from 'jquery';
-import * as Globalize from 'jquery/globalize';
-import * as dx from 'DevExpress';
 import dmHeaderPageService from './dmHeaderPage.svc';
-import dmHeaderPageQuery from './dmHeaderPageQuery/dmHeaderPageQuery';
+import dmHeaderPageBody from './dmHeaderPageBody/dmHeaderPageBody';
 import dmHeaderPageList from './dmHeaderPageList/dmHeaderPageList';
-import dmHeaderPageFormView from './dmHeaderPageFormView/dmHeaderPageFormView';
+import dmHeaderPageGeneral from './dmHeaderPageGeneral/dmHeaderPageGeneral';
 import dmHeaderPageDomain from './dmHeaderPage.domain';
+import messageDialogBox from '../../../components/messageDialogBox/messageDialogBox';
 
 import 'angular-ui-sortable';
 
 let dmHeaderPage = angular.module('app.dmheaderpage', [
     'ui.router',
     'ui.bootstrap',
-    dmHeaderPageQuery.name,
+    dmHeaderPageBody.name,
     dmHeaderPageList.name,
-    dmHeaderPageFormView.name
+    dmHeaderPageGeneral.name,
+    messageDialogBox.name
 ])
-    .config(($stateProvider, $urlRouterProvider)=>{
+    .config(($stateProvider, $urlRouterProvider) => {
         $urlRouterProvider.otherwise('/');
 
         $stateProvider
@@ -36,7 +35,7 @@ let dmHeaderPage = angular.module('app.dmheaderpage', [
                 template: '<dmheaderpage></dmheaderpage>'
             });
     })
-.directive('dmheaderpage', dmHeaderPageComponent)
-.factory('dmheaderpagedomain', dmHeaderPageDomain.factory)
-.factory('dmheaderpageservice', dmHeaderPageService.factory)
+    .directive('dmheaderpage', dmHeaderPageComponent)
+    .factory('dmHeaderPageDomain', dmHeaderPageDomain.factory)
+    .factory('dmHeaderPageService', dmHeaderPageService.factory);
 export default dmHeaderPage;
