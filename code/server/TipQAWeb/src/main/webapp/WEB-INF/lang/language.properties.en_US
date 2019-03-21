@@ -9538,3 +9538,4 @@ PLEASE_ENTER_A_VALID_LOGIN_PASSWORD_COMBINATION = Please enter a valid Login / P
 DOCUMENT_RE_LINK_WARN = You are about to re-link this Document. Do you wish to move this document from the previous Record? Select Yes to move this Document. Press No to only Copy this Document to the new Record. Press Cancel to cancel the action.
 SKILL_LEVEL_OVERRIDE = Skill Level Override
 ALLOW_GROUP_TO_SKILL_LEVEL_OVERRIDE = Allow Security Group user to perform Skill Level Override
+USER_NOT_AUTH_TO_SKILL_LEVEL_OVERRIDE = User not authorized to perform Skill Level Override
