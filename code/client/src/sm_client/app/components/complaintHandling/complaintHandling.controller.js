@@ -1,4 +1,4 @@
-// LINT_TAG AB2AA4BFE3E3A5559E9CE9AFA9B583D974FBC7063EC4B2CCBA3E616EF9428BF7
+// LINT_TAG 95CFC20A125038B504E8C57E46525B303905CE837049FB94211ECCC8FF9A85EE
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -2318,8 +2318,14 @@ class ComplaintHandlingController extends ComponentController {
                     }
                 }
             }
+            let chEvaluationList = angular.copy( this.domain.chData.chEvaluation );
+            for ( let i = 0; i < chEvaluationList.length; i++ ) {
+                if(chEvaluationList[i].dateActualReturn instanceof Date) {
+                    chEvaluationList[i].dateActualReturn = this.dateToFrmtDate( chEvaluationList[i].dateActualReturn );
+                }
+            }
             let params_C = {
-                "chEvaluation":   this.domain.chData.chProductComplaint,
+                "chEvaluation": chEvaluationList,
                 "chsn":         this.domain.chData.chRecord.chsn,
                 "businessUnit": this.userData.businessUnit,
                 "loginId":      this.userData.loginId
@@ -2393,7 +2399,7 @@ class ComplaintHandlingController extends ComponentController {
             salesOrderLineNumber: "orgSalesOrderLineNumber",
             workSupervisor: "workSupervisor",
             ncLotQty: "chQtyCh",
-            ncQtync: "chQtyCh"
+            ncQtyNc: "chQtyCh"
         }
         // CH Sequence, Work Order Number, Part Number, Contract, Project, and Program Code
         Promise.all( promiseList ).then( function () {

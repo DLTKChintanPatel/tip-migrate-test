@@ -1,4 +1,4 @@
-// LINT_TAG BA2D9703D1B0722F2BABC5FFC008F6387369D0DEC4C9D203ADC12150991EB455
+// LINT_TAG 517EC9B437E891EF8E53A0B1E5DBDF19943BC3C6288CB927A1F296D50A60D216
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -66,12 +66,20 @@ class LinkedNcCreationPromptController {
                     columns.push(newColumn);
                     gridInstance.refresh();
                 }
+            } else {
+                this.warningMessage = this.vari[0].LINKED_NC_ALREADY_EXIST;
+                angular.element('#warningMessLinedNcCreate').modal('show');
             }
         } else {
-            let selectedLetter = [];
-            selectedLetter.push(this.defaultLine);
-            this.selectedLetters = selectedLetter;
-            this.initNC();
+            if(this.defaultLine[this.ncDataField]) {
+                this.warningMessage = this.vari[0].LINKED_NC_ALREADY_EXIST;
+                angular.element('#warningMessLinedNcCreate').modal('show');
+            } else {
+                let selectedLetter = [];
+                selectedLetter.push(this.defaultLine);
+                this.selectedLetters = selectedLetter;
+                this.initNC();
+            }
         }
 
     }

@@ -1,4 +1,4 @@
-// LINT_TAG 625536B5B181C4267ECAEDE525C9BAF726FAFD1F54CF3565B76244110244AD99
+// LINT_TAG C7790974B065426C4B06D134A5E7E4E41331C0A5A7C2B0C5F69AE8DB14E9AFE1
 'use strict';
 import $log from 'hlog';
 import ComplaintHandlingController from '../complaintHandling.controller';
@@ -640,8 +640,8 @@ class ChEvaluationController extends ComplaintHandlingController {
             if( this.chRecord ) {
                 this.isChNonTraceable = this.chRecord.chSerials == 'F';
                 let ncFieldsVisible = this.isChNonTraceable? "O" : "D";
-                this.setElementState("ncsn", "F", ncFieldsVisible, "F");
-                this.setElementState("ncStatus", "F", ncFieldsVisible, "F");
+                this.setElementState("ncsn", "T", ncFieldsVisible, "F");
+                this.setElementState("ncStatus", "T", ncFieldsVisible, "F");
            }
         } else {
             setTimeout(() => this.enableDisableFields());
@@ -1026,7 +1026,7 @@ class ChEvaluationController extends ComplaintHandlingController {
         };
         this.chEvaluationService.getNextStatusAssignTo( params ).then( data => {
             if ( data.message ) {
-                self.warningMessage = data.message;
+                self.warningMessage = self.getVariMessage(data.message);
                 angular.element( '#warningMessChDiscrep' ).modal( 'show' );
             } else {
                 if ( data.approvalGroup && data.approvalGroup.length > 0 ) {
