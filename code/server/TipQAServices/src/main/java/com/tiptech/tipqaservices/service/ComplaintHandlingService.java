@@ -1,4 +1,4 @@
-// LINT_TAG 983532A34632373CBA4B4F9A4E3B85977A110F59826C8989C952C0D24CBA4D97
+// LINT_TAG DBC88006D4C1EB46380016B6D49D83444836CA8CF6DAD185106D3A9F425177C
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2087,6 +2087,18 @@ public class ComplaintHandlingService {
                 complaintHandlingDAO.saveChSerialProduct(record);
             }else{
                 complaintHandlingDAO.updateChSerialProduct(record);
+            }
+        }
+        BaseDTO response = new BaseDTO();
+        return response;
+    }
+    
+    public BaseDTO saveChSerialEvaluation(ChSerialEvaluationListResponseDTO req) throws IllegalAccessException, InvocationTargetException{
+        for(ChSerialEvaluation tempObj: req.getChSerialEvaluationList()){
+            ChSerialEvaluation record = complaintHandlingDAO.getChSerialEvaluation(tempObj.getChsn(), tempObj.getChLetter(), tempObj.getSn(), tempObj.getBusinessUnit());
+            if (!isNull(record)) {
+                record.setNcsn(tempObj.getNcsn());
+                complaintHandlingDAO.updateChSerialEvaluation(record);
             }
         }
         BaseDTO response = new BaseDTO();
