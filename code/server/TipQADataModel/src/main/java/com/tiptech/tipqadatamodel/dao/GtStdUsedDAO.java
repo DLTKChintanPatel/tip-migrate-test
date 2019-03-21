@@ -75,7 +75,7 @@ public class GtStdUsedDAO extends BaseDAO{
                  session.update(gtStdUsed);
             }
            String[] excluded = {"gtStdUsedHistPk"};
-           GtStdUsedHist gtStdUsedHist =new  GtStdUsedHist() ;         
+           GtStdUsedHist gtStdUsedHist = new  GtStdUsedHist() ;         
            PropertyHelper.copyProperties(gtStdUsed, gtStdUsedHist);
             session.save(gtStdUsedHist);
             
@@ -89,15 +89,15 @@ public class GtStdUsedDAO extends BaseDAO{
         }
     }
        
-    public Boolean deleteGtStdUsed(String businessUnit, String toolNum, String subToolNum) {
+    public Boolean deleteGtStdUsed(String businessUnit, String toolNum, String stdToolNum) {
         Session session = sessionFactory.getCurrentSession();
 
         StringBuilder sb = new StringBuilder(2000);
-        sb.append("DELETE FROM GT_STD_USED WHERE BUSINESS_UNIT = :businessUnit AND TOOL_NUM = :toolNum AND SUB_TOOL_NUM = :subToolNum");
+        sb.append("DELETE FROM GT_STD_USED WHERE BUSINESS_UNIT = :businessUnit AND TOOL_NUM = :toolNum AND STD_TOOL_NUM = :stdToolNum");
         SQLQuery query = session.createSQLQuery(sb.toString());
         query.setParameter("businessUnit", businessUnit);
         query.setParameter("toolNum", toolNum);
-        query.setParameter("subToolNum", subToolNum);
+        query.setParameter("stdToolNum", stdToolNum);
         query.executeUpdate();
         return true;
     }   

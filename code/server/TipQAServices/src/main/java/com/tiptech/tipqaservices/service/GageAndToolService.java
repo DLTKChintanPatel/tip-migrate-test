@@ -1,4 +1,4 @@
-// LINT_TAG FE82749FC1863616B5DE52D0FEF832D83965DBE4BD056CABFEC9CEBBFAAF6D82
+// LINT_TAG 15421479B81DD4F25B18AC2319F880FAE43A29585A711271B2CDEE454B14A24F
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -654,7 +654,7 @@ public class GageAndToolService {
                 PropertyHelper.copyProperties(req, newGtMaster);     
                 this.initializeGtMaster(newGtMaster);
                 newGtMaster.setWhoModified(userInfo.getLoginId());
-                newGtMaster.setDateConfirmed(now);
+                newGtMaster.setDateModified(now);
                 newGtMaster.setToolNumRev(new Long(1));
                 boolean updateGtType = this.generateToolNumber(newGtMaster, gtType);
                 if(StringHelper.isNullorEmpty(newGtMaster.getToolNum())) {
@@ -664,7 +664,7 @@ public class GageAndToolService {
                     response.setMessage("PLEASE_ENTER_A_DESCRIPTION_BEFORE_CONTINUING");
                     return response;
                 }
-                this.updateMemoText(req, gtMaster);
+                this.updateMemoText(req, newGtMaster);
                 Transaction tx = null;
                 try(Session session = sessionFactory.openSession()) {
                     tx = session.beginTransaction();
@@ -675,6 +675,7 @@ public class GageAndToolService {
                         gtType.setTypeRev(gtType.getTypeRev() + 1);
                         gtTypeDao.saveOrUpdateGtType(session, gtType, false);
                     }
+                    tx.commit();
                     gtMaster = gtMasterDAO.getGtMaster(req.getBusinessUnit(), newGtMaster.getToolNum());
                 } catch (Throwable e) {
                     if(tx != null) {
@@ -689,7 +690,7 @@ public class GageAndToolService {
                     return response;
                 } else {
                     req.setWhoModified(userInfo.getLoginId());
-                    req.setDateConfirmed(now);
+                    req.setDateModified(now);
                     req.setToolNumRev(gtMaster.getToolNumRev() + 1);
                     PropertyHelper.copyProperties(req, gtMaster);
                     this.updateMemoText(req, gtMaster);
@@ -704,14 +705,14 @@ public class GageAndToolService {
     
     private void updateMemoText(GtMasterRequestDTO req, GtMaster gtMaster) {
         if(req.isIsCommentUpdated()) {
-            long memo = memoService.saveMemo("GT", req.getBusinessUnit(), req.getCommentText(), req.getGtMasterMtsn());
+            long memo = memoService.saveMemo("GT", req.getBusinessUnit(), req.getCommentText(), new Long(0));
             gtMaster.setGtMasterMtsn(memo);
             gtMaster.setIsTextRevised("T");
         } else {
             gtMaster.setIsTextRevised("F");
         }
         if(req.isIsCatalogUpdated()) {
-            long memo = memoService.saveMemo("GT", req.getBusinessUnit(), req.getCatalogText(), req.getCatalogMtsn());
+            long memo = memoService.saveMemo("GT", req.getBusinessUnit(), req.getCatalogText(), new Long(0));
             gtMaster.setCatalogMtsn(memo);
         }
     }
