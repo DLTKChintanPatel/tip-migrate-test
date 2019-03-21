@@ -1,4 +1,4 @@
-// LINT_TAG 611949C3B59B3F796B72B2D322B8D3B5EFE5E289479B55A1377474E49A7F28ED
+// LINT_TAG DB4879CAD86AF30198575AB8FDB8CE07E28E297A1FF09E91DE2BEEFB98610381
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.AcCritAttach;
@@ -736,6 +736,58 @@ public class AttachmentsDAO extends BaseDAO {
         return responseDTO;
     }
     
+    @Transactional
+    public void deleteDmAttachment( String tableName, Long tbsn, String poNumber, Long poLine, Long releaseNum, List<String> businessUnits, Long dmsn){
+        StringBuilder sql = new StringBuilder(200);
+        sql.append(" UPDATE ");
+        sql.append(tableName);
+        sql.append(" SET R_STATUS = 'D' ");
+        sql.append(" WHERE     BUSINESS_UNIT IN (:businessUnits) ");
+        sql.append(" AND ATTACHMENT_GRP IN (SELECT ATTACHMENT_GRP ");
+        if("AM_GRP_TO_ATTACH".equals(tableName)){
+            sql.append(" FROM AM_RECORD ");
+            sql.append(" WHERE BUSINESS_UNIT IN (:businessUnits) AND AMSN = :tbsn ) ");
+        }
+        if("RI_GRP_TO_ATTACH".equals(tableName)){
+            if(!StringHelper.isNullorEmpty(poNumber)){
+                sql.append(" RI_PO_LINE_ITEM ");
+                sql.append(" WHERE BUSINESS_UNIT IN (:businessUnits) AND PO_NUMBER = :poNumber AND RELEASE_NUM = :releaseNum AND PO_LINE = :poLine ) ");
+            } else {
+                sql.append(" FROM RI_RECORD ");
+                sql.append(" WHERE BUSINESS_UNIT IN (:businessUnits) AND RISN = :tbsn ) "); 
+            }
+            
+        }
+        sql.append(" AND AT_SN IN (SELECT AT_SN ");
+        if("AM_GRP_TO_ATTACH".equals(tableName)){
+            sql.append(" FROM AM_CRIT_ATTACH ");
+        }
+        if("RI_GRP_TO_ATTACH".equals(tableName)){
+            sql.append(" FROM RI_CRIT_ATTACH ");
+        }
+        
+        sql.append(" WHERE BUSINESS_UNIT IN (:businessUnits) AND DMSN = :dmsn ) ");
+        Session session = sessionFactory.getCurrentSession();
+        SQLQuery query = session.createSQLQuery(sql.toString());
+        query.setParameterList("businessUnits", businessUnits);
+        query.setParameter("dmsn", dmsn);
+        if("AM_GRP_TO_ATTACH".equals(tableName)){
+            query.setParameter("tbsn", tbsn);
+        } 
+        if("RI_GRP_TO_ATTACH".equals(tableName)){
+            if(!StringHelper.isNullorEmpty(poNumber)){
+                query.setParameter("poNumber", poNumber);
+                query.setParameter("poLine", poLine);
+                query.setParameter("releaseNum", releaseNum);
+            } else {
+                query.setParameter("tbsn", tbsn);
+            }
+            
+        }
+        query.executeUpdate();
+    }
+            
+            
     @Transactional
     public boolean insertEmailAttachment(long messageId, byte[] attachment, String fileName, String businessUnit){
         boolean success = false;

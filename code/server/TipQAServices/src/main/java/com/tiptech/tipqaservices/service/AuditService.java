@@ -1,4 +1,4 @@
-// LINT_TAG 90964E37148A3BA48F72EA07D19D2C2CFBE20B8EE012302341C5F3D2BB89AACD
+// LINT_TAG 8B4D4E5FA7C4E473A899D1511517CAD52F0346B5FFDC4993C91B63E83344160D
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -30,6 +30,7 @@ import com.tiptech.tipqadatamodel.dao.SrSetupDAO;
 import com.tiptech.tipqadatamodel.dao.SupplierMasterDAO;
 import com.tiptech.tipqadatamodel.dao.UserDAO;
 import com.tiptech.tipqadatamodel.dao.UtilDAO;
+import com.tiptech.tipqadatamodel.domain.AcIds;
 import com.tiptech.tipqadatamodel.domain.AcSecurityGroup;
 import com.tiptech.tipqadatamodel.domain.AmAuditToComm;
 import com.tiptech.tipqadatamodel.domain.AmAuditToCrit;
@@ -65,6 +66,7 @@ import com.tiptech.tipqadatamodel.domain.GSetup;
 import com.tiptech.tipqadatamodel.domain.GVendor;
 import com.tiptech.tipqadatamodel.domain.SrSetup;
 import com.tiptech.tipqadatamodel.dto.AmCommonCriteriaHistRequestDTO;
+import com.tiptech.tipqadatamodel.dto.AmEscalationDTO;
 import com.tiptech.tipqadatamodel.dto.AmSpecificCriteriaHistRequestDTO;
 import com.tiptech.tipqadatamodel.dto.AmTypeFindFormRequestDTO;
 import com.tiptech.tipqadatamodel.dto.AmTypeFindFormResponseDTO;
@@ -163,6 +165,9 @@ import com.tiptech.tipqadatamodel.dto.UpdateAmTypeToCaTypeRequestDTO;
 import com.tiptech.tipqadatamodel.dto.UpdateAmTypeToCommCritRequestDTO;
 import com.tiptech.tipqadatamodel.dto.ViewableAuditTypeListRequestDTO;
 import com.tiptech.tipqadatamodel.util.StringHelper;
+import com.tiptech.tipqaservices.dto.AmEscalationListRequestDTO;
+import com.tiptech.tipqaservices.dto.AmEscalationListResponseDTO;
+import com.tiptech.tipqaservices.dto.AmEscalationRequestDTO;
 import com.tiptech.tipqaservices.dto.AmObjectiveCommentSaveRequestDTO;
 import com.tiptech.tipqaservices.dto.AmObjectiveCommentSaveResponseDTO;
 import com.tiptech.tipqaservices.dto.ReassignAuditRequestDTO;
@@ -179,6 +184,7 @@ import com.tiptech.tipqaservices.dto.AmPassFailCodeSaveRequestDTO;
 import com.tiptech.tipqaservices.dto.AmPassFailCodeSaveResponseDTO;
 import com.tiptech.tipqaservices.dto.AmPassFailCodesRequestDTO;
 import com.tiptech.tipqaservices.dto.AmPassFailCodesResponseDTO;
+import com.tiptech.tipqaservices.dto.SuccessDTO;
 import com.tiptech.tipqaservices.util.DebugUtility;
 import com.tiptech.tipqaservices.util.NextDateInRange;
 import java.lang.reflect.InvocationTargetException;
@@ -3044,6 +3050,65 @@ public class AuditService {
         if(isNullorEmpty(req.getMessage())){   
            response = getAmTypeToCaTypeList(new AmTypeToCaTypeListRequestDTO(req.getAuditType())); 
         }
+        
+        return response;
+    }
+    
+    public AmEscalationListResponseDTO getEscalationList(AmEscalationListRequestDTO req) {
+        AmEscalationListResponseDTO response = new AmEscalationListResponseDTO();
+        
+        GSetup gSetup = gSetupDAO.getGSetup();
+        
+        List<AmEscalationDTO> result = auditDAO.getEscalationList(req.getBusinessUnit(), req.getAuditType(), req.getAmsn(), req.getFromDate(), req.getToDate());
+        
+        int max = (int)gSetup.getMaxRecordCount();
+        if(max > 0 && result.size() > max) {
+            response.setEscRecords(result.subList(0, max));
+            response.setMaxExceeded(true);
+        } else {
+            response.setEscRecords(result);
+            response.setMaxExceeded(false);
+        }
+        
+        return response;
+    }
+    
+    @Transactional
+    public SuccessDTO updateEscalation(AmEscalationRequestDTO req) throws Exception {
+        SuccessDTO response = new SuccessDTO();
+        
+        Session session = sessionFactory.getCurrentSession();
+        
+        if(StringUtils.isNotEmpty(req.getLastEscLoginid())) {
+            // validate login
+            AcIds user = userDao.getAcIds(req.getLastEscLoginid());
+            if(user == null) {
+                response.setMessage("LAST_ESC_ID_INVALID");
+                return response;
+            }
+        }
+        
+        AmRecord rec = null;
+        Long amRecordPk = req.getAmRecordPk();
+        if(amRecordPk != null && amRecordPk > 0) {
+            rec = auditDAO.getAmRecord(session, amRecordPk);
+        } else {
+            rec = auditDAO.getAmRecord(session, req.getAmsn(), req.getBusinessUnit());
+        }
+        if(rec == null) {
+            response.setSuccess(false);
+            return response;
+        }
+        
+        rec.setNextEscDate(req.getNextEscDate());
+        rec.setLastEscLoginid(req.getLastEscLoginid());
+        rec.setRevision(rec.getRevision() + 1);
+        rec.setWhoModified(userInfo.getLoginId());
+        rec.setDateModified(utilDAO.getDBCurrentDate(session));
+        
+        boolean res = auditDAO.updateAmRecord(session, rec, false);
+        
+        response.setSuccess(res);
         
         return response;
     }

@@ -1,4 +1,4 @@
-// LINT_TAG F40DC1AD24FDEED262D521789A8DA3D3AE4BC63BF6AD4B38F38CA69D0CD9746
+// LINT_TAG EA5A676EFD0D1C1EFFFD14A92C1A6D785A8E7287186795C5BC7069A38C63295A
 package com.tiptech.tipqaweb.controller;
 
 import com.tiptech.tipqadatamodel.domain.GTransactLog;
@@ -33,6 +33,8 @@ import com.tiptech.tipqaservices.service.UserInfo;
 import com.tiptech.tipqaservices.service.UserService;
 import com.tiptech.tipqaservices.service.VersionInfoService;
 import com.tiptech.tipqadatamodel.aspect.Loggable;
+import com.tiptech.tipqaservices.dto.ValidatePasswordRequestDTO;
+import com.tiptech.tipqaservices.dto.ValidatePasswordResponseDTO;
 import com.tiptech.tipqaweb.security.TipUser;
 import java.io.FileNotFoundException;
 import java.io.IOException;
@@ -574,5 +576,16 @@ public class LoginController {
         return response;
     }
 
-    
+    @RequestMapping(value = "/validatePassword", method = RequestMethod.PUT)
+    public ValidatePasswordResponseDTO validatePassword(@RequestBody ValidatePasswordRequestDTO request) {
+        ValidatePasswordResponseDTO response;
+        try{
+            response = userService.validatePassword(request);
+        } catch(Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new ValidatePasswordResponseDTO();
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
 }

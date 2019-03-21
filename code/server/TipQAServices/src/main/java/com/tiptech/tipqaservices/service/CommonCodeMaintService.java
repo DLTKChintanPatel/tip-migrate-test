@@ -1,4 +1,4 @@
-// LINT_TAG BACFD5B0E8C35D9F1ED3F0076F10B20350F5D50BB527F3C9286D134053D5CB59
+// LINT_TAG D24ADCCC9806CC3B6CE227B0404D0E341671487803268DB1F1A9FC41B5744A22
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -4822,7 +4822,7 @@ public class CommonCodeMaintService {
                         }
                         if (isOkToProcess) {
                             logger.debug( "Processing table: " + tableName );
-                            tablesNameDAO.generateCsvFile(tableName, request.getFieldName(), request.getFieldValue());
+                            tablesNameDAO.generateCsvFile(tableName, request.getFieldName(), request.getFieldValue(), request.getFileLocation());
                         }
                     }
                     logger.debug( "Clone Data Export Completed. " );
@@ -4917,7 +4917,8 @@ public class CommonCodeMaintService {
                     File[] listOfFiles = folder.listFiles(new FileFilter() {
                         @Override
                         public boolean accept(File pathname) {
-                            return pathname.isFile();
+                            String name = pathname.getName().toLowerCase();
+                            return name.endsWith(".csv")  && pathname.isFile();
                         }                        
                     });
                     Arrays.sort(listOfFiles);
@@ -4944,6 +4945,8 @@ public class CommonCodeMaintService {
                         }
                     }
                     if ((gSkillLevelOverrideExists) && (gSkillLevelOverrideFile != null)) {
+                        fileName = gSkillLevelOverrideFile.getName();
+                        logger.debug( "Processing: " + fileName );
                         tablesNameDAO.readCSVSaveToDatabse(gSkillLevelOverrideFile, businessUnit, parentTables, childTables, sequenceOnlyTables, oldNewDataMap, true); 
                         logger.debug( "Moving csv file to the processed csv files folder." );
                         Files.move(gSkillLevelOverrideFile.toPath(), Paths.get(processedDir + "\\" + fileName), REPLACE_EXISTING);

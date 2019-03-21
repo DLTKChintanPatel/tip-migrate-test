@@ -113,6 +113,7 @@ public class TraceElemTransactionsQueryResponseObj extends SnTransHist{
         this.itemType = (String) element[84];
         this.ncnumber = (String) element[85];
         this.priority = (String) element[86];
+        this.isCommentRevised = "F";
     }
 
     public String getProject() {

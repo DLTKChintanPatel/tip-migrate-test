@@ -1,4 +1,4 @@
-// LINT_TAG 10B78FB913C8343B327F4610325B11695974DA1A62FBE597615EE847833AAD04
+// LINT_TAG 70C26BEC22FE88E4C5741991ED181DE1766CA8EAC0C3E66A4C9F0562B4834723
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -16,6 +16,7 @@ import com.tiptech.tipqadatamodel.domain.DmDocumentToKeyword;
 import com.tiptech.tipqadatamodel.domain.DmNotifications;
 import com.tiptech.tipqadatamodel.domain.DmPwadmin;
 import com.tiptech.tipqadatamodel.domain.DmReleased;
+import com.tiptech.tipqadatamodel.domain.DmRepository;
 import com.tiptech.tipqadatamodel.domain.DmSubscriptionRelation;
 import com.tiptech.tipqadatamodel.domain.DmType;
 import com.tiptech.tipqadatamodel.domain.DmTypeHist;
@@ -2043,6 +2044,15 @@ public class DMDocumentDAO extends BaseDAO {
             DmSubscriptionDTO record = new DmSubscriptionDTO(element);
             result.add(record);
         }
+        return result;
+    }
+    
+    public DmRepository getDmRepository(String businessUnit, long dmrsn ) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria ca = session.createCriteria( DmRepository.class );
+        ca.add( Restrictions.eq( "businessUnit", businessUnit ) );
+        ca.add( Restrictions.eq( "dmrsn", dmrsn ) );
+        DmRepository result = (DmRepository) ca.uniqueResult();
         return result;
     }
     

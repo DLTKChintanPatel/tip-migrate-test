@@ -1,4 +1,4 @@
-// LINT_TAG 7FD7E9BCB228A6EAC29EC733ADFA85F19276F10C80A3715490F0F65CF8113B5D
+// LINT_TAG 46B599E803709C00CAF4E276FE0219B7FECC8EFB0FE3B68FD138EBF97C997BB6
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -7,8 +7,11 @@
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.DmProcessReportDAO;
+import com.tiptech.tipqadatamodel.dao.DmProcessReportExtDAO;
 import com.tiptech.tipqadatamodel.domain.DmProcessReport;
+import com.tiptech.tipqadatamodel.domain.DmProcessReportExt;
 import com.tiptech.tipqadatamodel.dto.DmProcessReportRequestDTO;
+import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
 import com.tiptech.tipqaservices.dto.DmProcessReportResponseDTO;
@@ -31,35 +34,60 @@ public class DmProcessReportService {
     final static Logger logger = LogManager.getLogger(DmProcessReportService.class);
 
     @Autowired
-    private DmProcessReportDAO dmProcessReportAO;
+    private DmProcessReportDAO dmProcessReportDAO;
 
     @Autowired
     private BusinessUnitService businessUnitService;
+    
+    @Autowired
+    private DmProcessReportExtDAO dmProcessReportExtDAO;
+    
+    @Autowired
+    private MemoService memoService;
+    
+    @Autowired
+    private UserInfo userInfo;
+    
+    @Autowired
+    private DateUtils dateUtils;
 
     public DmProcessReportResponseDTO saveOrUpdateDmProcessReport(DmProcessReportRequestDTO req) throws Exception, Throwable {
         DmProcessReportResponseDTO response = new DmProcessReportResponseDTO();
 
         String success = "";
-        DmProcessReport dmProcessReport1 = null;
+        DmProcessReport newDmProcessReport = null;
 
-        dmProcessReport1 = dmProcessReportAO.getDmProcessReport(req.getBusinessUnit(), req.getRptHeader());
+        newDmProcessReport = dmProcessReportDAO.getDmProcessReport(req.getBusinessUnit(), req.getRptHeader());
 
-        if (dmProcessReport1 != null && req.getDmProcessReportPk() == 0) {
+        if (newDmProcessReport != null && req.getDmProcessReportPk() == 0) {
             response.setMessage("DUPLICATE_HEADER_PAGE");
         } else {
-            if (req.getDmProcessReportPk() == 0) {
-                DmProcessReport dmProcessReport = new DmProcessReport();
-                PropertyHelper.copyProperties(req, dmProcessReport);
-                dmProcessReport = dmProcessReportAO.saveDmProcessReport(dmProcessReport);
-                response.setDmProcessReport(dmProcessReport);
-            } else {
-                DmProcessReport dmProcessReport = new DmProcessReport();
-                PropertyHelper.copyProperties(dmProcessReport1, dmProcessReport);
-                dmProcessReport = dmProcessReportAO.saveDmProcessReport(dmProcessReport);
-                response.setDmProcessReport(dmProcessReport);
+            DmProcessReport dmProcessReport = new DmProcessReport();
+            
+            PropertyHelper.copyProperties(req, dmProcessReport);
+           
+            if(req.isPageHeaderTextUpdated()) {
+                dmProcessReport.setPageHeaderMtsn(memoService.saveMemo("DM", req.getBusinessUnit(), req.getPageHeaderText(), dmProcessReport.getPageHeaderMtsn()));
             }
+            
+            if(req.isPageFooterTextUpdated()) {
+                dmProcessReport.setPageFooterMtsn(memoService.saveMemo("DM", req.getBusinessUnit(), req.getPageFooterText(), dmProcessReport.getPageFooterMtsn()));
+            }
+            
+            dmProcessReport = dmProcessReportDAO.saveDmProcessReport(dmProcessReport);
+            response.setDmProcessReport(dmProcessReport);
+            
+            DmProcessReportExt ext = new DmProcessReportExt();
+            ext.setDateRevised(dateUtils.getCurrentDBDate());
+            ext.setRevisedBy(userInfo.getLoginId());
+            ext.setRptHeader(dmProcessReport.getRptHeader());
+            ext.setBusinessUnit(dmProcessReport.getBusinessUnit());
+            dmProcessReportExtDAO.saveDmProcessReportExt(ext);
+            
             success = req.getDmProcessReportPk() != 0 ? "RECORD_UPDATE" : "RECORD_SAVE";
             response.setMessage(success);
+            response.getDmProcessReport().setRevisedBy(ext.getRevisedBy());
+            response.getDmProcessReport().setDateRevised(ext.getDateRevised());
             response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
         }
         return response;
@@ -68,7 +96,12 @@ public class DmProcessReportService {
     public ResultDTO deleteDmProcessReport(DmProcessReport req) throws Exception {
         ResultDTO response = new ResultDTO();
         boolean isDeleted = false;
-        isDeleted = dmProcessReportAO.deleteDmProcessReport(req);
+        isDeleted = dmProcessReportDAO.deleteDmProcessReport(req);
+        
+        DmProcessReportExt ext = new DmProcessReportExt(req.getRptHeader(), 
+                req.getBusinessUnit(), dateUtils.getCurrentDBDate(), userInfo.getLoginId());
+        isDeleted = dmProcessReportExtDAO.deleteDmProcessReportExt(ext);
+        
         if (isDeleted) {
             response.setSuccess(isDeleted);
             response.setMessage("RECORD_DELETED");
@@ -80,9 +113,9 @@ public class DmProcessReportService {
     public List<DmProcessReport> getDmProcessReportList(DmProcessReportRequestDTO req) {
         //public KeywordListResponseDTO getGKeyword(KeywordRequestDTO req) {
         // KeywordListResponseDTO response = new KeywordListResponseDTO();
-        List<String> buList = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
+        List<String> buList = businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit());
 
-        List<DmProcessReport> result = dmProcessReportAO.getDmProcessReportList(buList);
+        List<DmProcessReport> result = dmProcessReportDAO.getDmProcessReportList(buList);
 
         return result;
     }

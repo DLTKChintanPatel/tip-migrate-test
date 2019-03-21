@@ -1,4 +1,4 @@
-// LINT_TAG 70A8138EEF1D12660EB79192562407100040E650599452501024E09D7D65217C
+// LINT_TAG 3B0B073794E5EEB21F794EBDD4D9C4391FE818CFDF0E9449B04938F434491336
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -275,7 +275,7 @@ public class SpcService {
         businessUnits.add(businessUnit);
         SpcSession session = spcDAO.getSession(businessUnit, sessionSn);
         SpcCriteria criterion = spcDAO.getCriteria(businessUnit, request.getCritSn());
-        if (!isNull(criterion)) {
+        if (isNull(criterion)) {
             SpcCommCrit commonCriterion = spcDAO.getComCriteria(businessUnit, request.getCritSn());
             if (!isNull(commonCriterion)) {
                 criterion = new SpcCriteria();
@@ -298,7 +298,7 @@ public class SpcService {
                     if (numResults.size() > 0) {
                         BigDecimal minMax = criterion.getSpecMax().subtract(criterion.getSpecMin()).multiply(new BigDecimal(setup.getMaxMinFactor()));
                         SpcNumResult lastResult = numResults.get(numResults.size() - 1);
-                        if (lastResult.getMeasure().compareTo(minMax.subtract(criterion.getTarget())) > 0
+                        if (lastResult.getMeasure().compareTo(minMax.add(criterion.getTarget())) > 0
                                 || lastResult.getMeasure().compareTo(criterion.getTarget().subtract(minMax)) < 0) {
                             numResults.remove(numResults.size() - 1);
                         }
@@ -339,10 +339,16 @@ public class SpcService {
             if (!subgroupsRange.isEmpty()) {
                 Rbar = calculateAverage(subgroupsRange);
             }
-            BigDecimal xbarSigma = calculateStdDeviation(pointMeasures, xbarBar);
+            BigDecimal xbarSigma = BigDecimal.ZERO;
+            if (!pointMeasures.isEmpty()) {
+                xbarSigma = calculateStdDeviation(pointMeasures, xbarBar);
+            }
             BigDecimal three = new BigDecimal("3");
             BigDecimal xbarSigmaTimes3 = xbarSigma.multiply(three);
-            BigDecimal rangeSigma = calculateStdDeviation(subgroupsRange, Rbar);
+            BigDecimal rangeSigma = BigDecimal.ZERO;
+            if (!subgroupsRange.isEmpty()) {
+                rangeSigma = calculateStdDeviation(subgroupsRange, Rbar);
+            }
             BigDecimal rangeSigmaTimes3 = rangeSigma.multiply(three);
             BigDecimal xucl = xbarBar.add(xbarSigmaTimes3);
             BigDecimal xlcl = xbarBar.subtract(xbarSigmaTimes3);

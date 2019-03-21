@@ -1,4 +1,4 @@
-// LINT_TAG FAE9CE02AAB40D9CE0D51D349068070AE4E2E905986FEBC54AE4291FCC3C277C
+// LINT_TAG 32912CF738A10891925E985B9844407EEE4DF6FDD11FBDEBDE3CF479F39F039F
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -57,6 +57,8 @@ import com.tiptech.tipqaservices.dto.GtMenuItemAccessRequestDTO;
 import com.tiptech.tipqaservices.dto.MenuItemAccessMapRespDTO;
 import com.tiptech.tipqaservices.dto.OtherUserChangePasswordRequestDTO;
 import com.tiptech.tipqaservices.dto.TestInspectListRequestDTO;
+import com.tiptech.tipqaservices.dto.ValidatePasswordRequestDTO;
+import com.tiptech.tipqaservices.dto.ValidatePasswordResponseDTO;
 import com.tiptech.tipqaservices.dto.ValidateUserSkillsResponseDTO;
 import static com.tiptech.tipqaservices.service.LicenseService.TARGET_TIPQA_VERSION;
 import com.tiptech.tipqaservices.util.DebugUtility;
@@ -401,7 +403,7 @@ public class UserService {
             userLoginResponseDTO.setIsSupplier(true); 
             userLoginResponseDTO.setRestrictSupplier(defaultAcIdSupplierRel.getSupplierNumber());
             userLoginResponseDTO.setRestrictSupplierSite(defaultAcIdSupplierRel.getSiteCode());
-            userLoginResponseDTO.setVendorName(gVendorDAO.getGVendor(defaultAcIdSupplierRel.getSupplierNumber(), gBusinessUnit.getBusinessUnit()).getVName());
+            userLoginResponseDTO.setVendorName(gVendorDAO.getGVendor(defaultAcIdSupplierRel.getSupplierNumber(), businessUnits).getVName());
         }else{
             userLoginResponseDTO.setIsSupplier(false);
         }
@@ -1090,5 +1092,12 @@ public class UserService {
         }
 
         return skillList;
+    }
+    
+    public ValidatePasswordResponseDTO validatePassword(ValidatePasswordRequestDTO request) {
+        ValidatePasswordResponseDTO response = new ValidatePasswordResponseDTO();
+        AcIds acIds = businessUnitDAO.getAcIds(request.getLoginId());
+        response.setIsValid(validate(request.getLoginId(), request.getPassword(), acIds));
+        return response;
     }
 }
