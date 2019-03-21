@@ -317,7 +317,7 @@
 	}
 	
 	
-	
+
 		public void multiselectPartyStatus1(int size)
 		{
 			List<WebElement> element = driver.findElements(By.xpath("//td[@class='dx-command-select dx-editor-cell dx-editor-inline-block dx-cell-focus-disabled']"));	
