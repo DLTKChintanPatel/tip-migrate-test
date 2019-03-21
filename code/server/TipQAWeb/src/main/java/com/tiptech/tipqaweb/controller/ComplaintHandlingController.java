@@ -1,4 +1,4 @@
-// LINT_TAG CB0E9850862A4DFFA165E3D5E71728FC16DE0D4730730EDFFFC29D484C08B6E1
+// LINT_TAG 3C8A1BDFE977D60D04AEED56C708D0D5D0A93E9E49FDB16D0F4B444C04701E0B
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -410,6 +410,21 @@ public class ComplaintHandlingController {
             response = new ReassignChResponseDTO();
             response.setMessage(e.getMessage());
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "/ch/updateChSerialEvaluation", method = RequestMethod.PUT)
+    public @ResponseBody BaseDTO updateChSerialEvaluation(@RequestBody ChSerialEvaluationListResponseDTO req) {
+        BaseDTO response = null;
+        try {
+            if (req != null && req.validate()) {
+                response = complaintHandlingService.saveChSerialEvaluation(req);
+            }
+        } catch (Exception e) {
+            response = new BaseDTO();
+            logger.error(e.getMessage(), e);
+            response.setMessage(e.getMessage());
         }
         return response;
     }

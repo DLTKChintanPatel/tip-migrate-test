@@ -9502,6 +9502,7 @@ FIXED_SIZE = Fixed Size
 SAMPLE_QUANTITY = Sample Quantity
 TARGET_ = Target
 INITIATE_DATA_ENTRY = Initiate Data Entry
+UNABLE_TO_CREATE_NC_DUE_TO_UNKNOWN_ERROR = Unable to create NC due to unknown error. Please check the server logs for details.
 SHOP_DATA_SPC_DATA_ENTRY_ROWS_NOT_POPULATED = One or more Shop Data SPC Data Entry rows are not populated so the Operation cannot be completed
 APPLIES_TO_PM = Applies To PM
 USE_AS_TEST_STATION = Use as Test Station
