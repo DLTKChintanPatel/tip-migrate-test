@@ -126,8 +126,13 @@
         <property name="limitUserToCurrOp" type="string">
             <column length="1" name="LIMIT_USER_TO_CURR_OP" not-null="true"/>
         </property>
-        <property name="performSkillOverride" type="string">
-            <column length="1" name="PERFORM_SKILL_OVERRIDE" not-null="true"/>
-        </property>
+
+        <join table="AC_SECURITY_GROUP_EXT">
+            <key column="AC_SECURITY_GROUP_PK"/>
+            <property name="performSkillOverride" type="string">
+                <column length="1" name="PERFORM_SKILL_OVERRIDE" not-null="true"/>
+            </property>
+        </join>
+        
     </class>
 </hibernate-mapping>

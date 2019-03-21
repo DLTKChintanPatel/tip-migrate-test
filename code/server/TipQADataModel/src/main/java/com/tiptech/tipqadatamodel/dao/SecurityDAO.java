@@ -1,4 +1,4 @@
-// LINT_TAG 251310FBD1AD05BC7D583C844977DE0E78710DD7BCC0B7CD6744684C73B1B9B9
+// LINT_TAG EC0ABB5D06B0FBB492294598AEE4BF4022B5B05FFEAEB5E4AA21EDC86E91D696
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.AcGtAccess;
@@ -173,10 +173,11 @@ public class SecurityDAO extends BaseDAO {
         sb.append("asg.ALLOW_DENY_SPR_TYPE,asg.ALLOW_ENTERPRISE_ID_CHANGE,asg.ALLOW_TO_REPRINT_SERIALNUM,asg.ENABLE_PART_CONTROL,");
         sb.append("asg.ALLOW_PART_HOLD_RELEASE,asg.ALLOW_COMB_ACCESS_TO_TOOLTYPES,asg.R_STATUS,asg.ALLOW_WO_CLOSE_VERIFICATION,");
         sb.append("asg.ALLOW_AM_USE_CRITERIA_STATUS,asg.ALLOW_GT_USE_CRITERIA_STATUS,asg.ALLOW_IP_USE_CRITERIA_STATUS,asg.ALLOW_RI_USE_CRITERIA_STATUS,");
-        sb.append("asg.ALLOW_VIEW_ARCHIVE,asg.ALLOW_QUERY_LBU_CODE_MAINT,asg.ALLOW_MODIFY_ALT_OPERATION,asg.LIMIT_USER_TO_CURR_OP,asg.PERFORM_SKILL_OVERRIDE ");
+        sb.append("asg.ALLOW_VIEW_ARCHIVE,asg.ALLOW_QUERY_LBU_CODE_MAINT,asg.ALLOW_MODIFY_ALT_OPERATION,asg.LIMIT_USER_TO_CURR_OP,asge.PERFORM_SKILL_OVERRIDE ");
         sb.append(" from AC_ID_SECGRP_REL aisr ");
         sb.append(" join AC_SECURITY_GROUP asg on aisr.BUSINESS_UNIT = asg.BUSINESS_UNIT");
         sb.append("   and (aisr.SECURITY_GROUP = asg.SECURITY_GROUP) ");
+        sb.append(" left join AC_SECURITY_GROUP_EXT asge ON asge.ac_security_group_pk = asg.ac_security_group_pk");
         sb.append(" where (aisr.loginid = :LOGINID) ");
         sb.append("   and (aisr.business_unit = :BUSINESS_UNIT) ");
         sb.append("   and (asg.R_STATUS = 'A')");
@@ -191,29 +192,19 @@ public class SecurityDAO extends BaseDAO {
     }
 
     public List<AcSecurityGroup> getSecurityGroups(String businessUnit) {
-        StringBuilder sb = new StringBuilder(2000);
-        sb.append(" select asg.AC_SECURITY_GROUP_PK,asg.SECURITY_GROUP,asg.BUSINESS_UNIT,asg.SECURITY_DESC,asg.ITAR_ALLOW_FIND_PART_FORM,");
-        sb.append("asg.ITAR_ALLOW_FIND_PROCESS_FORM,asg.ALLOW_DASHBOARD_CONFIG,asg.ALLOW_PROPRIETARY_ATTACHMENTS,asg.ALLOW_DENY_CA_TYPE,");
-        sb.append("asg.ALLOW_DENY_CH_TYPE,asg.ALLOW_DENY_DM_TYPE,asg.ALLOW_DENY_NC_TYPE,asg.ALLOW_DENY_AM_TYPE,");
-        sb.append("asg.ALLOW_DENY_SPR_TYPE,asg.ALLOW_ENTERPRISE_ID_CHANGE,asg.ALLOW_TO_REPRINT_SERIALNUM,asg.ENABLE_PART_CONTROL,");
-        sb.append("asg.ALLOW_PART_HOLD_RELEASE,asg.ALLOW_COMB_ACCESS_TO_TOOLTYPES,asg.R_STATUS,asg.ALLOW_WO_CLOSE_VERIFICATION,");
-        sb.append("asg.ALLOW_AM_USE_CRITERIA_STATUS,asg.ALLOW_GT_USE_CRITERIA_STATUS,asg.ALLOW_IP_USE_CRITERIA_STATUS,asg.ALLOW_RI_USE_CRITERIA_STATUS,");
-        sb.append("asg.ALLOW_VIEW_ARCHIVE,asg.ALLOW_QUERY_LBU_CODE_MAINT,asg.ALLOW_MODIFY_ALT_OPERATION,asg.LIMIT_USER_TO_CURR_OP,asg.PERFORM_SKILL_OVERRIDE ");
-        sb.append(" from AC_SECURITY_GROUP asg ");
-        sb.append(" where (asg.BUSINESS_UNIT = :BUSINESS_UNIT) AND (asg.R_STATUS = 'A' )");
-
         Session session = sessionFactory.getCurrentSession();
-        SQLQuery query = session.createSQLQuery(sb.toString());
-        query.addEntity(AcSecurityGroup.class);
-        query.setParameter("BUSINESS_UNIT", businessUnit);
-        List<AcSecurityGroup> securityGroups = (List<AcSecurityGroup>) query.list();
-//        String secGroupDesc = null;
-//        for(AcSecurityGroup securityGroup: securityGroups){
-//            secGroupDesc = securityGroup.getSecurityDesc();
-//            if(secGroupDesc != null) {
-//                securityGroup.setSecurityDesc(StringHelper.removeSymbolsAndReplaceSpaceWithUnderScore(secGroupDesc));
-//            }
-//        }
+        CriteriaBuilder builder = session.getCriteriaBuilder();
+        CriteriaQuery<AcSecurityGroup> criteria = builder.createQuery(AcSecurityGroup.class);
+        Root<AcSecurityGroup> root = criteria.from(AcSecurityGroup.class);
+
+        final List<Predicate> predicates = new ArrayList<>(2);
+
+        predicates.add(builder.equal(root.get("businessUnit"), businessUnit));
+        predicates.add(builder.equal(root.get("RStatus"), "A"));
+        criteria.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
+        
+        List<AcSecurityGroup> securityGroups = session.createQuery(criteria).getResultList();
+        
         return securityGroups;
     }
 
