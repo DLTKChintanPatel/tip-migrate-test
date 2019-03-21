@@ -1,4 +1,4 @@
-// LINT_TAG 3A36ED7C4A077AD3CB409BBC55789E182074BDD795FC0C3DE7254830E8B0370
+// LINT_TAG 30D5EE980E5E1652E38AE1A4209F356804690C4C106A71839E31FB1FDFA2DD07
 'use strict';
 import GTMasterController from '../gtMaster.controller'
 import $log from 'hlog';
@@ -274,9 +274,11 @@ class GTMasterIdentificationController extends GTMasterController {
         let self = this;
         this.dataLoading = true;
         this.formatDate();
+        this.loadCommentData();
         // this.populateCodes(this.lookUpUIElementById); //TODO
         this.domain.gtMasterOrig = angular.copy(this.domain.gtMaster);
         this.assignViewDataSources(this.criticalView, this.poDetailView, this.contractView, this.inventoryView, this.CHDrawerView, this.commentsView, this.revisionHistoryView);
+        this.commentAttachSettings.attachmentGrp = this.domain.gtMaster.attachmentGrp;
         setTimeout(function () {
             self.dataLoading = false;
         }, 250);
@@ -456,6 +458,43 @@ class GTMasterIdentificationController extends GTMasterController {
         }
 
         return true;
+    }
+
+    loadCommentData() {
+        if ( this.domain.gtMaster && this.domain.gtMaster.gtMasterMtsn > 0 && this.domain.gtMaster.gtMasterMtsn != this.domain.gtMaster.gtMasterMtsnLoaded ) {
+            let memoRequestDto = {
+                "moduleType": "GT",
+                "rStatus": "A",
+                "mtsn": this.domain.gtMaster.gtMasterMtsn,
+                "businessUnit": this.userData.businessUnit
+            };
+            if (memoRequestDto.mtsn != null && memoRequestDto.mtsn != 0) {
+                this.dataService.getMemo(memoRequestDto)
+                    .then(data => {
+                        this.domain.gtMaster.commentText = data.data.text;
+                        this.domain.gtMaster.gtMasterMtsnLoaded = angular.copy(memoRequestDto.mtsn);
+                    });
+            } else {
+                this.domain.gtMaster.commentText = "";
+            }
+        }
+        if ( this.domain.gtMaster && this.domain.gtMaster.catalogMtsn > 0 && this.domain.gtMaster.catalogMtsn != this.domain.gtMaster.catalogMtsnLoaded ) {
+            let memoRequestDto = {
+                "moduleType": "GT",
+                "rStatus": "A",
+                "mtsn": this.domain.gtMaster.catalogMtsn,
+                "businessUnit": this.userData.businessUnit
+            };
+            if (memoRequestDto.mtsn != null && memoRequestDto.mtsn != 0) {
+                this.dataService.getMemo(memoRequestDto)
+                    .then(data => {
+                        this.domain.gtMaster.catalogText = data.data.text;
+                        this.domain.gtMaster.catalogMtsnLoaded = angular.copy(memoRequestDto.mtsn);
+                    });
+            } else {
+                this.domain.gtMaster.catalogText = "";
+            }
+        }
     }
 
     /** Load Ui layout from database. If there is not configuration exist in database it will load default config. */
@@ -1432,6 +1471,10 @@ class GTMasterIdentificationController extends GTMasterController {
             this.domain.gtMaster.gtype = this.userData.gtData.gtype;
             this.domain.gtMaster.stockRoom = this.userData.gtData.stockRoom;
             this.domain.gtMaster.toolNumCost = 0;
+            this.domain.gtMaster.calIntOrExt = 'I'
+            this.domain.gtMaster.calUses = 0;
+            this.domain.gtMaster.totalNumUses = 0;
+            this.domain.gtMaster.useAsFreqAdj = 'F';
             this.domain.gtMaster.isInitilized = true;
             //TODO - initialize if needed
             // this.setHeaderInfo( this.domain.gtMaster, this.parentScope );

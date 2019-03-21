@@ -1,4 +1,4 @@
-// LINT_TAG D991A31E24FFE07C37BE59956B9A2B842800B8D007DA7FA7E198C77DF2D26C9A
+// LINT_TAG 8E3E8904D404D4E944B12F243D30908E3E3BB28CA86F7676C84416C4D7A476D9
 'use strict';
 import $log from 'hlog';
 import GTMasterController from '../gtMaster.controller'
@@ -17,35 +17,18 @@ class GTMasterPreventiveMaintenanceController extends GTMasterController {
         this.gtMasterService = gtmasterservice;
         this.domain = gtmasterdomain;
 
-        this.gridListContainer = this.enums.GT_MASTER_LIST_GRID_CONTAINER;
-        this.gridListGenericName = this.enums.GT_MASTER_LIST_GENERIC_NAME;
-        this.gridListConfig = this.getListGridConfigs(this);
+        this.preventiveMaintenanceGridContainer = this.enums.GT_PREVENTIVE_MAINTENANCE_GRID_CONTAINER;
+        this.preventiveMaintenanceGridGenericName = this.enums.GT_PREVENTIVE_MAINTENANCE_GENERIC_NAME;
+        this.gridPreventiveMaintenanceConfig = this.getPreventiveMaintenanceGridConfigs(this);
 
         let self = this;
 
-        this.routingListGridData = []
-        // if (this.domain.originalGridData) {
-        //     this.routingListGridData = this.domain.originalGridData;
+        self.preventiveMaintenanceListGridData = []
+        // if (this.preventiveMaintenanceListGridData) {
+        //     this.preventiveMaintenanceListGridData = this.preventiveMaintenanceListGridData;
         // }
-        if (this.domain.currentSelectedRecord) {
-            let params={
-                toolNum:this.domain.currentSelectedRecord.toolNum,
-                businessUnit: this.userData.businessUnit
-            };
-            this.getgtMasterPreventiveMaintenance(params)
-            .then(data=>{
-                if(data.message){
-                    this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
-                    angular.element('#warningMessGTMasterQuery').modal('show');
-                }
-                else{
-                    this.domain.GTMasterPreventMaintenanceData = data.gtPreventMaintenanceList;
-                    this.domain.currentRecordIndex = null;
-                    this.domain.currentSelectedRecord = null;
-                    //this.navToListTab();
-                }
-            })
-            this.routingListGridData = this.domain.GTMasterPreventMaintenanceData;
+        if (self.currentSelectedRecord) {
+            self.getMasterPreventiveMaintenance();
         }
         $scope.$on('RECORD_CHANGED', function () {
             self.updateGridRow();
@@ -55,15 +38,37 @@ class GTMasterPreventiveMaintenanceController extends GTMasterController {
         });
 
     }
+
     getgtMasterPreventiveMaintenance(req){
         return this.dataService.getgtMasterPreventiveMaintenance(req).then(result=>result.data)
     }
+
     updateGridRow() {
-        let dataGrid = getGridInstance(this.gridListContainer);
-        dataGrid.selectRows(this.domain.currentSelectedRecord, false);
+        let dataGrid = getGridInstance(this.preventiveMaintenanceGridContainer);
+        dataGrid.selectRows(this.currentSelectedRecord, false);
     }
 
-    getListGridConfigs(self) {
+    getMasterPreventiveMaintenance(){
+        let params={
+            toolNum:this.currentSelectedRecord.toolNum,
+            businessUnit: this.userData.businessUnit
+        };
+        this.getgtMasterPreventiveMaintenance(params)
+        .then(data=>{
+            if(data.message){
+                this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
+                angular.element('#warningMessGTMasterQuery').modal('show');
+            }
+            else{
+                this.domain.gtMasterPreventMaintenanceData = data.gtPreventMaintenanceList;
+                this.currentRecordIndex = null;
+                this.currentSelectedRecord = null;
+                this.preventiveMaintenanceListGridData = this.domain.gtMasterPreventMaintenanceData;
+            }
+        })
+    }
+
+    getPreventiveMaintenanceGridConfigs(self) {
         let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
         gridConfig.columns = this.getListGridColumns(this.vari[0]);
         gridConfig.columnAutoWidth = true;
@@ -74,35 +79,35 @@ class GTMasterPreventiveMaintenanceController extends GTMasterController {
         gridConfig.onContentReady = (e) => {
             $log.info('onContentReady', e);
             var keys = e.component.getSelectedRowKeys();
-            if (self.domain.originalGridData.length > 0) {
-                if (keys.length == 0 && self.domain.currentSelectedRecord == null) {
+            if (self.preventiveMaintenanceListGridData.length > 0) {
+                if (keys.length == 0 && self.currentSelectedRecord == null) {
                     e.component.selectRowsByIndexes(0);
-                    self.domain.currentRecordIndex = 0;
-                    self.domain.PrevcurrentSelectedRecord = (self.domain.originalGridData && self.domain.originalGridData.length > 0) ? self.domain.originalGridData[0] : {};
+                    self.currentRecordIndex = 0;
+                    self.currentSelectedRecord = (self.preventiveMaintenanceListGridData && self.preventiveMaintenanceListGridData.length > 0) ? self.preventiveMaintenanceListGridData[0] : {};
                 } else {
-                    e.component.selectRowsByIndexes(self.domain.originalGridData.indexOf(self.domain.currentSelectedRecord));
-                    self.domain.currentRecordIndex = self.domain.originalGridData.indexOf(self.domain.currentSelectedRecord);
-                    self.domain.PrevcurrentSelectedRecord = self.domain.originalGridData[self.domain.originalGridData.indexOf(self.domain.currentSelectedRecord)];
+                    e.component.selectRowsByIndexes(self.preventiveMaintenanceListGridData.indexOf(self.currentSelectedRecord));
+                    self.currentRecordIndex = self.preventiveMaintenanceListGridData.indexOf(self.currentSelectedRecord);
+                    self.currentSelectedRecord = self.preventiveMaintenanceListGridData[self.preventiveMaintenanceListGridData.indexOf(self.currentSelectedRecord)];
                 }
             }
         };
         gridConfig.onSelectionChanged = (e) => {
             $log.info('onSelectionChanged', e);
-            self.domain.currentRecordIndex = self.domain.originalGridData.indexOf(e.selectedRowsData[0]);
-            self.domain.PrevcurrentSelectedRecord = self.domain.originalGridData[self.domain.originalGridData.indexOf(e.selectedRowsData[0])];
+            self.currentRecordIndex = self.preventiveMaintenanceListGridData.indexOf(e.selectedRowsData[0]);
+            self.currentSelectedRecord = self.preventiveMaintenanceListGridData[self.preventiveMaintenanceListGridData.indexOf(e.selectedRowsData[0])];
         };
         gridConfig.onRowClick = (e) => {
             $log.info('onRowClick', e);
             if (gridDoubleClick(e)) {
                 self.navToFormViewTab();
             } else {
-                this.domain.PrevcurrentSelectedRecord = e.data;
-                this.domain.currentRecordIndex = this.domain.originalGridData.indexOf(e.data);
+                this.currentSelectedRecord = e.data;
+                this.currentRecordIndex = this.preventiveMaintenanceListGridData.indexOf(e.data);
             }
         };
-        gridConfig.stateStoring = initGridStateStoring(self, self.gridListContainer, self.gridListGenericName);
+        gridConfig.stateStoring = initGridStateStoring(self, self.preventiveMaintenanceGridContainer, self.preventiveMaintenanceGridGenericName);
         gridConfig.onToolbarPreparing = (e) => {
-            getToolBarConfig(e, self, self.gridListContainer, self.gridListGenericName, self.gridConfigList, self.vari[0]);
+            getToolBarConfig(e, self, self.preventiveMaintenanceGridContainer, self.preventiveMaintenanceGridGenericName, self.gridConfigList, self.vari[0]);
         };
         return gridConfig;
     }

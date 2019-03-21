@@ -1,4 +1,4 @@
-// LINT_TAG 10CA8A106A8971E876E7CD9770B723E97E017F6C43E42A519D9E44C1C95789D5
+// LINT_TAG 9C5FD7B864C7A78688A56D1BD520D318446DC318EC03FDEE9E2CCFA6B65134BB
 'use strict';
 import $log from 'hlog';
 //import documentManagementController from '../documentManagement.controller';
@@ -236,6 +236,9 @@ class dmProcessController extends ComponentController {
     auditFindFormGridClickOK(rows){
         angular.element('#auditQuery').modal('hide');
         this.createDm.docLinkSn = rows[0].amsn;
+        this.createDm.programCode = rows[0].programCode ? rows[0].programCode : null;
+        this.createDm.factoryCode = rows[0].factoryCode ? rows[0].factoryCode : null;
+        this.createDm.location = rows[0].location ? rows[0].location : null;
         this.createDocRevision();
     }
 
@@ -247,6 +250,9 @@ class dmProcessController extends ComponentController {
     receiverFindFormGridClickOK(row){
         angular.element('#receiverQuery').modal('hide');
         this.createDm.docLinkSn = row.risn;
+        this.createDm.programCode = rows.programCode ? rows.programCode : null;
+        this.createDm.factoryCode = rows.factoryCode ? rows.factoryCode : null;
+        this.createDm.location = rows.location ? rows.location : null;
         this.createDocRevision();
     }
 
@@ -259,6 +265,9 @@ class dmProcessController extends ComponentController {
         angular.element('#poNumberQuery').modal('hide');
         this.createDm.poNumber = rows[0].poNumber;
         this.createDm.poLine = rows[0].poLine;
+        this.createDm.programCode = rows[0].programCode ? rows[0].programCode : null;
+        this.createDm.factoryCode = rows[0].factoryCode ? rows[0].factoryCode : null;
+        this.createDm.location = rows[0].location ? rows[0].location : null;
         this.createDocRevision();
     }
 
@@ -703,7 +712,7 @@ class dmProcessController extends ComponentController {
             } else {
                 this.dmProcessValid = {};
                 //set approvals if processing to WA
-                if(params.dmStatus == "WE"){
+                if(data.data.dmApprGroup && data.data.dmApprGroup.length > 0){
                     this.domain.dmData.approvals = data.data.dmApprGroup;
                 }
                 //set new dmRecord
@@ -723,14 +732,14 @@ class dmProcessController extends ComponentController {
                     angular.element("#warningMessDm").modal("show");
                 }
 
-                if(params.dmStatus == "WE") {
-                    this.$state.go( 'app.documentmanagement.dmprocess.dmapprovals', {} );
-                } else if (params.dmStatus == "WA"){
-                    this.$state.go( 'app.documentmanagement.dmprocess.dmrelease', {} );
-                } else if (params.dmStatus == "WR"){
-                    this.$state.go( 'app.documentmanagement.dmprocess.dmreleaseddocument', {} );
-                }else if (params.dmStatus == "REL"){
+                if(this.domain.dmData.dmRecord.dmStatus == "WE") {
                     this.$state.go( 'app.documentmanagement.dmprocess.dmevaluation.dmparentdocument', {} );
+                } else if (this.domain.dmData.dmRecord.dmStatus == "WA"){
+                    this.$state.go( 'app.documentmanagement.dmprocess.dmapprovals', {} );
+                } else if (this.domain.dmData.dmRecord.dmStatus == "WR"){
+                    this.$state.go( 'app.documentmanagement.dmprocess.dmrelease', {} );
+                }else if (this.domain.dmData.dmRecord.dmStatus == "REL"){
+                    this.$state.go( 'app.documentmanagement.dmprocess.dmreleaseddocument', {} );
                 }
             }
         });
