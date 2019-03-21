@@ -594,7 +594,24 @@ public class ApplicationKeywords extends APIKeywords {
 		}
 	}
 
-
+	public String windowsOpenDialogPopUpWindow(String fileNameWithExtension) {
+		String fileLocation=null;
+		try {
+			Path currentRelativePath = Paths.get(""); 
+			String absolutePath = currentRelativePath.toAbsolutePath().toString()+"\\AutoIt\\fileupload.exe";
+			String filePathWithExtension=currentRelativePath.toAbsolutePath().toString()+"\\ToUpload\\"+fileNameWithExtension;
+			String[] inputArguments= {absolutePath,filePathWithExtension};
+//			fileLocation=inputArguments[2];
+			Process saveDialog= Runtime.getRuntime().exec(inputArguments);
+			saveDialog.waitFor();
+			saveDialog.destroyForcibly();
+		}
+		catch (Exception e) {
+			// TODO: handle exception
+			e.printStackTrace();
+		}
+		return fileLocation;
+	}
 
 	public String windowsSaveDialogPopUpWindow(String fileNameWithExtension,Boolean clickSave) {
 		String fileLocation=null;

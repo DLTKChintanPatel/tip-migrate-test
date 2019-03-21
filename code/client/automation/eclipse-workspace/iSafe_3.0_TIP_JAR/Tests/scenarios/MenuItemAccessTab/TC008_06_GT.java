@@ -3,6 +3,7 @@ package scenarios.MenuItemAccessTab;
 import baseClass.BaseClass;
 import iSAFE.ApplicationKeywords;
 import pages.AccessControl;
+import pages.AccessControl_MenuItemAccess;
 import pages.Login_Logout;
 
 public class TC008_06_GT extends ApplicationKeywords{
@@ -10,6 +11,7 @@ public class TC008_06_GT extends ApplicationKeywords{
 	BaseClass obj;
 	AccessControl accessControl;
 	Login_Logout login_logout;
+	AccessControl_MenuItemAccess accesscontrol_menuitemaccess;
 
 	public TC008_06_GT(BaseClass obj) 
 	{
@@ -22,24 +24,35 @@ public class TC008_06_GT extends ApplicationKeywords{
 	{
 		obj.driver = driver;
 		accessControl = new AccessControl(obj);
+		accesscontrol_menuitemaccess = new AccessControl_MenuItemAccess(obj);
 		String loginIdFieldName = retrieve("LoginIdFieldName");
 		String loginId = retrieve("LoginId");
 		String fieldValue = retrieve("FieldValue");
 		String tabelColumndata = retrieve("TabelColumndata");
+		String secgroup=retrieve("security");
+		String supuser=retrieve("user");
 		clickOnSideTab("Access Control");
-		clickOnAccessControlTab("Login ID");	
+		clickOnAccessControlTab(" LogIn Id ");	
 		accessControl.enterQueryDetails(loginIdFieldName, loginId);
 		clickOnButton("Ok");
 		clickOnSideTab("Access Control");
 		clickOnAccessControlTab("Menu Item Access");	
 		
-		//WR-V-35484-0016.01
+	/*	//WR-V-35484-0016.01
 		testStepInfo("WR-V-35484-0016.01");
 		accessControl.validateDropdownFields(fieldValue);
 		accessControl.selectDropdownMenuItemAccessValue("GT");
-		clickOnTab("Menu Item Access");
+		clickOnTab("Menu Item Access");*/
 		
-		//WR-V-35484-0016.09 Base Script Developed We want to insert Model Name not yet Tested. Developed on 9/1/2019
+		//WR-V-35484-0016.02
+		testStepInfo("WR-V-35484-0016.02");
+		//clickOnSideTab("Access Control");
+		//clickOnAccessControlTab("Menu Item Access");	
+	  //  accessControl.clickOnExistingGridColumn("Security Group", "SUPERUSER", "tab_identification");
+		accessControl.clickOnExistingGridColumn(secgroup, supuser, "tab_identification");
+		accessControl.selectDropdownMenuItemAccessValue("GT");
+		
+	/*	//WR-V-35484-0016.09 Base Script Developed We want to insert Model Name not yet Tested. Developed on 9/1/2019
 		testStepInfo("WR-V-35484-0016.09");
 		accessControl.verifyDefaultDropdownOption("N");
 		accessControl.validateColumnDetailsMenuItemAccess(tabelColumndata);
@@ -148,10 +161,66 @@ public class TC008_06_GT extends ApplicationKeywords{
 	
 	//WR-V-35484-0016.33 Base Script Developed We want to insert Model Name not yet Tested. Developed on 16/1/2019
 	testStepInfo("WR-V-35484-0016.33");
-	accessControl.verifyCheckboxDefaultingtoFalseInMenuItemAccess("","Allow Edit of View Transactions");
+	accessControl.verifyCheckboxDefaultingtoFalseInMenuItemAccess("","Allow Edit of View Transactions");*/
 	
+	//WR-V-35484-0016.34
+	/*testStepInfo("WR-V-35484-0016.34");
+	clickOnButton("Module Setup");
+	accesscontrol_menuitemaccess.verifyCheckboxDefaultValueisTrue("Gage and Tool Setup","Maintain Module Specific Message of the Day");
+	accessControl.VerifyCheckboxstatus1("Maintain Module Specific Message of the Day","Gage and Tool Setup");
+	accessControl.clickOnButton1("Ok","gageAndToolModule");
+	clickOnButton("Module Setup");
+	accesscontrol_menuitemaccess.verifyCheckboxDefaultValueisFalse("Gage and Tool Setup","Maintain Module Specific Message of the Day");
+	accessControl.Selectcheckbox1("Gage and Tool Setup","Maintain Module Specific Message of the Day");
+	accessControl.clickOnButton1("Ok","gageAndToolModule");
+	
+	//WR-V-35484-0016.35
+		testStepInfo("WR-V-35484-0016.35"); 
+		clickOnButton("Module Setup");
+		accesscontrol_menuitemaccess.verifyCheckboxDefaultValueisTrue("Gage and Tool Setup","Allow Edit of date of Expected Return field");
+		accessControl.VerifyCheckboxstatus1("Allow Edit of date of Expected Return field","Gage and Tool Setup");
+		accessControl.clickOnButton1("Cancel","gageAndToolModule");
+		clickOnButton("Module Setup");
+		accesscontrol_menuitemaccess.verifyCheckboxDefaultValueisTrue("Gage and Tool Setup","Allow Edit of date of Expected Return field");
+		accessControl.clickOnButton1("Cancel","gageAndToolModule");
 		
-		if(accessControl.testFailure) {
+		*/
+	/*	//WR-V-35484-0016.04
+				testStepInfo("WR-V-35484-0016.04");
+				
+				accesscontrol_menuitemaccess.VerifyFieldDisabled("Gage and Tool","1");
+	
+				//WR-V-35484-0016.06
+				testStepInfo("WR-V-35484-0016.06");
+				
+				accesscontrol_menuitemaccess.VerifyFieldDisabled("Stock Room","1");
+				
+				
+				//WR-V-35484-0016.05
+				testStepInfo("WR-V-35484-0016.05");
+				accesscontrol_menuitemaccess.VerifyFieldIsImmediateright("Gage and Tool","1");
+				
+				//WR-V-35484-0016.07
+				testStepInfo("WR-V-35484-0016.07");
+				accesscontrol_menuitemaccess.VerifyFieldIsImmediateright("Stock Room","1");
+				*/
+
+				//WR-V-35484-0016.08
+				testStepInfo("WR-V-35484-0016.08");
+				accesscontrol_menuitemaccess.VerifyElementPresent("step-backward noMargin");
+				accesscontrol_menuitemaccess.VerifyElementPresent("backward noMargin");
+				accesscontrol_menuitemaccess.VerifyElementPresent("forward noMargin");
+				accesscontrol_menuitemaccess.VerifyElementPresent("step-forward noMargin");
+				accesscontrol_menuitemaccess.Verifyalldata("Gage and Tool","DFLT,Default Serialized Gage and Tool");
+				accesscontrol_menuitemaccess.Verifyalldata("Stock Room","01,Preventive Maintenance");
+				accesscontrol_menuitemaccess.clickforwback("forward noMargin");
+				accesscontrol_menuitemaccess.Verifyalldata("Gage and Tool","DFLT,Default Serialized Gage and Tool");
+				accesscontrol_menuitemaccess.Verifyalldata("Stock Room","01,Preventive Maintenance");
+				
+			
+				
+		
+	if(accessControl.testFailure ||accesscontrol_menuitemaccess.testFailure) {
 			this.testFailure = true;
 		}
 		
