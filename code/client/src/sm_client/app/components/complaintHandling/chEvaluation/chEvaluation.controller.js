@@ -1,4 +1,4 @@
-// LINT_TAG C23CC4177C9348645FDDA749BD7580EA3941AC7E271F77949BBF3E33C4363C9F
+// LINT_TAG 625536B5B181C4267ECAEDE525C9BAF726FAFD1F54CF3565B76244110244AD99
 'use strict';
 import $log from 'hlog';
 import ComplaintHandlingController from '../complaintHandling.controller';
@@ -146,6 +146,11 @@ class ChEvaluationController extends ComplaintHandlingController {
         $scope.$on( 'CREATE_LINKED_CA', function () {
             //Called from UI config tab of CH Type Setup
             self.createCa(self.scope.currentNumber);
+        } );
+
+        $scope.$on( 'CREATE_LINKED_NC', function () {
+            //Called from UI config tab of CH Type Setup
+            self.createNc(self.scope.currentNumber);
         } );
 
         $scope.$on('$stateChangeStart', function (event, toState, toParams, fromState, fromParams) {

@@ -1,4 +1,4 @@
-// LINT_TAG 20E7052A0A234E0E709ADC65B7EDC56E707427F0687F3F70241CA86014E5755D
+// LINT_TAG ABCA5698A35955C118DEF0F6352634F7B702777618F8603352A82AB3DA019B72
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -1315,7 +1315,7 @@ class NonconformanceController extends ComponentController {
     }
 
     canClickDone() {
-        if ((this.domain.getNcData() && this.domain.getNcData().ncRecord && this.domain.getNcData().ncRecord.modLinkSn && this.domain.getNcData().ncRecord.modLinkFrom == 'NC') || (this.domain.previousState && ((this.domain.previousState.url == "/sfetcmanageindentureconfig") || (this.domain.previousState.url == "/sfetcmanageindenturenc")))) {
+        if ((this.domain.getNcData() && this.domain.getNcData().ncRecord && this.domain.getNcData().ncRecord.modLinkSn && (this.domain.getNcData().ncRecord.modLinkFrom == 'NC' || this.domain.getNcData().ncRecord.modLinkFrom == 'CH')) || (this.domain.previousState && ((this.domain.previousState.url == "/sfetcmanageindentureconfig") || (this.domain.previousState.url == "/sfetcmanageindenturenc")))) {
             return true;
         } else {
             return false;
@@ -1328,9 +1328,15 @@ class NonconformanceController extends ComponentController {
             let stateToGo = this.domain.previousState.name;
             this.$state.go(stateToGo, params);
         } else {
-            let params = { 'ncsn': this.domain.getNcData().ncRecord.modLinkSn };
-            let stateToGo = 'app.nonconformance.ncidentification';
-            this.$state.go(stateToGo, params);
+            if(this.domain.getNcData().ncRecord.modLinkFrom == "NC") {
+                let params = { 'ncsn': this.domain.getNcData().ncRecord.modLinkSn };
+                let stateToGo = 'app.nonconformance.ncidentification';
+                this.$state.go(stateToGo, params);
+            } else if(this.domain.getNcData().ncRecord.modLinkFrom == "CH") {
+                let params = { 'chsn': this.domain.getNcData().ncRecord.modLinkSn };
+                let stateToGo = 'app.complainthandling.chidentification';
+                this.$state.go(stateToGo, params);
+            }
         }
     }
 
@@ -2310,7 +2316,8 @@ class NonconformanceController extends ComponentController {
             currentModule : 'NC',           //Module in which you are currently in
             letterFieldName : 'ncLetter',    //Filed name of letter eg: ncLetter, chLetter
             allowLetterSelect: true,     //If you want to create CA using multiple letter then true, else false
-            defaultLine: null     //allowLetterSelect is false than set the current line as default line
+            defaultLine: null,     //allowLetterSelect is false than set the current line as default line
+            caDataField: 'canumber'       //casn or canumber in defaultLine/parentLines
         }
         openLinkedCaCreationPrompt( this, params);
     }

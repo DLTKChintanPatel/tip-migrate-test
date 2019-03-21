@@ -1,4 +1,4 @@
-// LINT_TAG 98EBECF04CC87C8F51E87A930F03D0153C4BD89B4709B2BF5F4A186BAAFBF80F
+// LINT_TAG 8A0987FFDE90BD35142A5E28095190783582BD66DE152053E772999865F72D6F
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -2201,6 +2201,10 @@ class DataService {
 
     getChSerialMaster(params) {
         return this.doPut('ch/getChSerialMasterList', params);
+    }
+
+    updateChSerialEvaluation(params) {
+        return this.doPut('ch/updateChSerialEvaluation', params);
     }
 
     unlockCh(params, cleanup) {

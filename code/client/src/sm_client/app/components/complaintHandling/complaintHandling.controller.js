@@ -1,4 +1,4 @@
-// LINT_TAG 7FF635BB00A804FAB6DE850C575B0D749B9CCCD23DE6D5DA85AF9646754310F8
+// LINT_TAG AB2AA4BFE3E3A5559E9CE9AFA9B583D974FBC7063EC4B2CCBA3E616EF9428BF7
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -12,6 +12,7 @@ import { hideFirstPane, showFirstPane } from '../splitter/splitter'
 import { openDataSegmentFindForm } from './../common/dataSegmentFindForm/dataSegmentFindForm.controller';
 import * as dx from 'DevExpress';
 import { openLinkedCaCreationPrompt } from './../common/linkedCaCreationPrompt/linkedCaCreationPrompt.controller';
+import { openLinkedNcCreationPrompt } from './../common/linkedNcCreationPrompt/linkedNcCreationPrompt.controller';
 
 
 class ComplaintHandlingController extends ComponentController {
@@ -2221,7 +2222,7 @@ class ComplaintHandlingController extends ComponentController {
         for(let j = 0; j < this.domain.chData.chProductComplaint.length; j++) {
             for (let i = 0; i < selectedLetters.length; i++) {
                 if(this.domain.chData.chProductComplaint[j].product.chLetter == selectedLetters[i].chLetter){
-                    this.domain.chData.chProductComplaint[j].product.casn = caRecord.canumber;
+                    this.domain.chData.chProductComplaint[j].product.casn = caRecord.casn;
                 }
             }
         }
@@ -2281,9 +2282,135 @@ class ComplaintHandlingController extends ComponentController {
             currentModule : 'CH',           //Module in which you are currently in
             letterFieldName : 'chLetter',    //Filled name of letter eg: ncLetter, chLetter
             allowLetterSelect: false,     //If you want to create CA using multiple letter then true, else false
-            defaultLine: currentChEvaluation     //allowLetterSelect is false than set the current line as default line
+            defaultLine: currentChEvaluation,     //allowLetterSelect is false than set the current line as default line
+            caDataField: 'casn'       //casn or canumber in defaultLine/parentLines
         }
         openLinkedCaCreationPrompt( this, params);
+    }
+
+    createLinkedNcCallback(ncRecord, selectedLetters) {
+        if(this.chRecord.chSerials == "T") {
+            // for(let j = 0; j < this.serialToCreateNc.length; j++) {
+                for (let i = 0; i < selectedLetters.length; i++) {
+                    // if(this.serialToCreateNc[j].chLetter == selectedLetters[i].chLetter){
+                        selectedLetters[i].ncsn = ncRecord.ncsn;
+                    // }
+                }
+            // }
+            let params_C = {
+                "chSerialEvaluationList":   selectedLetters
+            };
+            return this.dataService.updateChSerialEvaluation( params_C )
+                .then( data2 => {
+                    data2 = data2.data;
+                    if (data2.message) {
+                        this.warningMessage = this.vari[0][data2.message] ? this.vari[0][data2.message] : data2.message;
+                        angular.element('#warningMessCh').modal('show');
+                    } else {
+                        this.$state.go('app.nonconformance.ncidentification', { ncsn: ncRecord.ncsn });
+                    }
+                });
+        } else {
+            for(let j = 0; j < this.domain.chData.chEvaluation.length; j++) {
+                for (let i = 0; i < selectedLetters.length; i++) {
+                    if(this.domain.chData.chEvaluation[j].chLetter == selectedLetters[i].chLetter){
+                        this.domain.chData.chEvaluation[j].ncsn = ncRecord.ncsn;
+                    }
+                }
+            }
+            let params_C = {
+                "chEvaluation":   this.domain.chData.chProductComplaint,
+                "chsn":         this.domain.chData.chRecord.chsn,
+                "businessUnit": this.userData.businessUnit,
+                "loginId":      this.userData.loginId
+            };
+            return this.dataService.saveChEvaluation( params_C )
+                .then( data2 => {
+                    data2 = data2.data;
+                    if (data2.message) {
+                        this.warningMessage = this.vari[0][data2.message] ? this.vari[0][data2.message] : data2.message;
+                        angular.element('#warningMessCh').modal('show');
+                    } else {
+                        this.$state.go('app.nonconformance.ncidentification', { ncsn: ncRecord.ncsn });
+                    }
+                });
+        }
+    }
+
+    getSerialsForNc(chLetter) {
+        let self = this;
+        let params = {
+            "chsn":         this.chRecord.chsn,
+            "businessUnit": this.userData.businessUnit,
+            "chLetter":     chLetter
+        };
+        return this.dataService.getAllocatedBasedOnLetterForEvaluation( params )
+            .then( data => {
+                data = data.data;
+                if ( data.message ) {
+
+                } else {
+                    if ( data.chSerialEvaluationList ) {
+                        self.serialToCreateNc = data.chSerialEvaluationList;
+                    }
+                }
+            } );
+    }
+
+    ncCreateClick() {
+        this.scope.$broadcast( 'CREATE_LINKED_NC' );
+    }
+
+    createNc(currentNumber) {
+        let self = this;
+        let promiseList = [];
+        let currentChEvaluation = this.getChEvaluation(currentNumber);
+        if(this.chRecord.chSerials == "T") {
+            let promise = this.getSerialsForNc(currentChEvaluation.chLetter);
+            promiseList.push(promise);
+        }
+        let chEvaluations = [];
+        chEvaluations.push(this.getChEvaluation(currentNumber));
+        let chProductComplaint = this.getChProductComplaint(currentNumber);
+        let chRecord = Object.assign({}, chProductComplaint.product, chProductComplaint.complaint, this.chRecord);
+
+        let propertyMap = {
+            ncPn: "partNumber",
+            workOrder: "workOrder",
+            ncContract: "contract",
+            ncModelNumber: "productModelNum",
+            ncProject: "project",
+            ncLocation: "locationCode",
+            ncProgramCode: "programCode",
+            ncSupPn: "supplierPartNumber",
+            mfgPartNumber: "mfgPartNumber",
+            lotNumber: "lotNumber",
+            modLinkSn: "chsn",
+            productGroup: "productGroup",
+            productSubgroup: "productSubgroup",
+            customerNumber: "customerNumber",
+            salesOrderNumber: "orgSalesOrderNumber",
+            salesOrderLineNumber: "orgSalesOrderLineNumber",
+            workSupervisor: "workSupervisor",
+            ncLotQty: "chQtyCh",
+            ncQtync: "chQtyCh"
+        }
+        // CH Sequence, Work Order Number, Part Number, Contract, Project, and Program Code
+        Promise.all( promiseList ).then( function () {
+            let params = {
+                parentRecord : chRecord,     //Object from where you want to copy data to NC identification
+                parentLines : chEvaluations,       //Object(s) from where you want to copy data to NC Discrepancy
+                propertyMap : propertyMap,      //Map which map properties of two module
+                currentModule : 'CH',           //Module in which you are currently in
+                letterFieldName : 'chLetter',    //Filled name of letter eg: ncLetter, chLetter
+                allowLetterSelect: self.chRecord.chSerials == "T",     //If you want to create CA using multiple letter then true, else false
+                defaultLine: currentChEvaluation,     //allowLetterSelect is false than set the current line as default line
+                serialList: self.serialToCreateNc,
+                ncDataField: 'ncsn',       //ncsn or ncnumber in defaultLine/serialList
+                isSerialized: self.chRecord.chSerials == "T",
+            }
+            openLinkedNcCreationPrompt( self, params);
+        } );
     }
     
 }
