@@ -1,4 +1,4 @@
-// LINT_TAG D1E2C74418A63358D43AE95B638134D6A5DBFC07635AFC661FFEA967FA9359DF
+// LINT_TAG 4DF778E0762612B5C19AF1E2357319D30FBD310C243C55654DE9169F27FDAB78
 'use strict';
 import $log from 'hlog';
 //import dmProcessController from '../../dmProcess.controller';
@@ -20,6 +20,9 @@ import { openProductGroupFindForm } from '../../../../common/productGroupFindFor
 import { openProductSubGroupFindForm } from '../../../../common/productSubGroupFindForm/productSubGroupFindForm.controller';
 import { openkeywordFindForm } from '../../../../common/keywordFindForm/keywordFindForm.controller';
 import { openLocationFindForm } from '../../../../common/locationFindForm/locationFindForm.controller';
+import { openAuditFindForm } from '../../../../common/auditFindForm/auditFindForm.controller';
+import { openReceiverFindForm } from '../../../../common/receiverFindForm/receiverFindForm.controller';
+import { openPoNumberFindForm } from '../../../../common/poNumberFindForm/poNumberFindForm.controller';
 import TreeListController from '../../../../treeList/treeList.controller';
 import NodeViewController from '../../../../nodeView/nodeView.controller';
 
@@ -1377,6 +1380,7 @@ class DmParentDocumentController extends dmEvaluationController {
             this.assingViewDataSources(this.criticalView, this.projectView, this.classificationView, this.linkView, this.nonconfomView, this.adminDrawerView);
             this.setAccess();
             this.enableDisableFields();
+            this.enableLink();
             this.drawAsterisks();
 
             
@@ -1386,6 +1390,14 @@ class DmParentDocumentController extends dmEvaluationController {
             }, 250);
         });
     }
+
+    enableLink(){
+        if(this.domain.dmData.dmRecord && this.domain.dmData.dmRecord.docLinkFrom && this.domain.dmData.dmRecord.dmStatus == "WE"){
+            this.lookUpUIElementById[37].isDisabled = false;
+        }
+        
+    }
+
     uiConfigSetup() {
         this.activateTypeCodeSetup();
         this.assignTypeCodeChangeEvent();
@@ -2133,7 +2145,7 @@ class DmParentDocumentController extends dmEvaluationController {
             {
                 id: 28,
                 elementType: "input",
-                displayLabelID: "MOBILE_CODE",
+                displayLabelID: "MODULE_CODE",
                 isVisible: true,
                 isReadOnly: true,
                 dataSourceName: "domain.dmData.dmRecord",
@@ -2162,13 +2174,14 @@ class DmParentDocumentController extends dmEvaluationController {
             },
             {
                 id: 30,
-                elementType: "input",
+                elementType: "number",
                 displayLabelID: "RELEASE_NUMBER",
                 isVisible: true,
-                isReadOnly: true,
+                isReadOnly: false,
                 dataSourceName: "domain.dmData.dmRecord",
                 ngChangeEventName: "dataUpdated",
                 bindValue: "releaseNum",
+                maxlength: 10,
                 isLockIconVisible: false,
                 isRequiredIconVisible: false,
                 isLookupIconVisible: false,
@@ -2199,6 +2212,19 @@ class DmParentDocumentController extends dmEvaluationController {
                 dataSourceName: "domain.dmData.dmRecord",
                 ngChangeEventName: "dataUpdated",
                 bindValue: "poLine",
+                isLockIconVisible: false,
+                isRequiredIconVisible: false,
+                isLookupIconVisible: false,
+                isNullIconVisible: false,
+                isValidationIconVisible: false
+            },
+            {
+                id: 37,
+                elementType: "button",
+                displayLabelID: "RE-LINK",
+                isVisible: true,
+                isDisabled: true,
+                ngClickEventName: "relinkClick",
                 isLockIconVisible: false,
                 isRequiredIconVisible: false,
                 isLookupIconVisible: false,
@@ -2268,6 +2294,67 @@ class DmParentDocumentController extends dmEvaluationController {
                 isValidationIconVisible: false
             },
         ];
+    }
+
+    relinkClick(){
+        let warningMessage = this.vari[0].DOCUMENT_RE_LINK_WARN;
+        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNOCANCEL)
+                .then(response => {
+                    if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                        if(this.domain.dmData.dmRecord.docLinkFrom === "AM"){
+                            this.openAuditFindForm();
+                        } else if(this.domain.dmData.dmRecord.docLinkFrom === "RI"){
+                            this.openReceiverFindForm();
+                        } else if(this.domain.dmData.dmRecord.docLinkFrom === "PO"){
+                            this.openPoNumberFindForm();
+                        }
+                    } else if (response == this.enums.MESSAGE_DIALOG_BOX.NO) {
+                        
+                    }
+                    
+                });
+    }
+
+    openAuditFindForm(){
+        angular.element('#auditQuery').modal('show');
+        openAuditFindForm(this, false);
+    }
+
+    auditFindFormGridClickOK(rows){
+        angular.element('#auditQuery').modal('hide');
+        this.domain.dmData.dmRecord.poNumber = "";
+        this.domain.dmData.dmRecord.docLinkSn = rows[0].amsn;
+        this.domain.dmData.dmRecord.poLine = "";
+        this.dataUpdated();
+        this.loadUILayout(this.domain.dmData.dmType.dmTypeCode);
+    }
+
+    openReceiverFindForm(){
+        angular.element('#receiverQuery').modal('show');
+        openReceiverFindForm(this);
+    }
+
+    receiverFindFormGridClickOK(row){
+        angular.element('#receiverQuery').modal('hide');
+        this.domain.dmData.dmRecord.poNumber = "";
+        this.domain.dmData.dmRecord.docLinkSn = row.risn;
+        this.domain.dmData.dmRecord.poLine = "";
+        this.dataUpdated();
+        this.loadUILayout(this.domain.dmData.dmType.dmTypeCode);
+    }
+
+    openPoNumberFindForm(){
+        angular.element('#poNumberQuery').modal('show');
+        openPoNumberFindForm(this);
+    }
+
+    poNumberFindFormGridClickOK(rows){
+        angular.element('#poNumberQuery').modal('hide');
+        this.domain.dmData.dmRecord.poNumber = rows[0].poNumber;
+        this.domain.dmData.dmRecord.docLinkSn = "";
+        this.domain.dmData.dmRecord.poLine = rows[0].poLine;
+        this.dataUpdated();
+        this.loadUILayout(this.domain.dmData.dmType.dmTypeCode);
     }
 }
 
