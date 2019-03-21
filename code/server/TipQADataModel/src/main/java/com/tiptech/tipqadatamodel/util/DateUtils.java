@@ -1,4 +1,4 @@
-// LINT_TAG 2ADED7E708E4B4C4536A8FB6652EE3C9C1D4D3C5681F512EE1658F59A93316EB
+// LINT_TAG 48B7E6841711DCA7F12180D6AF3F16669ADFDA3BF67CB947866C71124A64AF55
 package com.tiptech.tipqadatamodel.util;
 
 import com.tiptech.tipqadatamodel.dao.GWorkDaysDAO;
@@ -238,6 +238,10 @@ public class DateUtils {
         return currentDBDate;
     }
     
+    public Date getTruncateDBDate() throws SQLException {
+        return DateUtils.truncate(utilDAO.getDBCurrentDate());
+    }
+    
     public Date getCurrentDBDateForCountdown() throws SQLException {
         Date currentDBDate = utilDAO.getDBCurrentDateForCountdown();
         return currentDBDate;
@@ -281,6 +285,18 @@ public class DateUtils {
         cal.set(Calendar.MINUTE, 0);
         cal.set(Calendar.SECOND, 0);
         cal.set(Calendar.MILLISECOND, 0);
+        Date result = cal.getTime();
+        return result;
+    };
+    
+    public static Date endDate(Date date) {
+        Calendar cal = Calendar.getInstance();
+        cal.setTime(date);
+        cal.set(Calendar.HOUR_OF_DAY, 0);
+        cal.set(Calendar.MINUTE, 0);
+        cal.set(Calendar.SECOND, 0);
+        cal.set(Calendar.MILLISECOND, 0);
+        cal.add(Calendar.DATE, 1);
         Date result = cal.getTime();
         return result;
     };

@@ -7,6 +7,7 @@ import org.hibernate.Session;
 import org.hibernate.SessionFactory;
 import org.hibernate.criterion.Restrictions;
 import org.hibernate.criterion.Order;
+import org.hibernate.query.NativeQuery;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
@@ -36,5 +37,26 @@ public class SnSpecInstDAO extends BaseDAO{
             ));
         cr.addOrder(Order.asc("specInstOrder"));
         return cr.list();
+    }
+    
+    public List<SnSpecInstructions> getSnSpecInstructionsForSnTransHist(long snsn, String businessUnit, long revision){
+        StringBuilder sql = new StringBuilder(2048);
+        sql.append("  SELECT SI.*\n" +
+                    "    FROM SN_TRANS_SPEC_INST_REL SREL\n" +
+                    "         LEFT JOIN SN_SPEC_INSTRUCTIONS SI\n" +
+                    "             ON (    SI.SPEC_INST_SN = SREL.SPEC_INST_SN\n" +
+                    "                 AND SI.SPEC_INST_REV = SREL.SPEC_INST_REV\n" +
+                    "                 AND SI.BUSINESS_UNIT = SREL.BUSINESS_UNIT)\n" +
+                    "   WHERE SREL.SNSN = :snsn AND SREL.REVISION = :revision AND SREL.BUSINESS_UNIT = :businessUnit \n" +
+                    "ORDER BY SI.SPEC_INST_ORDER ");
+
+        Session session = sessionFactory.getCurrentSession();
+        NativeQuery query = session.createNativeQuery(sql.toString());
+        query.addEntity(SnSpecInstructions.class);
+        query.setParameter("businessUnit", businessUnit);
+        query.setParameter("revision", revision);
+        query.setParameter("snsn", snsn);
+        List<SnSpecInstructions> qlist = query.list();
+        return qlist;
     }
 }

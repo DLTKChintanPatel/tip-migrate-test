@@ -1,4 +1,4 @@
-// LINT_TAG 3B0E0CDD101F49DFBD9A7266ECE3502943AE3D5083FB192AF2BAC108889B3302
+// LINT_TAG 32912CF738A10891925E985B9844407EEE4DF6FDD11FBDEBDE3CF479F39F039F
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -57,6 +57,8 @@ import com.tiptech.tipqaservices.dto.GtMenuItemAccessRequestDTO;
 import com.tiptech.tipqaservices.dto.MenuItemAccessMapRespDTO;
 import com.tiptech.tipqaservices.dto.OtherUserChangePasswordRequestDTO;
 import com.tiptech.tipqaservices.dto.TestInspectListRequestDTO;
+import com.tiptech.tipqaservices.dto.ValidatePasswordRequestDTO;
+import com.tiptech.tipqaservices.dto.ValidatePasswordResponseDTO;
 import com.tiptech.tipqaservices.dto.ValidateUserSkillsResponseDTO;
 import static com.tiptech.tipqaservices.service.LicenseService.TARGET_TIPQA_VERSION;
 import com.tiptech.tipqaservices.util.DebugUtility;
@@ -1090,5 +1092,12 @@ public class UserService {
         }
 
         return skillList;
+    }
+    
+    public ValidatePasswordResponseDTO validatePassword(ValidatePasswordRequestDTO request) {
+        ValidatePasswordResponseDTO response = new ValidatePasswordResponseDTO();
+        AcIds acIds = businessUnitDAO.getAcIds(request.getLoginId());
+        response.setIsValid(validate(request.getLoginId(), request.getPassword(), acIds));
+        return response;
     }
 }
