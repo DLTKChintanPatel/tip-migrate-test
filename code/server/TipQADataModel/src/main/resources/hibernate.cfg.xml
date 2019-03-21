@@ -265,6 +265,8 @@
         <mapping resource="com/tiptech/tipqadatamodel/domain/GManufacturerExt.hbm.xml"/>
         <mapping resource="com/tiptech/tipqadatamodel/domain/GMemoHist.hbm.xml"/>
         <mapping resource="com/tiptech/tipqadatamodel/domain/GMemoText.hbm.xml"/>
+        <mapping resource="com/tiptech/tipqadatamodel/domain/GtMemoHist.hbm.xml"/>
+        <mapping resource="com/tiptech/tipqadatamodel/domain/GtMemoText.hbm.xml"/>
         <mapping resource="com/tiptech/tipqadatamodel/domain/GModelNumber.hbm.xml"/>
         <mapping resource="com/tiptech/tipqadatamodel/domain/GNotification.hbm.xml"/>
         <mapping resource="com/tiptech/tipqadatamodel/domain/GOperation.hbm.xml"/>
