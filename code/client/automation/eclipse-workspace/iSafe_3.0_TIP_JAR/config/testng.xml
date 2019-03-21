@@ -33,9 +33,20 @@
         <exclude name="TC008_01"/>
         <exclude name="TC008_02_AC"/>
         <exclude name="TC008_03_AM"/>
+<<<<<<< HEAD
         <exclude name="TC008_04_CA"/>
         <exclude name="TC008_05_CH"/>
+=======
+<<<<<<< HEAD
+        <exclude name="TC008_04_CA"/>
+        <exclude name="TC008_05_CH"/>
+        <include name="TC008_06_GT"/>
+=======
+        <include name="TC008_04_CA"/>
+        <include name="TC008_05_CH"/>
+>>>>>>> 899227342d4a0c676f448f22661afcb5ac536d4c
         <exclude name="TC008_06_GT"/>
+>>>>>>> abc52ca455f73c08a9769b706da679b81cd9fcf0
         <exclude name="TC008_07_IP"/>
         <exclude name="TC008_08_NC"/>
         <exclude name="TC008_09_RI"/>
@@ -135,6 +146,10 @@
         <exclude name="SM_REQ_504"/>
         <exclude name="SM_REQ_505"/>
         <exclude name="SM_REQ_506"/>
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+>>>>>>> 899227342d4a0c676f448f22661afcb5ac536d4c
         <exclude name="SM_REQ_507"/>
         <exclude name="SM_REQ_508"/>
         <exclude name="SM_REQ_509"/>
@@ -163,6 +178,14 @@
         <exclude name="SM_REQ_553"/>
         <exclude name="SM_REQN_558"/>
         <exclude name="SM_REQN_559"/>
+<<<<<<< HEAD
+=======
+=======
+        <exclude name="SM_REQN_1548"/>
+        <exclude name=""/>
+        <exclude name=""/>
+>>>>>>> abc52ca455f73c08a9769b706da679b81cd9fcf0
+>>>>>>> 899227342d4a0c676f448f22661afcb5ac536d4c
         <exclude name="SM_REQ_560"/>
         <exclude name="SM_REQN_561"/>
         <exclude name="SM_REQ_562"/>
@@ -240,6 +263,16 @@
         <exclude name="SM_REQN_1592"/>
         <exclude name="SM_REQN_1550"/>
         <exclude name="SQM_35371_0507"/>
+<<<<<<< HEAD
+        <exclude name="SM_REQN_1599"/>
+        <exclude name="SM_REQ_533"/>
+        <exclude name="SM_REQ_537"/>
+        <exclude name="SM_REQ_551"/>
+        <exclude name="SM_REQ_552"/>
+        <exclude name="SM_REQ_554"/>
+        <exclude name="SM_REQ_928"/>
+        <exclude name="SQM_35371_0455"/>
+=======
         <exclude name="SM_REQN_1602"/>
         <exclude name="SM_REQN_2103"/>
         <exclude name="SM_REQN_1658"/>
@@ -247,6 +280,37 @@
         <exclude name="SM_REQN_1675"/>
         <exclude name="SM_REQN_1676"/>
         <exclude name="SM_REQN_2014"/>
+<<<<<<< HEAD
+=======
+=======
+        <exclude name="SM_REQ_550"/>
+        <exclude name="SM_REQN_1565"/>
+        <exclude name="SM_REQN_1571"/>
+        <exclude name="SM_REQ_507"/>
+        <exclude name="SM_REQ_508"/>
+        <exclude name="SM_REQN_1462"/>
+        <exclude name="SM_REQN_1464"/>
+        <exclude name="SQM_35371_0430"/>
+        <exclude name="SM_REQ_1004"/>
+        <exclude name="SM_REQN_1590"/>
+        <exclude name="SM_REQN_1595"/>
+        <exclude name="SM_REQ_855"/>
+        <exclude name="SM_REQN_1608"/>
+        <exclude name="SM_REQ_860"/>
+        <exclude name="SM_REQN_2105"/>
+        <exclude name="SM_REQN_1596"/>
+        <exclude name="SM_REQ_974"/>
+        <exclude name="SM_REQ_883"/>
+        <exclude name="SM_REQ_937"/>
+        <exclude name="SM_REQN_1641"/>
+        <exclude name="SM_REQN_1672"/>
+        <exclude name="SM_REQN_1652"/>
+        <exclude name="SM_REQ_481"/>
+        <exclude name="SM_REQ_484"/>
+        <include name="NC_Type_Creation"/>
+>>>>>>> 58c96f1371b2949801c938b47b3a1f49de6cd08d
+>>>>>>> abc52ca455f73c08a9769b706da679b81cd9fcf0
+>>>>>>> 899227342d4a0c676f448f22661afcb5ac536d4c
       </methods>
     </classes>
   </test>
