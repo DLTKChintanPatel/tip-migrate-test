@@ -1,4 +1,4 @@
-// LINT_TAG E9AF30C9739E1D27EA848690F73E1620B2A4EF9AF97F168826F9E372FFFA7FB3
+// LINT_TAG FC56A790F8C001FC22E017FE3BAFD51DE1D521E8777E2C02957120786F9D11A0
 package com.tiptech.tipqadatamodel.dao;
 
 import com.opencsv.CSVReader;
@@ -84,7 +84,7 @@ public class TablesNameDAO {
 
     }
 
-    public synchronized void generateCsvFile(String tableName, String fieldName, String fieldValue) {
+    public synchronized void generateCsvFile(String tableName, String fieldName, String fieldValue, String fileLocation) {
         SessionImpl sessionImpl = (SessionImpl) sessionFactory.openSession();
 
         try (Connection conn = sessionImpl.connection()){
@@ -94,11 +94,8 @@ public class TablesNameDAO {
             ResultSet rset = stmt.executeQuery("SELECT * FROM " + tableName + " WHERE " + fieldName + " = '" + fieldValue + "' ");
             
             ResultSetMetaData rsmd = rset.getMetaData();
-            //mwi 2/6/2019 - the following line does not pass linting, but doesn't appear to be needed. The message is:  Always check the return of one of the navigation method (next,previous,first,last) of a ResultSet.
-            //rset.next();
-            //TODO mwi 2/6/2019 - we need to come up with an actual location to store the files at the customer site
             //Create File directory path
-            File dir = new File("C:\\TipQa\\csvFiles");
+            File dir = new File(fileLocation);
             if (!dir.exists()) {
                 dir.mkdir();
             }

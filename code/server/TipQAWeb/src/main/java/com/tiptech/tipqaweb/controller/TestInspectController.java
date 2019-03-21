@@ -43,6 +43,8 @@ import com.tiptech.tipqaservices.dto.GetTraceStatusInternCustSnRelHistRequestDTO
 import com.tiptech.tipqaservices.dto.GetTraceStatusInternCustSnRelHistResponseDTO;
 import com.tiptech.tipqaservices.dto.InternalCustSerialNumRelQueryRequestDTO;
 import com.tiptech.tipqaservices.dto.InternalCustSerialNumRelUpdateRequestDTO;
+import com.tiptech.tipqaservices.dto.SnSpecInstructionsRequestDTO;
+import com.tiptech.tipqaservices.dto.SnSpecInstructionsResponseDTO;
 import com.tiptech.tipqaservices.dto.SnTransHistUpdateDelRequestDTO;
 import com.tiptech.tipqaservices.dto.TraceElemTransactionsQueryRequestDTO;
 import org.apache.logging.log4j.LogManager;
@@ -457,6 +459,22 @@ public class TestInspectController {
             }
         } catch (Exception e) {
             response = new GetTraceStatusInternCustSnRelHistResponseDTO();
+            logger.error(e.getMessage(), e);
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "sn/getSnSpecInstructionsForSnTransHist", method = RequestMethod.PUT)
+    public @ResponseBody
+    SnSpecInstructionsResponseDTO getSnSpecInstructionsForSnTransHist(@RequestBody SnSpecInstructionsRequestDTO request) {
+        SnSpecInstructionsResponseDTO response = null;
+        try {
+            if (request != null && request.validate()) {
+                response = testInspectService.getSnSpecInstructionsForSnTransHist(request);
+            }
+        } catch (Exception e) {
+            response = new SnSpecInstructionsResponseDTO();
             logger.error(e.getMessage(), e);
             response.setMessage(e.getMessage());
         }

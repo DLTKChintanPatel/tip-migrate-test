@@ -1,4 +1,4 @@
-// LINT_TAG 4E3136112C4F83C2A6CAF4402A4631E6B7739FF1E63CB640B93BFCC69E97BA05
+// LINT_TAG 20E78EB9144C1F138A484D8F13AAF35ACDBE8BBA5C38E2B2A454F51D5A555C13
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -27,6 +27,7 @@ import com.tiptech.tipqadatamodel.domain.GOperationStatus;
 import com.tiptech.tipqadatamodel.domain.GSkillsToEmp;
 import com.tiptech.tipqadatamodel.domain.ZNextId;
 import com.tiptech.tipqadatamodel.dto.AmCompletionReportDTO;
+import com.tiptech.tipqadatamodel.dto.AmEscalationDTO;
 import com.tiptech.tipqadatamodel.dto.AmToCaRelReportDTO;
 import com.tiptech.tipqadatamodel.dto.AmToCaRelationDTO;
 import com.tiptech.tipqadatamodel.dto.AuditCompletionDetailGroupsDTO;
@@ -46,6 +47,7 @@ import com.tiptech.tipqadatamodel.dto.SelectDTO;
 import com.tiptech.tipqadatamodel.dto.auditScheduleCalendarDataDTO;
 import com.tiptech.tipqadatamodel.dto.auditScheduleDataDTO;
 import com.tiptech.tipqadatamodel.util.ConnectionStats;
+import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import java.math.BigDecimal;
 import java.util.ArrayList;
@@ -1130,6 +1132,27 @@ public class AuditDAO extends BaseDAO{
         return isSuccess;
     }
     
+    public boolean updateAmRecord(Session session, AmRecord amRecord, boolean isRecordNew) throws Exception{
+        ZNextId zNextIdNonconform = null;
+        if(amRecord.getAmsn()== 0 && isRecordNew){
+            zNextIdNonconform = getNext("AM_RECORD", amRecord.getBusinessUnit(), "AMSN");
+            amRecord.setAmsn(zNextIdNonconform.getNextId());
+        }
+        
+        AmRecordHist amRecordHist = new AmRecordHist();
+        BeanUtils.copyProperties(amRecordHist, amRecord);
+        if(isRecordNew){
+            session.save(amRecord); 
+        }
+        else{
+            session.update(amRecord); 
+        }
+
+        session.save(amRecordHist);
+        
+        return true;
+    }
+     
     public List<PassFailCodesDTO> getPassFailCodes(List<String> businessUnits){
         StringBuilder sql = new StringBuilder(512);
         sql.append("SELECT PF_CODE, PF_CODE_STATUS \n"
@@ -1194,20 +1217,51 @@ public class AuditDAO extends BaseDAO{
     
     public AmRecord getAmRecord(long amSn, String businessUnit){
         Session session = sessionFactory.getCurrentSession();
-        AmRecord result = this.getAmRecord(session, amSn, businessUnit);
-        return result;
+        return this.getAmRecord(session, amSn, businessUnit);
     }
     
     public AmRecord getAmRecord(Session session, long amSn, String businessUnit){
-        if(session ==  null){
-            session = sessionFactory.getCurrentSession();
+        CriteriaBuilder builder = session.getCriteriaBuilder();
+        CriteriaQuery<AmRecord> criteria = builder.createQuery(AmRecord.class);
+        Root<AmRecord> root = criteria.from(AmRecord.class);
+
+        final List<Predicate> predicates = new ArrayList<>(3);
+
+        predicates.add(builder.equal(root.get("businessUnit"), businessUnit));
+        predicates.add(builder.equal(root.get("amsn"), amSn));
+        predicates.add(builder.equal(root.get("RStatus"), "A"));
+        
+        criteria.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
+        List<AmRecord> list = session.createQuery(criteria).getResultList();
+        
+        if(list.isEmpty()) {
+            return null;
         }
-        Criteria cr = session.createCriteria(AmRecord.class);
-        cr.add(Restrictions.eq("amsn", amSn));
-	cr.add(Restrictions.eq("RStatus", "A"));
-        cr.add(Restrictions.eq("businessUnit", businessUnit));
-        AmRecord result = (AmRecord) cr.uniqueResult();
-        return result;
+        return list.get(0);
+    }
+    
+    public AmRecord getAmRecord(long amRecordPk) {
+        Session session = sessionFactory.getCurrentSession();
+        return this.getAmRecord(session, amRecordPk);
+    }
+    
+    public AmRecord getAmRecord(Session session, long amRecordPk) {
+        CriteriaBuilder builder = session.getCriteriaBuilder();
+        CriteriaQuery<AmRecord> criteria = builder.createQuery(AmRecord.class);
+        Root<AmRecord> root = criteria.from(AmRecord.class);
+
+        final List<Predicate> predicates = new ArrayList<>(2);
+
+        predicates.add(builder.equal(root.get("amRecordPk"), amRecordPk));
+        predicates.add(builder.equal(root.get("RStatus"), "A"));
+        
+        criteria.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
+        List<AmRecord> list = session.createQuery(criteria).getResultList();
+        
+        if(list.isEmpty()) {
+            return null;
+        }
+        return list.get(0);
     }
     
     public List<String> getPartsByAudit(long amSn, String businessUnit){
@@ -3579,4 +3633,77 @@ public class AuditDAO extends BaseDAO{
         return response;
     }
     
+    public List<AmEscalationDTO> getEscalationList(String bu, String auditType, Long amsn, Date fromDate, Date toDate) {
+        Date fd = null;
+        Date td = null;
+        if(fromDate != null) {
+            fd = DateUtils.truncate(fromDate);
+        }
+        if(toDate != null) {
+            td = DateUtils.endDate(toDate);
+        }
+        
+        StringBuilder sql = new StringBuilder(4096);
+        
+        sql.append("SELECT AM_RECORD.AM_RECORD_PK, \n");
+        sql.append("AM_RECORD.AMSN, \n");
+        sql.append("AM_RECORD.BUSINESS_UNIT, \n");
+        sql.append("AM_RECORD.AUDIT_STATUS, \n");
+        sql.append("AM_RECORD.AUDIT_TYPE, \n");
+        sql.append("AM_RECORD.NEXT_ESC_DATE, \n");
+        sql.append("AM_RECORD.LAST_ESC_LOGINID \n");
+        
+        sql.append("FROM AM_RECORD \n");
+        sql.append("WHERE AM_RECORD.BUSINESS_UNIT = :busUnit \n");
+        sql.append("AND AM_RECORD.R_STATUS = 'A' \n");
+        if(amsn != null) {
+            sql.append("AND AM_RECORD.AMSN = ").append(amsn.toString()).append(" \n");
+        }
+        if(StringUtils.isNotEmpty(auditType)) {
+            if(auditType.contains("%") || auditType.contains("_")) {
+                sql.append("AND AM_RECORD.AUDIT_TYPE LIKE ").append(StringHelper.stringToSQLString(auditType)).append(" \n");
+            } else {
+                sql.append("AND AM_RECORD.AUDIT_TYPE = ").append(StringHelper.stringToSQLString(auditType)).append(" \n");
+            }
+        }
+        
+        if(fd != null) {
+            sql.append("AND AM_RECORD.NEXT_ESC_DATE >= :fd \n");
+        }
+        if(td != null) {
+            sql.append("AND AM_RECORD.NEXT_ESC_DATE < :td \n");
+        }
+        
+        sql.append("ORDER BY AM_RECORD.AMSN ");
+        
+        Session session = sessionFactory.getCurrentSession();
+        NativeQuery query = session.createNativeQuery(sql.toString());
+        
+        query.setParameter("busUnit", bu);
+        if(fd != null) {
+            query.setParameter("fd", fd);
+        }
+        if(td != null) {
+            query.setParameter("td", td);
+        }
+        
+        List<Object[]> queryResult = query.list();
+        List<AmEscalationDTO> response = new ArrayList();
+        for(Object[] item : queryResult) {
+            AmEscalationDTO dto = new AmEscalationDTO();
+            dto.setAmRecordPk(((BigDecimal)item[0]).longValue());
+            dto.setAmsn(((BigDecimal)item[1]).longValue());
+            dto.setBusinessUnit((String)item[2]);
+            dto.setAuditStatus((String)item[3]);
+            dto.setAuditType((String)item[4]);
+            if(item[5] != null) {
+                dto.setNextEscDate((Date)item[5]);
+            }
+            dto.setLastEscLoginid((String)item[6]);
+            
+            response.add(dto);
+        }
+        
+        return response;
+    }
 }

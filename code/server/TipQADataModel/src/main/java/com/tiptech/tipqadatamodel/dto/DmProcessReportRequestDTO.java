@@ -1,4 +1,4 @@
-// LINT_TAG 4BD8ADC59E3CE154DD0E125B5875D7EB98990AA33A1402B3B152865030802F
+// LINT_TAG 155C5594FBEDD0C46E8BEC264FE238DAE0AF66B585379ABD0E60E3D9F218604A
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -38,6 +38,66 @@ public class DmProcessReportRequestDTO extends BaseDTO {
     private Long pageFooterMtsn;
     private String showChkoutinDetails;
     private String showDmRevision;
+    private boolean pageHeaderTextUpdated;
+    private boolean pageFooterTextUpdated;
+    private String pageHeaderText;
+    private String pageFooterText;
+    
+    /**
+     * @return the pageHeaderText
+     */
+    public String getPageHeaderText() {
+        return pageHeaderText;
+    }
+
+    /**
+     * @param pageHeaderText the pageHeaderText to set
+     */
+    public void setPageHeaderText(String pageHeaderText) {
+        this.pageHeaderText = pageHeaderText;
+    }
+
+    /**
+     * @return the pageFooterText
+     */
+    public String getPageFooterText() {
+        return pageFooterText;
+    }
+
+    /**
+     * @param pageFooterText the pageFooterText to set
+     */
+    public void setPageFooterText(String pageFooterText) {
+        this.pageFooterText = pageFooterText;
+    }
+
+    /**
+     * @return the pageHeaderTextUpdated
+     */
+    public boolean isPageHeaderTextUpdated() {
+        return pageHeaderTextUpdated;
+    }
+
+    /**
+     * @param pageHeaderTextUpdated the pageHeaderTextUpdated to set
+     */
+    public void setPageHeaderTextUpdated(boolean pageHeaderTextUpdated) {
+        this.pageHeaderTextUpdated = pageHeaderTextUpdated;
+    }
+
+    /**
+     * @return the pageFooterTextUpdated
+     */
+    public boolean isPageFooterTextUpdated() {
+        return pageFooterTextUpdated;
+    }
+
+    /**
+     * @param pageFooterTextUpdated the pageFooterTextUpdated to set
+     */
+    public void setPageFooterTextUpdated(boolean pageFooterTextUpdated) {
+        this.pageFooterTextUpdated = pageFooterTextUpdated;
+    }
 
     /**
      * @return the rptHeader
