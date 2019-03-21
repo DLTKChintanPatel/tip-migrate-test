@@ -1,4 +1,4 @@
-// LINT_TAG C0265DF2369D3752FCBB03CECCE00E39F2D3900FB555A605325737F48CB3E273
+// LINT_TAG 505F3C7C83B7C8E8E781210FC39DDF951021C279F4AD37D668B96E85179C4C7E
 'use strict';
 import $log from 'hlog';
 import { openLoginIdFindForm } from '../../../../common/loginIdFindForm/loginIdFindForm.controller';
@@ -20,6 +20,7 @@ class CheckInTransactionController extends ComponentController {
         this.messageDialogBoxService = messageDialogBoxService;
         this.vari = this.dataService.returnLanguage();
         this.domain.stateChanging = false;
+        this.domain.invalidPassword = true;
         this.domain.clearTab();
         if (this.name != 'checkInTransaction') {
             this.focusId('CheckInTransactionRequestEmployee');
@@ -141,6 +142,9 @@ class CheckInTransactionController extends ComponentController {
             this.domain.header = {
                 ...this.domain.requestingEmployee
             };
+            if(this.domain.invalidPassword) {
+                this.promptForPassword();
+            }
         } else {
             let params = {
                 loginId: this.domain.header.loginId,
@@ -158,6 +162,10 @@ class CheckInTransactionController extends ComponentController {
                         ...this.domain.requestingEmployee
                     };
                     this.validateEmployee();
+
+                    if(this.domain.requestingEmployee.loginId) {
+                        this.promptForPassword()
+                    }
                 }
             });
         }
@@ -165,6 +173,7 @@ class CheckInTransactionController extends ComponentController {
 
     requestEmployeeChanged() {
         this.domain.requestingEmployee = {};
+        this.domain.invalidPassword = true;
         this.domain.header = {
             ...this.domain.header,
             firstName: '',
@@ -217,9 +226,40 @@ class CheckInTransactionController extends ComponentController {
     }
 
     promptForPassword() {
-        if (this.domain.gtSetup.promptPasswd == 'T' && this.userData.loginId != this.domain.requestingEmployee.loginId) {
-
+        if (this.domain.gtSetup.employeeValidateTrans == 'T' && this.domain.gtSetup.promptPasswd == 'T' && this.userData.loginId != this.domain.requestingEmployee.loginId) {
+            angular.element("#authenticationModal").modal("show");
         }
+    }
+
+    validatePassword() {
+        let params = {
+            loginId: this.domain.requestingEmployee.loginId,
+            password: this.domain.requestingEmployee.password
+        }
+
+        this.checkInTransactionService.validatePassword(params).then(data => {
+            angular.element("#authenticationModal").modal("hide");
+            let warningMessage = null;
+            if(data.message) {
+                warningMessage = this.getVariMessage(data.message);
+            } else if(!data.isValid) {
+                warningMessage = this.getVariMessage("PLEASE_ENTER_A_VALID_LOGIN_PASSWORD_COMBINATION");
+            } else {
+                this.domain.invalidPassword = false;
+            }
+
+            if(warningMessage) {
+                this.domain.requestingEmployee.password = null;
+                this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(response => {
+                    angular.element('#CheckInTransactionRequestEmployee').focus();
+                })
+            }
+        })
+    }
+
+    closePasswordValidationModal() {
+        angular.element("#authenticationModal").modal("hide");
+        angular.element('#CheckInTransactionRequestEmployee').focus();
     }
 
     // common tree list functions
@@ -461,6 +501,7 @@ class CheckInTransactionController extends ComponentController {
             ...selectedRows[0]
         }
         angular.element("#loginIdQuery").modal('hide');
+        this.getRequestEmployee();
     }
 
     recordIsEdited() {

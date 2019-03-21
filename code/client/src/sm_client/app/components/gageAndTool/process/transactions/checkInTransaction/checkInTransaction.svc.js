@@ -1,4 +1,4 @@
-// LINT_TAG 41614FF85FD8CE60C3A695F363EEEBFACB1247E798D21A084C862B39F3DD3B2C
+// LINT_TAG 49EED7CD8550171929FE8E83D6AE43ECF1ECD7F34391F6F8477DA05C55FD845
 'use strict';
 
 class CheckInTransactionService {
@@ -44,6 +44,10 @@ class CheckInTransactionService {
 
     saveGtTransactionInTransferIn(params) {
         return this.dataService.saveGtTransactionInTransferIn(params).then(result => result.data);
+    }
+
+    validatePassword(params) {
+        return this.dataService.validatePassword(params).then(result => result.data);
     }
     
     static factory ( dataService ) {

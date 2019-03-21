@@ -1,4 +1,4 @@
-// LINT_TAG 62A5247156CB269ACA6C033C502EA9AAFF3CC9C1963B11B175C0AC165B4CB720
+// LINT_TAG 777F805449EBC5873E9BA86966352155CBB8A26FDDB76EBA1BCF0C5882F57EE9
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -228,6 +228,10 @@ class DataService {
 
     changeOtherPassword(userInfo) {
         return this.doPut('changeOtherUserPassword', userInfo);
+    }
+
+    validatePassword(params) {
+        return this.doPut('validatePassword', params);
     }
 
     getBUObject(businessUnit) {
