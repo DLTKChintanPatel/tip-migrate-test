@@ -1,4 +1,4 @@
-// LINT_TAG 4DF778E0762612B5C19AF1E2357319D30FBD310C243C55654DE9169F27FDAB78
+// LINT_TAG F4C906F9E67358F362CC801F6EAD5F2F22FB3C3763B51F9B9B2E01B6FA2DAF3A
 'use strict';
 import $log from 'hlog';
 //import dmProcessController from '../../dmProcess.controller';
@@ -47,6 +47,7 @@ class DmParentDocumentController extends dmEvaluationController {
         this.dmDocumentToKeywordList = [];
         this.treeViewListGridContainer = 'treeViewListGridContainer';
         this.showChartView = "true";
+        this.dropAutoLink = false;
         var self = this;
 
         //only for the parameter editKeywordsWoReverse
@@ -533,6 +534,7 @@ class DmParentDocumentController extends dmEvaluationController {
         let params = angular.copy(this.domain.dmData.dmRecord);
         params.dmDocumentToKeywordList = this.dmDocumentToKeywordList;
         params.keywordsUpdated = this.domain.dmData.dmRecord.keywordsUpdated;
+        params.dropAutoLink = this.dropAutoLink;
         if (this.domain.dmData && this.domain.dmData.attachedDocuments && this.domain.dmData.attachedDocuments.length > 0) {
             params.createAttach = this.domain.dmData.attachedDocuments[0];
         }
@@ -549,6 +551,7 @@ class DmParentDocumentController extends dmEvaluationController {
                     this.domain.createNewDisable = false;
                     this.domain.deleteDisable = false;
                     this.domain.saveDataDisable = true;
+                    this.dropAutoLink = false;
                     if (data.data.message && data.data.message === "AUTO_PROCESS") {
                         this.scope.$emit("PROCESS_DM", "PROCESS_DM");
                     }
@@ -2300,7 +2303,12 @@ class DmParentDocumentController extends dmEvaluationController {
         let warningMessage = this.vari[0].DOCUMENT_RE_LINK_WARN;
         this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNOCANCEL)
                 .then(response => {
-                    if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                    if (response == this.enums.MESSAGE_DIALOG_BOX.YES || response == this.enums.MESSAGE_DIALOG_BOX.NO) {
+                        if(response == this.enums.MESSAGE_DIALOG_BOX.YES){
+                            this.dropAutoLink = true;
+                        } else {
+                            this.dropAutoLink = false;
+                        }
                         if(this.domain.dmData.dmRecord.docLinkFrom === "AM"){
                             this.openAuditFindForm();
                         } else if(this.domain.dmData.dmRecord.docLinkFrom === "RI"){
@@ -2308,10 +2316,7 @@ class DmParentDocumentController extends dmEvaluationController {
                         } else if(this.domain.dmData.dmRecord.docLinkFrom === "PO"){
                             this.openPoNumberFindForm();
                         }
-                    } else if (response == this.enums.MESSAGE_DIALOG_BOX.NO) {
-                        
-                    }
-                    
+                    }   
                 });
     }
 

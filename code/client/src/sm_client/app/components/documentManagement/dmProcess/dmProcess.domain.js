@@ -1,4 +1,4 @@
-// LINT_TAG 12F9AE8878AD17E843923A60A11DCFC9FC34ADDF85E283995C31394301C5DEAF
+// LINT_TAG 90FAC6563B461196E1CF4318196C7DAEF3F3BEECE1B263DE2D374C59650D708D
 'use strict';
 import $log from 'hlog';
 
@@ -83,6 +83,9 @@ class DmProcessDomain {
             "dmTypeCode": dmType.type.dmTypeCode,
             "documentRevision": dmType.documentRevision,
             "whoResp": userData.loginId,
+            "factoryCode": dmType.factoryCode ? dmType.factoryCode : null,
+            "programCode": dmType.programCode ? dmType.programCode : null,
+            "location": dmType.location ? dmType.location : null,
             "dmDocumentToKeywordList": []
         }
         if(dmType.type.autoAssignDocAuthor === "T"){
