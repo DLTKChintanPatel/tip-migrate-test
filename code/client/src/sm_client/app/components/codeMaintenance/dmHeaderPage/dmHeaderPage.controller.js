@@ -1,38 +1,36 @@
 // LINT_TAG B62800ABDE6EB43AB023B45DF33B840D0F914A50CF1D8780A641A29003788056
 'use strict';
 import $log from 'hlog';
-import CodeMaintenanceController from '../codeMaintenance.controller';
+import ComponentController from '../../components.controller';
 
-class DmHeaderPageController extends CodeMaintenanceController {
-    constructor(dmheaderpageservice, dataService, $state, dmheaderpagedomain, $stateParams, $q, $scope) {
-        super('dmHeaderPage', dataService, dmheaderpagedomain, $state, $stateParams, $q, $scope);
-        this.domain = dmheaderpagedomain;
-        this.Scope = $scope.vm;
-        this.segmentScope = $scope;
+class DmHeaderPageController extends ComponentController {
+
+    constructor(name, dmHeaderPageService, dataService, $state, dmHeaderPageDomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService) {
+        super(name, dataService, $state, $q, $scope);
+        this.dmHeaderPageService = dmHeaderPageService;
         this.dataService = dataService;
+        this.$state = $state;
+        this.domain = dmHeaderPageDomain;
+        this.Scope = $scope;
+        this.messageDialogBoxService = messageDialogBoxService;
         this.userData = this.dataService.getUser().getUserData();
-        this.dmHeaderPageService = dmheaderpageservice;
         this.vari = this.dataService.returnLanguage();
 
-        if ( !this.vari ) {
-            this.initLanguage( $timeout );
+        this.setIsReadOnlyValue();
+
+        if (!this.vari) {
+            this.initLanguage($timeout);
         }
 
-        if($stateParams && $stateParams.accessType && $stateParams.accessType == "E"){
-            this.domain.viewOnly = false;
-        }else{
-            this.domain.viewOnly = true;
-        }
-        
         let self = this;
         $scope.$on('UPDATE_LANG', function (event, arg) {
             self.vari = self.dataService.returnLanguage();
         });
+
         $scope.$on('tip:logout', (event) => {
-            $log.info("OperationCodeController tip:logout");
             this.removeOrAddListeners(false);
-            var doLogout = this.cleanup("tip:logout");
-            if ( angular.isUndefined(doLogout) ) {
+            let doLogout = this.cleanup('tip:logout');
+            if (angular.isUndefined(doLogout)) {
                 doLogout = true;
             }
             if (doLogout) {
@@ -42,219 +40,215 @@ class DmHeaderPageController extends CodeMaintenanceController {
             }
         });
 
-    }
-
-    triggerSave(){
-        this.segmentScope.$broadcast('SAVE_DATA');
-    }
-
-    saveData(record){
-
-        let params = {
-            dmProcessReportPk:this.domain.queryData.dmProcessReportPk,
-            rptHeader: this.domain.queryData.rptHeader,
-            rptOrder: this.domain.queryData.rptOrder,
-            dfltLinesHeader: this.domain.queryData.dfltLinesHeader,
-            dfltLinesBody: this.domain.queryData.dfltLinesBody,
-            dfltLinesFooter: this.domain.queryData.dfltLinesFooter,
-            showReportTitle: this.domain.queryData.showReportTitle,
-            reportTitle:this.domain.queryData.reportTitle,
-            showAuthor:this.domain.queryData.showAuthor,
-            showOwner:this.domain.queryData.showOwner,
-            showTitle:this.domain.queryData.showTitle,
-            showProject:this.domain.queryData.showProject,
-            showType:this.domain.queryData.showType,
-            showCategory:this.domain.queryData.showCategory,
-            showDepartment:this.domain.queryData.showDepartment,
-            showRevision:this.domain.queryData.showRevision,
-            showDateReleased:this.domain.queryData.showDateReleased,
-            addPageHeader:this.domain.queryData.addPageHeader,
-            addPageFooter:this.domain.queryData.addPageFooter,
-            showApprovals:this.domain.queryData.showApprovals,
-            businessUnit:this.userData.businessUnit,
-            reportApprovalType:this.domain.queryData.reportApprovalType,
-            pageHeaderMtsn:this.domain.queryData.pageHeaderMtsn,
-            pageFooterMtsn:this.domain.queryData.pageFooterMtsn,
-            showChkoutinDetails:this.domain.queryData.showChkoutinDetails,
-            showDmRevision:this.domain.queryData.showDmRevision
-        }
-
-        this.dataService.saveUpdateDmHeaderPage( params )
-            .then( data => {
-                $log.info( 'saveUpdateDmHeaderPage: ', data );
-                if ( data.data.message ) {
-                    if ( data.data.message == "DUPLICATE_AM_HEADER_PAGE" ) {
-                        this.segmentScope.$emit("SET_WARNING_MESS",this.vari[0].DUPLICATE_DISPOSITION_CODE);
-                        this.segmentScope.$emit("SET_WARNING_MESS",this.vari[0].DUPLICATE_DISPOSITION_CODE);
-                        angular.element('#warningMess').modal('show');
-                    }else{
-                        this.segmentScope.$emit("SET_WARNING_MESS",data.data.message);
-                        angular.element('#warningMess').modal('show');
-                    }
-                } else {
-                    this.domain.currentSelectedRecord = data.data.dispositionRecord;
-                    if ( this.domain.newRecord == true ) {
-                        this.domain.originalGridData.push( data.data.dispositionRecord );
-                        this.domain.currentRecordIndex = ( this.domain.originalGridData.length - 1 );
-                    } else {
-                        this.domain.originalGridData[this.domain.currentRecordIndex] = data.data.dispositionRecord;
-                    }
-                    this.domain.saveCancel();
-                    this.segmentScope.$broadcast('RECORD_CHANGED');
-                }
-            } );
-        
-    }
-
-    cancelData(){
-        if(this.domain.newRecord){
-            if(this.domain.currentSelectedRecord){
-                this.domain.saveCancel();
-                this.segmentScope.$broadcast('CANCEL_DATA');
-            }else{
-                this.domain.saveCancel();
-                this.navToQueryTab();
-            }
-        }else{
-            this.domain.saveCancel();
-            this.segmentScope.$broadcast('CANCEL_DATA');
-        }
-        
-    }
-
-    createNewSegment(){
-        this.domain.createRecord();
-        this.navToFormViewTab();
-        this.segmentScope.$broadcast('CREATE_DATA');
-    }
-
-    triggerDelete(){
-        this.warningMessage = this.vari[0].DELETE_RECORD_CONFIRM;
-        angular.element('#cmWarningDelete').modal('show');
-    }
-
-    deleteSegment(){
-
-        let params = {
-            dmProcessReportPk: this.domain.queryData.dmProcessReportPk
-        }
-        //params.dispositionRecord.RStatus = "I";
-
-        this.dataService.deleteDmHeaderPage( params )
-            .then( data => {
-                $log.info( 'deleteDmHeaderPage: ', data );
-                if ( data.data.message ) {
-                    this.segmentScope.$emit("SET_WARNING_MESS",data.data.message);
-                    angular.element('#warningMess').modal('show');
-                } else {
-                    this.domain.originalGridData.splice(this.domain.currentRecordIndex,1);
-                    if(this.domain.originalGridData.length > 0){
-                        if(this.domain.currentRecordIndex == 0){
-                            this.domain.currentSelectedRecord = this.domain.originalGridData[this.domain.currentRecordIndex];
-                        }else{
-                            this.domain.currentRecordIndex--;
-                            this.domain.currentSelectedRecord = this.domain.originalGridData[this.domain.currentRecordIndex];
-                        }
-                        this.domain.saveCancel();
-                        this.segmentScope.$broadcast('DELETE_DATA');
-                    }else{
-                        this.domain.currentSelectedRecord = null;
-                        this.domain.saveCancel();
-                        this.navToQueryTab();
-                    }
-                }
-            } );
-    }
-
-    reactivateSegment(){
-
-        let params = {
-            isNew: false,
-            dispositionRecord: this.domain.currentSelectedRecord,
-            businessUnit: this.userData.businessUnit
-        }
-        params.dispositionRecord.RStatus = "A";
-
-        this.dataService.saveUpdateDmHeaderPage( params )
-            .then( data => {
-                $log.info( 'saveUpdateDmHeaderPage: ', data );
-                if ( data.data.message ) {
-                    this.segmentScope.$emit("SET_WARNING_MESS",data.data.message);
-                    angular.element('#warningMess').modal('show');
-                } else {
-                    this.domain.originalGridData.splice(this.domain.currentRecordIndex,1);
-                    if(this.domain.originalGridData.length > 0){
-                        if(this.domain.currentRecordIndex == 0){
-                            this.domain.currentSelectedRecord = this.domain.originalGridData[this.domain.currentRecordIndex];
-                        }else{
-                            this.domain.currentRecordIndex--;
-                            this.domain.currentSelectedRecord = this.domain.originalGridData[this.domain.currentRecordIndex];
-                        }
-                        this.domain.saveCancel();
-                        this.segmentScope.$broadcast('DELETE_DATA');
-                    }else{
-                        this.domain.currentSelectedRecord = null;
-                        this.domain.saveCancel();
-                        this.navToQueryTab();
-                    }
-                }
-            } );
-    }
-
-    prevRecord() {
-        if (this.domain.originalGridData && this.domain.originalGridData.length > 1 && this.domain.currentRecordIndex > 0) {
-            this.domain.currentRecordIndex--;
-            this.setRecord(this.domain.originalGridData[this.domain.currentRecordIndex]);
+        if (!this.$state.previousState.name.includes('app.dmheaderpage')) {
+            this.domain.clear();
         }
     }
 
-    nextRecord() {
-        if (this.domain.originalGridData && this.domain.originalGridData.length > 1 && this.domain.currentRecordIndex < this.domain.originalGridData.length - 1) {
-            this.domain.currentRecordIndex++;
-            this.setRecord(this.domain.originalGridData[this.domain.currentRecordIndex]);
-        }
-    }
-
-    firstRecord() {
-        if (this.domain.originalGridData && this.domain.originalGridData.length > 1) {
-            this.domain.currentRecordIndex = 0;
-            this.setRecord(this.domain.originalGridData[this.domain.currentRecordIndex]);
-        }
-    }
-
-    lastRecord() {
-        if (this.domain.originalGridData && this.domain.originalGridData.length > 1) {
-            this.domain.currentRecordIndex = this.domain.originalGridData.length - 1;
-            this.setRecord(this.domain.originalGridData[this.domain.currentRecordIndex]);
+    setIsReadOnlyValue() {
+        if (this.userData.menuAccessMap.DMfrmDMRptSetup651 &&
+            this.userData.menuAccessMap.DMfrmDMRptSetup651.accessType == 'E' && this.domain.currentSelectedRecord
+            && this.userData.businessUnit == this.domain.currentSelectedRecord.businessUnit) {
+            this.domain.isScreenReadOnly = false;
+        } else {
+            this.domain.isScreenReadOnly = true;
         }
     }
 
     setRecord(record) {
         this.domain.currentSelectedRecord = record;
-        this.segmentScope.$broadcast('RECORD_CHANGED');
+        this.setIsReadOnlyValue();
+        this.domain.currentSelectedRecordOriginalData = angular.copy(this.domain.currentSelectedRecord);
+        this.Scope.$broadcast('DM_HEADER_PAGE_RECORD_CHANGED');
     }
 
-    allowPrev () {
-        return ( this.domain.originalGridData && this.domain.saveDataDisable && this.domain.currentRecordIndex > 0 ) ? true : false;
+    dataModified() {
+        this.domain.recordEdited = true;
+        this.domain.saveDataDisable = false;
     }
 
-    allowNext () {
-        return ( this.domain.originalGridData && this.domain.saveDataDisable && this.domain.currentRecordIndex < ( this.domain.originalGridData.length - 1 ) ) ? true : false;
+    prevRecord() {
+        if (this.domain.dmHeaderPageGridResults && this.domain.dmHeaderPageGridResults.length > 1 && this.domain.currentRecordIndex > 0) {
+            this.domain.currentRecordIndex--;
+            this.setRecord(this.domain.dmHeaderPageGridResults[this.domain.currentRecordIndex]);
+        }
     }
 
-    navToListTab(){
-        this.$state.go('app.dmheaderpage.dmheaderpagelist');
+    nextRecord() {
+        if (this.domain.dmHeaderPageGridResults && this.domain.dmHeaderPageGridResults.length > 1 && this.domain.currentRecordIndex < this.domain.dmHeaderPageGridResults.length - 1) {
+            this.domain.currentRecordIndex++;
+            this.setRecord(this.domain.dmHeaderPageGridResults[this.domain.currentRecordIndex]);
+        }
     }
 
-    navToQueryTab(){
-        this.$state.go('app.dmheaderpage.dmheaderpagequery');
+    firstRecord() {
+        if (this.domain.dmHeaderPageGridResults && this.domain.dmHeaderPageGridResults.length > 1) {
+            this.domain.currentRecordIndex = 0;
+            this.setRecord(this.domain.dmHeaderPageGridResults[this.domain.currentRecordIndex]);
+        }
     }
 
-    navToFormViewTab(){
-        this.$state.go('app.dmheaderpage.dmheaderpageformview');
+    lastRecord() {
+        if (this.domain.dmHeaderPageGridResults && this.domain.dmHeaderPageGridResults.length > 1) {
+            this.domain.currentRecordIndex = this.domain.dmHeaderPageGridResults.length - 1;
+            this.setRecord(this.domain.dmHeaderPageGridResults[this.domain.currentRecordIndex]);
+        }
     }
 
+    createNewDmHeaderPage() {
+        this.domain.newRecord = true;
+        this.dataModified();
+        this.domain.currentSelectedRecord = this.getNewDmHeaderPage();
+        this.$state.go('app.dmheaderpage.dmheaderpagegeneral');
+    }
 
+    getNewDmHeaderPage() {
+        return {
+            rptHeader: null,
+            dmProcessReportPk: null,
+            rptOrder: null,
+            dfltLinesHeader: 0,
+            dfltLinesBody: 0,
+            dfltLinesFooter: 0,
+            showReportTitle: false,
+            reportTitle: null,
+            showAuthor: false,
+            showOwner: false,
+            showTitle: false,
+            showProject: false,
+            showType: false,
+            showCategory: false,
+            showDepartment: false,
+            showRevision: false,
+            showDateReleased: false,
+            addPageHeader: false,
+            addPageFooter: false,
+            showApprovals: false,
+            businessUnit: this.userData.businessUnit,
+            reportApprovalType: 'T',
+            pageHeaderMtsn: 0,
+            pageFooterMtsn: 0,
+            showChkoutinDetails: false,
+            showDmRevision: false,
+            pageHeaderText: null,
+            pageFooterText: null
+        }
+    }
+
+    openDeleteConfirmModal() {
+        let warningMessage = this.vari[0].DELETE_REC_YES_NO;
+        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
+            .then(response => {
+                if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                    this.deleteSelectedRecord();
+                }
+            });
+    }
+
+    deleteSelectedRecord() {
+        let params = {
+            dmProcessReportPk: this.domain.currentSelectedRecord.dmProcessReportPk,
+            rptHeader: this.domain.currentSelectedRecord.rptHeader,
+            businessUnit: this.domain.currentSelectedRecord.businessUnit
+        };
+        this.dmHeaderPageService.deleteDmHeaderPage(params).then(data => {
+            if (data.message && data.message !== 'RECORD_DELETED') {
+                let warningMessage = data.message;
+                this.messageDialogBoxService.show(warningMessage, this.vari[0].DELETE_REC_YES_NO);
+            } else {
+                this.removeFromGrid();
+            }
+        })
+    }
+
+    removeFromGrid() {
+        if (this.domain.dmHeaderPageGridData.length > 0) {
+            let index = this.domain.dmHeaderPageGridData.findIndex(item => item.rptHeader === this.domain.currentSelectedRecord.rptHeader);
+            if (index != -1) {
+                this.domain.dmHeaderPageGridData.splice(index, 1);
+                index = this.domain.dmHeaderPageGridResults.findIndex(item => item.rptHeader === this.domain.currentSelectedRecord.rptHeader);
+                this.domain.dmHeaderPageGridResults.splice(index, 1);
+                this.domain.createMapSource();
+                if (this.domain.dmHeaderPageGridResults.length > 0) {
+                    if (this.domain.dmHeaderPageGridResults.length == index) {
+                        index--;
+                    }
+                    this.domain.currentRecordIndex = index;
+                    this.setRecord(this.domain.dmHeaderPageGridResults[this.domain.currentRecordIndex]);
+                } else {
+                    this.domain.currentRecordIndex = 0;
+                    this.domain.currentSelectedRecord = {};
+                }
+            }
+        }
+    }
+
+    saveChanges() {
+        this.domain.convertDataForServer(this.domain.currentSelectedRecord);
+        let params = this.domain.currentSelectedRecord;
+        if (!params.rptHeader) {
+            this.messageDialogBoxService.show(this.vari[0].ENTER_DOCUMENT_HEADER_PAGE, this.enums.MESSAGE_DIALOG_BOX.OK);
+        } else if (params.rptOrder == null) {
+            this.messageDialogBoxService.show(this.vari[0].PLEASE_ENTER_A_REPORT_SETUP_ORDER_BEFORE_CONTINUING, this.enums.MESSAGE_DIALOG_BOX.OK);
+        } else if (params.dfltLinesHeader > 7 || params.dfltLinesFooter > 7 || params.dfltLinesBody > 7) {
+            this.messageDialogBoxService.show(this.vari[0].HEADER_BODY_FOOTER_BLANK_LINES, this.enums.MESSAGE_DIALOG_BOX.OK);
+        } else {
+            this.dmHeaderPageService.updateSaveDmHeaderPage(params).then(data => {
+                if (data.message && data.message !== 'RECORD_UPDATE' && data.message !== 'RECORD_SAVE') {
+                    this.messageDialogBoxService.show(this.vari[0].DUPLICATE, this.enums.MESSAGE_DIALOG_BOX.OK);
+                } else {
+                    this.domain.currentSelectedRecordOriginalData = data.dmProcessReport;
+                    this.domain.convertDataForUi(this.domain.currentSelectedRecordOriginalData);
+                    this.domain.currentSelectedRecord = angular.copy(this.domain.currentSelectedRecordOriginalData);
+                    this.domain.updateDmHeaderPageGridData();
+                    this.domain.clearFlags();
+                    this.scope.$broadcast('DM_HEADER_PAGE_RECORD_CHANGED');
+                }
+            })
+        }
+    }
+
+    cancelChanges() {
+        this.domain.currentSelectedRecord = angular.copy(this.domain.currentSelectedRecordOriginalData);
+        this.domain.clearFlags();
+        this.scope.$broadcast('DM_HEADER_PAGE_RECORD_CHANGED');
+    }
+
+    checkShouldPreventStateChange() {
+        let shouldPreventStateChange = false;
+        let goingToState = super.getGoingToState();
+        let dmHeaderPageTabList = [
+            'dmHeaderPageGeneral',
+            'dmHeaderPageBody'
+        ];
+        if (dmHeaderPageTabList.indexOf(this.name) != -1) {
+            let allowedState = [
+                'app.dmheaderpage.dmheaderpagegeneral',
+                'app.dmheaderpage.dmheaderpagebody'
+            ];
+            shouldPreventStateChange = this.domain.recordEdited && !allowedState.includes(goingToState);
+        }
+        return shouldPreventStateChange;
+    }
+
+    cleanup(eventType, event) {
+        $log.info('cleanup eventType =' + eventType);
+        let doLogout = true;
+        switch (eventType) {
+            case 'stateChange':
+                super.cleanup();
+                $log.info('goingtostate=', super.getGoingToState());
+                let shouldPreventStateChange = this.checkShouldPreventStateChange();
+                if (shouldPreventStateChange) {
+                    event.preventDefault();
+                    let warningMessage = this.vari[0].SAVE_DATA_WARNING;
+                    this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                }
+                doLogout = false;
+                break;
+        }
+        return doLogout;
+    }
 }
 
 export default DmHeaderPageController;

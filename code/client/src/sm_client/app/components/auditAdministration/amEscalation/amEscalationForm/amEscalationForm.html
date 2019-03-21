@@ -1,0 +1,55 @@
+<div role="tabpanel" class="tab-pane active" id="tab_esc_form">
+    <div id="" class="white-bk">
+        <div class="row">
+            <div class="col-lg-8 col-md-12">
+                <div class="equal-margin-forms">
+                    <label class="wrap-lablel"
+                        ng-attr-title="{{vm.vari[0].AUDIT_TYPE}}">{{vm.vari[0].AUDIT_TYPE}}</label>&nbsp;
+                    <input type="text" ng-disabled="true" ng-model="vm.domain.currentEscRecord.auditType">
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-lg-8 col-md-12">
+                <div class="equal-margin-forms">
+                    <label class="wrap-lablel"
+                        ng-attr-title="{{vm.vari[0].SEQUENCE_NUMBER}}">{{vm.vari[0].SEQUENCE_NUMBER}}</label>&nbsp;
+                    <input type="number" readonly ng-model="vm.domain.currentEscRecord.amsn">
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-lg-8 col-md-12">
+                <div class="equal-margin-forms">
+                    <label ng-attr-title="{{vm.vari[0].AUDIT_STATUS}}">{{vm.vari[0].AUDIT_STATUS}}</label>&nbsp;
+                    <input type="text" readonly ng-model="vm.domain.currentEscRecord.auditStatus">
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-lg-8 col-md-12">
+                <div class="equal-margin-forms">
+                    <label class="wrap-lablel" style="float:left;margin-right:8px;"
+                        ng-attr-title="{{vm.vari[0].DATE_NEXT_ESC_DUE}}">{{vm.vari[0].DATE_NEXT_ESC_DUE}}</label>&nbsp;
+                    <input type="date" class="form-control input-sm" ng-disabled="vm.domain.readOnly" ng-change="vm.domain.markChanged();"
+                        ng-model="vm.domain.currentEscRecord.nextEscDate" style="width: 200px;float:left;">
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-lg-8 col-md-12">
+                <div class="equal-margin-forms">
+                    <label ng-attr-title="{{vm.vari[0].LAST_ESC_ID}}">{{vm.vari[0].LAST_ESC_ID}}</label>&nbsp;
+                    <input type="text" class="lowercase" ng-disabled="vm.domain.readOnly" ng-change="vm.domain.markChanged();" maxlength="8"
+                        ng-model="vm.domain.currentEscRecord.lastEscLoginid">
+                    <button ng-click="vm.openLoginFindForm()" ng-disabled="vm.domain.readOnly"  style="margin-left: -4px;margin-top: -2px;line-height: 1.25;"
+                            class="btn btn-sm btn-default">
+                        <i class="fa fa-ellipsis-v"></i>
+                </button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<tiploginidfindform lang="vm.vari[0]" pagescope="vm"></tiploginidfindform>

@@ -1,4 +1,4 @@
-// LINT_TAG 98EBECF04CC87C8F51E87A930F03D0153C4BD89B4709B2BF5F4A186BAAFBF80F
+// LINT_TAG 777F805449EBC5873E9BA86966352155CBB8A26FDDB76EBA1BCF0C5882F57EE9
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -228,6 +228,10 @@ class DataService {
 
     changeOtherPassword(userInfo) {
         return this.doPut('changeOtherUserPassword', userInfo);
+    }
+
+    validatePassword(params) {
+        return this.doPut('validatePassword', params);
     }
 
     getBUObject(businessUnit) {
@@ -1568,6 +1572,14 @@ class DataService {
 
     saveAmPassFailCode(params) {
         return this.doPut('audit/saveAmPassFailCode', params);
+    }
+
+    getAmEscalationList(params) {
+        return this.doPut('audit/getEscalationList', params);
+    }
+
+    updateAmEscalation(params) {
+        return this.doPut('audit/updateEscalation', params);
     }
 
     getLocationCodeList(params) {
@@ -6872,9 +6884,13 @@ class DataService {
         return this.doPut('sn/getTraceElementTransactionsAuditTrail', params); 
     }
 
-    // getGSerialAssignHistList(params){
-    //     return this.doPut('sn/getGSerialAssignHistList', params); 
-    // }
+    updateDelTraceElemTransactions(params){
+        return this.doPut('sn/updateDelTraceElemTransactions', params); 
+    }
+
+    getSnSpecInstructionsForSnTransHist(params){
+        return this.doPut('sn/getSnSpecInstructionsForSnTransHist', params); 
+    }
     
     // Trace Elem Transactions End
 
@@ -6901,6 +6917,18 @@ class DataService {
 
     updateDmSubscription(params) {
         return this.doPut('dm/updateDmSubscription', params);
+    }
+
+    getDmProcessReportList(params) {
+        return this.doPut('dm/getDmProcessReportList', params);
+    }
+
+    deleteDmHeaderPage(params) {
+        return this.doPut('dm/deleteDmProcessReport', params);
+    }
+
+    saveUpdateDmHeaderPage(params) {
+        return this.doPut('dm/saveOrUpdateDmProcessReport', params);
     }
 
     static factory($q, $http, restService) {

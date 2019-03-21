@@ -19,6 +19,10 @@ class traceableElementTransactionsFormViewService {
         return this.dataService.getTraceElementTransactionsAuditTrail(request).then(result => result.data);
     }
 
+    getSnSpecInstructionsForSnTransHist(request){
+        return this.dataService.getSnSpecInstructionsForSnTransHist(request).then(result => result.data);
+    }
+
     getListGridColumns(lang){
         let columns = [
             {
@@ -69,7 +73,8 @@ class traceableElementTransactionsFormViewService {
             {
                 alignment: 'center',
                 dataField: 'opdatetime',
-                caption: lang.DATE_OF_OPERATION
+                caption: lang.DATE_OF_OPERATION,
+                dataType : 'date'
             },
             {
                 alignment: 'center',
@@ -89,7 +94,9 @@ class traceableElementTransactionsFormViewService {
             {
                 alignment: 'center',
                 dataField: 'dateModified',
-                caption: lang.DATE_REVISED
+                caption: lang.DATE_REVISED,
+                dataType : 'date'
+
             },
             {
                 alignment: 'center',
@@ -194,7 +201,9 @@ class traceableElementTransactionsFormViewService {
             {
                 alignment: 'center',
                 dataField: 'dateCode',
-                caption: lang.DATE_CODE
+                caption: lang.DATE_CODE,
+                dataType : 'date'
+
             },
             {
                 alignment: 'center',
