@@ -3,44 +3,102 @@
 import $log from 'hlog';
 
 const AP = new WeakMap();
+
 class DmHeaderPageDomain {
-    constructor () {
-        AP.set( this, {} );
-        this.mapSource = [];
-        this.active = true;
-        this.queryData = [];
+    constructor() {
+        this.clear();
+    }
+
+    clear() {
+        AP.set(this, {});
         this.recordEdited = false;
         this.newRecord = false;
         this.saveDataDisable = true;
-        this.originalGridData = [];
+        this.isScreenReadOnly = false;
+        this.currentRecordIndex = 0;
+        this.currentSelectedRecord = {};
+        this.currentSelectedRecordOriginalData = {};
+        this.dmHeaderPageGridData = [];
+        this.dmHeaderPageGridResults = [];
+        this.mapSource = {};
     }
 
-    createRecord(){
-        this.recordEdited = true;
-        this.newRecord = true;
-        this.saveDataDisable = false;
+    updateDmHeaderPageGridData() {
+        if (!this.newRecord) {
+            if (this.dmHeaderPageGridData && this.dmHeaderPageGridData.length > 0) {
+                let rowIndex = this.dmHeaderPageGridData.findIndex(item => item.rptHeader == this.currentSelectedRecordOriginalData.rptHeader);
+                if (rowIndex != -1) {
+                    this.dmHeaderPageGridData[rowIndex] = this.currentSelectedRecordOriginalData;
+                    this.createMapSource();
+                }
+            }
+            if (this.dmHeaderPageGridResults && this.dmHeaderPageGridResults.length > 0) {
+                let rowIndex = this.dmHeaderPageGridResults.findIndex(item => item.rptHeader == this.currentSelectedRecordOriginalData.rptHeader);
+                if (rowIndex != -1) {
+                    this.dmHeaderPageGridResults[rowIndex] = this.currentSelectedRecordOriginalData;
+                }
+            }
+        } else {
+            this.dmHeaderPageGridData.push(this.currentSelectedRecordOriginalData);
+            this.dmHeaderPageGridResults.push(this.currentSelectedRecordOriginalData);
+            this.createMapSource();
+        }
     }
 
-    recordIsEdited(){
-        this.recordEdited = true;
-        this.saveDataDisable = false;
+    convertDataForUi(item) {
+        item.showReportTitle = item.showReportTitle == 'T' ? true : false;
+        item.showAuthor = item.showAuthor == 'T' ? true : false;
+        item.showOwner = item.showOwner == 'T' ? true : false;
+        item.showTitle = item.showTitle == 'T' ? true : false;
+        item.showProject = item.showProject == 'T' ? true : false;
+        item.showType = item.showType == 'T' ? true : false;
+        item.showCategory = item.showCategory == 'T' ? true : false;
+        item.showDepartment = item.showDepartment == 'T' ? true : false;
+        item.showRevision = item.showRevision == 'T' ? true : false;
+        item.showDateReleased = item.showDateReleased == 'T' ? true : false;
+        item.addPageHeader = item.addPageHeader == 'T' ? true : false;
+        item.addPageFooter = item.addPageFooter == 'T' ? true : false;
+        item.showApprovals = item.showApprovals == 'T' ? true : false;
+        item.showChkoutinDetails = item.showChkoutinDetails == 'T' ? true : false;
+        item.showDmRevision = item.showDmRevision == 'T' ? true : false;
     }
 
-    saveCancel(){
+    convertDataForServer(item) {
+        item.showReportTitle = item.showReportTitle == true ? 'T' : 'F';
+        item.showAuthor = item.showAuthor == true ? 'T' : 'F';
+        item.showOwner = item.showOwner == true ? 'T' : 'F';
+        item.showTitle = item.showTitle == true ? 'T' : 'F';
+        item.showProject = item.showProject == true ? 'T' : 'F';
+        item.showType = item.showType == true ? 'T' : 'F';
+        item.showCategory = item.showCategory == true ? 'T' : 'F';
+        item.showDepartment = item.showDepartment == true ? 'T' : 'F';
+        item.showRevision = item.showRevision == true ? 'T' : 'F';
+        item.showDateReleased = item.showDateReleased == true ? 'T' : 'F';
+        item.addPageHeader = item.addPageHeader == true ? 'T' : 'F';
+        item.addPageFooter = item.addPageFooter == true ? 'T' : 'F';
+        item.showApprovals = item.showApprovals == true ? 'T' : 'F';
+        item.showChkoutinDetails = item.showChkoutinDetails == true ? 'T' : 'F';
+        item.showDmRevision = item.showDmRevision == true ? 'T' : 'F';
+    }
+
+    createMapSource() {
+        this.mapSource = new DevExpress.data.DataSource({
+            store: this.dmHeaderPageGridData.slice(),
+            paginate: false
+        });
+    }
+
+    clearFlags() {
         this.recordEdited = false;
         this.newRecord = false;
         this.saveDataDisable = true;
     }
 
-    clear () {
-        AP.set( this, {} );
+    dumpToLog() {
+        $log.info('dmHeaderPageDomain ', AP.get(this));
     }
 
-    dumpToLog () {
-        $log.info( 'DmHeaderPageDomain ', AP.get( this ) );
-    }   
-
-    static factory () {
+    static factory() {
         return new DmHeaderPageDomain();
     }
 }

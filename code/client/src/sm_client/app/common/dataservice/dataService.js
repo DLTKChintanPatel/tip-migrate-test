@@ -6919,6 +6919,18 @@ class DataService {
         return this.doPut('dm/updateDmSubscription', params);
     }
 
+    getDmProcessReportList(params) {
+        return this.doPut('dm/getDmProcessReportList', params);
+    }
+
+    deleteDmHeaderPage(params) {
+        return this.doPut('dm/deleteDmProcessReport', params);
+    }
+
+    saveUpdateDmHeaderPage(params) {
+        return this.doPut('dm/saveOrUpdateDmProcessReport', params);
+    }
+
     static factory($q, $http, restService) {
         // http://www.sitepoint.com/writing-angularjs-apps-using-es6/
         return new DataService($q, $http, restService);

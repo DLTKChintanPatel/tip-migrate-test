@@ -3,232 +3,145 @@
 import $log from 'hlog';
 import DmHeaderPageController from '../dmHeaderPage.controller'
 import GridController from '../../../grid/grid.controller';
-//import { getGridInstance, getToolBarConfig, initGridStateStoring, activatePivotGrid, updatePivotGridConfig, gridDoubleClick } from './../../../grid/grid.controller';
-import { getGridInstance, initGridStateStoring, getToolBarConfig, gridDoubleClick } from '../../../grid/grid.controller';
+import {
+    getGridInstance,
+    getToolBarConfig,
+    initGridStateStoring,
+    gridDoubleClick
+} from '../../../grid/grid.controller';
+
 class DmHeaderPageListController extends DmHeaderPageController {
-    constructor(dmHeaderPageListService, dataService, $state, dmheaderpagedomain, $stateParams, $q, $scope, $location, $timeout, dmheaderpageservice) {
-        super(dmHeaderPageListService, dataService, $state, dmheaderpagedomain, $stateParams, $q, $scope)
+    constructor(dmHeaderPageListService, dataService, $state, dmHeaderPageDomain, $stateParams, $q, $scope, $location, $timeout, dmHeaderPageService, messageDialogBoxService) {
+        super('dmHeaderPageList', dmHeaderPageService, dataService, $state, dmHeaderPageDomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService);
         this.scope = $scope;
         this.location = $location;
-        this.$state = $state;
-        this.fromState = $stateParams.fromState;
         this.dmHeaderPageListService = dmHeaderPageListService;
-        this.parentScope = $scope.$parent.$parent.vm;
-        this.dmHeaderPageService = dmheaderpageservice;
-        this.domain = dmheaderpagedomain;
-
-        this.gridListContainer = 'gridListContainer';
-        this.gridListConfig = this.getDmProcessReportList(this);
-
+        this.parentScope = $scope.$parent.$parent;
+        this.dmHeaderPageListGridContainer = this.enums.DM_HEADER_PAGE_LIST_GRID_CONTAINER;
+        this.dmHeaderPageListGridGenericName = this.enums.DM_HEADER_PAGE_LIST_GRID_GENERIC_NAME;
         let self = this;
 
-        this.routingListGridData = []
-        if(this.domain.originalGridData){
-            this.routingListGridData = this.domain.originalGridData;
-        }
-        this.queryData();
+        this.scope.$on('DM_HEADER_PAGE_RECORD_CHANGED', function (event, arg) {
+            self.changeSelectedRow();
+        });
 
-        $scope.$on( 'RECORD_CHANGED', function ( event, arg ) {
-            self.updateGridRow();
-        } );
-        $scope.$on( 'DELETE_DATA', function ( event, arg ) {
-            self.updateGridRow();
-        } );
-
-    } 
-
-    updateGridRow(){
-        let dataGrid = getGridInstance( this.gridListContainer );
-        dataGrid.selectRows(this.domain.currentSelectedRecord, false );
+        this.domain.createMapSource();
+        this.loadData();
     }
 
-    getDmProcessReportList (self) {
-        let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
-        gridConfig.columns = this.getListGridColumns( this.vari[0] );
+    loadData() {
+        this.dmHeaderPageListGridConfig = this.getDmHeaderPageListGridConfig(this);
+        if (!this.domain.dmHeaderPageGridData || this.domain.dmHeaderPageGridData.length < 1) {
+            let params = {
+                businessUnit: this.userData.businessUnit
+            };
+            this.dmHeaderPageListService.getDmProcessReportList(params).then(data => {
+                if (data.message) {
+                    let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
+                    this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                } else {
+                    if (data.dmProcessReportList) {
+                        let dateModifiedData = data.dmProcessReportList.map(row => {
+                            this.domain.convertDataForUi(row);
+                            return row;
+                        });
+                        this.domain.dmHeaderPageGridData = dateModifiedData;
+                    } else {
+                        this.domain.dmHeaderPageGridData = [];
+                    }
+                    this.domain.createMapSource();
+                    this.domain.firstLoad = true;
+                }
+            });
+        }
+    }
+
+    getDmHeaderPageListGridConfig(self) {
+        let gridConfig = new GridController().getGridDefaultConfig();
+        gridConfig.columns = self.dmHeaderPageListService.getDmHeaderPageListGridColumns(this.vari[0]);
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
-        gridConfig.editing = {
-            "mode": 'row'
+        gridConfig.export = {
+            enabled: true
         };
-        gridConfig.onContentReady = ( e ) => {
-            $log.info( 'onContentReady', e ); 
-            var keys = e.component.getSelectedRowKeys();
-            if(self.domain.originalGridData.length > 0){
-                if ( keys.length == 0 &&  self.domain.currentSelectedRecord == null) {
-                    e.component.selectRowsByIndexes( 0 );
-                    self.domain.currentRecordIndex = 0;
-                    self.domain.currentSelectedRecord = (self.domain.originalGridData && self.domain.originalGridData.length > 0) ? self.domain.originalGridData[0]: {};
-                }else{
-                    e.component.selectRowsByIndexes(self.domain.originalGridData.indexOf(self.domain.currentSelectedRecord));
-                    self.domain.currentRecordIndex = self.domain.originalGridData.indexOf(self.domain.currentSelectedRecord);
-                    self.domain.currentSelectedRecord = self.domain.originalGridData[self.domain.originalGridData.indexOf(self.domain.currentSelectedRecord)];
+        gridConfig.scrolling = {
+            mode: 'infinite'
+        };
+        gridConfig.height = 500;
+        gridConfig.bindingOptions = {
+            dataSource: 'vm.results'
+        };
+        let superOnContentReady = gridConfig.onContentReady;
+        gridConfig.onContentReady = (e) => {
+            $log.info('onContentReady');
+            superOnContentReady(e);
+            let dataGrid = getGridInstance(self.dmHeaderPageListGridContainer);
+
+            if (this.domain.dmHeaderPageGridData.length > 0) {
+                let filter = dataGrid.getCombinedFilter();
+                $log.info('filter', filter);
+                let sortOptions = dataGrid.getDataSource() ? dataGrid.getDataSource().sort() : null;
+                let lastSelectedRow = self.domain.currentSelectedRecord;
+                let keys = dataGrid.getSelectedRowKeys();
+                if (keys.length == 0 && (lastSelectedRow == null || angular.equals(lastSelectedRow, {}))) {
+                    e.component.selectRowsByIndexes(0);
+                    self.dmHeaderPageRowData = e.component.getSelectedRowsData(0)[0];
+                    if (self.dmHeaderPageRowData) {
+                        this.domain.currentSelectedRecord = self.dmHeaderPageRowData;
+                        this.domain.currentSelectedRecordOriginalData = angular.copy(this.domain.currentSelectedRecord);
+                    }
+                } else if (lastSelectedRow) {
+                    this.changeSelectedRow();
                 }
+
+                self.domain.mapSource.filter(filter ? filter : null);
+                self.domain.mapSource.sort(sortOptions ? sortOptions : null);
+
+                self.domain.dmHeaderPageGridResults = self.domain.mapSource.store()._array;
+
+                if (filter || sortOptions) {
+                    self.domain.mapSource.load()
+                        .done(function (items) {
+                            $log.info('My filtered datasource', items);
+                            self.domain.dmHeaderPageGridResults = items;
+                            if (!self.domain.firstLoad) {
+                                let newCurrentRecordIndex = items.indexOf(self.domain.currentSelectedRecord);
+                                if (newCurrentRecordIndex === -1) {
+                                    self.domain.currentRecordIndex = 0;
+                                    self.setRecord(self.domain.dmHeaderPageGridResults[self.domain.currentRecordIndex]);
+                                    self.changeSelectedRow();
+                                }
+                            } else {
+                                self.domain.firstLoad = false;
+                            }
+                        });
+                }
+                this.setIsReadOnlyValue();
             }
         };
-        gridConfig.onSelectionChanged = ( e ) => {
-            $log.info( 'onSelectionChanged', e );  
-            self.domain.currentRecordIndex = self.domain.originalGridData.indexOf(e.selectedRowsData[0]);
-            self.domain.currentSelectedRecord = self.domain.originalGridData[self.domain.originalGridData.indexOf(e.selectedRowsData[0])];           
+        gridConfig.stateStoring = initGridStateStoring(self, self.dmHeaderPageListGridContainer, self.dmHeaderPageListGridGenericName);
+        gridConfig.onToolbarPreparing = (e) => {
+            getToolBarConfig(e, self, self.dmHeaderPageListGridContainer, self.dmHeaderPageListGridGenericName, self.dmHeaderPageListGridConfig, self.vari[0]);
         };
-
-        gridConfig.onRowClick = ( e ) => {
-            $log.info( 'onRowClick', e );
+        gridConfig.onRowClick = (e) => {
             if (gridDoubleClick(e)) {
-                self.domain.currentSelectedRecord = e.data;
-                self.navToQueryTab(); 
+                this.$state.go('app.dmheaderpage.dmheaderpagegeneral');
             } else {
                 this.domain.currentSelectedRecord = e.data;
-                this.domain.currentRecordIndex = this.domain.originalGridData.indexOf(e.data);
+                this.domain.currentSelectedRecordOriginalData = angular.copy(this.domain.currentSelectedRecord);
+                this.domain.currentRecordIndex = this.domain.dmHeaderPageGridResults.indexOf(e.data);
+                this.changeSelectedRow();
+                this.setIsReadOnlyValue();
             }
         };
-        // gridConfig.onRowClick = ( e ) => {
-        //     $log.info( 'onRowClick', e );
-        //     if (gridDoubleClick(e)) {
-        //         self.domain.currentSelectedRecord = e.data;
-        //         self.navToQueryTab(); 
-        //     }
-        //     // if (gridDoubleClick(e)) {
-        //     //     self.domain.currentSelectedRecord = e.data;
-        //     //     self.navToQueryTab(); 
-        //     // } 
-        //     else {
-        //         self.domain.currentRecordIndex = self.domain.originalGridData.indexOf(e.data);
-        //         self.domain.currentSelectedRecord = e.data;
-        //     }
-        // };
+
         return gridConfig;
     }
 
-    queryData(){
-        $log.info( 'queryData' );
-        let params = {
-            businessUnit: this.userData.businessUnit,
-        };
-        this.dataService.getDmProcessReportList( params )
-            .then( data => {
-                $log.info( 'dmProcessReportList: ', data );
-                if ( data.data.message ) {
-                    let warningMessage = data.message;
-                    this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
-                } else {
-                    this.domain.originalGridData = data.data.dmProcessReportList;
-                    this.routingListGridData=this.domain.originalGridData;
-                    this.domain.currentRecordIndex = 0;
-                    this.domain.currentSelectedRecord = null;
-                    
-                }
-            } );
+    changeSelectedRow() {
+        let dataGrid = getGridInstance(this.dmHeaderPageListGridContainer);
+        dataGrid.selectRows(this.domain.currentSelectedRecord, false);
     }
-
-    getListGridColumns(lang){
-        let columns = [
-            {
-                alignment: 'center',
-                dataField: 'rptHeader',
-                caption: lang.REPORT_SETUP_TYPE,
-            },
-            {
-                alignment: 'center',
-                dataField: 'rptOrder',
-                caption: lang.REPORT_SETUP_ORDER,
-            },
-            {
-                alignment: 'center',
-                dataField: 'showReportTitle',
-                caption: lang.SHOW_REPORT_TITLE,
-                // calculateCellValue: function (data) {
-                //     let cellvalue = (data.forceFailChain == 'T' || data.forceFailChain == true)? true: false;
-                //     return cellvalue;
-                // },
-            },
-            {
-                alignment: 'center',
-                dataField: 'reportTitle',
-                caption: lang.REPORT_TITLE,
-                // calculateCellValue: function (data) {
-                //     let cellvalue = (data.forceFailChain == 'T' || data.forceFailChain == true)? true: false;
-                //     return cellvalue;
-                // },
-            },
-            {
-                alignment: 'center',
-                dataField: 'dfltLinesHeader',
-                caption: lang.BLANK_LINE_IN_HEADER,
-            },
-            {
-                alignment: 'center',
-                dataField: 'dfltLinesBody',
-                caption: lang.BLANK_LINE_IN_BODY,
-            },
-            {
-                alignment: 'center',
-                dataField: 'dfltLinesFooter',
-                caption: lang.BLANK_LINE_IN_FOOTER,
-            },
-            {
-                alignment: 'center',
-                dataField: 'showApprovals',
-                caption: lang.SHOW_APPROVALS,
-            },
-            {
-                alignment: 'center',
-                dataField: 'showAuthor',
-                caption: lang.SHOW_AUTHOR,
-            },
-            {
-                alignment: 'center',
-                dataField: 'showOwner',
-                caption: lang.SHOW_OWNER,
-            },
-            {
-                alignment: 'center',
-                dataField: 'showProject',
-                caption: lang.SHOW_PROJECT,
-            },
-            {
-                alignment: 'center',
-                dataField: 'showDateReleased',
-                caption: lang.SHOW_DATE_RELEASED,
-            },
-            {
-                alignment: 'center',
-                dataField: 'showTitle',
-                caption: lang.SHOW_DOCUMENT_TITLE,
-            },
-            {
-                alignment: 'center',
-                dataField: 'showType',
-                caption: lang.SHOW_DOCUMENT_TYPE,
-            },
-            {
-                alignment: 'center',
-                dataField: 'showRevision',
-                caption: lang.SHOW_DOCUMENT_REVISION,
-            },
-            {
-                alignment: 'center',
-                dataField: 'showCategory',
-                caption: lang.SHOW_DOCUMENT_CATEGORY,
-            },
-            {
-                alignment: 'center',
-                dataField: 'showDepartment',
-                caption: lang.SHOW_DEPARTMENT,
-            },
-            {
-                alignment: 'center',
-                dataField: 'showChkoutinDetails',
-                caption: lang.SHOW_CHECK_OUTIN_DETAILS,
-            },
-            {
-                alignment: 'center',
-                dataField: 'businessUnit',
-                caption: lang.BUSINESS_UNIT,
-            },
-        ]
-        return columns;
-    }
-  
 }
 
 export default DmHeaderPageListController;

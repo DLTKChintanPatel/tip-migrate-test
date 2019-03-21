@@ -2378,7 +2378,7 @@ class AppController extends ComponentController {
                                     {
                                         "isVisible": this.userCanViewPage('DMfrmDMRptSetup651'),
                                         "name": lang.HEADER_PAGE_SETUP,
-                                        "url": "app.dmheaderpage.dmheaderpagequery",
+                                        "url": "app.dmheaderpage.dmheaderpagelist",
                                         "accessType": this.userData.menuAccessMap.DMfrmDMRptSetup651 ? this.userData.menuAccessMap.DMfrmDMRptSetup651.accessType : "N"
                     }
                 ]
