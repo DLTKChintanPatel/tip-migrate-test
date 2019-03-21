@@ -1,4 +1,4 @@
-// LINT_TAG 3636B9FC720DAEEB218EDA985A739EA398214ED17C02B9C874E631B3AE6620D5
+// LINT_TAG D00986DB383B6EAB4F83EC40EA8F731C548F0CDBAE9A2B96BDCA6E3B2A12E44F
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
@@ -43,8 +43,10 @@ public class AcSecurityGroup  extends DomainBase {
      private String allowQueryLbuCodeMaint;
      private String allowModifyAltOperation;
      private String limitUserToCurrOp;
+     private String performSkillOverride;
 
     public AcSecurityGroup() {
+        this.performSkillOverride = "F";
     }
 
 	
@@ -77,6 +79,7 @@ public class AcSecurityGroup  extends DomainBase {
         this.allowQueryLbuCodeMaint = allowQueryLbuCodeMaint;
         this.allowModifyAltOperation = allowModifyAltOperation;
         this.limitUserToCurrOp = limitUserToCurrOp;
+        this.performSkillOverride = "F";
     }
     public AcSecurityGroup(long acSecurityGroupPk, String securityGroup, String securityDesc, String businessUnit, String itarAllowFindPartForm, String itarAllowFindProcessForm, String allowDashboardConfig, String allowProprietaryAttachments, String allowDenyCaType, String allowDenyChType, String allowDenyDmType, String allowDenyNcType, String allowDenyAmType, String allowDenySprType, String allowEnterpriseIdChange, String allowToReprintSerialnum, String enablePartControl, String allowPartHoldRelease, String allowCombAccessToTooltypes, String RStatus, String allowWoCloseVerification, String allowAmUseCriteriaStatus, String allowGtUseCriteriaStatus, String allowIpUseCriteriaStatus, String allowRiUseCriteriaStatus, String allowViewArchive, String allowQueryLbuCodeMaint, String allowModifyAltOperation, String limitUserToCurrOp) {
        this.acSecurityGroupPk = acSecurityGroupPk;
@@ -108,6 +111,7 @@ public class AcSecurityGroup  extends DomainBase {
        this.allowQueryLbuCodeMaint = allowQueryLbuCodeMaint;
        this.allowModifyAltOperation = allowModifyAltOperation;
        this.limitUserToCurrOp = limitUserToCurrOp;
+       this.performSkillOverride = "F";
     }
    
     public long getAcSecurityGroupPk() {
@@ -314,8 +318,17 @@ public class AcSecurityGroup  extends DomainBase {
         this.limitUserToCurrOp = limitUserToCurrOp;
     }
 
+    public String getPerformSkillOverride() {
+        return performSkillOverride;
+    }
 
-
+    public void setPerformSkillOverride(String performSkillOverride) {
+        if(performSkillOverride != null) {
+            this.performSkillOverride = performSkillOverride;
+        } else {
+            this.performSkillOverride = "F";
+        }
+    }
 
 }
 

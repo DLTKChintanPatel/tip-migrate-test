@@ -1,4 +1,4 @@
-// LINT_TAG 10BA55EC37EE8F211F55E0FB1D3E933FF26AA68B44D14561DA50B9B44A575312
+// LINT_TAG 9A4BC0615C2A343F5291197540C49A5421AE4249E0F4F035A464437F4B53BD59
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -7,6 +7,7 @@
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AttachmentsDAO;
+import com.tiptech.tipqadatamodel.dao.AuditDAO;
 import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
 import com.tiptech.tipqadatamodel.dao.DMCategoryDAO;
 
@@ -18,10 +19,12 @@ import com.tiptech.tipqadatamodel.dao.DmNotificationDAO;
 import com.tiptech.tipqadatamodel.dao.DmReleasedDAO;
 import com.tiptech.tipqadatamodel.dao.EmailDAO;
 import com.tiptech.tipqadatamodel.dao.KeywordDAO;
+import com.tiptech.tipqadatamodel.dao.ReceivingDAO;
 import com.tiptech.tipqadatamodel.dao.SecurityDAO;
 import com.tiptech.tipqadatamodel.dao.SubscriptionDAO;
 import com.tiptech.tipqadatamodel.dao.UserDAO;
 import com.tiptech.tipqadatamodel.domain.AcIds;
+import com.tiptech.tipqadatamodel.domain.AmRecord;
 import com.tiptech.tipqadatamodel.domain.DmAging;
 import com.tiptech.tipqadatamodel.domain.DmAppr;
 import com.tiptech.tipqadatamodel.domain.DmCatToAprovals;
@@ -44,6 +47,7 @@ import com.tiptech.tipqadatamodel.domain.GContract;
 import com.tiptech.tipqadatamodel.domain.GDepartmentToAprovals;
 import com.tiptech.tipqadatamodel.domain.GEmailMsg;
 import com.tiptech.tipqadatamodel.domain.GKeyword;
+import com.tiptech.tipqadatamodel.domain.RiRecord;
 import com.tiptech.tipqadatamodel.dto.ApplyDMTemplateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.ApplyDMTemplateResponseDTO;
 import com.tiptech.tipqadatamodel.dto.AttachmentResponseDTO;
@@ -222,6 +226,12 @@ public class DMDocumentService {
     @Autowired
     private SubscriptionDAO subscriptionDAO;
     
+    @Autowired
+    private AuditDAO auditDAO;
+    
+    @Autowired
+    private ReceivingDAO receivingDAO;
+        
     public List<DmDocumentResultDTO> getDmDocumentList ( DMDocumentQueryRequestDTO req ) throws Exception {
 
         Map<String, List<String>> allowDenyMap = userInfo.getAllowDenyMap();
@@ -787,6 +797,16 @@ public class DMDocumentService {
             agingService.saveAgingInfo("DM", saveDocument.getDmsn(), saveDocument.getDmStatus(), req.getDmStatus(),
                                 saveDocument.getWhoResp(), " ", saveDocument.getDocRev(),
                                 req.getComments(), userInfo.getLoginId(), saveDocument.getBusinessUnit());
+            
+            //drop autolink
+            if(req.isDropAutoLink()){
+                if("AM".equals(saveDocument.getDocLinkFrom())){
+                   attachmentsDAO.deleteDmAttachment("AM_GRP_TO_ATTACH", dmDocument.getDocLinkSn(), null, null, null, businessUnits, dmDocument.getDmsn()); 
+                } else {
+                    attachmentsDAO.deleteDmAttachment("RI_GRP_TO_ATTACH", dmDocument.getDocLinkSn(), dmDocument.getPoNumber(), dmDocument.getPoLine(), dmDocument.getReleaseNum(), businessUnits, dmDocument.getDmsn());
+                }
+                
+            }
         }      
         List<DmDocumentToKeyword> keyword = dmDocumentDAO.getDmDocumentToKeywordList(saveDocument.getBusinessUnit(), saveDocument.getDmsn());
         response.setDmDocumentToKeywordList(keyword);
@@ -1207,6 +1227,9 @@ public class DMDocumentService {
                     dmDocument.setDocReviewDate(nextDateInRange.calculateNextDate(dateUtils.getCurrentDBDate(), dmType.getFrequencyNumber(), dmDocument.getBusinessUnit()));
                     //updates current and saves current into hist
                     dmDocumentDAO.saveDmDocument(dmDocument);  
+                    
+                    //AutoLink
+                    linkDmDocument(dmDocument);
                 } else {
                     //update approvals
                     List<DmAppr> approvalList = getDmWaApprovalList(dmDocument.getDmTypeCode(), dmDocument.getDmsn(), dmDocument.getDocRev(), req.getBusinessUnit(), dmDocument.getDeptNumber());
@@ -1271,6 +1294,9 @@ public class DMDocumentService {
                 
                 //updates current and saves current into hist
                 dmDocumentDAO.saveDmDocument(dmDocument);
+                
+                //AutoLink
+                linkDmDocument(dmDocument);
                 
                 response.setDmDocument(dmDocument);
                 break;
@@ -1501,6 +1527,60 @@ public class DMDocumentService {
         List<DmAppr> response = new ArrayList<>();
         response.addAll(dmApprGroup);
         return response;
+    }
+    
+    public void linkDmDocument(DmDocument dmDocument) throws SQLException, Exception{
+        if(!isNullorEmpty(dmDocument.getDocLinkFrom())){
+
+            DmRepository dmRepository = dmDocumentDAO.getDmRepository(dmDocument.getBusinessUnit(), dmDocument.getDmrsn());
+            byte [] bytes = dmRepository.getDocument().getBytes(1l, (int)dmRepository.getDocument().length());
+
+            AttachmentUpdateRequestDTO updateAttachReqDTO = new AttachmentUpdateRequestDTO();
+            updateAttachReqDTO.setUpdateKind(UpdateKind.Insert);
+            updateAttachReqDTO.setFilename(dmRepository.getFilename());
+            updateAttachReqDTO.setStoreFile("F");
+            updateAttachReqDTO.setAttachment(bytes);
+            updateAttachReqDTO.setStoreDoc("T");
+            updateAttachReqDTO.setProprietary("F");
+            updateAttachReqDTO.setDocViewed("F");
+            updateAttachReqDTO.setReuseAttachGrp(true);
+            updateAttachReqDTO.setrStatus("A");
+            updateAttachReqDTO.setBusinessUnit(dmRepository.getBusinessUnit());
+            updateAttachReqDTO.setDmsn(dmDocument.getDmsn());
+            //updateAttachReqDTO.setAtRev(0);
+            //updateAttachReqDTO.setAtSn(0);
+
+            if(("AM").equals(dmDocument.getDocLinkFrom())){
+                updateAttachReqDTO.setModuleType("AM"); 
+                AmRecord amRecord = auditDAO.getAmRecord(dmDocument.getDocLinkSn(), dmDocument.getBusinessUnit());
+                updateAttachReqDTO.setAttachmentGrp(amRecord.getAttachmentGrp());
+                AttachmentResponseDTO attachResponse = attachmentsDAO.updateAttachment(updateAttachReqDTO, updateAttachReqDTO.getAttachmentGrp());
+                if(amRecord.getAttachmentGrp() == 0){
+                    amRecord.setAttachmentGrp(attachResponse.getAttachmentGrp());
+                    auditDAO.updateAmRecord(amRecord, false);
+                }
+            }
+            if(("RI").equals(dmDocument.getDocLinkFrom())){
+                updateAttachReqDTO.setModuleType("RI");
+                RiRecord riRecord = receivingDAO.getRiRecord(dmDocument.getBusinessUnit(), dmDocument.getDocLinkSn(), null);
+                updateAttachReqDTO.setAttachmentGrp(riRecord.getAttachmentGrp());
+                AttachmentResponseDTO attachResponse = attachmentsDAO.updateAttachment(updateAttachReqDTO, updateAttachReqDTO.getAttachmentGrp());
+                if(riRecord.getAttachmentGrp() == 0){
+                    riRecord.setAttachmentGrp(attachResponse.getAttachmentGrp());
+                    receivingDAO.saveRiRecord(riRecord);
+                }
+            }        
+            if(("PO").equals(dmDocument.getDocLinkFrom())){
+                updateAttachReqDTO.setModuleType("RI");
+                RiRecord riRecord = receivingDAO.getRiRecord(dmDocument.getBusinessUnit(), dmDocument.getReleaseNum(), dmDocument.getPoNumber(), dmDocument.getPoLine());
+                updateAttachReqDTO.setAttachmentGrp(riRecord.getAttachmentGrp());
+                AttachmentResponseDTO attachResponse = attachmentsDAO.updateAttachment(updateAttachReqDTO, updateAttachReqDTO.getAttachmentGrp());
+                if(riRecord.getAttachmentGrp() == 0){
+                    riRecord.setAttachmentGrp(attachResponse.getAttachmentGrp());
+                    receivingDAO.saveRiRecord(riRecord);
+                }
+            }   
+        }
     }
      
     public ReassignDmResponseDTO reassignDmDocument(ReassignDmRequestDTO req) throws Exception, Throwable{
