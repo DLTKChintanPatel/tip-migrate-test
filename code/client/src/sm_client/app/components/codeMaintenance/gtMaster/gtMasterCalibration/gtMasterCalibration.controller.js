@@ -1,4 +1,4 @@
-// LINT_TAG 1542AE007A2BF760A5960A4CE6A5E941B0164752126BE15E6EC64CC17EC70C2D
+// LINT_TAG 4F56A72F6B2FB64D15F0288A948C158ABA91D6460CCC1BAFED53834746450164
 'use strict';
 import $log from 'hlog';
 import GTMasterController from '../gtMaster.controller'
@@ -513,7 +513,7 @@ class GTMasterCalibrationController extends GTMasterController {
                 "isReadOnly": false,
                 "dataSourceName": "domain.gtMaster",
                 "bindValue": "vnumber",
-                "ngChangeEventName": "updateSiteCode",
+                "ngChangeEventName": "supplierUpdated",
                 "ngClickEventName" : "openSupplierFindForm"
             }, 
             {
@@ -524,6 +524,7 @@ class GTMasterCalibrationController extends GTMasterController {
                 "drawRedBorder": false,
                 "isReadOnly": false,
                 "dataSourceName": "domain.gtMaster",
+                "dropdownselection" : this.siteCodeList,
                 "bindValue": "siteCode",
                 "ngChangeEventName": "dataModified"
             }, 
@@ -752,13 +753,17 @@ class GTMasterCalibrationController extends GTMasterController {
     supplierFindFormGridClickOK(selectedRow) {
         if (selectedRow != null) {
             this.domain.gtMaster.vnumber = selectedRow.supplierNumber;
-            this.updateSiteCode();
+            this.supplierUpdated();
         }
         angular.element('#supplierQuery').modal('hide');
     }
 
-    updateSiteCode() {
+    supplierUpdated() {
         this.dataModified();
+        this.updateSiteCode();
+    }
+
+    updateSiteCode() {
         if(this.domain.gtMaster && this.domain.gtMaster.vnumber) {
             this.siteCodeList = [];
             this.validateSupplierAndGetSiteCodes();
