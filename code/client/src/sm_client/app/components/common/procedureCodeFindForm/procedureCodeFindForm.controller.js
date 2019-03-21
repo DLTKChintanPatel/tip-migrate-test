@@ -1,4 +1,4 @@
-// LINT_TAG 45D6FAA34D8AC37704C0765DB2D480BBA2120F457148DE4E7161B2C0068457DE
+// LINT_TAG 87110C9B93F5D898A5531EF992D1F2ACAE985E8963C0AC15D4A79AB111DD50F7
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -47,7 +47,7 @@ var multiSelect = false;
 		angular.element('#findProcResult').trigger('click');
 		this.procedureCodeListGridData = [];
         let params = {
-            businessUnit: 'ORA',
+            businessUnit: this.userData.businessUnit,
             status:'A',
             commRefNum: this.findForm.commRefNum,
             commDesc:   this.findForm.commDesc,
@@ -56,7 +56,7 @@ var multiSelect = false;
             if(data.data.message){
                 this.warningMessage = data.data.message;
 				angular.element('#ProcedureCodeQuery').modal('hide');
-                angular.element('#warningMess').modal('show');
+                angular.element('#procedureCodeQueryWarningMess').modal('show');
             }
             else{
                 //this.loginIdListGridData = data.data.loginIdList;

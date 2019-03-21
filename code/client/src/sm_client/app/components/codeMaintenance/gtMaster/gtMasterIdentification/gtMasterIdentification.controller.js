@@ -1,4 +1,4 @@
-// LINT_TAG 3A36ED7C4A077AD3CB409BBC55789E182074BDD795FC0C3DE7254830E8B0370
+// LINT_TAG 6B028E0AFF116E777C7FA8B77361DF7D281FFACB95AE95288A44B125A1867C71
 'use strict';
 import GTMasterController from '../gtMaster.controller'
 import $log from 'hlog';
@@ -1432,6 +1432,10 @@ class GTMasterIdentificationController extends GTMasterController {
             this.domain.gtMaster.gtype = this.userData.gtData.gtype;
             this.domain.gtMaster.stockRoom = this.userData.gtData.stockRoom;
             this.domain.gtMaster.toolNumCost = 0;
+            this.domain.gtMaster.calIntOrExt = 'I'
+            this.domain.gtMaster.calUses = 0;
+            this.domain.gtMaster.totalNumUses = 0;
+            this.domain.gtMaster.useAsFreqAdj = 'F';
             this.domain.gtMaster.isInitilized = true;
             //TODO - initialize if needed
             // this.setHeaderInfo( this.domain.gtMaster, this.parentScope );
