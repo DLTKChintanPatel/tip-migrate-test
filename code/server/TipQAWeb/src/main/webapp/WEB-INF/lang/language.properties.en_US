@@ -9518,6 +9518,7 @@ AM_PASS_FAIL_CODES = AM Pass or Fail Codes
 DUP_PASS_FAIL_EXISTS = A duplicate Pass or Fail already exists in the database.
 PLEASE_ENTER_PASSFAIL_TO_CONTINUE = Please enter a Pass or Fail before continuing
 PLEASE_ENTER_STATUS_TO_CONTINUE = Please enter a Status before continuing
+LINKED_NC_ALREADY_EXIST = Linked Nonconformance is already exists.
 PASS_OR_FAIL_CODE = Pass or Fail Code
 AM_ESCALATION = AM Escalation
 PASS_OR_FAIL_CODE = Pass or Fail Code
