@@ -775,6 +775,11 @@ class TcDetailController extends TraceableConfigurationController {
                         // thisScope.e = e;
                         this.tcDetailService.rowUpdating(e, this);
                     }
+                    else{
+                        if ( !e.oldData.isInserted ) {
+                            e.oldData.isModified = true;
+                        }
+                    }
                 }
             }
             // if ( e.newData.llPartNumber ) {
@@ -1979,8 +1984,8 @@ class TcDetailController extends TraceableConfigurationController {
     clickApplyChanges () {
         this.skipDupRowValidation = true;
         this.tcDetailService.commitRowChangesForValidate( this.tcLowerLevelGridContainer, this.skipDupRowValidation );
-        this.tcDetailService.validateChanges( false, this ).then( result =>{ //mob 7/15/16 #32909
-            if ( result ) {
+        // this.tcDetailService.validateChanges( false, this ).then( result =>{ //mob 7/15/16 #32909
+        //     if ( result ) {
                 if ( !this.massDataEntry ) {
                     $log.info( "clickApplyChanges" );
                     this.tcOldLowerLevelList = this.tcLowerLevelList.slice( 0 );
@@ -1990,8 +1995,8 @@ class TcDetailController extends TraceableConfigurationController {
                     }
                 }
                 this.updateRows();
-            }
-        } );
+        //     }
+        // } );
         // else{
         //      this.warningMessage = "An error occured while saving changes.";
         //      angular.element('#warningMess').modal('show');

@@ -5,7 +5,7 @@
                 <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].FORCE_OPERATION_CODE}}">{{vm.vari[0].FORCE_OPERATION_CODE}}</legend>
                 <div class="row margin-btn-rows">
                     <div class="col-md-6">
-                        <label>{{ vm.vari[0].ASSIGNMENTS }}</label>
+                        <label style="float:right">{{ vm.vari[0].ASSIGNMENTS }}</label>
                     </div>
                     <div class="col-md-6 has-feedback">
                         <input type="text" ng-model="vm.domain.selectedListRow.dfltLabelOpCode" class="form-control" ng-change="vm.dataChanged()" ng-disabled="!vm.domain.setScreenAccess()">
@@ -13,7 +13,7 @@
                 </div>
                 <div class="row margin-btn-rows">
                     <div class="col-md-6">
-                        <label>{{ vm.vari[0].REASSIGNMENTS }}</label>
+                        <label style="float:right">{{ vm.vari[0].REASSIGNMENTS }}</label>
                     </div>
                     <div class="col-md-6 has-feedback">
                         <input type="text" ng-model="vm.domain.selectedListRow.dfltReAsgnOpcde" class="form-control" ng-change="vm.dataChanged()" ng-disabled="!vm.domain.setScreenAccess()">
@@ -21,7 +21,7 @@
                 </div>
                 <div class="row margin-btn-rows">
                     <div class="col-md-6">
-                        <label>{{ vm.vari[0].UNASSIGNMENTS }}</label>
+                        <label style="float:right">{{ vm.vari[0].UNASSIGNMENTS }}</label>
                     </div>
                     <div class="col-md-6 has-feedback">
                         <input type="text" ng-model="vm.domain.selectedListRow.dfltUnAsgnOpcde" class="form-control" ng-change="vm.dataChanged()" ng-disabled="!vm.domain.setScreenAccess()">
