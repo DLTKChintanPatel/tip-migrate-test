@@ -142,26 +142,23 @@ catch(Exception e) {
 		try {
 			
 
-			String checkBox = " Checkbox#xpath=//label[normalize-space(text()) ='"+fieldName+"']/..//div[@class='ng-valid dx-checkbox dx-widget ng-not-empty ng-dirty ng-valid-parse ng-touched']";
+			String checkBox = " Checkbox#xpath=//label[normalize-space() ='Active']/..//div[@role='checkbox']";
 			String activeCheckbox = findWebElement(checkBox).getAttribute("aria-checked");
 
 			if (activeCheckbox.equals("false")) {
 				clickOn(checkBox);
+				testStepPassed(""+fieldName+" checkbox is clicked");
+			}
+			else {
+				testStepFailed(""+fieldName+" checkbox is not clicked");
 			}
 
 
 	}
 	catch(Exception e) {
-		String checkBox = " Checkbox#xpath=//label[normalize-space(text()) ='"+fieldName+"']/..//div[@class='ng-pristine ng-untouched ng-valid dx-checkbox dx-checkbox-checked dx-widget ng-not-empty']";
-		String activeCheckbox = findWebElement(checkBox).getAttribute("aria-checked");
-
-		if (activeCheckbox.equals("true")) {
-			testStepInfo("Already Checkbox is checked");
+		testStepFailed("No any "+fieldName+" checkbox is present");
+	}
 		}
-
-
-	}
-	}
 
 	public void clickOnExistingColumn(String id,String headerName, String expectedResult) {
 		String ColumnField = null;
@@ -386,7 +383,7 @@ catch(Exception e) {
 
 	public void verifyCheckboxisIntermediate(String fieldLabel, String optionValues) {
 
-		String checkboxStatus = "CheckBox Value Status#xpath=//label[normalize-space(text()) ='" + fieldLabel + "']/preceding-sibling::div[@aria-checked='" + optionValues + "']";
+		String checkboxStatus = "CheckBox Value Status#xpath=//label[normalize-space(text()) ='" + fieldLabel + "']/preceding-sibling::div[@aria-checked='" + optionValues + "'] | //label[contains(text(),'" + fieldLabel + "')]/preceding-sibling::div[@aria-checked='" + optionValues + "'] ";
 
 		if (isElementDisplayed(checkboxStatus)) {
 			testStepPassed(fieldLabel + " checkbox is defaulting to intermediate option");

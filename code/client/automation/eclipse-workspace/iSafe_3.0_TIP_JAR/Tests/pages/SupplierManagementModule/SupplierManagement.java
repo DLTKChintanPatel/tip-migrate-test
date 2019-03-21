@@ -1,13 +1,17 @@
 	package pages.SupplierManagementModule;
 
 	import java.awt.Checkbox;
-	import java.util.ArrayList;
-	import java.util.List;
+import java.text.DateFormat;
+import java.text.SimpleDateFormat;
+import java.util.ArrayList;
+import java.util.Date;
+import java.util.List;
 
 	import org.openqa.selenium.By;
 	import org.openqa.selenium.By.ByXPath;
 	import org.openqa.selenium.JavascriptExecutor;
-	import org.openqa.selenium.WebElement;
+import org.openqa.selenium.Keys;
+import org.openqa.selenium.WebElement;
 	import org.openqa.selenium.interactions.Actions;
 
 	import baseClass.BaseClass;
@@ -71,7 +75,8 @@
 		public static final String approval_group = "Table header xpath #xpath=//tr[contains(@class,'dx-header-row')]//div[contains(@class,'dx-datagrid')]";
 		public static final String addresssavebutton="Saving the address button #xpath=//div[@id='SMAddressParentId']//button[text()='Save']";
 		public static final String selectAll="Selecting all #xpath=//div[@id='smCommodityGridContainer']//div[contains(@class,' dx-checkbox-indeterminate')]";
-	
+		private static final String supplierInputBox="Supplier Input Box #xpath=//input[@id='supplier']";
+
 		public SupplierManagement(BaseClass obj) {
 			super(obj);
 
@@ -3001,6 +3006,41 @@
 
 			}
 
+	}
+	
+	public void supplierNumber(String supplier) {
+		boolean flag = false;
+		try {
+			DateFormat dateFormat = new SimpleDateFormat("dd/MM/yy/HH:mm:ss");
+			Date date = new Date();
+			
+			String currentDataandTime = dateFormat.format(date);
+			String[] dataandTime = currentDataandTime.split("/");
+			if(isElementDisplayed(supplierInputBox)) {
+				typeIn(supplierInputBox, supplier);
+				for (int index = 0; index < dataandTime.length; index++) {
+					typeIn(supplierInputBox, "_");
+					typeIn(supplierInputBox, dataandTime[index]);
+					flag = true;
+				}
+
+			}
+			else {
+				testStepFailed("No any Supplier field is visible");
+				flag = false;
+			}
+			if(flag = true) {
+				testStepPassed("New supplier is entered in Supplier field");
+			}
+			
+		}
+		catch(Exception e) {
+		
+			testStepFailed(e.getMessage());
+		}
+		
+		
+		
 	}
 
 

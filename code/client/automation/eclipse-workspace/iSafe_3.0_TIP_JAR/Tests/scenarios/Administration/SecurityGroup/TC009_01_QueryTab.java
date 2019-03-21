@@ -54,7 +54,7 @@ public class TC009_01_QueryTab extends ApplicationKeywords{
 		clickOnSideTab("Access Control");
 
 
-		//WR-V-35484-0100.01
+/*		//WR-V-35484-0100.01
 		testStepInfo("WR-V-35484-0100.01");
 		clickOnAccessControlTab("Menu Item Access");
 		accessControl.clickOnExistingGridColumn("Security Group", "SUPERUSER", "tab_identification");
@@ -121,7 +121,7 @@ public class TC009_01_QueryTab extends ApplicationKeywords{
 		clickOnButton("Ok");
 		administration.verifyQueryDataisSameasinListTab("Security Group", newSecurityUser,"acSecurityGroupGridContainer");
 		administration.clickOnTabs("List");
-		verifyRecordIsInserted("Security Group",newSecurityUser, "acSecurityGroupGridContainer");
+		verifyRecordIsInserted("Security Group",newSecurityUser, "acSecurityGroupGridContainer"); 
 		//WR-V-35484-0100.05
 		testStepInfo("WR-V-35484-0100.05");
 		administration.clickOnExistingRow("Security Group", newSecurityUser, "acSecurityGroupGridContainer");
@@ -131,7 +131,7 @@ public class TC009_01_QueryTab extends ApplicationKeywords{
 		administration.enterDatainInputBox("Security Group",newSecurityUser);
 		administration.clickOnActiveCheckbox("Active");
 		clickOnButton("Ok");
-		administration.verifyListRecords("InActive","acSecurityGroupGridContainer");
+		administration.verifyListRecords("InActive","acSecurityGroupGridContainer"); 
 
 		//WR-V-35484-0100.06
 		testStepInfo("WR-V-35484-0100.06");
@@ -174,10 +174,11 @@ public class TC009_01_QueryTab extends ApplicationKeywords{
 		
 		//WR-V-35484-0100.23
 		testStepInfo("WR-V-35484-0100.23");
-		administration.verifyCheckboxHeaderLabel("General");
+		administration.verifyCheckboxHeaderLabel("General"); */
 		
 		//WR-V-35484-0100.24
 		testStepInfo("WR-V-35484-0100.24");
+		clickOnAccessControlTab("Security Group");
 		administration.verifyCheckboxisIntermediate("Allow security group to view / print attachments or Part Numbers", "mixed");
 		
 		//WR-V-35484-0100.25
@@ -236,6 +237,11 @@ public class TC009_01_QueryTab extends ApplicationKeywords{
 
 		//WR-V-35484-0100.08
 		testStepInfo("WR-V-35484-0100.08");
+		clickOnTab("Query");
+		administration.enterDatainInputBox("Security Group",newSecurityUser);
+		administration.clickOnExistingRow("Security Group", newSecurityUser, "acSecurityGroupGridContainer");
+		clickOnConfigurationButton("Delete","pageContent");
+		administration.clickonPopupButton("Are you sure you wish to delete the selected record?", "Yes");
 		clickOnTab("Query");
 		administration.clickOnActiveCheckbox("Active");
 		clickOnButton("Ok");

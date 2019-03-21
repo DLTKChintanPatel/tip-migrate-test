@@ -6039,7 +6039,8 @@ TestEnd();
 
 
 
-private void TestEnd() {		obj.waitTime(1);
+private void TestEnd() {		
+	obj.waitTime(1);
 		if (obj.testFailure) {
 			GenericKeywords.testFailed();
 		}

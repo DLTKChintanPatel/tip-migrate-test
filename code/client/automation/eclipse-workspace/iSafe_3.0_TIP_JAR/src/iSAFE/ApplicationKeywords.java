@@ -235,9 +235,9 @@ public class ApplicationKeywords extends APIKeywords {
 				}
 				else {
 					if (rowData.equals(expectedResult)) {
-						WebElement scrolltoBegining = driver.findElement(By.xpath("//div[@id='"+id+"']//tr[contains(@class,'dx-data-row')][1]//td[1]"));
+						/*WebElement scrolltoBegining = driver.findElement(By.xpath("//div[@id='"+id+"']//tr[contains(@class,'dx-data-row')][1]//td[1]"));
 						((JavascriptExecutor) driver).executeScript("arguments[0].scrollIntoView({behavior: 'instant', block: 'start', inline: 'start'});", scrolltoBegining);
-						 break;
+						 */break;
 					} else {
 						index++;
 					}

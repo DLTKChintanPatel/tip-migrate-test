@@ -30,9 +30,7 @@ clickOnAccessControlTab("LogIn Id");
 accessControl.enterQueryDetails(loginIdFieldName, loginId);
 clickOnButton("Ok");
 */
-
 login("presup1","presup1");
-
 clickOnSideTab("Nonconformance");
 clickOnAccessControlTab("Nonconformance");
 login("presup1","presup1");
