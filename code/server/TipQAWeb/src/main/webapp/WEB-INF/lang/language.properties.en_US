@@ -9518,3 +9518,5 @@ DM_SUBSCRIPTIONS = DM Subscriptions
 DUPLICATE_LOGIN_ID = Duplicate Login Id Exists
 CAN_ONLY_SUB_OWN_LOGIN = Your security is set up so that you may only Subscribe / Unsubscribe your own Login Id
 CERTIFICATE_NUMBER = Certificate Number
+RE-LINK = Re-Link
+DOCUMENT_RE_LINK_WARN = You are about to re-link this Document. Do you wish to move this document from the previous Record? Select Yes to move this Document. Press No to only Copy this Document to the new Record. Press Cancel to cancel the action.
