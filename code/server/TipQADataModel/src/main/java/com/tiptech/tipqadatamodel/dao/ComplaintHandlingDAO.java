@@ -1,4 +1,4 @@
-// LINT_TAG 6B9FE7317896D88952B2D39677B3B948379B028652CC764A03DF3F1B984A50F6
+// LINT_TAG CF3B567C738AB7B0EDBCF190A3158CE34F5AE7ADCD20AB0FC378974620E0D283
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -910,6 +910,17 @@ public class ComplaintHandlingDAO extends BaseDAO {
         return record;
     }
     
+    public ChSerialEvaluation getChSerialEvaluation(long chsn, String aLetter, String sn, String aBusinessUnit) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(ChSerialEvaluation.class);
+        cr.add(Restrictions.eq("chsn", chsn));
+        cr.add(Restrictions.eq("chLetter", aLetter));
+        cr.add(Restrictions.eq("sn", sn));
+        cr.add(Restrictions.eq("businessUnit", aBusinessUnit));
+        ChSerialEvaluation record = (ChSerialEvaluation)cr.uniqueResult();
+        return record;
+    }
+    
     public List<ChSerialProduct> getChSerialProduct(long chsn, String aBusinessUnit) {
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(ChSerialProduct.class);
@@ -989,6 +1000,21 @@ public class ComplaintHandlingDAO extends BaseDAO {
         try {
             session.delete(traceableElement);
 
+            tx.commit();
+            session.close();
+        } catch (Exception e) {
+            tx.rollback();
+            session.close();
+            throw e;
+        }
+    }
+    
+    public void updateChSerialEvaluation(ChSerialEvaluation chSerialEvaluation) throws IllegalAccessException, InvocationTargetException {
+        Session session = sessionFactory.openSession();
+        Transaction tx = session.beginTransaction();
+        tx.setTimeout(10000);
+        try {
+            session.saveOrUpdate(chSerialEvaluation);
             tx.commit();
             session.close();
         } catch (Exception e) {
