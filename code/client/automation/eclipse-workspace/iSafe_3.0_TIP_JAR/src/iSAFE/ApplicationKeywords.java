@@ -1,6 +1,7 @@
 package iSAFE;
 
 import java.io.File;
+
 import java.io.FileInputStream;
 import java.nio.file.Path;
 import java.nio.file.Paths;
@@ -381,7 +382,7 @@ public class ApplicationKeywords extends APIKeywords {
 
 	public void clickOnTab(String tabName) {
 		try {
-			String btn_tabName = "" + tabName + " Tab name#xpath=//a[contains(text(),'" + tabName + "')]";
+			String btn_tabName = "" + tabName + " Tab name#xpath=//a[contains(text(),'"+ tabName +"')]";
 			if(isElementPresent(btn_tabName)) {
 				clickOn(btn_tabName);
 			}

@@ -2898,4 +2898,40 @@ public void deleteYesNov2(String headingXpath)
 	}
 	
 }
+
+
+
+public void enterTextInInternalCont(String fieldName, String value) {
+	try {
+		String textEnter = "" + fieldName + " Tab name#xpath=//label[text()='"+fieldName+"']/parent::div/input";
+		clickOn(textEnter);
+		typeIn(textEnter, value);
+		String txt_value =  driver.findElement(By.xpath("//label[text()='"+fieldName+"']/parent::div/input")).getAttribute("value");
+		if(txt_value.equalsIgnoreCase(value)) {
+			testStepPassed("Successfully verified that the '"+fieldName+"' is editable");
+
+		}else
+		{
+			testStepFailed("Not able to edit '"+fieldName+"' field");
+		}
+	}
+	catch (Exception e) {
+		e.printStackTrace();
+	}
+
+}
+
+public void doubleclickonGrid() {
+
+	String button = "Grid xpaths#xpath=//td[text()='DEFAULT']";
+
+	if (isElementDisplayed(button)) {
+		clickOn(button);
+		clickOn(button);
+		testStepPassed("data double clicked successfully");
+	} else {
+		testStepFailed("not clicked");
+
+	}
+}
 }

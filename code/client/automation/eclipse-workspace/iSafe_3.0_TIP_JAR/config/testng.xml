@@ -143,7 +143,11 @@
         <exclude name="SM_REQN_1652"/>
         <exclude name="SM_REQ_481"/>
         <exclude name="SM_REQ_484"/>
-        <include name="NC_Type_Creation"/>
+        <exclude name="NC_Type_Creation"/>
+        <exclude name="SM_REQN_1587"/>
+        <exclude name="SM_REQ_515"/>
+        <include name="SM_REQN_1553"/>
+        <exclude name="SM_REQ_1489"/>
       </methods>
     </classes>
   </test>
