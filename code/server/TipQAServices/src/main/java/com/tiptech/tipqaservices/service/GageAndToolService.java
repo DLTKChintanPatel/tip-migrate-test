@@ -705,14 +705,14 @@ public class GageAndToolService {
     
     private void updateMemoText(GtMasterRequestDTO req, GtMaster gtMaster) {
         if(req.isIsCommentUpdated()) {
-            long memo = memoService.saveMemo("GT", req.getBusinessUnit(), req.getCommentText(), 0);
+            long memo = memoService.saveMemo("GT", req.getBusinessUnit(), req.getCommentText(), new Long(0));
             gtMaster.setGtMasterMtsn(memo);
             gtMaster.setIsTextRevised("T");
         } else {
             gtMaster.setIsTextRevised("F");
         }
         if(req.isIsCatalogUpdated()) {
-            long memo = memoService.saveMemo("GT", req.getBusinessUnit(), req.getCatalogText(), 0);
+            long memo = memoService.saveMemo("GT", req.getBusinessUnit(), req.getCatalogText(), new Long(0));
             gtMaster.setCatalogMtsn(memo);
         }
     }
