@@ -1,4 +1,4 @@
-// LINT_TAG C030E0590C7B476C59A58C9F453B2988CF5FA7807A278621F204858F6F2F2C2E
+// LINT_TAG F5C66D6452ECA6BCBEEC88728CF9AA25EA53665D286975F9E497804C8A6C6346
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -6,6 +6,10 @@
  */
 package com.tiptech.tipqadatamodel.domain;
 
+import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
+import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
+import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
 import java.util.Date;
 
 /**
@@ -15,6 +19,8 @@ import java.util.Date;
 public class DmProcessReportExt extends DomainBase {
     private String rptHeader;
     private String businessUnit;
+    @JsonSerialize(using=JsonDateSerializer.class)
+    @JsonDeserialize(using=JsonDateDeserializer.class)
     private Date dateRevised;
     private String revisedBy;
 
