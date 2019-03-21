@@ -1,4 +1,4 @@
-// LINT_TAG F2EC607BF60E9F3EE5507CD239867A9B5B9E22C475B775DB3EE330050D6AA0F2
+// LINT_TAG 83DD59B15BEC340487EF9B68BC3E3D335AED9A6D2AC2C0DAC47F9427572573CF
 'use strict';
 
 class Enums {
@@ -145,6 +145,9 @@ class Enums {
 
         this.GT_MASTER_STANDARD_GRID_CONTAINER = 'gtMasterStandardListGridContainer';
         this.GT_MASTER_STANDARD_GENERIC_NAME = 'gtMasterStandardList';
+
+        this.GT_PREVENTIVE_MAINTENANCE_GRID_CONTAINER = 'preventiveMaintenanceGridContainer';
+        this.GT_PREVENTIVE_MAINTENANCE_GENERIC_NAME = 'preventiveMaintenanceList';
 
         //SN
         this.SN_RANGE_GRID_CONTAINER = 'snRangeGridContainer';
