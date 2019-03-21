@@ -9532,5 +9532,6 @@ SN_TRANS_HIST_NOT_FOUND = The record you are trying to update is not found
 TRACEABLE_ELEMENT_TRANSACTION_HISTORY = Traceable Element Transactions History
 TRACEABLE_ELEMENT_STATUS_HISTORY = Traceable Element Status History
 CHANGE_APPROVAL = Change Approval
-PLEASE_ENTER_A_VALID_LOGIN_PASSWORD_COMBINATION = Please enter a valid Login / Password Combination RE-LINK = Re-Link
+PLEASE_ENTER_A_VALID_LOGIN_PASSWORD_COMBINATION = Please enter a valid Login / Password Combination 
+RE-LINK = Re-Link
 DOCUMENT_RE_LINK_WARN = You are about to re-link this Document. Do you wish to move this document from the previous Record? Select Yes to move this Document. Press No to only Copy this Document to the new Record. Press Cancel to cancel the action.
