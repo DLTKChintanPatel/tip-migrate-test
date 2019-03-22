@@ -669,7 +669,7 @@ attachmentBarModule.controller( 'AttachmentBarCtrl', function ( $rootScope, $sco
         if( settings &&
             settings.moduleType &&
             settings.businessUnit &&
-            settings.attachmentGrp) {
+            (settings.attachmentGrp || settings.attachmentGrpList)) {
                 
             var request = {};
 

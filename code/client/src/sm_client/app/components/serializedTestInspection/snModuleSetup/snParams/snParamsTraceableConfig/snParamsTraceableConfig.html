@@ -5,13 +5,13 @@
                 <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].TRACEABLE_CONFIGURATION_MANAGEMENT}}">{{vm.vari[0].TRACEABLE_CONFIGURATION_MANAGEMENT}}</legend>
                 <div class="row margin-btn-rows">
                     <div class="col-md-5 col-sm-6 col-xs-6 ">
-                        <label>{{ vm.vari[0].ACTIVATE_TRACE_ITEM_CONFIGURATION}}</label>
+                        <label style="float:right">{{ vm.vari[0].ACTIVATE_TRACE_ITEM_CONFIGURATION}}</label>
                     </div>
                     <div class="col-md-1 col-sm-6 col-xs-6 ">
                         <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'"  ng-change="vm.dataChanged()" ng-disabled="!vm.domain.setScreenAccess()" ng-model="vm.domain.selectedListRow.activateTraceItemConfig"/>
                     </div>
                     <div class="col-md-5 col-sm-6 col-xs-6 ">
-                        <label>{{ vm.vari[0].LOCK_UPPER_LEVEL_COMMENTS}}</label>
+                        <label style="float:right">{{ vm.vari[0].LOCK_UPPER_LEVEL_COMMENTS}}</label>
                     </div>
                     <div class="col-md-1 col-sm-6 col-xs-6 ">
                         <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'"  ng-change="vm.dataChanged()" ng-disabled="!vm.domain.setScreenAccess()" ng-model="vm.domain.selectedListRow.lockUlConfgCmnt"/>
@@ -19,13 +19,13 @@
                 </div>
                 <div class="row margin-btn-rows">
                     <div class="col-md-5 col-sm-6 col-xs-6 ">
-                        <label>{{ vm.vari[0].USE_LL_TRACEABILITY_CONTROL_IN_DEVICE_HISTORY_EXCEPTION_CHECKING}}</label>
+                        <label style="float:right">{{ vm.vari[0].USE_LL_TRACEABILITY_CONTROL_IN_DEVICE_HISTORY_EXCEPTION_CHECKING}}</label>
                     </div>
                     <div class="col-md-1 col-sm-6 col-xs-6 ">
                         <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'"  ng-change="vm.dataChanged()" ng-disabled="!vm.domain.setScreenAccess()" ng-model="vm.domain.selectedListRow.invokeTraceControlDevice"/>
                     </div>
                     <div class="col-md-5 col-sm-6 col-xs-6 ">
-                        <label>{{ vm.vari[0].LOCK_PART_REVISION}}</label>
+                        <label style="float:right">{{ vm.vari[0].LOCK_PART_REVISION}}</label>
                     </div>
                     <div class="col-md-1 col-sm-6 col-xs-6 ">
                         <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'"  ng-change="vm.dataChanged()" ng-disabled="!vm.domain.setScreenAccess()" ng-model="vm.domain.selectedListRow.lockPartRev"/>
@@ -33,13 +33,13 @@
                 </div>
                 <div class="row margin-btn-rows">
                     <div class="col-md-5 col-sm-6 col-xs-6 ">
-                        <label>{{ vm.vari[0].SUPPRESS_NON_TRACEABLE_ITEMS_WHEN_USING_SN_BOM_DATA}}</label>
+                        <label style="float:right">{{ vm.vari[0].SUPPRESS_NON_TRACEABLE_ITEMS_WHEN_USING_SN_BOM_DATA}}</label>
                     </div>
                     <div class="col-md-1 col-sm-6 col-xs-6 ">
                         <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'"  ng-change="vm.dataChanged()" ng-disabled="!vm.domain.setScreenAccess()" ng-model="vm.domain.selectedListRow.suppressNonTraceItems"/>
                     </div>
                     <div class="col-md-5 col-sm-6 col-xs-6 ">
-                        <label>{{ vm.vari[0].ENABLE_CONFIG_UPDATES_FROM_INSPECTION_TRANSACTION}}</label>
+                        <label style="float:right">{{ vm.vari[0].ENABLE_CONFIG_UPDATES_FROM_INSPECTION_TRANSACTION}}</label>
                     </div>
                     <div class="col-md-1 col-sm-6 col-xs-6 ">
                         <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'"  ng-change="vm.dataChanged()" ng-disabled="!vm.domain.setScreenAccess()" ng-model="vm.domain.selectedListRow.enableConfigUpdate"/>
@@ -47,13 +47,13 @@
                 </div>
                 <div class="row margin-btn-rows">
                     <div class="col-md-5 col-sm-6 col-xs-6 ">
-                        <label>{{ vm.vari[0].INCREMENT_BOM_REVISION_WHEN_MODIFYING_ITEM_MASTER_TRACEABILITY_REQS}}</label>
+                        <label style="float:right">{{ vm.vari[0].INCREMENT_BOM_REVISION_WHEN_MODIFYING_ITEM_MASTER_TRACEABILITY_REQS}}</label>
                     </div>
                     <div class="col-md-1 col-sm-6 col-xs-6 ">
                         <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'"  ng-change="vm.dataChanged()" ng-disabled="!vm.domain.setScreenAccess()" ng-model="vm.domain.selectedListRow.incrementBomRevisionTrace"/>
                     </div>
                     <div class="col-md-5 col-sm-6 col-xs-6 ">
-                        <label>{{ vm.vari[0].IGNORE_TRACE_BY_UID_FLAG_WHEN_VALIDATING_A_TRACEABLE_CONFIG}}</label>
+                        <label style="float:right">{{ vm.vari[0].IGNORE_TRACE_BY_UID_FLAG_WHEN_VALIDATING_A_TRACEABLE_CONFIG}}</label>
                     </div>
                     <div class="col-md-1 col-sm-6 col-xs-6 ">
                         <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'"  ng-change="vm.dataChanged()" ng-disabled="!vm.domain.setScreenAccess()" ng-model="vm.domain.selectedListRow.ignoreTraceByUid"/>
@@ -61,13 +61,13 @@
                 </div>
                 <div class="row margin-btn-rows">
                     <div class="col-md-5 col-sm-6 col-xs-6 ">
-                        <label>{{ vm.vari[0].WHEN_USING_GO_TO_LOWER_LEVEL_RECORD_REQUIRE_BOTH_SERIAL_NUMBER_AND_PART_NUMBER}}</label>
+                        <label style="float:right">{{ vm.vari[0].WHEN_USING_GO_TO_LOWER_LEVEL_RECORD_REQUIRE_BOTH_SERIAL_NUMBER_AND_PART_NUMBER}}</label>
                     </div>
                     <div class="col-md-1 col-sm-6 col-xs-6 ">
                         <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'"  ng-change="vm.dataChanged()" ng-disabled="!vm.domain.setScreenAccess()" ng-model="vm.domain.selectedListRow.requireGotousesSnpn"/>
                     </div>
                     <div class="col-md-5 col-sm-6 col-xs-6 ">
-                        <label>{{ vm.vari[0].ENABLE_LOWER_LEVEL_QA_CONFIRMATION}}</label>
+                        <label style="float:right">{{ vm.vari[0].ENABLE_LOWER_LEVEL_QA_CONFIRMATION}}</label>
                     </div>
                     <div class="col-md-1 col-sm-6 col-xs-6 ">
                         <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'"  ng-change="vm.dataChanged()" ng-disabled="!vm.domain.setScreenAccess()" ng-model="vm.domain.selectedListRow.enableLlQaConfirm"/>
@@ -80,7 +80,7 @@
         <div class="col-md-9 col-sm-12 col-xs-12">
             <div class="row margin-btn-rows">
                 <div class="col-md-11 col-sm-6 col-xs-6">
-                    <label>{{ vm.vari[0].WHEN_UPDATING_ITEM_MASTER_TRACEABILITY_REQUIREMENTS_PROMPT_USER_TO_UPDATE_MATCHING_TRACEABLE_BOM_LL_RECORDS}}</label>
+                    <label style="float:right">{{ vm.vari[0].WHEN_UPDATING_ITEM_MASTER_TRACEABILITY_REQUIREMENTS_PROMPT_USER_TO_UPDATE_MATCHING_TRACEABLE_BOM_LL_RECORDS}}</label>
                 </div>
                 <div class="col-md-1 col-sm-6 col-xs-6 ">
                     <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'"  ng-change="vm.dataChanged()" ng-disabled="!vm.domain.setScreenAccess()" ng-model="vm.domain.selectedListRow.updateBomFromItemMaster"/>
@@ -88,7 +88,7 @@
             </div>
             <div class="row margin-btn-rows">
                 <div class="col-md-11 col-sm-6 col-xs-6">
-                    <label>{{ vm.vari[0].WHEN_APPLYING_A_SERIAL_NUMBER_ASSIGNMENT_AUTO_CREATE_CONFIGURATION_WHERE_THERE_IS_A_RECORD_REQUIRED_BY_ITEM_MASTER}}</label>
+                    <label style="float:right">{{ vm.vari[0].WHEN_APPLYING_A_SERIAL_NUMBER_ASSIGNMENT_AUTO_CREATE_CONFIGURATION_WHERE_THERE_IS_A_RECORD_REQUIRED_BY_ITEM_MASTER}}</label>
                 </div>
                 <div class="col-md-1 col-sm-6 col-xs-6 ">
                     <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'"  ng-change="vm.dataChanged()" ng-disabled="!vm.domain.setScreenAccess()" ng-model="vm.domain.selectedListRow.autoCreateConfiguration"/>
@@ -96,7 +96,7 @@
             </div>
             <div class="row margin-btn-rows">
                 <div class="col-md-11 col-sm-6 col-xs-6">
-                    <label>{{ vm.vari[0].WHEN_CHANGING_OPERATION_CODE_USING_THE_MODIFY_KEY_DATA_SCREEN_UPDATE_THE_OPERATION_CODE_FOR_THE_ENTIRE_TC_CHAIN}}</label>
+                    <label style="float:right">{{ vm.vari[0].WHEN_CHANGING_OPERATION_CODE_USING_THE_MODIFY_KEY_DATA_SCREEN_UPDATE_THE_OPERATION_CODE_FOR_THE_ENTIRE_TC_CHAIN}}</label>
                 </div>
                 <div class="col-md-1 col-sm-6 col-xs-6 ">
                     <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'"  ng-change="vm.dataChanged()" ng-disabled="!vm.domain.setScreenAccess()" ng-model="vm.domain.selectedListRow.updateOpcodeInConfigChain"/>
@@ -104,7 +104,7 @@
             </div>
             <div class="row margin-btn-rows">
                 <div class="col-md-10 col-sm-6 col-xs-6">
-                    <label>{{ vm.vari[0].INVOKE_LL_TRACEABILITY_CONTROL_IN_CM}}</label>
+                    <label style="float:right">{{ vm.vari[0].INVOKE_LL_TRACEABILITY_CONTROL_IN_CM}}</label>
                 </div>
                 <div class="col-md-2 col-sm-6 col-xs-6 ">
                     <select class="form-control" ng-model="vm.domain.selectedListRow.invokeTraceControl" ng-disabled="!vm.domain.setScreenAccess()" ng-change="vm.dataChanged()">
@@ -114,7 +114,7 @@
             </div>
             <div class="row margin-btn-rows">
                 <div class="col-md-10 col-sm-6 col-xs-6">
-                    <label>{{ vm.vari[0].PULL_UPPER_LEVEL_PART_REVISION_FROM_TRACEABLE_BOM_OR_RECEIVER_WO_NEITHER}}</label>
+                    <label style="float:right">{{ vm.vari[0].PULL_UPPER_LEVEL_PART_REVISION_FROM_TRACEABLE_BOM_OR_RECEIVER_WO_NEITHER}}</label>
                 </div>
                 <div class="col-md-2 col-sm-6 col-xs-6 ">
                     <select class="form-control" ng-model="vm.domain.selectedListRow.revFromBomRecv" ng-disabled="!vm.domain.setScreenAccess()" ng-change="vm.dataChanged()">
@@ -124,7 +124,7 @@
             </div>
             <div class="row margin-btn-rows">
                 <div class="col-md-10 col-sm-6 col-xs-6">
-                    <label>{{ vm.vari[0].PULL_LOWER_LEVEL_PART_REVISION_FROM_TRACEABLE_BOM_OR_RECEIVER_WO_NEITHER}}</label>
+                    <label style="float:right">{{ vm.vari[0].PULL_LOWER_LEVEL_PART_REVISION_FROM_TRACEABLE_BOM_OR_RECEIVER_WO_NEITHER}}</label>
                 </div>
                 <div class="col-md-2 col-sm-6 col-xs-6 ">
                     <select class="form-control" ng-model="vm.domain.selectedListRow.lowerRevFromBomRecv" ng-disabled="!vm.domain.setScreenAccess()" ng-change="vm.dataChanged()">
@@ -134,7 +134,7 @@
             </div>
             <div class="row margin-btn-rows">
                 <div class="col-md-10 col-sm-6 col-xs-6">
-                    <label>{{ vm.vari[0].WHEN_COMPLETING_AN_UL_CONFIG_VERIFY_THAT_ALL_LL_CONFIG_ARE_COMPLETE}}</label>
+                    <label style="float:right">{{ vm.vari[0].WHEN_COMPLETING_AN_UL_CONFIG_VERIFY_THAT_ALL_LL_CONFIG_ARE_COMPLETE}}</label>
                 </div>
                 <div class="col-md-2 col-sm-6 col-xs-6 ">
                     <select class="form-control" ng-model="vm.domain.selectedListRow.validateLowerLevelComplete" ng-disabled="!vm.domain.setScreenAccess()" ng-change="vm.dataChanged()">
@@ -144,7 +144,7 @@
             </div>
             <div class="row margin-btn-rows">
                 <div class="col-md-10 col-sm-6 col-xs-6">
-                    <label>{{ vm.vari[0].SUBSTITUTE_VALUE_FOR_PART_REVISION_WHEN_PART_REVISION_IS_NOT_USED_OR_IS_NULL }}</label>
+                    <label style="float:right">{{ vm.vari[0].SUBSTITUTE_VALUE_FOR_PART_REVISION_WHEN_PART_REVISION_IS_NOT_USED_OR_IS_NULL }}</label>
                 </div>
                 <div class="col-md-2 col-sm-6 col-xs-6 ">
                     <input type="text" class="form-control"  ng-change="vm.dataChanged()" ng-disabled="!vm.domain.setScreenAccess()" ng-model="vm.domain.selectedListRow.substPartRev"/>
@@ -152,7 +152,7 @@
             </div>
             <div class="row margin-btn-rows">
                 <div class="col-md-10 col-sm-6 col-xs-6">
-                    <label>{{ vm.vari[0].ACTIVATE_REVISION_DIFF_CHECKING}}</label>
+                    <label style="float:right">{{ vm.vari[0].ACTIVATE_REVISION_DIFF_CHECKING}}</label>
                 </div>
                 <div class="col-md-2 col-sm-6 col-xs-6 ">
                     <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'"  ng-change="vm.dataChanged()" ng-disabled="!vm.domain.setScreenAccess()" ng-model="vm.domain.selectedListRow.activateRevDiffCheck"/>
@@ -164,10 +164,10 @@
                         <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].TRACEABLE_CONFIGURATION_MANAGEMENT}}">{{vm.vari[0].DEFAULT_VALUE_FOR_ALLOW_REVISION_DIFF_FIELD}}</legend>
                         <div class="row margin-btn-rows">
                             <div class="col-md-6">
-                                <input type="radio" value="T" ng-change="vm.dataChanged()" ng-disabled="!vm.domain.setScreenAccess()" ng-model="vm.domain.selectedListRow.checkPartRev"/><label>{{ vm.vari[0].TRUE }}</label>
+                                <input type="radio" value="T" ng-change="vm.dataChanged()" ng-disabled="!vm.domain.setScreenAccess()" ng-model="vm.domain.selectedListRow.defaultAllowRevDiffValue"/><label>{{ vm.vari[0].TRUE }}</label>
                             </div>
                             <div class="col-md-6">
-                                <input type="radio" value="F" ng-change="vm.dataChanged()" ng-disabled="!vm.domain.setScreenAccess()" ng-model="vm.domain.selectedListRow.checkPartRev"/><label>{{ vm.vari[0].FALSE }}</label>
+                                <input type="radio" value="F" ng-change="vm.dataChanged()" ng-disabled="!vm.domain.setScreenAccess()" ng-model="vm.domain.selectedListRow.defaultAllowRevDiffValue"/><label>{{ vm.vari[0].FALSE }}</label>
                             </div>
                         </div>
                     </fieldset>
@@ -179,13 +179,13 @@
                         <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].TRACEABLE_CONFIGURATION_MANAGEMENT}}">{{vm.vari[0].WHEN_UPDATING_THE_TRACEABLE_BOM_LOWER_DESGIN_REVISION_OR_ADDING_A_LL_RECORD_UPDATE_THE_TC_CONFIG}}</legend>
                         <div class="row margin-btn-rows">
                             <div class="col-md-4">
-                                <input type="radio" value="T" ng-change="vm.dataChanged()" ng-disabled="!vm.domain.setScreenAccess()" ng-model="vm.domain.selectedListRow.checkPartRev"/><label>{{ vm.vari[0].DO_NOT_UPDATE_CONFIG }}</label>
+                                <input type="radio" value="D" ng-change="vm.dataChanged()" ng-disabled="!vm.domain.setScreenAccess()" ng-model="vm.domain.selectedListRow.updateConfigFromBom"/><label>{{ vm.vari[0].DO_NOT_UPDATE_CONFIG }}</label>
                             </div>
                             <div class="col-md-4">
-                                <input type="radio" value="F" ng-change="vm.dataChanged()" ng-disabled="!vm.domain.setScreenAccess()" ng-model="vm.domain.selectedListRow.checkPartRev"/><label>{{ vm.vari[0].UPDATE_CONFIG_WITHOUT_PROMPT }}</label>
+                                <input type="radio" value="U" ng-change="vm.dataChanged()" ng-disabled="!vm.domain.setScreenAccess()" ng-model="vm.domain.selectedListRow.updateConfigFromBom"/><label>{{ vm.vari[0].UPDATE_CONFIG_WITHOUT_PROMPT }}</label>
                             </div>
                             <div class="col-md-4">
-                                <input type="radio" value="F" ng-change="vm.dataChanged()" ng-disabled="!vm.domain.setScreenAccess()" ng-model="vm.domain.selectedListRow.checkPartRev"/><label>{{ vm.vari[0].UPDATE_CONFIG_WITH_PROMPTING}}</label>
+                                <input type="radio" value="P" ng-change="vm.dataChanged()" ng-disabled="!vm.domain.setScreenAccess()" ng-model="vm.domain.selectedListRow.updateConfigFromBom"/><label>{{ vm.vari[0].UPDATE_CONFIG_WITH_PROMPTING}}</label>
                             </div>
                         </div>
                     </fieldset>
@@ -193,7 +193,7 @@
             </div>
             <div class="row margin-btn-rows">
                 <div class="col-md-offset-4 col-md-6 col-sm-6 col-xs-6 ">
-                   <label>{{ vm.vari[0].DEFAULT_OPERATION_CODE_FOR_A_NEW_TC }}</label>
+                   <label style="float:right">{{ vm.vari[0].DEFAULT_OPERATION_CODE_FOR_A_NEW_TC }}</label>
                 </div>
                 <div class=" col-md-2 col-sm-6 col-xs-6 has-feedback">
                     <input type="text" class="form-control" ng-change="vm.dataChanged()" ng-disabled="!vm.domain.setScreenAccess()" ng-model="vm.domain.selectedListRow.defaultOpcodeConfig"><span ng-click="vm.domain.setScreenAccess() && vm.openOperationFindFormModal()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>

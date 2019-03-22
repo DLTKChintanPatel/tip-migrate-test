@@ -1,4 +1,4 @@
-// LINT_TAG 9330917EFE842E0C78DCEC201BBC16FDD029A4370F1C529A4509E143CEA454CF
+// LINT_TAG 4F56A72F6B2FB64D15F0288A948C158ABA91D6460CCC1BAFED53834746450164
 'use strict';
 import $log from 'hlog';
 import GTMasterController from '../gtMaster.controller'
@@ -45,7 +45,7 @@ class GTMasterCalibrationController extends GTMasterController {
                 self.goingToStateWithoutSaving = self.getGoingToState();
                 $log.info("goingtostate=", self.getGoingToState());
                 if ((self.getGoingToState() == "app.gtmaster.gtmasteridentification") || 
-                    (self.getGoingToState() == "app.gtmaster.gtmastercalibration")) {
+                    (self.getGoingToState() == "app.gtmaster.gtmasterpropertyrecord")) {
                     //Allow user to navigate                    
                 } else {
                     event.preventDefault();
@@ -328,10 +328,8 @@ class GTMasterCalibrationController extends GTMasterController {
     }
 
     enableDisableFields() {
-        this.setElementState("fedSupplyClass", "F", this.gtType.fedSupplyClassValidate, "F");
-        this.setElementState("fedSupplyCode", "F", this.gtType.fedSupplyCodeValidate, "F");
-        this.setElementState("owningContract", this.gtType.editContract, this.gtType.contractValidate, "F");
-        this.setElementState("toolClass", "F", this.gtType.toolClassValidate, "F");
+        this.setElementState("commRefNum", "F", this.gtType.procedureValidate, "F");
+        this.setElementState("toolFamily", "F", this.gtType.toolFamilyValidate, "F");
     }
 
     /**Prepare for Ch Type setup. This function will be called only if user is coming from CH Type setup */
@@ -425,7 +423,7 @@ class GTMasterCalibrationController extends GTMasterController {
                 "drawRedBorder": false,
                 "isReadOnly": false,
                 "dataSourceName": "domain.gtMaster",
-                "bindValue": "frequency",
+                "bindValue": "origFrequency",
                 "ngChangeEventName": "dataModified"
             },
             {
@@ -474,14 +472,14 @@ class GTMasterCalibrationController extends GTMasterController {
                 "ngChangeEventName": "dataModified"
             },
             {
-                "id": "toolNumUses",
+                "id": "totalNumUses",
                 "elementType": "number",
                 "displayLabelID": "TOTALUSES_TO_DATE",
                 "isVisible": true,
                 "drawRedBorder": false,
                 "isReadOnly": false,
                 "dataSourceName": "domain.gtMaster",
-                "bindValue": "toolNumUses",
+                "bindValue": "totalNumUses",
                 "ngChangeEventName": "dataModified"
             },
             {
@@ -507,17 +505,6 @@ class GTMasterCalibrationController extends GTMasterController {
                 "ngChangeEventName": "dataModified"
             },
             {
-                "id": "useAsFreqAdj",
-                "elementType": "date",
-                "displayLabelID": "USE_AS_AUTOMATIC_FREQUENCY_ADJUSTMENT",
-                "isVisible": true,
-                "drawRedBorder": false,
-                "isReadOnly": false,
-                "dataSourceName": "domain.gtMaster",
-                "bindValue": "useAsFreqAdj",
-                "ngChangeEventName": "dataModified"
-            },
-            {
                 "id": "vnumber",
                 "elementType": "searchableinput",
                 "displayLabelID": "CALIBRATION_SUPPLIER",
@@ -526,7 +513,7 @@ class GTMasterCalibrationController extends GTMasterController {
                 "isReadOnly": false,
                 "dataSourceName": "domain.gtMaster",
                 "bindValue": "vnumber",
-                "ngChangeEventName": "dataModified",
+                "ngChangeEventName": "supplierUpdated",
                 "ngClickEventName" : "openSupplierFindForm"
             }, 
             {
@@ -537,6 +524,7 @@ class GTMasterCalibrationController extends GTMasterController {
                 "drawRedBorder": false,
                 "isReadOnly": false,
                 "dataSourceName": "domain.gtMaster",
+                "dropdownselection" : this.siteCodeList,
                 "bindValue": "siteCode",
                 "ngChangeEventName": "dataModified"
             }, 
@@ -574,7 +562,18 @@ class GTMasterCalibrationController extends GTMasterController {
                 "dropdownselection" : this.passFailList,
                 "bindValue": "passFail",
                 "ngChangeEventName": "dataModified"
-            }
+            },
+            {
+                "id": "useAsFreqAdj",
+                "elementType": "checkbox",
+                "displayLabelID": "USE_AS_AUTOMATIC_FREQUENCY_ADJUSTMENT",
+                "isVisible": true,
+                "drawRedBorder": false,
+                "isReadOnly": false,
+                "dataSourceName": "domain.gtMaster",
+                "bindValue": "useAsFreqAdj",
+                "ngChangeEventName": "dataModified"
+            },
         ];
 
     }
@@ -600,7 +599,6 @@ class GTMasterCalibrationController extends GTMasterController {
         this.domain.gtMaster.lastCalDate = this.frmtDateToDate(this.domain.gtMaster.lastCalDate);
         this.domain.gtMaster.calDueDate = this.frmtDateToDate(this.domain.gtMaster.calDueDate);
         this.domain.gtMaster.freqChangeDate = this.frmtDateToDate(this.domain.gtMaster.freqChangeDate);
-        this.domain.gtMaster.useAsFreqAdj = this.frmtDateToDate(this.domain.gtMaster.useAsFreqAdj);
     }
 
     populateCodes() {
@@ -732,6 +730,7 @@ class GTMasterCalibrationController extends GTMasterController {
 
     procedureCodeFindFormGridClickOK(selectedRow) {
         this.domain.gtMaster.commRefNum = selectedRow[0].commRefNum;
+        this.dataModified();
         angular.element('#ProcedureCodeQuery').modal('hide');
     }
 
@@ -742,6 +741,7 @@ class GTMasterCalibrationController extends GTMasterController {
 
     assetFamilyFindFormGridClickOK(selectedRow) {
         this.domain.gtMaster.toolFamily = selectedRow[0].toolFamily;
+        this.dataModified();
         angular.element('#assetFamilyQuery').modal('hide');
     }
 
@@ -752,9 +752,35 @@ class GTMasterCalibrationController extends GTMasterController {
 
     supplierFindFormGridClickOK(selectedRow) {
         if (selectedRow != null) {
-            this.domain.gtMaster.vnumber = selectedRow[0].supplierNumber;
+            this.domain.gtMaster.vnumber = selectedRow.supplierNumber;
+            this.supplierUpdated();
         }
         angular.element('#supplierQuery').modal('hide');
+    }
+
+    supplierUpdated() {
+        this.dataModified();
+        this.updateSiteCode();
+    }
+
+    updateSiteCode() {
+        if(this.domain.gtMaster && this.domain.gtMaster.vnumber) {
+            this.siteCodeList = [];
+            this.validateSupplierAndGetSiteCodes();
+        }
+    }
+
+    validateSupplierAndGetSiteCodes() {
+        let params = {
+            "businessUnit": this.userData.businessUnit,
+            "supplier": this.domain.gtMaster.vnumber
+        };
+        this.dataService.getSupplierName(params).then(data => {
+            this.siteCodeList = data.data.siteCodeList ? data.data.siteCodeList : [];
+            if (this.siteCodeList && this.domain.gtMaster.siteCode && this.siteCodeList.indexOf(this.domain.gtMaster.siteCode) < 0) {
+                this.domain.gtMaster.siteCode = "";
+            }
+        });
     }
 }
 

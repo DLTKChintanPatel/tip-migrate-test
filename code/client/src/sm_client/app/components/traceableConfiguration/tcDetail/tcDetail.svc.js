@@ -1636,6 +1636,7 @@ class tcDetailService {
             'llcustText',
             'totalQuantity',
             'lowerLevelComments',
+            'stepOrder'
         ];
         let rowCopy = this.cloneFields( row, fields );
         rowCopy.isDeleted = isDeleted;
@@ -1991,6 +1992,11 @@ class tcDetailService {
         }
         if ( e.newData.llRefDesignator || e.newData.llRefDesignator === "" && e.oldData.llRefDesignator !== "" ) {
             e.newData.llRefDesignator = angular.uppercase( e.newData.llRefDesignator );
+            if ( !e.oldData.isInserted ) {
+                e.oldData.isModified = true;
+            }
+        }
+        if ( e.newData.stepOrder || e.newData.stepOrder === "" && e.oldData.stepOrder !== "" ) {
             if ( !e.oldData.isInserted ) {
                 e.oldData.isModified = true;
             }

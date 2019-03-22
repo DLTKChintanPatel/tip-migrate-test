@@ -15,6 +15,8 @@ import snParamsTraceableConfig from './snParamsTraceableConfig/snParamsTraceable
 import snParamsOperationRoutes from './snParamsOperationRoutes/snParamsOperationRoutes.js';
 import snParamsComments from './snParamsComments/snParamsComments.js';
 import snParamsTestInspection from './snParamsTestInspection/snParamsTestInspection.js';
+import snParamsDeviceAppr from './snParamsDeviceAppr/snParamsDeviceAppr.js';
+
 
 let snParams = angular.module( 'app.snparams', [
     'ui.router',
@@ -25,7 +27,8 @@ let snParams = angular.module( 'app.snparams', [
     snParamsTraceableConfig.name,
     snParamsOperationRoutes.name,
     snParamsComments.name,
-    snParamsTestInspection.name
+    snParamsTestInspection.name,
+    snParamsDeviceAppr.name
     
 ] )
     .config( ( $stateProvider, $urlRouterProvider )=>{

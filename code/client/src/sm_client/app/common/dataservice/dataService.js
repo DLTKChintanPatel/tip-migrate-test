@@ -1,4 +1,4 @@
-// LINT_TAG 8A0987FFDE90BD35142A5E28095190783582BD66DE152053E772999865F72D6F
+// LINT_TAG 1AF61FB99D57191BE15638808AC52C2DB06D9DC0F894A4FDD92312CB0993915A
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -2468,6 +2468,12 @@ class DataService {
 
     saveChEvaluation(params) {
         return this.doPut('ch/saveEvaluation', params);
+    }
+
+    saveAndCleanupCh(params, cleanup) {
+        if (cleanup) {
+            return this.doSyncPut('ch/cleanup', params);
+        }
     }
 
     // sortNcApprovals(params) {

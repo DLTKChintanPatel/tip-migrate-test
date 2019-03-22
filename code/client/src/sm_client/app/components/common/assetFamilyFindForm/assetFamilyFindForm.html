@@ -1,9 +1,9 @@
-<!-- work center Find Form -->
+<!-- Asset Family Find Form -->
 <div class="modal" id="assetFamilyQuery" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
     <div class="modal-dialog" role="document" style="margin-top: 90px;">
         <div class="modal-content">
             <div class="modal-header">
-                <h5 class="modal-title text-center">{{vm.vari[0].FIND_WORK_CENTER}}</h5>
+                <h5 class="modal-title text-center">{{vm.vari[0].FIND_ASSET_FAMILY}}</h5>
             </div>
             <div class="modal-body">
                 <ul class="nav nav-tabs" role="tablist">
@@ -29,15 +29,15 @@
                     </br>
                     <div class="row">
                         <div class="col-sm-3">
-                            <label for="workCenter">{{vm.vari[0].WORK_CENTER}}</label>
+                            <label for="assetFamily">{{vm.vari[0].ASSET_FAMILY}}</label>
                         </div>
                         <div class="col-sm-9">
-                            <input type="text" class="form-control input-sm " ng-model="vm.findForm.workCenter" />
+                            <input type="text" class="form-control input-sm " ng-model="vm.findForm.assetFamily" />
                         </div>
                     </div> 
                     <div class="row">
                         <div class="col-sm-3">
-                            <label for="workCenter">{{vm.vari[0].DESCRIPTION}}</label>
+                            <label for="description">{{vm.vari[0].DESCRIPTION}}</label>
                         </div>
                         <div class="col-sm-9">
                             <input type="text" class="form-control input-sm " ng-model="vm.findForm.description" />
@@ -47,13 +47,13 @@
                 <div id="findAssetFamilyQueryResult" class="tabcontent white-bk">
                     <div class="row margin-btn-rows">
                         <div class="col-sm-offset-8 col-sm-4">
-                            <button class="btn btn-default " type="button" data-dismiss="modal" ng-click="vm.workCenterGridClickCancel()" ng-attr-title="{{vm.vari[0].CANCEL }}"><div class="fixed-length" style="width: 60px;">{{vm.vari[0].CANCEL }} </div></button>                
-                            <button type="button" class="btn btn-primary" data-dismiss="modal" ng-click="vm.workCenterGridClickOK()" ng-attr-title="{{vm.vari[0].OK }}"><div class="fixed-length" style="width: 30px;">{{vm.vari[0].OK }}</div></button>                            
+                            <button class="btn btn-default " type="button" data-dismiss="modal" ng-click="vm.assetFamilyGridClickCancel()" ng-attr-title="{{vm.vari[0].CANCEL }}"><div class="fixed-length" style="width: 60px;">{{vm.vari[0].CANCEL }} </div></button>                
+                            <button type="button" class="btn btn-primary" data-dismiss="modal" ng-click="vm.clickAssetFamilyOkFunction()" ng-attr-title="{{vm.vari[0].OK }}"><div class="fixed-length" style="width: 30px;">{{vm.vari[0].OK }}</div></button>                            
                         </div>
                     </div>
                     <div class="row margin-btn-rows">
                         <div class="col-sm-12">
-                            <tipgrid gridcontainer="vm.workCenterListGridContainer" gridconfig="vm.workCenterListGridConfig" results="vm.workCenterListGridData"></tipgrid>
+                            <tipgrid gridcontainer="vm.assetFamilyListGridContainer" gridconfig="vm.assetFamilyListGridConfig" results="vm.assetFamilyListGridData"></tipgrid>
                         </div>
                     </div>
                 </div>
