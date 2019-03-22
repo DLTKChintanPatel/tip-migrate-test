@@ -1,21 +1,9 @@
-// LINT_TAG 978E9AD0DF47BDA6141DB85FC268480082FC6C04A936DD865B1D021FE32979DB
+// LINT_TAG 98D46CA42187CEF9394D7E062862F612C5FCC055BF5C401EFEC1344A5411FDC4
 'use strict';
 
 class DmAssociatedChildDocumentService {
     constructor(dataService) {
         this.dataService = dataService;
-    }
-
-    getCaTypeApprGroupRelList(params) {
-        return this.dataService.getCaTypeApprGroupRelList(params).then(result => result.data);
-    }
-
-    updateSaveCaApprGroupRelRecord(params) {
-        return this.dataService.updateSaveCaApprGroupRelRecord(params).then(result => result.data);
-    }
-
-    deleteCaTypeApprGroupRelRecord(params) {
-        return this.dataService.deleteCaTypeApprGroupRelRecord(params).then(result => result.data);
     }
 
     dateToFrmtDate(dateObj) {

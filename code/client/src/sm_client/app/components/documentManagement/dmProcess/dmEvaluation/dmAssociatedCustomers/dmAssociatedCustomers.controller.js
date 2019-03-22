@@ -1,4 +1,4 @@
-// LINT_TAG EC6A14F1D8307AE941FB9AB6D4F5D758E0BBB8F240E95296B1CBEFF0C0DD41AB
+// LINT_TAG 3DBF101F2D54E452F62CC6DF7B466048A1C226C763CE78FF7018113B5C17B40E
 'use strict';
 import $log from 'hlog';
 //import dmProcessController from '../../dmProcess.controller';
@@ -21,20 +21,20 @@ class DmAssociatedCustomersController extends dmEvaluationController {
         this.location = $location;
         this.$state = $state;
         this.$compile = $compile;
+        this.messageDialogBoxService = messageDialogBoxService;
         this.dmAssociatedCustomersService = dmAssociatedCustomersService;
         this.parentScope = $scope.$parent.$parent;
         let self = this;
         this.gridData = [];
         this.isCreatingNewRelation = false;
         this.domain.relationDataEdited = false;
-        this.domain.relationDataEdited1 = false;
         this.selectedRelationIndex = 0;
         this.selectedRelation = {};
         this.selectMultipleRelation = false;
         this.dataService = dataService;
         //this.userData = this.dataService.getUser().getUserData();
         this.gridContainer = "dmAssociatedCustomers";
-        if(this.userData.menuAccessMap.CAfrmCaTaskPlanTemplates160 && this.userData.menuAccessMap.CAfrmCaTaskPlanTemplates160.accessType == 'E') {
+        if(this.userData.menuAccessMap.DMtsEvaluation659 && this.userData.menuAccessMap.DMtsEvaluation659.accessType == 'E' && this.domain.dmData && this.domain.dmData.dmRecord && this.domain.dmData.dmRecord.dmStatus === "WE") {
             this.relationIsScreenReadOnly = false;
         } else {
             this.relationIsScreenReadOnly = true;
@@ -45,32 +45,9 @@ class DmAssociatedCustomersController extends dmEvaluationController {
         this.loadGridData();
     }
 
-    // loadGridData() {
-    //     this.gridConfig = this.getGridConfig();
-    //     if(this.domain.currentSelectedRecord && this.domain.currentSelectedRecord.type) {
-    //         let params = {
-    //             dmDocumentPk: this.domain.dmData.dmRecord.dmDocumentPk,
-    //             //businessUnit: this.userData.businessUnit
-    //         }
-
-    //         this.dmAssociatedCustomersService.getAssoCustList(params).then(data => {
-    //             if(data.message) {
-    //                 let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
-    //                 this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
-    //             } else {
-    //                 if(data!= null) {
-    //                     this.gridData = data;
-    //                 } else {
-    //                     this.gridData = [];
-    //                 }
-    //             }
-    //         })
-    //     }
-    // }
-
     loadGridData() {
         this.gridConfig = this.getGridConfig();
-        if(this.domain.dmData.customers){
+        if(this.domain.dmData.customers && this.domain.dmData.customers.length > 0){
             this.gridData = this.domain.dmData.customers;
         }
     }
@@ -78,7 +55,7 @@ class DmAssociatedCustomersController extends dmEvaluationController {
     getGridConfig() {
         let self = this;
         let gridConfig = new GridController().getGridDefaultConfig();
-        gridConfig.columns = self.dmAssociatedCustomersService.getGridColumns(this.vari[0]);
+        gridConfig.columns = self.getGridColumns(this.vari[0]);
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.editing = {
@@ -222,7 +199,6 @@ class DmAssociatedCustomersController extends dmEvaluationController {
         this.gridData[this.selectedRelationIndex].dateModified=this.dateToFrmtDate(this.todayDate);
         this.gridData[this.selectedRelationIndex].whoModified=this.userData.loginID;
         this.domain.relationDataEdited = true;
-        this.domain.relationDataEdited1 = false;
     }
     openGridTaskPlanTemplateFindForm(index) {
         this.selectMultipleRelation = false;
@@ -242,7 +218,6 @@ class DmAssociatedCustomersController extends dmEvaluationController {
     addRelation() {
         this.isCreatingNewRelation = true;
         this.domain.relationDataEdited = false;
-        this.domain.relationDataEdited1 = true;
         let newRelation = {
             dmDocumentPk: null, 
             customerNumber: null,
@@ -306,14 +281,14 @@ class DmAssociatedCustomersController extends dmEvaluationController {
                 dmCustomerRelList:angular.copy(dataToSave)
             };
             if(params.dmDocumentPk>0){
-                this.dmAssociatedCustomersService.updateSaveAssoCustRecord(params).then(data => {
-                    if(data.message) {
-                        let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
+                this.dataService.updateSaveAssoCustRecord(params).then(data => {
+                    if(data.data.message) {
+                        let warningMessage = this.vari[0][data.data.message] ? this.vari[0][data.data.message] : data.data.message;
                         this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                     } else {
                         let index = this.gridData.indexOf(this.selectedRelation);
                         if(index != -1) {
-                            this.gridData[index] = data.caTypeTaskPlanTempRelRecord;
+                            this.gridData[index] = data.data.caTypeTaskPlanTempRelRecord;
                         }
                         this.isCreatingNewRelation = false;
                         this.domain.relationDataEdited = false;
@@ -353,9 +328,9 @@ class DmAssociatedCustomersController extends dmEvaluationController {
                 dateModified:this.dateToFrmtDate(this.todayDate)
         }
 
-        this.dmAssociatedCustomersService.deleteAssoCustRecord(params).then(data => {
+        this.dataService.deleteAssoCustRecord(params).then(data => {
             if(data.message) {
-                let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
+                let warningMessage = this.vari[0][data.data.message] ? this.vari[0][data.data.message] : data.data.message;
                 this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
                 this.removeFromRelationGrid();
@@ -382,6 +357,92 @@ class DmAssociatedCustomersController extends dmEvaluationController {
                 }
             }
         }
+    }
+
+    getGridColumns(lang) {
+        let columns = [
+            {
+                alignment: 'center',
+                dataField: 'customerNumber',
+                caption: lang.CUSTOMER,
+                allowEditing: false,
+                cssClass:     'readonly'
+            },
+            {
+                alignment: 'center',
+                dataField: 'customerName',
+                caption: lang.CUSTOMER_NAME,
+                allowEditing: false,
+                cssClass:     'readonly'
+            },
+            {
+                alignment: 'center',
+                dataField: 'siteId',
+                caption: lang.SITE_ID,
+                allowEditing: false,
+                cssClass:     'readonly'
+            },
+            {
+                alignment: 'center',
+                dataField: 'institution',
+                caption: lang.INSTITUTION,
+                allowEditing: false,
+                cssClass:     'readonly'
+            },
+            {
+                alignment: 'center',
+                dataField: 'state',
+                caption: lang.STATE,
+                allowEditing: false,
+                cssClass:     'readonly'
+            },
+            {
+                alignment: 'center',
+                dataField: 'address1',
+                caption: lang.ADDRESS_LINE_1,
+                allowEditing: false,
+                cssClass:     'readonly'
+            },
+            {
+                alignment: 'center',
+                dataField: 'address2',
+                caption: lang.ADDRESS_LINE_2,
+                allowEditing: false,
+                cssClass:     'readonly'
+            },
+            {
+                alignment: 'center',
+                dataField: 'address3',
+                caption: lang.ADDRESS_LINE_3,
+                allowEditing: false,
+                cssClass:     'readonly'
+            },
+            {
+                alignment: 'center',
+                dataField: 'address4',
+                caption: lang.ADDRESS_LINE_4,
+                allowEditing: false,
+                cssClass:     'readonly'
+            },
+            {
+                alignment: 'center',
+                dataField: 'dateModified',
+                caption: lang.DATE_REVISED,
+                allowEditing: false,
+                cssClass:     'readonly',
+                // calculateCellValue: function (data) {
+                //     return self.dateToFrmtDate(data.dateModified);
+                // }
+            },
+            {
+                alignment: 'center',
+                dataField: 'whoModified',
+                caption: lang.REVISED_BY,
+                allowEditing: false,
+                cssClass:     'readonly'
+            }
+        ]
+        return columns;
     }
 }
 

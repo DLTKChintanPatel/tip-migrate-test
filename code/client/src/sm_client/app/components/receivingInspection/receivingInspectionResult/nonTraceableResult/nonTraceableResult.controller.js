@@ -1,4 +1,4 @@
-// LINT_TAG 2B153AAB19BEAFB92FA65DAC4E3AF2CF23123AFDF079C983D07B7745292EAB9E
+// LINT_TAG 1F85ECF1C9DC7355BB85CDE3C5F4132E33C090FA2A9839524223A890C862B7C5
 'use strict';
 import $log from 'hlog';
 import RIResultController from '../RIResult.controller'
@@ -484,7 +484,8 @@ class NonTraceableResultController extends RIResultController {
     }
 
     acceptAllOpenComplete() {
-        this.quantities.qtyAcceptedNew += this.domain.quantities.qtyOpenNew;
+        this.quantities.qtyAcceptedNew += this.quantities.qtyOpenNew;
+        this.quantities.qtyAcceptedChanged += this.quantities.qtyOpenNew;
         this.quantities.qtyOpenNew = 0;
         this.applyAndComplete();
     }

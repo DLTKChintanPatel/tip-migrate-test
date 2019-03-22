@@ -1,4 +1,4 @@
-// LINT_TAG E026392C79DA01EB207E34733202BF6A56255783533466BB16AE9587A1234B40
+// LINT_TAG DBE08409175B7BA774D6F23FEA10BCDBA5E5534A28806A70601953D34060BF0D
 'use strict';
 import $log from 'hlog';
 //import dmProcessController from '../../dmProcess.controller';
@@ -20,7 +20,7 @@ class DmAssociatedSuppliersController extends dmEvaluationController {
         $log.info("dmAssociatedSuppliersService: ", dmAssociatedSuppliersService);
         this.parentScope = $scope.$parent.$parent;
         this.messageDialogBoxService = messageDialogBoxService;
-        this.gridData = {};
+        this.gridData = [];
         this.domain = dmprocessdomain;
         this.isCreatingNewRelation = false;
         this.domain.relationDataEdited = false;
@@ -33,7 +33,7 @@ class DmAssociatedSuppliersController extends dmEvaluationController {
         this.gridContainer = "dmAssociatedSuppliers";
         this.gridConfig = this.getAssoSuppliersGridConfig();
 
-        if (this.userData.menuAccessMap.CAfrmCaTypeToCategory160 && this.userData.menuAccessMap.CAfrmCaTypeToCategory160.accessType == 'E') {
+        if(this.userData.menuAccessMap.DMtsEvaluation659 && this.userData.menuAccessMap.DMtsEvaluation659.accessType == 'E' && this.domain.dmData && this.domain.dmData.dmRecord && this.domain.dmData.dmRecord.dmStatus === "WE") {
             this.relationIsScreenReadOnly = false;
         } else {
             this.relationIsScreenReadOnly = true;
@@ -48,32 +48,8 @@ class DmAssociatedSuppliersController extends dmEvaluationController {
         }); 
     }
 
-    // loadGridData() {
-    //     this.gridConfig = this.getAssoSuppliersGridConfig();
-    //     //if(this.domain.currentSelectedRecord && this.domain.currentSelectedRecord.type) {
-    //         let params = {
-    //             //type: this.domain.currentSelectedRecord.type,
-    //             dmsn:this.domain.dmData.dmRecord.dmsn,
-    //             businessUnit: this.userData.businessUnit
-    //         };
-
-    //         this.getdmAssociateRelList(params).then(data => {
-    //             if(data.message) {
-    //                 let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
-    //                 this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
-    //             } else {
-    //                 if(data != null) {
-    //                     this.gridData = data;
-    //                 } else {
-    //                     this.gridData = [];
-    //                 }
-    //             }
-    //         })
-    //     //}
-    // }
-
     loadGridData() {
-        if (this.domain.dmData.suppliers) {
+        if (this.domain.dmData.suppliers && this.domain.dmData.suppliers.length > 0) {
             this.gridData = this.domain.dmData.suppliers;
         }
     }
@@ -411,6 +387,7 @@ class DmAssociatedSuppliersController extends dmEvaluationController {
         ]
         return columns;
     }
+  
 }
 
 export default DmAssociatedSuppliersController;
