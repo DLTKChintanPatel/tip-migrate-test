@@ -27,10 +27,12 @@ import  LocationFindForm from '../../../../common/locationFindForm/locationFindF
 import  AuditFindForm from '../../../../common/auditFindForm/auditFindForm';
 import  ReceiverFindForm from '../../../../common/receiverFindForm/receiverFindForm';
 import  PoNumberFindForm from '../../../../common/poNumberFindForm/poNumberFindForm';
+import  LinkedNcCreationPrompt from '../../../../common/linkedNcCreationPrompt/linkedNcCreationPrompt';
+
 let dmParentDocument = angular.module('dmparentdocument', [
     'ui.router','dx','ngSanitize','app.common', 'grid','partnumberfindform', 'adminuidrawer', 'tipqauicomponent', 'customerfindform', 'supplierfindform', 'projectfindform', 'contractfindform', 'programfindform',
      ,FactoryFindForm.name, DepartmentFindForm.name, loginidfindform.name, opendmcategoryFindForm.name, openkeywordFindForm.name, ProductGroupFindForm.name, ProductSubGroupFindForm.name, LocationFindForm.name,
-     AuditFindForm.name, ReceiverFindForm.name, PoNumberFindForm.name,
+     AuditFindForm.name, ReceiverFindForm.name, PoNumberFindForm.name, LinkedNcCreationPrompt.name,
 ])
     .config(($stateProvider, $urlRouterProvider)=>{
         $urlRouterProvider.otherwise('/');
