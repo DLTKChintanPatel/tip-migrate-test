@@ -46,16 +46,16 @@
         <property name="appliesToOperation" type="string">
             <column name="APPLIES_TO_OPERATION" length="1" not-null="true" />
         </property>
-        <property name="appliesToNc" type="string">
+        <property name="appliesToNC" type="string">
             <column name="APPLIES_TO_NC" length="1" not-null="true" />
         </property>
-        <property name="appliesToRi" type="string">
+        <property name="appliesToRI" type="string">
             <column name="APPLIES_TO_RI" length="1" not-null="true" />
         </property>
-        <property name="appliesToIp" type="string">
+        <property name="appliesToIP" type="string">
             <column name="APPLIES_TO_IP" length="1"  />
         </property>
-        <property name="appliesToCh" type="string">
+        <property name="appliesToCH" type="string">
             <column name="APPLIES_TO_CH" length="1" not-null="true" />
         </property>
     </class>
