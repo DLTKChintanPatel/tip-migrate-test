@@ -13,7 +13,9 @@ public class SM_REQN_1779 extends ApplicationKeywords{
 	AccessControl accessControl;
 	Login_Logout login_logout;
 	Administration administration;
+	SupplierMaster supplierMaster;
 	SupplierManagement supplierManagement;
+
 	public SM_REQN_1779(BaseClass obj) 
 	{
 		super(obj);
@@ -24,6 +26,8 @@ public class SM_REQN_1779 extends ApplicationKeywords{
 	{
 		obj.driver = driver;
 		accessControl = new AccessControl(obj);
+		supplierMaster = new SupplierMaster(obj);
+		supplierManagement=new SupplierManagement(obj);
 		supplierManagement = new SupplierManagement(obj);
 		administration=new Administration(obj);
 		String loginIdFieldName = retrieve("LoginIdFieldName");
@@ -39,6 +43,8 @@ public class SM_REQN_1779 extends ApplicationKeywords{
 		accessControl.clickOnExistingGridColumn("Security Group", "SUPERUSER", "tab_identification");
 		accessControl.selectDropdownMenuItemAccessValue("SR");
 		clickOnTab("Menu Item Access");
+		//administration.clickonMenuItemAccessDropdownIcon("Access Type","Security Group","tab_identification","Form");
+		administration.clickonMenuItemAccessDropdownOption("Access Type", dropdownOption);
 		supplierManagement.clickonAccessDropdownOption(dropdownOption);
 		clickOnButton("Default All");
 		clickOnAccessControlButton("Save","tab_identification");
@@ -55,15 +61,8 @@ public class SM_REQN_1779 extends ApplicationKeywords{
 		supplierManagement.clickonAccessDropdownOption(dropdownOption1);
 		clickOnButton("Default All");
 		clickOnAccessControlButton("Save","tab_identification");
-//				clickOnSideTab("Access Control");
-//		   clickOnAccessControlTab("Menu Item Access");
-//		   accessControl.clickOnExistingGridColumn("Security Group", "SUPERUSER", "tab_identification");
-//		   accessControl.selectDropdownMenuItemAccessValue("SR");
-//		   clickOnTab("Menu Item Access");
-//		   supplierManagement.clickonAccessDropdownOption(dropdownOption1);
-//		   clickOnButton("Default All");
-//		   clickOnAccessControlButton("Save","tab_identification");
-		if(accessControl.testFailure || supplierManagement.testFailure ||administration.testFailure) {
+		
+		if(accessControl.testFailure || supplierMaster.testFailure || supplierManagement.testFailure) {
 			this.testFailure = true;
 		}
 

@@ -27,6 +27,7 @@ temp
 *.js
 *.xml
 *.css
+*.class
 *.log
 *.gif
 =======

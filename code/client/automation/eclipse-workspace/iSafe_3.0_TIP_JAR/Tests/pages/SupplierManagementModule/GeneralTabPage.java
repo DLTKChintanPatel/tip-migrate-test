@@ -17,7 +17,9 @@ public class GeneralTabPage extends ApplicationKeywords {
 
 	private static final String tableHeader = "Table Header Xpath#xpath=//tr[contains(@class,'dx-header-row')]//div[contains(@class,'dx-datagrid-text-content')]";
 	private static final String tableRow = "List Table Rows#xpath=//tr[contains(@class,'dx-data-row')]";
-	private static final String supplierInputBox = "Supplier input box#xpath=//input[@id='supplier']";
+	private static final String supplierInputBox = "Supplier input box#xpath=//input[@id='supplier']"; 
+	private static final String primaryValue="Primary Value box#xpath=//input[@id='internalContact']";
+	
 
 	public GeneralTabPage(BaseClass obj) {
 		super(obj);
@@ -100,10 +102,12 @@ public class GeneralTabPage extends ApplicationKeywords {
 					if(!actualResult.equals("")) 		 {
 						clickOn(ColumnField);
 						clickOn(ColumnField);
+					
 						Actions action = new Actions(driver);
 						WebElement ele = driver.findElement(By.xpath("//div[@id='"+id+"']//tr[contains(@class,'dx-data-row')]["+rowindex+"]//td["+coloumnheaderIndex+"]"));
 						action.doubleClick(ele).build().perform();
-						break;
+						
+					break;
 					}
 					else
 					{
@@ -125,6 +129,8 @@ public class GeneralTabPage extends ApplicationKeywords {
 
 	}
 
+	
+	
 
 	public void navigatedTabCheck(String tabName)
 	{
@@ -339,6 +345,19 @@ public class GeneralTabPage extends ApplicationKeywords {
 	}
 
 
+	public void clickOnPlus() {
+		try {
+			String buttonXpath =  " Button#xpath=//span[@class='glyphicon glyphicon-plus']";
+			if (isElementDisplayed(buttonXpath)) {
+				clickOn(buttonXpath);
+			} else {
+				testStepFailed("Plus button is not available");
+			}
+		} catch (Exception e) {
+			testStepFailed("Click on button");
+		}
+
+	}
 
 	/* public void clickOnField(String tabName) {
 			String btn_tabName = "" + tabName + " Tab name#xpath=//td[@class='" + tabName + "']";
@@ -469,62 +488,66 @@ public class GeneralTabPage extends ApplicationKeywords {
 			clickOn(btn_tabName);
 		}
 	 */
-	
-	
-	
 	public void supplierNumber(String supplier) {
 		boolean flag = false;
 		try {
-		DateFormat dateFormat = new SimpleDateFormat("dd/MM/yy/HH/mm/ss");
-		Date date = new Date();
+			DateFormat dateFormat = new SimpleDateFormat("dd/MM/yy/HH/mm/ss");
+			Date date = new Date();
+			
+			String currentDataandTime = dateFormat.format(date);
+			String[] dataandTime = currentDataandTime.split("/");
+			if(isElementDisplayed(supplierInputBox)) {
+				typeIn(supplierInputBox, supplier);
+				for (int index = 0; index < dataandTime.length; index++) {
+					WebElement dateField = driver.findElement(By.xpath("//input[@id='supplier']"));
+					dateField.sendKeys("_");
+					dateField.sendKeys(dataandTime[index]);
+					//typeIn(supplierInputBox, "_");
+					//typeIn(supplierInputBox, dataandTime[index]);
+					flag = true;
+				}
 
-		String currentDataandTime = dateFormat.format(date);
-		String[] dataandTime = currentDataandTime.split("/");
-		if(isElementDisplayed(supplierInputBox)) {
-		typeIn(supplierInputBox, supplier);
-		for (int index = 0; index < dataandTime.length; index++) {
-		WebElement dateField = driver.findElement(By.xpath("//input[@id='supplier']"));
-		dateField.sendKeys("_");
-		dateField.sendKeys(dataandTime[index]);
-		//typeIn(supplierInputBox, "_");
-		//typeIn(supplierInputBox, dataandTime[index]);
-		flag = true;
-		}
-
-		}
-		else {
-		testStepFailed("No any Supplier field is visible");
-		flag = false;
-		}
-		if(flag = true) {
-		testStepPassed("New supplier is entered in Supplier field");
-		}
-
+			}
+			else {
+				testStepFailed("No any Supplier field is visible");
+				flag = false;
+			}
+			if(flag = true) {
+				testStepPassed("New supplier is entered in Supplier field");
+			}
+			
 		}
 		catch(Exception e) {
-
-		testStepFailed(e.getMessage());
-		}	
-	
+		
+			testStepFailed(e.getMessage());
+		}
+		
+		
+		
 	}
-	
-	
+
 	public String getSupplierNumber_value() {
 		String value=null;
 		try {
+			
+	 value=	getAttributeValue(supplierInputBox,"value");
+		 }
+		 catch(Exception e) {
+			 e.printStackTrace();
+		 }
+		 return value;
+	 }
 
-		value=	getAttributeValue(supplierInputBox,"value");
-		}
-		catch(Exception e) {
-		e.printStackTrace();
-		}
-		return value;
-		}
-	
-	
-	
-	
-	
-
+	public String getPrimaryValue() {
+		String value=null;
+		try {
+			
+	 value=	getAttributeValue(primaryValue,"value");
+		 }
+		 catch(Exception e) {
+			 e.printStackTrace();
+		 }
+		 return value;
+	 }
 
 }
