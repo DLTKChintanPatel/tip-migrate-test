@@ -1,4 +1,4 @@
-// LINT_TAG F4C906F9E67358F362CC801F6EAD5F2F22FB3C3763B51F9B9B2E01B6FA2DAF3A
+// LINT_TAG 70CB2BB8198FBF486ADEDD3461AB3C4B9B3BE3BBEE06851504BA7D7D9689D748
 'use strict';
 import $log from 'hlog';
 //import dmProcessController from '../../dmProcess.controller';
@@ -25,6 +25,8 @@ import { openReceiverFindForm } from '../../../../common/receiverFindForm/receiv
 import { openPoNumberFindForm } from '../../../../common/poNumberFindForm/poNumberFindForm.controller';
 import TreeListController from '../../../../treeList/treeList.controller';
 import NodeViewController from '../../../../nodeView/nodeView.controller';
+import { openLinkedNcCreationPrompt } from '../../../../common/linkedNcCreationPrompt/linkedNcCreationPrompt.controller';
+
 
 class DmParentDocumentController extends dmEvaluationController {
     constructor(dmParentDocumentService, dataService, $state, dmprocessdomain, $stateParams, $q, $scope, $compile, $location, $timeout, messageDialogBoxService, $http, $window, dmtypedomain ) {
@@ -126,6 +128,7 @@ class DmParentDocumentController extends dmEvaluationController {
         if (this.domain.dmData.keyword) {
             this.dmDocumentToKeywordList = this.domain.dmData.keyword;
         }
+        this.getNcPwadmin();
     }
 
     setAccess() {
@@ -145,6 +148,23 @@ class DmParentDocumentController extends dmEvaluationController {
             }
         }
 
+    }
+
+    getNcPwadmin() {
+        let params = {
+            "loginId": this.userData.loginId,
+            "businessUnit": this.userData.businessUnit
+        };
+    
+        this.dataService.getNcPwAdmin(params)
+            .then(data => {
+                $log.info('get pwadmin: ', data);
+                if (data.data.message) {
+                    this.$state.go('error', { "data": data.data.message });
+                } else {
+                    this.ncPwadmin = data.data.ncPwAdmin;
+                }
+            });
     }
 
     loadFracasIdentifier() {
@@ -979,10 +999,6 @@ class DmParentDocumentController extends dmEvaluationController {
 
     }
 
-    allowNc() {
-
-    }
-
     allowTaskPlanning() {
         return (this.domain && this.domain.dmData && this.domain.dmData.dmRecord && this.domain.dmData.dmRecord.detailTaskPlanReq === 'T');
     }
@@ -1046,7 +1062,59 @@ class DmParentDocumentController extends dmEvaluationController {
     }
 
     generateNc() {
+        let self = this;
+        let dmRecord =  this.domain.dmData.dmRecord;
 
+        let propertyMap = {
+            //ncPn: "partNumber",
+            //workOrder: "workOrder",
+            ncContract: "contract",
+            //ncModelNumber: "productModelNum",
+            ncProject: "project",
+            ncLocation: "location",
+            ncProgramCode: "programCode",
+            //ncSupPn: "supplierPartNumber",
+            //mfgPartNumber: "mfgPartNumber",
+            //lotNumber: "lotNumber",
+            modLinkSn: "dmsn",
+            productGroup: "productGroup",
+            productSubgroup: "productSubgroup",
+            ncSummary: "docTitle"
+            //customerNumber: "customerNumber",
+            //salesOrderNumber: "orgSalesOrderNumber",
+            //salesOrderLineNumber: "orgSalesOrderLineNumber",
+            //workSupervisor: "workSupervisor",
+            //ncLotQty: "chQtyCh",
+            //ncQtyNc: "chQtyCh"
+        }  
+
+        let params = {
+            parentRecord : dmRecord,     //Object from where you want to copy data to NC identification
+            parentLines : dmRecord,       //Object(s) from where you want to copy data to NC Discrepancy
+            propertyMap : propertyMap,      //Map which map properties of two module
+            currentModule : 'DM',           //Module in which you are currently in
+            letterFieldName : 'chLetter',    //Filled name of letter eg: ncLetter, chLetter
+            allowLetterSelect: false,     //If you want to create NC using multiple letter then true, else false
+            defaultLine: dmRecord,     //allowLetterSelect is false than set the current line as default line
+            serialList: [],
+            ncDataField: 'ncsn',       //ncsn or ncnumber in defaultLine/serialList
+            isSerialized: false,
+        }
+        openLinkedNcCreationPrompt( self, params);
+    }
+
+    createLinkedNcCallback(ncRecord, selectedLetters) {
+        this.domain.dmData.dmRecord.ncsn = ncRecord.ncsn;
+        this.saveData();
+    }
+
+    allowNc() {
+        if(!this.screenIsViewOnly && this.domain.dmData && this.domain.dmData.dmRecord && this.domain.dmData.dmRecord.dmStatus == "WE" && this.ncPwadmin && this.ncPwadmin.allowDocumentCreation === "T"){
+            if(this.domain.dmData.dmType && this.domain.dmData.dmType.usingNcTrace === "T" && this.domain.saveDataDisable && !this.domain.dmData.dmRecord.ncsn){
+                return true;
+            } 
+        }
+        return false;
     }
 
     showTaskPlanning() {
@@ -2244,7 +2312,7 @@ class DmParentDocumentController extends dmEvaluationController {
                 isReadOnly: true,
                 dataSourceName: "domain.dmData.dmRecord",
                 ngChangeEventName: "dataUpdated",
-                bindValue: "ncsn",
+                bindValue: "ncnumber",
                 isLockIconVisible: false,
                 isRequiredIconVisible: false,
                 isLookupIconVisible: false,
@@ -2259,7 +2327,7 @@ class DmParentDocumentController extends dmEvaluationController {
                 isReadOnly: true,
                 dataSourceName: "domain.dmData.dmRecord",
                 ngChangeEventName: "dataUpdated",
-                bindValue: "ncDateCreate",
+                bindValue: "ncDateCreat",
                 isLockIconVisible: false,
                 isRequiredIconVisible: false,
                 isLookupIconVisible: false,
@@ -2289,7 +2357,7 @@ class DmParentDocumentController extends dmEvaluationController {
                 isReadOnly: true,
                 dataSourceName: "domain.dmData.dmRecord",
                 ngChangeEventName: "dataUpdated",
-                bindValue: "ncDateClosed",
+                bindValue: "ncDateCls",
                 isLockIconVisible: false,
                 isRequiredIconVisible: false,
                 isLookupIconVisible: false,

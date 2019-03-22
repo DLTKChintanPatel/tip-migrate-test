@@ -9,7 +9,7 @@ import { openReassignModal } from '../../common/reassigneeFindForm/reassigneeFin
 import { openLoginIdFindForm } from '../../common/loginIdFindForm/loginIdFindForm.controller';
 import { openAuditFindForm } from '../../common/auditFindForm/auditFindForm.controller';
 import { openReceiverFindForm } from '../../common/receiverFindForm/receiverFindForm.controller';
-import { openPoNumberFindForm } from '../../common/poNumberFindForm/poNumberFindForm.controller'
+import { openPoNumberFindForm } from '../../common/poNumberFindForm/poNumberFindForm.controller';
 
 class dmProcessController extends ComponentController {
     constructor(name, dmProcessService, dataService, $state, dmprocessdomain, $stateParams, $q, $scope, $compile, $location, $timeout, messageDialogBoxService, $http) {
