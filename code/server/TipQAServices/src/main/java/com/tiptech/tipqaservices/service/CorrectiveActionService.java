@@ -1,4 +1,4 @@
-// LINT_TAG 7948BE253BA606F76D1BAFF86F80AC0229F2A07BBB9FA0E4532F7F66E454FB75
+// LINT_TAG 16E51E4944DC71ECE6D6BDE51524791AA1962E0FCE99862E2FDBEFD3BF7989C4
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -16,6 +16,7 @@ import com.tiptech.tipqadatamodel.dao.CalineClsDAO;
 import com.tiptech.tipqadatamodel.dao.CalineDDAO;
 import com.tiptech.tipqadatamodel.dao.ComplaintHandlingDAO;
 import com.tiptech.tipqadatamodel.dao.CorrectiveActionDAO;
+import com.tiptech.tipqadatamodel.dao.CustomElementDAO;
 import com.tiptech.tipqadatamodel.dao.DefectLocationDAO;
 import com.tiptech.tipqadatamodel.dao.FactoryDAO;
 import com.tiptech.tipqadatamodel.dao.FracasIdentifierDAO;
@@ -62,6 +63,7 @@ import com.tiptech.tipqadatamodel.domain.GItemMaster;
 import com.tiptech.tipqadatamodel.domain.GPartCriticality;
 import com.tiptech.tipqadatamodel.domain.GProcessCodes;
 import com.tiptech.tipqadatamodel.domain.GRiskAssessmentLevel;
+import com.tiptech.tipqadatamodel.domain.GUiElementsRevisions;
 import com.tiptech.tipqadatamodel.domain.GVendor;
 import com.tiptech.tipqadatamodel.domain.GWorkOrders;
 import com.tiptech.tipqadatamodel.domain.Ncline;
@@ -159,6 +161,8 @@ import com.tiptech.tipqaservices.dto.CaTaskPlanTemplateListRequestDTO;
 import com.tiptech.tipqaservices.dto.CaTemplateNameListRequestDTO;
 import com.tiptech.tipqaservices.dto.CaVoidDataRequestDTO;
 import com.tiptech.tipqaservices.dto.CaVoidDataResponseDTO;
+import com.tiptech.tipqaservices.dto.CustomElementGetRequestDTO;
+import com.tiptech.tipqaservices.dto.CustomElementGetResponseDTO;
 import com.tiptech.tipqaservices.dto.MemoRequestDTO;
 import com.tiptech.tipqaservices.dto.MemoResponseDTO;
 import com.tiptech.tipqaservices.dto.ProcessCodeListResponseDTO;
@@ -326,6 +330,12 @@ public class CorrectiveActionService extends BaseDAO {
 
     @Autowired
     private SessionFactory sessionFactory;
+    
+    @Autowired
+    private CustomDataCaptureService customDataCaptureService;
+    
+    @Autowired
+    private CustomElementDAO customElementDao;
 
     public List<PortalCorrectiveActionResponseDTO> getPortalCorrectiveActionRecords(PortalRequestDTO dto) throws Exception {
 //        String businessUnit = null, custNum = null, supplier = null, supplierSite = null, caWhoResp = null;
@@ -1056,6 +1066,22 @@ public class CorrectiveActionService extends BaseDAO {
                     response.setSubtierSuppliers(caData.getSubtierSuppliers());
                     response.getCaRecord().setPartDescription(caData.getCaResults().getPartDescription());
                     response.getCaRecord().setMslLevel(caData.getCaResults().getPartDescription());
+                    
+                    if(request.isIsCaCreating()) {
+                        //Lock custom element revisions
+                        CustomElementGetRequestDTO customElementRequest = new CustomElementGetRequestDTO();
+                        customElementRequest.setModuleFk(caType.getCaTypePk());
+                        customElementRequest.setModuleRev(caType.getTypeRev());
+                        customElementRequest.setModuleName("CA");
+                        //Get all elements regardless of screen name
+                        CustomElementGetResponseDTO customElementsForForOtherScreen = customDataCaptureService.getElementsByCustomRecord(customElementRequest);
+                        if (!customElementsForForOtherScreen.getElements().isEmpty()) {
+                            for (int i = 0; i < customElementsForForOtherScreen.getElements().size(); i++) {
+                                GUiElementsRevisions elementRev = new GUiElementsRevisions("CA", response.getCaRecord().getCasn(), customElementsForForOtherScreen.getElements().get(i).getElementId(), customElementsForForOtherScreen.getElements().get(i).getGUiElementsPk(), customElementsForForOtherScreen.getElements().get(i).getRevision(), response.getCaRecord().getBusinessUnit());
+                                customElementDao.saveOrUpdateElementRevision(elementRev);
+                            }
+                        }
+                    }
                 }
             }
         } else {
