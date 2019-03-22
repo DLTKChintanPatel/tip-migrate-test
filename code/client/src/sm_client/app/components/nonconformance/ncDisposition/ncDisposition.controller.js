@@ -1,4 +1,4 @@
-// LINT_TAG 9AB2273009017B4281E91ED0B3B1D42ECFDFAB92BBD38960260950026231A9DA
+// LINT_TAG 82F31554547CB5E4ECE83DBC45F25BC845AE534770973E584C0B22DBE5398912
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -641,49 +641,8 @@ class ncDispositionController extends NonconformanceController {
                 "dataSourceName":    "ncLineItem",
                 "ngChangeEventName": "enableDisableTaskPlanButton",
                 "bindValue":         "detailTaskPlanReq",
-            },
-            {
-                "id":               "dispPn",
-                "elementType":      "searchableinput",
-                "displayLabelID":   "PART_NUMBER",
-                "isVisible":        true,
-                "isReadOnly":       false,
-                "width":            'col-xs-6 col-sm-3 col-md-3',
-                "dataSourceName":   "ncLineItem",
-                "bindValue":        "dispPn",
-                "ngClickEventName": "insertPartNumber",
-                "ngChangeEventName": "dataModified",
-                "isLockIconVisible":        true,
-                "isRequiredIconVisible":    false,
-                "isLookupIconVisible":      true,
-                "isNullIconVisible":        true,
-                "isValidationIconVisible":  true
-            },
-            {
-                "id":                "dispPnSn",
-                "elementType":       "input",
-                "displayLabelID":    "SERIAL_NUMBER",
-                "isVisible":         true,
-                "isReadOnly":        false,
-                "width":             'col-xs-6 col-sm-3 col-md-3',
-                "dataSourceName":    "ncLineItem",
-                "bindValue":         "dispPnSn",
-                "ngChangeEventName": "dataModified",
-                "isLockIconVisible":        true
-            },
-            {
-                "id":                "referenceDesignator",
-                "elementType":       "input",
-                "displayLabelID":    "REFERENCE_NUMBER",
-                "isVisible":         true,
-                "isReadOnly":        false,
-                "width":             'col-xs-6 col-sm-3 col-md-3',
-                "dataSourceName":    "ncLineItem",
-                "cssClass":          'uppercase',
-                "bindValue":         "referenceDesignator",
-                "ngChangeEventName": "dataModified",
-                "isRequiredIconVisible":    true
-            },
+            }
+            
         ];
 
         this.subAssyView = [
