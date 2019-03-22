@@ -1,4 +1,4 @@
-// LINT_TAG D88811E61972689C4C2ECFF8B2B850F860ADCE6E72AC447C4AA672291452F3CB
+// LINT_TAG D77DBAEA0A4FB11991A40E5C42B109B4962CC8D2A611F505E40F7C28BF401859
 'use strict';
 import $log from 'hlog';
 import AuditProcessController from '../auditProcess.controller';
@@ -730,7 +730,7 @@ class AuditResultController extends AuditProcessController {
     applyMenuItemAccess() {
         /*Based on menu item access set following flag
           For accessType == "E" default permissions will apply*/
-        if ((this.userData.restrictSupplier && this.userData.menuAccessMap.PSfrmAMAudit384.accessType == "V") || ( this.auditCriteriaAndDetails && this.auditCriteriaAndDetails.auditRecord.auditStatus != "S") || ( this.auditCriteriaAndDetails && this.auditCriteriaAndDetails.auditRecord.RStatus == "I") || (this.auditCriteriaAndDetails.auditRecord && this.auditCriteriaAndDetails.auditRecord.businessUnit != this.userData.businessUnit)) {
+        if ((this.userData.menuAccessMap.AMfrmAMAudit384.accessType == "V") || ( this.auditCriteriaAndDetails && this.auditCriteriaAndDetails.auditRecord.auditStatus != "S") || ( this.auditCriteriaAndDetails && this.auditCriteriaAndDetails.auditRecord.RStatus == "I") || (this.auditCriteriaAndDetails.auditRecord && this.auditCriteriaAndDetails.auditRecord.businessUnit != this.userData.businessUnit)) {
             this.setScreenViewOnly();
         }
     }

@@ -1,4 +1,4 @@
-// LINT_TAG 3ED692F70E140453A955ADCB8B653329BD964E0CA832B2D5BEEB8FAF1522EEA0
+// LINT_TAG 4AF3A4ED070FACD0E341AF05605B91F5D65427E3CEE49791FC32592B533A44EE
 'use strict';
 import $log from 'hlog';
 import moment from 'moment';
@@ -2359,7 +2359,7 @@ class SourceResultsController extends SourceInspectionController {
     applyMenuItemAccess() {
         /*Based on menu item access set following flag
           For accessType == "E" default permissions will apply*/
-        if((this.userData.restrictSupplier && this.userData.menuAccessMap.PSfrmRIInspect2.accessType == "V") || (this.siResultsData.riRecord && this.siResultsData.riRecord.whoResp != this.userData.loginId) || (this.userData.restrictSupplier && this.siResultsData.inspStatus == "C") ){
+        if((this.userData.menuAccessMap.RIfrmRIInspect2.accessType == "V") || (this.siResultsData.riRecord && this.siResultsData.riRecord.whoResp != this.userData.loginId) || (this.userData.restrictSupplier && this.siResultsData.inspStatus == "C") ){
             this.setScreenViewOnly();
         }
     }

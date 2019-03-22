@@ -1,4 +1,4 @@
-// LINT_TAG 1623A28A7E97C638F5944E9921A8D89CB84D7DAAD9FEDD7ADF4E17662673E6D1
+// LINT_TAG C45336122D0E98519CC557208C7570226FC0DC4B27D9D4668A02FB5176DC7E41
 'use strict';
 import $log from 'hlog';
 import CorrectiveActionController from '../correctiveAction.controller';
@@ -115,8 +115,8 @@ class CaApprovalsController extends CorrectiveActionController {
 
     applyMenuItemAccess () {
         this.domain.userHasEditAccess = false;
-        if ( super.getUserCanViewPage( this, this.userData.menuAccessMap.PStsApprovals336, this.userData.menuAccessMap.CAtsApprovals336 ) ) {
-            if ( super.getUserHasEditAccess( this, this.userData.menuAccessMap.PStsApprovals336, this.userData.menuAccessMap.CAtsApprovals336 ) ) {
+        if ( super.getUserCanViewPage( this, this.userData.menuAccessMap.CAtsApprovals336 ) ) {
+            if ( super.getUserHasEditAccess( this, this.userData.menuAccessMap.CAtsApprovals336 ) ) {
                 this.setIsStatusViewOnly( false );
                 this.domain.userHasEditAccess = true;
             } else {
