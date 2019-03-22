@@ -75,7 +75,7 @@ public class SM_REQN_2017 extends ApplicationKeywords{
 		clickOnTab("General");
 		supplierMaster.insertOrDeleteButton("plus");
 		gentab.supplierNumber("TEST");	
-		SupplierManagement.enterDatainTextField("supplierName","SAMPLE-QW");
+		SupplierManagement.entersDatainTextField("supplierName","SAMPLE-QW");
 		SupplierManagement.selectDropdownValueinSuppilerManagement("subtierType","Sub-tier");
 		supplierMaster.clickButton("Save");
 		String val=gentab.getSupplierNumber_value();
@@ -94,7 +94,7 @@ public class SM_REQN_2017 extends ApplicationKeywords{
 		//SupplierManagement.verifytierdata("1", "SUP-1", "Tier", "SMListParentId");
 		SupplierManagement.singleClickOnSuppilerMasterExistingRow("Supplier Name", "SAMPLE-QW", "smAssociatedSubtiersGridContainer");
 		SupplierManagement.singleClickOnSuppilerMasterExistingRow("Tier", "1", "smAssociatedSubtiersGridContainer");
-		SupplierManagement.movetotab();
+		SupplierManagement.movetotab("Next Supplier");
 	//	supplierMaster.Subtierplusordelete("plus");	
 	//	SupplierManagement.Suplier(val);
 	//	SupplierManagement.singleClickOnSuppilerMasterExistingRow("Number", val1, "findSupplierQueryResult");

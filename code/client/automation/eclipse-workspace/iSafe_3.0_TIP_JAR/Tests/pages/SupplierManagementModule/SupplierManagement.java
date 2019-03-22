@@ -3037,6 +3037,68 @@ public void doubleclickonGrid() {
 	}
 }
 
+   //
+		public void clickok() {
+			  try {
+				  clickOn(modalokbuttonquery); 
+			  }
+			  catch(Exception e) {
+				  e.printStackTrace();
+			  }
+			  	  	  
+			  
+		}
+		
+		
+		 public void entersDatainTextField(String id, String inputValue) {
+				
+			  String textfield = "textfield#xpath=//input[@id='"+id+"']";
+
+			  try {
+			  if(isElementPresent(textfield)) {
+			  typeIn(textfield, inputValue);
+			  testStepPassed("Supplier name Sucesfully"+inputValue+" Entered ");
+			  }
+			  else {
+			  testStepFailed("No field is Displayed");
+			  }
+			  }
+
+			  catch(Exception e) {
+			  e.printStackTrace();
+			  }
+			  }
+	
+		 public void Suplier(String value) {
+				try {
+			   String Labelname="Table#xpath=//div[@id='findSupplierQuery']//label[normalize-space()='Supplier']/../..//input[@type='text']";		
+			   typeIn(Labelname, value);
+			   clickOn(popupqueryselect);
+					
+				}
+				catch(Exception e) {
+					testStepFailed("Supplier vAue does not Passed :" + e.getClass());
+					e.printStackTrace();
+					
+				}
+			}
+
+		 public void movetotab(String title) {
+				try {
+					   String Labelname="Table#xpath=//button[@title='"+title+"']";
+					  moveToElement(Labelname);
+							
+						}
+						catch(Exception e) {
+							testStepFailed("Supplier vAue does not Passed :" + e.getClass());
+							e.printStackTrace();
+							
+						}
+					
+			 
+		 }
+		
+		
 
 
 
