@@ -1,4 +1,4 @@
-// LINT_TAG 6FF5D3D3AB56EE34B664A1A514FF8C3BA1B607FC7BC0CC8178D3D5E9CF131313
+// LINT_TAG B3B988AB7CBCCFA631A255A9E26E4D405A93B3F85B83C1F07BF987F89873F613
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -18,6 +18,7 @@ import com.tiptech.tipqadatamodel.dao.OperationDAO;
 import com.tiptech.tipqadatamodel.dao.QueryDAO;
 import com.tiptech.tipqadatamodel.dao.UtilDAO;
 import com.tiptech.tipqadatamodel.dao.ZGlobalIdDAO;
+import com.tiptech.tipqadatamodel.domain.CaCustomData;
 import com.tiptech.tipqadatamodel.domain.ChCustomData;
 import com.tiptech.tipqadatamodel.domain.ConditionalFormat;
 import com.tiptech.tipqadatamodel.domain.GOperation;
@@ -40,6 +41,10 @@ import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
 import com.tiptech.tipqadatamodel.util.QueryCriteria;
 import com.tiptech.tipqadatamodel.util.StringHelper;
+import com.tiptech.tipqaservices.dto.CaCustomDataGetRequestDTO;
+import com.tiptech.tipqaservices.dto.CaCustomDataGetResponseDTO;
+import com.tiptech.tipqaservices.dto.CaCustomDataSaveRequestDTO;
+import com.tiptech.tipqaservices.dto.CaCustomElementDataDTO;
 import com.tiptech.tipqaservices.dto.ChCustomDataGetRequestDTO;
 import com.tiptech.tipqaservices.dto.ChCustomDataGetResponseDTO;
 import com.tiptech.tipqaservices.dto.ChCustomDataSaveRequestDTO;
@@ -398,6 +403,11 @@ public class CustomDataCaptureService {
             getTypeField(session, qType, field, opGroup);
         }
         
+         if("T".equals(elem.getAppliesToCA())) {
+            qType = "CA";
+            getTypeField(session, qType, field, opGroup);
+        }
+         
         if("T".equals(elem.getAppliesToCH())) {
             qType = "CH";
             getTypeField(session, qType, field, opGroup);
@@ -650,7 +660,8 @@ public class CustomDataCaptureService {
                     request.getAppliesToNC(), 
                     request.getAppliesToRI(), 
                     request.getAppliesToIP(), 
-                    request.getAppliesToCH());
+                    request.getAppliesToCH(), 
+                    request.getAppliesToCA());
             
             if(!customElements.isEmpty()) {
                 response.setMessage("DUPLICATE_DATA_SEGMENT_ALREADY_EXIST");
@@ -702,7 +713,8 @@ public class CustomDataCaptureService {
                     session, customElementCreateReq.getLabel(), customElementCreateReq.getElementType(), 
                     customElementCreateReq.getBusinessUnit(), customElementCreateReq.getAppliesToOperation(), 
                     customElementCreateReq.getAppliesToNC(), customElementCreateReq.getAppliesToRI(), 
-                    customElementCreateReq.getAppliesToIP(), customElementCreateReq.getAppliesToCH());
+                    customElementCreateReq.getAppliesToIP(), customElementCreateReq.getAppliesToCH(),
+                     customElementCreateReq.getAppliesToCA());
             if(customElements.size() > 0) {
                 customElementCreateReq.setGUiElementsPk(customElements.get(0).getGUiElementsPk());
                 customElementCreateReq.setRevision(customElements.get(0).getRevision());
@@ -1317,7 +1329,10 @@ public class CustomDataCaptureService {
     
     public FindCustomElementsResponseDTO findCutomElements(FindCustomElementsRequestDTO request) throws SQLException {
         FindCustomElementsResponseDTO response = new FindCustomElementsResponseDTO();
-        List<GUiElements> customElements = customElementDao.findCustomElements(request.getLabel(), request.getElementType(), request.getBusinessUnit(), request.getAppliesToOperation(), request.getAppliesToNC(), request.getAppliesToRI(), request.getAppliesToIP(), request.getAppliesToCH());
+        List<GUiElements> customElements = customElementDao.findCustomElements(
+                request.getLabel(), request.getElementType(), request.getBusinessUnit(), 
+                request.getAppliesToOperation(), request.getAppliesToNC(), request.getAppliesToRI(), request.getAppliesToIP(), 
+                request.getAppliesToCH(), request.getAppliesToCA());
         List<CustomElementDTO> customElementsDto = new ArrayList<>();
         for(GUiElements element : customElements){
             CustomElementDTO customElement = new CustomElementDTO();
@@ -1393,5 +1408,76 @@ public class CustomDataCaptureService {
         }
         response.setCustomElements(customElementsDto);
         return response;
+    }
+    
+    public CaCustomDataGetResponseDTO getCaCustomElementsData(CaCustomDataGetRequestDTO request) throws SQLException{
+        CaCustomDataGetResponseDTO response = new CaCustomDataGetResponseDTO();
+        if(request.getElementId()!= null && !request.getElementId().isEmpty()) {
+            List<Long> elementIdList = request.getElementId();
+            List<CaCustomData> savedData = customElementDao.getCaCustomElementsData(request.getCasn(), request.getCaLetter(), request.getScreenName(), elementIdList, request.getBusinessUnit());
+            response.setCustomElementsData(savedData);
+        }
+        return response;
+    }
+    
+    public CustomElementSaveResponseDTO saveCaCustomData(CaCustomDataSaveRequestDTO req) throws SQLException, Exception{
+        CustomElementSaveResponseDTO response = new CustomElementSaveResponseDTO();
+        boolean success = true;
+        if(req.getCustomElementsData() != null && !req.getCustomElementsData().isEmpty()) {
+            success = this.saveCaCustomElementData(req.getCustomElementsData(), req.getLoginId(), req.getCasn(), req.getCaLetter(), req.getScreenName(), req.getBusinessUnit());
+        }
+        response.setSuccess(success);
+        return response;
+    }
+    
+    private boolean saveCaCustomElementData(List<CaCustomElementDataDTO> elementDataList, String whoModified, long caSn, String caLetter, String screenName, String businessUnit) throws Exception {
+        boolean success = true;
+        for(CaCustomElementDataDTO elementData : elementDataList){
+            CaCustomData customDataOld = customElementDao.getAlreadyCaSavedDataForElement(elementData.getElementId(), caSn, caLetter, screenName, businessUnit);
+            CaCustomData customData = new CaCustomData();
+            if(customDataOld != null) {
+                if((StringHelper.isNullorEmpty(customDataOld.getTextValue())? StringHelper.isNullorEmpty(elementData.getTextValue()) : customDataOld.getTextValue().equals(elementData.getTextValue()))
+                && ((customDataOld.getNumberValue() == null) ? (elementData.getNumberValue() == null) : (customDataOld.getNumberValue().compareTo(elementData.getNumberValue()) == 0))
+                && ((customDataOld.getTextMtsn()== 0) ? (elementData.getTextMtsn() == 0) : customDataOld.getTextMtsn() == elementData.getTextMtsn())
+                && ((customDataOld.getAttachmentGrp()== 0) ? (elementData.getAttachmentGrp() == 0) : customDataOld.getAttachmentGrp() == elementData.getAttachmentGrp())
+                && ((customDataOld.getStartTime() == null) ? (elementData.getStartTime() == null) : (customDataOld.getStartTime().compareTo(elementData.getStartTime()) == 0))
+                && ((customDataOld.getEndTime()== null) ? (elementData.getEndTime() == null) : (customDataOld.getEndTime().compareTo(elementData.getEndTime()) == 0))
+                && ((customDataOld.getElapsedTime()== null) ? (elementData.getElapsedTime() == null) : (customDataOld.getElapsedTime().compareTo(elementData.getElapsedTime()) == 0))
+                && (!elementData.isIsMemoTextChanged())        
+                && ((customDataOld.getDateValue() == null) ? (elementData.getDateValue() == null) : (customDataOld.getDateValue().compareTo(elementData.getDateValue()) == 0))){
+                    //skip the iteration without saving data if data is not being modified
+                    continue;
+                }
+                BeanUtils.copyProperties(customDataOld, customData);
+                customData.setCaCustomDataPk(0);
+                customData.setRevision(customData.getRevision() + 1);
+            } else {
+                customData.setRevision(1);     
+                customData.setElementId(elementData.getElementId());
+                customData.setGUiElementsFk(elementData.getGUiElementsFk());
+                customData.setScreenName(screenName);
+                customData.setBusinessUnit(businessUnit);
+                customData.setCasn(caSn);
+                customData.setCaLetter(caLetter);
+            }
+            //Starts--------actual data attributes
+            if(elementData.isIsMemoTextChanged()) {
+                long mtsn = memoService.saveMemo("CA", businessUnit, elementData.getMemoText(), customData.getTextMtsn());
+                customData.setTextMtsn(mtsn);
+            }
+            customData.setTextValue(elementData.getTextValue());
+            customData.setNumberValue(elementData.getNumberValue());
+            customData.setDateValue(elementData.getDateValue());
+            customData.setAttachmentGrp(elementData.getAttachmentGrp());
+            customData.setStartTime(elementData.getStartTime());
+            customData.setEndTime(elementData.getEndTime());
+            customData.setElapsedTime(elementData.getElapsedTime());
+            //End-----------actual data attributes
+            
+            customData.setWhoModified(whoModified);
+            customData.setDateModified(dateUtils.getCurrentDBDate()); 
+            success = customElementDao.saveOrUpdateCustomData(customData);
+        }
+        return success;
     }
 }

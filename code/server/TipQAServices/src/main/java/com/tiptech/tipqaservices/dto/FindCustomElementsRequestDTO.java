@@ -1,4 +1,4 @@
-// LINT_TAG 83D21DFA2238F108AED2B8A7FE279A656241614C23D1C84B53CBAF492B9B9E41
+// LINT_TAG FA2867FA2DF973664DFDB252E79E5FFE51C30C1AACA7BF53068B252EE12DC113
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -20,6 +20,7 @@ public class FindCustomElementsRequestDTO {
     private String appliesToRI;
     private String appliesToIP;
     private String appliesToCH;
+    private String appliesToCA;
 
     public String getLabel() {
         return label;
@@ -83,6 +84,14 @@ public class FindCustomElementsRequestDTO {
 
     public void setAppliesToCH(String appliesToCH) {
         this.appliesToCH = appliesToCH;
+    }
+
+    public String getAppliesToCA() {
+        return appliesToCA;
+    }
+
+    public void setAppliesToCA(String appliesToCA) {
+        this.appliesToCA = appliesToCA;
     }
 
     public boolean validate() throws Exception {

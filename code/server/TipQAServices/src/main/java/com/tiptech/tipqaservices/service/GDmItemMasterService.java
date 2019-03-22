@@ -1,3 +1,4 @@
+// LINT_TAG F72ABEA3C490766A388866C177704E8539E7D918BDF6C5CBB5486B269F74A9C5
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -9,6 +10,7 @@ import com.tiptech.tipqadatamodel.dao.GDmItemMasterDAO;
 import com.tiptech.tipqadatamodel.domain.GDmItemMasterRel;
 import com.tiptech.tipqadatamodel.domain.GItemMaster;
 import com.tiptech.tipqadatamodel.dto.GDmItemMasterRequestDTO;
+import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import com.tiptech.tipqaservices.dto.ResultDTO;
@@ -30,10 +32,15 @@ public class GDmItemMasterService {
 
     @Autowired
     private GDmItemMasterDAO gDmItemMasterDAO;
+    
+    @Autowired
+    private DateUtils dateUtils;
+    
+    @Autowired
+    private UserInfo userInfo;
 
     public ResultDTO saveOrUpdateGDmItemMasterRel(GDmItemMasterRequestDTO req) throws Exception, Throwable {
         ResultDTO response = new ResultDTO();
-        String success = "";
         GDmItemMasterRel gDmItemMasterRel = null;
 
         for (GDmItemMasterRel gDmItemMasterRelObj : req.getDmItemMasterRelList()) {
@@ -50,9 +57,10 @@ public class GDmItemMasterService {
                   }
                 }
                 gDmItemMasterRelObj.setDmsn(req.getDmsn());
+                gDmItemMasterRelObj.setDateModified(dateUtils.getCurrentDBDate());
+                gDmItemMasterRelObj.setWhoModified(userInfo.getLoginId());
                 gDmItemMasterDAO.saveGDmItemMasterRel(gDmItemMasterRelObj);
-                success = gDmItemMasterRelObj.getGDmItemMasterRelPk() != 0 ? "RECORD_UPDATE" : "RECORD_SAVE";
-                response.setMessage(success);
+                //response.setMessage(success);
                 response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
             }
         }
