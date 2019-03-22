@@ -1,4 +1,4 @@
-// LINT_TAG 6B01C3E6619D1069526F190A692666DDDF4EA544C462AC62E394878E55091F31
+// LINT_TAG F3899F4C3F54D872C904A06D99FCB60D8379E6EBBF88383605E90ADA2220635D
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -133,21 +133,13 @@ class CorrectiveActionController extends ComponentController {
         }
     }
 
-    getUserHasEditAccess ( thisScope, portalTab, normalTab ) {
-        if ( thisScope.userData.restrictSupplier ) {
-            return ( !thisScope.objectIsEmpty( portalTab ) && portalTab.accessType == 'E' );
-        } else {
-            return ( !thisScope.objectIsEmpty( normalTab ) && normalTab.accessType == 'E' );
-        }
+    getUserHasEditAccess ( thisScope, normalTab ) {
+        return ( !thisScope.objectIsEmpty( normalTab ) && normalTab.accessType == 'E' );
     }
 
-    getUserCanViewPage ( thisScope, portalTab, normalTab ) {
-        if ( thisScope.userData.restrictSupplier ) {
-            return ( !thisScope.objectIsEmpty( portalTab ) && portalTab.accessType != 'N' );
-        } else {
-            return ( !thisScope.objectIsEmpty( normalTab ) && normalTab.accessType != 'N' );
-        }
-    }
+    getUserCanViewPage ( thisScope, normalTab ) {
+        return ( !thisScope.objectIsEmpty( normalTab ) && normalTab.accessType != 'N' );
+       }
 
     isProcessEnabled () {
         return this.domain.getProcessEnabled();

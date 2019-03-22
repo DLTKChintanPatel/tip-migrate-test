@@ -1,4 +1,4 @@
-// LINT_TAG C5D658296922E826A3D44137D1637F39754A44F2B9B6A215EFADEA270CE658B6
+// LINT_TAG 2204DE5CFEA8E8438A4EF871767A24AC5D759429ED79419A795922EB2402099B
 'use strict';
 import $log from 'hlog';
 import ComponentController from './components/components.controller';
@@ -231,15 +231,7 @@ class AppController extends ComponentController {
         $scope.$on('BUSINESS_UNIT_CHANGED', function (event, arg) {
             self.userData = self.dataService.getUser().getUserData();
         });
-        // TODO - Enable this code
-        // this.fetchAllDashboardQueries();
-
-        // this.waitForUserData = () =>{
-        //     if((!this.userData.menuAccessMap.PSfrmNcProcess65 && this.userData.restrictSupplier) ||  (!this.userData.menuAccessMap.NCfrmNcProcess65 && (this.userData.isWebAdmin || !this.userData.restrictSupplier))){
-
-        //     }
-        // }
-        // this.isSFS = false;
+        
         Layout.init();
         this.dropdownSettings = {
             "scrollableHeight": '300px',
@@ -1969,16 +1961,16 @@ class AppController extends ComponentController {
                             {
                                 "li": [
                                     {
-                                        "isVisible": this.userData.restrictSupplier?this.userCanViewPage('PSfrmRIInspect2') : this.userCanViewPage('RIfrmRIInspect2'),
+                                        "isVisible": this.userCanViewPage('RIfrmRIInspect2'),
                                         "name": lang.SOURCE_INSPECTION,
                                         "url": "app.sourceinspection.sourcelist",
-                                        "accessType": this.userData.restrictSupplier? (this.userData.menuAccessMap.PSfrmRIInspect2 ? this.userData.menuAccessMap.PSfrmRIInspect2.accessType : "N") : (this.userData.menuAccessMap.RIfrmRIInspect2 ? this.userData.menuAccessMap.RIfrmRIInspect2.accessType : "N")
+                                        "accessType": (this.userData.menuAccessMap.RIfrmRIInspect2 ? this.userData.menuAccessMap.RIfrmRIInspect2.accessType : "N")
                                     },
                                     {
-                                        "isVisible": this.userData.restrictSupplier? this.userCanViewPage('PSfrmRiPoLineItem3') : this.userCanViewPage('RIfrmRiPoLineItem2'),
+                                        "isVisible": this.userCanViewPage('RIfrmRiPoLineItem2'),
                                         "name":lang.PURCHASING_DETAIL,
                                         "url": "app.suppliermanagement.purchasingdetail.querybuild",
-                                        "accessType": this.userData.restrictSupplier? (this.userData.menuAccessMap.PSfrmRiPoLineItem3 ? this.userData.menuAccessMap.PSfrmRiPoLineItem3.accessType : "N") : (this.userData.menuAccessMap.RIfrmRiPoLineItem2 ? this.userData.menuAccessMap.RIfrmRiPoLineItem2.accessType : "N")
+                                        "accessType": (this.userData.menuAccessMap.RIfrmRiPoLineItem2 ? this.userData.menuAccessMap.RIfrmRiPoLineItem2.accessType : "N")
                                     }
                                 ]
                             }
@@ -2006,10 +1998,10 @@ class AppController extends ComponentController {
                                 "accessType": this.userData.menuAccessMap.RIfrmLocationField2 ? this.userData.menuAccessMap.RIfrmLocationField2.accessType : "N"
                             },
                             {
-                                "isVisible": this.userData.restrictSupplier? this.userCanViewPage('PSfrmRiPoLineItem3') : this.userCanViewPage('RIfrmRiPoLineItem2'),
+                                "isVisible": this.userCanViewPage('RIfrmRiPoLineItem2'),
                                 "name":lang.PURCHASING_DETAIL,
                                 "url": "app.suppliermanagement.purchasingdetail.querybuild",
-                                "accessType": this.userData.restrictSupplier? (this.userData.menuAccessMap.PSfrmRiPoLineItem3 ? this.userData.menuAccessMap.PSfrmRiPoLineItem3.accessType : "N") : (this.userData.menuAccessMap.RIfrmRiPoLineItem2 ? this.userData.menuAccessMap.RIfrmRiPoLineItem2.accessType : "N")
+                                "accessType": (this.userData.menuAccessMap.RIfrmRiPoLineItem2 ? this.userData.menuAccessMap.RIfrmRiPoLineItem2.accessType : "N")
                             }
                         ]
                     },
@@ -2729,10 +2721,10 @@ class AppController extends ComponentController {
                             {
                                 "li": [
                                     {
-                                        "isVisible": this.userData.restrictSupplier? this.userCanViewPage('PSfrmNcProcess65') : this.userCanViewPage('NCfrmNcProcess65'),
+                                        "isVisible": this.userCanViewPage('NCfrmNcProcess65'),
                                         "name": lang.NONCONFORMANCE,
                                         "url": "app.nonconformance.nclist",
-                                        "accessType": this.userData.restrictSupplier? (this.userData.menuAccessMap.PSfrmNcProcess65 ? this.userData.menuAccessMap.PSfrmNcProcess65.accessType : "N") : (this.userData.menuAccessMap.NCfrmNcProcess65 ? this.userData.menuAccessMap.NCfrmNcProcess65.accessType : "N")
+                                        "accessType": (this.userData.menuAccessMap.NCfrmNcProcess65 ? this.userData.menuAccessMap.NCfrmNcProcess65.accessType : "N")
                                     }
                                 ]
                             }
@@ -2872,10 +2864,10 @@ class AppController extends ComponentController {
                             {
                                 "li": [
                                     {
-                                        "isVisible": this.userData.restrictSupplier? this.userCanViewPage('PSfrmCaProcess1') : this.userCanViewPage('CAfrmCaProcess1'),
+                                        "isVisible": this.userCanViewPage('CAfrmCaProcess1'),
                                         "name": lang.CORRECTIVE_ACTION,
                                         "url": "app.correctiveaction.calist",
-                                        "accessType": this.userData.restrictSupplier? (this.userData.menuAccessMap.PSfrmCaProcess1 ? this.userData.menuAccessMap.PSfrmCaProcess1.accessType : "N") : (this.userData.menuAccessMap.CAfrmCaProcess1 ? this.userData.menuAccessMap.CAfrmCaProcess1.accessType : "N")
+                                        "accessType": (this.userData.menuAccessMap.CAfrmCaProcess1 ? this.userData.menuAccessMap.CAfrmCaProcess1.accessType : "N")
                                     }
                                 ]
                             }
@@ -3591,7 +3583,7 @@ class AppController extends ComponentController {
                                         "isVisible": this.userCanViewPage('AMfrmAMAudit384'),
                                         "name": lang.AUDIT_MANAGEMENT,
                                         "url": "app.auditprocess.auditlist",
-                                        "accessType": this.userData.restrictSupplier? (this.userData.menuAccessMap.PSfrmAMAudit384 ? this.userData.menuAccessMap.PSfrmAMAudit384.accessType : "N") : (this.userData.menuAccessMap.AMfrmAMAudit384 ? this.userData.menuAccessMap.AMfrmAMAudit384.accessType : "N")
+                                        "accessType":  (this.userData.menuAccessMap.AMfrmAMAudit384 ? this.userData.menuAccessMap.AMfrmAMAudit384.accessType : "N")
                                     }
                                 ]
                             }

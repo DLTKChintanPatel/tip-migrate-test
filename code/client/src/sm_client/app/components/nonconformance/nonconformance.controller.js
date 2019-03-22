@@ -1,4 +1,4 @@
-// LINT_TAG ABCA5698A35955C118DEF0F6352634F7B702777618F8603352A82AB3DA019B72
+// LINT_TAG 4FBBC8E30311345B528060142F5CBEC618111D5ED88D0C4E2A01A1176C1CBAF8
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -82,11 +82,7 @@ class NonconformanceController extends ComponentController {
     }
 
     getUserHasEditAccess(thisScope) {
-        if (this.userData.restrictSupplier) {
-            return (!thisScope.objectIsEmpty(thisScope.userData.menuAccessMap.PSfrmNcProcess65) && thisScope.userData.menuAccessMap.PSfrmNcProcess65.accessType == 'E');
-        } else {
             return (!thisScope.objectIsEmpty(thisScope.userData.menuAccessMap.NCfrmNcProcess65) && thisScope.userData.menuAccessMap.NCfrmNcProcess65.accessType == 'E');
-        }
     }
 
     savePreviousState() {
