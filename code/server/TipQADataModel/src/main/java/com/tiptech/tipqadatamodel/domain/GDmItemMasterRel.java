@@ -1,4 +1,4 @@
-// LINT_TAG 7CFDA6FAD150C34E869F70142FB9DE8097D22C0E64C0C48BFB83ECD6C06DE409
+// LINT_TAG 925C96942F29AF28D684C69CE83C9020441BC215E548C8D8EEE326F155DD59D9
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
@@ -25,7 +25,7 @@ public class GDmItemMasterRel  extends DomainBase {
      @JsonDeserialize(using=JsonDateDeserializer.class)
      private Date dateModified;
      private String dmsnBusinessUnit;
-
+     
     public GDmItemMasterRel() {
     }
 
@@ -45,7 +45,7 @@ public class GDmItemMasterRel  extends DomainBase {
        this.dateModified = dateModified;
        this.dmsnBusinessUnit = dmsnBusinessUnit;
     }
-   
+    
     public long getGDmItemMasterRelPk() {
         return this.GDmItemMasterRelPk;
     }

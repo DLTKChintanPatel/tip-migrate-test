@@ -1,4 +1,4 @@
-// LINT_TAG 846A8826EEA0E7376D419B92E1403DE14B39081C84D771D11A371CA81515B592
+// LINT_TAG FADDA856E0BA64A1ED0250E8CD4D7BB9FCC2E3A969A277B78027B69EEDFA2041
  // LINT_TAG 2D93DF2BD653E2F465DC229309B1C9FE19FA87F9412DFC53C84738D9ED2DA6B4
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
@@ -117,6 +117,15 @@ public class DmDocument extends DomainBase {
     private String detailTaskPlanReq;
     private String taskPlanReadyToExecute;
     private List<DmDocumentToKeyword> dmDocumentToKeywordList;
+    
+    private String ncnumber;
+    @JsonSerialize(using=JsonDateSerializer.class)
+    @JsonDeserialize(using=JsonDateDeserializer.class)
+    private Date ncDateCreat;
+    private String ncStatus;
+    @JsonSerialize(using=JsonDateSerializer.class)
+    @JsonDeserialize(using=JsonDateDeserializer.class)     
+    private Date ncDateCls;
     
     public DmDocument () {
     }
@@ -253,6 +262,38 @@ public class DmDocument extends DomainBase {
         this.documentRevision = documentRevision;
         this.whoModified = whoModified;
         this.owner = owner;
+    }
+
+    public String getNcnumber() {
+        return ncnumber;
+    }
+
+    public void setNcnumber(String ncnumber) {
+        this.ncnumber = ncnumber;
+    }
+
+    public Date getNcDateCreat() {
+        return ncDateCreat;
+    }
+
+    public void setNcDateCreat(Date ncDateCreat) {
+        this.ncDateCreat = ncDateCreat;
+    }
+
+    public String getNcStatus() {
+        return ncStatus;
+    }
+
+    public void setNcStatus(String ncStatus) {
+        this.ncStatus = ncStatus;
+    }
+
+    public Date getNcDateCls() {
+        return ncDateCls;
+    }
+
+    public void setNcDateCls(Date ncDateCls) {
+        this.ncDateCls = ncDateCls;
     }
     
     public long getDmDocumentPk () {

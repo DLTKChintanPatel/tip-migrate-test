@@ -1,4 +1,4 @@
-// LINT_TAG 9A4BC0615C2A343F5291197540C49A5421AE4249E0F4F035A464437F4B53BD59
+// LINT_TAG A0A65286F8B475F8EE5CDC667D75990BD0BC6503DF493925FE6517A8B24568A
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -19,6 +19,7 @@ import com.tiptech.tipqadatamodel.dao.DmNotificationDAO;
 import com.tiptech.tipqadatamodel.dao.DmReleasedDAO;
 import com.tiptech.tipqadatamodel.dao.EmailDAO;
 import com.tiptech.tipqadatamodel.dao.KeywordDAO;
+import com.tiptech.tipqadatamodel.dao.NonconformanceDAO;
 import com.tiptech.tipqadatamodel.dao.ReceivingDAO;
 import com.tiptech.tipqadatamodel.dao.SecurityDAO;
 import com.tiptech.tipqadatamodel.dao.SubscriptionDAO;
@@ -47,6 +48,7 @@ import com.tiptech.tipqadatamodel.domain.GContract;
 import com.tiptech.tipqadatamodel.domain.GDepartmentToAprovals;
 import com.tiptech.tipqadatamodel.domain.GEmailMsg;
 import com.tiptech.tipqadatamodel.domain.GKeyword;
+import com.tiptech.tipqadatamodel.domain.Nonconform;
 import com.tiptech.tipqadatamodel.domain.RiRecord;
 import com.tiptech.tipqadatamodel.dto.ApplyDMTemplateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.ApplyDMTemplateResponseDTO;
@@ -231,6 +233,9 @@ public class DMDocumentService {
     
     @Autowired
     private ReceivingDAO receivingDAO;
+    
+    @Autowired
+    private NonconformanceDAO nonconformanceDAO;
         
     public List<DmDocumentResultDTO> getDmDocumentList ( DMDocumentQueryRequestDTO req ) throws Exception {
 
@@ -765,7 +770,7 @@ public class DMDocumentService {
                 //moved to client side due to scope issue
                 response.setMessage("AUTO_PROCESS");
             }
-            
+            getNcRecordForDm(saveDocument);
             response.setDmDocument(saveDocument);
         } else {
             PropertyHelper.copyProperties(req, saveDocument);
@@ -792,7 +797,10 @@ public class DMDocumentService {
             saveDocument.setDateModified(dateUtils.getCurrentDBDate());
             saveDocument.setWhoModified(userInfo.getLoginId());
             saveDocument = dmDocumentDAO.saveOrUpdateDmDocument(saveDocument);
-                saveOrUpdateDmDocumentToKeyword(req);
+            saveOrUpdateDmDocumentToKeyword(req);
+                
+            getNcRecordForDm(saveDocument);
+            
             response.setDmDocument(saveDocument);
             agingService.saveAgingInfo("DM", saveDocument.getDmsn(), saveDocument.getDmStatus(), req.getDmStatus(),
                                 saveDocument.getWhoResp(), " ", saveDocument.getDocRev(),
@@ -864,6 +872,7 @@ public class DMDocumentService {
                     dmDocument.getWhoResp(), " ", dmDocument.getDocRev(),
                     req.getAgingComments(), userInfo.getLoginId(), dmDocument.getBusinessUnit());
             }
+            getNcRecordForDm(dmDocument);
             response.setDmDocument(dmDocument);
         } else {
             response.setMessage("DM_DOCUMENT_NOT_FOUND");
@@ -1253,6 +1262,7 @@ public class DMDocumentService {
                     response.setDmApprGroup(approvalResponse);
                 }
                 
+                getNcRecordForDm(dmDocument);
                 response.setDmDocument(dmDocument);
                 break;
             case "WA":
@@ -1269,7 +1279,7 @@ public class DMDocumentService {
                 
                 //updates current and saves current into hist
                 dmDocumentDAO.saveDmDocument(dmDocument);
-                 
+                getNcRecordForDm(dmDocument);
                 response.setDmDocument(dmDocument);
                 break;
             case "WR":
@@ -1298,6 +1308,7 @@ public class DMDocumentService {
                 //AutoLink
                 linkDmDocument(dmDocument);
                 
+                getNcRecordForDm(dmDocument);
                 response.setDmDocument(dmDocument);
                 break;
             case "REL":
@@ -1332,7 +1343,8 @@ public class DMDocumentService {
 
                 //save and add to hist
                 dmDocumentDAO.saveDmDocument(dmDocument);
-
+                
+                getNcRecordForDm(dmDocument);
                 response.setDmDocument(dmDocument);
                 break;
             default:
@@ -1610,9 +1622,20 @@ public class DMDocumentService {
         agingService.saveAgingInfo("DM", dmDocument.getDmsn(), dmDocument.getDmStatus(), dmDocument.getDmStatus(),
             dmDocument.getWhoResp(), " ", dmDocument.getDocRev(),
             req.getComments(), userInfo.getLoginId(), dmDocument.getBusinessUnit());
-        
+              
+        getNcRecordForDm(returnDmObject);
         response.setDmDocument(returnDmObject);
         return response;
+    }
+    
+    public void getNcRecordForDm(DmDocument dmDocument){
+        if(dmDocument.getNcsn() != null && dmDocument.getNcsn() != 0){
+            Nonconform ncRecord = nonconformanceDAO.getNonconformance(dmDocument.getNcsn(), dmDocument.getBusinessUnit());
+            dmDocument.setNcnumber(ncRecord.getNcnumber());
+            dmDocument.setNcStatus(ncRecord.getNcStatus());
+            dmDocument.setNcDateCreat(ncRecord.getNcDateCreat());
+            dmDocument.setNcDateCls(ncRecord.getNcDateCls());
+        }
     }
        
     public ReassignDmResponseDTO saveUpdatedDmApprovalComments(DmApprovalCommentsRequestDTO req) throws Exception, Throwable {
@@ -1627,6 +1650,7 @@ public class DMDocumentService {
         }
         dmDocument.setApprovalMtsn(memoService.saveMemo("DM", req.getBusinessUnit(), req.getApprovalDescription(), req.getApprovalMtsn()));
         dmDocumentDAO.saveOrUpdateDmDocument(dmDocument);
+        getNcRecordForDm(dmDocument);
         response.setDmDocument(dmDocument);
         return response;
     }
@@ -1717,7 +1741,9 @@ public class DMDocumentService {
         request.getDmDocument().setWhoModified(userInfo.getLoginId());
         request.getDmDocument().setRevision(request.getDmDocument().getRevision() + 1);
         dmDocumentDAO.saveOrUpdateDmDocument(request.getDmDocument());
-        response.setDmDocument(dmDocumentDAO.getDmDocumentRecord(request.getDmDocument().getDmsn(), businessUnitsWithMBU));
+        DmDocument dmDocument = dmDocumentDAO.getDmDocumentRecord(request.getDmDocument().getDmsn(), businessUnitsWithMBU);
+        getNcRecordForDm(dmDocument);
+        response.setDmDocument(dmDocument);
         return response;
     }
     
@@ -1726,6 +1752,7 @@ public class DMDocumentService {
         List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit());
         DmDocument dmRecord = new DmDocument();
         dmRecord = dmDocumentDAO.getDmDocumentRecord(req.getDmsn(), req.getRowBu());
+        getNcRecordForDm(dmRecord);
         response.setDmRecord(dmRecord);
         
         List<DmAppr> approvals = dmApprDAO.getDmAppr(businessUnits, dmRecord.getDmsn());
@@ -1738,7 +1765,7 @@ public class DMDocumentService {
         List<DmNotifications> dmNotoficationsList = dmDocumentDAO.getDmNotificationsList(dmRecord.getDocRev(),dmRecord.getBusinessUnit(), dmRecord.getDmsn() );
         List<DmAging> history = dmDocumentDAO.getDmDocumentActionList(dmRecord.getBusinessUnit(), dmRecord.getDmsn());
         List<DmDocumentToKeyword> keyword = dmDocumentDAO.getDmDocumentToKeywordList(dmRecord.getBusinessUnit(), dmRecord.getDmsn());
-
+        
         if(dmRecord != null) {
             DmType dmType = dmTypeDAO.getDmType(businessUnits, dmRecord.getDmTypeCode());
             response.setDmType(dmType);
@@ -1877,7 +1904,8 @@ public class DMDocumentService {
         if(isNullorEmpty(response.getMessage()) && !dmDocument.getDmStatus().equals(req.getToState())){
             response = documentReverse(req);
         }  
-
+        
+        getNcRecordForDm(dmDocument);
         response.setDmDocument(dmDocument);
         
         return response;
