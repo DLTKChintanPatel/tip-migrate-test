@@ -1,4 +1,4 @@
-// LINT_TAG 9F38C66911DA3176F1BF31ECACE4AFB86449DAEEBAD74D09A205A39CC60E7898
+// LINT_TAG A795A0991C81A055B747F6C8BAA12EBF0AC4375F9A9015E341A1C55712E98DC
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -233,6 +233,9 @@ public class CustomDataCaptureService {
                 break;
             case "SN":
                 table = "SN_CUSTOM_DATA";
+                break;
+            case "CA":
+                table = "CA_CUSTOM_DATA";
                 break;
             default:
                 table = "SN_CUSTOM_DATA";
