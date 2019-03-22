@@ -58,5 +58,8 @@
         <property name="appliesToCH" type="string">
             <column name="APPLIES_TO_CH" length="1" not-null="true" />
         </property>
+        <property name="appliesToCA" type="string">
+            <column name="APPLIES_TO_CA" length="1" not-null="true" />
+        </property>
     </class>
 </hibernate-mapping>
