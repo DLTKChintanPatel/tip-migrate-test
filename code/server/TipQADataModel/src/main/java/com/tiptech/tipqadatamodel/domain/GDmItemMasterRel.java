@@ -25,6 +25,8 @@ public class GDmItemMasterRel  extends DomainBase {
      @JsonDeserialize(using=JsonDateDeserializer.class)
      private Date dateModified;
      private String dmsnBusinessUnit;
+     
+     private boolean modified = false;
 
     public GDmItemMasterRel() {
     }
@@ -44,6 +46,14 @@ public class GDmItemMasterRel  extends DomainBase {
        this.whoModified = whoModified;
        this.dateModified = dateModified;
        this.dmsnBusinessUnit = dmsnBusinessUnit;
+    }
+
+    public boolean isModified() {
+        return modified;
+    }
+
+    public void setModified(boolean modified) {
+        this.modified = modified;
     }
    
     public long getGDmItemMasterRelPk() {
