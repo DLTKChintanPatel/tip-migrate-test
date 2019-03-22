@@ -1,4 +1,4 @@
-// LINT_TAG C361D4EC4DB4B825DF2CF3B96F248B0D51E49B245E241E625561F21767F9D2
+// LINT_TAG 69584C06A2943260C97E22C8CE6E2933A449E6A733D6EECA0452EE58BC12EE7D
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -16,7 +16,6 @@ public class CaCustomDataGetRequestDTO {
     private List<Long> elementId;
     private long casn;
     private String caLetter;
-    private long caLine;
     private String screenName;
     private String businessUnit;
 
@@ -60,16 +59,6 @@ public class CaCustomDataGetRequestDTO {
         this.caLetter = caLetter;
     }
 
-    public long getCaLine() {
-        return caLine;
-    }
-
-    public void setCaLine(long caLine) {
-        this.caLine = caLine;
-    }
-    
-    
-    
     public boolean validate() throws Exception {
         boolean result;
         if (this.getCasn()== 0 && StringHelper.isNullorEmpty(this.getScreenName()) && StringHelper.isNullorEmpty(this.getBusinessUnit())) {

@@ -1,4 +1,4 @@
-// LINT_TAG BB61F378171BCFF8F4CD4B8E4DADCC490CDB0D9BE7E6CCA0DC75106DA141B64B
+// LINT_TAG B65751D02CE6821DB895481454E714E4868495ADD243C90C47248C94AAE514C3
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -17,7 +17,6 @@ public class CaCustomDataSaveRequestDTO {
     private String loginId;
     private long casn;
     private String caLetter;
-    private long caLine;
     private String screenName;
     private String businessUnit;
 
@@ -81,14 +80,4 @@ public class CaCustomDataSaveRequestDTO {
     public void setCaLetter(String caLetter) {
         this.caLetter = caLetter;
     }
-
-    public long getCaLine() {
-        return caLine;
-    }
-
-    public void setCaLine(long caLine) {
-        this.caLine = caLine;
-    }
-    
-    
 }
