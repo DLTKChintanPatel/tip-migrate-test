@@ -1,4 +1,4 @@
-// LINT_TAG 192876BB232FAAC4EFA7FCB2E31B583C4F500804E79DE7B5BBBE5F79B460B6DC
+// LINT_TAG B57718A81065E38B497D7DF55DDA55AFD81AABD650AA7E4F5A0CD2AB2DABCDA
 'use strict';
 import $log from 'hlog';
 import ReceivingInspectionController from '../receivingInspection.controller';
@@ -63,9 +63,7 @@ class RIResultController extends ReceivingInspectionController {
             this.loadUILayout();
             this.loadGridData();
             this.loadResultRemarks();
-            if(this.quantities) {
-                this.clearQuantities();
-            }
+            this.clearQuantities();
         });
 
         this.editAccessBasedOnModuleSetup = this.domain.allowViewEditInspections || (!this.objectIsEmpty(this.domain.currentSelectedRI)  && this.domain.currentSelectedRI.startedBy == this.userData.loginId);
@@ -84,9 +82,7 @@ class RIResultController extends ReceivingInspectionController {
         } else if (!this.objectIsEmpty(this.domain.currentSelectedRI)) {
             this.loadUILayout();
             this.loadResultRemarks();
-            if (this.quantities) {
-                this.clearQuantities();
-            }
+            setTimeout(() => { this.clearQuantities(); this.scope.$apply(); }, 0);
         }
     }
 
@@ -104,9 +100,7 @@ class RIResultController extends ReceivingInspectionController {
                 this.loadUILayout();
                 this.loadGridData();
                 this.loadResultRemarks();
-                if (this.quantities) {
-                    this.clearQuantities();
-                }
+                setTimeout(() => { this.clearQuantities(); this.scope.$apply(); }, 0);
             }
         });
     }
