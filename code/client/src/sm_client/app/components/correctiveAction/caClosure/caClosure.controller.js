@@ -1,4 +1,4 @@
-// LINT_TAG 7D468498D1A36EC84E7C049E28547719F84CF943D8AAB16F6860582DA764AEBE
+// LINT_TAG 335DA66CEAF63325978A7567C6EED8026017468896ED14CE30D319AA8ACE14E7
 'use strict';
 import $log from 'hlog';
 import CorrectiveActionController from '../correctiveAction.controller';
@@ -505,8 +505,8 @@ class CaClosureController extends CorrectiveActionController {
     applyMenuItemAccess () {
         this.domain.userHasEditAccess = false;
         if ( this.isFromCaUIConfig == false ) {
-            if ( super.getUserCanViewPage( this, this.userData.menuAccessMap.PStsClosure336, this.userData.menuAccessMap.CAtsClosure336 ) ) {
-                if ( super.getUserHasEditAccess( this, this.userData.menuAccessMap.PStsClosure336, this.userData.menuAccessMap.CAtsClosure336 ) ) {
+            if ( super.getUserCanViewPage( this, this.userData.menuAccessMap.CAtsClosure336 ) ) {
+                if ( super.getUserHasEditAccess( this, this.userData.menuAccessMap.CAtsClosure336 ) ) {
                     this.setIsStatusViewOnly( false );
                     this.domain.userHasEditAccess = true;
                 } else {

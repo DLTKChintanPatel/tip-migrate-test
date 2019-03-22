@@ -1,4 +1,4 @@
-// LINT_TAG 4CEE8EC3FA51433041612F4271F81375B88D9B2B52D1E89DDE028B07239A8134
+// LINT_TAG 9C6C13218E4CE43C5E05196A4F915D8B84D06AE5A3AEFCDA646835DD1900C019
 
 'use strict';
 import $log from 'hlog';
@@ -1234,8 +1234,8 @@ class caDiscrepancyController extends CorrectiveActionController {
     applyMenuItemAccess () {
         this.domain.userHasEditAccess = false;
         if ( this.isFromCaUIConfig == false ) {
-            if ( super.getUserCanViewPage( this, this.userData.menuAccessMap.PStsDiscrepancy336, this.userData.menuAccessMap.CAtsDiscrepancy336 ) ) {
-                if ( super.getUserHasEditAccess( this, this.userData.menuAccessMap.PStsDiscrepancy336, this.userData.menuAccessMap.CAtsDiscrepancy336 ) ) {
+            if ( super.getUserCanViewPage( this, this.userData.menuAccessMap.CAtsDiscrepancy336 ) ) {
+                if ( super.getUserHasEditAccess( this, this.userData.menuAccessMap.CAtsDiscrepancy336 ) ) {
                     this.setIsStatusViewOnly( false );
                     this.domain.userHasEditAccess = true;
                 } else {
