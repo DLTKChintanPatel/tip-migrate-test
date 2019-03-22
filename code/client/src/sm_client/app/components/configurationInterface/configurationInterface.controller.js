@@ -1,4 +1,4 @@
-// LINT_TAG 49908C3D74BE75609B06D43235CF1D2753AFABD71A103D2BD08CA11F7705D857
+// LINT_TAG 5A2965B4F28C98CCD53BD8348FB8CD9296C4CF13FC317F90836FFE38B082B781
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -52,7 +52,7 @@ class configurationInterfaceController extends ComponentController {
             if (data.data.agentInfoList) {
                 this.domain.originalGridData = data.data.agentInfoList;
             } else {
-                this.domain.securityGroupList = [];
+                this.domain.originalGridData = [];
             }
             console.log(JSON.stringify(data.data.agentInfoList));
         });
