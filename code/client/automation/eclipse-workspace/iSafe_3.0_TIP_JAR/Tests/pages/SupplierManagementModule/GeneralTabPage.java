@@ -1,5 +1,8 @@
 package pages.SupplierManagementModule;
 
+import java.text.DateFormat;
+import java.text.SimpleDateFormat;
+import java.util.Date;
 import java.util.List;
 
 import org.openqa.selenium.By;
@@ -14,7 +17,7 @@ public class GeneralTabPage extends ApplicationKeywords {
 
 	private static final String tableHeader = "Table Header Xpath#xpath=//tr[contains(@class,'dx-header-row')]//div[contains(@class,'dx-datagrid-text-content')]";
 	private static final String tableRow = "List Table Rows#xpath=//tr[contains(@class,'dx-data-row')]";
-
+	private static final String supplierInputBox = "Supplier input box#xpath=//input[@id='supplier']";
 
 	public GeneralTabPage(BaseClass obj) {
 		super(obj);
@@ -466,6 +469,62 @@ public class GeneralTabPage extends ApplicationKeywords {
 			clickOn(btn_tabName);
 		}
 	 */
+	
+	
+	
+	public void supplierNumber(String supplier) {
+		boolean flag = false;
+		try {
+		DateFormat dateFormat = new SimpleDateFormat("dd/MM/yy/HH/mm/ss");
+		Date date = new Date();
+
+		String currentDataandTime = dateFormat.format(date);
+		String[] dataandTime = currentDataandTime.split("/");
+		if(isElementDisplayed(supplierInputBox)) {
+		typeIn(supplierInputBox, supplier);
+		for (int index = 0; index < dataandTime.length; index++) {
+		WebElement dateField = driver.findElement(By.xpath("//input[@id='supplier']"));
+		dateField.sendKeys("_");
+		dateField.sendKeys(dataandTime[index]);
+		//typeIn(supplierInputBox, "_");
+		//typeIn(supplierInputBox, dataandTime[index]);
+		flag = true;
+		}
+
+		}
+		else {
+		testStepFailed("No any Supplier field is visible");
+		flag = false;
+		}
+		if(flag = true) {
+		testStepPassed("New supplier is entered in Supplier field");
+		}
+
+		}
+		catch(Exception e) {
+
+		testStepFailed(e.getMessage());
+		}	
+	
+	}
+	
+	
+	public String getSupplierNumber_value() {
+		String value=null;
+		try {
+
+		value=	getAttributeValue(supplierInputBox,"value");
+		}
+		catch(Exception e) {
+		e.printStackTrace();
+		}
+		return value;
+		}
+	
+	
+	
+	
+	
 
 
 }

@@ -68,7 +68,8 @@ public class SupplierManagement extends ApplicationKeywords {
 	private static final String commodity_tableHeader = "Table Header Xpath#xpath=//tr[contains(@class,'dx-header-row')]//div[contains(@class,'dx-datagrid')]";
 	public static final String approval_group = "Table header xpath #xpath=//tr[contains(@class,'dx-header-row')]//div[contains(@class,'dx-datagrid')]";
 	public static final String addresssavebutton="Saving the address button #xpath=//div[@id='SMAddressParentId']//button[text()='Save']";
-	
+	public static final String Minus="Deleting a record #xpath=//i[@class='glyphicon glyphicon-minus']";
+	public static final String Ok_alertmsg ="Ok button in 'Are you sure you wish to remove this subtier' pop up#xpath=//div[@id='confirmMess']//button[@title='Ok']";
 	public SupplierManagement(BaseClass obj) {
 		super(obj);
 
@@ -1487,6 +1488,7 @@ public void associatesubtierscheck(String Value) {
 					if(!actualResult.equals("")) {
 						waitTime(10);
 						clickOn(ColumnField);
+						testStepPassed("The Existing data with particular"+expectedResult+"  row Exists ");
 						break;
 					}
 					else
@@ -2898,4 +2900,256 @@ public void deleteYesNov2(String headingXpath)
 	}
 	
 }
+
+
+
+		public void Associatesubtiervalcheck(String val, String id, String headerName) {
+			int index = 1;
+			String value = null;
+			String table = "table#xpath=//div[@id='"+id+"']";
+			try {
+				String tablevalue="tablevalue#xpath=//div[@id='supplierListGridContainer']//table//tbody//tr[not(contains(@class,'header'))]//td[1]";
+				int coloumnheaderIndex = getTableColumnIndexs(id, table, tableHeader, headerName);
+				List<WebElement>l1= driver.findElementsByXPath(tablevalue);
+				for(WebElement ele:l1) {
+					value=ele.getText().trim();
+					if(value.equals(val)) {
+						ele.click();
+						clickOn(modalokbuttonquery);
+						break;
+					}
+					else if(value.equals("")) {
+						JavascriptExecutor js = (JavascriptExecutor) driver;
+						WebElement scrollBar = driver.findElement(By.xpath("//div[@id='supplierListGridContainer']//tr[contains(@class,'dx-data-row')]["+index+"]//td["+coloumnheaderIndex+"]"));
+						js.executeScript("arguments[0].scrollIntoView();", scrollBar);
+						value=ele.getText().trim();
+						if(value.equals(val)) {
+							ele.click();
+							clickOn(modalokbuttonquery);
+							break;
+						}
+						else {
+							index++;
+						}
+		
+					}
+					else {
+						index++;
+					}
+				}
+			}
+			catch(Exception e) {
+				e.printStackTrace();
+			}
+		}
+
+
+  public void clickok() {
+	  try {
+		  clickOn(modalokbuttonquery); 
+	  }
+	  catch(Exception e) {
+		  e.printStackTrace();
+	  }
+	  	  	  
+	  
+  }
+
+
+  public void VerifydataIntable(String id,String headerName,String expectedResult ) {
+	  try {
+	  String ColumnField = null;
+	  String actualResult = null;
+	  String table = "Table#xpath=//div[@id='"+id+"']";
+
+	  int coloumnheaderIndex = getTableColumnIndexs(id, table, tableHeader, headerName);
+	  int rowindex = getTableRowIndexs(id, tableHeader, headerName,expectedResult);
+	  List<WebElement> tableRows = getTableRows(table, tableRow);
+	  if(tableRows.isEmpty()) {
+	  testStepPassed("Succesfully removed the data.");
+	  }
+	  else {
+	  testStepFailed("Failed to remove data");
+	  }
+
+	  }
+	  catch(Exception e) {
+	  e.printStackTrace();
+	  }
+	  }
+
+
+  public void Minus_and_OK() {
+
+	  try {
+	  clickOn(Minus);
+	  clickOn(Ok_alertmsg);
+	  testStepPassed("Sucessfully clicked on minus Icon");
+	  } catch (Exception e) {
+	  // TODO Auto-generated catch block
+	  e.printStackTrace();
+	  testStepFailed("Failed to click on minus Icon");
+	  }
+	  }
+
+
+
+  public void enterDatainTextField(String id, String inputValue) {
+	
+	  String textfield = "textfield#xpath=//input[@id='"+id+"']";
+
+	  try {
+	  if(isElementPresent(textfield)) {
+	  typeIn(textfield, inputValue);
+	  testStepPassed("Supplier name Sucesfully"+inputValue+" Entered ");
+	  }
+	  else {
+	  testStepFailed("No field is Displayed");
+	  }
+	  }
+
+	  catch(Exception e) {
+	  e.printStackTrace();
+	  }
+	  }
+
+
+  
+  
+  public void clickOnSupplyMasterExistingRowV2(String headerName, String expectedResult, String id) {
+
+		waitTime(8);
+		String ColumnField = null;
+		String actualResult = null;
+		String table = "Table#xpath=//div[@id='" + id + "']";
+		try {
+			int coloumnheaderIndex = getTableColumnIndexs(id, table, tableHeader, headerName);
+			int rowindex = getTableRowIndexs(id, tableHeader, headerName, expectedResult);
+			List<WebElement> tableRows = getTableRows(table, tableRow);
+			if (!tableRows.isEmpty()) {
+				for (WebElement tableRow : tableRows) {
+					ColumnField = " Column#xpath=//div[@id='" + id + "']//tr[contains(@class,'dx-data-row')]["
+							+ rowindex + "]//td[" + coloumnheaderIndex + "]";
+					actualResult = tableRow
+							.findElement(By.xpath("//div[@id='" + id + "']//tr[contains(@class,'dx-data-row')]["
+									+ rowindex + "]//td[" + coloumnheaderIndex + "]"))
+							.getText();
+					if (actualResult.equals(expectedResult)) {
+						clickOn(ColumnField);
+						waitTime(4);
+					//	clickOnSupplierTypeOkButton(buttonName);
+						clickok();
+						break;
+					} else {
+						JavascriptExecutor js = (JavascriptExecutor) driver;
+						WebElement scrollBar = driver
+								.findElement(By.xpath("//div[@id='" + id + "']//tr[contains(@class,'dx-data-row')]["
+										+ rowindex + "]//td[" + coloumnheaderIndex + "]"));
+						js.executeScript("arguments[0].scrollIntoView();", scrollBar);
+					}
+				}
+			} else {
+				testStepFailed("No row may be present in grid containing table");
+			}
+		}
+
+		catch (Exception e) {
+			testStepFailed("Validate Grid Cointaining details functionality failed.ERROR :" + e.getClass());
+			e.printStackTrace();
+		}
+
+	}
+  
+  
+	  public void clickOnSupplierTypeOkButton(String buttonName) {
+	  	try {
+	  		String buttonXpath = "" + buttonName + " Button#xpath=//div[@id='NcTypeSelect']//h5[text()='Please Select an NC Type']/parent::div/parent::div/div[@class='modal-footer']/button[text()='"+buttonName+"']";
+	  		if (isElementDisplayed(buttonXpath)) {
+	  			clickOn(buttonXpath);
+	  		} else {
+	  			testStepFailed("[" + buttonName + "] button is not available");
+	  		}
+	  	} catch (Exception e) {
+	  		testStepFailed("Click on button [" + buttonName + "]");
+	  	}
+	
+	  } 
+  
+  
+  public void movetotab() {
+	  try {
+		 //String btn_tabName = "" + tabName + " Tab name#xpath=//a[contains(text(),'" + tabName + "')]";
+		 String login_logo="This is the home Page#xpath=//i[@class='glyphicon glyphicon-chevron-right noMargin']";
+		  moveToElement(login_logo);		  
+	  }
+	  catch(Exception e) {
+		  testStepFailed("Cant move to required tab");
+	  }
+  }
+ 
+	public void singleClickOnSuppilerMasterExistingRows(String headerName, String expectedResult, String id) {
+		String ColumnField = null;
+		String actualResult = null;
+		String table = "Table#xpath=//div[@id='"+id+"']";
+		int index =1;
+		try {
+			int coloumnheaderIndex = getTableColumnIndexs(id, table, tableHeader, headerName);
+			//int rowindex = getTableRowIndexs(id, tableHeader, headerName,expectedResult);
+			List<WebElement> tableRows = getTableRows(table, tableRow);
+			if(!tableRows.isEmpty()) {
+				for (WebElement tableRow : tableRows) {
+					ColumnField = " Existing Data from the grid #xpath=//div[@id='"+id+"']//tr[contains(@class,'dx-data-row')]["+index+"]//td["+coloumnheaderIndex+"]";
+					actualResult = tableRow.findElement(By.xpath("//div[@id='"+id+"']//tr[contains(@class,'dx-data-row')]["+index+"]//td["+coloumnheaderIndex+"]")).getText();
+					if(actualResult.equals(expectedResult)) {
+						waitTime(10);
+						clickOn(ColumnField);
+						testStepPassed("The Existing data with particular"+expectedResult+"  row Exists ");
+						break;
+					}
+					else if(actualResult.equals(""))
+					{
+						JavascriptExecutor js = (JavascriptExecutor) driver;
+						WebElement scrollBar = driver.findElement(By.xpath("//div[@id='"+id+"']//tr[contains(@class,'dx-data-row')]["+index+"]//td["+coloumnheaderIndex+"]"));
+						js.executeScript("arguments[0].scrollIntoView();", scrollBar);
+						actualResult = tableRow.findElement(By.xpath("//div[@id='"+id+"']//tr[contains(@class,'dx-data-row')]["+index+"]//td["+coloumnheaderIndex+"]")).getText();
+						if(actualResult.equals(expectedResult)) {
+							clickOn(ColumnField);
+							testStepPassed("The Existing data with particular"+expectedResult+"  row Exists ");
+							break;
+						}
+						else {
+							index++;
+						}
+					}
+					else {
+						index++;
+					}
+				}
+			}
+			else {
+				testStepFailed("No row may be present in grid containing table");
+			}
+		}
+
+		catch (Exception e) {
+			testStepFailed("Validate Grid Cointaining details functionality failed.ERROR :" + e.getClass());
+			e.printStackTrace();
+		}
+
+	}
+	
+	public void Suplier(String value) {
+		try {
+	   String Labelname="Table#xpath=//div[@id='findSupplierQuery']//label[normalize-space()='Supplier']/../..//input[@type='text']";		
+	   typeIn(Labelname, value);
+	   clickOn(popupqueryselect);
+			
+		}
+		catch(Exception e) {
+			testStepFailed("Supplier vAue does not Passed :" + e.getClass());
+			e.printStackTrace();
+			
+		}
+	}
+
 }

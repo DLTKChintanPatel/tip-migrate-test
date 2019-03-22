@@ -3823,6 +3823,11 @@ public void ncTypemenus(String value) {
 
 	}
 
+
+
+
+
+
         public void VerifyreviseddateandUser(String user,String id ,String loginId) {
 	    try {
 	    	
@@ -3933,8 +3938,8 @@ public void ncTypemenus(String value) {
         		testStepFailed("Click on button [" + buttonName + "]");
         	}
 
-        }
-         
+        } 
+        
         public void disableCheckbox(String fieldid) {
       
        try {
@@ -4039,7 +4044,7 @@ public void ncTypemenus(String value) {
     			clickOn(radioButtonXpath);
 
     			clickOnButton("Query");
-    		//	clickOnNonconformanceExistingRow("Appr Grp", "MENG", "findAssigneeQueryResult");
+    			//clickOnNonconformanceExistingRow("Appr Grp", "MENG", "findAssigneeQueryResult");
     			clickOnfirstRowinFindForm("assigneeListGridContainer");
     	
     			String okButtonXpath = "Radio Button#xpath=//ncapprovals[@class='ng-scope ng-isolate-scope']//div[@id='findAssigneeModel']//div[@class='fixed-length ng-binding'][contains(text(),'Ok')]";
@@ -4087,7 +4092,7 @@ public void ncTypemenus(String value) {
         public void addprocessQueryDetails() {
     		try {
     			String radioButtonXpath = "Rad #xpath=//div[@id='ncPageContainer']//div[@id='findAssigneeQuery']//label[normalize-space()='Approval Group']/input[@type='radio']";
-
+      //div[@id='ncPageContainer']//div[@id='findAssigneeQuery']//label[normalize-space()='Person']/input[@type='radio']
     			clickOn(radioButtonXpath);
     			
     			clickOnButton("Query");
@@ -4162,4 +4167,56 @@ public void ncTypemenus(String value) {
             testStepFailed("Failed to scroll to an Top");
             }
             }
+            
+            
+            public void verifyCheckbox(String checkboxname ) {
+            	boolean flag = false;
+            	
+            	int index=1;
+            	  try {
+            			
+          			String [] expectedValues = checkboxname.split(",");
+          			for(String data : expectedValues) {
+          		   String ele ="Checkbox in nctype#xpath=//label[normalize-space()='" +data+ "']/..//input[@type='checkbox']";
+          		   	WebElement checkbox = findWebElement(ele);
+            		  if(checkbox.isSelected()) {
+            			  testStepPassed("Check box is selected");  
+            			  flag=true;          			 
+            			  index++;
+            			
+            		  }
+            		  else {
+            			  clickOn(ele);
+            			  testStepPassed("it is unselected so i am checking");
+            		  }
+            		  
+            		  if(flag = false) {         				
+            				testStepFailed(" Any Check box is not there "+data+"  ");
+            				
+            					}
+            				
+          			}	              		  
+                      }catch (Exception e) {
+                      testStepFailed("Any Check box is not there  ");
+                      }
+            	
+            }
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
 }

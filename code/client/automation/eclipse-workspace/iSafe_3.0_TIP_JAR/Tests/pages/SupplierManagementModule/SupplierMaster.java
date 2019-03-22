@@ -1952,6 +1952,38 @@ public class SupplierMaster extends ApplicationKeywords {
 		}
 
 	}
+	
+	
+	
+	public void Subtierplusordelete(String action) {
+		try {
+	
+			String addDeleteButton = "Add Button#xpath=//i[@class='glyphicon glyphicon-"+action+"']";
+			clickOn(addDeleteButton);
+			testStepPassed(" button is clicked  New"+action+" AssociatedSubtier");
+		
+		}
+		catch (Exception e) {
+			testStepFailedDB("button is not  clicked  AssociatedSubtier");
+			e.printStackTrace();
+		}		
+	}
+
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
 
 }
 
