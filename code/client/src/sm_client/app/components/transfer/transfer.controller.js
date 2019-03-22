@@ -1,4 +1,4 @@
-// LINT_TAG FCBBAF66B0F5AFEED06EE24845555602308F0D7FCCECF11CAD832D64E99CFBC
+// LINT_TAG 6A44826DCF9789560EC3313C3FC0288E302229789103FCB7A4689C0AE102B1AA
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -114,7 +114,7 @@ class TransferController extends ComponentController {
         //This is for redirecting to nonconformance identification from other app
         let url = new URL(window.location.href);
         if ((this.userData.licenseInfo.nc && (this.userData.moduleId != this.enums.MODULE_NAME.SFE))) { 
-            if ((this.userData.menuAccessMap.NCfrmNcProcess65 || (!this.userData.isWebAdmin))) {
+            if (this.userData.menuAccessMap.NCfrmNcProcess65) {
                 let state = url.searchParams.get("state");
                 if (state && state.includes("app.nonconformance")) {
                     let params = {
@@ -132,7 +132,7 @@ class TransferController extends ComponentController {
             }
 
             //This is for redirecting to CA identification from other app
-            if ((this.userData.menuAccessMap.CAfrmCaProcess1 || (!this.userData.isWebAdmin))) {
+            if (this.userData.menuAccessMap.CAfrmCaProcess1) {
                 let state = url.searchParams.get("state");
                 if (state && state.includes("app.correctiveaction")) {
                     let params = {
@@ -155,15 +155,15 @@ class TransferController extends ComponentController {
             this.$state.go('app.shopfloorexecution.sfelist');
             return;
         }
-        if ( this.userData.licenseInfo.am && this.userData.moduleId != this.enums.MODULE_NAME.SFE && (this.userData.menuAccessMap.AMfrmAMAudit384 || (!this.userData.isWebAdmin)) ) {
+        if ( this.userData.licenseInfo.am && this.userData.moduleId != this.enums.MODULE_NAME.SFE && (this.userData.menuAccessMap.AMfrmAMAudit384) ) {
             this.$state.go('app.auditprocess.auditlist');
             return;
         }
-        if ( this.userData.licenseInfo.ca && this.userData.moduleId != this.enums.MODULE_NAME.SFE && (this.userData.menuAccessMap.CAfrmCaProcess1 || (!vm.userData.isWebAdmin)) ) {
+        if ( this.userData.licenseInfo.ca && this.userData.moduleId != this.enums.MODULE_NAME.SFE && (this.userData.menuAccessMap.CAfrmCaProcess1) ) {
             this.$state.go('app.correctiveaction.calist');
             return;
         }
-        if ( this.userData.licenseInfo.nc && this.userData.moduleId != this.enums.MODULE_NAME.SFE && (this.userData.menuAccessMap.NCfrmNcProcess65 || (!this.userData.isWebAdmin)) ) {
+        if ( this.userData.licenseInfo.nc && this.userData.moduleId != this.enums.MODULE_NAME.SFE && (this.userData.menuAccessMap.NCfrmNcProcess65) ) {
             this.$state.go('app.nonconformance.nclist');
             return;
         }
