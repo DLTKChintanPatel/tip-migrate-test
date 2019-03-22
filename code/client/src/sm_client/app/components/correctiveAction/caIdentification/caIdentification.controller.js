@@ -1,4 +1,4 @@
-// LINT_TAG EED64621B86D7D6E7A0BCD3F79E8B85E0E19B07BF61913FA3214FA0524625867
+// LINT_TAG A940D5270CC425D8C1B639F171FC52CF613F17ACAB7DC14F4254208C39BF9743
 'use strict';
 import $log from 'hlog';
 import CorrectiveActionController from '../correctiveAction.controller';
@@ -1561,6 +1561,7 @@ class CaIdentificationController extends CorrectiveActionController {
                                         this.domain.currentCaRecordIndex = (this.domain.getCurrentGridResults().length);
                                         this.domain.setCaRecord(this.caRecord);
                                     }
+                                    this.saveCustomElementsData();
                                     // this.drawRedBorders();
                                 }
                             }
@@ -1861,6 +1862,7 @@ class CaIdentificationController extends CorrectiveActionController {
                 }
                 this.enableDisableFields();
                 // this.drawAsterisks();
+                this.loadCustomElementsData();
                 this.updateViews();
             });
         });

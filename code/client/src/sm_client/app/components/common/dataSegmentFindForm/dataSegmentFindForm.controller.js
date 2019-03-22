@@ -44,6 +44,7 @@ class DataSegmentFindFormController {
             businessUnit: self.userData.businessUnit,
             appliesToNc: lookupParams.appliesTo == 'NC' ? "T" : null,
             appliesToCh: lookupParams.appliesTo == 'CH' ? "T" : null,
+            appliesToCh: lookupParams.appliesTo == 'CA' ? "T" : null,
             appliesToRi: lookupParams.appliesTo == 'RI' ? "T" : null,
             appliesToOperation: lookupParams.appliesTo == 'OPERATION' ? 'T' : null,
             appliesToIp: lookupParams.appliesTo == 'IP' ? 'T' : null
