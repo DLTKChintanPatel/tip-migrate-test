@@ -1,4 +1,4 @@
-// LINT_TAG E1799A261BF2A2EE64050B496B455F343B35E84D93750A11833F04A8C045F6AA
+// LINT_TAG 3DCA89D0C281029DD1CF422ED34BA976043C3B4381FE94D41912FAEA74FFB99B
 'use strict';
 
 import $log from 'hlog';
@@ -37,11 +37,11 @@ class DmAssociatedChildDocumentController extends dmEvaluationController {
         this.userData = this.dataService.getUser().getUserData();
         this.gridContainer = "dmAssociatedChildDocument";
         this.todayDate = new Date();
-        // if(this.userData.menuAccessMap.CAfrmCaApprovals160 && this.userData.menuAccessMap.CAfrmCaApprovals160.accessType == 'E') {
-        //     this.relationIsScreenReadOnly = false;
-        // } else {
-        //     this.relationIsScreenReadOnly = true;
-        // }
+        if(this.userData.menuAccessMap.DMtsEvaluation659 && this.userData.menuAccessMap.DMtsEvaluation659.accessType == 'E' && this.domain.dmData && this.domain.dmData.dmRecord && this.domain.dmData.dmRecord.dmStatus === "WE") {
+            this.relationIsScreenReadOnly = false;
+        } else {
+            this.relationIsScreenReadOnly = true;
+        }
         $scope.$on('DM_PROCESS_SAVE', () => {
             this.process();
         });
@@ -76,7 +76,7 @@ class DmAssociatedChildDocumentController extends dmEvaluationController {
 
     loadGridData() {
         this.gridConfig = this.getGridConfig();
-        if(this.domain.dmData.childDocs){
+        if(this.domain.dmData.childDocs && this.domain.dmData.childDocs.length > 0){
             this.gridData = this.domain.dmData.childDocs;
         }
     }
@@ -197,12 +197,6 @@ class DmAssociatedChildDocumentController extends dmEvaluationController {
                             container.append(self.$compile(`<i class="fa fa-ellipsis-v pull-right" ng-click="vm.openDepartmentFindForm(${options.rowIndex})"></i>`)(self.scope));
                         }
                     };
-                    col.validationRules = [
-                        {
-                            type: "required",
-                            message: self.vari[0].ENTER_VALID_LOGIN_ID
-                        },
-                    ];
                 }
             });
         };
