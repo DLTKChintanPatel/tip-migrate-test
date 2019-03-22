@@ -1,4 +1,4 @@
-// LINT_TAG 5DEA61E64E21179D8B8F98710BB8F42158A8D4289CF442558A9879D6A44AF29
+// LINT_TAG 9E471B7D66087AB4377D2A9D115FC16740393A73CA0139720DBE0146A064B8F
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -32,10 +32,15 @@ public class CustomElementDTO extends BaseDTO{
     private long revision;
     private String businessUnit;
     private String appliesToOperation;
-    private String appliesToNc;
-    private String appliesToRi;
-    private String appliesToIp;
-    private String appliesToCh;
+    private String appliesToAM;
+    private String appliesToCA;
+    private String appliesToCH;
+    private String appliesToDM;
+    private String appliesToGT;
+    private String appliesToIP;
+    private String appliesToNC;
+    private String appliesToRI;
+    private String appliesToSN;
 
     public long getElementId() {
         return elementId;
@@ -141,22 +146,6 @@ public class CustomElementDTO extends BaseDTO{
         this.appliesToOperation = appliesToOperation;
     }
 
-    public String getAppliesToNc() {
-        return appliesToNc;
-    }
-
-    public void setAppliesToNc(String appliesToNc) {
-        this.appliesToNc = appliesToNc;
-    }
-
-    public String getAppliesToRi() {
-        return appliesToRi;
-    }
-
-    public void setAppliesToRi(String appliesToRi) {
-        this.appliesToRi = appliesToRi;
-    }
-
     public String getScreenName() {
         return screenName;
     }
@@ -165,27 +154,81 @@ public class CustomElementDTO extends BaseDTO{
         this.screenName = screenName;
     }
 
-    public String getAppliesToIp() {
-        return appliesToIp;
+    public String getAppliesToAM() {
+        return appliesToAM;
     }
 
-    public void setAppliesToIp(String appliesToIp) {
-        this.appliesToIp = appliesToIp;
-    } 
-
-    public String getAppliesToCh() {
-        return appliesToCh;
+    public void setAppliesToAM(String appliesToAM) {
+        this.appliesToAM = appliesToAM;
     }
 
-    public void setAppliesToCh(String appliesToCh) {
-        this.appliesToCh = appliesToCh;
+    public String getAppliesToCA() {
+        return appliesToCA;
+    }
+
+    public void setAppliesToCA(String appliesToCA) {
+        this.appliesToCA = appliesToCA;
+    }
+
+    public String getAppliesToCH() {
+        return appliesToCH;
+    }
+
+    public void setAppliesToCH(String appliesToCH) {
+        this.appliesToCH = appliesToCH;
+    }
+
+    public String getAppliesToDM() {
+        return appliesToDM;
+    }
+
+    public void setAppliesToDM(String appliesToDM) {
+        this.appliesToDM = appliesToDM;
+    }
+
+    public String getAppliesToGT() {
+        return appliesToGT;
+    }
+
+    public void setAppliesToGT(String appliesToGT) {
+        this.appliesToGT = appliesToGT;
+    }
+
+    public String getAppliesToIP() {
+        return appliesToIP;
+    }
+
+    public void setAppliesToIP(String appliesToIP) {
+        this.appliesToIP = appliesToIP;
+    }
+
+    public String getAppliesToNC() {
+        return appliesToNC;
+    }
+
+    public void setAppliesToNC(String appliesToNC) {
+        this.appliesToNC = appliesToNC;
+    }
+
+    public String getAppliesToRI() {
+        return appliesToRI;
+    }
+
+    public void setAppliesToRI(String appliesToRI) {
+        this.appliesToRI = appliesToRI;
+    }
+
+    public String getAppliesToSN() {
+        return appliesToSN;
+    }
+
+    public void setAppliesToSN(String appliesToSN) {
+        this.appliesToSN = appliesToSN;
     }
 
     @Override
     public String toString() {
-        return "CustomElementDTO{" + "elementId=" + elementId + ", GUiElementsPk=" + GUiElementsPk + ", label=" + label + ", elementType=" + elementType + ", attributes=" + attributes + ", mruCapable=" + mruCapable + ", isRequired=" + isRequired + ", screenName=" + screenName + ", groupName=" + groupName + ", whoModified=" + whoModified + ", dateModified=" + dateModified + ", revision=" + revision + ", businessUnit=" + businessUnit + ", appliesToOperation=" + appliesToOperation + ", appliesToNc=" + appliesToNc + ", appliesToRi=" + appliesToRi + ", appliesToIp=" + appliesToIp + ", appliesToCh=" + appliesToCh +'}';
+        return "CustomElementDTO{" + "elementId=" + elementId + ", GUiElementsPk=" + GUiElementsPk + ", label=" + label + ", elementType=" + elementType + ", attributes=" + attributes + ", mruCapable=" + mruCapable + ", isRequired=" + isRequired + ", screenName=" + screenName + ", groupName=" + groupName + ", whoModified=" + whoModified + ", dateModified=" + dateModified + ", revision=" + revision + ", businessUnit=" + businessUnit + ", appliesToOperation=" + appliesToOperation + ", appliesToAM=" + appliesToAM + ", appliesToCA=" + appliesToCA + ", appliesToCH=" + appliesToCH + ", appliesToDM=" + appliesToDM + ", appliesToGT=" + appliesToGT + ", appliesToIP=" + appliesToIP + ", appliesToNC=" + appliesToNC + ", appliesToRI=" + appliesToRI + ", appliesToSN=" + appliesToSN + '}';
     }
-    
-    
-    
+
 }

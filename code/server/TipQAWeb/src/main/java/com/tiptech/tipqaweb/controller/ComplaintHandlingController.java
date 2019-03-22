@@ -1,4 +1,4 @@
-// LINT_TAG 3C8A1BDFE977D60D04AEED56C708D0D5D0A93E9E49FDB16D0F4B444C04701E0B
+// LINT_TAG C28E6027D22CF04EBCE791E0C4E99C066E5C80D228F022A1ABD9B0E25B702E75
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -106,8 +106,14 @@ import com.tiptech.tipqaservices.dto.VoidChIdentificationStatusRequestDTO;
 import com.tiptech.tipqaservices.service.ComplaintHandlingService;
 import com.tiptech.tipqaservices.service.RecordLockingService;
 import com.tiptech.tipqadatamodel.aspect.Loggable;
+import com.tiptech.tipqaservices.dto.ComplaintCleanupRequestDTO;
+import com.tiptech.tipqaservices.dto.UserLoginRequestDTO;
+import com.tiptech.tipqaservices.service.UserService;
+import javax.servlet.ServletContext;
+import javax.servlet.http.HttpServletRequest;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
+import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -126,6 +132,12 @@ public class ComplaintHandlingController {
     @Autowired
     private RecordLockingService recordLockingService;
     
+    @Autowired
+    private UserService userService;
+    
+    @Autowired
+    private ServletContext context;
+            
     @RequestMapping(value = "/ch/createOrUpdate", method = RequestMethod.PUT)
     public @ResponseBody
     ChCreateAndUpdateRequestDTO createOrUpdateNc(@RequestBody ChCreateAndUpdateRequestDTO req) {
@@ -1174,6 +1186,95 @@ public class ComplaintHandlingController {
             logger.error(e.getMessage(), e);
             response.setMessage(e.getMessage());
         }
+        return response;
+    }
+    
+    @RequestMapping(value = "/ch/cleanup", method = RequestMethod.PUT)
+    public @ResponseBody
+    BaseDTO chCleanup(@RequestBody ComplaintCleanupRequestDTO req, HttpServletRequest request) {
+        BaseDTO response = null;
+        try {
+            if (req != null && req.validate() && req.getChRecord() != null) {
+                ChCreateAndUpdateRequestDTO saveReq = new ChCreateAndUpdateRequestDTO();
+                BeanUtils.copyProperties(req, saveReq);
+                complaintHandlingService.createOrUpdateCh(saveReq);
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response.setMessage(e.getMessage());
+        }
+        
+        try {
+            if (req != null && req.validate() && req.getChProductComplaint() != null) {
+                ChProductComplaintListDTO saveReq = new ChProductComplaintListDTO();
+                BeanUtils.copyProperties(req, saveReq);
+                complaintHandlingService.saveChProductComplaint(saveReq);
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response.setMessage(e.getMessage());
+        }
+        
+        try {
+            if (req != null && req.validate() && req.getChEvaluation() != null) {
+                ChEvaluationListDTO saveReq = new ChEvaluationListDTO();
+                BeanUtils.copyProperties(req, saveReq);
+                complaintHandlingService.saveChEvaluation(saveReq);
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response.setMessage(e.getMessage());
+        }
+        
+        try {
+            if (req != null && req.validate() && req.getCauseCorrectiveActions()!= null) {
+                ChCcaListDTO saveReq = new ChCcaListDTO();
+                BeanUtils.copyProperties(req, saveReq);
+                complaintHandlingService.saveChCca(saveReq);
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response.setMessage(e.getMessage());
+        }
+        
+        try {
+            if (req != null && req.validate() && req.getChClosures() != null) {
+                ChClosureListDTO saveReq = new ChClosureListDTO();
+                BeanUtils.copyProperties(req, saveReq);
+                complaintHandlingService.saveChClosure(saveReq);
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response.setMessage(e.getMessage());
+        }
+        
+        //Unlock the CA record
+        try {
+            if (req != null && req.validate()) {
+                recordLockingService.unLockRecord(req.getChsn(), "CH", req.getLoginId(), req.getBusinessUnit());
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new BaseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+
+        //Do logout
+        try {
+            if (req != null && req.validate()) {
+                UserLoginRequestDTO userLoginRequestDTO = new UserLoginRequestDTO();
+                userLoginRequestDTO.setLoginId(req.getLoginId());
+                userLoginRequestDTO.setBusinessUnit(req.getBusinessUnit());
+                userService.logout(userLoginRequestDTO, request.getRemoteHost(), context.getRealPath(""), EnumTypes.APPLICATION_ID.SQM.toString(), false);
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new BaseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+
         return response;
     }
 }

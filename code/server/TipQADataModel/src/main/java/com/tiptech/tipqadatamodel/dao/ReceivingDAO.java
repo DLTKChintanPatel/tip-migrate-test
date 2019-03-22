@@ -1,4 +1,4 @@
-// LINT_TAG 6CD3105485CD019293F737CA581190949EBA8702CE3628E499BBF50E62C75AE9
+// LINT_TAG 97F47404210DF9A7DE6E309EC2CFFFA5B2A5E4B4E39E1684668854AA31F553CC
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -545,6 +545,20 @@ public class ReceivingDAO extends BaseDAO {
         RiRecord riRecord = (RiRecord)cr.uniqueResult();
         return riRecord;
     }
+    
+    public RiRecord getRiRecord(String businessUnit, Long releaseNum, String poNumber, Long lineNumber) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(RiRecord.class);
+
+        cr.add(Restrictions.eq("releaseNum", releaseNum));
+        cr.add(Restrictions.eq("poNumber", poNumber));
+        cr.add(Restrictions.eq("lineNumber", lineNumber));
+
+
+        cr.add(Restrictions.eq("businessUnit", businessUnit));
+        RiRecord riRecord = (RiRecord)cr.uniqueResult();
+        return riRecord;
+    }
 
     @Transactional
     public String[] getRiRecordCertInfo(List<String> buList, String supplier, String siteCode, String partNum, String mfgPart, String hostOrg) {
@@ -973,7 +987,7 @@ public class ReceivingDAO extends BaseDAO {
             if(item[72] != null) {
                 dto.setResultAttachmentGrp(((BigDecimal)item[72]).longValue());
             }
-            dto.setNumResultSn(Long.valueOf(((Number)item[75]).toString()));
+//            dto.setNumResultSn(Long.valueOf(((Number)item[75]).toString()));
 
             if(item[22] != null) {
                 // RI_CRITERIA

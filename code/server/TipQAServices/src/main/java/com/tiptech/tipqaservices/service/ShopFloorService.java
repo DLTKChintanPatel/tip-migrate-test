@@ -1,4 +1,4 @@
-// LINT_TAG C02D325F0604D07F14097E6D95172D2129091CF1EF2FCA16A4544FA29CDF6B23
+// LINT_TAG 78B1805E576B587901A813377EDC1904C37660306BB127D941956C5F0A9E01D7
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -30,6 +30,7 @@ import com.tiptech.tipqadatamodel.dao.WorkOrderDAO;
 import com.tiptech.tipqadatamodel.dao.WorkOrderOperationStepsDAO;
 import com.tiptech.tipqadatamodel.domain.SfePwadmin;
 import com.tiptech.tipqadatamodel.domain.AcIds;
+import com.tiptech.tipqadatamodel.domain.AcSecurityGroup;
 import com.tiptech.tipqadatamodel.domain.GBusinessUnit;
 import com.tiptech.tipqadatamodel.domain.GCustomer;
 import com.tiptech.tipqadatamodel.domain.GHostTrans;
@@ -754,13 +755,18 @@ public class ShopFloorService {
             response.setMessage( "CONTACT_SYSTEM_ADMIN" );
             return;
         }
-
-        //        List<AcSecurityGroup> securityGroups = securityDAO.getSecurityGroups(req.getLoginId(), userInfo.getBusinessUnit());
-        //        AcSecurityGroup consolidatedSecurityGroup = PropertyHelper.consolidateSecurityProperties(securityGroups, AcSecurityGroup.class);
-        // Check here "Allow user to perform Supervisor Override" parameter (this paramter needs to be added in later web scrum: 3/12/2018)
+        
         businessUnitDAO.setLoginSuccess( acIds.getLoginid(), true ); // need to update table on successful login
-        response.setLoginId(acIds.getLoginid());//added for when an alias is set. we need the true loginID for record keeping
 
+        List<AcSecurityGroup> securityGroups = securityDAO.getSecurityGroups(req.getLoginId(), userInfo.getBusinessUnit());
+        AcSecurityGroup consolidatedSecurityGroup = PropertyHelper.consolidateSecurityProperties(securityGroups, AcSecurityGroup.class);
+        
+        // Check here "Allow user to perform Supervisor Override" parameter (this paramter needs to be added in later web scrum: 3/12/2018)
+        if("T".equals(consolidatedSecurityGroup.getPerformSkillOverride())) {
+            response.setLoginId(acIds.getLoginid());//added for when an alias is set. we need the true loginID for record keeping
+        } else {
+            response.setMessage("USER_NOT_AUTH_TO_SKILL_LEVEL_OVERRIDE");
+        }
         return;
     }
 
