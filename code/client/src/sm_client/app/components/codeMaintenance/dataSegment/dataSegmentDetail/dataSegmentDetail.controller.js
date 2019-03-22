@@ -1,4 +1,4 @@
-// LINT_TAG CA1B64D3F053B5886A1298A6B0BCA7ED5E4626A89B561455F50722F6B413BA82
+// LINT_TAG D315E584775F76B02034AE947CD113A982E5D61CFA1E7D135C75FE16B4BCBB15
 'use strict';
 import $log from 'hlog';
 import DataSegmentController from './../dataSegment.controller';
@@ -28,25 +28,25 @@ class DataSegmentDetailController extends DataSegmentController {
         this.setUserAccess();
         this.redirectToState = $stateParams.redirectToState;
         let self = this;
-        $scope.$on( 'LANGUAGE_READY', function ( event, arg ) {
+        $scope.$on('LANGUAGE_READY', function (event, arg) {
             self.vari = self.dataService.returnLanguage();
             self.segmentTypeList = self.dataSegmentService.getSegmentTypeList(self.vari[0]);
-        } );
-        $scope.$on( 'SEGMENT_RECORD_CHANGED', function ( event, arg ) {
+        });
+        $scope.$on('SEGMENT_RECORD_CHANGED', function (event, arg) {
             self.loadData();
-        } );
-        $scope.$on( 'SAVE_DATA', function ( event, arg ) {
+        });
+        $scope.$on('SAVE_DATA', function (event, arg) {
             self.addCustomElement();
-        } );
-        $scope.$on( 'CANCEL_DATA', function ( event, arg ) {
+        });
+        $scope.$on('CANCEL_DATA', function (event, arg) {
             self.cancelChanges();
-        } );
-        $scope.$on( 'CREATE_SEGMENT', function ( event, arg ) {
+        });
+        $scope.$on('CREATE_SEGMENT', function (event, arg) {
             self.initNew();
-        } );
-        $scope.$on( 'DELETE_SEGMENT', function ( event, arg ) {
+        });
+        $scope.$on('DELETE_SEGMENT', function (event, arg) {
             self.deleteCustomElement();
-        } );
+        });
 
         this.sortableOptionsCustomDataCaptureView = {
             "connectWith": '#CAIdentificationParentId .tipitem',
@@ -59,11 +59,16 @@ class DataSegmentDetailController extends DataSegmentController {
     }
 
     filterSegmentTypeList() {
-        if(this.segmentRecord.appliesToOperation == 'T' &&
-           this.segmentRecord.appliesToNc != 'T' &&
-           this.segmentRecord.appliesToRi != 'T' &&
-           this.segmentRecord.appliesToIp != 'T' &&
-           this.segmentRecord.appliesToCh != 'T') {
+        if ((this.segmentRecord.appliesToOperation == 'T' || this.segmentRecord.appliesToOperation == true) &&
+            (this.segmentRecord.appliesToAM != 'T' || this.segmentRecord.appliesToAM == false) &&
+            (this.segmentRecord.appliesToDM != 'T' || this.segmentRecord.appliesToDM == false) &&
+            (this.segmentRecord.appliesToGT != 'T' || this.segmentRecord.appliesToGT == false) &&
+            (this.segmentRecord.appliesToSN != 'T' || this.segmentRecord.appliesToSN == false) &&
+            (this.segmentRecord.appliesToCA != 'T' || this.segmentRecord.appliesToCA == false) &&
+            (this.segmentRecord.appliesToNC != 'T' || this.segmentRecord.appliesToNC == false) &&
+            (this.segmentRecord.appliesToRI != 'T' || this.segmentRecord.appliesToRI == false) &&
+            (this.segmentRecord.appliesToIP != 'T' || this.segmentRecord.appliesToIP == false) &&
+            (this.segmentRecord.appliesToCH != 'T' || this.segmentRecord.appliesToCH == false)) {
             return this.segmentTypeList;
         } else {
             return this.segmentTypeList.filter(segmentType => segmentType.id != 'spcDataEntry');
@@ -72,20 +77,20 @@ class DataSegmentDetailController extends DataSegmentController {
 
     setUserAccess() {
         this.screenIsViewOnly = false;
-        if(this.segmentRecord && !angular.equals(this.segmentRecord, {})) {
+        if (this.segmentRecord && !angular.equals(this.segmentRecord, {})) {
             this.screenIsViewOnly = (this.userData.businessUnit != this.segmentRecord.businessUnit);
         } else {
             this.screenIsViewOnly = true;
         }
         this.domain.createNewDisable = false;
-        this.domain.deleteDisable = this.screenIsViewOnly? true : false;
+        this.domain.deleteDisable = this.screenIsViewOnly ? true : false;
         this.domain.saveDataDisable = true;
     }
-    
-    loadData () {
+
+    loadData() {
         if (this.domain.currentSelectedDataSegment) {
             this.segmentRecord = angular.copy(this.domain.currentSelectedDataSegment);
-            this.selectedElementType = this.segmentTypeList.find( x => x.id === this.segmentRecord.elementType );
+            this.selectedElementType = this.segmentTypeList.find(x => x.id === this.segmentRecord.elementType);
             //Convert String to JSON object
             if (this.segmentRecord.attributes) {
                 let lData = JSON.parse(this.segmentRecord.attributes);
@@ -93,6 +98,17 @@ class DataSegmentDetailController extends DataSegmentController {
                     this.segmentRecord[key] = lData[key];
                 }
             }
+            this.segmentRecord.appliesToOperation = ((this.domain.currentSelectedDataSegment.appliesToOperation == true || this.domain.currentSelectedDataSegment.appliesToOperation == 'T') ? true : false);
+            this.segmentRecord.appliesToAM = ((this.domain.currentSelectedDataSegment.appliesToAM == true || this.domain.currentSelectedDataSegment.appliesToAM == 'T') ? true : false);
+            this.segmentRecord.appliesToDM = ((this.domain.currentSelectedDataSegment.appliesToDM == true || this.domain.currentSelectedDataSegment.appliesToDM == 'T') ? true : false);
+            this.segmentRecord.appliesToGT = ((this.domain.currentSelectedDataSegment.appliesToGT == true || this.domain.currentSelectedDataSegment.appliesToGT == 'T') ? true : false);
+            this.segmentRecord.appliesToSN = ((this.domain.currentSelectedDataSegment.appliesToSN == true || this.domain.currentSelectedDataSegment.appliesToSN == 'T') ? true : false);
+            this.segmentRecord.appliesToCA = ((this.domain.currentSelectedDataSegment.appliesToCA == true || this.domain.currentSelectedDataSegment.appliesToCA == 'T') ? true : false);
+            this.segmentRecord.appliesToNC = ((this.domain.currentSelectedDataSegment.appliesToNC == true || this.domain.currentSelectedDataSegment.appliesToNC == 'T') ? true : false);
+            this.segmentRecord.appliesToCH = ((this.domain.currentSelectedDataSegment.appliesToCH == true || this.domain.currentSelectedDataSegment.appliesToCH == 'T') ? true : false);
+            this.segmentRecord.appliesToRI = ((this.domain.currentSelectedDataSegment.appliesToRI == true || this.domain.currentSelectedDataSegment.appliesToRI == 'T') ? true : false);
+            this.segmentRecord.appliesToIP = ((this.domain.currentSelectedDataSegment.appliesToIP == true || this.domain.currentSelectedDataSegment.appliesToIP == 'T') ? true : false);
+            
             this.segmentRecord.radioGroupOptions = this.segmentRecord.radioGroupOptions && this.segmentRecord.radioGroupOptions.length > 0 ? this.segmentRecord.radioGroupOptions.join() : "";
             this.segmentRecord.dropDownOptions = this.segmentRecord.dropdownselection && this.segmentRecord.dropdownselection.length > 0 ? this.segmentRecord.dropdownselection.join() : "";
             this.updatePreviewElement();
@@ -104,7 +120,7 @@ class DataSegmentDetailController extends DataSegmentController {
     }
 
     updatePreviewElement() {
-        if(this.selectedElementType) {
+        if (this.selectedElementType) {
             this.customDataCaptureView = [];
             this.previewElement = angular.copy(this.segmentRecord);
             this.previewElement.elementType = this.selectedElementType.id;
@@ -118,17 +134,22 @@ class DataSegmentDetailController extends DataSegmentController {
         }
     }
 
-    initNew () {
+    initNew() {
         this.segmentRecord = {};
         this.segmentRecord.guiElementsPk = 0;
         this.segmentRecord.radioGroupOptions = "";
         this.segmentRecord.dropDownOptions = "";
         this.segmentRecord.mruCapable = "F";
-        this.segmentRecord.appliesToOperation = "F";
-        this.segmentRecord.appliesToNc = "F";
-        this.segmentRecord.appliesToCh = "F";
-        this.segmentRecord.appliesToRi = "F";
-        this.segmentRecord.appliesToIp = "F";
+        this.segmentRecord.appliesToOperation = false;
+        this.segmentRecord.appliesToAM = false;
+        this.segmentRecord.appliesToDM = false;
+        this.segmentRecord.appliesToGT = false;
+        this.segmentRecord.appliesToSN = false;
+        this.segmentRecord.appliesToCA = false;
+        this.segmentRecord.appliesToNC = false;
+        this.segmentRecord.appliesToCH = false;
+        this.segmentRecord.appliesToRI = false;
+        this.segmentRecord.appliesToIP = false;
         this.screenIsViewOnly = false;
         this.newRecord = true;
     }
@@ -137,30 +158,30 @@ class DataSegmentDetailController extends DataSegmentController {
         this.domain.saveDataDisable = false;
     }
 
-    cancelChanges () {
+    cancelChanges() {
         this.domain.saveDataDisable = true;
         this.loadData();
     }
 
-    deleteCustomElement (confirm) {
+    deleteCustomElement(confirm) {
         let params = {
             "guiElementsPk": this.segmentRecord.guiElementsPk,
             "loginId": this.userData.loginId,
             "businessUnit": this.segmentRecord.businessUnit
         };
-        if ( confirm ) {
-            this.dataSegmentService.deleteCustomElement( params ).then( data => {
+        if (confirm) {
+            this.dataSegmentService.deleteCustomElement(params).then(data => {
                 let message = data.message;
-                if ( message ) {
+                if (message) {
                     this.warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
-                    angular.element( '#warningModal' ).modal( 'show' );
+                    angular.element('#warningModal').modal('show');
                 } else {
-                    if ( data.success ) {
+                    if (data.success) {
                         this.domain.currentSelectedDataSegment = "";
-                        if(this.domain.dataSegmentGridData && this.domain.dataSegmentGridData.length > 0) {
-                            for ( var i = 0; i < this.domain.dataSegmentGridData.length; i++ ) {
-                                if ( this.domain.dataSegmentGridData[i] && this.domain.dataSegmentGridData[i].guiElementsPk === this.segmentRecord.guiElementsPk ) {
-                                    this.domain.dataSegmentGridData.splice( i, 1 );
+                        if (this.domain.dataSegmentGridData && this.domain.dataSegmentGridData.length > 0) {
+                            for (var i = 0; i < this.domain.dataSegmentGridData.length; i++) {
+                                if (this.domain.dataSegmentGridData[i] && this.domain.dataSegmentGridData[i].guiElementsPk === this.segmentRecord.guiElementsPk) {
+                                    this.domain.dataSegmentGridData.splice(i, 1);
                                     break;
                                 }
                             }
@@ -168,15 +189,15 @@ class DataSegmentDetailController extends DataSegmentController {
                         this.$state.go("app.datasegment.datasegmentlist");
                     }
                 }
-                angular.element( '#customElementDeleteConfirm' ).modal( 'hide' );
-            } );
+                angular.element('#customElementDeleteConfirm').modal('hide');
+            });
         } else {
-            angular.element( '#customElementDeleteConfirm' ).modal( 'show' );
+            angular.element('#customElementDeleteConfirm').modal('show');
         }
     }
 
-    addCustomElement () {
-        if(this.selectedElementType.id == 'spcDataEntry') {
+    addCustomElement() {
+        if (this.selectedElementType.id == 'spcDataEntry') {
             let newElement = {};
             newElement.moduleName = "SN";
             newElement.guiElementsPk = this.segmentRecord.guiElementsPk;
@@ -186,11 +207,16 @@ class DataSegmentDetailController extends DataSegmentController {
             newElement.isVisible = true;
             newElement.canDelete = true;
             newElement.mruCapable = this.segmentRecord.mruCapable;
-            newElement.appliesToOperation = this.segmentRecord.appliesToOperation;
-            newElement.appliesToNc = this.segmentRecord.appliesToNc;
-            newElement.appliesToCh = this.segmentRecord.appliesToCh;
-            newElement.appliesToRi = this.segmentRecord.appliesToRi;
-            newElement.appliesToIp = this.segmentRecord.appliesToIp;
+            newElement.appliesToOperation = ((this.segmentRecord.appliesToOperation == true || this.segmentRecord.appliesToOperation == 'T') ? 'T' : 'F');
+            newElement.appliesToAM = ((this.segmentRecord.appliesToAM == true || this.segmentRecord.appliesToAM == 'T') ? 'T' : 'F');
+            newElement.appliesToDM = ((this.segmentRecord.appliesToDM == true || this.segmentRecord.appliesToDM == 'T') ? 'T' : 'F');
+            newElement.appliesToGT = ((this.segmentRecord.appliesToGT == true || this.segmentRecord.appliesToGT == 'T') ? 'T' : 'F');
+            newElement.appliesToSN = ((this.segmentRecord.appliesToSN == true || this.segmentRecord.appliesToSN == 'T') ? 'T' : 'F');
+            newElement.appliesToCA = ((this.segmentRecord.appliesToCA == true || this.segmentRecord.appliesToCA == 'T') ? 'T' : 'F');
+            newElement.appliesToNC = ((this.segmentRecord.appliesToNC == true || this.segmentRecord.appliesToNC == 'T') ? 'T' : 'F');
+            newElement.appliesToCH = ((this.segmentRecord.appliesToCH == true || this.segmentRecord.appliesToCH == 'T') ? 'T' : 'F');
+            newElement.appliesToRI = ((this.segmentRecord.appliesToRI == true || this.segmentRecord.appliesToRI == 'T') ? 'T' : 'F');
+            newElement.appliesToIP = ((this.segmentRecord.appliesToIP == true || this.segmentRecord.appliesToIP == 'T') ? 'T' : 'F');
             //Prepare data to send to server-- start
             let params = angular.copy(newElement);
             //create clob---Start
@@ -212,17 +238,17 @@ class DataSegmentDetailController extends DataSegmentController {
             params.units2 = this.segmentRecord.units2;
             params.isNew = this.newRecord;
             this.dataSegmentDetailService.updateSaveSfeSpcDataEntry(params).then(data => {
-                if(data.message) {
+                if (data.message) {
                     this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
-                        if(data.message == 'INVALID_SFE_CRIT_CODE') {
+                        if (data.message == 'INVALID_SFE_CRIT_CODE') {
                             setTimeout(() => { $('#label').focus(); }, 0);
-                        } else if(data.message == 'INVALID_MINIMUM') {
+                        } else if (data.message == 'INVALID_MINIMUM') {
                             setTimeout(() => { $('#spcMinimum').focus(); }, 0);
-                        } else if(data.message == 'INVALID_TARGET') {
+                        } else if (data.message == 'INVALID_TARGET') {
                             setTimeout(() => { $('#spcTarget').focus(); }, 0);
-                        } else if(data.message == 'INVALID_MAXIMUM') {
+                        } else if (data.message == 'INVALID_MAXIMUM') {
                             setTimeout(() => { $('#spcMaximum').focus(); }, 0);
-                        } else if(data.message == 'INVALID_SAMPLE_SIZE') {
+                        } else if (data.message == 'INVALID_SAMPLE_SIZE') {
                             setTimeout(() => { $('#spcSampleSize').focus(); }, 0);
                         }
                     });
@@ -249,7 +275,7 @@ class DataSegmentDetailController extends DataSegmentController {
         }
     }
 
-    continueCreateOrUpdateCustomElement () {
+    continueCreateOrUpdateCustomElement() {
         let newElement = {};
         newElement.moduleName = "SN";
         newElement.guiElementsPk = this.segmentRecord.guiElementsPk;
@@ -259,53 +285,59 @@ class DataSegmentDetailController extends DataSegmentController {
         newElement.isVisible = true;
         newElement.canDelete = true;
         newElement.mruCapable = this.segmentRecord.mruCapable;
-        newElement.appliesToOperation = this.segmentRecord.appliesToOperation;
-        newElement.appliesToNc = this.segmentRecord.appliesToNc;
-        newElement.appliesToCh = this.segmentRecord.appliesToCh;
-        newElement.appliesToRi = this.segmentRecord.appliesToRi;
-        newElement.appliesToIp = this.segmentRecord.appliesToIp;
+        newElement.appliesToOperation = ((this.segmentRecord.appliesToOperation == true || this.segmentRecord.appliesToOperation == 'T') ? 'T' : 'F');
+        newElement.appliesToAM = ((this.segmentRecord.appliesToAM == true || this.segmentRecord.appliesToAM == 'T') ? 'T' : 'F');
+        newElement.appliesToDM = ((this.segmentRecord.appliesToDM == true || this.segmentRecord.appliesToDM == 'T') ? 'T' : 'F');
+        newElement.appliesToGT = ((this.segmentRecord.appliesToGT == true || this.segmentRecord.appliesToGT == 'T') ? 'T' : 'F');
+        newElement.appliesToSN = ((this.segmentRecord.appliesToSN == true || this.segmentRecord.appliesToSN == 'T') ? 'T' : 'F');
+        newElement.appliesToCA = ((this.segmentRecord.appliesToCA == true || this.segmentRecord.appliesToCA == 'T') ? 'T' : 'F');
+        newElement.appliesToNC = ((this.segmentRecord.appliesToNC == true || this.segmentRecord.appliesToNC == 'T') ? 'T' : 'F');
+        newElement.appliesToCH = ((this.segmentRecord.appliesToCH == true || this.segmentRecord.appliesToCH == 'T') ? 'T' : 'F');
+        newElement.appliesToRI = ((this.segmentRecord.appliesToRI == true || this.segmentRecord.appliesToRI == 'T') ? 'T' : 'F');
+        newElement.appliesToIP = ((this.segmentRecord.appliesToIP == true || this.segmentRecord.appliesToIP == 'T') ? 'T' : 'F');
+
         //Prepare data to send to server-- start
-        let params = angular.copy( newElement );
+        let params = angular.copy(newElement);
         //create clob---Start
         let customAttributes = {};
-        if ( this.segmentRecord.maxlength ) {
+        if (this.segmentRecord.maxlength) {
             customAttributes.maxlength = this.segmentRecord.maxlength;
         }
-        if ( this.segmentRecord.numMaxValue ) {
+        if (this.segmentRecord.numMaxValue) {
             customAttributes.numMaxValue = this.segmentRecord.numMaxValue;
         }
-        if ( this.segmentRecord.numMinValue ) {
+        if (this.segmentRecord.numMinValue) {
             customAttributes.numMinValue = this.segmentRecord.numMinValue;
         }
-        if ( this.segmentRecord.maxLimitTc || this.segmentRecord.maxLimitTc == 0) {
+        if (this.segmentRecord.maxLimitTc || this.segmentRecord.maxLimitTc == 0) {
             customAttributes.maxLimitTc = this.segmentRecord.maxLimitTc;
         }
-        if ( this.segmentRecord.minLimitTc || this.segmentRecord.minLimitTc == 0) {
+        if (this.segmentRecord.minLimitTc || this.segmentRecord.minLimitTc == 0) {
             customAttributes.minLimitTc = this.segmentRecord.minLimitTc;
         }
-        if ( this.segmentRecord.defaultSelectedOption ) {
+        if (this.segmentRecord.defaultSelectedOption) {
             customAttributes.defaultSelectedOption = this.segmentRecord.defaultSelectedOption;
         }
-        if ( this.segmentRecord.radioGroupOptions ) {
-            customAttributes.radioGroupOptions = this.segmentRecord.radioGroupOptions.split( ',' );
+        if (this.segmentRecord.radioGroupOptions) {
+            customAttributes.radioGroupOptions = this.segmentRecord.radioGroupOptions.split(',');
         }
-        if ( this.segmentRecord.dropDownOptions ) {
-            customAttributes.dropdownselection = this.segmentRecord.dropDownOptions.split( ',' );
+        if (this.segmentRecord.dropDownOptions) {
+            customAttributes.dropdownselection = this.segmentRecord.dropDownOptions.split(',');
         }
-        if ( this.segmentRecord.duration || this.segmentRecord.duration == 0) {
+        if (this.segmentRecord.duration || this.segmentRecord.duration == 0) {
             customAttributes.duration = this.segmentRecord.duration;
         }
-        params.attributes = JSON.stringify( customAttributes );
+        params.attributes = JSON.stringify(customAttributes);
         //create clob---End
         params.businessUnit = this.userData.businessUnit;
         //Prepare data to send to server-- end
-        this.dataSegmentService.createOrUpdateCustomElement( params ).then( data => {
+        this.dataSegmentService.createOrUpdateCustomElement(params).then(data => {
             let message = data.message;
-            if ( message ) {
+            if (message) {
                 this.warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
-                angular.element( '#warningModal' ).modal( 'show' );
+                angular.element('#warningModal').modal('show');
             } else {
-                if ( data.element ) {
+                if (data.element) {
                     this.segmentRecord.guiElementsPk = data.element.guiElementsPk;
                     this.segmentRecord.dateModified = data.element.dateModified;
                     this.segmentRecord.dateModified = data.element.dateModified;
@@ -320,24 +352,24 @@ class DataSegmentDetailController extends DataSegmentController {
                     this.$state.go(this.redirectToState);
                 }
             }
-        } );
+        });
     }
 
     openAuditTrailModal() {
         this.dataSegmentHistoryGridConfig = this.auditTrailGridConfig();
         let params = {
-            elementId : this.segmentRecord.elementId
+            elementId: this.segmentRecord.elementId
         }
         this.dataSegmentHistoryData = [];
-        this.dataSegmentDetailService.customElementAuditTrail( params ).then( data => {
+        this.dataSegmentDetailService.customElementAuditTrail(params).then(data => {
             let message = data.message;
-            if ( message ) {
+            if (message) {
                 this.warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
-                angular.element( '#warningModal' ).modal( 'show' );
+                angular.element('#warningModal').modal('show');
             } else {
-                if ( data.customElements ) {
+                if (data.customElements) {
                     this.dataSegmentHistoryData = data.customElements;
-                    for ( let i=0; i< this.dataSegmentHistoryData.length; i++ ) {
+                    for (let i = 0; i < this.dataSegmentHistoryData.length; i++) {
                         if (this.dataSegmentHistoryData[i].attributes) {
                             let lData = JSON.parse(this.dataSegmentHistoryData[i].attributes);
                             for (var key in lData) {
@@ -347,7 +379,7 @@ class DataSegmentDetailController extends DataSegmentController {
                     }
                 }
             }
-        } );
+        });
         angular.element("#customElementAuditTrail").modal('show');
     }
 
@@ -363,17 +395,17 @@ class DataSegmentDetailController extends DataSegmentController {
         return gridConfig;
     }
 
-    cleanup ( eventType, event ) {
-        $log.info( "cleanup eventType =" + eventType );
+    cleanup(eventType, event) {
+        $log.info("cleanup eventType =" + eventType);
         var doLogout = true;
-        switch ( eventType ) {
+        switch (eventType) {
             case "stateChange":
                 super.cleanup();
-                $log.info( "goingtostate=", super.getGoingToState() );
-                if ( !this.domain.saveDataDisable ) {
+                $log.info("goingtostate=", super.getGoingToState());
+                if (!this.domain.saveDataDisable) {
                     event.preventDefault();
                     this.warningMessage = this.vari[0].SAVE_DATA_WARNING;
-                    angular.element( '#warningModal' ).modal( 'show' );
+                    angular.element('#warningModal').modal('show');
                 }
                 doLogout = false;
                 break;
@@ -382,7 +414,7 @@ class DataSegmentDetailController extends DataSegmentController {
                 break;
             case "unloadHandler":
             case "tip:logout":
-                $log.info( "unloadHandler" );
+                $log.info("unloadHandler");
                 super.cleanup();
                 this.addCustomElement();
                 doLogout = false;
@@ -390,8 +422,8 @@ class DataSegmentDetailController extends DataSegmentController {
         }
         return doLogout;
     }
-    
-  
+
+
 }
 
 export default DataSegmentDetailController;
