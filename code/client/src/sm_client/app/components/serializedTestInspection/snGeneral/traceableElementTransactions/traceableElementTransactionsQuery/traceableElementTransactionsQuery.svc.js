@@ -11,6 +11,10 @@ class traceableElementTransactionsQueryService {
         return this.dataService.getTraceElemTransactionsQueryResult(request).then(result => result.data);
     }
 
+    validateSupplier ( params ) {
+        return this.dataService.getSupplierName( params ).then( result => result.data );
+    }
+
     static factory (dataService) {
         return new traceableElementTransactionsQueryService(dataService);
     }

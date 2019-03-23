@@ -768,7 +768,7 @@ class TcDetailController extends TraceableConfigurationController {
                     }
                 }
 
-                if (!angular.equals(e.oldData, this.currentLowerRecord)) {
+                if (!angular.equals(e.oldData, this.currentLowerRecord) || this.isApplyClicked) {
                     if (this.tcDetailService.needValidations(e, this.snSetupObj)) {
                         this.newData.data = angular.copy(e.newData);
                         this.newData.rowId = angular.copy(e.oldData.id);
@@ -879,6 +879,7 @@ class TcDetailController extends TraceableConfigurationController {
                     }
                 } );
             }
+            this.isApplyClicked = false;
         } else {
             return this.getTcLowerLevelListForMassDataEntry();
         }
@@ -1982,10 +1983,11 @@ class TcDetailController extends TraceableConfigurationController {
     }
 
     clickApplyChanges () {
+        this.isApplyClicked = true;
         this.skipDupRowValidation = true;
         this.tcDetailService.commitRowChangesForValidate( this.tcLowerLevelGridContainer, this.skipDupRowValidation );
-        // this.tcDetailService.validateChanges( false, this ).then( result =>{ //mob 7/15/16 #32909
-        //     if ( result ) {
+        this.tcDetailService.validateChanges( false, this ).then( result =>{ //mob 7/15/16 #32909
+            if ( result ) {
                 if ( !this.massDataEntry ) {
                     $log.info( "clickApplyChanges" );
                     this.tcOldLowerLevelList = this.tcLowerLevelList.slice( 0 );
@@ -1995,8 +1997,8 @@ class TcDetailController extends TraceableConfigurationController {
                     }
                 }
                 this.updateRows();
-        //     }
-        // } );
+            }
+        } );
         // else{
         //      this.warningMessage = "An error occured while saving changes.";
         //      angular.element('#warningMess').modal('show');

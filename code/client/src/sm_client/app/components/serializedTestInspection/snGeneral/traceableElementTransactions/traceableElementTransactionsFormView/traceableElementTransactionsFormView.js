@@ -6,10 +6,20 @@ import 'angular-ui-router';
 import 'angular-sanitize';
 import traceableElementTransactionsFormViewComponent from './traceableElementTransactionsFormView.component';
 import traceableElementTransactionsFormViewService from './traceableElementTransactionsFormView.svc';
+import partNumberFindForm from '../../../../common/partNumberFindForm/partNumberFindForm';
+import workOrderFindForm from '../../../../common/workOrderFindForm/workOrderFindForm';
+import operationFindForm from '../../../../common/operationFindForm/operationFindForm';
+import factoryFindForm from '../../../../common/factoryFindForm/factoryFindForm';
+import locationFindForm from '../../../../common/locationFindForm/locationFindForm';
+import workCenterFind from '../../../../common/workCenterFind/workCenterFind';
+import supplierFindForm from '../../../../common/supplierFindForm/supplierFindForm';
+import defectCodeFindForm from '../../../../common/defectCodeFindForm/defectCodeFindForm';
 
 let traceableelementtransactionsformview = angular.module( 'traceableelementtransactionsformview', [
     'ui.router',
-    'ui.bootstrap'
+    'ui.bootstrap',
+    'partnumberfindform', 'operationfindform','workorderfindform',
+    'factoryfindform','workcenterfind','locationfindform','supplierfindform','defectcodefindform'
 ] )
     .config( ( $stateProvider, $urlRouterProvider )=>{
         $urlRouterProvider.otherwise( '/' );

@@ -4,6 +4,14 @@ import $log from 'hlog';
 import traceableElementTransactionsController from '../traceableElementTransactions.controller';
 import GridController from '../../../../grid/grid.controller';
 import { gridGetSelectedRowKeys, getGridInstance, gridDoubleClick, getQueryConfig, getToolBarConfig, initGridStateStoring, activatePivotGrid } from '../../../../grid/grid.controller';
+import { openPartNumberFindForm } from '../../../../common/partNumberFindForm/partNumberFindForm.controller';
+import { openWorkOrderFindForm } from '../../../../common/workOrderFindForm/workOrderFindForm.controller';
+import { openOperationFindForm } from '../../../../common/operationFindForm/operationFindForm.controller';
+import { openFactoryFindForm } from '../../../../common/factoryFindForm/factoryFindForm.controller';
+import { openLocationFindForm } from '../../../../common/locationFindForm/locationFindForm.controller';
+import { openWorkCenterFindForm } from '../../../../common/workCenterFind/workCenterFind.controller';
+import { openSupplierFindForm } from '../../../../common/supplierFindForm/supplierFindForm.controller';
+import { openDefectCodeFindForm } from '../../../../common/defectCodeFindForm/defectCodeFindForm.controller';
 
 
 class traceableElementTransactionsFormViewController extends traceableElementTransactionsController {
@@ -333,7 +341,162 @@ class traceableElementTransactionsFormViewController extends traceableElementTra
     }
 
 
+    openPartNumberFindFormModal(fldName){
+        this.fldName = fldName;
+        openPartNumberFindForm(this, true);
+    }
 
+    partNumberFindFormGridClickOK(selectedRows){
+        angular.element( '#partNumberQuery' ).modal( 'hide' );
+        if(selectedRows && selectedRows.length > 0){
+            if(this.fldName == "PN"){
+                this.record.partNumber = selectedRows[0].partNumber;
+                this.fldName = "";
+                this.dataModified();
+            }
+            else if( this.fldName == "COMP"){
+                this.record.component = selectedRows[0].partNumber;
+                this.fldName = "";
+                this.dataModified();
+            }
+        }
+    }
+
+    openWorkOrderFindFormModal(fldName){
+        this.fldName = fldName;
+        angular.element("#WorkOrderFind").modal("show")
+        openWorkOrderFindForm(this, null, null);
+    }
+
+    selectWorkOrderFind(selectedListRow){
+        angular.element("#WorkOrderFind").modal("hide")
+        if(selectedListRow){
+            if(this.fldName == "WO"){
+                this.record.workOrder = selectedListRow.workOrder;
+                this.fldName = "";
+                this.dataModified();
+            }
+            else if( this.fldName == "PWO"){
+                this.record.prevWorkOrder = selectedListRow.workOrder;
+                this.fldName = "";
+                this.dataModified();
+            }
+        }
+    }
+
+    openOperationFindFormModal(fldName){
+        this.fldName = fldName;
+        angular.element("#OperationFind").modal("show")
+        let params ={
+            appliesTo:[]
+        }
+        openOperationFindForm(this, params, false);
+    }
+
+    selectOperationFind(selectedListRows){
+        if(selectedListRows && selectedListRows.length > 0){
+            if(this.fldName == "OC"){
+                this.record.operationCode = selectedListRows[0].operationCode;
+                this.fldName = "";
+                this.dataModified();
+            }
+            else if( this.fldName == "NOC"){
+                this.record.nextOperationCode = selectedListRows[0].operationCode;
+                this.fldName = "";
+                this.dataModified();
+            }
+        }
+    }
+
+    openLocationFindFormModal(){
+        angular.element("#locationQuery").modal("show");
+        openLocationFindForm(this, {"moduleType" : "SN"}, false);
+    }
+
+    locationFindFormGridClickOK(selectedRows){
+        angular.element('#locationQuery').modal("hide")
+        if(selectedRows && selectedRows.length > 0){
+            this.record.locateCode = selectedRows[0].locateCode;
+            this.dataModified();
+        }
+    }
+
+    openProjectFindFormModal(){
+        angular.element("#projectQuery").modal("show")
+        openProjectFindForm(this, {}, false, false);
+    }
+
+    projectFindFormGridClickOK(selectedRows){
+        angular.element('#projectQuery').modal("hide")
+        if(selectedRows && selectedRows.length > 0){
+            this.record.project = selectedRows[0].project;
+            this.dataModified();
+        }
+    }
+
+    openWorkCenterFindFormModal(){
+        openWorkCenterFindForm(this);
+    }
+
+    workCenterFindFormGridClickOK(selectedListRow){
+        angular.element('#workCenterQuery').modal('hide');
+        if(selectedListRow){
+            this.record.workCenter = selectedListRow.workCenter;
+            this.dataModified();
+        }
+    }
+
+    openFactoryFindFormModal(){
+        openFactoryFindForm(this, "SN", false);
+    }
+
+    factoryFindFormGridClickOK(selectedRows){
+        angular.element('#factoryQuery').modal("hide")
+        if(selectedRows && selectedRows.length > 0){
+            this.record.factoryCode = selectedRows[0].factoryCode;
+            this.dataModified();
+        }
+    }
+
+    openDefectCodeFindFormModal(){
+        openDefectCodeFindForm(this, null, false);
+    }
+
+    defectCodeFindFormGridClickOK(selectedRows){
+        if(selectedRows && selectedRows.length > 0){
+            this.record.defectnum = selectedRows[0].defectCode;
+            this.dataModified();
+        }
+    }
+
+    openSupplierFindFormModal(){
+        angular.element("#supplierQuery").modal("show");
+        openSupplierFindForm(this);
+    }
+
+    supplierFindFormGridClickOK(supplierRowData){
+        if(supplierRowData){
+            this.record.compvend = supplierRowData.supplierNumber;
+            this.dataModified();
+        }
+    }
+
+
+    validateSupplierAndGetSiteCodes() {
+        if (this.record && this.record.supplier) {
+            let params = {
+                "businessUnit": this.userData.businessUnit,
+                "supplier": this.record.supplier
+            };
+            this.traceableElementTransactionsQueryService.validateSupplier(params).then(data => {
+                this.domain.siteCodeList = data.siteCodeList || [];
+                this.record.siteCode = "";
+                if (this.domain.siteCodeList && this.record.siteCode && this.domain.siteCodeList.indexOf(this.record.siteCode) < 0) {
+                    this.record.siteCode = "";
+                }
+            });
+        }
+    }
 
 }
 

@@ -36,7 +36,6 @@
                                     <label style="float:right">{{ vm.vari[0].ALLOW_DEVICE_APPROVAL_FOR_NON_UNIQUE_NCS}}</label>
                                 </div>
                                 <div class="col-md-2 col-sm-6 col-xs-6 ">
-                                    <!-- <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'"  ng-change="vm.dataChanged()" ng-disabled="!vm.domain.setScreenAccess()" ng-model="vm.domain.selectedListRow.turnOffPartRevSpecInst"/> -->
                                     <select class="form-control" ng-model="vm.domain.selectedListRow.allowDevApprOpenNc" ng-disabled="!vm.domain.setScreenAccess()" ng-change="vm.dataChanged()">
                                         <option ng-repeat="select in ['N','M','P']" value="{{select}}">{{select}}</option>
                                     </select>
@@ -57,15 +56,15 @@
                                                 <label style="float:right">{{ vm.vari[0].PREVENT_DEVICE_APPROVAL_FOR_SERIAL_NUMBER_WITHOUT_ACCEPT_RI_DISPOSITION}}</label>
                                             </div>
                                             <div class="col-md-2 col-sm-6 col-xs-6 ">
-                                                <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'"  ng-change="vm.dataChanged()" ng-disabled="!vm.domain.setScreenAccess() || true" ng-model="vm.domain.selectedListRow.turnOffPartRevSpecInst"/>
+                                                <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'"  ng-change="vm.dataChanged()" ng-disabled="!vm.domain.setScreenAccess() " ng-model="vm.domain.selectedListRow.pvtDvaprSerialNoAcptRidis"/>
                                             </div>
                                         </div>
-                                        <div class="row margin-btn-rows">
+                                        <div class="row margin-btn-rows" ng-if="vm.domain.selectedListRow.pvtDvaprSerialNoAcptRidis == 'T'">
                                             <div class="col-md-10 col-sm-6 col-xs-6 ">
                                                 <label style="float:right">{{ vm.vari[0].ALLOW_DEVICE_APPROVAL_FOR_SERIAL_NUMBER_WITH_RTV_DISPOSITION_AND_SUBSEQUENCE_ACCEPT_RECEIPT}}</label>
                                             </div>
                                             <div class="col-md-2 col-sm-6 col-xs-6 ">
-                                                <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'"  ng-change="vm.dataChanged()" ng-disabled="!vm.domain.setScreenAccess() || true" ng-model="vm.domain.selectedListRow.turnOffPartRevSpecInst"/>
+                                                <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'"  ng-change="vm.dataChanged()" ng-disabled="!vm.domain.setScreenAccess() " ng-model="vm.domain.selectedListRow.alwDvaprSerialAccept"/>
                                             </div>
                                         </div>
                                     </fieldset>   
@@ -76,7 +75,7 @@
                                     <label style="float:right">{{ vm.vari[0].SHOW_ALL_NON_UNIQUE_RI_TRACE_BY_EXCEPTIONS_IN_DEVICE_APPROVAL}}</label>
                                 </div>
                                 <div class="col-md-2 col-sm-6 col-xs-6 ">
-                                    <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'"  ng-change="vm.dataChanged()" ng-disabled="!vm.domain.setScreenAccess() || true" ng-model="vm.domain.selectedListRow.turnOffPartRevSpecInst"/>
+                                    <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'"  ng-change="vm.dataChanged()" ng-disabled="!vm.domain.setScreenAccess() " ng-model="vm.domain.selectedListRow.showAllNonUniqTraceByRi"/>
                                 </div>
                             </div>
                         </fieldset>
@@ -91,7 +90,7 @@
                                     <label style="float:right">{{ vm.vari[0].PREVENT_DEVICE_APPROVAL_FOR_SERIAL_NUMBER_WITHOUT_ACCEPT_IP_DISPOSITION}}</label>
                                 </div>
                                 <div class="col-md-2 col-sm-6 col-xs-6 ">
-                                    <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'"  ng-change="vm.dataChanged()" ng-disabled="!vm.domain.setScreenAccess() || true" ng-model="vm.domain.selectedListRow.useSpecInstructions"/>
+                                    <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'"  ng-change="vm.dataChanged()" ng-disabled="!vm.domain.setScreenAccess() " ng-model="vm.domain.selectedListRow.pvtDvaprSerialNoAcptIpdis"/>
                                 </div>
                             </div>
                             <div class="row margin-btn-rows">
@@ -99,7 +98,7 @@
                                     <label style="float:right">{{ vm.vari[0].SHOW_ALL_NON_UNIQUE_IP_TRACE_BY_EXCEPTIONS_IN_DEVICE_APPROVAL}}</label>
                                 </div>
                                 <div class="col-md-2 col-sm-6 col-xs-6 ">
-                                    <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'"  ng-change="vm.dataChanged()" ng-disabled="!vm.domain.setScreenAccess() || true" ng-model="vm.domain.selectedListRow.turnOffPartRevSpecInst"/>
+                                    <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'"  ng-change="vm.dataChanged()" ng-disabled="!vm.domain.setScreenAccess() " ng-model="vm.domain.selectedListRow.showAllNonUniqTraceByIp"/>
                                 </div>
                             </div>
                         </fieldset>
@@ -120,7 +119,7 @@
                                                 <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'"  ng-change="vm.dataChanged()" ng-disabled="!vm.domain.setScreenAccess()" ng-model="vm.domain.selectedListRow.prvntDevApprIncompWoRoute"/>
                                             </div>
                                         </div>
-                                        <div class="row margin-btn-rows">
+                                        <div class="row margin-btn-rows" ng-if="vm.domain.selectedListRow.prvntDevApprIncompWoRoute == 'T'">
                                             <div class="col-md-10 col-sm-6 col-xs-6 ">
                                                 <label style="float:right">{{ vm.vari[0].USE_ROUTING_ALTERNATE_OPERATION_INDICATOR_DURING_DEVICE_APPROVAL}}</label>
                                             </div>
@@ -136,7 +135,7 @@
                                     <label style="float:right">{{ vm.vari[0].EVALUATE_NON_ROUTING_SPECIFIC_INSPECTION_FAILURES_AS_EXCEPTION_IN_DEVICE_APPROVAL}}</label>
                                 </div>
                                 <div class="col-md-2 col-sm-6 col-xs-6 ">
-                                    <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'"  ng-change="vm.dataChanged()" ng-disabled="!vm.domain.setScreenAccess() || true" ng-model="vm.domain.selectedListRow.turnOffPartRevSpecInst"/>
+                                    <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'"  ng-change="vm.dataChanged()" ng-disabled="!vm.domain.setScreenAccess() " ng-model="vm.domain.selectedListRow.evlNonroutSpcFailAsExcept"/>
                                 </div>
                             </div>
                             <div class="row margin-btn-rows">
@@ -159,7 +158,7 @@
                                     <label style="float:right">{{ vm.vari[0].SHOW_ALL_SERIALIZED_SN_TEST_INSPECTION_FAILURES_AS_EXCEPTIONS_IN_DEVICE_APPROVAL}}</label>
                                 </div>
                                 <div class="col-md-2 col-sm-6 col-xs-6 ">
-                                    <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'"  ng-change="vm.dataChanged() " ng-disabled="!vm.domain.setScreenAccess() || true" ng-model="vm.domain.selectedListRow.useRedesigCompFromBom"/>
+                                    <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'"  ng-change="vm.dataChanged() " ng-disabled="!vm.domain.setScreenAccess() " ng-model="vm.domain.selectedListRow.showSerialSntestInspFail"/>
                                 </div>
                             </div>
                         </fieldset>
