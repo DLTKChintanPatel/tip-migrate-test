@@ -1,4 +1,4 @@
-// LINT_TAG BA6D32B2A584D3C58383E4AF9961635F6005728B7FE4EE44D7BC6B85315688CF
+// LINT_TAG E174767B08E5DFF5C9A6D0A0D193F8DD152AEDDCBD953438246F5DE9CEA34F90
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqadatamodel.dao;
 
@@ -554,7 +554,8 @@ public class NonconformanceListDAO extends BaseDAO {
             sql.append("AND CAUSE_CODE IS NOT NULL))) AS HAS_CAUSE, \n");
             sql.append("NC_TYPE_HIST.ALLOW_PORTAL_VIEW_WO_CAUSE, \n");
             sql.append("NONCONFORM.NC_PN_COST, \n");
-            sql.append("NONCONFORM.PART_EXTENDED_COST \n");
+            sql.append("NONCONFORM.PART_EXTENDED_COST, \n");
+            sql.append("NONCONFORM.WORK_CENTER \n");
             // handle selection additions here
             for ( SelectDTO s : selects ) {
                 sql.append(", \n");
@@ -694,10 +695,12 @@ public class NonconformanceListDAO extends BaseDAO {
                 ncRecord.setAllowPortalViewWoCause((String) item[60]);
                 ncRecord.setNcPnCost((BigDecimal) item[61]);
                 ncRecord.setPartExtendedCost((BigDecimal) item[62]);
+                ncRecord.setWorkCenter((String) item[63]);
+                
                 // additional fields?
                 List<CustomDataDTO> addFields = new ArrayList<>();
                 if ( selects.size() > 0 ) {
-                    int i = 62;
+                    int i = 63;
                     for ( SelectDTO s : selects ) {
                         i++;
                         CustomDataDTO data = new CustomDataDTO();

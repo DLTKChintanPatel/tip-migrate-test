@@ -128,11 +128,17 @@
         </property>
 
         <join table="AC_SECURITY_GROUP_EXT">
+            <!-- TODO!!!!
+            The composite primary key for this table and the main table is a combination of Security grp and BU.
+            <key>
+                <column length="10" name="SECURITY_GROUP" not-null="true"/>
+                <column length="3" name="BUSINESS_UNIT" not-null="true"/>
+            </key>-->
             <key column="AC_SECURITY_GROUP_PK"/>
             <property name="performSkillOverride" type="string">
                 <column length="1" name="PERFORM_SKILL_OVERRIDE" not-null="true"/>
             </property>
         </join>
-        
+
     </class>
 </hibernate-mapping>

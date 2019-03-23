@@ -1,4 +1,4 @@
-// LINT_TAG B5C82CD755E8AD5BE4C830273EB6FB99710FDA84AE68DC021BC6BF449A776C48
+// LINT_TAG 68D9E6D60C0AD07CEABCDC9637E3A46DE08EA5652F1AA22CB38333EB7A2FC116
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -34,6 +34,7 @@ public class InterfaceProfileToBuDTO extends GInterfaceProfile {
         super.setInterfaceDbType((String)queryResult[4]);
         super.setDbConnUrl((String)queryResult[5]);
         super.setSchemaName((String)queryResult[6]);
+        super.setSchemaPassword((String)queryResult[7]);
         super.setRevisedBy((String)queryResult[8]);
         super.setDateRevised((Date)queryResult[9]);
     }
