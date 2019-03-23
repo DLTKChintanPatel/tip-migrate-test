@@ -1,4 +1,4 @@
-// LINT_TAG D257688945CAC0A49C54D216910C5334D38C37A9B7C4DB69BB338D22EE140E39
+// LINT_TAG 57D553FCC9E364B0EDA18F7FCAA9480520B106809C9AC3704206085BDD6D2C9C
 'use strict';
 import $log from 'hlog';
 import CorrectiveActionController from '../correctiveAction.controller';
@@ -1129,8 +1129,8 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
     applyMenuItemAccess () {
         this.domain.userHasEditAccess = false;
         if ( this.isFromCaUIConfig == false ) {
-            if ( super.getUserCanViewPage( this, this.userData.menuAccessMap.PStsFollowup336, this.userData.menuAccessMap.CAtsFollowup336 ) ) {
-                if ( super.getUserHasEditAccess( this, this.userData.menuAccessMap.PStsFollowup336, this.userData.menuAccessMap.CAtsFollowup336 ) ) {
+            if ( super.getUserCanViewPage( this, this.userData.menuAccessMap.CAtsFollowup336 ) ) {
+                if ( super.getUserHasEditAccess( this, this.userData.menuAccessMap.CAtsFollowup336 ) ) {
                     this.setIsStatusViewOnly( false );
                     this.domain.userHasEditAccess = true;
                 } else {

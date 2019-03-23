@@ -45,6 +45,24 @@
             </div>
             <div style="clear: both;"></div>
         </div>
+        <div class="panel panel-default panel-border tipitem margin-betn-divs" id="panel1">
+            <div class="panel-heading">
+                <h4 class="panel-title">
+                    <a data-toggle="collapse" data-target="#subAssayCollapse" class="collapsed">{{vm.vari[0].SUBASSY_COMPONENT_PN_INFO}}</a>
+                </h4>
+            </div>
+            <div id="subAssayCollapse" class="panel-collapse collapse">
+                <div class="panel-body">
+                    <div ui-sortable="vm.sortableOptionsSubAssyView" ng-model="vm.subAssyView">
+                        <div ng-class="{'form-group  col-xs-12 col-sm-6 col-md-4 col-lg-3': element.isVisible}"
+                            ng-repeat="element in vm.subAssyView">
+                            <tipqaui element="element" lang="vm.vari[0]"></tipqaui>
+                        </div>
+                        <div style="clear: both;"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
         <div class="tipitem margin-betn-divs" ui-sortable="vm.sortableOptionsStandardView" ng-model="vm.standardView">
             <div class="form-group col-xs-12 col-sm-6 col-md-6" ng-hide="vm.isNcNonTraceable">
                 <tipgrid gridcontainer="vm.serialAssignGridContainer" gridconfig="vm.serialAssignGridConfig" results="vm.serialAssignGridData"></tipgrid>

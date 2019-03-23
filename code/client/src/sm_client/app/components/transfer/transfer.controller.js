@@ -1,4 +1,4 @@
-// LINT_TAG 1FAB3F09BE3310C4033AF430AD587F115540CE975A42335A5EB0121BA4FF721B
+// LINT_TAG 6A44826DCF9789560EC3313C3FC0288E302229789103FCB7A4689C0AE102B1AA
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -114,8 +114,7 @@ class TransferController extends ComponentController {
         //This is for redirecting to nonconformance identification from other app
         let url = new URL(window.location.href);
         if ((this.userData.licenseInfo.nc && (this.userData.moduleId != this.enums.MODULE_NAME.SFE))) { 
-            if ((this.userData.menuAccessMap.PSfrmNcProcess65 || !this.userData.restrictSupplier)
-                    && (this.userData.menuAccessMap.NCfrmNcProcess65 || (!this.userData.isWebAdmin && this.userData.restrictSupplier))) {
+            if (this.userData.menuAccessMap.NCfrmNcProcess65) {
                 let state = url.searchParams.get("state");
                 if (state && state.includes("app.nonconformance")) {
                     let params = {
@@ -133,8 +132,7 @@ class TransferController extends ComponentController {
             }
 
             //This is for redirecting to CA identification from other app
-            if ((this.userData.menuAccessMap.PSfrmCaProcess1 || !this.userData.restrictSupplier)
-                    && (this.userData.menuAccessMap.CAfrmCaProcess1 || (!this.userData.isWebAdmin && this.userData.restrictSupplier))) {
+            if (this.userData.menuAccessMap.CAfrmCaProcess1) {
                 let state = url.searchParams.get("state");
                 if (state && state.includes("app.correctiveaction")) {
                     let params = {
@@ -157,19 +155,19 @@ class TransferController extends ComponentController {
             this.$state.go('app.shopfloorexecution.sfelist');
             return;
         }
-        if ( this.userData.licenseInfo.am && this.userData.moduleId != this.enums.MODULE_NAME.SFE && (this.userData.menuAccessMap.PSfrmAMAudit384 || !this.userData.restrictSupplier) && (this.userData.menuAccessMap.AMfrmAMAudit384 || (!this.userData.isWebAdmin && this.userData.restrictSupplier)) ) {
+        if ( this.userData.licenseInfo.am && this.userData.moduleId != this.enums.MODULE_NAME.SFE && (this.userData.menuAccessMap.AMfrmAMAudit384) ) {
             this.$state.go('app.auditprocess.auditlist');
             return;
         }
-        if ( this.userData.licenseInfo.ca && this.userData.moduleId != this.enums.MODULE_NAME.SFE && (this.userData.menuAccessMap.PSfrmCaProcess1 || !this.userData.restrictSupplier) && (this.userData.menuAccessMap.CAfrmCaProcess1 || (!vm.userData.isWebAdmin && this.userData.restrictSupplier)) ) {
+        if ( this.userData.licenseInfo.ca && this.userData.moduleId != this.enums.MODULE_NAME.SFE && (this.userData.menuAccessMap.CAfrmCaProcess1) ) {
             this.$state.go('app.correctiveaction.calist');
             return;
         }
-        if ( this.userData.licenseInfo.nc && this.userData.moduleId != this.enums.MODULE_NAME.SFE && (this.userData.menuAccessMap.PSfrmNcProcess65 || !this.userData.restrictSupplier) && (this.userData.menuAccessMap.NCfrmNcProcess65 || (!this.userData.isWebAdmin && this.userData.restrictSupplier)) ) {
+        if ( this.userData.licenseInfo.nc && this.userData.moduleId != this.enums.MODULE_NAME.SFE && (this.userData.menuAccessMap.NCfrmNcProcess65) ) {
             this.$state.go('app.nonconformance.nclist');
             return;
         }
-        if ( this.userData.licenseInfo.ri && this.userData.moduleId != this.enums.MODULE_NAME.SFE && this.userData.menuAccessMap.PSfrmRIInspect2 || !this.userData.restrictSupplier ) {
+        if ( this.userData.licenseInfo.ri && this.userData.moduleId != this.enums.MODULE_NAME.SFE && this.userData.menuAccessMap.RIfrmRIInspect2 ) {
             this.$state.go('app.sourceinspection.sourcelist');
             return;
         }
@@ -181,19 +179,19 @@ class TransferController extends ComponentController {
             this.$state.go('app.suppliermanagement.letterdistribution');
             return;
         }
-        if ( this.userData.licenseInfo.sqm && this.userData.moduleId != this.enums.MODULE_NAME.SFE && (this.userData.menuAccessMap.PSfrmCalcRating3 || !this.userData.restrictSupplier) && (this.userData.menuAccessMap.SRfrmCalcRating3) ) {
+        if ( this.userData.licenseInfo.sqm && this.userData.moduleId != this.enums.MODULE_NAME.SFE && (this.userData.menuAccessMap.SRfrmCalcRating3)) {
             this.$state.go('app.processmonthlyresults.receivingdelivery');
             return;
         }
-        if ( this.userData.licenseInfo.sqm && this.userData.moduleId != this.enums.MODULE_NAME.SFE && this.userData.menuAccessMap.SRfrmRiPoLineItem3 ) {
+        if ( this.userData.licenseInfo.sqm && this.userData.moduleId != this.enums.MODULE_NAME.SFE && this.userData.menuAccessMap.SRfrmRiPoLineItem3) {
             this.$state.go('app.suppliermanagement.purchasingdetail.gridview');
             return;
         }
-        if ( this.userData.licenseInfo.sqm && this.userData.moduleId != this.enums.MODULE_NAME.SFE && this.userData.menuAccessMap.SRfrmSrSupplierRecovery3 ) {
+        if ( this.userData.licenseInfo.sqm && this.userData.moduleId != this.enums.MODULE_NAME.SFE && this.userData.menuAccessMap.SRfrmSrSupplierRecovery3) {
             this.$state.go('app.suppliermanagement.supplierrecovery');
             return;
         }
-        if ( this.userData.licenseInfo.sqm && this.userData.moduleId != this.enums.MODULE_NAME.SFE && this.userData.menuAccessMap.SRfrmViewMonthly3 ) {
+        if ( this.userData.licenseInfo.sqm && this.userData.moduleId != this.enums.MODULE_NAME.SFE && this.userData.menuAccessMap.SRfrmViewMonthly3) {
             this.$state.go('app.suppliermanagement.viewmonthlyresults.suppliergridview');
             return;
         }

@@ -1,4 +1,4 @@
-// LINT_TAG 28F82540E29EF0EF2BE96FA053D5C572A918B0A138057F0A72A33F00C6FBA069
+// LINT_TAG A075732757D3D7C8A6A260A54F54E6A81B3493092189EA06E4F609B0831F4DC8
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -592,10 +592,13 @@ class NcTaskPlanController extends NonconformanceController {
             "mtsn":         rowData.taskPlanMtsn,
             "businessUnit": this.userData.businessUnit
         };
+        this.taskPlanMtsnInProgress = rowData.taskPlanMtsn;
         if ( taskPlanTextReqDto.mtsn != null && taskPlanTextReqDto.mtsn != 0 ) {
             this.ncTaskPlanService.getMemoText( taskPlanTextReqDto )
                 .then( data => {
-                    this.taskPlanText = data.text;
+                    if(this.taskPlanMtsnInProgress == rowData.taskPlanMtsn) {//Update only if that was last requested
+                        this.taskPlanText = data.text;
+                    }
                 } );
         } else {
             this.taskPlanText = '';
@@ -607,10 +610,13 @@ class NcTaskPlanController extends NonconformanceController {
             "mtsn":         rowData.resultMtsn,
             "businessUnit": this.userData.businessUnit
         };
+        this.resultMtsnInProgress = rowData.resultMtsn;
         if ( resultTextReqDto.mtsn != null && resultTextReqDto.mtsn != 0 ) {
             this.ncTaskPlanService.getMemoText( resultTextReqDto )
                 .then( data => {
-                    this.resultsText = data.text;
+                    if(this.resultMtsnInProgress == rowData.resultMtsn) {//Update only if that was last requested
+                        this.resultsText = data.text;
+                    }
                 } );
         } else {
             this.resultsText = '';

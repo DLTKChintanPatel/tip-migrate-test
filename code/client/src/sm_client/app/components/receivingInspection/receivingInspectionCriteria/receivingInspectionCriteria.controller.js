@@ -1,26 +1,13 @@
-// LINT_TAG 63B58FA64C0E06076DC4782B85171296ADE8F9BEDD99DA7604BF5C915AB67F2C
+// LINT_TAG 6056E0DBDDCCF13148D3C85C67E0C6DC9017BBB890C16314B302BDD5C95C4A46
 'use strict';
 import $log from 'hlog';
-import ReceivingInspectionController from '../receivingInspection.controller';
-import moment from 'moment';
 import lodash from 'lodash';
-import GridController from '../../grid/grid.controller';
-import {
-    getGridInstance,
-    getToolBarConfig,
-    initGridStateStoring,
-    activatePivotGrid,
-    updatePivotGridConfig,
-    gridDeleteRow,
-    gridSaveEditData,
-    gridRefresh,
-    gridSelectRowsByIndexes,
-    gridGetRowIndexByKey,
-    gridGetSelectedRowsDataAll
-} from '../../grid/grid.controller';
+import moment from 'moment';
 import { openCommonCriteriaFindForm } from "../../common/commonCriteriaFindForm/commonCriteriaFindForm.controller";
 import { openMemoTextFindForm } from '../../common/memoTextFindForm/memoTextFindForm.controller';
 import { checkSkillValidation } from '../../common/skillValidation/skillValidation.controller';
+import GridController, { getGridInstance, getToolBarConfig, gridGetSelectedRowsDataAll, initGridStateStoring } from '../../grid/grid.controller';
+import ReceivingInspectionController from '../receivingInspection.controller';
 class ReceivingInspectionCriteriaController extends ReceivingInspectionController {
     constructor(receivingInspectionCriteriaService, dataService, $state, receivingInspectionDomain, $stateParams, $q, $scope, $location, $timeout, receivingInspectionService, messageDialogBoxService) {
         super("receivingInspectionCriteria",receivingInspectionCriteriaService, dataService, $state, receivingInspectionDomain, $stateParams, $q, $scope,$timeout, messageDialogBoxService)
@@ -763,7 +750,10 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
                                     row.passQty = 0;
                                     row.failQty = 0;
                                     this.domain.RICriteriaListData.splice(this.domain.currentRICriteriaIndex++, 0, row);
+                                    this.domain.actualCriteriaGridData.splice(this.domain.currentRICriteriaIndex++, 0, row);
                                 });
+                                this.domain.currentSelectedRICriteria = this.domain.RICriteriaListData[this.domain.currentRICriteriaIndex];
+                                this.changeSelectedRow();
                             }
                         });
                     }

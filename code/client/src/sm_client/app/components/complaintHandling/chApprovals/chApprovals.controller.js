@@ -1,4 +1,4 @@
-// LINT_TAG D42FF428FD95998EBE5D932F8F772DA25A7FDA1DECC2616D053C5177FDA3B62
+// LINT_TAG 7A53C81A5C97DBE75E4666DAA2D34BC15A90165A950C9FF7A5FAB8F90F5ABF74
 'use strict';
 import $log from 'hlog';
 import ComplaintHandlingController from '../complainthandling.controller';
@@ -138,30 +138,19 @@ class ChApprovalsController extends ComplaintHandlingController {
         this.setupAttachBars( this.updatecommentsAttachSettings );
     }
 
-    allowAccess () {
+    allowAccess() {
         /*Based on menu item access set following flag
         For accessType == "E" default permissions will apply*/
-        // if ( this.userData.restrictSupplier ) {
-        //     if ( !this.userData.menuAccessMap.PStsApprovals349 ) {
-        //         this.warningMessage = this.vari[0].NOT_AUTHORIZED_NC_WA;
-        //         this.$state.go( 'error', { "data": this.warningMessage } );
-        //     } else if ( this.userData.menuAccessMap.PStsApprovals349.accessType == "E" ) {
-        //         this.setIsStatusViewOnly( false );
-        //     } else if ( this.userData.menuAccessMap.PStsApprovals349.accessType == "V" ) {
-        //         this.setIsStatusViewOnly( true );
-        //     }
-        // } else if ( !this.userData.restrictSupplier ) {
-            if ( !this.userData.menuAccessMap.CHtsApprovals503 ) {
-                this.warningMessage = this.vari[0].NOT_AUTHORIZED_CH_WA;
-                this.$state.go( 'error', { "data": this.warningMessage } );
-            } else if ( this.userData.menuAccessMap.CHtsApprovals503.accessType == "E" ) {
-                this.setIsStatusViewOnly( false );
-            } else if ( this.userData.menuAccessMap.CHtsApprovals503.accessType == "V" ) {
-                this.setIsStatusViewOnly( true );
-            }
-        // }
-        if ( ( this.chRecord.chStatus != "WA" ) || ( this.chData.recordAlreadyLocked ) ) {
-            this.setIsStatusViewOnly( true );
+        if (!this.userData.menuAccessMap.CHtsApprovals503) {
+            this.warningMessage = this.vari[0].NOT_AUTHORIZED_CH_WA;
+            this.$state.go('error', { "data": this.warningMessage });
+        } else if (this.userData.menuAccessMap.CHtsApprovals503.accessType == "E") {
+            this.setIsStatusViewOnly(false);
+        } else if (this.userData.menuAccessMap.CHtsApprovals503.accessType == "V") {
+            this.setIsStatusViewOnly(true);
+        }
+        if ((this.chRecord.chStatus != "WA") || (this.chData.recordAlreadyLocked)) {
+            this.setIsStatusViewOnly(true);
         }
     }
 
