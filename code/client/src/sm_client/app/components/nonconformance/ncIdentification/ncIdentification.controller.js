@@ -1,4 +1,4 @@
-// LINT_TAG A4D23EF5440EF944E4C109464978D2A9BFCE1D1DB8606D4569FBA16415A24689
+// LINT_TAG 82E777E3E8EDABD8F6372DE8855A51729FAC03512D77E96DC0800120BED2AF0D
 'use strict';
 import $log from 'hlog';
 import { openAlternatePartFindForm } from '../../common/alternatePartFindForm/alternatePartFindForm.controller';
@@ -881,7 +881,7 @@ class NcIdentificationController extends NonconformanceController {
     }
 
     popUpTracebilityModal() {
-        if (this.ncRecord.workOrder) {
+        if (this.ncRecord.workOrder && !this.clickTracebilityModal) {
             let foundSerial = false;
             let params = {
                 workOrder: this.ncRecord.workOrder,
@@ -949,6 +949,7 @@ class NcIdentificationController extends NonconformanceController {
                     } else {
                         self.isTraceBySerial = false;
                         self.isTraceByLotDateHeat = false;
+                        self.clickTracebilityModal = false;
                         if (self.isTraceByLotDateHeatDisabled) {
                             self.isTraceByLotDateHeat = true;
                             self.isTraceByNone = false;
@@ -966,6 +967,9 @@ class NcIdentificationController extends NonconformanceController {
 
                 }
             });
+        }else if(this.clickTracebilityModal){
+            angular.element('#traceByLot').modal('show');
+            this.loadTraceByLotGrid();
         } else {
             this.isTraceBySerial = false;
             this.isTraceByLotDateHeat = false;
@@ -1010,6 +1014,20 @@ class NcIdentificationController extends NonconformanceController {
         };
         openTwoPaneForm(this, lrparams);
         angular.element("#twoPaneForm").modal("show");
+    }
+
+    tracebilityModal(){
+        this.clickTracebilityModal = true;
+        angular.element('#traceByLot').modal('show');
+        this.loadTraceByLotGrid();
+    }
+
+    updateSerial(){
+        if (this.workOrderSerials.length >= this.ncRecord.ncQtyNc) {
+            this.assignSerial();
+        } else {
+            this.createSerial();
+        }
     }
 
     createSerial() {
@@ -2806,8 +2824,32 @@ class NcIdentificationController extends NonconformanceController {
         if (this.ncType.lockPoFld == 'F' && this.domain.isNcCreating == true) {
             this.ncRecord.releaseNum = 0;
         }
+        this.serialTracebilityBtn();
         this.isWorkflowEnabled = (this.ncType.enableNcHold == "T" || this.ncType.activateOutboundWorkflow == "T") ? true : false;
         this.isWorkflowReadOnly = !(this.isWorkflowEnabled && this.ncRecord.ncStatus == "WD" && this.domain.userHasEditAccess);
+    }
+
+    serialTracebilityBtn(){
+        if(this.domain.ncData.ncStatus == "NEW" && !this.ncRecord.modLinkFrom){
+            if(this.domain.ncData.ncRecord.ncLotControlled == "T"){
+                this.disTraceability = false;
+                this.isTraceByLotDateHeat = true;
+            }else if(this.domain.ncData.ncRecord.ncSerials == "T"){
+                this.disSerial = false;
+                this.isTraceBySerial = true;
+            }else if(this.domain.ncData.ncRecord.ncLotControlled == "T" && this.domain.ncData.ncRecord.ncSerials == "T"){
+                this.disTraceability = false;
+                this.disSerial = false;
+                this.isTraceBySerial = false;
+                this.isTraceByLotDateHeat = false;
+            }else{
+                this.disTraceability = true;
+                this.disSerial = true;
+            }
+        }else{
+            this.disTraceability = true;
+            this.disSerial = true;
+        }
     }
 
     /** Convert all string date into javascript object to display in UI*/
@@ -3293,6 +3335,9 @@ class NcIdentificationController extends NonconformanceController {
         if (this.workOrder) {
             this.traceBySerialGridData = this.workOrderSerials;
             this.numberOfSn = this.traceBySerialGridData.length;
+        }else if(this.domain.ncData.serialMaster){
+            this.traceBySerialGridData = this.domain.ncData.serialMaster;
+            this.disOkRemoveSerialBtn = false;
         } else {
             this.traceBySerialGridData = [];
         }
