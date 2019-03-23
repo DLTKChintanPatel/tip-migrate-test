@@ -1,4 +1,4 @@
-// LINT_TAG 1AF61FB99D57191BE15638808AC52C2DB06D9DC0F894A4FDD92312CB0993915A
+// LINT_TAG 815F2853DB8771709ECD555B8E029A65789B415074CDF5B395D3851B673C2EBA
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -4177,6 +4177,14 @@ class DataService {
 
     saveCustomElementDataForCh(params) {
         return this.doPut('ch/dataCapture/saveData', params);
+    }
+
+    getSavedCustomElementDataForCa(params) {
+        return this.doPut('ca/dataCapture/getSavedData', params);
+    }
+
+    saveCustomElementDataForCa(params) {
+        return this.doPut('ca/dataCapture/saveData', params);
     }
 
     //Data segments

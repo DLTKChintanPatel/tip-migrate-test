@@ -1,4 +1,4 @@
-// LINT_TAG 8E3E8904D404D4E944B12F243D30908E3E3BB28CA86F7676C84416C4D7A476D9
+// LINT_TAG 49CB938C62D2366597C9EB2E77F0BF0B39188254395D60A3DB556F1F77EE0A33
 'use strict';
 import $log from 'hlog';
 import GTMasterController from '../gtMaster.controller'
@@ -209,6 +209,108 @@ class GTMasterPreventiveMaintenanceController extends GTMasterController {
         ]
         return columns;
     }
+
+    // savePreventiveMaintenance(){
+    //     let data = [];
+    //     let param = {
+    //         "gtMasterPk": 0,
+    //         "subToolNum": this.currentTestStationSelectedRecord.subToolNum ? this.currentTestStationSelectedRecord.subToolNum.toUpperCase() : null,
+    //         "businessUnit": this.currentTestStationSelectedRecord.businessUnit,
+    //         "isNew": this.currentTestStationSelectedRecord.isNew ? this.currentTestStationSelectedRecord.isNew : false
+    //     };
+    //     data.push(param);
+    //     if (!this.multiSelectProgramFindForm) {
+    //         this.saveUpdatePreventiveMaintenance(data);
+    //     }
+    // }
+    
+    // saveUpdatePreventiveMaintenance(data) {
+    //     let params = {
+    //         "gtTstStationRequestList": [],
+    //         "toolNum": this.domain.currentSelectedRecord.toolNum
+    //     };
+
+    //     for (var i = 0; i < data.length; i++) {
+    //         if (this.multiSelectProgramFindForm) {
+    //             data[i].subToolNum = angular.copy(data[i].toolNum);
+    //             data[i].isNew = true;
+    //         }
+    //         if(data[i].subToolNum){
+    //             var exists = false;
+    //             for (var j = 0; j < this.gtMasterTestStationListGridData.length; j++) {
+    //                 exists = false;
+    
+    //                 if (!this.multiSelectProgramFindForm && this.gridDataCopyBeforeInserting[j].subToolNum && (this.gridDataCopyBeforeInserting[j].subToolNum == data[i].subToolNum)) {
+    //                     exists = true;
+    //                     break;
+    //                 } else if (this.multiSelectProgramFindForm && this.gtMasterTestStationListGridData[j].subToolNum == data[i].subToolNum) {
+    //                     exists = true;
+    //                     break;
+    //                 }
+    
+    //             }
+    //             if (!exists) {
+    //                 var gtTstStationRequest = {
+    //                     "gtMasterPk": data[i].gtMasterPk ? data[i].gtMasterPk : 0,
+    //                     "toolNumDesc": data[i].toolNumDesc,
+    //                     "stockRoom":   data[i].stockRoom,
+    //                     "locationCode": data[i].locationCode,
+    //                     "subToolNum": data[i].subToolNum,
+    //                     "whoModified": this.userData.loginId,
+    //                     "dateModified": this.getCurrentDate(),
+    //                     "businessUnit": data[i].businessUnit,
+    //                     "isNew": data[i].isNew ? data[i].isNew : false
+    //                 };
+    //                 params.gtTstStationRequestList.push(gtTstStationRequest);
+    //                 params.oldRecordKey = this.oldRecord.gtMasterPk ? this.oldRecord.gtMasterPk : 0;
+    //             } else {
+    //                 this.warningMessage = this.vari[0].DUPLICATE_SUB_TOOL_NUM_EXIST;
+    //                 angular.element('#gtMastertestStationWarningModal').modal('show');
+    //                 if (data[i].gtMasterPk == 0) {
+    //                     //this.setParamOnError();
+    
+    //                 } else {
+    //                     this.multiSelectProgramFindForm = false;
+    //                 }              
+    //             }
+    //         }else{
+    //             var exists = true;
+    //             this.warningMessage = this.vari[0].ENTER_VALID_SUB_TOOL_NUMBER;
+    //             angular.element('#gtMastertestStationWarningModal').modal('show');
+    //             //this.setParamOnError();
+    //         }
+    //     }
+    //     if (!exists) {
+    //         this.dataService.saveAndUpdateGtTstStation(params).then(result => {
+    //             if (result.data.message) {
+    //                 // if (result.data.message == "ENTER_VALID_PROGRAM_CODE") {
+    //                 //     this.warningMessage = this.vari[0].ENTER_VALID_SUB_TOOL_NUMBER;
+    //                 //     angular.element('#gtMastertestStationWarningModal').modal('show');
+    //                 //     if (this.oldRecord.gtMasterPk != 0) {
+    //                 //         this.loadContractToProgramData();
+    //                 //     }
+    //                 // } else {
+    //                     this.warningMessage = result.data.message;
+    //                     angular.element('#gtMastertestStationWarningModal').modal('show');
+    //                 // }
+
+    //             } else {
+                    
+    //                 this.relationDataEdited = false;
+    //                 this.relationNewRecord = false;
+    //                 if (this.multiSelectProgramFindForm) {
+    //                     this.relationDataEdited = false;
+    //                     this.relationNewRecord = false;
+    //                     this.multiSelectProgramFindForm = false;
+    //                 }
+    //                 this.domain.testStationData = result.data.gtTstStationList;
+    //                 this.gtMasterTestStationListGridData = this.domain.testStationData ? this.domain.testStationData : [];
+    //                 this.currentTestStationSelectedRecord = this.gtMasterTestStationListGridData[0] ? this.gtMasterTestStationListGridData[0] : {};
+    //                 getGridInstance(this.gridTestStationListContainer).refresh();
+    //             }
+    //         });
+    //     }
+    // }
 
 }
 

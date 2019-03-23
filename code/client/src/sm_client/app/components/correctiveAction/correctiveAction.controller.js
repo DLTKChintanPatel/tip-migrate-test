@@ -1,4 +1,4 @@
-// LINT_TAG 6B01C3E6619D1069526F190A692666DDDF4EA544C462AC62E394878E55091F31
+// LINT_TAG BA6EC2159E9EE15B0B0A9AFD2357D1877428A21D2835E2629AC1DE81C326C923
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -133,21 +133,13 @@ class CorrectiveActionController extends ComponentController {
         }
     }
 
-    getUserHasEditAccess ( thisScope, portalTab, normalTab ) {
-        if ( thisScope.userData.restrictSupplier ) {
-            return ( !thisScope.objectIsEmpty( portalTab ) && portalTab.accessType == 'E' );
-        } else {
-            return ( !thisScope.objectIsEmpty( normalTab ) && normalTab.accessType == 'E' );
-        }
+    getUserHasEditAccess ( thisScope, normalTab ) {
+        return ( !thisScope.objectIsEmpty( normalTab ) && normalTab.accessType == 'E' );
     }
 
-    getUserCanViewPage ( thisScope, portalTab, normalTab ) {
-        if ( thisScope.userData.restrictSupplier ) {
-            return ( !thisScope.objectIsEmpty( portalTab ) && portalTab.accessType != 'N' );
-        } else {
-            return ( !thisScope.objectIsEmpty( normalTab ) && normalTab.accessType != 'N' );
-        }
-    }
+    getUserCanViewPage ( thisScope, normalTab ) {
+        return ( !thisScope.objectIsEmpty( normalTab ) && normalTab.accessType != 'N' );
+       }
 
     isProcessEnabled () {
         return this.domain.getProcessEnabled();
@@ -1575,6 +1567,187 @@ class CorrectiveActionController extends ComponentController {
         }
     }
 
+    
+
+    /**Get custom element data from DB */
+    loadCustomElementsData ( caLetter, caLine ) {
+        let elementIdList = [];
+        if ( this.lookUpUIElementById ) {
+            for ( var key in this.lookUpUIElementById ) {
+                if ( this.lookUpUIElementById[key] && this.lookUpUIElementById[key].isCustomElement ) {
+                    elementIdList.push( this.lookUpUIElementById[key].elementId );
+                }
+            }
+        }
+
+        if ( this.domain.getCaRecord() && this.domain.getCaRecord().casn && elementIdList.length > 0) {
+            let params = {
+                "elementId": elementIdList,
+                "chsn":  this.domain.getCaRecord().casn,
+                "screenName": this.name,
+                "caLetter": caLetter,
+                "caLine": caLine,
+                "businessUnit": this.domain.getCaRecord().businessUnit
+            };
+            return this.dataService.getSavedCustomElementDataForCa( params ).then( data => {
+				data = data.data;
+                let message = data.message;
+                if ( message ) {
+                    this.warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
+                    this.displayErrorMessage( this.warningMessage );
+                } else {
+                    if ( data.customElementsData ) {
+                        this.assignCustomDataToElement( data.customElementsData );
+                    }
+                }
+            } );
+        }
+    }
+
+    /**Assign database data to element to display on screen */
+    assignCustomDataToElement ( dataFromDb ) {
+        if ( dataFromDb && dataFromDb.length > 0 ) {
+            for ( let i = 0; i < dataFromDb.length; i++ ) {
+                for ( let key in this.lookUpUIElementById ) {
+                    if ( dataFromDb[i].elementId == this.lookUpUIElementById[key].elementId ) {
+                        switch( this.lookUpUIElementById[key].elementType ) {
+                            case 'input':
+                            case 'checkbox':
+                            case 'dropdown':
+                            case 'radiogroup':
+                                this.customElementData[ dataFromDb[i].elementId ] = dataFromDb[i].textValue;
+                                break;
+                            case 'textarea':
+                            case 'attachmentbarWithTextarea':
+                                if( dataFromDb[i].textMtsn ) {
+                                    this.getMemoTextByMtsn( dataFromDb[i].textMtsn ).then( data => {
+                                        this.customElementData[ dataFromDb[i].elementId ] = data.text;
+                                        this.lookUpUIElementById[key].memoTextOriginal = angular.copy(this.customElementData[ dataFromDb[i].elementId ]);
+                                    });
+                                } else {
+                                    this.customElementData[ dataFromDb[i].elementId ] = "";
+                                }
+                                if( dataFromDb[i].attachmentGrp ) {
+                                    this.lookUpUIElementById[key].attachmentSettings.attachmentGrp = dataFromDb[i].attachmentGrp;
+                                }
+                                break;
+                            case 'number':
+                                this.customElementData[ dataFromDb[i].elementId ] = dataFromDb[i].numberValue;
+                                break;
+                            case 'date':
+                            case 'datetime':
+                                this.customElementData[ dataFromDb[i].elementId ] = this.frmtDateToDate( dataFromDb[i].dateValue );
+                                break;
+                            case 'timeControlled':
+                                this.customElementData[ dataFromDb[i].elementId] = dataFromDb[i].elapsedTime;
+                                this.customElementData[ dataFromDb[i].elementId + 'ev2'] = this.frmtDateToDate( dataFromDb[i].startTime, true );
+                                this.customElementData[ dataFromDb[i].elementId + 'ev3'] = this.frmtDateToDate( dataFromDb[i].endTime, true );
+                                break;
+                            default:
+                                break;
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    /**Return memotext for mtsn*/
+    getMemoTextByMtsn( mtsn ) {
+        let caParams = {
+            "businessUnit": this.userData.businessUnit,
+            "moduleType":   'CA',
+            "rStatus":      'A',
+            "mtsn":         mtsn
+        };
+        return this.dataService.getMemoText( caParams ).then( data => {
+            if ( data.data ) {
+                return data.data;
+            }
+        } );
+    }
+    
+    /**Save custom element data in DB*/
+    saveCustomElementsData ( caLetter ) {
+        let dataToSave = this.createCustomElementDataDto();
+        if(this.domain.getCaRecord().casn) {
+            let params = {
+                "customElementsData": dataToSave,
+                "loginId":            this.userData.loginId,
+                "businessUnit":       this.userData.businessUnit,
+                "chsn":               this.domain.getCaRecord().casn,
+                "screenName":         this.name,
+                "chLetter": caLetter
+            };
+            this.dataService.saveCustomElementDataForCa( params ).then( data => {
+			data = data.data;
+                let message = data.message;
+                if ( message ) {
+                    this.warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
+                    this.displayErrorMessage(this.warningMessage);
+                }
+            } );
+        }
+    }
+
+    /**Creat custom element data dto for save request*/
+    createCustomElementDataDto () {
+        let customElementDataDTO = [];
+        if ( this.customElementData ) {
+            //TODO: Time duration element for CA
+            for ( var key in this.customElementData ) {
+                if( key.includes('ev2') && !this.customElementData[key.replace('ev2','')]) {
+                    let newKey = key.replace('ev2','');
+                    this.customElementData[newKey] = "";
+                }
+                if( key.includes('ev3') && !this.customElementData[key.replace('ev3','')]) {
+                    let newKey = key.replace('ev3','');
+                    this.customElementData[newKey] = "";
+                }
+            }
+            for ( var key in this.customElementData ) {
+                if(!key.includes('ev2') && !key.includes('ev3')) {
+                    let data = {};
+                    data.elementId = key;
+                    data.guiElementsFk = this.lookUpUIElementById[key].guiElementsPk;
+                    switch( this.lookUpUIElementById[key].elementType ) {
+                        case 'input':
+                        case 'checkbox':
+                        case 'dropdown':
+                        case 'radiogroup':
+                            data.textValue = this.customElementData[key];
+                            break;
+                        case 'textarea':
+                        case 'attachmentbarWithTextarea':
+                            data.memoText = this.customElementData[key];
+                            if(data.memoText != this.lookUpUIElementById[key].memoTextOriginal){
+                                data.isMemoTextChanged = true;
+                            }
+                            if( this.lookUpUIElementById[key].attachmentSettings && this.lookUpUIElementById[key].attachmentSettings.attachmentGrp ){
+                                data.attachmentGrp = this.lookUpUIElementById[key].attachmentSettings.attachmentGrp
+                            }
+                            break;
+                        case 'number':
+                            data.numberValue = Number( this.customElementData[key] );
+                            break;
+                        case 'date':
+                        case 'datetime':
+                            data.dateValue = this.customElementData[key]? this.frmtDateDetailedToDate( this.customElementData[key], true ) : null;
+                            break;
+                        case 'timeControlled'://TODO
+                            // data.startTime = this.customElementData[key + 'ev2']? this.frmtDateDetailedToDate( this.customElementData[key + 'ev2'], true ) : null;
+                            // data.endTime = this.customElementData[key + 'ev3']? this.frmtDateDetailedToDate( this.customElementData[key + 'ev3'], true ) : null;
+                            // data.elapsedTime = this.customElementData[key]? this.frmtDateDetailedToDate( this.customElementData[key], true ) : null;
+                            break;
+                        default:
+                            break;
+                    }
+                    customElementDataDTO.push( data );
+                }
+            }
+        }
+        return customElementDataDTO;
+    }
 }
 
 export default CorrectiveActionController;

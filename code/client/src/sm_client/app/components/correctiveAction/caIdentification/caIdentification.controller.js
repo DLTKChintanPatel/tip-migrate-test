@@ -1,4 +1,4 @@
-// LINT_TAG 72D907029680CF20BF5406EE50BF01D2187AE3C89256BFCDBEA318CBB2DAACBF
+// LINT_TAG A940D5270CC425D8C1B639F171FC52CF613F17ACAB7DC14F4254208C39BF9743
 'use strict';
 import $log from 'hlog';
 import CorrectiveActionController from '../correctiveAction.controller';
@@ -1561,6 +1561,7 @@ class CaIdentificationController extends CorrectiveActionController {
                                         this.domain.currentCaRecordIndex = (this.domain.getCurrentGridResults().length);
                                         this.domain.setCaRecord(this.caRecord);
                                     }
+                                    this.saveCustomElementsData();
                                     // this.drawRedBorders();
                                 }
                             }
@@ -1598,8 +1599,8 @@ class CaIdentificationController extends CorrectiveActionController {
     applyMenuItemAccess() {
         this.domain.userHasEditAccess = false;
         if (this.isFromCaUIConfig == false) {
-            if (super.getUserCanViewPage(this, this.userData.menuAccessMap.PStsDiscrepancy336, this.userData.menuAccessMap.CAtsDiscrepancy336)) {
-                if (super.getUserHasEditAccess(this, this.userData.menuAccessMap.PStsDiscrepancy336, this.userData.menuAccessMap.CAtsDiscrepancy336)) {
+            if (super.getUserCanViewPage(this, this.userData.menuAccessMap.CAtsDiscrepancy336)) {
+                if (super.getUserHasEditAccess(this, this.userData.menuAccessMap.CAtsDiscrepancy336)) {
                     this.setIsStatusViewOnly(false);
                     this.domain.userHasEditAccess = true;
                 } else {
@@ -1861,6 +1862,7 @@ class CaIdentificationController extends CorrectiveActionController {
                 }
                 this.enableDisableFields();
                 // this.drawAsterisks();
+                this.loadCustomElementsData();
                 this.updateViews();
             });
         });

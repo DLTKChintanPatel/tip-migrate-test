@@ -1,4 +1,4 @@
-// LINT_TAG 5CB61CD78BDD40A95A083B07A92EBB7E20AE542BC9662BC26465FC80F235954
+// LINT_TAG EF526C3FA2CE5278E52A671DEF533AC6DFF7FB66FDBA8758292C8803FDE1FFB0
 'use strict';
 
 class dataSegmentListService {
@@ -43,37 +43,91 @@ class dataSegmentListService {
             },
             {            
                 alignment: 'center',
-                dataField: 'appliesToNc',
+                dataField: 'appliesToAM',
+                caption: lang.APPLIES_TO_AM,
+                dataType: 'boolean',
+                calculateCellValue: function (data) {
+                    let cellvalue = (data.appliesToAM == 'T' || data.appliesToAM == true)? true: false;
+                    return cellvalue;
+                }
+            },
+            {            
+                alignment: 'center',
+                dataField: 'appliesToDM',
+                caption: lang.APPLIES_TO_DM,
+                dataType: 'boolean',
+                calculateCellValue: function (data) {
+                    let cellvalue = (data.appliesToDM == 'T' || data.appliesToDM == true)? true: false;
+                    return cellvalue;
+                }
+            },
+            {            
+                alignment: 'center',
+                dataField: 'appliesToGT',
+                caption: lang.APPLIES_TO_GT,
+                dataType: 'boolean',
+                calculateCellValue: function (data) {
+                    let cellvalue = (data.appliesToGT == 'T' || data.appliesToGT == true)? true: false;
+                    return cellvalue;
+                }
+            },
+            {            
+                alignment: 'center',
+                dataField: 'appliesToSN',
+                caption: lang.APPLIES_TO_SN,
+                dataType: 'boolean',
+                calculateCellValue: function (data) {
+                    let cellvalue = (data.appliesToSN == 'T' || data.appliesToSN == true)? true: false;
+                    return cellvalue;
+                }
+            },
+            {            
+                alignment: 'center',
+                dataField: 'appliesToCA',
+                caption: lang.APPLIES_TO_CA_NAME,
+                dataType: 'boolean',
+                calculateCellValue: function (data) {
+                    let cellvalue = (data.appliesToCA == 'T' || data.appliesToCA == true)? true: false;
+                    return cellvalue;
+                }
+            },
+            {            
+                alignment: 'center',
+                dataField: 'appliesToNC',
                 caption: lang.APPLIES_TO_NC_NAME,
+                dataType: 'boolean',
                 calculateCellValue: function (data) {
-                    let cellvalue = (data.appliesToNc == 'T' || data.appliesToNc == true)? true: false;
+                    let cellvalue = (data.appliesToNC == 'T' || data.appliesToNC == true)? true: false;
                     return cellvalue;
                 }
             },
             {            
                 alignment: 'center',
-                dataField: 'appliesToRi',
+                dataField: 'appliesToRI',
                 caption: lang.APPLIES_TO_RI,
+                dataType: 'boolean',
                 calculateCellValue: function (data) {
-                    let cellvalue = (data.appliesToRi == 'T' || data.appliesToRi == true)? true: false;
+                    let cellvalue = (data.appliesToRI == 'T' || data.appliesToRI == true)? true: false;
                     return cellvalue;
                 }
             },
             {            
                 alignment: 'center',
-                dataField: 'appliesToIp',
+                dataField: 'appliesToIP',
                 caption: lang.APPLIES_TO_IP,
+                dataType: 'boolean',
                 calculateCellValue: function (data) {
-                    let cellvalue = (data.appliesToIp == 'T' || data.appliesToIp == true)? true: false;
+                    let cellvalue = (data.appliesToIP == 'T' || data.appliesToIP == true)? true: false;
                     return cellvalue;
                 }
             },
             {            
                 alignment: 'center',
-                dataField: 'appliesToCh',
+                dataField: 'appliesToCH',
                 caption: lang.APPLIES_TO_CH,
+                dataType: 'boolean',
                 calculateCellValue: function (data) {
-                    let cellvalue = (data.appliesToCh == 'T' || data.appliesToCh == true)? true: false;
+                    let cellvalue = (data.appliesToCH == 'T' || data.appliesToCH == true)? true: false;
                     return cellvalue;
                 }
             }

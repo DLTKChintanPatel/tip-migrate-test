@@ -1,4 +1,4 @@
-// LINT_TAG 8C416FA0A140639E4DA6D6C563D8BEB06EBA9D9C3A2FCEC000CD24E9DB7A7C2A
+// LINT_TAG CF3C0B94E00D2F29FA51B3782CDD5CF5CF31CB35B98FE18793E92E84094C0F4C
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -3514,7 +3514,7 @@ class ShopFloorExecutionController extends ComponentController {
                                         loginid: spcSetup.shopEmailRecipient,
                                         businessUnit: this.userData.businessUnit
                                     }
-                                    this.loginIdQueryService.getLoginIdQueryResult(params).then(data_ => {
+                                    this.loginIdQueryService.getLoginIdQueryResult(params_).then(data_ => {
                                         if (data_.message) {
                                             reject(data_.message);
                                             return;

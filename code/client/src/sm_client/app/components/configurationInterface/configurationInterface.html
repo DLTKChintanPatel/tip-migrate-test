@@ -1,5 +1,5 @@
 <div class="white-bk">
-    <div class="row ">
+    <!-- <div class="row ">
         <div class="col-md-8">
             <div class="col-md-1">
                 <label>{{vm.vari[0].TRANSACTION_LOG}}</label>
@@ -15,15 +15,18 @@
         </div>
         <div class="col-md-4">
 
+        </div> -->
+    </div>
+
+    <fieldset class="scheduler-border">
+        <div class="sidenav">
+            <ul ng-if="vm.domain.originalGridData">
+                <li ng-repeat="agents in vm.domain.originalGridData | limitTo : 3">
+                        <a ng-click="vm.redirectToSchedule(agents)">{{agents.agentType}}</a>
+                </li>
+            </ul>
         </div>
-    </div>
-    <div class="sidenav">
-        <ul ng-if="vm.domain.originalGridData">
-            <li ng-repeat="agents in vm.domain.originalGridData | limitTo : 3">
-                    <a ng-click="vm.redirectToSchedule(agents)">{{agents.agentType}}</a>
-            </li>
-        </ul>
-    </div>
+    </fieldset>
 
     <div class="main">
         <div class="Header-drawable-wrapper">

@@ -17,9 +17,9 @@
                      <!-- List of saved queries -->
                      <div class="row" style="height: 100px; overflow: auto;">
                         <div class="form-group" ng-class="{'col-xs-12 col-sm-12 col-md-8': element.width == null}" ng-repeat="query in vm.interfaceProfiles">
-                            <div class="row" style="padding-top: 0; padding-bottom: 0;">
-                                <div class="col-xs-12 col-sm-12 col-md-6" style="padding-top: 0; padding-bottom: 0;">{{query.profileName}}</div>
-                                <div class="col-xs-12 col-sm-6 col-md-3" style="padding-top: 0; padding-bottom: 0;"><label>{{query.businessUnit}}</label></div>
+                            <div class="row" style="padding-top: 5; padding-bottom: 5;">
+                                <div class="col-xs-12 col-sm-6 col-md-3" style="padding-top: 0; padding-bottom: 0;">{{query.profileName}}</div>
+                                <div class="col-xs-12 col-sm-6 col-md-1" style="padding-top: 0; padding-bottom: 0;"><label>{{query.businessUnit}}</label></div>
                                 <div class="col-xs-12 col-sm-6 col-md-3" style="padding-top: 0; padding-bottom: 0;">
                                     <button style="width:30px" class="btn btn-md btn-sm btn-default" ng-click="vm.editProfile(query)" ng-attr-title="{{vm.vari[0].EDIT_INTERFACE_PROFILE}}"><i class="glyphicon glyphicon-paste"></i></button>
                                     <button style="width:30px;color: black" class="btn btn-md btn-sm btn-default" ng-attr-title="{{vm.vari[0].CONFIGURE_SCHEMA}}"><i class="fa fa-database"></i></button>
@@ -31,11 +31,14 @@
                     </div>
                 </div>
             </fieldset>
+            <fieldset class="scheduler-border">
+            </fieldset>
         </div>
     </div>
 </div>
+
 <!-- Warning Modal -->
-<div class="modal fade" id="menuItemBuWarningModal" tabindex="-1" role="dialog" data-backdrop="static" 
+<div class="modal2 fade" id="interfaceProfileWarningModal" tabindex="-1" role="dialog" data-backdrop="static" 
     aria-labelledby="myModalLabel">
     <div class="modal-dialog" role="document" style="margin-top: 160px;">
         <div class="modal-content">
@@ -50,94 +53,93 @@
         </div>
     </div>
 </div>
+
 <!-- Save Modal -->
-<div class="modal2 fade" id="menuItemBuWarningYesNoModal" tabindex="-1" role="dialog" data-backdrop="static"
+<div class="modal fade" id="interfaceProfileModal" tabindex="-1" role="dialog" data-backdrop="static"
     aria-labelledby="myModalLabel">
     <div class="modal-dialog" role="document" style="margin-top: 160px;">
         <div class="modal-content">
             <div class="modal-header">
-                {{vm.vari[0].ADD_INTERFACE_PROFILE}}
-                <div class="row" style="padding:2px">
-                    <div class="col-md-5" style="text-align:center">
-                        <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].PROFILE_NAME}}">{{vm.vari[0].PROFILE_NAME}}</label>
-                    </div>
-                    <div class="col-md-7">
-                        <input type="text" class="form-control" ng-model="vm.queryData.profileName"
-                           >
-                    </div>
-                </div>
+                <h5 class="modal-title " ng-attr-title="{{vm.vari[0].ADD_INTERFACE_PROFILE}}">
+                    <div class="fixed-length" style="width: 270px;">{{vm.vari[0].ADD_INTERFACE_PROFILE}}</div>
+                </h5>
             </div>
             <div class="modal-body">
-                <div class="row" style="padding:2px">
-                    <div class="col-md-3"></div>
-                    <div class="col-md-3" style="text-align:center">
-                        <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].INTERFACE_TYPE}}">{{vm.vari[0].INTERFACE_TYPE}}</label>
+                <div class="row margin-btn-rows">
+                    <div class="col-md-3 col-sm-5 col-xs-3">
+                        <label style="float:right" ng-attr-title="{{vm.vari[0].PROFILE_NAME}}">{{vm.vari[0].PROFILE_NAME}}</label>
                     </div>
-                    <div class="col-md-3">
+                    <div class="col-md-5 col-sm-6">
+                        <input type="input" class="form-control" ng-model="vm.queryData.profileName"/>
+                    </div>
+                </div>
+                <div class="row margin-btn-rows">
+                    <div class="col-md-3 col-sm-5 col-xs-3">
+                        <label style="float:right" ng-attr-title="{{vm.vari[0].INTERFACE_TYPE}}">{{vm.vari[0].INTERFACE_TYPE}}</label>
+                    </div>
+                    <div class="col-md-5 col-sm-6">
                         <select class="form-control" ng-change="vm.geMrpVersions()" ng-disabled="vm.isScreenReadOnly" ng-model="vm.queryData.mrpType">
                             <option ng-repeat="select in vm.mrpTypes" value="{{select}}">{{select}}</option>
                         </select>
                     </div>
                 </div>
-                <div class="row" style="padding:2px">
-                    <div class="col-md-3" style="text-align:center">
-                        <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].INTERFACE_VERSION}}">{{vm.vari[0].INTERFACE_VERSION}}</label>
+                <div class="row margin-btn-rows">
+                    <div class="col-md-3 col-sm-5 col-xs-3">
+                        <label style="float:right" ng-attr-title="{{vm.vari[0].INTERFACE_VERSION}}">{{vm.vari[0].INTERFACE_VERSION}}</label>
                     </div>
-                    <div class="col-md-3">
-                        <select class="form-control" ng-disabled="vm.isScreenReadOnly" ng-model="vm.queryData.mrpVersion">
+                    <div class="col-md-5 col-sm-6">
+                        <select class="form-control"ng-disabled="vm.isScreenReadOnly" ng-model="vm.queryData.mrpVersion">
                             <option ng-repeat="select in vm.mrpVersions" value="{{select}}">{{select}}</option>
                         </select>
                     </div>
                 </div>
-                <div class="row" style="padding:2px">
-                    <div class="col-md-3" style="text-align:center">
-                        <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].INTERFACE_DATABASE_TYPE}}">{{vm.vari[0].INTERFACE_DATABASE_TYPE}}</label>
+                <div class="row margin-btn-rows">
+                    <div class="col-md-3 col-sm-5 col-xs-3">
+                        <label style="float:right" ng-attr-title="{{vm.vari[0].DATABASE_TYPE}}">{{vm.vari[0].DATABASE_TYPE}}</label>
                     </div>
-                    <div class="col-md-3">
+                    <div class="col-md-5 col-sm-6">
                         <select class="form-control" ng-disabled="vm.isScreenReadOnly" ng-model="vm.queryData.interfaceDbType">
                             <option ng-repeat="select in vm.interfaceDBType" value="{{select}}">{{select}}</option>
                         </select>
                     </div>
                 </div>
-                <div class="row" style="padding:2px">
-                    <div class="col-md-3" style="text-align:center">
-                        <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].INTERFACE_DATABASE}}">{{vm.vari[0].INTERFACE_DATABASE}}</label>
+                <div class="row margin-btn-rows">
+                    <div class="col-md-3 col-sm-5 col-xs-3">
+                        <label style="float:right" ng-attr-title="{{vm.vari[0].CONNECTION_URL}}">{{vm.vari[0].CONNECTION_URL}}</label>
                     </div>
-                    <div class="col-md-3">
-                        <input type="text" class="form-control" ng-model="vm.queryData.dbDriver">
+                    <div class="col-md-8 col-sm-6">
+                        <input type="input" class="form-control" ng-model="vm.queryData.dbConnUrl"/>
                     </div>
                 </div>
-                <div class="row" style="padding:2px">
-                    <div class="col-md-3" style="text-align:center">
-                        <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].INTERFACE_TYPE}}">{{vm.vari[0].USERNAME}}</label>
+                <div class="row margin-btn-rows">
+                    <div class="col-md-3 col-sm-5 col-xs-3">
+                        <label style="float:right" ng-attr-title="{{vm.vari[0].INTERFACE_TYPE}}">{{vm.vari[0].SCHEMA_NAME}}</label>
                     </div>
-                    <div class="col-md-3">
+                    <div class="col-md-5 col-sm-6">
                         <input type="text" class="form-control" ng-model="vm.queryData.schemaName">
                     </div>
                 </div>
-                <div class="row" style="padding:2px">
-                    <div class="col-md-3" style="text-align:center">
-                        <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].Password}}">{{vm.vari[0].PASSWORD}}</label>
+                <div class="row margin-btn-rows">
+                    <div class="col-md-3 col-sm-5 col-xs-3">
+                        <label for="schPassword" style="float:right" ng-attr-title="{{vm.vari[0].Password}}">{{vm.vari[0].PASSWORD}}</label>
+                    </div>
+                    <div class="col-md-5 col-sm-6">
+                        <input type="password" class="form-control" id="schPassword" ng-model="vm.queryData.schemaPassword">
                     </div>
                     <div class="col-md-3">
-                        <input type="text" class="form-control" ng-model="vm.queryData.schemaPassword"
-                            >
-                    </div>
-                    <div class="col-md-3">
-                        <button type="button" class="btn btn-default" ng-click="vm.testConnection()" ng-attr-title="{{vm.vari[0].TEST_CONNECTION}}">
-                        {{vm.vari[0].TEST_CONNECTION}}
-                    </button>
+                        <button type="button" class="btn btn-primary" ng-click="vm.testConnection()" ng-attr-title="{{vm.vari[0].TEST_CONNECTION}}">
+                            {{vm.vari[0].TEST_CONNECTION}}
+                        </button>
                     </div>
                 </div>
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-default" data-dismiss="modal" ng-attr-title="{{vm.vari[0].CANCEL}}"
-                    >
-                    <div style="width: 35px;">{{vm.vari[0].CANCEL}}</div>
-                </button>
                 <button type="button" class="btn btn-primary" data-dismiss="modal" ng-attr-title="{{vm.vari[0].SAVE}}"
                     ng-click="vm.softWarningMessageClickYes()">
                     <div style="width: 35px;">{{vm.vari[0].SAVE}}</div>
+                </button>
+                <button type="button" class="btn btn-default" data-dismiss="modal" ng-attr-title="{{vm.vari[0].CANCEL}}">
+                    <div style="width: 35px;">{{vm.vari[0].CANCEL}}</div>
                 </button>
             </div>
         </div>

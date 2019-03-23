@@ -1,4 +1,4 @@
-// LINT_TAG 517EC9B437E891EF8E53A0B1E5DBDF19943BC3C6288CB927A1F296D50A60D216
+// LINT_TAG 3A15B0100484BBF75536451A6C290FBF977D72AE3B1C6F9B714F6D6F314CBF12
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -166,9 +166,9 @@ class LinkedNcCreationPromptController {
                 ncModelNumber: this.parentRecord[this.propertyMap.ncModelNumber] ? this.parentRecord[this.propertyMap.ncModelNumber] : '',
                 ncProject: this.parentRecord[this.propertyMap.ncProject] ? this.parentRecord[this.propertyMap.ncProject] : '',
                 ncPo: this.parentRecord[this.propertyMap.ncPo] ? this.parentRecord[this.propertyMap.ncPo] : '',
-                ncQtyNc: this.parentRecord[this.propertyMap.ncQtyNc] ? this.parentRecord[this.propertyMap.ncQtyNc] : 0,
-                ncLotQty: this.parentRecord[this.propertyMap.ncLotQty] ? this.parentRecord[this.propertyMap.ncLotQty] : 0,
-                ncQtyInsp: this.parentRecord[this.propertyMap.ncQtyInsp] ? this.parentRecord[this.propertyMap.ncQtyInsp] : 0,
+                ncQtyNc: this.parentRecord[this.propertyMap.ncQtyNc] ? this.parentRecord[this.propertyMap.ncQtyNc] : 1,
+                ncLotQty: this.parentRecord[this.propertyMap.ncLotQty] ? this.parentRecord[this.propertyMap.ncLotQty] : 1,
+                ncQtyInsp: this.parentRecord[this.propertyMap.ncQtyInsp] ? this.parentRecord[this.propertyMap.ncQtyInsp] : 1,
                 ncLn: this.parentRecord[this.propertyMap.ncLn] ? this.parentRecord[this.propertyMap.ncLn] : 0, //PO Line Number
                 releaseNum: this.parentRecord[this.propertyMap.releaseNum] ? this.parentRecord[this.propertyMap.releaseNum] : 0,
                 mslLevel: this.parentRecord[this.propertyMap.mslLevel] ? this.parentRecord[this.propertyMap.mslLevel] : '',
@@ -242,28 +242,32 @@ class LinkedNcCreationPromptController {
                 }
             }
         }
-        let param_B = {
-            "ncLineList": this.ncLineList,
-            "ncsn": ncRecord.ncsn,
-            "businessUnit": this.userData.businessUnit,
-            "loginId": this.userData.loginId
-        };
-        return this.dataService.saveNcDiscrepancy(param_B)
-            .then(data1 => {
-                data1 = data1.data;
-                $log.info('Received: ', data1);
-                let message = data1.message;
-                if (message) {
-                    if (message.indexOf("exception") >= 0) {
-                        this.warningMessage = message;
+        if(this.ncLineList.length > 0){
+            let param_B = {
+                "ncLineList": this.ncLineList,
+                "ncsn": ncRecord.ncsn,
+                "businessUnit": this.userData.businessUnit,
+                "loginId": this.userData.loginId
+            };
+            return this.dataService.saveNcDiscrepancy(param_B)
+                .then(data1 => {
+                    data1 = data1.data;
+                    $log.info('Received: ', data1);
+                    let message = data1.message;
+                    if (message) {
+                        if (message.indexOf("exception") >= 0) {
+                            this.warningMessage = message;
+                        } else {
+                            this.warningMessage = this.vari[0][message]? this.vari[0][message] : message;
+                        }
+                        angular.element('#warningMessLinedNcCreate').modal('show');
                     } else {
-                        this.warningMessage = this.vari[0][message]? this.vari[0][message] : message;
+                        parentScope.createLinkedNcCallback(ncRecord, this.selectedLetters);
                     }
-                    angular.element('#warningMessLinedNcCreate').modal('show');
-                } else {
-                    parentScope.createLinkedNcCallback(ncRecord, this.selectedLetters);
-                }
-            });
+                });
+        } else {
+            parentScope.createLinkedNcCallback(ncRecord, this.selectedLetters);
+        }
     }
 
     getNcTypeListGridConfigs() {

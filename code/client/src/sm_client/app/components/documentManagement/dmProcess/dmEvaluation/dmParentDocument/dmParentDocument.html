@@ -16,7 +16,6 @@
                         ng-disabled="!vm.allowCheckIn()">{{vm.vari[0].CHECK_IN}}</button>
                     <button class="btn btn-sm btn-primary" type="button" name="button" ng-click="vm.undoCheckOut()"
                         ng-disabled="!vm.allowUndoCheckout()">{{vm.vari[0].UNDO_CHECK_OUT}}</button>
-                        <!-- ng-disabled="!vm.allowViewFamily()" -->
                     <button class="btn btn-sm btn-primary" type="button" name="button" ng-click="vm.viewDocFamily()">{{vm.vari[0].VIEW_DOCUMENT_FAMILY}}</button>
                     <button class="btn btn-sm btn-primary" type="button" name="button" title="{{vm.vari[0].GENERATE_NC}}"
                         ng-disabled="!vm.allowNc()" ng-click="vm.generateNc()">{{vm.vari[0].GENERATE_NC}}</button>
@@ -226,3 +225,4 @@
 <tipauditfindform lang="vm.vari[0]" pagescope="vm"></tipauditfindform>
 <tipreceiverfindform lang="vm.vari[0]" pagescope="vm"></tipreceiverfindform>
 <tipponumberfindform lang="vm.vari[0]" pagescope="vm"></tipponumberfindform>
+<tiplinkednccreationprompt lang="vm.vari[0]" pagescope="vm"></tiplinkednccreationprompt>

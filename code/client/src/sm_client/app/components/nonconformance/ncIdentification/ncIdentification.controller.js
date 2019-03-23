@@ -1,4 +1,4 @@
-// LINT_TAG A4D23EF5440EF944E4C109464978D2A9BFCE1D1DB8606D4569FBA16415A24689
+// LINT_TAG E72758FE3435CD0D3F09D4B55806AABC35F39302342B9FAE6C5F0E6E4F4C1DCC
 'use strict';
 import $log from 'hlog';
 import { openAlternatePartFindForm } from '../../common/alternatePartFindForm/alternatePartFindForm.controller';
@@ -295,11 +295,12 @@ class NcIdentificationController extends NonconformanceController {
                 }
                 if(this.dataService.tempNcData.ncRecord.ncLineDCompSerialNum) {
                     this.isTraceBySerial = true;
-                    this.createAndUpdateNcSerialMasterList(this.dataService.tempNcData.ncRecord.ncLineDCompSerialNum, null, null, null, null);
+                    this.createAndUpdateNcSerialMasterList(this.dataService.tempNcData.ncRecord.ncLineDCompSerialNum, null, null, null, null, 0);
                     this.serialsAlreadyAssigned = true;
                 }
             }
         }
+        this.loadTraceBySerialGridData();
     }
 
     setHoldRelData() {
@@ -881,7 +882,7 @@ class NcIdentificationController extends NonconformanceController {
     }
 
     popUpTracebilityModal() {
-        if (this.ncRecord.workOrder) {
+        if (this.ncRecord.workOrder && !this.clickTracebilityModal) {
             let foundSerial = false;
             let params = {
                 workOrder: this.ncRecord.workOrder,
@@ -949,6 +950,7 @@ class NcIdentificationController extends NonconformanceController {
                     } else {
                         self.isTraceBySerial = false;
                         self.isTraceByLotDateHeat = false;
+                        self.clickTracebilityModal = false;
                         if (self.isTraceByLotDateHeatDisabled) {
                             self.isTraceByLotDateHeat = true;
                             self.isTraceByNone = false;
@@ -966,6 +968,9 @@ class NcIdentificationController extends NonconformanceController {
 
                 }
             });
+        }else if(this.clickTracebilityModal){
+            angular.element('#traceByLot').modal('show');
+            this.loadTraceByLotGrid();
         } else {
             this.isTraceBySerial = false;
             this.isTraceByLotDateHeat = false;
@@ -1010,6 +1015,21 @@ class NcIdentificationController extends NonconformanceController {
         };
         openTwoPaneForm(this, lrparams);
         angular.element("#twoPaneForm").modal("show");
+    }
+
+    tracebilityModal(){
+        this.clickTracebilityModal = true;
+        angular.element('#traceByLot').modal('show');
+        this.loadTraceBySerialGridData();
+        this.loadTraceByLotGrid();
+    }
+
+    updateSerial(){
+        if (this.workOrderSerials.length >= this.ncRecord.ncQtyNc) {
+            this.assignSerial();
+        } else {
+            this.createSerial();
+        }
     }
 
     createSerial() {
@@ -1059,6 +1079,10 @@ class NcIdentificationController extends NonconformanceController {
             if (self.validateTraceByLot()) {
                 if (self.traceByLotGridData && self.traceByLotGridData.length > 0) {
                     angular.element('#traceByLot').modal('hide');
+                    if(!self.disTraceability){
+                        self.domain.isNcUpdating = true;
+                        self.isNcUpdating = true;
+                    }
                     self.populateNcSerialMaster(self.traceByLotGridData);
                     self.saveNcDataToDb();
                 }
@@ -1071,6 +1095,10 @@ class NcIdentificationController extends NonconformanceController {
         $log.info('traceBySerialOk');
         if (this.validateTraceBySerial()) {
             angular.element('#traceBySerial').modal('hide');
+            if(!this.disSerial){
+                this.domain.isNcUpdating = true;
+                this.isNcUpdating = true;
+            }
             this.processNextFromSerialModel();
         }
     }
@@ -2806,8 +2834,32 @@ class NcIdentificationController extends NonconformanceController {
         if (this.ncType.lockPoFld == 'F' && this.domain.isNcCreating == true) {
             this.ncRecord.releaseNum = 0;
         }
+        this.serialTracebilityBtn();
         this.isWorkflowEnabled = (this.ncType.enableNcHold == "T" || this.ncType.activateOutboundWorkflow == "T") ? true : false;
         this.isWorkflowReadOnly = !(this.isWorkflowEnabled && this.ncRecord.ncStatus == "WD" && this.domain.userHasEditAccess);
+    }
+
+    serialTracebilityBtn(){
+        if(this.domain && this.domain.ncData && this.domain.ncData.ncStatus == "NEW" && !this.ncRecord.modLinkFrom && this.domain.ncData.ncline.length == 0){
+            if( this.domain.ncData.ncRecord.ncLotControlled == "T" && this.domain.ncData.ncRecord.ncSerials == "T" ){
+                this.disTraceability = false;
+                this.disSerial = false;
+                this.isTraceBySerial = true;
+                this.isTraceByLotDateHeat = true;
+            }else if( this.domain.ncData.ncRecord.ncSerials == "T" ){
+                this.disSerial = false;
+                this.isTraceBySerial = true;
+            }else if( this.domain.ncData.ncRecord.ncLotControlled == "T" ){
+                this.disTraceability = false;
+                this.isTraceByLotDateHeat = true;
+            }else{
+                this.disTraceability = true;
+                this.disSerial = true;
+            }
+        }else{
+            this.disTraceability = true;
+            this.disSerial = true;
+        }
     }
 
     /** Convert all string date into javascript object to display in UI*/
@@ -2989,10 +3041,11 @@ class NcIdentificationController extends NonconformanceController {
             for (let i = 0; i < this.traceBySerialGridData.length; i++) {
                 let element = {
                     "serialNumber": this.traceBySerialGridData[i].serialNumber,
-                    "lotCode": null,
-                    "dateCode": null,
-                    "heatCode": null,
-                    "quantity": 1
+                    "lotCode": this.traceBySerialGridData[i].lotCode ? this.traceBySerialGridData[i].lotCode : null,
+                    "dateCode": this.traceBySerialGridData[i].dateCode ? this.traceBySerialGridData[i].dateCode : null,
+                    "heatCode": this.traceBySerialGridData[i].heatCode ? this.traceBySerialGridData[i].heatCode : null,
+                    "quantity": 1,
+                    "transactSn": this.traceBySerialGridData[i].transactSn ? this.traceBySerialGridData[i].transactSn : 0
                 };
                 this.traceByLotGridData.push(element);
             }
@@ -3290,9 +3343,16 @@ class NcIdentificationController extends NonconformanceController {
 
     loadTraceBySerialGrid() {
         this.traceBySerialGridConfig = this.getTraceBySerialGridConfig();
+        this.loadTraceBySerialGridData();
+    }
+
+    loadTraceBySerialGridData(){
         if (this.workOrder) {
             this.traceBySerialGridData = this.workOrderSerials;
             this.numberOfSn = this.traceBySerialGridData.length;
+        }else if(this.domain.ncData.serialMaster){
+            this.traceBySerialGridData = this.domain.ncData.serialMaster;
+            this.disOkRemoveSerialBtn = false;
         } else {
             this.traceBySerialGridData = [];
         }
@@ -3412,18 +3472,19 @@ class NcIdentificationController extends NonconformanceController {
                 gridData[i].dateCode, 
                 gridData[i].heatCode, 
                 gridData[i].lotCode,
-                gridData[i].quantity);
+                gridData[i].quantity,
+                gridData[i].transactSn);
         }
     }
-    createAndUpdateNcSerialMasterList(serialNumber, dateCode, heatCode, lotCode, quantity) {
+    createAndUpdateNcSerialMasterList(serialNumber, dateCode, heatCode, lotCode, quantity, transactSn) {
             let element = {
                 "businessUnit": this.userData.businessUnit,
-                "transactSn": 0,
-            "serialNumber": serialNumber ? serialNumber : null,
-            "dateCode": dateCode ? dateCode : null,
-            "heatCode": heatCode ? heatCode : null,
-            "lotCode":  lotCode ? lotCode : null,
-            "quantity": quantity ? quantity : 1,
+                "transactSn": transactSn ? transactSn : 0,
+                "serialNumber": serialNumber ? serialNumber : null,
+                "dateCode": dateCode ? dateCode : null,
+                "heatCode": heatCode ? heatCode : null,
+                "lotCode":  lotCode ? lotCode : null,
+                "quantity": quantity ? quantity : 1,
                 "modLinkTransactSn": null,
                 "modLinkFrom": null
             };
@@ -4635,7 +4696,7 @@ class NcIdentificationController extends NonconformanceController {
         this.serialsAlreadyAssigned = (qty > 0);
         this.isTraceBySerial = true;
         for (let i = 0; i < serialNumbers.length; i++) {
-            this.createAndUpdateNcSerialMasterList( serialNumbers[i], null, null, null, 1);
+            this.createAndUpdateNcSerialMasterList( serialNumbers[i], null, null, null, 1, 0);
         }
     }
 

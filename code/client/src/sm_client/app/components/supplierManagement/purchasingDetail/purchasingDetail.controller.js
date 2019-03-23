@@ -1,4 +1,4 @@
-// LINT_TAG 71237981471C336E42CF4033C12A9C9137CDD8307A4ED641DA120FBEF0858F13
+// LINT_TAG 86E06EB1259000FF03AE037320BAF62EC1BFAF00B2031B84B7615DAA97F561BA
 'use strict';
 import $log from 'hlog';
 import SupplierManagementController from '../supplierManagement.controller';
@@ -34,21 +34,18 @@ class PurchasingDetailController extends SupplierManagementController{
         this.pdService.canDelete = false;
         this.pdService.canSave = false;
 
-        if (!this.userData.menuAccessMap.RIfrmRiPoLineItem2 && !this.userData.menuAccessMap.PSfrmRiPoLineItem3) {
+        if (!this.userData.menuAccessMap.RIfrmRiPoLineItem2) {
             this.pdService.userCanEdit = false;
             this.warningMessage = "You are not authorized to access Purchasing Detail";
             this.$state.go('error', { data: this.warningMessage });
         } else {
-            if (this.userData.menuAccessMap.RIfrmRiPoLineItem2.accessType == "E" || this.userData.menuAccessMap.PSfrmRiPoLineItem3.accessType == "E") {
+            if (this.userData.menuAccessMap.RIfrmRiPoLineItem2.accessType == "E") {
                 this.pdService.userCanEdit = true;
             } else {
                 this.pdService.userCanEdit = false;
             }
             if(this.userData.menuAccessMap.RIfrmRiPoLineItem2) {
                 $log.info("RIfrmRiPoLineItem2: " + this.userData.menuAccessMap.RIfrmRiPoLineItem2.accessType);
-            }
-            if(this.userData.menuAccessMap.PSfrmRiPoLineItem3) {
-                $log.info("PSfrmRiPoLineItem3: " + this.userData.menuAccessMap.PSfrmRiPoLineItem3.accessType);
             }
             if (this.userData.restrictSupplier) {
                 this.pdService.userCanEdit = false;

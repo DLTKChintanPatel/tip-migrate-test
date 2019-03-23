@@ -1,4 +1,4 @@
-// LINT_TAG BF2A85770364E40A6FA7FC4B8176628F9E7B1AF49DE3553C7006F33987BC6F46
+// LINT_TAG DE58D199EC6A05DEF6F25860E80E14B050B987262D36373759FC542D8E6D030F
 'use strict';
 import $log from 'hlog';
 import RIResultController from '../RIResult.controller';
@@ -59,6 +59,9 @@ class TraceableResultController extends RIResultController {
             paginate: false
         });
         self.setQtyColumn(self, 1);
+    }
+
+    clearQuantities() {
     }
 
     setQtyColumn(self, loop) {

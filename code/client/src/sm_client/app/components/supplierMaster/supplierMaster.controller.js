@@ -1,4 +1,4 @@
-// LINT_TAG 50C525586409F2A8E99AD4CACF0D70BCC44F39291C58EA39490C0984634EBC24
+// LINT_TAG 57337D23B92D1400276A82A7E86840DE2C077073CC45D962FC4505E0D44AFEC5
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -151,12 +151,7 @@ class SupplierMasterController extends ComponentController{
     }
 
     checkUserPermission(module) {
-        let permName;
-        if ( this.userData.restrictSupplier ) {
-            permName = "PS" + module;
-        } else {
-            permName = "SR" + module;
-        }
+        let permName = "SR" + module;
         if ( !this.userData.menuAccessMap[permName] ) {
             return "";
         } else if ( this.userData.menuAccessMap[permName].accessType == "V" ) {

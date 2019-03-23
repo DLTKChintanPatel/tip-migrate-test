@@ -1,4 +1,4 @@
-// LINT_TAG 3AD12C3BEF2083C2359F22FFE0803FE4A027FCCDF56FF091C0A590EA2FB495C6
+// LINT_TAG B57718A81065E38B497D7DF55DDA55AFD81AABD650AA7E4F5A0CD2AB2DABCDA
 'use strict';
 import $log from 'hlog';
 import ReceivingInspectionController from '../receivingInspection.controller';
@@ -63,9 +63,7 @@ class RIResultController extends ReceivingInspectionController {
             this.loadUILayout();
             this.loadGridData();
             this.loadResultRemarks();
-            if(this.quantities) {
-                this.clearQuantities();
-            }
+            this.clearQuantities();
         });
 
         this.editAccessBasedOnModuleSetup = this.domain.allowViewEditInspections || (!this.objectIsEmpty(this.domain.currentSelectedRI)  && this.domain.currentSelectedRI.startedBy == this.userData.loginId);
@@ -84,9 +82,7 @@ class RIResultController extends ReceivingInspectionController {
         } else if (!this.objectIsEmpty(this.domain.currentSelectedRI)) {
             this.loadUILayout();
             this.loadResultRemarks();
-            if (this.quantities) {
-                this.clearQuantities();
-            }
+            setTimeout(() => { this.clearQuantities(); this.scope.$apply(); }, 0);
         }
     }
 
@@ -104,9 +100,7 @@ class RIResultController extends ReceivingInspectionController {
                 this.loadUILayout();
                 this.loadGridData();
                 this.loadResultRemarks();
-                if (this.quantities) {
-                    this.clearQuantities();
-                }
+                setTimeout(() => { this.clearQuantities(); this.scope.$apply(); }, 0);
             }
         });
     }
@@ -373,22 +367,21 @@ class RIResultController extends ReceivingInspectionController {
                                         loginid: spcSetup.shopEmailRecipient,
                                         businessUnit: this.userData.businessUnit
                                     }
-                                    this.loginIdQueryService.getLoginIdQueryResult(params).then(data_ => {
+                                    this.loginIdQueryService.getLoginIdQueryResult(params_).then(data_ => {
                                         if (data_.message) {
                                             reject(data_.message);
                                             return;
                                         } else {
                                             if (data_.loginIdList && data_.loginIdList.length > 0) {
-                                                self.domain.loginIdGridData = data.loginIdList;
                                                 let name = '';
                                                 if (data_.firstname) {
                                                     if (data_.lastname) {
                                                         name = `${data_.firstname} ${data_.lastname}`;
                                                     } else {
-                                                        name = data.firstname;
+                                                        name = data_.firstname;
                                                     }
-                                                } else if (data.lastname) {
-                                                    name = data.lastname;
+                                                } else if (data_.lastname) {
+                                                    name = data_.lastname;
                                                 }
                                                 if (name) {
                                                     rulesViolatedMessage = this.vari[0].SPC_RULE_VIOLATION_WITH_USER
