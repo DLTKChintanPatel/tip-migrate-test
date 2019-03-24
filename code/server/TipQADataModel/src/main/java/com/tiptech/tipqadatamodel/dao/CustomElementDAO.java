@@ -1,4 +1,4 @@
-// LINT_TAG C9511EE9ADE9D6CA78FAC617F34D402BC8771F7D6A59CB2813C7314A9AF7686
+// LINT_TAG 3E72E5A719FB662CA09B8399445596C9F3E7A347CF209046BA91782D4A7EECD2
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -304,7 +304,7 @@ public class CustomElementDAO extends BaseDAO {
         query.setParameter("screenName", screenName);
         query.setParameter("businessUnit", businessUnit);
         if(!StringHelper.isNullorEmpty(caLetter)) {
-            query.setParameter("chLetter", caLetter);
+            query.setParameter("caLetter", caLetter);
         }
         query.setParameterList("elementIdList", elementIdList);
         List<CaCustomData> result = query.list();
