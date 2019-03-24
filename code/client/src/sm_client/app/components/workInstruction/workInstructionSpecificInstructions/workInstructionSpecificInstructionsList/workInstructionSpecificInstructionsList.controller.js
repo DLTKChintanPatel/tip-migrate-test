@@ -1,4 +1,4 @@
-// LINT_TAG E43B5E03FB900A0585179F8AE85625F6A21A29AB2E53578D97FA2B5B8D61048
+// LINT_TAG 7780DC481275F769E75A47F2F5887308472123B0CC70D383FA6DF281E8F94241
 'use strict';
 import WorkInstructionSpecificInstructionsController from '../WorkInstructionSpecificInstructions.controller';
 import GridController from '../../../grid/grid.controller';
@@ -147,6 +147,16 @@ class WorkInstructionSpecificInstructionsListController extends WorkInstructionS
                 alignment: 'center',
                 dataField: 'businessUnit',
                 caption: lang.BUSINESS_UNIT
+            },
+            {            
+                alignment: 'center',
+                dataField: 'routeCode',
+                caption: lang.ROUTE_CODE
+            },
+            {            
+                alignment: 'center',
+                dataField: 'routeNumber',
+                caption: lang.ROUTING_NUMBER
             },
         ]
         return columns;

@@ -1,4 +1,4 @@
-// LINT_TAG F65A9133A4D176D6EA6BEB68686FA0459074F38F4908545E0C7E5568D97DE450
+// LINT_TAG 2E54B59B4F5021E51F4C6A090D673F2F58CE6C2024C0A196813FBAD582F5AB80
 'use strict';
 import WorkInstructionSpecificInstructionsController from '../workInstructionSpecificInstructions.controller';
 import GridController from '../../../grid/grid.controller';
@@ -120,7 +120,8 @@ class WorkInstructionSpecificInstructionsDataController extends WorkInstructionS
             });
         }
         editorConfig.bindingOptions = {
-            value: 'vm.domain.workInstructions.specificInstructionsHeaderText'
+            value: 'vm.domain.workInstructions.specificInstructionsHeaderText',
+            disabled: '!vm.canEditOrDeleteSpecificInstruction()'
         }
         return editorConfig;
     }

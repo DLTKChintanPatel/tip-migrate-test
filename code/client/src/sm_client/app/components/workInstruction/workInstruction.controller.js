@@ -1,4 +1,4 @@
-// LINT_TAG 26297D846CB52BD4CAC5CBF891F34C4EBCE5467F335FC9AFEFB3BD3247D9B16F
+// LINT_TAG 34716D2989E740688DA2E83D60E6447FA4E3E63F9598412305A94DF62366A92F
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -152,6 +152,8 @@ class WorkInstructionController extends ComponentController {
             "workOrder":     selectedRecord ? selectedRecord.workOrder : null,
             "stepOrder":     selectedOpStep.stepOrder,
             "stepOrderSub":  selectedOpStep.stepOrderSub,
+            "routeCode": selectedRecord.routeCode,
+            "routeNumber": selectedRecord.routeNumber,
         };
         this.dataService.getWorkInstructionList( params )
             .then( data => {
@@ -161,8 +163,32 @@ class WorkInstructionController extends ComponentController {
                     angular.element( '#generalWorkInstructionWarningModal' ).modal( 'show' );
                 } else {
                     this.domain.workInstructions.specificInstructionList = data.data.specInstructionList;
-                    this.scope.$broadcast( 'OP_STEP_CHANGED' );
-                    this.navigateToSpecificInstructionTab();
+                    if (this.objectIsEmpty(this.domain.workInstructions.specificInstructionList) 
+                        || this.domain.workInstructions.specificInstructionList.length == 0) {
+                            if (this.domain.workInstructions.queryType == 'routing') {
+                                params.routeCode = null;
+                                params.routeNumber = null;
+                                this.dataService.getWorkInstructionList(params).then(result => result.data)
+                                    .then(data2 => {
+                                        this.domain.workInstructions.specificInstructionList =data2.specInstructionList;
+                                        this.scope.$broadcast('OP_STEP_CHANGED');
+                                        this.navigateToSpecificInstructionTab();
+                                    });
+                            } else {
+                                params.workOrder = null;
+                                params.routeCode = selectedRecord.templateRouteCodeUsed;
+                                params.routeNumber = selectedRecord.templateRouteNumberUsed;
+                                this.dataService.getWorkInstructionList(params).then(result => result.data)
+                                    .then(data2 => {
+                                        this.domain.workInstructions.specificInstructionList = data2.specInstructionList;
+                                        this.scope.$broadcast('OP_STEP_CHANGED');
+                                        this.navigateToSpecificInstructionTab();
+                                    });
+                            }
+                    } else {
+                        this.scope.$broadcast( 'OP_STEP_CHANGED' );
+                        this.navigateToSpecificInstructionTab();
+                    }
                 }
             } );
     }
