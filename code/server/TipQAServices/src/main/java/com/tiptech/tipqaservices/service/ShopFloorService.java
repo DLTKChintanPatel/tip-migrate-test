@@ -1,4 +1,4 @@
-// LINT_TAG 926FFF01478FF47B2DC3E501D59DF50F930CF77F7C359C45ECB08E72A1358656
+// LINT_TAG 83EE34E49D9EDA5F78F12703C0E4C97508A65E0D976D9ABB59451033550BA3E0
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -107,8 +107,11 @@ import com.tiptech.tipqaservices.dto.CustomElementGetRequestDTO;
 import com.tiptech.tipqaservices.dto.CustomElementGetResponseDTO;
 import com.tiptech.tipqaservices.dto.DeleteSpecificInstructionRequestDTO;
 import com.tiptech.tipqaservices.dto.GetOpenWorkOrdersResponseDTO;
+import com.tiptech.tipqaservices.dto.GetRouteOperationStepsForMassUpdateRequestDTO;
+import com.tiptech.tipqaservices.dto.GetRouteOperationStepsForMassUpdateResponseDTO;
 import com.tiptech.tipqaservices.dto.GetWorkOrderOperationStepsForMassUpdateRequestDTO;
 import com.tiptech.tipqaservices.dto.GetWorkOrderOperationStepsForMassUpdateResponseDTO;
+import com.tiptech.tipqaservices.dto.MassUpdateWorkInstructionRouteCodeRequestDTO;
 import com.tiptech.tipqaservices.dto.MassUpdateWorkInstructionWorkOrderRequestDTO;
 import com.tiptech.tipqaservices.dto.MemoRequestDTO;
 import com.tiptech.tipqaservices.dto.MinStepSnRequestDTO;
@@ -2397,6 +2400,34 @@ public class ShopFloorService {
         return response;
     }
 
+    public GetRouteOperationStepsForMassUpdateResponseDTO getRouteOpStepRelForWorkInstrcutionMassUpdate(GetRouteOperationStepsForMassUpdateRequestDTO req) {
+        GetRouteOperationStepsForMassUpdateResponseDTO response = new GetRouteOperationStepsForMassUpdateResponseDTO();
+        List<String> buList = businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit());
+        response.setRouteOperationStepList(routeCodeDAO.getRouteOperationStepList(req.getRouteCode(),
+                req.getRouteRev(), req.getRouteNumber(), req.getRoutingSequenceId(), req.getBusinessUnit(), buList));
+        return response;
+    }
+
+    public BaseDTO massUpdateWorkInstructionForRouteCode(MassUpdateWorkInstructionRouteCodeRequestDTO request) throws SQLException {
+        BaseDTO response = new BaseDTO();
+
+        List<GRouteCode> routeCodeList = request.getRouteCodeList();
+        SnSpecInstructions specificInstruction = request.getSpecificInstruction();
+        List<SnSpecInstructions> saveObjectList = new ArrayList<>();
+        for (GRouteCode routeCode : routeCodeList) {
+            SnSpecInstructions cloneSpecificInstruction = new SnSpecInstructions();
+            BeanUtils.copyProperties(specificInstruction, cloneSpecificInstruction);
+            cloneSpecificInstruction.setSnSpecInstructionsPk(0L);
+            cloneSpecificInstruction.setRouteCode(routeCode.getRouteCode());
+            cloneSpecificInstruction.setRouteNumber(routeCode.getRouteNumber());
+            cloneSpecificInstruction.setSpecInstRev(1L);
+            cloneSpecificInstruction.setWhoModified(userInfo.getLoginId());
+            cloneSpecificInstruction.setDateModified(dateUtils.getCurrentDBDate());
+            saveObjectList.add(cloneSpecificInstruction);
+        }
+        shopFloorDAO.saveOrUpdateObjects(saveObjectList);
+        return response;
+    }
 
     public BaseDTO massUpdateWorkInstructionForWorkOrder(MassUpdateWorkInstructionWorkOrderRequestDTO request) throws SQLException {
         BaseDTO response = new BaseDTO();

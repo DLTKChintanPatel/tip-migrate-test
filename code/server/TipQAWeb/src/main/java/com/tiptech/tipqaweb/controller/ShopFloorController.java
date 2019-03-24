@@ -1,4 +1,4 @@
-// LINT_TAG D6E091885CD0CF6F754B81AE143DD3857B740CD2E69DBE39899F99BC069116A2
+// LINT_TAG 461B7D0CD40315BE7A575ED64AEF804E45A1CFD1914D54660CE99470C168D6BC
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -63,8 +63,11 @@ import com.tiptech.tipqaservices.service.ShopFloorService;
 import com.tiptech.tipqadatamodel.aspect.Loggable;
 import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
 import com.tiptech.tipqaservices.dto.GetOpenWorkOrdersResponseDTO;
+import com.tiptech.tipqaservices.dto.GetRouteOperationStepsForMassUpdateRequestDTO;
+import com.tiptech.tipqaservices.dto.GetRouteOperationStepsForMassUpdateResponseDTO;
 import com.tiptech.tipqaservices.dto.GetWorkOrderOperationStepsForMassUpdateRequestDTO;
 import com.tiptech.tipqaservices.dto.GetWorkOrderOperationStepsForMassUpdateResponseDTO;
+import com.tiptech.tipqaservices.dto.MassUpdateWorkInstructionRouteCodeRequestDTO;
 import com.tiptech.tipqaservices.dto.MassUpdateWorkInstructionWorkOrderRequestDTO;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -691,6 +694,38 @@ public class ShopFloorController {
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
             response = new GetWorkOrderOperationStepsForMassUpdateResponseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "/getRouteOpStepRelForWorkInstrcutionMassUpdate", method = RequestMethod.PUT)
+    public GetRouteOperationStepsForMassUpdateResponseDTO getRouteOpStepRelForWorkInstrcutionMassUpdate(@RequestBody GetRouteOperationStepsForMassUpdateRequestDTO req){
+        GetRouteOperationStepsForMassUpdateResponseDTO response = null;
+        try {
+            if (req != null && req.validate()) {
+                response = shopFloorService.getRouteOpStepRelForWorkInstrcutionMassUpdate(req);
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new GetRouteOperationStepsForMassUpdateResponseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "/massUpdateWorkInstructionForRouteCode", method = RequestMethod.PUT)
+    public BaseDTO massUpdateWorkInstructionForRouteCode(@RequestBody MassUpdateWorkInstructionRouteCodeRequestDTO req){
+        BaseDTO response = null;
+        try {
+            if (req != null && req.validate()) {
+                response = shopFloorService.massUpdateWorkInstructionForRouteCode(req);
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new BaseDTO();
             response.setMessage(e.getMessage());
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }
