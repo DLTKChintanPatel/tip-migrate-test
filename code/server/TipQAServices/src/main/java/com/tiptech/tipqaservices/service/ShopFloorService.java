@@ -1,4 +1,4 @@
-// LINT_TAG 53685107D8D2DCF5D589F247EA099BFF9D706521646B83CFED3A7043012D282A
+// LINT_TAG D6B9046A2FCA64DD3157DE589EFFB7003557B5CB003CE0039B3752873841DE29
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2311,7 +2311,7 @@ public class ShopFloorService {
     public WorkInstructionListResponseDTO getWorkInstructionList(WorkInstructionListRequestDTO req){
        WorkInstructionListResponseDTO response = new WorkInstructionListResponseDTO();
        List<String> businessUnitList = businessUnitService.getBusinessUnitList( req.getBusinessUnit() );
-       List<SnSpecInstructions> instructionList = shopFloorDAO.getWorkinstructionList(req.getOperationCode(), req.getPartNumber(), req.getPartRevision(), req.getWorkOrder(), req.getStepOrder(), req.getStepOrderSub(), businessUnitList, req.getRouteCode());
+       List<SnSpecInstructions> instructionList = shopFloorDAO.getWorkinstructionList(req.getOperationCode(), req.getPartNumber(), req.getPartRevision(), req.getWorkOrder(), req.getStepOrder(), req.getStepOrderSub(), businessUnitList, req.getRouteCode(), req.getRouteNumber());
        response.setSpecInstructionList(instructionList);
        return response;
    }
