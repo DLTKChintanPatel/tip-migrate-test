@@ -1,4 +1,4 @@
-// LINT_TAG 777F805449EBC5873E9BA86966352155CBB8A26FDDB76EBA1BCF0C5882F57EE9
+// LINT_TAG 1F9CFF0C743D1623625F12314246DE3FEDE8EE021760355923FDD030661C517A
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -3680,6 +3680,14 @@ class DataService {
 
     updateCompletionQuantities(params) {
         return this.doPut('sf/woOperationStepCompletionQtyUpdate', params);
+    }
+
+    completeWorkOrderAfterCompeteAllWoSteps(params) {
+        return this.doPut('sf/completeWorkOrderAfterCompeteAllWoSteps', params);
+    }
+
+    changeWorkOrderStatusToWIPIfRel(params) {
+        return this.doPut('sf/changeWorkOrderStatusToWIPIfRel', params);
     }
 
     getTransactionsHistory(params) {

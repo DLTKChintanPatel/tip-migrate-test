@@ -1,4 +1,4 @@
-// LINT_TAG CFD6A3D4C48A5B6AB9DF914923B0A4FD33C9C18774F3655EA213E5EAD3202F5C
+// LINT_TAG EA8FC7A0F3958B59CA248D9B870814CF5702B687C9AE14F962509425A17E9671
 'use strict';
 import $log from 'hlog';
 import ShopFloorExecutionController from '../shopFloorExecution.controller';
@@ -92,6 +92,8 @@ class SfeInstructionsController extends ShopFloorExecutionController {
                 "workOrder":     this.domain.currentOperationInfo.woOperationStepRecord.workOrder,
                 "stepOrder":     this.domain.currentOperationInfo.woOperationStepRecord.stepOrder,
                 "subStepOrder":  this.domain.currentOperationInfo.woOperationStepRecord.stepOrderSub,
+                "routeCode": this.domain.selectedWorkOrderData.templateRouteCodeUsed,
+                "routeNumber": this.domain.selectedWorkOrderData.templateRouteNumberUsed,
                 "businessUnit":  this.userData.businessUnit
             };
 

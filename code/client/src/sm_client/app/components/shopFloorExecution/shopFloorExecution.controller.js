@@ -1,4 +1,4 @@
-// LINT_TAG 8C416FA0A140639E4DA6D6C563D8BEB06EBA9D9C3A2FCEC000CD24E9DB7A7C2A
+// LINT_TAG 4CCE3F84B130D4B277570D5F152B41E4F48307AF1651C4E482F8488D4C924EA9
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -350,6 +350,24 @@ class ShopFloorExecutionController extends ComponentController {
                 }
             });
         }
+    }
+
+    setWorkOrderToWIPIfStatusIsREL() {
+        let wipParams = {
+            workOrder: this.domain.selectedWorkOrderData.workOrder,
+            businessUnit: this.userData.businessUnit
+        };
+        this.dataService.changeWorkOrderStatusToWIPIfRel(wipParams).then(result => result.data)
+            .then(data => {
+                if (data.message) {
+                    this.warningMessage = this.getVariMessage(data.message);
+                    angular.element('#notWitnessedSnPrev').modal('show');
+                } else {
+                    if (this.domain.selectedWorkOrderData.workOrderStatus == 'REL') {
+                        this.domain.selectedWorkOrderData.workOrderStatus = 'CLS';
+                    }
+                }
+            });
     }
 
     qeQueryBegin() {
@@ -1540,6 +1558,7 @@ class ShopFloorExecutionController extends ComponentController {
                 } else {
                     self.getClockState(result.userId);
                 }
+                this.setWorkOrderToWIPIfStatusIsREL();
                 if (hasOpenNcList) {
                     this.domain.currentOperationInfo.isOperationEditable = true;
                     this.domain.currentOperationInfo.isOperationReadOnly = false;
@@ -2401,12 +2420,36 @@ class ShopFloorExecutionController extends ComponentController {
             } else if (data.data.message) {
 
             } else {
+                if (data.data.isWorkOrderComplete == true) {
+                    this.workOrderCompletionParams = angular.copy(params);
+                    this.warningMessageYesNo = this.vari[0].ALL_OPERATIONS_ARE_NOW_COMPLETE_DO_YOU_WANT_TO_UPDATE_THE_WORK_ORDER_STATUS_TO_COMPLETE;
+                    this.warningModalClickYes = this.workOrderCompleteFunction;
+                    angular.element('#warningMessageShopFloorYesNoModal').modal('show');
+                } else {
+                    this.setWorkOrderToWIPIfStatusIsREL();
+                }
                 this.loadWoOperationsList(this.domain.selectedWorkOrderData, this);
                 if (this.clockOnActive && data.data.isStepComplete == true) {
                     this.clockOff();
                 }
             }
         });
+    }
+
+    clickYes() {
+        this.warningModalClickYes();
+    }
+
+    workOrderCompleteFunction() {
+        this.dataService.completeWorkOrderAfterCompeteAllWoSteps(this.workOrderCompletionParams).then(result => result.data)
+            .then(data => {
+                if(data.message) {
+                    this.warningMessage = this.getVariMessage(data.message);
+                    angular.element('#notWitnessedSnPrev').modal('show');
+                } else {
+                    this.domain.selectedWorkOrderData.workOrderStatus = 'CLS';
+                }
+            });
     }
 
     validateCompletionQty(completionQty) {
