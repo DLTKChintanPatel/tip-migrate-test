@@ -1,4 +1,4 @@
-// LINT_TAG 461B7D0CD40315BE7A575ED64AEF804E45A1CFD1914D54660CE99470C168D6BC
+// LINT_TAG 16227AF07CDA4844E658F8517CA0E1276A3ADDE1A6A922D14A773F4A8031F75E
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -67,6 +67,7 @@ import com.tiptech.tipqaservices.dto.GetRouteOperationStepsForMassUpdateRequestD
 import com.tiptech.tipqaservices.dto.GetRouteOperationStepsForMassUpdateResponseDTO;
 import com.tiptech.tipqaservices.dto.GetWorkOrderOperationStepsForMassUpdateRequestDTO;
 import com.tiptech.tipqaservices.dto.GetWorkOrderOperationStepsForMassUpdateResponseDTO;
+import com.tiptech.tipqaservices.dto.MassUpdateRoutingWorkOrderRequestDTO;
 import com.tiptech.tipqaservices.dto.MassUpdateWorkInstructionRouteCodeRequestDTO;
 import com.tiptech.tipqaservices.dto.MassUpdateWorkInstructionWorkOrderRequestDTO;
 import org.apache.logging.log4j.LogManager;
@@ -684,6 +685,22 @@ public class ShopFloorController {
         return response;
     }
     
+    @RequestMapping(value = "/getOpenWorkOrdersForRoutingScreenMassUpdate", method = RequestMethod.PUT)
+    public GetOpenWorkOrdersResponseDTO getOpenWorkOrdersForRoutingScreenMassUpdate(@RequestBody GetRouteOperationStepsForMassUpdateRequestDTO req){
+        GetOpenWorkOrdersResponseDTO response = null;
+        try {
+            if (req != null && req.validate()) {
+                response = shopFloorService.getOpenWorkOrdersForRoutingScreenMassUpdate(req);
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new GetOpenWorkOrdersResponseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+    
     @RequestMapping(value = "/getWoOpStepRelForWorkInstrcutionMassUpdate", method = RequestMethod.PUT)
     public GetWorkOrderOperationStepsForMassUpdateResponseDTO getWoOpStepRelForWorkInstrcutionMassUpdate(@RequestBody GetWorkOrderOperationStepsForMassUpdateRequestDTO req){
         GetWorkOrderOperationStepsForMassUpdateResponseDTO response = null;
@@ -747,4 +764,21 @@ public class ShopFloorController {
         }
         return response;
     }
+    
+    @RequestMapping(value = "/massUpdateRoutingForWorkOrder", method = RequestMethod.PUT)
+    public BaseDTO massUpdateRoutingForWorkOrder(@RequestBody MassUpdateRoutingWorkOrderRequestDTO req){
+        BaseDTO response = null;
+        try {
+            if (req != null && req.validate()) {
+                response = shopFloorService.massUpdateRoutingForWorkOrder(req);
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new BaseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+    
 }

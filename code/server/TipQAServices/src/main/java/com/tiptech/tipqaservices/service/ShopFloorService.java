@@ -1,4 +1,4 @@
-// LINT_TAG 83EE34E49D9EDA5F78F12703C0E4C97508A65E0D976D9ABB59451033550BA3E0
+// LINT_TAG 73300E2D89F2D77DEB720436550091DA4B0106C30F3651CA0AF282B13FEE1D57
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -87,6 +87,7 @@ import com.tiptech.tipqadatamodel.util.StringHelper;
 import com.tiptech.tipqadatamodel.dto.QueryRequestDTO;
 import com.tiptech.tipqadatamodel.dto.RouteCodeTemplateListUpdateDTO;
 import com.tiptech.tipqadatamodel.dto.RouteCodeTemplateResponseDTO;
+import com.tiptech.tipqadatamodel.dto.RoutingDataRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SFEClockOnValidationsRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SFEInstructionConcatenatedDTO;
 import com.tiptech.tipqadatamodel.dto.SFEWitnessTransSaveRequestDTO;
@@ -111,6 +112,7 @@ import com.tiptech.tipqaservices.dto.GetRouteOperationStepsForMassUpdateRequestD
 import com.tiptech.tipqaservices.dto.GetRouteOperationStepsForMassUpdateResponseDTO;
 import com.tiptech.tipqaservices.dto.GetWorkOrderOperationStepsForMassUpdateRequestDTO;
 import com.tiptech.tipqaservices.dto.GetWorkOrderOperationStepsForMassUpdateResponseDTO;
+import com.tiptech.tipqaservices.dto.MassUpdateRoutingWorkOrderRequestDTO;
 import com.tiptech.tipqaservices.dto.MassUpdateWorkInstructionRouteCodeRequestDTO;
 import com.tiptech.tipqaservices.dto.MassUpdateWorkInstructionWorkOrderRequestDTO;
 import com.tiptech.tipqaservices.dto.MemoRequestDTO;
@@ -287,6 +289,9 @@ public class ShopFloorService {
 
     @Autowired
     private GRouteOperationStepsDAO gRouteOperationStepsDAO;
+    
+    @Autowired
+    private RoutingCodeService routingCodeService;
 
     public SFEWorkOrderListResponseDTO getWorkOrderList ( QueryRequestDTO req ) throws Throwable {
 
@@ -2408,6 +2413,13 @@ public class ShopFloorService {
         return response;
     }
 
+    public GetOpenWorkOrdersResponseDTO getOpenWorkOrdersForRoutingScreenMassUpdate(GetRouteOperationStepsForMassUpdateRequestDTO req) {
+        GetOpenWorkOrdersResponseDTO response = new GetOpenWorkOrdersResponseDTO();
+        List<String> buList = businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit());
+        response.setWorkOrderList(workOrderDAO.getOpenWorkOrders(req.getRouteCode(), req.getRouteNumber(), req.getRouteRev(), buList));
+        return response;
+    }
+
     public BaseDTO massUpdateWorkInstructionForRouteCode(MassUpdateWorkInstructionRouteCodeRequestDTO request) throws SQLException {
         BaseDTO response = new BaseDTO();
 
@@ -2448,6 +2460,71 @@ public class ShopFloorService {
         }
         shopFloorDAO.saveOrUpdateObjects(saveObjectList);
         return response;
+    }
+   
+    public BaseDTO massUpdateRoutingForWorkOrder(MassUpdateRoutingWorkOrderRequestDTO request) throws SQLException {
+        BaseDTO response = new BaseDTO();
+        List<GWorkOrders> workOrderList = request.getWorkOrderList();
+        GRouteCode routeCode = request.getRouteCode();
+        List<String> buList = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
+        List<Object> saveObjectList = new ArrayList<>();
+        RoutingDataRequestDTO stepsRequestDTO = new RoutingDataRequestDTO();
+        stepsRequestDTO.setBusinessUnit(userInfo.getBusinessUnit());
+        stepsRequestDTO.setRouteCode(routeCode.getRouteCode());
+        stepsRequestDTO.setAlternate(routeCode.getAlternate());
+        stepsRequestDTO.setRoutingSequenceId(routeCode.getRoutingSequenceId());
+        stepsRequestDTO.setRouteRev(routeCode.getRouteRev());
+        stepsRequestDTO.setrStatus("A");
+        List<GRouteOperationSteps> routeStepList = routingCodeService.getRoutingData(stepsRequestDTO).getOperationSteps();
+        for (GWorkOrders workOrder : workOrderList) {
+            // TODO: Update Work order RouteRev ?
+            List<WoOpStepResultDTO> woStepList = workOrderDAO.getWoOpStepRel(workOrder.getWorkOrder(), request.getBusinessUnit(), buList, workOrder.getRouteRev());
+            for (GRouteOperationSteps routeStep : routeStepList) {
+                WoOpStepResultDTO woStep = isRouteStepInWorkOrderStepList(routeStep, woStepList);
+                if (woStep == null) {
+                    GWorkOrderOperationSteps operationStepDb = new GWorkOrderOperationSteps();
+                    BeanUtils.copyProperties(routeStep, operationStepDb, "skillLevel", "toolNum", "routeRev");
+                    operationStepDb.setWhoModifiedStep(userInfo.getLoginId());
+                    operationStepDb.setDateModifiedStep(dateUtils.getCurrentDBDate());
+
+                    // Not Nullable fields
+                    ZNextId zNextIdStepSN = workOrderOperationStepsDAO.getNext("G_WORK_ORDER_OPERATION_STEPS", operationStepDb.getBusinessUnit(), "STEP_SN");
+                    operationStepDb.setStepSn(zNextIdStepSN.getNextId());
+
+                    ZNextId zNextIdGroupId = workOrderOperationStepsDAO.getNext("G_WORK_ORDER_OPERATION_STEPS", operationStepDb.getBusinessUnit(), "GROUP_ID");
+                    operationStepDb.setGroupId(zNextIdGroupId.getNextId());
+
+                    operationStepDb.setRouteRev(workOrder.getRouteRev());
+                    operationStepDb.setWorkOrder(workOrder.getWorkOrder());
+                    operationStepDb.setRStatus("A");
+                    operationStepDb.setGWorkOrderOperStepsPk(0);
+                    operationStepDb.setStepOrderMtsn(0);
+                    operationStepDb.setStepOrderAttachmentGrp(0);
+                    operationStepDb.setOperationStatus("W");
+                    saveObjectList.add(operationStepDb);
+
+                } else if ("W".equals(woStep.getOperationStatus())) {
+                    GWorkOrderOperationSteps operationStepDb = workOrderOperationStepsDAO.getWorkOrderOperationStepsByPk(woStep.getGWorkOrderOperStepsPk());
+                    BeanUtils.copyProperties(routeStep, operationStepDb, "businessUnit", "skillLevel", "toolNum", "routeRev");
+                    operationStepDb.setWhoModifiedStep(userInfo.getLoginId());
+                    operationStepDb.setDateModifiedStep(dateUtils.getCurrentDBDate());
+                    saveObjectList.add(operationStepDb);
+                }
+            }
+        }
+        shopFloorDAO.saveOrUpdateObjects(saveObjectList);
+        return response;
+    }
+   
+    private WoOpStepResultDTO isRouteStepInWorkOrderStepList(GRouteOperationSteps routeStep, List<WoOpStepResultDTO> woSteps) {
+        WoOpStepResultDTO result = null;
+        for (WoOpStepResultDTO woStep : woSteps) {
+            if (woStep.getStepOrder() == routeStep.getStepOrder() && woStep.getStepOrderSub() == routeStep.getStepOrderSub()) {
+                result = woStep;
+                break;
+            }
+        }
+        return result;
     }
    
 }
