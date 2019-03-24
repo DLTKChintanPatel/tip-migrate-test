@@ -1,0 +1,107 @@
+<div class=" white-bk ">
+    <div class="row margin-btn-rows">
+        <div class="col-md-8 col-sm-8">
+            <h5><strong>Work Order Relation</strong></h5>
+        </div>
+        <div class="col-md-4 col-sm-4">
+            <div class="pull-right">
+                <button class="btn btn-md btn-primary ng-binding" ng-click="vm.printSheet()">Print Sheet</button>
+                <button class="btn btn-md btn-primary ng-binding" ng-click="vm.submitData()">Submit</button>
+                <button class="btn btn-md btn-primary ng-binding" ng-click="vm.cancel()">Cancel</button>
+            </div>
+        </div>
+    </div>
+    <div class="row margin-btn-rows">
+        <div class="col-md-4 col-sm-6 col-xs-10">
+            <div class="row no-gutters has-feedback">
+                <label class="ng-binding">Parent Work Order</label>
+                <input type="text" ng-model="vm.domain.currentSelectedTcmWorkOrderRecord.parentWorkOrder"
+                    class="form-control ng-pristine ng-valid ng-not-empty ng-touched">
+                <span
+                    ng-click="(vm.domain.recordCreationInProcess && !vm.domain.headerDisable) && vm.openCustomerFindForm()"
+                    style="pointer-events: auto;cursor:pointer;left: calc(100% + 0px); border: 1px solid #ccc; border-radius: 4px;"
+                    class="form-control-feedback">
+                    <i class="fa fa-ellipsis-v">
+                    </i>
+                </span>
+                <span
+                    ng-click="vm.domain.clearParentWorkOrder()"
+                    style="pointer-events: auto;cursor:pointer;left: calc(100% + 33px); border: 1px solid #ccc; border-radius: 4px;"
+                    class="form-control-feedback">
+                    <i class="fa fa-eraser">
+                    </i>
+                </span>
+                <span
+                    ng-click="(vm.domain.recordCreationInProcess && !vm.domain.headerDisable) && vm.openCustomerFindForm()"
+                    style="pointer-events: auto;cursor:pointer;left: calc(100% + 66px); border: 1px solid #ccc; border-radius: 4px;"
+                    class="form-control-feedback">
+                    <i class="fa fa-refresh">
+                    </i>
+                </span>
+            </div>
+            <div class="row no-gutters has-feedback">
+                <label class="ng-binding">Child Work Order</label>
+                <input type="text" ng-model="vm.domain.currentSelectedTcmWorkOrderRecord.childWorkOrder"
+                    class="form-control ng-pristine ng-valid ng-not-empty ng-touched">
+                <span
+                    ng-click="(vm.domain.recordCreationInProcess && !vm.domain.headerDisable) && vm.openCustomerFindForm()"
+                    style="pointer-events: auto;cursor:pointer;left: calc(100% + 0px); border: 1px solid #ccc; border-radius: 4px;"
+                    class="form-control-feedback">
+                    <i class="fa fa-ellipsis-v">
+                    </i>
+                </span>
+                <span
+                    ng-click="vm.domain.clearChildWorkOrder()"
+                    style="pointer-events: auto;cursor:pointer;left: calc(100% + 33px); border: 1px solid #ccc; border-radius: 4px;"
+                    class="form-control-feedback">
+                    <i class="fa fa-eraser">
+                    </i>
+                </span>
+                <span
+                    ng-click="(vm.domain.recordCreationInProcess && !vm.domain.headerDisable) && vm.openCustomerFindForm()"
+                    style="pointer-events: auto;cursor:pointer;left: calc(100% + 66px); border: 1px solid #ccc; border-radius: 4px;"
+                    class="form-control-feedback">
+                    <i class="fa fa-refresh">
+                    </i>
+                </span>
+            </div>
+        </div>
+    </div>
+    <div class="row margin-btn-rows">
+        <div class="col-md-7 col-sm-6">
+            <h5>Parent Child Work Order Relation</h5>
+        </div>
+        <div class="col-md-5 col-sm-6">
+            <div class="pull-right">
+                <button class="btn" title="Beginning" ng-click="vm.firstRecord()"
+                    ng-disabled="vm.domain.isEditMode || vm.domain.isCreatingNew"><i
+                        class="glyphicon glyphicon-step-backward noMargin"></i></button>
+                <button class="btn" title="Back" ng-click="vm.prevRecord()"
+                    ng-disabled="vm.domain.isEditMode || vm.domain.isCreatingNew"><i
+                        class="glyphicon glyphicon-backward noMargin"></i></button>
+                <button class="btn" title="Forward" ng-click="vm.nextRecord()"
+                    ng-disabled="vm.domain.isEditMode || vm.domain.isCreatingNew"><i
+                        class="glyphicon glyphicon-forward noMargin"></i></button>
+                <button class="btn" title="End" ng-click="vm.lastRecord()"
+                    ng-disabled="vm.domain.isEditMode || vm.domain.isCreatingNew"><i
+                        class="glyphicon glyphicon-step-forward noMargin"></i></button>
+                <button class="btn" title="New" ng-hide="vm.domain.showingInactiveRecords"
+                    ng-click="vm.createNewLoginId()"
+                    ng-disabled="vm.domain.isScreenReadOnly || vm.domain.isEditMode || vm.domain.isCreatingNew || vm.domain.cantAddNewLoginId"><i
+                        class="glyphicon glyphicon-plus noMargin"></i></button>
+                <button class="btn" title="Delete" ng-hide="vm.domain.showingInactiveRecords" ng-click="vm.deleteData()"
+                    ng-disabled="vm.domain.isScreenReadOnly || vm.domain.isEditMode || vm.domain.isCreatingNew"><i
+                        class="glyphicon glyphicon-minus noMargin"></i></button>
+                <button class="btn" title="Save" ng-hide="vm.domain.showingInactiveRecords" ng-click="vm.saveData()"
+                    ng-disabled="vm.domain.isScreenReadOnly || !vm.domain.isEditMode" disabled="disabled"><i
+                        class="glyphicon glyphicon-ok noMargin"></i></button>
+                <button class="btn" title="Cancel" ng-hide="vm.domain.showingInactiveRecords" ng-click="vm.cancelData()"
+                    ng-disabled="vm.domain.isScreenReadOnly || !(vm.domain.isEditMode || vm.domain.isCreatingNew)"
+                    disabled="disabled"><i class="glyphicon glyphicon-remove noMargin"></i></button>
+            </div>
+        </div>
+    </div>
+    <ui-view>
+        
+    </ui-view>
+</div>
