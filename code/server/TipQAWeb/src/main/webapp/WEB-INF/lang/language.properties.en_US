@@ -9545,3 +9545,4 @@ YOU_ARE_CHANGING_VALUES_FOR_THIS_ROUTE_CODE_THAT_IS_USED_AS_A_ROUTING_TEMPLATE_O
 MASS_WORK_ORDER_UPDATE = Mass Work Order Update
 ALL_OPERATIONS_ARE_NOW_COMPLETE_DO_YOU_WANT_TO_UPDATE_THE_WORK_ORDER_STATUS_TO_COMPLETE = All Operations are now Complete. Do you want to update the Work Order Status to Complete?
 PLEASE_ENTER_A_VALID_ROUTE_CODE_ROUTING_NUMBER_COMBINATION_BEFORE_CONTINUING = Please enter a valid Route Code / Routing Number combination before continuing.
+DO_YOU_WANT_TO_SEARCH_FOR_AND_UPDATE_ANY_RELATED_OPEN_WORK_ORDERS_TO_INCORPORATE_THIS_CHANGE = Do you want to search for and update any related open Work Orders to incorporate this change?
