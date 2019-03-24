@@ -2356,7 +2356,7 @@ public class NonconformanceService {
                     nonconformanceDAO.saveNonconformance(ncRecord);
                     doMrbUploadCreate(ncRecord); // rjw 4/30/18: WR-II-35481-0169.04
 
-                    saveNcSerialMaster(req.getSerialMaster(), ncRecord.getNcsn());
+                    saveNcSerialMaster(req.getSerialMaster(), ncRecord.getNcsn(), req.getBusinessUnit());
                     createNcFromAnyModule(req,ncRecord);
 
 					//create outboud record
@@ -2414,6 +2414,7 @@ public class NonconformanceService {
                     }
 
                     nonconformanceDAO.updateNonconformance(ncRecord);
+                    saveNcSerialMaster(req.getSerialMaster(), ncRecord.getNcsn(), req.getBusinessUnit());
                     if (!previousStatus.equals(ncRecord.getNcStatus()) || !previousResp.equals(ncRecord.getNcWhoResp())) {
                         agingService.saveAgingInfo("NC", ncRecord.getNcsn(), previousStatus, ncRecord.getNcStatus(),
                             ncRecord.getNcWhoResp(), ncRecord.getNcDeptResp(), ncRecord.getNcRev(),
@@ -2909,7 +2910,7 @@ public class NonconformanceService {
         }
         return response;
     }
-    private void saveNcSerialMaster(List<TraceableElementDTO> elements, long ncsn) throws IllegalAccessException, InvocationTargetException{
+    private void saveNcSerialMaster(List<TraceableElementDTO> elements, long ncsn, String businessUnit) throws IllegalAccessException, InvocationTargetException{
         if(elements != null) {
             for (TraceableElementDTO element: elements) {
                 if(!isNull(element.getSerialNumber()) || !isNull(element.getDateCode()) || !isNull(element.getHeatCode()) || !isNull(element.getLotCode())){
@@ -2929,10 +2930,27 @@ public class NonconformanceService {
                     serialRecord.setLotCode(element.getLotCode());
                     serialRecord.setHeatCode(element.getHeatCode());
                     serialRecord.setQuantity(element.getQuantity());
-
+                    boolean serialIsExits = false;
+                    if (!isNew) {
+                        List<NcSerialMaster> ncSerialMasters = nonconformanceDAO.getNcSerialMasters(ncsn, businessUnit);
+                        for (NcSerialMaster ncSerialMaster : ncSerialMasters) {
+                            for (int i = 0; i < elements.size(); i++) {
+                                if (elements.get(i).getTransactSn() == ncSerialMaster.getNcTransactSn()) {
+                                    serialIsExits = true;
+                                    break;
+                                } else {
+                                    serialIsExits = false;
+                                }
+                            }
+                            //If serial is not exits then delete from Master table before Update
+                            if (!serialIsExits) {
+                                nonconformanceDAO.deleteNcSerialMaster(ncSerialMaster);
+                            }
+                        }
+                    }
                     if (isNew) {
                         nonconformanceDAO.saveNcSerialMaster(serialRecord);
-                    } else {
+                    } else {                        
                         nonconformanceDAO.updateNcSerialMaster(serialRecord);
                     }
 
