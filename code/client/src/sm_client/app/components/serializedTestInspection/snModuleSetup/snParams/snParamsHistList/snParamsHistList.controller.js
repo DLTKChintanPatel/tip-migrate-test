@@ -156,7 +156,6 @@ class SnParamsHistListController extends SnParamsController {
         };
         gridConfig.onRowClick = ( e ) => {
             $log.info( 'onRowClick', e );
-            if(!this.domain.dataChanged){
                 if (gridDoubleClick(e)) {
                     this.navigateToValidationPage();
                 } else {
@@ -165,13 +164,6 @@ class SnParamsHistListController extends SnParamsController {
                     this.domain.originalRecord = angular.copy(this.domain.selectedListRow);
                     this.changeSelectedRow()
                 }
-            }
-            else{
-                this.warningMessage = this.vari[0].SAVE_DATA_WARNING;
-                angular.element( '#snParamsHistListWarningModal' ).modal( 'show' );
-                e.preventDefault();
-            }
-
 
         };
         gridConfig.stateStoring = initGridStateStoring( self, self.snParamsHistListGridContainer, self.snParamsHistListGenericName );
@@ -205,6 +197,35 @@ class SnParamsHistListController extends SnParamsController {
     navigateToValidationPage(){
         this.$state.go( 'app.snparams.snparamsvalidation' ); 
     }
+
+    cleanup ( eventType, event ) {
+        $log.info( "cleanup eventType =" + eventType );
+        var doLogout = true;
+        switch ( eventType ) {
+            case "stateChange":
+                super.cleanup();
+                $log.info( "goingtostate=", super.getGoingToState() );
+                if(this.domain.selectedListRow){
+                    if (this.domain.dataChanged && !super.getGoingToState().includes("snparams") ) {
+                        event.preventDefault();
+                        this.warningMessage = this.vari[0].SAVE_DATA_WARNING;
+                        angular.element( '#snParamsHistListWarningModal' ).modal( 'show' );
+                    }
+                }
+                doLogout = false;
+
+                break;
+            case "tip:download":
+                doLogout = false;
+                break;
+            case "unloadHandler":
+            case "tip:logout":
+                $log.info( "unloadHandler" );
+                doLogout = false;
+                break;
+        }
+        return doLogout;
+     }
   
 }
 

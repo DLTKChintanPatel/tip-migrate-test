@@ -191,14 +191,15 @@ class SnProcReportTypeListController extends SnProcReportTypeController {
             // self.domain.clear();
         };
         gridConfig.onRowClick = ( e ) => {
-            if (gridDoubleClick(e)) {
-                this.navigateToDetailPage();
-            } else {
-                this.domain.currentSnProcReportTypeRecordIndex = this.domain.currentGridResults.indexOf( e.data );
-                this.domain.selectedListRow = this.domain.currentGridResults[this.domain.currentSnProcReportTypeRecordIndex];
-                this.domain.originalRecord = angular.copy(this.domain.selectedListRow);
-                this.changeSelectedRow()
-            }
+                if (gridDoubleClick(e)) {
+                    this.navigateToDetailPage();
+                } else {
+                    this.domain.currentSnProcReportTypeRecordIndex = this.domain.currentGridResults.indexOf( e.data );
+                    this.domain.selectedListRow = this.domain.currentGridResults[this.domain.currentSnProcReportTypeRecordIndex];
+                    this.domain.originalRecord = angular.copy(this.domain.selectedListRow);
+                    this.changeSelectedRow()
+                }
+            
 
         };
         gridConfig.onRowRemoving = ( e ) => {

@@ -395,31 +395,34 @@ class traceableElementTransactionsQueryController extends traceableElementTransa
         }
     }
 
-    // cleanup ( eventType, event ) {
-    //     $log.info( "cleanup eventType =" + eventType );
-    //     var doLogout = true;
-    //     switch ( eventType ) {
-    //         case "stateChange":
-    //             super.cleanup();
-    //             $log.info( "goingtostate=", super.getGoingToState() );
-    //             if (this.domain.dataChanged && !super.getGoingToState().includes("internalcustserialnumrel") ) {
-    //                 event.preventDefault();
-    //                 this.warningMessage = this.vari[0].SAVE_DATA_WARNING;
-    //                 angular.element( '#warningMessInternalCustSerialNumRelQueryModal' ).modal( 'show' );
-    //             }
-    //             doLogout = false;
-    //             break;
-    //         case "tip:download":
-    //             doLogout = false;
-    //             break;
-    //         case "unloadHandler":
-    //         case "tip:logout":
-    //             $log.info( "unloadHandler" );
-    //             doLogout = false;
-    //             break;
-    //     }
-    //     return doLogout;
-    //  }
+    cleanup ( eventType, event ) {
+        $log.info( "cleanup eventType =" + eventType );
+        var doLogout = true;
+        switch ( eventType ) {
+            case "stateChange":
+                super.cleanup();
+                $log.info( "goingtostate=", super.getGoingToState() );
+                if(this.domain.selectedGridRow){
+                    if (this.domain.dataChanged && !super.getGoingToState().includes("traceableelementtransactions") ) {
+                        event.preventDefault();
+                        this.warningMessage = this.vari[0].SAVE_DATA_WARNING;
+                        angular.element( '#warningMessTraceEleTransactQueryModal' ).modal( 'show' );
+                    }
+                }
+                doLogout = false;
+
+                break;
+            case "tip:download":
+                doLogout = false;
+                break;
+            case "unloadHandler":
+            case "tip:logout":
+                $log.info( "unloadHandler" );
+                doLogout = false;
+                break;
+        }
+        return doLogout;
+     }
 
 
 }

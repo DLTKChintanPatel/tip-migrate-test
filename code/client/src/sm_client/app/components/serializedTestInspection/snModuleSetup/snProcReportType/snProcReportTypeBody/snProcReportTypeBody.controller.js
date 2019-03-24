@@ -77,13 +77,9 @@ class SnProcReportTypeBodyCommentsController extends SnProcReportTypeController 
             }
         }
         else{
+            $("#footerText").html("");
             $('#footerText').attr('contenteditable',false);
         }
-    }
-
-    snParamsAttachmentSaveEvent(attachmentGrp){
-        this.domain.selectedListRow.attachmentGrp = attachmentGrp;
-        this.dataModified()
     }
 
     textChanged(){
@@ -99,7 +95,7 @@ class SnProcReportTypeBodyCommentsController extends SnProcReportTypeController 
             case "stateChange":
                 super.cleanup();
                 $log.info( "goingtostate=", super.getGoingToState() );
-                if (this.domain.selectedListRow.isTextRevised == "T") {
+                if (this.domain.selectedListRow && this.domain.dataChanged ) {
                     event.preventDefault();
                     this.warningMessage = this.vari[0].SAVE_DATA_WARNING;
                     angular.element( '#snProcReportTypeBodyWarningModal' ).modal( 'show' );

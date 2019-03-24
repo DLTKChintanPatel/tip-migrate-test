@@ -154,6 +154,7 @@ class traceableElementTransactionsFormViewController extends traceableElementTra
             this.convertDate(this.record);
         }else{
             this.record = {};
+            this.commentsAttachSettings.attachmentGrp = 0
         }
         if(this.domain.isShopFloorTransaction){
             this.isSfeReadOnly = true;
@@ -214,6 +215,8 @@ class traceableElementTransactionsFormViewController extends traceableElementTra
     }
 
     loadSpecInsData(){
+        this.snSpecInstAttachSettings.attachmentGrpList = 0;
+        this.visibleAttachmentSettings.attachmentGrpList = 0;
         if(this.record && this.record.snsn && this.record.businessUnit){
             let params ={
                 revision: this.record.revision,
@@ -234,8 +237,6 @@ class traceableElementTransactionsFormViewController extends traceableElementTra
     }
 
     loadSnSpecInstructionsData(specInsData){
-        this.snSpecInstAttachSettings.attachmentGrpList = 0;
-        this.visibleAttachmentSettings.attachmentGrpList = 0;
         if(specInsData){
             this.snSpecInstAttachSettings.attachmentGrpList = specInsData.attachmentGrpList;
             this.visibleAttachmentSettings.attachmentGrpList = specInsData.attachmentGrpViewableList;
@@ -259,6 +260,8 @@ class traceableElementTransactionsFormViewController extends traceableElementTra
                 }
                 else{
                     angular.element("#traceElementTransAuditModal").modal("show");
+                    this.commentsHistAttachSettings.attachmentGrp = 0;
+                    $("#snCommentsHist").html("");
                     this.traceElementTransHistoryListGridConfig = this.getHistoryListGridConfig();
                     this.historyList = data.snTransHistAuditList || [];
                     getGridInstance(this.historyListGridContainer).refresh();
@@ -308,6 +311,7 @@ class traceableElementTransactionsFormViewController extends traceableElementTra
     }
 
     loadHistCommentsData(){
+        this.commentsHistAttachSettings.attachmentGrp = 0;
         if(this.selectedHistRec){
             this.commentsHistAttachSettings.attachmentGrp = this.selectedHistRec.attachmentGrp
             $('#snCommentsHist').attr('contenteditable',false);
@@ -497,6 +501,35 @@ class traceableElementTransactionsFormViewController extends traceableElementTra
             });
         }
     }
+
+    cleanup ( eventType, event ) {
+        $log.info( "cleanup eventType =" + eventType );
+        var doLogout = true;
+        switch ( eventType ) {
+            case "stateChange":
+                super.cleanup();
+                $log.info( "goingtostate=", super.getGoingToState() );
+                if(this.domain.selectedGridRow){
+                    if (this.domain.dataChanged ) {
+                        event.preventDefault();
+                        this.warningMessage = this.vari[0].SAVE_DATA_WARNING;
+                        angular.element( '#traceElementTransFormViewWarningModal' ).modal( 'show' );
+                    }
+                }
+                doLogout = false;
+
+                break;
+            case "tip:download":
+                doLogout = false;
+                break;
+            case "unloadHandler":
+            case "tip:logout":
+                $log.info( "unloadHandler" );
+                doLogout = false;
+                break;
+        }
+        return doLogout;
+     }
 
 }
 
