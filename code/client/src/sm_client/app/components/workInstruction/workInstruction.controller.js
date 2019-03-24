@@ -1,10 +1,13 @@
-// LINT_TAG 34716D2989E740688DA2E83D60E6447FA4E3E63F9598412305A94DF62366A92F
+// LINT_TAG D9A88D4D77408B0DC899406AEA0414846EE3EA591879F7CC66D3380557E9E635
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
 import { openWorkOrderFindForm } from '../common/workOrderFindForm/workOrderFindForm.controller';
 import { openRouteCodeFindForm } from '../common/routeCodeFindForm/routeCodeFindForm.controller';
 import { openPartNumberFindForm } from '../common/partNumberFindForm/partNumberFindForm.controller';
+import {
+    openMassUpdateWorkOrder
+} from './workInstructionModals/massUpdateWorkOrder/massUpdateWorkOrder.controller';
 
 class WorkInstructionController extends ComponentController {
     constructor ( dataService, workinstructiondomain, workInstructionService, $state, $stateParams, $q, $scope, $timeout, tcDetailService ) {
@@ -299,6 +302,13 @@ class WorkInstructionController extends ComponentController {
         //             // this.navigateToSpecificInstructionTab();
         //         }
         //     } );
+    }
+
+    // Mass Update 
+    massUpdate() {
+        if (this.domain.workInstructions.queryType == 'workOrder') {
+            openMassUpdateWorkOrder(this, this.domain.workInstructions.specificInstructionsHeader);
+        }
     }
 }
 

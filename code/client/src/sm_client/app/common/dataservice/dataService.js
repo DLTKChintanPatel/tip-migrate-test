@@ -1,4 +1,4 @@
-// LINT_TAG 1F9CFF0C743D1623625F12314246DE3FEDE8EE021760355923FDD030661C517A
+// LINT_TAG 4FD3703DD5F019E9CF50FE9E617AD8A2054F74E39A176702F12E1806AD69EAB8
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -6937,6 +6937,14 @@ class DataService {
 
     saveUpdateDmHeaderPage(params) {
         return this.doPut('dm/saveOrUpdateDmProcessReport', params);
+    }
+
+    getOpenWorkOrdersForWorkInstructionMassUpdate(params) {
+        return this.doPut('getOpenWorkOrdersForWorkInstructionMassUpdate', params);
+    }
+
+    getWoOpStepRelForWorkInstrcutionMassUpdate(params) {
+        return this.doPut('getWoOpStepRelForWorkInstrcutionMassUpdate', params);
     }
 
     static factory($q, $http, restService) {
