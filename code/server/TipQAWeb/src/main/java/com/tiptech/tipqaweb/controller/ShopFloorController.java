@@ -1,4 +1,4 @@
-// LINT_TAG 9817E53E23F450EDC8F0729DDD684789E083B5DAE8CB3DD2204AE1774C016295
+// LINT_TAG BF10DD0573FA8A35A438204C029649131DF44A995A1392D7D7C382121457FEA8
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -61,6 +61,8 @@ import com.tiptech.tipqaservices.dto.WorkOrderSnOperationsListRequestDTO;
 import com.tiptech.tipqaservices.dto.WorkOrderSnOperationsListResponseDTO;
 import com.tiptech.tipqaservices.service.ShopFloorService;
 import com.tiptech.tipqadatamodel.aspect.Loggable;
+import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
+import com.tiptech.tipqaservices.dto.GetWorkOrderOperationStepsForMassUpdateRequestDTO;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -405,6 +407,34 @@ public class ShopFloorController {
             System.out.println( req.toString() );
             logger.error( e.getMessage(), e );
             response = new WoOperationStepCompletionQtyUpdateResponseDTO();
+            response.setMessage( "Service failed due to unexpected exception." + e.getMessage() );
+        }
+        return response;
+    }
+    
+    @RequestMapping( value = "sf/completeWorkOrderAfterCompeteAllWoSteps", method = RequestMethod.PUT )
+    public WoOperationStepCompletionQtyUpdateResponseDTO completeWorkOrderAfterCompeteAllWoSteps ( @RequestBody WoOperationStepCompletionQtyUpdateRequestDTO req ) {
+        WoOperationStepCompletionQtyUpdateResponseDTO response = new WoOperationStepCompletionQtyUpdateResponseDTO();
+        try {
+            response = shopFloorService.performCompletionWorkOrderUpdates( req );
+        } catch ( Exception e ) {
+            System.out.println( req.toString() );
+            logger.error( e.getMessage(), e );
+            response = new WoOperationStepCompletionQtyUpdateResponseDTO();
+            response.setMessage( "Service failed due to unexpected exception." + e.getMessage() );
+        }
+        return response;
+    }
+    
+    @RequestMapping( value = "sf/changeWorkOrderStatusToWIPIfRel", method = RequestMethod.PUT )
+    public BaseDTO changeWorkOrderStatusToWIPIfRel ( @RequestBody GetWorkOrderOperationStepsForMassUpdateRequestDTO req ) {
+        BaseDTO response = new BaseDTO();
+        try {
+            response = shopFloorService.changeWorkOrderStatusToWIPIfRel( req );
+        } catch ( Exception e ) {
+            System.out.println( req.toString() );
+            logger.error( e.getMessage(), e );
+            response = new BaseDTO();
             response.setMessage( "Service failed due to unexpected exception." + e.getMessage() );
         }
         return response;

@@ -1,4 +1,4 @@
-// LINT_TAG D6B9046A2FCA64DD3157DE589EFFB7003557B5CB003CE0039B3752873841DE29
+// LINT_TAG FBF29D6286850551B2FEB30DFE6D417E2477E2CCAA1145D82957DEF96B788ABC
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -103,6 +103,7 @@ import com.tiptech.tipqaservices.dto.CustomElementDTO;
 import com.tiptech.tipqaservices.dto.CustomElementGetRequestDTO;
 import com.tiptech.tipqaservices.dto.CustomElementGetResponseDTO;
 import com.tiptech.tipqaservices.dto.DeleteSpecificInstructionRequestDTO;
+import com.tiptech.tipqaservices.dto.GetWorkOrderOperationStepsForMassUpdateRequestDTO;
 import com.tiptech.tipqaservices.dto.MemoRequestDTO;
 import com.tiptech.tipqaservices.dto.MinStepSnRequestDTO;
 import com.tiptech.tipqaservices.dto.MinStepSnResponseDTO;
@@ -686,7 +687,10 @@ public class ShopFloorService {
         if(instructions.isEmpty()) {
             instructions = shopFloorDAO.getSpecificInstructionsByWo( req, buList );
             if(instructions.isEmpty()){
-                instructions = shopFloorDAO.getSpecificInstructions( req, buList );
+                instructions = shopFloorDAO.getWorkinstructionList(req.getOperationCode(), req.getPartNumber(), req.getPartRevision(), req.getWorkOrder(), req.getStepOrder(), req.getSubStepOrder(), buList, req.getRouteCode(), req.getRouteNumber());
+                if(instructions.isEmpty()) {
+                    instructions = shopFloorDAO.getSpecificInstructions( req, buList );
+                }
             }
         }
 
@@ -1101,6 +1105,10 @@ public class ShopFloorService {
                 itemDAO.updateItemMaster(gItemMaster);
             }
         }
+        GetWorkOrderOperationStepsForMassUpdateRequestDTO workOrderUpdateDTO = new GetWorkOrderOperationStepsForMassUpdateRequestDTO();
+        workOrderUpdateDTO.setBusinessUnit(wo.getBusinessUnit());
+        workOrderUpdateDTO.setWorkOrder(wo.getWorkOrder());
+        changeWorkOrderStatusToWIPIfRel(workOrderUpdateDTO);
         return response;  
     }
 
@@ -1735,6 +1743,37 @@ public class ShopFloorService {
             }
         }
         if(allOperationsComplete){
+//            GBusinessUnit businessUnitObj = businessUnitDAO.getGBusinessUnit(request.getWorkOrderOperationStep().getBusinessUnit());
+//            if(businessUnitObj.getActivateOutboundMfg().equals("T")){
+//                createOutBoudRecordsForShopFloorWO(request);
+//            }
+//            GWorkOrders record = woStatusDAO.getWorkOrderStatusRecord( request.getWorkOrderOperationStep().getWorkOrder(), request.getWorkOrderOperationStep().getBusinessUnit() );
+//            record.setWorkOrderStatus( "CLS" );
+//            woStatusDAO.updateWorkOrderStatusRecord( record );
+            response.setIsWorkOrderComplete(allOperationsComplete);
+        }
+        else{
+            response.setIsWorkOrderComplete(allOperationsComplete);
+        }
+        if(!success){
+            response.setMessage("NOT_SAVED");
+        }
+        return response;
+    }
+    
+    public WoOperationStepCompletionQtyUpdateResponseDTO performCompletionWorkOrderUpdates(WoOperationStepCompletionQtyUpdateRequestDTO request) throws SQLException, Exception{
+        WoOperationStepCompletionQtyUpdateResponseDTO response = new WoOperationStepCompletionQtyUpdateResponseDTO();
+
+        List<String> businessUnitList = businessUnitService.getBusinessUnitList(userInfo.getBusinessUnit());
+        WorkOrderOperationsListResponseDTO operationList = workOrderDAO.getWorkOrderOperationsList(request.getWorkOrderOperationStep().getWorkOrder(), userInfo.getBusinessUnit(), businessUnitList, request.getWorkOrderOperationStep().getRouteRev(), false);
+        boolean allOperationsComplete = true;
+        for(WorkOrderOperationsResponseDTO operation : operationList.getWorkOrderOperationsList()){
+            if(!operation.getOperationStatus().equals("C")){
+                allOperationsComplete = false;
+                break;
+            }
+        }
+        if(allOperationsComplete){
             GBusinessUnit businessUnitObj = businessUnitDAO.getGBusinessUnit(request.getWorkOrderOperationStep().getBusinessUnit());
             if(businessUnitObj.getActivateOutboundMfg().equals("T")){
                 createOutBoudRecordsForShopFloorWO(request);
@@ -1747,8 +1786,15 @@ public class ShopFloorService {
         else{
             response.setIsWorkOrderComplete(allOperationsComplete);
         }
-        if(!success){
-            response.setMessage("NOT_SAVED");
+        return response;
+    }
+    
+    public BaseDTO changeWorkOrderStatusToWIPIfRel(GetWorkOrderOperationStepsForMassUpdateRequestDTO request) throws SQLException, Exception{
+        BaseDTO response = new BaseDTO();
+        GWorkOrders record = woStatusDAO.getWorkOrderStatusRecord( request.getWorkOrder(), request.getBusinessUnit() );
+        if("REL".equals(record.getWorkOrderStatus())) {
+            record.setWorkOrderStatus( "WIP" );
+            woStatusDAO.updateWorkOrderStatusRecord( record );
         }
         return response;
     }
