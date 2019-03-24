@@ -1,4 +1,4 @@
-// LINT_TAG FBF29D6286850551B2FEB30DFE6D417E2477E2CCAA1145D82957DEF96B788ABC
+// LINT_TAG 926FFF01478FF47B2DC3E501D59DF50F930CF77F7C359C45ECB08E72A1358656
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -54,8 +54,10 @@ import com.tiptech.tipqadatamodel.domain.SnSpecInstructions;
 import com.tiptech.tipqadatamodel.domain.SnTransCurr;
 import com.tiptech.tipqadatamodel.domain.SnTransHist;
 import com.tiptech.tipqadatamodel.domain.SnTransSpecInstRel;
+import com.tiptech.tipqadatamodel.domain.ZNextId;
 import com.tiptech.tipqadatamodel.dto.AssignedSerialNumberForWorkOrderDTO;
 import com.tiptech.tipqadatamodel.dto.AttachmentRequestDTO;
+import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
 import com.tiptech.tipqadatamodel.dto.FindFormRouteCodeRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GSerialAssignDTO;
 import com.tiptech.tipqadatamodel.dto.OpenWOWaitingOperationRoutingRecordAndRouteCodeTemplateRequestDTO;
@@ -94,6 +96,7 @@ import com.tiptech.tipqadatamodel.dto.SnTransactionsRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SpecificInstructionQueryResponseDTO;
 import com.tiptech.tipqadatamodel.dto.UidDTO;
 import com.tiptech.tipqadatamodel.dto.UpdateWorkOrderOperationStepsRequestDTO;
+import com.tiptech.tipqadatamodel.dto.WoOpStepResultDTO;
 import com.tiptech.tipqadatamodel.dto.WorkInstructionListRequestDTO;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
@@ -103,7 +106,10 @@ import com.tiptech.tipqaservices.dto.CustomElementDTO;
 import com.tiptech.tipqaservices.dto.CustomElementGetRequestDTO;
 import com.tiptech.tipqaservices.dto.CustomElementGetResponseDTO;
 import com.tiptech.tipqaservices.dto.DeleteSpecificInstructionRequestDTO;
+import com.tiptech.tipqaservices.dto.GetOpenWorkOrdersResponseDTO;
 import com.tiptech.tipqaservices.dto.GetWorkOrderOperationStepsForMassUpdateRequestDTO;
+import com.tiptech.tipqaservices.dto.GetWorkOrderOperationStepsForMassUpdateResponseDTO;
+import com.tiptech.tipqaservices.dto.MassUpdateWorkInstructionWorkOrderRequestDTO;
 import com.tiptech.tipqaservices.dto.MemoRequestDTO;
 import com.tiptech.tipqaservices.dto.MinStepSnRequestDTO;
 import com.tiptech.tipqaservices.dto.MinStepSnResponseDTO;
@@ -2369,4 +2375,48 @@ public class ShopFloorService {
        shopFloorDAO.saveOrUpdateSpecificInstruction(instructions, false);
        return response;
    }
+   
+    public GetOpenWorkOrdersResponseDTO getOpenWorkOrdersForWorkInstructionMassUpdate(BaseRequestDTO req) {
+        GetOpenWorkOrdersResponseDTO response = new GetOpenWorkOrdersResponseDTO();
+        List<String> buList = new ArrayList<>();
+        buList.add(req.getBusinessUnit());
+        response.setWorkOrderList(workOrderDAO.getOpenWorkOrders(buList));
+        return response;
+    }
+
+    public GetWorkOrderOperationStepsForMassUpdateResponseDTO getWoOpStepRelForWorkInstrcutionMassUpdate(GetWorkOrderOperationStepsForMassUpdateRequestDTO req) {
+        GetWorkOrderOperationStepsForMassUpdateResponseDTO response = new GetWorkOrderOperationStepsForMassUpdateResponseDTO();
+        List<String> buList = businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit());
+        if (req.isFromRoutingScreen()) {
+            response.setWorkOrderOperationStepList(workOrderDAO.getWoOpStepRelForMassUpdate(req.getWorkOrder(), req.getOperationCode(), req.getStepOrder(),
+                    req.getStepOrderSub(), req.getRouteRev(), buList, req.getBusinessUnit(), true));
+        } else {
+            response.setWorkOrderOperationStepList(workOrderDAO.getWoOpStepRelForMassUpdate(req.getWorkOrder(), req.getOperationCode(), req.getStepOrder(),
+                    req.getStepOrderSub(), req.getRouteRev(), buList, req.getBusinessUnit(), false));
+        }
+        return response;
+    }
+
+
+    public BaseDTO massUpdateWorkInstructionForWorkOrder(MassUpdateWorkInstructionWorkOrderRequestDTO request) throws SQLException {
+        BaseDTO response = new BaseDTO();
+
+        List<GWorkOrders> workOrderList = request.getWorkOrderList();
+        SnSpecInstructions specificInstruction = request.getSpecificInstruction();
+        List<SnSpecInstructions> saveObjectList = new ArrayList<>();
+        for (GWorkOrders workOrder : workOrderList) {
+            SnSpecInstructions cloneSpecificInstruction = new SnSpecInstructions();
+            BeanUtils.copyProperties(specificInstruction, cloneSpecificInstruction);
+            cloneSpecificInstruction.setSnSpecInstructionsPk(0L);
+            cloneSpecificInstruction.setWorkOrder(workOrder.getWorkOrder());
+            cloneSpecificInstruction.setSpecInstRev(1L);
+            cloneSpecificInstruction.setWhoModified(userInfo.getLoginId());
+            cloneSpecificInstruction.setDateModified(dateUtils.getCurrentDBDate());
+            // TODO: Update SnTransHist WR-REDLINE-JMW-0018.11 WR-REDLINE-JMW-0018.12
+            saveObjectList.add(cloneSpecificInstruction);
+        }
+        shopFloorDAO.saveOrUpdateObjects(saveObjectList);
+        return response;
+    }
+   
 }

@@ -1,4 +1,4 @@
-// LINT_TAG 3D8FEABDB35F07D5F01ED55825BBB15131557E05D9A76E89D7CD8AD2ED6B4BD6
+// LINT_TAG 3D44AA9BB40E7D5BC2647A24AC5656FF505701435D6784743F8EADA011F8152E
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GWorkOrderOperationSteps;
@@ -1075,7 +1075,7 @@ public class WorkOrderDAO extends BaseDAO {
         sb.append("      AND SFE_PRIORITY.BUSINESS_UNIT IN ( :businessUnitList ) \n ");
         sb.append("WHERE G_WORK_ORDERS.BUSINESS_UNIT IN ( :businessUnitList ) \n ");
         
-        if(req.getWorkOrderStatus().size() > 0 ){
+        if(req.getWorkOrderStatus() != null && req.getWorkOrderStatus().size() > 0 ){
             sb.append(" AND (G_WORK_ORDERS.WORK_ORDER_STATUS IN (:workOrderStatus)) \n ");
         }
         if(!StringHelper.isNullorEmpty(req.getRStatus())){
@@ -1137,7 +1137,7 @@ public class WorkOrderDAO extends BaseDAO {
         //Add parameters in:
         query.setParameterList("businessUnitList", buList);
         //query.setParameter("businessUnit", req.getBusinessUnit());
-        if(req.getWorkOrderStatus().size() > 0){
+        if(req.getWorkOrderStatus() != null && req.getWorkOrderStatus().size() > 0){
             query.setParameterList("workOrderStatus", req.getWorkOrderStatus());
         }
         if(!StringHelper.isNullorEmpty(req.getRStatus())){
@@ -1586,5 +1586,84 @@ public class WorkOrderDAO extends BaseDAO {
             responseList.add(record);
         }
         return responseList;
+    }
+    
+    public List<GWorkOrders> getOpenWorkOrders(List<String> businessUnitList) {
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));
+        conditions.add(new QueryCondition(ConditionType.NE, "workOrderStatus", "CLS"));
+        conditions.add(new QueryCondition(ConditionType.EQ, "RStatus", "A"));
+        return queryList(GWorkOrders.class, conditions);
+    }
+    
+    public List<GWorkOrders> getOpenWorkOrders(String routeCode, Long routeNumber, Long routeRev, List<String> businessUnitList) {
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));
+        conditions.add(new QueryCondition(ConditionType.NE, "workOrderStatus", "CLS"));
+        conditions.add(new QueryCondition(ConditionType.EQ, "RStatus", "A"));
+        conditions.add(new QueryCondition(ConditionType.EQ, "templateRouteCodeUsed", routeCode));
+        conditions.add(new QueryCondition(ConditionType.EQ, "templateRouteNumberUsed", routeNumber));
+        conditions.add(new QueryCondition(ConditionType.EQ, "templateRouteRevUsed", routeRev));
+        return queryList(GWorkOrders.class, conditions);
+    }
+    
+    public List<WoOpStepResultDTO> getWoOpStepRelForMassUpdate(String workOrder, String operationCode, String stepOrder,
+            String stepOrderSub, long routeRev, List<String> businessUnitList, String businessUnit, boolean fromRoutingScreen) {
+
+        StringBuilder sb = new StringBuilder(2048);
+
+        sb.append(" SELECT G_WORK_ORDER_OPERATION_STEPS.*, G_OPERATION_HIST.OPERATION_DESC, G_OPERATION_HIST.PREVENT_IF_PRIOR_INCOMPLETE \n");
+        sb.append(" FROM G_WORK_ORDER_OPERATION_STEPS \n ");
+        sb.append(" LEFT JOIN G_OPERATION_HIST \n ");
+        sb.append(" ON     (G_WORK_ORDER_OPERATION_STEPS.OPERATION_CODE = \n ");
+        sb.append(" G_OPERATION_HIST.OPERATION_CODE) \n ");
+        sb.append(" AND (G_WORK_ORDER_OPERATION_STEPS.OPCODE_REVISION = \n ");
+        sb.append(" G_OPERATION_HIST.REVISION) \n ");
+        sb.append(" AND (G_OPERATION_HIST.BUSINESS_UNIT IN (:businessUnitList)) \n ");
+        sb.append(" WHERE G_WORK_ORDER_OPERATION_STEPS.STEP_SN IN \n ");
+        sb.append(" (  SELECT MAX (STEP_SN) \n ");
+        sb.append(" FROM G_WORK_ORDER_OPERATION_STEPS \n ");
+        sb.append(" WHERE     WORK_ORDER = :workOrder \n ");
+        if (fromRoutingScreen == true) {
+            sb.append(" AND BUSINESS_UNIT IN (:businessUnitList) \n ");
+        } else {
+            sb.append(" AND BUSINESS_UNIT = :businessUnit \n ");
+        }
+        sb.append(" AND ROUTE_REV <= :routeRev \n ");
+        sb.append(" GROUP BY GROUP_ID) \n ");
+        if (fromRoutingScreen == true) {
+            sb.append(" AND (G_WORK_ORDER_OPERATION_STEPS.OPERATION_STATUS IN ('W')) \n ");
+            sb.append(" AND (G_WORK_ORDER_OPERATION_STEPS.BUSINESS_UNIT IN (:businessUnitList) ) \n ");
+        } else {
+            sb.append(" AND (G_WORK_ORDER_OPERATION_STEPS.STEP_ORDER = :stepOrder) \n ");
+            sb.append(" AND (G_WORK_ORDER_OPERATION_STEPS.OPERATION_CODE = :operationCode) \n ");
+            sb.append(" AND (G_WORK_ORDER_OPERATION_STEPS.STEP_ORDER_SUB = :stepOrderSub) \n ");
+            sb.append(" AND (G_WORK_ORDER_OPERATION_STEPS.OPERATION_STATUS IN ('W','S')) \n ");
+            sb.append(" AND (G_WORK_ORDER_OPERATION_STEPS.BUSINESS_UNIT = :businessUnit) \n ");
+        }
+        sb.append(" AND (G_WORK_ORDER_OPERATION_STEPS.R_STATUS = 'A') \n ");
+        sb.append(" ORDER BY STEP_ORDER, STEP_ORDER_SUB ");
+
+        String sql = sb.toString();
+
+        Session session = sessionFactory.getCurrentSession();
+        NativeQuery query = session.createNativeQuery(sql);
+        query.setParameterList("businessUnitList", businessUnitList);
+        query.setParameter("workOrder", workOrder);
+        query.setParameter("routeRev", routeRev);
+        if (fromRoutingScreen == false) {
+            query.setParameter("businessUnit", businessUnit);
+            query.setParameter("stepOrder", stepOrder);
+            query.setParameter("operationCode", operationCode);
+            query.setParameter("stepOrderSub", stepOrderSub);
+        }
+        List<Object[]> queryResult = query.list();
+
+        List<WoOpStepResultDTO> resultList = new ArrayList<>();
+        for (Object[] element : queryResult) {
+            WoOpStepResultDTO record = new WoOpStepResultDTO(element);
+            resultList.add(record);
+        }
+        return resultList;
     }
 }

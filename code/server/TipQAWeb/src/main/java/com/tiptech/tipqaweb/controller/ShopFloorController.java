@@ -1,4 +1,4 @@
-// LINT_TAG BF10DD0573FA8A35A438204C029649131DF44A995A1392D7D7C382121457FEA8
+// LINT_TAG D6E091885CD0CF6F754B81AE143DD3857B740CD2E69DBE39899F99BC069116A2
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -62,7 +62,10 @@ import com.tiptech.tipqaservices.dto.WorkOrderSnOperationsListResponseDTO;
 import com.tiptech.tipqaservices.service.ShopFloorService;
 import com.tiptech.tipqadatamodel.aspect.Loggable;
 import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
+import com.tiptech.tipqaservices.dto.GetOpenWorkOrdersResponseDTO;
 import com.tiptech.tipqaservices.dto.GetWorkOrderOperationStepsForMassUpdateRequestDTO;
+import com.tiptech.tipqaservices.dto.GetWorkOrderOperationStepsForMassUpdateResponseDTO;
+import com.tiptech.tipqaservices.dto.MassUpdateWorkInstructionWorkOrderRequestDTO;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -662,4 +665,51 @@ public class ShopFloorController {
         return response;
     }
     
+    @RequestMapping(value = "/getOpenWorkOrdersForWorkInstructionMassUpdate", method = RequestMethod.PUT)
+    public GetOpenWorkOrdersResponseDTO getOpenWorkOrdersForWorkInstructionMassUpdate(@RequestBody BaseRequestDTO req){
+        GetOpenWorkOrdersResponseDTO response = null;
+        try {
+            if (req != null && req.validate()) {
+                response = shopFloorService.getOpenWorkOrdersForWorkInstructionMassUpdate(req);
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new GetOpenWorkOrdersResponseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "/getWoOpStepRelForWorkInstrcutionMassUpdate", method = RequestMethod.PUT)
+    public GetWorkOrderOperationStepsForMassUpdateResponseDTO getWoOpStepRelForWorkInstrcutionMassUpdate(@RequestBody GetWorkOrderOperationStepsForMassUpdateRequestDTO req){
+        GetWorkOrderOperationStepsForMassUpdateResponseDTO response = null;
+        try {
+            if (req != null && req.validate()) {
+                response = shopFloorService.getWoOpStepRelForWorkInstrcutionMassUpdate(req);
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new GetWorkOrderOperationStepsForMassUpdateResponseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "/massUpdateWorkInstructionForWorkOrder", method = RequestMethod.PUT)
+    public BaseDTO massUpdateWorkInstructionForWorkOrder(@RequestBody MassUpdateWorkInstructionWorkOrderRequestDTO req){
+        BaseDTO response = null;
+        try {
+            if (req != null && req.validate()) {
+                response = shopFloorService.massUpdateWorkInstructionForWorkOrder(req);
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new BaseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
 }
