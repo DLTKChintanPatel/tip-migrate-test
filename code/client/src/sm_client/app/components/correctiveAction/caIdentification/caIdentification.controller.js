@@ -1,4 +1,4 @@
-// LINT_TAG A940D5270CC425D8C1B639F171FC52CF613F17ACAB7DC14F4254208C39BF9743
+// LINT_TAG 75B37036F5E6BB077F2509FBA1E80D999C2953D0EB9EB5C7556F7AC4FF8A3DA9
 'use strict';
 import $log from 'hlog';
 import CorrectiveActionController from '../correctiveAction.controller';
@@ -1477,6 +1477,7 @@ class CaIdentificationController extends CorrectiveActionController {
         if (this.caRecord) {
             this.caRecordOrig = angular.copy(this.caRecord);
         }
+        this.loadCustomElementsData();
         this.assignViewDataSources(this.criticalView, this.quantityView, this.standardView, this.partView, this.adminDrawerView);
     }
 
@@ -1862,7 +1863,6 @@ class CaIdentificationController extends CorrectiveActionController {
                 }
                 this.enableDisableFields();
                 // this.drawAsterisks();
-                this.loadCustomElementsData();
                 this.updateViews();
             });
         });

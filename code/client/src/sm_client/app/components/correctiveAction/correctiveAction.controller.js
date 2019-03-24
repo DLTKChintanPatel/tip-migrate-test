@@ -1,4 +1,4 @@
-// LINT_TAG BA6EC2159E9EE15B0B0A9AFD2357D1877428A21D2835E2629AC1DE81C326C923
+// LINT_TAG 89EF20982992C1C9485A7FFDADA202EBD5D8D9EBAD29E3CFEB4F669D6B09A1A2
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -1570,7 +1570,7 @@ class CorrectiveActionController extends ComponentController {
     
 
     /**Get custom element data from DB */
-    loadCustomElementsData ( caLetter, caLine ) {
+    loadCustomElementsData ( caLetter ) {
         let elementIdList = [];
         if ( this.lookUpUIElementById ) {
             for ( var key in this.lookUpUIElementById ) {
@@ -1583,10 +1583,9 @@ class CorrectiveActionController extends ComponentController {
         if ( this.domain.getCaRecord() && this.domain.getCaRecord().casn && elementIdList.length > 0) {
             let params = {
                 "elementId": elementIdList,
-                "chsn":  this.domain.getCaRecord().casn,
+                "casn":  this.domain.getCaRecord().casn,
                 "screenName": this.name,
                 "caLetter": caLetter,
-                "caLine": caLine,
                 "businessUnit": this.domain.getCaRecord().businessUnit
             };
             return this.dataService.getSavedCustomElementDataForCa( params ).then( data => {
@@ -1675,9 +1674,9 @@ class CorrectiveActionController extends ComponentController {
                 "customElementsData": dataToSave,
                 "loginId":            this.userData.loginId,
                 "businessUnit":       this.userData.businessUnit,
-                "chsn":               this.domain.getCaRecord().casn,
+                "casn":               this.domain.getCaRecord().casn,
                 "screenName":         this.name,
-                "chLetter": caLetter
+                "caLetter": caLetter
             };
             this.dataService.saveCustomElementDataForCa( params ).then( data => {
 			data = data.data;
