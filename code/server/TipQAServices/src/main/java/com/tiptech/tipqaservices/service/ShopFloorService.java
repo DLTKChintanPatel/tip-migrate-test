@@ -1,4 +1,4 @@
-// LINT_TAG C02D325F0604D07F14097E6D95172D2129091CF1EF2FCA16A4544FA29CDF6B23
+// LINT_TAG 53685107D8D2DCF5D589F247EA099BFF9D706521646B83CFED3A7043012D282A
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -596,6 +596,23 @@ public class ShopFloorService {
                 }
             } else {
                 SnSetup snSetup = snSetUpDAO.getSnSetup(userInfo.getBusinessUnit());
+                boolean invlaidRouteCombination = false;
+                if(StringHelper.isNullorEmpty(specificInstructionToSave.getRouteCode())
+                        || specificInstructionToSave.getRouteNumber() == null) {
+                    invlaidRouteCombination = true;
+                } else {
+                    List<GRouteCode> routeCodeList = routeCodeDAO.getRouteCodeList(
+                            specificInstructionToSave.getRouteCode(), null,
+                            specificInstructionToSave.getRouteNumber(),businessUnits);
+                    if(routeCodeList == null || routeCodeList.isEmpty()) {
+                        invlaidRouteCombination = true;
+                    }
+                }
+                
+                if(invlaidRouteCombination == true) {
+                    response.setMessage("PLEASE_ENTER_A_VALID_ROUTE_CODE_ROUTING_NUMBER_COMBINATION_BEFORE_CONTINUING");
+                    return response;
+                }
                 if(StringHelper.isNullorEmpty(specificInstructionToSave.getPartRevision())) {
                     specificInstructionToSave.setPartRevision(snSetup.getSubstPartRev());
                 }
@@ -624,6 +641,8 @@ public class ShopFloorService {
                 requestSpecificInstructionExistInDb.setStepOrder(specificInstructionToSave.getStepOrder());
                 requestSpecificInstructionExistInDb.setPartRevision(specificInstructionToSave.getPartRevision());
                 requestSpecificInstructionExistInDb.setSubStepOrder(specificInstructionToSave.getStepOrderSub());
+                requestSpecificInstructionExistInDb.setRouteCode(specificInstructionToSave.getRouteCode());
+                requestSpecificInstructionExistInDb.setRouteNumber(specificInstructionToSave.getRouteNumber());
                 List<SnSpecInstructions> fetchedSpecificInstruction = shopFloorDAO.getSpecificInstructionQueryResult(requestSpecificInstructionExistInDb, businessUnits).getSpecificInstructionList();
                 boolean specificInstructionExist = !isNull(fetchedSpecificInstruction) && !fetchedSpecificInstruction.isEmpty();
                 if(specificInstructionExist) {

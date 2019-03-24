@@ -1,4 +1,4 @@
-// LINT_TAG 217606CAB325C97F227F44FC06B8049A76F2466E465CE9EA7A9616E4DCA2E3AD
+// LINT_TAG EFFAEAA89A1C5BB73BF4D68A567FE08F3E2D8483ADC3621775A1EE584C862736
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1270,6 +1270,14 @@ public class ShopFloorDAO extends BaseDAO {
                 predicates.add(builder.equal(root.get("workOrder"), request.getWorkOrder()));
             }
         }
+        
+        if (!isNullorEmpty(request.getRouteCode())) {
+            if (request.getRouteCode().contains("%")) {
+                predicates.add(builder.like(root.<String>get("routeCode"), request.getRouteCode()));
+            } else {
+                predicates.add(builder.equal(root.get("routeCode"), request.getRouteCode()));
+            }
+        }
 
         if (request.getStepOrder() != null && request.getStepOrder() != 0L) {
              predicates.add(builder.equal(root.get("stepOrder"), request.getStepOrder()));
@@ -1289,6 +1297,10 @@ public class ShopFloorDAO extends BaseDAO {
         
         if (request.getSpecInstRev() != null && request.getSpecInstRev() != 0L) {
              predicates.add(builder.equal(root.get("specInstRev"), request.getSpecInstRev()));
+        }
+        
+        if (request.getRouteNumber()!= null) {
+             predicates.add(builder.equal(root.get("routeNumber"), request.getRouteNumber()));
         }
         
         return predicates;
