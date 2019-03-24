@@ -18,6 +18,7 @@ class traceableElementTransactionsDomain{
         this.newQueryExecuted = false;
         this.saveDataDisable = true;
         this.dataChanged = false;
+        this.siteCodeList = [];
     }
     
     

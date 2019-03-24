@@ -1,12 +1,10 @@
-// LINT_TAG 94C608267D8718FEBA92E1B79ADD4573103F9225FAFED4D50FE0EE07F24C13F3
+// LINT_TAG FA8AEF4DC93EE417F97CE15A09ED6C970B221BBB5397C4836CF31E87B921374
 'use strict';
 import $log from 'hlog';
 import ReceivingInspectionController from '../../receivingInspection.controller';
 import GridController from '../../../grid/grid.controller';
 import {getGridInstance} from '../../../grid/grid.controller';
-import {
-    openManufacturerFindForm
-} from '../../../common/manufacturerFindForm/manufacturerFindForm.controller';
+import {openManufacturerFindForm} from '../../../common/manufacturerFindForm/manufacturerFindForm.controller';
 
 var ritc;
 

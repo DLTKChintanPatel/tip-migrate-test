@@ -2217,6 +2217,7 @@ class tcDetailService {
                             let rowIndex = dataGrid.getRowIndexByKey( result.lowerLevelRowValidationResponseDTO.id );
                             let failedRow = thisScope.tcLowerLevelList[rowIndex];
                             this.handleErrorAndWarnings( errors, warning, inValidSnPnCombination, null, failedRow, thisScope );
+                            thisScope.isApplyClicked = false;
                         } else {
                             //TODO - get snsetup object
                             if ( result.llCheckRows ) {
@@ -2230,6 +2231,7 @@ class tcDetailService {
                             cont = false;
                             warningMessage = "Cannot Complete this Configuration: " + result.message;
                             angular.element( '#warningMessageTcDetail' ).modal( 'show' );
+                            thisScope.isApplyClicked = false;
                         }
 
                         deferred.resolve( cont );
@@ -2258,6 +2260,7 @@ class tcDetailService {
             //    this.successCheck = "F";
             getGridInstance( thisScope.tcLowerLevelGridContainer ).selectRows( itemFound.id, false );
             angular.element( '#warningMess' ).modal( 'show' );
+            thisScope.isApplyClicked = false;
         }
         return !found;
     }
@@ -2334,6 +2337,7 @@ class tcDetailService {
                 grid.refresh();
             }
             angular.element( '#warningMessageTcDetail' ).modal( 'show' );
+            thisScope.isApplyClicked = false;
 
             // thisScope.curEditRow = key;
             cont = false;

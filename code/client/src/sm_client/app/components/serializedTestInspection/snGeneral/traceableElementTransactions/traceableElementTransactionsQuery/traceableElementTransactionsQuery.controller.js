@@ -2,6 +2,18 @@
 'use strict';
 import $log from 'hlog';
 import traceableElementTransactionsController from '../traceableElementTransactions.controller';
+import { openPartNumberFindForm } from '../../../../common/partNumberFindForm/partNumberFindForm.controller';
+import { openWorkOrderFindForm } from '../../../../common/workOrderFindForm/workOrderFindForm.controller';
+import { openOperationFindForm } from '../../../../common/operationFindForm/operationFindForm.controller';
+import { openFactoryFindForm } from '../../../../common/factoryFindForm/factoryFindForm.controller';
+import { openLocationFindForm } from '../../../../common/locationFindForm/locationFindForm.controller';
+import { openWorkCenterFindForm } from '../../../../common/workCenterFind/workCenterFind.controller';
+import { openPersonApprovalGroupModal } from '../../../../common/reassigneeFindForm/reassigneeFindForm.controller';
+import { openRouteCodeFindForm } from '../../../../common/routeCodeFindForm/routeCodeFindForm.controller';
+import { openSupplierFindForm } from '../../../../common/supplierFindForm/supplierFindForm.controller';
+import { openDefectCodeFindForm } from '../../../../common/defectCodeFindForm/defectCodeFindForm.controller';
+import { openNonconformanceFindForm } from '../../../../common/nonconformanceFindForm/nonconformanceFindForm.controller';
+
 
 class traceableElementTransactionsQueryController extends traceableElementTransactionsController {
     constructor(traceableElementTransactionsQueryService, dataService, $state, traceableelementtransactionsdomain, $stateParams, $q, $scope, $timeout, $compile, shopfloorexecutiondomain) {
@@ -204,30 +216,27 @@ class traceableElementTransactionsQueryController extends traceableElementTransa
         this.initializeVariables();
     }
 
-    openPartNumberFindFormModal(){
+    openPartNumberFindFormModal(fldName){
+        this.fldName = fldName;
         openPartNumberFindForm(this, true);
     }
 
     partNumberFindFormGridClickOK(selectedRows){
         angular.element( '#partNumberQuery' ).modal( 'hide' );
         if(selectedRows && selectedRows.length > 0){
-            this.domain.queryObject.partNumber = selectedRows[0].partNumber;
+            if(this.fldName == "PN"){
+                this.domain.queryObject.partNumber = selectedRows[0].partNumber;
+                this.fldName = "";
+            }
+            else if( this.fldName == "COMP"){
+                this.domain.queryObject.component = selectedRows[0].partNumber;
+                this.fldName = "";
+            }
         }
     }
 
-    openModelNumberFindFormModal(){
-        angular.element("#modelNumberQuery").modal("show");
-        openModelNumberFindForm(this);
-    }
-
-    modelNumberFindFormGridClickOK(selectedListRow){
-        angular.element("#modelNumberQuery").modal("hide")
-        if(selectedListRow){
-            this.domain.queryObject.endUsePartModelNumber = selectedListRow.modelNumber;
-        }
-    }
-
-    openWorkOrderFindFormModal(){
+    openWorkOrderFindFormModal(fldName){
+        this.fldName = fldName;
         angular.element("#WorkOrderFind").modal("show")
         openWorkOrderFindForm(this, null, null);
     }
@@ -235,11 +244,20 @@ class traceableElementTransactionsQueryController extends traceableElementTransa
     selectWorkOrderFind(selectedListRow){
         angular.element("#WorkOrderFind").modal("hide")
         if(selectedListRow){
-            this.domain.queryObject.workOrder = selectedListRow.workOrder;
+            if(this.fldName == "WO"){
+                this.domain.queryObject.workOrder = selectedListRow.workOrder;
+                this.fldName = "";
+            }
+            else if( this.fldName == "PWO"){
+                this.domain.queryObject.prevWorkOrder = selectedListRow.workOrder;
+                this.fldName = "";
+            }
+            
         }
     }
 
-    openOperationFindFormModal(){
+    openOperationFindFormModal(fldName){
+        this.fldName = fldName;
         angular.element("#OperationFind").modal("show")
         let params ={
             appliesTo:[]
@@ -249,7 +267,14 @@ class traceableElementTransactionsQueryController extends traceableElementTransa
 
     selectOperationFind(selectedListRows){
         if(selectedListRows && selectedListRows.length > 0){
-            this.domain.queryObject.operationCode = selectedListRows[0].operationCode;
+            if(this.fldName == "OC"){
+                this.domain.queryObject.operationCode = selectedListRows[0].operationCode;
+                this.fldName = "";
+            }
+            else if( this.fldName == "NOC"){
+                this.domain.queryObject.nextOperationCode = selectedListRows[0].operationCode;
+                this.fldName = "";
+            }
         }
     }
 
@@ -265,19 +290,6 @@ class traceableElementTransactionsQueryController extends traceableElementTransa
         }
     }
 
-    openSerialAssignFindFormModal(){
-        angular.element("#serialAssignQuery").modal("show")
-        openSerialAssignFindForm(this, null, null);
-    }
-
-    serialAssignFindFormGridClickOK(selectedListRow){
-        angular.element('#serialAssignQuery').modal('hide');
-        if(selectedListRow){
-            this.domain.queryObject.internalSerialNumber = selectedListRow.serialnum;
-        }
-
-    }
-
     openProjectFindFormModal(){
         angular.element("#projectQuery").modal("show")
         openProjectFindForm(this, {}, false, false);
@@ -290,27 +302,96 @@ class traceableElementTransactionsQueryController extends traceableElementTransa
         }
     }
 
-    openContractFindFormModal(){
-        angular.element("#contractQuery").modal("show")
-        openContractFindForm(this, false);
+    openWorkCenterFindFormModal(){
+        openWorkCenterFindForm(this);
     }
 
-    contractFindFormGridClickOK(selectedRows){
-        angular.element('#contractQuery').modal("hide")
-        if(selectedRows && selectedRows.length > 0){
-            this.domain.queryObject.contract = selectedRows[0].contract;
+    workCenterFindFormGridClickOK(selectedListRow){
+        angular.element('#workCenterQuery').modal('hide');
+        if(selectedListRow){
+            this.domain.queryObject.workCenter = selectedListRow.workCenter;
         }
     }
 
-    openCustomerFindFormModal(){
-        angular.element("#customerQuery").modal("show")
-        openCustomerFindForm(this);
+    openFactoryFindFormModal(){
+        openFactoryFindForm(this, "SN", false);
     }
 
-    customerFindFormGridClickOK(selectedRows){
-        angular.element('#customerQuery').modal("hide")
+    factoryFindFormGridClickOK(selectedRows){
+        angular.element('#factoryQuery').modal("hide")
         if(selectedRows && selectedRows.length > 0){
-            this.domain.queryObject.customer = selectedRows[0].customer;
+            this.domain.queryObject.factoryCode = selectedRows[0].factoryCode;
+        }
+    }
+
+    openRouteCodeFindFormModal(){
+        angular.element("#routeCodeQuery").modal("show")
+        openRouteCodeFindForm(this);
+    }
+
+    routeCodeFindFormGridClickOK(selectedListRow){
+        angular.element('#routeCodeQuery').modal('hide');
+        if(selectedListRow){
+            this.domain.queryObject.routingTempUsed = selectedListRow.routeCode;
+            this.domain.queryObject.routingTempRev = selectedListRow.routeRev;
+        }
+    }
+
+    openSupplierFindFormModal(){
+        angular.element("#supplierQuery").modal("show");
+        openSupplierFindForm(this);
+    }
+
+    supplierFindFormGridClickOK(supplierRowData){
+        if(supplierRowData){
+            this.domain.queryObject.supplier = supplierRowData.supplierNumber;
+        }
+    }
+
+    openPersonApprovalGroupModalScreen(){
+        openPersonApprovalGroupModal(this, "LOGIN_ID", false, false)
+    }
+
+    approvalGroupClickOk(fldData){
+        if(fldData){
+            this.domain.queryObject.operator = fldData;
+        }
+    }
+
+    openDefectCodeFindFormModal(){
+        openDefectCodeFindForm(this, null, false);
+    }
+
+    defectCodeFindFormGridClickOK(selectedRows){
+        if(selectedRows && selectedRows.length > 0){
+            this.domain.queryObject.defectCode = selectedRows[0].defectCode;
+        }
+    }
+
+    openNonconformanceFindFormModal(){
+        angular.element("#nonconformanceQuery").modal("show");
+        openNonconformanceFindForm(this);
+    }
+
+    nonconformanceFindFormGridClickOK(selectedListRow){
+        if(selectedListRow && selectedListRow.ncnumber){
+            this.domain.queryObject.ncNumber = selectedListRow.ncnumber;
+        }
+    }
+
+    validateSupplierAndGetSiteCodes() {
+        if (this.domain.queryObject && this.domain.queryObject.supplier) {
+            let params = {
+                "businessUnit": this.userData.businessUnit,
+                "supplier": this.domain.queryObject.supplier
+            };
+            this.traceableElementTransactionsQueryService.validateSupplier(params).then(data => {
+                this.domain.siteCodeList = data.siteCodeList || [];
+                this.domain.queryObject.siteCode = "";
+                if (this.domain.siteCodeList && this.domain.queryObject.siteCode && this.domain.siteCodeList.indexOf(this.domain.queryObject.siteCode) < 0) {
+                    this.domain.queryObject.siteCode = "";
+                }
+            });
         }
     }
 
