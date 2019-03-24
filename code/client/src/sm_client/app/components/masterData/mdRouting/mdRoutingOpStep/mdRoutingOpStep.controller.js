@@ -1,12 +1,13 @@
-// LINT_TAG 129BA40FAF475BEBAAFEF1F7B43849BE2FE34A626159BEB5BDEACB5E88600B41
+// LINT_TAG 71C2A1628F7B4F003093D39B04A3F1174F76C5CE2E22C93B8272C70F73C07A3
 'use strict';
 import mdRoutingController from '../mdRouting.controller';
 import GridController from '../../../grid/grid.controller';
 import {gridAddRow, getGridInstance } from '../../../grid/grid.controller';
+import {openMassUpdateWorkOrder} from './massUpdateWorkOrder/massUpdateWorkOrder.controller';
 import $log from 'hlog';
 
 class mdRoutingOpStepController extends mdRoutingController {
-    constructor ( dataService, mdroutingdomain, mdroutingOpStepservice, $state, $stateParams, $q, $scope, $timeout ) {
+    constructor(dataService, mdroutingdomain, mdroutingOpStepservice, $state, $stateParams, $q, $scope, $timeout) {
         super( dataService, mdroutingdomain, mdroutingOpStepservice, $state,$stateParams, $q, $scope, $timeout );
         this.domain = mdroutingdomain;
         this.Scope = $scope;
@@ -233,6 +234,7 @@ class mdRoutingOpStepController extends mdRoutingController {
                 routeCode: this.domain.routingData.routeCode,
                 operationSteps: this.opStepListGridData
             }
+            this.oldRouteCode = angular.copy(this.domain.routingData.routeCode);
             this.dataService.saveUpdateRouting(params)
             .then(data => {
                 $log.info('routingList: ', data);
@@ -263,6 +265,9 @@ class mdRoutingOpStepController extends mdRoutingController {
 
                     this.selectedStep = this.opStepListGridData[this.selectedStepIndex];
                     this.newRec = this.selectedStepIndex;
+                    this.warningMessage = this.vari[0].DO_YOU_WANT_TO_SEARCH_FOR_AND_UPDATE_ANY_RELATED_OPEN_WORK_ORDERS_TO_INCORPORATE_THIS_CHANGE;
+                    this.continueModel = this.openMassUpdate;
+                    angular.element('#yesRoutingOpWarningModal').modal('show');
                 }
             });
         }
@@ -708,6 +713,10 @@ class mdRoutingOpStepController extends mdRoutingController {
             },                      
        ];
        return columns;
+   }
+
+   openMassUpdate() {
+        openMassUpdateWorkOrder(this, this.oldRouteCode);
    }
 
 }

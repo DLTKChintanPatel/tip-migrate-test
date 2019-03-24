@@ -1,0 +1,505 @@
+// LINT_TAG 843B1E1F1BCF6587EE57931C3EC6E71D968F347FD12350619A3AA96A28F68E93
+'use strict';
+import GridController from '../../../../grid/grid.controller';
+import {
+    getGridInstance
+} from '../../../../grid/grid.controller';
+import Enums from "../../../../common/enums";
+let childScope = {};
+let parentScope = {};
+class MassUpdateWorkOrderController {
+    constructor($stateParams, $state, $timeout, $scope, dataService, messageDialogBoxService) {
+        this.dataService = dataService
+        this.userData = this.dataService.getUser().getUserData();
+        this.vari = this.dataService.returnLanguage();
+        this.timeout = $timeout;
+        this.enums = new Enums();
+        this.messageDialogBoxService = messageDialogBoxService;
+        this.upperGridContainer = this.enums.MASS_UPDATE_WO_WORK_INSTRUCTION_GRID_CONTAINER;
+        this.lowerGridContainer = this.enums.MASS_UPDATE_WO_OPERATION_STEPS_WORK_INSTRUCTION_GRID_CONTAINER;
+        childScope = this;
+        this.specificInstruction = {};
+        this.routeCode = {};
+    }
+
+    getSpecificInstructions() {
+        let request = {
+            "operationCode": this.currentStep.operationCode,
+            "partNumber": this.currentWorkOrder.partNumber,
+            "partRevision": this.currentWorkOrder.partRevision,
+            "workOrder": this.currentStep.workOrder,
+            "stepOrder": this.currentStep.stepOrder,
+            "subStepOrder": this.currentStep.stepOrderSub,
+            "routeCode": this.currentWorkOrder.templateRouteCodeUsed,
+            "routeNumber": this.currentWorkOrder.templateRouteNumberUsed,
+            "businessUnit": this.userData.businessUnit
+        };
+
+        this.dataService.getSFEInstructionData(request).then(result => result.data)
+            .then(data => {
+                if (data.message && data.messageType == 'ERROR') {
+                    this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
+                } else if (data.instructionConcatenated) {
+                    this.instructionData = data;
+                    this.setAttachment();
+                    this.timeout(() => {
+                        this.specificInstructionText = this.instructionData.instructionConcatenated.memoText;
+                    }, 0);
+                    this.attachmentSettings.attachmentGrp = 0;
+                    this.attachmentSettings.businessUnit = this.userData.businessUnit;
+                    this.attachmentSettings.attachmentGrpList = this.instructionData.instructionConcatenated.attatchmentGrp;
+                } else {
+                    this.setAttachment();
+                    this.timeout(() => {
+                        this.specificInstructionText = "";
+                    }, 0);
+                }
+            });
+    }
+
+    setAttachment() {
+        this.attachmentSettings = {
+            "isViewOnly": true,
+            "moduleType": "SN",
+            "canInsertAttachment": false,
+            "maxAttachmentSize": 0,
+            "allowProprietary": false,
+            "canShowProprietary": false,
+            "businessUnit": "",
+            "attachmentGrp": 0,
+            "attachmentGrpList": null,
+            "viewingDoc": false
+        };
+    }
+
+    setStepOrderAttachment(grp, businessUnit) {
+        this.stepOrderAttachmentSettings = {
+            "isViewOnly": true,
+            "moduleType": "G",
+            "canInsertAttachment": false,
+            "maxAttachmentSize": 0,
+            "allowProprietary": false,
+            "canShowProprietary": false,
+            "businessUnit": businessUnit,
+            "attachmentGrp": grp,
+            "viewingDoc": false,
+        };
+    }
+
+    initialize() {
+        this.upperGridData = [];
+        this.applyOnce = false;
+        this.upperGridConfig = this.getWorkOrderGridConfig();
+        this.lowerGridData = [];
+        this.lowerGridConfig = this.getWorkOrderOperationStepsGridConfig();
+        this.upperToLowerMap = {};
+        this.mtsnToHtmlMap = {};
+        this.specificInstructionText = "";
+        this.loadWorkOrder();
+        this.setAttachment(0, this.userData.businessUnit);
+    }
+
+    getWorkOrderGridConfig() {
+        let gridConfig = new GridController().getGridDefaultConfig();
+        gridConfig.height = 300;
+        gridConfig.columns = this.getWorkOrderGridColumns(this.vari[0]);
+        gridConfig.bindingOptions = {
+            "dataSource": 'vm.results'
+        };
+        gridConfig.editing = {
+            mode: 'cell',
+            allowUpdating: true
+        };
+        // let superContentReady = gridConfig.onContentReady;
+        // gridConfig.onContentReady = (e) => {
+        //     superContentReady(e);
+        //     let select = this.upperGridData.filter(r => r.selected == true);
+        //     let deselect = this.upperGridData.filter(r => r.selected != true);
+        //     if (e.component.getSelectedRowsData().length != select) {
+        //         e.component.selectRows(select);
+        //         e.component.deselectRows(deselect);
+        //     }
+        // };
+        gridConfig.onEditingStart = (e) => {
+            if (e.data.updated == true) {
+                e.cancel = true;
+            }
+        };
+
+        gridConfig.onRowClick = (e) => {
+            this.currentWorkOrder = e.data;
+            this.loadWorkOrderStepOperations();
+        };
+        return gridConfig;
+    }
+
+    getVariMessage(msg) {
+        return this.vari[0][msg] ? this.vari[0][msg] : msg;
+    }
+
+    loadWorkOrder() {
+        let params = {
+            routeCode: this.routeCode.routeCode,
+            routeRev: this.routeCode.routeRev,
+            routeNumber: this.routeCode.routeNumber,
+            businessUnit: this.routeCode.businessUnit
+        };
+        return this.dataService.getOpenWorkOrdersForRoutingScreenMassUpdate(params).then(result => result.data)
+            .then(data => {
+                if (data.message) {
+                    this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
+                } else if (data.workOrderList && data.workOrderList.length) {
+                    this.upperGridData = data.workOrderList.map(row => {
+                        row.selected = false;
+                        row.updated = false;
+                        return row;
+                    }).sort((a, b) => a.workOrder < b.workOrder ? -1 : 1);
+                    this.lowerGridData = [];
+                    this.upperToLowerMap = {};
+                    angular.element('#massUpdateWorkOrderRoutingScreen').modal('show');
+                }
+            });
+    }
+
+    loadWorkOrderStepOperations() {
+        if (this.upperToLowerMap[this.currentWorkOrder.workOrder]) {
+            this.lowerGridData = this.upperToLowerMap[this.currentWorkOrder.workOrder];
+        } else {
+            let params = {
+                workOrder: this.currentWorkOrder.workOrder,
+                routeRev: this.currentWorkOrder.routeRev,
+                fromRoutingScreen: true,
+                businessUnit: this.userData.businessUnit
+            };
+            this.dataService.getWoOpStepRelForWorkInstrcutionMassUpdate(params).then(result => result.data)
+                .then(data => {
+                    if (data.message) {
+                        this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
+                    } else if (data.workOrderOperationStepList) {
+                        this.lowerGridData = data.workOrderOperationStepList;
+                        this.upperToLowerMap[this.currentWorkOrder.workOrder] = this.lowerGridData;
+                        this.currentStepSn = null;
+                        this.currentStep = {};
+                    }
+                    this.timeout(() => {
+                        this.specificInstructionText = "";
+                    }, 0);
+                    this.setAttachment();
+                });
+        }
+    }
+
+    refreshDataGrids() {
+        let dataGrid = getGridInstance(this.upperGridContainer);
+        dataGrid.refresh();
+        dataGrid = getGridInstance(this.lowerGridContainer);
+        dataGrid.refresh();
+    }
+
+    getWorkOrderOperationStepsGridConfig() {
+        let gridConfig = new GridController().getGridDefaultConfig();
+        gridConfig.height = 300;
+        gridConfig.columns = this.getWorkOrderOperationStepsColumns(this.vari[0]);
+        gridConfig.bindingOptions = {
+            "dataSource": 'vm.results'
+        };
+        let superContentReady = gridConfig.onContentReady;
+        gridConfig.onContentReady = (e) => {
+            superContentReady(e);
+        };
+        gridConfig.onRowClick = (e) => {
+            this.currentStepSn = e.data.stepSn;
+            this.currentStep = e.data;
+            this.getSpecificInstructions();
+        };
+        return gridConfig;
+    }
+
+    disableStepOrderNotes() {
+        return !this.currentStep || Object.keys(this.currentStep).length == 0;
+    }
+
+    stepOrderNotes() {
+        if (this.currentStepSn) {
+            this.setStepOrderAttachment(this.currentStep.stepOrderAttachmentGrp);
+            let stepSn = this.currentStep.stepSn;
+            let mtsn = this.currentStep.stepOrderMtsn;
+            let businessUnit = this.currentStep.businessUnit;
+            if (mtsn == 0 || !mtsn) {
+                this.timeout(() => {
+                    this.stepOrderNoteText = "";
+                }, 0);
+            } else if (this.mtsnToHtmlMap[mtsn]) {
+                this.timeout(() => {
+                    this.stepOrderNoteText = this.mtsnToHtmlMap[mtsn];
+                }, 0);
+            } else {
+                let params = {
+                    "moduleType": "G",
+                    "rStatus": "A",
+                    "mtsn": mtsn,
+                    "businessUnit": businessUnit
+                };
+                this.dataService.getMemo(params).then(result => result.data)
+                    .then(data => {
+                        if (data.message) {
+                            this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
+                        } else {
+                            this.mtsnToHtmlMap[mtsn] = data.memoHtml;
+                            if (this.currentStepSn == stepSn) {
+                                this.timeout(() => {
+                                    this.stepOrderNoteText = data.memoHtml;
+                                }, 0);
+                            }
+                        }
+                    });
+            }
+            angular.element('#massUpdateWorkOrderRoutingScreenStepNotes').modal('show');
+        }
+    }
+
+    getWorkOrderGridColumns(lang) {
+        let columns = [{
+                alignment: 'center',
+                dataField: 'selected',
+                caption: lang.SELECTED,
+                dataType: 'boolean',
+                allowEditing: true
+            },
+            {
+                alignment: 'center',
+                dataField: 'updated',
+                caption: lang.UPDATED,
+                allowEditing: false
+            }, {
+                alignment: 'center',
+                dataField: 'workOrder',
+                caption: lang.WORK_ORDER,
+                allowEditing: false
+            }, {
+                alignment: 'center',
+                dataField: 'partNumber',
+                caption: lang.PART_NUMBER,
+                allowEditing: false
+            }, {
+                alignment: 'center',
+                dataField: 'partRevision',
+                caption: lang.PART_REVISION,
+                allowEditing: false
+            }, {
+                alignment: 'center',
+                dataField: 'orderQty',
+                caption: lang.ORDER_QTY,
+                allowEditing: false
+            }, {
+                alignment: 'center',
+                dataField: 'workOrderStatus',
+                caption: lang.WO_STATUS,
+                allowEditing: false
+            }, {
+                alignment: 'center',
+                dataField: 'project',
+                caption: lang.PROJECT,
+                allowEditing: false
+            }, {
+                alignment: 'center',
+                dataField: 'jobdate',
+                caption: lang.DATE_RELEASED,
+                allowEditing: false
+            }, {
+                alignment: 'center',
+                dataField: 'schCompleteDate',
+                caption: lang.DATE_COMPLETE_SCHED,
+                allowEditing: false
+            }, {
+                alignment: 'center',
+                dataField: 'planner',
+                caption: lang.PLANNER,
+                allowEditing: false
+            }, {
+                alignment: 'center',
+                dataField: 'customerId',
+                caption: lang.CUSTOMER,
+                allowEditing: false
+            }, {
+                alignment: 'center',
+                dataField: 'templateRouteCodeUsed',
+                caption: lang.ROUTING_TEMPLATE_USED,
+                allowEditing: false
+            }, {
+                alignment: 'center',
+                dataField: 'templateRouteRevUsed',
+                caption: lang.ROUTE_TEMPLATE_REV,
+                allowEditing: false
+            }, {
+                alignment: 'center',
+                dataField: 'woRoutingTemplateRev',
+                caption: lang.WO_TEMPLATE_REV,
+                allowEditing: false
+            }, {
+                alignment: 'center',
+                dataField: 'productGroup',
+                caption: lang.PRODUCT_GROUP,
+                allowEditing: false
+            }, {
+                alignment: 'center',
+                dataField: 'businessUnit',
+                caption: lang.BUSINESS_UNIT,
+                allowEditing: false
+            },
+        ];
+        return columns;
+    }
+
+    getWorkOrderOperationStepsColumns(lang) {
+        let columns = [{
+                alignment: 'center',
+                dataField: 'stepOrder',
+                caption: lang.STEP_ORDER
+            },
+            {
+                alignment: 'center',
+                dataField: 'stepOrderDesc',
+                caption: lang.STEP_ORDER_DESCRIPTION
+            },
+            {
+                alignment: 'center',
+                dataField: 'stepOrderSub',
+                caption: lang.SUB_STEP_ORDER
+            },
+            {
+                alignment: 'center',
+                dataField: 'operationCode',
+                caption: lang.OPERATION_CODE
+            },
+            {
+                alignment: 'center',
+                dataField: 'operationStatus',
+                caption: lang.OPERATION_STATUS,
+                cellTemplate: function (container, options) {
+                    container[0].innerText = options.data.operationStatus;
+                    if (options.data.operationStatus == 'W') {
+                       container.addClass('tip-light-blue-background');
+                    } else if (options.data.operationStatus == 'S') {
+                        container.addClass('tip-yellow-background');
+                    } else if (options.data.operationStatus == 'C') {
+                        container.addClass('tip-green-background');
+                    }
+                }
+            },
+            {
+                alignment: 'center',
+                dataField: 'launchExternalType',
+                caption: lang.OPERATION_METHOD
+            },
+            {
+                alignment: 'center',
+                dataField: 'qtyAccepted',
+                caption: lang.ACCEPTED_QTY
+            },
+            {
+                alignment: 'center',
+                dataField: 'qtyScrap',
+                caption: lang.SCRAPPED_QTY
+            },
+            {
+                alignment: 'center',
+                dataField: 'qtyNcr',
+                caption: lang.NCR_QTY
+            },
+            {
+                alignment: 'center',
+                dataField: 'qtyMfg',
+                caption: lang.MFG_COMPLETION_QTY
+            },
+            {
+                alignment: 'center',
+                dataField: 'opControlInspection',
+                caption: lang.INSPECTION,
+                calculateCellValue: function (data) {
+                    let cellvalue = (data.opControlInspection == 'T' || data.opControlInspection == true)? true: false;
+                    return cellvalue;
+                },
+            },
+            {
+                alignment: 'center',
+                dataField: 'opControlManufacturing',
+                caption: lang.MANUFACTURING,
+                calculateCellValue: function (data) {
+                    let cellvalue = (data.opControlManufacturing == 'T' || data.opControlManufacturing == true)? true: false;
+                    return cellvalue;
+                },
+            },
+            {
+                alignment: 'center',
+                dataField: 'opControlOsp',
+                caption: lang.OSP,
+                calculateCellValue: function (data) {
+                    let cellvalue = (data.opControlOsp == 'T' || data.opControlOsp == true)? true: false;
+                    return cellvalue;
+                },
+            },
+            {
+                alignment: 'center',
+                dataField: 'opcodeRevision',
+                caption: lang.OPERATION_CODE_REVISION,
+            },
+            {
+                alignment: 'center',
+                dataField: 'preventIfPriorInComplete',
+                caption: lang.PREVENT_PROCESSING_IF_PRIOR_OPERATIONS_ARE_INCOMPLETE,
+                calculateCellValue: function (data) {
+                    let cellvalue = (data.preventIfPriorInComplete == 'T' || data.preventIfPriorInComplete == true)? true: false;
+                    return cellvalue;
+                },
+            },
+        ];
+        return columns;
+    }
+
+    isNullOrEmpty(field) {
+        if (field == '' || field == null || field == 0) {
+            return true;
+        }
+        return false;
+    }
+
+    done() {
+        if (this.applyOnce) {
+            angular.element('#massUpdateWorkOrderRoutingScreen').modal('hide');
+        } else {
+            this.messageDialogBoxService.show(this.getVariMessage('NO_CHANGES_HAVE_BEEN_APPLIED_DO_YOU_WISH_TO_CONTINUE'), this.enums.MESSAGE_DIALOG_BOX.YESNO).then(res => {
+                if (res == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                    angular.element('#massUpdateWorkOrderRoutingScreen').modal('hide');
+                }
+            });
+        }
+    }
+
+    selectAll() {
+        this.upperGridData.forEach(row => {
+            if (!row.updated) {
+                row.selected = true;
+            }
+        });
+    }
+
+    unSelectAll() {
+        this.upperGridData.forEach(row => {
+            if (!row.updated) {
+                row.selected = false;
+            }
+        });
+    }
+
+}
+
+export function openMassUpdateWorkOrder(pageScope, routeCode) {
+    parentScope = pageScope;
+    childScope.specificInstruction = {};
+    childScope.routeCode = routeCode;
+    childScope.initialize();
+    childScope.refreshDataGrids();
+}
+
+export default MassUpdateWorkOrderController;
