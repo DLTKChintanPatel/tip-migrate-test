@@ -15,7 +15,7 @@
         <div class="col-md-4 col-sm-6 col-xs-10">
             <div class="row no-gutters has-feedback">
                 <label class="ng-binding">Parent Work Order</label>
-                <input type="text" ng-model="vm.domain.currentSelectedTcmWorkOrderRecord.parentWorkOrder"
+                <input type="text" ng-model="vm.domain.currentSelectedRecord.parentWorkOrder"
                     class="form-control ng-pristine ng-valid ng-not-empty ng-touched">
                 <span
                     ng-click="(vm.domain.recordCreationInProcess && !vm.domain.headerDisable) && vm.openCustomerFindForm()"
@@ -41,7 +41,7 @@
             </div>
             <div class="row no-gutters has-feedback">
                 <label class="ng-binding">Child Work Order</label>
-                <input type="text" ng-model="vm.domain.currentSelectedTcmWorkOrderRecord.childWorkOrder"
+                <input type="text" ng-model="vm.domain.currentSelectedRecord.childWorkOrder"
                     class="form-control ng-pristine ng-valid ng-not-empty ng-touched">
                 <span
                     ng-click="(vm.domain.recordCreationInProcess && !vm.domain.headerDisable) && vm.openCustomerFindForm()"
@@ -89,7 +89,7 @@
                     ng-click="vm.createNewLoginId()"
                     ng-disabled="vm.domain.isScreenReadOnly || vm.domain.isEditMode || vm.domain.isCreatingNew || vm.domain.cantAddNewLoginId"><i
                         class="glyphicon glyphicon-plus noMargin"></i></button>
-                <button class="btn" title="Delete" ng-hide="vm.domain.showingInactiveRecords" ng-click="vm.deleteData()"
+                <button class="btn" title="Delete" ng-hide="vm.domain.showingInactiveRecords" ng-click="vm.openDeleteConfirmModal()"
                     ng-disabled="vm.domain.isScreenReadOnly || vm.domain.isEditMode || vm.domain.isCreatingNew"><i
                         class="glyphicon glyphicon-minus noMargin"></i></button>
                 <button class="btn" title="Save" ng-hide="vm.domain.showingInactiveRecords" ng-click="vm.saveData()"

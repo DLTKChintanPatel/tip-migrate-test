@@ -3,12 +3,13 @@ import $log from 'hlog';
 import ComponentController from '../components.controller';
 
 class TcmWorkOrderController extends ComponentController {
-    constructor(name, dataService, tcmWorkOrderDomain, $state, $stateParams, $q, $scope, $timeout) {
+    constructor(name, dataService, tcmWorkOrderDomain, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService) {
         super(name, dataService, $state, $q, $scope);
 
         this.Scope = $scope;
         this.dataService = dataService;
         this.domain = tcmWorkOrderDomain;
+        this.messageDialogBoxService = messageDialogBoxService;
         this.vari = this.dataService.returnLanguage();
         if (!this.vari) {
             this.initLanguage($timeout);
@@ -79,7 +80,7 @@ class TcmWorkOrderController extends ComponentController {
     }
 
     setRecord(record) {
-        this.domain.currentSelectedTcmWorkOrderRecord = record;
+        this.domain.currentSelectedRecord = record;
         this.Scope.$broadcast('TCM_WORK_ORDER_RECORD_CHANGED');
     }
 
@@ -93,40 +94,41 @@ class TcmWorkOrderController extends ComponentController {
             });
     }
 
-    reactivateSelectedRecord() {
-        let params = {
-            gCountryCode: {
-                ...this.domain.currentSelectedRecord,
-                rstatus: 'A'
-            }
-        };
+    // reactivateSelectedRecord() {
+    //     let params = {
+    //         gCountryCode: {
+    //             ...this.domain.currentSelectedRecord,
+    //             rstatus: 'A'
+    //         }
+    //     };
 
-        this.countryCodeService.deleteOrReactivateCountryCodeRecord(params).then(data => {
-            if (!data.success) {
-                let warningMessage = data.message;
-                this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
-            } else {
-                this.removeFromGrid();
-            }
-        });
-    }
+    //     this.countryCodeService.deleteOrReactivateCountryCodeRecord(params).then(data => {
+    //         if (!data.success) {
+    //             let warningMessage = data.message;
+    //             this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+    //         } else {
+    //             this.removeFromGrid();
+    //         }
+    //     });
+    // }
 
     deleteSelectedRecord() {
-        let params = {
-            gCountryCode: {
-                ...this.domain.currentSelectedRecord,
-                rstatus: 'I'
-            }
-        };
+        // let params = {
+        //     gCountryCode: {
+        //         ...this.domain.currentSelectedRecord,
+        //         rstatus: 'I'
+        //     }
+        // };
 
-        this.countryCodeService.deleteOrReactivateCountryCodeRecord(params).then(data => {
-            if (!data.success) {
-                let warningMessage = data.message;
-                this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
-            } else {
-                this.removeFromGrid();
-            }
-        });
+        // this.countryCodeService.deleteOrReactivateCountryCodeRecord(params).then(data => {
+        //     if (!data.success) {
+        //         let warningMessage = data.message;
+        //         this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+        //     } else {
+        //         this.removeFromGrid();
+        //     }
+        // });
+        this.removeFromGrid();
     }
 
     removeFromGrid() {

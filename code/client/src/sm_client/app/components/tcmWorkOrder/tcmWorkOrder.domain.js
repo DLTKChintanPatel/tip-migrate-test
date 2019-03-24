@@ -9,17 +9,25 @@ class tcmWorkOrderDomain {
     }
 
     initializeDomain() {
-        this.currentSelectedTcmWorkOrderRecord = {
+        this.currentSelectedRecord = {
             parentWorkOrder: "",
             childWorkOrder: ""
         }
-        this.tcmWorkOrderGridData = [
-            {'parent': 'Parent 1', 'child': 'Child 1'},
-            {'parent': 'Parent 2', 'child': 'Child 2'}
+        this.originalGridData = [
+            {
+                'parent': 'Parent 1', 'child': 'Child 1', 'part_number': 'part1', 'desc': 'Description 1', 'order_quantity': 100,
+                'date_released': new Date(), 'date_scheduled': new Date()
+            },
+            {
+                'parent': 'Parent 2', 'child': 'Child 2', 'part_number': 'part2', 'desc': 'Description 2', 'order_quantity': 200,     'date_released': new Date(), 'date_scheduled': new Date()
+            },
+            {
+                'parent': 'Parent 3', 'child': 'Child 3', 'part_number': 'part3', 'desc': 'Description 3', 'order_quantity': 300,     'date_released': new Date(), 'date_scheduled': new Date()
+            }
         ];
         this.firstLoad = true;
         this.currentRecordIndex = 0;
-        this.currentSelectedTcmWorkOrderRecord = {};
+        this.currentSelectedRecord = {};
         this.currentTcmWorkOrderGridResults = [];
         this.saveDataDisable = true;
         this.isDataModified = false;
@@ -35,11 +43,11 @@ class tcmWorkOrderDomain {
       }
 
     clearParentWorkOrder() {
-        this.currentSelectedTcmWorkOrderRecord.parentWorkOrder = "";
+        this.currentSelectedRecord.parentWorkOrder = "";
     }
 
     clearChildWorkOrder() {
-        this.currentSelectedTcmWorkOrderRecord.childWorkOrder = "";
+        this.currentSelectedRecord.childWorkOrder = "";
     }
 
     static factory() {

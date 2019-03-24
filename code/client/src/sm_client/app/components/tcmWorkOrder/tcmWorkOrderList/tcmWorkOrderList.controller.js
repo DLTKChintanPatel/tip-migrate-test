@@ -14,32 +14,38 @@ import {
 
 class tcmWorkOrderListController extends tcmWorkOrderController {
     constructor(dataService, tcmWorkOrderDomain, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService) {
-        super('tcmWorkOrderList', dataService, tcmWorkOrderDomain, $state, $stateParams, $q, $scope, $timeout);
+        super('tcmWorkOrderList', dataService, tcmWorkOrderDomain, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService);
 
         this.dataService = dataService;
         this.domain = tcmWorkOrderDomain;
         this.Scope = $scope;
+        this.tcmWorkOrderGridData = [];
 
         let self = this;
 
         this.loadData();
 
         this.Scope.$on('TCM_WORK_ORDER_RECORD_CHANGED', function(evt, arg) {
+            self.loadData();
             self.changeSelectedRow();
         });
     }
 
     changeSelectedRow() {
         let dataGrid = getGridInstance(this.tcmWorkOrderGridContainer);
-        dataGrid.selectRows(this.domain.currentSelectedTcmWorkOrderRecord, false);
+        dataGrid.selectRows(this.domain.currentSelectedRecord, false);
     }
 
     loadData() {
-        this.tcmWorkOrderGridData = this.domain.tcmWorkOrderGridData;
+        if (this.domain.originalGridData) {
+            this.tcmWorkOrderGridData = this.domain.originalGridData;
+        } else {
+            this.tcmWorkOrderGridData = this.domain.originalGridData;
+        }
         this.domain.firstLoad = true;
         this.tcmWorkOrderGridConfig = this.listGetGridConfig(this);
         this.mapSource = new DevExpress.data.DataSource({
-            store: this.domain.tcmWorkOrderGridData.slice(),
+            store: this.domain.originalGridData.slice(),
             paginate: false
         });
     }
@@ -57,6 +63,31 @@ class tcmWorkOrderListController extends tcmWorkOrderController {
                                 dataField: 'child',
                                 caption: 'Child Work Order'
                             },
+                            {
+                                alignment: 'center',
+                                dataField: 'desc',
+                                caption: 'Description'
+                            },
+                            {
+                                alignment: 'center',
+                                dataField: 'part_number',
+                                caption: 'Part Number'
+                            },
+                            {
+                                alignment: 'center',
+                                dataField: 'order_quantity',
+                                caption: 'Order Quantity'
+                            },
+                            {
+                                alignment: 'center',
+                                dataField: 'date_released',
+                                caption: 'Date Released'
+                            },
+                            {
+                                alignment: 'center',
+                                dataField: 'date_scheduled',
+                                caption: 'Date Scheduled'
+                            }
                             ];
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
@@ -77,18 +108,18 @@ class tcmWorkOrderListController extends tcmWorkOrderController {
             let dataGrid = getGridInstance(self.tcmWorkOrderGridContainer);
             $log.info('tcm datagrid', dataGrid);
 
-            if (this.domain.tcmWorkOrderGridData.length > 0) {
+            if (this.domain.originalGridData.length > 0) {
                 let filter = dataGrid.getCombinedFilter();
                 $log.info('filter', filter);
                 let sortOptions = dataGrid.getDataSource() ? dataGrid.getDataSource().sort() : null;
 
-                let lastSelectedRow = self.domain.currentSelectedTcmWorkOrderRecord;
+                let lastSelectedRow = self.domain.currentSelectedRecord;
                 let keys = dataGrid.getSelectedRowKeys();
                 if (keys.length == 0 && (lastSelectedRow == null || angular.equals(lastSelectedRow, {}))) {
                     e.component.selectRowsByIndexes(0);
                     self.tcmWorkOrderRowData = e.component.getSelectedRowsData(0)[0];
                     if (self.tcmWorkOrderRowData) {
-                        this.domain.currentSelectedTcmWorkOrderRecord = self.tcmWorkOrderRowData;
+                        this.domain.currentSelectedRecord = self.tcmWorkOrderRowData;
                     }
                 } else if (lastSelectedRow) {
                     this.changeSelectedRow();
@@ -122,7 +153,7 @@ class tcmWorkOrderListController extends tcmWorkOrderController {
 
         gridConfig.onRowClick = (e) => {
             $log.info('onRowClick', e);
-            this.domain.currentSelectedTcmWorkOrderRecord = e.data
+            this.domain.currentSelectedRecord = e.data
             this.domain.currentRecordIndex = this.domain.currentTcmWorkOrderGridResults.indexOf(e.data);
             console.log(this.domain);
         }
