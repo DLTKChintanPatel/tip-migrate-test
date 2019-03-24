@@ -1,4 +1,4 @@
-// LINT_TAG 4FD3703DD5F019E9CF50FE9E617AD8A2054F74E39A176702F12E1806AD69EAB8
+// LINT_TAG 2AB64BB25195C7FF3F0FA01BE38C42551245F2E0BFBBADFDEBDF3AC4604ADD61
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -6945,6 +6945,10 @@ class DataService {
 
     getWoOpStepRelForWorkInstrcutionMassUpdate(params) {
         return this.doPut('getWoOpStepRelForWorkInstrcutionMassUpdate', params);
+    }
+
+    getRouteOpStepRelForWorkInstrcutionMassUpdate(params) {
+        return this.doPut('getRouteOpStepRelForWorkInstrcutionMassUpdate', params);
     }
 
     static factory($q, $http, restService) {

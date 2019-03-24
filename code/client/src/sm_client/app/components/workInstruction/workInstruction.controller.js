@@ -1,4 +1,4 @@
-// LINT_TAG D9A88D4D77408B0DC899406AEA0414846EE3EA591879F7CC66D3380557E9E635
+// LINT_TAG 410B7A9CFBB292B8C13F61348218C1F9B355FFBB32AB9DBEBA94CEE3041B28A0
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -8,6 +8,9 @@ import { openPartNumberFindForm } from '../common/partNumberFindForm/partNumberF
 import {
     openMassUpdateWorkOrder
 } from './workInstructionModals/massUpdateWorkOrder/massUpdateWorkOrder.controller';
+import {
+    openMassUpdateRoute
+} from './workInstructionModals/massUpdateRoute/massUpdateRoute.controller';
 
 class WorkInstructionController extends ComponentController {
     constructor ( dataService, workinstructiondomain, workInstructionService, $state, $stateParams, $q, $scope, $timeout, tcDetailService ) {
@@ -308,7 +311,15 @@ class WorkInstructionController extends ComponentController {
     massUpdate() {
         if (this.domain.workInstructions.queryType == 'workOrder') {
             openMassUpdateWorkOrder(this, this.domain.workInstructions.specificInstructionsHeader);
+        } else if (this.domain.workInstructions.queryType == 'routing') {
+            openRouteCodeFindForm(this, true, true);
+            angular.element('#routeCodeQuery').modal('show');
         }
+    }
+
+    routeCodeFindFormGridMultipleClickOK(data) {
+        angular.element('#routeCodeQuery').modal('hide');
+        openMassUpdateRoute(this, this.domain.workInstructions.specificInstructionsHeader, data);
     }
 }
 
