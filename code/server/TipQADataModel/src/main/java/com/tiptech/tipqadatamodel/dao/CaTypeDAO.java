@@ -1,4 +1,4 @@
-// LINT_TAG 1EEC0C3D5B1755BE4FB57808568E24F39D150D93EDDF438C6BFBCB936947561D
+// LINT_TAG 6A5C0501045DB493FEC7EA60694F39E0717E7D9C6CE8DC7AD1C24BC25BD20E10
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -215,9 +215,9 @@ public class CaTypeDAO {
     public Boolean deleteCaTypeRecord(String type, String businessUnit) {
         StringBuilder sb = new StringBuilder(2048);
         sb.append("DELETE \n");
-        sb.append("FROM CA_TYPE CA_TYPE \n");
-        sb.append("WHERE CA_TYPE.TYPE = :type \n");
-        sb.append("AND CA_TYPE.BUSINESS_UNIT = :businessUnit \n");
+        sb.append("FROM CA_TYPE \n");
+        sb.append("WHERE TYPE = :type \n");
+        sb.append("AND BUSINESS_UNIT = :businessUnit \n");
 
         Session session = sessionFactory.getCurrentSession();
         NativeQuery query = session.createNativeQuery(sb.toString());

@@ -1,4 +1,4 @@
-// LINT_TAG EC0ABB5D06B0FBB492294598AEE4BF4022B5B05FFEAEB5E4AA21EDC86E91D696
+// LINT_TAG ACCE3E3B43D5A189487547DC412B98CB8152408225B0D001B470BB73C1C5DA5A
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.AcGtAccess;
@@ -44,8 +44,10 @@ import java.util.stream.Collectors;
 import javax.persistence.NoResultException;
 import javax.persistence.criteria.CriteriaBuilder;
 import javax.persistence.criteria.CriteriaQuery;
+import javax.persistence.criteria.Join;
 import javax.persistence.criteria.Predicate;
 import javax.persistence.criteria.Root;
+import javax.persistence.criteria.JoinType;
 import org.hibernate.Criteria;
 import org.hibernate.SQLQuery;
 import org.hibernate.Session;
@@ -188,6 +190,30 @@ public class SecurityDAO extends BaseDAO {
         query.setParameter("LOGINID", loginId);
         query.setParameter("BUSINESS_UNIT", businessUnit);
         List securityGroups = query.list();
+
+//        CriteriaBuilder builder = session.getCriteriaBuilder();
+//        CriteriaQuery<AcSecurityGroup> criteria = builder.createQuery(AcSecurityGroup.class);
+//
+//        Root<AcSecurityGroup> root = criteria.from(AcSecurityGroup.class);
+//
+//        Join<AcSecurityGroup, AcIdSecgrpRel> tjoin = root.join("tjoin", JoinType.INNER);
+//        tjoin.on(
+//            builder.and(
+//                builder.equal(tjoin.get("SECURITY_GROUP"), root.get("SECURITY_GROUP")),
+//                builder.equal(tjoin.get("BUSINESS_UNIT"), root.get("BUSINESS_UNIT"))
+//            )
+//        );
+//
+//        final List<Predicate> predicates = new ArrayList<>();
+//
+//        predicates.add(builder.equal(root.get("businessUnit"), businessUnit));
+//        predicates.add(builder.equal(root.get("RStatus"), "A"));
+//        predicates.add(builder.equal(tjoin.get("loginid"), loginId));
+//
+//        criteria.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
+//        
+//        List<AcSecurityGroup> securityGroups = session.createQuery(criteria).getResultList();
+
         return securityGroups;
     }
 

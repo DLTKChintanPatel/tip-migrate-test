@@ -1,4 +1,4 @@
-// LINT_TAG A23BACF5CFA82E47E796D25BD416F016D537BCCB0F6EC0D1FCF77D65B00DA947
+// LINT_TAG A0BC3B73A133A68150D5100DCA293388BDDFEBCC4EC9BD44E3A3CCFF2ACB76A2
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -25,7 +25,7 @@ import com.tiptech.tipqadatamodel.dto.InterfaceProfileRequestDTO;
 import com.tiptech.tipqadatamodel.dto.InterfaceProfileToBuDTO;
 import com.tiptech.tipqadatamodel.dto.MrpTypesResponseDTO;
 import com.tiptech.tipqadatamodel.dto.MrpVersionsResponseDTO;
-//import com.tiptech.tipqadatamodel.util.StringHelper;
+import com.tiptech.tipqadatamodel.util.EnumTypes;
 import java.io.IOException;
 import java.sql.Connection;
 import java.sql.DriverManager;
@@ -134,6 +134,7 @@ public class InterfaceService {
             connection = getDbConnection(request);
             if (connection.isValid(0)) {
                 response.setMessage("Connection test passed!");
+                response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
             }
         }
         catch (Exception e) {
@@ -155,9 +156,10 @@ public class InterfaceService {
 //        String dat = "{\"TInterfaceAgentOptions.Data\":{\"OverwriteSettings\":\"test\",\"ScheduleInterval\":\"6:01:00:00PM\",\"ScheduleType\":\"Weekly\",\"LogFileSize\":1,\"AdminLoginId\":\"mob\",\"ErrorLoggingName\":\"All Msgs\"}}";
         
 //        for (AgentInfoDTO agentInfo : agentsInfo) {
-//            InterfaceAgentOptions interfaceAgentOptions;
+//            AgentOptions agentOptions;
 //            if (!StringHelper.isNullorEmpty(agentInfo.getAgentOptions())) {  //
 //                ObjectMapper mapper = new ObjectMapper();
+//                
 //                mapper.setPropertyNamingStrategy(new PropertyNamingStrategy.PascalCaseStrategy() {
 //                    @Override
 //                    public String nameForGetterMethod(final MapperConfig<?> config, final AnnotatedMethod method, final String defaultName) {
@@ -168,7 +170,10 @@ public class InterfaceService {
 //                        return super.nameForGetterMethod(config, method, defaultName);
 //                    }
 //                });
-//                interfaceAgentOptions = mapper.readValue(agentInfo.getAgentOptions(), InterfaceAgentOptions.class);            
+                
+//                agentOptions = mapper.readValue(agentInfo.getAgentOptions(), AgentOptions.class);
+//                agentInfo.seta
+//                
 //                logger.debug("OverwriteSettings=" + interfaceAgentOptions.agentConfig.overwriteSettings);
 //                logger.debug("scheduleType=" + interfaceAgentOptions.agentConfig.scheduleType);
 //                logger.debug("scheduleInterval=" + interfaceAgentOptions.agentConfig.scheduleInterval);
