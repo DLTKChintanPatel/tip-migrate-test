@@ -1,3 +1,4 @@
+// LINT_TAG C5C34D665B6EE0751C38ADCC70FC80D55D88713FFBE6F6B5D7FC82B936C6F8EE
 'use strict';
 import $log from 'hlog';
 
@@ -48,6 +49,16 @@ class SpecificInstructionListService {
                 alignment: 'center',
                 dataField: 'specInstRev',
                 caption: lang.REVISION
+            },
+            {            
+                alignment: 'center',
+                dataField: 'routeCode',
+                caption: lang.ROUTE_CODE
+            },
+            {            
+                alignment: 'center',
+                dataField: 'routeNumber',
+                caption: lang.ROUTING_NUMBER
             },
             {            
                 alignment: 'center',

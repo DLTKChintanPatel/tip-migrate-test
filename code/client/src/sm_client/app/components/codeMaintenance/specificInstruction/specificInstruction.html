@@ -55,6 +55,18 @@
             </div>
         </div>
     </div>
+    <div class="row margin-btn-rows">
+        <div class="col-md-4 col-sm-4">
+            <div class="equal-margin has-feedback" >
+                <label>{{ vm.vari[0].ROUTE_CODE}}</label>
+                <input type="text" id="specificInstructionRouteCodeTextField" maxlength="32" ng-change="vm.domain.dataModified()" capitalize="true" ng-model="vm.domain.currentSelectedSpecificInstructionRecord.routeCode" class="form-control" ng-readonly="!vm.domain.isCreatingNewSpecificInstruction">
+            </div>
+        </div>
+        <div class="col-md-4 col-sm-4">
+            <label>{{ vm.vari[0].ROUTING_NUMBER}}</label>
+            <input type="number" ng-change="vm.domain.dataModified()" ng-model="vm.domain.currentSelectedSpecificInstructionRecord.routeNumber" class="form-control" ng-readonly="!vm.domain.isCreatingNewSpecificInstruction">
+        </div>
+    </div>
 </div>
 
 <!-- Tabs -->
