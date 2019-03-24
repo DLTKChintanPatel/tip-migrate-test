@@ -1,4 +1,4 @@
-// LINT_TAG E72758FE3435CD0D3F09D4B55806AABC35F39302342B9FAE6C5F0E6E4F4C1DCC
+// LINT_TAG 46F9CB7E3202B3ABE86BDCBDA1854D3E33CDA8FEAD8330D9C2DCEBC079E75FFF
 'use strict';
 import $log from 'hlog';
 import { openAlternatePartFindForm } from '../../common/alternatePartFindForm/alternatePartFindForm.controller';
@@ -3466,6 +3466,7 @@ class NcIdentificationController extends NonconformanceController {
     }
 
     populateNcSerialMaster(gridData) {
+        this.serialMasterList = [];
         for (let i = 0; i < gridData.length; i++) {
             this.createAndUpdateNcSerialMasterList(
                 gridData[i].serialNumber, 

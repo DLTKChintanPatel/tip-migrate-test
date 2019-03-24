@@ -1,4 +1,4 @@
-// LINT_TAG 57D553FCC9E364B0EDA18F7FCAA9480520B106809C9AC3704206085BDD6D2C9C
+// LINT_TAG 173F0CFDA027BE81A9789C4C12FB69B978340970DE76CAA5A5CAF0F10C009DB8
 'use strict';
 import $log from 'hlog';
 import CorrectiveActionController from '../correctiveAction.controller';
@@ -839,6 +839,7 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
     saveData ( cleanup ) {
         return new Promise((resolve, reject) => {
             if (this.validateRequiredFields()) {
+                this.saveCustomElementsData(this.caLineItem.caLetter);
                 let caLineList = angular.copy(this.caData.calineCaCo);
                 for (var i = 0; i < caLineList.length; i++) {
                     caLineList[i].actionDueDate = this.dateToFrmtDate(caLineList[i].actionDueDate);
@@ -938,6 +939,7 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
     updateViews () {
         $log.info( 'updateViews' );
         this.caLineItemOrig = jQuery.extend( true, {}, this.caLineItem );
+        this.loadCustomElementsData(this.caLineItem.caLetter);
         this.activateTaskPlanning();
         this.formatDate();
         this.populateCodes();

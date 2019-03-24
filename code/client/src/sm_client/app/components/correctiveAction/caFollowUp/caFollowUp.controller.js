@@ -1,4 +1,4 @@
-// LINT_TAG 2623ED2DE355DBE2C5C07435F573106FD005C5E341CA0129E0A98A84FE1902D0
+// LINT_TAG 994A80A347670A50F44B8F013CBED1052442F28EA9F8ECF2ED27F04C9213B27F
 'use strict';
 import $log from 'hlog';
 import CorrectiveActionController from '../correctiveAction.controller';
@@ -645,6 +645,7 @@ class CaFollowUpController extends CorrectiveActionController {
     updateViews () {
         $log.info( 'updateViews' );
         this.caRecordOrig = jQuery.extend( true, {}, this.caRecord );
+        this.loadCustomElementsData();
         this.followupAttachSettings.attachmentGrp = this.caRecord.attachGrpFlw;
         this.effectivenessAttachSettings.attachmentGrp = this.caRecord.effectAttachmentGrp;
         this.formatDatesUX( this.caRecord );
@@ -723,6 +724,7 @@ class CaFollowUpController extends CorrectiveActionController {
 
     saveData ( cleanup ) {
         if ( this.validateRequiredFields() ) {
+            this.saveCustomElementsData();
             let coRecordParams = {};
             coRecordParams.correct = angular.copy( this.caRecord );
             this.formatDatesDB ( coRecordParams.correct );

@@ -1,4 +1,4 @@
-// LINT_TAG 335DA66CEAF63325978A7567C6EED8026017468896ED14CE30D319AA8ACE14E7
+// LINT_TAG 887CD6797346373140C9E4A36B34C89273581337A29F5802E9A9778DB13EB117
 'use strict';
 import $log from 'hlog';
 import CorrectiveActionController from '../correctiveAction.controller';
@@ -330,6 +330,7 @@ class CaClosureController extends CorrectiveActionController {
     }
 
     saveData ( cleanup ) {
+        this.saveCustomElementsData(this.caLineItem.caLetter);
         let caClosureList = angular.copy( this.caData.caClosure );
         for ( var i = 0; i < caClosureList.length; i++ ) {
             caClosureList[i].revisedDate = this.dateToFrmtDate( caClosureList[i].revisedDate );
@@ -429,6 +430,7 @@ class CaClosureController extends CorrectiveActionController {
     updateViews () {
         $log.info( 'updateViews' );
         this.caLineItemOrig = jQuery.extend( true, {}, this.caLineItem );
+        this.loadCustomElementsData(this.caLineItem.caLetter);
         this.closureAttachSettings.attachmentGrp = this.caLineItem.attachmentGrp;
         this.resetMemoTextFlags();
         this.loadMemoTextForLetter();

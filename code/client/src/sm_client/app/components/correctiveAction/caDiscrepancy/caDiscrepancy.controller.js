@@ -1,4 +1,4 @@
-// LINT_TAG 9C6C13218E4CE43C5E05196A4F915D8B84D06AE5A3AEFCDA646835DD1900C019
+// LINT_TAG 84A8D904D77E564969F5A50E00D6C4E1B84054E3DE301B344CFC971619837E3C
 
 'use strict';
 import $log from 'hlog';
@@ -763,6 +763,8 @@ class caDiscrepancyController extends CorrectiveActionController {
     }
 
     saveData ( cleanup ) {
+        this.saveCustomElementsData(this.caLineItem.caLetter);
+
         let calineDList = angular.copy( this.caDiscrepancyData.calineD );
         for ( var i = 0; i < calineDList.length; i++ ) {
             calineDList[i].dateContainmentDue = this.dateToFrmtDate( calineDList[i].dateContainmentDue );
@@ -995,6 +997,7 @@ class caDiscrepancyController extends CorrectiveActionController {
     updateViews () {
         $log.info( 'updateViews' );
         this.caLineItemOrig = jQuery.extend( true, {}, this.caLineItem );
+        this.loadCustomElementsData(this.caLineItem.caLetter);
         this.forcedProcessCode();
         this.formatDate();
         this.populateCodes();
