@@ -1,4 +1,4 @@
-// LINT_TAG B9DD5CF8A5A1EDC49353AAA5A35E2DCD7638F6569294779BEB3998C1F44D260B
+// LINT_TAG 4F40C1482921DE6A7B174241684043E5426C4A55B7BC410A0DCFCF9D230C346B
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
@@ -23,6 +23,15 @@ public class GDmCustomerRel extends DomainBase {
     @JsonSerialize(using=JsonDateSerializer.class)
     @JsonDeserialize(using=JsonDateDeserializer.class)
     private Date dateModified;
+    private String customer;
+
+    public String getCustomer() {
+        return customer;
+    }
+
+    public void setCustomer(String customer) {
+        this.customer = customer;
+    }
 
     public GDmCustomerRel() {
     }
