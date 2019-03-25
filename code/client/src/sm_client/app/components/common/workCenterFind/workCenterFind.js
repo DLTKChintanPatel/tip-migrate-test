@@ -10,9 +10,9 @@ import workCenterFindComponent from './workCenterFind.component';
 // import TipAdminUIDrawer from '../common/adminUiDrawer/adminUiDrawer';
 // import TipqaUi from '../common/tipqaUi/tipqaUi';
 
-let workCenterFindModule = angular.module( 'workcenterfind', [
+let workCenterFindModule = angular.module('workcenterfindform', [
     'ui.router', 'ui.bootstrap', 'app.common', 'ui.sortable', 'attachmentBar', 'documentBar'
 ])
-.directive('tipworkcenterfind', workCenterFindComponent);
+    .directive('tipworkcenterfindform', workCenterFindComponent);
 
 export default workCenterFindModule;

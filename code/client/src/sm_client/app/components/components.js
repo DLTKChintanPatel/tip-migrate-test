@@ -159,6 +159,7 @@ import './workOrderTraveller/workOrderTraveller';
 import './configurationInterface/configurationInterface';
 //import approvalGroup from './codeMaintenance/approvalGroup/approvalGroup';
 import recordToolUsage from './gageAndTool/process/transactions/recordToolUsage/recordToolUsage';
+import issuedToUpdate from './gageAndTool/process/transactions/issuedToUpdate/issuedToUpdate';
 
 export default angular.module('app.components', [
     'app.nonconformance',
@@ -309,6 +310,7 @@ export default angular.module('app.components', [
     'app.snprocreporttype',
     'app.traceelementstatus',
     'app.internalcustserialnumrel',
-    recordToolUsage.name
+    recordToolUsage.name,
+    issuedToUpdate.name
 ])
     .controller('ComponentController', ComponentController);
