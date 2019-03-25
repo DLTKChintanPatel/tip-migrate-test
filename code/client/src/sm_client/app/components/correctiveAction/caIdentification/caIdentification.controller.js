@@ -33,7 +33,19 @@ class CaIdentificationController extends CorrectiveActionController {
         this.location = $location;
         this.caIdentificationService = caIdentificationService;
         this.messageDialogBoxService = messageDialogBoxService;
-        this.casn = $stateParams.casn;
+
+        //if redirected from a ca-link
+        let url = new URL(window.location.href);
+        if (url.searchParams.get("casn"))  {
+            let casn = url.searchParams.get("casn");
+            if (casn) {
+                this.casn = casn;
+            }
+        } 
+        else {
+            this.casn = $stateParams.casn;
+        } 
+
         this.domain.caReturnState = $stateParams.caReturnState;
         this.isFromCaUIConfig = false;
         this.continueWithoutSaving = false;
