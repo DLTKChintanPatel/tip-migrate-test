@@ -475,6 +475,9 @@ public class NonconformanceService {
     public NcSerialCreateListResponseDTO getNcSerialCreate(NonconformanceGetRequestDTO req) {
         NcSerialCreateListResponseDTO ncSerialCreateListResponse = new NcSerialCreateListResponseDTO();
         List<NcSerialCreateDTO> serialCreates = getSerialCreates(req.getNcsn(), req.getBusinessUnit());
+        List<NcSerialMaster> ncSerialMasterList = nonconformanceDAO.getNcSerialMasters(req.getNcsn(), req.getBusinessUnit());
+        
+        ncSerialCreateListResponse.setNcSerialMasterList(ncSerialMasterList);
         ncSerialCreateListResponse.setNcSerialCreateList(serialCreates);
         return ncSerialCreateListResponse;
     }
