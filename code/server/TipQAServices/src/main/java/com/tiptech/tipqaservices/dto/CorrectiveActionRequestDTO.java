@@ -1,4 +1,4 @@
-// LINT_TAG EA9FA1CF0C1497F5657C392864D58AA7408A9702F4EB66B0EEF739700BD9BE00
+// LINT_TAG E6480E94CFBA44590D4A237E8FF46C9D2FDD082C2971C8EB4E598AE587C8C711
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -18,24 +18,10 @@ public class CorrectiveActionRequestDTO {
     private String caType;
     private String supplierNumber;
     private String siteCode;
-    private Boolean isCaViewOnly;
+    private boolean isCaViewOnly;
     private String loginId;
 
-    public CorrectiveActionRequestDTO() {
-    }
-
-    public CorrectiveActionRequestDTO(String businessUnit, long casn, long typeRev, String caType, String supplierNumber, String siteCode, Boolean isCaViewOnly, String loginId) {
-        this.businessUnit = businessUnit;
-        this.casn = casn;
-        this.typeRev = typeRev;
-        this.caType = caType;
-        this.supplierNumber = supplierNumber;
-        this.siteCode = siteCode;
-        this.isCaViewOnly = isCaViewOnly;
-        this.loginId = loginId;
-    }
-
-    public String getSiteCode() {
+        public String getSiteCode() {
         return siteCode;
     }
 
@@ -83,11 +69,11 @@ public class CorrectiveActionRequestDTO {
         this.businessUnit = businessUnit;
     }
 
-    public Boolean getIsCaViewOnly() {
+    public boolean getIsCaViewOnly() {
         return isCaViewOnly;
     }
 
-    public void setIsCaViewOnly(Boolean isCaViewOnly) {
+    public void setIsCaViewOnly(boolean isCaViewOnly) {
         this.isCaViewOnly = isCaViewOnly;
     }
 
