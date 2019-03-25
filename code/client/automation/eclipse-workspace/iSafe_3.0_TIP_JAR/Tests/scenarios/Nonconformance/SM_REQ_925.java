@@ -72,7 +72,7 @@ public class SM_REQ_925  extends ApplicationKeywords {
 		nonConformance.selectDropdownValueinNonconformance("disposition",dropdownval);
 		nonConformance.selectDropdownValueinNonconformance("processCode",updatedProcesscode);						 
 		clickOnConfigurationButton("Save", "ncPageContainer");	
-		nonConformance.VerifyProcessCode("processCode",updatedProcesscode,tabnme1,tabnme2);
+		//nonConformance.VerifyProcessCode("processCode",updatedProcesscode,tabnme1,tabnme2);
 
 		waitTime(5);	
 		nonConformance.verifyUserCanEditinWPDStatus("Status",swpd);
@@ -83,14 +83,14 @@ public class SM_REQ_925  extends ApplicationKeywords {
 		nonConformance.selectDropdownValueinNonconformance("processCode",processcode);	
 		clickOnConfigurationButton("Save", "ncPageContainer");
 		waitTime(2);	
-		nonConformance.VerifyProcessCode("processCode",processcode,tabnme1,tabnme2);	
+		//nonConformance.VerifyProcessCode("processCode",processcode,tabnme1,tabnme2);	
 		clickOnButton("Process");
 		clickOnButton("Process");
 		waitTime(7);	
 		nonConformance.selectDropdownValueinNonconformance("processCode",updatedProcesscode);
 		clickOnConfigurationButton("Save", "ncPageContainer");
 		nonConformance.verifyUserCanEditinWPDStatus("Status",status);
-		nonConformance.VerifyProcessCode("processCode",updatedProcesscode,tabnme1,tabnme2);						    
+		//nonConformance.VerifyProcessCode("processCode",updatedProcesscode,tabnme1,tabnme2);						    
 		if (nonConformance.testFailure || obj.testFailure) {
 			this.testFailure = true;
 		}
@@ -98,5 +98,34 @@ public class SM_REQ_925  extends ApplicationKeywords {
 
 	}
 
+	public void login() {
+
+
+		try {
+			login_logout = new Login_Logout(obj);
+			login_logout.Login(getConfigProperty("UserName"), getConfigProperty("Password"));
+			if (login_logout.testFailure) {
+				this.testFailure = true;
+			}
+		} catch (Exception e) {
+			testStepFailed("Login functionality failed.ERROR :" + e.getMessage());
+			e.printStackTrace();
+		}
+
+	}
+
+	public void logout() {
+		try {
+			login_logout = new Login_Logout(obj);
+			login_logout.logout();
+			if (login_logout.testFailure) {
+				this.testFailure = true;
+			}
+		} catch (Exception e) {
+			testStepFailed("Logout functionality failed. ERROR :" + e.getMessage());
+			e.printStackTrace();
+		}
+
+}
 
 }

@@ -76,7 +76,7 @@ public class SM_REQ_945 extends ApplicationKeywords {
 		clickOnButton("Process");
 		waitTime(5);
 		nonConformance.verifyUserCanEditinWPDStatus("Status",wca);
-		nonConformance.VerifyProcessCode("caCode",causecode);
+		//nonConformance.VerifyProcessCode("caCode",causecode);
 		
 		
 		

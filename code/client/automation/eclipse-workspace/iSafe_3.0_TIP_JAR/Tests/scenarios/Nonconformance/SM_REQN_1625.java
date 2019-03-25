@@ -91,14 +91,14 @@ public class SM_REQN_1625 extends ApplicationKeywords {
 		// nonConformance.selectDropdownValueinNonconformance("disposition",dropdownval);				 
 		clickOnConfigurationButton("Save", "ncPageContainer");				 
 		waitTime(5);	
-		nonConformance.VerifyProcessCode("processCode",processcode,tabnme1,tabnme2);	
+		//nonConformance.VerifyProcessCode("processCode",processcode,tabnme1,tabnme2);	
 		clickOnButton("Process");
 
 		waitTime(7);					
 
 		//  nonConformance.selectDropdownValueinNonconformance("disposition",dropdownval);
 		//	nonConformance.VerifyProcessCode("processCode",processcode);
-		nonConformance.VerifyProcessCode("processCode",processcode,tabnme1,tabnme2);	
+		//nonConformance.VerifyProcessCode("processCode",processcode,tabnme1,tabnme2);	
 
 		clickOnButton("Process");
 		clickOnButton("Process");
@@ -108,7 +108,7 @@ public class SM_REQN_1625 extends ApplicationKeywords {
 		clickOnConfigurationButton("Save", "ncPageContainer");
 
 		// nonConformance.VerifyProcessCode("processCode",processcode);	
-		nonConformance.VerifyProcessCode("processCode",updatedProcesscode,tabnme1,tabnme2);	
+		//nonConformance.VerifyProcessCode("processCode",updatedProcesscode,tabnme1,tabnme2);	
 
 
 

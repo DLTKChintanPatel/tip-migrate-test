@@ -83,12 +83,12 @@ public class SM_REQN_1634 extends ApplicationKeywords  {
 		
 		clickOn(backwardarrow);
 		nc_Type_Setup.verifyinputFieldData("Letter", "GeneralView", "A");
-		nonConformance.VerifyALLFields("lineQty",linequant,"disposition",dropdownval,"processCode",updatedProcesscode,tabnme1,tabnme2);
-		nonConformance.VerifyreviseddateandUser(username,"loginid","ndate");
+	//	nonConformance.VerifyALLFields("lineQty",linequant,"disposition",dropdownval,"processCode",updatedProcesscode,tabnme1,tabnme2);
+		//nonConformance.VerifyreviseddateandUser(username,"loginid","ndate");
 		
 		nonConformance.verifyUserCanEditinWPDStatus("Status",status);
 	//	clickOnConfigurationButton("Save", "ncPageContainer");
-		nonConformance.VerifyreviseddateandUser(username,"loginid","ndate");
+		//nonConformance.VerifyreviseddateandUser(username,"loginid","ndate");
 		clickOnButton("Process");
 		waitTime(2);
 		clickOnButton("Process");
@@ -97,7 +97,7 @@ public class SM_REQN_1634 extends ApplicationKeywords  {
 		//nonConformance.selectDropdownValueinNonconformance("corrCode",corrective);
 		clickOnTab("Discrepancy");
 		waitTime(2);
-		nonConformance.VerifyreviseddateandUser(username,"loginid","ndate");
+//		nonConformance.VerifyreviseddateandUser(username,"loginid","ndate");
 	
 		
 		if (nonConformance.testFailure || obj.testFailure) {

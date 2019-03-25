@@ -81,7 +81,7 @@ public class SM_REQ_860 extends ApplicationKeywords {
 		waitTime(1);
 		nonConformance.clickOnExistingGridColumn("NC Type", "VR","ncTypeListGridContainer");
 		//clickOnButton("Ok");
-		nonConformance.clickOnNcTypeOkButton("Ok");
+		//nonConformance.clickOnNcTypeOkButton("Ok");
 		
 		
 		//nonConformance.enterText(txt_Supplier, txt_SuppValue);

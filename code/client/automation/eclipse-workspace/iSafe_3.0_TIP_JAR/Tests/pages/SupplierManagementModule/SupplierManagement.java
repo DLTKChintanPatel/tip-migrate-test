@@ -1,5 +1,6 @@
 package pages.SupplierManagementModule;
 
+	import java.awt.Checkbox;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -28,6 +29,7 @@ public class SupplierManagement extends ApplicationKeywords {
 	public static final String confirmdelete="Confirmdelete #xpath=//span[text()='Yes']";
 	public static final String deletebutton="Selecting a record and deleting it #xpath=//div[@class='col-sm-7']//button[2]";
 	private static final String tableHeader = "Table Header Xpath#xpath=//tr[contains(@class,'dx-header-row')]//div[contains(@class,'dx-datagrid-text-content')]";
+		private static final String commodityTableHeader="Table header count #xpath=//tr[contains(@class,'dx-header-row')]//div[contains(@class,'dx-datagrid')]";
 	private static final String tableRow = "List Table Rows#xpath=//tr[contains(@class,'dx-data-row')]";
 	private static final String  Addbutton="Add button in commodity status#xpath=//span[@class='glyphicon glyphicon-plus']";
 	private static final String commoditytable="Id of the commodity table #xpath=//div[@id='SMListParentId']";
@@ -70,6 +72,7 @@ public class SupplierManagement extends ApplicationKeywords {
 	private static final String commodity_tableHeader = "Table Header Xpath#xpath=//tr[contains(@class,'dx-header-row')]//div[contains(@class,'dx-datagrid')]";
 	public static final String approval_group = "Table header xpath #xpath=//tr[contains(@class,'dx-header-row')]//div[contains(@class,'dx-datagrid')]";
 	public static final String addresssavebutton="Saving the address button #xpath=//div[@id='SMAddressParentId']//button[text()='Save']";
+		public static final String selectAll="Selecting all #xpath=//div[@id='smCommodityGridContainer']//div[contains(@class,' dx-checkbox-indeterminate')]";
 	
 	public SupplierManagement(BaseClass obj) {
 		super(obj);
@@ -1953,40 +1956,52 @@ public void associatesubtierscheck() {
 	}
 	
 	public void Addcomoditydropdownandsupplierstatus(String commoditydrpdown,String CommodityHeaderName,String Approvalstatus,String Approvalheader) {
+		
 		try {
 			
 		List<WebElement> rowscount= driver.findElements(By.xpath("//div[@id='smCommodityGridContainer']//tr[contains(@class,'dx-data-row')]"));
 		int rowlist = rowscount.size();
+			System.out.println(rowlist);
+		
+		waitTime(5);
+			
+				deleteDetailinGrid();
+		
 		
 		manipulation();
 		
-			int columncount =getTableColumnIndex(commoditytable,tableHeader,CommodityHeaderName);			
 
+				int columncount =getTableColumnIndexs("SMListParentId", commoditytable, commodityTableHeader, CommodityHeaderName);
+
+		
 			String rowheader="Selecting header #xpath=	//div[@id='SMListParentId']//tr[contains(@class,'dx-data-row')][1]/td["+columncount+"]";
 			String commodropdown="Selecting from dropdown values in commodity#xpath=//div[@class='dx-scrollview-content']//div[text()='"+commoditydrpdown+"']";
 			clickOn(rowheader);
-			//clickOn(rowheader);
-			clickOn(commodropdown);
 			String addcommodropdowntext=getText(commodropdown);
 			System.out.println(addcommodropdowntext);
+				clickOn(commodropdown);
+			
 			waitTime(3);
 
 			//Supplier 	status selection
 
 
-			int columncountsupplier =getTableColumnIndex(commoditytable,tableHeader,Approvalheader);
+				int columncountsupplier =getTableColumnIndex(commoditytable,commodityTableHeader,Approvalheader);
 
 			String rowheadesupplier="Selecting header #xpath=	//div[@id='SMListParentId']//tr[contains(@class,'dx-data-row')][1]/td["+columncountsupplier+"]";
 			String Supplierdropdown="Selecting from dropdown values in Supplier status#xpath=//div[@class='dx-scrollview-content']//div[text()='"+Approvalstatus+"']";
 			clickOn(rowheadesupplier);
 			clickOn(rowheadesupplier);
-			clickOn(Supplierdropdown);
 			String Supplierdropdowntext=getText(Supplierdropdown);
 			System.out.println(Supplierdropdowntext);
+		
+				clickOn(Supplierdropdown);
+			
 			waitTime(3);
 			clickOn(savebutton);
 
 		
+
 
 	}catch(Exception e) {
 			e.printStackTrace();
@@ -2004,55 +2019,53 @@ public void Editcomoditydropdownandsupplierstatus(String commoditydrpdown,String
 			int rowlist = rowscount.size();
 			System.out.println(rowlist);
 			
-			if(rowlist>0) {
+				if(rowlist>=1) {
 				
-/*				int columncount =getTableColumnIndex(commoditytable,tableHeader,CommodityHeaderName);			
 
-				String rowheader="Selecting header #xpath=	//div[@id='SMListParentId']//tr[contains(@class,'dx-data-row')][1]/td["+columncount+"]";
-				String commodropdown="Selecting from dropdown values in commodity#xpath=//div[@class='dx-scrollview-content']//div[text()='"+commoditydrpdown+"']";
-				clickOn(rowheader);
-				//clickOn(rowheader);
-				clickOn(commodropdown);
-				String addcommodropdowntext=getText(commodropdown);
-				System.out.println(addcommodropdowntext);
-				waitTime(3);
-*/
+					int columncount1 =getTableColumnIndexs("SMListParentId", commoditytable, commodityTableHeader, CommodityHeaderName);
+					String rowheadesupplier1="Selecting header #xpath=	//div[@id='SMListParentId']//tr[contains(@class,'dx-data-row')][1]/td["+columncount1+"]";
+					String countrosw3 = getText(rowheadesupplier1);
+					System.out.println(countrosw3);
 				
+					String commodropdown1="Selecting from dropdown values in commodity #xpath=//tr[contains(@class,'dx-data-row')]["+rowlist+"]/td["+columncount1+"]";
+					String sample = getText(commodropdown1);
+					System.out.println(sample);
 				
-				int columncount1 =getTableColumnIndex(commoditytable,tableHeader,CommodityHeaderName);
-				String rowheadesupplier1="Selecting header #xpath=	//div[@id='SMListParentId']//tr[contains(@class,'dx-data-row')][1]/td["+columncount1+"]";
+				/*	String commodropdown2="Selecting from dropdown values in commodity #xpath=//tr[contains(@class,'dx-data-row')]["+rowlist+"]/td["+columncount1+"]";
+					String sample1 =getText(commodropdown2);
+					System.out.println(sample1);*/
 
-				String commodropdown1="Selecting from dropdown values in commodity#xpath=(//tr[contains(@class,'dx-data-row')]["+rowlist+"]/td["+columncount1+"]//input)[1]";
-				String sample = findWebElement(commodropdown1).getAttribute("value");
-				
-				String commodropdown2="Selecting from dropdown values in commodity#xpath=(//tr[contains(@class,'dx-data-row')]["+rowlist+"]/td["+columncount1+"]//input)[1]";
-				String sample1 = findWebElement(commodropdown2).getAttribute("value");
 				List<WebElement> countrows1= driver.findElements(By.xpath("//div[@id='smCommodityGridContainer']//tr[contains(@class,'dx-data-row')]"));
 				int countrows2 = countrows1.size();
-				String countrosw3=Integer.toString(countrows2);
-				System.out.println(countrows2);
 				
-				if(countrows2>0) {
+
+				
+					if(countrows2>=1) {
 
 				for (int i =1; i <=countrows2; i++)
 				{
 
-					if (sample.equals(countrosw3)) {
+						if (countrosw3.equals(sample)) {
 
 						clickOn(rowheadesupplier1);
 
-						clickOn(commodropdown2);
+							clickOn(commodropdown1);
+							String anothercmdropdown="Selecting from dropdown values in commodity#xpath=//div[@class='dx-scrollview-content']//div[text()='"+anothercommoditydrpdown+"']";
+							clickOn(anothercmdropdown);
+						
 						System.out.println("Commodity drown is selectable");
 
 					}	
 
 					else {
 						System.out.println("Commodity is not selectable");
-//						testStepFailed("Not equal records to select and change the id");
+						
 					}
 
 				}
 				clickOn(savebutton);
+
+				
 				}
 				
 				
@@ -2073,45 +2086,12 @@ public void Editcomoditydropdownandsupplierstatus(String commoditydrpdown,String
 			
 			else			{
 				
+					testStepInfo("No data in the grid");
+					testStepFailed("No data in the grid");
 				
-			int columncount =getTableColumnIndex(commoditytable,tableHeader,CommodityHeaderName);
-			String rowheadesupplier="Selecting header #xpath=	//div[@id='SMListParentId']//tr[contains(@class,'dx-data-row')][1]/td["+columncount+"]";
-
-			String commodropdown="Selecting from dropdown values in commodity#xpath=//div[@class='dx-scrollview-content']//div[text()='"+anothercommoditydrpdown+"']";
-			getText(commodropdown);
-			int count =countrows.length();
-			System.out.println(count);
-			
-			if(count>0) {
-
-			for (int i =1; i <=count; i++)
-			{
-
-				if (commodropdown.equals(countrows)) {
-
-					clickOn(rowheadesupplier);
-
-					clickOn(commodropdown);
-					System.out.println("Commodity drown is selectable");
-
 				}	
 
-				else {
-					System.out.println("Commodity is not selectable");
 				}
-
-			}
-			}
-			
-			else
-			{
-				System.out.println("No data is there in the grid");
-				testStepFailed("No data in the grid to edit");
-			}
-
-			}	
-		
-		}
 		catch(Exception e) {
 			e.printStackTrace();
 			testStepFailed("Editcomoditydropdownandsupplierstatus");
@@ -2122,19 +2102,25 @@ public void Editcomoditydropdownandsupplierstatus(String commoditydrpdown,String
 public void addVerify(String CommodityHeaderName, String Approvalstatus, String Approvalheader,String commoditydropdown) {
 	
 	try {
+			waitTime(4);
 	List<WebElement> tableRows = getTableRows(commoditytable, tableRow);		
 	int count =tableRows.size();
 	System.out.println(count);
 	
-	int columncount =getTableColumnIndex(commoditytable,tableHeader,CommodityHeaderName);
+		int columncount =getTableColumnIndexs("SMListParentId", commoditytable, commodityTableHeader, CommodityHeaderName);
 	String rowheadesupplier="Selecting header #xpath=//div[@id='SMListParentId']//tr[contains(@class,'dx-data-row')]["+count+"]/td["+columncount+"]";
 	String commodropdown1=getText(rowheadesupplier);
-	clickOn(rowheadesupplier);
-	clickOn(rowheadesupplier);
 
-	String commodropdown="Selecting from dropdown values in commodity#xpath=//div[@class='dx-scrollview-content']//div[text()='"+commoditydropdown+"']";
+	
+		waitTime(4);
+
+
+		String commodropdown="Selecting from dropdown values in commodity #xpath=//div[@id='SMListParentId']//tr[contains(@class,'dx-data-row')]["+count+"]/td["+columncount+"]";
+	
 	String commodropdowntext= getText(commodropdown);
-	clickOn(commodropdown);
+
+	
+	
 
 	if(commodropdown1.equals(commodropdowntext)) {
 		
@@ -2188,10 +2174,17 @@ public void delete(String CommodityHeaderName, String commoditydropdown) {
 		System.out.println(count);
 	
 		
-		int columncount =getTableColumnIndex(commoditytable,tableHeader,CommodityHeaderName);			
+			int columncount =getTableColumnIndexs("SMListParentId", commoditytable, commodityTableHeader, CommodityHeaderName);;	
 
+		
+			List<WebElement> countrows1= driver.findElements(By.xpath("//div[@id='smCommodityGridContainer']//tr[contains(@class,'dx-data-row')]"));
+			int countrows2 = countrows1.size();
+			System.out.println(countrows2);
+		
+			if (countrows2==1) {
+			
 		String rowheader="Selecting header #xpath=	//div[@id='SMListParentId']//tr[contains(@class,'dx-data-row')]["+count+"]/td["+columncount+"]";
-		String commodropdown="Selecting from dropdown values in commodity#xpath=//div[@class='dx-scrollview-content']//div[text()='"+commoditydropdown+"']";
+			
 		clickOn(rowheader);
 		waitTime(2);
 			
@@ -2206,6 +2199,15 @@ public void delete(String CommodityHeaderName, String commoditydropdown) {
 
 		clickOn(savebutton);
 		
+
+			
+			}
+		
+			else
+			{
+				deleteDetailinGrid();
+			}
+
 		List<WebElement> tableRows1 = getTableRows(commoditytable, tableRow);		
 		int count1 =tableRows1.size();
 		System.out.println(count1);
@@ -2985,4 +2987,206 @@ public void deleteYesNov2(String headingXpath)
 	}
 	
 }
+	public void countCheck(String id, String Tier) {
+		try {
+			int index = 1;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+			List<WebElement> data = driver.findElements(By.xpath("//div[@id='SMListParentId']//tr[contains(@class,'dx-data-row')]"));
+			int actualcount= data.size();
+			System.out.println(actualcount);
+		
+			String table ="Table#xpath=//div[@id='"+id+"']";
+			int  suppliercolumnindex = getTableColumnIndex(table, tableHeader, Tier);
+		
+			for(WebElement sampleData : data) {
+				String datachck="Verifying the added data #xpath =//tr[@class='dx-row dx-data-row dx-column-lines dx-selection']["+index+"]//td["+suppliercolumnindex+"]";
+				String data1 = driver.findElement(By.xpath("//div[@id='SMListParentId']//tr[contains(@class,'dx-data-row')]["+index+"]/td["+suppliercolumnindex+"]")).getText().trim();
+				System.out.println(data1);
+				index++;
+			}
+		
+		} catch (Exception e) {
+			testStepFailed("countCheck method failed");
+		}
+	}
+
+	public void deleteDetailinGrid()
+	{
+	
+		waitTime(10);
+		testStepInfo("Mass Deletion ");
+		List<WebElement> element = driver.findElements(By.xpath("//div[@id='SMListParentId']//tr[contains(@class,'dx-data-row')]"));
+		int gridValuesize  = element.size();
+		int elementsize = 0;
+		if(gridValuesize == 0)
+		{
+			testStepInfo("No Data to Delete");
+		}
+		else
+		{
+			if(gridValuesize==1) {
+			
+				List<WebElement> element1 = driver.findElements(By.xpath("//div[@id='smCommodityGridContainer']//tbody[@role='presentation']//span[@class='dx-checkbox-icon']"));	
+				elementsize = element1.size();
+				insertOrDeleteButton("minus");
+				for(int j= 0 ; j<elementsize-1;j++)
+				{
+					deleteYesNo("Yes");
+					waitTime(3);
+				
+
+				}
+
+			
+			}
+		
+			else {
+				String multiCheckBox = "Selecting all #xpath=//div[@id='smCommodityGridContainer']//div[contains(@class,' dx-checkbox-indeterminate')]";	
+			
+				clickOn(multiCheckBox);
+			
+				List<WebElement> element1 = driver.findElements(By.xpath("//div[@id='smCommodityGridContainer']//tbody[@role='presentation']//span[@class='dx-checkbox-icon']"));	
+				elementsize = element1.size();
+				insertOrDeleteButton("minus");
+				for(int j= 0 ; j<elementsize-1;j++)
+				{
+					deleteYesNo("Yes");
+					waitTime(3);				
+				}
+			}
+
+			}
+
+	}
+
+public void enterTextInInternalCont(String fieldName, String value) {
+	try {
+		String textEnter = "" + fieldName + " Tab name#xpath=//label[text()='"+fieldName+"']/parent::div/input";
+		clickOn(textEnter);
+		typeIn(textEnter, value);
+		String txt_value =  driver.findElement(By.xpath("//label[text()='"+fieldName+"']/parent::div/input")).getAttribute("value");
+		if(txt_value.equalsIgnoreCase(value)) {
+			testStepPassed("Successfully verified that the '"+fieldName+"' is editable");
+
+		}else
+		{
+			testStepFailed("Not able to edit '"+fieldName+"' field");
+		}
+	}
+	catch (Exception e) {
+		e.printStackTrace();
+	}
+
+}
+
+public void doubleclickonGrid() {
+
+	String button = "Grid xpaths#xpath=//td[text()='DEFAULT']";
+
+	if (isElementDisplayed(button)) {
+		clickOn(button);
+		clickOn(button);
+		testStepPassed("data double clicked successfully");
+	} else {
+		testStepFailed("not clicked");
+
+	}
+}
+
+   //
+		public void clickok() {
+			  try {
+				  clickOn(modalokbuttonquery); 
+			  }
+			  catch(Exception e) {
+				  e.printStackTrace();
+			  }
+			  	  	  
+			  
+		}
+		
+		
+		 public void entersDatainTextField(String id, String inputValue) {
+				
+			  String textfield = "textfield#xpath=//input[@id='"+id+"']";
+
+			  try {
+			  if(isElementPresent(textfield)) {
+			  typeIn(textfield, inputValue);
+			  testStepPassed("Supplier name Sucesfully"+inputValue+" Entered ");
+			  }
+			  else {
+			  testStepFailed("No field is Displayed");
+			  }
+			  }
+
+			  catch(Exception e) {
+			  e.printStackTrace();
+			  }
+			  }
+	
+		 public void Suplier(String value) {
+				try {
+			   String Labelname="Table#xpath=//div[@id='findSupplierQuery']//label[normalize-space()='Supplier']/../..//input[@type='text']";		
+			   typeIn(Labelname, value);
+			   clickOn(popupqueryselect);
+					
+				}
+				catch(Exception e) {
+					testStepFailed("Supplier vAue does not Passed :" + e.getClass());
+					e.printStackTrace();
+					
+				}
+			}
+
+		 public void movetotab(String title) {
+				try {
+					   String Labelname="Table#xpath=//button[@title='"+title+"']";
+					  moveToElement(Labelname);
+							
+						}
+						catch(Exception e) {
+							testStepFailed("Supplier vAue does not Passed :" + e.getClass());
+							e.printStackTrace();
+							
+						}
+					
+			 
+		 }
+		
+		
+
+
+
 }

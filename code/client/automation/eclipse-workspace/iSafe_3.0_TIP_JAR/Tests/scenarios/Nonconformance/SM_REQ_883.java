@@ -81,7 +81,7 @@ public class SM_REQ_883 extends ApplicationKeywords {
 		clickOnAccessControlTab("Nonconformance");
 		clickOnConfigurationButton("New", "pageContent");
 		nonConformance.clickOnExistingGridColumn("NC Type", "VR","ncTypeListGridContainer");
-		nonConformance.clickOnNcTypeOkButton("Ok");
+		//nonConformance.clickOnNcTypeOkButton("Ok");
 		nonConformance.enterText(txt_Lot, txt_LotValue);
 		nonConformance.enterText(txt_Nonconform, txt_NonconformValue);
 		nonConformance.enterText(txt_Manufacture, txt_Manufacture_Value);
