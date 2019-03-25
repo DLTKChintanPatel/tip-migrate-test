@@ -143,13 +143,13 @@ public class SnSetup  extends DomainBase {
      private String requireStepOrderSub;
      private String turnOffPartRevSpecInst;
      private String substPartRevSpecInst;
-     private String alwDvaprSerialAccept;   //allowDeviceApprSerialNumRtvDispoAndSubseqAccept;
-     private String showAllNonUniqTraceByRi; //showAllNonUniqueRiTraceByException;
-     private String pvtDvaprSerialNoAcptRidis; //prvntDeviceApprSerialNumWithoutAcceptRiDispo;
-     private String showAllNonUniqTraceByIp; //showAllNonUniqueIpTraceByException;
-     private String pvtDvaprSerialNoAcptIpdis; //prvntDeviceApprSerialNumWithoutAcceptIpDispo;
-     private String showSerialSntestInspFail; //showAllSerializedSnTestInspectionFailuresAsException;
-     private String evlNonroutSpcFailAsExcept;
+//     private String alwDvaprSerialAccept;   //allowDeviceApprSerialNumRtvDispoAndSubseqAccept;
+//     private String showAllNonUniqTraceByRi; //showAllNonUniqueRiTraceByException;
+//     private String pvtDvaprSerialNoAcptRidis; //prvntDeviceApprSerialNumWithoutAcceptRiDispo;
+//     private String showAllNonUniqTraceByIp; //showAllNonUniqueIpTraceByException;
+//     private String pvtDvaprSerialNoAcptIpdis; //prvntDeviceApprSerialNumWithoutAcceptIpDispo;
+//     private String showSerialSntestInspFail; //showAllSerializedSnTestInspectionFailuresAsException;
+//     private String evlNonroutSpcFailAsExcept;
      private String prvntDevApprIncompWoRoute; //prvntDeviceApprIncompleteWoRoutingInspOps;
      private String evalLlLotCodeAsWo;
      
@@ -1490,61 +1490,61 @@ public class SnSetup  extends DomainBase {
         this.isCommentRevised = isCommentRevised;
     }
 
-    public String getAlwDvaprSerialAccept() {
-        return alwDvaprSerialAccept;
-    }
-
-    public void setAlwDvaprSerialAccept(String alwDvaprSerialAccept) {
-        this.alwDvaprSerialAccept = alwDvaprSerialAccept;
-    }
-
-    public String getShowAllNonUniqTraceByRi() {
-        return showAllNonUniqTraceByRi;
-    }
-
-    public void setShowAllNonUniqTraceByRi(String showAllNonUniqTraceByRi) {
-        this.showAllNonUniqTraceByRi = showAllNonUniqTraceByRi;
-    }
-
-    public String getPvtDvaprSerialNoAcptRidis() {
-        return pvtDvaprSerialNoAcptRidis;
-    }
-
-    public void setPvtDvaprSerialNoAcptRidis(String pvtDvaprSerialNoAcptRidis) {
-        this.pvtDvaprSerialNoAcptRidis = pvtDvaprSerialNoAcptRidis;
-    }
-
-    public String getShowAllNonUniqTraceByIp() {
-        return showAllNonUniqTraceByIp;
-    }
-
-    public void setShowAllNonUniqTraceByIp(String showAllNonUniqTraceByIp) {
-        this.showAllNonUniqTraceByIp = showAllNonUniqTraceByIp;
-    }
-
-    public String getPvtDvaprSerialNoAcptIpdis() {
-        return pvtDvaprSerialNoAcptIpdis;
-    }
-
-    public void setPvtDvaprSerialNoAcptIpdis(String pvtDvaprSerialNoAcptIpdis) {
-        this.pvtDvaprSerialNoAcptIpdis = pvtDvaprSerialNoAcptIpdis;
-    }
-
-    public String getShowSerialSntestInspFail() {
-        return showSerialSntestInspFail;
-    }
-
-    public void setShowSerialSntestInspFail(String showSerialSntestInspFail) {
-        this.showSerialSntestInspFail = showSerialSntestInspFail;
-    }
-
-    public String getEvlNonroutSpcFailAsExcept() {
-        return evlNonroutSpcFailAsExcept;
-    }
-
-    public void setEvlNonroutSpcFailAsExcept(String evlNonroutSpcFailAsExcept) {
-        this.evlNonroutSpcFailAsExcept = evlNonroutSpcFailAsExcept;
-    }
+//    public String getAlwDvaprSerialAccept() {
+//        return alwDvaprSerialAccept;
+//    }
+//
+//    public void setAlwDvaprSerialAccept(String alwDvaprSerialAccept) {
+//        this.alwDvaprSerialAccept = alwDvaprSerialAccept;
+//    }
+//
+//    public String getShowAllNonUniqTraceByRi() {
+//        return showAllNonUniqTraceByRi;
+//    }
+//
+//    public void setShowAllNonUniqTraceByRi(String showAllNonUniqTraceByRi) {
+//        this.showAllNonUniqTraceByRi = showAllNonUniqTraceByRi;
+//    }
+//
+//    public String getPvtDvaprSerialNoAcptRidis() {
+//        return pvtDvaprSerialNoAcptRidis;
+//    }
+//
+//    public void setPvtDvaprSerialNoAcptRidis(String pvtDvaprSerialNoAcptRidis) {
+//        this.pvtDvaprSerialNoAcptRidis = pvtDvaprSerialNoAcptRidis;
+//    }
+//
+//    public String getShowAllNonUniqTraceByIp() {
+//        return showAllNonUniqTraceByIp;
+//    }
+//
+//    public void setShowAllNonUniqTraceByIp(String showAllNonUniqTraceByIp) {
+//        this.showAllNonUniqTraceByIp = showAllNonUniqTraceByIp;
+//    }
+//
+//    public String getPvtDvaprSerialNoAcptIpdis() {
+//        return pvtDvaprSerialNoAcptIpdis;
+//    }
+//
+//    public void setPvtDvaprSerialNoAcptIpdis(String pvtDvaprSerialNoAcptIpdis) {
+//        this.pvtDvaprSerialNoAcptIpdis = pvtDvaprSerialNoAcptIpdis;
+//    }
+//
+//    public String getShowSerialSntestInspFail() {
+//        return showSerialSntestInspFail;
+//    }
+//
+//    public void setShowSerialSntestInspFail(String showSerialSntestInspFail) {
+//        this.showSerialSntestInspFail = showSerialSntestInspFail;
+//    }
+//
+//    public String getEvlNonroutSpcFailAsExcept() {
+//        return evlNonroutSpcFailAsExcept;
+//    }
+//
+//    public void setEvlNonroutSpcFailAsExcept(String evlNonroutSpcFailAsExcept) {
+//        this.evlNonroutSpcFailAsExcept = evlNonroutSpcFailAsExcept;
+//    }
     
 }
 
