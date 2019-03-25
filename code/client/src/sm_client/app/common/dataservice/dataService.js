@@ -1,4 +1,4 @@
-// LINT_TAG 41F1D710D91DCC3A8EBD4B2CFAA30FB7AAAE1C9C61D3ABEA717D9CBC94B597AD
+// LINT_TAG 233D3176065A4932416942F7EE80049BC60074B1F627F63FC33AD3A68A322C2A
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -6627,6 +6627,17 @@ class DataService {
        return this.doPut('dm/validateFiles', params); 
     }
 
+    getGtToolUsePk(params){
+        return this.doPut('gt/getGtToolUsePk', params);
+    }
+
+    getGtToolUse(params){
+        return this.doPut('gt/getGtToolUse', params);
+    }
+
+    saveGtIssuedToUpdate(params){
+        return this.doPut('gt/saveGtIssuedToUpdate', params);
+    }
 
 
     static factory($q, $http, restService) {

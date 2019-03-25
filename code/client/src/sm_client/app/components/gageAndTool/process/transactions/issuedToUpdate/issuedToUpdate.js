@@ -1,4 +1,4 @@
-// LINT_TAG AE8808B353B138ABA3A9FEC03712B90245BA7E90C9B02C5B9C3A86BA9F9AF295
+// LINT_TAG 24D8E389DD16B97CD83FDF366EA1D4BF2864C3B4A5814BCDF15EEBC552374022
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -12,6 +12,7 @@ import locationFindFormModule from '../../../../common/locationFindForm/location
 import workCenterFindFormModule from '../../../../common/workCenterFind/workCenterFind';
 import workOrderFindFormModule from '../../../../common/workOrderFindForm/workOrderFindForm';
 import factoryFindFormModule from '../../../../common/factoryFindForm/factoryFindForm';
+import messageDialogBox from "../../../../messageDialogBox/messageDialogBox";
 
 let issuedToUpdate = angular.module('app.issuedToupdate', [
     'ui.router',
@@ -21,7 +22,8 @@ let issuedToUpdate = angular.module('app.issuedToupdate', [
     locationFindFormModule.name,
     workCenterFindFormModule.name,
     workOrderFindFormModule.name,
-    factoryFindFormModule.name
+    factoryFindFormModule.name,
+    messageDialogBox.name
 ])
     .config(($stateProvider, $urlRouterProvider) => {
         $urlRouterProvider.otherwise('/');

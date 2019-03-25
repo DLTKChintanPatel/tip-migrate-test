@@ -1,4 +1,4 @@
-// LINT_TAG 569C18856B43DA414C20B1183CC7A509B1FF118528C30BCFE5CEE196E2765BB4
+// LINT_TAG 393D70318E55538EB459CD7BB7E217A4ABBF2A0B25D7A08D9288E4CFD785A22A
 // import '../../styles/devExTheme.css!';
 import angular from 'angular';
 import './nonconformance/nonconformance';
@@ -148,6 +148,7 @@ import './gtProcess/gtProcess';
 import './workOrderTraveller/workOrderTraveller';
 import './configurationInterface/configurationInterface';
 //import approvalGroup from './codeMaintenance/approvalGroup/approvalGroup';
+import issuedToUpdate from './gageAndTool/process/transactions/issuedToUpdate/issuedToUpdate';
 
 export default angular.module( 'app.components', [
     'app.nonconformance',
@@ -287,6 +288,7 @@ export default angular.module( 'app.components', [
     'app.gtprocess',
     'workordertraveller',
     'app.massdocreassignment',
-    'app.configurationInterface'
+    'app.configurationInterface',
+    issuedToUpdate.name
 ] )
     .controller( 'ComponentController', ComponentController );
