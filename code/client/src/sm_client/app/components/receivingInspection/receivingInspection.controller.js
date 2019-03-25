@@ -1,4 +1,4 @@
-// LINT_TAG 6C70C52D9DF3071875025B65532D01B4D7B684C3C9BE775868442D3A7AB46FCA
+// LINT_TAG CCDDFA1B0D5171C2E4BC757A1DDDB36DC805F27D1ADCA5B8BA736689D087F16E
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -37,6 +37,7 @@ class ReceivingInspectionController extends ComponentController {
             }
         });
 
+        this.loading = false;
         this.domain.isScreenReadOnly = true;
         if (this.userData && this.userData.menuAccessMap["RIfrmRIInspect2"].accessType == 'E') {
             this.domain.isScreenReadOnly = false;
@@ -132,7 +133,9 @@ class ReceivingInspectionController extends ComponentController {
     }
 
     valueChanged() {
-        this.domain.recordIsEdited = true;
+        if(!this.loading) {
+            this.domain.recordIsEdited = true;
+        }
     }
 
     cleanup(eventType, event) {

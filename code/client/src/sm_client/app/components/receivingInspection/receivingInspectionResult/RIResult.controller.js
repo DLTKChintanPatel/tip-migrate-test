@@ -1,4 +1,4 @@
-// LINT_TAG B57718A81065E38B497D7DF55DDA55AFD81AABD650AA7E4F5A0CD2AB2DABCDA
+// LINT_TAG 70A8E095908DE0A338DE1F7BF63265C9FA316B09EC06299972308E26F63EAA9C
 'use strict';
 import $log from 'hlog';
 import ReceivingInspectionController from '../receivingInspection.controller';
@@ -26,6 +26,8 @@ class RIResultController extends ReceivingInspectionController {
         this.messageDialogBoxService = messageDialogBoxService;
         this.isInspectionComplete = true;
         this.resultAcceptedWarnings = [];
+        this.quantities = {};
+        this.previousQuantity = {};
         this.faiPartTypes = [{
             "id": 'D',
             "name": this.vari[0].DETAIL
@@ -57,13 +59,13 @@ class RIResultController extends ReceivingInspectionController {
         });
 
         $scope.$on('CANCEL_RECEIVING_INSPECTION_CHANGES', () => {
-            this.domain.setFlagChange(false);
             this.domain.modifiedRiIdentRec = angular.copy(this.domain.riIdentRec);
             this.cancelChanges();
             this.loadUILayout();
             this.loadGridData();
             this.loadResultRemarks();
             this.clearQuantities();
+            this.domain.setFlagChange(false);
         });
 
         this.editAccessBasedOnModuleSetup = this.domain.allowViewEditInspections || (!this.objectIsEmpty(this.domain.currentSelectedRI)  && this.domain.currentSelectedRI.startedBy == this.userData.loginId);
@@ -82,7 +84,7 @@ class RIResultController extends ReceivingInspectionController {
         } else if (!this.objectIsEmpty(this.domain.currentSelectedRI)) {
             this.loadUILayout();
             this.loadResultRemarks();
-            setTimeout(() => { this.clearQuantities(); this.scope.$apply(); }, 0);
+            $timeout(() => { this.clearQuantities(); }, 300);
         }
     }
 
@@ -100,7 +102,7 @@ class RIResultController extends ReceivingInspectionController {
                 this.loadUILayout();
                 this.loadGridData();
                 this.loadResultRemarks();
-                setTimeout(() => { this.clearQuantities(); this.scope.$apply(); }, 0);
+                this.clearQuantities();
             }
         });
     }

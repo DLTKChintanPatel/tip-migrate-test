@@ -2167,13 +2167,32 @@ class TcDetailController extends TraceableConfigurationController {
         if(selectedRow && selectedRow.workOrder){
             this.newTcRecord.workOrder = selectedRow.workOrder;
             this.newTcRecord.ulPartNumber = selectedRow.partNumber;
+            this.newTcRecord.quantity = selectedRow.orderQty;
             if(this.tcdomain.snSetup.revFromBomRecv == "T"){
                 this.newTcRecord.ulPartRevision = selectedRow.partRevision;
             }
-            
         }
         angular.element("#WorkOrderFind").modal("hide");
     }
+
+    getWorkOrderSerialNumber(){
+        if(this.newTcRecord && this.newTcRecord.workOrder && this.newTcRecord.quantity == 1){
+            let params = {
+                workOrder: this.newTcRecord.workOrder,
+                businessUnit: this.newTcRecord.businessUnit
+            }
+            this.tcDetailService.findSerialAssignList(params).then(data =>{
+                if(data.message){
+                    this.warningMessage = data.message;
+                    angular.element("#warningMessageTcDetail").modal("show");
+                }
+                else{
+                    this.newTcRecord.ulSerialNumber = data.serialAssignList && data.serialAssignList.length > 0 ? data.serialAssignList[0].serialnum : null;
+                }
+            })
+        }
+    }
+
 
     // Create Tc Find Form End
 

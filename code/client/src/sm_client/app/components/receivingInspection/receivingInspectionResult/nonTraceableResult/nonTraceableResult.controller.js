@@ -1,4 +1,4 @@
-// LINT_TAG 1F85ECF1C9DC7355BB85CDE3C5F4132E33C090FA2A9839524223A890C862B7C5
+// LINT_TAG 73B0D1D1C85B46C2FAF000171AD1E4D252BDE4C04D3094B701BB34238A6BC9B4
 'use strict';
 import $log from 'hlog';
 import RIResultController from '../RIResult.controller'
@@ -27,8 +27,8 @@ class NonTraceableResultController extends RIResultController {
         let self = this;
 
         this.getAttachmentSettings();
-        this.quantities = {};
-        this.previousQuantity = {};
+        // this.quantities = {};
+        // this.previousQuantity = {};
         $scope.$on('RECEIVING_INSPECTION_RECORD_CHANGED', () => {
             if (this.isTraceControlled()) {
                 this.$state.go('app.receivinginspection.traceableresult');
@@ -132,6 +132,8 @@ class NonTraceableResultController extends RIResultController {
     }
 
     clearQuantities() {
+        this.loading = true;
+        
         this.domain.modifiedRiIdentRec.riRecord.qtyAccepted = this.domain.modifiedRiIdentRec.riRecord.qtyAccepted ? this.domain.modifiedRiIdentRec.riRecord.qtyAccepted : 0;
         this.domain.modifiedRiIdentRec.riRecord.qtyRejected = this.domain.modifiedRiIdentRec.riRecord.qtyRejected ? this.domain.modifiedRiIdentRec.riRecord.qtyRejected : 0;
         this.domain.modifiedRiIdentRec.riRecord.qtyMrb = this.domain.modifiedRiIdentRec.riRecord.qtyMrb ? this.domain.modifiedRiIdentRec.riRecord.qtyMrb : 0;
@@ -156,6 +158,8 @@ class NonTraceableResultController extends RIResultController {
         this.previousQuantity.qtyMrbChanged = 0;
         this.previousQuantity.qtyScrapChanged = 0;
         this.previousQuantity.qtyDestroyedChanged = 0;
+
+        this.loading = false;
     }
 
     defaultUiFields() {
