@@ -154,7 +154,7 @@
                             <div class="col-md-12 col-xs-12 col-sm-12">
                                 <fieldset class="scheduler-border">
                                     <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].COMMENTS}}">{{vm.vari[0].COMMENTS}}</legend>
-                                    <div id="snComments" contenteditable="false" ng-model="vm.snComments" ng-change="vm.commentChanged()"   class="form-control input-md" style="overflow:auto;resize:both;height:250px"></div>
+                                    <div id="snComments" contenteditable="true" ng-model="vm.snComments" ng-change="vm.commentChanged()"   class="form-control input-md" style="overflow:auto;resize:both;height:250px"></div>
                                     <attachmentbar id="attachmentGrpForSnParams" class="dropdown" settings="vm.snAttachmentSettings" save-parent="vm.snAttachmentSaveEvent(attachmentGrp)"></attachmentbar>
                                 </fieldset>
                             </div>

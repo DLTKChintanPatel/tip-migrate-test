@@ -78,7 +78,7 @@ class InternalCustSerialNumRelFormViewController extends InternalCustSerialNumRe
         if(this.domain.selectedListRow){
             this.domain.selectedListRow.dateModifiedString = this.domain.selectedListRow ? this.frmtDateToDate(this.domain.selectedListRow.dateModified) : "";
         }
-        $('#snComments').attr('contenteditable',false);
+        $('#snComments').attr('contenteditable',true);
         this.loadCommentsTextData();
     }
 

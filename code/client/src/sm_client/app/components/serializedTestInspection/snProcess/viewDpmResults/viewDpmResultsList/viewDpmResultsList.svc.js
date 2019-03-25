@@ -28,7 +28,6 @@ class viewDpmResultsListService {
                 alignment: 'center',
                 dataField: 'calcDate',
                 caption: lang.CALCULATION_DATE,
-                dataType: 'date'
             },
             {            
                 alignment: 'center',
