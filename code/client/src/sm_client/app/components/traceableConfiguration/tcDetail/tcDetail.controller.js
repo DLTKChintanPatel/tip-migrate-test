@@ -134,7 +134,11 @@ class TcDetailController extends TraceableConfigurationController {
         }
 
         this.applyMenuItemAccess();
-        this.gridCanEdit = this.userCanEditLower;
+        this.gridCanEdit = this.userCanEditLower ;
+        if(this.tcdomain.externalDomain == null && this.tcdomain.accessType != 'E'){
+            this.userCanEditLower = false;
+            this.gridCanEdit = this.userCanEditLower;
+        }
         $log.info( "gridCanEdit: ", this.gridCanEdit );
 
         this.tcLowerAuditList = [];
@@ -333,7 +337,7 @@ class TcDetailController extends TraceableConfigurationController {
                 "elementType":    "input",
                 "displayLabelID": "LOT_CODE",
                 "isVisible":      showTraceCodes,
-                "isReadOnly":     !showTraceCodes,
+                "isReadOnly":     !showTraceCodes || (this.tcdomain.externalDomain == null && this.tcdomain.accessType != 'E'),
                 "dataSourceName": "snUpperLevelFilter",
                 "bindValue":      "ulLotCode",
             }, {
@@ -341,7 +345,7 @@ class TcDetailController extends TraceableConfigurationController {
                 "elementType":     "checkbox",
                 "displayLabelID":  "CURRENT_OPERATION_STEP_ORDER_SUB_STEP_ORDER",
                 "isVisible":       showTraceCodes,
-                "isReadOnly":      !showTraceCodes,
+                "isReadOnly":      !showTraceCodes || (this.tcdomain.externalDomain == null && this.tcdomain.accessType != 'E'),
                 "dataSourceName":  "otherFilter",
                 "bindValue":       "opStepSub",
                 "changeEventName": "filterChange"
@@ -350,7 +354,7 @@ class TcDetailController extends TraceableConfigurationController {
                 "elementType":    "input",
                 "displayLabelID": "SERIAL_NUMBER",
                 "isVisible":      showTraceCodes,
-                "isReadOnly":     !showTraceCodes,
+                "isReadOnly":     !showTraceCodes || (this.tcdomain.externalDomain == null && this.tcdomain.accessType != 'E'),
                 "dataSourceName": "snUpperLevelFilter",
                 "bindValue":      "ulSerialNumber",
             }, {
@@ -358,7 +362,7 @@ class TcDetailController extends TraceableConfigurationController {
                 "elementType":    "input",
                 "displayLabelID": "HEAT_CODE",
                 "isVisible":      showTraceCodes,
-                "isReadOnly":     !showTraceCodes,
+                "isReadOnly":     !showTraceCodes || (this.tcdomain.externalDomain == null && this.tcdomain.accessType != 'E'),
                 "dataSourceName": "snUpperLevelFilter",
                 "bindValue":      "ulHeatCode",
             }, {
@@ -366,7 +370,7 @@ class TcDetailController extends TraceableConfigurationController {
                 "elementType":    "input",
                 "displayLabelID": "DATE_CODE",
                 "isVisible":      showTraceCodes,
-                "isReadOnly":     !showTraceCodes,
+                "isReadOnly":     !showTraceCodes || (this.tcdomain.externalDomain == null && this.tcdomain.accessType != 'E'),
                 "dataSourceName": "snUpperLevelFilter",
                 "bindValue":      "ulDateCode",
             }, {
@@ -374,7 +378,7 @@ class TcDetailController extends TraceableConfigurationController {
                 "elementType":    "input",
                 "displayLabelID": "WORK_ORDER",
                 "isVisible":      showTraceCodes,
-                "isReadOnly":     !showTraceCodes,
+                "isReadOnly":     !showTraceCodes || (this.tcdomain.externalDomain == null && this.tcdomain.accessType != 'E'),
                 "dataSourceName": "snUpperLevelFilter",
                 "bindValue":      "workOrder",
             }, {
@@ -382,7 +386,7 @@ class TcDetailController extends TraceableConfigurationController {
                 "elementType":    "input",
                 "displayLabelID": "RECEIVER",
                 "isVisible":      showTraceCodes,
-                "isReadOnly":     !showTraceCodes,
+                "isReadOnly":     !showTraceCodes || (this.tcdomain.externalDomain == null && this.tcdomain.accessType != 'E'),
                 "dataSourceName": "snUpperLevelFilter",
                 "bindValue":      "ulReceiverNumber",
             }, {
@@ -390,7 +394,7 @@ class TcDetailController extends TraceableConfigurationController {
                 "elementType":    "input",
                 "displayLabelID": "TRACE_CODE",
                 "isVisible":      showTraceCodes,
-                "isReadOnly":     !showTraceCodes,
+                "isReadOnly":     !showTraceCodes || (this.tcdomain.externalDomain == null && this.tcdomain.accessType != 'E'),
                 "dataSourceName": "snUpperLevelFilter",
                 "bindValue":      "ulTraceCode",
             }
@@ -418,7 +422,7 @@ class TcDetailController extends TraceableConfigurationController {
                 "elementType":    "input",
                 "displayLabelID": "LOT_CODE",
                 "isVisible":      showTraceCodes,
-                "isReadOnly":     !showTraceCodes,
+                "isReadOnly":     !showTraceCodes || (this.tcdomain.externalDomain == null && this.tcdomain.accessType != 'E'),
                 "dataSourceName": "snLowerLevelEntry",
                 "bindValue":      "lotCode",
             }, {
@@ -426,7 +430,7 @@ class TcDetailController extends TraceableConfigurationController {
                 "elementType":    "input",
                 "displayLabelID": "HEAT_CODE",
                 "isVisible":      showTraceCodes,
-                "isReadOnly":     !showTraceCodes,
+                "isReadOnly":     !showTraceCodes || (this.tcdomain.externalDomain == null && this.tcdomain.accessType != 'E'),
                 "dataSourceName": "snLowerLevelEntry",
                 "bindValue":      "heatCode",
             }, {
@@ -434,7 +438,7 @@ class TcDetailController extends TraceableConfigurationController {
                 "elementType":    "input",
                 "displayLabelID": "DATE_CODE",
                 "isVisible":      showTraceCodes,
-                "isReadOnly":     !showTraceCodes,
+                "isReadOnly":     !showTraceCodes || (this.tcdomain.externalDomain == null && this.tcdomain.accessType != 'E'),
                 "dataSourceName": "snLowerLevelEntry",
                 "bindValue":      "dateCode",
             }, {
@@ -442,7 +446,7 @@ class TcDetailController extends TraceableConfigurationController {
                 "elementType":    "input",
                 "displayLabelID": "WORK_ORDER",
                 "isVisible":      showTraceCodes,
-                "isReadOnly":     !showTraceCodes,
+                "isReadOnly":     !showTraceCodes || (this.tcdomain.externalDomain == null && this.tcdomain.accessType != 'E'),
                 "dataSourceName": "snLowerLevelEntry",
                 "bindValue":      "workOrder",
             }, {
@@ -450,7 +454,7 @@ class TcDetailController extends TraceableConfigurationController {
                 "elementType":    "input",
                 "displayLabelID": "RECEIVER",
                 "isVisible":      showTraceCodes,
-                "isReadOnly":     !showTraceCodes,
+                "isReadOnly":     !showTraceCodes || (this.tcdomain.externalDomain == null && this.tcdomain.accessType != 'E'),
                 "dataSourceName": "snLowerLevelEntry",
                 "bindValue":      "receiverNumber",
             }, {
@@ -458,7 +462,7 @@ class TcDetailController extends TraceableConfigurationController {
                 "elementType":    "input",
                 "displayLabelID": "TRACE_CODE",
                 "isVisible":      showTraceCodes,
-                "isReadOnly":     !showTraceCodes,
+                "isReadOnly":     !showTraceCodes || (this.tcdomain.externalDomain == null && this.tcdomain.accessType != 'E'),
                 "dataSourceName": "snLowerLevelEntry",
                 "bindValue":      "traceCode",
             }
@@ -1058,6 +1062,7 @@ class TcDetailController extends TraceableConfigurationController {
     }
 
     loadUpperLevelCommentAttachments ( upperLevelData ) {
+        this.upperLevelAttachSettings.isViewOnly = !upperLevelData || (this.tcdomain.externalDomain == null && this.tcdomain.accessType != 'E');
         if ( upperLevelData ) {
             this.upperLevelAttachSettings.attachmentGrp = upperLevelData.attachmentGrp;
             let upperLevelTextReqDto = {
@@ -1078,6 +1083,7 @@ class TcDetailController extends TraceableConfigurationController {
     }
 
     loadLowerLevelCommentAttachments ( lowerLevelData ) {
+        this.lowerLevelAttachSettings.isViewOnly = !lowerLevelData || (this.tcdomain.externalDomain == null && this.tcdomain.accessType != 'E');
         if ( lowerLevelData ) {
             this.lowerLevelAttachSettings.attachmentGrp = lowerLevelData.attachmentGrp;
             let upperLevelTextReqDto = {
