@@ -1,4 +1,4 @@
-// LINT_TAG 6056E0DBDDCCF13148D3C85C67E0C6DC9017BBB890C16314B302BDD5C95C4A46
+// LINT_TAG CB33D5F8C58C536A724A7A20EB9D1BF581825BDC11C35B108C95D496D482651D
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -422,6 +422,14 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
                 e.component.selectRowsByIndexes(0);
                 this.domain.currentRICriteriaIndex = 0;
                 this.validatedCriteria = false;
+                if (this.domain.currentSelectedRI.inspStatus != 'C') {
+                    let params = {
+                        value: this.domain.currentSelectedRICriteria.critCode,
+                        valueSn: this.domain.currentSelectedRICriteria.riResultPk,
+                        valueType: "riCriteria"
+                    }
+                    checkSkillValidation(self, params);
+                }
             } else {
                 this.domain.currentSelectedRICriteria = this.domain.RICriteriaListData[this.domain.currentRICriteriaIndex];
                 e.component.selectRowsByIndexes(this.domain.currentRICriteriaIndex);
