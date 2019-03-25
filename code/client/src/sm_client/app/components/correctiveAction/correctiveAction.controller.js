@@ -1,4 +1,4 @@
-// LINT_TAG 701E2CF56391C2F24372FF77BD2EC0F7DB7F5C9A1DB04B1BFF4B779E0D73DF7F
+// LINT_TAG DC00EEA13456642BA64D5FE8CD19F8A0A6DD0F05B65D84DC4E1985AEB9BA629B
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -984,6 +984,22 @@ class CorrectiveActionController extends ComponentController {
                 this[elementToView.ngChangeEventName]( );
             };
         }
+    }
+
+    getAttachmentSettings() {
+        let attachmentSetting = {
+            "isViewOnly":          false,
+            "moduleType":          "CA",
+            "canInsertAttachment": true,
+            "maxAttachmentSize":   0,
+            "allowProprietary":    false,
+            "canShowProprietary":  false,
+            "businessUnit":        "",
+            "attachmentGrp":       0,
+            "viewingDoc":          false
+        };
+        this.setupAttachBars(attachmentSetting);
+        return attachmentSetting;
     }
 
     returnToParent() {

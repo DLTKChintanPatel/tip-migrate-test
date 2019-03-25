@@ -1,4 +1,4 @@
-// LINT_TAG 75B37036F5E6BB077F2509FBA1E80D999C2953D0EB9EB5C7556F7AC4FF8A3DA9
+// LINT_TAG 39B564271FD28B4D19FBA2DE4E3A75A94165D5B45A955BF0A78DCC659B3E8624
 'use strict';
 import $log from 'hlog';
 import CorrectiveActionController from '../correctiveAction.controller';
@@ -33,7 +33,19 @@ class CaIdentificationController extends CorrectiveActionController {
         this.location = $location;
         this.caIdentificationService = caIdentificationService;
         this.messageDialogBoxService = messageDialogBoxService;
-        this.casn = $stateParams.casn;
+
+        //if redirected from a ca-link
+        let url = new URL(window.location.href);
+        if (url.searchParams.get("casn"))  {
+            let casn = url.searchParams.get("casn");
+            if (casn) {
+                this.casn = casn;
+            }
+        } 
+        else {
+            this.casn = $stateParams.casn;
+        } 
+
         this.domain.caReturnState = $stateParams.caReturnState;
         this.isFromCaUIConfig = false;
         this.continueWithoutSaving = false;
@@ -1854,8 +1866,8 @@ class CaIdentificationController extends CorrectiveActionController {
                 } else {
                     // rjw: following NC pattern as we will be layering in other things like edit without reversing soon
                     let userCanEdit = (this.domain.userHasEditAccess && this.caRecord && this.caRecord.caStatus && (this.domain.getIsCaCreating() || !this.caData.recordAlreadyLocked));
-                    let canEditWithoutReverse = (this.caRecord.caStatus != 'CLS' && this.domain.getCaPwadmin().alwEditWoRev) ||
-                                                (this.caRecord.caStatus == 'CLS' && this.domain.getCaPwadmin().alwEditWoRevCls);
+                    let canEditWithoutReverse = (this.caRecord.caStatus != 'CLS' && this.domain.getCaPwadmin().alwEditWoRev == 'T') ||
+                                                (this.caRecord.caStatus == 'CLS' && this.domain.getCaPwadmin().alwEditWoRevCls == 'T');
                     this.canEditThisStatus = userCanEdit && (this.caRecord.caStatus == "NEW" || this.caRecord.caStatus == "NA" || canEditWithoutReverse);
                     if (!userCanEdit || (this.userData.restrictSupplier && !this.isSameLoginIdOrValidApprGrpMember(this.userData.loginId, this.caRecord.caWhoResp, this.enums.MODULE_NAME.CA))) {
                         this.setScreenViewOnly();
