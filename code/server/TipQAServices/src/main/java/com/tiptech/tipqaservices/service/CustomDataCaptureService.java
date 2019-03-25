@@ -1,4 +1,4 @@
-// LINT_TAG A795A0991C81A055B747F6C8BAA12EBF0AC4375F9A9015E341A1C55712E98DC
+// LINT_TAG 388CC4BB70D0D6261A6E48183224D4DD1261EC518100833BD9F538753168AEF1
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -279,7 +279,7 @@ public class CustomDataCaptureService {
         if(listNode == null) {
             listNode = node.get("radioGroupOptions");
         }
-        if(listNode.isArray()) {
+        if(listNode != null && listNode.isArray()) {
             for( JsonNode onode : listNode ) {
                 ChoicePairDTO dto = new ChoicePairDTO();
                 dto.setValue(onode.textValue());
