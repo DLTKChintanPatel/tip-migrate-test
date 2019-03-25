@@ -1,4 +1,4 @@
-// LINT_TAG 4FD108CFB6AF7B8AD824114BE153721E2E4F826C06CF0FCC016B1B7E7C710422
+// LINT_TAG 85F1B36AF2D2E5C95A47DB5898609E55F18B3DD9BA68C17CC39CC081BEFE748F
 'use strict';
 import $log from 'hlog';
 import AuditProcessController from '../auditProcess.controller';
@@ -26,10 +26,11 @@ class AuditIdentificationController extends AuditProcessController {
         this.auditamsn = $stateParams.amsn;
         console.log('toStateData', this.auditParams);
         this.auditIdentificationData = "";
+        this.domain.amRecord = "";
         this.parentScope = $scope.$parent.$parent.vm;
         this.auditIdentificationService = auditIdentificationService;
         this.params = this.domain.getAuditIdentificationParams();
-        this.isAuditReadOnly = ((this.params && this.params.isAuditViewOnly)? true : false);
+        this.domain.isAuditReadOnly = ((this.params && this.params.isAuditViewOnly)? true : false);
         this.defaultContacts = [];
         this.processCodeListData = [];
         this.partGroupListData = [];
@@ -104,6 +105,14 @@ class AuditIdentificationController extends AuditProcessController {
             self.clickSaveIdentification();
          });
 
+        $scope.$on('AM_INITIATE', () => {
+            self.openAuditSetParameters();
+        });
+
+        $scope.$on('AM_REASSIGN', () => {
+            self.reassignAmPrompt();
+        });
+
         var displayAdminPane = false;
         this.handleAdminUIPaneOpenClose("auditIdentificationParentId",displayAdminPane);
     }
@@ -111,7 +120,7 @@ class AuditIdentificationController extends AuditProcessController {
     assignVariables(){
         this.fromAssignedTo = false;
         this.fromToBeAudited = true;
-        this.isAuditReadOnly = (this.auditParams && this.auditParams.isAuditViewOnly) ? true: false
+        this.domain.isAuditReadOnly = (this.auditParams && this.auditParams.isAuditViewOnly) ? true: false
         this.isAmSchedulingDisabled = true
     }
 
@@ -315,7 +324,7 @@ class AuditIdentificationController extends AuditProcessController {
         this.assingViewDataSources(this.criticalView, this.standardView, this.adminDrawerView);
         this.isAmSchedulingDisabled = true;
         if(!this.userData.restrictSupplier && this.userData.menuAccessMap.AMfrmAmAuditMaint384){
-            if(this.userData.menuAccessMap.AMfrmAmAuditMaint384.accessType == "E" && (this.isAuditReadOnly == false) && this.auditIdentificationData.amRecord.auditStatus == "W" ){
+            if(this.userData.menuAccessMap.AMfrmAmAuditMaint384.accessType == "E" && (this.domain.isAuditReadOnly == false) && this.auditIdentificationData.amRecord.auditStatus == "W" ){
                 this.isAmSchedulingDisabled = false;
             }
         }
@@ -998,14 +1007,14 @@ class AuditIdentificationController extends AuditProcessController {
         ];
     }
     loadAuditIdentificationData(auditParams) {
-        this.isAuditReadOnly = ((auditParams && auditParams.isAuditViewOnly)? true : false);
+        this.domain.isAuditReadOnly = ((auditParams && auditParams.isAuditViewOnly)? true : false);
         let request = {
             amSn: auditParams.amsn,
             auditTypeRev: auditParams.auditTypeRev,
             loginId: this.userData.loginId,
             businessUnit: auditParams.businessUnit,
             auditTypeCode: auditParams.auditType,
-            lockRecord: !this.isAuditReadOnly
+            lockRecord: !this.domain.isAuditReadOnly
         }
         var self = this;
         if(request.amSn && request.loginId && request.businessUnit) {
@@ -1023,7 +1032,7 @@ class AuditIdentificationController extends AuditProcessController {
                         self.bindDataToScreen(data);
                     }else {
                         self.bindDataToScreen(data);
-                        if(!self.isAuditReadOnly){
+                        if(!self.domain.isAuditReadOnly){
                             self.isAmSchedulingDisabled = false;
                         }
                     }
@@ -1067,7 +1076,7 @@ class AuditIdentificationController extends AuditProcessController {
     }
 
     loadAuditIdentificationDataFromAmsn(auditParams) {
-        this.isAuditReadOnly = true;
+        this.domain.isAuditReadOnly = true;
         var self = this;
         this.isAmSchedulingDisabled = true
         this.auditIdentificationService.getAuditIdentificationData(auditParams)
@@ -1109,6 +1118,7 @@ class AuditIdentificationController extends AuditProcessController {
         data.amRecord.dateModified = data.amRecord.dateModified? ((typeof data.amRecord.dateModified) == "string"? this.frmtDateToDate(data.amRecord.dateModified) : this.dateToFrmtDate(data.amRecord.dateModified)) :data.amRecord.dateModified;
 
         this.auditIdentificationData = data;
+        this.domain.amRecord = data.amRecord;
         this.amTypeData = data.amType? data.amType : this.domain.getAmType();
         this.amRecord = data.amRecord;
         this.amsn = data.amRecord.amsn;
@@ -1183,7 +1193,7 @@ class AuditIdentificationController extends AuditProcessController {
 
     /**Set screen in view only mode */
     setScreenViewOnly() {
-        this.isAuditReadOnly = true;
+        this.domain.isAuditReadOnly = true;
         this.standardAuditObjectiveAttachSettings.isViewOnly = true;
         let combinedArrayOfAllSection = [];
         if ( this.criticalView ) {
@@ -1258,7 +1268,7 @@ class AuditIdentificationController extends AuditProcessController {
 
 
 
-            if(!this.isAuditReadOnly){
+            if(!this.domain.isAuditReadOnly){
                 this.lookUpUIElementById["5"].isReadOnly = false
                 // if(this.amTypeData.lockSiteCode == "T"){
                 //     this.lookUpUIElementById["5"].isReadOnly = true;
@@ -1412,12 +1422,14 @@ class AuditIdentificationController extends AuditProcessController {
                 else{
 
                     if(this.auditIdentificationData.amRecord.amsn){
-                        this.auditIdentificationData = data.auditIdentificationData
+                        this.auditIdentificationData = data.auditIdentificationData;
+                        this.domain.amRecord = this.auditIdentificationData.amRecord;
                         this.bindDataToScreen(data.auditIdentificationData);
                         this.setHeaderInfo(data.auditIdentificationData.amRecord, this.parentScope);
                         this.setRecord(data.auditIdentificationData.amRecord, this.parentScope);
                     }else{
-                        this.auditIdentificationData = data.auditIdentificationData
+                        this.auditIdentificationData = data.auditIdentificationData;
+                        this.domain.amRecord = this.auditIdentificationData.amRecord;
                         this.bindDataToScreen(data.auditIdentificationData);
                         this.setHeaderInfo(data.auditIdentificationData.amRecord, this.parentScope);
                         this.setRecord(data.auditIdentificationData.amRecord, this.parentScope);
@@ -1946,14 +1958,14 @@ class AuditIdentificationController extends AuditProcessController {
     }
 
     openAssignedToFindForm(){
-        if(!this.isAuditReadOnly){
+        if(!this.domain.isAuditReadOnly){
             this.fromAssignedTo = true
             openPersonApprovalGroupModal(this, "AM_IDENTIFICATION");
         }
     }
 
     openToBeAuditedFindForm(){
-        if(!this.isAuditReadOnly){
+        if(!this.domain.isAuditReadOnly){
             this.fromToBeAudited = true
             openPersonApprovalGroupModal(this, "AM_IDENTIFICATION");
         }
@@ -2168,9 +2180,10 @@ class AuditIdentificationController extends AuditProcessController {
                 angular.element('#warningMess').modal('show');
             }
             else{
-                this.auditIdentificationData.amRecord = data.amRecord
-                this.amRecord = data.amRecord
-                this.loadUILayout(data.amRecord.auditType, data.amRecord.auditTypeRev)
+                this.auditIdentificationData.amRecord = data.amRecord;
+                this.amRecord = data.amRecord;
+                this.domain.amRecord = data.amRecord;
+                this.loadUILayout(data.amRecord.auditType, data.amRecord.auditTypeRev);
                 this.updateViews();
                 this.setHeaderInfo(this.amRecord, this.parentScope);
                 this.dataChanged = false;
@@ -2300,12 +2313,16 @@ class AuditIdentificationController extends AuditProcessController {
         return this.isStatusViewOnly || super.objectIsEmpty(this.auditIdentificationData);
     }
 
+    hideReassign() {
+        return (this.userData.restrictSupplier || !this.auditIdentificationData.amRecord || this.domain.isAuditReadOnly);
+    }
+
         /** Disable and enable field based on Am type */
     setElementState ( element, readOnlyValue, validateValue, forceRequired, editWoRevValue ) {
         if ( readOnlyValue == 'T' || this.getIsStatusViewOnly() ) {
             this.lookUpUIElementById[element].isReadOnly = true;
         } else {
-            this.lookUpUIElementById[element].isReadOnly = !( this.isAuditReadOnly || ( editWoRevValue && editWoRevValue == 'T' && this.canEditWithoutReverse ) );
+            this.lookUpUIElementById[element].isReadOnly = !( this.domain.isAuditReadOnly || ( editWoRevValue && editWoRevValue == 'T' && this.canEditWithoutReverse ) );
         }
         this.lookUpUIElementById[element].validationType = validateValue;
         this.lookUpUIElementById[element].isLocked = readOnlyValue == 'T' ? true : false;

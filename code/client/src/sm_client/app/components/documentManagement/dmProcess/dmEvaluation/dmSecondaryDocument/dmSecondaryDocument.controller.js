@@ -1,13 +1,8 @@
-// LINT_TAG B20EC3A2C777926F8D407C91E9438DDC22E89AB61A6896622E9F7D59D58E797
+// LINT_TAG 95B21B796F34175E939BACFE969FCA39C16F53B67E37F74D2A6BC00DD00C3288
 'use strict';
 import $log from 'hlog';
 //import dmProcessController from '../../dmProcess.controller';
 import dmEvaluationController from '../dmEvaluation.controller';
-import { openNonconformanceFindForm } from '../../../../common/nonconformanceFindForm/nonconformanceFindForm.controller';
-import { openDmTypeFindForm } from '../../../../common/dmTypeFindForm/dmTypeFindForm.controller';
-import { openDmNumberFindForm } from '../../../../common/dmNumberFindForm/dmNumberFindForm.controller';
-import { openDepartmentFindForm } from '../../../../common/departmentFindForm/departmentFindForm.controller';
-//import { openDmNumbersFindForm } from '../../../../common/dmNumbersFindForm/dmNumbersFindForm.controller';
 
 
 class dmSecondaryDocumentController extends dmEvaluationController {
@@ -21,12 +16,15 @@ class dmSecondaryDocumentController extends dmEvaluationController {
         this.dmSecondaryDocumentService = dmSecondaryDocumentService;
         this.userData = this.dataService.getUser().getUserData();
         this.vari = this.dataService.returnLanguage();
-        this.domain.escalationDataEdited = false;
-        this.domain.disabledNavigationBar = false;
-        this.queryData = [];
-        this.queryData.dmStatusList = ["WE","WA","WR","REL"];
-        this.allOpenStatusSelected = true;
-        this.toggleBtn = this.vari[0].CLEAR;
+        this.$http = $http;
+        this.messageDialogBoxService = messageDialogBoxService;
+
+        if(this.userData.menuAccessMap.DMtsEvaluation659 && this.userData.menuAccessMap.DMtsEvaluation659.accessType == 'E' && this.domain.dmData && this.domain.dmData.dmRecord && this.domain.dmData.dmRecord.dmStatus === "WE" && this.domain.dmData.dmType.activateSecdDocManagement === "T") {
+            this.relationIsScreenReadOnly = false;
+        } else {
+            this.relationIsScreenReadOnly = true;
+        }
+
         var self = this;
         $scope.$on('tip:logout', () => {
             $log.info("dmSecondaryDocument tip:logout");
@@ -50,146 +48,218 @@ class dmSecondaryDocumentController extends dmEvaluationController {
             self.$state.go( self.stateName, {}, { "reload": self.stateName } );
         }); 
         
-        this.activate();
     }
 
-    activate() {
-        this.getNcTypeList();
+    allowInsert(){
+        if(this.relationIsScreenReadOnly){
+            return true;
+        }
+        if(!this.domain.dmData.dmRecord.filenameSecondary){
+            return false;
+        }
+        return true;
     }
 
-    getNcTypeList() {
-        let request = {
-            "businessUnit": this.userData.businessUnit
-        };
-        this.dataService.getDmVoidDocumentList(request)
-            .then(data => {
-                $log.info('Received: ', data.data);
+    allowUpdate(){
+        if(this.relationIsScreenReadOnly){
+            return true;
+        }
+        if(this.domain.dmData.dmRecord.filenameSecondary){
+            return false;
+        }
+        return true;
+    }
+
+    allowDelete(){
+        if(this.relationIsScreenReadOnly){
+            return true;
+        }
+        if(this.domain.dmData.dmRecord.filenameSecondary){
+            return false;
+        }
+        return true;
+    }
+
+    insertSecondary(fileSelected){
+        if (fileSelected) {
+            let params = this.insertReqDto;
+            params.dmsn = this.domain.dmData.dmRecord.dmsn;
+            params.businessUnit = this.domain.dmData.dmRecord.businessUnit;
+            params.loginId = this.userData.loginId;
+            this.dataService.updateSecondaryDmDocument(params).then(data => {
                 if (data.data.message) {
-                    this.$state.go('error', { "data": data.data.message });
-                } else {
-                    this.ncTypeList = data.data.ncTypeList;
+                    this.warningMessage = this.getVariMessage(data.data.message);
+                    angular.element("#warningMess").modal("show");
+                } else if (data.data.dmDocument) {
+                    this.domain.dmData.dmRecord = data.data.dmDocument;
+                    this.domain.makeDmCopy();
+                }
+            });
+        } else {
+            this.selectFilesForInsert();
+        }
+    }
+
+    preparedInsertFile(fileInfo) {
+        let attachmentUploadDTO = {};
+        attachmentUploadDTO.filename = fileInfo.name;
+        attachmentUploadDTO.businessUnit = this.userData.businessUnit;
+        attachmentUploadDTO.documentStoredAs = "P";
+        let self = this;
+        //converting Base64
+        var reader = new FileReader();
+        reader.onload = (function (evt) {
+            var binary = '';
+            var bytes = new Uint8Array(evt.target.result);
+            var len = bytes.byteLength;
+            for (var i = 0; i < len; i++) {
+                binary += String.fromCharCode(bytes[i]);
+            }
+            attachmentUploadDTO.attachment = window.btoa(binary);
+            self.insertReqDto = attachmentUploadDTO;
+            self.insertSecondary(true);
+        });
+        reader.readAsArrayBuffer(fileInfo);
+        // this.documentNames.push(attachmentUploadDTO.filename);
+    }
+
+    selectFilesForInsert() {
+        this.attachedDocuments = [];
+        this.documentNames = [];
+        let self = this;
+        // if ( this.checkInFileChooser == null ) {
+        this.checkInFileChooser = document.createElement("INPUT");
+        this.checkInFileChooser.setAttribute("type", "file");
+        this.checkInFileChooser.setAttribute("ng-model", "file");
+        this.checkInFileChooser.setAttribute("ng-change", "insertFileChecks()");
+        this.checkInFileChooser.addEventListener('change', function (evt) {
+            let selectedFiles = evt.target.files;
+            self.fileRef = selectedFiles[0];
+            self.insertFileChecks();
+            evt.target.value = null;
+        }, false);
+        // }
+        this.checkInFileChooser.click();
+    }
+
+    insertFileChecks() {
+        if (!this.fileRef) {
+            return;
+        }
+        if (this.fileRef) {
+            this.preparedInsertFile(this.fileRef);
+        }
+    }
+
+
+
+    delete() {
+        if (this.fileRef.name != this.domain.dmData.dmRecord.filename) {
+            let warningMessage = this.vari[0].CHECK_IN_DOCUMENT_WARN_ON_NEW_DOC;
+            this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
+                .then(response => {
+                    if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                        this.preparedInsertFile(this.fileRef);
+                    } else if (response == this.enums.MESSAGE_DIALOG_BOX.NO) {
+                        this.selectFilesForInsert();
+                    }
+                });
+        } else {
+            this.preparedInsertFile(this.fileRef);
+        }
+    }
+
+    deleteSecondary(){
+        let warningMessage = this.vari[0].DELETE_SECONDARY_DOC;
+        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
+            .then(response => {
+                if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                    let params = {
+                        dmsn: this.domain.dmData.dmRecord.dmsn,
+                        businessUnit: this.domain.dmData.dmRecord.businessUnit,
+                        loginId: this.userData.loginId,
+                        isDeleting: true,
+                    }
+                    this.dataService.updateSecondaryDmDocument(params).then(data => {
+                        if (data.data.message) {
+                            this.warningMessage = this.getVariMessage(data.data.message);
+                            angular.element("#warningMess").modal("show");
+                        } else if (data.data.dmDocument) {
+                            this.domain.dmData.dmRecord = data.data.dmDocument;
+                            this.domain.makeDmCopy();
+                        }
+                    });
                 }
             });
     }
 
-    NcTypeModified(ncType) {
-        this.selectedNcType = this.ncTypeList.find(t => t.typeCode === ncType);
-        this.queryData.typeDesc = this.selectedNcType.typeDesc;
+    drilldownAssignedTo() {
+        if(this.domain.dmData && this.domain.dmData.dmRecord && this.domain.dmData.dmRecord.whoModifiedSecondary){
+            this.viewInfoDrilldown(this.domain.dmData.dmRecord.whoModifiedSecondary, this.vari[0].ASSIGNED_TO, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
+        }
     }
 
-    queryNonconform() {
-        if (this.queryData.dmStatusList) {
-            this.domain.queriedData = this.queryData;
-            let params = {
-                dmTypeCode: this.queryData.dmTypeCode ? this.queryData.dmTypeCode : null,
-                dmsn: this.queryData.dmsn ? this.queryData.dmsn : 0,
-                nextEscDate: this.queryData.nextEscDate ? this.queryData.nextEscDate : null,
-                businessUnit: this.userData.businessUnit,
-                dmStatusList: this.queryData.dmStatusList,
-                dmTypeList:[]
-            }
-            this.dataService.getDmVoidDocumentList(params)
-                .then(data => {
-                    $log.info('NonconformList: ', data);
-                    if (data.data.message) {
-                        this.warningMessage = data.data.message;
-                        angular.element('#dmSecondaryDocumentWarningModal').modal('show');
-                    }
-                    else {
-                        this.domain.EscalationList = data.data.ncList;
-                        this.domain.selectedEscalation = null;
-                        this.navigateToListTab();
-                    }
+    downloadImage(){
+        this.downloadFile(this.domain.dmData.dmRecord);
+    }
+
+    downloadFile(data) {
+        let self = this;
+        this.API_BASE_URL = this.dataService.API_BASE_URL;
+        var url = this.API_BASE_URL + 'downloadDMDocument';
+        let downloadFileParams = {}
+        downloadFileParams.dmsn = data.dmsn;
+        downloadFileParams.docRev = data.docRev;
+        downloadFileParams.fileName = data.filenameSecondary;
+        downloadFileParams.businessUnit = data.businessUnit;
+        downloadFileParams.useDmDocument = true;
+        downloadFileParams._csrf = this.xsrf;
+        this.dataService.updateRequests(false); //Show load panel
+        return this.$http({
+            method: 'POST',
+            url: url,
+            data: 'dmsn=' + data.dmsn + '&docRev=' + data.docRev + '&fileName=' + data.filenameSecondary + '&businessUnit=' + data.businessUnit + '&useDmDocument=' + true + '&_csrf=' + data._csrf,
+            headers: {
+                'Content-Type': 'application/x-www-form-urlencoded; charset=UTF-8',
+                'Accept': 'text/html, */*'
+            },
+            responseType: 'arraybuffer'
+        }).then(function (resp, status) {
+            self.dataService.updateReponses(false); //Hide load panel
+            let respData = resp.data;
+            console.log('success');
+            let headers = new Headers();
+
+            var filename = headers['x-filename'];
+            var contentType = headers['content-type'];
+
+            var linkElement = document.createElement('a');
+            try {
+                var blob = new Blob([respData], { type: contentType });
+                var downloadUrl = window.URL.createObjectURL(blob);
+
+                linkElement.setAttribute('href', downloadUrl);
+                linkElement.setAttribute("download", data.filename);
+
+                var clickEvent = new MouseEvent("click", {
+                    "view": window,
+                    "bubbles": true,
+                    "cancelable": false
                 });
-        }else{
-            this.warningMessage = this.vari[0].SELECT_AT_LEAST_ONE_STATUS;
-            angular.element('#dmSecondaryDocumentWarningModal').modal('show');
-        }
-
+                linkElement.dispatchEvent(clickEvent);
+            } catch (ex) {
+                console.log(ex);
+            }
+            return true;
+        },
+            function (response) {
+                self.dataService.updateReponses(false);
+                console.log('error');
+                return false;
+            }
+        );
     }
 
-    navigateToListTab() {
-        this.$state.go('app.dmescalation.dmescalationlist');
-    }
-
-    //Find Form Start
-    openNcNumber() {
-        angular.element('#nonconformanceQuery').modal('show');
-        openNonconformanceFindForm(this);
-    }
-
-    nonconformanceFindFormGridClickOK(rowData){
-        angular.element('#nonconformanceQuery').modal('hide');
-        this.queryData.dmsn = rowData.dmsn;
-    }
-    
-    openDmTypeFindForm() {
-        angular.element('#typeQuery').modal('show');
-        openDmTypeFindForm(this);
-    }
-
-    dmTypeFindFormGridClickOK (selectedRow) {
-        angular.element('#typeQuery').modal('hide');
-        if(selectedRow && selectedRow[0].deptNumber) {
-            this.domain.currentBusinessUnitDetail.deptNum = selectedRow[0].deptNumber;
-            this.domain.currentBusinessUnitDetail.deptNumDescription = selectedRow[0].deptName;
-            this.currentBusinessUnitDataChanged();
-        }
-    }
-    openDmNumberFindForm() {
-        angular.element('#dmNumberQuery').modal('show');
-        openDmNumberFindForm(this);
-    }
-
-    dmNumberFindFormGridClickOK (selectedRow) {
-        angular.element('#dmNumberQuery').modal('hide');
-        if(selectedRow && selectedRow[0].deptNumber) {
-            this.domain.currentBusinessUnitDetail.deptNum = selectedRow[0].deptNumber;
-            this.domain.currentBusinessUnitDetail.deptNumDescription = selectedRow[0].deptName;
-            this.currentBusinessUnitDataChanged();
-        }
-    }
-
-    openDepartmentFindForm() {
-        angular.element('#departmentQuery').modal('show');
-        openDepartmentFindForm(this);
-    }
-    departmentFindFormGridClickOK(selectedRows) {
-        if (selectedRows != null && selectedRows[0] != null) {
-            this.domain.loginIdQuery.departmentNumber = selectedRows[0].deptNumber;
-        }
-        angular.element('#departmentQuery').modal('hide');
-    }
-
-    openDmNumbersFindForm() {
-        angular.element('#dmNumbersQuery').modal('show');
-        openDmNumbersFindForm(this);
-    }
-    departmentFindFormGridClickOK(selectedRows) {
-        if (selectedRows != null && selectedRows[0] != null) {
-            this.domain.loginIdQuery.departmentNumber = selectedRows[0].deptNumber;
-        }
-        angular.element('#departmentQuery').modal('hide');
-    }
-    
-    //Find Form End
-
-    selectAllOpenStatus(){
-        if(!this.allOpenStatusSelected){
-            this.queryData.dmStatusList = ["WE","WA","WR","REL"];
-            this.allOpenStatusSelected = true;
-            this.toggleBtn = this.vari[0].CLEAR;
-        }else{
-            this.queryData.dmStatusList = "";
-            this.toggleBtn = this.vari[0].ALL_OPEN;
-            this.allOpenStatusSelected = false;
-        }
-
-    }
-
-    clearQueryData() {
-        this.queryData = [];
-    }
 }
 
 export default dmSecondaryDocumentController;
