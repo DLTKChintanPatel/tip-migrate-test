@@ -260,7 +260,8 @@ public class ApplicationKeywords extends APIKeywords {
 
 			WebElement tableXpath=findWebElement(table);
 			List<WebElement> tableHeadersXpath = findWebElementsFrom(tableXpath, tableHeader);
-
+			//int size=tableHeadersXpath.size();
+			
 			for (WebElement element : tableHeadersXpath) {
 				String textColumnHeader = element.getText().trim();
 
@@ -383,7 +384,7 @@ public class ApplicationKeywords extends APIKeywords {
 		try {
 			String btn_tabName = "" + tabName + " Tab name#xpath=//a[contains(text(),'" + tabName + "')]";
 			if(isElementPresent(btn_tabName)) {
-				clickOn(btn_tabName);
+				clickOnSpecialElement(btn_tabName);
 			}
 			else {
 				testStepFailed("\""+tabName+"\" menu failed to display");

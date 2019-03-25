@@ -33,9 +33,10 @@ public class SM_REQN_1653 extends ApplicationKeywords {
 		clickOnButton("Ok");
 		*/
 		
-		login("presup1","presup1");
-		
-		clickOnSideTab("Nonconformance");
+		//login("presup1","presup1");
+		login("indium","indium");
+		nonconformance.DispositioncodeDataCreation( "SET", "SET",  "SEE_Desc",  "A", "RR"); 
+	/*clickOnSideTab("Nonconformance");
 		clickOnAccessControlTab("Nonconformance");
        
 		String NC_type = retrieve("nctype");
@@ -76,7 +77,7 @@ public class SM_REQN_1653 extends ApplicationKeywords {
 		nonconformance.LetterFieldValidation_by_clickingForward_Backword_btn();
 		
 		logout();
-		
+*/		
 		if (login_logout.testFailure || accessControl.testFailure || nonconformance.testFailure) {
 			this.testFailure = true;
 		}

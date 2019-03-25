@@ -324,7 +324,7 @@ public class TC014_01_QueryTab extends ApplicationKeywords{
 		clickOnTab("Part Number Relation");
 		
 //WR-35484-MK0020.21
-		masterData.verifyFormAsDepicted(); 
+		//masterData.verifyFormAsDepicted(); 
 
 //WR-35484-MK0020.27
 testStepInfo("WR-35484-MK0020.27");		

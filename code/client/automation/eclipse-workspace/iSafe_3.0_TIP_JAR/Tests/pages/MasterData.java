@@ -1,5 +1,8 @@
 package pages;
 
+import java.text.DateFormat;
+import java.text.SimpleDateFormat;
+import java.util.Date;
 import java.util.List;
 
 import org.openqa.selenium.By;
@@ -16,7 +19,13 @@ public class MasterData extends ApplicationKeywords {
 	private static final String tableHeader = "Table Header Xpath#xpath=//div[@class='dx-treelist-headers']//tr//td";
 	private static final String tableRow = "List Table Rows#xpath=//tr[contains(@class,'dx-data-row')]";
 	private static final String tableColumnData = "Table Column Data#xpath=//div[@class='dx-scrollable-wrapper']//tr//td";
-
+	private static final String Plus_icon = "Plus icon in processcode page#xpath=//button[@title='New']//i[@class='glyphicon glyphicon-plus noMargin']";
+	private static final String Save_icon = "Save icon in processcode page#xpath=//button[@title='Save']//i[@class='glyphicon glyphicon-ok noMargin']";
+	private static final String ModuleDropdown = "Module dropdown#xpath=//label[normalize-space()='Module']/../following-sibling::div//select[@class='form-control ng-pristine ng-untouched ng-valid ng-empty']";
+	private static final String DefaultAllDropdown = "DefaultAll dropdown#xpath=//button[normalize-space()='Default All']/../following-sibling::div//select";
+	
+	
+	String processCode1;
 	public MasterData(BaseClass obj) {
 		super(obj);
 
@@ -317,9 +326,7 @@ public class MasterData extends ApplicationKeywords {
 
 	}
 
-	public void verifyFormAsDepicted() {
 
-	}
 
 	public void verifyDropdownValues(String optionDescriptionValue, String optionFieldValue, String className)
 	{
@@ -340,4 +347,135 @@ public class MasterData extends ApplicationKeywords {
 			e.printStackTrace();
 		}
 	}
+	
+	
+	public void EnterValIntextbox(String title,String txt_val) {
+		try {
+			final String val="textbox#xpath=//label[@title='"+title+"']//following-sibling::input[@type='text']";  
+			typeIn(val, txt_val);
+			testStepPassed("Sucessfully entered data in "+title+" text field");
+		} catch (Exception e) {
+					e.printStackTrace();
+					testStepFailed("Failed to enter data in "+title+" text field");
+		}		
+	}
+	public void SelectDropDown(String  dropdownname,String dropdownval) {
+		try {
+			final String val ="Select from drop down#xpath=//label[@title='"+dropdownname+"']/..//select";
+			moveToElement(val);
+			selectFromDropdown(val, dropdownval);
+			testStepPassed("Succesfully  selected the "+dropdownname+"dropdown");
+		} catch (Exception e) {
+			
+			e.printStackTrace();
+			testStepFailed("Failed to select the "+dropdownname+"dropdown");
+		} 
+	}
+
+	public void VerifyDefaultAllDropdown(String dropdownvalue,String dropdownvalue1) {
+		try {
+			clickOnSideTab("Access Control");
+			clickOnAccessControlTab("Menu Item Access");
+			selectFromDropdown(ModuleDropdown, dropdownvalue);
+			clickOnTab("Menu Item Access");
+			selectFromDropdown(DefaultAllDropdown, dropdownvalue1);
+			testStepPassed("Succesfully selected the DefaulytAll dropdown as "+dropdownvalue1);
+			
+		}
+		catch(Exception e) {
+			e.printStackTrace();
+			testStepFailed("Failed to select the value from dropdown");
+		}
+	}
+	public void verifyDefaultDropdownOption(String dropdownValue) {
+		String dropdown = "Dropdown#xpath=//label[normalize-space()='Module']/../following-sibling::div//select[@class='form-control ng-valid ng-not-empty ng-dirty ng-valid-parse ng-touched']//option[@selected='selected']";
+		WebElement MenuItemAccessXpath = findWebElement(dropdown);
+		String dropdownName = MenuItemAccessXpath.getText().trim();
+		if (dropdownName.equals(dropdownValue)) {
+
+			testStepPassed(dropdownValue + " is Default dropdown Value");
+
+		} else {
+			selectFromDropdown(dropdown, dropdownValue);
+			testStepPassed(dropdownValue + " is Default dropdown Value");
+		}
+
+	}
+	public void SelectCheckbox(String text) {
+		try {//Applies To AM
+			final String val="Check box in master page#xpath=//label[normalize-space()='"+text+"']//following-sibling::input";
+           String classvalue= getAttributeValue(val, "class");
+           if(classvalue.contains("ng-empty")) {
+        	   clickOn(val);
+        	   testStepPassed(text+"Check box selected succesfully");
+           }
+           else {
+        	   testStepFailed("Failed to select the "+text+"check box");
+           }
+		}
+		catch(Exception e) {
+			e.printStackTrace();
+			testStepFailed("Failed to select the checkbox");
+		}
+	}
+	public void checkboxSelection() {
+		int index=1;
+		try {
+			
+			List<WebElement> numberofCheckBox= driver.findElements(By.xpath("(//label[@class='ng-binding']//following-sibling::input)"));
+			int count =numberofCheckBox.size();
+			System.out.println(count);
+			
+			for (WebElement test : numberofCheckBox) {
+				String checkbox="Selecting the checkbox #xpath=(//label[@class='ng-binding']//following-sibling::input)["+index+"]";
+				
+				String classvalue= getAttributeValue(checkbox, "class");
+		           if(classvalue.contains("ng-empty")) {
+		        	   clickOn(checkbox);
+		        	   
+		        	   testStepPassed("Check box selected succesfully");
+		           }
+		           else {
+		        	  testStepInfo("Check Box already selected");
+		           }
+				
+				index++;
+				
+			}
+			
+		} catch (Exception e) {
+			e.printStackTrace();
+			testStepFailed("checkboxSelection method failed");
+		}
+	}
+	public String CreateProcesscode(/*String processCode */) {
+		String processcode="";
+		try {
+			clickOnSideTab("Master Data");
+			clickOnAccessControlTab("Process Code");
+			clickOn(Plus_icon);
+			DateFormat dateFormat = new SimpleDateFormat("yyyy/MM/dd HH:mm:ss");
+			Date date = new Date();
+			processCode1= processcode.concat(dateFormat.format(date));
+			EnterValIntextbox("Process Code",dateFormat.format(date));
+			EnterValIntextbox("Description","Indium");
+			//moveToElement(objectLocator);
+			SelectDropDown("Customer Approval Required","Yes");
+			/*SelectCheckbox("Applies To AM");
+			SelectCheckbox("Applies To CA");
+			SelectCheckbox("Applies To IP");
+			SelectCheckbox("Applies To NC Create / Predisposition Tab");
+			SelectCheckbox("Applies To NC Identification Tab");
+			SelectCheckbox("Applies To SR");*/
+			checkboxSelection();
+			clickOnSpecialElement(Save_icon);
+			testStepPassed("Succesfully created processcode");
+		} catch (Exception e) {
+			
+			e.printStackTrace();
+			testStepFailed("Failed to create Process code");
+		}
+		return processCode1;
+	}
+	
 }

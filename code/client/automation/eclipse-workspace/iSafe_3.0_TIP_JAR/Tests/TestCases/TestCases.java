@@ -279,6 +279,7 @@ public class TestCases {
 		//sM_REQ_919_TC_1.logout();
 		TestEnd();
 	}
+	
 	@Test(alwaysRun = true)
 	public void SM_REQ_923(Method method) {
 
@@ -5653,6 +5654,39 @@ public class TestCases {
 		TestEnd();
 	}
 	@Test(alwaysRun = true)
+	public void SM_REQ_571(Method method) {
+
+		TestStart(method.getName());
+		SM_REQ_571 sM_REQ_571 = new SM_REQ_571(obj);
+		
+		for (int i = 0; i < sM_REQ_571.iterationCount.size(); i++) {
+			sM_REQ_571.dataRowNo = Integer.parseInt(sM_REQ_571.iterationCount.get(i).toString());
+			sM_REQ_571.testStepInfo(
+					"################################DataSet: " + (i + 1) + "################################");
+			sM_REQ_571.sM_REQ_571();
+		}
+		obj.testFailure = sM_REQ_571.testFailure;
+		//SM.logout();
+		TestEnd();
+	}
+	@Test(alwaysRun = true)
+	public void SM_REQ_471(Method method) {
+
+		TestStart(method.getName());
+		SM_REQ_471 sM_REQ_471 = new SM_REQ_471(obj);
+		
+		for (int i = 0; i < sM_REQ_471.iterationCount.size(); i++) {
+			sM_REQ_471.dataRowNo = Integer.parseInt(sM_REQ_471.iterationCount.get(i).toString());
+			sM_REQ_471.testStepInfo(
+					"################################DataSet: " + (i + 1) + "################################");
+			sM_REQ_471.sM_REQ_471();
+		}
+		obj.testFailure = sM_REQ_471.testFailure;
+		//SM.logout();
+		TestEnd();
+	}
+
+	@Test(alwaysRun = true)
 	public void SM_REQN_1654(Method method) {
 
 		TestStart(method.getName());
@@ -5668,6 +5702,23 @@ public class TestCases {
 		//SM.logout();
 		TestEnd();
 	}
+	@Test(alwaysRun = true)
+	public void SM_REQN_1775(Method method) {
+
+		TestStart(method.getName());
+		SM_REQN_1775 sM_REQN_1775 = new SM_REQN_1775(obj);
+		
+		for (int i = 0; i < sM_REQN_1775.iterationCount.size(); i++) {
+			sM_REQN_1775.dataRowNo = Integer.parseInt(sM_REQN_1775.iterationCount.get(i).toString());
+			sM_REQN_1775.testStepInfo(
+					"################################DataSet: " + (i + 1) + "################################");
+			sM_REQN_1775.sM_REQN_1775();
+		}
+		obj.testFailure = sM_REQN_1775.testFailure;
+		sM_REQN_1775.logout();
+		TestEnd();
+	}
+
 	@Test(alwaysRun = true)
 	public void SM_REQ_925(Method method) {
 
