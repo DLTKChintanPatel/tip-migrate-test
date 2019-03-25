@@ -1,7 +1,6 @@
 package com.tiptech.tipqadatamodel.domain;
 
 
-import javax.persistence.*;
 import java.io.Serializable;
 import java.util.Date;
 import java.util.Objects;
@@ -22,7 +21,8 @@ import java.util.Objects;
  * AUTHOR                 NVARCHAR(20),
  * AUTHORED_AT            DATETIME,
  * PREVENT_MATERIAL_USAGE BIT default 0 not null,
- * DEFAULT_FOR_NEW_ALLOC  BIT default 0 not null
+ * DEFAULT_FOR_NEW_ALLOC  BIT default 0 not null,
+ * R_STATUS               bit default 1
  * )
  * go
  */
@@ -31,18 +31,19 @@ public class TCMAllocationStatus extends DomainBase implements Serializable {
     private String title;
     private String description;
     private String businessUnit;
-
-    @Column(name = "AUTHOR")
     private String author;
-
-    @Column(name = "AUTHORED_AT")
     private Date authoredAt;
-
-    @Column(name = "PREVENT_MATERIAL_USAGE", nullable = false)
     private boolean preventMaterialUsage;
-
-    @Column(name = "DEFAULT_FOR_NEW_ALLOC", nullable = false)
     private boolean defaultForNewAllocation;
+    private boolean active;
+
+    public boolean isActive() {
+        return active;
+    }
+
+    public void setActive(boolean active) {
+        this.active = active;
+    }
 
     public long getPk() {
         return pk;

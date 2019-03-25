@@ -22,31 +22,55 @@ import java.util.List;
 @Repository
 @Transactional
 public class TCMAllocationStatusDAO {
-    private final static Logger logger = LogManager.getLogger(SupplierPerformanceRIQualityDAO.class);
-    private final SessionFactory factory;
+    private static final Logger logger = LogManager.getLogger(SupplierPerformanceRIQualityDAO.class);
+    private final SessionFactory sf;
 
     @Autowired
-    public TCMAllocationStatusDAO(SessionFactory f) {
-        this.factory = f;
+    public TCMAllocationStatusDAO(SessionFactory sf) {
+        this.sf = sf;
     }
 
-    /**
-     * @param u BusinessUnit
-     * @return List<TCMAllocationStatus></>
-     */
-    public List<TCMAllocationStatus> getAllocRecords(List<String> u) {
-        Session s = factory.getCurrentSession();
-        CriteriaBuilder b = factory.getCriteriaBuilder();
+    public Session getSession() {
+        Session s = sf.getCurrentSession();
+        if (!s.isConnected()) {
+            return sf.openSession();
+        }
+
+        return s;
+    }
+
+    public CriteriaBuilder getCriteriaBuilder() {
+        return sf.getCriteriaBuilder();
+    }
+
+    public List<TCMAllocationStatus> getAllocRecords(List<String> businessUnits, boolean active) {
+        if (businessUnits.isEmpty()) {
+            throw new IllegalArgumentException("Business Unit can't be empty");
+        }
+
+        CriteriaBuilder b = getCriteriaBuilder();
         CriteriaQuery<TCMAllocationStatus> c = b.createQuery(TCMAllocationStatus.class);
-        Root<TCMAllocationStatus> root = c.from(TCMAllocationStatus.class);
+        Root<TCMAllocationStatus> r = c.from(TCMAllocationStatus.class);
 
-        c.select(root).where(b.in(root.get("businessUnit").in(u)));
-
-        Query<TCMAllocationStatus> q = s.createQuery(c);
+        Query<TCMAllocationStatus> q = getSession().createQuery(
+                c.select(r).where(
+                        b.equal(r.get("active"), active),
+                        r.get("businessUnit").in(businessUnits)
+                )
+        );
 
         logger.debug("sending query to store");
         logger.debug(q.getQueryString());
 
         return q.getResultList();
+    }
+
+    public TCMAllocationStatus getByPk(long id) {
+        return getSession().get(TCMAllocationStatus.class, id);
+    }
+
+    public TCMAllocationStatus update(TCMAllocationStatus e) {
+        getSession().update(e);
+        return e;
     }
 }

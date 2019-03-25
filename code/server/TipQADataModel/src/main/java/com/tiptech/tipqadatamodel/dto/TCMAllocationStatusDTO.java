@@ -8,6 +8,7 @@ import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
 import java.util.Date;
 
 public class TCMAllocationStatusDTO {
+    private long id;
     @JsonProperty(value = "allocStatus")
     private String title;
     @JsonProperty(value = "desc")
@@ -21,8 +22,10 @@ public class TCMAllocationStatusDTO {
     @JsonProperty(value = "revisedAt")
     @JsonDeserialize(using = JsonDateDeserializer.class)
     private Date authoredAt;
+    private boolean active;
 
     public TCMAllocationStatusDTO(TCMAllocationStatus e) {
+        this.setId(e.getPk());
         this.setTitle(e.getTitle());
         this.setDescription(e.getDescription());
         this.setBusinessUnit(e.getBusinessUnit());
@@ -30,6 +33,23 @@ public class TCMAllocationStatusDTO {
         this.setDefaultForNewAlloc(e.isDefaultForNewAllocation());
         this.setAuthor(e.getAuthor());
         this.setAuthoredAt(e.getAuthoredAt());
+        this.setActive(e.isActive());
+    }
+
+    public long getId() {
+        return id;
+    }
+
+    public void setId(long id) {
+        this.id = id;
+    }
+
+    public boolean isActive() {
+        return active;
+    }
+
+    public void setActive(boolean active) {
+        this.active = active;
     }
 
     public String getBusinessUnit() {
