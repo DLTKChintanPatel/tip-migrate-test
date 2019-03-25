@@ -20,9 +20,11 @@ import org.openqa.selenium.support.ui.WebDriverWait;
 
 import baseClass.BaseClass;
 import iSAFE.ApplicationKeywords;
+import pages.Administration;
 
 public class Nonconformance extends ApplicationKeywords {
-
+	
+	BaseClass obj;
 	private static final String tableRow = "List Table Rows#xpath=//tr[contains(@class,'dx-data-row')]";
 	private static final String tableHeader = "Table Header Xpath#xpath=//div[@class='dx-datagrid-headers']//tr//td";
 	public static final String drp_nonConformanceCategory = "NonConformance Category Dropdown #xpath=(//div[@id='ncListNav']//div[contains(@*,'QBdropdown')]//select)[1]";
@@ -112,12 +114,7 @@ public class Nonconformance extends ApplicationKeywords {
     private static final String ApprovalAssigncheckbox = "Access Control Table#xpath=//legend[@title='Login ID / Approval Group Auto Assign']/..";
 	private static final String forward_btn = "forward button in nonconformance#xpath=//span[@class='glyphicon glyphicon-forward ']";
 	private static final String backward_btn = "Backward button in nonconformance#xpath=//span[@class='glyphicon glyphicon-backward ']";
-    
-    
-    
-    
-
-	private static final String acLoginrowDelete = "Saving #xpath=//div[@class='col-sm-12 col-md-12 text-center']//button[@title='Delete']";
+    private static final String acLoginrowDelete = "Saving #xpath=//div[@class='col-sm-12 col-md-12 text-center']//button[@title='Delete']";
 	private static final String addBtn = "Add button #xpath=//div[@class='col-sm-12 col-md-12 text-center']//button[@title='New']";
 	private static final String field = "Field #xpath=//div[@class='dx-popup-content']//input[@class='dx-texteditor-input']";
 	private static final String filterOkButton = "Selecting ok button #xpath=//span[text()='OK']";
@@ -127,7 +124,9 @@ public class Nonconformance extends ApplicationKeywords {
 	private static final String disble1 = "Checbox #xpath=//input[@id='detailTaskPlanReq']";
 	private static final String correctiveActionPopUp="Checking for the pop up #xpath=//div[@class='modal-content']//div[@class='modal-body ng-binding' and normalize-space()='Corrective Action required and found empty for letter: A']";
 	private static final String correctiveActionPopupAlert="Selcting ok button #xpath=//div[@id='warningMessNcCause']//div[@class='modal-footer']//button[@title='Ok']//div[text()='Ok']";
-	
+	private static final String Disposition_txtbox ="Dispositioncode textbox#xpath=//label[@title='Disposition Code']//following-sibling::input[@class='form-control uppercase ng-pristine ng-untouched ng-valid ng-empty ng-valid-maxlength']";
+	private static final String Description_txtbox = "Description textbox#xpath=//label[@title='Description']//following-sibling::input[@class='form-control ng-pristine ng-untouched ng-valid ng-empty ng-valid-maxlength']";
+	private static final String MRP_Dropdown = "MRP Disposition code dropdown#xpath=//label[normalize-space()='MRP Disposition Code']/../select[@class='form-control ng-pristine ng-untouched ng-valid ng-empty']";
 	String Nc_number;
 	String value;
 	String Sitecode;
@@ -135,8 +134,11 @@ public class Nonconformance extends ApplicationKeywords {
 
 	public Nonconformance(BaseClass obj) {
 		super(obj);
+		this.obj=obj;
 	}
 
+	 
+	 
 	public void selectDropdownValueinNonconformance(String id, String fieldName) {
 
 		try {
@@ -5361,5 +5363,45 @@ public void relaseNumber() {
                       }
             	
             }
-                  
+            public void DispositioncodeDataCreation(String text,String value, String value2, String value3,String Ncvalue) {
+            	
+            	Administration administration=new Administration(obj);
+        		try {
+        			
+        			clickOnSideTab("Nonconformance");
+        			clickOnAccessControlTab("Disposition Code");
+        			ClickonIcon("btn","New");
+        			waitTime(2);
+        			typeIn(Disposition_txtbox, value);
+        			typeIn(Description_txtbox, value2);
+        			selectFromDropdown(MRP_Dropdown, value3);
+        			ClickonIcon("btn","Save");
+        			clickOnSideTab("Nonconformance");
+        			clickOnAccessControlTab("NC Type Setup");
+        			clickOnNonconformanceExistingRow("NC Type",Ncvalue, "ncTypeListGridContainer");
+        			clickOnTab("Disposition Code Relation");
+        			ClickonIcon("btn btn-default","New");
+        			administration.clickonColumn("Disposition Code");
+        			administration.clickonDropdownIcon("Disposition Code");
+        			administration.clickonDropdownOption("Disposition Code", Ncvalue);
+        			ClickonIcon("btn btn-default","Save");
+        		} catch (Exception e) {
+        			// TODO Auto-generated catch block
+        			e.printStackTrace();
+        		}
+        		
+                
+        	}
+            public void ClickonIcon(String classvalue,String title) {
+
+        		try {
+        			final String PlusIcon = "The plus Icon#xpath=//button[@class='"+classvalue+"' and @title='"+ title +"']/i";
+        			clickOn(PlusIcon);
+        			testStepPassed("Sucessfully clicked on " + title + "");
+        		} catch (Exception e) {
+
+        			e.printStackTrace();
+        			testStepFailed("Exception while clicking on" + title + "");
+        		}
+        	}  
 }
