@@ -40,7 +40,7 @@ public class SM_REQ_456 extends ApplicationKeywords{
 		accessControl.enterQueryDetails(loginIdFieldName, loginId);
 		clickOnButton("Ok");
 		clickOnSideTab("Access Control");
-		clickOnModalTab("Business Unit");
+		 
 		businessUnit.selectNavigationTab("Integration");
 		businessUnit.clickActivateSupplierCheckBox();
 		clickOnSideTab("Supplier Management");

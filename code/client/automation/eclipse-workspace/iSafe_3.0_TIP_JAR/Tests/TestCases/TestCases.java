@@ -10,6 +10,7 @@ import org.testng.annotations.Parameters;
 import org.testng.annotations.Test;
 import automationFramework.GenericKeywords;
 import baseClass.BaseClass;
+import DataCreation.Scenarios.autoLogin_generation;
 import de.sstoehr.harreader.HarReaderException;
 import scenarios.LoginID.TC001_01_LoginId;
 import scenarios.LoginID.TC001_02_CBU;
@@ -6139,6 +6140,22 @@ TestEnd();
 		}
 		obj.testFailure = sM_REQ_537.testFailure;
 		sM_REQ_537.logout();
+		TestEnd();
+	}	
+	
+	@Test(alwaysRun = true)
+	public void autoLogin_generation(Method method) {
+		TestStart(method.getName());
+		autoLogin_generation ag = new autoLogin_generation(obj);
+		ag.login();
+			for (int i = 0; i < ag.iterationCount.size(); i++) {
+				ag.dataRowNo = Integer.parseInt(ag.iterationCount.get(i).toString());
+				ag.testStepInfo(
+					"################################DataSet: " + (i + 1) + "################################");
+				ag.autoLogin_Generation();
+		}
+		obj.testFailure = ag.testFailure;
+		ag.logout();
 		TestEnd();
 	}	
 	

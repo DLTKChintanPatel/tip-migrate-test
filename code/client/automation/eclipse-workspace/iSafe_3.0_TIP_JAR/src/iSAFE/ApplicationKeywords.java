@@ -4,7 +4,10 @@ import java.io.File;
 import java.io.FileInputStream;
 import java.nio.file.Path;
 import java.nio.file.Paths;
+import java.text.DateFormat;
+import java.text.SimpleDateFormat;
 import java.util.ArrayList;
+import java.util.Date;
 import java.util.List;
 
 import org.apache.poi.hssf.usermodel.HSSFWorkbook;
@@ -461,6 +464,8 @@ public class ApplicationKeywords extends APIKeywords {
 
 	public void clickOnConfigurationButton(String titleName,String id) {
 		//id code usage = pageContent
+		//id for Query Tab = pageContent
+		//id for security Tab in autoLogin Creation = reporting
 
 		String buttonXpath = ""+titleName+" Button#xpath=//div[@id='"+id+"']//button[@title='"+titleName+"']";
 		if(isElementDisplayed(buttonXpath))
@@ -902,6 +907,28 @@ public class ApplicationKeywords extends APIKeywords {
 			// TODO: handle exception
 			testStepFailed("Failed in Click Operation");
 		}
+	}
+	
+	public String timeStamp()
+	{
+		String tstamp = null;
+		DateFormat dateFormat = new SimpleDateFormat("dd/MM/yy/HH/mm/ss");
+		Date date = new Date();
+		
+		String currentDataandTime = dateFormat.format(date);
+		tstamp = currentDataandTime.replaceAll("/", "_");
+		return tstamp;
+	}
+	
+	public String timeStampdd_HH_MM()
+	{
+		String tstamp = null;
+		DateFormat dateFormat = new SimpleDateFormat("dd/HH/mm");
+		Date date = new Date();
+		
+		String currentDataandTime = dateFormat.format(date);
+		tstamp = currentDataandTime.replaceAll("/", "");
+		return tstamp;
 	}
 	
 }
