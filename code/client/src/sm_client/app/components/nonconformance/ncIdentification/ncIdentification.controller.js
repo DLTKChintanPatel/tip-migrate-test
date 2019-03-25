@@ -1,4 +1,4 @@
-// LINT_TAG 3D164BD9D71CCF6E04476A96C26C51B8AFCC51E6AC237218A7E9785782702761
+// LINT_TAG 61778D51E0EB2A8E51F2CE9E9AB6F1F6E269C3FA55A2D4F39D633F5DE69225CB
 'use strict';
 import $log from 'hlog';
 import { openAlternatePartFindForm } from '../../common/alternatePartFindForm/alternatePartFindForm.controller';
@@ -1018,7 +1018,7 @@ class NcIdentificationController extends NonconformanceController {
     }
 
     tracebilityModal(){
-        if(!this.disTraceability && this.domain.ncData.nclines.length > 0){
+        if(!this.disTraceability && (this.domain.ncData.nclines.length > 0 && this.domain.ncData.nclines[0].loginid)){
             this.warningMessage = this.vari[0].TRACEABILITY_ALLOCATED_LETTER;
             angular.element('#warningMessNcIdent').modal('show');
         }else {
@@ -1030,7 +1030,7 @@ class NcIdentificationController extends NonconformanceController {
     }
 
     updateSerial(){
-        if(!this.disSerial && this.domain.ncData.nclines.length > 0){
+        if(!this.disSerial && (this.domain.ncData.nclines.length > 0 && this.domain.ncData.nclines[0].loginid)){
             this.warningMessage = this.vari[0].TRACEABILITY_ALLOCATED_LETTER;
             angular.element('#warningMessNcIdent').modal('show');
         }else if (this.workOrderSerials.length >= this.ncRecord.ncQtyNc) {
