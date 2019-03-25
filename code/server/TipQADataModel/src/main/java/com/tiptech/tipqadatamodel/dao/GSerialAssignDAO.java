@@ -17,6 +17,7 @@ import com.tiptech.tipqadatamodel.dto.InternalCustSerialNumRelQueryResponseObj;
 import com.tiptech.tipqadatamodel.dto.InternalCustSerialNumRelQueryResultListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.TraceElemTransactionsQueryResponseDTO;
 import com.tiptech.tipqadatamodel.dto.TraceElemTransactionsQueryResponseObj;
+import com.tiptech.tipqadatamodel.util.ConnectionStats;
 import com.tiptech.tipqadatamodel.util.ProjectAccess;
 
 import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
@@ -371,9 +372,14 @@ public class GSerialAssignDAO {
         StringBuilder sql = new StringBuilder( 2048 );
         sql.append( "SELECT G_SERIAL_ASSIGN.*,\n" +
                     "       G_ITEM_MASTER.MODEL_NUMBER,\n" +
-                    "       G_ITEM_MASTER.PROPRIETARY,\n" +
-                    "       AC_IDS1.FIRSTNAME || '  ' || AC_IDS1.LASTNAME AS OPERATOR_FULLNAME\n" +
-                    "  FROM G_SERIAL_ASSIGN  G_SERIAL_ASSIGN\n" +
+                    "       G_ITEM_MASTER.PROPRIETARY,\n" );
+        if (ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.ORACLE)) {
+                    sql.append("       AC_IDS1.FIRSTNAME || '  ' || AC_IDS1.LASTNAME AS OPERATOR_FULLNAME \n" );
+        }
+        else{
+                    sql.append("       CONCAT(AC_IDS1.FIRSTNAME, '  ', AC_IDS1.LASTNAME) AS OPERATOR_FULLNAME \n" );
+        }
+                    sql.append("  FROM G_SERIAL_ASSIGN  G_SERIAL_ASSIGN\n" +
                     "       LEFT JOIN G_WORK_ORDERS G_WORK_ORDERS\n" +
                     "           ON     (G_SERIAL_ASSIGN.WORK_ORDER = G_WORK_ORDERS.WORK_ORDER)\n" +
                     "              AND (G_SERIAL_ASSIGN.BUSINESS_UNIT =\n" +
