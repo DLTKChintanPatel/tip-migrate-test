@@ -79,6 +79,10 @@ class tcDetailService {
         return this.dataService.validateLowerLevel( qryParms ).then( result => result.data );
     }
 
+    findSerialAssignList(request){
+        return this.dataService.findSerialAssignList( request ).then( result => result.data );
+    }
+
     getLowerLevelGridColumns ( lang, userCanEdit, domain, isMassDataEntry ) {
         $log.info( "getLowerLevelGridColumns: ", userCanEdit );
         let massDataEntryActivation = isMassDataEntry ? true : false;
