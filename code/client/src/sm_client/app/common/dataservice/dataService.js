@@ -1,4 +1,4 @@
-// LINT_TAG 815F2853DB8771709ECD555B8E029A65789B415074CDF5B395D3851B673C2EBA
+// LINT_TAG 2FFD02968C8C557BCB790DF11B6E95405184BFF5AE82FEC6A93E03F4E7242E56
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -6959,6 +6959,10 @@ class DataService {
 
     saveGtIssuedToUpdate(params){
         return this.doPut('gt/saveGtIssuedToUpdate', params);
+    }
+
+    updateSecondaryDmDocument(params){
+        return this.doPut('dm/updateSecondaryDmDocument', params);
     }
 
     static factory($q, $http, restService) {
