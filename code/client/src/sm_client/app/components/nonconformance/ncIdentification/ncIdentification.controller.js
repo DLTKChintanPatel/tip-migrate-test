@@ -1,4 +1,4 @@
-// LINT_TAG 46F9CB7E3202B3ABE86BDCBDA1854D3E33CDA8FEAD8330D9C2DCEBC079E75FFF
+// LINT_TAG E76E625A22D8A7BD34A7D1C14D9A5DDB5F783835674BD544EA94EA023DFFECDB
 'use strict';
 import $log from 'hlog';
 import { openAlternatePartFindForm } from '../../common/alternatePartFindForm/alternatePartFindForm.controller';
@@ -718,6 +718,7 @@ class NcIdentificationController extends NonconformanceController {
                         this.domain.isNcUpdating = false;
                         this.isNcUpdating = false;
                         this.isNcCreating = false;
+                        this.isNcCreateInit = false;
                         this.paDateCheckedStatus = null;
                         this.isPaCommentsUpdating = false;
                         this.paUpdatedComments = null;
@@ -741,6 +742,7 @@ class NcIdentificationController extends NonconformanceController {
         this.ncRecord = this.ncData.ncRecord = angular.copy(this.ncRecordOrig);
         this.domain.isNcUpdating = false;
         this.domain.isNcCreating = false;
+        this.domain.isNcCreateInit = false;
         this.updateViews();
         // this.$state.go('app.nonconformance.nclist');
         super.navigateToPage('nclist');
@@ -1018,18 +1020,13 @@ class NcIdentificationController extends NonconformanceController {
     }
 
     tracebilityModal(){
-        this.clickTracebilityModal = true;
-        angular.element('#traceByLot').modal('show');
-        this.loadTraceBySerialGridData();
-        this.loadTraceByLotGrid();
+        this.isTracebilityUpdating = true;
+        this.getSerialCreate();
     }
 
     updateSerial(){
-        if (this.workOrderSerials.length >= this.ncRecord.ncQtyNc) {
-            this.assignSerial();
-        } else {
-            this.createSerial();
-        }
+        this.isSerialUpdating = true;
+        this.getSerialCreate();
     }
 
     createSerial() {
@@ -1038,6 +1035,45 @@ class NcIdentificationController extends NonconformanceController {
         angular.element('#traceBySerial').modal('show');
         this.ncPn = this.ncRecord.ncPn;
         this.loadTraceBySerialGrid();
+    }
+
+    getSerialCreate() {
+        let params = {
+            "ncsn": this.ncRecord.ncsn,
+            "businessUnit": this.ncRecord.businessUnit,
+        };
+
+        this.dataService.getNcSerialCreate(params).then(data => {
+            if (data.data.message) {
+                this.warningMessage = this.vari[0][data.data.message] ? this.vari[0][data.data.message] : data.data.message;
+                angular.element('#warningMessNcIdent').modal('show');
+            } else {
+                this.ncSerialCreateList = data.data.ncSerialCreateList;
+                if (this.isTracebilityUpdating) {
+                    if (!this.disTraceability && this.ncSerialCreateList && this.ncSerialCreateList.length > 0 ) {
+                        this.warningMessage = this.vari[0].TRACEABILITY_ALLOCATED_LETTER;
+                        angular.element('#warningMessNcIdent').modal('show');
+                    } else {
+                        this.clickTracebilityModal = true;
+                        angular.element('#traceByLot').modal('show');
+                        this.loadTraceBySerialGridData();
+                        this.loadTraceByLotGrid();
+                    }
+
+                } else if (this.isSerialUpdating) {
+                    if (!this.disSerial && this.ncSerialCreateList && this.ncSerialCreateList.length > 0) {
+                        this.warningMessage = this.vari[0].TRACEABILITY_ALLOCATED_LETTER;
+                        angular.element('#warningMessNcIdent').modal('show');
+                    } else if (this.workOrderSerials.length >= this.ncRecord.ncQtyNc) {
+                        this.assignSerial();
+                    } else {
+                        this.createSerial();
+                    }
+                }
+                this.isTracebilityUpdating = false;
+                this.isSerialUpdating = false
+            }
+        });
     }
 
     clickOkOnTraceModal() {
@@ -2840,7 +2876,7 @@ class NcIdentificationController extends NonconformanceController {
     }
 
     serialTracebilityBtn(){
-        if(this.domain && this.domain.ncData && this.domain.ncData.ncStatus == "NEW" && !this.ncRecord.modLinkFrom && this.domain.ncData.ncline.length == 0){
+        if(this.domain && this.domain.ncData && this.domain.ncData.ncStatus == "NEW" && !this.ncRecord.modLinkFrom){
             if( this.domain.ncData.ncRecord.ncLotControlled == "T" && this.domain.ncData.ncRecord.ncSerials == "T" ){
                 this.disTraceability = false;
                 this.disSerial = false;
@@ -2848,9 +2884,11 @@ class NcIdentificationController extends NonconformanceController {
                 this.isTraceByLotDateHeat = true;
             }else if( this.domain.ncData.ncRecord.ncSerials == "T" ){
                 this.disSerial = false;
+                this.disTraceability = true;
                 this.isTraceBySerial = true;
             }else if( this.domain.ncData.ncRecord.ncLotControlled == "T" ){
                 this.disTraceability = false;
+                this.disSerial = true;
                 this.isTraceByLotDateHeat = true;
             }else{
                 this.disTraceability = true;

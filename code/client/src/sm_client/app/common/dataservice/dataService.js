@@ -1,4 +1,4 @@
-// LINT_TAG 815F2853DB8771709ECD555B8E029A65789B415074CDF5B395D3851B673C2EBA
+// LINT_TAG BF6BCC25D62392024F137D8C569582CCFB290555DF3C25C9B48339942AC36ADD
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -2851,6 +2851,10 @@ class DataService {
     // DEMO FOR CREE
     createNcFromCreateNcForm(params) {
         return this.doPut('nc/createNcForViaCreateForm', params);
+    }
+
+    getNcSerialCreate(params){
+        return this.doPut('nc/getSerialCreate', params);
     }
 
 
@@ -6947,6 +6951,18 @@ class DataService {
 
     saveUpdateDmHeaderPage(params) {
         return this.doPut('dm/saveOrUpdateDmProcessReport', params);
+    }
+
+    getGtToolUsePk(params){
+        return this.doPut('gt/getGtToolUsePk', params);
+    }
+
+    getGtToolUse(params){
+        return this.doPut('gt/getGtToolUse', params);
+    }
+
+    saveGtIssuedToUpdate(params){
+        return this.doPut('gt/saveGtIssuedToUpdate', params);
     }
 
     static factory($q, $http, restService) {
