@@ -1,4 +1,4 @@
-// LINT_TAG 46F9CB7E3202B3ABE86BDCBDA1854D3E33CDA8FEAD8330D9C2DCEBC079E75FFF
+// LINT_TAG A63AD26F80E83F75813DA6E9EAEA93DE20839BED4F0842F6B8DA9ADEBF50C1CF
 'use strict';
 import $log from 'hlog';
 import { openAlternatePartFindForm } from '../../common/alternatePartFindForm/alternatePartFindForm.controller';
@@ -1018,14 +1018,22 @@ class NcIdentificationController extends NonconformanceController {
     }
 
     tracebilityModal(){
-        this.clickTracebilityModal = true;
-        angular.element('#traceByLot').modal('show');
-        this.loadTraceBySerialGridData();
-        this.loadTraceByLotGrid();
+        if(!this.disTraceability && this.domain.ncData.ncline.length > 0){
+            this.warningMessage = this.vari[0].TRACEABILITY_ALLOCATED_LETTER;
+            angular.element('#warningMessNcIdent').modal('show');
+        }else {
+            this.clickTracebilityModal = true;
+            angular.element('#traceByLot').modal('show');
+            this.loadTraceBySerialGridData();
+            this.loadTraceByLotGrid();
+        }
     }
 
     updateSerial(){
-        if (this.workOrderSerials.length >= this.ncRecord.ncQtyNc) {
+        if(!this.disSerial && this.domain.ncData.ncline.length > 0){
+            this.warningMessage = this.vari[0].TRACEABILITY_ALLOCATED_LETTER;
+            angular.element('#warningMessNcIdent').modal('show');
+        }else if (this.workOrderSerials.length >= this.ncRecord.ncQtyNc) {
             this.assignSerial();
         } else {
             this.createSerial();
@@ -2840,7 +2848,7 @@ class NcIdentificationController extends NonconformanceController {
     }
 
     serialTracebilityBtn(){
-        if(this.domain && this.domain.ncData && this.domain.ncData.ncStatus == "NEW" && !this.ncRecord.modLinkFrom && this.domain.ncData.ncline.length == 0){
+        if(this.domain && this.domain.ncData && this.domain.ncData.ncStatus == "NEW" && !this.ncRecord.modLinkFrom){
             if( this.domain.ncData.ncRecord.ncLotControlled == "T" && this.domain.ncData.ncRecord.ncSerials == "T" ){
                 this.disTraceability = false;
                 this.disSerial = false;
