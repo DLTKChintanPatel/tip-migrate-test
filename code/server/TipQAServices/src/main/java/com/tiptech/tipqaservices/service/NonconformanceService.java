@@ -1,4 +1,4 @@
-// LINT_TAG CD6C41FE02278379A4D5696E4F03746CB5450142AB4A1FC4BB72114DD3963539
+// LINT_TAG 51F3B0AE12360A3AE5809EFFF61F5D803EA1425B0FA95D50E1F17999D1EBAFE9
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -98,6 +98,7 @@ import com.tiptech.tipqadatamodel.dto.NcProcessReportTypeListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.NcProcessReportTypeRequestDTO;
 import com.tiptech.tipqadatamodel.dto.NcProcessReportTypeResponseDTO;
 import com.tiptech.tipqadatamodel.dto.NcSerialCreateDTO;
+import com.tiptech.tipqadatamodel.dto.NcSerialCreateListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.NcVoidDTO;
 import com.tiptech.tipqadatamodel.dto.NonconformListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.PortalNonconformanceResponseDTO;
@@ -469,6 +470,16 @@ public class NonconformanceService {
 //        }
 //
 //        return description;
+    }
+    
+    public NcSerialCreateListResponseDTO getNcSerialCreate(NonconformanceGetRequestDTO req) {
+        NcSerialCreateListResponseDTO ncSerialCreateListResponse = new NcSerialCreateListResponseDTO();
+        List<NcSerialCreateDTO> serialCreates = getSerialCreates(req.getNcsn(), req.getBusinessUnit());
+        List<NcSerialMaster> ncSerialMasterList = nonconformanceDAO.getNcSerialMasters(req.getNcsn(), req.getBusinessUnit());
+        
+        ncSerialCreateListResponse.setNcSerialMasterList(ncSerialMasterList);
+        ncSerialCreateListResponse.setNcSerialCreateList(serialCreates);
+        return ncSerialCreateListResponse;
     }
 
     private List<TraceableElementDTO> getTraceableElements(long ncsn, String businessUnit) {
@@ -2363,7 +2374,8 @@ public class NonconformanceService {
                     doMrbUpdloadCreate(ncRecord);
                     agingService.saveAgingInfo("NC", ncRecord.getNcsn(), "-", ncRecord.getNcStatus(),
                             ncRecord.getNcWhoResp(), ncRecord.getNcDeptResp(), ncRecord.getNcRev(),
-                            null, userInfo.getLoginId(), userInfo.getBusinessUnit());
+                            null, ((userInfo != null && userInfo.getLoginId() != null) ? userInfo.getLoginId() : req.getLoginId()), 
+                            ((userInfo != null && userInfo.getBusinessUnit() != null)? userInfo.getBusinessUnit() : req.getBusinessUnit()));
 
                 }
                 else if(req.isIsNcUpdating()){
