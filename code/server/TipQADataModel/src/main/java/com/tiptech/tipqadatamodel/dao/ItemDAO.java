@@ -376,6 +376,7 @@ public class ItemDAO extends BaseDAO {
 //        query.setParameter("BUSINESS_UNIT", businessUnit);
 //        SnSetup snSetup = (SnSetup) query.uniqueResult();
 //        return snSetup;
+        // DDD: added hibernate query to get SN_SETUP_EXT data in the POJO class object. If this fails talk to DDD
         Session session = sessionFactory.getCurrentSession();
         DetachedCriteria maxRevisionQuery = DetachedCriteria.forClass(SnSetup.class);
         Projection proj = Projections.max("snsetupSn");
