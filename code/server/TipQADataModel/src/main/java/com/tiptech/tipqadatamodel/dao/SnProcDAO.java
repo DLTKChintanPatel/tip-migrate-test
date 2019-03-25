@@ -25,6 +25,7 @@ import com.tiptech.tipqadatamodel.dto.SnTransSnDTO;
 import com.tiptech.tipqadatamodel.dto.TraceElementQueryResponseObj;
 import com.tiptech.tipqadatamodel.dto.TraceElementStatusQueryResponseDTO;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
+import com.tiptech.tipqadatamodel.util.ProjectAccess;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
 import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
 import java.math.BigDecimal;
@@ -66,6 +67,9 @@ public class SnProcDAO extends BaseDAO {
 
     @Autowired
     private SnUpperLevelDAO snUpperLevelDAO;
+    
+    @Autowired
+    private ProjectAccess projectAccess;
     
     final static Logger logger = LogManager.getLogger( SnProcDAO.class );
 
@@ -1163,7 +1167,7 @@ public class SnProcDAO extends BaseDAO {
     public TraceElementStatusQueryResponseDTO getTraceElementStatusQueryResult (String serialnum, String heatCode, String dateCode, String lotCode, String traceCode, String partNumber, String partRevision, String workOrder, String lastOp, Long stepOrder, Long stepOrderSub, 
                                                                            String opControlInsp, String opControlManuf, String opControlOsp, Long nextOpStepOrder, Long nextOpStepOrderSub, String passFail, String nextOp, String factoryCode, String locationCode, String operator,
                                                                            String workCenter, Date dateOfOperationFrom, Date dateofOperationTo, String itemTypeE, String itemTypeM, String itemTypeP, String priority, String woStatus, String project, String routeTempUsed, Long routeTempRev,
-                                                                           String planner, Date dateReleasedFrom, Date dateReleasedTo, Date schedCompDatefrom, Date schedCompDateTo, String businessUnit, List<String> businessUnitList) throws Exception {
+                                                                           String planner, Date dateReleasedFrom, Date dateReleasedTo, Date schedCompDatefrom, Date schedCompDateTo, String businessUnit, List<String> businessUnitList, String checkProjectAccess, String loginId) throws Exception {
         Session session = sessionFactory.getCurrentSession();
         List<String> itemTypeList = new ArrayList<>();
         if(!isNullorEmpty(itemTypeE) && "T".equals(itemTypeE)){
@@ -1389,7 +1393,10 @@ public class SnProcDAO extends BaseDAO {
             sql.append(" AND (G_ITEM_MASTER.ITEM_TYPE IN (:itemTypeList)) \n");
         }
         
-
+        if("T".equals(checkProjectAccess)){
+            sql.append(projectAccess.createProjectSQL("G_WORK_ORDERS.PROJECT", loginId, businessUnit, true));
+        } 
+        
         sql.append(" AND (SN_TRANS_CURR.BUSINESS_UNIT = :businessUnit) \n");
         
         NativeQuery query = session.createNativeQuery(sql.toString());

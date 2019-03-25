@@ -515,7 +515,8 @@ public class TestInspectService {
     public ViewDpmResultsQueryResponseDTO getViewDpmResultsQueryResult(ViewDPMResultsQueryRequestDTO request) throws Exception {
         ViewDpmResultsQueryResponseDTO response = null;
         List<String> buList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
-        response = gDpmResultsDAO.getDpmResultList(buList, request.getPartNumber(), request.getPartGrp(), request.getOperationCode(), request.getOpportunities(), request.getDefects(), request.getOnePointDpm(), request.getThreePointDpm(), request.getDateCalculatedFrom(), request.getDateCalculatedTo(), request.getAppliesToAll(), request.getAppliesToIp(), request.getAppliesToSn());
+        GBusinessUnit gBuObj = businessUnitDAO.getGBusinessUnit(request.getBusinessUnit());
+        response = gDpmResultsDAO.getDpmResultList(buList, request.getPartNumber(), request.getPartGrp(), request.getOperationCode(), request.getOpportunities(), request.getDefects(), request.getOnePointDpm(), request.getThreePointDpm(), request.getDateCalculatedFrom(), request.getDateCalculatedTo(), request.getAppliesToAll(), request.getAppliesToIp(), request.getAppliesToSn(), gBuObj.getActivateProjAccs(), userInfo.getLoginId(), request.getBusinessUnit());
         List<ViewDpmResultsResponse> viewDpmResultsList = new ArrayList<>();
         if(response != null && response.getViewDpmResultsList() != null){
             for ( ViewDpmResultsResponse record : response.getViewDpmResultsList() ) {
@@ -635,8 +636,9 @@ public class TestInspectService {
     public TraceElementStatusQueryResponseDTO getTraceElementStatusQueryResult(TraceElementStatusQueryRequestDTO request) throws Exception{
         TraceElementStatusQueryResponseDTO response = null;
         List<String> businessUnitList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
+        GBusinessUnit gBuObj = businessUnitDAO.getGBusinessUnit(request.getBusinessUnit());
         response = snProcDAO.getTraceElementStatusQueryResult(request.getSerialNumber(), request.getHeatCode(), request.getDateCode(), request.getLotCode(), request.getTraceCode(), request.getPartNumber(), request.getPartRevision(), request.getWorkOrder(), request.getLastOperation(), request.getStepOrder(), request.getSubStepOrder(), request.getInsp(), request.getManuf(), request.getOsp(), request.getNextOpStepOrder(), request.getNextOpSubStepOrder(), request.getPassOrFail(), request.getNextOperation(), request.getFactoryCode(), request.getLocationCode(), request.getOperator(), request.getWorkCenter(), request.getDateOfOperationFrom(), request.getDateOfOperationTo(), 
-                request.getEngineering(), request.getManufacturing(), request.getPhatom(), request.getPriority(), request.getWorkOrderStatus(), request.getProject(), request.getRouteTempUsed(), request.getRouteTempRev(), request.getPlanner(), request.getDateReleasedFrom(), request.getDateReleasedTo(), request.getDateCompSchedFrom(), request.getDateCompSchedTo(), request.getBusinessUnit(), businessUnitList);
+                request.getEngineering(), request.getManufacturing(), request.getPhatom(), request.getPriority(), request.getWorkOrderStatus(), request.getProject(), request.getRouteTempUsed(), request.getRouteTempRev(), request.getPlanner(), request.getDateReleasedFrom(), request.getDateReleasedTo(), request.getDateCompSchedFrom(), request.getDateCompSchedTo(), request.getBusinessUnit(), businessUnitList, gBuObj.getActivateProjAccs(), userInfo.getLoginId());
         if(response != null && response.getTraceElementStatusList() != null){
             List<TraceElementQueryResponseObj> traceElementStatusListTemp = response.getTraceElementStatusList();
             List<TraceElementQueryResponseObj> traceElementStatusList = new ArrayList<>();
@@ -801,7 +803,7 @@ public class TestInspectService {
             List<TraceElemTransactionsQueryResponseObj> traceElementTransListTemp = response.getTraceElementTransactionsList();
             List<TraceElemTransactionsQueryResponseObj> traceElementTransList = new ArrayList<>();
             for(TraceElemTransactionsQueryResponseObj traceElementQueryResponseObj : traceElementTransListTemp){
-                if(!exportLicenseSvc.exportRestricted(traceElementQueryResponseObj.getPartNumber(), "", Boolean.TRUE)){
+                if(!exportLicenseSvc.exportRestricted(traceElementQueryResponseObj.getPartNumber(), "", Boolean.TRUE) && !exportLicenseSvc.exportRestricted(traceElementQueryResponseObj.getComponent(), "", Boolean.TRUE)){
                     traceElementTransList.add(traceElementQueryResponseObj);
                 }
             }
