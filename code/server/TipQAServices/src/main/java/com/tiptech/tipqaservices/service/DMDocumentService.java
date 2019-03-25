@@ -1,4 +1,4 @@
-// LINT_TAG A0A65286F8B475F8EE5CDC667D75990BD0BC6503DF493925FE6517A8B24568A
+// LINT_TAG 5399DB7E7E4CCA5DD26D45157BDE492379D03C9874F1009A79DE9863386D51CD
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -75,6 +75,7 @@ import com.tiptech.tipqadatamodel.dto.DmDocumentListResultDTO;
 import com.tiptech.tipqadatamodel.dto.DmDocumentManagementRequestDTO;
 import com.tiptech.tipqadatamodel.dto.DmDocumentRequestDTO;
 import com.tiptech.tipqadatamodel.dto.DmDocumentReverseRequestDTO;
+import com.tiptech.tipqadatamodel.dto.DmDocumentSecondaryDocRequestDTO;
 import com.tiptech.tipqadatamodel.dto.DmGetDocumentSubscriptionRelRequestDTO;
 import com.tiptech.tipqadatamodel.dto.DmGetDocumentSubscriptionRelResponseDTO;
 import com.tiptech.tipqadatamodel.dto.DmItemDTO;
@@ -2019,5 +2020,47 @@ public class DMDocumentService {
         }
         response.setDmSubscriptionRel(dmDocumentDAO.getDmSubscriptionList(req.getDmsn(), req.getBusinessUnit()));
         return response;
-    }      
+    }
+    
+    public DmDcoumentManagementResponseDTO updateSecondaryDmDocument(DmDocumentSecondaryDocRequestDTO req) throws Exception{
+        DmDcoumentManagementResponseDTO response = new DmDcoumentManagementResponseDTO();
+        DmDocument dmDocument = dmDocumentDAO.getDmDocumentRecord(req.getDmsn(), req.getBusinessUnit());
+        if(dmDocument == null){
+            response.setMessage("DM_DOCUMENT_NOT_FOUND");
+            return response;
+        }
+        if(req.isIsDeleting()){
+            dmDocument.setDateModifiedSecondary(dateUtils.getCurrentDBDate());
+            dmDocument.setWhoModifiedSecondary(userInfo.getLoginId());
+            dmDocument.setDmrsnSecondary(0);
+            dmDocument.setFilenameSecondary(""); 
+            dmDocument.setDateCreateSecondary(null);
+            
+        } else {
+            DmCreateAttachmentDTO saveDocumentDto = new DmCreateAttachmentDTO(req.getFilename(), req.getBusinessUnit(), "P", req.getAttachment());
+            //only set date create on first insert 
+            if(isNullorEmpty(dmDocument.getFilenameSecondary())){
+                dmDocument.setDateCreateSecondary(dateUtils.getCurrentDBDate());
+            } else {
+                //only set who modifed on update
+                dmDocument.setDateModifiedSecondary(dateUtils.getCurrentDBDate());
+                dmDocument.setWhoModifiedSecondary(userInfo.getLoginId());
+            }
+            dmDocument.setDmrsnSecondary(saveDmDocumentAttach(saveDocumentDto));
+            dmDocument.setFilenameSecondary(req.getFilename());        
+        }
+        
+        //update aging
+        dmDocument.setRevision(dmDocument.getRevision() + 1);
+        dmDocument.setDateModified(dateUtils.getCurrentDBDate());
+        dmDocument.setWhoModified(req.getLoginId());
+        dmDocumentDAO.saveDmDocument(dmDocument);
+        agingService.saveAgingInfo("DM", dmDocument.getDmsn(), dmDocument.getDmStatus(), dmDocument.getDmStatus(),
+            dmDocument.getWhoResp(), " ", dmDocument.getDocRev(),
+            null, userInfo.getLoginId(), dmDocument.getBusinessUnit());
+
+        response.setDmDocument(dmDocument);
+        
+        return response;
+    }
 }

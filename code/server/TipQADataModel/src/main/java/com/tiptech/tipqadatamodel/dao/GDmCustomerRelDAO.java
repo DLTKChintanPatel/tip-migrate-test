@@ -1,4 +1,4 @@
-// LINT_TAG B4CC83E010A1E033D86C78EEF66ECB867AB8D72666EDD1E03AD3A4ED2B5C2869
+// LINT_TAG D22522FEFBB68E399DA864DE3725228E8397E77FF084E20AFA665C46536D3F0D
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -65,14 +65,18 @@ public class GDmCustomerRelDAO {
         return isSuccess;
     }
 
-    public Boolean saveGDmCustomerRel(GDmCustomerRel gDmCustomerRel) throws Exception {
+    public Boolean saveGDmCustomerRel(GDmCustomerRel gDmCustomerRel, boolean isNew) throws Exception {
         Transaction tx = null;
         Session session = sessionFactory.openSession();
         Boolean isSuccess = false;
         try {
             tx = session.beginTransaction();
             tx.setTimeout(1000);
-            session.saveOrUpdate(gDmCustomerRel);
+            if(isNew){
+                session.save(gDmCustomerRel);
+            } else {
+                session.update(gDmCustomerRel);
+            }
             tx.commit();
             session.close();
             isSuccess = true;
