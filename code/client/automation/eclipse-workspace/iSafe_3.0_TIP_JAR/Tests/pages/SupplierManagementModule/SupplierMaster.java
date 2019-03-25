@@ -1049,6 +1049,7 @@ public class SupplierMaster extends ApplicationKeywords {
 
 	}
 
+	
 	public void enterIntoCommentBox(String modelName, String inputData) {
 		try {
 			String fieldXpath = "TextBox#xpath=//textarea[@ng-model='"+modelName+"']";
@@ -1952,7 +1953,59 @@ public class SupplierMaster extends ApplicationKeywords {
 		}
 
 	}
+	
+	
+	
+	public void Subtierplusordelete(String action) {
+		try {
+	
+			String addDeleteButton = "Add Button#xpath=//i[@class='glyphicon glyphicon-"+action+"']";
+			clickOn(addDeleteButton);
+			testStepPassed(" button is clicked  New"+action+" AssociatedSubtier");
+		
+		}
+		catch (Exception e) {
+			testStepFailedDB("button is not  clicked  AssociatedSubtier");
+			e.printStackTrace();
+		}		
+	}
 
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+
+	
+	public void clickOnReportSetupCheckBox(String checkboxText) {
+		try {
+			String btn_tabName = "Tab name#xpath=//input[@id='"+checkboxText+"']";
+			if (!isCheckBoxSelected(btn_tabName)) {
+
+				clickOn(btn_tabName);
+
+			} else {
+
+				testStepInfo("Checkbox is already selected");
+			}
+
+		} catch (Exception e) {
+			e.getMessage();
+
+		}
+
+
+	}
 }
 
 
