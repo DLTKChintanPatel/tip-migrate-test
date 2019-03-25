@@ -1,4 +1,4 @@
-// LINT_TAG 61778D51E0EB2A8E51F2CE9E9AB6F1F6E269C3FA55A2D4F39D633F5DE69225CB
+// LINT_TAG 19C0B90B4C7E079B50425E612061D96237B064A6D376CADF3655B7735DB13F62
 'use strict';
 import $log from 'hlog';
 import { openAlternatePartFindForm } from '../../common/alternatePartFindForm/alternatePartFindForm.controller';
@@ -718,6 +718,7 @@ class NcIdentificationController extends NonconformanceController {
                         this.domain.isNcUpdating = false;
                         this.isNcUpdating = false;
                         this.isNcCreating = false;
+                        this.isNcCreateInit = false;
                         this.paDateCheckedStatus = null;
                         this.isPaCommentsUpdating = false;
                         this.paUpdatedComments = null;
@@ -741,6 +742,7 @@ class NcIdentificationController extends NonconformanceController {
         this.ncRecord = this.ncData.ncRecord = angular.copy(this.ncRecordOrig);
         this.domain.isNcUpdating = false;
         this.domain.isNcCreating = false;
+        this.domain.isNcCreateInit = false;
         this.updateViews();
         // this.$state.go('app.nonconformance.nclist');
         super.navigateToPage('nclist');
