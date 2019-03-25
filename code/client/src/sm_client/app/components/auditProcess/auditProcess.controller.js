@@ -1,3 +1,4 @@
+// LINT_TAG E22300DA9862612CE0DA5105522295E28046E2BF6938FD055C0539174531E373
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -15,6 +16,7 @@ class AuditProcessController extends ComponentController {
         this.Scope = $scope.vm;
         this.userData = this.dataService.getUser().getUserData();
         this.vari = this.dataService.returnLanguage();
+        
         if (!this.vari) {
             this.initLanguage($timeout);
         }
@@ -33,7 +35,10 @@ class AuditProcessController extends ComponentController {
         }
         this.loadAndPopulateCodesInDomain();
         this.setPwadmin(self);
+
+        $log.info("this.$state: ", this.$state);
     }
+    
 
     drilldownAssignedTo() {
         this.viewInfoDrilldown(this.assignedTo, this.vari[0].ASSIGNED_TO, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
@@ -131,13 +136,21 @@ class AuditProcessController extends ComponentController {
     }
 
     canSaveOrCancelAudits() {
-        let allowScheduling = false;
+        let res = false;
         if (this.userData.menuAccessMap.AMfrmAmAuditMaint384 && this.userData.menuAccessMap.AMfrmAmAuditMaint384.accessType == "E") {
-            if(this.domain.getAuditIdentificationParams() && this.domain.getAuditIdentificationParams().isAuditViewOnly == false){
-                allowScheduling = true;
+            if(this.domain.getAuditIdentificationParams() && !this.domain.isAuditReadOnly){
+                if (this.$state.current.name == 'app.auditprocess.auditresult') {
+                    if(this.domain.auditCriteriaAndDetails) {
+                        res = true;
+                    } else {
+                        res = false;
+                    }
+                } else {
+                    res = true;
+                }
             }
         }
-        return allowScheduling;
+        return res;
     }
 
     canEditAudits() {
@@ -161,7 +174,7 @@ class AuditProcessController extends ComponentController {
     allowNext() {
         let result = false;
         if ( this.domain.currentGridResults ) {
-            result =  (this.domain.currentAuditRecordIndex < (this.domain.currentGridResults.length - 1) ? true : false);
+            result = (this.domain.currentAuditRecordIndex < (this.domain.currentGridResults.length - 1) ? true : false);
         } 
         return result;
     }
@@ -169,7 +182,7 @@ class AuditProcessController extends ComponentController {
     allowLast() {
         let result = false;
         if ( this.domain.currentGridResults ) {
-            result =  (this.domain.currentAuditRecordIndex < (this.domain.currentGridResults.length - 1) ? true : false);
+            result = (this.domain.currentAuditRecordIndex < (this.domain.currentGridResults.length - 1) ? true : false);
         } 
         return result;
     }
@@ -246,15 +259,15 @@ class AuditProcessController extends ComponentController {
     }
 
     getAmTypeListGridConfigs() {
-        let gridConfig = new GridController().getGridDefaultConfig();   //Load default config from Grid Component
-        gridConfig['columns'] = this.auditProcessService.getAmTypeListGridColumns(this.vari[0]);
-        gridConfig['columnAutoWidth'] = true;
-        gridConfig['wordWrapEnabled'] = true;
-        gridConfig['editing'] = {
+        let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
+        gridConfig.columns = this.auditProcessService.getAmTypeListGridColumns(this.vari[0]);
+        gridConfig.columnAutoWidth = true;
+        gridConfig.wordWrapEnabled = true;
+        gridConfig.editing = {
             mode: 'row'
         }
-        let superOnContentReady = gridConfig['onContentReady'];
-        gridConfig['onContentReady'] = (e) => {   
+        let superOnContentReady = gridConfig.onContentReady;
+        gridConfig.onContentReady = (e) => {   
             $log.info('onContentReady');
             superOnContentReady(e); 
             var dataGrid = getGridInstance(this.amTypeListGridContainer);
@@ -263,15 +276,15 @@ class AuditProcessController extends ComponentController {
                 e.component.selectRowsByIndexes(0);
             }
         }
-        gridConfig['onSelectionChanged'] = (e) => {
+        gridConfig.onSelectionChanged = (e) => {
             $log.info('onSelectionChanged', e);
         }
-        gridConfig['onRowClick'] = (e) => {
+        gridConfig.onRowClick = (e) => {
             if (gridDoubleClick(e)) {
                 this.amTypeSelectOkClick();
             }
         }
-        gridConfig['onKeyDown'] = (e) => {
+        gridConfig.onKeyDown = (e) => {
             $log.info('onKeyDown', e.jQueryEvent.key);
             switch (e.jQueryEvent.key) {
                 case "Enter":
@@ -393,7 +406,7 @@ class AuditProcessController extends ComponentController {
             this.unlockAudit();
             this.domain.currentAuditRecordIndex = 0;
             this.setRecord(this.domain.currentGridResults[this.domain.currentAuditRecordIndex], this.Scope);
-            this.scope.$broadcast('AM_RECORD_CHANGED');;
+            this.scope.$broadcast('AM_RECORD_CHANGED');
         }
 
     }
@@ -477,25 +490,93 @@ class AuditProcessController extends ComponentController {
     }
 
 
+    viewInitializeButton() {
+        let canView = false;
+        if(this.$state.current.name != 'app.auditprocess.auditidentification') {
+            return canView;
+        }
+        if(!this.userData.restrictSupplier && this.domain.amRecord.auditStatus == 'W' && this.domain.amRecord.amsn && this.domain.amRecord.amsn > 0 && !this.domain.auditIdentificationTabParams.isAuditViewOnly) {
+            canView = true;
+        }
+        return canView;
+    }
+
+    clickInitiate() {
+        this.scope.$broadcast('AM_INITIATE');
+    }
+
+    viewReassignButton() {
+        let canView = false;
+        if(this.$state.current.name == 'app.auditprocess.auditlist') {
+           //
+        }
+        if(this.$state.current.name == 'app.auditprocess.auditidentification') {
+            if(!this.userData.restrictSupplier && this.domain.amRecord && !this.domain.isAuditReadOnly) {
+                canView = true;
+            } else {
+                canView = false;
+            }
+        }
+        if(this.$state.current.name == 'app.auditprocess.auditresult') {
+            //
+        }
+        return canView;
+    }
+
+    clickReassign() {
+        this.scope.$broadcast('AM_REASSIGN');
+    }
+
+    setCaRequired(val) {
+        this.domain.caRequired = val;
+    }
+
+    viewGenerateCAButton() {
+        let canView = false;
+        if (this.$state.current.name == 'app.auditprocess.auditresult' && this.domain.caRequired) {
+            canView = true;
+        }
+        return canView;
+    }
+
+    clickGenerateCA() {
+        this.scope.$broadcast('AM_GENERATE_CA');
+    }
+
+    viewOfflineButton() {
+        let canView = false;
+        if (this.$state.current.name == 'app.auditprocess.auditresult' && !this.domain.isFromUIConfiguration) {
+            canView = true;
+        }
+        return canView;
+    }
+
+    clickOfflineAudit() {
+        this.scope.$broadcast('AM_OFFLINE_AUDIT');
+    }
+
     //reverse Function
 
     viewReverseButton() {
-        let canReverse = false;
+        let canView = false;
+        if(this.$state.current.name == 'app.auditprocess.auditresult') {
+            return canView;
+        }
         if (this.domain.getSelectedListRow() && this.domain.getSelectedListRow().businessUnit == this.userData.businessUnit) {
             if (this.domain.getAuditList().length > 0 && this.domain.getSelectedListRow() != null) {
                 if (this.domain.getAmPwadmin().alwRvrsRvsCls == "T" && this.domain.getSelectedListRow().isAuditViewOnly == false) {
                     if (this.domain.getSelectedListRow().auditStatus == "C" || this.domain.getSelectedListRow().auditStatus == "S") {
-                        canReverse = true;
+                        canView = true;
                     }
                 }
                 if (this.domain.getAmPwadmin().alwRvrsRvsOther == "T" && this.domain.getSelectedListRow().isAuditViewOnly == false) {
                     if (this.domain.getSelectedListRow().auditStatus == "S") {
-                        canReverse = true;
+                        canView = true;
                     }
                 }
             }
         }
-        return canReverse;
+        return canView;
     }
 
     clickReverse() {
