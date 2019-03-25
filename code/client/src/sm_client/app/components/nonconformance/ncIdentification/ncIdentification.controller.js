@@ -718,6 +718,7 @@ class NcIdentificationController extends NonconformanceController {
                         this.domain.isNcUpdating = false;
                         this.isNcUpdating = false;
                         this.isNcCreating = false;
+                        this.isNcCreateInit = false;
                         this.paDateCheckedStatus = null;
                         this.isPaCommentsUpdating = false;
                         this.paUpdatedComments = null;
@@ -741,6 +742,7 @@ class NcIdentificationController extends NonconformanceController {
         this.ncRecord = this.ncData.ncRecord = angular.copy(this.ncRecordOrig);
         this.domain.isNcUpdating = false;
         this.domain.isNcCreating = false;
+        this.domain.isNcCreateInit = false;
         this.updateViews();
         // this.$state.go('app.nonconformance.nclist');
         super.navigateToPage('nclist');

@@ -145,7 +145,7 @@ import './codeMaintenance/gtInTransaction/gtInTransaction';
 import checkInTransaction from './gageAndTool/process/transactions/checkInTransaction/checkInTransaction';
 import './codeMaintenance/assetTransaction/assetTransaction';
 import './codeMaintenance/gtEscalation/gtEscalation';
-import './codeMaintenance/issuetoUpdate/issuetoUpdate';
+//import './codeMaintenance/issuetoUpdate/issuetoUpdate';
 import './correctiveAction/caAdministration/caCodeMaintenance/caCategory/caCategory';
 import './correctiveAction/caAdministration/caCodeMaintenance/caHumanFactoryCategory/caHumanFactoryCategory';
 import './correctiveAction/caAdministration/caCodeMaintenance/caRiskAssessmentLevel/caRiskAssessmentLevel';
@@ -159,6 +159,7 @@ import './workOrderTraveller/workOrderTraveller';
 import './configurationInterface/configurationInterface';
 //import approvalGroup from './codeMaintenance/approvalGroup/approvalGroup';
 import recordToolUsage from './gageAndTool/process/transactions/recordToolUsage/recordToolUsage';
+//import issuedToUpdate from './gageAndTool/process/transactions/issuedToUpdate/issuedToUpdate';
 
 export default angular.module('app.components', [
     'app.nonconformance',
@@ -284,7 +285,7 @@ export default angular.module('app.components', [
     checkInTransaction.name,
     'app.assettransaction',
     'app.gtescalation',
-    'app.issuetoupdate',
+    //'app.issuetoupdate',
     'app.rimasterrelation',
     'app.rimaintenance',
     'app.cacategory',
@@ -309,6 +310,7 @@ export default angular.module('app.components', [
     'app.snprocreporttype',
     'app.traceelementstatus',
     'app.internalcustserialnumrel',
-    recordToolUsage.name
+    recordToolUsage.name,
+    //issuedToUpdate.name
 ])
     .controller('ComponentController', ComponentController);

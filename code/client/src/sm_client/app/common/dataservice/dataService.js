@@ -6953,6 +6953,18 @@ class DataService {
         return this.doPut('dm/saveOrUpdateDmProcessReport', params);
     }
 
+    getGtToolUsePk(params){
+        return this.doPut('gt/getGtToolUsePk', params);
+    }
+
+    getGtToolUse(params){
+        return this.doPut('gt/getGtToolUse', params);
+    }
+
+    saveGtIssuedToUpdate(params){
+        return this.doPut('gt/saveGtIssuedToUpdate', params);
+    }
+
     static factory($q, $http, restService) {
         // http://www.sitepoint.com/writing-angularjs-apps-using-es6/
         return new DataService($q, $http, restService);

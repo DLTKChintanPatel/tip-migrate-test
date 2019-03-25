@@ -329,7 +329,7 @@ class ComponentController {
         if(!settings.businessUnit){
             settings.businessUnit = userData.businessUnit;
         }
-        
+
     }
     /**
      * Simple getter method for the USER instance
@@ -448,11 +448,11 @@ class ComponentController {
                     updateType(self);
                 }
                 if(i.forceRequired) {
-                    i.forceRequired = false;  
+                    i.forceRequired = false;
                     updateType(self);
                 }
                 if(i.isLocked) {
-                    i.isLocked = false;  
+                    i.isLocked = false;
                     updateType(self);
                 }
             })
@@ -1236,8 +1236,8 @@ class ComponentController {
             valueType: 'html',
             toolbar: {
                 items: [
-                    "undo", 
-                    "redo", 
+                    "undo",
+                    "redo",
                     "separator",
                     {
                         formatName: "size",
@@ -1246,33 +1246,33 @@ class ComponentController {
                         formatName: "font",
                         formatValues: ["Arial", "Courier New", "Georgia", "Impact", "Lucida Console", "Tahoma", "Times New Roman", "Verdana"]
                     },
-                    "separator", 
-                    "bold", 
-                    "italic", 
-                    // "strike", 
-                    // "underline", 
                     "separator",
-                    "alignLeft", 
-                    "alignCenter", 
-                    "alignRight", 
-                    "alignJustify", 
+                    "bold",
+                    "italic",
+                    // "strike",
+                    // "underline",
+                    "separator",
+                    "alignLeft",
+                    "alignCenter",
+                    "alignRight",
+                    "alignJustify",
                     "separator",
                     {
                         formatName: "header",
                         formatValues: [1, 2, 3, 4, 5, false]
-                    }, 
+                    },
                     "separator",
-                    // "orderedList", 
-                    // "bulletList", 
+                    // "orderedList",
+                    // "bulletList",
                     "separator",
-                    "color", 
-                    // "background", 
+                    "color",
+                    // "background",
                     "separator",
-                    // "link", 
-                    // "image", 
+                    // "link",
+                    // "image",
                     "separator",
-                    "clear", 
-                    // "codeBlock", 
+                    "clear",
+                    // "codeBlock",
                     // "blockquote"
                 ]
             }
@@ -1307,13 +1307,13 @@ class ComponentController {
     }
 
     getVariMessage(keyFori18nTranslation) {
-        /** Trim the key first and then 
+        /** Trim the key first and then
          * if it exists in property file return value  else return key
          **/
         let translatedi18nPropertyValue = keyFori18nTranslation.trim();
         if (this.vari[0][translatedi18nPropertyValue]) {
             translatedi18nPropertyValue = this.vari[0][translatedi18nPropertyValue];
-        } 
+        }
         return translatedi18nPropertyValue;
     }
 
@@ -1378,6 +1378,15 @@ class ComponentController {
         }
         secondLetter = String.fromCharCode( ( currentNumber % 26 ) + 65 );
         return firstLetter + secondLetter;
+    }
+
+    checkStockRoom(userData) {
+        if(!userData) {
+            userData = this.dataService.getUser().getUserData();
+        }
+        if(userData.gtData && !userData.gtData.gtAccessMap) {
+            this.$state.go('app.dashboard');
+        }
     }
 }
 //ComponentController.controller.$inject = [$timeout];
