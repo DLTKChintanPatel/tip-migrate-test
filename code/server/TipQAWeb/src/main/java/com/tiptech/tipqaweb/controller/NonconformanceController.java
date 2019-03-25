@@ -100,6 +100,7 @@ import com.tiptech.tipqaservices.service.StandardClosureService;
 import com.tiptech.tipqaservices.service.UserService;
 import com.tiptech.tipqaservices.service.ValidationService;
 import com.tiptech.tipqadatamodel.aspect.Loggable;
+import com.tiptech.tipqadatamodel.dto.NcSerialCreateListResponseDTO;
 import java.util.ArrayList;
 import java.util.List;
 import javax.servlet.ServletContext;
@@ -1743,5 +1744,19 @@ public class NonconformanceController {
         }
         return response;
     }
+    
+    @RequestMapping(value = "/nc/getSerialCreate", method = RequestMethod.PUT)
+    public @ResponseBody NcSerialCreateListResponseDTO getSerialCreate(@RequestBody NonconformanceGetRequestDTO req) {
+        NcSerialCreateListResponseDTO response = null;
+        try {
+            response = nonconformanceService.getNcSerialCreate(req);
+        } catch (Exception e) {
+            response = new NcSerialCreateListResponseDTO();
+            logger.error(e.getMessage(), e);
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+            response.setMessage(e.getMessage());
+        }
+        return response;        
+    }   
     
 }

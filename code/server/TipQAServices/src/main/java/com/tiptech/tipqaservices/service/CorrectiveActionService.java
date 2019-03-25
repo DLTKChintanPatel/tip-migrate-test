@@ -1,4 +1,4 @@
-// LINT_TAG 16E51E4944DC71ECE6D6BDE51524791AA1962E0FCE99862E2FDBEFD3BF7989C4
+// LINT_TAG EA0696CD032ADE1C86324A10A3CDAB0EC3F012C430CC79790BCD1F324C0863D3
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -1055,7 +1055,8 @@ public class CorrectiveActionService extends BaseDAO {
                 }
                 if (isSuccess) {
                     this.updateActionHistory(caRecord, request.getBusinessUnit(), request.getLoginId(), "NEW", "-", "");
-                    CorrectiveActionRequestDTO params = new CorrectiveActionRequestDTO(caRecord.getBusinessUnit(), caRecord.getCasn(), caRecord.getTypeRev(), caRecord.getCaType(), caRecord.getCaSupplier(), caRecord.getSiteCode(), false, request.getLoginId());
+                    CorrectiveActionRequestDTO params = new CorrectiveActionRequestDTO(
+                            caRecord.getBusinessUnit(), caRecord.getCasn(), caRecord.getTypeRev(), caRecord.getCaType(), caRecord.getCaSupplier(), caRecord.getSiteCode(), false, request.getLoginId());
                     CorrectiveActionResponseDTO caData = getCorrectiveAction(params);
                     response.setCaCauseCodes(caData.getCaCauseCodes());
                     response.setRiskAssessmentLevels(caData.getRiskAssessmentLevels());
