@@ -98,6 +98,7 @@ import com.tiptech.tipqadatamodel.dto.NcProcessReportTypeListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.NcProcessReportTypeRequestDTO;
 import com.tiptech.tipqadatamodel.dto.NcProcessReportTypeResponseDTO;
 import com.tiptech.tipqadatamodel.dto.NcSerialCreateDTO;
+import com.tiptech.tipqadatamodel.dto.NcSerialCreateListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.NcVoidDTO;
 import com.tiptech.tipqadatamodel.dto.NonconformListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.PortalNonconformanceResponseDTO;
@@ -469,6 +470,13 @@ public class NonconformanceService {
 //        }
 //
 //        return description;
+    }
+    
+    public NcSerialCreateListResponseDTO getNcSerialCreate(NonconformanceGetRequestDTO req) {
+        NcSerialCreateListResponseDTO ncSerialCreateListResponse = new NcSerialCreateListResponseDTO();
+        List<NcSerialCreateDTO> serialCreates = getSerialCreates(req.getNcsn(), req.getBusinessUnit());
+        ncSerialCreateListResponse.setNcSerialCreateList(serialCreates);
+        return ncSerialCreateListResponse;
     }
 
     private List<TraceableElementDTO> getTraceableElements(long ncsn, String businessUnit) {
