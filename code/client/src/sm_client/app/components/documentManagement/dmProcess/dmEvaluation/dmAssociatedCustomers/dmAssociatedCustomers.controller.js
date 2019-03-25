@@ -217,7 +217,7 @@ class DmAssociatedCustomersController extends dmEvaluationController {
 
     addRelation() {
         this.isCreatingNewRelation = true;
-        this.domain.relationDataEdited = false;
+        this.domain.relationDataEdited = true;
         let newRelation = {
             dmDocumentPk: null, 
             customerNumber: null,
