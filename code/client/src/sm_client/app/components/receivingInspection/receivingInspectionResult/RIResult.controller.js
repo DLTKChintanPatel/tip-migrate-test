@@ -1,4 +1,4 @@
-// LINT_TAG A57B409325F6A68409A56F1B8178D5A7063EDE0A002886CBF3CB8D51A0CA737E
+// LINT_TAG 70A8E095908DE0A338DE1F7BF63265C9FA316B09EC06299972308E26F63EAA9C
 'use strict';
 import $log from 'hlog';
 import ReceivingInspectionController from '../receivingInspection.controller';
@@ -59,13 +59,13 @@ class RIResultController extends ReceivingInspectionController {
         });
 
         $scope.$on('CANCEL_RECEIVING_INSPECTION_CHANGES', () => {
-            this.domain.setFlagChange(false);
             this.domain.modifiedRiIdentRec = angular.copy(this.domain.riIdentRec);
             this.cancelChanges();
             this.loadUILayout();
             this.loadGridData();
             this.loadResultRemarks();
             this.clearQuantities();
+            this.domain.setFlagChange(false);
         });
 
         this.editAccessBasedOnModuleSetup = this.domain.allowViewEditInspections || (!this.objectIsEmpty(this.domain.currentSelectedRI)  && this.domain.currentSelectedRI.startedBy == this.userData.loginId);
@@ -75,17 +75,13 @@ class RIResultController extends ReceivingInspectionController {
 
         if(!this.objectIsEmpty(this.domain.currentSelectedRI) && (this.objectIsEmpty(this.domain.modifiedRiIdentRec) || this.domain.modifiedRiIdentRec.riRecord.risn != this.domain.currentSelectedRI.risn)) {
             if (this.objectIsEmpty(this.domain.riPwAdmin) || this.objectIsEmpty(this.domain.psPwAdmin)) {
-                console.log('XXX getting pwadmin');
                 this.getPwAdmin().then(()=> {
-                    console.log('XXX loading data after getting pwadmin');
                     this.loadData();
                 });
             } else {
-                console.log('XXX loading data');
                 this.loadData();
             }
         } else if (!this.objectIsEmpty(this.domain.currentSelectedRI)) {
-            console.log('XXX not loading data');
             this.loadUILayout();
             this.loadResultRemarks();
             $timeout(() => { this.clearQuantities(); }, 300);
