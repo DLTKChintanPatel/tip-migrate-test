@@ -1,4 +1,4 @@
-// LINT_TAG 7E8CF3E38AB56EA1F3F8C0C9C1DA22B3E6D7741A30A5ED982C612430DAEFCB3A
+// LINT_TAG C63F640D5B7592AD76CAF694A8AE031A70B05670D446059436044E3E804025D8
 'use strict';
 import $log from 'hlog';
 import ReceivingInspectionController from '../receivingInspection.controller'
@@ -42,7 +42,7 @@ class ReceivingInspectionListController extends ReceivingInspectionController {
             accessName: '',
             useDefault: true,
             loadFunction: this.loadRIListGrid,
-            autoLoad: true,
+            autoLoad: false,
             ctx: this
         };
 
@@ -80,6 +80,10 @@ class ReceivingInspectionListController extends ReceivingInspectionController {
                     store: self.domain.receivingInspectionListData,
                     paginate: false
                 });
+                if ( self.domain.receivingInspectionListData.length > 0 ) {
+                    self.domain.currentSelectedRI = null;
+                    self.domain.currentRIIndex = 0;
+                }
             }
         });
     }
@@ -95,7 +99,7 @@ class ReceivingInspectionListController extends ReceivingInspectionController {
 
     getListGridConfig(self) {
         let gridConfig = new GridController().getGridDefaultConfig();
-        gridConfig.columns = self.receivingInspectionListService.getListGridColumns(this.vari[0]);
+        gridConfig.columns = self.receivingInspectionListService.getListGridColumns(self.vari[0]);
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.export = {
@@ -114,21 +118,22 @@ class ReceivingInspectionListController extends ReceivingInspectionController {
             superOnContentReady(e);
             let dataGrid = getGridInstance(self.receivingInspectionGridContainer);
 
-            if (this.domain.receivingInspectionListData.length > 0) {
+            if (self.domain.receivingInspectionListData.length > 0) {
                 let filter = dataGrid.getCombinedFilter();
                 $log.info('filter', filter);
                 let sortOptions = dataGrid.getDataSource().sort();
 
                 let lastSelectedRow = self.domain.currentSelectedRI;
                 let keys = dataGrid.getSelectedRowKeys();
-                if (keys.length == 0 && (lastSelectedRow == null || angular.equals(lastSelectedRow, {}))) {
+                if (keys.length == 0 && (lastSelectedRow == null || Object.keys(lastSelectedRow).length === 0)) {
                     e.component.selectRowsByIndexes(0);
                     let receivingInspectionRowData = e.component.getSelectedRowsData(0)[0];
-                    if (self.receivingInspectionRowData) {
-                        this.domain.currentSelectedRI = receivingInspectionRowData
+                    if (receivingInspectionRowData) {
+                        self.domain.currentSelectedRI = receivingInspectionRowData;
+                        self.domain.currentRIIndex = 0;
                     }
                 } else if (lastSelectedRow) {
-                    this.changeSelectedRow();
+                    self.changeSelectedRow();
                 }
 
                 self.mapSource.filter(filter ? filter : null);
@@ -158,12 +163,12 @@ class ReceivingInspectionListController extends ReceivingInspectionController {
         };
         gridConfig.onRowClick = (e) => {
             if (gridDoubleClick(e)) {
-                this.$state.go('app.receivinginspection.receivinginspectionidentification');
+                self.$state.go('app.receivinginspection.receivinginspectionidentification');
             } else {
-                this.domain.currentSelectedRI = e.data
-                this.domain.currentRIIndex = this.domain.receivingInspectionListData.indexOf(e.data);
-                this.domain.modifiedRiIdentRec = {};
-                this.changeSelectedRow();
+                self.domain.currentSelectedRI = e.data;
+                self.domain.currentRIIndex = self.domain.receivingInspectionListData.indexOf(e.data);
+                self.domain.modifiedRiIdentRec = {};
+                self.changeSelectedRow();
             }
         };
 
