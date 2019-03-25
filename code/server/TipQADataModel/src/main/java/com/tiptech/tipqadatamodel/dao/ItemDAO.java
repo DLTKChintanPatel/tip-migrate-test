@@ -362,20 +362,31 @@ public class ItemDAO extends BaseDAO {
 
     @Transactional
     public SnSetup getSnSetup(String businessUnit) {
-        StringBuilder sb = new StringBuilder(200);
-        sb.append("SELECT * ");
-        sb.append("from SN_SETUP  ");
-        sb.append("where (BUSINESS_UNIT = :BUSINESS_UNIT)  ");
-        sb.append("and SNSETUP_SN = (select Max(SNSETUP_SN)  ");
-        sb.append("        	      from SN_SETUP  ");
-        sb.append("		     where BUSINESS_UNIT = :BUSINESS_UNIT) ");
-
+//        StringBuilder sb = new StringBuilder(200);
+//        sb.append("SELECT * ");
+//        sb.append("from SN_SETUP  ");
+//        sb.append("where (BUSINESS_UNIT = :BUSINESS_UNIT)  ");
+//        sb.append("and SNSETUP_SN = (select Max(SNSETUP_SN)  ");
+//        sb.append("        	      from SN_SETUP  ");
+//        sb.append("		     where BUSINESS_UNIT = :BUSINESS_UNIT) ");
+//
+//        Session session = sessionFactory.getCurrentSession();
+//        SQLQuery query = session.createSQLQuery(sb.toString());
+//        query.addEntity(SnSetup.class);
+//        query.setParameter("BUSINESS_UNIT", businessUnit);
+//        SnSetup snSetup = (SnSetup) query.uniqueResult();
+//        return snSetup;
         Session session = sessionFactory.getCurrentSession();
-        SQLQuery query = session.createSQLQuery(sb.toString());
-        query.addEntity(SnSetup.class);
-        query.setParameter("BUSINESS_UNIT", businessUnit);
-        SnSetup snSetup = (SnSetup) query.uniqueResult();
-        return snSetup;
+        DetachedCriteria maxRevisionQuery = DetachedCriteria.forClass(SnSetup.class);
+        Projection proj = Projections.max("snsetupSn");
+        maxRevisionQuery.add(Restrictions.eq("businessUnit", businessUnit));
+        maxRevisionQuery.setProjection(proj);
+
+        Criteria cr = session.createCriteria(SnSetup.class);
+        cr.add(Restrictions.eq("businessUnit", businessUnit));
+        cr.add(Subqueries.propertyEq("snsetupSn", maxRevisionQuery));
+        SnSetup result = (SnSetup) cr.uniqueResult();
+        return result;
     }
 
     @Transactional

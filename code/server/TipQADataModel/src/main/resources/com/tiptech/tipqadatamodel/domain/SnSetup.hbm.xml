@@ -733,7 +733,7 @@
       <column length="1" name="EVAL_LL_LOT_CODE_AS_WO"/>
     </property>
     
-<!--    <join table="SN_SETUP_EXT">
+    <join table="SN_SETUP_EXT">
         <key column="SN_SETUP_PK"/>
          <property name="alwDvaprSerialAccept" type="string">
            <column length="1" name="ALW_DVAPR_SERIAL_ACCEPT" not-null="true" default="F"/>
@@ -756,7 +756,7 @@
         <property name="evlNonroutSpcFailAsExcept" type="string">
           <column length="1" name="EVL_NONROUT_SPC_FAIL_AS_EXCEPT" not-null="true" default="F"/>
         </property>
-    </join>-->
+    </join>
     
   </class>
 </hibernate-mapping>
