@@ -1,4 +1,4 @@
-// LINT_TAG B57718A81065E38B497D7DF55DDA55AFD81AABD650AA7E4F5A0CD2AB2DABCDA
+// LINT_TAG A57B409325F6A68409A56F1B8178D5A7063EDE0A002886CBF3CB8D51A0CA737E
 'use strict';
 import $log from 'hlog';
 import ReceivingInspectionController from '../receivingInspection.controller';
@@ -26,6 +26,8 @@ class RIResultController extends ReceivingInspectionController {
         this.messageDialogBoxService = messageDialogBoxService;
         this.isInspectionComplete = true;
         this.resultAcceptedWarnings = [];
+        this.quantities = {};
+        this.previousQuantity = {};
         this.faiPartTypes = [{
             "id": 'D',
             "name": this.vari[0].DETAIL
@@ -73,16 +75,20 @@ class RIResultController extends ReceivingInspectionController {
 
         if(!this.objectIsEmpty(this.domain.currentSelectedRI) && (this.objectIsEmpty(this.domain.modifiedRiIdentRec) || this.domain.modifiedRiIdentRec.riRecord.risn != this.domain.currentSelectedRI.risn)) {
             if (this.objectIsEmpty(this.domain.riPwAdmin) || this.objectIsEmpty(this.domain.psPwAdmin)) {
+                console.log('XXX getting pwadmin');
                 this.getPwAdmin().then(()=> {
+                    console.log('XXX loading data after getting pwadmin');
                     this.loadData();
                 });
             } else {
+                console.log('XXX loading data');
                 this.loadData();
             }
         } else if (!this.objectIsEmpty(this.domain.currentSelectedRI)) {
+            console.log('XXX not loading data');
             this.loadUILayout();
             this.loadResultRemarks();
-            setTimeout(() => { this.clearQuantities(); this.scope.$apply(); }, 0);
+            $timeout(() => { this.clearQuantities(); }, 300);
         }
     }
 
@@ -100,7 +106,7 @@ class RIResultController extends ReceivingInspectionController {
                 this.loadUILayout();
                 this.loadGridData();
                 this.loadResultRemarks();
-                setTimeout(() => { this.clearQuantities(); this.scope.$apply(); }, 0);
+                this.clearQuantities();
             }
         });
     }
