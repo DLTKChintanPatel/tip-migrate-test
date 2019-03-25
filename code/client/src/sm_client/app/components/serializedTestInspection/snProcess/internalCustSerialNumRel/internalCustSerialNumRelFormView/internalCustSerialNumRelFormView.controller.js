@@ -82,12 +82,13 @@ class InternalCustSerialNumRelFormViewController extends InternalCustSerialNumRe
     }
 
     loadCommentsTextData(){
+        this.snAttachmentSettings.attachmentGrp = 0;
         if(this.domain.selectedListRow){
             $('#snComments').attr('contenteditable',!this.isInternalCustSerialNumRelViewOnly());
             this.snAttachmentSettings.attachmentGrp = this.domain.selectedListRow.custSnAttachmentGrp;
             this.snAttachmentSettings.isViewOnly = this.isInternalCustSerialNumRelViewOnly();
             let memoTextReqDto = {
-                "moduleType": "SN",
+                "moduleType": "G",
                 "rStatus": "A",
                 "mtsn": this.domain.selectedListRow.custSnMtsn,
                 "businessUnit": this.domain.selectedListRow.businessUnit
@@ -243,7 +244,7 @@ class InternalCustSerialNumRelFormViewController extends InternalCustSerialNumRe
             case "stateChange":
                 super.cleanup();
                 $log.info( "goingtostate=", super.getGoingToState() );
-                if (this.domain.dataChanged && !super.getGoingToState().includes("internalcustserialnumrel") ) {
+                if (this.domain.dataChanged ) {
                     event.preventDefault();
                     this.warningMessage = this.vari[0].SAVE_DATA_WARNING;
                     angular.element( '#internalCustSerialNumRelFormViewWarningModal' ).modal( 'show' );

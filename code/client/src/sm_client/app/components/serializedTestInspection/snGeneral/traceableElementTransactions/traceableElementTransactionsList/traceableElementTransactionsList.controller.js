@@ -173,15 +173,15 @@ class traceableElementTransactionsListController extends traceableElementTransac
             $log.info( 'onSelectionChanged', e );
         };
         gridConfig.onRowClick = ( e ) => {
-            $log.info( 'onRowClick', e );
-            this.domain.currentRecordIndex = e.dataIndex;
-            this.selectedGridRow = e.data;
-            this.setSelectedGridRow(this.selectedGridRow);
-            this.domain.originalRecord = angular.copy(this.domain.selectedGridRow);
-            this.changeSelectedRow();
-            if (gridDoubleClick(e)) {
-                this.navigateToFormViewTab();
-            }
+                $log.info( 'onRowClick', e );
+                this.domain.currentRecordIndex = e.dataIndex;
+                this.selectedGridRow = e.data;
+                this.setSelectedGridRow(this.selectedGridRow);
+                this.domain.originalRecord = angular.copy(this.domain.selectedGridRow);
+                this.changeSelectedRow();
+                if (gridDoubleClick(e)) {
+                    this.navigateToFormViewTab();
+                }
         };
         gridConfig.stateStoring = initGridStateStoring( self, self.transGridContainer, self.transGenericName );
         gridConfig.onToolbarPreparing = ( e ) => {
@@ -249,6 +249,35 @@ class traceableElementTransactionsListController extends traceableElementTransac
             this.$state.go('app.traceableelementtransactions.traceableelementtransactionsformview');
         }
     }
+
+    cleanup ( eventType, event ) {
+        $log.info( "cleanup eventType =" + eventType );
+        var doLogout = true;
+        switch ( eventType ) {
+            case "stateChange":
+                super.cleanup();
+                $log.info( "goingtostate=", super.getGoingToState() );
+                if(this.domain.selectedGridRow){
+                    if (this.domain.dataChanged) {
+                        event.preventDefault();
+                        this.warningMessage = this.vari[0].SAVE_DATA_WARNING;
+                        angular.element( '#warningMessTraceEleTransactListModal' ).modal( 'show' );
+                    }
+                }
+                doLogout = false;
+
+                break;
+            case "tip:download":
+                doLogout = false;
+                break;
+            case "unloadHandler":
+            case "tip:logout":
+                $log.info( "unloadHandler" );
+                doLogout = false;
+                break;
+        }
+        return doLogout;
+     }
 }
 
 export default traceableElementTransactionsListController;

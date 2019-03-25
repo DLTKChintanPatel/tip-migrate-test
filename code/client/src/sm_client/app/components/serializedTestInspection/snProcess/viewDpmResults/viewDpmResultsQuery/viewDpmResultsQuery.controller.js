@@ -102,8 +102,10 @@ class ViewDpmResultsQueryController extends ViewDpmResultsController {
     }
 
     partNumberFindFormGridClickOK(selectedRows){
+        angular.element("#partNumberQuery").modal("hide");
         if(selectedRows && selectedRows.length > 0){
             this.domain.queryObject.partNumber = selectedRows[0].partNumber;
+            
         }
     }
 
@@ -113,13 +115,14 @@ class ViewDpmResultsQueryController extends ViewDpmResultsController {
     }
 
     partGroupFindFormGridClickOK(selectedRows){
+        angular.element("#partGroupQuery").modal("hide");
         if(selectedRows && selectedRows.length > 0){
             this.domain.queryObject.partGrp = selectedRows[0].partGroup;
         }
     }
 
     openOperationFindFormModal(){
-        openOperationFindForm(this, {}, false);
+        openOperationFindForm(this, {appliesTo:[]}, false);
     }
 
     selectOperationFind(selectedRows){

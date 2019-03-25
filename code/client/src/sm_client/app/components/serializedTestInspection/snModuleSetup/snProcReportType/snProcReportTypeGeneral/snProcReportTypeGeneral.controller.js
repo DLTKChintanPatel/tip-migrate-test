@@ -46,10 +46,17 @@ class SnProcReportTypeGeneralController extends SnProcReportTypeController {
             case "stateChange":
                 super.cleanup();
                 $log.info( "goingtostate=", super.getGoingToState() );
-                if (this.domain.selectedListRow.dataChanged && !super.getGoingToState().includes("snprocreporttype") ) {
-                    event.preventDefault();
-                    this.warningMessage = this.vari[0].SAVE_DATA_WARNING;
-                    angular.element( '#snProcReportTypeGeneralWarningModal' ).modal( 'show' );
+                if(this.domain.selectedListRow){
+                    if (this.domain.dataChanged && ( super.getGoingToState().includes("snprocreporttypelist") || !super.getGoingToState().includes("snprocreporttype")) ) {
+                        event.preventDefault();
+                        this.warningMessage = this.vari[0].SAVE_DATA_WARNING;
+                        angular.element( '#snProcReportTypeGeneralWarningModal' ).modal( 'show' );
+                    }
+                    else if(this.domain.dataChanged && !this.domain.selectedListRow.snRptTypeOrder){
+                        event.preventDefault();
+                        this.warningMessage = this.vari[0].PLEASE_ENTER_A_DISAPLAY_ORDER;
+                        angular.element( '#snProcReportTypeGeneralWarningModal' ).modal( 'show' );
+                    }
                 }
                 doLogout = false;
 

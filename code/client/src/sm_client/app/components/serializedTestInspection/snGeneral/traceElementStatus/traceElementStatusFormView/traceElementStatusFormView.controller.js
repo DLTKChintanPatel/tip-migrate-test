@@ -214,7 +214,7 @@ class TraceElementStatusFormViewController extends TraceElementStatusController 
             case "stateChange":
                 super.cleanup();
                 $log.info( "goingtostate=", super.getGoingToState() );
-                if (this.domain.dataChanged && !super.getGoingToState().includes("traceelementstatus") ) {
+                if (this.domain.dataChanged) {
                     event.preventDefault();
                     this.warningMessage = this.vari[0].SAVE_DATA_WARNING;
                     angular.element( '#traceElementStatusFormViewWarningModal' ).modal( 'show' );
