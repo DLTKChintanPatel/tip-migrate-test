@@ -1,4 +1,4 @@
-// LINT_TAG 2FFD02968C8C557BCB790DF11B6E95405184BFF5AE82FEC6A93E03F4E7242E56
+// LINT_TAG BF6BCC25D62392024F137D8C569582CCFB290555DF3C25C9B48339942AC36ADD
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -2851,6 +2851,10 @@ class DataService {
     // DEMO FOR CREE
     createNcFromCreateNcForm(params) {
         return this.doPut('nc/createNcForViaCreateForm', params);
+    }
+
+    getNcSerialCreate(params){
+        return this.doPut('nc/getSerialCreate', params);
     }
 
 

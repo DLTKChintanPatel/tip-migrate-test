@@ -1,4 +1,4 @@
-// LINT_TAG 89EF20982992C1C9485A7FFDADA202EBD5D8D9EBAD29E3CFEB4F669D6B09A1A2
+// LINT_TAG DC00EEA13456642BA64D5FE8CD19F8A0A6DD0F05B65D84DC4E1985AEB9BA629B
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -52,35 +52,37 @@ class CorrectiveActionController extends ComponentController {
 
     /**Load custom element in screen */
     loadCustomElements ( ) {
-        let params = {
-            "moduleFk":  this.domain.getCaType().caTypePk,
-            "moduleRev": this.domain.getCaType().typeRev,
-            "moduleSn": this.caRecord ? this.caRecord.casn : "",
-            "businessUnit": this.caRecord? this.caRecord.businessUnit : "",
-            "moduleName": "CA",
-            "screenName": this.name
-        };
-        // this.customDataCaptureView = [];
-        this.customElementData = {};
-        if (params.moduleFk && params.moduleFk != 0 && params.moduleRev && params.moduleRev != 0) {
-            return this.dataService.getAllCustomElements(params).then(result => {
-                let data = result.data;
-                let message = data.message;
-                if (message) {
-                    this.warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
-                    this.displayErrorMessage(this.warningMessage);
-                } else {
-                    if (data.elements && data.elements.length > 0) {
-                        this.hasCustomElement = true;
-                        this.isCustomElementUpdated = false;
-                        for(let i = 0; i < data.elements.length; i++) {
-                            data.elements[i].isCustomElement = true;
-                            this.prepareElementToDisplay(data.elements[i]);
-                            this.adminDrawerView.push(data.elements[i]);
+        if (this.domain.getCaType()) {
+            let params = {
+                "moduleFk": this.domain.getCaType().caTypePk,
+                "moduleRev": this.domain.getCaType().typeRev,
+                "moduleSn": this.caRecord ? this.caRecord.casn : "",
+                "businessUnit": this.caRecord ? this.caRecord.businessUnit : "",
+                "moduleName": "CA",
+                "screenName": this.name
+            };
+            // this.customDataCaptureView = [];
+            this.customElementData = {};
+            if (params.moduleFk && params.moduleFk != 0 && params.moduleRev && params.moduleRev != 0) {
+                return this.dataService.getAllCustomElements(params).then(result => {
+                    let data = result.data;
+                    let message = data.message;
+                    if (message) {
+                        this.warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
+                        this.displayErrorMessage(this.warningMessage);
+                    } else {
+                        if (data.elements && data.elements.length > 0) {
+                            this.hasCustomElement = true;
+                            this.isCustomElementUpdated = false;
+                            for (let i = 0; i < data.elements.length; i++) {
+                                data.elements[i].isCustomElement = true;
+                                this.prepareElementToDisplay(data.elements[i]);
+                                this.adminDrawerView.push(data.elements[i]);
+                            }
                         }
                     }
-                }
-            });
+                });
+            }
         }
     }
 
@@ -367,7 +369,7 @@ class CorrectiveActionController extends ComponentController {
         this.domain.setCaType( {} );
         this.correctiveactionservice.getCaData( record )
             .then( data => {
-                if ( !data.message || data.messageType === 'INFO' ) {
+                if ( data.caResults && (!data.message || data.messageType === 'INFO' )) {
                     this.updateDomainData( data, scope );
                     this.lockCa( data.caResults.casn );
                     this.scope.$broadcast( 'CA_RECORD_CHANGED' );
@@ -982,6 +984,22 @@ class CorrectiveActionController extends ComponentController {
                 this[elementToView.ngChangeEventName]( );
             };
         }
+    }
+
+    getAttachmentSettings() {
+        let attachmentSetting = {
+            "isViewOnly":          false,
+            "moduleType":          "CA",
+            "canInsertAttachment": true,
+            "maxAttachmentSize":   0,
+            "allowProprietary":    false,
+            "canShowProprietary":  false,
+            "businessUnit":        "",
+            "attachmentGrp":       0,
+            "viewingDoc":          false
+        };
+        this.setupAttachBars(attachmentSetting);
+        return attachmentSetting;
     }
 
     returnToParent() {
