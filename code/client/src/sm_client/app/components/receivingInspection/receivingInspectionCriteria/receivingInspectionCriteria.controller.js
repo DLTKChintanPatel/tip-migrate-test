@@ -1,4 +1,4 @@
-// LINT_TAG A95A3D4635C5919529BA0BA3AE9BAE9BEC20F23A4DDCC964DC03404A6BA83383
+// LINT_TAG BD408D2EA5D50C234EAF0D37135076065E7E97DBB052E9C132334B269ED0A94D
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -940,8 +940,15 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
                             angular.merge(rowData[i], result.riCriteriaRecords[i]);
                             angular.merge(rowData[i], saveChecks); //Reset criteria save state.
                             for (let j = 0; j < this.domain.RICriteriaListData.length; j++) {
-                                if (this.domain.RICriteriaListData[j].riResultPk == rowData[i].riResultPk) {
-                                    this.domain.RICriteriaListData[j] = rowData[i];
+                                if(rowData[i].numResultSn) {
+                                    if (this.domain.RICriteriaListData[j].numResultSn == rowData[i].numResultSn &&
+                                        this.domain.RICriteriaListData[j].businessUnit == rowData[i].businessUnit) {
+                                        this.domain.RICriteriaListData[j] = rowData[i];
+                                    }
+                                } else {
+                                    if (this.domain.RICriteriaListData[j].riResultPk == rowData[i].riResultPk) {
+                                        this.domain.RICriteriaListData[j] = rowData[i];
+                                    }
                                 }
                             }
                         }
@@ -2013,8 +2020,8 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
                     data.passQty = 0;
                     data.failQty = data.sampleSize;
                 } else {
-                    data.passQty = 0;
-                    data.failQty = 0;
+                    // data.passQty = 0;
+                    // data.failQty = 0;
                 }
             }
         }
