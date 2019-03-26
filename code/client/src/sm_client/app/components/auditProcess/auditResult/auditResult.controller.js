@@ -1,4 +1,4 @@
-// LINT_TAG F9C309A47A6C2B1DB8AA5C8604A0CD867A9232C13D5CE47833EEEB5F938F06FE
+// LINT_TAG 55A9A99FB3C3E9AACDBDFA54E0C2FBECECFFAB4DB999AFFEF81F22C73183E7C4
 'use strict';
 import $log from 'hlog';
 import AuditProcessController from '../auditProcess.controller';
@@ -134,7 +134,7 @@ class AuditResultController extends AuditProcessController {
             }
         }
 
-        if(this.userData.isWebAdmin == false){
+        if(!this.userData.isWebAdmin  || !this.domain.isFromUIConfiguration ){
             this.sortableObptions = {
                 disabled : true
             }

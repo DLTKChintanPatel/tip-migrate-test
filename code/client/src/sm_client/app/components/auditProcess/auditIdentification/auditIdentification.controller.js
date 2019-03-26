@@ -1,4 +1,4 @@
-// LINT_TAG 85F1B36AF2D2E5C95A47DB5898609E55F18B3DD9BA68C17CC39CC081BEFE748F
+// LINT_TAG 6FF40B14676D6D1D2CB8B58F86E89F535E3BACAF1AEC2614D28DAF3CC9445875
 'use strict';
 import $log from 'hlog';
 import AuditProcessController from '../auditProcess.controller';
@@ -161,7 +161,7 @@ class AuditIdentificationController extends AuditProcessController {
             case "stateChange":
                 if(event){
                     //Need to show warning when user wants to navigate to different screen without creating a CA
-                    if(!this.isFromUIConfiguration && this.dataChanged){
+                    if(!this.domain.isFromUIConfiguration && this.dataChanged){
                         this.goingToStateWithoutSaving = super.getGoingToState();
                         event.preventDefault();
                         doLogout = false;
@@ -249,7 +249,7 @@ class AuditIdentificationController extends AuditProcessController {
             }
         }
 		//Disable drag and drop when user not webAdmin
-        if(!this.userData.isWebAdmin){
+        if(!this.userData.isWebAdmin || !this.domain.isFromUIConfiguration ){
             this.sortableOptionsAdminDrawer = {
                 disabled : true
             }

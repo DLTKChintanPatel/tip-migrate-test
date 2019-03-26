@@ -1,4 +1,4 @@
-// LINT_TAG 2204DE5CFEA8E8438A4EF871767A24AC5D759429ED79419A795922EB2402099B
+// LINT_TAG C465EBFCC2F203843B9637758A6879870EDB36E4C8D425C479DAF8C40BA602D0
 'use strict';
 import $log from 'hlog';
 import ComponentController from './components/components.controller';
@@ -1909,6 +1909,12 @@ class AppController extends ComponentController {
                             {
                                 "name": lang.GENERAL,
                                 "li": [
+                                    {
+                                        "isVisible": this.userCanViewPage('SNfrmGSerialAssign214'),
+                                        "name": lang.SERIAL_NUMBER_ASSIGNMENTS, 
+                                        "url": "app.serialnumassignments.serialnumassignmentsquery",
+                                        "accessType": this.userData.menuAccessMap.SNfrmGSerialAssign214 ? this.userData.menuAccessMap.SNfrmGSerialAssign214.accessType : "N"
+                                    },
                                     {
                                         "isVisible": this.userCanViewPage('SNfrmSnItemStatus214'),
                                         "name": lang.TRACEABLE_ELEMENT_STATUS, 

@@ -1,4 +1,4 @@
-// LINT_TAG D038F16EFA09EC2B508AF6E91D4B42F1EC115E7F9BC75DF115F6EF66FEFCECF8
+// LINT_TAG 8B8776836830F78F5B4794B52997AEB4331D089BEF7C3EA79D6062FBA66F60D6
 'use strict';
 import $log from 'hlog';
 import RiCommonCriteriaController from '../riCommonCriteria.controller';
@@ -198,7 +198,7 @@ class RiCommonCriteriaDetailController extends RiCommonCriteriaController {
         // this.isToolNumberDisable = false;
         this.isScreenReadOnly = false;
         this.domain.saveDataDisable = this.domain.recordCreationInProcess ? false : true;
-        if ( this.domain.accessType != "E" || ( this.domain.selectedListRow && this.domain.selectedListRow.businessUnit != this.userData.businessUnit ) ) {
+        if ( !this.domain.selectedListRow || (this.domain.accessType != "E" || ( this.domain.selectedListRow && this.domain.selectedListRow.businessUnit != this.userData.businessUnit))) {
             this.isScreenReadOnly = true;
             $('#instructionsMemo').attr('contenteditable',!this.isScreenReadOnly);
             this.dmTemplateAttachmentSettings.isViewOnly = this.isScreenReadOnly
@@ -638,6 +638,7 @@ class RiCommonCriteriaDetailController extends RiCommonCriteriaController {
         if ( this.domain.selectedListRow.classification ) {
             this.populateDescriptionField( "classificationCodeDesc", "description", "classification", this.classCodeList );
         }
+        this.manageScreenAccess();
         this.dataChanged();
     }
 

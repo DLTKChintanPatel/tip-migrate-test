@@ -1,4 +1,4 @@
-// LINT_TAG 87E5F9CC253915B440E7080AFC63A763FAAD41B81AE2B68C10F9796557FF6682
+// LINT_TAG 74B0715B12E13F830A591D7A1203C6514F4B72C25B71CD677EFEBBDCD9E293C3
 'use strict';
 import $log from 'hlog';
 import InternalCustSerialNumRelController from '../internalCustSerialNumRel.controller';
@@ -19,8 +19,8 @@ class InternalCustSerialNumRelListController extends InternalCustSerialNumRelCon
         this.userData = this.dataService.getUser().getUserData();
         this.dataService = dataService
 
-        this.internalCustSerialNumRelListGridContainer = this.enums.VIEW_DPM_RESULTS_LIST_GRID_CONTAINER;
-        this.internalCustSerialNumRelListGenericName = this.enums.VIEW_DPM_RESULTS_LIST_GENERIC_NAME;
+        this.internalCustSerialNumRelListGridContainer = this.enums.INTERNAL_CUST_SN_REL_LIST_GRID_CONTAINER;
+        this.internalCustSerialNumRelListGenericName = this.enums.INTERNAL_CUST_SN_REL_LIST_GENERIC_NAME;
         this.internalCustSerialNumRelList = []
         this.gridCanEdit = false;
         this.qyeryButton = false;

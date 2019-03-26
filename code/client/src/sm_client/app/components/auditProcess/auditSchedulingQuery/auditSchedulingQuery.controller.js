@@ -1,4 +1,4 @@
-// LINT_TAG 8106C6CBEC43DC5F7A774B0B55C903F19D7AE4F033F88CAB66EFE0A3CAF09810
+// LINT_TAG 6B64C0D860E97F0A733C51469676D9C1D0907513D94409CD8591D71A74E86E61
 'use strict';
 import $log from 'hlog';
 import AuditProcessController from '../auditProcess.controller';
@@ -52,7 +52,7 @@ class AuditSchedulingQueryController extends AuditProcessController {
             }
         }
 
-        if(this.userData.isWebAdmin == false){
+        if (!this.userData.isWebAdmin){
             this.sortableOptionsAmSchedulingQueryDrawer = {
                 disabled : true
             }

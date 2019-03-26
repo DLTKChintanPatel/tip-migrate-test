@@ -1,4 +1,4 @@
-// LINT_TAG CCDDFA1B0D5171C2E4BC757A1DDDB36DC805F27D1ADCA5B8BA736689D087F16E
+// LINT_TAG C16861F54004535F50EBB50F71F223ED6D96D6B0BC6E4C037E0DD662CD93A5C8
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -117,6 +117,14 @@ class ReceivingInspectionController extends ComponentController {
                     this.domain.setPsPwAdmin(data.data.psPwAdmin);
                 }
             });
+    }
+
+    getInspStatus() {
+        if(this.domain.modifiedRiIdentRec && this.domain.modifiedRiIdentRec.riRecord) {
+            return this.domain.modifiedRiIdentRec.riRecord.inspStatus;
+        } else {
+            return this.domain.currentSelectedRI.inspStatus;
+        }
     }
 
     checkNavigationValidity() {
