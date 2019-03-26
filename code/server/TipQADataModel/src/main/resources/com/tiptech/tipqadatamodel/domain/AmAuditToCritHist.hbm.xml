@@ -19,7 +19,7 @@
                     system.</comment>
           </column>
         </key-property>
-        <key-property name="dateModified" type="date">
+        <key-property name="dateModified" type="timestamp">
             <column name="DATE_MODIFIED">
                 <comment>Date of modification</comment>
             </column>
