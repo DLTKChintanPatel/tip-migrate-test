@@ -24,11 +24,38 @@ private static final String tableHeader = "Table Header Xpath#xpath=//tr[contain
 private static final String Dropdown_field_NCType ="Click on dropdown field in NCType in  security group#xpath=//table//tbody//tr//td[@class='dx-editor-cell dx-focused']/div/div/div/div/input[@class='dx-texteditor-input']";
 private static final String Dropdown_Icon_NCType ="Click on dropdown in NCType in  security group#xpath=//input[@class='dx-texteditor-input']";
 
+
 public void TypeInSecurityGroup(String Securitygroup) {
 	typeIn(Securitygroup_txt,Securitygroup);
 	clickOn(ok_btn);
 }
-
+public void verify_checkboxStatus() {
+	 final String Checkbox ="AllowFindProcessFormChkBox in security page#xpath=//div[@id='itarAllowFindProcessFormChkBox']";
+	try {
+   String val=  getAttributeValue(Checkbox, "aria-checked");
+		
+		if(val.equalsIgnoreCase("mixed")) {
+			clickOn(Checkbox);
+			String val1=getAttributeValue(Checkbox, "aria-checked");
+			testStepPassed("AllowFindProcessFormChkBox is selected and the status is"+val1);
+		}
+		else if(val.equalsIgnoreCase("false")){
+	    clickOn(Checkbox);
+	    waitTime(2);
+	    clickOn(Checkbox);
+	    String val1=getAttributeValue(Checkbox, "aria-checked");
+		testStepPassed("AllowFindProcessFormChkBox is selected and the status is"+val1);
+		}
+		else {
+			String val1=getAttributeValue(Checkbox, "aria-checked");
+			testStepPassed("AllowFindProcessFormChkBox is selected by default and the status is"+val1);
+		}
+	}
+	catch(Exception e) {
+		e.printStackTrace();
+		testStepFailed("Failed to select the checkbox");
+	}
+}
 public void CreateNC_TypeRelation() {
 	if(isElementPresent(NCTypeRel_tab)) {
 	clickOn(NCTypeRel_tab);

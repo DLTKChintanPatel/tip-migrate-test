@@ -72,7 +72,7 @@ public class SM_REQ_925  extends ApplicationKeywords {
 		nonConformance.selectDropdownValueinNonconformance("disposition",dropdownval);
 		nonConformance.selectDropdownValueinNonconformance("processCode",updatedProcesscode);						 
 		clickOnConfigurationButton("Save", "ncPageContainer");	
-		nonConformance.VerifyProcessCode("processCode",updatedProcesscode,tabnme1,tabnme2);
+		//nonConformance.VerifyProcessCode("processCode",updatedProcesscode,tabnme1,tabnme2);
 
 		waitTime(5);	
 		nonConformance.verifyUserCanEditinWPDStatus("Status",swpd);
@@ -83,14 +83,14 @@ public class SM_REQ_925  extends ApplicationKeywords {
 		nonConformance.selectDropdownValueinNonconformance("processCode",processcode);	
 		clickOnConfigurationButton("Save", "ncPageContainer");
 		waitTime(2);	
-		nonConformance.VerifyProcessCode("processCode",processcode,tabnme1,tabnme2);	
+		//nonConformance.VerifyProcessCode("processCode",processcode,tabnme1,tabnme2);	
 		clickOnButton("Process");
 		clickOnButton("Process");
 		waitTime(7);	
 		nonConformance.selectDropdownValueinNonconformance("processCode",updatedProcesscode);
 		clickOnConfigurationButton("Save", "ncPageContainer");
 		nonConformance.verifyUserCanEditinWPDStatus("Status",status);
-		nonConformance.VerifyProcessCode("processCode",updatedProcesscode,tabnme1,tabnme2);						    
+		//nonConformance.VerifyProcessCode("processCode",updatedProcesscode,tabnme1,tabnme2);						    
 		if (nonConformance.testFailure || obj.testFailure) {
 			this.testFailure = true;
 		}

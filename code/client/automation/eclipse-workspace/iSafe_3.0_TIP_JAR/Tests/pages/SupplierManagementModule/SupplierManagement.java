@@ -63,10 +63,12 @@ import org.openqa.selenium.WebElement;
 		public static final String emptycomments="Selecting and entering data in the comment box #xpath=//div[@class='col-sm-12']//textarea[contains(@class,'ng-empty')]";
 		public static final String nonemptycomments="Selecting and getting the text from the comment box #xpath=//div[@class='col-sm-12']//textarea[contains(@class,'ng-not-empty')]";
 		public static final String newbutton="Adding new record #xpath=//i[@class='glyphicon glyphicon-plus']";
+	public static final String Minus="Deleting a record #xpath=//i[@class='glyphicon glyphicon-minus']";
 		public static final String documentpartlegth="Getting the length of the row #xpath=//div[@id='supplierListGridContainer']//div[@class='dx-datagrid-content']//tbody[@role='presentation']/tr";
 		public static final String modalokbuttonquery ="Clicking Ok button in the query #xpath=//div[@id='findSupplierQueryResult']//button[@type='button' and @title='Ok']";
 		public static final String savebutton1="Saving the added commodity #xpath=//div[@class='div-display-inline']//button[@class='btn btn-primary btn-md ng-binding']";
 		public static final String alertmessage="Alertmessage #xpath=//div[@id='warningMess']//div[@class='modal-content']//div[normalize-space(text())='Warning: Please enter Commodity Code and Supplier Status before continuing.']";
+	public static final String Ok_alertmsg ="Ok button in 'Are you sure you wish to remove this subtier' pop up#xpath=//div[@id='confirmMess']//button[@title='Ok']";
 		public static final String  okbuttonalert ="Click on ok button from the pop up #xpath=//button[@class='btn btn-primary ng-binding' and text()='Ok']";
 		public static final String supplierrecoverygridfirstvalues="Selecting the first option from the grid #xpath='//div[@id='gridContainer']//tr[contains(@class,'dx-data-row')][1]";
 		public static final String itemspecificremakrstext="Getting the text #xpath=//div[@class='col-sm-12 ng-binding']";
@@ -209,6 +211,18 @@ import org.openqa.selenium.WebElement;
 			clickOn(newbutton);
 		}
 	
+public void Minus_and_OK() {
+
+	try {
+		clickOn(Minus);
+		clickOn(Ok_alertmsg);
+		testStepPassed("Sucessfully clicked on minus Icon");
+	} catch (Exception e) {
+		// TODO Auto-generated catch block
+		e.printStackTrace();
+		testStepFailed("Failed to  click on minus Icon");
+	}
+}
 
 
 	public void verifytierdata(String value, String suppliername, String tireHeaderName, String id) {
@@ -1343,7 +1357,7 @@ import org.openqa.selenium.WebElement;
 
 		public void manipulation() {
 			try {
-				clickOn(Addbutton);
+			clickOnSpecialElement(Addbutton);
 			}
 			catch(Exception e)
 			{
@@ -1408,10 +1422,60 @@ import org.openqa.selenium.WebElement;
 				testStepFailed(dropdown + " DrownDown Value is Failed to Selected");
 			}	
 		}
+public void ClickonOK_btn() {
+	try {
+		 clickOn(modalokbuttonquery);
+		 testStepPassed("Succesfully clicked on OK btn");
+	}
+	catch(Exception e) {
+		e.printStackTrace();
+		testStepFailed("Failed to click on Ok btn");
+	}
+}
 
-	public void associatesubtierscheck(String Value) {
 		
+	public void Associatesubtiervalcheck(String val, String id, String headerName) {
+	int index = 1;
+	String value = null;
+	String table = "table#xpath=//div[@id='"+id+"']";
 			try {
+		String tablevalue="tablevalue#xpath=//div[@id='supplierListGridContainer']//table//tbody//tr[not(contains(@class,'header'))]//td[1]";
+		int coloumnheaderIndex = getTableColumnIndexs(id, table, tableHeader, headerName);
+		List<WebElement>l1= driver.findElementsByXPath(tablevalue);
+		for(WebElement ele:l1) {
+			 value=ele.getText().trim();
+			if(value.equals(val)) {
+	          ele.click();
+	          clickOn(modalokbuttonquery);
+	          break;
+			}
+			else if(value.equals("")) {
+				JavascriptExecutor js = (JavascriptExecutor) driver;
+				WebElement scrollBar = driver.findElement(By.xpath("//div[@id='supplierListGridContainer']//tr[contains(@class,'dx-data-row')]["+index+"]//td["+coloumnheaderIndex+"]"));
+				js.executeScript("arguments[0].scrollIntoView();", scrollBar);
+				 value=ele.getText().trim();
+				if(value.equals(val)) {
+			          ele.click();
+			          clickOn(modalokbuttonquery);
+			          break;
+					}
+				else {
+					index++;
+				}
+			
+			}
+			else {
+				index++;
+			}
+		}
+	}
+	catch(Exception e) {
+		e.printStackTrace();
+	}
+}
+public void associatesubtierscheck() {
+		
+		try {
 			
 				int count = documentpartlegth.length();
 			
@@ -1495,6 +1559,7 @@ import org.openqa.selenium.WebElement;
 						if(!actualResult.equals("")) {
 							waitTime(10);
 							clickOn(ColumnField);
+						testStepPassed("Data exists"+expectedResult+"");
 							break;
 						}
 						else
@@ -1530,6 +1595,28 @@ import org.openqa.selenium.WebElement;
 			}
 		}
 
+	public void VerifydataIntable(String id,String headerName,String expectedResult ) {
+	try {
+		String ColumnField = null;
+		String actualResult = null;
+		String table = "Table#xpath=//div[@id='"+id+"']";
+		
+			int coloumnheaderIndex = getTableColumnIndexs(id, table, tableHeader, headerName);
+			int rowindex = getTableRowIndexs(id, tableHeader, headerName,expectedResult);
+			List<WebElement> tableRows = getTableRows(table, tableRow);
+			if(tableRows.isEmpty()) {
+				testStepPassed("Succesfully removed the data.");
+			}
+			else {
+				testStepFailed("Failed to remove data");
+			}
+			
+	}
+	catch(Exception e) {
+		e.printStackTrace();
+	}
+	}
+	
 		public void datasizeVerification(String gridName,int size)
 		{
 			List<WebElement> element = driver.findElements(By.xpath("//div[@id='SMPartStatusParentId']//div[@class='dx-datagrid-rowsview dx-scrollable dx-visibility-change-handler dx-scrollable-both dx-scrollable-simulated dx-scrollable-customizable-scrollbars']//tr"));
@@ -3040,9 +3127,64 @@ import org.openqa.selenium.WebElement;
 		}
 		
 		
+   //
+		public void clickok() {
+			  try {
+				  clickOn(modalokbuttonquery); 
+			  }
+			  catch(Exception e) {
+				  e.printStackTrace();
+			  }
+			  	  	  
+			  
+		}
 		
-	}
+		
+		 public void entersDatainTextField(String id, String inputValue) {
+				
+			  String textfield = "textfield#xpath=//input[@id='"+id+"']";
 
+			  try {
+			  if(isElementPresent(textfield)) {
+			  typeIn(textfield, inputValue);
+			  testStepPassed("Supplier name Sucesfully"+inputValue+" Entered ");
+			  }
+			  else {
+			  testStepFailed("No field is Displayed");
+			  }
+			  }
 
+			  catch(Exception e) {
+			  e.printStackTrace();
+			  }
+			  }
+	
+		 public void Suplier(String value) {
+				try {
+			   String Labelname="Table#xpath=//div[@id='findSupplierQuery']//label[normalize-space()='Supplier']/../..//input[@type='text']";		
+			   typeIn(Labelname, value);
+			   clickOn(popupqueryselect);
+					
+				}
+				catch(Exception e) {
+					testStepFailed("Supplier vAue does not Passed :" + e.getClass());
+					e.printStackTrace();
+					
+				}
+			}
 
+		 public void movetotab(String title) {
+				try {
+					   String Labelname="Table#xpath=//button[@title='"+title+"']";
+					  moveToElement(Labelname);
+							
+						}
+						catch(Exception e) {
+							testStepFailed("Supplier vAue does not Passed :" + e.getClass());
+							e.printStackTrace();
+							
+						}
+					
+			 
+		 }
 	}

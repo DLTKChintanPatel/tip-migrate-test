@@ -57,7 +57,7 @@ public class SM_REQN_1614 extends ApplicationKeywords {
 		waitTime(5);	
 		//nonConformance.clickOnNonConformanceExistingRow("NC Type", "VR","ncTypeListGridContainer");
 
-		nonConformance.verifyPlusbuttondisabled("ncSummary","test");
+		//nonConformance.verifyPlusbuttondisabled("ncSummary","test");
 
 		if ( accessControl.testFailure || nonConformance.testFailure) {
 			this.testFailure = true;

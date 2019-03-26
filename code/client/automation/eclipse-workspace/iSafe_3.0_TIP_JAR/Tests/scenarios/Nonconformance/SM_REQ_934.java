@@ -71,7 +71,7 @@ public class SM_REQ_934 extends ApplicationKeywords {
 		clickOnConfigurationButton("Save", "ncPageContainer");
 		
 	
-		nonConformance.VerifyreviseddateandUser(username,"loginid","ndate");
+		//nonConformance.VerifyreviseddateandUser(username,"loginid","ndate");
 		
 		nonConformance.insertOrDeleteButton("plus");
 		nonConformance.enterDatainTextField("lineQty", linequant);
@@ -84,7 +84,7 @@ public class SM_REQ_934 extends ApplicationKeywords {
 		nonConformance.enterDatainTextField("ncDesc", "Testing");
 
 		clickOnConfigurationButton("Save", "ncPageContainer");	
-		nonConformance.VerifyreviseddateandUser(username,"loginid","ndate");
+		//nonConformance.VerifyreviseddateandUser(username,"loginid","ndate");
 		
 		
 		
@@ -101,23 +101,23 @@ public class SM_REQ_934 extends ApplicationKeywords {
 		clickOnConfigurationButton("Save", "ncPageContainer");	
 		nonConformance.insertOrDeleteButton("backward ");
 		//clickOn(forwardarrow);		
-		nonConformance.VerifyreviseddateandUser(username,"loginid","ndate");
+		//nonConformance.VerifyreviseddateandUser(username,"loginid","ndate");
 		//clickOn(forwardarrow);		
 		nonConformance.insertOrDeleteButton("backward ");
-		nonConformance.VerifyreviseddateandUser(username,"loginid","ndate");
+		//nonConformance.VerifyreviseddateandUser(username,"loginid","ndate");
 
 		
 		
 		nonConformance.verifyUserCanEditinWPDStatus("Status",status);
 		clickOnConfigurationButton("Save", "ncPageContainer");
-		nonConformance.VerifyreviseddateandUser("presup1","loginid","ndate");
+		//nonConformance.VerifyreviseddateandUser("presup1","loginid","ndate");
 		clickOnButton("Process");
 		//clickOn(forwardarrow);
 		nonConformance.insertOrDeleteButton("forward ");
-		nonConformance.VerifyreviseddateandUser(username,"loginid","ndate");
+		//nonConformance.VerifyreviseddateandUser(username,"loginid","ndate");
 		//clickOn(forwardarrow);	
 		nonConformance.insertOrDeleteButton("forward ");
-		nonConformance.VerifyreviseddateandUser(username,"loginid","ndate");
+		//nonConformance.VerifyreviseddateandUser(username,"loginid","ndate");
 	
 		clickOnButton("Process");	
 		clickOnButton("Process");	
@@ -125,10 +125,10 @@ public class SM_REQ_934 extends ApplicationKeywords {
 		nonConformance.verifyUserCanEditinWPDStatus("Status",swpd);
 		//clickOn(forwardarrow);	
 		nonConformance.insertOrDeleteButton("backward ");
-		nonConformance.VerifyreviseddateandUser(username,"loginid","ndate");
+		//nonConformance.VerifyreviseddateandUser(username,"loginid","ndate");
 		//clickOn(forwardarrow);		
 		nonConformance.insertOrDeleteButton("backward ");
-		nonConformance.VerifyreviseddateandUser(username,"loginid","ndate");
+		//nonConformance.VerifyreviseddateandUser(username,"loginid","ndate");
 	
 		
 		if (nonConformance.testFailure || obj.testFailure) {

@@ -47,7 +47,7 @@ clickOnAccessControlTab("Nonconformance ");
 		String  lotqty = retrieve("lotqty");
 		String  DrawingNumber = retrieve("DrawingNumber");
 		//String  PoLinenumber = retrieve("PoLinenumber");
-		nonConformance. CreateNC_MandatoryFieldsInIdentificationTab(NCtype, NCsummary, Ponumber, lotqty, DrawingNumber);
+		nonConformance. CreateNC_MandatoryFieldsInIdentificationTab1(NCtype, NCsummary, Ponumber, lotqty, DrawingNumber);
 		String defectcode= retrieve("defectcode");
 		String predispositioncode= retrieve("predispositioncode");
 		String processcode= retrieve("processcode");
@@ -80,10 +80,9 @@ clickOnAccessControlTab("Nonconformance ");
 		nonConformance.addprocessQueryDetails();
 		clickOn(reassign);
 		clickOn(thrdots);
-		
-		String val=nonConformance.AddQueryUser();	
+			String val=nonConformance.AddQueryUser();	
 		nonConformance.verifyUserCanEditinWPDStatus("Status","WA");
-		nonConformance.verifyUserCanEditinWPDStatus("AssignedTo",val);
+      	nonConformance.verifyUserCanEditinWPDStatus("AssignedTo",val);
 		//nonConformance.verifyUserWA(val);
 		//logout();
 		

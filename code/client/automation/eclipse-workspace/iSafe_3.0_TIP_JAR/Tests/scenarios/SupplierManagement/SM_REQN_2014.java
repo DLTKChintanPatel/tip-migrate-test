@@ -58,7 +58,7 @@ public class SM_REQN_2014 extends ApplicationKeywords {
 			supplierManagement.existingdatacheck(suppliername, Tierheader, id);
 			supplierManagement.newbutton();
 			supplierManagement.popup_query();
-			supplierManagement.associatesubtierscheck(Value);
+		//	supplierManagement.associatesubtierscheck(Value);
 			supplierManagement.verifytierdata(Value, suppliername, Tierheader, id);
 			supplierManagement.countCheck(id1, Tier);
 			

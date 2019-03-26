@@ -44,7 +44,7 @@ public class SM_REQ_928 extends ApplicationKeywords{
 		String  lotqty = retrieve("lotqty");
 		String  DrawingNumber = retrieve("DrawingNumber");
 		//String  PoLinenumber = retrieve("PoLinenumber");
-		nonConformance. CreateNC_MandatoryFieldsInIdentificationTab(NCtype, NCsummary, Ponumber, lotqty, DrawingNumber);
+		nonConformance. CreateNC_MandatoryFieldsInIdentificationTab1(NCtype, NCsummary, Ponumber, lotqty, DrawingNumber);
 		String defectcode= retrieve("defectcode");
 		String predispositioncode= retrieve("predispositioncode");
 		String processcode= retrieve("processcode");

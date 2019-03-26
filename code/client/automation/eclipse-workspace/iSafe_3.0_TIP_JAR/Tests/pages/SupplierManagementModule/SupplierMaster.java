@@ -32,8 +32,11 @@ public class SupplierMaster extends ApplicationKeywords {
 	private static final String textFieldXpath1 = "Text field Xpath #xpath=//div[@id='queryBuilder']//div[@style='text-align:left;display:inline-block']//input[@type='text']";
 	private static final String textFieldXpath2 = "Text field Xpath #xpath=//div[@class='form-group ng-scope col-xs-12']//input[@type='text']";
 	private static final String gridRow = "grid data is present#xpath=//div[@id='smListGridContainer']//tr[contains(@class,'dx-data-row')]";
-
-	
+	private static final String Supplier = "Supplier #xpath=//label[normalize-space()='Supplier']//following-sibling::input[@id='supplier']";
+	private static final String InsertBtn="Insert button#xpath=//div[@id='ProcessCodesSelect']//button[text()='Insert']";
+	private static final String Alertmsg="Warning pop up while adding duplicate record#xpath=//div[@class='modal in' and @id='warningMess']//div[@class='modal-body ng-binding']";
+	private static final String Ok="Ok button in pop up#xpath=//div[@class='modal in' and @id='warningMess']//div[text()='Ok']";
+	private static final String saveicon="save icon_footer position#xpath=//div[@id='SMQAParentId']//button[text()='Save']";
 	
 	public SupplierMaster(BaseClass obj) {
 		super(obj);
@@ -67,7 +70,35 @@ public class SupplierMaster extends ApplicationKeywords {
 			testStepFailed("Cert Rev Code is not Empty");
 		}
 	}
-
+	
+	public void ClickonInsert() {
+		try {
+			clickOnSpecialElement(InsertBtn);
+			testStepPassed("Succesfully clicked on Insert btn");
+		}
+		catch(Exception e) {
+			e.printStackTrace();
+			testStepFailed("Failed to click on Insert btn");
+		}
+		
+	}
+	public void VerifyAlertmsg() {
+		try {
+			//if(isAlertWindowPresent()) {
+          String alerttxt= getText(Alertmsg);	
+	         if(alerttxt.contains("Duplicate")) {
+	        	 testStepPassed("Expected pop up message displayed"+alerttxt);
+	        	 clickOn(Ok);
+	        /* }
+	         else {
+	        	 testStepFailed("Failed to display Expected pop up message"+alerttxt);
+	         }*/
+			}
+		}catch(Exception e) {
+			e.printStackTrace();
+			testStepFailed("Failed to verify alert msg");
+		}
+	}
 	public void verifyModifiedCertRevCodeForMassUpdate(String partNumber,String certRevCode) {
 
 		String textbox = "#xpath=//td[text()='"+partNumber+"']/..//div/../following-sibling::td[@class='dx-focused']";
@@ -113,6 +144,7 @@ public class SupplierMaster extends ApplicationKeywords {
 		}
 
 	}
+	
 
 
 	public void verifyCertifiedColumnCheckbox(String partValue, String boxValue) {
@@ -316,6 +348,42 @@ public class SupplierMaster extends ApplicationKeywords {
 		String btn_tabName = "" + tabName + " Tab name#xpath=//td[@class='" + tabName + "']";
 		clickOn(btn_tabName);
 	}	
+    public void clickonProcesscode(String processdat1) {
+    	try {
+
+        List<WebElement>list1 =driver.findElements(By.xpath("//div[@id='processCodesSelectGridContainer']//div[contains(@class,'headers')]//td"));      
+
+              int i=0;
+              for(WebElement list2:list1) {
+            	  String text=list2.getText();
+            	  i++;
+            	  if(text.equalsIgnoreCase("Process Code")) {
+            		  break;
+            	  }
+              }
+              int j = 0;
+                  
+              List<WebElement>list3 =driver.findElements(By.xpath("//div[@id='processCodesSelectGridContainer']//table//tr//td["+i+"]"));
+    
+    for(WebElement list4:list3) {
+  	  String text=list4.getText();
+  	  j++;
+  	  if(text.equalsIgnoreCase(processdat1)) {
+  		list4.click();
+  		  break;
+  	  }
+  	  else {
+  		JavascriptExecutor js = (JavascriptExecutor) driver;
+		WebElement scrollBar = driver.findElement(By.xpath("(//div[@id='processCodesSelectGridContainer']//table//tr//td["+i+"])["+j+"]"));
+		js.executeScript("arguments[0].scrollIntoView();", scrollBar);  
+  	  }
+  	  }
+    	}
+    	catch(Exception e) {
+    		e.printStackTrace();
+    	}
+    } 
+	
 
 	public void clickOnSuppilerMasterExistingRow(String headerName, String expectedResult, String id) {
 		String ColumnField = null;
@@ -839,7 +907,72 @@ public class SupplierMaster extends ApplicationKeywords {
 		}
 		return columnIndex;
 	}
-
+	public void VerifyColumnHeaders(String id,String headerName) {
+		String table = "Table#xpath=//div[@id='"+id+"']";
+		try {
+			int coloumnheaderIndex = getTableColumnIndexs(id, table, tableHeader, headerName);
+			WebElement tableXpath=findWebElement(table);
+			List<WebElement> tableHeadersXpath = findWebElementsFrom(tableXpath, tableHeader);
+			int size=tableHeadersXpath.size();
+			
+	}
+		catch(Exception e) {
+			e.printStackTrace();
+		}
+	}
+	
+	public void DragandDrop(/*String title*/) {
+		String Source="Table header column#xpath=//div[@id='smQAContainer']//div//div[@class='dx-datagrid-headers']//table//tbody//tr//td[1]";
+		String dest ="Destination address#xpath=//div[@id='smQAContainer']//div//div[@class='dx-datagrid-header-panel']//div[@class='dx-datagrid-group-panel']";
+		dragAndDrop(Source, dest);
+		
+	}
+	public void draganddropRevert(/*String title*/) {
+		String Source="Table header column#xpath=//div[@id='smQAContainer']//div//div[@class='dx-datagrid-headers']//table//tbody//tr//td[1]";
+		String dest ="Destination address#xpath=//div[@id='smQAContainer']//div//div[@class='dx-datagrid-header-panel']//div[@class='dx-datagrid-group-panel']";
+		dragAndDrop(dest, Source);
+	}
+	public void VerifyTablecolumncount( String id,String title/*,String title1*/) {
+		
+		String table = "Table#xpath=//div[@id='"+id+"']";
+		try {
+			int size=getTableColumncountss( table, tableHeader);
+			testStepInfo("No of column headers "+size);
+			DragandDrop(/*title*/);
+			 int size1=getTableColumncountss( table, tableHeader);
+			testStepInfo("No of column headers "+size1);
+			 if(size1==3) {
+				testStepPassed("Drag and drop peroformed succesfully"); 
+			 }
+			 else {
+				 testStepFailed("Failed to drag and drop");
+			 }
+			 draganddropRevert(/*title1*/);
+			clickOn(saveicon);
+		}
+		catch(Exception e) {
+			
+		}
+	}
+	public int getTableColumncountss( String table, String tableHeader) {
+		//String Count=null;
+		int size1 =0;
+		try {
+			
+			WebElement tableXpath=findWebElement(table);
+			List<WebElement> tableHeadersXpath = findWebElementsFrom(tableXpath, tableHeader);
+			 size1=tableHeadersXpath.size();
+			
+			// Count=Integer.toString(size);
+		     // testStepInfo("Number of columns in table ="+size1);
+		    
+		} catch (Exception e) {
+			
+			e.printStackTrace();
+		}
+		return size1;
+		
+	}
 	public void clickOnTheSuppilerMasterExistingRow(String headerName, String expectedResult, String id) {
 		String ColumnField = null;
 		String actualResult = null;
@@ -1049,6 +1182,7 @@ public class SupplierMaster extends ApplicationKeywords {
 
 	}
 
+	
 	public void enterIntoCommentBox(String modelName, String inputData) {
 		try {
 			String fieldXpath = "TextBox#xpath=//textarea[@ng-model='"+modelName+"']";
@@ -1952,7 +2086,59 @@ public class SupplierMaster extends ApplicationKeywords {
 		}
 
 	}
+	
+	
+	
+	public void Subtierplusordelete(String action) {
+		try {
+	
+			String addDeleteButton = "Add Button#xpath=//i[@class='glyphicon glyphicon-"+action+"']";
+			clickOn(addDeleteButton);
+			testStepPassed(" button is clicked  New"+action+" AssociatedSubtier");
+		
+		}
+		catch (Exception e) {
+			testStepFailedDB("button is not  clicked  AssociatedSubtier");
+			e.printStackTrace();
+		}		
+	}
 
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+
+	
+	public void clickOnReportSetupCheckBox(String checkboxText) {
+		try {
+			String btn_tabName = "Tab name#xpath=//input[@id='"+checkboxText+"']";
+			if (!isCheckBoxSelected(btn_tabName)) {
+
+				clickOn(btn_tabName);
+
+			} else {
+
+				testStepInfo("Checkbox is already selected");
+			}
+
+		} catch (Exception e) {
+			e.getMessage();
+
+		}
+
+
+	}
 }
 
 

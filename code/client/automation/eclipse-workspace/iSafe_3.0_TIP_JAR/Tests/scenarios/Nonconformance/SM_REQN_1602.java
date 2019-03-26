@@ -53,7 +53,7 @@ public class SM_REQN_1602 extends ApplicationKeywords {
 			clickOnAccessControlTab(" Nonconformance ");
 			nonconformance.nCAddtionCheckWithLogin(headerName, expectedResult, id);
 			nc_Type_Setup.typeInputLabel(labelName, uisortableValue, inputValue);
-			nonconformance.enterTab();
+			//nonconformance.enterTab();
 			nonconformance.verifyFieldsDisabled(id2);
 			nonconformance.verifyFieldsDisabled(id3);
 			nonconformance.verifyFieldsDisabled(id4);

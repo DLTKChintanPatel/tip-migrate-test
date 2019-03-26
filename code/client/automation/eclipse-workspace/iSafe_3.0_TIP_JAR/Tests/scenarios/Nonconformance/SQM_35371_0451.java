@@ -41,7 +41,7 @@
 				clickOnAccessControlTab(" NC Type Setup ");
 				clickOnTab("Activation");
 				clickOnTab("Auto Assign");
-				nonConformance.verifyApprovalbuyercheckbox("Author");
+			//	nonConformance.verifyApprovalbuyercheckbox("Author");
 			//	nonConformance.verifyApprovalbuyercheckbox("Buyer");
 			//	nonConformance.verifyApprovalbuyercheckbox("Planner");
 		
@@ -79,14 +79,14 @@
 				clickOnConfigurationButton("Save", "ncPageContainer");	
 				clickOnButton("Process");
 				waitTime(5);
-				nonConformance.addprocessQueryDetails();
+		//		nonConformance.addprocessQueryDetails();
 		
 		
 				//nonConformance.AddQueryUser();
-				String val=nonConformance.AddQueryUser();	
+		//		String val=nonConformance.AddQueryUser();	
 				//nonConformance.AddQueryUser();
 				nonConformance.verifyUserCanEditinWPDStatus("Status","WA");
-				nonConformance.verifyUserCanEditinWPDStatus("Assigned To",val);
+			//	nonConformance.verifyUserCanEditinWPDStatus("Assigned To",val);
 				//nonConformance.verifyUserWA(val);
 		
 				if (nonConformance.testFailure || obj.testFailure) {

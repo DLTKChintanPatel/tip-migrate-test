@@ -47,7 +47,7 @@ public class SM_REQN_1607 extends ApplicationKeywords{
 		nonConformance.selectDropdownValueinNonconformance("disposition",defquan);
 	
 		clickOnConfigurationButton("Save", "ncPageContainer");	
-		nonConformance.VerifyreviseddateandUser(username,"loginid","ndate");
+		//nonConformance.VerifyreviseddateandUser(username,"loginid","ndate");
 		
 		if (nonConformance.testFailure || obj.testFailure) {
 			this.testFailure = true;
