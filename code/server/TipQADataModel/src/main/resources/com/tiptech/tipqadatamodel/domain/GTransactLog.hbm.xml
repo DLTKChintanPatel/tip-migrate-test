@@ -31,7 +31,7 @@
     <property name="loginId" type="string">
       <column length="255" name="LOGINID"/>
     </property>
-    <property name="transactDate" type="date">
+    <property name="transactDate" type="timestamp">
       <column name="TRANSACT_DATE"/>
     </property>
   </class>

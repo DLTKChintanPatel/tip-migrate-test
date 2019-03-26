@@ -16,7 +16,7 @@
         <property name="numberValue" type="big_decimal">
             <column name="NUMBER_VALUE" precision="14" scale="4"/>
         </property>
-        <property name="dateValue" type="date">
+        <property name="dateValue" type="timestamp">
             <column name="DATE_VALUE" />
         </property>
         <property name="textMtsn" type="long">
@@ -25,10 +25,10 @@
         <property name="attachmentGrp" type="long">
             <column name="ATTACHMENT_GRP" precision="10" scale="0" not-null="true"/>
         </property>
-        <property name="startTime" type="date">
+        <property name="startTime" type="timestamp">
             <column name="START_TIME"/>
         </property>
-        <property name="endTime" type="date">
+        <property name="endTime" type="timestamp">
             <column name="END_TIME"/>
         </property>
         <property name="elapsedTime" type="long">
@@ -37,7 +37,7 @@
         <property name="whoModified" type="string">
             <column name="WHO_MODIFIED" length="8" />
         </property>
-        <property name="dateModified" type="date">
+        <property name="dateModified" type="timestamp">
             <column name="DATE_MODIFIED" />
         </property>
         <property name="revision" type="long">
