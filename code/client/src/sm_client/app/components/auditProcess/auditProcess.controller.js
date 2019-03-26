@@ -1,4 +1,4 @@
-// LINT_TAG B41B1BA5AA8A73CE6E5DF6B80F93B91568296B30CF6F0A4EAAFFF37BB0F6A7CA
+// LINT_TAG 57EE3EA81EF1267A7FD4B9580679E253BE8ACF9CE047EE01A5D0048CF7EFF277
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -73,16 +73,16 @@ class AuditProcessController extends ComponentController {
     }
 
     setPwadmin(self) {
-        this.dataService.getAMPwadmin()
-            .then(data => {
-                $log.info('get AMPWADMMIN: ', data);
-                if (data.message) {
-                    this.$state.go('error', { data: data.message });
+        if(!self.domain.amPwadmin) {
+            this.dataService.getAMPwadmin().then(data => {
+                $log.info('get AMPWADMIN: ', data);
+                if (data.data.message) {
+                    self.$state.go('error', { data: data.data.message });
                 } else {
-                    this.domain.setAmPwadmin(data.data);
+                    self.domain.setAmPwadmin(data.data.pwadmin);
                 }
-
             });
+        }
     }
 
 

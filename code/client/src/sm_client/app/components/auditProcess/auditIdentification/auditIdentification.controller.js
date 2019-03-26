@@ -1,4 +1,4 @@
-// LINT_TAG 6FF40B14676D6D1D2CB8B58F86E89F535E3BACAF1AEC2614D28DAF3CC9445875
+// LINT_TAG 886CB877C66B372A1A43A3329770C02F3D04D158B31FDEC769F34924556095D1
 'use strict';
 import $log from 'hlog';
 import AuditProcessController from '../auditProcess.controller';
@@ -49,7 +49,7 @@ class AuditIdentificationController extends AuditProcessController {
             this.amTypeDomain = amTypeDomain;
             this.domain.setAmType(this.amTypeDomain.currentSelectedRecord);
             this.domain.setAuditIdentificationParams(this.amTypeDomain.currentSelectedRecord);
-            this.domain
+            
             this.setIsStatusViewOnly(true);
             this.loadUILayout(this.domain.getAmType().auditTypeCode, this.domain.getAmType().auditTypeRev);
         }

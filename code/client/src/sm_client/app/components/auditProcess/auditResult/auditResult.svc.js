@@ -1,4 +1,4 @@
-// LINT_TAG 538DC6C5C030F304C07C6299181AB4A1849E8FDE4CCDA3ED77FC2465D3993FE1
+// LINT_TAG A3EED41B746D8E8E5A87862243774AA2F4C055FAC73FA807910CEBA7ECE609D
 'use strict';
 import $log from 'hlog';
 
@@ -6,6 +6,10 @@ class AuditResultService
 {
   constructor (dataService) {
       this.dataService = dataService;
+  }
+
+  setAuditApproval(request) {
+    return this.dataService.setAuditApproval(request).then(result => result.data);
   }
 
   getCriteria(request) {

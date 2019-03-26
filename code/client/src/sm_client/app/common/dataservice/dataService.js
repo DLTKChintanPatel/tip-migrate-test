@@ -1,4 +1,4 @@
-// LINT_TAG F59F059FB79FFC293B3AE4F97A5AFDE3C40607BAC5A8E8BD5EA7D3BBC6C758E2
+// LINT_TAG D259A168DD5EC8712442DDE642D1D42C8AE05EECFBD4C18028C10F594046DB36
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -1507,6 +1507,10 @@ class DataService {
         } else {
             return this.doPut('audit/unlock', params);
         }
+    }
+
+    setAuditApproval(params) {
+        return this.doPut('audit/setApproval', params);
     }
 
     getCaTypesListForCaGeneration(params) {
