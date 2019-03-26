@@ -1,4 +1,4 @@
-// LINT_TAG CB33D5F8C58C536A724A7A20EB9D1BF581825BDC11C35B108C95D496D482651D
+// LINT_TAG A95A3D4635C5919529BA0BA3AE9BAE9BEC20F23A4DDCC964DC03404A6BA83383
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -301,7 +301,7 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
 
     loadInspectionData() {
         this.zoom = 1;
-        $('#resultRemarks').attr('contenteditable', (this.domain.currentSelectedRI.inspStatus != 'C') && !this.fieldReadOnly);
+        $('#resultRemarks').attr('contenteditable', (this.getInspStatus() != 'C') && !this.fieldReadOnly);
         $('#instructions').attr('contenteditable', (this.domain.currentSelectedRICriteria.critType == 'X') && !this.fieldReadOnly);
         //this.resultAttachSettings.attachmentGrp = this.domain.currentSelectedRICriteria.resultAttachmentGrp;
         this.getAttachmentImage(this.domain.currentSelectedRICriteria.attachmentGrpViewable);
@@ -422,7 +422,7 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
                 e.component.selectRowsByIndexes(0);
                 this.domain.currentRICriteriaIndex = 0;
                 this.validatedCriteria = false;
-                if (this.domain.currentSelectedRI.inspStatus != 'C') {
+                if (this.domain.currentSelectedRICriteria && this.getInspStatus() != 'C') {
                     let params = {
                         value: this.domain.currentSelectedRICriteria.critCode,
                         valueSn: this.domain.currentSelectedRICriteria.riResultPk,
@@ -523,7 +523,7 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
                         self.domain.setFlagChange(true);
                     }
                 } else {
-                    if(self.domain.currentSelectedRI.inspStatus != 'C') {
+                    if(self.getInspStatus() != 'C') {
                         let params = {
                             value: e.row.data.critCode,
                             valueSn: e.row.data.riResultPk,
@@ -597,7 +597,7 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
                 let currentRow = this.domain.RICriteriaListData.indexOf(e.selectedRowsData[0]);
                 if(currentRow != this.domain.currentRICriteriaIndex && currentRow != -1) {
                     this.validatedCriteria = false;
-                    if(this.domain.currentSelectedRI.inspStatus != 'C') {
+                    if(this.getInspStatus() != 'C') {
                         let params = {
                             value: e.selectedRowsData[0].critCode,
                             valueSn: e.selectedRowsData[0].riResultPk,
@@ -631,7 +631,7 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
                                     this.domain.currentRICriteriaIndex = currentRow;
                                     e.component.selectRowsByIndexes(this.domain.currentRICriteriaIndex);
                                     this.validatedCriteria = false;
-                                    if(this.domain.currentSelectedRI.inspStatus != 'C') {
+                                    if(this.getInspStatus() != 'C') {
                                         // Begin newly added code
                                         let params = {
                                             value: e.selectedRowsData[0].critCode,

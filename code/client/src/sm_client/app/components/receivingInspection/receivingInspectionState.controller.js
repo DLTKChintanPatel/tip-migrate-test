@@ -1,4 +1,4 @@
-// LINT_TAG 58068B48461DFD13025A525170E0A76F31735486B62A90AB49E6075EDCBC7BFC
+// LINT_TAG 489D7B911F7E704550CD1541D3F3D82C81C9382BDC545FDA4318C271AD555EBF
 'use strict';
 import $log from 'hlog';
 import ReceivingInspectionController from './receivingInspection.controller'
@@ -746,7 +746,7 @@ class ReceivingInspectionStateController extends ReceivingInspectionController {
     // Purchasing Details
     
     canViewPurchasingDetails() {
-        return this.domain.currentSelectedRI && this.domain.currentSelectedRI.inspStatus && this.domain.currentSelectedRI.inspStatus != 'W' && this.domain.riSetup.activatePurchDetail != 'D';
+        return this.domain.currentSelectedRI && this.getInspStatus() && this.getInspStatus() != 'W' && this.domain.riSetup.activatePurchDetail != 'D';
     }
 
     openPurchasingDetail() {
@@ -865,17 +865,17 @@ class ReceivingInspectionStateController extends ReceivingInspectionController {
     // Reverse Function
 
     canReverse() {
-        return !this.domain.isScreenReadOnly && !this.domain.recordIsEdited && this.domain.riPwAdmin.alwInspReverse == 'T' && this.domain.currentSelectedRI && this.domain.currentSelectedRI.risn && this.domain.currentSelectedRI.inspStatus != 'W';
+        return !this.domain.isScreenReadOnly && !this.domain.recordIsEdited && this.domain.riPwAdmin.alwInspReverse == 'T' && this.domain.currentSelectedRI && this.domain.currentSelectedRI.risn && this.getInspStatus() != 'W';
     }
 
     clickReverseButton() {
-        if (this.domain.currentSelectedRI.inspStatus == 'C') {
+        if (this.getInspStatus() == 'C') {
             this.messageDialogBoxService.show(this.getVariMessage('REVERSE_STARTED_WARN'),this.enums.MESSAGE_DIALOG_BOX.YESNO).then(res => {
                 if(this.enums.MESSAGE_DIALOG_BOX.YES) {
                     this.reverseInspection();
                 }
             });
-        } else if (this.domain.currentSelectedRI.inspStatus == 'S') {
+        } else if (this.getInspStatus() == 'S') {
             if (this.domain.currentSelectedRI.qtyOpen != this.domain.currentSelectedRI.lotQty) {
                 this.messageDialogBoxService.show(this.getVariMessage('REVERSE_WAITING_ERR'), this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {

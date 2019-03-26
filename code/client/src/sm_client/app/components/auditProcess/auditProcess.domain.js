@@ -1,3 +1,4 @@
+// LINT_TAG 13331F3D0E380F1309BDF32F9B2C29692E228867FE1A8FD5F7BBA38819F7AF48
 'use strict';
 import $log from 'hlog';
 
@@ -14,6 +15,8 @@ class AuditProcessDomain {
         this.currentAuditRecordIndex = 0;
         this.amPwadmin = "";
         this.query = "";
+        this.caRequired = false;
+        this.auditCriteriaAndDetails = null;
     }
 
     dumpToLog(){
@@ -36,7 +39,8 @@ class AuditProcessDomain {
         this.amType = [];
         this.isFromUIConfiguration = false;
         this.mapSource = [];
-
+        this.isAuditReadOnly = true;
+        this.auditCriteriaAndDetails = null;
     }
 
     setCurrentGridResults(results){

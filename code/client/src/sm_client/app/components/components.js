@@ -1,4 +1,4 @@
-// LINT_TAG 34F75B3ED439156197B86517D0DB3DC86C6605F7AA6D83528A18261C95985703
+// LINT_TAG 816AFAD0C4394227F80F4D1A83D45CBF480C499B2EAE319B0F6AC3573C056FEE
 // import '../../styles/devExTheme.css!';
 import angular from 'angular';
 import './nonconformance/nonconformance';
@@ -21,6 +21,7 @@ import './correctiveAction/caAdministration/caGeneral/caEscalation/caEscalation'
 import './correctiveAction/caAdministration/caGeneral/caTaskPlanTemplate/caTaskPlanTemplate';
 import './serializedTestInspection/snGeneral/traceableelementtransactions/traceableelementtransactions';
 import './serializedTestInspection/snGeneral/traceelementstatus/traceelementstatus';
+import './serializedTestInspection/snGeneral/serialnumassignments/serialnumassignments';
 import './serializedTestInspection/snProcess/viewDpmResults/viewDpmResults';
 import './serializedTestInspection/snProcess/internalCustSerialNumRel/internalCustSerialNumRel';
 import './serializedTestInspection/snModuleSetup/snParams/snParams';
@@ -312,5 +313,6 @@ export default angular.module('app.components', [
     'app.internalcustserialnumrel',
     recordToolUsage.name,
     //issuedToUpdate.name
+    "app.serialnumassignments"
 ])
     .controller('ComponentController', ComponentController);

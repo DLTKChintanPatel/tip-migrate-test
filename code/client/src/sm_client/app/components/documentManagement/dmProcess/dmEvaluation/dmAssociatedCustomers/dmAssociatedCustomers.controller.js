@@ -1,4 +1,4 @@
-// LINT_TAG 3DBF101F2D54E452F62CC6DF7B466048A1C226C763CE78FF7018113B5C17B40E
+// LINT_TAG B13A8387E72FCFEA06E0BA9155B04BDD9DA5A9A53576ACB63928E8E0E4B4E62C
 'use strict';
 import $log from 'hlog';
 //import dmProcessController from '../../dmProcess.controller';
@@ -232,7 +232,7 @@ class DmAssociatedCustomersController extends dmEvaluationController {
             address2:null,
             address3:null,
             address4:null,
-            GDmCustomerRelPk:null,
+            //GDmCustomerRelPk:null,
             businessUnit: this.userData.businessUnit
         }
         this.gridData.push(newRelation);
@@ -263,18 +263,14 @@ class DmAssociatedCustomersController extends dmEvaluationController {
 
     saveRelationChanges() {
         let dataToSave = []; 
-        for(let i=0;i<this.gridData.length;i++){
-            let params={
-                GDmCustomerRelPk:0,
-                dmDocumentPk:0,
-                customerPk:this.gridData[this.selectedRelationIndex].customerPk,
-                siteId:this.gridData[this.selectedRelationIndex].siteId,
-                businessUnit:this.userData.businessUnit,
-                whoModified:this.userData.loginId,
-                dateModified:this.dateToFrmtDate(this.todayDate)
-            }
-            dataToSave.push(params);
+        let list = {
+            dmDocumentPk:this.gridData[this.selectedRelationIndex].dmDocumentPk,
+            customerPk:this.gridData[this.selectedRelationIndex].customerPk,
+            siteId:this.gridData[this.selectedRelationIndex].siteId,
+            businessUnit:this.userData.businessUnit,
+            customer:this.gridData[this.selectedRelationIndex].customerNumber,
         }
+        dataToSave.push(list);
         if(dataToSave.length>0){
             let params = {
                 dmDocumentPk:this.domain.dmData.dmRecord.dmDocumentPk,

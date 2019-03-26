@@ -1,4 +1,4 @@
-// LINT_TAG 83DD59B15BEC340487EF9B68BC3E3D335AED9A6D2AC2C0DAC47F9427572573CF
+// LINT_TAG E18DA07FF745FF6CEFA04CE6BAB42B9C4C7AC13D83E2F6179702BB100080589E
 'use strict';
 
 class Enums {
@@ -160,12 +160,16 @@ class Enums {
         this.SN_SETUP_LIST_GRID_GENERIC_NAME = "snSetupListGridGenericName";
         this.SN_PROC_REPORT_TYPE_LIST_GRID_CONTAINER = "snProcReportTypeListGridContainer";
         this.SN_PROC_REPORT_TYPE_LIST_GENERIC_NAME = "snProcReportTypeListGenericName";
+        this.INTERNAL_CUST_SN_REL_LIST_GRID_CONTAINER = "internalCustSnRelListGridContainer";
+        this.INTERNAL_CUST_SN_REL_LIST_GENERIC_NAME = "internalCustSnRelListGenericName";
         this.INTERNAL_CUST_SN_REL_HISTORY_LIST_GRID_CONTAINER = "internalCustSnRelHistoryListGridContainer";
         this.INTERNAL_CUST_SN_REL_HISTORY_LIST_GENERIC_NAME = "internalCustSnRelHistoryListGenericName";
         this.TRACE_ELEMENT_STATUS_HISTORY_LIST_GRID_CONTAINER = "traceElementStatusHistoryListGridContainer";
         this.TRACE_ELEMENT_STATUS_HISTORY_LIST_GENERIC_NAME = "traceElementStatusHistoryListGenericName";
         this.TRACE_ELEMENT_TRANS_HISTORY_LIST_GRID_CONTAINER = "traceElementTransHistoryListGridContainer";
         this.TRACE_ELEMENT_TRANS_HISTORY_LIST_GENERIC_NAME = "traceElementTransHistoryListGenericName";
+        this.SN_SERIAL_ASSIGNS_LIST_GRID_CONTAINER = "serialNumberAssignmentsListGridContainer";
+        this.SN_SERIAL_ASSIGNS_LIST_GENERIC_NAME = "serialNumberAssignmentsListGenericName";
 
         this.GT_TOOL_USAGE_LIST_GRID_CONTAINER = 'gtToolUsageListGridContainer';
         this.GT_TOOL_USAGE_LIST_GENERIC_NAME = 'gtToolUsageList';
