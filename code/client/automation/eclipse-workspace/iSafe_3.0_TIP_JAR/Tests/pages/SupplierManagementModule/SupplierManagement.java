@@ -3125,7 +3125,7 @@ public void associatesubtierscheck() {
 		
 			testStepFailed(e.getMessage());
 		}
-		
+	}
 		
    //
 		public void clickok() {
@@ -3187,4 +3187,18 @@ public void associatesubtierscheck() {
 					
 			 
 		 }
+		 
+		 public void doubleclickonGrid() {
+
+				String button = "Grid xpaths#xpath=//td[text()='DEFAULT']";
+
+				if (isElementDisplayed(button)) {
+					clickOn(button);
+					clickOn(button);
+					testStepPassed("data double clicked successfully");
+				} else {
+					testStepFailed("not clicked");
+
+				}
+			}
 	}
