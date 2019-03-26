@@ -1,4 +1,4 @@
-// LINT_TAG DC47990BC6064976E04F06ACE4D5652525B7B1F24543CE8049C2D7A2A1ED8635
+// LINT_TAG 240B4C4AC488AE02ABD9E600D923F20FDD5D85FCBA075D24FE1C27FA9AAF9350
 'use strict';
 import $log from 'hlog';
 import InternalCustSerialNumRel from '../internalCustSerialNumRel.controller';
@@ -60,7 +60,7 @@ class InternalCustSerialNumRelFormViewController extends InternalCustSerialNumRe
     initAttachmentBars () {
         this.snAttachmentSettings = {
             "isViewOnly":          false,
-            "moduleType":          "SN",
+            "moduleType":          "G",
             "canInsertAttachment": true,
             "maxAttachmentSize":   0,
             "allowProprietary":    false,
@@ -78,6 +78,7 @@ class InternalCustSerialNumRelFormViewController extends InternalCustSerialNumRe
         if(this.domain.selectedListRow){
             this.domain.selectedListRow.dateModifiedString = this.domain.selectedListRow ? this.frmtDateToDate(this.domain.selectedListRow.dateModified) : "";
         }
+        $('#snComments').attr('contenteditable',true);
         this.loadCommentsTextData();
     }
 

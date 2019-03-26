@@ -1,4 +1,4 @@
-// LINT_TAG 9FC592F709564F6D393D96457432652E920CB02105214F87102B5AC1CFD20E85
+// LINT_TAG 9B89B168D24D988999FF0B320EE4AD234FA1991D37B3D54242D3EB3567CA3A1D
 'use strict';
 import $log from 'hlog';
 import IpInspectController from '../ipInspect.controller';
@@ -1133,7 +1133,7 @@ class IpInspectIdentController extends IpInspectController {
         };
 
         //Disable drag and drop when accessType is 'N' or 'V'
-        if ( this.userData.isWebAdmin == false ) {
+        if ( !this.userData.isWebAdmin || !this.isFromIpUiConfig ) {
             this.sortableOptionsAdminDrawer = {
                 "disabled": true
             };

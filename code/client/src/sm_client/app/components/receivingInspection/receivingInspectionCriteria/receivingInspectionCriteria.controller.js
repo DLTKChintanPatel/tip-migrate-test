@@ -1,4 +1,4 @@
-// LINT_TAG CB33D5F8C58C536A724A7A20EB9D1BF581825BDC11C35B108C95D496D482651D
+// LINT_TAG 81028F77360BBED1C9B2AA291B6DAB687F695C977BA71E56193E3B7AA9C18DEB
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -301,7 +301,7 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
 
     loadInspectionData() {
         this.zoom = 1;
-        $('#resultRemarks').attr('contenteditable', (this.domain.currentSelectedRI.inspStatus != 'C') && !this.fieldReadOnly);
+        $('#resultRemarks').attr('contenteditable', (this.getInspStatus() != 'C') && !this.fieldReadOnly);
         $('#instructions').attr('contenteditable', (this.domain.currentSelectedRICriteria.critType == 'X') && !this.fieldReadOnly);
         //this.resultAttachSettings.attachmentGrp = this.domain.currentSelectedRICriteria.resultAttachmentGrp;
         this.getAttachmentImage(this.domain.currentSelectedRICriteria.attachmentGrpViewable);
@@ -422,7 +422,7 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
                 e.component.selectRowsByIndexes(0);
                 this.domain.currentRICriteriaIndex = 0;
                 this.validatedCriteria = false;
-                if (this.domain.currentSelectedRI.inspStatus != 'C') {
+                if (this.domain.currentSelectedRICriteria && this.getInspStatus() != 'C') {
                     let params = {
                         value: this.domain.currentSelectedRICriteria.critCode,
                         valueSn: this.domain.currentSelectedRICriteria.riResultPk,
@@ -505,6 +505,7 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
                         $log.info('onValueChanged', args);
                         e.row.data.operationStatus = args.value;
                         self.domain.setFlagChange(true);
+                        self.processRIResultFields('operationStatus', args.value, e);
                     }
                     if (e.dataField == "defectCode") {
                         $log.info('onValueChanged', args);
@@ -523,7 +524,7 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
                         self.domain.setFlagChange(true);
                     }
                 } else {
-                    if(self.domain.currentSelectedRI.inspStatus != 'C') {
+                    if(self.getInspStatus() != 'C') {
                         let params = {
                             value: e.row.data.critCode,
                             valueSn: e.row.data.riResultPk,
@@ -597,7 +598,7 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
                 let currentRow = this.domain.RICriteriaListData.indexOf(e.selectedRowsData[0]);
                 if(currentRow != this.domain.currentRICriteriaIndex && currentRow != -1) {
                     this.validatedCriteria = false;
-                    if(this.domain.currentSelectedRI.inspStatus != 'C') {
+                    if(this.getInspStatus() != 'C') {
                         let params = {
                             value: e.selectedRowsData[0].critCode,
                             valueSn: e.selectedRowsData[0].riResultPk,
@@ -631,7 +632,7 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
                                     this.domain.currentRICriteriaIndex = currentRow;
                                     e.component.selectRowsByIndexes(this.domain.currentRICriteriaIndex);
                                     this.validatedCriteria = false;
-                                    if(this.domain.currentSelectedRI.inspStatus != 'C') {
+                                    if(this.getInspStatus() != 'C') {
                                         // Begin newly added code
                                         let params = {
                                             value: e.selectedRowsData[0].critCode,
@@ -940,8 +941,15 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
                             angular.merge(rowData[i], result.riCriteriaRecords[i]);
                             angular.merge(rowData[i], saveChecks); //Reset criteria save state.
                             for (let j = 0; j < this.domain.RICriteriaListData.length; j++) {
-                                if (this.domain.RICriteriaListData[j].riResultPk == rowData[i].riResultPk) {
-                                    this.domain.RICriteriaListData[j] = rowData[i];
+                                if(rowData[i].numResultSn) {
+                                    if (this.domain.RICriteriaListData[j].numResultSn == rowData[i].numResultSn &&
+                                        this.domain.RICriteriaListData[j].businessUnit == rowData[i].businessUnit) {
+                                        this.domain.RICriteriaListData[j] = rowData[i];
+                                    }
+                                } else {
+                                    if (this.domain.RICriteriaListData[j].riResultPk == rowData[i].riResultPk) {
+                                        this.domain.RICriteriaListData[j] = rowData[i];
+                                    }
                                 }
                             }
                         }
@@ -2013,8 +2021,8 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
                     data.passQty = 0;
                     data.failQty = data.sampleSize;
                 } else {
-                    data.passQty = 0;
-                    data.failQty = 0;
+                    // data.passQty = 0;
+                    // data.failQty = 0;
                 }
             }
         }

@@ -1,4 +1,4 @@
-// LINT_TAG 30D5EE980E5E1652E38AE1A4209F356804690C4C106A71839E31FB1FDFA2DD07
+// LINT_TAG A7268AE9AB6BF7266EC81D1A690F951A8AD74742A8E123C6980A730BEB942C7
 'use strict';
 import GTMasterController from '../gtMaster.controller'
 import $log from 'hlog';
@@ -222,7 +222,7 @@ class GTMasterIdentificationController extends GTMasterController {
             }
         };
 
-        if (this.userData.isWebAdmin == false) {
+        if (!this.userData.isWebAdmin  || !this.isFromGtMasterUIConfig) {
             this.sortableOptionsCHDrawer = {
                 "disabled": true,
             };

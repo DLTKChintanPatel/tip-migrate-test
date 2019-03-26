@@ -1,4 +1,4 @@
-// LINT_TAG 75A2D3E9BCD9A10F85D7EC07035AB6095E6F5C173D17D175B44311E362A447C9
+// LINT_TAG 6352DAEC387CADE81D9BA7CBA9A06E6A0E92AAE55C280350B34896C9728784F7
 'use strict';
 import $log from 'hlog';
 import CorrectiveActionController from '../correctiveAction.controller';
@@ -211,7 +211,7 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
         };
 
         //Disable drag and drop when accessType is 'N' or 'V'
-        if ( this.userData.isWebAdmin == false ) {
+        if ( !this.userData.isWebAdmin  || !this.isFromCaUIConfig) {
             this.sortableOptionsAdminDrawerView = {
                 "disabled": true
             };

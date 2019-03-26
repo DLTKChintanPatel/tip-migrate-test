@@ -1,4 +1,4 @@
-// LINT_TAG 3A9C2C3432E62B47200228535EC3ACCC5AE6828A58FC82E6E24F707DEA5021EA
+// LINT_TAG 7B479B0A4C0DC4B3709B3BA946180E75D7AECAB21AC9D724290E98AB724E74BD
 'use strict';
 import $log from 'hlog';
 import ReceivingInspectionController from '../receivingInspection.controller'
@@ -58,7 +58,7 @@ class ReceivingInspectionIdentificationController extends ReceivingInspectionCon
         }
         this.editAccessBasedOnModuleSetup = this.domain.allowViewEditInspections || (!this.objectIsEmpty(this.domain.currentSelectedRI)  && this.domain.currentSelectedRI.startedBy == this.userData.loginId);
 
-        this.isFieldsReadOnly = this.domain.isScreenReadOnly || this.objectIsEmpty(this.domain.currentSelectedRI) || this.domain.currentSelectedRI.inspStatus == 'W' || !this.editAccessBasedOnModuleSetup;
+        this.isFieldsReadOnly = this.domain.isScreenReadOnly || this.objectIsEmpty(this.domain.currentSelectedRI) || this.getInspStatus() == 'W' || !this.editAccessBasedOnModuleSetup;
 
         let self = this;
         this.RIIdentDeliveryDateDetailGridConfig = this.listGetDeliveryDateDetailGridConfig(self);
@@ -111,7 +111,7 @@ class ReceivingInspectionIdentificationController extends ReceivingInspectionCon
                 this.initializeUILayout();
             }
         });
-        this.isFieldsReadOnly = this.domain.isScreenReadOnly || this.objectIsEmpty(this.domain.currentSelectedRI) || this.domain.currentSelectedRI.inspStatus == 'W';
+        this.isFieldsReadOnly = this.domain.isScreenReadOnly || this.objectIsEmpty(this.domain.currentSelectedRI) || this.getInspStatus() == 'W';
     }
 
     initializeUILayout() {

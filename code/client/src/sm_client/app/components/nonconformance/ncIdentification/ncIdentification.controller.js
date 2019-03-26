@@ -1,4 +1,4 @@
-// LINT_TAG 6C2D0FB375100D05EA2EE989FF130CE610677AE30CD16C55B4146F23CD4CF3EE
+// LINT_TAG 9DA5971CB6FA347C913E89144F062BB68281550756DA1F73C41A127D60F272E9
 'use strict';
 import $log from 'hlog';
 import { openAlternatePartFindForm } from '../../common/alternatePartFindForm/alternatePartFindForm.controller';
@@ -1202,6 +1202,10 @@ class NcIdentificationController extends NonconformanceController {
                     "serialNumber": this.assigned[i]
                 }
                 this.traceBySerialGridData.push(obj);
+            }
+            if(!this.disSerial){
+                this.domain.isNcUpdating = true;
+                this.isNcUpdating = true;
             }
             this.processNextFromSerialModel();
         }
@@ -3126,14 +3130,14 @@ class NcIdentificationController extends NonconformanceController {
     loadTraceByLotGrid() {
         this.traceByLotGridConfig = this.getTraceByLotGridConfig();
         this.traceByLotGridData = [];
-        if (this.isTraceBySerial) {
+        if (this.isTraceBySerial || this.isTraceByLotDateHeat) {
             for (let i = 0; i < this.traceBySerialGridData.length; i++) {
                 let element = {
                     "serialNumber": this.traceBySerialGridData[i].serialNumber,
                     "lotCode": this.traceBySerialGridData[i].lotCode ? this.traceBySerialGridData[i].lotCode : null,
                     "dateCode": this.traceBySerialGridData[i].dateCode ? this.traceBySerialGridData[i].dateCode : null,
                     "heatCode": this.traceBySerialGridData[i].heatCode ? this.traceBySerialGridData[i].heatCode : null,
-                    "quantity": 1,
+                    "quantity": this.isTraceBySerial ? 1 : (this.isTraceByLotDateHeat ? this.traceBySerialGridData[i].quantity : 1),
                     "transactSn": this.traceBySerialGridData[i].transactSn ? this.traceBySerialGridData[i].transactSn : 0
                 };
                 this.traceByLotGridData.push(element);

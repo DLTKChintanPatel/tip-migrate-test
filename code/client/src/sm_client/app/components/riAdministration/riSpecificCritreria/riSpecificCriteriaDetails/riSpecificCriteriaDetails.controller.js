@@ -1,4 +1,4 @@
-// LINT_TAG 42CB049B10119C2790CACEA66680A278A838727B9F60BD508EF9BC528C37A8A9
+// LINT_TAG 678F392BC9BD646D14B640A3F969422F46F2D2CB1BC81DB4E72FDD1431F06077
 'use strict';
 import $log from 'hlog';
 import SpecificCriteriaController from '../riSpecificCriteria.controller';
@@ -744,6 +744,7 @@ class SpecificCriteriaDetailController extends SpecificCriteriaController {
         if ( this.critRecord.classification ) {
             this.populateDescriptionField( "classificationCodeDesc", "description", "classification", this.classCodeList );
         }
+        this.manageScreenAccess();
         this.dataChanged();
     }
 

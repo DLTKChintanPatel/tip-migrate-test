@@ -1,4 +1,4 @@
-// LINT_TAG 887CD6797346373140C9E4A36B34C89273581337A29F5802E9A9778DB13EB117
+// LINT_TAG 2DDFA66521AD1617F241808EAA9E5C108F4A98C9423EA9AC698D3662D1271ABF
 'use strict';
 import $log from 'hlog';
 import CorrectiveActionController from '../correctiveAction.controller';
@@ -122,7 +122,7 @@ class CaClosureController extends CorrectiveActionController {
             "disabled": true
         };
         //Disable drag and drop when accessType is 'N' or 'V'
-        if ( this.userData.isWebAdmin == false ) {
+        if (  !this.userData.isWebAdmin  || !this.isFromCaUIConfig) {
             this.sortableOptionsAdminDrawer = {
                 "disabled": true
             };

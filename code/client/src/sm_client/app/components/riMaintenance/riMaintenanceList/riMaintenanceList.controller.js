@@ -1,4 +1,4 @@
-// LINT_TAG B6A63412CB4D464B2629D4795FA5CF9C03759392E694E186BB09578021EA7A71
+// LINT_TAG 3B292D57746A2AE49201CF407676159222A7AC0FAC49E2403217C30CE17FA3C6
 'use strict';
 import $log from 'hlog';
 import RiMaintenanceController from '../riMaintenance.controller'
@@ -42,7 +42,7 @@ class ReceivingInspectionListController extends RiMaintenanceController {
             accessName: '',
             useDefault: true,
             loadFunction: this.loadRIListGrid,
-            autoLoad: true,
+            autoLoad: false,
             ctx: this
         };
 
@@ -120,9 +120,9 @@ class ReceivingInspectionListController extends RiMaintenanceController {
                 let keys = dataGrid.getSelectedRowKeys();
                 if (keys.length == 0 && (lastSelectedRow == null || angular.equals(lastSelectedRow, {}))) {
                     e.component.selectRowsByIndexes(0);
-                    self.riMaintenanceRowData = e.component.getSelectedRowsData(0)[0];
-                    if (self.riMaintenanceRowData) {
-                        this.domain.currentSelectedRI = self.riMaintenanceRowData
+                    let riMaintenanceRowData = e.component.getSelectedRowsData(0)[0];
+                    if (riMaintenanceRowData) {
+                        this.domain.currentSelectedRI = riMaintenanceRowData
                         super.initializeRiRecord();
                     }
                 } else if (lastSelectedRow) {
