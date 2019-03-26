@@ -1,4 +1,4 @@
-// LINT_TAG CACE73810FB37FCA379798B1137A056698AE8815A90B30425815E51667D433B2
+// LINT_TAG 8732C0169759AE121A9762B51A2102D547D226DE9DD6CD33B1130B3392DBC201
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -58,36 +58,38 @@ public class GDmCustomerRelService {
             if(gDmCustomerRelObj.getDmDocumentPk() == 0){
                 isNew = true;
             }
-            gDmCustomerRel = gDmCustomerRelDAO.getGDmCustomerRel(req.getDmDocumentPk(), gDmCustomerRelObj.getSiteId(), gDmCustomerRelObj.getBusinessUnit());
-            if (gDmCustomerRel != null && gDmCustomerRelObj.getGDmCustomerRelPk() == 0) {
+
+            if(gDmCustomerRelObj.getSiteId()>0){
+              GCustomerSites customer  = gDmCustomerRelDAO.getValidCustomer(gDmCustomerRelObj.getSiteId(),gDmCustomerRelObj.getBusinessUnit());
+              if(customer == null){
+               response.setMessage("CUSTOMER_IS_NOT_VALID");
+               return response;
+              }
+              gDmCustomerRelObj.setgCustomerPk(customer.getGCustomerSitesPk());
+            } else {
+                List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(userInfo.getBusinessUnit());
+                GCustomer customer = customerDAO.getCustomerRecord(gDmCustomerRelObj.getCustomer(), businessUnitList);
+                if(customer == null){
+                    response.setMessage("CUSTOMER_IS_NOT_VALID");
+                    return response;
+                }
+                gDmCustomerRelObj.setgCustomerPk(customer.getGCustomerPk());
+            }
+
+            gDmCustomerRel = gDmCustomerRelDAO.getGDmCustomerRel(req.getDmDocumentPk(), gDmCustomerRelObj.getSiteId(), gDmCustomerRelObj.getgCustomerPk(), gDmCustomerRelObj.getBusinessUnit());
+            if (gDmCustomerRel != null && gDmCustomerRelObj.getgCustomerPk()== 0) {
                 response.setMessage("DUPLICATE_CUSTOMER");
                 return response;
-            } else {
-                if(gDmCustomerRelObj.getSiteId()>0){
-                  GCustomerSites customer  = gDmCustomerRelDAO.getValidCustomer(gDmCustomerRelObj.getSiteId(),gDmCustomerRelObj.getBusinessUnit());
-                  if(customer == null){
-                   response.setMessage("CUSTOMER_IS_NOT_VALID");
-                   return response;
-                  }
-                  gDmCustomerRelObj.setCustomerPk(customer.getGCustomerSitesPk());
-                } else {
-                    List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(userInfo.getBusinessUnit());
-                    GCustomer customer = customerDAO.getCustomerRecord(gDmCustomerRelObj.getCustomer(), businessUnitList);
-                    if(customer == null){
-                        response.setMessage("CUSTOMER_IS_NOT_VALID");
-                        return response;
-                    }
-                    gDmCustomerRelObj.setCustomerPk(customer.getGCustomerPk());
-                    gDmCustomerRelObj.setGDmCustomerRelPk(customer.getGCustomerPk());
-                }
-                gDmCustomerRelObj.setDmDocumentPk(req.getDmDocumentPk());
-                gDmCustomerRelObj.setDateModified(dateUtils.getCurrentDBDate());
-                gDmCustomerRelObj.setWhoModified(userInfo.getLoginId());
-                gDmCustomerRelDAO.saveGDmCustomerRel(gDmCustomerRelObj, isNew);
-                //success = gDmCustomerRelObj.getGDmCustomerRelPk() != 0 ? "RECORD_UPDATE" : "RECORD_SAVE";
-                //response.setMessage(success);
-                response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
-            }
+            } 
+            
+            gDmCustomerRelObj.setDmDocumentPk(req.getDmDocumentPk());
+            gDmCustomerRelObj.setDateModified(dateUtils.getCurrentDBDate());
+            gDmCustomerRelObj.setWhoModified(userInfo.getLoginId());
+            gDmCustomerRelDAO.saveGDmCustomerRel(gDmCustomerRelObj, isNew);
+            //success = gDmCustomerRelObj.getGDmCustomerRelPk() != 0 ? "RECORD_UPDATE" : "RECORD_SAVE";
+            //response.setMessage(success);
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
+            
         }
         return response;
     }
