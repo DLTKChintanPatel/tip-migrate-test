@@ -1910,6 +1910,12 @@ class AppController extends ComponentController {
                                 "name": lang.GENERAL,
                                 "li": [
                                     {
+                                        "isVisible": this.userCanViewPage('SNfrmGSerialAssign214'),
+                                        "name": lang.SERIAL_NUMBER_ASSIGNMENTS, 
+                                        "url": "app.serialnumassignments.serialnumassignmentsquery",
+                                        "accessType": this.userData.menuAccessMap.SNfrmGSerialAssign214 ? this.userData.menuAccessMap.SNfrmGSerialAssign214.accessType : "N"
+                                    },
+                                    {
                                         "isVisible": this.userCanViewPage('SNfrmSnItemStatus214'),
                                         "name": lang.TRACEABLE_ELEMENT_STATUS, 
                                         "url": "app.traceelementstatus.traceelementstatusquery",

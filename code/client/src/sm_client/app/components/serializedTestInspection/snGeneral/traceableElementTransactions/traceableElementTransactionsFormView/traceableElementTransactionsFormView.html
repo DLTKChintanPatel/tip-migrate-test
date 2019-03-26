@@ -112,15 +112,15 @@
                     <fieldset class="scheduler-border">
                         <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].ITEM_TYPE}}">{{vm.vari[0].ITEM_TYPE}}</legend>
                         <div class="col-md-4 col-md-12">
-                            <input type="radio" ng-model="vm.record.itemType" ng-disabled ="vm.isSfeReadOnly || vm.isTraceElemTransactionsViewOnly()" value="O" />
+                            <input type="radio" ng-model="vm.record.itemType" ng-disabled ="vm.isSfeReadOnly || vm.isTraceElemTransactionsViewOnly()" value="E" />
                             <label>{{vm.vari[0].ENGINEERING}}</label>
                         </div>
                         <div class="col-md-4 col-md-12">
-                            <input type="radio" ng-model="vm.record.itemType" ng-disabled ="vm.isSfeReadOnly || vm.isTraceElemTransactionsViewOnly()" value="C" />
+                            <input type="radio" ng-model="vm.record.itemType" ng-disabled ="vm.isSfeReadOnly || vm.isTraceElemTransactionsViewOnly()" value="M" />
                             <label>{{vm.vari[0].MANUFACTURING}}</label>
                         </div>
                         <div class="col-md-4 col-md-12">
-                            <input type="radio" ng-model="vm.record.itemType" ng-disabled ="vm.isSfeReadOnly || vm.isTraceElemTransactionsViewOnly()" value="A" />
+                            <input type="radio" ng-model="vm.record.itemType" ng-disabled ="vm.isSfeReadOnly || vm.isTraceElemTransactionsViewOnly()" value="P" />
                             <label>{{vm.vari[0].PHANTOM}}</label>
                         </div>
                     </fieldset>

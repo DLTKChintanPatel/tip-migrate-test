@@ -19,8 +19,8 @@ class InternalCustSerialNumRelListController extends InternalCustSerialNumRelCon
         this.userData = this.dataService.getUser().getUserData();
         this.dataService = dataService
 
-        this.internalCustSerialNumRelListGridContainer = this.enums.VIEW_DPM_RESULTS_LIST_GRID_CONTAINER;
-        this.internalCustSerialNumRelListGenericName = this.enums.VIEW_DPM_RESULTS_LIST_GENERIC_NAME;
+        this.internalCustSerialNumRelListGridContainer = this.enums.INTERNAL_CUST_SN_REL_LIST_GRID_CONTAINER;
+        this.internalCustSerialNumRelListGenericName = this.enums.INTERNAL_CUST_SN_REL_LIST_GENERIC_NAME;
         this.internalCustSerialNumRelList = []
         this.gridCanEdit = false;
         this.qyeryButton = false;

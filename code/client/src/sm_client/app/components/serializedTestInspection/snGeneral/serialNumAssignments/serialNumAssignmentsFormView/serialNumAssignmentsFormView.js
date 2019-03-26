@@ -1,0 +1,35 @@
+// LINT_TAG 10122AAB19ADF4BB1827602D77F7032B1055277EA4B9DA719A4BA1D900184A08
+'use strict';
+import angular from 'angular';
+import 'angular-ui-router';
+import 'angular-sanitize';
+import * as jQuery from 'jquery';
+import * as Globalize from 'jquery/globalize';
+import * as dx from 'DevExpress';
+import Grid from '../../../../grid/grid';
+import serialNumAssignmentsFormViewComponent from './serialNumAssignmentsFormView.component';
+import serialNumAssignmentsFormViewService from './serialNumAssignmentsFormView.svc';
+import locationFindForm from '../../../../common/locationFindForm/locationFindForm';
+import projectFindForm from '../../../../common/projectFindForm/projectFindForm';
+import contractFindForm from '../../../../common/contractFindForm/contractFindForm';
+import customerFindForm from '../../../../common/customerFindForm/customerFindForm';
+
+
+let serialNumAssignmentsFormView = angular.module('serialNumAssignmentsFormView', [
+    'ui.router','dx','ngSanitize','app.common', 
+    'grid',
+    'locationfindform','projectfindform','contractfindform','customerfindform'
+])
+    .config(($stateProvider, $urlRouterProvider)=>{
+        $urlRouterProvider.otherwise('/');
+
+        $stateProvider
+            .state('app.serialnumassignments.serialnumassignmentsformview', {
+                url: '/serialnumassignmentsformview',
+                template: '<serialnumassignmentsformview></serialnumassignmentsformview>'
+            });
+    })
+.directive('serialnumassignmentsformview', serialNumAssignmentsFormViewComponent)
+.factory('serialNumAssignmentsFormViewService', serialNumAssignmentsFormViewService.factory);
+
+export default serialNumAssignmentsFormView;

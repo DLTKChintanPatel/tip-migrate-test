@@ -160,12 +160,16 @@ class Enums {
         this.SN_SETUP_LIST_GRID_GENERIC_NAME = "snSetupListGridGenericName";
         this.SN_PROC_REPORT_TYPE_LIST_GRID_CONTAINER = "snProcReportTypeListGridContainer";
         this.SN_PROC_REPORT_TYPE_LIST_GENERIC_NAME = "snProcReportTypeListGenericName";
+        this.INTERNAL_CUST_SN_REL_LIST_GRID_CONTAINER = "internalCustSnRelListGridContainer";
+        this.INTERNAL_CUST_SN_REL_LIST_GENERIC_NAME = "internalCustSnRelListGenericName";
         this.INTERNAL_CUST_SN_REL_HISTORY_LIST_GRID_CONTAINER = "internalCustSnRelHistoryListGridContainer";
         this.INTERNAL_CUST_SN_REL_HISTORY_LIST_GENERIC_NAME = "internalCustSnRelHistoryListGenericName";
         this.TRACE_ELEMENT_STATUS_HISTORY_LIST_GRID_CONTAINER = "traceElementStatusHistoryListGridContainer";
         this.TRACE_ELEMENT_STATUS_HISTORY_LIST_GENERIC_NAME = "traceElementStatusHistoryListGenericName";
         this.TRACE_ELEMENT_TRANS_HISTORY_LIST_GRID_CONTAINER = "traceElementTransHistoryListGridContainer";
         this.TRACE_ELEMENT_TRANS_HISTORY_LIST_GENERIC_NAME = "traceElementTransHistoryListGenericName";
+        this.SN_SERIAL_ASSIGNS_LIST_GRID_CONTAINER = "serialNumberAssignmentsListGridContainer";
+        this.SN_SERIAL_ASSIGNS_LIST_GENERIC_NAME = "serialNumberAssignmentsListGenericName";
 
         this.GT_TOOL_USAGE_LIST_GRID_CONTAINER = 'gtToolUsageListGridContainer';
         this.GT_TOOL_USAGE_LIST_GENERIC_NAME = 'gtToolUsageList';

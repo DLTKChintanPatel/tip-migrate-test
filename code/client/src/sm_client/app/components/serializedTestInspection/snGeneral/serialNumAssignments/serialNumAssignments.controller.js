@@ -1,0 +1,196 @@
+// LINT_TAG DEB48AE437DECE7A170D8E78D5E5F472715F6CFEE1BAC75131DF8A6E9085308E
+'use strict';
+import $log from 'hlog';
+import ComponentController from '../../../components.controller';
+import GridController from '../../../grid/grid.controller';
+import { getGridInstance, getToolBarConfig, initGridStateStoring, activatePivotGrid, updatePivotGridConfig, gridDoubleClick, gridGetSelectedRowsDataAll } from '../../../grid/grid.controller';
+
+
+class SerialNumAssignmentsController extends ComponentController {
+    constructor ( name, dataService, serialnumassignmentsdomain, serialnumassignmentsservice, $state, $stateParams, $q, $scope, $timeout ) {
+        super( name, dataService, $state, $q, $scope );
+        this.domain = serialnumassignmentsdomain;
+        this.Scope = $scope.vm;
+        this.parentScope = $scope;
+        this.dataService = dataService;
+        this.userData = this.dataService.getUser().getUserData();
+        this.serialnumassignmentsservice = serialnumassignmentsservice;
+        this.vari = this.dataService.returnLanguage();
+
+        if ( !this.vari ) {
+            this.initLanguage( $timeout );
+        }
+        
+        let self = this;
+        $scope.$on('UPDATE_LANG', function ( ) {
+            self.vari = self.dataService.returnLanguage();
+        });
+        $scope.$on('tip:logout', ( ) => {
+            $log.info("SerialNumAssignmentsController tip:logout");
+            this.removeOrAddListeners(false);
+            var doLogout = this.cleanup("tip:logout");
+            if ( angular.isUndefined(doLogout) ) {
+                doLogout = true;
+            }
+            if (doLogout) {
+                this.logout(true);
+            } else {
+                this.springlogout();
+            }
+        });
+
+        this.getPwadmin();
+
+    }
+
+    //get SN PwAdmin Data
+    getPwadmin () {
+        if(!this.domain.snPwadmin || !this.domain.snPwadmin.businessUnit){
+            let params = {
+                "loginId":      this.userData.loginId,
+                "businessUnit": this.userData.businessUnit
+            };
+            return this.dataService.getSnPwAdmin( params )
+                .then( data => {
+                    $log.info( 'getSnPwAdmin: ', data.data );
+                    if ( data.data.message ) {
+                        this.warningMessage = data.data.message;
+                        angular.element( "#serialNumAssignmentsParentWarningModal" ).modal( "show" );
+                    } else {
+                        this.domain.snPwadmin = data.data.snPwadmin;
+                    }
+                } );
+        }
+    }
+
+
+    checkSaveDataFlag () {
+        return this.domain.saveDataDisable;
+    }
+
+    setRecord ( record, scope ) {
+        this.domain.selectedListRow = record;
+        this.domain.originalRecord = angular.copy(this.domain.selectedListRow);
+        this.domain.dataChanged = false;
+        this.domain.deleteDisable =  false;
+        this.domain.createNewDisable =  false;
+        this.domain.saveDataDisable = true;
+        this.parentScope.$broadcast( 'RECORD_CHANGED_OR_SAVED_OR_CANCELED' );
+    }
+
+    // Navigation
+    prevRecord () {
+        $log.info( 'prevRecord' );
+        if ( !this.checkIfUnsavedDataAvailable() ) {
+            if ( this.domain.currentGridResults && this.domain.currentGridResults.length > 1 && this.domain.currentSerialNumAssignmentsRecordIndex > 0 ) {
+                this.domain.currentSerialNumAssignmentsRecordIndex--;
+                this.setRecord( this.domain.currentGridResults[this.domain.currentSerialNumAssignmentsRecordIndex], this.Scope );
+            }
+        }
+    }
+
+    nextRecord () {
+        $log.info( 'nextRecord' );
+        if ( !this.checkIfUnsavedDataAvailable() ) {
+            if ( this.domain.currentGridResults && this.domain.currentGridResults.length > 1 && this.domain.currentSerialNumAssignmentsRecordIndex < this.domain.currentGridResults.length - 1 ) {
+                this.domain.currentSerialNumAssignmentsRecordIndex++;
+                this.setRecord( this.domain.currentGridResults[this.domain.currentSerialNumAssignmentsRecordIndex], this.Scope );
+            }
+        }
+    }
+
+    firstRecord () {
+        $log.info( 'firstRecord' );
+        if ( !this.checkIfUnsavedDataAvailable() ) {
+            if ( this.domain.currentGridResults && this.domain.currentGridResults.length > 1 ) {
+                this.domain.currentSerialNumAssignmentsRecordIndex = 0;
+                this.setRecord( this.domain.currentGridResults[this.domain.currentSerialNumAssignmentsRecordIndex], this.Scope );
+            }
+        }
+    }
+
+    lastRecord () {
+        $log.info( 'lastRecord' );
+        if ( !this.checkIfUnsavedDataAvailable() ) {
+            if ( this.domain.currentGridResults && this.domain.currentGridResults.length > 1 ) {
+                this.domain.currentSerialNumAssignmentsRecordIndex = this.domain.currentGridResults.length - 1;
+                this.setRecord( this.domain.currentGridResults[this.domain.currentSerialNumAssignmentsRecordIndex], this.Scope );
+            }
+        }
+    }
+
+    allowPrev () {
+        return ( this.domain.currentGridResults && this.domain.saveDataDisable && this.domain.currentSerialNumAssignmentsRecordIndex > 0 ) ? true : false;
+    }
+
+    allowNext () {
+        return ( this.domain.currentGridResults && this.domain.saveDataDisable && this.domain.currentSerialNumAssignmentsRecordIndex < ( this.domain.currentGridResults.length - 1 ) ) ? true : false;
+    }
+
+    isSerialNumAssignmentsViewOnly(){
+        let isViewOnly = false;
+        if(this.domain.accessType != 'E' || !this.domain.selectedListRow || this.domain.selectedListRow.businessUnit != this.userData.businessUnit){
+            isViewOnly = true;
+        }
+        return isViewOnly;
+    }
+
+    saveDataToDb () {
+        $log.info( "saveDataToDb" );
+        if(this.domain.selectedListRow){
+            this.domain.selectedListRow.commentsText = this.removeHeadAndBodyTagsFromHTML(this.domain.selectedListRow.commentsText);
+            let params = {
+            "gSerialAssignRecord":              this.domain.selectedListRow,
+                "businessUnit":                 this.domain.selectedListRow.businessUnit,
+                "isUpdating":                   this.domain.selectedListRow.gserialAssignPk > 0 ? true : false,
+            };
+            this.dataService.updateSerialNumAssignments( params ).then( data =>{
+                $log.info( "saveDataToDb result: ", data );
+                if ( data.data.message ) {
+                    this.warningMessage = this.vari[0][data.data.message] ? this.vari[0][data.data.message] : data.data.message;
+                    angular.element( "#serialNumAssignmentsParentWarningModal" ).modal( "show" );
+                } else {
+                    if ( params.isUpdating) {
+                        this.domain.currentGridResults[this.domain.currentSerialNumAssignmentsRecordIndex] = data.data.gSerialAssignRecord;
+                    }
+                    
+                    this.setRecord( data.data.gSerialAssignRecord, this.Scope );
+                }
+            });
+        }
+    }
+
+
+    cancelEdit () {
+        this.domain.saveDataDisable = true;
+        this.domain.createNewDisable = false;
+        this.domain.deleteDisable = false;
+        this.domain.dataChanged = false;
+        this.domain.selectedListRow = angular.copy(this.domain.originalRecord);
+        this.domain.selectedListRow.isCustSnAttachmentRevised = "F";
+        this.domain.selectedListRow.isCustSnTextRevised = "F";
+        this.parentScope.$broadcast( 'RECORD_CHANGED_OR_SAVED_OR_CANCELED' );
+    }
+
+    dataModified(){
+        if (!this.isSerialNumAssignmentsViewOnly() ) {
+            this.domain.dataChanged = true;
+            this.domain.saveDataDisable = false;
+            this.domain.createNewDisable = true;
+            this.domain.deleteDisable = true;
+        }
+    }
+
+    
+    checkIfUnsavedDataAvailable(){
+        if(this.domain.dataChanged){
+            this.warningMessage = this.vari[0].SAVE_DATA_WARNING;
+            angular.element( "#serialNumAssignmentsParentWarningModal" ).modal( "show" );
+            return true
+        }
+        return false;
+    }
+
+}
+
+export default SerialNumAssignmentsController;

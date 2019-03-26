@@ -21,6 +21,7 @@ import './correctiveAction/caAdministration/caGeneral/caEscalation/caEscalation'
 import './correctiveAction/caAdministration/caGeneral/caTaskPlanTemplate/caTaskPlanTemplate';
 import './serializedTestInspection/snGeneral/traceableelementtransactions/traceableelementtransactions';
 import './serializedTestInspection/snGeneral/traceelementstatus/traceelementstatus';
+import './serializedTestInspection/snGeneral/serialnumassignments/serialnumassignments';
 import './serializedTestInspection/snProcess/viewDpmResults/viewDpmResults';
 import './serializedTestInspection/snProcess/internalCustSerialNumRel/internalCustSerialNumRel';
 import './serializedTestInspection/snModuleSetup/snParams/snParams';
@@ -312,5 +313,6 @@ export default angular.module('app.components', [
     'app.internalcustserialnumrel',
     recordToolUsage.name,
     //issuedToUpdate.name
+    "app.serialnumassignments"
 ])
     .controller('ComponentController', ComponentController);
