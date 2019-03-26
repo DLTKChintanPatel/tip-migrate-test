@@ -1,4 +1,4 @@
-// LINT_TAG 6F2D7AA30C13D0B36A23D0E73FB261D4CD8D39C6715F4947AE84BA2F300DB931
+// LINT_TAG 452E59020B06F80F120700DD30CDE01ED5ACDB6ED824CE66B03ACA39E859CEEC
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -181,9 +181,12 @@ public class GtMasterRequestDTO extends BaseDTO {
     private boolean userAcceptedAllWarnings;
     private boolean isCommentUpdated;
     private boolean isCatalogUpdated;
+    private boolean isToolLimitationCommentUpdated;
     private boolean isAttachmentUpdated;
+    private boolean isToolLimitationAttachmentUpdated;
     private String commentText;
     private String catalogText;
+    private String toolLimitationComments;
 
     /**
      * @return the toolNum
@@ -1885,6 +1888,30 @@ public class GtMasterRequestDTO extends BaseDTO {
 
     public void setIsCatalogUpdated(boolean isCatalogUpdated) {
         this.isCatalogUpdated = isCatalogUpdated;
+    }
+
+    public boolean isIsToolLimitationCommentUpdated() {
+        return isToolLimitationCommentUpdated;
+    }
+
+    public void setIsToolLimitationCommentUpdated(boolean isToolLimitationCommentUpdated) {
+        this.isToolLimitationCommentUpdated = isToolLimitationCommentUpdated;
+    }
+
+    public boolean isIsToolLimitationAttachmentUpdated() {
+        return isToolLimitationAttachmentUpdated;
+    }
+
+    public void setIsToolLimitationAttachmentUpdated(boolean isToolLimitationAttachmentUpdated) {
+        this.isToolLimitationAttachmentUpdated = isToolLimitationAttachmentUpdated;
+    }
+
+    public String getToolLimitationComments() {
+        return toolLimitationComments;
+    }
+
+    public void setToolLimitationComments(String toolLimitationComments) {
+        this.toolLimitationComments = toolLimitationComments;
     }
 
 }

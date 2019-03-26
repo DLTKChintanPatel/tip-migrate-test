@@ -36,7 +36,7 @@
 	<property name="actionCompletedBy" type="string">
       <column length="8" name="ACTION_COMPLETED_BY"/>
     </property>
-	<property name="dateActionCompleted" type="date">
+	<property name="dateActionCompleted" type="timestamp">
       <column length="7" name="DATE_ACTION_COMPLETED"/>
     </property>
 	<property name="inspectionComplete" type="string">
@@ -45,7 +45,7 @@
 	<property name="inspectedBy" type="string">
       <column length="8" name="INSPECTED_BY"/>
     </property>
-	<property name="dateInspected" type="date">
+	<property name="dateInspected" type="timestamp">
       <column length="7" name="DATE_INSPECTED"/>
     </property>
 	<property name="revision" type="java.lang.Long">
@@ -66,7 +66,7 @@
 	<property name="whoModified" type="string">
       <column length="8" name="WHO_MODIFIED"/>
     </property>
-	<property name="dateModified" type="date">
+	<property name="dateModified" type="timestamp">
       <column length="7" name="DATE_MODIFIED"/>
     </property>
   </class>
