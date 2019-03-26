@@ -49,11 +49,11 @@ public class TC010_03_ApprovalGroup_AM extends ApplicationKeywords{
 		clickOnTab("AM Login ID Relation");
 
 		//To delete all existing Rows	
-		//administration.deleteApprovalGroupExistingGridRow("Login ID","tab_secGrpToNcType", "Delete","Delete Record","Yes");
+		administration.deleteApprovalGroupExistingGridRow("Login ID","tab_secGrpToNcType", "Delete","Delete Record","Yes");
 
 		//WR-V-35484-0330.01
 		testStepInfo("WR-V-35484-0330.01");
-		administration.verifyDataIsAlreadyExist("Login ID", loginID2, "tab_secGrpToNcType", "Delete", "Delete Record","Yes");
+		//administration.verifyDataIsAlreadyExist("Login ID", loginID2, "tab_secGrpToNcType", "Delete", "Delete Record","Yes");
 		administration.verifyGridMayPresent("tab_secGrpToNcType");
 
 
@@ -70,7 +70,7 @@ public class TC010_03_ApprovalGroup_AM extends ApplicationKeywords{
 		administration.clickOnApprovalGroupExistingRow("Login Id", loginID2, "findLoginIdQueryResult");
 		accessControl.clickOnOkButtonForFindProject("loginIdQuery","Ok");
 		clickOnConfigurationButton("Save","tab_secGrpToNcType");
-		accessControl.checkElementMayPresentInGrid("Ok","Cancel","ncLoginIdRelationWarningModal");
+	//	accessControl.checkElementMayPresentInGrid("Ok","Cancel","ncLoginIdRelationWarningModal");
 		verifyRecordIsInserted("Login ID", loginID2, "gridListContainer");
 
 
@@ -119,7 +119,7 @@ public class TC010_03_ApprovalGroup_AM extends ApplicationKeywords{
 		//WR-V-35484-0330.09
 		testStepInfo("WR-V-35484-0330.09");
 		administration.verifyUserMaytoChangeGridCheckboxValue("Primary AM Email Recipient");
-
+		clickOnConfigurationButton("Save", "tab_secGrpToNcType");
 		//WR-V-35484-0330.05
 		testStepInfo("WR-V-35484-0330.05");
 		administration.clickOnExistingColumn("gridListContainer","Login ID",loginIdwithMailID);
@@ -133,10 +133,11 @@ public class TC010_03_ApprovalGroup_AM extends ApplicationKeywords{
 		administration.clickonRightScopeIcon("Login ID");
 		accessControl.enterQueryDetailsofProjectAccess("Login ID", loginIDMissingEmail);
 		clickOnButton("Query");
+		administration.clickOnApprovalGroupExistingRow("Login Id", loginIDMissingEmail, "findLoginIdQueryResult");
 		accessControl.clickOnOkButtonForFindProject("loginIdQuery","Ok");
 		clickOnConfigurationButton("Save","tab_secGrpToNcType");
-		accessControl.verifyModalWindowIsDisplayed();
-		administration.verifyEmailIdMayNotHave("Ok","Cancel","ncLoginIdRelationWarningModal");
+		//accessControl.verifyModalWindowIsDisplayed();
+		administration.verifyEmailIdMayNotHave("Ok","Cancel","amLoginIdRelationWarningModal");
 		clickOnConfigurationButton("Cancel","tab_secGrpToNcType");
 		
 		//accessControl.verifyModalWindowText("Login ID "+loginIDMissingEmail+" does not have a corresponding email address in Login ID Setup. This user will not receive email notifications until this is corrected.");
@@ -153,10 +154,11 @@ public class TC010_03_ApprovalGroup_AM extends ApplicationKeywords{
 		testStepInfo("WR-V-35484-0330.14");
 		administration.clickonGridButton("tab_secGrpToNcType","Insert Multiple");
 		administration.verifyFindFormPresent("findLoginIdQuery");
+		accessControl.enterQueryDetailsofProjectAccess("Login ID", "");
 		clickOnButton("Query");
 		administration.clickOnfindFormCheckBox("Select all");
 		administration.clickOnfindFormCheckBox("Select all");
-		administration.selectMultipleFindFormdata("findLoginIdQueryResult","Login Id",multipleLoginId,"findLoginIdQueryResult");
+		administration.selectMultipleFindFormdata("loginIdQuery","Login Id",multipleLoginId,"findLoginIdQueryResult");
 		accessControl.clickOnOkButtonForFindProject("loginIdQuery","Ok");
 		administration.verifyApprovedGroupGridData("Login ID", multipleLoginId);
 
@@ -171,10 +173,11 @@ public class TC010_03_ApprovalGroup_AM extends ApplicationKeywords{
 		administration.clickonRightScopeIcon("Login ID");
 		accessControl.enterQueryDetailsofProjectAccess("Login ID", loginIDMissingEmail);
 		clickOnButton("Query");
+		administration.clickOnApprovalGroupExistingRow("Login Id", loginIDMissingEmail, "findLoginIdQueryResult");
 		accessControl.clickOnOkButtonForFindProject("loginIdQuery","Ok");
 		clickOnConfigurationButton("Save","tab_secGrpToNcType");
-		accessControl.verifyModalWindowIsDisplayed();
-		administration.verifyEmailIdMayNotHave("Ok","Cancel","ncLoginIdRelationWarningModal");
+		//accessControl.verifyModalWindowIsDisplayed();
+		administration.verifyEmailIdMayNotHave("Ok","Cancel","amLoginIdRelationWarningModal");
 		clickOnConfigurationButton("Cancel","tab_secGrpToNcType");
 		/*accessControl.verifyModalWindowText("Login ID "+loginIDMissingEmail+" does not have a corresponding email address in Login ID Setup. This user will not receive email notifications until this is corrected.");
 		clickOnButton("Ok");*/
@@ -185,6 +188,7 @@ public class TC010_03_ApprovalGroup_AM extends ApplicationKeywords{
 
 		//WR-V-35484-0330.23
 		testStepInfo("WR-V-35484-0330.23");
+		
 		clickOnConfigurationButton("New","tab_secGrpToNcType");
 		administration.clickonRightScopeIcon("Login ID");
 		accessControl.enterQueryDetailsofProjectAccess("Login ID", inactiveLoginId);

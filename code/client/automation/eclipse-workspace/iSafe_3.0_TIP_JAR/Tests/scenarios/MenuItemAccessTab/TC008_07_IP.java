@@ -3,6 +3,7 @@ package scenarios.MenuItemAccessTab;
 import baseClass.BaseClass;
 import iSAFE.ApplicationKeywords;
 import pages.AccessControl;
+import pages.AccessControl_MenuItemAccess;
 import pages.Login_Logout;
 
 public class TC008_07_IP extends ApplicationKeywords{
@@ -10,6 +11,7 @@ public class TC008_07_IP extends ApplicationKeywords{
 	BaseClass obj;
 	AccessControl accessControl;
 	Login_Logout login_logout;
+	AccessControl_MenuItemAccess accessControl_MenuItemAccess;
 	
 	public TC008_07_IP(BaseClass obj) 
 	{
@@ -22,6 +24,7 @@ public class TC008_07_IP extends ApplicationKeywords{
 	{
 		obj.driver = driver;
 		accessControl = new AccessControl(obj);
+		accessControl_MenuItemAccess = new AccessControl_MenuItemAccess(obj);
 		String loginIdFieldName = retrieve("LoginIdFieldName");
 		String loginId = retrieve("LoginId");
 		String fieldValue = retrieve("FieldValue");
@@ -51,7 +54,7 @@ public class TC008_07_IP extends ApplicationKeywords{
 		String option2=retrieve("option2");
 		String tabelColumndata = retrieve("TabelColumndata");
 		clickOnSideTab("Access Control");
-		clickOnAccessControlTab("LogIn Id");	
+		clickOnAccessControlTab("Login ID");	
 		accessControl.enterQueryDetails(loginIdFieldName, loginId);
 		clickOnButton("Ok");
 		clickOnSideTab("Access Control");
@@ -61,9 +64,10 @@ public class TC008_07_IP extends ApplicationKeywords{
 		accessControl.validateDropdownFields(fieldValue);
 		accessControl.selectDropdownMenuItemAccessValue(fieldValue);
 		clickOnTab("Menu Item Access");
-		
-		//WR-V-35484-0017.02 Base Script Developed We want to insert Model Name not yet Tested. Developed on 9/1/2019
-		testStepInfo("WR-V-35484-0025.02");
+		clickOnButton("Module Setup");
+
+		/*	//WR-V-35484-0017.02 Base Script Developed We want to insert Model Name not yet Tested. Developed on 9/1/2019
+		testStepInfo("WR-V-35484-0017.02");
 		accessControl.verifyDefaultDropdownOption("N");
 		accessControl.validateColumnDetailsMenuItemAccess(tabelColumndata);
 		
@@ -74,106 +78,113 @@ public class TC008_07_IP extends ApplicationKeywords{
 		
 		
 		testStepInfo("WR-V-35484-0017.04");
-		accessControl.verifyMenuItemAccessTabPopupGroupNames(groupName1);
+		accessControl.verifyPageSubTitle(groupName1);
 		
 		
 		testStepInfo("WR-V-35484-0017.05");
-		accessControl.verifyCheckboxDefaultValueisTrue(formName,checkBox1);
+		accessControl_MenuItemAccess.verifyCheckboxDefaultValueisTrue(formName,checkBox1);
 		
 		
 		testStepInfo("WR-V-35484-0017.06");
-		accessControl.verifyMenuItemAccessTabPopupGroupNames(groupName2);
+		accessControl.verifyPageSubTitle(groupName2);
 		
 		
 		testStepInfo("WR-V-35484-0017.07");
-		accessControl.verifyCheckboxDefaultValueisTrue(formName,checkBox2);
+		accessControl_MenuItemAccess.verifyCheckboxDefaultValueisTrue(formName,checkBox2);
 		
 		
 		testStepInfo("WR-V-35484-0017.08");
-		accessControl.verifyCheckboxDefaultValueisTrue(formName,checkBox3);
+		accessControl_MenuItemAccess.verifyCheckboxDefaultValueisTrue(formName,checkBox3);
 		
 		
 		testStepInfo("WR-V-35484-0017.09");
-		accessControl.verifyCheckboxDefaultValueisTrue(formName,checkBox4);
+		accessControl_MenuItemAccess.verifyCheckboxDefaultValueisTrue(formName,checkBox4);
 		
 		
 		testStepInfo("WR-V-35484-0017.10");
-		accessControl.verifyCheckboxDefaultValueisTrue(formName,checkBox5);
+		accessControl_MenuItemAccess.verifyCheckboxDefaultValueisTrue(formName,checkBox5);
 		
 		
 		testStepInfo("WR-V-35484-0017.11");
-		accessControl.verifyCheckboxDefaultValueisFalse(formName,checkBox6);
+		accessControl_MenuItemAccess.verifyCheckboxDefaultValueisFalse(formName,checkBox6);
 				
 		
 		testStepInfo("WR-V-35484-0017.12");
-		accessControl.verifyCheckboxDefaultValueisFalse(formName,checkBox7);
+		accessControl_MenuItemAccess.verifyCheckboxDefaultValueisFalse(formName,checkBox7);
 				
 		
 		testStepInfo("WR-V-35484-0017.13");
-		accessControl.verifyCheckboxDefaultValueisFalse(formName,checkBox8);
+		accessControl_MenuItemAccess.verifyCheckboxDefaultValueisFalse(formName,checkBox8);
 				
 		
 		testStepInfo("WR-V-35484-0017.14");
-		accessControl.verifyCheckboxDefaultValueisFalse(formName,checkBox9);
+		accessControl_MenuItemAccess.verifyCheckboxDefaultValueisFalse(formName,checkBox9);
 		
 		testStepInfo("WR-V-35484-0017.15");
-		accessControl.verifyCheckboxDefaultValueisFalse(formName,checkBox10);
+		accessControl_MenuItemAccess.verifyCheckboxDefaultValueisFalse(formName,checkBox10);
 				
 		
 		testStepInfo("WR-V-35484-0017.16");
-		accessControl.verifyCheckboxDefaultValueisFalse(formName,checkBox11);
+		accessControl_MenuItemAccess.verifyCheckboxDefaultValueisFalse(formName,checkBox11);
 				
 		
 		testStepInfo("WR-V-35484-0017.17");
-		accessControl.verifyCheckboxDefaultValueisFalse(formName,checkBox12);
+		accessControl_MenuItemAccess.verifyCheckboxDefaultValueisFalse(formName,checkBox12);
 		
 		
 		testStepInfo("WR-V-35484-0017.18");
-		accessControl.verifyCheckboxDefaultValueisTrue(formName,checkBox13);
+		accessControl_MenuItemAccess.verifyCheckboxDefaultValueisTrue(formName,checkBox13);
 		
 		
 		testStepInfo("WR-V-35484-0017.19");
-		accessControl.verifyCheckboxDefaultValueisFalse(formName,checkBox14);
+		accessControl_MenuItemAccess.verifyCheckboxDefaultValueisFalse(formName,checkBox14);
 		
 		
 		testStepInfo("WR-V-35484-0017.20");
-		accessControl.verifyCheckboxDefaultValueisTrue(formName,checkBox15);
+		accessControl_MenuItemAccess.verifyCheckboxDefaultValueisTrue(formName,checkBox15);
 		
 		
 		testStepInfo("WR-V-35484-0017.21");
-		accessControl.verifyCheckboxDefaultValueisFalse(formName,checkBox16);
+		accessControl_MenuItemAccess.verifyCheckboxDefaultValueisFalse(formName,checkBox16);
 		
 		
 		testStepInfo("WR-V-35484-0017.22");
-		accessControl.verifyCheckboxDefaultValueisFalse(formName,checkBox17);
+		accessControl_MenuItemAccess.verifyCheckboxDefaultValueisFalse(formName,checkBox17);
 		
 		testStepInfo("WR-V-35484-0017.23");
-		accessControl.verifyMenuItemAccessTabPopupGroupNames(groupName3);
+		accessControl.verifyPageSubTitle(groupName3);
 		
 		testStepInfo("WR-V-35484-0017.24");
-		accessControl.verifyCheckboxDefaultValueisFalse(formName,checkBox18);
-		
-		testStepInfo("WR-V-35484-0018.25");
-		accessControl.verifyCheckboxDefaultValueisFalse(formName,checkBox18);
-		accessControl.clickOnCheckbox(formName,checkBox18,option2);
-		clickOnButton("Ok");
+		accessControl_MenuItemAccess.verifyCheckboxDefaultValueisFalse(formName,checkBox18);
+		*/
+		testStepInfo("WR-V-35484-0017.25");
+		accessControl.verifyCheckboxDefaultValueisTrue(formName,checkBox15);
+		accessControl.clickOnCheckbox(formName,checkBox15,option1);
+		accessControl.clickOnButton1("Ok","inProcessInspectionModule");
 		clickOnButton("Module Setup");
 		accessControl.verifyAccessControlSetupFormisDisplayed(formName);
-		accessControl.verifyCheckboxDefaultValueisTrue(formName,checkBox18);
+		accessControl.verifyCheckboxDefaultValueisFalse(formName,checkBox15);
 		
 		
-		testStepInfo("WR-V-35484-0018.26");
-		accessControl.verifyCheckboxDefaultValueisTrue(formName,checkBox18);
-		accessControl.clickOnCheckbox(formName,checkBox18,option1);
-		clickOnButton("Cancel");
+		testStepInfo("WR-V-35484-0017.26");
+		accessControl.verifyCheckboxDefaultValueisFalse(formName,checkBox15);
+		accessControl.clickOnCheckbox(formName,checkBox15,option2);
+		accessControl.clickOnButton1("Cancel","inProcessInspectionModule");
 		clickOnButton("Module Setup");
 		accessControl.verifyAccessControlSetupFormisDisplayed(formName);
-		accessControl.verifyCheckboxDefaultValueisFalse(formName,checkBox18);
-		accessControl.verifyCheckboxDefaultValueisFalse(formName,checkBox18);
+		accessControl.verifyCheckboxDefaultValueisFalse(formName,checkBox15);
+		accessControl.clickOnCheckbox(formName,checkBox15,option2);
+		accessControl.clickOnButton1("Ok","inProcessInspectionModule");
+		clickOnButton("Module Setup");
+		accessControl.verifyAccessControlSetupFormisDisplayed(formName);
+		accessControl.verifyCheckboxDefaultValueisTrue(formName,checkBox15);
+		accessControl.clickOnButton1("Ok","inProcessInspectionModule");
+
+		
 		
 
 		
-		if(accessControl.testFailure) {
+		if(accessControl.testFailure || accessControl_MenuItemAccess.testFailure) {
 			this.testFailure = true;
 		}
 		

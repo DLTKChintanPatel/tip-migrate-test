@@ -1571,7 +1571,13 @@ public class AccessControl extends ApplicationKeywords {
 								testStepPassed(
 										"'" + actualResult + "' is displayed in the list table.Table data is present ");
 								break;
-							} else {
+							} 
+							
+							else if(actualResult.equals("")) {
+								
+								
+							}
+							else {
 								testStepFailed("'" + columnField[columnIndexValue]
 										+ "' is not displayed in the list table, Instead we get [" + actualResult
 										+ "]");
@@ -1615,7 +1621,7 @@ public class AccessControl extends ApplicationKeywords {
 	}
 
 	public void verifyAccessControlSetupFormisDisplayed(String fieldLabel) {
-		String popup = "popup#xpath=//h5[contains(text(),'" + fieldLabel + "')]";
+		String popup = "popup#xpath=//h5[contains(text(),'" + fieldLabel + "')] | //h3[contains(text(),'" + fieldLabel + "')]";
 		if (isElementDisplayed(popup)) {
 			testStepPassed(fieldLabel + " form is displayed");
 		} else {
@@ -1936,17 +1942,18 @@ public class AccessControl extends ApplicationKeywords {
 
 		String check = findWebElement(checkbox).getAttribute("aria-checked");
 		if(check.equalsIgnoreCase("true")) {
-			testStepPassed(checkboxValue+" checkbox is defaulty to true");
+			testStepPassed(checkboxValue+" checkbox is default to true");
 			clickOn(checkbox);
 			testStepInfo(checkboxValue+"successfully unchecked");
 		}
 		else {
-			testStepFailed(checkboxValue+" checkbox is not defaulty to true");
+			testStepFailed(checkboxValue+" checkbox is not default to true");
 		}
 		
 
 	}
 	
+
 	public void VerifyCheckboxstatus1(String checkboxValue,String moduleid) {
 		
 		//String checkBox = "Checkbox#xpath=//label[contains(text(),'" + fieldName + "')]/..//div[@role='checkbox']";
@@ -1955,12 +1962,12 @@ public class AccessControl extends ApplicationKeywords {
 
 		String check = findWebElement(checkbox).getAttribute("aria-checked");
 		if(check.equalsIgnoreCase("true")) {
-			testStepPassed(checkboxValue+" checkbox is defaulty to true");
+			testStepPassed(checkboxValue+" checkbox is default to true");
 			clickOn(checkbox);
 			testStepInfo(checkboxValue+"successfully unchecked");
 		}
 		else {
-			testStepFailed(checkboxValue+" checkbox is not defaulty to true");
+			testStepFailed(checkboxValue+" checkbox is not default to true");
 		}
 		
 
@@ -2089,7 +2096,7 @@ public class AccessControl extends ApplicationKeywords {
 
 	public void verifyCheckboxDefaultingtoFalse(String fieldName) {
 
-		String checkbox = "Checkbox#xpath=//h3[text()='Audit Management Setup']/parent::div/..//label[normalize-space()='"+fieldName+"']/div[@role='checkbox']";
+		String checkbox = "Checkbox#xpath=//*[text()='Audit Management Setup']/parent::div/..//label[normalize-space()='"+fieldName+"']/div[@role='checkbox']";
 
 		String checkboxs = findWebElement(checkbox).getAttribute("aria-checked");
 
@@ -2291,8 +2298,8 @@ public class AccessControl extends ApplicationKeywords {
 		}
 	}
 
-	public void verifyRadioButtonDefaultingtoTrueInMenuItemAccess(String modelName, String fieldName ) {
-		String radioButton = "RadioButton#xpath=//input[@ng-model='"+modelName+"']";
+	public void verifyRadioButtonDefaultingtoTrueInMenuItemAccess(String popUpHeaderName, String groupHeaderName, String fieldName ) {
+		String radioButton = "RadioButton#xpath=//*[text()='"+popUpHeaderName+"']/parent::div/..//label[normalize-space()='"+groupHeaderName+"']/..//child::div//label[text()='"+fieldName+"']//input[@type='radio']";
 
 		WebElement radiobuttons = findWebElement(radioButton);
 
@@ -2304,22 +2311,20 @@ public class AccessControl extends ApplicationKeywords {
 
 	}
 
-	public void verifyRadioButtonsPresent(String buttonName) {
+	public void verifyRadioButtonsPresent(String popUpHeaderName,String buttonName) {
 		String[] buttonLabel = buttonName.split(",");
 		
 		try {
 			for(String buttonTitle : buttonLabel) {
-				String buttonNames = "Button Title Name#xpath=//input[@type='radio' and ng-model='vm.nonConformance.allowEditInvestigation]";
+				String buttonNames = "Button Title Name#xpath=//*[text()='"+popUpHeaderName+"']/parent::div/..//label[normalize-space()='"+buttonTitle+"']//input[@type='radio']";
 				WebElement button= findWebElement(buttonNames);
-				String buttons = button.getText();
+				//String buttons = button.getText();
 				
-						if(buttonTitle.equals(buttons)) {
-							testStepPassed(""+buttons+" button is displayed");
-							break;
+						if(isElementDisplayed(buttonNames)) {
+							testStepPassed(""+buttonTitle+" radio button is displayed");
 				} else {
 
-							testStepFailed(""+buttons+" button is not displayed");
-							break;
+							testStepFailed(""+buttonTitle+" radio button is not displayed");
 
 						}
 			}
@@ -2617,14 +2622,14 @@ public void verifyCheckboxStatusFalseInMenuItemAccess(String fieldName) {
 	}
 	
 	public void verifyCheckboxDefaultValueisTrue(String popUpHeaderName, String checkboxValue) {
-		String checkbox = "Checkbox#xpath=//h3[text()='"+popUpHeaderName+"']/parent::div/..//label[normalize-space()='"+checkboxValue+"']/div[@role='checkbox']";
+		String checkbox = "Checkbox#xpath=//*[text()='"+popUpHeaderName+"']/parent::div/..//label[normalize-space()='"+checkboxValue+"']/div[@role='checkbox']";
 	try {
 		String check = findWebElement(checkbox).getAttribute("aria-checked");
 		if(check.equalsIgnoreCase("true")) {
-			testStepPassed(checkboxValue+" checkbox is defaulty to true");
+			testStepPassed(checkboxValue+" checkbox is default to true");
 		}
 		else {
-			testStepFailed(checkboxValue+" checkbox is not defaulty to true");
+			testStepFailed(checkboxValue+" checkbox is not default to true");
 		}
 	}
 catch (Exception e) {
@@ -2633,14 +2638,14 @@ catch (Exception e) {
 	}
 	
 	public void verifyCheckboxDefaultValueisFalse(String popUpHeaderName, String checkboxValue) {
-		String checkbox = "Checkbox#xpath=//h3[text()='"+popUpHeaderName+"']/parent::div/..//label[normalize-space()='"+checkboxValue+"']/div[@role='checkbox']";
+		String checkbox = "Checkbox#xpath=//*[text()='"+popUpHeaderName+"']/parent::div/..//label[normalize-space()='"+checkboxValue+"']/div[@role='checkbox']";
 	try {
 		String check = findWebElement(checkbox).getAttribute("aria-checked");
-		if(!check.equalsIgnoreCase("false")) {
-			testStepPassed(checkboxValue+" checkbox is defaulty to false");
+		if(check.equalsIgnoreCase("false")) {
+			testStepPassed(checkboxValue+" checkbox is default to false");
 		}
 		else {
-			testStepFailed(checkboxValue+" checkbox is not defaulty to false");
+			testStepFailed(checkboxValue+" checkbox is not default to false");
 		}
 	}
 	catch (Exception e) {
@@ -2775,7 +2780,7 @@ catch (Exception e) {
 	public void clickOnCheckbox(String popUpHeaderName, String checkboxValue, String option) {
 		try
 		{
-			String checkBox = "Checkbox#xpath=//h3[text()='"+popUpHeaderName+"']/parent::div/..//label[normalize-space()='"+checkboxValue+"']/div[@aria-checked='"+option+"']";
+			String checkBox = "Checkbox#xpath=//*[text()='"+popUpHeaderName+"']/parent::div/..//label[normalize-space()='"+checkboxValue+"']/div[@aria-checked='"+option+"']";
 			if (isElementPresent(checkBox)) {
 			clickOn(checkBox);
 			} else {
@@ -3006,33 +3011,35 @@ public void personalMasterOptions(String option1, String option2 , String option
 	}
 }
 
-public void defaultCheckBox(String value1) {
-	try {
-		
-		String checkbox="checking the default one #xpath=//div[@id='trainingManagementModule']//div[@class='col-sm-4']//input[contains(@class,'ng-touched ng-dirty')]";
-		if (isCheckBoxSelected(checkbox)) {
-			String value= getText(checkbox);
-			System.out.println(value);
-			
-			if(checkbox.equals(value1)) {
-				System.out.println(checkbox);
-				testStepPassed("Defaul value is been checked");
-			}
-			
-			else {
-			testStepFailed("Default value is some other value");
-			}
-			
-		} else {
-			
-			testStepFailed("No checkbox is been selected");
+public void defaultCheckBox(String value2) {
+try {
 
-		}
-	} catch (Exception e) {
-		e.printStackTrace();
-	}
+String checkbox="checking the default one #xpath=//div[@id='trainingManagementModule']//div[@class='col-sm-4']//label";
+
+String checkbox1="Default radio button is been selected #xpath=//div[@id='trainingManagementModule']//div[@class='col-sm-4']//input[@class='ng-valid ng-touched ng-dirty ng-not-empty']";
+
+if (isElementDisplayed(checkbox)) {
+String value= getText(checkbox);
+System.out.println(value);
+
+if(checkbox1.equals(value2)) {
+System.out.println(checkbox);
+testStepPassed("Default value is been checked");
 }
 
+else {
+testStepFailed("Default value is some other value");
+}
+
+} else {
+
+testStepFailed("No checkbox is been selected");
+
+}
+} catch (Exception e) {
+e.printStackTrace();
+}
+}
 public void checkBoxOptions(String checkbox1) {
 	try {
 		
@@ -3040,16 +3047,17 @@ public void checkBoxOptions(String checkbox1) {
 		
 		if (!isCheckBoxSelected(options)) {
 			
-			testStepFailed("Check box is selected");
+			testStepPassed("Check box is not selected");
 			
 			
 		} else {
 			
-			testStepPassed("Checkbox isnt selected");
+			testStepFailed("Checkbox is selected");
 
 		}
 	} catch (Exception e) {
-		// TODO: handle exception
+		e.printStackTrace();
+		testStepFailed("checkBoxOptions method failed");
 	}
 }
 
@@ -3065,4 +3073,53 @@ public void okAndCancelButton(String id, String action) {
 		e.printStackTrace();
 	}
 }
+
+public void verifyMenuItemAccessTabPopupGroupheaderName(String popupMessages) {
+	try
+	{
+	String popupMessage = "Popup Message#xpath=//legend[contains(text(),'" + popupMessages + "')] | //h5[text()='"+popupMessages+"']";
+	WebElement MenuItemAccesspopup = findWebElement(popupMessage);
+	String popupMessageMenuItemAccess = MenuItemAccesspopup.getText().trim();
+	if (popupMessages.equals(popupMessageMenuItemAccess)) {
+
+		testStepPassed(popupMessages + " is Displayed");
+	} else {
+		testStepFailed(popupMessages + " is not Displayed");
+	}
+}
+catch (Exception e)
+{
+	testStepFailed("Validate Add button functionality failed.ERROR :" +e.getClass());
+	e.printStackTrace();
+	}
+}
+
+public void verifyMenuItemAccessTabModulefieldHeaderForAuditManagementSetup(String popupMessages) {
+try {
+int textIter=0;
+String popupMessage = "Header title#xpath=//div[@id='auditManagementModule']//legend[contains(text(),'" + popupMessages + "')]";
+//	WebElement MenuItemAccessXpath = findWebElement(menuItemAccessPopup);
+
+List < WebElement > tabsXpath = findWebElements(popupMessage);
+for (textIter=0;textIter<tabsXpath.size();textIter++) {
+String popupMessageMenuItemAccess = tabsXpath.get(textIter).getText().trim();
+if (popupMessageMenuItemAccess.equals(popupMessages)) {
+
+testStepPassed(popupMessages + " is Displayed in popup ");
+break;
+
+} else {
+if(textIter==(tabsXpath.size()-1)) {
+testStepFailed(popupMessages + " is not Displayed in popup");
+}
+}
+
+}
+}
+catch (Exception e) {
+// TODO: handle exception
+testStepFailed(e.getMessage());
+}
+}
+
 }

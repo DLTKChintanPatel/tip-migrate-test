@@ -25,12 +25,13 @@ public class TC008_14_TM extends ApplicationKeywords{
 		String loginIdFieldName = retrieve("LoginIdFieldName");
 		String logInId = retrieve("logIn Id");
 		String fieldValue = retrieve("FieldValue");
-		String tabelColumndata = retrieve("TabelColumndata");
+	//	String tabelColumndata = retrieve("TabelColumndata");
 		String pageTitle = retrieve("pageTitle");
-		String titilevalues = retrieve("values");
+	//String titilevalues = retrieve("values");
 		String contents = retrieve("contents");
 		String action = retrieve("action");
 		String values1 = retrieve("values1");
+		
 		String option1 = retrieve("option1");
 		String option2 = retrieve("option2");
 		String option3 = retrieve("option3");
@@ -45,7 +46,7 @@ public class TC008_14_TM extends ApplicationKeywords{
 		String id = retrieve("id");
 		
 		clickOnSideTab("Access Control");
-		clickOnAccessControlTab("LogIn Id");	
+		clickOnAccessControlTab("Login ID");	
 		accessControl.enterQueryDetails(loginIdFieldName, logInId);
 		clickOnButton("Ok");
 		clickOnSideTab("Access Control");

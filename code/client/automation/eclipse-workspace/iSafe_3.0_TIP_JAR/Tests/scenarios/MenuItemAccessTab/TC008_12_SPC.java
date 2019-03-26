@@ -30,6 +30,7 @@ public class TC008_12_SPC extends ApplicationKeywords{
 		String fieldValue = retrieve("FieldValue");
 		String tabelColumndata = retrieve("TabelColumndata");
 		String title=retrieve("title");
+		String title1=retrieve("title1");
 		String checkBox1=retrieve("checkBox1");
 		String checkBox2=retrieve("checkBox2");
 		clickOnSideTab("Access Control");
@@ -49,39 +50,39 @@ public class TC008_12_SPC extends ApplicationKeywords{
 		testStepInfo("WR-V-35484-0023.02");
 		accessControl.verifyDefaultDropdownOption("N");
 		accessControl.validateColumnDetailsMenuItemAccess(tabelColumndata);
-		
+	
 		//WR-V-35484-0023.03
 		testStepInfo("WR-V-35484-0023.03");
-		accessControl.selectDropdownMenuItemAccessValue("SPC");
-		clickOnTab("Menu Item Access");
+		/*accessControl.selectDropdownMenuItemAccessValue("SPC");
+		clickOnTab("Menu Item Access");*/
 		clickOnButton("Module Setup");
-		accessControl_MenuItemAccess.verifySPC_Page(title);
+		accessControl_MenuItemAccess.verifySPC_Page("Statistical Process Control");
 		
 		
 		//WR-V-35484-0023.04
 		testStepInfo("WR-V-35484-0023.04");
-		accessControl.selectDropdownMenuItemAccessValue("SPC");
-		clickOnTab("Menu Item Access");
-		clickOnButton("Module Setup");
-		accessControl_MenuItemAccess.verifyCheckboxDefaultValueisTrue(title,checkBox1);
+		/*accessControl.selectDropdownMenuItemAccessValue("SPC");
+		clickOnTab("Menu Item Access");*/
+		//clickOnButton("Module Setup");
+		accessControl_MenuItemAccess.verifyCheckboxDefaultValueisTrue(" Statistical Process Control ","Maintain Module Specific Message of the Day");
 		
 		//WR-V-35484-0023.05
 		testStepInfo("WR-V-35484-0023.05");
-		accessControl_MenuItemAccess.verifyCheckboxDefaultValueisFalse(title,checkBox2);
+		accessControl_MenuItemAccess.verifyCheckboxDefaultValueisFalse(" Statistical Process Control ","Allow user to Re-Calculate Control Limits");
 		
 		//WR-V-35484-0023.06
 		testStepInfo("WR-V-35484-0023.06");
-		accessControl_MenuItemAccess.clickOnCheckBox(checkBox1);
+		accessControl_MenuItemAccess.clickOnCheckBox("Maintain Module Specific Message of the Day");
 		accessControl_MenuItemAccess.clickOnButton("Ok", "statisticalProcessControlModule");
 		clickOnButton("Module Setup");
-		accessControl_MenuItemAccess.clickOnCheckBox(checkBox1);
-		accessControl_MenuItemAccess.clickOnButton("Ok", "statisticalProcessControlModule");
+		accessControl_MenuItemAccess.clickOnCheckBox("Maintain Module Specific Message of the Day");
+		accessControl_MenuItemAccess.clickOnButton("Ok","statisticalProcessControlModule");
 		
 		//WR-V-35484-0023.07
 		testStepInfo("WR-V-35484-0023.07");
 		clickOnButton("Module Setup");
-		accessControl_MenuItemAccess.clickOnCheckBox(checkBox1);
-		accessControl_MenuItemAccess.clickOnButton("Cancel", "supplierRatingModule");
+		accessControl_MenuItemAccess.clickOnCheckBox("Maintain Module Specific Message of the Day");
+		accessControl_MenuItemAccess.clickOnButton("Cancel","statisticalProcessControlModule");
 		
 		if(accessControl.testFailure||accessControl_MenuItemAccess.testFailure) {
 			this.testFailure = true;

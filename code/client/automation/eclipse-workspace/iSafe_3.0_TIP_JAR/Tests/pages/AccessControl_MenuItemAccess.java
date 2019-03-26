@@ -266,7 +266,7 @@ public void moduleSetUpSingleCheckBox(String values) {
 	
 	public void verifyMenuItemAccessTabPopupGroupName(String popupMessages) {
 		try {
-			String popupMessage = "Popup Message#xpath=//legend[text()='" + popupMessages + "']";
+			String popupMessage = "Popup Message#xpath=//legend[text()='" + popupMessages + "'] | //h5[text()='"+popupMessages+"']";
 			WebElement MenuItemAccesspopup = findWebElement(popupMessage);
 			String popupMessageMenuItemAccess = MenuItemAccesspopup.getText().trim();
 			if (popupMessages.equals(popupMessageMenuItemAccess)) {
@@ -300,14 +300,14 @@ public void moduleSetUpSingleCheckBox(String values) {
 	
 	
 	public void verifyCheckboxDefaultValueisTrue(String popUpHeaderName, String checkboxValue) {
-		String checkbox = "Checkbox#xpath=//h3[text()='"+popUpHeaderName+"']/parent::div/..//label[normalize-space()='"+checkboxValue+"']/div[@role='checkbox']";
+		String checkbox = "Checkbox#xpath=//*[text()='"+popUpHeaderName+"']/parent::div/..//label[normalize-space()='"+checkboxValue+"']/div[@role='checkbox'] | //*[text()='"+popUpHeaderName+"']/../parent::div/..//label[normalize-space()='"+checkboxValue+"']/div[@role='checkbox']";
 	try {
 		String check = findWebElement(checkbox).getAttribute("aria-checked");
 		if(check.equalsIgnoreCase("true")) {
-			testStepPassed(checkboxValue+" checkbox is defaulty to true");
+			testStepPassed(checkboxValue+" checkbox is default to true");
 		}
 		else {
-			testStepFailed(checkboxValue+" checkbox is not defaulty to true");
+			testStepFailed(checkboxValue+" checkbox is not default to true");
 		}
 	}
 	catch (Exception e) {
@@ -371,16 +371,16 @@ public void moduleSetUpSingleCheckBox(String values) {
 
 	
 	public void verifyCheckboxDefaultValueisFalse(String popUpHeaderName, String checkboxValue) {
-		String checkbox = "Checkbox#xpath=//h3[text()='"+popUpHeaderName+"']/parent::div/..//label[normalize-space()='"+checkboxValue+"']/div[@role='checkbox']";
+		String checkbox = "Checkbox#xpath=//*[text()='"+popUpHeaderName+"']/parent::div/..//label[normalize-space()='"+checkboxValue+"']/div[@role='checkbox'] | //*[text()='"+popUpHeaderName+"']/../parent::div/..//label[normalize-space()='"+checkboxValue+"']/div[@role='checkbox'] ";
 		moveToElement(checkbox);
 		try {
 		String check = findWebElement(checkbox).getAttribute("aria-checked");
 		
 		if(check.equalsIgnoreCase("false")) {
-			testStepPassed(checkboxValue+" checkbox is defaulty to false");
+			testStepPassed(checkboxValue+" checkbox is default to false");
 		}
 		else {
-			testStepFailed(checkboxValue+" checkbox is not defaulty to false");
+			testStepFailed(checkboxValue+" checkbox is not default to false");
 		}
 	}
 	catch (Exception e) {
@@ -458,9 +458,41 @@ public void moduleSetUpSingleCheckBox(String values) {
 		}
 	}
 	
-	
-	
-	
-	
-	
+	public void verifyCheckboxvalueAutomaticallyChanged(String popUpHeaderName, String checkboxValue) {
+		String checkbox = "Checkbox#xpath=//*[text()='"+popUpHeaderName+"']/parent::div/..//label[normalize-space()='"+checkboxValue+"']/div[@role='checkbox'] | //*[text()='"+popUpHeaderName+"']/../parent::div/..//label[normalize-space()='"+checkboxValue+"']/div[@role='checkbox'] ";
+		moveToElement(checkbox);
+		try {
+		String check = findWebElement(checkbox).getAttribute("aria-checked");
+		
+		if(check.equalsIgnoreCase("false")) {
+			testStepPassed(checkboxValue+" checkbox will automatically unchecked");
+		}
+		else {
+			testStepFailed(checkboxValue+" checkbox will not be automatically unchecked");
+		}
 	}
+	catch (Exception e) {
+		testStepFailed(e.getMessage());
+	}
+	}
+	
+	public void verifyCheckboxisDisabled(String popUpHeaderName, String checkboxValue) {
+		String checkbox = "Checkbox#xpath=//*[text()='"+popUpHeaderName+"']/parent::div/..//label[normalize-space()='"+checkboxValue+"']/div[@role='checkbox'] | //*[text()='"+popUpHeaderName+"']/../parent::div/..//label[normalize-space()='"+checkboxValue+"']/div[@role='checkbox'] ";
+		moveToElement(checkbox);
+		try {
+		//String check = findWebElement(checkbox).getAttribute("aria-checked");
+		WebElement checkboxs = driver.findElement(By.xpath("//*[text()='"+popUpHeaderName+"']/parent::div/..//label[normalize-space()='"+checkboxValue+"']/div[@role='checkbox'] | //*[text()='"+popUpHeaderName+"']/../parent::div/..//label[normalize-space()='"+checkboxValue+"']/div[@role='checkbox']"));
+		
+		if(!checkboxs.isEnabled()) {
+			testStepPassed(checkboxValue+" checkbox will automatically disabled as Expected");
+		}
+		else {
+			testStepFailed(checkboxValue+" checkbox will not be automatically disabled");
+		}
+	}
+	catch (Exception e) {
+		testStepFailed(e.getMessage());
+	}
+}
+	
+}

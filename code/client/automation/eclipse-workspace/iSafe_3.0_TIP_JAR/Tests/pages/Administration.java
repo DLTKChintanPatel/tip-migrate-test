@@ -104,8 +104,25 @@ public class Administration extends ApplicationKeywords {
 		}
 	}
 	public void clickOnfindFormCheckBox(String checkBox) {
-		String checkboxs = "Checkbox#xpath=//div[@id='loginIdListGridContainer']//div[@class='dx-datagrid-headers']//tr//td[@aria-label='" + checkBox + "']";
-		clickOn(checkboxs);
+		String checkboxs = "overall header Checkbox#xpath=//div[@id='loginIdListGridContainer']//div[@class='dx-datagrid-headers']//tr//td[@aria-label='" + checkBox + "']";
+		try {
+			if(isElementPresent(checkboxs)) {
+				waitTime(3);
+				clickOn(checkboxs);
+
+
+			}
+			else {
+				WebElement scrollBar = driver.findElement(By.xpath("//div[@id='loginIdListGridContainer']//div[@class='dx-datagrid-headers']//tr//td[1]"));
+				((JavascriptExecutor) driver).executeScript("arguments[0].scrollIntoView({behavior: 'instant', block: 'start', inline: 'start'});", scrollBar);
+				clickOn(checkboxs);
+
+			}
+		}
+		catch (Exception e) {
+			e.printStackTrace();
+		}
+		
 	}
 
 
@@ -114,7 +131,7 @@ public class Administration extends ApplicationKeywords {
 try {
 	
 
-		String checkBox = " Checkbox#xpath=//label[normalize-space(text()) ='"+fieldName+"']/..//div[@class='ng-pristine ng-untouched ng-valid dx-checkbox dx-checkbox-checked dx-widget ng-not-empty']";
+		String checkBox = "Active Checkbox#xpath=//label[normalize-space(text()) ='"+fieldName+"']/..//div[@class='ng-pristine ng-untouched ng-valid dx-checkbox dx-checkbox-checked dx-widget ng-not-empty']";
 		String activeCheckbox = findWebElement(checkBox).getAttribute("aria-checked");
 
 		if (activeCheckbox.equals("true")) {
@@ -142,7 +159,7 @@ catch(Exception e) {
 		try {
 			
 
-			String checkBox = " Checkbox#xpath=//label[normalize-space() ='Active']/..//div[@role='checkbox']";
+			String checkBox = "Inactive Checkbox#xpath=//label[normalize-space() ='Active']/..//div[@role='checkbox']";
 			String activeCheckbox = findWebElement(checkBox).getAttribute("aria-checked");
 
 			if (activeCheckbox.equals("false")) {
@@ -424,15 +441,21 @@ catch(Exception e) {
 		String inputBox = "Security Group input box#xpath=//div[@class='" + fieldClassName + "']//input[@type='text']";
 		WebElement securityGroupInputBox = findWebElement(inputBox);
 		String inputText = securityGroupInputBox.getAttribute("value");
+		
+		try {
+			if (inputText.equalsIgnoreCase(inputFields)) {
 
-		if (inputText.equalsIgnoreCase(inputFields)) {
-
-			testStepPassed(inputFields + " is Displayed in header field");
+				testStepPassed(inputFields + " is Displayed in header field");
 
 
-		} else {
-			testStepFailed(inputFields + " is not Displayed in header field");
+			} else {
+				testStepFailed(inputFields + " is not Displayed in header field. Instead of we get "+inputText+"");
+			}
+			}
+		catch (Exception e) {
+			e.printStackTrace();
 		}
+		
 
 
 	}
@@ -1312,7 +1335,7 @@ catch(Exception e) {
 		String actualResult = null;
 		int index = 1;
 		String[] loginID = expectedResult.split(",");
-
+		
 		try {
 			for (String cells: loginID) {
 
@@ -1323,7 +1346,7 @@ catch(Exception e) {
 					for (WebElement tableRow: tableRows) {
 						actualResult = tableRow.findElement(By.xpath("//div[@id='gridListContainer']//tr[contains(@class,'dx-data-row')][" + index + "]//td[" + coloumnheaderIndex + "]")).getText();
 
-						if (actualResult.equals(cells)) {
+						if (expectedResult.contains(actualResult)) {
 							testStepPassed("" + cells + " login Id is displayed in Login ID field");
 							break;
 						} else {
@@ -1533,7 +1556,7 @@ catch(Exception e) {
 		String elipseIcon = null;
 
 		int coloumnheaderIndex = getTableColumnIndex(table_List, tableHeader, headerName);
-		elipseIcon = "Right Scope#xpath=//div[@id='gridListContainer']//tr[contains(@class,'dx-header-row')]//td[" + coloumnheaderIndex + "]//div[contains(@style,'" + style + "')]";
+		elipseIcon = "Elipse Icon#xpath=//div[@id='gridListContainer']//tr[contains(@class,'dx-header-row')]//td[" + coloumnheaderIndex + "]//div[contains(@style,'" + style + "')]";
 		if (isElementDisplayed(elipseIcon)) {
 			clickOn(elipseIcon);
 		} else {
@@ -1552,7 +1575,7 @@ catch(Exception e) {
 			if (!elipseRows.isEmpty()) {
 
 				for (WebElement elipseRow: elipseRows) {
-					String actualResult = elipseRow.getText().trim();;
+					String actualResult = elipseRow.getText().trim();
 					if (actualResult.equals(expectedResults)) {
 
 						testStepPassed(actualResult + " is displayed in field label");
@@ -2522,34 +2545,45 @@ try {
 	public void selectMultipleFindFormdata(String divId, String columnHeader, String multipleLoginId, String id) {
 		boolean flag = false;
 		String actualResult = null;
+		int index =1;
 		String[] loginID = multipleLoginId.split(",");
 		try {
 			for (String cells: loginID) {
 				int columnIndex = getTableColumnIndex(table_LoginId, tableHeader, columnHeader);
 
-				int rowIndex = getTableRowIndexs(divId, tableHeader, columnHeader, cells);
+				//int rowIndex = getTableRowIndexs(divId, tableHeader, columnHeader, cells);
 				List < WebElement > tableRows = getTableRows(table_LoginId, tableHeader);
 
-				String checkBox = "Checkbox#xpath=//div[@id='" + divId + "']//tr[@aria-rowindex='" + rowIndex + "']//td[contains(@class,'dx-command-select')]";
+				String checkBox = ""+cells+" Checkbox#xpath=//div[@id='" + divId + "']//tr[@aria-rowindex='" + index + "']//td[contains(@class,'dx-command-select')]";
 				if (!tableRows.isEmpty()) {
 					for (WebElement tableRow: tableRows) {
-						actualResult = tableRow.findElement(By.xpath("//div[@id='" + divId + "']//tr[@aria-rowindex='" + rowIndex + "']//td[" + columnIndex + "]")).getText().trim();
+						actualResult = tableRow.findElement(By.xpath("//div[@id='" + divId + "']//tr[contains(@class,'dx-data-row')]["+index+"]//td[" + columnIndex + "]")).getText().trim();
 						if (actualResult.equals(cells)) {
 							waitTime(2);
-							clickOn(checkBox);
+							WebElement scrollBar = driver.findElement(By.xpath("//div[@id='" + divId + "']//tr[@aria-rowindex='" + index + "']//td[1]"));
+							((JavascriptExecutor) driver).executeScript("arguments[0].scrollIntoView({behavior: 'instant', block: 'start', inline: 'start'});", scrollBar);
+							
+							clickOnSpecialElement(checkBox);
+							//clickOn(checkBox);
 							flag = true;
 							break;
 						} else if (actualResult.equals("")) {
-							WebElement scrollBar = driver.findElement(By.xpath("//div[@id='" + divId + "']//tr[@aria-rowindex='" + rowIndex + "']//td[1]"));
+							WebElement scrollBar = driver.findElement(By.xpath("//div[@id='" + divId + "']//tr[@aria-rowindex='" + index + "']//td[1]"));
 							((JavascriptExecutor) driver).executeScript("arguments[0].scrollIntoView({behavior: 'instant', block: 'start', inline: 'start'});", scrollBar);
-							actualResult = tableRow.findElement(By.xpath("//div[@id='" + divId + "']//tr[@aria-rowindex='" + rowIndex + "']//td[" + columnIndex + "]")).getText().trim();
+							actualResult = tableRow.findElement(By.xpath("//div[@id='" + divId + "']//tr[@aria-rowindex='" + index + "']//td[" + columnIndex + "]")).getText().trim();
 							if (actualResult.equals(cells)) {
 								waitTime(2);
 								clickOn(checkBox);
 								flag = true;
 								break;
 							}
+							else {
+								index++;
+							}
 
+						}
+						else {
+							index++;
 						}
 
 
@@ -2698,7 +2732,7 @@ try {
 
 		String mailpopupBox = "Duplicate security group dialog box#xpath=//div[@id='" + id + "']//div[contains(text(),'The following Login ID(s) do not have a corresponding email address and/or are not setup')]/..";
 		String mailpopupOkButton = "Mail Not Contain Id Ok Button#xpath=//div[@id='" + id + "']//div[contains(text(),'The following Login ID(s) do not have a corresponding email address and/or are not setup')]/..//div//button[text()='" + fieldName + "']";
-		String cancelButtons = "Cancel button#xpath=//div[@id='tab_secGrpToNcType']//button[@title='" + cancelButton + "']";
+		String cancelButtons = ""+fieldName+" Cancel button#xpath=//div[@id='tab_secGrpToNcType']//button[@title='" + cancelButton + "']";
 
 		if (isElementPresent(mailpopupBox)) {
 			clickOn(mailpopupOkButton);
@@ -4184,6 +4218,66 @@ catch (Exception e) {
 	// TODO: handle exception
 	e.printStackTrace();
 }
+
+}
+
+public void moveToFirstApprovalGroup(String buttonTitle) {
+	
+	try {
+		String navigationButton = ""+buttonTitle+" button#xpath=//div[@id='pageContent']//button[@title='"+buttonTitle+"']";
+		String navigationButtons = findWebElement(navigationButton).getAttribute("disabled");
+
+		if(navigationButtons.equals("true") || navigationButtons.equals("disabled")) {
+		
+			testStepPassed("Already data is in First Row");
+		}
+		else {
+			clickOn(navigationButton);
+			testStepPassed("Click on "+buttonTitle+" button");
+			testStepPassed("We can moved to first row of Approval Group");
+			
+		}
+	}
+	catch(Exception e) {
+		testStepFailed(e.getMessage());
+	}
+}
+
+
+public void moveToNextApprovalGroup(String buttonTitle) {
+	
+	try {
+		String navigationButton = ""+buttonTitle+" button#xpath=//div[@id='pageContent']//button[@title='"+buttonTitle+"']";
+		String navigationButtons = findWebElement(navigationButton).getAttribute("disabled");
+		WebElement navigation = driver.findElement(By.xpath("//div[@id='pageContent']//button[@title='"+buttonTitle+"']"));
+		//navigationButtons.equals("true") || navigationButtons.equals("disabled") || 
+		if(!navigation.isEnabled() ) {
+		
+			testStepPassed("Only one row will be present.");
+		}
+		else {
+			clickOn(navigationButton);
+			testStepPassed("Click on "+buttonTitle+" button");
+			testStepPassed("We can moved to Next row of Approval Group");
+			
+		}
+	}
+	catch(Exception e) {
+		testStepFailed(e.getMessage());
+	}
+}
+
+public void verifyApprovalGroupLabel(String fieldValue) {
+	String inputBox = "Security Group input box#xpath=//label[text()='"+fieldValue+"']/following-sibling::input[@type='text']";
+	if (isElementDisplayed(inputBox)) {
+
+		testStepPassed(fieldValue + " input field is Displayed in header field");
+
+
+	} else {
+		testStepFailed(fieldValue + " input field is not Displayed in header field");
+	}
+
 
 }
 }

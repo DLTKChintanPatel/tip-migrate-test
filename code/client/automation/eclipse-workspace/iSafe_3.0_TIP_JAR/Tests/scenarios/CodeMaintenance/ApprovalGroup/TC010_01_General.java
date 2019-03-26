@@ -110,7 +110,7 @@ public class TC010_01_General extends ApplicationKeywords{
 		testStepInfo("WR-V-35484-0300.13");
 		administration.clickOnExistingRow("Approval Group", newApprovalGroup, "tab_identification");
 		clickOnConfigurationButton("Delete","pageContent");
-		clickOnTab("QUERY");
+		clickOnTab("Query");
 		administration.enterDatainInputBox("Approval Group",newApprovalGroup,"reporting");
 		administration.clickOnActiveCheckbox("Active");
 		clickOnButton("Ok");
@@ -120,18 +120,18 @@ public class TC010_01_General extends ApplicationKeywords{
 		testStepInfo("WR-V-35484-0300.14");
 		administration.clickOnExistingRow("Approval Group", newApprovalGroup, "tab_identification");
 		clickOnButton("Reactivate");
-		clickOnTab("QUERY");
+		clickOnTab("Query");
 		administration.enterDatainInputBox("Approval Group",newApprovalGroup,"reporting");
 		administration.clickOnInActiveCheckbox("Active");
 		clickOnButton("Ok");
 		administration.verifyListRecords("Active","tab_identification");
-		clickOnTab("QUERY");
+		clickOnTab("Query");
 		
 		
 		
 		//WR-V-35484-0300.04
 		testStepInfo("WR-V-35484-0300.04");
-		administration.verifyTabMayPresent("QUERY");
+		administration.verifyTabMayPresent("Query");
 		
 		//WR-V-35484-0300.08
 		testStepInfo("WR-V-35484-0300.08");
@@ -143,7 +143,7 @@ public class TC010_01_General extends ApplicationKeywords{
 
 		//WR-V-35484-0300.05
 		testStepInfo("WR-V-35484-0300.05");
-		administration.verifyQueryTabByDefault("QUERY", "Approval Group");
+		administration.verifyQueryTabByDefault("Query", "Approval Group");
 
 		//WR-V-35484-0300.06
 		testStepInfo("WR-V-35484-0300.06");
@@ -154,7 +154,7 @@ public class TC010_01_General extends ApplicationKeywords{
 		
 		//WR-V-35484-0300.07
 		testStepInfo("WR-V-35484-0300.07");
-		clickOnTab("QUERY");
+		clickOnTab("Query");
 		administration.enterDatainInputBox("Description",approvalGroupDescription,"reporting");
 		clickOnButton("Ok");
 		administration.verifyQueryDataisSameasinListTabinApproval("Description",approvalGroupDescription);
@@ -169,7 +169,7 @@ public class TC010_01_General extends ApplicationKeywords{
 
 		//WR-V-35484-0300.11 MBU can be only checked. But no any LBU data may have 
 		testStepInfo("WR-V-35484-0300.11");
-		clickOnTab("QUERY");
+		clickOnTab("Query");
 		administration.enterDatainInputBox("Approval Group","PRODUCT","reporting");
 		administration.enterDatainInputBox("Description","Production Department","reporting");
 		clickOnButton("Ok");
@@ -177,13 +177,22 @@ public class TC010_01_General extends ApplicationKeywords{
 
 
 		//WR-V-35484-0300.23
+		testStepInfo("WR-V-35484-0300.23");
+		clickOnTab("Query");
+		administration.enterDatainInputBox("Approval Group",approvalGroup,"reporting");
+		administration.enterDatainInputBox("Description",approvalGroupDescription,"reporting");
+		clickOnButton("Ok");
+		administration.verifyScreenHeaderData("col-md-10", approvalGroup);
+		
 		//WR-V-35484-0300.24
-		testStepInfo("WR-V-35484-0300.23 & WR-V-35484-0300.24");
-		administration.verifyScreenHeaderData("col-md-10", "PRODUCT");
+		testStepInfo("WR-V-35484-0300.24");
+		administration.verifyApprovalGroupLabel("Approval Group");
+		administration.verifyScreenHeaderData("col-md-10", approvalGroup);
+
 
 		//WR-V-35484-0300.25
 		testStepInfo("WR-V-35484-0300.25");
-		administration.verifyBussinessUnitScreenHeader("Business Unit","col-md-3" );
+		administration.verifyBussinessUnitScreenHeader("Business Unit","col-md-3");
 		
 		//WR-V-35484-0300.18
 		testStepInfo("WR-V-35484-0300.18");
@@ -204,7 +213,7 @@ public class TC010_01_General extends ApplicationKeywords{
 
 		//WR-V-35484-0300.10
 		testStepInfo("WR-V-35484-0300.10");
-		clickOnTab("QUERY");
+		clickOnTab("Query");
 		administration.enterDatainInputBox("Approval Group","","reporting");
 		administration.enterDatainInputBox("Description","","reporting");
 		administration.clickOnActiveCheckbox("Active");

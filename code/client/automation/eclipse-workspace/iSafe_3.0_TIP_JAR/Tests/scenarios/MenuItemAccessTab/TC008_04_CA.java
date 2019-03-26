@@ -36,7 +36,7 @@ public class TC008_04_CA extends ApplicationKeywords{
 		String action1= retrieve("action1");
 		String id = retrieve("id");
 		clickOnSideTab("Access Control");
-		clickOnAccessControlTab("LogIn Id");	
+		clickOnAccessControlTab("Login ID");	
 		accessControl.enterQueryDetails(loginIdFieldName, logInId);
 		clickOnButton("Ok");
 		clickOnSideTab("Access Control");
@@ -47,11 +47,13 @@ public class TC008_04_CA extends ApplicationKeywords{
 		accessControl.validateDropdownFields(fieldValue);
 		accessControl.selectDropdownMenuItemAccessValue("CA");
 		clickOnTab("Menu Item Access");
+		clickOnButton("Module Setup");
+
 /*
 	/*	//WR-V-35484-0013.02  Base Script Developed We want to insert Model Name not yet Tested. Developed on 9/1/2019
 		testStepInfo("WR-V-35484-0013.02");
 		accessControl.verifyDefaultDropdownOption("N");
-		accessControl.validateColumnDetailsMenuItemAccess(tabelColumndata);*/
+		accessControl.validateColumnDetailsMenuItemAccess(tabelColumndata);
 		
 		//WR-V-35484-0013.04 Base Script Developed We want to insert Model Name not yet Tested. Developed on 9/1/2019
 		testStepInfo("WR-V-35484-0013.04");
@@ -137,19 +139,21 @@ public class TC008_04_CA extends ApplicationKeywords{
 		testStepInfo("WR-V-35484-0013.24");
 		accessControl_MenuItemAccess.verifyCheckboxDefaultValueisTrue("Corrective Action Setup","Allow Reverse / Revise for status of closed");
 		
+		*/
+		
 		//WR-V-35484-0013.25 Base Script Developed We want to insert Model Name not yet Tested. Developed on 10/1/2019
 		testStepInfo("WR-V-35484-0013.25");
-		accessControl_MenuItemAccess.verifyCheckboxDefaultValueisFalse("Corrective Action Setup","Allow Clearing of Data When Reversing");
+		accessControl_MenuItemAccess.verifyCheckboxDefaultValueisTrue("Corrective Action Setup","Allow Clearing of Data When Reversing");
 				
 		//WR-V-35484-0013.26 Base Script Developed We want to insert Model Name not yet Tested. Developed on 10/1/2019
 		testStepInfo("WR-V-35484-0013.26");
-		accessControl_MenuItemAccess.verifyCheckboxDefaultValueisFalse("Corrective Action Setup","Allow Edit Without Reversing for Statuses other than Closed");
+		accessControl_MenuItemAccess.verifyCheckboxDefaultValueisTrue("Corrective Action Setup","Allow Edit Without Reversing for Status(es) other than Closed");
 						
 		//WR-V-35484-0013.27 Base Script Developed We want to insert Model Name not yet Tested. Developed on 10/1/2019
 		testStepInfo("WR-V-35484-0013.27");
-		accessControl_MenuItemAccess.verifyCheckboxDefaultValueisFalse("Corrective Action Setup","Allow Edit Without Reversing for Status of Closed");
+		accessControl_MenuItemAccess.verifyCheckboxDefaultValueisTrue("Corrective Action Setup","Allow Edit Without Reversing for Status of Closed");
 		
-		//WR-V-35484-0013.28 Base Script Developed We want to insert Model Name not yet Tested. Developed on 10/1/2019
+	/*	//WR-V-35484-0013.28 Base Script Developed We want to insert Model Name not yet Tested. Developed on 10/1/2019
 		testStepInfo("WR-V-35484-0013.28");
 		accessControl_MenuItemAccess.verifyCheckboxDefaultValueisFalse("Corrective Action Setup","Allow Selection of Cc.. Email Login ID when Reassigning a Document");
 		
@@ -253,8 +257,11 @@ public class TC008_04_CA extends ApplicationKeywords{
 		clickOnButton("Module Setup");
 		accessControl.moduleSetUpSingleCheckBox(contents, action,id);
 		
+*/		
 		
-		if(accessControl.testFailure) {
+		accessControl.okAndCancelButton(id, action);
+
+		if(accessControl.testFailure || login_logout.testFailure) {
 			this.testFailure = true;
 		}
 		
