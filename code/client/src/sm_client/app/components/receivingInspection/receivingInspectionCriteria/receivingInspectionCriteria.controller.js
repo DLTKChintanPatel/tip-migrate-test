@@ -1,4 +1,4 @@
-// LINT_TAG BD408D2EA5D50C234EAF0D37135076065E7E97DBB052E9C132334B269ED0A94D
+// LINT_TAG 81028F77360BBED1C9B2AA291B6DAB687F695C977BA71E56193E3B7AA9C18DEB
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -505,6 +505,7 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
                         $log.info('onValueChanged', args);
                         e.row.data.operationStatus = args.value;
                         self.domain.setFlagChange(true);
+                        self.processRIResultFields('operationStatus', args.value, e);
                     }
                     if (e.dataField == "defectCode") {
                         $log.info('onValueChanged', args);
