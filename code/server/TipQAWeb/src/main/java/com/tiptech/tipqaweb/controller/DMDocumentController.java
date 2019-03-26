@@ -1,4 +1,4 @@
-// LINT_TAG A4F70691676185AF5BEDCB9B81E81BB91D25631614342B5393D45401C818968
+// LINT_TAG 5883521BD12AACFBBAA2370C9791CDE6B8E6D9FBA5D8919838544FD6BA78A502
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -76,6 +76,7 @@ import com.tiptech.tipqaservices.dto.UpdateDmEscalationResponseDTO;
 import com.tiptech.tipqaservices.service.DMDocumentService;
 import com.tiptech.tipqadatamodel.aspect.Loggable;
 import com.tiptech.tipqadatamodel.dto.DmDocumentReverseRequestDTO;
+import com.tiptech.tipqadatamodel.dto.DmDocumentSecondaryDocRequestDTO;
 import com.tiptech.tipqadatamodel.dto.DmGetDocumentSubscriptionRelRequestDTO;
 import com.tiptech.tipqadatamodel.dto.DmGetDocumentSubscriptionRelResponseDTO;
 import com.tiptech.tipqadatamodel.dto.DmUpdateSubscriptionRelRequestDTO;
@@ -965,5 +966,21 @@ public class DMDocumentController {
             response.setMessage(e.getMessage());
         }
         return response;
+    }
+    
+    @RequestMapping(value = "/dm/updateSecondaryDmDocument", method = RequestMethod.PUT)
+    public DmDcoumentManagementResponseDTO updateSecondaryDmDocument(@RequestBody DmDocumentSecondaryDocRequestDTO request) throws Throwable {
+        DmDcoumentManagementResponseDTO dmDocument = null;
+        try {
+            if (request != null) {
+                dmDocument = dmDocumentService.updateSecondaryDmDocument(request);
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            dmDocument = new DmDcoumentManagementResponseDTO();
+            dmDocument.setMessage(e.getMessage());
+            dmDocument.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return dmDocument;
     }
 }

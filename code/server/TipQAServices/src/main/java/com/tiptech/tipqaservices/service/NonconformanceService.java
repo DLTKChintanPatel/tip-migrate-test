@@ -1,4 +1,4 @@
-// LINT_TAG CD6C41FE02278379A4D5696E4F03746CB5450142AB4A1FC4BB72114DD3963539
+// LINT_TAG 51F3B0AE12360A3AE5809EFFF61F5D803EA1425B0FA95D50E1F17999D1EBAFE9
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -475,6 +475,9 @@ public class NonconformanceService {
     public NcSerialCreateListResponseDTO getNcSerialCreate(NonconformanceGetRequestDTO req) {
         NcSerialCreateListResponseDTO ncSerialCreateListResponse = new NcSerialCreateListResponseDTO();
         List<NcSerialCreateDTO> serialCreates = getSerialCreates(req.getNcsn(), req.getBusinessUnit());
+        List<NcSerialMaster> ncSerialMasterList = nonconformanceDAO.getNcSerialMasters(req.getNcsn(), req.getBusinessUnit());
+        
+        ncSerialCreateListResponse.setNcSerialMasterList(ncSerialMasterList);
         ncSerialCreateListResponse.setNcSerialCreateList(serialCreates);
         return ncSerialCreateListResponse;
     }
@@ -2371,7 +2374,8 @@ public class NonconformanceService {
                     doMrbUpdloadCreate(ncRecord);
                     agingService.saveAgingInfo("NC", ncRecord.getNcsn(), "-", ncRecord.getNcStatus(),
                             ncRecord.getNcWhoResp(), ncRecord.getNcDeptResp(), ncRecord.getNcRev(),
-                            null, userInfo.getLoginId(), userInfo.getBusinessUnit());
+                            null, ((userInfo != null && userInfo.getLoginId() != null) ? userInfo.getLoginId() : req.getLoginId()), 
+                            ((userInfo != null && userInfo.getBusinessUnit() != null)? userInfo.getBusinessUnit() : req.getBusinessUnit()));
 
                 }
                 else if(req.isIsNcUpdating()){
@@ -3164,24 +3168,25 @@ public class NonconformanceService {
 
     public NclineListDTO saveDiscrepancyForNc(NclineListDTO req) throws Exception{
         NclineListDTO response = new NclineListDTO();
-        Nonconform ncRecord = nonconformanceDAO.getNonconformance(req.getNcsn(), req.getBusinessUnit());
-        NcType ncType = ncTypeDAO.getNcType(ncRecord.getNcType(), ncRecord.getNcTypeRev(), req.getBusinessUnit());
-        //Force to create child NC
-        if(("WPD".equals(ncRecord.getNcStatus()) && "F".equals(ncType.getActivateDis()))){
-            for(Ncline ncLine : req.getNcLineList()){
-                GDispCodes gDispositionCode = dispositionCodesDAO.getDisposition(ncLine.getDisposition(), ncLine.getBusinessUnit());
-                if("T".equals(gDispositionCode.getForceFailChain()) && (null != ncLine.getChildDocNcsn() && ncLine.getChildDocNcsn() == 0)){
-                    List<NcPwadmin> ncPwadmins = nonconformanceDAO.getNcPwadmins(req.getLoginId(), req.getBusinessUnit());
-                    NcPwadmin ncPwadmin = PropertyHelper.consolidateSecurityProperties(ncPwadmins, NcPwadmin.class);
-                    if("F".equals(ncPwadmin.getAllowDocumentCreation())){
-                        response.setMessage("SELECTED_DISP_CODE_NC_CREATION_BUT_NOT_AUTH_TO_CREATE_NC");
-                    }else{
-                        response.setMessage("FORCE_TO_CREATE_CHILD_NC");
-                    }
-                    return response;
-                }  
-            }
-        }
+        //Do not create child NC at status WPD
+//        Nonconform ncRecord = nonconformanceDAO.getNonconformance(req.getNcsn(), req.getBusinessUnit());
+//        NcType ncType = ncTypeDAO.getNcType(ncRecord.getNcType(), ncRecord.getNcTypeRev(), req.getBusinessUnit());
+//        Force to create child NC
+//        if(("WPD".equals(ncRecord.getNcStatus()) && "F".equals(ncType.getActivateDis()))){
+//            for(Ncline ncLine : req.getNcLineList()){
+//                GDispCodes gDispositionCode = dispositionCodesDAO.getDisposition(ncLine.getDisposition(), ncLine.getBusinessUnit());
+//                if("T".equals(gDispositionCode.getForceFailChain()) && (null != ncLine.getChildDocNcsn() && ncLine.getChildDocNcsn() == 0)){
+//                    List<NcPwadmin> ncPwadmins = nonconformanceDAO.getNcPwadmins(req.getLoginId(), req.getBusinessUnit());
+//                    NcPwadmin ncPwadmin = PropertyHelper.consolidateSecurityProperties(ncPwadmins, NcPwadmin.class);
+//                    if("F".equals(ncPwadmin.getAllowDocumentCreation())){
+//                        response.setMessage("SELECTED_DISP_CODE_NC_CREATION_BUT_NOT_AUTH_TO_CREATE_NC");
+//                    }else{
+//                        response.setMessage("FORCE_TO_CREATE_CHILD_NC");
+//                    }
+//                    return response;
+//                }  
+//            }
+//        }
         List<Ncline> nclineListResponse = new ArrayList<>();
         List<Ncline> nclineList = req.getNcLineList();
         List<Ncline> nclineListFromDb = nonconformanceDAO.getNclines(req.getNcsn(), req.getBusinessUnit());
@@ -4146,22 +4151,6 @@ public class NonconformanceService {
         NclineDListDTO response = new NclineDListDTO();
         Nonconform ncRecord = nonconformanceDAO.getNonconformance(req.getNcsn(), req.getBusinessUnit());
         NcType ncType = ncTypeDAO.getNcType(ncRecord.getNcType(), ncRecord.getNcTypeRev(), req.getBusinessUnit());
-        //Force to create child NC
-        if(("WD".equals(ncRecord.getNcStatus()) && "T".equals(ncType.getActivateDis()))){
-            for(NclineD ncLine : req.getNcLineDList()){
-                GDispCodes gDispositionCode = dispositionCodesDAO.getDisposition(ncLine.getDisposition(), ncLine.getBusinessUnit());
-                if(gDispositionCode != null && "T".equals(gDispositionCode.getForceFailChain()) && (null != ncLine.getChildDocNcsn() && ncLine.getChildDocNcsn() == 0)){
-                    List<NcPwadmin> ncPwadmins = nonconformanceDAO.getNcPwadmins(req.getLoginId(), req.getBusinessUnit());
-                    NcPwadmin ncPwadmin = PropertyHelper.consolidateSecurityProperties(ncPwadmins, NcPwadmin.class);
-                    if("F".equals(ncPwadmin.getAllowDocumentCreation())){
-                        response.setMessage("SELECTED_DISP_CODE_NC_CREATION_BUT_NOT_AUTH_TO_CREATE_NC");
-                    }else{
-                        response.setMessage("FORCE_TO_CREATE_CHILD_NC");
-                    }
-                    return response;
-                }  
-            }
-        }
 
         List<NclineD> nclineDListResponse = new ArrayList<>();
         List<NclineD> nclineDList = req.getNcLineDList();
@@ -4218,6 +4207,23 @@ public class NonconformanceService {
 
             nclineDUpdate.setNdate(dateUtils.getCurrentDBDate());
             nclineDUpdate.setLoginid(req.getLoginId());
+            //Force to create child NC (only if disposition code is changed)
+            if((isNew && !StringHelper.isNullorEmpty(nclineDUpdate.getDisposition())) || (!isNew && !StringHelper.isNullorEmpty(updatesNclineD.getDisposition()) && !updatesNclineD.getDisposition().equals(fetchedNclineD.getDisposition()))) {
+                if(("WD".equals(ncRecord.getNcStatus()) && "T".equals(ncType.getActivateDis()))){
+                    GDispCodes gDispositionCode = dispositionCodesDAO.getDisposition(updatesNclineD.getDisposition(), updatesNclineD.getBusinessUnit());
+                    if(gDispositionCode != null && "T".equals(gDispositionCode.getForceFailChain()) && (null != updatesNclineD.getChildDocNcsn() && updatesNclineD.getChildDocNcsn() == 0)){
+                        List<NcPwadmin> ncPwadmins = nonconformanceDAO.getNcPwadmins(req.getLoginId(), req.getBusinessUnit());
+                        NcPwadmin ncPwadmin = PropertyHelper.consolidateSecurityProperties(ncPwadmins, NcPwadmin.class);
+                        if("F".equals(ncPwadmin.getAllowDocumentCreation())){
+                            response.setMessage("SELECTED_DISP_CODE_NC_CREATION_BUT_NOT_AUTH_TO_CREATE_NC");
+                        }else{
+                            response.setMessage("FORCE_TO_CREATE_CHILD_NC");
+                        }
+    //                    return response;
+                    }
+                }
+            }
+
             if (isNew) {
                 nclineDUpdate.setRevision(1);
                 nclineDUpdate.setBusinessUnit(req.getBusinessUnit());

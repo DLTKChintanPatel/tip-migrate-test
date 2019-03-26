@@ -1,4 +1,4 @@
-// LINT_TAG D24ADCCC9806CC3B6CE227B0404D0E341671487803268DB1F1A9FC41B5744A22
+// LINT_TAG F6E6016AFF29F816FC82BCADE840C2FC680FBFBE5B614A7C6B6169D041405AD7
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -4846,6 +4846,7 @@ public class CommonCodeMaintService {
                     //create a map of the parent tables and fields
                     logger.debug( "Mapping parent tables. " );
                     Map<String, String> parentTables = new HashMap<String, String>();
+                    parentTables.put("AC_SECURITY_GROUP", "AC_SECURITY_GROUP_PK");
                     parentTables.put("CA_6M_POPUP", "CA_6M_POPUP_PK");
                     parentTables.put("DM_CATEGORY", "DM_CATEGORY_PK");
                     parentTables.put("DM_DOCUMENT", "DM_DOCUMENT_PK");
@@ -4866,11 +4867,13 @@ public class CommonCodeMaintService {
                     parentTables.put("RI_MASTER", "RI_MASTER_PK");
                     parentTables.put("RI_PGRP_TO_CRIT", "RI_PGRP_TO_CRIT_PK");
                     parentTables.put("RI_RESULT", "RI_RESULT_PK");
+                    parentTables.put("SN_SETUP", "SN_SETUP_PK");
                     parentTables.put("SR_VENDOR_LETTER", "SR_VENDOR_LETTER_PK");
         
                     //create a map of the child tables and fields
                     logger.debug( "Mapping child tables. " );
                     MultiKeyMap childTables = new MultiKeyMap();
+                    childTables.put("AC_SECURITY_GROUP_EXT", "AC_SECURITY_GROUP_PK", "AC_SECURITY_GROUP_PK");
                     childTables.put("DM_CATEGORY_EXT", "DM_CATEGORY_PK", "DM_CATEGORY_PK");
                     childTables.put("G_AQL_SAMPLE_EXT", "G_AQL_SAMPLE_PK", "G_AQL_SAMPLE_PK");
                     childTables.put("G_CLASS_CODE_EXT", "G_CLASS_CODE_PK", "G_CLASS_CODE_PK");
@@ -4891,15 +4894,17 @@ public class CommonCodeMaintService {
                     childTables.put("RI_PGRP_TO_CRIT_EXT", "RI_PGRP_TO_CRIT_PK", "RI_PGRP_TO_CRIT_PK");
                     childTables.put("RI_SAMP_LEVEL", "RI_MASTER_PK", "RI_MASTER_PK");
                     childTables.put("RI_SAMP_LEVEL_HIST", "RI_MASTER_PK", "RI_MASTER_PK");
+                    childTables.put("SN_SETUP_EXT", "SN_SETUP_PK", "SN_SETUP_PK");
                     childTables.put("SR_VENDOR_LETTER_QM", "SR_VENDOR_LETTER_PK", "SR_VENDOR_LETTER_PK");
 
                     Map<String, String> sequenceOnlyTables = new HashMap<String, String>();
                     logger.debug( "Mapping sequence only tables. " );
+                    sequenceOnlyTables.put("CA_CUSTOM_DATA", "CA_CUSTOM_DATA_SEQ");
+                    sequenceOnlyTables.put("CH_CUSTOM_DATA", "CH_CUSTOM_DATA_SEQ");
                     sequenceOnlyTables.put("G_DASHBOARD_USER_WEB", "G_DASHBOARD_USER_WEB_SEQ");
                     sequenceOnlyTables.put("G_NOTIFICATION", "G_NOTIFICATION_SEQ");
                     sequenceOnlyTables.put("G_TRANSACT_LOG", "G_TRANSACT_LOG_SEQ");
                     sequenceOnlyTables.put("NC_CUSTOM_DATA", "NC_CUSTOM_DATA_SEQ");
-                    sequenceOnlyTables.put("CH_CUSTOM_DATA", "CH_CUSTOM_DATA_SEQ");
                     sequenceOnlyTables.put("SN_CUSTOM_DATA", "SN_CUSTOM_DATA_SEQ");
                     sequenceOnlyTables.put("SPC_CRITERIA_EXT", "SPC_CRITERIA_EXT_SEQ"); 
                     sequenceOnlyTables.put("SPC_CRITERIA_EXT_HIST", "SPC_CRITERIA_EXT_HIST_SEQ"); 

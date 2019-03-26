@@ -42,9 +42,12 @@ import org.hibernate.Criteria;
 import org.hibernate.SQLQuery;
 import org.hibernate.Session;
 import org.hibernate.Transaction;
+import org.hibernate.criterion.DetachedCriteria;
 import org.hibernate.criterion.Order;
+import org.hibernate.criterion.Projection;
 import org.hibernate.criterion.Projections;
 import org.hibernate.criterion.Restrictions;
+import org.hibernate.criterion.Subqueries;
 import org.hibernate.query.NativeQuery;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.BeanUtils;
@@ -74,20 +77,33 @@ public class SnProcDAO extends BaseDAO {
     final static Logger logger = LogManager.getLogger( SnProcDAO.class );
 
     public SnSetup getSnSetup ( String businessUnit ) {
-        Session session = sessionFactory.getCurrentSession();
-        StringBuilder sb = new StringBuilder( 200 );
-        sb.append( "SELECT * " );
-        sb.append( "from SN_SETUP  " );
-        sb.append( "where (BUSINESS_UNIT = :BUSINESS_UNIT)  " );
-        sb.append( "and SNSETUP_SN = (select Max(SNSETUP_SN)  " );
-        sb.append( "        	      from SN_SETUP  " );
-        sb.append( "		     where BUSINESS_UNIT = :BUSINESS_UNIT) " );
+//        Session session = sessionFactory.getCurrentSession();
+//        StringBuilder sb = new StringBuilder( 200 );
+//        sb.append( "SELECT * " );
+//        sb.append( "from SN_SETUP  " );
+//        sb.append( "where (BUSINESS_UNIT = :BUSINESS_UNIT)  " );
+//        sb.append( "and SNSETUP_SN = (select Max(SNSETUP_SN)  " );
+//        sb.append( "        	      from SN_SETUP  " );
+//        sb.append( "		     where BUSINESS_UNIT = :BUSINESS_UNIT) " );
+//
+//        SQLQuery query = session.createSQLQuery( sb.toString() );
+//        query.addEntity( SnSetup.class );
+//        query.setParameter( "BUSINESS_UNIT", businessUnit );
+//        SnSetup snSetup = (SnSetup) query.uniqueResult();
+//        return snSetup;
 
-        SQLQuery query = session.createSQLQuery( sb.toString() );
-        query.addEntity( SnSetup.class );
-        query.setParameter( "BUSINESS_UNIT", businessUnit );
-        SnSetup snSetup = (SnSetup) query.uniqueResult();
-        return snSetup;
+        // DDD: added hibernate query to get SN_SETUP_EXT data in the POJO class object. If this fails talk to DDD
+        Session session = sessionFactory.getCurrentSession();
+        DetachedCriteria maxRevisionQuery = DetachedCriteria.forClass(SnSetup.class);
+        Projection proj = Projections.max("snsetupSn");
+        maxRevisionQuery.add(Restrictions.eq("businessUnit", businessUnit));
+        maxRevisionQuery.setProjection(proj);
+
+        Criteria cr = session.createCriteria(SnSetup.class);
+        cr.add(Restrictions.eq("businessUnit", businessUnit));
+        cr.add(Subqueries.propertyEq("snsetupSn", maxRevisionQuery));
+        SnSetup result = (SnSetup) cr.uniqueResult();
+        return result;
     }
 
     public SnTransCurr getSnTransCurr ( SnProcRequestDTO aRequest, String dfltReAsgnOpcde, String serialnum ) {
