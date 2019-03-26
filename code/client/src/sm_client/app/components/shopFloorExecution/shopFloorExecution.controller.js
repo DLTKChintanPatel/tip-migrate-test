@@ -1,4 +1,4 @@
-// LINT_TAG CF3C0B94E00D2F29FA51B3782CDD5CF5CF31CB35B98FE18793E92E84094C0F4C
+// LINT_TAG FC5516E48A6BE4A932A6C658470F02E44A7A780A877D21DD1614F42AD11021C6
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -3344,6 +3344,7 @@ class ShopFloorExecutionController extends ComponentController {
             element.dataSource[element.bindValue2] = "";
             this.updateTimeDurationFields(element);
         }
+        this.customeElementDataUpdated();
     }
 
     stopStampClickEvent(element) {
@@ -3359,6 +3360,7 @@ class ShopFloorExecutionController extends ComponentController {
             element.dataSource[element.bindValue3] = "";
             this.updateTimeDurationFields(element);
         }
+        this.customeElementDataUpdated();
     }
 
     viewPastResultsEvent() {
