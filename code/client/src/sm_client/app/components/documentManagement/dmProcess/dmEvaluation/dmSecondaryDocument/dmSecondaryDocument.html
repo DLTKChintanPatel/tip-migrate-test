@@ -2,12 +2,12 @@
     <div class="row">
         <div class="col-md-4">
             <div class="pull-right">
-                <button class="btn btn-md btn-primary" ng-disabled="!vm.isCreateDm()" ng-if="vm.domain.userHasEditAccess"
-                    ng-click="vm.clearQueryData()">{{vm.vari[0].INSERT}}</button>
-                <button class="btn btn-md btn-primary" ng-disabled="!vm.isCreateDm()" ng-if="vm.domain.userHasEditAccess"
-                    ng-click="vm.queryNonconform()">{{vm.vari[0].UPDATE}}</button>
-                <button class="btn btn-md btn-primary" ng-disabled="!vm.isCreateDm()" ng-if="vm.domain.userHasEditAccess"
-                    ng-click="vm.queryNonconform()">{{vm.vari[0].DELETE}}</button>
+                <button class="btn btn-md btn-primary" ng-disabled="vm.allowInsert()"
+                    ng-click="vm.selectFilesForInsert()">{{vm.vari[0].INSERT}}</button>
+                <button class="btn btn-md btn-primary" ng-disabled="vm.allowUpdate()"
+                    ng-click="vm.selectFilesForInsert()">{{vm.vari[0].UPDATE}}</button>
+                <button class="btn btn-md btn-primary" ng-disabled="vm.allowDelete()"
+                    ng-click="vm.deleteSecondary()">{{vm.vari[0].DELETE}}</button>
             </div>
         </div>
     </div>
@@ -21,50 +21,50 @@
                         <div class="row">
                             <div class="col-xs-12 col-sm-12 col-lg-8 col-md-8">
                                 <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].SECONDARY_DOCUMENT}}">{{vm.vari[0].SECONDARY_DOCUMENT}}</label>
-                                <input type="text" class="form-control  has-feedback" ng-model="vm.queryData.filenameSecondary"
+                                <input type="text" class="form-control  has-feedback" ng-model="vm.domain.dmData.dmRecord.filenameSecondary"
                                     ng-disabled="vm.domain.screenIsViewOnly" readonly>
-                                <span ng-click="vm.openDepartmentFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); margin-top: 20px"
+                                <span ng-click="vm.downloadImage()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); margin-top: 20px"
                                     class="form-control-feedback">
-                                    <i class="fa fa-ellipsis-v"></i>
+                                    <i class="glyphicon glyphicon-info-sign"></i>
                                 </span>
                             </div>
                         </div>
                         <div class="row">
                             <div class="col-xs-12 col-sm-12 col-lg-8 col-md-8">
                                 <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DATE_INSERTED}}">{{vm.vari[0].DATE_INSERTED}}</label>
-                                <input type="date" class="form-control" ng-model="vm.queryData.dateCreateSecondary"
+                                <input type="text" class="form-control" ng-model="vm.domain.dmData.dmRecord.dateCreateSecondary"
                                     ng-disabled="vm.domain.screenIsViewOnly" readonly>
                             </div>
                         </div>
                         <div class="row">
                             <div class="col-xs-12 col-sm-12 col-lg-8 col-md-8">
                                 <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].REVISED_BY}}">{{vm.vari[0].REVISED_BY}}</label>
-                                <input type="text" class="form-control  has-feedback" ng-model="vm.queryData.whoModifiedSecondary"
+                                <input type="text" class="form-control  has-feedback" ng-model="vm.domain.dmData.dmRecord.whoModifiedSecondary"
                                     ng-disabled="vm.domain.screenIsViewOnly" readonly>
-                                <span ng-click="vm.openDepartmentFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); margin-top: 20px"
+                                <span ng-click="vm.drilldownAssignedTo()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); margin-top: 20px"
                                     class="form-control-feedback">
-                                    <i class="fa fa-ellipsis-v"></i>
+                                    <i class="glyphicon glyphicon-info-sign"></i>
                                 </span>
                             </div>
                         </div>
                         <div class="row">
                             <div class="col-xs-12 col-sm-12 col-lg-8 col-md-8">
                                 <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DATE_REVISED}}">{{vm.vari[0].DATE_REVISED}}</label>
-                                <input type="date" class="form-control" ng-model="vm.queryData.dateModifiedSecondary"
+                                <input type="text" class="form-control" ng-model="vm.domain.dmData.dmRecord.dateModifiedSecondary"
                                     ng-disabled="vm.domain.screenIsViewOnly" readonly>
                             </div>
                         </div>
                         <div class="row">
                             <div class="col-xs-12 col-sm-12 col-lg-8 col-md-8">
                                 <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].FILES_DATE_MODIFIED}}">{{vm.vari[0].FILES_DATE_MODIFIED}}</label>
-                                <input type="date" class="form-control" ng-model="vm.queryData.dateFileModifiedSecondary"
+                                <input type="text" class="form-control" ng-model="vm.domain.dmData.dmRecord.dateFileModifiedSecondary"
                                     ng-disabled="vm.domain.screenIsViewOnly" readonly>
                             </div>
                         </div>
                         <div class="row">
                             <div class="col-xs-12 col-sm-12 col-lg-8 col-md-8">
                                 <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].SEQUENCE_NUMBER}}">{{vm.vari[0].SEQUENCE_NUMBER}}</label>
-                                <input type="number" class="form-control" ng-model="vm.queryData.dmrsnSecondary"
+                                <input type="number" class="form-control" ng-model="vm.domain.dmData.dmRecord.dmrsnSecondary"
                                     ng-disabled="vm.domain.screenIsViewOnly" readonly>
                             </div>
                         </div>
@@ -89,8 +89,3 @@
         </div>
     </div>
 </div>
-
-<tiptypefindform lang="vm.vari[0]" pagescope="vm"></tiptypefindform>
-<tipdmnumberfindform lang="vm.vari[0]" pagescope="vm"></tipdmnumberfindform>
-<tipdepartmentfindform lang="vm.vari[0]" pagescope="vm"></tipdepartmentfindform>
-<tipdmnumbersfindform lang="vm.vari[0]" pagescope="vm"></tipdmnumbersfindform>

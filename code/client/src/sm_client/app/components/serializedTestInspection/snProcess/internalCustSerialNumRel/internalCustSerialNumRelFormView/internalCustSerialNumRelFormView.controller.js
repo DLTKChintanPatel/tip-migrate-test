@@ -60,7 +60,7 @@ class InternalCustSerialNumRelFormViewController extends InternalCustSerialNumRe
     initAttachmentBars () {
         this.snAttachmentSettings = {
             "isViewOnly":          false,
-            "moduleType":          "SN",
+            "moduleType":          "G",
             "canInsertAttachment": true,
             "maxAttachmentSize":   0,
             "allowProprietary":    false,
@@ -78,6 +78,7 @@ class InternalCustSerialNumRelFormViewController extends InternalCustSerialNumRe
         if(this.domain.selectedListRow){
             this.domain.selectedListRow.dateModifiedString = this.domain.selectedListRow ? this.frmtDateToDate(this.domain.selectedListRow.dateModified) : "";
         }
+        $('#snComments').attr('contenteditable',true);
         this.loadCommentsTextData();
     }
 
