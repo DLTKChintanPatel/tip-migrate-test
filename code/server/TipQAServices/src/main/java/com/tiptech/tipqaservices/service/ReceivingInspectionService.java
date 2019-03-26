@@ -1,4 +1,4 @@
-// LINT_TAG E7E10488B5DAD2F58AB777B98A19B82CC4730C73429D4471F4880A88F9E173D4
+// LINT_TAG AFEF881D65E0E1731032DF3044617D99ADA966E6DFA10DAD0CEEB5CD1D2EB91B
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -2400,6 +2400,7 @@ public class ReceivingInspectionService {
                     if(numResChanged) {
                         riNumResult.setWhoModified(who);
                         riNumResult.setDateModified(now);
+                        session.clear();
                         riResultDAO.saveRiNumResult(session, riNumResult);
                     }
 

@@ -612,7 +612,9 @@ public class CorrectiveActionService extends BaseDAO {
         for (CAListResultDTO caRecord : caRecordsWithCauseCode) {
             boolean hasSite = utilService.hasSupplierSiteCodeAccess(caRecord.getCaSupplier(), caRecord.getSiteCode());
             CaTypeHist caTypes = caTypeDAO.getCaType(businessUnitList, caRecord.getTypeRev(), caRecord.getCaType());
-            if (("T".equalsIgnoreCase(caTypes.getAllowPortalViewWoCause()) || userInfo.getLoginId().equals(caRecord.getCaWhoResp())) && 
+            if(StringHelper.isNullorEmpty(userInfo.getRestrictSupplier())) {
+                caRecords.add(caRecord);    //If internal user
+            } else if (("T".equalsIgnoreCase(caTypes.getAllowPortalViewWoCause()) || userInfo.getLoginId().equals(caRecord.getCaWhoResp())) && 
                     !isNullorEmpty(userInfo.getRestrictSupplier())) {
                 if (hasSite) {
                     caRecords.add(caRecord);

@@ -107,9 +107,9 @@ public class GDpmResultsDAO extends BaseDAO{
             }
         }
         
-        if("T".equals(activateProjAccs)){
-            sql.append(projectAccess.createProjectSQL("G_SERIAL_ASSIGN.PROJECT", loginId, businessUnit, true));
-        }
+//        if("T".equals(activateProjAccs)){
+//            sql.append(projectAccess.createProjectSQL("G_SERIAL_ASSIGN.PROJECT", loginId, businessUnit, true));
+//        }
         
         NativeQuery query = session.createNativeQuery( sql.toString() );
         query.setParameterList("businessUnitList", businessUnitList);
