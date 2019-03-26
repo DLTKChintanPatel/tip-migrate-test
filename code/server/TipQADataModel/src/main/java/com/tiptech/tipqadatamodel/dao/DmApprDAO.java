@@ -40,6 +40,7 @@ public class DmApprDAO extends BaseDAO{
         Criteria cr = session.createCriteria(DmAppr.class);
         cr.add(Restrictions.in("businessUnit", businessUnits));
         cr.add(Restrictions.in("dmsn", dmsn));
+        cr.addOrder(Order.asc("docRev"));
         cr.addOrder(Order.asc("presp"));
         cr.addOrder(Order.asc("asmntOrder"));
        List<DmAppr> list = cr.list();

@@ -1,4 +1,4 @@
-// LINT_TAG 97F47404210DF9A7DE6E309EC2CFFFA5B2A5E4B4E39E1684668854AA31F553CC
+// LINT_TAG 549C680B4FDD80416DBDF296782349A8A303711EB8C44496674EB2983818CEE2
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -987,7 +987,7 @@ public class ReceivingDAO extends BaseDAO {
             if(item[72] != null) {
                 dto.setResultAttachmentGrp(((BigDecimal)item[72]).longValue());
             }
-//            dto.setNumResultSn(Long.valueOf(((Number)item[75]).toString()));
+            dto.setNumResultSn(!isNull(item[75]) ? Long.valueOf(((Number)item[75]).toString()) : 0);
 
             if(item[22] != null) {
                 // RI_CRITERIA
@@ -996,7 +996,7 @@ public class ReceivingDAO extends BaseDAO {
                 dto.setAttachmentGrpViewable(((BigDecimal)item[24]).longValue());
                 dto.setComponentPartNumber((String)item[25]);
                 dto.setComponentPartDesc((String)item[26]);
-                dto.setInstMtsn(((BigDecimal)item[28]).longValue());
+                dto.setInstMtsn(!isNull(item[28]) ? ((BigDecimal)item[28]).longValue() : 0);
                 dto.setMeasurementReq((String)item[29]);
 
                 if(item[41] != null) {
@@ -1024,7 +1024,7 @@ public class ReceivingDAO extends BaseDAO {
                 dto.setAttachmentGrp(((BigDecimal)item[31]).longValue());
                 dto.setAttachmentGrpTemplate(((BigDecimal)item[32]).longValue());
                 dto.setAttachmentGrpViewable(((BigDecimal)item[33]).longValue());
-                dto.setInstMtsn(((BigDecimal)item[35]).longValue());
+                dto.setInstMtsn(!isNull(item[35]) ? ((BigDecimal)item[35]).longValue() : 0);
                 dto.setMeasurementReq((String)item[36]);
 
                 if(item[42] != null) {

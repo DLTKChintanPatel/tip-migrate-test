@@ -9543,3 +9543,4 @@ USER_NOT_AUTH_TO_SKILL_LEVEL_OVERRIDE = User not authorized to perform Skill Lev
 HEADER_BODY_FOOTER_BLANK_LINES = The number of Blank Lines cannot exceed '7' for the following fields: Header, Body, and Footer. Please update before continuing
 ENTER_DOCUMENT_HEADER_PAGE = Please enter a Document Header Page before continuing
 TRACEABILITY_ALLOCATED_LETTER = Traceability has been allocated to one or more NC letters and cannot be modified
+DELETE_SECONDARY_DOC = Are you sure you want to delete this Secondary File?
