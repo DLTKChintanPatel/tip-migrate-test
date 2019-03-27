@@ -1,4 +1,4 @@
-// LINT_TAG D259A168DD5EC8712442DDE642D1D42C8AE05EECFBD4C18028C10F594046DB36
+// LINT_TAG 41F1D710D91DCC3A8EBD4B2CFAA30FB7AAAE1C9C61D3ABEA717D9CBC94B597AD
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -6971,6 +6971,14 @@ class DataService {
 
     updateSecondaryDmDocument(params){
         return this.doPut('dm/updateSecondaryDmDocument', params);
+    }
+
+    getMaintenanceDetailsHistoryList(params){
+        return this.doPut('gt/getMaintenanceDetails', params);
+    }
+
+    saveOrUpdateGtIntervalResult(params){
+        return this.doPut('gt/saveOrUpdateMaintenanceDetails', params);
     }
 
     static factory($q, $http, restService) {
