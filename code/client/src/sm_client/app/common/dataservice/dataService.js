@@ -1,4 +1,4 @@
-// LINT_TAG F59F059FB79FFC293B3AE4F97A5AFDE3C40607BAC5A8E8BD5EA7D3BBC6C758E2
+// LINT_TAG 1A004A108C3F7FA953402428469AC44AD3E67F192FB1B7B3D632EEF95664F6CA
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -4278,6 +4278,10 @@ class DataService {
 
     saveOrUpdateWorkOrderData(params) {
         return this.doPut('saveOrUpdateWorkOrderData', params);
+    }
+
+    woCloseValidation(params){
+        return this.doPut('wo/integration/WOComplete', params);
     }
 
     //common relation---------------------

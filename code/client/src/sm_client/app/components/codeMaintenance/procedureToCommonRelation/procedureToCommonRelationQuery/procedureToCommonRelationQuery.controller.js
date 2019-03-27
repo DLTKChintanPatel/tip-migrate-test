@@ -1,4 +1,4 @@
-// LINT_TAG 31A47E8C6F0C26941DEDF5978C4C51A5C649DFCB666BCDD39ED7B80B38A7E75C
+// LINT_TAG B2D36E9E7448B14994838B2988C05F5C3AFC401450884B6C2C32B4CDA75520E1
 'use strict';
 import $log from 'hlog';
 import procedureToCommonRelationController from '../procedureToCommonRelation.controller';
@@ -66,7 +66,6 @@ class procedureToCommonRelationQueryController extends procedureToCommonRelation
         openProcedureFindForm(this,true);
     }
     openProcedureCodeFindForm() {
-        debugger;
        angular.element('#ProcedureCodeQuery').modal('show');
         // angular.element('#ProcedureCodeQuery').modal('show');
         

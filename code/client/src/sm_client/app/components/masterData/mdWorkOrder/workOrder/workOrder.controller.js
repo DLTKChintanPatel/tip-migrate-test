@@ -1,4 +1,4 @@
-// LINT_TAG 41FAE1854C28647CD70CB5F4704D412CDC668441D799E0B661937F1E741F7FAA
+// LINT_TAG 26BFF08566AAB283215834BC577ACC726A7607CC0CB2116B8A70C5862C038FCE
 'use strict';
 import $log from 'hlog';
 //import MDWorkOrderController from '../mdWorkOrder.controller';
@@ -546,6 +546,37 @@ class WorkOrderController extends MasterDataController {
                     }
                 });
         }
+    }
+
+    orderCloseValidation(){
+        let params = {
+            "orderNum": this.domain.selectedListRow.workOrder,
+            "businessUnit": this.domain.selectedListRow.businessUnit
+        }
+
+        this.dataService.woCloseValidation(params)
+            .then(data => {
+                $log.info('operationList: ', data);
+                if (data.data.message) {
+                    this.warningMessage = data.data.message;
+                    angular.element('#warningMessWorkOrder').modal('show');
+                }
+                else {
+                    this.orderCloseValidationResultsList = data.data.results;
+                    this.woCanClose = data.data.canClose;
+                    
+                    if(this.woCanClose == "N" &&  this.orderCloseValidationResultsList.length > 0){  
+                        let message;
+                        let finalMessage = "";
+                        for(let i=0; i< this.orderCloseValidationResultsList.length; i++){
+                            message = this.orderCloseValidationResultsList[i];
+                            finalMessage = finalMessage + "\n"+ message;
+                        }
+                        this.warningMessage = finalMessage;
+                        angular.element('#warningMessWorkOrder').modal('show');
+                    }
+                }
+            });
     }
 
 }
