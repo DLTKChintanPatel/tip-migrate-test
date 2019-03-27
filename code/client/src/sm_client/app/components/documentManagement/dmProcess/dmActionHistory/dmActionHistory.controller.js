@@ -1,4 +1,4 @@
-// LINT_TAG FE703DB653617CCBDC08DC969332EE1C584A6F0B8146B15C7BD98B669A57821B
+// LINT_TAG D6DA06E3272BF852B0B545663CD660112EBFCDC9C93D2A8ECD6729F3511DC16E
 'use strict';
 import $log from 'hlog';
 import dmProcessController from '../dmProcess.controller';
@@ -203,7 +203,7 @@ class dmActionHistoryController extends dmProcessController {
             case "stateChange":
                 if(event){
                     //Need to show warning when user wants to navigate to different screen without creating a DM
-                    if(!this.domain.isFromUIConfiguration && !this.domain.saveDataDisable){
+                    if(!this.domain.isFromUIConfiguration && !this.domain.saveDataDisable && this.domain.dmData.dmRecord && this.domain.dmData.dmRecord.dmsn){
                         this.goingToStateWithoutSaving = super.getGoingToState();
                         event.preventDefault();
                         doLogout = false;

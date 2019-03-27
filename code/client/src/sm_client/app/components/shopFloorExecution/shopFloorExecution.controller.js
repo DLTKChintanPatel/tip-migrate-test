@@ -1,4 +1,4 @@
-// LINT_TAG 290A5D7873D39EF7E4904EB7FCBD64680356A49E3C98F29E8A813AF1675E5FEB
+// LINT_TAG 957991E8F76F2FB61933EF74E8E291772D9440A5B7DCB58CF5E9C6E90C9D68ED
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -2129,7 +2129,7 @@ class ShopFloorExecutionController extends ComponentController {
         Promise.all([promise1]).then(() => {
             let promise2 = this.getSavedElementsData();
             Promise.all([promise2]).then(() => {
-                if (this.validateCustomElementData()) {
+                if (this.validateCustomElementData(completeAll)) {
                     this.dataService.getGSerialAssignRecords(params).then(data => {
                         if (data.data.message) {
                             this.warningMessage = data.data.message;
@@ -3133,9 +3133,9 @@ class ShopFloorExecutionController extends ComponentController {
         });
     }
 
-    validateCustomElementData() {
+    validateCustomElementData(completeAll) {
         let isValid = true;
-        if (this.enableCustomDataCapture) {
+        if (this.enableCustomDataCapture && completeAll) {  //Do not validate required field if completing partially
             this.warningMessage = this.vari[0].CUSTOM_FIELDS_ARE_EMPTY;
             for (let i = 0; i < this.customDataCaptureView.length; i++) {
                 if (this.customDataCaptureView[i].isRequired && this.isNullOrEmpty(this.customElementData[this.customDataCaptureView[i].bindValue])) {

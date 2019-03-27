@@ -1,4 +1,4 @@
-// LINT_TAG F2D96CE23AA10BC21A7199F93FF27B8CD5C5DE6F3DF489D86D7FC7F5EFC83311
+// LINT_TAG F0C5FC7721962DAF17313948D7066D979E0669D90A9433FAAAFED3D87B37BCF5
 'use strict';
 import $log from 'hlog';
 //import documentManagementController from '../documentManagement.controller';
@@ -494,6 +494,7 @@ class dmProcessController extends ComponentController {
     }
 
     createDmDocument(){
+        this.unlockDm();
         $log.info("createDmDocument: ", this.documentNames[0]);
         this.domain.setDefaults(this.userData, this.createDm, this.documentNames[0]);
         this.domain.saveDataDisable = false;
@@ -505,19 +506,28 @@ class dmProcessController extends ComponentController {
             }
             this.dataService.saveOrUpdateDmDocument(params).then(data => {
                 $log.info("saveOrUpdateDmDocument response: ", data);
-                if (data.data.message) {
+                if (data.data.message && data.data.message != "AUTO_PROCESS") {
                     this.warningMessage = data.data.message;
                     angular.element("#warningMessDm").modal("show");
                 } else if(data.data.dmDocument) {
+                    if(!this.domain.dmData.dmRecord.dmsn){
+                        this.domain.dmResults.push(data.data.dmDocument);
+                        this.domain.currentDmRecordIndex = this.domain.dmResults.length-1; 
+                        this.domain.selectedListRow = data.data.dmDocument;
+                    }
                     this.domain.dmData.dmRecord = data.data.dmDocument;
                     this.domain.dmData.keyword = data.data.dmDocumentToKeywordList ;
                     this.domain.createNewDisable = false;
                     this.domain.deleteDisable = false;
                     this.domain.saveDataDisable = true;
+                    this.domain.makeDmCopy();
                     if(this.$state.current.name.includes("dmparentdocument")){
                         this.Scope.$broadcast("SELECTED_ROW_CHANGED");
                     } else {
                         this.$state.go( 'app.documentmanagement.dmprocess.dmevaluation.dmparentdocument', {} );
+                    }
+                    if (data.data.message && data.data.message === "AUTO_PROCESS") {
+                        this.processDm();
                     }
                     
                 }
@@ -900,11 +910,12 @@ class dmProcessController extends ComponentController {
     }
 
     unlockDm(){
-        if(this.domain.dmData.dmRecord && this.domain.dmData.dmRecord.dmsn && !this.domain.screenViewOnly){
+        //use copy data to ensure that the old record gets unlocked when creating new
+        if(this.domain.copyDmData && this.domain.copyDmData.dmRecord && this.domain.copyDmData.dmRecord.dmsn && !this.domain.screenViewOnly){
             let request = {
                 "businessUnit": this.userData.businessUnit,
                 "loginId": this.userData.loginId,
-                "dmsn": this.domain.dmData.dmRecord.dmsn
+                "dmsn": this.domain.copyDmData.dmRecord.dmsn
             };
             this.dataService.unlockDocument(request)
                 .then(data => {

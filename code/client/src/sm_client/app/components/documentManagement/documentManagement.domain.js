@@ -1,4 +1,4 @@
-// LINT_TAG E1A08CC7106C15F6603123D321EA771D2294AA4AD8C093187F22502C9B3B5DA1
+// LINT_TAG 1540D59878797937F4038292B6B9041D425EEA2DED1A15587742A98DD2FA4B53
 'use strict';
 import $log from 'hlog';
 
@@ -34,7 +34,7 @@ class DocumentManagementDomain {
             released: null, 
             releasedList: {},
             history: {},
-            keyword: {}
+            keyword: []
         }
 
         this.copyDmData = null;
@@ -94,6 +94,8 @@ class DocumentManagementDomain {
         if(dmType.type.autoFillTitle === "T"){
             this.dmData.dmRecord.docTitle = filename;
         }
+
+        this.dmData.keyword = null;
     }
 
     clear() {
