@@ -1,4 +1,4 @@
-// LINT_TAG C67B690CDBDA17830579CB137A4BF345A151A7AAE80D002463C20F6F642E77A5
+// LINT_TAG CA4F915C47B39668C547BCB63C74B637F7152B0E77E7A2029041E25EF76968DE
 'use strict';
 
 class dmTaskCodeListService {
@@ -52,7 +52,8 @@ class dmTaskCodeListService {
             {
                 alignment: 'center',
                 dataField: '',
-                caption: lang.DATE_REVISED
+                caption: lang.DATE_REVISED,
+                dataType : 'date'
             },
             {
                 alignment: 'center',

@@ -1,4 +1,4 @@
-// LINT_TAG 13331F3D0E380F1309BDF32F9B2C29692E228867FE1A8FD5F7BBA38819F7AF48
+// LINT_TAG FBFA6C1308B6B9C9DDF746C2C8C9DABDC7C9D381C8F15D7A4AD4923B0490A7FB
 'use strict';
 import $log from 'hlog';
 
@@ -13,7 +13,7 @@ class AuditProcessDomain {
         this.fracasIdentifierList = [];
         this.factoryCodes =[];
         this.currentAuditRecordIndex = 0;
-        this.amPwadmin = "";
+        this.amPwadmin = null;
         this.query = "";
         this.caRequired = false;
         this.auditCriteriaAndDetails = null;

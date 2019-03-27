@@ -1,4 +1,4 @@
-// LINT_TAG EC129C4F86A6117B41FD0A163DFEC4F4FBAA52736DE15E85C7C94EFE85CDC68D
+// LINT_TAG 364A8C05B77BD679BAD86D54F6EB15EA744BE2712FD9780B5290D5F327A6FBD5
 'use strict';
 import $log from 'hlog';
 //import dmProcessController from '../../dmProcess.controller';
@@ -19,7 +19,7 @@ class dmSecondaryDocumentController extends dmEvaluationController {
         this.$http = $http;
         this.messageDialogBoxService = messageDialogBoxService;
 
-        if(this.userData.menuAccessMap.DMtsEvaluation659 && this.userData.menuAccessMap.DMtsEvaluation659.accessType == 'E' && this.domain.dmData && this.domain.dmData.dmRecord && this.domain.dmData.dmRecord.dmStatus === "WE" && this.domain.dmData.dmType.activateSecdDocManagement === "T") {
+        if(this.userData.menuAccessMap.DMtsEvaluation659 && this.userData.menuAccessMap.DMtsEvaluation659.accessType == 'E' && this.domain.dmData && this.domain.dmData.dmRecord && this.domain.dmData.dmRecord.dmStatus === "WE" && this.domain.dmData.dmType.activateSecdDocManagement === "T" && this.domain.screenViewOnly == false) {
             this.relationIsScreenReadOnly = false;
         } else {
             this.relationIsScreenReadOnly = true;
@@ -258,6 +258,63 @@ class dmSecondaryDocumentController extends dmEvaluationController {
                 return false;
             }
         );
+    }
+
+    cleanup(eventType, event) {
+        $log.info("cleanup eventType =" + eventType);
+        var doLogout = true;
+        switch(eventType) {
+            case "messageHandler":
+                super.cleanup();
+                doLogout = false;
+                break;
+            case "stateChange":
+                if(event){
+                    //Need to show warning when user wants to navigate to different screen without creating a DM
+                    if(!this.domain.isFromUIConfiguration && !this.domain.saveDataDisable && this.domain.dmData.dmRecord && this.domain.dmData.dmRecord.dmsn){
+                        this.goingToStateWithoutSaving = super.getGoingToState();
+                        event.preventDefault();
+                        doLogout = false;
+                        let warningMessage = this.vari[0].WARN_ON_NAVIGATION;
+                        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
+                            .then(response => {
+                                if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                                    if(this.goingToStateWithoutSaving){
+                                        this.domain.saveDataDisable = true;
+                                        this.domain.resetDmData();
+                                        this.$state.go(this.goingToStateWithoutSaving, {});
+                                    }
+                                }
+                            });
+                        break;
+                    }
+                }
+                super.cleanup();
+                $log.info("goingtostate=", super.getGoingToState());
+                if (!super.getGoingToState().includes("dmprocess")) {
+                    this.unlockDocument();
+                }
+                doLogout = false;
+                break;
+            case "unloadHandler":
+            case "tip:logout":
+                super.cleanup();
+                this.unlockDocument(true);
+                doLogout = false;
+                break;
+
+        }
+        return doLogout;
+    }
+
+    unlockDocument(cleanup) {
+        let params = {
+            "businessUnit": this.userData.businessUnit,
+            "loginId": this.userData.loginId,
+            "dmsn": this.domain.dmData.dmRecord.dmsn
+        };
+        $log.info('params: ' + params);
+        this.dataService.unlockDocument(params, cleanup);
     }
 
 }

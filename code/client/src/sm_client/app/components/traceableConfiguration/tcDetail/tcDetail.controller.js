@@ -1,4 +1,4 @@
-// LINT_TAG 836D5F138260A5328A20A4E078E881C642F6C3058E0099CB7A47C974FB135691
+// LINT_TAG C025547ECDE28BB67B7982E26FE3A81EF2E5CED60C8BAAD180CD23DB0F412296
 'use strict';
 import $log from 'hlog';
 import TraceableConfigurationController from '../traceableConfiguration.controller';
@@ -122,7 +122,7 @@ class TcDetailController extends TraceableConfigurationController {
             //      this.tcdomain.externalDomain.currentOperationInfo.operation.limitConfigAccess = 'T';
             //      this.domain.snPwadmin.allowLimitOpcodeConfigs = 'T';
 
-            if ( this.tcdomain.externalDomain.currentOperationInfo.operation.limitConfigAccess == 'F' || ( ( this.tcdomain.externalDomain.currentOperationInfo.operation.limitConfigAccess == 'T' ) && ( this.domain.snPwadmin.allowLimitOpcodeConfigs == 'T' ) ) ) {
+            if ( this.tcdomain.externalDomain.currentOperationInfo.operation && this.tcdomain.externalDomain.currentOperationInfo.operation.limitConfigAccess == 'F' || ( (this.tcdomain.externalDomain.currentOperationInfo.operation) && ( this.tcdomain.externalDomain.currentOperationInfo.operation.limitConfigAccess == 'T' ) && ( this.domain.snPwadmin.allowLimitOpcodeConfigs == 'T' ) ) ) {
                 console.log( 'view a Traceable Configuration record' );
             } else {
                 console.log( "user can't view a Traceable Configuration record" );
@@ -828,9 +828,10 @@ class TcDetailController extends TraceableConfigurationController {
             }
         };
         gridConfig.onInitNewRow = ( e ) => {
-            e.data = {
-                "allowRevisionDifference": self.tcdomain.snSetup.defaultAllowRevDiffValue
-            };
+            this.setNewRowValues(e);
+        };
+        gridConfig.onRowRemoved = ( e ) => {
+            getGridInstance(this.tcLowerLevelGridContainer).refresh();
         };
         gridConfig.stateStoring = initGridStateStoring( this, this.tcLowerLevelGridContainer, this.tcLowerLevelConfigGenericName );
         gridConfig.onToolbarPreparing = ( e ) => {
@@ -1434,13 +1435,13 @@ class TcDetailController extends TraceableConfigurationController {
         }
     }
 
-    clickAddLower () {
-        $log.info( "clickAddLower" );
-    }
+    // clickAddLower () {
+    //     $log.info( "clickAddLower" );
+    // }
 
-    clickDeleteLower () {
-        $log.info( "clickDeleteLower" );
-    }
+    // clickDeleteLower () {
+    //     $log.info( "clickDeleteLower" );
+    // }
 
     changeSelectedRow () {
         let dataGrid = getGridInstance( this.tcLowerLevelGridContainer );
@@ -2556,6 +2557,39 @@ class TcDetailController extends TraceableConfigurationController {
                 }
             })
         }
+    }
+
+    clickAddLower(){
+        $log.info("clickAddLower");
+        getGridInstance(this.tcLowerLevelGridContainer).addRow();
+        // this.lowerLevelMemo = "";
+        // this.jumpToPage = true;
+        getGridInstance(this.tcLowerLevelGridContainer).saveEditData();  //23430
+    };
+
+    clickDeleteLower(){
+        $log.info("clickDeleteLower");
+        // this.rowWasDeleted = true;
+        // this.stopNav = true;
+        let dataGrid = getGridInstance(this.tcLowerLevelGridContainer);
+        let theKey = null;
+        let indices = dataGrid.getSelectedRowKeys().map(function(key){
+            theKey = key;
+            return dataGrid.getRowIndexByKey(key);
+        });
+        
+        getGridInstance(this.tcLowerLevelGridContainer).getSelectedRowsData()[0].isDeleted = true;
+        //angular.merge(this.rowDelta, theKey);
+        dataGrid.deleteRow(indices[0]);
+        // dataGrid.refresh();
+        // dataGrid.saveEditData();
+    };
+
+    setNewRowValues(e){
+        $log.info("setNewRowValues");
+        e.data = this.tcDetailService.getTcNewDataRowObjDefaults(this.tcdomain.tcSelectedRow.ulsn, this.tcdomain.tcSelectedRow.businessUnit, this.tcdomain.tcSelectedRow.totalQuantity, this.userData.loginId);
+        e.data.id = this.nextId++;
+        // this.stopNav = true;
     }
 
 }

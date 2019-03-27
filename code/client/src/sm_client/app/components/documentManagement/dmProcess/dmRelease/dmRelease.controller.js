@@ -1,4 +1,4 @@
-// LINT_TAG EF8E7D9F4ABD04B58A3DD0C37D0DF9EEA356D22AFA4135FE9BAA97F94581811B
+// LINT_TAG A44120DDC413544EE4EB7177E621ABCB44B9B47043A73FE7F58F6B807CD7EC08
 'use strict';
 import $log from 'hlog';
 import dmProcessController from '../dmProcess.controller';
@@ -58,6 +58,12 @@ class dmReleaseController extends dmProcessController {
         this.loadData(this);
         this.canEditWithoutReverse = false;
         this.canEditThisStatus = false;
+
+        if(this.userData.menuAccessMap.DMtsRelease659.accessType === "E" && this.domain.screenViewOnly == false){
+            this.isStatusViewOnly = false;
+        } else {
+            this.isStatusViewOnly = true;
+        }
 
         $scope.$on('tip:logout', () => {
             $log.info("dmRelease tip:logout");
@@ -765,45 +771,61 @@ class dmReleaseController extends dmProcessController {
         
     }
 
-    cleanup(eventType) {
+    cleanup(eventType, event) {
         $log.info("cleanup eventType =" + eventType);
         var doLogout = true;
-        if (this.ncRecord) {
-            switch (eventType) {
-                case "stateChange":
-                    super.cleanup();
-                    $log.info("goingtostate=", super.getGoingToState());
-                    // this.saveData();
-                    if ((!super.getGoingToState().includes("app.nonconformance") || super.getGoingToState().includes("app.nonconformance.nclist")) && this.ncRecord && this.ncRecord.ncsn) {
-                        super.unlockNc(this.ncRecord.ncsn);
-                    } else {
-                        // this.updateMemosTextForLetter();
+        switch(eventType) {
+            case "messageHandler":
+                super.cleanup();
+                doLogout = false;
+                break;
+            case "stateChange":
+                if(event){
+                    //Need to show warning when user wants to navigate to different screen without creating a DM
+                    if(!this.domain.isFromUIConfiguration && !this.domain.saveDataDisable && this.domain.dmData.dmRecord && this.domain.dmData.dmRecord.dmsn){
+                        this.goingToStateWithoutSaving = super.getGoingToState();
+                        event.preventDefault();
+                        doLogout = false;
+                        let warningMessage = this.vari[0].WARN_ON_NAVIGATION;
+                        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
+                            .then(response => {
+                                if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                                    if(this.goingToStateWithoutSaving){
+                                        this.domain.saveDataDisable = true;
+                                        this.domain.resetDmData();
+                                        this.$state.go(this.goingToStateWithoutSaving, {});
+                                    }
+                                }
+                            });
+                        break;
                     }
-                    doLogout = false;
-                    break;
-                case "tip:download":
-                    if (this.discrepancyAttachSettings.viewingDoc || this.standardDispoAttachSettings.viewingDoc || this.investigationAttachSettings.viewingDoc) {
-                        this.discrepancyAttachSettings.viewingDoc = false;
-                        this.standardDispoAttachSettings.viewingDoc = false;
-                        this.investigationAttachSettings.viewingDoc = false;
-                        doLogout = true;
-                    }
-                    break;
-                case "unloadHandler":
-                case "tip:logout":
-                    //this.validateNclinesData( () => {
-                    super.cleanup();
-                    if (this.ncRecord && this.ncRecord.ncsn > 0) {
-                        this.saveData(true);
-                        super.unlockNc(this.ncRecord.ncsn);
-                    }
-                    doLogout = false;
-                    //}, () => {
-                    //} );
-                    break;
-            }
+                }
+                super.cleanup();
+                $log.info("goingtostate=", super.getGoingToState());
+                if (!super.getGoingToState().includes("dmprocess")) {
+                    this.unlockDocument();
+                }
+                doLogout = false;
+                break;
+            case "unloadHandler":
+            case "tip:logout":
+                super.cleanup();
+                this.unlockDocument(true);
+                doLogout = false;
+                break;
+
         }
         return doLogout;
+    }
+
+    unlockDocument(cleanup) {
+        let params = {
+            "businessUnit": this.userData.businessUnit,
+            "loginId": this.userData.loginId,
+            "dmsn": this.domain.dmData.dmRecord.dmsn
+        };
+        $log.info('params: ' + params);
+        this.dataService.unlockDocument(params, cleanup);
     }
 
     /**Used when WD status is disabled and while processing from WPD to WA */

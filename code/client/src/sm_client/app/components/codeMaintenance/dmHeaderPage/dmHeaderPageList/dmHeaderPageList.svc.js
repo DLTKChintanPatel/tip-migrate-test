@@ -1,4 +1,4 @@
-// LINT_TAG 442A6098D505B8FAD29D74F82D55FF9562AA78863C4CEEB47D6F42746D255DEC
+// LINT_TAG 4A13A53E13B56242AF8E7DBA46A9211688F29F20D4154476FCDB9F23CB91BC84
 'use strict';
 
 class dmHeaderPageListService {
@@ -71,6 +71,7 @@ class dmHeaderPageListService {
                 alignment: 'center',
                 dataField: 'showDateReleased',
                 caption: lang.SHOW_DATE_RELEASED,
+                dataType : 'date'
             },
             {
                 alignment: 'center',
@@ -116,6 +117,7 @@ class dmHeaderPageListService {
                 alignment: 'center',
                 dataField: 'dateRevised',
                 caption: lang.DATE_REVISED,
+                dataType : 'date'
             }
         ];
         return columns;

@@ -1,4 +1,4 @@
-// LINT_TAG 60653C602D5240109EE61FDC7EF12E85D361FDCCB56EC234A1B5026E651513A8
+// LINT_TAG 53B8D84C835E56A077690FFFD0E053F7A7BC3F0D35920F567E5140C6D1AE65CF
 'use strict';
 
 class securityGroupListService {
@@ -29,7 +29,8 @@ class securityGroupListService {
             {
                 alignment: 'center',
                 dataField: 'dateModified',
-                caption: lang.DATE_REVISED
+                caption: lang.DATE_REVISED,
+                dataType : 'date'
             },
         ];
         return columns;
@@ -69,7 +70,8 @@ class securityGroupListService {
             {
                 alignment: 'center',
                 dataField: 'dateRevised',
-                caption: lang.DATE_REVISED
+                caption: lang.DATE_REVISED,
+                dataType : 'date'
             },
             {
                 alignment: 'center',

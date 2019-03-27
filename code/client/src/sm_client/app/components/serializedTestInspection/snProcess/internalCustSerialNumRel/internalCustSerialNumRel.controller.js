@@ -143,6 +143,9 @@ class InternalCustSerialNumRelController extends ComponentController {
             "gSerialAssignRecord":              this.domain.selectedListRow,
                 "businessUnit":                 this.domain.selectedListRow.businessUnit,
                 "isUpdating":                   this.domain.selectedListRow.gserialAssignPk > 0 ? true : false,
+                "isCreating":                   false,
+                "isDeleting":                   false,
+                "fromScreen":                   "INTERNAL_CUST_SN_REL"
             };
             this.dataService.updateInternalCustSerialNumRel( params ).then( data =>{
                 $log.info( "saveDataToDb result: ", data );

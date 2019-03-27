@@ -1,4 +1,4 @@
-// LINT_TAG CF3C0B94E00D2F29FA51B3782CDD5CF5CF31CB35B98FE18793E92E84094C0F4C
+// LINT_TAG D85A2904DB004D03D9266FB0029D719F63481BA55EF8A4F97999BA893227CBE5
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -1586,31 +1586,7 @@ class ShopFloorExecutionController extends ComponentController {
     shopData() {
         //Load Tool Usage Entry Data
         if (this.domain.selectedWorkOrderData && this.domain.selectedWorkOrderData.workOrder) {
-            let params = {
-                "operationCode": this.domain.currentOperationInfo.woOperationStepRecord.operationCode,
-                "stepOrder": this.domain.currentOperationInfo.woOperationStepRecord.stepOrder,
-                "stepOrderSub": this.domain.currentOperationInfo.woOperationStepRecord.stepOrderSub,
-                "partNumber": this.domain.selectedWorkOrderData.partNumber,
-                "workOrder": this.domain.selectedWorkOrderData.workOrder,
-                "businessUnit": this.userData.businessUnit
-            };
-            this.dataService.getShopRecordToolsData(params)
-                .then(data => {
-                    $log.info('get shopTools Data: ', data);
-                    if (data.data.message) {
-                        this.warningMessage = data.data.message;
-                        angular.element("#warningModalParent").modal("show");
-                    } else {
-                        angular.element("#shopDataModal").modal("show");
-                        if (data.data.sfeToolUsage) {
-                            this.shopToolsGridData = data.data.sfeToolUsage;
-                            this.domain.setSnSetup(data.data.snSetup);
-                        } else {
-                            this.shopToolsGridData = [];
-                        }
-                        this.shopToolsGridConfig = this.getShopToolsGridConfig();
-                    }
-                });
+            this.loadShopRecordToolsData(true);
         } else {
             angular.element("#shopDataModal").modal("show");
             this.shopToolsGridData = [];
@@ -1640,6 +1616,36 @@ class ShopFloorExecutionController extends ComponentController {
         this.tcLowerLevelList = this.getTcLowerLevelListForMassDataEntry();
         this.isSerialized = (this.domain.selectedWorkOrderData.woSerialCount && this.domain.selectedWorkOrderData.woSerialCount > 0) ? true : false;
         this.tcLowerLevelGridConfig = this.getLowerLevelGridConfig(!this.recordIsViewOnly, this.isSerialized);
+    }
+
+    loadShopRecordToolsData(openShopDataModal) {
+        let params = {
+            "operationCode": this.domain.currentOperationInfo.woOperationStepRecord.operationCode,
+            "stepOrder": this.domain.currentOperationInfo.woOperationStepRecord.stepOrder,
+            "stepOrderSub": this.domain.currentOperationInfo.woOperationStepRecord.stepOrderSub,
+            "partNumber": this.domain.selectedWorkOrderData.partNumber,
+            "workOrder": this.domain.selectedWorkOrderData.workOrder,
+            "businessUnit": this.userData.businessUnit
+        };
+        return this.dataService.getShopRecordToolsData(params)
+            .then(data => {
+                $log.info('get shopTools Data: ', data);
+                if (data.data.message) {
+                    this.warningMessage = data.data.message;
+                    angular.element("#warningModalParent").modal("show");
+                } else {
+                    if(openShopDataModal) {
+                        angular.element("#shopDataModal").modal("show");
+                    }
+                    if (data.data.sfeToolUsage) {
+                        this.shopToolsGridData = data.data.sfeToolUsage;
+                        this.domain.setSnSetup(data.data.snSetup);
+                    } else {
+                        this.shopToolsGridData = [];
+                    }
+                    this.shopToolsGridConfig = this.getShopToolsGridConfig();
+                }
+            });
     }
 
     fullScreenModal() {
@@ -2125,7 +2131,7 @@ class ShopFloorExecutionController extends ComponentController {
         Promise.all([promise1]).then(() => {
             let promise2 = this.getSavedElementsData();
             Promise.all([promise2]).then(() => {
-                if (this.validateCustomElementData()) {
+                if (this.validateCustomElementData(completeAll)) {
                     this.dataService.getGSerialAssignRecords(params).then(data => {
                         if (data.data.message) {
                             this.warningMessage = data.data.message;
@@ -2378,13 +2384,18 @@ class ShopFloorExecutionController extends ComponentController {
             "overrideComment": this.domain.currentOperationInfo.overrideComments ? this.domain.currentOperationInfo.overrideComments : "",
             "overrideAttachmentGrp": this.domain.currentOperationInfo.overrideAttachmentGrp ? this.domain.currentOperationInfo.overrideAttachmentGrp : 0,
         };
-        if(workOrderOperationStep.operationStatus === 'C') {
-            this.submitAllSpcData().then(() => {
+        this.checkForToolUsage().then(() => {
+            //success
+            if(workOrderOperationStep.operationStatus === 'C') {
+                this.submitAllSpcData().then(() => {
+                    this.actuallyUpdateCompletionQuantities(workOrderOperationStep, serialNumberList);
+                });
+            } else {
                 this.actuallyUpdateCompletionQuantities(workOrderOperationStep, serialNumberList);
-            });
-        } else {
-            this.actuallyUpdateCompletionQuantities(workOrderOperationStep, serialNumberList);
-        }
+            }
+        }, () => {
+            //fail
+        });
     }
 
     actuallyUpdateCompletionQuantities(workOrderOperationStep, serialNumberList) {
@@ -2453,6 +2464,27 @@ class ShopFloorExecutionController extends ComponentController {
         }
         return deferred.promise;
     }
+
+    checkForToolUsage() {
+        let deferred = this.$q.defer();
+        if(this.domain.currentOperationInfo.operation.reqToolUsage == 'T' &&
+        this.domain.currentOperationInfo.operation.minToolsRequired) {
+            this.loadShopRecordToolsData(false).then(data => {
+                if(this.shopToolsGridData && this.shopToolsGridData.length < this.domain.currentOperationInfo.operation.minToolsRequired) {
+                    this.warningMessage = this.vari[0].MINIMUM_TOOLS_PREVENT;
+                    angular.element("#notWitnessedQuantityPrev").modal("show");
+                    deferred.reject();
+                } else {
+                    deferred.resolve();
+                }
+            });
+        } else {
+            deferred.resolve();
+        }
+        return deferred.promise;
+    }
+
+
 
     notWitnessedQuantityWarnModalClickOk() {
         this.updateCompletionQuantities();
@@ -3120,9 +3152,9 @@ class ShopFloorExecutionController extends ComponentController {
         });
     }
 
-    validateCustomElementData() {
+    validateCustomElementData(completeAll) {
         let isValid = true;
-        if (this.enableCustomDataCapture) {
+        if (this.enableCustomDataCapture && completeAll) {  //Do not validate required field if completing partially
             this.warningMessage = this.vari[0].CUSTOM_FIELDS_ARE_EMPTY;
             for (let i = 0; i < this.customDataCaptureView.length; i++) {
                 if (this.customDataCaptureView[i].isRequired && this.isNullOrEmpty(this.customElementData[this.customDataCaptureView[i].bindValue])) {
@@ -3344,6 +3376,7 @@ class ShopFloorExecutionController extends ComponentController {
             element.dataSource[element.bindValue2] = "";
             this.updateTimeDurationFields(element);
         }
+        this.customeElementDataUpdated();
     }
 
     stopStampClickEvent(element) {
@@ -3359,6 +3392,7 @@ class ShopFloorExecutionController extends ComponentController {
             element.dataSource[element.bindValue3] = "";
             this.updateTimeDurationFields(element);
         }
+        this.customeElementDataUpdated();
     }
 
     viewPastResultsEvent() {

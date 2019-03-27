@@ -1,4 +1,4 @@
-// LINT_TAG 55A9A99FB3C3E9AACDBDFA54E0C2FBECECFFAB4DB999AFFEF81F22C73183E7C4
+// LINT_TAG 9B692EF89BF76BA00C737D64858EB184DC4433057FAE91AF7C1DA29AD9A16970
 'use strict';
 import $log from 'hlog';
 import AuditProcessController from '../auditProcess.controller';
@@ -134,7 +134,7 @@ class AuditResultController extends AuditProcessController {
             }
         }
 
-        if(!this.userData.isWebAdmin  || !this.domain.isFromUIConfiguration ){
+        if(!this.userData.isWebAdmin || !this.domain.isFromUIConfiguration ){
             this.sortableObptions = {
                 disabled : true
             }
@@ -175,11 +175,12 @@ class AuditResultController extends AuditProcessController {
          });
 
         $scope.$on('AM_RECORD_CHANGED', function(event,arg){
-            self.loadCriteria(self.domain.getSelectedListRow());
+            self.params = self.domain.getAuditIdentificationParams();
+            self.loadCriteria(self.params);
          });
 
         $scope.$on('AM_RELOAD', function(event,arg){
-            self.loadCriteria(self.domain.getSelectedListRow());
+            self.loadCriteria(self.params);
         });
 
         $scope.$on('AM_REASSIGN', () => {
@@ -705,7 +706,7 @@ class AuditResultController extends AuditProcessController {
         let selItem = this.auditCriteriaGridData.filter(function(item) {
             return item.amResult.critCode === critCode;
           })[0];
-        return selItem.passFailRequired;
+        return (selItem ? selItem.passFailRequired : 'F');
 
     }
 
@@ -1502,11 +1503,41 @@ class AuditResultController extends AuditProcessController {
         let selectedRowCaType = dataGridCaType.getSelectedRowsData();
         if(selectedRowCaType && selectedRowCaType.length > 0){
             angular.element('#CaTypeSelect').modal('hide');
+            let caObj = {
+                typeRev: selectedRowCaType[0].typeRev,
+                modLinkFrom: "AM",
+                modLinkSn: this.auditCriteriaAndDetails.auditRecord.amsn,
+                businessUnit: this.userData.businessUnit,
+                caSummary: '',
+                caPn: '',
+                caPo: '',
+                caLn: 0,
+                releaseNum: 0,
+                mfgPartNumber:'',
+                caCommodity: '',
+                caSupPn: '',
+                caLotQty: 0,
+                caQtyInsp: 0,
+                caQtyNc: 0,
+                caBuyer: '',
+                caInspector: this.userData.loginId,
+                caType:selectedRowCaType[0].type,
+                caSupplier: this.auditCriteriaAndDetails.auditRecord.supplier,
+                siteCode: this.auditCriteriaAndDetails.auditRecord.siteCode,
+                caRev: '',
+                caWhoResp: this.userData.loginId,
+                caLocation: this.auditCriteriaAndDetails.auditRecord.location,
+                caFactoryCode: this.auditCriteriaAndDetails.auditRecord.factoryCode,
+                fracasIdentifier: this.auditCriteriaAndDetails.auditRecord.fracasIdentifier,
+                caProject: this.auditCriteriaAndDetails.auditRecord.project,
+                caProgramCode: this.auditCriteriaAndDetails.auditRecord.programCode
+            };
             let caRecordDataInfo ={
                 loginId: this.userData.loginId,
                 isCaCreating: true,
                 isCaUpdating: false,
                 isCaDeleting: false,
+                correct: caObj,
                 typeRev: selectedRowCaType[0].typeRev,
                 modLinkFrom: "AM",
                 modLinkSn: this.auditCriteriaAndDetails.auditRecord.amsn,
@@ -1744,6 +1775,54 @@ class AuditResultController extends AuditProcessController {
                 this.viewInfoDrilldown(data.amResult.whoModified, this.vari[0].REVISED_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
             });
         }
+    }
+
+    canMarkApproved() {
+        let amType = this.auditCriteriaAndDetails.amType;
+        if (this.params.auditStatus != 'S' || amType.reqApprovalBeforeComplete != 'T' || this.domain.amPwadmin.allowAuditApprove != 'T' || this.params.auditApproved == 'T') {
+            return false;
+        }
+        return true;
+    }
+
+    updateApproved(req) {
+        this.auditResultService.setAuditApproval(req).then( data => {
+            if (data.message) {
+                this.warningMessage = data.message;
+                angular.element('#warningMess').modal('show');
+            } else {
+                this.params.auditApproved = data.auditApproved;
+                this.params.whoApproved = data.whoApproved;
+                this.params.dateApproved = data.dateApproved;
+                this.params.whoModified = data.whoModified;
+                this.params.dateModified = data.dateModified;
+            }
+        });
+    }
+
+    markApproved() {
+        let req = {};
+        req.amsn = this.params.amsn;
+        req.businessUnit = this.params.businessUnit;
+        req.auditApproved = 'T';
+        req.whoApproved = this.userData.loginId;
+        this.updateApproved(req);
+   }
+
+    canMarkUnapproved() {
+        let amType = this.auditCriteriaAndDetails.amType;
+        if (this.params.auditStatus != 'S' || amType.reqApprovalBeforeComplete != 'T' || this.domain.amPwadmin.allowAuditUnapprove != 'T' || this.params.auditApproved != 'T') {
+            return false;
+        }
+        return true;
+    }
+
+    markUnapproved() {
+        let req = {};
+        req.amsn = this.params.amsn;
+        req.businessUnit = this.params.businessUnit;
+        req.auditApproved = 'F';
+        this.updateApproved(req);
     }
 }
 

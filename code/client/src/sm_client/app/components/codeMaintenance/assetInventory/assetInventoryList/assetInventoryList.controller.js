@@ -1,4 +1,4 @@
-// LINT_TAG 82CD935F4E3409C9C390D8EC009F2EDCA0BBE2234085940BD80184EA65A484E8
+// LINT_TAG 4DE43C0DA5D297D6190596AF58F98D5B925F96D9E41D9870589F5BBB141FA58F
 'use strict';
 import $log from 'hlog';
 import AssetInventoryController from '../AssetInventory.controller'
@@ -117,7 +117,8 @@ class AssetInventoryListController extends AssetInventoryController {
            {            
                 alignment: 'center',
                 dataField: 'businessUnit',
-                caption: lang.DATE_OF_AUTHORIZING_DOCUMENT
+                caption: lang.DATE_OF_AUTHORIZING_DOCUMENT,
+                dataType : 'date'
            },
            {            
                 alignment: 'center',

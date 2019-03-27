@@ -1,4 +1,4 @@
-// LINT_TAG 6938F2745A97E6EE2FB258DCE2FFFB4C1E16480BE0CB320F0AD9BDD0D55306B4
+// LINT_TAG 77CB9B51B5572D89D869268F53FA96F6575F199A414F16C992D50FD1DAEC3685
 'use strict';
 import $log from 'hlog';
 import gtInTransactionController from '../gtintransaction.controller'
@@ -107,7 +107,8 @@ class gtInTransactionTransferInController extends gtInTransactionController {
             {
                 alignment: 'center',
                 dataField: 'category',
-                caption: lang.DATE_NEXT_CALIBRATION_DUE
+                caption: lang.DATE_NEXT_CALIBRATION_DUE,
+                dataType : 'date'
             },
             {
                 alignment: 'center',

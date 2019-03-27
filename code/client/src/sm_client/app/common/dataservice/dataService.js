@@ -1509,6 +1509,10 @@ class DataService {
         }
     }
 
+    setAuditApproval(params) {
+        return this.doPut('audit/setApproval', params);
+    }
+
     getCaTypesListForCaGeneration(params) {
         return this.doPut('ca/getCATypesToGenerateCAFromAM', params);
     }
@@ -6920,6 +6924,25 @@ class DataService {
     
     // Trace Elem Transactions End
 
+    // SN Assignments Start
+    getSerialNumberAssignmentsQueryResult(params){
+        return this.doPut('sn/getSerialNumberAssignmentsQueryResult', params); 
+    }
+
+    // getTraceElementTransactionsAuditTrail(params){
+    //     return this.doPut('sn/getTraceElementTransactionsAuditTrail', params); 
+    // }
+
+    // updateInternalCustSerialNumRel(params){
+    //     return this.doPut('sn/updateInternalCustSerialNumRel', params); 
+    // }
+    
+    modifyKeyDataSnAssignment(params){
+        return this.doPut('sn/modifyKeyDataSnAssignment', params); 
+    }
+    
+    // SN Assignments End
+
 
     saveOrUpdateRecordToolUsages(params) {
         return this.doPut('gt/saveOrUpdateRecordToolUsages', params);
@@ -6971,6 +6994,34 @@ class DataService {
 
     updateSecondaryDmDocument(params){
         return this.doPut('dm/updateSecondaryDmDocument', params);
+    }
+
+    getSnTransactionsList(params){
+        return this.doPut('sn/getSnTransactionsList', params);
+    }
+
+    getMaintenanceDetailsHistoryList(params){
+        return this.doPut('gt/getMaintenanceDetails', params);
+    }
+
+    saveOrUpdateGtIntervalResult(params){
+        return this.doPut('gt/saveOrUpdateMaintenanceDetails', params);
+    }
+
+    lockDocument(params) {
+        return this.doPut('dm/lock', params);
+    }
+
+    unlockDocument(params, cleanup) {
+        if (cleanup) {
+            return this.doSyncPut('dm/unlockLogout', params);
+        } else {
+            return this.doPut('dm/unlock', params);
+        }
+    }
+
+    saveMultipleDmDocuments(params){
+        return this.doPut('dm/createMultipleDmDocuments', params);
     }
 
     static factory($q, $http, restService) {

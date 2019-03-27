@@ -5,11 +5,19 @@ import 'angular-ui-router';
 import 'angular-sanitize';
 import gtMasterPreventiveMaintenanceComponent from './gtMasterPreventiveMaintenance.component';
 import gtMasterPreventiveMaintenanceService from './gtMasterPreventiveMaintenance.svc';
+import maintenanceDetailsModule from '../../../gageAndTool/common/maintenanceDetails/maintenanceDetails';
 import SupplierFindForm from '../../../common/supplierFindForm/supplierFindForm';
 import procedurefindForm from '../../../common/procedureCodeFindForm/procedureCodeFindForm';
 
 let gtMasterPreventiveMaintenance = angular.module('gtMasterPreventiveMaintenance', [
+	'ui.router','dx','ngSanitize','app.common', 'grid', procedurefindForm.name, SupplierFindForm.name, maintenanceDetailsModule.name
+<<<<<<< .mine
 	'ui.router','dx','ngSanitize','app.common', 'grid', procedurefindForm.name, SupplierFindForm.name
+
+=======
+    'ui.router','dx','ngSanitize','app.common', 'grid',
+    maintenanceDetailsModule.name
+>>>>>>> .theirs
 ])
     .config(($stateProvider, $urlRouterProvider)=>{
         $urlRouterProvider.otherwise('/');

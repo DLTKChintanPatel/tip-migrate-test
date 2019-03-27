@@ -4,6 +4,7 @@ import $log from 'hlog';
 import GTMasterController from '../gtMaster.controller'
 import GridController from './../../../grid/grid.controller';
 import { getGridInstance, initGridStateStoring, getToolBarConfig, gridDoubleClick } from './../../../grid/grid.controller';
+import {openMaintenanceDetails} from '../../../gageAndTool/common/maintenanceDetails/maintenanceDetails.controller';
 import { openSupplierFindForm } from '../../../common/supplierFindForm/supplierFindForm.controller';
 import { openProcedureCodeFindForm } from '../../../common/procedureCodeFindForm/procedureCodeFindForm.controller';
 
@@ -541,7 +542,9 @@ class GTMasterPreventiveMaintenanceController extends GTMasterController {
         //Do nothing
     }
 
-    openProcedureCodeFindForm() {
+    showMaintenanceDetails(controller){
+        openMaintenanceDetails(controller, controller.domain.PrevcurrentSelectedRecord);
+    }    openProcedureCodeFindForm() {
        angular.element('#ProcedureCodeQuery').modal('show');
         openProcedureCodeFindForm(this);
     }

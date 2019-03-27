@@ -5,7 +5,8 @@
         </div>
         <div class="col-xs-4 col-md-4 col-sm-4 col-lg-4">
            
-            <button class="btn btn-md btn-primary" ng-click="vm.clearQuery()">{{vm.vari[0].MAINTENANCE_DETAILS}}</button>
+            
+            <button class="btn btn-md btn-primary" ng-click="vm.showMaintenanceDetails(vm)">{{vm.vari[0].MAINTENANCE_DETAILS}}</button>
             
         </div>
         <div class="col-xs-4 col-md-4 col-sm-4 col-lg-4">
@@ -36,5 +37,6 @@
     </div>
 </div>
 
+<maintenancedetails lang="vm.vari[0]" pagescope="vm"></maintenancedetails>
 <tipsupplierfindform lang="vm.vari[0]" pagescope="vm"></tipsupplierfindform>
 <tipprocedurecodefindform lang="vm.vari[0]" pagescope="vm"></tipprocedurecodefindform>
