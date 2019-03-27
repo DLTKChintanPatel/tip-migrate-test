@@ -1,4 +1,4 @@
-// LINT_TAG 678F392BC9BD646D14B640A3F969422F46F2D2CB1BC81DB4E72FDD1431F06077
+// LINT_TAG 695272F7521E41ACDB3E373B695CD43F6A3835F3B1720913BE5D08762B120811
 'use strict';
 import $log from 'hlog';
 import SpecificCriteriaController from '../riSpecificCriteria.controller';
@@ -763,11 +763,11 @@ class SpecificCriteriaDetailController extends SpecificCriteriaController {
         if ( this.rispecificcriteriadomain.ipSetup.reqCritApproval == "F" ) {
             critStatus = "A";
         } else {
-            if ( this.rispecificcriteriadomain.ipSetup.reqNewCritReadyAppr == "F" ) {
+            // if ( this.rispecificcriteriadomain.ipSetup.reqNewCritReadyAppr == "F" ) {
                 critStatus = "W";
-            } else {
-                critStatus = "N";
-            }
+            // } else {
+            //     critStatus = "N";
+            // }
         }
 
         return critStatus;
