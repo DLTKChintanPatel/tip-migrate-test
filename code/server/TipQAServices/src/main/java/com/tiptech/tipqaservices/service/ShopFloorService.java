@@ -1,4 +1,4 @@
-// LINT_TAG 73300E2D89F2D77DEB720436550091DA4B0106C30F3651CA0AF282B13FEE1D57
+// LINT_TAG 9D93FD55F70FBD835001CC269A6CE218A452DD4543B271021F59C4E07A5822A3
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2432,6 +2432,8 @@ public class ShopFloorService {
             cloneSpecificInstruction.setSnSpecInstructionsPk(0L);
             cloneSpecificInstruction.setRouteCode(routeCode.getRouteCode());
             cloneSpecificInstruction.setRouteNumber(routeCode.getRouteNumber());
+            ZNextId zNextIdSpecInstSn = workOrderOperationStepsDAO.getNext("SN_SPEC_INSTRUCTIONS", routeCode.getBusinessUnit(), "SPEC_INST_SN");
+            cloneSpecificInstruction.setSpecInstSn(zNextIdSpecInstSn.getNextId());
             cloneSpecificInstruction.setSpecInstRev(1L);
             cloneSpecificInstruction.setWhoModified(userInfo.getLoginId());
             cloneSpecificInstruction.setDateModified(dateUtils.getCurrentDBDate());
@@ -2452,6 +2454,8 @@ public class ShopFloorService {
             BeanUtils.copyProperties(specificInstruction, cloneSpecificInstruction);
             cloneSpecificInstruction.setSnSpecInstructionsPk(0L);
             cloneSpecificInstruction.setWorkOrder(workOrder.getWorkOrder());
+            ZNextId zNextIdSpecInstSn = workOrderOperationStepsDAO.getNext("SN_SPEC_INSTRUCTIONS", workOrder.getBusinessUnit(), "SPEC_INST_SN");
+            cloneSpecificInstruction.setSpecInstSn(zNextIdSpecInstSn.getNextId());
             cloneSpecificInstruction.setSpecInstRev(1L);
             cloneSpecificInstruction.setWhoModified(userInfo.getLoginId());
             cloneSpecificInstruction.setDateModified(dateUtils.getCurrentDBDate());
