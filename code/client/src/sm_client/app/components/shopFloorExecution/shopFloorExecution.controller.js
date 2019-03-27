@@ -1,4 +1,4 @@
-// LINT_TAG 957991E8F76F2FB61933EF74E8E291772D9440A5B7DCB58CF5E9C6E90C9D68ED
+// LINT_TAG 44432D9398B0CF84D687FA146002E452C0EFB91A756A6927BA31EA1533E08015
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -1586,7 +1586,7 @@ class ShopFloorExecutionController extends ComponentController {
     shopData() {
         //Load Tool Usage Entry Data
         if (this.domain.selectedWorkOrderData && this.domain.selectedWorkOrderData.workOrder) {
-            loadShopRecordToolsData();
+            this.loadShopRecordToolsData();
         } else {
             angular.element("#shopDataModal").modal("show");
             this.shopToolsGridData = [];
