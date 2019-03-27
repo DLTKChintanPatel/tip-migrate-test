@@ -1,4 +1,4 @@
-// LINT_TAG 7C56CCDA9FDBB18587A45A65CE91E29A1B49B5329CCF159A53104CDEFC3B071B
+// LINT_TAG DC0F4CBFFF839EC0069473ACDEB9B3C86EB6A29B87E7823E30DC18EC0FB9060A
 'use strict';
 import WorkInstructionController from '../workInstruction.controller';
 import $log from 'hlog';
@@ -173,7 +173,9 @@ class WorkInstructionSpecificInstructionsController extends WorkInstructionContr
         let record = this.domain.workInstructions.specificInstructionsHeader;
         let header = this.domain.workInstructions.header;
         return !this.objectIsEmpty(record) && (record.snSpecInstructionsPk == 0
-        || (record.routeCode == header.routeCode && record.routeNumber == header.routeNumber));
+        || (this.domain.workInstructions.queryType != 'routing')
+        || (record.routeCode == header.routeCode && record.routeNumber == header.routeNumber)
+        );
     }
 
     concatenateAllSpecificInstructions() {

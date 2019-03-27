@@ -1,4 +1,4 @@
-// LINT_TAG 1F70F71DA4C88B2B57EF0C269D939C74D10A3D4E1EB1C3DAA0E52110C3ECCA5F
+// LINT_TAG 32F4F4E6DEAF4E908C5EB73C87431CCAA8375F8DA1320CF5994BFCAE31925FEB
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -6953,6 +6953,10 @@ class DataService {
 
     getOpenWorkOrdersForRoutingScreenMassUpdate(params) {
         return this.doPut('getOpenWorkOrdersForRoutingScreenMassUpdate', params);
+    }
+    
+    massUpdateWorkInstructionForRouteCode(params) {
+        return this.doPut('massUpdateWorkInstructionForRouteCode', params);
     }
 
     static factory($q, $http, restService) {

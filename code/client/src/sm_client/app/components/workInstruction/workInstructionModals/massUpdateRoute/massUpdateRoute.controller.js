@@ -1,4 +1,4 @@
-// LINT_TAG 2D158109509572908EEED613AE2548F297D859C8DDCAB1AFD002236975B99062
+// LINT_TAG 971DB671548DCF4892592433768715314C208C68096FED4AEFFD6E5D73E57E19
 'use strict';
 import Enums from "../../../common/enums";
 import GridController, { getGridInstance } from '../../../grid/grid.controller';
@@ -198,6 +198,7 @@ class MassUpdateRouteController {
                 allowEditing: true
             }, {
                 alignment: 'center',
+                dataType: 'boolean',
                 dataField: 'updated',
                 caption: lang.UPDATED,
                 allowEditing: false
@@ -374,6 +375,35 @@ class MassUpdateRouteController {
                 row.selected = false;
             }
         });
+    }
+
+    applyUpdates() {
+        let selectedRows = this.upperGridData.filter(row => row.selected == true);
+        let params = {
+            routeCodeList: selectedRows,
+            specificInstruction: this.specificInstruction,
+            businessUnit: this.userData.businessUnit
+        };
+        this.dataService.massUpdateWorkInstructionForRouteCode(params).then(result => result.data)
+            .then(data => {
+                if(data.message) {
+                    this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
+                } else {
+                    selectedRows.forEach(row => {
+                        row.updated = true;
+                        row.selected = false;
+                    });
+                    this.applyOnce = true;
+                }
+            });
+    }
+
+    allowSelect() {
+        return this.upperGridData && this.upperGridData.length;
+    }
+
+    allowUpdate() {
+        return this.upperGridData && this.upperGridData.filter(row => row.selected == true).length;
     }
 
 }

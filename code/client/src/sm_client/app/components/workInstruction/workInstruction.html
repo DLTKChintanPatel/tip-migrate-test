@@ -64,7 +64,7 @@
                     </button> -->
                 </div>
                 <div class="row" style="margin-left: 5px;">
-                    <button class="btn btn-primary" ng-disabled="false" title="" ng-click="vm.massUpdate()">
+                    <button class="btn btn-primary" type="button" ng-disabled="!vm.massUpdateAllowed()" title="{{vm.vari[0].MASS_UPDATE}}" ng-click="vm.massUpdate()">
                         {{vm.vari[0].MASS_UPDATE}}
                     </button>
                 </div>

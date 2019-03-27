@@ -1,16 +1,12 @@
-// LINT_TAG 410B7A9CFBB292B8C13F61348218C1F9B355FFBB32AB9DBEBA94CEE3041B28A0
+// LINT_TAG FB7169341026D669781AF0CBEFC86EB92B8304D511DB862676DDBD00CD13FCD2
 'use strict';
 import $log from 'hlog';
-import ComponentController from '../components.controller';
-import { openWorkOrderFindForm } from '../common/workOrderFindForm/workOrderFindForm.controller';
-import { openRouteCodeFindForm } from '../common/routeCodeFindForm/routeCodeFindForm.controller';
 import { openPartNumberFindForm } from '../common/partNumberFindForm/partNumberFindForm.controller';
-import {
-    openMassUpdateWorkOrder
-} from './workInstructionModals/massUpdateWorkOrder/massUpdateWorkOrder.controller';
-import {
-    openMassUpdateRoute
-} from './workInstructionModals/massUpdateRoute/massUpdateRoute.controller';
+import { openRouteCodeFindForm } from '../common/routeCodeFindForm/routeCodeFindForm.controller';
+import { openWorkOrderFindForm } from '../common/workOrderFindForm/workOrderFindForm.controller';
+import ComponentController from '../components.controller';
+import { openMassUpdateRoute } from './workInstructionModals/massUpdateRoute/massUpdateRoute.controller';
+import { openMassUpdateWorkOrder } from './workInstructionModals/massUpdateWorkOrder/massUpdateWorkOrder.controller';
 
 class WorkInstructionController extends ComponentController {
     constructor ( dataService, workinstructiondomain, workInstructionService, $state, $stateParams, $q, $scope, $timeout, tcDetailService ) {
@@ -320,6 +316,33 @@ class WorkInstructionController extends ComponentController {
     routeCodeFindFormGridMultipleClickOK(data) {
         angular.element('#routeCodeQuery').modal('hide');
         openMassUpdateRoute(this, this.domain.workInstructions.specificInstructionsHeader, data);
+    }
+
+    isBlankField(field) {
+        return this.isNullOrEmpty(field) || field == undefined || field == 'N/A';
+    }
+
+    massUpdateAllowed() {
+        let flag = false;
+        if (this.$state.current.name.includes('app.workinstruction.workinstructionspecificinstructions')) {
+            if (!this.objectIsEmpty(this.domain.workInstructions.specificInstructionsHeader) &&
+                !this.domain.workInstructions.recordEdited &&
+                this.domain.accessType == 'E'
+            ) {
+                if (this.domain.workInstructions.queryType == 'workOrder' &&
+                    !this.isBlankField(this.domain.workInstructions.specificInstructionsHeader.workOrder)) {
+
+                    flag = true;
+
+                } else if (this.domain.workInstructions.queryType == 'routing' &&
+                    !this.isBlankField(this.domain.workInstructions.specificInstructionsHeader.routeCode)) {
+
+                    flag = true;
+
+                }
+            }
+        }
+        return flag;
     }
 }
 
