@@ -1,4 +1,4 @@
-// LINT_TAG 96F432A13ED837A4B3231F981E3C8A34AE768B5572ABCABFADFCCF00243E7416
+// LINT_TAG 171A0758BE1DF3BC54AF602BE73A9015EAD4E1941F3EE7AEDF032380231E6A5A
 'use strict';
 
 class chLoginIdRelationService {
@@ -57,7 +57,8 @@ class chLoginIdRelationService {
                 "caption":      lang.DATE_REVISED,
                 "allowEditing": false,
                 "cssClass":     'readonly',
-                calculateCellValue: data => this.dataService.dateToFrmtDateDetailed(data.dateModified)
+                calculateCellValue: data => this.dataService.dateToFrmtDateDetailed(data.dateModified),
+                dataType : 'date'
             },
             {
                 "alignment":    'center',

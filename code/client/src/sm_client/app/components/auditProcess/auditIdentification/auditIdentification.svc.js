@@ -1,4 +1,4 @@
-// LINT_TAG B95C549FD035A900B4C0C15FFBD73AACCC2BC10C3689D49CD967F76222DDFD1A
+// LINT_TAG 55071E9AD3145DFBA7205E373EA8663A7B99A27763D9396E51807E7632EB76CD
 'use strict';
 import $log from 'hlog';
 
@@ -79,7 +79,8 @@ class AuditIdentificationService
             }, {
                 alignment: 'center',
                 dataField: 'dateModified',
-                caption: lang.DATE_REVISED
+                caption: lang.DATE_REVISED,
+                dataType : 'date'
             }, {
                 alignment: 'center',
                 dataField: 'businessUnit',
@@ -116,7 +117,8 @@ class AuditIdentificationService
             }, {
                 alignment: 'center',
                 dataField: 'dateModified',
-                caption: lang.DATE_REVISED
+                caption: lang.DATE_REVISED,
+                dataType : 'date'
             }, {
                 alignment: 'center',
                 dataField: 'businessUnit',
@@ -153,7 +155,8 @@ class AuditIdentificationService
             }, {
                 alignment: 'center',
                 dataField: 'dateModified',
-                caption: lang.DATE_REVISED
+                caption: lang.DATE_REVISED,
+                dataType : 'date'
             }, {
                 alignment: 'center',
                 dataField: 'businessUnit',
@@ -190,7 +193,8 @@ class AuditIdentificationService
             }, {
                 alignment: 'center',
                 dataField: 'dateModified',
-                caption: lang.DATE_REVISED
+                caption: lang.DATE_REVISED,
+                dataType : 'date'
             }, {
                 alignment: 'center',
                 dataField: 'businessUnit',

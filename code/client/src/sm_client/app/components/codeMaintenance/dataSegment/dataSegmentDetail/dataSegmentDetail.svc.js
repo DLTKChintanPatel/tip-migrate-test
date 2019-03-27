@@ -1,4 +1,4 @@
-// LINT_TAG C3D2393F2BF374BEB0F8DF014153777A2C7771E0E54A8AF85A1BF995E4615DB8
+// LINT_TAG FC18A96ACCA0543F77C08C08C4AD920DD7B15BCC71CDE87CA1E9D3F5640EE958
 'use strict';
 
 class dataSegmentDetailService {
@@ -48,7 +48,8 @@ class dataSegmentDetailService {
             {            
                 alignment: 'center',
                 dataField: 'dateModified',
-                caption: lang.DATE_MODIFIED
+                caption: lang.DATE_MODIFIED,
+                dataType : 'date'
             },
             {            
                 alignment: 'center',

@@ -1,4 +1,4 @@
-// LINT_TAG A3EED41B746D8E8E5A87862243774AA2F4C055FAC73FA807910CEBA7ECE609D
+// LINT_TAG 4D9201E60DF18221BA05F51AF12BC69BE441049FEECE0DB40F633CF7F76DC641
 'use strict';
 import $log from 'hlog';
 
@@ -202,7 +202,8 @@ class AuditResultService
                 alignment: 'center',
                 dataField: 'amResult.revisionDate',
                 caption: lang.DATE_REVISED,
-                visible: false
+                visible: false,
+                dataType : 'date'
             },
             {
                 allowEditing: false,

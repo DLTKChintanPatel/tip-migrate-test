@@ -1,4 +1,4 @@
-// LINT_TAG EBB36B090DE363E3B169782185CE2489EB70A0768BCB978D4F37F2D43B00DCA5
+// LINT_TAG 987F22792E1BC3238C3C5890EF2FCA705A1A796F4F3AF16AF49A8D2D3B62D1
 'use strict';
 
 class currentBusinessUnitService {
@@ -157,7 +157,8 @@ class currentBusinessUnitService {
                 caption: lang.DATE_REVISED,
                 calculateCellValue: function (data) {
                     return self.dateToFrmtDate(data.dateRevised);
-                }
+                },
+                dataType : 'date'
             },
             {            
                 alignment: 'center',

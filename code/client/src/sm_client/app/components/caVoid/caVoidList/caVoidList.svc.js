@@ -1,4 +1,4 @@
-// LINT_TAG 3EB51B99FA1171BF9FDA316BE4DD52DC8ED57A3BF622453824ADAD5027040F36
+// LINT_TAG 761C661BCDF53049E752357DA4FD6A149FA356F8C59918DC4C3C263DCA85ED20
 'use strict';
 
 class CaVoidListService {
@@ -86,7 +86,8 @@ class CaVoidListService {
             {
                 alignment: 'center',
                 dataField: 'caDateCreat',
-                caption: lang.DATE_CREATED
+                caption: lang.DATE_CREATED,
+                dataType : 'date'
             },
             {
                 alignment: 'center',
@@ -121,17 +122,20 @@ class CaVoidListService {
             {
                 alignment: 'center',
                 dataField: 'customerDueDate',
-                caption: lang.DATE_RESPONSE_DUE
+                caption: lang.DATE_RESPONSE_DUE,
+                dataType : 'date'
             },
             {
                 alignment: 'center',
                 dataField: 'caDateEff',
-                caption: lang.DATE_EFFECTIVE
+                caption: lang.DATE_EFFECTIVE,
+                dataType : 'date'
             },
             {
                 alignment: 'center',
                 dataField: 'caFlwActionDue',
-                caption: lang.DATE_ACTION_DUE
+                caption: lang.DATE_ACTION_DUE,
+                dataType : 'date'
             },
             {
                 alignment: 'center',
@@ -211,7 +215,8 @@ class CaVoidListService {
             {
                 alignment: 'center',
                 dataField: 'caFlwDate',
-                caption: lang.DATE_VERIFIED
+                caption: lang.DATE_VERIFIED,
+                dataType : 'date'
             },
             {
                 alignment: 'center',
@@ -221,7 +226,8 @@ class CaVoidListService {
             {
                 alignment: 'center',
                 dataField: 'caExtension',
-                caption: lang.DATE_EXTENDED
+                caption: lang.DATE_EXTENDED,
+                dataType : 'date'
             },
             {
                 alignment: 'center',
@@ -266,7 +272,8 @@ class CaVoidListService {
             {
                 alignment: 'center',
                 dataField: 'dateModified',
-                caption: lang.DATE_REVISED
+                caption: lang.DATE_REVISED,
+                dataType : 'date'
             },
         ];
 
