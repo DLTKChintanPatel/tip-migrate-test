@@ -1,4 +1,4 @@
-// LINT_TAG 3D8FEABDB35F07D5F01ED55825BBB15131557E05D9A76E89D7CD8AD2ED6B4BD6
+// LINT_TAG 74331282D770CA791A7ECE19E720ABF396685605E2E7121DCE3DC64D592FD12F
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GWorkOrderOperationSteps;
@@ -1301,7 +1301,7 @@ public class WorkOrderDAO extends BaseDAO {
         sb.append(" FROM SN_BOM_UPPER \n ");
         sb.append("   WHERE     (WORK_ORDER = :workOrder) \n ");
         sb.append("  AND (UL_PART_NUMBER = :partNumber) \n ");
-        sb.append("  AND (UL_PART_REV = 'A') \n ");
+        //sb.append("  AND (UL_PART_REV = 'A') \n ");
         sb.append("  AND (BUSINESS_UNIT = :businessUnit) \n ");
         sb.append("  AND (R_STATUS = 'A')) \n ");
         sb.append("  AND UL_REV IN \n ");
@@ -1309,7 +1309,7 @@ public class WorkOrderDAO extends BaseDAO {
         sb.append("  FROM SN_BOM_UPPER \n ");
         sb.append("  WHERE     (WORK_ORDER = :workOrder) \n ");
         sb.append("  AND (UL_PART_NUMBER = :partNumber) \n ");
-        sb.append("  AND (UL_PART_REV = 'A') \n ");
+        //sb.append("  AND (UL_PART_REV = 'A') \n ");
         sb.append("  AND (BUSINESS_UNIT = :businessUnit) \n ");
         sb.append("  AND (R_STATUS = 'A')) \n ");
         sb.append("  ORDER BY LL_ORDER \n ");
@@ -1384,12 +1384,12 @@ public class WorkOrderDAO extends BaseDAO {
         query.executeUpdate();
     }
     
-    public GWorkOrderType getWorkOrderType(String workOrderType, List<String> businessUnits) {
+    public GWorkOrderType getWorkOrderType(String workOrderType, String businessUnits) {
         Session session = sessionFactory.getCurrentSession();
         
         Criteria cr = session.createCriteria(GWorkOrderType.class);
         cr.add(Restrictions.eq("workOrderType", workOrderType));
-        cr.add(Restrictions.in("businessUnit", businessUnits));
+        cr.add(Restrictions.eq("businessUnit", businessUnits));
         
         return (GWorkOrderType) cr.uniqueResult();
     }

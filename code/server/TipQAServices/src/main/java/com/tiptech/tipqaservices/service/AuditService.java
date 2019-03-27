@@ -1,4 +1,4 @@
-// LINT_TAG 8B4D4E5FA7C4E473A899D1511517CAD52F0346B5FFDC4993C91B63E83344160D
+// LINT_TAG 29E5C6230FE308575A3E2F2B84A195332D2B7BC108FB5C15B8A22ABE4046AE7
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -165,6 +165,8 @@ import com.tiptech.tipqadatamodel.dto.UpdateAmTypeToCaTypeRequestDTO;
 import com.tiptech.tipqadatamodel.dto.UpdateAmTypeToCommCritRequestDTO;
 import com.tiptech.tipqadatamodel.dto.ViewableAuditTypeListRequestDTO;
 import com.tiptech.tipqadatamodel.util.StringHelper;
+import com.tiptech.tipqaservices.dto.AmApprovalRequestDTO;
+import com.tiptech.tipqaservices.dto.AmApprovalResponseDTO;
 import com.tiptech.tipqaservices.dto.AmEscalationListRequestDTO;
 import com.tiptech.tipqaservices.dto.AmEscalationListResponseDTO;
 import com.tiptech.tipqaservices.dto.AmEscalationRequestDTO;
@@ -184,6 +186,7 @@ import com.tiptech.tipqaservices.dto.AmPassFailCodeSaveRequestDTO;
 import com.tiptech.tipqaservices.dto.AmPassFailCodeSaveResponseDTO;
 import com.tiptech.tipqaservices.dto.AmPassFailCodesRequestDTO;
 import com.tiptech.tipqaservices.dto.AmPassFailCodesResponseDTO;
+import com.tiptech.tipqaservices.dto.AmPwadminDTO;
 import com.tiptech.tipqaservices.dto.SuccessDTO;
 import com.tiptech.tipqaservices.util.DebugUtility;
 import com.tiptech.tipqaservices.util.NextDateInRange;
@@ -2469,23 +2472,33 @@ public class AuditService {
         return response;
     }
     
-    public AmPwadmin getAmPwadmin() throws Exception{
-        AmPwadmin amPwAdmin = securityDAO.getPwadmin(userInfo.getSecurityGroups(), userInfo.getBusinessUnit(), AmPwadmin.class);
-        return amPwAdmin;
-    }
-    public AmReverseAuditResponseDTO reverseAudit(AmReverseAuditRequestDTO request) throws Exception{
+    public AmPwadminDTO getAmPwadmin() throws Exception{
+        AmPwadminDTO response = new AmPwadminDTO();
         
-        AmRecord amRecord = auditDAO.getAmRecord(request.getAmsn(), request.getBusinessUnit());
+        AmPwadmin amPwAdmin = securityDAO.getPwadmin(userInfo.getSecurityGroups(), userInfo.getBusinessUnit(), AmPwadmin.class);
+        
+        response.setPwadmin(amPwAdmin);
+        return response;
+    }
+    
+    
+    @Transactional
+    public AmReverseAuditResponseDTO reverseAudit(AmReverseAuditRequestDTO request) throws Exception{
+        AmReverseAuditResponseDTO response = new AmReverseAuditResponseDTO();
+        
+        Session session = sessionFactory.getCurrentSession();
+        
+        AmRecord amRecord = auditDAO.getAmRecord(session, request.getAmsn(), request.getBusinessUnit());
         
         switch (amRecord.getAuditStatus()){
             case "C":
                 amRecord.setDateCompleted(null);
                 amRecord.setAuditStatus("S");
                 amRecord.setInspBy(null);
-                amRecord.setWhoModified(request.getLoginId());
-                amRecord.setDateModified(dateUtils.getCurrentDBDate());
+                amRecord.setWhoModified(userInfo.getLoginId());
+                amRecord.setDateModified(utilDAO.getDBCurrentDate(session));
                 amRecord.setRevision(amRecord.getRevision() + 1);
-                amRecord.setEscsn((auditDAO.maxEscsn(request.getAmsn(), request.getBusinessUnit()) + 1));
+                amRecord.setEscsn((auditDAO.maxEscsn(session, request.getAmsn(), request.getBusinessUnit()) + 1));
                 
                 if(request.isClearReview()){
                     amRecord.setAuditApproved("F");
@@ -2493,7 +2506,7 @@ public class AuditService {
                     amRecord.setWhoApproved(null);
                 }
                 
-                auditDAO.updateAmRecord(amRecord, false);
+                auditDAO.updateAmRecord(session, amRecord, false);
                 
                 break;
             case "S":
@@ -2505,23 +2518,28 @@ public class AuditService {
                 amRecord.setTotalPosWeighted(BigDecimal.ZERO);
                 amRecord.setPcntPassed(BigDecimal.ZERO);
                 amRecord.setStartedBy(null);
-                amRecord.setDateModified(dateUtils.getCurrentDBDate());
+                amRecord.setDateModified(utilDAO.getDBCurrentDate(session));
+                amRecord.setWhoModified(userInfo.getLoginId());
                 amRecord.setRevision(1);
-                amRecord.setEscsn((auditDAO.maxEscsn(request.getAmsn(), request.getBusinessUnit()) + 1));
+                amRecord.setEscsn((auditDAO.maxEscsn(session, request.getAmsn(), request.getBusinessUnit()) + 1));
                 
-                auditDAO.deleteAmRecordHistory(request.getAmsn(), request.getBusinessUnit());
-                auditDAO.deleteAmResult(request.getAmsn(), request.getBusinessUnit());
-                auditDAO.deleteAmResultHistory(request.getAmsn(), request.getBusinessUnit());
+                amRecord.setAuditApproved("F");
+                amRecord.setWhoApproved(null);
+                amRecord.setDateApproved(null);
+                
+                auditDAO.deleteAmRecordHistory(session, request.getAmsn(), request.getBusinessUnit());
+                auditDAO.deleteAmResult(session, request.getAmsn(), request.getBusinessUnit());
+                auditDAO.deleteAmResultHistory(session, request.getAmsn(), request.getBusinessUnit());
 
-                auditDAO.updateAmRecord(amRecord, false);
+                auditDAO.updateAmRecord(session, amRecord, false);
                 
                 break;
             default:
-                break;
+                response.setMessage("STATUS_NOT_BE_REVERSED");
+                return response;
         }
         
-        AmReverseAuditResponseDTO response = new AmReverseAuditResponseDTO();
-        response.setAmRecord(auditDAO.getAmRecord(request.getAmsn(), request.getBusinessUnit()));
+        response.setAmRecord(amRecord);
         
         return response;
     }
@@ -3109,6 +3127,52 @@ public class AuditService {
         boolean res = auditDAO.updateAmRecord(session, rec, false);
         
         response.setSuccess(res);
+        
+        return response;
+    }
+    
+    @Transactional
+    public AmApprovalResponseDTO setAuditApproval(AmApprovalRequestDTO req) throws Exception {
+        AmApprovalResponseDTO response = new AmApprovalResponseDTO();
+        
+        Session session = sessionFactory.getCurrentSession();
+        
+        AmRecord rec = auditDAO.getAmRecord(session, req.getAmsn(), req.getBusinessUnit());
+        
+        if (rec == null) {
+            response.setMessage("RECORD_NOT_FOUND");
+            return response;
+        }
+        
+        Date now = utilDAO.getDBCurrentDate(session);
+        
+        rec.setWhoModified(userInfo.getLoginId());
+        rec.setDateModified(now);
+        rec.setRevision(rec.getRevision() + 1);
+        
+        rec.setAuditApproved(req.getAuditApproved());
+        
+        if("T".equals(req.getAuditApproved())) {
+            String who = req.getWhoApproved();
+            if(StringUtils.isEmpty(who)) {
+                who = userInfo.getLoginId();
+            }
+            rec.setWhoApproved(who);
+            rec.setDateApproved(now);
+        } else {
+            rec.setWhoApproved(null);
+            rec.setDateApproved(null);
+        }
+        
+        auditDAO.updateAmRecord(session, rec, false);
+        
+        response.setAmsn(rec.getAmsn());
+        response.setBusinessUnit(rec.getBusinessUnit());
+        response.setAuditApproved(rec.getAuditApproved());
+        response.setWhoApproved(rec.getWhoApproved());
+        response.setDateApproved(rec.getDateApproved());
+        response.setWhoModified(rec.getWhoModified());
+        response.setDateModified(rec.getDateModified());
         
         return response;
     }

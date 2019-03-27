@@ -25,7 +25,7 @@
                 <comment>User row is revised by</comment>
             </column>
         </property>
-        <property name="revisionDate" type="date">
+        <property name="revisionDate" type="timestamp">
             <column name="REVISION_DATE" length="7">
                 <comment>Date on which row was revised</comment>
             </column>

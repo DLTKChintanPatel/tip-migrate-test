@@ -1,4 +1,4 @@
-// LINT_TAG 5399DB7E7E4CCA5DD26D45157BDE492379D03C9874F1009A79DE9863386D51CD
+// LINT_TAG 955244238656D705B1565B0E175FD75B75827105882ADF99522DD2BDB3A21968
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -68,6 +68,7 @@ import com.tiptech.tipqadatamodel.dto.DmApprRequestDTO;
 import com.tiptech.tipqadatamodel.dto.DmChildDocsRequestDTO;
 import com.tiptech.tipqadatamodel.dto.DmChildDocsResponseDTO;
 import com.tiptech.tipqadatamodel.dto.DmCreateAttachmentDTO;
+import com.tiptech.tipqadatamodel.dto.DmCreateMultipleResponseDTO;
 import com.tiptech.tipqadatamodel.dto.DmCreateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.DmCustomersDTO;
 import com.tiptech.tipqadatamodel.dto.DmDocumentHistoryResponseDTO;
@@ -119,6 +120,7 @@ import com.tiptech.tipqaservices.dto.GetDmEscalationListRequestDTO;
 import com.tiptech.tipqaservices.dto.GetDmEscalationListResponseDTO;
 import com.tiptech.tipqaservices.dto.ReassignDmRequestDTO;
 import com.tiptech.tipqaservices.dto.ReassignDmResponseDTO;
+import com.tiptech.tipqaservices.dto.RecordLockingResponseDTO;
 import com.tiptech.tipqaservices.dto.ResultDTO;
 import com.tiptech.tipqaservices.dto.UpdateDmEscalationRequestDTO;
 import com.tiptech.tipqaservices.dto.UpdateDmEscalationResponseDTO;
@@ -237,6 +239,9 @@ public class DMDocumentService {
     
     @Autowired
     private NonconformanceDAO nonconformanceDAO;
+    
+    @Autowired
+    private RecordLockingService recordLockingService;
         
     public List<DmDocumentResultDTO> getDmDocumentList ( DMDocumentQueryRequestDTO req ) throws Exception {
 
@@ -773,6 +778,13 @@ public class DMDocumentService {
             }
             getNcRecordForDm(saveDocument);
             response.setDmDocument(saveDocument);
+            
+            //lock new record
+            RecordLockingResponseDTO lockResponse = recordLockingService.lockRecord(saveDocument.getDmsn(), "DM", userInfo.getLoginId(), saveDocument.getBusinessUnit(), false);
+            if (!lockResponse.isSuccess()) {
+                response.setMessage(lockResponse.getMessage());
+                response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
+            }
         } else {
             PropertyHelper.copyProperties(req, saveDocument);
             saveDocument.setRevision(dmDocument !=null ? (dmDocument.getRevision()+1) : req.getRevision());
@@ -818,7 +830,7 @@ public class DMDocumentService {
             }
         }      
         List<DmDocumentToKeyword> keyword = dmDocumentDAO.getDmDocumentToKeywordList(saveDocument.getBusinessUnit(), saveDocument.getDmsn());
-        response.setDmDocumentToKeywordList(keyword);
+        response.setDmDocumentToKeywordList(keyword);               
         return response;
     }
         
@@ -882,14 +894,14 @@ public class DMDocumentService {
     }
      
      //still have to figure out what to return when creating multiple
-     public BaseDTO createMultipleDmDocuments(DmCreateRequestDTO req) throws Exception, Throwable {
-        BaseDTO response = new BaseDTO();
+     public DmCreateMultipleResponseDTO createMultipleDmDocuments(DmCreateRequestDTO req) throws Exception, Throwable {
+        DmCreateMultipleResponseDTO response = new DmCreateMultipleResponseDTO();
         List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit());
         DmType dmType = dmDocumentDAO.getDmType(req.getDmType(), businessUnits);
         for(DmCreateAttachmentDTO temp : req.getAttachmentList()){
             DmDocument saveDocument = new DmDocument( "F", "F", "F", 0L, 0L, 0L, temp.getBusinessUnit(), "F", 0L, 
                     0L, 0L, 0L, "F", req.getDocRev(), "F", "F", "F", "F", "F", "T", 1L, "F", "F", "F", "WE", req.getDmType(), 
-                    req.getDocumentRevision(), temp.getDocAuthor(), temp.getOwner() );
+                    req.getDocumentRevision(), userInfo.getLoginId(), temp.getOwner(), temp.getDocAuthor() );
             if(dmType.getAutoFillTitle().equals("T")){
                 saveDocument.setDocTitle(temp.getFilename());
             }
@@ -912,6 +924,7 @@ public class DMDocumentService {
                     //response.setDmApprGroup(processResponse.getDmApprGroup());
                 }
             }
+            response.addDocumentList(saveDocument);
         }
         return response;
      }
@@ -1748,7 +1761,7 @@ public class DMDocumentService {
         return response;
     }
     
-    public DmRecordGetResponseDTO getDmRecord(DmRecordGetRequestDTO req) {
+    public DmRecordGetResponseDTO getDmRecord(DmRecordGetRequestDTO req) throws Exception {
         DmRecordGetResponseDTO response = new DmRecordGetResponseDTO();
         List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit());
         DmDocument dmRecord = new DmDocument();
@@ -1782,6 +1795,16 @@ public class DMDocumentService {
         response.setDmNotoficationsList(dmNotoficationsList);
         response.setHistory(history);
         response.setKeyword(keyword);
+        
+        //Do not lock if Dm is readonly
+        if(req.isLockRecord()){
+            RecordLockingResponseDTO lockResponse = recordLockingService.lockRecord(req.getDmsn(), "DM", req.getLoginId(), req.getBusinessUnit(), false);
+            if (!lockResponse.isSuccess()) {
+                response.setMessage(lockResponse.getMessage());
+                response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
+            }
+        }
+        
         
         return response;
     }

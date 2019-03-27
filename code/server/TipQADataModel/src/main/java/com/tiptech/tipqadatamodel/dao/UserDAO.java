@@ -380,6 +380,7 @@ public class UserDAO extends BaseDAO {
             "LEFT JOIN G_SKILLS_TO_EMP\n" +
             "ON G_OPERATION_TO_SKILL.SKILL_LEVEL    = G_SKILLS_TO_EMP.SKILL_LEVEL\n" +
             "AND G_OPERATION_TO_SKILL.BUSINESS_UNIT = G_SKILLS_TO_EMP.BUSINESS_UNIT\n" +
+            "AND G_SKILLS_TO_EMP.R_STATUS  = 'A' "+
             "AND G_SKILLS_TO_EMP.LOGINID            = :loginId \n" +
             "LEFT JOIN G_INSP_SKILL_LEVEL\n" +
             "ON G_OPERATION_TO_SKILL.SKILL_LEVEL      = G_INSP_SKILL_LEVEL.SKILL_LEVEL\n" +
