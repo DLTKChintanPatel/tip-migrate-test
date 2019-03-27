@@ -68,6 +68,7 @@ import com.tiptech.tipqadatamodel.dto.DmApprRequestDTO;
 import com.tiptech.tipqadatamodel.dto.DmChildDocsRequestDTO;
 import com.tiptech.tipqadatamodel.dto.DmChildDocsResponseDTO;
 import com.tiptech.tipqadatamodel.dto.DmCreateAttachmentDTO;
+import com.tiptech.tipqadatamodel.dto.DmCreateMultipleResponseDTO;
 import com.tiptech.tipqadatamodel.dto.DmCreateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.DmCustomersDTO;
 import com.tiptech.tipqadatamodel.dto.DmDocumentHistoryResponseDTO;
@@ -893,14 +894,14 @@ public class DMDocumentService {
     }
      
      //still have to figure out what to return when creating multiple
-     public BaseDTO createMultipleDmDocuments(DmCreateRequestDTO req) throws Exception, Throwable {
-        BaseDTO response = new BaseDTO();
+     public DmCreateMultipleResponseDTO createMultipleDmDocuments(DmCreateRequestDTO req) throws Exception, Throwable {
+        DmCreateMultipleResponseDTO response = new DmCreateMultipleResponseDTO();
         List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit());
         DmType dmType = dmDocumentDAO.getDmType(req.getDmType(), businessUnits);
         for(DmCreateAttachmentDTO temp : req.getAttachmentList()){
             DmDocument saveDocument = new DmDocument( "F", "F", "F", 0L, 0L, 0L, temp.getBusinessUnit(), "F", 0L, 
                     0L, 0L, 0L, "F", req.getDocRev(), "F", "F", "F", "F", "F", "T", 1L, "F", "F", "F", "WE", req.getDmType(), 
-                    req.getDocumentRevision(), temp.getDocAuthor(), temp.getOwner() );
+                    req.getDocumentRevision(), userInfo.getLoginId(), temp.getOwner(), temp.getDocAuthor() );
             if(dmType.getAutoFillTitle().equals("T")){
                 saveDocument.setDocTitle(temp.getFilename());
             }
@@ -923,6 +924,7 @@ public class DMDocumentService {
                     //response.setDmApprGroup(processResponse.getDmApprGroup());
                 }
             }
+            response.addDocumentList(saveDocument);
         }
         return response;
      }
