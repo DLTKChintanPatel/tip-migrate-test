@@ -1,4 +1,4 @@
-// LINT_TAG A5AAAD5919F7793B00708AE9AAA65E61CC705376C96D571DCAADCB989B1A85B5
+// LINT_TAG 36B9B1B76728CCAD6BE1A102D47BB58E45E2891FF39648FFBD0BB26C399961D9
 'use strict';
 import $log from 'hlog';
 import TmPersonnelToSkillRelController from '../tmPersonnelToSkillRelation.controller';
@@ -18,7 +18,9 @@ class TmPersonnelToSkillRelListController extends TmPersonnelToSkillRelControlle
         this.parentScope = $scope.$parent.$parent.vm;
         this.userData = this.dataService.getUser().getUserData();
         this.dataService = dataService
-
+        if($stateParams && $stateParams.accessType){
+            this.domain.accessType = $stateParams.accessType
+        }
         this.tmPersonnelToSkillRelationListGridContainer = this.enums.TM_PERSONNEL_TO_SKILL_REL_GRID_CONTAINER;
         this.tmPersonnelToSkillRelationListGenericName = this.enums.TM_PERSONNEL_TO_SKILL_REL_LIST_GENERIC_NAME;
         this.tmPersonnelToSkillRelationList = []
