@@ -6981,6 +6981,18 @@ class DataService {
         return this.doPut('gt/saveOrUpdateMaintenanceDetails', params);
     }
 
+    lockDocument(params) {
+        return this.doPut('dm/lock', params);
+    }
+
+    unlockDocument(params, cleanup) {
+        if (cleanup) {
+            return this.doSyncPut('dm/unlockLogout', params);
+        } else {
+            return this.doPut('dm/unlock', params);
+        }
+    }
+
     static factory($q, $http, restService) {
         // http://www.sitepoint.com/writing-angularjs-apps-using-es6/
         return new DataService($q, $http, restService);
