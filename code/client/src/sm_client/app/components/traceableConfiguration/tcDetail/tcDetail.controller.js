@@ -1,4 +1,4 @@
-// LINT_TAG 836D5F138260A5328A20A4E078E881C642F6C3058E0099CB7A47C974FB135691
+// LINT_TAG C025547ECDE28BB67B7982E26FE3A81EF2E5CED60C8BAAD180CD23DB0F412296
 'use strict';
 import $log from 'hlog';
 import TraceableConfigurationController from '../traceableConfiguration.controller';
@@ -122,7 +122,7 @@ class TcDetailController extends TraceableConfigurationController {
             //      this.tcdomain.externalDomain.currentOperationInfo.operation.limitConfigAccess = 'T';
             //      this.domain.snPwadmin.allowLimitOpcodeConfigs = 'T';
 
-            if ( this.tcdomain.externalDomain.currentOperationInfo.operation.limitConfigAccess == 'F' || ( ( this.tcdomain.externalDomain.currentOperationInfo.operation.limitConfigAccess == 'T' ) && ( this.domain.snPwadmin.allowLimitOpcodeConfigs == 'T' ) ) ) {
+            if ( this.tcdomain.externalDomain.currentOperationInfo.operation && this.tcdomain.externalDomain.currentOperationInfo.operation.limitConfigAccess == 'F' || ( (this.tcdomain.externalDomain.currentOperationInfo.operation) && ( this.tcdomain.externalDomain.currentOperationInfo.operation.limitConfigAccess == 'T' ) && ( this.domain.snPwadmin.allowLimitOpcodeConfigs == 'T' ) ) ) {
                 console.log( 'view a Traceable Configuration record' );
             } else {
                 console.log( "user can't view a Traceable Configuration record" );
