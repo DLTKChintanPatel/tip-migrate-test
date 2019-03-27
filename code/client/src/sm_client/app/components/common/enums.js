@@ -170,7 +170,9 @@ class Enums {
         this.TRACE_ELEMENT_TRANS_HISTORY_LIST_GENERIC_NAME = "traceElementTransHistoryListGenericName";
         this.SN_SERIAL_ASSIGNS_LIST_GRID_CONTAINER = "serialNumberAssignmentsListGridContainer";
         this.SN_SERIAL_ASSIGNS_LIST_GENERIC_NAME = "serialNumberAssignmentsListGenericName";
-
+        this.SN_SERIAL_ASSIGNS_HIST_LIST_GRID_CONTAINER = "serialNumberAssignmentsHistListGridContainer";
+        this.SN_SERIAL_ASSIGNS_HIST_LIST_GENERIC_NAME = "serialNumberAssignmentsHistListGenericName";
+        
         this.GT_TOOL_USAGE_LIST_GRID_CONTAINER = 'gtToolUsageListGridContainer';
         this.GT_TOOL_USAGE_LIST_GENERIC_NAME = 'gtToolUsageList';
 

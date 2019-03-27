@@ -57,12 +57,12 @@ class traceableElementTransactionsListService {
                  alignment: 'center',
                  dataField: 'operator',
                  caption: lang.OPERATOR,
-                 cellTemplate: (container, options) => {
-                     if(options.data.operator) {
-                         container.append(`${options.data.operator} `);
-                         container.append($compile(`<i class="glyphicon glyphicon-info-sign show-pointer" ng-click="vm.drilldownOperator(${options.rowIndex})"></i>`)($scope));
-                     }
-                 }
+                //  cellTemplate: (container, options) => {
+                //      if(options.data.operator) {
+                //          container.append(`${options.data.operator} `);
+                //          container.append($compile(`<i class="glyphicon glyphicon-info-sign show-pointer" ng-click="vm.drilldownOperator(${options.rowIndex})"></i>`)($scope));
+                //      }
+                //  }
              },
              {
                  alignment: 'center',
@@ -84,12 +84,12 @@ class traceableElementTransactionsListService {
                  alignment: 'center',
                  dataField: 'whoModified',
                  caption: lang.REVISED_BY,
-                 cellTemplate: (container, options) => {
-                     if(options.data.whoModified) {
-                         container.append(`${options.data.whoModified} `);
-                         container.append($compile(`<i class="glyphicon glyphicon-info-sign show-pointer" ng-click="vm.drilldownRevisedBy(${options.rowIndex})"></i>`)($scope));
-                     }
-                 }
+                //  cellTemplate: (container, options) => {
+                //      if(options.data.whoModified) {
+                //          container.append(`${options.data.whoModified} `);
+                //          container.append($compile(`<i class="glyphicon glyphicon-info-sign show-pointer" ng-click="vm.drilldownRevisedBy(${options.rowIndex})"></i>`)($scope));
+                //      }
+                //  }
              },
              {
                  alignment: 'center',
@@ -121,12 +121,12 @@ class traceableElementTransactionsListService {
                  alignment: 'center',
                  dataField: 'operresp',
                  caption: lang.OPERATOR_RESPONSIBLE,
-                 cellTemplate: (container, options) => {
-                     if(options.data.operresp) {
-                         container.append(`${options.data.operresp} `);
-                         container.append($compile(`<i class="glyphicon glyphicon-info-sign show-pointer" ng-click="vm.drilldownOperatorResponsible(${options.rowIndex})"></i>`)($scope));
-                     }
-                 }
+                //  cellTemplate: (container, options) => {
+                //      if(options.data.operresp) {
+                //          container.append(`${options.data.operresp} `);
+                //          container.append($compile(`<i class="glyphicon glyphicon-info-sign show-pointer" ng-click="vm.drilldownOperatorResponsible(${options.rowIndex})"></i>`)($scope));
+                //      }
+                //  }
              },
              {
                  alignment: 'center',
