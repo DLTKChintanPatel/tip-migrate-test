@@ -13,12 +13,15 @@ import locationFindForm from '../../../../common/locationFindForm/locationFindFo
 import projectFindForm from '../../../../common/projectFindForm/projectFindForm';
 import contractFindForm from '../../../../common/contractFindForm/contractFindForm';
 import customerFindForm from '../../../../common/customerFindForm/customerFindForm';
+import partNumberFindForm from '../../../../common/partNumberFindForm/partNumberFindForm';
+import workOrderFindForm from '../../../../common/workOrderFindForm/workOrderFindForm';
 
 
 let serialNumAssignmentsFormView = angular.module('serialNumAssignmentsFormView', [
     'ui.router','dx','ngSanitize','app.common', 
     'grid',
-    'locationfindform','projectfindform','contractfindform','customerfindform'
+    'locationfindform','projectfindform','contractfindform','customerfindform',
+    'partnumberfindform','workorderfindform',
 ])
     .config(($stateProvider, $urlRouterProvider)=>{
         $urlRouterProvider.otherwise('/');

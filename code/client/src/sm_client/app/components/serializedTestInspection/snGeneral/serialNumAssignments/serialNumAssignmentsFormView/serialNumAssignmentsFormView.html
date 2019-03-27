@@ -15,15 +15,15 @@
                     <label class="wrap-lablel" style="width:170px;float: right" ng-attr-title="{{vm.vari[0].INTERNAL_SERIAL_NUMBER}}">{{vm.vari[0].INTERNAL_SERIAL_NUMBER}}</label>
                 </div>
                 <div class="col-md-6 col-sm-6 ">
-                    <input type="text" class="form-control"  ng-model="vm.domain.selectedListRow.serialnum" readonly>
+                    <input type="text" class="form-control"  ng-model="vm.domain.selectedListRow.serialnum" ng-disabled="vm.domain.accessType != 'E' || vm.domain.selectedListRow.gserialAssignPk > 0">
                 </div>
             </div>
             <div class="row margin-btn-rows">
                 <div class="col-md-4 col-sm-6">
                     <label class="wrap-lablel" style="width:170px;float: right" ng-attr-title="{{vm.vari[0].PART_NUMBER}}">{{vm.vari[0].PART_NUMBER}}</label>
                 </div>
-                <div class="col-md-6 col-sm-6">
-                    <input type="text" class="form-control"  ng-model="vm.domain.selectedListRow.partNumber" readonly>
+                <div class="col-md-6 col-sm-6 has-feedback">
+                    <input type="text" class="form-control"  ng-model="vm.domain.selectedListRow.partNumber" ng-disabled="vm.domain.accessType != 'E' || vm.domain.selectedListRow.gserialAssignPk > 0" ng-blur=""><span ng-click="!vm.isSerialNumAssignmentsViewOnly() && vm.domain.selectedListRow.gserialAssignPk == 0 && vm.openPartNumberFindFormModal() " style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                 </div>
             </div>
             <div class="row margin-btn-rows">
@@ -38,8 +38,8 @@
                 <div class="col-md-4 col-sm-6">
                     <label class="wrap-lablel" style="width:170px;float: right" ng-attr-title="{{vm.vari[0].WORK_ORDER}}">{{vm.vari[0].WORK_ORDER}}</label>
                 </div>
-                <div class="col-md-3 col-sm-6">
-                    <input type="text" class="form-control"  ng-model="vm.domain.selectedListRow.workOrder" readonly>
+                <div class="col-md-3 col-sm-6 has-feedback">
+                    <input type="text" class="form-control"  ng-model="vm.domain.selectedListRow.workOrder" ng-disabled="vm.domain.accessType != 'E' || vm.domain.selectedListRow.gserialAssignPk > 0"><span ng-click="!vm.isSerialNumAssignmentsViewOnly() && vm.domain.selectedListRow.gserialAssignPk == 0 && vm.openWorkOrderFindFormModal()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                 </div>
             </div>
             <div class="row">

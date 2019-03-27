@@ -6920,6 +6920,25 @@ class DataService {
     
     // Trace Elem Transactions End
 
+    // SN Assignments Start
+    getSerialNumberAssignmentsQueryResult(params){
+        return this.doPut('sn/getSerialNumberAssignmentsQueryResult', params); 
+    }
+
+    // getTraceElementTransactionsAuditTrail(params){
+    //     return this.doPut('sn/getTraceElementTransactionsAuditTrail', params); 
+    // }
+
+    // updateInternalCustSerialNumRel(params){
+    //     return this.doPut('sn/updateInternalCustSerialNumRel', params); 
+    // }
+    
+    modifyKeyDataSnAssignment(params){
+        return this.doPut('sn/modifyKeyDataSnAssignment', params); 
+    }
+    
+    // SN Assignments End
+
 
     saveOrUpdateRecordToolUsages(params) {
         return this.doPut('gt/saveOrUpdateRecordToolUsages', params);
@@ -6971,6 +6990,10 @@ class DataService {
 
     updateSecondaryDmDocument(params){
         return this.doPut('dm/updateSecondaryDmDocument', params);
+    }
+
+    getSnTransactionsList(params){
+        return this.doPut('sn/getSnTransactionsList', params);
     }
 
     getMaintenanceDetailsHistoryList(params){
