@@ -9549,3 +9549,5 @@ HEADER_BODY_FOOTER_BLANK_LINES = The number of Blank Lines cannot exceed '7' for
 ENTER_DOCUMENT_HEADER_PAGE = Please enter a Document Header Page before continuing
 TRACEABILITY_ALLOCATED_LETTER = Traceability has been allocated to one or more NC letters and cannot be modified
 DELETE_SECONDARY_DOC = Are you sure you want to delete this Secondary File?
+ENTER_VALID_SUPPLIER = Please enter a Valid Supplier
+ENTER_VALID_PROCEDURE = Please enter a valid Procedure
