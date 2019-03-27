@@ -1,4 +1,4 @@
-// LINT_TAG 775E127F315A7CBF3B508256A71A541075D5F58C280620E8CCB900F15020E99
+// LINT_TAG 41F1D710D91DCC3A8EBD4B2CFAA30FB7AAAE1C9C61D3ABEA717D9CBC94B597AD
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -1507,6 +1507,10 @@ class DataService {
         } else {
             return this.doPut('audit/unlock', params);
         }
+    }
+
+    setAuditApproval(params) {
+        return this.doPut('audit/setApproval', params);
     }
 
     getCaTypesListForCaGeneration(params) {
@@ -6967,6 +6971,14 @@ class DataService {
 
     updateSecondaryDmDocument(params){
         return this.doPut('dm/updateSecondaryDmDocument', params);
+    }
+
+    getMaintenanceDetailsHistoryList(params){
+        return this.doPut('gt/getMaintenanceDetails', params);
+    }
+
+    saveOrUpdateGtIntervalResult(params){
+        return this.doPut('gt/saveOrUpdateMaintenanceDetails', params);
     }
 
     lockDocument(params) {

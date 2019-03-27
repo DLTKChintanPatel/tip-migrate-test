@@ -1,4 +1,4 @@
-// LINT_TAG 968E26EB2B88DC0EE68F8F50CC4A2D8146455AF9B5FE59A1DBECF91B00E8BE07
+// LINT_TAG B6A6A99F8D5E3F1A0D45AE36B746C906DC64A75858C4700F92901945B868BCB8
 'use strict';
 import $log from 'hlog';
 
@@ -51,7 +51,8 @@ class CapabilityCodeService
                 allowEditing: false,
                 alignment: 'center',
                 dataField: 'dateRevised',
-                caption: lang.DATE_REVISED
+                caption: lang.DATE_REVISED,
+                dataType : 'date'
             },
             {
                 allowEditing: false,

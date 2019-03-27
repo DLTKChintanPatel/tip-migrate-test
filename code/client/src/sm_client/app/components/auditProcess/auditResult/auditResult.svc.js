@@ -1,4 +1,4 @@
-// LINT_TAG 538DC6C5C030F304C07C6299181AB4A1849E8FDE4CCDA3ED77FC2465D3993FE1
+// LINT_TAG 4D9201E60DF18221BA05F51AF12BC69BE441049FEECE0DB40F633CF7F76DC641
 'use strict';
 import $log from 'hlog';
 
@@ -6,6 +6,10 @@ class AuditResultService
 {
   constructor (dataService) {
       this.dataService = dataService;
+  }
+
+  setAuditApproval(request) {
+    return this.dataService.setAuditApproval(request).then(result => result.data);
   }
 
   getCriteria(request) {
@@ -198,7 +202,8 @@ class AuditResultService
                 alignment: 'center',
                 dataField: 'amResult.revisionDate',
                 caption: lang.DATE_REVISED,
-                visible: false
+                visible: false,
+                dataType : 'date'
             },
             {
                 allowEditing: false,

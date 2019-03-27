@@ -1,4 +1,4 @@
-// LINT_TAG D7112645FC3EBD6C43DC0017417A15D8FBC7634EB92BFB2DBDC9AAB2DCF3EC44
+// LINT_TAG 79A83DAE47F63B1997044DB28484932B403F48F518A6CEC0090707C97538F1AB
 'use strict';
 import $log from 'hlog';
 
@@ -12,7 +12,8 @@ class transactionLogListService {
             {
                 alignment: 'center',
                 dataField: 'transactDate',
-                caption: lang.TRANSACT_DATE
+                caption: lang.TRANSACT_DATE,
+                "dataType" : 'date'
             },
             {
                 alignment: 'center',

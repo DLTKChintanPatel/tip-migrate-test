@@ -1,4 +1,4 @@
-// LINT_TAG FCF3B216FEA1E7A0C4C6B820923395CAD96F829150B23188EC5A80FD69DF2CA7
+// LINT_TAG 24D3D52489F640F14B1CF442537A4333E62696974B18E23921BDF0FFC8C41740
 'use strict';
 import $log from 'hlog';
 
@@ -30,7 +30,8 @@ class AuditTypeListService {
             {
                 alignment: 'center',
                 dataField: 'typeDesc',
-                caption: lang.TYPE_DESC // 'Date Audit Due'
+                caption: lang.TYPE_DESC, // 'Date Audit Due'
+                dataType : 'date'
             }
         ];
         return columns;

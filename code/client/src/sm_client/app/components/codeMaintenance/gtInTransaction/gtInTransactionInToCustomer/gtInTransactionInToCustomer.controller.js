@@ -1,4 +1,4 @@
-// LINT_TAG 6938F2745A97E6EE2FB258DCE2FFFB4C1E16480BE0CB320F0AD9BDD0D55306B4
+// LINT_TAG CA2C6694DC429AB7DEB096A6592F851EAE7AC8C145A7809A71F1792DA63745C5
 'use strict';
 import $log from 'hlog';
 import gtInTransactionController from '../gtintransaction.controller'
@@ -133,7 +133,8 @@ class gtInTransactionInToCustomerController extends gtInTransactionController {
             {
                 alignment: 'center',
                 dataField: 'toolNumRev',
-                caption: lang.DATE_NEXT_CALIBRATION_DUE
+                caption: lang.DATE_NEXT_CALIBRATION_DUE,
+                dataType : 'date'
             },
             {
                 alignment: 'center',
@@ -173,7 +174,8 @@ class gtInTransactionInToCustomerController extends gtInTransactionController {
             {
                 alignment: 'center',
                 dataField: 'certificateNum',
-                caption: lang.DATE_STATUS_REVISED
+                caption: lang.DATE_STATUS_REVISED,
+                dataType : 'date'
             },
             {
                 alignment: 'center',
@@ -223,17 +225,20 @@ class gtInTransactionInToCustomerController extends gtInTransactionController {
             {
                 alignment: 'center',
                 dataField: 'category',
-                caption: lang.DATE_OF_AUTHORIZING_DOCUMENT
+                caption: lang.DATE_OF_AUTHORIZING_DOCUMENT,
+                dataType : 'date'
             },
             {
                 alignment: 'center',
                 dataField: 'category',
-                caption: lang.DATE_CONTRACT_POSTED
+                caption: lang.DATE_CONTRACT_POSTED,
+                dataType : 'date'
             },
             {
                 alignment: 'center',
                 dataField: 'category',
-                caption: lang.DATE_TAKEN
+                caption: lang.DATE_TAKEN,
+                dataType : 'date'
             },
             {
                 alignment: 'center',

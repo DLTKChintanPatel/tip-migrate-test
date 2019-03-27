@@ -1,4 +1,4 @@
-// LINT_TAG 9F08BCC7169D9F7BEB92ED9B64B8F5D354ABCD1681EFF2C2A7A61D2AA7FACC96
+// LINT_TAG 4D469474CBBD8CAF9A40DFC8676A99E2C396339B92174FB50E87BE0E1FFA091
 'use strict';
 
 class loginIdListService {
@@ -65,7 +65,8 @@ class loginIdListService {
                 caption: lang.DATE_LAST_LOGGED_IN,
                 calculateCellValue: function (data) {
                     return self.dateToFrmtDate(data.lastLoggedInDate);
-                }
+                },
+                dataType : 'date'
             },
             {
                 alignment: 'center',

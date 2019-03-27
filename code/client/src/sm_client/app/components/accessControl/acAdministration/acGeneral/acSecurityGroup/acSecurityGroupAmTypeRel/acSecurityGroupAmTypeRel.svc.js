@@ -1,4 +1,4 @@
-// LINT_TAG 48BE82598A209F364B702D91E5B1AF0673592F1F360DE54ED6B7219ACE077F47
+// LINT_TAG 34FF41BC96C95954FC6EED737954DCF1B717C2F9E743847F1DCBE667E7D4E7FA
 'use strict';
 import $log from 'hlog';
 
@@ -80,7 +80,8 @@ class acSecurityGroupAmTypeRelService {
                 "dataField":    'dateModified' ? 'dateModified' : null,
                 "caption":      lang.DATE_REVISED,
                 "allowEditing": false,
-                "cssClass":     'readonly'
+                "cssClass":     'readonly',
+                "dataType" : 'date'
             },
             {
                 "alignment":    'center',

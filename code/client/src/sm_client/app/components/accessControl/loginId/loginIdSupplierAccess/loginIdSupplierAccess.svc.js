@@ -1,4 +1,4 @@
-// LINT_TAG E977E2410364017F36E8FC2F5C0D56C1A1F61B27509DD34AC212DA2F83966A2F
+// LINT_TAG 2FA9B2BCF1331B93E82698AF3136A247A425600B96535B0890152D4B2F57EFCE
 'use strict';
 
 class loginIdSupplierAccessService {
@@ -40,7 +40,8 @@ class loginIdSupplierAccessService {
                 dataField: 'dateModified',
                 caption: lang.DATE_REVISED,
                 allowEditing: false,
-                calculateCellValue: data => this.dataService.dateToFrmtDateDetailed(data.dateModified)
+                calculateCellValue: data => this.dataService.dateToFrmtDateDetailed(data.dateModified),
+                dataType : 'date'
             }
         ];
 
@@ -58,7 +59,8 @@ class loginIdSupplierAccessService {
                 alignment: 'center',
                 dataField: 'dateModified',
                 caption: lang.DATE_REVISED,
-                calculateCellValue: data => this.dataService.dateToFrmtDateDetailed(data.dateModified)
+                calculateCellValue: data => this.dataService.dateToFrmtDateDetailed(data.dateModified),
+                dataType : 'date'
             },
             {
                 alignment: 'center',
