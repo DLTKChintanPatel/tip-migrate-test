@@ -1,4 +1,4 @@
-// LINT_TAG F59F059FB79FFC293B3AE4F97A5AFDE3C40607BAC5A8E8BD5EA7D3BBC6C758E2
+// LINT_TAG 775E127F315A7CBF3B508256A71A541075D5F58C280620E8CCB900F15020E99
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -6967,6 +6967,18 @@ class DataService {
 
     updateSecondaryDmDocument(params){
         return this.doPut('dm/updateSecondaryDmDocument', params);
+    }
+
+    lockDocument(params) {
+        return this.doPut('dm/lock', params);
+    }
+
+    unlockDocument(params, cleanup) {
+        if (cleanup) {
+            return this.doSyncPut('dm/unlockLogout', params);
+        } else {
+            return this.doPut('dm/unlock', params);
+        }
     }
 
     static factory($q, $http, restService) {
