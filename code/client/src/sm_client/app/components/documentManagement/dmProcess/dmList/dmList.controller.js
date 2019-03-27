@@ -1,4 +1,4 @@
-// LINT_TAG D18BEF144FE9A93C2284FC92CD511C4D76020BDA4205AEF24D980613A2B97EE2
+// LINT_TAG 17D0E2F26D0CB6EA7051AD99BAC4C3E4BEBC1E88D5675E863AF2DD84229DACB5
 'use strict';
 import $log from 'hlog';
 import dmProcessController from '../dmProcess.controller';
@@ -290,8 +290,8 @@ class dmListController extends dmProcessController {
                 break;
             case "stateChange":
                 if(event){
-                    //Need to show warning when user wants to navigate to different screen without creating a DM
-                    if(!this.domain.isFromUIConfiguration && !this.domain.saveDataDisable){
+                    //Need to show warning when user wants to navigate to different screen without creating a DM - unless no dmsn then bypass because its either creating or just naving tabs
+                    if(!this.domain.isFromUIConfiguration && !this.domain.saveDataDisable && this.domain.dmData.dmRecord && this.domain.dmData.dmRecord.dmsn){
                         this.goingToStateWithoutSaving = super.getGoingToState();
                         event.preventDefault();
                         doLogout = false;

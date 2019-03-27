@@ -1,4 +1,4 @@
-// LINT_TAG 12717372A9E7B412B73E0EA5F2B9560C3F493943C18D5210164E479674B38DD5
+// LINT_TAG 6BF2C84231F2F75D234114531828F81ED6FE9330B9362450B2046C0875D68118
 'use strict';
 
 import $log from 'hlog';
@@ -520,7 +520,7 @@ class DmAssociatedChildDocumentController extends dmEvaluationController {
             case "stateChange":
                 if(event){
                     //Need to show warning when user wants to navigate to different screen without creating a DM
-                    if(!this.domain.isFromUIConfiguration && !this.domain.saveDataDisable){
+                    if(!this.domain.isFromUIConfiguration && !this.domain.saveDataDisable && this.domain.dmData.dmRecord && this.domain.dmData.dmRecord.dmsn){
                         this.goingToStateWithoutSaving = super.getGoingToState();
                         event.preventDefault();
                         doLogout = false;

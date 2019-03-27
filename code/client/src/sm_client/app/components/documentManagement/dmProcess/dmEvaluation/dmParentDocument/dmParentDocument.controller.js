@@ -1,4 +1,4 @@
-// LINT_TAG EBEB79A48DFCBF7629B3FA8FB9B4E07CC707E19F04D0C7CA80829FB89B516BCF
+// LINT_TAG 5767A2AF4838EB83DE9DB6F90E1237E0E4CABE45B330B665C664B8C297FB1318
 'use strict';
 import $log from 'hlog';
 //import dmProcessController from '../../dmProcess.controller';
@@ -123,7 +123,7 @@ class DmParentDocumentController extends dmEvaluationController {
         this.initUISortingOptions();
         this.loadFracasIdentifier();
         this.loadCommentData(this.domain.dmData.dmRecord);
-        if (this.domain.dmData.keyword) {
+        if (this.domain.dmData.keyword && this.domain.dmData.keyword.length > 0) {
             this.dmDocumentToKeywordList = this.domain.dmData.keyword;
         }
         this.getNcPwadmin();
@@ -549,12 +549,19 @@ class DmParentDocumentController extends dmEvaluationController {
     }
 
     saveData() {
+        if(this.domain.copyDmData && this.domain.copyDmData.dmRecord && this.domain.copyDmData.dmRecord.dmsn){
+            this.unlockDocument();
+        }
         let params = angular.copy(this.domain.dmData.dmRecord);
-        params.dmDocumentToKeywordList = this.dmDocumentToKeywordList;
-        params.keywordsUpdated = this.domain.dmData.dmRecord.keywordsUpdated;
+        params.dmDocumentToKeywordList = this.dmDocumentToKeywordList ? this.dmDocumentToKeywordList : [];
+        params.keywordsUpdated = this.domain.dmData.dmRecord.keywordsUpdated ? this.domain.dmData.dmRecord.keywordsUpdated : false;
         params.dropAutoLink = this.dropAutoLink;
         if (this.domain.dmData && this.domain.dmData.attachedDocuments && this.domain.dmData.attachedDocuments.length > 0) {
             params.createAttach = this.domain.dmData.attachedDocuments[0];
+            params.filename = this.domain.dmData.attachedDocuments[0].filename;
+        }
+        if(params.dmsn == ""){
+            params.dmsn = 0;
         }
         if (this.validateFields()) {
             this.dataService.saveOrUpdateDmDocument(params).then(data => {
@@ -562,6 +569,11 @@ class DmParentDocumentController extends dmEvaluationController {
                     this.warningMessage = this.getVariMessage(data.data.message);
                     angular.element("#warningMess").modal("show");
                 } else if (data.data.dmDocument) {
+                    if(!this.domain.dmData.dmRecord.dmsn){
+                        this.domain.dmResults.push(data.data.dmDocument);
+                        this.domain.currentDmRecordIndex = this.domain.dmResults.length-1; 
+                        this.domain.selectedListRow = data.data.dmDocument;
+                    }
                     this.domain.dmData.dmRecord = data.data.dmDocument;
                     this.dmDocumentToKeywordList = data.data.dmDocumentToKeywordList;
                     //Original copy for use
@@ -570,6 +582,7 @@ class DmParentDocumentController extends dmEvaluationController {
                     this.domain.deleteDisable = false;
                     this.domain.saveDataDisable = true;
                     this.dropAutoLink = false;
+                    this.domain.makeDmCopy();
                     if (data.data.message && data.data.message === "AUTO_PROCESS") {
                         this.scope.$emit("PROCESS_DM", "PROCESS_DM");
                     }
@@ -641,22 +654,27 @@ class DmParentDocumentController extends dmEvaluationController {
     }
 
     cancelChanges() {
-        this.domain.saveDataDisable = true;
-        this.domain.resetDmData();
-        this.dmDocumentToKeywordList = this.domain.dmData ? this.domain.dmData.keyword : [];
+        if(this.copyDmData && this.copyDmData.dmRecord && this.domain.dmData.dmRecord.dmsn == this.copyDmData.dmRecord.dmsn){
+            this.domain.saveDataDisable = true;
+            this.domain.resetDmData();
+            this.dmDocumentToKeywordList = this.domain.dmData ? this.domain.dmData.keyword : [];
 
-        if (this.dmDocumentToKeywordList && this.dmDocumentToKeywordList.length > 0) {
-            this.selectedRelationIndex = 0;
+            if (this.dmDocumentToKeywordList && this.dmDocumentToKeywordList.length > 0) {
+                this.selectedRelationIndex = 0;
+            } else {
+                this.selectedRelationIndex = null;
+            }
+            this.keywordGridEdited = false;
+            this.keywordGridNew = false;
+            this.loadCommentData(this.domain.dmData ? this.domain.dmData.dmRecord : null);
+            if (this.domain.dmData && this.domain.dmData.dmRecord) {
+                this.loadUILayout(this.domain.dmData.dmRecord.dmTypeCode);
+            } else {
+                this.defaultScreenSetup();
+            }
         } else {
-            this.selectedRelationIndex = null;
-        }
-        this.keywordGridEdited = false;
-        this.keywordGridNew = false;
-        this.loadCommentData(this.domain.dmData ? this.domain.dmData.dmRecord : null);
-        if (this.domain.dmData && this.domain.dmData.dmRecord) {
-            this.loadUILayout(this.domain.dmData.dmRecord.dmTypeCode);
-        } else {
-            this.defaultScreenSetup();
+            this.domain.saveDataDisable = true;
+            this.listGridSelect(this.domain.selectedListRow, false);
         }
     }
 
@@ -2441,20 +2459,23 @@ class DmParentDocumentController extends dmEvaluationController {
                     //Need to show warning when user wants to navigate to different screen without creating a DM
                     if(!this.domain.isFromUIConfiguration && !this.domain.saveDataDisable){
                         this.goingToStateWithoutSaving = super.getGoingToState();
-                        event.preventDefault();
-                        doLogout = false;
-                        let warningMessage = this.vari[0].WARN_ON_NAVIGATION;
-                        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
-                            .then(response => {
-                                if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
-                                    if(this.goingToStateWithoutSaving){
-                                        this.domain.saveDataDisable = true;
-                                        this.domain.resetDmData();
-                                        this.$state.go(this.goingToStateWithoutSaving, {});
+                        //added because state reload is used on cancel changes
+                        if(this.stateName != this.goingToStateWithoutSaving){
+                            event.preventDefault();
+                            doLogout = false;
+                            let warningMessage = this.vari[0].WARN_ON_NAVIGATION;
+                            this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
+                                .then(response => {
+                                    if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                                        if(this.goingToStateWithoutSaving){
+                                            this.domain.saveDataDisable = true;
+                                            this.domain.resetDmData();
+                                            this.$state.go(this.goingToStateWithoutSaving, {});
+                                        }
                                     }
-                                }
-                            });
-                        break;
+                                });
+                            break;
+                        }
                     }
                 }
                 super.cleanup();
@@ -2479,7 +2500,7 @@ class DmParentDocumentController extends dmEvaluationController {
         let params = {
             "businessUnit": this.userData.businessUnit,
             "loginId": this.userData.loginId,
-            "dmsn": this.domain.dmData.dmRecord.dmsn
+            "dmsn": this.domain.copyDmData.dmRecord.dmsn
         };
         $log.info('params: ' + params);
         this.dataService.unlockDocument(params, cleanup);
