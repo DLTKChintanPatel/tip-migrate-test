@@ -828,9 +828,10 @@ class TcDetailController extends TraceableConfigurationController {
             }
         };
         gridConfig.onInitNewRow = ( e ) => {
-            e.data = {
-                "allowRevisionDifference": self.tcdomain.snSetup.defaultAllowRevDiffValue
-            };
+            this.setNewRowValues(e);
+        };
+        gridConfig.onRowRemoved = ( e ) => {
+            getGridInstance(this.tcLowerLevelGridContainer).refresh();
         };
         gridConfig.stateStoring = initGridStateStoring( this, this.tcLowerLevelGridContainer, this.tcLowerLevelConfigGenericName );
         gridConfig.onToolbarPreparing = ( e ) => {
@@ -1434,13 +1435,13 @@ class TcDetailController extends TraceableConfigurationController {
         }
     }
 
-    clickAddLower () {
-        $log.info( "clickAddLower" );
-    }
+    // clickAddLower () {
+    //     $log.info( "clickAddLower" );
+    // }
 
-    clickDeleteLower () {
-        $log.info( "clickDeleteLower" );
-    }
+    // clickDeleteLower () {
+    //     $log.info( "clickDeleteLower" );
+    // }
 
     changeSelectedRow () {
         let dataGrid = getGridInstance( this.tcLowerLevelGridContainer );
@@ -2556,6 +2557,39 @@ class TcDetailController extends TraceableConfigurationController {
                 }
             })
         }
+    }
+
+    clickAddLower(){
+        $log.info("clickAddLower");
+        getGridInstance(this.tcLowerLevelGridContainer).addRow();
+        // this.lowerLevelMemo = "";
+        // this.jumpToPage = true;
+        getGridInstance(this.tcLowerLevelGridContainer).saveEditData();  //23430
+    };
+
+    clickDeleteLower(){
+        $log.info("clickDeleteLower");
+        // this.rowWasDeleted = true;
+        // this.stopNav = true;
+        let dataGrid = getGridInstance(this.tcLowerLevelGridContainer);
+        let theKey = null;
+        let indices = dataGrid.getSelectedRowKeys().map(function(key){
+            theKey = key;
+            return dataGrid.getRowIndexByKey(key);
+        });
+        
+        getGridInstance(this.tcLowerLevelGridContainer).getSelectedRowsData()[0].isDeleted = true;
+        //angular.merge(this.rowDelta, theKey);
+        dataGrid.deleteRow(indices[0]);
+        // dataGrid.refresh();
+        // dataGrid.saveEditData();
+    };
+
+    setNewRowValues(e){
+        $log.info("setNewRowValues");
+        e.data = this.tcDetailService.getTcNewDataRowObjDefaults(this.tcdomain.tcSelectedRow.ulsn, this.tcdomain.tcSelectedRow.businessUnit, this.tcdomain.tcSelectedRow.totalQuantity, this.userData.loginId);
+        e.data.id = this.nextId++;
+        // this.stopNav = true;
     }
 
 }

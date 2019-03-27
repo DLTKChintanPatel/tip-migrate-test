@@ -62,7 +62,7 @@ class SerialNumAssignmentsQueryController extends SerialNumAssignmentsController
         this.domain.queryObject.endUsePartModelNumber = "";
         this.domain.queryObject.workOrder = "";
         this.domain.queryObject.customerSerialNumber = "";
-        this.domain.queryObject.salesOrderNumber = "";
+        // this.domain.queryObject.salesOrderNumber = "";
         this.domain.queryObject.dateOfOperationFrom = null;
         this.domain.queryObject.dateOfOperationTo= null;
         this.domain.queryObject.assetIdentifier = "";
@@ -73,6 +73,11 @@ class SerialNumAssignmentsQueryController extends SerialNumAssignmentsController
         this.domain.queryObject.customer = "";
         this.domain.queryObject.lastOperation = "";
         this.domain.queryObject.locationCode = "";
+        this.domain.queryObject.stepOrder = null;
+        this.domain.queryObject.subStepOrder = null;
+        this.domain.queryObject.itemTypeE = "F"
+        this.domain.queryObject.itemTypeM = "F"
+        this.domain.queryObject.itemTypeP = "F"
     }
 
     performQuery(){
@@ -85,7 +90,7 @@ class SerialNumAssignmentsQueryController extends SerialNumAssignmentsController
             endUsePartModelNumber: this.domain.queryObject.endUsePartModelNumber,
             workOrder: this.domain.queryObject.workOrder,
             customerSerialNumber: this.domain.queryObject.customerSerialNumber,
-            salesOrderNumber: this.domain.queryObject.salesOrderNumber,
+            // salesOrderNumber: this.domain.queryObject.salesOrderNumber,
             assetIdentifier: this.domain.queryObject.assetIdentifier,
             assetNumber: this.domain.queryObject.assetNumber,
             project: this.domain.queryObject.project,
@@ -94,18 +99,20 @@ class SerialNumAssignmentsQueryController extends SerialNumAssignmentsController
             customer: this.domain.queryObject.customer,
             lastOperation: this.domain.queryObject.lastOperation,
             locationCode: this.domain.queryObject.locationCode,
+            stepOrder: this.domain.queryObject.stepOrder,
+            subStepOrder: this.domain.queryObject.subStepOrder,
             dateOfOperationFrom: this.domain.queryObject.dateOfOperationFrom ? this.dateToFrmtDate(this.domain.queryObject.dateOfOperationFrom) : this.domain.queryObject.dateOfOperationFrom,
             dateOfOperationTo: this.domain.queryObject.dateOfOperationTo ? this.dateToFrmtDate(this.domain.queryObject.dateOfOperationTo) : this.domain.queryObject.dateOfOperationTo,
         }
-        this.serialNumAssignmentsQueryService.getSerialNumAssignmentsQueryResultList(params).then(data =>{
+        this.serialNumAssignmentsQueryService.getSerialNumberAssignmentsQueryResult(params).then(data =>{
             if(data.message){
                 this.warningMessage = data.message;
                 angular.element("#warningMessSerialNumAssignmentsQueryModal").modal("show")
             }
             else{
                 this.domain.clear();
-                this.domain.internalCustSerialNumRelGridData = data.internalCustSnRelList || [];
-                this.$state.go( 'app.internalcustserialnumrel.internalcustserialnumrellist' );
+                this.domain.serialNumAssignmentsGridData = data.serialNumberAssignmentList || [];
+                this.$state.go( 'app.serialnumassignments.serialnumassignmentslist' );
             }
         })
     }

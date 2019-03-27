@@ -6,6 +6,8 @@ import { openLocationFindForm } from '../../../../common/locationFindForm/locati
 import { openProjectFindForm } from '../../../../common/projectFindForm/projectFindForm.controller';
 import { openContractFindForm } from '../../../../common/contractFindForm/contractFindForm.controller';
 import { openCustomerFindForm } from '../../../../common/customerFindForm/customerFindForm.controller';
+import { openPartNumberFindForm } from '../../../../common/partNumberFindForm/partNumberFindForm.controller';
+import { openWorkOrderFindForm } from '../../../../common/workOrderFindForm/workOrderFindForm.controller';
 import GridController from '../../../../grid/grid.controller';
 import { getGridInstance, getToolBarConfig, initGridStateStoring, activatePivotGrid, updatePivotGridConfig, gridDoubleClick, gridGetSelectedRowsDataAll } from '../../../../grid/grid.controller';
 
@@ -23,8 +25,8 @@ class SerialNumAssignmentsFormViewController extends SerialNumAssignments {
         this.userData = this.dataService.getUser().getUserData();
         this.dataService = dataService
 
-        this.historyListGridContainer = this.enums.INTERNAL_CUST_SN_REL_HISTORY_LIST_GRID_CONTAINER;
-        this.historyListGenericName = this.enums.INTERNAL_CUST_SN_REL_HISTORY_LIST_GENERIC_NAME;
+        this.historyListGridContainer = this.enums.SN_SERIAL_ASSIGNS_HIST_LIST_GRID_CONTAINER;
+        this.historyListGenericName = this.enums.SN_SERIAL_ASSIGNS_HIST_LIST_GENERIC_NAME;
         this.historyList = [];
 
         var self = this;
@@ -83,6 +85,7 @@ class SerialNumAssignmentsFormViewController extends SerialNumAssignments {
     }
 
     loadCommentsTextData(){
+        $("#snComments").html("");
         this.snAttachmentSettings.attachmentGrp = 0;
         if(this.domain.selectedListRow){
             $('#snComments').attr('contenteditable',!this.isSerialNumAssignmentsViewOnly());
@@ -181,19 +184,44 @@ class SerialNumAssignmentsFormViewController extends SerialNumAssignments {
         }
     }
 
+    openWorkOrderFindFormModal(){
+        angular.element("#WorkOrderFind").modal("show")
+        openWorkOrderFindForm(this, null, null);
+    }
+
+    selectWorkOrderFind(selectedListRow){
+        angular.element("#WorkOrderFind").modal("hide")
+        if(selectedListRow){
+            this.domain.selectedListRow.workOrder = selectedListRow.workOrder;
+            this.dataModified();
+        }
+    }
+
+    openPartNumberFindFormModal(){
+        openPartNumberFindForm(this, true);
+    }
+
+    partNumberFindFormGridClickOK(selectedRows){
+        angular.element( '#partNumberQuery' ).modal( 'hide' );
+        if(selectedRows && selectedRows.length > 0){
+            this.domain.selectedListRow.partNumber = selectedRows[0].partNumber;
+            this.dataModified();
+        }
+    }
+
     openAuditTrail(){
         let params ={
             partNumber: this.domain.selectedListRow.partNumber,
             serialnum: this.domain.selectedListRow.serialnum,
             businessUnit: this.domain.selectedListRow.businessUnit
         }
-        this.internalcustserialnumrelservice.getGSerialAssignHistList(params).then(data =>{
+        this.serialNumAssignmentsFormViewService.getGSerialAssignHistList(params).then(data =>{
             if(data.message){
                 this.warningMessage = data.message
-                angular.element("#warningMessTraceElementStatusQueryModal").modal("show");
+                angular.element("#warningMessSerialNumAssignmentsQueryModal").modal("show");
             }
             else{
-                angular.element("#internalCustSnRelAuditModal").modal("show");
+                angular.element("#serialNumAssignmentsAuditModal").modal("show");
                 this.internalCustSnRelHistoryListGridConfig = this.getHistoryListGridConfig(this);
                 this.historyList = data.gSerialAssignAuditList;
                 getGridInstance(this.historyListGridContainer).refresh();
@@ -203,7 +231,7 @@ class SerialNumAssignmentsFormViewController extends SerialNumAssignments {
 
     getHistoryListGridConfig (  ) {
         let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
-        gridConfig.columns = this.internalcustserialnumrelservice.getHistoryListGridColumns( this.vari[0] );
+        gridConfig.columns = this.serialNumAssignmentsFormViewService.getHistoryListGridColumns( this.vari[0] );
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.export = {
@@ -248,7 +276,7 @@ class SerialNumAssignmentsFormViewController extends SerialNumAssignments {
                 if (this.domain.dataChanged ) {
                     event.preventDefault();
                     this.warningMessage = this.vari[0].SAVE_DATA_WARNING;
-                    angular.element( '#serialNumAssignmentsFormViewWarningModal' ).modal( 'show' );
+                    angular.element( '#warningMessSerialNumAssignmentsQueryModal' ).modal( 'show' );
                 }
                 doLogout = false;
                 break;
