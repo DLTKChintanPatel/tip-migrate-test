@@ -1,4 +1,4 @@
-// LINT_TAG 5399DB7E7E4CCA5DD26D45157BDE492379D03C9874F1009A79DE9863386D51CD
+// LINT_TAG 32E161B9463183BCD5A3F27B82A920695EDF5ECF5D50FCDBF078636D46330F9
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -119,6 +119,7 @@ import com.tiptech.tipqaservices.dto.GetDmEscalationListRequestDTO;
 import com.tiptech.tipqaservices.dto.GetDmEscalationListResponseDTO;
 import com.tiptech.tipqaservices.dto.ReassignDmRequestDTO;
 import com.tiptech.tipqaservices.dto.ReassignDmResponseDTO;
+import com.tiptech.tipqaservices.dto.RecordLockingResponseDTO;
 import com.tiptech.tipqaservices.dto.ResultDTO;
 import com.tiptech.tipqaservices.dto.UpdateDmEscalationRequestDTO;
 import com.tiptech.tipqaservices.dto.UpdateDmEscalationResponseDTO;
@@ -237,6 +238,9 @@ public class DMDocumentService {
     
     @Autowired
     private NonconformanceDAO nonconformanceDAO;
+    
+    @Autowired
+    private RecordLockingService recordLockingService;
         
     public List<DmDocumentResultDTO> getDmDocumentList ( DMDocumentQueryRequestDTO req ) throws Exception {
 
@@ -1748,7 +1752,7 @@ public class DMDocumentService {
         return response;
     }
     
-    public DmRecordGetResponseDTO getDmRecord(DmRecordGetRequestDTO req) {
+    public DmRecordGetResponseDTO getDmRecord(DmRecordGetRequestDTO req) throws Exception {
         DmRecordGetResponseDTO response = new DmRecordGetResponseDTO();
         List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit());
         DmDocument dmRecord = new DmDocument();
@@ -1782,6 +1786,16 @@ public class DMDocumentService {
         response.setDmNotoficationsList(dmNotoficationsList);
         response.setHistory(history);
         response.setKeyword(keyword);
+        
+        //Do not lock if Dm is readonly
+        if(req.isLockRecord()){
+            RecordLockingResponseDTO lockResponse = recordLockingService.lockRecord(req.getDmsn(), "DM", req.getLoginId(), req.getBusinessUnit(), false);
+            if (!lockResponse.isSuccess()) {
+                response.setMessage(lockResponse.getMessage());
+                response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
+            }
+        }
+        
         
         return response;
     }
