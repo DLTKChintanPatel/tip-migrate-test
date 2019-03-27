@@ -1,4 +1,4 @@
-// LINT_TAG 5F9A406405C0A7EA72D598A4820C1120F561B29751BB9DDE954A726A73F68748
+// LINT_TAG 477743E8AE7B6DCA9F4D19EFB89B4B932157E1B9CF46ED5CD51D5712260B5683
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GAltItem;
@@ -2483,12 +2483,12 @@ public class ItemDAO extends BaseDAO {
                 " LEFT JOIN G_ITEM_MASTER item ON item.PART_NUMBER = up.UL_PART_NUMBER and item.BUSINESS_UNIT = up.BUSINESS_UNIT \n " +
                 " WHERE 1 = 1 \n " +
                 " AND up.R_STATUS = :rStatus \n ");
-        sql.append(" AND up.BUSINESS_UNIT IN :businessUnit \n ");
+        sql.append(" AND up.BUSINESS_UNIT IN (:businessUnit) \n ");
         String llQuery = getBOMUpperLevelQueryListLL(req);
         if(!isNullorEmpty(llQuery)) {
            sql.append(" AND (up.ULSN IN ( SELECT lw.LL_ULSN FROM SN_BOM_LOWER lw \n " +
                    " LEFT JOIN G_ITEM_MASTER lwitem ON lwitem.PART_NUMBER = lw.LL_PART_NUMBER and lwitem.BUSINESS_UNIT = lw.BUSINESS_UNIT \n " +
-                   " WHERE 1=1 AND lw.BUSINESS_UNIT IN :businessUnit \n ");
+                   " WHERE 1=1 AND lw.BUSINESS_UNIT IN (:businessUnit) \n ");
            sql.append( llQuery );
            sql.append(" ) ) \n ");
         }
@@ -2542,63 +2542,63 @@ public class ItemDAO extends BaseDAO {
         StringBuilder sql = new StringBuilder(200);
         if(!isNullorEmpty(req.getUlPartNumber())) {
             if(req.getUlPartNumber().contains("%") || req.getUlPartNumber().contains("_")) {
-               sql.append(" and up.UL_PART_NUMBER Like " + req.getUlPartNumber() + " \n"); 
+               sql.append(" and up.UL_PART_NUMBER Like '" + req.getUlPartNumber() + "' \n"); 
             } else {
                sql.append(" and up.UL_PART_NUMBER = '" + req.getUlPartNumber() + "' \n");
             }
         }
         if(!isNullorEmpty(req.getUlPartRevision())) {
             if(req.getUlPartRevision().contains("%") || req.getUlPartRevision().contains("_")) {
-               sql.append(" and up.UL_PART_REV Like " + req.getUlPartRevision() + " \n"); 
+               sql.append(" and up.UL_PART_REV Like '" + req.getUlPartRevision() + "' \n"); 
             } else {
                sql.append(" and up.UL_PART_REV = '" + req.getUlPartRevision() + "' \n");
             }
         }
         if(!isNullorEmpty(req.getUlRevisedBy())) {
             if(req.getUlRevisedBy().contains("%") || req.getUlRevisedBy().contains("_")) {
-               sql.append(" and up.WHO_MODIFIED Like " + req.getUlRevisedBy() + " \n"); 
+               sql.append(" and up.WHO_MODIFIED Like '" + req.getUlRevisedBy() + "' \n"); 
             } else {
                sql.append(" and up.WHO_MODIFIED = '" + req.getUlRevisedBy() + "' \n");
             }
         }
         if(!isNullorEmpty(req.getUlAlternate())) {
             if(req.getUlAlternate().contains("%") || req.getUlAlternate().contains("_")) {
-               sql.append(" and up.ALTERNATE Like " + req.getUlAlternate() + " \n"); 
+               sql.append(" and up.ALTERNATE Like '" + req.getUlAlternate() + "' \n"); 
             } else {
                sql.append(" and up.ALTERNATE = '" + req.getUlAlternate() + "' \n");
             }
         }
         if(!isNullorEmpty(req.getUlHostOrg())) {
             if(req.getUlHostOrg().contains("%") || req.getUlHostOrg().contains("_")) {
-               sql.append(" and up.HOST_ORGANIZATION Like " + req.getUlHostOrg() + " \n"); 
+               sql.append(" and up.HOST_ORGANIZATION Like '" + req.getUlHostOrg() + "' \n"); 
             } else {
                sql.append(" and up.HOST_ORGANIZATION = '" + req.getUlHostOrg() + "' \n");
             }
         }
         if(!isNullorEmpty(req.getUlWorkOrder())) {
             if(req.getUlWorkOrder().contains("%") || req.getUlWorkOrder().contains("_")) {
-               sql.append(" and up.WORK_ORDER Like " + req.getUlWorkOrder() + " \n"); 
+               sql.append(" and up.WORK_ORDER Like '" + req.getUlWorkOrder() + "' \n"); 
             } else {
                sql.append(" and up.WORK_ORDER = '" + req.getUlWorkOrder() + "' \n");
             }
         }
         if(!isNullorEmpty(req.getUlPartCriticalityCode())) {
             if(req.getUlPartCriticalityCode().contains("%") || req.getUlPartCriticalityCode().contains("_")) {
-               sql.append(" and item.PART_CRITICALITY_CODE Like " + req.getUlPartCriticalityCode() + " \n"); 
+               sql.append(" and item.PART_CRITICALITY_CODE Like '" + req.getUlPartCriticalityCode() + "' \n"); 
             } else {
                sql.append(" and item.PART_CRITICALITY_CODE = '" + req.getUlPartCriticalityCode() + "' \n");
             }
         }
         if(!isNullorEmpty(req.getUlPlanner())) {
             if(req.getUlPlanner().contains("%") || req.getUlPlanner().contains("_")) {
-               sql.append(" and up.UL_PART_PLANNER Like " + req.getUlPlanner() + " \n"); 
+               sql.append(" and up.UL_PART_PLANNER Like '" + req.getUlPlanner() + "' \n"); 
             } else {
                sql.append(" and up.UL_PART_PLANNER = '" + req.getUlPlanner() + "' \n");
             }
         }
         if(!isNullorEmpty(req.getUlExternallyManaged())) {
             if(req.getUlExternallyManaged().contains("%") || req.getUlExternallyManaged().contains("_")) {
-               sql.append(" and item.EXTERNALLY_MANAGED Like " + req.getUlExternallyManaged() + " \n"); 
+               sql.append(" and item.EXTERNALLY_MANAGED Like '" + req.getUlExternallyManaged() + "' \n"); 
             } else {
                sql.append(" and item.EXTERNALLY_MANAGED = '" + req.getUlExternallyManaged() + "' \n");
             }
@@ -2620,107 +2620,107 @@ public class ItemDAO extends BaseDAO {
         StringBuilder sql = new StringBuilder(200);
         if(!isNullorEmpty(req.getLlPartNumber())) {
             if(req.getLlPartNumber().contains("%") || req.getLlPartNumber().contains("_")) {
-               sql.append(" and lw.LL_PART_NUMBER Like " + req.getLlPartNumber() + " \n"); 
+               sql.append(" and lw.LL_PART_NUMBER Like '" + req.getLlPartNumber() + "' \n"); 
             } else {
                sql.append(" and lw.LL_PART_NUMBER = '" + req.getLlPartNumber() + "' \n");
             }
         }
         if(!isNullorEmpty(req.getLlPartCriticalityCode())) {
             if(req.getLlPartNumber().contains("%") || req.getLlPartNumber().contains("_")) {
-               sql.append(" and lwitem.PART_CRITICALITY_CODE Like " + req.getLlPartCriticalityCode() + " \n"); 
+               sql.append(" and lwitem.PART_CRITICALITY_CODE Like '" + req.getLlPartCriticalityCode() + "' \n"); 
             } else {
                sql.append(" and lwitem.PART_CRITICALITY_CODE = '" + req.getLlPartCriticalityCode() + "' \n");
             }
         }
         if(!isNullorEmpty(req.getLlplanner())) {
             if(req.getLlplanner().contains("%") || req.getLlplanner().contains("_")) {
-               sql.append(" and lw.LL_PART_PLANNER Like " + req.getLlplanner() + " \n"); 
+               sql.append(" and lw.LL_PART_PLANNER Like '" + req.getLlplanner() + "' \n"); 
             } else {
                sql.append(" and lw.LL_PART_PLANNER = '" + req.getLlplanner() + "' \n");
             }
         }
         if(!isNullorEmpty(req.getLlTraceBySerialNumber())) {
             if(req.getLlTraceBySerialNumber().contains("%") || req.getLlTraceBySerialNumber().contains("_")) {
-               sql.append(" and lw.TRACE_BY_SERIAL_NUMBER Like " + req.getLlTraceBySerialNumber() + " \n"); 
+               sql.append(" and lw.TRACE_BY_SERIAL_NUMBER Like '" + req.getLlTraceBySerialNumber() + "' \n"); 
             } else {
                sql.append(" and lw.TRACE_BY_SERIAL_NUMBER = '" + req.getLlTraceBySerialNumber() + "' \n");
             }
         }
         if(!isNullorEmpty(req.getLlTraceByHeatCode())) {
             if(req.getLlTraceByHeatCode().contains("%") || req.getLlTraceByHeatCode().contains("_")) {
-               sql.append(" and lw.TRACE_BY_HEAT_CODE Like " + req.getLlTraceByHeatCode() + " \n"); 
+               sql.append(" and lw.TRACE_BY_HEAT_CODE Like '" + req.getLlTraceByHeatCode() + "' \n"); 
             } else {
                sql.append(" and lw.TRACE_BY_HEAT_CODE = '" + req.getLlTraceByHeatCode() + "' \n");
             }
         }
         if(!isNullorEmpty(req.getLlTraceByDateCode())) {
             if(req.getLlTraceByDateCode().contains("%") || req.getLlTraceByDateCode().contains("_")) {
-               sql.append(" and lw.TRACE_BY_DATE_CODE Like " + req.getLlTraceByDateCode() + " \n"); 
+               sql.append(" and lw.TRACE_BY_DATE_CODE Like '" + req.getLlTraceByDateCode() + "' \n"); 
             } else {
                sql.append(" and lw.TRACE_BY_DATE_CODE = '" + req.getLlTraceByDateCode() + "' \n");
             }
         }
         if(!isNullorEmpty(req.getLlTraceByLotCode())) {
             if(req.getLlTraceByLotCode().contains("%") || req.getLlTraceByLotCode().contains("_")) {
-               sql.append(" and lw.TRACE_BY_LOT_CODE Like " + req.getLlTraceByLotCode() + " \n"); 
+               sql.append(" and lw.TRACE_BY_LOT_CODE Like '" + req.getLlTraceByLotCode() + "' \n"); 
             } else {
                sql.append(" and lw.TRACE_BY_LOT_CODE = '" + req.getLlTraceByLotCode() + "' \n");
             }
         }
         if(!isNullorEmpty(req.getLlTraceByTraceCode())) {
             if(req.getLlTraceByTraceCode().contains("%") || req.getLlTraceByTraceCode().contains("_")) {
-               sql.append(" and lw.TRACE_BY_TRACE_CODE Like " + req.getLlTraceByTraceCode() + " \n"); 
+               sql.append(" and lw.TRACE_BY_TRACE_CODE Like '" + req.getLlTraceByTraceCode() + "' \n"); 
             } else {
                sql.append(" and lw.TRACE_BY_TRACE_CODE = '" + req.getLlTraceByTraceCode() + "' \n");
             }
         }
         if(!isNullorEmpty(req.getLlTraceByReceiverNumber())) {
             if(req.getLlTraceByReceiverNumber().contains("%") || req.getLlTraceByReceiverNumber().contains("_")) {
-               sql.append(" and lw.TRACE_BY_RECEIVER_NUMBER Like " + req.getLlTraceByReceiverNumber() + " \n"); 
+               sql.append(" and lw.TRACE_BY_RECEIVER_NUMBER Like '" + req.getLlTraceByReceiverNumber() + "' \n"); 
             } else {
                sql.append(" and lw.TRACE_BY_RECEIVER_NUMBER = '" + req.getLlTraceByReceiverNumber() + "' \n");
             }
         }
         if(!isNullorEmpty(req.getLlTraceByWorkOrder())) {
             if(req.getLlTraceByWorkOrder().contains("%") || req.getLlTraceByWorkOrder().contains("_")) {
-               sql.append(" and lw.TRACE_BY_WORK_ORDER Like " + req.getLlTraceByWorkOrder() + " \n"); 
+               sql.append(" and lw.TRACE_BY_WORK_ORDER Like '" + req.getLlTraceByWorkOrder() + "' \n"); 
             } else {
                sql.append(" and lw.TRACE_BY_WORK_ORDER = '" + req.getLlTraceByWorkOrder() + "' \n");
             }
         }
         if(!isNullorEmpty(req.getLlTraceByUid())) {
             if(req.getLlTraceByUid().contains("%") || req.getLlTraceByUid().contains("_")) {
-               sql.append(" and lw.TRACE_BY_UID Like " + req.getLlTraceByUid() + " \n"); 
+               sql.append(" and lw.TRACE_BY_UID Like '" + req.getLlTraceByUid() + "' \n"); 
             } else {
                sql.append(" and lw.TRACE_BY_UID = '" + req.getLlTraceByUid() + "' \n");
             }
         }
         if(!isNullorEmpty(req.getLlPhantomNextAssembly())) {
             if(req.getLlPhantomNextAssembly().contains("%") || req.getLlPhantomNextAssembly().contains("_")) {
-               sql.append(" and lw.PHANTOM_NEXT_ASSEMBLY Like " + req.getLlPhantomNextAssembly() + " \n"); 
+               sql.append(" and lw.PHANTOM_NEXT_ASSEMBLY Like '" + req.getLlPhantomNextAssembly() + "' \n"); 
             } else {
                sql.append(" and lw.PHANTOM_NEXT_ASSEMBLY = '" + req.getLlPhantomNextAssembly() + "' \n");
             }
         }
         if(!isNullorEmpty(req.getLlEcpNumber())) {
             if(req.getLlEcpNumber().contains("%") || req.getLlEcpNumber().contains("_")) {
-               sql.append(" and lw.ECP_NUMBER Like " + req.getLlEcpNumber() + " \n"); 
+               sql.append(" and lw.ECP_NUMBER Like '" + req.getLlEcpNumber() + "' \n"); 
             } else {
                sql.append(" and lw.ECP_NUMBER = '" + req.getLlEcpNumber() + "' \n");
             }
         }
         if(!isNullorEmpty(req.getLlExternallyManaged())) {
             if(req.getLlExternallyManaged().contains("%") || req.getLlExternallyManaged().contains("_")) {
-               sql.append(" and lwitem.EXTERNALLY_MANAGED Like " + req.getLlExternallyManaged() + " \n"); 
+               sql.append(" and lwitem.EXTERNALLY_MANAGED Like '" + req.getLlExternallyManaged() + "' \n"); 
             } else {
                sql.append(" and lwitem.EXTERNALLY_MANAGED = '" + req.getLlExternallyManaged() + "' \n");
             }
         }
         if(req.getLlSoftwareType().size() > 0){
-            sql.append(" and lw.SOFTWARE_TYPE IN " + req.getLlSoftwareType() + " \n");
+            sql.append(" and lw.SOFTWARE_TYPE IN (" + req.getLlSoftwareType() + ") \n");
         }
         if(req.getLlItemType().size() > 0){
-            sql.append(" and lw.ITEM_TYPE IN " + req.getLlItemType() + " \n");
+            sql.append(" and lw.ITEM_TYPE IN (" + req.getLlItemType() + ") \n");
         }
 
         return sql.toString();

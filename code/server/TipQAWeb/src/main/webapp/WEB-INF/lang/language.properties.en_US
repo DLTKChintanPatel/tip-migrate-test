@@ -9546,3 +9546,4 @@ TRACEABILITY_ALLOCATED_LETTER = Traceability has been allocated to one or more N
 DELETE_SECONDARY_DOC = Are you sure you want to delete this Secondary File?
 MARK_AS_UNAPPROVED = Mark As Unapproved
 STATUS_NOT_BE_REVERSED = Status cannot be reversed
+MINIMUM_TOOLS_PREVENT = We do not have the minimum number of tools recorded as required. Please record the correct number of tools before this operation can be completed.

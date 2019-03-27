@@ -1,4 +1,4 @@
-// LINT_TAG B2E9CEB6BC422F4D64F35B43D5C9781CFE90329AB7F8A2E4478B2ACCB59213E3
+// LINT_TAG 74331282D770CA791A7ECE19E720ABF396685605E2E7121DCE3DC64D592FD12F
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GWorkOrderOperationSteps;
@@ -1301,7 +1301,7 @@ public class WorkOrderDAO extends BaseDAO {
         sb.append(" FROM SN_BOM_UPPER \n ");
         sb.append("   WHERE     (WORK_ORDER = :workOrder) \n ");
         sb.append("  AND (UL_PART_NUMBER = :partNumber) \n ");
-        sb.append("  AND (UL_PART_REV = 'A') \n ");
+        //sb.append("  AND (UL_PART_REV = 'A') \n ");
         sb.append("  AND (BUSINESS_UNIT = :businessUnit) \n ");
         sb.append("  AND (R_STATUS = 'A')) \n ");
         sb.append("  AND UL_REV IN \n ");
@@ -1309,7 +1309,7 @@ public class WorkOrderDAO extends BaseDAO {
         sb.append("  FROM SN_BOM_UPPER \n ");
         sb.append("  WHERE     (WORK_ORDER = :workOrder) \n ");
         sb.append("  AND (UL_PART_NUMBER = :partNumber) \n ");
-        sb.append("  AND (UL_PART_REV = 'A') \n ");
+        //sb.append("  AND (UL_PART_REV = 'A') \n ");
         sb.append("  AND (BUSINESS_UNIT = :businessUnit) \n ");
         sb.append("  AND (R_STATUS = 'A')) \n ");
         sb.append("  ORDER BY LL_ORDER \n ");
