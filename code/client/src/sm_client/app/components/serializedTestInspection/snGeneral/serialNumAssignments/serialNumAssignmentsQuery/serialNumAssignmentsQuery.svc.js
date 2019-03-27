@@ -6,8 +6,8 @@ class internalCustSerialNumRelQueryService {
         this.dataService = dataService;
     }
 
-    getInternalCustSerialNumRelQueryResultList(request){
-        return this.dataService.getInternalCustSerialNumRelQueryResultList(request).then(result => result.data);
+    getSerialNumberAssignmentsQueryResult(request){
+        return this.dataService.getSerialNumberAssignmentsQueryResult(request).then(result => result.data);
     }
 
     static factory ( dataService ) {

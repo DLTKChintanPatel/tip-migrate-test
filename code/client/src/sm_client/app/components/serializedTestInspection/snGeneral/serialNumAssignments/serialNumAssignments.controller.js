@@ -3,6 +3,8 @@
 import $log from 'hlog';
 import ComponentController from '../../../components.controller';
 import GridController from '../../../grid/grid.controller';
+import { openPartNumberFindForm } from '../../../common/partNumberFindForm/partNumberFindForm.controller';
+import { openWorkOrderFindForm } from '../../../common/workOrderFindForm/workOrderFindForm.controller';
 import { getGridInstance, getToolBarConfig, initGridStateStoring, activatePivotGrid, updatePivotGridConfig, gridDoubleClick, gridGetSelectedRowsDataAll } from '../../../grid/grid.controller';
 
 
@@ -135,16 +137,19 @@ class SerialNumAssignmentsController extends ComponentController {
         return isViewOnly;
     }
 
-    saveDataToDb () {
+    saveDataToDb (isDeleting) {
         $log.info( "saveDataToDb" );
         if(this.domain.selectedListRow){
             this.domain.selectedListRow.commentsText = this.removeHeadAndBodyTagsFromHTML(this.domain.selectedListRow.commentsText);
             let params = {
             "gSerialAssignRecord":              this.domain.selectedListRow,
                 "businessUnit":                 this.domain.selectedListRow.businessUnit,
-                "isUpdating":                   this.domain.selectedListRow.gserialAssignPk > 0 ? true : false,
+                "isUpdating":                   !isDeleting && this.domain.selectedListRow.gserialAssignPk > 0 ? true : false,
+                "isCreating":                   ( this.domain.selectedListRow.gserialAssignPk != 0 && this.domain.selectedListRow.gserialAssignPk > 0 ) ? false : true,
+                "isDeleting" :                  isDeleting? true: false,
+                "fromScreen":                   "SN_ASSIGNMENTS"
             };
-            this.dataService.updateSerialNumAssignments( params ).then( data =>{
+            this.dataService.updateInternalCustSerialNumRel( params ).then( data =>{
                 $log.info( "saveDataToDb result: ", data );
                 if ( data.data.message ) {
                     this.warningMessage = this.vari[0][data.data.message] ? this.vari[0][data.data.message] : data.data.message;
@@ -152,12 +157,77 @@ class SerialNumAssignmentsController extends ComponentController {
                 } else {
                     if ( params.isUpdating) {
                         this.domain.currentGridResults[this.domain.currentSerialNumAssignmentsRecordIndex] = data.data.gSerialAssignRecord;
+                    }else if(params.isCreating) {
+                        this.domain.currentGridResults.push( data.data.gSerialAssignRecord );
+                        this.domain.currentSerialNumAssignmentsRecordIndex = this.domain.currentGridResults.length - 1;
+                    } else if(params.isDeleting) {
+                        if ( this.domain.serialNumAssignmentsGridData && this.domain.serialNumAssignmentsGridData.length > 0 ) {
+                            let rowIndex = this.domain.serialNumAssignmentsGridData.indexOf( this.domain.selectedListRow );
+                            if ( rowIndex > -1 ) {
+                                this.domain.serialNumAssignmentsGridData.splice( rowIndex, 1 );
+                            }
+                        }
+                        if ( this.domain.currentGridResults && this.domain.currentGridResults.length > 0 ) {
+                            let rowIndex = this.domain.currentGridResults.indexOf( this.domain.selectedListRow );
+                            if ( rowIndex > -1 ) {
+                                this.domain.currentGridResults.splice( rowIndex, 1 );
+                            }
+                        }
+                        this.domain.selectedListRow = null;
+                        this.domain.originalRecord = null;
+                        this.$state.go( "app.serialnumassignments.serialnumassignmentslist", {},  { "reload": 'app.serialnumassignments.serialnumassignmentslist' } );
+                        return;
                     }
                     
                     this.setRecord( data.data.gSerialAssignRecord, this.Scope );
                 }
             });
         }
+    }
+
+    createNewRecord(){
+        this.domain.recordCreationInProcess = true;
+        this.domain.saveDataDisable = this.domain.recordCreationInProcess ? false : true;
+        this.domain.createNewDisable = true
+        this.domain.deleteDisable = true
+
+
+
+        this.domain.selectedListRow = {};
+        this.domain.selectedListRow.gserialAssignPk = 0;
+        this.domain.selectedListRow.isTextRevised = "F";
+        this.domain.selectedListRow.serialnum = ""
+        this.domain.selectedListRow.partNumber =""
+        this.domain.selectedListRow.workOrder = ""
+        this.domain.selectedListRow.operator =""
+        this.domain.selectedListRow.opdatetime = null;
+        this.domain.selectedListRow.assignRevision = "";
+        this.domain.selectedListRow.lastOperation = "";
+        this.domain.selectedListRow.custSerialNumber ="";
+        this.domain.selectedListRow.salesOrderNum = "";
+        this.domain.selectedListRow.revision = 1;
+        this.domain.selectedListRow.whoModified = this.userData.loginId;
+        this.domain.selectedListRow.dateModified = null;
+        this.domain.selectedListRow.storedUid = "";
+        this.domain.selectedListRow.rawUid ="";
+        this.domain.selectedListRow.concatenatedUid ="";
+        this.domain.selectedListRow.labelPrinted ="F";
+        this.domain.selectedListRow.contract = "";
+        this.domain.selectedListRow.contractLine = null;
+        this.domain.selectedListRow.assetId = "";
+        this.domain.selectedListRow.customerNumber ="";
+        this.domain.selectedListRow.assetNumber =""
+        this.domain.selectedListRow.locateCode ="";
+        this.domain.selectedListRow.custSnMtsn =0;
+        this.domain.selectedListRow.custSnAttachmentGrp =0
+        this.domain.selectedListRow.isCustSnAttachmentRevised ="F"
+        this.domain.selectedListRow.isCustSnTextRevised="F"
+        this.domain.selectedListRow.project = ""
+        this.domain.selectedListRow.commentsText = ""
+        this.domain.selectedListRow.businessUnit = this.userData.businessUnit;
+
+        this.$state.go( "app.serialnumassignments.serialnumassignmentsformview", {},  { "reload": 'app.serialnumassignments.serialnumassignmentsformview' } );
+        this.domain.dataChanged = true;
     }
 
 
@@ -190,6 +260,75 @@ class SerialNumAssignmentsController extends ComponentController {
         }
         return false;
     }
+
+    openPartNumberFindFormModal(){
+        openPartNumberFindForm(this, true);
+    }
+
+    partNumberFindFormGridClickOK(selectedRows){
+        angular.element( '#partNumberQuery' ).modal( 'hide' );
+        if(selectedRows && selectedRows.length > 0){
+            this.newPn = selectedRows[0].partNumber;
+        }
+    }
+
+    openWorkOrderFindFormModal(){
+        angular.element("#WorkOrderFind").modal("show")
+        openWorkOrderFindForm(this, null, null);
+    }
+
+    selectWorkOrderFind(selectedListRow){
+        angular.element("#WorkOrderFind").modal("hide")
+        if(selectedListRow){
+            this.newWo = selectedListRow.workOrder;
+        }
+    }
+
+    modifyKeyDataPrompt(){
+        this.newPn = this.domain.selectedListRow.partNumber;
+        this.newSn = this.domain.selectedListRow.serialnum;
+        this.newWo = this.domain.selectedListRow.workOrder;
+        this.modifyComment = "";
+        angular.element("#modifyKeyData").modal("show");
+    }
+
+    performModifyKeyData(){
+        if(!this.newPn || !this.newSn || !this.newWo){
+            this.warningMessage = this.vari[0].PLEASE_FILL_ALL_THE_FIELDS;
+            angular.element("#serialNumAssignmentsParentWarningModal").modal("show");
+            return;
+        }
+        let params ={
+            gSerialAssignRec : this.domain.selectedListRow,
+            newPn: this.newPn,
+            newSn: this.newSn,
+            newWo: this.newWo,
+            commentsText: this.modifyComment,
+            businessUnit: this.domain.selectedListRow.businessUnit
+        }
+        this.dataService.modifyKeyDataSnAssignment(params).then(data=>{
+            if(data.data.message){
+                this.warningMessage = this.vari[0][data.data.message] ? this.vari[0][data.data.message] : data.data.message;
+                angular.element("#serialNumAssignmentsParentWarningModal").modal("show");
+            }
+            else{
+                angular.element("#modifyKeyData").modal("hide");
+                let updatedRecord = data.data.gSerialAssignRec;
+                this.domain.selectedListRow.revision = updatedRecord.revision;
+                this.domain.selectedListRow.whoModified = updatedRecord.whoModified;
+                this.domain.selectedListRow.dateModified = updatedRecord.dateModified;
+                this.domain.selectedListRow.serialnum = updatedRecord.serialnum;
+                this.domain.selectedListRow.partNumber = updatedRecord.partNumber;
+                this.domain.selectedListRow.workOrder = updatedRecord.workOrder;
+                this.domain.selectedListRow.modelNumber = updatedRecord.modelNumber;
+                this.domain.selectedListRow.itemType = updatedRecord.itemType;
+                this.setRecord( this.domain.selectedListRow);
+                
+            }
+        })
+    }
+
+
 
 }
 
