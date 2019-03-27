@@ -1,4 +1,4 @@
-// LINT_TAG 3742915205E46D558831EF6A9C49958F66F89E5F0C0F10736BC649A58B93B7B0
+// LINT_TAG C0FAE274232E8A17535D7641FBA3F8D520F7B37535C52AC7B5CEEC1FD56F7FBE
 'use strict';
 import $log from 'hlog';
 import GTMasterController from '../gtMaster.controller'
@@ -207,7 +207,8 @@ class GTMasterGridViewController extends GTMasterController {
             {
                 alignment: 'center',
                 dataField: 'lastActivityDate',
-                caption: lang.DATE_LAST_ACTIVE
+                caption: lang.DATE_LAST_ACTIVE,
+                dataType : 'date'
             },
             {
                 alignment: 'center',
@@ -242,12 +243,14 @@ class GTMasterGridViewController extends GTMasterController {
             {
                 alignment: 'center',
                 dataField: 'lastCalDate',
-                caption: lang.DATE_LAST_CALIBRATION
+                caption: lang.DATE_LAST_CALIBRATION,
+                dataType : 'date'
             },
             {
                 alignment: 'center',
                 dataField: 'calDueDate',
-                caption: lang.DATE_NEXT_CALIBRATION_DUE
+                caption: lang.DATE_NEXT_CALIBRATION_DUE,
+                dataType : 'date'
             },
             {
                 alignment: 'center',
@@ -287,7 +290,8 @@ class GTMasterGridViewController extends GTMasterController {
             {
                 alignment: 'center',
                 dataField: 'statusCodeDate',
-                caption: lang.DATE_STATUS_REVISED
+                caption: lang.DATE_STATUS_REVISED,
+                dataType : 'date'
             },
             {
                 alignment: 'center',
@@ -322,12 +326,14 @@ class GTMasterGridViewController extends GTMasterController {
             {
                 alignment: 'center',
                 dataField: 'delinqNoticeDate',
-                caption: lang.DATE_DELINQUENCY_NOTICE_SENT
+                caption: lang.DATE_DELINQUENCY_NOTICE_SENT,
+                dataType : 'date'
             },
             {
                 alignment: 'center',
                 dataField: 'purchaseDate',
-                caption: lang.DATE_PURCHASED
+                caption: lang.DATE_PURCHASED,
+                dataType : 'date'
             },
             {
                 alignment: 'center',
@@ -407,17 +413,20 @@ class GTMasterGridViewController extends GTMasterController {
             {
                 alignment: 'center',
                 dataField: 'contractAuthDate',
-                caption: lang.CONTRACT_DATE_OF_AUTHORIZING_DOCUMENT
+                caption: lang.CONTRACT_DATE_OF_AUTHORIZING_DOCUMENT,
+                dataType : 'date'
             },
             {
                 alignment: 'center',
                 dataField: 'contractPostDate',
-                caption: lang.DATE_CONTRACT_POSTED
+                caption: lang.DATE_CONTRACT_POSTED,
+                dataType : 'date'
             },
             {
                 alignment: 'center',
                 dataField: 'invDate',
-                caption: lang.DATE_OF_INVENTORY
+                caption: lang.DATE_OF_INVENTORY,
+                dataType : 'date'
             },
             {
                 alignment: 'center',
@@ -427,12 +436,14 @@ class GTMasterGridViewController extends GTMasterController {
             {
                 alignment: 'center',
                 dataField: 'invRefDocDate',
-                caption: lang.INVENTORY_DATE_OF_AUTHORIZING_DOCUMENT
+                caption: lang.INVENTORY_DATE_OF_AUTHORIZING_DOCUMENT,
+                dataType : 'date'
             },
             {
                 alignment: 'center',
                 dataField: 'invPostDate',
-                caption: lang.DATE_INVENTORY_POSTED
+                caption: lang.DATE_INVENTORY_POSTED,
+                dataType : 'date'
             },
             {
                 alignment: 'center',
@@ -512,7 +523,8 @@ class GTMasterGridViewController extends GTMasterController {
             {
                 alignment: 'center',
                 dataField: 'dueDate',
-                caption: lang.DATE_OF_EXPECTED_RETURN
+                caption: lang.DATE_OF_EXPECTED_RETURN,
+                dataType : 'date'
             },
             {
                 alignment: 'center',
@@ -522,7 +534,8 @@ class GTMasterGridViewController extends GTMasterController {
             {
                 alignment: 'center',
                 dataField: 'freqChangeDate',
-                caption: lang.DATE_FREQUENCY_CHANGED
+                caption: lang.DATE_FREQUENCY_CHANGED,
+                dataType : 'date'
             },
             {
                 alignment: 'center',
@@ -537,7 +550,8 @@ class GTMasterGridViewController extends GTMasterController {
             {
                 alignment: 'center',
                 dataField: 'recalcCalDue',
-                caption: lang.RECALCULATED_CALIBRATION_DUE_DATE_ON_OUT_TRANSACT
+                caption: lang.RECALCULATED_CALIBRATION_DUE_DATE_ON_OUT_TRANSACT,
+                dataType : 'date'
             },
             {
                 alignment: 'center',
