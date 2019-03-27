@@ -1,4 +1,4 @@
-// LINT_TAG 22AF517657AE4CDD2C0E94C0FAD73BB52BF828C1150B1C062186DE816E66B720
+// LINT_TAG A45D8CBF87B120CBF28369156E76D11428359169151FBC75263634928059131B
 'use strict';
 import $log from 'hlog';
 import dmProcessController from '../dmProcess.controller';
@@ -1181,37 +1181,61 @@ class DmTaskPlanController extends dmProcessController {
         } );
     }
 
-    cleanup ( eventType ) {
-        $log.info( "cleanup eventType =" + eventType );
+    cleanup(eventType, event) {
+        $log.info("cleanup eventType =" + eventType);
         var doLogout = true;
-        switch ( eventType ) {
-            case "stateChange":
+        switch(eventType) {
+            case "messageHandler":
                 super.cleanup();
-                $log.info( "goingtostate=", super.getGoingToState() );
-                // this.saveData();
-                if ( ( !super.getGoingToState().includes( "app.nonconformance" ) || super.getGoingToState().includes( "app.nonconformance.dmlist" ) ) && this.domain.dmData.dmRecord && this.domain.dmData.dmRecord.dmsn > 0 ) {
-                    super.unlockDm( this.domain.dmData.dmRecord.dmsn );
-                }
                 doLogout = false;
                 break;
-            case "tip:download":
-                if ( this.dispoTaskInsAttachSettings.viewingDoc || this.taskResultsAttachSettings.viewingDoc ) {
-                    this.dispoTaskInsAttachSettings.viewingDoc = false;
-                    this.taskResultsAttachSettings.viewingDoc = false;
-                    doLogout = true;
+            case "stateChange":
+                if(event){
+                    //Need to show warning when user wants to navigate to different screen without creating a DM
+                    if(!this.domain.isFromUIConfiguration && !this.domain.saveDataDisable){
+                        this.goingToStateWithoutSaving = super.getGoingToState();
+                        event.preventDefault();
+                        doLogout = false;
+                        let warningMessage = this.vari[0].WARN_ON_NAVIGATION;
+                        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
+                            .then(response => {
+                                if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                                    if(this.goingToStateWithoutSaving){
+                                        this.domain.saveDataDisable = true;
+                                        this.domain.resetDmData();
+                                        this.$state.go(this.goingToStateWithoutSaving, {});
+                                    }
+                                }
+                            });
+                        break;
+                    }
                 }
+                super.cleanup();
+                $log.info("goingtostate=", super.getGoingToState());
+                if (!super.getGoingToState().includes("dmprocess")) {
+                    this.unlockDocument();
+                }
+                doLogout = false;
                 break;
             case "unloadHandler":
             case "tip:logout":
                 super.cleanup();
-                if ( this.domain.dmData.dmRecord && this.domain.dmData.dmRecord.dmsn > 0 ) {
-                    super.unlockDm( this.domain.dmData.dmRecord.dmsn );
-                    this.saveTaskPlans( true, true );
-                }
+                this.unlockDocument(true);
                 doLogout = false;
                 break;
+
         }
         return doLogout;
+    }
+
+    unlockDocument(cleanup) {
+        let params = {
+            "businessUnit": this.userData.businessUnit,
+            "loginId": this.userData.loginId,
+            "dmsn": this.domain.dmData.dmRecord.dmsn
+        };
+        $log.info('params: ' + params);
+        this.dataService.unlockDocument(params, cleanup);
     }
 
     openZoomMemoForm ( element ) {
