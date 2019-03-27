@@ -1,4 +1,4 @@
-// LINT_TAG AFEF881D65E0E1731032DF3044617D99ADA966E6DFA10DAD0CEEB5CD1D2EB91B
+// LINT_TAG EB95D32624B64515E7A74B04C6E90B868405E5ED7B90546D1B4CA8E6AEEE658B
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -2270,11 +2270,11 @@ public class ReceivingInspectionService {
                     }
                 }
                 if(StringUtils.isNotEmpty(first.getDefectCode())) {
-                    if(StringUtils.isEmpty(riResult.getOperationStatus())) {
-                        riResult.setOperationStatus(first.getOperationStatus());
+                    if(StringUtils.isEmpty(riResult.getDefectCode())) {
+                        riResult.setDefectCode(first.getDefectCode());
                         resultUpdated = true;
-                    } else if(!StringUtils.equals(riResult.getOperationStatus(), first.getOperationStatus())) {
-                        riResult.setOperationStatus(first.getOperationStatus());
+                    } else if(!StringUtils.equals(riResult.getDefectCode(), first.getDefectCode())) {
+                        riResult.setDefectCode(first.getDefectCode());
                         resultUpdated = true;
                     }
                 }
@@ -2400,6 +2400,7 @@ public class ReceivingInspectionService {
                     if(numResChanged) {
                         riNumResult.setWhoModified(who);
                         riNumResult.setDateModified(now);
+                        session.flush();
                         session.clear();
                         riResultDAO.saveRiNumResult(session, riNumResult);
                     }
@@ -2410,6 +2411,7 @@ public class ReceivingInspectionService {
                     rec.setResultAttachmentGrp(riResult.getResultAttachmentGrp());
 
                     rec.setRiNumResultPk(riNumResult.getRiNumResultPk());
+                    rec.setNumResultSn(riNumResult.getNumResultSn());
                     rec.setNumCritType(riNumResult.getCritType());
                 }
             }
