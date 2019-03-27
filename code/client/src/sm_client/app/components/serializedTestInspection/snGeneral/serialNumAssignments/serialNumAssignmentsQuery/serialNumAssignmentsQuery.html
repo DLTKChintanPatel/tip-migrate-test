@@ -52,7 +52,7 @@
                 <div class="col-md-4 col-sm-6">
                     <label class="wrap-lablel" style="width:170px;float: right" ng-attr-title="{{vm.vari[0].WORK_ORDER}}">{{vm.vari[0].WORK_ORDER}}</label>
                 </div>
-                <div class="col-md-3 col-sm-6">
+                <div class="col-md-3 col-sm-6 has-feedback">
                     <input type="text" class="form-control"  ng-model="vm.domain.queryObject.workOrder" capitalize="true"><span ng-click="vm.openWorkOrderFindFormModal()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                 </div>
             </div>
@@ -190,9 +190,7 @@
     </div>
 </div>
 
-<tippartnumberfindform lang='vm.vari[0]' pagescope='vm'></tippartnumberfindform>
 <tipoperationfindform lang='vm.vari[0]' pagescope='vm'></tipoperationfindform>
-<tipworkorderfindform lang='vm.vari[0]' pagescope='vm'></tipworkorderfindform>
 <tiplocationfindform lang='vm.vari[0]' pagescope='vm'></tiplocationfindform>
 <tipmodelnumberfindform lang='vm.vari[0]' pagescope='vm'></tipmodelnumberfindform>
 <tipserialassignfindform lang='vm.vari[0]' pagescope='vm'></tipserialassignfindform>

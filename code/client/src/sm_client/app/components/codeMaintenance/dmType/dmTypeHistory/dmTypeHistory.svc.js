@@ -1,4 +1,4 @@
-// LINT_TAG 3557467EBF997C075BFFE5DC4CC81784D865C3F557A9B650F280256CA06D833E
+// LINT_TAG 8208B76EE61C8DB3FE170E29CBAB8AE6DC87A34B27EA68F1CB78EDB8B43D5D2F
 'use strict';
 import $log from 'hlog';
 
@@ -26,7 +26,8 @@ class dmTypeHistoryService {
             {
                 "alignment": 'center',
                 "dataField": 'revisionDate',
-                "caption":   lang.DATE_REVISED
+                "caption":   lang.DATE_REVISED,
+                "dataType" : 'date'
             },
             {
                 "alignment": 'center',

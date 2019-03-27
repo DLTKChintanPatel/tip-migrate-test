@@ -1,4 +1,4 @@
-// LINT_TAG 1EE66DE667F1D64ADF03A40C1A5C0D0E26F226A1E1DC4A617C9357FF17C2F1EA
+// LINT_TAG 5CB6E1BD2912BFF35570A48D543753935BBE714CCADBFE0FC4BD1FF24E8708F6
 'use strict';
 import $log from 'hlog';
 
@@ -62,6 +62,7 @@ class dmDepartmentToApprovalRelationFormViewService {
                 "dataField":    'dateRevised',
                 "caption":      lang.REVISED_DATE,
                 "allowEditing": false,
+                "dataType" : 'date'
             },
             // {
             //     "alignment":    'center',

@@ -13,11 +13,11 @@ class serialNumAssignmentsListService {
                 dataField: 'operator',
                 caption: lang.OPERATOR
             },
-            {
-                alignment: 'center',
-                dataField: 'operatorName',
-                caption: lang.OPERATOR_NAME
-            },
+            // {
+            //     alignment: 'center',
+            //     dataField: 'operatorName',
+            //     caption: lang.OPERATOR_NAME
+            // },
           
             {
                 alignment: 'center',
@@ -38,6 +38,15 @@ class serialNumAssignmentsListService {
                 alignment: 'center',
                 dataField: 'modelNumber',
                 caption: lang.MODEL_NUMBER
+            },
+            {            
+                alignment: 'center',
+                dataField: 'itemType',
+                caption: lang.ITEM_TYPE,
+                "calculateCellValue": function ( data ) {
+                    let cellvalue = ( data.itemType == 'E') ? lang.ENGINEERING : data.itemType == 'M' ? lang.MANUFACTURING : lang.PHANTOM;
+                    return cellvalue;
+                },
             },
             {            
                 alignment: 'center',

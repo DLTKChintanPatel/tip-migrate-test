@@ -297,8 +297,8 @@
 
                     <!-- 8/14/2018: ANP: As talked with Badri,  Put this navigation as disable till the BO demo finish. After Demo we need to fix the navigation bar -->
 
-                    <!-- <div class="pull-right">
-                        <button class="btn btn-default btn-sm" ng-click="vm.clickFirst()">
+                    <div class="">
+                        <!-- <button class="btn btn-default btn-sm" ng-click="vm.clickFirst()">
                             <span class="glyphicon glyphicon-step-backward "></span>
                         </button>
                         <button class="btn btn-default btn-sm" ng-click="vm.clickPrevious()">
@@ -309,20 +309,20 @@
                         </button>
                         <button class="btn btn-default btn-sm" ng-click="vm.clickLast()">
                             <span class="glyphicon glyphicon-step-forward "></span>
-                        </button>
-                        <button ng-if="!vm.massDataEntry" class="btn btn-default btn-sm" ng-disabled="vm.tcdomain.snPwadmin.allowLowerConfigInsert != 'T'"  ng-click="vm.clickAddLower()">
+                        </button> -->
+                        <button ng-if="!vm.massDataEntry" class="btn btn-default btn-md" ng-disabled="vm.tcdomain.snPwadmin.allowLowerConfigInsert != 'T' || (vm.tcdomain.externalDomain == null && vm.tcdomain.accessType != 'E') "  ng-click="vm.clickAddLower()">
                             <span class="glyphicon glyphicon-plus"></span>
                         </button>
-                        <button ng-if="!vm.massDataEntry" class="btn btn-default btn-sm" ng-disabled="vm.tcdomain.snPwadmin.lowerConfigDel != 'T'"  ng-click="vm.clickDeleteLower()">
+                        <button ng-if="!vm.massDataEntry" class="btn btn-default btn-md" ng-disabled="vm.tcdomain.snPwadmin.lowerConfigDel != 'T' || (vm.tcdomain.externalDomain == null && vm.tcdomain.accessType != 'E')"  ng-click="vm.clickDeleteLower()">
                             <span class="glyphicon glyphicon-minus"></span>
                         </button>
-                        <button class="btn btn-default btn-sm" ng-disabled=""  ng-click="vm.clickSave()">
+                        <!-- <button class="btn btn-default btn-sm" ng-disabled=""  ng-click="vm.clickSave()">
                             <span class="glyphicon glyphicon-ok"></span>
                         </button>
                         <button class="btn btn-default btn-sm" ng-disabled=""  ng-click="vm.clickCancel()">
                             <span class="glyphicon glyphicon-remove"></span>
-                        </button>
-                    </div> -->
+                        </button> -->
+                    </div>
             </div>
         </div>
         <br/>

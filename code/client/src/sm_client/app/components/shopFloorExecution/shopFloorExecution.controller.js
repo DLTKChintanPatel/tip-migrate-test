@@ -1,4 +1,4 @@
-// LINT_TAG FC5516E48A6BE4A932A6C658470F02E44A7A780A877D21DD1614F42AD11021C6
+// LINT_TAG 957991E8F76F2FB61933EF74E8E291772D9440A5B7DCB58CF5E9C6E90C9D68ED
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -1586,31 +1586,7 @@ class ShopFloorExecutionController extends ComponentController {
     shopData() {
         //Load Tool Usage Entry Data
         if (this.domain.selectedWorkOrderData && this.domain.selectedWorkOrderData.workOrder) {
-            let params = {
-                "operationCode": this.domain.currentOperationInfo.woOperationStepRecord.operationCode,
-                "stepOrder": this.domain.currentOperationInfo.woOperationStepRecord.stepOrder,
-                "stepOrderSub": this.domain.currentOperationInfo.woOperationStepRecord.stepOrderSub,
-                "partNumber": this.domain.selectedWorkOrderData.partNumber,
-                "workOrder": this.domain.selectedWorkOrderData.workOrder,
-                "businessUnit": this.userData.businessUnit
-            };
-            this.dataService.getShopRecordToolsData(params)
-                .then(data => {
-                    $log.info('get shopTools Data: ', data);
-                    if (data.data.message) {
-                        this.warningMessage = data.data.message;
-                        angular.element("#warningModalParent").modal("show");
-                    } else {
-                        angular.element("#shopDataModal").modal("show");
-                        if (data.data.sfeToolUsage) {
-                            this.shopToolsGridData = data.data.sfeToolUsage;
-                            this.domain.setSnSetup(data.data.snSetup);
-                        } else {
-                            this.shopToolsGridData = [];
-                        }
-                        this.shopToolsGridConfig = this.getShopToolsGridConfig();
-                    }
-                });
+            loadShopRecordToolsData();
         } else {
             angular.element("#shopDataModal").modal("show");
             this.shopToolsGridData = [];
@@ -1640,6 +1616,34 @@ class ShopFloorExecutionController extends ComponentController {
         this.tcLowerLevelList = this.getTcLowerLevelListForMassDataEntry();
         this.isSerialized = (this.domain.selectedWorkOrderData.woSerialCount && this.domain.selectedWorkOrderData.woSerialCount > 0) ? true : false;
         this.tcLowerLevelGridConfig = this.getLowerLevelGridConfig(!this.recordIsViewOnly, this.isSerialized);
+    }
+
+    loadShopRecordToolsData() {
+        let params = {
+            "operationCode": this.domain.currentOperationInfo.woOperationStepRecord.operationCode,
+            "stepOrder": this.domain.currentOperationInfo.woOperationStepRecord.stepOrder,
+            "stepOrderSub": this.domain.currentOperationInfo.woOperationStepRecord.stepOrderSub,
+            "partNumber": this.domain.selectedWorkOrderData.partNumber,
+            "workOrder": this.domain.selectedWorkOrderData.workOrder,
+            "businessUnit": this.userData.businessUnit
+        };
+        return this.dataService.getShopRecordToolsData(params)
+            .then(data => {
+                $log.info('get shopTools Data: ', data);
+                if (data.data.message) {
+                    this.warningMessage = data.data.message;
+                    angular.element("#warningModalParent").modal("show");
+                } else {
+                    angular.element("#shopDataModal").modal("show");
+                    if (data.data.sfeToolUsage) {
+                        this.shopToolsGridData = data.data.sfeToolUsage;
+                        this.domain.setSnSetup(data.data.snSetup);
+                    } else {
+                        this.shopToolsGridData = [];
+                    }
+                    this.shopToolsGridConfig = this.getShopToolsGridConfig();
+                }
+            });
     }
 
     fullScreenModal() {
@@ -2125,7 +2129,7 @@ class ShopFloorExecutionController extends ComponentController {
         Promise.all([promise1]).then(() => {
             let promise2 = this.getSavedElementsData();
             Promise.all([promise2]).then(() => {
-                if (this.validateCustomElementData()) {
+                if (this.validateCustomElementData(completeAll)) {
                     this.dataService.getGSerialAssignRecords(params).then(data => {
                         if (data.data.message) {
                             this.warningMessage = data.data.message;
@@ -2448,6 +2452,15 @@ class ShopFloorExecutionController extends ComponentController {
                     deferred.reject();
                 }
             });
+        } else if (this.domain.currentOperationInfo.operation.reqToolUsage == 'T' &&
+            this.domain.currentOperationInfo.operation.minToolsRequired ) {
+                this.loadShopRecordToolsData().then(data => {
+                    if(this.shopToolsGridData && this.shopToolsGridData.length <= this.domain.currentOperationInfo.operation.minToolsRequired) {
+                        this.warningMessage = this.vari[0].MINIMUM_TOOLS_PREVENT;
+                        angular.element("#notWitnessedQuantityPrev").modal("show");
+                        deferred.reject();
+                    }
+                });
         } else {
             deferred.resolve();
         }
@@ -3120,9 +3133,9 @@ class ShopFloorExecutionController extends ComponentController {
         });
     }
 
-    validateCustomElementData() {
+    validateCustomElementData(completeAll) {
         let isValid = true;
-        if (this.enableCustomDataCapture) {
+        if (this.enableCustomDataCapture && completeAll) {  //Do not validate required field if completing partially
             this.warningMessage = this.vari[0].CUSTOM_FIELDS_ARE_EMPTY;
             for (let i = 0; i < this.customDataCaptureView.length; i++) {
                 if (this.customDataCaptureView[i].isRequired && this.isNullOrEmpty(this.customElementData[this.customDataCaptureView[i].bindValue])) {

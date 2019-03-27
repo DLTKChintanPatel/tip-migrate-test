@@ -1,4 +1,4 @@
-// LINT_TAG 7F74F31ABC1EAB549F3BB825436A1327737E7A302FACE9970D43AD9B81D29221
+// LINT_TAG B06CCD99C8B166A2D522E105BE49BC86AB9A4CD37AD81877F671D9AFC6A28952
 'use strict';
 import $log from 'hlog';
 import dmProcessController from '../dmProcess.controller';
@@ -99,7 +99,7 @@ class DmApprovalsController extends dmProcessController {
     }
 
     applyMenuItemAccess() {
-        if(this.userData.menuAccessMap.DMtsApprovals659.accessType === "E"){
+        if(this.userData.menuAccessMap.DMtsApprovals659.accessType === "E" && this.domain.screenViewOnly == false){
             this.isStatusViewOnly = false;
         } else {
             this.isStatusViewOnly = true;
@@ -525,29 +525,61 @@ class DmApprovalsController extends dmProcessController {
         });
     }
 
-    cleanup(eventType) {
+    cleanup(eventType, event) {
         $log.info("cleanup eventType =" + eventType);
         var doLogout = true;
-        switch (eventType) {
-            case "stateChange":
+        switch(eventType) {
+            case "messageHandler":
                 super.cleanup();
-                $log.info("goingtostate=", super.getGoingToState());
                 doLogout = false;
                 break;
-            case "tip:download":
-                if (this.commentsAttachSettings.viewingDoc || this.updatecommentsAttachSettings.viewingDoc) {
-                    this.commentsAttachSettings.viewingDoc = false;
-                    this.updatecommentsAttachSettings.viewingDoc = false;
-                    doLogout = false;
+            case "stateChange":
+                if(event){
+                    //Need to show warning when user wants to navigate to different screen without creating a DM
+                    if(!this.domain.isFromUIConfiguration && !this.domain.saveDataDisable && this.domain.dmData.dmRecord && this.domain.dmData.dmRecord.dmsn){
+                        this.goingToStateWithoutSaving = super.getGoingToState();
+                        event.preventDefault();
+                        doLogout = false;
+                        let warningMessage = this.vari[0].WARN_ON_NAVIGATION;
+                        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
+                            .then(response => {
+                                if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                                    if(this.goingToStateWithoutSaving){
+                                        this.domain.saveDataDisable = true;
+                                        this.domain.resetDmData();
+                                        this.$state.go(this.goingToStateWithoutSaving, {});
+                                    }
+                                }
+                            });
+                        break;
+                    }
                 }
+                super.cleanup();
+                $log.info("goingtostate=", super.getGoingToState());
+                if (!super.getGoingToState().includes("dmprocess")) {
+                    this.unlockDocument();
+                }
+                doLogout = false;
                 break;
             case "unloadHandler":
             case "tip:logout":
                 super.cleanup();
+                this.unlockDocument(true);
                 doLogout = false;
                 break;
+
         }
         return doLogout;
+    }
+
+    unlockDocument(cleanup) {
+        let params = {
+            "businessUnit": this.userData.businessUnit,
+            "loginId": this.userData.loginId,
+            "dmsn": this.domain.dmData.dmRecord.dmsn
+        };
+        $log.info('params: ' + params);
+        this.dataService.unlockDocument(params, cleanup);
     }
 
     drilldownApprovedBy(index) {

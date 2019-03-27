@@ -1,4 +1,4 @@
-// LINT_TAG E86461E0ABA6BD4E514A25538A735809C9BA4C9811C52E939A68FA500074F11C
+// LINT_TAG 6F467FAF63052376A8052FC1805D56CBC484245130C710D6B121C97E2C735C9D
 'use strict';
 import $log from 'hlog';
 import gtEscalationController from '../gtEscalation.controller';
@@ -368,9 +368,10 @@ whoModified: this.record.whoModified,
             {
                 "alignment":    'center',
                 "dataField":    'nextEscDate',
-                "dataType":     'escPmDate',
+                //"dataType":     'escPmDate',
                 "caption":      lang.DATE_NEXT_PM_ESCALATION_DUE,
-                "cssClass":     'readonly'
+                "cssClass":     'readonly',
+                "dataType" : 'date'
             },
             {
                 "alignment":    'center',

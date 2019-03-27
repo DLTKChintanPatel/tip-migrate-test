@@ -1,4 +1,4 @@
-// LINT_TAG 6938F2745A97E6EE2FB258DCE2FFFB4C1E16480BE0CB320F0AD9BDD0D55306B4
+// LINT_TAG 8FAE11F0FDDE03062AA3F2D7201A2DA26CD6629F7731698981D6BD44B479E834
 'use strict';
 import $log from 'hlog';
 import gtTransactionController from '../gtintransaction.controller'
@@ -122,7 +122,8 @@ class gtInTransactionInFromSupplierController extends gtTransactionController {
             {
                 alignment: 'center',
                 dataField: 'stockRoom',
-                caption: lang.DATE_OF_SHIPPER_DOCUMENT
+                caption: lang.DATE_OF_SHIPPER_DOCUMENT,
+                dataType : 'date'
             },
             {
                 alignment: 'center',
@@ -142,7 +143,8 @@ class gtInTransactionInFromSupplierController extends gtTransactionController {
             {
                 alignment: 'center',
                 dataField: 'certificateNum',
-                caption: lang.DATE_LAST_CALIBRATED
+                caption: lang.DATE_LAST_CALIBRATED,
+                dataType : 'date'
             },
             {
                 alignment: 'center',
@@ -157,12 +159,14 @@ class gtInTransactionInFromSupplierController extends gtTransactionController {
             {
                 alignment: 'center',
                 dataField: 'manufacturer',
-                caption: lang.DATE_OF_EXPECTED_RETURN
+                caption: lang.DATE_OF_EXPECTED_RETURN,
+                dataType : 'date'
             },
             {
                 alignment: 'center',
                 dataField: 'manufacturerSn',
-                caption: lang.DATE_SENT
+                caption: lang.DATE_SENT,
+                dataType : 'date'
             },
             {
                 alignment: 'center',
@@ -193,12 +197,14 @@ class gtInTransactionInFromSupplierController extends gtTransactionController {
             {
                 alignment: 'center',
                 dataField: 'category',
-                caption: lang.DATE_NEXT_CALIBRATION_DUE
+                caption: lang.DATE_NEXT_CALIBRATION_DUE,
+                dataType : 'date'
             },
             {
                 alignment: 'center',
                 dataField: 'category',
-                caption: lang.DATE_AUTHORIZING_DOCUMENT
+                caption: lang.DATE_AUTHORIZING_DOCUMENT,
+                dataType : 'date'
             },
             {
                 alignment: 'center',
@@ -223,7 +229,8 @@ class gtInTransactionInFromSupplierController extends gtTransactionController {
             {
                 alignment: 'center',
                 dataField: 'category',
-                caption: lang.DATE_CALIBRATION_COMPLETED
+                caption: lang.DATE_CALIBRATION_COMPLETED,
+                dataType : 'date'
             },
             {
                 alignment: 'center',

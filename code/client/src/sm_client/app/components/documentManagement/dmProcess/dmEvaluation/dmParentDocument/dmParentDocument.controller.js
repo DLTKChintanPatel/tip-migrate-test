@@ -1,4 +1,4 @@
-// LINT_TAG 70CB2BB8198FBF486ADEDD3461AB3C4B9B3BE3BBEE06851504BA7D7D9689D748
+// LINT_TAG 95C21D9B50232E5375830529DF0CE7D909D0D0868E6C2B4EE70C712F6F2802C9
 'use strict';
 import $log from 'hlog';
 //import dmProcessController from '../../dmProcess.controller';
@@ -70,8 +70,6 @@ class DmParentDocumentController extends dmEvaluationController {
             }
         }
 
-
-
         $scope.$on('tip:logout', () => {
             $log.info("dmParentDocument tip:logout");
             self.removeOrAddListeners(false);
@@ -125,7 +123,7 @@ class DmParentDocumentController extends dmEvaluationController {
         this.initUISortingOptions();
         this.loadFracasIdentifier();
         this.loadCommentData(this.domain.dmData.dmRecord);
-        if (this.domain.dmData.keyword) {
+        if (this.domain.dmData.keyword && this.domain.dmData.keyword.length > 0) {
             this.dmDocumentToKeywordList = this.domain.dmData.keyword;
         }
         this.getNcPwadmin();
@@ -136,7 +134,7 @@ class DmParentDocumentController extends dmEvaluationController {
             this.setScreenViewOnly();
         } else {
             if (this.userData.menuAccessMap.DMtsEvaluation659.accessType === "E") {
-                if (this.domain.dmData.dmRecord.dmStatus === 'WE') {
+                if (this.domain.dmData.dmRecord.dmStatus === 'WE' && !this.domain.screenViewOnly) {
                     this.screenIsViewOnly = false;
                 } else {
                     this.screenIsViewOnly = true;
@@ -551,12 +549,19 @@ class DmParentDocumentController extends dmEvaluationController {
     }
 
     saveData() {
+        if(this.domain.copyDmData && this.domain.copyDmData.dmRecord && this.domain.copyDmData.dmRecord.dmsn){
+            this.unlockDocument();
+        }
         let params = angular.copy(this.domain.dmData.dmRecord);
-        params.dmDocumentToKeywordList = this.dmDocumentToKeywordList;
-        params.keywordsUpdated = this.domain.dmData.dmRecord.keywordsUpdated;
+        params.dmDocumentToKeywordList = this.dmDocumentToKeywordList ? this.dmDocumentToKeywordList : [];
+        params.keywordsUpdated = this.domain.dmData.dmRecord.keywordsUpdated ? this.domain.dmData.dmRecord.keywordsUpdated : false;
         params.dropAutoLink = this.dropAutoLink;
         if (this.domain.dmData && this.domain.dmData.attachedDocuments && this.domain.dmData.attachedDocuments.length > 0) {
             params.createAttach = this.domain.dmData.attachedDocuments[0];
+            params.filename = this.domain.dmData.attachedDocuments[0].filename;
+        }
+        if(params.dmsn == ""){
+            params.dmsn = 0;
         }
         if (this.validateFields()) {
             this.dataService.saveOrUpdateDmDocument(params).then(data => {
@@ -564,6 +569,11 @@ class DmParentDocumentController extends dmEvaluationController {
                     this.warningMessage = this.getVariMessage(data.data.message);
                     angular.element("#warningMess").modal("show");
                 } else if (data.data.dmDocument) {
+                    if(!this.domain.dmData.dmRecord.dmsn){
+                        this.domain.dmResults.push(data.data.dmDocument);
+                        this.domain.currentDmRecordIndex = this.domain.dmResults.length-1; 
+                        this.domain.selectedListRow = data.data.dmDocument;
+                    }
                     this.domain.dmData.dmRecord = data.data.dmDocument;
                     this.dmDocumentToKeywordList = data.data.dmDocumentToKeywordList;
                     //Original copy for use
@@ -572,6 +582,7 @@ class DmParentDocumentController extends dmEvaluationController {
                     this.domain.deleteDisable = false;
                     this.domain.saveDataDisable = true;
                     this.dropAutoLink = false;
+                    this.domain.makeDmCopy();
                     if (data.data.message && data.data.message === "AUTO_PROCESS") {
                         this.scope.$emit("PROCESS_DM", "PROCESS_DM");
                     }
@@ -643,22 +654,27 @@ class DmParentDocumentController extends dmEvaluationController {
     }
 
     cancelChanges() {
-        this.domain.saveDataDisable = true;
-        this.domain.resetDmData();
-        this.dmDocumentToKeywordList = this.domain.dmData ? this.domain.dmData.keyword : [];
+        if(this.copyDmData && this.copyDmData.dmRecord && this.domain.dmData.dmRecord.dmsn == this.copyDmData.dmRecord.dmsn){
+            this.domain.saveDataDisable = true;
+            this.domain.resetDmData();
+            this.dmDocumentToKeywordList = this.domain.dmData ? this.domain.dmData.keyword : [];
 
-        if (this.dmDocumentToKeywordList && this.dmDocumentToKeywordList.length > 0) {
-            this.selectedRelationIndex = 0;
+            if (this.dmDocumentToKeywordList && this.dmDocumentToKeywordList.length > 0) {
+                this.selectedRelationIndex = 0;
+            } else {
+                this.selectedRelationIndex = null;
+            }
+            this.keywordGridEdited = false;
+            this.keywordGridNew = false;
+            this.loadCommentData(this.domain.dmData ? this.domain.dmData.dmRecord : null);
+            if (this.domain.dmData && this.domain.dmData.dmRecord) {
+                this.loadUILayout(this.domain.dmData.dmRecord.dmTypeCode);
+            } else {
+                this.defaultScreenSetup();
+            }
         } else {
-            this.selectedRelationIndex = null;
-        }
-        this.keywordGridEdited = false;
-        this.keywordGridNew = false;
-        this.loadCommentData(this.domain.dmData ? this.domain.dmData.dmRecord : null);
-        if (this.domain.dmData && this.domain.dmData.dmRecord) {
-            this.loadUILayout(this.domain.dmData.dmRecord.dmTypeCode);
-        } else {
-            this.defaultScreenSetup();
+            this.domain.saveDataDisable = true;
+            this.listGridSelect(this.domain.selectedListRow, false);
         }
     }
 
@@ -984,15 +1000,15 @@ class DmParentDocumentController extends dmEvaluationController {
     }
 
     allowCheckIn() {
-        return (!this.screenIsViewOnly && this.domain.dmData && this.domain.dmData.dmRecord && this.domain.dmData.dmRecord.dateCheckedout && this.domain.pwAdmin && this.domain.pwAdmin.allowChkinChkout == 'T');
+        return (!this.screenIsViewOnly && this.domain.dmData && this.domain.dmData.dmRecord && this.domain.dmData.dmRecord.dateCheckedout && this.domain.pwAdmin && this.domain.pwAdmin.allowChkinChkout == 'T' && !this.domain.screenViewOnly);
     }
 
     allowCheckOut() {
-        return (!this.screenIsViewOnly && this.domain.dmData && this.domain.dmData.dmRecord && !this.domain.dmData.dmRecord.dateCheckedout && this.domain.pwAdmin && this.domain.pwAdmin.allowChkinChkout == 'T');
+        return (!this.screenIsViewOnly && this.domain.dmData && this.domain.dmData.dmRecord && !this.domain.dmData.dmRecord.dateCheckedout && this.domain.pwAdmin && this.domain.pwAdmin.allowChkinChkout == 'T' && !this.domain.screenViewOnly);
     }
 
     allowUndoCheckout() {
-        return (!this.screenIsViewOnly && this.domain.dmData && this.domain.dmData.dmRecord && this.domain.dmData.dmRecord.dateCheckedout && this.domain.pwAdmin && this.domain.pwAdmin.allowChkinChkout == 'T');
+        return (!this.screenIsViewOnly && this.domain.dmData && this.domain.dmData.dmRecord && this.domain.dmData.dmRecord.dateCheckedout && this.domain.pwAdmin && this.domain.pwAdmin.allowChkinChkout == 'T' && !this.domain.screenViewOnly);
     }
 
     allowViewFamily() {
@@ -1109,7 +1125,7 @@ class DmParentDocumentController extends dmEvaluationController {
     }
 
     allowNc() {
-        if(!this.screenIsViewOnly && this.domain.dmData && this.domain.dmData.dmRecord && this.domain.dmData.dmRecord.dmStatus == "WE" && this.ncPwadmin && this.ncPwadmin.allowDocumentCreation === "T"){
+        if(!this.screenIsViewOnly && this.domain.dmData && this.domain.dmData.dmRecord && this.domain.dmData.dmRecord.dmStatus == "WE" && this.ncPwadmin && this.ncPwadmin.allowDocumentCreation === "T" && !this.domain.screenViewOnly){
             if(this.domain.dmData.dmType && this.domain.dmData.dmType.usingNcTrace === "T" && this.domain.saveDataDisable && !this.domain.dmData.dmRecord.ncsn){
                 return true;
             } 
@@ -2428,6 +2444,66 @@ class DmParentDocumentController extends dmEvaluationController {
         this.domain.dmData.dmRecord.poLine = rows[0].poLine;
         this.dataUpdated();
         this.loadUILayout(this.domain.dmData.dmType.dmTypeCode);
+    }
+
+    cleanup(eventType, event) {
+        $log.info("cleanup eventType =" + eventType);
+        var doLogout = true;
+        switch(eventType) {
+            case "messageHandler":
+                super.cleanup();
+                doLogout = false;
+                break;
+            case "stateChange":
+                if(event){
+                    //Need to show warning when user wants to navigate to different screen without creating a DM
+                    if(!this.domain.isFromUIConfiguration && !this.domain.saveDataDisable){
+                        this.goingToStateWithoutSaving = super.getGoingToState();
+                        //added because state reload is used on cancel changes
+                        if(this.stateName != this.goingToStateWithoutSaving){
+                            event.preventDefault();
+                            doLogout = false;
+                            let warningMessage = this.vari[0].WARN_ON_NAVIGATION;
+                            this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
+                                .then(response => {
+                                    if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                                        if(this.goingToStateWithoutSaving){
+                                            this.domain.saveDataDisable = true;
+                                            this.domain.resetDmData();
+                                            this.$state.go(this.goingToStateWithoutSaving, {});
+                                        }
+                                    }
+                                });
+                            break;
+                        }
+                    }
+                }
+                super.cleanup();
+                $log.info("goingtostate=", super.getGoingToState());
+                if (!super.getGoingToState().includes("dmprocess")) {
+                    this.unlockDocument();
+                }
+                doLogout = false;
+                break;
+            case "unloadHandler":
+            case "tip:logout":
+                super.cleanup();
+                this.unlockDocument(true);
+                doLogout = false;
+                break;
+
+        }
+        return doLogout;
+    }
+
+    unlockDocument(cleanup) {
+        let params = {
+            "businessUnit": this.userData.businessUnit,
+            "loginId": this.userData.loginId,
+            "dmsn": this.domain.copyDmData.dmRecord.dmsn
+        };
+        $log.info('params: ' + params);
+        this.dataService.unlockDocument(params, cleanup);
     }
 }
 

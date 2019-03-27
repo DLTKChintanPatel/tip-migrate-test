@@ -1,4 +1,4 @@
-// LINT_TAG D259A168DD5EC8712442DDE642D1D42C8AE05EECFBD4C18028C10F594046DB36
+// LINT_TAG 41F1D710D91DCC3A8EBD4B2CFAA30FB7AAAE1C9C61D3ABEA717D9CBC94B597AD
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -6920,6 +6920,25 @@ class DataService {
     
     // Trace Elem Transactions End
 
+    // SN Assignments Start
+    getSerialNumberAssignmentsQueryResult(params){
+        return this.doPut('sn/getSerialNumberAssignmentsQueryResult', params); 
+    }
+
+    // getTraceElementTransactionsAuditTrail(params){
+    //     return this.doPut('sn/getTraceElementTransactionsAuditTrail', params); 
+    // }
+
+    // updateInternalCustSerialNumRel(params){
+    //     return this.doPut('sn/updateInternalCustSerialNumRel', params); 
+    // }
+    
+    modifyKeyDataSnAssignment(params){
+        return this.doPut('sn/modifyKeyDataSnAssignment', params); 
+    }
+    
+    // SN Assignments End
+
 
     saveOrUpdateRecordToolUsages(params) {
         return this.doPut('gt/saveOrUpdateRecordToolUsages', params);
@@ -6971,6 +6990,30 @@ class DataService {
 
     updateSecondaryDmDocument(params){
         return this.doPut('dm/updateSecondaryDmDocument', params);
+    }
+
+    getSnTransactionsList(params){
+        return this.doPut('sn/getSnTransactionsList', params);
+    }
+
+    getMaintenanceDetailsHistoryList(params){
+        return this.doPut('gt/getMaintenanceDetails', params);
+    }
+
+    saveOrUpdateGtIntervalResult(params){
+        return this.doPut('gt/saveOrUpdateMaintenanceDetails', params);
+    }
+
+    lockDocument(params) {
+        return this.doPut('dm/lock', params);
+    }
+
+    unlockDocument(params, cleanup) {
+        if (cleanup) {
+            return this.doSyncPut('dm/unlockLogout', params);
+        } else {
+            return this.doPut('dm/unlock', params);
+        }
     }
 
     static factory($q, $http, restService) {

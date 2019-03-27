@@ -2391,6 +2391,40 @@ class tcDetailService {
         return this.dataService.createIndependentTcRecord( params ).then( result => result.data );
     }
 
+    getTcNewDataRowObjDefaults(ulsn, businessUnit, ulQuantity, loginId){
+      
+        // $log.info('getTcNewDataRowObjDefaults()', ulsn, businessUnit, ulQuantity, loginId);
+    /*  "llsn": 1461,
+        "ulRev": 1.004,
+  */
+        let rtn = {};
+        rtn.llUlsn = ulsn;
+        rtn.businessUnit = businessUnit;
+        rtn.llSerialNumber = '';
+        rtn.lotCode = '';
+        rtn.heatCode = '';
+        rtn.totalQuantity = 1*ulQuantity;
+        rtn.llQuantity = 1;
+        rtn.llPartNumber = '';
+        rtn.llPartDesc = null;
+        rtn.llRefDesignator = null;
+        rtn.llDesignRevision = null;
+        rtn.whoModified = loginId;
+        rtn.llCustMtsn = 0;
+        rtn.attachmentGrp = 0;
+        rtn.traceBySerialNumber = 'F';
+        rtn.traceByLotCode = 'F';
+        rtn.traceByHeatCode = 'F';  
+        rtn.llComponentBomConfigId = 0;
+        rtn.llcustText = "";
+        rtn.isTextRevised = false;
+        rtn.isInserted = true;
+        rtn.isDeleted = false;
+        rtn.isModified = false;
+        
+        return rtn;
+    }
+
     static factory ( dataService ) {
         return new tcDetailService( dataService );
     }

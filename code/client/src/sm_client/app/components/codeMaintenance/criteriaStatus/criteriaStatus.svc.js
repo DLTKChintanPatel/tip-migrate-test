@@ -1,4 +1,4 @@
-// LINT_TAG FF8D103ECEC2F24E1F444161AD64F31FFC40D0838DB1D5F866424EBE1E360D5A
+// LINT_TAG 762BAE7203A4D923D5C4995C4CD62C12D41B6D078223FA14827F42C9F816BFA6
 'use strict';
 
 class CriteriaStatusService {
@@ -96,7 +96,8 @@ class CriteriaStatusService {
             {
                 alignment: 'center',
                 dataField: 'dateModified',
-                caption: lang.DATE_REVISED
+                caption: lang.DATE_REVISED,
+                dataType : 'date'
             },
             {
                 alignment: 'center',

@@ -11,6 +11,11 @@ import serialNumAssignmentsService from './serialNumAssignments.svc.js';
 import serialNumAssignmentsQuery from './serialNumAssignmentsQuery/serialNumAssignmentsQuery.js';
 import serialNumAssignmentsList from './serialNumAssignmentsList/serialNumAssignmentsList.js';
 import serialNumAssignmentsFormView from './serialNumAssignmentsFormView/serialNumAssignmentsFormView.js';
+// import serialNumAssignmentsTrans from './serialNumAssignmentsTrans/serialNumAssignmentsTrans.js';
+
+import partNumberFindForm from '../../../common/partNumberFindForm/partNumberFindForm';
+import workOrderFindForm from '../../../common/workOrderFindForm/workOrderFindForm';
+
 
 
 let serialNumAssignments = angular.module( 'app.serialnumassignments', [
@@ -19,6 +24,9 @@ let serialNumAssignments = angular.module( 'app.serialnumassignments', [
     serialNumAssignmentsQuery.name,
     serialNumAssignmentsList.name,
     serialNumAssignmentsFormView.name,
+    // serialNumAssignmentsTrans.name,
+    'partnumberfindform',
+    'workorderfindform'
 ] )
     .config( ( $stateProvider, $urlRouterProvider )=>{
         $urlRouterProvider.otherwise( '/' );

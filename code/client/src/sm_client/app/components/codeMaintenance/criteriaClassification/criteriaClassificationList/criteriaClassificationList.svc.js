@@ -1,4 +1,4 @@
-// LINT_TAG 319DF7F39628659091E52635FC9395C9ADEDF374EF130C47CC0B77F1230D63AA
+// LINT_TAG AED2FC1AC82F89697CB69F1E02F0A8C887B9B32763E8C4D5375607FAF4F2364C
 'use strict';
 
 class CriteriaClassificationListService {
@@ -31,7 +31,8 @@ class CriteriaClassificationListService {
             {
                 alignment: 'center',
                 dataField: 'dateRevised',
-                caption: lang.DATE_REVISED
+                caption: lang.DATE_REVISED,
+                dataType : 'date'
             },
             {
                 alignment: 'center',

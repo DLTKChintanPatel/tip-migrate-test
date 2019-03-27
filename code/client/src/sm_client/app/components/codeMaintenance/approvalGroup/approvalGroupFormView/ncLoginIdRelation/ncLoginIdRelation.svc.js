@@ -1,4 +1,4 @@
-// LINT_TAG 6FF35A986407387D10B33B342DCD3190F35FFD97A7F0674507777471A10214DA
+// LINT_TAG 470964B4F80B677DD42A9CD7A13791499BE6DB62930F2519F31A02B88644A733
 'use strict';
 
 class ncLoginIdRelationService {
@@ -72,7 +72,8 @@ class ncLoginIdRelationService {
                 "caption":      lang.DATE_REVISED,
                 "allowEditing": false,
                 "cssClass":     'readonly',
-                calculateCellValue: data => this.dataService.dateToFrmtDateDetailed(data.dateModified)
+                calculateCellValue: data => this.dataService.dateToFrmtDateDetailed(data.dateModified),
+                dataType : 'date'
             },
             {
                 "alignment":    'center',

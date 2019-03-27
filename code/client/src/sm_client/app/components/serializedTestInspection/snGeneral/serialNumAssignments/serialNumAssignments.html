@@ -10,9 +10,11 @@
                 <button class="btn" title="Back" ng-click="vm.prevRecord()"><i class="glyphicon glyphicon-backward noMargin"></i></button>
                 <button class="btn" title="Forward" ng-click="vm.nextRecord()"><i class="glyphicon glyphicon-forward noMargin"></i></button>
                 <button class="btn" title="End"  ng-click="vm.lastRecord()"><i class="glyphicon glyphicon-step-forward noMargin"></i></button>
-                <button class="btn" title="Delete" ng-click="vm.deleteWarning()"  ng-disabled="!vm.checkSaveDataFlag()  || vm.domain.accessType !='E' || !vm.domain.selectedListRow || vm.domain.selectedListRow.snDevHistRptPk == 0" ><i class="glyphicon glyphicon-minus noMargin"></i></button>
+                <button class="btn" title="New" ng-click="vm.createNewRecord()" ng-disabled="!vm.checkSaveDataFlag()  || vm.domain.accessType != 'E'" ><i class="glyphicon glyphicon-plus noMargin"></i></button>
+                <button class="btn" title="Delete" ng-click="vm.deleteWarning()"  ng-disabled="!vm.checkSaveDataFlag()  || vm.domain.accessType !='E' || !vm.domain.selectedListRow || vm.domain.selectedListRow.gserialAssignPk == 0" ><i class="glyphicon glyphicon-minus noMargin"></i></button>
                 <button class="btn" title="Save" ng-click="vm.saveDataToDb(false)" ng-disabled="vm.checkSaveDataFlag() || vm.domain.accessType != 'E'" ><i class="glyphicon glyphicon-ok noMargin"></i></button>
                 <button class="btn" title="Cancel" ng-click="vm.cancelEdit()" ng-disabled="vm.checkSaveDataFlag() || vm.domain.accessType != 'E'" ><i class="glyphicon glyphicon-remove noMargin"></i></button>                      
+                <button class="btn" title="Cancel" ng-click="vm.modifyKeyDataPrompt()" ng-disabled="!vm.checkSaveDataFlag()  || vm.domain.accessType !='E' || !vm.domain.selectedListRow || vm.domain.selectedListRow.gserialAssignPk == 0" >{{ vm.vari[0].MODIFY_KEY_DATA }}</button>                      
             </div>
         </div>
     </div>
@@ -20,22 +22,28 @@
 
 <div class="Header-drawable-wrapper">
     <ul class="nav nav-tabs" role="tablist">
-        <li id="serialNumAssignmentsTypeList" role="presentation" ui-sref-active="active" style="max-width:10em">
+        <li id="serialNumAssignmentsList" role="presentation" ui-sref-active="active" style="max-width:10em">
             <a id="tab_1" ng-attr-title="{{vm.vari[0].QUERY}}" class="inner_tab wrap-lablel" ui-sref="app.serialnumassignments.serialnumassignmentsquery" aria-controls="tab_disposition"
                 role="tab">
                 {{vm.vari[0].QUERY}}
             </a>
         </li>
-         <li id="serialNumAssignmentsTypeValidation" role="presentation" ui-sref-active="active" style="max-width:10em">
+         <li id="serialNumAssignmentsList" role="presentation" ui-sref-active="active" style="max-width:10em">
             <a id="tab_2" ng-attr-title="{{vm.vari[0].LIST}}" class="inner_tab wrap-lablel" ui-sref="app.serialnumassignments.serialnumassignmentslist" aria-controls="tab_disposition"
                 role="tab">
                 {{vm.vari[0].LIST}}
             </a>
         </li>
-       <li id="serialNumAssignmentsTypeCodeUsage" role="presentation" ui-sref-active="active" style="max-width:18em">
+       <li id="serialNumAssignmentsFormView" role="presentation" ui-sref-active="active" style="max-width:18em">
             <a id="tab_3" ng-attr-title="{{vm.vari[0].FORM_VIEW}}" class="inner_tab wrap-lablel" ui-sref="app.serialnumassignments.serialnumassignmentsformview" aria-controls="tab_disposition"
                 role="tab">
                 {{vm.vari[0].FORM_VIEW}}
+            </a>
+        </li>
+        <li id="serialNumAssignmentsTransList" role="presentation" ui-sref-active="active" style="max-width:18em">
+            <a id="tab_3" ng-attr-title="{{vm.vari[0].TRANSACTIONS}}" class="inner_tab wrap-lablel" ui-sref="app.serialnumassignments.serialnumassignmentstrans" aria-controls="tab_disposition"
+                role="tab">
+                {{vm.vari[0].TRANSACTIONS}}
             </a>
         </li>
     </ul>
@@ -72,6 +80,59 @@
         </div>
     </div>
 </div>
+
+<!-- Audit Modal -->
+<div class="modal fade" id="modifyKeyData" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+    <div class="modal-dialog modal-lg" role="document" style="margin-top: 160px;">
+        <div class="modal-content">
+            <div class="modal-header">
+                <!-- <h5 class="modal-title">{{vm.vari[0].SERIAL_NUMBER_ASSIGNMENT_HISTORY}}</h5> -->
+            </div>
+            <div class="modal-body" >
+                <div class="row margin-btn-rows">   
+                    <div class="col-md-4">
+                        <label>{{vm.vari[0].SERIAL_NUMBER}}</label>
+                    </div>
+                    <div class="col-md-8">
+                        <input type="text" class="form-control" ng-model="vm.newSn">
+                    </div>
+                </div>
+                <div class="row margin-btn-rows">   
+                    <div class="col-md-4">
+                        <label>{{vm.vari[0].PART_NUMBER}}</label>
+                    </div>
+                    <div class="col-md-8 has-feedback">
+                        <input type="text" class="form-control" ng-model="vm.newPn"><span ng-click="vm.openPartNumberFindFormModal()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                    </div>
+                </div>
+                <div class="row margin-btn-rows">   
+                    <div class="col-md-4">
+                        <label>{{vm.vari[0].WORK_ORDER}}</label>
+                    </div>
+                    <div class="col-md-8 has-feedback">
+                        <input type="text" class="form-control" ng-model="vm.newWo"><span ng-click="vm.openWorkOrderFindFormModal()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                    </div>
+                </div>
+                <div class="row margin-btn-rows"> 
+                    <div class="col-md-12"> 
+                        <fieldset class="scheduler-border">
+                            <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].OPTIONAL_COMMENTS_REASON_FOR_CHANGE}}">{{vm.vari[0].OPTIONAL_COMMENTS_REASON_FOR_CHANGE}}</legend>
+                            <div id="modifyComment" contenteditable="true" ng-model="vm.modifyComment" class="form-control input-md" style="overflow:auto;resize:both;height:250px"></div>
+                        </fieldset>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-default" data-dismiss="modal" ng-attr-title="{{vm.vari[0].CANCEL}}"><div class="fixed-length" style="width: 60px;">{{vm.vari[0].CANCEL}}</div></button>
+                <button type="button" class="btn btn-primary" ng-disabled="!vm.newSn || !vm.newPn || !vm.newWo" ng-click="vm.performModifyKeyData()" ng-attr-title="{{vm.vari[0].OK}}"><div class="fixed-length" style="width: 30px;">{{vm.vari[0].OK}}</div></button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<tippartnumberfindform lang='vm.vari[0]' pagescope='vm'></tippartnumberfindform>
+<tipworkorderfindform lang='vm.vari[0]' pagescope='vm'></tipworkorderfindform>
+
 
 
 
