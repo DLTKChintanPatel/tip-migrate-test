@@ -1,4 +1,4 @@
-// LINT_TAG F9C309A47A6C2B1DB8AA5C8604A0CD867A9232C13D5CE47833EEEB5F938F06FE
+// LINT_TAG 199C29728486D4DAA34693EE99D4EC69EC4C9EFAAD8F487A991ADBBC70C3D7ED
 'use strict';
 import $log from 'hlog';
 import AuditProcessController from '../auditProcess.controller';
@@ -134,7 +134,7 @@ class AuditResultController extends AuditProcessController {
             }
         }
 
-        if(this.userData.isWebAdmin == false){
+        if(!this.userData.isWebAdmin || !this.domain.isFromUIConfiguration ){
             this.sortableObptions = {
                 disabled : true
             }
@@ -175,11 +175,12 @@ class AuditResultController extends AuditProcessController {
          });
 
         $scope.$on('AM_RECORD_CHANGED', function(event,arg){
-            self.loadCriteria(self.domain.getSelectedListRow());
+            self.params = self.domain.getAuditIdentificationParams();
+            self.loadCriteria(self.params);
          });
 
         $scope.$on('AM_RELOAD', function(event,arg){
-            self.loadCriteria(self.domain.getSelectedListRow());
+            self.loadCriteria(self.params);
         });
 
         $scope.$on('AM_REASSIGN', () => {
@@ -1744,6 +1745,54 @@ class AuditResultController extends AuditProcessController {
                 this.viewInfoDrilldown(data.amResult.whoModified, this.vari[0].REVISED_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
             });
         }
+    }
+
+    canMarkApproved() {
+        let amType = this.auditCriteriaAndDetails.amType;
+        if (this.params.auditStatus != 'S' || amType.reqApprovalBeforeComplete != 'T' || this.domain.amPwadmin.allowAuditApprove != 'T' || this.params.auditApproved == 'T') {
+            return false;
+        }
+        return true;
+    }
+
+    updateApproved(req) {
+        this.auditResultService.setAuditApproval(req).then( data => {
+            if (data.message) {
+                this.warningMessage = data.message;
+                angular.element('#warningMess').modal('show');
+            } else {
+                this.params.auditApproved = data.auditApproved;
+                this.params.whoApproved = data.whoApproved;
+                this.params.dateApproved = data.dateApproved;
+                this.params.whoModified = data.whoModified;
+                this.params.dateModified = data.dateModified;
+            }
+        });
+    }
+
+    markApproved() {
+        let req = {};
+        req.amsn = this.params.amsn;
+        req.businessUnit = this.params.businessUnit;
+        req.auditApproved = 'T';
+        req.whoApproved = this.userData.loginId;
+        this.updateApproved(req);
+   }
+
+    canMarkUnapproved() {
+        let amType = this.auditCriteriaAndDetails.amType;
+        if (this.params.auditStatus != 'S' || amType.reqApprovalBeforeComplete != 'T' || this.domain.amPwadmin.allowAuditUnapprove != 'T' || this.params.auditApproved != 'T') {
+            return false;
+        }
+        return true;
+    }
+
+    markUnapproved() {
+        let req = {};
+        req.amsn = this.params.amsn;
+        req.businessUnit = this.params.businessUnit;
+        req.auditApproved = 'F';
+        this.updateApproved(req);
     }
 }
 

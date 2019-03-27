@@ -1,4 +1,4 @@
-// LINT_TAG 2C06685E001682679AF9E38A945CF0B298FD61C07393CDEF3F023408E5FA381D
+// LINT_TAG 10C616D60E04AE4F4DAF27A0B77CDEBCF9F50ECCD0FD1DE1F823BA71C130CA55
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -29,6 +29,7 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
         this.inspectionData = {};
         this.loading = false;
         this.loadingFirstArticle = false;
+        this.editingField = false;
         this.toolNumEntry = {
             "toolNum": "",
             "toolNumDesc": "",
@@ -438,6 +439,7 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
 
         gridConfig.onEditorPreparing = (e) => {
             $log.info('onEditorPreparing', e);
+            self.editingField = true
             e.editorOptions.onValueChanged = function (args) {
                 if(self.validatedCriteria) {
                     if (e.dataField == "serialNum") {
@@ -505,6 +507,7 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
                         $log.info('onValueChanged', args);
                         e.row.data.operationStatus = args.value;
                         self.domain.setFlagChange(true);
+                        self.processRIResultFields('operationStatus', args.value, e);
                     }
                     if (e.dataField == "defectCode") {
                         $log.info('onValueChanged', args);
@@ -578,6 +581,10 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
             // }
         };
 
+        gridConfig.onRowUpdated = (e) => {
+            self.editingField = false;
+        };
+
         gridConfig.stateStoring = initGridStateStoring( this, this.RICriteriaGridContainer, this.RICriteriaGenericName );
         gridConfig.onToolbarPreparing = (e) => getToolBarConfig(
             e, 
@@ -589,29 +596,42 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
         
         gridConfig.onSelectionChanged = (e) => {
             $log.info('onSelectionChanged', e);
-            if (self.fieldReadOnly){
-                this.domain.currentSelectedRICriteria = e.selectedRowsData[0];
+            let selectedRowData = e.selectedRowsData;
+            let component = e.component;
+            this.waitForEditingToFinishBeforeSelecting(component, selectedRowData);
+        };
+
+        return gridConfig;
+    }
+
+    waitForEditingToFinishBeforeSelecting(component, selectedRowData) {
+        if(this.editingField) {
+            setTimeout(() => { this.waitForEditingToFinishBeforeSelecting(component, selectedRowData) }, 100);
+        } else {
+            if (this.fieldReadOnly){
+                this.domain.currentSelectedRICriteria = selectedRowsData[0];
+                this.scope.$apply();
                 return;
             }
-            if (this.reqSerialMeasurement() && this.domain.getFlagChange() == false && e.selectedRowsData.length > 0) {
-                let currentRow = this.domain.RICriteriaListData.indexOf(e.selectedRowsData[0]);
+            if (this.reqSerialMeasurement() && this.domain.getFlagChange() == false && selectedRowsData.length > 0) {
+                let currentRow = this.domain.RICriteriaListData.indexOf(selectedRowsData[0]);
                 if(currentRow != this.domain.currentRICriteriaIndex && currentRow != -1) {
                     this.validatedCriteria = false;
                     if(this.getInspStatus() != 'C') {
                         let params = {
-                            value: e.selectedRowsData[0].critCode,
-                            valueSn: e.selectedRowsData[0].riResultPk,
+                            value: selectedRowsData[0].critCode,
+                            valueSn: selectedRowsData[0].riResultPk,
                             valueType: "riCriteria"
                         }
-                        checkSkillValidation(self, params);
+                        checkSkillValidation(this, params);
                     }
                     this.domain.currentSelectedRICriteria = this.domain.RICriteriaListData[currentRow];
                     this.domain.currentRICriteriaIndex = currentRow;
                     this.loadInspectionData();
                 }
-            } else if (e.selectedRowsData.length > 0) {
-                e.component.selectRowsByIndexes(this.domain.currentRICriteriaIndex);
-                let futureRowIndex = this.domain.RICriteriaListData.indexOf(e.selectedRowsData[0]);
+            } else if (selectedRowsData.length > 0) {
+                component.selectRowsByIndexes(this.domain.currentRICriteriaIndex);
+                let futureRowIndex = this.domain.RICriteriaListData.indexOf(selectedRowsData[0]);
                 if (futureRowIndex != this.domain.currentRICriteriaIndex) {
                     if (this.domain.currentSelectedRICriteria.riResultPk != this.domain.RICriteriaListData[futureRowIndex].riResultPk) {
                         let rows = [];
@@ -626,19 +646,19 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
                             if (data == true) {
                                 let saveDefer = this.saveMultiRow(rows);
                                 saveDefer.then(() => {
-                                    let currentRow = this.domain.RICriteriaListData.indexOf(e.selectedRowsData[0]);
+                                    let currentRow = this.domain.RICriteriaListData.indexOf(selectedRowsData[0]);
                                     this.domain.currentSelectedRICriteria = this.domain.RICriteriaListData[currentRow];
                                     this.domain.currentRICriteriaIndex = currentRow;
-                                    e.component.selectRowsByIndexes(this.domain.currentRICriteriaIndex);
+                                    component.selectRowsByIndexes(this.domain.currentRICriteriaIndex);
                                     this.validatedCriteria = false;
                                     if(this.getInspStatus() != 'C') {
                                         // Begin newly added code
                                         let params = {
-                                            value: e.selectedRowsData[0].critCode,
-                                            valueSn: e.selectedRowsData[0].riResultPk,
+                                            value: selectedRowsData[0].critCode,
+                                            valueSn: selectedRowsData[0].riResultPk,
                                             valueType: "riCriteria"
                                         }
-                                        checkSkillValidation(self, params);
+                                        checkSkillValidation(this, params);
                                         // End newly added code
                                     }
                                     this.loadInspectionData();
@@ -651,10 +671,10 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
                         this.validateSingleRow(this.domain.currentSelectedRICriteria);
                         this.defer.done(data => {
                             if (data == true) {
-                                let currentRow = this.domain.RICriteriaListData.indexOf(e.selectedRowsData[0]);
+                                let currentRow = this.domain.RICriteriaListData.indexOf(selectedRowsData[0]);
                                 this.domain.currentSelectedRICriteria = this.domain.RICriteriaListData[currentRow];
                                 this.domain.currentRICriteriaIndex = currentRow;
-                                e.component.selectRowsByIndexes(this.domain.currentRICriteriaIndex);
+                                component.selectRowsByIndexes(this.domain.currentRICriteriaIndex);
                                 this.validatedCriteria = false;
                                 this.loadInspectionData();
                             }
@@ -664,12 +684,12 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
                     this.loadInspectionData();
                 }
             }
-            // if (e.selectedRowsData[0]) {
-            //     this.calculatePassFailQty(e.selectedRowsData[0]);
+            // if (selectedRowsData[0]) {
+            //     this.calculatePassFailQty(selectedRowsData[0]);
             // }
-        };
+            this.scope.$apply();
+        }
 
-        return gridConfig;
     }
 
     skillValidationDone(validation, overrideComments, attachmentGrp, whoApproved){
@@ -940,8 +960,15 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
                             angular.merge(rowData[i], result.riCriteriaRecords[i]);
                             angular.merge(rowData[i], saveChecks); //Reset criteria save state.
                             for (let j = 0; j < this.domain.RICriteriaListData.length; j++) {
-                                if (this.domain.RICriteriaListData[j].riResultPk == rowData[i].riResultPk) {
-                                    this.domain.RICriteriaListData[j] = rowData[i];
+                                if(rowData[i].numResultSn) {
+                                    if (this.domain.RICriteriaListData[j].numResultSn == rowData[i].numResultSn &&
+                                        this.domain.RICriteriaListData[j].businessUnit == rowData[i].businessUnit) {
+                                        this.domain.RICriteriaListData[j] = rowData[i];
+                                    }
+                                } else {
+                                    if (this.domain.RICriteriaListData[j].riResultPk == rowData[i].riResultPk) {
+                                        this.domain.RICriteriaListData[j] = rowData[i];
+                                    }
                                 }
                             }
                         }
@@ -2013,8 +2040,8 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
                     data.passQty = 0;
                     data.failQty = data.sampleSize;
                 } else {
-                    data.passQty = 0;
-                    data.failQty = 0;
+                    // data.passQty = 0;
+                    // data.failQty = 0;
                 }
             }
         }

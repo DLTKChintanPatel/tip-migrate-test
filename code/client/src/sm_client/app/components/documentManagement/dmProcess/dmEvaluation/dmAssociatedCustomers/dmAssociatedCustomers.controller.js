@@ -1,4 +1,4 @@
-// LINT_TAG 6CF18D55C9D25A97BB97E41877AAF673ABED327125D27120783477B5093F9C74
+// LINT_TAG FFA605892C6784832EAD3A42DC8567E396881175368F1D44037328209D5065FF
 'use strict';
 import $log from 'hlog';
 //import dmProcessController from '../../dmProcess.controller';
@@ -32,9 +32,10 @@ class DmAssociatedCustomersController extends dmEvaluationController {
         this.selectedRelation = {};
         this.selectMultipleRelation = false;
         this.dataService = dataService;
-        //this.userData = this.dataService.getUser().getUserData();
+        this.todayDate = new Date();
+        this.userData = this.dataService.getUser().getUserData();
         this.gridContainer = "dmAssociatedCustomers";
-        if(this.userData.menuAccessMap.DMtsEvaluation659 && this.userData.menuAccessMap.DMtsEvaluation659.accessType == 'E' && this.domain.dmData && this.domain.dmData.dmRecord && this.domain.dmData.dmRecord.dmStatus === "WE") {
+        if(this.userData.menuAccessMap.DMtsEvaluation659 && this.userData.menuAccessMap.DMtsEvaluation659.accessType == 'E' && this.domain.dmData && this.domain.dmData.dmRecord && this.domain.dmData.dmRecord.dmStatus === "WE" && this.domain.screenViewOnly == false) {
             this.relationIsScreenReadOnly = false;
         } else {
             this.relationIsScreenReadOnly = true;
@@ -43,6 +44,20 @@ class DmAssociatedCustomersController extends dmEvaluationController {
             self.$state.go( self.stateName, {}, { "reload": self.stateName } );
         }); 
         this.loadGridData();
+
+        $scope.$on('tip:logout', () => {
+            $log.info("dmParentDocument tip:logout");
+            self.removeOrAddListeners(false);
+            var doLogout = self.cleanup("tip:logout");
+            if (angular.isUndefined(doLogout)) {
+                doLogout = true;
+            }
+            if (doLogout) {
+                self.logout(true);
+            } else {
+                self.springlogout();
+            }
+        });
     }
 
     loadGridData() {
@@ -282,12 +297,15 @@ class DmAssociatedCustomersController extends dmEvaluationController {
                         let warningMessage = this.vari[0][data.data.message] ? this.vari[0][data.data.message] : data.data.message;
                         this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                     } else {
-                        let index = this.gridData.indexOf(this.selectedRelation);
-                        if(index != -1) {
-                            this.gridData[index] = data.data.caTypeTaskPlanTempRelRecord;
-                        }
+                        // let index = this.gridData.indexOf(this.selectedRelation);
+                        // if(index != -1) {
+                        //     this.gridData[index] = data.data.caTypeTaskPlanTempRelRecord;
+                        // }
+                        this.gridData[this.selectedRelationIndex].whoModified = this.userData.loginId,
+                        this.gridData[this.selectedRelationIndex].dateModified = this.dateToFrmtDate(this.todayDate),
                         this.isCreatingNewRelation = false;
                         this.domain.relationDataEdited = false;
+                        this.domain.makeDmCopy();
                     }
                 })
             }else {
@@ -300,8 +318,8 @@ class DmAssociatedCustomersController extends dmEvaluationController {
                 this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
         }
 
-        let warningMessage = this.vari[0].NO_RECORD_FOUND;
-                this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+        // let warningMessage = this.vari[0].NO_RECORD_FOUND;
+        //         this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
     }
 
     openDeleteRelationConfirmation() {
@@ -314,14 +332,15 @@ class DmAssociatedCustomersController extends dmEvaluationController {
     }
 
     deleteRelation() {
+        let self = this;
         let params = {
             GDmCustomerRelPk:0,
-                dmDocumentPk:this.domain.dmData.dmRecord.dmDocumentP,
-                customerPk:this.gridData[this.selectedrelationIndex].customerPk,
-                siteId:this.gridData[this.selectedRelationIndex].siteId,
-                businessUnit:this.userData.businessUnit,
-                whoModified:this.userData.loginId,
-                dateModified:this.dateToFrmtDate(this.todayDate)
+                dmDocumentPk:self.domain.dmData.dmRecord.dmDocumentPk,
+                gCustomerPk:self.gridData[self.selectedRelationIndex].gcustomerPk,
+                siteId:self.gridData[self.selectedRelationIndex].siteId,
+                businessUnit:self.userData.businessUnit,
+                whoModified:self.userData.loginId,
+                dateModified:self.dateToFrmtDate(self.todayDate)
         }
 
         this.dataService.deleteAssoCustRecord(params).then(data => {
@@ -361,8 +380,6 @@ class DmAssociatedCustomersController extends dmEvaluationController {
                 alignment: 'center',
                 dataField: 'customerNumber',
                 caption: lang.CUSTOMER,
-                allowEditing: false,
-                cssClass:     'readonly'
             },
             {
                 alignment: 'center',
@@ -439,6 +456,63 @@ class DmAssociatedCustomersController extends dmEvaluationController {
             }
         ]
         return columns;
+    }
+
+    cleanup(eventType, event) {
+        $log.info("cleanup eventType =" + eventType);
+        var doLogout = true;
+        switch(eventType) {
+            case "messageHandler":
+                super.cleanup();
+                doLogout = false;
+                break;
+            case "stateChange":
+                if(event){
+                    //Need to show warning when user wants to navigate to different screen without creating a DM
+                    if(!this.domain.isFromUIConfiguration && !this.domain.saveDataDisable){
+                        this.goingToStateWithoutSaving = super.getGoingToState();
+                        event.preventDefault();
+                        doLogout = false;
+                        let warningMessage = this.vari[0].WARN_ON_NAVIGATION;
+                        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
+                            .then(response => {
+                                if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                                    if(this.goingToStateWithoutSaving){
+                                        this.domain.saveDataDisable = true;
+                                        this.domain.resetDmData();
+                                        this.$state.go(this.goingToStateWithoutSaving, {});
+                                    }
+                                }
+                            });
+                        break;
+                    }
+                }
+                super.cleanup();
+                $log.info("goingtostate=", super.getGoingToState());
+                if (!super.getGoingToState().includes("dmprocess")) {
+                    this.unlockDocument();
+                }
+                doLogout = false;
+                break;
+            case "unloadHandler":
+            case "tip:logout":
+                super.cleanup();
+                this.unlockDocument(true);
+                doLogout = false;
+                break;
+
+        }
+        return doLogout;
+    }
+
+    unlockDocument(cleanup) {
+        let params = {
+            "businessUnit": this.userData.businessUnit,
+            "loginId": this.userData.loginId,
+            "dmsn": this.domain.dmData.dmRecord.dmsn
+        };
+        $log.info('params: ' + params);
+        this.dataService.unlockDocument(params, cleanup);
     }
 }
 

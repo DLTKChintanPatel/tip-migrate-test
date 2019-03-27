@@ -1,4 +1,4 @@
-// LINT_TAG 7BA741E692861C88AD1DBABC1FF97AE4B3FFD074F509F944BC160766406D1B06
+// LINT_TAG DADBCD629DF50E3E80CD09291CA49BAF03D5693498A74CA611E49AC5AD17186C
 'use strict';
 import template from './serialNumAssignments.html!text';
 import controller from './serialNumAssignmentsState.controller';

@@ -1,4 +1,4 @@
-// LINT_TAG C2F803D83D9BD4340555F6598FE3F7332F43FE2EB35757E03CCDD34FDFE4FB2D
+// LINT_TAG 601FCEB7110D486748F921355DB33552661F98DEE2D6D73D9061D2639FC18550
 'use strict';
 import template from './serialNumAssignmentsFormView.html!text';
 import controller from './serialNumAssignmentsFormView.controller';

@@ -1,4 +1,4 @@
-// LINT_TAG 39B564271FD28B4D19FBA2DE4E3A75A94165D5B45A955BF0A78DCC659B3E8624
+// LINT_TAG AD7EB5B8B9D6265EE3D04998054EB2B0DC2AE8D52DE11F504E5CDBD4C3891DF0
 'use strict';
 import $log from 'hlog';
 import CorrectiveActionController from '../correctiveAction.controller';
@@ -43,7 +43,7 @@ class CaIdentificationController extends CorrectiveActionController {
             }
         } 
         else {
-            this.casn = $stateParams.casn;
+        this.casn = $stateParams.casn;
         } 
 
         this.domain.caReturnState = $stateParams.caReturnState;
@@ -249,7 +249,7 @@ class CaIdentificationController extends CorrectiveActionController {
         };
 
         //Disable drag and drop when accessType is 'N' or 'V'
-        if (this.userData.isWebAdmin == false) {
+        if ( !this.userData.isWebAdmin  || !this.isFromCaUIConfig) {
             this.sortableOptionsAdminDrawer = {
                 "disabled": true
             };
@@ -1863,7 +1863,7 @@ class CaIdentificationController extends CorrectiveActionController {
                     // this.setScreenViewOnly();
                     this.setIsStatusViewOnly(true);
                     this.uiConfigSetup(); //Only for CaType maintenance
-                } else {
+                } else if (this.caRecord) {
                     // rjw: following NC pattern as we will be layering in other things like edit without reversing soon
                     let userCanEdit = (this.domain.userHasEditAccess && this.caRecord && this.caRecord.caStatus && (this.domain.getIsCaCreating() || !this.caData.recordAlreadyLocked));
                     let canEditWithoutReverse = (this.caRecord.caStatus != 'CLS' && this.domain.getCaPwadmin().alwEditWoRev == 'T') ||

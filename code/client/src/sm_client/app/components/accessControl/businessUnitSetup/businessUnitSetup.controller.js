@@ -1,4 +1,4 @@
-// LINT_TAG D3354079EC2321BA3F841571647E5184BD08699CE90A72A243422B64AFAB41FF
+// LINT_TAG 3BB85674E5BAFE258730FF88C4377224B01C3EA2EE2FB5182731DC8D944E464D
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -420,7 +420,8 @@ class BusinessUnitSetupController extends ComponentController {
             {            
                 alignment: 'center',
                 dataField: 'calDueConfig',
-                caption: lang.DATE_NEXT_CALIBRATION_DUE
+                caption: lang.DATE_NEXT_CALIBRATION_DUE,
+                dataType : 'date'
             },
             {            
                 alignment: 'center',
@@ -485,7 +486,8 @@ class BusinessUnitSetupController extends ComponentController {
             {            
                 alignment: 'center',
                 dataField: 'revDate',
-                caption: lang.DATE_REVISED
+                caption: lang.DATE_REVISED,
+                dataType : 'date'
             },
             {            
                 alignment: 'center',

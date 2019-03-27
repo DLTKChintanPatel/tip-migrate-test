@@ -1,4 +1,4 @@
-// LINT_TAG 10848804D8F0F55F7FD28B3D81F5EB797B431E463F707EAEA05AAC2DE998ABE5
+// LINT_TAG F719184D5F34F757297E102CCC0900D549201F96BAAF3A586D576AE1F4BA8B8
 'use strict';
 
 class amLoginIdRelationService {
@@ -42,7 +42,8 @@ class amLoginIdRelationService {
                 "caption":      lang.DATE_REVISED,
                 "allowEditing": false,
                 "cssClass":     'readonly',
-                 calculateCellValue: data => this.dataService.dateToFrmtDateDetailed(data.dateModified)
+                 calculateCellValue: data => this.dataService.dateToFrmtDateDetailed(data.dateModified),
+                 dataType : 'date'
             },
             {
                 "alignment":    'center',

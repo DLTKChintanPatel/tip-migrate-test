@@ -1,4 +1,4 @@
-// LINT_TAG C2F803D83D9BD4340555F6598FE3F7332F43FE2EB35757E03CCDD34FDFE4FB2D
+// LINT_TAG F75151FFA7FD0341A7FC9F1BE5FCC8218065BAD1589033BB32550DEA8582B0A
 'use strict';
 import template from './serialNumAssignmentsList.html!text';
 import controller from './serialNumAssignmentsList.controller';

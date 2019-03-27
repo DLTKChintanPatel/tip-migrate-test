@@ -1,4 +1,4 @@
-// LINT_TAG ACC032F4175AAAC40513F1182C007170B41529AF23DEE90E94D72CD03FDB18FB
+// LINT_TAG 57246D156495380B6D5384A05B4953EFD1D32CC4A5C8019AF15F52EDCE3F427C
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -1580,9 +1580,9 @@ class SerialAssignController extends ComponentController {
                 self.assignGridData = data.assignedSerialNumberList ? data.assignedSerialNumberList : [];
                 self.updateHeaderQtys();
                 self.enableDisableFields();
-                //if(this.autoAssignmentInProgress) {
-                    this.autoOpenCreateConfig( this.assignGridData );
-                //}
+                if(self.assignGridData && self.assignGridData.length > 0) {
+                    self.autoOpenCreateConfig( self.assignGridData );
+                }
             }
         } );
         this.proceedNoUid = false;

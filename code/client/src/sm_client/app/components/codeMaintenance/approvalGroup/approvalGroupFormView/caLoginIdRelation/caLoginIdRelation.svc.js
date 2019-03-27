@@ -1,4 +1,4 @@
-// LINT_TAG 36D6B6734433209439A143B9F9B8896E95B489947E94B9B62983FC88311872B2
+// LINT_TAG 7B7B8EA503FF34A580E5B8F0BECBD55BB0516C90740B9EC4D2A1459317622207
 'use strict';
 
 class caLoginIdRelationService {
@@ -72,7 +72,8 @@ class caLoginIdRelationService {
                 "caption":      lang.DATE_REVISED,
                 "allowEditing": false,
                 "cssClass":     'readonly',
-                calculateCellValue: data => this.dataService.dateToFrmtDateDetailed(data.dateModified)
+                calculateCellValue: data => this.dataService.dateToFrmtDateDetailed(data.dateModified),
+                dataType : 'date'
             },
             {
                 "alignment":    'center',
