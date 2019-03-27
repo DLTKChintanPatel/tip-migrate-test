@@ -1,4 +1,4 @@
-// LINT_TAG 41F1D710D91DCC3A8EBD4B2CFAA30FB7AAAE1C9C61D3ABEA717D9CBC94B597AD
+// LINT_TAG A2DECAFF37DD70A5945457DD877CA16CF7A1AEC0E4FC496DA3F036BEFEC12A84
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -6991,6 +6991,10 @@ class DataService {
         } else {
             return this.doPut('dm/unlock', params);
         }
+    }
+
+    saveMultipleDmDocuments(params){
+        return this.doPut('dm/createMultipleDmDocuments', params);
     }
 
     static factory($q, $http, restService) {
