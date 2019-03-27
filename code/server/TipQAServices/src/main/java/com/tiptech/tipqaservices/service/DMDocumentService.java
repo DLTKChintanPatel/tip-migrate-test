@@ -1,4 +1,4 @@
-// LINT_TAG 32E161B9463183BCD5A3F27B82A920695EDF5ECF5D50FCDBF078636D46330F9
+// LINT_TAG 955244238656D705B1565B0E175FD75B75827105882ADF99522DD2BDB3A21968
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -777,6 +777,13 @@ public class DMDocumentService {
             }
             getNcRecordForDm(saveDocument);
             response.setDmDocument(saveDocument);
+            
+            //lock new record
+            RecordLockingResponseDTO lockResponse = recordLockingService.lockRecord(saveDocument.getDmsn(), "DM", userInfo.getLoginId(), saveDocument.getBusinessUnit(), false);
+            if (!lockResponse.isSuccess()) {
+                response.setMessage(lockResponse.getMessage());
+                response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
+            }
         } else {
             PropertyHelper.copyProperties(req, saveDocument);
             saveDocument.setRevision(dmDocument !=null ? (dmDocument.getRevision()+1) : req.getRevision());
@@ -822,7 +829,7 @@ public class DMDocumentService {
             }
         }      
         List<DmDocumentToKeyword> keyword = dmDocumentDAO.getDmDocumentToKeywordList(saveDocument.getBusinessUnit(), saveDocument.getDmsn());
-        response.setDmDocumentToKeywordList(keyword);
+        response.setDmDocumentToKeywordList(keyword);               
         return response;
     }
         
