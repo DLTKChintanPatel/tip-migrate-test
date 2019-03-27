@@ -11,13 +11,6 @@ import procedurefindForm from '../../../common/procedureCodeFindForm/procedureCo
 
 let gtMasterPreventiveMaintenance = angular.module('gtMasterPreventiveMaintenance', [
 	'ui.router','dx','ngSanitize','app.common', 'grid', procedurefindForm.name, SupplierFindForm.name, maintenanceDetailsModule.name
-<<<<<<< .mine
-	'ui.router','dx','ngSanitize','app.common', 'grid', procedurefindForm.name, SupplierFindForm.name
-
-=======
-    'ui.router','dx','ngSanitize','app.common', 'grid',
-    maintenanceDetailsModule.name
->>>>>>> .theirs
 ])
     .config(($stateProvider, $urlRouterProvider)=>{
         $urlRouterProvider.otherwise('/');
