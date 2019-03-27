@@ -1,4 +1,4 @@
-// LINT_TAG B4FBB3411DF25A848FBF21E3DDF526CFE71150DB41B5CECDD9E3D95EF06C4E22
+// LINT_TAG 3742915205E46D558831EF6A9C49958F66F89E5F0C0F10736BC649A58B93B7B0
 'use strict';
 import $log from 'hlog';
 import GTMasterController from '../gtMaster.controller'
@@ -176,7 +176,8 @@ class GTMasterGridViewController extends GTMasterController {
             {
                 alignment: 'center',
                 dataField: 'dateModified',
-                caption: lang.DATE_REVISED
+                caption: lang.DATE_REVISED,
+                dataType : 'date'
             },
             {
                 alignment: 'center',
