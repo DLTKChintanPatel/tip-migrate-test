@@ -1,4 +1,4 @@
-// LINT_TAG 41F1D710D91DCC3A8EBD4B2CFAA30FB7AAAE1C9C61D3ABEA717D9CBC94B597AD
+// LINT_TAG A61A1C856D0C8CB1E674EE2A9F38D54FAB9541D8CB551AE6FF5D1DE9E78A4A16
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -4284,6 +4284,10 @@ class DataService {
         return this.doPut('saveOrUpdateWorkOrderData', params);
     }
 
+    woCloseValidation(params){
+        return this.doPut('wo/integration/WOComplete', params);
+    }
+
     //common relation---------------------
     //operation to common relation
     getOperationToCommonCriteria(params) {
@@ -6976,10 +6980,6 @@ class DataService {
         return this.doPut('dm/saveOrUpdateDmProcessReport', params);
     }
 
-    getGtToolUsePk(params){
-        return this.doPut('gt/getGtToolUsePk', params);
-    }
-
     getGtToolUse(params){
         return this.doPut('gt/getGtToolUse', params);
     }
@@ -7014,6 +7014,10 @@ class DataService {
         } else {
             return this.doPut('dm/unlock', params);
         }
+    }
+
+    saveMultipleDmDocuments(params){
+        return this.doPut('dm/createMultipleDmDocuments', params);
     }
 
     static factory($q, $http, restService) {

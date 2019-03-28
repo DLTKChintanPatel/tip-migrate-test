@@ -1,4 +1,4 @@
-// LINT_TAG 16A0A9B90810C2D0849F24A9E561794187015E489C28ACE39AF2CB523CD776A3
+// LINT_TAG FA6A0463C8AFB9DDDBF7700C8D814E4B8AC854837CA87EF1D3C61D65FED720F5
 'use strict';
 import $log from 'hlog';
 import configurationInterface from '../configurationInterface.controller';
@@ -13,14 +13,19 @@ class scheduleController extends configurationInterface {
         this.scheduleService = scheduleService;
         this.userData = this.dataService.getUser().getUserData();
         this.interfaceServer = [];
-        this.scheduledTypes = ["", "Minutes", "Hours", 'Daily', 'Weekly', 'Monthly'];
-        this.daysList = ["", "MON", "TUE", 'WED', 'THURS', 'FRI', 'SAT', 'SUN'];
+        this.scheduledTypes = ["", "Minutes", "Hours", "Daily", "Weekly", "Monthly"];
+        this.daysList = ["", "MON", "TUE", "WED", "THURS", "FRI", "SAT", "SUN"];
         this.monthList = [0, 1, 2, 3, 4, 5, 6, 7];
+        this.loggingLevel = ["Errors", "Warnings", "Detailed", "Debugging"];
         this.queryData = {};
+        this.interfaceAgentOptionsData = {};
         this.getActiveRecords();
         if($stateParams) {
             this.queryData = $stateParams.agentData;
             console.log(JSON.stringify(this.queryData));
+            if ((this.queryData) && (this.queryData.interfaceAgentOptionsData)) {
+                this.interfaceAgentOptionsData = this.queryData.agentOptions.interfaceAgentOptionsData;
+            }
         }
         $scope.$on('SCHEDULE', function (event, data) {
             this.queryData = data;
@@ -40,7 +45,7 @@ class scheduleController extends configurationInterface {
     }
 
     scheduledTypesShowhide(value) {
-        console.log(this.queryData.scheduledType);
+        console.log(this.agentOptions.ScheduleType);
     }
 
     getServerInfo() {  

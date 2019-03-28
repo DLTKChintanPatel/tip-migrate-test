@@ -1,4 +1,4 @@
-// LINT_TAG 7544F2A0447BD8FA8503A016C5D861BCE3C56906EF25BAE97A8A50736B0A1584
+// LINT_TAG 27607C7358757E7232398A77E740664DE70F7C892E2DB4E3DDECA56E56875BD0
 'use strict';
 import $log from 'hlog';
 
@@ -15,7 +15,8 @@ class CheckInTransactionDomain {
         this.recordEdited = false;
         this.originalGridData = [];
         this.currentRecordIndex = 0;
-        this.currentSelectedRecord = 0;
+        this.currentSelectedRecord = {};
+        this.preventDefaultGridData = [];
         this.gtSetup = {};
         this.gtPwAdmin = {};
         this.requestingEmployee = {};

@@ -133,12 +133,16 @@ class TcDetailController extends TraceableConfigurationController {
             this.tcdomain.externalDomain = null;
         }
 
+        if(this.$state.current.name.includes("traceconfigmassdataentry")){
+            this.tcdomain.accessType = this.stateParams.accessType;
+        }
         this.applyMenuItemAccess();
         this.gridCanEdit = this.userCanEditLower ;
         if(this.tcdomain.externalDomain == null && this.tcdomain.accessType != 'E'){
             this.userCanEditLower = false;
             this.gridCanEdit = this.userCanEditLower;
         }
+
         $log.info( "gridCanEdit: ", this.gridCanEdit );
 
         this.tcLowerAuditList = [];
@@ -155,6 +159,7 @@ class TcDetailController extends TraceableConfigurationController {
         this.initAttachmentBars();
         this.applyMenuItemAccess();
         this.getSnSetUp();
+        this.getSnPwadmin();
         //this.loadUpperLevelCommentAttachments( this.domain.tcSelectedRow );
 
         this.loadUpperLevelCommentAttachments( this.tcdomain.tcSelectedRow );
@@ -164,6 +169,16 @@ class TcDetailController extends TraceableConfigurationController {
         this.upperLevelAuditComments = "";
         this.lowerLevelAuditComments = "";
         this.initAuditAttachmentBars();
+
+        if(this.$state.current.name.includes("traceconfigmassdataentry")){
+            setTimeout(function(){ 
+                self.tcdomain.accessType = self.stateParams.accessType;
+                self.tcLowerLevelGridConfig = self.getLowerLevelGridConfig( self.vari[0] );
+                self.selectMassDataEntry(); 
+                // self.getTcLowerLevelList();
+            },2000);
+
+        }
     }
 
     initAuditAttachmentBars () {
@@ -262,11 +277,11 @@ class TcDetailController extends TraceableConfigurationController {
        */
 
         let isAllowChangeNontraceFields = true;
-        if ( this.tcdomain.snPwadmin.allowChangeNontraceFields == 'T' ) {
+        if ( this.tcdomain.snPwadmin && this.tcdomain.snPwadmin.allowChangeNontraceFields == 'T' ) {
             isAllowChangeNontraceFields = true;
         }
 
-        if ( this.tcdomain.snPwadmin.allowChangeNontraceFields == 'F' ) {
+        if ( this.tcdomain.snPwadmin && this.tcdomain.snPwadmin.allowChangeNontraceFields == 'F' ) {
             isAllowChangeNontraceFields = false;
         }
 
@@ -288,11 +303,11 @@ class TcDetailController extends TraceableConfigurationController {
        */
 
         let isLockUlConfigCmnt = true;
-        if ( this.tcdomain.snSetup.lockUlConfgCmnt == 'T' ) {
+        if ( this.tcdomain.snSetup && this.tcdomain.snSetup.lockUlConfgCmnt == 'T' ) {
             isLockUlConfigCmnt = true;
         }
 
-        if ( this.tcdomain.snSetup.lockUlConfgCmnt == 'F' ) {
+        if ( this.tcdomain.snSetup && this.tcdomain.snSetup.lockUlConfgCmnt == 'F' ) {
             isLockUlConfigCmnt = false;
         }
         //console.log( 'lockUlConfigCmnt' );
@@ -312,11 +327,11 @@ class TcDetailController extends TraceableConfigurationController {
            isLockPartRev = false;
            */
         let isLockPartRev = true;
-        if ( this.tcdomain.snSetup.lockPartRev == 'T' ) {
+        if ( this.tcdomain.snSetup && this.tcdomain.snSetup.lockPartRev == 'T' ) {
             isLockPartRev = true;
         }
 
-        if ( this.tcdomain.snSetup.lockPartRev == 'F' ) {
+        if ( this.tcdomain.snSetup && this.tcdomain.snSetup.lockPartRev == 'F' ) {
             isLockPartRev = false;
         }
         //console.log( 'lockPartRev' );
@@ -759,7 +774,7 @@ class TcDetailController extends TraceableConfigurationController {
         };
         gridConfig.onRowUpdating = ( e ) => {
             $log.info( 'onRowUpdating', e );
-            if ( this.newData && this.newData.rowId && this.newData.data && angular.equals( this.newData.rowId, e.oldData.id ) && angular.equals( this.newData.data, e.newData ) ) {
+            if ( this.newData && this.newData.rowId && this.newData.data && angular.equals( this.newData.rowId, e.oldData.id ) && angular.equals( this.newData.data, e.newData ) && !this.isApplyClicked) {
                 e.cancel = true;
             } else {
                 //this.removeRowConfirm(e.key);
@@ -1035,7 +1050,7 @@ class TcDetailController extends TraceableConfigurationController {
     }
 
     allowChangeNontraceFields () {
-        return ( ( this.tcdomain.snPwadmin.allowChangeNontraceFields == 'T' ) && this.userCanEditLower );
+        return ( ( this.tcdomain.snPwadmin && this.tcdomain.snPwadmin.allowChangeNontraceFields == 'T' ) && this.userCanEditLower );
     }
 
     getSelectedRow () {
@@ -1549,6 +1564,10 @@ class TcDetailController extends TraceableConfigurationController {
                 }
             } );
         } else {
+            this.tcModifiedLowerLevelList = [];
+            for ( let row of this.tcLowerLevelList ) {
+                this.tcModifiedLowerLevelList.push( this.tcDetailService.convertRow( row, row.isDeleted, row.isModified, row.isInserted ) );
+            }
             let rows = [];
             for ( let row of this.tcModifiedLowerLevelList ) {
                 if ( row.isConfigComplete !== 'T' ) {
@@ -1582,6 +1601,7 @@ class TcDetailController extends TraceableConfigurationController {
         } else {
             this.getTcLowerLevelList();
         }
+        this.isApplyClicked = false;
     }
 
     validateRows ( rows ) {

@@ -1,27 +1,27 @@
 <div role="tabpanel" class="tab-pane active" id="tab_identification" style="margin-bottom: 100px">
     <div id="" class="white-bk">
         <div>
-            <div>
+            <div ng-if="!vm.massDataEntry">
                 <button class="btn btn-primary btn-sm btn-inline" type="button" ng-click="vm.toggleView(false)" id="shopView" name="shopView" >{{vm.vari[0].SHOP_VIEW}}</button>
             </div>
-            <div>
+            <div ng-if="!vm.massDataEntry">
                 <button class="btn btn-primary btn-sm btn-inline" type="button" ng-click="vm.toggleView(true)" id="fullView" name="fullView" >{{vm.vari[0].FULL_VIEW}}</button>
             </div>
-            <div>
+            <!-- <div>
                 <button class="btn btn-primary btn-sm btn-inline" type="button" name="button" ng-click="vm.selectMassDataEntry()" ng-disabled="vm.tcdomain.externalDomain == null && vm.tcdomain.accessType != 'E'" id="massDataEntry">{{vm.vari[0].MASS_DATA_ENTRY}}</button>
-            </div>
-            <div>
+            </div> -->
+            <div ng-if="!vm.massDataEntry">
                 <button class="btn btn-primary btn-sm btn-inline" type="button" name="button"  ng-click="vm.getIndenturedList()" ng-disabled="vm.tcdomain.externalDomain == null && vm.tcdomain.accessType != 'E'">{{vm.vari[0].MANAGE_INDENTURE}}</button>
             </div>
             <div class="col-sm-4">
-                <div>
-                    <input type="checkbox" ng-disabled="true" ng-model="vm.configurationComplete"/>{{vm.vari[0].CONFIGURATION_COMPLETE}}
+                <div ng-if="!vm.massDataEntry">
+                    <input type="checkbox" ng-disabled="true" ng-model="vm.configurationComplete" />{{vm.vari[0].CONFIGURATION_COMPLETE}}
                 </div>
-                <div>
+                <div ng-if="!vm.massDataEntry">
                     <input type="checkbox" ng-model="vm.tcdomain.tcSelectedRow.deviceApproved" ng-disabled="vm.tcdomain.externalDomain == null && vm.tcdomain.accessType != 'E'" ng-true-value="'T'" ng-false-value="'F'"/>{{vm.vari[0].DEVICE_APPROVED}}
                 </div>
             </div>
-            <div class="pull-right">
+            <div class="pull-right" ng-if="!vm.massDataEntry">
                 <button class="btn btn-default btn-sm" ng-click="vm.firstRecord()">
                     <span class="glyphicon glyphicon-step-backward "></span>
                 </button>

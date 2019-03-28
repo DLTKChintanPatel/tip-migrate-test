@@ -1,4 +1,4 @@
-// LINT_TAG 957991E8F76F2FB61933EF74E8E291772D9440A5B7DCB58CF5E9C6E90C9D68ED
+// LINT_TAG D85A2904DB004D03D9266FB0029D719F63481BA55EF8A4F97999BA893227CBE5
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -1586,7 +1586,7 @@ class ShopFloorExecutionController extends ComponentController {
     shopData() {
         //Load Tool Usage Entry Data
         if (this.domain.selectedWorkOrderData && this.domain.selectedWorkOrderData.workOrder) {
-            loadShopRecordToolsData();
+            this.loadShopRecordToolsData(true);
         } else {
             angular.element("#shopDataModal").modal("show");
             this.shopToolsGridData = [];
@@ -1618,7 +1618,7 @@ class ShopFloorExecutionController extends ComponentController {
         this.tcLowerLevelGridConfig = this.getLowerLevelGridConfig(!this.recordIsViewOnly, this.isSerialized);
     }
 
-    loadShopRecordToolsData() {
+    loadShopRecordToolsData(openShopDataModal) {
         let params = {
             "operationCode": this.domain.currentOperationInfo.woOperationStepRecord.operationCode,
             "stepOrder": this.domain.currentOperationInfo.woOperationStepRecord.stepOrder,
@@ -1634,7 +1634,9 @@ class ShopFloorExecutionController extends ComponentController {
                     this.warningMessage = data.data.message;
                     angular.element("#warningModalParent").modal("show");
                 } else {
-                    angular.element("#shopDataModal").modal("show");
+                    if(openShopDataModal) {
+                        angular.element("#shopDataModal").modal("show");
+                    }
                     if (data.data.sfeToolUsage) {
                         this.shopToolsGridData = data.data.sfeToolUsage;
                         this.domain.setSnSetup(data.data.snSetup);
@@ -2382,13 +2384,18 @@ class ShopFloorExecutionController extends ComponentController {
             "overrideComment": this.domain.currentOperationInfo.overrideComments ? this.domain.currentOperationInfo.overrideComments : "",
             "overrideAttachmentGrp": this.domain.currentOperationInfo.overrideAttachmentGrp ? this.domain.currentOperationInfo.overrideAttachmentGrp : 0,
         };
-        if(workOrderOperationStep.operationStatus === 'C') {
-            this.submitAllSpcData().then(() => {
+        this.checkForToolUsage().then(() => {
+            //success
+            if(workOrderOperationStep.operationStatus === 'C') {
+                this.submitAllSpcData().then(() => {
+                    this.actuallyUpdateCompletionQuantities(workOrderOperationStep, serialNumberList);
+                });
+            } else {
                 this.actuallyUpdateCompletionQuantities(workOrderOperationStep, serialNumberList);
-            });
-        } else {
-            this.actuallyUpdateCompletionQuantities(workOrderOperationStep, serialNumberList);
-        }
+            }
+        }, () => {
+            //fail
+        });
     }
 
     actuallyUpdateCompletionQuantities(workOrderOperationStep, serialNumberList) {
@@ -2452,20 +2459,32 @@ class ShopFloorExecutionController extends ComponentController {
                     deferred.reject();
                 }
             });
-        } else if (this.domain.currentOperationInfo.operation.reqToolUsage == 'T' &&
-            this.domain.currentOperationInfo.operation.minToolsRequired ) {
-                this.loadShopRecordToolsData().then(data => {
-                    if(this.shopToolsGridData && this.shopToolsGridData.length <= this.domain.currentOperationInfo.operation.minToolsRequired) {
-                        this.warningMessage = this.vari[0].MINIMUM_TOOLS_PREVENT;
-                        angular.element("#notWitnessedQuantityPrev").modal("show");
-                        deferred.reject();
-                    }
-                });
         } else {
             deferred.resolve();
         }
         return deferred.promise;
     }
+
+    checkForToolUsage() {
+        let deferred = this.$q.defer();
+        if(this.domain.currentOperationInfo.operation.reqToolUsage == 'T' &&
+        this.domain.currentOperationInfo.operation.minToolsRequired) {
+            this.loadShopRecordToolsData(false).then(data => {
+                if(this.shopToolsGridData && this.shopToolsGridData.length < this.domain.currentOperationInfo.operation.minToolsRequired) {
+                    this.warningMessage = this.vari[0].MINIMUM_TOOLS_PREVENT;
+                    angular.element("#notWitnessedQuantityPrev").modal("show");
+                    deferred.reject();
+                } else {
+                    deferred.resolve();
+                }
+            });
+        } else {
+            deferred.resolve();
+        }
+        return deferred.promise;
+    }
+
+
 
     notWitnessedQuantityWarnModalClickOk() {
         this.updateCompletionQuantities();
