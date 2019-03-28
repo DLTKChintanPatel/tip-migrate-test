@@ -1,4 +1,4 @@
-// LINT_TAG F0C5FC7721962DAF17313948D7066D979E0669D90A9433FAAAFED3D87B37BCF5
+// LINT_TAG 40A6EC6AC4D6DB8425842103444234559E3526062DB41C06F640177A2764E161
 'use strict';
 import $log from 'hlog';
 //import documentManagementController from '../documentManagement.controller';
@@ -300,7 +300,7 @@ class dmProcessController extends ComponentController {
     allowCreate(){
         let disable = true
         if( this.pwAdmin ) {
-            if(this.pwAdmin.allowDocumentCreation === "T" && !this.domain.getScreenViewOnly() && this.domain.saveDataDisable){
+            if(this.pwAdmin.allowDocumentCreation === "T" && this.userData.menuAccessMap.DMfrmDmProcess646.accessType === "E" && this.domain.saveDataDisable){
                 disable = false;
             }
         }
