@@ -9,12 +9,15 @@ package com.tiptech.tipqadatamodel.dao;
 import com.tiptech.tipqadatamodel.domain.GSerialAssign;
 import com.tiptech.tipqadatamodel.domain.GSerialAssignAudit;
 import com.tiptech.tipqadatamodel.domain.SnSpecInstructions;
+import com.tiptech.tipqadatamodel.domain.SnTransCurr;
 import com.tiptech.tipqadatamodel.domain.SnTransHist;
 import com.tiptech.tipqadatamodel.dto.AssignedSerialNumberForWorkOrderDTO;
 import com.tiptech.tipqadatamodel.dto.AssignedSerialNumberForWorkOrderResponseDTO;
 import com.tiptech.tipqadatamodel.dto.FindFormSerialAssignRequestDTO;
 import com.tiptech.tipqadatamodel.dto.InternalCustSerialNumRelQueryResponseObj;
 import com.tiptech.tipqadatamodel.dto.InternalCustSerialNumRelQueryResultListResponseDTO;
+import com.tiptech.tipqadatamodel.dto.SerialNumberAssignmentsQueryResultListResponseDTO;
+import com.tiptech.tipqadatamodel.dto.SerialNumberAssignmentsQueryResultObj;
 import com.tiptech.tipqadatamodel.dto.TraceElemTransactionsQueryResponseDTO;
 import com.tiptech.tipqadatamodel.dto.TraceElemTransactionsQueryResponseObj;
 import com.tiptech.tipqadatamodel.util.ConnectionStats;
@@ -326,6 +329,25 @@ public class GSerialAssignDAO {
             BeanUtils.copyProperties(gSerialAssign, gSerialAssignAudit);
             session.saveOrUpdate(gSerialAssign);
             session.save(gSerialAssignAudit);
+            tx.commit();
+            session.close();
+        }catch(Exception e){
+            if(tx != null){
+                tx.rollback();
+            }
+            throw e;
+        } finally {
+            session.close();
+        }
+    }
+    
+    public void deleteGSerialAssign(GSerialAssign gSerialAssign) throws Exception  {  
+        Transaction tx = null;
+        Session session = sessionFactory.openSession();
+        try{
+            tx = session.beginTransaction();
+            tx.setTimeout(1000);
+            session.delete(gSerialAssign);
             tx.commit();
             session.close();
         }catch(Exception e){
@@ -1072,6 +1094,436 @@ public class GSerialAssignDAO {
         }
         response.setTraceElementTransactionsList(traceElementTransactionsList);
         return response;
+    }
+    
+    public SerialNumberAssignmentsQueryResultListResponseDTO getSerialNumberAssignmentsQueryResult(List<String> buList, String businessUnit, String operator, String internalSerialNumber, String assignRevision, String partNumber, String endUsePartModelNumber, 
+            String workOrder, String customerSerialNumber, String salesOrderNumber, Date dateOfOperationFrom, Date dateOfOperationTo, String assetIdentifier, String assetNumber, String project, String contract, Long contractLine, String customer, String lastOperation, String locationCode, String checkProjectAccess, String loginId, Long stepOrder, Long subStepOrder, String itemTypeE, String itemTypeM, String itemTypeP){
+        SerialNumberAssignmentsQueryResultListResponseDTO response = new SerialNumberAssignmentsQueryResultListResponseDTO();
+        StringBuilder sql = new StringBuilder( 2048 );
+        sql.append( "SELECT G_SERIAL_ASSIGN.*,\n" +
+//                    "         'F' AS CONFIG_CREATED,\n" +
+                    "         (SELECT MODEL_NUMBER\n" +
+                    "            FROM G_ITEM_MASTER\n" +
+                    "           WHERE     G_SERIAL_ASSIGN.PART_NUMBER = G_ITEM_MASTER.PART_NUMBER\n" +
+                    "                 AND (G_ITEM_MASTER.BUSINESS_UNIT IN (:buList)))\n" +
+                    "             AS MODEL_NUMBER,\n" +
+                    "         (SELECT ITEM_TYPE\n" +
+                    "            FROM G_ITEM_MASTER\n" +
+                    "           WHERE     G_SERIAL_ASSIGN.PART_NUMBER = G_ITEM_MASTER.PART_NUMBER\n" +
+                    "                 AND (G_ITEM_MASTER.BUSINESS_UNIT IN (:buList)))\n" +
+                    "             AS ITEM_TYPE,\n" );
+                if(ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.ORACLE)){
+                    sql.append( "         (SELECT LAST_OPERATION\n" );
+                }
+                else{
+                    sql.append( "         (SELECT TOP 1 LAST_OPERATION\n" );
+                }
+                   
+                    sql.append("            FROM SN_TRANS_CURR\n" +
+                    "           WHERE     G_SERIAL_ASSIGN.SERIALNUM = SN_TRANS_CURR.SERIALNUM\n" +
+                    "                 AND G_SERIAL_ASSIGN.PART_NUMBER = SN_TRANS_CURR.PART_NUMBER\n" +
+                    "                 AND G_SERIAL_ASSIGN.WORK_ORDER = SN_TRANS_CURR.WORK_ORDER\n" +
+                    "                 AND (SN_TRANS_CURR.LAST_OPERATION <> 'ASSIGN')\n" +
+                    "                 AND (SN_TRANS_CURR.LAST_OPERATION <> 'UNASSIGN')\n" +
+                    "                 AND (SN_TRANS_CURR.LAST_OPERATION <> 'REASSIGN')\n" +
+                    "                 AND (SN_TRANS_CURR.LAST_OPERATION <> 'CUST SN')\n" +
+                    "                 AND (SN_TRANS_CURR.BUSINESS_UNIT IN (:buList))\n" );
+                if(ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.ORACLE)){
+                    sql.append( "  AND (ROWNUM <= 1)\n");
+                }
+
+                   
+                   sql.append( "           )  AS LAST_OP\n" +
+                    "    FROM G_SERIAL_ASSIGN G_SERIAL_ASSIGN\n" +
+                    "   WHERE     1 = 1\n" );
+        
+        if(!isNullorEmpty(internalSerialNumber)){
+            if(internalSerialNumber.contains("%") || internalSerialNumber.contains("_")){
+                sql.append(" AND (G_SERIAL_ASSIGN.SERIALNUM like :internalSerialNumber) \n");
+            }
+            else{
+                sql.append(" AND (G_SERIAL_ASSIGN.SERIALNUM = :internalSerialNumber) \n");
+            }
+        }
+        if(!isNullorEmpty(partNumber)){
+            if(partNumber.contains("%") || partNumber.contains("_")){
+                sql.append(" AND (G_SERIAL_ASSIGN.PART_NUMBER like :partNumber) \n");
+            }
+            else{
+                sql.append(" AND (G_SERIAL_ASSIGN.PART_NUMBER = :partNumber) \n");
+            }
+        }
+        if(!isNullorEmpty(operator)){
+            if(operator.contains("%") || operator.contains("_")){
+                sql.append(" AND (G_SERIAL_ASSIGN.OPERATOR like :operator) \n");
+            }
+            else{
+                sql.append(" AND (G_SERIAL_ASSIGN.OPERATOR = :operator) \n");
+            }
+        }
+        if(!isNullorEmpty(customerSerialNumber)){
+            if(customerSerialNumber.contains("%") || customerSerialNumber.contains("_")){
+                sql.append(" AND (G_SERIAL_ASSIGN.CUST_SERIAL_NUMBER like :customerSerialNumber) \n");
+            }
+            else{
+                sql.append(" AND (G_SERIAL_ASSIGN.CUST_SERIAL_NUMBER = :customerSerialNumber) \n");
+            }
+        }
+//        if(!isNullorEmpty(salesOrderNumber)){
+//            if(salesOrderNumber.contains("%") || salesOrderNumber.contains("_")){
+//                sql.append(" AND (G_SERIAL_ASSIGN.SALES_ORDER_NUM like :salesOrderNumber) \n");
+//            }
+//            else{
+//                sql.append(" AND (G_SERIAL_ASSIGN.SALES_ORDER_NUM = :salesOrderNumber) \n");
+//            }
+//        }
+        if(!isNullorEmpty(assignRevision)){
+            if(assignRevision.contains("%") || assignRevision.contains("_")){
+                sql.append(" AND (G_SERIAL_ASSIGN.ASSIGN_REVISION like :assignRevision) \n");
+            }
+            else{
+                sql.append(" AND (G_SERIAL_ASSIGN.ASSIGN_REVISION = :assignRevision) \n");
+            }
+        }
+        if(!isNullorEmpty(assetIdentifier)){
+            if(assetIdentifier.contains("%") || assetIdentifier.contains("_")){
+                sql.append(" AND (G_SERIAL_ASSIGN.ASSET_ID like :assetIdentifier) \n");
+            }
+            else{
+                sql.append(" AND (G_SERIAL_ASSIGN.ASSET_ID = :assetIdentifier) \n");
+            }
+        }
+        if(!isNullorEmpty(assetNumber)){
+            if(assetNumber.contains("%") || assetNumber.contains("_")){
+                sql.append(" AND (G_SERIAL_ASSIGN.ASSET_NUMBER like :assetNumber) \n");
+            }
+            else{
+                sql.append(" AND (G_SERIAL_ASSIGN.ASSET_NUMBER = :assetNumber) \n");
+            }
+        }
+        if(!isNullorEmpty(contract)){
+            if(contract.contains("%") || contract.contains("_")){
+                sql.append(" AND (G_SERIAL_ASSIGN.CONTRACT like :contract) \n");
+            }
+            else{
+                sql.append(" AND (G_SERIAL_ASSIGN.CONTRACT = :contract) \n");
+            }
+        }   
+        if(contractLine != null && contractLine > 0){
+            sql.append(" AND (G_SERIAL_ASSIGN.CONTRACT_LINE = :contractLine) \n");
+        }
+        if(!isNullorEmpty(customer)){
+            if(customer.contains("%") || customer.contains("_")){
+                sql.append(" AND (G_SERIAL_ASSIGN.CUSTOMER_NUMBER like :customer) \n");
+            }
+            else{
+                sql.append(" AND (G_SERIAL_ASSIGN.CUSTOMER_NUMBER = :customer) \n");
+            }
+        }  
+        
+        if(!isNullorEmpty(locationCode)){
+            if(locationCode.contains("%") || locationCode.contains("_")){
+                sql.append(" AND (G_SERIAL_ASSIGN.LOCATE_CODE like :locationCode) \n");
+            }
+            else{
+                sql.append(" AND (G_SERIAL_ASSIGN.LOCATE_CODE = :locationCode) \n");
+            }
+        }
+        
+        if(!isNullorEmpty(lastOperation)){
+            sql.append("  AND G_SERIAL_ASSIGN.PART_NUMBER IN\n" +
+                "                 (SELECT SN_TRANS_CURR.PART_NUMBER\n" +
+                "                    FROM SN_TRANS_CURR\n" +
+                "                   WHERE     SN_TRANS_CURR.PART_NUMBER =\n" +
+                "                                 G_SERIAL_ASSIGN.PART_NUMBER\n" +
+                "                         AND (SN_TRANS_CURR.BUSINESS_UNIT IN (:buList))\n");
+                if(lastOperation.contains("%") || lastOperation.contains("_")){
+                    sql.append("  AND (SN_TRANS_CURR.LAST_OPERATION like :lastOperation))\n" );
+                }
+                else{
+                    sql.append(" AND (SN_TRANS_CURR.LAST_OPERATION = :lastOperation)) \n");
+                }
+                
+                sql.append("  AND G_SERIAL_ASSIGN.SERIALNUM IN\n" +
+                "                 (SELECT SN_TRANS_CURR.SERIALNUM\n" +
+                "                    FROM SN_TRANS_CURR\n" +
+                "                   WHERE     SN_TRANS_CURR.SERIALNUM =\n" +
+                "                                 G_SERIAL_ASSIGN.SERIALNUM\n" +
+                "                         AND (SN_TRANS_CURR.BUSINESS_UNIT IN (:buList))\n" );
+                if(lastOperation.contains("%") || lastOperation.contains("_")){
+                    sql.append("  AND (SN_TRANS_CURR.LAST_OPERATION like :lastOperation)) \n" );
+                }
+                else{
+                    sql.append(" AND (SN_TRANS_CURR.LAST_OPERATION = :lastOperation)) \n");
+                }
+
+                sql.append("  AND G_SERIAL_ASSIGN.WORK_ORDER IN\n" +
+                "                 (SELECT SN_TRANS_CURR.WORK_ORDER\n" +
+                "                    FROM SN_TRANS_CURR\n" +
+                "                   WHERE     SN_TRANS_CURR.WORK_ORDER =\n" +
+                "                                 G_SERIAL_ASSIGN.WORK_ORDER\n" +
+                "                         AND (SN_TRANS_CURR.BUSINESS_UNIT IN (:buList))\n" );
+                
+                if(lastOperation.contains("%") || lastOperation.contains("_")){
+                    sql.append("  AND (SN_TRANS_CURR.LAST_OPERATION like :lastOperation)) \n" );
+                }
+                else{
+                    sql.append(" AND (SN_TRANS_CURR.LAST_OPERATION = :lastOperation)) \n");
+                }
+        }
+        
+        if(!isNull(stepOrder) && stepOrder > 0){
+                sql.append("    AND G_SERIAL_ASSIGN.PART_NUMBER IN\n" +
+                        "                 (SELECT SN_TRANS_CURR.PART_NUMBER\n" +
+                        "                    FROM SN_TRANS_CURR\n" +
+                        "                   WHERE     SN_TRANS_CURR.PART_NUMBER =\n" +
+                        "                                 G_SERIAL_ASSIGN.PART_NUMBER\n" +
+                        "                         AND (SN_TRANS_CURR.BUSINESS_UNIT IN (:buList)) \n");
+
+                sql.append("  AND (SN_TRANS_CURR.STEP_ORDER = :stepOrder )) \n" ); 
+                
+                sql.append("           AND G_SERIAL_ASSIGN.SERIALNUM IN\n" +
+                            "                 (SELECT SN_TRANS_CURR.SERIALNUM\n" +
+                            "                    FROM SN_TRANS_CURR\n" +
+                            "                   WHERE     SN_TRANS_CURR.SERIALNUM =\n" +
+                            "                                 G_SERIAL_ASSIGN.SERIALNUM\n" +
+                            "                         AND (SN_TRANS_CURR.BUSINESS_UNIT IN (:buList))\n" );
+                
+                sql.append("  AND (SN_TRANS_CURR.STEP_ORDER = :stepOrder )) \n" ); 
+
+                sql.append("  AND G_SERIAL_ASSIGN.WORK_ORDER IN\n" +
+                            "                 (SELECT SN_TRANS_CURR.WORK_ORDER\n" +
+                            "                    FROM SN_TRANS_CURR\n" +
+                            "                   WHERE     SN_TRANS_CURR.WORK_ORDER =\n" +
+                            "                                 G_SERIAL_ASSIGN.WORK_ORDER\n" +
+                            "                         AND (SN_TRANS_CURR.BUSINESS_UNIT IN (:buList))\n" );
+                
+                sql.append("  AND (SN_TRANS_CURR.STEP_ORDER = :stepOrder )) \n" ); 
+        }
+        
+        if(!isNull(subStepOrder) && subStepOrder > 0){
+            sql.append("    AND G_SERIAL_ASSIGN.PART_NUMBER IN\n" +
+                        "                 (SELECT SN_TRANS_CURR.PART_NUMBER\n" +
+                        "                    FROM SN_TRANS_CURR\n" +
+                        "                   WHERE     SN_TRANS_CURR.PART_NUMBER =\n" +
+                        "                                 G_SERIAL_ASSIGN.PART_NUMBER\n" +
+                        "                         AND (SN_TRANS_CURR.BUSINESS_UNIT IN (:buList)) \n");
+
+                sql.append("  AND (SN_TRANS_CURR.STEP_ORDER_SUB = :subStepOrder )) \n" ); 
+                
+                sql.append("    AND G_SERIAL_ASSIGN.SERIALNUM IN\n" +
+                            "                 (SELECT SN_TRANS_CURR.SERIALNUM\n" +
+                            "                    FROM SN_TRANS_CURR\n" +
+                            "                   WHERE     SN_TRANS_CURR.SERIALNUM =\n" +
+                            "                                 G_SERIAL_ASSIGN.SERIALNUM\n" +
+                            "                         AND (SN_TRANS_CURR.BUSINESS_UNIT IN (:buList))\n" );
+                
+                sql.append("  AND (SN_TRANS_CURR.STEP_ORDER_SUB = :subStepOrder )) \n" ); 
+
+                sql.append("  AND G_SERIAL_ASSIGN.WORK_ORDER IN\n" +
+                            "                 (SELECT SN_TRANS_CURR.WORK_ORDER\n" +
+                            "                    FROM SN_TRANS_CURR\n" +
+                            "                   WHERE     SN_TRANS_CURR.WORK_ORDER =\n" +
+                            "                                 G_SERIAL_ASSIGN.WORK_ORDER\n" +
+                            "                         AND (SN_TRANS_CURR.BUSINESS_UNIT IN (:buList))\n" );
+                
+                sql.append("  AND (SN_TRANS_CURR.STEP_ORDER_SUB = :subStepOrder )) \n" ); 
+        }
+        
+        if(!isNullorEmpty(itemTypeE) || !isNullorEmpty(itemTypeM) || !isNullorEmpty(itemTypeP)){
+            sql.append(" AND ( ");
+            sql.append("    G_SERIAL_ASSIGN.PART_NUMBER IN\n" +
+                        "                     (SELECT G_ITEM_MASTER.PART_NUMBER\n" +
+                        "                        FROM G_ITEM_MASTER\n" +
+                        "                       WHERE     G_ITEM_MASTER.PART_NUMBER =\n" +
+                        "                                     G_SERIAL_ASSIGN.PART_NUMBER\n" +
+                        "                             AND (G_ITEM_MASTER.BUSINESS_UNIT IN (:buList))\n");
+                if("T".equals(itemTypeE)){
+                    sql.append("  AND (G_ITEM_MASTER.ITEM_TYPE = 'E' )) \n" ); 
+                }
+                else{
+                    sql.append("  AND (G_ITEM_MASTER.ITEM_TYPE <> 'E' )) \n" ); 
+                }
+                
+                sql.append("    OR  G_SERIAL_ASSIGN.PART_NUMBER IN\n" +
+                            "                     (SELECT G_ITEM_MASTER.PART_NUMBER\n" +
+                            "                        FROM G_ITEM_MASTER\n" +
+                            "                       WHERE     G_ITEM_MASTER.PART_NUMBER =\n" +
+                            "                                     G_SERIAL_ASSIGN.PART_NUMBER\n" +
+                            "                             AND (G_ITEM_MASTER.BUSINESS_UNIT IN (:buList))\n" );
+                
+                if("T".equals(itemTypeM)){
+                    sql.append("  AND (G_ITEM_MASTER.ITEM_TYPE = 'M' )) \n" ); 
+                }
+                else{
+                    sql.append("  AND (G_ITEM_MASTER.ITEM_TYPE <> 'M' )) \n" ); 
+                }
+
+                sql.append("    OR  G_SERIAL_ASSIGN.PART_NUMBER IN\n" +
+                            "                     (SELECT G_ITEM_MASTER.PART_NUMBER\n" +
+                            "                        FROM G_ITEM_MASTER\n" +
+                            "                       WHERE     G_ITEM_MASTER.PART_NUMBER =\n" +
+                            "                                     G_SERIAL_ASSIGN.PART_NUMBER\n" +
+                            "                             AND (G_ITEM_MASTER.BUSINESS_UNIT IN (:buList))\n" );
+                
+                if("T".equals(itemTypeP)){
+                    sql.append("  AND (G_ITEM_MASTER.ITEM_TYPE = 'P' )) \n" ); 
+                }
+                else{
+                    sql.append("  AND (G_ITEM_MASTER.ITEM_TYPE <> 'P' )) )\n" ); 
+                }
+        }
+        
+        if(!isNullorEmpty(endUsePartModelNumber)){
+            sql.append("            AND G_SERIAL_ASSIGN.PART_NUMBER IN\n" +
+                        "                 (SELECT G_ITEM_MASTER.PART_NUMBER\n" +
+                        "                    FROM G_ITEM_MASTER\n" +
+                        "                   WHERE     G_ITEM_MASTER.PART_NUMBER =\n" +
+                        "                                 G_SERIAL_ASSIGN.PART_NUMBER\n" +
+                        "                         AND (G_ITEM_MASTER.BUSINESS_UNIT IN (:businessUnit, 'NULL')) \n");
+
+            sql.append(" AND (G_ITEM_MASTER.MODEL_NUMBER = :endUsePartModelNumber)) \n" ); 
+        }
+        
+        if(!isNullorEmpty(workOrder)){
+            if(workOrder.contains("%") || workOrder.contains("_")){
+                sql.append(" AND (G_SERIAL_ASSIGN.WORK_ORDER  like :workOrder) \n");
+            }
+            else{
+                sql.append(" AND (G_SERIAL_ASSIGN.WORK_ORDER  = :workOrder) \n");
+            }
+        }
+        
+        if(!isNullorEmpty(project)){
+            if(project.contains("%") || project.contains("_")){
+                sql.append(" AND (G_SERIAL_ASSIGN.PROJECT  like :project) \n");
+            }
+            else{
+                sql.append(" AND (G_SERIAL_ASSIGN.PROJECT  = :project) \n");
+            }
+        }
+        
+        if(!isNull(dateOfOperationFrom)){
+            sql.append(" AND (G_SERIAL_ASSIGN.OPDATETIME >= :dateOfOperationFrom) \n");
+        }
+        if(!isNull(dateOfOperationTo)){
+            sql.append(" AND (G_SERIAL_ASSIGN.OPDATETIME <= :dateOfOperationTo) \n");
+        }
+   
+        if("T".equals(checkProjectAccess)){
+            sql.append(projectAccess.createProjectSQL("G_SERIAL_ASSIGN.PROJECT", loginId, businessUnit, true));
+        }
+
+       
+        sql.append(" AND (G_SERIAL_ASSIGN.BUSINESS_UNIT = :businessUnit) \n");
+        Session session = sessionFactory.getCurrentSession();
+        NativeQuery query = session.createNativeQuery(sql.toString());
+        query.setParameter("businessUnit", businessUnit);
+        query.setParameterList("buList", buList);
+        if(!isNullorEmpty(internalSerialNumber)){
+            query.setParameter("internalSerialNumber", internalSerialNumber);
+        }
+        if(!isNullorEmpty(partNumber)){
+            query.setParameter("partNumber", partNumber);
+        }
+        if(!isNullorEmpty(operator)){
+            query.setParameter("operator", operator);
+        }
+        if(!isNullorEmpty(customerSerialNumber)){
+            query.setParameter("customerSerialNumber", customerSerialNumber);
+        }
+        if(!isNullorEmpty(assignRevision)){
+            query.setParameter("assignRevision", assignRevision);
+        }
+        if(!isNullorEmpty(assetIdentifier)){
+            query.setParameter("assetIdentifier", assetIdentifier);
+        }
+        if(!isNullorEmpty(assetNumber)){
+            query.setParameter("assetNumber", assetNumber);
+        }
+        if(!isNullorEmpty(contract)){
+            query.setParameter("contract", contract);
+        }
+        if(!isNull(contractLine) && contractLine > 0){
+            query.setParameter("contractLine", contractLine);
+        }
+        if(!isNullorEmpty(customer)){
+            query.setParameter("customer", customer);
+        }
+        if(!isNullorEmpty(locationCode)){
+            query.setParameter("locationCode", locationCode);
+        }
+        if(!isNullorEmpty(lastOperation)){
+            query.setParameter("lastOperation", lastOperation);
+        }
+        if(!isNullorEmpty(endUsePartModelNumber)){
+            query.setParameter("endUsePartModelNumber", endUsePartModelNumber);
+        }
+        if(!isNull(dateOfOperationFrom)){
+            query.setParameter("dateOfOperationFrom", dateOfOperationFrom);
+        }
+        if(!isNull(dateOfOperationTo)){
+            query.setParameter("dateOfOperationTo", dateOfOperationTo);
+        }
+        if(!isNullorEmpty(workOrder)){
+            query.setParameter("workOrder", workOrder);
+        }
+        if(!isNullorEmpty(project)){
+            query.setParameter("project", project);
+        }
+        
+        if(!isNull(stepOrder)){
+            query.setParameter("stepOrder", stepOrder);
+        }
+        if(!isNull(subStepOrder)){
+            query.setParameter("subStepOrder", subStepOrder);
+        }
+        
+        List<Object[]> qlist = query.list();
+         List<SerialNumberAssignmentsQueryResultObj> serialNumberAssignmentList = new ArrayList();
+        for(Object[] element: qlist){
+            SerialNumberAssignmentsQueryResultObj record =  new SerialNumberAssignmentsQueryResultObj(element);
+            serialNumberAssignmentList.add(record);
+        }
+        response.setSerialNumberAssignmentList(serialNumberAssignmentList);
+        return response;
+    }
+    
+    public List<GSerialAssign> getGSerialAssignRecordBySn(String serialnum, String businessUnit){
+        Session session = sessionFactory.getCurrentSession();
+        Criteria ca = session.createCriteria(GSerialAssign.class);
+        ca.add(Restrictions.eq("businessUnit", businessUnit));
+        ca.add(Restrictions.eq("serialnum", serialnum));
+        List<GSerialAssign> records =  ca.list();
+        return records;
+    }
+    
+    public void updateGSerialAssignSnTransAndSnTransHist(GSerialAssign gSerialAssign, SnTransCurr snTransCurr, List<SnTransHist> snTransHistList, String sn, String pn, String wo, String operator) throws Exception  {
+        Session session = sessionFactory.openSession();
+        Transaction tx = session.beginTransaction();
+        tx.setTimeout(10000);
+
+        try {
+            session.update(gSerialAssign);
+            GSerialAssignAudit gSerialAssignAudit = new GSerialAssignAudit();
+            BeanUtils.copyProperties(gSerialAssign, gSerialAssignAudit);
+            session.save(gSerialAssignAudit);
+            session.update(snTransCurr);
+            for(SnTransHist snTransHist: snTransHistList){
+                snTransHist.setSerialnum(sn);
+                snTransHist.setPartNumber(pn);
+                snTransHist.setPrevWorkOrder(snTransHist.getWorkOrder());
+                snTransHist.setWorkOrder(wo);
+                snTransHist.setOperator(operator);
+                session.update(snTransHist);
+            }
+            tx.commit();
+            session.close();
+        } catch (Exception e) {
+            tx.rollback();
+            session.close();
+            throw e;
+        }                
     }
     
 }

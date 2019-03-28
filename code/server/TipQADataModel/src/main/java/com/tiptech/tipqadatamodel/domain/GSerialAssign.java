@@ -48,7 +48,10 @@ public class GSerialAssign  extends DomainBase {
      protected String isCustSnAttachmentRevised;
      protected String isCustSnTextRevised;
      protected String project;
+     //Non Db Fields
      protected String commentsText;
+     protected String modelNumber;
+     protected String itemType;
 
     public GSerialAssign() {
     }
@@ -308,6 +311,22 @@ public class GSerialAssign  extends DomainBase {
 
     public void setCommentsText(String commentsText) {
         this.commentsText = commentsText;
+    }
+
+    public String getModelNumber() {
+        return modelNumber;
+    }
+
+    public void setModelNumber(String modelNumber) {
+        this.modelNumber = modelNumber;
+    }
+
+    public String getItemType() {
+        return itemType;
+    }
+
+    public void setItemType(String itemType) {
+        this.itemType = itemType;
     }
 
 
