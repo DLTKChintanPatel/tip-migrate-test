@@ -3753,23 +3753,18 @@ public class CommonCodeMaintService {
 
     }
 
-    public GtPreventMaintenanceResponseDTO saveOrUpdateGtPreventMaintenance(GtPreventMaintenanceRequestDTO req) {
-        GtPreventMaintenanceResponseDTO response = new GtPreventMaintenanceResponseDTO();
+    public GtPreventMaintenanceResponseListDTO saveOrUpdateGtPreventMaintenance(GtPreventMaintenanceRequestDTO req) {
+        GtPreventMaintenanceResponseListDTO response = new GtPreventMaintenanceResponseListDTO();
         GtPreventMaintenance gtPreventMaintenance = null;
         GtPreventMaintenance newgtPreventMaintenance = new GtPreventMaintenance();
-        List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit());
-        gtPreventMaintenance = gtPreventMaintenanceDAO.getGtPreventMaintenance(businessUnits, req.getToolNum());
         GtMaster gtMaster = null;
         gtMaster = gtMasterDAO.getGtMaster(req.getBusinessUnit(), req.getToolNum());
-        if(gtPreventMaintenance != null && req.isIsNew()) {
-            response.setMessage("DUPLICATE_GTPREVENTIVE_CODE");
-        } else {
             PropertyHelper.copyProperties(req, newgtPreventMaintenance);
             if(req.isIsNew()) {
-
                 gtPreventMaintenanceDAO.saveOrUpdate(newgtPreventMaintenance, req.isIsNew());
-            } else {
-
+            }else if(req.isIsDeleted()){
+                gtPreventMaintenanceDAO.deleteGtPreventMaintenance(req.getBusinessUnit(), req.getToolNum(), req.getPmType());
+            }else {
                 //  newGtMaster.setToolNumRev(gtMaster.getToolNumRev() + 1);
                 PropertyHelper.copyProperties(req, gtPreventMaintenance);
                 gtPreventMaintenanceDAO.saveOrUpdate(gtPreventMaintenance, req.isIsNew());
@@ -3777,7 +3772,6 @@ public class CommonCodeMaintService {
             }
             gtMaster.setCommRefNum(req.getCommRefNum());
             gtMaster.setPmStatus(req.getPmStatus());
-            //gtMaster.setDateModified(req.getDateModified());
             gtMaster.setFrequency(req.getPmFrequency());
             gtMaster.setCalUses(req.getPmCalUses());
             gtMaster.setTotalNumUses(req.getPmTotalNumUses());
@@ -3785,8 +3779,12 @@ public class CommonCodeMaintService {
 
             gtMasterDAO.saveOrUpdateGtMaster(gtMaster, false);
 
-            PropertyHelper.copyProperties(req, response);
-        }
+            //PropertyHelper.copyProperties(req, response);
+            GtPreventMaintenanceRequestDTO request = new GtPreventMaintenanceRequestDTO();
+            request.setToolNum(req.getToolNum());
+            request.setBusinessUnit(req.getBusinessUnit());
+            GtPreventMaintenanceResponseListDTO gtPreventMaintenanceList = getGtPreventMaintenance(request);
+            response.setGtPreventMaintenanceList(gtPreventMaintenanceList.getGtPreventMaintenanceList());
 
         return response;
     }
