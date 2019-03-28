@@ -1,4 +1,4 @@
-// LINT_TAG 49EED7CD8550171929FE8E83D6AE43ECF1ECD7F34391F6F8477DA05C55FD845
+// LINT_TAG 1FEB42508A9AA9BE3953363D8E906365C608E08DFF99703CC3F4D5151FD5010C
 'use strict';
 
 class CheckInTransactionService {
@@ -48,6 +48,51 @@ class CheckInTransactionService {
 
     validatePassword(params) {
         return this.dataService.validatePassword(params).then(result => result.data);
+    }
+
+    getPreventDefaultColumns(lang) {
+        let columns = [
+            {
+                alignment: 'center',
+                dataField: 'intervalType',
+                caption: lang.INTERVAL_TYPE
+            },
+            {
+                alignment: 'center',
+                dataField: 'intervalsQtyToDate',
+                caption: lang.CURRENT_INTERVAL
+            },
+            {
+                alignment: 'center',
+                dataField: 'commRefNum',
+                caption: lang.PROCEDURE_CODE
+            },
+            {
+                alignment: 'center',
+                dataField: 'pmDueDate',
+                caption: lang.DATE_NEXT_PM_DUE
+            },
+            {
+                alignment: 'center',
+                dataField: 'pmLastIntervalCompleted',
+                caption: lang.LAST_INTERVAL_COMPLETED 
+            },
+            {
+                alignment: 'center',
+                dataField: 'pmIntervalFrequency',
+                caption: lang.INTERVAL_FREQUENCY 
+            },
+            {
+                alignment: 'center',
+                dataField: 'pmIntervalsDue',
+                caption: lang.INTERVAL_DUE 
+            }
+        ]
+        return columns;
+    }
+
+    getgtMasterPreventiveMaintenance(params) {
+        return this.dataService.getgtMasterPreventiveMaintenance(params).then(result => result.data);
     }
     
     static factory ( dataService ) {

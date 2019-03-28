@@ -1,4 +1,4 @@
-// LINT_TAG E18DA07FF745FF6CEFA04CE6BAB42B9C4C7AC13D83E2F6179702BB100080589E
+// LINT_TAG C9536A3F61EB3489FA83458F30F3DB50C0DDED67407FA6BDEFC33E211419BE63
 'use strict';
 
 class Enums {
@@ -974,6 +974,9 @@ class Enums {
         // DM module setup
         this.DM_HEADER_PAGE_LIST_GRID_CONTAINER = "dmHeaderPageListGridContainer";
         this.DM_HEADER_PAGE_LIST_GRID_GENERIC_NAME = "dmHeaderPageListGridGenericName";
+
+        // Maintenance Details
+        this.PREVENT_DEFAULT_GRID_CONTAINER = 'preventDefaultGridContainer';
 
     }
 }

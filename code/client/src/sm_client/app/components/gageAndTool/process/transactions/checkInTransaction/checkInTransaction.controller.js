@@ -1,10 +1,13 @@
-// LINT_TAG 505F3C7C83B7C8E8E781210FC39DDF951021C279F4AD37D668B96E85179C4C7E
+// LINT_TAG 4338601ADA66076FC598FDA6FCE1A475854622F35ABAF720C8C1B1F321DDBC09
 'use strict';
 import $log from 'hlog';
 import { openLoginIdFindForm } from '../../../../common/loginIdFindForm/loginIdFindForm.controller';
 import ComponentController from '../../../../components.controller';
 import TreeListController, { getTreeListInstance } from "../../../../treeList/treeList.controller";
 import {openAssetNumberFindForm} from '../../../../common/assetNumberFindForm/assetNumberFindForm.controller';
+import { getGridInstance, initGridStateStoring, getToolBarConfig, gridDoubleClick } from './../../../../grid/grid.controller';
+import GridController from './../../../../grid/grid.controller';
+import { openMaintenanceDetails } from './../../../common/maintenanceDetails/maintenanceDetails.controller';
 
 class CheckInTransactionController extends ComponentController {
     constructor(name, checkInTransactionService, dataService, $state, checkInTransactionDomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService) {
@@ -21,6 +24,8 @@ class CheckInTransactionController extends ComponentController {
         this.vari = this.dataService.returnLanguage();
         this.domain.stateChanging = false;
         this.domain.invalidPassword = true;
+        this.preventDefaultGridContainer = this.enums.PREVENT_DEFAULT_GRID_CONTAINER;
+        this.preventDefaultGridConfig = this.getPreventDefaultGridConfig();
         this.domain.clearTab();
         if (this.name != 'checkInTransaction') {
             this.focusId('CheckInTransactionRequestEmployee');
@@ -99,7 +104,30 @@ class CheckInTransactionController extends ComponentController {
         if (this.name == 'checkInTransaction') {
             this.getCurrentLoggedInUserData();
         }
+    }
 
+    getPreventDefaultGridConfig() {
+        let self = this;
+        let gridConfig = new GridController().getGridDefaultConfig();
+        gridConfig['columns'] = this.checkInTransactionService.getPreventDefaultColumns(this.vari[0]);
+        gridConfig['columnAutoWidth'] = true;
+        gridConfig['wordWrapEnabled'] = true;
+        gridConfig['bindingOptions'] =  {
+            dataSource: 'vm.results'
+        };
+        gridConfig['height'] = 200;
+        gridConfig.onContentReady = (e) => {
+            $log.info('onContentReady', e);
+            if(self.domain.preventDefaultGridData.length > 0) {
+                var keys = e.component.getSelectedRowKeys();
+                if (keys.length == 0) {
+                    $log.info("Selecting First Row");
+                    e.component.selectRowsByIndexes(0);
+                }
+            }
+        };
+
+        return gridConfig;
     }
 
     getGtType() {
@@ -448,10 +476,6 @@ class CheckInTransactionController extends ComponentController {
         }
     }
 
-    allowMaintenanceDetails() {
-        return false;
-    }
-
     canDeleteTransaction() {
         if (this.domain.recordEdited) {
             return false;
@@ -788,6 +812,34 @@ class CheckInTransactionController extends ComponentController {
         this.$scope.$broadcast('GT_CANCEL_TRANSACTION_CHECK_IN');
     }
 
+    allowMaintenanceDetails() {
+        return this.currentSelectedRecord && this.currentSelectedRecord.toolNum && this.currentSelectedRecord.intervalCount;
+    }
+
+    maintenanceDetails() {
+        angular.element("#preventDefaultModal").modal("show");
+        let params = {
+            businessUnit: this.userData.businessUnit,
+            toolNum: this.currentSelectedRecord.toolNum
+        }
+        this.checkInTransactionService.getgtMasterPreventiveMaintenance(params).then(data => {
+            if(data.message) {
+                angular.element("#preventDefaultModal").modal("hide");
+                let warningMessage = this.getVariMessage(data.message);
+                this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+            } else {
+                this.domain.preventDefaultGridData = data.gtPreventMaintenanceList;
+            }
+        })
+    }
+
+    openMaintenanceDetails() {
+        let dataGrid = getGridInstance(this.preventDefaultGridContainer);
+        let selectedRows = dataGrid.getSelectedRowsData();
+        if(selectedRows && selectedRows[0]) {
+            openMaintenanceDetails(this, selectedRows[0])
+        }
+    }
 }
 
 export default CheckInTransactionController;

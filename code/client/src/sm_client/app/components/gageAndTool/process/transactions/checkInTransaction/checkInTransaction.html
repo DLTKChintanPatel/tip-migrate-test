@@ -169,5 +169,43 @@
     </div>
 </div>
 
+<!-- Maintenance Details Prevent Default Modal -->
+<div class="modal fade" id="preventDefaultModal" role="dialog" data-backdrop="static">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title " ng-attr-title="{{vm.vari[0].MAINTENANCE_DETAILS}}">
+                    <div class="fixed-length" style="width: 270px;">{{vm.vari[0].MAINTENANCE_DETAILS}}</div>
+                </h5>
+            </div>
+            <div class="modal-body">
+                <div class="row">
+                    <div class='col-sm-12'>
+                        <tipgrid 
+                            gridcontainer="vm.preventDefaultGridContainer"
+                            gridconfig="vm.preventDefaultGridConfig"
+                            results="vm.domain.preventDefaultGridData"
+                            lang="vm.vari[0]"
+                            securitygroups= "vm.securityGroups"
+                            pagescope="vm">
+                        </tipgrid>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <div style="margin-top:10px" align="center">
+                    <button class="btn btn-primary" type="button" data-dismiss="modal" ng-click="vm.openMaintenanceDetails()" ng-attr-title="{{vm.vari[0].CONTINUE}}">
+                        <div class="fixed-length" style="width: 60px;">{{vm.vari[0].CONTINUE}} </div>
+                    </button>
+                    <button class="btn btn-default" type="button" data-dismiss="modal" ng-attr-title="{{vm.vari[0].CANCEL}}">
+                        <div class="fixed-length" style="width: 60px;">{{vm.vari[0].CANCEL}} </div>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
 <tiploginidfindform lang="vm.vari[0]" pagescope="vm"> </tiploginidfindform>
 <tipassetnumberfindform lang="vm.vari[0]" pagescope="vm"> </tipassetnumberfindform>
+<maintenancedetails lang="vm.vari[0]" pagescope="vm"></maintenancedetails>
