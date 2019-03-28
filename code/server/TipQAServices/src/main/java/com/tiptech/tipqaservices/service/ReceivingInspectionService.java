@@ -1,4 +1,4 @@
-// LINT_TAG C33A3882F0805756313A9317A25F096D5F2765F93F8B785123A4FFD10E58D467
+// LINT_TAG 752E73DC09E0206545189C5C7B6F19A9C33664134D7E0F6BBBB920AF72E86D9E
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -2296,7 +2296,7 @@ public class ReceivingInspectionService {
                 if(riResultMtsn > 0) {
                     // compare to see if changed
 
-                    MemoTextIntfc memo = memosDAO.getMemoText(session, "RI", "A", req.getBusinessUnit(), riResultMtsn, false);
+                    MemoTextIntfc memo = memosDAO.getMemoText(session, riResult.getBusinessUnit(), "RI", "A", riResultMtsn, false);
                     // compare length
                     if(memo.getMemoText() != null && memo.getMemoText().length() == first.getResultText().length()) {
                         Reader read = memo.getMemoText().getCharacterStream();
