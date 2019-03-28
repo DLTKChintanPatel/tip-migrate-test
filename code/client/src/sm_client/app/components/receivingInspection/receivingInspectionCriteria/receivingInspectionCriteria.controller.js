@@ -1,4 +1,4 @@
-// LINT_TAG 10C616D60E04AE4F4DAF27A0B77CDEBCF9F50ECCD0FD1DE1F823BA71C130CA55
+// LINT_TAG 2DF5C833268A640B92B799C9FF2EF6A6B31DDC51233689049725175ACAD0BA27
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -14,6 +14,7 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
         this.scope = $scope;
         this.location = $location;
         this.$state = $state;
+        this.$timeout = $timeout;
         this.fromState = $stateParams.fromState;
         this.receivingInspectionCriteriaService = receivingInspectionCriteriaService;
         this.parentScope = $scope.$parent.$parent.vm;
@@ -30,6 +31,7 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
         this.loading = false;
         this.loadingFirstArticle = false;
         this.editingField = false;
+        this.validationData = null;
         this.toolNumEntry = {
             "toolNum": "",
             "toolNumDesc": "",
@@ -203,6 +205,7 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
                         this.showWarningMessages(data.message);
                         reject();
                     } else {
+                        data.riRecord.dateInsp = new Date(data.riRecord.dateInsp);
                         this.domain.riIdentRec = data;
                         this.setEditingStatus();
                         resolve(data);
@@ -419,9 +422,9 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
             this.gridInstance = getGridInstance(this.RICriteriaGridContainer);
             let keys = this.gridInstance.getSelectedRowKeys();
             if (keys.length == 0) {
-                this.domain.currentSelectedRICriteria = this.domain.RICriteriaListData[0];
-                e.component.selectRowsByIndexes(0);
-                this.domain.currentRICriteriaIndex = 0;
+                this.domain.currentRICriteriaIndex = this.domain.currentRICriteriaIndex && this.domain.currentRICriteriaIndex > 0 ? this.domain.currentRICriteriaIndex : 0;
+                this.domain.currentSelectedRICriteria = this.domain.RICriteriaListData[this.domain.currentRICriteriaIndex];
+                e.component.selectRowsByIndexes(this.domain.currentRICriteriaIndex);
                 this.validatedCriteria = false;
                 if (this.domain.currentSelectedRICriteria && this.getInspStatus() != 'C') {
                     let params = {
@@ -429,17 +432,21 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
                         valueSn: this.domain.currentSelectedRICriteria.riResultPk,
                         valueType: "riCriteria"
                     }
+                    this.validationData = this.domain.currentSelectedRICriteria;
                     checkSkillValidation(self, params);
                 }
-            } else {
-                this.domain.currentSelectedRICriteria = this.domain.RICriteriaListData[this.domain.currentRICriteriaIndex];
-                e.component.selectRowsByIndexes(this.domain.currentRICriteriaIndex);
             }
+            //  else {
+            //     this.domain.currentSelectedRICriteria = this.domain.RICriteriaListData[this.domain.currentRICriteriaIndex];
+            //     e.component.selectRowsByIndexes(this.domain.currentRICriteriaIndex);
+            // }
         };
 
         gridConfig.onEditorPreparing = (e) => {
             $log.info('onEditorPreparing', e);
-            self.editingField = true
+            e.editorOptions.onFocusOut = (args) => {
+                self.editingField = false;
+            };
             e.editorOptions.onValueChanged = function (args) {
                 if(self.validatedCriteria) {
                     if (e.dataField == "serialNum") {
@@ -532,11 +539,15 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
                             valueSn: e.row.data.riResultPk,
                             valueType: "riCriteria"
                         }
-                        
+                        this.validationData = e.row.data;                        
                         checkSkillValidation(self, params);
                     }
                 }
             }
+            this.$timeout(() => {
+                e.component.selectRows(e.row.key, false);
+                // this.$timeout(() => { this.handleSelection(); }, 100);
+            }, 100);
             //had issues with focus after grid was updating
             // e.component.selectRowsByIndexes(this.domain.currentRICriteriaIndex);
             this.criteriaStatusUpdate(e);
@@ -544,6 +555,7 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
 
         gridConfig.onEditingStart = (e) => {
             $log.info('onEditingStart', e);
+            self.editingField = true;
             if (e.column.dataField === 'measure') {
                 if (e.data.measurementType === 'A') {
                     e.cancel = true;
@@ -565,7 +577,23 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
                 if (e.component.hasEditData()) {
                     e.component.saveEditData();
                 }
+                if(!self.validatedCriteria) {
+                    if(self.getInspStatus() != 'C') {
+                        let params = {
+                            value: e.data.critCode,
+                            valueSn: e.data.riResultPk,
+                            valueType: "riCriteria"
+                        }
+                        this.validationData = e.data;
+                        checkSkillValidation(self, params);
+                    }
+                }
             }
+            // self.domain.currentSelectedRICriteria = e.data;
+            // self.domain.currentRICriteriaIndex = self.domain.RICriteriaListData.indexOf(e.data);
+            // if(!e.component.getSelectedRowsData().includes(self.domain.currentSelectedRICriteria)) {
+            //     e.component.selectRowsByIndexes(self.domain.currentRICriteriaIndex);
+            // }
         };
 
         gridConfig.onCellClick = (e) => {
@@ -581,10 +609,6 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
             // }
         };
 
-        gridConfig.onRowUpdated = (e) => {
-            self.editingField = false;
-        };
-
         gridConfig.stateStoring = initGridStateStoring( this, this.RICriteriaGridContainer, this.RICriteriaGenericName );
         gridConfig.onToolbarPreparing = (e) => getToolBarConfig(
             e, 
@@ -596,98 +620,104 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
         
         gridConfig.onSelectionChanged = (e) => {
             $log.info('onSelectionChanged', e);
-            let selectedRowData = e.selectedRowsData;
-            let component = e.component;
-            this.waitForEditingToFinishBeforeSelecting(component, selectedRowData);
+            this.$timeout(() => { this.handleSelection(); }, 100);
+            // this.waitForEditingToFinishBeforeSelecting();
         };
 
         return gridConfig;
     }
 
-    waitForEditingToFinishBeforeSelecting(component, selectedRowData) {
-        if(this.editingField) {
-            setTimeout(() => { this.waitForEditingToFinishBeforeSelecting(component, selectedRowData) }, 100);
-        } else {
-            if (this.fieldReadOnly){
-                this.domain.currentSelectedRICriteria = selectedRowsData[0];
-                this.scope.$apply();
-                return;
-            }
-            if (this.reqSerialMeasurement() && this.domain.getFlagChange() == false && selectedRowsData.length > 0) {
-                let currentRow = this.domain.RICriteriaListData.indexOf(selectedRowsData[0]);
-                if(currentRow != this.domain.currentRICriteriaIndex && currentRow != -1) {
-                    this.validatedCriteria = false;
-                    if(this.getInspStatus() != 'C') {
-                        let params = {
-                            value: selectedRowsData[0].critCode,
-                            valueSn: selectedRowsData[0].riResultPk,
-                            valueType: "riCriteria"
-                        }
-                        checkSkillValidation(this, params);
-                    }
-                    this.domain.currentSelectedRICriteria = this.domain.RICriteriaListData[currentRow];
-                    this.domain.currentRICriteriaIndex = currentRow;
-                    this.loadInspectionData();
-                }
-            } else if (selectedRowsData.length > 0) {
-                component.selectRowsByIndexes(this.domain.currentRICriteriaIndex);
-                let futureRowIndex = this.domain.RICriteriaListData.indexOf(selectedRowsData[0]);
-                if (futureRowIndex != this.domain.currentRICriteriaIndex) {
-                    if (this.domain.currentSelectedRICriteria.riResultPk != this.domain.RICriteriaListData[futureRowIndex].riResultPk) {
-                        let rows = [];
-                        for (let i = 0; i < this.domain.RICriteriaListData.length; i++) {
-                            if (this.domain.RICriteriaListData[i].riResultPk == this.domain.currentSelectedRICriteria.riResultPk) {
-                                rows.push(this.domain.RICriteriaListData[i]);
-                            }
-                        }
-                        this.defer = $.Deferred();
-                        this.validateCriteria(rows);
-                        this.defer.done(data => {
-                            if (data == true) {
-                                let saveDefer = this.saveMultiRow(rows);
-                                saveDefer.then(() => {
-                                    let currentRow = this.domain.RICriteriaListData.indexOf(selectedRowsData[0]);
-                                    this.domain.currentSelectedRICriteria = this.domain.RICriteriaListData[currentRow];
-                                    this.domain.currentRICriteriaIndex = currentRow;
-                                    component.selectRowsByIndexes(this.domain.currentRICriteriaIndex);
-                                    this.validatedCriteria = false;
-                                    if(this.getInspStatus() != 'C') {
-                                        // Begin newly added code
-                                        let params = {
-                                            value: selectedRowsData[0].critCode,
-                                            valueSn: selectedRowsData[0].riResultPk,
-                                            valueType: "riCriteria"
-                                        }
-                                        checkSkillValidation(this, params);
-                                        // End newly added code
-                                    }
-                                    this.loadInspectionData();
-                                });
-                            }
-                        });
+    // waitForEditingToFinishBeforeSelecting() {
+    //     // if(this.editingField) {
+    //     //     this.$timeout(() => { this.waitForEditingToFinishBeforeSelecting() }, 100);
+    //     // } else {
+    //         this.handleSelection();
+    //         // if (selectedRowsData[0]) {
+    //         //     this.calculatePassFailQty(selectedRowsData[0]);
+    //         // }
+    //     // }
 
-                    } else {
-                        this.defer = $.Deferred();
-                        this.validateSingleRow(this.domain.currentSelectedRICriteria);
-                        this.defer.done(data => {
-                            if (data == true) {
+    // }
+
+    handleSelection() {
+        let dxdatagrid = getGridInstance(this.RICriteriaGridContainer);
+        let selectedRowsData = dxdatagrid.getSelectedRowsData();
+        if (this.fieldReadOnly) {
+            this.domain.currentSelectedRICriteria = selectedRowsData[0];
+        } else if (this.reqSerialMeasurement() && this.domain.getFlagChange() == false && selectedRowsData.length > 0) {
+            let currentRow = this.domain.RICriteriaListData.indexOf(selectedRowsData[0]);
+            if (currentRow != this.domain.currentRICriteriaIndex && currentRow != -1) {
+                this.validatedCriteria = false;
+                if (this.getInspStatus() != 'C') {
+                    let params = {
+                        value: selectedRowsData[0].critCode,
+                        valueSn: selectedRowsData[0].riResultPk,
+                        valueType: "riCriteria"
+                    }
+                    this.validationData = selectedRowsData[0];
+                    checkSkillValidation(this, params);
+                }
+                this.domain.currentSelectedRICriteria = this.domain.RICriteriaListData[currentRow];
+                this.domain.currentRICriteriaIndex = currentRow;
+                this.loadInspectionData();
+            }
+        } else if (selectedRowsData.length > 0) {
+//            dxdatagrid.selectRowsByIndexes(this.domain.currentRICriteriaIndex);
+            let futureRowIndex = this.domain.RICriteriaListData.indexOf(selectedRowsData[0]);
+            if (futureRowIndex != this.domain.currentRICriteriaIndex) {
+                if (this.domain.currentSelectedRICriteria.riResultPk != this.domain.RICriteriaListData[futureRowIndex].riResultPk) {
+                    let rows = [];
+                    for (let i = 0; i < this.domain.RICriteriaListData.length; i++) {
+                        if (this.domain.RICriteriaListData[i].riResultPk == this.domain.currentSelectedRICriteria.riResultPk) {
+                            rows.push(this.domain.RICriteriaListData[i]);
+                        }
+                    }
+                    this.defer = $.Deferred();
+                    this.validateCriteria(rows);
+                    this.defer.done(data => {
+                        if (data == true) {
+                            let saveDefer = this.saveMultiRow(rows);
+                            saveDefer.then(() => {
                                 let currentRow = this.domain.RICriteriaListData.indexOf(selectedRowsData[0]);
                                 this.domain.currentSelectedRICriteria = this.domain.RICriteriaListData[currentRow];
                                 this.domain.currentRICriteriaIndex = currentRow;
-                                component.selectRowsByIndexes(this.domain.currentRICriteriaIndex);
+                                // dxdatagrid.selectRowsByIndexes(this.domain.currentRICriteriaIndex);
+                                this.validatedCriteria = false;
+                                if (this.getInspStatus() != 'C') {
+                                    // Begin newly added code
+                                    let params = {
+                                        value: selectedRowsData[0].critCode,
+                                        valueSn: selectedRowsData[0].riResultPk,
+                                        valueType: "riCriteria"
+                                    }
+                                    this.validationData = selectedRowsData[0];
+                                    checkSkillValidation(this, params);
+                                    // End newly added code
+                                }
+                                this.loadInspectionData();
+                            });
+                        }
+                    });
+
+                } else {
+                    this.defer = $.Deferred();
+                    this.validateSingleRow(this.domain.currentSelectedRICriteria);
+                    this.defer.done(data => {
+                        if (data == true) {
+                            let currentRow = this.domain.RICriteriaListData.indexOf(selectedRowsData[0]);
+                            this.domain.currentSelectedRICriteria = this.domain.RICriteriaListData[currentRow];
+                            if(currentRow != this.domain.currentRICriteriaIndex && currentRow != -1) {
+                                this.domain.currentRICriteriaIndex = currentRow;
+                                // dxdatagrid.selectRowsByIndexes(this.domain.currentRICriteriaIndex);
                                 this.validatedCriteria = false;
                                 this.loadInspectionData();
                             }
-                        });
-                    }
-                } else {
-                    this.loadInspectionData();
+                        }
+                    });
                 }
+            } else {
+                this.loadInspectionData();
             }
-            // if (selectedRowsData[0]) {
-            //     this.calculatePassFailQty(selectedRowsData[0]);
-            // }
-            this.scope.$apply();
         }
 
     }
@@ -695,11 +725,11 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
     skillValidationDone(validation, overrideComments, attachmentGrp, whoApproved){
         this.validatedCriteria = validation;
         if(validation){
-            this.domain.currentSelectedRICriteria.hasBeenOverridden = this.domain.currentSelectedRICriteria.skillLevel? true : false;   //Set to true only if criteria require skill level
-            if(this.domain.currentSelectedRICriteria.hasBeenOverridden) {
-                this.domain.currentSelectedRICriteria.overrideComments = overrideComments;
-                this.domain.currentSelectedRICriteria.overrideAttachmentGrp = attachmentGrp;
-                this.domain.currentSelectedRICriteria.whoApprovedOverride =  whoApproved;
+            this.validationData.hasBeenOverridden = this.validationData.skillLevel? true : false;   //Set to true only if criteria require skill level
+            if(this.validationData.hasBeenOverridden) {
+                this.validationData.overrideComments = overrideComments;
+                this.validationData.overrideAttachmentGrp = attachmentGrp;
+                this.validationData.whoApprovedOverride =  whoApproved;
             }
         }
     }
@@ -902,6 +932,13 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
     }
 
     saveMultiRow(rowData) {
+        let dxdatagrid = getGridInstance(this.RICriteriaGridContainer);
+        if (dxdatagrid.hasEditData()) {
+            dxdatagrid.saveEditData();
+        }
+                
+        //rowData = angular.copy(rowData);
+        
         $log.info('saveMultiRow');
 
         let saveInspectionRowRequestDTO = {
@@ -936,11 +973,14 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
                 }
 
                 this.processResultsRemarks(rowData[i]);
-
+            }
+        }
+        for (let i = 0; i < rowData.length; i++) {
+            if (rowData[i]) {
                 saveInspectionRowRequestDTO.isCriteriaRowSaving = true;
 
-                rowData[i] = lodash.merge({}, saveChecks, rowData[i]); //set some defaults.
-                saveInspectionRowRequestDTO.riCriteriaRecords.push(rowData[i]);
+                // rowData[i] = lodash.merge({}, saveChecks, rowData[i]); //set some defaults.
+                saveInspectionRowRequestDTO.riCriteriaRecords.push(lodash.merge({}, saveChecks, rowData[i]));
             }
             $log.info('this.saveInspectionRowRequestDTO', saveInspectionRowRequestDTO);
             //$log.info('this.rowDelta', this.rowDelta); //could be useful
@@ -957,7 +997,19 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
                 if (rowData) {
                     if (angular.isArray(result.riCriteriaRecords)) {
                         for (let i = 0; i < rowData.length; i++) {
-                            angular.merge(rowData[i], result.riCriteriaRecords[i]);
+                            // for (let j = 0; j < result.riCriteriaRecords.length; j++) {
+                            //     if(rowData[i].numResultSn) {
+                            //         if (result.riCriteriaRecords[j].numResultSn == rowData[i].numResultSn &&
+                            //             result.riCriteriaRecords[j].businessUnit == rowData[i].businessUnit) {
+                            //             angular.merge(rowData[i], result.riCriteriaRecords[j]);
+                            //         }
+                            //     } else {
+                            //         if (result.riCriteriaRecords[j].riResultPk == rowData[i].riResultPk) {
+                            //             angular.merge(rowData[i], result.riCriteriaRecords[j]);
+                            //         }
+                            //     }
+                            // }
+                            // angular.merge(rowData[i], result.riCriteriaRecords[i]);
                             angular.merge(rowData[i], saveChecks); //Reset criteria save state.
                             for (let j = 0; j < this.domain.RICriteriaListData.length; j++) {
                                 if(rowData[i].numResultSn) {
