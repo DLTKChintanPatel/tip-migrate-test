@@ -1,4 +1,4 @@
-// LINT_TAG 1A004A108C3F7FA953402428469AC44AD3E67F192FB1B7B3D632EEF95664F6CA
+// LINT_TAG A61A1C856D0C8CB1E674EE2A9F38D54FAB9541D8CB551AE6FF5D1DE9E78A4A16
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -6978,10 +6978,6 @@ class DataService {
 
     saveUpdateDmHeaderPage(params) {
         return this.doPut('dm/saveOrUpdateDmProcessReport', params);
-    }
-
-    getGtToolUsePk(params){
-        return this.doPut('gt/getGtToolUsePk', params);
     }
 
     getGtToolUse(params){
