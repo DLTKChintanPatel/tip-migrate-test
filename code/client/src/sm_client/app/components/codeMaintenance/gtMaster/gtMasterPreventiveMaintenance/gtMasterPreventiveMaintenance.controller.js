@@ -1,4 +1,4 @@
-// LINT_TAG 479C939E5B4E743871DBF3D19A582064B764E4E6B5C80A739A46466F3C178521
+// LINT_TAG 140E89A0C5840023F275557916CE489A4E649D0FBFA456A56026A8705E40FDCE
 'use strict';
 import $log from 'hlog';
 import GTMasterController from '../gtMaster.controller'
@@ -32,7 +32,7 @@ class GTMasterPreventiveMaintenanceController extends GTMasterController {
         // if (this.preventiveMaintenanceListGridData) {
         //     this.preventiveMaintenanceListGridData = this.preventiveMaintenanceListGridData;
         // }
-        if (self.currentSelectedRecord) {
+        if (self.domain.currentSelectedRecord.toolNum) {
             self.getMasterPreventiveMaintenance();
         }
         $scope.$on('RECORD_CHANGED', function () {
@@ -55,7 +55,7 @@ class GTMasterPreventiveMaintenanceController extends GTMasterController {
 
     getMasterPreventiveMaintenance(){
         let params={
-            toolNum:this.currentSelectedRecord.toolNum,
+            toolNum: this.domain.currentSelectedRecord.toolNum,
             businessUnit: this.userData.businessUnit
         };
         this.getgtMasterPreventiveMaintenance(params)
@@ -118,7 +118,6 @@ class GTMasterPreventiveMaintenanceController extends GTMasterController {
                 let dataGrid = getGridInstance(self.preventiveMaintenanceGridContainer);
                 dataGrid.selectRows(self.currentSelectedRecord, false);
                 self.oldRecord.gtMasterPk = e.data.gtMasterPk;
-                self.gridDataCopyBeforeInserting = angular.copy(self.preventiveMaintenanceListGridData);
             }
         };
 
@@ -141,6 +140,7 @@ class GTMasterPreventiveMaintenanceController extends GTMasterController {
 
         gridConfig.onCellClick = (e) => {
             if (e.data && e.data.businessUnit != self.userData.businessUnit) {
+                e.component.columnOption("pmType", "allowEditing", false);
                 e.component.columnOption("VNumber", "allowEditing", false);
                 e.component.columnOption("commRefNum", "allowEditing", false);
                 e.component.columnOption("maintainedIntOrExt", "allowEditing", false);
@@ -148,13 +148,14 @@ class GTMasterPreventiveMaintenanceController extends GTMasterController {
                 e.component.columnOption("lastPmDate", "allowEditing", false);
                 e.component.columnOption("pmDueDate", "allowEditing", false);
             } else {
+                e.component.columnOption("pmType", "allowEditing", true);
                 e.component.columnOption("VNumber", "allowEditing", true);
                 e.component.columnOption("commRefNum", "allowEditing", true);
                 e.component.columnOption("maintainedIntOrExt", "allowEditing", true);
                 e.component.columnOption("certificateNum", "allowEditing", true);
                 e.component.columnOption("lastPmDate", "allowEditing", true);
-                e.component.columnOption("lastPmDate", "dateType", 'date');
-                e.component.columnOption("pmDueDate", "dateType", 'date');
+                e.component.columnOption("lastPmDate", "dateType", "date");
+                e.component.columnOption("pmDueDate", "dateType", "date");
                 e.component.columnOption("pmDueDate", "allowEditing", true);
             }
 
@@ -210,6 +211,17 @@ class GTMasterPreventiveMaintenanceController extends GTMasterController {
                         },
                     ];
                 }
+                if (col.dataField === 'pmType') {
+                    let pmTypeList = ["New Article","Weekly","Monthly", "Quarterly","Semi-Annual","Annual","Uses","Interval"];
+                    col.lookup = {
+                        "dataSource": function (options) {
+                            var dataSourceConfiguration = {
+                                store: pmTypeList
+                            };
+                            return dataSourceConfiguration;
+                        },
+                    };
+                }
                 if (col.dataField === 'maintainedIntOrExt') {
                     let IntOrExtList = ["I","E"];
                     col.lookup = {
@@ -219,8 +231,6 @@ class GTMasterPreventiveMaintenanceController extends GTMasterController {
                             };
                             return dataSourceConfiguration;
                         },
-                        "valueExpr": 'type',
-                        "displayExpr": 'type'
                     };
                 }
             });
@@ -228,12 +238,16 @@ class GTMasterPreventiveMaintenanceController extends GTMasterController {
 
         gridConfig.onEditorPreparing = (e) => {
             $log.info('onEditorPreparing', e);
-
-            if (e.dataField == "VNumber") {
+            if (e.dataField == "pmType") {
+                e.editorOptions.onValueChanged = function (args) {
+                    e.row.data.pmType = args.value;
+                    self.preventiveMaintenanceDataEdited = true;
+            };
+            }else if (e.dataField == "VNumber") {
                 e.editorOptions.onValueChanged = function (args) {
                     e.row.data.VNumber = args.value;
                     self.preventiveMaintenanceDataEdited = true;
-                };
+            };
             }else if (e.dataField == "commRefNum") {
                 e.editorOptions.onValueChanged = function (args) {
                     e.row.data.commRefNum = args.value;
@@ -274,8 +288,6 @@ class GTMasterPreventiveMaintenanceController extends GTMasterController {
             {
                 alignment: 'center',
                 dataField: 'pmType',
-                cssClass: 'readonly',
-                allowEditing: false,
                 caption: lang.PM_TYPE
             },
             {
@@ -398,8 +410,19 @@ class GTMasterPreventiveMaintenanceController extends GTMasterController {
         this.preventiveMaintenanceDataEdited = true;
         let params = {
             isNew: true,
-            businessUnit: this.userData.businessUnit
+            businessUnit: this.userData.businessUnit,
+            pmStatus: this.domain.currentSelectedRecord.pmStatus ? this.domain.currentSelectedRecord.pmStatus : "N"
         }
+
+        if(this.preventiveMaintenanceListGridData.length > 0){
+            this.gridDataCopyBeforeInserting = angular.copy(this.preventiveMaintenanceListGridData);
+        }else{
+            this.gridDataCopyBeforeInserting = [];
+            let param = angular.copy(params);
+            param.pmType = "";
+            this.gridDataCopyBeforeInserting.push(param);
+        }
+        
         this.preventiveMaintenanceListGridData.push(params);
         this.currentSelectedRecord = params;
     }
@@ -426,101 +449,106 @@ class GTMasterPreventiveMaintenanceController extends GTMasterController {
         this.preventiveMaintenanceNewRecord = false;
     }
 
-    savePreventiveMaintenance(){
-        let data = [];
-        let param = {
-            "gtMasterPk": 0,
-            "subToolNum": this.currentSelectedRecord.subToolNum ? this.currentSelectedRecord.subToolNum.toUpperCase() : null,
+    deleteTestStationData() {
+        this.warningMessage = this.vari[0].DELETE_REC_YES_NO;
+        angular.element('#yesNoPreventiveMaintenanceWarningModal').modal('show');
+    }
+
+    deleteTestStation() {
+        let params = {
+            "toolNum": this.domain.currentSelectedRecord.toolNum,
+            "businessUnit": this.currentSelectedRecord.businessUnit,
+            "pmType": this.currentSelectedRecord.pmType,
+            "isDeleted": true
+        };
+        this.dataService.updateGtEscalationVoidDocument(params).then(data => {
+            if (result.data.message) {
+                this.warningMessage = result.data.message;
+                angular.element('#gtMasterPreventiveMaintenanceWarningModal').modal('show');
+            } else {
+                
+                this.domain.gtMasterPreventMaintenanceData = result.data.gtPreventMaintenanceList ? result.data.gtPreventMaintenanceList : [];
+                this.preventiveMaintenanceListGridData = this.domain.gtMasterPreventMaintenanceData;
+                this.preventiveMaintenanceDataEdited = false;
+                this.preventiveMaintenanceNewRecord = false;
+                this.currentSelectedRecord = this.preventiveMaintenanceListGridData[0] ? this.preventiveMaintenanceListGridData[0] : {};
+                getGridInstance(this.preventiveMaintenanceGridContainer).refresh();
+            }
+        });
+    }
+
+    savePreventiveMaintenance() {
+        let params = {
+            "toolNum": this.domain.currentSelectedRecord.toolNum,
             "businessUnit": this.currentSelectedRecord.businessUnit,
             "isNew": this.currentSelectedRecord.isNew ? this.currentSelectedRecord.isNew : false
         };
-        data.push(param);
-        if (!this.multiSelectProgramFindForm) {
-            this.saveUpdatePreventiveMaintenance(data);
-        }
-    }
-    
-    saveUpdatePreventiveMaintenance(data) {
-        let params = {
-            "gtTstStationRequestList": [],
-            "toolNum": this.domain.currentSelectedRecord.toolNum
-        };
 
-        for (var i = 0; i < data.length; i++) {
-            if (this.multiSelectProgramFindForm) {
-                data[i].subToolNum = angular.copy(data[i].toolNum);
-                data[i].isNew = true;
-            }
-            if(data[i].subToolNum){
+        // for (var i = 0; i < data.length; i++) {
+            let data = this.currentSelectedRecord;
+            if(data.pmType){
                 var exists = false;
-                for (var j = 0; j < this.preventiveMaintenanceListGridData.length; j++) {
+                for (var j = 0; j < this.gridDataCopyBeforeInserting.length; j++) {
                     exists = false;
     
-                    if (!this.multiSelectProgramFindForm && this.gridDataCopyBeforeInserting[j].subToolNum && (this.gridDataCopyBeforeInserting[j].subToolNum == data[i].subToolNum)) {
-                        exists = true;
-                        break;
-                    } else if (this.multiSelectProgramFindForm && this.preventiveMaintenanceListGridData[j].subToolNum == data[i].subToolNum) {
+                    if (this.gridDataCopyBeforeInserting[j].pmType && (this.gridDataCopyBeforeInserting[j].pmType == data.pmType)) {
                         exists = true;
                         break;
                     }
     
                 }
                 if (!exists) {
-                    var gtTstStationRequest = {
-                        "gtMasterPk": data[i].gtMasterPk ? data[i].gtMasterPk : 0,
-                        "toolNumDesc": data[i].toolNumDesc,
-                        "stockRoom":   data[i].stockRoom,
-                        "locationCode": data[i].locationCode,
-                        "subToolNum": data[i].subToolNum,
-                        "whoModified": this.userData.loginId,
-                        "dateModified": this.getCurrentDate(),
-                        "businessUnit": data[i].businessUnit,
-                        "isNew": data[i].isNew ? data[i].isNew : false
-                    };
-                    params.gtTstStationRequestList.push(gtTstStationRequest);
-                    params.oldRecordKey = this.oldRecord.gtMasterPk ? this.oldRecord.gtMasterPk : 0;
+                    params.pmType =  data.pmType;
+                    params.commRefNum =  data.commRefNum;
+                    params.maintainedIntOrExt =  data.maintainedIntOrExt;
+                    params.lastPmDate =  data.lastPmDate;
+                    params.pmDueDate =  data.pmDueDate;
+                    params.certificateNum =  data.certificateNum;
+                    params.escPmDate =  data.escPmDate;
+                    params.escPmLoginid =  data.escPmLoginid;
+                    params.pmStatus =  data.pmStatus;
+                    params.pmComplete =  data.pmComplete ? data.pmComplete : "F";
+                    params.completeDate =  data.completeDate;
+                    params.ncsn =  data.ncsn;
+                    params.gtsn =  data.gtsn;
+                    params.nextPmDate =  data.nextPmDate;
+                    params.VNumber =  data.VNumber;
+                    params.pmFrequency =  data.pmFrequency;
+                    params.pmTotalNumUses =  data.pmTotalNumUses;
+                    params.pmCalUses =  data.pmCalUses;
+                    params.intervalType =  data.intervalType;
+                    params.pmIntervalFrequency =  data.pmIntervalFrequency;
+                    params.intervalsQtyToDate =  data.intervalsQtyToDate;
+                    params.gtPmSn =  "";
+                    params.pmMaintUpdated =  data.pmMaintUpdated ? data.pmMaintUpdated : "F";
+                    params.pmIntervalsDue =  data.pmIntervalsDue;
+                    params.pmLastIntervalCompleted = data.pmLastIntervalCompleted;
+                    params.whoModified = this.userData.loginId;
+                    params.dateModified = this.getCurrentDate();
+                    params.businessUnit = data.businessUnit;
+                    params.isNew = data.isNew ? data.isNew : false;
                 } else {
-                    this.warningMessage = this.vari[0].DUPLICATE_SUB_TOOL_NUM_EXIST;
-                    angular.element('#gtMastertestStationWarningModal').modal('show');
-                    if (data[i].gtMasterPk == 0) {
-                        //this.setParamOnError();
-    
-                    } else {
-                        this.multiSelectProgramFindForm = false;
-                    }              
+                    this.warningMessage = this.vari[0].DUPLICATE_PREVENTIVE_MAINTENANCE_TYPE_EXISTS;
+                    angular.element('#gtMasterPreventiveMaintenanceWarningModal').modal('show');             
                 }
             }else{
                 var exists = true;
-                this.warningMessage = this.vari[0].ENTER_VALID_SUB_TOOL_NUMBER;
-                angular.element('#gtMastertestStationWarningModal').modal('show');
+                this.warningMessage = this.vari[0].ENTER_PREVENTIVE_MAINTENANCE_TYPE;
+                angular.element('#gtMasterPreventiveMaintenanceWarningModal').modal('show');
                 //this.setParamOnError();
             }
-        }
+        // }
         if (!exists) {
-            this.dataService.saveAndUpdateGtTstStation(params).then(result => {
+            this.dataService.updateGtEscalationVoidDocument(params).then(result => {
                 if (result.data.message) {
-                    // if (result.data.message == "ENTER_VALID_PROGRAM_CODE") {
-                    //     this.warningMessage = this.vari[0].ENTER_VALID_SUB_TOOL_NUMBER;
-                    //     angular.element('#gtMastertestStationWarningModal').modal('show');
-                    //     if (this.oldRecord.gtMasterPk != 0) {
-                    //         this.loadContractToProgramData();
-                    //     }
-                    // } else {
-                        this.warningMessage = result.data.message;
-                        angular.element('#gtMastertestStationWarningModal').modal('show');
-                    // }
-
+                    this.warningMessage = result.data.message;
+                    angular.element('#gtMasterPreventiveMaintenanceWarningModal').modal('show');
                 } else {
                     
+                    this.domain.gtMasterPreventMaintenanceData = result.data.gtPreventMaintenanceList ? result.data.gtPreventMaintenanceList : [];
+                    this.preventiveMaintenanceListGridData = this.domain.gtMasterPreventMaintenanceData;
                     this.preventiveMaintenanceDataEdited = false;
-                    this.relationNewRecord = false;
-                    if (this.multiSelectProgramFindForm) {
-                        this.preventiveMaintenanceDataEdited = false;
-                        this.relationNewRecord = false;
-                        this.multiSelectProgramFindForm = false;
-                    }
-                    this.domain.testStationData = result.data.gtTstStationList;
-                    this.preventiveMaintenanceListGridData = this.domain.testStationData ? this.domain.testStationData : [];
+                    this.preventiveMaintenanceNewRecord = false;
                     this.currentSelectedRecord = this.preventiveMaintenanceListGridData[0] ? this.preventiveMaintenanceListGridData[0] : {};
                     getGridInstance(this.preventiveMaintenanceGridContainer).refresh();
                 }
@@ -552,6 +580,12 @@ class GTMasterPreventiveMaintenanceController extends GTMasterController {
     procedureCodeFindFormGridClickOK(selectedRow){
         angular.element('#ProcedureCodeQuery').modal('hide');
         this.currentSelectedRecord.commRefNum=selectedRow[0].commRefNum;
+    }
+
+    getCurrentDate() {
+        let currentDate = new Date();
+        currentDate = this.dateToFrmtDate(currentDate);
+        return currentDate;
     }
 
 }
