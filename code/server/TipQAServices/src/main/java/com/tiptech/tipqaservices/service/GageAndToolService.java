@@ -1,4 +1,4 @@
-// LINT_TAG 95AE9DEC4CBD79BE051E03523FE5BA4C465BD0C9AD9A481F4DD635ECACE0B431
+// LINT_TAG E4D9A799CC120CC2156D4C82087EDA945B115A9B03C793641624AF61D0F5218F
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1050,6 +1050,9 @@ public class GageAndToolService {
                 // TODO: gtVendUse save memo text
                 gtVendUse.setSupplierAuthDoc(transaction.getSupplierAuthDoc());
                 gtVendUse.setSupplierAuthDate(transaction.getSupplierAuthDate());
+                if(!StringHelper.isNullorEmpty(transaction.getCommentInText())) {
+                    gtVendUse.setVendUseMtsn(memoService.saveMemo("GT", gtVendUse.getBusinessUnit(), transaction.getCommentInText(), gtVendUse.getVendUseMtsn()));
+                }
 
                 gtMasterDAO.saveOrUpdateTransactionInAndGtMaster(gtVendUse, gtMaster);
             }
@@ -1105,7 +1108,7 @@ public class GageAndToolService {
                 }
                 if(!StringHelper.isNullorEmpty(transaction.getCommentInText())) {
                     gtCustTrans.setCustUseInMtsn(
-                            memoService.saveMemo("GT", gtCustTrans.getBusinessUnit(), transaction.getCommentInText(), 0L)
+                            memoService.saveMemo("GT", gtCustTrans.getBusinessUnit(), transaction.getCommentInText(), gtCustTrans.getCustUseInMtsn())
                     );
                 }
                 gtCustTrans.setCustomerNumber(transaction.getCustomerNumber());
@@ -1143,8 +1146,8 @@ public class GageAndToolService {
             for(GtTransactionInByEmployeeRequestDTO transaction : transactionList){
                 GtToolUse gtToolUse = gtToolUseDAO.getGtToolUse(transaction.getGtToolUsePk());
                 GtMaster gtMaster = gtMasterDAO.getGtMasterByPk(transaction.getGtMasterPk());
-                if(transaction.isToolUseInUpdated() && (!StringHelper.isNullorEmpty(transaction.getToolUseInText()))){
-                    gtToolUse.setToolUseInMtsn(memoService.saveMemo("GT", gtToolUse.getBusinessUnit(), transaction.getToolUseInText(), gtToolUse.getToolUseInMtsn()));
+                if(!StringHelper.isNullorEmpty(transaction.getCommentInText())){
+                    gtToolUse.setToolUseInMtsn(memoService.saveMemo("GT", gtToolUse.getBusinessUnit(), transaction.getCommentInText(), gtToolUse.getToolUseInMtsn()));
                 }
                 gtToolUse.setToolNumStatus("I");
                 gtToolUse.setInEmployee(transaction.getInEmployee());
@@ -1230,7 +1233,7 @@ public class GageAndToolService {
                 gtTransUse.setInEmployee(request.getEmployee());
                 gtTransUse.setInDate(currentDbDate);
                 if(!StringHelper.isNullorEmpty(transaction.getCommentInText())){
-                    gtTransUse.setTransUseInMtsn(memoService.saveMemo("GT", gtTransUse.getBusinessUnit(), transaction.getCommentInText(), 0L));
+                    gtTransUse.setTransUseInMtsn(memoService.saveMemo("GT", gtTransUse.getBusinessUnit(), transaction.getCommentInText(), gtTransUse.getTransUseInMtsn()));
                 }
                 gtTransUse.setInLocation(transaction.getLocation());
                 if(gtLocation != null) {
