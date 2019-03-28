@@ -1,4 +1,4 @@
-// LINT_TAG 4338601ADA66076FC598FDA6FCE1A475854622F35ABAF720C8C1B1F321DDBC09
+// LINT_TAG 1484476A791A3F31E507D7B9F62019D66D36B63D0AA535968C264B15E097642E
 'use strict';
 import $log from 'hlog';
 import { openLoginIdFindForm } from '../../../../common/loginIdFindForm/loginIdFindForm.controller';
@@ -367,6 +367,24 @@ class CheckInTransactionController extends ComponentController {
             if (!this.domain.recordEdited) {
                 this.currentSelectedKey = row.data.toolNum;
                 this.currentSelectedRecord = angular.copy(row.data);
+
+                if(this.currentSelectedRecord && this.currentSelectedRecord.outMtsn) {
+                    let getOutMtsnParams = {
+                        "moduleType":   "GT",
+                        "rStatus":      "A",
+                        "mtsn":         this.currentSelectedRecord.outMtsn,
+                        "businessUnit": this.currentSelectedRecord.businessUnit
+                    };
+        
+                    this.checkInTransactionService.getMemoText(getOutMtsnParams).then( data => {
+                         if(data.message) {
+                            let warningMessage = this.getVariMessage(data.message);
+                            this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                         } else {
+                            $('#checkInTransactionMemo1').html(data.memoHtml);
+                         }
+                        });
+                }
             }
         };
         return treeListConfig;
@@ -638,6 +656,11 @@ class CheckInTransactionController extends ComponentController {
     checkInTransactionData(warningAccepted = []) {
 
         // TODO: Client side validation needed for requirement WR-VII-JW-0095.05 - 06
+        let commentsText = $('#checkInTransactionMemo2').html();
+        this.domain.selectedRows = this.domain.selectedRows.map(item => {
+            item.commentInText = commentsText;
+            return item;
+        })
         let params = {
             transactionList: [...this.domain.selectedRows],
             gtType: this.userData.gtData.gtype,
