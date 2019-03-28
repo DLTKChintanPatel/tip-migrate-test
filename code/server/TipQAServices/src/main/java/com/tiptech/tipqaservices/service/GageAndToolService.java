@@ -1,4 +1,4 @@
-// LINT_TAG C8B7886CE1244560915856321C60523EC15DC23637F68D3E6D6EB24C3279672E
+// LINT_TAG 95AE9DEC4CBD79BE051E03523FE5BA4C465BD0C9AD9A481F4DD635ECACE0B431
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -26,6 +26,7 @@ import com.tiptech.tipqadatamodel.domain.GtCustTrans;
 import com.tiptech.tipqadatamodel.domain.GtLocation;
 import com.tiptech.tipqadatamodel.domain.GtIntervalResult;
 import com.tiptech.tipqadatamodel.domain.GtMaster;
+import com.tiptech.tipqadatamodel.domain.GtMasterHist;
 import com.tiptech.tipqadatamodel.domain.GtMasterUsage;
 import com.tiptech.tipqadatamodel.domain.GtToolUse;
 import com.tiptech.tipqadatamodel.domain.GtTransUse;
@@ -36,7 +37,9 @@ import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GtAllowPairDTO;
 import com.tiptech.tipqadatamodel.dto.GtCommonTransactionInDataDTO;
 import com.tiptech.tipqadatamodel.dto.GtIntervalResultRequestDTO;
+import com.tiptech.tipqadatamodel.dto.GtIssuedToUpdateDTO;
 import com.tiptech.tipqadatamodel.dto.GtMasterRequestDTO;
+import com.tiptech.tipqadatamodel.dto.GtToolUseRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GtTransRecordDTO;
 import com.tiptech.tipqadatamodel.dto.GtTransactionInFromCustomerDTO;
 import com.tiptech.tipqadatamodel.dto.GtTransactionInByEmployeeRequestDTO;
@@ -53,6 +56,7 @@ import com.tiptech.tipqaservices.dto.GetTransactionInByEmployeeListRequestDTO;
 import com.tiptech.tipqaservices.dto.GetTransactionInByEmployeeListResponseDTO;
 import com.tiptech.tipqaservices.dto.GetTransactionInFromCustomerListRequestDTO;
 import com.tiptech.tipqaservices.dto.GetTransactionInFromCustomerListResponseDTO;
+import com.tiptech.tipqaservices.dto.GetGtToolUseResponseDTO;
 import com.tiptech.tipqaservices.dto.GetTransactionInFromSupplierListRequestDTO;
 import com.tiptech.tipqaservices.dto.GetTransactionInFromSupplierListResponseDTO;
 import com.tiptech.tipqaservices.dto.GetTransactionInFromTransferListRequestDTO;
@@ -66,6 +70,8 @@ import com.tiptech.tipqaservices.dto.GtTransactionInByEmployeeResponseDTO;
 import com.tiptech.tipqaservices.dto.GtTypeGetRequestDTO;
 import com.tiptech.tipqaservices.dto.GtTypeRespDTO;
 import com.tiptech.tipqaservices.dto.SaveGtIntervalResultRequestDTO;
+import com.tiptech.tipqaservices.dto.SaveGtIssuedToUpdateRequestDTO;
+import com.tiptech.tipqaservices.dto.SaveGtIssuedToUpdateResponseDTO;
 import com.tiptech.tipqaservices.dto.SaveGtTransactionInFromCustomerRequestDTO;
 import com.tiptech.tipqaservices.dto.SaveGtTransactionInFromCustomerResponseDTO;
 import com.tiptech.tipqaservices.dto.SaveGtTransactionInByEmployeeRequestDTO;
@@ -92,6 +98,7 @@ import org.apache.logging.log4j.Logger;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
 import org.hibernate.Transaction;
+import org.olap4j.impl.ArrayMap;
 import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Scope;
@@ -1323,5 +1330,117 @@ public class GageAndToolService {
         response.setTransactionList(gtMasterDAO.getTransactionInFromTransferList(request.getToolNumList(), request.getGtype(), request.getStockRoom(), request.getBusinessUnit(), businessUnitList));
         return response;
     }
+    
+    public GetGtToolUseResponseDTO getGtToolUse(GtToolUseRequestDTO request){
+        List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
+        GetGtToolUseResponseDTO response = new GetGtToolUseResponseDTO();
+        response.setGtToolUse(gtToolUseDAO.getGtToolUse(request.getToolNum(), request.getGtype(), request.getToolNumStatus(),
+                businessUnitList));
+        response.setGtMaster(gtMasterDAO.getGtMaster(request.getBusinessUnit(), request.getToolNum()));
+        return response;
+    }
+    
+    private Map<String, String> validateIssuedToUpdate(GtType gtType, List<String> warningAccepted,
+            String businessUnit, GtIssuedToUpdateDTO itemSepecificData){
+        
+        Map<String, String> fails = new ArrayMap<>();
+        ResultAndMessage resultPair;
+        ValidationType validation;
+        
+        if(warningAccepted.contains("locaionCode") == false){
+            validation = ValidationType.fromString(gtType.getIssuedToValidate());
+            resultPair = validationService.validateGLocationCode(itemSepecificData.getLocationCode(), businessUnit, validation);
+            if(addThisFailure(resultPair, validation, false)){
+                fails.put("locationCode", validation.getText());
+            }
+        }
+        
+        if(warningAccepted.contains("workOrder") == false){
+            validation = ValidationType.fromString(gtType.getWoValidate());
+            resultPair = validationService.validateWorkOrder(itemSepecificData.getWorkOrder(), businessUnit, validation);
+            if(addThisFailure(resultPair, validation, false)){
+                fails.put("workOrder", validation.getText());
+            }
+        }
+        
+        validation = ValidationType.Validation;
+        resultPair = validationService.validateWorkCenter(itemSepecificData.getWorkCenter(), businessUnit, validation);
+        if (addThisFailure(resultPair, validation, false)) {
+            fails.put("workCenter", validation.getText());
+        }
+        
+        return fails;
+    }
+    
+    public SaveGtIssuedToUpdateResponseDTO saveGtIssuedToUpdate(SaveGtIssuedToUpdateRequestDTO request) throws Exception{
+        SaveGtIssuedToUpdateResponseDTO response = new SaveGtIssuedToUpdateResponseDTO();
+        List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
+        Map<String, Map<String, String> > failsList = new HashMap();
+        Date currentDate = dateUtils.getCurrentDBDate();
+        List<GtIssuedToUpdateDTO> transactionList = request.getTransactionList();
+        GtType gtType = gtTypeDao.getGtType(request.getGtType(), businessUnitList);
+        
+        for(GtIssuedToUpdateDTO transaction : transactionList){
+            Map<String, String> fails = validateIssuedToUpdate(gtType, request.getWarningAccepted(), request.getBusinessUnit(),
+                    transaction);
+            if (!fails.isEmpty()) {
+                failsList.put(transaction.getToolNum(), fails);
+            }
+        }
+        if(failsList.isEmpty()){
+            for(GtIssuedToUpdateDTO transaction : transactionList){
+                GtToolUse gtToolUse = gtToolUseDAO.getGtToolUse(transaction.getGtToolUsePk());
+                GtMaster gtMaster = gtMasterDAO.getGtMasterByPk(transaction.getGtMasterPk());
+                GtLocation gtLocation = gtLocationdao.getStockRoomLocation(transaction.getLocation(), request.getGtType(),
+                            request.getStockRoom(), "A", businessUnitList);
+                GtToolUse gtToolUseNew = new GtToolUse();
+                BeanUtils.copyProperties(gtToolUse, gtToolUseNew);
 
+                //GT TOOL USE UPDATE
+                gtToolUse.setToolNumStatus("I");
+                gtToolUse.setInEmployee(request.getEmployee());
+                gtToolUse.setInDate(currentDate);
+                if(gtLocation != null){
+                    gtToolUse.setInPrimaryGtLocContact(gtLocation.getPrimaryGtLocationContact());
+                    gtToolUse.setInSecondaryGtLocContact(gtLocation.getSecondaryGtLocationContact());
+                    gtToolUse.setInAlternateGtLocContact(gtLocation.getAlternateGtLocationContact());
+                }
+                gtToolUse.setInLocation(transaction.getLocation());
+                gtToolUse.setInStockRoom(request.getStockRoom()); 
+                gtToolUse.setGtStatusCode("IE");
+
+                //GT TOOL USE INSERT
+                gtToolUseNew.setGtype(request.getGtType());
+                gtToolUseNew.setToolNumStatus("O");
+                gtToolUseNew.setOutEmployee(request.getEmployee());
+                gtToolUseNew.setOutDate(currentDate);
+                gtToolUseNew.setDueDate(currentDate); 
+                if(!StringHelper.isNullorEmpty(transaction.getCommentsOutText())){
+                    gtToolUseNew.setToolUseOutMtsn(memoService.saveMemo("GT", gtToolUse.getBusinessUnit(), transaction.getCommentsOutText(), 0L));
+                }
+                gtToolUseNew.setWorkOrder(transaction.getWorkOrder());
+                gtToolUseNew.setIssuedToLocation(transaction.getLocationCode());
+                gtToolUseNew.setToolUseSn(gtToolUseNew.getToolUseSn() + 1);
+                gtToolUseNew.setToolUseGroup(gtToolUseNew.getToolUseGroup() + 1);
+                gtToolUseNew.setFactoryCode(transaction.getFactoryCode());
+                gtToolUseNew.setWorkCenter(transaction.getWorkCenter());
+                gtToolUseNew.setProgramCode(transaction.getProgramCode());
+                gtToolUseNew.setGtStatusCode("OE");
+
+                //GT Master Update
+                gtMaster = updateTransactionInCommonData(gtMaster, currentDate);
+                gtMaster.setStockRoom(request.getStockRoom());
+                gtMaster.setLocation(transaction.getLocation());
+                gtMaster.setGtStatusCode("OE");
+                GtMasterHist gtMasterHistOld = new GtMasterHist();
+                BeanUtils.copyProperties(gtMaster, gtMasterHistOld);
+                gtMasterHistOld.setGtStatusCode("IE");
+                gtMaster.setToolNumRev(gtMasterHistOld.getToolNumRev() + 1);
+                gtMaster.setLocationCode(transaction.getLocationCode());
+                gtToolUseDAO.saveOrUpdateIssuedToUpdate(gtToolUse, gtToolUseNew, gtMaster, gtMasterHistOld);
+            }
+        }
+        response.setFailsList(failsList);
+        return response;
+    }
 }
