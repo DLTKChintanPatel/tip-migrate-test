@@ -1,4 +1,4 @@
-// LINT_TAG 8FF812EAE7905753C4D0A7CDB7D9D4D80D28164C7C1AC2C7178FC646E6CAE1F
+// LINT_TAG 66C13352012E3B14BC2D7E2FAE50CD4672F13F07F08D3BE31B3136A5790E55F3
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -855,7 +855,7 @@ public class SnProcDAO extends BaseDAO {
                 continue;
             }
 
-            if (!" ".equals(serialAssignment.getCustSerialNumber()) && custSerialExists( serialAssignment.getCustSerialNumber(), serialAssignment.getPartNumber(), serialAssignment.getBusinessUnit(), snSetup.getCsnUniqOrSnPn() ) ) {
+            if (!isNullorEmpty(serialAssignment.getCustSerialNumber()) && custSerialExists( serialAssignment.getCustSerialNumber(), serialAssignment.getPartNumber(), serialAssignment.getBusinessUnit(), snSetup.getCsnUniqOrSnPn() ) ) {
                 response.setMessageType( EnumTypes.MESSAGE_TYPE.WARNING );
                 response.setMessage( serialAssignment.getCustSerialNumber() );
                 break;

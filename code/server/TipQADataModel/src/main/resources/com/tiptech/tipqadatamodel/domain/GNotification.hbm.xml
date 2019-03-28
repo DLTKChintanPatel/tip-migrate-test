@@ -21,13 +21,13 @@
         <property name="messageText2" type="string">
             <column name="MESSAGE_TEXT2" />
         </property>
-        <property name="enteredDatetime" type="date">
+        <property name="enteredDatetime" type="timestamp">
             <column name="ENTERED_DATETIME" length="7" />
         </property>
-        <property name="scheduledDatetime" type="date">
+        <property name="scheduledDatetime" type="timestamp">
             <column name="SCHEDULED_DATETIME" length="7" />
         </property>
-        <property name="sentDatetime" type="date">
+        <property name="sentDatetime" type="timestamp">
             <column name="SENT_DATETIME" length="7" />
         </property>
         <property name="retriedCount" type="long">

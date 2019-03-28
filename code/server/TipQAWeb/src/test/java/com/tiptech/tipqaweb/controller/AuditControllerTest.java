@@ -1,7 +1,6 @@
-// LINT_TAG 4FE1D0141FCF387363F33EA191A4AA706E3A6A7B7426CB34E25B18BD83CC2EC0
+// LINT_TAG D3A028C0BC95204C0A4DA900567B36D9EFDBEEDEEE53EC6C07A135FEC50323F0
 package com.tiptech.tipqaweb.controller;
 
-import com.tiptech.tipqadatamodel.domain.AmPwadmin;
 import com.tiptech.tipqadatamodel.domain.AmType;
 
 import com.tiptech.tipqadatamodel.dto.AuditSchedulingQueryRequestDTO;
@@ -57,6 +56,7 @@ import com.tiptech.tipqaservices.dto.SavedCriteriaListResponseDTO;
 import com.tiptech.tipqaservices.dto.UpdateCriteriaRequestDTO;
 import com.tiptech.tipqaservices.dto.AmObjectiveCommentsRequestDTO;
 import com.tiptech.tipqaservices.dto.AmObjectiveCommentsResponseDTO;
+import com.tiptech.tipqaservices.dto.AmPwadminDTO;
 
 import java.util.List;
 import javax.servlet.http.HttpServletRequest;
@@ -2129,7 +2129,7 @@ public class AuditControllerTest {
             AuditController instance = new AuditController();
             
             //Act
-            AmPwadmin result = instance.getAmPwadmin();
+            AmPwadminDTO result = instance.getAmPwadmin();
             
             //Assert
             assertNotNull(result);

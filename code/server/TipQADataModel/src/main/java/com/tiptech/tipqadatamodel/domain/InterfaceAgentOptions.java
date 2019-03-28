@@ -1,4 +1,4 @@
-// LINT_TAG DCBDFD36727CE18E8B960C03D98BBBEA81582B262A7705C89C42C28C79F47F2E
+// LINT_TAG 58BBCDB2A9F764EDCF83941FF58D0CF25211879152898508628282D4D56D0A89
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -13,7 +13,6 @@ import java.util.List;
  *
  * @author mob
  */
-//@JsonIgnoreProperties(ignoreUnknown = true)
 //@JsonIgnoreType
 public class InterfaceAgentOptions {
     
@@ -29,7 +28,7 @@ public class InterfaceAgentOptions {
     public String scheduleType;
 
     @JsonProperty("LogFileSize")
-    public String logFileSize;
+    public int logFileSize;
     
     @JsonProperty("AdminLoginId")
     public String adminLoginId;

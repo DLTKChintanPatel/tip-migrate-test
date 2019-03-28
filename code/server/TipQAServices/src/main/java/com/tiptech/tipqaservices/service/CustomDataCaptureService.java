@@ -1,4 +1,4 @@
-// LINT_TAG 388CC4BB70D0D6261A6E48183224D4DD1261EC518100833BD9F538753168AEF1
+// LINT_TAG 61DFCF8A099268E08EDFE12DC5B19721BA56C3C7D6119A227015604660FDB05
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1065,8 +1065,8 @@ public class CustomDataCaptureService {
                 && ((snCustomDataOld.getNumberValue() == null) ? (elementData.getNumberValue() == null) : (snCustomDataOld.getNumberValue().compareTo(elementData.getNumberValue()) == 0))
                 && ((snCustomDataOld.getTextMtsn()== 0) ? (elementData.getTextMtsn() == 0) : snCustomDataOld.getTextMtsn() == elementData.getTextMtsn())
                 && ((snCustomDataOld.getAttachmentGrp()== 0) ? (elementData.getAttachmentGrp() == 0) : snCustomDataOld.getAttachmentGrp() == elementData.getAttachmentGrp())
-                && ((snCustomDataOld.getStartTime() == null) ? (elementData.getStartTime() == null) : (snCustomDataOld.getStartTime().compareTo(elementData.getStartTime()) == 0))
-                && ((snCustomDataOld.getEndTime()== null) ? (elementData.getEndTime() == null) : (snCustomDataOld.getEndTime().compareTo(elementData.getEndTime()) == 0))
+                && ((snCustomDataOld.getStartTime() == null) ? (elementData.getStartTime() == null) : (elementData.getStartTime() != null) && (snCustomDataOld.getStartTime().compareTo(elementData.getStartTime()) == 0))
+                && ((snCustomDataOld.getEndTime()== null) ? (elementData.getEndTime() == null) : (elementData.getEndTime() != null) && (snCustomDataOld.getEndTime().compareTo(elementData.getEndTime()) == 0))
                 && ((snCustomDataOld.getElapsedTime()== null) ? (elementData.getElapsedTime() == null) : (snCustomDataOld.getElapsedTime().compareTo(elementData.getElapsedTime()) == 0))
                 && (!elementData.isIsMemoTextChanged())        
                 && ((snCustomDataOld.getDateValue() == null) ? (elementData.getDateValue() == null) : (snCustomDataOld.getDateValue().compareTo(elementData.getDateValue()) == 0))){
@@ -1229,8 +1229,8 @@ public class CustomDataCaptureService {
                 && ((ncCustomDataOld.getNumberValue() == null) ? (elementData.getNumberValue() == null) : (ncCustomDataOld.getNumberValue().compareTo(elementData.getNumberValue()) == 0))
                 && ((ncCustomDataOld.getTextMtsn()== 0) ? (elementData.getTextMtsn() == 0) : ncCustomDataOld.getTextMtsn() == elementData.getTextMtsn())
                 && ((ncCustomDataOld.getAttachmentGrp()== 0) ? (elementData.getAttachmentGrp() == 0) : ncCustomDataOld.getAttachmentGrp() == elementData.getAttachmentGrp())
-                && ((ncCustomDataOld.getStartTime() == null) ? (elementData.getStartTime() == null) : (ncCustomDataOld.getStartTime().compareTo(elementData.getStartTime()) == 0))
-                && ((ncCustomDataOld.getEndTime()== null) ? (elementData.getEndTime() == null) : (ncCustomDataOld.getEndTime().compareTo(elementData.getEndTime()) == 0))
+                && ((ncCustomDataOld.getStartTime() == null) ? (elementData.getStartTime() == null) : (elementData.getStartTime() != null) && (ncCustomDataOld.getStartTime().compareTo(elementData.getStartTime()) == 0))
+                && ((ncCustomDataOld.getEndTime()== null) ? (elementData.getEndTime() == null) : (elementData.getEndTime() != null) && (ncCustomDataOld.getEndTime().compareTo(elementData.getEndTime()) == 0))
                 && ((ncCustomDataOld.getElapsedTime()== null) ? (elementData.getElapsedTime() == null) : (ncCustomDataOld.getElapsedTime().compareTo(elementData.getElapsedTime()) == 0))
                 && (!elementData.isIsMemoTextChanged())        
                 && ((ncCustomDataOld.getDateValue() == null) ? (elementData.getDateValue() == null) : (ncCustomDataOld.getDateValue().compareTo(elementData.getDateValue()) == 0))){
@@ -1281,8 +1281,8 @@ public class CustomDataCaptureService {
                 && ((customDataOld.getNumberValue() == null) ? (elementData.getNumberValue() == null) : (customDataOld.getNumberValue().compareTo(elementData.getNumberValue()) == 0))
                 && ((customDataOld.getTextMtsn()== 0) ? (elementData.getTextMtsn() == 0) : customDataOld.getTextMtsn() == elementData.getTextMtsn())
                 && ((customDataOld.getAttachmentGrp()== 0) ? (elementData.getAttachmentGrp() == 0) : customDataOld.getAttachmentGrp() == elementData.getAttachmentGrp())
-                && ((customDataOld.getStartTime() == null) ? (elementData.getStartTime() == null) : (customDataOld.getStartTime().compareTo(elementData.getStartTime()) == 0))
-                && ((customDataOld.getEndTime()== null) ? (elementData.getEndTime() == null) : (customDataOld.getEndTime().compareTo(elementData.getEndTime()) == 0))
+                && ((customDataOld.getStartTime() == null) ? (elementData.getStartTime() == null) : (elementData.getStartTime() != null) && (customDataOld.getStartTime().compareTo(elementData.getStartTime()) == 0))
+                && ((customDataOld.getEndTime()== null) ? (elementData.getEndTime() == null) : (elementData.getEndTime() != null) && (customDataOld.getEndTime().compareTo(elementData.getEndTime()) == 0))
                 && ((customDataOld.getElapsedTime()== null) ? (elementData.getElapsedTime() == null) : (customDataOld.getElapsedTime().compareTo(elementData.getElapsedTime()) == 0))
                 && (!elementData.isIsMemoTextChanged())        
                 && ((customDataOld.getDateValue() == null) ? (elementData.getDateValue() == null) : (customDataOld.getDateValue().compareTo(elementData.getDateValue()) == 0))){
@@ -1444,8 +1444,8 @@ public class CustomDataCaptureService {
                 && ((customDataOld.getNumberValue() == null) ? (elementData.getNumberValue() == null) : (customDataOld.getNumberValue().compareTo(elementData.getNumberValue()) == 0))
                 && ((customDataOld.getTextMtsn()== 0) ? (elementData.getTextMtsn() == 0) : customDataOld.getTextMtsn() == elementData.getTextMtsn())
                 && ((customDataOld.getAttachmentGrp()== 0) ? (elementData.getAttachmentGrp() == 0) : customDataOld.getAttachmentGrp() == elementData.getAttachmentGrp())
-                && ((customDataOld.getStartTime() == null) ? (elementData.getStartTime() == null) : (customDataOld.getStartTime().compareTo(elementData.getStartTime()) == 0))
-                && ((customDataOld.getEndTime()== null) ? (elementData.getEndTime() == null) : (customDataOld.getEndTime().compareTo(elementData.getEndTime()) == 0))
+                && ((customDataOld.getStartTime() == null) ? (elementData.getStartTime() == null) : (elementData.getStartTime() != null) && (customDataOld.getStartTime().compareTo(elementData.getStartTime()) == 0))
+                && ((customDataOld.getEndTime()== null) ? (elementData.getEndTime() == null) : (elementData.getEndTime() != null) && (customDataOld.getEndTime().compareTo(elementData.getEndTime()) == 0))
                 && ((customDataOld.getElapsedTime()== null) ? (elementData.getElapsedTime() == null) : (customDataOld.getElapsedTime().compareTo(elementData.getElapsedTime()) == 0))
                 && (!elementData.isIsMemoTextChanged())        
                 && ((customDataOld.getDateValue() == null) ? (elementData.getDateValue() == null) : (customDataOld.getDateValue().compareTo(elementData.getDateValue()) == 0))){

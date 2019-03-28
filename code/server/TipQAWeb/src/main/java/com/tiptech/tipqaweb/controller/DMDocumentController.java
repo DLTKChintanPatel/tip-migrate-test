@@ -1,4 +1,4 @@
-// LINT_TAG 5883521BD12AACFBBAA2370C9791CDE6B8E6D9FBA5D8919838544FD6BA78A502
+// LINT_TAG 590C6B6BF1D9C2511D76309118DD377BD76F168080E30C9CFD5D4D8D6D573172
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -75,13 +75,20 @@ import com.tiptech.tipqaservices.dto.UpdateDmEscalationRequestDTO;
 import com.tiptech.tipqaservices.dto.UpdateDmEscalationResponseDTO;
 import com.tiptech.tipqaservices.service.DMDocumentService;
 import com.tiptech.tipqadatamodel.aspect.Loggable;
+import com.tiptech.tipqadatamodel.dto.DmCreateMultipleResponseDTO;
 import com.tiptech.tipqadatamodel.dto.DmDocumentReverseRequestDTO;
 import com.tiptech.tipqadatamodel.dto.DmDocumentSecondaryDocRequestDTO;
 import com.tiptech.tipqadatamodel.dto.DmGetDocumentSubscriptionRelRequestDTO;
 import com.tiptech.tipqadatamodel.dto.DmGetDocumentSubscriptionRelResponseDTO;
 import com.tiptech.tipqadatamodel.dto.DmUpdateSubscriptionRelRequestDTO;
+import com.tiptech.tipqaservices.dto.RecordLockingResponseDTO;
+import com.tiptech.tipqaservices.dto.UserLoginRequestDTO;
+import com.tiptech.tipqaservices.service.RecordLockingService;
+import com.tiptech.tipqaservices.service.UserService;
 import java.util.ArrayList;
 import java.util.List;
+import javax.servlet.ServletContext;
+import javax.servlet.http.HttpServletRequest;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -111,8 +118,18 @@ public class DMDocumentController {
     
     @Autowired
     private  DmApprDAO dmApprDAO;
+    
     @Autowired
     private DmNotificationDAO dmNotificationsDAO;
+    
+    @Autowired
+    private RecordLockingService recordLockingService;
+    
+    @Autowired
+    private UserService userService;
+    
+    @Autowired
+    ServletContext context;
     
     @RequestMapping(value = "/dv/dmDocumentList", method = RequestMethod.PUT)
     public @ResponseBody
@@ -909,15 +926,15 @@ public class DMDocumentController {
     }
     
     @RequestMapping(value = "/dm/createMultipleDmDocuments", method = RequestMethod.PUT)
-    public BaseDTO createMultipleDmDocuments(@RequestBody DmCreateRequestDTO req) throws Exception, Throwable {
-        BaseDTO response = null;
+    public DmCreateMultipleResponseDTO createMultipleDmDocuments(@RequestBody DmCreateRequestDTO req) throws Exception, Throwable {
+        DmCreateMultipleResponseDTO response = null;
         try {
             if (req != null && req.validate()) {
                 response = dmDocumentService.createMultipleDmDocuments(req);
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
-            response = new BaseDTO();
+            response = new DmCreateMultipleResponseDTO();
             response.setMessage(e.getMessage());
         }
         return response;
@@ -982,5 +999,72 @@ public class DMDocumentController {
             dmDocument.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }
         return dmDocument;
+    }
+    
+    @RequestMapping(value = "dm/lock", method = RequestMethod.PUT)
+    public @ResponseBody RecordLockingResponseDTO lockAudit(@RequestBody DmRecordGetRequestDTO aRequest) {
+        RecordLockingResponseDTO response = null;
+        try {
+            if (aRequest != null && aRequest.validate()) {
+                return recordLockingService.lockRecord(aRequest.getDmsn(), "DM", aRequest.getLoginId(), aRequest.getBusinessUnit(), false);
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            //RecordLockingResponseDTO 
+            response = new RecordLockingResponseDTO();
+            response.setMessage("Service failed due to unexpected exception : \n"+ e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+            return response;
+        }    
+        return response;
+    }
+    
+    @RequestMapping(value = "dm/unlock", method = RequestMethod.PUT)
+    public @ResponseBody RecordLockingResponseDTO unlockAudit(@RequestBody DmRecordGetRequestDTO aRequest) {
+        RecordLockingResponseDTO response = null;
+        try {
+            if (aRequest != null && aRequest.validate()) {
+                return recordLockingService.unLockRecord(aRequest.getDmsn(), "DM", aRequest.getLoginId(), aRequest.getBusinessUnit());
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            //RecordLockingResponseDTO response = new RecordLockingResponseDTO();
+            response = new RecordLockingResponseDTO();
+            response.setMessage("Service failed due to unexpected exception : \n" + e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+            return response;
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "dm/unlockLogout", method = RequestMethod.PUT)
+    public @ResponseBody RecordLockingResponseDTO dmUnlockLogout(@RequestBody DmRecordGetRequestDTO aRequest, HttpServletRequest request) {
+        RecordLockingResponseDTO response = null;
+        try {
+            if (aRequest != null && aRequest.validate()) {
+                UserLoginRequestDTO userLoginRequestDTO = new UserLoginRequestDTO();
+                userLoginRequestDTO.setLoginId(aRequest.getLoginId());
+                userLoginRequestDTO.setBusinessUnit(aRequest.getBusinessUnit());
+                userService.logout(userLoginRequestDTO, request.getRemoteHost(), context.getRealPath(""), EnumTypes.APPLICATION_ID.SQM.toString(), false);
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new RecordLockingResponseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+
+        try {
+            if (aRequest != null && aRequest.validate()) {
+                recordLockingService.unLockRecord(aRequest.getDmsn(), "DM", aRequest.getLoginId(), aRequest.getBusinessUnit());
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new RecordLockingResponseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+
+        return response;   
     }
 }

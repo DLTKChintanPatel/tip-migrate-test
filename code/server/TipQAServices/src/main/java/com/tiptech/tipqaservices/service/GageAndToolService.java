@@ -1,4 +1,4 @@
-// LINT_TAG 15421479B81DD4F25B18AC2319F880FAE43A29585A711271B2CDEE454B14A24F
+// LINT_TAG C8B7886CE1244560915856321C60523EC15DC23637F68D3E6D6EB24C3279672E
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -9,6 +9,7 @@ package com.tiptech.tipqaservices.service;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.tiptech.tipqadatamodel.dao.GtCustTransDAO;
 import com.tiptech.tipqadatamodel.dao.GtLocationDAO;
+import com.tiptech.tipqadatamodel.dao.GtIntervalResultDAO;
 import com.tiptech.tipqadatamodel.dao.GtMasterDAO;
 import com.tiptech.tipqadatamodel.dao.GtStatusDAO;
 import com.tiptech.tipqadatamodel.dao.GtStockRoomDAO;
@@ -23,6 +24,7 @@ import com.tiptech.tipqadatamodel.domain.AcGtAccess;
 import com.tiptech.tipqadatamodel.domain.GWorkOrders;
 import com.tiptech.tipqadatamodel.domain.GtCustTrans;
 import com.tiptech.tipqadatamodel.domain.GtLocation;
+import com.tiptech.tipqadatamodel.domain.GtIntervalResult;
 import com.tiptech.tipqadatamodel.domain.GtMaster;
 import com.tiptech.tipqadatamodel.domain.GtMasterUsage;
 import com.tiptech.tipqadatamodel.domain.GtToolUse;
@@ -33,6 +35,7 @@ import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GtAllowPairDTO;
 import com.tiptech.tipqadatamodel.dto.GtCommonTransactionInDataDTO;
+import com.tiptech.tipqadatamodel.dto.GtIntervalResultRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GtMasterRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GtTransRecordDTO;
 import com.tiptech.tipqadatamodel.dto.GtTransactionInFromCustomerDTO;
@@ -55,11 +58,14 @@ import com.tiptech.tipqaservices.dto.GetTransactionInFromSupplierListResponseDTO
 import com.tiptech.tipqaservices.dto.GetTransactionInFromTransferListRequestDTO;
 import com.tiptech.tipqaservices.dto.GetTransactionInFromTransferListResponseDTO;
 import com.tiptech.tipqaservices.dto.GtAssetTransactionsResponseDTO;
+import com.tiptech.tipqaservices.dto.GtIntervalResultResponseDTO;
+import com.tiptech.tipqaservices.dto.GtIntervalResultResponseListDTO;
 import com.tiptech.tipqaservices.dto.GtMasterResponseDTO;
 import com.tiptech.tipqaservices.dto.GtStockRoomListResponse;
 import com.tiptech.tipqaservices.dto.GtTransactionInByEmployeeResponseDTO;
 import com.tiptech.tipqaservices.dto.GtTypeGetRequestDTO;
 import com.tiptech.tipqaservices.dto.GtTypeRespDTO;
+import com.tiptech.tipqaservices.dto.SaveGtIntervalResultRequestDTO;
 import com.tiptech.tipqaservices.dto.SaveGtTransactionInFromCustomerRequestDTO;
 import com.tiptech.tipqaservices.dto.SaveGtTransactionInFromCustomerResponseDTO;
 import com.tiptech.tipqaservices.dto.SaveGtTransactionInByEmployeeRequestDTO;
@@ -123,6 +129,9 @@ public class GageAndToolService {
     
     @Autowired
     private GtMasterDAO gtMasterDAO;
+    
+    @Autowired
+    private GtIntervalResultDAO gtIntervalResultDAO;
     
     @Autowired
     private GtVendUseDAO gtVendUseDAO;
@@ -629,6 +638,45 @@ public class GageAndToolService {
         return response;
     }
     
+    public GtIntervalResultResponseListDTO getGtIntervalResult(GtIntervalResultRequestDTO request){
+        GtIntervalResultResponseListDTO response = new GtIntervalResultResponseListDTO();
+        response.setIntervalResultList(gtIntervalResultDAO.getGtIntervalResultList(request.getToolNum(), request.getIntervalType(), request.getBusinessUnit()));
+        return response;
+    }
+    
+    public GtIntervalResultResponseDTO saveOrUpdateGtIntervalResult(SaveGtIntervalResultRequestDTO request)throws SQLException{
+        GtIntervalResultResponseDTO response = new GtIntervalResultResponseDTO();
+        
+        GtIntervalResult gtIntervalResult = gtIntervalResultDAO.getGtIntervalResult(request.getGtIntervalResult().getToolNum(), 
+                    request.getGtIntervalResult().getIntervalType(), 
+                    request.getGtIntervalResult().getBusinessUnit(), 
+                    "A");
+        
+        if(gtIntervalResult == null){
+            response.setMessage("RECORD_NOT_FOUND");
+        } else{
+            Date curretnDbDate = dateUtils.getCurrentDBDate();
+            GtIntervalResult gtIntervalResultCpy = new GtIntervalResult(0, 
+                    gtIntervalResult.getToolNum(), 
+                    gtIntervalResult.getIntervalType(), 
+                    gtIntervalResult.getIntervalFrequency(), 
+                    request.getCurrentInterval(), 
+                    gtIntervalResult.getRevision() + 1, 
+                    "A", 
+                    userInfo.getLoginId(), 
+                    curretnDbDate, 
+                    userInfo.getBusinessUnit());
+            
+            gtIntervalResult.setRStatus("I");
+            
+            List<GtIntervalResult> gtIntervalResultList = new ArrayList<GtIntervalResult>();
+            gtIntervalResultList.add(gtIntervalResult);
+            gtIntervalResultList.add(gtIntervalResultCpy);
+            
+            gtIntervalResultDAO.saveOrUpdateObjects(gtIntervalResultList);
+        }
+        return response;
+    }
     
     public GtMasterResponseDTO saveOrUpdateGtMaster(GtMasterRequestDTO req) throws Exception {
         GtMasterResponseDTO response = new GtMasterResponseDTO();
