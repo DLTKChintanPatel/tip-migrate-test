@@ -1,4 +1,4 @@
-// LINT_TAG 32912CF738A10891925E985B9844407EEE4DF6FDD11FBDEBDE3CF479F39F039F
+// LINT_TAG D7C6635A8AE7F3C0D90FCC48BA4432A93A7B637C79ACAB2C49E23A15A4012C6
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -268,7 +268,7 @@ public class UserService {
         } else {
             if (!(applicationId.equals(EnumTypes.APPLICATION_ID.SFE_AUTHENTICATED) || applicationId.equals(EnumTypes.APPLICATION_ID.SQM_AUTHENTICATED)) //will be called only when SFS Tip Authentication used
                     && (applicationId.equals(EnumTypes.APPLICATION_ID.SFE) || applicationId.equals(EnumTypes.APPLICATION_ID.SQM))) {               //will not evaluate password during iframe login
-                if (!validate(loginId, password, acIds)) {
+                if (!"A".equals(acIds.getRStatus()) || !validate(loginId, password, acIds)) {
                     System.out.println("Validating password");
                     userLoginResponseDTO.setLoginId(loginId);
                     userLoginResponseDTO.setMessage("Invalid login id or password");
