@@ -59,6 +59,7 @@ import './snTestInspectionTracebleConfigMaintenance/snTestInspTcMaintenance';
 import './documentViewer/documentViewer';
 import './traceableConfiguration/traceableConfiguration';
 import tcSessionVariables from './traceableConfiguration/tcSessionVariables/tcSessionVariables';
+import './traceableConfiguration/traceConfigMassDataEntry/traceConfigMassDataEntry';
 import './masterData/masterData';
 import './operationToCommonRelation/operationToCommonRelation';
 import './partGroupToCommonRelation/partGroupToCommonRelation';
@@ -313,6 +314,7 @@ export default angular.module('app.components', [
     'app.internalcustserialnumrel',
     recordToolUsage.name,
     //issuedToUpdate.name
-    "app.serialnumassignments"
+    "app.serialnumassignments",
+    "app.traceconfigmassdataentry"
 ])
     .controller('ComponentController', ComponentController);

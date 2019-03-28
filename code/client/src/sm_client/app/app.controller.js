@@ -1711,6 +1711,12 @@ class AppController extends ComponentController {
                                         "name": lang.WORK_INSTRUCTION,
                                         "url": "app.workinstruction.workinstructionquery",
                                         "accessType": this.userData.menuAccessMap.SFEfrmSfeWorkInstructions822 ? this.userData.menuAccessMap.SFEfrmSfeWorkInstructions822.accessType : "N"
+                                    },
+                                    {
+                                        "isVisible": this.userCanViewPage('SNfrmSnConfiguration20'),
+                                        "name": lang.MASS_DATA_ENTRY,
+                                        "url": "app.traceconfigmassdataentry",
+                                        "accessType": this.userData.menuAccessMap.SNfrmSnConfiguration20 ? this.userData.menuAccessMap.SNfrmSnConfiguration20.accessType : "N",
                                     }
                                 ]
                             }
@@ -1883,6 +1889,12 @@ class AppController extends ComponentController {
                                         "name": lang.INTERNAL_CUST_SERIAL_NUM_REL,
                                         "url": "app.internalcustserialnumrel.internalcustserialnumrelquery",
                                         "accessType": this.userData.menuAccessMap.SNfrmSNInternal5 ? this.userData.menuAccessMap.SNfrmSNInternal5.accessType : "N"
+                                    },
+                                    {
+                                        "isVisible": this.userCanViewPage('SNfrmSnConfiguration20'),
+                                        "name": lang.MASS_DATA_ENTRY,
+                                        "url": "app.traceconfigmassdataentry",
+                                        "accessType": this.userData.menuAccessMap.SNfrmSnConfiguration20 ? this.userData.menuAccessMap.SNfrmSnConfiguration20.accessType : "N",
                                     }
                                 ]
                             }
