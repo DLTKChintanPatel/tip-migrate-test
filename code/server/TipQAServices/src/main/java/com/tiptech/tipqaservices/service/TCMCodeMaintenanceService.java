@@ -61,4 +61,81 @@ public class TCMCodeMaintenanceService {
         dao.update(e);
         return new ResponseDTO<>(new TCMAllocationStatusDTO(e));
     }
+
+    @SuppressWarnings("Duplicates")
+    public ResponseDTO<TCMAllocationStatusDTO> create(TCMAllocationStatusDTO dto) {
+        List<String> g = bus.getBusinessUnitList(
+                ssn.getBusinessUnit()
+        );
+
+        if (!g.contains(dto.getBusinessUnit())) {
+            throw new UnsupportedBusinessUnitError("Expected {" + dto.getBusinessUnit() + "}, Found " + g.toString());
+        }
+
+        TCMAllocationStatus e = new TCMAllocationStatus();
+        if (!dto.getTitle().isEmpty()) {
+            e.setTitle(dto.getTitle());
+        }
+
+        if (!dto.getDescription().isEmpty()) {
+            e.setDescription(dto.getDescription());
+        }
+
+        if (!dto.getBusinessUnit().isEmpty()) {
+            e.setBusinessUnit(dto.getBusinessUnit());
+        }
+
+        e.setActive(dto.isActive());
+        e.setDefaultForNewAllocation(dto.isDefaultForNewAlloc());
+        e.setPreventMaterialUsage(dto.isPreventMaterialUsage());
+
+        e.setAuthor(ssn.getLoginId());
+        e.setAuthoredAt(cal.getDateTime());
+
+        dao.create(e);
+        return new ResponseDTO<>(new TCMAllocationStatusDTO(e));
+    }
+
+    @SuppressWarnings("Duplicates")
+    public ResponseDTO<TCMAllocationStatusDTO> patch(TCMAllocationStatusDTO dto) {
+        TCMAllocationStatus e = dao.getByPk(dto.getId());
+
+        List<String> g = bus.getBusinessUnitList(
+                ssn.getBusinessUnit()
+        );
+
+        if (!g.contains(e.getBusinessUnit())) {
+            throw new UnsupportedBusinessUnitError("Expected {" + e.getBusinessUnit() + "}, Found " + g.toString());
+        }
+
+        if (!dto.getTitle().isEmpty() && !dto.getTitle().equals(e.getTitle())) {
+            e.setTitle(dto.getTitle());
+        }
+
+        if (!dto.getDescription().isEmpty() && !dto.getDescription().equals(e.getDescription())) {
+            e.setDescription(dto.getDescription());
+        }
+
+        if (!dto.getBusinessUnit().isEmpty() && !dto.getBusinessUnit().equals(e.getBusinessUnit())) {
+            e.setBusinessUnit(dto.getBusinessUnit());
+        }
+
+        if (dto.isActive() != e.isActive()) {
+            e.setActive(dto.isActive());
+        }
+
+        if (dto.isDefaultForNewAlloc() != e.isDefaultForNewAllocation()) {
+            e.setDefaultForNewAllocation(dto.isDefaultForNewAlloc());
+        }
+
+        if (dto.isPreventMaterialUsage() != e.isPreventMaterialUsage()) {
+            e.setPreventMaterialUsage(dto.isPreventMaterialUsage());
+        }
+
+        e.setAuthor(ssn.getLoginId());
+        e.setAuthoredAt(cal.getDateTime());
+
+        dao.update(e);
+        return new ResponseDTO<>(new TCMAllocationStatusDTO(e));
+    }
 }

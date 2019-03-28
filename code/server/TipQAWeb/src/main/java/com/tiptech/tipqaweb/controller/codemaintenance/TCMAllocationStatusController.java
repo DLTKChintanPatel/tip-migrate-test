@@ -1,0 +1,125 @@
+package com.tiptech.tipqaweb.controller.codemaintenance;
+
+import com.tiptech.tipqadatamodel.aspect.Loggable;
+import com.tiptech.tipqadatamodel.dto.ResponseDTO;
+import com.tiptech.tipqadatamodel.dto.TCMAllocationStatusDTO;
+import com.tiptech.tipqaservices.error.UnsupportedBusinessUnitError;
+import com.tiptech.tipqaservices.service.TCMCodeMaintenanceService;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
+import org.springframework.stereotype.Controller;
+import org.springframework.validation.FieldError;
+import org.springframework.web.bind.MethodArgumentNotValidException;
+import org.springframework.web.bind.annotation.*;
+
+import javax.validation.Valid;
+import java.util.HashMap;
+import java.util.Map;
+
+@Loggable
+@Controller
+@ResponseBody
+@RequestMapping(path = "tcm/cm/allocations")
+public class TCMAllocationStatusController {
+    private final static Logger l = LogManager.getLogger(TCMAllocationStatusController.class);
+    private final TCMCodeMaintenanceService s;
+
+    @Autowired
+    public TCMAllocationStatusController(TCMCodeMaintenanceService s) {
+        this.s = s;
+    }
+
+    @GetMapping
+    public ResponseEntity<ResponseDTO> getAllocStatus(
+            @RequestParam boolean active) {
+        try {
+            return ResponseEntity.status(200)
+                    .body(s.getAllocationStatus(active));
+        } catch (Exception e) {
+            l.error(e.getMessage(), e);
+            return ResponseEntity.status(500)
+                    .body(new ResponseDTO<>(e));
+        }
+    }
+
+    @PostMapping
+    public ResponseEntity<ResponseDTO> create(@Valid @RequestBody TCMAllocationStatusDTO dto) {
+        try {
+            return ResponseEntity.status(201).body(s.create(dto));
+        } catch (UnsupportedBusinessUnitError e) {
+            l.error(e.getMessage());
+            return ResponseEntity.status(403)
+                    .body(new ResponseDTO(e));
+        } catch (Exception e) {
+            l.error(e.getMessage(), e);
+            return ResponseEntity.status(500)
+                    .body(new ResponseDTO(e));
+        }
+    }
+
+    @PatchMapping(path = "{id}")
+    public ResponseEntity<ResponseDTO> update(
+            @PathVariable Long id,
+            @Valid @RequestBody TCMAllocationStatusDTO dto) {
+
+        dto.setId(id);
+        try {
+            return ResponseEntity.status(200).body(s.patch(dto));
+        } catch (UnsupportedBusinessUnitError e) {
+            l.error(e.getMessage());
+            return ResponseEntity.status(403)
+                    .body(new ResponseDTO(e));
+        } catch (Exception e) {
+            l.error(e.getMessage(), e);
+            return ResponseEntity.status(500)
+                    .body(new ResponseDTO(e));
+        }
+    }
+
+    @PutMapping(path = "{id}/activate")
+    public ResponseEntity<ResponseDTO> activate(@PathVariable Long id) {
+        try {
+            return ResponseEntity.status(200)
+                    .body(s.setActive(id, true));
+        } catch (UnsupportedBusinessUnitError e) {
+            l.error(e.getMessage());
+            return ResponseEntity.status(403)
+                    .body(new ResponseDTO(e));
+        } catch (Exception e) {
+            l.error(e.getMessage(), e);
+            return ResponseEntity.status(500)
+                    .body(new ResponseDTO(e));
+        }
+    }
+
+    @PutMapping(path = "{id}/deactivate")
+    public ResponseEntity<ResponseDTO> deactivate(@PathVariable Long id) {
+        try {
+            return ResponseEntity.status(200)
+                    .body(s.setActive(id, false));
+        } catch (UnsupportedBusinessUnitError e) {
+            l.error(e.getMessage());
+            return ResponseEntity.status(403)
+                    .body(new ResponseDTO(e));
+        } catch (Exception e) {
+            l.error(e.getMessage(), e);
+            return ResponseEntity.status(500)
+                    .body(new ResponseDTO(e));
+        }
+    }
+
+    @ResponseStatus(HttpStatus.BAD_REQUEST)
+    @ExceptionHandler(MethodArgumentNotValidException.class)
+    public Map<String, String> handleValidationExceptions(MethodArgumentNotValidException e) {
+        Map<String, String> errors = new HashMap<>();
+        e.getBindingResult().getAllErrors().forEach((e1) -> {
+            String fieldName = ((FieldError) e1).getField();
+            String errorMessage = e1.getDefaultMessage();
+            errors.put(fieldName, errorMessage);
+        });
+        return errors;
+    }
+}

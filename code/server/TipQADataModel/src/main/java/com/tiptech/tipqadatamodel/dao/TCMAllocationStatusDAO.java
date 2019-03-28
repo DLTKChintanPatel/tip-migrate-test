@@ -15,14 +15,11 @@ import javax.persistence.criteria.CriteriaQuery;
 import javax.persistence.criteria.Root;
 import java.util.List;
 
-/**
- * @author touhid
- */
 @SuppressWarnings("SpringJavaInjectionPointsAutowiringInspection")
 @Repository
 @Transactional
 public class TCMAllocationStatusDAO {
-    private static final Logger logger = LogManager.getLogger(SupplierPerformanceRIQualityDAO.class);
+    private static final Logger l = LogManager.getLogger(SupplierPerformanceRIQualityDAO.class);
     private final SessionFactory sf;
 
     @Autowired
@@ -59,14 +56,19 @@ public class TCMAllocationStatusDAO {
                 )
         );
 
-        logger.debug("sending query to store");
-        logger.debug(q.getQueryString());
+        l.debug("sending query to store");
+        l.debug(q.getQueryString());
 
         return q.getResultList();
     }
 
     public TCMAllocationStatus getByPk(long id) {
         return getSession().get(TCMAllocationStatus.class, id);
+    }
+
+    public TCMAllocationStatus create(TCMAllocationStatus e) {
+        getSession().save(e);
+        return e;
     }
 
     public TCMAllocationStatus update(TCMAllocationStatus e) {
