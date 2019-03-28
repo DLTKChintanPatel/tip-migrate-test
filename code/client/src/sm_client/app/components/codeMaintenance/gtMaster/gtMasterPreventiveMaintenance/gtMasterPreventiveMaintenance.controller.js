@@ -1,4 +1,4 @@
-// LINT_TAG 140E89A0C5840023F275557916CE489A4E649D0FBFA456A56026A8705E40FDCE
+// LINT_TAG 738AE753F9D79E9E42E9FF5B9BF1206778D2850F32FDD6E1177B74E077351C25
 'use strict';
 import $log from 'hlog';
 import GTMasterController from '../gtMaster.controller'
@@ -449,19 +449,23 @@ class GTMasterPreventiveMaintenanceController extends GTMasterController {
         this.preventiveMaintenanceNewRecord = false;
     }
 
+    modelClickYes() {
+        this.deletePreventiveMaintenance();
+    }
+
     deleteTestStationData() {
         this.warningMessage = this.vari[0].DELETE_REC_YES_NO;
         angular.element('#yesNoPreventiveMaintenanceWarningModal').modal('show');
     }
 
-    deleteTestStation() {
+    deletePreventiveMaintenance() {
         let params = {
             "toolNum": this.domain.currentSelectedRecord.toolNum,
             "businessUnit": this.currentSelectedRecord.businessUnit,
             "pmType": this.currentSelectedRecord.pmType,
             "isDeleted": true
         };
-        this.dataService.updateGtEscalationVoidDocument(params).then(data => {
+        this.dataService.updateGtEscalationVoidDocument(params).then(result => {
             if (result.data.message) {
                 this.warningMessage = result.data.message;
                 angular.element('#gtMasterPreventiveMaintenanceWarningModal').modal('show');
