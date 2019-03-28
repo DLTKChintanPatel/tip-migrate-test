@@ -1,4 +1,4 @@
-// LINT_TAG EB95D32624B64515E7A74B04C6E90B868405E5ED7B90546D1B4CA8E6AEEE658B
+// LINT_TAG C33A3882F0805756313A9317A25F096D5F2765F93F8B785123A4FFD10E58D467
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -2275,6 +2275,15 @@ public class ReceivingInspectionService {
                         resultUpdated = true;
                     } else if(!StringUtils.equals(riResult.getDefectCode(), first.getDefectCode())) {
                         riResult.setDefectCode(first.getDefectCode());
+                        resultUpdated = true;
+                    }
+                }
+                if(first.getResultAttachmentGrp() > 0) {
+                    if(riResult.getResultAttachmentGrp() == 0) {
+                        riResult.setResultAttachmentGrp(first.getResultAttachmentGrp());
+                        resultUpdated = true;
+                    } else if(first.getResultAttachmentGrp() != riResult.getResultAttachmentGrp()) {
+                        riResult.setResultAttachmentGrp(first.getResultAttachmentGrp());
                         resultUpdated = true;
                     }
                 }
