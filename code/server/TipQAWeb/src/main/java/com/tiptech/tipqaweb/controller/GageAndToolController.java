@@ -1,4 +1,4 @@
-// LINT_TAG 980B2FE2D0676C4CDB50BF39F61BA197696FF34A804C9269C290DB104E6B5A5F
+// LINT_TAG B82EF4C3A2D283F3E630D517A13F4414AB202A1C56FDE1290E329BE1FDFFBF5D
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -9,6 +9,7 @@ package com.tiptech.tipqaweb.controller;
 
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
+import com.tiptech.tipqadatamodel.dto.GtIntervalResultRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GtMasterRequestDTO;
 import com.tiptech.tipqadatamodel.dto.QueryRequestDTO;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
@@ -22,11 +23,14 @@ import com.tiptech.tipqaservices.dto.GetTransactionInFromSupplierListResponseDTO
 import com.tiptech.tipqaservices.dto.GetTransactionInFromTransferListRequestDTO;
 import com.tiptech.tipqaservices.dto.GetTransactionInFromTransferListResponseDTO;
 import com.tiptech.tipqaservices.dto.GtAssetTransactionsResponseDTO;
+import com.tiptech.tipqaservices.dto.GtIntervalResultResponseDTO;
+import com.tiptech.tipqaservices.dto.GtIntervalResultResponseListDTO;
 import com.tiptech.tipqaservices.dto.GtMasterResponseDTO;
 import com.tiptech.tipqaservices.dto.GtStockRoomListResponse;
 import com.tiptech.tipqaservices.dto.GtTransactionInByEmployeeResponseDTO;
 import com.tiptech.tipqaservices.dto.GtTypeGetRequestDTO;
 import com.tiptech.tipqaservices.dto.GtTypeRespDTO;
+import com.tiptech.tipqaservices.dto.SaveGtIntervalResultRequestDTO;
 import com.tiptech.tipqaservices.dto.SaveGtTransactionInByEmployeeRequestDTO;
 import com.tiptech.tipqaservices.dto.SaveGtTransactionInFromCustomerRequestDTO;
 import com.tiptech.tipqaservices.dto.SaveGtTransactionInFromCustomerResponseDTO;
@@ -37,6 +41,10 @@ import com.tiptech.tipqaservices.dto.SaveUpdateRecordToolUsagesRequestDTO;
 import com.tiptech.tipqaservices.service.GageAndToolService;
 import com.tiptech.tipqaservices.service.SaveGtTransactionInTransferInRequestDTO;
 import com.tiptech.tipqadatamodel.aspect.Loggable;
+import com.tiptech.tipqadatamodel.dto.GtToolUseRequestDTO;
+import com.tiptech.tipqaservices.dto.GetGtToolUseResponseDTO;
+import com.tiptech.tipqaservices.dto.SaveGtIssuedToUpdateRequestDTO;
+import com.tiptech.tipqaservices.dto.SaveGtIssuedToUpdateResponseDTO;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -132,6 +140,35 @@ public class GageAndToolController {
         }
         return response;
     }
+    
+    @RequestMapping(value = "/gt/getMaintenanceDetails", method = RequestMethod.PUT)
+    public GtIntervalResultResponseListDTO getGtIntervalResult(@RequestBody GtIntervalResultRequestDTO request){
+        GtIntervalResultResponseListDTO response = null;
+        try{
+            response = gageAndToolService.getGtIntervalResult(request);
+        } catch(Exception e){
+            logger.error(e.getMessage(), e);
+            response = new GtIntervalResultResponseListDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "/gt/saveOrUpdateMaintenanceDetails", method = RequestMethod.PUT)
+    public GtIntervalResultResponseDTO saveOrUpdateGtIntervalResult(@RequestBody SaveGtIntervalResultRequestDTO request){
+        GtIntervalResultResponseDTO response = null;
+        try{
+            response = gageAndToolService.saveOrUpdateGtIntervalResult(request);
+        } catch(Exception e){
+            logger.error(e.getMessage(), e);
+            response = new GtIntervalResultResponseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+
     
     @RequestMapping(value = "/gt/saveGtTransactionInFromSupplier", method = RequestMethod.PUT)
     public SaveGtTransactionInFromSupplierResponseDTO saveGtTransactionInFromSupplier(@RequestBody SaveGtTransactionInFromSupplierRequestDTO request) {
@@ -287,6 +324,38 @@ public class GageAndToolController {
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
             response = new GetTransactionInFromCustomerListResponseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "/gt/getGtToolUse", method = RequestMethod.PUT)
+    public GetGtToolUseResponseDTO getGtToolUse(@RequestBody GtToolUseRequestDTO request){
+        GetGtToolUseResponseDTO response = null;
+        try{
+            if (request != null && request.validate()) {
+                response = gageAndToolService.getGtToolUse(request);
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new GetGtToolUseResponseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "gt/saveGtIssuedToUpdate", method = RequestMethod.PUT)
+    public SaveGtIssuedToUpdateResponseDTO saveGtIssuedToUpdate(@RequestBody SaveGtIssuedToUpdateRequestDTO request){
+        SaveGtIssuedToUpdateResponseDTO response = null;
+        try {
+            if (request != null && request.validate()) {
+                response = gageAndToolService.saveGtIssuedToUpdate(request);
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new SaveGtIssuedToUpdateResponseDTO();
             response.setMessage(e.getMessage());
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }

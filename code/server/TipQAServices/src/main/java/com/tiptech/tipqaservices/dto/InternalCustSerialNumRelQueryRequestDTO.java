@@ -39,6 +39,11 @@ public class InternalCustSerialNumRelQueryRequestDTO extends BaseRequestDTO{
     private String customer;
     private String lastOperation;
     private String locationCode;
+    private Long stepOrder;
+    private Long subStepOrder;
+    private String itemTypeE;
+    private String itemTypeM;
+    private String itemTypeP;
 
     public String getOperator() {
         return operator;
@@ -182,6 +187,46 @@ public class InternalCustSerialNumRelQueryRequestDTO extends BaseRequestDTO{
 
     public void setLocationCode(String locationCode) {
         this.locationCode = locationCode;
+    }
+
+    public Long getStepOrder() {
+        return stepOrder;
+    }
+
+    public void setStepOrder(Long stepOrder) {
+        this.stepOrder = stepOrder;
+    }
+
+    public Long getSubStepOrder() {
+        return subStepOrder;
+    }
+
+    public void setSubStepOrder(Long subStepOrder) {
+        this.subStepOrder = subStepOrder;
+    }
+
+    public String getItemTypeE() {
+        return itemTypeE;
+    }
+
+    public void setItemTypeE(String itemTypeE) {
+        this.itemTypeE = itemTypeE;
+    }
+
+    public String getItemTypeM() {
+        return itemTypeM;
+    }
+
+    public void setItemTypeM(String itemTypeM) {
+        this.itemTypeM = itemTypeM;
+    }
+
+    public String getItemTypeP() {
+        return itemTypeP;
+    }
+
+    public void setItemTypeP(String itemTypeP) {
+        this.itemTypeP = itemTypeP;
     }
     
     

@@ -1620,4 +1620,14 @@ public class SnProcDAO extends BaseDAO {
         return records;
     }
     
+    public List<SnTransHist> getSnTransHistList(String serialnum, String partNumber, String businessUnit){
+        Session session = sessionFactory.getCurrentSession();
+        Criteria ca = session.createCriteria(SnTransHist.class);
+        ca.add(Restrictions.eq("businessUnit", businessUnit));
+        ca.add(Restrictions.eq("serialnum", serialnum));
+        ca.add(Restrictions.eq("partNumber", partNumber));
+        List<SnTransHist> records = ca.list();
+        return records;
+    }
+    
 }

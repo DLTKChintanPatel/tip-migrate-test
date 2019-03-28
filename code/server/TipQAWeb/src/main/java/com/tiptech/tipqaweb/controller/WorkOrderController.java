@@ -40,6 +40,10 @@ import com.tiptech.tipqaservices.dto.WorkOrderSerialsResponseDTO;
 import com.tiptech.tipqaservices.service.ItemMasterService;
 import com.tiptech.tipqaservices.service.WorkOrderService;
 import com.tiptech.tipqadatamodel.aspect.Loggable;
+import com.tiptech.tipqadatamodel.dto.WorkOrderCompleteRequest;
+import com.tiptech.tipqadatamodel.dto.WorkOrderCompleteResponse;
+import java.util.ArrayList;
+import java.util.List;
 import javax.servlet.http.HttpServletRequest;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -52,6 +56,7 @@ import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestMethod;
+import org.springframework.web.bind.annotation.ResponseBody;
 import org.springframework.web.bind.annotation.RestController;
 
 @RestController(value = "WorkOrderControllerSN")
@@ -381,5 +386,28 @@ public class WorkOrderController {
 
         }
         return response;
+    }
+    
+    @RequestMapping(value = "/wo/integration/WOComplete", method = RequestMethod.PUT)
+    public @ResponseBody WorkOrderCompleteResponse workOrder(@RequestBody WorkOrderCompleteRequest req) {
+        WorkOrderCompleteResponse resp = new WorkOrderCompleteResponse(); 
+        try {
+            resp = workOrderService.calculateWorkOrderComplete(req);
+        } catch (Exception e) {
+            logger.error("Exception occured during WO Complete verification", e);
+            
+            StringBuilder sb = new StringBuilder(128);
+            sb.append("Error with Work Order Complete check.  Please check the server logs. Error message: ");
+            sb.append(e.getMessage() == null ? "Null Pointer Error" : e.getMessage());
+            sb.append(".  businessUnit=");
+            sb.append(req.getBusinessUnit());
+            sb.append(", orderNum=");
+            sb.append(req.getOrderNum());
+            List<String> resultList = new ArrayList();
+            resultList.add(sb.toString());
+            resp.setResults(resultList);
+            resp.setCanClose("N");
+        }
+        return resp;
     }
 }

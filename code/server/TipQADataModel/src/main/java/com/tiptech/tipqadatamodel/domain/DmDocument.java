@@ -1,4 +1,4 @@
-// LINT_TAG FADDA856E0BA64A1ED0250E8CD4D7BB9FCC2E3A969A277B78027B69EEDFA2041
+// LINT_TAG CBE367A60EFE10195792EAEF4D3B07951135506658896A8BA810A07A81E598E8
  // LINT_TAG 2D93DF2BD653E2F465DC229309B1C9FE19FA87F9412DFC53C84738D9ED2DA6B4
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
@@ -232,7 +232,7 @@ public class DmDocument extends DomainBase {
         this.statusChkoutinundo = statusChkoutinundo;
     }
     
-    public DmDocument ( String allowViewFromPortal, String alwEditPeriodicReviewC, String alwReleaseSecdOnly, Long attachGrpAppr, Long attachGrpEval, Long attachGrpRel, String businessUnit, String detailTaskPlanReq, Long dmrsn, Long dmrsnSecondary, Long dmsn, Long dmDocumentPk, String docLinkActive, String docRev, String docSuperseded, String isApprovalAttachmentRevised, String isApprovalTextRevised, String isFillInTemplate, String isVerified, String parentDocument, Long revision, String revSupersedesPreRev, String statusSecondary, String taskPlanReadyToExecute, String dmStatus, String dmTypeCode, String documentRevision, String whoModified, String owner ){
+    public DmDocument ( String allowViewFromPortal, String alwEditPeriodicReviewC, String alwReleaseSecdOnly, Long attachGrpAppr, Long attachGrpEval, Long attachGrpRel, String businessUnit, String detailTaskPlanReq, Long dmrsn, Long dmrsnSecondary, Long dmsn, Long dmDocumentPk, String docLinkActive, String docRev, String docSuperseded, String isApprovalAttachmentRevised, String isApprovalTextRevised, String isFillInTemplate, String isVerified, String parentDocument, Long revision, String revSupersedesPreRev, String statusSecondary, String taskPlanReadyToExecute, String dmStatus, String dmTypeCode, String documentRevision, String whoModified, String owner, String docAuthor, String whoResp ){
         this.allowViewFromPortal = allowViewFromPortal;
         this.alwEditPeriodicReviewC = alwEditPeriodicReviewC;
         this.alwReleaseSecdOnly = alwReleaseSecdOnly;
@@ -262,6 +262,8 @@ public class DmDocument extends DomainBase {
         this.documentRevision = documentRevision;
         this.whoModified = whoModified;
         this.owner = owner;
+        this.docAuthor = docAuthor;
+        this.whoResp = whoResp;
     }
 
     public String getNcnumber() {

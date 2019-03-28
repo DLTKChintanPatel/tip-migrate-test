@@ -1,4 +1,4 @@
-// LINT_TAG FC56A790F8C001FC22E017FE3BAFD51DE1D521E8777E2C02957120786F9D11A0
+// LINT_TAG F560A88168EDF8F9C7F41A8464282337B216977E0E2F414022F7D0692AB45AB1
 package com.tiptech.tipqadatamodel.dao;
 
 import com.opencsv.CSVReader;
@@ -283,6 +283,7 @@ public class TablesNameDAO {
             logger.debug(tableName + " Csv Import Started" );
             //Read Record from CSV file
             while ((record = reader.readNext()) != null) {
+                logger.debug("Record Start");
 
                 for (int i = 1; i <= columnCount; i++) {
                     //read column type from metadata
@@ -291,6 +292,7 @@ public class TablesNameDAO {
                     String columnName = rsmd.getColumnName(i);
                     // Read the record 
                     String csvData = record[j];
+                    logger.debug(columnName + " = " + csvData);
                     
                     if (("BUSINESS_UNIT".equals(columnName)) && (businessUnit != null)){
                         originalBusinessUnit = csvData;
