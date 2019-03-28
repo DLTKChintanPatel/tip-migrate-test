@@ -1,4 +1,4 @@
-// LINT_TAG F560A88168EDF8F9C7F41A8464282337B216977E0E2F414022F7D0692AB45AB1
+// LINT_TAG BC71CDDEE500BD7AE723D4448A25345BD30C2C4C576BFDC5E7D662022CC51948
 package com.tiptech.tipqadatamodel.dao;
 
 import com.opencsv.CSVReader;
@@ -284,8 +284,8 @@ public class TablesNameDAO {
             //Read Record from CSV file
             while ((record = reader.readNext()) != null) {
                 logger.debug("Record Start");
-
-                for (int i = 1, j = 0; i <= columnCount; i++, j++) {
+                int j = 0;
+                for (int i = 1; i <= columnCount; i++, j++) {
                     //read column type from metadata
                     String columnType = rsmd.getColumnTypeName(i);
                     //read the Column name and match with the primary key column of the table
