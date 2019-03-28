@@ -232,7 +232,7 @@ public class DmDocument extends DomainBase {
         this.statusChkoutinundo = statusChkoutinundo;
     }
     
-    public DmDocument ( String allowViewFromPortal, String alwEditPeriodicReviewC, String alwReleaseSecdOnly, Long attachGrpAppr, Long attachGrpEval, Long attachGrpRel, String businessUnit, String detailTaskPlanReq, Long dmrsn, Long dmrsnSecondary, Long dmsn, Long dmDocumentPk, String docLinkActive, String docRev, String docSuperseded, String isApprovalAttachmentRevised, String isApprovalTextRevised, String isFillInTemplate, String isVerified, String parentDocument, Long revision, String revSupersedesPreRev, String statusSecondary, String taskPlanReadyToExecute, String dmStatus, String dmTypeCode, String documentRevision, String whoModified, String owner, String docAuthor ){
+    public DmDocument ( String allowViewFromPortal, String alwEditPeriodicReviewC, String alwReleaseSecdOnly, Long attachGrpAppr, Long attachGrpEval, Long attachGrpRel, String businessUnit, String detailTaskPlanReq, Long dmrsn, Long dmrsnSecondary, Long dmsn, Long dmDocumentPk, String docLinkActive, String docRev, String docSuperseded, String isApprovalAttachmentRevised, String isApprovalTextRevised, String isFillInTemplate, String isVerified, String parentDocument, Long revision, String revSupersedesPreRev, String statusSecondary, String taskPlanReadyToExecute, String dmStatus, String dmTypeCode, String documentRevision, String whoModified, String owner, String docAuthor, String whoResp ){
         this.allowViewFromPortal = allowViewFromPortal;
         this.alwEditPeriodicReviewC = alwEditPeriodicReviewC;
         this.alwReleaseSecdOnly = alwReleaseSecdOnly;
@@ -263,6 +263,7 @@ public class DmDocument extends DomainBase {
         this.whoModified = whoModified;
         this.owner = owner;
         this.docAuthor = docAuthor;
+        this.whoResp = whoResp;
     }
 
     public String getNcnumber() {

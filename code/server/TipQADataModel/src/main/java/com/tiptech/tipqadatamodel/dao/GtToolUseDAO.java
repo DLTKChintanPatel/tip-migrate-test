@@ -1,4 +1,4 @@
-// LINT_TAG 42F0159CA1C894712ADB98766F9F18BD54625BFA767007CADF5AC5561DEED348
+// LINT_TAG C97F4155422C885DC8E7608F3FBCF01468357C6AB78C05BC05468543B81C2EBC
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -10,6 +10,7 @@ import com.tiptech.tipqadatamodel.domain.GtMaster;
 import com.tiptech.tipqadatamodel.domain.GtMasterHist;
 import com.tiptech.tipqadatamodel.domain.GtMasterUsage;
 import com.tiptech.tipqadatamodel.domain.GtToolUse;
+import com.tiptech.tipqadatamodel.domain.ZNextId;
 import com.tiptech.tipqadatamodel.dto.GtToolUseRequestDTO;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
 import com.tiptech.tipqadatamodel.util.StringHelper;
@@ -24,6 +25,7 @@ import org.hibernate.SQLQuery;
 import org.hibernate.Session;
 import org.hibernate.Transaction;
 import org.hibernate.criterion.Restrictions;
+import org.hibernate.query.NativeQuery;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -350,6 +352,60 @@ public class GtToolUseDAO extends BaseDAO{
         }
         
         return isSuccess;
+    }
+    
+    
+    
+    public long getGtToolUsePk(String toolNum, List<String> businessUnitList){
+        StringBuilder sql = new StringBuilder(3000);
+        
+        sql.append(" select GT_TOOL_USE_PK ");
+        sql.append(" FROM GT_TOOL_USE   ");
+        sql.append(" WHERE BUSINESS_UNIT IN (:businessUnitList)  ");
+        sql.append(" AND TOOL_NUM = (:toolNum)  ");
+        sql.append(" AND BUSTOOL_NUM_STATUS = 'O'; ");
+        
+        Session session = sessionFactory.getCurrentSession();
+        NativeQuery query = session.createNativeQuery(sql.toString());
+        if(!StringHelper.isNullorEmpty(toolNum)){
+            query.setParameter("toolNum", toolNum);
+        }
+        query.setParameterList("businessUnitList", businessUnitList);
+        long queryResponse = ((Number)query.uniqueResult()).longValue();
+        return queryResponse;
+    }
+    
+    public void saveOrUpdateIssuedToUpdate(GtToolUse gtToolUse, GtToolUse gtToolUseNew, GtMaster gtMaster, GtMasterHist oldGtMaster) throws Exception{
+        Transaction tx = null;
+        
+        ZNextId zNextIdStepSn = null;
+        zNextIdStepSn = getNext("GT_TOOL_USE", gtToolUseNew.getBusinessUnit(), "TOOL_USE_SN");
+        gtToolUseNew.setToolUseSn(zNextIdStepSn.getNextId());
+        
+        zNextIdStepSn = null;
+        zNextIdStepSn = getNext("GT_TOOL_USE", gtToolUseNew.getBusinessUnit(), "TOOL_USE_GROUP");
+        gtToolUseNew.setToolUseGroup(zNextIdStepSn.getNextId());
+        
+        Session session = sessionFactory.openSession();
+        try{
+            tx = session.beginTransaction();
+            tx.setTimeout(5000);
+            session.update(gtToolUse);
+            session.save(gtToolUseNew);
+            session.save(oldGtMaster);
+            session.update(gtMaster);
+            GtMasterHist gtMasterHist = new GtMasterHist();
+            PropertyHelper.copyProperties(gtMaster, gtMasterHist);
+            session.save(gtMasterHist);
+            tx.commit();
+            session.close();
+        } catch (Exception e){
+            if(tx != null){
+                tx.rollback();
+            }
+            session.close();
+            throw e;
+        }
     }
 }
 

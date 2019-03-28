@@ -1,4 +1,4 @@
-// LINT_TAG 58843D8133EFDC68DDE1525CE141AAF8EFF5F36274FC8D62013F081D39696055
+// LINT_TAG E0AFB74F3CE238A0DA2E30C07CE79F39891144B7288E4F2C9093E16B6A744B8
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -222,8 +222,9 @@ public class InterfaceDAO {
 		sql.append("select * ");
 		sql.append("from G_AGENT_STATUS_V ");
 		sql.append("where AGENT_SERVER = :agentServer ");
-		sql.append("  and BUSINESS_UNIT = :businessUnit");
-		sql.append("  and SERVICE_TYPE = :mrpType");
+		sql.append("  and BUSINESS_UNIT = :businessUnit ");
+		sql.append("  and SERVICE_TYPE = :mrpType ");
+		sql.append("order by INTERFACE_TYPE, AGENT_TYPE ");
 		
         Session session = sessionFactory.getCurrentSession();
         SQLQuery query = session.createSQLQuery(sql.toString());

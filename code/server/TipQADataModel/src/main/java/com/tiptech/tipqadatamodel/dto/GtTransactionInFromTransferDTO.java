@@ -1,4 +1,4 @@
-// LINT_TAG 17BCE76338F909E4AB01B72AFF15C3F035384334753D1AD34DF8FC5C6BC41B2F
+// LINT_TAG 286AF88C5579799D477C153646E25BD544D4B96E1800977D3DC1F9C62511F66D
 package com.tiptech.tipqadatamodel.dto;
 
 import java.util.Date;
@@ -33,6 +33,7 @@ public class GtTransactionInFromTransferDTO {
     private Long inQty;
     private String outEmployee;
     private Date outDate;
+    private long outMtsn;
 
     //AC_IDS
     private String outEmployeeFirstName;
@@ -82,6 +83,7 @@ public class GtTransactionInFromTransferDTO {
         this.inQty = element[i] == null ? null : ((Number) element[i]).longValue(); i++;
         this.outEmployee = (String)element[i++];
         this.outDate = (Date)element[i++];
+        this.outMtsn = element[i] == null ? null : ((Number) element[i++]).longValue();
         this.outEmployeeFirstName = (String)element[i++];
         this.outEmployeeLastName = (String)element[i++];
         this.outEmployeeDepartment = (String)element[i++];
@@ -89,6 +91,14 @@ public class GtTransactionInFromTransferDTO {
         this.partDesc = (String)element[i++];
         this.location = (String) element[i++];
         this.intervalCount = element[i] == null ? null : ((Number) element[i]).longValue(); i++;
+    }
+
+    public void setOutMtsn(long outMtsn) {
+        this.outMtsn = outMtsn;
+    }
+
+    public long getOutMtsn() {
+        return outMtsn;
     }
 
     public void setGtMasterPk(long gtMasterPk) {

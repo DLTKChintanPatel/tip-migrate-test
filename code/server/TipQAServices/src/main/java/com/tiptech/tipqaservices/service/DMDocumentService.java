@@ -901,7 +901,7 @@ public class DMDocumentService {
         for(DmCreateAttachmentDTO temp : req.getAttachmentList()){
             DmDocument saveDocument = new DmDocument( "F", "F", "F", 0L, 0L, 0L, temp.getBusinessUnit(), "F", 0L, 
                     0L, 0L, 0L, "F", req.getDocRev(), "F", "F", "F", "F", "F", "T", 1L, "F", "F", "F", "WE", req.getDmType(), 
-                    req.getDocumentRevision(), userInfo.getLoginId(), temp.getOwner(), temp.getDocAuthor() );
+                    req.getDocumentRevision(), userInfo.getLoginId(), temp.getOwner(), temp.getDocAuthor(), userInfo.getLoginId() );
             if(dmType.getAutoFillTitle().equals("T")){
                 saveDocument.setDocTitle(temp.getFilename());
             }

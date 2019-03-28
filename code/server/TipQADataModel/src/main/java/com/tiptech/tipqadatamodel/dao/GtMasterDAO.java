@@ -1,4 +1,4 @@
-// LINT_TAG 1B60604E0E65887A76EA42605E730D2EC6E9F3185E567BFA2CF94A884D747952
+// LINT_TAG EDD0D6404D6EB767E5347CC5A6941F9A1BFAC74EF77377EB6F7B2DADC9279D16
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1010,7 +1010,7 @@ public class GtMasterDAO extends BaseDAO {
             sql.append(" GT_MASTER.RECALC_CAL_STATUS_DATE, GT_MASTER.BUSINESS_UNIT, \n");
             sql.append(" GT_TRANS_USE.GT_TRANS_USE_PK, GT_TRANS_USE.OUT_TOOL_TYPE, GT_TRANS_USE.OUT_STOCK_ROOM, \n");
             sql.append(" GT_TRANS_USE.OUT_LOCATION, GT_TRANS_USE.OUT_QTY, GT_TRANS_USE.IN_TOOL_TYPE, GT_TRANS_USE.IN_STOCK_ROOM, \n");
-            sql.append(" GT_TRANS_USE.IN_LOCATION, GT_TRANS_USE.IN_QTY, GT_TRANS_USE.OUT_EMPLOYEE, GT_TRANS_USE.OUT_DATE, \n");
+            sql.append(" GT_TRANS_USE.IN_LOCATION, GT_TRANS_USE.IN_QTY, GT_TRANS_USE.OUT_EMPLOYEE, GT_TRANS_USE.OUT_DATE, GT_TRANS_USE.TRANS_USE_OUT_MTSN \n");
             sql.append(" AC_IDS.FIRSTNAME, AC_IDS.LASTNAME, \n");
             sql.append(" AC_IDS_BUM.DEPT_NUM, AC_IDS_BUM.WORK_SHIFT, \n");
             sql.append(" G_ITEM_MASTER.PART_DESC, \n");
@@ -1103,6 +1103,7 @@ public class GtMasterDAO extends BaseDAO {
           sql.append("        GT_TOOL_USE.IN_LOCATION, ");
           sql.append("        GT_TOOL_USE.OUT_QTY, ");
           sql.append("        GT_TOOL_USE.ISSUED_TO_LOCATION, ");
+          sql.append("        GT_TOOL_USE.TOOL_USE_OUT_MTSN, ");
           sql.append("        GT_MASTER.LOCATION_CODE, ");
           sql.append("        G_ITEM_MASTER.PART_DESC, ");
           sql.append("        GT_MASTER.GT_MASTER_PK, ");
@@ -1188,6 +1189,7 @@ public class GtMasterDAO extends BaseDAO {
           sql.append("        GT_MASTER.STORED_UID, ");
           sql.append("        GT_MASTER.CONCATENATED_UID, ");
           sql.append("        GT_CUST_TRANS.CUSTOMER_NUMBER, ");
+          sql.append("        GT_CUST_TRANS.CUST_USE_OUT_MTSN, ");
           sql.append("        GT_MASTER.OWNING_CONTRACT, ");
           sql.append("        GT_CUST_TRANS.PROGRAM_CODE, ");
           sql.append("        GT_CUST_TRANS.RECEIVING_DOCUMENT, ");

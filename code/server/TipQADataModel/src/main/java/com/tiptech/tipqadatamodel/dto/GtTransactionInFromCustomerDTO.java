@@ -1,4 +1,4 @@
-// LINT_TAG 7E5AF2AC32A27FA7D8972B2D0BAFCADE1AC766F6E479C8B077B3F1EC02611562
+// LINT_TAG 52F5E728CFCBA9163749ED3C17D6D6B71631419A90A77FD1627380797C550E20
 package com.tiptech.tipqadatamodel.dto;
 
 import java.util.Date;
@@ -41,6 +41,7 @@ public class GtTransactionInFromCustomerDTO {
     private String businessUnit;
     private long intervalCount;
     private String commentInText;
+    private long outMtsn;
 
     public GtTransactionInFromCustomerDTO() {
     }
@@ -62,6 +63,7 @@ public class GtTransactionInFromCustomerDTO {
         this.storedUid = (String) element[i++];
         this.concatenatedUid = (String) element[i++];
         this.customerNumber = (String) element[i++];
+        this.outMtsn = element[i] == null ? null : ((Number) element[i++]).longValue();
         this.owningContract = (String) element[i++];
         this.programCode = (String) element[i++]; 
         this.receivingDocument = (String) element[i++];
@@ -78,6 +80,14 @@ public class GtTransactionInFromCustomerDTO {
         this.gtCustTransPk = element[i] == null ? null : ((Number) element[i]).longValue(); i++;
         this.intervalCount = element[i] == null ? null : ((Number) element[i]).longValue(); i++;
         this.businessUnit = (String) element[i++];
+    }
+
+    public void setOutMtsn(long outMtsn) {
+        this.outMtsn = outMtsn;
+    }
+
+    public long getOutMtsn() {
+        return outMtsn;
     }
 
     public String getToolNum() {

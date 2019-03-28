@@ -26,6 +26,7 @@ import com.tiptech.tipqadatamodel.domain.GItemMaster;
 import com.tiptech.tipqadatamodel.domain.GOperationCustomPopup;
 import com.tiptech.tipqadatamodel.domain.GSerialAssign;
 import com.tiptech.tipqadatamodel.domain.GSerialAssignAudit;
+import com.tiptech.tipqadatamodel.domain.GWorkOrders;
 import com.tiptech.tipqadatamodel.domain.SnDevHistRpt;
 import com.tiptech.tipqadatamodel.domain.SnPwadmin;
 import com.tiptech.tipqadatamodel.domain.SnSetup;
@@ -40,6 +41,8 @@ import com.tiptech.tipqadatamodel.dto.InternalCustSerialNumRelQueryResponseObj;
 import com.tiptech.tipqadatamodel.dto.InternalCustSerialNumRelQueryResultListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.OpenNcSnListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.OpenNcSnListResponseDTO;
+import com.tiptech.tipqadatamodel.dto.SerialNumberAssignmentsQueryResultListResponseDTO;
+import com.tiptech.tipqadatamodel.dto.SerialNumberAssignmentsQueryResultObj;
 import com.tiptech.tipqadatamodel.dto.SnRefDesignatorDTO;
 import com.tiptech.tipqadatamodel.dto.SupplierSiteDTO;
 import com.tiptech.tipqadatamodel.dto.TraceElemTransactionsQueryResponseDTO;
@@ -62,6 +65,7 @@ import com.tiptech.tipqaservices.dto.InternalCustSerialNumRelQueryRequestDTO;
 import com.tiptech.tipqaservices.dto.InternalCustSerialNumRelUpdateRequestDTO;
 import com.tiptech.tipqaservices.dto.MemoRequestDTO;
 import com.tiptech.tipqaservices.dto.MemoResponseDTO;
+import com.tiptech.tipqaservices.dto.ModifyKeyDataSnAssignmentsRequestDTO;
 import com.tiptech.tipqaservices.dto.OperationCustomPopup;
 import com.tiptech.tipqaservices.dto.OperationCustomPopupField;
 import com.tiptech.tipqaservices.dto.SerialReworkRequestDTO;
@@ -76,6 +80,7 @@ import com.tiptech.tipqaservices.dto.SnProcReportTypeSaveUpdateDeleteRequestDTO;
 import com.tiptech.tipqaservices.dto.SnPwAdminResponseDTO;
 import com.tiptech.tipqaservices.dto.SnSpecInstructionsRequestDTO;
 import com.tiptech.tipqaservices.dto.SnSpecInstructionsResponseDTO;
+import com.tiptech.tipqaservices.dto.SnTransHistListRequestDTO;
 import com.tiptech.tipqaservices.dto.SnTransHistUpdateDelRequestDTO;
 import com.tiptech.tipqaservices.dto.SpecInstructionsDTO;
 import com.tiptech.tipqaservices.dto.SupplierFromReceiverRequestDTO;
@@ -745,9 +750,48 @@ public class TestInspectService {
     public InternalCustSerialNumRelUpdateRequestDTO updateGSerialAssignRecord(InternalCustSerialNumRelUpdateRequestDTO request) throws Exception {
         InternalCustSerialNumRelUpdateRequestDTO response = new InternalCustSerialNumRelUpdateRequestDTO();
         GSerialAssign requestData = request.getgSerialAssignRecord();
+        List<String> businessUnitList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
         GSerialAssign gSerialAssignRec = null;
         long gSerialAssignPk = 0;
-        if(request.isIsUpdating()){
+        if(request.isIsDeleting() && "SN_ASSIGNMENTS".equals(request.getFromScreen())){
+            gSerialAssignRec = gSerialAssignDAO.getGSerialAssignRecordByPk(requestData.getGSerialAssignPk());
+            gSerialAssignDAO.deleteGSerialAssign(gSerialAssignRec);
+        }
+        else if(request.isIsCreating() && "SN_ASSIGNMENTS".equals(request.getFromScreen())){
+            gSerialAssignRec = gSerialAssignDAO.getGSerialAssignRecord(requestData.getSerialnum(), requestData.getPartNumber(), requestData.getBusinessUnit());
+            if(!isNull(gSerialAssignRec)){
+                response.setMessage("DUPLICATE_G_SERIAL_ASSIGN_EXIST");
+                response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+                return response;
+            }
+            else{
+                List<GSerialAssign> gSnAssignList = gSerialAssignDAO.getGSerialAssignRecordBySn(requestData.getSerialnum(), requestData.getBusinessUnit());
+                if(gSnAssignList != null && gSnAssignList.size() > 0){
+                    response.setMessage("DUPLICATE_SN_EXIST");
+                    return response;
+                }
+                GItemMaster itemMaster = itemDAO.getItemMaster(requestData.getPartNumber(), businessUnitList);
+                if(itemMaster == null){
+                    response.setMessage("INVALID_PN");
+                    response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+                    return response;
+                }
+                else{
+                    requestData.setModelNumber(itemMaster.getModelNumber());
+                    requestData.setItemType(itemMaster.getItemType());
+                }
+                
+                GWorkOrders wo = workOrderDAO.getGWorkOrder(requestData.getWorkOrder(), businessUnitList);
+                if(wo == null){
+                    response.setMessage("INVALID_WO");
+                    response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+                    return response;
+                }
+                
+            }
+            gSerialAssignRec = new GSerialAssign();
+        }
+        else if(request.isIsUpdating()){
             gSerialAssignRec = gSerialAssignDAO.getGSerialAssignRecordByPk(requestData.getGSerialAssignPk());
             if(!isNull(gSerialAssignRec)){
                 gSerialAssignPk = gSerialAssignRec.getGSerialAssignPk();
@@ -759,16 +803,29 @@ public class TestInspectService {
             }
         }
         
-        if(gSerialAssignRec != null && isNullorEmpty(request.getMessage())){
+        if(gSerialAssignRec != null && isNullorEmpty(request.getMessage()) && !request.isIsDeleting()){
 
             if(gSerialAssignPk != 0){
                 gSerialAssignRec.setGSerialAssignPk(gSerialAssignPk);
             }
 
             String[] excluded = {"GSerialAssignPk","commentsText", "dateModified"};
+            if(request.isIsCreating() && "SN_ASSIGNMENTS".equals(request.getFromScreen())){
+                BeanUtils.copyProperties(requestData, gSerialAssignRec, excluded);
+                if("T".equalsIgnoreCase(requestData.getIsCustSnTextRevised())){
+                    gSerialAssignRec.setCustSnMtsn(memoService.saveMemoHtml("G", gSerialAssignRec.getBusinessUnit(), requestData.getCommentsText(), gSerialAssignRec.getCustSnMtsn()));
+                }
+                gSerialAssignRec.setGSerialAssignPk(gSerialAssignPk);
+                gSerialAssignRec.setDateModified(dateUtils.getCurrentDBDate());
+                gSerialAssignRec.setWhoModified(userInfo.getLoginId());
+                gSerialAssignRec.setRevision(1);
+                gSerialAssignDAO.updateGSerialAssign(gSerialAssignRec);
+                gSerialAssignRec.setIsCustSnTextRevised("F");
+                gSerialAssignRec.setIsCustSnAttachmentRevised("F");
+            }
             if(request.isIsUpdating()){
                 String[] excludedProperties = {"GSerialAssignPk","commentsText", "dateModified"};
-                boolean canSave = (PropertyHelper.isModified(gSerialAssignRec, requestData, false, excludedProperties));
+                boolean canSave = (PropertyHelper.isModified(gSerialAssignRec, requestData, false, excludedProperties) || "T".equalsIgnoreCase(requestData.getIsCustSnTextRevised()));
                 if(canSave){
                     BeanUtils.copyProperties(requestData, gSerialAssignRec, excluded);
                     if("T".equalsIgnoreCase(requestData.getIsCustSnTextRevised())){
@@ -916,5 +973,89 @@ public class TestInspectService {
         return response;
     }
     
+    public SerialNumberAssignmentsQueryResultListResponseDTO getSerialNumberAssignmentsQueryResult(InternalCustSerialNumRelQueryRequestDTO request) throws Exception{
+        SerialNumberAssignmentsQueryResultListResponseDTO response = null;
+        GBusinessUnit gBuObj = businessUnitDAO.getGBusinessUnit(request.getBusinessUnit());
+        List<String> businessUnitList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
+        response = gSerialAssignDAO.getSerialNumberAssignmentsQueryResult(businessUnitList, request.getBusinessUnit(), request.getOperator(), request.getInternalSerialNumber(), request.getAssignRevision(), request.getPartNumber(), request.getEndUsePartModelNumber(), request.getWorkOrder(), request.getCustomerSerialNumber(), request.getSalesOrderNumber(), request.getDateOfOperationFrom(), request.getDateOfOperationTo(), request.getAssetIdentifier(), request.getAssetNumber(), request.getProject(), request.getContract(), request.getContractLine(), request.getCustomer(), request.getLastOperation(), request.getLocationCode(), gBuObj.getActivateProjAccs(), userInfo.getLoginId(), request.getStepOrder(), request.getSubStepOrder(), request.getItemTypeE(), request.getItemTypeM(), request.getItemTypeP());
+        if(response != null && response.getSerialNumberAssignmentList() != null){
+            List<SerialNumberAssignmentsQueryResultObj> serialAssignListTemp = response.getSerialNumberAssignmentList();
+            List<SerialNumberAssignmentsQueryResultObj> serialAssignList = new ArrayList<>();
+            for(SerialNumberAssignmentsQueryResultObj serialAssignObj : serialAssignListTemp){
+                if(!exportLicenseSvc.exportRestricted(serialAssignObj.getPartNumber(), "", Boolean.TRUE)){
+                    serialAssignList.add(serialAssignObj);
+                }
+            }
+            response.setSerialNumberAssignmentList(serialAssignList);
+        }
+        return response;
+    }
     
+    public ModifyKeyDataSnAssignmentsRequestDTO snAssignmentsModiyKeyData(ModifyKeyDataSnAssignmentsRequestDTO request) throws SQLException, Exception{
+        ModifyKeyDataSnAssignmentsRequestDTO response = new ModifyKeyDataSnAssignmentsRequestDTO();
+        List<String> businessUnitList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
+        GSerialAssign requestData = request.getgSerialAssignRec();
+        if(!isNullorEmpty(request.getNewSn()) && !request.getNewSn().equals(requestData.getSerialnum())){
+            List<GSerialAssign> gSnAssignList = gSerialAssignDAO.getGSerialAssignRecordBySn(request.getNewSn(), requestData.getBusinessUnit());
+            if(gSnAssignList != null && gSnAssignList.size() > 0){
+                response.setMessage("DUPLICATE_SN_EXIST");
+                return response;
+            }
+        }
+        GItemMaster itemMaster = null;
+        if(!isNullorEmpty(request.getNewPn()) && !request.getNewPn().equals(requestData.getPartNumber())){
+            itemMaster = itemDAO.getItemMaster(request.getNewPn(), businessUnitList);
+            if(itemMaster == null){
+                response.setMessage("INVALID_PN");
+                return response;
+            }
+        }
+        
+        if(!isNullorEmpty(request.getNewWo()) && !request.getNewWo().equals(requestData.getWorkOrder())){
+            GWorkOrders wo = workOrderDAO.getGWorkOrder(request.getNewWo(), businessUnitList);
+            if(wo == null){
+                response.setMessage("INVALID_WO");
+                return response;
+            }
+        }
+        
+        GSerialAssign gSn = gSerialAssignDAO.getGSerialAssignRecord(request.getNewSn(), request.getNewPn(), request.getBusinessUnit());
+        if(gSn != null){
+            response.setMessage("DUPLICATE_G_SN_REC_EXIST");
+            return response;
+        }
+        
+        GSerialAssign gSnFromDb = gSerialAssignDAO.getGSerialAssignRecord(requestData.getSerialnum(), requestData.getPartNumber(), request.getBusinessUnit());
+        gSnFromDb.setSerialnum(request.getNewSn());
+        gSnFromDb.setPartNumber(request.getNewPn());
+        gSnFromDb.setWorkOrder(request.getNewWo());
+        gSnFromDb.setWhoModified(userInfo.getLoginId());
+        gSnFromDb.setDateModified(dateUtils.getCurrentDBDate());
+        gSnFromDb.setRevision(gSnFromDb.getRevision() + 1);
+        if(itemMaster != null){
+            gSnFromDb.setModelNumber(itemMaster.getModelNumber());
+            gSnFromDb.setItemType(itemMaster.getItemType());
+        }
+
+        
+        SnTransCurr snTransCurr = snProcDAO.getSnTranCurrRecord(requestData.getPartNumber(), requestData.getSerialnum(), requestData.getBusinessUnit());
+        snTransCurr.setSerialnum(gSnFromDb.getSerialnum());
+        snTransCurr.setPartNumber(gSnFromDb.getPartNumber());
+        snTransCurr.setPrevWorkOrder(snTransCurr.getWorkOrder());
+        snTransCurr.setWorkOrder(gSnFromDb.getWorkOrder());
+        
+        List<SnTransHist> snTransHistList = snProcDAO.getSnTransHistList(requestData.getSerialnum(), requestData.getPartNumber(), requestData.getBusinessUnit());
+        
+        gSerialAssignDAO.updateGSerialAssignSnTransAndSnTransHist(gSnFromDb, snTransCurr, snTransHistList, request.getNewSn(), request.getNewPn(), request.getNewWo(), requestData.getOperator());
+        
+        response.setgSerialAssignRec(gSnFromDb);
+        return response;
+    }
+    
+    public SnTransHistListRequestDTO getsnTransHistList(SnTransHistListRequestDTO request){
+        SnTransHistListRequestDTO response = new SnTransHistListRequestDTO();
+        List<SnTransHist> snTransHistList = snProcDAO.getSnTransHistList(request.getSerialNumber(), request.getPartNumber(), request.getBusinessUnit());
+        response.setSnTransHistList(snTransHistList);
+        return response;
+    }
 }

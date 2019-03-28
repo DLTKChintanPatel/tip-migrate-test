@@ -1,4 +1,4 @@
-// LINT_TAG A0BC3B73A133A68150D5100DCA293388BDDFEBCC4EC9BD44E3A3CCFF2ACB76A2
+// LINT_TAG DC380482FADD9B1B0F7BAE2938DBB447955FE39D082530F41E44D44766C93F16
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -151,39 +151,6 @@ public class InterfaceService {
         
         List<AgentInfoDTO> agentsInfo = interfaceDAO.getAgentsInfo(agentServer, businessUnit, mrpType);
         response.setAgentInfoList(agentsInfo);
-        
-//        String dat = "{\"TInterfaceAgentOptions.Data\":{\"OverwriteSettings\":[{\"Key\":{\"KeyField\":\"PART_NUMBER\",\"KeyValue\":\"<ALL>\",\"OverwriteField\":\"ALLOW_DUP_LL_FOR_A_QTY\"},\"Value\":\"atAllowOverwriteExceptNulls\"},{\"Key\":{\"KeyField\":\"PART_NUMBER\",\"KeyValue\":\"<ALL>\",\"OverwriteField\":\"ALLOW_QTY_GREATER_THAN_ONE\"},\"Value\":\"atDoNotOverwrite\"}],\"ScheduleInterval\":\"6:01:00:00PM\",\"ScheduleType\":\"Weekly\",\"LogFileSize\":1,\"AdminLoginId\":\"mob\",\"ErrorLoggingName\":\"All Msgs\"}}";
-//        String dat = "{\"TInterfaceAgentOptions.Data\":{\"OverwriteSettings\":\"test\",\"ScheduleInterval\":\"6:01:00:00PM\",\"ScheduleType\":\"Weekly\",\"LogFileSize\":1,\"AdminLoginId\":\"mob\",\"ErrorLoggingName\":\"All Msgs\"}}";
-        
-//        for (AgentInfoDTO agentInfo : agentsInfo) {
-//            AgentOptions agentOptions;
-//            if (!StringHelper.isNullorEmpty(agentInfo.getAgentOptions())) {  //
-//                ObjectMapper mapper = new ObjectMapper();
-//                
-//                mapper.setPropertyNamingStrategy(new PropertyNamingStrategy.PascalCaseStrategy() {
-//                    @Override
-//                    public String nameForGetterMethod(final MapperConfig<?> config, final AnnotatedMethod method, final String defaultName) {
-//                        final JsonProperty annotation = method.getAnnotation(JsonProperty.class);
-//                        if (annotation != null) {
-//                            return annotation.value();
-//                        }
-//                        return super.nameForGetterMethod(config, method, defaultName);
-//                    }
-//                });
-                
-//                agentOptions = mapper.readValue(agentInfo.getAgentOptions(), AgentOptions.class);
-//                agentInfo.seta
-//                
-//                logger.debug("OverwriteSettings=" + interfaceAgentOptions.agentConfig.overwriteSettings);
-//                logger.debug("scheduleType=" + interfaceAgentOptions.agentConfig.scheduleType);
-//                logger.debug("scheduleInterval=" + interfaceAgentOptions.agentConfig.scheduleInterval);
-//                logger.debug("logFileSize=" + interfaceAgentOptions.agentConfig.logFileSize);
-//                logger.debug("adminLoginId=" + interfaceAgentOptions.agentConfig.adminLoginId);
-//                logger.debug("errorLoggingName=" + interfaceAgentOptions.agentConfig.errorLoggingName);
-//                logger.debug("agentConfig.toString()=" + interfaceAgentOptions.agentConfig.toString());
-//            }
-//        }
- 
         
         return response;
     }
