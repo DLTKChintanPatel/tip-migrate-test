@@ -1,4 +1,4 @@
-// LINT_TAG C03ECC7C1160AD68070492096EF0E42833FB6186EC55F5B1F4F61164DF5EE757
+// LINT_TAG 5DE7C973D3915DCC0BFFA0FD913065B8CB1317D697D87ADD7138BAD30DC145E7
 'use strict';
 import GridController from '../../../grid/grid.controller';
 import {
@@ -267,6 +267,7 @@ class MassUpdateWorkOrderController {
                 alignment: 'center',
                 dataField: 'updated',
                 caption: lang.UPDATED,
+                dataType: 'boolean',
                 allowEditing: false
             }, {
                 alignment: 'center',
@@ -487,6 +488,35 @@ class MassUpdateWorkOrderController {
                 row.selected = false;
             }
         });
+    }
+
+    applyUpdates() {
+        let selectedRows = this.upperGridData.filter(row => row.selected == true);
+        let params = {
+            workOrderList: selectedRows,
+            specificInstruction: this.specificInstruction,
+            businessUnit: this.userData.businessUnit
+        };
+        this.dataService.massUpdateWorkInstructionForWorkOrder(params).then(result => result.data)
+            .then(data => {
+                if (data.message) {
+                    this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
+                } else {
+                    selectedRows.forEach(row => {
+                        row.updated = true;
+                        row.selected = false;
+                    });
+                    this.applyOnce = true;
+                }
+            });
+    }
+
+    allowSelect() {
+        return this.upperGridData && this.upperGridData.length;
+    }
+
+    allowUpdate() {
+        return this.upperGridData && this.upperGridData.filter(row => row.selected == true).length;
     }
 
 }

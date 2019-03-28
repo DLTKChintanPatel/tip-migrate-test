@@ -1,4 +1,4 @@
-// LINT_TAG 4090DD8B2C755FAA07CCB82152A29E7B50AA69AEB383E3AAAA4683171CCC2966
+// LINT_TAG 409D1DEFEE51604D92472439FD9F344E50056A74C6377878F2E7805BF00DB948
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -6963,6 +6963,10 @@ class DataService {
         return this.doPut('massUpdateRoutingForWorkOrder', params);
     }
 
+    massUpdateWorkInstructionForWorkOrder(params) {
+        return this.doPut('massUpdateWorkInstructionForWorkOrder', params);
+    }
+    
     static factory($q, $http, restService) {
         // http://www.sitepoint.com/writing-angularjs-apps-using-es6/
         return new DataService($q, $http, restService);
