@@ -1,4 +1,4 @@
-// LINT_TAG 53698011A909DF8F4600A31D0B1AF95DAFD3306186F906B31DAF23A321F09100
+// LINT_TAG EB42BB2AB346B323879E1D0EC391705B9D1F07478F7D06A013AA2D2FA28D5C56
 'use strict';
 import angular from 'angular';
 import 'angular-ui-router';
@@ -21,6 +21,6 @@ let gtMasterToolStatus = angular.module('gtMasterToolStatus', [
             });
     })
 .directive('gtmastertoolstatus', gtMasterToolStatusComponent)
-.factory('gtmastertoolstatusService', gtMasterToolStatusService.factory);
+.factory('gtMasterToolStatusService', gtMasterToolStatusService.factory);
 
 export default gtMasterToolStatus;
