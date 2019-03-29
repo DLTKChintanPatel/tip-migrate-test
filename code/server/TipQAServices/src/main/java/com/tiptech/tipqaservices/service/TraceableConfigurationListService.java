@@ -1,4 +1,4 @@
-// LINT_TAG AA14B3844D43F1E4C76D4F7B7CD21A6972ADB1074E20445193F5AD652D3086C8
+// LINT_TAG E22C3414DFF741196FB10DE3C41AB06896886B71DF655B021EF4F0771CD77D43
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqaservices.service;
 
@@ -1185,7 +1185,6 @@ public class TraceableConfigurationListService {
 
         TraceableIndenturedChartView responseChart = new TraceableIndenturedChartView();
         TraceableIndenturedChartView childChart = new TraceableIndenturedChartView();
-        TraceableIndenturedChartView ncChildChart = new TraceableIndenturedChartView();
         List<TraceableIndenturedChartView> chartChildren = new ArrayList<>();
         List<TraceableIndenturedTreeView> responseTree = new ArrayList<>();
 
@@ -1202,21 +1201,40 @@ public class TraceableConfigurationListService {
 
             BeanUtils.copyProperties(tempTree, lowerList1);
             tempTree.setParentId(req.getUlsn());
-            
+            List<Nonconform> ncList = new ArrayList<>();
             if(StringUtils.isNotEmpty( lowerList1.getLlPartNumber()) || StringUtils.isNotEmpty( lowerList1.getLlSerialNumber()) || StringUtils.isNotEmpty( lowerList1.getLotCode()) || StringUtils.isNotEmpty( lowerList1.getHeatCode()) || StringUtils.isNotEmpty( lowerList1.getDateCode())){
                 //temp till further requirments 
-                List<Long> ncList = itemDAO.getNc(lowerList1.getLlPartNumber(), lowerList1.getLlSerialNumber(), lowerList1.getLotCode(), lowerList1.getHeatCode(), lowerList1.getDateCode(), lowerList1.getBusinessUnit());
+                List<Long> ipList = new ArrayList<>();
+                List<Long> riList = new ArrayList<>();
+                List<Long> tiList = new ArrayList<>();
+                if(!isNullorEmpty(lowerList1.getLlPartNumber()) && (!isNullorEmpty(lowerList1.getLlSerialNumber()) || !isNullorEmpty( lowerList1.getLotCode()) || !isNullorEmpty( lowerList1.getHeatCode()) || !isNullorEmpty( lowerList1.getDateCode()))) {
+                    ncList = nonconformanceDAO.getNcList(lowerList1.getLlPartNumber(), lowerList1.getLlSerialNumber(), lowerList1.getLotCode(), lowerList1.getHeatCode(), lowerList1.getDateCode(), lowerList1.getBusinessUnit());
+                    ipList = itemDAO.getIp(lowerList1.getLlPartNumber(), lowerList1.getLlSerialNumber(), lowerList1.getLotCode(), lowerList1.getHeatCode(), lowerList1.getDateCode(), lowerList1.getBusinessUnit());
+                    riList = itemDAO.getRi(lowerList1.getLlPartNumber(), lowerList1.getLlSerialNumber(), lowerList1.getLotCode(), lowerList1.getHeatCode(), lowerList1.getDateCode(), lowerList1.getBusinessUnit());
+                    tiList = itemDAO.getTi(lowerList1.getLlPartNumber(), lowerList1.getLlSerialNumber(), lowerList1.getLotCode(), lowerList1.getHeatCode(), lowerList1.getDateCode(), lowerList1.getBusinessUnit());
+                }
                 tempChart.setNcCount(ncList.size());
                 tempChart.setClassName("default");
                 if (ncList.size() > 0) {
                     tempChart.setClassName("hasNc");
+                    List<TraceableIndenturedChartView> lastChildren = new ArrayList<>();
+                    for(Nonconform nc: ncList){
+                        if(!nc.getNcStatus().equals("VD")){ 
+                            TraceableIndenturedChartView ncChildChart = new TraceableIndenturedChartView();
+                            ncChildChart.setNcCount(ncList.size());
+                            ncChildChart.setClassName("isNc");
+                            ncChildChart.setNcnumber(nc.getNcnumber());
+                            ncChildChart.setNcsn(nc.getNcsn());
+                            ncChildChart.setNcStatus(nc.getNcStatus());
+                            ncChildChart.setNcWhoResp(nc.getNcWhoResp());
+                            ncChildChart.setDescription(traceableConfigurationChartStgGen(null, null, null, null, 0, 0, 0, 0, null, null, nc.getNcnumber() , nc.getNcStatus(), nc.getNcWhoResp()));
+                            lastChildren.add(ncChildChart);
+                        }
+                    }
+                    tempChart.setChildren(lastChildren);
                 }
-                
-                List<Long> ipList = itemDAO.getIp(lowerList1.getLlPartNumber(), lowerList1.getLlSerialNumber(), lowerList1.getLotCode(), lowerList1.getHeatCode(), lowerList1.getDateCode(), lowerList1.getBusinessUnit());
                 tempChart.setIpCount(ipList.size());
-                List<Long> riList = itemDAO.getRi(lowerList1.getLlPartNumber(), lowerList1.getLlSerialNumber(), lowerList1.getLotCode(), lowerList1.getHeatCode(), lowerList1.getDateCode(), lowerList1.getBusinessUnit());
                 tempChart.setRiCount(riList.size());
-                List<Long> tiList = itemDAO.getTi(lowerList1.getLlPartNumber(), lowerList1.getLlSerialNumber(), lowerList1.getLotCode(), lowerList1.getHeatCode(), lowerList1.getDateCode(), lowerList1.getBusinessUnit());
                 tempChart.setTiCount(tiList.size());
             }else{
                 tempChart.setIpCount(0);
@@ -1240,7 +1258,7 @@ public class TraceableConfigurationListService {
                 responseTree.add(tempTree);
                 responseTree.addAll(responseTemp.getTraceableIndenturedTreeView());
 
-            } else {
+            } else {           
                 chartChildren.add(tempChart);
 
                 //Dev Extreme required a keyId to keep from matching with upperlevel ulsn turn negative
@@ -1250,7 +1268,7 @@ public class TraceableConfigurationListService {
             }
         }
         
-         if(StringUtils.isNotEmpty( req.getUlPartNumber()) ||  StringUtils.isNotEmpty( req.getUlSerialNumber()) || StringUtils.isNotEmpty( req.getUlLotCode()) || StringUtils.isNotEmpty( req.getUlHeatCode()) || StringUtils.isNotEmpty( req.getUlDateCode())){
+         if(!isNullorEmpty(req.getUlPartNumber()) &&  (!isNullorEmpty( req.getUlSerialNumber()) || !isNullorEmpty( req.getUlLotCode()) || !isNullorEmpty( req.getUlHeatCode()) || !isNullorEmpty( req.getUlDateCode()))){
             //temp till further requirements 
             //List<Long> ncList = itemDAO.getNc(req.getUlPartNumber(), req.getUlSerialNumber(), req.getUlLotCode(), req.getUlHeatCode(), req.getUlDateCode(), req.getBusinessUnit());
             
@@ -1260,15 +1278,16 @@ public class TraceableConfigurationListService {
             if (ncList.size() > 0) {
                 for(Nonconform nc: ncList){
                     if(!nc.getNcStatus().equals("VD")){ 
-                      ncChildChart.setNcCount(ncList.size());
-                      ncChildChart.setClassName("isNc");
-                      ncChildChart.setNcnumber(nc.getNcnumber());
-                      ncChildChart.setNcsn(nc.getNcsn());
-                      ncChildChart.setNcStatus(nc.getNcStatus());
-                      ncChildChart.setNcWhoResp(nc.getNcWhoResp());
+                        TraceableIndenturedChartView ncChildChart = new TraceableIndenturedChartView();
+                        ncChildChart.setNcCount(ncList.size());
+                        ncChildChart.setClassName("isNc");
+                        ncChildChart.setNcnumber(nc.getNcnumber());
+                        ncChildChart.setNcsn(nc.getNcsn());
+                        ncChildChart.setNcStatus(nc.getNcStatus());
+                        ncChildChart.setNcWhoResp(nc.getNcWhoResp());
+                        ncChildChart.setDescription(traceableConfigurationChartStgGen(null, null, null, null, 0, 0, 0, 0, null, null, nc.getNcnumber() , nc.getNcStatus(), nc.getNcWhoResp()));
+                        chartChildren.add(ncChildChart);
                     }
-                    ncChildChart.setDescription(traceableConfigurationChartStgGen(null, null, null, null, 0, 0, 0, 0, null, null, nc.getNcnumber() , nc.getNcStatus(), nc.getNcWhoResp()));
-                    chartChildren.add(ncChildChart);
                 }
                 responseChart.setClassName("hasNc");
             }

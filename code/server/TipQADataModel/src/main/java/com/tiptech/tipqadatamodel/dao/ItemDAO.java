@@ -1,4 +1,4 @@
-// LINT_TAG 477743E8AE7B6DCA9F4D19EFB89B4B932157E1B9CF46ED5CD51D5712260B5683
+// LINT_TAG FFB8C8C19C8E8137E4688F5A0DB1F2EA10D6FA5B6ECE6B1A8DC889E56ECFF74E
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GAltItem;
@@ -1081,6 +1081,7 @@ public class ItemDAO extends BaseDAO {
         sb.append("AND i.business_unit = ism.business_unit  \n");
         sb.append("AND i.ipsn = ism.ipsn  \n");
         
+        sb.append("AND i.part_number = :pn  \n");  
         if ( StringUtils.isNotEmpty( sn ) ) {
           sb.append("AND ism.serial_num = :sn  \n");  
         }
@@ -1098,8 +1099,9 @@ public class ItemDAO extends BaseDAO {
         SQLQuery query = session.createSQLQuery(sb.toString());
         query.setParameter("businessUnit", businessUnit);
         
+        query.setParameter("pn", pn); 
         if ( StringUtils.isNotEmpty( sn ) ) {
-          query.setParameter("sn", sn);  
+            query.setParameter("sn", sn);   
         }
         if ( StringUtils.isNotEmpty( lotCode ) ) {
           query.setParameter("lotCode", lotCode);   
@@ -1129,6 +1131,7 @@ public class ItemDAO extends BaseDAO {
         sb.append("AND n.business_unit = nsm.business_unit  \n");
         sb.append("AND  n.ncsn = nsm.ncsn  \n");
         
+        sb.append("AND n.nc_pn = :pn  \n");  
         if ( StringUtils.isNotEmpty( sn ) ) {
           sb.append("AND nsm.sn = :sn  \n");  
         }
@@ -1146,6 +1149,7 @@ public class ItemDAO extends BaseDAO {
         SQLQuery query = session.createSQLQuery(sb.toString());
         query.setParameter("businessUnit", businessUnit);
         
+        query.setParameter("pn", pn); 
         if ( StringUtils.isNotEmpty( sn ) ) {
           query.setParameter("sn", sn);  
         }
@@ -1176,6 +1180,7 @@ public class ItemDAO extends BaseDAO {
         sb.append("AND r.business_unit = rsm.business_unit  \n");
         sb.append("AND r.receiver_num = rsm.receiver_num  \n");
         
+        sb.append("AND r.part_number = :pn  \n");  
         if ( StringUtils.isNotEmpty( sn ) ) {
           sb.append("AND rsm.beginning_sn = :sn  \n");  
         }
@@ -1193,6 +1198,7 @@ public class ItemDAO extends BaseDAO {
         SQLQuery query = session.createSQLQuery(sb.toString());
         query.setParameter("businessUnit", businessUnit);
         
+        query.setParameter("pn", pn); 
         if ( StringUtils.isNotEmpty( sn ) ) {
           query.setParameter("sn", sn);  
         }
@@ -1222,6 +1228,7 @@ public class ItemDAO extends BaseDAO {
         sb.append("FROM sn_trans_hist t  \n");
         sb.append("WHERE t.business_unit = :businessUnit  \n");
         
+        sb.append("AND t.part_number = :pn  \n");  
         if ( StringUtils.isNotEmpty( sn ) ) {
           sb.append("AND t.serialnum = :sn  \n");  
         }
@@ -1239,6 +1246,7 @@ public class ItemDAO extends BaseDAO {
         SQLQuery query = session.createSQLQuery(sb.toString());
         query.setParameter("businessUnit", businessUnit);
         
+        query.setParameter("pn", pn); 
         if ( StringUtils.isNotEmpty( sn ) ) {
           query.setParameter("sn", sn);  
         }

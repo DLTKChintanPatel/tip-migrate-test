@@ -6504,7 +6504,7 @@ REQUIRE_ENTERING_SERIAL_NUMBERS_WHEN_RECORDING_MEASURMENTS_ON_SERIALIZED_INSPECT
 SET_DEFAULT_CRITERIA_STATUS = Set Default Criteria Status
 SET_CRITERIA_STATUS_FOR_PASS_QUANTITY = Set Criteria Status for Pass Quantity
 SET_CRITERIA_STATUS_FOR_FAIL_QUANTITY = Set Criteria Status for Fail Quantity
-ACTIVATE_COMPONENT_REPLACEMENT_COURTING = Activate Component Replacement Courting
+ACTIVATE_COMPONENT_REPLACEMENT_COURTING = Activate Component Replacement Counting
 REQUIRE_CRITERIA_STATUS_FIELD_TO_BE_FILLED_BEFORE_COMPLETING_INSPECTION = Require Criteria Status Field to be Filled Before Completing Inspection
 AUTOSAVE_AFTER_EDITING_SPECIFIED_NUMBER_OF_RECORDS = Autosave After Editing Specified Number of Records
 INSPECTION_RESULTS = Inspection Results
@@ -9556,3 +9556,5 @@ MARK_AS_UNAPPROVED = Mark As Unapproved
 STATUS_NOT_BE_REVERSED = Status cannot be reversed
 MINIMUM_TOOLS_PREVENT = We do not have the minimum number of tools recorded as required. Please record the correct number of tools before this operation can be completed.
 ORGANIZATION_CODE = Organization Code
+DUPLICATE_PREVENTIVE_MAINTENANCE_TYPE_EXISTS = A duplicate Preventive Maintenance Type already exists in the database. please re-enter.
+ENTER_PREVENTIVE_MAINTENANCE_TYPE = Please enter a Preventive Maintenance Type before continuing

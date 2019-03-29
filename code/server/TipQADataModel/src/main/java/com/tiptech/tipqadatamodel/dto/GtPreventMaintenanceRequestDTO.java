@@ -61,6 +61,7 @@ public class GtPreventMaintenanceRequestDTO extends BaseDTO{
     private BigDecimal pmIntervalsDue;
     private BigDecimal pmLastIntervalCompleted;
     private boolean isNew;
+    private boolean isDeleted;
 
     /**
      * @return the toolNum
@@ -482,5 +483,12 @@ public class GtPreventMaintenanceRequestDTO extends BaseDTO{
         this.isNew = isNew;
     }
 
+    public boolean isIsDeleted() {
+        return isDeleted;
+    }
+
+    public void setIsDeleted(boolean isDeleted) {
+        this.isDeleted = isDeleted;
+    }
     
 }
