@@ -1,4 +1,4 @@
-// LINT_TAG 52744882D395FBF42B545CB76E6B90562AD8304A7064E291E8174CAE7D126C7F
+// LINT_TAG 9F848CFD6A6995D129A585155107638B2AD1AC4285A14AE8B6AAB2EB4E775FB5
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -17,6 +17,7 @@ import gtTypeEscalation from './gtTypeEscalation/gtTypeEscalation';
 import gtTypeHistory from './gtTypeHistory/gtTypeHistory';
 import gtTypeValidation from './gtTypeValidation/gtTypeValidation';
 import gttypecalibration from './gtTypeCalibration/gtTypeCalibration';
+import gttypeUiConfig from './gtTypeUiConfig/gtTypeUiConfig';
 
 let gttype = angular.module( 'app.gttype', [
     'ui.router',
@@ -28,7 +29,8 @@ let gttype = angular.module( 'app.gttype', [
     gtTypeHistory.name,
     gtTypeIntegration.name,
     gtTypeValidation.name ,
-    gttypecalibration.name
+    gttypecalibration.name,
+    gttypeUiConfig.name,
 ] )
     .config( ( $stateProvider, $urlRouterProvider )=>{
         $urlRouterProvider.otherwise( '/' );

@@ -1,4 +1,4 @@
-// LINT_TAG 845CA7E9C0B2B75453395E31A29F93BAA9D4600BD61D98A76D452B41E954A8FD
+// LINT_TAG 8623543F0FBFBC18243336342B8A86C2AEA2D74960BCA4AA8944EEDDF98C4820
 'use strict';
 import $log from 'hlog';
 import AuditProcessController from '../auditProcess.controller';
@@ -8,8 +8,8 @@ import PivotGridController from '../../pivotGrid/pivotGrid.controller';
 import { bindChart } from '../../pivotGrid/pivotGrid.controller';
 
 class AuditListController extends AuditProcessController {
-    constructor(auditListService, dataService, $state, auditprocessdomain, $stateParams, $q, $scope, $compile, $timeout) {
-        super('auditList', dataService, auditprocessdomain,auditListService, $state, $stateParams, $q, $scope, $timeout);
+    constructor(auditListService, dataService, $state, auditprocessdomain, $stateParams, $q, $scope, $compile, $timeout, messageDialogBoxService) {
+        super('auditList', dataService, auditprocessdomain,auditListService, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService);
 
         this.gridContainer = this.enums.AUDIT_LIST_GRID_CONTAINER;
         this.auditListGenericName = this.enums.AUDIT_LIST_GRID_GENERIC_NAME;

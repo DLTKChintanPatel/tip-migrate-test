@@ -1,4 +1,4 @@
-// LINT_TAG 5ECA91E0FB132EBE7325396F4376FC57EB31D419DBA16D511DCD7264F5E23187
+// LINT_TAG D50113859019A7B53B7CCA69F12C441512A88E4000BC6D1A6D1D20521E631EF8
 'use strict';
 import $log from 'hlog';
 
@@ -14,6 +14,7 @@ class AmCommonCriteriaDomain {
         this.recordCreationInProcess = false;
 
         this.doCreateNew = false;
+        this.recordChanged = false;
 
         this.mapSource = [];
         this.criteriaGridData = [];

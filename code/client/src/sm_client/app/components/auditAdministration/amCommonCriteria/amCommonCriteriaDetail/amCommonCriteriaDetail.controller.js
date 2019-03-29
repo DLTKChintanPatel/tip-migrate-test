@@ -1,4 +1,4 @@
-// LINT_TAG 7DFD8262B152BC16F4F27D601538C698DAB7860FBC457A2157A98AEFC2D581F6
+// LINT_TAG C19388B969EF843760349E24C150D72590DE0A3BD1AE005A61FA1ECD16293AD7
 'use strict';
 import $log from 'hlog';
 import AmCommonCriteriaController from '../amCommonCriteria.controller';
@@ -12,7 +12,6 @@ class AmCommonCriteriaListController extends AmCommonCriteriaController {
         this.scope = $scope;
         this.location = $location;
         this.fromState = $stateParams.fromState;
-        this.amcommoncriteriadomain = amcommoncriteriadomain;
         this.amCommonCriteriaDetailService = amCommonCriteriaDetailService;
         this.parentScope = $scope.$parent.$parent.vm;
         this.dataService = dataService;
@@ -57,14 +56,14 @@ class AmCommonCriteriaListController extends AmCommonCriteriaController {
         this.qtyTypeList = [ "", "P", "L" ];
         this.initAttachmentBars();
         this.loadDescriptionListsData().then( ()=>{
-            if(this.amcommoncriteriadomain.doCreateNew) {
+            if(this.domain.doCreateNew) {
                 this.createNewCrit();
             } else {
                 this.loadDataOnScreen();    
             }
         })
-        this.amcommoncriteriadomain.createNewDisable = false;
-        this.amcommoncriteriadomain.deleteDisable = false;
+        this.domain.createNewDisable = false;
+        this.domain.deleteDisable = false;
         this.updateButtons();
     }
 
@@ -101,7 +100,7 @@ class AmCommonCriteriaListController extends AmCommonCriteriaController {
     loadDataOnScreen () {
         let self = this;
         this.dataLoading = true;
-        this.critRecord = this.amcommoncriteriadomain.modifiedCritRecord ? angular.copy( this.amcommoncriteriadomain.modifiedCritRecord ) : angular.copy( this.amcommoncriteriadomain.selectedListRow );
+        this.critRecord = this.domain.modifiedCritRecord ? angular.copy( this.domain.modifiedCritRecord ) : angular.copy( this.domain.selectedListRow );
         if ( this.critRecord ) {
             this.critDate = this.frmtDateToDate( this.critRecord.critDate );
             this.critRecord.minScore = this.convertToDecimalPlaces( this.critRecord.minScore );
@@ -112,7 +111,7 @@ class AmCommonCriteriaListController extends AmCommonCriteriaController {
             this.updateHeaderInfo( this.critRecord );
             this.loadInstructionMemoText();
         } else {
-            this.amcommoncriteriadomain.deleteDisable = true;
+            this.domain.deleteDisable = true;
             this.updateHeaderInfo();
         }
         this.manageScreenAccess();
@@ -124,21 +123,21 @@ class AmCommonCriteriaListController extends AmCommonCriteriaController {
     manageScreenAccess () {
         this.isToolNumberDisable = false;
         this.isScreenReadOnly = false;
-        this.amcommoncriteriadomain.saveDataDisable = this.amcommoncriteriadomain.modifiedCritRecord || this.isDataModified ? false : true;
-        if ( this.amcommoncriteriadomain.accessType != "E" || ( this.critRecord && this.critRecord.businessUnit != this.userData.businessUnit ) ) {
+        this.domain.saveDataDisable = this.domain.modifiedCritRecord || this.isDataModified ? false : true;
+        if ( this.domain.accessType != "E" || ( this.critRecord && this.critRecord.businessUnit != this.userData.businessUnit ) ) {
             this.isScreenReadOnly = true;
             this.dmTemplateAttachmentSettings.isViewOnly = this.isScreenReadOnly;
             this.instructionAttachSettings.isViewOnly = this.isScreenReadOnly;
-            this.amcommoncriteriadomain.deleteDisable = true;
-            if ( this.amcommoncriteriadomain.accessType != "E" ) {
-                this.amcommoncriteriadomain.createNewDisable = true;
+            this.domain.deleteDisable = true;
+            if ( this.domain.accessType != "E" ) {
+                this.domain.createNewDisable = true;
             }
-        } else if ( this.amcommoncriteriadomain.modifiedCritRecord || this.isDataModified ) {
-            this.amcommoncriteriadomain.createNewDisable = true;
-            this.amcommoncriteriadomain.deleteDisable = true;
-        } else if ( this.amcommoncriteriadomain.selectedListRow ) {
-            this.amcommoncriteriadomain.createNewDisable = false;
-            this.amcommoncriteriadomain.deleteDisable = false;
+        } else if ( this.domain.modifiedCritRecord || this.isDataModified ) {
+            this.domain.createNewDisable = true;
+            this.domain.deleteDisable = true;
+        } else if ( this.domain.selectedListRow ) {
+            this.domain.createNewDisable = false;
+            this.domain.deleteDisable = false;
         }
         this.updateButtons();
     }
@@ -181,16 +180,19 @@ class AmCommonCriteriaListController extends AmCommonCriteriaController {
             return this.amCommonCriteriaDetailService.getMemoText( memoTextReqDto )
                 .then( data => {
                     if ( data && data.memoHtml !== null && data.memoHtml !== "" ) {
-                        this.amcommoncriteriadomain.memoText = data.memoHtml;
+                        this.domain.memoText = data.memoHtml;
                     } else {
-                        this.amcommoncriteriadomain.memoText = '';
+                        this.domain.memoText = '';
                     }
                     this.dataLoading = false;
+                    this.domain.memoTextEdited = false;
+                    this.clearRecordChanged();
                     deferred.resolve();
                 } );
         } else {
-            this.amcommoncriteriadomain.memoText = '';
-            this.amcommoncriteriadomain.memoTextEdited = false;
+            this.domain.memoText = '';
+            this.domain.memoTextEdited = false;
+            this.clearRecordChanged();
             deferred.resolve();
         }
 
@@ -249,9 +251,9 @@ class AmCommonCriteriaListController extends AmCommonCriteriaController {
             if ( this.isDataModified && !this.isScreenReadOnly ) {
                 // this.assignBooleanFieldToStringProperty();
                 // this.critRecord.dateExpires = this.dateToFrmtDate( this.critRecord.dateExpires );
-                this.amcommoncriteriadomain.modifiedCritRecord = this.critRecord;
+                this.domain.modifiedCritRecord = this.critRecord;
             } else {
-                this.amcommoncriteriadomain.modifiedCritRecord = this.amcommoncriteriadomain.modifiedCritRecord ? this.amcommoncriteriadomain.modifiedCritRecord : null;
+                this.domain.modifiedCritRecord = this.domain.modifiedCritRecord ? this.domain.modifiedCritRecord : null;
             }
         }
     }
@@ -263,19 +265,19 @@ class AmCommonCriteriaListController extends AmCommonCriteriaController {
     dataChanged () {
         if ( !this.dataLoading && !this.isScreenReadOnly ) {
             this.isDataModified = true;
-            this.amcommoncriteriadomain.saveDataDisable = false;
-            this.amcommoncriteriadomain.createNewDisable = true;
-            this.amcommoncriteriadomain.deleteDisable = true;
+            this.domain.saveDataDisable = false;
+            this.domain.createNewDisable = true;
+            this.domain.deleteDisable = true;
             this.updateButtons();
         }
     }
 
     createNewCrit () {
-        this.amcommoncriteriadomain.doCreateNew = false;
-        this.amcommoncriteriadomain.recordCreationInProcess = true;
-        this.amcommoncriteriadomain.saveDataDisable = false;
-        this.amcommoncriteriadomain.deleteDisable = true;
-        this.amcommoncriteriadomain.createNewDisable = true;
+        this.domain.doCreateNew = false;
+        this.domain.recordCreationInProcess = true;
+        this.domain.saveDataDisable = false;
+        this.domain.deleteDisable = true;
+        this.domain.createNewDisable = true;
         this.critRecord = {};
         this.critRecord.attachmentGrp = 0;
         this.critRecord.attachmentGrpTemplate = 0;
@@ -292,8 +294,8 @@ class AmCommonCriteriaListController extends AmCommonCriteriaController {
         this.updateHeaderInfo( this.critRecord );
         this.updateButtons();
         this.dataChanged();
-        this.amcommoncriteriadomain.memoText = '';
-        this.amcommoncriteriadomain.memoTextEdited = true;
+        this.domain.memoText = '';
+        this.domain.memoTextEdited = true;
     }
 
     convertToDecimalPlaces ( fieldValue ) {
@@ -382,7 +384,7 @@ class AmCommonCriteriaListController extends AmCommonCriteriaController {
             case "stateChange":
                 super.cleanup();
                 $log.info( "goingtostate=", super.getGoingToState() );
-                if ( this.checkGoingToStateToSaveModifiedData() && ( this.isDataModified || this.amcommoncriteriadomain.modifiedCritRecord ) ) {
+                if ( this.checkGoingToStateToSaveModifiedData() && ( this.isDataModified || this.domain.modifiedCritRecord ) ) {
                     event.preventDefault();
                     this.warningMessage = this.vari[0].SAVE_DATA_WARNING;
                     angular.element( '#amCommonCriteriaDetailWarningModal' ).modal( 'show' );
@@ -402,6 +404,34 @@ class AmCommonCriteriaListController extends AmCommonCriteriaController {
                 break;
         }
         return doLogout;
+    }
+
+    updateTextFlags() {
+        this.markRecordChanged();
+        this.domain.memoTextEdited = true;
+        this.isDataModified = true;
+    }
+
+    getEditorConfig() {
+        let self = this;
+        let editorConfig = this.getDefaultHtmlEditorConfig();
+        editorConfig.height = 150;
+        editorConfig.readOnly = this.domain.isScreenReadOnly;
+        // editorConfig.readOnly = 'vm.screenIsViewOnly';
+        editorConfig.onContentReady = (e) => {
+            $log.info('onContentReady');
+            let instance = e.component;
+            let quillInstane = instance.getQuillInstance();
+            quillInstane.on('text-change', function(delta, oldDelta, source) {
+                if (source == 'user') {
+                    self.updateTextFlags();
+                }
+            });
+        }
+        editorConfig.bindingOptions = {
+            value: 'vm.domain.memoText'
+        }
+        return editorConfig;
     }
 }
 

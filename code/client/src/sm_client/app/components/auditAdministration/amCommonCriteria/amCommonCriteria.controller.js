@@ -1,4 +1,4 @@
-// LINT_TAG C455DED3216EE88BBAE9FA2D92284642F359D6229F0CCE577120A886FD2BD47C
+// LINT_TAG 95A0D69B068FD12A90E6B8BD02CE3367008DBE0CDC963170B0FBAD91A7D19FE0
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -29,14 +29,21 @@ class AmCommonCriteriaController extends ComponentController {
         return this.domain.ipSetup && this.domain.ipSetup.reqCritApproval === 'T';
     }
 
+    markRecordChanged() {
+        this.domain.recordChanged = true;
+    }
+
+    clearRecordChanged() {
+        this.domain.recordChanged = false;
+    }
+
     setRecord ( record, scope ) {
         this.domain.modifiedCritRecord = null;
         this.domain.selectedListRow = record;
+        this.clearRecordChanged();
         this.domain.recordCreationInProcess = false;
-        this.domain.deleteDisable = false;
-        this.domain.createNewDisable = false;
         //this.domain.createNewDisable = false;
-        this.updateButtons();
+        //this.updateButtons();
         this.updateHeaderInfo( record );
         this.updateTextRevision();
         this.critCodeScope.$broadcast( 'CRIT_RECORD_CHANGED_OR_SAVED_OR_CANCELED' );
@@ -84,6 +91,26 @@ class AmCommonCriteriaController extends ComponentController {
     }
 
     // Navigation
+    allowPrev() {
+        if(this.domain.recordChanged) {
+            return false;
+        }
+        if(this.domain.currentGridResults && this.domain.currentCritRecordIndex > 0) {
+            return true;
+        }
+        return false;
+    }
+
+    allowNext() {
+        if(this.domain.recordChanged) {
+            return false;
+        }
+        if(this.domain.currentGridResults && this.domain.currentCritRecordIndex < (this.domain.currentGridResults.length - 1) ) {
+            return true;
+        } 
+        return false;
+    }
+
     prevRecord () {
         $log.info( 'prevRecord' );
         if ( !this.checkIfUnsavedDataAvailable() ) {

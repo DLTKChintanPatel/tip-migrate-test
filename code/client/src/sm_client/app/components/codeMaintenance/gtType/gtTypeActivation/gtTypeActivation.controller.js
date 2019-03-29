@@ -1,4 +1,4 @@
-// LINT_TAG 8202332B7C63DA8CE15F12021055ED01E8F6B6627B30120BAEE106646ED6E887
+// LINT_TAG B30E56D7D1B14F3D965809D05DC3457D5ECD28AB82D3301A6006A1B7100F4533
 'use strict';
 import $log from 'hlog';
 import GtTypeController from '../gtType.controller'
@@ -14,17 +14,16 @@ class GtTypeActivationController extends GtTypeController {
         this.userData = this.dataService.getUser().getUserData();
         this.vari = this.dataService.returnLanguage();
         this.domain.gttypelistGridData
-        //this.manageScreenAccess();
+        this.manageScreenAccess();
 
         let self = this;
         if (this.domain.currentSelectedRecord){// && this.domain.recordEdited == false) {
-            this.record = angular.copy(this.domain.currentSelectedRecord);
-            this.record.sendProgramNotification=this.domain.currentSelectedRecord.sendProgramNotification="T"?true:false;
-            this.record.autoSequenceToolnumbers=this.domain.currentSelectedRecord.autoSequenceToolnumbers="T"?true:false;
-            this.record.forceAutoSequenceUse=this.domain.currentSelectedRecord.forceAutoSequenceUse="T"?true:false;
             //this.record.priority = (this.domain.currentSelectedRecord.priority).toString();
             //this.record.isDefault = this.domain.currentSelectedRecord.isDefault;
-            
+            // this.record = angular.copy(this.domain.currentSelectedRecord);
+            // this.record.sendProgramNotification=this.domain.currentSelectedRecord.sendProgramNotification="T"?true:false;
+            // this.record.autoSequenceToolnumbers=this.domain.currentSelectedRecord.autoSequenceToolnumbers="T"?true:false;
+            // this.record.forceAutoSequenceUse=this.domain.currentSelectedRecord.forceAutoSequenceUse="T"?true:false;
             // if (this.domain.currentSelectedRecord.isDefault == "T")
             //     this.record.isDefault = this.domain.currentSelectedRecord.isDefault == "T" ? true : false;
             // else
@@ -32,18 +31,6 @@ class GtTypeActivationController extends GtTypeController {
         }
         $scope.$on( 'LANGUAGE_READY', function () {
             self.vari = self.dataService.returnLanguage();
-        } );
-
-        $scope.$on( 'RECORD_CHANGED', function ( event, arg ) {
-            self.manageScreenAccess();
-        } );
-
-        $scope.$on( 'CANCEL_DATA', function ( event, arg ) {
-            self.manageScreenAccess();
-        } );
-
-        $scope.$on( 'SAVE_DATA', function ( event, arg ) {
-            self.manageScreenAccess();
         } );
 
         $scope.$on( 'tip:logout', () => {
@@ -60,12 +47,13 @@ class GtTypeActivationController extends GtTypeController {
             }
         } );
     }
-    // manageScreenAccess(){
-    //     this.screenIsViewOnly= false;
-    //     if(this.isNcTypeModuleViewOnly()){
-    //         this.screenIsViewOnly = true;
-    //     }
-    // }
+
+    manageScreenAccess(){
+        // this.screenIsViewOnly= false;
+        // if(this.isNcTypeModuleViewOnly()){
+        //     this.screenIsViewOnly = true;
+        // }
+    }
 }
 
 

@@ -1,4 +1,4 @@
-// LINT_TAG 9B692EF89BF76BA00C737D64858EB184DC4433057FAE91AF7C1DA29AD9A16970
+// LINT_TAG 3308E7BEE2ABF58D0B505ADE1D7CD1A17D2F5D9FD3EB9A8504D323F6CE97668A
 'use strict';
 import $log from 'hlog';
 import AuditProcessController from '../auditProcess.controller';
@@ -9,8 +9,8 @@ import { openReassignModal } from '../../common/reassigneeFindForm/reassigneeFin
 import { openZoomMemoForm } from '../../common/zoomMemoForm/zoomMemoForm.controller';
 
 class AuditResultController extends AuditProcessController {
-    constructor(auditResultService, dataService, $state, auditprocessdomain, $stateParams, $q, $scope, $compile, $timeout, amTypeDomain) {
-        super('auditResult', dataService, auditprocessdomain, auditResultService, $state, $stateParams, $q, $scope, $timeout);
+    constructor(auditResultService, dataService, $state, auditprocessdomain, $stateParams, $q, $scope, $compile, $timeout, amTypeDomain, messageDialogBoxService) {
+        super('auditResult', dataService, auditprocessdomain, auditResultService, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService);
 
         this.gridContainer = this.enums.AUDIT_RESULT_GRID_CONTAINER;
         this.generatingCaSelectListGridContainer = 'generatingCaSelectListGridContainer';
@@ -438,6 +438,7 @@ class AuditResultController extends AuditProcessController {
                 bindValue: "auditorsRemarks",
                 attachmentSettingsName: "auditorsRemarksAttachSettings",
                 attachmentSaveEventName: "saveAuditorRemarksAttachments",
+                ngChangeEventName: "recChanged",
                 zoomMemoEventName: "openZoomMemoForm"
             }, {
                 id: 6,
@@ -618,22 +619,26 @@ class AuditResultController extends AuditProcessController {
             }
         });
     }
+
     assingViewDataSources(criticalView, standardView, adminDrawerView) {
         this.assignUILayoutDataSources(criticalView);
         this.assignUILayoutDataSources(standardView);
         this.assignUILayoutDataSources(adminDrawerView);
     }
+
     saveResultAttachments(attachmentGrp) {
         this.resultAttachSettings.attachmentGrp = attachmentGrp;
         //Mark criteria row as updated so it saves.
         //Get editing row and update a value?
         this.uiDataSource.attachmentUpdated = true;
     }
+
     saveAuditorRemarksAttachments(attachmentGrp) {
         this.auditorsRemarksAttachSettings.attachmentGrp = attachmentGrp;
         //Save the audit record.
         this.saveAudit();
     }
+
     saveAudit(cleanup) {
         //Save grid row
         // let selectedRows = gridGetSelectedRowKeys(this.gridContainer);
@@ -681,7 +686,9 @@ class AuditResultController extends AuditProcessController {
                 }
 
                 if (self2.auditorsRemarksText != self2.uiDataSource.auditorsRemarks) {
+                    //TODO need to be able to handle change to empty comments
                     params.auditRemarksText = self2.uiDataSource.auditorsRemarks;
+                    params.memoChanged = true;
                     if (cleanup) {
                         self2.auditResultService.saveAuditRecordAndCleanup(params, cleanup);
                     } else {
@@ -690,6 +697,7 @@ class AuditResultController extends AuditProcessController {
                                 self2.warningMessage = data.message;
                                 angular.element('#warningMess').modal('show');
                             }
+                            self2.clearRecordChanged();
                         });
                     }
                 } else {
@@ -876,6 +884,7 @@ class AuditResultController extends AuditProcessController {
         this.uiDataSource.pcntMaxWeighted = auditRecord.pcntMaxWeighted;
         this.uiDataSource.totalPassed = auditRecord.totalPassed;
         this.uiDataSource.totalFailed = auditRecord.totalFailed;
+        this.clearRecordChanged();
     }
 
     getCriteriaSectionMemoText(rowData) {
@@ -1778,6 +1787,9 @@ class AuditResultController extends AuditProcessController {
     }
 
     canMarkApproved() {
+        if(!this.auditCriteriaAndDetails || !this.auditCriteriaAndDetails.amType || !this.domain.amPwadmin || !this.params) {
+            return false;
+        }
         let amType = this.auditCriteriaAndDetails.amType;
         if (this.params.auditStatus != 'S' || amType.reqApprovalBeforeComplete != 'T' || this.domain.amPwadmin.allowAuditApprove != 'T' || this.params.auditApproved == 'T') {
             return false;
@@ -1823,6 +1835,10 @@ class AuditResultController extends AuditProcessController {
         req.businessUnit = this.params.businessUnit;
         req.auditApproved = 'F';
         this.updateApproved(req);
+    }
+
+    recChanged() {
+        this.markRecordChanged();
     }
 }
 

@@ -1,4 +1,4 @@
-// LINT_TAG 7D78B9C51D9A894989B712AB4C776A8180931855A4EE318DEB4EBED35734AACE
+// LINT_TAG C4E84048D7F38848C5EA84257988AEADBED61DC3F36F094BAB441F8BD1B72E31
 'use strict';
 import $log from 'hlog';
 
@@ -7,12 +7,7 @@ class gtTypeListService {
         this.dataService = dataService;
     }
 
-    getGTTypeList () {
-        let userData = this.dataService.getUser().getUserData();
-        let request = {
-            //"businessUnit": userData.businessUnit
-            "businessUnit": "ORA"
-        };
+    getGTTypeList (request) {
         return this.dataService.getGTTypeList( request ).then( result => result.data );
     }
 
