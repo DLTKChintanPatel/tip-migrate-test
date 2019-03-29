@@ -1,4 +1,4 @@
-// LINT_TAG 47DE9BEFE0F92A381F572E904D505FED4127BB04A27B43EF10E2E8900F9E2356
+// LINT_TAG 3D02AF6F32D83630D43C10B16E2648C9121B8D850C5B360F210F246E34E665DB
 'use strict';
 import $log from 'hlog';
 import AuditProcessController from '../auditProcess.controller';
@@ -371,6 +371,16 @@ class AuditResultController extends AuditProcessController {
         this.gridConfigForAuditToCaList.columns = this.auditResultService.getAuditToCaListGridColumns(this.vari[0], this.$scope, this.$compile);
         this.gridConfigForAuditToCaList.stateStoring = initGridStateStoring(this, this.auditToCaListGridContainer, this.auditToCaListGeneraicName);
         this.gridConfigForAuditToCaList.onToolbarPreparing = (e) => getToolBarConfig(e, this, this.auditToCaListGridContainer, this.auditToCaListGeneraicName, this.gridConfigForAuditToCaList, this.vari[0]);
+        this.gridConfigForAuditToCaList.onRowClick = (e) => {
+            let rowData = e.data;
+            if (gridDoubleClick(e)) {
+                let params = {
+                    casn : rowData.casn
+                } 
+                this.$state.go('app.correctiveaction.caidentification', params);
+            }
+        }
+
         this.auditToCaListGridData = this.auditCriteriaAndDetails.caRecordsList
     }
 

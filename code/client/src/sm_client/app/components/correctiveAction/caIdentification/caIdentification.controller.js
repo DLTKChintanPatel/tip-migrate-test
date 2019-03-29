@@ -1,4 +1,4 @@
-// LINT_TAG AD7EB5B8B9D6265EE3D04998054EB2B0DC2AE8D52DE11F504E5CDBD4C3891DF0
+// LINT_TAG 828EBB58CB3EBD80B6F798B8EAD5F6725A21ABF7362A275FBA529557180D38F3
 'use strict';
 import $log from 'hlog';
 import CorrectiveActionController from '../correctiveAction.controller';
@@ -181,7 +181,7 @@ class CaIdentificationController extends CorrectiveActionController {
     }
 
     loadDataBasedOnPreviousState() {
-        if (this.state.previousState.name == "app.auditprocess.auditresult") {
+        if (this.state.previousState.name == "app.auditprocess.auditresult" && !this.stateParams.casn) {    //Do not go inside if we have casn already
             console.log("Generated Ca Info:", this.stateParams);
             super.updateDomainData(this.stateParams.caParams, this.parentScope);
             this.domain.isCAFromAM = true;

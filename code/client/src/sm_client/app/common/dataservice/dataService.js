@@ -1,4 +1,4 @@
-// LINT_TAG A61A1C856D0C8CB1E674EE2A9F38D54FAB9541D8CB551AE6FF5D1DE9E78A4A16
+// LINT_TAG 571ACE8602AC5C2842591A589C19255F835360986CFCF82B3604BCF6E317C1B0
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -1849,6 +1849,10 @@ class DataService {
 
     getCaRecord(params) {
         return this.doPut('ca/get', params);
+    }
+
+    getCorrectRecord(params, hideLoadPanel) {
+        return this.doPut('getCaRecord', params, hideLoadPanel);
     }
 
     saveCaIdentification(params) {
