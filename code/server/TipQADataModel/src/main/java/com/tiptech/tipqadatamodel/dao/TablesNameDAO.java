@@ -1,4 +1,4 @@
-// LINT_TAG BC71CDDEE500BD7AE723D4448A25345BD30C2C4C576BFDC5E7D662022CC51948
+// LINT_TAG 3DD99D8C01AD8AEF20D1EE00035CE82A922D0EECEA4930616D61EB16719C3536
 package com.tiptech.tipqadatamodel.dao;
 
 import com.opencsv.CSVReader;
@@ -332,7 +332,7 @@ public class TablesNameDAO {
                         }
                     } else {
                         switch (columnType) {
-                            case "VARCHAR2": case "NVARCHAR":
+                            case "VARCHAR2": case "NVARCHAR": case "NVARCHAR2":
                                 if (("G_SKILL_LEVEL_OVERRIDE".equals(tableName)) && ("MOD_LINK_FROM".equals(columnName))){
                                     modLinkTable = csvData;                                 
                                 }
