@@ -433,6 +433,7 @@ class GTMasterTestStationController extends GTMasterController {
                 dataField: 'calDueDate',
                 cssClass: 'readonly',
                 allowEditing: false,
+                dataType: 'date',
                 caption: lang.DATE_NEXT_CALIBRATION_DUE
             },
             {

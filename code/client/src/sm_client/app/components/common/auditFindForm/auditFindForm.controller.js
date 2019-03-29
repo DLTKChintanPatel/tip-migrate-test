@@ -163,16 +163,19 @@ class AuditFindFormController {
             {
                 alignment: 'center',
                 dataField: 'dateStarted',
+                dataType: 'date',
                 caption: lang.DATE_STARTED
             },
             {
                 alignment: 'center',
                 dataField: 'dateCompleted',
+                dataType: 'date',
                 caption: lang.DATE_COMPLETED
             },
             {
                 alignment: 'center',
                 dataField: 'dateModified',
+                dataType: 'date',
                 caption: lang.DATE_MODIFIED
             },
             {

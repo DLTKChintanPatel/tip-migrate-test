@@ -276,6 +276,7 @@ class GTMasterStandardToolNumberRelationController extends GTMasterController {
                 dataField: 'calDueDate',
                 cssClass: 'readonly',
                 allowEditing: false,
+                dataType: 'date',
                 caption: lang.DATE_NEXT_CALIBRATION_DUE
             },
             {
@@ -332,6 +333,7 @@ class GTMasterStandardToolNumberRelationController extends GTMasterController {
                 dataField: 'statusCodeDate',
                 cssClass: 'readonly',
                 allowEditing: false,
+                dataType: 'date',
                 caption: lang.DATE_REVISED
             },
             {
@@ -416,6 +418,7 @@ class GTMasterStandardToolNumberRelationController extends GTMasterController {
                 dataField: 'recalcCalStatusDate',
                 cssClass: 'readonly',
                 allowEditing: false,
+                dataType: 'date',
                 caption: lang.DATE_STATUS_REVISED
             },
             {
@@ -463,6 +466,7 @@ class GTMasterStandardToolNumberRelationController extends GTMasterController {
                 dataField: 'lastCalDate',
                 cssClass: 'readonly',
                 allowEditing: false,
+                dataType: 'date',
                 caption: lang.DATE_LAST_CALIBRATED
             },
             {

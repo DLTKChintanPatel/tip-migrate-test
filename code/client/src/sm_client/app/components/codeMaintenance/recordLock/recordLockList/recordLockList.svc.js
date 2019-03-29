@@ -27,6 +27,7 @@ class RecordLockListService {
             {
                 alignment: 'center',
                 dataField: 'lockDateValue',
+                dataType: 'date',
                 caption: lang.DATE_LOCKED
             },
             {

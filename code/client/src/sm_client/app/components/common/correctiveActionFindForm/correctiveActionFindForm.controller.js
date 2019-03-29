@@ -201,16 +201,19 @@ class CorrectiveActionFindFormController{
             {
                 alignment: 'center',
                 dataField: 'dateCreated',
+                dataType: 'date',
                 caption: lang.DATE_CREATED
             },
             {
                 alignment: 'center',
                 dataField: 'dateClosed',
+                dataType: 'date',
                 caption: lang.DATE_CLOSED
             },
             {
                 alignment: 'center',
                 dataField: 'dateModified',
+                dataType: 'date',
                 caption: lang.DATE_MODIFIED
             },
             {
