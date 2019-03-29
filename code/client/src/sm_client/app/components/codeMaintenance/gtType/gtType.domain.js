@@ -1,4 +1,4 @@
-// LINT_TAG 1B4D75B0DDB9B66C38604F19352304CC10E70292B5799E3FCF3E75A431C40B54
+// LINT_TAG 70FE880C3000A2BB4C02249C68349D66D28C063B368B0C7C9EB025294E29C7A4
 'use strict';
 import $log from 'hlog';
 import Enums from '../../common/enums';
@@ -15,7 +15,6 @@ class gtTypeDomain{
         this.gtTypeHist = {};
         this.gtTypeNameList = [];
         this.edited = false;
-        this.saveDataDisable = true;
         this.dispositionCodeList = [];
         this.processReportList = [];
         this.causeCodeList = [];
@@ -407,7 +406,7 @@ class gtTypeDomain{
     }
     
     resetGTType(){
-        if(this.originalGTType.typeCode != null){
+        if(this.originalGTType.gtype != null){
             this.gtType = angular.copy(this.originalGTType);
         }else{
             this.gtType = {
@@ -423,6 +422,10 @@ class gtTypeDomain{
     setEditedGTType(param, value){
         this.editedGTType[param] = value;
         this.edited = true;
+        this.saveDataDisable = false;
+    }
+
+    setRecordEdited(){
         this.saveDataDisable = false;
     }
 
