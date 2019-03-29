@@ -1,4 +1,4 @@
-// LINT_TAG C2B6D6C7AFAE980E589CB28E0AC06D345E137CE842BD62D4F3AA30D98255D542
+// LINT_TAG E006F177FA21EBFCDE8AC6E122DFF9CBF943AB3936798C1CB35C08267605C4DE
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -433,6 +433,7 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
                     this.validationData = this.domain.currentSelectedRICriteria;
                     checkSkillValidation(self, params);
                 }
+                this.loadInspectionData();
             }
             //  else {
             //     this.domain.currentSelectedRICriteria = this.domain.RICriteriaListData[this.domain.currentRICriteriaIndex];

@@ -126,19 +126,15 @@ class SkillValidationController{
             }
             else{
                 this.skillValidationGridData = data.data.skillList;
-                if(this.skillValidationGridData.length > 0){
-                    let hasSkill = true;
-                    for(let i = 0; i< this.skillValidationGridData.length; i++) {
-                        if(hasSkill && this.skillValidationGridData[i].skillCurrent == 'No') {
-                            hasSkill = false;
-                        }
+                let lacksSkill = false;
+                for(let skill of this.skillValidationGridData) {
+                    if(skill.skillCurrent == 'No') {
+                        lacksSkill = true;
+                        break;
                     }
-                    if(!hasSkill) {
-                        angular.element("#skillLevelModal").modal("show");
-                    } else {
-                        parentScope.skillValidationDone(true);
-                        angular.element("#skillLevelModal").modal("hide");
-                    }
+                }
+                if(lacksSkill){
+                    angular.element("#skillLevelModal").modal("show");
                 } else {
                     parentScope.skillValidationDone(true);
                     angular.element("#skillLevelModal").modal("hide");
