@@ -1,4 +1,4 @@
-// LINT_TAG FAEA9BC8D06202C15529E28C3D202EDF2002F656FCFB9E8E91C1BCF10B091319
+// LINT_TAG CA0B3C55BEE98598550462FE6A8F184C8ED5AA45D9282BA13667C7611A56BAD2
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -126,7 +126,14 @@ class SkillValidationController{
             }
             else{
                 this.skillValidationGridData = data.data.skillList;
-                if(this.skillValidationGridData.length > 0){
+                let lacksSkill = false;
+                for(let skill of this.skillValidationGridData) {
+                    if(skill.skillCurrent == 'No') {
+                        lacksSkill = true;
+                        break;
+                    }
+                }
+                if(lacksSkill){
                     angular.element("#skillLevelModal").modal("show");
                 } else {
                     parentScope.skillValidationDone(true);
