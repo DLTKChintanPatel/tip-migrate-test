@@ -559,6 +559,7 @@ public class RiCriteriaDAO extends BaseDAO{
             "WHERE RI_RESULT.BUSINESS_UNIT IN (:businessUnit) \n" +
             "AND RI_RESULT.RI_RESULT_PK = :risn \n" +
             "AND RI_RESULT.SKILL_LEVEL IS NOT NULL \n " +
+            "AND RI_RESULT.SKILL_LEVEL <> '' \n " +
             "AND RI_RESULT.CRIT_CODE  = :critCode ");
         Session session = sessionFactory.getCurrentSession();
         SQLQuery query = session.createSQLQuery(sql.toString());
