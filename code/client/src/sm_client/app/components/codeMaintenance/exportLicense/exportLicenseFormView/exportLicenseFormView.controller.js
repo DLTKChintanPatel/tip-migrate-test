@@ -401,7 +401,7 @@ class ExportLicenseFormViewController extends ExportLicenseController {
             {
                 alignment: 'center',
                 dataField: 'dateModified',
-                dateType: 'date',
+                dataType: 'date',
                 caption: lang.DATE_REVISED,
                 allowEditing: false,
                 calculateCellValue: data => this.dataService.dateToFrmtDateDetailed(data.dateModified)

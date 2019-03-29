@@ -106,11 +106,8 @@ class WarehousePartNumberService {
             {
                 alignment: 'center',
                 dataField: 'dateModified',
-                caption: lang.DATE_REVISED,
-                calculateCellValue: (data) => {
-                    let cellValue = this.dateToFrmtDateDetailed(data.dateModified);
-                    return cellValue;
-                },
+                dataType: 'date',
+                caption: lang.DATE_REVISED
             }
         ]
         return columns;

@@ -1,4 +1,4 @@
-// LINT_TAG 4537402152923FD8CA5D2AB3A905662BA241431961270A99ED0A7CAB2A30CE8D
+// LINT_TAG CA0E549D2830EE7EC72FE40640474DC75CE383B6FA658225175AC0914AEA8DF3
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -24,6 +24,8 @@ class AmSpecificCriteriaController extends ComponentController {
         if ( !this.vari ) {
             this.initLanguage( $timeout );
         }
+
+        this.domain.accessType = this.userData.menuAccessMap.AMfrmAmCriteria389.accessType;
     }
 
     isReviewApprovalEnabled () {
@@ -70,13 +72,12 @@ class AmSpecificCriteriaController extends ComponentController {
 
     updateHeaderInfo ( critRecord ) {
         this.domain.headerData.critCode = critRecord ? critRecord.critCode : "";
-        this.domain.headerData.critStatus = critRecord ? critRecord.critStatus : "";
         this.domain.headerData.businessUnit = critRecord ? critRecord.businessUnit : "";
         this.domain.headerData.auditType = critRecord ? critRecord.auditType : "";
         this.domain.headerData.location = critRecord ? critRecord.location : "";
         this.domain.headerData.siteCode = critRecord ? critRecord.siteCode : "";
         this.domain.headerData.partNumber = critRecord ? critRecord.partNumber : "";
-        this.domain.headerData.auditType = supplier ? critRecord.supplier : "";
+        this.domain.headerData.supplier = critRecord ? critRecord.supplier : "";
 
     }
 
@@ -569,6 +570,27 @@ class AmSpecificCriteriaController extends ComponentController {
         if(row){
             this.domain.headerData.supplier = row.supplierNumber;
         }
+    }
+
+    validateSupplier() {
+        if(this.domain.recordCreationInProcess) {
+            this.validateSupplierAndGetSiteCodes();
+        }
+    }
+
+    validateSupplierAndGetSiteCodes() {
+        let params = {
+            "businessUnit": this.userData.businessUnit,
+            "supplier": this.domain.headerData.supplier
+        };
+        let self = this;
+        this.dataService.getSupplierName(params).then(data => {
+            $log.info("getSupplierName result: ", data);
+            self.domain.siteCodeList = data.data.siteCodeList ? data.data.siteCodeList : [];
+            if (self.domain.siteCodeList && self.domain.headerData.siteCode && self.domain.siteCodeList.indexOf(self.domain.headerData.siteCode) < 0) {
+                self.domain.headerData.siteCode = "";
+            }
+        });
     }
 
     showInfoDrilldownFrom(fieldData, caption, type) {

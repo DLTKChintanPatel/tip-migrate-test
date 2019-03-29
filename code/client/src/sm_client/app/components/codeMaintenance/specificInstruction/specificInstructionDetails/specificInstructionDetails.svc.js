@@ -56,10 +56,8 @@ class SpecificInstructionDetailsService {
             {            
                 alignment: 'center',
                 dataField: 'dateModified',
-                caption: lang.DATE_REVISED,
-                calculateCellValue: function (data) {
-                    return self.dateToFrmtDate(data.dateModified);
-                }
+                dataType: 'date',
+                caption: lang.DATE_REVISED
             },
             {            
                 alignment: 'center',
