@@ -335,6 +335,7 @@ import com.tiptech.tipqaservices.dto.ValudateIpTypeResponseDTO;
 import com.tiptech.tipqaservices.service.CommonCodeMaintService;
 import com.tiptech.tipqaservices.service.FactoryService;
 import com.tiptech.tipqadatamodel.aspect.Loggable;
+import com.tiptech.tipqadatamodel.dto.GTMasterMassUpdateRequestDTO;
 import java.util.ArrayList;
 import java.util.List;
 import org.apache.logging.log4j.LogManager;
@@ -2712,6 +2713,21 @@ public class CommonCodeMaintController {
             response.setMessage(e.getMessage());
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }
+        return response;
+    }
+    
+    @RequestMapping(value = "/massUpdateGtMaster", method = RequestMethod.PUT)
+    BaseDTO massUpdateAcIdsBum(@RequestBody GTMasterMassUpdateRequestDTO request) {
+        BaseDTO response = null;
+        try {
+            commonCodeMaintService.massUpdateGtMaster(request);
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new BaseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+
         return response;
     }
 

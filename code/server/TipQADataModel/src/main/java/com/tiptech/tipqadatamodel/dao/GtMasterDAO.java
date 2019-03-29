@@ -10,6 +10,7 @@ import com.tiptech.tipqadatamodel.domain.GtMaster;
 import com.tiptech.tipqadatamodel.domain.GtMasterHist;
 import com.tiptech.tipqadatamodel.dto.CustomDataDTO;
 import com.tiptech.tipqadatamodel.dto.FindFormAssetNumberRequestDTO;
+import com.tiptech.tipqadatamodel.dto.GTMasterMassUpdateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GtMasterDTO;
 import com.tiptech.tipqadatamodel.dto.GtMasterRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GtTransactionInByEmployeeRequestDTO;
@@ -32,7 +33,9 @@ import org.hibernate.Criteria;
 import org.hibernate.Session;
 import org.hibernate.Transaction;
 import org.hibernate.criterion.Restrictions;
+import static org.hibernate.criterion.Restrictions.isNull;
 import org.hibernate.query.NativeQuery;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -43,6 +46,9 @@ import org.springframework.transaction.annotation.Transactional;
 @Repository("GtMasterDAO")
 @Transactional
 public class GtMasterDAO extends BaseDAO {
+    
+    @Autowired
+    private GtMasterDAO gtMasterDAO;
     
     final static Logger logger = LogManager.getLogger(GtMasterDAO.class);
    
@@ -299,6 +305,73 @@ public class GtMasterDAO extends BaseDAO {
     public void saveOrUpdateGtMaster(GtMaster gtMaster, boolean isNewRecord) {
         Session session = sessionFactory.getCurrentSession();
         saveOrUpdateGtMaster(session, gtMaster, isNewRecord);
+    }
+    
+    public boolean massUpdateGtMaster(GTMasterMassUpdateRequestDTO request, String revisedBy) throws Exception {
+        boolean isSuccess = false;
+        Session session = sessionFactory.openSession();
+        Transaction transaction = null;
+        try {
+            transaction = session.beginTransaction();
+            List<GtMaster> selectedGtMasters = request.getSelectedGtMasters();
+            for (GtMaster gtMaster : selectedGtMasters) {
+                GtMaster gtMasterData = gtMaster = gtMasterDAO.getGtMaster(gtMaster.getBusinessUnit(), gtMaster.getToolNum());
+                
+                if(request.isOwningContractClean()){
+                    gtMasterData.setOwningContract("");
+                }else if(!StringHelper.isNullorEmpty(request.getOwningContract())) {
+                    gtMasterData.setOwningContract(request.getOwningContract());
+                }
+                if(request.isContractAuthDocClean()){
+                    gtMasterData.setContractAuthDoc("");
+                }else if(!StringHelper.isNullorEmpty(request.getContractAuthDoc())) {
+                    gtMasterData.setContractAuthDoc(request.getContractAuthDoc());
+                }
+                if(request.isDateAuthDocClean()){
+                    gtMasterData.setContractAuthDate(null);
+                }else if(request.getContractAuthDate() != null) {
+                    gtMasterData.setContractAuthDate(request.getContractAuthDate());
+                }
+                if(request.isCustomerClean()){
+                    gtMasterData.setOwningOrganization("");
+                }else if(!StringHelper.isNullorEmpty(request.getOwningOrganization())){
+                    gtMasterData.setOwningOrganization(request.getOwningOrganization());
+                }
+                if(request.isStockRoomLocationClean()){
+                    gtMasterData.setLocation("");
+                }else if(!StringHelper.isNullorEmpty(request.getLocation())) {
+                    gtMasterData.setLocation(request.getLocation());
+                }
+                if(request.isPartNumClean()){
+                    gtMasterData.setPartNumber("");
+                }else if(!StringHelper.isNullorEmpty(request.getPartNumber())){
+                    gtMasterData.setPartNumber(request.getPartNumber());
+                }
+                
+
+                gtMasterData.setDateModified(dateUtils.getCurrentDBDate());
+                gtMasterData.setWhoModified(revisedBy);
+                GtMasterHist gtMasterHist = new GtMasterHist();
+                PropertyHelper.copyProperties(gtMasterData, gtMasterHist, PropertyHelper.getNullPropertyNames(gtMasterData));
+                gtMasterHist.setGtMasterHistPk(0);
+
+                session.update(gtMasterData);
+                session.save(gtMasterHist);
+            }
+
+            transaction.commit();
+            session.close();
+            isSuccess = true;
+        } catch (Exception e) {
+            if (transaction != null) {
+                transaction.rollback();
+            }
+            session.close();
+            isSuccess = false;
+            throw e;
+        }
+
+        return isSuccess;
     }
 
     public void saveOrUpdateGtMaster(Session session, GtMaster gtMaster, boolean isNewRecord) {

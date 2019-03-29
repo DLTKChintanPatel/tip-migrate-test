@@ -286,6 +286,7 @@ import com.tiptech.tipqadatamodel.dto.GAqlSampleDTO;
 import com.tiptech.tipqadatamodel.dto.GSampleLettersDTO;
 import com.tiptech.tipqadatamodel.dto.GSampleLevelsDTO;
 import com.tiptech.tipqadatamodel.dto.GSamplePlansDTO;
+import com.tiptech.tipqadatamodel.dto.GTMasterMassUpdateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GTransactLogRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GetInspToLotQtyListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GetInspToLotQtyListResponseDTO;
@@ -3838,6 +3839,10 @@ public class CommonCodeMaintService {
         response.setGtInventory(gtInventory);
         return response;
 
+    }
+    
+    public void massUpdateGtMaster(GTMasterMassUpdateRequestDTO request) throws Exception {
+        gtMasterDAO.massUpdateGtMaster(request, userInfo.getLoginId());
     }
 
     public GtToolUseResponseListDTO getInTransactions(GtToolUseRequestDTO req) {
