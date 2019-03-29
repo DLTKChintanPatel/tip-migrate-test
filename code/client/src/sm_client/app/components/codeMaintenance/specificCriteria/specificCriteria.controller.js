@@ -894,6 +894,7 @@ class SpecificCriteriaController extends ComponentController {
            {
                alignment: 'center',
                dataField: 'critDate',
+               dataType: 'date',
                caption: lang.DATE_REVISED,
                visible: false,
            },

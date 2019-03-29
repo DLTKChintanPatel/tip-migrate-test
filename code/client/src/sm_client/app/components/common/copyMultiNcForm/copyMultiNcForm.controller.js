@@ -1391,6 +1391,7 @@ class CopyMultiNcFormController {
             {
                 "alignment": 'center',
                 "dataField": 'ncDateCreat',
+                "dataType": 'date',
                 "caption": lang.DATE_CREATED,
                 "allowExporting": false
             },

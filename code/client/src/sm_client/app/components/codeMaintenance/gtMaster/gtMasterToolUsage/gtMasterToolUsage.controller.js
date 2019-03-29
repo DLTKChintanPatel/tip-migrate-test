@@ -117,6 +117,7 @@ class GTMasterToolUsageController extends GTMasterController {
             {
                 alignment: 'center',
                 dataField: 'dateUsed',
+                dataType: 'date',
                 caption: lang.DATE_TOOL_USED
             },
             {

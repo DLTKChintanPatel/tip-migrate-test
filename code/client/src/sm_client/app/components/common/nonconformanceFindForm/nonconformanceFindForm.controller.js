@@ -160,16 +160,19 @@ class NonconformanceFindFormController{
             {
                 alignment: 'center',
                 dataField: 'ncDateCreat',
+                dataType: 'date',
                 caption: lang.DATE_CREATED,
             },
             {
                 alignment: 'center',
                 dataField: 'ncDateCls',
+                dataType: 'date',
                 caption: lang.DATE_CLOSED,
             },
             {
                 alignment: 'center',
                 dataField: 'dateModified',
+                dataType: 'date',
                 caption: lang.DATE_MODIFIED,
             },
             {

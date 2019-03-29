@@ -155,9 +155,6 @@ class currentBusinessUnitService {
                 alignment: 'center',
                 dataField: 'dateRevised',
                 caption: lang.DATE_REVISED,
-                calculateCellValue: function (data) {
-                    return self.dateToFrmtDate(data.dateRevised);
-                },
                 dataType : 'date'
             },
             {            

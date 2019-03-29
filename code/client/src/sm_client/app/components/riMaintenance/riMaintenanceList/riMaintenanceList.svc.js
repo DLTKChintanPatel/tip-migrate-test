@@ -101,10 +101,7 @@ class ReceivingInspectionListService {
                 alignment: 'center',
                 dataField: 'dueDate',
                 caption: lang.DATE_MRP_NEEDED,
-                calculateCellValue: (data) => {
-                    let cellValue = (data) ? this.dateToFrmtDateDetailed(data.dueDate) : '';
-                    return cellValue;
-                },
+                dataType: 'date'
             },
             {
                 alignment: 'center',
@@ -150,10 +147,7 @@ class ReceivingInspectionListService {
                 alignment: 'center',
                 dataField: 'dateInsp',
                 caption: lang.DATE_INSPECTION_STARTED,
-                calculateCellValue: (data) => {
-                    let cellValue = (data) ? this.dateToFrmtDateDetailed(data.dateInsp) : '';
-                    return cellValue;
-                },
+                dataType: 'date'
             },
             {
                 alignment: 'center',
@@ -229,10 +223,7 @@ class ReceivingInspectionListService {
                 alignment: 'center',
                 dataField: 'dateCompleted',
                 caption: lang.DATE_COMPLETED,
-                calculateCellValue: (data) => {
-                    let cellValue = (data) ? this.dateToFrmtDateDetailed(data.dateCompleted) : '';
-                    return cellValue;
-                },
+                dataType: 'date'
             },
             {
                 alignment: 'center',
@@ -263,10 +254,7 @@ class ReceivingInspectionListService {
                 alignment: 'center',
                 dataField: 'dateRec',
                 caption: lang.DATE_RECEIVED,
-                calculateCellValue: (data) => {
-                    let cellValue = (data) ? this.dateToFrmtDateDetailed(data.dateRec) : '';
-                    return cellValue;
-                },
+                dataType: 'date'
             },
             {
                 alignment: 'center',
@@ -307,10 +295,7 @@ class ReceivingInspectionListService {
                 alignment: 'center',
                 dataField: 'srcDateInserted',
                 caption: lang.DATE_SOURCE_INSERTED,
-                calculateCellValue: (data) => {
-                    let cellValue = (data) ? this.dateToFrmtDateDetailed(data.srcDateInserted) : '';
-                    return cellValue;
-                },
+                dataType: 'date'
             },
             {
                 alignment: 'center',
@@ -356,10 +341,7 @@ class ReceivingInspectionListService {
                 alignment: 'center',
                 dataField: 'dateCreated',
                 caption: lang.DATE_CREATED,
-                calculateCellValue: (data) => {
-                    let cellValue = (data) ? this.dateToFrmtDateDetailed(data.dateCreated) : '';
-                    return cellValue;
-                },
+                dataType: 'date'
             },
             {
                 alignment: 'center',

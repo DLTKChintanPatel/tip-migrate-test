@@ -21,6 +21,7 @@ class StandardTextListService {
             {
                 alignment: 'center',
                 dataField: 'dateModifiedText',
+                dataType: 'date',
                 caption: lang.DATE_REVISED
             },
             {

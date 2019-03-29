@@ -147,6 +147,7 @@ class gtTransactionOutToCustomerController extends gtTransactionController {
             {
                 alignment: 'center',
                 dataField: 'category',
+                dataType: 'date',
                 caption: lang.DATE_REVISED
             },
             {
@@ -177,6 +178,7 @@ class gtTransactionOutToCustomerController extends gtTransactionController {
             {
                 alignment: 'center',
                 dataField: 'lastActivityDate',
+                dataType: 'date',
                 caption: lang.DATE_LAST_ACTIVE
             },
             {
@@ -212,6 +214,7 @@ class gtTransactionOutToCustomerController extends gtTransactionController {
             {
                 alignment: 'center',
                 dataField: 'category',
+                dataType: 'date',
                 caption: lang.DATE_LAST_CALIBRATION
             },
             {

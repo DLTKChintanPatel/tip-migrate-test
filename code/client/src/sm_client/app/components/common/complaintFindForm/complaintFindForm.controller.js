@@ -146,20 +146,14 @@ class ComplaintFindFormController {
             {
                 alignment: 'center',
                 dataField: 'chDateCreat',
-                caption: lang.DATE_CREATED,
-                calculateCellValue: (data) => {
-                    let cellValue = (data) ? this.dateToFrmtDateDetailed(data.chDateCreat) : '';
-                    return cellValue;
-                },
+                dataType: 'date',
+                caption: lang.DATE_CREATED
             },
             {
                 alignment: 'center',
                 dataField: 'dateModified',
-                caption: lang.DATE_MODIFIED,
-                calculateCellValue: (data) => {
-                    let cellValue = (data) ? this.dateToFrmtDateDetailed(data.dateModified) : '';
-                    return cellValue;
-                },
+                dataType: 'date',
+                caption: lang.DATE_MODIFIED
             },
         ];
         return this.columns;

@@ -73,11 +73,13 @@ class PersonnelToSkillRelPrompt{
             {
                 alignment: 'center',
                 dataField: 'dateSkillExpires',
+                dataType: 'date',
                 caption: lang.DATE_SKILL_EXPIRES,
             },
             {
                 alignment: 'center',
                 dataField: 'dateExtended',
+                dataType: 'date',
                 caption: lang.DATE_EXTENDED,
             },
             {
@@ -93,6 +95,7 @@ class PersonnelToSkillRelPrompt{
             {
                 alignment: 'center',
                 dataField: 'dateTested',
+                dataType: 'date',
                 caption: lang.DATE_TESTED,
             },
             {

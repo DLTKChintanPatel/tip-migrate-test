@@ -98,6 +98,7 @@ class SkillValidationController{
             {
                 "alignment": 'center',
                 "dataField": 'dateExpired',
+                "dataType": 'date',
                 "caption": lang.DATE_EXPIRED
             }
         ];

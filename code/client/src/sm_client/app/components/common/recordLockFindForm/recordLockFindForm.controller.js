@@ -135,10 +135,8 @@ class RecordLockFindFormController {
             {
                 alignment: 'center',
                 dataField: 'lockDate',
-                caption: lang.DATE_LOCKED,
-                calculateCellValue: function (data) {
-                    return self.dateToFrmtDate(data.lockDate);
-                }
+                dataType: 'date',
+                caption: lang.DATE_LOCKED
             },
             {
                 alignment: 'center',

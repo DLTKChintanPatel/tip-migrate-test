@@ -57,6 +57,7 @@ class TitleOccupationDetailsService {
             {
                 alignment: 'center',
                 dataField: 'dateModified',
+                dataType: 'date',
                 caption: lang.DATE_REVISED,
                 calculateCellValue: function (data) {
                     return self.dateToFrmtDate(data.dateModified);
