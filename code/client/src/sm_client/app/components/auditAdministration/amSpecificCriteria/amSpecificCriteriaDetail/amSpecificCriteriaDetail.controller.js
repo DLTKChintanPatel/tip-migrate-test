@@ -1,4 +1,4 @@
-// LINT_TAG 8F9C8F585B76E0A5956B989FB631E1889A6DBE2194AEF763293D7C2B83A3393E
+// LINT_TAG 5FB5DDD4D5A114251F94BA3196FFB7AABB04FAB193438B1FED9B5A74C6EDAF65
 'use strict';
 import $log from 'hlog';
 import AmSpecificCriteriaController from '../amSpecificCriteria.controller';
@@ -12,7 +12,6 @@ class AmSpecificCriteriaListController extends AmSpecificCriteriaController {
         this.scope = $scope;
         this.location = $location;
         this.fromState = $stateParams.fromState;
-        this.amspecificcriteriadomain = amspecificcriteriadomain;
         this.amSpecificCriteriaDetailService = amSpecificCriteriaDetailService;
         this.parentScope = $scope.$parent.$parent.vm;
         this.dataService = dataService;
@@ -56,15 +55,15 @@ class AmSpecificCriteriaListController extends AmSpecificCriteriaController {
         this.initAttachmentBars();
         this.loadDescriptionListsData().then( ()=>{
             this.isDataModified = false;
-            if(this.amspecificcriteriadomain.doCreateNew) {
+            if(this.domain.doCreateNew) {
                 this.createNewCrit();
             } else {
                 this.loadDataOnScreen();    
             }
         } );
 
-        this.amspecificcriteriadomain.createNewDisable = false;
-        this.amspecificcriteriadomain.deleteDisable = false;
+        this.domain.createNewDisable = false;
+        this.domain.deleteDisable = false;
         this.updateButtons();
     }
 
@@ -102,7 +101,7 @@ class AmSpecificCriteriaListController extends AmSpecificCriteriaController {
     loadDataOnScreen () {
         let self = this;
         this.dataLoading = true;
-        this.critRecord = this.amspecificcriteriadomain.modifiedCritRecord ? angular.copy( this.amspecificcriteriadomain.modifiedCritRecord ) : angular.copy( this.amspecificcriteriadomain.selectedListRow );
+        this.critRecord = this.domain.modifiedCritRecord ? angular.copy( this.domain.modifiedCritRecord ) : angular.copy( this.domain.selectedListRow );
         if ( this.critRecord ) {
             this.critDate = this.frmtDateToDate( this.critRecord.critDate );
             this.critRecord.minScore = this.convertToDecimalPlaces( this.critRecord.minScore );
@@ -113,7 +112,7 @@ class AmSpecificCriteriaListController extends AmSpecificCriteriaController {
             this.updateHeaderInfo( this.critRecord );
             this.loadInstructionMemoText();
         } else {
-            this.amspecificcriteriadomain.deleteDisable = true;
+            this.domain.deleteDisable = true;
             this.updateHeaderInfo();
         }
         this.manageScreenAccess();
@@ -125,21 +124,21 @@ class AmSpecificCriteriaListController extends AmSpecificCriteriaController {
     manageScreenAccess () {
         this.isToolNumberDisable = false;
         this.isScreenReadOnly = false;
-        this.amspecificcriteriadomain.saveDataDisable = this.amspecificcriteriadomain.modifiedCritRecord || this.isDataModified ? false : true;
-        if ( this.amspecificcriteriadomain.accessType != "E" || ( this.critRecord && this.critRecord.businessUnit != this.userData.businessUnit ) ) {
+        this.domain.saveDataDisable = this.domain.modifiedCritRecord || this.isDataModified ? false : true;
+        if ( this.domain.accessType != "E" || ( this.critRecord && this.critRecord.businessUnit != this.userData.businessUnit ) ) {
             this.isScreenReadOnly = true;
             this.dmTemplateAttachmentSettings.isViewOnly = this.isScreenReadOnly;
             this.instructionAttachSettings.isViewOnly = this.isScreenReadOnly;
-            this.amspecificcriteriadomain.deleteDisable = true;
-            if ( this.amspecificcriteriadomain.accessType != "E" ) {
-                this.amspecificcriteriadomain.createNewDisable = true;
+            this.domain.deleteDisable = true;
+            if ( this.domain.accessType != "E" ) {
+                this.domain.createNewDisable = true;
             }
-        } else if ( this.amspecificcriteriadomain.modifiedCritRecord || this.isDataModified ) {
-            this.amspecificcriteriadomain.createNewDisable = true;
-            this.amspecificcriteriadomain.deleteDisable = true;
-        } else if ( this.amspecificcriteriadomain.selectedListRow ) {
-            this.amspecificcriteriadomain.createNewDisable = false;
-            this.amspecificcriteriadomain.deleteDisable = false;
+        } else if ( this.domain.modifiedCritRecord || this.isDataModified ) {
+            this.domain.createNewDisable = true;
+            this.domain.deleteDisable = true;
+        } else if ( this.domain.selectedListRow ) {
+            this.domain.createNewDisable = false;
+            this.domain.deleteDisable = false;
         }
         this.updateButtons();
     }
@@ -186,16 +185,16 @@ class AmSpecificCriteriaListController extends AmSpecificCriteriaController {
             return this.amSpecificCriteriaDetailService.getMemoText( memoTextReqDto )
                 .then( data => {
                     if ( data && data.memoHtml !== null && data.memoHtml !== "" ) {
-                        this.amspecificcriteriadomain.memoText = data.memoHtml;
+                        this.domain.memoText = data.memoHtml;
                     } else {
-                        this.amspecificcriteriadomain.memoText = '';
+                        this.domain.memoText = '';
                     }
                     this.dataLoading = false;
                     deferred.resolve();
                 } );
         } else {
-            this.amspecificcriteriadomain.memoText = '';
-            this.amspecificcriteriadomain.memoTextEdited = false;
+            this.domain.memoText = '';
+            this.domain.memoTextEdited = false;
             deferred.resolve();
         }
 
@@ -248,9 +247,9 @@ class AmSpecificCriteriaListController extends AmSpecificCriteriaController {
             if ( this.isDataModified && !this.isScreenReadOnly ) {
                 // this.assignBooleanFieldToStringProperty();
                 // this.critRecord.dateExpires = this.dateToFrmtDate( this.critRecord.dateExpires );
-                this.amspecificcriteriadomain.modifiedCritRecord = this.critRecord;
+                this.domain.modifiedCritRecord = this.critRecord;
             } else {
-                this.amspecificcriteriadomain.modifiedCritRecord = this.amspecificcriteriadomain.modifiedCritRecord ? this.amspecificcriteriadomain.modifiedCritRecord : null;
+                this.domain.modifiedCritRecord = this.domain.modifiedCritRecord ? this.domain.modifiedCritRecord : null;
             }
         }
     }
@@ -262,19 +261,19 @@ class AmSpecificCriteriaListController extends AmSpecificCriteriaController {
     dataChanged () {
         if ( !this.dataLoading && !this.isScreenReadOnly ) {
             this.isDataModified = true;
-            this.amspecificcriteriadomain.saveDataDisable = false;
-            this.amspecificcriteriadomain.createNewDisable = true;
-            this.amspecificcriteriadomain.deleteDisable = true;
+            this.domain.saveDataDisable = false;
+            this.domain.createNewDisable = true;
+            this.domain.deleteDisable = true;
             this.updateButtons();
         }
     }
 
     createNewCrit () {
-        this.amspecificcriteriadomain.doCreateNew = false;
-        this.amspecificcriteriadomain.recordCreationInProcess = true;
-        this.amspecificcriteriadomain.saveDataDisable = false;
-        this.amspecificcriteriadomain.deleteDisable = true;
-        this.amspecificcriteriadomain.createNewDisable = true;
+        this.domain.doCreateNew = false;
+        this.domain.recordCreationInProcess = true;
+        this.domain.saveDataDisable = false;
+        this.domain.deleteDisable = true;
+        this.domain.createNewDisable = true;
         this.critRecord = {};
         this.critRecord.attachmentGrp = 0;
         this.critRecord.attachmentGrpTemplate = 0;
@@ -291,8 +290,8 @@ class AmSpecificCriteriaListController extends AmSpecificCriteriaController {
         this.updateHeaderInfo( this.critRecord );
         this.updateButtons();
         this.dataChanged();
-        this.amspecificcriteriadomain.memoText = '';
-        this.amspecificcriteriadomain.memoTextEdited = true;
+        this.domain.memoText = '';
+        this.domain.memoTextEdited = true;
     }
 
     convertToDecimalPlaces ( fieldValue ) {
@@ -381,7 +380,7 @@ class AmSpecificCriteriaListController extends AmSpecificCriteriaController {
             case "stateChange":
                 super.cleanup();
                 $log.info( "goingtostate=", super.getGoingToState() );
-                if ( this.checkGoingToStateToSaveModifiedData() && ( this.isDataModified || this.amspecificcriteriadomain.modifiedCritRecord ) ) {
+                if ( this.checkGoingToStateToSaveModifiedData() && ( this.isDataModified || this.domain.modifiedCritRecord ) ) {
                     event.preventDefault();
                     this.warningMessage = this.vari[0].SAVE_DATA_WARNING;
                     angular.element( '#amSpecificCriteriaDetailWarningModal' ).modal( 'show' );

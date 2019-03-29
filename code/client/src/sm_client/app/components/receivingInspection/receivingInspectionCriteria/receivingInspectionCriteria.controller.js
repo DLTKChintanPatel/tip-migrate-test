@@ -1,4 +1,4 @@
-// LINT_TAG E006F177FA21EBFCDE8AC6E122DFF9CBF943AB3936798C1CB35C08267605C4DE
+// LINT_TAG F409B7D714AF77CFFB32B217A2A71CC06B762856F9FDBA4CAF86FD8231ECA19A
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -99,9 +99,9 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
             self.defer.done(data => {
                 if (data == true) {
                     var saveDefer = self.saveMultiRow(rows);
-                    // saveDefer.then(() => {
-                    //     self.loadInspectionData();
-                    // });
+                    saveDefer.then(() => {
+                        self.loadInspectionData();
+                    });
                 }
             });
         });
@@ -543,10 +543,6 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
                     }
                 }
             }
-            this.$timeout(() => {
-                e.component.selectRows(e.row.key, false);
-                // this.$timeout(() => { this.handleSelection(); }, 100);
-            }, 100);
             //had issues with focus after grid was updating
             // e.component.selectRowsByIndexes(this.domain.currentRICriteriaIndex);
             this.criteriaStatusUpdate(e);
@@ -572,6 +568,9 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
                     e.cancel = true;
                 }
             }
+            this.$timeout(() => {
+                e.component.selectRows([e.data], false);
+            }, 100);
             if(e.cancel != true) {
                 if (e.component.hasEditData()) {
                     e.component.saveEditData();
@@ -937,11 +936,6 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
             deferred.resolve([]);
             return deferred;
         }
-
-        let dxdatagrid = getGridInstance(this.RICriteriaGridContainer);
-        if (dxdatagrid.hasEditData()) {
-            dxdatagrid.saveEditData();
-        }
                 
         //rowData = angular.copy(rowData);
         
@@ -1007,11 +1001,13 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
                                 if(result.riCriteriaRecords[i].numResultSn) {
                                     if (this.domain.RICriteriaListData[j].numResultSn == result.riCriteriaRecords[i].numResultSn &&
                                         this.domain.RICriteriaListData[j].businessUnit == result.riCriteriaRecords[i].businessUnit) {
-                                        lodash.merge(this.domain.RICriteriaListData[j], result.riCriteriaRecords[i]);
+                                        this.domain.RICriteriaListData[j].resultMtsn = result.riCriteriaRecords[i].resultMtsn;
+                                        this.domain.RICriteriaListData[j].resultAttachmentGrp = result.riCriteriaRecords[i].resultAttachmentGrp;
                                     }
                                 } else {
                                     if (this.domain.RICriteriaListData[j].riResultPk == result.riCriteriaRecords[i].riResultPk) {
-                                        lodash.merge(this.domain.RICriteriaListData[j], result.riCriteriaRecords[i]);
+                                        this.domain.RICriteriaListData[j].resultMtsn = result.riCriteriaRecords[i].resultMtsn;
+                                        this.domain.RICriteriaListData[j].resultAttachmentGrp = result.riCriteriaRecords[i].resultAttachmentGrp;
                                     }
                                 }
                             }
@@ -1023,7 +1019,7 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
                     }
                 }
                 this.domain.setFlagChange(false);
-                this.resetSaveChecks();
+                // this.resetSaveChecks();
                 deferred.resolve(true);
             }
         });

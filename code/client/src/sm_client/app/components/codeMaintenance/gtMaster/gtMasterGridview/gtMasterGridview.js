@@ -1,4 +1,4 @@
-// LINT_TAG 23A8D62C9E4E702912EDA71B3F879A154A1CCBC4ED376E56CCE598BDC02705C1
+// LINT_TAG F99385A6AEDC85B29837E1C83AFB6CC1DF5540C904833DEE922215304F7B5224
 'use strict';
 import angular from 'angular';
 import 'angular-ui-router';
@@ -6,9 +6,12 @@ import 'angular-sanitize';
 import gtMasterGridViewComponent from './gtMasterGridView.component';
 import gtMasterGridViewService from './gtMasterGridview.svc';
 import queryBuilder from "../../../common/queryBuilder/queryBuilder";
+import ContractFindForm from '../../../common/contractFindForm/contractFindForm';
+import CustomerFindForm from '../../../common/customerFindForm/customerFindForm';
+import partNumberFindForm from '../../../common/partNumberFindForm/partNumberFindForm';
 
 let gtMasterGridView = angular.module('gtMasterGridView', [
-	'ui.router','dx','ngSanitize','app.common', 'grid', queryBuilder.name
+	'ui.router','dx','ngSanitize','app.common', 'grid', queryBuilder.name, ContractFindForm.name, CustomerFindForm.name, partNumberFindForm.name
 ])
     .config(($stateProvider, $urlRouterProvider)=>{
         $urlRouterProvider.otherwise('/');

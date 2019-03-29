@@ -4,9 +4,7 @@
             <div class="col-md-4 col-sm-4">
                 <h4>{{vm.vari[0].SPECIFIC_CRITERIA}}</h4>
             </div>
-            <div class="col-md-4 col-sm-4">
-            </div>
-            <div id="buttonbar" class="col-md-4 col-sm-4">
+            <div id="buttonbar" class="col-md-8 col-sm-8">
                 <button class="btn" title="Beginning" ng-click="vm.firstRecord()" ng-disabled="vm.domain.currentGridResults ? vm.domain.currentCritRecordIndex === 0 : true">
                     <i class="glyphicon glyphicon-step-backward noMargin"></i>
                 </button>
@@ -77,14 +75,15 @@
                 <div class="row">
                     <div class="col-sm-6 form-group has-feedback">
                         <label>{{vm.vari[0].SUPPLIER}}</label>
-                        <input type="text" class="form-control input" ng-model="vm.domain.headerData.supplier" ng-readonly="!vm.domain.recordCreationInProcess" capitalize="true"/>
+                        <input type="text" class="form-control input" ng-model="vm.domain.headerData.supplier" ng-readonly="!vm.domain.recordCreationInProcess" capitalize="true" ng-onblur="vm.validateSupplier();"/>
                         <span ng-click="vm.openSupplierFind()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 66px)" class="form-control-feedback" ng-disabled="!vm.domain.recordCreationInProcess">
                             <i class="fa fa-ellipsis-v"></i>
                         </span>
                     </div>
                     <div class="col-sm-4 form-group has-feedback">
                         <label>{{vm.vari[0].SITE_CODE}}</label>
-                        <input type="text" class="form-control input" ng-model="vm.domain.headerData.siteCode" ng-readonly="!vm.domain.recordCreationInProcess" capitalize="true"/>
+                        <input type="text" class="form-control input" ng-model="vm.domain.headerData.siteCode" readonly capitalize="true" ng-if="!vm.domain.recordCreationInProcess"/>
+                        <select ng-model="vm.domain.headerData.siteCode" class="form-control" ng-options="x for x in vm.domain.siteCodeList" style="width:auto;" ng-if="vm.domain.recordCreationInProcess"></select>
                     </div>
                     <div class="col-sm-2 form-group has-feedback">
                         <label>{{vm.vari[0].BUSINESS_UNIT}}</label>

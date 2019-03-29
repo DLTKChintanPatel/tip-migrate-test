@@ -5950,6 +5950,10 @@ class DataService {
         return this.doPut('gt/saveAndUpdareGtStdUsed', params);
     }
 
+    massUpdateGtMaster(params) {
+        return this.doPut("massUpdateGtMaster", params);
+    }
+
     getDmDocumentHistoryList(params) {
         return this.doPut("dm/getDmDocumentHistoryList", params);
     }
