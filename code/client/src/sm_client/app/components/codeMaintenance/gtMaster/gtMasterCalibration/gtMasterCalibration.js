@@ -1,4 +1,4 @@
-// LINT_TAG 53698011A909DF8F4600A31D0B1AF95DAFD3306186F906B31DAF23A321F09100
+// LINT_TAG 9258F5C3245A2DCFAAD3439D68643A150489266386B6C33143A5C87640098386
 'use strict';
 import angular from 'angular';
 import 'angular-ui-router';
@@ -22,6 +22,6 @@ let gtMasterCalibration = angular.module('gtMasterCalibration', [
             });
     })
 .directive('gtmastercalibration', gtMasterCalibrationComponent)
-.factory('gtmastercalibrationService', gtMasterCalibrationService.factory);
+.factory('gtMasterCalibrationService', gtMasterCalibrationService.factory);
 
 export default gtMasterCalibration;

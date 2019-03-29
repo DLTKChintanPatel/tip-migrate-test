@@ -65,6 +65,7 @@ class OperationToCommonCriteriaService {
             {
                 "alignment":    'center',
                 "dataField":    'dateRevised',
+                "dataType":     'date',
                 "caption":      lang.DATE_REVISED,
                 "allowEditing": false,
                 "cssClass":     'readonly'

@@ -96,6 +96,7 @@ class StandardClosureListController extends StandardClosureController {
             {            
                 alignment: 'center',
                 dataField: 'ndate',
+                dataType: 'date',
                 caption: lang.DATE_REVISED
             },
             {            

@@ -54,9 +54,6 @@ class LoginIdDetailsService {
                 alignment: 'center',
                 dataField: 'dateModified',
                 caption: lang.DATE_REVISED,
-                calculateCellValue: function (data) {
-                    return self.dateToFrmtDate(data.dateModified);
-                },
                 dataType : 'date'
             },
             {            
@@ -185,9 +182,6 @@ class LoginIdDetailsService {
                 alignment: 'center',
                 dataField: 'dateModified',
                 caption: lang.DATE_REVISED,
-                calculateCellValue: function (data) {
-                    return self.dateToFrmtDate(data.dateModified);
-                },
                 dataType : 'date'
             },
             {            

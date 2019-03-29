@@ -170,6 +170,7 @@ class CaTaskPlanTemplateFindFormController{
             {
                 alignment: 'center',
                 dataField: 'dateModified',
+                dataType: 'date',
                 caption: lang.DATE_REVISED
             },
             {

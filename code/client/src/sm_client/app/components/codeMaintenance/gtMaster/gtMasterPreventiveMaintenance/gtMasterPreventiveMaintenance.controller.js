@@ -320,13 +320,13 @@ class GTMasterPreventiveMaintenanceController extends GTMasterController {
             {
                 alignment: 'center',
                 dataField: 'lastPmDate',
-                dateType: 'date',
+                dataType: 'date',
                 caption: lang.DATE_LAST_MAINTAINED
             },
             {
                 alignment: 'center',
                 dataField: 'pmDueDate',
-                dateType: 'date',
+                dataType: 'date',
                 caption: lang.DATE_NEXT_PM_DUE
             },
             {
@@ -341,7 +341,8 @@ class GTMasterPreventiveMaintenanceController extends GTMasterController {
                 dataField: 'dateModified',
                 cssClass: 'readonly',
                 allowEditing: false,
-                caption: lang.DATE_REVISED
+                caption: lang.DATE_REVISED,
+                dataType: 'date',
             },
             {
                 alignment: 'center',
