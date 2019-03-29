@@ -1,10 +1,11 @@
+// LINT_TAG 7988D68E1FBF08183D36ED68114C004C6591436AE5170098BD862D8B33FBFD6C
 'use strict';
 import $log from 'hlog';
 import AuditProcessController from '../auditProcess.controller';
 
 class OfflineAuditController extends AuditProcessController {
-    constructor(offlineAuditService, dataService, $state, auditprocessdomain, $stateParams, $q, $scope, $timeout) {
-        super('offlineAudit', dataService, auditprocessdomain, offlineAuditService, $state, $stateParams, $q, $scope, $timeout);
+    constructor(offlineAuditService, dataService, $state, auditprocessdomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService) {
+        super('offlineAudit', dataService, auditprocessdomain, offlineAuditService, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService);
         this.offlineAuditService = offlineAuditService;
         this.isRecordViewOnly = false;
         this.userData = this.dataService.getUser().getUserData();
@@ -148,12 +149,12 @@ class OfflineAuditController extends AuditProcessController {
                             
                             var openType =indexedDB.open("offlineAudit",1);
 
-                            openType.onsuccess = function(e){
-                                var db = e.target.result;
-                                var tx = db.transaction("offlineAudit", "readwrite");
-                                var store = tx.objectStore("offlineAudit");
+                            openType.onsuccess = function(f){
+                                var db2 = f.target.result;
+                                var tx2 = db2.transaction("offlineAudit", "readwrite");
+                                var store2 = tx2.objectStore("offlineAudit");
 
-                                var DBKeyDelete = store.delete(parseInt(amsn));
+                                var DBKeyDelete = store2.delete(parseInt(amsn));
                                 
                             }
                     });
