@@ -1,4 +1,4 @@
-// LINT_TAG 26BFF08566AAB283215834BC577ACC726A7607CC0CB2116B8A70C5862C038FCE
+// LINT_TAG 138F9B8493738F43BF07B2C509D761820BAE6EBC8A6F14A9A3315803A0A90D00
 'use strict';
 import $log from 'hlog';
 //import MDWorkOrderController from '../mdWorkOrder.controller';
@@ -168,6 +168,10 @@ class WorkOrderController extends MasterDataController {
         if(!this.workOrderData.workOrderType) {
             this.workOrderData.workOrderType = 'P';
         }
+    }
+
+    completeWO(){
+        this.orderCloseValidation(true);
     }
 
     saveRecord() {
@@ -548,7 +552,7 @@ class WorkOrderController extends MasterDataController {
         }
     }
 
-    orderCloseValidation(){
+    orderCloseValidation(completeWorkOrder){
         let params = {
             "orderNum": this.domain.selectedListRow.workOrder,
             "businessUnit": this.domain.selectedListRow.businessUnit
@@ -574,6 +578,9 @@ class WorkOrderController extends MasterDataController {
                         }
                         this.warningMessage = finalMessage;
                         angular.element('#warningMessWorkOrder').modal('show');
+                    }else if(completeWorkOrder && this.woCanClose != "N"){
+                        this.workOrderData.workOrderStatus = "CLS";
+                        this.saveRecord();
                     }
                 }
             });

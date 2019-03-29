@@ -277,7 +277,7 @@
                             <span class="title">{{vm.vari[0].DOCUMENT_MANAGEMENT}}</span>
                         </a>
                     </li>
-                    <li class="nav-item side_Menu" ng-if="vm.userData.licenseInfo.gt && vm.userData.clientModuleList[5].enabled">
+                    <li class="nav-item side_Menu" ng-class="{'ng-hide': vm.userData.restrictSupplier}" ng-if="vm.userData.licenseInfo.gt && vm.userData.clientModuleList[5].enabled">
                         <a ng-click="vm.megaMenu('GT', 'images/icons/gage_tool.png')">
                             <span class="left-menu-icon">
                                 <img src="images/icons/gage_tool.png" title="Gage Tool">

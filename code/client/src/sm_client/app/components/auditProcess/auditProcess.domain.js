@@ -1,4 +1,4 @@
-// LINT_TAG FBFA6C1308B6B9C9DDF746C2C8C9DABDC7C9D381C8F15D7A4AD4923B0490A7FB
+// LINT_TAG 2E3FDC5637F466CB920BC3903A523C2C89B0C8427B5011E0546A06F7E0163986
 'use strict';
 import $log from 'hlog';
 
@@ -17,6 +17,7 @@ class AuditProcessDomain {
         this.query = "";
         this.caRequired = false;
         this.auditCriteriaAndDetails = null;
+        this.recordChanged = false;
     }
 
     dumpToLog(){
