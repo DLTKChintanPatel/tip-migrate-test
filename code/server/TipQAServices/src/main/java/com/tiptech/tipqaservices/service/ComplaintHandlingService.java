@@ -1,4 +1,4 @@
-// LINT_TAG DBC88006D4C1EB46380016B6D49D83444836CA8CF6DAD185106D3A9F425177C
+// LINT_TAG 657D39A9C03ABA915FBE13D858A861D5F7557FB694C5095786E1BF7CA9351D5A
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -697,6 +697,14 @@ public class ComplaintHandlingService {
             BeanUtils.copyProperties(chEvaluationStd, chEvaluationDto);
             chChEvaluationList.add(chEvaluationDto);
         }
+        
+        for (ChEvaluationDTO chEvaluation : chChEvaluationList) {
+            if(chEvaluation.getNcsn() != null && chEvaluation.getNcsn() != 0) {
+                Nonconform ncRecord = nonconformanceDAO.getNonconformance(chEvaluation.getNcsn(), businessUnit);
+                chEvaluation.setNcStatus(ncRecord.getNcStatus());
+            }
+        }
+        
         return chChEvaluationList;
     }
     
@@ -2053,6 +2061,12 @@ public class ComplaintHandlingService {
     public ChSerialEvaluationListResponseDTO getChSerialMasterFromChSerialEvaluation(ChSerialProductDTO req){
         ChSerialEvaluationListResponseDTO response = new ChSerialEvaluationListResponseDTO();
         List<ChSerialEvaluation> chSerialEvaluationList  = complaintHandlingDAO.getChSerialEvaluation(req.getChsn(), req.getChLetter(), req.getBusinessUnit());
+        for (ChSerialEvaluation chEvaluationSerial : chSerialEvaluationList) {
+            if(chEvaluationSerial.getNcsn() != null && chEvaluationSerial.getNcsn() != 0) {
+                Nonconform ncRecord = nonconformanceDAO.getNonconformance(chEvaluationSerial.getNcsn(), chEvaluationSerial.getBusinessUnit());
+                chEvaluationSerial.setNcStatus(ncRecord.getNcStatus());
+            }
+        }
         response.setChSerialEvaluationList(chSerialEvaluationList);
         return response;
     }

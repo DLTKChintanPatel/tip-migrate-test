@@ -1,4 +1,4 @@
-// LINT_TAG B04B1FFF21469198E426CC6C227942A48481ADB31DE43E8885E9D8B933E7D1AD
+// LINT_TAG 39F272AE1D9C8D1147B0B97460EB5E4B187C89CABF5005E313F3920A9204913C
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -117,6 +117,7 @@ import com.tiptech.tipqaservices.service.CorrectiveActionService;
 import com.tiptech.tipqaservices.service.RecordLockingService;
 import com.tiptech.tipqaservices.service.UserService;
 import com.tiptech.tipqadatamodel.aspect.Loggable;
+import com.tiptech.tipqadatamodel.domain.Correct;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.RestController;
 import java.util.List;
@@ -1425,6 +1426,22 @@ public class CorrectiveActionController {
             response = new BaseDTO();
             logger.error(e.getMessage(), e);
             response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "/getCaRecord", method = RequestMethod.PUT)
+    public @ResponseBody
+    Correct getCaRecord(@RequestBody CorrectiveActionRequestDTO req) {
+        Correct response = null;
+        try {
+            if (req != null && req.validate()) {
+                response = correctiveActionService.getCaRecord(req);
+            }
+        } catch (Exception e) {
+            response = new Correct();
+            //System.out.println(req.toString());
+            logger.error(e.getMessage(), e);
         }
         return response;
     }
