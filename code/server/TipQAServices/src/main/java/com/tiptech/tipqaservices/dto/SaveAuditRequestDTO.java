@@ -1,4 +1,4 @@
-// LINT_TAG 5004BA227A61F9E24F282F98A0018B0E1FC5217677210770EE690B18A8CAE327
+// LINT_TAG A841D1A1CAE2767C347805314AABBFCED107DADE524D28574D2DBBD7838B44B
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -20,6 +20,7 @@ public class SaveAuditRequestDTO {
     private long inspMtsn;
     private String auditRemarksText;
     private long attachmentGrp;
+    private boolean memoChanged;
 
     public String getLoginId() {
         return loginId;
@@ -68,6 +69,14 @@ public class SaveAuditRequestDTO {
     public void setAttachmentGrp(long attachmentGrp) {
         this.attachmentGrp = attachmentGrp;
     }
+
+    public boolean isMemoChanged() {
+        return memoChanged;
+    }
+
+    public void setMemoChanged(boolean memoChanged) {
+        this.memoChanged = memoChanged;
+    }
     
     public boolean validate() throws Exception {
         boolean result; //= super.validate(); //To change body of generated methods, choose Tools | Templates.
@@ -84,7 +93,7 @@ public class SaveAuditRequestDTO {
 
     @Override
     public String toString() {
-        return "SaveAuditRequestDTO{" + "loginId=" + loginId + ", businessUnit=" + businessUnit + ", amSn=" + amSn + ", inspMtsn=" + inspMtsn + ", auditRemarksText=" + auditRemarksText + ", attachmentGrp=" + attachmentGrp + '}';
+        return "SaveAuditRequestDTO{" + "loginId=" + loginId + ", businessUnit=" + businessUnit + ", amSn=" + amSn + ", inspMtsn=" + inspMtsn + ", auditRemarksText=" + auditRemarksText + ", attachmentGrp=" + attachmentGrp + ", memoChanged=" + memoChanged + '}';
     }
     
     
