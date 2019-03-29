@@ -1,4 +1,4 @@
-// LINT_TAG 3DD99D8C01AD8AEF20D1EE00035CE82A922D0EECEA4930616D61EB16719C3536
+// LINT_TAG 75FEF36CF05B5B97058C5A91D06B277E5B9CEB2B194FAD60FDC5F0F03E1F00B8
 package com.tiptech.tipqadatamodel.dao;
 
 import com.opencsv.CSVReader;
@@ -61,7 +61,7 @@ public class TablesNameDAO {
             String schemaName = connection.getSchema();
             String catalogName = connection.getCatalog();
             String tableName;
-            logger.debug( "Getting table list - catalogName: " + catalogName + ", schemaName: " + schemaName + " fieldName: " + fieldName );
+            //logger.debug( "Getting table list - catalogName: " + catalogName + ", schemaName: " + schemaName + " fieldName: " + fieldName );
             ResultSet resultSet = databaseMetaData.getTables(catalogName, schemaName, null, new String[]{"TABLE"});
             while (resultSet.next()) {
                 tableList.add(resultSet.getString("TABLE_NAME"));
@@ -90,7 +90,7 @@ public class TablesNameDAO {
         try (Connection conn = sessionImpl.connection()){
             conn.setAutoCommit(false);
             Statement stmt = conn.createStatement();
-            logger.debug( "Getting table data: SELECT * FROM " + tableName + " WHERE " + fieldName + " = '" + fieldValue + "' " );
+//            logger.debug( "Getting table data: SELECT * FROM " + tableName + " WHERE " + fieldName + " = '" + fieldValue + "' " );
             ResultSet rset = stmt.executeQuery("SELECT * FROM " + tableName + " WHERE " + fieldName + " = '" + fieldValue + "' ");
             
             ResultSetMetaData rsmd = rset.getMetaData();
@@ -123,11 +123,11 @@ public class TablesNameDAO {
 
             System.out.println();//to change the line
             fileWriter.append(System.getProperty("line.separator"));
-            logger.debug( "Start writing export data to the csv file." );
+//            logger.debug( "Start writing export data to the csv file." );
             CSVWriter writer = new CSVWriter(fileWriter);
-            int recordNum = 0;
+//            int recordNum = 0;
             while (rset.next()) {
-                recordNum++;
+//                recordNum++;
 
                 String[] arr = new String[rsmd.getColumnCount()];
                 for (int i = 0; i < rsmd.getColumnCount(); i++) {
@@ -165,8 +165,8 @@ public class TablesNameDAO {
 
                 writer.writeNext(arr);
             }
-            logger.debug( "Finished writing export data to the csv file." );
-            logger.debug( recordNum + " records were written to the csv file." );
+//            logger.debug( "Finished writing export data to the csv file." );
+//            logger.debug( recordNum + " records were written to the csv file." );
             
             // closing  connection 
             writer.close();
@@ -218,7 +218,7 @@ public class TablesNameDAO {
             if (numPrimaryKeyFields != 1) {
                 columnWithTrigger = "";
             }
-            logger.debug("columnWithTrigger = " + columnWithTrigger);
+//            logger.debug("columnWithTrigger = " + columnWithTrigger);
             
             parentFieldName = parentTables.get(tableName);
             
@@ -274,16 +274,16 @@ public class TablesNameDAO {
                 oraclePstmt = connection.prepareCall(query);
                 oraclePstmt.registerOutParameter(columnCount + 1, OracleTypes.NUMBER);
             }
-            logger.debug("Query created Successfully");
+//            logger.debug("Query created Successfully");
 
             int rowCount = 0;
             int recordCount = 0;
             int[] updatedRowCount = null;
             int len = 0;
-            logger.debug(tableName + " Csv Import Started. columnCount = " + columnCount );
+//            logger.debug(tableName + " Csv Import Started. columnCount = " + columnCount );
             //Read Record from CSV file
             while ((record = reader.readNext()) != null) {
-                logger.debug("Record Start");
+//                logger.debug("Record Start");
                 int j = 0;
                 for (int i = 1; i <= columnCount; i++, j++) {
                     //read column type from metadata
@@ -292,7 +292,7 @@ public class TablesNameDAO {
                     String columnName = rsmd.getColumnName(i);
                     // Read the record 
                     String csvData = record[j];
-                    logger.debug(columnName + " = :" + csvData + ": ColumnType = " + columnType);
+//                    logger.debug(columnName + " = :" + csvData + ": ColumnType = " + columnType);
                     
                     if (("BUSINESS_UNIT".equals(columnName)) && (businessUnit != null)){
                         originalBusinessUnit = csvData;
@@ -454,10 +454,10 @@ public class TablesNameDAO {
                 len = updatedRowCount.length;
                 recordCount = recordCount + len;
             }
-            logger.debug( "Commiting database transactions" );
+//            logger.debug( "Commiting database transactions" );
             connection.commit();
-            logger.debug(tableName + " Csv Imported Successfully" );
-            logger.debug(recordCount + " Row(s) Inserted" );
+//            logger.debug(tableName + " Csv Imported Successfully" );
+//            logger.debug(recordCount + " Row(s) Inserted" );
             
             rset.close();
             stmt.close();
