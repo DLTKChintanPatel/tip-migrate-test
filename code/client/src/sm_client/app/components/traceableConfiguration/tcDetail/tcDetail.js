@@ -1,3 +1,4 @@
+// LINT_TAG AC65881056ABCD4F3A46C449A1DB1B54B345C2DDDF114DD313E6453AA6A0EEFB
 'use strict';
 import angular from 'angular';
 import 'angular-ui-router';
@@ -29,7 +30,8 @@ let tcDetail = angular.module( 'tcDetail', [
                     "serialNum": null,
                     "partNumber":   null,
                     "snSetup":      null,
-                    "snPwadmin":    null
+                    "snPwadmin":    null,
+                    "ulsn": null
                 },
                 "template": '<tcdetail></tcdetail>'
             } );

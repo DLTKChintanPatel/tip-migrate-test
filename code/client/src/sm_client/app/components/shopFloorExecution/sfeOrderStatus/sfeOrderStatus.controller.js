@@ -1,4 +1,4 @@
-// LINT_TAG EAFDC3FDDB4763F999BA5524055951571A34FA2694DBA146405957E2D4486C7F
+// LINT_TAG 2A4358E38B69FA5416626DC804E09A8E3E728DA9D14ADC1C37755E7F6CD80855
 'use strict';
 import $log from 'hlog';
 import ShopFloorExecutionController from '../shopFloorExecution.controller';
@@ -207,15 +207,7 @@ class SfeOrderStatusController extends ShopFloorExecutionController {
     }
 
     clickTraceableConfiguration(row) {
-        this.warningMessage = "Traceable Configuration display is not implemented.";
-        angular.element("#warningMessWOStatus").modal("show");
-//        let params = {
-//            ulSerialNumber: row.ulSerialNumber,
-//            ulPartNumber: row.ulPartNumber
-//        }
-//        params = this.setQueryParms(params);
-//        $log.info('navigateToTCDetail', params);        
-//        this.$state.go('app.traceableconfiguration.tcdetail', { data: params });
+        this.$state.go('app.shopfloorexecution.sfetraceableconfiguration.sfetcdetail', { ulsn: row.ulsn });
     }
 }
 
