@@ -1,4 +1,4 @@
-// LINT_TAG 1F96793D10EDA383D15846DA5B6BB8AFEF41EB463593DD49B6FC3A8D0D5D6E76
+// LINT_TAG BB3AFE24AF261072E5F2EC4A6172963C1476E0EF4F1E372D6339FC7CBAB85A40
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqadatamodel.dao;
 
@@ -2016,6 +2016,7 @@ public class CriteriaDAO extends BaseDAO{
                         " LEFT JOIN G_SKILLS_TO_EMP \n" +
                         " ON IP_RESULT.SKILL_LEVEL    = G_SKILLS_TO_EMP.SKILL_LEVEL \n" +
                         " AND IP_RESULT.BUSINESS_UNIT = G_SKILLS_TO_EMP.BUSINESS_UNIT \n" +
+                        " AND G_SKILLS_TO_EMP.R_STATUS  = 'A' "+
                         " AND G_SKILLS_TO_EMP.LOGINID            = :loginId \n" +
                         " LEFT JOIN G_INSP_SKILL_LEVEL \n" +
                         " ON IP_RESULT.SKILL_LEVEL      = G_INSP_SKILL_LEVEL.SKILL_LEVEL \n" +
