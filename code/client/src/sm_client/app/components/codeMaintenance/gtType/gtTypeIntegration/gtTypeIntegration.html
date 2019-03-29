@@ -8,7 +8,7 @@
                             <label class="ng-binding" ng-attr-title="{{vm.vari[0].IS_NC_BEIGN_USED_GT}}">
                                 <div class="active-box" style="display: inline-block;">
                                     <input type="checkbox" id="activateNca" class="ng-pristine ng-untouched ng-valid ng-empty"
-                                        ng-disabled="vm.screenIsViewOnly" ng-true-value="'T'" ng-false-value="'F'" ng-model="vm.record.usingNcTrace"
+                                        ng-disabled="vm.screenIsViewOnly" ng-true-value="'T'" ng-false-value="'F'" ng-model="vm.domain.gtType.usingNcTrace"
                                         ng-change="vm.domain.setEditedGTType('usingNcTrace', vm.domain.gtType.usingNcTrace);" />
                                 </div>
                                 {{vm.vari[0].IS_NC_BEIGN_USED_GT}}
@@ -18,7 +18,7 @@
                             <label class="ng-binding" ng-attr-title="{{vm.vari[0].A_NONCONF_REQUIRED_ORDER_CMPLT_FAILED_CALIB_PM}}">
                                 <div class="active-box" style="display: inline-block;">
                                     <input type="checkbox" id="activateNca" class="ng-pristine ng-untouched ng-valid ng-empty"
-                                        ng-disabled="vm.screenIsViewOnly" ng-true-value="'T'" ng-false-value="'F'" ng-model="vm.record.reqNcClsCalComplete"
+                                        ng-disabled="vm.screenIsViewOnly" ng-true-value="'T'" ng-false-value="'F'" ng-model="vm.domain.gtType.reqNcClsCalComplete"
                                         ng-change="vm.domain.setEditedGTType('applyWclComntToEntireNc', vm.domain.gtType.applyWclComntToEntireNc);" />
                                 </div>
                                 {{vm.vari[0].A_NONCONF_REQUIRED_ORDER_CMPLT_FAILED_CALIB_PM}}
@@ -28,7 +28,7 @@
                             <label class="ng-binding" ng-attr-title="{{vm.vari[0].PREV_COMP_CALIB_PM_OPN_NONCONF}}">
                                 <div class="active-box" style="display: inline-block;">
                                     <input type="checkbox" id="activateNca" class="ng-pristine ng-untouched ng-valid ng-empty"
-                                        ng-disabled="vm.screenIsViewOnly" ng-true-value="'T'" ng-false-value="'F'" ng-model="vm.record.reqNcCalComplete"
+                                        ng-disabled="vm.screenIsViewOnly" ng-true-value="'T'" ng-false-value="'F'" ng-model="vm.domain.gtType.reqNcCalComplete"
                                         ng-change="vm.domain.setEditedGTType('applyWclComntToEntireNc', vm.domain.gtType.applyWclComntToEntireNc);" />
                                 </div>
                                 {{vm.vari[0].PREV_COMP_CALIB_PM_OPN_NONCONF}}

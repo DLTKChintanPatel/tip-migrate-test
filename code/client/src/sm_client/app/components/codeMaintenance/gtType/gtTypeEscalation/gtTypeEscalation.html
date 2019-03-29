@@ -16,7 +16,7 @@
                                         <div class="col-md-5 col-sm-5">
                                             <input type="number" class="form-control" min="1" onkeypress="return (event.charCode == 8 || event.charCode == 0 || event.charCode == 13) ? null : event.charCode > 48 && event.charCode <= 57"
                                                 ng-disabled="vm.screenIsViewOnly || vm.domain.gtType.activateApp == 'F'"
-                                                ng-model="vm.record.escNotifyCalib" ng-change="vm.dataModified()" />
+                                                ng-model="vm.domain.gtType.escNotifyCalib" ng-change="vm.dataModified()" />
                                         </div>
                                   <!--  </div>
                                  </div> --> 
@@ -30,7 +30,7 @@
                                         <div class="col-md-5 col-sm-5">
                                             <input type="number" class="form-control" min="1" onkeypress="return (event.charCode == 8 || event.charCode == 0 || event.charCode == 13) ? null : event.charCode > 48 && event.charCode <= 57"
                                                 ng-disabled="vm.screenIsViewOnly || vm.domain.gtType.activateNca == 'F'"
-                                                ng-model="vm.record.escNotifyTran" ng-change="vm.dataModified()" />
+                                                ng-model="vm.domain.gtType.escNotifyTran" ng-change="vm.dataModified()" />
                                         </div>
                                     <!-- </div>
                                 </div> -->
@@ -44,7 +44,7 @@
                                         <div class="col-md-5 col-sm-5">
                                             <input type="number" class="form-control" min="1" onkeypress="return (event.charCode == 8 || event.charCode == 0 || event.charCode == 13) ? null : event.charCode > 48 && event.charCode <= 57"
                                                 ng-disabled="vm.screenIsViewOnly || vm.domain.gtType.activateCls == 'F'"
-                                                ng-model="vm.record.escNotifyPm" ng-change="vm.dataModified()" />
+                                                ng-model="vm.domain.gtType.escNotifyPm" ng-change="vm.dataModified()" />
                                         </div>
                                     <!-- </div>
                                 </div> -->
@@ -64,7 +64,7 @@
                                         <div class="col-md-6 col-sm-6">
                                             <input type="number" class="form-control" min="1" onkeypress="return (event.charCode == 8 || event.charCode == 0 || event.charCode == 13) ? null : event.charCode > 48 && event.charCode <= 57"
                                                 ng-disabled="vm.screenIsViewOnly || vm.domain.gtType.activateApp == 'F'"
-                                                ng-model="vm.record.escOverdueCalib" ng-change="vm.dataModified()" />
+                                                ng-model="vm.domain.gtType.escOverdueCalib" ng-change="vm.dataModified()" />
                                         </div>
                                     <!-- </div>
                                 </div> -->
@@ -78,7 +78,7 @@
                                         <div class="col-md-6 col-sm-6">
                                             <input type="number" class="form-control" min="1" onkeypress="return (event.charCode == 8 || event.charCode == 0 || event.charCode == 13) ? null : event.charCode > 48 && event.charCode <= 57"
                                                 ng-disabled="vm.screenIsViewOnly || vm.domain.gtType.activateNca == 'F'"
-                                                ng-model="vm.record.escOverdueTran" ng-change="vm.dataModified()" />
+                                                ng-model="vm.domain.gtType.escOverdueTran" ng-change="vm.dataModified()" />
                                         </div>
                                     <!-- </div>
                                 </div> -->
@@ -92,7 +92,7 @@
                                         <div class="col-md-6 col-sm-6">
                                             <input type="number" class="form-control" min="1" onkeypress="return (event.charCode == 8 || event.charCode == 0 || event.charCode == 13) ? null : event.charCode > 48 && event.charCode <= 57"
                                                 ng-disabled="vm.screenIsViewOnly || vm.domain.gtType.activateCls == 'F'"
-                                                ng-model="vm.record.escOverduePm" ng-change="vm.dataModified()" />
+                                                ng-model="vm.domain.gtType.escOverduePm" ng-change="vm.dataModified()" />
                                         </div>
                                     <!-- </div>
                                 </div> -->
@@ -110,8 +110,8 @@
                             <label>
                                 <div class="active-box" style="display: inline-block;">
                                     <input type="checkbox" id="activateNca" class="ng-pristine ng-untouched ng-valid ng-empty"
-                                        ng-disabled="vm.screenIsViewOnly" ng-true-value="'T'" ng-false-value="'F'" ng-model="vm.record.sendWarnDirectToEscid"
-                                        ng-change="vm.domain.setEditedGTType('sendWarnDirectToEscid', vm.record.sendWarnDirectToEscid);" />
+                                        ng-disabled="vm.screenIsViewOnly" ng-true-value="'T'" ng-false-value="'F'" ng-model="vm.domain.gtType.sendWarnDirectToEscid"
+                                        ng-change="vm.domain.setEditedGTType('sendWarnDirectToEscid', vm.domain.gtType.sendWarnDirectToEscid);" />
                                 </div>Send Warning email directly to the Escalation ID, if there is no Warn User setup
                             </label>
                         </div>
@@ -190,7 +190,7 @@
                                         <div class="active-box" style="display: inline-block;">
                                             <input type="checkbox" id="activateNca" class="ng-pristine ng-untouched ng-valid ng-empty"
                                                 ng-disabled="vm.screenIsViewOnly" ng-true-value="'T'" ng-false-value="'F'"
-                                                ng-model="vm.record.clearCalEscDue" ng-change="vm.domain.setEditedGTType('clearCalEscDue', vm.domain.gtType.clearCalEscDue);" />
+                                                ng-model="vm.domain.gtType.clearCalEscDue" ng-change="vm.domain.setEditedGTType('clearCalEscDue', vm.domain.gtType.clearCalEscDue);" />
                                         </div>
                                         Clear the Date Nest Calibration / PM Escalation Due Whne Tool Status
                                         Changes to Incative
@@ -208,7 +208,7 @@
                                         <div class="active-box" style="display: inline-block;">
                                             <input type="checkbox" id="activateNca" class="ng-pristine ng-untouched ng-valid ng-empty"
                                                 ng-disabled="vm.screenIsViewOnly" ng-true-value="'T'" ng-false-value="'F'"
-                                                ng-model="vm.record.clearTransEscDue" ng-change="vm.domain.setEditedGTType('clearTransEscDue', vm.domain.gtType.clearTransEscDue);" />
+                                                ng-model="vm.domain.gtType.clearTransEscDue" ng-change="vm.domain.setEditedGTType('clearTransEscDue', vm.domain.gtType.clearTransEscDue);" />
                                         </div> Clear the Date Next Transaction Escalation Due Whne Tool Status
                                         Chnages to Inactive
                                     </label>

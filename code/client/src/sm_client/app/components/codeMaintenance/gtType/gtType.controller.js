@@ -1,4 +1,4 @@
-// LINT_TAG 6C613F48EB21AE43944424F13D4302603C86B9263933A05208E7BBD99900B940
+// LINT_TAG 76C3CCD8C4FE6A08AEDB7ECAB97171DC05363FF2F48DF3575CAE228624337298
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -11,7 +11,7 @@ class GTTypeController extends ComponentController {
         this.domain = gttypedomain;
         this.gttypeservice = gttypeservice;
         this.dataService = dataService;
-        this.ncscope = $scope;
+        this.dmscope = $scope;
         this.Scope = $scope.vm;
         this.userData = this.dataService.getUser().getUserData();
         this.vari = this.dataService.returnLanguage();
@@ -42,7 +42,7 @@ class GTTypeController extends ComponentController {
     saveData(){
         let gtTypeReq = {}
         this.setCommentTextInReqObj(gtTypeReq)
-        // this.ncscope.$broadcast('SAVE_DATA');
+        // this.dmscope.$broadcast('SAVE_DATA');
         
         if( !this.domain.gtType.gtTypePk){
             if(!this.domain.gtType.typeCode || this.domain.gtType.typeCode.length < 2){
@@ -124,7 +124,6 @@ class GTTypeController extends ComponentController {
     
     cancelData(){
         this.domain.resetGTType();
-        this.ncscope.$broadcast('CANCEL_DATA');
     }
 
     createNewGTType(){
@@ -143,7 +142,7 @@ class GTTypeController extends ComponentController {
     }
 
     deleteGTType(){
-        // this.ncscope.$broadcast('DELETE_NC_TYPE');
+        // this.dmscope.$broadcast('DELETE_NC_TYPE');
         let params ={
             businessUnit:   this.domain.gtType.businessUnit,
             typeCode:       this.domain.gtType.typeCode,
@@ -206,10 +205,11 @@ class GTTypeController extends ComponentController {
     }
 
     setRecord(record) {
-        this.domain.gtType = record;
+        this.domain.currentSelectedRecord = record;
+        this.domain.setGTType(record);
         this.domain.gtTypeOriginal = angular.copy(this.domain.gtType);
         this.domain.originalGTType = angular.copy(this.domain.gtType);
-        this.ncscope.$broadcast('RECORD_CHANGED');
+        this.dmscope.$broadcast('RECORD_CHANGED');
     }
 
     allowPrev () {
