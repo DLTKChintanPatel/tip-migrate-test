@@ -1,9 +1,10 @@
-// LINT_TAG 7F086424A743B53FF4D783A8CB05AFA12D7F665EB4E6C66FA50C49D34097484B
+// LINT_TAG 5AD017CF8A108C7721BF03469EBDB3F55127BE1BE35CBB279BF064F47460CF5D
 'use strict';
 class gtMasterGridViewService {
     constructor ( dataService ) {
         this.dataService = dataService;
     }
+
     static factory ( dataService ) {
         return new gtMasterGridViewService( dataService );
     }

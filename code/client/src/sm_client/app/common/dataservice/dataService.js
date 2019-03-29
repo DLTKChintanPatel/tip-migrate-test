@@ -1,4 +1,4 @@
-// LINT_TAG A61A1C856D0C8CB1E674EE2A9F38D54FAB9541D8CB551AE6FF5D1DE9E78A4A16
+// LINT_TAG 40383761F296D42ADB58F7AC68354C57C1C6456463957A23ABA6A1F5D63554EB
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -5944,6 +5944,10 @@ class DataService {
 
     saveAndUpdareGtStdUsed(params) {
         return this.doPut('gt/saveAndUpdareGtStdUsed', params);
+    }
+
+    massUpdateGtMaster(params) {
+        return this.doPut("massUpdateGtMaster", params);
     }
 
     getDmDocumentHistoryList(params) {
