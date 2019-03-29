@@ -1,4 +1,4 @@
-// LINT_TAG E22C3414DFF741196FB10DE3C41AB06896886B71DF655B021EF4F0771CD77D43
+// LINT_TAG 5CA3AB0D90744258CECF944F5A2D5531BC02001A707AAA66BF1D05BA77256F2E
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqaservices.service;
 
@@ -1846,7 +1846,7 @@ public class TraceableConfigurationListService {
     private void getAllLowerPartNumber(SnBomUpper snUpperBom, List<SnBOMResponse> response){
         
         if(!isNull(snUpperBom)){
-            List<SnBomLower> snBOmLowerlist = itemDAO.getLowerBomRecords(snUpperBom.getBusinessUnit(), snUpperBom.getUlsn());
+            List<SnBomLower> snBOmLowerlist = itemDAO.getLowerBomRecords(snUpperBom.getBusinessUnit(), snUpperBom.getUlsn(), snUpperBom.getUlRev());
             for(SnBomLower snBomLower: snBOmLowerlist){
                 SnBOMResponse snBOMRecord =  new SnBOMResponse();
                 snBOMRecord.setPartNumber(snBomLower.getLlPartNumber());

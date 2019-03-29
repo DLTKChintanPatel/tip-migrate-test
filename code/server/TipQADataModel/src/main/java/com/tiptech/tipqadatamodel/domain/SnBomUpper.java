@@ -1,4 +1,4 @@
-// LINT_TAG 11CDE4E690F218DB38942BBEDDD0F54228420719D6A0606774203F605357DAE5
+// LINT_TAG EDA76F1D2EFE8637EFE1799645E9AE0F52C26AEFD8A5E0F01F8553504BFB46A5
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
@@ -55,6 +55,7 @@ public class SnBomUpper  extends DomainBase {
         this.ulsn = element[2] != null? ((Number) element[2]).longValue(): 0; 
         this.workOrder = (String) element[3];
         this.businessUnit = (String) element[4];
+        this.ulRev = (BigDecimal) element[5];
     }
 
 	

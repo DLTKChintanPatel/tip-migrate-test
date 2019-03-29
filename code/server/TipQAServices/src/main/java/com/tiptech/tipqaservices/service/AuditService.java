@@ -1,4 +1,4 @@
-// LINT_TAG 29E5C6230FE308575A3E2F2B84A195332D2B7BC108FB5C15B8A22ABE4046AE7
+// LINT_TAG B0807E820EE628824735F7CB2A7E5C04F451C8C16CFB89D22D6FD88EC41012B7
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1154,7 +1154,7 @@ public class AuditService {
         //Todo : Check for update in memotext? and other fields. 
         long inspMtsn = 0;
         boolean isSuccess = false;
-        if(!isNullorEmpty(request.getAuditRemarksText())){
+        if(request.isMemoChanged()) {
             inspMtsn =  memoService.saveMemo("AM", request.getBusinessUnit(), request.getAuditRemarksText(), request.getInspMtsn());
             amRecord.setInspMtsn(inspMtsn);
         };
