@@ -1,4 +1,4 @@
-// LINT_TAG 6A4DFEF3E7A49476E9DC0EE1F05CFEA374A0F7B8B0BB0F824979E618D23D1815
+// LINT_TAG 66A9512EC1E38ED24111170356259E496265E6E8672E384F84F938B65CDDAF9C
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.RiCriteria;
@@ -558,6 +558,7 @@ public class RiCriteriaDAO extends BaseDAO{
             "WHERE RI_RESULT.BUSINESS_UNIT IN (:businessUnit) \n" +
             "AND RI_RESULT.RI_RESULT_PK = :risn \n" +
             "AND RI_RESULT.SKILL_LEVEL IS NOT NULL \n " +
+            "AND RI_RESULT.SKILL_LEVEL <> '' \n " +
             "AND RI_RESULT.CRIT_CODE  = :critCode ");
         Session session = sessionFactory.getCurrentSession();
         SQLQuery query = session.createSQLQuery(sql.toString());
