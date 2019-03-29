@@ -2672,13 +2672,13 @@ public class CommonCodeMaintController {
     }
 
     @RequestMapping(value = "/gt/saveOrUpdateGtPreventMaintenance", method = RequestMethod.PUT)
-    public GtPreventMaintenanceResponseDTO saveOrupdateGtPreventMaintenance(@RequestBody GtPreventMaintenanceRequestDTO request) {
-        GtPreventMaintenanceResponseDTO response = null;
+    public GtPreventMaintenanceResponseListDTO saveOrupdateGtPreventMaintenance(@RequestBody GtPreventMaintenanceRequestDTO request) {
+        GtPreventMaintenanceResponseListDTO response = null;
         try {
             response = commonCodeMaintService.saveOrUpdateGtPreventMaintenance(request);
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
-            response = new GtPreventMaintenanceResponseDTO();
+            response = new GtPreventMaintenanceResponseListDTO();
             response.setMessage(e.getMessage());
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }
