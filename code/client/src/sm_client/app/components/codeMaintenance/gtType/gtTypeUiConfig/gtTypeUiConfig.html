@@ -1,15 +1,9 @@
 <div class="Header-drawable-wrapper">
     <ul class="nav nav-tabs" role="tablist" style="padding-top:10px;">   
         <li id="generalUiConfig" role="presentation" ui-sref-active="active" ><!-- style="max-width:10em"-->
-            <a id="tab_0" ng-attr-title="generalUiConfig" class="inner_tab wrap-lablel" ui-sref="app.gttype.gttypeuiconfig.toolstatus"
+            <a id="tab_0" ng-attr-title="generalUiConfig" class="inner_tab wrap-lablel" ui-sref="app.gttype.gttypeuiconfig.identification"
                 aria-controls="" role="tab">
-                {{vm.vari[0].ASSET_STATUS}}
-            </a>
-        </li>         
-        <li id="generalUiConfig" role="presentation" ui-sref-active="active" ><!-- style="max-width:10em"-->
-            <a id="tab_0" ng-attr-title="generalUiConfig" class="inner_tab wrap-lablel" ui-sref="app.gttype.gttypeuiconfig.calibration"
-                aria-controls="" role="tab">
-                {{vm.vari[0].CALIBRATION_INSTPECTION}}
+                {{vm.vari[0].IDENTIFICATION}}
             </a>
         </li>
         <li id="generalUiConfig" role="presentation" ui-sref-active="active" ><!-- style="max-width:10em"-->
@@ -19,11 +13,17 @@
             </a>
         </li>
         <li id="generalUiConfig" role="presentation" ui-sref-active="active" ><!-- style="max-width:10em"-->
-            <a id="tab_0" ng-attr-title="generalUiConfig" class="inner_tab wrap-lablel" ui-sref="app.gttype.gttypeuiconfig.identification"
+            <a id="tab_0" ng-attr-title="generalUiConfig" class="inner_tab wrap-lablel" ui-sref="app.gttype.gttypeuiconfig.calibration"
                 aria-controls="" role="tab">
-                {{vm.vari[0].IDENTIFICATION}}
+                {{vm.vari[0].CALIBRATION_INSTPECTION}}
             </a>
         </li>
+        <li id="generalUiConfig" role="presentation" ui-sref-active="active" ><!-- style="max-width:10em"-->
+            <a id="tab_0" ng-attr-title="generalUiConfig" class="inner_tab wrap-lablel" ui-sref="app.gttype.gttypeuiconfig.toolstatus"
+                aria-controls="" role="tab">
+                {{vm.vari[0].ASSET_STATUS}}
+            </a>
+        </li>         
     </ul>
 </div>
 <ui-view></ui-view>

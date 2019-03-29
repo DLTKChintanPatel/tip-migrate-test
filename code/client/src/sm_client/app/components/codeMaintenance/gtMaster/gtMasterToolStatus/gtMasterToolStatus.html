@@ -1,7 +1,7 @@
-<div class="white-bk" style="padding:20px">
+<div role="tabpanel" class="tab-pane active" id="tab_identification">
     <div id="GTMasterIdentificationParentId" class="white-bk">
-        <tipadminuidrawer ng-show="vm.isFromGtUIConfig && vm.userData.isWebAdmin" sortable-obptions="vm.sortableOptionsNCDrawer"
-            elements-array="vm.NCDrawerView" lang="vm.vari[0]" is-visible="true"></tipadminuidrawer>
+        <tipadminuidrawer ng-show="vm.isFromGtMasterUIConfig && vm.userData.isWebAdmin" sortable-obptions="vm.sortableOptionsGTDrawer"
+            elements-array="vm.GTDrawerView" lang="vm.vari[0]" is-visible="true"></tipadminuidrawer>
         <div>
             <div class="tipitem margin-betn-divs" ui-sortable="vm.sortableOptionsCriticalView" ng-model="vm.criticalView">
                 <div ng-class="{'form-group col-xs-12 col-sm-6 col-md-4 col-lg-3': element.width == null && element.isVisible,'form-group {{element.width}}': element.width != null && element.isVisible}"  ng-repeat="element in vm.criticalView">
@@ -24,8 +24,8 @@
                 <div style="clear: both;"></div>
             </fieldset>
         </div>
-        <div ng-include="'./app/common/html/global/validationTypeInfo.html'" ng-show="vm.isFromGtUIConfig && vm.userData.isWebAdmin"></div>
-        <div class="fixed-footer-button" ng-show="vm.isFromGtUIConfig && vm.userData.isWebAdmin">
+        <div ng-include="'./app/common/html/global/validationTypeInfo.html'" ng-show="vm.isFromGtMasterUIConfig && vm.userData.isWebAdmin"></div>
+        <div class="fixed-footer-button" ng-show="vm.isFromGtMasterUIConfig && vm.userData.isWebAdmin">
             <div class="div-display-inline">
                 <button class="btn btn-primary btn-md" type="button" name="button" ng-click="vm.saveConfiguration()">{{vm.vari[0].SAVE_CONFIGURATION}}</button>
             </div>

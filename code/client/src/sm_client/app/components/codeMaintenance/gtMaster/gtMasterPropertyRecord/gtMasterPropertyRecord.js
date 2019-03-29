@@ -1,4 +1,4 @@
-// LINT_TAG 53698011A909DF8F4600A31D0B1AF95DAFD3306186F906B31DAF23A321F09100
+// LINT_TAG FFF55CBD585A86760A16D0A360761D5DCB40935D03624F65A1FDA7E233930733
 'use strict';
 import angular from 'angular';
 import 'angular-ui-router';
@@ -21,6 +21,6 @@ let gtMasterPropertyRecord = angular.module('gtMasterPropertyRecord', [
             });
     })
 .directive('gtmasterpropertyrecord', gtMasterPropertyRecordComponent)
-.factory('gtmasterpropertyrecordService', gtMasterPropertyRecordService.factory);
+.factory('gtMasterPropertyRecordService', gtMasterPropertyRecordService.factory);
 
 export default gtMasterPropertyRecord;
