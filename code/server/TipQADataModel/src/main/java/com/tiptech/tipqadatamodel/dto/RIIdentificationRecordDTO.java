@@ -1,4 +1,4 @@
-// LINT_TAG 897B44F8AF7D848B3940FCE309620F6A8A4903059214704556D74FA051FB4AD6
+// LINT_TAG 13F12ADCCE0E396B33B56ACD824F3326371A4DE6A17D24137CB1B5D15565BEB0
 package com.tiptech.tipqadatamodel.dto;
 
 import com.tiptech.tipqadatamodel.domain.RiRecord;
@@ -17,6 +17,7 @@ public class RIIdentificationRecordDTO extends BaseDTO {
     private String priorityRating;
     private List<SrReceiver> deliveryDateDetail;
     private List<RiTransactDTO> transactList;
+    private List<LinkedNcDTO> linkedNcRecords;
     private String auditCommentsText;
 
     private List<String> userAcceptedWarnings;
@@ -118,6 +119,14 @@ public class RIIdentificationRecordDTO extends BaseDTO {
 
     public void setAuditCommentsText(String auditCommentsText) {
         this.auditCommentsText = auditCommentsText;
+    }
+
+    public List<LinkedNcDTO> getLinkedNcRecords() {
+        return linkedNcRecords;
+    }
+
+    public void setLinkedNcRecords(List<LinkedNcDTO> linkedNcRecords) {
+        this.linkedNcRecords = linkedNcRecords;
     }
 
     @Override

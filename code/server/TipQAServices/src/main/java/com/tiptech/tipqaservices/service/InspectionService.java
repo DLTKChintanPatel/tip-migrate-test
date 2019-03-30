@@ -1,4 +1,4 @@
-// LINT_TAG 8B165695F88D63B1A2E463CE5ABD7688ACA8FBBA9D26C8B56AAFC136814CF127
+// LINT_TAG DBCB38190BEC88DFC18A67013DB1845CC4B2D3CDAC4155C741B1B79D798DC818
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -128,6 +128,7 @@ import com.tiptech.tipqadatamodel.dto.GetIpCriteriaHistAuditTrailResponseDTO;
 import com.tiptech.tipqadatamodel.dto.IpGetDefaultCritResponseDTO;
 import com.tiptech.tipqadatamodel.dto.IpRecordToProcDTO;
 import com.tiptech.tipqadatamodel.dto.IpUpdateDefaultCritRequestDTO;
+import com.tiptech.tipqadatamodel.dto.LinkedNcDTO;
 import com.tiptech.tipqadatamodel.dto.WorkOrderOperationStepDTO;
 import static com.tiptech.tipqadatamodel.util.PropertyHelper.copyProperties;
 import com.tiptech.tipqaservices.dto.CriteriaDetailDropDownInfoResponseDTO;
@@ -423,6 +424,11 @@ public class InspectionService {
         }
         response.setSerialList( serialDTOList );
 
+        if(serialDTOList.isEmpty()) { //If non serialed
+            List<LinkedNcDTO> linkedNcRecords = nonconformanceDAO.getLinkedNcRecords(ipRec.getBusinessUnit(), "IP", ipRec.getIpsn());
+            response.setLinkedNcRecords(linkedNcRecords);
+        }
+        
         // load existing ip criteria
         List<IpResult> ipResultList = inspectionDAO.getIpResultList( ipRec.getBusinessUnit(), ipRec.getIpsn() );
         response.setSpecificCriteriaDTOList( transformIpResults( ipResultList, ipTypeDBObj, ipRec.getLotQty().longValue(), ipSetup, serialDTOList, ipRec.getIpsn() ) );
