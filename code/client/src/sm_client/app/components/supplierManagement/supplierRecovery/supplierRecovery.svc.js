@@ -1,4 +1,4 @@
-// LINT_TAG 58B6B1C012727F92CD227576B72FCE16221F73785F35773FE371FAF508E0CECE
+// LINT_TAG D76815F8973A8551CEB4474A56DE44E663EAA7DAEF8654F213FE2015B251CBA4
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -14,7 +14,7 @@ class SupplierRecoveryService {
         return this.dataService.getSystemDelimiter();
     }
 
-    getGridColumns(lang, thisCompile) {
+    getGridColumns(lang, scope, thisCompile) {
         let columns = [
             {
                 alignment: 'center',
