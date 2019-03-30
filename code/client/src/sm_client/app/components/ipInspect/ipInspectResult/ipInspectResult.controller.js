@@ -1,4 +1,4 @@
-// LINT_TAG FD4D9DF5754A0029FD2D23B81E90C48EABF9FBDCFC08EA29519A8E0226F022FC
+// LINT_TAG 78D914E60CB890E7A6CBEF57C01199FBE4A2479A191EA6243735DFD1DC8B0519
 'use strict';
 import $log from 'hlog';
 import IpInspectController from '../ipInspect.controller';
@@ -25,6 +25,7 @@ class IpInspectResultController extends IpInspectController {
         this.messageDialogBoxService = messageDialogBoxService;
         this.fromState = this.$state.previousState.name;
         this.ipInspectResultGridContainer = this.enums.IP_RESULT_TRACEABLE_CONTAINER;
+        this.ipInspectResultNonTraceGridContainer = 'ipInspectResultNonTraceGridContainer';
         this.selectCriteriaGridContainer = 'selectCriteriaGridContainer';
         this.createNcPromptGridContainer = 'createNcPromptGridContainer';
         this.ncTypeListGridContainer = 'ncTypeListGridContainer';
@@ -67,6 +68,9 @@ class IpInspectResultController extends IpInspectController {
         this.ipInspectResultgridCanEdit = false;
         this.ipInspectResultGridConfig = this.getIpInspectResultGridConfig( this.vari[0] );
         this.ipInspectResultGridData = [];
+        this.ipInspectResultNonTracegridCanEdit = false;
+        this.ipInspectResultNonTraceGridConfig = this.getIpInspectResultNonTraceGridConfig( this.vari[0] );
+        this.ipInspectResultNonTraceGridData = [];
         this.tOpen = false;
         this.tScrap = false;
         this.tNcr = false;
@@ -191,6 +195,7 @@ class IpInspectResultController extends IpInspectController {
                 this.specificCriteriaDTOList = this.inspectionData.specificCriteriaDTOList;
                 this.serialList = this.inspectionData.serialList;
                 this.ipInspectResultGridData = this.serialList;
+                this.ipInspectResultNonTraceGridData = this.inspectionData.linkedNcRecords;
                 self.allowPrintLabel = self.inspectionData.ipTypeObj.labelSn === 1 && this.domain.inspectDetails.ipRec.dateCompleted;
                 this.bindDataToScreen();
                 this.inspectorRemarksAttachSettings.attachmentGrp = self.inspectionData.ipRec.attachmentGrp;
@@ -248,6 +253,21 @@ class IpInspectResultController extends IpInspectController {
             self.canCreateConfig = self.canCreateConfiguration( selectedRows.selectedRowsData );
         };
 
+        return gridConfig;
+    }
+
+    getIpInspectResultNonTraceGridConfig ( lang ) {
+        let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
+        gridConfig.columns = this.ipInspectResultService.getIpResultLinkedNcGridColumns( lang );
+        gridConfig.onRowClick = ( e ) => {
+            $log.info( 'onRowClick', e );
+            if(gridDoubleClick(e)) {
+                let rowData = e.data;
+                if(rowData && rowData.ncsn) {
+                    this.$state.go("app.nonconformance.ncidentification", {ncsn : rowData.ncsn});
+                }
+            } 
+        };
         return gridConfig;
     }
 

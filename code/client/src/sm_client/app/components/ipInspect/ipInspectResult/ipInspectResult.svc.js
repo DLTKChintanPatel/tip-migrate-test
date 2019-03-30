@@ -164,6 +164,27 @@ class ipInspectResultService {
         ];
     }
 
+    getIpResultLinkedNcGridColumns(lang) {
+        let columns = [
+            {
+                alignment: 'center',
+                dataField: 'ncnumber',
+                caption: lang.NC_NUMBER
+            },
+            {
+                alignment: 'center',
+                dataField: 'ncStatus',
+                caption: lang.STATUS
+            },
+            {
+                alignment: 'center',
+                dataField: 'ncQtyNc',
+                caption: lang.QUANTITY
+            }
+        ];
+        return columns;
+    }
+
     getNcTypeListGridColumns ( lang, $scope, $compile ) {
         let columns = [
             {
