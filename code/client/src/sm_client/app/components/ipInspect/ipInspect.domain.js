@@ -1,4 +1,4 @@
-// LINT_TAG C5D5D5D803DACD8131C168199C6050B23A1119199A3783048EECF1C7FCFFF9A2
+// LINT_TAG CC2F1AAF51F517AFA3D6B7504DB87327A23A16157A549B03114044C1069C2B04
 'use strict';
 import $log from 'hlog';
 
@@ -17,6 +17,8 @@ class IpInspectDomain {
         this.flagChange = false;
         this.ncPwAdmin = {};
         this.isShopFloorIP = false;
+        this.queryCheckBoxData = {};
+        this.clearQueryCheckBoxData();
     }
 
     clear () {
@@ -26,6 +28,13 @@ class IpInspectDomain {
         this.origDetails = {};
         this.ipSelecRow = {};
         this.clearMemoText();
+        this.clearQueryCheckBoxData();
+    }
+
+    clearQueryCheckBoxData() {
+        this.queryCheckBoxData.waitingInspection = true;
+        this.queryCheckBoxData.startedInspection = false;
+        this.queryCheckBoxData.completedInspection = false;
     }
 
     getFlagChange () {
