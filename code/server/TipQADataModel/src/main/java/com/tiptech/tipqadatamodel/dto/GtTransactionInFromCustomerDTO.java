@@ -1,4 +1,4 @@
-// LINT_TAG 52F5E728CFCBA9163749ED3C17D6D6B71631419A90A77FD1627380797C550E20
+// LINT_TAG D6BAEE54A9D9783C1215126FDAFCD6438F2D74A009FB64E423C11B79364D3E2E
 package com.tiptech.tipqadatamodel.dto;
 
 import java.util.Date;
@@ -42,6 +42,15 @@ public class GtTransactionInFromCustomerDTO {
     private long intervalCount;
     private String commentInText;
     private long outMtsn;
+    private Date inDate;
+
+    public void setInDate(Date inDate) {
+        this.inDate = inDate;
+    }
+
+    public Date getInDate() {
+        return inDate;
+    }
 
     public GtTransactionInFromCustomerDTO() {
     }
