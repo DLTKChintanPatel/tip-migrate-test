@@ -6,6 +6,7 @@ class tcmWorkOrderDomain {
     constructor() {
         TWO.set(this, {});
         this.initializeDomain();
+        this.setBrowseModeButtonState();
     }
 
     initializeDomain() {
@@ -37,6 +38,51 @@ class tcmWorkOrderDomain {
 
     clearChildWorkOrder() {
         this.currentInputField.childWorkOrder = "";
+    }
+
+    setBrowseModeButtonState() {
+        console.log("i'm here");
+        let index = this.currentRecordIndex;
+        if (this.originalGridData.length > 1) {
+            // when grid has data at least 2 rows
+            this.buttonDisableState = {
+                first: index == 0,
+                prev: index == 0,
+                next: index == (this.originalGridData.length - 1),
+                last: index == (this.originalGridData.length - 1),
+                new: false,
+                delete: (this.originalGridData.length == 0) || 
+                        (this.currentRecordIndex == -1),
+                accept: true,
+                cancel: true
+            }
+        } else {
+            // when grid has only 1 row or no rows
+            this.buttonDisableState = {
+                first: true,
+                prev: true,
+                next: true,
+                last: true,
+                new: false,
+                delete: (this.originalGridData.length == 0) ||
+                        (this.currentRecordIndex == -1),
+                accept: true,
+                cancel: true
+            }
+        }
+    }
+
+    setNewModeButtonState() {
+        this.buttonDisableState = {
+            first: true,
+            prev: true,
+            next: true,
+            last: true,
+            new: true,
+            delete: true,
+            accept: false,
+            cancel: false
+        }
     }
 
     static factory() {

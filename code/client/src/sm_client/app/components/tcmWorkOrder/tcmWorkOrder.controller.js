@@ -15,6 +15,7 @@ class TcmWorkOrderController extends ComponentController {
         this.domain = tcmWorkOrderDomain;
         this.messageDialogBoxService = messageDialogBoxService;
         this.vari = this.dataService.returnLanguage();
+        this.domain.mode = 'BROWSE';
         if (!this.vari) {
             this.initLanguage($timeout);
         }
@@ -46,41 +47,36 @@ class TcmWorkOrderController extends ComponentController {
     }
 
     // Grid Row Control (Navigation, Add, Delete)
-    prevRecord() {
-        if (this.checkNavigationValidity()) return;
-        
+    prevRecord() {      
         if (this.domain.currentTcmWorkOrderGridResults && this.domain.currentTcmWorkOrderGridResults.length > 1 && this.domain.currentRecordIndex > 0) {
             this.domain.currentRecordIndex--;
             this.setRecord(this.domain.currentTcmWorkOrderGridResults[this.domain.currentRecordIndex]);
         }
+        this.domain.setBrowseModeButtonState();
     }
 
-    nextRecord() {
-        if (this.checkNavigationValidity()) return;
-        $log.info(this.domain.currentTcmWorkOrderGridResults);
-        
+    nextRecord() { 
         if (this.domain.currentTcmWorkOrderGridResults && this.domain.currentTcmWorkOrderGridResults.length > 1 && this.domain.currentRecordIndex < this.domain.currentTcmWorkOrderGridResults.length - 1) {
             this.domain.currentRecordIndex++;
             this.setRecord(this.domain.currentTcmWorkOrderGridResults[this.domain.currentRecordIndex]);
         }
+        this.domain.setBrowseModeButtonState();
     }
 
     firstRecord() {
-        if (this.checkNavigationValidity()) return;
-        
         if (this.domain.currentTcmWorkOrderGridResults && this.domain.currentTcmWorkOrderGridResults.length > 1) {
             this.domain.currentRecordIndex = 0;
             this.setRecord(this.domain.currentTcmWorkOrderGridResults[this.domain.currentRecordIndex]);
         }
+        this.domain.setBrowseModeButtonState();
     }
 
     lastRecord() {
-        if (this.checkNavigationValidity()) return;
-        
         if (this.domain.currentTcmWorkOrderGridResults && this.domain.currentTcmWorkOrderGridResults.length > 1) {
             this.domain.currentRecordIndex = this.domain.currentTcmWorkOrderGridResults.length - 1;
             this.setRecord(this.domain.currentTcmWorkOrderGridResults[this.domain.currentRecordIndex]);
         }
+        this.domain.setBrowseModeButtonState();
     }
 
     setRecord(record) {
@@ -102,24 +98,6 @@ class TcmWorkOrderController extends ComponentController {
                 }
             });
     }
-
-    // reactivateSelectedRecord() {
-    //     let params = {
-    //         gCountryCode: {
-    //             ...this.domain.currentSelectedRecord,
-    //             rstatus: 'A'
-    //         }
-    //     };
-
-    //     this.countryCodeService.deleteOrReactivateCountryCodeRecord(params).then(data => {
-    //         if (!data.success) {
-    //             let warningMessage = data.message;
-    //             this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
-    //         } else {
-    //             this.removeFromGrid();
-    //         }
-    //     });
-    // }
 
     deleteSelectedRecord() {
         // let params = {
@@ -159,37 +137,13 @@ class TcmWorkOrderController extends ComponentController {
         this.dataService.deleteTcmWorkOrderRecord(this.domain.currentTcmWorkOrderGridResults[this.domain.currentRecordIndex]);
     }
 
-    createNewCountryCode() {
-        this.domain.recordEdited = true;
-        this.domain.newRecord = true;
-        this.domain.saveDataDisable = false;
-        this.$state.go('app.codemaintenance.countrycode.countrycodeformview');
-        this.Scope.$broadcast('CREATE_COUNTRY_CODE_RECORD');
-    }
-
     // Cancel editing and restore data state before entering in edit mode
     cancelChange() {
-        this.clearDomainFlags();
-        this.Scope.$broadcast('CANCEL_COUNTRY_CODE_CHANGES');
-
-        // if (this.formMode == this.enums.FROM_MODE_EDIT) {
-        //     this.currentSelectedRecord.approvalGroup
-        //         = this.oldDataForCancel.approvalGroup;
-        //     this.currentSelectedRecord.asmntOrder
-        //         = this.oldDataForCancel.asmntOrder;
-        //     this.currentSelectedRecord.approvals
-        //         = this.oldDataForCancel.approvals;
-        //     this.currentSelectedRecord.notification
-        //         = this.oldDataForCancel.notification;
-        // }
         let datagrid = getGridInstance(this.tcmWorkOrderGridContainer);
         datagrid.cancelEditData();
 
-        // this.formMode = this.enums.FROM_MODE_BROWSE;
-
-        // this.timeout(() => {
-        //     this.setApprovalsBrowseModeBtnState();
-        // }, 0)
+        this.domain.mode = 'BROWSE';
+        this.domain.setBrowseModeButtonState();
     }
 
     // Save the edited changes
@@ -200,18 +154,10 @@ class TcmWorkOrderController extends ComponentController {
         //     = this.customEditField.approvalGroup;
         datagrid.saveEditData()
             .done( function(e) {
-            //We need to additionaly handle update here,
-            //because onRowUpdating will not fire bacase of custom edit template
-            // if (that.formMode == that.enums.FROM_MODE_EDIT) {
-            //     that.saveAprovalRecord()
-            //         .done(() => {
-
-            //         })
-            //         .fail(() => {
-            //             datagrid.editRow(this.currentRecordIndex);
-            //         })
-            // }
                 console.log('DataGrid Save Event', e);
+                that.Scope.$broadcast('TCM_WORK_ORDER_RECORD_CHANGED');
+                that.domain.mode = 'BROWSE';
+                that.domain.setBrowseModeButtonState();
             });
     }
 
@@ -233,49 +179,57 @@ class TcmWorkOrderController extends ComponentController {
     newRecord() {
         let datagrid = getGridInstance(this.tcmWorkOrderGridContainer);
         datagrid.addRow();
+        this.domain.setNewModeButtonState();
         console.log(datagrid);
-    }
-
-    clearDomainFlags() {
-        this.domain.recordEdited = false;
-        this.domain.newRecord = false;
-        this.domain.saveDataDisable = true;
-    }
-
-    saveChanges() {
-        this.Scope.$broadcast('SAVE_COUNTRY_CODE_CHANGES');
-    }
-
-    recordIsEdited() {
-        this.domain.recordEdited = true;
-        this.domain.saveDataDisable = false;
-    }
-
-    checkNavigationValidity() {
-        if (this.domain.newRecord || this.domain.recordEdited) {
-            this.openSaveCancelWarningModal();
-            return true;
-        }
-        return false;
-    }
-
-    openSaveCancelWarningModal() {
-        let warningMessage = this.vari[0].SAVE_DATA_WARNING;
-        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+        this.domain.mode = 'NEW';
     }
 
     parentWorkOrderFindForm() {
-        this.findFormCtrl.openWorkOrderFindForm(this);
+        this.findFormCtrl.openForm(this, 'parent');
+    }
+
+    childWorkOrderFindForm() {
+        this.findFormCtrl.openForm(this, 'child');
     }
 
     queryData() {
         this.Scope.$broadcast('NEW_QUERY');
+        //this.domain.setBrowseModeButtonState();
     }
 
-    selectWorkOrderFind(data) {
+    selectParentWorkOrderFind(data) {
         console.log(data);
         this.domain.currentInputField.parentWorkOrder = data.workOrder;
     }
+    selectChildWorkOrderFind(data) {
+        console.log(data);
+        this.domain.currentInputField.childWorkOrder = data.workOrder;
+    }
+
+    // Will be required if drop down is needed for child work order
+    // childWorkOrderChanged() {
+    //     console.log(this.domain.currentInputField.childWorkOrder);
+    //     let changedChild = this.domain.currentInputField.childWorkOrder;
+    //     if (this.domain.currentSelectedRecord == null || this.domain.currentSelectedRecord == undefined) {
+    //         return;
+    //     }
+    //     if (changedChild === this.domain.currentSelectedRecord.childWorkOrder) {
+    //         return;
+    //     }
+
+    //     // Update the current object in DB and then update the view
+    //     let updatedRecord = angular.copy(this.domain.currentSelectedRecord);
+    //     updatedRecord.childWorkOrder = changedChild;
+    //     let params = {
+    //         'old': this.domain.currentSelectedRecord,
+    //         'new': updatedRecord
+    //     }
+    //     this.dataService.updateTcmWorkOrderRecord(params)
+    //         .then((result) => {
+    //             this.domain.currentSelectedRecord.childWorkOrder = changedChild;
+    //             this.setRecord(this.domain.currentSelectedRecord);
+    //         })
+    // }
 }
 
 export default TcmWorkOrderController;

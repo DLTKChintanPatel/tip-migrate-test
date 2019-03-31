@@ -283,11 +283,17 @@ class WorkOrderFindFormController extends ComponentController {
     }
 
     clickWorkOrderOkFunction () {
+        // woff.context = 'parent' || 'child'
         $log.info( "clickWorkOrderOkFunction" );
         let dataGrid = getGridInstance( this.workOrderListGridContainer );
         let selectedRows = dataGrid.getSelectedRowsData();
+
         if ( selectedRows && selectedRows.length > 0 ) {
-            parentScope.selectWorkOrderFind( selectedRows[0] );
+            if (woff.context === 'parent') {
+                parentScope.selectParentWorkOrderFind( selectedRows[0] );
+            } else if (woff.context === 'child') {
+                parentScope.selectChildWorkOrderFind( selectedRows[0] );
+            }
         }
     }
 
@@ -334,14 +340,40 @@ class WorkOrderFindFormController extends ComponentController {
     drilldownFormPlanner() {
         this.viewInfoDrilldown(this.findForm.planner, this.vari[0].PLANNER, this.enums.INFO_DRILLDOWN_TYPE.PLANNER);
     }
+
+    openWorkOrderFindForm ( pageScope, traceMethod, forcedPartNumber ) {
+        $log.info( "openWorkOrderFindForm" );
+        parentScope = pageScope;
+        woff.lang = parentScope.vari[0];
+        woff.setup( forcedPartNumber, traceMethod );
+        angular.element( '#WorkOrderFind' ).modal('show');
+        angular.element( '#fwoQueryTab' ).trigger( 'click' );
+    }
+
+
+    /**
+     * dupli proxy
+     */
+    openForm(pageScope, context, traceMethod, forcedPartNumber) {
+        $log.info( "openWorkOrderFindForm" );
+        parentScope = pageScope;
+        woff.lang = parentScope.vari[0];
+        woff.setup( forcedPartNumber, traceMethod );
+        // forgive me for doing this
+        woff.context = context;
+        angular.element( '#WorkOrderFind' ).modal('show');
+        angular.element( '#fwoQueryTab' ).trigger( 'click' );
+    }
 }
 
 export function openWorkOrderFindForm ( pageScope, traceMethod, forcedPartNumber ) {
     $log.info( "openWorkOrderFindForm" );
     parentScope = pageScope;
-    woff.lang = parentScope.vari[0];
-    woff.setup( forcedPartNumber, traceMethod );
+    this.lang = parentScope.vari[0];
+    this.setup( forcedPartNumber, traceMethod );
+    angular.element( '#WorkOrderFind' ).modal('show');
     angular.element( '#fwoQueryTab' ).trigger( 'click' );
+    
 }
 
 export default WorkOrderFindFormController;

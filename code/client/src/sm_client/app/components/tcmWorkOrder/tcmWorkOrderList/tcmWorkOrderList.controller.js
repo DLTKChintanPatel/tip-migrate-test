@@ -22,6 +22,7 @@ class tcmWorkOrderListController extends tcmWorkOrderController {
         this.Scope = $scope;
         this.tcmWorkOrderGridData = [];
         this.firstLoad = true;
+        this.domain.mode = 'BROWSE';
 
         let self = this;
 
@@ -66,6 +67,9 @@ class tcmWorkOrderListController extends tcmWorkOrderController {
             store: this.domain.originalGridData.slice(),
             paginate: false
         });
+        if (this.domain.mode == 'BROWSE') {
+            this.domain.setBrowseModeButtonState();
+        }
     }
 
     listGetGridConfig(self) {
@@ -136,11 +140,11 @@ class tcmWorkOrderListController extends tcmWorkOrderController {
             $log.info('onContentReady');
             superOnContentReady(e);
             let dataGrid = getGridInstance(self.tcmWorkOrderGridContainer);
-            $log.info('tcm datagrid', dataGrid);
+            //$log.info('tcm datagrid', dataGrid);
 
             if (this.domain.originalGridData.length > 0) {
                 let filter = dataGrid.getCombinedFilter();
-                $log.info('filter', filter);
+                //$log.info('filter', filter);
                 let sortOptions = dataGrid.getDataSource() ? dataGrid.getDataSource().sort() : null;
 
                 let lastSelectedRow = self.domain.currentSelectedRecord;
@@ -163,7 +167,7 @@ class tcmWorkOrderListController extends tcmWorkOrderController {
                 if (filter || sortOptions) {
                     self.mapSource.load()
                         .done(function (items) {
-                            $log.info('My filtered datasource', items);
+                            //$log.info('My filtered datasource', items);
                             self.domain.currentTcmWorkOrderGridResults = items;
                             if (!self.domain.firstLoad) {
                                 self.domain.currentRecordIndex = 0;
@@ -178,16 +182,28 @@ class tcmWorkOrderListController extends tcmWorkOrderController {
         }
 
         gridConfig.onSelectionChanged = (e) => {
-            $log.info('onSelectionChanged', e);
+            console.log('onSelectionChanged', e);
+            if (this.domain.mode == 'NEW') {
+                let selectedRows = e.selectedRowKeys;
+                e.component.deselectRows(selectedRows);
+            }
         }
 
         gridConfig.onRowClick = (e) => {
             $log.info('onRowClick', e);
+            if (this.domain.mode == 'NEW') {
+                return;
+            }
             this.domain.currentSelectedRecord = e.data
             this.domain.currentRecordIndex = this.domain.currentTcmWorkOrderGridResults.indexOf(e.data);
 
-            this.updateInputField();
             console.log(this.domain);
+            // update input field here because onSelectionChanged is fired before onRowClick.
+            this.updateInputField();
+            // selection change. So, update browse mode button state
+            if (this.domain.mode == 'BROWSE') {
+                this.domain.setBrowseModeButtonState();
+            }
 
             if (gridDoubleClick(e)) {
                 // On Double click, Make the row editable
