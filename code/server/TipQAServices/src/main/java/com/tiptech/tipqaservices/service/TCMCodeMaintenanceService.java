@@ -85,9 +85,9 @@ public class TCMCodeMaintenanceService {
             e.setBusinessUnit(dto.getBusinessUnit());
         }
 
-        e.setActive(dto.isActive());
-        e.setDefaultForNewAllocation(dto.isDefaultForNewAlloc());
-        e.setPreventMaterialUsage(dto.isPreventMaterialUsage());
+        e.setActive("T".equals(dto.getActive()));
+        e.setDefaultForNewAllocation("T".equals(dto.getDefaultForNewAlloc()));
+        e.setPreventMaterialUsage("T".equals(dto.getPreventMaterialUsage()));
 
         e.setAuthor(ssn.getLoginId());
         e.setAuthoredAt(cal.getDateTime());
@@ -96,7 +96,6 @@ public class TCMCodeMaintenanceService {
         return new ResponseDTO<>(new TCMAllocationStatusDTO(e));
     }
 
-    @SuppressWarnings("Duplicates")
     public ResponseDTO<TCMAllocationStatusDTO> patch(TCMAllocationStatusDTO dto) {
         TCMAllocationStatus e = dao.getByPk(dto.getId());
 
@@ -120,16 +119,16 @@ public class TCMCodeMaintenanceService {
             e.setBusinessUnit(dto.getBusinessUnit());
         }
 
-        if (dto.isActive() != e.isActive()) {
-            e.setActive(dto.isActive());
+        if (!dto.getActive().isEmpty()) {
+            e.setActive("T".equals(dto.getActive()));
         }
 
-        if (dto.isDefaultForNewAlloc() != e.isDefaultForNewAllocation()) {
-            e.setDefaultForNewAllocation(dto.isDefaultForNewAlloc());
+        if (!dto.getDefaultForNewAlloc().isEmpty()) {
+            e.setDefaultForNewAllocation("T".equals(dto.getDefaultForNewAlloc()));
         }
 
-        if (dto.isPreventMaterialUsage() != e.isPreventMaterialUsage()) {
-            e.setPreventMaterialUsage(dto.isPreventMaterialUsage());
+        if (!dto.getPreventMaterialUsage().isEmpty()) {
+            e.setPreventMaterialUsage("T".equals(dto.getPreventMaterialUsage()));
         }
 
         e.setAuthor(ssn.getLoginId());

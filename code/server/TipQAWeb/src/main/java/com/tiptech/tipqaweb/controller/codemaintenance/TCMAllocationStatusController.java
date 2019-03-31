@@ -24,12 +24,12 @@ import java.util.Map;
 @ResponseBody
 @RequestMapping(path = "tcm/cm/allocations")
 public class TCMAllocationStatusController {
-    private final static Logger l = LogManager.getLogger(TCMAllocationStatusController.class);
-    private final TCMCodeMaintenanceService s;
+    private final static Logger logger = LogManager.getLogger(TCMAllocationStatusController.class);
+    private final TCMCodeMaintenanceService service;
 
     @Autowired
-    public TCMAllocationStatusController(TCMCodeMaintenanceService s) {
-        this.s = s;
+    public TCMAllocationStatusController(TCMCodeMaintenanceService service) {
+        this.service = service;
     }
 
     @GetMapping
@@ -37,9 +37,9 @@ public class TCMAllocationStatusController {
             @RequestParam boolean active) {
         try {
             return ResponseEntity.status(200)
-                    .body(s.getAllocationStatus(active));
+                    .body(service.getAllocationStatus(active));
         } catch (Exception e) {
-            l.error(e.getMessage(), e);
+            logger.error(e.getMessage(), e);
             return ResponseEntity.status(500)
                     .body(new ResponseDTO<>(e));
         }
@@ -48,13 +48,13 @@ public class TCMAllocationStatusController {
     @PostMapping
     public ResponseEntity<ResponseDTO> create(@Valid @RequestBody TCMAllocationStatusDTO dto) {
         try {
-            return ResponseEntity.status(201).body(s.create(dto));
+            return ResponseEntity.status(201).body(service.create(dto));
         } catch (UnsupportedBusinessUnitError e) {
-            l.error(e.getMessage());
+            logger.error(e.getMessage());
             return ResponseEntity.status(403)
                     .body(new ResponseDTO(e));
         } catch (Exception e) {
-            l.error(e.getMessage(), e);
+            logger.error(e.getMessage(), e);
             return ResponseEntity.status(500)
                     .body(new ResponseDTO(e));
         }
@@ -67,13 +67,13 @@ public class TCMAllocationStatusController {
 
         dto.setId(id);
         try {
-            return ResponseEntity.status(200).body(s.patch(dto));
+            return ResponseEntity.status(200).body(service.patch(dto));
         } catch (UnsupportedBusinessUnitError e) {
-            l.error(e.getMessage());
+            logger.error(e.getMessage());
             return ResponseEntity.status(403)
                     .body(new ResponseDTO(e));
         } catch (Exception e) {
-            l.error(e.getMessage(), e);
+            logger.error(e.getMessage(), e);
             return ResponseEntity.status(500)
                     .body(new ResponseDTO(e));
         }
@@ -83,13 +83,13 @@ public class TCMAllocationStatusController {
     public ResponseEntity<ResponseDTO> activate(@PathVariable Long id) {
         try {
             return ResponseEntity.status(200)
-                    .body(s.setActive(id, true));
+                    .body(service.setActive(id, true));
         } catch (UnsupportedBusinessUnitError e) {
-            l.error(e.getMessage());
+            logger.error(e.getMessage());
             return ResponseEntity.status(403)
                     .body(new ResponseDTO(e));
         } catch (Exception e) {
-            l.error(e.getMessage(), e);
+            logger.error(e.getMessage(), e);
             return ResponseEntity.status(500)
                     .body(new ResponseDTO(e));
         }
@@ -99,13 +99,13 @@ public class TCMAllocationStatusController {
     public ResponseEntity<ResponseDTO> deactivate(@PathVariable Long id) {
         try {
             return ResponseEntity.status(200)
-                    .body(s.setActive(id, false));
+                    .body(service.setActive(id, false));
         } catch (UnsupportedBusinessUnitError e) {
-            l.error(e.getMessage());
+            logger.error(e.getMessage());
             return ResponseEntity.status(403)
                     .body(new ResponseDTO(e));
         } catch (Exception e) {
-            l.error(e.getMessage(), e);
+            logger.error(e.getMessage(), e);
             return ResponseEntity.status(500)
                     .body(new ResponseDTO(e));
         }

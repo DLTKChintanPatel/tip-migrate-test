@@ -32,9 +32,9 @@ public class TCMAllocationStatusDTO {
     @NotBlank(message = "businessUnit is required")
     private String businessUnit;
 
-    private boolean preventMaterialUsage;
+    private String preventMaterialUsage;
 
-    private boolean defaultForNewAlloc;
+    private String defaultForNewAlloc;
 
     @JsonProperty(value = "revisedBy")
     private String author;
@@ -43,17 +43,17 @@ public class TCMAllocationStatusDTO {
     @JsonDeserialize(using = JsonDateDeserializer.class)
     private Date authoredAt;
 
-    private boolean active;
+    private String active;
 
     public TCMAllocationStatusDTO(TCMAllocationStatus e) {
         this.setId(e.getPk());
         this.setTitle(e.getTitle());
         this.setDescription(e.getDescription());
         this.setBusinessUnit(e.getBusinessUnit());
-        this.setPreventMaterialUsage(e.isPreventMaterialUsage());
-        this.setDefaultForNewAlloc(e.isDefaultForNewAllocation());
+        this.setPreventMaterialUsage(e.isPreventMaterialUsage() ? "T" : "F");
+        this.setDefaultForNewAlloc(e.isDefaultForNewAllocation() ? "T" : "F");
         this.setAuthor(e.getAuthor());
         this.setAuthoredAt(e.getAuthoredAt());
-        this.setActive(e.isActive());
+        this.setActive(e.isActive() ? "T" : "F");
     }
 }

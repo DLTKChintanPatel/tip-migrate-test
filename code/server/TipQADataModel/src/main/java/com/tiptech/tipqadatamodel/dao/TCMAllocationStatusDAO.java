@@ -19,25 +19,25 @@ import java.util.List;
 @Repository
 @Transactional
 public class TCMAllocationStatusDAO {
-    private static final Logger l = LogManager.getLogger(SupplierPerformanceRIQualityDAO.class);
-    private final SessionFactory sf;
+    private static final Logger logger = LogManager.getLogger(SupplierPerformanceRIQualityDAO.class);
+    private final SessionFactory factory;
 
     @Autowired
-    public TCMAllocationStatusDAO(SessionFactory sf) {
-        this.sf = sf;
+    public TCMAllocationStatusDAO(SessionFactory factory) {
+        this.factory = factory;
     }
 
     public Session getSession() {
-        Session s = sf.getCurrentSession();
+        Session s = factory.getCurrentSession();
         if (!s.isConnected()) {
-            return sf.openSession();
+            return factory.openSession();
         }
 
         return s;
     }
 
     public CriteriaBuilder getCriteriaBuilder() {
-        return sf.getCriteriaBuilder();
+        return factory.getCriteriaBuilder();
     }
 
     public List<TCMAllocationStatus> getAllocRecords(List<String> businessUnits, boolean active) {
@@ -56,8 +56,8 @@ public class TCMAllocationStatusDAO {
                 )
         );
 
-        l.debug("sending query to store");
-        l.debug(q.getQueryString());
+        logger.debug("sending query to store");
+        logger.debug(q.getQueryString());
 
         return q.getResultList();
     }
