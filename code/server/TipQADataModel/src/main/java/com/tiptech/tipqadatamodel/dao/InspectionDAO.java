@@ -1,4 +1,4 @@
-// LINT_TAG D18645685B71E76C6DB3375ECCC1CA0ADB3B73C4FEE711E72F0C093D2B596426
+// LINT_TAG 12978D1960951157C8D55939A02353E481F3408F7E5770C6E9A98558085B1CA4
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GDefectCodes;
@@ -26,6 +26,7 @@ import com.tiptech.tipqadatamodel.domain.RiCommCrit;
 import com.tiptech.tipqadatamodel.domain.RiCommCritHist;
 import com.tiptech.tipqadatamodel.domain.RiCriteria;
 import com.tiptech.tipqadatamodel.domain.RiNumResult;
+import com.tiptech.tipqadatamodel.domain.SnSetup;
 import com.tiptech.tipqadatamodel.domain.ZNextId;
 import com.tiptech.tipqadatamodel.domain.facade.IpCommCritIntfc;
 import com.tiptech.tipqadatamodel.domain.facade.IpCriteriaIntfc;
@@ -2768,5 +2769,15 @@ public class InspectionDAO extends BaseDAO {
         return responseList;
     }
     
-    
+    public SnSetup getIpSnSetup(String businessUnit) {
+        StringBuilder sb = new StringBuilder(1024);
+        sb.append("SELECT * FROM SN_SETUP WHERE SNSETUP_SN = ");
+        sb.append(" (SELECT MAX(SNSETUP_SN) FROM SN_SETUP WHERE (BUSINESS_UNIT = :businessUnit )) AND (BUSINESS_UNIT =  :businessUnit )");
+        Session session = sessionFactory.getCurrentSession();
+        SQLQuery query = session.createSQLQuery(sb.toString());
+        query.addEntity(SnSetup.class);
+        query.setParameter("businessUnit", businessUnit);
+        SnSetup response = (SnSetup) query.uniqueResult();
+        return response;
+    }
 }

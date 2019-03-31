@@ -1,4 +1,4 @@
-// LINT_TAG DBCB38190BEC88DFC18A67013DB1845CC4B2D3CDAC4155C741B1B79D798DC818
+// LINT_TAG 92FE8257E66F22508A58E3D48EFB9955D2C28971C281FBEA2A6751AABAF0DE84
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -158,6 +158,8 @@ import com.tiptech.tipqaservices.dto.IpRecordsByDpmSnRequestDTO;
 import com.tiptech.tipqaservices.dto.IpReverseRequestDTO;
 import com.tiptech.tipqaservices.dto.IpSetupDTO;
 import com.tiptech.tipqaservices.dto.IpSpecificCriteriaResponseDTO;
+import com.tiptech.tipqaservices.dto.IpTraceableConfigurationSetupRequestDTO;
+import com.tiptech.tipqaservices.dto.IpTraceableConfigurationSetupResponseDTO;
 import com.tiptech.tipqaservices.dto.RecordToolUsageRequestDTO;
 import com.tiptech.tipqaservices.dto.SaveIpCommonCriteriaRequestDTO;
 import com.tiptech.tipqaservices.dto.SaveIpCriteriaRequestDTO;
@@ -4536,4 +4538,10 @@ public class InspectionService {
         return response;
     }
     
+    public IpTraceableConfigurationSetupResponseDTO getIpTraceableConfigurationSetup(IpTraceableConfigurationSetupRequestDTO request) {
+        IpTraceableConfigurationSetupResponseDTO response = new IpTraceableConfigurationSetupResponseDTO();
+        response.setSnSetup(inspectionDAO.getIpSnSetup(request.getBusinessUnit()));
+        response.setIpModuleSetup(securityDAO.getInProcessInspectionModuleData(request.getSecurityGroup(), request.getBusinessUnit()));
+        return response;
+    }
 }
