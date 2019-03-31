@@ -15,10 +15,10 @@
         <div class="col-md-4 col-sm-6 col-xs-10">
             <div class="row no-gutters has-feedback">
                 <label class="ng-binding">Parent Work Order</label>
-                <input type="text" ng-model="vm.domain.currentSelectedRecord.parentWorkOrder"
+                <input type="text" ng-model="vm.domain.currentInputField.parentWorkOrder"
                     class="form-control ng-pristine ng-valid ng-not-empty ng-touched">
                 <span
-                    ng-click="(vm.domain.recordCreationInProcess && !vm.domain.headerDisable) && vm.openCustomerFindForm()"
+                    ng-click="vm.parentWorkOrderFindForm()"
                     style="pointer-events: auto;cursor:pointer;left: calc(100% + 0px); border: 1px solid #ccc; border-radius: 4px;"
                     class="form-control-feedback">
                     <i class="fa fa-ellipsis-v">
@@ -32,7 +32,7 @@
                     </i>
                 </span>
                 <span
-                    ng-click="(vm.domain.recordCreationInProcess && !vm.domain.headerDisable) && vm.openCustomerFindForm()"
+                    ng-click="vm.queryData()"
                     style="pointer-events: auto;cursor:pointer;left: calc(100% + 66px); border: 1px solid #ccc; border-radius: 4px;"
                     class="form-control-feedback">
                     <i class="fa fa-refresh">
@@ -41,8 +41,9 @@
             </div>
             <div class="row no-gutters has-feedback">
                 <label class="ng-binding">Child Work Order</label>
-                <input type="text" ng-model="vm.domain.currentSelectedRecord.childWorkOrder"
-                    class="form-control ng-pristine ng-valid ng-not-empty ng-touched">
+                <!--<input type="text" ng-model="vm.domain.currentInputField.childWorkOrder"
+                    class="form-control ng-pristine ng-valid ng-not-empty ng-touched"> -->
+                <select ng-model="vm.domain.currentInputField.childWorkOrder" ng-options="select as x.childWorkOrder for x in vm.domain.originalGridData" class="form-control"></select>
                 <span
                     ng-click="(vm.domain.recordCreationInProcess && !vm.domain.headerDisable) && vm.openCustomerFindForm()"
                     style="pointer-events: auto;cursor:pointer;left: calc(100% + 0px); border: 1px solid #ccc; border-radius: 4px;"
@@ -86,17 +87,17 @@
                     ng-disabled="vm.domain.isEditMode || vm.domain.isCreatingNew"><i
                         class="glyphicon glyphicon-step-forward noMargin"></i></button>
                 <button class="btn" title="New" ng-hide="vm.domain.showingInactiveRecords"
-                    ng-click="vm.createNewLoginId()"
+                    ng-click="vm.newRecord()"
                     ng-disabled="vm.domain.isScreenReadOnly || vm.domain.isEditMode || vm.domain.isCreatingNew || vm.domain.cantAddNewLoginId"><i
                         class="glyphicon glyphicon-plus noMargin"></i></button>
                 <button class="btn" title="Delete" ng-hide="vm.domain.showingInactiveRecords" ng-click="vm.openDeleteConfirmModal()"
                     ng-disabled="vm.domain.isScreenReadOnly || vm.domain.isEditMode || vm.domain.isCreatingNew"><i
                         class="glyphicon glyphicon-minus noMargin"></i></button>
-                <button class="btn" title="Save" ng-hide="vm.domain.showingInactiveRecords" ng-click="vm.saveData()"
-                    ng-disabled="vm.domain.isScreenReadOnly || !vm.domain.isEditMode" disabled="disabled"><i
+                <button class="btn" title="Save" ng-hide="vm.domain.showingInactiveRecords" ng-click="vm.acceptChange()"
+                    ng-disabled="{{false}}"><i
                         class="glyphicon glyphicon-ok noMargin"></i></button>
-                <button class="btn" title="Cancel" ng-hide="vm.domain.showingInactiveRecords" ng-click="vm.cancelData()"
-                    ng-disabled="vm.domain.isScreenReadOnly || !(vm.domain.isEditMode || vm.domain.isCreatingNew)"
+                <button class="btn" title="Cancel" ng-hide="vm.domain.showingInactiveRecords" ng-click="vm.cancelChange()"
+                    ng-disabled="{{false}}"
                     disabled="disabled"><i class="glyphicon glyphicon-remove noMargin"></i></button>
             </div>
         </div>
@@ -105,3 +106,4 @@
         
     </ui-view>
 </div>
+<tipworkorderfindform lang='vm.vari[0]' pagescope='vm'></tipworkorderfindform>

@@ -10,12 +10,14 @@ import 'angular-ui-sortable';
 import tcmWorkOrderComponent from './tcmWorkOrder.component';
 import tcmWorkOrderDomain from './tcmWorkOrder.domain';
 import tcmWorkOrderList from './tcmWorkOrderList/tcmWorkOrderList';
+import workOrderFindModule from '../common/workOrderFindForm/workOrderFindForm';
 
 let tcmWorkOrder = angular.module('tcmWorkOrder', [
     'ui.router',
     'ui.bootstrap',
     tcmWorkOrderList.name,
     messageDialogBox.name,
+    workOrderFindModule.name
 ])
 .config(($stateProvider, $urlRouterProvider) => {
     $urlRouterProvider.otherwise('/');
@@ -29,5 +31,4 @@ let tcmWorkOrder = angular.module('tcmWorkOrder', [
 })
 .directive('tcmworkorder', tcmWorkOrderComponent)
 .factory('tcmWorkOrderDomain', tcmWorkOrderDomain.factory)
-
 export default tcmWorkOrder;

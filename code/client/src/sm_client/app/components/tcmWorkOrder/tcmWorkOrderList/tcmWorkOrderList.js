@@ -9,6 +9,7 @@ import * as Globalize from 'jquery/globalize';
 import * as dx from 'DevExpress';
 import 'angular-ui-sortable';
 import tcmWorkOrderListComponent from './tcmWorkOrderList.component';
+import TcmWorkOrderListService from './tcmWorkOrderList.svc';
 
 let tcmWorkOrderList = angular.module('tcmWorkOrderList', [
     'ui.router',
@@ -25,5 +26,6 @@ let tcmWorkOrderList = angular.module('tcmWorkOrderList', [
             });
     })
     .directive('tcmworkorderlist', tcmWorkOrderListComponent)
+    .factory('tcmWorkOrderListService', TcmWorkOrderListService.factory)
 
 export default tcmWorkOrderList;

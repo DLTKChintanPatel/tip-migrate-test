@@ -13,22 +13,27 @@ import {
 } from '../../grid/grid.controller';
 
 class tcmWorkOrderListController extends tcmWorkOrderController {
-    constructor(dataService, tcmWorkOrderDomain, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService) {
-        super('tcmWorkOrderList', dataService, tcmWorkOrderDomain, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService);
+    constructor(tcmWorkOrderListService, dataService, tcmWorkOrderDomain, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService, $compile) {
+        super('tcmWorkOrderList', dataService, tcmWorkOrderDomain, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService, $compile);
 
+        this.tcmWorkOrderListService = tcmWorkOrderListService;
         this.dataService = dataService;
         this.domain = tcmWorkOrderDomain;
         this.Scope = $scope;
         this.tcmWorkOrderGridData = [];
+        this.firstLoad = true;
 
         let self = this;
 
-        this.loadData();
-
         this.Scope.$on('TCM_WORK_ORDER_RECORD_CHANGED', function(evt, arg) {
-            self.loadData();
+            self.reLoadData();
             self.changeSelectedRow();
         });
+        this.Scope.$on('NEW_QUERY', function(evt, arg) {
+            self.loadData();
+        });
+
+        this.loadData();
     }
 
     changeSelectedRow() {
@@ -37,12 +42,25 @@ class tcmWorkOrderListController extends tcmWorkOrderController {
     }
 
     loadData() {
+        let params = {
+            parentWorkOrder: this.domain.currentInputField.parentWorkOrder
+        };
+        this.tcmWorkOrderListService.getTcmWorkOrderList(params)
+            .then(data => {
+                this.domain.originalGridData = data;
+                this.tcmWorkOrderGridData = this.domain.originalGridData;
+
+                this.reLoadData();
+            });
+    }
+
+    reLoadData() {
         if (this.domain.originalGridData) {
             this.tcmWorkOrderGridData = this.domain.originalGridData;
         } else {
             this.tcmWorkOrderGridData = this.domain.originalGridData;
         }
-        this.domain.firstLoad = true;
+        // this.domain.firstLoad = true;
         this.tcmWorkOrderGridConfig = this.listGetGridConfig(this);
         this.mapSource = new DevExpress.data.DataSource({
             store: this.domain.originalGridData.slice(),
@@ -55,12 +73,13 @@ class tcmWorkOrderListController extends tcmWorkOrderController {
         let gridConfig = new GridController().getGridDefaultConfig();
         gridConfig.columns = [{
                                 alignment: 'center',
-                                dataField: 'parent',
-                                caption: 'Parent Work Order'
+                                dataField: 'parentWorkOrder',
+                                caption: 'Parent Work Order',
+                                allowEditing: false
                             },
                             {
                                 alignment: 'center',
-                                dataField: 'child',
+                                dataField: 'childWorkOrder',
                                 caption: 'Child Work Order'
                             },
                             {
@@ -70,22 +89,22 @@ class tcmWorkOrderListController extends tcmWorkOrderController {
                             },
                             {
                                 alignment: 'center',
-                                dataField: 'part_number',
+                                dataField: 'partNumber',
                                 caption: 'Part Number'
                             },
                             {
                                 alignment: 'center',
-                                dataField: 'order_quantity',
+                                dataField: 'orderQuantity',
                                 caption: 'Order Quantity'
                             },
                             {
                                 alignment: 'center',
-                                dataField: 'date_released',
+                                dataField: 'dateReleased',
                                 caption: 'Date Released'
                             },
                             {
                                 alignment: 'center',
-                                dataField: 'date_scheduled',
+                                dataField: 'dateScheduled',
                                 caption: 'Date Scheduled'
                             }
                             ];
@@ -101,6 +120,17 @@ class tcmWorkOrderListController extends tcmWorkOrderController {
         gridConfig.bindingOptions = {
             dataSource: 'vm.results',
         }
+
+        // Editable grid configuration
+        // gridConfig.editing = {
+        //     mode: 'row'
+        // }
+
+        // // Row removed
+        // gridConfig.onRowRemoved = (e) => {
+        //     this.deleteRowFromDB(e.data);
+        // }
+
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
             $log.info('onContentReady');
@@ -155,7 +185,33 @@ class tcmWorkOrderListController extends tcmWorkOrderController {
             $log.info('onRowClick', e);
             this.domain.currentSelectedRecord = e.data
             this.domain.currentRecordIndex = this.domain.currentTcmWorkOrderGridResults.indexOf(e.data);
+
+            this.updateInputField();
             console.log(this.domain);
+
+            if (gridDoubleClick(e)) {
+                // On Double click, Make the row editable
+                //self.customEditField.approvalGroup = e.data.approvalGroup;
+                //self.oldDataForCancel = angular.copy(e.data);
+                console.log(e);
+                //e.component.editRow(e.rowIndex);
+            }
+        }
+
+        gridConfig.onRowInserted = (e) => {
+            console.log("Row inserted", e);
+            let newRowData = e.data;
+            this.insertRowToDB(newRowData);
+        }
+        gridConfig.onRowUpdated = (e) => {
+            console.log("Row Updated", e);
+        }
+        gridConfig.onRowRemoved = (e) => {
+            console.log("Row Deleted", e);
+        }
+        gridConfig.onInitNewRow = (e) => {
+            e.data.parentWorkOrder = this.domain.currentInputField.parentWorkOrder;
+            e.data.dateReleased = new Date();
         }
 
         gridConfig.stateStoring = initGridStateStoring(self, self.tcmWorkOrderGridContainer, self.tcmWorkOrderGridListGenericName);
@@ -165,6 +221,11 @@ class tcmWorkOrderListController extends tcmWorkOrderController {
 
         return gridConfig;
     }
+
+    // deleteRowFromDB(row) {
+    //     console.log('deleted row', row);
+    //     this.dataService.deleteTcmWorkOrderRecord(row);
+    // }
 }
 
 export default tcmWorkOrderListController;
