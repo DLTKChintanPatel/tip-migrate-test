@@ -1,4 +1,4 @@
-// LINT_TAG D1E0980329B835FBCE12EBC8638DBCB96D71A4901F9684C34CC98891D022F1DB
+// LINT_TAG 4F3236E7156B0A6405AF7B18EEFD2802959B6ACDCBF903D2CCE8901BA9630DC7
 'use strict';
 import $log from 'hlog';
 import CodeMaintenanceController from '../codeMaintenance.controller';
@@ -125,6 +125,7 @@ class GTMasterController extends CodeMaintenanceController {
                 } else {
                     this.userData.gtData.gtTypeObj = data.gtType;
                     this.gtType = this.userData.gtData.gtTypeObj;
+                    this.domain.gtType = this.gtType;
                 }
             })
     }

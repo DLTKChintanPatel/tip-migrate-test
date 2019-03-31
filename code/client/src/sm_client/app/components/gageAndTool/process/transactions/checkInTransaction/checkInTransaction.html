@@ -109,6 +109,14 @@
         </div>
     </div>
     <div class="row margin-btn-rows">
+        <div class="col-md-offset-4 col-md-2 text-center">
+            <label ng-attr-title="{{vm.vari[0].TRANSACTION_DATE}}">{{vm.vari[0].TRANSACTION_DATE}}</label>
+        </div>
+        <div class="col-md-2 text-center">
+            <input class="form-control" ng-model="vm.transactionDate" type="date">
+        </div>
+    </div>
+    <div class="row margin-btn-rows">
         <div class="col-md-6">
             <label
                 >{{vm.vari[0].NOTE_ONLY_ITEMS_WHICH_ARE_HIGHLIGHTED_SELECTED_ON_THE_GRID_WILL_BE_PROCESSED_AT_CHECK_OUT_OR_CHECK_IN }}</label>

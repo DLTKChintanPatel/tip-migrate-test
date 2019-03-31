@@ -1,4 +1,4 @@
-// LINT_TAG 3A15B0100484BBF75536451A6C290FBF977D72AE3B1C6F9B714F6D6F314CBF12
+// LINT_TAG 5A790026B97725B710A2C2EF2862CB05B29B7E55A62EB5D736A6F3591D95A672
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -233,13 +233,10 @@ class LinkedNcCreationPromptController {
     handleCreatedNcRecord(ncRecord) {
         this.ncLineList = [];
         for(let j = 0; j < this.parentLines.length; j++){
-            for (let i = 0; i < this.selectedLetters.length; i++) {
-                if(this.parentLines[j][this.letterFieldName] == this.selectedLetters[i][this.letterFieldName]){
-                    // this.parentLines[j].ncnumber = data.ncResults.ncnumber;
-                    this.ncLineList.push(this.getNcLineItem(
-                        ncRecord.ncsn, i, this.userData.businessUnit, 
-                        this.parentLines[i].processCode, this.parentLines[i].defectLocation));  //TODO
-                }
+            if(this.selectedLetters[0] && this.parentLines[j][this.letterFieldName] == this.selectedLetters[0][this.letterFieldName]){
+                this.ncLineList.push(this.getNcLineItem(
+                    ncRecord.ncsn, j, this.userData.businessUnit, 
+                    this.parentLines[j].processCode, this.parentLines[j].defectLocation));  //TODO
             }
         }
         if(this.ncLineList.length > 0){

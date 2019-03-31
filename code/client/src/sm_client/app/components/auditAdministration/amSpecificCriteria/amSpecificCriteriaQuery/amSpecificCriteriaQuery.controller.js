@@ -1,4 +1,4 @@
-// LINT_TAG 97CE9CB23A26CB92C6CD45150178C8D7D1EE1B9774E7E6724B6C808F1A3A7E9B
+// LINT_TAG DA624725EE6AFE7C6C97DD807FCAFE0BC59551B8979C03BBA4F6CA58802FE6C1
 'use strict';
 import $log from 'hlog';
 import AmSpecificCriteriaController from '../amSpecificCriteria.controller';
@@ -11,27 +11,28 @@ class AmSpecificCriteriaQueryController extends AmSpecificCriteriaController {
     constructor ( amSpecificCriteriaService, dataService, amspecificcriteriadomain, $state, $stateParams, $q, $scope, $location, $timeout ) {
         super( 'amSpecificCriteriaQuery', dataService, amspecificcriteriadomain, amSpecificCriteriaService, $state, $stateParams, $q, $scope, $location, $timeout );
 
-        this.amspecificcriteriadomain = amspecificcriteriadomain;
         this.amSpecificCriteriaService = amSpecificCriteriaService;
         this.userData = this.dataService.getUser().getUserData();
         this.scope = $scope;
-        if($stateParams && $stateParams.accessType){
-            this.amspecificcriteriadomain.accessType = $stateParams.accessType
-        }
-
+        
         this.partNumberMRUValues = this.dataService.getMRUList("partNumberMRU");
         this.supplierMRUValues = this.dataService.getMRUList("supplierMRU");
         this.siteCodeMRUValues = this.dataService.getMRUList('siteCodeMRU');
 
         this.locationCodeMRUValues = [];
-        this.amspecificcriteriadomain.deleteDisable = true;
-        if(this.amspecificcriteriadomain.accessType != "E"){
-            this.amspecificcriteriadomain.createNewDisable = true;
+        this.domain.deleteDisable = true;
+        if(this.domain.accessType != "E"){
+            this.domain.createNewDisable = true;
         }
         else{
-            this.amspecificcriteriadomain.createNewDisable = false;
+            this.domain.createNewDisable = false;
         }
-        this.amspecificcriteriadomain.saveDataDisable = true;
+        this.domain.saveDataDisable = true;
+
+        if(this.domain.query.active !== false) {
+            this.domain.query.active = true;
+        }
+
         this.updateButtons();
 
         let self = this;
@@ -55,39 +56,43 @@ class AmSpecificCriteriaQueryController extends AmSpecificCriteriaController {
     }
 
     queryOk () {
-        if ( this.amspecificcriteriadomain.query.siteCode ) {
-            this.dataService.addMRUEntry( "siteCodeMRU", this.amspecificcriteriadomain.query.siteCode );
+        if ( this.domain.query.siteCode ) {
+            this.dataService.addMRUEntry( "siteCodeMRU", this.domain.query.siteCode );
         }
         let params = {
             "businessUnit": this.userData.businessUnit,
-            "critCode": this.amspecificcriteriadomain.query.critCode,
-            "partNumber": this.amspecificcriteriadomain.query.partNumber,
-            "supplier": this.amspecificcriteriadomain.query.supplierNumber,
-            "siteCode": this.amspecificcriteriadomain.query.siteCode,
-            "location": this.amspecificcriteriadomain.query.locationCode,
-            "auditType": this.amspecificcriteriadomain.query.auditType,
-            "orderBy": this.amspecificcriteriadomain.query.orderBy,
-            "rStatus": this.amspecificcriteriadomain.query.active ? 'A' : 'I'
+            "critCode": this.domain.query.critCode,
+            "partNumber": this.domain.query.partNumber,
+            "supplier": this.domain.query.supplierNumber,
+            "siteCode": this.domain.query.siteCode,
+            "location": this.domain.query.locationCode,
+            "auditType": this.domain.query.auditType,
+            "orderBy": this.domain.query.orderBy,
+            "rStatus": this.domain.query.active ? 'A' : 'I'
         };
         this.amSpecificCriteriaService.queryAmSpecificCriteria( params ).then( data => {
+            $log.info("queryAmSpecificCriteria result: ", data);
             if ( data.message ) {
                 this.amSpecificCriteriaQueryWarningMessage = this.vari[0][data.message] || data.message;
                 angular.element( '#amSpecificCriteriaQueryWarningMess' ).modal( 'show' );
             } else {
-                this.amspecificcriteriadomain.clear();
-                this.amspecificcriteriadomain.criteriaGridData = data.amCriteriaList;
-                for ( let row of this.amspecificcriteriadomain.criteriaGridData ) {
+                this.domain.clear();
+                this.domain.criteriaGridData = data.amCriteriaList;
+                for ( let row of this.domain.criteriaGridData ) {
                     row.isInstTextRevised = 'F';
                 }
-                this.amspecificcriteriadomain.newQueryExecuted = true;
-                this.amspecificcriteriadomain.modifiedCritRecord = null;
+                if(this.domain.criteriaGridData && this.domain.criteriaGridData.length) {
+                    this.domain.currentCritRecordIndex = 0;
+                }
+                this.domain.newQueryExecuted = true;
+                this.domain.modifiedCritRecord = null;
                 this.$state.go( 'app.amspecificcriteria.amspecificcriterialist' );
             }
         } );
     }
 
     queryClear () {
-        this.amspecificcriteriadomain.query = {
+        this.domain.query = {
             "businessUnit": '',
             "critCode": '',
             "partNumber": '',
@@ -98,7 +103,7 @@ class AmSpecificCriteriaQueryController extends AmSpecificCriteriaController {
             "orderBy": '',
             "active" : true,
         };
-        // this.amspecificcriteriadomain.clear();
+        // this.domain.clear();
     }
 
     openPartNumberFind() {
@@ -108,7 +113,7 @@ class AmSpecificCriteriaQueryController extends AmSpecificCriteriaController {
     partNumberFindFormGridClickOK ( row ) {
         angular.element( '#partNumberQuery' ).modal( 'hide' );
         if(row && row[0].partNumber){
-            this.amspecificcriteriadomain.query.partNumber = row[0].partNumber;
+            this.domain.query.partNumber = row[0].partNumber;
         }
     }
 
@@ -120,7 +125,7 @@ class AmSpecificCriteriaQueryController extends AmSpecificCriteriaController {
     supplierFindFormGridClickOK(row) {
         angular.element('#supplierQuery').modal('hide');
         if (row) {
-            this.amspecificcriteriadomain.query.supplierNumber = row.supplierNumber;
+            this.domain.query.supplierNumber = row.supplierNumber;
         }
     }
 
@@ -135,7 +140,7 @@ class AmSpecificCriteriaQueryController extends AmSpecificCriteriaController {
 
     locationFindFormGridClickOK(row) {
         angular.element('#locationQuery').modal('hide');
-        this.amspecificcriteriadomain.query.locationCode = row[0].locateCode;
+        this.domain.query.locationCode = row[0].locateCode;
     }
 
     openAuditTypeFind() {
@@ -145,7 +150,7 @@ class AmSpecificCriteriaQueryController extends AmSpecificCriteriaController {
 
     auditTypeFindFormGridClickOK(row) {
         angular.element('#auditTypeQuery').modal('hide');
-        this.amspecificcriteriadomain.query.auditType = row.auditTypeCode;
+        this.domain.query.auditType = row.auditTypeCode;
     }
 
     clickWarningOk () {

@@ -1,4 +1,4 @@
-// LINT_TAG 9D6242BA681C6B25EC10D0C2A060A08ACCCCED0FB562D1DFF6D04BA61152BE3A
+// LINT_TAG 6CFF52D9EFC37BE1F16F4150E8B6F44B8684993F2855C4C4BC6D6A4736825E9A
 'use strict';
 
 class CheckInTransactionService {
@@ -97,6 +97,10 @@ class CheckInTransactionService {
 
     getMemoText ( request ) {
         return this.dataService.getMemo( request ).then( result => result.data );
+    }
+
+    getCurrentDBTime() {
+        return this.dataService.getCurrentDBTime().then(result => result.data);
     }
     
     static factory ( dataService ) {

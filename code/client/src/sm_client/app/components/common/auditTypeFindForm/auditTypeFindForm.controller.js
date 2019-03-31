@@ -107,6 +107,7 @@ class AuditTypeFindFormController{
             {
                 alignment: 'center',
                 dataField: 'revDate',
+                dataType: 'date',
                 caption: lang.DATE_REVISED,
             },
             {

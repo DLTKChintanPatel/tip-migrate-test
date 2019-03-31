@@ -1,3 +1,4 @@
+// LINT_TAG 76977B8EE14DC4FB5CDF09B6F2CF3289C01BFD967B4242D0E38D8C6689655D72
 'use strict';
 import $log from 'hlog';
 
@@ -290,6 +291,20 @@ class sourceResultsService {
                     }
                     container[0].innerText = options.data.attribute;
                 } 
+            },
+            {
+                alignment: 'center',
+                allowEditing: false,
+                cssClass: 'readonly',     
+                dataField: 'specMin',
+                caption:   lang.MINIMUM
+            },
+            {
+                alignment: 'center',
+                dataField: 'specMax',
+                cssClass: 'readonly',     
+                allowEditing: false,
+                caption:   lang.MAXIMUM
             },
             {   
                 id: 'target',

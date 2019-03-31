@@ -1,4 +1,4 @@
-// LINT_TAG 1484476A791A3F31E507D7B9F62019D66D36B63D0AA535968C264B15E097642E
+// LINT_TAG 353082F4370DDA5818A88C399A427BB808254E092A776DD62D9724C7AB40E575
 'use strict';
 import $log from 'hlog';
 import { openLoginIdFindForm } from '../../../../common/loginIdFindForm/loginIdFindForm.controller';
@@ -29,6 +29,16 @@ class CheckInTransactionController extends ComponentController {
         this.domain.clearTab();
         if (this.name != 'checkInTransaction') {
             this.focusId('CheckInTransactionRequestEmployee');
+        } else {
+            if(!this.transactionDate) {
+                this.checkInTransactionService.getCurrentDBTime().then(data => {
+                    if(data.message) {
+                        this.transactionDate = new Date();
+                    } else {
+                        this.transactionDate = new Date(data.currentDate);
+                    }
+                })
+            }
         }
         if (this.userData.gtData) {
             this.domain.gtPwAdmin = this.userData.gtData.gtPwadmin;
@@ -659,6 +669,7 @@ class CheckInTransactionController extends ComponentController {
         let commentsText = $('#checkInTransactionMemo2').html();
         this.domain.selectedRows = this.domain.selectedRows.map(item => {
             item.commentInText = commentsText;
+            item.inDate = this.transactionDate;
             return item;
         })
         let params = {
