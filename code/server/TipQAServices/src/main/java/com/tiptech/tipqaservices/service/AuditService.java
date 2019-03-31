@@ -1,4 +1,4 @@
-// LINT_TAG B0807E820EE628824735F7CB2A7E5C04F451C8C16CFB89D22D6FD88EC41012B7
+// LINT_TAG C6DCD34ECFDE530998EA36F74AA7C94C7E81081F054FEDB3F7CB9FBDE43D5272
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -852,6 +852,7 @@ public class AuditService {
             tempAmAuditToPgrpObj.setBusinessUnit((String)temp[2]);
             tempAmAuditToPgrpObj.setWhoModified((String)temp[3]);
             tempAmAuditToPgrpObj.setDateModified((Date)temp[4]);
+            tempAmAuditToPgrpObj.setAmAuditToPgrpPk(((BigDecimal)temp[5]).longValue());
             tempAmAuditToPgrpObj.setOrigBusinessUnit((String)temp[6]);
             tempAmAuditToPgrpObj.setDescription((String)temp[7]);
             amAuditToPgrpTabObj.add(tempAmAuditToPgrpObj);
@@ -910,6 +911,7 @@ public class AuditService {
             tempAmAuditToProcCodeObj.setBusinessUnit((String) temp[2]);
             tempAmAuditToProcCodeObj.setWhoModified((String) temp[3]);
             tempAmAuditToProcCodeObj.setDateModified((Date) temp[4]);
+            tempAmAuditToProcCodeObj.setAmAuditToProcPk(((BigDecimal)temp[5]).longValue());
             tempAmAuditToProcCodeObj.setOrigBusinessUnit((String) temp[6]);
             tempAmAuditToProcCodeObj.setDescription((String) temp[7]);
             amAuditToProcCodeTabObj.add(tempAmAuditToProcCodeObj);

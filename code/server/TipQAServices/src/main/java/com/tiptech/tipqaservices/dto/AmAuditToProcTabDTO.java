@@ -1,3 +1,4 @@
+// LINT_TAG 1C34B99AFCC745DC426041FDA7811BCFD600BCFF1823164846BCE9408B2F1237
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -17,6 +18,7 @@ import java.util.Date;
  */
 public class AmAuditToProcTabDTO {
     
+    private long amAuditToProcPk;
     private long amsn;
     private String processCode;
     private String businessUnit;
@@ -81,5 +83,13 @@ public class AmAuditToProcTabDTO {
 
     public void setDescription(String description) {
         this.description = description;
+    }
+
+    public long getAmAuditToProcPk() {
+        return amAuditToProcPk;
+    }
+
+    public void setAmAuditToProcPk(long amAuditToProcPk) {
+        this.amAuditToProcPk = amAuditToProcPk;
     }
 }

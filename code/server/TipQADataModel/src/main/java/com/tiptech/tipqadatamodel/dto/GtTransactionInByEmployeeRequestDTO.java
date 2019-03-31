@@ -1,4 +1,4 @@
-// LINT_TAG 1AD838BF368093DDDF0A2049EA0ACC3F0B3A5EECD99D79629979DCD98727D69E
+// LINT_TAG 906489726F09E86F93224B55413B54DE0BB1FE3D858A049432D33AFD93EF3187
 
 package com.tiptech.tipqadatamodel.dto;
 
@@ -51,6 +51,15 @@ public class GtTransactionInByEmployeeRequestDTO {
     private boolean toolUseInUpdated;
     private long outMtsn;
     private String commentInText;
+    private Date inDate;
+
+    public void setInDate(Date inDate) {
+        this.inDate = inDate;
+    }
+
+    public Date getInDate() {
+        return inDate;
+    }
 
     public GtTransactionInByEmployeeRequestDTO() {
     }
