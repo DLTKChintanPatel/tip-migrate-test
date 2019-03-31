@@ -46,7 +46,7 @@ class GTTypeController extends ComponentController {
         
         if( !this.domain.gtType.gtTypePk){
             if(!this.domain.gtType.typeCode || this.domain.gtType.typeCode.length < 2){
-                this.warningMessage = this.vari[0].PLEASE_ENTER_VALID_NC_TYPE;
+                this.warningMessage = this.vari[0].PLEASE_ENTER_VALID_GT_TYPE;
                 angular.element("#parentWarningMess").modal("show")
                 this.preventWarningMessageClickOk = function(){ 
                     setTimeout( function () {
