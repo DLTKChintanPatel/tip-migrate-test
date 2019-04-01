@@ -1,4 +1,4 @@
-// LINT_TAG 6EF909FA2152CE1E8099A86A05AAF201B9CEC3B64BFD2EB0A4EAFE07B420958C
+// LINT_TAG B79FE970B615FB0FE22F9265CD8F0703B80C51CA02E3D4980244D6DA220052AF
 'use strict';
 import $log from 'hlog';
 import GTMasterController from '../gtMaster.controller'
@@ -435,7 +435,7 @@ class GTMasterToolStatusController extends GTMasterController {
     }
 
     enableDisableFields() {
-        this.setElementState("toolStatus", "F", this.gtType.statusValidate, "F");
+        this.setElementState("gtStatusCode", "F", this.gtType.statusValidate, "F");
     }
 
     /**Prepare for Ch Type setup. This function will be called only if user is coming from CH Type setup */
