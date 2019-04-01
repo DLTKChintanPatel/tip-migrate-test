@@ -1,4 +1,4 @@
-// LINT_TAG 571ACE8602AC5C2842591A589C19255F835360986CFCF82B3604BCF6E317C1B0
+// LINT_TAG 5D364CE220F322EAA87070FA438E74B68DE0E3813E7A409A8802B889C9AED3D1
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -590,6 +590,10 @@ class DataService {
 
     getIpTypeHistoryList(params){
         return this.doPut('ip/getIpTypeHistoryList', params);
+    }
+
+    getTraceHistoryList(params){
+        return this.doPut('ip/getTraceHistoryList', params);
     }
 
     //Ip Type Setup Start End

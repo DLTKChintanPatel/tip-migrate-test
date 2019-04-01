@@ -1,4 +1,4 @@
-// LINT_TAG 76C3CCD8C4FE6A08AEDB7ECAB97171DC05363FF2F48DF3575CAE228624337298
+// LINT_TAG E84CC7FBFBDF30ED4C70159A2423DF83EAC2893D758AB4733A3EE5F439DB2D9C
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -46,7 +46,7 @@ class GTTypeController extends ComponentController {
         
         if( !this.domain.gtType.gtTypePk){
             if(!this.domain.gtType.typeCode || this.domain.gtType.typeCode.length < 2){
-                this.warningMessage = this.vari[0].PLEASE_ENTER_VALID_NC_TYPE;
+                this.warningMessage = this.vari[0].PLEASE_ENTER_VALID_GT_TYPE;
                 angular.element("#parentWarningMess").modal("show")
                 this.preventWarningMessageClickOk = function(){ 
                     setTimeout( function () {

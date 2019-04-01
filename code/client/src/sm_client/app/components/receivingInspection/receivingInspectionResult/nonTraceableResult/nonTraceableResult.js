@@ -1,4 +1,4 @@
-// LINT_TAG DA4DB81D063A06790B4F8C92B043448F6347B97D5E5B11EEA9E2DB8097651416
+// LINT_TAG B53CC4EAE640E9E9C81574375CDA4C1E42969A9722768F1DF291D3E67D19284F
 'use strict';
 import angular from 'angular';
 import 'angular-ui-router';
@@ -6,10 +6,12 @@ import 'angular-sanitize';
 import nonTraceableResultComponent from './nonTraceableResult.component';
 import nonTraceableResultService from './nonTraceableResult.svc';
 import infoDrilldownForm from '../../../common/infoDrilldownForm/infoDrilldownForm';
+import LinkedNcCreationPrompt from '../../../common/linkedNcCreationPrompt/linkedNcCreationPrompt';
 
 let RINonTraceableResult = angular.module('RINonTraceableResult', [
 	'ui.router','dx','ngSanitize','app.common', 'grid',
-    infoDrilldownForm.name
+    infoDrilldownForm.name,
+    LinkedNcCreationPrompt.name
 ])
     .config(($stateProvider, $urlRouterProvider)=>{
         $urlRouterProvider.otherwise('/');
