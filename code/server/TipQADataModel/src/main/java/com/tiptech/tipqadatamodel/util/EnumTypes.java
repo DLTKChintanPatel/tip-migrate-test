@@ -243,21 +243,5 @@ public final class EnumTypes {
             return value;
         }
         
-    };
-
-    public enum INVENTORY_STATUS_TYPE {
-        IN("I"),
-        OUT("O"),
-        INVENTORY("INV");
-
-        private final String value;
-
-        INVENTORY_STATUS_TYPE(String value) {
-            this.value = value;
-        }
-
-        public String getValue() {
-            return value;
-        }
     }
 }

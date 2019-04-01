@@ -23,6 +23,7 @@ import java.util.Map;
 @Controller
 @ResponseBody
 @RequestMapping(path = "tcm/cm/allocations")
+@SuppressWarnings("Duplicates")
 public class TCMAllocationStatusController {
     private final static Logger logger = LogManager.getLogger(TCMAllocationStatusController.class);
     private final TCMCodeMaintenanceService service;
@@ -33,7 +34,7 @@ public class TCMAllocationStatusController {
     }
 
     @GetMapping
-    public ResponseEntity<ResponseDTO> getAllocStatus(
+    public ResponseEntity getAllocStatus(
             @RequestParam boolean active) {
         try {
             return ResponseEntity.status(200)
@@ -46,7 +47,7 @@ public class TCMAllocationStatusController {
     }
 
     @PostMapping
-    public ResponseEntity<ResponseDTO> create(@Valid @RequestBody TCMAllocationStatusDTO dto) {
+    public ResponseEntity create(@Valid @RequestBody TCMAllocationStatusDTO dto) {
         try {
             return ResponseEntity.status(201).body(service.create(dto));
         } catch (UnsupportedBusinessUnitError e) {
@@ -61,7 +62,7 @@ public class TCMAllocationStatusController {
     }
 
     @PatchMapping(path = "{id}")
-    public ResponseEntity<ResponseDTO> update(
+    public ResponseEntity update(
             @PathVariable Long id,
             @Valid @RequestBody TCMAllocationStatusDTO dto) {
 
@@ -80,10 +81,10 @@ public class TCMAllocationStatusController {
     }
 
     @PutMapping(path = "{id}/activate")
-    public ResponseEntity<ResponseDTO> activate(@PathVariable Long id) {
+    public ResponseEntity activate(@PathVariable Long id) {
         try {
             return ResponseEntity.status(200)
-                    .body(service.setActive(id, true));
+                    .body(service.setAllocationActive(id, true));
         } catch (UnsupportedBusinessUnitError e) {
             logger.error(e.getMessage());
             return ResponseEntity.status(403)
@@ -96,10 +97,10 @@ public class TCMAllocationStatusController {
     }
 
     @PutMapping(path = "{id}/deactivate")
-    public ResponseEntity<ResponseDTO> deactivate(@PathVariable Long id) {
+    public ResponseEntity deactivate(@PathVariable Long id) {
         try {
             return ResponseEntity.status(200)
-                    .body(service.setActive(id, false));
+                    .body(service.setAllocationActive(id, false));
         } catch (UnsupportedBusinessUnitError e) {
             logger.error(e.getMessage());
             return ResponseEntity.status(403)
