@@ -1,4 +1,4 @@
-// LINT_TAG B3A112FE58A349490E80849AAC4CB744D76CC7165A5BE5080D6415B2D954DD39
+// LINT_TAG 2EFDEC9220F499E3BDEE2C11761AE47EDBC13A5600DFDC24AC88B84C28259E76
 'use strict';
 import $log from 'hlog';
 import GTMasterController from '../gtMaster.controller'
@@ -137,7 +137,7 @@ class GTMasterCalibrationController extends GTMasterController {
     updateViews() {
         $log.info('updateViews');
         this.formatDate();
-        // this.populateCodes(this.lookUpUIElementById); //TODO
+        this.populateCodes();
         this.domain.gtMasterOrig = angular.copy(this.domain.gtMaster);
         this.assignViewDataSources(this.criticalView, this.GTDrawerView);
     }
@@ -741,7 +741,7 @@ class GTMasterCalibrationController extends GTMasterController {
                 });
         //     }
         // });
-    }
+            }
 
     getCurrentDBTime() {
         this.dataService.getCurrentDBTime().then(data => {

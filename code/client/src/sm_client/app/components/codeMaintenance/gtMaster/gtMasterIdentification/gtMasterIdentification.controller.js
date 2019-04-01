@@ -1,4 +1,4 @@
-// LINT_TAG 5AAE721569A9E6E8B856834EDEC9AE4AC6B0D5A9CD1E615BA45C61D56691424F
+// LINT_TAG 686DC4841D9AB2056FE29522F599DB7459491EF8289632BB025B67BDE8F0647C
 'use strict';
 import GTMasterController from '../gtMaster.controller'
 import $log from 'hlog';
@@ -408,7 +408,7 @@ class GTMasterIdentificationController extends GTMasterController {
 
         if (element.isRequired &&
             ((element.isCustomElement && this.isNullOrEmpty(this.customElementData[element.bindValue])) ||
-                (!element.isCustomElement && element.elementType !== 'number' && this.isNullOrEmpty(this.domain.gtMaster[element.id])) ||
+                (!element.isCustomElement && element.elementType !== 'number' && (this.domain.gtMaster[element.id] == null || this.domain.gtMaster[element.id] == '')) ||
                 (
                     !element.isCustomElement && element.elementType == 'number' &&
                     (
@@ -1081,7 +1081,7 @@ class GTMasterIdentificationController extends GTMasterController {
                 "bindValue": "gtStatusCode",
                 "codePropertyName":  "gtStatusCode",
                 "descriptionPropertyName":  "statusDesc",
-                "ngChangeEventName": "dataModified",
+                "ngChangeEventName": "gtStatusCodeUpdated",
                 "isLockIconVisible":       false,
                 "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     false,
