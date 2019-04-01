@@ -1,4 +1,4 @@
-// LINT_TAG 70A8E095908DE0A338DE1F7BF63265C9FA316B09EC06299972308E26F63EAA9C
+// LINT_TAG AA586D4D4884DC6B3FC4094234CFD06419AF44FD8411A4F802AC93763FD52FA3
 'use strict';
 import $log from 'hlog';
 import ReceivingInspectionController from '../receivingInspection.controller';
@@ -174,7 +174,7 @@ class RIResultController extends ReceivingInspectionController {
                         if (data.message) {
                             rej(this.vari[0][data.message] ? this.vari[0][data.message] : data.message);
                         } else {
-                            res(data.memoHtml);
+                            res(data.text);
                         }
                     });
                 } else {
