@@ -1,4 +1,4 @@
-// LINT_TAG 68DC49BBAD0C93E0931F0A876BA6F6EED321E28BBD0682D9BBBAC4FA64D7B0D4
+// LINT_TAG 2F53431C22DDA6814C1FE25020A8B25B57266D525104ABC42750FC19A0E9E2CF
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -47,6 +47,8 @@ import com.tiptech.tipqadatamodel.dto.pwAdminRequestDTO;
 import com.tiptech.tipqaservices.dto.AcPwadminResponseDTO;
 import java.util.List;
 import com.tiptech.tipqadatamodel.domain.SpcPwadmin;
+import com.tiptech.tipqadatamodel.domain.TcmPwadmin;
+import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import com.tiptech.tipqadatamodel.dto.SaveStatisticalProcessControlModuleDTO;
 
 import com.tiptech.tipqaservices.dto.AllowedModulesRequestDTO;
@@ -58,6 +60,7 @@ import com.tiptech.tipqaservices.dto.SnPwAdminResponseDTO;
 import java.util.ArrayList;
 import com.tiptech.tipqaservices.dto.SfePwAdminResponseDTO;
 import com.tiptech.tipqaservices.dto.SpcPwAdminResponseDTO;
+import com.tiptech.tipqaservices.dto.TcmPwAdminResponseDTO;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -348,6 +351,32 @@ public class AccessService {
         return response;
     }
 
+    public TcmPwAdminResponseDTO getTemperatureControlledInventoryModuleData(ModuleSetupRequestDTO request) throws Exception {
+        TcmPwAdminResponseDTO response = new TcmPwAdminResponseDTO();
+        List<String> securityGroups = new ArrayList<>();
+        if(request.getSecurityGroup() == null) {
+            securityGroups = userInfo.getSecurityGroups();
+        } else {
+            securityGroups.add(request.getSecurityGroup());
+        }
+        TcmPwadmin pwadmin = securityDAO.getPwadmin(securityGroups,
+                request.getBusinessUnit(), TcmPwadmin.class);
+        // Set default value if does not exist
+        if(pwadmin == null) {
+            pwadmin = new TcmPwadmin();
+            pwadmin.setAllowInventoryItemSplit("F");
+            pwadmin.setAllowInventoryRequalification("F");
+            pwadmin.setAllowPreReleaseCheckOut("F");
+            pwadmin.setLimitChangeInventoryStatusOnly("F");
+            pwadmin.setConditionalFormattingAllowance(0);
+            pwadmin.setSecurityGroup(request.getSecurityGroup());
+            pwadmin.setBusinessUnit(request.getBusinessUnit());
+            pwadmin.setTcmPwadminPk(0);
+        }
+        response.setTcmPwadmin(pwadmin);
+        return response;
+    }
+
     public SpcPwAdminResponseDTO saveOrUpdateStatisticalProcessControlModule(
             SaveStatisticalProcessControlModuleDTO request) {
 
@@ -358,6 +387,15 @@ public class AccessService {
 
         SpcPwAdminResponseDTO response = new SpcPwAdminResponseDTO();
         response.setSpcPwadmin(spcPwadmin);
+        return response;
+    }
+
+    public BaseDTO saveOrUpdateTemperatureControlledInventoryModule(TcmPwAdminResponseDTO request) {
+        TcmPwadmin pwadmin = request.getTcmPwadmin();
+        pwadmin.setSecurityGroup(request.getSecurityGroup());
+        pwadmin.setBusinessUnit(request.getBusinessUnit());
+        securityDAO.saveOrUpdate(pwadmin);
+        BaseDTO response = new BaseDTO();
         return response;
     }
 }
