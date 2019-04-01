@@ -1,4 +1,4 @@
-// LINT_TAG CCD3906C370ABFC2C349124599178354CDFE308BA2ED9BDC5012A4F76CC8C0D7
+// LINT_TAG A9574BA3387E159ED958E0D5B9C44BCF7989EB78FA012B3176A7FF0D02B23DDB
 'use strict';
 
 class Enums {
@@ -954,6 +954,8 @@ class Enums {
         this.MASS_UPDATE_WO_OPERATION_STEPS_WORK_INSTRUCTION_GRID_CONTAINER = "massUpdateWoOperationStepsWorkInstructionGridContainer";
         this.MASS_UPDATE_ROUTE_WORK_INSTRUCTION_GRID_CONTAINER = "massUpdateRouteWorkInstructionGridContainer";
         this.MASS_UPDATE_ROUTE_OPERATION_STEPS_WORK_INSTRUCTION_GRID_CONTAINER = "massUpdateRouteOperationStepsWorkInstructionGridContainer";
+        this.IM_SETUP_REVISION_HISTORY_GRID_CONTAINER = "imSetupRevisionHistoryGridContainer";
+        this.IM_SETUP_REVISION_HISTORY_GENERIC_NAME = "imSetupRevisionHistoryGenericName";
         this.VALIDATION_TYPE = {
             'OFF': 'O',
             'LOOKUP': 'L',

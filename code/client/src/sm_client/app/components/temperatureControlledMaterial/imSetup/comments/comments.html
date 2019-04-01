@@ -1,0 +1,12 @@
+<div class=" white-bk" style="padding:20px">
+    <div class="row">
+        <div class="col-md-12">
+            <label>{{vm.vari[0].COMMENTS}}</label>
+            <div id="imSetupComments" contenteditable="true" class="form-control input-md"
+                ng-disabled="vm.isFieldReadOnly()"
+                style="overflow:auto;resize:both;height:300px" ng-model="vm.domain.currentSelectedRecord.commentText"></div>
+            <attachmentbar class="dropdown" settings="vm.commentsAttachSettings" save-parent="vm.commentsAttachmentSaveEvent(attachmentGrp)">
+            </attachmentbar>
+        </div>
+    </div>
+</div>

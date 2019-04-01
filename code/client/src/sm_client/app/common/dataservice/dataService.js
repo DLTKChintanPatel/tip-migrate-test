@@ -1,4 +1,4 @@
-// LINT_TAG 409D1DEFEE51604D92472439FD9F344E50056A74C6377878F2E7805BF00DB948
+// LINT_TAG 983F9DA8CFABCF487523E7D169BBD7DB4C3210CEA2AA0C47D645E9993ACB1943
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -6965,6 +6965,14 @@ class DataService {
 
     massUpdateWorkInstructionForWorkOrder(params) {
         return this.doPut('massUpdateWorkInstructionForWorkOrder', params);
+    }
+
+    getImSetupRevisionList(params) {
+        return this.doPut('tcm/getImSetupRevisionList', params);
+    }
+
+    saveImSetup(params) {
+        return this.doPut('tcm/saveImSetup', params);
     }
     
     static factory($q, $http, restService) {

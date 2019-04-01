@@ -1,4 +1,4 @@
-// LINT_TAG 34F75B3ED439156197B86517D0DB3DC86C6605F7AA6D83528A18261C95985703
+// LINT_TAG 274DFFC5FC543402CA3BC566A79C4CA1CA161C6E4053E9B8A1AA33443AD23D5B
 // import '../../styles/devExTheme.css!';
 import angular from 'angular';
 import './nonconformance/nonconformance';
@@ -159,6 +159,7 @@ import './workOrderTraveller/workOrderTraveller';
 import './configurationInterface/configurationInterface';
 //import approvalGroup from './codeMaintenance/approvalGroup/approvalGroup';
 import recordToolUsage from './gageAndTool/process/transactions/recordToolUsage/recordToolUsage';
+import imSetup from './temperatureControlledMaterial/imSetup/imSetup';
 
 export default angular.module('app.components', [
     'app.nonconformance',
@@ -309,6 +310,7 @@ export default angular.module('app.components', [
     'app.snprocreporttype',
     'app.traceelementstatus',
     'app.internalcustserialnumrel',
-    recordToolUsage.name
+    recordToolUsage.name,
+    imSetup.name
 ])
     .controller('ComponentController', ComponentController);

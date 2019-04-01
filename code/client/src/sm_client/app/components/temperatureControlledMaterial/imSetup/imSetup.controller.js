@@ -1,0 +1,173 @@
+// LINT_TAG 743FDAE593D0804578854CA3CE933DB60C2F10E2A9266E4160E9563A675F11E3
+'use strict';
+import ComponentController from '../../components.controller';
+
+class ImSetupController extends ComponentController {
+    constructor(name, imSetupService, dataService, $state, imSetupDomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService) {
+        super(name, dataService, $state, $q, $scope);
+        this.scope = $scope;
+        this.userData = this.dataService.getUser().getUserData();
+        this.imSetupService = imSetupService;
+        this.domain = imSetupDomain;
+        this.messageDialogBoxService = messageDialogBoxService;
+        this.$timeout = $timeout;
+        this.vari = this.dataService.returnLanguage();
+        this.domain.screenReadOnly = false; // TODO: menu item access
+        if (!this.vari) {
+            this.initLanguage($timeout);
+        }
+
+        let self = this;
+        $scope.$on('UPDATE_LANG', function (event, arg) {
+            self.vari = self.dataService.returnLanguage();
+        });
+
+        if (!$state.previousState.name.includes("app.imsetup")) {
+            this.domain.clear();
+        }
+    }
+
+    getImSetupRevisionHistory() {
+        let params = {
+            businessUnit: this.userData.businessUnit
+        };
+        this.imSetupService.getImSetupRevisionList(params).then(data => {
+            if(data.message) {
+                this.showWarningMessage(data.message);
+            } else {
+                this.domain.revisionHistoryData = data.imSetupList ? data.imSetupList : [];
+                this.domain.revisionHistoryData = this.domain.revisionHistoryData.map(row => {
+                    row.reqToolNum = row.reqToolNum == 'T' ? true: false;
+                    row.allowShelfLifeExpirationEntry = row.allowShelfLifeExpirationEntry == 'T' ? true: false;
+                    return row;
+                });
+            }
+        });
+    }
+
+    showWarningMessage(msg) {
+        return this.messageDialogBoxService.show(this.getVariMessage(msg), this.enums.MESSAGE_DIALOG_BOX.OK);
+    }
+
+    prevRecord() {
+        let currentRecordIndex = this.domain.currentImSetupGridResults.indexOf(this.domain.currentSelectedRecord);
+        if (this.domain.currentImSetupGridResults && this.domain.currentImSetupGridResults.length > 1 && currentRecordIndex > 0) {
+            currentRecordIndex--;
+            this.setRecord(this.domain.currentImSetupGridResults[currentRecordIndex]);
+        }
+    }
+
+    nextRecord() {
+        let currentRecordIndex = this.domain.currentImSetupGridResults.indexOf(this.domain.currentSelectedRecord);
+        if (this.domain.currentImSetupGridResults && this.domain.currentImSetupGridResults.length > 1 && currentRecordIndex < this.domain.currentImSetupGridResults.length - 1) {
+            currentRecordIndex++;
+            this.setRecord(this.domain.currentImSetupGridResults[currentRecordIndex]);
+        }
+    }
+
+    firstRecord() {
+        let currentRecordIndex = this.domain.currentImSetupGridResults.indexOf(this.domain.currentSelectedRecord);
+        if (this.domain.currentImSetupGridResults && this.domain.currentImSetupGridResults.length > 1) {
+            currentRecordIndex = 0;
+            this.setRecord(this.domain.currentImSetupGridResults[currentRecordIndex]);
+        }
+    }
+
+    lastRecord() {
+        let currentRecordIndex = this.domain.currentImSetupGridResults.indexOf(this.domain.currentSelectedRecord);
+        if (this.domain.currentImSetupGridResults && this.domain.currentImSetupGridResults.length > 1) {
+            currentRecordIndex = this.domain.currentImSetupGridResults.length - 1;
+            this.setRecord(this.domain.currentImSetupGridResults[currentRecordIndex]);
+        }
+    }
+
+    setRecord(record) {
+        this.domain.currentSelectedRecord = record;
+        this.scope.$broadcast('IM_REVISION_HISTORY_RECORD_CHANGED');
+    }
+
+    canAdd() {
+        return !this.domain.screenReadOnly && !this.domain.recordEdited;
+    }
+
+    canDelete() {
+        return !this.domain.screenReadOnly && !this.objectIsEmpty(this.domain.currentSelectedRecord) && !this.domain.recordEdited;
+    }
+
+    canSaveOrCancel() {
+        return !this.domain.screenReadOnly && this.domain.recordEdited;
+    }
+
+    allowNext() {
+        let currentRecordIndex = this.domain.currentImSetupGridResults.indexOf(this.domain.currentSelectedRecord);
+        return !this.domain.recordEdited && this.domain.currentImSetupGridResults.length && currentRecordIndex != -1 && currentRecordIndex != this.domain.currentImSetupGridResults.length - 1;
+    }
+
+    allowPrev() {
+        let currentRecordIndex = this.domain.currentImSetupGridResults.indexOf(this.domain.currentSelectedRecord);
+        return !this.domain.recordEdited && this.domain.currentImSetupGridResults.length && currentRecordIndex != -1 && currentRecordIndex;
+    }
+
+    isFieldReadOnly() {
+        return this.domain.screenReadOnly || !this.domain.recordEdited;
+    }
+
+    createNewImSetup() {
+        let maxRevision = this.domain.revisionHistoryData[0] ? this.domain.revisionHistoryData[0].revision: 0;
+        this.domain.lastSelectedRecord = this.domain.currentSelectedRecord;
+        if (maxRevision > 0 && this.domain.currentSelectedRecord.revision < maxRevision) {
+            this.messageDialogBoxService.show(this.getVariMessage('SELECTING_A_PREVIOUS_REVISION_WILL_REVERT_ALL_PARAMETERS_TO_MATCH_THE_SETTING_OF_THE_HIGHLIGHTED_EARLIER_REVISION_DO_YOU_WISH_TO_CONTINUE'), this.enums.MESSAGE_DIALOG_BOX.YESNO)
+                .then(res => {
+                    if(res == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                        this.domain.currentSelectedRecord = angular.copy(this.domain.currentSelectedRecord);
+                        this.domain.currentSelectedRecord.revision = maxRevision + 1;
+                        this.startNewSetup();
+                    }
+                });
+        } else if (maxRevision == 0){
+            this.domain.currentSelectedRecord = this.domain.getDefaultSetup();
+            this.domain.currentSelectedRecord.revision = maxRevision + 1;
+            this.startNewSetup();
+        } else {
+            this.domain.currentSelectedRecord = angular.copy(this.domain.currentSelectedRecord);
+            this.domain.currentSelectedRecord.revision = maxRevision + 1;
+            this.startNewSetup();
+        }
+    }
+
+    startNewSetup() {
+        this.domain.recordEdited = true;
+        this.$state.go('app.imsetup.validation');
+    }
+
+    cancelChanges() {
+        this.domain.currentSelectedRecord = this.domain.lastSelectedRecord;
+        this.domain.recordEdited = false;
+        this.segmentScope.$broadcast('IM_REVISION_HISTORY_RECORD_CHANGED');
+    }
+
+    saveChanges() {
+        let params = {
+            businessUnit: this.userData.businessUnit,
+            imSetup: {
+                ...this.domain.currentSelectedRecord,
+                reqToolNum: this.domain.currentSelectedRecord.reqToolNum == true ? 'T' : 'F',
+                allowShelfLifeExpirationEntry: this.domain.currentSelectedRecord.allowShelfLifeExpirationEntry == true ? 'T' : 'F',
+            },
+            commentText: this.domain.currentSelectedRecord.commentText
+        };
+        this.imSetupService.saveImSetup(params).then(data => {
+            if(data.message) {
+                this.showWarningMessage(data.message);
+            } else {
+                this.domain.revisionHistoryData.unshift(data.imSetup);
+                this.domain.currentSelectedRecord = data.imSetup;
+                this.domain.recordEdited = false;
+                this.scope.$broadcast('IM_REVISION_HISTORY_RECORD_CHANGED');
+            }
+        })
+    }
+
+}
+
+export default ImSetupController;
