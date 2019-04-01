@@ -1,3 +1,4 @@
+// LINT_TAG 6F6AFD4032426A1D1F3383547AEAC1968B3D4472AFA9C87AB0F0FA6F8204D37B
 'use strict';
 import $log from 'hlog';
 
@@ -63,6 +64,7 @@ class ReceivingQualityService
                     cssClass: 'readonly',
                     alignment: 'center',
                     dataField: 'dateRec',
+                    dataType : 'date',
                     caption: lang.DATE_RECEIVED
                 }, {
                     allowEditing: false,
@@ -75,6 +77,7 @@ class ReceivingQualityService
                     cssClass: 'readonly',
                     alignment: 'center',
                     dataField: 'dueDate',
+                    dataType : 'date',
                     caption: lang.DATE_MRP_NEEDED
                 }, {
                     allowEditing: false,
@@ -93,6 +96,7 @@ class ReceivingQualityService
                     cssClass: 'readonly',
                     alignment: 'center',
                     dataField: 'dateCompleted',
+                    dataType : 'date',
                     caption: lang.DATE_COMPLETED
                 }, {
                     allowEditing: false,

@@ -1,4 +1,4 @@
-// LINT_TAG 6DFB9A06249DFE825BF6D2E741738817640D2FF0DD4F502D385A7E2E67D7BB0D
+// LINT_TAG F363B9DDC016A1DC88F104C32E301DD91570775CDFCD68B808FFF8C03FE0F2CA
 'use strict';
 
 class woOpStepRelService {
@@ -176,6 +176,7 @@ class woOpStepRelService {
             {            
                 alignment: 'center',
                 dataField: 'hostLastImportDate',
+                dataType : 'date',
                 caption: lang.HOST_IMPORT_DATE,
                 allowEditing: false,
                 cssClass:     'readonly'
@@ -212,6 +213,7 @@ class woOpStepRelService {
                 alignment: 'center',
                 dataField: 'dateModifiedStep',
                 allowEditing: false,
+                dataType : 'date',
                 caption: lang.DATE_REVISED,
                 cssClass:     'readonly'
             },                       

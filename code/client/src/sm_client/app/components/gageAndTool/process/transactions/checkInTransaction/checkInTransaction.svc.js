@@ -1,4 +1,4 @@
-// LINT_TAG 6CFF52D9EFC37BE1F16F4150E8B6F44B8684993F2855C4C4BC6D6A4736825E9A
+// LINT_TAG 6775AD779019FB87FF37AE7BD18F57CF2E1D478E41567F2AC900FF3445D76E44
 'use strict';
 
 class CheckInTransactionService {
@@ -70,6 +70,7 @@ class CheckInTransactionService {
             {
                 alignment: 'center',
                 dataField: 'pmDueDate',
+                dataType : 'date',
                 caption: lang.DATE_NEXT_PM_DUE
             },
             {

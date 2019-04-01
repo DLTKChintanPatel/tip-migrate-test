@@ -1,4 +1,4 @@
-// LINT_TAG 5E816C5C67CAEB09AD9C9F8B65BA7633B0163A340C5781690E3A7EAD44147DE3
+// LINT_TAG 3AC49496AF45E52DAC995D5A99BFF8C064A2D1A65B87437106814DAB06DCE964
 'use strict';
 
 class riMaintainLocByInspectionListService {
@@ -25,6 +25,7 @@ class riMaintainLocByInspectionListService {
             {            
                 alignment: 'center',
                 dataField: 'dateRec',
+                dataType : 'date',
                 caption: lang.DATE_RECEIVED
             },
             {            

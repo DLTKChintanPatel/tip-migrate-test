@@ -1,4 +1,4 @@
-// LINT_TAG 644889D76329607331C18AD00C986FEF2BE3D150AE266636CE72DFBE004B7B6F
+// LINT_TAG 9C2E87A95C766D0176BEB9661F577956B984405658AA52517ED78212112204CA
 'use strict';
 import $log from 'hlog';
 
@@ -46,6 +46,7 @@ class caApprovalsService {
             {
                 alignment: 'center',
                 dataField: 'datetimeAppr',
+                dataType : 'date',
                 caption: lang.DATE_TIME_APPRO
             },
             {

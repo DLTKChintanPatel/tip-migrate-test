@@ -1,4 +1,4 @@
-// LINT_TAG 37CC30CB712C9C5F312DEA47CE3EAAD6EB16885E7B0A44A7D7ABF86A55251C0E
+// LINT_TAG C291584A78366C831A7D8E12A1BDAED09DE76AA2FA656E556EB670B996E309D0
 'use strict';
 import $log from 'hlog';
 //import dmProcessController from '../../dmProcess.controller';
@@ -440,6 +440,7 @@ class DmAssociatedCustomersController extends dmEvaluationController {
             {
                 alignment: 'center',
                 dataField: 'dateModified',
+                dataType : 'date',
                 caption: lang.DATE_REVISED,
                 allowEditing: false,
                 cssClass:     'readonly',

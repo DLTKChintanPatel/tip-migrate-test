@@ -1,4 +1,4 @@
-// LINT_TAG CECB16A7A64E3D978753E4669F0C518762EC837781C7AE15714AAAFC90414887
+// LINT_TAG 8C12906C41EEC6884E15A2015CC3D52AFB18E0841491410F419139AE7057AF24
 'use strict';
 import WorkInstructionController from '../workInstruction.controller';
 import GridController from '../../grid/grid.controller';
@@ -271,6 +271,7 @@ class WorkInstructionListController extends WorkInstructionController {
             {
                 alignment: 'center',
                 dataField: 'dateModified',
+                dataType : 'date',
                 caption: lang.DATE_REVISED
             },
             {
@@ -317,16 +318,19 @@ class WorkInstructionListController extends WorkInstructionController {
          {
              alignment: 'center',
              dataField: 'adddate',
+             dataType : 'date',
              caption: lang.DATE_ADDED_TO_SYSTEM
          },
          {
              alignment: 'center',
              dataField: 'jobdate',// find the date
+             dataType : 'date',
              caption: lang.DATE_RELEASED
          },
          {
              alignment: 'center',
              dataField: 'schCompleteDate',// find the date
+             dataType : 'date',
              caption: lang.DATE_COMPLETE_SCHED,
          },
          {
@@ -442,6 +446,7 @@ class WorkInstructionListController extends WorkInstructionController {
          {
              alignment: 'center',
              dataField: 'dateModifiedRouting',//Find Value
+             dataType : 'date',
              caption: lang.ROUTE_REV_DATE
          },
          {

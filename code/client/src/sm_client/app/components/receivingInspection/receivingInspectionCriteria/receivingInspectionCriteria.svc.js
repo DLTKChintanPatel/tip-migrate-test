@@ -1,4 +1,4 @@
-// LINT_TAG D6488DB640B4A62708375E2D1752563701F5B0F20D577D095D7DBB246C6B1A3D
+// LINT_TAG 10145FC867F8B770CC148D2E5593627C87C6B5800C437A8CA1F14C0D5AA21636
 'use strict';
 
 class ReceivingInspectionCriteriaService {
@@ -300,12 +300,9 @@ class ReceivingInspectionCriteriaService {
                 alignment: 'center',
                 dataField: 'revisionDate',
                 caption: lang.DATE_REVISED,
+                dataType : 'date',
                 allowEditing: false,
-                cssClass: 'readonly',
-                calculateCellValue: (data) => {
-                    let cellValue = (data) ? this.dateToFrmtDateDetailed(data.revisionDate) : '';
-                    return cellValue;
-                },
+                cssClass: 'readonly'
             },
             {
                 alignment: 'center',
@@ -464,6 +461,7 @@ class ReceivingInspectionCriteriaService {
             {
                 "alignment": "center",
                 "dataField": 'firstDate',
+                "dataType" : 'date',
                 "caption": lang.DATE_OF_FIRST_ARTICLE_INSPECTION
             },
             {
@@ -552,6 +550,7 @@ class ReceivingInspectionCriteriaService {
             {
                 "alignment": "center",
                 "dataField": 'dateCompleted',
+                "dataType" : 'date',
                 "caption": lang.DATE_COMPLETED
             },
             {
@@ -567,6 +566,7 @@ class ReceivingInspectionCriteriaService {
             {
                 "alignment": "center",
                 "dataField": 'configEffectiveDate',
+                "dataType" : 'date',
                 "caption": lang.CONFIGURATION_EFFECTIVE_DATE
             },
             {

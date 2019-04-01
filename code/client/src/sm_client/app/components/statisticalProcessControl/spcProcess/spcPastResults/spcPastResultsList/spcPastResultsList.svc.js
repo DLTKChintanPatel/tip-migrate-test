@@ -1,4 +1,4 @@
-// LINT_TAG EA41439374E618CC8C1B45B2AE74A062BF53E3C80C8E3EC2B45FDD3E96EA9924
+// LINT_TAG F6E3267285F7A8FB7EFE382C29EEA07273F70FB51A57FDF536CAB0B845DDB672
 'use strict';
 
 class SpcPastResultsListService {
@@ -66,6 +66,7 @@ class SpcPastResultsListService {
             {
                 alignment: 'center',
                 dataField: 'sessionDate',
+                dataType : 'date',
                 caption: lang.DATE_OF_SESSION
             },
             {

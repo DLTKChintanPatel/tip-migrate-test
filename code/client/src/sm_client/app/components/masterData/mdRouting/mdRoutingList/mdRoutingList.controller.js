@@ -1,4 +1,4 @@
-// LINT_TAG B1DCBB6E7B9544D19FD02BA3BED177A3094C93EA98B162F96209C913250D706B
+// LINT_TAG FA736AA067B07BAD5D8C7A892B8D68627B0ED66B4B8DF832ED8A99A5A023E050
 'use strict';
 import mdRoutingController from '../mdRouting.controller';
 import GridController from '../../../grid/grid.controller';
@@ -175,6 +175,7 @@ class mdRoutingListController extends mdRoutingController {
             {
                 alignment: 'center',
                 dataField: 'dateModified',
+                dataType : 'date',
                 caption: lang.DATE_REVISED
             },
             {

@@ -1,4 +1,4 @@
-// LINT_TAG 248BCF8FF29915ED31B7F36C7B4EAD87BEA7F639E19AECC44D9A8EFF79D2C786
+// LINT_TAG 9E65F5874693015F354CF843EF362BFA5934F6EE5A4D1BEB9C4E71E761559DFF
 'use strict';
 import masterDataController from '../masterData.controller';
 import GridController from '../../grid/grid.controller';
@@ -503,6 +503,7 @@ class mdRoutingController extends masterDataController {
             {
                 alignment: 'center',
                 dataField: 'dateModified',
+                dataType : 'date',
                 caption: lang.DATE_REVISED
             },
             {
@@ -647,6 +648,7 @@ class mdRoutingController extends masterDataController {
         {            
             alignment: 'center',
             dataField: 'hostLastImportDate',
+            dataType : 'date',
             caption: lang.HOST_IMPORT_DATE,
             allowEditing: false,
             cssClass:     'readonly'

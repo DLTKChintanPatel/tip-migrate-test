@@ -1,3 +1,4 @@
+// LINT_TAG BF510733B0D752FAE2EFE49D910748A48BE5CBFE30CB99667F0A57DF30A459FC
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -69,6 +70,7 @@ class ChartWizardService {
                dataField: 'lastModified',
                allowFiltering: false,
                allowSorting: false,
+               dataType : 'date',
                caption: lang.DATE_MODIFIED
            },
            {

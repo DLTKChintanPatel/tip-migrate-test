@@ -1,4 +1,4 @@
-// LINT_TAG F48A1385BDA18A6416FD4CAF1835E46FAA8E91492533F551F0212FB769A4279E
+// LINT_TAG 6DC9916ECC13A734D679EECBC89A84C40DE3DC1C418B6877FEBBEC3101C937A3
 'use strict';
 import $log from 'hlog';
 import { getGridInstance } from '../../grid/grid.controller';
@@ -957,6 +957,7 @@ class tcDetailService {
                 "alignment":    'center',
                 "dataField":    'dateModified',
                 "allowEditing": false,
+                "dataType" : 'date',
                 "caption":      lang.DATE_REVISED
             },
             {

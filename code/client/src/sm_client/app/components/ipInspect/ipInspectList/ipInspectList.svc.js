@@ -1,4 +1,4 @@
-// LINT_TAG 4CA675939D62112E0A430AECF3AC04602737D96B83230423278EE25D9113B166
+// LINT_TAG 39EE51FFFBAA87335798513CAEEA1FFD013B1359B0FDC1512E604045ACE2108F
 'use strict';
 import $log from 'hlog';
 
@@ -169,6 +169,7 @@ class ipInspectListService {
             {
                 "alignment": "center",
                 "dataField": 'dateCompleted',
+                "dataType" : 'date',
                 "caption":   lang.DATE_INSP_COMPLETE
             },
             {

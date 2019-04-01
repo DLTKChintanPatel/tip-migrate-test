@@ -1,3 +1,4 @@
+// LINT_TAG 8B2C540CBB60EDCDCB5D5876F76A5D491ED6A05AA8D4E8286CF6D0AB3AE80540
 'use strict';
 import $log from 'hlog';
 
@@ -118,6 +119,7 @@ class smProcessCapabilityService {
                 cssClass: 'readonly',  
                 alignment: 'center',
                 dataField: 'addDate',
+                dataType : 'date',
                 caption: lang.DATE_REVISED
             },
             {            

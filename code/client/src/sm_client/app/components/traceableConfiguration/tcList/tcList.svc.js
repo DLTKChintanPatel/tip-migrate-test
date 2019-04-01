@@ -1,4 +1,4 @@
-// LINT_TAG A3BA2FE8454944519FC99C27953C0865C97179E83D2C0F42E3B264D7DC96C384
+// LINT_TAG 74386279E724BBFB47820620AD734667B6D2ACC286914F8AA608C31B021D9C8A
 'use strict';
 
 class documentViewerQueryService {
@@ -136,6 +136,7 @@ class documentViewerQueryService {
             {
                 "alignment": 'center',
                 "dataField": 'ulDateCode',
+                "dataType" : 'date',
                 "caption":   lang.DATE_CODE
             },
             {

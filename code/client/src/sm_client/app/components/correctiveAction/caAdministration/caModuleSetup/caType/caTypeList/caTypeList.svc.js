@@ -1,4 +1,4 @@
-// LINT_TAG 1C23C21EC0B2D9D2555530FB078C5FD681E19EDBE07ACCD68CD22E90C18C565B
+// LINT_TAG 50454BE23E326FE70D25C635204373905985804C2DC7810B3F87FE5F6367C14D
 'use strict';
 
 class CaTypeListService {
@@ -39,6 +39,7 @@ class CaTypeListService {
             {
                 alignment: 'center',
                 dataField: 'revDateText',
+                dataType : 'date',
                 caption: lang.DATE_REVISED
             },
             {

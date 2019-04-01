@@ -1,4 +1,4 @@
-// LINT_TAG 19458B6C1EB8C3D251D9DAAECB0E21D32C32948681C297FFB7ADFBB6A83E36AC
+// LINT_TAG 6854A190EC66762FD315223E840CBDFCA211849042962F6B8AAE104E4CF34466
 'use strict';
 import $log from 'hlog';
 
@@ -283,6 +283,7 @@ class ncDispositionService {
             {
                 alignment: 'center',
                 dataField: 'dateModified',
+                dataType : 'date',
                 caption: lang.DATE_MODIFIED
             },
             {
@@ -521,6 +522,7 @@ class ncDispositionService {
             }, {
                 alignment: "center",
                 allowEditing: false,
+                dataType : 'date',
                 caption: lang.DATE_COMPLETED,
                 dataField: 'dateActionCompleted'
             }, {
@@ -531,6 +533,7 @@ class ncDispositionService {
             }, {
                 alignment: "center",
                 allowEditing: false,
+                dataType : 'date',
                 caption: lang.DATE_INSPECTED,
                 dataField: 'dateInspected'
             }            
@@ -576,6 +579,7 @@ class ncDispositionService {
             }, {
                 alignment: "center",
                 allowEditing: false,
+                dataType : 'date',
                 caption: lang.DATE_COMPLETED,
                 dataField: 'dateActionCompleted'
             }, {
@@ -586,6 +590,7 @@ class ncDispositionService {
             }, {
                 alignment: "center",
                 allowEditing: false,
+                dataType : 'date',
                 caption: lang.DATE_INSPECTED,
                 dataField: 'dateInspected'
             } , {
@@ -596,6 +601,7 @@ class ncDispositionService {
             } , {
                 alignment: "center",
                 allowEditing: false,
+                dataType : 'date',
                 caption: lang.DATE_MODIFIED,
                 dataField: 'dateModified'
             }               

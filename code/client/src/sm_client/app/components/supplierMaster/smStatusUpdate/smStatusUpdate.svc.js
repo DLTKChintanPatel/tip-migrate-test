@@ -1,4 +1,4 @@
-// LINT_TAG 941A2F9F73E97EC7F6F882D4586D6B1A082812C3539FE5E743A99A4EAF3D8FDF
+// LINT_TAG 8230FFC7282BC8ED58505567E72755A5CDDCC31275D6416EE8B6C33336806C3C
 'use strict';
 import $log from 'hlog';
 
@@ -73,6 +73,7 @@ class smStatusUpdateService {
                 cssClass: 'readonly',
                 alignment: 'center',
                 dataField: 'CDatetime',
+                dataType : 'date',
                 caption: lang.DATE_REVISED
             },
             {          

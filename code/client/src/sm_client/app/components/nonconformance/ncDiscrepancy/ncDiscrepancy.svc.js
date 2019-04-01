@@ -1,4 +1,4 @@
-// LINT_TAG 517D28B02FC1F685B816937FB8C4C15AD299ED5DE4AEFB9A72F4A76DF9D70797
+// LINT_TAG 9AEB787A90DDE8E235A2694CFC8332120EC0EB129BAB924DC4FD7159EBF41B14
 'use strict';
 import $log from 'hlog';
 
@@ -250,6 +250,7 @@ class ncDiscrepancyService {
             {
                 alignment: 'center',
                 dataField: 'dateModified',
+                dataType : 'date',
                 caption: lang.DATE_MODIFIED
             },
             {

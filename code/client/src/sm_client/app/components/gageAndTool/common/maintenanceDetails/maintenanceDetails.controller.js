@@ -1,4 +1,4 @@
-// LINT_TAG 59A9A9F31FDF9629C78CD5E613D67205A40A01466AEAACF0F72FDF78668CAB3E
+// LINT_TAG E0F92D979BA85BAE7C32A42D63D0E470AA25473C309B21499F30D74BF67C6EA
 'use strict';
 import $log from 'hlog';
 import GridController from '../../../grid/grid.controller';
@@ -220,6 +220,7 @@ class MaintenanceDetailsController{
             {
                 alignment: 'center',
                 dataField: 'pmDueDate',
+                dataType : 'date',
                 caption: lang.DATE_NEXT_PM_DUE
             },
             {
@@ -257,6 +258,7 @@ class MaintenanceDetailsController{
             {
                 alignment: 'center',
                 dataField: 'dateModified',
+                dataType : 'date',
                 caption: lang.DATE_MODIFIED
             },
             {

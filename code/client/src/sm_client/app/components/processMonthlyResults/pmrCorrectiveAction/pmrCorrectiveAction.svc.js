@@ -1,3 +1,4 @@
+// LINT_TAG 509B627441F48AD1C3926584DF9AC412645C1EFFA72E71D068A170F2552A965B
 'use strict';
 import $log from 'hlog';
 
@@ -57,30 +58,35 @@ class PmrCorrectiveActionService
                     cssClass: 'readonly',
                     alignment: 'center',
                     dataField: 'dateResponseReceived',
+                    dataType : 'date',
                     caption: lang.DATE_RESPONSE_RECEIVED
                 }, {
                     allowEditing: false,
                     cssClass: 'readonly',
                     alignment: 'center',
                     dataField: 'caExtension',
+                    dataType : 'date',
                     caption: lang.DATE_EXTENDED
                 }, {
                     allowEditing: false,
                     cssClass: 'readonly',
                     alignment: 'center',
                     dataField: 'cDateReq',
+                    dataType : 'date',
                     caption: lang.DATE_RESPONSE_DUE
                 }, {
                     allowEditing: false,
                     cssClass: 'readonly',
                     alignment: 'center',
                     dataField: 'caFlwDate',
+                    dataType : 'date',
                     caption: lang.DATE_VERIFIED
                 }, {
                     allowEditing: false,
                     cssClass: 'readonly',
                     alignment: 'center',
                     dataField: 'caFlwActionDue',
+                    dataType : 'date',
                     caption: lang.DATE_ACTION_DUE
                 }, 
             ];

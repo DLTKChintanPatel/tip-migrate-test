@@ -1,3 +1,4 @@
+// LINT_TAG 82125ED6043E306F8A9F646DA3F0F09B4EEB6A7EEC7E634FAC418BA49CAADA0B
 'use strict';
 import $log from 'hlog';
 
@@ -41,6 +42,7 @@ class sfeOrderStatusService {
             {
                 alignment: 'left',
                 dataField: 'dateInsp',
+                dataType : 'date',
                 caption: lang.DATE_STARTED
             },
             {
@@ -51,6 +53,7 @@ class sfeOrderStatusService {
             {
                 alignment: 'left',
                 dataField: 'dateCompleted',
+                dataType : 'date',
                 caption: lang.DATE_COMPLETED
             },
             {
@@ -113,6 +116,7 @@ class sfeOrderStatusService {
             {
                 alignment: 'left',
                 dataField: 'opdatetime',
+                dataType : 'date',
                 caption: lang.DATE_COMPLETED
             },
             {
@@ -165,6 +169,7 @@ class sfeOrderStatusService {
             {
                 alignment: 'left',
                 dataField: 'ncDateCreat',
+                dataType : 'date',
                 caption: lang.DATE_STARTED
             },
             //{

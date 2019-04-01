@@ -1,4 +1,4 @@
-// LINT_TAG 72619B2DBB76FC0412061C92F6E3F34C261068F04EA0CA94C110C1E49A0C42BF
+// LINT_TAG 9C0C913B41DF23BE7ECA630E96E336737ECDFD059DB5CE716C53BF8890FAF434
 'use strict';
 
 class tmSkillRelationListService {
@@ -87,6 +87,7 @@ class tmSkillRelationListService {
             {            
                 alignment: 'center',
                 dataField: 'dateTested',
+                dataType : 'date',
                 caption: lang.DATE_TESTED,
                 allowEditing: false
             },
@@ -111,6 +112,7 @@ class tmSkillRelationListService {
             {            
                 alignment: 'center',
                 dataField: 'dateAttended',
+                dataType : 'date',
                 caption: lang.DATE_ATTENDED,
                 allowEditing: !viewOnly
             },
@@ -129,6 +131,7 @@ class tmSkillRelationListService {
             {            
                 alignment: 'center',
                 dataField: 'dateModified',
+                dataType : 'date',
                 caption: lang.DATE_MODIFIED,
                 allowEditing: false
             },
@@ -193,6 +196,7 @@ class tmSkillRelationListService {
             {
                 alignment: 'center',
                 dataField: 'dateClassTaken',
+                dataType : 'date',
                 caption: lang.DATE_CLASS_TAKEN,
 
             },
@@ -209,6 +213,7 @@ class tmSkillRelationListService {
             {            
                 alignment: 'center',
                 dataField: 'dateTested',
+                dataType : 'date',
                 caption: lang.DATE_TESTED,
             },
             {            
@@ -220,6 +225,7 @@ class tmSkillRelationListService {
             {            
                 alignment: 'center',
                 dataField: 'dateTestResultEntered',
+                dataType : 'date',
                 caption: lang.DATE_TEST_RESULT_ENTERED,
 
             },

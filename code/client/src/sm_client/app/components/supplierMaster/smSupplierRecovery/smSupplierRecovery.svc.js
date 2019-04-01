@@ -1,3 +1,4 @@
+// LINT_TAG BB4105F7A0728654FE5B5B998393D2FED61F7F380905A51F016D98BD0CDD0BDC
 'use strict';
 import $log from 'hlog';
 
@@ -77,6 +78,7 @@ class smSupplierRecoveryService {
             {            
                 alignment: 'center',
                 dataField: 'smDateCreat',
+                dataType : 'date',
                 caption: lang.DATE_ADDED
             },
             {            

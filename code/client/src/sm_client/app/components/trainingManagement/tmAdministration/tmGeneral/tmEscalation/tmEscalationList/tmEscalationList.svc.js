@@ -1,4 +1,4 @@
-// LINT_TAG 5ABC8011B22D05440954B4FE265A2EE46D8AAE4F740B102C496AA113D895FD21
+// LINT_TAG 5C37B941A4229C5752439562E1BA578E1140C021C33F363B9F2897C0D4318D63
 'use strict';
 
 class TmEscalationListService {
@@ -21,6 +21,7 @@ class TmEscalationListService {
             {
                 alignment: 'center',
                 dataField: 'nextEscDateValue',
+                dataType : 'date',
                 caption: lang.DATE_NEXT_ESCALATION_DUE
             },
             {

@@ -1,4 +1,4 @@
-// LINT_TAG D63D47E6F2ACF2D959979EC98030C5C8472FF00E0B700AABF99CCAA1CCD49DCB
+// LINT_TAG 1780604A38A263D6CB491460F36D1EF5B91819A9C0BE015FD4055E5D457DBF61
 'use strict';
 import $log from 'hlog';
 import TcManageIndentureController from '../tcManageIndenture.controller';
@@ -128,6 +128,7 @@ class TcManageIndentureNcController extends TcManageIndentureController {
            {
                alignment: 'center',
                dataField: 'dateCheckedOut',
+               dataType : 'date',
                caption: lang.DATE_CHECKED_OUT,
                visible: false,
            },
@@ -140,6 +141,7 @@ class TcManageIndentureNcController extends TcManageIndentureController {
            {
                alignment: 'center',
                dataField: 'dateCheckedIn',
+               dataType : 'date',
                caption: lang.DATE_CHECKED_IN,
                visible: false,
            },
@@ -152,6 +154,7 @@ class TcManageIndentureNcController extends TcManageIndentureController {
            {
                alignment: 'center',
                dataField: 'dateReleased',
+               dataType : 'date',
                caption: lang.DATE_RELEASED,
                visible: false,
            },

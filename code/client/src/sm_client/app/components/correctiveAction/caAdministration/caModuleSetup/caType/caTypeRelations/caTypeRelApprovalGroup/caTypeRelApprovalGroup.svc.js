@@ -1,4 +1,4 @@
-// LINT_TAG 4BF4449D64C01222279640AE4445297542376D6884CF01D6D19A4428EB394FA6
+// LINT_TAG C0315C1276E10614DCC1DA12221C47CDDD7BD22C8A50CE44EF5C041966C61E18
 'use strict';
 
 class CaTypeRelApprovalGroupService {
@@ -52,11 +52,9 @@ class CaTypeRelApprovalGroupService {
                 alignment: 'center',
                 dataField: 'dateModified',
                 caption: lang.DATE_REVISED,
+                dataType : 'date',
                 allowEditing: false,
-                cssClass:     'readonly',
-                calculateCellValue: function (data) {
-                    return (data.dateModified ? self.dateToFrmtDate(data.dateModified) : '');
-                }
+                cssClass:     'readonly'
             },
             {
                 alignment: 'center',

@@ -1,4 +1,4 @@
-// LINT_TAG 192F0EB3653C1E8BDB9F1A2A293AA1D31226388CDA72BFE64910C32B19FFEDEB
+// LINT_TAG 42BB10713FF12C7861D6B42AF4D2B57EA23CB8A8EE3F3441EDC1BA7A8455DE97
 'use strict';
 import $log from 'hlog';
 
@@ -428,6 +428,7 @@ class ShopFloorExecutionService {
                 "dataField": 'dateModified',
                 "allowEditing": false,
                 "visible": true,
+                "dataType" : 'date',
                 "caption": lang.DATE_REVISED,
                 "cssClass": 'readonly'
             },

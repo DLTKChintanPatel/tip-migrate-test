@@ -1,4 +1,4 @@
-// LINT_TAG 36175A9759F858C905F4BF484CB13C4ED8BAB4CEFEED34B0A1D18DFBF4B25CE7
+// LINT_TAG 37EE06AF0C029BE2AFDD832A14BEFD4D046592DE0D335447A3749E57E4E62843
 'use strinct';
 import $log from 'hlog';
 
@@ -35,11 +35,8 @@ class dmActionHistoryService {
             {
                 alignment:'center',
                 dataField:'actionDate',
-                caption: lang.DATE_OF_ACTION,
-                calculateCellValue: function (data) {
-                    let cellvalue = data.actionDate ? vm.dateToFrmtDateDetailed(data.actionDate) : "";
-                    return cellvalue;
-                },
+                dataType : 'datetime',
+                caption: lang.DATE_OF_ACTION
             },
             {
                 alignment:'center',

@@ -1,4 +1,4 @@
-// LINT_TAG 8D8512C99101EAC44BD01A9DCA3C49528DBBFDD7C2408B246D341CB605D98CB9
+// LINT_TAG 968CDA6E88FA7F4F0FAE93DE826D291E415DD8A0E86D65ECFF6E85AA92846676
 'use strinct';
 import $log from 'hlog';
 
@@ -35,20 +35,14 @@ class NcActionHistoryService {
             {
                 alignment:'center',
                 dataField:'actionDate',
-                caption: lang.DATE_OF_ACTION,
-                calculateCellValue: function (data) {
-                    let cellvalue = data.actionDate ? vm.dateToFrmtDateDetailed(data.actionDate) : "";
-                    return cellvalue;
-                    },
+                dataType : 'datetime',
+                caption: lang.DATE_OF_ACTION
             },
             {
                 alignment:'center',
                 dataField:'prevActionDate',
-                caption: lang.DATE_OF_PREVIOUS_ACTION,
-                calculateCellValue: function (data) {
-                    let cellvalue = data.prevActionDate ? vm.dateToFrmtDateDetailed(data.prevActionDate) : "";
-                    return cellvalue;
-                    },
+                dataType : 'datetime',
+                caption: lang.DATE_OF_PREVIOUS_ACTION
             },
             {
                 alignment:'center',

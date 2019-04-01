@@ -1,4 +1,4 @@
-// LINT_TAG E6E6DF8F584FD668721F481C96924503FC26C604B4DE7B59A11C2BD96FD28235
+// LINT_TAG B99A247D9286D310B377A012A05283B4FFF1995BB65DBCA2AA87534D68CECCB0
 'use strict';
 import $log from 'hlog';
 
@@ -78,30 +78,35 @@ class ReceivingDeliveryService {
                 cssClass: 'readonly',
                 alignment: 'center',
                 dataField: 'dateRec',
+                dataType : 'date',
                 caption: lang.DATE_RECEIVED
             }, {
                 allowEditing: false,
                 cssClass: 'readonly',
                 alignment: 'center',
                 dataField: 'dueDate',
+                dataType : 'date',
                 caption: lang.DATE_MRP_NEEDED
             }, {
                 allowEditing: false,
                 cssClass: 'readonly',
                 alignment: 'center',
                 dataField: 'scheduleDate',
+                dataType : 'date',
                 caption: lang.DATE_SCHEDULED
             }, {
                 allowEditing: false,
                 cssClass: 'readonly',
                 alignment: 'center',
                 dataField: 'dateOrgPromised',
+                dataType : 'date',
                 caption: lang.DATE_ORIGINALLY_PROMISED
             }, {
                 allowEditing: false,
                 cssClass: 'readonly',
                 alignment: 'center',
                 dataField: 'dateCompleted',
+                dataType : 'date',
                 caption: lang.DATE_COMPLETED
             }, {
                 allowEditing: false,

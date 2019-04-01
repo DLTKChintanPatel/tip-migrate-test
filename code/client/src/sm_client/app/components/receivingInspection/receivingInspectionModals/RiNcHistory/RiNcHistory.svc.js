@@ -1,4 +1,4 @@
-// LINT_TAG 782A39874C93CE4CABE64988AF132BABA2F8E0D815358F0F10C5EB3EC1811240
+// LINT_TAG E3B253E823B3284F39192FCCF0871665684A92E11DBDBDA37BD0EE8AE4B15029
 'use strict';
 
 class RiNcHistoryService {
@@ -24,6 +24,7 @@ class RiNcHistoryService {
             {
                 "alignment": 'center',
                 "dataField": 'dateInsp',
+                "dataType" : 'date',
                 "caption": lang.DATE_INSPECTION_STARTED
             },
             {
@@ -59,6 +60,7 @@ class RiNcHistoryService {
             {
                 "alignment": 'center',
                 "dataField": 'dateCompleted',
+                "dataType" : 'date',
                 "caption": lang.DATE_INSPECTION_COMPLETED
             },
             {
@@ -119,6 +121,7 @@ class RiNcHistoryService {
             {
                 "alignment": 'center',
                 "dataField": 'ncDateCreat',
+                "dataType" : 'date',
                 "caption": lang.DATE_CREATED
             },
             {

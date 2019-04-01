@@ -1,4 +1,4 @@
-// LINT_TAG 64100D05EA09E76306398044E79B2CA70187CC85DB200CA20BD59DB589EA2BC4
+// LINT_TAG 714B0B0C07D8AB936F767D8FC5430B348DC3B02EAFBAC7C6130F153D905388B0
 'use strict';
 import $log from 'hlog';
 
@@ -152,6 +152,7 @@ class ipInspectInspectService {
             {
                 "alignment": "center",
                 "dataField": 'firstDate',
+                "dataType" : 'date',
                 "caption":   lang.DATE_OF_FIRST_ARTICLE_INSPECTION
             },
             // {
@@ -250,6 +251,7 @@ class ipInspectInspectService {
             {
                 "alignment": "center",
                 "dataField": 'dateCompleted',
+                "dataType" : 'date',
                 "caption":   lang.DATE_COMPLETED
             },
             {

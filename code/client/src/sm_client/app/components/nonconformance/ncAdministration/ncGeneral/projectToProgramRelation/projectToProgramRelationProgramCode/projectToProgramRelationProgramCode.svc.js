@@ -1,4 +1,4 @@
-// LINT_TAG 4AF37A2252752B2EB4E1F4602C27DA7C3CFB99BAE823AE033F146357F8865B72
+// LINT_TAG D423EA4B04104CF45D5063C0C6B1A23631B556CCB3A0661E68EF998AE4535EAC
 'use strict';
 import $log from 'hlog';
 
@@ -34,6 +34,7 @@ class projectToProgramRelationProgramCodeService {
                 "alignment":    'center',
                 "dataField":    'dateModified' ? 'dateModified' : null,
                 "caption":      lang.DATE_REVISED,
+                "dataType" : 'date',
                 "allowEditing": false,
                 "cssClass":     'readonly'
             },

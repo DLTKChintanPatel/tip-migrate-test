@@ -1,3 +1,4 @@
+// LINT_TAG 8F8164F2E7D4EAA31868DED471A82C4EBDE0DF7F1F4BDCB4B93EE83A6A29017C
 'use strict';
 
 class tcManageIndentureService {
@@ -33,6 +34,7 @@ class tcManageIndentureService {
             {
                 dataField: "dateModified",
                 caption: "Date Revised",
+                dataType : 'date',
                 alignment: "center",
             },
             {

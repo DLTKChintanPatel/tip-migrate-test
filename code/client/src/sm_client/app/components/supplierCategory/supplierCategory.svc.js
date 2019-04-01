@@ -1,4 +1,4 @@
-// LINT_TAG 3D98B8C18AAE98A4FFD7F05B03C113BCAF2245DCCAFD4B603B0DE13938A616BC
+// LINT_TAG 6F0EB0FE83609A75A9C05128776C89209148B8DCCFB4A3719952969823A0504E
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -71,6 +71,7 @@ class SupplierCategoryService {
             {
                 alignment: 'center',
                 dataField: 'revisionDate',
+                dataType : 'date',
                 caption: lang.DATE_REVISED
             }
         ];
@@ -181,6 +182,7 @@ class SupplierCategoryService {
             {
                 alignment: 'center',
                 dataField: 'revisionDate',
+                dataType : 'date',
                 caption: lang.DATE_REVISED
             },
             {
@@ -521,6 +523,7 @@ class SupplierCategoryService {
             {
                 alignment: 'center',
                 dataField: 'riDeliveryDate',
+                dataType : 'date',
                 caption: lang.RI_DELIVERY_DATE,
                 visible: false
             },
@@ -788,16 +791,19 @@ class SupplierCategoryService {
             {
                 alignment: 'center',
                 dataField: 'usePoDateScheduled',
+                dataType : 'date',
                 caption: lang.PO_Date_Scheduled
             },
             {
                 alignment: 'center',
                 dataField: 'usePoDatePromised',
+                dataType : 'date',
                 caption: lang.PO_Date_Originally_Promised
             },
             {
                 alignment: 'center',
                 dataField: 'usePoDateMRP',
+                dataType : 'date',
                 caption: lang.PO_Date_MRP_Needed
             },
             {

@@ -1,4 +1,4 @@
-// LINT_TAG ECEB32299C8DFA0E615600CCB15C0B6C4EDDAB2AD8C67D298C195C1362DC6BC7
+// LINT_TAG FABC6DF328794815956816F7AC800F74B8ECC068D7D8B20AAAD365C2F2D8E500
 'use strict';
 import $log from 'hlog';
 import TmSetupController from '../tmSetup.controller'
@@ -113,6 +113,7 @@ class TmSetupListController extends TmSetupController {
            {            
                 alignment: 'center',
                 dataField: 'revisionDate',
+                dataType : 'date',
                 caption: lang.DATE_REVISED
             },
             {            

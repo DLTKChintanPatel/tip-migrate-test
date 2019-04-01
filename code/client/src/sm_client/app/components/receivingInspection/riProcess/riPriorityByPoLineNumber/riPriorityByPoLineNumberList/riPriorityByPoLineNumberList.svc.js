@@ -1,4 +1,4 @@
-// LINT_TAG 61B61912B4A524B77F47FF0F4BB8906E14F08AAA98078592C160113772605DD9
+// LINT_TAG 5BAF5DB737AC8993A5F2AD900AE69F6BDA408DC7239E642D28A54F1164022D69
 'use strict';
 
 class RiPriorityByPoLineNumberListService {
@@ -31,6 +31,7 @@ class RiPriorityByPoLineNumberListService {
             {
                 alignment: 'center',
                 dataField: 'dateAdded',
+                dataType : 'date',
                 caption: lang.DATE_ADDED_TO_SYSTEM
             },
             {
@@ -46,6 +47,7 @@ class RiPriorityByPoLineNumberListService {
             {
                 alignment: 'center',
                 dataField: 'editDate',
+                dataType : 'date',
                 caption: lang.DATE_REVISED
             },
             {

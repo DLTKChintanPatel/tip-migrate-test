@@ -1,4 +1,4 @@
-// LINT_TAG F377BAD1FA11887AA0A66298E53F694870ED8A81BD1F934E8F7CF228E06C8D1D
+// LINT_TAG FD294642C22A80215404B299509B455025F7F640CC380A38F6FCEB89D4E4E435
 'use strict';
 import $log from 'hlog';
 
@@ -63,6 +63,7 @@ class ProcessToCommonCriteriaService {
             {
                 "alignment":    'center',
                 "dataField":    'dateRevised',
+                "dataType" : 'date',
                 "caption":      lang.DATE_REVISED,
                 "allowEditing": false,
                 "cssClass":     'readonly'

@@ -1,4 +1,4 @@
-// LINT_TAG 941A7757BEF61A900248CE42610A003BB61FA9DC1047CBBE91AD6CF80FD012D9
+// LINT_TAG FBDBE2D8EDD434B2649FAAE2E9647BCFBA771F43EE16A54ADD80E4B2DCC8CFDE
 'use strict';
 
 class TraceableResultService {
@@ -104,11 +104,8 @@ class TraceableResultService {
             {
                 alignment: 'center',
                 dataField: 'dateTransact',
-                caption: lang.DATE_TRANSACTED,
-                calculateCellValue: (data) => {
-                    let cellValue = (data) ? this.dateToFrmtDateDetailed(data.dateTransact) : '';
-                    return cellValue;
-                },
+                dataType : 'date',
+                caption: lang.DATE_TRANSACTED
             },
             {
                 alignment: 'center',

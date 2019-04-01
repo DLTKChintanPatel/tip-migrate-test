@@ -1,4 +1,4 @@
-// LINT_TAG E43B5E03FB900A0585179F8AE85625F6A21A29AB2E53578D97FA2B5B8D61048
+// LINT_TAG DEDDC5CBB25EC340452CECD2ED7E86BC1C3F34C540983DC8B0BFBF02C8B49BA8
 'use strict';
 import WorkInstructionSpecificInstructionsController from '../WorkInstructionSpecificInstructions.controller';
 import GridController from '../../../grid/grid.controller';
@@ -126,6 +126,7 @@ class WorkInstructionSpecificInstructionsListController extends WorkInstructionS
             {            
                 alignment: 'center',
                 dataField: 'dateModified',
+                dataType : 'date',
                 caption: lang.DATE_REVISED
             },
             {            

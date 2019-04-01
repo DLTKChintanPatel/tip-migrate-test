@@ -1,4 +1,4 @@
-// LINT_TAG 249762D58F4F7EFA30DFFCE25B4061020994E4649B744D721C718B8F17F52899
+// LINT_TAG E9F12C22F71D741D8B1E090E3EC578E4F83BD5DD3562AD1E2175AC9FF230F445
 'use strict';
 
 class CorrectiveActionService {
@@ -128,6 +128,7 @@ class CorrectiveActionService {
             {
                 "alignment": 'center',
                 "dataField": 'dateModified',
+                "dataType" : 'date',
                 "caption":   lang.DATE_REVISED,
                 "allowEditing": false,
                 "cssClass":  'readonly',

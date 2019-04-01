@@ -1,4 +1,4 @@
-// LINT_TAG 16C0A947F03B127C6CCF0297F49DA8BFED80CE1E6345F99AFD3793DF8D7F9764
+// LINT_TAG E52C3D212D8A95C9EC9D58B749AE617152CB7240F8C0B11EBDE97DBA71913AA
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -39,6 +39,7 @@ class SupplierRecoveryService {
             {
                 alignment: 'center',
                 dataField: 'dateAdded',
+                dataType : 'date',
                 caption: lang.DATE_ADDED,
             },
             {
@@ -116,6 +117,7 @@ class SupplierRecoveryService {
             {
                 alignment: 'center',
                 dataField: 'dateProcessed',
+                dataType : 'date',
                 caption: lang.DATE_PROCESSED
             },
             {

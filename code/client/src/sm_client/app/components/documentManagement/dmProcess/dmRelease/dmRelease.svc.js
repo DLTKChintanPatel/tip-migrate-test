@@ -1,4 +1,4 @@
-// LINT_TAG CC9A097642E874BB0B6C386AAEB6252DCBD404BFA4F3B18E25EB0F38B4E52D71
+// LINT_TAG 3E7F21BACEA37E4E8E667ACC019B49A2F26ED8987023EFD54438D08185572BDC
 'use strict';
 import $log from 'hlog';
 
@@ -74,6 +74,7 @@ class dmReleaseService {
             {
                 alignment: 'center',
                 dataField: 'nextEscDate',
+                dataType : 'date',
                 caption: lang.DATE_NEXT_EXCALATION_DUE
             },
             {
@@ -89,6 +90,7 @@ class dmReleaseService {
             {
                 alignment: 'center',
                 dataField: 'docReviewDate',
+                dataType : 'date',
                 caption: lang.DATE_DOCUMENT_VIEWED
             },
             {
@@ -235,6 +237,7 @@ class dmReleaseService {
             {
                 alignment: 'center',
                 dataField: 'dateModified',
+                dataType : 'date',
                 caption: lang.DATE_MODIFIED
             },
             {

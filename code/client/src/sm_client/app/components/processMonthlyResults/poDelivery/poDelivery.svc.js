@@ -1,3 +1,4 @@
+// LINT_TAG F83377565649125CA8A6346FA062D3D382AA5F0BD982304B73C4A7CB855E26D0
 'use strict';
 import $log from 'hlog';
 
@@ -71,18 +72,21 @@ class PODeliveryService {
                 cssClass: 'readonly',
                 alignment: 'center',
                 dataField: 'dateMrpPromised',
+                dataType : 'date',
                 caption: lang.DATE_MRP_NEEDED
             }, {
                 allowEditing: false,
                 cssClass: 'readonly',
                 alignment: 'center',
                 dataField: 'scheduleDate',
+                dataType : 'date',
                 caption: lang.DATE_SCHEDULED
             }, {
                 allowEditing: false,
                 cssClass: 'readonly',
                 alignment: 'center',
                 dataField: 'dateOrgPromised',
+                dataType : 'date',
                 caption: lang.DATE_ORIGINALLY_PROMISED
             }, {
                 allowEditing: false,

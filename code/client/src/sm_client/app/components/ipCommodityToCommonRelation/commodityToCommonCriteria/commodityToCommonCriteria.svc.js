@@ -1,4 +1,4 @@
-// LINT_TAG 39083638CFFB4F1290E7A1F8ACCADA5E022593AEF492D7A0E0CA3257A45EABFC
+// LINT_TAG 5324DBE01D49844BB61D9C153B7B09D3F3EBAFFC1B61F20C96F094DFB999F9D9
 'use strict';
 import $log from 'hlog';
 
@@ -65,6 +65,7 @@ class OperationToCommonCriteriaService {
             {
                 "alignment":    'center',
                 "dataField":    'dateRevised',
+                "dataType" : 'date',
                 "caption":      lang.DATE_REVISED,
                 "allowEditing": false,
                 "cssClass":     'readonly'

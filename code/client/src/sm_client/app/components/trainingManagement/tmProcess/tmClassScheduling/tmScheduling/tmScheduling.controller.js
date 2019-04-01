@@ -1,4 +1,4 @@
-// LINT_TAG B2B2EB0265CA1B9D130ECA3EDB462AAB9210727F6527ACCCB12C6F93EE0A0BAA
+// LINT_TAG 7136F6FB5EFDE1B5CC620001390D3A08A0591AF75571A8487785CF981209D8E7
 'use strict';
 import $log from 'hlog';
 import TmClassSchedulingController from '../tmClassScheduling.controller';
@@ -362,12 +362,14 @@ class TmSchedulingController extends TmClassSchedulingController {
                 allowEditing: false,
                 alignment: 'center',
                 dataField: 'dateAdded',
+                dataType : 'date',
                 caption: lang.DATE_ADDED
             },
             {
                 allowEditing: true,
                 alignment: 'center',
                 dataField: 'scheduled',
+                dataType : 'date',
                 caption: lang.DATE_SCHEDULED
             },
             {
@@ -392,6 +394,7 @@ class TmSchedulingController extends TmClassSchedulingController {
                 allowEditing: true,
                 alignment: 'center',
                 dataField: 'dateClassTaken',
+                dataType : 'date',
                 caption: lang.DATE_CLASS_TAKEN
             },
             {
@@ -404,6 +407,7 @@ class TmSchedulingController extends TmClassSchedulingController {
                 allowEditing: true,
                 alignment: 'center',
                 dataField: 'dateTested',
+                dataType : 'date',
                 caption: lang.DATE_TESTED 
             },
             {
@@ -422,18 +426,21 @@ class TmSchedulingController extends TmClassSchedulingController {
                 allowEditing: false,
                 alignment: 'center',
                 dataField: 'dateSkillObtained',
+                dataType : 'date',
                 caption: lang.DATE_SKILL_OBTAINED
             },
             {
                 allowEditing: false,
                 alignment: 'center',
                 dataField: 'dateSkillExpires',
+                dataType : 'date',
                 caption: lang.DATE_SKILL_EXPIRES
             },
             {
                 allowEditing: false,
                 alignment: 'center',
                 dataField: 'dateExtended',
+                dataType : 'date',
                 caption: lang.DATE_EXTENDED
             },
             {

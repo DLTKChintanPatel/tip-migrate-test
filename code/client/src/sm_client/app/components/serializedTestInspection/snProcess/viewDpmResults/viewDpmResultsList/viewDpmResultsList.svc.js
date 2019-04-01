@@ -1,4 +1,4 @@
-// LINT_TAG 8F9C069A458D1117DE0E85396FB134AC05C0D5F413B20E0D0EA43FE89BAF306B
+// LINT_TAG 671A00A7DC2CD1AB8F57B0958B9F6C2374147CB90839FC60A2AB6CD460AE8601
 'use strict';
 
 class viewDpmResultsListService {
@@ -27,6 +27,7 @@ class viewDpmResultsListService {
             {            
                 alignment: 'center',
                 dataField: 'calcDate',
+                dataType : 'date',
                 caption: lang.CALCULATION_DATE,
             },
             {            

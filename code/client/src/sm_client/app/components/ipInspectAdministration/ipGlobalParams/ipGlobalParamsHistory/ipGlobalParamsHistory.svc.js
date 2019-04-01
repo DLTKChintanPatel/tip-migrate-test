@@ -1,4 +1,4 @@
-// LINT_TAG EA7BB46CAD5B755F0D093F17BBE4B626D3F611D5BF4CB710FDCDF65826F81F6A
+// LINT_TAG 6F73A900AB220B555A8D142428789A13694B37EEAE7744D162D6356A68010C34
 'use strict';
 
 class ipGlobalParamsHistoryService {
@@ -21,8 +21,7 @@ class ipGlobalParamsHistoryService {
                 alignment: 'center',
                 dataField: 'revisionDate',
                 caption: lang.DATE_MODIFIED,
-                calculateCellValue: data => this.dataService.dateToFrmtDateDetailed(data.revisionDate)
-
+                dataType : 'datetime'
             },
             {
                 alignment: 'center',

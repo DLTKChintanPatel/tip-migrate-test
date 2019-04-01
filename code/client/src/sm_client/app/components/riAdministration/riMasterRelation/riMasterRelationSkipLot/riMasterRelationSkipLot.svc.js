@@ -1,4 +1,4 @@
-// LINT_TAG FC61F20BD5F07CAF0F724EAE197381BE7B060AFD6074BFE709A3BA4CE4DE2C44
+// LINT_TAG 2E4622DA9E2D7898597AA86BADCBDA31005CD28FD8595527BF9A83F394E015B6
 'use strict';
 
 class riMasterRelationSkipLotService {
@@ -25,6 +25,7 @@ class riMasterRelationSkipLotService {
             {
                 alignment: 'center',
                 dataField: 'dateModified',
+                dataType : 'date',
                 caption: lang.DATE_REVISED
             },
             {

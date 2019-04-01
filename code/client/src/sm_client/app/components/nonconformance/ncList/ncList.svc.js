@@ -1,4 +1,4 @@
-// LINT_TAG 1F44042C660AAF64413AE9F62C5F30F606DE8C8138086819415DC0D9E59D855B
+// LINT_TAG AC524B31E297CECEC804AFB420B73D84834B32EDE8368C19139D0E1CDBDC32A6
 'use strict';
 import $log from 'hlog';
 
@@ -168,6 +168,7 @@ class ncListService {
             {
                 alignment: 'center',
                 dataField: 'dateCheckedOut',
+                dataType : 'date',
                 caption: lang.DATE_CHECKED_OUT,
                 visible: false,
             },
@@ -186,6 +187,7 @@ class ncListService {
             {
                 alignment: 'center',
                 dataField: 'dateCheckedIn',
+                dataType : 'date',
                 caption: lang.DATE_CHECKED_IN,
                 visible: false,
             },
@@ -204,6 +206,7 @@ class ncListService {
             {
                 alignment: 'center',
                 dataField: 'dateReleased',
+                dataType : 'date',
                 caption: lang.DATE_RELEASED,
                 visible: false,
             },

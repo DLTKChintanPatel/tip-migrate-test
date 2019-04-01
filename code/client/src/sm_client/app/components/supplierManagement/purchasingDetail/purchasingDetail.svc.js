@@ -1,4 +1,4 @@
-// LINT_TAG 57DB632836D4D6CD58D365D6FDA470711EB260D6B96D9462A83B8D2A960F1C6F
+// LINT_TAG F6F45050527FCE56B89611B11BACE7A24A82C806AEAAA4C0C96C1D19B40206DC
 'use strict';
 import $log from 'hlog';
 
@@ -390,6 +390,7 @@ class PurchasingDetailService {
             {
                 alignment: 'center',
                 dataField: 'dateReceived',
+                dataType : 'date',
                 caption: lang.DATE_RECEIVED,
             },
             {
@@ -566,6 +567,7 @@ class PurchasingDetailService {
             {
                 alignment: 'center',
                 dataField: 'dateProcessed',
+                dataType : 'date',
                 caption: lang.DATE_PROCESSED,
             },
             {
@@ -586,6 +588,7 @@ class PurchasingDetailService {
             {
                 alignment: 'center',
                 dataField: 'dateModified',
+                dataType : 'date',
                 caption: lang.DATE_REVISED,
             },
             {
@@ -617,16 +620,19 @@ class PurchasingDetailService {
             {
                 alignment: 'center',
                 dataField: 'scheduleDate',
+                dataType : 'date',
                 caption: lang.DATE_SCHEDULED,
             },
             {
                 alignment: 'center',
                 dataField: 'dateMrpNeeded',
+                dataType : 'date',
                 caption: lang.DATE_MRP_NEEDED,
             },
             {
                 alignment: 'center',
                 dataField: 'dateOrigPromised',
+                dataType : 'date',
                 caption: lang.DATE_ORIGINALLY_PROMISED,
             },
             {
