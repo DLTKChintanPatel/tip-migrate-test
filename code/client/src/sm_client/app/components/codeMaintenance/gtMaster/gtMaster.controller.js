@@ -1,4 +1,4 @@
-// LINT_TAG 4F3236E7156B0A6405AF7B18EEFD2802959B6ACDCBF903D2CCE8901BA9630DC7
+// LINT_TAG E036BCAEC047895CA9E81BE2E0AC8A85099F7B8BEB84919A9E6657AA4E4194CC
 'use strict';
 import $log from 'hlog';
 import CodeMaintenanceController from '../codeMaintenance.controller';
@@ -149,6 +149,28 @@ class GTMasterController extends CodeMaintenanceController {
                 } );
         } else {
             this.domain.gtMaster.assetClassificationList = this.domain.assetClassificationList;
+        }
+    }
+
+    getAssetStatusList() {
+        if(!this.domain.assetStatusList) {
+            let params = {
+                status: "A",
+                businessUnit: this.userData.businessUnit
+            };
+            this.dataService.getAssetStatusList( params )
+                .then( data => {
+                    data = data.data;
+                    if ( data.message ) {
+                        this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
+                        angular.element('#warningMessGTMasterIdentification').modal('show');
+                    } else {
+                        this.domain.assetStatusList = data.statusList;
+                        this.domain.gtMaster.assetStatusList = data.statusList
+                    }
+                } );
+        } else {
+            this.domain.gtMaster.assetStatusList = this.domain.statusList;
         }
     }
 
@@ -459,6 +481,7 @@ class GTMasterController extends CodeMaintenanceController {
             gtMasterParams.escTransDate = this.dateToFrmtDate(gtMasterParams.escTransDate);
             gtMasterParams.contractAuthDate = this.dateToFrmtDate(gtMasterParams.contractAuthDate);
             gtMasterParams.contractPostDate = this.dateToFrmtDate(gtMasterParams.contractPostDate);
+            gtMasterParams.dueDate = this.dateToFrmtDate(gtMasterParams.dueDate);
             gtMasterParams.invDate = this.frmtDateDetailedToDate(gtMasterParams.invDate, true);
             gtMasterParams.invRefDocDate = this.dateToFrmtDate(gtMasterParams.invRefDocDate, true);
             gtMasterParams.invPostDate = this.frmtDateDetailedToDate(gtMasterParams.invPostDate, true);
