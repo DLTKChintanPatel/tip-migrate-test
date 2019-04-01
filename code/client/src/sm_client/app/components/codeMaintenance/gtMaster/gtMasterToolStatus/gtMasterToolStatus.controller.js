@@ -1,4 +1,4 @@
-// LINT_TAG D2C5AC94623D29E7BC208292854152CE10555E998BE79C759B77DB1F1A3B6FDA
+// LINT_TAG DDFEC649BD5D0B0D8BDE494004C8FCF48E9387E770693B243279F69918897F08
 'use strict';
 import $log from 'hlog';
 import GTMasterController from '../gtMaster.controller'
@@ -507,9 +507,25 @@ class GTMasterToolStatusController extends GTMasterController {
                 "displayLabelID": "STATUS_REVISED_BY",
                 "isVisible": true,
                 "drawRedBorder": false,
-                "isReadOnly": false,
+                "isReadOnly": true,
                 "dataSourceName": "domain.gtMaster",
                 "bindValue": "statusCodeLogin",
+                "ngChangeEventName": "dataModified",
+                "isLockIconVisible":       false,
+                "isRequiredIconVisible":   false,
+                "isLookupIconVisible":     false,
+                "isNullIconVisible":       false,
+                "isValidationIconVisible": false
+            },
+            {
+                "id": "statusCodeDate",
+                "elementType": "input",
+                "displayLabelID": "DATE_STATUS_REVISED",
+                "isVisible": true,
+                "drawRedBorder": false,
+                "isReadOnly": true,
+                "dataSourceName": "domain.gtMaster",
+                "bindValue": "statusCodeDate",
                 "ngChangeEventName": "dataModified",
                 "isLockIconVisible":       false,
                 "isRequiredIconVisible":   false,
@@ -629,7 +645,7 @@ class GTMasterToolStatusController extends GTMasterController {
                 "displayLabelID": "RECALCULATED_CALIBRATION_DUE_DATE_OUT_TRANSACTIONS",
                 "isVisible": true,
                 "drawRedBorder": false,
-                "isReadOnly": false,
+                "isReadOnly": true,
                 "dataSourceName": "domain.gtMaster",
                 "bindValue": "recalcCalDue",
                 "ngChangeEventName": "dataModified",
@@ -702,17 +718,14 @@ class GTMasterToolStatusController extends GTMasterController {
 
     /** Convert all string date into javascript object to display in UI*/
     formatDate() {
-        this.domain.gtMaster.contractAuthDate = this.frmtDateToDate(this.domain.gtMaster.contractAuthDate);
-        this.domain.gtMaster.contractPostDate = this.frmtDateToDate(this.domain.gtMaster.contractPostDate);
-        this.domain.gtMaster.invDate = this.frmtDateToDate(this.domain.gtMaster.invDate);
-        this.domain.gtMaster.invRefDocDate = this.frmtDateToDate(this.domain.gtMaster.invRefDocDate);
-        this.domain.gtMaster.invPostDate = this.frmtDateToDate(this.domain.gtMaster.invPostDate);
+        this.domain.gtMaster.dueDate = this.frmtDateToDate(this.domain.gtMaster.dueDate);
     }
 
     populateCodes() {
         if(!this.domain.gtMaster) {
             return;
         }
+        this.getAssetStatusList();
         this.getAssetClassificationList();
         this.getFedSupplyCodeList();
         this.getFedSupplyClassificationList();
