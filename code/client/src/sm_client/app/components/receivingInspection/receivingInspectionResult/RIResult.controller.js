@@ -1,4 +1,4 @@
-// LINT_TAG 575953C121D3F418274FA491C6FA4FA32841BB2752E48F06BB131B8C2C327FCE
+// LINT_TAG 6B358F809BD34F8E55DA670B6126A7A3352E3755FDA6083B1CE5DB2826DBEF25
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -153,11 +153,14 @@ class RIResultController extends ReceivingInspectionController {
     }
 
     loadResultRemarks() {
+        let self = this;
         this.getMemoText(this.domain.modifiedRiIdentRec.riRecord.lotResultMtsn).then(data => {
-            this.domain.modifiedRiIdentRec.riRecord.resultText = data;
-            this.domain.riIdentRec.riRecord.resultText = data;
+            self.timeout(function() {
+                self.domain.modifiedRiIdentRec.riRecord.resultText = data;
+                self.domain.riIdentRec.riRecord.resultText = data;
+            });
         }).catch(err => {
-            this.showWarningMessages(err);
+            self.showWarningMessages(err);
         })
     }
 
@@ -180,7 +183,7 @@ class RIResultController extends ReceivingInspectionController {
                         if (data.message) {
                             rej(this.vari[0][data.message] ? this.vari[0][data.message] : data.message);
                         } else {
-                            res(data.memoHtml);
+                            res(data.text);
                         }
                     });
                 } else {
@@ -687,7 +690,7 @@ class RIResultController extends ReceivingInspectionController {
 
     allowGenerateNc() {
         return !this.fieldReadOnly && !this.domain.recordIsEdited && this.domain.riSetup.usingNcTrace === 'T' && this.domain.riIdentRec && this.domain.riIdentRec.riRecord && this.domain.riIdentRec.riRecord.qtyMrb > 0 && this.domain.riIdentRec.riRecord.inspStatus == 'S';
-    }
+}
 
     saveMultiRow(rowData) {
         let deferred = this.$q.defer();
