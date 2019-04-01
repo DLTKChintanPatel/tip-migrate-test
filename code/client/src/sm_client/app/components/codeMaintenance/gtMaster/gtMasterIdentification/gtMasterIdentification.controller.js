@@ -1,4 +1,4 @@
-// LINT_TAG 8260A2B885244B9C83BD89275C306E08F202A30B36BB11B904D0F8F5EFA85240
+// LINT_TAG 5AAE721569A9E6E8B856834EDEC9AE4AC6B0D5A9CD1E615BA45C61D56691424F
 'use strict';
 import GTMasterController from '../gtMaster.controller'
 import $log from 'hlog';
@@ -1822,6 +1822,7 @@ class GTMasterIdentificationController extends GTMasterController {
             this.domain.gtMaster.calUses = 0;
             this.domain.gtMaster.totalNumUses = 0;
             this.domain.gtMaster.useAsFreqAdj = 'F';
+            this.domain.gtMaster.gtStatusCode = 'NEW';
             this.domain.gtMaster.isInitilized = true;
             //TODO - initialize if needed
             // this.setHeaderInfo( this.domain.gtMaster, this.parentScope );

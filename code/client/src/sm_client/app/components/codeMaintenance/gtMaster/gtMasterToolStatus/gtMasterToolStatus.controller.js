@@ -1,4 +1,4 @@
-// LINT_TAG DDFEC649BD5D0B0D8BDE494004C8FCF48E9387E770693B243279F69918897F08
+// LINT_TAG 1FA1C1B4B3246FCD1DA292CDF92C787AF70971575DF4780439B92F7A646DE609
 'use strict';
 import $log from 'hlog';
 import GTMasterController from '../gtMaster.controller'
@@ -657,7 +657,7 @@ class GTMasterToolStatusController extends GTMasterController {
             },
             {
                 "id": "recalcCalStatusDate",
-                "elementType": "searchableinput",
+                "elementType": "date",
                 "displayLabelID": "RECALCULATE_CALIBRATION_STATUS_DATE",
                 "isVisible": true,
                 "drawRedBorder": false,
@@ -719,6 +719,7 @@ class GTMasterToolStatusController extends GTMasterController {
     /** Convert all string date into javascript object to display in UI*/
     formatDate() {
         this.domain.gtMaster.dueDate = this.frmtDateToDate(this.domain.gtMaster.dueDate);
+        this.domain.gtMaster.recalcCalStatusDate = this.frmtDateToDate(this.domain.gtMaster.recalcCalStatusDate);
     }
 
     populateCodes() {
@@ -909,7 +910,7 @@ class GTMasterToolStatusController extends GTMasterController {
     }
 
     locationFindFormGridClickOK(selectedRow) {
-        this.domain.gtMaster.location = selectedRow[0].locateCode;
+        this.domain.gtMaster.locationCode = selectedRow[0].locateCode;
         angular.element( '#locationQuery' ).modal( 'hide' );
     }
 

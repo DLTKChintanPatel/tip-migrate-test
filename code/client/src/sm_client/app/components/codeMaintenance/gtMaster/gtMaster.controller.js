@@ -1,4 +1,4 @@
-// LINT_TAG E036BCAEC047895CA9E81BE2E0AC8A85099F7B8BEB84919A9E6657AA4E4194CC
+// LINT_TAG 47A26A7B07F91ED33B67A7DD40533FC6A6865D59E38DB1D0038EF3AFF25FD9F2
 'use strict';
 import $log from 'hlog';
 import CodeMaintenanceController from '../codeMaintenance.controller';
@@ -170,7 +170,7 @@ class GTMasterController extends CodeMaintenanceController {
                     }
                 } );
         } else {
-            this.domain.gtMaster.assetStatusList = this.domain.statusList;
+            this.domain.gtMaster.assetStatusList = this.domain.assetStatusList;
         }
     }
 
