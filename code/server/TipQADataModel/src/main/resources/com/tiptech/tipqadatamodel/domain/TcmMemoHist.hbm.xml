@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE hibernate-mapping PUBLIC "-//Hibernate/Hibernate Mapping DTD 3.0//EN" "http://www.hibernate.org/dtd/hibernate-mapping-3.0.dtd">
+<!-- Generated Mar 28, 2019 6:13:00 PM -->
+<hibernate-mapping>
+    <class name="com.tiptech.tipqadatamodel.domain.TcmMemoHist" optimistic-lock="version" table="TCM_MEMO_HIST">
+        <comment></comment>
+        <id name="tcmMemoHistPk" type="long">
+            <column name="TCM_MEMO_HIST_PK" precision="10" scale="0"/>
+            <generator class="identity" />
+        </id>
+        <property name="mtsn" type="long">
+            <column name="MTSN" precision="10" scale="0" not-null="true"/>
+        </property>
+        <property name="memoText" type="clob">
+            <column name="MEMO_TEXT"/>
+        </property>
+        <property name="businessUnit" type="string">
+            <column name="BUSINESS_UNIT" length="3" not-null="true"/>
+        </property>
+    </class>
+</hibernate-mapping>
+

@@ -1,4 +1,4 @@
-// LINT_TAG 9CD9C304A9A823BD8BD9EC589B3F427094814E3F883142655F1F0BCEA33C7226
+// LINT_TAG 9060E9715354A8C43CD5B621DAA086C0AAC307BFB409A065E8B6830A79C10D24
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.AcMemoHist;
@@ -21,6 +21,8 @@ import com.tiptech.tipqadatamodel.domain.RiMemoText;
 import com.tiptech.tipqadatamodel.domain.SnMemoHist;
 import com.tiptech.tipqadatamodel.domain.SnMemoText;
 import com.tiptech.tipqadatamodel.domain.SrMemoText;
+import com.tiptech.tipqadatamodel.domain.TcmMemoHist;
+import com.tiptech.tipqadatamodel.domain.TcmMemoText;
 import com.tiptech.tipqadatamodel.domain.ZNextId;
 import com.tiptech.tipqadatamodel.domain.facade.MemoTextIntfc;
 import java.io.BufferedReader;
@@ -68,6 +70,8 @@ public class MemosDAO extends BaseDAO {
         memoTextTableMap.put("RI_MEMO_HIST", RiMemoHist.class);
         memoTextTableMap.put("AC_MEMO_TEXT", AcMemoText.class);
         memoTextTableMap.put("AC_MEMO_HIST", AcMemoHist.class);
+        memoTextTableMap.put("TCM_MEMO_TEXT", TcmMemoText.class);
+        memoTextTableMap.put("TCM_MEMO_HIST", TcmMemoHist.class);
     }
 
     private long getMemoSN(String moduleType, String businessUnit) {
