@@ -1,11 +1,11 @@
-// LINT_TAG E74446612E82195B8E8FB604D31D39F48D955F2D79883BCB6CA68C572E30B34
+// LINT_TAG E36BF6C50DE36AA9D14E88037BBE1B58F3E33A2763D4D48C5B3B9DA69DDD752C
 'use strict';
 import $log from 'hlog';
 import gtTypeController from '../gtType.controller';
 
 class gtTypeValidationController extends gtTypeController {
-    constructor(gtTypeValidationService, dataService, $state, gttypedomain, $stateParams, $q, $scope, $timeout){
-        super('gtTypeValidation', dataService, gttypedomain, gtTypeValidationService, $state, $stateParams, $q, $scope, $timeout);
+    constructor(gtTypeValidationService, dataService, $state, gttypedomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService){
+        super('gtTypeValidation', dataService, gttypedomain, gtTypeValidationService, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService);
         // super.activate();
         this.dataService = dataService;
         this.scope = $scope;

@@ -1,4 +1,4 @@
-// LINT_TAG B83BC2AA8837D91B5279FA147B2136116D783F77DFBA19D6B554BC0CCE7827BF
+// LINT_TAG 63D09160ECF7CC4F78396E7319B20E321F6885F11ED3C3E04869EE636F16EF32
 'use strict';
 import $log from 'hlog';
 import GtTypeController from '../gtType.controller';
@@ -13,8 +13,8 @@ class GtTypeIntegrationController extends GtTypeController {
     //     this.domain = gttypedomain;
     //     this.parentScope = $scope.$parent.$parent;
 		//this.gtTypeService = gtTypeService;
-    constructor(gtTypeIntegrationModuleService, dataService, $state, gttypedomain, $stateParams, $q, $scope, $timeout){
-        super('gtTypeIntegrationModule', dataService, gttypedomain, gtTypeIntegrationModuleService, $state, $stateParams, $q, $scope, $timeout);
+    constructor(gtTypeIntegrationModuleService, dataService, $state, gttypedomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService){
+        super('gtTypeIntegrationModule', dataService, gttypedomain, gtTypeIntegrationModuleService, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService);
         // super.activate();
         this.dataService = dataService;
         this.scope = $scope;

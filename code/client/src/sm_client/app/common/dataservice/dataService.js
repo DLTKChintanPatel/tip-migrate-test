@@ -1,4 +1,4 @@
-// LINT_TAG 571ACE8602AC5C2842591A589C19255F835360986CFCF82B3604BCF6E317C1B0
+// LINT_TAG AF1E34392EB61178C55B1D2BC5E84692B23970A3829A23191F313D86A583107D
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -7026,6 +7026,10 @@ class DataService {
 
     saveMultipleDmDocuments(params){
         return this.doPut('dm/createMultipleDmDocuments', params);
+    }
+
+    saveOrUpdateGTType(params){
+        return this.doPut('cm/updateSaveGtType', params);
     }
 
     static factory($q, $http, restService) {

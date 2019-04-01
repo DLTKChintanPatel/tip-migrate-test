@@ -1,4 +1,4 @@
-// LINT_TAG 6EF909FA2152CE1E8099A86A05AAF201B9CEC3B64BFD2EB0A4EAFE07B420958C
+// LINT_TAG 18FE6715503B61E4A5E270855C0639AE04253408BEFE4D4496020122248C6738
 'use strict';
 import $log from 'hlog';
 import GTMasterController from '../gtMaster.controller'
@@ -448,6 +448,7 @@ class GTMasterToolStatusController extends GTMasterController {
     updateGtType(scope) {
         let self = scope;
         //does not seem to have any validations
+        //self.gttypedomain.setRecordEdited();
     }
 
     /**Set typeCodeSetup to true for each element so that user can value validationType icons such as lock, validate, lookup... */
@@ -734,8 +735,8 @@ class GTMasterToolStatusController extends GTMasterController {
     saveConfiguration() {
         //First save CH Type then use new revision of CH type to go with UI layout
         //TODO: Need to find a way to save UI layout for all the screen at once so it increment only revision by 1
-        this.saveGtType().then(success => {
-            if (success) {
+        // this.saveGtType().then(success => {
+        //     if (success) {
                 this.updateRecordsToElementsRelation();
                 let gtType = this.gtType.gtType;
                 let criticalView = this.getViewWithoutDataSources(this.criticalView);
@@ -761,8 +762,8 @@ class GTMasterToolStatusController extends GTMasterController {
                         angular.element('#warningMessGTMasterIdentification').modal('show');
                     }
                 });
-            }
-        });
+        //     }
+        // });
     }
 
     updateCommentText () {
