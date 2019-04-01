@@ -1,4 +1,4 @@
-// LINT_TAG 6B358F809BD34F8E55DA670B6126A7A3352E3755FDA6083B1CE5DB2826DBEF25
+// LINT_TAG 62EF42DA8406D92DAAC1A4700125335B37B1955E43887576ACAEEC4F6EFCFA77
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -253,48 +253,48 @@ class RIResultController extends ReceivingInspectionController {
 
     submitSpcData() {
         return new Promise((resolve, reject) => {
-            let spcCritSn = [];
-            let spcCritSnCount = new Map();
-            let promises = [];
-            for (let result of this.domain.actualCriteriaGridData) {
-                if (result.spcCritSn) {
-                    if (!spcCritSn.includes(result.spcCritSn)) {
-                        spcCritSn.push(result.spcCritSn);
-                        spcCritSnCount.set(result.spcCritSn, 1);
-                        promises.push(this.initializeSpcSession(result));
-                    } else {
-                        spcCritSnCount.set(result.spcCritSn, spcCritSnCount.get(result.spcCritSn) + 1);
-                    }
-                }
-            }
-            Promise.all(promises).then((sessions) => {
-                let sessionMap = new Map();
-                promises = [];
-                for (let session of sessions) {
-                    sessionMap.set(session.spcCritSn, session.sessionSn);
-                }
-                let iterate = (i) => {
-                    if(i < this.domain.actualCriteriaGridData.length) {
-                        let result = this.domain.actualCriteriaGridData[i];
-                        if (result.spcCritSn) {
-                            let countLeft = spcCritSnCount.get(result.spcCritSn);
-                            spcCritSnCount.set(result.spcCritSn, countLeft - 1);
-                            this.actuallySubmitSpcData(result.spcCritSn, sessionMap.get(result.spcCritSn), result.measure, countLeft).then(() => {
-                                iterate(i + 1);
-                            }).catch((err) => {
-                                reject(err);
-                            });
+            this.loadCriteriaData().then(() => {
+                let spcCritSn = [];
+                let spcCritSnCount = new Map();
+                let promises = [];
+                for (let result of this.domain.actualCriteriaGridData) {
+                    if (result.spcCritSn) {
+                        if (!spcCritSn.includes(result.spcCritSn)) {
+                            spcCritSn.push(result.spcCritSn);
+                            spcCritSnCount.set(result.spcCritSn, 1);
+                            promises.push(this.initializeSpcSession(result));
                         } else {
-                            iterate(i + 1);
+                            spcCritSnCount.set(result.spcCritSn, spcCritSnCount.get(result.spcCritSn) + 1);
                         }
-                    } else {
-                        resolve(true);
                     }
-                };
-                iterate(0);
-            }).catch((err) => {
-                reject(err);
-            });
+                }
+                Promise.all(promises).then((sessions) => {
+                    let sessionMap = new Map();
+                    promises = [];
+                    for (let session of sessions) {
+                        sessionMap.set(session.spcCritSn, session.sessionSn);
+                    }
+                    let iterate = (i) => {
+                        if (i < this.domain.actualCriteriaGridData.length) {
+                            let result = this.domain.actualCriteriaGridData[i];
+                            if (result.spcCritSn) {
+                                let countLeft = spcCritSnCount.get(result.spcCritSn);
+                                spcCritSnCount.set(result.spcCritSn, countLeft - 1);
+                                this.actuallySubmitSpcData(result.spcCritSn, sessionMap.get(result.spcCritSn), result.measure, countLeft).then(() => {
+                                    iterate(i + 1);
+                                }).catch((err) => {
+                                    reject(err);
+                                });
+                            } else {
+                                iterate(i + 1);
+                            }
+                        } else {
+                            resolve(true);
+                        }
+                    };
+                    iterate(0);
+                }).catch((err) => { reject(err); });
+            }).catch((err) => { reject(err); });
         });
     }
 
@@ -304,16 +304,18 @@ class RIResultController extends ReceivingInspectionController {
                 critSn: result.spcCritSn,
                 businessUnit: this.domain.riIdentRec.riRecord.businessUnit
             }
-            this.receivingInspectionService.getSpcCriteria(spcCriteriaParams).then(spcCriteriaData => {
+            this.receivingInspectionService.listSpcCriteria(spcCriteriaParams).then(spcCriteriaData => {
+                let operationCode = spcCriteriaData.spcCriteriaList.length > 0 ? spcCriteriaData.spcCriteriaList[0].operationCode : null;
+                operationCode = operationCode ? operationCode : 'N/A';
                 let params = {
                     spcSession: {
                         //workOrder: this.domain.selectedWorkOrderData.workOrder,
-                        operationCode: spcCriteriaData.spcCriteriaList.length > 0 ? spcCriteriaData.spcCriteriaList[0].operationCode : null,
+                        operationCode: operationCode,
                         partNumber: this.domain.riIdentRec.riRecord.partNumber,
                         partRevision: this.domain.riIdentRec.riRecord.partRevision,
                         machine: 'FROMRI',
-                        businessUnit: this.domain.riIdentRec.businessUnit,
-                        modLinkSn: this.domain.riIdentRec.risn,
+                        businessUnit: this.domain.riIdentRec.riRecord.businessUnit,
+                        modLinkSn: this.domain.riIdentRec.riRecord.risn,
                         modLinkFrom: 'RI'
                     },
                     businessUnit: this.userData.businessUnit,
@@ -338,7 +340,7 @@ class RIResultController extends ReceivingInspectionController {
                     critSn: critSn,
                     measure: measure,
                     endSubgroup: countLeft <= 1,
-                    businessUnit: this.domain.riIdentRec.businessUnit,
+                    businessUnit: this.domain.riIdentRec.riRecord.businessUnit,
                 }
                 this.receivingInspectionService.registerSpcNumResult(params).then(data => {
                     if (data.message) {
