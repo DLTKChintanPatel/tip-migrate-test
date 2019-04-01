@@ -668,6 +668,8 @@ class GTMasterIdentificationController extends GTMasterController {
         self.gttypedomain.gtType.manufacturerValidate = self.lookUpUIElementById.manufacturer.validationType;
         self.gttypedomain.gtType.toolClassValidate = self.lookUpUIElementById.toolClass.validationType;
         self.gttypedomain.gtType.poValidate = self.lookUpUIElementById.poNumber.validationType;
+
+        self.gttypedomain.setRecordEdited();
     }
 
     /**Set typeCodeSetup to true for each element so that user can value validationType icons such as lock, validate, lookup... */
@@ -1076,7 +1078,7 @@ class GTMasterIdentificationController extends GTMasterController {
                 "isReadOnly": false,
                 "dataSourceName": "domain.gtMaster",
                 "dropdownselection": "assetStatusList",
-                "bindValue":         "gtStatusCode",
+                "bindValue": "gtStatusCode",
                 "codePropertyName":  "gtStatusCode",
                 "descriptionPropertyName":  "statusDesc",
                 "ngChangeEventName": "gtStatusCodeUpdated",
@@ -1901,7 +1903,7 @@ class GTMasterIdentificationController extends GTMasterController {
         this.getFedSupplyCodeList();
         this.getFedSupplyClassificationList();
         this.getAssetStatusList();
-    }
+                    }
 
     getCurrentDate() {
         let currentDate = new Date();
@@ -1918,8 +1920,8 @@ class GTMasterIdentificationController extends GTMasterController {
     saveConfiguration() {
         //First save CH Type then use new revision of CH type to go with UI layout
         //TODO: Need to find a way to save UI layout for all the screen at once so it increment only revision by 1
-        this.saveGtType().then(success => {
-            if (success) {
+        // this.saveGtType().then(success => {
+        //     if (success) {
                 this.updateRecordsToElementsRelation();
                 let gtType = this.gtType.gtType;
                 let typeRev = this.gtType.typeRev;
@@ -1947,8 +1949,8 @@ class GTMasterIdentificationController extends GTMasterController {
                         angular.element('#warningMessGTMasterIdentification').modal('show');
                     }
                 });
-            }
-        });
+        //     }
+        // });
     }
 
     getCurrentDBTime() {

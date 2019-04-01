@@ -1,11 +1,11 @@
-// LINT_TAG 2F92165CB7DA7D3BD887CE181442979BC495C91C30DBE9C9BF92257F5CBE0B86
+// LINT_TAG F310A3E00FCBE1CC98EB0E87A29D4BC03138644C6E9F247B8C8B5CFD1100A066
 'use strict';
 import $log from 'hlog';
 import gtTypeController from '../gtType.controller';
 
 class gtTypeCommentsController extends gtTypeController {
-    constructor(gtTypeCommentsService, dataService, $state, gttypedomain, $stateParams, $q, $scope, $timeout){
-        super('gtTypeComments', dataService, gttypedomain, gtTypeCommentsService, $state, $stateParams, $q, $scope, $timeout);
+    constructor(gtTypeCommentsService, dataService, $state, gttypedomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService){
+        super('gtTypeComments', dataService, gttypedomain, gtTypeCommentsService, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService);
         // super.activate();
         this.dataService = dataService;
         this.scope = $scope;

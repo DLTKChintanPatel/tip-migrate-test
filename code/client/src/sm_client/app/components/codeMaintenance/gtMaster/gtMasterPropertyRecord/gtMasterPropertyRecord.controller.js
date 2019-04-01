@@ -1,4 +1,4 @@
-// LINT_TAG 73326F8992544251D26A43F240A344243BCCB64F54C809FBCDD53A8F4A642857
+// LINT_TAG 22705195414720E1716319BFB2F9A47B1776E04820615EDFDFD2EB1F886F1692
 'use strict';
 import $log from 'hlog';
 import GTMasterController from '../gtMaster.controller'
@@ -415,6 +415,8 @@ class GTMasterPropertyRecordController extends GTMasterController {
         self.gttypedomain.gtType.toolClassValidate = self.lookUpUIElementById.toolClass.validationType;
         self.gttypedomain.gtType.fedSupplyCodeValidate = self.lookUpUIElementById.fedSupplyCode.validationType;
         self.gttypedomain.gtType.fedSupplyClassValidate = self.lookUpUIElementById.fedSupplyClass.validationType;
+
+        self.gttypedomain.setRecordEdited();
     }
 
     /**Set typeCodeSetup to true for each element so that user can value validationType icons such as lock, validate, lookup... */
@@ -876,8 +878,8 @@ class GTMasterPropertyRecordController extends GTMasterController {
     saveConfiguration() {
         //First save CH Type then use new revision of CH type to go with UI layout
         //TODO: Need to find a way to save UI layout for all the screen at once so it increment only revision by 1
-        this.saveGtType().then(success => {
-            if (success) {
+        // this.saveGtType().then(success => {
+        //     if (success) {
                 this.updateRecordsToElementsRelation();
                 let gtType = this.gtType.gtType;
                 let criticalView = this.getViewWithoutDataSources(this.criticalView);
@@ -903,8 +905,8 @@ class GTMasterPropertyRecordController extends GTMasterController {
                         angular.element('#warningMessGTMasterIdentification').modal('show');
                     }
                 });
-            }
-        });
+        //     }
+        // });
     }
 
     getCurrentDBTime() {

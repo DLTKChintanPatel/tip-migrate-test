@@ -56,20 +56,20 @@
                                 <input type="text" class="form-control input-sm " ng-model="vm.findForm.classification" capitalize="true"/>
                             </div>
                         </div>
-                        <div class="row">
+                        <!-- <div class="row">
                             <div class="col-sm-4">
                                 <label for="CommonCriteria">{{vm.vari[0].SKILL_LEVEL}}</label>
                             </div>
                             <div class="col-sm-8">
-                                <input type="text" class="form-control input-sm " list="commonCriteriaMRUList" ng-model="vm.findForm.critCode" capitalize="true"/>
-                                <datalist id="commonCriteriaMRUList">
-                                    <option ng-repeat="mruData in vm.commonCriteriaMRUValues" value="{{mruData}}"></option>
+                                <input type="text" class="form-control input-sm " list="skillLevelMRUList" ng-model="vm.findForm.skillLevel" capitalize="true"/>
+                                <datalist id="skillLevelMRUList">
+                                    <option ng-repeat="mruData in vm.skillLevelMRUValues" value="{{mruData}}"></option>
                                 </datalist>
                             </div>
-                        </div>
-						</div>
+                        </div> -->
+					</div>
                         <!-- <div id="ipCriteria" ng-hide="vm.moduleType != 'IP' && vm.moduleType != 'RI'" style="display: none"> -->
-                                <div id="ipCriteria" >
+                                <!-- <div id="ipCriteria" >
                             <div class="row">
                                 <div class="col-sm-3">
                                     <label for="CommonCriteria">{{vm.vari[0].COMMON_CRITERIA_CODE}}</label>
@@ -97,9 +97,9 @@
                                     <input type="text" class="form-control input-sm " ng-model="vm.findForm.classification" capitalize="true"/>
                                 </div>
                             </div>
-                        </div> 
+                        </div>  -->
                         <!-- <div id="amCriteria" ng-hide="vm.moduleType != 'AM'" style="display: none"> -->
-                                <div id="amCriteria">
+                                <!-- <div id="amCriteria">
                             <div class="row">
                                 <div class="col-sm-3">
                                     <label for="CommonCriteria">{{vm.vari[0].SKILL_LEVEL}}</label>
@@ -110,7 +110,7 @@
                                         <option ng-repeat="mruData in vm.commonCriteriaMRUValues" value="{{mruData}}"></option>
                                     </datalist>
                                 </div>
-                            </div>
+                            </div> -->
                             <!-- <div class="row">
                                 <div class="col-sm-3">
                                     <label for="CommonCriteria">{{vm.vari[0].DESCRIPTION}}</label>
@@ -119,8 +119,8 @@
                                     <input type="text" class="form-control input-sm " ng-model="vm.findForm.critDesc" />
                                 </div>
                             </div> -->
-                            </div>
-                        </div>              
+                            <!-- </div>
+                        </div>               -->
                     <div id="findCommonCriteriaQueryResult" class="tabcontent white-bk">
                         <div class="row margin-btn-rows">
                             <div class="pull-right">
