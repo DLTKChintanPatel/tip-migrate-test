@@ -1,3 +1,4 @@
+// LINT_TAG F2EB8DB082F73ECCFFC8D0FD2C72271D1F89F3FF0807DA73F3C479118E38A8FF
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -5,6 +6,10 @@
  */
 package com.tiptech.tipqadatamodel.dto;
 
+import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
+import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import com.tiptech.tipqadatamodel.util.JsonDateDetailedDeserializer;
+import com.tiptech.tipqadatamodel.util.JsonDateDetailedSerializer;
 import java.util.Date;
 
 /**
@@ -35,6 +40,8 @@ public class GtTypeRequestDTO extends BaseRequestDTO {
      private String alwChkoutLtZero;
      private String defaultStockRoom;
      private long typeRev;
+     @JsonSerialize(using=JsonDateDetailedSerializer.class)
+     @JsonDeserialize(using=JsonDateDetailedDeserializer.class)
      private Date revDate;
      private String whoModified;
      private String allowModDtTaken;
@@ -120,7 +127,90 @@ public class GtTypeRequestDTO extends BaseRequestDTO {
      private String useProjectToProgram;
      private String completedByValidate;
      private String excludeManufacturerSn;
+     private long gtTypePk;
+    private String ccPrimaryLocationContact;
+     private String ccSecondaryLocationContact;
+     private String ccAlternateLocationContact;
      private boolean isNew;
+     
+     private String commentsText;
+     private boolean commentsTextEdited;
+     private String certReportText;
+     private boolean certReportTextEdited;
+     
+     private boolean useHistory;
+
+    public String getCcPrimaryLocationContact() {
+        return ccPrimaryLocationContact;
+    }
+
+    public void setCcPrimaryLocationContact(String ccPrimaryLocationContact) {
+        this.ccPrimaryLocationContact = ccPrimaryLocationContact;
+    }
+
+    public String getCcSecondaryLocationContact() {
+        return ccSecondaryLocationContact;
+    }
+
+    public void setCcSecondaryLocationContact(String ccSecondaryLocationContact) {
+        this.ccSecondaryLocationContact = ccSecondaryLocationContact;
+    }
+
+    public String getCcAlternateLocationContact() {
+        return ccAlternateLocationContact;
+    }
+
+    public void setCcAlternateLocationContact(String ccAlternateLocationContact) {
+        this.ccAlternateLocationContact = ccAlternateLocationContact;
+    }
+
+    public long getGtTypePk() {
+        return gtTypePk;
+    }
+
+    public void setGtTypePk(long gtTypePk) {
+        this.gtTypePk = gtTypePk;
+    }
+
+    public boolean isUseHistory() {
+        return useHistory;
+    }
+
+    public void setUseHistory(boolean useHistory) {
+        this.useHistory = useHistory;
+    }
+
+    public String getCommentsText() {
+        return commentsText;
+    }
+
+    public void setCommentsText(String commentsText) {
+        this.commentsText = commentsText;
+    }
+
+    public boolean isCommentsTextEdited() {
+        return commentsTextEdited;
+    }
+
+    public void setCommentsTextEdited(boolean commentsTextEdited) {
+        this.commentsTextEdited = commentsTextEdited;
+    }
+
+    public String getCertReportText() {
+        return certReportText;
+    }
+
+    public void setCertReportText(String certReportText) {
+        this.certReportText = certReportText;
+    }
+
+    public boolean isCertReportTextEdited() {
+        return certReportTextEdited;
+    }
+
+    public void setCertReportTextEdited(boolean certReportTextEdited) {
+        this.certReportTextEdited = certReportTextEdited;
+    }
 
     public String getGtype() {
         return gtype;
