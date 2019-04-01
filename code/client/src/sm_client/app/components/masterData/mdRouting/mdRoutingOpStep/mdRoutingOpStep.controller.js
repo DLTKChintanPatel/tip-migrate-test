@@ -1,4 +1,4 @@
-// LINT_TAG 129BA40FAF475BEBAAFEF1F7B43849BE2FE34A626159BEB5BDEACB5E88600B41
+// LINT_TAG 847EB09396DE83A5A2D376D3AA02052513DD15372DD16FCA2651E31B6C5F07
 'use strict';
 import mdRoutingController from '../mdRouting.controller';
 import GridController from '../../../grid/grid.controller';
@@ -690,6 +690,7 @@ class mdRoutingOpStepController extends mdRoutingController {
             {            
                 alignment: 'center',
                 dataField: 'hostLastImportDate',
+                dataType : 'date',
                 caption: lang.HOST_IMPORT_DATE,
                 allowEditing: false,
                 cssClass:     'readonly'

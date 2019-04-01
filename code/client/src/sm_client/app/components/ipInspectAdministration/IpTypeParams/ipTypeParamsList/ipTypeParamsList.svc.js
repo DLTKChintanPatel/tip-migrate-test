@@ -1,4 +1,4 @@
-// LINT_TAG 592F2B4E7032DA7746F84F7DD40F02A7C7ED78C34E7F9E6F519D774B979EC8F6
+// LINT_TAG 6EBAAC4D613EED9B71680ED05F74B2304C20F4351BEC0CC6552B899288E2AA4C
 'use strict';
 
 class ipTypeParamsListService {
@@ -25,9 +25,8 @@ class ipTypeParamsListService {
             {            
                 alignment: 'center',
                 dataField: 'revisionDate',
-                caption: lang.DATE_REVISED,
-                calculateCellValue: data => this.dataService.dateToFrmtDateDetailed(data.revisionDate)
-
+                dataType : 'datetime',
+                caption: lang.DATE_REVISED
             },
             {
                 alignment: 'center',

@@ -1,4 +1,4 @@
-// LINT_TAG A3DDE4C8690F192B3B9724266404E63EF74BD7C1FCCB6A32C7370FC85A9B89B7
+// LINT_TAG 6B358F809BD34F8E55DA670B6126A7A3352E3755FDA6083B1CE5DB2826DBEF25
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -153,11 +153,14 @@ class RIResultController extends ReceivingInspectionController {
     }
 
     loadResultRemarks() {
+        let self = this;
         this.getMemoText(this.domain.modifiedRiIdentRec.riRecord.lotResultMtsn).then(data => {
-            this.domain.modifiedRiIdentRec.riRecord.resultText = data;
-            this.domain.riIdentRec.riRecord.resultText = data;
+            self.timeout(function() {
+                self.domain.modifiedRiIdentRec.riRecord.resultText = data;
+                self.domain.riIdentRec.riRecord.resultText = data;
+            });
         }).catch(err => {
-            this.showWarningMessages(err);
+            self.showWarningMessages(err);
         })
     }
 

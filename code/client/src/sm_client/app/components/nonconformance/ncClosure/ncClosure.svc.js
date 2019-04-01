@@ -1,4 +1,4 @@
-// LINT_TAG 877FCE520B29D79AA5625ECFBE232F9A7BF21D7EDFAA5ED7EE9D91305C508EAA
+// LINT_TAG FE616052FDD7B271B51F58A4A9F2BB7279CE6F65E6049B34995D47F402D39863
 'use strict';
 import $log from 'hlog';
 
@@ -252,6 +252,7 @@ class ncClosureService {
             {
                 alignment: 'center',
                 dataField: 'dateModified',
+                dataType : 'date',
                 caption: lang.DATE_MODIFIED
             },
             {

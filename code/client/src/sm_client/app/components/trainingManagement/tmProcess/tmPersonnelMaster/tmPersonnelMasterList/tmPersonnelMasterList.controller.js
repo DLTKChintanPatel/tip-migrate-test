@@ -1,4 +1,4 @@
-// LINT_TAG 216861ADF9905B80CBF2903F2340FBEE5B9877790A9DB8E11D6575B541DB6178
+// LINT_TAG BD5DAC1F379F8F771B82556146D53182E476A503AEC4B60FF970BDAF473EB66A
 'use strict';
 import $log from 'hlog';
 import TmPersonnelMasterController from '../tmPersonnelMaster.controller'
@@ -279,6 +279,7 @@ class TmPersonnelMasterListController extends TmPersonnelMasterController {
             {
                 alignment: 'center',
                 dataField: 'nextAssessmentDate',
+                dataType : 'date',
                 caption: lang.DATE_NEXT_ASSESSMENT
             },
             {

@@ -1,4 +1,4 @@
-// LINT_TAG CE36529CB20BFE883F20F56421B7F8C9FF919E60D645A02328D9E4DA984CEC4B
+// LINT_TAG A83FECCCD4E033EDD6ABA9919C2795EB52CD943B454CA187547917D10117F7DB
 'use strict';
 
 class ipInspectResultService {
@@ -138,6 +138,7 @@ class ipInspectResultService {
             {
                 "alignment": "center",
                 "dataField": 'dateTransact', //IP_TRANSACT.DATE_TRANSACT
+                "dataType" : 'date',
                 "caption":   lang.DATE_TRANSACTED
                 //need hours/min/seconds
             },
@@ -278,7 +279,8 @@ class ipInspectResultService {
             {
                 "alignment": 'center',
                 "dataField": 'dateInsp',
-                "caption":   lang.DATE_INSPECTION_STARTED
+                "caption":   lang.DATE_INSPECTION_STARTED,
+                "dataType" : 'date'
             },
             {
                 "alignment": 'center',
@@ -313,6 +315,7 @@ class ipInspectResultService {
             {
                 "alignment": 'center',
                 "dataField": 'dateCompleted',
+                "dataType" : 'date',
                 "caption":   lang.DATE_INSPECTION_COMPLETED
             },
         ];
@@ -344,6 +347,7 @@ class ipInspectResultService {
             {
                 "alignment": 'center',
                 "dataField": 'ncDateCreat',
+                "dataType" : 'date',
                 "caption":   lang.DATE_CREATED
             },
             {
@@ -395,6 +399,7 @@ class ipInspectResultService {
             {
                 "alignment": 'center',
                 "dataField": 'dateModified',
+                "dataType" : 'date',
                 "caption":   lang.DATE_REVISED 
             },
             {
@@ -490,6 +495,7 @@ class ipInspectResultService {
             {
                 "alignment": 'center',
                 "dataField": 'opdatetime',
+                "dataType" : 'date',
                 "caption":   lang.DATE_OF_OPERATION 
             },
             {

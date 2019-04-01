@@ -1,4 +1,4 @@
-// LINT_TAG 9C421A82AA59428CF0B94FF0911D3C900C951F5C60F982301556215C34E39F3
+// LINT_TAG 8A0AAE5E67DE40AFA4B7D2D3D0D943D4BCA3403C3A84B58A09A57A56BFF8596
 'use strict';
 import $log from 'hlog';
 
@@ -77,6 +77,7 @@ class dmListService {
             {
                 alignment: 'center',
                 dataField: 'dateCheckedin',
+                dataType : 'date',
                 caption: lang.DATE_CHECKED_IN
             },
             {
@@ -142,6 +143,7 @@ class dmListService {
             {
                 alignment: 'center',
                 dataField: 'nextEscDate',
+                dataType : 'date',
                 caption: lang.DATE_NEXT_ESCALATION_DUE
             },
             {
@@ -167,6 +169,7 @@ class dmListService {
             {
                 alignment: 'center',
                 dataField: 'dateCreate',
+                dataType : 'date',
                 caption: lang.DATE_CREATED
             },
             {
@@ -187,6 +190,7 @@ class dmListService {
             {
                 alignment: 'center',
                 dataField: 'dateReleased',
+                dataType : 'date',
                 caption: lang.DATE_RELEASED
             },
             {

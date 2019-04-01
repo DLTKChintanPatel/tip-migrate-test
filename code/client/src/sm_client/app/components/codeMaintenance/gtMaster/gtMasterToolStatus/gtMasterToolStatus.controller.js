@@ -1,4 +1,4 @@
-// LINT_TAG 6EF909FA2152CE1E8099A86A05AAF201B9CEC3B64BFD2EB0A4EAFE07B420958C
+// LINT_TAG D2C5AC94623D29E7BC208292854152CE10555E998BE79C759B77DB1F1A3B6FDA
 'use strict';
 import $log from 'hlog';
 import GTMasterController from '../gtMaster.controller'
@@ -306,11 +306,11 @@ class GTMasterToolStatusController extends GTMasterController {
     }
 
     loadCommentData() {
-        if ( this.domain.gtMaster && this.domain.gtMaster.toolLimitationMtsnLoaded > 0 && this.domain.gtMaster.toolLimitationMtsnLoaded != this.domain.gtMaster.toolLimitationMtsnLoaded ) {
+        if ( this.domain.gtMaster && this.domain.gtMaster.toolLimitationMtsn > 0 && this.domain.gtMaster.toolLimitationMtsn != this.domain.gtMaster.toolLimitationMtsnLoaded ) {
             let memoRequestDto = {
                 "moduleType": "GT",
                 "rStatus": "A",
-                "mtsn": this.domain.gtMaster.toolLimitationMtsnLoaded,
+                "mtsn": this.domain.gtMaster.toolLimitationMtsn,
                 "businessUnit": this.userData.businessUnit
             };
             if (memoRequestDto.mtsn != null && memoRequestDto.mtsn != 0) {
@@ -435,7 +435,7 @@ class GTMasterToolStatusController extends GTMasterController {
     }
 
     enableDisableFields() {
-        this.setElementState("toolStatus", "F", this.gtType.statusValidate, "F");
+        this.setElementState("gtStatusCode", "F", this.gtType.statusValidate, "F");
     }
 
     /**Prepare for Ch Type setup. This function will be called only if user is coming from CH Type setup */
@@ -884,7 +884,7 @@ class GTMasterToolStatusController extends GTMasterController {
     }
 
     criticalityCodeFindFormGridClickOK(selectedRow) {
-        this.record.toolCriticalityCode = selectedRow[0].toolCriticalityCode;
+        this.domain.gtMaster.toolCriticalityCode = selectedRow[0].toolCriticalityCode;
         angular.element('#criticalityCodeQuery').modal('hide');
     }
 
@@ -896,7 +896,7 @@ class GTMasterToolStatusController extends GTMasterController {
     }
 
     locationFindFormGridClickOK(selectedRow) {
-        this.record.location = selectedRow[0].locateCode;
+        this.domain.gtMaster.location = selectedRow[0].locateCode;
         angular.element( '#locationQuery' ).modal( 'hide' );
     }
 
@@ -906,7 +906,7 @@ class GTMasterToolStatusController extends GTMasterController {
     }
 
     assetLimitaionFindFormGridClickOK(selectedRow) {
-        this.record.toolLimitationCode = selectedRow[0].toolLimitationCode;
+        this.domain.gtMaster.toolLimitationCode = selectedRow[0].toolLimitationCode;
         angular.element('#assetLimitaionQuery').modal('hide');
     }
 }

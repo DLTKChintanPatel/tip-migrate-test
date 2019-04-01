@@ -1,4 +1,4 @@
-// LINT_TAG 91683AD07D499317C6E30FA66015A2DC43CFC711232C21F4FD2AE8338C68A35A
+// LINT_TAG 521594F669E668D10C002CE435BE9DFB2843D767466EF4B3DCDE9EACADA48852
 'use strict';
 
 class byEmployee {
@@ -129,6 +129,7 @@ class byEmployee {
             {
                 alignment: 'center',
                 dataField: 'recalcCalDue',
+                dataType : 'date',
                 caption: lang.MAINTENANCE_DETAILS_UPDATED
             },
             {

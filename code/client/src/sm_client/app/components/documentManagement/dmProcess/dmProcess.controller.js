@@ -1,4 +1,4 @@
-// LINT_TAG 40A6EC6AC4D6DB8425842103444234559E3526062DB41C06F640177A2764E161
+// LINT_TAG EA760C22CA7C4354B3FD1FD7F30E9AA2CB15446E3C7BDF49AF1BAF5B5F8AEF04
 'use strict';
 import $log from 'hlog';
 //import documentManagementController from '../documentManagement.controller';
@@ -1386,6 +1386,7 @@ class dmProcessController extends ComponentController {
             {
                 alignment: 'center',
                 dataField: 'dateModified',
+                dataType : 'date',
                 caption: lang.DATE_REVISED,
                 allowEditing: false,
                 cssClass: 'readonly'

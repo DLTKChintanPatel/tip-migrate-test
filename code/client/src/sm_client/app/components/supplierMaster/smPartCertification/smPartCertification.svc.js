@@ -1,3 +1,4 @@
+// LINT_TAG 4864FD9406A35B8C3265BC271F833925C54440BD9964BEF49191F780C3315137
 'use strict';
 import $log from 'hlog';
 
@@ -129,6 +130,7 @@ class smPartCertificationService {
                 cssClass: 'readonly',        
                 alignment: 'center',
                 dataField: 'changeDate',
+                dataType : 'date',
                 caption: lang.DATE_REVISED
             },
             {

@@ -1,4 +1,4 @@
-// LINT_TAG 51DF8D2032B34679A13E724B1120BB2793EE1C4DFBA0BA289965D9A93EFF023E
+// LINT_TAG DB5325527B5AF7631CBF500B7AD8A418F13C37D5BFD0F886E3D998BCCE60DBE1
 'use strict';
 
 class SpcParametersRevisionHistoryService {
@@ -20,6 +20,7 @@ class SpcParametersRevisionHistoryService {
             {
                 alignment: 'center',
                 dataField: 'revisionDate',
+                dataType : 'date',
                 caption: lang.DATE_REVISED
             },
             {
