@@ -1,4 +1,4 @@
-// LINT_TAG 39C3DBEF1F18FFC04297C04325A18845059125F140CC26272284ACEC05EF04AF
+// LINT_TAG B80FE6D422F7DC5B8B04D242698F3D5C3432F12167F5C856037712A9B0B5FEA8
 'use strict';
 import ImSetupController from '../imSetup.controller';
 
@@ -45,6 +45,9 @@ class CommentsController extends ImSetupController {
 
     loadMemoText(mtsn) {
         $('#imSetupComments').attr('contenteditable', !!this.domain.recordEdited);
+        if(this.domain.recordEdited) {
+            return;
+        }
         let memoTextReqDto = {
             "moduleType": "TCM",
             "rStatus": "A",

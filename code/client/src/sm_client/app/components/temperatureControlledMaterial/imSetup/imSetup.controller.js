@@ -1,4 +1,4 @@
-// LINT_TAG 743FDAE593D0804578854CA3CE933DB60C2F10E2A9266E4160E9563A675F11E3
+// LINT_TAG 155F1D952AB8273D48A71D81AC5CCD080413684DD4B38339CB906B402EB98F2D
 'use strict';
 import ComponentController from '../../components.controller';
 
@@ -126,10 +126,14 @@ class ImSetupController extends ComponentController {
                 });
         } else if (maxRevision == 0){
             this.domain.currentSelectedRecord = this.domain.getDefaultSetup();
+            this.domain.currentSelectedRecord.commentsMtsn = 0;
+            this.domain.currentSelectedRecord.commentsAttachmentGrp = 0;
             this.domain.currentSelectedRecord.revision = maxRevision + 1;
             this.startNewSetup();
         } else {
             this.domain.currentSelectedRecord = angular.copy(this.domain.currentSelectedRecord);
+            this.domain.currentSelectedRecord.commentsMtsn = 0;
+            this.domain.currentSelectedRecord.commentsAttachmentGrp = 0;
             this.domain.currentSelectedRecord.revision = maxRevision + 1;
             this.startNewSetup();
         }
@@ -160,12 +164,49 @@ class ImSetupController extends ComponentController {
             if(data.message) {
                 this.showWarningMessage(data.message);
             } else {
+                data.imSetup = {
+                    ...data.imSetup,
+                    reqToolNum: data.imSetup.reqToolNum == 'T' ? true : false,
+                    allowShelfLifeExpirationEntry: data.imSetup.allowShelfLifeExpirationEntry == 'T' ? true : false,
+                };
                 this.domain.revisionHistoryData.unshift(data.imSetup);
                 this.domain.currentSelectedRecord = data.imSetup;
                 this.domain.recordEdited = false;
                 this.scope.$broadcast('IM_REVISION_HISTORY_RECORD_CHANGED');
             }
         })
+    }
+
+    checkNavigationValidity() {
+        if (this.domain.recordEdited) {
+            if (this.name != 'imSetup') {
+                this.showWarningMessage('SAVE_DATA_WARNING');
+            }
+            return true;
+        }
+        return false;
+    }
+
+    cleanup(eventType, event) {
+        var doLogout = true;
+        switch (eventType) {
+            case "stateChange":
+                super.cleanup();
+                if ((super.getGoingToState() != 'app.imsetup.validation' && super.getGoingToState() != 'app.imsetup.comments') && this.checkNavigationValidity()) {
+                    event.preventDefault();
+                }
+                doLogout = false;
+
+                break;
+            case "tip:download":
+                doLogout = false;
+                break;
+            case "unloadHandler":
+            case "tip:logout":
+                doLogout = false;
+                break;
+        }
+        return doLogout;
     }
 
 }
