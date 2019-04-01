@@ -1,3 +1,4 @@
+// LINT_TAG F880DDA7807B71C17230936E9330FF95E85F3863BF664588A46AE470F47CA3D4
 'use strict';
 import $log from 'hlog';
 import TcManageIndentureController from '../tcManageIndenture.controller';
@@ -45,6 +46,7 @@ class TcManageIndentureIpController extends TcManageIndentureController {
             {
                 alignment: "center",
                 dataField: 'dateInsp',
+                dataType : 'date',
                 caption: lang.DATE_INSPECTION_STARTED
             },
             {
@@ -115,11 +117,13 @@ class TcManageIndentureIpController extends TcManageIndentureController {
             {
                 alignment: "center",
                 dataField: 'orderDate',
+                dataType : 'date',
                 caption: lang.DATE_RELEASED
             },
             {
                 alignment: "center",
                 dataField: 'dueDate',
+                dataType : 'date',
                 caption: lang.DATE_COMPLETE_SCHED
             },
             {
@@ -180,6 +184,7 @@ class TcManageIndentureIpController extends TcManageIndentureController {
             {
                 alignment: "center",
                 dataField: 'dateCompleted',
+                dataType : 'date',
                 caption: lang.DATE_INSP_COMPLETE
             },
             {

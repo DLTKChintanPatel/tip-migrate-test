@@ -1,3 +1,4 @@
+// LINT_TAG 3C4294AA428A400266C8A2D0F08833F1FE646BC4824E1E589AABBCE84E4091CC
 'use strict';
 import $log from 'hlog';
 import TcManageIndentureController from '../tcManageIndenture.controller';
@@ -143,16 +144,19 @@ class TcManageIndentureDmController extends TcManageIndentureController {
             {
                 alignment: "center",
                 dataField: 'dateCreate',
+                dataType : 'date',
                 caption: lang.DATE_CREATED
             },
             {
                 alignment: "center",
                 dataField: 'dateReleased',
+                dataType : 'date',
                 caption: lang.DATE_RELEASED
             },
             {
                 alignment: "center",
                 dataField: 'docReviewDate',
+                dataType : 'date',
                 caption: lang.DOC_REVIEW_DATE
             },
             {

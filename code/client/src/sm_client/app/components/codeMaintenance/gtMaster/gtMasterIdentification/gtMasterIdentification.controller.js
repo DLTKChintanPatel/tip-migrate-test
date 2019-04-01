@@ -1,4 +1,4 @@
-// LINT_TAG D4EA0EA3AFAB0FE26DEA0544B841F4C3B2CF9096A7CE6DFA8892B574DFDAFB9A
+// LINT_TAG 5AAE721569A9E6E8B856834EDEC9AE4AC6B0D5A9CD1E615BA45C61D56691424F
 'use strict';
 import GTMasterController from '../gtMaster.controller'
 import $log from 'hlog';
@@ -1071,19 +1071,22 @@ class GTMasterIdentificationController extends GTMasterController {
             },
             {
                 "id": "gtStatusCode",
-                "elementType": "input",
+                "elementType": "codeWithDescription",
                 "displayLabelID": "ASSET_STATUS",
                 "isVisible": true,
                 "drawRedBorder": false,
                 "isReadOnly": false,
                 "dataSourceName": "domain.gtMaster",
+                "dropdownselection": "assetStatusList",
                 "bindValue": "gtStatusCode",
+                "codePropertyName":  "gtStatusCode",
+                "descriptionPropertyName":  "statusDesc",
                 "ngChangeEventName": "dataModified",
                 "isLockIconVisible":       false,
-                "isRequiredIconVisible":   true,
-                "isLookupIconVisible":     true,
-                "isNullIconVisible":       true,
-                "isValidationIconVisible": true
+                "isRequiredIconVisible":   false,
+                "isLookupIconVisible":     false,
+                "isNullIconVisible":       false,
+                "isValidationIconVisible": false
             },
             {
                 "id": "locationCode",
@@ -1821,6 +1824,7 @@ class GTMasterIdentificationController extends GTMasterController {
             this.domain.gtMaster.calUses = 0;
             this.domain.gtMaster.totalNumUses = 0;
             this.domain.gtMaster.useAsFreqAdj = 'F';
+            this.domain.gtMaster.gtStatusCode = 'NEW';
             this.domain.gtMaster.isInitilized = true;
             //TODO - initialize if needed
             // this.setHeaderInfo( this.domain.gtMaster, this.parentScope );
@@ -1894,87 +1898,12 @@ class GTMasterIdentificationController extends GTMasterController {
             this.domain.gtMaster.gtCategoryList = this.domain.gtCategoryList;
         }
         
-        if(!this.domain.assetClassificationList) {
-            let params = {
-                status: "A",
-                businessUnit: this.userData.businessUnit
-            };
-            this.dataService.listAssetClassification( params )
-                .then( data => {
-                    data = data.data;
-                    if ( data.message ) {
-                        this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
-                        angular.element('#warningMessGTMasterIdentification').modal('show');
-                    } else {
-                        this.domain.assetClassificationList = data.gtToolClassList;
-                        this.domain.gtMaster.assetClassificationList = data.gtToolClassList
+        this.getAssetClassificationList();
+        this.getSecurityClassificationList();
+        this.getFedSupplyCodeList();
+        this.getFedSupplyClassificationList();
+        this.getAssetStatusList();
                     }
-                } );
-        } else {
-            this.domain.gtMaster.assetClassificationList = this.domain.assetClassificationList;
-        }
-
-        if(!this.domain.securityClassificationList) {
-            let params = {
-                status: "A",
-                businessUnit: this.userData.businessUnit
-            };
-            this.dataService.listIndustrialSecurityClassification( params )
-                .then( data => {
-                    data = data.data;
-                    if ( data.message ) {
-                        this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
-                        angular.element('#warningMessGTMasterIdentification').modal('show');
-                    } else {
-                        this.domain.securityClassificationList = data.gtIndustrialSecClassList;
-                        this.domain.gtMaster.securityClassificationList = data.gtIndustrialSecClassList
-                    }
-                } );
-        } else {
-            this.domain.gtMaster.securityClassificationList = this.domain.securityClassificationList;
-        }
-
-        if(!this.domain.fedSupplyCodeList) {
-            let params = {
-                status: "A",
-                businessUnit: this.userData.businessUnit
-            };
-            this.dataService.listFederalSupplyCode( params )
-                .then( data => {
-                    data = data.data;
-                    if ( data.message ) {
-                        this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
-                        angular.element('#warningMessGTMasterIdentification').modal('show');
-                    } else {
-                        this.domain.fedSupplyCodeList = data.gtFedSupplyCodeList;
-                        this.domain.gtMaster.fedSupplyCodeList = data.gtFedSupplyCodeList
-                    }
-                } );
-        } else {
-            this.domain.gtMaster.fedSupplyCodeList = this.domain.fedSupplyCodeList;
-        }
-
-        if(!this.domain.fedSupplyClassificationList) {
-            let params = {
-                status: "A",
-                businessUnit: this.userData.businessUnit
-            };
-            this.dataService.listFederalSupplyClassification( params )
-                .then( data => {
-                    data = data.data;
-                    if ( data.message ) {
-                        this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
-                        angular.element('#warningMessGTMasterIdentification').modal('show');
-                    } else {
-                        this.domain.fedSupplyClassificationList = data.gtFedSupplyClassList;
-                        this.domain.gtMaster.fedSupplyClassificationList = data.gtFedSupplyClassList
-                    }
-                } );
-        } else {
-            this.domain.gtMaster.fedSupplyClassificationList = this.domain.fedSupplyClassificationList;
-        }
-       
-    }
 
     getCurrentDate() {
         let currentDate = new Date();

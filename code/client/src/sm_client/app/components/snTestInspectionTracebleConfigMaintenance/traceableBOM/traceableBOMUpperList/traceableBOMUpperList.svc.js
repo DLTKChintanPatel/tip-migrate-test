@@ -1,4 +1,4 @@
-// LINT_TAG A44EBA2198BD462373F024474F323B2394909056BD35F99D74409E430E37517B
+// LINT_TAG 6CDEFB93E986BA786643DBA201F3CFEE2E783E965756F167121A4401A090BE59
 'use strict';
 
 class TraceableBOMUpperListService {
@@ -31,8 +31,8 @@ class TraceableBOMUpperListService {
             {
                 alignment: 'center',
                 dataField: 'dateModified',
-                caption: lang.DATE_REVISED,
-                calculateCellValue: data => this.dataService.dateToFrmtDateDetailed(data.dateModified)
+                dataType : 'date',
+                caption: lang.DATE_REVISED
             },
             {
                 alignment: 'center',

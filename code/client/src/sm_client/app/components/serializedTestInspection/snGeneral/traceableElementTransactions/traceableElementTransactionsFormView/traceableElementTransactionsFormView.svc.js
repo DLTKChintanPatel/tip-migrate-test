@@ -1,4 +1,4 @@
-// LINT_TAG 2DCF615BFE57CCEC965CBF1B7B9959363913D2B40DB314937ACCE567E807ADC9
+// LINT_TAG 181711503F7D5E5F322D24795A0C4B1FEE4AF64231A01C391AB10F21049FC3D3
 'use strict';
 import $log from 'hlog';
 
@@ -201,9 +201,7 @@ class traceableElementTransactionsFormViewService {
             {
                 alignment: 'center',
                 dataField: 'dateCode',
-                caption: lang.DATE_CODE,
-                dataType : 'date'
-
+                caption: lang.DATE_CODE
             },
             {
                 alignment: 'center',
@@ -253,11 +251,13 @@ class traceableElementTransactionsFormViewService {
             {
                 alignment: 'center',
                 dataField: 'jobDate',
+                dataType : 'date',
                 caption: lang.WORK_ORDER_DATE_RELEASED
             },
             {
                 alignment: 'center',
                 dataField: 'schCompleteDate',
+                dataType : 'date',
                 caption: lang.WORK_ORDER_DATE_COMPLETION_SCHEDULED
             },
             {

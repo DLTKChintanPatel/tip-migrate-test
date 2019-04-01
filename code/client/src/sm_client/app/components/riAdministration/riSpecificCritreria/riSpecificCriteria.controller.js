@@ -1,4 +1,4 @@
-// LINT_TAG CFAFF64CD23ED6A2089FC91790001B11ADB85EB6CE656BE1F406C00AABB1469E
+// LINT_TAG 26B35727ECA5FE678315369071BD9B1362EC574227B62549DF975D6E53726FA0
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -867,6 +867,7 @@ class RiSpecificCriteriaController extends ComponentController {
             {
                 alignment: 'center',
                 dataField: 'critDate',
+                dataType : 'date',
                 caption: lang.DATE_REVISED,
                 visible: false,
             },

@@ -1,4 +1,4 @@
-// LINT_TAG 2108E3A55DA54647F0B4D40990392DE2F2B9BD38823282522532E858794506C8
+// LINT_TAG 1F93D45BF297619C2CF57EE597C022A2F276FFA9A3C351240CEE05653A982FCC
 'use strict';
 import $log from 'hlog';
 
@@ -96,18 +96,21 @@ class PmrNonconformanceService {
                 cssClass: 'readonly',
                 alignment: 'center',
                 dataField: 'ncDateDisp',
+                dataType : 'date',
                 caption: lang.DATE_DISPOSITIONED
             }, {
                 allowEditing: false,
                 cssClass: 'readonly',
                 alignment: 'center',
                 dataField: 'ncDateCLS',
+                dataType : 'date',
                 caption: lang.NC_DATE_CLOSED
             }, {
                 allowEditing: false,
                 cssClass: 'readonly',
                 alignment: 'center',
                 dataField: 'ncDateAppr',
+                dataType : 'date',
                 caption: lang.DATE_APPROVED
             }, {
                 allowEditing: false,

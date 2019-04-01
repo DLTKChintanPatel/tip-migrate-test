@@ -1,4 +1,4 @@
-// LINT_TAG 6CF861009B5D9F2238EC27BDFD716BB6F4F3A8D551AA2B8B332CFAB320CA5FD2
+// LINT_TAG BEAA8FBDFF006A2A33720097A0394A5D322E606E55FB200F706B387A108A9634
 'use strict';
 import $log from 'hlog';
 
@@ -329,6 +329,7 @@ class dmTaskPlanService {
             {
                 alignment: 'center',
                 dataField: 'dateModified',
+                dataType : 'date',
                 caption: lang.DATE_REVISED
             },
             {

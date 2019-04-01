@@ -1,3 +1,4 @@
+// LINT_TAG 1AED850172106C6D8273E255CC5AB22CCADB7DB160C5B83EB11CAB02DBDC9EE9
 'use strict';
 
 class riSpecificCriteriaListService {
@@ -129,6 +130,7 @@ class riSpecificCriteriaListService {
            {
                alignment: 'center',
                dataField: 'critDate',
+               dataType : 'date',
                caption: lang.DATE_REVISED,
                visible: false,
            },

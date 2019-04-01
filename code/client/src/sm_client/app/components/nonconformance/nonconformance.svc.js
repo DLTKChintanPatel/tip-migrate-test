@@ -1,4 +1,4 @@
-// LINT_TAG AFA4312D81D651FC49A6241F91E7991621107A170718EC562DC59941ECADDA3C
+// LINT_TAG D3DD408F91BAE7110F4A586212A078AEF471B8138BDDFF8F0D046758F3B30DB9
 'use strict';
 
 class NonconformanceService {
@@ -139,6 +139,7 @@ class NonconformanceService {
             {
                 "alignment": 'center',
                 "dataField": 'dateModified',
+                "dataType" : 'date',
                 "caption":   lang.DATE_REVISED,
                 "allowEditing": false,
                 "cssClass":  'readonly',
