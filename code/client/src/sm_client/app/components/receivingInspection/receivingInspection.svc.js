@@ -1,4 +1,4 @@
-// LINT_TAG 68F2D8EA6B14B5D6FB88A132D0541096944A94AFA0AF349821B851A04BB017A4
+// LINT_TAG CD8E45F8E6849C1D41E6CDA6A770D1508F38E800F8DB21CEAAF324A6F8ED8C77
 'use strict';
 
 class ReceivingInspectionService {
@@ -63,7 +63,7 @@ class ReceivingInspectionService {
     }
 
     listSpcCriteria(request) {
-        return this.dataService.listCriteria(request).then(result => result.data);
+        return this.dataService.listSpcCriteria(request).then(result => result.data);
     }
 
     getPurchasingDetailsColumns(lang) {
