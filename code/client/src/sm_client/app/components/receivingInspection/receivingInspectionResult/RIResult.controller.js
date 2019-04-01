@@ -1,4 +1,4 @@
-// LINT_TAG 62EF42DA8406D92DAAC1A4700125335B37B1955E43887576ACAEEC4F6EFCFA77
+// LINT_TAG 7464C06978B6F17337205DFA0143FFE494E61CF826C35011F916BAE0277DC04E
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -14,6 +14,7 @@ import {
 import { openRiNcHistoryModal } from "../receivingInspectionModals/RiNcHistory/RiNcHistory.controller";
 import { openStandaloneSpcPastResultsDetails } from '../../statisticalProcessControl/spcProcess/spcPastResults/spcPastResultsDetails/spcPastResultsDetailsStandalone.controller';
 import { openLinkedNcCreationPrompt } from '../../common/linkedNcCreationPrompt/linkedNcCreationPrompt.controller';
+import { openMemoTextFindForm } from '../../common/memoTextFindForm/memoTextFindForm.controller';
 
 // For handling the common functionality
 class RIResultController extends ReceivingInspectionController {
@@ -70,6 +71,7 @@ class RIResultController extends ReceivingInspectionController {
             this.loadUILayout();
             this.loadGridData();
             this.loadResultRemarks();
+            this.getAttachmentSettings();
             this.clearQuantities();
             this.domain.setFlagChange(false);
         });
@@ -90,6 +92,7 @@ class RIResultController extends ReceivingInspectionController {
         } else if (!this.objectIsEmpty(this.domain.currentSelectedRI)) {
             this.loadUILayout();
             this.loadResultRemarks();
+            this.getAttachmentSettings();
             $timeout(() => { this.clearQuantities(); }, 300);
         }
     }
@@ -108,6 +111,7 @@ class RIResultController extends ReceivingInspectionController {
                 this.loadUILayout();
                 this.loadGridData();
                 this.loadResultRemarks();
+                this.getAttachmentSettings();
                 this.clearQuantities();
             }
         });
@@ -129,13 +133,13 @@ class RIResultController extends ReceivingInspectionController {
     getAttachmentSettings() {
         this.inspectorsRemarksSettings = {
             "isViewOnly": this.fieldReadOnly,
-            "moduleType": "RI",
+            "moduleType": "G",
             "canInsertAttachment": true,
             "maxAttachmentSize": 0,
             "allowProprietary": false,
             "canShowProprietary": false,
             "businessUnit": "",
-            "attachmentGrp": 0,
+            "attachmentGrp": this.domain.modifiedRiIdentRec.riRecord ? (this.domain.modifiedRiIdentRec.riRecord.attachmentGrp || 0) : 0,
             "viewingDoc": false,
         };
         this.faiScopeSettings = {
@@ -149,7 +153,8 @@ class RIResultController extends ReceivingInspectionController {
             "attachmentGrp": 0,
             "viewingDoc": false,
         };
-        
+        this.setupAttachBars(this.inspectorsRemarksSettings);
+        this.setupAttachBars(this.faiScopeSettings);
     }
 
     loadResultRemarks() {
@@ -1056,6 +1061,25 @@ class RIResultController extends ReceivingInspectionController {
         this.isInspectionComplete = false;
         this.saveRiResult();
         this.loadData();
+    }
+
+    // Standard Remarks
+    openStandardRemarks() {
+        angular.element('#memoTextQuery').modal('show');
+        openMemoTextFindForm(this, "appliesToRiResult");
+    }
+
+    memoTextFindFormGridClickOK(data, attachmentGrp) {
+        angular.element("#memoTextQuery").modal("hide");
+        if (this.domain.modifiedRiIdentRec.riRecord.resultText) {
+            this.domain.modifiedRiIdentRec.riRecord.resultText = data + this.domain.modifiedRiIdentRec.riRecord.resultText;
+        } else {
+            this.domain.modifiedRiIdentRec.riRecord.resultText = data;
+        }
+        this.inspectorsRemarksSettings.attachmentGrp = attachmentGrp;
+        this.setupAttachBars(this.inspectorsRemarksSettings);
+        this.domain.modifiedRiIdentRec.riRecord.attachmentGrp = attachmentGrp;
+        this.valueChanged();
     }
 }
 

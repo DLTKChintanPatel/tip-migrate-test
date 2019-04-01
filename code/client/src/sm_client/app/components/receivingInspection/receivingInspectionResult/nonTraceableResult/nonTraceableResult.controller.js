@@ -1,4 +1,4 @@
-// LINT_TAG 51500FE52024C0880E5DB8617168CC6ADFE2EB96081DCB7B573B2B1A752016DD
+// LINT_TAG BB40542B7939795AC8B8F041FEF35B934F8384680179819C9B7636F6AD080601
 'use strict';
 import $log from 'hlog';
 import RIResultController from '../RIResult.controller'
@@ -42,7 +42,7 @@ class NonTraceableResultController extends RIResultController {
     }
 
     loadGridData() {
-        this.domain.RINonTraceableResultData = this.domain.modifiedRiIdentRec ? this.domain.modifiedRiIdentRec.linkedNcRecords : [];
+        this.domain.RINonTraceableResultData = this.domain.modifiedRiIdentRec ? (this.domain.modifiedRiIdentRec.linkedNcRecords ? this.domain.modifiedRiIdentRec.linkedNcRecords : []) : [];
         this.mapSource = new DevExpress.data.DataSource({
             store: this.domain.RINonTraceableResultData,
             paginate: false
