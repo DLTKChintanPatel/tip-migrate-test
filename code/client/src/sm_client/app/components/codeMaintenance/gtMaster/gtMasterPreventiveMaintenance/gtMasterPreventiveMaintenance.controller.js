@@ -1,4 +1,4 @@
-// LINT_TAG 738AE753F9D79E9E42E9FF5B9BF1206778D2850F32FDD6E1177B74E077351C25
+// LINT_TAG C2865129E470008DCA5FE47AEC4DB81544FF43CB8ED7B11612CA818DFF64A361
 'use strict';
 import $log from 'hlog';
 import GTMasterController from '../gtMaster.controller'
@@ -154,8 +154,8 @@ class GTMasterPreventiveMaintenanceController extends GTMasterController {
                 e.component.columnOption("maintainedIntOrExt", "allowEditing", true);
                 e.component.columnOption("certificateNum", "allowEditing", true);
                 e.component.columnOption("lastPmDate", "allowEditing", true);
-                e.component.columnOption("lastPmDate", "dateType", "date");
-                e.component.columnOption("pmDueDate", "dateType", "date");
+                e.component.columnOption("lastPmDate", "dataType", "date");
+                e.component.columnOption("pmDueDate", "dataType", "date");
                 e.component.columnOption("pmDueDate", "allowEditing", true);
             }
 

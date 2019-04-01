@@ -1,4 +1,4 @@
-// LINT_TAG FF05FF76D2CACEE0B7AF9C644C76499E926B41FA7688B307EE9696DD29EBC8BF
+// LINT_TAG F5AECE4A6ECCF6E4ADBE86988BC6A6793C7BFD423DED076BE6DA1CBE73F243D6
 'use strict';
 
 class exportLicenseLoginIdRelService {
@@ -59,7 +59,7 @@ class exportLicenseLoginIdRelService {
             {
                 alignment: 'center',
                 dataField: 'dateModified',
-                dateType: 'date',
+                dataType: 'date',
                 caption: lang.DATE_REVISED,
                 allowEditing: false,
                 cssClass: 'readonly',
