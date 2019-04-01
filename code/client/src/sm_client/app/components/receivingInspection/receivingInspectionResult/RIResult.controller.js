@@ -1,4 +1,4 @@
-// LINT_TAG 7E690442A8DB36EF2FDF551C565445D585A8C5A3025B966EAB111ACA4B138F3B
+// LINT_TAG 575953C121D3F418274FA491C6FA4FA32841BB2752E48F06BB131B8C2C327FCE
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -1047,7 +1047,9 @@ class RIResultController extends ReceivingInspectionController {
             criterion.childNcsn = ncRecord.ncsn;
         }
         this.saveMultiRow(this.selectedFailedCriteria);
+        this.isInspectionComplete = false;
         this.saveRiResult();
+        this.loadData();
     }
 }
 
