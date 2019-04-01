@@ -9560,3 +9560,5 @@ DUPLICATE_PREVENTIVE_MAINTENANCE_TYPE_EXISTS = A duplicate Preventive Maintenanc
 ENTER_PREVENTIVE_MAINTENANCE_TYPE = Please enter a Preventive Maintenance Type before continuing
 CLEAR_EXISTING = Clear ExistingENTER_PREVENTIVE_MAINTENANCE_TYPE = Please enter a Preventive Maintenance Type before continuing
 PLEASE_ENTER_VALID_GT_TYPE = Please Enter a Valid GT Type
+DUPLICATE_GT_TYPE = Duplicate GT Type
+DUPLICATE_GT_TYPE_USE_HISTORY = Duplicate GT Type use history?

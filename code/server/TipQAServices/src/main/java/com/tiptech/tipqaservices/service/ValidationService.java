@@ -1,4 +1,4 @@
-// LINT_TAG DE7268AF87A3152392FF1608B0BA1DA0EEF6CA4DB50B70C06ACA5435B6C20567
+// LINT_TAG CE256D4EC007689F6B55B0D218505BA8BED9A1B3B6417007DE2C3E3860EB8062
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1546,7 +1546,8 @@ public class ValidationService {
                     }
                 }
 
-                if (resultPair.isSuccessful && "T".equals(gtType.getPromptPasswd()) && (!requesting.equalsIgnoreCase(providedLoginid))) {
+                //if (resultPair.isSuccessful && "T".equals(gtType.getPromptPasswd()) && (!requesting.equalsIgnoreCase(providedLoginid))) {
+                if (resultPair.isSuccessful && "T".equals(!requesting.equalsIgnoreCase(providedLoginid))) {
                     String providedPassword = asset.getRequestingPassword();
                     if (isNullorEmpty(providedPassword)) {
                         resultPair.isSuccessful = false;

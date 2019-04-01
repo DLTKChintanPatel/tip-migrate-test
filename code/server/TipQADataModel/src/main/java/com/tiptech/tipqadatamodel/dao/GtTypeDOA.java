@@ -1,4 +1,4 @@
-// LINT_TAG 393FE351DB1BBF59B6EDF3A721BAA998105A088C8D48557CB958C495CA015942
+// LINT_TAG 29345E602BB92392E755BE08E8B076726E0E436D93CAF1E832E9E015D5254C70
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -14,7 +14,7 @@ import java.util.List;
 import org.hibernate.Criteria;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
-import org.hibernate.Transaction;
+import org.hibernate.criterion.Order;
 import org.hibernate.criterion.Restrictions;
 import static org.springframework.beans.BeanUtils.copyProperties;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -933,6 +933,16 @@ public class GtTypeDOA extends BaseDAO {
         //cr.add(Restrictions.eq("RStatus", "A"));
         GtType response = (GtType) cr.uniqueResult();
         return response;
+    }
+    
+    public List<GtTypeHist> getGtTypeHistList(String gtype, List<String> businessUnits) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(GtTypeHist.class);
+        cr.add(Restrictions.eq("gtype", gtype));
+        cr.add(Restrictions.in("businessUnit", businessUnits));
+        cr.addOrder(Order.desc("typeRev"));
+        List<GtTypeHist> typehist = cr.list();
+        return typehist;
     }
     
     public void saveOrUpdateGtType(GtType gtType, boolean isNewRecord) throws Exception {
