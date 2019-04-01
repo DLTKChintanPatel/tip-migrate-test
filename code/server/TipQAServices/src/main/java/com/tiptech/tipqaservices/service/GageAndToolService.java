@@ -1,4 +1,4 @@
-// LINT_TAG C5466D233E7A6AAB422A7E5AC208E8FA21EF29E826D74A5478734BC76B62FCDE
+// LINT_TAG 69835FA7CD2563128D45BBEFD64F1F87B71B55A446576278A71BC0B10819B97F
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -711,6 +711,9 @@ public class GageAndToolService {
                 newGtMaster.setWhoModified(userInfo.getLoginId());
                 newGtMaster.setDateModified(now);
                 newGtMaster.setToolNumRev(new Long(1));
+                newGtMaster.setGtStatusCode(StringHelper.isNullorEmpty(newGtMaster.getGtStatusCode())? "NEW" : newGtMaster.getGtStatusCode());
+                newGtMaster.setStatusCodeLogin(userInfo.getLoginId());
+                newGtMaster.setStatusCodeDate(now);
                 boolean updateGtType = this.generateToolNumber(newGtMaster, gtType);
                 if(StringHelper.isNullorEmpty(newGtMaster.getToolNum())) {
                     response.setMessage("ENTER_ASSET_NUMBER_VALUE");
@@ -747,6 +750,10 @@ public class GageAndToolService {
                     req.setWhoModified(userInfo.getLoginId());
                     req.setDateModified(now);
                     req.setToolNumRev(gtMaster.getToolNumRev() + 1);
+                    if(gtMaster.getGtStatusCode() != null && !gtMaster.getGtStatusCode().equals(req.getGtStatusCode())) {
+                        req.setStatusCodeLogin(userInfo.getLoginId());
+                        req.setStatusCodeDate(now);
+                    }
                     PropertyHelper.copyProperties(req, gtMaster);
                     this.updateMemoText(req, gtMaster);
                     gtMasterDAO.saveOrUpdateGtMaster(gtMaster, req.isIsNew());
@@ -765,6 +772,10 @@ public class GageAndToolService {
             gtMaster.setIsTextRevised("T");
         } else {
             gtMaster.setIsTextRevised("F");
+        }
+        if(req.isIsToolLimitationCommentUpdated()) {
+            long memo = memoService.saveMemo("GT", req.getBusinessUnit(), req.getToolLimitationComments(), new Long(0));
+            gtMaster.setToolLimitationMtsn(memo);
         }
         if(req.isIsCatalogUpdated()) {
             long memo = memoService.saveMemo("GT", req.getBusinessUnit(), req.getCatalogText(), new Long(0));

@@ -351,6 +351,7 @@ public class GtMasterDAO extends BaseDAO {
 
                 gtMasterData.setDateModified(dateUtils.getCurrentDBDate());
                 gtMasterData.setWhoModified(revisedBy);
+                gtMasterData.setToolNumRev(gtMasterData.getToolNumRev() + 1);
                 GtMasterHist gtMasterHist = new GtMasterHist();
                 PropertyHelper.copyProperties(gtMasterData, gtMasterHist, PropertyHelper.getNullPropertyNames(gtMasterData));
                 gtMasterHist.setGtMasterHistPk(0);

@@ -1,4 +1,4 @@
-// LINT_TAG 2765A874E599C71F535069F21221B2307DA57C66DDAC7F9EB6C02A5794E79469
+// LINT_TAG 51D216E290580DE6C60A672C57D1DB3571B94C9D277A2DD549B877E8E2AEE62B
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -3187,36 +3187,50 @@ public class CommonCodeMaintService {
         GtType gtType = null;
         List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit());
         gtType = gtTypeDAO.getGtType(req.getGtype(), businessUnits);
-        GtType newgtType = new GtType();
-        if(req.isIsNew()) {
-            if(!isNull(gtType)) {
-                response.setMessage("DUPLICATE_COMM_CRIT_CODE");
-                return response;
-            }
-        } else if(!isNull(gtType)) {
-            copyProperties(gtType, newgtType);
-        } else {
-            response.setMessage("CA_TYPE_NOT_FOUND");
+        if(!isNull(gtType) && req.isIsNew()){
+            response.setMessage("DUPLICATE_GT_TYPE");
             return response;
         }
-//        if (gtType != null && req.isIsNew()) {
-//            response.setMessage("DUPLICATE_COMM_CRIT_CODE");
-//        } else {
-//                gtType = new GtType();
-//                PropertyHelper.copyProperties(req, newgtType);
-//        }
-        String[] excluded = {"gtTypePk", "businessUnit", "typeRev", "whoModified"};
-        PropertyHelper.copyProperties(req, newgtType, excluded);
-        if(req.isIsNew()) {
-            newgtType.setBusinessUnit(req.getBusinessUnit());
+        List<GtTypeHist> history = gtTypeDAO.getGtTypeHistList(req.getGtype(), businessUnits);
+        if(history != null && history.size() > 0 && isNull(gtType)){
+            //copyProperties(history.get(0), gtType);
+            String[] excluded = {"gtTypePk"};
+            PropertyHelper.copyProperties(history.get(0), gtType, excluded);
         }
-        newgtType.setTypeRev(newgtType.getTypeRev() + 1);
-        //newgtCalCriteria.setCritDate(UtilDAO.getDBCurrentDate());
+        GtType newgtType = new GtType();
+        if(req.isIsNew()) {
+            if(!isNull(gtType)) { 
+                if(!req.isUseHistory()){
+                    response.setMessage("DUPLICATE_GT_TYPE_USE_HISTORY");
+                    return response;
+                } else {
+                    copyProperties(gtType, newgtType);
+                }
+            } else {
+                copyProperties(req, newgtType);
+            }
+        } else if(!isNull(gtType)) {
+            copyProperties(req, newgtType);
+            newgtType.setTypeRev(newgtType.getTypeRev() + 1);
+        } else {
+            response.setMessage("GT_TYPE_NOT_FOUND");
+            return response;
+        }
+        //String[] excluded = {"gtTypePk", "businessUnit", "typeRev", "whoModified"};
+        //PropertyHelper.copyProperties(req, newgtType, excluded);
+
+        newgtType.setRevDate(dateUtils.getCurrentDBDate());
         newgtType.setWhoModified(userInfo.getLoginId());
-        /* if(req.isCaTypeCommentsUpdated()) {
-         * gtCalCriteria.setCommentsMtsn(memoService.saveMemo("CA",
-         * newCaTypeRecord.getBusinessUnit(), req.getCaTypeCommentsText(),
-         * newCaTypeRecord.getCommentsMtsn())); } */
+        if(req.isCommentsTextEdited() && !req.isUseHistory()) {
+            newgtType.setCommentsMtsn(memoService.saveMemo("GT",
+                newgtType.getBusinessUnit(), req.getCommentsText(),
+                newgtType.getCommentsMtsn())); 
+        }
+        if(req.isCertReportTextEdited() && !req.isUseHistory()) {
+            newgtType.setCommentsMtsn(memoService.saveMemo("GT",
+                newgtType.getBusinessUnit(), req.getCertReportText(),
+                newgtType.getCertReportMtsn())); 
+        }
         gtTypeDAO.saveOrUpdateGtType(newgtType, req.isIsNew());
         gtType = gtTypeDAO.getGtType(req.getGtype(), businessUnits);
         response.setGtType(gtType);
