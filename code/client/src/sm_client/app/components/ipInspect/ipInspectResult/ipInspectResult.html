@@ -60,12 +60,17 @@
                 </div>
             </div>
             <div class="col-md-4">
-                <div class="col-md-12">
-                    <div class="row col-md-6" style="padding-top:10px">
-                        <button type="button" class="btn btn-primary" ng-attr-title="{{vm.vari[0].TRACEABLE_CONFIGURATION}}" ng-disabled="!vm.canCreateConfig" ng-click="vm.clickConfiguration()"><div class="fixed-length" style="width: 120px;" style="font-size:12px">{{vm.vari[0].CONFIGURATION}}</div></button>
+                <div class="row col-md-12">
+                    <div class="col-md-4" style="padding-top:10px">
+                        <button type="button" class="btn btn-primary" ng-attr-title="{{vm.vari[0].TRACEABLE_CONFIGURATION}}" ng-disabled="!vm.canCreateConfig" ng-click="vm.clickConfiguration()">{{vm.vari[0].CONFIGURATION}}</button>
                     </div>
-                    <div class="row col-md-6" style="padding-top:10px">
-                        <button type="button" class="btn btn-primary" ng-attr-title="{{vm.vari[0].VIEW_SPC_PAST_RESULTS}}" ng-click="vm.viewSpcPastResults()"><div class="fixed-length" style="width: 120px;" style="font-size:12px">{{vm.vari[0].VIEW_SPC_PAST_RESULTS}}</div></button></button>
+                    <div class="col-md-6" style="padding-top:10px">
+                        <button type="button" class="btn btn-primary" ng-attr-title="{{vm.vari[0].VIEW_SPC_PAST_RESULTS}}" ng-click="vm.viewSpcPastResults()">{{vm.vari[0].VIEW_SPC_PAST_RESULTS}}</button>
+                    </div>
+                    <div class="col-md-2" style="padding-top:10px">
+                        <button type="button" class="btn btn-primary" ng-attr-title="{{vm.vari[0].HISTORY}}" ng-disabled="vm.multipleSelected != 1" ng-click="vm.openTraceableHistory()">
+                            {{vm.vari[0].HISTORY}}
+                        </button>
                     </div>
                 </div>
                 <!-- <div class="col-md-6" style="padding-top:10px">
@@ -384,6 +389,53 @@
                             gridconfig="vm.ncHistoryListGridConfig" 
                             results="vm.ncHistoryListGridData">
                        </tipgrid>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn-sm btn-primary" data-dismiss="modal" ng-disable="false">{{vm.vari[0].OK}}</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Traceable History -->
+<div class="modal" id="traceableHistoryModal" tabindex="-1" role="dialog" data-backdrop="static">
+    <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title text-center">{{vm.vari[0].TRACEABLE_HISTORY}}</h5>
+            </div>
+            <div class="modal-body">
+                <div class="row">
+                    <div class="col-sm-6 form-group">
+                        <label>{{vm.vari[0].SERIAL_NUMBER}}</label>
+                        <input type="text" class="form-control" ng-model="vm.ipResultTransRow.serialNum" readonly>
+                    </div>
+                    <div class="col-sm-6 form-group">
+                        <label>{{vm.vari[0].PART_NUMBER}}</label>
+                        <input type="text" class="form-control" ng-model="vm.ipResultTransRow.partNumber" readonly>
+                    </div>
+                    <div class="col-sm-6 form-group">
+                        <label>{{vm.vari[0].WORK_ORDER}}</label>
+                        <input type="text" class="form-control" ng-model="vm.inspectionData.ipRec.workOrder" readonly>
+                    </div>    
+                </div>
+                <div class="row">
+                    <div class="col-sm-12">
+                        <tipgrid
+                            gridcontainer="vm.traceableHistoryListGridContainer"
+                            gridconfig="vm.traceableHistoryListGridConfig"
+                            results="vm.traceableHistoryListGridData">
+                        </tipgrid>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-sm-12">
+                        <div class="col-sm-12">
+                            <textarea id="traceHistoryMemo" ng-model="vm.traceHistoryMemoText" class="form-control textssarea-smaller" readonly></textarea>
+                            <attachmentbar settings="vm.traceHistoryAttachSettings"></attachmentbar>
+                        </div>
                     </div>
                 </div>
             </div>
