@@ -1,4 +1,4 @@
-// LINT_TAG AC9C7134CAE79777E84691944C0150B677302542C3EB85CE26D4101459C01CEC
+// LINT_TAG 3CF4ED083859FDE8B8A38E772C90293C93DEC587518B7714FB3B403B49B152A3
 'use strict';
 import $log from 'hlog';
 import GTMasterController from '../gtMaster.controller'
@@ -29,13 +29,14 @@ class GTMasterGridViewController extends GTMasterController {
         }
 
         $scope.$on('RECORD_CHANGED', function () {
-            this.getGtMasterHist();
+            self.getGtMasterHist();
         });
         // $scope.$on('DELETE_DATA', function () {
         //     self.updateGridRow();
         // });
 
     }
+
     getgtMasterRevisiomHistory(req){
         return this.dataService.getgtMasterRevisiomHistory(req).then(result=>result.data)
     }
