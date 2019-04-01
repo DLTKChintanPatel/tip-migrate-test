@@ -1,4 +1,4 @@
-// LINT_TAG C0C73DA3D40B9273C6EFA3B44D350683A8DC4982E2D66938AF22D334DD34FF53
+// LINT_TAG 5E6E44F46A050F5CE46F4B3729CBFD1CF090B53522708F428D1681F6715E4379
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -242,7 +242,7 @@ class LinkedNcCreationPromptController {
                 }
             }
         } else {
-            for (let j = 0; j < this.serialList; j++) {
+            for (let j = 0; j < this.serialList.length; j++) {
                 let serialMasterRecord = {
                     "businessUnit": this.userData.businessUnit,
                     "quantity": 1,
