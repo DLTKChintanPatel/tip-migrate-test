@@ -1,4 +1,4 @@
-// LINT_TAG B79FE970B615FB0FE22F9265CD8F0703B80C51CA02E3D4980244D6DA220052AF
+// LINT_TAG AEF70E4870F0C724C85F1B6E851635736113E80B49FBD9E751EA016300C2BA52
 'use strict';
 import $log from 'hlog';
 import GTMasterController from '../gtMaster.controller'
@@ -306,11 +306,11 @@ class GTMasterToolStatusController extends GTMasterController {
     }
 
     loadCommentData() {
-        if ( this.domain.gtMaster && this.domain.gtMaster.toolLimitationMtsnLoaded > 0 && this.domain.gtMaster.toolLimitationMtsnLoaded != this.domain.gtMaster.toolLimitationMtsnLoaded ) {
+        if ( this.domain.gtMaster && this.domain.gtMaster.toolLimitationMtsn > 0 && this.domain.gtMaster.toolLimitationMtsn != this.domain.gtMaster.toolLimitationMtsnLoaded ) {
             let memoRequestDto = {
                 "moduleType": "GT",
                 "rStatus": "A",
-                "mtsn": this.domain.gtMaster.toolLimitationMtsnLoaded,
+                "mtsn": this.domain.gtMaster.toolLimitationMtsn,
                 "businessUnit": this.userData.businessUnit
             };
             if (memoRequestDto.mtsn != null && memoRequestDto.mtsn != 0) {
@@ -884,7 +884,7 @@ class GTMasterToolStatusController extends GTMasterController {
     }
 
     criticalityCodeFindFormGridClickOK(selectedRow) {
-        this.record.toolCriticalityCode = selectedRow[0].toolCriticalityCode;
+        this.domain.gtMaster.toolCriticalityCode = selectedRow[0].toolCriticalityCode;
         angular.element('#criticalityCodeQuery').modal('hide');
     }
 
@@ -896,7 +896,7 @@ class GTMasterToolStatusController extends GTMasterController {
     }
 
     locationFindFormGridClickOK(selectedRow) {
-        this.record.location = selectedRow[0].locateCode;
+        this.domain.gtMaster.location = selectedRow[0].locateCode;
         angular.element( '#locationQuery' ).modal( 'hide' );
     }
 
@@ -906,7 +906,7 @@ class GTMasterToolStatusController extends GTMasterController {
     }
 
     assetLimitaionFindFormGridClickOK(selectedRow) {
-        this.record.toolLimitationCode = selectedRow[0].toolLimitationCode;
+        this.domain.gtMaster.toolLimitationCode = selectedRow[0].toolLimitationCode;
         angular.element('#assetLimitaionQuery').modal('hide');
     }
 }
