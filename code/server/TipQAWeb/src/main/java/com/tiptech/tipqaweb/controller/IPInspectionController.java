@@ -1,4 +1,4 @@
-// LINT_TAG 9A4DEE952A427158165E0BCABC427FDE925F7FAFC358FEACA266E848CAD51E88
+// LINT_TAG 9BC880C0CF073390468671591C86BCBA4FE3816A9BCF89BC3819558802B5FD97
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqaweb.controller;
 
@@ -75,6 +75,8 @@ import com.tiptech.tipqaservices.service.UserService;
 import com.tiptech.tipqadatamodel.aspect.Loggable;
 import com.tiptech.tipqaservices.dto.IpTraceableConfigurationSetupRequestDTO;
 import com.tiptech.tipqaservices.dto.IpTraceableConfigurationSetupResponseDTO;
+import com.tiptech.tipqaservices.dto.IPInspectionTraceHistListResponseDTO;
+import com.tiptech.tipqaservices.dto.IPInspectionTraceHistRequestDTO;
 import org.springframework.web.bind.annotation.ResponseBody;
 import javax.servlet.ServletContext;
 import javax.servlet.http.HttpServletRequest;
@@ -934,6 +936,22 @@ public class IPInspectionController {
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
             response = new IpTraceableConfigurationSetupResponseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "ip/getTraceHistoryList", method = RequestMethod.PUT)
+    public IPInspectionTraceHistListResponseDTO getTraceHistoryList(@RequestBody IPInspectionTraceHistRequestDTO request){
+        IPInspectionTraceHistListResponseDTO response = null;
+        try{
+            if(request != null && request.validate()){
+                response = inspectionService.getTraceHistoryList(request);
+            }
+        } catch (Exception e){
+            logger.error("Exception Occured : " + e.getMessage(), e);
+            response = new IPInspectionTraceHistListResponseDTO();
             response.setMessage(e.getMessage());
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }

@@ -1,4 +1,4 @@
-// LINT_TAG A0C583124789492CB1977F4B1B87A28C5D60394843EA13038AB7B8A52DBC293D
+// LINT_TAG F9399E291D4208A8B6BA4ACF56FC6E2DEADA57D01E2D7358EBE4C8AB7894AAE3
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -148,6 +148,8 @@ import com.tiptech.tipqaservices.dto.IpFaiDetaillistResponseDTO;
 import com.tiptech.tipqaservices.dto.IpNcHistoryResponseDTO;
 import com.tiptech.tipqaservices.dto.IpPwAdminResponseDTO;
 import com.tiptech.tipqaservices.dto.IPFaiRecordRequestDTO;
+import com.tiptech.tipqaservices.dto.IPInspectionTraceHistListResponseDTO;
+import com.tiptech.tipqaservices.dto.IPInspectionTraceHistRequestDTO;
 import com.tiptech.tipqaservices.dto.IPSetupRequestDTO;
 import com.tiptech.tipqaservices.dto.IPSetupResponseDTO;
 import com.tiptech.tipqaservices.dto.IpCommCritWithText;
@@ -4542,6 +4544,12 @@ public class InspectionService {
         IpTraceableConfigurationSetupResponseDTO response = new IpTraceableConfigurationSetupResponseDTO();
         response.setSnSetup(inspectionDAO.getIpSnSetup(request.getBusinessUnit()));
         response.setIpModuleSetup(securityDAO.getInProcessInspectionModuleData(request.getSecurityGroup(), request.getBusinessUnit()));
+        return response;
+    }
+
+    public IPInspectionTraceHistListResponseDTO getTraceHistoryList(IPInspectionTraceHistRequestDTO request){
+        IPInspectionTraceHistListResponseDTO response = new IPInspectionTraceHistListResponseDTO();
+        response.setIpTraceHistsList(snProcDAO.getSnTransHistList(request.getSerialNumber(), request.getPartNumber(), request.getBusinessUnit()));
         return response;
     }
 }

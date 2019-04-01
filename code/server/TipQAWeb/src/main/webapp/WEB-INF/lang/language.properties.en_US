@@ -9569,3 +9569,5 @@ CRIT_INST_HEADER_TO_NC = Criteria Instructions
 CRIT_RMRK_HEADER_TO_NC = Criteria Remarks
 CLEAR_EXISTING = Clear ExistingENTER_PREVENTIVE_MAINTENANCE_TYPE = Please enter a Preventive Maintenance Type before continuing
 PLEASE_ENTER_VALID_GT_TYPE = Please Enter a Valid GT Type
+TRACEABLE_HISTORY = Traceable History
+BUYOFF_NC_LINE = Buyoff NC Line
