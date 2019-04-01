@@ -31,6 +31,28 @@ class DataService {
         this.systemDelimiter = '';
         this.listDelimiters = ',';
         this.mruMapLoaded = false;
+
+        // dummy data for tcm work order
+        // will be removed on next iteration
+        this.gridData = [
+            {
+                'parentWorkOrder': 'Parent 1', 'childWorkOrder': 'Child 1', 'partNumber': 'part1', 'desc': 'Description 1', 'order_quantity': 100,
+                'dateReleased': new Date(), 'dateScheduled': new Date()
+            },
+            {
+                'parentWorkOrder': 'Parent 1', 'childWorkOrder': 'Child 2', 'partNumber': 'part1', 'desc': 'Description 1', 'order_quantity': 200,
+                'dateReleased': new Date(), 'dateScheduled': new Date()
+            },
+            {
+                'parentWorkOrder': 'Parent 1', 'childWorkOrder': 'Child 3', 'partNumber': 'part1', 'desc': 'Description 1', 'order_quantity': 300,
+                'dateReleased': new Date(), 'dateScheduled': new Date()
+            },
+            {
+                'parentWorkOrder': 'Parent 2', 'childWorkOrder': 'Child 2', 'partNumber': 'part2', 'desc': 'Description 2', 'order_quantity': 200,     'dateReleased': new Date(), 'dateScheduled': new Date()
+            },
+            {
+                'parentWorkOrder': 'Parent 3', 'childWorkOrder': 'Child 3', 'partNumber': 'part3', 'desc': 'Description 3', 'order_quantity': 300,     'dateReleased': new Date(), 'dateScheduled': new Date()
+            }];
     }
 
     isUndefinedOrNull(obj) {
@@ -6967,6 +6989,38 @@ class DataService {
         return this.doPut('massUpdateWorkInstructionForWorkOrder', params);
     }
     
+    // tcm work order relation
+    getTcmWorkOrderList(params) {
+        if (params === undefined || params === null || params.length == 0) {
+            return Q.get(this).when([]);
+        }
+        let filteredData = this.gridData.filter((row) => {
+            return row.parentWorkOrder == params.parentWorkOrder;
+        });
+        return Q.get(this).when(filteredData);
+    }
+    addTcmWorkOrderList(params) {
+        if (Array.isArray(params)) {
+            this.gridData = this.gridData.concat(params);
+        } else {
+            this.gridData.push(params);
+        }
+    }
+    deleteTcmWorkOrderRecord(params) {
+        let index = this.gridData.indexOf(params);
+        this.gridData.splice(index, 1);
+    }
+    storeTcmWorkOrderRecord(params) {
+        let data = params;
+        this.gridData = angular.copy(params);
+    }
+    updateTcmWorkOrderRecord(params) {
+        let idx = this.gridData.indexOf(params['old']);
+        let newRecord = angular.copy(params['new']);
+        this.gridData[idx] = newRecord;
+        return Q.get(this).when(true);
+    } 
+
     static factory($q, $http, restService) {
         // http://www.sitepoint.com/writing-angularjs-apps-using-es6/
         return new DataService($q, $http, restService);

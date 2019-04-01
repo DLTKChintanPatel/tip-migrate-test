@@ -2143,15 +2143,22 @@ class AppController extends ComponentController {
                 "menuItem": [
                     {
                         "menuName": lang.PROCESS,
-                    },
-                    {
-                        "menuName": lang.REPORTS
-                    },
-                    {
-                        "menuName": lang.CODE_MAINTENANCE
-                    },
-                    {
-                        "menuName": lang.SET_UP
+                        "ul": [{
+                            "li": [
+                                {
+                                    "isVisible": this.userCanViewPage('IPfrmIpInspect4'),
+                                    "name": "Work Order Relation",
+                                    "url": "app.tcmworkorder.tcmworkorderlist",
+                                    "accessType": "E"
+                                },
+                                {
+                                    "isVisible": this.userCanViewPage('IPfrmIpInspect4'),
+                                    "name": "Work Order Relation (Base Page)",
+                                    "url": "app.tcmworkorder",
+                                    "accessType": "E"
+                                }
+                            ]
+                        }]
                     }
                 ]
             }
