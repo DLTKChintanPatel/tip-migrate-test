@@ -69,7 +69,7 @@
             <button type="button" class="btn btn-primary" ng-disabled=" !vm.domain.riSetup.dispRiNcBthHst || vm.objectIsEmpty(vm.domain.modifiedRiIdentRec) || vm.domain.riSetup.dispRiNcBthHst == 'N'" ng-click="vm.openRiNcHistoryModal()"> {{vm.vari[0].RI_NC_HISTORY}} </button>
             <button type="button" class="btn btn-primary" ng-click=""> {{vm.vari[0].AUDIT_TRAIL}} </button>
             <button type="button" class="btn btn-primary" ng-click=""> {{vm.vari[0].PRINT_LABELS}} </button>
-            <button type="button" class="btn btn-primary" ng-click=""> {{vm.vari[0].GENERATE_NC}} </button>
+            <button type="button" class="btn btn-primary" ng-disabled="!vm.allowGenerateNc()" ng-click="vm.generateNc()"> {{vm.vari[0].GENERATE_NC}} </button>
             <button type="button" class="btn btn-primary" ng-disabled="vm.domain.modifiedRiIdentRec.riRecord.inspStatus != 'S' " ng-click="vm.applyAndComplete()"> {{vm.vari[0].INSPECTION_COMPLETE}} </button>
             <button type="button" class="btn btn-primary" ng-disabled="vm.domain.modifiedRiIdentRec.riRecord.inspStatus != 'S' " ng-click="vm.acceptAllOpenComplete()"> {{vm.vari[0].ACCEPT_ALL_OPEN_COMPLETE}} </button>
             <button type="button" class="btn btn-primary" ng-attr-title="{{vm.vari[0].VIEW_SPC_PAST_RESULTS}}" ng-click="vm.viewSpcPastResults()"><div class="fixed-length" style="width: 120px;" style="font-size:12px">{{vm.vari[0].VIEW_SPC_PAST_RESULTS}}</div></button></button>
@@ -231,4 +231,64 @@
     </div>
 </div>
 
+<div class="modal" id="failedCriteriaModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+    <div class="modal-dialog" role="document" style="margin-top: 160px; width:70%;">
+        <div class="modal-content">
+            <div class="modal-header">
+                <div class="col-sm-6">
+                    <h4 class="modal-title">{{vm.vari[0].SELECT_FAILED_CRITERIA}}</h4>
+                </div>
+                <div class="col-sm-6">
+                    <div class="pull-right">
+                        <button class="btn btn-md btn-primary" data-dismiss="modal">{{vm.vari[0].CANCEL}}</button>
+                        <button class="btn btn-md btn-primary" data-dismiss="modal" ng-click="vm.generateSelectedNc()">{{vm.vari[0].OK}}</button>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-body">
+                <div class='col-sm-12'>
+                    <tipgrid gridcontainer="vm.failedCriteriaListGridContainer" gridconfig="vm.failedCriteriaListGridConfig" results="vm.failedCriteriaListGridData"></tipgrid> 
+                </div>
+                <div style="clear: both;"></div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="modal" id="adjustQtysModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+    <div class="modal-dialog" role="document" style="margin-top: 160px; width:70%;">
+        <div class="modal-content">
+            <div class="modal-header">
+                <div class="col-sm-6">
+                    <h4 class="modal-title">{{vm.vari[0].ADJUST_QUANTITIES}}</h4>
+                </div>
+                <div class="col-sm-6">
+                    <div class="pull-right">
+                        <button class="btn btn-md btn-primary" data-dismiss="modal">{{vm.vari[0].CANCEL}}</button>
+                        <button class="btn btn-md btn-primary" ng-click="vm.adjustQtysForFailedCriteria()">{{vm.vari[0].OK}}</button>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-body">
+                <div class='col-sm-12'>
+                    <div class="equal-margins">
+                        <label>{{vm.vari[0].LOT}}</label>
+                        <input type="number" class="form-control" ng-disabled="true" ng-model="vm.domain.riIdentRec.riRecord.lotQty">
+                    </div>
+                    <div class="equal-margins">
+                        <label>{{vm.vari[0].INSPECTED}}</label>
+                        <input type="number" class="form-control" min="0" step="1" ng-model="vm.failedCriteriaQtyInsp">
+                    </div>
+                    <div class="equal-margins">
+                        <label>{{vm.vari[0].NCR}}</label>
+                        <input type="number" class="form-control" min="0" step="1" ng-model="vm.failedCriteriaQtyMrb">
+                    </div>
+                </div>
+                <div style="clear: both;"></div>
+            </div>
+        </div>
+    </div>
+</div>
+
 <tipspcpastresultsdetails lang='vm.vari[0]' pagescope='vm'></tipspcpastresultsdetails>
+<tiplinkednccreationprompt lang='vm.vari[0]' pagescope='vm'></tiplinkednccreationprompt>

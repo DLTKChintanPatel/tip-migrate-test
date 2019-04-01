@@ -1,4 +1,4 @@
-// LINT_TAG C9536A3F61EB3489FA83458F30F3DB50C0DDED67407FA6BDEFC33E211419BE63
+// LINT_TAG 44138DE63426E10B8C97D3B34AC28CE31FE0EF55927CDE05E67A5CB460D68937
 'use strict';
 
 class Enums {
@@ -978,6 +978,9 @@ class Enums {
         // Maintenance Details
         this.PREVENT_DEFAULT_GRID_CONTAINER = 'preventDefaultGridContainer';
 
+        // RI Criteria constants
+        this.FAILED_CRITERIA_LIST_GRID_CONTAINER = "failedCriteriaListGridContainer";
+        this.FAILED_CRITERIA_GENERIC_NAME = "failedCriteriaGenericName";
     }
 }
 

@@ -1,6 +1,7 @@
-// LINT_TAG 70A8E095908DE0A338DE1F7BF63265C9FA316B09EC06299972308E26F63EAA9C
+// LINT_TAG 7E690442A8DB36EF2FDF551C565445D585A8C5A3025B966EAB111ACA4B138F3B
 'use strict';
 import $log from 'hlog';
+import lodash from 'lodash';
 import ReceivingInspectionController from '../receivingInspection.controller';
 import GridController from '../../grid/grid.controller';
 import {
@@ -12,6 +13,7 @@ import {
 } from '../../grid/grid.controller';
 import { openRiNcHistoryModal } from "../receivingInspectionModals/RiNcHistory/RiNcHistory.controller";
 import { openStandaloneSpcPastResultsDetails } from '../../statisticalProcessControl/spcProcess/spcPastResults/spcPastResultsDetails/spcPastResultsDetailsStandalone.controller';
+import { openLinkedNcCreationPrompt } from '../../common/linkedNcCreationPrompt/linkedNcCreationPrompt.controller';
 
 // For handling the common functionality
 class RIResultController extends ReceivingInspectionController {
@@ -26,6 +28,10 @@ class RIResultController extends ReceivingInspectionController {
         this.messageDialogBoxService = messageDialogBoxService;
         this.isInspectionComplete = true;
         this.resultAcceptedWarnings = [];
+        this.failedCriteriaListGridContainer = this.enums.FAILED_CRITERIA_LIST_GRID_CONTAINER;
+        this.failedCriteriaGenericName = this.enums.FAILED_CRITERIA_GENERIC_NAME;
+        this.failedCriteriaListGridConfig = this.getFailedCriteriaListGridConfigs();
+        this.failedCriteriaListGridData = [];
         this.quantities = {};
         this.previousQuantity = {};
         this.faiPartTypes = [{
@@ -677,6 +683,371 @@ class RIResultController extends ReceivingInspectionController {
             businessUnit: this.domain.riIdentRec.riRecord.businessUnit
         };
         openStandaloneSpcPastResultsDetails(params);
+    }
+
+    allowGenerateNc() {
+        return !this.fieldReadOnly && !this.domain.recordIsEdited && this.domain.riSetup.usingNcTrace === 'T' && this.domain.riIdentRec && this.domain.riIdentRec.riRecord && this.domain.riIdentRec.riRecord.qtyMrb > 0 && this.domain.riIdentRec.riRecord.inspStatus == 'S';
+    }
+
+    saveMultiRow(rowData) {
+        let deferred = this.$q.defer();
+
+        if(!rowData || rowData.length == 0) {
+            deferred.resolve([]);
+            return deferred;
+        }
+
+        let RICriteriaListData = angular.copy(this.domain.actualCriteriaGridData);
+                
+        let saveInspectionRowRequestDTO = {
+            "risn": this.domain.riIdentRec.riRecord.risn,
+            "businessUnit": this.domain.riIdentRec.riRecord.businessUnit,
+            "riCriteriaRecords": [],
+            "userAcceptedWarnings": []
+        };
+        let saveChecks = {
+            "isNewCriteriaRow": false,
+            "isNewMeasurement": false,
+            "isTextRevised": false,
+            "isBlankInstRevised": false,
+            "isSuppressedCriteriaClearing": false
+        };
+        for (let i = 0; i < rowData.length; i++) {
+            if (rowData[i]) {
+                if (!rowData[i].isNewCriteriaRow) {
+                    rowData[i].isNewCriteriaRow = false;
+                }
+                if (!rowData[i].isNewMeasurement) {
+                    rowData[i].isNewMeasurement = false;
+                }
+                if (!rowData[i].isTextRevised) {
+                    rowData[i].isTextRevised = false;
+                }
+                if (!rowData[i].isBlankInstRevised) {
+                    rowData[i].isBlankInstRevised = false;
+                }
+                if (!rowData[i].isSuppressedCriteriaClearing) {
+                    rowData[i].isSuppressedCriteriaClearing = false;
+                }
+            }
+        }
+        for (let i = 0; i < rowData.length; i++) {
+            if (rowData[i]) {
+                saveInspectionRowRequestDTO.isCriteriaRowSaving = true;
+
+                // rowData[i] = lodash.merge({}, saveChecks, rowData[i]); //set some defaults.
+                saveInspectionRowRequestDTO.riCriteriaRecords.push(lodash.merge({}, saveChecks, rowData[i]));
+            }
+            $log.info('this.saveInspectionRowRequestDTO', saveInspectionRowRequestDTO);
+            //$log.info('this.rowDelta', this.rowDelta); //could be useful
+        }
+
+        this.dataService.riSaveRiCriteriaList(saveInspectionRowRequestDTO).then(data => {
+            let result = data.data;
+            if(!result.message){
+                if (rowData) {
+                    if (angular.isArray(result.riCriteriaRecords)) {
+                        for (let i = 0; i < result.riCriteriaRecords.length; i++) {
+                            for (let j = 0; j < RICriteriaListData.length; j++) {
+                                if(result.riCriteriaRecords[i].numResultSn) {
+                                    if (RICriteriaListData[j].numResultSn == result.riCriteriaRecords[i].numResultSn &&
+                                        RICriteriaListData[j].businessUnit == result.riCriteriaRecords[i].businessUnit) {
+                                        RICriteriaListData[j].childNcsn = result.riCriteriaRecords[i].childNcsn;
+                                    }
+                                } else {
+                                    if (RICriteriaListData[j].riResultPk == result.riCriteriaRecords[i].riResultPk) {
+                                        RICriteriaListData[j].childNcsn = result.riCriteriaRecords[i].childNcsn;
+                                    }
+                                }
+                            }
+                        }
+                        this.domain.actualCriteriaGridData = angular.copy(RICriteriaListData);
+                    }
+                }
+                deferred.resolve(true);
+            }
+        });
+        return deferred.promise;
+    }
+
+    loadCriteriaData() {
+        let deferred = this.$q.defer();
+        let params = {
+            businessUnit: this.userData.businessUnit,
+            risn: this.domain.currentSelectedRI.risn
+        };
+        this.receivingInspectionService.getRiCriteriaList(params).then(data => {
+            $log.info("getRiCriteriaList result: ", data);
+            if(data.message) {
+                let warningMessage = this.getVariMessage(data.message);
+                this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                deferred.reject(warningMessage);
+            } else {
+                this.domain.actualCriteriaGridData = data.riCriteriaRecords ? data.riCriteriaRecords : [];
+                deferred.resolve([]);
+            }
+        });
+        return deferred.promise;
+    }
+
+    generateNc() {
+        let self = this;
+        this.loadCriteriaData().then(() => {
+            let promiseList = [];
+            let failedCriteriaMap = new Map();
+            for (let row of this.domain.actualCriteriaGridData) {
+                if (!failedCriteriaMap.get(row.riResultPk) && row.failQty > 0 && !row.childNcsn) {
+                    failedCriteriaMap.set(row.riResultPk, row);
+                }
+            }
+            this.failedCriteriaListGridData = []
+            for (let criterion of failedCriteriaMap.values()) {
+                this.failedCriteriaListGridData.push(criterion);
+            }
+            for (let criterion of this.failedCriteriaListGridData) {
+                promiseList.push(new Promise((resolve, reject) => {
+                    this.getMemoText(criterion.instMtsn).then(data => {
+                        criterion.instructionsMemoText = data;
+                        resolve([]);
+                    }).catch(err => {
+                        this.showWarningMessages(err);
+                        reject(err);
+                    });
+                }));
+                promiseList.push(new Promise((resolve, reject) => {
+                    this.getMemoText(criterion.resultMtsn).then(data => {
+                        criterion.resultsMemoText = data;
+                        resolve([]);
+                    }).catch(err => {
+                        this.showWarningMessages(err);
+                        reject(err);
+                    });
+                }));
+            }
+            Promise.all(promiseList).then(() => {
+                if (this.failedCriteriaListGridData.length > 1) {
+                    getGridInstance(this.failedCriteriaListGridContainer).selectRows(this.failedCriteriaListGridData, false);
+                    getGridInstance(this.failedCriteriaListGridContainer).refresh();
+                    angular.element('#failedCriteriaModal').modal('show');
+                } else if (this.failedCriteriaListGridData.length == 1) {
+                    this.selectedFailedCriteria = this.failedCriteriaListGridData;
+                    this.askAboutQtysForNcGenerate();
+                }
+            }).catch(err => { });
+        }).catch(err => { });
+    }
+
+    getFailedCriteriaListGridConfigs() {
+        let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
+        let self = this;
+        gridConfig.columns = self.getFailedCriteriaListGridColumns(self.vari[0]);
+        gridConfig.columnAutoWidth = true;
+        gridConfig.wordWrapEnabled = true;
+        gridConfig.height = 500
+        gridConfig.bindingOptions = {
+            dataSource: 'vm.results',
+        }
+        gridConfig.selection = {
+            mode: 'multiple'
+        }
+        gridConfig.editing = {
+            allowUpdating: false
+        };
+        let superOnContentReady = gridConfig.onContentReady;
+        gridConfig.onContentReady = (e) => {
+            $log.info('onContentReady');
+            superOnContentReady(e);
+            var keys = e.component.getSelectedRowKeys();
+            if (keys.length == 0) {
+                e.component.selectRowsByIndexes(0);
+            }
+        };
+        gridConfig.onSelectionChanged = (e) => {
+            $log.info('onSelectionChanged', e);
+        };
+        gridConfig.onRowClick = (e) => {
+            $log.info('onRowClick', e);
+            e.component.selectRows(e.key, true);
+        };
+        gridConfig.stateStoring = initGridStateStoring(self, self.failedCriteriaListGridContainer, self.failedCriteriaGenericName);
+        gridConfig.onToolbarPreparing = (e) => {
+            getToolBarConfig(e, self, self.failedCriteriaListGridContainer, self.failedCriteriaGenericName, self.gridConfigList, self.vari[0]);
+        };
+
+        return gridConfig;
+    }
+
+    getFailedCriteriaListGridColumns(lang) {
+        let columns = [
+            {
+                alignment: 'center',
+                dataField: 'critCode',
+                caption: lang.CRITERIA_CODE
+            },
+            {
+                alignment: 'center',
+                dataField: 'critDesc',
+                caption: lang.DESCRIPTION
+            },
+            {
+                alignment: 'center',
+                dataField: 'passQty',
+                caption: lang.PASS_QUANTITY
+            },
+            {
+                alignment: 'center',
+                dataField: 'failQty',
+                caption: lang.FAIL_QUANTITY
+            }
+        ];
+        return columns;
+    }
+
+    generateSelectedNc() {
+        this.selectedFailedCriteria = getGridInstance(this.failedCriteriaListGridContainer).getSelectedRowsData();
+        this.askAboutQtysForNcGenerate();
+    }
+
+    getLetterFromNumber(currentNumber) {
+        if (currentNumber < 0) {
+            return '';
+        }
+        let firstLetter = '';
+        let secondLetter = '';
+        if (currentNumber / 26 < 1) {
+            firstLetter = '';
+        } else {
+            firstLetter = String.fromCharCode((currentNumber / 26) + 64);
+        }
+        secondLetter = String.fromCharCode((currentNumber % 26) + 65);
+        return firstLetter + secondLetter;
+    }
+
+    askAboutQtysForNcGenerate() {
+        if(this.getMrbSerials().length == 0 && this.domain.riIdentRec.riRecord.lotQty > 1) {
+            this.failedCriteriaQtyInsp = this.domain.riIdentRec.riRecord.lotQty || 0;
+            this.failedCriteriaQtyMrb = this.domain.riIdentRec.riRecord.qtyMrb || 0;
+            angular.element('#adjustQtysModal').modal('show');
+        } else {
+            this.actuallyGenerateNc(this.domain.riIdentRec.riRecord.lotQty, this.domain.riIdentRec.riRecord.qtyMrb);
+        }
+    }
+
+    adjustQtysForFailedCriteria() {
+        if(!this.failedCriteriaQtyInsp && this.failedCriteriaQtyInsp != 0) {
+            this.messageDialogBoxService.show(this.vari[0].QTY_INSP_NOT_SPECIFIED, this.enums.MESSAGE_DIALOG_BOX.OK);
+        } else if(!this.failedCriteriaQtyMrb && this.failedCriteriaQtyMrb != 0) {
+            this.messageDialogBoxService.show(this.vari[0].QTY_MRB_NOT_SPECIFIED, this.enums.MESSAGE_DIALOG_BOX.OK);
+        } else if(this.failedCriteriaQtyInsp > this.domain.riIdentRec.riRecord.lotQty) {
+            this.messageDialogBoxService.show(this.vari[0].QTY_INSP_IS_GREATER_THAN_LOT_QTY, this.enums.MESSAGE_DIALOG_BOX.OK);
+        } else if(this.failedCriteriaQtyMrb > this.failedCriteriaQtyInsp) {
+            this.messageDialogBoxService.show(this.vari[0].QTY_MRB_IS_GREATER_THAN_QTY_INSP, this.enums.MESSAGE_DIALOG_BOX.OK);
+        } else {
+            angular.element('#adjustQtysModal').modal('hide');
+            this.actuallyGenerateNc(this.failedCriteriaQtyInsp, this.failedCriteriaQtyMrb);
+        }
+    }
+
+    getInstructionsText(criterion) {
+        if(this.domain.riSetup.critInstToNc == 'T') {
+            if(this.domain.riSetup.critInstHeaderToNc == 'T') {
+                return "==== " + this.vari[0].CRIT_INST_HEADER_TO_NC + " ====\n" + criterion.instructionsMemoText;
+            } else {
+                return criterion.instructionsMemoText;
+            }
+        } else {
+            return '';
+        }
+    }
+
+    getResultsText(criterion) {
+        if(this.domain.riSetup.critRmrkToNc == 'T') {
+            let header = '';
+            if(this.getInstructionsText(criterion)) {
+                header = "\n\n";
+            }
+            if(this.domain.riSetup.critRmrkHeaderToNc == 'T') {
+                header = header + "==== " + this.vari[0].CRIT_RMRK_HEADER_TO_NC + " ====\n";
+            }
+            return header + criterion.resultsMemoText;
+        } else {
+            return '';
+        }
+    }
+
+    actuallyGenerateNc(qtyInsp, qtyMrb) {
+        let evaluations = [];
+        for(let i = 0; i < this.selectedFailedCriteria.length; i++) {
+            evaluations.push({
+                letter: this.getLetterFromNumber(i),
+                defectCode: this.selectedFailedCriteria[i].defectCode,
+                ncDesc: this.getInstructionsText(this.selectedFailedCriteria[i]) + this.getResultsText(this.selectedFailedCriteria[i])
+            });
+        }
+        let riRecord = Object.assign({}, this.domain.riIdentRec.riRecord);
+        riRecord.qtyInsp = qtyInsp;
+        riRecord.qtyMrb = qtyMrb;
+        let propertyMap = {
+            ncRecNum: "receiverNum",
+            ncPn: "partNumber",
+            ncPnRev: "partRevision",
+            ncSupplier: "supplier",
+            siteCode: "siteCode",
+            workOrder: "workOrder",
+            ncContract: "contract",
+            // ncModelNumber: "productModelNum",
+            ncProject: "wdsProject",
+            ncLocation: "location",
+            ncFactoryCode: "factoryCode",
+            ncProgramCode: "programCode",
+            ncPo: "poNumber",
+            ncLn: "lineNumber",
+            ncSupPn: "supplierPartNumber",
+            mfgPartNumber: "mfgPartNumber",
+            lotNumber: "lotNumber",
+            modLinkSn: "risn",
+            // productGroup: "productGroup",
+            // productSubgroup: "productSubgroup",
+            customerNumber: "customerNumber",
+            salesOrderNumber: "salesOrderNumber",
+            salesOrderLineNumber: "salesOrderLineNumber",
+            // workSupervisor: "workSupervisor",
+            ncLotQty: "lotQty",
+            ncQtyNc: "qtyMrb",
+            ncQtyInsp: "qtyInsp",
+            releaseNum: "releaseNum",
+            ncPartCriticality: "partCriticalityCode",
+            ncPriority: "inspPriority"
+        }
+        let mrbSerials = this.getMrbSerials();
+        // CH Sequence, Work Order Number, Part Number, Contract, Project, and Program Code
+        let params = {
+            parentRecord: riRecord,     //Object from where you want to copy data to NC identification
+            parentLines: evaluations,       //Object(s) from where you want to copy data to NC Discrepancy
+            propertyMap: propertyMap,      //Map which map properties of two module
+            currentModule: 'RI',           //Module in which you are currently in
+            letterFieldName: 'letter',    //Filled name of letter eg: ncLetter, chLetter
+            allowLetterSelect: false,     //If you want to create CA using multiple letter then true, else false
+            defaultLine: evaluations[0],     //allowLetterSelect is false than set the current line as default line
+            serialList: mrbSerials && mrbSerials.length > 0 ? mrbSerials.map(assign => { let assignNew = angular.copy(assign); assignNew.sn = assignNew.beginningSn; return assignNew; }) : null,
+            ncDataField: 'riNcsn',       //ncsn or ncnumber in defaultLine/serialList
+            isSerialized: mrbSerials && mrbSerials.length > 0,
+            selectLinesNotSerialNumbers: true
+        }
+        openLinkedNcCreationPrompt(this, params);
+    }
+
+    createLinkedNcCallback(ncRecord, selectedRecords) {
+        for(let assigned of this.getMrbSerials()) {
+            if(!assigned.riNcsn) {
+                assigned.riNcsn = ncRecord.ncsn;
+            }
+        }
+        for(let criterion of this.selectedFailedCriteria) {
+            criterion.childNcsn = ncRecord.ncsn;
+        }
+        this.saveMultiRow(this.selectedFailedCriteria);
+        this.saveRiResult();
     }
 }
 

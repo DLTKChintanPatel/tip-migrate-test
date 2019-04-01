@@ -1,4 +1,4 @@
-// LINT_TAG 73B0D1D1C85B46C2FAF000171AD1E4D252BDE4C04D3094B701BB34238A6BC9B4
+// LINT_TAG EC73B05396B58A633F8FB9D40770E7C26C25C20A458BEE098DDD886D75BD1B90
 'use strict';
 import $log from 'hlog';
 import RIResultController from '../RIResult.controller'
@@ -444,6 +444,10 @@ class NonTraceableResultController extends RIResultController {
 
     updateNewDestroyedQuantity() {
         this.updateNewQuantity('qtyDestroyed', 'qtyDestroyedChanged', 'qtyDestroyedNew');
+    }
+
+    getMrbSerials () {
+        return [];
     }
 
     updateNewQuantity(current, change, newQty) {
