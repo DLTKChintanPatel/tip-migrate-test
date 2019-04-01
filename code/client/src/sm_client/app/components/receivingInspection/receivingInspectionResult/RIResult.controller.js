@@ -669,13 +669,11 @@ class RIResultController extends ReceivingInspectionController {
         if (this.domain.riIdentRec.riRecord.inspStatus == 'C') {
             this.actuallyViewSpcPastResults();
         } else {
-            this.warningMessage = this.vari[0].INSPECTION_NOT_COMPLETE_SPC_WILL_NOT_INCLUDE_DATA;
-            this.modalContinue = () => {
-                this.modalContinue = () => null;
-                this.modalNo = () => null;
-                this.actuallyViewSpcPastResults();
-            };
-            angular.element('#warningMessageYesNo').modal('show');
+            this.messageDialogBoxService.show(this.vari[0].INSPECTION_NOT_COMPLETE_SPC_WILL_NOT_INCLUDE_DATA, this.enums.MESSAGE_DIALOG_BOX.YESNO).then((result) => {
+                if(result == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                    this.actuallyViewSpcPastResults();
+                }
+            });
         }
     }
 
@@ -927,10 +925,13 @@ class RIResultController extends ReceivingInspectionController {
     }
 
     askAboutQtysForNcGenerate() {
-        if(this.getMrbSerials().length == 0 && this.domain.riIdentRec.riRecord.lotQty > 1) {
+        let mrbSerials = this.getMrbSerials();
+        if(mrbSerials.length == 0 && this.domain.riIdentRec.riRecord.lotQty > 1) {
             this.failedCriteriaQtyInsp = this.domain.riIdentRec.riRecord.lotQty || 0;
             this.failedCriteriaQtyMrb = this.domain.riIdentRec.riRecord.qtyMrb || 0;
             angular.element('#adjustQtysModal').modal('show');
+        } else if(mrbSerials.length > 0) {
+            this.actuallyGenerateNc(this.domain.riIdentRec.riRecord.lotQty, mrbSerials.length);
         } else {
             this.actuallyGenerateNc(this.domain.riIdentRec.riRecord.lotQty, this.domain.riIdentRec.riRecord.qtyMrb);
         }
