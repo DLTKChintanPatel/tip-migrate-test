@@ -1,4 +1,4 @@
-// LINT_TAG C5466D233E7A6AAB422A7E5AC208E8FA21EF29E826D74A5478734BC76B62FCDE
+// LINT_TAG 2B70EBAC922C1B933471AE46E0F0BBFCF2212B6799ED6F26F825903FE731BE3F
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -765,6 +765,10 @@ public class GageAndToolService {
             gtMaster.setIsTextRevised("T");
         } else {
             gtMaster.setIsTextRevised("F");
+        }
+        if(req.isIsToolLimitationCommentUpdated()) {
+            long memo = memoService.saveMemo("GT", req.getBusinessUnit(), req.getToolLimitationComments(), new Long(0));
+            gtMaster.setToolLimitationMtsn(memo);
         }
         if(req.isIsCatalogUpdated()) {
             long memo = memoService.saveMemo("GT", req.getBusinessUnit(), req.getCatalogText(), new Long(0));
