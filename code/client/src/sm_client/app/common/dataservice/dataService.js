@@ -1,4 +1,4 @@
-// LINT_TAG 409D1DEFEE51604D92472439FD9F344E50056A74C6377878F2E7805BF00DB948
+// LINT_TAG 2F05E3BA2364A3823C8B8B333993EBBD61096A58B8E40C34AD65164D94DCB5AB
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -6987,6 +6987,18 @@ class DataService {
 
     massUpdateWorkInstructionForWorkOrder(params) {
         return this.doPut('massUpdateWorkInstructionForWorkOrder', params);
+    }
+
+    getImSetupRevisionList(params) {
+        return this.doPut('tcm/getImSetupRevisionList', params);
+    }
+
+    saveImSetup(params) {
+        return this.doPut('tcm/saveImSetup', params);
+    }
+
+    saveOrUpdateTemperatureControlledInventoryModule(params) {
+        return this.doPut('savetemperaturecontrolledinventorymoduledata', params);
     }
     
     // tcm work order relation
