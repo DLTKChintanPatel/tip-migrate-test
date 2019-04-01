@@ -9567,7 +9567,7 @@ QTY_INSP_IS_GREATER_THAN_LOT_QTY = Quantity Inspected is greater than Lot Quanti
 QTY_MRB_IS_GREATER_THAN_QTY_INSP = Quantity NCR is greater than Quantity Inspected
 CRIT_INST_HEADER_TO_NC = Criteria Instructions
 CRIT_RMRK_HEADER_TO_NC = Criteria Remarks
-CLEAR_EXISTING = Clear ExistingENTER_PREVENTIVE_MAINTENANCE_TYPE = Please enter a Preventive Maintenance Type before continuing
+ENTER_PREVENTIVE_MAINTENANCE_TYPE = Please enter a Preventive Maintenance Type before continuing
 PLEASE_ENTER_VALID_GT_TYPE = Please Enter a Valid GT Type
 TRACEABLE_HISTORY = Traceable History
 BUYOFF_NC_LINE = Buyoff NC Line
