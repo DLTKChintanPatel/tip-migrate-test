@@ -1,4 +1,4 @@
-// LINT_TAG CE870C70206EB551BA689DD746992E97D6163D1A79B9C4708FCCCB7DE6D1D1F4
+// LINT_TAG 32E6886B9A7DB2732757FEBD194055E169E2F9C7CDB33702F7BA28340AC13DB
 'use strict';
 import $log from 'hlog';
 import SpcPastResultsDetailsNonStandaloneController from '../spcPastResults.controller'
@@ -437,7 +437,7 @@ class SpcPastResultsDetailsController extends SpcPastResultsDetailsNonStandalone
             },
             zoomAndPan: {
                 argumentAxis: "both",
-                valueAxis: "none"
+                valueAxis: "both"
             },
             size: {
                 width: 500,
@@ -734,7 +734,7 @@ class SpcPastResultsDetailsController extends SpcPastResultsDetailsNonStandalone
             },
             zoomAndPan: {
                 argumentAxis: "both",
-                valueAxis: "none"
+                valueAxis: "both"
             },
             size: {
                 width: 500,
@@ -843,7 +843,7 @@ class SpcPastResultsDetailsController extends SpcPastResultsDetailsNonStandalone
             },
             zoomAndPan: {
                 argumentAxis: "both",
-                valueAxis: "none"
+                valueAxis: "both"
             },
             size: {
                 width: 500,
