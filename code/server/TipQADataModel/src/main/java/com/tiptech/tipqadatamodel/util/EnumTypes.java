@@ -160,7 +160,6 @@ public final class EnumTypes {
         DAYS        
     };
     
-
     public static enum SUPPORTED_ATTACHMENT_MODULETYPES {
         AC, AM, CA, CH, DM, G, GT, IP, NC, RI, SN, SPC, SR, TM, TCM;
         public String toString(SUPPORTED_ATTACHMENT_MODULETYPES moduleType) {
@@ -246,5 +245,20 @@ public final class EnumTypes {
         }
         
     };
-    
+
+    public enum INVENTORY_STATUS_TYPE {
+        IN("I"),
+        OUT("O"),
+        INVENTORY("INV");
+
+        private final String value;
+
+        INVENTORY_STATUS_TYPE(String value) {
+            this.value = value;
+        }
+
+        public String getValue() {
+            return value;
+        }
+    }
 }
