@@ -1,4 +1,4 @@
-// LINT_TAG 196952ABD0BAF768DA0BF938670F8318D712FACADBF5F100E0342B1AE3CFCE6A
+// LINT_TAG 2EFDEC9220F499E3BDEE2C11761AE47EDBC13A5600DFDC24AC88B84C28259E76
 'use strict';
 import $log from 'hlog';
 import GTMasterController from '../gtMaster.controller'
@@ -137,7 +137,7 @@ class GTMasterCalibrationController extends GTMasterController {
     updateViews() {
         $log.info('updateViews');
         this.formatDate();
-        // this.populateCodes(this.lookUpUIElementById); //TODO
+        this.populateCodes();
         this.domain.gtMasterOrig = angular.copy(this.domain.gtMaster);
         this.assignViewDataSources(this.criticalView, this.GTDrawerView);
     }

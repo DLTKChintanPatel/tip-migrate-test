@@ -1,4 +1,4 @@
-// LINT_TAG 1FA1C1B4B3246FCD1DA292CDF92C787AF70971575DF4780439B92F7A646DE609
+// LINT_TAG AB1901A2BAE068D200B48B01403769B78283A283D5395BA29DF00B6BA0FD18CE
 'use strict';
 import $log from 'hlog';
 import GTMasterController from '../gtMaster.controller'
@@ -494,7 +494,7 @@ class GTMasterToolStatusController extends GTMasterController {
                 "bindValue":         "gtStatusCode",
                 "codePropertyName":  "gtStatusCode",
                 "descriptionPropertyName":  "statusDesc",
-                "ngChangeEventName": "dataModified",
+                "ngChangeEventName": "gtStatusCodeUpdated",
                 "isLockIconVisible":       false,
                 "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     false,
