@@ -2291,6 +2291,16 @@ public class ReceivingInspectionService {
                         resultUpdated = true;
                     }
                 }
+                
+                if(!isNull(first.getChildNcsn()) && first.getChildNcsn().compareTo(BigDecimal.ZERO) != 0) {
+                    if(isNull(riResult.getChildNcsn()) || riResult.getChildNcsn() == 0) {
+                        riResult.setChildNcsn(first.getChildNcsn().longValue());
+                        resultUpdated = true;
+                    } else if(first.getChildNcsn().compareTo(new BigDecimal(riResult.getChildNcsn())) != 0) {
+                        riResult.setChildNcsn(first.getChildNcsn().longValue());
+                        resultUpdated = true;
+                    }
+                }
 
                 boolean changed = false;
                 if(first.getResultText() == null) {
