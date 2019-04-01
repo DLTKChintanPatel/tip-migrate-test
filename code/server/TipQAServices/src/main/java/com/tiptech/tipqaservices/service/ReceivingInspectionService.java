@@ -1,4 +1,4 @@
-// LINT_TAG 62AA06A261064188A7876C141E4D99580A22DDB17D4C0294E46CFB7E51E6D3D2
+// LINT_TAG 6F58B2F634D9F0A3C35457749EE3539B50243C1B46CD92E53EF6856904FB3C47
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -64,6 +64,7 @@ import com.tiptech.tipqadatamodel.domain.facade.MemoTextIntfc;
 import com.tiptech.tipqadatamodel.dto.FindFormNCRequestDTO;
 import com.tiptech.tipqadatamodel.dto.InspectionPlanDTO;
 import com.tiptech.tipqadatamodel.dto.InspectionPlanRequestDTO;
+import com.tiptech.tipqadatamodel.dto.LinkedNcDTO;
 import com.tiptech.tipqadatamodel.dto.PartGroupClauseCodeRelationDTO;
 import com.tiptech.tipqadatamodel.dto.PoClauseDetailDTO;
 import com.tiptech.tipqadatamodel.dto.PoClauseDetailRequestDTO;
@@ -927,7 +928,10 @@ public class ReceivingInspectionService {
         List<SrReceiver> deliveryDateDetail = srReceiverDAO.getSrReceiverList(riRecord.getReceiverNum(), buList);
         
         List<RiTransactDTO> tlist = receivingDAO.getRiTransactList(riRecord.getReceiverNum(), buList);
-
+        if("F".equals(riRecord.getIsSerialized())) {
+            List<LinkedNcDTO> linkedNcRecords = nonconformanceDAO.getLinkedNcRecords(req.getBusinessUnit(), "RI", riRecord.getRisn());
+            response.setLinkedNcRecords(linkedNcRecords);
+        }
         response.setRiRecord(riRecord);
 
         response.setContractHeader(aux.getContractHeader());
