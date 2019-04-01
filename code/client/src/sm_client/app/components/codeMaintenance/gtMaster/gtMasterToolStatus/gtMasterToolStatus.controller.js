@@ -519,7 +519,7 @@ class GTMasterToolStatusController extends GTMasterController {
             },
             {
                 "id": "statusCodeDate",
-                "elementType": "date",
+                "elementType": "input",
                 "displayLabelID": "DATE_STATUS_REVISED",
                 "isVisible": true,
                 "drawRedBorder": false,
