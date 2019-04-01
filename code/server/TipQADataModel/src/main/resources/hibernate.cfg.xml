@@ -375,6 +375,7 @@
         <mapping resource="com/tiptech/tipqadatamodel/domain/GtType.hbm.xml"/>
         <mapping resource="com/tiptech/tipqadatamodel/domain/GtTypeHist.hbm.xml"/>
         <mapping resource="com/tiptech/tipqadatamodel/domain/GtVendUse.hbm.xml"/>
+        <mapping resource="com/tiptech/tipqadatamodel/domain/ImSetup.hbm.xml"/>
         <mapping resource="com/tiptech/tipqadatamodel/domain/IpCommCrit.hbm.xml"/>
         <mapping resource="com/tiptech/tipqadatamodel/domain/IpCommCritHist.hbm.xml"/>
         <mapping resource="com/tiptech/tipqadatamodel/domain/IpCommToCrit.hbm.xml"/>
@@ -573,6 +574,10 @@
         <mapping resource="com/tiptech/tipqadatamodel/domain/SrVendorRateQic.hbm.xml"/>
         <mapping resource="com/tiptech/tipqadatamodel/domain/SrVendorRateQm.hbm.xml"/>
         <mapping resource="com/tiptech/tipqadatamodel/domain/SrVendorType.hbm.xml"/>
+        <mapping resource="com/tiptech/tipqadatamodel/domain/TcmCritAttach.hbm.xml"/>
+        <mapping resource="com/tiptech/tipqadatamodel/domain/TcmGrpToAttach.hbm.xml"/>
+        <mapping resource="com/tiptech/tipqadatamodel/domain/TcmMemoHist.hbm.xml"/>
+        <mapping resource="com/tiptech/tipqadatamodel/domain/TcmMemoText.hbm.xml"/>
         <mapping resource="com/tiptech/tipqadatamodel/domain/TmClassSchedule.hbm.xml"/>
         <mapping resource="com/tiptech/tipqadatamodel/domain/TmClassScheduleHist.hbm.xml"/>
         <mapping resource="com/tiptech/tipqadatamodel/domain/TmCourseTemplates.hbm.xml"/>

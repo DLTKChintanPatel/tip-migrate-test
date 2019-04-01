@@ -1,4 +1,4 @@
-// LINT_TAG 611949C3B59B3F796B72B2D322B8D3B5EFE5E289479B55A1377474E49A7F28ED
+// LINT_TAG A4FCA1AFAD223D3199C92B7319004C0E3C5A0CD9C309431FF5E43E5C6685FA3A
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.AcCritAttach;
@@ -30,6 +30,8 @@ import com.tiptech.tipqadatamodel.domain.SrCritAttach;
 import com.tiptech.tipqadatamodel.domain.SrGrpToAttach;
 import com.tiptech.tipqadatamodel.domain.TmCritAttach;
 import com.tiptech.tipqadatamodel.domain.TmGrpToAttach;
+import com.tiptech.tipqadatamodel.domain.TcmCritAttach;
+import com.tiptech.tipqadatamodel.domain.TcmGrpToAttach;
 import com.tiptech.tipqadatamodel.domain.ZNextId;
 import com.tiptech.tipqadatamodel.dto.AttachmentRequestDTO;
 import com.tiptech.tipqadatamodel.dto.AttachmentUpdateRequestDTO;
@@ -67,7 +69,6 @@ import org.apache.logging.log4j.Logger;
 import org.hibernate.Query;
 import org.hibernate.StatelessSession;
 import org.hibernate.query.NativeQuery;
-import static org.javacc.parser.JavaCCGlobals.fileName;
 
 /**
  *
@@ -118,6 +119,8 @@ public class AttachmentsDAO extends BaseDAO {
         attachTableMap.put("SR_CRIT_ATTACH", SrCritAttach.class);
         attachTableMap.put("TM_GRP_TO_ATTACH", TmGrpToAttach.class);
         attachTableMap.put("TM_CRIT_ATTACH", TmCritAttach.class);
+        attachTableMap.put("TCM_GRP_TO_ATTACH", TcmGrpToAttach.class);
+        attachTableMap.put("TCM_CRIT_ATTACH", TcmCritAttach.class);
         
     }
     private boolean isSupportedAttachmentModuleType(String moduleType) {
