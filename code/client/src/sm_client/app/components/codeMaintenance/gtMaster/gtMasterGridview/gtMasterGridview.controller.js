@@ -1,4 +1,4 @@
-// LINT_TAG E07D9D1D17852ACBBF748A710952244902C3C392DB9F66259AF95EFD2F65BF0F
+// LINT_TAG 2276B26E976D230EEB00824E6F8A9D31F58528712D73B9D3D6C5523D645B5ACC
 'use strict';
 import $log from 'hlog';
 import GTMasterController from '../gtMaster.controller'
@@ -644,12 +644,12 @@ class GTMasterGridViewController extends GTMasterController {
             owningOrganization: this.massUpdateOwningOrganization,
             location: this.massUpdateLocation,
             partNumber: this.massUpdatePartNumber,
-            owningContractClean: this.owningContractClean ? 'T' : 'F',
-            contractAuthDocClean: this.contractAuthDocClean ? 'T' : 'F',
-            dateAuthDocClean: this.dateAuthDocClean ? 'T' : 'F',
-            customerClean: this.customerClean ? 'T' : 'F',
-            stockRoomLocationClean: this.stockRoomLocationClean ? 'T': 'F',
-            partNumClean: this.partNumClean ? 'T' : 'F'
+            owningContractClean: this.owningContractClean ? true : false,
+            contractAuthDocClean: this.contractAuthDocClean ? true : false,
+            dateAuthDocClean: this.dateAuthDocClean ? true : false,
+            customerClean: this.customerClean ? true : false,
+            stockRoomLocationClean: this.stockRoomLocationClean ? true : false,
+            partNumClean: this.partNumClean ? true : false,
 
         };
 
@@ -659,15 +659,18 @@ class GTMasterGridViewController extends GTMasterController {
                 this.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
                 let mapByGtMasterBU = {};
-                for (let gtMaster of this.loginIdGridData) {
+                for (let gtMaster of this.routingListGridData) {
                     mapByGtMasterBU[gtMaster.toolNum] = {};
                     mapByGtMasterBU[gtMaster.toolNum][gtMaster.businessUnit] = gtMaster;
                 }
                 for (let gtMaster of this.selectedGtMasters) {
                     if (mapByGtMasterBU[gtMaster.toolNum] && mapByGtMasterBU[gtMaster.toolNum][gtMaster.businessUnit]) {
-                        let updatedLogin = mapByGtMasterBU[gtMaster.toolNum][gtMaster.businessUnit];
-                        updatedLogin.supervisor = this.massUpdateSupervisor;
-                        updatedLogin.departmentNum = this.massUpdateDepartmentNumber;
+                        let updatedGtMasters = mapByGtMasterBU[gtMaster.toolNum][gtMaster.businessUnit];
+                        updatedGtMasters.owningContract = this.massUpdateOwningContract;
+                        updatedGtMasters.contractAuthDoc = this.massUpdateContractAuthDoc;
+                        updatedGtMasters.contractAuthDate = this.massUpdateContractAuthDate;
+                        updatedGtMasters.owningOrganization = this.massUpdateOwningOrganization;
+                        updatedGtMasters.location = this.massUpdateLocation;
                     }
                 }
                 this.clearMassUpdate();
