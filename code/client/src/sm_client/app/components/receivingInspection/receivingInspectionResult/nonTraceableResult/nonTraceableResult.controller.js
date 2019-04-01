@@ -1,8 +1,8 @@
-// LINT_TAG EC73B05396B58A633F8FB9D40770E7C26C25C20A458BEE098DDD886D75BD1B90
+// LINT_TAG 51500FE52024C0880E5DB8617168CC6ADFE2EB96081DCB7B573B2B1A752016DD
 'use strict';
 import $log from 'hlog';
 import RIResultController from '../RIResult.controller'
-import GridController from '../../../grid/grid.controller';
+import GridController, { gridDoubleClick } from '../../../grid/grid.controller';
 import {
     getGridInstance,
     getToolBarConfig,
@@ -34,10 +34,6 @@ class NonTraceableResultController extends RIResultController {
                 this.$state.go('app.receivinginspection.traceableresult');
             }
         });
-        this.mapSource = new DevExpress.data.DataSource({
-            store: this.domain.RINonTraceableResultData.slice(),
-            paginate: false
-        });
         this.loadGridData();
     }
 
@@ -46,7 +42,11 @@ class NonTraceableResultController extends RIResultController {
     }
 
     loadGridData() {
-        this.domain.RINonTraceableResultData = [];
+        this.domain.RINonTraceableResultData = this.domain.modifiedRiIdentRec ? this.domain.modifiedRiIdentRec.linkedNcRecords : [];
+        this.mapSource = new DevExpress.data.DataSource({
+            store: this.domain.RINonTraceableResultData,
+            paginate: false
+        });
         this.RINonTraceableResultGridConfig = this.getListGridConfig(this);
     }
 
@@ -119,9 +119,17 @@ class NonTraceableResultController extends RIResultController {
             getToolBarConfig(e, self, self.RINonTraceableResultGridContainer, self.RINonTraceableResultGenericName, self.gridConfigList, self.vari[0]);
         };
         gridConfig.onRowClick = (e) => {
-            this.domain.currentRINonTraceableResultRecord = e.data
-            this.domain.currentRINonTraceableResultIndex = this.domain.RINonTraceableResultData.indexOf(e.data);
-            this.changeSelectedRow();
+            if(gridDoubleClick(e)) {
+                let rowData = e.data;
+                if(rowData && rowData.ncsn) {
+                    this.$state.go("app.nonconformance.ncidentification", {ncsn : rowData.ncsn});
+                }
+            } else {
+                this.domain.currentRINonTraceableResultRecord = e.data
+                this.domain.currentRINonTraceableResultIndex = this.domain.RINonTraceableResultData.indexOf(e.data);
+                this.changeSelectedRow();
+            }
+
         };
 
         return gridConfig;

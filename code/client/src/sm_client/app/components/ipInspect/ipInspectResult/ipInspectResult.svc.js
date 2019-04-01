@@ -1,4 +1,4 @@
-// LINT_TAG FAD6082C8715E465A8EB8489E75B38C08E32ADA166456E563FA64ECB231AEFAE
+// LINT_TAG 6B48C7A94EB3E79A802569179A0494DBF394BA10E1805C7606D21614BC519810
 'use strict';
 
 class ipInspectResultService {
@@ -162,6 +162,27 @@ class ipInspectResultService {
                 "caption":   lang.UID_CONFIRMED
             }
         ];
+    }
+
+    getIpResultLinkedNcGridColumns(lang) {
+        let columns = [
+            {
+                alignment: 'center',
+                dataField: 'ncnumber',
+                caption: lang.NC_NUMBER
+            },
+            {
+                alignment: 'center',
+                dataField: 'ncStatus',
+                caption: lang.STATUS
+            },
+            {
+                alignment: 'center',
+                dataField: 'ncQtyNc',
+                caption: lang.QUANTITY
+            }
+        ];
+        return columns;
     }
 
     getNcTypeListGridColumns ( lang, $scope, $compile ) {

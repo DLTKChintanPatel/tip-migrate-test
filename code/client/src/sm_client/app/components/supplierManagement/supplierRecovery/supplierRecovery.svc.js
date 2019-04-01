@@ -1,4 +1,4 @@
-// LINT_TAG 18D57F93E850BA150570B2095CB17DBFCACBC8389BBBAC9684F60D062625B22B
+// LINT_TAG 16C0A947F03B127C6CCF0297F49DA8BFED80CE1E6345F99AFD3793DF8D7F9764
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -14,7 +14,7 @@ class SupplierRecoveryService {
         return this.dataService.getSystemDelimiter();
     }
 
-    getGridColumns(lang) {
+    getGridColumns(lang, scope, thisCompile) {
         let columns = [
             {
                 alignment: 'center',
@@ -53,7 +53,7 @@ class SupplierRecoveryService {
                 cellTemplate: (container, options) => {
                     if(options.data.enteredBy) {
                         container.append(`${options.data.enteredBy} `);
-                        container.append($compile(`<i class="glyphicon glyphicon-info-sign show-pointer" ng-click="vm.drilldownEnteredBy(${options.rowIndex})"></i>`)($scope));
+                        container.append(thisCompile(`<i class="glyphicon glyphicon-info-sign show-pointer" ng-click="vm.drilldownEnteredBy(${options.rowIndex})"></i>`)($scope));
                     }
                 }
             },
