@@ -1,4 +1,4 @@
-// LINT_TAG 1A181459DF4B690ABB1399571743461FB89846E073AACAF4F4FD04F1DE354279
+// LINT_TAG 8260A2B885244B9C83BD89275C306E08F202A30B36BB11B904D0F8F5EFA85240
 'use strict';
 import GTMasterController from '../gtMaster.controller'
 import $log from 'hlog';
@@ -1069,19 +1069,22 @@ class GTMasterIdentificationController extends GTMasterController {
             },
             {
                 "id": "gtStatusCode",
-                "elementType": "input",
+                "elementType": "codeWithDescription",
                 "displayLabelID": "ASSET_STATUS",
                 "isVisible": true,
                 "drawRedBorder": false,
                 "isReadOnly": false,
                 "dataSourceName": "domain.gtMaster",
-                "bindValue": "gtStatusCode",
+                "dropdownselection": "assetStatusList",
+                "bindValue":         "gtStatusCode",
+                "codePropertyName":  "gtStatusCode",
+                "descriptionPropertyName":  "statusDesc",
                 "ngChangeEventName": "dataModified",
                 "isLockIconVisible":       false,
-                "isRequiredIconVisible":   true,
-                "isLookupIconVisible":     true,
-                "isNullIconVisible":       true,
-                "isValidationIconVisible": true
+                "isRequiredIconVisible":   false,
+                "isLookupIconVisible":     false,
+                "isNullIconVisible":       false,
+                "isValidationIconVisible": false
             },
             {
                 "id": "locationCode",
@@ -1892,86 +1895,11 @@ class GTMasterIdentificationController extends GTMasterController {
             this.domain.gtMaster.gtCategoryList = this.domain.gtCategoryList;
         }
         
-        if(!this.domain.assetClassificationList) {
-            let params = {
-                status: "A",
-                businessUnit: this.userData.businessUnit
-            };
-            this.dataService.listAssetClassification( params )
-                .then( data => {
-                    data = data.data;
-                    if ( data.message ) {
-                        this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
-                        angular.element('#warningMessGTMasterIdentification').modal('show');
-                    } else {
-                        this.domain.assetClassificationList = data.gtToolClassList;
-                        this.domain.gtMaster.assetClassificationList = data.gtToolClassList
-                    }
-                } );
-        } else {
-            this.domain.gtMaster.assetClassificationList = this.domain.assetClassificationList;
-        }
-
-        if(!this.domain.securityClassificationList) {
-            let params = {
-                status: "A",
-                businessUnit: this.userData.businessUnit
-            };
-            this.dataService.listIndustrialSecurityClassification( params )
-                .then( data => {
-                    data = data.data;
-                    if ( data.message ) {
-                        this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
-                        angular.element('#warningMessGTMasterIdentification').modal('show');
-                    } else {
-                        this.domain.securityClassificationList = data.gtIndustrialSecClassList;
-                        this.domain.gtMaster.securityClassificationList = data.gtIndustrialSecClassList
-                    }
-                } );
-        } else {
-            this.domain.gtMaster.securityClassificationList = this.domain.securityClassificationList;
-        }
-
-        if(!this.domain.fedSupplyCodeList) {
-            let params = {
-                status: "A",
-                businessUnit: this.userData.businessUnit
-            };
-            this.dataService.listFederalSupplyCode( params )
-                .then( data => {
-                    data = data.data;
-                    if ( data.message ) {
-                        this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
-                        angular.element('#warningMessGTMasterIdentification').modal('show');
-                    } else {
-                        this.domain.fedSupplyCodeList = data.gtFedSupplyCodeList;
-                        this.domain.gtMaster.fedSupplyCodeList = data.gtFedSupplyCodeList
-                    }
-                } );
-        } else {
-            this.domain.gtMaster.fedSupplyCodeList = this.domain.fedSupplyCodeList;
-        }
-
-        if(!this.domain.fedSupplyClassificationList) {
-            let params = {
-                status: "A",
-                businessUnit: this.userData.businessUnit
-            };
-            this.dataService.listFederalSupplyClassification( params )
-                .then( data => {
-                    data = data.data;
-                    if ( data.message ) {
-                        this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
-                        angular.element('#warningMessGTMasterIdentification').modal('show');
-                    } else {
-                        this.domain.fedSupplyClassificationList = data.gtFedSupplyClassList;
-                        this.domain.gtMaster.fedSupplyClassificationList = data.gtFedSupplyClassList
-                    }
-                } );
-        } else {
-            this.domain.gtMaster.fedSupplyClassificationList = this.domain.fedSupplyClassificationList;
-        }
-       
+        this.getAssetClassificationList();
+        this.getSecurityClassificationList();
+        this.getFedSupplyCodeList();
+        this.getFedSupplyClassificationList();
+        this.getAssetStatusList();
     }
 
     getCurrentDate() {

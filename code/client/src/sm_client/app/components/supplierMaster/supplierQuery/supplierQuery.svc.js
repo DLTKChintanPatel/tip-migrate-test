@@ -1,3 +1,4 @@
+// LINT_TAG 1EDB620F6C06B93B54AC5E5D58AA0A6B11F512EB622F9EFBB7727369E7590638
 'use strict';
 import $log from 'hlog';
 
@@ -126,6 +127,7 @@ class supplierQueryService {
             {
                 alignment: 'center',
                 dataField: 'dateReceivedOnDock',
+                dataType : 'date',
                 caption: lang.DATE_RECEIVED_ON_DOCK
             },
             {
@@ -171,11 +173,13 @@ class supplierQueryService {
             {
                 alignment: 'center',
                 dataField: 'dateLastSurveyed',
+                dataType : 'date',
                 caption: lang.DATE_LAST_SURVEYED
             },
             {
                 alignment: 'center',
                 dataField: 'dateSurveyDue',
+                dataType : 'date',
                 caption: lang.DATE_SURVEY_DUE
             },
             {
@@ -201,6 +205,7 @@ class supplierQueryService {
             {
                 alignment: 'center',
                 dataField: 'dateFollowupDue',
+                dataType : 'date',
                 caption: lang.DATE_FOLLOWUP_DUE
             },
             {
@@ -366,6 +371,7 @@ class supplierQueryService {
             {
                 alignment: 'center',
                 dataField: 'dateReceivedOnDock',
+                dataType : 'date',
                 caption: lang.DATE_RECEIVED_ON_DOCK
             },
             {

@@ -1,4 +1,4 @@
-// LINT_TAG CB26C89268020D2E41A62226DBD9631E49ABF8A421EAAD7DBB9DA12AF2B1B14F
+// LINT_TAG FABE40A47F21782753960FAEFC44C194D8B2A23823CD308C6694A528D0ECF7B5
 'use strict';
 import $log from 'hlog';
 
@@ -61,6 +61,7 @@ class workInstructionService {
             {
                 alignment: 'center',
                 dataField: 'opdatetime',
+                dataType : 'date',
                 caption: lang.DATE_OF_OPERATION
             },
             {
@@ -81,6 +82,7 @@ class workInstructionService {
             {
                 alignment: 'center',
                 dataField: 'dateModified',
+                dataType : 'date',
                 caption: lang.DATE_REVISED
             },
             {
@@ -186,6 +188,7 @@ class workInstructionService {
             {
                 alignment: 'center',
                 dataField: 'dateCode',
+                dataType : 'date',
                 caption: lang.DATE_CODE
             },
             {
@@ -236,11 +239,13 @@ class workInstructionService {
             {
                 alignment: 'center',
                 dataField: 'jobDate',
+                dataType : 'date',
                 caption: lang.WORK_ORDER_DATE_RELEASED
             },
             {
                 alignment: 'center',
                 dataField: 'schCompleteDate',
+                dataType : 'date',
                 caption: lang.WORK_ORDER_DATE_COMPLETION_SCHEDULED
             },
             {

@@ -1,4 +1,4 @@
-// LINT_TAG 6EF909FA2152CE1E8099A86A05AAF201B9CEC3B64BFD2EB0A4EAFE07B420958C
+// LINT_TAG DDFEC649BD5D0B0D8BDE494004C8FCF48E9387E770693B243279F69918897F08
 'use strict';
 import $log from 'hlog';
 import GTMasterController from '../gtMaster.controller'
@@ -306,11 +306,11 @@ class GTMasterToolStatusController extends GTMasterController {
     }
 
     loadCommentData() {
-        if ( this.domain.gtMaster && this.domain.gtMaster.toolLimitationMtsnLoaded > 0 && this.domain.gtMaster.toolLimitationMtsnLoaded != this.domain.gtMaster.toolLimitationMtsnLoaded ) {
+        if ( this.domain.gtMaster && this.domain.gtMaster.toolLimitationMtsn > 0 && this.domain.gtMaster.toolLimitationMtsn != this.domain.gtMaster.toolLimitationMtsnLoaded ) {
             let memoRequestDto = {
                 "moduleType": "GT",
                 "rStatus": "A",
-                "mtsn": this.domain.gtMaster.toolLimitationMtsnLoaded,
+                "mtsn": this.domain.gtMaster.toolLimitationMtsn,
                 "businessUnit": this.userData.businessUnit
             };
             if (memoRequestDto.mtsn != null && memoRequestDto.mtsn != 0) {
@@ -435,7 +435,7 @@ class GTMasterToolStatusController extends GTMasterController {
     }
 
     enableDisableFields() {
-        this.setElementState("toolStatus", "F", this.gtType.statusValidate, "F");
+        this.setElementState("gtStatusCode", "F", this.gtType.statusValidate, "F");
     }
 
     /**Prepare for Ch Type setup. This function will be called only if user is coming from CH Type setup */
@@ -507,9 +507,25 @@ class GTMasterToolStatusController extends GTMasterController {
                 "displayLabelID": "STATUS_REVISED_BY",
                 "isVisible": true,
                 "drawRedBorder": false,
-                "isReadOnly": false,
+                "isReadOnly": true,
                 "dataSourceName": "domain.gtMaster",
                 "bindValue": "statusCodeLogin",
+                "ngChangeEventName": "dataModified",
+                "isLockIconVisible":       false,
+                "isRequiredIconVisible":   false,
+                "isLookupIconVisible":     false,
+                "isNullIconVisible":       false,
+                "isValidationIconVisible": false
+            },
+            {
+                "id": "statusCodeDate",
+                "elementType": "input",
+                "displayLabelID": "DATE_STATUS_REVISED",
+                "isVisible": true,
+                "drawRedBorder": false,
+                "isReadOnly": true,
+                "dataSourceName": "domain.gtMaster",
+                "bindValue": "statusCodeDate",
                 "ngChangeEventName": "dataModified",
                 "isLockIconVisible":       false,
                 "isRequiredIconVisible":   false,
@@ -629,7 +645,7 @@ class GTMasterToolStatusController extends GTMasterController {
                 "displayLabelID": "RECALCULATED_CALIBRATION_DUE_DATE_OUT_TRANSACTIONS",
                 "isVisible": true,
                 "drawRedBorder": false,
-                "isReadOnly": false,
+                "isReadOnly": true,
                 "dataSourceName": "domain.gtMaster",
                 "bindValue": "recalcCalDue",
                 "ngChangeEventName": "dataModified",
@@ -702,17 +718,14 @@ class GTMasterToolStatusController extends GTMasterController {
 
     /** Convert all string date into javascript object to display in UI*/
     formatDate() {
-        this.domain.gtMaster.contractAuthDate = this.frmtDateToDate(this.domain.gtMaster.contractAuthDate);
-        this.domain.gtMaster.contractPostDate = this.frmtDateToDate(this.domain.gtMaster.contractPostDate);
-        this.domain.gtMaster.invDate = this.frmtDateToDate(this.domain.gtMaster.invDate);
-        this.domain.gtMaster.invRefDocDate = this.frmtDateToDate(this.domain.gtMaster.invRefDocDate);
-        this.domain.gtMaster.invPostDate = this.frmtDateToDate(this.domain.gtMaster.invPostDate);
+        this.domain.gtMaster.dueDate = this.frmtDateToDate(this.domain.gtMaster.dueDate);
     }
 
     populateCodes() {
         if(!this.domain.gtMaster) {
             return;
         }
+        this.getAssetStatusList();
         this.getAssetClassificationList();
         this.getFedSupplyCodeList();
         this.getFedSupplyClassificationList();
@@ -884,7 +897,7 @@ class GTMasterToolStatusController extends GTMasterController {
     }
 
     criticalityCodeFindFormGridClickOK(selectedRow) {
-        this.record.toolCriticalityCode = selectedRow[0].toolCriticalityCode;
+        this.domain.gtMaster.toolCriticalityCode = selectedRow[0].toolCriticalityCode;
         angular.element('#criticalityCodeQuery').modal('hide');
     }
 
@@ -896,7 +909,7 @@ class GTMasterToolStatusController extends GTMasterController {
     }
 
     locationFindFormGridClickOK(selectedRow) {
-        this.record.location = selectedRow[0].locateCode;
+        this.domain.gtMaster.location = selectedRow[0].locateCode;
         angular.element( '#locationQuery' ).modal( 'hide' );
     }
 
@@ -906,7 +919,7 @@ class GTMasterToolStatusController extends GTMasterController {
     }
 
     assetLimitaionFindFormGridClickOK(selectedRow) {
-        this.record.toolLimitationCode = selectedRow[0].toolLimitationCode;
+        this.domain.gtMaster.toolLimitationCode = selectedRow[0].toolLimitationCode;
         angular.element('#assetLimitaionQuery').modal('hide');
     }
 }

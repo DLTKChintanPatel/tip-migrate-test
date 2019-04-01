@@ -1,4 +1,4 @@
-// LINT_TAG 57DF4EE64FD1270D8D2221D2B592C0B762B240D38D6E4BB0EBCD584CD9AF002F
+// LINT_TAG BF16968B726CC05681F6A7064C982FD1A502B015580CB76DBE8141EAF7B59408
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -112,6 +112,7 @@ class IpInspectController extends ComponentController {
             {
                 "alignment": 'left',
                 "dataField": 'dateInsp',
+                "dataType" : 'date',
                 "caption":   lang.DATE_INSPECTION_STARTED
             },
             {
@@ -147,6 +148,7 @@ class IpInspectController extends ComponentController {
             {
                 "alignment": 'left',
                 "dataField": 'dateCompleted',
+                "dataType" : 'date',
                 "caption":   lang.DATE_INSP_COMPLETED
             }
         ];
@@ -183,6 +185,7 @@ class IpInspectController extends ComponentController {
             {
                 "alignment": 'left',
                 "dataField": 'ncDateCreat',
+                "dataType" : 'date',
                 "caption":   lang.DATE_CREATED
             },
             {
@@ -2397,6 +2400,7 @@ class IpInspectController extends ComponentController {
             {
                 "alignment": "center",
                 "dataField": "dateModified",
+                "dataType" : 'date',
                 "caption":   lang.DATE_REVISED,
             }
         ];

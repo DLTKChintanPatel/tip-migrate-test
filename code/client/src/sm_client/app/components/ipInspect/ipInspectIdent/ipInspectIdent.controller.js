@@ -1,4 +1,4 @@
-// LINT_TAG 9B89B168D24D988999FF0B320EE4AD234FA1991D37B3D54242D3EB3567CA3A1D
+// LINT_TAG 6ED259EE3990663D4A5EE847FDAB1440809BE6D360BB260C312C0E89C5FF84E4
 'use strict';
 import $log from 'hlog';
 import IpInspectController from '../ipInspect.controller';
@@ -1476,7 +1476,8 @@ class IpInspectIdentController extends IpInspectController {
             {
                 "alignment": "center",
                 "dataField": "dateModified",
-                "caption":   lang.DATE_REVISED,
+                "dataType" : 'date',
+                "caption":   lang.DATE_REVISED
             }
         ];
     }
