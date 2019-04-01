@@ -1,0 +1,66 @@
+<div class="modal" id="tcmPwadminModule" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+    <div class="modal-dialog" role="document" style="margin-top: 90px;">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title text-center">{{ vm.vari[0].TEMPERATURE_CONTROLLED_INVENTORY_SETUP }}</h5>
+            </div>
+            <div class="modal-body">
+                <fieldset class="scheduler-border">
+                    <legend class="scheduler-border">{{vm.vari[0].CONDITIONAL_FORMATTING_ALLOWANCES}}</legend>
+                    <div style="display:flex; justify-content: space-evenly;">
+                        <label><input type="radio" ng-model="vm.tcmPwadmin.conditionalFormattingAllowance" ng-value="0" />{{vm.vari[0].DISABLED }}</label>
+                        <label><input type="radio" ng-model="vm.tcmPwadmin.conditionalFormattingAllowance" ng-value="1" />{{vm.vari[0].USER }}</label>
+                        <label><input type="radio" ng-model="vm.tcmPwadmin.conditionalFormattingAllowance" ng-value="2" />{{vm.vari[0].DEPARTMENT }}</label>
+                        <label><input type="radio" ng-model="vm.tcmPwadmin.conditionalFormattingAllowance" ng-value="3" />{{vm.vari[0].NO_RESTRICTION }}</label>
+                    </div>
+                </fieldset>
+                <div class="row margin-btn-rows">
+                    <div class="col-md-12">
+                        <label>
+                            <div dx-check-box="{value: true, text: vm.vari[0].LIMIT_EDIT_USER_TO_CHANGE_INVENTORY_STATUS_ONLY}"
+                                class="dx-check-box-font-fix" ng-model="vm.tcmPwadmin.limitChangeInventoryStatusOnly"></div>
+                        </label>
+                    </div>
+                </div>
+                <div class="row margin-btn-rows">
+                    <div class="col-md-12">
+                        <label>
+                            <div dx-check-box="{value: true, text: vm.vari[0].ALLOW_USER_TO_PERFORM_INVENTORY_REQUALIFICATION}"
+                                class="dx-check-box-font-fix" ng-model="vm.tcmPwadmin.allowInventoryRequalification"></div>
+                        </label>
+                    </div>
+                </div>
+                <div class="row margin-btn-rows">
+                    <div class="col-md-12">
+                        <label>
+                            <div dx-check-box="{value: true, text: vm.vari[0].ALLOW_USER_TO_CHECK_OUT_PRE_RELEASE_MATERIAL}"
+                                class="dx-check-box-font-fix" ng-model="vm.tcmPwadmin.allowPreReleaseCheckOut"></div>
+                        </label>
+                    </div>
+                </div>
+                <div class="row margin-btn-rows">
+                    <div class="col-md-12">
+                        <label>
+                            <div dx-check-box="{value: true, text: vm.vari[0].ALLOW_USER_TO_SPLIT_INVENTORY_ITEMS}"
+                                class="dx-check-box-font-fix" ng-model="vm.tcmPwadmin.allowInventoryItemSplit"></div>
+                        </label>
+                    </div>
+                </div>
+                <div class="row" style="margin-top: 5px">
+                    <div class="col-sm-6 text-right">
+                       
+                    </div>
+                    <div class="col-sm-6">
+                        
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer text-center">
+                <button id="okButton" type="button" class="btn btn-primary" ng-click="vm.performUpdate()"
+                    ng-attr-title="{{vm.vari[0].OK}}">{{vm.vari[0].OK }}</button>
+                <button type="button" class="btn btn-default" data-dismiss="modal"
+                    ng-attr-title="{{vm.vari[0].CANCEL}}">{{vm.vari[0].CANCEL}}</button>
+            </div>
+        </div>
+    </div>
+</div>

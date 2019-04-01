@@ -1,4 +1,4 @@
-// LINT_TAG 3EB120A9C23E0F4F661F5EDBE8194A93B5489A23516174A609C378C0DF753866
+// LINT_TAG 43266C61E0337ECA87D353A8FB7AE91E3BCA5D4A6137DFCA176D90067E38491C
 'use strict';
 import $log from 'hlog';
 import MenuItemAccessController from '../menuItemAccess.controller';
@@ -26,6 +26,7 @@ import { openInProcessInspectionModule } from '../../../common/moduleSetup/inPro
 import { openStatisticalProcessControlModule } from '../../../common/moduleSetup/statisticalProcessControlModule/statisticalProcessControlModule.controller';
 import { openGageAndToolModule } from '../../../common/moduleSetup/gageAndToolModule/gageAndToolModule.controller';
 import { openShopFloorExecutionModule } from '../../../common/moduleSetup/shopFloorExecutionModule/shopFloorExecutionModule.controller';
+import { openTemperatureControlledInventoryModule } from '../../../common/moduleSetup/temperatureControlledInventoryModule/temperatureControlledInventoryModule.controller';
 
 class MenuItemAccessDetailsController extends MenuItemAccessController {
     constructor(dataService, menuItemAccessDomain, menuItemAccessDetailsService, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService) {
@@ -437,6 +438,9 @@ class MenuItemAccessDetailsController extends MenuItemAccessController {
                 break;
             case "SFE":
                 openShopFloorExecutionModule(this);
+                break;
+            case "TCM":
+                openTemperatureControlledInventoryModule(this);
                 break;
             default:
                 break;

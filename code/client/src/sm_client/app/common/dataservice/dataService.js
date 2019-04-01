@@ -1,4 +1,4 @@
-// LINT_TAG 983F9DA8CFABCF487523E7D169BBD7DB4C3210CEA2AA0C47D645E9993ACB1943
+// LINT_TAG 2F05E3BA2364A3823C8B8B333993EBBD61096A58B8E40C34AD65164D94DCB5AB
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -6973,6 +6973,10 @@ class DataService {
 
     saveImSetup(params) {
         return this.doPut('tcm/saveImSetup', params);
+    }
+
+    saveOrUpdateTemperatureControlledInventoryModule(params) {
+        return this.doPut('savetemperaturecontrolledinventorymoduledata', params);
     }
     
     static factory($q, $http, restService) {
