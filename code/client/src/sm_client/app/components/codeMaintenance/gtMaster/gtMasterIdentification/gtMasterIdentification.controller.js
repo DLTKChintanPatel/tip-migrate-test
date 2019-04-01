@@ -1,4 +1,4 @@
-// LINT_TAG 8260A2B885244B9C83BD89275C306E08F202A30B36BB11B904D0F8F5EFA85240
+// LINT_TAG 5AAE721569A9E6E8B856834EDEC9AE4AC6B0D5A9CD1E615BA45C61D56691424F
 'use strict';
 import GTMasterController from '../gtMaster.controller'
 import $log from 'hlog';
@@ -668,6 +668,8 @@ class GTMasterIdentificationController extends GTMasterController {
         self.gttypedomain.gtType.manufacturerValidate = self.lookUpUIElementById.manufacturer.validationType;
         self.gttypedomain.gtType.toolClassValidate = self.lookUpUIElementById.toolClass.validationType;
         self.gttypedomain.gtType.poValidate = self.lookUpUIElementById.poNumber.validationType;
+
+        self.gttypedomain.setRecordEdited();
     }
 
     /**Set typeCodeSetup to true for each element so that user can value validationType icons such as lock, validate, lookup... */
@@ -1076,7 +1078,7 @@ class GTMasterIdentificationController extends GTMasterController {
                 "isReadOnly": false,
                 "dataSourceName": "domain.gtMaster",
                 "dropdownselection": "assetStatusList",
-                "bindValue":         "gtStatusCode",
+                "bindValue": "gtStatusCode",
                 "codePropertyName":  "gtStatusCode",
                 "descriptionPropertyName":  "statusDesc",
                 "ngChangeEventName": "dataModified",
@@ -1822,6 +1824,7 @@ class GTMasterIdentificationController extends GTMasterController {
             this.domain.gtMaster.calUses = 0;
             this.domain.gtMaster.totalNumUses = 0;
             this.domain.gtMaster.useAsFreqAdj = 'F';
+            this.domain.gtMaster.gtStatusCode = 'NEW';
             this.domain.gtMaster.isInitilized = true;
             //TODO - initialize if needed
             // this.setHeaderInfo( this.domain.gtMaster, this.parentScope );
@@ -1900,7 +1903,7 @@ class GTMasterIdentificationController extends GTMasterController {
         this.getFedSupplyCodeList();
         this.getFedSupplyClassificationList();
         this.getAssetStatusList();
-    }
+                    }
 
     getCurrentDate() {
         let currentDate = new Date();
@@ -1917,8 +1920,8 @@ class GTMasterIdentificationController extends GTMasterController {
     saveConfiguration() {
         //First save CH Type then use new revision of CH type to go with UI layout
         //TODO: Need to find a way to save UI layout for all the screen at once so it increment only revision by 1
-        this.saveGtType().then(success => {
-            if (success) {
+        // this.saveGtType().then(success => {
+        //     if (success) {
                 this.updateRecordsToElementsRelation();
                 let gtType = this.gtType.gtType;
                 let typeRev = this.gtType.typeRev;
@@ -1946,8 +1949,8 @@ class GTMasterIdentificationController extends GTMasterController {
                         angular.element('#warningMessGTMasterIdentification').modal('show');
                     }
                 });
-            }
-        });
+        //     }
+        // });
     }
 
     getCurrentDBTime() {

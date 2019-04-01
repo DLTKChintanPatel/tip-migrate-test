@@ -1,4 +1,4 @@
-// LINT_TAG 196952ABD0BAF768DA0BF938670F8318D712FACADBF5F100E0342B1AE3CFCE6A
+// LINT_TAG B3A112FE58A349490E80849AAC4CB744D76CC7165A5BE5080D6415B2D954DD39
 'use strict';
 import $log from 'hlog';
 import GTMasterController from '../gtMaster.controller'
@@ -350,6 +350,7 @@ class GTMasterCalibrationController extends GTMasterController {
     updateGtType(scope) {
         let self = scope;
         self.gttypedomain.gtType.supValidate = self.lookUpUIElementById.vnumber.validationType;
+        self.gttypedomain.setRecordEdited();
     }
 
     /**Set typeCodeSetup to true for each element so that user can value validationType icons such as lock, validate, lookup... */
@@ -713,8 +714,8 @@ class GTMasterCalibrationController extends GTMasterController {
     saveConfiguration() {
         //First save CH Type then use new revision of CH type to go with UI layout
         //TODO: Need to find a way to save UI layout for all the screen at once so it increment only revision by 1
-        this.saveGtType().then(success => {
-            if (success) {
+        // this.saveGtType().then(success => {
+        //     if (success) {
                 this.updateRecordsToElementsRelation();
                 let gtType = this.gtType.gtType;
                 let criticalView = this.getViewWithoutDataSources(this.criticalView);
@@ -738,8 +739,8 @@ class GTMasterCalibrationController extends GTMasterController {
                         angular.element('#warningMessGTMasterIdentification').modal('show');
                     }
                 });
-            }
-        });
+        //     }
+        // });
     }
 
     getCurrentDBTime() {

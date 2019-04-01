@@ -1,4 +1,4 @@
-// LINT_TAG 2E5983A5FDE724CA9822514989C272C760B6122E1D0C0C346C53B1007C9A8123
+// LINT_TAG 95758098E333EA74A24265FC727334970933C61446884D969A4859C982DBE7C4
 'use strict';
 import $log from 'hlog';
 import gtTypeController from '../gtType.controller';
@@ -7,8 +7,8 @@ import { getGridInstance, getToolBarConfig, initGridStateStoring, gridDoubleClic
 
 
 class gtTypeListController extends gtTypeController {
-    constructor(gtTypeListService, dataService, $state, gttypedomain, $stateParams, $q, $scope, $timeout) {
-        super('gtTypeList', dataService, gttypedomain, gtTypeListService, $state, $stateParams, $q, $scope, $timeout);
+    constructor(gtTypeListService, dataService, $state, gttypedomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService) {
+        super('gtTypeList', dataService, gttypedomain, gtTypeListService, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService);
         // super.activate();
         this.dataService = dataService;
         this.scope = $scope;
