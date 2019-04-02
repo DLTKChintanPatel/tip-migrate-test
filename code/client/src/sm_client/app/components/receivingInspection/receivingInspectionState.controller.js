@@ -1,4 +1,4 @@
-// LINT_TAG 489D7B911F7E704550CD1541D3F3D82C81C9382BDC545FDA4318C271AD555EBF
+// LINT_TAG F9D76FEB030529A2796EA3E359D1AC61D64B2F41B5F1BE9EAC98F24C3BD34CB9
 'use strict';
 import $log from 'hlog';
 import ReceivingInspectionController from './receivingInspection.controller'
@@ -156,13 +156,13 @@ class ReceivingInspectionStateController extends ReceivingInspectionController {
             Promises.push(promise);
         }
         Promise.all(Promises).then(results => {
-            if (!this.domain.checkEditStatusForAllTab()) {
+            if (this.domain.checkEditStatusForAllTab()) {
                 this.timeout(()=>{
                     this.domain.cancelChanges();
                 },0);
             }
+            this.segmentScope.$broadcast('SAVE_RECEIVING_INSPECTION_CHANGES');
         });
-        this.segmentScope.$broadcast('SAVE_RECEIVING_INSPECTION_CHANGES');
     }
 
     openSkipLotModal() {
@@ -766,6 +766,8 @@ class ReceivingInspectionStateController extends ReceivingInspectionController {
                 this.loadPoHeaderNotes();
                 if (this.clauseList[0]) {
                     this.loadClauseIdNotes(this.clauseList[0]);
+                } else {
+                    this.loadClauseIdNotes(null);
                 }
             }
         });
@@ -802,33 +804,94 @@ class ReceivingInspectionStateController extends ReceivingInspectionController {
     }
 
     loadClauseIdNotes(clause) {
-        this.getMemoText(clause.clauseMtsn).then(data => {
-            this.timeout(() => {
-                this.clauseIdNotesText = data
-            }, 0);
-        }).catch(err => {
-            this.messageDialogBoxService.show(this.getVariMessage(err), this.enums.MESSAGE_DIALOG_BOX.OK);
-        })
+        if (clause) {
+            this.getMemoText(clause.clauseMtsn).then(data => {
+                this.timeout(() => {
+                    this.clauseIdNotesText = data
+                }, 0);
+            }).catch(err => {
+                this.messageDialogBoxService.show(this.getVariMessage(err), this.enums.MESSAGE_DIALOG_BOX.OK);
+                this.clauseIdNotesText = '';
+            });
+            this.clauseAttachSettings = {
+                "isViewOnly": true,
+                "moduleType": "RI",
+                "canInsertAttachment": false,
+                "maxAttachmentSize": 0,
+                "allowProprietary": false,
+                "canShowProprietary": false,
+                "businessUnit": clause.businessUnit,
+                "attachmentGrp": clause.attachmentGrp,
+                "viewingDoc": false
+            };
+        } else {
+            this.clauseIdNotesText = '';
+            this.clauseAttachSettings = {
+                "isViewOnly": true,
+                "moduleType": "RI",
+                "canInsertAttachment": false,
+                "maxAttachmentSize": 0,
+                "allowProprietary": false,
+                "canShowProprietary": false,
+                "businessUnit": this.userData.businessUnit,
+                "attachmentGrp": 0,
+                "viewingDoc": false
+            };
+        }
+        this.setupAttachBars(this.clauseAttachSettings);
     }
 
     loadPoLineNotes() {
-        this.getMemoText(this.riPoLineItem.purchNotesMtsn).then(data => {
-            this.timeout(() => {
-                this.poLineText = data
-            }, 0);
-        }).catch(err => {
-            this.messageDialogBoxService.show(this.getVariMessage(err), this.enums.MESSAGE_DIALOG_BOX.OK);
-        })
+        if (this.riPoLineItem) {
+            this.getMemoText(this.riPoLineItem.purchNotesMtsn).then(data => {
+                this.timeout(() => {
+                    this.poLineText = data
+                }, 0);
+            }).catch(err => {
+                this.messageDialogBoxService.show(this.getVariMessage(err), this.enums.MESSAGE_DIALOG_BOX.OK);
+                this.poLineText = '';
+            })
+            this.poLineAttachSettings = {
+                "isViewOnly": true,
+                "moduleType": "RI",
+                "canInsertAttachment": false,
+                "maxAttachmentSize": 0,
+                "allowProprietary": false,
+                "canShowProprietary": false,
+                "businessUnit": this.riPoLineItem.businessUnit,
+                "attachmentGrp": this.riPoLineItem.attachmentGrp,
+                "viewingDoc": false
+            };
+        } else {
+            this.poLineText = '';
+            this.poLineAttachSettings = {
+                "isViewOnly": true,
+                "moduleType": "RI",
+                "canInsertAttachment": false,
+                "maxAttachmentSize": 0,
+                "allowProprietary": false,
+                "canShowProprietary": false,
+                "businessUnit": this.userData.businessUnit,
+                "attachmentGrp": 0,
+                "viewingDoc": false
+            };
+        }
+        this.setupAttachBars(this.poLineAttachSettings);
     }
 
     loadPoHeaderNotes() {
-        this.getMemoText(this.riPoLineItem.purchHeaderNotesMtsn).then(data => {
-            this.timeout(() => {
-                this.poLineHeaderText = data
-            }, 0);
-        }).catch(err => {
-            this.messageDialogBoxService.show(this.getVariMessage(err), this.enums.MESSAGE_DIALOG_BOX.OK);
-        })
+        if (this.riPoLineItem) {
+            this.getMemoText(this.riPoLineItem.purchHeaderNotesMtsn).then(data => {
+                this.timeout(() => {
+                    this.poLineHeaderText = data
+                }, 0);
+            }).catch(err => {
+                this.messageDialogBoxService.show(this.getVariMessage(err), this.enums.MESSAGE_DIALOG_BOX.OK);
+                this.poLineHeaderText = '';
+            })
+        } else {
+            this.poLineHeaderText = '';
+        }
     }
 
     getMemoText(mtsn) {

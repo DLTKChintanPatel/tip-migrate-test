@@ -42,10 +42,15 @@
 
     <div class="pull-right">
         <button class="btn btn-primary" type="button" title="{{vm.vari[0].INITIATE }}" ng-attr-title="{{vm.vari[0].INITIATE }}"
-            ng-disabled= "vm.domain.isScreenReadOnly || vm.domain.isIdentificationTabEdited || vm.domain.riIdentRec.riRecord.inspStatus != 'W' || vm.domain.riIdentRec.riRecord.inspOrigin != 'R'"
+            ng-disabled= "vm.domain.isScreenReadOnly || vm.domain.isIdentificationTabEdited || vm.getInspStatus() != 'W' || vm.domain.riIdentRec.riRecord.inspOrigin != 'R'"
             ng-click="vm.openInitiationModal()">
             <div class="fixed-length" style="width: 100px;">{{vm.vari[0].INITIATE }}</div>
         </button>
+        <!-- <button class="btn btn-primary" type="button" title="{{vm.vari[0].CREATE_SOURCE_INSP }}" ng-attr-title="{{vm.vari[0].CREATE_SOURCE_INSP }}"
+            ng-disabled= "vm.domain.isScreenReadOnly || vm.domain.isIdentificationTabEdited || vm.domain.riIdentRec.riRecord.inspOrigin != 'R'"
+            ng-click="vm.openCreateSourceInspModal()">
+            <div class="fixed-length" style="width: 100px;">{{vm.vari[0].CREATE_SOURCE_INSP }}</div>
+        </button> -->
         <button class="btn" title="Beginning" ng-disabled="!vm.allowFirst()" ng-click="vm.firstRecord()"><i class="glyphicon glyphicon-step-backward noMargin"></i></button>
         <button class="btn" title="Back" ng-disabled="!vm.allowPrev()" ng-click="vm.prevRecord()"><i class="glyphicon glyphicon-backward noMargin"></i></button>
         <button class="btn" title="Forward" ng-disabled="!vm.allowNext()" ng-click="vm.nextRecord()"><i class="glyphicon glyphicon-forward noMargin"></i></button>
@@ -299,7 +304,7 @@
                         </div>
                         <div class="row">
                             <div class="col-sm-12" style="height:24px;">
-                                <attachmentbar class="dropdown" settings="vm.disableAttachSettings"></attachmentbar>
+                                <attachmentbar class="dropdown" settings="vm.clauseAttachSettings"></attachmentbar>
                             </div>
                         </div>
                     </div>
@@ -315,7 +320,7 @@
                         </div>
                         <div class="row">
                             <div class="col-sm-12" style="height:24px;">
-                                <attachmentbar class="dropdown" settings="vm.disableAttachSettings"></attachmentbar>
+                                <attachmentbar class="dropdown" settings="vm.poLineAttachSettings"></attachmentbar>
                             </div>
                         </div>
                     </div>

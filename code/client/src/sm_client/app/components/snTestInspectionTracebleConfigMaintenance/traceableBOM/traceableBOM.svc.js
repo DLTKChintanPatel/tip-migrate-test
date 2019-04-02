@@ -1,4 +1,4 @@
-// LINT_TAG E62939D3C1E36BA3D5536C693972704EB53AC69D9C8A9D36C305D85F27C0BAD8
+// LINT_TAG E7211F7F7AD6C918D41F371B05DB76A3FC5CC5EF9EE642CEAE91CBF677C4BD67
 'use strict';
 
 class TraceableBOMService {
@@ -41,8 +41,8 @@ class TraceableBOMService {
             {
                 alignment: 'center',
                 dataField: 'dateModified',
-                caption: lang.DATE_REVISED,
-                calculateCellValue: data => this.dataService.dateToFrmtDateDetailed(data.dateModified)
+                dataType : 'date',
+                caption: lang.DATE_REVISED
             },
             {
                 alignment: 'center',

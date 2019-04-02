@@ -262,11 +262,13 @@ class AssetNumberFindFormController {
             {
                 alignment: 'center',
                 dataField: 'lastCalDate',
+                dataType: 'date',
                 caption: lang.DATE_LAST_CALIBRATION
             },
             {
                 alignment: 'center',
                 dataField: 'calDueDate',
+                dataType: 'date',
                 caption: lang.DATE_NEXT_CALIBRATION_DUE
             }, {
                 alignment: 'center',

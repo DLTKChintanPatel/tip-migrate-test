@@ -1,9 +1,12 @@
-// LINT_TAG C0FAE274232E8A17535D7641FBA3F8D520F7B37535C52AC7B5CEEC1FD56F7FBE
+// LINT_TAG 2276B26E976D230EEB00824E6F8A9D31F58528712D73B9D3D6C5523D645B5ACC
 'use strict';
 import $log from 'hlog';
 import GTMasterController from '../gtMaster.controller'
 import GridController from './../../../grid/grid.controller';
+import { openContractFindForm } from '../../../common/contractFindForm/contractFindForm.controller';
+import { openCustomerFindForm } from '../../../common/customerFindForm/customerFindForm.controller';
 import { getGridInstance, initGridStateStoring, getToolBarConfig, gridDoubleClick } from './../../../grid/grid.controller';
+import { openPartNumberFindForm } from '../../../common/partNumberFindForm/partNumberFindForm.controller'
 
 class GTMasterGridViewController extends GTMasterController {
     constructor(gtMasterGridViewService, dataService, $state, gtmasterdomain, $stateParams, $q, $scope, $location, $timeout, $compile, gtmasterservice) {
@@ -16,7 +19,7 @@ class GTMasterGridViewController extends GTMasterController {
         this.parentScope = $scope.$parent.$parent.vm;
         this.gtMasterService = gtmasterservice;
         this.domain = gtmasterdomain;
-
+        this.getGtType();
         this.gridListContainer = this.enums.GT_MASTER_LIST_GRID_CONTAINER;
         this.gridListGenericName = this.enums.GT_MASTER_LIST_GENERIC_NAME;
         this.gridListConfig = this.getListGridConfigs(this);
@@ -68,6 +71,9 @@ class GTMasterGridViewController extends GTMasterController {
         gridConfig.editing = {
             "mode": 'row'
         };
+        gridConfig.selection = {
+            mode: 'multiple'
+        }
         gridConfig.onContentReady = (e) => {
             $log.info('onContentReady', e);
             var keys = e.component.getSelectedRowKeys();
@@ -87,12 +93,13 @@ class GTMasterGridViewController extends GTMasterController {
             $log.info('onSelectionChanged', e);
             self.domain.currentRecordIndex = self.domain.originalGridData.indexOf(e.selectedRowsData[0]);
             self.domain.currentSelectedRecord = self.domain.originalGridData[self.domain.originalGridData.indexOf(e.selectedRowsData[0])];
+            self.selectedGtMasters = e.selectedRowsData;
         };
         gridConfig.onRowClick = (e) => {
             $log.info('onRowClick', e);
             if (gridDoubleClick(e)) {
 
-                this.navToListTab();
+                self.navToListTab();
             } else {
                 // let params={
                 //     toolNum:e.data.toolNum,
@@ -111,8 +118,8 @@ class GTMasterGridViewController extends GTMasterController {
                 //         //this.navToListTab();
                 //     }
                 // })
-                this.domain.currentSelectedRecord = e.data;
-                this.domain.currentRecordIndex = this.domain.originalGridData.indexOf(e.data);
+                self.domain.currentSelectedRecord = e.data;
+                self.domain.currentRecordIndex = self.domain.originalGridData.indexOf(e.data);
             }
         };
         gridConfig.stateStoring = initGridStateStoring(self, self.gridListContainer, self.gridListGenericName);
@@ -127,6 +134,7 @@ class GTMasterGridViewController extends GTMasterController {
     navToListTab(){
         this.$state.go('app.gtmaster.gtmasteridentification'); 
     }
+
     loadGTMasterData(params) {
         let self = this;
         params.stockRoom = this.userData.gtData.stockRoom;
@@ -137,6 +145,7 @@ class GTMasterGridViewController extends GTMasterController {
                 self.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
                 angular.element('#warningMessGTMasterQuery').modal('show');
             } else {
+                this.loadGTAssetTransData(params);
                 self.domain.originalGridData = data.gtMasterResponseList;
                 self.domain.currentRecordIndex = null;
                 self.domain.currentSelectedRecord = null;
@@ -146,6 +155,25 @@ class GTMasterGridViewController extends GTMasterController {
             }
         });
     }
+
+
+    loadGTAssetTransData(params) {
+        params.type = this.userData.gtData.gtype;
+        params.skippable = this.userData.gtData.stockRoom;
+        //this.gtMasterViewTransactionService.queryGtAssetTrans(params).then(data => {
+        this.dataService.queryGtAssetTrans(params).then( result => {
+            $log.info("queryGtAssetTrans result: ", result);
+            let data = result.data;
+            if(data.message) {
+                this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
+                    angular.element('#warningMessGTMasterQuery').modal('show');
+            } else {
+                this.domain.viewTransactionListGridData = data.records;
+            }
+        });
+    }
+
+
     getListGridColumns(lang) {
         let columns = [
             {
@@ -615,6 +643,110 @@ class GTMasterGridViewController extends GTMasterController {
             }
         ]
         return columns;
+    }
+
+    openGtMassUpdateModal(){
+        if (this.selectedGtMasters && this.selectedGtMasters.length) {
+            angular.element("#gtMasterMassUpdateModal").modal('show');
+        }
+    }
+
+    massUpdateClickOk() {
+        let params = {
+            selectedGtMasters: this.selectedGtMasters ? this.selectedGtMasters.map(gtMasters => {
+                return {
+                    toolNum: gtMasters.toolNum,
+                    businessUnit: gtMasters.businessUnit
+                }
+            }) : [],
+            owningContract: this.massUpdateOwningContract,
+            contractAuthDoc: this.massUpdateContractAuthDoc,
+            contractAuthDate: this.massUpdateContractAuthDate,
+            owningOrganization: this.massUpdateOwningOrganization,
+            location: this.massUpdateLocation,
+            partNumber: this.massUpdatePartNumber,
+            owningContractClean: this.owningContractClean ? true : false,
+            contractAuthDocClean: this.contractAuthDocClean ? true : false,
+            dateAuthDocClean: this.dateAuthDocClean ? true : false,
+            customerClean: this.customerClean ? true : false,
+            stockRoomLocationClean: this.stockRoomLocationClean ? true : false,
+            partNumClean: this.partNumClean ? true : false,
+
+        };
+
+        this.massUpdateGtMaster(params).then(data => {
+            let message = data.message;
+            if (message) {
+                this.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK);
+            } else {
+                let mapByGtMasterBU = {};
+                for (let gtMaster of this.routingListGridData) {
+                    mapByGtMasterBU[gtMaster.toolNum] = {};
+                    mapByGtMasterBU[gtMaster.toolNum][gtMaster.businessUnit] = gtMaster;
+                }
+                for (let gtMaster of this.selectedGtMasters) {
+                    if (mapByGtMasterBU[gtMaster.toolNum] && mapByGtMasterBU[gtMaster.toolNum][gtMaster.businessUnit]) {
+                        let updatedGtMasters = mapByGtMasterBU[gtMaster.toolNum][gtMaster.businessUnit];
+                        updatedGtMasters.owningContract = this.massUpdateOwningContract;
+                        updatedGtMasters.contractAuthDoc = this.massUpdateContractAuthDoc;
+                        updatedGtMasters.contractAuthDate = this.massUpdateContractAuthDate;
+                        updatedGtMasters.owningOrganization = this.massUpdateOwningOrganization;
+                        updatedGtMasters.location = this.massUpdateLocation;
+                    }
+                }
+                this.clearMassUpdate();
+            }
+        }).catch(err => {
+            this.clearMassUpdate();
+        })
+    }
+
+    massUpdateGtMaster(params) {
+        return this.dataService.massUpdateGtMaster(params).then(result => result.data);
+    }
+
+    clearMassUpdate(){
+        this.massUpdateOwningContract = null;
+        this.massUpdateContractAuthDoc = null;
+        this.massUpdateContractAuthDate = null;
+        this.massUpdateOwningOrganization = null;
+        this.massUpdateLocation = null;
+        this.massUpdatePartNumber = null;
+        this.owningContractClean = false;
+        this.contractAuthDocClean = false;
+        this.dateAuthDocClean = false;
+        this.customerClean = false;
+        this.stockRoomLocationClean = false;
+        this.partNumClean = false;
+    }
+
+    openContractFind () {
+        openContractFindForm( this, 'GT' );
+        angular.element( '#contractQuery' ).modal( 'show' );
+    }
+
+    contractFindFormGridClickOK ( rowData ) {
+        angular.element( '#contractQuery' ).modal( 'hide' );
+        this.massUpdateOwningContract = rowData[0].contract;
+    }
+
+    openCustomerFindForm () {
+        angular.element( '#customerQuery' ).modal( 'show' );
+        openCustomerFindForm( this );
+    }
+
+    customerFindFormGridClickOK ( selectedRow ) {
+        angular.element( '#customerQuery' ).modal( 'hide' );
+        this.massUpdateOwningOrganization = selectedRow[0].customer;
+    }
+
+    openPartNumberFindForm() {
+        openPartNumberFindForm(this, true);
+    }
+
+    partNumberFindFormGridClickOK(selectedRow) {
+        angular.element('#partNumberQuery').modal('hide');
+        this.massUpdatePartNumber = selectedRow[0].partNumber;
     }
 
 }

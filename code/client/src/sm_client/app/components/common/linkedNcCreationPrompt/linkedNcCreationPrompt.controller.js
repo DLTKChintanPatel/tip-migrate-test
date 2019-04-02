@@ -1,8 +1,8 @@
-// LINT_TAG 3A15B0100484BBF75536451A6C290FBF977D72AE3B1C6F9B714F6D6F314CBF12
+// LINT_TAG 5E6E44F46A050F5CE46F4B3729CBFD1CF090B53522708F428D1681F6715E4379
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
-import { gridGetSelectedRowKeys, getGridInstance, gridGetRowIndexByKey, gridGetSelectedRowsDataAll } from '../../grid/grid.controller';
+import { gridGetSelectedRowKeys, getGridInstance, gridGetRowIndexByKey, gridGetSelectedRowsDataAll, gridDoubleClick } from '../../grid/grid.controller';
 var parentScope = {};
 var componentScope;
 
@@ -33,6 +33,7 @@ class LinkedNcCreationPromptController {
         this.allowLetterSelect = params.allowLetterSelect;
         this.defaultLine = params.defaultLine;
         this.isSerialized = params.isSerialized;
+        this.selectLinesNotSerialNumbers = params.selectLinesNotSerialNumbers;
     }
 
     isNullOrEmpty(field){
@@ -70,6 +71,16 @@ class LinkedNcCreationPromptController {
                 this.warningMessage = this.vari[0].LINKED_NC_ALREADY_EXIST;
                 angular.element('#warningMessLinedNcCreate').modal('show');
             }
+        } else if(this.serialList) {
+            for(let serial of this.serialList) {
+                if(serial[this.ncDataField]) {
+                    this.warningMessage = this.vari[0].LINKED_NC_ALREADY_EXIST;
+                    angular.element('#warningMessLinedNcCreate').modal('show');
+                    return;
+                }
+            }
+            let selectedLetters = this.selectLinesNotSerialNumbers ? this.parentLines : this.serialList;
+            this.initNC();
         } else {
             if(this.defaultLine[this.ncDataField]) {
                 this.warningMessage = this.vari[0].LINKED_NC_ALREADY_EXIST;
@@ -110,6 +121,7 @@ class LinkedNcCreationPromptController {
     initNC() {
         let params = {
             businessUnit: this.userData.businessUnit,
+            modLinkFrom: this.parentModule
         }
         this.dataService.getNcTypeList(params).then(data => {
             $log.info('Received: ', data);
@@ -155,6 +167,7 @@ class LinkedNcCreationPromptController {
                 ncStatus: 'NEW',
                 businessUnit: this.userData.businessUnit,
                 ncNcnumber: this.parentRecord.ncsn, //This is valid only if NC is created from NC
+                ncRecNum: this.parentRecord[this.propertyMap.ncRecNum] ? this.parentRecord[this.propertyMap.ncRecNum] : '',
                 ncPn: this.parentRecord[this.propertyMap.ncPn] ? this.parentRecord[this.propertyMap.ncPn] : '',
                 ncPnRev: this.parentRecord[this.propertyMap.ncPnRev] ? this.parentRecord[this.propertyMap.ncPnRev] : '',
                 partDescription: this.parentRecord[this.propertyMap.partDescription] ? this.parentRecord[this.propertyMap.partDescription] : '',
@@ -217,12 +230,23 @@ class LinkedNcCreationPromptController {
 
     generateSerialList() {
         let serialMaster = [];
-        if(this.selectedLetters) {
-            for(let j = 0; j < this.selectedLetters.length; j++){
+        if (!this.selectLinesNotSerialNumbers) {
+            if (this.selectedLetters) {
+                for (let j = 0; j < this.selectedLetters.length; j++) {
+                    let serialMasterRecord = {
+                        "businessUnit": this.userData.businessUnit,
+                        "quantity": 1,
+                        "serialNumber": this.selectedLetters[j].sn
+                    }
+                    serialMaster.push(serialMasterRecord);
+                }
+            }
+        } else {
+            for (let j = 0; j < this.serialList.length; j++) {
                 let serialMasterRecord = {
                     "businessUnit": this.userData.businessUnit,
-                    "quantity" : 1,
-                    "serialNumber" : this.selectedLetters[j].sn
+                    "quantity": 1,
+                    "serialNumber": this.serialList[j].sn
                 }
                 serialMaster.push(serialMasterRecord);
             }
@@ -233,13 +257,12 @@ class LinkedNcCreationPromptController {
     handleCreatedNcRecord(ncRecord) {
         this.ncLineList = [];
         for(let j = 0; j < this.parentLines.length; j++){
-            for (let i = 0; i < this.selectedLetters.length; i++) {
-                if(this.parentLines[j][this.letterFieldName] == this.selectedLetters[i][this.letterFieldName]){
-                    // this.parentLines[j].ncnumber = data.ncResults.ncnumber;
-                    this.ncLineList.push(this.getNcLineItem(
-                        ncRecord.ncsn, i, this.userData.businessUnit, 
-                        this.parentLines[i].processCode, this.parentLines[i].defectLocation));  //TODO
-                }
+            if(this.selectLinesNotSerialNumbers ||
+               (this.selectedLetters[0] && this.parentLines[j][this.letterFieldName] == this.selectedLetters[0][this.letterFieldName])){
+                this.ncLineList.push(this.getNcLineItem(
+                    ncRecord.ncsn, j, this.userData.businessUnit, 
+                    this.parentLines[j].processCode, this.parentLines[j].defectLocation, this.parentLines[j].defectCode,
+                    this.parentLines[j].ncDesc, this.parentLines[j].ncInvestigation));  //TODO
             }
         }
         if(this.ncLineList.length > 0){
@@ -294,6 +317,9 @@ class LinkedNcCreationPromptController {
         gridConfig.onRowClick = (e) => {
             $log.info('onRowClick', e);
             e.component.selectRows(e.key, false);
+            if (gridDoubleClick(e)) {
+                this.selectedNcType();
+            }
         };
         return gridConfig;
     }
@@ -314,7 +340,7 @@ class LinkedNcCreationPromptController {
         return columns;
     }
 
-    getNcLineItem(ncsn, currentNumber, businessUnit, processCode, defectLocation) {
+    getNcLineItem(ncsn, currentNumber, businessUnit, processCode, defectLocation, defectCode, ncDesc, ncInvestigation) {
         let ncLineItem = {
             attachmentGrp: 0,
             attachmentGrpInvestigation: 0,
@@ -324,7 +350,7 @@ class LinkedNcCreationPromptController {
             causeCodeDescription: "",
             childDocNcsn: 0,
             complainCode: "",
-            defectCode: "",
+            defectCode: defectCode ? defectCode : '',
             defectCodeDescription: "",
             defectLocation: defectLocation ? defectLocation : '',
             defectQty: 0,
@@ -343,8 +369,8 @@ class LinkedNcCreationPromptController {
             loginid: null,
             modLinkFrom: null,
             modLinkSn: 0,
-            ncDesc: "",
-            ncInvestigation: "",
+            ncDesc: ncDesc ? ncDesc : '',
+            ncInvestigation: ncInvestigation ? ncInvestigation : '',
             ncLetter: this.getLetterFromNumber(currentNumber),
             ncLetterOrd: 0,
             nclineMtsn: 0,

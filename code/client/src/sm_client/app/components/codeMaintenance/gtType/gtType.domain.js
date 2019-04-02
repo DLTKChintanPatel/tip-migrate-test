@@ -1,4 +1,4 @@
-// LINT_TAG 1B4D75B0DDB9B66C38604F19352304CC10E70292B5799E3FCF3E75A431C40B54
+// LINT_TAG 6485C5EDE1575B45DE801F6BF7A260CB0680B8F8A8EA49ED5C1697122824CC69
 'use strict';
 import $log from 'hlog';
 import Enums from '../../common/enums';
@@ -15,7 +15,6 @@ class gtTypeDomain{
         this.gtTypeHist = {};
         this.gtTypeNameList = [];
         this.edited = false;
-        this.saveDataDisable = true;
         this.dispositionCodeList = [];
         this.processReportList = [];
         this.causeCodeList = [];
@@ -31,7 +30,7 @@ class gtTypeDomain{
         this.gtType = {
             "gtTypePk": 0,
             "typeCode": "",
-            "typeRev": 0,
+            "typeRev": 1,
             "typeDesc": "",
             "typeOrder": null,
             "typeAdmin": null,
@@ -58,7 +57,6 @@ class gtTypeDomain{
             "revDate": null,
             "whoModified": userData.loginId,
             "pnValidate": "O",
-            "contractValidate": "O",
             "projectValidate": "O",
             "priorityValidate": "O",
             "snValidate": "O",
@@ -390,12 +388,88 @@ class gtTypeDomain{
             "binLocationValidate": "O",
             "suppressMrpDispUpdates": "F",
             "validateOnSubassyAppliesTo": "B",
-            "rNmbrValidate": "V",
+            "rNmbrValidate": "O",
             "isCommentRevised": "F",
             "isAttachmentModified":"F",
-            "commentText":""
+            "commentText":"",
+            "usingNcTrace": "F",
+            "ccPrimaryLocationContact": "F",
+            "ccSecondaryLocationContact": "F",
+            "ccAlternateLocationContact": "F",
+            "calDueOnCkIn": "F",
+            "calLabelPrint": "F",
+            "calDueBfCkOut": "F",
+            "editCalEmployee": "F",
+            "calScreenDesc": "F",
+            "lockCalStartdate": "F",
+            "lockCalDueMaint": "F",
+            "lockCalDueRslt": "F",
+            "lockNextCalDate": "F",
+            "calStdValidate": "O",
+            "transOutCaldue": "F",
+            "warnIfToolKitEmployee": "F",
+            "warnIfToolKitSupplier": "F",
+            "warnIfToolKitTransfer": "F",
+            "warnDeletingCheckedOut": "F",
+            "warnIfToolKitCustomer": "F",
+            "allowModDtTaken": "F",
+            "reqResultText": "F",
+            "chkOutVCaldue": "F",
+            "chkOutVPmdue": "F",
+            "chkOutIfCalFail": "F",
+            "chkOutVIfCalFail": "F",
+            "chkOutCustomerCalDue": "F",
+            "chkOutCustIfCalFail": "F",
+            "chkOutCustomerPmDue": "F",
+            "calcCalibFreqEndOfMonth": "F",
+            "certificateReq": "F",
+            "clearCalEscDue": "F",
+            "clearTransEscDue": "F",
+            "completedByValidate": "O",
+            "contractValidate": "O",
+            "editCompleteDate": "F",
+            "editProject": "F",
+            "editContract": "F",
+            "employeeValidateTrans": "O",
+            "excludeManufacturerSn": "F",
+            "fedSupplyCodeValidate": "O",
+            "fedSupplyClassValidate": "O",
+            "forceAutoSequenceUse": "F",
+            "hidePropertyRecordTab": "F",
+            "lockInDateCompleted": "F",
+            "lockCalDueInSup": "F",
+            "manufacturerValidate": "O",
+            "pmDueBfCkOut": "F",
+            "pmDueOnCkIn": "F",
+            "procedureValidate": "O",
+            "reqNcCalComplete": "F",
+            "reqNcClsCalComplete": "F",
+            "reqPassFail": "F",
+            "sendWarnDirectToEscid": "F",
+            "sendProgramNotification": "F",
+            "statusRequired": "F",
+            "statusValidate": "F",
+            "toolMfgOnly": "F",
+            "toolFamily": "F",
+            "toolFamilyValidate": "F",
+            "toolNumbersEntered": "F",
+            "toolNumPrefix": "F",
+            "toolNumIndex": 0,
+            "transOutPmdue": "F",
+            "transOutIfCalFail": "F",
+            "calDueReq": "F",
+            "toolClassValidate": "O",
+            "allowNullDateOfReturn": "F",
+            "alwPartialTstStationTrans": "F",
+            "alwRecToolIfCalFail": "F",
+            "alwChkoutLtZero": "F",
+            "autoSequenceToolnumbers": "F",
+            "calculateToolUsage": "F",
+            "calDueOnRecalcStatus": "F",
+            "promptPasswd": "F",
+            "isNew": true,
         }
-        this.originalGTType = {};
+        //this.originalGTType = {};
     }
 
     setGTType( gtType ) {
@@ -407,7 +481,7 @@ class gtTypeDomain{
     }
     
     resetGTType(){
-        if(this.originalGTType.typeCode != null){
+        if(this.originalGTType.gtype != null){
             this.gtType = angular.copy(this.originalGTType);
         }else{
             this.gtType = {
@@ -423,6 +497,10 @@ class gtTypeDomain{
     setEditedGTType(param, value){
         this.editedGTType[param] = value;
         this.edited = true;
+        this.saveDataDisable = false;
+    }
+
+    setRecordEdited(){
         this.saveDataDisable = false;
     }
 

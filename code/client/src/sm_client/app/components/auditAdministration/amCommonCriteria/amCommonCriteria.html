@@ -1,34 +1,32 @@
 <div role="tabpanel" class="tab-pane active" id="tab_identification">
     <div class="white-bk">
         <div class="row margin-btn-rows">
-            <div class="col-md-4 col-sm-4">
+            <div class="col-md-6 col-sm-6">
                 <h4>{{vm.vari[0].COMMON_CRITERIA}}</h4>
             </div>
-            <div class="col-md-4 col-sm-4">
-            </div>
-            <div id="buttonbar" class="col-md-4 col-sm-4">
-                <button class="btn" title="Beginning" ng-click="vm.firstRecord()" ng-disabled="vm.domain.currentGridResults ? vm.domain.currentCritRecordIndex === 0 : true">
+            <div id="buttonbar" class="col-md-6 col-sm-6">
+                <button class="btn" title="Beginning" ng-click="vm.firstRecord()" ng-disabled="!vm.allowPrev()">
                     <i class="glyphicon glyphicon-step-backward noMargin"></i>
                 </button>
-                <button class="btn" title="Back" ng-click="vm.prevRecord()" ng-disabled="vm.domain.currentGridResults ? vm.domain.currentCritRecordIndex === 0 : true">
+                <button class="btn" title="Back" ng-click="vm.prevRecord()" ng-disabled="!vm.allowPrev()e">
                     <i class="glyphicon glyphicon-backward noMargin"></i>
                 </button>
-                <button class="btn" title="Forward" ng-click="vm.nextRecord()" ng-disabled="vm.domain.currentGridResults ? vm.domain.currentCritRecordIndex >= vm.domain.currentGridResults.length - 1 : true">
+                <button class="btn" title="Forward" ng-click="vm.nextRecord()" ng-disabled="!vm.allowNext()">
                     <i class="glyphicon glyphicon-forward noMargin"></i>
                 </button>
-                <button class="btn" title="End" ng-click="vm.lastRecord()" ng-disabled="vm.domain.currentGridResults ? vm.domain.currentCritRecordIndex >= vm.domain.currentGridResults.length - 1 : true">
+                <button class="btn" title="End" ng-click="vm.lastRecord()" ng-disabled="!vm.allowNext()">
                     <i class="glyphicon glyphicon-step-forward noMargin"></i>
                 </button>
-                <button class="btn" id="createNewCritButton" title="New" ng-click="vm.createNewCrit()" ng-disabled="vm.domain.createNewDisable" ng-hide="!vm.domain.query.active">
+                <button class="btn" id="createNewCritButton" title="New" ng-click="vm.createNewCrit()" ng-disabled="vm.domain.createNewDisable || vm.domain.isScreenReadOnly" ng-hide="!vm.domain.query.active || vm.domain.isScreenReadOnly">
                     <i class="glyphicon glyphicon-plus noMargin"></i>
                 </button>
-                <button class="btn" id="deleteRecordButton" title="Delete" ng-click="vm.deleteRecord()" ng-disabled="vm.domain.deleteDisable" ng-hide="!vm.domain.query.active">
+                <button class="btn" id="deleteRecordButton" title="Delete" ng-click="vm.deleteRecord()" ng-disabled="vm.domain.deleteDisable || vm.domain.isScreenReadOnly" ng-hide="!vm.domain.query.active || vm.domain.isScreenReadOnly">
                     <i class="glyphicon glyphicon-minus noMargin"></i>
                 </button>
-                <button class="btn" id="saveRecordButton" title="Save" ng-click="vm.saveRecord()" ng-disabled="vm.domain.saveDataDisable" ng-hide="!vm.domain.query.active">
+                <button class="btn" id="saveRecordButton" title="Save" ng-click="vm.saveRecord()" ng-disabled="!vm.domain.recordChanged" ng-hide="!vm.domain.query.active || vm.domain.isScreenReadOnly">
                     <i class="glyphicon glyphicon-ok noMargin"></i>
                 </button>
-                <button class="btn" id="cancelRecordChangesButton" title="Cancel" ng-click="vm.cancelRecordChanges()" ng-disabled="vm.domain.saveDataDisable" ng-hide="!vm.domain.query.active">
+                <button class="btn" id="cancelRecordChangesButton" title="Cancel" ng-click="vm.cancelRecordChanges()" ng-disabled="!vm.domain.recordChanged" ng-hide="!vm.domain.query.active || vm.domain.isScreenReadOnly">
                     <i class="glyphicon glyphicon-remove noMargin"></i>
                 </button>
                 <button class="btn btn-primary" title="{{vm.vari[0].REACTIVATE}}" 
@@ -43,15 +41,15 @@
         <div class="row margin-btn-rows">
             <div class="col-sm-9">
                 <div class="row">
-                    <div class="col-sm-4 form-group has-feedback">
+                    <div class="col-sm-6 form-group has-feedback">
                         <label>{{vm.vari[0].COMMON_CRITERIA_CODE}}</label>
                         <input id="commonCriteriaCode" type="text" class="form-control input" ng-model="vm.domain.headerData.critCode" ng-readonly="true" capitalize="true"/>
                     </div>
-                    <div class="col-sm-4 form-group has-feedback">
+                    <!-- <div class="col-sm-4 form-group has-feedback">
                         <label>{{vm.vari[0].CRITERIA_STATUS}}</label>
                         <input type="text" class="form-control input" ng-model="vm.domain.headerData.critStatus" ng-readonly="true" />
-                    </div>
-                    <div class="col-sm-4 form-group has-feedback">
+                    </div> -->
+                    <div class="col-sm-3 form-group has-feedback">
                         <label>{{vm.vari[0].BUSINESS_UNIT}}</label>
                         <input type="text" class="form-control input" ng-model="vm.domain.headerData.businessUnit" ng-readonly="true" />
                     </div>

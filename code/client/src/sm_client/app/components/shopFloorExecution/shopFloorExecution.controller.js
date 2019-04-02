@@ -1,4 +1,4 @@
-// LINT_TAG D85A2904DB004D03D9266FB0029D719F63481BA55EF8A4F97999BA893227CBE5
+// LINT_TAG A80A1EFB34FB3E30858CE106B7334FBDE0CF9303ABF86B332AA6614481BB4627
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -1162,6 +1162,7 @@ class ShopFloorExecutionController extends ComponentController {
             {
                 "alignment": 'center',
                 "dataField": 'dateExpired',
+                "dataType" : 'date',
                 "caption": lang.DATE_EXPIRED
             }
         ];

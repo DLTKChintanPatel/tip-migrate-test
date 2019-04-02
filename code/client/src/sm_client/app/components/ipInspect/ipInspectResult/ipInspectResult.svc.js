@@ -1,4 +1,4 @@
-// LINT_TAG FAD6082C8715E465A8EB8489E75B38C08E32ADA166456E563FA64ECB231AEFAE
+// LINT_TAG A83FECCCD4E033EDD6ABA9919C2795EB52CD943B454CA187547917D10117F7DB
 'use strict';
 
 class ipInspectResultService {
@@ -138,6 +138,7 @@ class ipInspectResultService {
             {
                 "alignment": "center",
                 "dataField": 'dateTransact', //IP_TRANSACT.DATE_TRANSACT
+                "dataType" : 'date',
                 "caption":   lang.DATE_TRANSACTED
                 //need hours/min/seconds
             },
@@ -162,6 +163,27 @@ class ipInspectResultService {
                 "caption":   lang.UID_CONFIRMED
             }
         ];
+    }
+
+    getIpResultLinkedNcGridColumns(lang) {
+        let columns = [
+            {
+                alignment: 'center',
+                dataField: 'ncnumber',
+                caption: lang.NC_NUMBER
+            },
+            {
+                alignment: 'center',
+                dataField: 'ncStatus',
+                caption: lang.STATUS
+            },
+            {
+                alignment: 'center',
+                dataField: 'ncQtyNc',
+                caption: lang.QUANTITY
+            }
+        ];
+        return columns;
     }
 
     getNcTypeListGridColumns ( lang, $scope, $compile ) {
@@ -257,7 +279,8 @@ class ipInspectResultService {
             {
                 "alignment": 'center',
                 "dataField": 'dateInsp',
-                "caption":   lang.DATE_INSPECTION_STARTED
+                "caption":   lang.DATE_INSPECTION_STARTED,
+                "dataType" : 'date'
             },
             {
                 "alignment": 'center',
@@ -292,6 +315,7 @@ class ipInspectResultService {
             {
                 "alignment": 'center',
                 "dataField": 'dateCompleted',
+                "dataType" : 'date',
                 "caption":   lang.DATE_INSPECTION_COMPLETED
             },
         ];
@@ -323,6 +347,7 @@ class ipInspectResultService {
             {
                 "alignment": 'center',
                 "dataField": 'ncDateCreat',
+                "dataType" : 'date',
                 "caption":   lang.DATE_CREATED
             },
             {
@@ -362,6 +387,158 @@ class ipInspectResultService {
 
     createTc ( params ) {
         return this.dataService.createTc( params ).then ( data => data.data );
+    }
+
+    getTraceHistoryGridColumns(lang){
+        let columns = [
+            {
+                "alignment": 'center',
+                "dataField": 'revision',
+                "caption":   lang.REVISION 
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'dateModified',
+                "dataType" : 'date',
+                "caption":   lang.DATE_REVISED 
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'whoModified',
+                "caption":   lang.REVISED_BY 
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'serialnum',
+                "caption":   lang.SERIAL_NUMBER  
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'dateCode',
+                "caption":   lang.DATE_CODE 
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'lotCode',
+                "caption":   lang.LOT_CODE 
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'heatCode',
+                "caption":   lang.HEAT_CODE 
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'partNumber',
+                "caption":   lang.PART_NUMBER 
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'workOrder',
+                "caption":   lang.WORK_ORDER 
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'prevWorkOrder',
+                "caption":   lang.PREVIOUS_WORK_ORDER 
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'operator',
+                "caption":   lang.OPERATOR 
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'operation',
+                "caption":   lang.OPERATION_CODE
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'stepOrder',
+                "caption":   lang.STEP_ORDER 
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'stepOrderSub',
+                "caption":   lang.SUB_STEP_ORDER 
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'retestInsp',
+                "caption":   lang.RETEST_INSPECTION 
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'defectQty',
+                "caption":   lang.DEFECT_QUANTITY 
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'defectnum',
+                "caption":   lang.DEFECT_CODE 
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'operresp',
+                "caption":   lang.OPERATOR_RESPONSIBLE 
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'componentPartNumber',
+                "caption":   lang.COMPONENT_PART_NUMBER 
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'compvend',
+                "caption":   lang.COMPONENT_SUPPLIER
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'opdatetime',
+                "dataType" : 'date',
+                "caption":   lang.DATE_OF_OPERATION 
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'ncnumber',
+                "caption":   lang.NC_NUMBER 
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'partRev',
+                "caption":   lang.PART_REVISION 
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'workCenter',
+                "caption":   lang.WORK_CENTER 
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'isTextRevised',
+                "caption":   lang.TEXT_REVISED 
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'isAttachmentRevised',
+                "caption":   lang.ATTACHMENT_REVISED 
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'storedUid',
+                "caption":   lang.STORED_UID 
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'concatenatedUid',
+                "caption":   lang.CONCATENATED_UID 
+            }
+        ];
+        return columns;
+    }
+
+    getTraceHistoryList(params){
+        return this.dataService.getTraceHistoryList(params).then(result => result.data);
     }
 
     static factory ( dataService, $q ) {

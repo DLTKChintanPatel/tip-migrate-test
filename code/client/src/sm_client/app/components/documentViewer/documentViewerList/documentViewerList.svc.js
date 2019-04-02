@@ -1,4 +1,4 @@
-// LINT_TAG 245D516CA875728BE29B38281A25C3B88C04B0E824AF47CC30BC10F428EC8E69
+// LINT_TAG 595743A1D8E6658E76A4B185FB3F658321D8B3693926D50C3AECB489D3EFD0D5
 'use strict';
 
 class documentViewerListService {
@@ -133,16 +133,19 @@ class documentViewerListService {
             {
                 alignment: "center",
                 dataField: 'dateCreate',
+                dataType : 'date',
                 caption: lang.DATE_CREATED
             },
             {
                 alignment: "center",
                 dataField: 'dateReleased',
+                dataType : 'date',
                 caption: lang.DATE_RELEASED
             },
             {
                 alignment: "center",
                 dataField: 'docReviewDate',
+                dataType : 'date',
                 caption: lang.DOC_REVIEW_DATE
             },
             {

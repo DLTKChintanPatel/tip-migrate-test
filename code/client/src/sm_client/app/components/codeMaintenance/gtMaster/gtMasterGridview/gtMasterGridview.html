@@ -5,6 +5,11 @@
         </div>
         <div style="clear: both;"></div>
     </div>
+    <div class="row equal-margin">
+        <div class="col-sm-12 col-md-12 text-center">
+            <button class="btn btn-md  btn-primary" ng-attr-title="{{vm.vari[0].MASS_UPDATE}}" ng-disabled="vm.domain.isScreenReadOnly" ng-click="vm.openGtMassUpdateModal()">{{ vm.vari[0].MASS_UPDATE }}</button>
+        </div>
+    </div>
     <div class="row">
         <div class='col-xs-12'>
             <tipgrid 
@@ -15,4 +20,121 @@
             pagescope= "vm"></tipgrid>     
         </div>
     </div>
+
+    <!-- Mass Update Modal -->
+    <div class="modal fade" id="gtMasterMassUpdateModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+        <div class="modal-dialog" role="document" style="margin-top: 160px;">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title text-center">{{vm.vari[0].MASS_UPDATE_SCREEN}}</h5>
+                </div>
+                <div class="modal-body">
+                    <div class="row">
+                        <div class="col-md-8">
+                            <div class="col-md-4 col-sm-4">
+                                <label class="pull-right">{{ vm.vari[0].OWINING_CONTRACT }}</label>
+                            </div>
+                            <div class="col-md-8 col-sm-8 has-feedback">
+                                <input type="text" class="form-control" maxlength="130"  ng-disabled="vm.owningContractClean == true" ng-model="vm.massUpdateOwningContract"><span
+                                    ng-click="vm.openContractFind()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)"
+                                    class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div dx-check-box="{value: false}" ng-disabled="vm.domain.gtType.contractValidate == 'V'" ng-model="vm.owningContractClean"></div>
+                            <label>{{vm.vari[0].CLEAR_EXISTING}}</label>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-8">
+                            <div class="col-md-4 col-sm-4">
+                                <label class="pull-right">{{ vm.vari[0].CONTRACT_AUTH_DOCUMENT }}</label>
+                            </div>
+                            <div class="col-md-8 col-sm-8">
+                                <input type="text" class="form-control" ng-disabled="vm.contractAuthDocClean == true" maxlength="64" ng-model="vm.massUpdateContractAuthDoc">
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div dx-check-box="{value: false}" ng-model="vm.contractAuthDocClean"></div>
+                            <label>{{vm.vari[0].CLEAR_EXISTING}}</label>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-8">
+                            <div class="col-md-4 col-sm-4">
+                                <label class="pull-right">{{ vm.vari[0].DATE_OF_AUTHORIZING_DOCUMENT }}</label>
+                            </div>
+                            <div class="col-md-8 col-sm-8">
+                                <input type="date" class="form-control"  ng-disabled="vm.dateAuthDocClean == true" ng-model="vm.massUpdateContractAuthDate">
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div dx-check-box="{value: false}" ng-model="vm.dateAuthDocClean"></div>
+                            <label>{{vm.vari[0].CLEAR_EXISTING}}</label>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-8">
+                            <div class="col-md-4 col-sm-4">
+                                <label class="pull-right">{{ vm.vari[0].CUSTOMER }}</label>
+                            </div>
+                            <div class="col-md-8 col-sm-8 has-feedback">
+                                <input type="text" class="form-control" maxlength="76" ng-disabled="vm.customerClean == true" ng-model="vm.massUpdateOwningOrganization"><span
+                                    ng-click="vm.openCustomerFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)"
+                                    class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div dx-check-box="{value: false}" ng-model="vm.customerClean"></div>
+                            <label>{{vm.vari[0].CLEAR_EXISTING}}</label>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-8">
+                            <div class="col-md-4 col-sm-4">
+                                <label class="pull-right">{{ vm.vari[0].STOCK_ROOM_LOCATION }}</label>
+                            </div>
+                            <div class="col-md-8 col-sm-8 has-feedback">
+                                <input type="text" class="form-control" ng-disabled="vm.stockRoomLocationClean == true" maxlength="8" ng-model="vm.massUpdateLocation">
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div dx-check-box="{value: false}" ng-disabled="vm.domain.gtType.locValidate == 'V'" ng-model="vm.stockRoomLocationClean"></div>
+                            <label>{{vm.vari[0].CLEAR_EXISTING}}</label>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-8">
+                            <div class="col-md-4 col-sm-4">
+                                <label class="pull-right">{{ vm.vari[0].PART_NUMBER }}</label>
+                            </div>
+                            <div class="col-md-8 col-sm-8 has-feedback">
+                                <input type="text" class="form-control" maxlength="42" ng-disabled="vm.partNumClean == true" ng-model="vm.massUpdatePartNumber"><span
+                                    ng-click="vm.openPartNumberFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)"
+                                    class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div dx-check-box="{value: false}" ng-disabled="vm.domain.gtType.pnValidate" ng-model="vm.partNumClean"></div>
+                            <label>{{vm.vari[0].CLEAR_EXISTING}}</label>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-default" data-dismiss="modal" ng-attr-title="{{vm.vari[0].CANCEL}}">
+                        <div class="fixed-length" style="width: 60px;">{{vm.vari[0].CANCEL}}</div>
+                    </button>
+                    <button type="button" class="btn btn-primary" data-dismiss="modal" ng-attr-title="{{vm.vari[0].OK}}"
+                        ng-click="vm.massUpdateClickOk()">
+                        <div class="fixed-length" style="width: 30px;">{{vm.vari[0].OK}}</div>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
 </div>
+
+<tipcontractfindform lang="vm.vari[0]" pagescope="vm"></tipcontractfindform>
+<tipcustomerfindform lang="vm.vari[0]" pagescope="vm" style="z-index: 1070;"></tipcustomerfindform>
+<tippartnumberfindform lang="vm.vari[0]" pagescope="vm" ></tippartnumberfindform>

@@ -1,4 +1,4 @@
-// LINT_TAG C025547ECDE28BB67B7982E26FE3A81EF2E5CED60C8BAAD180CD23DB0F412296
+// LINT_TAG 9530A07FAD7354A566C6F82CCB84E3CF05CF93713E514B5D627CB0F3F328286E
 'use strict';
 import $log from 'hlog';
 import TraceableConfigurationController from '../traceableConfiguration.controller';
@@ -877,6 +877,18 @@ class TcDetailController extends TraceableConfigurationController {
                 let params = {
                     "serialNumber": this.stateParams.serialNum,
                     "partNumber":   this.stateParams.partNumber,
+                    "businessUnit": this.userData.businessUnit
+                };
+                let self = this;
+                this.getTcDetailData( params ).then( message => {
+                    if ( message ) {
+                        self.warningMessage = self.vari[0][message] ? self.vari[0][message] : message;
+                        angular.element( '#warningMessageTcDetail' ).modal( 'show' );
+                    }
+                } );
+            } else if ( this.stateParams.ulsn ) {
+                let params = {
+                    "ulsn":         this.stateParams.ulsn,
                     "businessUnit": this.userData.businessUnit
                 };
                 let self = this;
@@ -2595,7 +2607,7 @@ class TcDetailController extends TraceableConfigurationController {
         // this.lowerLevelMemo = "";
         // this.jumpToPage = true;
         getGridInstance(this.tcLowerLevelGridContainer).saveEditData();  //23430
-    };
+    }
 
     clickDeleteLower(){
         $log.info("clickDeleteLower");
@@ -2613,7 +2625,7 @@ class TcDetailController extends TraceableConfigurationController {
         dataGrid.deleteRow(indices[0]);
         // dataGrid.refresh();
         // dataGrid.saveEditData();
-    };
+    }
 
     setNewRowValues(e){
         $log.info("setNewRowValues");

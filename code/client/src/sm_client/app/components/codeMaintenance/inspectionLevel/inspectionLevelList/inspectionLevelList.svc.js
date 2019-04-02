@@ -30,6 +30,7 @@ class InspectionLevelListService {
             {
                 alignment: 'center',
                 dataField: 'dateRevised',
+                dataType: 'date',
                 caption: lang.DATE_REVISED
             },
 

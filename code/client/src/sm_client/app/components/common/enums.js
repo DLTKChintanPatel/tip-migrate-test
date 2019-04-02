@@ -1,4 +1,4 @@
-// LINT_TAG E18DA07FF745FF6CEFA04CE6BAB42B9C4C7AC13D83E2F6179702BB100080589E
+// LINT_TAG 44138DE63426E10B8C97D3B34AC28CE31FE0EF55927CDE05E67A5CB460D68937
 'use strict';
 
 class Enums {
@@ -148,6 +148,9 @@ class Enums {
 
         this.GT_PREVENTIVE_MAINTENANCE_GRID_CONTAINER = 'preventiveMaintenanceGridContainer';
         this.GT_PREVENTIVE_MAINTENANCE_GENERIC_NAME = 'preventiveMaintenanceList';
+
+        this.GT_MASTER_REVISION_LIST_GRID_CONTAINER = 'gtMasterRevisionHistoryListGridContainer';
+        this.GT_MASTER_REVISION_LIST_GENERIC_NAME = 'gtMasterRevisionHistoryList';
 
         //SN
         this.SN_RANGE_GRID_CONTAINER = 'snRangeGridContainer';
@@ -975,6 +978,12 @@ class Enums {
         this.DM_HEADER_PAGE_LIST_GRID_CONTAINER = "dmHeaderPageListGridContainer";
         this.DM_HEADER_PAGE_LIST_GRID_GENERIC_NAME = "dmHeaderPageListGridGenericName";
 
+        // Maintenance Details
+        this.PREVENT_DEFAULT_GRID_CONTAINER = 'preventDefaultGridContainer';
+
+        // RI Criteria constants
+        this.FAILED_CRITERIA_LIST_GRID_CONTAINER = "failedCriteriaListGridContainer";
+        this.FAILED_CRITERIA_GENERIC_NAME = "failedCriteriaGenericName";
     }
 }
 

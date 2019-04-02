@@ -1,4 +1,4 @@
-// LINT_TAG FD4D9DF5754A0029FD2D23B81E90C48EABF9FBDCFC08EA29519A8E0226F022FC
+// LINT_TAG F6CD7E48EC73DC46DB7454771FAD1AEB88E4FAA4801FDA40FE910A342F2F4935
 'use strict';
 import $log from 'hlog';
 import IpInspectController from '../ipInspect.controller';
@@ -25,9 +25,11 @@ class IpInspectResultController extends IpInspectController {
         this.messageDialogBoxService = messageDialogBoxService;
         this.fromState = this.$state.previousState.name;
         this.ipInspectResultGridContainer = this.enums.IP_RESULT_TRACEABLE_CONTAINER;
+        this.ipInspectResultNonTraceGridContainer = 'ipInspectResultNonTraceGridContainer';
         this.selectCriteriaGridContainer = 'selectCriteriaGridContainer';
         this.createNcPromptGridContainer = 'createNcPromptGridContainer';
         this.ncTypeListGridContainer = 'ncTypeListGridContainer';
+        this.traceableHistoryListGridContainer = 'traceableHistoryListGridContainer';
         this.traceableRecord = false;
         this.modalContinue = () => null;
         this.modalNo = () => null;
@@ -67,6 +69,9 @@ class IpInspectResultController extends IpInspectController {
         this.ipInspectResultgridCanEdit = false;
         this.ipInspectResultGridConfig = this.getIpInspectResultGridConfig( this.vari[0] );
         this.ipInspectResultGridData = [];
+        this.ipInspectResultNonTracegridCanEdit = false;
+        this.ipInspectResultNonTraceGridConfig = this.getIpInspectResultNonTraceGridConfig( this.vari[0] );
+        this.ipInspectResultNonTraceGridData = [];
         this.tOpen = false;
         this.tScrap = false;
         this.tNcr = false;
@@ -191,6 +196,7 @@ class IpInspectResultController extends IpInspectController {
                 this.specificCriteriaDTOList = this.inspectionData.specificCriteriaDTOList;
                 this.serialList = this.inspectionData.serialList;
                 this.ipInspectResultGridData = this.serialList;
+                this.ipInspectResultNonTraceGridData = this.inspectionData.linkedNcRecords;
                 self.allowPrintLabel = self.inspectionData.ipTypeObj.labelSn === 1 && this.domain.inspectDetails.ipRec.dateCompleted;
                 this.bindDataToScreen();
                 this.inspectorRemarksAttachSettings.attachmentGrp = self.inspectionData.ipRec.attachmentGrp;
@@ -222,7 +228,6 @@ class IpInspectResultController extends IpInspectController {
             $log.info( 'onContentReady', e );
             superOnContentReady( e );
             var dataGrid = getGridInstance( this.ipInspectResultGridContainer );
-
             var lastSelectedRow = self.ipResultTransRow;
             var keys = dataGrid.getSelectedRowKeys();
             if ( keys.length == 0 && lastSelectedRow == null ) {
@@ -236,6 +241,7 @@ class IpInspectResultController extends IpInspectController {
             } else if ( lastSelectedRow ) {
                 e.component.selectRowsByIndexes( e.component.getRowIndexByKey( lastSelectedRow ) );
             }
+            self.multipleSelected = e.component.getSelectedRowsData().length;
         };
         gridConfig.onRowClick = ( e ) => {
             $log.info( 'onRowClick', e );
@@ -248,6 +254,21 @@ class IpInspectResultController extends IpInspectController {
             self.canCreateConfig = self.canCreateConfiguration( selectedRows.selectedRowsData );
         };
 
+        return gridConfig;
+    }
+
+    getIpInspectResultNonTraceGridConfig ( lang ) {
+        let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
+        gridConfig.columns = this.ipInspectResultService.getIpResultLinkedNcGridColumns( lang );
+        gridConfig.onRowClick = ( e ) => {
+            $log.info( 'onRowClick', e );
+            if(gridDoubleClick(e)) {
+                let rowData = e.data;
+                if(rowData && rowData.ncsn) {
+                    this.$state.go("app.nonconformance.ncidentification", {ncsn : rowData.ncsn});
+                }
+            } 
+        };
         return gridConfig;
     }
 
@@ -685,8 +706,19 @@ class IpInspectResultController extends IpInspectController {
             "attachmentGrp":       0,
             "viewingDoc":          false
         };
-
+        this.traceHistoryAttachSettings = {
+            "isViewOnly":          true,
+            "moduleType":          "IP",
+            "canInsertAttachment": false,
+            "maxAttachmentSize":   0,
+            "allowProprietary":    false,
+            "canShowProprietary":  false,
+            "businessUnit":        "",
+            "attachmentGrp":       0,
+            "viewingDoc":          false
+        };
         this.setupAttachBars( this.inspectorRemarksAttachSettings );
+        this.setupAttachBars( this.traceHistoryAttachSettings );
     }
 
     doFocus () {
@@ -973,7 +1005,7 @@ class IpInspectResultController extends IpInspectController {
             let spcCritSnCount = new Map();
             let promises = [];
             for (let result of this.specificCriteriaDTOList) {
-                if (result.spcCritSn) {
+                if (result.spcCritSn && !(!result.measure && result.measure != 0)) {
                     if (!spcCritSn.includes(result.spcCritSn)) {
                         spcCritSn.push(result.spcCritSn);
                         spcCritSnCount.set(result.spcCritSn, 1);
@@ -992,7 +1024,7 @@ class IpInspectResultController extends IpInspectController {
                 let iterate = (i) => {
                     if(i < this.specificCriteriaDTOList.length) {
                         let result = this.specificCriteriaDTOList[i];
-                        if (result.spcCritSn) {
+                        if (result.spcCritSn && !(!result.measure && result.measure != 0)) {
                             let countLeft = spcCritSnCount.get(result.spcCritSn);
                             spcCritSnCount.set(result.spcCritSn, countLeft - 1);
                             this.actuallySubmitSpcData(result.spcCritSn, sessionMap.get(result.spcCritSn), result.measure, countLeft).then(() => {
@@ -2939,6 +2971,67 @@ class IpInspectResultController extends IpInspectController {
             businessUnit: this.inspectionData.ipRec.businessUnit
         };
         openStandaloneSpcPastResultsDetails(params);
+    }
+
+    openTraceableHistory(){
+        this.traceableHistoryListGridConfig = this.getTraceableHistoryListGridConfig();
+        let params = {
+            serialNumber: this.ipResultTransRow.serialNum,
+            partNumber: this.ipResultTransRow.partNumber,
+            businessUnit: this.userData.businessUnit
+        };
+        this.ipInspectResultService.getTraceHistoryList(params).then(result => {
+            if(result.message){
+                this.warningMessage = data.data.message;
+                angular.element( "#warningMess" ).modal( "show" );
+            } else {
+                this.traceableHistoryListGridData = result.ipTraceHistsList; 
+                angular.element( '#traceableHistoryModal' ).modal( 'show' );
+            }
+        });
+    }
+
+    getTraceableHistoryListGridConfig(){
+        let gridConfig = new GridController().getGridDefaultConfig();
+        gridConfig.columns = this.ipInspectResultService.getTraceHistoryGridColumns(this.vari[0]);
+        gridConfig.columnAutoWidth = true;
+        gridConfig.scrolling = {
+            "mode": "virtual"
+        };
+        gridConfig.height = 300;
+        gridConfig.onContentReady = ( e ) => {
+            $log.info( 'onContentReady', e );
+            getGridInstance( this.traceableHistoryListGridContainer ).option( 'selection.mode', 'single' );
+        };
+        gridConfig.onSelectionChanged = ( e ) => {
+            $log.info( 'onSelectionChanged', e );
+            if(e.component.getSelectedRowsData() && e.component.getSelectedRowsData()[0]){
+                this.selectTraceHistRow = e.component.getSelectedRowsData()[0];
+                this.traceHistoryAttachSettings.attachmentGrp = this.selectTraceHistRow.attachmentGrp;
+                this.getMemoText(this.selectTraceHistRow); 
+            }
+        };
+        gridConfig.onRowClick = ( e ) => {
+            $log.info( 'onRowClick', e );
+        };
+        return gridConfig;
+    }
+
+    getMemoText(row){
+        let memoParams = {
+            moduleType: "IP",
+            rStatus: "A",
+            businessUnit: this.userData.businessUnit, 
+            mtsn: row.transHistMtsn
+        }
+        this.dataService.getMemoText(memoParams).then(res => {
+            if(res.data.message){
+                this.warningMessage = res.data.message;
+                angular.element( "#warningMess" ).modal( "show" );
+            } else{
+                this.traceHistoryMemoText = res.data.text;
+            }
+        });
     }
 }
 

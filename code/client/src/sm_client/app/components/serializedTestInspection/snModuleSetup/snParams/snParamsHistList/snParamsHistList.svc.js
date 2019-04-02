@@ -1,4 +1,4 @@
-// LINT_TAG 3A8D5F2DF73D67946E444C6F3B6147D36725CA41A21DA8243FCC995DA4A86E8C
+// LINT_TAG 669C67EA138457B11345D7527E9932AF53FB120B10BBD890FD8C213BD2B7A352
 'use strict';
 
 class snParamsHistListService {
@@ -20,8 +20,8 @@ class snParamsHistListService {
             {            
                 alignment: 'center',
                 dataField: 'revisionDate',
-                caption: lang.DATE_REVISED,
-                calculateCellValue: data => this.dataService.dateToFrmtDateDetailed(data.revisionDate)
+                dataType : 'date',
+                caption: lang.DATE_REVISED
             },
             {
                 alignment: 'center',

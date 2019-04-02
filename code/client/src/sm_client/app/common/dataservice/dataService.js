@@ -1,4 +1,4 @@
-// LINT_TAG 1A004A108C3F7FA953402428469AC44AD3E67F192FB1B7B3D632EEF95664F6CA
+// LINT_TAG 5D364CE220F322EAA87070FA438E74B68DE0E3813E7A409A8802B889C9AED3D1
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -590,6 +590,10 @@ class DataService {
 
     getIpTypeHistoryList(params){
         return this.doPut('ip/getIpTypeHistoryList', params);
+    }
+
+    getTraceHistoryList(params){
+        return this.doPut('ip/getTraceHistoryList', params);
     }
 
     //Ip Type Setup Start End
@@ -1849,6 +1853,10 @@ class DataService {
 
     getCaRecord(params) {
         return this.doPut('ca/get', params);
+    }
+
+    getCorrectRecord(params, hideLoadPanel) {
+        return this.doPut('getCaRecord', params, hideLoadPanel);
     }
 
     saveCaIdentification(params) {
@@ -5946,6 +5954,10 @@ class DataService {
         return this.doPut('gt/saveAndUpdareGtStdUsed', params);
     }
 
+    massUpdateGtMaster(params) {
+        return this.doPut("massUpdateGtMaster", params);
+    }
+
     getDmDocumentHistoryList(params) {
         return this.doPut("dm/getDmDocumentHistoryList", params);
     }
@@ -6980,10 +6992,6 @@ class DataService {
         return this.doPut('dm/saveOrUpdateDmProcessReport', params);
     }
 
-    getGtToolUsePk(params){
-        return this.doPut('gt/getGtToolUsePk', params);
-    }
-
     getGtToolUse(params){
         return this.doPut('gt/getGtToolUse', params);
     }
@@ -7022,6 +7030,10 @@ class DataService {
 
     saveMultipleDmDocuments(params){
         return this.doPut('dm/createMultipleDmDocuments', params);
+    }
+
+    saveOrUpdateGTType(params){
+        return this.doPut('cm/updateSaveGtType', params);
     }
 
     static factory($q, $http, restService) {

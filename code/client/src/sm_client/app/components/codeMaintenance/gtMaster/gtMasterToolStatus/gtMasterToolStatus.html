@@ -1,7 +1,7 @@
-<div class="white-bk" style="padding:20px">
+<div role="tabpanel" class="tab-pane active" id="tab_identification">
     <div id="GTMasterIdentificationParentId" class="white-bk">
-        <tipadminuidrawer ng-show="vm.isFromGtUIConfig && vm.userData.isWebAdmin" sortable-obptions="vm.sortableOptionsNCDrawer"
-            elements-array="vm.NCDrawerView" lang="vm.vari[0]" is-visible="true"></tipadminuidrawer>
+        <tipadminuidrawer ng-show="vm.isFromGtMasterUIConfig && vm.userData.isWebAdmin" sortable-obptions="vm.sortableOptionsGTDrawer"
+            elements-array="vm.GTDrawerView" lang="vm.vari[0]" is-visible="true"></tipadminuidrawer>
         <div>
             <div class="tipitem margin-betn-divs" ui-sortable="vm.sortableOptionsCriticalView" ng-model="vm.criticalView">
                 <div ng-class="{'form-group col-xs-12 col-sm-6 col-md-4 col-lg-3': element.width == null && element.isVisible,'form-group {{element.width}}': element.width != null && element.isVisible}"  ng-repeat="element in vm.criticalView">
@@ -9,23 +9,21 @@
                 </div>
                 <div style="clear: both;"></div>
             </div>
-            <fieldset class="scheduler-border tipitem" ng-show="(vm.calibrationDueView && vm.calibrationDueView.length > 0)" ui-sortable="vm.sortableOptionsCalibrationDueView" ng-model="vm.calibrationDueView">
-                <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].CONTRACT}}">{{vm.vari[0].CONTRACT}}</legend>
+            <div class="tipitem margin-betn-divs" ui-sortable="vm.sortableOptionsCalibrationDueView" ng-model="vm.calibrationDueView">
                 <div ng-class="{'form-group col-xs-12 col-sm-6 col-md-4 col-lg-3': element.width == null && element.isVisible,'form-group {{element.width}}': element.width != null && element.isVisible}"  ng-repeat="element in vm.calibrationDueView">
                     <tipqaui element="element" lang="vm.vari[0]"></tipqaui>
                 </div>
                 <div style="clear: both;"></div>
-            </fieldset>
-            <fieldset class="scheduler-border tipitem" ng-show="(vm.commentView && vm.commentView.length > 0)" ui-sortable="vm.sortableOptionsCommentView" ng-model="vm.commentView">
-                <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].INVENTORY}}">{{vm.vari[0].INVENTORY}}</legend>
+            </div>
+            <div class="tipitem margin-betn-divs" ui-sortable="vm.sortableOptionsCommentView" ng-model="vm.commentView">
                 <div ng-class="{'form-group col-xs-12 col-sm-6 col-md-4 col-lg-3': element.width == null && element.isVisible,'form-group {{element.width}}': element.width != null && element.isVisible}"  ng-repeat="element in vm.commentView">
                     <tipqaui element="element" lang="vm.vari[0]"></tipqaui>
                 </div>
                 <div style="clear: both;"></div>
-            </fieldset>
+            </div>
         </div>
-        <div ng-include="'./app/common/html/global/validationTypeInfo.html'" ng-show="vm.isFromGtUIConfig && vm.userData.isWebAdmin"></div>
-        <div class="fixed-footer-button" ng-show="vm.isFromGtUIConfig && vm.userData.isWebAdmin">
+        <div ng-include="'./app/common/html/global/validationTypeInfo.html'" ng-show="vm.isFromGtMasterUIConfig && vm.userData.isWebAdmin"></div>
+        <div class="fixed-footer-button" ng-show="vm.isFromGtMasterUIConfig && vm.userData.isWebAdmin">
             <div class="div-display-inline">
                 <button class="btn btn-primary btn-md" type="button" name="button" ng-click="vm.saveConfiguration()">{{vm.vari[0].SAVE_CONFIGURATION}}</button>
             </div>

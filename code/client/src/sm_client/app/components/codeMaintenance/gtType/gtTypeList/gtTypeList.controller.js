@@ -1,4 +1,4 @@
-// LINT_TAG AA73F092185603AACB096D22E9B5FC19434CDB778F6EDEED0BBEEBBFD83EE663
+// LINT_TAG 95758098E333EA74A24265FC727334970933C61446884D969A4859C982DBE7C4
 'use strict';
 import $log from 'hlog';
 import gtTypeController from '../gtType.controller';
@@ -7,8 +7,8 @@ import { getGridInstance, getToolBarConfig, initGridStateStoring, gridDoubleClic
 
 
 class gtTypeListController extends gtTypeController {
-    constructor(gtTypeListService, dataService, $state, gttypedomain, $stateParams, $q, $scope, $timeout) {
-        super('gtTypeList', dataService, gttypedomain, gtTypeListService, $state, $stateParams, $q, $scope, $timeout);
+    constructor(gtTypeListService, dataService, $state, gttypedomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService) {
+        super('gtTypeList', dataService, gttypedomain, gtTypeListService, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService);
         // super.activate();
         this.dataService = dataService;
         this.scope = $scope;
@@ -21,8 +21,9 @@ class gtTypeListController extends gtTypeController {
         if ($stateParams && $stateParams.accessType) {
             this.domain.accessType = $stateParams.accessType;
         }
-        this.gttypelistGridContainer = this.enums.GT_TYPE_LIST_GRID_CONTAINER;
-        this.gttypelistGenericName = this.enums.GT_TYPE_LIST_GRID_GENERIC_NAME;
+        this.gttypeListGridData = this.domain.gttypelistGridData;
+        this.gttypelistGridContainer = 'GT_TYPE_LIST_GRID_CONTAINER';
+        this.gttypelistGenericName = 'GT_TYPE_LIST_GRID_GENERIC_NAME';
         this.gttypelistGridConfig = null;
         this.$state = $state;
         this.getGTTypeList();
@@ -39,24 +40,28 @@ class gtTypeListController extends gtTypeController {
 
     getGTTypeList(refresh) {
         //Clear domain data
-        this.gttypelistGridConfig = this.getNcTypeListGridConfigs();
+        this.gttypelistGridConfig = this.getGtTypeListGridConfigs();
         if (!this.domain.gttypelistGridData || this.domain.gttypelistGridData.length == 0 || !this.$state.previousState.name.includes("app.gttype.gttypeactivation") || refresh) {
-            this.gtTypeListService.getGTTypeList()
+            let params = {
+                businessUnit: this.userData.businessUnit,
+            };
+            this.gtTypeListService.getGTTypeList(params)
                 .then(data => {
                     $log.info('Received: ', data);
                     if (data.message) {
                         this.$state.go('error', { "data": data.message });
                     } else {
-                        //this.gttypelistGridData = data.gttypelist;
-                        this.gttypeListGridData=data.gtTypeList;
-                        this.domain.gttypelistGridData = this.gttypeListGridData;
-                        // this.domain.gtTypeNameList = data.gttypelist.map(x => x.typeCode);
-                        this.domain.firstLoad = true;
-                        this.domain.gtType = {};
-                        this.mapSource = new DevExpress.data.DataSource({
-                            store: this.domain.gttypelistGridData,
-                            paginate: false
-                        });
+                        if(data.gtTypeList && data.gtTypeList.length > 0){
+                            this.gttypeListGridData = data.gtTypeList;
+                            this.domain.gttypelistGridData = this.gttypeListGridData;
+                            // this.domain.gtTypeNameList = data.gttypelist.map(x => x.typeCode);
+                            this.domain.firstLoad = true;
+                            this.domain.gtType = {};
+                            this.mapSource = new DevExpress.data.DataSource({
+                                store: this.domain.gttypelistGridData,
+                                paginate: false
+                            });
+                        }
                     }
                 });
         }
@@ -70,7 +75,7 @@ class gtTypeListController extends gtTypeController {
         }
     }
 
-    getNcTypeListGridConfigs() {
+    getGtTypeListGridConfigs() {
         let self = this;
         let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
         gridConfig.columns = this.gtTypeListService.getGTTypeListGridColumns(this.vari[0]);
@@ -93,14 +98,15 @@ class gtTypeListController extends gtTypeController {
                 let filter = dataGrid.getCombinedFilter();
                 $log.info('filter', filter);
                 let sortOptions = dataGrid.getDataSource() ? dataGrid.getDataSource().sort() : null;
-                this.domain.currentSelectedRecord = (this.domain.gttypelistGridData && self.domain.gttypelistGridData.length > 0) ? self.domain.gttypelistGridData[0] : {};
-                let lastSelectedRow = self.domain.gtType;
+                //this.domain.currentSelectedRecord = (this.domain.gttypelistGridData && self.domain.gttypelistGridData.length > 0) ? self.domain.gttypelistGridData[0] : {};
+                let lastSelectedRow = this.domain.currentSelectedRecord;
                 let keys = dataGrid.getSelectedRowKeys();
                 if (keys.length == 0 && (lastSelectedRow == null || angular.equals(lastSelectedRow, {}))) {
                     e.component.selectRowsByIndexes(0);
                     let rowData = e.component.getSelectedRowsData(0)[0];
                     if (rowData) {
                         this.domain.currentRecordIndex = 0;
+                        this.domain.currentSelectedRecord = rowData;
                         this.domain.setGTType(rowData);
                         this.getDispositionCodes();
                         this.isGTTypeModuleViewOnly();
@@ -133,19 +139,24 @@ class gtTypeListController extends gtTypeController {
             }
         };
         gridConfig.onRowClick = (e) => {
-            $log.info('onRowClick', e);
             this.domain.setGTType(e.data);
             this.domain.currentRecordIndex = this.domain.gttypelistGridData.indexOf(e.data);    
-            this.domain.currentSelectedRecord = this.domain.gttypelistGridData[this.domain.gttypelistGridData.indexOf(this.domain.currentSelectedRecord)];
-            if (gridDoubleClick(e)) {
+            this.domain.currentSelectedRecord = this.domain.gttypelistGridData[this.domain.currentRecordIndex];
+            // standard gridDoubleClick doesn't work, as we need both single & double click.
+            // the only difference is whether or not we navigate to the new page
+            if (this.clickTimer && this.lastRowCLickedId === e.rowIndex) {
+                clearTimeout(this.clickTimer);
+                this.clickTimer = null;
+                this.lastRowCLickedId = e.rowIndex;
                 this.$state.go("app.gttype.gttypeactivation");
-                //this.getDispositionCodes().then(() => {
-                  //  this.$state.go("app.gttype.gttypeactivation.general");
-                //});
             } else {
-                setTimeout(() => { this.getDispositionCodes(); }, 400);
+                this.clickTimer = setTimeout(function () {
+                    // console.log('single'); 
+                }, 350);
             }
-        }
+            self.domain.obsoleteDis = (e.data.dmStatus == 'OBS' ? true : false || e.data.dmStatus == 'VD' ? true : false);
+            this.lastRowCLickedId = e.rowIndex;
+        };
         gridConfig.stateStoring = initGridStateStoring(self, self.gttypelistGridContainer, self.gttypelistGenericName);
         gridConfig.onToolbarPreparing = (e) => {
             getToolBarConfig(e, self, self.gttypelistGridContainer, self.gttypelistGenericName, self.gridConfigList, self.vari[0]);
@@ -168,9 +179,21 @@ class gtTypeListController extends gtTypeController {
 
     changeSelectedRow() {
         let dataGrid = getGridInstance(this.gttypelistGridContainer);
-        dataGrid.selectRows(this.domain.gtType, false);
+        dataGrid.selectRows(this.domain.currentSelectedRecord, false);
         this.getDispositionCodes();
         this.isGTTypeModuleViewOnly();
+        this.scrollToSelectedListRow(dataGrid, this.domain.currentRecordIndex);
+    }
+
+    // www.devexpress.com/Support/Center/Question/Details/T501746/dxdatagrid-how-to-scroll-to-the-selected-row-on-another-page
+    scrollToSelectedListRow(dataGrid, rowIndex) {
+        if (rowIndex >= 0) {
+            let pgSize = dataGrid.pageSize();
+            let pageIndex = Math.floor(rowIndex / pgSize);
+            if (pageIndex !== dataGrid.pageIndex()) {
+                dataGrid.pageIndex(pageIndex);
+            }
+        }
     }
 
     getDispositionCodes() {

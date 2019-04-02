@@ -1,4 +1,4 @@
-// LINT_TAG EC5B3BE2B1B42CD75665703AAC54576BF1E62F8AC0D9DF53BEDC216FFE1486C4
+// LINT_TAG 271912D41577894F0503D2CE567786B018DC709592A0B50CC921A5FA5CDEFEE4
 'use strict';
 
 class riSpecificCriteriaUsageService {
@@ -40,16 +40,19 @@ class riSpecificCriteriaUsageService {
             {
                 alignment: 'center',
                 dataField: 'dateRec',
+                dataType : 'date',
                 caption: lang.DATE_RECEIVED
             }, 
             {
                 alignment: 'center',
                 dataField: 'dateInsp',
+                dataType : 'date',
                 caption: lang.DATE_INSPECTION_STARTED
             },
                         {
                 alignment: 'center',
                 dataField: 'dateCompleted',
+                dataType : 'date',
                 caption: lang.DATE_INSPECTION_COMPLETED
             },
             {

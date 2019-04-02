@@ -1,4 +1,4 @@
-// LINT_TAG BBF8E084FE70D2C89E713572491C7AE5F815D62BC7DCF573DE995808301A5111
+// LINT_TAG B48CD3FEBD48A61694AEC916B3CC3743B61512274CF38C4B9ECA9E3311632DD1
 'use strict';
 import 'angular-ui';
 import angular from 'angular';
@@ -30,7 +30,7 @@ import dataSegmentFindForm from '../../common/dataSegmentFindForm/dataSegmentFin
 let IpInspectIdent = angular.module( 'ipinspectident', [
     'ui.router', 'dx', 'ngSanitize', 'app.common', 'grid', 'programfindform', 'loginidfindform',
     'partnumberfindform', 'commodityfindform', 'partgroupfindform', 'productgroupfindform',
-    'productsubgroupfindform', 'customerfindform', 'workorderfindform', 'workcenterfindform',
+    'productsubgroupfindform', 'customerfindform', 'workorderfindform', WorkCenterFindForm.name,
     'projectfindform', 'contractfindform', 'infodrilldownform','datasegmentfindform'
 ] )
     .config( ( $stateProvider, $urlRouterProvider )=>{

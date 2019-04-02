@@ -1,5 +1,23 @@
 <div class="container-fluid white-bk" >
     <div id="" class="white-bk" ng-if="vm.domain.locus == 'IP'">
+        <div class="row">
+            <div style="border: 1px solid #e2e0e1; padding: 10px;">
+                <div class="row">
+                    <div class="col-md-4">
+                        <div dx-check-box='{value: null, text: vm.vari[0].WAITING_INSPECTION}' ng-model="vm.domain.queryCheckBoxData.waitingInspection"
+                            class="dx-check-box-font-fix"></div>
+                    </div>
+                    <div class="col-md-4">
+                        <div dx-check-box='{value: null, text: vm.vari[0].STARTED_INSPECTION}' ng-model="vm.domain.queryCheckBoxData.startedInspection"
+                            class="dx-check-box-font-fix"></div>
+                    </div>
+                    <div class="col-md-4">
+                        <div dx-check-box='{value: null, text: vm.vari[0].COMPLETED_INSPECTION}' ng-model="vm.domain.queryCheckBoxData.completedInspection"
+                            class="dx-check-box-font-fix"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
         <div id="QueryParentId" class="white-bk">
             <tipquery lang='vm.vari[0]' pagescope='vm'></tipquery>
         </div>

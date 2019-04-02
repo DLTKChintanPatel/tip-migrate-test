@@ -1,4 +1,4 @@
-// LINT_TAG 922D7C41ECD312C14AF230ED5AD85FA51F5087DFF83948A4BC7B649BF8EBF1F7
+// LINT_TAG 1FFD8BEA373622187CE249365CC569C407F4076D7DE39F29A02943C93A19C43C
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../../../../components/components.controller';
@@ -45,14 +45,18 @@ class issuedToUpdateController extends ComponentController {
         this.activate();
         this.domain = {};
         this.domain.queryData = {};
+        this.domain.header = {};
         this.checkStockRoom(this.userData);
-        this.domain.queryData.loginId = this.userData.loginId;
-        this.domain.queryData.firstName = this.userData.firstName;
-        this.domain.queryData.lastName = this.userData.lastName;
-        this.domain.requestingEmployee = {
-            ...this.domain.queryData
-        }
+        this.domain.invalidPassword = true;
+        this.domain.header.loginId = this.userData.loginId;
+        this.domain.header.firstName = this.userData.firstName;
+        this.domain.header.lastName = this.userData.lastName;
+        this.domain.header.deptNum = this.userData.deptNum;
+        this.domain.header.workShift = this.userData.workShift;
         this.init();
+        this.domain.requestingEmployee = {
+            ...this.domain.header
+        }
     }
 
     init(){
@@ -88,9 +92,9 @@ class issuedToUpdateController extends ComponentController {
     }
 
     getRequestEmployee(){
-        if(!this.domain.queryData.loginId == null || !this.domain.queryData.loginId == ''){
+        if(!this.domain.header.loginId == null || !this.domain.header.loginId == ''){
             let params = {
-                loginId: this.domain.queryData.loginId,
+                loginId: this.domain.header.loginId,
                 businessUnit: this.userData.businessUnit
             };
 
@@ -98,25 +102,36 @@ class issuedToUpdateController extends ComponentController {
                 if(data.message){
                     this.showWarningMessage(data.message);
                 } else if( !data.loginIdList || data.loginIdList.length == 0){
-                    this.domain.queryData.loginId = '';
-                    this.domain.queryData.firstName = '';
-                    this.domain.queryData.lastName = '';
-                    this.domain.queryData.deptNum = '';
+                    this.domain.header = {};
                     this.domain.requestingEmployee = {};
+                    this.validateEmployee();
                 } else{
-                    this.domain.queryData.loginId = data.loginIdList[0].loginId;
-                    this.domain.queryData.firstName = data.loginIdList[0].firstName;
-                    this.domain.queryData.lastName = data.loginIdList[0].lastName;
-                    this.domain.queryData.deptNum = data.loginIdList[0].deptNum;
-                    this.domain.requestingEmployee = {
-                        loginId: data.loginIdList[0].loginId,
-                        firstName: data.loginIdList[0].firstName,
-                        lastName: data.loginIdList[0].lastName,
-                        deptNum: data.loginIdList[0].deptNum
+                    this.domain.requestingEmployee = data.loginIdList[0];
+                    this.domain.header = {
+                        ...this.domain.requestingEmployee
                     };
+
+                    this.validateEmployee();
+                    if(this.domain.requestingEmployee.loginId){
+                        this.promptForPassword();
+                    }
                 }
             });
-        }
+        } else {
+            this.validateEmployee();
+        } 
+    }
+
+    requestEmployeeChanged() {
+        this.domain.requestingEmployee = {};
+        this.domain.invalidPassword = true;
+        this.domain.header = {
+            ...this.domain.header,
+            firstName: '',
+            lastName: '',
+            deptNum: '',
+            workShift: ''
+        };
     }
 
     listissuetoUpdate(params) {
@@ -131,121 +146,78 @@ class issuedToUpdateController extends ComponentController {
         this.selectTool = false;
     }
 
-    queryData() {
-        $log.info('queryData');
-        let params = {
-            loginId: this.domain.queryData.loginId,
-            firstName: this.domain.queryData.firstName,
-            lastName: this.domain.queryData.lastName,
-            deptNum: this.domain.queryData.deptNum,
-            toolNum: this.domain.queryData.toolNum,
-            locateCode: this.domain.queryData.locateCode,
-            workCenter: this.domain.queryData.workCenter,
-            comments: this.domain.queryData.comments
-        };
-        this.listStockRoomLocation(params)
-            .then(data => {
-                $log.info('listStockRoomLocation: ', data);
-                if (data.message) {
-                    this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
-                    angular.element('#warningMesslistStockRoomLocationQuery').modal('show');
-                } else {
-                    this.domain.originalGridData = data.gtLocationList;
-                    this.domain.currentRecordIndex = null;
-                    this.domain.currentSelectedRecord = null;
-                    this.navToListTab();
-                }
-            });
-    }
-
-    // triggerSave() {
-    //     this.segmentScope.$broadcast('SAVE_DATA');
-    // }
-
-    /*
-    saveData() {
-        let params = {
-
-
-            toolNum: this.domain.queryData.toolNum,
-            gtype: this.domain.queryData.gtype,
-            toolNumStatus: this.domain.queryData.toolNumStatus,
-            outEmployee: this.domain.queryData.outEmployee,
-            inEmployee: this.domain.queryData.inEmployee,
-            outDate: this.domain.queryData.outDate,
-            inDate: this.domain.queryData.inDate,
-            dueDate: this.domain.queryData.dueDate,
-            toolUseInMtsn: this.domain.queryData.toolUseInMtsn,
-            toolUseOutMtsn: this.domain.queryData.comments,
-            workOrder: this.domain.queryData.workOrder,
-            outQty: this.domain.queryData.outQty,
-            outLocation: this.domain.queryData.outLocation,
-            inLocation: this.domain.queryData.inLocation,
-            outStockRoom: this.domain.queryData.outStockRoom,
-            inStockRoom: this.domain.queryData.inStockRoom,
-            project: this.domain.queryData.project,
-            deptNum: this.domain.queryData.deptNum,
-            toolUseGroup: this.domain.queryData.toolUseGroup,
-            businessUnit: this.domain.queryData.businessUnit,
-            parentToolNum: this.domain.queryData.parentToolNum,
-            factoryCode: this.domain.queryData.factoryCode,
-            programCode: this.domain.queryData.programCode,
-            contract: this.domain.queryData.contract,
-            gtStatusCode: this.domain.queryData.gtStatusCode,
-
-            workCenter: this.domain.queryData.workCenter,
-            issuedToLocation: this.domain.queryData.locateCode,
-
-        }
-        this.SaveOrUpdateIssuetoUpdate(params)
-            .then(data => {
-                $log.info('SaveOrUpdateIssuetoUpdate: ', data);
-                if (data.message) {
-                    this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
-                    angular.element('#warningMessAssetCategoryFormView').modal('show');
-                } else {
-                    // if (this.domain.newRecord == true) {
-                    //     this.domain.originalGridData.push(data.category);
-                    //     this.domain.originalGridData.push(data.categoryDesc);
-                    //     this.domain.currentRecordIndex = (this.domain.originalGridData.length - 1);
-                    // } else {
-                    //     this.domain.originalGridData[this.domain.currentRecordIndex].category = data.category;
-                    //     this.domain.originalGridData[this.domain.currentRecordIndex].categoryDesc = data.categoryDesc;
-                    // }
-                    // this.domain.currentSelectedRecord.category = data.category;
-                    // this.domain.currentSelectedRecord.categoryDesc = data.categoryDesc;
-                    // //this.domain.viewOnly = true;
-                    // this.domain.saveCancel();
-                    // this.segmentScope.$broadcast('RECORD_CHANGED');
-                    alert("successfully updated");
-                    this.domain.queryData.loginId = "";
-                    this.domain.queryData.firstName = "";
-                    this.domain.queryData.lastName = "";
-                    this.domain.queryData.deptNum = "";
-                    this.domain.queryData.toolNum = "";
-                    this.domain.queryData.locateCode = "";
-                    this.domain.queryData.workCenter = "";
-                    this.domain.queryData.comments = "";
-                }
-
-            });
-
-    }*/
-
-    saveData(){
+    saveData(warningAccepted = []){
         let params = {
             transactionList: [this.domain.queryData],
             gtType: this.userData.gtData.gtype,
             stockRoom: this.userData.gtData.stockRoom,
-            employee: this.domain.queryData.loginId,
+            employee: this.domain.header.loginId,
+            warningAccepted: warningAccepted,
             businessUnit: this.userData.businessUnit
         };
 
         this.issuedToUpdateService.saveGtIssuedToUpdate(params).then(result => {
             if(result.message){
                 this.showWarningMessage(result.message);
+            } else if(!this.objectIsEmpty(result.failsList)){
+                this.validateIssuedToUpdateServerSide(result.failsList);
             } else{
-                this.clearQuery()
+                this.clearQuery();
+            }
+        });
+    }
+
+    validateIssuedToUpdateServerSide(failsList){
+        let mapFieldToTools = {};
+        let preventList = [];
+        let preventToolList = [];
+        this.fieldLabels = {
+            locationCode: this.vari[0].LOCATION_CODE,
+            workOrder: this.vari[0].WORK_ORDER,
+            workCenter: this.vari[0].WORK_CENTER
+        };
+        for(let tool in failsList){
+            let fails = failsList[tool];
+            for(let field in fails){
+                if(fails[field] != this.enums.VALIDATION_TYPE.LOOKUP){
+                    if(!preventList.includes(field)){
+                        preventList.push(field);
+                    } 
+                    if(!preventToolList.includes(tool)){
+                        preventToolList.push(tool);
+                    }
+                    continue;
+                }
+                if(!mapFieldToTools[field]){
+                    mapFieldToTools[field] = [];
+                }
+                mapFieldToTools[field].push(tool);
+            }
+        }
+        if(preventList.length){
+            let message = this.getVariMessage('ENTER_VALID_VARIABLE');    
+            message = message.replace('%1%', preventList.map(field => this.fieldLabels[field]).join(', '));
+            this.showWarningMessage(message).then(res => angular.element('#' + preventList[0] + 'IssuedToUpdateId').focus());
+        } else if(Object.keys(mapFieldToTools).length){
+            let failsListTool = Object.keys(mapFieldToTools);
+            this.showNextWarningMessage(0, failsListTool, mapFieldToTools);
+        }
+    }
+
+    showNextWarningMessage(index, failList, mapFieldToTools, acceptedWarnings = []){
+        if(index == failList.length){
+            this.saveData(acceptedWarnings);
+            return;
+        }
+        let field = failList[index];
+        let message = this.getVariMessage('YES_NO_VARIABLE');
+        message = message.replace('%1%', this.fieldLabels[field]);
+        this.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(res => {
+            if(res == this.enums.MESSAGE_DIALOG_BOX.YES){
+                acceptedWarnings.push(field);
+                this.showNextWarningMessage(index + 1, failList, mapFieldToTools, acceptedWarnings);
+            } else{
+                angular.element('#' + field + 'IssuedToUpdateId').focus();
             }
         });
     }
@@ -257,9 +229,9 @@ class issuedToUpdateController extends ComponentController {
         };
         this.dataService.getAssetNumberList(params).then(data => {
             if (data.data.gtMasterResponseList.length == 0) {
-                this.domain.queryData.toolNum = "";
-                let warningMessage = this.vari[0].ENTER_VALID_ASSET_NUMBER;
-                this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                let message = this.vari[0].PLEASE_ENTER_A_VALID_ASSET_NUMBER_1_BEFORE_CONTINUING;
+                message = message.replace('%1%', this.domain.queryData.toolNum);
+                this.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK).then( res => this.clearQuery());
             } else{
                 this.getGtToolUse();
             }
@@ -273,11 +245,10 @@ class issuedToUpdateController extends ComponentController {
 
     loginIdFindFormGridClickOK(rowData) {
         angular.element('#loginIdQuery').modal('hide');
-        //this.domain.queryData = rowData[0];
-        this.domain.queryData.loginId = rowData[0].loginId;
-        this.domain.queryData.firstName = rowData[0].firstName;
-        this.domain.queryData.lastName = rowData[0].lastName;
-        this.domain.queryData.deptNum = rowData[0].deptNum;
+        this.domain.header = rowData[0];
+        this.domain.requestingEmployee = {
+            ...this.domain.header
+        }
     }
 
     openAssetNumberFindForm(){
@@ -297,10 +268,6 @@ class issuedToUpdateController extends ComponentController {
     assetNumberFindFormGridClickOK(rowData){
         angular.element('#assetNumberQuery').modal('hide');
         this.domain.queryData.toolNum = rowData[0].toolNum;
-        this.domain.queryData.gtype = rowData[0].gtype;
-        this.domain.queryData.businessUnit = rowData[0].businessUnit;
-        this.domain.queryData.gtMasterPk = rowData[0].gtMasterPk;
-        this.domain.queryData.location = rowData[0].location;
     }
 
     openLocationFindForm() {
@@ -310,7 +277,6 @@ class issuedToUpdateController extends ComponentController {
 
     locationFindFormGridClickOK(rowData) {
         angular.element('#locationQuery').modal('hide');
-        // this.domain.queryData = rowData[0];
         this.domain.queryData.locationCode = rowData[0].locateCode;
     }
 
@@ -360,9 +326,9 @@ class issuedToUpdateController extends ComponentController {
         if(this.domain.queryData.toolNum != null && this.domain.queryData.toolNum != ''){
             let params = {
                 toolNum: this.domain.queryData.toolNum,
-                gtype: this.domain.queryData.gtype,
+                gtype: this.userData.gtData.gtype,
                 toolNumStatus: 'O',
-                businessUnit: this.domain.queryData.businessUnit 
+                businessUnit: this.userData.businessUnit 
             }
             this.issuedToUpdateService.getGtToolUse(params).then(result => {
                 if(result.message){
@@ -370,7 +336,7 @@ class issuedToUpdateController extends ComponentController {
                 } else if(result.gtToolUse == null){
                     let message = this.vari[0].PLEASE_ENTER_A_VALID_ASSET_NUMBER_1_BEFORE_CONTINUING;
                     message = message.replace('%1%', this.domain.queryData.toolNum);
-                    this.showWarningMessage(message);
+                    this.showWarningMessage(message).then(res => this.clearQuery() );
                 } else{
                     let memoParams = {
                         moduleType: "GT",
@@ -389,6 +355,9 @@ class issuedToUpdateController extends ComponentController {
                             this.domain.queryData.workCenter = result.gtToolUse.workCenter;
                             this.domain.queryData.workOrder = result.gtToolUse.workOrder;
                             this.domain.queryData.programCode = result.gtToolUse.programCode;
+                            this.domain.queryData.custodian = result.gtToolUse.outEmployee;
+                            this.domain.queryData.gtMasterPk = result.gtMaster.gtMasterPk;
+                            this.domain.queryData.location = result.gtMaster.location;
                             this.selectTool = true;
                         }
                     });
@@ -414,6 +383,86 @@ class issuedToUpdateController extends ComponentController {
     allowCreate() {
         return this.domain.queryData.toolNum && this.domain.queryData.toolNum.length;
     }
+
+    validateEmployee(){
+        if(this.domain.gtSetup.employeeValidateTrans == 'T' && this.objectIsEmpty(this.domain.requestingEmployee)){
+            this.showWarningMessage('ENTER_VALID_LOGINID').then(res => {
+                this.invalidHeaderEmp();
+            }).catch(err => {
+                this.invalidHeaderEmp();
+            });
+        } else if(this.domain.gtSetup.employeeValidate == this.enums.VALIDATION_TYPE.OFF){
+            this.domain.invalidHeader = false;
+        } else if(this.domain.gtSetup.employeeValidate == this.enums.VALIDATION_TYPE.NULL_ALLOW && (this.domain.header.loginId == null || this.domain.header.loginId == '')){
+            this.domain.invalidHeader = false;
+        } else {
+            if(this.objectIsEmpty(this.domain.requestingEmployee)){
+                if(this.domain.gtSetup.employeeValidate != this.enums.VALIDATION_TYPE.LOOKUP){
+                    this.showWarningMessage('ENTER_VALID_LOGINID').then(res => {
+                        this.invalidHeaderEmp();
+                    }).catch(err => {
+                        this.invalidHeaderEmp();
+                    });
+                } else {
+                    this.messageDialogBoxService.show('THE_REQUESTING_EMPLOYEE_IS_NOT_A_VALID_LOGIN_ID_DO_YOU_WISH_TO_CONTINUE', 
+                        this.enums.MESSAGE_DIALOG_BOX.YESNO).then(res => {
+                            if(res == this.enums.MESSAGE_DIALOG_BOX.YES){
+                                this.domain.invalidHeader = false;
+                            } else {
+                                this.invalidHeaderEmp();
+                            }
+                        }).catch(err => {
+                            this.invalidHeaderEmp();
+                        });
+                }
+            }
+        }
+    }
+
+    invalidHeaderEmp(){
+        this.domain.invalidHeader = true;
+        this.domain.header = {};
+        this.domain.requestingEmployee = {};
+        angular.element('#loginId').focus();
+    }
+
+    promptForPassword() {
+        if (this.domain.gtSetup.employeeValidateTrans == 'T' && this.domain.gtSetup.promptPasswd == 'T' && this.userData.loginId != this.domain.requestingEmployee.loginId) {
+            angular.element("#authenticationModal").modal("show");
+        }
+    }
+
+    validatePassword(){
+        let params = {
+            loginId: this.domain.requestingEmployee.loginId,
+            password: this.domain.requestingEmployee.password
+        }
+
+        this.issuedToUpdateService.validatePassword(params).then(data => {
+            angular.element("#authenticationModal").modal("hide");
+            let warningMessage = null;
+            if(data.message) {
+                warningMessage = this.getVariMessage(data.message);
+            } else if(!data.isValid) {
+                warningMessage = this.getVariMessage("PLEASE_ENTER_A_VALID_LOGIN_PASSWORD_COMBINATION");
+            } else {
+                this.domain.invalidPassword = false;
+            }
+
+            if(warningMessage){
+                this.domain.requestingEmployee.password = null;
+                this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(response => {
+                    angular.element('#loginId').focus();
+                });
+            }
+        });
+    }
+
+    closePasswordValidationModal(){
+        angular.element("#authenticationModal").modal("hide");
+        angular.element('#loginId').focus();
+    }
+
 }
 
 export default issuedToUpdateController;

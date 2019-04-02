@@ -1,4 +1,4 @@
-// LINT_TAG 90FAC6563B461196E1CF4318196C7DAEF3F3BEECE1B263DE2D374C59650D708D
+// LINT_TAG C175AB106765C5D0239C8357A65B69371DD730DA2C5B2B8FA948E11E45205C85
 'use strict';
 import $log from 'hlog';
 
@@ -20,7 +20,7 @@ class DmProcessDomain {
         this.createNewDisable = false;
         this.saveDataDisable = true;
         this.filenameUpload = null;
-        this.screenViewOnly = true;
+        this.screenViewOnly = false;
 
         this.sessionVariables = null;
 

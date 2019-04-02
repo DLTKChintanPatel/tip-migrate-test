@@ -1,4 +1,4 @@
-// LINT_TAG DE58D199EC6A05DEF6F25860E80E14B050B987262D36373759FC542D8E6D030F
+// LINT_TAG AF9314789C6940A379BF8E79370D3C4DB4851816889BD289E33FAA72DE36D620
 'use strict';
 import $log from 'hlog';
 import RIResultController from '../RIResult.controller';
@@ -374,6 +374,16 @@ class TraceableResultController extends RIResultController {
         this.domain.modifiedRiIdentRec.riRecord.qtyOpen -= qty;
         dataGrid.repaint();
         this.domain.setFlagChange(true);
+    }
+
+    getMrbSerials () {
+        let serials = [];
+        for(let serial of this.domain.RITraceableResultData) {
+            if(serial.action == 'N' && !serial.riNcsn) {
+                serials.push(serial);
+            }
+        }
+        return serials;
     }
 
     decrementQtyBasedOnAction(action, qty) {

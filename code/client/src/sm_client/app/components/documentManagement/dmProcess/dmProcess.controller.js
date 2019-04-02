@@ -1,4 +1,4 @@
-// LINT_TAG F0C5FC7721962DAF17313948D7066D979E0669D90A9433FAAAFED3D87B37BCF5
+// LINT_TAG EA760C22CA7C4354B3FD1FD7F30E9AA2CB15446E3C7BDF49AF1BAF5B5F8AEF04
 'use strict';
 import $log from 'hlog';
 //import documentManagementController from '../documentManagement.controller';
@@ -300,7 +300,7 @@ class dmProcessController extends ComponentController {
     allowCreate(){
         let disable = true
         if( this.pwAdmin ) {
-            if(this.pwAdmin.allowDocumentCreation === "T" && !this.domain.getScreenViewOnly() && this.domain.saveDataDisable){
+            if(this.pwAdmin.allowDocumentCreation === "T" && this.userData.menuAccessMap.DMfrmDmProcess646.accessType === "E" && this.domain.saveDataDisable){
                 disable = false;
             }
         }
@@ -1386,6 +1386,7 @@ class dmProcessController extends ComponentController {
             {
                 alignment: 'center',
                 dataField: 'dateModified',
+                dataType : 'date',
                 caption: lang.DATE_REVISED,
                 allowEditing: false,
                 cssClass: 'readonly'

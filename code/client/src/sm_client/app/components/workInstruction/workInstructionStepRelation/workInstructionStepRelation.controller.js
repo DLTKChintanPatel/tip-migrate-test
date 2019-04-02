@@ -1,4 +1,4 @@
-// LINT_TAG 4513505E22393815F9E08398576EDA5B2C67EDD76FBACADD3A2BF8ACC74075E1
+// LINT_TAG B78488BB1A3A891E476A01C3E42BDE81F375EAD855B53528FE19AADF9DE0DF12
 'use strict';
 import WorkInstructionController from '../workInstruction.controller';
 import GridController from '../../grid/grid.controller';
@@ -220,6 +220,7 @@ class WorkInstructionStepRelationController extends WorkInstructionController {
                 alignment: 'center',
                 dataField: 'hostLastImportDate',
                 caption: lang.HOST_IMPORT_DATE,
+                dataType : 'date',
                 allowEditing: false,
             },
             {            

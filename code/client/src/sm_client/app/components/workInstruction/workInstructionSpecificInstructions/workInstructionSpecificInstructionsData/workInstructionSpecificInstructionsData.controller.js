@@ -1,4 +1,4 @@
-// LINT_TAG F65A9133A4D176D6EA6BEB68686FA0459074F38F4908545E0C7E5568D97DE450
+// LINT_TAG 9FCD3360D4F38E1449D99D5B7B97ADCE87372410D73438DEFC94051C3009BE8B
 'use strict';
 import WorkInstructionSpecificInstructionsController from '../workInstructionSpecificInstructions.controller';
 import GridController from '../../../grid/grid.controller';
@@ -339,10 +339,8 @@ class WorkInstructionSpecificInstructionsDataController extends WorkInstructionS
             {            
                 alignment: 'center',
                 dataField: 'dateModified',
-                caption: lang.DATE_REVISED,
-                calculateCellValue: function (data) {
-                    return self.dateToFrmtDate(data.dateModified);
-                }
+                dataType : 'date',
+                caption: lang.DATE_REVISED
             },
             {            
                 alignment: 'center',

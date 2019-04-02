@@ -96,6 +96,7 @@ class StandardDispositionListController extends StandardDispositionController {
             {            
                 alignment: 'center',
                 dataField: 'ndate',
+                dataType: 'date',
                 caption: lang.DATE_REVISED
             },
             {            

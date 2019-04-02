@@ -1,4 +1,4 @@
-// LINT_TAG 886CB877C66B372A1A43A3329770C02F3D04D158B31FDEC769F34924556095D1
+// LINT_TAG C82E90B7CC8B29E6118779CF4601DD68032B55BAE54BA1126194E5FDBD996C95
 'use strict';
 import $log from 'hlog';
 import AuditProcessController from '../auditProcess.controller';
@@ -19,8 +19,8 @@ import { openLocationFindForm } from '../../common/locationFindForm/locationFind
 import { openZoomMemoForm } from '../../common/zoomMemoForm/zoomMemoForm.controller';
 
 class AuditIdentificationController extends AuditProcessController {
-    constructor(auditIdentificationService, dataService, $state, auditprocessdomain, $stateParams, $q, $scope, $compile, $timeout, amTypeDomain) {
-        super('auditIdentification', dataService, auditprocessdomain,auditIdentificationService, $state, $stateParams, $q, $scope, $timeout);
+    constructor(auditIdentificationService, dataService, $state, auditprocessdomain, $stateParams, $q, $scope, $compile, $timeout, amTypeDomain, messageDialogBoxService) {
+        super('auditIdentification', dataService, auditprocessdomain,auditIdentificationService, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService);
         this.name = 'auditIdentification';
         this.auditParams = $stateParams.auditDTO;
         this.auditamsn = $stateParams.amsn;
@@ -92,6 +92,7 @@ class AuditIdentificationController extends AuditProcessController {
             self.auditParams = self.domain.getSelectedListRow();
             self.assignVariables();
             self.activate(self);
+            self.clearRecordChanged();
          });
 
         $scope.$on('AM_RELOAD', function(event,arg){
@@ -355,6 +356,7 @@ class AuditIdentificationController extends AuditProcessController {
 
     updateSiteCode(){
         this.dataChanged = true;
+        this.markRecordChanged();
         if(this.userData.restrictSupplier){
             this.auditIdentificationData.amRecord.siteCodeList = [];
             let supplier = this.auditIdentificationData.amRecord.supplier;
@@ -362,8 +364,7 @@ class AuditIdentificationController extends AuditProcessController {
                 this.auditIdentificationData.amRecord.siteCodeList.push(this.userData.supplierSiteCodeMap[supplier][i]);
             }
             this.auditIdentificationData.amRecord.siteCodeList.push("");
-        }
-        else{
+        } else {
             this.validateSupplierAndGetSiteCodes()
         }
     }
@@ -382,6 +383,8 @@ class AuditIdentificationController extends AuditProcessController {
                 //assign back privious site code
                 this.auditIdentificationData.amRecord.siteCode = siteCode;
             })
+        } else {
+            this.auditIdentificationData.amRecord.siteCodeList = [];
         }
 
     }
@@ -1006,6 +1009,7 @@ class AuditIdentificationController extends AuditProcessController {
             },
         ];
     }
+
     loadAuditIdentificationData(auditParams) {
         this.domain.isAuditReadOnly = ((auditParams && auditParams.isAuditViewOnly)? true : false);
         let request = {
@@ -1022,7 +1026,8 @@ class AuditIdentificationController extends AuditProcessController {
                 .then(data => {
                     $log.info('Received: ', data);
                     if (data.message && data.messageType == 'ERROR') {
-                        self.$state.go('error', { data: data.message });
+                        self.warningMessage = data.message;
+                        angular.element('#warningMess').modal('show');
                     } else if(data.message && data.messageType == 'INFO'){
                         self.warningMessage = data.message;
                         angular.element('#warningMess').modal('show');
@@ -1063,8 +1068,10 @@ class AuditIdentificationController extends AuditProcessController {
             this.bindDataToScreen(data);
         }
     }
+
     dataUpdated(){
         this.dataChanged = true;
+        this.markRecordChanged();
     }
 
     changeState(){
@@ -1108,6 +1115,7 @@ class AuditIdentificationController extends AuditProcessController {
         this.loadAndPopulateCodesInDomain();
         this.loadUILayout(data.amRecord.auditType, data.amRecord.auditTypeRev);
         this.updateViews();
+        this.clearRecordChanged();
     }
 
     assignDataToElements(data){
@@ -1136,6 +1144,7 @@ class AuditIdentificationController extends AuditProcessController {
         self = this;
         setTimeout(function(){ 
             self.dataChanged = false;
+            self.clearRecordChanged();
         }, 250);
     }
 
@@ -1438,9 +1447,9 @@ class AuditIdentificationController extends AuditProcessController {
                         this.domain.setAuditList(auditList);
                         this.domain.currentAuditRecordIndex = (this.domain.getCurrentGridResults().length);
                     }
-
+                    this.clearRecordChanged();
                 }
-            })
+            });
         }
         else{
             this.warningMessage = this.vari[0].ENTER_REQUIRED_FIELDS;
@@ -2187,6 +2196,7 @@ class AuditIdentificationController extends AuditProcessController {
                 this.updateViews();
                 this.setHeaderInfo(this.amRecord, this.parentScope);
                 this.dataChanged = false;
+                this.clearRecordChanged();
             }
         })
     }

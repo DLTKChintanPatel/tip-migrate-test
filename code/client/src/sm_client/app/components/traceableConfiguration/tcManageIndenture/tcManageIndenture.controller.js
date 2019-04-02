@@ -1,4 +1,4 @@
-// LINT_TAG 8938C0D7499FD228CE6C07BF12999E240D197EFB0948F7C184AD161A4FF2CAFD
+// LINT_TAG AB6A8D7A3307ABD2575EF0A84C9832BF43718D296FA685048D66F6A8033E5491
 'use strict';
 import $log from 'hlog';
 import TraceableConfigurationController from '../traceableConfiguration.controller';
@@ -65,13 +65,23 @@ class TcManageIndentureController extends TraceableConfigurationController {
     }
 
     removeNcNode(listData){
-        let tcIndenturedNodeListWithoutNc = [];
-        tcIndenturedNodeListWithoutNc = angular.copy(listData);
-        var filtered = tcIndenturedNodeListWithoutNc.children.filter(function(value, index, arr){
-            return value.ncnumber == null;
-        });
-        tcIndenturedNodeListWithoutNc.children = angular.copy(filtered);
-        this.nodeView.nodeViewConfig(tcIndenturedNodeListWithoutNc, this.state, true);
+        let temp = angular.copy(listData);
+        let tcIndenturedNodeListWithoutNc = this.removeNcFromChild(temp);
+        this.nodeView.nodeViewConfig(temp, this.state, true);
+    }
+
+    removeNcFromChild(nodes) {
+        if(nodes.children) {
+            var filtered = nodes.children.filter(function(value, index, arr){
+                return value.ncnumber == null;
+            });
+            nodes.children = filtered;
+            if(nodes.children) {
+                for(let i=0; i< nodes.children.length; i++) {
+                    this.removeNcFromChild(nodes.children[i]);
+                }
+            }
+        } 
     }
 
     getTreeListGridConfig(){

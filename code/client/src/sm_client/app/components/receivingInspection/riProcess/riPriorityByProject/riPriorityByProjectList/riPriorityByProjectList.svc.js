@@ -1,4 +1,4 @@
-// LINT_TAG 7A7A9B8E0E3059929BAC13C180989438BE101897631F245998FBE49255FB41D
+// LINT_TAG 55E8BFFBF4B87D2F1254F173E43A7E2F78E3D9F508387DAD496E1728C059F8FD
 'use strict';
 
 class RiPriorityByProjectListService {
@@ -26,6 +26,7 @@ class RiPriorityByProjectListService {
             {
                 alignment: 'center',
                 dataField: 'dateAdded',
+                dataType : 'date',
                 caption: lang.DATE_ADDED_TO_SYSTEM
             },
             {
@@ -41,6 +42,7 @@ class RiPriorityByProjectListService {
             {
                 alignment: 'center',
                 dataField: 'editDate',
+                dataType : 'date',
                 caption: lang.DATE_REVISED
             },
             {

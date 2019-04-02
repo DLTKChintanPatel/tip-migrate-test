@@ -1,4 +1,4 @@
-// LINT_TAG 57EE3EA81EF1267A7FD4B9580679E253BE8ACF9CE047EE01A5D0048CF7EFF277
+// LINT_TAG 87C6DDF73D19CDA032AD134AABAC9BE98B9249F9DA6E11F3BA50C23C71A1FB51
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -7,11 +7,12 @@ import { gridGetSelectedRowKeys, getGridInstance, getToolBarConfig, initGridStat
 
 
 class AuditProcessController extends ComponentController {
-    constructor(name, dataService, auditprocessdomain, auditprocessservice, $state, $stateParams, $q, $scope, $timeout) {
+    constructor(name, dataService, auditprocessdomain, auditprocessservice, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService) {
         super(name, dataService, $state, $q, $scope);
         this.domain = auditprocessdomain;
         this.auditProcessService = auditprocessservice;
         this.amTypeListGridContainer = 'amTypeListGridContainer';
+        this.messageDialogBoxService = messageDialogBoxService;
         this.dataService = dataService;
         this.Scope = $scope.vm;
         this.userData = this.dataService.getUser().getUserData();
@@ -26,6 +27,14 @@ class AuditProcessController extends ComponentController {
             self.vari = self.dataService.returnLanguage();
         });
         $log.info("this.vari", this.vari);
+
+        $scope.$on('$stateChangeStart', function (event, toState, toParams, fromState, fromParams) {
+            if (self.domain.recordChanged) {
+                event.preventDefault();
+                self.warningMessage = self.vari[0].SAVE_DATA_WARNING;
+                self.messageDialogBoxService.show(self.warningMessage, self.enums.MESSAGE_DIALOG_BOX.OK);
+            }
+        });
 
         this.isAmSchedulingDisabled = true
         if (this.userData.menuAccessMap.AMfrmAmAuditMaint384) {
@@ -137,6 +146,9 @@ class AuditProcessController extends ComponentController {
 
     canSaveOrCancelAudits() {
         let res = false;
+        if(!this.domain.recordChanged) {
+            return false;
+        }
         if (this.userData.menuAccessMap.AMfrmAmAuditMaint384 && this.userData.menuAccessMap.AMfrmAmAuditMaint384.accessType == "E") {
             if(this.domain.getAuditIdentificationParams() && !this.domain.isAuditReadOnly){
                 if (this.$state.current.name == 'app.auditprocess.auditresult') {
@@ -153,6 +165,14 @@ class AuditProcessController extends ComponentController {
         return res;
     }
 
+    markRecordChanged() {
+        this.domain.recordChanged = true;
+    }
+
+    clearRecordChanged() {
+        this.domain.recordChanged = false;
+    }
+
     canEditAudits() {
         let allowScheduling = false;
         if ((!this.userData.restrictSupplier) && this.userData.menuAccessMap.AMfrmAmAuditMaint384 && this.userData.menuAccessMap.AMfrmAmAuditMaint384.accessType == "E") {
@@ -161,25 +181,18 @@ class AuditProcessController extends ComponentController {
         return allowScheduling;
     }
 
-    allowFirst() {
-        let result = (this.domain.currentAuditRecordIndex > 0 ? true : false);
-        return result;
-    }
-
     allowPrev() {
+        if(this.domain.recordChanged) {
+            return false;
+        }
         let result = (this.domain.currentAuditRecordIndex > 0 ? true : false);
         return result;
     }
 
     allowNext() {
-        let result = false;
-        if ( this.domain.currentGridResults ) {
-            result = (this.domain.currentAuditRecordIndex < (this.domain.currentGridResults.length - 1) ? true : false);
-        } 
-        return result;
-    }
-
-    allowLast() {
+        if(this.domain.recordChanged) {
+            return false;
+        }
         let result = false;
         if ( this.domain.currentGridResults ) {
             result = (this.domain.currentAuditRecordIndex < (this.domain.currentGridResults.length - 1) ? true : false);
@@ -625,7 +638,9 @@ class AuditProcessController extends ComponentController {
         if (this.domain.getCurrentGridResults() && this.domain.getCurrentGridResults().length > 0) {
             this.setRecord(this.domain.currentGridResults[this.domain.currentAuditRecordIndex], this.Scope);
             this.scope.$broadcast('AM_RECORD_CHANGED');
+            this.clearRecordChanged();
         } else {
+            this.clearRecordChanged();
             this.$state.go('app.auditprocess.auditlist');
         }
 

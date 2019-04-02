@@ -1,8 +1,8 @@
-// LINT_TAG 73B0D1D1C85B46C2FAF000171AD1E4D252BDE4C04D3094B701BB34238A6BC9B4
+// LINT_TAG BB40542B7939795AC8B8F041FEF35B934F8384680179819C9B7636F6AD080601
 'use strict';
 import $log from 'hlog';
 import RIResultController from '../RIResult.controller'
-import GridController from '../../../grid/grid.controller';
+import GridController, { gridDoubleClick } from '../../../grid/grid.controller';
 import {
     getGridInstance,
     getToolBarConfig,
@@ -34,10 +34,6 @@ class NonTraceableResultController extends RIResultController {
                 this.$state.go('app.receivinginspection.traceableresult');
             }
         });
-        this.mapSource = new DevExpress.data.DataSource({
-            store: this.domain.RINonTraceableResultData.slice(),
-            paginate: false
-        });
         this.loadGridData();
     }
 
@@ -46,7 +42,11 @@ class NonTraceableResultController extends RIResultController {
     }
 
     loadGridData() {
-        this.domain.RINonTraceableResultData = [];
+        this.domain.RINonTraceableResultData = this.domain.modifiedRiIdentRec ? (this.domain.modifiedRiIdentRec.linkedNcRecords ? this.domain.modifiedRiIdentRec.linkedNcRecords : []) : [];
+        this.mapSource = new DevExpress.data.DataSource({
+            store: this.domain.RINonTraceableResultData,
+            paginate: false
+        });
         this.RINonTraceableResultGridConfig = this.getListGridConfig(this);
     }
 
@@ -119,9 +119,17 @@ class NonTraceableResultController extends RIResultController {
             getToolBarConfig(e, self, self.RINonTraceableResultGridContainer, self.RINonTraceableResultGenericName, self.gridConfigList, self.vari[0]);
         };
         gridConfig.onRowClick = (e) => {
-            this.domain.currentRINonTraceableResultRecord = e.data
-            this.domain.currentRINonTraceableResultIndex = this.domain.RINonTraceableResultData.indexOf(e.data);
-            this.changeSelectedRow();
+            if(gridDoubleClick(e)) {
+                let rowData = e.data;
+                if(rowData && rowData.ncsn) {
+                    this.$state.go("app.nonconformance.ncidentification", {ncsn : rowData.ncsn});
+                }
+            } else {
+                this.domain.currentRINonTraceableResultRecord = e.data
+                this.domain.currentRINonTraceableResultIndex = this.domain.RINonTraceableResultData.indexOf(e.data);
+                this.changeSelectedRow();
+            }
+
         };
 
         return gridConfig;
@@ -444,6 +452,10 @@ class NonTraceableResultController extends RIResultController {
 
     updateNewDestroyedQuantity() {
         this.updateNewQuantity('qtyDestroyed', 'qtyDestroyedChanged', 'qtyDestroyedNew');
+    }
+
+    getMrbSerials () {
+        return [];
     }
 
     updateNewQuantity(current, change, newQty) {

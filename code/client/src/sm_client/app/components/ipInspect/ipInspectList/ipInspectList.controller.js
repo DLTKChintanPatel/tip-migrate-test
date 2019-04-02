@@ -1,4 +1,4 @@
-// LINT_TAG 98C8FB3D28E5983661F075F7AFAD497550902A515AB5EFEA48E8B0A974A0E571
+// LINT_TAG 664FFF22B2E29B4CC49F9ADB4235C87055C3513C3E3F4D7B1CBCFCBCD235E90B
 'use strict';
 import $log from 'hlog';
 import IpInspectController from '../ipInspect.controller';
@@ -275,7 +275,13 @@ class IpInspectListController extends IpInspectController {
     }
 
     loadIPListGrid(params) {
+        if(!params) {
+            params = {};
+        }
         this.domain.lastQuery = params;
+        params.waitingInspection = this.domain.queryCheckBoxData.waitingInspection;
+        params.startedInspection = this.domain.queryCheckBoxData.startedInspection;
+        params.completedInspection = this.domain.queryCheckBoxData.completedInspection;
         var self = this;
         this.ipListService.queryIpList(params).then( data => {
             if ( data.message ) {

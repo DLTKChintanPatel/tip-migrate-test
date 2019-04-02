@@ -1,4 +1,4 @@
-// LINT_TAG 37D4123F23360A182CF74EF5AF2C742576E9D787B40766F3E05C9AD0EBD28A0C
+// LINT_TAG 8001D359DF81733278EF11E123CA4B9A066951B6FFC7975C44E02AC33E981F5D
 'use strict';
 import $log from 'hlog';
 
@@ -63,6 +63,7 @@ class ncCauseCorrectiveActionService {
             {
                 alignment: 'center',
                 dataField: 'dateModified',
+                dataType : 'date',
                 caption: lang.DATE_MODIFIED
             },
             {

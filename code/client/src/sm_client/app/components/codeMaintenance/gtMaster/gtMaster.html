@@ -42,46 +42,9 @@
                 </a>
             </li>
             <li role="presentation" ui-sref-active="active">
-                <a id="tab_3" ng-attr-title="{{vm.vari[0].REVISION_HISTORY}}" class="inner_tab wrap-lablel" ui-sref="app.gtmaster.gtmasterrevisionhistory"
+                <a id="tab_11" ng-attr-title="{{vm.vari[0].IDENTIFICATION }}" class="inner_tab wrap-lablel" ui-sref="app.gtmaster.gtmasteridentification"
                     aria-controls="tab_disposition" role="tab">
-                    {{vm.vari[0].REVISION_HISTORY}}
-                </a>
-            </li>
-            <li role="presentation" ui-sref-active="active">
-                <a id="tab_4" ng-attr-title="{{vm.vari[0].TOOL_USAGE}}" class="inner_tab wrap-lablel" ui-sref="app.gtmaster.gtmastertoolusage"
-                    aria-controls="tab_disposition" role="tab">
-                    {{vm.vari[0].TOOL_USAGE}}
-                </a>
-            </li>
-
-            <li role="presentation" ui-sref-active="active">
-                <a id="tab_5" ng-attr-title="{{vm.vari[0].ASSET_STATUS}}" class="inner_tab wrap-lablel" ui-sref="app.gtmaster.gtmastertoolstatus"
-                    aria-controls="tab_disposition" role="tab">
-                    {{vm.vari[0].ASSET_STATUS}}
-                </a>
-            </li>
-            <li role="presentation" ui-sref-active="active">
-                <a id="tab_6" ng-attr-title="{{vm.vari[0].PREVENTIVE_MAINTENANCE }}" class="inner_tab wrap-lablel"
-                    ui-sref="app.gtmaster.gtmasterpreventivemaintenance" aria-controls="tab_disposition" role="tab">
-                    {{vm.vari[0].PREVENTIVE_MAINTENANCE }}
-                </a>
-            </li>
-            <li role="presentation" ui-sref-active="active">
-                <a id="tab_7" ng-attr-title="{{vm.vari[0].STANDARD_TOOL_NUMBER_RELATION }}" class="inner_tab wrap-lablel"
-                    ui-sref="app.gtmaster.gtmasterstandardtoolnumberrelation" aria-controls="tab_disposition" role="tab">
-                    {{vm.vari[0].STANDARD_TOOL_NUMBER_RELATION }}
-                </a>
-            </li>
-            <li role="presentation" ui-sref-active="active">
-                <a id="tab_8" ng-attr-title="{{vm.vari[0].CALIBRATION_INSTPECTION}}" class="inner_tab wrap-lablel"
-                    ui-sref="app.gtmaster.gtmastercalibration" aria-controls="tab_disposition" role="tab">
-                    {{vm.vari[0].CALIBRATION_INSTPECTION}}
-                </a>
-            </li>
-            <li role="presentation" ui-sref-active="active">
-                <a id="tab_9" ng-attr-title="{{vm.vari[0].TEST_STATION }}" class="inner_tab wrap-lablel" ui-sref="app.gtmaster.gtmasterteststation"
-                    aria-controls="tab_disposition" role="tab">
-                    {{vm.vari[0].TEST_STATION }}
+                    {{vm.vari[0].IDENTIFICATION}}
                 </a>
             </li>
             <li role="presentation" ui-sref-active="active" ng-if="vm.userData.gtData.gtTypeObj.maintScreen == 0">
@@ -91,9 +54,51 @@
                 </a>
             </li>
             <li role="presentation" ui-sref-active="active">
-                <a id="tab_11" ng-attr-title="{{vm.vari[0].IDENTIFICATION }}" class="inner_tab wrap-lablel" ui-sref="app.gtmaster.gtmasteridentification"
+                <a id="tab_9" ng-attr-title="{{vm.vari[0].TEST_STATION }}" class="inner_tab wrap-lablel" ui-sref="app.gtmaster.gtmasterteststation"
                     aria-controls="tab_disposition" role="tab">
-                    {{vm.vari[0].IDENTIFICATION}}
+                    {{vm.vari[0].TEST_STATION }}
+                </a>
+            </li>
+            <li role="presentation" ui-sref-active="active">
+                <a id="tab_8" ng-attr-title="{{vm.vari[0].CALIBRATION_INSTPECTION}}" class="inner_tab wrap-lablel"
+                    ui-sref="app.gtmaster.gtmastercalibration" aria-controls="tab_disposition" role="tab">
+                    {{vm.vari[0].CALIBRATION_INSTPECTION}}
+                </a>
+            </li>
+            <li role="presentation" ui-sref-active="active">
+                <a id="tab_7" ng-attr-title="{{vm.vari[0].STANDARD_TOOL_NUMBER_RELATION }}" class="inner_tab wrap-lablel"
+                    ui-sref="app.gtmaster.gtmasterstandardtoolnumberrelation" aria-controls="tab_disposition" role="tab">
+                    {{vm.vari[0].STANDARD_TOOL_NUMBER_RELATION }}
+                </a>
+            </li>
+            <li role="presentation" ui-sref-active="active">
+                <a id="tab_6" ng-attr-title="{{vm.vari[0].PREVENTIVE_MAINTENANCE }}" class="inner_tab wrap-lablel"
+                    ui-sref="app.gtmaster.gtmasterpreventivemaintenance" aria-controls="tab_disposition" role="tab">
+                    {{vm.vari[0].PREVENTIVE_MAINTENANCE }}
+                </a>
+            </li>
+            <li role="presentation" ui-sref-active="active">
+                <a id="tab_5" ng-attr-title="{{vm.vari[0].ASSET_STATUS}}" class="inner_tab wrap-lablel" ui-sref="app.gtmaster.gtmastertoolstatus"
+                    aria-controls="tab_disposition" role="tab">
+                    {{vm.vari[0].ASSET_STATUS}}
+                </a>
+            </li>
+            <li role="presentation" ui-sref-active="active">
+                <a id="tab_4" ng-attr-title="{{vm.vari[0].ASSET_USAGE}}" class="inner_tab wrap-lablel" ui-sref="app.gtmaster.gtmastertoolusage"
+                    aria-controls="tab_disposition" role="tab">
+                    {{vm.vari[0].ASSET_USAGE}}
+                </a>
+            </li>
+            <li role="presentation" ui-sref-active="active">
+                <a id="tab_1" ng-attr-title="{{vm.vari[0].VIEW_TOOL_TRANSACTIONS}}" class="inner_tab wrap-lablel" ui-sref="app.gtmaster.gtmasterviewtransaction"
+                    aria-controls="tab_disposition" role="tab">
+                    {{vm.vari[0].VIEW_TOOL_TRANSACTIONS}}
+                </a>
+            </li>
+            <li role="presentation" ui-sref-active="active">
+                <a id="tab_3" ng-attr-title="{{vm.vari[0].REVISION_HISTORY}}" class="inner_tab wrap-lablel" ui-sref="app.gtmaster.gtmasterrevisionhistory"
+                    aria-controls="tab_disposition" role="tab">
+                    {{vm.vari[0].REVISION_HISTORY}}
                 </a>
             </li>
         </ul>

@@ -1,4 +1,4 @@
-// LINT_TAG 183675F7D01E8C51DD16A22F062D70BD8460FF06DD3839A103B588B00C7FB9EB
+// LINT_TAG 8A1BFF12C11014ED4F6A4033CA97A854C739F8B111AEA1E798F6DE8ABFE86D40
 'use strict';
 
 class RevisionHistoryService {
@@ -15,11 +15,8 @@ class RevisionHistoryService {
             {
                 alignment: 'center',
                 dataField: 'revisionDate',
-                caption: lang.DATE_REVISED,
-                calculateCellValue: (data) => {
-                    let cellValue = (data) ? this.dateToFrmtDateDetailed(data.revisionDate) : '';
-                    return cellValue;
-                },
+                dataType : 'date',
+                caption: lang.DATE_REVISED
             },
             {
                 alignment: 'center',

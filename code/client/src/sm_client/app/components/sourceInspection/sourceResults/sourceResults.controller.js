@@ -1,4 +1,4 @@
-// LINT_TAG 4AF3A4ED070FACD0E341AF05605B91F5D65427E3CEE49791FC32592B533A44EE
+// LINT_TAG D4ACC2DAAD69134FB8D8CEF3CFF34437F4AA2FFB7BB55F4BE1CD1C4A680E80D
 'use strict';
 import $log from 'hlog';
 import moment from 'moment';
@@ -2414,7 +2414,7 @@ class SourceResultsController extends SourceInspectionController {
         let selected = this.domain.getResultData();
         let params = {
             "supplier": selected.supplier,
-            "siteCode": selected.riRecord.siteCode,
+            "siteCode": selected.riRecord ? selected.riRecord.siteCode : null,
             "businessUnit": selected.businessUnit
         }
         this.dataService.getSupplierDefaultContacts(params).then(data =>{

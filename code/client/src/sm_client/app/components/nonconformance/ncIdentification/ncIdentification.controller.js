@@ -1,4 +1,4 @@
-// LINT_TAG 9DA5971CB6FA347C913E89144F062BB68281550756DA1F73C41A127D60F272E9
+// LINT_TAG ABCA9AEAB503614D7814DD2D88501526D7D1C5B983E1329FF0742C66012AFEC4
 'use strict';
 import $log from 'hlog';
 import { openAlternatePartFindForm } from '../../common/alternatePartFindForm/alternatePartFindForm.controller';
@@ -278,7 +278,7 @@ class NcIdentificationController extends NonconformanceController {
                 this.ncRecord.stepOrderSub = this.domain.sfeOperation.woOperationStepRecord.stepOrderSub;
                 this.getWorkOrder();
                 if (this.isSfeLinkedSerializedNc()) {
-                    this.handleLinkedSerializedAssignment();
+                    this.handleLinkedSerializedAssignment(true);
                 }
             } else if(this.dataService.childNcCreating){
                 // Creating new Child NC from Disposition and Discrepancy
@@ -342,8 +342,8 @@ class NcIdentificationController extends NonconformanceController {
         return this.domain.isShopFloorNc && this.domain.sfeWorkOrder && this.domain.sfeWorkOrder.traceBySerialNumber == 'T';
     }
 
-    handleLinkedSerializedAssignment() {
-        if (this.ncType.autoAllocateWoSn == "F") {
+    handleLinkedSerializedAssignment(forceUseWoSerial) {    //Always use work order serials if NC is created from SFE
+        if (this.ncType.autoAllocateWoSn == "F" || forceUseWoSerial) {
             this.openAllocateDeallocateWorkOrderModal(this.ncRecord.workOrder, false);
         }
     }
@@ -475,7 +475,7 @@ class NcIdentificationController extends NonconformanceController {
             });
             if (this.domain.isNcCreating && !this.serialsAlreadyAssigned) {
                 if (this.isSfeLinkedSerializedNc()) {
-                    this.handleLinkedSerializedAssignment();
+                    this.handleLinkedSerializedAssignment(true);
                 } else {
                     this.popUpTracebilityModal();
                 }
