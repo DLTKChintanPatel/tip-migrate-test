@@ -21,6 +21,7 @@
 			<div style="float: right;" ng-if="vm.element.typeCodeSetup" ng-include="'./app/common/html/global/validationSetup.html'"></div>
 			<input id="{{vm.element.id}}" type="text" ng-click="vm.element.ngClickEvent(vm.element)" maxlength="{{vm.element.maxlength}}" ng-model="vm.element.dataSource[vm.element.bindValue]" class="form-control {{vm.element.cssClass}}" ng-class="{'required-field': vm.element.drawRedBorder}" capitalize="true" ng-change="vm.element.ngChangeEvent()" ng-blur="vm.element.ngBlurEvent()" ng-readonly="vm.element.isReadOnly" ng-enter="vm.element.ngEnterEvent()"/>
 			<span ng-hide="!vm.element.isDrilldown" ng-click="vm.element.drilldownClickEvent()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="glyphicon glyphicon-info-sign"></i></span>
+			<span ng-hide="!vm.element.isDownload" ng-click="vm.element.ngDownloadEvent()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="glyphicon glyphicon-download-alt"></i></span>
 			<span ng-hide="!vm.element.canDelete" class="form-control-feedback glyphicon glyphicon-remove" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" ng-click="vm.element.deleteClickEvent(vm.element)"></span>
 		</div>
 	</div>
@@ -32,6 +33,7 @@
 			<div style="float: right;" ng-if="vm.element.typeCodeSetup" ng-include="'./app/common/html/global/validationSetup.html'"></div>
 			<input id="{{vm.element.id}}" type="text" ng-click="vm.element.ngClickEvent(vm.element)" maxlength="{{vm.element.maxlength}}" ng-model="vm.element.dataSource[vm.element.bindValue]" class="form-control {{vm.element.cssClass}}" ng-class="{'required-field': vm.element.drawRedBorder}" ng-change="vm.element.ngChangeEvent()" ng-blur="vm.element.ngBlurEvent()" ng-readonly="vm.element.isReadOnly" ng-enter="vm.element.ngEnterEvent()"/>
 			<span ng-hide="!vm.element.isDrilldown" ng-click="vm.element.drilldownClickEvent()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="glyphicon glyphicon-info-sign"></i></span>
+			<span ng-hide="!vm.element.isDownload" ng-click="vm.element.ngDownloadEvent()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="glyphicon glyphicon-download-alt"></i></span>
 			<span ng-hide="!vm.element.canDelete" class="form-control-feedback glyphicon glyphicon-remove" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" ng-click="vm.element.deleteClickEvent(vm.element)"></span>
 		</div>
 	</div>
@@ -42,6 +44,7 @@
 			<label>{{vm.lang[vm.element.displayLabelID] || vm.element.label}}</label><span ng-show="vm.element.isRequired" class="required">*</span>
 			<div style="float: right;" ng-if="vm.element.typeCodeSetup" ng-include="'./app/common/html/global/validationSetup.html'"></div>
 			<input id="{{vm.element.id}}" type="text" ng-click="vm.element.ngClickEvent(vm.element)" maxlength="{{vm.element.maxlength}}" ng-model="vm.element.dataSource[vm.element.bindValue]" class="form-control {{vm.element.cssClass}}" ng-class="{'required-field': vm.element.drawRedBorder}" ng-change="vm.element.ngChangeEvent()" ng-blur="vm.element.ngBlurEvent()" ng-readonly="vm.element.isReadOnly" ng-enter="vm.element.ngEnterEvent()"/>
+			<span ng-hide="!vm.element.isDownload" ng-click="vm.element.ngDownloadEvent()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="glyphicon glyphicon-download-alt"></i></span>
 			<span ng-hide="!vm.element.isDrilldown" ng-click="vm.element.drilldownClickEvent()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="glyphicon glyphicon-info-sign"></i></span>
 		</div>
 	</div>

@@ -1,4 +1,4 @@
-// LINT_TAG 95C21D9B50232E5375830529DF0CE7D909D0D0868E6C2B4EE70C712F6F2802C9
+// LINT_TAG 93249070B238F744E3FF7CE2251ED3082E75A81A8AE210437DD63F2D353665C4
 'use strict';
 import $log from 'hlog';
 //import dmProcessController from '../../dmProcess.controller';
@@ -1840,10 +1840,12 @@ class DmParentDocumentController extends dmEvaluationController {
                 elementType: "input",
                 displayLabelID: "PRIMARY_DOCUMENT",
                 isVisible: true,
-                isReadOnly: false,
+                isReadOnly: true,
                 dataSourceName: "domain.dmData.dmRecord",
                 ngChangeEventName: "dataUpdated",
                 bindValue: "filename",
+                ngDownloadEventName: "clickDownload",
+                isDownload: true,
                 isLockIconVisible: false,
                 isRequiredIconVisible: false,
                 isLookupIconVisible: false,
