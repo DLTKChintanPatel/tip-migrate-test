@@ -3077,6 +3077,12 @@ class AppController extends ComponentController {
                                         "name": lang.ASSET_TRANSACTION,
                                         "url": "app.assettransaction.assettransactiongridview",// app.gageandtool.gtprocess app.gageandtool.gtprocess
                                         "accessType": this.userData.gtData.gtAccessMap.GTfrmViewToolGTTransactions233 ? this.userData.gtData.gtAccessMap.GTfrmViewToolGTTransactions233.accessType : "N"
+                                    },
+                                    {
+                                        "isVisible": this.userCanViewPageForGt('GTfrmGageRRAnalysis231'),
+                                        "name": lang.GAGE_R_R_ANALYSIS,
+                                        "url": "app.gagerranalysis.gagerranalysisquery",
+                                        "accessType": this.userData.gtData.gtAccessMap.GTfrmGageRRAnalysis231 ? this.userData.gtData.gtAccessMap.GTfrmGageRRAnalysis231.accessType : "N"
                                     }
                                 ]
                             }
