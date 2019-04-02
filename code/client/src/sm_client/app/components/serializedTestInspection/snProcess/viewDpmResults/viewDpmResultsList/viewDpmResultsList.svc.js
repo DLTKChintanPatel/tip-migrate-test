@@ -27,8 +27,7 @@ class viewDpmResultsListService {
             {            
                 alignment: 'center',
                 dataField: 'calcDate',
-                dataType : 'date',
-                caption: lang.CALCULATION_DATE,
+                caption: lang.DATE_CALCULATED,
             },
             {            
                 alignment: 'center',
@@ -64,16 +63,16 @@ class viewDpmResultsListService {
                 dataField: 'businessUnit',
                 caption: lang.BUSINESS_UNIT
             },
-            {            
-                alignment: 'center',
-                dataField: 'proprietary',
-                caption: lang.PROPRIETARY
-            },
-            {            
-                alignment: 'center',
-                dataField: 'countryCode',
-                caption: lang.COUNTRY_CODE
-            }
+            // {            
+            //     alignment: 'center',
+            //     dataField: 'proprietary',
+            //     caption: lang.PROPRIETARY
+            // },
+            // {            
+            //     alignment: 'center',
+            //     dataField: 'countryCode',
+            //     caption: lang.COUNTRY_CODE
+            // }
         ];
         return columns;
     }

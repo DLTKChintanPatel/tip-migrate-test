@@ -1431,7 +1431,12 @@ class TcDetailController extends TraceableConfigurationController {
         if ( this.snPwadmin.forcePwOnDeviceAppr == "T" ) {
             angular.element( "#forcePasswordModal" ).modal( "show" );
         } else {
-            this.$state.go( 'app.shopfloorexecution.sfetraceableconfiguration.sfedeviceapproval' );
+            if(this.$state.current.name.includes("sfetraceableconfiguration")){
+                this.$state.go( 'app.shopfloorexecution.sfetraceableconfiguration.sfedeviceapproval' );
+            }
+            else{
+                this.$state.go('app.traceableconfiguration.deviceapproval');
+            }
         }
     }
 
@@ -1453,7 +1458,12 @@ class TcDetailController extends TraceableConfigurationController {
                     angular.element( "#warningMessageTcDetail" ).modal( "show" );
                 } else {
                     angular.element( "#forcePasswordModal" ).modal( "hide" );
-                    this.$state.go( 'app.shopfloorexecution.sfetraceableconfiguration.sfedeviceapproval' );
+                    if(this.$state.current.name.includes("sfetraceableconfiguration")){
+                        this.$state.go( 'app.shopfloorexecution.sfetraceableconfiguration.sfedeviceapproval' );
+                    }
+                    else{
+                        this.$state.go('app.traceableconfiguration.deviceapproval');
+                    }
                 }
             } );
         } else {

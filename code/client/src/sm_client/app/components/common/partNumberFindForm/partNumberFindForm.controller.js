@@ -277,8 +277,10 @@ export function openPartNumberFindForm ( pageScope, selectionModeSingle ) {
         } 
 
         // console.log(parentScope.getMultiPartObjectFromThis(fieldName));
-    } else {
+    } 
+    else {
             angular.element( '#partNumberQuery' ).modal( 'hide' );
+            angular.element("#partNumberQueryPrevent").modal('show');
         }
 }
 
