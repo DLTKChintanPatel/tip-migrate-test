@@ -1,4 +1,4 @@
-// LINT_TAG 695272F7521E41ACDB3E373B695CD43F6A3835F3B1720913BE5D08762B120811
+// LINT_TAG A401DD12D4C4D894703C259B2AC925DC1BEFBC2BD56440DA4DA5E3662F914BE4
 'use strict';
 import $log from 'hlog';
 import SpecificCriteriaController from '../riSpecificCriteria.controller';
@@ -898,6 +898,8 @@ class SpecificCriteriaDetailController extends SpecificCriteriaController {
         gridConfig.columns = this.riSpecificCriteriaDetailService.getListGridColumns( this.vari[0] );
         gridConfig.height = 300;
         gridConfig.pageSize = 10;
+        gridConfig.columnAutoWidth = true;
+        gridConfig.wordWrapEnabled = true;
         gridConfig.bindingOptions = {
             'dataSource':            'vm.results',
             'editing.allowUpdating': 'vm.gridcanedit',

@@ -1,4 +1,4 @@
-// LINT_TAG 71ACB2354FBBCB28F1CB85843EBAD0A9A54A1B689D795BFC648592BFE177957E
+// LINT_TAG 96893604A170C7CB11D4B9BDD81CD2D88ED85073FA312916A3D19C13966BC364
 'use strict';
 import $log from 'hlog';
 import SourceInspectionController from '../sourceInspection.controller';
@@ -335,7 +335,7 @@ class SourceIdentificationController extends SourceInspectionController {
             "serials":  this.serialsList
         };
 
-        this.siResultData = this.sourceIdentificationService.getInitiatedCritData( params )
+        this.sourceIdentificationService.getInitiatedCritData( params )
             .then( data => {
                 $log.info( 'Received Selected Row Data: ', data );
                 if ( data.message ) {
