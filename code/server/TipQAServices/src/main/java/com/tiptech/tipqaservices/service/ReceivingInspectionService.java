@@ -1,4 +1,4 @@
-// LINT_TAG 6F58B2F634D9F0A3C35457749EE3539B50243C1B46CD92E53EF6856904FB3C47
+// LINT_TAG 16D5C143C4DC13978E832D2DC68228EAF9CA89A17E45AFD93BD86EED4AD902D5
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -4124,11 +4124,12 @@ public class ReceivingInspectionService {
 
         RiSetup riSetup = riSetupDAO.getSiConfig(session, req.getBusinessUnit());
 
-        RiRecord existRecord = receivingDAO.getRiRecord(session, req.getBusinessUnit(), req.getRisn(), null);
+//        RiRecord existRecord = receivingDAO.getRiRecord(session, req.getBusinessUnit(), req.getRisn(), null);
         RiRecord riRecord = req.getRiRecord();
-        if(riRecord.getAttachmentGrp() == 0) {
-            riRecord.setAttachmentGrp(existRecord.getAttachmentGrp());
-        }
+//        if(riRecord.getAttachmentGrp() == 0) {
+//            riRecord.setAttachmentGrp(existRecord.getAttachmentGrp());
+//        }
+        riRecord.setAttachmentGrp(req.getRiRecord().getAttachmentGrp());
 
         String businessUnit = req.getBusinessUnit();
         GBusinessUnit gBusinessUnit = businessUnitDao.getGBusinessUnit(businessUnit, session);
@@ -4158,7 +4159,7 @@ public class ReceivingInspectionService {
 
         // save memo, if needed
         if(req.isInspectorMemoChanged()) {
-            long mtsn = memosDAO.updateMemo(session, "RI", req.getInspectorMemoText(), businessUnit, riRecord.getLotResultMtsn());
+            long mtsn = memosDAO.updateMemo(session, "RI", req.getInspectorMemoText(), businessUnit, !isNull(riRecord.getLotResultMtsn()) ? riRecord.getLotResultMtsn() : 0);
             riRecord.setLotResultMtsn(mtsn);
         }
 

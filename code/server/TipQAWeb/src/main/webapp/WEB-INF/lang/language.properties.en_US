@@ -7133,7 +7133,9 @@ DATE_PM_COMPLETED = Date PM Completed
 PM_COMPLETED =  PM Complete
 MAINTENANCE_DETAILS = Maintenance Details
 STANDARD_COMMENT = Standard Comment
-
+ASSET_TRANSACTION_IS_NOT_ALLOWED_IN_THIS_SCREEN = From this screen you cannot select any asset status used to perform an transaction
+DATE_NEXT_CALIBRATION_IS_REQUIRED = A Date Next Calibration Due is required when a Recalculate Asset Status is used
+RE_CALC_CALIBRATION_IS_REQUIRED = A Recalculate Calibration Status Date is required when a Recalculate Asset Status is used
 STATUS_REVISED_BY = Status Revised By
 DATE_STATUS_REVISED = Date Status Revised
 TOOL_LIMITATION_CODE = Tool Limitation Code
@@ -9571,4 +9573,9 @@ ENTER_PREVENTIVE_MAINTENANCE_TYPE = Please enter a Preventive Maintenance Type b
 PLEASE_ENTER_VALID_GT_TYPE = Please Enter a Valid GT Type
 TRACEABLE_HISTORY = Traceable History
 BUYOFF_NC_LINE = Buyoff NC Line
+
+CLEAR_EXISTING = Clear ExistingENTER_PREVENTIVE_MAINTENANCE_TYPE = Please enter a Preventive Maintenance Type before continuing
+PLEASE_ENTER_VALID_GT_TYPE = Please Enter a Valid GT Type
+DUPLICATE_GT_TYPE = Duplicate GT Type
+DUPLICATE_GT_TYPE_USE_HISTORY = Duplicate GT Type use history?
 ASSET_USAGE = Asset Usage
