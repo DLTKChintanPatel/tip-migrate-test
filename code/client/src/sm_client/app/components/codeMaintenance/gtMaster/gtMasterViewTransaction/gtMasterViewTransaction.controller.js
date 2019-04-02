@@ -14,41 +14,17 @@ class GtMasterViewTransactionController extends GTMasterController {
         this.fromState = $stateParams.fromState;
         this.gtMasterViewTransactionService = gtMasterViewTransactionService;
         this.parentScope = $scope.$parent.$parent.vm;
-        //this.gtMasterViewTransactionService = assettransactionservice;
-        this.domain = gtmasterviewtransactiondomain;
-        this.routingListGridData = []
+        this.domain = gtmasterdomain;
+        if(this.domain.currentSelectedRecord){
+            this.viewTransactionListGridData = this.domain.viewTransactionListGridData;
+        }else {
+            this.viewTransactionListGridData = [];
+        }
 
         this.gridListContainer = this.enums.GT_ASSET_TRANS_GRID_CONTAINER;
         this.gridListGenericName = this.enums.GT_ASSET_TRANS_GENERIC_NAME;
         this.gridListConfig = this.getListGridConfigs(this);
 
-        this.queryArg = {
-            queryType: 'GT_AT',
-            accessName: '',
-            useDefault: false,
-            loadFunction: this.loadGTAssetTransData,
-            autoLoad: true,
-            ctx: this
-        };
-
-        let self = this;
-
-        $scope.$on('RECORD_CHANGED', function () {
-            self.updateGridRow();
-        });
-        $scope.$on('DELETE_DATA', function () {
-            self.updateGridRow();
-        });
-
-        $scope.$on('SEND_QB_PREP', function (event, arg) {
-            $log.info("Broadcast for prep_querybuilder");
-            $scope.$broadcast("PREP_QUERYBUILDER", self.queryArg);
-        });
-    }
-
-    updateGridRow() {
-        let dataGrid = getGridInstance(this.gridListContainer);
-        dataGrid.selectRows(this.currentSelectedRecord, false);
     }
 
     getListGridConfigs(self) {
@@ -62,22 +38,22 @@ class GtMasterViewTransactionController extends GTMasterController {
         gridConfig.onContentReady = (e) => {
             $log.info('onContentReady', e);
             var keys = e.component.getSelectedRowKeys();
-            if (self.routingListGridData.length > 0) {
+            if (self.viewTransactionListGridData.length > 0) {
                 if (keys.length == 0 && self.currentSelectedRecord == null) {
                     e.component.selectRowsByIndexes(0);
                     self.currentRecordIndex = 0;
-                    self.currentSelectedRecord = (self.routingListGridData && self.routingListGridData.length > 0) ? self.routingListGridData[0] : {};
+                    self.currentSelectedRecord = (self.viewTransactionListGridData && self.viewTransactionListGridData.length > 0) ? self.viewTransactionListGridData[0] : {};
                 } else {
-                    e.component.selectRowsByIndexes(self.routingListGridData.indexOf(self.currentSelectedRecord));
-                    self.currentRecordIndex = self.routingListGridData.indexOf(self.currentSelectedRecord);
-                    self.currentSelectedRecord = self.routingListGridData[self.routingListGridData.indexOf(self.currentSelectedRecord)];
+                    e.component.selectRowsByIndexes(self.viewTransactionListGridData.indexOf(self.currentSelectedRecord));
+                    self.currentRecordIndex = self.viewTransactionListGridData.indexOf(self.currentSelectedRecord);
+                    self.currentSelectedRecord = self.viewTransactionListGridData[self.viewTransactionListGridData.indexOf(self.currentSelectedRecord)];
                 }
             }
         };
         gridConfig.onSelectionChanged = (e) => {
             $log.info('onSelectionChanged', e);
-            self.currentRecordIndex = self.routingListGridData.indexOf(e.selectedRowsData[0]);
-            self.currentSelectedRecord = self.routingListGridData[self.routingListGridData.indexOf(e.selectedRowsData[0])];
+            self.currentRecordIndex = self.viewTransactionListGridData.indexOf(e.selectedRowsData[0]);
+            self.currentSelectedRecord = self.viewTransactionListGridData[self.viewTransactionListGridData.indexOf(e.selectedRowsData[0])];
         };
         gridConfig.onRowClick = (e) => {
             $log.info('onRowClick', e);
@@ -85,7 +61,7 @@ class GtMasterViewTransactionController extends GTMasterController {
                 self.navToFormViewTab();
             } else {
                 this.currentSelectedRecord = e.data;
-                this.currentRecordIndex = this.routingListGridData.indexOf(e.data);
+                this.currentRecordIndex = this.viewTransactionListGridData.indexOf(e.data);
             }
         };
         gridConfig.stateStoring = initGridStateStoring(self, self.gridListContainer, self.gridListGenericName);
@@ -95,23 +71,6 @@ class GtMasterViewTransactionController extends GTMasterController {
         return gridConfig;
     }
 
-    loadGTAssetTransData(params) {
-        params.type = this.userData.gtData.gtype;
-        params.skippable = this.userData.gtData.stockRoom;
-        //this.gtMasterViewTransactionService.queryGtAssetTrans(params).then(data => {
-        this.dataService.queryGtAssetTrans(params).then( result => {
-            $log.info("queryGtAssetTrans result: ", result);
-            let data = result.data;
-            if(data.message) {
-                this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
-                    angular.element('#warningAssetTransList').modal('show');
-            } else {
-                this.routingListGridData = data.records;
-                this.currentRecordIndex = null;
-                this.currentSelectedRecord = null;
-            }
-        });
-    }
 
     getListGridColumns(lang) {
         let columns = [
