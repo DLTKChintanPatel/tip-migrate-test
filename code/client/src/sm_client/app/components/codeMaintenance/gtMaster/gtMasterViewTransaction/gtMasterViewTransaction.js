@@ -5,10 +5,9 @@ import 'angular-ui-router';
 import 'angular-sanitize';
 import gtMasterViewTransactionComponent from './gtMasterViewTransaction.component';
 import gtMasterViewTransactionService from './gtMasterViewTransaction.svc';
-import queryBuilder from "../../../common/queryBuilder/queryBuilder";
 
 let gtMasterViewTransaction = angular.module('gtMasterViewTransaction', [
-	'ui.router','dx','ngSanitize','app.common', 'grid', queryBuilder.name
+	'ui.router','dx','ngSanitize','app.common', 'grid'
 ])
     .config(($stateProvider, $urlRouterProvider)=>{
         $urlRouterProvider.otherwise('/');
