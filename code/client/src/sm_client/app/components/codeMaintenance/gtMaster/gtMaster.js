@@ -1,4 +1,4 @@
-// LINT_TAG 9306EA128B0C96C904EADF320D2F4C79A956F88F8D4332A9FB569AC316A0D1C3
+// LINT_TAG ACD9A84B7D3E61E78385721E981CD849D3EB97BC1FA1BAEBB6DD01238E117BB
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -14,6 +14,8 @@ import gtMasterCalibration from './gtMasterCalibration/gtMasterCalibration';
 import gtMasterToolStatus from './gtMasterToolStatus/gtMasterToolStatus';
 import gtmasterRevisionHistory from './gtMasterRevisionHistory/gtMasterRevisionHistory';
 import gtMasterToolUsage from './gtMasterToolUsage/gtMasterToolUsage';
+import gtMasterViewTransaction from './gtMasterViewTransaction/gtMasterViewTransaction';
+
 
 
 import gtMasterTestStation from './gtMasterTestStation/gtMasterTestStation';
@@ -35,7 +37,8 @@ let gtMaster = angular.module('app.gtmaster', [
     gtMasterStandardToolNumberRelation.name,
     gtMasterPreventiveMaintenance.name,
     gtmasterRevisionHistory.name,
-    gtMasterToolUsage.name
+    gtMasterToolUsage.name,
+    gtMasterViewTransaction.name
 ])
     .config(($stateProvider, $urlRouterProvider)=>{
         $urlRouterProvider.otherwise('/');

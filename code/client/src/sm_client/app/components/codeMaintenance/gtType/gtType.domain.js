@@ -1,4 +1,4 @@
-// LINT_TAG 7FEBF138A5DE96F52A21FF447FD8610BB3171517778C5F11D698FECEEEC11819
+// LINT_TAG 6485C5EDE1575B45DE801F6BF7A260CB0680B8F8A8EA49ED5C1697122824CC69
 'use strict';
 import $log from 'hlog';
 import Enums from '../../common/enums';
@@ -466,6 +466,7 @@ class gtTypeDomain{
             "autoSequenceToolnumbers": "F",
             "calculateToolUsage": "F",
             "calDueOnRecalcStatus": "F",
+            "promptPasswd": "F",
             "isNew": true,
         }
         //this.originalGTType = {};
