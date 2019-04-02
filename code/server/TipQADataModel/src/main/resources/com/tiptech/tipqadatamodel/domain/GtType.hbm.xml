@@ -504,11 +504,11 @@
         <comment>Require Requesting Employee Field to be a valid Login ID on all Transaction Screens.</comment>
       </column>
     </property>
-<!--    <property name="promptPasswd" type="string">
+    <property name="promptPasswd" type="string">
       <column length="1" name="PROMPT_PASSWD" not-null="true">
         <comment>Prompt Password. If Checked (True) prompt user for password if requesting employee is different than currently logged in user.</comment>
       </column>
-    </property>-->
+    </property>
     <property name="reqNcCalComplete" type="string">
       <column length="1" name="REQ_NC_CAL_COMPLETE" not-null="true">
         <comment>Require Nonconformance for Calibration Complete. When checked (True) the user is required to generate a Nonconformance to complete the
