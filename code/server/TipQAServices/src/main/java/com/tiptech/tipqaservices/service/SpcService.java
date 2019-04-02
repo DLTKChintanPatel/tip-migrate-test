@@ -1,4 +1,4 @@
-// LINT_TAG 3B0B073794E5EEB21F794EBDD4D9C4391FE818CFDF0E9449B04938F434491336
+// LINT_TAG 1363E6D41F986030C6EE7125CFDB7D206D2257136C5E820D74995C0F45A83707
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -322,7 +322,9 @@ public class SpcService {
                 if (!numResultSubgroup.isEmpty()) {
                     List<BigDecimal> subgroup = new ArrayList<>(numResultSubgroup.size());
                     for (SpcNumResult numResult : numResultSubgroup) {
-                        subgroup.add(numResult.getMeasure());
+                        if(!isNull(numResult.getMeasure())) {
+                            subgroup.add(numResult.getMeasure());
+                        }
                     }
                     subgroups.add(subgroup);
                 }
