@@ -1,4 +1,4 @@
-// LINT_TAG 8A71B116B43CE7D7C6E3FDF45D5B5C946B5192F10132C52E3455EE08E23B00BA
+// LINT_TAG E8EB4019B663932591977168BF27B51AE3BC2A7805859179C446C935439E598
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -122,8 +122,6 @@ class ReceivingInspectionController extends ComponentController {
     getInspStatus() {
         if(this.domain.modifiedRiIdentRec && this.domain.modifiedRiIdentRec.riRecord) {
             return this.domain.modifiedRiIdentRec.riRecord.inspStatus;
-        } else if(this.domain.riIdentRec && this.domain.riIdentRec.riRecord) {
-            return this.domain.riIdentRec.riRecord.inspStatus;
         } else if(this.domain.currentSelectedRI) {
             return this.domain.currentSelectedRI.inspStatus;
         } else {
