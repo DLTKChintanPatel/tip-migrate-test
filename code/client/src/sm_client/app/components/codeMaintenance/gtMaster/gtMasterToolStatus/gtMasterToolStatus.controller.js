@@ -1,4 +1,4 @@
-// LINT_TAG AB1901A2BAE068D200B48B01403769B78283A283D5395BA29DF00B6BA0FD18CE
+// LINT_TAG 1B9B27E8F70FFD19230C8281C7F676A8FB107751323B1F5ED27A96BE7B86E39F
 'use strict';
 import $log from 'hlog';
 import GTMasterController from '../gtMaster.controller'
@@ -26,6 +26,7 @@ class GTMasterToolStatusController extends GTMasterController {
         if(this.$state.current.name.includes('gttypeuiconfig')){
             this.isFromGtMasterUIConfig = true;
             this.gttypedomain = gttypedomain;
+            this.gtType = gttypedomain.gtType;
         } else {
             this.isFromGtMasterUIConfig = false;
         }
@@ -751,8 +752,8 @@ class GTMasterToolStatusController extends GTMasterController {
         //TODO: Need to find a way to save UI layout for all the screen at once so it increment only revision by 1
         // this.saveGtType().then(success => {
         //     if (success) {
-                this.updateRecordsToElementsRelation();
-                let gtType = this.gtType.gtType;
+                //this.updateRecordsToElementsRelation();
+                let gtType = this.gtType.gtype;
                 let criticalView = this.getViewWithoutDataSources(this.criticalView);
                 let calibrationDueView = this.getViewWithoutDataSources(this.calibrationDueView);
                 let commentView = this.getViewWithoutDataSources(this.commentView);
