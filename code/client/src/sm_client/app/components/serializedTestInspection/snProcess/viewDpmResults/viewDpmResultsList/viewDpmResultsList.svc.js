@@ -63,16 +63,16 @@ class viewDpmResultsListService {
                 dataField: 'businessUnit',
                 caption: lang.BUSINESS_UNIT
             },
-            {            
-                alignment: 'center',
-                dataField: 'proprietary',
-                caption: lang.PROPRIETARY
-            },
-            {            
-                alignment: 'center',
-                dataField: 'countryCode',
-                caption: lang.COUNTRY_CODE
-            }
+            // {            
+            //     alignment: 'center',
+            //     dataField: 'proprietary',
+            //     caption: lang.PROPRIETARY
+            // },
+            // {            
+            //     alignment: 'center',
+            //     dataField: 'countryCode',
+            //     caption: lang.COUNTRY_CODE
+            // }
         ];
         return columns;
     }

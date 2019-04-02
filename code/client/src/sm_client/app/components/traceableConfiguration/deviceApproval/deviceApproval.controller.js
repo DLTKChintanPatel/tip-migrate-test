@@ -148,7 +148,13 @@ class DeviceApprovalController extends TraceableConfigurationController {
     }
 
     onclickDone(){
-        this.$state.go( 'app.shopfloorexecution.sfetraceableconfiguration.sfetcdetail' );
+        // this.$state.go( 'app.shopfloorexecution.sfetraceableconfiguration.sfetcdetail' );
+        if(this.$state.current.name.includes("sfetraceableconfiguration")){
+            this.$state.go( 'app.shopfloorexecution.sfetraceableconfiguration.sfetcdetail' );
+        }
+        else{
+            this.$state.go('app.traceableconfiguration.tcdetail');
+        }
     }
 
     onclickClear(){

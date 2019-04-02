@@ -137,6 +137,16 @@ class SerialNumAssignmentsController extends ComponentController {
         return isViewOnly;
     }
 
+    deleteWarning(){
+        this.warningYesNoMessage = this.vari[0].ARE_YOU_SURE_YOU_WANT_TO_DELETE_THIS_RECORD;
+        angular.element( "#serialNumAssignmentsParentWarningModal" ).modal( "show" );
+        this.softWarningMessageClickYes = this.deleteRecord
+    }
+
+    deleteRecord(){
+        this.saveDataToDb(true);
+    }
+
     saveDataToDb (isDeleting) {
         $log.info( "saveDataToDb" );
         if(this.domain.selectedListRow){

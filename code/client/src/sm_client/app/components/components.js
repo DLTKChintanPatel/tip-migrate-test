@@ -1,7 +1,7 @@
 // LINT_TAG 816AFAD0C4394227F80F4D1A83D45CBF480C499B2EAE319B0F6AC3573C056FEE
 // import '../../styles/devExTheme.css!';
 import angular from 'angular';
-import './nonconformance/nonconformance';
+// import './nonconformance/nonconformance';
 import './nonconformance/ncadministration/ncGeneral/contractToLocationRelation/contractToLocationRelation';
 import './nonconformance/ncadministration/ncGeneral/contractToProgramRelation/contractToProgramRelation';
 import './nonconformance/ncadministration/ncGeneral/defectLocationToDefectRelation/defectLocationToDefectRelation';
@@ -29,7 +29,7 @@ import './serializedTestInspection/snModuleSetup/snProcReportType/snProcReportTy
 import './nonconformance/ncadministration/ncTypeSetup/ncTypeSetup';
 import './nonconformance/ncadministration/ncProcessReportType/ncProcessReportType';
 import './nonconformance/ncadministration/ncReports/ncReports';
-import './complaintHandling/complaintHandling';
+// import './complaintHandling/complaintHandling';
 import './ncvoid/ncvoid';
 import './cavoid/cavoid';
 import './transfer/transfer';
@@ -44,7 +44,7 @@ import './codeMaintenance/specificCriteria/specificCriteria';
 import './codeMaintenance/ipCommonCriteria/ipCommonCriteria';
 import './codeMaintenance/itemMaster/itemMaster';
 import './auditAdministration/auditAdministration';
-import './correctiveAction/correctiveAction';
+// import './correctiveAction/correctiveAction';
 import './sourceInspection/sourceInspection';
 import './processMonthlyResults/processMonthlyResults';
 import './supplierMaster/supplierMaster';
@@ -164,8 +164,8 @@ import recordToolUsage from './gageAndTool/process/transactions/recordToolUsage/
 //import issuedToUpdate from './gageAndTool/process/transactions/issuedToUpdate/issuedToUpdate';
 
 export default angular.module('app.components', [
-    'app.nonconformance',
-    'app.complainthandling',
+    // 'app.nonconformance',
+    // 'app.complainthandling',
     'app.ncvoid',
     'app.cavoid',
     'app.nctypesetup',
@@ -195,7 +195,7 @@ export default angular.module('app.components', [
     "app.suppliercategory",
     'app.codemaintenance',
     'app.auditadministration',
-    'app.correctiveaction',
+    // 'app.correctiveaction',
     'app.sourceinspection',
     'app.processmonthlyresults',
     'app.suppliermaster',
