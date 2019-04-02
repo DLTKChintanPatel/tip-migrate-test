@@ -1,4 +1,4 @@
-// LINT_TAG 196952ABD0BAF768DA0BF938670F8318D712FACADBF5F100E0342B1AE3CFCE6A
+// LINT_TAG 9E2269281D758E7877D0ED1DB774CAE5A437AE50D808CA90811CBE738AC7035E
 'use strict';
 import $log from 'hlog';
 import GTMasterController from '../gtMaster.controller'
@@ -23,6 +23,7 @@ class GTMasterCalibrationController extends GTMasterController {
         if(this.$state.current.name.includes('gttypeuiconfig')){
             this.isFromGtMasterUIConfig = true;
             this.gttypedomain = gttypedomain;
+            this.gtType = gttypedomain.gtType;
         } else {
             this.isFromGtMasterUIConfig = false;
         }
@@ -137,7 +138,7 @@ class GTMasterCalibrationController extends GTMasterController {
     updateViews() {
         $log.info('updateViews');
         this.formatDate();
-        // this.populateCodes(this.lookUpUIElementById); //TODO
+        this.populateCodes();
         this.domain.gtMasterOrig = angular.copy(this.domain.gtMaster);
         this.assignViewDataSources(this.criticalView, this.GTDrawerView);
     }
@@ -244,7 +245,8 @@ class GTMasterCalibrationController extends GTMasterController {
             let params = {
                 "loginId": this.userData.loginId,
                 "screenName": this.name,
-                "typeCode": this.gtType.gtType,
+                //"typeCode": this.gtType.gtType,
+                "typeCode": this.domain.gtMaster.gtype,
                 "typeRev": 1,   //GT Master record is not tied to GT type hence use static value for saving UI layout
                 "businessUnit": this.userData.businessUnit
             };
@@ -350,6 +352,7 @@ class GTMasterCalibrationController extends GTMasterController {
     updateGtType(scope) {
         let self = scope;
         self.gttypedomain.gtType.supValidate = self.lookUpUIElementById.vnumber.validationType;
+        self.gttypedomain.setRecordEdited();
     }
 
     /**Set typeCodeSetup to true for each element so that user can value validationType icons such as lock, validate, lookup... */
@@ -713,10 +716,10 @@ class GTMasterCalibrationController extends GTMasterController {
     saveConfiguration() {
         //First save CH Type then use new revision of CH type to go with UI layout
         //TODO: Need to find a way to save UI layout for all the screen at once so it increment only revision by 1
-        this.saveGtType().then(success => {
-            if (success) {
-                this.updateRecordsToElementsRelation();
-                let gtType = this.gtType.gtType;
+        // this.saveGtType().then(success => {
+        //     if (success) {
+                //this.updateRecordsToElementsRelation();
+                let gtType = this.gtType.gtype;
                 let criticalView = this.getViewWithoutDataSources(this.criticalView);
                 let GTDrawerView = this.getViewWithoutDataSources(this.GTDrawerView);
 
@@ -738,9 +741,9 @@ class GTMasterCalibrationController extends GTMasterController {
                         angular.element('#warningMessGTMasterIdentification').modal('show');
                     }
                 });
+        //     }
+        // });
             }
-        });
-    }
 
     getCurrentDBTime() {
         this.dataService.getCurrentDBTime().then(data => {

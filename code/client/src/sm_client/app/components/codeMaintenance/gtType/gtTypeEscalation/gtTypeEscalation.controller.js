@@ -1,11 +1,11 @@
-// LINT_TAG 4324F4627DB83669F022F0E213D0B55C0F92E25EA6C8C773AAB88074D17F27BF
+// LINT_TAG A7ADEB4E87BF807211A51353DB77A24F788BFB546649F6076332EBCF4E8D97BB
 'use strict';
 import $log from 'hlog';
 import gtTypeController from '../gtType.controller';
 
 class gtTypeEscalationController extends gtTypeController {
-    constructor(gtTypeEscalationService, dataService, $state, gttypedomain, $stateParams, $q, $scope, $timeout){
-        super('gtTypeEscalation', dataService, gttypedomain, gtTypeEscalationService, $state, $stateParams, $q, $scope, $timeout);
+    constructor(gtTypeEscalationService, dataService, $state, gttypedomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService){
+        super('gtTypeEscalation', dataService, gttypedomain, gtTypeEscalationService, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService);
         // super.activate();
         this.dataService = dataService;
         this.scope = $scope;

@@ -1,4 +1,4 @@
-// LINT_TAG 73326F8992544251D26A43F240A344243BCCB64F54C809FBCDD53A8F4A642857
+// LINT_TAG 3B65E3F9D3F43CBA5CDBB9DDB6F90B0E71BBE455CF7DBF4587FEBD2F42E3DE60
 'use strict';
 import $log from 'hlog';
 import GTMasterController from '../gtMaster.controller'
@@ -24,6 +24,7 @@ class GTMasterPropertyRecordController extends GTMasterController {
         if(this.$state.current.name.includes('gttypeuiconfig')){
             this.isFromGtMasterUIConfig = true;
             this.gttypedomain = gttypedomain;
+            this.gtType = gttypedomain.gtType;
         } else {
             this.isFromGtMasterUIConfig = false;
         }
@@ -415,6 +416,8 @@ class GTMasterPropertyRecordController extends GTMasterController {
         self.gttypedomain.gtType.toolClassValidate = self.lookUpUIElementById.toolClass.validationType;
         self.gttypedomain.gtType.fedSupplyCodeValidate = self.lookUpUIElementById.fedSupplyCode.validationType;
         self.gttypedomain.gtType.fedSupplyClassValidate = self.lookUpUIElementById.fedSupplyClass.validationType;
+
+        self.gttypedomain.setRecordEdited();
     }
 
     /**Set typeCodeSetup to true for each element so that user can value validationType icons such as lock, validate, lookup... */
@@ -876,10 +879,10 @@ class GTMasterPropertyRecordController extends GTMasterController {
     saveConfiguration() {
         //First save CH Type then use new revision of CH type to go with UI layout
         //TODO: Need to find a way to save UI layout for all the screen at once so it increment only revision by 1
-        this.saveGtType().then(success => {
-            if (success) {
-                this.updateRecordsToElementsRelation();
-                let gtType = this.gtType.gtType;
+        // this.saveGtType().then(success => {
+        //     if (success) {
+                //this.updateRecordsToElementsRelation();
+                let gtType = this.gtType.gtype;
                 let criticalView = this.getViewWithoutDataSources(this.criticalView);
                 let contractView = this.getViewWithoutDataSources(this.contractView);
                 let inventoryView = this.getViewWithoutDataSources(this.inventoryView);
@@ -903,8 +906,8 @@ class GTMasterPropertyRecordController extends GTMasterController {
                         angular.element('#warningMessGTMasterIdentification').modal('show');
                     }
                 });
-            }
-        });
+        //     }
+        // });
     }
 
     getCurrentDBTime() {

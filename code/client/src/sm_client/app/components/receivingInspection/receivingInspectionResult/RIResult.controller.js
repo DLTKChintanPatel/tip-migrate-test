@@ -1,4 +1,4 @@
-// LINT_TAG 6B358F809BD34F8E55DA670B6126A7A3352E3755FDA6083B1CE5DB2826DBEF25
+// LINT_TAG 7464C06978B6F17337205DFA0143FFE494E61CF826C35011F916BAE0277DC04E
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -14,6 +14,7 @@ import {
 import { openRiNcHistoryModal } from "../receivingInspectionModals/RiNcHistory/RiNcHistory.controller";
 import { openStandaloneSpcPastResultsDetails } from '../../statisticalProcessControl/spcProcess/spcPastResults/spcPastResultsDetails/spcPastResultsDetailsStandalone.controller';
 import { openLinkedNcCreationPrompt } from '../../common/linkedNcCreationPrompt/linkedNcCreationPrompt.controller';
+import { openMemoTextFindForm } from '../../common/memoTextFindForm/memoTextFindForm.controller';
 
 // For handling the common functionality
 class RIResultController extends ReceivingInspectionController {
@@ -70,6 +71,7 @@ class RIResultController extends ReceivingInspectionController {
             this.loadUILayout();
             this.loadGridData();
             this.loadResultRemarks();
+            this.getAttachmentSettings();
             this.clearQuantities();
             this.domain.setFlagChange(false);
         });
@@ -90,6 +92,7 @@ class RIResultController extends ReceivingInspectionController {
         } else if (!this.objectIsEmpty(this.domain.currentSelectedRI)) {
             this.loadUILayout();
             this.loadResultRemarks();
+            this.getAttachmentSettings();
             $timeout(() => { this.clearQuantities(); }, 300);
         }
     }
@@ -108,6 +111,7 @@ class RIResultController extends ReceivingInspectionController {
                 this.loadUILayout();
                 this.loadGridData();
                 this.loadResultRemarks();
+                this.getAttachmentSettings();
                 this.clearQuantities();
             }
         });
@@ -129,13 +133,13 @@ class RIResultController extends ReceivingInspectionController {
     getAttachmentSettings() {
         this.inspectorsRemarksSettings = {
             "isViewOnly": this.fieldReadOnly,
-            "moduleType": "RI",
+            "moduleType": "G",
             "canInsertAttachment": true,
             "maxAttachmentSize": 0,
             "allowProprietary": false,
             "canShowProprietary": false,
             "businessUnit": "",
-            "attachmentGrp": 0,
+            "attachmentGrp": this.domain.modifiedRiIdentRec.riRecord ? (this.domain.modifiedRiIdentRec.riRecord.attachmentGrp || 0) : 0,
             "viewingDoc": false,
         };
         this.faiScopeSettings = {
@@ -149,7 +153,8 @@ class RIResultController extends ReceivingInspectionController {
             "attachmentGrp": 0,
             "viewingDoc": false,
         };
-        
+        this.setupAttachBars(this.inspectorsRemarksSettings);
+        this.setupAttachBars(this.faiScopeSettings);
     }
 
     loadResultRemarks() {
@@ -253,48 +258,48 @@ class RIResultController extends ReceivingInspectionController {
 
     submitSpcData() {
         return new Promise((resolve, reject) => {
-            let spcCritSn = [];
-            let spcCritSnCount = new Map();
-            let promises = [];
-            for (let result of this.domain.actualCriteriaGridData) {
-                if (result.spcCritSn) {
-                    if (!spcCritSn.includes(result.spcCritSn)) {
-                        spcCritSn.push(result.spcCritSn);
-                        spcCritSnCount.set(result.spcCritSn, 1);
-                        promises.push(this.initializeSpcSession(result));
-                    } else {
-                        spcCritSnCount.set(result.spcCritSn, spcCritSnCount.get(result.spcCritSn) + 1);
-                    }
-                }
-            }
-            Promise.all(promises).then((sessions) => {
-                let sessionMap = new Map();
-                promises = [];
-                for (let session of sessions) {
-                    sessionMap.set(session.spcCritSn, session.sessionSn);
-                }
-                let iterate = (i) => {
-                    if(i < this.domain.actualCriteriaGridData.length) {
-                        let result = this.domain.actualCriteriaGridData[i];
-                        if (result.spcCritSn) {
-                            let countLeft = spcCritSnCount.get(result.spcCritSn);
-                            spcCritSnCount.set(result.spcCritSn, countLeft - 1);
-                            this.actuallySubmitSpcData(result.spcCritSn, sessionMap.get(result.spcCritSn), result.measure, countLeft).then(() => {
-                                iterate(i + 1);
-                            }).catch((err) => {
-                                reject(err);
-                            });
+            this.loadCriteriaData().then(() => {
+                let spcCritSn = [];
+                let spcCritSnCount = new Map();
+                let promises = [];
+                for (let result of this.domain.actualCriteriaGridData) {
+                    if (result.spcCritSn) {
+                        if (!spcCritSn.includes(result.spcCritSn)) {
+                            spcCritSn.push(result.spcCritSn);
+                            spcCritSnCount.set(result.spcCritSn, 1);
+                            promises.push(this.initializeSpcSession(result));
                         } else {
-                            iterate(i + 1);
+                            spcCritSnCount.set(result.spcCritSn, spcCritSnCount.get(result.spcCritSn) + 1);
                         }
-                    } else {
-                        resolve(true);
                     }
-                };
-                iterate(0);
-            }).catch((err) => {
-                reject(err);
-            });
+                }
+                Promise.all(promises).then((sessions) => {
+                    let sessionMap = new Map();
+                    promises = [];
+                    for (let session of sessions) {
+                        sessionMap.set(session.spcCritSn, session.sessionSn);
+                    }
+                    let iterate = (i) => {
+                        if (i < this.domain.actualCriteriaGridData.length) {
+                            let result = this.domain.actualCriteriaGridData[i];
+                            if (result.spcCritSn) {
+                                let countLeft = spcCritSnCount.get(result.spcCritSn);
+                                spcCritSnCount.set(result.spcCritSn, countLeft - 1);
+                                this.actuallySubmitSpcData(result.spcCritSn, sessionMap.get(result.spcCritSn), result.measure, countLeft).then(() => {
+                                    iterate(i + 1);
+                                }).catch((err) => {
+                                    reject(err);
+                                });
+                            } else {
+                                iterate(i + 1);
+                            }
+                        } else {
+                            resolve(true);
+                        }
+                    };
+                    iterate(0);
+                }).catch((err) => { reject(err); });
+            }).catch((err) => { reject(err); });
         });
     }
 
@@ -304,16 +309,18 @@ class RIResultController extends ReceivingInspectionController {
                 critSn: result.spcCritSn,
                 businessUnit: this.domain.riIdentRec.riRecord.businessUnit
             }
-            this.receivingInspectionService.getSpcCriteria(spcCriteriaParams).then(spcCriteriaData => {
+            this.receivingInspectionService.listSpcCriteria(spcCriteriaParams).then(spcCriteriaData => {
+                let operationCode = spcCriteriaData.spcCriteriaList.length > 0 ? spcCriteriaData.spcCriteriaList[0].operationCode : null;
+                operationCode = operationCode ? operationCode : 'N/A';
                 let params = {
                     spcSession: {
                         //workOrder: this.domain.selectedWorkOrderData.workOrder,
-                        operationCode: spcCriteriaData.spcCriteriaList.length > 0 ? spcCriteriaData.spcCriteriaList[0].operationCode : null,
+                        operationCode: operationCode,
                         partNumber: this.domain.riIdentRec.riRecord.partNumber,
                         partRevision: this.domain.riIdentRec.riRecord.partRevision,
                         machine: 'FROMRI',
-                        businessUnit: this.domain.riIdentRec.businessUnit,
-                        modLinkSn: this.domain.riIdentRec.risn,
+                        businessUnit: this.domain.riIdentRec.riRecord.businessUnit,
+                        modLinkSn: this.domain.riIdentRec.riRecord.risn,
                         modLinkFrom: 'RI'
                     },
                     businessUnit: this.userData.businessUnit,
@@ -338,7 +345,7 @@ class RIResultController extends ReceivingInspectionController {
                     critSn: critSn,
                     measure: measure,
                     endSubgroup: countLeft <= 1,
-                    businessUnit: this.domain.riIdentRec.businessUnit,
+                    businessUnit: this.domain.riIdentRec.riRecord.businessUnit,
                 }
                 this.receivingInspectionService.registerSpcNumResult(params).then(data => {
                     if (data.message) {
@@ -1054,6 +1061,25 @@ class RIResultController extends ReceivingInspectionController {
         this.isInspectionComplete = false;
         this.saveRiResult();
         this.loadData();
+    }
+
+    // Standard Remarks
+    openStandardRemarks() {
+        angular.element('#memoTextQuery').modal('show');
+        openMemoTextFindForm(this, "appliesToRiResult");
+    }
+
+    memoTextFindFormGridClickOK(data, attachmentGrp) {
+        angular.element("#memoTextQuery").modal("hide");
+        if (this.domain.modifiedRiIdentRec.riRecord.resultText) {
+            this.domain.modifiedRiIdentRec.riRecord.resultText = data + this.domain.modifiedRiIdentRec.riRecord.resultText;
+        } else {
+            this.domain.modifiedRiIdentRec.riRecord.resultText = data;
+        }
+        this.inspectorsRemarksSettings.attachmentGrp = attachmentGrp;
+        this.setupAttachBars(this.inspectorsRemarksSettings);
+        this.domain.modifiedRiIdentRec.riRecord.attachmentGrp = attachmentGrp;
+        this.valueChanged();
     }
 }
 

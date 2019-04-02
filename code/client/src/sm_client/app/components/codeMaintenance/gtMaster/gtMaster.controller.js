@@ -1,4 +1,4 @@
-// LINT_TAG E036BCAEC047895CA9E81BE2E0AC8A85099F7B8BEB84919A9E6657AA4E4194CC
+// LINT_TAG F29C03699333AABB62DC49D03E6D7CF236B50E005D4E64FBBDBD997F2A1CE2BA
 'use strict';
 import $log from 'hlog';
 import CodeMaintenanceController from '../codeMaintenance.controller';
@@ -170,7 +170,7 @@ class GTMasterController extends CodeMaintenanceController {
                     }
                 } );
         } else {
-            this.domain.gtMaster.assetStatusList = this.domain.statusList;
+            this.domain.gtMaster.assetStatusList = this.domain.assetStatusList;
         }
     }
 
@@ -466,7 +466,21 @@ class GTMasterController extends CodeMaintenanceController {
         }
     }
 
+    gtStatusCodeUpdated() {
+        this.domain.gtMaster.gtStatusCodeUpdated = true;
+        this.dataModified();
+    }
+
     saveGtMasterDataToDb(cleanup) {
+        if( this.domain.gtMaster && this.domain.gtMaster.gtStatusCode && this.domain.gtMaster.gtStatusCodeUpdated ) {
+            let notAllowdedTransaction = ['OC', 'OE', 'OS', 'TO', 'IC', 'IE', 'IS', 'TI'];
+            if(notAllowdedTransaction.indexOf(this.domain.gtMaster.gtStatusCode) >= 0) {
+                this.warningMessage = this.vari[0].ASSET_TRANSACTION_IS_NOT_ALLOWED_IN_THIS_SCREEN;
+                this.focusId = 'gtStatusCode';
+                angular.element('#warningMessGTMasterIdentification').modal('show');
+                return;
+            }
+        }
         if (this.domain.newRecord || this.domain.recordEdited || cleanup) {
             let gtMasterParams = {};
             gtMasterParams = angular.copy(this.domain.gtMaster);

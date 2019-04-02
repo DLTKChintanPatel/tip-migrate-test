@@ -1,4 +1,4 @@
-// LINT_TAG 5C991A2010884CFA8BCE77A4A73F78EF5E2A7F10EB586B9BB56763C15D1CFC66
+// LINT_TAG 5190A106D279E6C5DAB0B57A3D86A9D5B7E49263EA4FB0BCF2D7C846B448C511
 'use strict';
 import $log from 'hlog';
 import ReceivingInspectionController from './receivingInspection.controller'
@@ -156,7 +156,7 @@ class ReceivingInspectionStateController extends ReceivingInspectionController {
             Promises.push(promise);
         }
         Promise.all(Promises).then(results => {
-            if (!this.domain.checkEditStatusForAllTab()) {
+            if (this.domain.checkEditStatusForAllTab()) {
                 this.timeout(()=>{
                     this.domain.cancelChanges();
                 },0);

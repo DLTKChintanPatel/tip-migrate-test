@@ -7032,6 +7032,10 @@ class DataService {
         return this.doPut('dm/createMultipleDmDocuments', params);
     }
 
+    saveOrUpdateGTType(params){
+        return this.doPut('cm/updateSaveGtType', params);
+    }
+
     static factory($q, $http, restService) {
         // http://www.sitepoint.com/writing-angularjs-apps-using-es6/
         return new DataService($q, $http, restService);

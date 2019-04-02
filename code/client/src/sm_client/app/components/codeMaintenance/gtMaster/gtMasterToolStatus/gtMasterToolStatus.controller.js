@@ -1,4 +1,4 @@
-// LINT_TAG DDFEC649BD5D0B0D8BDE494004C8FCF48E9387E770693B243279F69918897F08
+// LINT_TAG 1B9B27E8F70FFD19230C8281C7F676A8FB107751323B1F5ED27A96BE7B86E39F
 'use strict';
 import $log from 'hlog';
 import GTMasterController from '../gtMaster.controller'
@@ -26,6 +26,7 @@ class GTMasterToolStatusController extends GTMasterController {
         if(this.$state.current.name.includes('gttypeuiconfig')){
             this.isFromGtMasterUIConfig = true;
             this.gttypedomain = gttypedomain;
+            this.gtType = gttypedomain.gtType;
         } else {
             this.isFromGtMasterUIConfig = false;
         }
@@ -448,6 +449,7 @@ class GTMasterToolStatusController extends GTMasterController {
     updateGtType(scope) {
         let self = scope;
         //does not seem to have any validations
+        //self.gttypedomain.setRecordEdited();
     }
 
     /**Set typeCodeSetup to true for each element so that user can value validationType icons such as lock, validate, lookup... */
@@ -494,7 +496,7 @@ class GTMasterToolStatusController extends GTMasterController {
                 "bindValue":         "gtStatusCode",
                 "codePropertyName":  "gtStatusCode",
                 "descriptionPropertyName":  "statusDesc",
-                "ngChangeEventName": "dataModified",
+                "ngChangeEventName": "gtStatusCodeUpdated",
                 "isLockIconVisible":       false,
                 "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     false,
@@ -657,7 +659,7 @@ class GTMasterToolStatusController extends GTMasterController {
             },
             {
                 "id": "recalcCalStatusDate",
-                "elementType": "searchableinput",
+                "elementType": "date",
                 "displayLabelID": "RECALCULATE_CALIBRATION_STATUS_DATE",
                 "isVisible": true,
                 "drawRedBorder": false,
@@ -719,6 +721,7 @@ class GTMasterToolStatusController extends GTMasterController {
     /** Convert all string date into javascript object to display in UI*/
     formatDate() {
         this.domain.gtMaster.dueDate = this.frmtDateToDate(this.domain.gtMaster.dueDate);
+        this.domain.gtMaster.recalcCalStatusDate = this.frmtDateToDate(this.domain.gtMaster.recalcCalStatusDate);
     }
 
     populateCodes() {
@@ -747,10 +750,10 @@ class GTMasterToolStatusController extends GTMasterController {
     saveConfiguration() {
         //First save CH Type then use new revision of CH type to go with UI layout
         //TODO: Need to find a way to save UI layout for all the screen at once so it increment only revision by 1
-        this.saveGtType().then(success => {
-            if (success) {
-                this.updateRecordsToElementsRelation();
-                let gtType = this.gtType.gtType;
+        // this.saveGtType().then(success => {
+        //     if (success) {
+                //this.updateRecordsToElementsRelation();
+                let gtType = this.gtType.gtype;
                 let criticalView = this.getViewWithoutDataSources(this.criticalView);
                 let calibrationDueView = this.getViewWithoutDataSources(this.calibrationDueView);
                 let commentView = this.getViewWithoutDataSources(this.commentView);
@@ -774,8 +777,8 @@ class GTMasterToolStatusController extends GTMasterController {
                         angular.element('#warningMessGTMasterIdentification').modal('show');
                     }
                 });
-            }
-        });
+        //     }
+        // });
     }
 
     updateCommentText () {
@@ -909,7 +912,7 @@ class GTMasterToolStatusController extends GTMasterController {
     }
 
     locationFindFormGridClickOK(selectedRow) {
-        this.domain.gtMaster.location = selectedRow[0].locateCode;
+        this.domain.gtMaster.locationCode = selectedRow[0].locateCode;
         angular.element( '#locationQuery' ).modal( 'hide' );
     }
 
