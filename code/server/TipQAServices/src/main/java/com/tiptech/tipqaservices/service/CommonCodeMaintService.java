@@ -3231,6 +3231,9 @@ public class CommonCodeMaintService {
                 newgtType.getBusinessUnit(), req.getCertReportText(),
                 newgtType.getCertReportMtsn())); 
         }
+        if(StringHelper.isNullorEmpty(newgtType.getPromptPasswd())){
+            newgtType.setPromptPasswd("F");
+        }
         gtTypeDAO.saveOrUpdateGtType(newgtType, req.isIsNew());
         gtType = gtTypeDAO.getGtType(req.getGtype(), businessUnits);
         response.setGtType(gtType);
