@@ -17,8 +17,8 @@ class GTMasterGridViewController extends GTMasterController {
         this.gtMasterService = gtmasterservice;
         this.domain = gtmasterdomain;
 
-        this.gridListContainer = this.enums.GT_MASTER_LIST_GRID_CONTAINER;
-        this.gridListGenericName = this.enums.GT_MASTER_LIST_GENERIC_NAME;
+        this.gridListContainer = this.enums.GT_MASTER_REVISION_LIST_GRID_CONTAINER;
+        this.gridListGenericName = this.enums.GT_MASTER_REVISION_LIST_GENERIC_NAME;
         this.gridListConfig = this.getListGridConfigs(this);
 
         let self = this;
@@ -67,40 +67,6 @@ class GTMasterGridViewController extends GTMasterController {
     getListGridConfigs(self) {
         let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
         gridConfig.columns = this.getListGridColumns(this.vari[0]);
-        gridConfig.columnAutoWidth = true;
-        gridConfig.wordWrapEnabled = true;
-        gridConfig.editing = {
-            "mode": 'row'
-        };
-        gridConfig.onContentReady = (e) => {
-            $log.info('onContentReady', e);
-            var keys = e.component.getSelectedRowKeys();
-            if (self.domain.originalGridData.length > 0) {
-                if (keys.length == 0 && self.domain.currentSelectedRecord == null) {
-                    e.component.selectRowsByIndexes(0);
-                    self.domain.currentRecordIndex = 0;
-                    self.domain.RevcurrentSelectedRecord = (self.domain.originalGridData && self.domain.originalGridData.length > 0) ? self.domain.originalGridData[0] : {};
-                } else {
-                    e.component.selectRowsByIndexes(self.domain.originalGridData.indexOf(self.domain.currentSelectedRecord));
-                    self.domain.currentRecordIndex = self.domain.originalGridData.indexOf(self.domain.currentSelectedRecord);
-                    self.domain.RevcurrentSelectedRecord = self.domain.originalGridData[self.domain.originalGridData.indexOf(self.domain.currentSelectedRecord)];
-                }
-            }
-        };
-        gridConfig.onSelectionChanged = (e) => {
-            $log.info('onSelectionChanged', e);
-            self.domain.currentRecordIndex = self.domain.originalGridData.indexOf(e.selectedRowsData[0]);
-            self.domain.RevcurrentSelectedRecord = self.domain.originalGridData[self.domain.originalGridData.indexOf(e.selectedRowsData[0])];
-        };
-        gridConfig.onRowClick = (e) => {
-            $log.info('onRowClick', e);
-            if (gridDoubleClick(e)) {
-                self.navToFormViewTab();
-            } else {
-                this.domain.currentSelectedRecord = e.data;
-                this.domain.RevcurrentRecordIndex = this.domain.originalGridData.indexOf(e.data);
-            }
-        };
         gridConfig.stateStoring = initGridStateStoring(self, self.gridListContainer, self.gridListGenericName);
         gridConfig.onToolbarPreparing = (e) => {
             getToolBarConfig(e, self, self.gridListContainer, self.gridListGenericName, self.gridConfigList, self.vari[0]);

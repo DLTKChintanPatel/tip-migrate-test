@@ -1,4 +1,4 @@
-// LINT_TAG 5190A106D279E6C5DAB0B57A3D86A9D5B7E49263EA4FB0BCF2D7C846B448C511
+// LINT_TAG F9D76FEB030529A2796EA3E359D1AC61D64B2F41B5F1BE9EAC98F24C3BD34CB9
 'use strict';
 import $log from 'hlog';
 import ReceivingInspectionController from './receivingInspection.controller'
@@ -161,8 +161,8 @@ class ReceivingInspectionStateController extends ReceivingInspectionController {
                     this.domain.cancelChanges();
                 },0);
             }
+            this.segmentScope.$broadcast('SAVE_RECEIVING_INSPECTION_CHANGES');
         });
-        this.segmentScope.$broadcast('SAVE_RECEIVING_INSPECTION_CHANGES');
     }
 
     openSkipLotModal() {

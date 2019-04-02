@@ -134,6 +134,7 @@ class GTMasterGridViewController extends GTMasterController {
     navToListTab(){
         this.$state.go('app.gtmaster.gtmasteridentification'); 
     }
+
     loadGTMasterData(params) {
         let self = this;
         params.stockRoom = this.userData.gtData.stockRoom;
@@ -144,6 +145,7 @@ class GTMasterGridViewController extends GTMasterController {
                 self.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
                 angular.element('#warningMessGTMasterQuery').modal('show');
             } else {
+                this.loadGTAssetTransData(params);
                 self.domain.originalGridData = data.gtMasterResponseList;
                 self.domain.currentRecordIndex = null;
                 self.domain.currentSelectedRecord = null;
@@ -153,6 +155,25 @@ class GTMasterGridViewController extends GTMasterController {
             }
         });
     }
+
+
+    loadGTAssetTransData(params) {
+        params.type = this.userData.gtData.gtype;
+        params.skippable = this.userData.gtData.stockRoom;
+        //this.gtMasterViewTransactionService.queryGtAssetTrans(params).then(data => {
+        this.dataService.queryGtAssetTrans(params).then( result => {
+            $log.info("queryGtAssetTrans result: ", result);
+            let data = result.data;
+            if(data.message) {
+                this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
+                    angular.element('#warningMessGTMasterQuery').modal('show');
+            } else {
+                this.domain.viewTransactionListGridData = data.records;
+            }
+        });
+    }
+
+
     getListGridColumns(lang) {
         let columns = [
             {

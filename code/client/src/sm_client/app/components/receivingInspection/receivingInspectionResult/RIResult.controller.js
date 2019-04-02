@@ -1,4 +1,4 @@
-// LINT_TAG 7464C06978B6F17337205DFA0143FFE494E61CF826C35011F916BAE0277DC04E
+// LINT_TAG 851DF9AD6DDBEA1500C6023825939961D189363BC7D1EAB9599CE577A8AF2768
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -263,7 +263,7 @@ class RIResultController extends ReceivingInspectionController {
                 let spcCritSnCount = new Map();
                 let promises = [];
                 for (let result of this.domain.actualCriteriaGridData) {
-                    if (result.spcCritSn) {
+                    if (result.spcCritSn && !(!result.measure && result.measure != 0)) {
                         if (!spcCritSn.includes(result.spcCritSn)) {
                             spcCritSn.push(result.spcCritSn);
                             spcCritSnCount.set(result.spcCritSn, 1);
@@ -282,7 +282,7 @@ class RIResultController extends ReceivingInspectionController {
                     let iterate = (i) => {
                         if (i < this.domain.actualCriteriaGridData.length) {
                             let result = this.domain.actualCriteriaGridData[i];
-                            if (result.spcCritSn) {
+                            if (result.spcCritSn && !(!result.measure && result.measure != 0)) {
                                 let countLeft = spcCritSnCount.get(result.spcCritSn);
                                 spcCritSnCount.set(result.spcCritSn, countLeft - 1);
                                 this.actuallySubmitSpcData(result.spcCritSn, sessionMap.get(result.spcCritSn), result.measure, countLeft).then(() => {
@@ -423,8 +423,6 @@ class RIResultController extends ReceivingInspectionController {
                             } else {
                                 resolve([]);
                             }
-                        } else {
-                            reject('SPC_NO_CRITERIA');
                         }
                     }
                 });

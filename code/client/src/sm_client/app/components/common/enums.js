@@ -149,6 +149,9 @@ class Enums {
         this.GT_PREVENTIVE_MAINTENANCE_GRID_CONTAINER = 'preventiveMaintenanceGridContainer';
         this.GT_PREVENTIVE_MAINTENANCE_GENERIC_NAME = 'preventiveMaintenanceList';
 
+        this.GT_MASTER_REVISION_LIST_GRID_CONTAINER = 'gtMasterRevisionHistoryListGridContainer';
+        this.GT_MASTER_REVISION_LIST_GENERIC_NAME = 'gtMasterRevisionHistoryList';
+
         this.GT_TOOL_CRITERIA_GRID_CONTAINER = 'gtToolCriteriaGridContainer';
         
 

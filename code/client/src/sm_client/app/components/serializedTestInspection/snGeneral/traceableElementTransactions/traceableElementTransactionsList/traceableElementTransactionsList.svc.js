@@ -228,11 +228,11 @@ class traceableElementTransactionsListService {
                  dataField: 'dateCodeQuantity',
                  caption: lang.QUANTITY
              },
-             {
-                 alignment: 'center',
-                 dataField: 'itemType',
-                 caption: lang.ITEM_TYPE
-             },
+            //  {
+            //      alignment: 'center',
+            //      dataField: 'itemType',
+            //      caption: lang.ITEM_TYPE
+            //  },
              {
                  alignment: 'center',
                  dataField: 'project',

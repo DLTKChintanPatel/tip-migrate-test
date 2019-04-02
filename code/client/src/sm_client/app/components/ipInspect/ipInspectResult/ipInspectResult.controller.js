@@ -1,4 +1,4 @@
-// LINT_TAG C4ED40E4705063F8EECB3C577DCAD6D7EE204489C74073E7AD44BB99A5E51564
+// LINT_TAG F6CD7E48EC73DC46DB7454771FAD1AEB88E4FAA4801FDA40FE910A342F2F4935
 'use strict';
 import $log from 'hlog';
 import IpInspectController from '../ipInspect.controller';
@@ -1005,7 +1005,7 @@ class IpInspectResultController extends IpInspectController {
             let spcCritSnCount = new Map();
             let promises = [];
             for (let result of this.specificCriteriaDTOList) {
-                if (result.spcCritSn) {
+                if (result.spcCritSn && !(!result.measure && result.measure != 0)) {
                     if (!spcCritSn.includes(result.spcCritSn)) {
                         spcCritSn.push(result.spcCritSn);
                         spcCritSnCount.set(result.spcCritSn, 1);
@@ -1024,7 +1024,7 @@ class IpInspectResultController extends IpInspectController {
                 let iterate = (i) => {
                     if(i < this.specificCriteriaDTOList.length) {
                         let result = this.specificCriteriaDTOList[i];
-                        if (result.spcCritSn) {
+                        if (result.spcCritSn && !(!result.measure && result.measure != 0)) {
                             let countLeft = spcCritSnCount.get(result.spcCritSn);
                             spcCritSnCount.set(result.spcCritSn, countLeft - 1);
                             this.actuallySubmitSpcData(result.spcCritSn, sessionMap.get(result.spcCritSn), result.measure, countLeft).then(() => {

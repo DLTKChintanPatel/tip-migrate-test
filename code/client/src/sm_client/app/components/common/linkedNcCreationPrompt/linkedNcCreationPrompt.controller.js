@@ -2,7 +2,7 @@
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
-import { gridGetSelectedRowKeys, getGridInstance, gridGetRowIndexByKey, gridGetSelectedRowsDataAll } from '../../grid/grid.controller';
+import { gridGetSelectedRowKeys, getGridInstance, gridGetRowIndexByKey, gridGetSelectedRowsDataAll, gridDoubleClick } from '../../grid/grid.controller';
 var parentScope = {};
 var componentScope;
 
@@ -317,6 +317,9 @@ class LinkedNcCreationPromptController {
         gridConfig.onRowClick = (e) => {
             $log.info('onRowClick', e);
             e.component.selectRows(e.key, false);
+            if (gridDoubleClick(e)) {
+                this.selectedNcType();
+            }
         };
         return gridConfig;
     }
