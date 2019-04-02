@@ -157,7 +157,11 @@ class viewDpmResultsListService {
                 dataField: 'origLotQty',
                 caption: lang.ORIGINAL_LOT_QUANTITY
             },
-
+            {            
+                alignment: 'center',
+                dataField: 'processCode',
+                caption: lang.PROCESS_CODE
+            },
         ];
         return columns;
     }

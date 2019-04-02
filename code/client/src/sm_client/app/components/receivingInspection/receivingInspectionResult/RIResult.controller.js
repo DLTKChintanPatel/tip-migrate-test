@@ -1,4 +1,4 @@
-// LINT_TAG 7464C06978B6F17337205DFA0143FFE494E61CF826C35011F916BAE0277DC04E
+// LINT_TAG 19EB193B0DBA5BE132154A46A73C87BBE8EE3E4EF5988C65721CB9130C934254
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -263,7 +263,7 @@ class RIResultController extends ReceivingInspectionController {
                 let spcCritSnCount = new Map();
                 let promises = [];
                 for (let result of this.domain.actualCriteriaGridData) {
-                    if (result.spcCritSn) {
+                    if (result.spcCritSn && !(!result.measure && result.measure != 0)) {
                         if (!spcCritSn.includes(result.spcCritSn)) {
                             spcCritSn.push(result.spcCritSn);
                             spcCritSnCount.set(result.spcCritSn, 1);
@@ -282,7 +282,7 @@ class RIResultController extends ReceivingInspectionController {
                     let iterate = (i) => {
                         if (i < this.domain.actualCriteriaGridData.length) {
                             let result = this.domain.actualCriteriaGridData[i];
-                            if (result.spcCritSn) {
+                            if (result.spcCritSn && !(!result.measure && result.measure != 0)) {
                                 let countLeft = spcCritSnCount.get(result.spcCritSn);
                                 spcCritSnCount.set(result.spcCritSn, countLeft - 1);
                                 this.actuallySubmitSpcData(result.spcCritSn, sessionMap.get(result.spcCritSn), result.measure, countLeft).then(() => {
@@ -423,8 +423,6 @@ class RIResultController extends ReceivingInspectionController {
                             } else {
                                 resolve([]);
                             }
-                        } else {
-                            reject('SPC_NO_CRITERIA');
                         }
                     }
                 });
@@ -673,7 +671,7 @@ class RIResultController extends ReceivingInspectionController {
     }
 
     viewSpcPastResults() {
-        if (this.domain.riIdentRec.riRecord.inspStatus == 'C') {
+        if (this.getInspStatus() == 'C') {
             this.actuallyViewSpcPastResults();
         } else {
             this.messageDialogBoxService.show(this.vari[0].INSPECTION_NOT_COMPLETE_SPC_WILL_NOT_INCLUDE_DATA, this.enums.MESSAGE_DIALOG_BOX.YESNO).then((result) => {
@@ -694,7 +692,7 @@ class RIResultController extends ReceivingInspectionController {
     }
 
     allowGenerateNc() {
-        return !this.fieldReadOnly && !this.domain.recordIsEdited && this.domain.riSetup.usingNcTrace === 'T' && this.domain.riIdentRec && this.domain.riIdentRec.riRecord && this.domain.riIdentRec.riRecord.qtyMrb > 0 && this.domain.riIdentRec.riRecord.inspStatus == 'S';
+        return !this.fieldReadOnly && !this.domain.recordIsEdited && this.domain.riSetup.usingNcTrace === 'T' && this.domain.riIdentRec && this.domain.riIdentRec.riRecord && this.domain.riIdentRec.riRecord.qtyMrb > 0 && this.getInspStatus() == 'S';
 }
 
     saveMultiRow(rowData) {
