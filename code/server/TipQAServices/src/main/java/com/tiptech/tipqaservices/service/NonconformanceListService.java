@@ -910,7 +910,7 @@ public class NonconformanceListService {
        
         //Filter those which doesn't have cause code
         logger.debug("queryList causeCode: " + Long.toString(System.currentTimeMillis()));
-        if(ignoreSupplierRestriction != null && ignoreSupplierRestriction){
+        if(isNullorEmpty(userInfo.getRestrictSupplier())){
             ncRecords = ncRecordsWithCauseCode;
         }
         else{
