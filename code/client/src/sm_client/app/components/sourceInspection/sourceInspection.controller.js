@@ -1,4 +1,4 @@
-// LINT_TAG 62B1286F8E9B8186B173DF023B0A19C10E8A65664B69B869DD3570018D251028
+// LINT_TAG 9AD25C646AEADE6169FC21446794CFAD0B5C32B29FDA8EB524AF91466E0986F3
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -184,7 +184,7 @@ class SourceInspectionController extends ComponentController{
             this.siPoLock = false;
         }
         if (this.siConfigData.reqPoLineNumSi == 'T') {
-            this.reqPoLineSi = true;
+            this.reqPoLineSI = true;
         } else {
             this.reqPoLineSI = false;
         }
