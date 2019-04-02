@@ -245,7 +245,8 @@ class GTMasterCalibrationController extends GTMasterController {
             let params = {
                 "loginId": this.userData.loginId,
                 "screenName": this.name,
-                "typeCode": this.gtType.gtType,
+                //"typeCode": this.gtType.gtType,
+                "typeCode": this.domain.gtMaster.gtype,
                 "typeRev": 1,   //GT Master record is not tied to GT type hence use static value for saving UI layout
                 "businessUnit": this.userData.businessUnit
             };

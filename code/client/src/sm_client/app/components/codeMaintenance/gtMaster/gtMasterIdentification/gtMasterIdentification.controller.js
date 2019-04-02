@@ -528,8 +528,9 @@ class GTMasterIdentificationController extends GTMasterController {
             let params = {
                 "loginId": this.userData.loginId,
                 "screenName": this.name,
-                "typeCode": this.gtType.gtType,
-                // "typeRev": this.gtType.typeRev,
+                //"typeCode": this.gtType.gtType,
+                "typeCode": this.domain.gtMaster.gtype,
+                "typeRev": 1,
                 "businessUnit": this.userData.businessUnit
             };
             super.loadUILayout(params).then(result => {
@@ -1939,7 +1940,7 @@ class GTMasterIdentificationController extends GTMasterController {
                     "loginId": this.userData.loginId,
                     "screenName": this.name,
                     "typeCode": gtType,
-                    "typeRev": typeRev,
+                    "typeRev": 1,
                     "businessUnit": this.userData.businessUnit,
                     "layoutObject": uiLayoutString
                 };
