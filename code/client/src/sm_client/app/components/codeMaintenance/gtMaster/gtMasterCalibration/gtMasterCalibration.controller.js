@@ -1,4 +1,4 @@
-// LINT_TAG 2EFDEC9220F499E3BDEE2C11761AE47EDBC13A5600DFDC24AC88B84C28259E76
+// LINT_TAG 9E2269281D758E7877D0ED1DB774CAE5A437AE50D808CA90811CBE738AC7035E
 'use strict';
 import $log from 'hlog';
 import GTMasterController from '../gtMaster.controller'
@@ -23,6 +23,7 @@ class GTMasterCalibrationController extends GTMasterController {
         if(this.$state.current.name.includes('gttypeuiconfig')){
             this.isFromGtMasterUIConfig = true;
             this.gttypedomain = gttypedomain;
+            this.gtType = gttypedomain.gtType;
         } else {
             this.isFromGtMasterUIConfig = false;
         }
@@ -244,7 +245,8 @@ class GTMasterCalibrationController extends GTMasterController {
             let params = {
                 "loginId": this.userData.loginId,
                 "screenName": this.name,
-                "typeCode": this.gtType.gtType,
+                //"typeCode": this.gtType.gtType,
+                "typeCode": this.domain.gtMaster.gtype,
                 "typeRev": 1,   //GT Master record is not tied to GT type hence use static value for saving UI layout
                 "businessUnit": this.userData.businessUnit
             };
@@ -716,8 +718,8 @@ class GTMasterCalibrationController extends GTMasterController {
         //TODO: Need to find a way to save UI layout for all the screen at once so it increment only revision by 1
         // this.saveGtType().then(success => {
         //     if (success) {
-                this.updateRecordsToElementsRelation();
-                let gtType = this.gtType.gtType;
+                //this.updateRecordsToElementsRelation();
+                let gtType = this.gtType.gtype;
                 let criticalView = this.getViewWithoutDataSources(this.criticalView);
                 let GTDrawerView = this.getViewWithoutDataSources(this.GTDrawerView);
 

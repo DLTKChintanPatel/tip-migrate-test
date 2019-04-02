@@ -1,4 +1,4 @@
-// LINT_TAG 22705195414720E1716319BFB2F9A47B1776E04820615EDFDFD2EB1F886F1692
+// LINT_TAG 3B65E3F9D3F43CBA5CDBB9DDB6F90B0E71BBE455CF7DBF4587FEBD2F42E3DE60
 'use strict';
 import $log from 'hlog';
 import GTMasterController from '../gtMaster.controller'
@@ -24,6 +24,7 @@ class GTMasterPropertyRecordController extends GTMasterController {
         if(this.$state.current.name.includes('gttypeuiconfig')){
             this.isFromGtMasterUIConfig = true;
             this.gttypedomain = gttypedomain;
+            this.gtType = gttypedomain.gtType;
         } else {
             this.isFromGtMasterUIConfig = false;
         }
@@ -880,8 +881,8 @@ class GTMasterPropertyRecordController extends GTMasterController {
         //TODO: Need to find a way to save UI layout for all the screen at once so it increment only revision by 1
         // this.saveGtType().then(success => {
         //     if (success) {
-                this.updateRecordsToElementsRelation();
-                let gtType = this.gtType.gtType;
+                //this.updateRecordsToElementsRelation();
+                let gtType = this.gtType.gtype;
                 let criticalView = this.getViewWithoutDataSources(this.criticalView);
                 let contractView = this.getViewWithoutDataSources(this.contractView);
                 let inventoryView = this.getViewWithoutDataSources(this.inventoryView);
