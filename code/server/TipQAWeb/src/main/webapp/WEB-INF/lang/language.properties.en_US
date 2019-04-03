@@ -9579,3 +9579,5 @@ PLEASE_ENTER_VALID_GT_TYPE = Please Enter a Valid GT Type
 DUPLICATE_GT_TYPE = Duplicate GT Type
 DUPLICATE_GT_TYPE_USE_HISTORY = Duplicate GT Type use history?
 ASSET_USAGE = Asset Usage
+BEFORE = Before
+AFTER = After
