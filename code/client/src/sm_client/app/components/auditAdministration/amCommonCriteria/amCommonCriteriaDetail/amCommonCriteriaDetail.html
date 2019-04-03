@@ -2,18 +2,18 @@
     <div class="row margin-btn-rows">   
         <div class="col-md-3">
             <label class="wrap-lablel" style="width:160px;"  ng-attr-title="{{vm.vari[0].SPECIFIC_CRIT_CODE}}">{{vm.vari[0].COMMON_CRITERIA_CODE }}</label>
-            <input type="text" id="critCode" ng-disabled="!vm.amcommoncriteriadomain.recordCreationInProcess" ng-model="vm.critRecord.critCode" class="form-control" ng-change="vm.dataChanged()" capitalize="true" ng-class="{'required-field': vm.element.drawRedBorder}"/>
+            <input type="text" id="critCode" ng-disabled="!vm.domain.recordCreationInProcess" ng-model="vm.critRecord.critCode" class="form-control" ng-change="vm.dataChanged()" capitalize="true" ng-class="{'required-field': vm.element.drawRedBorder}"/>
         </div>
         <div class="col-md-3">
             <label class="wrap-lablel" style="width:160px;" ng-attr-title="{{vm.vari[0].DESCRIPTION}}">{{vm.vari[0].DESCRIPTION }}</label>
-            <input type="text" ng-model="vm.critRecord.critDesc" ng-disabled="vm.isScreenReadOnly" class="form-control" ng-change="vm.dataChanged()" ng-class="{'required-field': vm.element.drawRedBorder}"/>
+            <input type="text" ng-model="vm.critRecord.critDesc" ng-disabled="vm.domain.isScreenReadOnly" class="form-control" ng-change="vm.dataChanged()" ng-class="{'required-field': vm.element.drawRedBorder}"/>
         </div>
         <div class="col-md-3">
             <label>{{ vm.vari[0].SKILL_LEVEL }}</label><span ng-show="vm.isRequired" class="required">*</span>
             <div class="row no-gutters">
                 <div class="col-xs-5 col-sm-5 col-lg-5 col-md-5">
                     <select   ng-change="vm.skillLevelChanged()" ng-model="vm.critRecord.skillLevel" class="form-control" ng-class="{'required-field': vm.element.drawRedBorder}" ng-options="temp for temp in vm.skillLevelElementArrayList"
-                    ng-disabled="vm.isScreenReadOnly"></select>
+                    ng-disabled="vm.domain.isScreenReadOnly"></select>
                     <option value=""></option>
                 </div>
                 <div class="col-xs-7 col-sm-7 col-lg-7 col-md-7">
@@ -25,7 +25,7 @@
     <div class="row margin-btn-rows">   
         <div class="col-md-3">
             <label class="wrap-lablel" style="width:160px;" ng-attr-title="{{vm.vari[0].DISPLAY_ORDER}}">{{vm.vari[0].DISPLAY_ORDER }}</label>
-            <input type="number" ng-model="vm.critRecord.critCodeOrder" ng-disabled="vm.isScreenReadOnly" class="form-control" ng-change="vm.dataChanged()" ng-class="{'required-field': vm.drawRedBorder}"/>
+            <input type="number" ng-model="vm.critRecord.critCodeOrder" ng-disabled="vm.domain.isScreenReadOnly" class="form-control" ng-change="vm.dataChanged()" ng-class="{'required-field': vm.drawRedBorder}"/>
         </div>
     </div>
     <div class="row margin-btn-rows">
@@ -41,7 +41,7 @@
                         ng-true-value="'T'" 
                         ng-false-value="'F'" 
                         ng-change="vm.dataChanged()"
-                        ng-disabled="vm.isScreenReadOnly"
+                        ng-disabled="vm.domain.isScreenReadOnly"
                     > 
                     {{vm.vari[0].PASS_OR_FAIL_REQUIRED}}
                 </label>
@@ -53,7 +53,7 @@
             <div class="row margin-btn-rows">
                 <div class="col-sm-6" style="height:58px;">
                     <label>{{ vm.vari[0].DM_TEMPLATE_TOOLBAR }}</label><span ng-show="vm.isRequired" class="required">*</span>
-                    <attachmentbar id="dmTemplateToolbar" class="dropdown" settings="vm.dmTemplateAttachmentSettings" save-parent="vm.dmTemplateAttachmentSaveEvent(attachmentGrp)" ng-disabled="vm.isScreenReadOnly"></attachmentbar>
+                    <attachmentbar id="dmTemplateToolbar" class="dropdown" settings="vm.dmTemplateAttachmentSettings" save-parent="vm.dmTemplateAttachmentSaveEvent(attachmentGrp)" ng-disabled="vm.domain.isScreenReadOnly"></attachmentbar>
                 </div>
             </div>
         </div>
@@ -83,15 +83,15 @@
                 <div class="row margin-btn-rows">
                     <div class="col-sm-4">
                         <label class="wrap-lablel" style="width:160px;" ng-attr-title="{{vm.vari[0].MINIMUM}}">{{vm.vari[0].MINIMUM }}</label>
-                        <input type="number" ng-model="vm.critRecord.minScore" ng-disabled="vm.isScreenReadOnly" class="form-control" ng-class="{'required-field': vm.drawRedBorder}"/>                
+                        <input type="number" ng-model="vm.critRecord.minScore" ng-disabled="vm.domain.isScreenReadOnly" class="form-control" ng-class="{'required-field': vm.drawRedBorder}" ng-change="vm.dataChanged()"/>                
                     </div>
                     <div class="col-sm-4">
                         <label class="wrap-lablel" style="width:160px;" ng-attr-title="{{vm.vari[0].MAXIMUM}}">{{vm.vari[0].MAXIMUM }}</label>
-                        <input type="number" ng-model="vm.critRecord.maxScore" ng-disabled="vm.isScreenReadOnly" class="form-control" ng-class="{'required-field': vm.drawRedBorder}"/>                
+                        <input type="number" ng-model="vm.critRecord.maxScore" ng-disabled="vm.domain.isScreenReadOnly" class="form-control" ng-class="{'required-field': vm.drawRedBorder}" ng-change="vm.dataChanged()"/>                
                     </div>
                     <div class="col-sm-4">
                         <label class="wrap-lablel" style="width:160px;" ng-attr-title="{{vm.vari[0].WEIGHT}}">{{vm.vari[0].WEIGHT }}</label>
-                        <input type="number" ng-model="vm.critRecord.weight" ng-disabled="vm.isScreenReadOnly"  class="form-control" ng-class="{'required-field': vm.drawRedBorder}"/>                
+                        <input type="number" ng-model="vm.critRecord.weight" ng-disabled="vm.domain.isScreenReadOnly"  class="form-control" ng-class="{'required-field': vm.drawRedBorder}" ng-change="vm.dataChanged()"/>                
                     </div>
                 </div>       
             </div>
@@ -99,20 +99,20 @@
     </div>
     <div class="margin-btn-rows">
         <div class="row">
-            <div class="col-sm-12">
+            <div class="col-sm-12" style="height:215px;">
                 <label>{{ vm.vari[0].CRITERIA_INSTRUCTION }}</label>
                 <span ng-show="true" class="required">*</span>
                 <div id="htmlEditorContainer" dx-html-editor="vm.getEditorConfig()"></div>
-                <!-- <textarea id="instructionsMemo" ng-model="vm.domain.memoText" class="form-control" style="overflow:auto;resize:both;height:150px"  ng-disabled="vm.isScreenReadOnly" ></textarea> 
+                <!-- <textarea id="instructionsMemo" ng-model="vm.domain.memoText" class="form-control" style="overflow:auto;resize:both;height:150px"  ng-disabled="vm.domain.isScreenReadOnly" ></textarea> 
                 <div id="instructionsMemo" contenteditable="false" class="form-control input-md" style="overflow:auto;resize:both;height:150px" 
                     ng-model="vm.domain.memoText"
-                    ng-disabled="vm.isScreenReadOnly"
+                    ng-disabled="vm.domain.isScreenReadOnly"
                 ></div>-->
             </div>
         </div>
         <div class="row">
             <div class="col-sm-12" style="height:24px;">
-                <attachmentbar class="dropdown" settings="vm.instructionAttachSettings" save-parent="vm.instAttachmentSaveEvent(attachmentGrp)" ng-disabled="vm.element.isReadOnly"></attachmentbar>
+                <attachmentbar class="dropdown" settings="vm.instructionAttachSettings" save-parent="vm.instAttachmentSaveEvent(attachmentGrp)" ng-disabled="vm.domain.isScreenReadOnly"></attachmentbar>
             </div>
         </div>
     </div>
