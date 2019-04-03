@@ -1,4 +1,4 @@
-// LINT_TAG EA760C22CA7C4354B3FD1FD7F30E9AA2CB15446E3C7BDF49AF1BAF5B5F8AEF04
+// LINT_TAG ADC8CC2C5DF8CBB0C679D7E7A64CC5A2D92707AB1B3D2BC7A6EBC855AA8A0710
 'use strict';
 import $log from 'hlog';
 //import documentManagementController from '../documentManagement.controller';
@@ -266,6 +266,7 @@ class dmProcessController extends ComponentController {
         angular.element('#poNumberQuery').modal('hide');
         this.createDm.poNumber = rows[0].poNumber;
         this.createDm.poLine = rows[0].poLine;
+        this.createDm.releaseNum = rows[0].releaseNum;
         this.createDm.programCode = rows[0].programCode ? rows[0].programCode : null;
         this.createDm.factoryCode = rows[0].factoryCode ? rows[0].factoryCode : null;
         this.createDm.location = rows[0].location ? rows[0].location : null;
@@ -749,29 +750,33 @@ class dmProcessController extends ComponentController {
                 }
                 //set new dmRecord
                 this.domain.dmData.dmRecord = angular.copy(data.data.dmDocument);
+                if(this.domain.dmData.dmRecord) {
+                    //reset domain copy
+                    this.domain.makeDmCopy();
 
-                //reset domain copy
-                this.domain.makeDmCopy();
-
-                //show the failed children processed
-                if(data.data.childDocsFailures != null && data.data.childDocsFailures.length > 0){
-                    let childDocsFailureList = [];
-                    for(var i = 0;i < data.data.childDocsFailures.length; i++){
-                        childDocsFailureList.push(data.data.childDocsFailures[i].dmsn);
+                    //show the failed children processed
+                    if(data.data.childDocsFailures != null && data.data.childDocsFailures.length > 0){
+                        let childDocsFailureList = [];
+                        for(var i = 0;i < data.data.childDocsFailures.length; i++){
+                            childDocsFailureList.push(data.data.childDocsFailures[i].dmsn);
+                        }
+                        this.warningMessage = this.vari[0].FAILED_TO_PROCESS_CHILD_DOCS;
+                        this.warningMessage = this.warningMessage.replace("%1%", childDocsFailureList.toString());
+                        angular.element("#warningMessDm").modal("show");
                     }
-                    this.warningMessage = this.vari[0].FAILED_TO_PROCESS_CHILD_DOCS;
-                    this.warningMessage = this.warningMessage.replace("%1%", childDocsFailureList.toString());
-                    angular.element("#warningMessDm").modal("show");
-                }
 
-                if(this.domain.dmData.dmRecord.dmStatus == "WE") {
-                    this.$state.go( 'app.documentmanagement.dmprocess.dmevaluation.dmparentdocument', {} );
-                } else if (this.domain.dmData.dmRecord.dmStatus == "WA"){
-                    this.$state.go( 'app.documentmanagement.dmprocess.dmapprovals', {} );
-                } else if (this.domain.dmData.dmRecord.dmStatus == "WR"){
-                    this.$state.go( 'app.documentmanagement.dmprocess.dmrelease', {} );
-                }else if (this.domain.dmData.dmRecord.dmStatus == "REL"){
-                    this.$state.go( 'app.documentmanagement.dmprocess.dmreleaseddocument', {} );
+                    if(this.domain.dmData.dmRecord.dmStatus == "WE") {
+                        this.$state.go( 'app.documentmanagement.dmprocess.dmevaluation.dmparentdocument', {} );
+                    } else if (this.domain.dmData.dmRecord.dmStatus == "WA"){
+                        this.$state.go( 'app.documentmanagement.dmprocess.dmapprovals', {} );
+                    } else if (this.domain.dmData.dmRecord.dmStatus == "WR"){
+                        this.$state.go( 'app.documentmanagement.dmprocess.dmrelease', {} );
+                    }else if (this.domain.dmData.dmRecord.dmStatus == "REL"){
+                        this.$state.go( 'app.documentmanagement.dmprocess.dmreleaseddocument', {} );
+                    }
+                } else {
+                    this.warningMessage = this.vari[0].UNABLE_TO_PROCESS_DM_DUE_TO_UNKNOWN_ERROR;
+                    angular.element("#warningMessDm").modal("show");
                 }
             }
         });
