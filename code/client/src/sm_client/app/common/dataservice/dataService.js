@@ -7003,7 +7003,6 @@ class DataService {
     
     // tcm work order relation
     getTcmWorkOrderList(params) {
-        debugger
         if (params === undefined || params === null || params.length == 0) {
             return Q.get(this).when([]);
         }
@@ -7014,7 +7013,6 @@ class DataService {
         return Q.get(this).when(filteredData);
     }
     addTcmWorkOrderList(params) {
-        debugger
         if (Array.isArray(params)) {
             this.gridData = this.gridData.concat(params);
         } else {
@@ -7022,22 +7020,28 @@ class DataService {
         }
     }
     deleteTcmWorkOrderRecord(params) {
-        debugger
         let index = this.gridData.indexOf(params);
         this.gridData.splice(index, 1);
     }
     storeTcmWorkOrderRecord(params) {
-        debugger
         let data = params;
         this.gridData = angular.copy(params);
     }
     updateTcmWorkOrderRecord(params) {
-        debugger
         let idx = this.gridData.indexOf(params['old']);
         let newRecord = angular.copy(params['new']);
         this.gridData[idx] = newRecord;
         return Q.get(this).when(true);
-    } 
+    }
+    checkTcmNewRecordValidity(params) {
+        if (params.parentWorkOrder == null || params.parentWorkOrder == undefined || params.parentWorkOrder.length == 0) {
+            return false;
+        }
+        else if (params.childWorkOrder == null || params.childWorkOrder == undefined || params.childWorkOrder.length == 0) {
+            return false;
+        }
+        return true;
+    }
 	
     getTcmInventoryList(params) {
         return this.doPut('tcm/queryTcmInventoryList', params);
