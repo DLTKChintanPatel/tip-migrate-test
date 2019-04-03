@@ -9482,7 +9482,8 @@ PLEASE_ENTER_REASSIGN_COMMENTS = Please enter a Reason for Reassignment Comment 
 ENABLE_TRANSACTION_LOGGING = Enable Transaction Logging
 ENABLE_TRANSACTION_LOG_WARNING_MESSAGE = Warning: When Transaction Logging is enabled, the database size would grow due to logging.  Please work with your DBA to cleanup G_TRANSACT_LOG table as needed.
 SERIAL_NUMBER_ASSIGNMENT_HISTORY = Serial Number Assignment History
-SERIAL_NUMBER_STATUS_HISTORY = Serial Number Status HistoryTEMPERATURE_CONTROLLED_MATERIAL = Temperature Controlled Material
+SERIAL_NUMBER_STATUS_HISTORY = Serial Number Status History
+TEMPERATURE_CONTROLLED_MATERIAL = Temperature Controlled Material
 CONFIG_OVERWRITE_WARN = A saved query with that name already exists. Press OK to update it ?
 TRACEABLE_ELEMENT_TRANSACTIONS = Traceable Element Transactions
 INSPECTION_PART_REVISION = Inspection Part Revision
@@ -9573,9 +9574,18 @@ ENTER_PREVENTIVE_MAINTENANCE_TYPE = Please enter a Preventive Maintenance Type b
 PLEASE_ENTER_VALID_GT_TYPE = Please Enter a Valid GT Type
 TRACEABLE_HISTORY = Traceable History
 BUYOFF_NC_LINE = Buyoff NC Line
-
-CLEAR_EXISTING = Clear ExistingENTER_PREVENTIVE_MAINTENANCE_TYPE = Please enter a Preventive Maintenance Type before continuing
+UNABLE_TO_PROCESS_DM_DUE_TO_UNKNOWN_ERROR = Unable to process DM due to unknown error. Please check the server logs for details.
+DUPLICATE_TOOL_TYPE_STOCK_ROOM_REL_EXIST = A duplicate Tool Type and Stock Room relation already exists. Please re-enter.
+WARN_ENTER_VALID_GT_TYPE = Please enter valid GT Type before continuing.
+WARN_ENTER_VALID_STOCK_ROOM = Please enter valid Stock Room before continuing.
+ALLOW_USERS_COMBINED_ACCESS_TO_TOOL_TYPES = Allow users combined access to Tool Types(related below) for GT Processing
+CLEAR_EXISTING = Clear Existing
+ENTER_PREVENTIVE_MAINTENANCE_TYPE = Please enter a Preventive Maintenance Type before continuing
 PLEASE_ENTER_VALID_GT_TYPE = Please Enter a Valid GT Type
 DUPLICATE_GT_TYPE = Duplicate GT Type
 DUPLICATE_GT_TYPE_USE_HISTORY = Duplicate GT Type use history?
+ASSET_USAGE = Asset Usage
+BEFORE = Before
+AFTER = After
+BUYOFF_NC_LINE = Buyoff NC Line
 ASSET_USAGE = Asset Usage

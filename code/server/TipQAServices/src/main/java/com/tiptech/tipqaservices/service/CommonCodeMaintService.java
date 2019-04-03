@@ -1,4 +1,4 @@
-// LINT_TAG 51D216E290580DE6C60A672C57D1DB3571B94C9D277A2DD549B877E8E2AEE62B
+// LINT_TAG 406F351B5327B432BE0AE49BD98A3B2AACBF9F1B37C90C93F93872C0504DB45E
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -74,6 +74,7 @@ import com.tiptech.tipqadatamodel.dao.GtStatusDAO;
 import com.tiptech.tipqadatamodel.dao.GtStdUsedDAO;
 import com.tiptech.tipqadatamodel.dao.GtStockRoomDAO;
 import com.tiptech.tipqadatamodel.dao.GtToolClassDAO;
+import com.tiptech.tipqadatamodel.dao.GtToolCriteriaDAO;
 import com.tiptech.tipqadatamodel.dao.GtToolCriticalityDAO;
 import com.tiptech.tipqadatamodel.dao.GtToolFamilyDAO;
 import com.tiptech.tipqadatamodel.dao.GtToolLimitationsDAO;
@@ -320,6 +321,8 @@ import com.tiptech.tipqadatamodel.dto.GtMasterRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GtMasterUsageRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GtPreventMaintenanceRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GtProcessItemDTO;
+import com.tiptech.tipqadatamodel.dto.GtProcessRequestDTO;
+import com.tiptech.tipqadatamodel.dto.GtProcessResponseDTO;
 import com.tiptech.tipqadatamodel.dto.GtProgramToLoginRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GtProgramToLoginRequestListDTO;
 import com.tiptech.tipqadatamodel.dto.GtRepairCdRequestDTO;
@@ -415,6 +418,7 @@ import com.tiptech.tipqadatamodel.dto.WorkOrderTypeListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.WorkOrderTypeListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.WorkOrderTypeUpdateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.WorkOrderTypeUpdateResponseDTO;
+import com.tiptech.tipqadatamodel.dto.gtToolCriteriaDTO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
@@ -529,6 +533,7 @@ import com.tiptech.tipqaservices.dto.ManufacturerSiteListRequestDTO;
 import com.tiptech.tipqaservices.dto.ManufacturerSiteListResponseDTO;
 import com.tiptech.tipqaservices.dto.ManufacturerSiteUpdateRequestDTO;
 import com.tiptech.tipqaservices.dto.ManufacturerSiteUpdateResponseDTO;
+import com.tiptech.tipqaservices.dto.MemoRequestDTO;
 import com.tiptech.tipqaservices.dto.OperationStatusListRequestDTO;
 import com.tiptech.tipqaservices.dto.OperationStatusListResponseDTO;
 import com.tiptech.tipqaservices.dto.PartCriticalityUpdateRequestDTO;
@@ -864,6 +869,9 @@ public class CommonCodeMaintService {
 
     @Autowired
     private WorkOrderCompleteService workOrderCompleteService;
+    
+    @Autowired
+    private GtToolCriteriaDAO gtToolCriteriaDAO;
     
     @Transactional
     public GtPwadminResponseDTO getGtPwadmin(GtPwadminRequestDTO req) throws Exception {
@@ -3391,6 +3399,74 @@ public class CommonCodeMaintService {
         return response;
 
     }
+    
+           
+    public GtProcessResponseDTO gtProcessData(GtProcessRequestDTO req) throws Throwable {
+        GtProcessResponseDTO response = new GtProcessResponseDTO();
+        List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit());
+       
+        //get existing tool criteria
+        response.setToolCriteria(transformToolCriteriaResults(businessUnits, req.getGtsn()));
+        
+        return response;
+    }
+    
+    private List<gtToolCriteriaDTO> transformToolCriteriaResults(List<String> businessUnits, Long gtsn){
+        List<gtToolCriteriaDTO> critList = gtToolCriteriaDAO.getGtToolCriteriaList(businessUnits, gtsn);
+        for(gtToolCriteriaDTO crit : critList){
+            
+            //get Common or Specific Criteria
+            if(("C").equals(crit.getCritType())){
+
+                GtCommCritHist calHist = gtCommCritDAO.getCommonCriteriaHist(businessUnits, crit.getCritRev(), crit.getCritSn());
+                crit.setCritDesc(calHist.getCritDesc());
+                crit.setInstructionMtsn(calHist.getInstMtsn());
+                crit.setSpecMin(calHist.getSpecMin());
+                crit.setSpecMax(calHist.getSpecMax());
+                crit.setTarget(calHist.getTarget());
+                crit.setMeasurementReq(calHist.getMeasurementReq());
+                crit.setMinimumNumberToolsRequired(calHist.getMinimumNumberToolsRequired());
+                crit.setUnits2(calHist.getUnits2());
+            } else {
+                GtCalCriteriahst calHist = gtCalCriteriaSpecificDAO.getCommonCalibration(businessUnits, crit.getCritRev(), crit.getCritCode());
+                crit.setCritDesc(calHist.getCritDesc());
+                crit.setInstructionMtsn(calHist.getInstMtsn());
+                crit.setSpecMin(calHist.getSpecMin());
+                crit.setSpecMax(calHist.getSpecMax());
+                crit.setTarget(calHist.getTarget());
+                crit.setMeasurementReq(calHist.getMeasurementReq());
+                crit.setComponentPartNumber(calHist.getComponentPartNumber());
+                crit.setMinimumNumberToolsRequired(calHist.getMinimumNumberToolsRequired());
+                crit.setUnits2(calHist.getUnits2());
+            }
+            
+            // get Memo Text
+            if ( !isNull( crit.getCalResultMtsn()) && crit.getCalResultMtsn() != 0 ) {
+                MemoRequestDTO memoRequestDTO = new MemoRequestDTO();
+                memoRequestDTO.setModuleType( "GT" );
+                memoRequestDTO.setrStatus( "A" );
+                
+                memoRequestDTO.setMtsn( crit.getCalResultMtsn() );
+                crit.setResultText(memoService.getMemoText( memoRequestDTO, crit.getBusinessUnit(), false ).getText() );
+            } else {
+                crit.setResultText( "" );
+            }
+            
+            // get Instruction Text
+            if ( !isNull( crit.getInstructionMtsn()) && crit.getInstructionMtsn() != 0 ) {
+                MemoRequestDTO memoRequestDTO = new MemoRequestDTO();
+                memoRequestDTO.setModuleType( "GT" );
+                memoRequestDTO.setrStatus( "A" );
+                
+                memoRequestDTO.setMtsn( crit.getInstructionMtsn() );
+                crit.setInstructionText(memoService.getMemoText( memoRequestDTO, crit.getBusinessUnit(), false ).getText() );
+            } else {
+                crit.setInstructionText( "" );
+            }
+        }
+        return critList;
+    }
+            
 
     private void critType(StringBuilder sql, QuerySpecificDTO curr) {
         List vals = curr.getValues();

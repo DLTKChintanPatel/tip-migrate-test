@@ -1,4 +1,4 @@
-// LINT_TAG 29345E602BB92392E755BE08E8B076726E0E436D93CAF1E832E9E015D5254C70
+// LINT_TAG 64AF082F74931F6AD310BD51C50BBA0F91951BF82F2A0E405BEACF3BB4052EB8
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -6,14 +6,17 @@
  */
 package com.tiptech.tipqadatamodel.dao;
 
+import com.tiptech.tipqadatamodel.domain.AcGtAccess;
 import com.tiptech.tipqadatamodel.domain.GtType;
 import com.tiptech.tipqadatamodel.domain.GtTypeHist;
+import com.tiptech.tipqadatamodel.domain.ZNextId;
 import com.tiptech.tipqadatamodel.dto.GtTypeRequestDTO;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import java.util.List;
 import org.hibernate.Criteria;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
+import org.hibernate.Transaction;
 import org.hibernate.criterion.Order;
 import org.hibernate.criterion.Restrictions;
 import static org.springframework.beans.BeanUtils.copyProperties;
@@ -962,6 +965,33 @@ public class GtTypeDOA extends BaseDAO {
         GtTypeHist gtTypeHist = new GtTypeHist();
         copyProperties(gtType, gtTypeHist);
         session.save(gtTypeHist);
+    }
+    
+    public Boolean saveOrUpdateAcGtAccess(AcGtAccess acGtAccess){    
+        ZNextId zNextId = null;
+        if(acGtAccess.getAcGtAccessPk() == 0) {
+            zNextId = getNext("AC_GT_ACCESS", acGtAccess.getBusinessUnit(), "AC_GTSN");
+            acGtAccess.setAcGtsn(zNextId.getNextId());
+        }
+        Transaction tx = null;
+        Boolean isSuccess = false;
+        Session session = sessionFactory.openSession();
+        try {
+            tx = session.beginTransaction(); 
+            tx.setTimeout(1000); 
+            session.saveOrUpdate(acGtAccess); 
+            tx.commit(); 
+            isSuccess = true;
+        } catch (Exception e) { 
+            if (tx != null) { 
+                tx.rollback(); 
+            } 
+            isSuccess = false;
+            throw e; 
+        } finally {
+            session.close();
+        }
+        return isSuccess;
     }
     
 }

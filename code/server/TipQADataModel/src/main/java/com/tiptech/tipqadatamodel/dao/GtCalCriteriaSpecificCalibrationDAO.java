@@ -1,16 +1,12 @@
+// LINT_TAG C26F2C78145BB4B11B3556E3593D2A8EF3D00CCC45A788B7028DFD1CC5CCD6B9
 package com.tiptech.tipqadatamodel.dao;
 
-import com.tiptech.tipqadatamodel.domain.CaTypeHist;
 import com.tiptech.tipqadatamodel.domain.GtCalCriteria;
 import com.tiptech.tipqadatamodel.domain.GtCalCriteriahst;
-import com.tiptech.tipqadatamodel.domain.GtCommCrit;
-import com.tiptech.tipqadatamodel.domain.GtCommCritHist;
 import com.tiptech.tipqadatamodel.dto.GtCalCriteriaSpecificCalibrationRequestDTO;
 
 import com.tiptech.tipqadatamodel.util.StringHelper;
-import java.math.BigDecimal;
 import java.util.ArrayList;
-import java.util.Date;
 import java.util.List;
 import static java.util.Objects.isNull;
 import org.hibernate.Criteria;
