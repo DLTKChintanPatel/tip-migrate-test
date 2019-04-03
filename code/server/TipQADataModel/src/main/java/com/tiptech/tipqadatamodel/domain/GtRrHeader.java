@@ -3,6 +3,12 @@ package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
 
+import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
+import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
+import com.tiptech.tipqadatamodel.util.JsonDateDetailedDeserializer;
+import com.tiptech.tipqadatamodel.util.JsonDateDetailedSerializer;
+import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
 import java.math.BigDecimal;
 import java.util.Date;
 
@@ -11,41 +17,42 @@ import java.util.Date;
  */
 public class GtRrHeader  extends DomainBase {
 
-
-     private long gtRrHeaderPk;
-     private long gtrrsn;
-     private String businessUnit;
-     private String customerName;
-     private String partNumber;
-     private String toolNum;
-     private String characteristic;
-     private BigDecimal nominal;
-     private BigDecimal tolerancePlus;
-     private BigDecimal toleranceMinus;
-     private Date dateModified;
-     private String whoModified;
-     private BigDecimal repEv;
-     private BigDecimal repAv;
-     private BigDecimal rr;
-     private BigDecimal partPv;
-     private BigDecimal totalTv;
-     private BigDecimal eqpvar;
-     private BigDecimal apprvari;
-     private BigDecimal rrpercent;
-     private BigDecimal partvari;
-     private BigDecimal eqptol;
-     private BigDecimal apprtol;
-     private BigDecimal rrpercenttol;
-     private BigDecimal partvartol;
-     private BigDecimal xbarbar;
-     private BigDecimal rbarbar;
-     private BigDecimal xucl;
-     private BigDecimal xlcl;
-     private BigDecimal rucl;
-     private BigDecimal rlcl;
-     private BigDecimal rp;
-     private BigDecimal xdiff;
-     private String toolFamily;
+    protected long gtRrHeaderPk;
+    protected long gtrrsn;
+    protected String businessUnit;
+    protected String customerName;
+    protected String partNumber;
+    protected String toolNum;
+    protected String characteristic;
+    protected BigDecimal nominal;
+    protected BigDecimal tolerancePlus;
+    protected BigDecimal toleranceMinus;
+    @JsonSerialize(using=JsonDateDetailedSerializer.class)
+    @JsonDeserialize(using=JsonDateDetailedDeserializer.class)
+    protected Date dateModified;
+    protected String whoModified;
+    protected BigDecimal repEv;
+    protected BigDecimal repAv;
+    protected BigDecimal rr;
+    protected BigDecimal partPv;
+    protected BigDecimal totalTv;
+    protected BigDecimal eqpvar;
+    protected BigDecimal apprvari;
+    protected BigDecimal rrpercent;
+    protected BigDecimal partvari;
+    protected BigDecimal eqptol;
+    protected BigDecimal apprtol;
+    protected BigDecimal rrpercenttol;
+    protected BigDecimal partvartol;
+    protected BigDecimal xbarbar;
+    protected BigDecimal rbarbar;
+    protected BigDecimal xucl;
+    protected BigDecimal xlcl;
+    protected BigDecimal rucl;
+    protected BigDecimal rlcl;
+    protected BigDecimal rp;
+    protected BigDecimal xdiff;
+    protected String toolFamily;
 
     public GtRrHeader() {
     }

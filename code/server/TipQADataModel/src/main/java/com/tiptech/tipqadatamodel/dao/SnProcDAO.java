@@ -1185,16 +1185,16 @@ public class SnProcDAO extends BaseDAO {
                                                                            String workCenter, Date dateOfOperationFrom, Date dateofOperationTo, String itemTypeE, String itemTypeM, String itemTypeP, String priority, String woStatus, String project, String routeTempUsed, Long routeTempRev,
                                                                            String planner, Date dateReleasedFrom, Date dateReleasedTo, Date schedCompDatefrom, Date schedCompDateTo, String businessUnit, List<String> businessUnitList, String checkProjectAccess, String loginId) throws Exception {
         Session session = sessionFactory.getCurrentSession();
-        List<String> itemTypeList = new ArrayList<>();
-        if(!isNullorEmpty(itemTypeE) && "T".equals(itemTypeE)){
-            itemTypeList.add("E");
-        }
-        if(!isNullorEmpty(itemTypeM) && "T".equals(itemTypeM)){
-            itemTypeList.add("M");
-        }
-        if(!isNullorEmpty(itemTypeP) && "T".equals(itemTypeP)){
-            itemTypeList.add("P");
-        }
+//        List<String> itemTypeList = new ArrayList<>();
+//        if(!isNullorEmpty(itemTypeE) && "T".equals(itemTypeE)){
+//            itemTypeList.add("E");
+//        }
+//        if(!isNullorEmpty(itemTypeM) && "T".equals(itemTypeM)){
+//            itemTypeList.add("M");
+//        }
+//        if(!isNullorEmpty(itemTypeP) && "T".equals(itemTypeP)){
+//            itemTypeList.add("P");
+//        }
         StringBuilder sql = new StringBuilder( 2048 );
         sql.append( "SELECT SN_TRANS_CURR.*,\n" +
                     "       G_ITEM_MASTER.ITEM_TYPE,\n" +
@@ -1312,7 +1312,12 @@ public class SnProcDAO extends BaseDAO {
             sql.append(" AND (SN_TRANS_CURR.NEXT_OPERATION_STEP_ORDER_SUB = :nextOpStepOrderSub) \n");
         }
         if(!isNullorEmpty(passFail)){
-            sql.append(" AND (SN_TRANS_CURR.PASS_FAIL = :passFail) \n");
+            if(passFail.contains("%") || passFail.contains("_")){
+                 sql.append(" AND (SN_TRANS_CURR.PASS_FAIL like :passFail) \n");
+            }
+            else{
+                 sql.append(" AND (SN_TRANS_CURR.PASS_FAIL = :passFail) \n");
+            }
         }
         if(!isNullorEmpty(nextOp)){
             if(nextOp.contains("%") || nextOp.contains("_")){
@@ -1405,9 +1410,9 @@ public class SnProcDAO extends BaseDAO {
         if(!isNull(schedCompDateTo)){
             sql.append(" AND (G_WORK_ORDERS.SCH_COMPLETE_DATE <= :schedCompDateTo) \n");
         }
-        if(!isNull(itemTypeList) && !itemTypeList.isEmpty()){
-            sql.append(" AND (G_ITEM_MASTER.ITEM_TYPE IN (:itemTypeList)) \n");
-        }
+//        if(!isNull(itemTypeList) && !itemTypeList.isEmpty()){
+//            sql.append(" AND (G_ITEM_MASTER.ITEM_TYPE IN (:itemTypeList)) \n");
+//        }
         
         if("T".equals(checkProjectAccess)){
             sql.append(projectAccess.createProjectSQL("G_WORK_ORDERS.PROJECT", loginId, businessUnit, true));
@@ -1520,9 +1525,9 @@ public class SnProcDAO extends BaseDAO {
         if(!isNull(schedCompDateTo)){
             query.setParameter("schedCompDateTo", schedCompDateTo);
         }
-        if(!isNull(itemTypeList) && !itemTypeList.isEmpty()){
-            query.setParameterList("itemTypeList", itemTypeList);
-        }
+//        if(!isNull(itemTypeList) && !itemTypeList.isEmpty()){
+//            query.setParameterList("itemTypeList", itemTypeList);
+//        }
         
         List<Object[]> qlist = query.list();
         TraceElementStatusQueryResponseDTO response = new TraceElementStatusQueryResponseDTO();
