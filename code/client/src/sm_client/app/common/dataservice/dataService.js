@@ -1,4 +1,4 @@
-// LINT_TAG 5D364CE220F322EAA87070FA438E74B68DE0E3813E7A409A8802B889C9AED3D1
+// LINT_TAG C7759A8EC04D860E53C990F3BF7CE147E666224266D1C241B166181DEC66E86A
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -5005,6 +5005,14 @@ class DataService {
 
     updateSecGrpToNcTypeRel(params) {
         return this.doPut("securityGroup/ncTypeRel/update", params);
+    }
+    
+    getSecGrpToGtTypeRelList(params) {
+        return this.doPut("securityGroup/gtTypeRel/list", params);
+    }
+
+    updateSecGrpToGtTypeRel(params) {
+        return this.doPut("securityGroup/gtTypeRel/update", params);
     }
 
     getSecGrpToAmTypeRelList(params) {

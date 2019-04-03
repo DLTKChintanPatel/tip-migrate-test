@@ -1,4 +1,4 @@
-// LINT_TAG 57888DFEDBDA16678FC9E0F3749513A0BF1BF6A1D0708BF384E1796F09DF1325
+// LINT_TAG 395B85E3758C9433D3F9A19FC3E886FE8717CF168500A8FD899A2CF0D146E76A
 'use strict';
 import $log from 'hlog';
 import AmCommonCriteriaController from '../amCommonCriteria.controller';
@@ -12,7 +12,6 @@ class AmCommonCriteriaListController extends AmCommonCriteriaController {
         this.scope = $scope;
         this.location = $location;
         this.fromState = $stateParams.fromState;
-        this.amcommoncriteriadomain = amcommoncriteriadomain;
         this.dataService = dataService;
         this.amCommonCriteriaService = amCommonCriteriaService;
         this.userData = this.dataService.getUser().getUserData();
@@ -27,17 +26,17 @@ class AmCommonCriteriaListController extends AmCommonCriteriaController {
         this.qyeryButton = false;
         this.repaintGrid = false;
         this.firstLoad = true;
-        this.amcommoncriteriadomain.deleteDisable = true;
-        if(this.amcommoncriteriadomain.accessType != "E"){
-            this.amcommoncriteriadomain.createNewDisable = true;
-            this.amcommoncriteriadomain.deleteDisable = true;
+        this.domain.deleteDisable = true;
+        if(this.domain.accessType != "E"){
+            this.domain.createNewDisable = true;
+            this.domain.deleteDisable = true;
         }
         else{
-            this.amcommoncriteriadomain.createNewDisable = false;
-            this.amcommoncriteriadomain.deleteDisable = false;
+            this.domain.createNewDisable = false;
+            this.domain.deleteDisable = false;
         }
-        this.amcommoncriteriadomain.saveDataDisable = true;
-        this.updateButtons();
+        this.domain.saveDataDisable = true;
+        //this.updateButtons();
 
         $scope.$on( 'tip:logout', () => {
             $log.info( "amCommonCriteriaList tip:logout" );
@@ -70,7 +69,7 @@ class AmCommonCriteriaListController extends AmCommonCriteriaController {
     }
 
     loadListData () {
-        this.amCommonCriteriaList = this.amcommoncriteriadomain.criteriaGridData ? this.amcommoncriteriadomain.criteriaGridData : [];
+        this.amCommonCriteriaList = this.domain.criteriaGridData ? this.domain.criteriaGridData : [];
         this.pivotGridConfig = updatePivotGridConfig( this.amCommonCriteriaList );
 
         this.mapSource = new DevExpress.data.DataSource( {
@@ -78,14 +77,14 @@ class AmCommonCriteriaListController extends AmCommonCriteriaController {
             "paginate": false
         } );
 
-        if ( this.amcommoncriteriadomain.newQueryExecuted ) {
+        if ( this.domain.newQueryExecuted ) {
             this.firstLoad = true;
             this.repaintGrid = true;
-            this.amcommoncriteriadomain.newQueryExecuted = false;
-            this.amcommoncriteriadomain.currentRecordIndex = 0;
+            this.domain.newQueryExecuted = false;
+            this.domain.currentRecordIndex = 0;
         }
         if(!this.amCommonCriteriaList || this.amCommonCriteriaList.length == 0){
-            this.amcommoncriteriadomain.deleteDisable = true;
+            this.domain.deleteDisable = true;
         }
     }
 
@@ -112,39 +111,39 @@ class AmCommonCriteriaListController extends AmCommonCriteriaController {
             $log.info( 'onContentReady', e );
             superOnContentReady( e );
 
-            if ( this.amcommoncriteriadomain.criteriaGridData && this.amcommoncriteriadomain.criteriaGridData.length > 0 /* && this.firstLoad */ ) {
+            if ( this.domain.criteriaGridData && this.domain.criteriaGridData.length > 0 /* && this.firstLoad */ ) {
                 this.firstLoad = false;
                 var dataGrid = getGridInstance( this.amCommonCriteriaListGridContainer );
                 let filter = dataGrid.getCombinedFilter();
                 $log.info( 'filter', filter );
                 let sortOptions = dataGrid.getDataSource() ? dataGrid.getDataSource().sort() : null;
 
-                var lastSelectedRow = this.amcommoncriteriadomain.getSelectedListRow();
+                var lastSelectedRow = this.domain.getSelectedListRow();
                 var keys = dataGrid.getSelectedRowKeys();
                 if ( keys.length == 0 && lastSelectedRow == null ) {
                     e.component.selectRowsByIndexes( 0 );
                     this.critRowData = e.component.getSelectedRowsData( 0 )[0];
-                    this.amcommoncriteriadomain.setSelectedListRow( this.critRowData );
-                    this.amcommoncriteriadomain.currentCritRecordIndex = this.amcommoncriteriadomain.currentGridResults.indexOf( this.critRowData );
+                    this.domain.setSelectedListRow( this.critRowData );
+                    this.domain.currentCritRecordIndex = this.domain.currentGridResults.indexOf( this.critRowData );
                 } else if ( lastSelectedRow ) {
                     this.changeSelectedRow();
                 }
 
-                this.amcommoncriteriadomain.setCurrentGridResults( angular.copy(this.amcommoncriteriadomain.criteriaGridData) );
+                this.domain.setCurrentGridResults( angular.copy(this.domain.criteriaGridData) );
 
                 this.mapSource.filter( filter ? filter : null );
                 this.mapSource.sort( sortOptions ? sortOptions : null );
 
-                this.amcommoncriteriadomain.setCurrentGridResults( this.mapSource.store()._array );
+                this.domain.setCurrentGridResults( this.mapSource.store()._array );
 
                 if ( filter || sortOptions ) {
                     this.mapSource.load()
                         .done( items => {
                             $log.info( 'My filtered datasource', items );
-                            this.amcommoncriteriadomain.setCurrentGridResults( items );
+                            this.domain.setCurrentGridResults( items );
                             if ( !this.firstLoad ) {
-                                this.amcommoncriteriadomain.currentRecordIndex = 0;
-                                this.setRecord( ( this.amcommoncriteriadomain.getCurrentGridResults()[this.amcommoncriteriadomain.currentRecordIndex] ), this.parentScope );
+                                this.domain.currentRecordIndex = 0;
+                                this.setRecord( ( this.domain.getCurrentGridResults()[this.domain.currentRecordIndex] ), this.parentScope );
                                 this.changeSelectedRow();
                             // } else {
                             //     this.firstLoad = false;
@@ -169,12 +168,11 @@ class AmCommonCriteriaListController extends AmCommonCriteriaController {
             // this.domain.clear();
         };
         gridConfig.onRowClick = ( e ) => {
+            this.domain.currentCritRecordIndex = this.domain.currentGridResults.indexOf( e.data );
+            this.setRecord(this.domain.currentGridResults[this.domain.currentCritRecordIndex]);
+                
             if (gridDoubleClick(e)) {
                 this.$state.go('app.amcommoncriteria.amcommoncriteriadetail');
-            } else {
-                this.amcommoncriteriadomain.currentCritRecordIndex = this.amcommoncriteriadomain.currentGridResults.indexOf( e.data );
-                this.amcommoncriteriadomain.selectedListRow = this.amcommoncriteriadomain.currentGridResults[this.amcommoncriteriadomain.currentCritRecordIndex];
-                this.changeSelectedRow();
             }
         };
         gridConfig.onRowRemoving = ( e ) => {
@@ -197,9 +195,9 @@ class AmCommonCriteriaListController extends AmCommonCriteriaController {
 
     changeSelectedRow () {
         let dataGrid = getGridInstance( this.amCommonCriteriaListGridContainer );
-        dataGrid.selectRows( this.amcommoncriteriadomain.selectedListRow, false );
-        this.scrollToSelectedListRow( this.amcommoncriteriadomain.currentCritRecordIndex );
-        this.updateHeaderInfo( this.amcommoncriteriadomain.selectedListRow );
+        dataGrid.selectRows( this.domain.selectedListRow, false );
+        this.scrollToSelectedListRow( this.domain.currentCritRecordIndex );
+        this.updateHeaderInfo( this.domain.selectedListRow );
     }
 
     // www.devexpress.com/Support/Center/Question/Details/T501746/dxdatagrid-how-to-scroll-to-the-selected-row-on-another-page

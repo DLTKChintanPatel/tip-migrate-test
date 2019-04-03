@@ -1,4 +1,4 @@
-// LINT_TAG 5B64BD90DD6ED809F5D81CB3AE375BF7BE72C9EB502652BA1C001DF02E2B745D
+// LINT_TAG 364347EB507C0606DDE4D734CBCB0BE599C2E8D6A45D949A526B83BC93CC03AE
 'use strict';
 import $log from 'hlog';
 import GtProcessController from '../gtProcess.controller';
@@ -33,6 +33,7 @@ class GtProcessCalResultController extends GtProcessController {
     }
 
     activateCal(){
+        this.attachmentBarSetup();
         this.gtToolCriteriaGridConfig = this.getGridConfig(this.vari[0]);
     }
 
@@ -66,6 +67,44 @@ class GtProcessCalResultController extends GtProcessController {
             $log.info( 'onEditingStart', e );
         };
         return gridConfig;
+    }
+
+    expandGtInspectGrid() {
+        this.showInspectionText = false;
+        getGridInstance(this.gtToolCriteriaGridContainer).option('height', 750);
+    }
+
+    shrinkGtInspectGrid() {
+        this.showInspectionText = true;
+        getGridInstance(this.gtToolCriteriaGridContainer).option('height', 500);
+    }
+
+    attachmentBarSetup () {
+        this.instructionAttachSettings = {
+            "isViewOnly":          true,
+            "moduleType":          "GT",
+            "canInsertAttachment": false,
+            "maxAttachmentSize":   0,
+            "allowProprietary":    false,
+            "canShowProprietary":  false,
+            "businessUnit":        "",
+            "attachmentGrp":       0,
+            "viewingDoc":          false
+        };
+        this.resultRemarksAttachSettings = {
+            "isViewOnly":          false,
+            "moduleType":          "GT",
+            "canInsertAttachment": true,
+            "maxAttachmentSize":   0,
+            "allowProprietary":    false,
+            "canShowProprietary":  false,
+            "businessUnit":        "",
+            "attachmentGrp":       0,
+            "viewingDoc":          false
+        };
+
+        this.setupAttachBars( this.instructionAttachSettings );
+        this.setupAttachBars( this.resultRemarksAttachSettings );
     }
 
 }

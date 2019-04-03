@@ -23,8 +23,8 @@
         </div>
         <div style="display: flex; justify-content: center;">
             <div>
-                <button class="btn" title="{{vm.vari[0].EXPAND}}" ng-click="vm.expandGtInspectGrid()"><span class="glyphicon glyphicon-arrow-up"></span></button>
-                <button class="btn" title="{{vm.vari[0].SHOW_ALL}}" ng-click="vm.shrinkGtInspectGrid()"><span class="glyphicon glyphicon-arrow-down"></span></button>
+                <button class="btn" title="{{vm.vari[0].EXPAND}}" ng-click="vm.shrinkGtInspectGrid()"><span class="glyphicon glyphicon-arrow-up"></span></button>
+                <button class="btn" title="{{vm.vari[0].SHOW_ALL}}" ng-click="vm.expandGtInspectGrid()"><span class="glyphicon glyphicon-arrow-down"></span></button>
             </div>
         </div>
         <div class="row">
@@ -37,7 +37,7 @@
                 </div>
                 <div class="row">
                     <div class="col-sm-12" id="criteriaInstructionsContainer">
-                         <div id="instructionsMemo" contenteditable="false" ng-model="vm.selectedCriteria.instructions" class="form-control input-md" style="overflow:auto;resize:both;height:200px"></div>
+                         <div id="instructionsMemo" contenteditable="false" ng-model="vm.selectedCriteria.instructionText" class="form-control input-md" style="overflow:auto;resize:both;height:200px"></div>
                     </div>
                 </div>
                 <div class="row">
@@ -53,7 +53,7 @@
                 </div>
                 <div class="row">
                     <div class="col-sm-12" id="criteriaResultContainer">
-                        <div id="resultMemo" contenteditable="true" class="form-control input-md" ng-change="vm.changedMemotext()" ng-model="vm.selectedCriteria.result" style="overflow:auto;resize:both;height:200px"></div>
+                        <div id="resultMemo" contenteditable="true" class="form-control input-md" ng-change="vm.changedMemotext()" ng-model="vm.selectedCriteria.resultText" style="overflow:auto;resize:both;height:200px"></div>
                     </div>
                 </div>
                 <div class="row">
