@@ -9583,4 +9583,6 @@ ENTER_PREVENTIVE_MAINTENANCE_TYPE = Please enter a Preventive Maintenance Type b
 PLEASE_ENTER_VALID_GT_TYPE = Please Enter a Valid GT Type
 DUPLICATE_GT_TYPE = Duplicate GT Type
 DUPLICATE_GT_TYPE_USE_HISTORY = Duplicate GT Type use history?
-BUYOFF_NC_LINE = Buyoff NC LineASSET_USAGE = Asset Usage
+ASSET_USAGE = Asset Usage
+BEFORE = Before
+AFTER = AfterBUYOFF_NC_LINE = Buyoff NC LineASSET_USAGE = Asset Usage

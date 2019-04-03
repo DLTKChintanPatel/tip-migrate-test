@@ -1,3 +1,4 @@
+// LINT_TAG 9FF7AF00923CE58601BBDA877CE90365DAF63A1193377FCFE315007D2DE5D9FA
 
 package com.tiptech.tipqadatamodel.dto;
 
@@ -5,6 +6,14 @@ package com.tiptech.tipqadatamodel.dto;
  *
  * @author CSD5601
  */
-public class GtProcessRequestDTO {
-    
+public class GtProcessRequestDTO extends BaseRequestDTO{
+    private Long gtsn;
+
+    public Long getGtsn() {
+        return gtsn;
+    }
+
+    public void setGtsn(Long gtsn) {
+        this.gtsn = gtsn;
+    }
 }
