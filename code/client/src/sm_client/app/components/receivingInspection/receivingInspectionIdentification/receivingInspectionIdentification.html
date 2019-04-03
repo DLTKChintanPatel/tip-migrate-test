@@ -23,9 +23,9 @@
                 <div class=" col-md-12">
                     <button class="btn btn-sm btn-primary" type="button" name="button" ng-hide="!vm.isFromRiUIConfig"
                         ng-click="vm.addDataSegment()">{{vm.vari[0].ADD_DATA_SEGMENT}}</button>
-                    <button type="button" class="btn" ng-disabled="vm.domain.modifiedRiIdentRec.riRecord.isSerialized != 'T'"
+                    <button type="button" class="btn btn-primary" ng-disabled="vm.domain.modifiedRiIdentRec.riRecord.isSerialized != 'T'"
                         ng-click="vm.openAddOrRemoveSerialModal()">{{vm.vari[0].ADDREMOVE_SN}}</button>
-                    <button type="button" class="btn" ng-disabled="!vm.canAddOrRemoveTraceability()" ng-click="vm.openRITraceabilityModal()">{{vm.vari[0].ADDREMOVE_TRACEABILITY}}</button>
+                    <button type="button" class="btn btn-primary" ng-disabled="!vm.canAddOrRemoveTraceability()" ng-click="vm.openRITraceabilityModal()">{{vm.vari[0].ADDREMOVE_TRACEABILITY}}</button>
                 </div>
             </div>
         </div>
