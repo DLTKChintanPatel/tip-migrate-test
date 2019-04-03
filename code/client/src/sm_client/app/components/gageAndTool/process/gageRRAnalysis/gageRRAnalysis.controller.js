@@ -4,8 +4,10 @@ import $log from 'hlog';
 import ComponentController from '../../../components.controller';
 import GridController from '../../../grid/grid.controller';
 import { getGridInstance, getToolBarConfig, initGridStateStoring, activatePivotGrid, updatePivotGridConfig, gridDoubleClick, gridGetSelectedRowsDataAll } from '../../../grid/grid.controller';
-
-
+import { openPartNumberFindForm } from '../../../common/partNumberFindForm/partNumberFindForm.controller';
+import { openCustomerFindForm } from '../../../common/customerFindForm/customerFindForm.controller';
+import { openAssetNumberFindForm } from '../../../common/assetNumberFindForm/assetNumberFindForm.controller';
+import { openAssetFamilyFindForm } from '../../../common/assetFamilyFindForm/assetFamilyFindForm.controller';
 
 class GageRRAnalysisController extends ComponentController {
     constructor ( name, dataService, gagerranalysisdomain, gagerranalysisservice, $state, $stateParams, $q, $scope, $timeout ) {
@@ -253,6 +255,53 @@ class GageRRAnalysisController extends ComponentController {
             return true
         }
         return false;
+    }
+
+    openPartNumberFindFormModal(){
+        openPartNumberFindForm(this, true);
+    }
+
+    partNumberFindFormGridClickOK(selectedRows){
+        angular.element( '#partNumberQuery' ).modal( 'hide' );
+        if(selectedRows && selectedRows.length > 0){
+            this.domain.selectedListRow.partNumber = selectedRows[0].partNumber;
+        }
+    }
+
+    openCustomerFindFormModal(){
+        angular.element("#customerQuery").modal("show")
+        openCustomerFindForm(this, null);
+    }
+
+    customerFindFormGridClickOK(selectedListRows){
+        angular.element("#customerQuery").modal("hide")
+        if(selectedListRows && selectedListRows.length > 0){
+            this.domain.selectedListRow.customerName = selectedListRows[0].customer;
+        }
+    }
+
+    openAssetNumberFindFormModal(){
+        angular.element("#assetNumberQuery").modal("show");
+        openAssetNumberFindForm(this, false, null, null);
+    }
+
+    assetNumberFindFormGridClickOK(selectedRows){
+        angular.element('#assetNumberQuery').modal("hide")
+        if(selectedRows && selectedRows.length > 0){
+            this.domain.selectedListRow.toolNum = selectedRows[0].toolNum;
+        }
+    }
+
+    openAssetFamilyFindFormModal(){
+        angular.element("#assetFamilyQuery").modal("show");
+        openAssetFamilyFindForm(this, false);
+    }
+
+    assetFamilyFindFormGridClickOK(selectedRows){
+        angular.element('#assetFamilyQuery').modal("hide")
+        if(selectedRows && selectedRows.length > 0){
+            this.domain.selectedListRow.toolFamily = selectedRows[0].toolFamily;
+        }
     }
 
 }

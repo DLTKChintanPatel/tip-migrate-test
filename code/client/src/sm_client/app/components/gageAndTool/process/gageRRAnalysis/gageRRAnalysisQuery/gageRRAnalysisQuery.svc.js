@@ -6,8 +6,8 @@ class gageRRAnalysisQueryService {
         this.dataService = dataService;
     }
 
-    getTraceElementStatusQueryResult(request){
-        return this.dataService.getTraceElementStatusQueryResult(request).then(result => result.data);
+    getGageRrAnalysisQueryResult(request){
+        return this.dataService.getGageRrAnalysisQueryResult(request).then(result => result.data);
     }
 
     static factory ( dataService ) {

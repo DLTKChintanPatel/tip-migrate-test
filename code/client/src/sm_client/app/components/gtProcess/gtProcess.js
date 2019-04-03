@@ -16,13 +16,16 @@ import gtProcessList from './gtProcessList/gtProcessList';
 import gtProcessIdent from './gtProcessIdent/gtProcessIdent';
 import gtProcessCalResult from './gtProcessCalResult/gtProcessCalResult';
 import gtProcessPmResult from './gtProcessPmResult/gtProcessPmResult';
+import GtProcessCaliResults from './gtResults/gtProcessCaliResults/gtProcessCaliResults';
+// import RINonTraceableResult from './receivingInspectionResult/nonTraceableResult/nonTraceableResult';
 //'warehousefindform',
 let gtProcessModule = angular.module( 'app.gtprocess', [
     'ui.router', 'ui.bootstrap',
     gtProcessList.name,
     gtProcessIdent.name,
     gtProcessCalResult.name,
-    gtProcessPmResult.name
+    gtProcessPmResult.name,
+    GtProcessCaliResults.name
 ] )
     .config( ( $stateProvider, $urlRouterProvider )=>{
         $urlRouterProvider.otherwise( '/' );

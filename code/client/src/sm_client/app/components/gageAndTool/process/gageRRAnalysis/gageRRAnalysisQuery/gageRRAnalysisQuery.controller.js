@@ -45,22 +45,22 @@ class GageRRAnalysisQueryController extends GageRRAnalysisController {
             this.initializeVariables();
         }
 
-        this.domain.setCurrentGridResults(this.domain.traceElementStatusGridData);
+        this.domain.setCurrentGridResults(this.domain.gageRRAnalysisGridData);
 
     }
 
     initializeVariables(){
-        this.domain.queryObject.session = "";
+        this.domain.queryObject.session = null;
         this.domain.queryObject.customer ="";
         this.domain.queryObject.partNumber = "";
-        this.domain.queryObject.nominal = "";
-        this.domain.queryObject.tolerancePlus = "";
-        this.domain.queryObject.toleranceMinus = "";
+        this.domain.queryObject.nominal = null;
+        this.domain.queryObject.tolerancePlus = null;
+        this.domain.queryObject.toleranceMinus = null;
         this.domain.queryObject.gageNumber = "";
         this.domain.queryObject.dateStartedFrom = null;
         this.domain.queryObject.dateStartedTo = null;
-        this.domain.queryObject.perfromedBy = "";
-        this.domain.queryObject.toolfamily = "";
+        this.domain.queryObject.performedBy = "";
+        this.domain.queryObject.toolFamily = "";
     }
 
     performQuery(){
@@ -73,12 +73,12 @@ class GageRRAnalysisQueryController extends GageRRAnalysisController {
             tolerancePlus: this.domain.queryObject.tolerancePlus,
             toleranceMinus: this.domain.queryObject.toleranceMinus,
             gageNumber: this.domain.queryObject.gageNumber,
-            perfromedBy: this.domain.queryObject.perfromedBy,
-            toolfamily: this.domain.queryObject.toolfamily,
+            performedBy: this.domain.queryObject.performedBy,
+            toolFamily: this.domain.queryObject.toolFamily,
             dateStartedFrom: this.domain.queryObject.dateStartedFrom ? this.dateToFrmtDate(this.domain.queryObject.dateStartedFrom) : this.domain.queryObject.dateStartedFrom,
             dateStartedTo: this.domain.queryObject.dateStartedTo ? this.dateToFrmtDate(this.domain.queryObject.dateStartedTo) : this.domain.queryObject.dateStartedTo,
         }
-        this.gageRRAnalysisQueryService.getGageRRAnalysisQueryResult(params).then(data =>{
+        this.gageRRAnalysisQueryService.getGageRrAnalysisQueryResult(params).then(data =>{
             if(data.message){
                 this.warningMessage = data.message;
                 angular.element("#warningMessGageRRAnalysisQueryModal").modal("show")
@@ -86,7 +86,7 @@ class GageRRAnalysisQueryController extends GageRRAnalysisController {
             else{
                 this.domain.clear();
                 this.domain.gageRRAnalysisGridData = data.gageRRAnalysisList || [];
-                this.$state.go( 'app.traceelementstatus.traceelementstatuslist' );
+                this.$state.go( 'app.gagerranalysis.gagerranalysislist' );
             }
         })
     }
