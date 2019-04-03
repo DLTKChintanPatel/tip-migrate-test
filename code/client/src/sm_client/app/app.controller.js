@@ -1,4 +1,4 @@
-// LINT_TAG C5D658296922E826A3D44137D1637F39754A44F2B9B6A215EFADEA270CE658B6
+// LINT_TAG 9A89203F3B01C9029FABAA45B3622CE402E0CA7496C43960DC6BE4087DEBBF17
 'use strict';
 import $log from 'hlog';
 import ComponentController from './components/components.controller';
@@ -2146,6 +2146,12 @@ class AppController extends ComponentController {
                         "ul": [{
                             "li": [
                                 {
+                                    "isVisible": true,
+                                    "name": lang.INVENTORY_MASTER,
+                                    "url": "app.inventorymaster.inventorymasterlist",
+                                    "accessType": true
+                                },
+                                {
                                     "isVisible": this.userCanViewPage('IPfrmIpInspect4'),
                                     "name": "Work Order Relation",
                                     "url": "app.tcmworkorder.tcmworkorderlist",
@@ -2158,6 +2164,23 @@ class AppController extends ComponentController {
                                     "accessType": "E"
                                 }
                             ]
+                        }]
+                    },
+                    {
+                        "menuName": lang.REPORTS
+                    },
+                    {
+                        "menuName": lang.CODE_MAINTENANCE
+                    },
+                    {
+                        "menuName": lang.SET_UP,
+                        "ul": [{
+                            "li": [{
+                                "isVisible": true, // TODO: check accessType
+                                "name": lang.IM_SETUP,
+                                "url": "app.imsetup.revisionhistory",
+                                "accessType": true // TODO: set accessType
+                            }]
                         }]
                     }
                 ]
