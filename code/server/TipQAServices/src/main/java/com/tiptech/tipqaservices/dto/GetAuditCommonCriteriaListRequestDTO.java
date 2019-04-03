@@ -1,4 +1,4 @@
-// LINT_TAG 44231184C59AE80562A1A0D1A1E5072FB0C2A1B638000A698AA5A0431B23660A
+// LINT_TAG 35B5CBBAB0CC0C851C18EA66437B9D31683CF2E38792E64DE8F089084E6023A1
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -18,6 +18,7 @@ public class GetAuditCommonCriteriaListRequestDTO extends BaseRequestDTO{
     private String businessUnit;
     private String parentBusinessUnit;
     private String allowQueryLbuCodeMaint;
+    private boolean usingChildren;
 
     public String getCommonCritCode() {
         return commonCritCode;
@@ -57,6 +58,14 @@ public class GetAuditCommonCriteriaListRequestDTO extends BaseRequestDTO{
 
     public void setAllowQueryLbuCodeMaint(String allowQueryLbuCodeMaint) {
         this.allowQueryLbuCodeMaint = allowQueryLbuCodeMaint;
+    }
+
+    public boolean isUsingChildren() {
+        return usingChildren;
+    }
+
+    public void setUsingChildren(boolean usingChildren) {
+        this.usingChildren = usingChildren;
     }
     
     public boolean validate() throws Exception {
