@@ -7032,6 +7032,30 @@ class DataService {
         this.gridData[idx] = newRecord;
         return Q.get(this).when(true);
     } 
+	
+    getTcmInventoryList(params) {
+        return this.doPut('tcm/queryTcmInventoryList', params);
+    }
+    
+    saveOrUpdateInventory(params) {
+        return this.doPut('tcm/saveOrUpdateInventory', params);
+    }
+    
+    getMaxContainerVal() {
+        return this.doPut('tcm/getMaxContainerVal');
+    }
+    
+    deleteOrReactivateInventory(params) {
+        return this.doPut('tcm/deleteOrReactivateInventory', params);
+    }
+    
+    validatePoData(params) {
+        return this.doPut('tcm/validatePoData', params);
+    }
+    
+    getAdditionalPartData(params) {
+        return this.doPut('tcm/getAdditionalPartData', params);
+    }
 
     static factory($q, $http, restService) {
         // http://www.sitepoint.com/writing-angularjs-apps-using-es6/

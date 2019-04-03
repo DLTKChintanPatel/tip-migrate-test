@@ -972,6 +972,10 @@ class Enums {
         this.DM_HEADER_PAGE_LIST_GRID_CONTAINER = "dmHeaderPageListGridContainer";
         this.DM_HEADER_PAGE_LIST_GRID_GENERIC_NAME = "dmHeaderPageListGridGenericName";
 
+        
+        //Inventory Master
+        this.INVENTORY_MASTER_LIST_GRID_CONTAINER = 'inventoryMasterListGridContainer';
+        this.INVENTORY_MASTER_LIST_GRID_GENERIC_NAME = 'inventoryMasterListGenericName';
     }
 }
 

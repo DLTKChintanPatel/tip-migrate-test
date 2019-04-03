@@ -161,6 +161,7 @@ import './configurationInterface/configurationInterface';
 import recordToolUsage from './gageAndTool/process/transactions/recordToolUsage/recordToolUsage';
 import './tcmWorkOrder/tcmWorkOrder';
 import imSetup from './temperatureControlledMaterial/imSetup/imSetup';
+import './../components/temperatureControlledMaterial/inventoryMaster/inventoryMaster';
 
 export default angular.module('app.components', [
     'app.nonconformance',
@@ -313,6 +314,7 @@ export default angular.module('app.components', [
     'app.internalcustserialnumrel',
     recordToolUsage.name,
     'tcmWorkOrder',
-    imSetup.name
+    imSetup.name,
+    'app.inventorymaster'
 ])
     .controller('ComponentController', ComponentController);

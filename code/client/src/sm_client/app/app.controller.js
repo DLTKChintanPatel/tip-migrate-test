@@ -2146,6 +2146,12 @@ class AppController extends ComponentController {
                         "ul": [{
                             "li": [
                                 {
+                                    "isVisible": true,
+                                    "name": lang.INVENTORY_MASTER,
+                                    "url": "app.inventorymaster.inventorymasterlist",
+                                    "accessType": true
+                                },
+                                {
                                     "isVisible": this.userCanViewPage('IPfrmIpInspect4'),
                                     "name": "Work Order Relation",
                                     "url": "app.tcmworkorder.tcmworkorderlist",
