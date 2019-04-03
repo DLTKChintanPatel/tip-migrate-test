@@ -9482,7 +9482,8 @@ PLEASE_ENTER_REASSIGN_COMMENTS = Please enter a Reason for Reassignment Comment 
 ENABLE_TRANSACTION_LOGGING = Enable Transaction Logging
 ENABLE_TRANSACTION_LOG_WARNING_MESSAGE = Warning: When Transaction Logging is enabled, the database size would grow due to logging.  Please work with your DBA to cleanup G_TRANSACT_LOG table as needed.
 SERIAL_NUMBER_ASSIGNMENT_HISTORY = Serial Number Assignment History
-SERIAL_NUMBER_STATUS_HISTORY = Serial Number Status HistoryTEMPERATURE_CONTROLLED_MATERIAL = Temperature Controlled Material
+SERIAL_NUMBER_STATUS_HISTORY = Serial Number Status History
+TEMPERATURE_CONTROLLED_MATERIAL = Temperature Controlled Material
 CONFIG_OVERWRITE_WARN = A saved query with that name already exists. Press OK to update it ?
 TRACEABLE_ELEMENT_TRANSACTIONS = Traceable Element Transactions
 INSPECTION_PART_REVISION = Inspection Part Revision
