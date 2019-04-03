@@ -1,4 +1,4 @@
-// LINT_TAG 16D5C143C4DC13978E832D2DC68228EAF9CA89A17E45AFD93BD86EED4AD902D5
+// LINT_TAG E025070D5D01F83247F1AFC4EE47125AD70128DCACB1462131E02B6F264CD1E4
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -84,6 +84,7 @@ import com.tiptech.tipqadatamodel.dto.RiMaintainLocByInspListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.RiPriorityByInspListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.RiPriorityListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.RiPriorityWithNamesDTO;
+import com.tiptech.tipqadatamodel.dto.RiRecordAuditListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.RiRecordDeleteRequestDTO;
 import com.tiptech.tipqadatamodel.dto.RiSetupResponseDTO;
 import com.tiptech.tipqadatamodel.dto.RiSpecCriteriaListResponseDTO;
@@ -177,6 +178,7 @@ import com.tiptech.tipqaservices.dto.RITransactSplitRequestDTO;
 import com.tiptech.tipqaservices.dto.RiMasterRequestDTO;
 import com.tiptech.tipqaservices.dto.RiMasterResponseDTO;
 import com.tiptech.tipqaservices.dto.RiMasterSaveRequestDTO;
+import com.tiptech.tipqaservices.dto.RiRecordAuditListRequestDTO;
 import com.tiptech.tipqaservices.dto.RiSkipLotRequestDTO;
 import com.tiptech.tipqaservices.dto.RiTransactUpdateRequestDTO;
 import com.tiptech.tipqaservices.dto.RiTransactUpdateResponseDTO;
@@ -4517,6 +4519,15 @@ public class ReceivingInspectionService {
             response.setSuccess(false);
         }
 
+        return response;
+    }
+    
+    @Transactional
+    public RiRecordAuditListResponseDTO getRiRecordAuditList(RiRecordAuditListRequestDTO req) throws Exception {
+        RiRecordAuditListResponseDTO response = new RiRecordAuditListResponseDTO();
+        Session session = sessionFactory.getCurrentSession();
+        List<RiRecordAudit> auditList = receivingDAO.getRiRecordAuditList(session, req.getBusinessUnit(), req.getRisn());
+        response.setAuditList(auditList);
         return response;
     }
 
