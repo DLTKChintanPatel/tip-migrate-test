@@ -1,4 +1,4 @@
-// LINT_TAG 3EB120A9C23E0F4F661F5EDBE8194A93B5489A23516174A609C378C0DF753866
+// LINT_TAG 571B92D814B165D29A17FF043D9AAD8A1CE07DE86E913B981268C128159CCE81
 'use strict';
 import $log from 'hlog';
 import MenuItemAccessController from '../menuItemAccess.controller';
@@ -150,7 +150,7 @@ class MenuItemAccessDetailsController extends MenuItemAccessController {
             acModuleAccess.securityGroup = menuItem.securityGroup;
             acModuleAccess.moduleType = menuItem.moduleType;
             acModuleAccess.accessType = menuItem.accessType;
-            acModuleAccess.acGtsn = (menuItem.acGtsn) ? menuItem.acGtsn : 0;
+            acModuleAccess.acGtsn = (menuItem.acGtsn) ? menuItem.acGtsn : ((this.domain.gtTool && this.domain.gtTool.menuGtAccessRecord && this.domain.gtTool.menuGtAccessRecord.acGtsn)? this.domain.gtTool.menuGtAccessRecord.acGtsn : 0);
             acModuleAccess.menuId = menuItem.menuId;
             acModuleAccess.businessUnit = menuItem.businessUnit;
             if (!acModuleAccess.securityGroup) acModuleAccess.securityGroup = this.domain.currentSelectedSecurityGroupRecord.securityGroup;
