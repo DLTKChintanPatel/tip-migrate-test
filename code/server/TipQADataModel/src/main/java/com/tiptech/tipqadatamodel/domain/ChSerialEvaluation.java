@@ -1,4 +1,4 @@
-// LINT_TAG 4837B94148A70D0CDE88657E395819948CB3F2D71D674E5B28EF86EFE71BD8BF
+// LINT_TAG A61D33B15C31A363C0D423B88EFEE8E9B21AFE74B4DBCE59465975CF1747CBAF
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
@@ -19,6 +19,9 @@ public class ChSerialEvaluation  extends DomainBase {
      private String storedUid;
      private String rawUid;
      private String concatenatedUid;
+     
+     //Non db field
+     private String ncStatus;
 
     public ChSerialEvaluation() {
     }
@@ -107,8 +110,13 @@ public class ChSerialEvaluation  extends DomainBase {
         this.concatenatedUid = concatenatedUid;
     }
 
+    public String getNcStatus() {
+        return ncStatus;
+    }
 
-
+    public void setNcStatus(String ncStatus) {
+        this.ncStatus = ncStatus;
+    }
 
 }
 

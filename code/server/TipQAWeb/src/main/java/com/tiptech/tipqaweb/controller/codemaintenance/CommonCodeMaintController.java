@@ -335,6 +335,9 @@ import com.tiptech.tipqaservices.dto.ValudateIpTypeResponseDTO;
 import com.tiptech.tipqaservices.service.CommonCodeMaintService;
 import com.tiptech.tipqaservices.service.FactoryService;
 import com.tiptech.tipqadatamodel.aspect.Loggable;
+import com.tiptech.tipqadatamodel.dto.GTMasterMassUpdateRequestDTO;
+import com.tiptech.tipqadatamodel.dto.GtProcessRequestDTO;
+import com.tiptech.tipqadatamodel.dto.GtProcessResponseDTO;
 import java.util.ArrayList;
 import java.util.List;
 import org.apache.logging.log4j.LogManager;
@@ -2516,6 +2519,22 @@ public class CommonCodeMaintController {
         return response;
     }
     
+    @RequestMapping(value = "/gt/gtProcessData", method = RequestMethod.PUT)
+    public GtProcessResponseDTO gtProcessData(@RequestBody GtProcessRequestDTO req) {
+        GtProcessResponseDTO response = null;
+        try {
+            if (req != null) {
+                response = commonCodeMaintService.gtProcessData(req);
+            }
+        } catch (Throwable e) {
+            logger.error("Exception Occured : " + e.getMessage(), e);
+            response = new GtProcessResponseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+    
     @RequestMapping(value = "/gt/queryGtProcess", method = RequestMethod.PUT)
     public GtProcessResponseListDTO queryGtProcess(@RequestBody QueryRequestDTO req) {
         GtProcessResponseListDTO response = null;
@@ -2672,13 +2691,13 @@ public class CommonCodeMaintController {
     }
 
     @RequestMapping(value = "/gt/saveOrUpdateGtPreventMaintenance", method = RequestMethod.PUT)
-    public GtPreventMaintenanceResponseDTO saveOrupdateGtPreventMaintenance(@RequestBody GtPreventMaintenanceRequestDTO request) {
-        GtPreventMaintenanceResponseDTO response = null;
+    public GtPreventMaintenanceResponseListDTO saveOrupdateGtPreventMaintenance(@RequestBody GtPreventMaintenanceRequestDTO request) {
+        GtPreventMaintenanceResponseListDTO response = null;
         try {
             response = commonCodeMaintService.saveOrUpdateGtPreventMaintenance(request);
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
-            response = new GtPreventMaintenanceResponseDTO();
+            response = new GtPreventMaintenanceResponseListDTO();
             response.setMessage(e.getMessage());
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }
@@ -2712,6 +2731,21 @@ public class CommonCodeMaintController {
             response.setMessage(e.getMessage());
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }
+        return response;
+    }
+    
+    @RequestMapping(value = "/massUpdateGtMaster", method = RequestMethod.PUT)
+    BaseDTO massUpdateAcIdsBum(@RequestBody GTMasterMassUpdateRequestDTO request) {
+        BaseDTO response = null;
+        try {
+            commonCodeMaintService.massUpdateGtMaster(request);
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new BaseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+
         return response;
     }
 

@@ -10,6 +10,7 @@ import com.tiptech.tipqadatamodel.dto.GtPreventMaintenanceRequestDTO;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import java.util.List;
 import org.hibernate.Criteria;
+import org.hibernate.SQLQuery;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
 import org.hibernate.Transaction;
@@ -75,20 +76,6 @@ public class GtPreventMaintenanceDAO {
 
     }
     
-    public GtPreventMaintenance getGtPreventMaintenance(List<String> businessUnits, String toolNum) {
-        Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(GtPreventMaintenance.class);
-       
-        cr.add(Restrictions.in("businessUnit", businessUnits));
-        cr.add(Restrictions.like("toolNum", toolNum));
-
-    
-        GtPreventMaintenance gtPreventMaintenance = (GtPreventMaintenance) cr.uniqueResult();
-        return gtPreventMaintenance;
-    }
-    
-    
-    
      public void saveOrUpdate(GtPreventMaintenance gtPreventMaintenance, boolean isNewRecord) {
         Transaction transaction = null;
         Session session = sessionFactory.openSession();
@@ -116,6 +103,19 @@ public class GtPreventMaintenanceDAO {
             session.close();
             throw e;
         }
+    }
+     
+    public Boolean deleteGtPreventMaintenance(String businessUnit, String toolNum, String pmType) {
+        Session session = sessionFactory.getCurrentSession();
+
+        StringBuilder sb = new StringBuilder(2000);
+        sb.append("DELETE FROM GT_PREVENT_MAINTENANCE WHERE BUSINESS_UNIT = :businessUnit AND TOOL_NUM = :toolNum AND PM_TYPE = :pmType");
+        SQLQuery query = session.createSQLQuery(sb.toString());
+        query.setParameter("businessUnit", businessUnit);
+        query.setParameter("toolNum", toolNum);
+        query.setParameter("pmType", pmType);
+        query.executeUpdate();
+        return true;
     }
 
 }

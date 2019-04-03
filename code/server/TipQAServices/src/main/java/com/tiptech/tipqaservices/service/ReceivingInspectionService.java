@@ -1,4 +1,4 @@
-// LINT_TAG EB95D32624B64515E7A74B04C6E90B868405E5ED7B90546D1B4CA8E6AEEE658B
+// LINT_TAG E025070D5D01F83247F1AFC4EE47125AD70128DCACB1462131E02B6F264CD1E4
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -64,6 +64,7 @@ import com.tiptech.tipqadatamodel.domain.facade.MemoTextIntfc;
 import com.tiptech.tipqadatamodel.dto.FindFormNCRequestDTO;
 import com.tiptech.tipqadatamodel.dto.InspectionPlanDTO;
 import com.tiptech.tipqadatamodel.dto.InspectionPlanRequestDTO;
+import com.tiptech.tipqadatamodel.dto.LinkedNcDTO;
 import com.tiptech.tipqadatamodel.dto.PartGroupClauseCodeRelationDTO;
 import com.tiptech.tipqadatamodel.dto.PoClauseDetailDTO;
 import com.tiptech.tipqadatamodel.dto.PoClauseDetailRequestDTO;
@@ -83,6 +84,7 @@ import com.tiptech.tipqadatamodel.dto.RiMaintainLocByInspListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.RiPriorityByInspListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.RiPriorityListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.RiPriorityWithNamesDTO;
+import com.tiptech.tipqadatamodel.dto.RiRecordAuditListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.RiRecordDeleteRequestDTO;
 import com.tiptech.tipqadatamodel.dto.RiSetupResponseDTO;
 import com.tiptech.tipqadatamodel.dto.RiSpecCriteriaListResponseDTO;
@@ -176,6 +178,7 @@ import com.tiptech.tipqaservices.dto.RITransactSplitRequestDTO;
 import com.tiptech.tipqaservices.dto.RiMasterRequestDTO;
 import com.tiptech.tipqaservices.dto.RiMasterResponseDTO;
 import com.tiptech.tipqaservices.dto.RiMasterSaveRequestDTO;
+import com.tiptech.tipqaservices.dto.RiRecordAuditListRequestDTO;
 import com.tiptech.tipqaservices.dto.RiSkipLotRequestDTO;
 import com.tiptech.tipqaservices.dto.RiTransactUpdateRequestDTO;
 import com.tiptech.tipqaservices.dto.RiTransactUpdateResponseDTO;
@@ -927,7 +930,10 @@ public class ReceivingInspectionService {
         List<SrReceiver> deliveryDateDetail = srReceiverDAO.getSrReceiverList(riRecord.getReceiverNum(), buList);
         
         List<RiTransactDTO> tlist = receivingDAO.getRiTransactList(riRecord.getReceiverNum(), buList);
-
+        if("F".equals(riRecord.getIsSerialized())) {
+            List<LinkedNcDTO> linkedNcRecords = nonconformanceDAO.getLinkedNcRecords(req.getBusinessUnit(), "RI", riRecord.getRisn());
+            response.setLinkedNcRecords(linkedNcRecords);
+        }
         response.setRiRecord(riRecord);
 
         response.setContractHeader(aux.getContractHeader());
@@ -2278,6 +2284,25 @@ public class ReceivingInspectionService {
                         resultUpdated = true;
                     }
                 }
+                if(first.getResultAttachmentGrp() > 0) {
+                    if(riResult.getResultAttachmentGrp() == 0) {
+                        riResult.setResultAttachmentGrp(first.getResultAttachmentGrp());
+                        resultUpdated = true;
+                    } else if(first.getResultAttachmentGrp() != riResult.getResultAttachmentGrp()) {
+                        riResult.setResultAttachmentGrp(first.getResultAttachmentGrp());
+                        resultUpdated = true;
+                    }
+                }
+                
+                if(!isNull(first.getChildNcsn()) && first.getChildNcsn().compareTo(BigDecimal.ZERO) != 0) {
+                    if(isNull(riResult.getChildNcsn()) || riResult.getChildNcsn() == 0) {
+                        riResult.setChildNcsn(first.getChildNcsn().longValue());
+                        resultUpdated = true;
+                    } else if(first.getChildNcsn().compareTo(new BigDecimal(riResult.getChildNcsn())) != 0) {
+                        riResult.setChildNcsn(first.getChildNcsn().longValue());
+                        resultUpdated = true;
+                    }
+                }
 
                 boolean changed = false;
                 if(first.getResultText() == null) {
@@ -2287,7 +2312,7 @@ public class ReceivingInspectionService {
                 if(riResultMtsn > 0) {
                     // compare to see if changed
 
-                    MemoTextIntfc memo = memosDAO.getMemoText(session, "RI", "A", req.getBusinessUnit(), riResultMtsn, false);
+                    MemoTextIntfc memo = memosDAO.getMemoText(session, riResult.getBusinessUnit(), "RI", "A", riResultMtsn, false);
                     // compare length
                     if(memo.getMemoText() != null && memo.getMemoText().length() == first.getResultText().length()) {
                         Reader read = memo.getMemoText().getCharacterStream();
@@ -4101,11 +4126,12 @@ public class ReceivingInspectionService {
 
         RiSetup riSetup = riSetupDAO.getSiConfig(session, req.getBusinessUnit());
 
-        RiRecord existRecord = receivingDAO.getRiRecord(session, req.getBusinessUnit(), req.getRisn(), null);
+//        RiRecord existRecord = receivingDAO.getRiRecord(session, req.getBusinessUnit(), req.getRisn(), null);
         RiRecord riRecord = req.getRiRecord();
-        if(riRecord.getAttachmentGrp() == 0) {
-            riRecord.setAttachmentGrp(existRecord.getAttachmentGrp());
-        }
+//        if(riRecord.getAttachmentGrp() == 0) {
+//            riRecord.setAttachmentGrp(existRecord.getAttachmentGrp());
+//        }
+        riRecord.setAttachmentGrp(req.getRiRecord().getAttachmentGrp());
 
         String businessUnit = req.getBusinessUnit();
         GBusinessUnit gBusinessUnit = businessUnitDao.getGBusinessUnit(businessUnit, session);
@@ -4135,7 +4161,7 @@ public class ReceivingInspectionService {
 
         // save memo, if needed
         if(req.isInspectorMemoChanged()) {
-            long mtsn = memosDAO.updateMemo(session, "RI", req.getInspectorMemoText(), businessUnit, riRecord.getLotResultMtsn());
+            long mtsn = memosDAO.updateMemo(session, "RI", req.getInspectorMemoText(), businessUnit, !isNull(riRecord.getLotResultMtsn()) ? riRecord.getLotResultMtsn() : 0);
             riRecord.setLotResultMtsn(mtsn);
         }
 
@@ -4493,6 +4519,15 @@ public class ReceivingInspectionService {
             response.setSuccess(false);
         }
 
+        return response;
+    }
+    
+    @Transactional
+    public RiRecordAuditListResponseDTO getRiRecordAuditList(RiRecordAuditListRequestDTO req) throws Exception {
+        RiRecordAuditListResponseDTO response = new RiRecordAuditListResponseDTO();
+        Session session = sessionFactory.getCurrentSession();
+        List<RiRecordAudit> auditList = receivingDAO.getRiRecordAuditList(session, req.getBusinessUnit(), req.getRisn());
+        response.setAuditList(auditList);
         return response;
     }
 

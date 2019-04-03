@@ -1,4 +1,4 @@
-// LINT_TAG DF555A4D79F2B30C2A6D3A7B47290444CF93417614D13E3D04DA1ED3BACADD30
+// LINT_TAG FC7693A8793F344F9176F9E18D6E459E93396EFD3D93E11B6905864382DCBED1
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqaservices.service;
 
@@ -265,6 +265,47 @@ public class IPInspectionListingService {
         
         String cond = projectAccess.createProjectSQL("IP_RECORD.PROJECT", userInfo.getLoginId(), userInfo.getBusinessUnit(), true);
         qOptions.getCriteria().add(cond);
+        
+        StringBuilder insp = new StringBuilder(128);
+        if(req.getWaitingInspection() || req.getStartedInspection() || req.getCompletedInspection()) {
+            List<String> inspList = new ArrayList<>();
+            if(req.getWaitingInspection()) {
+                inspList.add("'W'");
+            }
+            if(req.getStartedInspection()) {
+                inspList.add("'S'");
+            }
+            if(req.getCompletedInspection()) {
+                inspList.add("'C'");
+            }
+
+            insp.append("( IP_RECORD.INSP_STATUS ");
+            
+            if(inspList.size() > 1) {
+                insp.append("IN (");
+                boolean first = true;
+                for(String item : inspList) {
+                    if(!first) {
+                        insp.append(", ");
+                    } else {
+                        first = false;
+                    }
+                    insp.append(item);
+                }
+                insp.append(")");
+            } else {
+                insp.append("= ");
+                insp.append(inspList.get(0));
+            }
+            insp.append(")");
+        }
+        
+        if(insp.length() > 0) {
+            StringBuilder sb = new StringBuilder(256);
+            sb.append(" AND ");
+            sb.append(insp);
+            qOptions.getCriteria().add(sb.toString());
+        }
         
         List<IPInspectRecord> tlist = inspectionDAO.queryIpList(buList, qOptions);
         

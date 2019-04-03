@@ -1,4 +1,4 @@
-// LINT_TAG F99B56A32E9190E0439033A5A5F6D7D0E35DFF9FCBD8A14B1E7003B7CE11E56E
+// LINT_TAG B82EF4C3A2D283F3E630D517A13F4414AB202A1C56FDE1290E329BE1FDFFBF5D
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -43,6 +43,10 @@ import com.tiptech.tipqaservices.service.SaveGtTransactionInTransferInRequestDTO
 import com.tiptech.tipqadatamodel.aspect.Loggable;
 import com.tiptech.tipqadatamodel.dto.GageRRAnalysisQueryResonseDTO;
 import com.tiptech.tipqaservices.dto.GageRRAnalysisQueryRequestDTO;
+import com.tiptech.tipqadatamodel.dto.GtToolUseRequestDTO;
+import com.tiptech.tipqaservices.dto.GetGtToolUseResponseDTO;
+import com.tiptech.tipqaservices.dto.SaveGtIssuedToUpdateRequestDTO;
+import com.tiptech.tipqaservices.dto.SaveGtIssuedToUpdateResponseDTO;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -338,6 +342,38 @@ public class GageAndToolController {
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
             response = new GageRRAnalysisQueryResonseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "/gt/getGtToolUse", method = RequestMethod.PUT)
+    public GetGtToolUseResponseDTO getGtToolUse(@RequestBody GtToolUseRequestDTO request){
+        GetGtToolUseResponseDTO response = null;
+        try{
+            if (request != null && request.validate()) {
+                response = gageAndToolService.getGtToolUse(request);
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new GetGtToolUseResponseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "gt/saveGtIssuedToUpdate", method = RequestMethod.PUT)
+    public SaveGtIssuedToUpdateResponseDTO saveGtIssuedToUpdate(@RequestBody SaveGtIssuedToUpdateRequestDTO request){
+        SaveGtIssuedToUpdateResponseDTO response = null;
+        try {
+            if (request != null && request.validate()) {
+                response = gageAndToolService.saveGtIssuedToUpdate(request);
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new SaveGtIssuedToUpdateResponseDTO();
             response.setMessage(e.getMessage());
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }

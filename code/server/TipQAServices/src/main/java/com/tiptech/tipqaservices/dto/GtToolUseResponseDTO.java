@@ -1,3 +1,4 @@
+// LINT_TAG E3E27247659324643AE5D76A3CAF2F11970D763D6F64485200ECF394C254EA13
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -42,6 +43,7 @@ public class GtToolUseResponseDTO extends BaseDTO {
      private String programCode;
      private String contract;
      private String gtStatusCode;
+     private long gtToolUsePk;
 
     public String getToolNum() {
         return toolNum;
@@ -265,6 +267,14 @@ public class GtToolUseResponseDTO extends BaseDTO {
 
     public void setGtStatusCode(String gtStatusCode) {
         this.gtStatusCode = gtStatusCode;
+    }
+
+    public long getGtToolUsePk() {
+        return gtToolUsePk;
+    }
+
+    public void setGtToolUsePk(long gtToolUsePk) {
+        this.gtToolUsePk = gtToolUsePk;
     }
     
 }

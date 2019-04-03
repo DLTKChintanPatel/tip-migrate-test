@@ -1,3 +1,4 @@
+// LINT_TAG 9D28B4E0C35FB5BECA3A9355EFD0AD18C37040654F89CBDA2991747356B641EC
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -17,6 +18,7 @@ import java.util.Date;
  */
 public class AmAuditToPgrpTabDTO {
     
+     private long amAuditToPgrpPk;
      private long amsn;
      private String partGroup;
      private String businessUnit;
@@ -81,6 +83,14 @@ public class AmAuditToPgrpTabDTO {
 
     public void setDescription(String description) {
         this.description = description;
+    }
+
+    public long getAmAuditToPgrpPk() {
+        return amAuditToPgrpPk;
+    }
+
+    public void setAmAuditToPgrpPk(long amAuditToPgrpPk) {
+        this.amAuditToPgrpPk = amAuditToPgrpPk;
     }
 
 }

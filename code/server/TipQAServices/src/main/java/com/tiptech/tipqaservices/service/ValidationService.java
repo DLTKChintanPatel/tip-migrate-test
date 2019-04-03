@@ -1,4 +1,4 @@
-// LINT_TAG 8352ADF8F3A33329976B5E39A2CDC3F6FC226FC420581FCB85365187DE01AFFB
+// LINT_TAG CE256D4EC007689F6B55B0D218505BA8BED9A1B3B6417007DE2C3E3860EB8062
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -16,6 +16,7 @@ import com.tiptech.tipqadatamodel.dao.DefectCodesDAO;
 import com.tiptech.tipqadatamodel.dao.FactoryDAO;
 import com.tiptech.tipqadatamodel.dao.FracasIdentifierDAO;
 import com.tiptech.tipqadatamodel.dao.GBinLocationCodesDAO;
+import com.tiptech.tipqadatamodel.dao.GLocationCodeDAO;
 import com.tiptech.tipqadatamodel.dao.GManufacturerDAO;
 import com.tiptech.tipqadatamodel.dao.GPartGroupDAO;
 import com.tiptech.tipqadatamodel.dao.GProcessCodesDAO;
@@ -269,6 +270,9 @@ public class ValidationService {
     
     @Autowired
     private GtLocationDAO gtLocationDao;
+    
+    @Autowired
+    private GLocationCodeDAO gLocationCodeDAO;
     
     public ValidationType convertNMPtoValidationType(String in) {
         ValidationType validationType;
@@ -1542,7 +1546,8 @@ public class ValidationService {
                     }
                 }
 
-                if (resultPair.isSuccessful && "T".equals(gtType.getPromptPasswd()) && (!requesting.equalsIgnoreCase(providedLoginid))) {
+                //if (resultPair.isSuccessful && "T".equals(gtType.getPromptPasswd()) && (!requesting.equalsIgnoreCase(providedLoginid))) {
+                if (resultPair.isSuccessful && "T".equals(!requesting.equalsIgnoreCase(providedLoginid))) {
                     String providedPassword = asset.getRequestingPassword();
                     if (isNullorEmpty(providedPassword)) {
                         resultPair.isSuccessful = false;
@@ -2415,4 +2420,18 @@ public class ValidationService {
         return resultPair;
     }
     
+    public ResultAndMessage validateGLocationCode(String locateCode, String abusinessUnit, ValidationType aValidationType){
+        ResultAndMessage resultPair = new ResultAndMessage();
+        List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(abusinessUnit);
+        if(commonValidate(locateCode, aValidationType)){
+            resultPair.isSuccessful = true;
+        } else{
+            GLocationCodes aRecord = gLocationCodeDAO.getLocationCode(locateCode, businessUnitList);
+            resultPair.isSuccessful = (!isNull(aRecord) && locateCode.equals(aRecord.getLocateCode()) && "A".equals(aRecord.getRStatus()));
+            if(!resultPair.isSuccessful){
+                resultPair.message = constructFailMessage(aValidationType, "Location Code", locateCode);
+            }
+        }
+        return resultPair;
+    }
 }

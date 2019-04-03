@@ -1,3 +1,4 @@
+// LINT_TAG 4B9B0B9686EBE376DE2EB83831602C193A5E768AB85B7DA3FAB6D2EF3F7C186B
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqadatamodel.dto;
 
@@ -11,6 +12,7 @@ import java.util.Date;
 
 public class WOTCRecordsDTO {
     
+    private long ulsn;
     private String ulSerialNumber;
     private String ulPartNumber;
     private String isConfigComplete;
@@ -49,6 +51,7 @@ public class WOTCRecordsDTO {
             this.lotCode = (String)queryResponse[7];
         }
         this.workOrder = (String)queryResponse[8]; 
+        this.ulsn = ((Number) queryResponse[9]).longValue();
     }
 
     public String getUlSerialNumber() {
@@ -122,4 +125,14 @@ public class WOTCRecordsDTO {
     public void setWorkOrder(String workOrder) {
         this.workOrder = workOrder;
     }
+
+    public long getUlsn() {
+        return ulsn;
+    }
+
+    public void setUlsn(long ulsn) {
+        this.ulsn = ulsn;
+    }
+    
+    
 }

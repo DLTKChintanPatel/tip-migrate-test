@@ -1,4 +1,4 @@
-// LINT_TAG 9ABEA4611419F13118F458627690A7831F3D17768E0A48C5F9B6EEF336B1CB65
+// LINT_TAG 29EB48F498B202B5BB0CB69BD45257DFA8DDDA94D139873A2B83B6CD1249E18E
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -16,6 +16,7 @@ import com.tiptech.tipqadatamodel.dto.IPInspectRecord;
 import com.tiptech.tipqadatamodel.dto.InspectionCriteriaDTO;
 import com.tiptech.tipqadatamodel.dto.IpRecordToProcDTO;
 import com.tiptech.tipqadatamodel.dto.IpToolUsageDTO;
+import com.tiptech.tipqadatamodel.dto.LinkedNcDTO;
 import com.tiptech.tipqadatamodel.dto.ipDuplicateDTO;
 import java.util.ArrayList;
 import java.util.List;
@@ -37,6 +38,7 @@ public class IPInspectionResponseDTO extends BaseDTO {
     private List<IpToolUsageDTO> ipToolUsageData;
     private IpSetup ipSetup;
     private List<GSkillsToEmp> gSkillsToEmpList;
+    private List<LinkedNcDTO> linkedNcRecords;
     private List<String> userAcceptedWarnings;
     private ipDuplicateDTO duplicateWarning;
     private boolean isFromSfe;
@@ -54,6 +56,7 @@ public class IPInspectionResponseDTO extends BaseDTO {
         processCodeList = new ArrayList<>();
         specificCriteriaDTOList = new ArrayList<>();
         userAcceptedWarnings = new ArrayList<>();
+        linkedNcRecords = new ArrayList<>();
     }
 
     public List<IpRecordToProcDTO> getProcessCodeRel() {
@@ -192,7 +195,13 @@ public class IPInspectionResponseDTO extends BaseDTO {
     public void setIsInitiating(Boolean isInitiating) {
         this.isInitiating = isInitiating;
     }
-    
-    
+
+    public List<LinkedNcDTO> getLinkedNcRecords() {
+        return linkedNcRecords;
+    }
+
+    public void setLinkedNcRecords(List<LinkedNcDTO> linkedNcRecords) {
+        this.linkedNcRecords = linkedNcRecords;
+    }
 
 }

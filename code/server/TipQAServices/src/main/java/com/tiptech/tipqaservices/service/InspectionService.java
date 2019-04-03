@@ -1,4 +1,4 @@
-// LINT_TAG 8B165695F88D63B1A2E463CE5ABD7688ACA8FBBA9D26C8B56AAFC136814CF127
+// LINT_TAG F9399E291D4208A8B6BA4ACF56FC6E2DEADA57D01E2D7358EBE4C8AB7894AAE3
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -128,6 +128,7 @@ import com.tiptech.tipqadatamodel.dto.GetIpCriteriaHistAuditTrailResponseDTO;
 import com.tiptech.tipqadatamodel.dto.IpGetDefaultCritResponseDTO;
 import com.tiptech.tipqadatamodel.dto.IpRecordToProcDTO;
 import com.tiptech.tipqadatamodel.dto.IpUpdateDefaultCritRequestDTO;
+import com.tiptech.tipqadatamodel.dto.LinkedNcDTO;
 import com.tiptech.tipqadatamodel.dto.WorkOrderOperationStepDTO;
 import static com.tiptech.tipqadatamodel.util.PropertyHelper.copyProperties;
 import com.tiptech.tipqaservices.dto.CriteriaDetailDropDownInfoResponseDTO;
@@ -147,6 +148,8 @@ import com.tiptech.tipqaservices.dto.IpFaiDetaillistResponseDTO;
 import com.tiptech.tipqaservices.dto.IpNcHistoryResponseDTO;
 import com.tiptech.tipqaservices.dto.IpPwAdminResponseDTO;
 import com.tiptech.tipqaservices.dto.IPFaiRecordRequestDTO;
+import com.tiptech.tipqaservices.dto.IPInspectionTraceHistListResponseDTO;
+import com.tiptech.tipqaservices.dto.IPInspectionTraceHistRequestDTO;
 import com.tiptech.tipqaservices.dto.IPSetupRequestDTO;
 import com.tiptech.tipqaservices.dto.IPSetupResponseDTO;
 import com.tiptech.tipqaservices.dto.IpCommCritWithText;
@@ -157,6 +160,8 @@ import com.tiptech.tipqaservices.dto.IpRecordsByDpmSnRequestDTO;
 import com.tiptech.tipqaservices.dto.IpReverseRequestDTO;
 import com.tiptech.tipqaservices.dto.IpSetupDTO;
 import com.tiptech.tipqaservices.dto.IpSpecificCriteriaResponseDTO;
+import com.tiptech.tipqaservices.dto.IpTraceableConfigurationSetupRequestDTO;
+import com.tiptech.tipqaservices.dto.IpTraceableConfigurationSetupResponseDTO;
 import com.tiptech.tipqaservices.dto.RecordToolUsageRequestDTO;
 import com.tiptech.tipqaservices.dto.SaveIpCommonCriteriaRequestDTO;
 import com.tiptech.tipqaservices.dto.SaveIpCriteriaRequestDTO;
@@ -423,6 +428,11 @@ public class InspectionService {
         }
         response.setSerialList( serialDTOList );
 
+        if(serialDTOList.isEmpty()) { //If non serialed
+            List<LinkedNcDTO> linkedNcRecords = nonconformanceDAO.getLinkedNcRecords(ipRec.getBusinessUnit(), "IP", ipRec.getIpsn());
+            response.setLinkedNcRecords(linkedNcRecords);
+        }
+        
         // load existing ip criteria
         List<IpResult> ipResultList = inspectionDAO.getIpResultList( ipRec.getBusinessUnit(), ipRec.getIpsn() );
         response.setSpecificCriteriaDTOList( transformIpResults( ipResultList, ipTypeDBObj, ipRec.getLotQty().longValue(), ipSetup, serialDTOList, ipRec.getIpsn() ) );
@@ -4530,4 +4540,16 @@ public class InspectionService {
         return response;
     }
     
+    public IpTraceableConfigurationSetupResponseDTO getIpTraceableConfigurationSetup(IpTraceableConfigurationSetupRequestDTO request) {
+        IpTraceableConfigurationSetupResponseDTO response = new IpTraceableConfigurationSetupResponseDTO();
+        response.setSnSetup(inspectionDAO.getIpSnSetup(request.getBusinessUnit()));
+        response.setIpModuleSetup(securityDAO.getInProcessInspectionModuleData(request.getSecurityGroup(), request.getBusinessUnit()));
+        return response;
+    }
+
+    public IPInspectionTraceHistListResponseDTO getTraceHistoryList(IPInspectionTraceHistRequestDTO request){
+        IPInspectionTraceHistListResponseDTO response = new IPInspectionTraceHistListResponseDTO();
+        response.setIpTraceHistsList(snProcDAO.getSnTransHistList(request.getSerialNumber(), request.getPartNumber(), request.getBusinessUnit()));
+        return response;
+    }
 }

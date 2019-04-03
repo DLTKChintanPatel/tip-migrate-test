@@ -1,3 +1,4 @@
+// LINT_TAG BF761F1624C72E4E254B78BA2C2E91FE65D49C21611C1D56284F0AB64D4F74F2
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GtMasterUsage;
@@ -41,6 +42,8 @@ public class SFEToolUsageDAO extends BaseDAO{
         sql.append("AND GTU.OPERATION = :operation \n");
         sql.append("AND GTU.STEP_ORDER = :stepOrder \n");
         sql.append("AND GTU.STEP_ORDER_SUB = :stepOrderSub \n");
+        sql.append("AND GTU.WORK_ORDER = :workOrder \n");
+        sql.append("AND GTU.PART_NUMBER = :partNumber \n");
         sql.append("ORDER BY GTU.TOOL_NUM" );
            
         query = session.createSQLQuery(sql.toString());
@@ -48,7 +51,8 @@ public class SFEToolUsageDAO extends BaseDAO{
         query.setParameter("operation", req.getOperationCode());
         query.setParameter("stepOrder", req.getStepOrder());
         query.setParameter("stepOrderSub", req.getStepOrderSub());
-                
+        query.setParameter("workOrder", req.getWorkOrder());
+        query.setParameter("partNumber", req.getPartNumber());
         //Execute query and get response:
         List<Object[]> queryResponseList = query.list();
         //Convert query response to return type:

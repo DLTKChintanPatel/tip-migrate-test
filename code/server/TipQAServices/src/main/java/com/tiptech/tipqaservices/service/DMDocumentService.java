@@ -1,4 +1,4 @@
-// LINT_TAG 955244238656D705B1565B0E175FD75B75827105882ADF99522DD2BDB3A21968
+// LINT_TAG 24A299915251D51AA6BFBA2E1CC6822678B3AA0C2AE729819DC6198E4D01545B
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -20,6 +20,7 @@ import com.tiptech.tipqadatamodel.dao.DmReleasedDAO;
 import com.tiptech.tipqadatamodel.dao.EmailDAO;
 import com.tiptech.tipqadatamodel.dao.KeywordDAO;
 import com.tiptech.tipqadatamodel.dao.NonconformanceDAO;
+import com.tiptech.tipqadatamodel.dao.PurchasingDetailDAO;
 import com.tiptech.tipqadatamodel.dao.ReceivingDAO;
 import com.tiptech.tipqadatamodel.dao.SecurityDAO;
 import com.tiptech.tipqadatamodel.dao.SubscriptionDAO;
@@ -49,6 +50,7 @@ import com.tiptech.tipqadatamodel.domain.GDepartmentToAprovals;
 import com.tiptech.tipqadatamodel.domain.GEmailMsg;
 import com.tiptech.tipqadatamodel.domain.GKeyword;
 import com.tiptech.tipqadatamodel.domain.Nonconform;
+import com.tiptech.tipqadatamodel.domain.RiPoLineItem;
 import com.tiptech.tipqadatamodel.domain.RiRecord;
 import com.tiptech.tipqadatamodel.dto.ApplyDMTemplateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.ApplyDMTemplateResponseDTO;
@@ -185,6 +187,9 @@ public class DMDocumentService {
     
     @Autowired
     DmReleasedDAO dmReleasedDAO;
+    
+    @Autowired
+    PurchasingDetailDAO purchasingDetailDao;
     
     @Autowired
     private DMTypeDAO dmTypeDAO;
@@ -901,7 +906,7 @@ public class DMDocumentService {
         for(DmCreateAttachmentDTO temp : req.getAttachmentList()){
             DmDocument saveDocument = new DmDocument( "F", "F", "F", 0L, 0L, 0L, temp.getBusinessUnit(), "F", 0L, 
                     0L, 0L, 0L, "F", req.getDocRev(), "F", "F", "F", "F", "F", "T", 1L, "F", "F", "F", "WE", req.getDmType(), 
-                    req.getDocumentRevision(), userInfo.getLoginId(), temp.getOwner(), temp.getDocAuthor() );
+                    req.getDocumentRevision(), userInfo.getLoginId(), temp.getOwner(), temp.getDocAuthor(), userInfo.getLoginId() );
             if(dmType.getAutoFillTitle().equals("T")){
                 saveDocument.setDocTitle(temp.getFilename());
             }
@@ -1247,7 +1252,9 @@ public class DMDocumentService {
                     DmAppr tempAppr = new DmAppr(0, dmDocument.getDmsn(), userInfo.getLoginId(), dmDocument.getDocRev(), 1L, userInfo.getLoginId(), dateUtils.getCurrentDBDate(), "ACC", dmDocument.getBusinessUnit());
                     dmApprDAO.saveOrUpdate(tempAppr); 
                     dmDocument.setWhoResp(userInfo.getLoginId());
-                    dmDocument.setDocReviewDate(nextDateInRange.calculateNextDate(dateUtils.getCurrentDBDate(), dmType.getFrequencyNumber(), dmDocument.getBusinessUnit()));
+                    if(dmType.getFrequencyNumber() != null) {
+                        dmDocument.setDocReviewDate(nextDateInRange.calculateNextDate(dateUtils.getCurrentDBDate(), dmType.getFrequencyNumber(), dmDocument.getBusinessUnit()));
+                    }
                     //updates current and saves current into hist
                     dmDocumentDAO.saveDmDocument(dmDocument);  
                     
@@ -1583,6 +1590,10 @@ public class DMDocumentService {
                 AttachmentResponseDTO attachResponse = attachmentsDAO.updateAttachment(updateAttachReqDTO, updateAttachReqDTO.getAttachmentGrp());
                 if(amRecord.getAttachmentGrp() == 0){
                     amRecord.setAttachmentGrp(attachResponse.getAttachmentGrp());
+                    amRecord.setRevision(amRecord.getRevision() + 1);        
+                    amRecord.setWhoModified(userInfo.getLoginId());
+                    Date currentDBDate = dateUtils.getCurrentDBDate();
+                    amRecord.setDateModified(currentDBDate);
                     auditDAO.updateAmRecord(amRecord, false);
                 }
             }
@@ -1593,17 +1604,21 @@ public class DMDocumentService {
                 AttachmentResponseDTO attachResponse = attachmentsDAO.updateAttachment(updateAttachReqDTO, updateAttachReqDTO.getAttachmentGrp());
                 if(riRecord.getAttachmentGrp() == 0){
                     riRecord.setAttachmentGrp(attachResponse.getAttachmentGrp());
+                    riRecord.setRevision(riRecord.getRevision() + 1);        
+                    riRecord.setWhoModified(userInfo.getLoginId());
+                    Date currentDBDate = dateUtils.getCurrentDBDate();
+                    riRecord.setDateModified(currentDBDate);
                     receivingDAO.saveRiRecord(riRecord);
                 }
             }        
             if(("PO").equals(dmDocument.getDocLinkFrom())){
                 updateAttachReqDTO.setModuleType("RI");
-                RiRecord riRecord = receivingDAO.getRiRecord(dmDocument.getBusinessUnit(), dmDocument.getReleaseNum(), dmDocument.getPoNumber(), dmDocument.getPoLine());
-                updateAttachReqDTO.setAttachmentGrp(riRecord.getAttachmentGrp());
+                RiPoLineItem riPoLineItem = purchasingDetailDao.getRiPoLineItemRecord(dmDocument.getBusinessUnit(), dmDocument.getPoLine(), dmDocument.getPoNumber(), dmDocument.getReleaseNum(), 0);
+                updateAttachReqDTO.setAttachmentGrp(riPoLineItem.getAttachmentGrp());
                 AttachmentResponseDTO attachResponse = attachmentsDAO.updateAttachment(updateAttachReqDTO, updateAttachReqDTO.getAttachmentGrp());
-                if(riRecord.getAttachmentGrp() == 0){
-                    riRecord.setAttachmentGrp(attachResponse.getAttachmentGrp());
-                    receivingDAO.saveRiRecord(riRecord);
+                if(riPoLineItem.getAttachmentGrp() == 0){
+                    riPoLineItem.setAttachmentGrp(attachResponse.getAttachmentGrp());
+                    purchasingDetailDao.updatePoRecord(riPoLineItem);
                 }
             }   
         }

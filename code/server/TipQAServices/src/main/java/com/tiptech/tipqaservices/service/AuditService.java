@@ -1,4 +1,4 @@
-// LINT_TAG 29E5C6230FE308575A3E2F2B84A195332D2B7BC108FB5C15B8A22ABE4046AE7
+// LINT_TAG 12A34CF4AFF82BE1186FC63489DA24922CB918060EC7F5C1F64896FAFF7C177B
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -852,6 +852,7 @@ public class AuditService {
             tempAmAuditToPgrpObj.setBusinessUnit((String)temp[2]);
             tempAmAuditToPgrpObj.setWhoModified((String)temp[3]);
             tempAmAuditToPgrpObj.setDateModified((Date)temp[4]);
+            tempAmAuditToPgrpObj.setAmAuditToPgrpPk(((BigDecimal)temp[5]).longValue());
             tempAmAuditToPgrpObj.setOrigBusinessUnit((String)temp[6]);
             tempAmAuditToPgrpObj.setDescription((String)temp[7]);
             amAuditToPgrpTabObj.add(tempAmAuditToPgrpObj);
@@ -910,6 +911,7 @@ public class AuditService {
             tempAmAuditToProcCodeObj.setBusinessUnit((String) temp[2]);
             tempAmAuditToProcCodeObj.setWhoModified((String) temp[3]);
             tempAmAuditToProcCodeObj.setDateModified((Date) temp[4]);
+            tempAmAuditToProcCodeObj.setAmAuditToProcPk(((BigDecimal)temp[5]).longValue());
             tempAmAuditToProcCodeObj.setOrigBusinessUnit((String) temp[6]);
             tempAmAuditToProcCodeObj.setDescription((String) temp[7]);
             amAuditToProcCodeTabObj.add(tempAmAuditToProcCodeObj);
@@ -1154,7 +1156,7 @@ public class AuditService {
         //Todo : Check for update in memotext? and other fields. 
         long inspMtsn = 0;
         boolean isSuccess = false;
-        if(!isNullorEmpty(request.getAuditRemarksText())){
+        if(request.isMemoChanged()) {
             inspMtsn =  memoService.saveMemo("AM", request.getBusinessUnit(), request.getAuditRemarksText(), request.getInspMtsn());
             amRecord.setInspMtsn(inspMtsn);
         };
@@ -1333,11 +1335,22 @@ public class AuditService {
         return response;
     }
     
-    public GetAuditCommonCriteriaListResponseDTO getAmCommonCriteriaList(GetAuditCommonCriteriaListRequestDTO request){
+    public GetAuditCommonCriteriaListResponseDTO getAmCommonCriteriaList(GetAuditCommonCriteriaListRequestDTO req){
         GetAuditCommonCriteriaListResponseDTO response = new GetAuditCommonCriteriaListResponseDTO();
-        List<String> businessUnitList = businessUnitService.getAmListOfCBUAndMBU();
+        GBusinessUnit gBusUnit = businessUnitDAO.getGBusinessUnit(req.getBusinessUnit());
+        List<String> businessUnitList = null;
+        if ("T".equals(gBusUnit.getBuIsMasterBu())) {
+            if(req.isUsingChildren()) {
+                businessUnitList = businessUnitService.getAmListOfCBUAndMBU();
+            } else {
+                businessUnitList = new ArrayList<>();
+                businessUnitList.add(req.getBusinessUnit());
+            }
+        } else {
+            businessUnitList = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
+        }
 //        List<AmCommCrit> amCommonCritList = criteriaDAO.getAmCommCritList(request.getCommonCritCode(), businessUnitList, request.getDescription());
-        List<AmCommCrit> amCommonCritList = criteriaDAO.getAmCommonCriteriaList(businessUnitList, request.getCommonCritCode(), request.getDescription(), request.getrStatus());
+        List<AmCommCrit> amCommonCritList = criteriaDAO.getAmCommonCriteriaList(businessUnitList, req.getCommonCritCode(), req.getDescription(), req.getrStatus());
         response.setAuditCommonCriteriaList(amCommonCritList);
         return response;
     }

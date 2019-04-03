@@ -1,4 +1,4 @@
-// LINT_TAG 393FE351DB1BBF59B6EDF3A721BAA998105A088C8D48557CB958C495CA015942
+// LINT_TAG 64AF082F74931F6AD310BD51C50BBA0F91951BF82F2A0E405BEACF3BB4052EB8
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -6,8 +6,10 @@
  */
 package com.tiptech.tipqadatamodel.dao;
 
+import com.tiptech.tipqadatamodel.domain.AcGtAccess;
 import com.tiptech.tipqadatamodel.domain.GtType;
 import com.tiptech.tipqadatamodel.domain.GtTypeHist;
+import com.tiptech.tipqadatamodel.domain.ZNextId;
 import com.tiptech.tipqadatamodel.dto.GtTypeRequestDTO;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import java.util.List;
@@ -15,6 +17,7 @@ import org.hibernate.Criteria;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
 import org.hibernate.Transaction;
+import org.hibernate.criterion.Order;
 import org.hibernate.criterion.Restrictions;
 import static org.springframework.beans.BeanUtils.copyProperties;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -935,6 +938,16 @@ public class GtTypeDOA extends BaseDAO {
         return response;
     }
     
+    public List<GtTypeHist> getGtTypeHistList(String gtype, List<String> businessUnits) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(GtTypeHist.class);
+        cr.add(Restrictions.eq("gtype", gtype));
+        cr.add(Restrictions.in("businessUnit", businessUnits));
+        cr.addOrder(Order.desc("typeRev"));
+        List<GtTypeHist> typehist = cr.list();
+        return typehist;
+    }
+    
     public void saveOrUpdateGtType(GtType gtType, boolean isNewRecord) throws Exception {
         Session session = sessionFactory.getCurrentSession();
         saveOrUpdateGtType(session, gtType, isNewRecord);
@@ -952,6 +965,33 @@ public class GtTypeDOA extends BaseDAO {
         GtTypeHist gtTypeHist = new GtTypeHist();
         copyProperties(gtType, gtTypeHist);
         session.save(gtTypeHist);
+    }
+    
+    public Boolean saveOrUpdateAcGtAccess(AcGtAccess acGtAccess){    
+        ZNextId zNextId = null;
+        if(acGtAccess.getAcGtAccessPk() == 0) {
+            zNextId = getNext("AC_GT_ACCESS", acGtAccess.getBusinessUnit(), "AC_GTSN");
+            acGtAccess.setAcGtsn(zNextId.getNextId());
+        }
+        Transaction tx = null;
+        Boolean isSuccess = false;
+        Session session = sessionFactory.openSession();
+        try {
+            tx = session.beginTransaction(); 
+            tx.setTimeout(1000); 
+            session.saveOrUpdate(acGtAccess); 
+            tx.commit(); 
+            isSuccess = true;
+        } catch (Exception e) { 
+            if (tx != null) { 
+                tx.rollback(); 
+            } 
+            isSuccess = false;
+            throw e; 
+        } finally {
+            session.close();
+        }
+        return isSuccess;
     }
     
 }

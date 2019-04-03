@@ -1,4 +1,4 @@
-// LINT_TAG B426CF26DDBE11AD7903ED221524881A29763BBE080A1779FDDEEB9797BF46EA
+// LINT_TAG C04EA7FB4D45F7F244101A53D002265F6AEC917C14AB5C5388B12ABFAB6337F4
 package com.tiptech.tipqaweb.controller;
 
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
@@ -69,6 +69,8 @@ import com.tiptech.tipqaservices.dto.SuccessDTO;
 import com.tiptech.tipqaservices.service.ReceivingInspectionService;
 import com.tiptech.tipqaservices.service.RiToolUsageService;
 import com.tiptech.tipqadatamodel.aspect.Loggable;
+import com.tiptech.tipqadatamodel.dto.RiRecordAuditListResponseDTO;
+import com.tiptech.tipqaservices.dto.RiRecordAuditListRequestDTO;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -93,6 +95,21 @@ public class ReceivingInspectionController {
             }
         } catch (Throwable e) {
             response = new RIListResponseDTO();
+            logger.error(e.getMessage(), e);
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "ri/getRiRecordAuditList", method = RequestMethod.PUT)
+    public RiRecordAuditListResponseDTO getRiRecordAuditList(@RequestBody RiRecordAuditListRequestDTO req) {
+        RiRecordAuditListResponseDTO response = null;
+        try {
+            if(true || (req != null && req.validate())) {
+                response = receivingInspectionService.getRiRecordAuditList(req);
+            }
+        } catch (Throwable e) {
+            response = new RiRecordAuditListResponseDTO();
             logger.error(e.getMessage(), e);
             response.setMessage(e.getMessage());
         }

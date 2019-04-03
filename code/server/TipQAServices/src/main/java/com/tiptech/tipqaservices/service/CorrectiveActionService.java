@@ -1,4 +1,4 @@
-// LINT_TAG EA0696CD032ADE1C86324A10A3CDAB0EC3F012C430CC79790BCD1F324C0863D3
+// LINT_TAG 4A47100ECCB2318268242F7A73A559EB19F6A5B426BF8EB5F3D4712776BDB3F8
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -612,7 +612,7 @@ public class CorrectiveActionService extends BaseDAO {
         for (CAListResultDTO caRecord : caRecordsWithCauseCode) {
             boolean hasSite = utilService.hasSupplierSiteCodeAccess(caRecord.getCaSupplier(), caRecord.getSiteCode());
             CaTypeHist caTypes = caTypeDAO.getCaType(businessUnitList, caRecord.getTypeRev(), caRecord.getCaType());
-            if(StringHelper.isNullorEmpty(userInfo.getRestrictSupplier())) {
+            if(isNullorEmpty(userInfo.getRestrictSupplier())) {
                 caRecords.add(caRecord);    //If internal user
             } else if (("T".equalsIgnoreCase(caTypes.getAllowPortalViewWoCause()) || userInfo.getLoginId().equals(caRecord.getCaWhoResp())) && 
                     !isNullorEmpty(userInfo.getRestrictSupplier())) {
@@ -2981,5 +2981,10 @@ public class CorrectiveActionService extends BaseDAO {
             correctiveActionDAO.deleteCaLinkedDocument(linkedDocuments.get(0));
         }
         return response;
+    }
+    
+    public Correct getCaRecord(CorrectiveActionRequestDTO request) throws Exception {
+        Correct caRecord = correctiveActionDAO.getCaRecords(request.getBusinessUnit(), request.getCasn());
+        return caRecord;
     }
 }
