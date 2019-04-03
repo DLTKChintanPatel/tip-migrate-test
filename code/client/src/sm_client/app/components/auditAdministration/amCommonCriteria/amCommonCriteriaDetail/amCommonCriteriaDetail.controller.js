@@ -1,4 +1,4 @@
-// LINT_TAG AC417F21C1155A69912FA63E630943280D513D23B5E601BE5589B6960D8F87A4
+// LINT_TAG 2EEFCA93C3D400CE945F809C4BD9ABF4D0719A414055871134AC9EB2FCAFEC07
 'use strict';
 import $log from 'hlog';
 import AmCommonCriteriaController from '../amCommonCriteria.controller';
@@ -47,9 +47,12 @@ class AmCommonCriteriaListController extends AmCommonCriteriaController {
         } );
 
         $scope.$on( 'CRIT_RECORD_CHANGED_OR_SAVED_OR_CANCELED', function ( event, arg ) {
+            self.domain.modifiedCritRecord = null;
+            self.clearRecordChanged();
             self.isDataModified = false;
             self.emptyDescriptionFields();
-            self.loadDataOnScreen();
+            self.$state.go('app.amcommoncriteria.amcommoncriteriadetail',{},{"reload":'app.amcommoncriteria.amcommoncriteriadetail'});
+            // self.loadDataOnScreen();
         } );
 
         //this.frequencyTypeList = [ "", "D", "W", "M", "Y" ];
@@ -64,7 +67,7 @@ class AmCommonCriteriaListController extends AmCommonCriteriaController {
         })
         this.domain.createNewDisable = false;
         this.domain.deleteDisable = false;
-        this.updateButtons();
+        //this.updateButtons();
     }
 
     initAttachmentBars () {
@@ -109,25 +112,29 @@ class AmCommonCriteriaListController extends AmCommonCriteriaController {
             this.instructionAttachSettings.attachmentGrp = this.critRecord.attachmentGrp;
             this.skillLevelChanged();
             this.updateHeaderInfo( this.critRecord );
-            this.loadInstructionMemoText();
+            this.loadInstructionMemoText().then( () => {
+                self.manageScreenAccess();
+                self.dataLoading = false;
+            });
         } else {
             this.domain.deleteDisable = true;
             this.updateHeaderInfo();
-        }
-        this.manageScreenAccess();
-        setTimeout( function () {
+            self.manageScreenAccess();
             self.dataLoading = false;
-        }, 300 );
+        }
     }
 
     manageScreenAccess () {
         this.isToolNumberDisable = false;
-        this.isScreenReadOnly = false;
+        this.domain.isScreenReadOnly = false;
         this.domain.saveDataDisable = this.domain.modifiedCritRecord || this.isDataModified ? false : true;
         if ( this.domain.accessType != "E" || ( this.critRecord && this.critRecord.businessUnit != this.userData.businessUnit ) ) {
-            this.isScreenReadOnly = true;
-            this.dmTemplateAttachmentSettings.isViewOnly = this.isScreenReadOnly;
-            this.instructionAttachSettings.isViewOnly = this.isScreenReadOnly;
+            this.domain.isScreenReadOnly = true;
+            if(this.edInstance) {
+                this.edInstance.option("readOnly", this.domain.isScreenReadOnly);
+            }
+            this.dmTemplateAttachmentSettings.isViewOnly = this.domain.isScreenReadOnly;
+            this.instructionAttachSettings.isViewOnly = this.domain.isScreenReadOnly;
             this.domain.deleteDisable = true;
             if ( this.domain.accessType != "E" ) {
                 this.domain.createNewDisable = true;
@@ -139,7 +146,7 @@ class AmCommonCriteriaListController extends AmCommonCriteriaController {
             this.domain.createNewDisable = false;
             this.domain.deleteDisable = false;
         }
-        this.updateButtons();
+        //this.updateButtons();
     }
 
     convertStringToBoolean ( property ) {
@@ -166,7 +173,6 @@ class AmCommonCriteriaListController extends AmCommonCriteriaController {
     
 
     loadInstructionMemoText () {
-        $('#instructionsMemo').attr('contenteditable', !this.isScreenReadOnly);
         var deferred = this.$q.defer();
         // crit instruction
         let memoTextReqDto = {
@@ -179,6 +185,7 @@ class AmCommonCriteriaListController extends AmCommonCriteriaController {
         if ( memoTextReqDto.mtsn != null && memoTextReqDto.mtsn != 0 ) {
             return this.amCommonCriteriaDetailService.getMemoText( memoTextReqDto )
                 .then( data => {
+                    $log.info("getMemoText results: ", data);
                     if ( data && data.memoHtml !== null && data.memoHtml !== "" ) {
                         this.domain.memoText = data.memoHtml;
                     } else {
@@ -202,6 +209,7 @@ class AmCommonCriteriaListController extends AmCommonCriteriaController {
     skillLevelChanged () {
         this.populateDescriptionField( "skillLevelDesc", "skillDesc", "skillLevel", this.skillLevelList );
         this.dataChanged();
+        this.markRecordChanged();
     }
 
     generateElementArrayFromObjects ( objectArrayToBeConverted, resultElementArrayList, fieldName ) {
@@ -248,7 +256,7 @@ class AmCommonCriteriaListController extends AmCommonCriteriaController {
 
     updateDomainCritObjectOnTabChange () {
         if ( this.critRecord ) {
-            if ( this.isDataModified && !this.isScreenReadOnly ) {
+            if ( this.isDataModified && !this.domain.isScreenReadOnly ) {
                 // this.assignBooleanFieldToStringProperty();
                 // this.critRecord.dateExpires = this.dateToFrmtDate( this.critRecord.dateExpires );
                 this.domain.modifiedCritRecord = this.critRecord;
@@ -263,12 +271,13 @@ class AmCommonCriteriaListController extends AmCommonCriteriaController {
     }
 
     dataChanged () {
-        if ( !this.dataLoading && !this.isScreenReadOnly ) {
+        if ( !this.dataLoading && !this.domain.isScreenReadOnly ) {
             this.isDataModified = true;
+            this.markRecordChanged();
             this.domain.saveDataDisable = false;
             this.domain.createNewDisable = true;
             this.domain.deleteDisable = true;
-            this.updateButtons();
+            //this.updateButtons();
         }
     }
 
@@ -292,10 +301,11 @@ class AmCommonCriteriaListController extends AmCommonCriteriaController {
         this.instructionAttachSettings.attachmentGrp = 0;
         this.emptyDescriptionFields();
         this.updateHeaderInfo( this.critRecord );
-        this.updateButtons();
+        // this.updateButtons();
         this.dataChanged();
         this.domain.memoText = '';
         this.domain.memoTextEdited = true;
+        this.domain.isScreenReadOnly = this.domain.accessType !== "E";
     }
 
     convertToDecimalPlaces ( fieldValue ) {
@@ -384,7 +394,7 @@ class AmCommonCriteriaListController extends AmCommonCriteriaController {
             case "stateChange":
                 super.cleanup();
                 $log.info( "goingtostate=", super.getGoingToState() );
-                if ( this.checkGoingToStateToSaveModifiedData() && ( this.isDataModified || this.domain.modifiedCritRecord ) ) {
+                if ( this.checkGoingToStateToSaveModifiedData() && ( this.isDataModified || this.domain.modifiedCritRecord || this.domain.recordChanged ) ) {
                     event.preventDefault();
                     this.warningMessage = this.vari[0].SAVE_DATA_WARNING;
                     angular.element( '#amCommonCriteriaDetailWarningModal' ).modal( 'show' );
@@ -413,6 +423,7 @@ class AmCommonCriteriaListController extends AmCommonCriteriaController {
     }
 
     getEditorConfig() {
+        $log.info("getEditorConfig");
         let self = this;
         let editorConfig = this.getDefaultHtmlEditorConfig();
         editorConfig.height = 150;
@@ -420,9 +431,9 @@ class AmCommonCriteriaListController extends AmCommonCriteriaController {
         // editorConfig.readOnly = 'vm.screenIsViewOnly';
         editorConfig.onContentReady = (e) => {
             $log.info('onContentReady');
-            let instance = e.component;
-            let quillInstane = instance.getQuillInstance();
-            quillInstane.on('text-change', function(delta, oldDelta, source) {
+            self.edInstance = e.component;
+            let quillInstance = self.edInstance.getQuillInstance();
+            quillInstance.on('text-change', function(delta, oldDelta, source) {
                 if (source == 'user') {
                     self.updateTextFlags();
                 }
