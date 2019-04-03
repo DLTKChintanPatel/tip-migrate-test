@@ -1,4 +1,4 @@
-// LINT_TAG FC345D2B35EBA5D202C3B9E71DF5FD86F846D087F329AE48F11E659D71962201
+// LINT_TAG 28783268252BAD2C4897850436D2D02329E41DE1B0DB7AE679632CA09FB22F0E
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -57,6 +57,13 @@ public class gtToolCriteriaDTO {
     private String actionCode;
     private String findingCode;
     private String critDesc;
+    private BigDecimal specMin;
+    private BigDecimal specMax;
+    private BigDecimal target;
+    private String measurementReq;
+    private String componentPartNumber;
+    private Long minimumNumberToolsRequired;
+    private String units2;
     
     private Long instructionMtsn;
     private String instructionText;
@@ -99,6 +106,62 @@ public class gtToolCriteriaDTO {
     }
 
     public gtToolCriteriaDTO() {
+    }
+
+    public BigDecimal getSpecMin() {
+        return specMin;
+    }
+
+    public void setSpecMin(BigDecimal specMin) {
+        this.specMin = specMin;
+    }
+
+    public BigDecimal getSpecMax() {
+        return specMax;
+    }
+
+    public void setSpecMax(BigDecimal specMax) {
+        this.specMax = specMax;
+    }
+
+    public BigDecimal getTarget() {
+        return target;
+    }
+
+    public void setTarget(BigDecimal target) {
+        this.target = target;
+    }
+
+    public String getMeasurementReq() {
+        return measurementReq;
+    }
+
+    public void setMeasurementReq(String measurementReq) {
+        this.measurementReq = measurementReq;
+    }
+
+    public String getComponentPartNumber() {
+        return componentPartNumber;
+    }
+
+    public void setComponentPartNumber(String componentPartNumber) {
+        this.componentPartNumber = componentPartNumber;
+    }
+
+    public Long getMinimumNumberToolsRequired() {
+        return minimumNumberToolsRequired;
+    }
+
+    public void setMinimumNumberToolsRequired(Long minimumNumberToolsRequired) {
+        this.minimumNumberToolsRequired = minimumNumberToolsRequired;
+    }
+
+    public String getUnits2() {
+        return units2;
+    }
+
+    public void setUnits2(String units2) {
+        this.units2 = units2;
     }
 
     public Long getInstructionMtsn() {
