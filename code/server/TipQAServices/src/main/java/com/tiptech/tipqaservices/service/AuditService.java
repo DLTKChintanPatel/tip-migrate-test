@@ -1,4 +1,4 @@
-// LINT_TAG C6DCD34ECFDE530998EA36F74AA7C94C7E81081F054FEDB3F7CB9FBDE43D5272
+// LINT_TAG 12A34CF4AFF82BE1186FC63489DA24922CB918060EC7F5C1F64896FAFF7C177B
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1335,11 +1335,22 @@ public class AuditService {
         return response;
     }
     
-    public GetAuditCommonCriteriaListResponseDTO getAmCommonCriteriaList(GetAuditCommonCriteriaListRequestDTO request){
+    public GetAuditCommonCriteriaListResponseDTO getAmCommonCriteriaList(GetAuditCommonCriteriaListRequestDTO req){
         GetAuditCommonCriteriaListResponseDTO response = new GetAuditCommonCriteriaListResponseDTO();
-        List<String> businessUnitList = businessUnitService.getAmListOfCBUAndMBU();
+        GBusinessUnit gBusUnit = businessUnitDAO.getGBusinessUnit(req.getBusinessUnit());
+        List<String> businessUnitList = null;
+        if ("T".equals(gBusUnit.getBuIsMasterBu())) {
+            if(req.isUsingChildren()) {
+                businessUnitList = businessUnitService.getAmListOfCBUAndMBU();
+            } else {
+                businessUnitList = new ArrayList<>();
+                businessUnitList.add(req.getBusinessUnit());
+            }
+        } else {
+            businessUnitList = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
+        }
 //        List<AmCommCrit> amCommonCritList = criteriaDAO.getAmCommCritList(request.getCommonCritCode(), businessUnitList, request.getDescription());
-        List<AmCommCrit> amCommonCritList = criteriaDAO.getAmCommonCriteriaList(businessUnitList, request.getCommonCritCode(), request.getDescription(), request.getrStatus());
+        List<AmCommCrit> amCommonCritList = criteriaDAO.getAmCommonCriteriaList(businessUnitList, req.getCommonCritCode(), req.getDescription(), req.getrStatus());
         response.setAuditCommonCriteriaList(amCommonCritList);
         return response;
     }
