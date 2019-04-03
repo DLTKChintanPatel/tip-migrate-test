@@ -161,6 +161,7 @@ import './workOrderTraveller/workOrderTraveller';
 import './configurationInterface/configurationInterface';
 //import approvalGroup from './codeMaintenance/approvalGroup/approvalGroup';
 import recordToolUsage from './gageAndTool/process/transactions/recordToolUsage/recordToolUsage';
+import './gageAndTool/process/gageRRAnalysis/gageRRAnalysis';
 //import issuedToUpdate from './gageAndTool/process/transactions/issuedToUpdate/issuedToUpdate';
 
 export default angular.module('app.components', [
@@ -315,6 +316,7 @@ export default angular.module('app.components', [
     recordToolUsage.name,
     //issuedToUpdate.name
     "app.serialnumassignments",
-    "app.traceconfigmassdataentry"
+    "app.traceconfigmassdataentry",
+    "app.gagerranalysis"
 ])
     .controller('ComponentController', ComponentController);

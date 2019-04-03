@@ -1,4 +1,4 @@
-// LINT_TAG 941AA53015F6849ED31183EB1976B01C6DD885CA3E7B1C139F78736A55592ABD
+// LINT_TAG 187ADEEB9FE1502E8F97ECFC71B7AB2D107E3DBC0C38D5EE89AC818CB403F416
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -16,7 +16,7 @@ class AmCommonCriteriaController extends ComponentController {
             this.domain.accessType = $stateParams.accessType
         }
 
-        this.domain.isScreenReadOnly = this.domain.accessType !== "E";
+        this.domain.isScreenReadOnly = this.domain.accessType !== "E" || (this.domain.selectedListRow && this.domain.selectedListRow.businessUnit != this.userData.businessUnit);
 
         this.vari = this.dataService.returnLanguage();
 
@@ -46,6 +46,7 @@ class AmCommonCriteriaController extends ComponentController {
         //this.updateButtons();
         this.updateHeaderInfo( record );
         this.updateTextRevision();
+        this.domain.isScreenReadOnly = this.domain.accessType !== "E" || (this.domain.selectedListRow && this.domain.selectedListRow.businessUnit != this.userData.businessUnit);
         this.critCodeScope.$broadcast( 'CRIT_RECORD_CHANGED_OR_SAVED_OR_CANCELED' );
     }
 
@@ -60,7 +61,7 @@ class AmCommonCriteriaController extends ComponentController {
         this.domain.saveDataDisable = false;
         this.domain.createNewDisable = true;
         this.domain.deleteDisable = true;
-        this.updateButtons();
+        //this.updateButtons();
     }
 
     removeHeadAndBodyTagsFromHTML ( memoText ) {
@@ -208,7 +209,7 @@ class AmCommonCriteriaController extends ComponentController {
         this.domain.createNewDisable = false;
         this.domain.deleteDisable = false;
         this.domain.recordCreationInProcess = false;
-        this.updateButtons();
+        //this.updateButtons();
         this.updateTextRevision();
         this.critCodeScope.$broadcast( 'CRIT_RECORD_CHANGED_OR_SAVED_OR_CANCELED' );
     }
@@ -518,12 +519,12 @@ class AmCommonCriteriaController extends ComponentController {
         }
     }
 
-    updateButtons () {
-        $( '#createNewCritButton' ).prop( 'disabled', this.domain.createNewDisable );
-        $( '#deleteRecordButton' ).prop( 'disabled', this.domain.deleteDisable );
-        $( '#saveRecordButton' ).prop( 'disabled', this.domain.saveDataDisable );
-        $( '#cancelRecordChangesButton' ).prop( 'disabled', this.domain.saveDataDisable );
-    }
+    // updateButtons () {
+    //     $( '#createNewCritButton' ).prop( 'disabled', this.domain.createNewDisable );
+    //     $( '#deleteRecordButton' ).prop( 'disabled', this.domain.deleteDisable );
+    //     $( '#saveRecordButton' ).prop( 'disabled', this.domain.saveDataDisable );
+    //     $( '#cancelRecordChangesButton' ).prop( 'disabled', this.domain.saveDataDisable );
+    // }
 
     checkGoingToStateToSaveModifiedData () {
         let goingToState = super.getGoingToState();
