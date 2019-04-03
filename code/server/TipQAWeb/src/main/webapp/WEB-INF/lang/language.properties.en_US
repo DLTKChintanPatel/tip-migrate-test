@@ -9573,6 +9573,7 @@ ENTER_PREVENTIVE_MAINTENANCE_TYPE = Please enter a Preventive Maintenance Type b
 PLEASE_ENTER_VALID_GT_TYPE = Please Enter a Valid GT Type
 TRACEABLE_HISTORY = Traceable History
 BUYOFF_NC_LINE = Buyoff NC Line
+UNABLE_TO_PROCESS_DM_DUE_TO_UNKNOWN_ERROR = Unable to process DM due to unknown error. Please check the server logs for details.
 DUPLICATE_TOOL_TYPE_STOCK_ROOM_REL_EXIST = A duplicate Tool Type and Stock Room relation already exists. Please re-enter.
 WARN_ENTER_VALID_GT_TYPE = Please enter valid GT Type before continuing.
 WARN_ENTER_VALID_STOCK_ROOM = Please enter valid Stock Room before continuing.
