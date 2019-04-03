@@ -1,9 +1,9 @@
-// LINT_TAG 3509BD69B28D5E7253E9C68AC5795FA074790AFFF4E3590B7B56F43024127176
+// LINT_TAG 9922113A518731E949E7EBA3ECE7252979B842773C1A26FDB5A24628FFF87840
 'use strict';
 import $log from 'hlog';
 import 'angular-ui';
 import SupplierMasterController from '../supplierMaster.controller';
-import GridController from '../../grid/grid.controller';
+import GridController, { gridDoubleClick } from '../../grid/grid.controller';
 import { gridGetSelectedRowKeys, gridGetRowIndexByKey, gridDeleteRow, getGridInstance, getToolBarConfig, initGridStateStoring, gridRefresh } from '../../grid/grid.controller';
 import ComponentController from '../../components.controller';
 import TipqaUi from '../../common/tipqaUi/tipqaUi';
@@ -113,7 +113,7 @@ class SmAssociatedDocumentsController extends SupplierMasterController {
     getListGridConfig () {
         let self = this;
         let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
-        gridConfig.columns = this.smAssociatedDocumentsService.getListGridColumns( this.vari[0] );
+        gridConfig.columns = this.smAssociatedDocumentsService.getListGridColumns( this.vari[0], this.$compile, this.Scope );
         gridConfig.selection = { "mode": 'single' };
         gridConfig.editing = { "mode": 'row', "editEnabled": false };
         gridConfig.bindingOptions = {
@@ -150,16 +150,9 @@ class SmAssociatedDocumentsController extends SupplierMasterController {
                 e.cancel = true;
                 return;
             }
-            
-
-            self.domain.setDomainData( e.data );
-            let dmDocumentDownloadRequestDTO = {
-                "dmsn":         e.data.dmsn,
-                "docRev":       e.data.docRev,
-                "fileName":     e.data.filename,
-                "businessUnit": this.userData.businessUnit
-            };
-            this.showDocument( dmDocumentDownloadRequestDTO );
+            if(gridDoubleClick(e)) {
+                this.showDocument( e.data );
+            }
         };
 
         gridConfig.onRowRemoving = ( e ) => {
@@ -388,8 +381,28 @@ class SmAssociatedDocumentsController extends SupplierMasterController {
         };
     }
 
-    showDocument ( data ) {
-        this.downloadFile( data );
+    showDocumentByRowIndex( rowIndex ) {
+        let gridInstance = getGridInstance(this.smAssociatedDocumentsGridContainer);
+        let rows = gridInstance.getVisibleRows();
+        let clickedRowData = rows[rowIndex];
+        if(clickedRowData && clickedRowData.data) {
+            this.showDocument( clickedRowData.data );
+        }
+    }
+
+    showDocument ( rowData ) {
+        if(rowData.dmStatus != 'REL' ) {
+            return;
+        } else {
+            this.domain.setDomainData( rowData );
+            let dmDocumentDownloadRequestDTO = {
+                "dmsn":         rowData.dmsn,
+                "docRev":       rowData.docRev,
+                "fileName":     rowData.filename,
+                "businessUnit": this.userData.businessUnit
+            };
+            this.downloadFile( dmDocumentDownloadRequestDTO );
+        }
     }
 
     downloadFile ( data ) {
@@ -423,6 +436,12 @@ class SmAssociatedDocumentsController extends SupplierMasterController {
         hiddenField.setAttribute( "name", "businessUnit" );
         hiddenField.setAttribute( "value", data.businessUnit );
         form.appendChild( hiddenField );
+
+        hiddenField = document.createElement("input");
+        hiddenField.setAttribute("type", "hidden");
+        hiddenField.setAttribute("name", "useDmDocument");
+        hiddenField.setAttribute("value", false);
+        form.appendChild(hiddenField);
 
         hiddenField = document.createElement( "input" );
         hiddenField.setAttribute( "type", "hidden" );

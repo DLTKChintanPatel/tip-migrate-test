@@ -1,4 +1,4 @@
-// LINT_TAG 65AB740A8BAEF6A5B3AF5D20DB269DD699FCE2FD1F1B8776CFD25412F4AEACB9
+// LINT_TAG 24407EEEEBB4B1AF36DCE747C59902930919AA81E8876E396E8B6B625FB87099
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -20,6 +20,7 @@ import acSecurityGroupChTypeRel from './acSecurityGroupChTypeRel/acSecurityGroup
 import acSecurityGroupSprTypeRel from './acSecurityGroupSprTypeRel/acSecurityGroupSprTypeRel';
 import acSecurityGroupDispCdRel from './acSecurityGroupDispCdRel/acSecurityGroupDispCdRel';
 import acSecurityGroupNcTypeRel from './acSecurityGroupNcTypeRel/acSecurityGroupNcTypeRel';
+import acSecurityGroupGtTypeRel from './acSecurityGroupGtTypeRel/acSecurityGroupGtTypeRel';
 import messageDialogBox from '../../../../messageDialogBox/messageDialogBox';
 
 let acSecurityGroup = angular.module( 'app.acsecuritygroup', [
@@ -37,6 +38,7 @@ let acSecurityGroup = angular.module( 'app.acsecuritygroup', [
     acSecurityGroupChTypeRel.name,
     acSecurityGroupSprTypeRel.name,
     acSecurityGroupDispCdRel.name,
+    acSecurityGroupGtTypeRel.name,
     messageDialogBox.name
 ] )
     .config( ( $stateProvider, $urlRouterProvider )=>{

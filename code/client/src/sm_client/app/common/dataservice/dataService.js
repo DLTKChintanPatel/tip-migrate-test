@@ -1,4 +1,4 @@
-// LINT_TAG 5D364CE220F322EAA87070FA438E74B68DE0E3813E7A409A8802B889C9AED3D1
+// LINT_TAG 6B6842D6F46484D1A95862294AD5841CB7F5B8847004C9E6A006BC118C4FEC96
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -5006,6 +5006,14 @@ class DataService {
     updateSecGrpToNcTypeRel(params) {
         return this.doPut("securityGroup/ncTypeRel/update", params);
     }
+    
+    getSecGrpToGtTypeRelList(params) {
+        return this.doPut("securityGroup/gtTypeRel/list", params);
+    }
+
+    updateSecGrpToGtTypeRel(params) {
+        return this.doPut("securityGroup/gtTypeRel/update", params);
+    }
 
     getSecGrpToAmTypeRelList(params) {
         return this.doPut("securityGroup/amTypeRel/list", params);
@@ -7038,6 +7046,10 @@ class DataService {
 
     getGageRrAnalysisQueryResult(params){
         return this.doPut('/gt/getGageRrAnalysisQueryResult', params);
+    }
+
+    getRiRecordAuditList(params) {
+        return this.doPut('ri/getRiRecordAuditList', params);
     }
 
     static factory($q, $http, restService) {

@@ -1,4 +1,4 @@
-// LINT_TAG 973BA61966B7C4883D3AF9D9D5BF8CE249D35A4BD92CB15A06B8BC77CAB6E666
+// LINT_TAG 503B60039CE6C444BCD04E594A11567D2D738CEB679E393E5C9E23EC9747AC00
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -6,8 +6,10 @@ import moment from 'moment';
 import { openCommonCriteriaFindForm } from "../../common/commonCriteriaFindForm/commonCriteriaFindForm.controller";
 import { openMemoTextFindForm } from '../../common/memoTextFindForm/memoTextFindForm.controller';
 import { checkSkillValidation } from '../../common/skillValidation/skillValidation.controller';
+import { openAssetNumberFindForm } from '../../common/assetNumberFindForm/assetNumberFindForm.controller';
 import GridController, { getGridInstance, getToolBarConfig, gridGetSelectedRowsDataAll, initGridStateStoring } from '../../grid/grid.controller';
 import ReceivingInspectionController from '../receivingInspection.controller';
+
 class ReceivingInspectionCriteriaController extends ReceivingInspectionController {
     constructor(receivingInspectionCriteriaService, dataService, $state, receivingInspectionDomain, $stateParams, $q, $scope, $location, $timeout, receivingInspectionService, messageDialogBoxService) {
         super("receivingInspectionCriteria",receivingInspectionCriteriaService, dataService, $state, receivingInspectionDomain, $stateParams, $q, $scope,$timeout, messageDialogBoxService)
@@ -1058,6 +1060,8 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
         this.criteriaToolUsageData = this.riToolUsageData.filter(row => {
             return (row.critCode === currRow.critCode) && (row.critSn === currRow.critSn) && (row.critType === currRow.critType);
         });
+        this.newToolUsageData = [];
+        this.deletedToolUsageData = [];
         $log.info("criteriaToolUsageData", this.criteriaToolUsageData);
         //modal is already launched by button click.
     }
@@ -1141,7 +1145,7 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
     }
 
     saveToolNumEntered() {
-        this.saveToolNumUsage(this.toolNumEntry, this.domain.currentSelectedRICriteria, this.inspectionData.riRecord.risn, this.inspectionData.riRecord.businessUnit, this.userData.loginId, this.riToolUsageData, this.criteriaToolUsageData).then(() => {
+        this.saveToolNumUsage(this.toolNumEntry, this.domain.currentSelectedRICriteria, this.inspectionData.riRecord.risn, this.inspectionData.riRecord.businessUnit, this.userData.loginId, this.riToolUsageData, this.criteriaToolUsageData, this.newToolUsageData).then(() => {
             let dataGrid = getGridInstance(this.RIToolUsageGridContainer);
             dataGrid.refresh();
             this.toolNumEntry.toolBeingValidated = false;
@@ -1151,7 +1155,7 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
         this.toolNumEntry.toolNumDesc = "";
     }
 
-    saveToolNumUsage(toolNum, currentCriteriaRow, risn, businessUnit, loginId, riToolUsageData, criteriaToolUsageData) {
+    saveToolNumUsage(toolNum, currentCriteriaRow, risn, businessUnit, loginId, riToolUsageData, criteriaToolUsageData, newToolUsageData) {
         //add tool to grid.
         let newTool = {
             "usageSn": 0,
@@ -1175,6 +1179,12 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
             if (result.riToolUsage) {
                 riToolUsageData.push(result.riToolUsage);
                 criteriaToolUsageData.push(result.riToolUsage);
+                let deletedRows = this.deletedToolUsageData.filter(row => row.toolNum == result.riToolUsage.toolNum);
+                if(deletedRows.length == 0) {
+                    newToolUsageData.push(result.riToolUsage);
+                } else {
+                    deletedToolUsageData.splice(deletedToolUsageData.indexOf(deletedRows[0]), 1);
+                }
             }
         });
     }
@@ -1186,9 +1196,61 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
             this.receivingInspectionCriteriaService.riDeleteToolUsage(toolRow.toolNum, this.criteriaToolUsageData, this.riToolUsageData).then(data => {
                 if(data.message) {
                     this.showWarningMessages(data.message);
+                } else {
+                    let newRows = this.newToolUsageData.filter(row => row.toolNum == toolRow.toolNum);
+                    if(newRows.length == 0) {
+                        this.deletedToolUsageData.push(toolRow);
+                    } else {
+                        this.newToolUsageData.splice(this.newToolUsageData.indexOf(newRows[0]), 1);
+                    }
                 }
             });
         }
+    }
+
+    cancelNewToolUsage(i) {
+        if(i < this.newToolUsageData.length) {
+            this.receivingInspectionCriteriaService.riDeleteToolUsage(this.newToolUsageData[i].toolNum, this.criteriaToolUsageData, this.riToolUsageData).then(data => {
+                this.cancelNewToolUsage(i + 1);
+            });
+        } else {
+            this.cancelDeletedToolUsage(0);
+        }
+    }
+
+    cancelDeletedToolUsage(i) {
+        if(i < this.deletedToolUsageData.length) {
+            //add tool to grid.
+            let newTool = {
+                "usageSn": 0,
+                "risn": this.inspectionData.riRecord.risn,
+                "toolNum": this.deletedToolUsageData[i].toolNum,
+                "toolNumDesc": this.deletedToolUsageData[i].toolNumDesc,
+                "critCode": this.domain.currentSelectedRICriteria.critCode,
+                "critType": this.domain.currentSelectedRICriteria.critType,
+                "critSn": this.domain.currentSelectedRICriteria.critSn,
+                "loginid": this.userData.loginId,
+                "dateUsed": 0,
+                "businessUnit": this.inspectionData.riRecord.businessUnit,
+                "revision": 1,
+                "reasonModified": "I",
+            };
+            //Save to database
+            this.receivingInspectionCriteriaService.riSaveToolUsage(newTool).then(result => {
+                if (result.message) {
+                    this.showWarningMessages(result.message);
+                }
+                if (result.riToolUsage) {
+                    this.riToolUsageData.push(result.riToolUsage);
+                    this.criteriaToolUsageData.push(result.riToolUsage);
+                }
+                this.cancelDeletedToolUsage(i + 1);
+            });
+        }
+    }
+
+    cancelToolUsage () {
+        this.cancelNewToolUsage(0);
     }
 
     // Manage rows
@@ -2132,6 +2194,18 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
                 $log.warn("Unknown Tolernace type when evaluating new measurement.");
         }
         return measurementPass;
+    }
+
+    openAssetNumberFindForm() {
+        if(!this.toolNumEntry.toolBeingValidated) {
+            angular.element('#assetNumberQuery').modal('show');
+            openAssetNumberFindForm(this, false, null, null);
+        }
+    }
+
+    assetNumberFindFormGridClickOK(dataList, multiple) {
+        this.toolNumEntry.toolNum = dataList[0].toolNum;
+        angular.element('#assetNumberQuery').modal('hide');
     }
 }
 

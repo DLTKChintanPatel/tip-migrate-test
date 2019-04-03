@@ -1,4 +1,4 @@
-// LINT_TAG C58C6249FFDD51C42881413BCE3E040F46200F968D42609A10514BA69286DA0F
+// LINT_TAG 8BFA8C076EE1F11839E3555F1517B6A1DD07650A22B35012436E08508FC5BE66
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -13,6 +13,13 @@ class GtProcessCalResultService {
         return [
             {
                 "alignment":    "center",
+                "dataField":    'gtsn',
+                "caption":      lang.SEQUENCE_NUMBER,
+                "allowEditing": false,
+                "cssClass":     'readonly',
+            },
+            {
+                "alignment":    "center",
                 "dataField":    'critCode',
                 "caption":      lang.CRITERIA_CODE,
                 "allowEditing": false,
@@ -25,6 +32,190 @@ class GtProcessCalResultService {
                 "allowEditing": false,
                 "cssClass":     'readonly',
             },
+            //Cant find serial number in Db
+            // {
+            //     "alignment":    "center",
+            //     "dataField":    '',
+            //     "caption":      lang.SERIAL_NUMBER,
+            //     "allowEditing": false,
+            //     "cssClass":     'readonly',
+            // },
+            {
+                "alignment":    "center",
+                "dataField":    'piece',
+                "caption":      lang.PIECE,
+                "allowEditing": false,
+                "cssClass":     'readonly',
+            },
+            {
+                "alignment":    "center",
+                "dataField":    'minimumNumberToolsRequired',
+                "caption":      lang.MINIMUM_DECIMAL_PRECISION,
+                "allowEditing": false,
+                "cssClass":     'readonly',
+            },
+            {
+                "alignment":    "center",
+                "dataField":    'specMin',
+                "caption":      lang.MIN,
+                "allowEditing": false,
+                "cssClass":     'readonly',
+            },
+            {
+                "alignment":    "center",
+                "dataField":    'target',
+                "caption":      lang.TARGET,
+                "allowEditing": false,
+                "cssClass":     'readonly',
+            },
+            {
+                "alignment":    "center",
+                "dataField":    'specMax',
+                "caption":      lang.MAX,
+                "allowEditing": false,
+                "cssClass":     'readonly',
+            },
+            {
+                "alignment":    "center",
+                "dataField":    'units2',
+                "caption":      lang.UOM,
+                "allowEditing": false,
+                "cssClass":     'readonly',
+            },
+            //duplicate measure required
+            // {
+            //     "alignment":    "center",
+            //     "dataField":    '',
+            //     "caption":      lang.REQUIRED,
+            //     "allowEditing": false,
+            //     "cssClass":     'readonly',
+            // },
+            {
+                "alignment":    "center",
+                "dataField":    'measurementType',
+                "caption":      lang.AV_TYPE,
+                "allowEditing": false,
+                "cssClass":     'readonly',
+            },
+            {
+                "alignment":    "center",
+                "dataField":    'measure',
+                "caption":      lang.VARIABLE_ACTUAL,
+                "allowEditing": false,
+                "cssClass":     'readonly',
+            },
+            {
+                "alignment":    "center",
+                "dataField":    'attribute',
+                "caption":      lang.ATTRIBUTE,
+                "allowEditing": false,
+                "cssClass":     'readonly',
+            },
+            {
+                "alignment":    "center",
+                "dataField":    'actionCode',
+                "caption":      lang.ACTION,
+                "allowEditing": false,
+                "cssClass":     'readonly',
+            },
+            {
+                "alignment":    "center",
+                "dataField":    'findingCode',
+                "caption":      lang.FINDING,
+                "allowEditing": false,
+                "cssClass":     'readonly',
+            },
+            {
+                "alignment":    "center",
+                "dataField":    'skillLevel',
+                "caption":      lang.SKILL_LEVEL,
+                "allowEditing": false,
+                "cssClass":     'readonly',
+            },
+            {
+                "alignment":    "center",
+                "dataField":    'beforeCal',
+                "caption":      lang.BEFORE,
+                "allowEditing": false,
+                "cssClass":     'readonly',
+            },
+            {
+                "alignment":    "center",
+                "dataField":    'afterCal',
+                "caption":      lang.AFTER,
+                "allowEditing": false,
+                "cssClass":     'readonly',
+            },
+            {
+                "alignment":    "center",
+                "dataField":    'operationStatus',
+                "caption":      lang.CRITERIA_STATUS,
+                "allowEditing": false,
+                "cssClass":     'readonly',
+            },
+            {
+                "alignment":    "center",
+                "dataField":    'passFail',
+                "caption":      lang.PASS_FAIL,
+                "allowEditing": false,
+                "cssClass":     'readonly',
+            },
+            {
+                "alignment":    "center",
+                "dataField":    'measurementReq',
+                "caption":      lang.MEASUREMENT_REQUIRED,
+                "allowEditing": false,
+                "cssClass":     'readonly',
+            },
+            {
+                "alignment":    "center",
+                "dataField":    'critRev',
+                "caption":      lang.CRITERIA_REVISION,
+                "allowEditing": false,
+                "cssClass":     'readonly',
+            },
+            {
+                "alignment":    "center",
+                "dataField":    'critType',
+                "caption":      lang.CRITERIA_TYPE,
+                "allowEditing": false,
+                "cssClass":     'readonly',
+            },
+            {
+                "alignment":    "center",
+                "dataField":    'whoModified',
+                "caption":      lang.REVISED_BY,
+                "allowEditing": false,
+                "cssClass":     'readonly',
+            },
+            {
+                "alignment":    "center",
+                "dataField":    'dateModified',
+                "caption":      lang.DATE_REVISED,
+                "allowEditing": false,
+                "cssClass":     'readonly',
+            },
+            {
+                "alignment":    "center",
+                "dataField":    'revision',
+                "caption":      lang.REVISION,
+                "allowEditing": false,
+                "cssClass":     'readonly',
+            },
+            {
+                "alignment":    "center",
+                "dataField":    'componentPartNumber',
+                "caption":      lang.COMPONENT_PART_NUMBER,
+                "allowEditing": false,
+                "cssClass":     'readonly',
+            },
+            // {
+            //     "alignment":    "center",
+            //     "dataField":    '',
+            //     "caption":      lang.COMPONENT_PART_NUMBER_DESCRIPTION,
+            //     "allowEditing": false,
+            //     "cssClass":     'readonly',
+            // },
         ]
     }
 
