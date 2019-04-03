@@ -7,7 +7,7 @@
             <div class="pull-right">
                 <button class="btn btn-md btn-primary ng-binding" ng-click="vm.printSheet()">Print Sheet</button>
                 <button class="btn btn-md btn-primary ng-binding" ng-click="vm.submitData()">Submit</button>
-                <button class="btn btn-md btn-primary ng-binding" ng-click="vm.cancel()">Cancel</button>
+                <button class="btn btn-md btn-primary ng-binding" ng-click="vm.cancelAllChanges()">Cancel</button>
             </div>
         </div>
     </div>
@@ -15,10 +15,11 @@
         <div class="col-md-4 col-sm-6 col-xs-10">
             <div class="row no-gutters has-feedback">
                 <label class="ng-binding">Parent Work Order</label>
-                <input type="text" ng-model="vm.domain.currentInputField.parentWorkOrder"
-                    class="form-control ng-pristine ng-valid ng-not-empty ng-touched">
+                <input type="text" id="tcmWorkOrder-childInput" ng-model="vm.domain.currentInputField.parentWorkOrder"
+                    class="form-control ng-pristine ng-valid ng-not-empty ng-touched"
+                    ng-keydown="vm.handleKeypressOnParentWorkOrder($event)">
                 <span
-                    ng-click="vm.parentWorkOrderFindForm()"
+                    ng-click="(vm.domain.currentBuffer.length<=0) && vm.parentWorkOrderFindForm()"
                     style="pointer-events: auto;cursor:pointer;left: calc(100% + 0px); border: 1px solid #ccc; border-radius: 4px;"
                     class="form-control-feedback">
                     <i class="fa fa-ellipsis-v">
@@ -32,7 +33,7 @@
                     </i>
                 </span>
                 <span
-                    ng-click="vm.queryData()"
+                    ng-click="(vm.domain.currentBuffer.length<=0) && vm.queryData()"
                     style="pointer-events: auto;cursor:pointer;left: calc(100% + 66px); border: 1px solid #ccc; border-radius: 4px;"
                     class="form-control-feedback">
                     <i class="fa fa-refresh">
@@ -42,7 +43,8 @@
             <div class="row no-gutters has-feedback">
                 <label class="ng-binding">Child Work Order</label>
                 <input type="text" ng-model="vm.domain.currentInputField.childWorkOrder"
-                    class="form-control ng-pristine ng-valid ng-not-empty ng-touched">
+                    class="form-control ng-pristine ng-valid ng-not-empty ng-touched"
+                    ng-change="vm.childWorkOrderChanged()">
                 <!---<select ng-model="vm.domain.currentInputField.childWorkOrder" ng-options="x.childWorkOrder as x.childWorkOrder for x in vm.domain.originalGridData" class="form-control" ng-change="vm.childWorkOrderChanged()"></select> -->
                 <span
                     ng-click="vm.childWorkOrderFindForm()"
@@ -86,17 +88,17 @@
                 <button class="btn" title="End" ng-click="vm.lastRecord()"
                     ng-disabled="vm.domain.buttonDisableState.last"><i
                         class="glyphicon glyphicon-step-forward noMargin"></i></button>
-                <button class="btn" title="New" ng-hide="vm.domain.showingInactiveRecords"
+                <button class="btn" title="New"
                     ng-click="vm.newRecord()"
                     ng-disabled="vm.domain.buttonDisableState.new"><i
                         class="glyphicon glyphicon-plus noMargin"></i></button>
-                <button class="btn" title="Delete" ng-hide="vm.domain.showingInactiveRecords" ng-click="vm.openDeleteConfirmModal()"
+                <button class="btn" title="Delete" ng-click="vm.openDeleteConfirmModal()"
                     ng-disabled="vm.domain.buttonDisableState.delete"><i
                         class="glyphicon glyphicon-minus noMargin"></i></button>
-                <button class="btn" title="Save" ng-hide="vm.domain.showingInactiveRecords" ng-click="vm.acceptChange()"
+                <button class="btn" title="Save" ng-click="vm.acceptChange()"
                     ng-disabled="vm.domain.buttonDisableState.accept"><i
                         class="glyphicon glyphicon-ok noMargin"></i></button>
-                <button class="btn" title="Cancel" ng-hide="vm.domain.showingInactiveRecords" ng-click="vm.cancelChange()"
+                <button class="btn" title="Cancel" ng-click="vm.cancelChange()"
                     ng-disabled="vm.domain.buttonDisableState.cancel">
                         <i class="glyphicon glyphicon-remove noMargin"></i>
                 </button>

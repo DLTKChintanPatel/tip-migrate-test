@@ -22,7 +22,14 @@ class tcmWorkOrderListController extends tcmWorkOrderController {
         this.Scope = $scope;
         this.tcmWorkOrderGridData = [];
         this.firstLoad = true;
-        this.domain.mode = 'BROWSE';
+        this.domain.mode = this.enums.FROM_MODE_BROWSE;
+
+        // CLEAR UNSAVED CHANGES ON PAGE CHANGE
+        this.domain.currentInputField = {
+            'parentWorkOrder': "",
+            'childWorkOrder': ""
+        }
+        this.domain.currentBuffer = [];
 
         let self = this;
 
@@ -49,6 +56,11 @@ class tcmWorkOrderListController extends tcmWorkOrderController {
         this.tcmWorkOrderListService.getTcmWorkOrderList(params)
             .then(data => {
                 this.domain.originalGridData = data;
+                // check if there is any data in buffer
+                // if there is then add to originalGridData
+                if (this.domain.currentBuffer.length > 0) {
+                    this.domain.originalGridData = this.domain.originalGridData.concat(this.domain.currentBuffer);
+                }
                 this.tcmWorkOrderGridData = this.domain.originalGridData;
 
                 this.reLoadData();
@@ -67,7 +79,7 @@ class tcmWorkOrderListController extends tcmWorkOrderController {
             store: this.domain.originalGridData.slice(),
             paginate: false
         });
-        if (this.domain.mode == 'BROWSE') {
+        if (this.domain.mode == this.enums.FROM_MODE_BROWSE) {
             this.domain.setBrowseModeButtonState();
         }
     }
@@ -183,7 +195,7 @@ class tcmWorkOrderListController extends tcmWorkOrderController {
 
         gridConfig.onSelectionChanged = (e) => {
             console.log('onSelectionChanged', e);
-            if (this.domain.mode == 'NEW') {
+            if (this.domain.mode == this.enums.FROM_MODE_NEW || this.domain.mode == this.enums.FROM_MODE_EDIT) {
                 let selectedRows = e.selectedRowKeys;
                 e.component.deselectRows(selectedRows);
             }
@@ -191,7 +203,7 @@ class tcmWorkOrderListController extends tcmWorkOrderController {
 
         gridConfig.onRowClick = (e) => {
             $log.info('onRowClick', e);
-            if (this.domain.mode == 'NEW') {
+            if (this.domain.mode == this.enums.FROM_MODE_NEW) {
                 return;
             }
             this.domain.currentSelectedRecord = e.data
@@ -201,7 +213,7 @@ class tcmWorkOrderListController extends tcmWorkOrderController {
             // update input field here because onSelectionChanged is fired before onRowClick.
             this.updateInputField();
             // selection change. So, update browse mode button state
-            if (this.domain.mode == 'BROWSE') {
+            if (this.domain.mode == this.enums.FROM_MODE_BROWSE) {
                 this.domain.setBrowseModeButtonState();
             }
 

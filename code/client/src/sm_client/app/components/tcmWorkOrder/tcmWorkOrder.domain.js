@@ -30,6 +30,8 @@ class tcmWorkOrderDomain {
         this.moduleList = [];
         this.currentSelectedModule="";
         this.accessTypeChanged = false;
+
+        this.currentBuffer = [];
       }
 
     clearParentWorkOrder() {
@@ -41,7 +43,7 @@ class tcmWorkOrderDomain {
     }
 
     setBrowseModeButtonState() {
-        console.log("i'm here");
+        //console.log("i'm here");
         let index = this.currentRecordIndex;
         if (this.originalGridData.length > 1) {
             // when grid has data at least 2 rows
@@ -73,6 +75,19 @@ class tcmWorkOrderDomain {
     }
 
     setNewModeButtonState() {
+        this.buttonDisableState = {
+            first: true,
+            prev: true,
+            next: true,
+            last: true,
+            new: true,
+            delete: true,
+            accept: false,
+            cancel: false
+        }
+    }
+
+    setEditModeButtonState() {
         this.buttonDisableState = {
             first: true,
             prev: true,

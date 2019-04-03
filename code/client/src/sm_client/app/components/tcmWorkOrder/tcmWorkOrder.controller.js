@@ -15,7 +15,7 @@ class TcmWorkOrderController extends ComponentController {
         this.domain = tcmWorkOrderDomain;
         this.messageDialogBoxService = messageDialogBoxService;
         this.vari = this.dataService.returnLanguage();
-        this.domain.mode = 'BROWSE';
+        this.domain.mode = this.enums.FROM_MODE_BROWSE;
         if (!this.vari) {
             this.initLanguage($timeout);
         }
@@ -119,7 +119,7 @@ class TcmWorkOrderController extends ComponentController {
     }
 
     removeFromGrid() {
-        this.removeFromDB();
+        //this.removeFromDB();
         this.domain.currentTcmWorkOrderGridResults.splice(this.domain.currentRecordIndex, 1);
         this.domain.originalGridData = this.domain.originalGridData.filter(item => !angular.equals(item,this.domain.currentSelectedRecord));
         if (this.domain.currentTcmWorkOrderGridResults.length == 0) {
@@ -140,9 +140,11 @@ class TcmWorkOrderController extends ComponentController {
     // Cancel editing and restore data state before entering in edit mode
     cancelChange() {
         let datagrid = getGridInstance(this.tcmWorkOrderGridContainer);
-        datagrid.cancelEditData();
+        if (this.domain.mode = this.enums.FROM_MODE_EDIT) {
+            datagrid.cancelEditData();   
+        }
 
-        this.domain.mode = 'BROWSE';
+        this.domain.mode = this.enums.FROM_MODE_BROWSE;
         this.domain.setBrowseModeButtonState();
     }
 
@@ -152,13 +154,67 @@ class TcmWorkOrderController extends ComponentController {
         let that = this;
         // this.currentSelectedRecord.approvalGroup
         //     = this.customEditField.approvalGroup;
-        datagrid.saveEditData()
-            .done( function(e) {
-                console.log('DataGrid Save Event', e);
-                that.Scope.$broadcast('TCM_WORK_ORDER_RECORD_CHANGED');
-                that.domain.mode = 'BROWSE';
+        if (this.domain.mode == this.enums.FROM_MODE_EDIT) {
+            // save EDITED data
+            // datagrid.saveEditData()
+            //     .done( function(e) {
+            //         console.log('DataGrid Save Event', e);
+            //         that.Scope.$broadcast('TCM_WORK_ORDER_RECORD_CHANGED');
+            //         that.domain.mode = that.enums.FROM_MODE_BROWSE;
+            //         that.domain.setBrowseModeButtonState();
+            //     });
+            let changedChild = this.domain.currentInputField.childWorkOrder;
+            if (changedChild) {     // PERFORM VALIDATION HERE
+                // valid update
+                // copy current selected row from datagrid and delete it
+                // disable FF and Refresh button
+                // replace the child and store the copied record in currentBuffer
+                // let modifiedRecord = angular.copy(this.domain.currentSelectedRecord);
+                // this.removeFromGrid();
+                // modifiedRecord.childWorkOrder = changedChild;
+                // this.domain.currentBuffer.push(modifiedRecord);
+                
+
+                // only uncommited change can be cancelled
+                // change in the datagrid
+                this.domain.currentSelectedRecord.childWorkOrder = changedChild;    // change current child
+                
+                this.domain.mode = this.enums.FROM_MODE_BROWSE;
+                this.domain.setBrowseModeButtonState();
+
+                this.Scope.$broadcast("TCM_WORK_ORDER_RECORD_CHANGED");
+            } else {
+                // HANDLE ERROR
+                this.domain.currentInputField.childWorkOrder = angular.copy(this.domain.currentSelectedRecord.childWorkOrder);
+                // set focus to child input 
+                angular.element("#tcmWorkOrder-childInput").focus();
+            }
+        } else if (this.domain.mode == this.enums.FROM_MODE_NEW) {
+            // save NEWLY INSERTED data
+            // take work orders from input
+            // validate using DS call
+            // reload the grid again
+            let parent = that.domain.currentInputField.parentWorkOrder;
+            let child = that.domain.currentInputField.childWorkOrder;
+            let params = {
+                'parentWorkOrder' : parent,
+                'childWorkOrder'  : child
+            }
+            if (that.dataService.checkTcmNewRecordValidity(params)) {
+                // save to domain buffer
+                /*
+                    Actually get other datas from DS and push the other datas into the buffer
+                */
+                that.domain.currentBuffer.push(params);
+                //that.domain.originalGridData.push(params);
+                that.Scope.$broadcast('NEW_QUERY');
+                that.domain.mode = that.enums.FROM_MODE_BROWSE;
                 that.domain.setBrowseModeButtonState();
-            });
+            } else {
+                // invalid data inserted
+                // show WARNING MODAL and handle error
+            }
+        }
     }
 
     insertRowToDB(data) {
@@ -166,6 +222,7 @@ class TcmWorkOrderController extends ComponentController {
         this.dataService.addTcmWorkOrderList(data);
     }
 
+    // clicked on SUBMIT button
     submitData() {
         let datagrid = getGridInstance(this.tcmWorkOrderGridContainer);
         let data = datagrid.getDataSource().items();
@@ -173,15 +230,32 @@ class TcmWorkOrderController extends ComponentController {
         //console.log(datagrid.getVisibleRows());
 
         this.dataService.storeTcmWorkOrderRecord(data);
+        this.domain.mode = this.enums.FROM_MODE_BROWSE;
+        this.domain.setBrowseModeButtonState();
+        this.domain.currentBuffer = [];
     }
+
+    // clicked on CANCEL button
+    cancelAllChanges() {
+        this.domain.mode = this.enums.FROM_MODE_BROWSE;
+        this.domain.setBrowseModeButtonState();
+        this.domain.currentBuffer = [];
+        this.queryData();
+    }
+
 
     // add a new record
     newRecord() {
         let datagrid = getGridInstance(this.tcmWorkOrderGridContainer);
-        datagrid.addRow();
+        //datagrid.addRow();
         this.domain.setNewModeButtonState();
         console.log(datagrid);
-        this.domain.mode = 'NEW';
+        this.domain.mode = this.enums.FROM_MODE_NEW;
+        this.domain.currentInputField.parentWorkOrder = "";
+        this.domain.currentInputField.childWorkOrder = "";
+        // To-Do
+        // FIND SOME BETTER WAY TO CLEAR GRID INSTEAD OF ISSUING A NEW QUERY
+        this.queryData();
     }
 
     parentWorkOrderFindForm() {
@@ -204,6 +278,23 @@ class TcmWorkOrderController extends ComponentController {
     selectChildWorkOrderFind(data) {
         console.log(data);
         this.domain.currentInputField.childWorkOrder = data.workOrder;
+    }
+
+    handleKeypressOnParentWorkOrder(keypressEvent) {
+        if (keypressEvent.keyCode == 13 || keypressEvent.keyCode == 9) {
+            keypressEvent.preventDefault();
+            this.queryData();
+        }
+    } 
+
+    // when childWorkOrder input box is changed
+    childWorkOrderChanged() {
+        if (this.domain.mode == this.enums.FROM_MODE_BROWSE) {
+            this.domain.mode = this.enums.FROM_MODE_EDIT;
+            this.domain.setEditModeButtonState();
+        }
+
+        // STOP QUERY TOO ??
     }
 
     // Will be required if drop down is needed for child work order
