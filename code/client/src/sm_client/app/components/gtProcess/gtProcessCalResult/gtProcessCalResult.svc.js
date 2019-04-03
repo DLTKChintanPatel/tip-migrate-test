@@ -1,4 +1,4 @@
-// LINT_TAG 350CC83B3608E9A7A18F93E57F2147D58BB18BA92AF73B5CF5BB8693893FF791
+// LINT_TAG 8BFA8C076EE1F11839E3555F1517B6A1DD07650A22B35012436E08508FC5BE66
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -47,41 +47,42 @@ class GtProcessCalResultService {
                 "allowEditing": false,
                 "cssClass":     'readonly',
             },
-            // {
-            //     "alignment":    "center",
-            //     "dataField":    '',
-            //     "caption":      lang.MINIMUM_DECIMAL_PRECISION,
-            //     "allowEditing": false,
-            //     "cssClass":     'readonly',
-            // },
-            // {
-            //     "alignment":    "center",
-            //     "dataField":    '',
-            //     "caption":      lang.MIN,
-            //     "allowEditing": false,
-            //     "cssClass":     'readonly',
-            // },
-            // {
-            //     "alignment":    "center",
-            //     "dataField":    '',
-            //     "caption":      lang.TARGET,
-            //     "allowEditing": false,
-            //     "cssClass":     'readonly',
-            // },
-            // {
-            //     "alignment":    "center",
-            //     "dataField":    '',
-            //     "caption":      lang.MAX,
-            //     "allowEditing": false,
-            //     "cssClass":     'readonly',
-            // },
-            // {
-            //     "alignment":    "center",
-            //     "dataField":    '',
-            //     "caption":      lang.UOM,
-            //     "allowEditing": false,
-            //     "cssClass":     'readonly',
-            // },
+            {
+                "alignment":    "center",
+                "dataField":    'minimumNumberToolsRequired',
+                "caption":      lang.MINIMUM_DECIMAL_PRECISION,
+                "allowEditing": false,
+                "cssClass":     'readonly',
+            },
+            {
+                "alignment":    "center",
+                "dataField":    'specMin',
+                "caption":      lang.MIN,
+                "allowEditing": false,
+                "cssClass":     'readonly',
+            },
+            {
+                "alignment":    "center",
+                "dataField":    'target',
+                "caption":      lang.TARGET,
+                "allowEditing": false,
+                "cssClass":     'readonly',
+            },
+            {
+                "alignment":    "center",
+                "dataField":    'specMax',
+                "caption":      lang.MAX,
+                "allowEditing": false,
+                "cssClass":     'readonly',
+            },
+            {
+                "alignment":    "center",
+                "dataField":    'units2',
+                "caption":      lang.UOM,
+                "allowEditing": false,
+                "cssClass":     'readonly',
+            },
+            //duplicate measure required
             // {
             //     "alignment":    "center",
             //     "dataField":    '',
@@ -96,13 +97,13 @@ class GtProcessCalResultService {
                 "allowEditing": false,
                 "cssClass":     'readonly',
             },
-            // {
-            //     "alignment":    "center",
-            //     "dataField":    '',
-            //     "caption":      lang.VARIABLE_ACTUAL,
-            //     "allowEditing": false,
-            //     "cssClass":     'readonly',
-            // },
+            {
+                "alignment":    "center",
+                "dataField":    'measure',
+                "caption":      lang.VARIABLE_ACTUAL,
+                "allowEditing": false,
+                "cssClass":     'readonly',
+            },
             {
                 "alignment":    "center",
                 "dataField":    'attribute',
@@ -159,13 +160,13 @@ class GtProcessCalResultService {
                 "allowEditing": false,
                 "cssClass":     'readonly',
             },
-            // {
-            //     "alignment":    "center",
-            //     "dataField":    '',
-            //     "caption":      lang.MEASUREMENT_REQUIRED,
-            //     "allowEditing": false,
-            //     "cssClass":     'readonly',
-            // },
+            {
+                "alignment":    "center",
+                "dataField":    'measurementReq',
+                "caption":      lang.MEASUREMENT_REQUIRED,
+                "allowEditing": false,
+                "cssClass":     'readonly',
+            },
             {
                 "alignment":    "center",
                 "dataField":    'critRev',
@@ -201,13 +202,13 @@ class GtProcessCalResultService {
                 "allowEditing": false,
                 "cssClass":     'readonly',
             },
-            // {
-            //     "alignment":    "center",
-            //     "dataField":    '',
-            //     "caption":      lang.COMPONENT_PART_NUMBER,
-            //     "allowEditing": false,
-            //     "cssClass":     'readonly',
-            // },
+            {
+                "alignment":    "center",
+                "dataField":    'componentPartNumber',
+                "caption":      lang.COMPONENT_PART_NUMBER,
+                "allowEditing": false,
+                "cssClass":     'readonly',
+            },
             // {
             //     "alignment":    "center",
             //     "dataField":    '',
