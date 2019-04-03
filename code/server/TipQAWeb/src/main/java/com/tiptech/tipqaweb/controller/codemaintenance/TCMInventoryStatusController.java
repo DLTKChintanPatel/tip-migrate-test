@@ -1,6 +1,7 @@
 package com.tiptech.tipqaweb.controller.codemaintenance;
 
 import com.tiptech.tipqadatamodel.aspect.Loggable;
+import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
 import com.tiptech.tipqadatamodel.dto.ResponseDTO;
 import com.tiptech.tipqadatamodel.dto.TCMInventoryStatusDTO;
 import com.tiptech.tipqaservices.error.UnsupportedBusinessUnitError;
@@ -8,6 +9,7 @@ import com.tiptech.tipqaservices.service.TCMCodeMaintenanceService;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Controller;
@@ -22,7 +24,7 @@ import java.util.Map;
 @Loggable
 @Controller
 @ResponseBody
-@RequestMapping(path = "tcm/cm/inventory")
+@RequestMapping(path = "tcm/cm/inventoryStatus")
 @SuppressWarnings("Duplicates")
 public class TCMInventoryStatusController {
     private final static Logger logger = LogManager.getLogger(TCMInventoryStatusController.class);
@@ -33,12 +35,12 @@ public class TCMInventoryStatusController {
         this.service = service;
     }
 
-    @GetMapping
+    @PutMapping(path = "getStatusList")
     public ResponseEntity getInventoryStatus(
-            @RequestParam boolean active) {
+            @RequestBody BaseRequestDTO request) {
         try {
             return ResponseEntity.status(200)
-                    .body(service.getInventoryStatus(active));
+                    .body(service.getInventoryStatus("A".equals(request.getrStatus())));
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
             return ResponseEntity.status(500)
@@ -46,7 +48,7 @@ public class TCMInventoryStatusController {
         }
     }
 
-    @PostMapping
+    @PutMapping(path = "createInventoryStatus")
     public ResponseEntity create(@Valid @RequestBody TCMInventoryStatusDTO dto) {
         try {
             return ResponseEntity.status(201).body(service.create(dto));
@@ -54,6 +56,10 @@ public class TCMInventoryStatusController {
             logger.error(e.getMessage());
             return ResponseEntity.status(403)
                     .body(new ResponseDTO(e));
+        } catch (DataIntegrityViolationException e) {
+            logger.error(e.getMessage(), e);
+            return ResponseEntity.status(400)
+                    .body(new ResponseDTO(new Exception("Unique key constraint fails for allocStatus. Update record and try again.")));
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
             return ResponseEntity.status(500)
@@ -61,7 +67,7 @@ public class TCMInventoryStatusController {
         }
     }
 
-    @PatchMapping(path = "{id}")
+    @PutMapping(path = "updateInventoryStatus/{id}")
     public ResponseEntity update(
             @PathVariable Long id,
             @Valid @RequestBody TCMInventoryStatusDTO dto) {
@@ -72,6 +78,10 @@ public class TCMInventoryStatusController {
             logger.error(e.getMessage());
             return ResponseEntity.status(403)
                     .body(new ResponseDTO(e));
+        } catch (DataIntegrityViolationException e) {
+            logger.error(e.getMessage(), e);
+            return ResponseEntity.status(400)
+                    .body(new ResponseDTO(new Exception("Unique key constraint fails for allocStatus. Update record and try again.")));
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
             return ResponseEntity.status(500)
@@ -79,7 +89,7 @@ public class TCMInventoryStatusController {
         }
     }
 
-    @PutMapping(path = "{id}/activate")
+    @PutMapping(path = "activateStatus/{id}")
     public ResponseEntity activate(@PathVariable Long id) {
         try {
             return ResponseEntity.status(200)
@@ -95,7 +105,7 @@ public class TCMInventoryStatusController {
         }
     }
 
-    @PutMapping(path = "{id}/deactivate")
+    @PutMapping(path = "deactivateStatus/{id}")
     public ResponseEntity deactivate(@PathVariable Long id) {
         try {
             return ResponseEntity.status(200)

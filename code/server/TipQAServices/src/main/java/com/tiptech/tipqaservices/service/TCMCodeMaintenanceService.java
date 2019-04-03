@@ -126,7 +126,7 @@ public class TCMCodeMaintenanceService {
         }
 
         if (!dto.getActive().isEmpty()) {
-            e.setActive("T".equals(dto.getActive()));
+            e.setActive("A".equals(dto.getActive()));
         }
 
         if (!dto.getDefaultForNewAlloc().isEmpty()) {
@@ -155,6 +155,10 @@ public class TCMCodeMaintenanceService {
 
         TCMInventoryStatus e = new TCMInventoryStatus();
 
+        if (!dto.getTitle().isEmpty()) {
+            e.setTitle(dto.getTitle());
+        }
+
         if (!dto.getDescription().isEmpty()) {
             e.setDescription(dto.getDescription());
         }
@@ -166,7 +170,7 @@ public class TCMCodeMaintenanceService {
         e.setInventoryStatus(dto.getInventoryStatus());
 
         if (!dto.getActive().isEmpty()) {
-            e.setActive("T".equals(dto.getActive()));
+            e.setActive("A".equals(dto.getActive()));
         }
 
         if (!dto.getPreventCheckIn().isEmpty()) {
@@ -175,6 +179,18 @@ public class TCMCodeMaintenanceService {
 
         if (!dto.getPreventCheckOut().isEmpty()) {
             e.setPreventCheckOut("T".equals(dto.getPreventCheckOut()));
+        }
+
+        if (!dto.getPreReleaseState().isEmpty()) {
+            e.setPreReleaseState("T".equals(dto.getPreReleaseState()));
+        }
+
+        if (!dto.getDefaultForNewAllocation().isEmpty()) {
+            e.setDefaultForNewAllocation("T".equals(dto.getDefaultForNewAllocation()));
+        }
+
+        if (!dto.getInActive().isEmpty()) {
+            e.setInActive("T".equals(dto.getInActive()));
         }
 
         e.setAuthor(userInfo.getLoginId());
@@ -208,7 +224,7 @@ public class TCMCodeMaintenanceService {
         }
 
         if (!dto.getActive().isEmpty()) {
-            e.setActive("T".equals(dto.getActive()));
+            e.setActive("A".equals(dto.getActive()));
         }
 
         if (!dto.getDefaultForNewAlloc().isEmpty()) {
@@ -238,6 +254,10 @@ public class TCMCodeMaintenanceService {
         }
 
 
+        if (!dto.getTitle().isEmpty() && !dto.getTitle().equals(e.getTitle())) {
+            e.setTitle(dto.getTitle());
+        }
+
         if (!dto.getDescription().isEmpty() && !dto.getDescription().equals(e.getDescription())) {
             e.setDescription(dto.getDescription());
         }
@@ -249,7 +269,7 @@ public class TCMCodeMaintenanceService {
         e.setInventoryStatus(dto.getInventoryStatus());
 
         if (!dto.getActive().isEmpty()) {
-            e.setActive("T".equals(dto.getActive()));
+            e.setActive("A".equals(dto.getActive()));
         }
 
         if (!dto.getPreventCheckIn().isEmpty()) {
@@ -258,6 +278,18 @@ public class TCMCodeMaintenanceService {
 
         if (!dto.getPreventCheckOut().isEmpty()) {
             e.setPreventCheckOut("T".equals(dto.getPreventCheckOut()));
+        }
+
+        if (!dto.getPreReleaseState().isEmpty()) {
+            e.setPreReleaseState("T".equals(dto.getPreReleaseState()));
+        }
+
+        if (!dto.getDefaultForNewAllocation().isEmpty()) {
+            e.setDefaultForNewAllocation("T".equals(dto.getDefaultForNewAllocation()));
+        }
+
+        if (!dto.getInActive().isEmpty()) {
+            e.setInActive("T".equals(dto.getInActive()));
         }
 
         e.setAuthor(userInfo.getLoginId());

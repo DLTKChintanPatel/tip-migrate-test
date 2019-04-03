@@ -43,6 +43,7 @@ public class TCMAllocationStatusDTO {
     @JsonDeserialize(using = JsonDateDeserializer.class)
     private Date authoredAt;
 
+    @JsonProperty(value = "rStatus")
     private String active;
 
     public TCMAllocationStatusDTO(TCMAllocationStatus e) {
@@ -54,6 +55,6 @@ public class TCMAllocationStatusDTO {
         this.setDefaultForNewAlloc(e.isDefaultForNewAllocation() ? "T" : "F");
         this.setAuthor(e.getAuthor());
         this.setAuthoredAt(e.getAuthoredAt());
-        this.setActive(e.isActive() ? "T" : "F");
+        this.setActive(e.isActive() ? "A" : "I");
     }
 }
