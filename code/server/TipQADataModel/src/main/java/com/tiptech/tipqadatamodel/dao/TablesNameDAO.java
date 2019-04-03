@@ -1,4 +1,4 @@
-// LINT_TAG 75FEF36CF05B5B97058C5A91D06B277E5B9CEB2B194FAD60FDC5F0F03E1F00B8
+// LINT_TAG 78CA9FB7ABDC26FAE39E7C73630EF46EBDECF1969B1C7C96D3D0E5DB873599D8
 package com.tiptech.tipqadatamodel.dao;
 
 import com.opencsv.CSVReader;
@@ -268,6 +268,7 @@ public class TablesNameDAO {
                 queryBuilder.append(" returning " + parentFieldName + " into :newParentFieldValue; END;");
             }
             query = queryBuilder.toString();
+//            logger.debug("query = :" + query + ":");
             PreparedStatement Pstmt = connection.prepareStatement(query);
             CallableStatement oraclePstmt = null;
             if (ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.ORACLE) && (parentFieldName != null)){
