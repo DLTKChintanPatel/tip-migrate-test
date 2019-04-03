@@ -1,4 +1,4 @@
-// LINT_TAG 955244238656D705B1565B0E175FD75B75827105882ADF99522DD2BDB3A21968
+// LINT_TAG 9BCE98AE5B0E4D58252096E8E31740B4D86742BF03C16263401D2CBEDF205CD2
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1583,6 +1583,10 @@ public class DMDocumentService {
                 AttachmentResponseDTO attachResponse = attachmentsDAO.updateAttachment(updateAttachReqDTO, updateAttachReqDTO.getAttachmentGrp());
                 if(amRecord.getAttachmentGrp() == 0){
                     amRecord.setAttachmentGrp(attachResponse.getAttachmentGrp());
+                    amRecord.setRevision(amRecord.getRevision() + 1);        
+                    amRecord.setWhoModified(userInfo.getLoginId());
+                    Date currentDBDate = dateUtils.getCurrentDBDate();
+                    amRecord.setDateModified(currentDBDate);
                     auditDAO.updateAmRecord(amRecord, false);
                 }
             }
@@ -1593,6 +1597,10 @@ public class DMDocumentService {
                 AttachmentResponseDTO attachResponse = attachmentsDAO.updateAttachment(updateAttachReqDTO, updateAttachReqDTO.getAttachmentGrp());
                 if(riRecord.getAttachmentGrp() == 0){
                     riRecord.setAttachmentGrp(attachResponse.getAttachmentGrp());
+                    riRecord.setRevision(riRecord.getRevision() + 1);        
+                    riRecord.setWhoModified(userInfo.getLoginId());
+                    Date currentDBDate = dateUtils.getCurrentDBDate();
+                    riRecord.setDateModified(currentDBDate);
                     receivingDAO.saveRiRecord(riRecord);
                 }
             }        

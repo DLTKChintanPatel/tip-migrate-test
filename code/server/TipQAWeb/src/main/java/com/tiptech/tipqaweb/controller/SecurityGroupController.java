@@ -1,4 +1,4 @@
-// LINT_TAG 2C2244C9B65E7780B2CAA242C500B1C3C3F1ECEE6C4FE32927F75D853B78B90D
+// LINT_TAG C845573BB38398CAA8228661A4B8B1C1DF1E03A1CE7DBEA827FC1E5DE04E5FE8
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -27,6 +27,8 @@ import com.tiptech.tipqaservices.dto.ObjectListResponseDTO;
 import com.tiptech.tipqaservices.dto.SecGrpRelListRequestDTO;
 import com.tiptech.tipqaservices.dto.SecGrpToApprRelListResponseDTO;
 import com.tiptech.tipqaservices.dto.SecGrpToApprRelSaveRequestDTO;
+import com.tiptech.tipqaservices.dto.SecGrpToGtTypeRelResponseDTO;
+import com.tiptech.tipqaservices.dto.SecGrpToGtTypeRelSaveRequestDTO;
 import com.tiptech.tipqaservices.dto.SecGrpToNcTypeRelResponseDTO;
 import com.tiptech.tipqaservices.dto.SecGrpToNcTypeRelSaveRequestDTO;
 import com.tiptech.tipqaservices.dto.SecurityGroupQueryResponseDTO;
@@ -163,6 +165,36 @@ public class SecurityGroupController {
         } catch ( Exception e ) {
             logger.error( e.getMessage(), e );
             response = new SecGrpToNcTypeRelResponseDTO();
+            response.setMessage( "Service failed due to unexpected exception." + e.getMessage() );
+        }
+        return response;
+    }
+    
+    @RequestMapping( value = "securityGroup/gtTypeRel/list", method = RequestMethod.PUT )
+    public @ResponseBody SecGrpToGtTypeRelResponseDTO getSecToGtTypeRelList(@RequestBody SecGrpRelListRequestDTO req){
+        SecGrpToGtTypeRelResponseDTO response = new SecGrpToGtTypeRelResponseDTO();
+        try {
+            if (req != null && req.validate()) {
+                response = securityGroupService.getSecToGtTypeRelList( req );
+            }
+        } catch ( Exception e ) {
+            logger.error( e.getMessage(), e );
+            response = new SecGrpToGtTypeRelResponseDTO();
+            response.setMessage( "Service failed due to unexpected exception." + e.getMessage() );
+        }
+        return response;
+    }
+    
+    @RequestMapping( value = "securityGroup/gtTypeRel/update", method = RequestMethod.PUT )
+    public @ResponseBody SecGrpToGtTypeRelResponseDTO saveUpdateSecToGtTypeRel(@RequestBody SecGrpToGtTypeRelSaveRequestDTO req){
+        SecGrpToGtTypeRelResponseDTO response = new SecGrpToGtTypeRelResponseDTO();
+        try {
+            if (req != null && req.validate()) {
+                response = securityGroupService.saveUpdateSecToGtTypeRel( req );
+            }
+        } catch ( Exception e ) {
+            logger.error( e.getMessage(), e );
+            response = new SecGrpToGtTypeRelResponseDTO();
             response.setMessage( "Service failed due to unexpected exception." + e.getMessage() );
         }
         return response;
