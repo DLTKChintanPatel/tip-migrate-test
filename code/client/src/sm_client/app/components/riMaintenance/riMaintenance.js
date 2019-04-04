@@ -1,4 +1,4 @@
-// LINT_TAG 7485C8C5905EAAAAED4F84A454863F76C3897D08FD3A0BA9AF285957791572F7
+// LINT_TAG D5F2ADC3B5B0EE563AA7A605CB2A8E3A61A6FA9FE036F7E384E009C5BC64FBF3
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -22,6 +22,7 @@ import messageDialogBox from '../messageDialogBox/messageDialogBox';
 import RIInitiation from '../receivingInspection/receivingInspectionModals/RIInitiation/RIInitiation.js';
 import RISerialNumber from '../receivingInspection/receivingInspectionModals/RISerialNumber/RISerialNumber';
 import RITraceability from '../receivingInspection/receivingInspectionModals/RITraceability/RITraceability';
+import RiAuditTrail from '../receivingInspection/receivingInspectionModals/RiAuditTrail/RiAuditTrail';
 // import RiNcHistory from '../receivingInspection/receivingInspectionModals/RiNcHistory/RiNcHistory';
 
 // import RiCommodityToCommonCrit from './commodityToCommonCrit/riCommodityToCommonRelation';
@@ -61,6 +62,7 @@ let riMaintenance = angular.module('app.rimaintenance', [
     warehouseFindForm.name,
     partFamilyFindForm.name,
     RITraceability.name,
+    RiAuditTrail.name,
     // RiNcHistory.name,
     // RiCommodityToCommonCrit.name,
     // RiPartGroupToCommonRelation.name,
