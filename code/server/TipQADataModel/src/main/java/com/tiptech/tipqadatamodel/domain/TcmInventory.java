@@ -1,4 +1,4 @@
-// LINT_TAG 90791D736E0A62C8E92B5BEA1BB488CC63BEE8646525FB84228F1C3D6A80B1F3
+// LINT_TAG DDD5362C72311179910B1482C7659808134AB9679AE768215188E1D27488F955
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -20,16 +20,15 @@ import java.util.Date;
 public class TcmInventory extends DomainBase {
     private String inventoryItemNumber;
     private String lotCode;
-    private long container;
+    private String container;
     private String inventoryStatus;
-    private String assetNumber;
+    private String toolNum;
     private String poNumber;
     @JsonSerialize(using=JsonDateSerializer.class)
     @JsonDeserialize(using=JsonDateDeserializer.class)
     private Date dateOfInventory;
     private String receivedBy;
     private String receiverNumber;
-    private long requalificationLimit;
     private long requalificationPerformed;
     private String inspectedBy;
     private long commentMtsn;
@@ -48,21 +47,25 @@ public class TcmInventory extends DomainBase {
     @JsonSerialize(using=JsonDateSerializer.class)
     @JsonDeserialize(using=JsonDateDeserializer.class)
     private Date shelfLifeExpirationDate;
+    private long poLine;
+    private long poReleaseNum;
+    @JsonSerialize(using=JsonDateSerializer.class)
+    @JsonDeserialize(using=JsonDateDeserializer.class)
+    private Date dateReceiverCompleted;
     private Long remainingRoomMinutes;
     
     public TcmInventory() {
     }
 
-    public TcmInventory(String inventoryItemNumber, String lotCode, long container,String inventoryStatus, String assetNumber, String poNumber, Date dateOfInventory, String receivedBy, String receiverNumber, long requalificationLimit, long requalificationPerformed, String inspectedBy, long commentMtsn, long revision, String revisedBy, Date dateRevised, String receiverDisposition, String certificateNumber, String preReleaseNumber, String rStatus, String businessUnit, long tcmInventoryPk, Date shelfLifeExpirationDate) {
+    public TcmInventory(String inventoryItemNumber, String lotCode, String container,String inventoryStatus, String toolNum, String poNumber, Date dateOfInventory, String receivedBy, String receiverNumber, long requalificationPerformed, String inspectedBy, long commentMtsn, long revision, String revisedBy, Date dateRevised, String receiverDisposition, String certificateNumber, String preReleaseNumber, String rStatus, String businessUnit, long tcmInventoryPk, Date shelfLifeExpirationDate, long poLine, long poReleaseNum, Date dateReceiverCompleted, Long remainingRoomMinutes) {
         this.inventoryItemNumber = inventoryItemNumber;
         this.lotCode = lotCode;
         this.container = container;
         this.inventoryStatus = inventoryStatus;
-        this.assetNumber = assetNumber;
+        this.toolNum = toolNum;
         this.poNumber = poNumber;
         this.dateOfInventory = dateOfInventory;
         this.receivedBy = receivedBy;
-        this.requalificationLimit = requalificationLimit;
         this.requalificationPerformed = requalificationPerformed;
         this.commentMtsn = commentMtsn;
         this.revision = revision;
@@ -77,6 +80,10 @@ public class TcmInventory extends DomainBase {
         this.receiverNumber = receiverNumber;
         this.inspectedBy = inspectedBy;
         this.shelfLifeExpirationDate = shelfLifeExpirationDate;
+        this.poLine = poLine;
+        this.poReleaseNum = poReleaseNum;
+        this.dateReceiverCompleted = dateReceiverCompleted;
+        this.remainingRoomMinutes = remainingRoomMinutes;
     }
 
     public String getInventoryItemNumber() {
@@ -111,11 +118,11 @@ public class TcmInventory extends DomainBase {
         this.inspectedBy = inspectedBy;
     }
 
-    public long getContainer() {
+    public String getContainer() {
         return container;
     }
 
-    public void setContainer(long container) {
+    public void setContainer(String container) {
         this.container = container;
     }
 
@@ -127,12 +134,12 @@ public class TcmInventory extends DomainBase {
         this.inventoryStatus = inventoryStatus;
     }
     
-    public String getAssetNumber() {
-        return assetNumber;
+    public String getToolNum() {
+        return toolNum;
     }
 
-    public void setAssetNumber(String assetNumber) {
-        this.assetNumber = assetNumber;
+    public void setToolNum(String toolNum) {
+        this.toolNum = toolNum;
     }
 
     public String getPoNumber() {
@@ -157,14 +164,6 @@ public class TcmInventory extends DomainBase {
 
     public void setReceivedBy(String receivedBy) {
         this.receivedBy = receivedBy;
-    }
-
-    public long getRequalificationLimit() {
-        return requalificationLimit;
-    }
-
-    public void setRequalificationLimit(long requalificationLimit) {
-        this.requalificationLimit = requalificationLimit;
     }
 
     public long getRequalificationPerformed() {
@@ -261,6 +260,30 @@ public class TcmInventory extends DomainBase {
 
     public void setShelfLifeExpirationDate(Date shelfLifeExpirationDate) {
         this.shelfLifeExpirationDate = shelfLifeExpirationDate;
+    }
+
+    public Long getPoLine() {
+        return poLine;
+    }
+
+    public void setPoLine(long poLine) {
+        this.poLine = poLine;
+    }
+
+    public long getPoReleaseNum() {
+        return poReleaseNum;
+    }
+
+    public void setPoReleaseNum(long poReleaseNum) {
+        this.poReleaseNum = poReleaseNum;
+    }
+
+    public Date getDateReceiverCompleted() {
+        return dateReceiverCompleted;
+    }
+
+    public void setDateReceiverCompleted(Date dateReceiverCompleted) {
+        this.dateReceiverCompleted = dateReceiverCompleted;
     }
 
     public Long getRemainingRoomMinutes() {
