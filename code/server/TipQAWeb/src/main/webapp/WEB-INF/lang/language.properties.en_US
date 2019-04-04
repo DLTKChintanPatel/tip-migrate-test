@@ -9604,3 +9604,4 @@ AFTER = After
 BUYOFF_NC_LINE = Buyoff NC Line
 ASSET_USAGE = Asset Usage
 TOOL_CRITERIA = Tool Criteria
+NO_ASSET_TYPES_FOR_SEC_GRPS = There are no Asset Types associated to your security groups. If access is required please contact your system administrator.
