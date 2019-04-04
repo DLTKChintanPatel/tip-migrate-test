@@ -1,4 +1,4 @@
-// LINT_TAG C465EBFCC2F203843B9637758A6879870EDB36E4C8D425C479DAF8C40BA602D0
+// LINT_TAG CAE9B17BAE52A80578DE26EA0A261A850906ED1CAEA961C1030E8C1BC475DD7B
 'use strict';
 import $log from 'hlog';
 import ComponentController from './components/components.controller';
@@ -4059,8 +4059,8 @@ class AppController extends ComponentController {
         };
         return this.dataService.getToolTypeToStockRoom(request)
             .then(data => {
-                if (data.message) {
-                    this.$state.go('error', { "data": data.message });
+                if (data.data.message) {
+                    this.$state.go('error', { "data": data.data.message });
                 } else {
                     this.gtStockRoomListWithDups = data.data.gtAccess;
                     this.stockRoomMap = {};
@@ -4079,6 +4079,11 @@ class AppController extends ComponentController {
                         gtStockRoomList[i].gtsnGroup = this.stockRoomMap[groupKey];
                     }
                     this.gtStockRoomList = gtStockRoomList;
+                    if(this.gtStockRoomList.length == 0) {
+                        angular.element('#megaMenu').modal('hide');
+                        this.warningMessage = this.vari[0].NO_ASSET_TYPES_FOR_SEC_GRPS;
+                        angular.element('#warningMessageAMIAccess').modal('show');
+                    }
                 }
             });
     }
