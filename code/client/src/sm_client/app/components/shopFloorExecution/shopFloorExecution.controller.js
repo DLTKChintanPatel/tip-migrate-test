@@ -1,4 +1,4 @@
-// LINT_TAG A80A1EFB34FB3E30858CE106B7334FBDE0CF9303ABF86B332AA6614481BB4627
+// LINT_TAG 590B48745392C26E965CC7E5E954583D73A7210F5601568B7A9BA69A6BBE01A4
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -2364,6 +2364,7 @@ class ShopFloorExecutionController extends ComponentController {
     updateCompletionQuantities(serialNumberList) {
         let workOrderOperationStep = {
             "workOrder": this.domain.selectedWorkOrderData.workOrder,
+            "operationCode": this.domain.currentOperationInfo.woOperationStepRecord.operationCode,
             "operationStatus": this.domain.currentOperationInfo.woOperationStepRecord.workOrderQty == (this.domain.currentOperationInfo.woOperationStepRecord.qtyMfg + this.completionQty) ? "C" : "S",
             "whoModifiedStep": this.userData.loginId,
             "stepOrder": this.domain.currentOperationInfo.woOperationStepRecord.stepOrder,
@@ -2411,7 +2412,8 @@ class ShopFloorExecutionController extends ComponentController {
             if (data.data.message == "NOT_SAVED") {
 
             } else if (data.data.message) {
-
+                this.warningMessage = this.getVariMessage(data.data.message);
+                angular.element("#warningModalParent").modal("show");
             } else {
                 this.loadWoOperationsList(this.domain.selectedWorkOrderData, this);
                 if (this.clockOnActive && data.data.isStepComplete == true) {
