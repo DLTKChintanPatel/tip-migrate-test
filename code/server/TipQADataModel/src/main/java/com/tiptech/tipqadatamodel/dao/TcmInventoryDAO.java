@@ -1,4 +1,4 @@
-// LINT_TAG 914A471C39CDBBF16906DB4E7132F5DD8954AB8C5D881C4E50DDF6C7E9F3460A
+// LINT_TAG 8DAD7D4AB563970ACC466B42886A12D564D81FEF2A754FFCB60E4978541E3D12
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.TcmInventory;
@@ -42,7 +42,7 @@ import org.hibernate.query.NativeQuery;
  * @author rafiul
  */
 @Repository(value = "TcmInventoryDAO")
-public class TcmInventoryDAO {
+public class TcmInventoryDAO extends BaseDAO{
     @Autowired
     private SessionFactory sessionFactory;
     
@@ -198,6 +198,18 @@ public class TcmInventoryDAO {
         if(isNull(inventory)){
             return null;
         }
+        return inventory;
+    }
+    
+    @Transactional
+    public TcmInventory getTCMInventoryRecord(List<String> businessUnitList, String inventoryItemNumber, String rStatus) {
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));
+        conditions.add(new QueryCondition(ConditionType.EQ, "inventoryItemNumber", inventoryItemNumber));
+        if (StringUtils.isNotEmpty(rStatus)) {
+            conditions.add(new QueryCondition(ConditionType.EQ, "rStatus", rStatus));
+        }
+        TcmInventory inventory = (TcmInventory) querySingle(TcmInventory.class, conditions);
         return inventory;
     }
 
