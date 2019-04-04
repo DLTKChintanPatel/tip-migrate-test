@@ -1,4 +1,4 @@
-// LINT_TAG 6B6842D6F46484D1A95862294AD5841CB7F5B8847004C9E6A006BC118C4FEC96
+// LINT_TAG D80B665F7755A0CC414769F606319C466F07A3761D7154E0659FE570C3B40E72
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -7050,6 +7050,10 @@ class DataService {
 
     getRiRecordAuditList(params) {
         return this.doPut('ri/getRiRecordAuditList', params);
+    }
+
+    getRiTransactHistList(params) {
+        return this.doPut('ri/getRiTransactHistList', params);
     }
 
     static factory($q, $http, restService) {
