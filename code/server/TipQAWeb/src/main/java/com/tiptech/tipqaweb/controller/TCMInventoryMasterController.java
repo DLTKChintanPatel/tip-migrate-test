@@ -1,4 +1,4 @@
-// LINT_TAG 89BEEF10C6A9AC9214AC5E16836AFA0F1429EA05CA090E4FD04B2EB497B824E8
+// LINT_TAG CC5EC6B05AEDF16C238033241F364AAFAF7F8B01D201A08FB0E6E9FC98CF536B
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -18,8 +18,17 @@ import com.tiptech.tipqadatamodel.dto.TCMInventorySaveOrUpdateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.TCMInventorySaveOrUpdateResponseDTO;
 import com.tiptech.tipqadatamodel.dto.TCMInventoryValidatePoResponseDTO;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
+import com.tiptech.tipqaservices.dto.AddMaterialAllocationToGridRequestDTO;
+import com.tiptech.tipqaservices.dto.AddMaterialAllocationToGridResponseDTO;
+import com.tiptech.tipqaservices.dto.DeleteMaterialAllocationRequestDTO;
+import com.tiptech.tipqaservices.dto.GetMaterialAllocationListRequestDTO;
+import com.tiptech.tipqaservices.dto.GetMaterialAllocationListResponseDTO;
+import com.tiptech.tipqaservices.dto.SaveMaterialAllocationRequestDTO;
 import com.tiptech.tipqaservices.service.TCMInventoryMasterService;
+import static com.tiptech.tipqaweb.controller.CaTypeController.logger;
 import static com.tiptech.tipqaweb.controller.DMCategoryController.logger;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -32,6 +41,9 @@ import org.springframework.web.bind.annotation.RestController;
  */
 @RestController(value = "TCMInventoryMasterController")
 public class TCMInventoryMasterController {
+    
+    final static Logger logger = LogManager.getLogger(TCMInventoryMasterController.class);
+    
     @Autowired
     private TCMInventoryMasterService tcmInventoryMasterService;
     
@@ -117,6 +129,72 @@ public class TCMInventoryMasterController {
             logger.error(e.getMessage(), e);
             response.setMessage(e.getMessage());;
         }
+        return response;
+    }
+    
+    @RequestMapping(value = "im/addMaterialAllocationToGrid", method = RequestMethod.PUT)
+    public AddMaterialAllocationToGridResponseDTO addMaterialAllocationToGrid(@RequestBody AddMaterialAllocationToGridRequestDTO request) {
+        AddMaterialAllocationToGridResponseDTO response = null;
+        try {
+            if(request != null && request.validate()) {
+                response = tcmInventoryMasterService.addMaterialAllocationToGrid(request);
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new AddMaterialAllocationToGridResponseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        
+        return response;
+    }
+    
+    @RequestMapping(value = "im/getMaterialAllocationList", method = RequestMethod.PUT)
+    public GetMaterialAllocationListResponseDTO getMaterialAllocationList(@RequestBody GetMaterialAllocationListRequestDTO request) {
+        GetMaterialAllocationListResponseDTO response = null;
+        try {
+            if(request != null && request.validate()) {
+                response = tcmInventoryMasterService.getMaterialAllocationList(request);
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new GetMaterialAllocationListResponseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        
+        return response;
+    }
+    
+    @RequestMapping(value = "im/saveMaterialAllocations", method = RequestMethod.PUT)
+    public BaseDTO saveMaterialAllocations(@RequestBody SaveMaterialAllocationRequestDTO request) {
+        BaseDTO response = new BaseDTO();
+        try {
+            if(request != null && request.validate()) {
+                tcmInventoryMasterService.saveMaterialAllocations(request);
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        
+        return response;
+    }
+    
+    @RequestMapping(value = "im/deleteMaterialAllocation", method = RequestMethod.PUT)
+    public BaseDTO deleteMaterialAllocation(@RequestBody DeleteMaterialAllocationRequestDTO request) {
+        BaseDTO response = new BaseDTO();
+        try {
+            if(request != null && request.validate()) {
+                tcmInventoryMasterService.deleteMaterialAllocation(request);
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        
         return response;
     }
 }

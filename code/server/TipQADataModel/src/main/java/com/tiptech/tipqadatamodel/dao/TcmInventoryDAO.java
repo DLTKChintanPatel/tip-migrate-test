@@ -1,6 +1,7 @@
-// LINT_TAG 84B5A4E5C5B205D3D2E0897796C3C961B5851F7195738A041F283B658AE85E9B
+// LINT_TAG 8AFA61C3164EA6F33E5EE013BEEC07ADC93A62973B23A89BB5752EFE2065C67A
 package com.tiptech.tipqadatamodel.dao;
 
+import com.tiptech.tipqadatamodel.domain.ImMaterialAllocation;
 import com.tiptech.tipqadatamodel.domain.TcmInventory;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import com.tiptech.tipqadatamodel.dto.QueryOptionsDTO;
@@ -389,5 +390,22 @@ public class TcmInventoryDAO extends BaseDAO{
             result.setRequalificationLimit(((BigDecimal) item[9]).longValue());
         };
         return result;
+    }
+    
+    @Transactional
+    public ImMaterialAllocation getMaterialAllocationByPk(long imMaterialAllocationPk) {
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "imMaterialAllocationPk", imMaterialAllocationPk));
+        ImMaterialAllocation inventory = (ImMaterialAllocation) querySingle(ImMaterialAllocation.class, conditions);
+        return inventory;
+    }
+    
+    @Transactional
+    public List<ImMaterialAllocation> getMaterialAllocationByWorkOrder(String workOrder, String businessUnit) {
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "workOrder", workOrder));
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        List<ImMaterialAllocation> inventory =  queryList(ImMaterialAllocation.class, conditions);
+        return inventory;
     }
 }

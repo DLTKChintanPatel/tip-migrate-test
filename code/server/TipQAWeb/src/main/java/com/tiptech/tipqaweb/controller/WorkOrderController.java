@@ -1,4 +1,4 @@
-// LINT_TAG 19A3A7DC50403DCCE154DC4E69513B333C53187502C11E63BD65B589BE1A29E8
+// LINT_TAG 25CCB54A8DEDC2EACF80229FC165C60EE1BEC81C60B9FDD0FF9BAD9EE2652BBE
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -40,6 +40,8 @@ import com.tiptech.tipqaservices.dto.WorkOrderSerialsResponseDTO;
 import com.tiptech.tipqaservices.service.ItemMasterService;
 import com.tiptech.tipqaservices.service.WorkOrderService;
 import com.tiptech.tipqadatamodel.aspect.Loggable;
+import com.tiptech.tipqaservices.dto.ActiveWorkOrderRequestDTO;
+import com.tiptech.tipqaservices.dto.ActiveWorkOrderResponseDTO;
 import javax.servlet.http.HttpServletRequest;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -379,6 +381,22 @@ public class WorkOrderController {
             byte[] contents = new byte[0];
             response = new ResponseEntity<>(contents, headers, HttpStatus.INTERNAL_SERVER_ERROR);
 
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "wo/getActiveWorkOrder", method = RequestMethod.PUT)
+    public ActiveWorkOrderResponseDTO getActiveWorkOrder(@RequestBody ActiveWorkOrderRequestDTO request) {
+        ActiveWorkOrderResponseDTO response = null;
+        try{
+            if(request != null && request.validate()) {
+                response = workOrderService.getActiveWorkOrder(request);
+            }
+        } catch(Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new ActiveWorkOrderResponseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }
         return response;
     }

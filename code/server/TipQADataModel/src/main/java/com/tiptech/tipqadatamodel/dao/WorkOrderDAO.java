@@ -1,4 +1,4 @@
-// LINT_TAG 3D44AA9BB40E7D5BC2647A24AC5656FF505701435D6784743F8EADA011F8152E
+// LINT_TAG 3F4F5AA10176B4F0445886F3846DDB530ECD87CB9FF0CA994CE9C75A1E8CABE8
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GWorkOrderOperationSteps;
@@ -34,6 +34,10 @@ import java.util.Collections;
 import java.util.Date;
 import java.util.List;
 import static java.util.Objects.isNull;
+import javax.persistence.criteria.CriteriaBuilder;
+import javax.persistence.criteria.CriteriaQuery;
+import javax.persistence.criteria.Predicate;
+import javax.persistence.criteria.Root;
 import org.apache.commons.lang.StringUtils;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -1665,5 +1669,19 @@ public class WorkOrderDAO extends BaseDAO {
             resultList.add(record);
         }
         return resultList;
+    }
+    
+    public GWorkOrders getActiveWorkOrder(String workOrder, List<String> businessUnitList) {
+        Session session = sessionFactory.getCurrentSession();
+        CriteriaBuilder builder = session.getCriteriaBuilder();
+        CriteriaQuery<GWorkOrders> criteria = builder.createQuery(GWorkOrders.class);
+        Root<GWorkOrders> root = criteria.from(GWorkOrders.class);
+        List<Predicate> predicates = new ArrayList<>(3);
+        predicates.add(builder.in(root.get("workOrder")).value(workOrder));
+        predicates.add(builder.in(root.get("businessUnit")).value(businessUnitList));
+        predicates.add(builder.in(root.get("RStatus")).value("A"));
+        criteria.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
+        GWorkOrders response = session.createQuery(criteria).uniqueResult();
+        return response;
     }
 }

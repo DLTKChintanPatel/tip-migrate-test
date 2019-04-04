@@ -9604,3 +9604,5 @@ THE_INVENTORY_ITEMS_INVENTORY_STATUS_1_IS_SET_TO_A_PRERELEASE_STATE_AND_YOU_DO_N
 THE_INVENTORY_ITEMS_INVENTORY_STATUS_1_IS_SET_TO_INACTIVE_AND_CANNOT_BE_CHECKEDOUT = The Inventory Item's Inventory Status (%1%) is set to In-Active and cannot be Checked-In/Out
 PLEASE_ENTER_A_VALID_INVENTORY_ITEM_NUMBER = Please enter a valid Inventory Item Number
 THE_INVENTORY_ITEM_NUMBER_SHELF_LIFE_EXPIRATION_DATE_HAS_EXPIRED_OR_IS_NEAR_EXPIRATION = The Inventory Item Number Shelf Life Expiration Date has expired or is near expiration.
+PLEASE_ENTER_VALID_WORK_ORDER_AND_INVENTORY = Please enter valid Work Order and Inventory
+PLEASE_ENTER_OUT_STATUS_INVENTORY = The Inventory Item's Inventory Status (DATA) is set to an "In" Status and cannot be Allocated to a Work Order

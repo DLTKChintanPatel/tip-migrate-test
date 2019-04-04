@@ -1,4 +1,4 @@
-// LINT_TAG 15C639F343D2F6D544C9CA35DEF660EA98F0106DB88BECDD8400245EF7ABB099
+// LINT_TAG 28F7D3743A19FE7A2FF71967F7AD725AE5B0E8474B4EC629DED2E7EE658FB27F
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -9,8 +9,12 @@ package com.tiptech.tipqaservices.service;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import com.tiptech.tipqadatamodel.dao.TcmInventoryDAO;
+import com.tiptech.tipqadatamodel.dao.WorkOrderDAO;
+import com.tiptech.tipqadatamodel.domain.GWorkOrders;
+import com.tiptech.tipqadatamodel.domain.ImMaterialAllocation;
 import com.tiptech.tipqadatamodel.domain.TcmInventory;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
+import com.tiptech.tipqadatamodel.dto.MaterialAllocationDTO;
 import com.tiptech.tipqadatamodel.dto.QueryOptionsDTO;
 import com.tiptech.tipqadatamodel.dto.QueryRequestDTO;
 import com.tiptech.tipqadatamodel.dto.TCMInventoryDeleteOrReactivateRequestDTO;
@@ -21,7 +25,19 @@ import com.tiptech.tipqadatamodel.dto.TCMInventoryPoValidationDTO;
 import com.tiptech.tipqadatamodel.dto.TCMInventoryRecordDTO;
 import com.tiptech.tipqadatamodel.dto.TCMInventorySaveOrUpdateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.TCMInventorySaveOrUpdateResponseDTO;
+import com.tiptech.tipqadatamodel.util.DateUtils;
+import com.tiptech.tipqadatamodel.util.StringHelper;
+import com.tiptech.tipqaservices.dto.AddMaterialAllocationToGridRequestDTO;
+import com.tiptech.tipqaservices.dto.AddMaterialAllocationToGridResponseDTO;
+import com.tiptech.tipqaservices.dto.DeleteMaterialAllocationRequestDTO;
+import com.tiptech.tipqaservices.dto.GetMaterialAllocationListRequestDTO;
+import com.tiptech.tipqaservices.dto.GetMaterialAllocationListResponseDTO;
+import com.tiptech.tipqaservices.dto.SaveMaterialAllocationRequestDTO;
+import java.sql.SQLException;
+import java.util.ArrayList;
+import java.util.Date;
 import java.util.List;
+import java.util.stream.Collectors;
 
 /**
  *
@@ -43,6 +59,12 @@ public class TCMInventoryMasterService {
     
     @Autowired
     private MemoService memoService;
+    
+    @Autowired
+    private WorkOrderDAO workOrderDAO;
+    
+    @Autowired
+    private DateUtils dateUtils;
     
     public TCMInventoryListResponseDTO queryTcmInventoryList(QueryRequestDTO req) throws Throwable {
         TCMInventoryListResponseDTO response = new TCMInventoryListResponseDTO();
@@ -97,5 +119,68 @@ public class TCMInventoryMasterService {
     public TCMInventoryPartResponseDTO getAdditionalPartData(TCMInventoryPartDataDTO req) {
         List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit());
         return tcmInventoryDAO.getAdditionalPartData(req, businessUnitList);
+    }
+    
+    public AddMaterialAllocationToGridResponseDTO addMaterialAllocationToGrid(AddMaterialAllocationToGridRequestDTO request) throws Exception {
+        AddMaterialAllocationToGridResponseDTO response = new AddMaterialAllocationToGridResponseDTO();
+        List<String> businessUnitList = new ArrayList<>();
+        businessUnitList.add(request.getBusinessUnit());
+        GWorkOrders workOrder = workOrderDAO.getActiveWorkOrder(request.getWorkOrder(), businessUnitList);
+        TcmInventory inventory = tcmInventoryDAO.getTCMInventoryRecord(businessUnitList, request.getInventoryItemNumber(), null);
+        
+        if(workOrder != null && inventory != null) {
+            if(inventory.getInventoryStatus().equals("OUT")) {
+                MaterialAllocationDTO materialAllocation = new MaterialAllocationDTO();
+                materialAllocation.setWorkOrder(workOrder.getWorkOrder());
+                materialAllocation.setPartNumber(workOrder.getPartNumber());
+                materialAllocation.setInventoryItemNumber(inventory.getInventoryItemNumber());
+                materialAllocation.setInventoryStatus(inventory.getInventoryStatus());
+                materialAllocation.setBusinessUnit(request.getBusinessUnit());
+                materialAllocation.setLotCode(inventory.getLotCode());
+                materialAllocation.setContainer(inventory.getContainer());
+                materialAllocation.setShelfLifeExpirationDate(inventory.getShelfLifeExpirationDate());
+                materialAllocation.setRemainingRoomMinutes(inventory.getRemainingRoomMinutes());
+                response.setMaterialAllocation(materialAllocation);
+            } else {
+                throw new Exception("PLEASE_ENTER_OUT_STATUS_INVENTORY");
+            }
+        } else {
+            throw new Exception("PLEASE_ENTER_VALID_WORK_ORDER_AND_INVENTORY");
+        }
+        
+        return response;
+    }
+    
+    public GetMaterialAllocationListResponseDTO getMaterialAllocationList(GetMaterialAllocationListRequestDTO request) {
+        GetMaterialAllocationListResponseDTO response = new GetMaterialAllocationListResponseDTO();
+        response.setMaterialAllocationList(tcmInventoryDAO.getMaterialAllocationByWorkOrder(request.getWorkOrder(), request.getBusinessUnit()));
+        return response;
+    }
+    
+    public void saveMaterialAllocations(SaveMaterialAllocationRequestDTO request) throws SQLException {
+        List<ImMaterialAllocation> materialAllocations = request.getMaterialAllocationList();
+        if(materialAllocations != null && materialAllocations.size() > 0) {
+            Date currentDate = dateUtils.getCurrentDBDate();
+            materialAllocations = materialAllocations.stream().map(item -> {
+                item.setWhoModified(userInfo.getLoginId());
+                item.setDateModified(currentDate);
+                return item;
+            }).collect(Collectors.toList());
+            
+            tcmInventoryDAO.saveOrUpdateObjects(materialAllocations);
+        }
+    }
+    
+    public void deleteMaterialAllocation(DeleteMaterialAllocationRequestDTO request) throws Exception {
+        if(request.getImMaterialAllocationPk() != 0) {
+            ImMaterialAllocation materialAllocation = tcmInventoryDAO.getMaterialAllocationByPk(0);
+            if(materialAllocation == null) {
+                throw new Exception("RECORD_NOT_FOUND");
+            }
+            tcmInventoryDAO.deleteObject(materialAllocation);
+        } else if(!StringHelper.isNullorEmpty(request.getWorkOrder())) {
+            List<ImMaterialAllocation> materialAllocations = tcmInventoryDAO.getMaterialAllocationByWorkOrder(request.getWorkOrder(), request.getWorkOrder());
+            tcmInventoryDAO.deleteObjects(materialAllocations);
+        } 
     }
 }
