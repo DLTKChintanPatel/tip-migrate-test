@@ -45,6 +45,7 @@ public class TCMInventoryStatusDTO {
     private String defaultForNew;
     private String inActive;
     @JsonProperty(value = "rStatus")
+    @NotBlank(message = "rStatus is required")
     private String active;
 
     public TCMInventoryStatusDTO(TCMInventoryStatus e) {

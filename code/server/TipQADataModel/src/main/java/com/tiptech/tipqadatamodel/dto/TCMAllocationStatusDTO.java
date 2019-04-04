@@ -44,6 +44,7 @@ public class TCMAllocationStatusDTO {
     private Date authoredAt;
 
     @JsonProperty(value = "rStatus")
+    @NotBlank(message = "rStatus is required")
     private String active;
 
     public TCMAllocationStatusDTO(TCMAllocationStatus e) {

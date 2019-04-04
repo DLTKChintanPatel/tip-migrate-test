@@ -4,22 +4,23 @@ import com.tiptech.tipqadatamodel.aspect.Loggable;
 import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
 import com.tiptech.tipqadatamodel.dto.ResponseDTO;
 import com.tiptech.tipqadatamodel.dto.TCMAllocationStatusDTO;
+import com.tiptech.tipqaservices.error.ResourceNotFoundError;
 import com.tiptech.tipqaservices.error.UnsupportedBusinessUnitError;
 import com.tiptech.tipqaservices.service.TCMCodeMaintenanceService;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
+import org.hibernate.exception.ConstraintViolationException;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Controller;
-import org.springframework.validation.FieldError;
 import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.*;
 
 import javax.validation.Valid;
 import java.util.HashMap;
 import java.util.Map;
+
 
 @Loggable
 @Controller
@@ -52,14 +53,18 @@ public class TCMAllocationStatusController {
     public ResponseEntity create(@Valid @RequestBody TCMAllocationStatusDTO dto) {
         try {
             return ResponseEntity.status(201).body(service.create(dto));
+        } catch (ResourceNotFoundError e) {
+            logger.error(e.getMessage());
+            return ResponseEntity.status(404)
+                    .body(new ResponseDTO(e));
         } catch (UnsupportedBusinessUnitError e) {
             logger.error(e.getMessage());
             return ResponseEntity.status(403)
                     .body(new ResponseDTO(e));
-        } catch (DataIntegrityViolationException e) {
-            logger.error(e.getMessage(), e);
+        } catch (ConstraintViolationException e) {
+            logger.error(e.getCause().getMessage(), e);
             return ResponseEntity.status(400)
-                    .body(new ResponseDTO(new Exception("Unique key constraint fails for allocStatus. Update record and try again.")));
+                    .body(new ResponseDTO(new Exception(e.getCause().getMessage())));
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
             return ResponseEntity.status(500)
@@ -75,14 +80,18 @@ public class TCMAllocationStatusController {
         dto.setId(id);
         try {
             return ResponseEntity.status(200).body(service.patch(dto));
+        } catch (ResourceNotFoundError e) {
+            logger.error(e.getMessage());
+            return ResponseEntity.status(404)
+                    .body(new ResponseDTO(e));
         } catch (UnsupportedBusinessUnitError e) {
             logger.error(e.getMessage());
             return ResponseEntity.status(403)
                     .body(new ResponseDTO(e));
-        } catch (DataIntegrityViolationException e) {
+        } catch (ConstraintViolationException e) {
             logger.error(e.getMessage(), e);
             return ResponseEntity.status(400)
-                    .body(new ResponseDTO(new Exception("Unique key constraint fails for allocStatus. Update record and try again.")));
+                    .body(new ResponseDTO(new Exception(e.getCause().getMessage())));
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
             return ResponseEntity.status(500)
@@ -95,6 +104,10 @@ public class TCMAllocationStatusController {
         try {
             return ResponseEntity.status(200)
                     .body(service.setAllocationActive(id, true));
+        } catch (ResourceNotFoundError e) {
+            logger.error(e.getMessage());
+            return ResponseEntity.status(404)
+                    .body(new ResponseDTO(e));
         } catch (UnsupportedBusinessUnitError e) {
             logger.error(e.getMessage());
             return ResponseEntity.status(403)
@@ -127,9 +140,8 @@ public class TCMAllocationStatusController {
     public Map<String, String> handleValidationExceptions(MethodArgumentNotValidException e) {
         Map<String, String> errors = new HashMap<>();
         e.getBindingResult().getAllErrors().forEach((e1) -> {
-            String fieldName = ((FieldError) e1).getField();
             String errorMessage = e1.getDefaultMessage();
-            errors.put(fieldName, errorMessage);
+            errors.put("error", errorMessage);
         });
         return errors;
     }

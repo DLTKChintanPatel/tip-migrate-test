@@ -8,6 +8,7 @@ import com.tiptech.tipqadatamodel.dto.ResponseDTO;
 import com.tiptech.tipqadatamodel.dto.TCMAllocationStatusDTO;
 import com.tiptech.tipqadatamodel.dto.TCMInventoryStatusDTO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
+import com.tiptech.tipqaservices.error.ResourceNotFoundError;
 import com.tiptech.tipqaservices.error.UnsupportedBusinessUnitError;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Scope;
@@ -241,6 +242,10 @@ public class TCMCodeMaintenanceService {
 
     public ResponseDTO patch(TCMInventoryStatusDTO dto) {
         TCMInventoryStatus e = inventoryStatusDAO.getByPk(dto.getId());
+
+        if (e.getAuthor().equals("")) {
+            throw new ResourceNotFoundError("Resource not found: " + TCMInventoryStatus.class + ":"+ dto.getId());
+        }
 
         List<String> g = unitService.getBusinessUnitList(
                 userInfo.getBusinessUnit()
