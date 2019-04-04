@@ -5,18 +5,18 @@ import GtProcessController from '../gtProcess.controller';
 import GridController from '../../grid/grid.controller';
 import { getGridInstance, getToolBarConfig, initGridStateStoring } from '../../grid/grid.controller';
 
-class GtProcessCalResultController extends GtProcessController {
-    constructor ( gtProcessCalResultService, dataService, $state, gtprocessdomain, $stateParams, $q, $scope, $location, $timeout) {
-        super("gtProcessCalResult", dataService, gtprocessdomain, gtProcessCalResultService, $state, $stateParams, $q, $scope, $timeout);
+class GtProcessToolCriteriaController extends GtProcessController {
+    constructor ( gtProcessToolCriteriaService, dataService, $state, gtprocessdomain, $stateParams, $q, $scope, $location, $timeout) {
+        super("gtProcessToolCriteria", dataService, gtprocessdomain, gtProcessToolCriteriaService, $state, $stateParams, $q, $scope, $timeout);
 
-        this.gtProcessCalResultService = gtProcessCalResultService;
+        this.gtProcessToolCriteriaService = gtProcessToolCriteriaService;
 
         this.gtToolCriteriaGridContainer = this.enums.GT_TOOL_CRITERIA_GRID_CONTAINER;
         this.gtToolCriteriaGridData = [];
 
 
         $scope.$on( 'tip:logout', ( event ) => {
-            $log.info( "processCalResult tip:logout", event );
+            $log.info( "processToolCriteria tip:logout", event );
             this.removeOrAddListeners( false );
             var doLogout = this.cleanup( "tip:logout" );
             if ( angular.isUndefined( doLogout ) ) {
@@ -40,7 +40,7 @@ class GtProcessCalResultController extends GtProcessController {
     getGridConfig ( lang ) {
         let self = this;
         let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
-        gridConfig.columns = this.gtProcessCalResultService.getGtToolCriteriaColumns( lang );
+        gridConfig.columns = this.gtProcessToolCriteriaService.getGtToolCriteriaColumns( lang );
         gridConfig.columnAutoWidth = true;
         gridConfig.editing = {
             "mode":          'cell',
@@ -109,5 +109,5 @@ class GtProcessCalResultController extends GtProcessController {
 
 }
 
-export default GtProcessCalResultController;
+export default GtProcessToolCriteriaController;
 
