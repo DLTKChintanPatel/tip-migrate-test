@@ -255,6 +255,7 @@
         <mapping resource="com/tiptech/tipqadatamodel/domain/GInterfaceProfile.hbm.xml"/>
         <mapping resource="com/tiptech/tipqadatamodel/domain/GInterfaceProfileBu.hbm.xml"/>
         <mapping resource="com/tiptech/tipqadatamodel/domain/GItemMaster.hbm.xml"/>
+        <mapping resource="com/tiptech/tipqadatamodel/domain/GItemMasterExt.hbm.xml"/>
         <mapping resource="com/tiptech/tipqadatamodel/domain/GItemMasterHold.hbm.xml"/>
         <mapping resource="com/tiptech/tipqadatamodel/domain/GItemMasterHoldAudit.hbm.xml"/>
         <mapping resource="com/tiptech/tipqadatamodel/domain/GKeyword.hbm.xml"/>
@@ -609,6 +610,8 @@
         <mapping resource="com/tiptech/tipqadatamodel/domain/TCMAllocationStatus.hbm.xml"/>
         <mapping resource="com/tiptech/tipqadatamodel/domain/TCMInventoryStatus.hbm.xml"/>
         <mapping resource="com/tiptech/tipqadatamodel/domain/TcmInventory.hbm.xml"/>
+        <mapping resource="com/tiptech/tipqadatamodel/domain/TcmInventoryHist.hbm.xml"/>
+        <mapping resource="com/tiptech/tipqadatamodel/domain/TcmTransaction.hbm.xml"/>
 
     </session-factory>
 </hibernate-configuration>

@@ -1,4 +1,4 @@
-// LINT_TAG 20FA82AEC7D00F698F3E063F967867AAC3F4ED35811E1C4A407E814A002B44D7
+// LINT_TAG 90791D736E0A62C8E92B5BEA1BB488CC63BEE8646525FB84228F1C3D6A80B1F3
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -48,6 +48,7 @@ public class TcmInventory extends DomainBase {
     @JsonSerialize(using=JsonDateSerializer.class)
     @JsonDeserialize(using=JsonDateDeserializer.class)
     private Date shelfLifeExpirationDate;
+    private Long remainingRoomMinutes;
     
     public TcmInventory() {
     }
@@ -260,5 +261,13 @@ public class TcmInventory extends DomainBase {
 
     public void setShelfLifeExpirationDate(Date shelfLifeExpirationDate) {
         this.shelfLifeExpirationDate = shelfLifeExpirationDate;
+    }
+
+    public Long getRemainingRoomMinutes() {
+        return remainingRoomMinutes;
+    }
+
+    public void setRemainingRoomMinutes(Long remainingRoomMinutes) {
+        this.remainingRoomMinutes = remainingRoomMinutes;
     }
 }

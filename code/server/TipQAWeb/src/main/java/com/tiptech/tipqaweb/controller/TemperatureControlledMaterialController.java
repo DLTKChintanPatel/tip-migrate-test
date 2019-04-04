@@ -1,7 +1,10 @@
-// LINT_TAG A6B72DAAB7857A853659D31F29C5002BAECDA523D22A08A663CBD246568477B1
+// LINT_TAG 555B468E0D9A52DCA554F5CC68FF0B482A3E3A6831F35E5712526606D28843DE
 package com.tiptech.tipqaweb.controller;
 
+import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
+import com.tiptech.tipqaservices.dto.GetInventoryRecordForTransactionOutRequestDTO;
+import com.tiptech.tipqaservices.dto.GetInventoryRecordForTransactionOutResponseDTO;
 import com.tiptech.tipqaservices.dto.ImSetupListResponseDTO;
 import com.tiptech.tipqaservices.dto.SaveImSetupRequestDTO;
 import com.tiptech.tipqaservices.service.TemperatureControlledMaterialService;
@@ -45,6 +48,36 @@ public class TemperatureControlledMaterialController {
             }
         } catch (Exception e) {
             response = new SaveImSetupRequestDTO();
+            logger.error(e.getMessage(), e);
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "tcm/getInventoryRecordForTransactionOut", method = RequestMethod.PUT)
+    public GetInventoryRecordForTransactionOutResponseDTO getInventoryRecordForTransactionOut(@RequestBody GetInventoryRecordForTransactionOutRequestDTO req) {
+        GetInventoryRecordForTransactionOutResponseDTO response = null;
+        try {
+            if(req != null && req.validate()) {
+                response = temperatureControlledMaterialService.getInventoryRecordForTransactionOut(req);
+            }
+        } catch (Exception e) {
+            response = new GetInventoryRecordForTransactionOutResponseDTO();
+            logger.error(e.getMessage(), e);
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "tcm/saveTcmTransactionOutRecord", method = RequestMethod.PUT)
+    public BaseDTO saveTcmTransactionOutRecord(@RequestBody GetInventoryRecordForTransactionOutResponseDTO req) {
+        BaseDTO response = null;
+        try {
+            if(req != null && req.validate()) {
+                response = temperatureControlledMaterialService.saveTcmTransactionOutRecord(req);
+            }
+        } catch (Exception e) {
+            response = new BaseDTO();
             logger.error(e.getMessage(), e);
             response.setMessage(e.getMessage());
         }
