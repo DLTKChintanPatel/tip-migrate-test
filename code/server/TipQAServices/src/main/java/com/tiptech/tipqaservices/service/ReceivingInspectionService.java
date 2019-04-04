@@ -1,4 +1,4 @@
-// LINT_TAG E025070D5D01F83247F1AFC4EE47125AD70128DCACB1462131E02B6F264CD1E4
+// LINT_TAG 4BDA4F66708BF926371B2B37701733FB3BF8C02C8963C7882811FB46FB1366EB
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -58,6 +58,7 @@ import com.tiptech.tipqadatamodel.domain.RiSampLevel;
 import com.tiptech.tipqadatamodel.domain.RiSetup;
 import com.tiptech.tipqadatamodel.domain.RiSkipLotTmpl;
 import com.tiptech.tipqadatamodel.domain.RiTransact;
+import com.tiptech.tipqadatamodel.domain.RiTransactHist;
 import com.tiptech.tipqadatamodel.domain.SrReceiver;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import com.tiptech.tipqadatamodel.domain.facade.MemoTextIntfc;
@@ -92,6 +93,7 @@ import com.tiptech.tipqadatamodel.dto.RiSpecCriteriaRequestDTO;
 import com.tiptech.tipqadatamodel.dto.RiSpecificCriteriaHistoryRequestDTO;
 import com.tiptech.tipqadatamodel.dto.RiToolUsageDTO;
 import com.tiptech.tipqadatamodel.dto.RiTransactDTO;
+import com.tiptech.tipqadatamodel.dto.RiTransactHistListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.SaveMultipleRiSpecCritRequestDTO;
 import com.tiptech.tipqadatamodel.dto.ValidateRiSpecCritRequestDTO;
 import com.tiptech.tipqadatamodel.enums.RecordStatus;
@@ -180,6 +182,7 @@ import com.tiptech.tipqaservices.dto.RiMasterResponseDTO;
 import com.tiptech.tipqaservices.dto.RiMasterSaveRequestDTO;
 import com.tiptech.tipqaservices.dto.RiRecordAuditListRequestDTO;
 import com.tiptech.tipqaservices.dto.RiSkipLotRequestDTO;
+import com.tiptech.tipqaservices.dto.RiTransactHistListRequestDTO;
 import com.tiptech.tipqaservices.dto.RiTransactUpdateRequestDTO;
 import com.tiptech.tipqaservices.dto.RiTransactUpdateResponseDTO;
 import com.tiptech.tipqaservices.dto.SrReceiverUpdateResponseDTO;
@@ -4530,6 +4533,16 @@ public class ReceivingInspectionService {
         response.setAuditList(auditList);
         return response;
     }
+    
+    @Transactional
+    public RiTransactHistListResponseDTO getRiTransactHistList(RiTransactHistListRequestDTO req) throws Exception {
+        RiTransactHistListResponseDTO response = new RiTransactHistListResponseDTO();
+        Session session = sessionFactory.getCurrentSession();
+        List<RiTransactHist> histList = receivingDAO.getRiTransactHistList(session, req.getBusinessUnit(), req.getReceiverNum());
+        response.setHistList(histList);
+        return response;
+    }
+
 
     @Transactional
     public RIIdentificationRecordDTO reverseRiRecord(RIIdentificationRequestDTO req) throws Exception {
