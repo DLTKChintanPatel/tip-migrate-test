@@ -119,7 +119,7 @@ class inventoryController extends InventoryMasterController {
     getNextContainerVal() {
         this.dataService.getMaxContainerVal(this.userData.businessUnit)
             .then(data => {
-                this.record.container = parseInt(data.data) + 1;
+                this.record.container = parseInt(data.maxContainerValue) + 1;
             })
             .catch(() => {
                 this.record.container = 1;
@@ -297,8 +297,8 @@ class inventoryController extends InventoryMasterController {
 
                 this.dataService.validatePoData(poValidationParam)
                     .then(data => {
-                        if (data.data === true) {
-                            resolve({data: data.data});
+                        if (data.validData === true) {
+                            resolve({data: true});
                         } else {
                             let warningMessage = this.vari[0].PO_VALIDATION_MESSAGE;
                             resolve({warningMessage: warningMessage, data: false, focusElement: '#poNumberInput'})
