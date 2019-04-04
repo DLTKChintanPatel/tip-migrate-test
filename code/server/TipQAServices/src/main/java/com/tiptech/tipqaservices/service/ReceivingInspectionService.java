@@ -1,4 +1,4 @@
-// LINT_TAG 4BDA4F66708BF926371B2B37701733FB3BF8C02C8963C7882811FB46FB1366EB
+// LINT_TAG C6AED0314CBFC459B439B4CBDBA3A59C1B9F233C3972EB83F4760C6A0C4E3288
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -1830,6 +1830,7 @@ public class ReceivingInspectionService {
                         critRec.setNumCritType(numRes.getCritType());
                         critRec.setCritDesc(dto.getCritDesc());
                         critRec.setNumResultSn(numRes.getNumResultSn());
+                        critRec.setInstMtsn(dto.getInstMtsn());
 
                         recList.add(critRec);
                     }   
