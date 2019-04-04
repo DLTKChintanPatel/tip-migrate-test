@@ -4,6 +4,7 @@ import com.tiptech.tipqadatamodel.aspect.Loggable;
 import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
 import com.tiptech.tipqadatamodel.dto.ResponseDTO;
 import com.tiptech.tipqadatamodel.dto.TCMInventoryStatusDTO;
+import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqaservices.error.ResourceNotFoundError;
 import com.tiptech.tipqaservices.error.UnsupportedBusinessUnitError;
 import com.tiptech.tipqaservices.service.TCMCodeMaintenanceService;
@@ -135,12 +136,18 @@ public class TCMInventoryStatusController {
 
     @ResponseStatus(HttpStatus.BAD_REQUEST)
     @ExceptionHandler(MethodArgumentNotValidException.class)
-    public List<String> handleValidationExceptions(MethodArgumentNotValidException e) {
+    public ResponseDTO handleValidationExceptions(MethodArgumentNotValidException e) {
         List<String> errors = new ArrayList<>();
         e.getBindingResult().getAllErrors().forEach((e1) -> {
             String errorMessage = e1.getDefaultMessage();
             errors.add(errorMessage);
         });
-        return errors;
+
+        ResponseDTO dto = new ResponseDTO<List<String>>();
+
+        dto.setMessage(e.getMessage());
+        dto.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        dto.setData(errors);
+        return dto;
     }
 }
