@@ -9605,4 +9605,4 @@ BUYOFF_NC_LINE = Buyoff NC Line
 ASSET_USAGE = Asset Usage
 TOOL_CRITERIA = Tool Criteria
 RECEIVING_INSPECTION_IDENTIFICATION_AUDIT_TRAIL = Receiving Inspection Identification Audit Trail
-RECEIVING_INSPECTION_TRANSACTIONS_AUDIT_TRAIL = Receiving Inspection Transactions Audit Trial
+RECEIVING_INSPECTION_TRANSACTIONS_AUDIT_TRAIL = Receiving Inspection Transactions Audit TrialNO_ASSET_TYPES_FOR_SEC_GRPS = There are no Asset Types associated to your security groups. If access is required please contact your system administrator.
