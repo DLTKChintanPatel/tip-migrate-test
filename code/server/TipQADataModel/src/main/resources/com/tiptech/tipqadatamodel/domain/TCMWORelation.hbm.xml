@@ -41,5 +41,9 @@
             <column name="JOB_DATE">
             </column>
         </property>
+        <property name="active" type="boolean">
+            <column name="R_STATUS">
+            </column>
+        </property>
     </class>
 </hibernate-mapping>

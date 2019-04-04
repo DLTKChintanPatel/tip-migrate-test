@@ -1,15 +1,20 @@
 package com.tiptech.tipqadatamodel.dto;
 
 import com.fasterxml.jackson.annotation.JsonProperty;
+import com.fasterxml.jackson.core.JsonParser;
+import com.fasterxml.jackson.databind.DeserializationContext;
+import com.fasterxml.jackson.databind.JsonDeserializer;
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
+import com.fasterxml.jackson.databind.annotation.JsonSerialize;
 import com.tiptech.tipqadatamodel.domain.TCMAllocationStatus;
-import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
+import com.tiptech.tipqadatamodel.util.UnixDateDeserializer;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
 
 import javax.validation.constraints.NotBlank;
 import javax.validation.constraints.Size;
+import java.io.IOException;
 import java.util.Date;
 
 
@@ -40,7 +45,7 @@ public class TCMAllocationStatusDTO {
     private String author;
 
     @JsonProperty(value = "revisedAt")
-    @JsonDeserialize(using = JsonDateDeserializer.class)
+    @JsonDeserialize(using = UnixDateDeserializer.class)
     private Date authoredAt;
 
     @JsonProperty(value = "rStatus")

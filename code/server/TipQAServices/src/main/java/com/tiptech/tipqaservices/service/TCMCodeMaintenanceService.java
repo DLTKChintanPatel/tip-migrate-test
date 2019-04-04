@@ -201,6 +201,10 @@ public class TCMCodeMaintenanceService {
     public ResponseDTO patch(TCMAllocationStatusDTO dto) {
         TCMAllocationStatus e = allocationStatusDAO.getByPk(dto.getId());
 
+        if (e == null) {
+            throw new ResourceNotFoundError("The target resource was not found");
+        }
+
         List<String> g = unitService.getBusinessUnitList(
                 userInfo.getBusinessUnit()
         );
@@ -243,8 +247,8 @@ public class TCMCodeMaintenanceService {
     public ResponseDTO patch(TCMInventoryStatusDTO dto) {
         TCMInventoryStatus e = inventoryStatusDAO.getByPk(dto.getId());
 
-        if (e.getAuthor().equals("")) {
-            throw new ResourceNotFoundError("Resource not found: " + TCMInventoryStatus.class + ":"+ dto.getId());
+        if (e == null) {
+            throw new ResourceNotFoundError("The target resource was not found");
         }
 
         List<String> g = unitService.getBusinessUnitList(

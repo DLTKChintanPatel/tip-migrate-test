@@ -1,7 +1,9 @@
 package com.tiptech.tipqadatamodel.dto;
 
 import com.fasterxml.jackson.annotation.JsonProperty;
+import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.tiptech.tipqadatamodel.domain.TCMInventoryStatus;
+import com.tiptech.tipqadatamodel.util.UnixDateDeserializer;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
@@ -37,6 +39,7 @@ public class TCMInventoryStatusDTO {
     private String author;
 
     @JsonProperty(value = "revisedAt")
+    @JsonDeserialize(using = UnixDateDeserializer.class)
     private Date authoredAt;
 
     private String preventCheckIn;
