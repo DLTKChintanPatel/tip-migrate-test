@@ -22,7 +22,6 @@ import java.util.stream.Collectors;
 @Scope(value = "singleton")
 @SuppressWarnings("Duplicates")
 public class TCMCodeMaintenanceService {
-    private final static Logger logger = LogManager.getLogger(TCMCodeMaintenanceService.class);
     private final UserInfo userInfo;
     private final TCMAllocationStatusDAO allocationStatusDAO;
     private final TCMInventoryStatusDAO inventoryStatusDAO;
@@ -167,7 +166,7 @@ public class TCMCodeMaintenanceService {
             e.setBusinessUnit(dto.getBusinessUnit());
         }
 
-        e.setInventoryStatus(dto.getInventoryStatus());
+        e.setStatus(dto.getStatus());
 
         if (!dto.getActive().isEmpty()) {
             e.setActive("A".equals(dto.getActive()));
@@ -266,7 +265,7 @@ public class TCMCodeMaintenanceService {
             e.setBusinessUnit(dto.getBusinessUnit());
         }
 
-        e.setInventoryStatus(dto.getInventoryStatus());
+        e.setStatus(dto.getStatus());
 
         if (!dto.getActive().isEmpty()) {
             e.setActive("A".equals(dto.getActive()));

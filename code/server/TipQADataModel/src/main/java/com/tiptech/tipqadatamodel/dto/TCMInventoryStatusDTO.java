@@ -31,7 +31,7 @@ public class TCMInventoryStatusDTO {
     @NotBlank(message = "businessUnit is required")
     private String businessUnit;
 
-    private String inventoryStatus;
+    private String status;
 
     @JsonProperty(value = "revisedBy")
     private String author;
@@ -52,7 +52,7 @@ public class TCMInventoryStatusDTO {
         setTitle(e.getTitle());
         setDescription(e.getDescription());
         setBusinessUnit(e.getBusinessUnit());
-        setInventoryStatus(e.getInventoryStatus());
+        setStatus(e.getStatus());
         setAuthor(e.getAuthor());
         setAuthoredAt(e.getAuthoredAt());
         setPreventCheckIn(e.isPreventCheckIn() ? "T" : "F");
