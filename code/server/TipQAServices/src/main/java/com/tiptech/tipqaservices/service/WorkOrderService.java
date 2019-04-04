@@ -314,10 +314,7 @@ public class WorkOrderService {
 
     public GetGSerialAssignRecordsResponseDTO getGSerialAssignRecords(GetGSerialAssignRecordsRequestDTO request) {
         GetGSerialAssignRecordsResponseDTO response = new GetGSerialAssignRecordsResponseDTO();
-
-        List<String> businessUnitList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
-
-        List<GSerialAssign> gSerialAssignList = gSerialAssignDAO.getGSerialAssignRecords(request.getWorkOrder(), businessUnitList);
+        List<GSerialAssign> gSerialAssignList = gSerialAssignDAO.getGSerialAssignRecords(request.getWorkOrder(), request.getBusinessUnit());
         List<String> gSerialUnassigned = gSerialAssignDAO.getGSerialUnassigned(request.getWorkOrder(), request.getBusinessUnit(), request.getOperation(), request.getStepOrder(), request.getSubStepOrder(), request.getControlMfg());
 
         boolean serializedWorkOrder = (!gSerialAssignList.isEmpty() || !gSerialUnassigned.isEmpty());
