@@ -1,4 +1,4 @@
-// LINT_TAG B770461F64327C9EFCB8445B1BCC8F223E84FA04919C68306D252F117221AFDC
+// LINT_TAG C48AE8CFCBD5966A131511CDB2948E73057976D44AD71D3A941AAFF18FDF93B6
 'use strict';
 import $log from 'hlog';
 import RiMaintenanceController from '../riMaintenance.controller'
@@ -28,8 +28,10 @@ import { openCustomerFindForm } from '../../common/customerFindForm/customerFind
 import { openAlternatePartFindForm } from '../../common/alternatePartFindForm/alternatePartfindForm.controller';
 import { openPartGroupFindForm } from '../../common/partGroupFindForm/partGroupFindForm.controller';
 
-import {openRISerialNumberModal} from '../../receivingInspection/receivingInspectionModals/RISerialNumber/RISerialNumber.controller';
-import {openRITraceabilityModal} from '../../receivingInspection/receivingInspectionModals/RITraceability/RITraceability.controller';
+import { openRISerialNumberModal } from '../../receivingInspection/receivingInspectionModals/RISerialNumber/RISerialNumber.controller';
+import { openRITraceabilityModal } from '../../receivingInspection/receivingInspectionModals/RITraceability/RITraceability.controller';
+import { openRiAuditTrailModal } from '../../receivingInspection/receivingInspectionModals/RiAuditTrail/RiAuditTrail.controller';
+
 class RiMaintenanceIdentificationController extends RiMaintenanceController {
     constructor(riMaintenanceIdentificationService, dataService, $state, riMaintenanceDomain, $stateParams, $q, $scope, $location, $timeout, riMaintenanceService, messageDialogBoxService, riParametersDomain) {
         super("riMaintenanceIdentification", riMaintenanceIdentificationService, dataService, $state, riMaintenanceDomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService);
@@ -2266,6 +2268,17 @@ class RiMaintenanceIdentificationController extends RiMaintenanceController {
                 $("#" + parentId).css("width", "100%").css("width", "-=240px");
             }
         })
+    }
+    
+    viewAuditTrail() {
+        if(this.domain.modifiedRiIdentRec.riRecord && !this.domain.recordNew) {
+            let params = {
+                risn: this.domain.modifiedRiIdentRec.riRecord.risn,
+                receiverNum: this.domain.modifiedRiIdentRec.riRecord.receiverNum,
+                businessUnit: this.domain.modifiedRiIdentRec.riRecord.businessUnit
+            };
+            openRiAuditTrailModal(params);
+        }
     }
 }
 

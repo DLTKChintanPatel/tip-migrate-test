@@ -1,4 +1,4 @@
-// LINT_TAG 188AE031CDEC684E930055C8617144A173F04BA9C1287155DA456473EF8C5B60
+// LINT_TAG D2B6E9DFE2EDC578AFD41B2859EE48B14DB8C659829D00F2033193F4AF6CE338
 'use strict';
 
 class Enums {
@@ -993,6 +993,10 @@ class Enums {
         // RI Identification Audit constants
         this.RI_IDENT_AUDIT_GRID_CONTAINER = "riIdentAuditGridContainer";
         this.RI_IDENT_AUDIT_GENERIC_NAME = "riIdentAuditGenericName";
+
+        // RI Transaction Audit constants
+        this.RI_TRANSACT_AUDIT_GRID_CONTAINER = "riTransactAuditGridContainer";
+        this.RI_TRANSACT_AUDIT_GENERIC_NAME = "riTransactAuditGenericName";
     }
 }
 

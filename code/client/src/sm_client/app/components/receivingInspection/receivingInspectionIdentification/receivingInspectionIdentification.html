@@ -77,30 +77,6 @@
 </div>
 
 <!-- Modal dialogs-->
-<div class="modal" id="auditTrail" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
-    <div class="modal-dialog" role="document" style="margin-top: 40px; width: 80%; height: 700px;">
-        <div class="modal-content">
-            <div class="modal-header text-center">
-                <div class="center-text">
-                    <h5 class="modal-title " ng-attr-title="{{vm.vari[0].AUDIT_TRAIL}}">
-                        {{vm.vari[0].AUDIT_TRAIL}}
-                    </h5>
-                </div>
-                <div class="pull-right">
-                    <button type="button" class="btn btn-primary" data-dismiss="modal" ng-attr-title="{{vm.vari[0].OK }}">
-                        {{ vm.vari[0].OK }}
-                    </button>
-                </div>
-            </div>
-            <div class="modal-body">
-                <div class="row">
-                    <tipgrid gridcontainer="vm.riIdentAuditGridContainer" gridconfig="vm.riIdentAuditGridConfig" results="vm.riIdentAuditGridData" lang="vm.vari[0]" pagescope="vm"></tipgrid>
-                </div>
-            </div>
-        </div>
-    </div>
-</div>
-
 <tippartcriticalityfindform lang="vm.vari[0]" pagescope="vm"></tippartcriticalityfindform>
 <tiplocationfindform lang="vm.vari[0]" pagescope="vm"></tiplocationfindform>
 <tipwarehousefindform lang="vm.vari[0]" pagescope="vm"></tipwarehousefindform>
@@ -112,6 +88,7 @@
 <riserialnumbermodal parentscope="vm" saveevent="updateSerialList" confirmModalYesEvent="reinspectRecord"
     confirmModalNoEvent="" warningModalOkEvent="reinspectRecord"></riserialnumbermodal>
 <ritraceabilitymodal parentscope="vm" saveevent="updateTransactList" ></ritraceabilitymodal>
+<riaudittrailmodal lang="vm.vari[0]" parentscope="vm"></riaudittrailmodal>
 
 <!-- Data segment find form -->
 <tipdatasegmentfindform lang='vm.vari[0]' pagescope='vm'></tipdatasegmentfindform>
