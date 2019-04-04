@@ -1,4 +1,4 @@
-// LINT_TAG 155F1D952AB8273D48A71D81AC5CCD080413684DD4B38339CB906B402EB98F2D
+// LINT_TAG 39A24D7C5B0D964A6A2FB3AF1431B5E060CFC0878181A7406328AF0051A2D145
 'use strict';
 import ComponentController from '../../components.controller';
 
@@ -37,7 +37,7 @@ class ImSetupController extends ComponentController {
             } else {
                 this.domain.revisionHistoryData = data.imSetupList ? data.imSetupList : [];
                 this.domain.revisionHistoryData = this.domain.revisionHistoryData.map(row => {
-                    row.reqToolNum = row.reqToolNum == 'T' ? true: false;
+                    row.reqToolNum = row.reqToolNum == 'F' ? false: true;
                     row.allowShelfLifeExpirationEntry = row.allowShelfLifeExpirationEntry == 'T' ? true: false;
                     return row;
                 });

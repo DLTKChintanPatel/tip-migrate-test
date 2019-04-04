@@ -1,4 +1,4 @@
-// LINT_TAG BD6CA1CD3589FF7C86F3707EBFE38B8C196AA35A1141060E2D2EE662C2E75932
+// LINT_TAG AC18E554C095F12029EBEB1317CA19EF81BAF2DE1D8F6779D95DC6D9AC351609
 'use strict';
 import $log from 'hlog';
 
@@ -22,7 +22,7 @@ class ImSetupDomain {
         return {
             toolNumValidate: 'N',
             locateCodeValidate: 'N',
-            reqToolNum: false,
+            reqToolNum: true,
             allowShelfLifeExpirationEntry: false,
         };
     }
