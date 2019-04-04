@@ -28,8 +28,7 @@ class inventoryController extends InventoryMasterController {
             self.record.revision = 1;
         } else {
             self.record = angular.copy(this.domain.currentSelectedIM);
-            self.record.dateOfInventory = new Date(self.record.dateOfInventory);
-            self.record.dateRevised = new Date(self.record.dateRevised);
+            self.formatForUi(self.record);
             self.getMemoText();
         }
 
@@ -42,8 +41,7 @@ class inventoryController extends InventoryMasterController {
                 self.record.revision = 1;
             } else {
                 self.record = angular.copy(this.domain.currentSelectedIM);
-                self.record.dateOfInventory = new Date(self.record.dateOfInventory);
-                self.record.dateRevised = new Date(self.record.dateRevised);
+                self.formatForUi(self.record);
                 self.getMemoText();
             }
         });
@@ -60,6 +58,7 @@ class inventoryController extends InventoryMasterController {
             self.saveData();
         });
 
+        this.setAttachmentConfig();
     }
 
     getMemoText() {
@@ -78,6 +77,7 @@ class inventoryController extends InventoryMasterController {
                         angular.element('#warningMess').modal('show');
                     } else {
                         this.memoText = data.data.memoHtml;
+                        this.prevMemoText = data.data.memoHtml;
                     }
                 });
         }
@@ -88,6 +88,7 @@ class inventoryController extends InventoryMasterController {
 
     getAdditionalPartData() {
         const self = this;
+        self.dataChanged();
         const params = {
             partNumber: self.record.partNumber,
             businessUnit: self.userData.businessUnit,
@@ -101,9 +102,12 @@ class inventoryController extends InventoryMasterController {
                 self.record.supplierName = data.data.supplierName;
                 self.record.shelfLife = data.data.shelfLife;
                 self.record.msdsNumber = data.data.msdsNumber;
+                self.record.roomLifeMinutes = data.data.roomLifeMinutes;
+                self.record.requalificationLimit = data.data.requalificationLimit;
+                self.record.shelfLifeWarningDays = data.data.shelfLifeWarningDays;
             });
-        
-        self.record.shelfLifeExpirationDate = new Date(moment().add(self.record.shelfLife, 'd'));
+
+        self.formatForUi(self.record);
         self.domain.currentSelectedIM.shelfLifeExpirationDate = self.record.shelfLifeExpirationDate;
     }
 
@@ -113,9 +117,12 @@ class inventoryController extends InventoryMasterController {
     }
 
     getNextContainerVal() {
-        this.dataService.getMaxContainerVal()
+        this.dataService.getMaxContainerVal(this.userData.businessUnit)
             .then(data => {
-                this.record.container = data.data + 1;
+                this.record.container = parseInt(data.data) + 1;
+            })
+            .catch(() => {
+                this.record.container = 1;
             });
     }
 
@@ -142,7 +149,7 @@ class inventoryController extends InventoryMasterController {
 
     memoEdit() {
         this.memoEdited = true;
-        this.dataModified();
+        this.dataChanged();
     }
 
     saveData() {
@@ -155,8 +162,8 @@ class inventoryController extends InventoryMasterController {
                 rStatus: this.domain.newRecord ? 'A' : this.record.rStatus,
             },
             businessUnit: this.userData.businessUnit,
-            // commentUpdated: this.prevMemoText == this.memoText ? false : true,   
-            // commentText: this.memoText,
+            commentUpdated: this.prevMemoText == this.memoText ? false : true,
+            commentText: this.memoText,
             isNew: this.domain.newRecord
         };
 
@@ -175,6 +182,7 @@ class inventoryController extends InventoryMasterController {
                             self.messageDialogBoxService.show(warningMessage, self.enums.MESSAGE_DIALOG_BOX.OK);
                             angular.element('#containerInput').focus();
                         } else if (data.data.inventory) {
+                            data.data.inventory = Object.assign(data.data.inventory, self.record);
                             self.domain.currentSelectedIM = data.data.inventory;
                             let index = self.domain.currentInventoryMasterListGridResults.findIndex(item => item.inventoryItemNumber == self.domain.currentSelectedIM.inventoryItemNumber);
                             if (self.domain.addCol.showLine.val) {
@@ -193,6 +201,7 @@ class inventoryController extends InventoryMasterController {
                             }
                             self.clearFlags();
                             self.record = angular.copy(self.domain.currentSelectedIM);
+                            self.formatForUi(self.record);
                         }
                     })
                 } else {
@@ -202,6 +211,11 @@ class inventoryController extends InventoryMasterController {
                 }
             });
 
+    }
+
+    showShelfWarningMessage() {
+        const self = this;
+        return moment(self.record.shelfLifeExpirationDate).isBefore(moment().add(self.record.shelfLifeWarningDays, 'd')) && self.record.shelfLifeWarningDays;
     }
 
     formateBeforeSaving(params) {
@@ -218,6 +232,48 @@ class inventoryController extends InventoryMasterController {
         if (self.domain.newRecord) {
             params.inventory.dateOfInventory = self.dateToFrmtDate(new Date());
             params.inventory.shelfLifeExpirationDate = self.dateToFrmtDate(new Date(moment().add(self.record.shelfLife, 'd')));
+        }
+
+        if (typeof params.inventory.dateOfInventory === 'object') {
+            params.inventory.dateOfInventory = self.dateToFrmtDate(params.inventory.dateOfInventory);
+        }
+
+        if (typeof params.inventory.dateRevised === 'object') {
+            params.inventory.dateRevised = self.dateToFrmtDate(params.inventory.dateRevised);
+        }
+
+        if (typeof params.inventory.shelfLifeExpirationDate === 'object') {
+            params.inventory.shelfLifeExpirationDate = self.dateToFrmtDate(params.inventory.shelfLifeExpirationDate);
+        }
+
+        if (typeof params.inventory.dateReceiverCompleted === 'object') {
+            params.inventory.dateReceiverCompleted = self.dateToFrmtDate(params.inventory.dateReceiverCompleted);
+        }
+    }
+
+    formatForUi(record) {
+        if (record.shelfLifeWarningDays) {
+            record.shelfLifeWarningHours = record.shelfLifeWarningDays * 24;
+        }
+
+        if (record.roomLifeMinutes) {
+            record.roomLifeHours = record.roomLifeMinutes / 60;
+        }
+
+        if (typeof record.dateOfInventory === 'string') {
+            record.dateOfInventory = new Date(record.dateOfInventory);
+        }
+
+        if (typeof record.dateRevised === 'string') {
+            record.dateRevised = new Date(record.dateRevised);
+        }
+
+        if (typeof record.shelfLifeExpirationDate === 'string') {
+            record.shelfLifeExpirationDate = new Date(record.shelfLifeExpirationDate);
+        }
+
+        if (typeof record.dateReceiverCompleted === 'string') {
+            record.dateReceiverCompleted = new Date(record.dateReceiverCompleted);
         }
     }
 
@@ -264,9 +320,8 @@ class inventoryController extends InventoryMasterController {
     assetNumberFindFormGridClickOK(selectedRows) {
         const self = this;
         if (selectedRows && selectedRows[0].toolNum) {
-            self.record.assetNumber = selectedRows[0].toolNum;
+            self.record.toolNum = selectedRows[0].toolNum;
         }
-
         angular.element('#assetNumberQuery').modal('hide');
     }
 

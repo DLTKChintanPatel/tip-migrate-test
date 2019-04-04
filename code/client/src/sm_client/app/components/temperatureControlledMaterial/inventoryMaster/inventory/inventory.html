@@ -1,4 +1,7 @@
 <div class="container">
+    <div ng-show="vm.showShelfWarningMessage()">
+        <strong style="color: blue">WARNING: Material will expire in less than {{vm.record.shelfLifeWarningHours}} Hours!!</strong>
+    </div>
     <div class="row">
         <div class="col-xs-4">
             <div class="row">
@@ -31,7 +34,7 @@
                 <label>{{vm.vari[0].STORAGE_LOCATION}}</label>
             </div>
             <div class="row">
-                <input ng-change="vm.dataChanged()" class="form-control" type="text" ng-model="vm.record.assetNumber"
+                <input ng-change="vm.dataChanged()" class="form-control" type="text" ng-model="vm.record.toolNum"
                        style="width:80%"><span
                 ng-click="vm.openAssetNumberFindForm()"
                 style="pointer-events: auto;cursor:pointer;left: calc(100% - 110px); line-height: 85px"
@@ -188,7 +191,7 @@
                 <label>{{vm.vari[0].ROOM_LIFE_HOURS}}</label>
             </div>
             <div class="row">
-                <input class="form-control" ng-disabled="true" type="number" ng-model="vm.record.unused"
+                <input class="form-control" ng-disabled="true" type="number" ng-model="vm.record.roomLifeHours"
                        style="width:80%">
             </div>
         </div>
@@ -199,7 +202,7 @@
                 <label>{{vm.vari[0].REQUALIFICATION_LIMIT}}</label>
             </div>
             <div class="row">
-                <input class="form-control" ng-disabled="!vm.domain.newRecord" type="number"
+                <input class="form-control" ng-disabled="true" ng-disabled="!vm.domain.newRecord" type="number"
                        ng-model="vm.record.requalificationLimit" style="width:80%">
             </div>
         </div>
@@ -208,7 +211,7 @@
                 <label>{{vm.vari[0].MOISTURE_SENSITIVITY_LEVEL}}</label>
             </div>
             <div class="row">
-                <input class="form-control" ng-disabled="true" type="number" ng-model="vm.record.unused"
+                <input class="form-control" ng-disabled="true" type="string" ng-model="vm.record.mslLevel"
                        style="width:80%">
             </div>
         </div>
@@ -217,7 +220,7 @@
                 <label>{{vm.vari[0].MSDS_NUMBER}}</label>
             </div>
             <div class="row">
-                <input class="form-control" ng-disabled="true" type="number" ng-model="vm.record.msdsNumber"
+                <input class="form-control" ng-disabled="true" type="string" ng-model="vm.record.msdsNumber"
                        style="width:80%">
             </div>
         </div>
@@ -239,7 +242,8 @@
                 <label>{{vm.vari[0].REMAINING_ROOM_MINUTES}}</label>
             </div>
             <div class="row">
-                <input class="form-control" type="number" ng-model="vm.record.unused" style="width:80%">
+                <input class="form-control" ng-disabled="true" type="number" ng-model="vm.record.roomLifeMinutes"
+                       style="width:80%">
             </div>
         </div>
         <div class="col-xs-4">
@@ -268,7 +272,7 @@
                 <label>{{vm.vari[0].DATE_RECEIVER_COMPLETED}}</label>
             </div>
             <div class="row">
-                <input class="form-control" ng-disabled="true" type="date" ng-model="vm.record.unused"
+                <input class="form-control" ng-disabled="true" type="date" ng-model="vm.record.dateReceiverCompleted"
                        style="width:80%">
             </div>
         </div>

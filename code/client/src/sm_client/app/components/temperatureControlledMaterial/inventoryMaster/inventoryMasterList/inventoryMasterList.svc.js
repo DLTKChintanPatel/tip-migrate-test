@@ -25,13 +25,23 @@ class inventoryMasterListService {
             },
             {
                 alignment: 'center',
-                dataField: 'assetNumber',
+                dataField: 'toolNum',
                 caption: lang.STORAGE_LOCATION
             },
             {
                 alignment: 'center',
                 dataField: 'poNumber',
                 caption: lang.PO_NUMBER
+            },
+            {
+                alignment: 'center',
+                dataField: 'poReleaseNum',
+                caption: lang.PO_RELEASE_NUMBER
+            },
+            {
+                alignment: 'center',
+                dataField: 'poLine',
+                caption: lang.PO_LINE_NUMBER
             },
             {
                 alignment: 'center',
@@ -75,6 +85,11 @@ class inventoryMasterListService {
             },
             {
                 alignment: 'center',
+                dataField: 'mslLevel',
+                caption: lang.MOISTURE_SENSITIVITY_LEVEL
+            },
+            {
+                alignment: 'center',
                 dataField: 'shelfLife',
                 caption: lang.SHELF_LIFE
             },
@@ -95,8 +110,18 @@ class inventoryMasterListService {
             },
             {
                 alignment: 'center',
+                dataField: 'remainingRoomMinutes',
+                caption: lang.REMAINING_ROOM_MINUTES
+            },
+            {
+                alignment: 'center',
                 dataField: 'receiverNumber',
                 caption: lang.RECEIVER_NUMBER
+            },
+            {
+                alignment: 'center',
+                dataField: 'dateReceiverCompleted',
+                caption: lang.DATE_RECEIVER_COMPLETED
             },
             {
                 alignment: 'center',

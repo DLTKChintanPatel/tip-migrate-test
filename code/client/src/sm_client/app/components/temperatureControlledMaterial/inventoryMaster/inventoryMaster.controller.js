@@ -77,7 +77,6 @@ class InventoryMasterController extends ComponentController {
 
     setRecord(record) {
         this.domain.currentSelectedIM = record;
-        this.domain.currentSelectedIM.shelfLifeExpirationDate = new Date(this.domain.currentSelectedIm.shelfLifeExpirationDate);
         this.$scope.$broadcast('INVENTORY_MASTER_RECORD_CHANGED');
     }
 
