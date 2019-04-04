@@ -15,7 +15,7 @@
         <property name="title">
             <column length="20" name="INVENTORY_STATUS" not-null="true"/>
         </property>
-        <property name="inventoryStatus" type="string">
+        <property name="status" type="string">
             <column length="3" name="STATUS" not-null="true"/>
         </property>
         <property name="description" type="string">
