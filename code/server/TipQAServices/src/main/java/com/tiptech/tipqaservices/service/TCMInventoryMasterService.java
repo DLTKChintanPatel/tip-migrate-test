@@ -1,4 +1,4 @@
-// LINT_TAG 258B57CE86AA24E8B6EEFF74E6F9FC34A235920F8DE90350F00B524E1509DFF7
+// LINT_TAG 15C639F343D2F6D544C9CA35DEF660EA98F0106DB88BECDD8400245EF7ABB099
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -41,6 +41,9 @@ public class TCMInventoryMasterService {
     @Autowired
     private UserInfo userInfo;
     
+    @Autowired
+    private MemoService memoService;
+    
     public TCMInventoryListResponseDTO queryTcmInventoryList(QueryRequestDTO req) throws Throwable {
         TCMInventoryListResponseDTO response = new TCMInventoryListResponseDTO();
         List<String> buList = businessUnitService.getBusinessUnitList(userInfo.getBusinessUnit());
@@ -56,7 +59,7 @@ public class TCMInventoryMasterService {
         TCMInventorySaveOrUpdateResponseDTO response = new TCMInventorySaveOrUpdateResponseDTO();
         List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit());
         //List<String> businessUnitList = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
-        TcmInventory inventory = tcmInventoryDAO.getTCMInventory(businessUnitList, req.getInventory().getInventoryItemNumber(), req.getInventory().getrStatus());
+        TcmInventory inventory = tcmInventoryDAO.getTCMInventory(businessUnitList, req.getInventory().getInventoryItemNumber());
         
         if(inventory != null && req.isIsNew()) {
            response.setMessage("DUPLICATE_INVENTORY");
@@ -65,12 +68,13 @@ public class TCMInventoryMasterService {
         } else {
             inventory = req.getInventory();
             
-//            if(req.isCommentUpdated()){
-//                inventory.setTaskPlanMtsn(memoService.saveMemo("G", request.getBusinessUnit(), request.getTaskPlanText(), request.getGTaskCode().getTaskPlanMtsn()));
-//            }
+            if(req.isCommentUpdated()){
+                inventory.setCommentMtsn(memoService.saveMemo("TCM", req.getBusinessUnit(), req.getCommentText(), req.getInventory().getCommentMtsn()));
+            }
             
             inventory.setBusinessUnit(req.getBusinessUnit());
             tcmInventoryDAO.saveOrUpdateInventory(inventory, req.isIsNew());
+            req.getInventory().setCommentMtsn(inventory.getCommentMtsn());
             response.setInventory(req.getInventory());
         }
         

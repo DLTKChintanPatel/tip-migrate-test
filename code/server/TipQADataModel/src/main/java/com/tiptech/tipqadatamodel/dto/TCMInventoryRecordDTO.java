@@ -1,4 +1,4 @@
-// LINT_TAG 76FC9853CAADBB2CD174DAAF369794063E4E32CA20612C0E32CEEE92030AC5
+// LINT_TAG B7E24260368802605BF8CCF7EFEC20CCD979315FC1FA71E99CD45A40F4E278B0
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -20,9 +20,10 @@ import java.util.Date;
 public class TCMInventoryRecordDTO extends BaseDTO {
     private String inventoryItemNumber;
     private String lotCode;
-    private long container;
+    
+    private String container;
     private String inventoryStatus;
-    private String assetNumber;
+    private String toolNum;
     private String poNumber;
     @JsonSerialize(using=JsonDateSerializer.class)
     @JsonDeserialize(using=JsonDateDeserializer.class)
@@ -52,23 +53,31 @@ public class TCMInventoryRecordDTO extends BaseDTO {
     private String supplier;
     private String supplierName;
     private String siteCode;
-    private long releaseNum;
     private long poLine;
     private long shelfLife;
     @JsonSerialize(using=JsonDateSerializer.class)
     @JsonDeserialize(using=JsonDateDeserializer.class)
     private Date shelfLifeExpirationDate;
     private String msdsNumber;
+    private long poReleaseNum;
+    private long remainingRoomMinutes;
+    @JsonSerialize(using=JsonDateSerializer.class)
+    @JsonDeserialize(using=JsonDateDeserializer.class)
+    private Date dateReceiverCompleted;
+    private String mslLevel;
+    private long shelfLifeWarningDays;
+    private long roomLifeMinutes;
+    private long roomLifeWarningMinutes;
     
     public TCMInventoryRecordDTO() {
     }
 
-    public TCMInventoryRecordDTO(String inventoryItemNumber, String lotCode, long container, String inventoryStatus, String assetNumber, String poNumber, Date dateOfInventory, String receivedBy, long requalificationLimit, long requalificationPerformed, long commentMtsn, long revision, String revisedBy, Date dateRevised, String receiverDisposition, String certificateNumber, String preReleaseNumber, String rStatus, String businessUnit, long tcmInventoryPk, String partNumber, String partBuyer, String partPlanner, String partDesc, String inspectedBy, String receiverNumber, String supplier, String siteCode, long releaseNum, long poLine, long shelfLife, Date shelfLifeExpirationDate, String msdsNumber) {
+    public TCMInventoryRecordDTO(String inventoryItemNumber, String lotCode, String container, String inventoryStatus, String toolNum, String poNumber, Date dateOfInventory, String receivedBy, long requalificationLimit, long requalificationPerformed, long commentMtsn, long revision, String revisedBy, Date dateRevised, String receiverDisposition, String certificateNumber, String preReleaseNumber, String rStatus, String businessUnit, long tcmInventoryPk, String partNumber, String partBuyer, String partPlanner, String partDesc, String inspectedBy, String receiverNumber, String supplier, String siteCode, long poLine, long shelfLife, Date shelfLifeExpirationDate, String msdsNumber, long poReleaseNum, Date dateReceiverCompleted, long remainingRoomMinutes, String mslLevel, long shelfLifeWarningDays, long roomLifeMinutes, long roomLifeWarningMinutes) {
         this.inventoryItemNumber = inventoryItemNumber;
         this.lotCode = lotCode;
         this.container = container;
         this.inventoryStatus = inventoryStatus;
-        this.assetNumber = assetNumber;
+        this.toolNum = toolNum;
         this.poNumber = poNumber;
         this.dateOfInventory = dateOfInventory;
         this.receivedBy = receivedBy;
@@ -92,11 +101,17 @@ public class TCMInventoryRecordDTO extends BaseDTO {
         this.receiverNumber = receiverNumber;
         this.supplier = supplier;
         this.siteCode = siteCode;
-        this.releaseNum = releaseNum;
         this.poLine = poLine;
         this.shelfLife = shelfLife;
         this.shelfLifeExpirationDate = shelfLifeExpirationDate;
         this.msdsNumber = msdsNumber;
+        this.poReleaseNum = poReleaseNum;
+        this.remainingRoomMinutes = remainingRoomMinutes;
+        this.dateReceiverCompleted = dateReceiverCompleted;
+        this.mslLevel = mslLevel;
+        this.shelfLifeWarningDays = shelfLifeWarningDays;
+        this.roomLifeMinutes = roomLifeMinutes;
+        this.roomLifeWarningMinutes = roomLifeWarningMinutes;
     }
 
     public String getInventoryItemNumber() {
@@ -115,11 +130,11 @@ public class TCMInventoryRecordDTO extends BaseDTO {
         this.lotCode = lotCode;
     }
 
-    public long getContainer() {
+    public String getContainer() {
         return container;
     }
 
-    public void setContainer(long container) {
+    public void setContainer(String container) {
         this.container = container;
     }
 
@@ -131,12 +146,12 @@ public class TCMInventoryRecordDTO extends BaseDTO {
         this.inventoryStatus = inventoryStatus;
     }
 
-    public String getAssetNumber() {
-        return assetNumber;
+    public String getToolNum() {
+        return toolNum;
     }
 
-    public void setAssetNumber(String assetNumber) {
-        this.assetNumber = assetNumber;
+    public void setToolNum(String toolNum) {
+        this.toolNum = toolNum;
     }
 
     public String getPoNumber() {
@@ -331,14 +346,6 @@ public class TCMInventoryRecordDTO extends BaseDTO {
         this.siteCode = siteCode;
     }
 
-    public long getReleaseNum() {
-        return releaseNum;
-    }
-
-    public void setReleaseNum(long releaseNum) {
-        this.releaseNum = releaseNum;
-    }
-
     public long getPoLine() {
         return poLine;
     }
@@ -369,5 +376,61 @@ public class TCMInventoryRecordDTO extends BaseDTO {
 
     public void setMsdsNumber(String msdsNumber) {
         this.msdsNumber = msdsNumber;
+    }
+
+    public long getPoReleaseNum() {
+        return poReleaseNum;
+    }
+
+    public void setPoReleaseNum(long poReleaseNum) {
+        this.poReleaseNum = poReleaseNum;
+    }
+
+    public long getRemainingRoomMinutes() {
+        return remainingRoomMinutes;
+    }
+
+    public void setRemainingRoomMinutes(long remainingRoomMinutes) {
+        this.remainingRoomMinutes = remainingRoomMinutes;
+    }
+
+    public Date getDateReceiverCompleted() {
+        return dateReceiverCompleted;
+    }
+
+    public void setDateReceiverCompleted(Date dateReceiverCompleted) {
+        this.dateReceiverCompleted = dateReceiverCompleted;
+    }
+
+    public String getMslLevel() {
+        return mslLevel;
+    }
+
+    public void setMslLevel(String mslLevel) {
+        this.mslLevel = mslLevel;
+    }
+
+    public long getShelfLifeWarningDays() {
+        return shelfLifeWarningDays;
+    }
+
+    public void setShelfLifeWarningDays(long shelfLifeWarningDays) {
+        this.shelfLifeWarningDays = shelfLifeWarningDays;
+    }
+
+    public long getRoomLifeMinutes() {
+        return roomLifeMinutes;
+    }
+
+    public void setRoomLifeMinutes(long roomLifeMinutes) {
+        this.roomLifeMinutes = roomLifeMinutes;
+    }
+
+    public long getRoomLifeWarningMinutes() {
+        return roomLifeWarningMinutes;
+    }
+
+    public void setRoomLifeWarningMinutes(long roomLifeWarningMinutes) {
+        this.roomLifeWarningMinutes = roomLifeWarningMinutes;
     }
 }

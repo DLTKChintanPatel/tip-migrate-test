@@ -19,14 +19,14 @@ and open the template in the editor.
     <property name="lotCode" type="string">
       <column name="LOT_CODE" length="50" not-null="true"/>
     </property>
-    <property name="container" type="long">
-      <column name="CONTAINER" precision="18" scale="0" not-null="true"/>
+    <property name="container" type="string">
+      <column name="CONTAINER" length="50" not-null="true"/>
     </property>
     <property name="inventoryStatus" type="string">
       <column name="INVENTORY_STATUS" length="50"/>
     </property>
-    <property name="assetNumber" type="string">
-      <column name="ASSET_NUMBER" length="50"/>
+    <property name="toolNum" type="string">
+      <column name="TOOL_NUM" length="50"/>
     </property>
     <property name="poNumber" type="string">
       <column name="PO_NUMBER" length="50"/>
@@ -39,9 +39,6 @@ and open the template in the editor.
     </property>
     <property name="receiverNumber" type="string">
       <column name="RECEIVER_NUMBER" length="50"/>
-    </property>
-    <property name="requalificationLimit" type="long">
-      <column name="REQUALIFICATION_LIMIT" precision="18" scale="0"/>
     </property>
     <property name="requalificationPerformed" type="long">
       <column name="REQUALIFICATION_PERFORMED" precision="18" scale="0"/>
@@ -73,14 +70,23 @@ and open the template in the editor.
     <property name="shelfLifeExpirationDate" type="timestamp">
       <column name="SHELF_LIFE_EXPIRATION_DATE" length="8"/>
     </property>
+    <property name="poLine" type="long">
+      <column name="PO_LINE" precision="18" scale="0"/>
+    </property>
+    <property name="poReleaseNum" type="long">
+      <column name="PO_RELEASE_NUM" precision="18" scale="0"/>
+    </property>
+    <property name="dateReceiverCompleted" type="timestamp">
+      <column name="DATE_RECEIVER_COMPLETED" length="8"/>
+    </property>
+    <property name="remainingRoomMinutes" type="java.lang.Long">
+      <column name="REMAINING_ROOM_MINUTES" precision="18" scale="0"/>
+    </property>
     <property name="rStatus" type="string">
       <column name="R_STATUS" length="1" not-null="true"/>
     </property>
     <property name="businessUnit" type="string">
       <column name="BUSINESS_UNIT" length="3" not-null="true"/>
-    </property>
-    <property name="remainingRoomMinutes" type="java.lang.Long">
-      <column name="REMAINING_ROOM_MINUTES" precision="18" scale="0"/>
     </property>
   </class>
 </hibernate-mapping>
