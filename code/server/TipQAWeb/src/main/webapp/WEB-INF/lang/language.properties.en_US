@@ -9604,3 +9604,5 @@ AFTER = After
 BUYOFF_NC_LINE = Buyoff NC Line
 ASSET_USAGE = Asset Usage
 TOOL_CRITERIA = Tool Criteria
+RECEIVING_INSPECTION_IDENTIFICATION_AUDIT_TRAIL = Receiving Inspection Identification Audit Trail
+RECEIVING_INSPECTION_TRANSACTIONS_AUDIT_TRAIL = Receiving Inspection Transactions Audit Trial
