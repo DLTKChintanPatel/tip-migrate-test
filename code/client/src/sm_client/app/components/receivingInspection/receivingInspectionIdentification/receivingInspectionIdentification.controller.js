@@ -1,4 +1,4 @@
-// LINT_TAG 7B479B0A4C0DC4B3709B3BA946180E75D7AECAB21AC9D724290E98AB724E74BD
+// LINT_TAG FE81A6A6F43E45F373DB892F01BA95604F4A9115F51AF323E6DDEF6B64EF014C
 'use strict';
 import $log from 'hlog';
 import ReceivingInspectionController from '../receivingInspection.controller'
@@ -62,6 +62,11 @@ class ReceivingInspectionIdentificationController extends ReceivingInspectionCon
 
         let self = this;
         this.RIIdentDeliveryDateDetailGridConfig = this.listGetDeliveryDateDetailGridConfig(self);
+
+        this.riIdentAuditGridContainer = this.enums.RI_IDENT_AUDIT_GRID_CONTAINER;
+        this.riIdentAuditGenericName = this.enums.RI_IDENT_AUDIT_GENERIC_NAME;
+        this.riIdentAuditGridData = [];
+        this.riIdentAuditGridConfig = this.getRiIdentAuditGridConfig(this);
 
         $scope.$on('RECEIVING_INSPECTION_RECORD_CHANGED', (event, arg) => {
             this.initializeRiIdentificationFields();
@@ -405,7 +410,7 @@ class ReceivingInspectionIdentificationController extends ReceivingInspectionCon
         }
         gridConfig.height = 500;
         gridConfig.bindingOptions = {
-            dataSource: 'this.results',
+            dataSource: 'vm.results',
         };
         return gridConfig;
     }
@@ -1813,6 +1818,68 @@ class ReceivingInspectionIdentificationController extends ReceivingInspectionCon
         }
     }
 
+    viewAuditTrail() {
+        let params = {
+            risn: this.domain.modifiedRiIdentRec.riRecord.risn,
+            businessUnit: this.domain.modifiedRiIdentRec.riRecord.businessUnit
+        };
+        this.receivingInspectionIdentificationService.getRiRecordAuditList(params).then(data => {
+            if(data.message) {
+                this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
+            } else {
+                this.riIdentAuditGridData = data.auditList;
+                getGridInstance(this.riIdentAuditGridContainer).refresh();
+                angular.element('#auditTrail').modal('show');
+            }
+        });
+    }
+
+    getRiIdentAuditGridConfig(self) {
+        //Load default config from Grid Component
+        let gridConfig = new GridController().getGridDefaultConfig();
+        gridConfig.columns = self.receivingInspectionIdentificationService.getAuditTrailListGridColumns(self.vari[0]);
+        gridConfig.columnAutoWidth = true;
+        gridConfig.wordWrapEnabled = true;
+        gridConfig.allowColumnReordering = true;
+        gridConfig.export = {
+            enabled: false
+        };
+        gridConfig.grouping = {
+            "autoExpandAll": false
+        };
+        gridConfig.groupPanel = {
+            "visible": false
+        };
+        gridConfig.scrolling = {
+            mode: 'infinite'
+        }
+        gridConfig.height = 500;
+        gridConfig.width = "100%";
+        gridConfig.bindingOptions = {
+            dataSource: 'vm.results',
+        };
+        let superOnContentReady = gridConfig.onContentReady;
+        gridConfig.onContentReady = (e) => {
+            $log.info('onContentReady');
+            superOnContentReady(e);
+            let dataGrid = getGridInstance(this.riIdentAuditGridContainer);
+            let selectedRows = dataGrid.getSelectedRowsData();
+            if(!selectedRows || selectedRows.length == 0) {
+                dataGrid.selectRows(this.riIdentAuditGridData[0], false);
+            }
+        }
+        gridConfig.stateStoring = initGridStateStoring( this, this.riIdentAuditGridContainer, this.riIdentAuditGenericName );
+        gridConfig.onToolbarPreparing = (e) => getToolBarConfig(
+            e, 
+            this, 
+            this.riIdentAuditGridContainer, 
+            this.riIdentAuditGenericName, 
+            this.gridConfigList, 
+            this.vari[0]);
+
+        return gridConfig;
+    }
+    
 }
 
 export default ReceivingInspectionIdentificationController;

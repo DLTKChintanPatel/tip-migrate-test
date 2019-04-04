@@ -1,4 +1,4 @@
-// LINT_TAG E62AE56E75FB6EF04FEF4681D78591EABA68EF105BBC346CD7D54F4FA5C9ED48
+// LINT_TAG 188AE031CDEC684E930055C8617144A173F04BA9C1287155DA456473EF8C5B60
 'use strict';
 
 class Enums {
@@ -182,6 +182,8 @@ class Enums {
         this.GT_TOOL_USAGE_LIST_GRID_CONTAINER = 'gtToolUsageListGridContainer';
         this.GT_TOOL_USAGE_LIST_GENERIC_NAME = 'gtToolUsageList';
 
+        this.GAGE_R_R_ANALYSIS_LIST_GRID_CONTAINER = "gageRRAnalysisListGridContainer"
+        this.GAGE_R_R_ANALYSIS_LIST_GENERIC_NAME = "gageRRAnalysisListGenericName";
         // MRU
         this.MRUWORKORDER = "workorder";
         this.MRUPARTNUMBER = "partnumber";
@@ -987,6 +989,10 @@ class Enums {
         // RI Criteria constants
         this.FAILED_CRITERIA_LIST_GRID_CONTAINER = "failedCriteriaListGridContainer";
         this.FAILED_CRITERIA_GENERIC_NAME = "failedCriteriaGenericName";
+
+        // RI Identification Audit constants
+        this.RI_IDENT_AUDIT_GRID_CONTAINER = "riIdentAuditGridContainer";
+        this.RI_IDENT_AUDIT_GENERIC_NAME = "riIdentAuditGenericName";
     }
 }
 

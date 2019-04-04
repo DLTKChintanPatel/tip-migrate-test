@@ -1,4 +1,4 @@
-// LINT_TAG C7759A8EC04D860E53C990F3BF7CE147E666224266D1C241B166181DEC66E86A
+// LINT_TAG 6B6842D6F46484D1A95862294AD5841CB7F5B8847004C9E6A006BC118C4FEC96
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -7042,6 +7042,14 @@ class DataService {
 
     saveOrUpdateGTType(params){
         return this.doPut('cm/updateSaveGtType', params);
+    }
+
+    getGageRrAnalysisQueryResult(params){
+        return this.doPut('/gt/getGageRrAnalysisQueryResult', params);
+    }
+
+    getRiRecordAuditList(params) {
+        return this.doPut('ri/getRiRecordAuditList', params);
     }
 
     static factory($q, $http, restService) {

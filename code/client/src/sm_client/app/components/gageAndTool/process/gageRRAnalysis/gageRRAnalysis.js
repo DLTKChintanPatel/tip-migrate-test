@@ -9,15 +9,21 @@ import gageRRAnalysisDomain from './gageRRAnalysis.domain.js';
 import gageRRAnalysisService from './gageRRAnalysis.svc.js';
 import 'angular-ui-sortable';
 import gageRRAnalysisQuery from './gageRRAnalysisQuery/gageRRAnalysisQuery.js';
-// import gageRRAnalysisGeneral from './gageRRAnalysisGeneral/gageRRAnalysisGeneral.js';
+import gageRRAnalysisList from './gageRRAnalysisList/gageRRAnalysisList.js';
 // import gageRRAnalysisBody from './gageRRAnalysisBody/gageRRAnalysisBody.js';
+import partNumberFindForm from '../../../common/partNumberFindForm/partNumberFindForm';
+import customerFindForm  from '../../../common/customerFindForm/customerFindForm';
+import assetNumberFindForm from '../../../common/assetNumberFindForm/assetNumberFindForm';
+import assetFamilyFindForm from '../../../common/assetFamilyFindForm/assetFamilyFindForm';
 
 
 let gageRRAnalysis = angular.module( 'app.gagerranalysis', [
     'ui.router',
     'ui.bootstrap',
     gageRRAnalysisQuery.name,
-    // gageRRAnalysisGeneral.name,
+    gageRRAnalysisList.name,
+    'partnumberfindform', 'customerfindform','assetnumberfindform',
+    'assetfamilyfindform'
     // gageRRAnalysisBody.name,
 ] )
     .config( ( $stateProvider, $urlRouterProvider )=>{

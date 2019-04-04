@@ -56,7 +56,10 @@ class OperationFindFormController extends ComponentController {
 
     findOperation () {
         $log.info( "findOperation" );
-        angular.element( '#ffoResultTab' ).trigger( 'click' );
+        try{
+            $('#findOperationQueryResultTab').trigger('click');
+        }catch(e){console.log(e)}
+       
         this.operationListGridData = [];
 
         if ( this.findForm.operationCode ) {
@@ -235,7 +238,9 @@ export function openOperationFindForm ( pageScope, params,  selectionModeMultipl
     // ffo.setup();
     // ffo.appliesTo = applyModules;
     angular.element( '#OperationFind' ).modal( 'show' );
-    angular.element( '#ffoQueryTab' ).trigger( 'click' );
+    try{
+        $('#findOperationQueryTab').trigger('click');
+    }catch(e){console.log(e)}
 }
 
 export default OperationFindFormController;
