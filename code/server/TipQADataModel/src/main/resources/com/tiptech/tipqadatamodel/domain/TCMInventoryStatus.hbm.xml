@@ -39,8 +39,8 @@
         <property name="preReleaseState" type="boolean">
             <column name="PRE_RELEASE" not-null="true"/>
         </property>
-        <property name="defaultForNewAllocation" type="boolean">
-            <column name="DEFAULT_FOR_NEW_ALLOC" not-null="true"/>
+        <property name="defaultForNew" type="boolean">
+            <column name="DEFAULT_FOR_NEW" not-null="true"/>
         </property>
         <property name="inActive" type="boolean">
             <column name="IN_ACTIVE" not-null="true"/>

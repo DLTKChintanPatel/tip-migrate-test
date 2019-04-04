@@ -42,7 +42,7 @@ public class TCMInventoryStatusDTO {
     private String preventCheckIn;
     private String preventCheckOut;
     private String preReleaseState;
-    private String defaultForNewAllocation;
+    private String defaultForNew;
     private String inActive;
     @JsonProperty(value = "rStatus")
     private String active;
@@ -58,7 +58,7 @@ public class TCMInventoryStatusDTO {
         setPreventCheckIn(e.isPreventCheckIn() ? "T" : "F");
         setPreventCheckOut(e.isPreventCheckOut() ? "T" : "F");
         setPreReleaseState(e.isPreReleaseState() ? "T" : "F");
-        setDefaultForNewAllocation(e.isDefaultForNewAllocation() ? "T" : "F");
+        setDefaultForNew(e.isDefaultForNew() ? "T" : "F");
         setInActive(e.isInActive() ? "T" : "F");
         setActive(e.isActive() ? "A" : "I");
     }

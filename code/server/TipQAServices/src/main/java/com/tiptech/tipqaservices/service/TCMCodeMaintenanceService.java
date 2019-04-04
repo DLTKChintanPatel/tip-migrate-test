@@ -9,8 +9,6 @@ import com.tiptech.tipqadatamodel.dto.TCMAllocationStatusDTO;
 import com.tiptech.tipqadatamodel.dto.TCMInventoryStatusDTO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqaservices.error.UnsupportedBusinessUnitError;
-import org.apache.logging.log4j.LogManager;
-import org.apache.logging.log4j.Logger;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Scope;
 import org.springframework.stereotype.Service;
@@ -184,8 +182,8 @@ public class TCMCodeMaintenanceService {
             e.setPreReleaseState("T".equals(dto.getPreReleaseState()));
         }
 
-        if (!dto.getDefaultForNewAllocation().isEmpty()) {
-            e.setDefaultForNewAllocation("T".equals(dto.getDefaultForNewAllocation()));
+        if (!dto.getDefaultForNew().isEmpty()) {
+            e.setDefaultForNew("T".equals(dto.getDefaultForNew()));
         }
 
         if (!dto.getInActive().isEmpty()) {
@@ -283,8 +281,8 @@ public class TCMCodeMaintenanceService {
             e.setPreReleaseState("T".equals(dto.getPreReleaseState()));
         }
 
-        if (!dto.getDefaultForNewAllocation().isEmpty()) {
-            e.setDefaultForNewAllocation("T".equals(dto.getDefaultForNewAllocation()));
+        if (!dto.getDefaultForNew().isEmpty()) {
+            e.setDefaultForNew("T".equals(dto.getDefaultForNew()));
         }
 
         if (!dto.getInActive().isEmpty()) {

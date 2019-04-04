@@ -20,7 +20,7 @@ public class TCMInventoryStatus extends DomainBase implements Serializable {
     private boolean preventCheckIn;
     private boolean preventCheckOut;
     private boolean preReleaseState;
-    private boolean defaultForNewAllocation;
+    private boolean defaultForNew;
     private boolean inActive;
     private boolean active;
 }
