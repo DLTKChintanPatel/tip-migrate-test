@@ -145,7 +145,7 @@ public class TCMInventoryStatusController {
 
         ResponseDTO dto = new ResponseDTO<List<String>>();
 
-        dto.setMessage(e.getMessage());
+        dto.setMessage("Validation failed for one or more fields.");
         dto.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         dto.setData(errors);
         return dto;
