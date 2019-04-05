@@ -9604,6 +9604,7 @@ AFTER = After
 BUYOFF_NC_LINE = Buyoff NC Line
 ASSET_USAGE = Asset Usage
 TOOL_CRITERIA = Tool Criteria
+WARN_COMPLETE_PRIOR_OPERATION = One or more prior operation steps (%1%) have not been completed for this Work Order. This Operation Code does not allow out of sequence work until all prior operations are complete.
 RECEIVING_INSPECTION_IDENTIFICATION_AUDIT_TRAIL = Receiving Inspection Identification Audit Trail
 RECEIVING_INSPECTION_TRANSACTIONS_AUDIT_TRAIL = Receiving Inspection Transactions Audit Trial
 NO_ASSET_TYPES_FOR_SEC_GRPS = There are no Asset Types associated to your security groups. If access is required please contact your system administrator.
