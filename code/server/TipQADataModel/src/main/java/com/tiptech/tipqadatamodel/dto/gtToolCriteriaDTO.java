@@ -1,4 +1,4 @@
-// LINT_TAG 28783268252BAD2C4897850436D2D02329E41DE1B0DB7AE679632CA09FB22F0E
+// LINT_TAG 18EED17D754724F21D0022D862B338EEE8FF1220B1EB9F17E1740E6DA51F288
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -64,11 +64,15 @@ public class gtToolCriteriaDTO {
     private String componentPartNumber;
     private Long minimumNumberToolsRequired;
     private String units2;
+    //added for create num results
+    private String preloadQtyType;
+    private long sampleSize;
+    private long numberRowsPerPiece;
     
     private Long instructionMtsn;
     private String instructionText;
     private String resultText;
-    
+        
     public gtToolCriteriaDTO(Object[] element) {
         this.gtsn = ((BigDecimal) element[0]).longValue();
         this.critSn = ((BigDecimal) element[1]).longValue();
@@ -106,6 +110,30 @@ public class gtToolCriteriaDTO {
     }
 
     public gtToolCriteriaDTO() {
+    }
+
+    public long getNumberRowsPerPiece() {
+        return numberRowsPerPiece;
+    }
+
+    public void setNumberRowsPerPiece(long numberRowsPerPiece) {
+        this.numberRowsPerPiece = numberRowsPerPiece;
+    }
+
+    public long getSampleSize() {
+        return sampleSize;
+    }
+
+    public void setSampleSize(long sampleSize) {
+        this.sampleSize = sampleSize;
+    }
+
+    public String getPreloadQtyType() {
+        return preloadQtyType;
+    }
+
+    public void setPreloadQtyType(String preloadQtyType) {
+        this.preloadQtyType = preloadQtyType;
     }
 
     public BigDecimal getSpecMin() {
