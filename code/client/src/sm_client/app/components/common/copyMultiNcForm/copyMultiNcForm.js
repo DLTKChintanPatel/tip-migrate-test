@@ -30,7 +30,7 @@ let copyMultiNcFormModule = angular.module('copymultincform', [
     'ui.router', 'ui.bootstrap', 'app.common', 'ui.sortable', 'attachmentBar', 'documentBar',
     'loginidfindform', 'workorderfindform', 'partnumberfindform', 'contractfindform',
     'projectfindform','customerfindform','receiverfindform','ponumberfindform','locationfindform',
-    'binlocationfindform','workcenterfindform','factoryfindform', 'operationfindform',
+    'binlocationfindform',WorkCenterFindForm.name,'factoryfindform', 'operationfindform',
     'manufacturerfindform','supplierfindform','programfindform','processcodefindform'
 ])
 .directive('tipcopymultincform', copyMultiNcFormComponent);
