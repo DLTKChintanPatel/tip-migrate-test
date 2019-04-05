@@ -1,4 +1,4 @@
-// LINT_TAG 65882ADC44F7370E19161A99E221EBA7E408F533277D310C3256D8FAB988D562
+// LINT_TAG 29299B5DE5D2ABD5B8075CE4A4B232AF09B9FC2DDDE43342C091FE89441B2239
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -42,6 +42,7 @@ class GtProcessController extends ComponentController {
                 }
             })
     }
+
 
 }
 

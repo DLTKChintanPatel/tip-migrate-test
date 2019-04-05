@@ -1,0 +1,233 @@
+// LINT_TAG 20284232133B8979FF9274ECD7C927C6442578CB0ABD7F3C2FB1F0A69E07635F
+'use strict';
+import $log from 'hlog';
+import GtProcessController from '../gtProcess.controller';
+import GridController from '../../grid/grid.controller';
+import { getGridInstance, getToolBarConfig, initGridStateStoring } from '../../grid/grid.controller';
+import { openMemoTextFindForm } from '../../common/memoTextFindForm/memoTextFindForm.controller';
+
+class GtProcessToolCriteriaController extends GtProcessController {
+    constructor ( gtProcessToolCriteriaService, dataService, $state, gtprocessdomain, $stateParams, $q, $scope, $location, $timeout) {
+        super("gtProcessToolCriteria", dataService, gtprocessdomain, gtProcessToolCriteriaService, $state, $stateParams, $q, $scope, $timeout);
+
+        this.gtProcessToolCriteriaService = gtProcessToolCriteriaService;
+        this.domain = gtprocessdomain;
+
+        this.gtToolCriteriaGridContainer = this.enums.GT_TOOL_CRITERIA_GRID_CONTAINER;
+        this.gtToolCriteriaGridData = [];
+
+
+        $scope.$on( 'tip:logout', ( event ) => {
+            $log.info( "processToolCriteria tip:logout", event );
+            this.removeOrAddListeners( false );
+            var doLogout = this.cleanup( "tip:logout" );
+            if ( angular.isUndefined( doLogout ) ) {
+                doLogout = true;
+            }
+            if ( doLogout ) {
+                this.logout( true );
+            } else {
+                this.springlogout();
+            }
+        } );
+
+        this.activateCal();
+    }
+
+    activateCal(){
+        this.attachmentBarSetup();
+        this.gtToolCriteriaGridConfig = this.getGridConfig(this.vari[0]);
+    }
+
+    getGridConfig ( lang ) {
+        let self = this;
+        let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
+        gridConfig.columns = this.gtProcessToolCriteriaService.getGtToolCriteriaColumns( lang );
+        gridConfig.columnAutoWidth = true;
+        gridConfig.editing = {
+            "mode":          'cell',
+        };
+        gridConfig.paging = {
+            "pageSize": 10
+        };
+        gridConfig.onRowPrepared = ( e ) => {
+            $log.info( 'onRowPrepared', e );
+        };
+        gridConfig.onContentReady = ( e ) => {
+            $log.info( 'onContentReady', e );
+            this.gridInstance = getGridInstance( this.gtToolCriteriaGridContainer );
+            if(this.gtToolCriteriaGridData && this.gtToolCriteriaGridData.length > 0) {
+                var keys = this.gridInstance.getSelectedRowKeys();
+                if ( keys.length == 0 ) {
+                    this.selectedCriteria = this.gtToolCriteriaGridData[0];
+                    e.component.selectRowsByIndexes( 0 );
+                    this.selectedRowIndex = 0;
+                } else {
+                    this.selectedCriteria = this.gtToolCriteriaGridData[this.selectedRowIndex];
+                    e.component.selectRowsByIndexes( this.selectedRowIndex );
+                }
+            }
+        };
+        gridConfig.onSelectionChanged = ( e ) => {
+            $log.info( 'onSelectionChanged', e );
+        };
+        gridConfig.onRowClick = ( e ) => {
+            $log.info( 'onRowClick', e );
+        };
+        gridConfig.onEditorPreparing = ( e ) => {
+            $log.info( 'onEditorPreparing', e );
+        };
+        gridConfig.onEditingStart = ( e ) => {
+            $log.info( 'onEditingStart', e );
+        };
+        return gridConfig;
+    }
+
+    expandGtInspectGrid() {
+        this.showInspectionText = false;
+        getGridInstance(this.gtToolCriteriaGridContainer).option('height', 750);
+    }
+
+    shrinkGtInspectGrid() {
+        this.showInspectionText = true;
+        getGridInstance(this.gtToolCriteriaGridContainer).option('height', 500);
+    }
+
+    attachmentBarSetup () {
+        this.instructionAttachSettings = {
+            "isViewOnly":          true,
+            "moduleType":          "GT",
+            "canInsertAttachment": false,
+            "maxAttachmentSize":   0,
+            "allowProprietary":    false,
+            "canShowProprietary":  false,
+            "businessUnit":        "",
+            "attachmentGrp":       0,
+            "viewingDoc":          false
+        };
+        this.resultRemarksAttachSettings = {
+            "isViewOnly":          false,
+            "moduleType":          "GT",
+            "canInsertAttachment": true,
+            "maxAttachmentSize":   0,
+            "allowProprietary":    false,
+            "canShowProprietary":  false,
+            "businessUnit":        "",
+            "attachmentGrp":       0,
+            "viewingDoc":          false
+        };
+
+        this.setupAttachBars( this.instructionAttachSettings );
+        this.setupAttachBars( this.resultRemarksAttachSettings );
+    }
+
+    openStandardRemarks () {
+        angular.element( '#memoTextQuery' ).modal( 'show' );
+        openMemoTextFindForm( this, "appliesToGtCriteria" );
+    }
+
+    memoTextFindFormGridClickOK ( data ) {
+        angular.element( "#memoTextQuery" ).modal( "hide" );
+
+        if ( this.gtToolCriteriaGridData[this.selectedRowIndex].resultText ) {
+            this.gtToolCriteriaGridData[this.selectedRowIndex].resultText = data + this.gtToolCriteriaGridData[this.selectedRowIndex].resultText;
+        } else {
+            this.gtToolCriteriaGridData[this.selectedRowIndex].resultText = data;
+        }
+
+        this.processResultsRemarks(this.gtToolCriteriaGridData[this.selectedRowIndex]);
+        this.setHasChanged();
+    }
+
+    processResultsRemarks ( rowData ) {
+        rowData.isTextRevised = true;
+        //set text to all other criteria lines?  Work around for master/detail issue.
+        var critList = this.gtToolCriteriaGridData.filter( c =>{
+            return ( c.critCode === rowData.critCode ) && ( c.critSN === rowData.critSN ) && ( c.critType === rowData.critType );
+        } );
+        critList.forEach( e => {
+            e.resultText = rowData.resultText;
+            e.resultAttachmentGrp = rowData.resultAttachmentGrp;
+        } );
+    }
+
+    setHasChanged() {
+        this.domain.flagChange = true;
+    }
+
+    createTimeStamp () {
+        $log.info( 'createTimeStamp()' );
+        let currentTime = moment().format( "MMM DD, YYYY" ) + " at " + moment().format( "h:mm:ss A" );
+
+        let userData = super.getUser().getUserData();
+        var timeStamp = userData.firstName + ' ' + userData.lastName + ' ' + currentTime;
+        var input = document.getElementById( "resultRemarks" );
+
+        if ( input == undefined ) {
+            return;
+        }
+        var scrollPos = input.scrollTop;
+        var pos = 0; // holds current cursor position
+        var browser = ( ( input.selectionStart || input.selectionStart == "0" ) ?
+            "ff" : ( document.selection ? "ie" : false ) );
+        if ( browser == "ie" ) { // pre IE9
+            input.focus();
+            var range = document.selection.createRange();
+            range.moveStart( "character", -input.value.length );
+            pos = range.text.length;
+        } else {
+            pos = input.selectionStart;
+        }
+
+        // if the text in this.resultRemarks does not have a line break
+        // at the end, put one there.
+        let remarks = this.gtToolCriteriaGridData[this.selectedRowIndex].resultText;
+        if ( remarks && remarks.indexOf( '\n' ) < remarks.length - 1 ) {
+            remarks = remarks + '\n';
+            if ( pos != 0 ) {
+                pos++; // add 1 to the cursor position for the line break
+            }
+        }
+        var front = remarks ? remarks.substring( 0, pos ) : ''; // text before the cursor (plus \n)
+        var back = remarks ? remarks.substring( pos, remarks.length ) : ''; // text after the cursor
+        input.value = front + timeStamp + "\n" + back; // new text with time stamp
+
+        pos = pos + timeStamp.length;
+        if ( browser == "ie" ) { // pre IE9
+            input.focus();
+            range = document.selection.createRange();
+            range.moveStart( "character", -input.value.length );
+            range.moveStart( "character", pos );
+            range.moveEnd( "character", 0 );
+            range.select();
+        } else {
+            // put cursor at next position after time stamp
+            input.selectionStart = pos + 1;
+            input.selectionEnd = pos + 1;
+            input.focus();
+        }
+        input.scrollTop = scrollPos;
+        $log.info( angular.element( input ).val() );
+        this.gtToolCriteriaGridData[this.selectedRowIndex].resultText = input.value || '';
+        this.processResultsRemarks( this.gtToolCriteriaGridData[this.selectedRowIndex]);
+        this.setHasChanged();
+    }
+
+    changedMemotext () {
+        this.setHasChanged();
+        this.processResultsRemarks( this.gtToolCriteriaGridData[this.selectedRowIndex] );
+        this.gtToolCriteriaGridData[this.selectedRowIndex].isResultTextRevised = true;
+        this.processResultsRemarks( this.gtToolCriteriaGridData[this.selectedRowIndex] );
+    }
+
+    saveResultRemarksAttachments ( attachmentGrp ) {
+        this.setHasChanged();
+        this.selectedCriteria.resultAttachmentGrp = attachmentGrp;
+        this.processResultsAttachment( this.gtToolCriteriaGridData[this.selectedRowIndex] );
+        
+    }
+
+}
+
+export default GtProcessToolCriteriaController;
+

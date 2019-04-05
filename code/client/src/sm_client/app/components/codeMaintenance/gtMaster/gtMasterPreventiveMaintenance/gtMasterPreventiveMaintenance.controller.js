@@ -1,4 +1,4 @@
-// LINT_TAG 4E1F185F3B185F2778E4FAAAAEDCC3535927F4C4FFC5DECAC8593EC36EB39167
+// LINT_TAG D42EE5EA779FC7A64CDC18ABC4FBB0628594BA59D00A3BB22E29ECFB7075D22
 'use strict';
 import $log from 'hlog';
 import GTMasterController from '../gtMaster.controller'
@@ -576,8 +576,10 @@ class GTMasterPreventiveMaintenanceController extends GTMasterController {
     }
 
     showMaintenanceDetails(controller){
-        openMaintenanceDetails(controller, controller.domain.PrevcurrentSelectedRecord);
-    }    openProcedureCodeFindForm() {
+        openMaintenanceDetails(controller, controller.currentSelectedRecord);
+    }    
+    
+    openProcedureCodeFindForm() {
        angular.element('#ProcedureCodeQuery').modal('show');
         openProcedureCodeFindForm(this);
     }

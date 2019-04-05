@@ -31,7 +31,7 @@ import dataSegmentFindForm from '../../../common/dataSegmentFindForm/dataSegment
 let IpMaintenanceIdent = angular.module( 'ipmaintenanceident', [
     'ui.router', 'dx', 'ngSanitize', 'app.common', 'grid', 'programfindform', 'loginidfindform',
     'partnumberfindform', 'commodityfindform', 'partgroupfindform', 'productgroupfindform',
-    'productsubgroupfindform', 'customerfindform', 'workorderfindform', 'workcenterfindform',
+    'productsubgroupfindform', 'customerfindform', 'workorderfindform', WorkCenterFindForm.name,
     'projectfindform', 'contractfindform', 'infodrilldownform','datasegmentfindform', ProcessCodeFindForm.name
 ] )
     .config( ( $stateProvider, $urlRouterProvider )=>{

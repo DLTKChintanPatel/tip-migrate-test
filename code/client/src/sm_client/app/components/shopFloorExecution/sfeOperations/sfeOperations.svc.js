@@ -1,4 +1,4 @@
-// LINT_TAG 5A5445F1F292F8F07DBA7911EB212960A3F24D95F1321854D78FAD2209FB5416
+// LINT_TAG 32B633CD6F296EF5C3199B8B4B614B3645E130F60AAFC06AE1F6157E8F2F225E
 'use strict';
 import $log from 'hlog';
 
@@ -96,13 +96,13 @@ class sfeOperationsService {
             },
             {            
                 alignment: 'center', 
-                dataField: 'preventIfPriorInComplete',
+                dataField: 'preventIfPriorIncomplete',
                 caption: lang.PREVENT_PROCESSING_IF_PRIOR_OPERATIONS_ARE_INCOMPLETE,
                 allowEditing: false,
                 dataType: 'boolean',
                 width: 190,
                 calculateCellValue: function (data) {
-                    let cellvalue = (data.preventIfPriorInComplete == 'T' || data.preventIfPriorInComplete == true) ? true : false;
+                    let cellvalue = (data.preventIfPriorIncomplete == 'T' || data.preventIfPriorIncomplete == true) ? true : false;
                     return cellvalue;
                 }
             },

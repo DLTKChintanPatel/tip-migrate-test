@@ -1,4 +1,4 @@
-// LINT_TAG 6B6842D6F46484D1A95862294AD5841CB7F5B8847004C9E6A006BC118C4FEC96
+// LINT_TAG 37614592317D45D01FC15DDCEDE56E32E2B40C7C7AB5B6A24B50BCA20E136F31
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -6774,30 +6774,36 @@ class DataService {
         return this.doPut('interface/getMrpVersions', params);
     }
 
+    testDbConnection(params) {
+        return this.doPut('interface/testDbConnection', params);
+    }
+
+    getAgentServers() {
+        return this.doPut('interface/getAgentServers');
+    }
+
+    getAgentsInfo(params) {
+        return this.doPut('interface/getAgentsInfo', params);
+    }
+
+    getAgentLog(params) {
+        return this.doPut('interface/getAgentLog', params);
+    }
+
+    getMassDocReassignmentQueryList(params){
+        return this.doPut('getMassDocsReassignmentQueryResult', params);
+    }
+    
+    updateMassRecReassignment(params){
+        return this.doPut('updateMassDocReassignment', params);
+    }
+
     getSkillLevelListByPersonnelAndLoginId(params){
         return this.doPut('tm/getSkillLevelListByPersonnelAndLoginId', params);
     }
 
     updatePersonnelToSkillRealtionByPrompt(params){
         return this.doPut('tm/updatePersonnelToSkillFromWhenChangingLoginId', params);
-    }
-
-    testDbConnection(params) {
-        return this.doPut('interface/testDbConnection', params);
-    }
-
-    getMassDocReassignmentQueryList(params){
-        return this.doPut('getMassDocsReassignmentQueryResult', params);
-    }
-    getAgentsInfo(params) {
-        return this.doPut('interface/getAgentsInfo', params);
-    }
-
-    updateMassRecReassignment(params){
-        return this.doPut('updateMassDocReassignment', params);
-    }
-    getAgentServers() {
-        return this.doPut('interface/getAgentServers');
     }
 
     validateDocumentAttachment(params) {
@@ -7062,6 +7068,10 @@ class DataService {
 
     updateGtCalibResultRecord(params){
         return this.doPut('gt/updateGtCalibResultRecord', params);
+    }
+
+    getRiTransactHistList(params) {
+        return this.doPut('ri/getRiTransactHistList', params);
     }
 
     static factory($q, $http, restService) {

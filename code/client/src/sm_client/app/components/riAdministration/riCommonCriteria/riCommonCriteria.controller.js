@@ -1,4 +1,4 @@
-// LINT_TAG 801B008119B2299C133F761EE2F62DACCDC32521714963188DCD3104886C8B2C
+// LINT_TAG 9B98DBC097ADF1A17A3A518BEB7A10C26709AE590AFC532FF0483C4D45197356
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -282,6 +282,11 @@ class RiCommonCriteriaController extends ComponentController {
         let columns = [
            {
                alignment: 'center',
+               dataField: 'critRev',
+               caption: lang.CRITERIA_REVISION
+           },
+           {
+               alignment: 'center',
                dataField: 'skillLevel',
                caption: lang.SKILL_LEVEL
            },
@@ -295,11 +300,6 @@ class RiCommonCriteriaController extends ComponentController {
                dataField: 'dateApproved',
                dataType: "date",
                caption: lang.DATE_APPROVED
-           },
-           {
-               alignment: 'center',
-               dataField: 'critRev',
-               caption: lang.CRITERIA_REVISION
            },
            {
                alignment: 'center',

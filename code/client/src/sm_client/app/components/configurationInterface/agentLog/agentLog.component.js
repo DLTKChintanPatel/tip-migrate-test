@@ -1,10 +1,10 @@
 // LINT_TAG E670A34FA9CC994D67758C82A0CB8327F1BACCA3DF72E9A6C083DF01FDCC4FA3
 'use strict';
 
-import template from './log.html!text';
-import controller from './log.controller';
+import template from './agentLog.html!text';
+import controller from './agentLog.controller';
 
-let logComponent = function(){
+let agentLogComponent = function(){
     return {
 		template,
 		controller,
@@ -15,4 +15,4 @@ let logComponent = function(){
 	};
 }
 
-export default logComponent;
+export default agentLogComponent;

@@ -99,7 +99,7 @@
                     {{vm.infoMessage}}
                 </div>
                 <div class="modal-footer">
-                    <button type="button" class="btn btn-primary" data-dismiss="modal" ng-attr-title="{{vm.vari[0].YES }}"><div class="fixed-length"  ng-click="vm.markNotApplicable(true)" style="width: 30px;">{{vm.vari[0].YES}}</div></button>
+                    <button type="button" class="btn btn-primary" data-dismiss="modal" ng-click="vm.markNotApplicable(true)" ng-attr-title="{{vm.vari[0].YES }}"><div class="fixed-length" style="width: 30px;">{{vm.vari[0].YES}}</div></button>
                     <button type="button" class="btn btn-primary" data-dismiss="modal" ng-attr-title="{{vm.vari[0].NO }}"><div class="fixed-length" style="width: 30px;">{{vm.vari[0].NO}}</div></button>
                 </div>
             </div>
@@ -114,7 +114,7 @@
                 <label></label>
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-primary" data-dismiss="modal" ng-attr-title="{{vm.vari[0].YES }}"><div class="fixed-length"  ng-click="vm.markAsApprove(true)" style="width: 30px;">Yes</div></button>
+                <button type="button" class="btn btn-primary" data-dismiss="modal" ng-click="vm.markAsApprove(true)" ng-attr-title="{{vm.vari[0].YES }}"><div class="fixed-length" style="width: 30px;">Yes</div></button>
                 <button type="button" class="btn btn-primary" data-dismiss="modal" ng-attr-title="{{vm.vari[0].NO }}"><div class="fixed-length" style="width: 30px;">No</div></button>
             </div>
         </div>
@@ -129,7 +129,7 @@
                 <label></label>
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-primary" data-dismiss="modal" ng-attr-title="{{vm.vari[0].YES }}"><div class="fixed-length"  ng-click="vm.markAsReject(true)" style="width: 30px;">Yes</div></button>
+                <button type="button" class="btn btn-primary" data-dismiss="modal" ng-click="vm.markAsReject(true)" ng-attr-title="{{vm.vari[0].YES }}"><div class="fixed-length" style="width: 30px;">Yes</div></button>
                 <button type="button" class="btn btn-primary" data-dismiss="modal" ng-attr-title="{{vm.vari[0].NO }}"><div class="fixed-length" style="width: 30px;">No</div></button>
             </div>
         </div>
@@ -201,6 +201,27 @@
                     </div>
                 </form>
                 </div>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- loginIdModal model -->
+<div class="modal" id="loginIdModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+    <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title text-center">{{vm.vari[0].SELECT_LOGINID}}</h5>
+            </div>
+            <div class="modal-body">
+                <div class="row">
+                    <div class="col-sm-12">
+                        <tipgrid gridcontainer="vm.loginIdContainer" gridconfig="vm.loginIdGridConfig" results="vm.loginIdGridData"></tipgrid>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn-sm" ng-click="vm.loginIdModalClickCancel()">{{vm.vari[0].CANCEL}}</button>
+                <button type="button" class="btn btn-primary"  ng-attr-title="{{vm.vari[0].OK }}" ng-click="vm.loginIdModalClickOk()"><div class="fixed-length" style="width: 30px;">{{vm.vari[0].OK }}</div></button>
             </div>
         </div>
     </div>

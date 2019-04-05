@@ -4,7 +4,7 @@ import $log from 'hlog';
 import lodash from 'lodash';
 
 
-class GtProcessCalResultService {
+class GtProcessToolCriteriaService {
     constructor(dataService) {
         this.dataService = dataService;
     }
@@ -44,8 +44,6 @@ class GtProcessCalResultService {
                 "alignment":    "center",
                 "dataField":    'piece',
                 "caption":      lang.PIECE,
-                "allowEditing": false,
-                "cssClass":     'readonly',
             },
             {
                 "alignment":    "center",
@@ -101,8 +99,6 @@ class GtProcessCalResultService {
                 "alignment":    "center",
                 "dataField":    'measure',
                 "caption":      lang.VARIABLE_ACTUAL,
-                "allowEditing": false,
-                "cssClass":     'readonly',
             },
             {
                 "alignment":    "center",
@@ -136,29 +132,21 @@ class GtProcessCalResultService {
                 "alignment":    "center",
                 "dataField":    'beforeCal',
                 "caption":      lang.BEFORE,
-                "allowEditing": false,
-                "cssClass":     'readonly',
             },
             {
                 "alignment":    "center",
                 "dataField":    'afterCal',
                 "caption":      lang.AFTER,
-                "allowEditing": false,
-                "cssClass":     'readonly',
             },
             {
                 "alignment":    "center",
                 "dataField":    'operationStatus',
                 "caption":      lang.CRITERIA_STATUS,
-                "allowEditing": false,
-                "cssClass":     'readonly',
             },
             {
                 "alignment":    "center",
                 "dataField":    'passFail',
                 "caption":      lang.PASS_FAIL,
-                "allowEditing": false,
-                "cssClass":     'readonly',
             },
             {
                 "alignment":    "center",
@@ -221,10 +209,10 @@ class GtProcessCalResultService {
 
     static factory(dataService) {
         // http://www.sitepoint.com/writing-angularjs-apps-using-es6/
-        return new GtProcessCalResultService(dataService);
+        return new GtProcessToolCriteriaService(dataService);
     }
 }
 
-GtProcessCalResultService.factory.$inject = ['dataService'];
+GtProcessToolCriteriaService.factory.$inject = ['dataService'];
 
-export default GtProcessCalResultService;
+export default GtProcessToolCriteriaService;

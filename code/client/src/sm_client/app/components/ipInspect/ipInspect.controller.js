@@ -1,4 +1,4 @@
-// LINT_TAG BF16968B726CC05681F6A7064C982FD1A502B015580CB76DBE8141EAF7B59408
+// LINT_TAG DBAC2E29F24932E57752358917E67C1C078F81F802D02672A3D7A1301F1C6A76
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -2428,7 +2428,7 @@ class IpInspectController extends ComponentController {
     }
 
     canEditIP () {
-        if ( this.userData.menuAccessMap.IPfrmIpInspect4.accessType !== 'E' ) {
+        if ( this.domain.IPAccess != 'E' ) {
             return false;
         }
         if ( this.domain.locus === 'SFE' ) {

@@ -48,7 +48,7 @@ let ncIdentification = angular.module('sfeNcIdentification',  [
     'ui.router','dx','ngSanitize','app.common', 'grid','supplierfindform','partnumberfindform',
     'ponumberfindform', 'zoommemoform', 'customerfindform', 'receiverfindform', 'workorderfindform',
     'infodrilldownform', 'locationfindform', 'programfindform', 'operationfindform', 'alternatepartfindform',
-    'factoryfindform', 'productgroupfindform', 'productsubgroupfindform', 'workcenterfindform',
+    'factoryfindform', 'productgroupfindform', 'productsubgroupfindform', WorkCenterFindForm.name,
     'projectfindform', 'contractfindform',
 ])
     .config(($stateProvider, $urlRouterProvider)=>{

@@ -1,4 +1,4 @@
-// LINT_TAG 15541CA5240C721244E255EBDFD7FE2051211D0E86DF02AE02CF0988D1981AA8
+// LINT_TAG 3F5735C646D8DFB12B1CE547530283B0DC301154983563E44FE0B1CA822F2562
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -363,6 +363,52 @@ class NcApprovalsController extends NonconformanceController {
         } );
     }
 
+    getLoginIdGridConfig () {
+        let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
+        gridConfig.columns = this.ncApprovalsService.getLoginIdGridColumns( this.vari[0] );
+        gridConfig.columnAutoWidth = true;
+        gridConfig.wordWrapEnabled = true;
+        let superOnContentReady = gridConfig.onContentReady;
+        gridConfig.onContentReady = ( e ) => {
+            $log.info( 'onContentReady', e );
+            superOnContentReady(e); 
+            let dataGrid = getGridInstance( this.loginIdContainer );
+            let keys = dataGrid.getSelectedRowKeys();
+            if ( keys.length == 0 ) {
+                e.component.selectRowsByIndexes( 0 );
+                this.setData( e.component.getSelectedRowsData( 0 )[0] );
+            } else {
+                this.setData( e.component.getSelectedRowsData( 0 ) );
+            }
+        };
+        gridConfig.paging = {
+            "pageSize": 10
+        };
+        gridConfig.onRowClick = ( e ) => {
+            $log.info( 'onRowClick getLoginIdGridConfig', e );
+            this.setData( e.data );
+        };
+        gridConfig.onSelectionChanged = ( e ) => {
+            $log.info( 'onSelectionChanged', e );
+        };
+        gridConfig.export = {
+            "enabled": false
+        };
+        return gridConfig;
+    }
+
+    setData ( data ) {
+        if ( data ) {
+            this.assignToTemp = data.loginid;
+        }
+    }
+
+    loginIdModalClickOk () {
+        this.ncRecord.ncWhoResp = this.assignToTemp;
+        angular.element( '#loginIdModal' ).modal( 'hide' );
+        this.processToNextStatus();
+    }
+    
     processToNextStatus () {
         let params = {
             "ncsn":         this.ncRecord.ncsn,

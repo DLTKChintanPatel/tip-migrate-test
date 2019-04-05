@@ -1,4 +1,4 @@
-// LINT_TAG BB40542B7939795AC8B8F041FEF35B934F8384680179819C9B7636F6AD080601
+// LINT_TAG D2F6A5EA946AAFD06E339D6AD1B624B8DADBEED77E1861E3BC118E4ABF9514D9
 'use strict';
 import $log from 'hlog';
 import RIResultController from '../RIResult.controller'
@@ -10,6 +10,7 @@ import {
     activatePivotGrid,
     updatePivotGridConfig
 } from '../../../grid/grid.controller';
+import { openRiAuditTrailModal } from '../../receivingInspectionModals/RiAuditTrail/RiAuditTrail.controller';
 
 class NonTraceableResultController extends RIResultController {
     constructor(nonTraceableResultService, dataService, $state, receivingInspectionDomain, $stateParams, $q, $scope, $location, $timeout, receivingInspectionService, messageDialogBoxService) {
@@ -524,6 +525,17 @@ class NonTraceableResultController extends RIResultController {
             this.domain.modifiedRiIdentRec.riRecord.qtyDestroyed = this.quantities.qtyDestroyedNew;
         }
         this.inspectionComplete();
+    }
+
+    viewAuditTrail() {
+        if(this.domain.modifiedRiIdentRec.riRecord) {
+            let params = {
+                risn: this.domain.modifiedRiIdentRec.riRecord.risn,
+                receiverNum: this.domain.modifiedRiIdentRec.riRecord.receiverNum,
+                businessUnit: this.domain.modifiedRiIdentRec.riRecord.businessUnit
+            };
+            openRiAuditTrailModal(params);
+        }
     }
 }
 

@@ -41,7 +41,7 @@ let ipInspectIdentComponent = function () {
 let ipInspectIdent = angular.module( 'sfeipinspectident', [
     'ui.router', 'dx', 'ngSanitize', 'app.common', 'grid', 'programfindform', 'loginidfindform',
     'partnumberfindform', 'commodityfindform', 'partgroupfindform', 'productgroupfindform',
-    'productsubgroupfindform', 'customerfindform', 'workorderfindform', 'workcenterfindform',
+    'productsubgroupfindform', 'customerfindform', 'workorderfindform', WorkCenterFindForm.name,
     'projectfindform', 'contractfindform'
 ] )
     .config( ( $stateProvider, $urlRouterProvider )=>{

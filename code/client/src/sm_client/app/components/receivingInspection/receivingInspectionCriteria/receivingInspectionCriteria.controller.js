@@ -1,4 +1,4 @@
-// LINT_TAG 503B60039CE6C444BCD04E594A11567D2D738CEB679E393E5C9E23EC9747AC00
+// LINT_TAG 9E1EC7A072E3CC9B974F95B19E8C27AA31A8282661B46ED354D1758C9CDA0F21
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -209,6 +209,7 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
                     } else {
                         data.riRecord.dateInsp = new Date(data.riRecord.dateInsp);
                         this.domain.riIdentRec = data;
+                        this.domain.modifiedRiIdentRec = angular.copy(data);
                         this.setEditingStatus();
                         resolve(data);
                     }

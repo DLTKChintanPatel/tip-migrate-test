@@ -1,4 +1,4 @@
-// LINT_TAG 82E15BD323B343083BDEBB667CD12681CB394C99F27E086AAC1685B8A8428564
+// LINT_TAG 4848EF914A4A68660B857FC45E18D81DB2721562ADA2FFBD9A008FAE08CA83B9
 'use strict';
 import $log from 'hlog';
 import GridController from '../../../grid/grid.controller';
@@ -65,6 +65,7 @@ class MaintenanceDetailsController{
         };
 
         this.dataService.saveOrUpdateGtIntervalResult(params).then(data =>{
+            $log.info("saveOrUpdateGtIntervalResult results: ", data);
             if(data.data.message){
                 this.warningMessage = data.data.message;
                 angular.element('#warningMess').modal('show');

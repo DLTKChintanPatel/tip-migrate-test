@@ -1,4 +1,4 @@
-// LINT_TAG C465EBFCC2F203843B9637758A6879870EDB36E4C8D425C479DAF8C40BA602D0
+// LINT_TAG 5F7A55857F89F2672F8013BB582EEEC5317429F90BBF4FB041F722E7708169E5
 'use strict';
 import $log from 'hlog';
 import ComponentController from './components/components.controller';
@@ -1045,6 +1045,8 @@ class AppController extends ComponentController {
         this.setToSelectedFavoriteMenu(this.favorite.dmMenu);
         // this.setToSelectedFavoriteMenu(this.favorite.gtMenu);
         this.setToSelectedFavoriteMenu(this.favorite.ipMenu);
+        this.setToSelectedFavoriteMenu(this.favorite.riMenu);
+        this.setToSelectedFavoriteMenu(this.favorite.mdMenu);
         this.setToSelectedFavoriteMenu(this.favorite.ncMenu);
         this.setToSelectedFavoriteMenu(this.favorite.smMenu);
         this.setToSelectedFavoriteMenu(this.favorite.snMenu);
@@ -1171,6 +1173,8 @@ class AppController extends ComponentController {
                 this.setSelectedFavoriteMenu(ldata.dmMenu, this.favorite.dmMenu);
                 // this.setSelectedFavoriteMenu(ldata.gtMenu, this.favorite.gtMenu);
                 this.setSelectedFavoriteMenu(ldata.ipMenu, this.favorite.ipMenu);
+                this.setSelectedFavoriteMenu(ldata.riMenu, this.favorite.riMenu);
+                this.setSelectedFavoriteMenu(ldata.mdMenu, this.favorite.mdMenu);
                 this.setSelectedFavoriteMenu(ldata.ncMenu, this.favorite.ncMenu);
                 this.setSelectedFavoriteMenu(ldata.smMenu, this.favorite.smMenu);
                 this.setSelectedFavoriteMenu(ldata.snMenu, this.favorite.snMenu);
@@ -4059,8 +4063,8 @@ class AppController extends ComponentController {
         };
         return this.dataService.getToolTypeToStockRoom(request)
             .then(data => {
-                if (data.message) {
-                    this.$state.go('error', { "data": data.message });
+                if (data.data.message) {
+                    this.$state.go('error', { "data": data.data.message });
                 } else {
                     this.gtStockRoomListWithDups = data.data.gtAccess;
                     this.stockRoomMap = {};
@@ -4079,6 +4083,11 @@ class AppController extends ComponentController {
                         gtStockRoomList[i].gtsnGroup = this.stockRoomMap[groupKey];
                     }
                     this.gtStockRoomList = gtStockRoomList;
+                    if(this.gtStockRoomList.length == 0) {
+                        angular.element('#megaMenu').modal('hide');
+                        this.warningMessage = this.vari[0].NO_ASSET_TYPES_FOR_SEC_GRPS;
+                        angular.element('#warningMessageAMIAccess').modal('show');
+                    }
                 }
             });
     }

@@ -1,4 +1,4 @@
-// LINT_TAG 96A37E838241BCE95FD96B4680057EF1526A46BA1576D0CB66753F29265E143
+// LINT_TAG CBDFE1EF90CFEDCF3C627F5F7547A9F557C83F6DC4A2925B2694B12214173873
 'use strict';
 import $log from 'hlog';
 
@@ -92,6 +92,38 @@ class ncApprovalsService {
         return columns;
     }
 
+    getLoginIdGridColumns(lang){
+        let columns = [
+            {            
+                alignment: 'center',
+                dataField: 'approvalGroup',
+                caption: lang.APPROVAL_GROUP
+            }, 
+            {            
+                alignment: 'center',
+                dataField: 'loginid',
+                caption: lang.LOGIN_ID
+            }, 
+            {
+                alignment: 'center',
+                dataField: 'businessUnit',
+                caption: lang.BUSINESS_UNIT
+            }, 
+            {
+                alignment: 'center',
+                dataField: 'dateModified',
+                dataType : 'date',
+                caption: lang.DATE_MODIFIED
+            },
+            {
+                alignment: 'center',
+                dataField: 'whoModified',
+                caption: lang.WHO_MODIFIED
+            }
+
+        ];
+        return columns;
+    }
     
     static factory(dataService) {
         return new ncApprovalsService(dataService);

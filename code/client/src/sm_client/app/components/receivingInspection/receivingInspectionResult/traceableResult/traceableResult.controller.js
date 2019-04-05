@@ -1,4 +1,4 @@
-// LINT_TAG A4AC966FC36857AA7B3D604F889A3E921F1E7BC15F92D2D682F003DF26CCB169
+// LINT_TAG DB797525B867871109C0214D4BFC4F8321EE0F7C6B4E120B61EE0A38281152C6
 'use strict';
 import $log from 'hlog';
 import RIResultController from '../RIResult.controller';
@@ -11,6 +11,7 @@ import {
     updatePivotGridConfig
 } from '../../../grid/grid.controller';
 import { openRITraceabilityModal } from '../../receivingInspectionModals/RITraceability/RITraceability.controller';
+import { openRiAuditTrailModal } from '../../receivingInspectionModals/RiAuditTrail/RiAuditTrail.controller';
 
 class TraceableResultController extends RIResultController {
     constructor(traceableResultService, dataService, $state, receivingInspectionDomain, $stateParams, $q, $scope, $location, $timeout, receivingInspectionService, messageDialogBoxService) {
@@ -553,6 +554,17 @@ class TraceableResultController extends RIResultController {
                 angular.element('#riTraceabilityModal').modal('hide');
             }
         });
+    }
+
+    viewAuditTrail() {
+        if(this.domain.modifiedRiIdentRec.riRecord) {
+            let params = {
+                risn: this.domain.modifiedRiIdentRec.riRecord.risn,
+                receiverNum: this.domain.modifiedRiIdentRec.riRecord.receiverNum,
+                businessUnit: this.domain.modifiedRiIdentRec.riRecord.businessUnit
+            };
+            openRiAuditTrailModal(params);
+        }
     }
 }
 

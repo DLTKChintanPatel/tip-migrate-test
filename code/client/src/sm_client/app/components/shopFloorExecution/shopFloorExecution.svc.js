@@ -1,4 +1,4 @@
-// LINT_TAG 8FE0ADAAEFB133A31E7234822969558DD20C57C5EDF4CB7603908CB24E8BC08D
+// LINT_TAG B06B8A854D629DBE7680F96999F429C0AAD191BFB29DC0B6E79C5E3636413DAF
 'use strict';
 import $log from 'hlog';
 
@@ -155,13 +155,13 @@ class ShopFloorExecutionService {
             },
             {
                 alignment: 'center',
-                dataField: 'preventIfPriorInComplete',
+                dataField: 'preventIfPriorIncomplete',
                 caption: lang.PREVENT_PROCESSING_IF_PRIOR_OPERATIONS_ARE_INCOMPLETE,
                 allowEditing: false,
                 dataType: 'boolean',
                 width: 190,
                 calculateCellValue: function (data) {
-                    let cellvalue = (data.preventIfPriorInComplete == 'T' || data.preventIfPriorInComplete == true) ? true : false;
+                    let cellvalue = (data.preventIfPriorIncomplete == 'T' || data.preventIfPriorIncomplete == true) ? true : false;
                     return cellvalue;
                 }
             },
