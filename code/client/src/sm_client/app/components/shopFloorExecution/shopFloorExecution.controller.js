@@ -1,4 +1,4 @@
-// LINT_TAG 590B48745392C26E965CC7E5E954583D73A7210F5601568B7A9BA69A6BBE01A4
+// LINT_TAG B78A6A28E1E6E64D36582140243DFF68C0CBB3C84E0B1B0A70539D57ABA0CB21
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -62,7 +62,7 @@ class ShopFloorExecutionController extends ComponentController {
         }
         this.domain.showSfeHeader = true;
 
-        this.sfeViewOnly = (this.userData.menuAccessMap.SFEfrmSfeProcess822.accessType === 'E' ? false : true);
+        this.sfeViewOnly = this.hasViewOnlyAccess();
         this.sfeIPAccess = this.userCanViewPage(this.userData.menuAccessMap.IPfrmIpInspect4);
         this.sfeNCAccess = this.userCanViewPage(this.userData.menuAccessMap.NCfrmNcProcess65);
         this.sfeTestAccess = this.userCanViewPage(this.userData.menuAccessMap.SNfrmSnTestInsp5);
@@ -228,6 +228,10 @@ class ShopFloorExecutionController extends ComponentController {
             }
         });
 */
+    }
+
+    hasViewOnlyAccess() {
+        return (this.userData.menuAccessMap.SFEfrmSfeProcess822.accessType === 'E' ? false : true);
     }
 
     afterSplitterDrag() {
@@ -986,7 +990,17 @@ class ShopFloorExecutionController extends ComponentController {
         self.domain.currentOperationInfo.operation = {};
         self.domain.currentOperationInfo.woOperationStepRecord = selectedRow;
         self.domain.setSfeInstructionData(null);
-        self.performValidationForSelectedRow(selectedRow, self);
+        self.performValidationForSelectedRow(selectedRow, self).then(hasSkill => {
+            if(hasSkill) {
+                if(this.priorStepOrdersIncomplete()) {
+                    self.sfeViewOnly = true;
+                    self.domain.sfeViewOnly = self.sfeViewOnly;
+                } else {
+                    self.sfeViewOnly = self.hasViewOnlyAccess();
+                    self.domain.sfeViewOnly = self.sfeViewOnly;
+                }
+            }
+        });
 
         let dataGrid = getGridInstance(this.sfeOperationQuickGridContainer);
         dataGrid.selectRows(this.domain.currentOperationInfo.woOperationStepRecord, false);
@@ -2104,13 +2118,13 @@ class ShopFloorExecutionController extends ComponentController {
             },
             {
                 alignment: 'center',
-                dataField: 'preventIfPriorInComplete',
+                dataField: 'preventIfPriorIncomplete',
                 caption: lang.PREVENT_PROCESSING_IF_PRIOR_OPERATIONS_ARE_INCOMPLETE,
                 allowEditing: false,
                 dataType: 'boolean',
                 width: 190,
                 calculateCellValue: function (data) {
-                    let cellvalue = (data.preventIfPriorInComplete == 'T' || data.preventIfPriorInComplete == true) ? true : false;
+                    let cellvalue = (data.preventIfPriorIncomplete == 'T' || data.preventIfPriorIncomplete == true) ? true : false;
                     return cellvalue;
                 }
             }
@@ -2119,6 +2133,9 @@ class ShopFloorExecutionController extends ComponentController {
     }
 
     completions(completeAll) {
+        if(this.priorStepOrdersIncomplete()) {
+            return;
+        }
         let currentOp = this.domain.currentOperationInfo;
         let params = {
             "workOrder": this.domain.selectedWorkOrderData.workOrder,
@@ -4181,6 +4198,27 @@ class ShopFloorExecutionController extends ComponentController {
         angular.element('#assetNumberQuery').modal('hide');
         //this.domain.queryData = rowData[0];
         this.toolNumEntry.toolNum = rowData[0].toolNum;
+    }
+
+    priorStepOrdersIncomplete() {
+        // let deferred = this.$q.defer();
+        let row = this.domain.currentOperationInfo.woOperationStepRecord;
+        let gridData = this.domain.originalOperationGridData;
+        let incompleteOperation = null;
+        if (row && gridData && gridData.length > 1 && row.preventIfPriorIncomplete == "T" && row.operationStatus != "C") {
+            let selectedRowIndex = gridData.indexOf(row);
+            for (let i = 0; i < selectedRowIndex; i++) {
+                if (gridData[i].operationStatus != "C") {
+                    incompleteOperation = gridData[i].operationCode;
+                    break;
+                }
+            }
+        }
+        if(incompleteOperation) {
+            this.warningMessage = this.vari[0].WARN_COMPLETE_PRIOR_OPERATION.replace("%1%", incompleteOperation);
+            angular.element('#sfeWarningMess').modal('show');
+        }
+        return incompleteOperation;
     }
 }
 

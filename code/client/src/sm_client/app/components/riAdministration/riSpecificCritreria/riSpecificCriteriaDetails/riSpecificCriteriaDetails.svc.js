@@ -1,4 +1,4 @@
-// LINT_TAG 1AED850172106C6D8273E255CC5AB22CCADB7DB160C5B83EB11CAB02DBDC9EE9
+// LINT_TAG 119B0DA9926B1BFE59BEFAF891F088D9AB2409D88706F41CAEB175D8A45A4D19
 'use strict';
 
 class riSpecificCriteriaListService {
@@ -26,6 +26,11 @@ class riSpecificCriteriaListService {
         let columns = [
            {
                alignment: 'center',
+               dataField: 'critRev',
+               caption: lang.CRITERIA_REVISION
+           },
+           {
+               alignment: 'center',
                dataField: 'operationCode',
                caption: lang.OPERATION_CODE
            },
@@ -49,11 +54,6 @@ class riSpecificCriteriaListService {
                dataField: 'dateApproved',
                dataType: "date",
                caption: lang.DATE_APPROVED
-           },
-           {
-               alignment: 'center',
-               dataField: 'critRev',
-               caption: lang.CRITERIA_REVISION
            },
            {
                alignment: 'center',
