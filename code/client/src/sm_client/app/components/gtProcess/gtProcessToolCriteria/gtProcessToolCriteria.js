@@ -1,4 +1,4 @@
-// LINT_TAG 58326B8A26054E2D3E7C6C28C5F7C6B74B77BDCE4B250301AF689B51D108A0E6
+// LINT_TAG 585E471D70D234B868E780D5DAD61FD0D10E803BAFEE9F69CC5804141F9A049C
 'use strict';
 import angular from 'angular';
 import 'angular-ui-router';
@@ -9,9 +9,10 @@ import * as dx from 'DevExpress';
 import Grid from '../../grid/grid';
 import gtProcessToolCriteriaComponent from './gtProcessToolCriteria.component';
 import gtProcessToolCriteriaService from './gtProcessToolCriteria.svc';
+import MemoTextFindForm from '../../common/memoTextFindForm/memoTextFindForm';
 
 let gtProcessToolCriteria = angular.module('gtprocesstoolcriteria', [
-	'ui.router','dx','ngSanitize','app.common', 'grid'
+	'ui.router','dx','ngSanitize','app.common', 'grid', MemoTextFindForm.name,
 ])
     .config(($stateProvider, $urlRouterProvider)=>{
         $urlRouterProvider.otherwise('/');
