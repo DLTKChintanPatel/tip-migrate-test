@@ -1,4 +1,4 @@
-// LINT_TAG CE451BB2318D4CA9594359BFDE7ADEFB7A05A21D266DD37C5BC3B67E37296FA
+// LINT_TAG 87B545F2328BE4F53AF17CB1A64EFC8E98E7A781C72F9CDB814963359E4FD114
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -845,6 +845,17 @@ public class PurchasingDetailDAO extends BaseDAO {
         });
 
         return resultList;
+    }
+    
+    @Transactional
+    public List<RiPoLineItemAudit> getFullPoAuditTrail(PurchasingDetailRequestDTO request) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(RiPoLineItemAudit.class);
+        cr.add(Restrictions.eq("poNumber", request.getPoNumber()));
+        cr.add(Restrictions.eq("releaseNum", request.getReleaseNumber()));
+        cr.add(Restrictions.eq("poLine", request.getPoLine()));
+        cr.add(Restrictions.eq("businessUnit", request.getBusinessUnit()));
+        return (List<RiPoLineItemAudit>)cr.list();
     }
     
     @Transactional
