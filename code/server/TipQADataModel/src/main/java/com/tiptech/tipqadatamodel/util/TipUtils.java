@@ -1,4 +1,4 @@
-// LINT_TAG B9A6EF93D953DD6B88B728BB9A0FCF223C2CE067C92B3C2DD61B682303D08FCF
+// LINT_TAG DDBB0BBD1A6CF846FA4FB85B0CFB8402A229BA48D7253C03DB82EE11D195D1A9
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -6,9 +6,14 @@
  */
 package com.tiptech.tipqadatamodel.util;
 
+import java.io.BufferedReader;
 import java.io.File;
+import java.io.IOException;
 import java.math.BigDecimal;
+import java.sql.Clob;
+import java.sql.SQLException;
 import java.util.Date;
+import static java.util.Objects.isNull;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 
@@ -105,4 +110,22 @@ public final class TipUtils {
         }
         return one.equals(two);
     }
+    
+    public static String clobToString(Object obj) throws SQLException, IOException {
+        String result = null;
+
+        if (!isNull(obj)) {
+            StringBuilder sb = new StringBuilder();
+            try (BufferedReader br = new BufferedReader(((Clob)obj).getCharacterStream())) {
+                String line;
+                while (null != (line = br.readLine())) {
+                    sb.append(line);
+                }
+                br.close();
+            }
+            result = sb.toString();
+        }
+        return result;
+    }
+    
 }

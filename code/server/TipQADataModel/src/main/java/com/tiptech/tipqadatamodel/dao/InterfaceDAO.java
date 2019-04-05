@@ -1,4 +1,4 @@
-// LINT_TAG E0AFB74F3CE238A0DA2E30C07CE79F39891144B7288E4F2C9093E16B6A744B8
+// LINT_TAG DC6F55275A43252432A04296D56A1F3B4D14700601E4C6ABD82B6E919ADA41D3
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -11,6 +11,7 @@ import com.tiptech.tipqadatamodel.domain.GHostInfo;
 import com.tiptech.tipqadatamodel.domain.GInterfaceProfile;
 import com.tiptech.tipqadatamodel.domain.GInterfaceProfileBu;
 import com.tiptech.tipqadatamodel.dto.AgentInfoDTO;
+import com.tiptech.tipqadatamodel.dto.AgentLogDTO;
 import com.tiptech.tipqadatamodel.dto.InterfaceProfileRequestDTO;
 import com.tiptech.tipqadatamodel.dto.InterfaceProfileToBuDTO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
@@ -215,7 +216,7 @@ public class InterfaceDAO {
         return qryResults;
     }
 
-    public List<AgentInfoDTO> getAgentsInfo(String agentServer, String businessUnit, String mrpType) throws SQLException, IOException {
+    public List<AgentInfoDTO> getAgentsInfo(String agentServer, String businessUnit, String serviceType) throws SQLException, IOException {
         List<AgentInfoDTO> response = new ArrayList();
         
         StringBuilder sql = new StringBuilder(1024);
@@ -223,18 +224,47 @@ public class InterfaceDAO {
 		sql.append("from G_AGENT_STATUS_V ");
 		sql.append("where AGENT_SERVER = :agentServer ");
 		sql.append("  and BUSINESS_UNIT = :businessUnit ");
-		sql.append("  and SERVICE_TYPE = :mrpType ");
+		sql.append("  and SERVICE_TYPE = :serviceType ");
 		sql.append("order by INTERFACE_TYPE, AGENT_TYPE ");
 		
         Session session = sessionFactory.getCurrentSession();
         SQLQuery query = session.createSQLQuery(sql.toString());
         query.setParameter("agentServer", agentServer);
         query.setParameter("businessUnit", businessUnit);
-        query.setParameter("mrpType", mrpType);
+        query.setParameter("serviceType", serviceType);
 
         List<Object[]> agentsInfo = query.list();
         for (Object[] queryResult : agentsInfo) {
             AgentInfoDTO dto = new AgentInfoDTO(queryResult);
+            response.add(dto);
+        }    
+
+        return response;
+    }
+    
+    public List<AgentLogDTO> getAgentLog(String businessUnit, String serviceType, String processType, String agentType) throws SQLException, IOException {
+        List<AgentLogDTO> response = new ArrayList();
+        
+        StringBuilder sql = new StringBuilder(1024);
+		sql.append("select D.LOG_DATE, D.LOG_TRACE ");
+		sql.append("from G_AGENT_LOG_HEADER H, G_AGENT_LOG_DETAIL D ");
+		sql.append("where H.LOG_ID = D.LOG_ID");
+		sql.append("  and BUSINESS_UNIT = :businessUnit ");
+		sql.append("  and SERVICE_TYPE = :serviceType ");
+		sql.append("  and PROCESS_TYPE = :processType ");
+		sql.append("  and AGENT_TYPE = :agentType ");
+		sql.append("order by H.LOG_ID, D.LOG_DATE ");
+		
+        Session session = sessionFactory.getCurrentSession();
+        SQLQuery query = session.createSQLQuery(sql.toString());
+        query.setParameter("businessUnit", businessUnit);
+        query.setParameter("serviceType", serviceType);
+        query.setParameter("processType", processType);
+        query.setParameter("agentType", agentType);
+
+        List<Object[]> agentLogs = query.list();
+        for (Object[] queryResult : agentLogs) {
+            AgentLogDTO dto = new AgentLogDTO(queryResult);
             response.add(dto);
         }    
 
