@@ -1,4 +1,4 @@
-// LINT_TAG 69835FA7CD2563128D45BBEFD64F1F87B71B55A446576278A71BC0B10819B97F
+// LINT_TAG AD13C13F1B99715C5B69D4AB72CC3CB766E41A56FCC7B4C54F6BEB757CE1531D
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -7,10 +7,13 @@
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
+import com.tiptech.tipqadatamodel.dao.GtCalCriteriaSpecificCalibrationDAO;
+import com.tiptech.tipqadatamodel.dao.GtCommCritDAO;
 import com.tiptech.tipqadatamodel.dao.GtCustTransDAO;
 import com.tiptech.tipqadatamodel.dao.GtLocationDAO;
 import com.tiptech.tipqadatamodel.dao.GtIntervalResultDAO;
 import com.tiptech.tipqadatamodel.dao.GtMasterDAO;
+import com.tiptech.tipqadatamodel.dao.GtProcessDAO;
 import com.tiptech.tipqadatamodel.dao.GtRrHeaderDAO;
 import com.tiptech.tipqadatamodel.dao.GtStatusDAO;
 import com.tiptech.tipqadatamodel.dao.GtStockRoomDAO;
@@ -23,12 +26,18 @@ import com.tiptech.tipqadatamodel.dao.SecurityDAO;
 import com.tiptech.tipqadatamodel.dao.WorkOrderDAO;
 import com.tiptech.tipqadatamodel.domain.AcGtAccess;
 import com.tiptech.tipqadatamodel.domain.GWorkOrders;
+import com.tiptech.tipqadatamodel.domain.GtCalCriteria;
+import com.tiptech.tipqadatamodel.domain.GtCalRecord;
+import com.tiptech.tipqadatamodel.domain.GtCalResult;
+import com.tiptech.tipqadatamodel.domain.GtCommCrit;
+import com.tiptech.tipqadatamodel.domain.GtCommToCrit;
 import com.tiptech.tipqadatamodel.domain.GtCustTrans;
 import com.tiptech.tipqadatamodel.domain.GtLocation;
 import com.tiptech.tipqadatamodel.domain.GtIntervalResult;
 import com.tiptech.tipqadatamodel.domain.GtMaster;
 import com.tiptech.tipqadatamodel.domain.GtMasterHist;
 import com.tiptech.tipqadatamodel.domain.GtMasterUsage;
+import com.tiptech.tipqadatamodel.domain.GtNumResult;
 import com.tiptech.tipqadatamodel.domain.GtToolUse;
 import com.tiptech.tipqadatamodel.domain.GtTransUse;
 import com.tiptech.tipqadatamodel.domain.GtType;
@@ -37,7 +46,9 @@ import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GageRRAnalysisQueryResonseDTO;
 import com.tiptech.tipqadatamodel.dto.GtAllowPairDTO;
+import com.tiptech.tipqadatamodel.dto.GtCalCriteriaSpecificCalibrationRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GtCommonTransactionInDataDTO;
+import com.tiptech.tipqadatamodel.dto.GtCriteriaDTO;
 import com.tiptech.tipqadatamodel.dto.GtIntervalResultRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GtIssuedToUpdateDTO;
 import com.tiptech.tipqadatamodel.dto.GtMasterRequestDTO;
@@ -50,8 +61,11 @@ import com.tiptech.tipqadatamodel.dto.GtTransactionInTransferInDTO;
 import com.tiptech.tipqadatamodel.dto.QueryOptionsDTO;
 import com.tiptech.tipqadatamodel.dto.QueryRequestDTO;
 import com.tiptech.tipqadatamodel.dto.QuerySpecificDTO;
+import com.tiptech.tipqadatamodel.dto.gtToolCriteriaDTO;
+import com.tiptech.tipqadatamodel.dto.gtToolCriteriaSaveDTO;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
+import static com.tiptech.tipqadatamodel.util.PropertyHelper.copyProperties;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import com.tiptech.tipqaservices.dto.GageRRAnalysisQueryRequestDTO;
 import com.tiptech.tipqaservices.dto.GetAssetStatusListResponseDTO;
@@ -84,7 +98,7 @@ import com.tiptech.tipqaservices.dto.SaveGtTransactionInTransferInResponseDTO;
 import com.tiptech.tipqaservices.dto.SaveUpdateRecordToolUsagesRequestDTO;
 import com.tiptech.tipqaservices.enums.ValidationType;
 import com.tiptech.tipqaservices.util.ResultAndMessage;
-import java.math.BigDecimal;
+import com.tiptech.tipqaservices.util.DebugUtility;
 import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.Date;
@@ -93,6 +107,7 @@ import java.util.HashSet;
 import java.util.Iterator;
 import java.util.List;
 import java.util.Map;
+import static java.util.Objects.isNull;
 import java.util.Set;
 import org.apache.commons.lang3.SerializationUtils;
 import org.apache.commons.lang3.StringUtils;
@@ -185,6 +200,15 @@ public class GageAndToolService {
     
     @Autowired
     private GtRrHeaderDAO gtRrHeaderDAO;
+    
+    @Autowired
+    private GtProcessDAO gtProcessDAO;
+    
+    @Autowired
+    private GtCommCritDAO gtCommCritDAO;
+    
+    @Autowired
+    private GtCalCriteriaSpecificCalibrationDAO gtCalCriteriaSpecificCalibrationDAO;
 
     public GtStockRoomListResponse getToolTypeToStockRoomLocation(BaseRequestDTO req) {
         GtStockRoomListResponse response = new GtStockRoomListResponse();
@@ -637,7 +661,7 @@ public class GageAndToolService {
             }
             req.setWhoModified(userInfo.getLoginId());
             req.setToolNumRev(gtMaster.getToolNumRev() + 1);
-            PropertyHelper.copyProperties(req, gtMaster);
+            copyProperties(req, gtMaster);
             gtMasterDao.saveOrUpdateGtMaster(gtMaster, false);
         }
         BeanUtils.copyProperties(gtMaster, response);
@@ -713,7 +737,7 @@ public class GageAndToolService {
             Date now = dateUtils.getCurrentDBDate();
             if(req.isIsNew()) {
                 GtMaster newGtMaster = new GtMaster();
-                PropertyHelper.copyProperties(req, newGtMaster);     
+                copyProperties(req, newGtMaster);     
                 this.initializeGtMaster(newGtMaster);
                 newGtMaster.setWhoModified(userInfo.getLoginId());
                 newGtMaster.setDateModified(now);
@@ -761,7 +785,7 @@ public class GageAndToolService {
                         req.setStatusCodeLogin(userInfo.getLoginId());
                         req.setStatusCodeDate(now);
                     }
-                    PropertyHelper.copyProperties(req, gtMaster);
+                    copyProperties(req, gtMaster);
                     this.updateMemoText(req, gtMaster);
                     gtMasterDAO.saveOrUpdateGtMaster(gtMaster, req.isIsNew());
                     gtMaster = gtMasterDAO.getGtMaster(req.getBusinessUnit(), gtMaster.getToolNum());
@@ -1469,5 +1493,155 @@ public class GageAndToolService {
         }
         response.setFailsList(failsList);
         return response;
+    }
+    
+    //made public so i can commit but should be put back to private when init gt is finished
+    public void initiateGtToolCriteria(GtCalRecord gtCalRecord, GtMaster gtMaster) throws Exception {
+        List<GtCriteriaDTO> criteriaList = new ArrayList<>();
+        List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(gtMaster.getBusinessUnit());
+        //get common criteria list
+        List<GtCommToCrit> comCritList = gtProcessDAO.getGtComToCritList(gtCalRecord.getBusinessUnit(), gtMaster.getCommRefNum());
+        for(GtCommToCrit rel : comCritList) {
+            GtCommCrit comm = gtCommCritDAO.getCommonCalibration(rel.getCritCode(), businessUnitList);
+            // TODO: check if criteria applies to
+            GtCriteriaDTO gtCriteriaDTO = new GtCriteriaDTO();
+            copyProperties( comm, gtCriteriaDTO );
+            criteriaList.add(gtCriteriaDTO);
+        }
+        //get specific criteria 
+        GtCalCriteriaSpecificCalibrationRequestDTO specReq = new GtCalCriteriaSpecificCalibrationRequestDTO();
+        specReq.setBusinessUnit(gtMaster.getBusinessUnit());
+        specReq.setToolNum(gtMaster.getToolNum());
+        List<GtCalCriteria> specCritList = gtCalCriteriaSpecificCalibrationDAO.getSpecificCalibration(businessUnitList, specReq);
+        for(GtCalCriteria rel : specCritList) {
+            // TODO: check if criteria applies to
+            GtCriteriaDTO gtCriteriaDTO = new GtCriteriaDTO();
+            copyProperties( rel, gtCriteriaDTO );
+            criteriaList.add(gtCriteriaDTO);
+        }
+        
+        createGtToolCriteria(gtCalRecord, criteriaList);
+    }
+    
+    private List<gtToolCriteriaSaveDTO> createGtToolCriteria ( GtCalRecord gtCalRecord, List<GtCriteriaDTO> gtCriteriaDTO ) throws Exception {
+        List<gtToolCriteriaSaveDTO> response = new ArrayList<>();
+        for(GtCriteriaDTO crit : gtCriteriaDTO){
+            GtCalResult calResult = new GtCalResult();
+            calResult.setGtsn(gtCalRecord.getGtsn());
+            calResult.setCritSn(crit.getCritSn());
+            calResult.setCritRev(crit.getCritRev());
+            calResult.setSkillLevel(crit.getSkillLevel());
+            calResult.setCalResultMtsn( 0L );
+            calResult.setCritType(crit.getCritType());
+            calResult.setCritCodeOrder(crit.getCritCodeOrder());
+            calResult.setBusinessUnit(crit.getBusinessUnit());
+            calResult.setRevision( 1 );
+            calResult.setIsTextRevised( "F" );
+            calResult.setCritCode(crit.getCritCode());
+            calResult.setInsertedCriteriaSn(crit.getInstMtsn());
+            calResult.setResultAttachmentGrp( 0L );
+            calResult.setInstAttachmentGrp(crit.getAttachmentGrp());
+
+            if ( !"H".equals( calResult.getCritType() ) ) {
+                //TIPQA doesn't save hidden criteria
+                gtProcessDAO.saveGtCalResult( calResult );
+            }
+               
+            if ( !"H".equals( calResult.getCritType() ) ) {
+                //TIPQA doesn't save hidden criteria
+                gtToolCriteriaDTO toolCriteria = new gtToolCriteriaDTO();
+                copyProperties( crit, toolCriteria );
+                response.addAll( generateRequiredMeasurementRows( toolCriteria, gtCalRecord.getGtsn()) );
+            }
+        }
+        
+        return response;
+    }
+    
+    private List<gtToolCriteriaSaveDTO> generateRequiredMeasurementRows ( gtToolCriteriaDTO inputCriteriaDTO, long gtsn ) throws Exception {
+        if ( isNull( inputCriteriaDTO ) ) {
+            throw new IllegalArgumentException( DebugUtility.objToString( inputCriteriaDTO, gtToolCriteriaDTO.class ) );
+        }
+        //Loop based on number of samples. 
+        /*      
+         1)     “Piece” will start out a 001 and increment, 002, 003, 004, etc. as needed.
+         2)     We load the criteria based on the “Preload Data Capture Grid” settings from the Criteria.            
+         3)     When the criteria Preload Type is 1, do not populate the piece field. 
+         4)     Because Tools can not have a quantity Minimum row is defaulted to 1.
+         */
+        long numRows = 1;
+        long sampleSize = ( ( inputCriteriaDTO.getSampleSize() == 0 ) ? 1 : inputCriteriaDTO.getSampleSize() );
+                
+        List<gtToolCriteriaSaveDTO> critList = new ArrayList();
+        gtToolCriteriaDTO dto = new gtToolCriteriaDTO();
+        copyProperties( inputCriteriaDTO, dto, PropertyHelper.getNullPropertyNames( inputCriteriaDTO ) );
+        GtNumResult gtNumResult = null;
+        // Blank Criteria
+        if ( inputCriteriaDTO.getPreloadQtyType() != null ) {
+            switch ( inputCriteriaDTO.getPreloadQtyType() ) {
+                // Tools do not have quantity so "M" is techiniclly invalid param
+                case "M":
+//                    numRows = sampleSize;
+//                    for ( int i = 1; i <= numRows; i++ ) {
+//                        gtNumResult = appendMeasurement( dto, gtsn, i );
+//                        critList.add( mergeBackGtNumResult( dto, gtNumResult ) );
+//                    }
+//                    break;
+                case "1":
+                    gtNumResult = appendMeasurement( dto, gtsn, 0 );
+                    critList.add( mergeBackGtNumResult( dto, gtNumResult ) );
+                    break;
+                case "S":
+                    numRows = dto.getNumberRowsPerPiece() == 0 ? 1 : dto.getNumberRowsPerPiece();
+                    for ( int i = 1; i <= sampleSize; i++ ) {
+                        for ( int j = 1; j <= numRows; j++ ) {
+                            gtNumResult = appendMeasurement( dto, gtsn, i  );
+                            critList.add( mergeBackGtNumResult( dto, gtNumResult ) );
+                        }
+                    }
+                    break;
+                default:
+                    break;
+            }
+        } else if ( inputCriteriaDTO.getCritType().equals( "X" ) ) {
+            gtNumResult = appendMeasurement( dto, gtsn, 0 );
+            critList.add( mergeBackGtNumResult( dto, gtNumResult ) );
+        }
+        return critList;
+    }
+    
+    private GtNumResult appendMeasurement ( gtToolCriteriaDTO dto, long gtsn, int piece ) throws Exception {
+        if ( isNull( dto ) ) {
+            throw new IllegalArgumentException( DebugUtility.objToString( dto, gtToolCriteriaDTO.class ) );
+        }
+        
+        GtNumResult gtNumResult = new GtNumResult();
+        gtNumResult.setGtsn( gtsn );
+        gtNumResult.setCritCode( dto.getCritCode() );
+        gtNumResult.setRStatus( "A" );
+        gtNumResult.setCritType( dto.getCritType() );
+        gtNumResult.setCritSn( dto.getCritSn() );
+        gtNumResult.setBusinessUnit( dto.getBusinessUnit() );
+        if ( piece > 0 ) {
+            gtNumResult.setPiece( String.format( "%03d", piece ) );
+        } else {
+            gtNumResult.setPiece( "" );
+        }
+        gtNumResult.setMeasurementType( dto.getMeasurementType() );
+
+        if ( !gtNumResult.getCritType().equals( "X" ) ) {
+            gtNumResult.setGtsn( gtProcessDAO.saveGtNumResult( gtNumResult ) );
+        }
+        return gtNumResult;
+    }
+    
+    private gtToolCriteriaSaveDTO mergeBackGtNumResult ( gtToolCriteriaDTO dto, GtNumResult gtNumResult ) throws Exception {
+        if ( isNull( gtNumResult ) ) {
+            throw new IllegalArgumentException( DebugUtility.objToString( gtNumResult, GtNumResult.class ) );
+        }
+        gtToolCriteriaSaveDTO c = new gtToolCriteriaSaveDTO();
+        copyProperties( dto, c, PropertyHelper.getNullPropertyNames( dto ) );
+        copyProperties( gtNumResult, c, PropertyHelper.getNullPropertyNames( gtNumResult ) );
+        return c;
     }
 }
