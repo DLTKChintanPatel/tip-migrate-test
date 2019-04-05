@@ -1,4 +1,4 @@
-// LINT_TAG 37E9D8039C819D40B1E1150A912AF953E4FB9B0BE9483AE29B724B72E1A4F20C
+// LINT_TAG 585AC0970AD1E0E747E7F77CC6E11C1BAA39F8989104942EBABF9051B9448035
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -4843,7 +4843,7 @@ public class ReceivingInspectionService {
     
     public RiSpecCriteriaListResponseDTO getRiSpecificCriteriaHistory(RiSpecificCriteriaHistoryRequestDTO req) {
         RiSpecCriteriaListResponseDTO response = new RiSpecCriteriaListResponseDTO();
-        response.setRiCriteriaRecords(riCriteriaDAO.getRiSpecificCriteriaHistory(req.getCritSn(), req.getBusinessUnit()));
+        response.setRiCriteriaRecords(riCriteriaDAO.getRiSpecificCriteriaHistory(req.getCritSn(), req.getCritCode(), req.getBusinessUnit()));
         return response;
     }
 }
