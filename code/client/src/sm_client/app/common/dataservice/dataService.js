@@ -1,4 +1,4 @@
-// LINT_TAG D80B665F7755A0CC414769F606319C466F07A3761D7154E0659FE570C3B40E72
+// LINT_TAG B2398BDDEC971EA50C8D9BBA1A8D8C321D9980E4502AAE823333377256E573E1
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -3096,7 +3096,11 @@ class DataService {
     }
 
     getPoAuditTrail(params) {
-        return this.doPut('getPoAuditTrail', params);
+        return this.doPut('SupplierManagement/getPoAuditTrail', params);
+    }
+
+    getFullPoAuditTrail(params) {
+        return this.doPut('SupplierManagement/getFullPoAuditTrail', params);
     }
 
     saveSmRecord(params) {
