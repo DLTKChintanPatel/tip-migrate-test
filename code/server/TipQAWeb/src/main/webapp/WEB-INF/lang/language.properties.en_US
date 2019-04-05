@@ -9608,3 +9608,4 @@ WARN_COMPLETE_PRIOR_OPERATION = One or more prior operation steps (%1%) have not
 RECEIVING_INSPECTION_IDENTIFICATION_AUDIT_TRAIL = Receiving Inspection Identification Audit Trail
 RECEIVING_INSPECTION_TRANSACTIONS_AUDIT_TRAIL = Receiving Inspection Transactions Audit Trial
 NO_ASSET_TYPES_FOR_SEC_GRPS = There are no Asset Types associated to your security groups. If access is required please contact your system administrator.
+DEFAULT_CRITERIA_HISTORY = Default Criteria History

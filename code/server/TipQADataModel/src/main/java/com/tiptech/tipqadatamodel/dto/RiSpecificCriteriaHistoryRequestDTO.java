@@ -1,4 +1,4 @@
-// LINT_TAG 8A40B0CD4FD0678CFFC4BC1F2E3EA175256EAE9F1CDFB476D621D15A589AE2E2
+// LINT_TAG 9CEB3E7D8258634DC686430D71C67CE467B44241E9FBE8F99633273AF55AAF8B
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -11,13 +11,22 @@ package com.tiptech.tipqadatamodel.dto;
  * @author rs
  */
 public class RiSpecificCriteriaHistoryRequestDTO extends BaseRequestDTO {
-    private long critSn;
+    private Long critSn;
+    private String critCode;
 
-    public long getCritSn() {
+    public Long getCritSn() {
         return critSn;
     }
 
-    public void setCritSn(long critSn) {
+    public void setCritSn(Long critSn) {
         this.critSn = critSn;
+    }
+
+    public String getCritCode() {
+        return critCode;
+    }
+
+    public void setCritCode(String critCode) {
+        this.critCode = critCode;
     }
 }

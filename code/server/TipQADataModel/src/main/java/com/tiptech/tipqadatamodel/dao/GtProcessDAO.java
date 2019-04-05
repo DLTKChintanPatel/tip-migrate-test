@@ -1,4 +1,4 @@
-// LINT_TAG 9F4130D11A246F9D49572DCFE8A5FD14449CB9E25B356573B3131C9063049E77
+// LINT_TAG 7B5DDD297C0FE5AAB7F41E02EB7A753C72F337CA3105DB46D5861882DA16AED
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -6,10 +6,16 @@
  */
 package com.tiptech.tipqadatamodel.dao;
 
+import com.tiptech.tipqadatamodel.domain.GtCalResult;
+import com.tiptech.tipqadatamodel.domain.GtCalResultHist;
+import com.tiptech.tipqadatamodel.domain.GtCommToCrit;
+import com.tiptech.tipqadatamodel.domain.GtNumResult;
+import com.tiptech.tipqadatamodel.domain.ZNextId;
 import com.tiptech.tipqadatamodel.dto.CustomDataDTO;
 import com.tiptech.tipqadatamodel.dto.GtProcessItemDTO;
 import com.tiptech.tipqadatamodel.dto.QueryOptionsDTO;
 import com.tiptech.tipqadatamodel.dto.SelectDTO;
+import com.tiptech.tipqadatamodel.util.PropertyHelper;
 import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.Date;
@@ -18,7 +24,10 @@ import java.util.Map;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.codehaus.plexus.util.StringUtils;
+import org.hibernate.Criteria;
 import org.hibernate.Session;
+import org.hibernate.Transaction;
+import org.hibernate.criterion.Restrictions;
 import org.hibernate.query.NativeQuery;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
@@ -227,6 +236,71 @@ public class GtProcessDAO extends BaseDAO {
         }
 
         return records;
+    }
+    
+    public long saveGtNumResult ( GtNumResult gtNumResult ) throws Exception {
+        Transaction tx = null;
+        ZNextId gtNumResultNext = null;
+        boolean newGtNumResult = gtNumResult.getNumResultSn() == 0;
+        if ( gtNumResult.getNumResultSn() == 0 ) {
+            gtNumResultNext = getNext( "GT_NUM_RESULT", gtNumResult.getBusinessUnit(), "NUM_RESULT_SN" );
+            gtNumResult.setNumResultSn( gtNumResultNext.getNextId() );
+            logger.info( "NEXT ID=" + gtNumResultNext.getNextId() + " PEICE=" + gtNumResult.getPiece() );
+        }
+        Session session = sessionFactory.openSession();
+        try {
+            tx = session.beginTransaction();
+            tx.setTimeout( 1000 );
+            if ( newGtNumResult ) {
+                session.save( gtNumResult );
+            } else {
+                session.update( gtNumResult );
+            }
+            tx.commit();
+            session.close();
+        } catch ( Exception iae ) {
+            tx.rollback();
+            session.close();
+            Exception exception = new Exception( iae );
+            throw exception;
+
+        }
+        return gtNumResult.getNumResultSn();
+    }
+    
+    public void saveGtCalResult ( GtCalResult gtResult ) throws Exception {
+        Transaction tx = null;
+        Session session = sessionFactory.openSession();
+        try {
+            tx = session.beginTransaction();
+            tx.setTimeout( 1000 );
+
+            GtCalResultHist gtCalResultHist = new GtCalResultHist();
+            PropertyHelper.copyProperties( gtResult, gtCalResultHist, PropertyHelper.getNullPropertyNames( gtResult ) );
+            session.saveOrUpdate( gtResult );
+            session.save( gtCalResultHist );
+            tx.commit();
+            session.close();
+
+        } catch ( Exception e ) {
+            if ( tx != null ) {
+                tx.rollback();
+            }
+            session.close();
+            throw e;
+        }
+    }
+    
+    public List<GtCommToCrit> getGtComToCritList ( String businessUnit, String commRefNum ) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria( GtCommToCrit.class );
+
+        cr.add( Restrictions.eq( "commRefNum", commRefNum ) );
+        cr.add( Restrictions.eq( "businessUnit", businessUnit ) );
+
+        List<GtCommToCrit> inspections = cr.list();
+
+        return inspections;
     }
     
 }
