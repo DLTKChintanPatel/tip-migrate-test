@@ -1,3 +1,4 @@
+// LINT_TAG 4A1B121EA0BDFB71E50945B30C458B753EB4C115EF8D69C2FE57D0E0C65B7D43
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -8,7 +9,13 @@ package com.tiptech.tipqadatamodel.dao;
 import com.tiptech.tipqadatamodel.domain.GtPreventMaintenance;
 import com.tiptech.tipqadatamodel.dto.GtPreventMaintenanceRequestDTO;
 import com.tiptech.tipqadatamodel.util.StringHelper;
+import java.util.ArrayList;
 import java.util.List;
+import javax.persistence.criteria.CriteriaBuilder;
+import javax.persistence.criteria.CriteriaQuery;
+import javax.persistence.criteria.Predicate;
+import javax.persistence.criteria.Root;
+import org.apache.maven.shared.utils.StringUtils;
 import org.hibernate.Criteria;
 import org.hibernate.SQLQuery;
 import org.hibernate.Session;
@@ -30,6 +37,43 @@ public class GtPreventMaintenanceDAO {
     
     @Autowired
     private SessionFactory sessionFactory;
+    
+    public List<GtPreventMaintenance> getGtPreventMaintenance(String businessUnit, String toolNum, String intervalType) {
+        Session session = sessionFactory.getCurrentSession();
+        return getGtPreventMaintenance(session, businessUnit, toolNum, intervalType);
+    }
+    
+    public List<GtPreventMaintenance> getGtPreventMaintenance(Session session, String businessUnit, String toolNum, String intervalType) {
+        CriteriaBuilder builder = session.getCriteriaBuilder();
+        CriteriaQuery<GtPreventMaintenance> criteria = builder.createQuery(GtPreventMaintenance.class);
+        Root<GtPreventMaintenance> root = criteria.from(GtPreventMaintenance.class);
+
+        final List<Predicate> predicates = new ArrayList<>(3);
+
+        predicates.add(builder.equal(root.get("businessUnit"), businessUnit));
+        
+        if(StringUtils.isNotEmpty(toolNum)) {
+            if(toolNum.contains("%") || toolNum.contains("_")) {
+                predicates.add(builder.like(root.get("toolNum"), toolNum));
+            } else {
+                predicates.add(builder.equal(root.get("toolNum"), toolNum));
+            }
+        }
+        
+        if(StringUtils.isNotEmpty(intervalType)) {
+            if(intervalType.contains("%") || intervalType.contains("_")) {
+                predicates.add(builder.like(root.get("intervalType"), intervalType));
+            } else {
+                predicates.add(builder.equal(root.get("intervalType"), intervalType));
+            }
+        }
+        
+        criteria.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
+        
+        List<GtPreventMaintenance> list = session.createQuery(criteria).getResultList();
+        
+        return list;
+    }
 
     public List<GtPreventMaintenance> getGtPreventMaintenance(List<String> businessUnits, GtPreventMaintenanceRequestDTO req) {
         Session session = sessionFactory.getCurrentSession();

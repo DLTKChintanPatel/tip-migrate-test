@@ -1,4 +1,4 @@
-// LINT_TAG B82EF4C3A2D283F3E630D517A13F4414AB202A1C56FDE1290E329BE1FDFFBF5D
+// LINT_TAG 3B4C8FC260D294B2E4617144CBF09225E769B4743B03638009E802D8D725F4E7
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -23,7 +23,6 @@ import com.tiptech.tipqaservices.dto.GetTransactionInFromSupplierListResponseDTO
 import com.tiptech.tipqaservices.dto.GetTransactionInFromTransferListRequestDTO;
 import com.tiptech.tipqaservices.dto.GetTransactionInFromTransferListResponseDTO;
 import com.tiptech.tipqaservices.dto.GtAssetTransactionsResponseDTO;
-import com.tiptech.tipqaservices.dto.GtIntervalResultResponseDTO;
 import com.tiptech.tipqaservices.dto.GtIntervalResultResponseListDTO;
 import com.tiptech.tipqaservices.dto.GtMasterResponseDTO;
 import com.tiptech.tipqaservices.dto.GtStockRoomListResponse;
@@ -42,11 +41,16 @@ import com.tiptech.tipqaservices.service.GageAndToolService;
 import com.tiptech.tipqaservices.service.SaveGtTransactionInTransferInRequestDTO;
 import com.tiptech.tipqadatamodel.aspect.Loggable;
 import com.tiptech.tipqadatamodel.dto.GageRRAnalysisQueryResonseDTO;
+import com.tiptech.tipqadatamodel.dto.GtProcCalibResultsResponseDTO;
 import com.tiptech.tipqaservices.dto.GageRRAnalysisQueryRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GtToolUseRequestDTO;
+import com.tiptech.tipqadatamodel.dto.StandardToolUsedResponseList;
 import com.tiptech.tipqaservices.dto.GetGtToolUseResponseDTO;
+import com.tiptech.tipqaservices.dto.GtProcCalibResultsRequestDTO;
+import com.tiptech.tipqaservices.dto.GtUpdateCaliResultsRequestDTO;
 import com.tiptech.tipqaservices.dto.SaveGtIssuedToUpdateRequestDTO;
 import com.tiptech.tipqaservices.dto.SaveGtIssuedToUpdateResponseDTO;
+import com.tiptech.tipqaservices.dto.SuccessDTO;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -158,13 +162,13 @@ public class GageAndToolController {
     }
     
     @RequestMapping(value = "/gt/saveOrUpdateMaintenanceDetails", method = RequestMethod.PUT)
-    public GtIntervalResultResponseDTO saveOrUpdateGtIntervalResult(@RequestBody SaveGtIntervalResultRequestDTO request){
-        GtIntervalResultResponseDTO response = null;
+    public SuccessDTO saveOrUpdateGtIntervalResult(@RequestBody SaveGtIntervalResultRequestDTO request){
+        SuccessDTO response = null;
         try{
             response = gageAndToolService.saveOrUpdateGtIntervalResult(request);
         } catch(Exception e){
             logger.error(e.getMessage(), e);
-            response = new GtIntervalResultResponseDTO();
+            response = new SuccessDTO();
             response.setMessage(e.getMessage());
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }
@@ -374,6 +378,54 @@ public class GageAndToolController {
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
             response = new SaveGtIssuedToUpdateResponseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "gt/getGtCalibrationRecord", method = RequestMethod.PUT)
+    public GtProcCalibResultsResponseDTO getGtCalibrationRecord(@RequestBody GtProcCalibResultsRequestDTO request){
+        GtProcCalibResultsResponseDTO response = null;
+        try {
+            if (request != null && request.validate()) {
+                response = gageAndToolService.getGtCalibrationRecord(request);
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new GtProcCalibResultsResponseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "gt/getGtStdToolsUsed", method = RequestMethod.PUT)
+    public StandardToolUsedResponseList getGtStdToolsUsed(@RequestBody GtProcCalibResultsRequestDTO request){
+        StandardToolUsedResponseList response = null;
+        try {
+            if (request != null && request.validate()) {
+                response = gageAndToolService.getGtStdToolsUsed(request);
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new StandardToolUsedResponseList();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "gt/updateGtCalibResultRecord", method = RequestMethod.PUT)
+    public GtProcCalibResultsResponseDTO updateGtCalibResultRecord(@RequestBody GtUpdateCaliResultsRequestDTO request){
+        GtProcCalibResultsResponseDTO response = null;
+        try {
+            if (request != null && request.validate()) {
+                response = gageAndToolService.updateGtCalibResultRecord(request);
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new GtProcCalibResultsResponseDTO();
             response.setMessage(e.getMessage());
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }

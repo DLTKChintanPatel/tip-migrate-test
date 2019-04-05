@@ -1,4 +1,4 @@
-// LINT_TAG DC380482FADD9B1B0F7BAE2938DBB447955FE39D082530F41E44D44766C93F16
+// LINT_TAG BE4EAF5BBF7C35E3FA101B7151906FC087291793E05F4E26BEC90B033BBE766C
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -17,6 +17,8 @@ import com.tiptech.tipqadatamodel.domain.GInterfaceProfileBu;
 //import com.tiptech.tipqadatamodel.domain.AgentConfig;
 import com.tiptech.tipqadatamodel.dto.AgentInfoDTO;
 import com.tiptech.tipqadatamodel.dto.AgentInfoListResponseDTO;
+import com.tiptech.tipqadatamodel.dto.AgentLogDTO;
+import com.tiptech.tipqadatamodel.dto.AgentLogListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.AgentServersResponseDTO;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import com.tiptech.tipqadatamodel.dto.DbConnectionRequestDTO;
@@ -146,11 +148,20 @@ public class InterfaceService {
         return response;
     }    
     
-    public AgentInfoListResponseDTO getAgentsInfo(String agentServer, String businessUnit, String mrpType) throws SQLException, IOException {
+    public AgentInfoListResponseDTO getAgentsInfo(String agentServer, String businessUnit, String serviceType) throws SQLException, IOException {
         AgentInfoListResponseDTO response = new AgentInfoListResponseDTO();
         
-        List<AgentInfoDTO> agentsInfo = interfaceDAO.getAgentsInfo(agentServer, businessUnit, mrpType);
+        List<AgentInfoDTO> agentsInfo = interfaceDAO.getAgentsInfo(agentServer, businessUnit, serviceType);
         response.setAgentInfoList(agentsInfo);
+        
+        return response;
+    }
+    
+    public AgentLogListResponseDTO getAgentLog(String businessUnit, String serviceType, String processType, String agentType) throws SQLException, IOException {
+        AgentLogListResponseDTO response = new AgentLogListResponseDTO();
+        
+        List<AgentLogDTO> agentLogs = interfaceDAO.getAgentLog(businessUnit, serviceType, processType, agentType);
+        response.setAgentLogList(agentLogs);
         
         return response;
     }
