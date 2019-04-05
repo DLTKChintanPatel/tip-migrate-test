@@ -1,4 +1,4 @@
-// LINT_TAG F29C03699333AABB62DC49D03E6D7CF236B50E005D4E64FBBDBD997F2A1CE2BA
+// LINT_TAG CD0B297917417D167BF8A6627CC9465AED1CC262EB6EDF7D64D220C91A9D4731
 'use strict';
 import $log from 'hlog';
 import CodeMaintenanceController from '../codeMaintenance.controller';
@@ -116,18 +116,19 @@ class GTMasterController extends CodeMaintenanceController {
             gtType: this.userData.gtData.gtype,
             businessUnit: this.userData.businessUnit
         }
+        var self = this;
         return this.dataService.getGtType(params)
             .then(data => {
-                data = angular.copy(data.data);
-                if (data.message) {
-                    this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
+                $log.info("getGtType result: ", data);
+                if (data.data.message) {
+                    self.warningMessage = self.getVariMessage(data.data.message);
                     angular.element('#warningMessGTMasterFormView').modal('show');
                 } else {
-                    this.userData.gtData.gtTypeObj = data.gtType;
-                    this.gtType = this.userData.gtData.gtTypeObj;
-                    this.domain.gtType = this.gtType;
+                    self.userData.gtData.gtTypeObj = data.data.gtType;
+                    self.gtType = self.userData.gtData.gtTypeObj;
+                    self.domain.gtType = self.gtType;
                 }
-            })
+            });
     }
 
     getAssetClassificationList() {
