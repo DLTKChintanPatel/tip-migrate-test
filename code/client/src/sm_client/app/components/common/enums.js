@@ -1,4 +1,4 @@
-// LINT_TAG D2B6E9DFE2EDC578AFD41B2859EE48B14DB8C659829D00F2033193F4AF6CE338
+// LINT_TAG 84F998538D8BF45467EBFA6F7DF7F284C162AC01D7A6A8D0F5550B939861D6C3
 'use strict';
 
 class Enums {
@@ -154,6 +154,8 @@ class Enums {
 
         this.GT_TOOL_CRITERIA_GRID_CONTAINER = 'gtToolCriteriaGridContainer';
         
+        this.GT_STD_TOOL_NUM_CONTAINER = "stdToolNumGridContainer";
+        this.GT_STD_TOOL_NUM_GENERIC_NAME = "stdToolNumGenericName";
 
         //SN
         this.SN_RANGE_GRID_CONTAINER = 'snRangeGridContainer';
@@ -997,6 +999,11 @@ class Enums {
         // RI Transaction Audit constants
         this.RI_TRANSACT_AUDIT_GRID_CONTAINER = "riTransactAuditGridContainer";
         this.RI_TRANSACT_AUDIT_GENERIC_NAME = "riTransactAuditGenericName";
+
+        //Agent log
+        this.AGENT_LOG_GRID_CONTAINER = "agentLogGridContainer";
+        this.AGENT_LOG_GRID_GENERIC_NAME = "agentLogGridGenericName";
+
     }
 }
 

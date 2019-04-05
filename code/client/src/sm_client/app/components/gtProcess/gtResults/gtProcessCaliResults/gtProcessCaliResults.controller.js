@@ -1,4 +1,4 @@
-// LINT_TAG BB40542B7939795AC8B8F041FEF35B934F8384680179819C9B7636F6AD080601
+// LINT_TAG 66BC4EE35ABEC8798D023BC28ED807F11AD341904D3C66789EBBBFFCA1E7FB27
 'use strict';
 import $log from 'hlog';
 import GtResultController from '../gtResults.controller'
@@ -10,6 +10,9 @@ import {
     activatePivotGrid,
     updatePivotGridConfig
 } from '../../../grid/grid.controller';
+import { openLocationFindForm } from '../../../common/locationFindForm/locationFindForm.controller';
+import { openSupplierFindForm } from '../../../common/supplierFindForm/supplierFindForm.controller';
+
 
 class GtProcessCaliResultsController extends GtResultController {
     constructor(gtProcessCaliResultsService, dataService, $state, gtprocessdomain, $stateParams, $q, $scope, $location, $timeout, gtprocessservice) {
@@ -17,13 +20,12 @@ class GtProcessCaliResultsController extends GtResultController {
         this.scope = $scope;
         this.location = $location;
         this.$state = $state;
-        // this.fromState = $stateParams.fromState;
-        // this.nonTraceableResultService = nonTraceableResultService;
+        this.gtProcessCaliResultsService = gtProcessCaliResultsService;
         // this.parentScope = $scope.$parent.$parent.vm;
-        // this.receivingInspectionService = receivingInspectionService;
-        // this.messageDialogBoxService = messageDialogBoxService;
-        // this.RINonTraceableResultGridContainer = this.enums.RI_NON_TRACEABLE_RESULT_LIST_GRID_CONTAINER;
-        // this.RINonTraceableResultGenericName = this.enums.RI_NON_TRACEABLE_RESULT_LIST_GENERIC_NAME;
+        this.domain = gtprocessdomain;
+        this.stdToolNumGridContainer = this.enums.GT_STD_TOOL_NUM_CONTAINER;
+        this.stdToolNumGenericName = this.enums.GT_STD_TOOL_NUM_GENERIC_NAME;
+        this.stdToolNumGridData = [];
         // let self = this;
 
         // this.getAttachmentSettings();
@@ -35,7 +37,149 @@ class GtProcessCaliResultsController extends GtResultController {
         //     }
         // });
         // this.loadGridData();
+        // this.defaultUiFields();
+        this.completeLabel = this.domain.gtType.calScreenDesc + this.vari[0].COMPLETE
+        this.loadData();
+        this.getStandardToolNumbers();
+        this.getAttachmentSettings();
+
+        if ( this.vari ) {
+            this.stdToolNumGridConfig = this.getListGridConfig( this );
+        } else {
+            $scope.$on( 'LANGUAGE_READY', function () {
+                self.vari = self.dataService.returnLanguage();
+                self.stdToolNumGridConfig = self.getListGridConfig( self );
+            } );
+        }
+    }
+
+    covertDateFieldsForUI(){
+        if(this.currentCalibRec){
+            this.currentCalibRec.dateModifiedString = this.dateToFrmtDateDetailed(this.currentCalibRec.dateModified);
+            this.currentCalibRec.completeDate = this.frmtDateToDate(this.currentCalibRec.completeDate);
+            this.currentCalibRec.calDueDate = this.frmtDateToDate(this.currentCalibRec.calDueDate);
+            this.currentCalibRec.nextCalDate = this.frmtDateToDate(this.currentCalibRec.nextCalDate);
+            this.currentCalibRec.startDate = this.frmtDateToDate(this.currentCalibRec.startDate);
+        }
+    }
+
+    loadData() {
+        if(this.domain.gtSelectRow.gtsn > 0 && this.domain.gtSelectRow.businessUnit){
+            let params = {};
+            params.gtsn = this.domain.gtSelectRow.gtsn;
+            params.businessUnit = this.domain.gtSelectRow.businessUnit;
+            params.toolNum = this.domain.gtSelectRow.toolNum;
+            this.gtProcessCaliResultsService.getGtCalibrationRecord(params).then(data => {
+                if(data.message) {
+                    this.warningMessage = data.message;
+                    angular.element("#gtCalibResultsWarningModal").modal("show");
+                } else {
+                    this.currentCalibRec = data;
+                    this.orignalCalibRec = angular.copy(data);
+                    this.inspectorsRemarksSettings.attachmentGrp = this.currentCalibRec ? this.currentCalibRec.attachmentGrp : 0;
+                    this.covertDateFieldsForUI();
+                    this.loadUILayout();
+                    // this.loadGridData();
+                    // this.loadResultRemarks();
+                }
+            });
+        }
+        else{
+            this.loadUILayout();
+        }
+    }
+
+    getStandardToolNumbers(){
+        if(this.domain.gtSelectRow.gtsn > 0 && this.domain.gtSelectRow.businessUnit){
+            let params ={
+                gtsn : this.domain.gtSelectRow.gtsn,
+                businessUnit:  this.domain.gtSelectRow.businessUnit
+            }
+            this.gtProcessCaliResultsService.getGtStdToolsUsed(params).then(data =>{
+                if(data.message){
+                    this.warningMessage = data.message;
+                    angular.element("#gtCalibResultsWarningModal").modal("show");
+                }
+                else{
+                    this.stdToolNumGridData = data.standardToolUsedList || [];
+                }
+            })
+        }
+    }
+
+    loadUILayout() {
         this.defaultUiFields();
+        let uiView = this.getUILayoutView();
+        if (!this.objectIsEmpty(this.currentCalibRec) && !this.objectIsEmpty(this.domain.gtSelectRow)) {
+            uiView.forEach(view => {
+                this.assignUILayoutDataSources(view);
+            });
+        }
+        this.lookUpUIElementById = super.createAndLoadLookUpMap( uiView );
+        this.enableDisableShowHideFields();
+    }
+
+    getAttachmentSettings() {
+        this.inspectorsRemarksSettings = {
+            "isViewOnly": this.fieldReadOnly,
+            "moduleType": "GT",
+            "canInsertAttachment": true,
+            "maxAttachmentSize": 0,
+            "allowProprietary": false,
+            "canShowProprietary": false,
+            "businessUnit": "",
+            "attachmentGrp":  0,
+            "viewingDoc": false,
+        };
+        this.setupAttachBars(this.inspectorsRemarksSettings);
+    }
+
+    loadResultRemarks() {
+        let self = this;
+        this.getMemoText(this.domain.modifiedRiIdentRec.riRecord.lotResultMtsn).then(data => {
+            self.timeout(function() {
+                self.domain.modifiedRiIdentRec.riRecord.resultText = data;
+                self.domain.riIdentRec.riRecord.resultText = data;
+            });
+        }).catch(err => {
+            self.showWarningMessages(err);
+        })
+    }
+
+    getMemoText(mtsn) {
+        if (!mtsn) {
+            return new Promise((resolve, reject) => {
+                resolve('');
+            });
+        }
+        return new Promise((res, rej) => {
+            if (this.userData) {
+                let riMemoTextRequestDTO = {
+                    "moduleType": "RI",
+                    "rStatus": "A",
+                    "mtsn": mtsn,
+                    "businessUnit": this.userData.businessUnit
+                };
+                if (riMemoTextRequestDTO.mtsn != null && riMemoTextRequestDTO.mtsn != 0) {
+                    this.receivingInspectionService.getMemoText(riMemoTextRequestDTO).then(data => {
+                        if (data.message) {
+                            rej(this.vari[0][data.message] ? this.vari[0][data.message] : data.message);
+                        } else {
+                            res(data.text);
+                        }
+                    });
+                } else {
+                    res('');
+                }
+            } else {
+                res('');
+            }
+        });
+    }
+
+    inspectorsRemarksSaveEvent(attachmentGrp) {
+        this.domain.modifiedRiIdentRec.riRecord.attachmentGrp = attachmentGrp;
+        this.valueChanged();
     }
 
     // loadGridData() {
@@ -47,89 +191,41 @@ class GtProcessCaliResultsController extends GtResultController {
     //     this.RINonTraceableResultGridConfig = this.getListGridConfig(this);
     // }
 
-    // getListGridConfig(self) {
-    //     let gridConfig = new GridController().getGridDefaultConfig();
-    //     gridConfig.columns = self.nonTraceableResultService.getListGridColumns(this.vari[0]);
-    //     gridConfig.columnAutoWidth = true;
-    //     gridConfig.wordWrapEnabled = true;
-    //     gridConfig.export = {
-    //         enabled: true
-    //     };
-    //     gridConfig.scrolling = {
-    //         mode: 'infinite'
-    //     };
-    //     gridConfig.height = 300;
-    //     gridConfig.bindingOptions = {
-    //         dataSource: 'vm.results'
-    //     };
-    //     let superOnContentReady = gridConfig.onContentReady;
-    //     gridConfig.onContentReady = (e) => {
-    //         $log.info('onContentReady');
-    //         superOnContentReady(e);
-    //         let dataGrid = getGridInstance(self.RINonTraceableResultGridContainer);
+    getListGridConfig(self) {
+        let gridConfig = new GridController().getGridDefaultConfig();
+        gridConfig.columns = self.gtProcessCaliResultsService.getListGridColumns(this.vari[0]);
+        gridConfig.columnAutoWidth = true;
+        gridConfig.wordWrapEnabled = true;
+        gridConfig.export = {
+            enabled: true
+        };
+        gridConfig.scrolling = {
+            mode: 'infinite'
+        };
+        gridConfig.height = 300;
+        gridConfig.bindingOptions = {
+            dataSource: 'vm.results'
+        };
+        let superOnContentReady = gridConfig.onContentReady;
+        gridConfig.onContentReady = (e) => {
+            $log.info('onContentReady');
+            superOnContentReady(e);
+        };
+        gridConfig.stateStoring = initGridStateStoring(self, self.stdToolNumGridContainer, self.stdToolNumGenericName);
+        gridConfig.onToolbarPreparing = (e) => {
+            getToolBarConfig(e, self, self.stdToolNumGridContainer, self.stdToolNumGenericName, self.gridConfigList, self.vari[0]);
+        };
+        gridConfig.onRowClick = (e) => {
+            
 
-    //         if (this.domain.RINonTraceableResultData.length > 0) {
-    //             let filter = dataGrid.getCombinedFilter();
-    //             $log.info('filter', filter);
-    //             let sortOptions = dataGrid.getDataSource().sort();
+        };
 
-    //             let lastSelectedRow = self.domain.currentRINonTraceableResultRecord;
-    //             let keys = dataGrid.getSelectedRowKeys();
-    //             if (keys.length == 0 && (lastSelectedRow == null || angular.equals(lastSelectedRow, {}))) {
-    //                 e.component.selectRowsByIndexes(0);
-    //                 self.receivingInspectionNonTraceableResultRowData = e.component.getSelectedRowsData(0)[0];
-    //                 if (self.receivingInspectionNonTraceableResultRowData) {
-    //                     this.domain.currentRINonTraceableResultRecord = self.receivingInspectionNonTraceableResultRowData
-    //                 }
-    //             } else if (lastSelectedRow) {
-    //                 this.changeSelectedRow();
-    //             }
+        return gridConfig;
+    }
 
-    //             self.mapSource.filter(filter ? filter : null);
-    //             self.mapSource.sort(sortOptions ? sortOptions : null);
-
-    //             self.domain.currentRINonTraceableResultResults = self.mapSource.store()._array;
-
-    //             if (filter || sortOptions) {
-    //                 self.mapSource.load()
-    //                     .done(function (items) {
-    //                         $log.info('My filtered datasource', items);
-    //                         self.domain.currentRINonTraceableResultResults = items;
-    //                         if (!self.domain.firstRINonTraceableResultLoad) {
-    //                             self.domain.currentRINonTraceableResultIndex = 0;
-    //                             self.setRecord(self.domain.currentRINonTraceableResultResults[self.domain.currentRINonTraceableResultIndex]);
-    //                             self.changeSelectedRow();
-    //                         } else {
-    //                             self.domain.firstRINonTraceableResultLoad = false;
-    //                         }
-    //                     });
-    //             }
-    //         }
-    //     };
-    //     gridConfig.stateStoring = initGridStateStoring(self, self.RINonTraceableResultGridContainer, self.RINonTraceableResultGenericName);
-    //     gridConfig.onToolbarPreparing = (e) => {
-    //         getToolBarConfig(e, self, self.RINonTraceableResultGridContainer, self.RINonTraceableResultGenericName, self.gridConfigList, self.vari[0]);
-    //     };
-    //     gridConfig.onRowClick = (e) => {
-    //         if(gridDoubleClick(e)) {
-    //             let rowData = e.data;
-    //             if(rowData && rowData.ncsn) {
-    //                 this.$state.go("app.nonconformance.ncidentification", {ncsn : rowData.ncsn});
-    //             }
-    //         } else {
-    //             this.domain.currentRINonTraceableResultRecord = e.data
-    //             this.domain.currentRINonTraceableResultIndex = this.domain.RINonTraceableResultData.indexOf(e.data);
-    //             this.changeSelectedRow();
-    //         }
-
-    //     };
-
-    //     return gridConfig;
-    // }
-
-    // getUILayoutView() {
-    //     return [this.inspectedQuantityView, this.quantityView, this.criticalView];
-    // }
+    getUILayoutView() {
+        return [this.generalFields];
+    }
 
 
     defaultUiFields() {
@@ -138,20 +234,20 @@ class GtProcessCaliResultsController extends GtResultController {
                 "elementType": "date",
                 "displayLabelID": "DATE_STARTED",
                 "isVisible": true,
-                "isReadOnly": true,
+                "isReadOnly": false,
                 "dataSourceName": "currentCalibRec",
                 "bindValue": "startDate",
             },
             {
                 "id": "supplier",
-                "elementType": "input",
+                "elementType": "searchableinput",
                 "displayLabelID": "SUPPLIER",
                 "isVisible": true,
                 "isReadOnly": true,
                 "dataSourceName": "currentCalibRec",
                 "bindValue": "supplier",
-                "ngBlurEventName": "",
-                "defaultValue": 0
+                "ngClickEventName":  "handleSupplierFindForm",
+                "isRequiredIconVisible":    false,
             },
             {
                 "id": "siteCode",
@@ -161,7 +257,7 @@ class GtProcessCaliResultsController extends GtResultController {
                 "isReadOnly": true,
                 "dataSourceName": "currentCalibRec",
                 "bindValue": "siteCode",
-                "defaultValue": 0
+                "isRequiredIconVisible":    false,
             },
             {
                 "id": "cirtificateNumber",
@@ -177,7 +273,7 @@ class GtProcessCaliResultsController extends GtResultController {
                 "elementType": "date",
                 "displayLabelID": "DATE_CALIBRATION_COMPLETED",
                 "isVisible": true,
-                "isReadOnly": true,
+                "isReadOnly": false,
                 "dataSourceName": "currentCalibRec",
                 "bindValue": "completeDate",
                 "ngBlurEventName": "",
@@ -187,7 +283,7 @@ class GtProcessCaliResultsController extends GtResultController {
                 "elementType": "input",
                 "displayLabelID": "COMPLETED_BY",
                 "isVisible": true,
-                "isReadOnly": true,
+                "isReadOnly": false,
                 "dataSourceName": "currentCalibRec",
                 "bindValue": "endLogin",
             },
@@ -241,7 +337,7 @@ class GtProcessCaliResultsController extends GtResultController {
             {
                 "id": "ncNumber",
                 "elementType": "input",
-                "displayLabelID": "NCR_QUANTITY_NEW",
+                "displayLabelID": "NC_NUMBER",
                 "isVisible": true,
                 "isReadOnly": true,
                 "dataSourceName": "currentCalibRec",
@@ -250,11 +346,22 @@ class GtProcessCaliResultsController extends GtResultController {
             {
                 "id": "ncStatus",
                 "elementType": "input",
-                "displayLabelID": "SCRAPPED",
+                "displayLabelID": "NC_STATUS",
                 "isVisible": true,
                 "isReadOnly": true,
                 "dataSourceName": "currentCalibRec",
                 "bindValue": "ncStatus",
+            },
+            {
+                "id": "calibWithAdj",
+                "elementType": "checkbox",
+                "displayLabelID": "CALIBRATED_WITH_ADJUSTMENT",
+                "isVisible": true,
+                "drawRedBorder": false,
+                "isReadOnly": true,
+                "dataSourceName": "currentCalibRec",
+                "bindValue": "calibWithAdj",
+                "ngChangeEventName": "",
             },
             {
                 "id": "startedBy",
@@ -276,13 +383,13 @@ class GtProcessCaliResultsController extends GtResultController {
                 "bindValue": "whoModified",
             },
             {
-                "id": "dateModified",
+                "id": "dateModifiedString",
                 "elementType": "input",
                 "displayLabelID": "DATE_MODIFIED",
                 "isVisible": true,
                 "isReadOnly": true,
                 "dataSourceName": "currentCalibRec",
-                "bindValue": "dateModified",
+                "bindValue": "dateModifiedString",
             },
             {
                 "id": "calibrationCost",
@@ -293,33 +400,74 @@ class GtProcessCaliResultsController extends GtResultController {
                 "dataSourceName": "currentCalibRec",
                 "bindValue": "calibrationCost",
                 "ngBlurEventName": "",
-
             },
             {
-                "id": "toolStatus",
-                "elementType": "dropdownInputCombo",
-                "displayLabelID": "TOOL_STATAUS",
-                "isVisible": true,
-                "isReadOnly": true,
-                "dataSourceName": "currentCalibRec",
-                "bindValue": "toolStatus",
+                "id":                "toolStatus",
+                "elementType":       "codeWithDescription",
+                "displayLabelID":    "TOOL_STATUS",
+                "isVisible":         true,
+                "isReadOnly":        true,
+                "dataSourceName":    "currentCalibRec",
+                "dropdownselection": "toolStatusList",
+                "bindValue":         "toolStatus",
+                "codePropertyName":  "toolStatus",
+                "descriptionPropertyName":  "toolStatusDesc",
             },
             {
-                "id": "locationCode",
-                "elementType": "searchableinput",
-                "displayLabelID": "LOCATION_CODE",
-                "isVisible": true,
-                "isReadOnly": true,
-                "dataSourceName": "currentCalibRec",
-                "bindValue": "locationCode",
-                "defaultValue": 0
+                "id":                "locationCode",
+                "elementType":       "searchableinput",
+                "displayLabelID":    "LOCATION_CODE",
+                "isVisible":         true,
+                "isReadOnly":        true,
+                "dataSourceName":    "currentCalibRec",
+                "bindValue":         "locationCode",
+                // "ngChangeEventName": "handleCaChange",
+                "ngClickEventName":  "openLocationFind",
+                "showSearch":        false,
+                "isRequiredIconVisible":    false,
             },
         ];
     }
 
+    checkSupplier(){
+        if(this.currentCalibRec && this.currentCalibRec.gtsn > 0 && this.currentCalibRec.businessUnit && this.currentCalibRec.supplier && gtMasterRec.calIntOrExt == "E"){
+            this.commonValidateSupplierAndGetSiteCodes(this.currentCalibRec, this.currentCalibRec.supplier, this.currentCalibRec.businessUnit);
+        }
+    }
 
+    handleSupplierFindForm(){
+        let params = {
+            mfgOnly : this.domain.gtType.toolMfgOnly == 'T'
+        }
+        angular.element("#supplierQuery").modal("show");
+        openSupplierFindForm(this, params);
+    }
 
+    supplierFindFormGridClickOK(selectedRow){
+        angular.element( '#supplierQuery' ).modal( 'hide' );
+        if(selectedRow && selectedRow.supplierNumber){
+            this.currentCalibRec.supplier = selectedRow.supplierNumber;
+        }
+    }
 
+    validateSupplierAndGetSiteCodes(){
+        this.checkSupplier();
+    }
+
+    openLocationFind() {
+        angular.element( '#locationQuery' ).modal( 'show' );
+        let lookupParams = {
+            moduleType : "GT"
+        }
+        openLocationFindForm(this, lookupParams, false);
+    }
+
+    locationFindFormGridClickOK ( row ) {
+        angular.element( '#locationQuery' ).modal( 'hide' );
+        if(row && row[0].locateCode){
+            this.currentCalibRec.locationCode = row[0].locateCode;
+        }
+    }
 
 }
 

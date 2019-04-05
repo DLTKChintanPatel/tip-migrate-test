@@ -1,4 +1,4 @@
-// LINT_TAG EA0761A3C2CB51EA5D6C7D99E549889CC0BE5F6FE6B4A7353BAC0B2842FD0289
+// LINT_TAG 8792ABDA2D7DF75FE9D6FC2E1DB6CD3CB5EEAAB070A480B599FB6544EDBAC8E5
 'use strict';
 import $log from 'hlog';
 import traceableElementTransactionsController from '../traceableElementTransactions.controller';
@@ -89,7 +89,6 @@ class traceableElementTransactionsFormViewController extends traceableElementTra
             "businessUnit":           "",
             "attachmentGrp":          0,
             "viewingDoc":             false,
-            "attachmentGrp": 0,
             "attachmentGrpList" : null
         };
 
@@ -492,7 +491,7 @@ class traceableElementTransactionsFormViewController extends traceableElementTra
                 "businessUnit": this.userData.businessUnit,
                 "supplier": this.record.supplier
             };
-            this.traceableElementTransactionsQueryService.validateSupplier(params).then(data => {
+            this.traceableElementTransactionsFormViewService.validateSupplier(params).then(data => {
                 this.domain.siteCodeList = data.siteCodeList || [];
                 this.record.siteCode = "";
                 if (this.domain.siteCodeList && this.record.siteCode && this.domain.siteCodeList.indexOf(this.record.siteCode) < 0) {

@@ -1,4 +1,4 @@
-// LINT_TAG 664FFF22B2E29B4CC49F9ADB4235C87055C3513C3E3F4D7B1CBCFCBCD235E90B
+// LINT_TAG 3B6169CAEFCA3FC0A72332F17C32B609087E39589EFE1A9E530FBEE1F023CF60
 'use strict';
 import $log from 'hlog';
 import IpInspectController from '../ipInspect.controller';
@@ -24,6 +24,9 @@ class IpInspectListController extends IpInspectController {
             this.domain.externalDomain = shopfloorexecutiondomain;
             if ( this.domain.externalDomain ) {
                 this.domain.externalDomain.tab = 'IP';
+                if(this.domain.externalDomain.sfeViewOnly) {
+                    this.domain.IPAccess = 'V';
+                }
             }
             this.domain.locus = 'SFE';
             this.domain.sfePwAdmin = this.domain.externalDomain.sfePwAdmin;

@@ -1,4 +1,4 @@
-// LINT_TAG B2398BDDEC971EA50C8D9BBA1A8D8C321D9980E4502AAE823333377256E573E1
+// LINT_TAG 37614592317D45D01FC15DDCEDE56E32E2B40C7C7AB5B6A24B50BCA20E136F31
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -6778,30 +6778,36 @@ class DataService {
         return this.doPut('interface/getMrpVersions', params);
     }
 
+    testDbConnection(params) {
+        return this.doPut('interface/testDbConnection', params);
+    }
+
+    getAgentServers() {
+        return this.doPut('interface/getAgentServers');
+    }
+
+    getAgentsInfo(params) {
+        return this.doPut('interface/getAgentsInfo', params);
+    }
+
+    getAgentLog(params) {
+        return this.doPut('interface/getAgentLog', params);
+    }
+
+    getMassDocReassignmentQueryList(params){
+        return this.doPut('getMassDocsReassignmentQueryResult', params);
+    }
+    
+    updateMassRecReassignment(params){
+        return this.doPut('updateMassDocReassignment', params);
+    }
+
     getSkillLevelListByPersonnelAndLoginId(params){
         return this.doPut('tm/getSkillLevelListByPersonnelAndLoginId', params);
     }
 
     updatePersonnelToSkillRealtionByPrompt(params){
         return this.doPut('tm/updatePersonnelToSkillFromWhenChangingLoginId', params);
-    }
-
-    testDbConnection(params) {
-        return this.doPut('interface/testDbConnection', params);
-    }
-
-    getMassDocReassignmentQueryList(params){
-        return this.doPut('getMassDocsReassignmentQueryResult', params);
-    }
-    getAgentsInfo(params) {
-        return this.doPut('interface/getAgentsInfo', params);
-    }
-
-    updateMassRecReassignment(params){
-        return this.doPut('updateMassDocReassignment', params);
-    }
-    getAgentServers() {
-        return this.doPut('interface/getAgentServers');
     }
 
     validateDocumentAttachment(params) {
@@ -7054,6 +7060,18 @@ class DataService {
 
     getRiRecordAuditList(params) {
         return this.doPut('ri/getRiRecordAuditList', params);
+    }
+
+    getGtCalibrationRecord(params){
+        return this.doPut('gt/getGtCalibrationRecord', params);
+    }
+
+    getGtStdToolsUsed(params){
+        return this.doPut('gt/getGtStdToolsUsed', params);
+    }
+
+    updateGtCalibResultRecord(params){
+        return this.doPut('gt/updateGtCalibResultRecord', params);
     }
 
     getRiTransactHistList(params) {

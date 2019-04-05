@@ -1,4 +1,4 @@
-// LINT_TAG CAE9B17BAE52A80578DE26EA0A261A850906ED1CAEA961C1030E8C1BC475DD7B
+// LINT_TAG 29CE6A5D83CC4AF6FBCBF6A8CA0912C0E24CD034F3D64FA6639851E50CA8B2ED
 'use strict';
 import $log from 'hlog';
 import ComponentController from './components/components.controller';
@@ -1045,6 +1045,8 @@ class AppController extends ComponentController {
         this.setToSelectedFavoriteMenu(this.favorite.dmMenu);
         // this.setToSelectedFavoriteMenu(this.favorite.gtMenu);
         this.setToSelectedFavoriteMenu(this.favorite.ipMenu);
+        this.setToSelectedFavoriteMenu(this.favorite.riMenu);
+        this.setToSelectedFavoriteMenu(this.favorite.mdMenu);
         this.setToSelectedFavoriteMenu(this.favorite.ncMenu);
         this.setToSelectedFavoriteMenu(this.favorite.smMenu);
         this.setToSelectedFavoriteMenu(this.favorite.snMenu);
@@ -1171,6 +1173,8 @@ class AppController extends ComponentController {
                 this.setSelectedFavoriteMenu(ldata.dmMenu, this.favorite.dmMenu);
                 // this.setSelectedFavoriteMenu(ldata.gtMenu, this.favorite.gtMenu);
                 this.setSelectedFavoriteMenu(ldata.ipMenu, this.favorite.ipMenu);
+                this.setSelectedFavoriteMenu(ldata.riMenu, this.favorite.riMenu);
+                this.setSelectedFavoriteMenu(ldata.mdMenu, this.favorite.mdMenu);
                 this.setSelectedFavoriteMenu(ldata.ncMenu, this.favorite.ncMenu);
                 this.setSelectedFavoriteMenu(ldata.smMenu, this.favorite.smMenu);
                 this.setSelectedFavoriteMenu(ldata.snMenu, this.favorite.snMenu);

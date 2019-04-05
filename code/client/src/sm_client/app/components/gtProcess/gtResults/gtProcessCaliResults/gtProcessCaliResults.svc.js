@@ -1,4 +1,4 @@
-// LINT_TAG E61377B66B2845652C27BB5ECC9FA1613E3AE3CCAC99C684D807781C24F77780
+// LINT_TAG EB9B06EEAAF91951998D95B95352B365A431FF71ED1FE5261B48E1AFCE90C8FA
 'use strict';
 
 class GtProcessCaliResultsService {
@@ -7,7 +7,6 @@ class GtProcessCaliResultsService {
     }
 
     getListGridColumns(lang) {
-        // TODO: update unknown fields with correct data fields
         let columns = [{
                 alignment: 'center',
                 dataField: 'ncnumber',
@@ -30,6 +29,14 @@ class GtProcessCaliResultsService {
             },
         ];
         return columns;
+    }
+
+    getGtCalibrationRecord(request){
+        return this.dataService.getGtCalibrationRecord(request).then(result => result.data);
+    }
+
+    getGtStdToolsUsed(request){
+        return this.dataService.getGtStdToolsUsed(request).then(result => result.data);
     }
 
     static factory(dataService) {

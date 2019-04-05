@@ -1,4 +1,4 @@
-// LINT_TAG DF36710FB86A4E88AAC93E57BDFC2E9C0B34497059F45D6A626C763F266B8D97
+// LINT_TAG 156B56DAEA5F1A4E6DA28A6C82ED772ADEAAD10922A16690ECDE10F033A5FB40
 'use strict';
 
 class woOpStepRelService {
@@ -134,14 +134,14 @@ class woOpStepRelService {
             },
             {            
                 alignment: 'center', 
-                dataField: 'preventIfPriorInComplete',
+                dataField: 'preventIfPriorIncomplete',
                 caption: lang.PREVENT_PROCESSING_IF_PRIOR_OPERATIONS_ARE_INCOMPLETE,
                 allowEditing: false,
                 cssClass:  'readonly',
                 dataType: 'boolean',
                 width: 190,
                 calculateCellValue: function (data) {
-                    let cellvalue = (data.preventIfPriorInComplete == 'T' || data.preventIfPriorInComplete == true) ? true : false;
+                    let cellvalue = (data.preventIfPriorIncomplete == 'T' || data.preventIfPriorIncomplete == true) ? true : false;
                     return cellvalue;
                 }
             },

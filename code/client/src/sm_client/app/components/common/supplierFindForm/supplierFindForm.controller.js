@@ -1,10 +1,11 @@
-// LINT_TAG 791B7249B7FAD9F40E71C26E7C6F0C0C3D3B2FD4B5509272E6B39D098339303A
+// LINT_TAG 9CB11353BA8DBF50D7A22E71B5AD5309AFC1EAD2303442E08F45EF0BE8384F99
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
 import ComponentController from '../../components.controller';
 import { gridGetSelectedRowKeys, getGridInstance, gridGetRowIndexByKey } from '../../grid/grid.controller';
 var parentScope = {};
+var currentScope = null;
 
 class SupplierFindFormController extends ComponentController {
 	constructor($stateParams, $state, $q, $scope, dataService) {
@@ -15,6 +16,7 @@ class SupplierFindFormController extends ComponentController {
         this.userData = this.dataService.getUser().getUserData();
         this.vari = this.dataService.returnLanguage();
         this.initializeForm();
+        currentScope = this;
     }
     
     initializeForm(){
@@ -184,9 +186,15 @@ class SupplierFindFormController extends ComponentController {
     }
 }
 
-export function openSupplierFindForm(pageScope){
+export function openSupplierFindForm(pageScope, params){
     angular.element('#supplierQueryTab').trigger('click');
     parentScope = pageScope;
+    currentScope.findForm.mfgOnly = undefined;
+    currentScope.mfgReadOnly = false;
+    if(params.mfgOnly){
+        currentScope.findForm.mfgOnly = true;
+        currentScope.mfgReadOnly = true;
+    }
     // console.log(parentScope.getMultiPartObjectFromThis(fieldName));
 }
 

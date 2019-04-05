@@ -1,4 +1,4 @@
-// LINT_TAG 5A2965B4F28C98CCD53BD8348FB8CD9296C4CF13FC317F90836FFE38B082B781
+// LINT_TAG A70730061AFF42C171F16B67EEDB2E4FE50D38DF468FF1200010F020ECAE045A
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -45,7 +45,7 @@ class configurationInterfaceController extends ComponentController {
         let params = {
             "agentServer": "BUILDER-V710",
             "businessUnit": "PRD",
-            "mrpType": "ORACLE"
+            "serviceType": "ORACLE"
         };
 
         this.dataService.getAgentsInfo(params).then(data => {

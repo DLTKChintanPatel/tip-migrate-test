@@ -1,4 +1,4 @@
-// LINT_TAG 29299B5DE5D2ABD5B8075CE4A4B232AF09B9FC2DDDE43342C091FE89441B2239
+// LINT_TAG EACC8E7A49128158446A8C971792B18ABA286837CC7CD403CABBF71954DE0ED2
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -23,6 +23,24 @@ class GtProcessController extends ComponentController {
 
     activate() {
         super.activate();
+        this.getGtType();
+    }
+
+    getGtType() {
+        let params = {
+            gtType: this.userData.gtData.gtype,
+            businessUnit: this.userData.businessUnit
+        }
+        return this.dataService.getGtType(params)
+            .then(data => {
+                data = angular.copy(data.data);
+                if (data.message) {
+                    this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
+                    angular.element('#gtWarn').modal('show');
+                } else {
+                    this.domain.gtType = this.gtType;
+                }
+            })
     }
 
 
