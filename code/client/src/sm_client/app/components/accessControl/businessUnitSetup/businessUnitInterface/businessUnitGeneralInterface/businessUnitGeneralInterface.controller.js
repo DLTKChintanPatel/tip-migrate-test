@@ -1,4 +1,4 @@
-// LINT_TAG B6ED4EA489CE332CFE438B6D0CFC567746C5A9DB5E09CAC6396CE4939A0F21B9
+// LINT_TAG 7B7873AFBFF51F0C560C77FC8AC3A89E40BA8C120A29B4C7E16CFE87F22EA13D
 'use strict';
 import BusinessUnitSetupController from '../../businessUnitSetup.controller';
 
@@ -141,7 +141,7 @@ class businessUnitGeneralInterfaceController extends BusinessUnitSetupController
 
     redirectTo(to, query) {
         let params = query;
-        this.$state.go('app.configurationinterface.log', {'listData': params, 'agentData': null});
+        this.$state.go('app.configurationinterface.schedule', {'listData': params, 'agentData': null});
     }
 
 }
