@@ -6,7 +6,10 @@
  */
 package com.tiptech.tipqaservices.service;
 
+import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.ObjectMapper;
+import com.tiptech.tipqadatamodel.dao.GtCalRecordDAO;
+import com.tiptech.tipqadatamodel.dao.GtCalStdUsedDAO;
 import com.tiptech.tipqadatamodel.dao.GtCustTransDAO;
 import com.tiptech.tipqadatamodel.dao.GtLocationDAO;
 import com.tiptech.tipqadatamodel.dao.GtIntervalResultDAO;
@@ -19,10 +22,12 @@ import com.tiptech.tipqadatamodel.dao.GtTransUseDAO;
 import com.tiptech.tipqadatamodel.dao.GtTransactionsDAO;
 import com.tiptech.tipqadatamodel.dao.GtTypeDOA;
 import com.tiptech.tipqadatamodel.dao.GtVendUseDAO;
+import com.tiptech.tipqadatamodel.dao.NonconformanceDAO;
 import com.tiptech.tipqadatamodel.dao.SecurityDAO;
 import com.tiptech.tipqadatamodel.dao.WorkOrderDAO;
 import com.tiptech.tipqadatamodel.domain.AcGtAccess;
 import com.tiptech.tipqadatamodel.domain.GWorkOrders;
+import com.tiptech.tipqadatamodel.domain.GtCalRecord;
 import com.tiptech.tipqadatamodel.domain.GtCustTrans;
 import com.tiptech.tipqadatamodel.domain.GtLocation;
 import com.tiptech.tipqadatamodel.domain.GtIntervalResult;
@@ -33,6 +38,7 @@ import com.tiptech.tipqadatamodel.domain.GtToolUse;
 import com.tiptech.tipqadatamodel.domain.GtTransUse;
 import com.tiptech.tipqadatamodel.domain.GtType;
 import com.tiptech.tipqadatamodel.domain.GtVendUse;
+import com.tiptech.tipqadatamodel.domain.Nonconform;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GageRRAnalysisQueryResonseDTO;
@@ -41,6 +47,7 @@ import com.tiptech.tipqadatamodel.dto.GtCommonTransactionInDataDTO;
 import com.tiptech.tipqadatamodel.dto.GtIntervalResultRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GtIssuedToUpdateDTO;
 import com.tiptech.tipqadatamodel.dto.GtMasterRequestDTO;
+import com.tiptech.tipqadatamodel.dto.GtProcCalibResultsResponseDTO;
 import com.tiptech.tipqadatamodel.dto.GtToolUseRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GtTransRecordDTO;
 import com.tiptech.tipqadatamodel.dto.GtTransactionInFromCustomerDTO;
@@ -50,9 +57,11 @@ import com.tiptech.tipqadatamodel.dto.GtTransactionInTransferInDTO;
 import com.tiptech.tipqadatamodel.dto.QueryOptionsDTO;
 import com.tiptech.tipqadatamodel.dto.QueryRequestDTO;
 import com.tiptech.tipqadatamodel.dto.QuerySpecificDTO;
+import com.tiptech.tipqadatamodel.dto.StandardToolUsedResponseList;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
 import com.tiptech.tipqadatamodel.util.StringHelper;
+import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
 import com.tiptech.tipqaservices.dto.GageRRAnalysisQueryRequestDTO;
 import com.tiptech.tipqaservices.dto.GetAssetStatusListResponseDTO;
 import com.tiptech.tipqaservices.dto.GetTransactionInByEmployeeListRequestDTO;
@@ -68,10 +77,12 @@ import com.tiptech.tipqaservices.dto.GtAssetTransactionsResponseDTO;
 import com.tiptech.tipqaservices.dto.GtIntervalResultResponseDTO;
 import com.tiptech.tipqaservices.dto.GtIntervalResultResponseListDTO;
 import com.tiptech.tipqaservices.dto.GtMasterResponseDTO;
+import com.tiptech.tipqaservices.dto.GtProcCalibResultsRequestDTO;
 import com.tiptech.tipqaservices.dto.GtStockRoomListResponse;
 import com.tiptech.tipqaservices.dto.GtTransactionInByEmployeeResponseDTO;
 import com.tiptech.tipqaservices.dto.GtTypeGetRequestDTO;
 import com.tiptech.tipqaservices.dto.GtTypeRespDTO;
+import com.tiptech.tipqaservices.dto.GtUpdateCaliResultsRequestDTO;
 import com.tiptech.tipqaservices.dto.SaveGtIntervalResultRequestDTO;
 import com.tiptech.tipqaservices.dto.SaveGtIssuedToUpdateRequestDTO;
 import com.tiptech.tipqaservices.dto.SaveGtIssuedToUpdateResponseDTO;
@@ -93,6 +104,7 @@ import java.util.HashSet;
 import java.util.Iterator;
 import java.util.List;
 import java.util.Map;
+import static java.util.Objects.isNull;
 import java.util.Set;
 import org.apache.commons.lang3.SerializationUtils;
 import org.apache.commons.lang3.StringUtils;
@@ -110,7 +122,7 @@ import org.springframework.stereotype.Service;
 
 @Service(value = "GageAndToolService")
 @Scope("singleton")
-public class GageAndToolService {
+public class GageAndToolService{
 
     final static Logger logger = LogManager.getLogger(GageAndToolService.class);
 
@@ -185,6 +197,15 @@ public class GageAndToolService {
     
     @Autowired
     private GtRrHeaderDAO gtRrHeaderDAO;
+    
+    @Autowired
+    private GtCalStdUsedDAO gstCalStdUsedDAO;
+    
+    @Autowired
+    private NonconformanceDAO ncDAO;
+    
+    @Autowired
+    private GtCalRecordDAO gtCalRecordDAO;
 
     public GtStockRoomListResponse getToolTypeToStockRoomLocation(BaseRequestDTO req) {
         GtStockRoomListResponse response = new GtStockRoomListResponse();
@@ -1470,4 +1491,142 @@ public class GageAndToolService {
         response.setFailsList(failsList);
         return response;
     }
+    
+    public GtProcCalibResultsResponseDTO getGtCalibrationRecord(GtProcCalibResultsRequestDTO request){
+        GtProcCalibResultsResponseDTO response = null;
+        response =  gtMasterDAO.getGtCalibrationRecord(request.getBusinessUnit(), request.getGtsn(), request.getToolNum());
+        if(response.getNcsn() > 0){
+            Nonconform ncRecord = ncDAO.getNonconformance(response.getNcsn(), request.getBusinessUnit());
+            response.setNcNumber(ncRecord.getNcnumber());
+            response.setNcStatus(ncRecord.getNcStatus());
+        }
+        
+        GtMaster gtMaster =  gtMasterDAO.getGtMaster(request.getBusinessUnit(), request.getToolNum());
+        response.setGtMasterRec(gtMaster);
+        return response;
+    }
+    
+    public StandardToolUsedResponseList getGtStdToolsUsed(GtProcCalibResultsRequestDTO request){
+        StandardToolUsedResponseList response = null;
+        response =  gstCalStdUsedDAO.getGtStdToolUsed(request.getBusinessUnit(), request.getGtsn());
+        return response;
+    }
+    
+    public GtProcCalibResultsResponseDTO updateGtCalibResultRecord(GtUpdateCaliResultsRequestDTO request) throws Exception {
+        GtProcCalibResultsResponseDTO response = null;
+        List<String> businessUnitList = null;
+        businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
+        GtType gtType = gtTypeDao.getGtType(request.getGtType(), businessUnitList);
+        GtMaster gtMaster = gtMasterDAO.getGtMaster(request.getBusinessUnit(), request.getToolNum());
+        GtCalRecord gtCalRecord = gtCalRecordDAO.getGtCalRecord(request.getBusinessUnit(), request.getGtsn());
+        GtCalRecord gtCalRecordFromReq =  gtCalRecord.clone();
+        this.fillDataGtCalRecFromReq(gtCalRecordFromReq, request);
+        boolean isLocationUpdated = ( (!isNullorEmpty(gtMaster.getLocationCode())  && isNullorEmpty(request.getLocationCode())) || (!isNullorEmpty(request.getLocationCode())  && isNullorEmpty(gtMaster.getLocationCode())) ||  !gtMaster.getLocationCode().equals(request.getLocationCode()));
+        String[] excludedProperties = {"gtCalRecordPk", "remarkText", "isRemarkRevised"};
+        boolean canSave = (PropertyHelper.isModified(gtCalRecord, gtCalRecordFromReq, false, excludedProperties) ||
+                            ("T".equalsIgnoreCase(request.getIsRemarkRevised())) || isLocationUpdated);
+        
+        if(canSave){
+            String resp = validateGtCalRecordData(gtCalRecordFromReq, request.getBusinessUnit(), gtType, request.isUserAcceptedAllWarnings(), isLocationUpdated, request.getLocationCode());
+            if (!("".equals(resp))) {
+                response =  new GtProcCalibResultsResponseDTO();
+                response.setMessage(resp);
+                response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+                return response;
+            }
+            if(!isNull(request.getIsRemarkRevised()) && "T".equals(request.getIsRemarkRevised())){
+                long instMtsn = memoService.saveMemoHtml("GT", request.getBusinessUnit(), request.getRemarkText(), request.getCalRecMtsn());
+                gtCalRecordFromReq.setCalRecordMtsn(instMtsn);
+            }
+//            this.handleClibrationDates(gtCalRecordFromReq, gtMaster, gtType, request);
+            gtCalRecordFromReq.setWhoModified(userInfo.getLoginId());
+            gtCalRecordFromReq.setDateModified(dateUtils.getCurrentDBDate());
+
+            if(isLocationUpdated){
+                gtMaster.setLocationCode(request.getLocationCode());
+            }
+            gtCalRecordDAO.updateGtCalRecord(gtCalRecordFromReq);
+            gtMasterDAO.saveOrUpdateGtMaster(gtMaster, false);
+            
+            response = gtMasterDAO.getGtCalibrationRecord(request.getBusinessUnit(), request.getGtsn(), request.getToolNum());
+            if(response.getNcsn() > 0){
+                Nonconform ncRecord = ncDAO.getNonconformance(response.getNcsn(), request.getBusinessUnit());
+                response.setNcNumber(ncRecord.getNcnumber());
+                response.setNcStatus(ncRecord.getNcStatus());
+            }
+
+            gtMaster =  gtMasterDAO.getGtMaster(request.getBusinessUnit(), request.getToolNum());
+            response.setGtMasterRec(gtMaster);
+            
+        }
+        else{
+            response =  new GtProcCalibResultsResponseDTO();
+            response.setMessage("NO_CHANGES_MADE");
+        }
+        
+        return response;  
+    }
+    
+    private void fillDataGtCalRecFromReq(GtCalRecord gtCalRecordFromReq, GtUpdateCaliResultsRequestDTO request){
+        gtCalRecordFromReq.setGtsn(request.getGtsn());
+        gtCalRecordFromReq.setStartDate(request.getStartDate());
+        gtCalRecordFromReq.setCompleteDate(request.getCompleteDate());
+        gtCalRecordFromReq.setCalDueDate(request.getCalDueDate());
+        gtCalRecordFromReq.setNextCalDate(request.getNextCalDate());
+        gtCalRecordFromReq.setEndLoginid(request.getEndLogin());
+        gtCalRecordFromReq.setVNumber(request.getSupplier());
+        gtCalRecordFromReq.setSiteCode(request.getSiteCode());
+        gtCalRecordFromReq.setCalComplete(request.getCalComplete());
+        gtCalRecordFromReq.setPmComplete(request.getPmComplete());
+        gtCalRecordFromReq.setCertificateNum(request.getCirtificateNumber());
+        gtCalRecordFromReq.setCalibrationCost(new BigDecimal(request.getCalibrationCost() == null ? 0 : ((Number)request.getCalibrationCost()).longValue()));
+        gtCalRecordFromReq.setCalAdjReq(request.getCalibWithAdj());
+        gtCalRecordFromReq.setCalPassFail(request.getPassOrFail());
+        gtCalRecordFromReq.setAttachmentGrp(request.getAttachmentGrp());
+        gtCalRecordFromReq.setStartedBy(request.getStartedBy());
+    }
+    
+//    private void handleClibrationDates(GtCalRecord gtCalRecordFromReq, GtMaster gtMaster, GtType gtType, GtUpdateCaliResultsRequestDTO request){
+//    
+//    }
+    
+    private String validateGtCalRecordData(GtCalRecord gtCalRecord, String businessUnit, GtType gtType, boolean userAcceptedWarnings, boolean isLocationCodeUpdated, String locationCode) throws JsonProcessingException{
+         ResultAndMessage resultPair;
+        Map<String, String> fails = new HashMap();
+        if(businessUnit == null) {
+           businessUnit = gtCalRecord.getBusinessUnit(); 
+        }
+
+        ValidationType validation = ValidationType.Off;
+
+        validation = ValidationType.fromString(gtType.getSupValidate());
+        resultPair = validationService.validateSupplier(gtCalRecord.getVNumber(), gtCalRecord.getBusinessUnit(), validation);
+        if (addThisFailure(resultPair, validation, userAcceptedWarnings)) {
+            fails.put("supplier", validation.getText());
+        }
+        
+        if (resultPair.isSuccessful && userInfo.isActivateSupplierBySiteCode()) {
+            resultPair = validationService.validateSupplierSite(gtCalRecord.getSiteCode(), gtCalRecord.getBusinessUnit(), validation, gtCalRecord.getVNumber());
+            if (addThisFailure(resultPair, validation, userAcceptedWarnings)) {
+                fails.put("siteCode", validation.getText());
+            }
+        }
+        
+        if(isLocationCodeUpdated){
+            //mob 3/29/16 #32187: Validate location code, program code, part criticality, and work center
+            validation = ValidationType.fromString(gtType.getLocValidate());
+            resultPair = validationService.validateLocation(locationCode , businessUnit, validation, EnumTypes.MODULE_NAME.GT, "", "");
+            if (addThisFailure(resultPair, validation, userAcceptedWarnings)) {
+                fails.put("lcoationCode", validation.getText());
+            }
+        }
+        
+        String tempMessage = "";
+        if (fails.size() > 0) {
+            tempMessage = new ObjectMapper().writeValueAsString(fails);
+        }
+
+        return tempMessage.trim();
+    }
+    
 }
