@@ -1,4 +1,4 @@
-// LINT_TAG 78B1805E576B587901A813377EDC1904C37660306BB127D941956C5F0A9E01D7
+// LINT_TAG 969A01F75A1DA19538B71B47ADD26EDE176A91650520B18C3DCA77D0B8369E4D
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1721,6 +1721,9 @@ public class ShopFloorService {
                 }
             }
         }
+        if(success && "C".equals(request.getWorkOrderOperationStep().getOperationStatus())) {
+            this.doMrbUploadCreate(request.getWorkOrderOperationStep());
+        }
         if(allOperationsComplete){
             GBusinessUnit businessUnitObj = businessUnitDAO.getGBusinessUnit(request.getWorkOrderOperationStep().getBusinessUnit());
             if(businessUnitObj.getActivateOutboundMfg().equals("T")){
@@ -1738,6 +1741,28 @@ public class ShopFloorService {
             response.setMessage("NOT_SAVED");
         }
         return response;
+    }
+
+    public void doMrbUploadCreate( UpdateWorkOrderOperationStepsRequestDTO request ) throws Exception {
+        if (isNull(request)) {
+            return;
+        }
+//        if ("T".equals(ncTypeHist.getActivateOutboundWorkflow())) {
+            doMrbUpload(request);
+//        }
+    }
+    
+    public void doMrbUpload(UpdateWorkOrderOperationStepsRequestDTO request) throws Exception {
+        GBusinessUnit gBusinessUnit = businessUnitDAO.getGBusinessUnit(request.getBusinessUnit());
+
+        if (isNull(gBusinessUnit)) {
+            return;
+        }
+        String masterBusinessUnit = gBusinessUnit.getParentBu();
+        boolean outboundActivated = (gBusinessUnit.getActivateOutboundMfg().equals("T") && !StringHelper.isNullorEmpty(request.getWorkOrder()));
+        if (outboundActivated) {
+            shopFloorDAO.mrbUpload(request, masterBusinessUnit);
+        }
     }
 
     private void saveSnTransHistRecordForWo(SnTransHist snTransHistRecord, WoOperationStepCompletionQtyUpdateRequestDTO request, String serialNumber) throws Exception{
@@ -2189,10 +2214,8 @@ public class ShopFloorService {
     }
     
     public SerialListResponseDTO getNotWitnessedSNForOperation(SFEWitnessTransRequestDTO req){
-        List<String> businessUnit = new ArrayList<String>();
         SerialListResponseDTO response = new SerialListResponseDTO();
-        businessUnit.add(req.getBusinessUnit());
-        List<GSerialAssign> workOrderAssignedList = gSerialAssignDAO.getGSerialAssignRecords(req.getWorkOrder(), businessUnit);
+        List<GSerialAssign> workOrderAssignedList = gSerialAssignDAO.getGSerialAssignRecords(req.getWorkOrder(), req.getBusinessUnit());
         List<String> snList = shopFloorDAO.getWitnessedSNForOperation(req.getWorkOrder(), req.getBusinessUnit(), req.getOperationCode(), req.getStepOrder(), req.getStepOrderSub());
         List<String> notWitnessedList = new ArrayList<String>();
         for(GSerialAssign item : workOrderAssignedList){

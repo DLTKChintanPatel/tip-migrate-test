@@ -1,4 +1,4 @@
-// LINT_TAG C04EA7FB4D45F7F244101A53D002265F6AEC917C14AB5C5388B12ABFAB6337F4
+// LINT_TAG F2C619275FDE91B5C5A5492632572947CF033F97D7637EF1E92455FB59C3A01C
 package com.tiptech.tipqaweb.controller;
 
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
@@ -70,7 +70,9 @@ import com.tiptech.tipqaservices.service.ReceivingInspectionService;
 import com.tiptech.tipqaservices.service.RiToolUsageService;
 import com.tiptech.tipqadatamodel.aspect.Loggable;
 import com.tiptech.tipqadatamodel.dto.RiRecordAuditListResponseDTO;
+import com.tiptech.tipqadatamodel.dto.RiTransactHistListResponseDTO;
 import com.tiptech.tipqaservices.dto.RiRecordAuditListRequestDTO;
+import com.tiptech.tipqaservices.dto.RiTransactHistListRequestDTO;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -110,6 +112,21 @@ public class ReceivingInspectionController {
             }
         } catch (Throwable e) {
             response = new RiRecordAuditListResponseDTO();
+            logger.error(e.getMessage(), e);
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "ri/getRiTransactHistList", method = RequestMethod.PUT)
+    public RiTransactHistListResponseDTO getRiTransactHistList(@RequestBody RiTransactHistListRequestDTO req) {
+        RiTransactHistListResponseDTO response = null;
+        try {
+            if(true || (req != null && req.validate())) {
+                response = receivingInspectionService.getRiTransactHistList(req);
+            }
+        } catch (Throwable e) {
+            response = new RiTransactHistListResponseDTO();
             logger.error(e.getMessage(), e);
             response.setMessage(e.getMessage());
         }
