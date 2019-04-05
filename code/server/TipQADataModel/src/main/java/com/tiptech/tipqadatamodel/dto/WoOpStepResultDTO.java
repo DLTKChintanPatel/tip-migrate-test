@@ -1,4 +1,4 @@
-// LINT_TAG A8BD34331DE4D86A64C24F584AC0BE143D34776F09D80460C47C211E687CDB7E
+// LINT_TAG F29D7351FD1FB22A4AB9AE5DD321C9FD1804FDE6477DF27B4927B5C7372A3A29
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -66,7 +66,7 @@ public class WoOpStepResultDTO {
     private BigDecimal qtyMfg;
     private long GWorkOrderOperStepsPk;
     private long opcodeRevision;
-    private String preventIfPriorInComplete;
+    private String preventIfPriorIncomplete;
     //GOperationHist
     private String operationDesc;
     
@@ -117,7 +117,7 @@ public class WoOpStepResultDTO {
         this.GWorkOrderOperStepsPk = ( element[38] != null ) ? ( (BigDecimal) element[38] ).longValue() : 0;
         this.opcodeRevision = ( element[39] != null ) ? ( (BigDecimal) element[39] ).longValue() : 0;
         this.operationDesc = (String) element[40];
-        this.preventIfPriorInComplete = ((element[41] != null) ? ((String)element[41]) : "F");
+        this.preventIfPriorIncomplete = ((element[41] != null) ? ((String)element[41]) : "F");
     }
 
     public long getGWorkOrderOperStepsPk() {
@@ -448,13 +448,13 @@ public class WoOpStepResultDTO {
         this.operationDesc = operationDesc;
     }
 
-    public String getPreventIfPriorInComplete() {
-        return preventIfPriorInComplete;
+    public String getPreventIfPriorIncomplete() {
+        return preventIfPriorIncomplete;
     }
 
-    public void setPreventIfPriorInComplete(String preventIfPriorInComplete) {
-        this.preventIfPriorInComplete = preventIfPriorInComplete;
+    public void setPreventIfPriorIncomplete(String preventIfPriorIncomplete) {
+        this.preventIfPriorIncomplete = preventIfPriorIncomplete;
     }
-    
-    
+
+      
 }
