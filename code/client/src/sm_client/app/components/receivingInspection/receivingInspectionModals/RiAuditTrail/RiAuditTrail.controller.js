@@ -1,4 +1,4 @@
-// LINT_TAG 6541C62C70C1EAC413E63C14365C310390C97471E8CF00463B256D0CE968999C
+// LINT_TAG 78A19779046B5C94F4A1F13E8D616BAAEE9F32B225C0F297CED4FE6C8A34FC4
 'use strict';
 import $log from 'hlog';
 import ReceivingInspectionController from '../../receivingInspection.controller';
@@ -56,6 +56,8 @@ class RiAuditTrailController extends ReceivingInspectionController {
                         this.riTransactAuditGridData = data1.histList;
                         getGridInstance(this.riIdentAuditGridContainer).refresh();
                         getGridInstance(this.riTransactAuditGridContainer).refresh();
+                        getGridInstance(this.riIdentAuditGridContainer).repaint();
+                        getGridInstance(this.riTransactAuditGridContainer).repaint();
                         angular.element('#riAuditTrailModal').modal('show');
                     }
                 });
