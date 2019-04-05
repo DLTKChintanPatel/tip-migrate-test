@@ -1,4 +1,4 @@
-// LINT_TAG 64AF082F74931F6AD310BD51C50BBA0F91951BF82F2A0E405BEACF3BB4052EB8
+// LINT_TAG 39B4417BB18181FA7EBA047BA5CAEF8E98AFBC2E4CCF9260054FCCCDA635D4A9
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -12,6 +12,7 @@ import com.tiptech.tipqadatamodel.domain.GtTypeHist;
 import com.tiptech.tipqadatamodel.domain.ZNextId;
 import com.tiptech.tipqadatamodel.dto.GtTypeRequestDTO;
 import com.tiptech.tipqadatamodel.util.StringHelper;
+import java.util.ArrayList;
 import java.util.List;
 import org.hibernate.Criteria;
 import org.hibernate.Session;
@@ -19,6 +20,7 @@ import org.hibernate.SessionFactory;
 import org.hibernate.Transaction;
 import org.hibernate.criterion.Order;
 import org.hibernate.criterion.Restrictions;
+import org.hibernate.query.NativeQuery;
 import static org.springframework.beans.BeanUtils.copyProperties;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
@@ -36,7 +38,23 @@ public class GtTypeDOA extends BaseDAO {
     @Autowired
     private SessionFactory sessionFactory;
     
-    public List<GtType> getGtType(List<String>businessUnits,GtTypeRequestDTO req){
+    public List<String> getGtypeList(List<String> buList) {
+        String sql = "SELECT GTYPE from GT_TYPE WHERE BUSINESS_UNIT IN ( :buList )";
+        
+        Session session=sessionFactory.getCurrentSession();
+        
+        NativeQuery query = session.createNativeQuery(sql);
+        query.setParameterList("buList", buList);
+        
+        List<String> queryResult = query.list();
+        if(queryResult == null) {
+            queryResult = new ArrayList<>();
+        }
+        
+        return queryResult;
+    }
+    
+    public List<GtType> getGtType(List<String> businessUnits,GtTypeRequestDTO req){
        
        Session session=sessionFactory.getCurrentSession();
        Criteria cr=session.createCriteria(GtType.class);
