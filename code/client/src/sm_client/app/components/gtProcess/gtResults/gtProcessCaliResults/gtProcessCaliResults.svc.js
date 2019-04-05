@@ -7,7 +7,6 @@ class GtProcessCaliResultsService {
     }
 
     getListGridColumns(lang) {
-        // TODO: update unknown fields with correct data fields
         let columns = [{
                 alignment: 'center',
                 dataField: 'ncnumber',
@@ -30,6 +29,14 @@ class GtProcessCaliResultsService {
             },
         ];
         return columns;
+    }
+
+    getGtCalibrationRecord(request){
+        return this.dataService.getGtCalibrationRecord(request).then(result => result.data);
+    }
+
+    getGtStdToolsUsed(request){
+        return this.dataService.getGtStdToolsUsed(request).then(result => result.data);
     }
 
     static factory(dataService) {

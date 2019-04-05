@@ -7052,6 +7052,18 @@ class DataService {
         return this.doPut('ri/getRiRecordAuditList', params);
     }
 
+    getGtCalibrationRecord(params){
+        return this.doPut('gt/getGtCalibrationRecord', params);
+    }
+
+    getGtStdToolsUsed(params){
+        return this.doPut('gt/getGtStdToolsUsed', params);
+    }
+
+    updateGtCalibResultRecord(params){
+        return this.doPut('gt/updateGtCalibResultRecord', params);
+    }
+
     static factory($q, $http, restService) {
         // http://www.sitepoint.com/writing-angularjs-apps-using-es6/
         return new DataService($q, $http, restService);

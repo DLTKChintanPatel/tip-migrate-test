@@ -22,7 +22,7 @@ class GtResultsController extends GtProcessController {
         // this.fromState = $stateParams.fromState;
         this.gtprocessservice = gtprocessservice;
         this.parentScope = $scope.$parent.$parent.vm;
-        // this.gtprocessservice = gtprocessservice;
+        this.gtprocessdomain = gtprocessdomain;
         // this.isInspectionComplete = true;
         // this.resultAcceptedWarnings = [];
         // this.failedCriteriaListGridContainer = this.enums.FAILED_CRITERIA_LIST_GRID_CONTAINER;
@@ -78,6 +78,52 @@ class GtResultsController extends GtProcessController {
         //     $timeout(() => { this.clearQuantities(); }, 300);
         // }
     }
+
+    enableDisableShowHideFields(lookUpUIElementById, gtMasterRec){
+        let gtTypeObj = this.domain.gtType;
+        if(gtTypeObj){
+            lookUpUIElementById["startDate"].isReadOnly = gtTypeObj.lockCalStartdate == "T";
+            lookUpUIElementById["supplier"].isRequiredIconVisible = gtTypeObj.supValidate == "V";
+            lookUpUIElementById["siteCode"].isRequiredIconVisible = this.userData.businessUnitObj.activateSupplierBySiteCode == 'T' && gtTypeObj.supValidate == "V";
+            lookUpUIElementById["completeDate"].isReadOnly = gtTypeObj.editCompleteDate == 'F' || (this.domain.gtSelectRow.inspStatus == 'C' && this.userData.gtData.gtPwadmin.editClosedCal != 'T');
+            lookUpUIElementById["endLogin"].isReadOnly = gtTypeObj.editCalEmployee == 'F' || (gtTypeObj.editCalEmployee == 'T' && gtMasterRec.calIntOrExt == 'E');
+            lookUpUIElementById["locationCode"].isRequiredIconVisible = gtTypeObj.issuedToValidate == 'V';
+            lookUpUIElementById["calDueDate"].isReadOnly = gtTypeObj.lockCalDueRslt == 'T' || (this.domain.gtSelectRow.inspStatus == 'C' && this.userData.gtData.gtPwadmin.editClosedCal == 'F');
+            lookUpUIElementById["nextCalDate"].isReadOnly = gtTypeObj.lockNextCalDate == 'T' || (this.domain.gtSelectRow.inspStatus == 'C' && this.userData.gtData.gtPwadmin.editClosedCal == 'F');
+        }
+            lookUpUIElementById["supplier"].isReadOnly = gtMasterRec.calIntOrExt == "I";
+            lookUpUIElementById["siteCode"].isReadOnly = gtMasterRec.calIntOrExt == "I";
+            lookUpUIElementById["cirtificateNumber"].isReadOnly = this.domain.gtSelectRow.inspStatus == 'C' && this.userData.gtData.gtPwadmin.editClosedCal != 'T';
+            lookUpUIElementById["passOrFail"].isReadOnly = this.domain.gtSelectRow.inspStatus == 'C' && this.userData.gtData.gtPwadmin.editClosedCal != 'T';
+            lookUpUIElementById["locationCode"].isReadOnly = this.domain.gtSelectRow.inspStatus == 'C' && this.userData.gtData.gtPwadmin.editClosedCal != 'T' ? true : (this.domain.gtSelectRow.inspStatus != 'C' ? true: false) 
+            lookUpUIElementById["calibrationCost"].isReadOnly = this.domain.gtSelectRow.inspStatus == 'W' || (this.domain.gtSelectRow.inspStatus == 'C' && this.userData.gtData.gtPwadmin.editClosedCal == 'F');
+            lookUpUIElementById["calibWithAdj"].isReadOnly = this.domain.gtSelectRow.inspStatus == 'C' && this.userData.gtData.gtPwadmin.editClosedCal != 'T';
+    }
+
+    commonValidateSupplierAndGetSiteCodes(mainRecord, supplier, businessUnit) {
+        if (supplier) {
+            let params = {
+                "businessUnit": businessUnit,
+                "supplier": supplier
+            };
+            this.dataService.validateSupplier(params).then(data => {
+                if(data.data.message && data.data.message != "Supplier Name"){
+                    this.warningMessage = data.data.message;
+                    angular.element("#gtCalibResultsWarningModal").modal("show");
+                }
+                else{
+                    mainRecord.siteCodeList = data.data.siteCodeList || [];
+                    mainRecord.siteCode = "";
+                    if (mainRecord.siteCodeList && mainRecord.siteCode && mainRecord.siteCodeList.indexOf(mainRecord.siteCode) < 0) {
+                        mainRecord.siteCode = "";
+                    }
+                }
+                
+            });
+        }
+    }
+
+    
 
 
 }

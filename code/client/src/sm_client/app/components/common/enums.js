@@ -154,6 +154,8 @@ class Enums {
 
         this.GT_TOOL_CRITERIA_GRID_CONTAINER = 'gtToolCriteriaGridContainer';
         
+        this.GT_STD_TOOL_NUM_CONTAINER = "stdToolNumGridContainer";
+        this.GT_STD_TOOL_NUM_GENERIC_NAME = "stdToolNumGenericName";
 
         //SN
         this.SN_RANGE_GRID_CONTAINER = 'snRangeGridContainer';

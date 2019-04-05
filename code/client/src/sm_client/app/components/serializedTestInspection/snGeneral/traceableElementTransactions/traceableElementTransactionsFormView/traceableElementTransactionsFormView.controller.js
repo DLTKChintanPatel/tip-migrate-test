@@ -492,7 +492,7 @@ class traceableElementTransactionsFormViewController extends traceableElementTra
                 "businessUnit": this.userData.businessUnit,
                 "supplier": this.record.supplier
             };
-            this.traceableElementTransactionsQueryService.validateSupplier(params).then(data => {
+            this.traceableElementTransactionsFormViewService.validateSupplier(params).then(data => {
                 this.domain.siteCodeList = data.siteCodeList || [];
                 this.record.siteCode = "";
                 if (this.domain.siteCodeList && this.record.siteCode && this.domain.siteCodeList.indexOf(this.record.siteCode) < 0) {

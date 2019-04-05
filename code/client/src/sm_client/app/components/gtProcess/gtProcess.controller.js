@@ -23,6 +23,24 @@ class GtProcessController extends ComponentController {
 
     activate() {
         super.activate();
+        this.getGtType();
+    }
+
+    getGtType() {
+        let params = {
+            gtType: this.userData.gtData.gtype,
+            businessUnit: this.userData.businessUnit
+        }
+        return this.dataService.getGtType(params)
+            .then(data => {
+                data = angular.copy(data.data);
+                if (data.message) {
+                    this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
+                    angular.element('#gtWarn').modal('show');
+                } else {
+                    this.domain.gtType = this.gtType;
+                }
+            })
     }
 
 }

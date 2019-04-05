@@ -5,6 +5,7 @@ import GridController from '../../grid/grid.controller';
 import ComponentController from '../../components.controller';
 import { gridGetSelectedRowKeys, getGridInstance, gridGetRowIndexByKey } from '../../grid/grid.controller';
 var parentScope = {};
+var currentScope = null;
 
 class SupplierFindFormController extends ComponentController {
 	constructor($stateParams, $state, $q, $scope, dataService) {
@@ -15,6 +16,7 @@ class SupplierFindFormController extends ComponentController {
         this.userData = this.dataService.getUser().getUserData();
         this.vari = this.dataService.returnLanguage();
         this.initializeForm();
+        currentScope = this;
     }
     
     initializeForm(){
@@ -184,9 +186,15 @@ class SupplierFindFormController extends ComponentController {
     }
 }
 
-export function openSupplierFindForm(pageScope){
+export function openSupplierFindForm(pageScope, params){
     angular.element('#supplierQueryTab').trigger('click');
     parentScope = pageScope;
+    currentScope.findForm.mfgOnly = undefined;
+    currentScope.mfgReadOnly = false;
+    if(params.mfgOnly){
+        currentScope.findForm.mfgOnly = true;
+        currentScope.mfgReadOnly = true;
+    }
     // console.log(parentScope.getMultiPartObjectFromThis(fieldName));
 }
 
