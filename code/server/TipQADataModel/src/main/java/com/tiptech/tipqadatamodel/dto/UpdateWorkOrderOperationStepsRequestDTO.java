@@ -14,6 +14,7 @@ import java.util.Date;
 public class UpdateWorkOrderOperationStepsRequestDTO {
     private String workOrder;
     private String operationStatus;
+    private String operationCode;
     private String whoModifiedStep;
     private long stepOrder;
     private long stepOrderSub;
@@ -202,8 +203,14 @@ public class UpdateWorkOrderOperationStepsRequestDTO {
         this.traceCode = traceCode;
     }
 
+    public String getOperationCode() {
+        return operationCode;
+    }
 
-    
-    
-    
+    public void setOperationCode(String operationCode) {
+        this.operationCode = operationCode;
+    }
+
+
+     
 }

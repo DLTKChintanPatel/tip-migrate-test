@@ -1,4 +1,4 @@
-// LINT_TAG 217606CAB325C97F227F44FC06B8049A76F2466E465CE9EA7A9616E4DCA2E3AD
+// LINT_TAG F5CFF73232E50609CC8E024427F40E22D8909DF546ABFA121E9972011C5AAA13
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -6,6 +6,9 @@
  */
 package com.tiptech.tipqadatamodel.dao;
 
+import com.tiptech.tipqadatamodel.domain.GHostTrans;
+import com.tiptech.tipqadatamodel.domain.GHostTransDisp;
+import com.tiptech.tipqadatamodel.domain.GSerialAssign;
 import com.tiptech.tipqadatamodel.domain.GWorkOrderOperationSteps;
 import com.tiptech.tipqadatamodel.domain.SfeWitnessTrans;
 import com.tiptech.tipqadatamodel.domain.SnSpecInstructions;
@@ -20,20 +23,24 @@ import com.tiptech.tipqadatamodel.dto.SFEWorkOrderDTO;
 import com.tiptech.tipqadatamodel.dto.SnTransactionsDTO;
 import com.tiptech.tipqadatamodel.dto.SFEWitnessTransSaveRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SpecificInstructionQueryResponseDTO;
+import com.tiptech.tipqadatamodel.dto.UpdateWorkOrderOperationStepsRequestDTO;
 import com.tiptech.tipqadatamodel.util.ProjectAccess;
 import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
 import java.math.BigDecimal;
+import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.Date;
 import java.util.List;
 import java.util.Map;
+import java.util.Objects;
 import java.util.Optional;
 import java.util.stream.Collectors;
 import javax.persistence.criteria.CriteriaBuilder;
 import javax.persistence.criteria.CriteriaQuery;
 import javax.persistence.criteria.Predicate;
 import javax.persistence.criteria.Root;
+import org.apache.logging.log4j.Level;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.apache.maven.shared.utils.StringUtils;
@@ -65,7 +72,16 @@ public class ShopFloorDAO extends BaseDAO {
 
     @Autowired
     private ProjectAccess projectAccess;
+    
+    @Autowired
+    private WorkOrderOperationStepsDAO workOrderOperationStepsDao;
 
+    @Autowired
+    private GSerialAssignDAO gSerialAssignDao;
+    
+    @Autowired
+    private InspectionDAO inspectionDao;
+    
     public List<SFEWorkOrderDTO> getWorkOrderList ( String loginId, List<String> businessUnitList, String customer, QueryOptionsDTO qOptions, String rStatus ) {
         List<SFEWorkOrderDTO> response = new ArrayList<>();
 
@@ -1292,6 +1308,81 @@ public class ShopFloorDAO extends BaseDAO {
         }
         
         return predicates;
+    }
+    
+    public void mrbUpload(UpdateWorkOrderOperationStepsRequestDTO operationStep, String masterBusinessUnit) throws Exception {
+        if(Objects.isNull(operationStep.getWorkOrder()) || operationStep.getWorkOrder().isEmpty()) {
+            return;
+        }
+        this.updateGHostTrans(operationStep);
+//        updateGHostTransDisp(aNonconformance, transId, masterBusinessUnit);
+    }
+    
+    private void updateGHostTrans(UpdateWorkOrderOperationStepsRequestDTO operationStepsReq) throws SQLException, Exception {
+        GWorkOrderOperationSteps steps = workOrderOperationStepsDao.getWOOperationStepsRecord(operationStepsReq.getWorkOrder(), operationStepsReq.getRouteRev(), operationStepsReq.getOperationCode(), operationStepsReq.getStepOrder(), operationStepsReq.getStepOrderSub(), operationStepsReq.getBusinessUnit());
+        GHostTrans gHostTrans = new GHostTrans();
+        gHostTrans.setModuleCode("SFE");
+        gHostTrans.setQaOrderNumber(operationStepsReq.getWorkOrder());
+        gHostTrans.setTranstat("R");
+        gHostTrans.setDateCompleted(dateUtils.getCurrentDBDate());
+        gHostTrans.setInspBy(""); //TODO
+        gHostTrans.setBusinessUnit(operationStepsReq.getBusinessUnit());
+        
+        String hostOrg = "";
+        String opControlInspection = "F";
+        String opControlManufacturing = "F";
+        String opControlOsp = "F";
+
+        if(!Objects.isNull(steps)) {
+            if(!Objects.isNull(steps.getHostOrganization()) && !steps.getHostOrganization().isEmpty()) {
+                hostOrg = steps.getHostOrganization();
+            }
+
+            if(!Objects.isNull(steps.getOpControlInspection()) && !steps.getOpControlInspection().isEmpty()) {
+                opControlInspection = steps.getOpControlInspection();
+            }
+
+            if(!Objects.isNull(steps.getOpControlManufacturing()) && !steps.getOpControlManufacturing().isEmpty()) {
+                opControlManufacturing = steps.getOpControlManufacturing();
+            }
+
+            if(!Objects.isNull(steps.getOpControlOsp()) && !steps.getOpControlOsp().isEmpty()) {
+                opControlOsp = steps.getOpControlOsp();
+            }
+        }
+        gHostTrans.setHostOrganization(hostOrg);
+        gHostTrans.setOpControlInspection(opControlInspection);
+        gHostTrans.setOpControlManufacturing(opControlManufacturing);
+        gHostTrans.setOpControlOsp(opControlOsp);
+        gHostTrans.setOperationCode(steps.getOperationCode());
+        gHostTrans.setOperationStatus("C");
+        gHostTrans.setStepOrder(steps.getStepOrder());
+        gHostTrans.setStepOrderSub(steps.getStepOrderSub());
+        gHostTrans.setHoldStatus("F");
+        gHostTrans.setQtyAccepted(steps.getQtyMfg());
+        gHostTrans.setQtyRejected(BigDecimal.ZERO);
+        gHostTrans.setQtyScrap(steps.getQtyScrap());
+        gHostTrans.setQtyDestroyed(BigDecimal.ZERO);
+        gHostTrans.setQtyMrb(steps.getQtyNcr());
+        
+        long gHostTransPk = inspectionDao.saveGHostTrans(gHostTrans);
+        if(gHostTransPk != 0) {
+            List<GSerialAssign> woSerials = gSerialAssignDao.getGSerialAssignRecords(operationStepsReq.getWorkOrder(), operationStepsReq.getBusinessUnit());
+            for (GSerialAssign serialDTO : woSerials) {
+                GHostTransDisp gHostTransDisp = new GHostTransDisp();
+                logger.log(Level.DEBUG, "set gHostTransDisp data");
+                gHostTransDisp.setTranstat("R");
+                gHostTransDisp.setModuleCode("SFE");
+                gHostTransDisp.setQuantity(new BigDecimal(1L));
+                gHostTransDisp.setBusinessUnit(operationStepsReq.getBusinessUnit());
+                gHostTransDisp.setQaOrderNumber(operationStepsReq.getWorkOrder());
+                gHostTransDisp.setSerialNum(serialDTO.getSerialnum());
+                gHostTransDisp.setdateModified(dateUtils.getCurrentSQLDate());
+                gHostTransDisp.setgHostTransPk(gHostTransPk);
+                logger.log(Level.DEBUG, "save gHostTransDisp data");
+                inspectionDao.saveGHostTransDisp(gHostTransDisp);
+            }   
+        }
     }
 
 }
