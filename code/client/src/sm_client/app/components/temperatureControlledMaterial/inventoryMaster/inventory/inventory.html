@@ -1,6 +1,7 @@
 <div class="container">
     <div ng-show="vm.showShelfWarningMessage()">
-        <strong style="color: blue">WARNING: Material will expire in less than {{vm.record.shelfLifeWarningHours}} Hours!!</strong>
+        <strong style="color: blue">WARNING: Material will expire in less than {{vm.record.shelfLifeWarningHours}}
+            Hours!!</strong>
     </div>
     <div class="row">
         <div class="col-xs-4">
@@ -21,7 +22,7 @@
             </div>
             <div class="row">
                 <input id="containerInput" ng-change="vm.dataChanged()" class="form-control col-xs-10" type="text"
-                       ng-model="vm.record.container"
+                       ng-model="vm.record.container" ng-disabled="!vm.domain.newRecord"
                        style="width:70%">
                 <button class="btn btn-default col-xs-2" ng-if="vm.record.lotCode && vm.domain.newRecord"
                         ng-disabled="!vm.domain.newRecord"

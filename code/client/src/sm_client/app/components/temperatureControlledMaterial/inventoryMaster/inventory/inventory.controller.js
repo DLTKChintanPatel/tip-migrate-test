@@ -22,6 +22,8 @@ class inventoryController extends InventoryMasterController {
 
         if (this.domain.newRecord) {
             self.record = {};
+            self.memoText = '';
+            self.memoEdited = false;
             self.record.poReleaseNum = 0;
             self.record.receivedBy = this.userData.loginId;
             self.record.requalificationsPerformed = 0;
@@ -35,6 +37,8 @@ class inventoryController extends InventoryMasterController {
         $scope.$on('INVENTORY_MASTER_RECORD_CHANGED', (event) => {
             if (this.domain.newRecord) {
                 self.record = {};
+                self.memoText = '';
+                self.memoEdited = false;
                 self.record.poReleaseNum = 0;
                 self.record.receivedBy = this.userData.loginId;
                 self.record.requalificationsPerformed = 0;
@@ -105,10 +109,12 @@ class inventoryController extends InventoryMasterController {
                 self.record.roomLifeMinutes = data.data.roomLifeMinutes;
                 self.record.requalificationLimit = data.data.requalificationLimit;
                 self.record.shelfLifeWarningDays = data.data.shelfLifeWarningDays;
+                if (self.record.shelfLifeWarningDays) {
+                    self.record.shelfLifeWarningHours = self.record.shelfLifeWarningDays * 24;
+                }
             });
 
         self.formatForUi(self.record);
-        self.domain.currentSelectedIM.shelfLifeExpirationDate = self.record.shelfLifeExpirationDate;
     }
 
 
@@ -119,7 +125,7 @@ class inventoryController extends InventoryMasterController {
     getNextContainerVal() {
         this.dataService.getMaxContainerVal(this.userData.businessUnit)
             .then(data => {
-                this.record.container = parseInt(data.maxContainerValue) + 1;
+                this.record.container = parseInt(data.data.maxContainerValue) + 1;
             })
             .catch(() => {
                 this.record.container = 1;
@@ -252,6 +258,7 @@ class inventoryController extends InventoryMasterController {
     }
 
     formatForUi(record) {
+        const self = this;
         if (record.shelfLifeWarningDays) {
             record.shelfLifeWarningHours = record.shelfLifeWarningDays * 24;
         }
@@ -275,6 +282,8 @@ class inventoryController extends InventoryMasterController {
         if (typeof record.dateReceiverCompleted === 'string') {
             record.dateReceiverCompleted = new Date(record.dateReceiverCompleted);
         }
+        
+        self.domain.currentSelectedIM.shelfLifeExpirationDate = record.shelfLifeExpirationDate;
     }
 
     validateBeforeSave(inventory) {
@@ -297,7 +306,7 @@ class inventoryController extends InventoryMasterController {
 
                 this.dataService.validatePoData(poValidationParam)
                     .then(data => {
-                        if (data.validData === true) {
+                        if (data.data.validData === true) {
                             resolve({data: true});
                         } else {
                             let warningMessage = this.vari[0].PO_VALIDATION_MESSAGE;
