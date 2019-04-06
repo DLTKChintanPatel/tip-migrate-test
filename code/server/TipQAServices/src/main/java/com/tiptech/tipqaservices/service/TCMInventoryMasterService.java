@@ -1,4 +1,4 @@
-// LINT_TAG 28F7D3743A19FE7A2FF71967F7AD725AE5B0E8474B4EC629DED2E7EE658FB27F
+// LINT_TAG 942157B1BDA5C5A20FDF1229E184F0EFE5FAA02BD292BAB0EE6F4A3E2F1CBC90
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -13,6 +13,7 @@ import com.tiptech.tipqadatamodel.dao.WorkOrderDAO;
 import com.tiptech.tipqadatamodel.domain.GWorkOrders;
 import com.tiptech.tipqadatamodel.domain.ImMaterialAllocation;
 import com.tiptech.tipqadatamodel.domain.TcmInventory;
+import com.tiptech.tipqadatamodel.domain.TcmInventoryHist;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import com.tiptech.tipqadatamodel.dto.MaterialAllocationDTO;
 import com.tiptech.tipqadatamodel.dto.QueryOptionsDTO;
@@ -38,6 +39,7 @@ import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
 import java.util.stream.Collectors;
+import org.springframework.beans.BeanUtils;
 
 /**
  *
@@ -80,7 +82,6 @@ public class TCMInventoryMasterService {
     public TCMInventorySaveOrUpdateResponseDTO saveOrUpdateInventory(TCMInventorySaveOrUpdateRequestDTO req) throws Throwable {
         TCMInventorySaveOrUpdateResponseDTO response = new TCMInventorySaveOrUpdateResponseDTO();
         List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit());
-        //List<String> businessUnitList = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
         TcmInventory inventory = tcmInventoryDAO.getTCMInventory(businessUnitList, req.getInventory().getInventoryItemNumber());
         
         if(inventory != null && req.isIsNew()) {
@@ -95,7 +96,19 @@ public class TCMInventoryMasterService {
             }
             
             inventory.setBusinessUnit(req.getBusinessUnit());
+            
             tcmInventoryDAO.saveOrUpdateInventory(inventory, req.isIsNew());
+            
+            TcmInventoryHist inventoryHist = new TcmInventoryHist();
+            BeanUtils.copyProperties(inventory, inventoryHist);
+            
+            TcmInventory addedInventory = tcmInventoryDAO.getTCMInventory(businessUnitList, req.getInventory().getInventoryItemNumber());
+            inventoryHist.setTcmInventoryPk(addedInventory.getTcmInventoryPk());
+            
+            List<Object> saveObjectList = new ArrayList<>();
+            saveObjectList.add(inventoryHist);
+            
+            tcmInventoryDAO.saveOrUpdateObjects(saveObjectList);
             req.getInventory().setCommentMtsn(inventory.getCommentMtsn());
             response.setInventory(req.getInventory());
         }

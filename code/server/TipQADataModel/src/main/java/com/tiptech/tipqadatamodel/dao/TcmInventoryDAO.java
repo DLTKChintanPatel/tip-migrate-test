@@ -1,4 +1,4 @@
-// LINT_TAG 8AFA61C3164EA6F33E5EE013BEEC07ADC93A62973B23A89BB5752EFE2065C67A
+// LINT_TAG 98EA71F58A1C84232D93DAC06518B0B0AE51168A82916F4A7CDED6D6216F252C
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.ImMaterialAllocation;
@@ -234,7 +234,7 @@ public class TcmInventoryDAO extends BaseDAO{
         TcmInventory inventory = (TcmInventory) querySingle(TcmInventory.class, conditions);
         return inventory;
     }
-
+    
     @Transactional
     public boolean saveOrUpdateInventory(TcmInventory inventory, boolean isNew) throws Throwable{
         Transaction tx = null;
