@@ -1,0 +1,116 @@
+<div id="reporting" class=" white-bk" style="padding:20px">
+    <div class="row">
+        <div class="col-sm-8 col-md-8">
+            <div class=" white-bk col-sm-6 col-md-6">
+                <div class="row">
+                    <div class="col-md-10 col-sm-12">
+                            <label class="ng-binding">{{ vm.vari[0].INVENTORY_STATUS }}</label>
+                            <input type="text"
+                                class="form-control ng-pristine ng-untouched ng-valid ng-empty ng-valid-maxlength"
+                                ng-change="vm.valueChanged()" ng-disabled="vm.readOnly || vm.record.rstatus == 'I'" ng-model="vm.record.title">
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-10 col-sm-12">
+                    <label class="ng-binding">{{ vm.vari[0].STATUS_TYPE }}</label>
+                    <div class="col-md-12" style="border:1px solid #dddddd;">
+                        <div class="col-md-3">
+                            <label class="radio-inline">
+                                <input type="radio" ng-model="vm.record.status" value="IN"  ng-change="vm.valueChanged()" ng-disabled="vm.readOnly || vm.record.rstatus == 'I'"/>
+                                {{ vm.vari[0].IN }}
+                            </label>
+                        </div>
+                        <div class="col-md-3">
+                            <label class="radio-inline">
+                                <input type="radio" ng-model="vm.record.status" value="OUT" ng-change="vm.valueChanged()" ng-disabled="vm.readOnly || vm.record.rstatus == 'I'"/>
+                                {{ vm.vari[0].OUT }}
+                            </label>
+                        </div>
+                        <div class="col-md-3">
+                            <label class="radio-inline">
+                                <input type="radio" ng-model="vm.record.status" value="INV" ng-change="vm.valueChanged()" ng-disabled="vm.readOnly || vm.record.rstatus == 'I'"/>
+                                {{ vm.vari[0].INVENTORY }}
+                            </label>
+                        </div>
+                    </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-10">
+                        <label class="checkbox-inline">
+                            <input type="checkbox"  ng-change="vm.valueChanged()"  ng-model="vm.defaultForNew" ng-disabled="vm.readOnly || vm.record.rstatus == 'I'"/>{{ vm.vari[0].DEFAULT_FOR_NEW_ITEM }}
+                        </label>
+                    </div>
+                    <div class="col-md-10">
+                        <label class="checkbox-inline">
+                            <input type="checkbox"  ng-change="vm.valueChanged()" ng-model="vm.preventCheckOut" ng-disabled="vm.readOnly || vm.record.rstatus == 'I'"/>{{ vm.vari[0].PREVENT_TRANSACTION_CHECKOUT }}
+                        </label>
+                    </div>
+                    <div class="col-md-10">
+                        <label class="checkbox-inline">
+                            <input type="checkbox"  ng-change="vm.valueChanged()" ng-model="vm.preventCheckIn" ng-disabled="vm.readOnly || vm.record.rstatus == 'I'"/>{{ vm.vari[0].PREVENT_TRANSACTION_CHECKIN }}
+                        </label>
+                    </div>
+                    <div class="col-md-10">
+                        <label class="checkbox-inline">
+                            <input type="checkbox"  ng-change="vm.valueChanged()" ng-model="vm.preReleaseState" ng-disabled="vm.readOnly || vm.record.rstatus == 'I'"/> {{ vm.vari[0].PRE_RELEASE_STATE }}
+                        </label>
+                    </div>
+                    <div class="col-md-10">
+                            <label class="checkbox-inline">
+                                <input type="checkbox"  ng-change="vm.valueChanged()" ng-model="vm.inActive" ng-disabled="vm.readOnly || vm.record.rstatus == 'I'"/>{{ vm.vari[0].IN_ACTIVE }}
+                            </label>
+                    </div>
+                </div>
+            </div>
+            <div class=" white-bk col-sm-6 col-md-6" style="padding:20px">
+                <div class="row">
+                    <div class="col-md-10 col-sm-12">
+                        <div class="equal-margin has-feedback">
+                            <label class="ng-binding">{{ vm.vari[0].DESCRIPTION }}</label>
+                            <input type="text"
+                                class="form-control ng-pristine ng-untouched ng-valid ng-empty ng-valid-maxlength"
+                                ng-model="vm.record.desc"
+                                ng-change="vm.valueChanged()" 
+                                ng-disabled="vm.readOnly || vm.record.rstatus == 'I'">
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-10 col-sm-12">
+                        <div class="equal-margin has-feedback">
+                            <label class="ng-binding">{{ vm.vari[0].BUSINESS_UNIT }}</label>
+                            <input type="text"
+                                class="form-control ng-pristine ng-untouched ng-valid ng-empty ng-valid-maxlength"
+                                ng-model="vm.record.businessUnit"
+                                ng-change="vm.valueChanged()" 
+                                 readonly>
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-10 col-sm-12">
+                        <div class="equal-margin has-feedback">
+                            <label class="ng-binding">{{ vm.vari[0].REVISED_BY }}</label>
+                            <input type="text"
+                                class="form-control ng-pristine ng-untouched ng-valid ng-empty ng-valid-maxlength"
+                                ng-model="vm.record.revisedBy"
+                                ng-disabled="false" readonly>
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-10 col-sm-12">
+                        <div class="equal-margin has-feedback">
+                            <label class="ng-binding">{{ vm.vari[0].DATE_REVISED }}</label>
+                            <input type="text"
+                                class="form-control ng-pristine ng-untouched ng-valid ng-empty ng-valid-maxlength"
+                                ng-model="vm.record.revisedAt"
+                                ng-disabled="false" readonly>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

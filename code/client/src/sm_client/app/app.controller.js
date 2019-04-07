@@ -2180,7 +2180,17 @@ class AppController extends ComponentController {
                         "menuName": lang.REPORTS
                     },
                     {
-                        "menuName": lang.CODE_MAINTENANCE
+                        "menuName": lang.CODE_MAINTENANCE,
+                        "ul": [{
+                            "li": [
+                                {
+                                    "isVisible":  this.userCanViewPage('TCMfrmInventoryStatus1006'),
+                                    "name": lang.INVENTORY_STATUS,
+                                    "url": "app.codemaintenance.inventorystatus.inventorystatuslist",
+                                    "accessType":  this.userData.menuAccessMap.TCMfrmInventoryStatus1006?  this.userData.menuAccessMap.TCMfrmInventoryStatus1006.accessType : 'N'
+                                },
+                            ]
+                        }]
                     },
                     {
                         "menuName": lang.SET_UP,

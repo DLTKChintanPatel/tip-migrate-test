@@ -7083,6 +7083,25 @@ class DataService {
         return this.doPut('tcm/validateInventoryNumber', params);
     }
 
+    
+    getAllInventoryStatusData() {
+        return this.doPut('tcm/cm/inventoryStatus/getStatusList',{
+            "rStatus": "A"
+        });
+ 
+    }
+
+    createInventoryStatus(param) {
+        return this.doPut('tcm/cm/inventoryStatus/createInventoryStatus', param);
+    }
+
+    updateInventoryStatus(param) {
+        return this.doPut('tcm/cm/inventoryStatus/updateInventoryStatus/' + param.id, param);
+    }
+
+    deactivateInventoryStatus(param) {
+        return this.doPut('tcm/cm/inventoryStatus/deactivateStatus/' + param.id);
+    }
     static factory($q, $http, restService) {
         // http://www.sitepoint.com/writing-angularjs-apps-using-es6/
         return new DataService($q, $http, restService);
