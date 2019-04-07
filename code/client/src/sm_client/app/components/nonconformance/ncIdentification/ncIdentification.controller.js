@@ -1,4 +1,4 @@
-// LINT_TAG A4D23EF5440EF944E4C109464978D2A9BFCE1D1DB8606D4569FBA16415A24689
+// LINT_TAG 6A2D9910DC84D898324409BDB202D5C3EC090688EE1094ADBECCE03DF209AC
 'use strict';
 import $log from 'hlog';
 import { openAlternatePartFindForm } from '../../common/alternatePartFindForm/alternatePartFindForm.controller';
@@ -1644,8 +1644,14 @@ class NcIdentificationController extends NonconformanceController {
                         this.ncRecord.ncPn = workOrder.partNumber;
                         setTimeout(() => { this.dataLoading = false; }, 600);
                         this.loadPartNumberDetails(workOrder.partNumber);
-						this.dataModified();
-        
+                        this.dataModified();
+                        this.dataService.changeWorkOrderStatusToWIPIfRel(params).then(response => {
+                            if(!response.message){
+                                if (this.workOrder.workOrderStatus == 'REL') {
+                                    this.workOrder.workOrderStatus = 'WIP';
+                                }
+                            }
+                        });
                     }
                 });
             }
