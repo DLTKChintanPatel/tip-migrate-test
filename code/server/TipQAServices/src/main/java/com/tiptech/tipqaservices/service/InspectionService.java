@@ -1,4 +1,4 @@
-// LINT_TAG 8B165695F88D63B1A2E463CE5ABD7688ACA8FBBA9D26C8B56AAFC136814CF127
+// LINT_TAG 3886F141436E9A31D89D82AEA7D7B2E9FA959CF7F7E5E237DE8F548AAD34F55B
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -137,6 +137,7 @@ import com.tiptech.tipqaservices.dto.GetAQLListResponseDTO;
 import com.tiptech.tipqaservices.dto.IpCriteriaBaseRequestDTO;
 //import com.tiptech.tipqaservices.dto.GetIpCriteriaAuditTrailResponseDTO;
 import com.tiptech.tipqaservices.dto.GetProcessCodesResponseDTO;
+import com.tiptech.tipqaservices.dto.GetWorkOrderOperationStepsForMassUpdateRequestDTO;
 import com.tiptech.tipqaservices.dto.IPInspectDetailRequestDTO;
 import com.tiptech.tipqaservices.dto.IPInspectionResponseDTO;
 import com.tiptech.tipqaservices.dto.IPWorkOrderSerialListRequestDTO;
@@ -301,6 +302,9 @@ public class InspectionService {
     
     @Autowired
     private ReceivingInspectionService receivingInspectionService;
+    
+    @Autowired
+    private ShopFloorService shopFloorService;
     
     final static Logger logger = LogManager.getLogger( InspectionService.class );
     long displayNum = 1;
@@ -919,6 +923,14 @@ public class InspectionService {
             
             inspectionDAO.saveIpRecord( ipRecord );
             inspectionDAO.saveIpRecordToProc( ipRecord, req.getProcessCodeList() );
+            if("S".equals(ipRecord.getInspStatus()) && (
+                    !isNullorEmpty(ipRecord.getWorkOrder())
+                )){
+                GetWorkOrderOperationStepsForMassUpdateRequestDTO workOrderUpdateDto = new GetWorkOrderOperationStepsForMassUpdateRequestDTO();
+                workOrderUpdateDto.setWorkOrder(ipRecord.getWorkOrder());
+                workOrderUpdateDto.setBusinessUnit(ipRecord.getBusinessUnit());
+                shopFloorService.changeWorkOrderStatusToWIPIfRel(workOrderUpdateDto);
+            }
 
             //TODO do actual save additional items
             List<SerialDTO> list = req.getSerialList();
