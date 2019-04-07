@@ -1,4 +1,4 @@
-// LINT_TAG 1DDE2C416DB4D456A948ED6F9C720ED7114847CB7FC0B0352B03A670ECFDA8BD
+// LINT_TAG D18A878194EE122629CD119A8B464E383F7F0D8778F530CC7D3E9B591EC47345
 package com.tiptech.tipqaservices.dto;
 
 import com.tiptech.tipqadatamodel.domain.GRouteCode;
@@ -10,6 +10,7 @@ public class MassUpdateRoutingWorkOrderRequestDTO extends BaseRequestDTO {
 
     private List<GWorkOrders> workOrderList;
     private GRouteCode routeCode;
+    private Long newRouteCodeRev;
 
     public List<GWorkOrders> getWorkOrderList() {
         return workOrderList;
@@ -25,6 +26,14 @@ public class MassUpdateRoutingWorkOrderRequestDTO extends BaseRequestDTO {
 
     public void setRouteCode(GRouteCode routeCode) {
         this.routeCode = routeCode;
+    }
+
+    public Long getNewRouteCodeRev() {
+        return newRouteCodeRev;
+    }
+
+    public void setNewRouteCodeRev(Long newRouteCodeRev) {
+        this.newRouteCodeRev = newRouteCodeRev;
     }
 
     public MassUpdateRoutingWorkOrderRequestDTO() {
