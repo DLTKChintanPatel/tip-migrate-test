@@ -1,4 +1,4 @@
-// LINT_TAG B569682FBD1E93886D26DA2155BD594C6B840DC0C4D836C9B1C69DBA6C54D11E
+// LINT_TAG E97961CA3A81CC179106BFA3AC269FEABE0DEA6442B55FA239491107A0AADF65
 'use strict';
 import GridController from '../../../../grid/grid.controller';
 import {
@@ -498,7 +498,8 @@ class MassUpdateWorkOrderController {
         let params = {
             workOrderList: selectedRows,
             routeCode: this.routeCode,
-            businessUnit: this.userData.businessUnit
+            businessUnit: this.userData.businessUnit,
+            newRouteCodeRev: childScope.newRouteCodeRev
         };
         this.dataService.massUpdateRoutingForWorkOrder(params).then(result => result.data)
             .then(data => {
@@ -524,10 +525,11 @@ class MassUpdateWorkOrderController {
 
 }
 
-export function openMassUpdateWorkOrder(pageScope, routeCode) {
+export function openMassUpdateWorkOrder(pageScope, routeCode, newRouteCodeRev) {
     parentScope = pageScope;
     childScope.specificInstruction = {};
     childScope.routeCode = routeCode;
+    childScope.newRouteCodeRev = newRouteCodeRev;
     childScope.initialize();
     childScope.refreshDataGrids();
 }

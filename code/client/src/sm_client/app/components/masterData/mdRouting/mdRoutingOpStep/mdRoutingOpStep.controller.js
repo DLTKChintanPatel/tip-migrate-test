@@ -1,4 +1,4 @@
-// LINT_TAG 71C2A1628F7B4F003093D39B04A3F1174F76C5CE2E22C93B8272C70F73C07A3
+// LINT_TAG FC9A30212711971C79F021F63BAD919E37F683224D1315A5E8C8B354281D23AE
 'use strict';
 import mdRoutingController from '../mdRouting.controller';
 import GridController from '../../../grid/grid.controller';
@@ -716,7 +716,7 @@ class mdRoutingOpStepController extends mdRoutingController {
    }
 
    openMassUpdate() {
-        openMassUpdateWorkOrder(this, this.oldRouteCode);
+        openMassUpdateWorkOrder(this, this.oldRouteCode, this.domain.routingData.routeCode.routeRev);
    }
 
 }
