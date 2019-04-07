@@ -1,4 +1,4 @@
-// LINT_TAG A237F795117B518851668349A55646425301F01D8DA432AFE1C0FB70BEA18352
+// LINT_TAG B7FF388526DC02061058E1ABDDC397413EA717C83512AC6B03D41C3791FF0E7
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.ImMaterialAllocation;
@@ -411,6 +411,7 @@ public class TcmInventoryDAO extends BaseDAO{
         return inventory;
     }
     
+    @Transactional
     public List<MaterialAllocationDTO> getMaterialAllocationList(String workOrder, String businessUnit) {
         StringBuilder sql = new StringBuilder(2056);
         sql.append("SELECT IM_MATERIAL_ALLOCATION.IM_MATERIAL_ALLOCATION_PK, ");
@@ -427,6 +428,8 @@ public class TcmInventoryDAO extends BaseDAO{
         sql.append("       TCM_INVENTORY.REMAINING_ROOM_MINUTES, ");
         sql.append("       G_WORK_ORDERS.PART_NUMBER, ");
         sql.append("       G_ITEM_MASTER_EXT.SHELF_LIFE_WARNING_DAYS ");
+        sql.append("       TCM_TRANSACTION.PRE_RELEASE_NUMBER, ");
+        sql.append("       TCM_TRANSACTION.ROOM_TEMPERATURE_EXPIRATION_DATE ");
         sql.append("       FROM   IM_MATERIAL_ALLOCATION IM_MATERIAL_ALLOCATION ");
         sql.append("       LEFT JOIN TCM_INVENTORY TCM_INVENTORY ");
         sql.append("       ON ( IM_MATERIAL_ALLOCATION.INVENTORY_ITEM_NUMBER = TCM_INVENTORY.INVENTORY_ITEM_NUMBER ");
@@ -437,6 +440,9 @@ public class TcmInventoryDAO extends BaseDAO{
         sql.append("       LEFT JOIN G_ITEM_MASTER_EXT G_ITEM_MASTER_EXT ");
         sql.append("       ON ( G_WORK_ORDERS.PART_NUMBER = G_ITEM_MASTER_EXT.PART_NUMBER ");
         sql.append("       AND G_WORK_ORDERS.BUSINESS_UNIT = G_ITEM_MASTER_EXT.BUSINESS_UNIT ) ");
+        sql.append("       LEFT JOIN TCM_TRANSACTION TCM_TRANSACTION ");
+        sql.append("       ON (TCM_TRANSACTION.INVENTORY_ITEM_NUMBER = IM_MATERIAL_ALLOCATION.INVENTORY_ITEM_NUMBER ");
+        sql.append("       AND TCM_TRANSACTION.BUSINESS_UNIT = IM_MATERIAL_ALLOCATION.BUSINESS_UNIT) ");
         sql.append("       WHERE IM_MATERIAL_ALLOCATION.WORK_ORDER = :workOrder AND IM_MATERIAL_ALLOCATION.BUSINESS_UNIT = :businessUnit ");
 
         Session session = sessionFactory.getCurrentSession();

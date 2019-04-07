@@ -1,4 +1,4 @@
-// LINT_TAG B90904DC1B62D35F140167A2B2ED194CF7A475DEEB50D2EC3B0C61108828AAB2
+// LINT_TAG AE3010DB616D3811036626981506681FD5167115B9545EE7B5083FADC7910C6D
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -186,13 +186,13 @@ public class TCMInventoryMasterService {
     
     public void deleteMaterialAllocation(DeleteMaterialAllocationRequestDTO request) throws Exception {
         if(request.getImMaterialAllocationPk() != 0) {
-            ImMaterialAllocation materialAllocation = tcmInventoryDAO.getMaterialAllocationByPk(0);
+            ImMaterialAllocation materialAllocation = tcmInventoryDAO.getMaterialAllocationByPk(request.getImMaterialAllocationPk());
             if(materialAllocation == null) {
                 throw new Exception("RECORD_NOT_FOUND");
             }
             tcmInventoryDAO.deleteObject(materialAllocation);
         } else if(!StringHelper.isNullorEmpty(request.getWorkOrder())) {
-            List<ImMaterialAllocation> materialAllocations = tcmInventoryDAO.getMaterialAllocationByWorkOrder(request.getWorkOrder(), request.getWorkOrder());
+            List<ImMaterialAllocation> materialAllocations = tcmInventoryDAO.getMaterialAllocationByWorkOrder(request.getWorkOrder(), request.getBusinessUnit());
             tcmInventoryDAO.deleteObjects(materialAllocations);
         } 
     }
