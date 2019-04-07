@@ -13,7 +13,7 @@
             </generator>
         </id>
         <property name="title" type="string">
-            <column length="20" name="TITLE" not-null="true"/>
+            <column length="20" name="ALLOCATION_STATUS" not-null="true"/>
         </property>
         <property name="description" type="string">
             <column length="20" name="DESCRIPTION" not-null="true"/>

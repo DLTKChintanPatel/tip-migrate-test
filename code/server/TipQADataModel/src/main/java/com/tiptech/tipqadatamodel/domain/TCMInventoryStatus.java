@@ -1,43 +1,26 @@
+// LINT_TAG 5F37EE516065A12A1C97971A507A07E9B1C646C326B626D0D590BB65F46C7600
 package com.tiptech.tipqadatamodel.domain;
 
-import com.tiptech.tipqadatamodel.util.EnumTypes.INVENTORY_STATUS_TYPE;
 import lombok.Getter;
 import lombok.Setter;
 
-import javax.persistence.Column;
-import javax.persistence.GeneratedValue;
-import javax.persistence.Id;
 import java.io.Serializable;
+import java.util.Date;
 
 @Getter
 @Setter
 public class TCMInventoryStatus extends DomainBase implements Serializable {
-    @Id
-    @Column(name = "TCM_IS_PK", nullable = false)
-    @GeneratedValue
     private long pk;
-
-    @Column(name = "STATUS")
-    private INVENTORY_STATUS_TYPE inventoryStatus;
-
-    @Column(name = "DESCRIPTION", nullable = false, length = 20)
+    private String title;
+    private String status;
     private String description;
-
-    @Column(name = "BUSINESS_UNIT", nullable = false, length = 3)
     private String businessUnit;
-
-    @Column(name = "AUTHOR")
     private String author;
-
-    @Column(name = "AUTHORED_AT")
-    private String authoredAt;
-
-    @Column(name = "PREVENT_CHECK_IN", nullable = false)
+    private Date authoredAt;
     private boolean preventCheckIn;
-
-    @Column(name = "PREVENT_CHECK_OUT", nullable = false)
     private boolean preventCheckOut;
-
-    @Column(name = "ACTIVE", nullable = false)
+    private boolean preReleaseState;
+    private boolean defaultForNew;
+    private boolean inActive;
     private boolean active;
 }

@@ -2,7 +2,9 @@ package com.tiptech.tipqadatamodel.dto;
 
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
+import lombok.NoArgsConstructor;
 
+@NoArgsConstructor
 public class ResponseDTO<T> extends BaseDTO {
     @JsonProperty(value = "data")
     private T data;

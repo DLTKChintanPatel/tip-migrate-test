@@ -1,4 +1,4 @@
-// LINT_TAG 1015FA0E9B53D364B1E99B550443991E8EDF27E571B62A99D81054D9A144D61
+// LINT_TAG E5222A5CB07424429D03F2739C832F55769A56D2B6C2C05DEC0DC47687D2D52E
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.AcGtAccess;
@@ -240,7 +240,9 @@ public class SecurityDAO extends BaseDAO {
      */
     public MenuAccessDataDTO getMenuAccess(List securityGroupList, String businessUnit, List<String> modules, List<Long> gtsnGroup) {
         if (modules == null || modules.isEmpty()) {
-            modules = new ArrayList<>(Arrays.asList("GT", "CH", "DM", "SR", "PS", "AM", "IP", "CA", "NC", "RI", "SFE", "SN", "MD", "AC", "SPC", "TM"));
+            modules = new ArrayList<>(Arrays.asList("GT", "CH", "DM", "SR", "PS", "AM", "IP", "CA", 
+                    "NC", "RI", "SFE", "SN", "MD", 
+                    "AC", "SPC", "TM","TCM"));
         }
         StringBuilder sb = new StringBuilder(2000);
         sb.append("SELECT MA.ACCESS_TYPE, MNU.MENU_ITEM, MA.MODULE_TYPE, MNU.PARENT_MENU_ID ");
