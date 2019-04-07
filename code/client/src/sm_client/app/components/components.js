@@ -1,6 +1,7 @@
 // LINT_TAG 274DFFC5FC543402CA3BC566A79C4CA1CA161C6E4053E9B8A1AA33443AD23D5B
 // import '../../styles/devExTheme.css!';
 import angular from 'angular';
+
 import './nonconformance/nonconformance';
 import './nonconformance/ncadministration/ncGeneral/contractToLocationRelation/contractToLocationRelation';
 import './nonconformance/ncadministration/ncGeneral/contractToProgramRelation/contractToProgramRelation';
@@ -159,9 +160,9 @@ import './workOrderTraveller/workOrderTraveller';
 import './configurationInterface/configurationInterface';
 //import approvalGroup from './codeMaintenance/approvalGroup/approvalGroup';
 import recordToolUsage from './gageAndTool/process/transactions/recordToolUsage/recordToolUsage';
-import './tcmWorkOrder/tcmWorkOrder';
-import imSetup from './temperatureControlledMaterial/imSetup/imSetup';
-import './../components/temperatureControlledMaterial/inventoryMaster/inventoryMaster';
+
+//Module specific angular modules
+import temperatureControlledMaterial from './temperatureControlledMaterial/temperatureControllerMaterial';
 
 export default angular.module('app.components', [
     'app.nonconformance',
@@ -313,8 +314,6 @@ export default angular.module('app.components', [
     'app.traceelementstatus',
     'app.internalcustserialnumrel',
     recordToolUsage.name,
-    'tcmWorkOrder',
-    imSetup.name,
-    'app.inventorymaster'
+    temperatureControlledMaterial.name
 ])
     .controller('ComponentController', ComponentController);

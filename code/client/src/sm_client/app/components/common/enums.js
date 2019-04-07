@@ -976,6 +976,10 @@ class Enums {
         //Inventory Master
         this.INVENTORY_MASTER_LIST_GRID_CONTAINER = 'inventoryMasterListGridContainer';
         this.INVENTORY_MASTER_LIST_GRID_GENERIC_NAME = 'inventoryMasterListGenericName';
+
+        //TCM Transaction OUT
+        this.TCM_TRANSACTION_OUT_GRID_CONTAINER = 'tcmTransactionOutGridContainer';
+        this.TCM_TRANSACTION_OUT_GRID_GENERIC_NAME = 'tcmTransactionOutGenericName';
     }
 }
 

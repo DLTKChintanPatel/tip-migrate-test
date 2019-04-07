@@ -2135,6 +2135,10 @@ class AppController extends ComponentController {
         return megaMenu;
     }
 
+    getUserAccessTypeValue(key) {
+        this.userData.menuAccessMap[key] ? this.userData.menuAccessMap[key].accessType : "N"
+    }
+
     getTemperatureControlledMaterial(lang) {
 
         const megaMenu = {
@@ -2162,6 +2166,12 @@ class AppController extends ComponentController {
                                     "name": "Work Order Relation (Base Page)",
                                     "url": "app.tcmworkorder",
                                     "accessType": "E"
+                                },
+                                {
+                                    "isVisible": this.userCanViewPage('TCMfrmTransactionOut998'),
+                                    "name": lang.TRANSACTION_OUT,
+                                    "url": "app.tcmtransactionout",
+                                    "accessType": this.getUserAccessTypeValue('TCMfrmTransactionOut998')
                                 }
                             ]
                         }]

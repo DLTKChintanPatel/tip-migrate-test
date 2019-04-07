@@ -7067,6 +7067,22 @@ class DataService {
         return this.doPut('tcm/getAdditionalPartData', params);
     }
 
+    submitTransactionOutItems(params){
+        return this.doPut('tcm/submitTransactionOutItems', params);
+    }
+
+    getTransactionInInventoryStatus(params) {
+        return this.doPut('tcm/getTransactionInInventoryStatus', params);
+    }
+
+    validateInventoryNumber(params){
+
+        //return a promise with data
+        
+
+        return this.doPut('tcm/validateInventoryNumber', params);
+    }
+
     static factory($q, $http, restService) {
         // http://www.sitepoint.com/writing-angularjs-apps-using-es6/
         return new DataService($q, $http, restService);
