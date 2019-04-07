@@ -1,9 +1,10 @@
-// LINT_TAG 98EA71F58A1C84232D93DAC06518B0B0AE51168A82916F4A7CDED6D6216F252C
+// LINT_TAG A237F795117B518851668349A55646425301F01D8DA432AFE1C0FB70BEA18352
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.ImMaterialAllocation;
 import com.tiptech.tipqadatamodel.domain.TcmInventory;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
+import com.tiptech.tipqadatamodel.dto.MaterialAllocationDTO;
 import com.tiptech.tipqadatamodel.dto.QueryOptionsDTO;
 import com.tiptech.tipqadatamodel.dto.SelectDTO;
 import com.tiptech.tipqadatamodel.dto.TCMInventoryPartDataDTO;
@@ -21,6 +22,7 @@ import java.util.Date;
 import java.util.List;
 import java.util.Map;
 import static java.util.Objects.isNull;
+import java.util.stream.Collectors;
 import javax.persistence.criteria.CriteriaBuilder;
 import javax.persistence.criteria.CriteriaQuery;
 import javax.persistence.criteria.Predicate;
@@ -407,5 +409,49 @@ public class TcmInventoryDAO extends BaseDAO{
         conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
         List<ImMaterialAllocation> inventory =  queryList(ImMaterialAllocation.class, conditions);
         return inventory;
+    }
+    
+    public List<MaterialAllocationDTO> getMaterialAllocationList(String workOrder, String businessUnit) {
+        StringBuilder sql = new StringBuilder(2056);
+        sql.append("SELECT IM_MATERIAL_ALLOCATION.IM_MATERIAL_ALLOCATION_PK, ");
+        sql.append("       IM_MATERIAL_ALLOCATION.WORK_ORDER, ");
+        sql.append("       IM_MATERIAL_ALLOCATION.INVENTORY_ITEM_NUMBER, ");
+        sql.append("       IM_MATERIAL_ALLOCATION.ALLOCATION_STATUS, ");
+        sql.append("       IM_MATERIAL_ALLOCATION.WHO_MODIFIED, ");
+        sql.append("       IM_MATERIAL_ALLOCATION.DATE_MODIFIED, ");
+        sql.append("       IM_MATERIAL_ALLOCATION.BUSINESS_UNIT, ");
+        sql.append("       TCM_INVENTORY.INVENTORY_STATUS, ");
+        sql.append("       TCM_INVENTORY.LOT_CODE, ");
+        sql.append("       TCM_INVENTORY.CONTAINER, ");
+        sql.append("       TCM_INVENTORY.SHELF_LIFE_EXPIRATION_DATE, ");
+        sql.append("       TCM_INVENTORY.REMAINING_ROOM_MINUTES, ");
+        sql.append("       G_WORK_ORDERS.PART_NUMBER, ");
+        sql.append("       G_ITEM_MASTER_EXT.SHELF_LIFE_WARNING_DAYS ");
+        sql.append("       FROM   IM_MATERIAL_ALLOCATION IM_MATERIAL_ALLOCATION ");
+        sql.append("       LEFT JOIN TCM_INVENTORY TCM_INVENTORY ");
+        sql.append("       ON ( IM_MATERIAL_ALLOCATION.INVENTORY_ITEM_NUMBER = TCM_INVENTORY.INVENTORY_ITEM_NUMBER ");
+        sql.append("       AND IM_MATERIAL_ALLOCATION.BUSINESS_UNIT = TCM_INVENTORY.BUSINESS_UNIT ) ");
+        sql.append("       LEFT JOIN G_WORK_ORDERS G_WORK_ORDERS ");
+        sql.append("       ON ( IM_MATERIAL_ALLOCATION.WORK_ORDER = G_WORK_ORDERS.WORK_ORDER ");
+        sql.append("       AND IM_MATERIAL_ALLOCATION.BUSINESS_UNIT = G_WORK_ORDERS.BUSINESS_UNIT ) ");
+        sql.append("       LEFT JOIN G_ITEM_MASTER_EXT G_ITEM_MASTER_EXT ");
+        sql.append("       ON ( G_WORK_ORDERS.PART_NUMBER = G_ITEM_MASTER_EXT.PART_NUMBER ");
+        sql.append("       AND G_WORK_ORDERS.BUSINESS_UNIT = G_ITEM_MASTER_EXT.BUSINESS_UNIT ) ");
+        sql.append("       WHERE IM_MATERIAL_ALLOCATION.WORK_ORDER = :workOrder AND IM_MATERIAL_ALLOCATION.BUSINESS_UNIT = :businessUnit ");
+
+        Session session = sessionFactory.getCurrentSession();
+        NativeQuery query = session.createNativeQuery(sql.toString());
+        
+        query.setParameter("workOrder", workOrder);
+        query.setParameter("businessUnit", businessUnit);
+        List<Object[]> queryResponse = query.list();
+        
+        List<MaterialAllocationDTO> response;
+        response = queryResponse.stream().map((element) -> new MaterialAllocationDTO(element)).map((materialAllocationDTO) -> {
+            materialAllocationDTO.setShowSelfLifeExpirationWarning(false);
+            return materialAllocationDTO;
+        }).collect(Collectors.toList());
+        
+        return response;
     }
 }

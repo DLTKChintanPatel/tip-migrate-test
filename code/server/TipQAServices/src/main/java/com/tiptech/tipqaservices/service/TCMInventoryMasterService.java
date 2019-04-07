@@ -1,4 +1,4 @@
-// LINT_TAG 942157B1BDA5C5A20FDF1229E184F0EFE5FAA02BD292BAB0EE6F4A3E2F1CBC90
+// LINT_TAG B90904DC1B62D35F140167A2B2ED194CF7A475DEEB50D2EC3B0C61108828AAB2
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -142,7 +142,7 @@ public class TCMInventoryMasterService {
         TcmInventory inventory = tcmInventoryDAO.getTCMInventoryRecord(businessUnitList, request.getInventoryItemNumber(), null);
         
         if(workOrder != null && inventory != null) {
-            if(inventory.getInventoryStatus().equals("OUT")) {
+            if(!StringHelper.isNullorEmpty(inventory.getInventoryStatus()) && inventory.getInventoryStatus().equals("OUT")) {
                 MaterialAllocationDTO materialAllocation = new MaterialAllocationDTO();
                 materialAllocation.setWorkOrder(workOrder.getWorkOrder());
                 materialAllocation.setPartNumber(workOrder.getPartNumber());
@@ -166,7 +166,7 @@ public class TCMInventoryMasterService {
     
     public GetMaterialAllocationListResponseDTO getMaterialAllocationList(GetMaterialAllocationListRequestDTO request) {
         GetMaterialAllocationListResponseDTO response = new GetMaterialAllocationListResponseDTO();
-        response.setMaterialAllocationList(tcmInventoryDAO.getMaterialAllocationByWorkOrder(request.getWorkOrder(), request.getBusinessUnit()));
+        response.setMaterialAllocationList(tcmInventoryDAO.getMaterialAllocationList(request.getWorkOrder(), request.getBusinessUnit()));
         return response;
     }
     
