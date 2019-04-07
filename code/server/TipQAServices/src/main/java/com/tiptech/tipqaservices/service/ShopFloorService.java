@@ -1,4 +1,4 @@
-// LINT_TAG 9D93FD55F70FBD835001CC269A6CE218A452DD4543B271021F59C4E07A5822A3
+// LINT_TAG 2A342B9A2A03DC6F2C0ED17D956ACE4BDD1467B10E2AB93F0215BE0C813E6C5D
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2477,11 +2477,18 @@ public class ShopFloorService {
         stepsRequestDTO.setRouteCode(routeCode.getRouteCode());
         stepsRequestDTO.setAlternate(routeCode.getAlternate());
         stepsRequestDTO.setRoutingSequenceId(routeCode.getRoutingSequenceId());
-        stepsRequestDTO.setRouteRev(routeCode.getRouteRev());
+        stepsRequestDTO.setRouteRev(request.getNewRouteCodeRev());
         stepsRequestDTO.setrStatus("A");
         List<GRouteOperationSteps> routeStepList = routingCodeService.getRoutingData(stepsRequestDTO).getOperationSteps();
         for (GWorkOrders workOrder : workOrderList) {
-            // TODO: Update Work order RouteRev ?
+            
+            // Update work order route template revision
+            workOrder.setTemplateRouteRevUsed(request.getNewRouteCodeRev());
+            workOrder.setRouteRev(workOrder.getRouteRev() +1);
+            workOrder.setWhoModifiedRouting(userInfo.getLoginId());
+            workOrder.setDateModifiedRouting(dateUtils.getCurrentDBDate());
+            saveObjectList.add(workOrder);
+            
             List<WoOpStepResultDTO> woStepList = workOrderDAO.getWoOpStepRel(workOrder.getWorkOrder(), request.getBusinessUnit(), buList, workOrder.getRouteRev());
             for (GRouteOperationSteps routeStep : routeStepList) {
                 WoOpStepResultDTO woStep = isRouteStepInWorkOrderStepList(routeStep, woStepList);
@@ -2510,8 +2517,12 @@ public class ShopFloorService {
                 } else if ("W".equals(woStep.getOperationStatus())) {
                     GWorkOrderOperationSteps operationStepDb = workOrderOperationStepsDAO.getWorkOrderOperationStepsByPk(woStep.getGWorkOrderOperStepsPk());
                     BeanUtils.copyProperties(routeStep, operationStepDb, "businessUnit", "skillLevel", "toolNum", "routeRev");
+                    if(StringHelper.isNullorEmpty(operationStepDb.getOperationStatus())){
+                        operationStepDb.setOperationStatus("W"); // Not nullable field
+                    }
                     operationStepDb.setWhoModifiedStep(userInfo.getLoginId());
                     operationStepDb.setDateModifiedStep(dateUtils.getCurrentDBDate());
+                    operationStepDb.setRouteRev(workOrder.getRouteRev());
                     saveObjectList.add(operationStepDb);
                 }
             }
