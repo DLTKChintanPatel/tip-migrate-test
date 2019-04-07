@@ -9606,3 +9606,4 @@ PLEASE_ENTER_A_VALID_INVENTORY_ITEM_NUMBER = Please enter a valid Inventory Item
 THE_INVENTORY_ITEM_NUMBER_SHELF_LIFE_EXPIRATION_DATE_HAS_EXPIRED_OR_IS_NEAR_EXPIRATION = The Inventory Item Number Shelf Life Expiration Date has expired or is near expiration.
 PLEASE_ENTER_VALID_WORK_ORDER_AND_INVENTORY = Please enter valid Work Order and Inventory
 PLEASE_ENTER_OUT_STATUS_INVENTORY = The Inventory Item's Inventory Status (DATA) is set to an "In" Status and cannot be Allocated to a Work Order
+INVENTORY_OUT_TRANSACTION = Inventory Out Transaction
