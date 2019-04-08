@@ -1,4 +1,4 @@
-// LINT_TAG 20284232133B8979FF9274ECD7C927C6442578CB0ABD7F3C2FB1F0A69E07635F
+// LINT_TAG 5099AC67CFBD82FD04802D27785299C8353826B1ADD940E108E358B5C9E63348
 'use strict';
 import $log from 'hlog';
 import GtProcessController from '../gtProcess.controller';
@@ -14,7 +14,7 @@ class GtProcessToolCriteriaController extends GtProcessController {
         this.domain = gtprocessdomain;
 
         this.gtToolCriteriaGridContainer = this.enums.GT_TOOL_CRITERIA_GRID_CONTAINER;
-        this.gtToolCriteriaGridData = [];
+        this.gtToolCriteriaGridData = this.domain.toolCriteria ? this.domain.toolCriteria : [];
 
 
         $scope.$on( 'tip:logout', ( event ) => {

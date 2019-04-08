@@ -6,6 +6,8 @@
         <div class="hidden-xs" style="display: inline-block;" ng-attr-title="{{vm.vari[0].SEQUENCE_NUMBER}}">{{vm.vari[0].SEQUENCE_NUMBER}} : &nbsp; {{vm.domain.gtSelectRow.gtsn}}</div>
 
         <div class="pull-right">
+            <button class="btn btn-default" ng-attr-title="{{vm.vari[0].INITIATE}}" ng-disabled="!vm.canInitiate()" ng-click="vm.initiate()">
+            </button>
             <button class="btn" ng-attr-title="{{vm.vari[0].BEGINNING}}" ng-disabled="!vm.allowPrevGT()" ng-click="vm.firstGT()">
                 <i class="glyphicon glyphicon-step-backward noMargin"></i>
             </button>
@@ -129,6 +131,62 @@
             </div>
             <div class="modal-footer">
                 <button type="button" class="btn btn-primary" data-dismiss="modal" ng-attr-title="{{vm.vari[0].OK }}"><div class="fixed-length" style="width: 30px;">{{vm.vari[0].OK }}</div></button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="modal" id="initModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+    <div class="modal-dialog" role="document" style="margin-top: 160px;">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h4 class="modal-title text-center">{{vm.vari[0].ADD_SERIAL_NUMBERS_TO_WORK_ORDER}}</h4>
+            </div>
+            <div class="modal-body">
+                <div class="row">
+                    <div class="col-md-7 col-sm-7">
+                        <div class="row">
+                            <div class="col-sm-4">
+                                <label ng-attr-title="{{vm.vari[0].ASSET_NUMBER}}">{{vm.vari[0].ASSET_NUMBER}}</label>
+                            </div>
+                            <div class="col-sm-8">
+                                <input type="text" class="form-control input-width" ng-model="vm.assetNumber" readonly>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-sm-4">
+                                <label ng-attr-title="{{vm.vari[0].DYNAMIC_PREFIX_TYPE}}">{{vm.vari[0].DYNAMIC_PREFIX_TYPE}}</label>
+                            </div>
+                            <div class="col-sm-8">
+                                <select ng-model="vm.dynamicPrefixType" class="form-control input-width" ng-options="option.name for option in vm.calibrationTypeList track by option.id"></select>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-sm-4">
+                                <label ng-attr-title="{{vm.vari[0].TEMPERATURE}}">{{vm.vari[0].TEMPERATURE}}</label>
+                            </div>
+                            <div class="col-sm-8">
+                                <input type="number" class="form-control input-width" ng-model="vm.temprature">
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-sm-4">
+                                <label ng-attr-title="{{vm.vari[0].DYNAMIC_PREFIX_TYPE}}">{{vm.vari[0].HUMIDITY}}</label>
+                            </div>
+                            <div class="col-sm-8">
+                                <input type="number" class="form-control input-width" ng-model="vm.humidity">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-default" data-dismiss="modal" ng-attr-title="{{vm.vari[0].CANCEL}}">
+                    <div class="fixed-length" style="width: 50px;">{{ vm.vari[0].CANCEL }}</div>
+                </button>
+                <button type="button" class="btn btn-primary" ng-attr-title="{{vm.vari[0].OK }}" ng-click="vm.initOkClick()">
+                    <div class="fixed-length" style="width: 30px;">{{ vm.vari[0].OK }}</div>
+                </button>
             </div>
         </div>
     </div>

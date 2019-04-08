@@ -1,4 +1,4 @@
-// LINT_TAG 47FB62B5710C5023D83491289BC8DC11D420949D3525BF6F9FA4B393DDD77EE9
+// LINT_TAG 6E8674A6F13D852051DFBED690C1A3AF8DCCB8F5B438F4A21AA54372CEBD3296
 'use strict';
 
 class Enums {
@@ -184,6 +184,8 @@ class Enums {
         this.GT_TOOL_USAGE_LIST_GRID_CONTAINER = 'gtToolUsageListGridContainer';
         this.GT_TOOL_USAGE_LIST_GENERIC_NAME = 'gtToolUsageList';
 
+        this.GT_CALIB_STD_TOOL_NUM_HISTORY_LIST_GRID_CONTAINER = "gtCalibStdToolNumHistGridContainer";
+        this.GT_CALIB_STD_TOOL_NUM_HISTORY_LIST_GENERIC_NAME = "gtCalibStdToolNumHistListGenericName";
         this.GAGE_R_R_LIST_GRID_CONTAINER = "gageRRListGridContainer"
         this.GAGE_R_R_LIST_GENERIC_NAME = "gageRRListGenericName";
         // MRU
