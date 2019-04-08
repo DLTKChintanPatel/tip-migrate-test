@@ -186,156 +186,171 @@ class ViewTransactionsListController extends ViewTransactionsController {
         let columns = [
             {
                 alignment: 'center',
-                dataField: 'trainingClassSn',
-                caption: lang.CLASS_ID 
+                dataField: 'lotCode',
+                caption: lang.LOT_CODE 
             },
             {
                 alignment: 'center',
-                dataField: 'trainingClassDesc',
-                caption: lang.CLASS_DESC
+                dataField: 'container',
+                caption: lang.CONTAINER
             },
             {
                 alignment: 'center',
-                dataField: 'courseId',
-                caption: lang.COURSE_ID
+                dataField: 'inventoryStatus',
+                caption: lang.INVENTORY_STATUS
             },
             {
                 alignment: 'center',
-                dataField: 'skillLevel',
-                caption: lang.SKILL_LEVEL
+                dataField: 'toolNum',
+                caption: lang.STORAGE_LOCATION
             },
             {
                 alignment: 'center',
-                dataField: 'courseDurationType',
-                caption: lang.DURATION_TYPE
+                dataField: 'poNumber',
+                caption: lang.PO_NUMBER
             },
             {
                 alignment: 'center',
-                dataField: 'courseDuration',
-                caption: lang.DURATION_ONLY
+                dataField: 'poReleaseNum',
+                caption: lang.PO_RELEASE_NUMBER
             },
             {
                 alignment: 'center',
-                dataField: 'trainingMethod',
-                caption: lang.TRAINING_METHOD
+                dataField: 'poLine',
+                caption: lang.PO_LINE_NUMBER
             },
             {
                 alignment: 'center',
-                dataField: 'roomSetup',
-                caption: lang.ROOM_SETUP
+                dataField: 'supplier',
+                caption: lang.SUPPLIER
             },
             {
                 alignment: 'center',
                 dataField: 'trainingLocation',
-                caption: lang.TRAINING_LOCATION
+                caption: lang.SUPPLIER_NAME
             },
             {
                 alignment: 'center',
-                dataField: 'instructorId',
-                caption: lang.INSTRUCTOR_ID
+                dataField: 'siteCode',
+                caption: lang.SITE_CODE
             },
             {
                 alignment: 'center',
-                dataField: 'plannedStartDate',
+                dataField: 'dateOfInventory',
                 dataType: 'date',
-                caption: lang.PLANNED_START_DATE
+                caption: lang.DATE_OF_INVENTORY
             },
             {
                 alignment: 'center',
-                dataField: 'plannedEndDate',
+                dataField: 'receivedBy',
                 dataType: 'date',
-                caption: lang.PLANNED_END_DATE
+                caption: lang.RECEIVED_BY
             },
             {
                 alignment: 'center',
-                dataField: 'startTime',
-                caption: lang.START_TIME
+                dataField: 'partNumber',
+                caption: lang.PART_NUMBER
             },
             {
                 alignment: 'center',
-                dataField: 'endTime',
-                caption: lang.END_TIME
+                dataField: 'partDesc',
+                caption: lang.DESCRIPTION
             },
             {
                 alignment: 'center',
-                dataField: 'minAttendees',
-                caption: lang.MIN_ATTENDEES 
+                dataField: 'partPlanner',
+                caption: lang.PLANNER 
             },
             {
                 alignment: 'center',
-                dataField: 'maxAttendees',
-                caption: lang.MAX_ATTENDEES
+                dataField: 'partBuyer',
+                caption: lang.BUYER
             },
             {
                 alignment: 'center',
-                dataField: 'businessUnit',
-                caption: lang.BUSINESS_UNIT
+                dataField: 'mslLevel',
+                caption: lang.MOISTURE_SENSITIVITY_LEVEL
             },
             {
                 alignment: 'center',
-                dataField: 'RStatus',
-                caption: lang.RECORD_STATUS
+                dataField: 'cureType',
+                caption: lang.CURE_TYPE
             },
             {
                 alignment: 'center',
-                dataField: 'revision',
-                caption: lang.REVISION
+                dataField: 'msdsNumber',
+                caption: lang.MSDS_NUMBER
             },
             {
                 alignment: 'center',
-                dataField: 'whoModified',
-                caption: lang.REVISED_BY
+                dataField: 'shelfLifeDays',
+                caption: lang.SHELF_LIFE_DAYS
             },
             {
                 alignment: 'center',
-                dataField: 'dateModified',
+                dataField: 'roomLifeMinutes',
                 dataType: 'date',
-                caption: lang.DATE_REVISED
+                caption: lang.ROOM_LIFE_MINUTES
             },
             {
                 alignment: 'center',
-                dataField: 'testingReq',
-                dataType: 'boolean',
-                calculateCellValue: function (data) {
-                    let cellvalue = (data.testingReq == 'T' || data.testingReq == true)? true: false;
-                    return cellvalue;
-                },
-                caption: lang.TESTING_REQUIRED
+                dataField: 'shelfLifeExpirationDate',
+                caption: lang.SHELF_LIFE_EXPIRATION_DATE
             },
             {
                 alignment: 'center',
-                dataField: 'certificateReq',
+                dataField: 'requalificationPeformed',
                 dataType: 'boolean',
                 calculateCellValue: function (data) {
                     let cellvalue = (data.certificateReq == 'T' || data.certificateReq == true)? true: false;
                     return cellvalue;
                 },
-                caption: lang.CERTIFICATE_REQUIRED
+                caption: lang.REQUALIFICATIONS_PERFORMED
             },
             {
                 alignment: 'center',
-                dataField: 'gradeReq',
+                dataField: 'requalificationAllowed',
                 dataType: 'boolean',
                 calculateCellValue: function (data) {
                     let cellvalue = (data.gradeReq == 'T' || data.gradeReq == true)? true: false;
                     return cellvalue;
                 },
-                caption: lang.GRADE_REQUIRED
+                caption: lang.REQUALIFICATIONS_ALLOWED
             },
             {
                 alignment: 'center',
-                dataField: 'gradeParams',
-                caption: lang.GRADE_PARAMETERS
+                dataField: 'remainingRoomMinutes',
+                caption: lang.REMAINING_ROOM_MINUTES
             },
             {
                 alignment: 'center',
-                dataField: 'refresherCourseOnly',
-                dataType: 'boolean',
-                calculateCellValue: function (data) {
-                    let cellvalue = (data.refresherCourseOnly == 'T' || data.refresherCourseOnly == true)? true: false;
-                    return cellvalue;
-                },
-                caption: lang.REFRESHER_COURSE_ONLY
+                dataField: 'receiverNumber',
+                caption: lang.RECEIVER_NUMBER
+            },
+            {
+                alignment: 'center',
+                dataField: 'dateReceiverCompleted',
+                caption: lang.DATE_RECEIVER_COMPLETED
+            },
+            {
+                alignment: 'center',
+                dataField: 'inspectedBy',
+                caption: lang.INSPECTED_BY
+            },
+            {
+                alignment: 'center',
+                dataField: 'receiverDisposition',
+                caption: lang.RECEIVER_DISPOSITION
+            },
+            {
+                alignment: 'center',
+                dataField: 'certificateNumber',
+                caption: lang.CERTIFICATE_NUMBER
+            },
+            {
+                alignment: 'center',
+                dataField: 'preReleaseNumber',
+                caption: lang.PRE_RELEASE_NUMBER
             }
         ]
         return columns;
