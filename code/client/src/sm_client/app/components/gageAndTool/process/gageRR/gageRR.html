@@ -106,7 +106,7 @@
             </div>
             <div class="row margin-btn-rows">
                 <div class="col-md-6 col-sm-6">
-                    <label style="float:right">{{ vm.vari[0].GAGE_R_R_SESSION}}</label>
+                    <label style="float:right">{{ vm.vari[0].GAGE_R_R_SEQ}}</label>
                 </div>
                 <div class="col-md-6 col-sm-6">
                     <input type="text" ng-model="vm.domain.selectedListRow.gtrrsn" class="form-control" readonly>
@@ -118,20 +118,26 @@
 
 <div class="Header-drawable-wrapper">
     <ul class="nav nav-tabs" role="tablist">
-        <li id="gageRRAnalysisValidation" role="presentation" ui-sref-active="active" style="max-width:10em">
-            <a id="tab_0" ng-attr-title="{{vm.vari[0].QUERY}}" class="inner_tab wrap-lablel" ui-sref="app.gagerranalysis.gagerranalysisquery" aria-controls="tab_disposition"
+        <li id="gageRRValidation" role="presentation" ui-sref-active="active" style="max-width:10em">
+            <a id="tab_0" ng-attr-title="{{vm.vari[0].QUERY}}" class="inner_tab wrap-lablel" ui-sref="app.gagerr.gagerrquery" aria-controls="tab_disposition"
                 role="tab">
                 {{vm.vari[0].QUERY}}
             </a>
         </li>
-        <li id="gageRRAnalysisList" role="presentation" ui-sref-active="active" style="max-width:10em">
-            <a id="tab_1" ng-attr-title="{{vm.vari[0].LIST}}" class="inner_tab wrap-lablel" ui-sref="app.gagerranalysis.gagerranalysislist" aria-controls="tab_disposition"
+        <li id="gageRRList" role="presentation" ui-sref-active="active" style="max-width:10em">
+            <a id="tab_1" ng-attr-title="{{vm.vari[0].LIST}}" class="inner_tab wrap-lablel" ui-sref="app.gagerr.gagerrlist" aria-controls="tab_disposition"
                 role="tab">
                 {{vm.vari[0].LIST}}
             </a>
         </li>
+        <li id="gageRRAnalysis" role="presentation" ui-sref-active="active" style="max-width:10em">
+            <a id="tab_2" ng-attr-title="{{vm.vari[0].ANALYSIS}}" class="inner_tab wrap-lablel" ui-sref="app.gagerr.gagerranalysis.gagerrappraiser" aria-controls="tab_disposition"
+                role="tab">
+                {{vm.vari[0].ANALYSIS}}
+            </a>
+        </li>
 
-       <!-- <li id="gageRRAnalysisCodeUsage" role="presentation" ui-sref-active="active" style="max-width:18em">
+       <!-- <li id="gageRRCodeUsage" role="presentation" ui-sref-active="active" style="max-width:18em">
             <a id="tab_3" ng-attr-title="{{vm.vari[0].BODY_AND_CLOSING}}" class="inner_tab wrap-lablel" ui-sref="app.snprocreporttype.snprocreporttypebody" aria-controls="tab_disposition"
                 role="tab">
                 {{vm.vari[0].BODY_AND_CLOSING}}
@@ -144,7 +150,7 @@
 
 
 <!-- Warning Modal -->
-<div class="modal2 fade" id="gageRRAnalysisParentWarningModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+<div class="modal2 fade" id="gageRRParentWarningModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
     <div class="modal-dialog" role="document" style="margin-top: 160px;">
         <div class="modal-content">
             <div class="modal-body" style="white-space:pre-line;">
@@ -158,7 +164,7 @@
 </div>
 
 <!-- Yes/No Modal -->
-<div class="modal2 fade" id="gageRRAnalysisYesNoParentWarningModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+<div class="modal2 fade" id="gageRRYesNoParentWarningModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
     <div class="modal-dialog" role="document" style="margin-top: 160px;">
         <div class="modal-content">
             <div class="modal-body" style="white-space:pre-line;">

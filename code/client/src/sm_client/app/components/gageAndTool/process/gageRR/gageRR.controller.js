@@ -9,31 +9,32 @@ import { openCustomerFindForm } from '../../../common/customerFindForm/customerF
 import { openAssetNumberFindForm } from '../../../common/assetNumberFindForm/assetNumberFindForm.controller';
 import { openAssetFamilyFindForm } from '../../../common/assetFamilyFindForm/assetFamilyFindForm.controller';
 
-class GageRRAnalysisController extends ComponentController {
-    constructor ( name, dataService, gagerranalysisdomain, gagerranalysisservice, $state, $stateParams, $q, $scope, $timeout ) {
+class GageRRController extends ComponentController {
+    constructor ( name, dataService, gagerrdomain, gagerrservice, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService ) {
         super( name, dataService, $state, $q, $scope );
-        this.domain = gagerranalysisdomain;
+        this.domain = gagerrdomain;
         this.Scope = $scope.vm;
+        this.dialogBoxService = messageDialogBoxService;
         this.parentScope = $scope;
         this.dataService = dataService;
         this.userData = this.dataService.getUser().getUserData();
-        this.gagerranalysisservice = gagerranalysisservice;
+        this.gagerrservice = gagerrservice;
         this.vari = this.dataService.returnLanguage();
 
         if ( !this.vari ) {
             this.initLanguage( $timeout );
         }
 
-        // this.gageRRAnalysisListGridContainer = this.enums.TM_SKILL_LEVEL_HISTORY_LIST_GRID_CONTAINER;
-        // this.gageRRAnalysisListGenericName = this.enums.TM_SKILL_LEVEL_HISTORY_LIST_GENERIC_NAME;
-        // this.gageRRAnalysisList = [];
+        // this.gageRRListGridContainer = this.enums.TM_SKILL_LEVEL_HISTORY_LIST_GRID_CONTAINER;
+        // this.gageRRListGenericName = this.enums.TM_SKILL_LEVEL_HISTORY_LIST_GENERIC_NAME;
+        // this.gageRRList = [];
         
         let self = this;
         $scope.$on('UPDATE_LANG', function ( ) {
             self.vari = self.dataService.returnLanguage();
         });
         $scope.$on('tip:logout', ( ) => {
-            $log.info("GageRRAnalysisController tip:logout");
+            $log.info("GageRRController tip:logout");
             this.removeOrAddListeners(false);
             var doLogout = this.cleanup("tip:logout");
             if ( angular.isUndefined(doLogout) ) {
@@ -59,8 +60,8 @@ class GageRRAnalysisController extends ComponentController {
         this.domain.originalRecord = angular.copy(this.domain.selectedListRow);
         this.domain.recordCreationInProcess = false;
         this.domain.dataChanged = false;
-        this.domain.deleteDisable =  false;
-        this.domain.createNewDisable =  false;
+        this.domain.deleteDisable = false;
+        this.domain.createNewDisable = false;
         this.domain.saveDataDisable = true;
         // this.domain.headerDisable = false;
         this.parentScope.$broadcast( 'RECORD_CHANGED_OR_SAVED_OR_CANCELED' );
@@ -70,9 +71,9 @@ class GageRRAnalysisController extends ComponentController {
     prevRecord () {
         $log.info( 'prevRecord' );
         if ( !this.checkIfUnsavedDataAvailable() ) {
-            if ( this.domain.currentGridResults && this.domain.currentGridResults.length > 1 && this.domain.currentGageRRAnalysisRecordIndex > 0 ) {
-                this.domain.currentGageRRAnalysisRecordIndex--;
-                this.setRecord( this.domain.currentGridResults[this.domain.currentGageRRAnalysisRecordIndex], this.Scope );
+            if ( this.domain.currentGridResults && this.domain.currentGridResults.length > 1 && this.domain.currentGageRRRecordIndex > 0 ) {
+                this.domain.currentGageRRRecordIndex--;
+                this.setRecord( this.domain.currentGridResults[this.domain.currentGageRRRecordIndex], this.Scope );
             }
         }
     }
@@ -80,9 +81,9 @@ class GageRRAnalysisController extends ComponentController {
     nextRecord () {
         $log.info( 'nextRecord' );
         if ( !this.checkIfUnsavedDataAvailable() ) {
-            if ( this.domain.currentGridResults && this.domain.currentGridResults.length > 1 && this.domain.currentGageRRAnalysisRecordIndex < this.domain.currentGridResults.length - 1 ) {
-                this.domain.currentGageRRAnalysisRecordIndex++;
-                this.setRecord( this.domain.currentGridResults[this.domain.currentGageRRAnalysisRecordIndex], this.Scope );
+            if ( this.domain.currentGridResults && this.domain.currentGridResults.length > 1 && this.domain.currentGageRRRecordIndex < this.domain.currentGridResults.length - 1 ) {
+                this.domain.currentGageRRRecordIndex++;
+                this.setRecord( this.domain.currentGridResults[this.domain.currentGageRRRecordIndex], this.Scope );
             }
         }
     }
@@ -91,8 +92,8 @@ class GageRRAnalysisController extends ComponentController {
         $log.info( 'firstRecord' );
         if ( !this.checkIfUnsavedDataAvailable() ) {
             if ( this.domain.currentGridResults && this.domain.currentGridResults.length > 1 ) {
-                this.domain.currentGageRRAnalysisRecordIndex = 0;
-                this.setRecord( this.domain.currentGridResults[this.domain.currentGageRRAnalysisRecordIndex], this.Scope );
+                this.domain.currentGageRRRecordIndex = 0;
+                this.setRecord( this.domain.currentGridResults[this.domain.currentGageRRRecordIndex], this.Scope );
             }
         }
     }
@@ -101,15 +102,15 @@ class GageRRAnalysisController extends ComponentController {
         $log.info( 'lastRecord' );
         if ( !this.checkIfUnsavedDataAvailable() ) {
             if ( this.domain.currentGridResults && this.domain.currentGridResults.length > 1 ) {
-                this.domain.currentGageRRAnalysisRecordIndex = this.domain.currentGridResults.length - 1;
-                this.setRecord( this.domain.currentGridResults[this.domain.currentGageRRAnalysisRecordIndex], this.Scope );
+                this.domain.currentGageRRRecordIndex = this.domain.currentGridResults.length - 1;
+                this.setRecord( this.domain.currentGridResults[this.domain.currentGageRRRecordIndex], this.Scope );
             }
         }
     }
 
     deleteWarning(){
         this.warningYesNoMessage = this.vari[0].ARE_YOU_SURE_YOU_WANT_TO_DELETE_THIS_RECORD;
-        angular.element( "#gageRRAnalysisYesNoParentWarningModal" ).modal( "show" );
+        angular.element( "#gageRRYesNoParentWarningModal" ).modal( "show" );
         this.softWarningMessageClickYes = this.deleteRecord
     }
 
@@ -118,14 +119,14 @@ class GageRRAnalysisController extends ComponentController {
     }
 
     allowPrev () {
-        return ( this.domain.currentGridResults && this.domain.saveDataDisable && this.domain.currentGageRRAnalysisRecordIndex > 0 ) ? true : false;
+        return ( this.domain.currentGridResults && this.domain.saveDataDisable && this.domain.currentGageRRRecordIndex > 0 ) ? true : false;
     }
 
     allowNext () {
-        return ( this.domain.currentGridResults && this.domain.saveDataDisable && this.domain.currentGageRRAnalysisRecordIndex < ( this.domain.currentGridResults.length - 1 ) ) ? true : false;
+        return ( this.domain.currentGridResults && this.domain.saveDataDisable && this.domain.currentGageRRRecordIndex < ( this.domain.currentGridResults.length - 1 ) ) ? true : false;
     }
 
-    isGageRRAnalysisViewOnly(){
+    isGageRRViewOnly(){
         let isViewOnly = false;
         if(this.domain.accessType != 'E' || !this.domain.selectedListRow || this.domain.selectedListRow.businessUnit != this.userData.businessUnit){
             isViewOnly = true;
@@ -151,18 +152,18 @@ class GageRRAnalysisController extends ComponentController {
     //             $log.info( "saveDataToDb result: ", data );
     //             if ( data.data.message ) {
     //                 this.warningMessage = this.vari[0][data.data.message] ? this.vari[0][data.data.message] : data.data.message;
-    //                 angular.element( "#gageRRAnalysisParentWarningModal" ).modal( "show" );
+    //                 angular.element( "#gageRRParentWarningModal" ).modal( "show" );
     //             } else {
     //                 if ( params.isUpdating ) {
-    //                     this.domain.currentGridResults[this.domain.currentGageRRAnalysisRecordIndex] = data.data.snProcRptRec;
+    //                     this.domain.currentGridResults[this.domain.currentGageRRRecordIndex] = data.data.snProcRptRec;
     //                 } else if(params.isCreating) {
     //                     this.domain.currentGridResults.push( data.data.snProcRptRec );
-    //                     this.domain.currentGageRRAnalysisRecordIndex = this.domain.currentGridResults.length - 1;
+    //                     this.domain.currentGageRRRecordIndex = this.domain.currentGridResults.length - 1;
     //                 } else if(params.isDeleting) {
-    //                     if ( this.domain.gageRRAnalysisGridData && this.domain.gageRRAnalysisGridData.length > 0 ) {
-    //                         let rowIndex = this.domain.gageRRAnalysisGridData.indexOf( this.domain.selectedListRow );
+    //                     if ( this.domain.gageRRGridData && this.domain.gageRRGridData.length > 0 ) {
+    //                         let rowIndex = this.domain.gageRRGridData.indexOf( this.domain.selectedListRow );
     //                         if ( rowIndex > -1 ) {
-    //                             this.domain.gageRRAnalysisGridData.splice( rowIndex, 1 );
+    //                             this.domain.gageRRGridData.splice( rowIndex, 1 );
     //                         }
     //                     }
     //                     if ( this.domain.currentGridResults && this.domain.currentGridResults.length > 0 ) {
@@ -233,13 +234,13 @@ class GageRRAnalysisController extends ComponentController {
 
     //     if(this.warningMessage){
     //         isValid = false;
-    //         angular.element( "#gageRRAnalysisParentWarningModal" ).modal( "show" );
+    //         angular.element( "#gageRRParentWarningModal" ).modal( "show" );
     //     }
     //     return isValid;
     // }
 
     dataModified(){
-        if (!this.isGageRRAnalysisViewOnly() ) {
+        if (!this.isGageRRViewOnly() ) {
             this.domain.dataChanged = true;
             this.domain.saveDataDisable = false;
             this.domain.createNewDisable = true;
@@ -251,7 +252,7 @@ class GageRRAnalysisController extends ComponentController {
     checkIfUnsavedDataAvailable(){
         if(this.domain.dataChanged){
             this.warningMessage = this.vari[0].SAVE_DATA_WARNING;
-            angular.element( "#gageRRAnalysisParentWarningModal" ).modal( "show" );
+            angular.element( "#gageRRParentWarningModal" ).modal( "show" );
             return true
         }
         return false;
@@ -306,4 +307,4 @@ class GageRRAnalysisController extends ComponentController {
 
 }
 
-export default GageRRAnalysisController;
+export default GageRRController;

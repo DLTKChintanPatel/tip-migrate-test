@@ -1,7 +1,7 @@
 // LINT_TAG AD9D0C0524CAFA2389366D220DFE46F111CF05E619E01A2B19F84DE7B6C397F5
 'use strict';
 
-class gageRRAnalysisListService {
+class gageRRListService {
     constructor ( dataService ) {
         this.dataService = dataService;
     }
@@ -64,9 +64,9 @@ class gageRRAnalysisListService {
     }
 
     static factory ( dataService ) {
-        return new gageRRAnalysisListService( dataService );
+        return new gageRRListService( dataService );
     }
 }
 
-gageRRAnalysisListService.factory.$inject = [ 'dataService' ];
-export default gageRRAnalysisListService;
+gageRRListService.factory.$inject = [ 'dataService' ];
+export default gageRRListService;

@@ -1,4 +1,4 @@
-// LINT_TAG 37614592317D45D01FC15DDCEDE56E32E2B40C7C7AB5B6A24B50BCA20E136F31
+// LINT_TAG E99AFC4AE67B0460C2AC7C18A00F82588A9B654A340122BCDDF423F427A8DD16
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -5966,6 +5966,10 @@ class DataService {
         return this.doPut('gt/saveAndUpdareGtStdUsed', params);
     }
 
+    saveUpdateGtProcess(params) {
+        return this.doPut('gt/saveUpdateGtProcess', params);
+    }
+
     massUpdateGtMaster(params) {
         return this.doPut("massUpdateGtMaster", params);
     }
@@ -7054,7 +7058,7 @@ class DataService {
         return this.doPut('cm/updateSaveGtType', params);
     }
 
-    getGageRrAnalysisQueryResult(params){
+    getGageRrQueryResult(params){
         return this.doPut('/gt/getGageRrAnalysisQueryResult', params);
     }
 
@@ -7068,6 +7072,10 @@ class DataService {
 
     getGtStdToolsUsed(params){
         return this.doPut('gt/getGtStdToolsUsed', params);
+    }
+
+    getGtStdToolsUsedHistoryList(params){
+        return this.doPut('gt/getGtStdToolsUsedHistoryList', params);
     }
 
     updateGtCalibResultRecord(params){

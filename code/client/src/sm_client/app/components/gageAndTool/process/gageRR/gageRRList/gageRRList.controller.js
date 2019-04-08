@@ -1,27 +1,26 @@
 // LINT_TAG 2B2FCB5B99DC4B13B79B913C7D5E88186E57256D10A84116F2BF83C88A698D64
 'use strict';
 import $log from 'hlog';
-import GageRRAnalysisController from '../gageRRAnalysis.controller';
+import GageRRController from '../gageRR.controller';
 import GridController from '../../../../grid/grid.controller';
 import { getGridInstance, getToolBarConfig, initGridStateStoring, activatePivotGrid, updatePivotGridConfig, gridDoubleClick, gridGetSelectedRowsDataAll } from '../../../../grid/grid.controller';
 
-class GageRRAnalysisListController extends GageRRAnalysisController {
-    constructor(gageRRAnalysisListService, dataService, $state, gagerranalysisdomain, $stateParams, $q, $scope, $location, $timeout) {
-        super('gageRRAnalysisList', dataService, gagerranalysisdomain,gageRRAnalysisListService, $state, $stateParams, $q, $scope, $timeout);
+class GageRRListController extends GageRRController {
+    constructor(gageRRListService, dataService, $state, gagerrdomain, $stateParams, $q, $scope, $location, $timeout, messageDialogBoxService) {
+        super('gageRRList', dataService, gagerrdomain,gageRRListService, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService);
 
         this.scope = $scope;
         this.location =  $location;
         this.fromState = $stateParams.fromState;
         this.$state = $state;
-        this.domain = gagerranalysisdomain;
-        this.gageRRAnalysisListService = gageRRAnalysisListService;
+        this.gageRRListService = gageRRListService;
         this.parentScope = $scope.$parent.$parent.vm;
         this.userData = this.dataService.getUser().getUserData();
         this.dataService = dataService
 
-        this.gageRRAnalysisListGridContainer = this.enums.GAGE_R_R_ANALYSIS_LIST_GRID_CONTAINER;
-        this.gageRRAnalysisListGenericName = this.enums.GAGE_R_R_ANALYSIS_LIST_GENERIC_NAME;
-        this.gageRRAnalysisList = []
+        this.gageRRListGridContainer = this.enums.GAGE_R_R_LIST_GRID_CONTAINER;
+        this.gageRRListGenericName = this.enums.GAGE_R_R_LIST_GENERIC_NAME;
+        this.gageRRList = []
         this.gridCanEdit = false;
         this.qyeryButton = false;
         this.repaintGrid = false;
@@ -31,7 +30,7 @@ class GageRRAnalysisListController extends GageRRAnalysisController {
         var self = this;
 
         $scope.$on( 'tip:logout', () => {
-            $log.info("gageRRAnalysisList tip:logout");
+            $log.info("gageRRList tip:logout");
             self.removeOrAddListeners(false);
             var doLogout = self.cleanup("tip:logout");
             if ( angular.isUndefined(doLogout) ) {
@@ -45,11 +44,11 @@ class GageRRAnalysisListController extends GageRRAnalysisController {
         });
 
         if ( this.vari ) {
-            this.gageRRAnalysisListGridConfig = this.listGetGridConfig( this );
+            this.gageRRListGridConfig = this.listGetGridConfig( this );
         } else {
             $scope.$on( 'LANGUAGE_READY', function () {
                 self.vari = self.dataService.returnLanguage();
-                self.gageRRAnalysisListGridConfig = self.listGetGridConfig( self );
+                self.gageRRListGridConfig = self.listGetGridConfig( self );
             } );
         }
 
@@ -61,11 +60,11 @@ class GageRRAnalysisListController extends GageRRAnalysisController {
     }
 
     loadListData(){
-        this.gageRRAnalysisList = this.domain.gageRRAnalysisGridData? this.domain.gageRRAnalysisGridData: [];
-        this.pivotGridConfig = updatePivotGridConfig( this.gageRRAnalysisList );
+        this.gageRRList = this.domain.gageRRGridData? this.domain.gageRRGridData: [];
+        this.pivotGridConfig = updatePivotGridConfig( this.gageRRList );
         let self_ = this
         this.mapSource = new DevExpress.data.DataSource( {
-            "store":    self_.gageRRAnalysisList,
+            "store":    self_.gageRRList,
             "paginate": false
         } );
         if(this.domain.newQueryExecuted){
@@ -78,7 +77,7 @@ class GageRRAnalysisListController extends GageRRAnalysisController {
 
     listGetGridConfig ( self ) {
         let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
-        gridConfig.columns = this.gageRRAnalysisListService.getListGridColumns( this.vari[0]);
+        gridConfig.columns = this.gageRRListService.getListGridColumns( this.vari[0]);
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.selection = { mode: 'single' };
@@ -104,9 +103,9 @@ class GageRRAnalysisListController extends GageRRAnalysisController {
             $log.info( 'onContentReady', e );
             superOnContentReady(e); 
 
-            if ( this.domain.gageRRAnalysisGridData && this.domain.gageRRAnalysisGridData.length > 0 && this.firstLoad ) {
+            if ( this.domain.gageRRGridData && this.domain.gageRRGridData.length > 0 && this.firstLoad ) {
                 this.firstLoad = false;
-                var dataGrid = getGridInstance( self.gageRRAnalysisListGridContainer );
+                var dataGrid = getGridInstance( self.gageRRListGridContainer );
                 let filter = dataGrid.getCombinedFilter();
                 $log.info( 'filter', filter );
                 let sortOptions = dataGrid.getDataSource() ? dataGrid.getDataSource().sort() : null;
@@ -115,9 +114,9 @@ class GageRRAnalysisListController extends GageRRAnalysisController {
                 var keys = dataGrid.getSelectedRowKeys();
                 if ( keys.length == 0 && lastSelectedRow == null ) {
                     e.component.selectRowsByIndexes( 0 );
-                    self.gageRRAnalysisRowData = e.component.getSelectedRowsData( 0 )[0];
-                    self.domain.setSelectedListRow( self.gageRRAnalysisRowData );
-                    this.domain.currentGageRRAnalysisRecordIndex = this.domain.currentGridResults.indexOf( self.gageRRAnalysisRowData );
+                    self.gageRRRowData = e.component.getSelectedRowsData( 0 )[0];
+                    self.domain.setSelectedListRow( self.gageRRRowData );
+                    this.domain.currentGageRRRecordIndex = this.domain.currentGridResults.indexOf( self.gageRRRowData );
                     // self.updateHeaderInfo(self.critRowData);
                 } else if ( lastSelectedRow ) {
                     this.changeSelectedRow();
@@ -165,8 +164,8 @@ class GageRRAnalysisListController extends GageRRAnalysisController {
                 if (gridDoubleClick(e)) {
                     this.navigateToDetailPage();
                 } else {
-                    this.domain.currentGageRRAnalysisRecordIndex = this.domain.currentGridResults.indexOf( e.data );
-                    this.domain.selectedListRow = this.domain.currentGridResults[this.domain.currentGageRRAnalysisRecordIndex];
+                    this.domain.currentGageRRRecordIndex = this.domain.currentGridResults.indexOf( e.data );
+                    this.domain.selectedListRow = this.domain.currentGridResults[this.domain.currentGageRRRecordIndex];
                     this.domain.originalRecord = angular.copy(this.domain.selectedListRow);
                     this.changeSelectedRow()
                 }
@@ -178,19 +177,19 @@ class GageRRAnalysisListController extends GageRRAnalysisController {
         gridConfig.onInitNewRow = ( e ) => {
             $log.info( 'onInitNewRow', e );
         };
-        gridConfig.stateStoring = initGridStateStoring( self, self.gageRRAnalysisListGridContainer, self.gageRRAnalysisListGenericName );
+        gridConfig.stateStoring = initGridStateStoring( self, self.gageRRListGridContainer, self.gageRRListGenericName );
         gridConfig.onToolbarPreparing = ( e ) => {
-            getToolBarConfig( e, self, self.gageRRAnalysisListGridContainer, self.gageRRAnalysisListGenericName, self.gridConfigList, self.vari[0], self.qyeryButton );
+            getToolBarConfig( e, self, self.gageRRListGridContainer, self.gageRRListGenericName, self.gridConfigList, self.vari[0], self.qyeryButton );
             //Add pivot grid button
-            activatePivotGrid( e, self.vari[0], self.pivotGridConfig, self.gageRRAnalysisList );
+            activatePivotGrid( e, self.vari[0], self.pivotGridConfig, self.gageRRList );
         };
         return gridConfig;
     }
 
     changeSelectedRow () {
-        let dataGrid = getGridInstance( this.gageRRAnalysisListGridContainer );
+        let dataGrid = getGridInstance( this.gageRRListGridContainer );
         dataGrid.selectRows( this.domain.selectedListRow, false );
-        this.scrollToSelectedListRow( dataGrid, this.domain.currentGageRRAnalysisRecordIndex );
+        this.scrollToSelectedListRow( dataGrid, this.domain.currentGageRRRecordIndex );
     }
 
     // www.devexpress.com/Support/Center/Question/Details/T501746/dxdatagrid-how-to-scroll-to-the-selected-row-on-another-page
@@ -205,7 +204,7 @@ class GageRRAnalysisListController extends GageRRAnalysisController {
     }
     
     navigateToDetailPage(){
-        // this.$state.go( 'app.gagerranalysis' ); 
+        // this.$state.go( 'app.gagerr' ); 
     }
 
     cleanup ( eventType, event ) {
@@ -215,10 +214,10 @@ class GageRRAnalysisListController extends GageRRAnalysisController {
             case "stateChange":
                 super.cleanup();
                 $log.info( "goingtostate=", super.getGoingToState() );
-                if (this.domain.dataChanged && !super.getGoingToState().includes("gagerranalysis") ) {
+                if (this.domain.dataChanged && !super.getGoingToState().includes("gagerr") ) {
                     event.preventDefault();
-                    this.warningMessage = this.vari[0].SAVE_DATA_WARNING;
-                    angular.element( '#gageRRAnalysisListWarningModal' ).modal( 'show' );
+                    let warningMessage = this.vari[0].SAVE_DATA_WARNING;
+                    this.dialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 }
                 doLogout = false;
                 break;
@@ -236,4 +235,4 @@ class GageRRAnalysisListController extends GageRRAnalysisController {
   
 }
 
-export default GageRRAnalysisListController;
+export default GageRRListController;

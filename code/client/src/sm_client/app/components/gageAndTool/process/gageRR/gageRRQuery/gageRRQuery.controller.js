@@ -1,21 +1,20 @@
 // LINT_TAG C3939F0B9206D9CE75C84DA85014EEDE2FF26B10CB53303089844234C5700B1B
 'use strict';
 import $log from 'hlog';
-import GageRRAnalysisController from '../gageRRAnalysis.controller';
+import GageRRController from '../gageRR.controller';
 import { openPartNumberFindForm } from '../../../../common/partNumberFindForm/partNumberFindForm.controller';
 import { openCustomerFindForm } from '../../../../common/customerFindForm/customerFindForm.controller';
 import { openAssetNumberFindForm } from '../../../../common/assetNumberFindForm/assetNumberFindForm.controller';
 import { openAssetFamilyFindForm } from '../../../../common/assetFamilyFindForm/assetFamilyFindForm.controller';
 
 
-class GageRRAnalysisQueryController extends GageRRAnalysisController {
-    constructor(gageRRAnalysisQueryService, dataService, $state, gagerranalysisdomain, $stateParams, $q, $scope, $location, $timeout) {
-        super('gageRRAnalysisQuery', dataService, gagerranalysisdomain, gageRRAnalysisQueryService, $state, $stateParams, $q, $scope, $timeout);
+class GageRRQueryController extends GageRRController {
+    constructor(gageRRQueryService, dataService, $state, gagerrdomain, $stateParams, $q, $scope, $location, $timeout, messageDialogBoxService) {
+        super('gageRRQuery', dataService, gagerrdomain, gageRRQueryService, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService);
         this.scope = $scope;
-        this.location =  $location;
+        this.location = $location;
         this.fromState = $stateParams.fromState;
-        this.domain = gagerranalysisdomain;
-        this.gageRRAnalysisQueryService = gageRRAnalysisQueryService;
+        this.gageRRQueryService = gageRRQueryService;
         this.parentScope = $scope.$parent.$parent.vm;
         if($stateParams && $stateParams.accessType){
             this.domain.accessType = $stateParams.accessType
@@ -24,7 +23,7 @@ class GageRRAnalysisQueryController extends GageRRAnalysisController {
         var self = this;
 
         $scope.$on( 'tip:logout', () => {
-            $log.info("gageRRAnalysisQuery tip:logout");
+            $log.info("gageRRQuery tip:logout");
             self.removeOrAddListeners(false);
             var doLogout = self.cleanup("tip:logout");
             if ( angular.isUndefined(doLogout) ) {
@@ -41,11 +40,11 @@ class GageRRAnalysisQueryController extends GageRRAnalysisController {
             this.vari = this.dataService.returnLanguage();
         }, this);
         
-        if (!this.$state.previousState.name.includes('gagerranalysis')) {
+        if (!this.$state.previousState.name.includes('gagerr')) {
             this.initializeVariables();
         }
 
-        this.domain.setCurrentGridResults(this.domain.gageRRAnalysisGridData);
+        this.domain.setCurrentGridResults(this.domain.gageRRGridData);
 
     }
 
@@ -78,15 +77,17 @@ class GageRRAnalysisQueryController extends GageRRAnalysisController {
             dateStartedFrom: this.domain.queryObject.dateStartedFrom ? this.dateToFrmtDate(this.domain.queryObject.dateStartedFrom) : this.domain.queryObject.dateStartedFrom,
             dateStartedTo: this.domain.queryObject.dateStartedTo ? this.dateToFrmtDate(this.domain.queryObject.dateStartedTo) : this.domain.queryObject.dateStartedTo,
         }
-        this.gageRRAnalysisQueryService.getGageRrAnalysisQueryResult(params).then(data =>{
+        let self = this;
+        this.gageRRQueryService.getGageRrQueryResult(params).then(data =>{
+            $log.info("getGageRrQueryResult: ", data);
             if(data.message){
-                this.warningMessage = data.message;
-                angular.element("#warningMessGageRRAnalysisQueryModal").modal("show")
+                let warningMessage = self.getVariMessage(data.message);
+                self.dialogBoxService.show(warningMessage, self.enums.MESSAGE_DIALOG_BOX.OK);
             }
             else{
                 this.domain.clear();
-                this.domain.gageRRAnalysisGridData = data.gageRRAnalysisList || [];
-                this.$state.go( 'app.gagerranalysis.gagerranalysislist' );
+                this.domain.gageRRGridData = data.gageRRAnalysisList || [];
+                this.$state.go( 'app.gagerr.gagerrlist' );
             }
         })
     }
@@ -149,10 +150,10 @@ class GageRRAnalysisQueryController extends GageRRAnalysisController {
             case "stateChange":
                 super.cleanup();
                 $log.info( "goingtostate=", super.getGoingToState() );
-                if (this.domain.dataChanged && !super.getGoingToState().includes("gagerranalysis") ) {
+                if (this.domain.dataChanged && !super.getGoingToState().includes("gagerr") ) {
                     event.preventDefault();
-                    this.warningMessage = this.vari[0].SAVE_DATA_WARNING;
-                    angular.element( '#warningMessGageRRAnalysisQueryModal' ).modal( 'show' );
+                    let warningMessage = this.vari[0].SAVE_DATA_WARNING;
+                    this.dialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 }
                 doLogout = false;
                 break;
@@ -170,4 +171,4 @@ class GageRRAnalysisQueryController extends GageRRAnalysisController {
   
 }
 
-export default GageRRAnalysisQueryController;
+export default GageRRQueryController;
