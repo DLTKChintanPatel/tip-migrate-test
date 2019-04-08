@@ -1,0 +1,159 @@
+<div class=" white-bk ">
+    <div class="row margin-btn-rows">
+        <div class="col-md-8 col-sm-8">
+            <h5><strong>{{vm.vari[0].MATERIAL_ALLOCATION}}</strong></h5>
+        </div>
+        <div class="col-md-4 col-sm-4">
+            <div class="pull-right">
+                <button class="btn btn-md btn-primary" ng-click="vm.saveData()">Submit</button>
+                <button class="btn btn-md btn-primary" ng-click="vm.cancelAllChanges()">Cancel</button>
+            </div>
+        </div>
+    </div>
+    <div class="row margin-btn-rows">
+        <div class="col-md-3">
+            <div class="row no-gutters has-feedback">
+                <label class="ng-binding"> <strong>{{vm.vari[0].WORK_ORDER}} </strong> </label>
+                <input type="text" id="workOrderMetarialAllocation" ng-model="vm.submitData.workOrder"
+                    class="form-control"
+                    capitalize = "true"
+                    ng-keydown="vm.keypressOnWorkOrder($event)"/>
+                <span
+                    ng-click="vm.openWorkOrderFindForm()"
+                    style="pointer-events: auto;cursor:pointer;left: calc(100% + 0px); border: 1px solid #ccc; border-radius: 4px;"
+                    class="form-control-feedback">
+                    <i class="fa fa-ellipsis-v">
+                    </i>
+                </span>
+                <span
+                    ng-click="vm.clearWorkOrder()"
+                    style="pointer-events: auto;cursor:pointer;left: calc(100% + 33px); border: 1px solid #ccc; border-radius: 4px;"
+                    class="form-control-feedback">
+                    <i class="fa fa-eraser">
+                    </i>
+                </span>
+                <span
+                    ng-click="vm.getUpperGridDataList()"
+                    style="pointer-events: auto;cursor:pointer;left: calc(100% + 66px); border: 1px solid #ccc; border-radius: 4px;"
+                    class="form-control-feedback">
+                    <i class="fa fa-refresh">
+                    </i>
+                </span>
+            </div>
+        </div>
+        <div class="col-md-2"></div>
+        <div class="col-md-3">
+            <div class="row no-gutters has-feedback">
+                <label>{{vm.vari[0].ALLOCATION_STATUS}}</label>
+                <span class="required">*</span>
+                <select ng-model="vm.submitData.allocationStatus" ng-options="allocationStatus.allocStatus as (allocationStatus.allocStatus | uppercase) for allocationStatus in vm.allocationStatusList | orderBy: 'allocStatus'"     
+                        class="form-control">
+                </select>
+            </div>
+        </div>
+    </div>
+    <div class="row margin-btn-rows">
+        <div class="col-md-7 col-sm-6">
+            <h5>{{vm.vari[0].WORK_ORDER}}</h5>
+        </div>
+        <div class="col-md-5 col-sm-6">
+            <div class="pull-right">
+                <button class="btn" title="Beginning" ng-click="vm.firstRecord()"
+                    ng-disabled="!vm.allowPrev()"><i
+                        class="glyphicon glyphicon-step-backward noMargin"></i></button>
+                <button class="btn" title="Back" ng-click="vm.prevRecord()"
+                    ng-disabled="!vm.allowPrev()"><i
+                        class="glyphicon glyphicon-backward noMargin"></i></button>
+                <button class="btn" title="Forward" ng-click="vm.nextRecord()"
+                    ng-disabled="!vm.allowNext()"><i
+                        class="glyphicon glyphicon-forward noMargin"></i></button>
+                <button class="btn" title="End" ng-click="vm.lastRecord()"
+                    ng-disabled="!vm.allowNext()"><i
+                        class="glyphicon glyphicon-step-forward noMargin"></i></button>
+                <button class="btn" title="Delete" ng-click="vm.openDeleteConfirmModal('byWorkOrder')"
+                    ng-disabled=""><i 
+                        class="glyphicon glyphicon-minus noMargin"></i></button>
+            </div>
+        </div>
+    </div>
+    <div class="row margin-btn-rows">
+        <div class='col-xs-12'>
+            <tipgrid 
+                gridcontainer="vm.upperGridContainer"
+                gridconfig="vm.upperGridConfig"
+                results="vm.domain.upperGridData"
+                stategenericname="vm.upperGridGenericName"
+                selectedgridlayoutconfig="vm.selectedGridLayoutConfig[vm.upperGridContainer]"
+                lang="vm.vari[0]"
+                securitygroups= "vm.securityGroups"
+                pagescope="vm">
+            </tipgrid>
+        </div>
+    </div>
+
+    <div class="row margin-btn-rows">
+        <div class="col-md-4"> 
+            <label ng-show="vm.domain.currentLowerSelectedRecord.showSelfLifeExpirationWarning">{{vm.expireWarining}}</label>
+        </div>
+    </div>
+    <div class="row margin-btn-rows">
+        <div class="col-md-4">
+            <div class="row no-gutters has-feedback">
+                <label class="ng-binding">{{vm.vari[0].INVENTORY_ITEM_NUMBER}}</label>
+                <input type="text" id="invItemNumberMaterialAllocation" ng-model="vm.submitData.invItemNumber"
+                    capitalize = "true"
+                    class="form-control"
+                    ng-keydown="vm.keypressOnInvItemNumber($event)">
+                <span
+                    ng-click="" 
+                    style="pointer-events: auto;cursor:pointer;left: calc(100% + 0px); border: 1px solid #ccc; border-radius: 4px;"
+                    class="form-control-feedback">
+                    <i class="fa fa-ellipsis-v">
+                    </i>
+                </span>
+                <span
+                    ng-click="vm.clearInventoryItemNumber()"
+                    style="pointer-events: auto;cursor:pointer;left: calc(100% + 33px); border: 1px solid #ccc; border-radius: 4px;"
+                    class="form-control-feedback">
+                    <i class="fa fa-eraser">
+                    </i>
+                </span>
+                <span
+                    ng-click="vm.getLowerGridDataListByInvItemNumber()"
+                    style="pointer-events: auto;cursor:pointer;left: calc(100% + 66px); border: 1px solid #ccc; border-radius: 4px;"
+                    class="form-control-feedback">
+                    <i class="fa fa-refresh">
+                    </i>
+                </span>
+            </div>
+        </div>
+    </div>
+    <div class="row margin-btn-rows">
+        <div class="col-md-4">
+            Scan Barcode or Item Number
+        </div>
+        <div class="col-md-8">
+            <div class="pull-right">
+                <button class="btn" title="Delete" ng-click="vm.openDeleteConfirmModal('byItemNumber')"
+                        ng-disabled="vm.domain.buttonDisableState.delete"><i
+                        class="glyphicon glyphicon-minus noMargin"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+    <div class="row margin-btn-rows">
+        <div class='col-xs-12'>
+            <tipgrid 
+                gridcontainer="vm.lowerGridContainer"
+                gridconfig="vm.lowerGridConfig"
+                results="vm.domain.lowerGridData"
+                stategenericname="vm.lowerGridGenericName"
+                selectedgridlayoutconfig="vm.selectedGridLayoutConfig[vm.lowerGridContainer]"
+                lang="vm.vari[0]"
+                securitygroups= "vm.securityGroups"
+                pagescope="vm">
+            </tipgrid>
+        </div>
+    </div>
+</div>
+<tipworkorderfindform lang='vm.vari[0]' pagescope='vm'></tipworkorderfindform>

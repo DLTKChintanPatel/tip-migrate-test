@@ -1,4 +1,4 @@
-// LINT_TAG B5AA942C0317B06529A3356E5A09CB1F1C0A8D78FF44F929890AC7D3540AB98B
+// LINT_TAG C7B33DF8316729B1519C92A2EE56DE828931589A019372E65E989B3785C8933F
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -293,6 +293,8 @@ class WorkOrderFindFormController extends ComponentController {
                 parentScope.selectParentWorkOrderFind( selectedRows[0] );
             } else if (woff.context === 'child') {
                 parentScope.selectChildWorkOrderFind( selectedRows[0] );
+            } else {
+                parentScope.selectWorkOrderFind(selectedRows[0]);
             }
         }
     }

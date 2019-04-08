@@ -1,4 +1,4 @@
-// LINT_TAG 2F05E3BA2364A3823C8B8B333993EBBD61096A58B8E40C34AD65164D94DCB5AB
+// LINT_TAG F874EBA5D9BC773250ED0057185B81718B63C668618A972EACF2D54D8D944365
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -6983,6 +6983,31 @@ class DataService {
 
     massUpdateRoutingForWorkOrder(params) {
         return this.doPut('massUpdateRoutingForWorkOrder', params);
+    }
+
+    //Material Allocation
+    getAllocationStatusList(params){
+        return this.doPut('tcm/cm/allocationStatus/getStatusList', params);
+    }
+
+    getActiveWorkOrder(params){
+        return this.doPut('wo/getActiveWorkOrder', params);
+    }
+
+    getMaterialAllocationList(params){
+        return this.doPut('im/getMaterialAllocationList', params);
+    }
+
+    getMaterialAllocationListByInvItemNumber(params){
+        return this.doPut('im/addMaterialAllocationToGrid', params);
+    }
+
+    deleteInventoryList(params){
+        return this.doPut('im/deleteMaterialAllocation', params);
+    }
+
+    saveMaterialAllocations(params){
+        return this.doPut('im/saveMaterialAllocations', params);
     }
 
     massUpdateWorkInstructionForWorkOrder(params) {

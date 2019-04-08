@@ -1,4 +1,4 @@
-// LINT_TAG 9A89203F3B01C9029FABAA45B3622CE402E0CA7496C43960DC6BE4087DEBBF17
+// LINT_TAG 3CA21FA0EDA8E8ED024EF26F8E38B2FBE5FBDD0915D43E22C6C19A547BED0B9B
 'use strict';
 import $log from 'hlog';
 import ComponentController from './components/components.controller';
@@ -2168,6 +2168,13 @@ class AppController extends ComponentController {
                                     "accessType": "E"
                                 },
                                 {
+                                    "isVisible": this.userCanViewPage('TCMfrmMaterialAllocation998'),
+                                    "name": lang.MATERIAL_ALLOCATION,
+                                    "url": 'app.materialallocation',
+                                    "accessType": this.userData.menuAccessMap.TCMfrmMaterialAllocation998 ? this.userData.menuAccessMap.TCMfrmMaterialAllocation998.accessType : "N"
+
+                                },
+				                {
                                     "isVisible": this.userCanViewPage('TCMfrmTransactionOut998'),
                                     "name": lang.TRANSACTION_OUT,
                                     "url": "app.tcmtransactionout",
