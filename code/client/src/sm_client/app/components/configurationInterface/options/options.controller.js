@@ -1,3 +1,4 @@
+// LINT_TAG 5D2BECF2CB01FCD964D59E9DA3F9ABB1E8B92B15700DD77308A8AF7B5C6DCBC1
 'use strict';
 import $log from 'hlog';
 import configurationInterface from '../configurationInterface.controller';

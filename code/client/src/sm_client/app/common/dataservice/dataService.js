@@ -3096,7 +3096,11 @@ class DataService {
     }
 
     getPoAuditTrail(params) {
-        return this.doPut('getPoAuditTrail', params);
+        return this.doPut('SupplierManagement/getPoAuditTrail', params);
+    }
+
+    getFullPoAuditTrail(params) {
+        return this.doPut('SupplierManagement/getFullPoAuditTrail', params);
     }
 
     saveSmRecord(params) {

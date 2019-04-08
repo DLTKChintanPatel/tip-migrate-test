@@ -1,4 +1,4 @@
-// LINT_TAG D4ACC2DAAD69134FB8D8CEF3CFF34437F4AA2FFB7BB55F4BE1CD1C4A680E80D
+// LINT_TAG 6F54AF6694CD106A1A162D9233F5196F264F2DE45D2C3A6168ECDFE2E30A8B43
 'use strict';
 import $log from 'hlog';
 import moment from 'moment';
@@ -1051,8 +1051,8 @@ class SourceResultsController extends SourceInspectionController {
                     angular.merge(rowData, result.riCrit[result.riCrit.length - 1])
                 }
                 angular.merge(rowData, saveChecks); //Reset criteria save state.
+                rowData.isSuppressedCriteriaClearing = false;
             }
-            rowData.isSuppressedCriteriaClearing = false;
 
             //Empty SI criteria array only if is saved successfully in database
             this.saveInspectionRowRequestDTO.riCrit = []; //DO we need the array?  
