@@ -13,6 +13,8 @@ class InventoryMasterDomain {
         // General
         this.recordEdited = false;
         this.newRecord = false;
+        this.isScreenReadOnly = false;
+        this.pwAdmin = {};
 
         // List Tab
         this.inventoryMasterListGridData = [];
@@ -20,7 +22,20 @@ class InventoryMasterDomain {
         this.currentIMIndex = 0;
         this.currentSelectedIM = {};
 
+        this.clearRequalificationData();
+
         this.addCol = {showLine: {'val': true, 'display': 'ACTIVE'}};
+    }
+
+    clearRequalificationData() {
+        this.dateOfRequalification = new Date();
+        this.newShelfLifeExpirationDate = '';
+        this.newRemainingRoomMinutes = '';
+        this.requalifiedBy = '';
+        this.authorizingDocument = '';
+        this.requalificationComment = '';
+        this.requalificationCommentUpdated = false;
+        this.requalificationAttachmentGrp = 0;
     }
 
     clearIdentificationTab() {

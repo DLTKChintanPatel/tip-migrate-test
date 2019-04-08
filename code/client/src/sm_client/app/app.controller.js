@@ -2150,10 +2150,10 @@ class AppController extends ComponentController {
                         "ul": [{
                             "li": [
                                 {
-                                    "isVisible": true,
+                                    "isVisible": this.userCanViewPage('TCMfrmInventoryMaster998'),
                                     "name": lang.INVENTORY_MASTER,
                                     "url": "app.inventorymaster.inventorymasterlist",
-                                    "accessType": true
+                                    "accessType": this.userData.menuAccessMap.TCMfrmInventoryMaster998 ? this.userData.menuAccessMap.TCMfrmInventoryMaster998.accessType : "N"
                                 },
                                 {
                                     "isVisible": this.userCanViewPage('TCMfrmViewTransactions998'),

@@ -22,7 +22,8 @@
             </div>
             <div class="row">
                 <input id="containerInput" ng-change="vm.dataChanged()" class="form-control col-xs-10" type="text"
-                       ng-model="vm.record.container" ng-disabled="!vm.domain.newRecord"
+                       ng-model="vm.record.container"
+                       ng-disabled="vm.disableField()"
                        style="width:70%">
                 <button class="btn btn-default col-xs-2" ng-if="vm.record.lotCode && vm.domain.newRecord"
                         ng-disabled="!vm.domain.newRecord"
@@ -35,7 +36,8 @@
                 <label>{{vm.vari[0].STORAGE_LOCATION}}</label>
             </div>
             <div class="row">
-                <input ng-change="vm.dataChanged()" class="form-control" type="text" ng-model="vm.record.toolNum"
+                <input ng-disabled="vm.domain.pwAdmin.limitChangeInventoryStatusOnly === 'T'"
+                       ng-change="vm.dataChanged()" class="form-control" type="text" ng-model="vm.record.toolNum"
                        style="width:80%"><span
                 ng-click="vm.openAssetNumberFindForm()"
                 style="pointer-events: auto;cursor:pointer;left: calc(100% - 110px); line-height: 85px"
@@ -50,7 +52,8 @@
                 <span class="required">*</span>
             </div>
             <div class="row">
-                <input id="poNumberInput" ng-change="vm.dataChanged()" class="form-control" type="text"
+                <input ng-disabled="vm.domain.pwAdmin.limitChangeInventoryStatusOnly === 'T'" id="poNumberInput"
+                       ng-change="vm.dataChanged()" class="form-control" type="text"
                        ng-model="vm.record.poNumber"
                        style="width:80%"><span
                 ng-click="vm.openPoNumberFindForm()"
@@ -64,7 +67,8 @@
                 <span class="required">*</span>
             </div>
             <div class="row">
-                <input class="form-control" ng-change="vm.dataChanged()" type="number" ng-model="vm.record.poReleaseNum"
+                <input ng-disabled="vm.domain.pwAdmin.limitChangeInventoryStatusOnly === 'T'" class="form-control"
+                       ng-change="vm.dataChanged()" type="number" ng-model="vm.record.poReleaseNum"
                        style="width:80%">
             </div>
         </div>
@@ -74,7 +78,8 @@
                 <span class="required">*</span>
             </div>
             <div class="row">
-                <input class="form-control" ng-change="vm.dataChanged()" type="number" ng-model="vm.record.poLine"
+                <input ng-disabled="vm.domain.pwAdmin.limitChangeInventoryStatusOnly === 'T'"
+                       class="form-control" ng-change="vm.dataChanged()" type="number" ng-model="vm.record.poLine"
                        style="width:80%">
             </div>
         </div>
@@ -86,7 +91,8 @@
             </div>
             <div class="row">
                 <input class="form-control" type="text" ng-model="vm.record.inventoryStatus"
-                       ng-disabled="!vm.domain.newRecord" style="width:80%">
+                       ng-disabled="vm.disableField()"
+                       style="width:80%">
             </div>
         </div>
         <div class="col-xs-4">
@@ -123,7 +129,7 @@
                 <label>{{vm.vari[0].DATE_OF_INVENTORY}}</label>
             </div>
             <div class="row">
-                <input class="form-control" ng-disabled="!vm.domain.newRecord" type="date"
+                <input class="form-control" ng-disabled="true" type="date"
                        ng-model="vm.record.dateOfInventory" style="width:80%">
             </div>
         </div>
@@ -243,7 +249,7 @@
                 <label>{{vm.vari[0].REMAINING_ROOM_MINUTES}}</label>
             </div>
             <div class="row">
-                <input class="form-control" ng-disabled="true" type="number" ng-model="vm.record.roomLifeMinutes"
+                <input class="form-control" ng-disabled="true" type="number" ng-model="vm.record.remainingRoomMinutes"
                        style="width:80%">
             </div>
         </div>
@@ -264,7 +270,9 @@
                 <label>{{vm.vari[0].RECEIVER_NUMBER}}</label>
             </div>
             <div class="row">
-                <input capitalize="true" ng-disabled="!vm.domain.newRecord" class="form-control" type="text"
+                <input capitalize="true"
+                       ng-disabled="vm.disableField()"
+                       class="form-control" type="text"
                        ng-model="vm.record.receiverNumber" style="width:80%">
             </div>
         </div>
@@ -282,7 +290,8 @@
                 <label>{{vm.vari[0].INSPECTED_BY}}</label>
             </div>
             <div class="row">
-                <input class="form-control" type="text" ng-model="vm.record.inspectedBy" style="width:80%">
+                <input class="form-control" ng-disabled="true" type="text" ng-model="vm.record.inspectedBy"
+                       style="width:80%">
             </div>
         </div>
     </div>
@@ -301,7 +310,8 @@
                 <label>{{vm.vari[0].CERTIFICATE_NUMBER}}</label>
             </div>
             <div class="row">
-                <input capitalize="true" ng-change="vm.dataChanged()" class="form-control" type="text"
+                <input capitalize="true" ng-disabled="vm.domain.pwAdmin.limitChangeInventoryStatusOnly === 'T'"
+                       ng-change="vm.dataChanged()" class="form-control" type="text"
                        ng-model="vm.record.certificateNumber"
                        style="width:80%">
             </div>
@@ -311,7 +321,8 @@
                 <label>{{vm.vari[0].PRE_RELEASE_NUMBER}}</label>
             </div>
             <div class="row">
-                <input capitalize="true" ng-change="vm.dataChanged()" class="form-control" type="text"
+                <input capitalize="true" ng-disabled="vm.domain.pwAdmin.limitChangeInventoryStatusOnly === 'T'"
+                       ng-change="vm.dataChanged()" class="form-control" type="text"
                        ng-model="vm.record.preReleaseNumber"
                        style="width:80%">
             </div>

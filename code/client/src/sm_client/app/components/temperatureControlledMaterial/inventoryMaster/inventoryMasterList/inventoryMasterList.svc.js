@@ -100,8 +100,8 @@ class inventoryMasterListService {
             },
             {
                 alignment: 'center',
-                dataField: 'requalificationPeformed',
-                caption: lang.REQUALIFICATION_PERFORMED
+                dataField: 'requalificationPerformed',
+                caption: lang.REQUALIFICATIONS_PERFORMED
             },
             {
                 alignment: 'center',

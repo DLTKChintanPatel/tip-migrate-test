@@ -11,6 +11,7 @@ import inventoryMasterService from './inventoryMaster.svc';
 import inventoryMasterComponent from './inventoryMaster.component';
 import inventory from './inventory/inventory';
 import messageDialogBox from './../../messageDialogBox/messageDialogBox';
+import loginIdFindForm from './../../common/loginIdFindForm/loginIdFindForm';
 import * as dx from 'DevExpress';
 
 let inventoryMaster = angular.module('app.inventorymaster', [
@@ -18,7 +19,8 @@ let inventoryMaster = angular.module('app.inventorymaster', [
     'ui.bootstrap',
     inventoryMasterList.name,
     inventory.name,
-    messageDialogBox.name
+    messageDialogBox.name,
+    loginIdFindForm.name
 ])
     .config(($stateProvider, $urlRouterProvider) => {
         $urlRouterProvider.otherwise('/');

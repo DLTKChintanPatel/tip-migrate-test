@@ -7102,6 +7102,11 @@ class DataService {
     deactivateInventoryStatus(param) {
         return this.doPut('tcm/cm/inventoryStatus/deactivateStatus/' + param.id);
     }
+
+    requalifyInventory(params) {
+        return this.doPut('tcm/requalification', params);
+    }    
+
     static factory($q, $http, restService) {
         // http://www.sitepoint.com/writing-angularjs-apps-using-es6/
         return new DataService($q, $http, restService);

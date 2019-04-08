@@ -26,7 +26,7 @@ class inventoryController extends InventoryMasterController {
             self.memoEdited = false;
             self.record.poReleaseNum = 0;
             self.record.receivedBy = this.userData.loginId;
-            self.record.requalificationsPerformed = 0;
+            self.record.requalificationPerformed = 0;
             self.record.revision = 1;
         } else {
             self.record = angular.copy(this.domain.currentSelectedIM);
@@ -41,7 +41,7 @@ class inventoryController extends InventoryMasterController {
                 self.memoEdited = false;
                 self.record.poReleaseNum = 0;
                 self.record.receivedBy = this.userData.loginId;
-                self.record.requalificationsPerformed = 0;
+                self.record.requalificationPerformed = 0;
                 self.record.revision = 1;
             } else {
                 self.record = angular.copy(this.domain.currentSelectedIM);
@@ -65,6 +65,10 @@ class inventoryController extends InventoryMasterController {
         this.setAttachmentConfig();
     }
 
+    disableField() {
+        return !this.domain.newRecord || this.domain.pwAdmin.limitChangeInventoryStatusOnly === 'T';
+    }
+    
     getMemoText() {
         this.memoEdited = false;
         if (this.record.commentMtsn && this.record.commentMtsn > 0) {
@@ -144,13 +148,13 @@ class inventoryController extends InventoryMasterController {
             'attachmentGrp': 0,
             'viewingDoc': false
         };
-        this.inventoryMasterAttachSettings.attachmentGrp = this.record.commentAttachment;
+        this.inventoryMasterAttachSettings.attachmentGrp = this.record.attachmentGrp;
         this.setupAttachBars(this.inventoryMasterAttachSettings);
     }
 
     saveInventoryMasterAttachments(attachmentGrp) {
-        this.record.commentAttachment = attachmentGrp;
-        this.dataModified();
+        this.record.attachmentGrp = attachmentGrp;
+        this.dataChanged();
     }
 
     memoEdit() {
@@ -282,7 +286,7 @@ class inventoryController extends InventoryMasterController {
         if (typeof record.dateReceiverCompleted === 'string') {
             record.dateReceiverCompleted = new Date(record.dateReceiverCompleted);
         }
-        
+
         self.domain.currentSelectedIM.shelfLifeExpirationDate = record.shelfLifeExpirationDate;
     }
 

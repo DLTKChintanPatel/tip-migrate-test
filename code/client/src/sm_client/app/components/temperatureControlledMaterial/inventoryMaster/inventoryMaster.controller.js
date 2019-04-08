@@ -1,7 +1,7 @@
 // LINT_TAG 7FF635BB00A804FAB6DE850C575B0D749B9CCCD23DE6D5DA85AF9646754310F8
 'use strict';
 import ComponentController from './../../components.controller';
-
+import {openLoginIdFindForm} from './../../common/loginIdFindForm/loginIdFindForm.controller';
 
 class InventoryMasterController extends ComponentController {
     constructor(name, dataService, $state, $q, $scope, inventoryMasterDomain, inventoryMasterService, $stateParams, $compile, $timeout, messageDialogBoxService) {
@@ -40,7 +40,55 @@ class InventoryMasterController extends ComponentController {
             }
         });
 
+        this.getPwAdmin();
         this.activate();
+        this.setRequalificationAttachmentConfig();
+        this.setAccess();
+    }
+
+    getPwAdmin() {
+        const self = this;
+        let params = {
+            businessUnit: this.userData.businessUnit,
+            moduleType: 'TCM'
+        };
+
+        this.dataService.getModuleSetupData(params)
+            .then(data => {
+                if (data.data.message) {
+                    this.messageDialogBoxService.show(data.data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
+                } else {
+                    self.domain.pwAdmin = data.data.tcmPwadmin;
+                }
+            });
+    }
+
+    setAccess() {
+        if (this.userData.menuAccessMap.TCMfrmInventoryMaster998 && this.userData.menuAccessMap.TCMfrmInventoryMaster998.accessType == 'E') {
+            this.domain.isScreenReadOnly = false;
+        } else {
+            this.domain.isScreenReadOnly = true;
+        }
+    }
+
+    setRequalificationAttachmentConfig() {
+        this.requalificationAttachSettings = {
+            'isViewOnly': this.domain.isScreenReadOnly,
+            'moduleType': 'TCM',
+            'canInsertAttachment': true,
+            'maxAttachmentSize': 2,
+            'allowProprietary': false,
+            'canShowProprietary': true,
+            'businessUnit': '',
+            'attachmentGrp': 0,
+            'viewingDoc': false
+        };
+        this.requalificationAttachSettings.attachmentGrp = this.domain.requalificationAttachmentGrp;
+        this.setupAttachBars(this.requalificationAttachSettings);
+    }
+
+    saveRequalificationAttachments(attachmentGrp) {
+        this.domain.requalificationAttachmentGrp = attachmentGrp;
     }
 
     activate() {
@@ -97,23 +145,23 @@ class InventoryMasterController extends ComponentController {
     }
 
     allowRequalification() {
-        return this.domain.currentSelectedIM.requalificationLimit > 0 && this.domain.currentSelectedIM.requalificationPerformed < this.domain.currentSelectedIM.requalificationLimit;
+        return this.domain.pwAdmin.allowInventoryRequalification === 'T' && this.domain.currentSelectedIM.requalificationLimit > 0 && this.domain.currentSelectedIM.requalificationPerformed < this.domain.currentSelectedIM.requalificationLimit;
     }
 
     canSave() {
-        return !this.domain.recordEdited;
+        return !this.domain.isScreenReadOnly && !this.domain.recordEdited;
     }
 
     canCancel() {
-        return !this.domain.recordEdited;
+        return !this.domain.isScreenReadOnly && !this.domain.recordEdited;
     }
 
     canCreate() {
-        return this.domain.recordEdited;
+        return !this.domain.isScreenReadOnly && this.domain.recordEdited;
     }
 
     canDelete() {
-        return this.domain.recordEdited;
+        return !this.domain.isScreenReadOnly && this.domain.recordEdited;
     }
 
     saveChanges() {
@@ -138,11 +186,119 @@ class InventoryMasterController extends ComponentController {
     }
 
     openRequalificationPrompt() {
+        const self = this;
+        self.domain.requalifiedBy = this.userData.loginId;
         angular.element('#requalification').modal('show');
-        angular.element('#requalification').on('hide.bs.modal', () => {
-            angular.element('#requalification').on('hide.bs.modal', () => {
+    }
+
+    openLoginIdFindForm() {
+        angular.element('#loginIdQuery').modal('show');
+        openLoginIdFindForm(this);
+        angular.element('#loginIdQuery').on('hide.bs.modal', () => {
+            angular.element('#loginIdQuery').on('hide.bs.modal', () => {
             });
         });
+    }
+
+    loginIdFindFormGridClickOK(selectedRowsData) {
+        angular.element('#loginIdQuery').modal('hide');
+        if (selectedRowsData && selectedRowsData.length > 0) {
+            this.domain.requalifiedBy = selectedRowsData[0].loginId;
+        }
+    }
+
+    saveRequalification() {
+        const self = this;
+        const params = {
+            requalificationRecord: {
+                inventoryItemNumber: self.domain.currentSelectedIM.inventoryItemNumber,
+                requalifiedBy: self.domain.requalifiedBy,
+                dateOfRequalification: self.dateToFrmtDate(new Date()),
+                authorizingDocument: self.domain.authorizingDocument,
+                currentShelfLifeExpirationDate: self.domain.currentSelectedIM.shelfLifeExpirationDate,
+                currrentRemainingRoomMinutes: self.domain.currentSelectedIM.remaininingRoomMinutes,
+                newShelfLifeExpirationDate: self.domain.newShelfLifeExpirationDate,
+                newRemainingRoomMinutes: self.domain.newRemainingRoomMinutes,
+                commentsMtsn: 0,
+                rStatus: 'A',
+                businessUnit: self.userData.businessUnit
+            },
+            commentText: self.domain.requalificationCommentText,
+            commentUpdated: self.domain.requalificationCommentUpdated,
+            businessUnit: self.userData.businessUnit,
+            rStatus: 'A'
+        };
+
+        self.formatRequalificationRecord(params.requalificationRecord);
+
+        self.validateRequalificationData(params.requalificationRecord)
+            .then(validationData => {
+                if (validationData.data === true) {
+                    self.dataService.requalifyInventory(params)
+                        .then(data => {
+                            if (data.message === 'INVALID_LOGIN_ID') {
+                                let warningMessage = self.vari[0].ENTER_VALID_LOGIN_ID;
+                                self.messageDialogBoxService.show(warningMessage, self.enums.MESSAGE_DIALOG_BOX.OK);
+                                angular.element('#requalifiedByInput').focus();
+                            } else {
+                                angular.element('#requalification').modal('hide');
+                                const newRequalificationPerformed = self.domain.currentSelectedIM.requalificationPerformed + 1;
+                                self.updateCurrentImAfterRequalification('requalificationPerformed', newRequalificationPerformed);
+                                self.updateCurrentImAfterRequalification('shelfLifeExpirationDate', self.domain.newShelfLifeExpirationDate);
+                                self.updateCurrentImAfterRequalification('remainingRoomMinutes', self.domain.newRemainingRoomMinutes);
+                                self.updateCurrentImAfterRequalification('dateRevised', new Date());
+                                self.domain.clearRequalificationData();
+                                self.$scope.$broadcast('INVENTORY_MASTER_RECORD_CHANGED');
+                            }
+                        });
+                } else {
+                    let warningMessage = validationData.warningMessage;
+                    self.messageDialogBoxService.show(warningMessage, self.enums.MESSAGE_DIALOG_BOX.OK);
+                    angular.element(validationData.focusElement).focus();
+                }
+            })
+    }
+
+    updateCurrentImAfterRequalification(key, value) {
+        const self = this;
+        self.domain.currentSelectedIM[key] = value;
+        self.domain.inventoryMasterListGridData[self.domain.currentIMIndex][key] = value;
+        self.domain.currentInventoryMasterListGridResults[self.domain.currentIMIndex][key] = value;
+    }
+
+    formatRequalificationRecord(record) {
+        const self = this;
+        if (typeof record.currentShelfLifeExpirationDate === 'object') {
+            record.currentShelfLifeExpirationDate = self.dateToFrmtDate(record.currentShelfLifeExpirationDate);
+        }
+
+        if (typeof record.newShelfLifeExpirationDate === 'object') {
+            record.newShelfLifeExpirationDate = self.dateToFrmtDate(record.newShelfLifeExpirationDate);
+        }
+    }
+
+    validateRequalificationData(record) {
+        const self = this;
+        const validationPromise = new Promise((resolve, reject) => {
+            if (!record.requalifiedBy) {
+                let warningMessage = self.vari[0].ENTER_VALID_LOGIN_ID;
+                resolve({data: false, warningMessage, focusElement: '#requalifiedByInput'});
+            } else if (!record.newShelfLifeExpirationDate) {
+                let warningMessage = self.vari[0].INVALID_NEW_SHELF_LIFE_EXPIRATION_DATE;
+                resolve({data: false, warningMessage, focusElement: '#newShelfLife'});
+            } else if (!record.newRemainingRoomMinutes) {
+                let warningMessage = self.vari[0].INVALID_NEW_REMAINING_ROOM_MINUTES;
+                resolve({data: false, warningMessage, focusElement: '#newRoomMinutes'});
+            } else {
+                resolve({data: true});
+            }
+        });
+
+        return validationPromise;
+    }
+
+    requalificationMemoEdit() {
+        this.domain.requalificationCommentUpdated = true;
     }
 
     deleteWarning() {

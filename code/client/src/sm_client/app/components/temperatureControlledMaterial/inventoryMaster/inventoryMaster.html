@@ -88,7 +88,9 @@
                     <div class="pull-right">
                         <button type="button" class="btn-sm bg-primary" data-dismiss="modal">{{vm.vari[0].CANCEL}}
                         </button>
-                        <button type="button" class="btn-sm bg-primary" data-dismiss="modal">{{vm.vari[0].OK}}</button>
+                        <button type="button" ng-click="vm.saveRequalification()" class="btn-sm bg-primary">
+                            {{vm.vari[0].OK}}
+                        </button>
                     </div>
                 </div>
                 <div class="modal-body">
@@ -101,17 +103,27 @@
                         </div>
                         <div class="form-group name1 col-md-6">
                             <label class="formText">{{vm.vari[0].REQUALIFIED_BY}}</label>
-                            <input type="text" ng-model="vm.userData.loginId" class="form-control" style="width:80%">
+                            <span class="required">*</span>
+                            <input id="requalifiedByInput" type="text" ng-model="vm.domain.requalifiedBy"
+                                   class="form-control"
+                                   style="width:80%">
+                            <span
+                                ng-click="vm.openLoginIdFindForm()"
+                                style="pointer-events: auto;cursor:pointer;left: calc(100% - 110px); line-height: 85px"
+                                class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                         </div>
                     </div>
                     <div class="row">
                         <div class="form-group name2 col-md-6">
                             <label class="formText">{{vm.vari[0].DATE_OF_REQUALIFICATION}}</label>
-                            <input type="text" class="form-control" style="width:80%">
+                            <span class="required">*</span>
+                            <input type="date" ng-model="vm.domain.dateOfRequalification" class="form-control"
+                                   style="width:80%">
                         </div>
                         <div class="form-group name1 col-md-6">
                             <label class="formText">{{vm.vari[0].AUTHORIZING_DOCUMENT}}</label>
-                            <input type="text" class="form-control" style="width:80%">
+                            <input type="text" capitalize="true" class="form-control"
+                                   ng-model="vm.domain.authorizingDocument" style="width:80%">
                         </div>
                     </div>
                     <div class="row">
@@ -123,17 +135,24 @@
                         </div>
                         <div class="form-group name1 col-md-6">
                             <label class="formText">{{vm.vari[0].CURRENT_REMAINING_ROOM_MINUTES}}</label>
-                            <input type="text" ng-disabled="true" class="form-control" style="width:80%">
+                            <input type="number" ng-model="vm.domain.currentSelectedIM.remainingRoomMinutes"
+                                   ng-disabled="true" class="form-control" style="width:80%">
                         </div>
                     </div>
                     <div class="row">
                         <div class="form-group name2 col-md-6">
                             <label class="formText">{{vm.vari[0].NEW_SHELF_LIFE_EXPIRATION_DATE}}</label>
-                            <input type="date" class="form-control" style="width:80%">
+                            <span class="required">*</span>
+                            <input id="newShelfLife" type="date" class="form-control"
+                                   ng-model="vm.domain.newShelfLifeExpirationDate"
+                                   style="width:80%">
                         </div>
                         <div class="form-group name1 col-md-6">
                             <label class="formText">{{vm.vari[0].NEW_REMAINING_ROOM_MINUTES}}</label>
-                            <input type="text" class="form-control" style="width:80%">
+                            <span class="required">*</span>
+                            <input id="newRoomMinutes" type="number" class="form-control"
+                                   ng-model="vm.domain.newRemainingRoomMinutes"
+                                   style="width:80%">
                         </div>
                     </div>
                     <div class="row">
@@ -141,12 +160,13 @@
                             <div class="row mt50">
                                 <div class="col-md-12">
                                     <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].COMMENTS}}">{{vm.vari[0].REQUALIFICATION_COMMENTS}}</label>
-                                    <div id="inventoryMasterMemo" ng-model="vm.memoText" ng-change="vm.memoEdit()"
+                                    <div id="inventoryMasterMemo" ng-model="vm.domain.requalificationCommentText"
+                                         ng-change="vm.requalificationMemoEdit()"
                                          contenteditable="true"
                                          class="form-control input-md"
                                          style="overflow:auto;resize:both;height:300px;"></div>
-                                    <attachmentbar class="dropup" settings="vm.inventoryMasterAttachSettings"
-                                                   save-parent="vm.saveInventoryMasterAttachments(attachmentGrp)"></attachmentbar>
+                                    <attachmentbar class="dropup" settings="vm.requalificationAttachSettings"
+                                                   save-parent="vm.saveRequalificationAttachments(attachmentGrp)"></attachmentbar>
                                 </div>
                             </div>
                         </fieldset>
@@ -215,4 +235,5 @@
         </div>
     </div>
 </div>
-</div>
+
+<tiploginidfindform lang="vm.vari[0]" pagescope="vm"></tiploginidfindform>
