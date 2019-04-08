@@ -1,4 +1,4 @@
-// LINT_TAG EACC8E7A49128158446A8C971792B18ABA286837CC7CD403CABBF71954DE0ED2
+// LINT_TAG 849C36BD3675357E455DFC4087D0B8703F9B18D2A6C6DB4CE82B317AF03D58F0
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -17,6 +17,10 @@ class GtProcessController extends ComponentController {
         this.vari = this.dataService.returnLanguage();
         this.userData = this.dataService.getUser().getUserData();
         $log.info("userData: ", this.userData);
+        this.calibrationTypeList = [
+            { "id": 'I', "name": lang.INSPECTION_CALIBRATION },
+            { "id": 'N', "name": lang.NEW_ARTICLE },
+        ]
 
         this.activate();
     }
@@ -43,8 +47,46 @@ class GtProcessController extends ComponentController {
             })
     }
 
+    canInitiate() {
+        return (this.domain && this.domain.gtSelectRow && this.domain.gtSelectRow.toolNum && this.domain.gtSelectRow.inspStatus == 'W')
+    }
 
+    initiate() {
+        this.assetNumber = this.domain.gtSelectRow.toolNum;
+        this.dynamicPrefixType = this.calibrationTypeList.find(x => x.id === 'I');
+        angular.element('#initModal').modal('show');
+    }
 
+    initOkClick() {
+        angular.element('#initModal').modal('hide');
+        let params = {
+            isInit : true,
+            processInit: {
+                toolsType : this.dynamicPrefixType,
+                temperature: this.temperature,
+                humidity: this.humidity,
+                assetNumber: this.assetNumber
+            }
+        }
+        this.dataService.saveUpdateGtProcess(params).then( data => {
+            data = data.data;
+            if (data.message) {
+                this.warningMessage = this.getVariMessage(data.message);
+                angular.element('#gtWarn').modal('show');
+            } else {
+                this.domain.toolCriteria = data.data.toolCriteria;
+                this.navigateToState('app.gtprocess.gtprocesstoolcriteria');
+            }
+        });
+    }
+
+    navigateToState(stateName, params, reloadPage) {
+        if (reloadPage) {
+            this.$state.go(stateName, params, { "reload": stateName });
+        } else {
+            this.$state.go(stateName, params);
+        }
+    }
 
 }
 

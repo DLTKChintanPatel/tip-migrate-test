@@ -1,4 +1,4 @@
-// LINT_TAG 37614592317D45D01FC15DDCEDE56E32E2B40C7C7AB5B6A24B50BCA20E136F31
+// LINT_TAG 4CAA19859026243745F0D71A8F9EA04E6B22E639EB06A4B738397D1401E386C3
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -5964,6 +5964,10 @@ class DataService {
 
     saveAndUpdareGtStdUsed(params) {
         return this.doPut('gt/saveAndUpdareGtStdUsed', params);
+    }
+
+    saveUpdateGtProcess(params) {
+        return this.doPut('gt/saveUpdateGtProcess', params);
     }
 
     massUpdateGtMaster(params) {
