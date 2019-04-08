@@ -1,4 +1,4 @@
-// LINT_TAG 8662C87EADAF067F9741ACDF3F41604F69D5A7F0A2D54CF4C38FEDEACFD611EF
+// LINT_TAG 9212EA27C1902D1CE444223CB7B73BFACD538420E2608110F33868D0826D7525
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -6,27 +6,10 @@
  */
 package com.tiptech.tipqaweb.controller;
 
-import com.tiptech.tipqadatamodel.dto.BaseDTO;
-import com.tiptech.tipqadatamodel.dto.QueryRequestDTO;
-import com.tiptech.tipqadatamodel.dto.TCMInventoryDeleteOrReactivateRequestDTO;
-import com.tiptech.tipqadatamodel.dto.TCMInventoryGetMaxContainerDTO;
-import com.tiptech.tipqadatamodel.dto.TCMInventoryListResponseDTO;
-import com.tiptech.tipqadatamodel.dto.TCMInventoryPartDataDTO;
-import com.tiptech.tipqadatamodel.dto.TCMInventoryPartResponseDTO;
-import com.tiptech.tipqadatamodel.dto.TCMInventoryPoValidationDTO;
-import com.tiptech.tipqadatamodel.dto.TCMInventorySaveOrUpdateRequestDTO;
-import com.tiptech.tipqadatamodel.dto.TCMInventorySaveOrUpdateResponseDTO;
-import com.tiptech.tipqadatamodel.dto.TCMInventoryValidatePoResponseDTO;
+import com.tiptech.tipqadatamodel.dto.*;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
-import com.tiptech.tipqaservices.dto.AddMaterialAllocationToGridRequestDTO;
-import com.tiptech.tipqaservices.dto.AddMaterialAllocationToGridResponseDTO;
-import com.tiptech.tipqaservices.dto.DeleteMaterialAllocationRequestDTO;
-import com.tiptech.tipqaservices.dto.GetMaterialAllocationListRequestDTO;
-import com.tiptech.tipqaservices.dto.GetMaterialAllocationListResponseDTO;
-import com.tiptech.tipqaservices.dto.SaveMaterialAllocationRequestDTO;
+import com.tiptech.tipqaservices.dto.*;
 import com.tiptech.tipqaservices.service.TCMInventoryMasterService;
-import static com.tiptech.tipqaweb.controller.CaTypeController.logger;
-import static com.tiptech.tipqaweb.controller.DMCategoryController.logger;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -195,6 +178,21 @@ public class TCMInventoryMasterController {
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }
         
+        return response;
+    }
+    
+    @RequestMapping(value = "tcm/requalification", method = RequestMethod.PUT)
+    public BaseDTO requalifyInventory(@RequestBody TcmRequalificationRequestDTO request) throws Throwable {
+        BaseDTO response = new BaseDTO();
+        try {
+            if(request != null && request.validate()) {
+                tcmInventoryMasterService.requalifyInventory(request);
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
         return response;
     }
 }

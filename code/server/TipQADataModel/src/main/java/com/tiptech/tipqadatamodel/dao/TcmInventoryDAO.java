@@ -1,38 +1,33 @@
-// LINT_TAG B7FF388526DC02061058E1ABDDC397413EA717C83512AC6B03D41C3791FF0E7
+// LINT_TAG AC6390B30BB36E622F2A74CB91D31FAA77C0F3D9D651B07DD1AE9A53EF023D72
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.ImMaterialAllocation;
 import com.tiptech.tipqadatamodel.domain.TcmInventory;
-import com.tiptech.tipqadatamodel.dto.BaseDTO;
-import com.tiptech.tipqadatamodel.dto.MaterialAllocationDTO;
-import com.tiptech.tipqadatamodel.dto.QueryOptionsDTO;
-import com.tiptech.tipqadatamodel.dto.SelectDTO;
-import com.tiptech.tipqadatamodel.dto.TCMInventoryPartDataDTO;
-import com.tiptech.tipqadatamodel.dto.TCMInventoryPartResponseDTO;
-import com.tiptech.tipqadatamodel.dto.TCMInventoryPoValidationDTO;
+import com.tiptech.tipqadatamodel.dto.*;
+import com.tiptech.tipqadatamodel.util.EnumTypes;
+import org.apache.commons.lang.StringUtils;
+import org.hibernate.Criteria;
+import org.hibernate.Session;
 import org.hibernate.SessionFactory;
+import org.hibernate.Transaction;
+import org.hibernate.criterion.Restrictions;
+import org.hibernate.query.NativeQuery;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
-import com.tiptech.tipqadatamodel.dto.TCMInventoryRecordDTO;
-import com.tiptech.tipqadatamodel.util.EnumTypes;
+
+import javax.persistence.criteria.CriteriaBuilder;
+import javax.persistence.criteria.CriteriaQuery;
+import javax.persistence.criteria.Predicate;
+import javax.persistence.criteria.Root;
 import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
 import java.util.Map;
-import static java.util.Objects.isNull;
 import java.util.stream.Collectors;
-import javax.persistence.criteria.CriteriaBuilder;
-import javax.persistence.criteria.CriteriaQuery;
-import javax.persistence.criteria.Predicate;
-import javax.persistence.criteria.Root;
-import org.apache.commons.lang.StringUtils;
-import org.hibernate.Criteria;
-import org.hibernate.Session;
-import org.hibernate.Transaction;
-import org.hibernate.criterion.Restrictions;
-import org.hibernate.query.NativeQuery;
+
+import static java.util.Objects.isNull;
 
 /*
  * To change this license header, choose License Headers in Project Properties.
@@ -93,7 +88,8 @@ public class TcmInventoryDAO extends BaseDAO{
         sql.append("    TCM_INVENTORY.REMAINING_ROOM_MINUTES, \n");
         sql.append("    G_ITEM_MASTER_EXT.SHELF_LIFE_WARNING_DAYS, \n");
         sql.append("    G_ITEM_MASTER_EXT.ROOM_LIFE_MINUTES, \n");
-        sql.append("    G_ITEM_MASTER_EXT.ROOM_LIFE_WARNING_MINUTES \n");
+        sql.append("    G_ITEM_MASTER_EXT.ROOM_LIFE_WARNING_MINUTES, \n");
+        sql.append("    TCM_INVENTORY.ATTACHMENT_GRP \n");
         
         for(SelectDTO s : selects) {
             sql.append(", \n");
@@ -205,6 +201,9 @@ public class TcmInventoryDAO extends BaseDAO{
             }
             if(item[39] != null) {
                 inventory.setRoomLifeWarningMinutes(((BigDecimal) item[39]).longValue());
+            }
+            if(item[40] != null) {
+                inventory.setAttachmentGrp(((BigDecimal) item[40]).longValue());
             }
             results.add(inventory);
         }
@@ -421,13 +420,13 @@ public class TcmInventoryDAO extends BaseDAO{
         sql.append("       IM_MATERIAL_ALLOCATION.WHO_MODIFIED, ");
         sql.append("       IM_MATERIAL_ALLOCATION.DATE_MODIFIED, ");
         sql.append("       IM_MATERIAL_ALLOCATION.BUSINESS_UNIT, ");
-        sql.append("       TCM_INVENTORY.INVENTORY_STATUS, ");
+        sql.append("       TCM_INV_STAT.[STATUS], ");
         sql.append("       TCM_INVENTORY.LOT_CODE, ");
         sql.append("       TCM_INVENTORY.CONTAINER, ");
         sql.append("       TCM_INVENTORY.SHELF_LIFE_EXPIRATION_DATE, ");
         sql.append("       TCM_INVENTORY.REMAINING_ROOM_MINUTES, ");
         sql.append("       G_WORK_ORDERS.PART_NUMBER, ");
-        sql.append("       G_ITEM_MASTER_EXT.SHELF_LIFE_WARNING_DAYS ");
+        sql.append("       G_ITEM_MASTER_EXT.SHELF_LIFE_WARNING_DAYS, ");
         sql.append("       TCM_TRANSACTION.PRE_RELEASE_NUMBER, ");
         sql.append("       TCM_TRANSACTION.ROOM_TEMPERATURE_EXPIRATION_DATE ");
         sql.append("       FROM   IM_MATERIAL_ALLOCATION IM_MATERIAL_ALLOCATION ");
@@ -443,6 +442,9 @@ public class TcmInventoryDAO extends BaseDAO{
         sql.append("       LEFT JOIN TCM_TRANSACTION TCM_TRANSACTION ");
         sql.append("       ON (TCM_TRANSACTION.INVENTORY_ITEM_NUMBER = IM_MATERIAL_ALLOCATION.INVENTORY_ITEM_NUMBER ");
         sql.append("       AND TCM_TRANSACTION.BUSINESS_UNIT = IM_MATERIAL_ALLOCATION.BUSINESS_UNIT) ");
+        sql.append("       LEFT JOIN TCM_INV_STAT TCM_INV_STAT ");
+        sql.append("       ON (TCM_INV_STAT.INVENTORY_STATUS = TCM_INVENTORY.INVENTORY_STATUS ");
+        sql.append("       AND TCM_INV_STAT.BUSINESS_UNIT = TCM_INVENTORY.BUSINESS_UNIT) ");
         sql.append("       WHERE IM_MATERIAL_ALLOCATION.WORK_ORDER = :workOrder AND IM_MATERIAL_ALLOCATION.BUSINESS_UNIT = :businessUnit ");
 
         Session session = sessionFactory.getCurrentSession();

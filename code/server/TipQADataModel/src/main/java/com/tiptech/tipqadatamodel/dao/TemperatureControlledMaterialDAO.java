@@ -1,11 +1,9 @@
-// LINT_TAG 4496FF9E18AC6AC7E795CA12BC801C21D01F08C14D7C3CBB85BE26F81BDB6C4B
+// LINT_TAG E2F1F47622E02D69A6AB5CFC386D59D3AB939D3A5249D4E7799E5BA244A0DCB5
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.ImSetup;
 import com.tiptech.tipqadatamodel.domain.TCMInventoryStatus;
 import com.tiptech.tipqadatamodel.dto.IMInventoryTransactionRecordDTO;
-import java.util.ArrayList;
-import java.util.List;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.hibernate.Session;
@@ -15,6 +13,9 @@ import org.hibernate.type.StandardBasicTypes;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
+
+import java.util.ArrayList;
+import java.util.List;
 
 @Repository(value = "TemperatureControlledMaterialDAO")
 @Transactional
@@ -97,7 +98,7 @@ public class TemperatureControlledMaterialDAO extends BaseDAO {
     public TCMInventoryStatus getInventoryStatus(String inventoryStatus, List<String> buList) {
         List<QueryCondition> conditions = new ArrayList<>();
         conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", buList));
-        conditions.add(new QueryCondition(ConditionType.EQ, "inventoryStatus", inventoryStatus));
+        conditions.add(new QueryCondition(ConditionType.EQ, "title", inventoryStatus));
         return querySingle(TCMInventoryStatus.class, conditions);
     }
 

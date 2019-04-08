@@ -1,4 +1,4 @@
-// LINT_TAG B7E24260368802605BF8CCF7EFEC20CCD979315FC1FA71E99CD45A40F4E278B0
+// LINT_TAG 83CC9304F8814284A6E587B9347893F89B5C73276B6CE29D79D028D5FD29F2A5
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -11,6 +11,7 @@ import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
 import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
 import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
+
 import java.util.Date;
 
 /**
@@ -68,6 +69,7 @@ public class TCMInventoryRecordDTO extends BaseDTO {
     private long shelfLifeWarningDays;
     private long roomLifeMinutes;
     private long roomLifeWarningMinutes;
+    private Long attachmentGrp;
     
     public TCMInventoryRecordDTO() {
     }
@@ -432,5 +434,13 @@ public class TCMInventoryRecordDTO extends BaseDTO {
 
     public void setRoomLifeWarningMinutes(long roomLifeWarningMinutes) {
         this.roomLifeWarningMinutes = roomLifeWarningMinutes;
+    }
+
+    public Long getAttachmentGrp() {
+        return attachmentGrp;
+    }
+
+    public void setAttachmentGrp(Long attachmentGrp) {
+        this.attachmentGrp = attachmentGrp;
     }
 }
