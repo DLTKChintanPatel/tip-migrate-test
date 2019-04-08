@@ -90,7 +90,7 @@ public class NotificationService {
     public GNotificationCreateUpdateResponseDTO createOrUpdateNotification( GNotificationCreateUpdateRequestDTO request ) throws SQLException, Exception {
         GNotificationCreateUpdateResponseDTO response = new GNotificationCreateUpdateResponseDTO();
         
-        //Create update G_NOTIFICATION table
+        //Create updateRelation G_NOTIFICATION table
         GNotification gNotification = null;
         if( request.isIsCreating() ) {
             gNotification = new GNotification();

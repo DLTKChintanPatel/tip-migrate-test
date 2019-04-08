@@ -28,6 +28,8 @@ public class TCMWORelationChildDTO {
     private Date scheduledDate;
     @JsonProperty(value = "dateScheduled")
     private Date releaseDate;
+    @JsonProperty(value = "rStatus")
+    private String active;
 
     public TCMWORelationChildDTO(GWorkOrdersWithPartDescription workOrder) {
         setChildId(workOrder.getGWorkOrdersPk());

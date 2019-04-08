@@ -5,6 +5,7 @@ import com.tiptech.tipqadatamodel.dao.GWorkOrdersWithPartDescription;
 import com.tiptech.tipqadatamodel.dao.TCMWORelationDAO;
 import com.tiptech.tipqadatamodel.domain.GWorkOrders;
 import com.tiptech.tipqadatamodel.domain.TCMWORelation;
+import com.tiptech.tipqadatamodel.dto.TCMWOPatchRequestDTO;
 import com.tiptech.tipqadatamodel.dto.TCMWORelationChildDTO;
 import com.tiptech.tipqadatamodel.dto.TCMWORelationDTO;
 import com.tiptech.tipqaservices.error.Conflict;
@@ -86,4 +87,62 @@ public class TCMWORelationsService {
         result.setChild(childWorkOrder);
         return result;
     }
+
+    public void patchRelations(List<TCMWOPatchRequestDTO> patch) {
+        patch.stream()
+                .filter(it -> "C".equals(it.getMeta().getIntent()))
+                .map(this::mapToEntity)
+                .forEach(relationDAO::createRelation);
+
+        patch.stream()
+                .filter(it -> "U".equals(it.getMeta().getIntent()))
+                .map(this::mapToEntity)
+                .map(this::fetchId)
+                .forEach(relationDAO::updateRelation);
+
+        patch.stream()
+                .filter(it -> "D".equals(it.getMeta().getIntent()))
+                .map(this::mapToEntity)
+                .map(this::fetchId)
+                .map(this::deactivateRelation)
+                .forEach(relationDAO::updateRelation);
+    }
+
+    private TCMWORelation mapToEntity(TCMWOPatchRequestDTO c) {
+        TCMWORelation e = new TCMWORelation();
+        e.setBusinessUnit(userInfo.getBusinessUnit());
+        e.setParentId(c.getParentId());
+        e.setParentName(c.getParentName());
+        e.setChildId(c.getChildId());
+        e.setChildName(c.getChildName());
+        e.setPartNumber(c.getPartNumber());
+        e.setDescription(c.getDescription());
+        e.setQuantity(c.getQuantity().longValue());
+        e.setScheduledDate(c.getScheduledDate());
+        e.setReleaseDate(c.getReleaseDate());
+        e.setActive("A".equals(c.getActive()));
+
+        return e;
+    }
+
+    private TCMWORelation fetchId(TCMWORelation c) {
+        if (0 < c.getId()) {
+            return c;
+        }
+
+        TCMWORelation e = relationDAO.getRelation(c.getParentName(), c.getChildName(), c.isActive(), getBusinessUnits());
+        if (Objects.isNull(e)) {
+            throw new ResourceNotFound("The target relation does not exist");
+        }
+
+        c.setId(e.getId());
+        return c;
+    }
+
+    private TCMWORelation deactivateRelation(TCMWORelation c) {
+        c.setActive(false);
+        return c;
+    }
+
+
 }

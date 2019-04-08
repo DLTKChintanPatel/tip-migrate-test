@@ -99,11 +99,11 @@ public class GridLayoutService {
         String configName = request.getConfigName();
         String ldata = request.getLdata();
         List<String> securityGroups = request.getSecurityGroups();
-        //If private grid then just update G_USER_SETTINGS
+        //If private grid then just updateRelation G_USER_SETTINGS
         boolean success = gridLayoutDAO.updateGUserSettings(loginId, screenName, configName, ldata, request.getIsPublic());
         GridConfigUpdateResponseDTO response = new GridConfigUpdateResponseDTO();
         
-        //If public grid then update G_USER_SETTINGS_TO_SECURITY
+        //If public grid then updateRelation G_USER_SETTINGS_TO_SECURITY
         if(success){
             GUserSettings gUserSettings = gridLayoutDAO.getGUserSettings(loginId, screenName, configName);
                         

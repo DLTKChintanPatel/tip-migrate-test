@@ -566,7 +566,7 @@ public class AttachmentsDAO extends BaseDAO {
                     responseDTO = modifyAttachment(aRequest, critTableName, attachGrp);
                     if (responseDTO.getAtSn() != 0) {
                         sql.setLength(0);
-                        sql.append("update ");
+                        sql.append("updateRelation ");
                         sql.append(relTableName);
                         sql.append(" set AT_REV =:NEWREV where (AT_SN = :AT_SN) ");
                         sql.append(" and (AT_REV = :AT_REV) and (ATTACHMENT_GRP = :ATTACHMENT_GRP)");

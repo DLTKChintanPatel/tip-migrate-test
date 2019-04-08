@@ -113,7 +113,7 @@ public class SchedulerService {
         try {
             request.setrStatus("P"); // mark as in process so no other App server tries to run it while it's being worked on
             response = gDashboardConfigWebDAO.saveOrUpdate(request);
-            request.setrStatus("A"); // now mark as Active so update outside try/catch will reset even if it errors
+            request.setrStatus("A"); // now mark as Active so updateRelation outside try/catch will reset even if it errors
 
             executeQuery(request.getgDashboardConfigWebPk());
             eMsg = "processJob: saveOrUpdate ItemId " + request.getItemId();

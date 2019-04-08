@@ -190,7 +190,7 @@ public class TestInspectSaveService {
         
         //if not a re-inspection or
         // a re-inspection and not an NC linked sn-test inpection exists (any record with ncn > 0 in sn_trans_hist)
-        // NC will be the owner and will update the qty in WO Operation
+        // NC will be the owner and will updateRelation the qty in WO Operation
         requestDTO.setRetestInsp(snProcDTO.getReinspect());
         boolean updateQty = (requestDTO.isIsPass() && !requestDTO.getRetestInsp())
                 || (!requestDTO.isIsPass() && requestDTO.getRetestInsp())

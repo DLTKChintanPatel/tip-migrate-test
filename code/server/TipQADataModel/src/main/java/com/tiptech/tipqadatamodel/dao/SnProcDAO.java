@@ -962,8 +962,8 @@ public class SnProcDAO extends BaseDAO {
             SnProcRequestDTO snProcRequest = new SnProcRequestDTO();
             snProcRequest.setBusinessUnit( businessUnit );
             // Passed in partNumber may not be the same as serialAssign part number
-            //  When updating gSerialAssign, we want to get the old record & update it with new part number
-            //  For snTransCurr, we want to find using the new part number. If record exists then update, else write a new one
+            //  When updating gSerialAssign, we want to get the old record & updateRelation it with new part number
+            //  For snTransCurr, we want to find using the new part number. If record exists then updateRelation, else write a new one
             snProcRequest.setPartNumber( partNumber );
 
             for ( GSerialAssign gSerialAssign : request ) {

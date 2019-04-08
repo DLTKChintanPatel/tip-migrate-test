@@ -30,7 +30,7 @@ import org.apache.logging.log4j.Logger;
  * Check for expiration
  * If expired, check for overdue ( greater than 30 days)
  * Check module(?) License
- * Calculate and update if delay needed
+ * Calculate and updateRelation if delay needed
  * Not a singleton
  */
 

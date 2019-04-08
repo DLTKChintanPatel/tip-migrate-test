@@ -100,7 +100,7 @@ public class AttachmentsService {
         String newFileName = "Rev" + docRev + fileName;
         AttachmentResponseDTO response = attachmentsDAO.getDMDocumentFile(dmsn, businessUnit, useDmDocument);
         
-        //TODO lgh: we also need to update DM_NOTIFICATIONS?
+        //TODO lgh: we also need to updateRelation DM_NOTIFICATIONS?
         
         response.setFilename(newFileName);
         return response;

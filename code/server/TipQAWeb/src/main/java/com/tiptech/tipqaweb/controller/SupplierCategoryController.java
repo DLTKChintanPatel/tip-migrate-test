@@ -96,7 +96,7 @@ public class SupplierCategoryController {
     }
 
     /**
-     * This will be used to create as well as update Supplier Category.
+     * This will be used to create as well as updateRelation Supplier Category.
      *
      */
     @RequestMapping(value = "/configuration/suppliercategory/update", method = RequestMethod.PUT)

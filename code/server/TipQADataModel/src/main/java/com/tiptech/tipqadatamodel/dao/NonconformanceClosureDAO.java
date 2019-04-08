@@ -213,7 +213,7 @@ public class NonconformanceClosureDAO extends BaseDAO{
                 /** 
                  * NOTE : If the audit trail record commit fails, we are not panicking and throwing an exception
                  * or changing the return value to false. This is due to the way we have architected the legacy product  - We do our
-                 * best to update Audit Trail record and if the update fails, we move on.
+                 * best to updateRelation Audit Trail record and if the updateRelation fails, we move on.
                  */
                 commitChanges(auditTrailRecord);
             }

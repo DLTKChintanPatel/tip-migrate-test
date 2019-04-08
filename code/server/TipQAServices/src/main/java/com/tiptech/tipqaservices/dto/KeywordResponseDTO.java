@@ -19,7 +19,7 @@ public class KeywordResponseDTO extends BaseDTO {
     //For Query
     private List<GKeyword> gKeywordList;
 
-    //For update
+    //For updateRelation
     private GKeyword gKeyword;
 
     public KeywordResponseDTO() {

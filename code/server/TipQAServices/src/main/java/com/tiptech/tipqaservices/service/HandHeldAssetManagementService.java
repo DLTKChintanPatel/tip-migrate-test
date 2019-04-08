@@ -296,7 +296,7 @@ public class HandHeldAssetManagementService {
         HandHeldToolUsageUpdateWOResponseDTO toolUsageUpdateWO = new HandHeldToolUsageUpdateWOResponseDTO();
         List<RecordToolUsageRequestDTO> toolUsageInfoReqObj = new ArrayList<>();
         AssetUsageSaveRequestListDTO assetUsageSaveRequestList = new AssetUsageSaveRequestListDTO();
-        logger.debug("Request received to update Usage WO is : "+req);
+        logger.debug("Request received to updateRelation Usage WO is : "+req);
         
         UserLoginRequestDTO loginRequestObj = new UserLoginRequestDTO();
         loginRequestObj.setLoginId(req.getLoginId());
@@ -363,7 +363,7 @@ public class HandHeldAssetManagementService {
         AssetSaveResponseDTO assetSaveResponseObj = new AssetSaveResponseDTO();
         List<RecordToolUsageRequestDTO> toolUsageInfoReqObj = new ArrayList<>();
         AssetUsageSaveRequestListDTO assetUsageSaveRequestList = new AssetUsageSaveRequestListDTO();
-        logger.debug("Request received to update Usage IP is : "+req);
+        logger.debug("Request received to updateRelation Usage IP is : "+req);
         
         UserLoginRequestDTO loginRequestObj = new UserLoginRequestDTO();
         loginRequestObj.setLoginId(req.getLoginId());

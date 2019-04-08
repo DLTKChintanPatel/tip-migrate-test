@@ -2850,7 +2850,7 @@ public class InspectionService {
                     long numResultSn = inspectionDAO.saveIpNumResult( ipNumResult );
                     inspectionSaveCritDTO.setNumResultSn( numResultSn );
                 }
-                //update current operation
+                //updateRelation current operation
                 if ( !isNull(req.isIsUpdatingOperation() ) || req.isIsUpdatingOperation() == true ) {
                     ipRecord.setCurrentOperation( inspectionSaveCritDTO.getCritCode() );
                     ipRecord.setCurrentOperDesc( inspectionSaveCritDTO.getCritDesc() );
@@ -4279,7 +4279,7 @@ public class InspectionService {
         //save ip history
         inspectionDAO.saveOrUpdate(ipRecAudit);
         
-        //update process codes 
+        //updateRelation process codes
         for(IpRecordToProcDTO recToProcDTO : req.getProcessCodeRel()){
             IpRecordToProc recToProc = new IpRecordToProc();
             //new or updated row 

@@ -32,10 +32,10 @@ public class NCLetterDTO {
     private Long ncLineClsPk;
     private Long lineNumber;
     private List<String> serialNumbers;
-    private Long nclineMtsn;//Added NCLetter query update.
-    private Long nclineAttachmentGrp;//Added NCLetter query update.
-    private Long nclinedAttachmentGroup;//Added NCLetter query update.
-    private String childStatus;//Added NCLetter query update.
+    private Long nclineMtsn;//Added NCLetter query updateRelation.
+    private Long nclineAttachmentGrp;//Added NCLetter query updateRelation.
+    private Long nclinedAttachmentGroup;//Added NCLetter query updateRelation.
+    private String childStatus;//Added NCLetter query updateRelation.
     private Long revision;  //JPC 4/6/16 nc letter revision. 
 
     public NCLetterDTO(Object[] queryResult){
@@ -77,12 +77,12 @@ public class NCLetterDTO {
             this.lineNumber = ((BigDecimal)queryResult[24]).longValue();
         this.serialNumbers = null;//Is filled in later.
         if (queryResult[25] != null)
-            this.nclineMtsn = ((BigDecimal)queryResult[25]).longValue();//Added NCLetter query update.
+            this.nclineMtsn = ((BigDecimal)queryResult[25]).longValue();//Added NCLetter query updateRelation.
         if (queryResult[26] != null)
-            this.nclineAttachmentGrp = ((BigDecimal)queryResult[26]).longValue();//Added NCLetter query update.
+            this.nclineAttachmentGrp = ((BigDecimal)queryResult[26]).longValue();//Added NCLetter query updateRelation.
         if (queryResult[27] != null)
-            this.nclinedAttachmentGroup = ((BigDecimal)queryResult[27]).longValue();//Added NCLetter query update.
-        this.childStatus = (String)queryResult[28];//Added NCLetter query update.
+            this.nclinedAttachmentGroup = ((BigDecimal)queryResult[27]).longValue();//Added NCLetter query updateRelation.
+        this.childStatus = (String)queryResult[28];//Added NCLetter query updateRelation.
         if (queryResult[29] != null)
             this.revision = ((BigDecimal)queryResult[29]).longValue();   //JPC 4/6/16 
     }

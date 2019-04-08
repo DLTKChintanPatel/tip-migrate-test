@@ -1,11 +1,7 @@
 package com.tiptech.tipqaweb.controller;
 
 import com.tiptech.tipqadatamodel.aspect.Loggable;
-import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
-import com.tiptech.tipqadatamodel.dto.ResponseDTO;
-import com.tiptech.tipqadatamodel.dto.TCMWOChildRequestDTO;
-import com.tiptech.tipqadatamodel.dto.TCMWORelationChildDTO;
-import com.tiptech.tipqadatamodel.dto.TCMWOValidateRequestDTO;
+import com.tiptech.tipqadatamodel.dto.*;
 import com.tiptech.tipqaservices.error.ResourceNotFound;
 import com.tiptech.tipqaservices.service.TCMWORelationsService;
 import org.slf4j.Logger;
@@ -18,6 +14,7 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.ResponseBody;
 
+import java.util.List;
 import java.util.Objects;
 
 
@@ -86,7 +83,14 @@ public class TCMWORelationController {
     }
 
     @PutMapping("patchRelations")
-    public ResponseEntity patchRelations(@RequestBody TCMWOValidateRequestDTO request) {
-        return null;
+    public ResponseEntity patchRelations(@RequestBody List<TCMWOPatchRequestDTO> request) {
+        try {
+            service.patchRelations(request);
+            return ResponseEntity.status(200).body(null);
+        } catch (Error e) {
+            logger.error(e.getMessage(), e);
+            return ResponseEntity.status(200)
+                    .body(new ResponseDTO(e));
+        }
     }
 }

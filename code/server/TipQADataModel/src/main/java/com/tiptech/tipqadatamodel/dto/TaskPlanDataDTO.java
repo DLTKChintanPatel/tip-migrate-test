@@ -16,7 +16,7 @@ public class TaskPlanDataDTO extends BaseDTO{
     private String taskDesc;
     private String ncLetter;
     private String taskComplete;
-    private String completedBy;//Added with update.
+    private String completedBy;//Added with updateRelation.
     private String inspectComplete;
     private String assignTo;
     @JsonSerialize(using=JsonDateSerializer.class)
@@ -42,8 +42,8 @@ public class TaskPlanDataDTO extends BaseDTO{
     private String isResultTextRevised;
     private String preventPriorTaskEditSeq;
     private String taskPlanType;
-    private String disposition;//Added with update.
-    private String disLongDesc;//Added with update.
+    private String disposition;//Added with updateRelation.
+    private String disLongDesc;//Added with updateRelation.
     private Long ncTaskPlanPk;
     private Long tpsn;
     private Long ncsn;
@@ -79,7 +79,7 @@ public class TaskPlanDataDTO extends BaseDTO{
         this.taskDesc = (String)queryResult[2];
         this.ncLetter = (String)queryResult[3];
         this.taskComplete = (String)queryResult[4];
-        this.completedBy = (String)queryResult[5];//Added with update.
+        this.completedBy = (String)queryResult[5];//Added with updateRelation.
         this.inspectComplete = (String)queryResult[6];
         this.assignTo = (String)queryResult[7];
         this.dateActionDue = (Timestamp)queryResult[8];
@@ -101,8 +101,8 @@ public class TaskPlanDataDTO extends BaseDTO{
         this.isResultTextRevised = (String)queryResult[19];
         this.preventPriorTaskEditSeq = (String)queryResult[20];
         this.taskPlanType = (String)queryResult[21];
-        this.disposition = (String)queryResult[22];//Added with update.
-        this.disLongDesc = (String)queryResult[23];//Added with update.
+        this.disposition = (String)queryResult[22];//Added with updateRelation.
+        this.disLongDesc = (String)queryResult[23];//Added with updateRelation.
 
         if (queryResult[24] != null)
             this.tpsn = ((BigDecimal)queryResult[24]).longValueExact();

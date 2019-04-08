@@ -477,7 +477,7 @@ public class QueryDAO {
             session.save( newq );
             return newq;
         } else {
-            // update existing query
+            // updateRelation existing query
             //Criteria cr = session.createCriteria( QSavedQuery.class );
             //cr.add( Restrictions.eq( "id", id ) );
             //cr.add( Restrictions.eq( "ownerId", login ) );

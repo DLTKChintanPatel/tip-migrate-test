@@ -425,7 +425,7 @@ public class SupplierCategoryService {
          
         
         if(response.getMessage() == null && request.getUseInSkipLot().equals("T") && (request.getSkipLotRequiredRating() == null || request.getSkipLotRequiredRating() < 0 || request.getSkipLotRequiredRating() > 100 || request.getSkipLotUseRating() == null || request.getSkipFrequency() == 0 || request.getSkipFrequency() < 0)){
-            //Do not prevent supplier category update if skip lot parameters are incomplete
+            //Do not prevent supplier category updateRelation if skip lot parameters are incomplete
             response.setMessage("INVALID_SKIP_LOT_PARAMS");
             response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO); 
         }

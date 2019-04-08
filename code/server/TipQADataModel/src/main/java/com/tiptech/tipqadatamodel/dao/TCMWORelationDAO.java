@@ -120,6 +120,16 @@ public class TCMWORelationDAO {
         return getSingleOrNull(q);
     }
 
+    public TCMWORelation createRelation(TCMWORelation e) {
+        getSession().save(e);
+        return e;
+    }
+
+    public TCMWORelation updateRelation(TCMWORelation e) {
+        getSession().update(e);
+        return e;
+    }
+
     <T> T getSingleOrNull(Query<T> query) {
         try {
             return query.getSingleResult();

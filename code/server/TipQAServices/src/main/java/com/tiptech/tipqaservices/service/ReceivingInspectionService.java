@@ -1671,7 +1671,7 @@ public class ReceivingInspectionService {
                 }
             }
 
-            // update and save the values passed in
+            // updateRelation and save the values passed in
             if(StringUtils.isNotEmpty(req.getPartRevision()) && !StringUtils.equals(riRecord.getPartRevision(), req.getPartRevision())) {
                 riRecord.setPartRevision(req.getPartRevision());
             }
@@ -4668,7 +4668,7 @@ public class ReceivingInspectionService {
             return response;
         }
         
-        // update riTransact(s)
+        // updateRelation riTransact(s)
         
         List<RiTransact> tlist = req.getTransactList();
         if(tlist != null && !tlist.isEmpty()) {
@@ -4697,7 +4697,7 @@ public class ReceivingInspectionService {
         
         riRecord.setLotResultMtsn(mtsn);
         
-        // update riRecord
+        // updateRelation riRecord
         riRecord.setInspStatus("C");
         riRecord.setIitype("S");
         Long attachGrp = (req.getAttachmentGrp() != null ? req.getAttachmentGrp() : 0);
@@ -4709,7 +4709,7 @@ public class ReceivingInspectionService {
         receivingDAO.saveRiRecord(session, riRecord);
         response.setRiRecord(riRecord);
         
-        // update riMaster
+        // updateRelation riMaster
         riMaster.setLotsSkipped(riMaster.getLotsSkipped() + 1);
         riMaster.setLastSkipDate(dateUtils.getCurrentDBDate());
         riMaster.setLastSkipSn(riRecord.getRisn());

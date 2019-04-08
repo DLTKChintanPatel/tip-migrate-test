@@ -57,7 +57,7 @@ public class InspectionUtilService {
                 || StringHelper.isNullorEmpty(operationCode)
                 || stepOrder == 0
                 || subStepOrder == 0) {
-            logger.debug("Unable to update WO And WOOperationStep records due to insufficient inputs.");
+            logger.debug("Unable to updateRelation WO And WOOperationStep records due to insufficient inputs.");
             return;
         }
 
@@ -140,7 +140,7 @@ public class InspectionUtilService {
                 || StringHelper.isNullorEmpty(operationCode)
                 || stepOrder == 0
                 || subStepOrder == 0) {
-            logger.debug("Unable to update WO And WOOperationStep records due to insufficient inputs.");
+            logger.debug("Unable to updateRelation WO And WOOperationStep records due to insufficient inputs.");
             return;
         }
 

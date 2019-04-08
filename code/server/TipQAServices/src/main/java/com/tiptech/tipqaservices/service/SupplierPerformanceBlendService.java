@@ -594,7 +594,7 @@ public class SupplierPerformanceBlendService {
         String calcByActiveOrCalendar = srSetup.getCalcActiveOrCal();
 
         /* Need a deep copy of each Result object to the blended object so
-            we don't update the actual values (ie CcRate, NcRate, etc */
+            we don't updateRelation the actual values (ie CcRate, NcRate, etc */
         SpRIDelivery blendRiDelivery = resultRiDelivery.clone();
         SpRIQuality blendRiQuality = resultRiQuality.clone();
         SpPoDelivery blendPoDelivery = resultPoDelivery.clone();

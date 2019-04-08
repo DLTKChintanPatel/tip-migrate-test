@@ -228,7 +228,7 @@ public class BusinessUnitDAO extends BaseDAO {
 //        Session session = sessionFactory.getCurrentSession();
 //        StringBuilder sb = new StringBuilder(200);
 //
-//        sb.append("update AcIds");
+//        sb.append("updateRelation AcIds");
 //        sb.append(" set lastLoggedInDate=:lastLoggedInDate, failedLogins=:failedLogins ");
 //        sb.append(" where loginid=:loginid");
 //

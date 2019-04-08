@@ -606,7 +606,7 @@ public class ShopFloorService {
                         specificInstructionToSave.setSpecInstOrder(oldSpecInstruction.getSpecInstOrder() + 1L);
                     }
                 } else {
-                    response.setMessage("No SnSpecInstructions found to update");
+                    response.setMessage("No SnSpecInstructions found to updateRelation");
                     return response;
                 }
             } else {
@@ -795,7 +795,7 @@ public class ShopFloorService {
         //        List<AcSecurityGroup> securityGroups = securityDAO.getSecurityGroups(req.getLoginId(), userInfo.getBusinessUnit());
         //        AcSecurityGroup consolidatedSecurityGroup = PropertyHelper.consolidateSecurityProperties(securityGroups, AcSecurityGroup.class);
         // Check here "Allow user to perform Supervisor Override" parameter (this paramter needs to be added in later web scrum: 3/12/2018)
-        businessUnitDAO.setLoginSuccess( acIds.getLoginid(), true ); // need to update table on successful login
+        businessUnitDAO.setLoginSuccess( acIds.getLoginid(), true ); // need to updateRelation table on successful login
         response.setLoginId(acIds.getLoginid());//added for when an alias is set. we need the true loginID for record keeping
 
         return;
@@ -1987,7 +1987,7 @@ public class ShopFloorService {
         RecordToolUsageRequestDTO recordToolUsageRequestDTO = new RecordToolUsageRequestDTO();
 
         BeanUtils.copyProperties(req, recordToolUsageRequestDTO);
-        updateToolUsageSN(recordToolUsageRequestDTO); // update GT_Master and GtPreventMaintenance
+        updateToolUsageSN(recordToolUsageRequestDTO); // updateRelation GT_Master and GtPreventMaintenance
         resp.setSfeToolUsageDTO(req);  //return new values to caller.
         return resp;
     }
@@ -2152,7 +2152,7 @@ public class ShopFloorService {
                             transaction.getStepOrder() == checkOperation.getStepOrder() &&
                             transaction.getStepOrderSub() == checkOperation.getStepOrderSub() &&
                             transaction.getDefectQty() == 0){
-                        //for(SnOperations transactionRecorded)  add check if it was already added to the list, and update the "control flags"
+                        //for(SnOperations transactionRecorded)  add check if it was already added to the list, and updateRelation the "control flags"
                         SnOperationsDTO completeTemp = new SnOperationsDTO(); //create operation for complete List
                         completeTemp.setOperationCode(transaction.getOperation());
                         completeTemp.setStepOrder(transaction.getStepOrder());

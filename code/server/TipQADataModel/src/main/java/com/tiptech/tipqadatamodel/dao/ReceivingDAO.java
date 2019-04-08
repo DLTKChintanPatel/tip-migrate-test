@@ -776,7 +776,7 @@ public class ReceivingDAO extends BaseDAO {
     @Transactional
     public void updatePoDetailViewed(String businessUnit, Long risn) {
         StringBuilder sb = new StringBuilder(200);
-        sb.append("update RI_RECORD SET PURCH_DETAIL_VIEWED = 'T' ");
+        sb.append("updateRelation RI_RECORD SET PURCH_DETAIL_VIEWED = 'T' ");
         sb.append("where (BUSINESS_UNIT = :BUSINESS_UNIT) and (RISN = :risn)");
         Session session = sessionFactory.getCurrentSession();
         SQLQuery query = session.createSQLQuery(sb.toString());
