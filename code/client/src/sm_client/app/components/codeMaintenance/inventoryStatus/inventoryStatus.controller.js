@@ -45,6 +45,7 @@ class InventoryStatusController extends ComponentController {
     newRecord() {
         this.domain.setEditModeBtnState();
         this.domain.newRecord = true;
+        this.domain.formMode == this.enums.FROM_MODE_NEW;
         this.$state.go('app.codemaintenance.inventorystatus.inventorystatusformview');
         this.scope.$broadcast('CREATE_INVENTORY_STATUS_RECORD');
     }

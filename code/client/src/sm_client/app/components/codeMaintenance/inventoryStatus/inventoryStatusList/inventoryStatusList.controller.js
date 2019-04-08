@@ -59,11 +59,8 @@ class InventoryStatusListController extends InventoryStatusController {
         $scope.$on('DM_CATEGORY_DELETED', function (event, arg) {
             self.updateFocusedRow(self.domain.currentSelectedRecord);
         });
-
-        this.mapSource = new DevExpress.data.DataSource({
-            store: this.domain.originalGridData.slice(),
-            paginate: false
-        });
+        
+        this.domain.newRecord = false;
     }
 
     getAllInventoryStatusData() {

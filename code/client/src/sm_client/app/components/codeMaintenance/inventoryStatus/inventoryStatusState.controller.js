@@ -7,7 +7,10 @@ class InventoryStatusStateController extends InventoryStatusController {
         super('inventoryStatus', inventoryStatusService, dataService, $state, inventoryStatusDomain, $stateParams, $q, $scope, messageDialogBoxService);
         this.scope = $scope;
         this.activate();
+        inventoryStatusDomain.clear();
     }
+
+  
 
     activate(){
         super.activate();

@@ -7,7 +7,7 @@
                             <label class="ng-binding">{{ vm.vari[0].INVENTORY_STATUS }}</label>
                             <input type="text"
                                 class="form-control ng-pristine ng-untouched ng-valid ng-empty ng-valid-maxlength"
-                                ng-change="vm.valueChanged()" ng-disabled="vm.readOnly || vm.record.rstatus == 'I'" ng-model="vm.record.title">
+                                ng-change="vm.valueChanged()" ng-disabled="vm.disabledState.inventoryStatus" ng-model="vm.record.title" capitalize="true">
                     </div>
                 </div>
                 <div class="row">
@@ -16,19 +16,19 @@
                     <div class="col-md-12" style="border:1px solid #dddddd;">
                         <div class="col-md-3">
                             <label class="radio-inline">
-                                <input type="radio" ng-model="vm.record.status" value="IN"  ng-change="vm.valueChanged()" ng-disabled="vm.readOnly || vm.record.rstatus == 'I'"/>
+                                <input type="radio" ng-model="vm.record.status" value="IN"  ng-change="vm.valueChanged()" ng-disabled="vm.disabledState.inventoryStatusDesc"/>
                                 {{ vm.vari[0].IN }}
                             </label>
                         </div>
                         <div class="col-md-3">
                             <label class="radio-inline">
-                                <input type="radio" ng-model="vm.record.status" value="OUT" ng-change="vm.valueChanged()" ng-disabled="vm.readOnly || vm.record.rstatus == 'I'"/>
+                                <input type="radio" ng-model="vm.record.status" value="OUT" ng-change="vm.valueChanged()" ng-disabled="vm.disabledState.inventoryStatusDesc"/>
                                 {{ vm.vari[0].OUT }}
                             </label>
                         </div>
                         <div class="col-md-3">
                             <label class="radio-inline">
-                                <input type="radio" ng-model="vm.record.status" value="INV" ng-change="vm.valueChanged()" ng-disabled="vm.readOnly || vm.record.rstatus == 'I'"/>
+                                <input type="radio" ng-model="vm.record.status" value="INV" ng-change="vm.valueChanged()" ng-disabled="vm.disabledState.inventoryStatusDesc"/>
                                 {{ vm.vari[0].INVENTORY }}
                             </label>
                         </div>
@@ -38,27 +38,27 @@
                 <div class="row">
                     <div class="col-md-10">
                         <label class="checkbox-inline">
-                            <input type="checkbox"  ng-change="vm.valueChanged()"  ng-model="vm.defaultForNew" ng-disabled="vm.readOnly || vm.record.rstatus == 'I'"/>{{ vm.vari[0].DEFAULT_FOR_NEW_ITEM }}
+                            <input type="checkbox"  ng-change="vm.valueChanged()"  ng-model="vm.defaultForNew" ng-disabled="vm.disabledState.inventoryStatusDesc"/>{{ vm.vari[0].DEFAULT_FOR_NEW_ITEM }}
                         </label>
                     </div>
                     <div class="col-md-10">
                         <label class="checkbox-inline">
-                            <input type="checkbox"  ng-change="vm.valueChanged()" ng-model="vm.preventCheckOut" ng-disabled="vm.readOnly || vm.record.rstatus == 'I'"/>{{ vm.vari[0].PREVENT_TRANSACTION_CHECKOUT }}
+                            <input type="checkbox"  ng-change="vm.valueChanged()" ng-model="vm.preventCheckOut" ng-disabled="vm.disabledState.inventoryStatusDesc"/>{{ vm.vari[0].PREVENT_TRANSACTION_CHECKOUT }}
                         </label>
                     </div>
                     <div class="col-md-10">
                         <label class="checkbox-inline">
-                            <input type="checkbox"  ng-change="vm.valueChanged()" ng-model="vm.preventCheckIn" ng-disabled="vm.readOnly || vm.record.rstatus == 'I'"/>{{ vm.vari[0].PREVENT_TRANSACTION_CHECKIN }}
+                            <input type="checkbox"  ng-change="vm.valueChanged()" ng-model="vm.preventCheckIn" ng-disabled="vm.disabledState.inventoryStatusDesc"/>{{ vm.vari[0].PREVENT_TRANSACTION_CHECKIN }}
                         </label>
                     </div>
                     <div class="col-md-10">
                         <label class="checkbox-inline">
-                            <input type="checkbox"  ng-change="vm.valueChanged()" ng-model="vm.preReleaseState" ng-disabled="vm.readOnly || vm.record.rstatus == 'I'"/> {{ vm.vari[0].PRE_RELEASE_STATE }}
+                            <input type="checkbox"  ng-change="vm.valueChanged()" ng-model="vm.preReleaseState" ng-disabled="vm.disabledState.inventoryStatusDesc"/> {{ vm.vari[0].PRE_RELEASE_STATE }}
                         </label>
                     </div>
                     <div class="col-md-10">
                             <label class="checkbox-inline">
-                                <input type="checkbox"  ng-change="vm.valueChanged()" ng-model="vm.inActive" ng-disabled="vm.readOnly || vm.record.rstatus == 'I'"/>{{ vm.vari[0].IN_ACTIVE }}
+                                <input type="checkbox"  ng-change="vm.valueChanged()" ng-model="vm.inActive" ng-disabled="vm.disabledState.inventoryStatusDesc"/>{{ vm.vari[0].IN_ACTIVE }}
                             </label>
                     </div>
                 </div>
@@ -72,7 +72,7 @@
                                 class="form-control ng-pristine ng-untouched ng-valid ng-empty ng-valid-maxlength"
                                 ng-model="vm.record.desc"
                                 ng-change="vm.valueChanged()" 
-                                ng-disabled="vm.readOnly || vm.record.rstatus == 'I'">
+                                ng-disabled="vm.disabledState.inventoryStatusDesc">
                         </div>
                     </div>
                 </div>
@@ -84,6 +84,7 @@
                                 class="form-control ng-pristine ng-untouched ng-valid ng-empty ng-valid-maxlength"
                                 ng-model="vm.record.businessUnit"
                                 ng-change="vm.valueChanged()" 
+                                ng-disabled="true" 
                                  readonly>
                         </div>
                     </div>
@@ -95,7 +96,7 @@
                             <input type="text"
                                 class="form-control ng-pristine ng-untouched ng-valid ng-empty ng-valid-maxlength"
                                 ng-model="vm.record.revisedBy"
-                                ng-disabled="false" readonly>
+                                ng-disabled="true" readonly>
                         </div>
                     </div>
                 </div>
@@ -106,7 +107,7 @@
                             <input type="text"
                                 class="form-control ng-pristine ng-untouched ng-valid ng-empty ng-valid-maxlength"
                                 ng-model="vm.record.revisedAt"
-                                ng-disabled="false" readonly>
+                                ng-disabled="true" readonly>
                         </div>
                     </div>
                 </div>
