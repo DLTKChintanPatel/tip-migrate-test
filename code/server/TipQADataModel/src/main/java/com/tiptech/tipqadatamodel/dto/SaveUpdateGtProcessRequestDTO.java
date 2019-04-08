@@ -14,23 +14,21 @@ import java.util.List;
  */
 public class SaveUpdateGtProcessRequestDTO extends BaseRequestDTO {
     //First edit on the process is initiation defaulted to false 
-    private boolean isInit = false;
-    // tools Type for calibration init (N = New Article && I = Inspection Calibration)
-    private String toolsType;
-    
-    
+    private boolean isInit = false;    
+    //init object
+    private GtProcessInitDTO processInit;
     
     //put in ident object
     
     //toolcriterias
     private List<gtToolCriteriaSaveDTO> toolCriteria;
 
-    public String getToolsType() {
-        return toolsType;
+    public GtProcessInitDTO getProcessInit() {
+        return processInit;
     }
 
-    public void setToolsType(String toolsType) {
-        this.toolsType = toolsType;
+    public void setProcessInit(GtProcessInitDTO processInit) {
+        this.processInit = processInit;
     }
 
     public boolean isIsInit() {
