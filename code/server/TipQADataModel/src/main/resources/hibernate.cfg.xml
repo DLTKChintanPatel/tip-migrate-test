@@ -378,6 +378,7 @@
         <mapping resource="com/tiptech/tipqadatamodel/domain/GtTypeHist.hbm.xml"/>
         <mapping resource="com/tiptech/tipqadatamodel/domain/GtVendUse.hbm.xml"/>
         <mapping resource="com/tiptech/tipqadatamodel/domain/ImSetup.hbm.xml"/>
+        <mapping resource="com/tiptech/tipqadatamodel/domain/ImMaterialAllocation.hbm.xml"/>
         <mapping resource="com/tiptech/tipqadatamodel/domain/IpCommCrit.hbm.xml"/>
         <mapping resource="com/tiptech/tipqadatamodel/domain/IpCommCritHist.hbm.xml"/>
         <mapping resource="com/tiptech/tipqadatamodel/domain/IpCommToCrit.hbm.xml"/>

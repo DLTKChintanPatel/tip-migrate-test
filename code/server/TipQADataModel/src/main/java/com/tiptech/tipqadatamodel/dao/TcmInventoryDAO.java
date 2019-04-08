@@ -1,8 +1,10 @@
-// LINT_TAG 84B5A4E5C5B205D3D2E0897796C3C961B5851F7195738A041F283B658AE85E9B
+// LINT_TAG B7FF388526DC02061058E1ABDDC397413EA717C83512AC6B03D41C3791FF0E7
 package com.tiptech.tipqadatamodel.dao;
 
+import com.tiptech.tipqadatamodel.domain.ImMaterialAllocation;
 import com.tiptech.tipqadatamodel.domain.TcmInventory;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
+import com.tiptech.tipqadatamodel.dto.MaterialAllocationDTO;
 import com.tiptech.tipqadatamodel.dto.QueryOptionsDTO;
 import com.tiptech.tipqadatamodel.dto.SelectDTO;
 import com.tiptech.tipqadatamodel.dto.TCMInventoryPartDataDTO;
@@ -20,6 +22,7 @@ import java.util.Date;
 import java.util.List;
 import java.util.Map;
 import static java.util.Objects.isNull;
+import java.util.stream.Collectors;
 import javax.persistence.criteria.CriteriaBuilder;
 import javax.persistence.criteria.CriteriaQuery;
 import javax.persistence.criteria.Predicate;
@@ -233,7 +236,7 @@ public class TcmInventoryDAO extends BaseDAO{
         TcmInventory inventory = (TcmInventory) querySingle(TcmInventory.class, conditions);
         return inventory;
     }
-
+    
     @Transactional
     public boolean saveOrUpdateInventory(TcmInventory inventory, boolean isNew) throws Throwable{
         Transaction tx = null;
@@ -389,5 +392,72 @@ public class TcmInventoryDAO extends BaseDAO{
             result.setRequalificationLimit(((BigDecimal) item[9]).longValue());
         };
         return result;
+    }
+    
+    @Transactional
+    public ImMaterialAllocation getMaterialAllocationByPk(long imMaterialAllocationPk) {
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "imMaterialAllocationPk", imMaterialAllocationPk));
+        ImMaterialAllocation inventory = (ImMaterialAllocation) querySingle(ImMaterialAllocation.class, conditions);
+        return inventory;
+    }
+    
+    @Transactional
+    public List<ImMaterialAllocation> getMaterialAllocationByWorkOrder(String workOrder, String businessUnit) {
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "workOrder", workOrder));
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        List<ImMaterialAllocation> inventory =  queryList(ImMaterialAllocation.class, conditions);
+        return inventory;
+    }
+    
+    @Transactional
+    public List<MaterialAllocationDTO> getMaterialAllocationList(String workOrder, String businessUnit) {
+        StringBuilder sql = new StringBuilder(2056);
+        sql.append("SELECT IM_MATERIAL_ALLOCATION.IM_MATERIAL_ALLOCATION_PK, ");
+        sql.append("       IM_MATERIAL_ALLOCATION.WORK_ORDER, ");
+        sql.append("       IM_MATERIAL_ALLOCATION.INVENTORY_ITEM_NUMBER, ");
+        sql.append("       IM_MATERIAL_ALLOCATION.ALLOCATION_STATUS, ");
+        sql.append("       IM_MATERIAL_ALLOCATION.WHO_MODIFIED, ");
+        sql.append("       IM_MATERIAL_ALLOCATION.DATE_MODIFIED, ");
+        sql.append("       IM_MATERIAL_ALLOCATION.BUSINESS_UNIT, ");
+        sql.append("       TCM_INVENTORY.INVENTORY_STATUS, ");
+        sql.append("       TCM_INVENTORY.LOT_CODE, ");
+        sql.append("       TCM_INVENTORY.CONTAINER, ");
+        sql.append("       TCM_INVENTORY.SHELF_LIFE_EXPIRATION_DATE, ");
+        sql.append("       TCM_INVENTORY.REMAINING_ROOM_MINUTES, ");
+        sql.append("       G_WORK_ORDERS.PART_NUMBER, ");
+        sql.append("       G_ITEM_MASTER_EXT.SHELF_LIFE_WARNING_DAYS ");
+        sql.append("       TCM_TRANSACTION.PRE_RELEASE_NUMBER, ");
+        sql.append("       TCM_TRANSACTION.ROOM_TEMPERATURE_EXPIRATION_DATE ");
+        sql.append("       FROM   IM_MATERIAL_ALLOCATION IM_MATERIAL_ALLOCATION ");
+        sql.append("       LEFT JOIN TCM_INVENTORY TCM_INVENTORY ");
+        sql.append("       ON ( IM_MATERIAL_ALLOCATION.INVENTORY_ITEM_NUMBER = TCM_INVENTORY.INVENTORY_ITEM_NUMBER ");
+        sql.append("       AND IM_MATERIAL_ALLOCATION.BUSINESS_UNIT = TCM_INVENTORY.BUSINESS_UNIT ) ");
+        sql.append("       LEFT JOIN G_WORK_ORDERS G_WORK_ORDERS ");
+        sql.append("       ON ( IM_MATERIAL_ALLOCATION.WORK_ORDER = G_WORK_ORDERS.WORK_ORDER ");
+        sql.append("       AND IM_MATERIAL_ALLOCATION.BUSINESS_UNIT = G_WORK_ORDERS.BUSINESS_UNIT ) ");
+        sql.append("       LEFT JOIN G_ITEM_MASTER_EXT G_ITEM_MASTER_EXT ");
+        sql.append("       ON ( G_WORK_ORDERS.PART_NUMBER = G_ITEM_MASTER_EXT.PART_NUMBER ");
+        sql.append("       AND G_WORK_ORDERS.BUSINESS_UNIT = G_ITEM_MASTER_EXT.BUSINESS_UNIT ) ");
+        sql.append("       LEFT JOIN TCM_TRANSACTION TCM_TRANSACTION ");
+        sql.append("       ON (TCM_TRANSACTION.INVENTORY_ITEM_NUMBER = IM_MATERIAL_ALLOCATION.INVENTORY_ITEM_NUMBER ");
+        sql.append("       AND TCM_TRANSACTION.BUSINESS_UNIT = IM_MATERIAL_ALLOCATION.BUSINESS_UNIT) ");
+        sql.append("       WHERE IM_MATERIAL_ALLOCATION.WORK_ORDER = :workOrder AND IM_MATERIAL_ALLOCATION.BUSINESS_UNIT = :businessUnit ");
+
+        Session session = sessionFactory.getCurrentSession();
+        NativeQuery query = session.createNativeQuery(sql.toString());
+        
+        query.setParameter("workOrder", workOrder);
+        query.setParameter("businessUnit", businessUnit);
+        List<Object[]> queryResponse = query.list();
+        
+        List<MaterialAllocationDTO> response;
+        response = queryResponse.stream().map((element) -> new MaterialAllocationDTO(element)).map((materialAllocationDTO) -> {
+            materialAllocationDTO.setShowSelfLifeExpirationWarning(false);
+            return materialAllocationDTO;
+        }).collect(Collectors.toList());
+        
+        return response;
     }
 }
