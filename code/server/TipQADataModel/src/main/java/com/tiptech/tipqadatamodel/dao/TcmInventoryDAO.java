@@ -1,4 +1,4 @@
-// LINT_TAG 2C206FE0F7FD0D7B6A5D890309C13340E8EAFC64E3BDCEE6EAC86B8328B8521A
+// LINT_TAG AC6390B30BB36E622F2A74CB91D31FAA77C0F3D9D651B07DD1AE9A53EF023D72
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.ImMaterialAllocation;
@@ -93,7 +93,8 @@ public class TcmInventoryDAO extends BaseDAO{
         sql.append("    TCM_INVENTORY.REMAINING_ROOM_MINUTES, \n");
         sql.append("    G_ITEM_MASTER_EXT.SHELF_LIFE_WARNING_DAYS, \n");
         sql.append("    G_ITEM_MASTER_EXT.ROOM_LIFE_MINUTES, \n");
-        sql.append("    G_ITEM_MASTER_EXT.ROOM_LIFE_WARNING_MINUTES \n");
+        sql.append("    G_ITEM_MASTER_EXT.ROOM_LIFE_WARNING_MINUTES, \n");
+        sql.append("    TCM_INVENTORY.ATTACHMENT_GRP \n");
         
         for(SelectDTO s : selects) {
             sql.append(", \n");
@@ -205,6 +206,9 @@ public class TcmInventoryDAO extends BaseDAO{
             }
             if(item[39] != null) {
                 inventory.setRoomLifeWarningMinutes(((BigDecimal) item[39]).longValue());
+            }
+            if(item[40] != null) {
+                inventory.setAttachmentGrp(((BigDecimal) item[40]).longValue());
             }
             results.add(inventory);
         }
