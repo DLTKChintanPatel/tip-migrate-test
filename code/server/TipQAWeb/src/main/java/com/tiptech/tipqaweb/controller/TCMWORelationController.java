@@ -74,7 +74,7 @@ public class TCMWORelationController {
                             )
                     )
             );
-        } catch (Exception e) {
+        } catch (Error e) {
             logger.error(e.getMessage(), e);
             return ResponseEntity.status(200)
                     .body(new ResponseDTO(e));

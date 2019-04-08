@@ -13,7 +13,7 @@ import lombok.Setter;
 @NoArgsConstructor
 public class TCMWORelationDTO extends TCMWORelationChildDTO {
     private long id;
-    @JsonProperty(value = "parent")
+    @JsonProperty(value = "parentId")
     private long parentId;
     @JsonProperty(value = "parentWorkOrder")
     private String parentName;

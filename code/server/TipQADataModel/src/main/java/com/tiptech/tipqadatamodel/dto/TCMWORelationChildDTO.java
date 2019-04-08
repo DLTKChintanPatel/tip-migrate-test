@@ -13,7 +13,7 @@ import java.util.Date;
 @Setter
 @NoArgsConstructor
 public class TCMWORelationChildDTO {
-    @JsonProperty(value = "child")
+    @JsonProperty(value = "childId")
     private long childId;
     @JsonProperty(value = "childWorkOrder")
     private String childName;

@@ -66,8 +66,12 @@ public class TCMWORelationDAO {
         query.setParameter("active", active ? 'A' : 'I');
         query.setParameterList("businessUnitList", businessUnits);
 
-        Object[] queryResult = (Object[]) query.getSingleResult();
-        return new GWorkOrdersWithPartDescription(queryResult);
+        try {
+            Object[] queryResult = (Object[]) query.getSingleResult();
+            return new GWorkOrdersWithPartDescription(queryResult);
+        } catch (Exception e) {
+            return null;
+        }
     }
 
     public List<TCMWORelation> getRelationsList(boolean active, List<String> businessUnits) {
@@ -106,7 +110,6 @@ public class TCMWORelationDAO {
                         b.equal(r.get("parentName"), parent),
                         b.equal(r.get("childName"), child),
                         b.equal(r.get("active"), active),
-                        b.equal(r.get("active"), active),
                         r.get("businessUnit").in(businessUnits)
                 )
         );
@@ -114,7 +117,15 @@ public class TCMWORelationDAO {
         logger.debug("sending query to store");
         logger.debug(q.getQueryString());
 
-        return q.getSingleResult();
+        return getSingleOrNull(q);
+    }
+
+    <T> T getSingleOrNull(Query<T> query) {
+        try {
+            return query.getSingleResult();
+        } catch (Exception e) {
+            return null;
+        }
     }
 }
 

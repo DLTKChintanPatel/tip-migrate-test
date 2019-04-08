@@ -51,7 +51,7 @@ public class GWorkOrderDAO {
         Query<GWorkOrders> q = getSession().createQuery(
                 c.select(r).where(
                         b.equal(r.get("workOrder"), workOrder),
-                        b.equal(r.get("active"), active),
+                        b.equal(r.get("RStatus"), active ? "A" : "I"),
                         r.get("businessUnit").in(businessUnits)
                 )
         );
@@ -59,6 +59,14 @@ public class GWorkOrderDAO {
         logger.debug("sending query to store");
         logger.debug(q.getQueryString());
 
-        return q.getSingleResult();
+        return getSingleOrNull(q);
+    }
+
+    <T> T getSingleOrNull(Query<T> query) {
+        try {
+            return query.getSingleResult();
+        } catch (Exception e) {
+            return null;
+        }
     }
 }

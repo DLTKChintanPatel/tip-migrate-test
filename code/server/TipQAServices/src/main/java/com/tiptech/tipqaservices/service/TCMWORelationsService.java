@@ -64,11 +64,12 @@ public class TCMWORelationsService {
         final List<String> units = getBusinessUnits();
 
         final GWorkOrders parentWorkOrder = workOrderDAO.getByWorkOrder(parent, true, units);
-        final GWorkOrdersWithPartDescription childWorkOrder = relationDAO.getGWorkOrderWithPartDetails(child, active, units);
 
         if (Objects.isNull(parentWorkOrder)) {
             throw new ResourceNotFound("The target parent was not found");
         }
+
+        final GWorkOrdersWithPartDescription childWorkOrder = relationDAO.getGWorkOrderWithPartDetails(child, active, units);
 
         if (Objects.isNull(childWorkOrder)) {
             throw new ResourceNotFound("The target child was not found");
