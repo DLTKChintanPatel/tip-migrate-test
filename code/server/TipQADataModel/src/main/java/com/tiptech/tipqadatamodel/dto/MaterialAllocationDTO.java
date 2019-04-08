@@ -1,4 +1,4 @@
-// LINT_TAG 63FE7DF5469141FACD2B73BF4775BA2FB3AB63A0FB5A8C095A33C1DB92892E57
+// LINT_TAG 4040361B2C690FF5733F7B3BB8CC7F9E13A6809116FC09942A581B671D6780E5
 package com.tiptech.tipqadatamodel.dto;
 
 import java.util.Date;
@@ -39,6 +39,7 @@ public class MaterialAllocationDTO {
     
     //Additional Fields
     private boolean showSelfLifeExpirationWarning;
+    private long selfLifeExpirationHours;
     
     public MaterialAllocationDTO() {
         

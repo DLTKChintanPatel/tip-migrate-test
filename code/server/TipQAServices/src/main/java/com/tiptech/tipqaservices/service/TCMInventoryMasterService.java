@@ -1,4 +1,4 @@
-// LINT_TAG AE3010DB616D3811036626981506681FD5167115B9545EE7B5083FADC7910C6D
+// LINT_TAG 9F8207C7CAB5F9927218C7B93D0525B3675A385353A49CBFA87DC032A87EF1DF
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -9,9 +9,11 @@ package com.tiptech.tipqaservices.service;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import com.tiptech.tipqadatamodel.dao.TcmInventoryDAO;
+import com.tiptech.tipqadatamodel.dao.TemperatureControlledMaterialDAO;
 import com.tiptech.tipqadatamodel.dao.WorkOrderDAO;
 import com.tiptech.tipqadatamodel.domain.GWorkOrders;
 import com.tiptech.tipqadatamodel.domain.ImMaterialAllocation;
+import com.tiptech.tipqadatamodel.domain.TCMInventoryStatus;
 import com.tiptech.tipqadatamodel.domain.TcmInventory;
 import com.tiptech.tipqadatamodel.domain.TcmInventoryHist;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
@@ -64,6 +66,9 @@ public class TCMInventoryMasterService {
     
     @Autowired
     private WorkOrderDAO workOrderDAO;
+    
+    @Autowired
+    private TemperatureControlledMaterialDAO temperatureControlledMaterialDAO;
     
     @Autowired
     private DateUtils dateUtils;
@@ -142,12 +147,13 @@ public class TCMInventoryMasterService {
         TcmInventory inventory = tcmInventoryDAO.getTCMInventoryRecord(businessUnitList, request.getInventoryItemNumber(), null);
         
         if(workOrder != null && inventory != null) {
-            if(!StringHelper.isNullorEmpty(inventory.getInventoryStatus()) && inventory.getInventoryStatus().equals("OUT")) {
+            TCMInventoryStatus tCMInventoryStatus = temperatureControlledMaterialDAO.getInventoryStatus(inventory.getInventoryStatus(), businessUnitList);
+            if(tCMInventoryStatus != null && tCMInventoryStatus.getStatus().equals("IN")) {
                 MaterialAllocationDTO materialAllocation = new MaterialAllocationDTO();
                 materialAllocation.setWorkOrder(workOrder.getWorkOrder());
                 materialAllocation.setPartNumber(workOrder.getPartNumber());
                 materialAllocation.setInventoryItemNumber(inventory.getInventoryItemNumber());
-                materialAllocation.setInventoryStatus(inventory.getInventoryStatus());
+                materialAllocation.setInventoryStatus(tCMInventoryStatus.getStatus());
                 materialAllocation.setBusinessUnit(request.getBusinessUnit());
                 materialAllocation.setLotCode(inventory.getLotCode());
                 materialAllocation.setContainer(inventory.getContainer());

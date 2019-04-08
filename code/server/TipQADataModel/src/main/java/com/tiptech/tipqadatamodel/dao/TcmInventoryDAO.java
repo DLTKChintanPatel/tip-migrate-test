@@ -1,4 +1,4 @@
-// LINT_TAG B7FF388526DC02061058E1ABDDC397413EA717C83512AC6B03D41C3791FF0E7
+// LINT_TAG 9422FDB82CA85F2D8D6691F0AB552EB1C22C01898B62E8A74C8FA7FA65C8F715
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.ImMaterialAllocation;
@@ -421,7 +421,7 @@ public class TcmInventoryDAO extends BaseDAO{
         sql.append("       IM_MATERIAL_ALLOCATION.WHO_MODIFIED, ");
         sql.append("       IM_MATERIAL_ALLOCATION.DATE_MODIFIED, ");
         sql.append("       IM_MATERIAL_ALLOCATION.BUSINESS_UNIT, ");
-        sql.append("       TCM_INVENTORY.INVENTORY_STATUS, ");
+        sql.append("       TCM_INV_STAT.[STATUS], ");
         sql.append("       TCM_INVENTORY.LOT_CODE, ");
         sql.append("       TCM_INVENTORY.CONTAINER, ");
         sql.append("       TCM_INVENTORY.SHELF_LIFE_EXPIRATION_DATE, ");
@@ -440,6 +440,9 @@ public class TcmInventoryDAO extends BaseDAO{
         sql.append("       LEFT JOIN G_ITEM_MASTER_EXT G_ITEM_MASTER_EXT ");
         sql.append("       ON ( G_WORK_ORDERS.PART_NUMBER = G_ITEM_MASTER_EXT.PART_NUMBER ");
         sql.append("       AND G_WORK_ORDERS.BUSINESS_UNIT = G_ITEM_MASTER_EXT.BUSINESS_UNIT ) ");
+        sql.append("       LEFT JOIN TCM_TRANSACTION TCM_TRANSACTION ");
+        sql.append("       ON (TCM_TRANSACTION.INVENTORY_ITEM_NUMBER = IM_MATERIAL_ALLOCATION.INVENTORY_ITEM_NUMBER ");
+        sql.append("       AND TCM_TRANSACTION.BUSINESS_UNIT = IM_MATERIAL_ALLOCATION.BUSINESS_UNIT) ");
         sql.append("       LEFT JOIN TCM_TRANSACTION TCM_TRANSACTION ");
         sql.append("       ON (TCM_TRANSACTION.INVENTORY_ITEM_NUMBER = IM_MATERIAL_ALLOCATION.INVENTORY_ITEM_NUMBER ");
         sql.append("       AND TCM_TRANSACTION.BUSINESS_UNIT = IM_MATERIAL_ALLOCATION.BUSINESS_UNIT) ");
