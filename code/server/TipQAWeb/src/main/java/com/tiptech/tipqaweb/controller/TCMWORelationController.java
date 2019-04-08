@@ -1,36 +1,61 @@
 package com.tiptech.tipqaweb.controller;
 
-import com.fasterxml.jackson.annotation.JsonProperty;
-import com.tiptech.tipqadatamodel.dao.TCMWORelationDAO;
-import jdk.nashorn.internal.objects.annotations.Getter;
-import jdk.nashorn.internal.objects.annotations.Setter;
+import com.tiptech.tipqadatamodel.aspect.Loggable;
+import com.tiptech.tipqadatamodel.dto.ResponseDTO;
+import com.tiptech.tipqadatamodel.dto.TCMWOChildRequestDTO;
+import com.tiptech.tipqadatamodel.dto.TCMWORelationChildDTO;
+import com.tiptech.tipqaservices.error.ResourceNotFoundError;
+import com.tiptech.tipqaservices.service.TCMWORelationsService;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.PutMapping;
+import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.ResponseBody;
 
-//@Getter
-//@Setter
-//public class ChildRequestDTO {
-//    @JsonProperty
-//    private String childWorkOrder;
-//}
+import java.util.Objects;
+
 
 @Controller
 @ResponseBody
+@Loggable
 @RequestMapping(value = "tcm/proc/woRelation")
 public class TCMWORelationController {
-    private final TCMWORelationDAO dao;
+    private final TCMWORelationsService service;
+    private final Logger logger;
 
     @Autowired
-    TCMWORelationController(TCMWORelationDAO dao) {
-        this.dao = dao;
+    TCMWORelationController(TCMWORelationsService service) {
+        this.service = service;
+        this.logger = LoggerFactory.getLogger(TCMWORelationController.class);
     }
-//
-//    @PutMapping(path = "getChildWorkOrder")
-//    public ResponseEntity getChildWorkOrder(@RequestBody BaseRequestDTO request) {
-//        service.getRelations
+
+    @PutMapping(path = "getChildWorkOrder")
+    public ResponseEntity getChildWorkOrder(@RequestBody TCMWOChildRequestDTO request) {
+        try {
+            final TCMWORelationChildDTO response = service.getByChild(request.getChildIdentifier());
+
+            if (Objects.isNull(response)) {
+                return ResponseEntity.status(404).body(null);
+            }
+            return ResponseEntity.status(200).body(new ResponseDTO<>(response));
+        } catch (ResourceNotFoundError e) {
+            logger.error(e.getMessage());
+            return ResponseEntity.status(404)
+                    .body(new ResponseDTO(e));
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            return ResponseEntity.status(500)
+                    .body(new ResponseDTO(e));
+        }
+    }
+
+//    @PutMapping(path = "getRelationsList")
+//    public ResponseEntity getRelList() {
+//        return service.
 //    }
+
 }

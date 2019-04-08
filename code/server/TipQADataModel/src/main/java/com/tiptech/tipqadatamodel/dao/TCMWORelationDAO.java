@@ -1,20 +1,16 @@
 package com.tiptech.tipqadatamodel.dao;
 
-import com.tiptech.tipqadatamodel.domain.GWorkOrders;
-import com.tiptech.tipqadatamodel.domain.TCMAllocationStatus;
-import com.tiptech.tipqadatamodel.domain.TCMWORelation;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
+import org.hibernate.SQLQuery;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
-import org.hibernate.query.Query;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
 
 import javax.persistence.criteria.CriteriaBuilder;
-import javax.persistence.criteria.CriteriaQuery;
-import javax.persistence.criteria.Root;
+import java.util.List;
 
 @Repository
 @Transactional
@@ -41,20 +37,32 @@ public class TCMWORelationDAO {
         return factory.getCriteriaBuilder();
     }
 
-    public GWorkOrders getByChild(String uniqueName) {
-        CriteriaBuilder b = getCriteriaBuilder();
-        CriteriaQuery<GWorkOrders> c = b.createQuery(GWorkOrders.class);
-        Root<GWorkOrders> r = c.from(GWorkOrders.class);
+    public GWorkOrdersWithPartDescription getGWorkOrderWithPartDetails(String workOrder, List<String> businessUnits) {
+        StringBuilder sb = new StringBuilder(1024);
+        sb.append("SELECT DISTINCT G_WORK_ORDERS.WORK_ORDER,");
+        sb.append(" G_WORK_ORDERS.G_WORK_ORDERS_PK,");
+        sb.append(" G_WORK_ORDERS.PART_NUMBER,");
+        sb.append(" G_ITEM_MASTER.PART_DESC,");
+        sb.append(" G_WORK_ORDERS.ORDER_QTY,");
+        sb.append(" G_WORK_ORDERS.SCH_COMPLETE_DATE,");
+        sb.append(" G_WORK_ORDERS.JOBDATE");
 
-        Query<GWorkOrders> q = getSession().createQuery(
-                c.select(r).where(
-                        b.equal(r.get("workOrder"), uniqueName)
-                )
-        );
+        sb.append(" FROM G_WORK_ORDERS");
+        sb.append(" LEFT JOIN G_ITEM_MASTER");
+        sb.append(" ON (G_WORK_ORDERS.PART_NUMBER = G_ITEM_MASTER.PART_NUMBER)");
+        sb.append(" AND (G_WORK_ORDERS.BUSINESS_UNIT = G_ITEM_MASTER.BUSINESS_UNIT)");
+        sb.append(" WHERE (G_WORK_ORDERS.WORK_ORDER_STATUS IN ('WIP', 'REL'))");
+        sb.append(" AND G_WORK_ORDERS.WORK_ORDER = :workOrder");
+        sb.append(" AND G_WORK_ORDERS.R_STATUS = 'A'");
+        sb.append(" AND (G_WORK_ORDERS.BUSINESS_UNIT IN (:businessUnitList))\n");
 
-        logger.debug("sending query to store");
-        logger.debug(q.getQueryString());
+        Session session = factory.getCurrentSession();
+        SQLQuery query = session.createSQLQuery(sb.toString());
+        query.setParameter("workOrder", workOrder);
+        query.setParameterList("businessUnitList", businessUnits);
 
-        return q.getSingleResult();
+        Object[] queryResult = (Object[]) query.getSingleResult();
+        return new GWorkOrdersWithPartDescription(queryResult);
     }
 }
+
