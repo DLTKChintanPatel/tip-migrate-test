@@ -1,4 +1,4 @@
-// LINT_TAG A51396EC117E8555EE72E0015B1ACC8EC4DAC14CB990516B016FCF05B881F50
+// LINT_TAG 18DC43924940FF496CAD747D78115F9CF4BC2ED28C541BAE96171463674C004
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -14,7 +14,8 @@ import java.util.List;
  */
 public class SaveUpdateGtProcessRequestDTO extends BaseRequestDTO {
     //First edit on the process is initiation defaulted to false 
-    private boolean isInit = false;    
+    private boolean isInit = false;  
+    private String assetNumber;
     //init object
     private GtProcessInitDTO processInit;
     
@@ -25,6 +26,14 @@ public class SaveUpdateGtProcessRequestDTO extends BaseRequestDTO {
 
     public GtProcessInitDTO getProcessInit() {
         return processInit;
+    }
+
+    public String getAssetNumber() {
+        return assetNumber;
+    }
+
+    public void setAssetNumber(String assetNumber) {
+        this.assetNumber = assetNumber;
     }
 
     public void setProcessInit(GtProcessInitDTO processInit) {

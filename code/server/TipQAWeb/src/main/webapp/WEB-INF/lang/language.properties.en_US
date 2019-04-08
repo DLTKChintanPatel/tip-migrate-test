@@ -6971,7 +6971,7 @@ ALLOW_PARTIAL_TEST_STATION_TRANSACTION = Allow Partial Test Station Transaction
 VALIDATE_NO_OF_TOOL_ENTERED= Validate No of Tool Entered
 CERTIFICATION_REPORT_MEMO = Certification Report Memo
 
-TOOL_IDENTIFICATION =Tool Identification
+TOOL_IDENTIFICATION = Tool Identification
 CALIBRATION_CRITERIA = Calibration Results
 PM_RESULTS = PM Results
 DESCRIPTION = Description
@@ -9627,6 +9627,8 @@ COMBINE_RECEIVERS = Combine Receivers
 EXPLODE_REF_DESIGNATOR = Explode Reference Designator / Serialized Quantity
 WORK_ORDER_SUB_AGENTS = Work Order Sub-Agents
 WO_PICK_LIST = WO Pick List
+SET_DYNAMIC_PREFIX_PARAMETERS = Set Dynamic Prefix Parameters
+DYNAMIC_PREFIX_TYPE = Dynamic Prefix Type
 WO_BOM = WO BOM
 WO_ROUTING = WO Routing
 WO_CUSTOMER = WO Customer
