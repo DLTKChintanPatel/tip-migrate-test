@@ -1,4 +1,4 @@
-// LINT_TAG 37614592317D45D01FC15DDCEDE56E32E2B40C7C7AB5B6A24B50BCA20E136F31
+// LINT_TAG BC1E4CE149EA58681690EEAD09272A46B36E24746449C160630AD469C5426121
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -7054,7 +7054,7 @@ class DataService {
         return this.doPut('cm/updateSaveGtType', params);
     }
 
-    getGageRrAnalysisQueryResult(params){
+    getGageRrQueryResult(params){
         return this.doPut('/gt/getGageRrAnalysisQueryResult', params);
     }
 

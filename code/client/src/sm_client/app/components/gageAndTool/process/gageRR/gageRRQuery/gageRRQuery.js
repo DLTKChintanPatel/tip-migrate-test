@@ -7,15 +7,15 @@ import * as jQuery from 'jquery';
 import * as Globalize from 'jquery/globalize';
 import * as dx from 'DevExpress';
 import Grid from '../../../../grid/grid';
-import gageRRAnalysisQueryComponent from './gageRRAnalysisQuery.component';
-import gageRRAnalysisQueryService from './gageRRAnalysisQuery.svc';
+import gageRRQueryComponent from './gageRRQuery.component';
+import gageRRQueryService from './gageRRQuery.svc';
 import partNumberFindForm from '../../../../common/partNumberFindForm/partNumberFindForm';
-import customerFindForm  from '../../../../common/customerFindForm/customerFindForm';
+import customerFindForm from '../../../../common/customerFindForm/customerFindForm';
 import assetNumberFindForm from '../../../../common/assetNumberFindForm/assetNumberFindForm';
 import assetFamilyFindForm from '../../../../common/assetFamilyFindForm/assetFamilyFindForm';
 
 
-let gageRRAnalysisQuery = angular.module('gageRRAnalysisQuery', [
+let gageRRQuery = angular.module('gageRRQuery', [
     'ui.router','dx','ngSanitize','app.common', 
     'grid', 'partnumberfindform', 'customerfindform','assetnumberfindform',
     'assetfamilyfindform'
@@ -24,15 +24,15 @@ let gageRRAnalysisQuery = angular.module('gageRRAnalysisQuery', [
         $urlRouterProvider.otherwise('/');
 
         $stateProvider
-            .state('app.gagerranalysis.gagerranalysisquery', {
-                url: '/gagerranalysisquery',
-                template: '<gagerranalysisquery></gagerranalysisquery>',
+            .state('app.gagerr.gagerrquery', {
+                url: '/gagerrquery',
+                template: '<gagerrquery></gagerrquery>',
                 params: {
                     accessType : null, 
                 },
             });
     })
-.directive('gagerranalysisquery', gageRRAnalysisQueryComponent)
-.factory('gageRRAnalysisQueryService', gageRRAnalysisQueryService.factory);
+.directive('gagerrquery', gageRRQueryComponent)
+.factory('gageRRQueryService', gageRRQueryService.factory);
 
-export default gageRRAnalysisQuery;
+export default gageRRQuery;

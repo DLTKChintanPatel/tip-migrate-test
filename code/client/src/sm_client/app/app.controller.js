@@ -1,4 +1,4 @@
-// LINT_TAG 29CE6A5D83CC4AF6FBCBF6A8CA0912C0E24CD034F3D64FA6639851E50CA8B2ED
+// LINT_TAG 5E6DBB4B5610B072D817CBF830F57BF4856AF08E8DD20F71D2CA168234C00006
 'use strict';
 import $log from 'hlog';
 import ComponentController from './components/components.controller';
@@ -3085,7 +3085,7 @@ class AppController extends ComponentController {
                                     {
                                         "isVisible": this.userCanViewPageForGt('GTfrmGageRRAnalysis231'),
                                         "name": lang.GAGE_R_R_ANALYSIS,
-                                        "url": "app.gagerranalysis.gagerranalysisquery",
+                                        "url": "app.gagerr.gagerrquery",
                                         "accessType": this.userData.gtData.gtAccessMap.GTfrmGageRRAnalysis231 ? this.userData.gtData.gtAccessMap.GTfrmGageRRAnalysis231.accessType : "N"
                                     }
                                 ]

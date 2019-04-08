@@ -1,4 +1,4 @@
-// LINT_TAG 816AFAD0C4394227F80F4D1A83D45CBF480C499B2EAE319B0F6AC3573C056FEE
+// LINT_TAG 46B58D7BD8F78A535F8E01EFF9DA877CC003D0BCDA73E1F2562FB53A89A5372E
 // import '../../styles/devExTheme.css!';
 import angular from 'angular';
 import './nonconformance/nonconformance';
@@ -161,7 +161,7 @@ import './workOrderTraveller/workOrderTraveller';
 import './configurationInterface/configurationInterface';
 //import approvalGroup from './codeMaintenance/approvalGroup/approvalGroup';
 import recordToolUsage from './gageAndTool/process/transactions/recordToolUsage/recordToolUsage';
-import './gageAndTool/process/gageRRAnalysis/gageRRAnalysis';
+import './gageAndTool/process/gageRR/gageRR';
 //import issuedToUpdate from './gageAndTool/process/transactions/issuedToUpdate/issuedToUpdate';
 
 export default angular.module('app.components', [
@@ -317,6 +317,6 @@ export default angular.module('app.components', [
     //issuedToUpdate.name
     "app.serialnumassignments",
     "app.traceconfigmassdataentry",
-    "app.gagerranalysis"
+    "app.gagerr"
 ])
     .controller('ComponentController', ComponentController);

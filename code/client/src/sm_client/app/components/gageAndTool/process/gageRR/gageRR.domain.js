@@ -3,7 +3,7 @@
 import $log from 'hlog';
 
 const SC = new WeakMap();
-class GageRRAnalysisDomain {
+class GageRRDomain {
     constructor () {
         SC.set( this, {} );
 
@@ -18,19 +18,19 @@ class GageRRAnalysisDomain {
         // this.isAqlListDataLoaded = false
         // this.showIpTypeHistory = false;
         this.queryObject = {};
-        this.gageRRAnalysisGridData = [];
+        this.gageRRGridData = [];
         this.selectedListRow = null;
         this.originalRecord = null;
-        this.currentGageRRAnalysisRecordIndex = 0;
+        this.currentGageRRRecordIndex = 0;
         this.currentRecordIndex = 0;
         this.currentGridResults = [];
     }
 
     clear () {  
-        this.gageRRAnalysisGridData = []
+        this.gageRRGridData = []
         this.selectedListRow = null;
         this.originalRecord = null;
-        this.currentGageRRAnalysisRecordIndex = 0
+        this.currentGageRRRecordIndex = 0
         this.currentRecordIndex = 0
         this.currentGridResults = []
     }
@@ -60,12 +60,12 @@ class GageRRAnalysisDomain {
     }
 
     dumpToLog () {
-        $log.info( 'gageRRAnalysisDomain ', SC.get( this ) );
+        $log.info( 'gageRRDomain ', SC.get( this ) );
     }
 
     static factory () {
-        return new GageRRAnalysisDomain();
+        return new GageRRDomain();
     }
 }
 
-export default GageRRAnalysisDomain;
+export default GageRRDomain;
