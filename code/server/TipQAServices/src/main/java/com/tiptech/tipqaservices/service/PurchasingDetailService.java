@@ -1,4 +1,4 @@
-// LINT_TAG 7251E0328302F8EA7D3E70CA0D3A5FF1C16AFF46BDB0ED94A29D3B2634B99C7C
+// LINT_TAG BBCFB7E64B01ABE663966FC87D28ABE5DB65A218BB8D7C450DA063093BE8AD9D
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -16,6 +16,7 @@ import com.tiptech.tipqadatamodel.domain.RiPoLineItem;
 import com.tiptech.tipqadatamodel.domain.RiSetup;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
+import com.tiptech.tipqadatamodel.dto.FullPurchasingDetailAuditTrailResponseDTO;
 import com.tiptech.tipqadatamodel.dto.GRouteCodeResponseDTO;
 import com.tiptech.tipqadatamodel.dto.InspectionPlanDTO;
 import com.tiptech.tipqadatamodel.dto.MasterBUDTO;
@@ -300,6 +301,12 @@ public class PurchasingDetailService {
     public PurchasingDetailAuditTrailResponseDTO getPoAuditTrail(PurchasingDetailRequestDTO request) {
         PurchasingDetailAuditTrailResponseDTO response = new PurchasingDetailAuditTrailResponseDTO();
         response.setAuditTrail(purchasingDetailDao.getPoAuditTrail(request));
+        return response;
+    }
+    
+    public FullPurchasingDetailAuditTrailResponseDTO getFullPoAuditTrail(PurchasingDetailRequestDTO request) {
+        FullPurchasingDetailAuditTrailResponseDTO response = new FullPurchasingDetailAuditTrailResponseDTO();
+        response.setAuditTrail(purchasingDetailDao.getFullPoAuditTrail(request));
         return response;
     }
 

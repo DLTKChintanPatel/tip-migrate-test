@@ -1,4 +1,4 @@
-// LINT_TAG 6E584813F3AA5E2B11000F3791E95F536CE7EFE27537670811FD27162348FE64
+// LINT_TAG 1301D478055625B25AEC060143BC881062EE2756E6C5C7D6A28FCE4309A13A05
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -36,6 +36,7 @@ import com.tiptech.tipqaservices.service.BidCalculatorService;
 import com.tiptech.tipqaservices.service.ItemMasterService;
 import com.tiptech.tipqaservices.service.PurchasingDetailService;
 import com.tiptech.tipqadatamodel.aspect.Loggable;
+import com.tiptech.tipqadatamodel.dto.FullPurchasingDetailAuditTrailResponseDTO;
 import java.util.ArrayList;
 import java.util.List;
 import org.apache.logging.log4j.LogManager;
@@ -199,6 +200,22 @@ public class SupplierManagementController {
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
             response = new PurchasingDetailAuditTrailResponseDTO();
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "/SupplierManagement/getFullPoAuditTrail", method = RequestMethod.PUT)
+    public @ResponseBody
+    FullPurchasingDetailAuditTrailResponseDTO getFullPoAuditTrail(@RequestBody PurchasingDetailRequestDTO req) {
+        FullPurchasingDetailAuditTrailResponseDTO response = null;
+        try {
+            if (req != null && req.validate()) {
+                return purchasingDetailService.getFullPoAuditTrail(req);
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new FullPurchasingDetailAuditTrailResponseDTO();
             response.setMessage(e.getMessage());
         }
         return response;
