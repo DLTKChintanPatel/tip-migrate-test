@@ -1,4 +1,4 @@
-// LINT_TAG BB6D0FEE3FCA5A17C63E86CD9C73B1FB53BB4E49A0D68832D78D5422F523D485
+// LINT_TAG C07D8F423A1F77E3F596309720EC52FE201B7BC42E0C74AAFE964BB79E21BFD8
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -6,25 +6,49 @@
  */
 package com.tiptech.tipqaservices.service;
 
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
 import com.tiptech.tipqadatamodel.dao.TcmInventoryDAO;
 import com.tiptech.tipqadatamodel.dao.TemperatureControlledMaterialDAO;
 import com.tiptech.tipqadatamodel.dao.WorkOrderDAO;
-import com.tiptech.tipqadatamodel.domain.*;
-import com.tiptech.tipqadatamodel.dto.*;
+import com.tiptech.tipqadatamodel.domain.GWorkOrders;
+import com.tiptech.tipqadatamodel.domain.ImMaterialAllocation;
+import com.tiptech.tipqadatamodel.domain.ImSetup;
+import com.tiptech.tipqadatamodel.domain.TCMInventoryStatus;
+import com.tiptech.tipqadatamodel.domain.TcmInventory;
+import com.tiptech.tipqadatamodel.domain.TcmInventoryHist;
+import com.tiptech.tipqadatamodel.domain.TcmInventoryRequalification;
+import com.tiptech.tipqadatamodel.dto.BaseDTO;
+import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
+import com.tiptech.tipqadatamodel.dto.MaterialAllocationDTO;
+import com.tiptech.tipqadatamodel.dto.QueryOptionsDTO;
+import com.tiptech.tipqadatamodel.dto.QueryRequestDTO;
+import com.tiptech.tipqadatamodel.dto.TCMInventoryDeleteOrReactivateRequestDTO;
+import com.tiptech.tipqadatamodel.dto.TCMInventoryListResponseDTO;
+import com.tiptech.tipqadatamodel.dto.TCMInventoryPartDataDTO;
+import com.tiptech.tipqadatamodel.dto.TCMInventoryPartResponseDTO;
+import com.tiptech.tipqadatamodel.dto.TCMInventoryPoValidationDTO;
+import com.tiptech.tipqadatamodel.dto.TCMInventoryRecordDTO;
+import com.tiptech.tipqadatamodel.dto.TCMInventorySaveOrUpdateRequestDTO;
+import com.tiptech.tipqadatamodel.dto.TCMInventorySaveOrUpdateResponseDTO;
+import com.tiptech.tipqadatamodel.dto.TcmRequalificationRequestDTO;
+import com.tiptech.tipqadatamodel.dto.ToolNumLookUpRequestDTO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.StringHelper;
-import com.tiptech.tipqaservices.dto.*;
+import com.tiptech.tipqaservices.dto.AddMaterialAllocationToGridRequestDTO;
+import com.tiptech.tipqaservices.dto.AddMaterialAllocationToGridResponseDTO;
+import com.tiptech.tipqaservices.dto.DeleteMaterialAllocationRequestDTO;
+import com.tiptech.tipqaservices.dto.GetMaterialAllocationListRequestDTO;
+import com.tiptech.tipqaservices.dto.GetMaterialAllocationListResponseDTO;
+import com.tiptech.tipqaservices.dto.SaveMaterialAllocationRequestDTO;
 import com.tiptech.tipqaservices.enums.ValidationType;
 import com.tiptech.tipqaservices.util.ResultAndMessage;
-import org.springframework.beans.BeanUtils;
-import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.stereotype.Service;
-
 import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
 import java.util.stream.Collectors;
+import org.springframework.beans.BeanUtils;
 
 /**
  *
@@ -226,5 +250,16 @@ public class TCMInventoryMasterService {
         saveObjectList.add(requalification);
 
         tcmInventoryDAO.saveOrUpdateObjects(saveObjectList);
+    }
+
+    public ImSetup getImSetup(BaseRequestDTO request) {
+        List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
+        return temperatureControlledMaterialDAO.getImSetupByRevision(temperatureControlledMaterialDAO.getMaxImSetupRevision(request.getBusinessUnit()), businessUnitList);
+    }
+    
+    public boolean validateToolNum(ToolNumLookUpRequestDTO req) {
+        ValidationType validationType = ValidationType.Lookup;
+        ResultAndMessage validationData = validationService.validateToolNumber(req.getToolNum(), req.getBusinessUnit(), validationType);
+        return validationData.isSuccessful;
     }
 }

@@ -1,4 +1,4 @@
-// LINT_TAG 9212EA27C1902D1CE444223CB7B73BFACD538420E2608110F33868D0826D7525
+// LINT_TAG FDDA1A7BB4A87C06C622CA62488CEA56AD2F0E11FCC647A66F892BB76505D650
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -6,9 +6,29 @@
  */
 package com.tiptech.tipqaweb.controller;
 
-import com.tiptech.tipqadatamodel.dto.*;
+import com.tiptech.tipqadatamodel.dto.BaseDTO;
+import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
+import com.tiptech.tipqadatamodel.dto.ImSetupResponseDTO;
+import com.tiptech.tipqadatamodel.dto.QueryRequestDTO;
+import com.tiptech.tipqadatamodel.dto.TCMInventoryDeleteOrReactivateRequestDTO;
+import com.tiptech.tipqadatamodel.dto.TCMInventoryGetMaxContainerDTO;
+import com.tiptech.tipqadatamodel.dto.TCMInventoryListResponseDTO;
+import com.tiptech.tipqadatamodel.dto.TCMInventoryPartDataDTO;
+import com.tiptech.tipqadatamodel.dto.TCMInventoryPartResponseDTO;
+import com.tiptech.tipqadatamodel.dto.TCMInventoryPoValidationDTO;
+import com.tiptech.tipqadatamodel.dto.TCMInventorySaveOrUpdateRequestDTO;
+import com.tiptech.tipqadatamodel.dto.TCMInventorySaveOrUpdateResponseDTO;
+import com.tiptech.tipqadatamodel.dto.TCMInventoryValidatePoResponseDTO;
+import com.tiptech.tipqadatamodel.dto.TcmRequalificationRequestDTO;
+import com.tiptech.tipqadatamodel.dto.ToolNumLookUpRequestDTO;
+import com.tiptech.tipqadatamodel.dto.ValidateResponseDTO;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
-import com.tiptech.tipqaservices.dto.*;
+import com.tiptech.tipqaservices.dto.AddMaterialAllocationToGridRequestDTO;
+import com.tiptech.tipqaservices.dto.AddMaterialAllocationToGridResponseDTO;
+import com.tiptech.tipqaservices.dto.DeleteMaterialAllocationRequestDTO;
+import com.tiptech.tipqaservices.dto.GetMaterialAllocationListRequestDTO;
+import com.tiptech.tipqaservices.dto.GetMaterialAllocationListResponseDTO;
+import com.tiptech.tipqaservices.dto.SaveMaterialAllocationRequestDTO;
 import com.tiptech.tipqaservices.service.TCMInventoryMasterService;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -187,6 +207,36 @@ public class TCMInventoryMasterController {
         try {
             if(request != null && request.validate()) {
                 tcmInventoryMasterService.requalifyInventory(request);
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "tcm/getImSetup", method = RequestMethod.PUT)
+    public ImSetupResponseDTO getImSetup(@RequestBody BaseRequestDTO request) throws Throwable {
+        ImSetupResponseDTO response = new ImSetupResponseDTO();
+        try {
+            if(request != null && request.validate()) {
+                response.setImSetup(tcmInventoryMasterService.getImSetup(request));
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "tcm/validateToolNum", method = RequestMethod.PUT)
+    public ValidateResponseDTO toolNumLookUp(@RequestBody ToolNumLookUpRequestDTO request) throws Throwable {
+        ValidateResponseDTO response = new ValidateResponseDTO();
+        try {
+            if(request != null && request.validate()) {
+                response.setValid(tcmInventoryMasterService.validateToolNum(request));
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);

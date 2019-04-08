@@ -1,4 +1,4 @@
-// LINT_TAG E5222A5CB07424429D03F2739C832F55769A56D2B6C2C05DEC0DC47687D2D52E
+// LINT_TAG 22F38CAE7587EA5E8F8DFC2D14FD49D574B81D4542B65430DA2AA0AD72F47C3
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.AcGtAccess;
@@ -1163,6 +1163,7 @@ public class SecurityDAO extends BaseDAO {
         modulePropertyMap.put("srTrace", "SR");
         modulePropertyMap.put("tmTrace", "TM");
         modulePropertyMap.put("mdAccess", "MD");
+        modulePropertyMap.put("tcmAccess", "TCM");
 
         return modulePropertyMap;
     }
