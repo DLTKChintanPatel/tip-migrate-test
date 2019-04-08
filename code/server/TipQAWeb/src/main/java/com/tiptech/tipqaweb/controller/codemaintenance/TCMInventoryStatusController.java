@@ -44,7 +44,7 @@ public class TCMInventoryStatusController {
                     .body(service.getInventoryStatus("A".equals(request.getrStatus())));
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
-            return ResponseEntity.status(500)
+            return ResponseEntity.status(200)
                     .body(new ResponseDTO<>(e));
         }
     }
@@ -55,19 +55,19 @@ public class TCMInventoryStatusController {
             return ResponseEntity.status(201).body(service.create(dto));
         } catch (ResourceNotFoundError e) {
             logger.error(e.getMessage());
-            return ResponseEntity.status(404)
+            return ResponseEntity.status(200)
                     .body(new ResponseDTO(e));
         } catch (UnsupportedBusinessUnitError e) {
             logger.error(e.getMessage());
-            return ResponseEntity.status(403)
+            return ResponseEntity.status(200)
                     .body(new ResponseDTO(e));
         } catch (ConstraintViolationException e) {
             logger.error(e.getMessage(), e);
-            return ResponseEntity.status(400)
+            return ResponseEntity.status(200)
                     .body(new ResponseDTO(new Exception(e.getCause().getMessage())));
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
-            return ResponseEntity.status(500)
+            return ResponseEntity.status(200)
                     .body(new ResponseDTO(e));
         }
     }
@@ -79,21 +79,17 @@ public class TCMInventoryStatusController {
         dto.setId(id);
         try {
             return ResponseEntity.status(200).body(service.patch(dto));
-        } catch (ResourceNotFoundError e) {
+        } catch (ResourceNotFoundError | UnsupportedBusinessUnitError e) {
             logger.error(e.getMessage());
-            return ResponseEntity.status(404)
-                    .body(new ResponseDTO(e));
-        } catch (UnsupportedBusinessUnitError e) {
-            logger.error(e.getMessage());
-            return ResponseEntity.status(403)
+            return ResponseEntity.status(200)
                     .body(new ResponseDTO(e));
         } catch (ConstraintViolationException e) {
             logger.error(e.getMessage(), e);
-            return ResponseEntity.status(400)
+            return ResponseEntity.status(200)
                     .body(new ResponseDTO(new Exception(e.getCause().getMessage())));
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
-            return ResponseEntity.status(500)
+            return ResponseEntity.status(200)
                     .body(new ResponseDTO(e));
         }
     }
@@ -103,17 +99,13 @@ public class TCMInventoryStatusController {
         try {
             return ResponseEntity.status(200)
                     .body(service.setInventoryActive(id, true));
-        } catch (ResourceNotFoundError e) {
+        } catch (ResourceNotFoundError | UnsupportedBusinessUnitError e) {
             logger.error(e.getMessage());
-            return ResponseEntity.status(404)
-                    .body(new ResponseDTO(e));
-        } catch (UnsupportedBusinessUnitError e) {
-            logger.error(e.getMessage());
-            return ResponseEntity.status(403)
+            return ResponseEntity.status(200)
                     .body(new ResponseDTO(e));
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
-            return ResponseEntity.status(500)
+            return ResponseEntity.status(200)
                     .body(new ResponseDTO(e));
         }
     }
@@ -125,11 +117,11 @@ public class TCMInventoryStatusController {
                     .body(service.setInventoryActive(id, false));
         } catch (UnsupportedBusinessUnitError e) {
             logger.error(e.getMessage());
-            return ResponseEntity.status(403)
+            return ResponseEntity.status(200)
                     .body(new ResponseDTO(e));
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
-            return ResponseEntity.status(500)
+            return ResponseEntity.status(200)
                     .body(new ResponseDTO(e));
         }
     }
