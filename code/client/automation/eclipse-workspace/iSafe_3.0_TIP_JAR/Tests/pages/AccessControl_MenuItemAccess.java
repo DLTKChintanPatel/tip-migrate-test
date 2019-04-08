@@ -304,6 +304,7 @@ public void moduleSetUpSingleCheckBox(String values) {
 	try {
 		String check = findWebElement(checkbox).getAttribute("aria-checked");
 		if(check.equalsIgnoreCase("true")) {
+			moveToElement(checkbox);
 			testStepPassed(checkboxValue+" checkbox is default to true");
 		}
 		else {
@@ -377,6 +378,7 @@ public void moduleSetUpSingleCheckBox(String values) {
 		String check = findWebElement(checkbox).getAttribute("aria-checked");
 		
 		if(check.equalsIgnoreCase("false")) {
+			moveToElement(checkbox);
 			testStepPassed(checkboxValue+" checkbox is default to false");
 		}
 		else {

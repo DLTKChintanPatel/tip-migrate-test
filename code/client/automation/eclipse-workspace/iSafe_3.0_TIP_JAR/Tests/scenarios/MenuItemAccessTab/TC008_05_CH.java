@@ -50,7 +50,7 @@ public class TC008_05_CH extends ApplicationKeywords{
 		//WR-V-35484-0014.02 Base Script Developed We want to insert Model Name not yet Tested. Developed on 9/1/2019
 		testStepInfo("WR-V-35484-0014.02");
 		accessControl.verifyDefaultDropdownOption("N");
-		accessControl.validateColumnDetailsMenuItemAccess(tabelColumndata);
+		accessControl.validateColumnDetailsMenuItemAccess();
 
 		//WR-V-35484-0014.04
 		testStepInfo("WR-V-35484-0014.04");

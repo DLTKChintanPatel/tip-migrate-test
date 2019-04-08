@@ -66,10 +66,10 @@ public class TC008_07_IP extends ApplicationKeywords{
 		clickOnTab("Menu Item Access");
 		clickOnButton("Module Setup");
 
-		/*	//WR-V-35484-0017.02 Base Script Developed We want to insert Model Name not yet Tested. Developed on 9/1/2019
+	//WR-V-35484-0017.02 Base Script Developed We want to insert Model Name not yet Tested. Developed on 9/1/2019
 		testStepInfo("WR-V-35484-0017.02");
 		accessControl.verifyDefaultDropdownOption("N");
-		accessControl.validateColumnDetailsMenuItemAccess(tabelColumndata);
+		accessControl.validateColumnDetailsMenuItemAccess();
 		
 		//WR-V-35484-0017.03 Base Script Developed We want to insert Model Name not yet Tested. Developed on 17/1/2019
 		testStepInfo("WR-V-35484-0017.03");
@@ -156,7 +156,7 @@ public class TC008_07_IP extends ApplicationKeywords{
 		
 		testStepInfo("WR-V-35484-0017.24");
 		accessControl_MenuItemAccess.verifyCheckboxDefaultValueisFalse(formName,checkBox18);
-		*/
+		
 		testStepInfo("WR-V-35484-0017.25");
 		accessControl.verifyCheckboxDefaultValueisTrue(formName,checkBox15);
 		accessControl.clickOnCheckbox(formName,checkBox15,option1);

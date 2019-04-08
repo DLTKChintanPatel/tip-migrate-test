@@ -135,7 +135,7 @@ public class TC001_02_LoginsTab extends ApplicationKeywords{
 		//WR-V-35484-0004.27
 		//TODO: Figure out what makes this become enabled since requirement 0004.18 above ensures it defaults to disabled...
 		clickOnButton("Modify Password");
-		accessControl.verifyModalWindowIsDisplayed();
+		//accessControl.verifyModalWindowIsDisplayed();
 		
 		//WR-V-35484-0004.28
 		administration.validateInputFieldDisplayed("Enter Your Password");

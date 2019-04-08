@@ -31,6 +31,7 @@ public class TC011_05_LoginID_Relation extends ApplicationKeywords{
 		String exportLicense = retrieve("ExportLicense");
 		String exportLoginId = retrieve("ExportLoginId");
 		String multipleLoginId = retrieve("MultipleLoginId");
+		String popupHeaderName = retrieve("popupHeaderName");
 		clickOnSideTab("Access Control");
 		clickOnAccessControlTab("Login ID");	
 		accessControl.enterQueryDetails(loginIdFieldName, loginId);
@@ -42,95 +43,129 @@ public class TC011_05_LoginID_Relation extends ApplicationKeywords{
 		administration.clickOnExistingColumn("gridListContainer","Export License",exportLicense);
 		administration.doubleClickOnElement("Export License",exportLicense);
 		clickOnTab("Login ID Relation");
-
-		administration.deleteExistingGridRow("Login ID", "loginIdExportRelListGridContainer", "Delete", "Do you want to Delete the Record?", "Yes");
-		//WR-V-35484-0440.01
-		administration.verifyTabMayPresent("Login ID Relation");
-		
-		//WR-V-35484-0440.02
-		/*administration.verifyGridMayPresent("loginIdExportRelListGridContainer");
-		administration.clickonGridButton("pageContent","Insert Multiple");
-		accessControl.enterQueryDetailsofProjectAccess("Login ID", loginId);
-		clickOnButton("QUERY");
-		
-		accessControl.clickOnOkButtonForFindProject("loginIdQuery","Ok");
-		
-		accessControl.clickonConfigurationButton("pageContent","Save");*/
 	
 		
-		//administration.clickonGridButton("pageContent","Insert Multiple");
+		//WR-V-35484-0440.01
+		testStepInfo("WR-V-35484-0440.01");
+		administration.verifyTabMayPresent("Login ID Relation");
+		
 		//WR-V-35484-0440.03
+		testStepInfo("WR-V-35484-0440.03");
 		administration.verifyExportLicenseGridContainingData("Login ID","Login Id",exportLoginId , "loginIdExportRelListGridContainer", "loginIdQuery");
+		
 		//WR-V-35484-0440.04
-		/*administration.verifyExportLicenseGridContainingData("First Name","First Name",exportLoginId , "loginIdExportRelListGridContainer", "loginIdQuery");
+		testStepInfo("WR-V-35484-0440.04");
+		administration.verifyExportLicenseGridContainingDatas("Login ID","First Name",exportLoginId , "loginIdExportRelListGridContainer", "loginIdQuery");
+		
 		//WR-V-35484-0440.05
-		administration.verifyExportLicenseGridContainingData("Last Name","Last Name",exportLoginId , "loginIdExportRelListGridContainer", "loginIdQuery");
-
+		testStepInfo("WR-V-35484-0440.05");
+		administration.verifyExportLicenseGridContainingDatas("Login ID","Last Name",exportLoginId , "loginIdExportRelListGridContainer", "loginIdQuery");
+		
+		
+		//WR-V-35484-0440.02
+		testStepInfo("WR-V-35484-0440.02");
+		administration.verifyGridMayPresent("loginIdExportRelListGridContainer");
+		administration.clickonGridButton("pageContent","Insert Multiple");
+		accessControl.enterQueryDetailsofProjectAccess("Login ID", exportLoginId);
+		clickOnButton("Query");
+		accessControl.clickOnOkButtonForFindProject("loginIdQuery","Ok");
+		clickOnConfigurationButton("Save","pageContent");
+		
 		//WR-V-35484-0440.10
+		testStepInfo("WR-V-35484-0440.10");
 		administration.isInsertMultipleButtonPresentinGridHeader("loginIdExportRelListGridContainer");
 		//WR-V-35484-0440.06
+		testStepInfo("WR-V-35484-0440.06");
 		administration.verifyExportLicenseGridContainingCheckboxisDefaultValue("Permission", "true", exportLoginId, "loginIdExportRelListGridContainer");
+		
 		//WR-V-35484-0440.07
-		administration.verifyExportLicenseGridContainDataWithLoginIdRelation("Revision","Revision",exportLoginId , "loginIdExportRelListGridContainer","auditExportLicenseGridContainer" );
+		testStepInfo("WR-V-35484-0440.07");
+		administration.verifyLoginIdRelationGridDataWithExportLicensePage("Login ID","Revision",exportLoginId , "loginIdExportRelListGridContainer","gridListContainer" );
+		
 		//WR-V-35484-0440.08
-		administration.verifyExportLicenseGridContainDataWithLoginIdRelation("Date Revised","Date Revised",exportLoginId ,"loginIdExportRelListGridContainer","auditExportLicenseGridContainer" );
+		testStepInfo("WR-V-35484-0440.08");
+		administration.verifyLoginIdRelationGridDataWithExportLicensePage("Login ID","Date Revised",exportLoginId ,"loginIdExportRelListGridContainer","gridListContainer");
+		
 		//WR-V-35484-0440.09
-		administration.verifyExportLicenseGridContainDataWithLoginIdRelation("Revised By","Revised By",exportLoginId , "loginIdExportRelListGridContainer","auditExportLicenseGridContainer");
+		testStepInfo("WR-V-35484-0440.09");
+		administration.verifyLoginIdRelationGridDataWithExportLicensePage("Login ID","Revised By",exportLoginId , "loginIdExportRelListGridContainer","gridListContainer");
+		
 		//WR-V-35484-0440.15
-		administration.clickOnExistingColumn("Login ID");
-		accessControl.clickonConfigurationButton("print-view-container", "Delete");
-		administration.clickonDeletePopupButton("Delete Record","Yes");
-
+		testStepInfo("WR-V-35484-0440.15");
+		administration.clickOnExistingGridColumns("Login ID", exportLoginId, "loginIdExportRelListGridContainer");
+		waitTime(2);
+		administration.insertOrDeleteButton("minus");
+		administration.verifyPopUp("Yes","Do you want to Delete the Record?");
+		clickOnConfigurationButton("Save","pageContent");
+		
 		//WR-V-35484-0440.16
+		testStepInfo("WR-V-35484-0440.16");
 		administration.clickonGridButton("pageContent","Insert Multiple");
 		accessControl.enterQueryDetailsofProjectAccess("Login ID", exportLoginId);
-		clickOnButton("QUERY");
+		clickOnButton("Query");
 		accessControl.clickOnOkButtonForFindProject("loginIdQuery","Ok");
-		administration.clickOnExistingColumn("Login ID");
-		accessControl.clickonConfigurationButton("print-view-container", "Delete");
-		administration.clickonDeletePopupButton("Delete Record","Yes");
+		waitTime(2);
+		administration.clickOnExistingGridColumns("Login ID", exportLoginId, "loginIdExportRelListGridContainer");
+		administration.insertOrDeleteButton("minus");
+		administration.verifyPopUp("Yes","Do you want to Delete the Record?");
+		
 		//WR-V-35484-0440.17
-		administration.verifyButtonIsEnabled("pageContent", "New");
-		administration.verifyButtonIsEnabled("pageContent", "Delete");
+		testStepInfo("WR-V-35484-0440.17");
+		administration.verifyHeaderButtoninEditMode("Save");
+		administration.verifyHeaderButtoninEditMode("Cancel");
+		
 		//WR-V-35484-0440.18
-		administration.deleteExistingGridRow("Login ID", "print-view-container", "Delete", "Do you want to Delete the Record?", "Yes");
+		testStepInfo("WR-V-35484-0440.18");
 		administration.clickonGridButton("pageContent","Insert Multiple");
-		accessControl.enterQueryDetailsofProjectAccess("Login ID", exportLoginId);
-		clickOnButton("QUERY");
+		accessControl.enterQueryDetailsofProjectAccess("Login ID","u_250019");
+		clickOnButton("Query");
 		accessControl.clickOnOkButtonForFindProject("loginIdQuery","Ok");
-		accessControl.clickonConfigurationButton("pageContent","Cancel");
+		clickOnConfigurationButton("Cancel","pageContent");
+		clickOnConfigurationButton("Save","pageContent");
 		administration.verifyTableIsEmpty("loginIdExportRelListGridContainer");
-		//administration.verifyTableDoesNotContain("Login ID", exportLoginId,"loginIdExportRelListGridContainer" );
+		
 		//WR-V-35484-0440.19
-		administration.deleteExistingGridRow("Login ID", "print-view-container", "Delete", "Do you want to Delete the Record?", "Yes");
+		testStepInfo("WR-V-35484-0440.19");
 		administration.clickonGridButton("pageContent","Insert Multiple");
 		accessControl.enterQueryDetailsofProjectAccess("Login ID", exportLoginId);
-		clickOnButton("QUERY");
+		clickOnButton("Query");
 		accessControl.clickOnOkButtonForFindProject("loginIdQuery","Ok");
-		accessControl.clickonConfigurationButton("pageContent","Save");
-		administration.verifyTableContains("Login ID", exportLoginId,"loginIdExportRelListGridContainer" );
+		clickOnConfigurationButton("Save","pageContent");
+		administration.verifyDataAddedInGrid("Login ID", exportLoginId,"loginIdExportRelListGridContainer" );
+		
 		//WR-V-35484-0440.20
+		testStepInfo("WR-V-35484-0440.20");
 		int revisionNoBeforeClickApply=administration.verifyRevisionNoInLoginIdRelationTab("Revision",exportLoginId,"loginIdExportRelListGridContainer" );
 		administration.clickonGridButton("pageContent","Insert Multiple");
 		accessControl.enterQueryDetailsofProjectAccess("Login ID", exportLoginId);
-		clickOnButton("QUERY");
+		clickOnButton("Query");
 		accessControl.clickOnOkButtonForFindProject("loginIdQuery","Ok");
-		accessControl.clickonConfigurationButton("pageContent","Save");
+		clickOnConfigurationButton("Save","pageContent");
 		int revisionNoAfterClickApply =administration.verifyRevisionNoInLoginIdRelationTab("Revision",exportLoginId,"loginIdExportRelListGridContainer" );
 		administration.verifyRevisionIncrement(revisionNoBeforeClickApply,revisionNoAfterClickApply);
 		
 		//WR-V-35484-0440.12
+		testStepInfo("WR-V-35484-0440.12");
+		administration.clickOnExistingGridColumns("Login ID", exportLoginId, "loginIdExportRelListGridContainer");
 		administration.deleteExistingGridRow("Login ID", "print-view-container", "Delete", "Do you want to Delete the Record?", "Yes");
+		clickOnConfigurationButton("Save","pageContent");
 		administration.clickonGridButton("pageContent","Insert Multiple");
+		clickOnButton("Query");
+		administration.selectMultipleFindFormdata("findLoginIdQueryResult","Login Id",multipleLoginId,"findLoginIdQueryResult");
+		accessControl.clickOnOkButtonForFindProject("loginIdQuery","Ok");
+		clickOnConfigurationButton("Save","pageContent");
+		
+		//WR-V-35484-0440.11  
+		testStepInfo("WR-V-35484-0420.16");
+		administration.clickonGridButton("pageContent","Insert Multiple");
+		administration.verifyPopUpWindow(popupHeaderName);
 		accessControl.enterQueryDetailsofProjectAccess("Login ID", exportLoginId);
-		clickOnButton("QUERY");
-		administration.selectMultipleFromFindForm("findLoginIdQueryResult","Login Id",multipleLoginId,"findLoginIdQueryResult");
-		clickOnButton("OK");*/
-		if(accessControl.testFailure || administration.testFailure) {
+		clickOnButton("Query");
+		accessControl.clickOnOkButtonForFindProject("loginIdQuery","Cancel");
+	
+	if(accessControl.testFailure || administration.testFailure) {
 			this.testFailure = true;
 		}
-		
-
 
 	}
 

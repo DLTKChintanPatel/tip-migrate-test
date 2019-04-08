@@ -41,7 +41,7 @@ public class TC008_16_DM extends ApplicationKeywords {
 		// Tested. Developed on 9/1/2019
 		testStepInfo("WR-V-35484-0015.02");
 		accessControl.verifyDefaultDropdownOption("N");
-		accessControl.validateColumnDetailsMenuItemAccess(tabelColumndata);
+		accessControl.validateColumnDetailsMenuItemAccess();
 
 		// WR-V-35484-0015.03
 		testStepInfo("WR-V-35484-0015.03");

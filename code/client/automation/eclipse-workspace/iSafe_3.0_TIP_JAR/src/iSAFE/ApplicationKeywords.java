@@ -3,6 +3,7 @@ package iSAFE;
 import java.io.File;
 
 import java.io.FileInputStream;
+import java.io.FileReader;
 import java.nio.file.Path;
 import java.nio.file.Paths;
 import java.text.DateFormat;
@@ -10,6 +11,7 @@ import java.text.SimpleDateFormat;
 import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
+import java.util.Properties;
 
 import org.apache.poi.hssf.usermodel.HSSFWorkbook;
 import org.apache.poi.ss.usermodel.Sheet;
@@ -57,7 +59,28 @@ public class ApplicationKeywords extends APIKeywords {
 		return tableRows;
 
 	}
-	
+	public void clickOnConfigurationButtonI1(String titleName,String id) {
+		try {
+		//id code usage = pageContent
+		//id for Query Tab = pageContent
+		//id for security Tab in autoLogin Creation = reporting
+
+		String buttonXpath = ""+titleName+" Button#xpath=//div[@id='"+id+"']//button[text()='"+titleName+"']";
+		if(isElementDisplayed(buttonXpath))
+		{
+		clickOnSpecialElement(buttonXpath);
+		testStepPassed(""+titleName+" button is clicked");
+		}
+		else {
+		testStepFailed(""+titleName+" button is not clicked");
+		}
+		} catch (Exception e) {
+		testStepFailed(""+titleName+" button is not clicked");
+		e.printStackTrace();
+		}
+
+		}
+
 	public void clickOnFindFormOK() {
 		waitTime(3);
 		String btn_ok = "OK#xpath=//div[@id='massUpdate']//div[contains(text(),'Ok')]";
@@ -218,45 +241,44 @@ public class ApplicationKeywords extends APIKeywords {
 	public int getTableRowIndexs(String id, String tableHeader, String headerName,String expectedResult) {
 		int index = 1;
 		try { 
-			String table = "Table#xpath=//div[@id='"+id+"']";
-			int columnIndex = getTableColumnIndexs(id, table, tableHeader, headerName);
-			WebElement tableXpath=findWebElement(table);
-			String rowvalue = "Rows#xpath=//tr[contains(@class,'dx-data-row')]//td["+columnIndex+"]";
-			List<WebElement> tableHeadersXpath = findWebElementsFrom(tableXpath, rowvalue);
+		String table = "Table#xpath=//div[@id='"+id+"']";
+		int columnIndex = getTableColumnIndexs(id, table, tableHeader, headerName);
+		WebElement tableXpath=findWebElement(table);
+		String rowvalue = "Rows#xpath=//tr[contains(@class,'dx-data-row')]//td["+columnIndex+"]";
+		List<WebElement> tableHeadersXpath = findWebElementsFrom(tableXpath, rowvalue);
 
-			for (WebElement element : tableHeadersXpath) {
-				String rowData = element.getText().trim();
-				if(rowData.equals("")) {
-					scrolltoElement(id, index, columnIndex);
-					rowData = element.getText().trim();
-					if (rowData.equals(expectedResult)) {
-						/*WebElement scrolltoBegining = driver.findElement(By.xpath("//div[@id='"+id+"']//tr[contains(@class,'dx-data-row')][1]//td[1]"));
-							((JavascriptExecutor) driver).executeScript("arguments[0].scrollIntoView({behavior: 'instant', block: 'start', inline: 'start'});", scrolltoBegining);
-						 */break;
-					} else {
-						index++;
-					}
-				}
-				else {
-					if (rowData.equals(expectedResult)) {
-						/*WebElement scrolltoBegining = driver.findElement(By.xpath("//div[@id='"+id+"']//tr[contains(@class,'dx-data-row')][1]//td[1]"));
-						((JavascriptExecutor) driver).executeScript("arguments[0].scrollIntoView({behavior: 'instant', block: 'start', inline: 'start'});", scrolltoBegining);
-						 */break;
-					} else {
-						index++;
-					}
-				}
+		for (WebElement element : tableHeadersXpath) {
+		String rowData = element.getText().trim();
+		if(rowData.equals("")) {
+		scrolltoElement(id, index, columnIndex);
+		rowData = element.getText().trim();
+		if (rowData.equals(expectedResult)) {
+		/*WebElement scrolltoBegining = driver.findElement(By.xpath("//div[@id='"+id+"']//tr[contains(@class,'dx-data-row')][1]//td[1]"));
+		((JavascriptExecutor) driver).executeScript("arguments[0].scrollIntoView({behavior: 'instant', block: 'start', inline: 'start'});", scrolltoBegining);
+		*/break;
+		} else {
+		index++;
+		}
+		}
+		else {
+		if (rowData.equals(expectedResult)) {
+		WebElement scrolltoBegining = driver.findElement(By.xpath("//div[@id='"+id+"']//tr[contains(@class,'dx-header-row')][1]//td[1]"));
+		((JavascriptExecutor) driver).executeScript("arguments[0].scrollIntoView({behavior: 'instant', block: 'start', inline: 'start'});", scrolltoBegining);
+		break;
+		} else {
+		index++;
+		}
+		}
 
 
-			}
+		}
 
 		} catch (Exception e) {
-			testStepFailed("Retrieving table header index functionality failed. ERROR :" + e.getMessage());
-			e.printStackTrace();
+		testStepFailed("Retrieving table header index functionality failed. ERROR :" + e.getMessage());
+		e.printStackTrace();
 		}
 		return index;
-	}
-
+		}
 
 	public int getTableColumnIndexs(String id, String table, String tableHeader, String headerName) {
 			int index = 1;
@@ -299,7 +321,7 @@ public class ApplicationKeywords extends APIKeywords {
 	}
 	//TODO add id	
 	public int getTableRowIndex(String fieldName) {
-		String columnData ="Grid Row#xpath= //tipgrid//td[contains(text(),'"+fieldName+"')]/..";
+		String columnData ="Grid Row#xpath= //tipgrid//td[contains(text(),\""+fieldName+"\")]/..";
 		int inputValue = 0;
 		if(isElementPresent(columnData)) {
 			WebElement columnDataValues=findWebElement(columnData);
@@ -469,24 +491,35 @@ public class ApplicationKeywords extends APIKeywords {
 		//id for Query Tab = pageContent
 		//id for security Tab in autoLogin Creation = reporting
 
-		String buttonXpath = ""+titleName+" Button#xpath=//div[@id='"+id+"']//button[@title='"+titleName+"']";
-		if(isElementDisplayed(buttonXpath))
-		{
-			clickOn(buttonXpath);
-			testStepPassed(""+titleName+" button is clicked");
-		}
-		else {
+		try {
+			String buttonXpath = ""+titleName+" Button#xpath=//div[@id='"+id+"']//button[@title='"+titleName+"']";
+			if(isElementDisplayed(buttonXpath))
+			{
+				clickOnSpecialElement(buttonXpath);
+				testStepPassed(""+titleName+" button is clicked");
+			}
+			else {
+				testStepFailed(""+titleName+" button is not clicked");
+			}
+		} catch (Exception e) {
+			// TODO Auto-generated catch block
+			e.printStackTrace();
 			testStepFailed(""+titleName+" button is not clicked");
 		}
 
 	}
 
 	public void clickOnAccessControlButton(String fieldLabel, String id) {
-
+      try {
 		String okButtonXpath = ""+fieldLabel+" Button#xpath=//div[@id='"+id+"']//button[text()='"+fieldLabel+"']";
 		clickOn(okButtonXpath);
+		testStepPassed("The "+fieldLabel+" is clicked ");
 
 	}
+      catch(Exception e) {
+    	  testStepFailed(" The "+fieldLabel+" is not clicked ");
+      }
+	}     
 
 	public void verifyRecordIsInserted(String headerName, String expectedResult, String gridId) {
 		String actualResult = null;
@@ -921,16 +954,34 @@ public class ApplicationKeywords extends APIKeywords {
 		tstamp = currentDataandTime.replaceAll("/", "_");
 		return tstamp;
 	}
-	
+		
 	public String timeStampdd_HH_MM()
 	{
-		String tstamp = null;
-		DateFormat dateFormat = new SimpleDateFormat("dd/HH/mm");
-		Date date = new Date();
-		
-		String currentDataandTime = dateFormat.format(date);
-		tstamp = currentDataandTime.replaceAll("/", "");
-		return tstamp;
+	String tstamp = null;
+	DateFormat dateFormat = new SimpleDateFormat("d/M/m/s");
+	Date date = new Date();
+
+	String currentDataandTime = dateFormat.format(date);
+	tstamp = currentDataandTime.replaceAll("/", "");
+	return tstamp;
+	}
+
+	public String getLoginfromPropertyFile() 
+	{
+	String NewLogin_ID = null;
+	try
+	{
+	Properties properties = new Properties();
+	FileReader reader = new FileReader("./config/AutoLoginCreatedDetails.properties");
+	properties.load(reader);
+
+	NewLogin_ID = properties.getProperty("NewLogin_ID-0");
+	}
+	catch (Exception e) {
+	testStepFailed("Failed to get Value from Property File");
+	}
+
+	return NewLogin_ID;
 	}
 	
 }

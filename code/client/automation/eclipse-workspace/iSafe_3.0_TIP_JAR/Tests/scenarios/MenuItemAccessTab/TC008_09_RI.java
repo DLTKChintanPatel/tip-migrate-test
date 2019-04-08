@@ -37,7 +37,10 @@ clickOnAccessControlTab("Login ID");
 accessControl.enterQueryDetails(loginIdFieldName, loginId);
 clickOnButton("Ok");
 clickOnSideTab("Access Control");
-clickOnAccessControlTab("Menu Item Access");	
+clickOnAccessControlTab("Menu Item Access");
+/*accessControl.selectDropdownMenuItemAccessValue("RI");
+clickOnTab("Menu Item Access");
+clickOnButton("Module Setup");*/
 
 //WR-V-35484-0020.01
 testStepInfo("WR-V-35484-0020.01");
@@ -48,7 +51,7 @@ clickOnTab("Menu Item Access");
 
 testStepInfo("WR-V-35484-0020.02");
 accessControl.verifyDefaultDropdownOption("N");
-accessControl.validateColumnDetailsMenuItemAccess(tabelColumndata);
+accessControl.validateColumnDetailsMenuItemAccess();
 
 testStepInfo("WR-V-35484-0017.03");
 clickOnButton("Module Setup");
@@ -90,6 +93,11 @@ accessControl_MenuItemAccess.verifyCheckboxDefaultValueisFalse("Receiving Inspec
 
 testStepInfo("WR-V-35484-0020.13");
 accessControl_MenuItemAccess.verifyCheckboxDefaultValueisFalse("Receiving Inspection Setup","Allow Edit of Serial Numbers for Closed Inspections on the Lot Results Tab");	
+
+
+testStepInfo("WR-V-35484-0020.14");
+accessControl_MenuItemAccess.verifyCheckboxisDisabled("Receiving Inspection Setup","Allow Edit of Quantities for Closed Inspections on the Lot Results Tab");
+accessControl.clickOnCheckbox("Receiving Inspection Setup","Allow Edit of Closed Inspections With the Exception of Quantities on the Lot Results Tab","false");
 
 
 testStepInfo("WR-V-35484-0020.15");

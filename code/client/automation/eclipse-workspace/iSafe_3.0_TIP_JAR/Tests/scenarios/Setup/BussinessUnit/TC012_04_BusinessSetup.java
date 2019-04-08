@@ -1,6 +1,7 @@
 package scenarios.Setup.BussinessUnit;
 
 
+
 import baseClass.BaseClass;
 import iSAFE.ApplicationKeywords;
 import pages.AccessControl;
@@ -61,6 +62,7 @@ public class TC012_04_BusinessSetup extends ApplicationKeywords{
 		testStepInfo("WR-V-35484-0490.03");
 		setup.verifyTextBoxFieldValueisEmpty("Business Name", "ng-empty");
 		
+		
 		//WR-V-35484-0490.04
 		testStepInfo("WR-V-35484-0490.04");
 		setup.verifyTextBoxFieldValueisEmpty("Address Line 1", "ng-empty");
@@ -90,7 +92,7 @@ public class TC012_04_BusinessSetup extends ApplicationKeywords{
 		administration.clickOnpopupOkButton("Ok", "warningMess");
 		
 		//WR-V-35484-0490.15  william may say to put this case on hold because it's functionality is different that what we are refer in spreadsheet. updated on 21/12/2018 
-		testStepInfo("WR-V-35484-0490.15 william may say to put this case on hold because it's functionality is different that what we are refer in spreadsheet. updated on 21/12/2018");
+		//testStepInfo("WR-V-35484-0490.15 william may say to put this case on hold because it's functionality is different that what we are refer in spreadsheet. updated on 21/12/2018");
 		//setup.buttonIsDisabled("Remove Image");
 		
 		//WR-V-35484-0490.16
@@ -116,10 +118,29 @@ public class TC012_04_BusinessSetup extends ApplicationKeywords{
 		//WR-V-35484-0490.21
 		testStepInfo("WR-V-35484-0490.21");
 		administration.uploadAttachment("Insert File", "Ok", "Yes");
-		administration.verifyFileMayInsert("Automation Test");
+		administration.verifyFileMayInsert("Automation_Test");
 		
-		//WR-V-35484-0490.12
-		testStepInfo("WR-V-35484-0490.12");
+		//WR-V-35484-0490.10
+				testStepInfo("WR-V-35484-0490.10");
+				administration.uploadimage("Get Image");
+				
+				
+				//WR-V-35484-0490.12
+				testStepInfo("WR-V-35484-0490.12");
+				administration.clickOnCheckboxToDisplayImage();
+				administration.verifyImageUploaded();
+				
+				//WR-V-35484-0490.09
+				testStepInfo("WR-V-35484-0490.09");
+				administration.verifyNavigationPanel();
+				
+				//WR-V-35484-0490.14
+				testStepInfo("WR-V-35484-0490.14");
+				String imageName1 = administration.getTextImageName();
+				administration.uploadimageI1("Get Image","indium_software.png");
+				administration.clickOnCheckboxToDisplayImage();
+				String imageName2 = administration.getTextImageName();
+				administration.verifyOverwriteImage(imageName1, imageName2);
 		
 		
 		//WR-V-35484-0490.22
@@ -127,11 +148,11 @@ public class TC012_04_BusinessSetup extends ApplicationKeywords{
 		administration.verifyCheckboxHeaderLabel("Registration");
 
 		//WR-V-35484-0490.23
-		testStepInfo("WR-V-35484-0490.01");
+		testStepInfo("WR-V-35484-0490.23");
 		setup.verifyinputFieldMayDisplayed("License Registration");
 		
 		//WR-V-35484-0490.25
-		testStepInfo("WR-V-35484-0490.23");
+		testStepInfo("WR-V-35484-0490.25");
 		setup.verifyinputFieldMayDisplayed("Number of Users");
 		
 		//WR-V-35484-0490.27

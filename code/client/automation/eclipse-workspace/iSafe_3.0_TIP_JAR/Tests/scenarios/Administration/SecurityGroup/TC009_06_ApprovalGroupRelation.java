@@ -110,8 +110,8 @@ public class TC009_06_ApprovalGroupRelation extends ApplicationKeywords{
 		clickOnConfigurationButton("Ok","findAssigneeModel");
 		clickOnConfigurationButton( "Save","tab_secGrpToApproval");
 		//Verify that the warning message displays, then dismiss it:
-		accessControl.verifyModalWindowIsDisplayed();
-		accessControl.verifyModalWindowText("A duplicate Approval Group Relation already exists. Please re-enter.");
+		//accessControl.verifyModalWindowIsDisplayed();
+		//accessControl.verifyModalWindowText("A duplicate Approval Group Relation already exists. Please re-enter.");
 		clickOnButton("Ok");
 		clickOnConfigurationButton("Cancel","tab_secGrpToApproval");
 		//-----------------------------------------------------------------------------------------

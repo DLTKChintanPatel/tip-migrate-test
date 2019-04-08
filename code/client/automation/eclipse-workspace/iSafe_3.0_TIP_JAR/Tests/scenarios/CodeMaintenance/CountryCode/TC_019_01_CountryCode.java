@@ -27,6 +27,7 @@ public class TC_019_01_CountryCode extends ApplicationKeywords{
 
 		accessControl = new AccessControl(obj);
 		administration = new Administration(obj);
+		String loginIdFieldName = retrieve("LoginIdFieldName");
 		String loginId = retrieve("LoginID");
 		String countryCode = retrieve("CountryCode");
 		String countryName = retrieve("CountryName");
@@ -307,6 +308,22 @@ public class TC_019_01_CountryCode extends ApplicationKeywords{
 		//WR-IV-AC/NC-0007.06 - Out of Scope: Has invalid requirement highlight color and marked as "Unable to test" on spreadsheet.
 		//WR-IV-AC/NC-0010.05 - Out of Scope: Invalid requirement
 		//WR-IV-AC/NC-0010.07 - Out of Scope: Invalid requirement
+		
+		
+		//WR-IV-AC/NC-0008.09
+		testStepInfo("WR-IV-AC/NC-0008.09");
+		clickOnSideTab("Access Control");
+		clickOnAccessControlTab("Login ID");
+		accessControl.enterQueryDetails(loginIdFieldName, loginId);
+		clickOnButton("Ok");
+		clickOnSideTab("Access Control");
+		clickOnAccessControlTab("Country Code");
+		clickOnButton("OK");
+		accessControl.listData();
+
+		
+		
+		
 		
 		if(accessControl.testFailure || administration.testFailure) {
 			this.testFailure = true;

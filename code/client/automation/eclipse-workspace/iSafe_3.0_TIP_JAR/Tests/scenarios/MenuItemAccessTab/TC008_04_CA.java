@@ -47,16 +47,16 @@ public class TC008_04_CA extends ApplicationKeywords{
 		accessControl.validateDropdownFields(fieldValue);
 		accessControl.selectDropdownMenuItemAccessValue("CA");
 		clickOnTab("Menu Item Access");
-		clickOnButton("Module Setup");
 
-/*
-	/*	//WR-V-35484-0013.02  Base Script Developed We want to insert Model Name not yet Tested. Developed on 9/1/2019
+
+		//WR-V-35484-0013.02  Base Script Developed We want to insert Model Name not yet Tested. Developed on 9/1/2019
 		testStepInfo("WR-V-35484-0013.02");
 		accessControl.verifyDefaultDropdownOption("N");
-		accessControl.validateColumnDetailsMenuItemAccess(tabelColumndata);
+		accessControl.validateColumnDetailsMenuItemAccess();
 		
 		//WR-V-35484-0013.04 Base Script Developed We want to insert Model Name not yet Tested. Developed on 9/1/2019
 		testStepInfo("WR-V-35484-0013.04");
+		clickOnButton("Module Setup");
 		accessControl_MenuItemAccess.verifyMenuItemAccessTabPopupGroupName("General CA Setup");
 
 		//WR-V-35484-0013.05 Base Script Developed We want to insert Model Name not yet Tested. Developed on 9/1/2019
@@ -139,8 +139,6 @@ public class TC008_04_CA extends ApplicationKeywords{
 		testStepInfo("WR-V-35484-0013.24");
 		accessControl_MenuItemAccess.verifyCheckboxDefaultValueisTrue("Corrective Action Setup","Allow Reverse / Revise for status of closed");
 		
-		*/
-		
 		//WR-V-35484-0013.25 Base Script Developed We want to insert Model Name not yet Tested. Developed on 10/1/2019
 		testStepInfo("WR-V-35484-0013.25");
 		accessControl_MenuItemAccess.verifyCheckboxDefaultValueisTrue("Corrective Action Setup","Allow Clearing of Data When Reversing");
@@ -153,7 +151,7 @@ public class TC008_04_CA extends ApplicationKeywords{
 		testStepInfo("WR-V-35484-0013.27");
 		accessControl_MenuItemAccess.verifyCheckboxDefaultValueisTrue("Corrective Action Setup","Allow Edit Without Reversing for Status of Closed");
 		
-	/*	//WR-V-35484-0013.28 Base Script Developed We want to insert Model Name not yet Tested. Developed on 10/1/2019
+		//WR-V-35484-0013.28 Base Script Developed We want to insert Model Name not yet Tested. Developed on 10/1/2019
 		testStepInfo("WR-V-35484-0013.28");
 		accessControl_MenuItemAccess.verifyCheckboxDefaultValueisFalse("Corrective Action Setup","Allow Selection of Cc.. Email Login ID when Reassigning a Document");
 		
@@ -255,9 +253,7 @@ public class TC008_04_CA extends ApplicationKeywords{
 		accessControl.verifyPage(pageTitle);
 		accessControl.moduleSetUpSingleCheckBoxUnCheck(contents, action1,id);
 		clickOnButton("Module Setup");
-		accessControl.moduleSetUpSingleCheckBox(contents, action,id);
-		
-*/		
+		accessControl.moduleSetUpSingleCheckBox(contents, action,id);	
 		
 		accessControl.okAndCancelButton(id, action);
 

@@ -46,10 +46,10 @@ public class TC008_08_NC extends ApplicationKeywords{
 		clickOnTab("Menu Item Access");
 		clickOnButton("Module Setup");
 
-		/*	//WR-V-35484-0018.02
+		//WR-V-35484-0018.02
 		testStepInfo("WR-V-35484-0018.02");
 		accessControl.verifyDefaultDropdownOption("N");
-		accessControl.validateColumnDetailsMenuItemAccess(tabelColumndata);
+		accessControl.validateColumnDetailsMenuItemAccess();
 		
 		//WR-V-35484-0018.04
 		testStepInfo("WR-V-35484-0018.04");
@@ -331,7 +331,7 @@ public class TC008_08_NC extends ApplicationKeywords{
 		//WR-V-35484-0018.69	
 		testStepInfo("WR-V-35484-0018.69");
 		accessControl.verifyRadioButtonDefaultingtoTrueInMenuItemAccess("Nonconformance Setup","Editing of Skill Level Controlled Tasks - Skill Level is:","Not Required");
-		*/
+		
 		//WR-V-35484-0018.70	
 		testStepInfo("WR-V-35484-0018.70");		
 		accessControl.verifyCheckboxDefaultValueisTrue("Nonconformance Setup","Allow Requirements to be Added");

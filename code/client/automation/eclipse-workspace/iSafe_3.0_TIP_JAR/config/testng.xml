@@ -22,7 +22,6 @@
         <exclude name="TC002_01"/>
         <exclude name="TC002_02"/>
         <exclude name="TC003_01"/>
-        <exclude name="TC003_02"/>
         <exclude name="TC003_03"/>
         <exclude name="TC003_04_LoginID"/>
         <exclude name="TC003_05"/>
@@ -63,7 +62,7 @@
         <exclude name="TC010_02_ApprovalGroup"/>
         <exclude name="TC010_03_ApprovalGroup_AM"/>
         <exclude name="TC010_04_ApprovalGroup_CA"/>
-        <include name="TC010_05_ApprovalGroup_CH"/>
+        <exclude name="TC010_05_ApprovalGroup_CH"/>
         <exclude name="TC010_06_ApprovalGroup_DM"/>
         <exclude name="TC010_07_ApprovalGroup_NC"/>
         <exclude name="TC010_08_ApprovalGroup_TM"/>
@@ -77,7 +76,7 @@
         <exclude name="TC012_01_BusinessUnitList"/>
         <exclude name="TC012_02_Activationtab"/>
         <exclude name="TC012_03_Integration"/>
-        <exclude name="TC012_04_BusinessSetup"/>
+        <include name="TC012_04_BusinessSetup"/>
         <exclude name="TC012_05_History"/>
         <exclude name="TC013_01_ActivationTab"/>
         <exclude name="TC013_02_CompanySetupTab"/>
@@ -94,6 +93,7 @@
         <exclude name="TC018_01_General"/>
         <exclude name="TC_019_01_CountryCode"/>
         <exclude name="TC_020_01_ApplicationWide"/>
+        <exclude name="TC003_02"/>
         <exclude name="SM_REQ_435"/>
         <exclude name="SM_REQ_436"/>
         <exclude name="SM_REQ_448"/>
@@ -247,6 +247,8 @@
         <exclude name="SM_REQN_1675"/>
         <exclude name="SM_REQN_1676"/>
         <exclude name="SM_REQN_2014"/>
+        <exclude name="autoLogin_generation"/>
+        <exclude name="TC002_03"/>
       </methods>
     </classes>
   </test>

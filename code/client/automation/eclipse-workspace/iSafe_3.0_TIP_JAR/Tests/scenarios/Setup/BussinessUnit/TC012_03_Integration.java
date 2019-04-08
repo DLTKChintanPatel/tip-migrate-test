@@ -53,7 +53,7 @@ public class TC012_03_Integration extends ApplicationKeywords{
 		setup.clickOnExistingColumn("Business Unit",masterBusinessUnit);
 		administration.clickOnTabs("Integration");
 
-		//WR-V-35484-0480.01
+/*		//WR-V-35484-0480.01
 		testStepInfo("WR-V-35484-0480.01");
 		administration.verifyTabMayPresent("Integration");
 		
@@ -86,7 +86,7 @@ public class TC012_03_Integration extends ApplicationKeywords{
 		
 		//WR-V-35484-0480.08
 		testStepInfo("WR-V-35484-0480.08");
-		setup.verifyBusinessUnitCheckboxDefaultingtoFalse("Activate Skill Level Requriements Validation");
+		setup.verifyBusinessUnitCheckboxDefaultingtoFalse("Activate Skill Level Requirements Validation");
 		
 		//WR-V-35484-0480.09
 		testStepInfo("WR-V-35484-0480.09");
@@ -116,16 +116,16 @@ public class TC012_03_Integration extends ApplicationKeywords{
 		
 		//WR-V-35484-0480.17
 		testStepInfo("WR-V-35484-0480.17");
-		setup.verifyinputFieldMayDisplayed("If User is locked Out, Send Adminstrative Email to this Login ID");
+		setup.verifyinputFieldMayDisplayed("If User is locked Out, Send Administrative Email to this Login ID");
 		
 		//WR-V-35484-0480.18
 		testStepInfo("WR-V-35484-0480.18");
-		setup.clickonRightScopeIcon("If User is locked Out, Send Adminstrative Email to this Login ID");
+		setup.clickonRightScopeIcon("If User is locked Out, Send Administrative Email to this Login ID");
 		setup.clickOnRadioButton("Person");
 		setup.enterQueryDetails("Login ID", loginId);
-		clickOnButton("QUERY");
-		setup.clickOnOkButtonInFindForm("findAssigneeModel","Ok");
-		setup.verifyInputFindFormData(loginId,"If User is locked Out, Send Adminstrative Email to this Login ID");
+		setup.clickOnOkButtonInFindFormI1("findAssigneeQuery","Query");
+		setup.clickOnOkButtonInFindForm("findAssigneeQueryResult","Ok");
+		setup.verifyInputFindFormData(loginId,"If User is locked Out, Send Administrative Email to this Login ID");
 		
 		//WR-V-35484-0480.19
 		testStepInfo("WR-V-35484-0480.19");
@@ -134,6 +134,8 @@ public class TC012_03_Integration extends ApplicationKeywords{
 		//WR-V-35484-0480.20
 		testStepInfo("WR-V-35484-0480.20");
 		setup.verifyinputFieldMayDisplayed("Web Help Root Directory");
+		
+		//script is not developed
 		//WR-V-35484-0480.21
 		testStepInfo("WR-V-35484-0480.21");
 		
@@ -287,16 +289,16 @@ public class TC012_03_Integration extends ApplicationKeywords{
 		
 		//WR-V-35484-0480.60
 		testStepInfo("WR-V-35484-0480.60");
-		setup.verifyinputFieldMayDisplayed("Special Charaters (Comma Delimited)");
+		setup.verifyinputFieldMayDisplayed("Special Characters (Comma Delimited)");
 		
 		//WR-V-35484-0480.64
 		testStepInfo("WR-V-35484-0480.64");
-		setup.verifyAllCharacterisUpperCase(specialCharacters, "Special Charaters (Comma Delimited)");
+		setup.verifyAllCharacterisUpperCase(specialCharacters, "Special Characters (Comma Delimited)");
 		
 		//WR-V-35484-0480.61
 		testStepInfo("WR-V-35484-0480.61");
 		setup.deselectCheckbox("Activate Special Character(SC) Management when working with Serial Numbers");
-		setup.verifyinputFieldMayNotDisplayed("Special Charaters (Comma Delimited)");
+		setup.verifyinputFieldMayNotDisplayed("Special Characters (Comma Delimited)");
 
 
 		
@@ -326,7 +328,7 @@ public class TC012_03_Integration extends ApplicationKeywords{
 		
 		//WR-V-35484-0480.71
 		testStepInfo("WR-V-35484-0480.71");
-		setup.verifyBusinessUnitCheckboxDefaultingtoFalse("Prevent Work Order Close if Device Approval is not Complete");
+		setup.verifyBusinessUnitCheckboxDefaultingtoFalse("Prevent Work Order Close if Device Approval is not Complete");*/
 		
 		//WR-V-35484-0480.72
 		testStepInfo("WR-V-35484-0480.72");
@@ -338,26 +340,28 @@ public class TC012_03_Integration extends ApplicationKeywords{
 		
 	    //WR-V-35484-0480.74
 		testStepInfo("WR-V-35484-0480.74");
-		setup.verifyBusinessUnitGroupFieldCheckboxDefaultingtoFalse("Activate Skill Level requriement for Work Order Close Verification");
+		setup.verifyBusinessUnitGroupFieldCheckboxDefaultingtoFalse("Activate Skill Level requirement for Work Order Close Verification");
 		
 		//WR-V-35484-0480.75
 		testStepInfo("WR-V-35484-0480.75");
-		setup.clickOnCheckbox("Activate Skill Level requriement for Work Order Close Verification");
+		setup.clickOnCheckbox("Activate Skill Level requirement for Work Order Close Verification");
 		setup.verifyinputFieldMayDisplayed("Skill Level");
+		
+		//commented due to data creation clarification
 		
 		//WR-V-35484-0480.77
 		testStepInfo("WR-V-35484-0480.77");
 		setup.clickonSkillsRightsopeIcon("Skill Level");
 		setup.enterQueryDetails("Skill Level", skillLevel);
-		clickOnConfigurationButton("QUERY","findSkillLevelQuery");
-		setup.clickOnOkButtonInFindForm("skillLevelQuery","Ok");
+		clickOnConfigurationButton("Query","findSkillLevelQuery");
+		setup.clickOnOkButtonInFindFormI2("findSkillLevelQueryResult","Ok");
 		setup.verifySkillsInputFindFormData(skillLevel,"Skill Level","vm.domain.currentBuRecord.skillLevelWoClose");
 
 		
 		//WR-V-35484-0480.76
 		testStepInfo("WR-V-35484-0480.76");
-		setup.deselectCheckbox("Activate Skill Level requriement for Work Order Close Verification");
-		setup.verifyinputFieldMayNotDisplayed("Skill Level");
+		setup.deselectCheckbox("Activate Skill Level requirement for Work Order Close Verification");
+		setup.verifyinputFieldMayNotDisplayedI1("Skill Level");
 		
 		//WR-V-35484-0480.78
 		testStepInfo("WR-V-35484-0480.78");
@@ -386,6 +390,7 @@ public class TC012_03_Integration extends ApplicationKeywords{
 		//WR-V-35484-0480.84
 		testStepInfo("WR-V-35484-0480.84");
 		setup.verifyBusinessUnitCheckboxDefaultingtoFalse("Prompt for Check Out Login ID when Using Physical Accountability");
+		
 		//WR-V-35484-0480.11
 		testStepInfo("WR-V-35484-0480.11");
 		setup.verifyGroupOfCheckBoxes(checkboxValue,model);

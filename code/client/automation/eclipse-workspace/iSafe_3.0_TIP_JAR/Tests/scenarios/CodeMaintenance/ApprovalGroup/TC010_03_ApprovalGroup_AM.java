@@ -149,22 +149,6 @@ public class TC010_03_ApprovalGroup_AM extends ApplicationKeywords{
 		testStepInfo("WR-V-35484-0330.13");
 		administration.verifyButtonisDisplayed("Insert Multiple");
 
-
-		//TODO: WR-V-35484-0330.14
-		testStepInfo("WR-V-35484-0330.14");
-		administration.clickonGridButton("tab_secGrpToNcType","Insert Multiple");
-		administration.verifyFindFormPresent("findLoginIdQuery");
-		accessControl.enterQueryDetailsofProjectAccess("Login ID", "");
-		clickOnButton("Query");
-		administration.clickOnfindFormCheckBox("Select all");
-		administration.clickOnfindFormCheckBox("Select all");
-		administration.selectMultipleFindFormdata("loginIdQuery","Login Id",multipleLoginId,"findLoginIdQueryResult");
-		accessControl.clickOnOkButtonForFindProject("loginIdQuery","Ok");
-		administration.verifyApprovedGroupGridData("Login ID", multipleLoginId);
-
-		//To delete all existing Rows	
-		administration.deleteApprovalGroupExistingGridRow("Login ID","tab_secGrpToNcType", "Delete","Delete Record","Yes");
-
 		//WR-V-35484-0330.22
 		testStepInfo("WR-V-35484-0330.22");
 		testStepInfo("partial verification only. The 'AM Login ID Relation' sub-tab shall validate inserted Login ID's are configured to receive email notifications via the Login ID");
@@ -185,6 +169,23 @@ public class TC010_03_ApprovalGroup_AM extends ApplicationKeywords{
 		//accessControl.clickonConfigurationButton("tab_secGrpToNcType", "Cancel");
 
 
+		//WR-V-35484-0330.14
+		testStepInfo("WR-V-35484-0330.14");
+		administration.clickonGridButton("tab_secGrpToNcType","Insert Multiple");
+		administration.verifyFindFormPresent("findLoginIdQuery");
+		accessControl.enterQueryDetailsofProjectAccess("Login ID", "");
+		clickOnButton("Query");
+		administration.clickOnfindFormCheckBox("Select all");
+		administration.clickOnfindFormCheckBox("Select all");
+		waitTime(2);
+		administration.clickOnFindFormelipseIcon("Login Id", "right");
+		administration.enterDatainElipseForm("indium,indium1");
+		waitTime(2);
+		administration.clickOnfindFormCheckBox("Select all");
+		accessControl.clickOnOkButtonForFindProject("loginIdQuery","Ok");
+		clickOnConfigurationButton("Save","tab_secGrpToNcType");
+		administration.verifyApprovedGroupGridData("Login ID", "indium,indium1");
+
 
 		//WR-V-35484-0330.23
 		testStepInfo("WR-V-35484-0330.23");
@@ -197,7 +198,8 @@ public class TC010_03_ApprovalGroup_AM extends ApplicationKeywords{
 		accessControl.clickOnOkButtonForFindProject("loginIdQuery","Cancel");
 		clickOnConfigurationButton("Cancel","tab_secGrpToNcType");
 
-		
+		//To delete all existing Rows	
+		administration.deleteApprovalGroupExistingGridRow("Login ID","tab_secGrpToNcType", "Delete","Delete Record","Yes");		
 		
 		//WR-V-35484-0310.10 - Possibly Out of Scope
 		//WR-V-35484-0310.12 - Possibly Out of Scope

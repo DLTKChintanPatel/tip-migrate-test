@@ -37,12 +37,13 @@ public class TC013_05_MenuItemAccess extends ApplicationKeywords{
 		clickOnSideTab("Access Control");
 
 		//WR-V-35484-0510.01
+		testStepInfo("//WR-V-35484-0510.01");
 		clickOnAccessControlTab("Menu Item Access");
 		accessControl.clickOnExistingGridColumn("Security Group", "SUPERUSER", "tab_identification");
 		accessControl.selectDropdownMenuItemAccessValue("AC");
 		clickOnTab("Menu Item Access");
-		administration.clickonMenuItemAccessDropdownIcon("Access Type","Global Product Parameters","tab_identification","Form");
-		administration.clickonMenuItemAccessDropdownOption("Access Type", "N");
+		accessControl.clickOnExistingGridColumnI1("Access Type","Global Product Parameters","tab_identification","Form");
+		administration.clickonMenuItemAccessDropdownOption1("Access Type", "N");
 		administration.scrollUpMenuItemAccess();
 		administration.clickOnTabs("Menu Item Access");
 		clickOnAccessControlButton("Save","tab_identification");
@@ -53,12 +54,13 @@ public class TC013_05_MenuItemAccess extends ApplicationKeywords{
 		
 		
 		//WR-V-35484-0510.02
+		testStepInfo("//WR-V-35484-0510.02");
 		clickOnAccessControlTab("Menu Item Access");
 		accessControl.clickOnExistingGridColumn("Security Group", "SUPERUSER", "tab_identification");
 		accessControl.selectDropdownMenuItemAccessValue("AC");
 		clickOnTab("Menu Item Access");
-		administration.clickonMenuItemAccessDropdownIcon("Access Type","Global Product Parameters","tab_identification","Form");
-		administration.clickonMenuItemAccessDropdownOption("Access Type", "V");
+		accessControl.clickOnExistingGridColumnI1("Access Type","Global Product Parameters","tab_identification","Form");
+		administration.clickonMenuItemAccessDropdownOption1("Access Type", "V");
 		administration.scrollUpMenuItemAccess();
 		administration.clickOnTabs("Menu Item Access");
 		clickOnAccessControlButton("Save","tab_identification");
@@ -68,12 +70,13 @@ public class TC013_05_MenuItemAccess extends ApplicationKeywords{
 		administration.verifyACTabMayPresent("Global Product Parameters");
 		
 		//WR-V-35484-0510.03
+		testStepInfo("//WR-V-35484-0510.03");
 		clickOnAccessControlTab("Menu Item Access");
 		accessControl.clickOnExistingGridColumn("Security Group", "SUPERUSER", "tab_identification");
 		accessControl.selectDropdownMenuItemAccessValue("AC");
 		clickOnTab("Menu Item Access");
-		administration.clickonMenuItemAccessDropdownIcon("Access Type","Global Product Parameters","tab_identification","Form");
-		administration.clickonMenuItemAccessDropdownOption("Access Type", "E");
+		accessControl.clickOnExistingGridColumnI1("Access Type","Global Product Parameters","tab_identification","Form");
+		administration.clickonMenuItemAccessDropdownOption1("Access Type", "E");
 		administration.scrollUpMenuItemAccess();
 		administration.clickOnTabs("Menu Item Access");
 		clickOnAccessControlButton("Save","tab_identification");

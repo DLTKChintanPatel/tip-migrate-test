@@ -356,9 +356,7 @@ administration.verifyCheckboxFieldValue("wareHousePartNumberRelationGridContaine
 		
 		//TODO: WR-35484-MK0020.22 - Blocked: Need to know how to add a part number relation to a warehouse; couldn't find it in legacy app
 		//TODO: WR-35484-MK0020.23 - Blocked: Need to know how to add a part number relation to a warehouse; couldn't find it in legacy app
-		
-		
-		
+
 		//WR-35484-MK0020.15 - Out of Scope: References interfaces, which are OOS
 	//WR-35484-MK0020.26 - Out of Scope per developer comments
 		//TODO: WR-35484-MK0020.27 - Blocked: Currently failed in manual testing as of 12/3/18

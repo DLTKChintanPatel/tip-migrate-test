@@ -47,7 +47,7 @@ clickOnTab("Menu Item Access");
 testStepInfo("WR-V-35484-0022.02");
 accessControl.verifyDefaultDropdownOption("N");
 //accessControl.validateColumnDetailsMenuItemAccess(tabelColumndata);
-accessControl.validateColumnDetailsMenuItemAccess("Process,Main Menu");
+accessControl.validateColumnDetailsMenuItemAccess();
 
 //WR-V-35484-0022.03
 testStepInfo("WR-V-35484-0022.03");

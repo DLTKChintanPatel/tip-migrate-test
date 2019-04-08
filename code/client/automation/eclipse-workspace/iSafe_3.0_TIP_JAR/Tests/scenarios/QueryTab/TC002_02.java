@@ -24,15 +24,16 @@ public class TC002_02 extends ApplicationKeywords {
 			accessControl = new AccessControl(obj);
 			administration = new Administration(obj);
 			String loginGridId = "accessControlLoginIdListGridContainer";
-			String fieldName=retrieve("FieldName");
+			//String fieldName=retrieve("FieldName");
 			String inactiveLoginId = retrieve("InactiveLoginId");
 			String activeLoginId = retrieve("ActiveLoginId");
 			String partialSearchTerm = retrieve("PartialSearchTerm");
-			String fullSearchTerm = retrieve("FullSearchTerm");
+			//String fullSearchTerm = retrieve("FullSearchTerm");
 			String fromDate = retrieve("FromDate");
 			String toDate = retrieve("ToDate");
 			
-			//WR-V-35484-0002.25
+			
+			/*//WR-V-35484-0002.25
 			testStepInfo("WR-V-35484-0002.25");
 			accessControl.verifyDateFieldisDisplayed("Date Last Logged In");			
 			
@@ -42,35 +43,48 @@ public class TC002_02 extends ApplicationKeywords {
 			accessControl.enterDateinInputBox("From:", fromDate, "vm.domain.loginIdQuery.lastLoggedInDateFrom");
 			clickOnButton("Ok");
 			accessControl.validateQueryDetails("Date Last Logged In", "Date Last Logged In");
-			
-		//WR-V-35484-0002.31
+			*/
+		/*//WR-V-35484-0002.31
+			testStepInfo("WR-V-35484-0002.31");
+			clickOnSideTab("Access Control");
+			clickOnAccessControlTab("Login ID");
 			administration.validateDivCheckboxDisplayed("Active");
-			administration.verifyDivCheckboxEnabled("Active");
+			//administration.verifyDivCheckboxEnabled("Active");
 			administration.verifyDivCheckboxState("Active", "checked");
-			
+			*/
 			//WR-V-35484-0002.32
+			testStepInfo("WR-V-35484-0002.32");
 			clickOnButton("Ok");
-			administration.verifyTableDoesNotContain("Login ID", inactiveLoginId, loginGridId);
+			accessControl.clickOnLoginIdExistingRow("Login ID", activeLoginId, loginGridId);
+			//administration.verifyTableDoesNotContain("Login ID", inactiveLoginId, loginGridId);
 			administration.verifyTableContains("Login ID", activeLoginId, loginGridId);
-			administration.clickOnTab("QUERY");
+			clickOnSideTab("Access Control");
+			clickOnAccessControlTab("Login ID");
+			administration.clickOnTab("Query");
 			clickOnButton("Clear");
 			
-			//WR-V-35484-0002.33
+		//WR-V-35484-0002.33
+			testStepInfo("WR-V-35484-0002.33");
 			administration.clickOnActiveCheckbox("Active");
 			administration.verifyDivCheckboxState("Active", "false");
 			clickOnButton("Ok");
-			administration.verifyTableDoesNotContain("Login ID", activeLoginId, loginGridId);
+			//accessControl.clickOnLoginIdExistingRow("Login ID", inactiveLoginId, loginGridId);
+			//administration.verifyTableDoesNotContain("Login ID", activeLoginId, loginGridId);
 			administration.verifyTableContains("Login ID", inactiveLoginId, loginGridId);
-
+			
+		
 			//WR-V-35484-0002.34
-			administration.clickOnTab("QUERY");
+			testStepInfo("WR-V-35484-0002.34");
+			clickOnSideTab("Access Control");
+			clickOnAccessControlTab("Login ID");
+			administration.clickOnTab("Query");
 			clickOnButton("Clear");
 			administration.verifyDivCheckboxState("Active","checked");
 			administration.enterDatainInputBox("Login ID", partialSearchTerm);
-			administration.verifyTableContains("Login ID", partialSearchTerm, loginGridId);
-			administration.verifyTableContains("Login ID", fullSearchTerm, loginGridId);
-
-			accessControl.clickOnFormIcon(fieldName);
+			clickOnButton("Ok");
+			accessControl.verifyListofDetaisDisplayed();
+			
+			/*accessControl.clickOnFormIcon(fieldName);
 			
 			switch (fieldName) {
 			
@@ -119,7 +133,7 @@ public class TC002_02 extends ApplicationKeywords {
 			
 			default:
 				break;
-			}
+			}*/
 		
 			
 

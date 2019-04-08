@@ -43,7 +43,7 @@ public class TC008_02_AC extends ApplicationKeywords{
 		//WR-V-35484-0011.02
 		testStepInfo("WR-V-35484-0011.02");
 		accessControl.verifyDefaultDropdownOption("N");
-		accessControl.validateColumnDetailsMenuItemAccess(tabelColumndata);
+		accessControl.validateColumnDetailsMenuItemAccess();
 		
 		//WR-V-35484-0011.03
 		testStepInfo("WR-V-35484-0011.03");

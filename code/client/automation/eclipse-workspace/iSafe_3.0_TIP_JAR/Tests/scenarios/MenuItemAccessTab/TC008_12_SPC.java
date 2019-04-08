@@ -49,20 +49,20 @@ public class TC008_12_SPC extends ApplicationKeywords{
 		//WR-V-35484-0023.02 Base Script Developed We want to insert Model Name not yet Tested. Developed on 9/1/2019
 		testStepInfo("WR-V-35484-0023.02");
 		accessControl.verifyDefaultDropdownOption("N");
-		accessControl.validateColumnDetailsMenuItemAccess(tabelColumndata);
+		accessControl.validateColumnDetailsMenuItemAccess();
 	
 		//WR-V-35484-0023.03
 		testStepInfo("WR-V-35484-0023.03");
-		/*accessControl.selectDropdownMenuItemAccessValue("SPC");
-		clickOnTab("Menu Item Access");*/
+		accessControl.selectDropdownMenuItemAccessValue("SPC");
+		clickOnTab("Menu Item Access");
 		clickOnButton("Module Setup");
 		accessControl_MenuItemAccess.verifySPC_Page("Statistical Process Control");
 		
 		
 		//WR-V-35484-0023.04
 		testStepInfo("WR-V-35484-0023.04");
-		/*accessControl.selectDropdownMenuItemAccessValue("SPC");
-		clickOnTab("Menu Item Access");*/
+		accessControl.selectDropdownMenuItemAccessValue("SPC");
+		clickOnTab("Menu Item Access");
 		//clickOnButton("Module Setup");
 		accessControl_MenuItemAccess.verifyCheckboxDefaultValueisTrue(" Statistical Process Control ","Maintain Module Specific Message of the Day");
 		

@@ -58,7 +58,7 @@ public class TC008_10_SFE extends ApplicationKeywords{
 		//WR-V-35484-0021.02 Base Script Developed We want to insert Model Name not yet Tested. Developed on 9/1/2019
 		testStepInfo("WR-V-35484-0021.02");
 		accessControl.verifyDefaultDropdownOption("N");
-		accessControl.validateColumnDetailsMenuItemAccess(tabelColumndata);
+		accessControl.validateColumnDetailsMenuItemAccess();
 		
 		//WR-V-35484-0021.03
 		testStepInfo("WR-V-35484-0021.03");

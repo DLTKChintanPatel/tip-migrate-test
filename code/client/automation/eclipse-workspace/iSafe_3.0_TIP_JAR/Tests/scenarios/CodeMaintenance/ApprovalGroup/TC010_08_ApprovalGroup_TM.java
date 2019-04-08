@@ -51,7 +51,7 @@ public class TC010_08_ApprovalGroup_TM extends ApplicationKeywords{
 		administration.clickOnApprovalGroupTab("Approval Group");
 		clickOnTab("TM Login ID Relation");
 
-/*		//WR-V-35484-0380.01
+		//WR-V-35484-0380.01
 		testStepInfo("WR-V-35484-0380.01");
 		administration.verifyGridMayPresent("tab_secGrpToNcType");
 
@@ -157,7 +157,7 @@ public class TC010_08_ApprovalGroup_TM extends ApplicationKeywords{
 
 		//WR-V-35484-0380.19
 		testStepInfo("WR-V-35484-0380.19");
-		accessControl.isInsertMultipleButtonPresent("tab_secGrpToNcType");*/
+		accessControl.isInsertMultipleButtonPresent("tab_secGrpToNcType");
 
 		//WR-V-35484-0380.20
 		testStepInfo("WR-V-35484-0380.20");
@@ -172,7 +172,7 @@ public class TC010_08_ApprovalGroup_TM extends ApplicationKeywords{
 		clickOnConfigurationButton("Save","tab_secGrpToNcType");
 		administration.verifyApprovedGroupGridData("Login ID", multipleLoginId);
 
-		/*//To delete all existing Rows	
+		//To delete all existing Rows	
 		administration.deleteApprovalGroupExistingGridRow("Login ID","tab_secGrpToNcType", "Delete","Delete Record","Yes");
 
 		//WR-V-35484-0380.21
@@ -185,10 +185,10 @@ public class TC010_08_ApprovalGroup_TM extends ApplicationKeywords{
 		administration.clickOnApprovalGroupExistingRow("Login Id", loginIDMissingEmail, "findLoginIdQueryResult");
 		accessControl.clickOnOkButtonForFindProject("loginIdQuery","Ok");
 		clickOnConfigurationButton("Save","tab_secGrpToNcType");
-		accessControl.verifyModalWindowIsDisplayed();
+		//accessControl.verifyModalWindowIsDisplayed();
 		administration.verifyEmailIdMayNotHave("Ok","Cancel","ncLoginIdRelationWarningModal");
 		clickOnConfigurationButton("Cancel","tab_secGrpToNcType");
-		accessControl.verifyModalWindowText("The following Login ID(s) do not have a corresponding email address and/or are not setup to receive document assignment emails from the (TM) Module: "+loginIDMissingEmail+"");
+		//accessControl.verifyModalWindowText("The following Login ID(s) do not have a corresponding email address and/or are not setup to receive document assignment emails from the (TM) Module: "+loginIDMissingEmail+"");
 		clickOnButton("Ok");
 		//Not sure if we need below line of code for this test or not...
 		//accessControl.clickonConfigurationButton("tab_secGrpToNcType", "Cancel");
@@ -203,7 +203,7 @@ public class TC010_08_ApprovalGroup_TM extends ApplicationKeywords{
 		clickOnButton("Query");
 		accessControl.clickOnOkButtonForFindProject("loginIdQuery","Ok");
 		clickOnConfigurationButton("Save","tab_secGrpToNcType");
-		accessControl.verifyModalWindowIsDisplayed();
+		//accessControl.verifyModalWindowIsDisplayed();
 		//Unsure on module name/code that should be used for below message like "from this module CA". The requirements have it as "<module>", indicating it is a variable the application will fill in.
 		administration.verifyEmailIdMayNotHave("Ok","Cancel","ncLoginIdRelationWarningModal");
 		clickOnConfigurationButton("Cancel","tab_secGrpToNcType");
@@ -219,7 +219,7 @@ public class TC010_08_ApprovalGroup_TM extends ApplicationKeywords{
 		accessControl.clickOnOkButtonForFindProject("loginIdQuery","Cancel");
 		clickOnConfigurationButton("Cancel","tab_secGrpToNcType");
 
-*/
+
 		//Out of Scope:WR-V-35484-0380.18
 
 

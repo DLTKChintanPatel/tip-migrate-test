@@ -135,7 +135,7 @@ public class TC003_04_LoginID extends ApplicationKeywords{
 		//WR-V-35484-0004.27
 		//TODO: Figure out what makes this become enabled since requirement 0004.18 above ensures it defaults to disabled...
 		clickOnButton("Modify Password");
-		accessControl.verifyModalWindowIsDisplayed();
+		//accessControl.verifyModalWindowIsDisplayed();
 		
 		//WR-V-35484-0004.28
 		administration.validateInputFieldDisplayed("Enter Your Password");
@@ -325,6 +325,18 @@ public class TC003_04_LoginID extends ApplicationKeywords{
 		administration.getReadOnlyText("vm.domain.currentSelectedLoginIdDetail.lastLoggedInDateText");
 		testStepInfo("WR-V-35484-0004.63");
 		administration.verifyGroupOfElementsDisplayedInBorder();
+		
+		
+		logout();
+		login("indium", "ind");
+		login("Admin", "admin");
+		accessControl.enterQueryDetails(loginIdFieldName, "indium");
+		clickOnButton("Ok");
+		administration.clickOnExistingRow("Login ID", loginId, loginListResultsGridId);
+		administration.clickOnTabs("Logins");
+		administration.verifyFailedLoginCount("Failed Login Count");
+		accessControl.buttonIsEnabled("reporting", "Clear Failed Login Count");
+		
 		
 		
 		if(accessControl.testFailure || administration.testFailure) {

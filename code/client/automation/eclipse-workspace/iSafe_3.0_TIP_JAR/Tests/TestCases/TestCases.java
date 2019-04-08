@@ -1,6 +1,11 @@
 package TestCases;
 
+import java.io.File;
+import java.io.FileOutputStream;
+import java.io.IOException;
 import java.lang.reflect.Method;
+import java.util.Properties;
+
 import org.testng.annotations.AfterClass;
 import org.testng.annotations.AfterMethod;
 import org.testng.annotations.BeforeClass;
@@ -11,6 +16,7 @@ import org.testng.annotations.Test;
 import automationFramework.GenericKeywords;
 import baseClass.BaseClass;
 import DataCreation.Scenarios.autoLogin_generation;
+import DataCreation.pages.LoginID_Tabs;
 import de.sstoehr.harreader.HarReaderException;
 import scenarios.LoginID.TC001_01_LoginId;
 import scenarios.LoginID.TC001_02_CBU;
@@ -21,6 +27,7 @@ import scenarios.LoginID.TC001_06_ExportLicense;
 import scenarios.LoginID.TC001_07_LoginIdList;
 import scenarios.QueryTab.TC002_01;
 import scenarios.QueryTab.TC002_02;
+import scenarios.QueryTab.TC002_03;
 import scenarios.ListTab.TC003_01;
 import scenarios.ListTab.TC003_02;
 import scenarios.ListTab.TC003_03;
@@ -820,7 +827,7 @@ public class TestCases {
 
 		TestStart(method.getName());
 		TC003_05 currentBusinessUnit = new TC003_05(obj);
-		currentBusinessUnit.login();
+		//currentBusinessUnit.login();
 		for (int i = 0; i < currentBusinessUnit.iterationCount.size(); i++) {
 			
 			currentBusinessUnit.dataRowNo = Integer.parseInt(currentBusinessUnit.iterationCount.get(i).toString());
@@ -6340,23 +6347,45 @@ public void SQM_35371_0432(Method method) {
 		obj.testFailure = sM_REQN_1786.testFailure;
 		TestEnd();
 	}
+	
+	@Test(alwaysRun = true)
+	public void TC002_03(Method method) {
 
-@Test(alwaysRun = true)
-	public void autoLogin_generation(Method method) {
+		TestStart(method.getName());
+		TC002_03 fillAndValidateQueryDetails = new TC002_03(obj);
+		fillAndValidateQueryDetails.login();
+		for (int i = 0; i < fillAndValidateQueryDetails.iterationCount.size(); i++) {
+			
+			fillAndValidateQueryDetails.dataRowNo = Integer.parseInt(fillAndValidateQueryDetails.iterationCount.get(i).toString());
+			fillAndValidateQueryDetails.testStepInfo(
+					"################################DataSet: " + (i + 1) + "################################");
+			fillAndValidateQueryDetails.fillAndValidateQueryDetails();
+			
+		}
+		obj.testFailure = fillAndValidateQueryDetails.testFailure;
+		fillAndValidateQueryDetails.logout();
+		TestEnd();
+	}
+	@Test(alwaysRun = true)
+	public void autoLogin_generation(Method method) throws IOException {
+		Properties properties = new Properties();
+		File file = new File("./config/AutoLoginCreatedDetails.properties");
+		FileOutputStream fileOut = new FileOutputStream(file);
 		TestStart(method.getName());
 		autoLogin_generation ag = new autoLogin_generation(obj);
+		LoginID_Tabs loginTabs = new LoginID_Tabs(obj);
 		ag.login();
-			for (int i = 0; i < ag.iterationCount.size(); i++) {
-				ag.dataRowNo = Integer.parseInt(ag.iterationCount.get(i).toString());
-				ag.testStepInfo(
+		for (int i = 0; i < ag.iterationCount.size(); i++) {
+			ag.dataRowNo = Integer.parseInt(ag.iterationCount.get(i).toString());
+			ag.testStepInfo(
 					"################################DataSet: " + (i + 1) + "################################");
-				ag.autoLogin_Generation();
 		}
-		obj.testFailure = ag.testFailure;
-		ag.logout();
-		TestEnd();
-	}	
-	
+
+obj.testFailure = ag.testFailure;
+ag.logout();
+TestEnd();
+}	
+
 
 private void TestEnd() {		
 	obj.waitTime(1);

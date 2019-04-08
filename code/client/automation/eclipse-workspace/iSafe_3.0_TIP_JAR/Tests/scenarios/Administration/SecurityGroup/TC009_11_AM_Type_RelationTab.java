@@ -42,8 +42,9 @@ public class TC009_11_AM_Type_RelationTab extends ApplicationKeywords{
 		clickOnButton("Ok");
 		clickOnSideTab("Access Control");
 		clickOnAccessControlTab("Security Group");	
-		administration.enterDatainInputBox("Security Group",securityGroup);
-		administration.enterDatainInputBox("Description",securityGroupDescription);
+		/*administration.enterDatainInputBox("Security Group",securityGroup);
+		administration.enterDatainInputBox("Description",securityGroupDescription);*/
+		waitTime(4);
 		clickOnButton("Ok");
 		clickOnTab("AM Type Relation");
 
@@ -166,10 +167,10 @@ public class TC009_11_AM_Type_RelationTab extends ApplicationKeywords{
 		//Please make as check it.
 		testStepInfo("WR-V-35484-0190.22");
 		administration.validateTypeAccessDropDownOption("Type Access",dropdownOptions );
-/*		administration.selectTypeAccessDropdownValue("A");
+		administration.selectTypeAccessDropdownValue("A");
 		administration.validateDropdownDefaultValue("A");
 		administration.selectTypeAccessDropdownValue("D");
-		administration.validateDropdownDefaultValue("D");*/
+		administration.validateDropdownDefaultValue("D");
 
 		if(accessControl.testFailure || administration.testFailure) {
 			this.testFailure = true;
