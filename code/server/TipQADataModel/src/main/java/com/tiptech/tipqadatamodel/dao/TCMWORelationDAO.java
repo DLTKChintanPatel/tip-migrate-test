@@ -74,7 +74,7 @@ public class TCMWORelationDAO {
         }
     }
 
-    public List<TCMWORelation> getRelationsList(boolean active, List<String> businessUnits) {
+    public List<TCMWORelation> getRelationsList(String parent, boolean active, List<String> businessUnits) {
         if (businessUnits.isEmpty()) {
             throw new IllegalArgumentException("Business Unit can't be empty");
         }
@@ -85,6 +85,7 @@ public class TCMWORelationDAO {
 
         Query<TCMWORelation> q = getSession().createQuery(
                 c.select(r).where(
+                        b.equal(r.get("parentName"), parent),
                         b.equal(r.get("active"), active),
                         r.get("businessUnit").in(businessUnits)
                 )

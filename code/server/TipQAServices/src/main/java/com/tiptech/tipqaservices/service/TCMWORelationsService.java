@@ -54,8 +54,8 @@ public class TCMWORelationsService {
         return new TCMWORelationChildDTO(workOrder);
     }
 
-    public List<TCMWORelationDTO> getRelationsList(boolean active) {
-        return this.relationDAO.getRelationsList(active, getBusinessUnits())
+    public List<TCMWORelationDTO> getRelationsList(String parent, boolean active) {
+        return this.relationDAO.getRelationsList(parent, active, getBusinessUnits())
                 .stream()
                 .map(TCMWORelationDTO::new)
                 .collect(Collectors.toList());

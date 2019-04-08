@@ -10,3 +10,4 @@ public class TCMWOChildRequestDTO extends BaseRequestDTO {
     @JsonProperty("childWorkOrder")
     public String childIdentifier;
 }
+

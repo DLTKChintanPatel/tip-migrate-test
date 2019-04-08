@@ -53,9 +53,17 @@ public class TCMWORelationController {
     }
 
     @PutMapping(path = "getRelationsList")
-    public ResponseEntity getRelationsList(@RequestBody BaseRequestDTO request) {
+    public ResponseEntity getRelationsList(@RequestBody TCMWORelationsRequestDTO request) {
         try {
-            return ResponseEntity.status(200).body(new ResponseDTO<>(service.getRelationsList("A".equals(request.getrStatus()))));
+            return ResponseEntity.status(200).body(
+                    new ResponseDTO<>(
+                            service.getRelationsList(
+                                    request.getParentIdentifier(),
+                                    "A".equals(request.getrStatus()
+                                    )
+                            )
+                    )
+            );
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
             return ResponseEntity.status(200)
