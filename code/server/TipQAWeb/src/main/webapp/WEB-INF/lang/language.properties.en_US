@@ -9646,3 +9646,6 @@ SERVICE_TYPE = Service Type
 PROCESS_TYPE = Process Type
 AGENT_TYPE = Agent Type
 LOG_TRACE = Log Trace
+ANALYSIS = Analysis
+GAGE_R_R_SEQ = Gage R&R Sequence
+APPRAISER = Appraiser
