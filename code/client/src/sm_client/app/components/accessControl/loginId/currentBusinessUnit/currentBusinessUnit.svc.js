@@ -1,4 +1,4 @@
-// LINT_TAG EBB36B090DE363E3B169782185CE2489EB70A0768BCB978D4F37F2D43B00DCA5
+// LINT_TAG 20B62461266DD424D57378D4A393DA47B8BA1C9D70F35DE2BD4296EE942F7450
 'use strict';
 
 class currentBusinessUnitService {
@@ -110,6 +110,11 @@ class currentBusinessUnitService {
                 alignment: 'center',
                 dataField: 'mdAccess',
                 caption: lang.SECURITY_ACCESS_TO_MD
+            },
+            {            
+                alignment: 'center',
+                dataField: 'tcmAccess',
+                caption: lang.SECURITY_ACCESS_TO_TCM
             },
             {            
                 alignment: 'center',

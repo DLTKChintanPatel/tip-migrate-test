@@ -1,4 +1,4 @@
-// LINT_TAG 4D1E4D61BEBC6A4747EAB885FE7483F257374A3D03089024AC975D70EC199FF0
+// LINT_TAG 9BDA6A3D2D34E90F647169D8E54EC049805DB564CE042F105C8FBF567CBE1F3A
 'use strict';
 import $log from 'hlog';
 import ComponentController from './../../components.controller';
@@ -236,7 +236,8 @@ class LoginIdController extends ComponentController {
             printPartCostValue : false,
             allowBuAccessValue : true,
             webAdministratorValue : false,
-            mdAccessValue: false
+            mdAccessValue: false,
+            tcmAccessValue: false
         }
     }
 
@@ -300,6 +301,7 @@ class LoginIdController extends ComponentController {
             this.domain.currentBusinessUnitDetail.allowBuAccess = this.domain.currentBusinessUnitDetail.allowBuAccessValue == true ? 'T' : 'F';
             this.domain.currentBusinessUnitDetail.webAdministrator = this.domain.currentBusinessUnitDetail.webAdministratorValue == true ? 'T' : 'F';
             this.domain.currentBusinessUnitDetail.mdAccess = this.domain.currentBusinessUnitDetail.mdAccessValue == true ? 'T' : 'F';
+            this.domain.currentBusinessUnitDetail.tcmAccess = this.domain.currentBusinessUnitDetail.tcmAccessValue == true ? 'T' : 'F';
             currentBusinessUnitToSave = angular.copy(this.domain.currentBusinessUnitDetail);
         }
 
@@ -637,6 +639,7 @@ class LoginIdController extends ComponentController {
             self.domain.currentBusinessUnitDetail.allowBuAccessValue = self.domain.currentBusinessUnitDetail.allowBuAccess == 'T' ? true : false;
             self.domain.currentBusinessUnitDetail.webAdministratorValue = self.domain.currentBusinessUnitDetail.webAdministrator == 'T' ? true : false;
             self.domain.currentBusinessUnitDetail.mdAccessValue = self.domain.currentBusinessUnitDetail.mdAccess == 'T' ? true : false;
+            self.domain.currentBusinessUnitDetail.tcmAccessValue = self.domain.currentBusinessUnitDetail.tcmAccess == 'T' ? true : false;
         }
     }
 
