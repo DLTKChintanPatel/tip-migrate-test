@@ -9636,4 +9636,4 @@ DISCRIPTION = Discription
 PREVENT_USE_OF_MATERIAL = Prevent Use of Material
 DEFAULT_FOR_NEW_ALLOCATION = Default for New Allocation
 ENTER_ALLOCATION_STATUS = Please enter Allocation Status before continuing.
-
+TOOL_NUM_INVALID_DO_YOU_WANT_TO_CONTINUE = The  Storage Location (Asset Number) entered is not a valid Asset Number. Do you wish to continue?
