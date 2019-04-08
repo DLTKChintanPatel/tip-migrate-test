@@ -1,5 +1,6 @@
 package com.tiptech.tipqadatamodel.dto;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.tiptech.tipqadatamodel.dao.GWorkOrdersWithPartDescription;
 import com.tiptech.tipqadatamodel.domain.GWorkOrders;
@@ -13,7 +14,7 @@ import lombok.Setter;
 @NoArgsConstructor
 public class TCMWORelationDTO extends TCMWORelationChildDTO {
     private long id;
-    @JsonProperty(value = "parentId")
+    @JsonIgnore
     private long parentId;
     @JsonProperty(value = "parentWorkOrder")
     private String parentName;

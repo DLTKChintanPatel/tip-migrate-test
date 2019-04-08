@@ -13,7 +13,7 @@ public class TCMWORelation {
     private long parentId;
     private String parentName;
     private long childId;
-    private long childName;
+    private String childName;
     private String partNumber;
     private String description;
     private long quantity;

@@ -1,7 +1,11 @@
 package com.tiptech.tipqaweb.controller;
 
 import com.tiptech.tipqadatamodel.aspect.Loggable;
-import com.tiptech.tipqadatamodel.dto.*;
+import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
+import com.tiptech.tipqadatamodel.dto.ResponseDTO;
+import com.tiptech.tipqadatamodel.dto.TCMWOChildRequestDTO;
+import com.tiptech.tipqadatamodel.dto.TCMWORelationChildDTO;
+import com.tiptech.tipqadatamodel.dto.TCMWOValidateRequestDTO;
 import com.tiptech.tipqaservices.error.ResourceNotFound;
 import com.tiptech.tipqaservices.service.TCMWORelationsService;
 import org.slf4j.Logger;
@@ -79,5 +83,10 @@ public class TCMWORelationController {
             return ResponseEntity.status(200)
                     .body(new ResponseDTO(e));
         }
+    }
+
+    @PutMapping("patchRelations")
+    public ResponseEntity patchRelations(@RequestBody TCMWOValidateRequestDTO request) {
+        return null;
     }
 }
