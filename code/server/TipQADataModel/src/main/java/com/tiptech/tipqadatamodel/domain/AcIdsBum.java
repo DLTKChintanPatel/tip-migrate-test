@@ -1,4 +1,4 @@
-// LINT_TAG 2B8433418E4BB7F942F221939EA046A70D46CF2DCA3F604A4CA9F83E81B3B0A
+// LINT_TAG 2EC60B8618B39B6360C2C4EF6F21FD45B417B7A866B75D0D8DBA3F96F88C6DF9
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
@@ -51,6 +51,7 @@ public class AcIdsBum extends DomainBase {
      //This property is not included in hbm mapping file
      //This field value is come from AC_IDS_BUM_EXT table
      private String mdAccess;
+     private String tcmAccess;
 
     public AcIdsBum() {
         super();
@@ -316,5 +317,13 @@ public class AcIdsBum extends DomainBase {
 
     public String getMdAccess() {
         return mdAccess;
+    }
+
+    public String getTcmAccess() {
+        return tcmAccess;
+    }
+
+    public void setTcmAccess(String tcmAccess) {
+        this.tcmAccess = tcmAccess;
     }
 }
