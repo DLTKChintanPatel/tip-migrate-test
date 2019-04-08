@@ -1,4 +1,4 @@
-// LINT_TAG DDD5362C72311179910B1482C7659808134AB9679AE768215188E1D27488F955
+// LINT_TAG C102A72727D7C26A3260C38B8F3D6817F7D5033EC7B73E939071EE107893E1AF
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -32,6 +32,7 @@ public class TcmInventory extends DomainBase {
     private long requalificationPerformed;
     private String inspectedBy;
     private long commentMtsn;
+    private Long attachmentGrp;
     private long revision;
     private String revisedBy;
     @JsonSerialize(using=JsonDateSerializer.class)
@@ -292,5 +293,13 @@ public class TcmInventory extends DomainBase {
 
     public void setRemainingRoomMinutes(Long remainingRoomMinutes) {
         this.remainingRoomMinutes = remainingRoomMinutes;
+    }
+
+    public Long getAttachmentGrp() {
+        return attachmentGrp;
+    }
+
+    public void setAttachmentGrp(Long attachmentGrp) {
+        this.attachmentGrp = attachmentGrp;
     }
 }

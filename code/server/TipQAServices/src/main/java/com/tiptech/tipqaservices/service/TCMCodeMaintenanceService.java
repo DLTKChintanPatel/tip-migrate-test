@@ -63,8 +63,12 @@ public class TCMCodeMaintenanceService {
         );
     }
 
-    public ResponseDTO setAllocationActive(long id, boolean active) throws UnsupportedBusinessUnitError {
+    public ResponseDTO setAllocationActive(long id, boolean active) throws UnsupportedBusinessUnitError, ResourceNotFoundError {
         TCMAllocationStatus e = allocationStatusDAO.getByPk(id);
+
+        if (e == null) {
+            throw new ResourceNotFoundError("The target resource was not found");
+        }
 
         List<String> g = unitService.getBusinessUnitList(
                 userInfo.getBusinessUnit()
@@ -82,8 +86,12 @@ public class TCMCodeMaintenanceService {
         return new ResponseDTO<>(new TCMAllocationStatusDTO(e));
     }
 
-    public ResponseDTO setInventoryActive(long id, boolean active) throws UnsupportedBusinessUnitError {
+    public ResponseDTO setInventoryActive(long id, boolean active) throws UnsupportedBusinessUnitError, ResourceNotFoundError {
         TCMInventoryStatus e = inventoryStatusDAO.getByPk(id);
+
+        if (e == null) {
+            throw new ResourceNotFoundError("The target resource was not found");
+        }
 
         List<String> g = unitService.getBusinessUnitList(
                 userInfo.getBusinessUnit()

@@ -1,7 +1,6 @@
 package com.tiptech.tipqaweb.controller.codemaintenance;
 
 import com.tiptech.tipqadatamodel.aspect.Loggable;
-import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
 import com.tiptech.tipqadatamodel.dto.ResponseDTO;
 import com.tiptech.tipqadatamodel.dto.TCMAllocationStatusDTO;
@@ -46,7 +45,7 @@ public class TCMAllocationStatusController {
                     .body(service.getAllocationStatus("A".equals(request.getrStatus())));
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
-            return ResponseEntity.status(500)
+            return ResponseEntity.status(200)
                     .body(new ResponseDTO<>(e));
         }
     }
@@ -55,21 +54,17 @@ public class TCMAllocationStatusController {
     public ResponseEntity create(@Valid @RequestBody TCMAllocationStatusDTO dto) {
         try {
             return ResponseEntity.status(201).body(service.create(dto));
-        } catch (ResourceNotFoundError e) {
+        } catch (ResourceNotFoundError | UnsupportedBusinessUnitError e) {
             logger.error(e.getMessage());
-            return ResponseEntity.status(404)
-                    .body(new ResponseDTO(e));
-        } catch (UnsupportedBusinessUnitError e) {
-            logger.error(e.getMessage());
-            return ResponseEntity.status(403)
+            return ResponseEntity.status(200)
                     .body(new ResponseDTO(e));
         } catch (ConstraintViolationException e) {
             logger.error(e.getCause().getMessage(), e);
-            return ResponseEntity.status(400)
+            return ResponseEntity.status(200)
                     .body(new ResponseDTO(new Exception(e.getCause().getMessage())));
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
-            return ResponseEntity.status(500)
+            return ResponseEntity.status(200)
                     .body(new ResponseDTO(e));
         }
     }
@@ -82,21 +77,17 @@ public class TCMAllocationStatusController {
         dto.setId(id);
         try {
             return ResponseEntity.status(200).body(service.patch(dto));
-        } catch (ResourceNotFoundError e) {
+        } catch (ResourceNotFoundError | UnsupportedBusinessUnitError e) {
             logger.error(e.getMessage());
-            return ResponseEntity.status(404)
-                    .body(new ResponseDTO(e));
-        } catch (UnsupportedBusinessUnitError e) {
-            logger.error(e.getMessage());
-            return ResponseEntity.status(403)
+            return ResponseEntity.status(200)
                     .body(new ResponseDTO(e));
         } catch (ConstraintViolationException e) {
             logger.error(e.getMessage(), e);
-            return ResponseEntity.status(400)
+            return ResponseEntity.status(200)
                     .body(new ResponseDTO(new Exception(e.getCause().getMessage())));
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
-            return ResponseEntity.status(500)
+            return ResponseEntity.status(200)
                     .body(new ResponseDTO(e));
         }
     }
@@ -106,17 +97,13 @@ public class TCMAllocationStatusController {
         try {
             return ResponseEntity.status(200)
                     .body(service.setAllocationActive(id, true));
-        } catch (ResourceNotFoundError e) {
+        } catch (ResourceNotFoundError | UnsupportedBusinessUnitError e) {
             logger.error(e.getMessage());
-            return ResponseEntity.status(404)
-                    .body(new ResponseDTO(e));
-        } catch (UnsupportedBusinessUnitError e) {
-            logger.error(e.getMessage());
-            return ResponseEntity.status(403)
+            return ResponseEntity.status(200)
                     .body(new ResponseDTO(e));
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
-            return ResponseEntity.status(500)
+            return ResponseEntity.status(200)
                     .body(new ResponseDTO(e));
         }
     }

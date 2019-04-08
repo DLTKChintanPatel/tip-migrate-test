@@ -9,6 +9,7 @@ import java.util.Date;
 @Setter
 public class TCMWORelation {
     private long id;
+    private String businessUnit;
     private long parentId;
     private String parentName;
     private long childId;

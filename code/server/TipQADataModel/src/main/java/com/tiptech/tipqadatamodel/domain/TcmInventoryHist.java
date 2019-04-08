@@ -1,4 +1,4 @@
-// LINT_TAG AE6001DDFD619B2802A0302C58055B48B4BD80A1B8471734B453021B8874F60B
+// LINT_TAG F55947C80935D5C7F4094BCEE93D529D897218612050FE60DC9CDC4CB4A383AA
 package com.tiptech.tipqadatamodel.domain;
 
 import java.util.Date;
@@ -17,6 +17,7 @@ public class TcmInventoryHist extends DomainBase {
     private Long requalificationPerformed;
     private String inspectedBy;
     private Long commentMtsn;
+    private Long attachmentGrp;
     private Long revision;
     private String revisedBy;
     private Date dateRevised;
@@ -249,4 +250,11 @@ public class TcmInventoryHist extends DomainBase {
         this.tcmInventoryHistPk = tcmInventoryHistPk;
     }
 
+    public Long getAttachmentGrp() {
+        return attachmentGrp;
+    }
+
+    public void setAttachmentGrp(Long attachmentGrp) {
+        this.attachmentGrp = attachmentGrp;
+    }
 }

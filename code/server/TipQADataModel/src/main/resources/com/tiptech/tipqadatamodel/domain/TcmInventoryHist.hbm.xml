@@ -44,6 +44,9 @@
         <property name="commentMtsn" type="java.lang.Long">
             <column name="COMMENT_MTSN" precision="18" scale="0"/>
         </property>
+        <property name="attachmentGrp" type="java.lang.Long">
+            <column name="ATTACHMENT_GRP" precision="18" scale="0"/>
+        </property>
         <property name="revision" type="java.lang.Long">
             <column name="REVISION" precision="18" scale="0"/>
         </property>

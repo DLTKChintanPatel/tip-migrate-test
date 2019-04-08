@@ -1,4 +1,4 @@
-// LINT_TAG B90904DC1B62D35F140167A2B2ED194CF7A475DEEB50D2EC3B0C61108828AAB2
+// LINT_TAG BB6D0FEE3FCA5A17C63E86CD9C73B1FB53BB4E49A0D68832D78D5422F523D485
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -9,11 +9,14 @@ package com.tiptech.tipqaservices.service;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import com.tiptech.tipqadatamodel.dao.TcmInventoryDAO;
+import com.tiptech.tipqadatamodel.dao.TemperatureControlledMaterialDAO;
 import com.tiptech.tipqadatamodel.dao.WorkOrderDAO;
 import com.tiptech.tipqadatamodel.domain.GWorkOrders;
 import com.tiptech.tipqadatamodel.domain.ImMaterialAllocation;
+import com.tiptech.tipqadatamodel.domain.TCMInventoryStatus;
 import com.tiptech.tipqadatamodel.domain.TcmInventory;
 import com.tiptech.tipqadatamodel.domain.TcmInventoryHist;
+import com.tiptech.tipqadatamodel.domain.TcmInventoryRequalification;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import com.tiptech.tipqadatamodel.dto.MaterialAllocationDTO;
 import com.tiptech.tipqadatamodel.dto.QueryOptionsDTO;
@@ -26,6 +29,7 @@ import com.tiptech.tipqadatamodel.dto.TCMInventoryPoValidationDTO;
 import com.tiptech.tipqadatamodel.dto.TCMInventoryRecordDTO;
 import com.tiptech.tipqadatamodel.dto.TCMInventorySaveOrUpdateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.TCMInventorySaveOrUpdateResponseDTO;
+import com.tiptech.tipqadatamodel.dto.TcmRequalificationRequestDTO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import com.tiptech.tipqaservices.dto.AddMaterialAllocationToGridRequestDTO;
@@ -34,6 +38,8 @@ import com.tiptech.tipqaservices.dto.DeleteMaterialAllocationRequestDTO;
 import com.tiptech.tipqaservices.dto.GetMaterialAllocationListRequestDTO;
 import com.tiptech.tipqaservices.dto.GetMaterialAllocationListResponseDTO;
 import com.tiptech.tipqaservices.dto.SaveMaterialAllocationRequestDTO;
+import com.tiptech.tipqaservices.enums.ValidationType;
+import com.tiptech.tipqaservices.util.ResultAndMessage;
 import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.Date;
@@ -66,7 +72,13 @@ public class TCMInventoryMasterService {
     private WorkOrderDAO workOrderDAO;
     
     @Autowired
+    private TemperatureControlledMaterialDAO temperatureControlledMaterialDAO;
+    
+    @Autowired
     private DateUtils dateUtils;
+    
+    @Autowired
+    private ValidationService validationService;
     
     public TCMInventoryListResponseDTO queryTcmInventoryList(QueryRequestDTO req) throws Throwable {
         TCMInventoryListResponseDTO response = new TCMInventoryListResponseDTO();
@@ -102,8 +114,14 @@ public class TCMInventoryMasterService {
             TcmInventoryHist inventoryHist = new TcmInventoryHist();
             BeanUtils.copyProperties(inventory, inventoryHist);
             
-            TcmInventory addedInventory = tcmInventoryDAO.getTCMInventory(businessUnitList, req.getInventory().getInventoryItemNumber());
-            inventoryHist.setTcmInventoryPk(addedInventory.getTcmInventoryPk());
+            if(req.isIsNew()) {
+                businessUnitList = new ArrayList<>();
+                businessUnitList.add(req.getBusinessUnit());
+                TcmInventory addedInventory = tcmInventoryDAO.getTCMInventory(businessUnitList, req.getInventory().getInventoryItemNumber());
+                inventoryHist.setTcmInventoryPk(addedInventory.getTcmInventoryPk());
+            } else {
+                inventoryHist.setTcmInventoryPk(inventory.getTcmInventoryPk());
+            }
             
             List<Object> saveObjectList = new ArrayList<>();
             saveObjectList.add(inventoryHist);
@@ -142,12 +160,13 @@ public class TCMInventoryMasterService {
         TcmInventory inventory = tcmInventoryDAO.getTCMInventoryRecord(businessUnitList, request.getInventoryItemNumber(), null);
         
         if(workOrder != null && inventory != null) {
-            if(!StringHelper.isNullorEmpty(inventory.getInventoryStatus()) && inventory.getInventoryStatus().equals("OUT")) {
+            TCMInventoryStatus tCMInventoryStatus = temperatureControlledMaterialDAO.getInventoryStatus(inventory.getInventoryStatus(), businessUnitList);
+            if(tCMInventoryStatus != null && tCMInventoryStatus.getStatus().equals("IN")) {
                 MaterialAllocationDTO materialAllocation = new MaterialAllocationDTO();
                 materialAllocation.setWorkOrder(workOrder.getWorkOrder());
                 materialAllocation.setPartNumber(workOrder.getPartNumber());
                 materialAllocation.setInventoryItemNumber(inventory.getInventoryItemNumber());
-                materialAllocation.setInventoryStatus(inventory.getInventoryStatus());
+                materialAllocation.setInventoryStatus(tCMInventoryStatus.getStatus());
                 materialAllocation.setBusinessUnit(request.getBusinessUnit());
                 materialAllocation.setLotCode(inventory.getLotCode());
                 materialAllocation.setContainer(inventory.getContainer());
@@ -186,14 +205,47 @@ public class TCMInventoryMasterService {
     
     public void deleteMaterialAllocation(DeleteMaterialAllocationRequestDTO request) throws Exception {
         if(request.getImMaterialAllocationPk() != 0) {
-            ImMaterialAllocation materialAllocation = tcmInventoryDAO.getMaterialAllocationByPk(0);
+            ImMaterialAllocation materialAllocation = tcmInventoryDAO.getMaterialAllocationByPk(request.getImMaterialAllocationPk());
             if(materialAllocation == null) {
                 throw new Exception("RECORD_NOT_FOUND");
             }
             tcmInventoryDAO.deleteObject(materialAllocation);
         } else if(!StringHelper.isNullorEmpty(request.getWorkOrder())) {
-            List<ImMaterialAllocation> materialAllocations = tcmInventoryDAO.getMaterialAllocationByWorkOrder(request.getWorkOrder(), request.getWorkOrder());
+            List<ImMaterialAllocation> materialAllocations = tcmInventoryDAO.getMaterialAllocationByWorkOrder(request.getWorkOrder(), request.getBusinessUnit());
             tcmInventoryDAO.deleteObjects(materialAllocations);
         } 
+    }
+
+    public void requalifyInventory(TcmRequalificationRequestDTO request) throws Throwable {
+        ValidationType validationType = ValidationType.Lookup;
+        ResultAndMessage validationResult = validationService.validateLoginidBum(request.getRequalificationRecord().getRequalifiedBy(), request.getBusinessUnit(), validationType);
+        if(!validationResult.isSuccessful) {
+            throw new Exception("INVALID_LOGIN_ID");
+        }
+        List<String> businessUnitList = new ArrayList<>();
+        businessUnitList.add(request.getBusinessUnit());
+        TcmInventory inventory = tcmInventoryDAO.getTCMInventory(businessUnitList, request.getRequalificationRecord().getInventoryItemNumber());
+        inventory.setShelfLifeExpirationDate(request.getRequalificationRecord().getNewShelfLifeExpirationDate());
+        inventory.setRemainingRoomMinutes(request.getRequalificationRecord().getNewRemainingRoomMinutes());
+        inventory.setRevisedBy(request.getRequalificationRecord().getRequalifiedBy());
+        inventory.setRevision(inventory.getRevision() + 1);
+        inventory.setRequalificationPerformed(inventory.getRequalificationPerformed() + 1);
+        inventory.setDateRevised(new Date());
+        tcmInventoryDAO.saveOrUpdateInventory(inventory, false);
+            
+        TcmInventoryHist inventoryHist = new TcmInventoryHist();
+        BeanUtils.copyProperties(inventory, inventoryHist);
+        inventoryHist.setTcmInventoryPk(inventory.getTcmInventoryPk());
+        
+        TcmInventoryRequalification requalification = request.getRequalificationRecord();
+        if(request.isCommentUpdated()) {
+            requalification.setCommentMtsn(memoService.saveMemo("TCM", request.getBusinessUnit(), request.getCommentText(), 0L));;
+        }
+        
+        List<Object> saveObjectList = new ArrayList<>();
+        saveObjectList.add(inventoryHist);
+        saveObjectList.add(requalification);
+
+        tcmInventoryDAO.saveOrUpdateObjects(saveObjectList);
     }
 }
