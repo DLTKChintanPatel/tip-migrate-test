@@ -26,6 +26,11 @@ class GtProcessCaliResultsController extends GtResultController {
         this.stdToolNumGridContainer = this.enums.GT_STD_TOOL_NUM_CONTAINER;
         this.stdToolNumGenericName = this.enums.GT_STD_TOOL_NUM_GENERIC_NAME;
         this.stdToolNumGridData = [];
+
+        this.historyListGridContainer = this.enums.GT_CALIB_STD_TOOL_NUM_HISTORY_LIST_GRID_CONTAINER;
+        this.historyListGenericName = this.enums.GT_CALIB_STD_TOOL_NUM_HISTORY_LIST_GENERIC_NAME;
+        this.historyList = [];
+
         // let self = this;
 
         // this.getAttachmentSettings();
@@ -38,7 +43,9 @@ class GtProcessCaliResultsController extends GtResultController {
         // });
         // this.loadGridData();
         // this.defaultUiFields();
-        this.completeLabel = this.domain.gtType.calScreenDesc + this.vari[0].COMPLETE
+        this.savedDataWarningMsgs = [];
+        this.userAcceptedAllWarnings = false;
+        this.completeLabel = this.domain.gtType.calScreenDesc + " " +this.vari[0].COMPLETE
         this.loadData();
         this.getStandardToolNumbers();
         this.getAttachmentSettings();
@@ -102,6 +109,7 @@ class GtProcessCaliResultsController extends GtResultController {
                 }
                 else{
                     this.stdToolNumGridData = data.standardToolUsedList || [];
+                    this.origStdToolNumGridData = angular.copy(this.stdToolNumGridData);
                 }
             })
         }
@@ -116,7 +124,10 @@ class GtProcessCaliResultsController extends GtResultController {
             });
         }
         this.lookUpUIElementById = super.createAndLoadLookUpMap( uiView );
-        this.enableDisableShowHideFields();
+        if(!this.currentCalibRec.gtMasterRec){
+            this.currentCalibRec.gtMasterRec = {}
+        }
+        this.enableDisableShowHideFields(this.lookUpUIElementById, this.currentCalibRec.gtMasterRec);
     }
 
     getAttachmentSettings() {
@@ -193,7 +204,7 @@ class GtProcessCaliResultsController extends GtResultController {
 
     getListGridConfig(self) {
         let gridConfig = new GridController().getGridDefaultConfig();
-        gridConfig.columns = self.gtProcessCaliResultsService.getListGridColumns(this.vari[0]);
+        gridConfig.columns = self.getListGridColumns(this.vari[0]);
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.export = {
@@ -408,10 +419,11 @@ class GtProcessCaliResultsController extends GtResultController {
                 "isVisible":         true,
                 "isReadOnly":        true,
                 "dataSourceName":    "currentCalibRec",
-                "dropdownselection": "toolStatusList",
-                "bindValue":         "toolStatus",
-                "codePropertyName":  "toolStatus",
-                "descriptionPropertyName":  "toolStatusDesc",
+                "dropdownselection": "assetStatusList",
+                "bindValue":         "gtStatusCode",
+                "codePropertyName":  "gtStatusCode",
+                "descriptionPropertyName":  "statusDesc",
+
             },
             {
                 "id":                "locationCode",
@@ -423,7 +435,7 @@ class GtProcessCaliResultsController extends GtResultController {
                 "bindValue":         "locationCode",
                 // "ngChangeEventName": "handleCaChange",
                 "ngClickEventName":  "openLocationFind",
-                "showSearch":        false,
+                // "showSearch":        false,
                 "isRequiredIconVisible":    false,
             },
         ];
@@ -468,6 +480,173 @@ class GtProcessCaliResultsController extends GtResultController {
             this.currentCalibRec.locationCode = row[0].locateCode;
         }
     }
+
+    openStdToolNumAuditTrail(){
+        if(this.domain.gtSelectRow && this.domain.gtSelectRow.toolNum){
+            let params = {
+                gtsn: this.domain.gtSelectRow.gtsn,
+                businessUnit: this.domain.gtSelectRow.businessUnit
+            }
+            this.gtProcessCaliResultsService.getGtStdToolsUsedHistoryList(params).then(data =>{
+                if(data.message){
+                    this.warningMessage = data.message
+                    angular.element("#gtCalibResultsWarningModal").modal("show");
+                }
+                else{
+                    this.historyList = data.standardToolUsedHistoryList || [];
+                    angular.element("#stdToolUsageAuditModal").modal("show");
+                    this.stdToolNumHistoryListGridConfig = this.getAuditListGridConfig(this);
+                }
+            })
+        }
+    }
+
+
+    validateBeforeSave(){
+        if(this.domain.gtType.supValidate == 'V' && !this.currentCalibRec.supplier){
+            this.warningMessage = this.vari[0].ENTER_VALID_SUPPLIER
+            angular.element("#gtCalibResultsWarningModal").modal("show");
+            return;
+        }
+       
+
+    }
+
+    validateBeforeCompletion(){
+        if(!this.currentCalibRec.passOrFail){
+            if(this.domain.gtType.reqPassFail == "P"){
+                this.warningMessage = this.vari[0].ENTER_PASS_FAIL_VALUE_ON_REUSLTS_TAB
+                angular.element("#gtCalibResultsWarningModal").modal("show");
+                return;
+            }
+            else if(this.domain.gtType.reqPassFail == "M" && !this.skipPassFailValidation){
+                this.warningYesNoMessage = this.vari[0].CONTINUE_PASS_FAIL_VALUE_ON_RESULTS_TAB
+                angular.element("#gtCalibResultsYesNoWarningModal").modal("show");
+                return;
+            }
+        }
+        // Criteria validation  gtType.statusRequired == 'T'
+
+    }
+
+    warningYesNoClickYes(){
+        switch(this.warningYesNoMessage){
+            case this.vari[0].CONTINUE_PASS_FAIL_VALUE_ON_RESULTS_TAB:
+                this.skipPassFailValidation = true;
+                break;
+            default:
+                break;
+        }
+    }
+
+    warningYesNoClickNo(){
+        switch(this.warningYesNoMessage){
+            case this.vari[0].CONTINUE_PASS_FAIL_VALUE_ON_RESULTS_TAB:
+                this.skipPassFailValidation = false;
+                setTimeout($("#passOrFail").focus(),200);
+                break;
+            default:
+                break;
+        }
+    }
+
+
+    warningYesNoClickYes2() {
+        // if (this.addingAssociatedWO) {
+        //     this.deleteAssocWOClickYes();
+        // } else {
+        let index = this.savedDataWarningMsgs.indexOf(this.focusId);
+        if (index > -1) {
+            this.savedDataWarningMsgs.splice(index, 1);
+        }
+
+        angular.element('#gtCalibResultsYesNoWarningModal2').modal('hide');
+        this.showNextWarningMessage();
+        // }
+    }
+
+    warningYesNoClickNo2() {
+        angular.element('#gtCalibResultsYesNoWarningModal2').modal('hide');
+        this.doFocus();
+    }
+
+    showNextWarningMessage() {
+        if (this.savedDataWarningMsgs.length) {
+            let key = this.savedDataWarningMsgs[0];
+
+            this.focusId = key;
+            this.warningYesNoMessage2 = this.vari[0].YES_NO_VARIABLE;
+            this.warningYesNoMessage2 = this.warningYesNoMessage2.replace("%1%", this.vari[0][this.lookUpUIElementById[key].displayLabelID]);
+            
+            angular.element('#gtCalibResultsYesNoWarningModal2').modal('show');
+            return false;
+        } else {
+            this.userAcceptedAllWarnings = true;
+            // this.saveNcDataToDb();
+            return true;
+        }
+    }
+
+    IsJsonString(str) {
+        try {
+            JSON.parse(str);
+        } catch (e) {
+            return false;
+        }
+        return true;
+    }
+
+    handleValidationErrors(message) {
+        if (message.indexOf("exception") >= 0 || !this.IsJsonString(message)) {
+            this.warningMessage = message;
+            angular.element('#gtCalibResultsWarningModal').modal('show');
+        } else {
+            this.warningMessage = '';
+            this.focusId = "";
+            this.validData = true;
+            this.savedDataWarningMsgs = [];
+            this.userAcceptedAllWarnings = false;
+
+            let errors = JSON.parse(message);
+            let str = "";
+            let errorMsg = "";
+
+            Object.keys(errors).forEach(key => {
+                if (errors[key] == 'V' || errors[key] == 'N') {
+                    this.validData = false;
+                    this.lookUpUIElementById[key].drawRedBorder = true;
+                    str = this.vari[0].ENTER_VALID_VARIABLE;
+                    errorMsg += str.replace("%1%", this.vari[0][this.lookUpUIElementById[key].displayLabelID]) + '\n';
+                    if (this.focusId == "") {
+                        this.focusId = key;
+                    }
+                    
+                } else {
+                    this.savedDataWarningMsgs.push(key);
+                }
+            });
+
+            if (!this.validData) {
+                // If there are Errors, user cannot continue.
+                this.savedDataWarningMsgs = [];
+                this.warningMessage = errorMsg;
+                angular.element('#gtCalibResultsWarningModal').modal('show');
+            } else {
+                // If there are Warnings, user must accept them to continue
+                if (this.savedDataWarningMsgs != []) {
+                    this.showNextWarningMessage();
+                }
+            }
+        }
+    }
+
+    doFocus() {
+        if (this.focusId) { //set focus for validation.
+            $('#' + this.focusId).focus();
+            this.focusId = "";
+        }
+    }
+
 
 }
 

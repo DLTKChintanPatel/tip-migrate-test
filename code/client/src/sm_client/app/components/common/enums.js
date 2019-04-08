@@ -184,6 +184,9 @@ class Enums {
         this.GT_TOOL_USAGE_LIST_GRID_CONTAINER = 'gtToolUsageListGridContainer';
         this.GT_TOOL_USAGE_LIST_GENERIC_NAME = 'gtToolUsageList';
 
+        this.GT_CALIB_STD_TOOL_NUM_HISTORY_LIST_GRID_CONTAINER = "gtCalibStdToolNumHistGridContainer";
+        this.GT_CALIB_STD_TOOL_NUM_HISTORY_LIST_GENERIC_NAME = "gtCalibStdToolNumHistListGenericName";
+
         this.GAGE_R_R_ANALYSIS_LIST_GRID_CONTAINER = "gageRRAnalysisListGridContainer"
         this.GAGE_R_R_ANALYSIS_LIST_GENERIC_NAME = "gageRRAnalysisListGenericName";
         // MRU

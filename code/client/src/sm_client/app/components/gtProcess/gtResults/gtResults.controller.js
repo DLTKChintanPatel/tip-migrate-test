@@ -123,9 +123,106 @@ class GtResultsController extends GtProcessController {
         }
     }
 
+    getListGridColumns(lang) {
+        let columns = [{
+                alignment: 'center',
+                dataField: 'toolNum',
+                caption: lang.TOOL_NUM
+            },
+            {
+                alignment: 'center',
+                dataField: 'toolDesc',
+                caption: lang.TOOL_DESC
+            },
+            {
+                alignment: 'center',
+                dataField: 'autoLoad',
+                caption: lang.AUTO_LOADED
+            },
+            {
+                alignment: 'center',
+                dataField: 'whoModified',
+                caption: lang.RECORDED_BY
+            },
+            {
+                alignment: 'center',
+                dataField: 'dateModified',
+                caption: lang.DATE_RECORDED
+            },
+        ];
+        return columns;
+    }
+
+
+    getAuditListGridConfig(self) {
+        let gridConfig = new GridController().getGridDefaultConfig();
+        gridConfig.columns = this.getListGridColumns(this.vari[0]);
+        gridConfig.columnAutoWidth = true;
+        gridConfig.wordWrapEnabled = true;
+        gridConfig.export = {
+            enabled: true
+        };
+        gridConfig.scrolling = {
+            mode: 'infinite'
+        };
+        gridConfig.height = 300;
+        gridConfig.bindingOptions = {
+            dataSource: 'vm.results'
+        };
+        let superOnContentReady = gridConfig.onContentReady;
+        gridConfig.onContentReady = (e) => {
+            $log.info('onContentReady');
+            superOnContentReady(e);
+        };
+        gridConfig.stateStoring = initGridStateStoring(self, self.historyListGridContainer, self.historyListGenericName);
+        gridConfig.onToolbarPreparing = (e) => {
+            getToolBarConfig(e, self, self.historyListGridContainer, self.historyListGenericName, self.gridConfigList, self.vari[0]);
+            //Add pivot grid button
+            activatePivotGrid( e, this.vari[0], this.pivotGridConfig, self.historyList );
+        };
+        return gridConfig;
+    }
+
+    openStdToolNumAuditTrail(self){
+        if(self.domain.gtSelectRow && self.domain.gtSelectRow.toolNum){
+            let params = {
+                gtsn: self.domain.gtSelectRow.gtsn,
+                businessUnit: self.domain.gtSelectRow.businessUnit
+            }
+            self.gtProcessCaliResultsService.getGtStdToolsUsedHistoryList(params).then(data =>{
+                if(data.message){
+                    self.warningMessage = data.message
+                    angular.element("#gtCalibResultsWarningModal").modal("show");
+                }
+                else{
+                    self.historyList = data.standardToolUsedHistoryList || [];
+                    angular.element("#stdToolUsageAuditModal").modal("show");
+                    self.stdToolNumHistoryListGridConfig = self.getAuditListGridConfig(self);
+                }
+            })
+        }
+    }
+
+    getAssetStatusList(self) {
+        if(!self.domain.assetStatusList) {
+            let params = {
+                status: "A",
+                businessUnit: self.userData.businessUnit
+            };
+            self.dataService.getAssetStatusList( params )
+                .then( data => {
+                    data = data.data;
+                    if ( data.message ) {
+                        self.warningMessage = self.vari[0][data.message] ? self.vari[0][data.message] : data.message;
+                        angular.element('#gtCalibResultsWarningModal').modal('show');
+                    } else {
+                        self.domain.assetStatusList = data.statusList;
+                        
+                    }
+                } );
+        }
+    }
     
-
-
 }
 
 export default GtResultsController;

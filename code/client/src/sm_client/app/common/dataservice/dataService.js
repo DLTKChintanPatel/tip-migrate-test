@@ -7066,6 +7066,10 @@ class DataService {
         return this.doPut('gt/getGtStdToolsUsed', params);
     }
 
+    getGtStdToolsUsedHistoryList(params){
+        return this.doPut('gt/getGtStdToolsUsedHistoryList', params);
+    }
+
     updateGtCalibResultRecord(params){
         return this.doPut('gt/updateGtCalibResultRecord', params);
     }

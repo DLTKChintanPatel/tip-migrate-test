@@ -24,6 +24,7 @@ class GtProcessController extends ComponentController {
     activate() {
         super.activate();
         this.getGtType();
+        this.getAssetStatusList();
     }
 
     getGtType() {
@@ -38,10 +39,12 @@ class GtProcessController extends ComponentController {
                     this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
                     angular.element('#gtWarn').modal('show');
                 } else {
-                    this.domain.gtType = this.gtType;
+                    this.domain.gtType = data.gtType;
                 }
             })
     }
+
+
 
 
 }
