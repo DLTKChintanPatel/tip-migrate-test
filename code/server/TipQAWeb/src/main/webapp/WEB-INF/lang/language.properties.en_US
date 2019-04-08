@@ -9612,3 +9612,7 @@ PRINT_SHEET = Print Sheet
 PARENT_WORK_ORDER = Parent Work Order
 CHILD_WORK_ORDER = Child Work Order
 PARENT_CHILD_WORK_ORDER_RELATION = Parent Child Work Order Relation
+
+CURE_TYPE = Cure Type
+ROOM_LIFE_MINUTES = Room Life Minutes
+REQUALIFICATIONS_ALLOWED = Requalifications Allowed
