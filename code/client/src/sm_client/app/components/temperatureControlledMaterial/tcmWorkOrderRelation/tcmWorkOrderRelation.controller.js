@@ -1,18 +1,16 @@
 'use strict';
 import $log from 'hlog';
-import ComponentController from '../components.controller';
-import {getGridInstance} from '../grid/grid.controller';
-import {openWorkOrderFindForm} from '../common/workOrderFindForm/workOrderFindForm.controller';
-import controller from '../common/workOrderFindForm/workOrderFindForm.controller';
+import ComponentController from '../../components.controller';
+import {getGridInstance} from '../../grid/grid.controller';
+import {openWorkOrderFindForm} from '../../common/workOrderFindForm/workOrderFindForm.controller';
 
-class TcmWorkOrderController extends ComponentController {
-    constructor(name, dataService, tcmWorkOrderDomain, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService, controller, $compile) {
+class TcmWorkOrderRelationController extends ComponentController {
+    constructor(name, dataService, tcmWorkOrderRelationDomain, $state, $q, $scope, $timeout, messageDialogBoxService) {
         super(name, dataService, $state, $q, $scope);
-        this.findFormCtrl = new controller($stateParams, $state,$q, $scope, $compile, dataService)
         this.Scope = $scope;
         this.dataService = dataService;
         this.userData = this.dataService.getUser().getUserData();
-        this.domain = tcmWorkOrderDomain;
+        this.domain = tcmWorkOrderRelationDomain;
         this.messageDialogBoxService = messageDialogBoxService;
         this.vari = this.dataService.returnLanguage();
         this.domain.mode = this.enums.FROM_MODE_BROWSE;
@@ -22,9 +20,9 @@ class TcmWorkOrderController extends ComponentController {
 
         let self = this;
 
-        self.tcmWorkOrderGridContainer = "tcmWorkOrderGridContainer";
-        self.tcmWorkOrderGridListGenericName = "tcmWorkOrderGridListGenericName";
-        self.tcmWorkOrderGridCanEdit = true;
+        self.tcmWorkOrderGridContainer = this.enums.WORK_ORDER_RELATION_GRID_CONTAINER;
+        self.tcmWorkOrderGridListGenericName = this.enums.WORK_ORDER_RELATION_GRID_GENERIC_NAME;
+        self.tcmWorkOrderGridCanEdit = false;
 
         $scope.$on('UPDATE_LANG', function(event, arg) {
             self.vari = self.dataService.returnLanguage();
@@ -100,26 +98,10 @@ class TcmWorkOrderController extends ComponentController {
     }
 
     deleteSelectedRecord() {
-        // let params = {
-        //     gCountryCode: {
-        //         ...this.domain.currentSelectedRecord,
-        //         rstatus: 'I'
-        //     }
-        // };
-
-        // this.countryCodeService.deleteOrReactivateCountryCodeRecord(params).then(data => {
-        //     if (!data.success) {
-        //         let warningMessage = data.message;
-        //         this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
-        //     } else {
-        //         this.removeFromGrid();
-        //     }
-        // });
         this.removeFromGrid();
     }
 
     removeFromGrid() {
-        //this.removeFromDB();
         this.domain.currentTcmWorkOrderGridResults.splice(this.domain.currentRecordIndex, 1);
         this.domain.originalGridData = this.domain.originalGridData.filter(item => !angular.equals(item,this.domain.currentSelectedRecord));
         if (this.domain.currentTcmWorkOrderGridResults.length == 0) {
@@ -129,12 +111,6 @@ class TcmWorkOrderController extends ComponentController {
             this.domain.currentRecordIndex--;
         }
         this.setRecord(this.domain.currentTcmWorkOrderGridResults[this.domain.currentRecordIndex]);
-    }
-
-    // remove from db
-    removeFromDB(idx) {
-        console.log('removing record from db');
-        this.dataService.deleteTcmWorkOrderRecord(this.domain.currentTcmWorkOrderGridResults[this.domain.currentRecordIndex]);
     }
 
     // Cancel editing and restore data state before entering in edit mode
@@ -152,59 +128,33 @@ class TcmWorkOrderController extends ComponentController {
     acceptChange() {
         let datagrid = getGridInstance(this.tcmWorkOrderGridContainer);
         let that = this;
-        // this.currentSelectedRecord.approvalGroup
-        //     = this.customEditField.approvalGroup;
         if (this.domain.mode == this.enums.FROM_MODE_EDIT) {
             // save EDITED data
-            // datagrid.saveEditData()
-            //     .done( function(e) {
-            //         console.log('DataGrid Save Event', e);
-            //         that.Scope.$broadcast('TCM_WORK_ORDER_RECORD_CHANGED');
-            //         that.domain.mode = that.enums.FROM_MODE_BROWSE;
-            //         that.domain.setBrowseModeButtonState();
-            //     });
             let changedChild = this.domain.currentInputField.childWorkOrder;
-            if (changedChild) {     // PERFORM VALIDATION HERE
-                // valid update
-                // copy current selected row from datagrid and delete it
-                // disable FF and Refresh button
-                // replace the child and store the copied record in currentBuffer
-                // let modifiedRecord = angular.copy(this.domain.currentSelectedRecord);
-                // this.removeFromGrid();
-                // modifiedRecord.childWorkOrder = changedChild;
-                // this.domain.currentBuffer.push(modifiedRecord);
-                
-
-                // only uncommited change can be cancelled
-                // change in the datagrid
+            if (changedChild) {
+                // valid update. only uncommited change can be cancelled
                 this.domain.currentSelectedRecord.childWorkOrder = changedChild;    // change current child
-                
                 this.domain.mode = this.enums.FROM_MODE_BROWSE;
                 this.domain.setBrowseModeButtonState();
-
                 this.Scope.$broadcast("TCM_WORK_ORDER_RECORD_CHANGED");
             } else {
                 // HANDLE ERROR
                 this.domain.currentInputField.childWorkOrder = angular.copy(this.domain.currentSelectedRecord.childWorkOrder);
                 // set focus to child input 
-                angular.element("#tcmWorkOrder-childInput").focus();
+                angular.element("#tcmWorkOrderChildInput").focus();
             }
         } else if (this.domain.mode == this.enums.FROM_MODE_NEW) {
-            // save NEWLY INSERTED data
-            // take work orders from input
-            // validate using DS call
-            // reload the grid again
+            // save NEWLY INSERTED data. validate new input. reload grid
             let parent = that.domain.currentInputField.parentWorkOrder;
             let child = that.domain.currentInputField.childWorkOrder;
             let params = {
-                'parentWorkOrder' : parent,
-                'childWorkOrder'  : child
+                parentWorkOrder : parent,
+                childWorkOrder  : child
             }
             if (that.dataService.checkTcmNewRecordValidity(params)) {
-                // save to domain buffer
-                /*
-                    Actually get other datas from DS and push the other datas into the buffer
-                */
+                // save to domain buffer. get other datas from DS and push the other datas into the buffer
+                // TODO: Do this using datagrid/originalGridData only. 
+                
                 that.domain.currentBuffer.push(params);
                 //that.domain.originalGridData.push(params);
                 that.Scope.$broadcast('NEW_QUERY');
@@ -215,11 +165,6 @@ class TcmWorkOrderController extends ComponentController {
                 // show WARNING MODAL and handle error
             }
         }
-    }
-
-    insertRowToDB(data) {
-        console.log('adding record to db');
-        this.dataService.addTcmWorkOrderList(data);
     }
 
     // clicked on SUBMIT button
@@ -259,11 +204,11 @@ class TcmWorkOrderController extends ComponentController {
     }
 
     parentWorkOrderFindForm() {
-        this.findFormCtrl.openForm(this, 'parent');
+        openWorkOrderFindForm(this, 'parent');
     }
 
     childWorkOrderFindForm() {
-        this.findFormCtrl.openForm(this, 'child');
+        openWorkOrderFindForm(this, 'child');
     }
 
     queryData() {
@@ -296,31 +241,6 @@ class TcmWorkOrderController extends ComponentController {
 
         // STOP QUERY TOO ??
     }
-
-    // Will be required if drop down is needed for child work order
-    // childWorkOrderChanged() {
-    //     console.log(this.domain.currentInputField.childWorkOrder);
-    //     let changedChild = this.domain.currentInputField.childWorkOrder;
-    //     if (this.domain.currentSelectedRecord == null || this.domain.currentSelectedRecord == undefined) {
-    //         return;
-    //     }
-    //     if (changedChild === this.domain.currentSelectedRecord.childWorkOrder) {
-    //         return;
-    //     }
-
-    //     // Update the current object in DB and then update the view
-    //     let updatedRecord = angular.copy(this.domain.currentSelectedRecord);
-    //     updatedRecord.childWorkOrder = changedChild;
-    //     let params = {
-    //         'old': this.domain.currentSelectedRecord,
-    //         'new': updatedRecord
-    //     }
-    //     this.dataService.updateTcmWorkOrderRecord(params)
-    //         .then((result) => {
-    //             this.domain.currentSelectedRecord.childWorkOrder = changedChild;
-    //             this.setRecord(this.domain.currentSelectedRecord);
-    //         })
-    // }
 }
 
-export default TcmWorkOrderController;
+export default TcmWorkOrderRelationController;

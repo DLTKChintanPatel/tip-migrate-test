@@ -2,7 +2,7 @@
 
 const TWO = new WeakMap();
 
-class tcmWorkOrderDomain {
+class tcmWorkOrderRelationDomain {
     constructor() {
         TWO.set(this, {});
         this.initializeDomain();
@@ -101,8 +101,8 @@ class tcmWorkOrderDomain {
     }
 
     static factory() {
-        return new tcmWorkOrderDomain();
+        return new tcmWorkOrderRelationDomain();
     }
 }
 
-export default tcmWorkOrderDomain;
+export default tcmWorkOrderRelationDomain;

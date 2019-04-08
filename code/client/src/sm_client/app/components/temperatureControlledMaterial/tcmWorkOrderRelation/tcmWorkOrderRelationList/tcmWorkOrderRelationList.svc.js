@@ -1,6 +1,6 @@
 'use strict';
 
-class TcmWorkOrderListService {
+class TcmWorkOrderRelationListService {
     constructor(dataService) {
         this.dataService = dataService;
     }
@@ -11,9 +11,9 @@ class TcmWorkOrderListService {
     }
 
     static factory( dataService ) {
-        return new TcmWorkOrderListService( dataService );
+        return new TcmWorkOrderRelationListService( dataService );
     }
 }
 
-TcmWorkOrderListService.factory.$inject = ['dataService'];
-export default TcmWorkOrderListService;
+TcmWorkOrderRelationListService.factory.$inject = ['dataService'];
+export default TcmWorkOrderRelationListService;

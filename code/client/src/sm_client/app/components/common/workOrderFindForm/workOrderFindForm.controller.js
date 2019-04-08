@@ -349,28 +349,14 @@ class WorkOrderFindFormController extends ComponentController {
         angular.element( '#WorkOrderFind' ).modal('show');
         angular.element( '#fwoQueryTab' ).trigger( 'click' );
     }
-
-
-    /**
-     * dupli proxy
-     */
-    openForm(pageScope, context, traceMethod, forcedPartNumber) {
-        $log.info( "openWorkOrderFindForm" );
-        parentScope = pageScope;
-        woff.lang = parentScope.vari[0];
-        woff.setup( forcedPartNumber, traceMethod );
-        // forgive me for doing this
-        woff.context = context;
-        angular.element( '#WorkOrderFind' ).modal('show');
-        angular.element( '#fwoQueryTab' ).trigger( 'click' );
-    }
 }
 
-export function openWorkOrderFindForm ( pageScope, traceMethod, forcedPartNumber ) {
+export function openWorkOrderFindForm ( pageScope, context, traceMethod, forcedPartNumber ) {
     $log.info( "openWorkOrderFindForm" );
     parentScope = pageScope;
-    this.lang = parentScope.vari[0];
-    this.setup( forcedPartNumber, traceMethod );
+    woff.lang = parentScope.vari[0];
+    woff.setup( forcedPartNumber, traceMethod );
+    woff.context = context;
     angular.element( '#WorkOrderFind' ).modal('show');
     angular.element( '#fwoQueryTab' ).trigger( 'click' );
     

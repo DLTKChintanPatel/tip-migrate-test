@@ -2156,15 +2156,15 @@ class AppController extends ComponentController {
                                     "accessType": true
                                 },
                                 {
-                                    "isVisible": this.userCanViewPage('IPfrmIpInspect4'),
-                                    "name": "Work Order Relation",
-                                    "url": "app.tcmworkorder.tcmworkorderlist",
+                                    "isVisible": this.userCanViewPage('TCMfrmViewTransactions998'),
+                                    "name": lang.VIEW_TRANSACTIONS,
+                                    "url": "app.viewtransactions.viewtransactionslist",
                                     "accessType": "E"
                                 },
                                 {
-                                    "isVisible": this.userCanViewPage('IPfrmIpInspect4'),
-                                    "name": "Work Order Relation (Base Page)",
-                                    "url": "app.tcmworkorder",
+                                    "isVisible": this.userCanViewPage('TCMfrmWorkOrderRelation998'),
+                                    "name": lang.WORK_ORDER_RELATION,
+                                    "url": "app.tcmworkorderrelation.tcmworkorderrelationlist",
                                     "accessType": "E"
                                 },
                                 {

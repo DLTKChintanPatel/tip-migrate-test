@@ -980,6 +980,9 @@ class Enums {
         //TCM Transaction OUT
         this.TCM_TRANSACTION_OUT_GRID_CONTAINER = 'tcmTransactionOutGridContainer';
         this.TCM_TRANSACTION_OUT_GRID_GENERIC_NAME = 'tcmTransactionOutGenericName';
+        // Work Order Relation
+        this.WORK_ORDER_RELATION_GRID_CONTAINER = "tcmWorkOrderGridContainer";
+        this.WORK_ORDER_RELATION_GRID_GENERIC_NAME = "tcmWorkOrderGridListGenericName";
     }
 }
 

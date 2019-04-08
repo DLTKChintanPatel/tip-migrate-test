@@ -1,21 +1,21 @@
 <div class=" white-bk ">
     <div class="row margin-btn-rows">
         <div class="col-md-8 col-sm-8">
-            <h5><strong>Work Order Relation</strong></h5>
+            <h5><strong>{{vm.vari[0].WORK_ORDER_RELATION}}</strong></h5>
         </div>
         <div class="col-md-4 col-sm-4">
             <div class="pull-right">
-                <button class="btn btn-md btn-primary ng-binding" ng-click="vm.printSheet()">Print Sheet</button>
-                <button class="btn btn-md btn-primary ng-binding" ng-click="vm.submitData()">Submit</button>
-                <button class="btn btn-md btn-primary ng-binding" ng-click="vm.cancelAllChanges()">Cancel</button>
+                <button class="btn btn-md btn-primary ng-binding" ng-click="vm.printSheet()">{{vm.vari[0].PRINT_SHEET}}</button>
+                <button class="btn btn-md btn-primary ng-binding" ng-click="vm.submitData()">{{vm.vari[0].SUBMIT}}</button>
+                <button class="btn btn-md btn-primary ng-binding" ng-click="vm.cancelAllChanges()">{{vm.vari[0].CANCEL}}</button>
             </div>
         </div>
     </div>
     <div class="row margin-btn-rows">
         <div class="col-md-4 col-sm-6 col-xs-10">
             <div class="row no-gutters has-feedback">
-                <label class="ng-binding">Parent Work Order</label>
-                <input type="text" id="tcmWorkOrder-childInput" ng-model="vm.domain.currentInputField.parentWorkOrder"
+                <label class="ng-binding">{{vm.vari[0].PARENT_WORK_ORDER}}</label>
+                <input type="text" ng-model="vm.domain.currentInputField.parentWorkOrder"
                     class="form-control ng-pristine ng-valid ng-not-empty ng-touched"
                     ng-keydown="vm.handleKeypressOnParentWorkOrder($event)">
                 <span
@@ -41,8 +41,8 @@
                 </span>
             </div>
             <div class="row no-gutters has-feedback">
-                <label class="ng-binding">Child Work Order</label>
-                <input type="text" ng-model="vm.domain.currentInputField.childWorkOrder"
+                <label class="ng-binding">{{vm.vari[0].CHILD_WORK_ORDER}}</label>
+                <input type="text" id="tcmWorkOrderChildInput" ng-model="vm.domain.currentInputField.childWorkOrder"
                     class="form-control ng-pristine ng-valid ng-not-empty ng-touched"
                     ng-change="vm.childWorkOrderChanged()">
                 <!---<select ng-model="vm.domain.currentInputField.childWorkOrder" ng-options="x.childWorkOrder as x.childWorkOrder for x in vm.domain.originalGridData" class="form-control" ng-change="vm.childWorkOrderChanged()"></select> -->
@@ -72,7 +72,7 @@
     </div>
     <div class="row margin-btn-rows">
         <div class="col-md-7 col-sm-6">
-            <h5>Parent Child Work Order Relation</h5>
+            <h5>{{vm.vari[0].PARENT_CHILD_WORK_ORDER_RELATION}}</h5>
         </div>
         <div class="col-md-5 col-sm-6">
             <div class="pull-right">

@@ -1,8 +1,8 @@
 'use strict';
 
 import $log from 'hlog';
-import tcmWorkOrderController from '../tcmWorkOrder.controller';
-import GridController from '../../grid/grid.controller';
+import tcmWorkOrderRelationController from '../tcmWorkOrderRelation.controller';
+import GridController from '../../../grid/grid.controller';
 import {
     gridGetSelectedRowKeys,
     getGridInstance,
@@ -10,15 +10,15 @@ import {
     getQueryConfig,
     getToolBarConfig,
     initGridStateStoring
-} from '../../grid/grid.controller';
+} from '../../../grid/grid.controller';
 
-class tcmWorkOrderListController extends tcmWorkOrderController {
-    constructor(tcmWorkOrderListService, dataService, tcmWorkOrderDomain, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService, $compile) {
-        super('tcmWorkOrderList', dataService, tcmWorkOrderDomain, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService, $compile);
+class tcmWorkOrderRelationListController extends tcmWorkOrderRelationController {
+    constructor(tcmWorkOrderRelationListService, dataService, tcmWorkOrderRelationDomain, $state, $q, $scope, $timeout, messageDialogBoxService) {
+        super('tcmWorkOrderList', dataService, tcmWorkOrderRelationDomain, $state, $q, $scope, $timeout, messageDialogBoxService);
 
-        this.tcmWorkOrderListService = tcmWorkOrderListService;
+        this.tcmWorkOrderListService = tcmWorkOrderRelationListService;
         this.dataService = dataService;
-        this.domain = tcmWorkOrderDomain;
+        this.domain = tcmWorkOrderRelationDomain;
         this.Scope = $scope;
         this.tcmWorkOrderGridData = [];
         this.firstLoad = true;
@@ -26,8 +26,8 @@ class tcmWorkOrderListController extends tcmWorkOrderController {
 
         // CLEAR UNSAVED CHANGES ON PAGE CHANGE
         this.domain.currentInputField = {
-            'parentWorkOrder': "",
-            'childWorkOrder': ""
+            parentWorkOrder: "",
+            childWorkOrder: ""
         }
         this.domain.currentBuffer = [];
 
@@ -90,38 +90,38 @@ class tcmWorkOrderListController extends tcmWorkOrderController {
         gridConfig.columns = [{
                                 alignment: 'center',
                                 dataField: 'parentWorkOrder',
-                                caption: 'Parent Work Order',
+                                caption: self.vari[0].PARENT_WORK_ORDER,
                                 allowEditing: false
                             },
                             {
                                 alignment: 'center',
                                 dataField: 'childWorkOrder',
-                                caption: 'Child Work Order'
+                                caption: self.vari[0].CHILD_WORK_ORDER
                             },
                             {
                                 alignment: 'center',
                                 dataField: 'desc',
-                                caption: 'Description'
+                                caption: self.vari[0].DESCRIPTION
                             },
                             {
                                 alignment: 'center',
                                 dataField: 'partNumber',
-                                caption: 'Part Number'
+                                caption: self.vari[0].PART_NUMBER
                             },
                             {
                                 alignment: 'center',
                                 dataField: 'orderQuantity',
-                                caption: 'Order Quantity'
+                                caption: self.vari[0].ORDER_QUANTITY
                             },
                             {
                                 alignment: 'center',
                                 dataField: 'dateReleased',
-                                caption: 'Date Released'
+                                caption: self.vari[0].DATE_RELEASED
                             },
                             {
                                 alignment: 'center',
                                 dataField: 'dateScheduled',
-                                caption: 'Date Scheduled'
+                                caption: self.vari[0].DATE_SCHEDULED
                             }
                             ];
         gridConfig.columnAutoWidth = true;
@@ -136,16 +136,6 @@ class tcmWorkOrderListController extends tcmWorkOrderController {
         gridConfig.bindingOptions = {
             dataSource: 'vm.results',
         }
-
-        // Editable grid configuration
-        // gridConfig.editing = {
-        //     mode: 'row'
-        // }
-
-        // // Row removed
-        // gridConfig.onRowRemoved = (e) => {
-        //     this.deleteRowFromDB(e.data);
-        // }
 
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
@@ -218,11 +208,7 @@ class tcmWorkOrderListController extends tcmWorkOrderController {
             }
 
             if (gridDoubleClick(e)) {
-                // On Double click, Make the row editable
-                //self.customEditField.approvalGroup = e.data.approvalGroup;
-                //self.oldDataForCancel = angular.copy(e.data);
                 console.log(e);
-                //e.component.editRow(e.rowIndex);
             }
         }
 
@@ -249,11 +235,6 @@ class tcmWorkOrderListController extends tcmWorkOrderController {
 
         return gridConfig;
     }
-
-    // deleteRowFromDB(row) {
-    //     console.log('deleted row', row);
-    //     this.dataService.deleteTcmWorkOrderRecord(row);
-    // }
 }
 
-export default tcmWorkOrderListController;
+export default tcmWorkOrderRelationListController;
