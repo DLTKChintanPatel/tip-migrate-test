@@ -9648,3 +9648,4 @@ SERVICE_TYPE = Service Type
 PROCESS_TYPE = Process Type
 AGENT_TYPE = Agent Type
 LOG_TRACE = Log Trace
+RECORD_SOURCE_INSPECTION = Record Source Inspection
