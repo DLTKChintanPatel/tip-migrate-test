@@ -9632,3 +9632,8 @@ SECURITY_ACCESS_TO_TCM = Security Access To TCM
 IM_PARAMETERS = IM Parameters
 VIEW_ALLOCATIONS = View Allocations
 IM_SETUP = IM Setup
+DISCRIPTION = Discription
+PREVENT_USE_OF_MATERIAL = Prevent Use of Material
+DEFAULT_FOR_NEW_ALLOCATION = Default for New Allocation
+ENTER_ALLOCATION_STATUS = Please enter Allocation Status before continuing.
+
