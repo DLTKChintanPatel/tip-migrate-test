@@ -46,11 +46,10 @@
             ng-click="vm.openInitiationModal()">
             <div class="fixed-length" style="width: 100px;">{{vm.vari[0].INITIATE }}</div>
         </button>
-        <!-- <button class="btn btn-primary" type="button" title="{{vm.vari[0].CREATE_SOURCE_INSP }}" ng-attr-title="{{vm.vari[0].CREATE_SOURCE_INSP }}"
-            ng-disabled= "vm.domain.isScreenReadOnly || vm.domain.isIdentificationTabEdited || vm.domain.riIdentRec.riRecord.inspOrigin != 'R'"
-            ng-click="vm.openCreateSourceInspModal()">
-            <div class="fixed-length" style="width: 100px;">{{vm.vari[0].CREATE_SOURCE_INSP }}</div>
-        </button> -->
+        <button class="btn btn-primary" type="button" title="{{vm.vari[0].RECORD_SOURCE_INSPECTION }}" ng-attr-title="{{vm.vari[0].RECORD_SOURCE_INSPECTION }}"
+            ng-disabled= "vm.domain.isScreenReadOnly" ng-hide="!vm.canCreateSiModule || !vm.canCreateSiSetup" ng-click="vm.openSourceCreateModal()">
+            <div class="fixed-length">{{vm.vari[0].RECORD_SOURCE_INSPECTION }}</div>
+        </button>
         <button class="btn" title="Beginning" ng-disabled="!vm.allowFirst()" ng-click="vm.firstRecord()"><i class="glyphicon glyphicon-step-backward noMargin"></i></button>
         <button class="btn" title="Back" ng-disabled="!vm.allowPrev()" ng-click="vm.prevRecord()"><i class="glyphicon glyphicon-backward noMargin"></i></button>
         <button class="btn" title="Forward" ng-disabled="!vm.allowNext()" ng-click="vm.nextRecord()"><i class="glyphicon glyphicon-forward noMargin"></i></button>
@@ -272,8 +271,7 @@
         </div>
     </div>
 </div>
-
-<!-- Create Source Inspection Modal-->
+    
 <!-- <div class="modal" id="createSourceInspCriteria" tabindex="-1" role="dialog" data-backdrop="static" style="z-index: 1045">
     <div class="modal-dialog" role="document" style="margin-top: 40px;">
         <div class="modal-content">
@@ -559,6 +557,7 @@
 <tipmanufacturerfindform lang="vm.vari[0]" pagescope="vm"></tipmanufacturerfindform>
 <tipcustomerfindform lang="vm.vari[0]" pagescope="vm"></tipcustomerfindform>
 <tippartfamilyfindform lang="vm.vari[0]" pagescope="vm"></tippartfamilyfindform>
+<tipsourcecreate lang="vm.vari[0]" pagescope="vm"></tipsourcecreate>
 <!-- Initiation Modal -->
 <riinitiationmodal parentscope="vm" okfunction="RIInitiationClickOK"></riinitiationmodal>
 <riskiplotmodal parentscope="vm" lang="vm.vari[0]"></riskiplotmodal>

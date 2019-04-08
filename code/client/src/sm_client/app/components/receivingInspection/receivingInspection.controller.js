@@ -1,4 +1,4 @@
-// LINT_TAG E8EB4019B663932591977168BF27B51AE3BC2A7805859179C446C935439E598
+// LINT_TAG 70C916F20F22AFC17103A5D52AB709BA504E4B9B8F1DFE6477208E4A24FECEEC
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -45,10 +45,14 @@ class ReceivingInspectionController extends ComponentController {
 
         if (this.objectIsEmpty(this.domain.riSetup)) {
             this.riSetupData();
+        } else {
+            this.canCreateSiSetup = this.domain.riSetup.activateSrcInsp == 'T';
         }
 
         if (this.objectIsEmpty(this.domain.riPwAdmin) || this.objectIsEmpty(this.domain.psPwAdmin)) {
             this.getPwAdmin();
+        } else {
+            this.canCreateSiModule = this.domain.psPwAdmin.allowCreateSi == 'T';
         }
 
     }
@@ -94,6 +98,7 @@ class ReceivingInspectionController extends ComponentController {
                     });
                 } else {
                     this.domain.setRiSetup(result.data.riSetup);
+                    this.canCreateSiSetup = result.data.riSetup.activateSrcInsp == 'T';
                 }
             });
     }
@@ -108,13 +113,14 @@ class ReceivingInspectionController extends ComponentController {
         return this.dataService.getSiPwAdmin(params)
             .then(data => {
                 $log.info('get pwadmin: ', data);
-                if (data.message) {
+                if (data.data.message) {
                     this.$state.go('error', {
-                        data: data.message
+                        data: this.getVariMessage(data.message)
                     });
                 } else {
                     this.domain.setRiPwAdmin(data.data.riPwAdmin);
                     this.domain.setPsPwAdmin(data.data.psPwAdmin);
+                    this.canCreateSiModule = data.data.psPwAdmin.allowCreateSi == 'T';
                 }
             });
     }
