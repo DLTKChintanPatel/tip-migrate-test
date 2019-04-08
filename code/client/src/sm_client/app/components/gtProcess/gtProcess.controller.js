@@ -24,7 +24,6 @@ class GtProcessController extends ComponentController {
     activate() {
         super.activate();
         this.getGtType();
-        this.getAssetStatusList();
     }
 
     getGtType() {
