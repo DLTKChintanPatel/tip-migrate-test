@@ -1,4 +1,4 @@
-// LINT_TAG C07D8F423A1F77E3F596309720EC52FE201B7BC42E0C74AAFE964BB79E21BFD8
+// LINT_TAG E7F1AEA5DE5228E0C00EF72062CDECF4014C242E94247398B5D3DA9C84B0AB96
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -33,6 +33,7 @@ import com.tiptech.tipqadatamodel.dto.TCMInventorySaveOrUpdateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.TCMInventorySaveOrUpdateResponseDTO;
 import com.tiptech.tipqadatamodel.dto.TcmRequalificationRequestDTO;
 import com.tiptech.tipqadatamodel.dto.ToolNumLookUpRequestDTO;
+import com.tiptech.tipqadatamodel.dto.ViewTransactionDTO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import com.tiptech.tipqaservices.dto.AddMaterialAllocationToGridRequestDTO;
@@ -41,6 +42,7 @@ import com.tiptech.tipqaservices.dto.DeleteMaterialAllocationRequestDTO;
 import com.tiptech.tipqaservices.dto.GetMaterialAllocationListRequestDTO;
 import com.tiptech.tipqaservices.dto.GetMaterialAllocationListResponseDTO;
 import com.tiptech.tipqaservices.dto.SaveMaterialAllocationRequestDTO;
+import com.tiptech.tipqaservices.dto.ViewTransactionQueryResponseDTO;
 import com.tiptech.tipqaservices.enums.ValidationType;
 import com.tiptech.tipqaservices.util.ResultAndMessage;
 import java.sql.SQLException;
@@ -261,5 +263,14 @@ public class TCMInventoryMasterService {
         ValidationType validationType = ValidationType.Lookup;
         ResultAndMessage validationData = validationService.validateToolNumber(req.getToolNum(), req.getBusinessUnit(), validationType);
         return validationData.isSuccessful;
+    }
+    
+    public ViewTransactionQueryResponseDTO getViewTransactionQueryList(QueryRequestDTO request) throws Throwable{
+        ViewTransactionQueryResponseDTO response = new ViewTransactionQueryResponseDTO();
+        List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(userInfo.getBusinessUnit());
+        QueryOptionsDTO qOptions = queryService.processQuery(request.getQueryType(), request.getConditions());
+        List<ViewTransactionDTO> transactionList = tcmInventoryDAO.getViewTransactionQueryList(qOptions, request.getrStatus(), request.getBusinessUnit(), businessUnitList);
+        response.setTransactionList(transactionList);
+        return response;
     }
 }

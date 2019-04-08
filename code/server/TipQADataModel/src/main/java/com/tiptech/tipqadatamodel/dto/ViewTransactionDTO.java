@@ -1,0 +1,101 @@
+// LINT_TAG 43BBA4532C03053BBE2F59574738F046325B0DA3A4C8AA509B68CFAC56D68257
+package com.tiptech.tipqadatamodel.dto;
+
+import java.util.Date;
+import lombok.Getter;
+import lombok.Setter;
+
+@Getter
+@Setter
+public class ViewTransactionDTO {
+    //TCM_TRANSACTION
+    private String lotCode;
+    private String container;
+    private String inventoryStatus;
+    private String toolNum;
+    private String poNumber;
+    private Long poReleaseNum;
+    private Long poLine;
+    private Date dateOfInventory;
+    private String receivedBy;
+    private Date shelfLifeExpirationDate;
+    private Long requalificationPerformed;
+    private Long remainingRoomMinutes;
+    private String receiverNumber;
+    private Date dateReceiverCompleted;
+    private String inspectedBy;
+    private String receiverDisposition;
+    private String certificateNumber;
+    private String preReleaseNumber;
+    
+    
+    //RI_PO_LINE_ITEM
+    private String supplier;
+    private String siteCode;
+    private String partNumber;
+    
+    //G_VENDOR
+    //Supplier Name
+    private String vName;
+    
+    //G_ITEM_MASTER
+    private String partPlanner;
+    private String partBuyer;
+    private String msdsNumber;
+    private String partDesc;
+    private String mslLevel;
+    private Long shelfLife;
+    
+    
+    //G_ITEM_MASTER_EXT
+    private String cureType;
+    private Long roomLifeMinutes;
+    private Long requalificationLimit;
+    
+    //Additional fields
+    private boolean requalificationsAllowed;
+    
+    
+    public ViewTransactionDTO() {
+        
+    }
+    
+    public ViewTransactionDTO(Object[] element) {
+        int i = 0;
+        this.lotCode = (String)element[i++];
+        this.container = (String)element[i++];
+        this.inventoryStatus = (String)element[i++];
+        this.toolNum = (String)element[i++];
+        this.poNumber = (String)element[i++];
+        this.poReleaseNum = (Long)element[i++];
+        this.poLine = (Long)element[i++];
+        this.dateOfInventory = (Date)element[i++];
+        this.receivedBy = (String)element[i++];
+        this.shelfLifeExpirationDate = (Date)element[i++];
+        this.requalificationPerformed = (Long)element[i++];
+        this.remainingRoomMinutes = (Long)element[i++];
+        this.receiverNumber = (String)element[i++];
+        this.dateReceiverCompleted = (Date)element[i++];
+        this.inspectedBy = (String)element[i++];
+        this.receiverDisposition = (String)element[i++];
+        this.certificateNumber = (String)element[i++];
+        this.preReleaseNumber = (String)element[i++];
+        this.supplier = (String)element[i++];
+        this.siteCode = (String)element[i++];
+        this.partNumber = (String)element[i++];
+        this.vName = (String)element[i++];
+        this.partPlanner = (String)element[i++];
+        this.partBuyer = (String)element[i++];
+        this.msdsNumber = (String)element[i++];
+        this.partDesc =  (String)element[i++];
+        this.mslLevel = (String)element[i++];
+        this.shelfLife = (Long)element[i++];
+        this.cureType = (String)element[i++];
+        this.roomLifeMinutes = (Long)element[i++];
+        this.requalificationLimit = (Long)element[i++];
+        
+        if(this.requalificationLimit != null && this.requalificationPerformed != null) {
+            this.requalificationsAllowed = (this.requalificationLimit - this.requalificationPerformed) > 0;
+        }
+    }
+}

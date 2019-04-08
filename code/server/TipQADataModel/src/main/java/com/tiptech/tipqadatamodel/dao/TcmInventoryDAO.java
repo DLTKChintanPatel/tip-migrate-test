@@ -462,4 +462,102 @@ public class TcmInventoryDAO extends BaseDAO{
         
         return response;
     }
+    
+    @Transactional
+    public List<ViewTransactionDTO> getViewTransactionQueryList(QueryOptionsDTO qOptions, String rStatus, String businessUnit, List<String> businessUnitList) {
+        StringBuilder sql = new StringBuilder(4096);
+        sql.append("SELECT TCM_TRANSACTION.LOT_CODE, ");
+        sql.append("        TCM_TRANSACTION.CONTAINER, ");
+        sql.append("        TCM_TRANSACTION.INVENTORY_STATUS, ");
+        sql.append("        TCM_TRANSACTION.TOOL_NUM, ");
+        sql.append("        TCM_TRANSACTION.PO_NUMBER, ");
+        sql.append("        TCM_TRANSACTION.PO_RELEASE_NUM, ");
+        sql.append("        TCM_TRANSACTION.PO_LINE, ");
+        sql.append("        TCM_TRANSACTION.DATE_OF_INVENTORY, ");
+        sql.append("        TCM_TRANSACTION.RECEIVED_BY, ");
+        sql.append("        TCM_TRANSACTION.SHELF_LIFE_EXPIRATION_DATE, ");
+        sql.append("        TCM_TRANSACTION.REQUALIFICATION_PERFORMED, ");
+        sql.append("        TCM_TRANSACTION.REMAINING_ROOM_MINUTES, ");
+        sql.append("        TCM_TRANSACTION.RECEIVER_NUMBER, ");
+        sql.append("        TCM_TRANSACTION.DATE_RECEIVER_COMPLETED, ");
+        sql.append("        TCM_TRANSACTION.INSPECTED_BY, ");
+        sql.append("        TCM_TRANSACTION.RECEIVER_DISPOSITION, ");
+        sql.append("        TCM_TRANSACTION.CERTIFICATE_NUMBER, ");
+        sql.append("        TCM_TRANSACTION.PRE_RELEASE_NUMBER, ");
+        sql.append("        RI_PO_LINE_ITEM.SUPPLIER, ");
+        sql.append("        RI_PO_LINE_ITEM.SITE_CODE, ");
+        sql.append("        RI_PO_LINE_ITEM.PART_NUMBER, ");
+        sql.append("        G_VENDOR.V_NAME, ");
+        sql.append("        G_ITEM_MASTER.PART_PLANNER, ");
+        sql.append("        G_ITEM_MASTER.PART_BUYER, ");
+        sql.append("        G_ITEM_MASTER.MSDS_NUMBER, ");
+        sql.append("        G_ITEM_MASTER.PART_DESC, ");
+        sql.append("        G_ITEM_MASTER.MSL_LEVEL, ");
+        sql.append("        G_ITEM_MASTER.SHELF_LIFE, ");
+        sql.append("        G_ITEM_MASTER_EXT.CURE_TYPE, ");
+        sql.append("        G_ITEM_MASTER_EXT.ROOM_LIFE_MINUTES, ");
+        sql.append("        G_ITEM_MASTER_EXT.REQUALIFICATION_LIMIT ");
+        
+        for(SelectDTO s : qOptions.getSelects()) {
+            sql.append(", \n");
+            sql.append(s.getDbField());
+            sql.append(" AS ");
+            sql.append(s.getSelectAs());
+        }
+        sql.append(" \n");
+        
+        sql.append("        FROM TCM_TRANSACTION TCM_TRANSACTION ");
+        sql.append("        LEFT JOIN RI_PO_LINE_ITEM RI_PO_LINE_ITEM ");
+        sql.append("        ON RI_PO_LINE_ITEM.PO_NUMBER = TCM_TRANSACTION.PO_NUMBER ");
+        sql.append("        AND RI_PO_LINE_ITEM.PO_LINE = TCM_TRANSACTION.PO_LINE ");
+        sql.append("        AND RI_PO_LINE_ITEM.BUSINESS_UNIT IN ( :businessUnitList ) ");
+        sql.append("        LEFT JOIN G_VENDOR G_VENDOR ");
+        sql.append("        ON G_VENDOR.V_NUMBER = RI_PO_LINE_ITEM.SUPPLIER ");
+        sql.append("        AND G_VENDOR.BUSINESS_UNIT IN ( :businessUnitList ) ");
+        sql.append("        LEFT JOIN G_ITEM_MASTER G_ITEM_MASTER ");
+        sql.append("        ON G_ITEM_MASTER.PART_NUMBER = RI_PO_LINE_ITEM.PART_NUMBER ");
+        sql.append("        AND G_ITEM_MASTER.BUSINESS_UNIT IN ( :businessUnitList ) ");
+        sql.append("        LEFT JOIN G_ITEM_MASTER_EXT G_ITEM_MASTER_EXT ");
+        sql.append("        ON G_ITEM_MASTER_EXT.PART_NUMBER = G_ITEM_MASTER.PART_NUMBER ");
+        sql.append("        AND G_ITEM_MASTER_EXT.BUSINESS_UNIT IN ( :businessUnitList ) ");
+        
+        for(String join : qOptions.getJoins()) {
+            sql.append(join);
+            sql.append("\n");
+        }
+        
+        sql.append("        WHERE TCM_TRANSACTION.BUSINESS_UNIT = :businessUnit ");
+        
+        for(String crit : qOptions.getCriteria()) {
+            sql.append(crit);
+            sql.append("\n");
+        }
+        
+        Session session = sessionFactory.getCurrentSession();
+        NativeQuery query = session.createNativeQuery(sql.toString());
+        
+        query.setParameter("businessUnit", businessUnit);
+        //query.setParameter("rStatus", rStatus);
+        query.setParameterList("businessUnitList", businessUnitList);
+        
+        Map<String, List> vars = qOptions.getLists();
+        for(String key : vars.keySet()) {
+            query.setParameterList(key, vars.get(key));
+        }
+        
+        Map<String, Date> dates = qOptions.getDates();
+        for(String key : dates.keySet()) {
+            query.setParameter(key, dates.get(key));
+        }
+        
+        List<Object[]> queryResponse = query.list();
+        List<ViewTransactionDTO> response = new ArrayList();
+        
+        for(Object[] element : queryResponse) {
+            ViewTransactionDTO viewTransactionDTO = new ViewTransactionDTO(element);
+            response.add(viewTransactionDTO);
+        }
+        
+        return response;
+    }
 }

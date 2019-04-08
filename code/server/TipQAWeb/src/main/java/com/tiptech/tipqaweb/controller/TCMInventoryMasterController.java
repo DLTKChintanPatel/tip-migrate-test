@@ -1,4 +1,4 @@
-// LINT_TAG FDDA1A7BB4A87C06C622CA62488CEA56AD2F0E11FCC647A66F892BB76505D650
+// LINT_TAG C8C04319CA719DAFC1CDFF33536F6BF284EEFF9626E73FA57D765B98369B9934
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -29,6 +29,7 @@ import com.tiptech.tipqaservices.dto.DeleteMaterialAllocationRequestDTO;
 import com.tiptech.tipqaservices.dto.GetMaterialAllocationListRequestDTO;
 import com.tiptech.tipqaservices.dto.GetMaterialAllocationListResponseDTO;
 import com.tiptech.tipqaservices.dto.SaveMaterialAllocationRequestDTO;
+import com.tiptech.tipqaservices.dto.ViewTransactionQueryResponseDTO;
 import com.tiptech.tipqaservices.service.TCMInventoryMasterService;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -237,6 +238,21 @@ public class TCMInventoryMasterController {
         try {
             if(request != null && request.validate()) {
                 response.setValid(tcmInventoryMasterService.validateToolNum(request));
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "tcm/getViewTransactionQueryList", method = RequestMethod.PUT)
+    public ViewTransactionQueryResponseDTO getViewTransactionQueryList(QueryRequestDTO request) throws Throwable {
+        ViewTransactionQueryResponseDTO response = new ViewTransactionQueryResponseDTO();
+        try {
+            if(request != null && request.validate()) {
+                response = tcmInventoryMasterService.getViewTransactionQueryList(request);
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
