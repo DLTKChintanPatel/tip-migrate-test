@@ -68,7 +68,15 @@ class inventoryController extends InventoryMasterController {
     disableField() {
         return !this.domain.newRecord || this.domain.pwAdmin.limitChangeInventoryStatusOnly === 'T';
     }
-    
+
+    showToolNumAsterisk() {
+        return this.domain.imSetup.reqToolNum === 'T' && this.domain.imSetup.toolNumValidate === 'V';
+    }
+
+    allowShelfLifeExpirationDate() {
+        return this.domain.imSetup.allowShelfLifeExpirationEntry === 'T';
+    }
+
     getMemoText() {
         this.memoEdited = false;
         if (this.record.commentMtsn && this.record.commentMtsn > 0) {
@@ -183,12 +191,12 @@ class inventoryController extends InventoryMasterController {
             .then(validationData => {
                 if (validationData.data === true) {
                     self.dataService.saveOrUpdateInventory(params).then(data => {
-                        if (data.data.message !== 'DUPLICATE_INVENTORY' && data.data.message !== null) {
-                            let warningMessage = self.vari[0][data.data.message] ? self.vari[0][data.data.message] : data.message;
+                        if (data.data.message === 'DUPLICATE_INVENTORY') {
+                            let warningMessage = self.vari[0].DUPLICATE_INVENTORY_EXISTS;
                             self.messageDialogBoxService.show(warningMessage, self.enums.MESSAGE_DIALOG_BOX.OK);
                             angular.element('#containerInput').focus();
-                        } else if (data.data.message === 'DUPLICATE_INVENTORY') {
-                            let warningMessage = self.vari[0].DUPLICATE_INVENTORY_EXISTS;
+                        } else if (data.data.message !== 'DUPLICATE_INVENTORY' && data.data.message !== null) {
+                            let warningMessage = self.vari[0][data.data.message] ? self.vari[0][data.data.message] : data.message;
                             self.messageDialogBoxService.show(warningMessage, self.enums.MESSAGE_DIALOG_BOX.OK);
                             angular.element('#containerInput').focus();
                         } else if (data.data.inventory) {
@@ -291,6 +299,7 @@ class inventoryController extends InventoryMasterController {
     }
 
     validateBeforeSave(inventory) {
+        const self = this;
         return new Promise((resolve, reject) => {
             if (!inventory.lotCode) {
                 let warningMessage = this.vari[0].ENTER_VALID_LOT_CODE;
@@ -301,6 +310,13 @@ class inventoryController extends InventoryMasterController {
             } else if (inventory.poLine === null || inventory.poReleaseNum === null) {
                 let warningMessage = this.vari[0].PO_VALIDATION_MESSAGE;
                 resolve({warningMessage: warningMessage, data: false, focusElement: '#poNumberInput'})
+            } else if (!inventory.toolNum) {
+                if(self.domain.imSetup.reqToolNum === 'T') {
+                    let warningMessage = this.vari[0].TOOL_NUM_REQUIRED;
+                    resolve({warningMessage: warningMessage, data: false, focusElement: '#toolNumInput'});
+                } else {
+                    resolve({data: true});
+                }
             } else {
                 const poValidationParam = {
                     poLine: inventory.poLine,
@@ -316,7 +332,29 @@ class inventoryController extends InventoryMasterController {
                             let warningMessage = this.vari[0].PO_VALIDATION_MESSAGE;
                             resolve({warningMessage: warningMessage, data: false, focusElement: '#poNumberInput'})
                         }
+                        return self.dataService.toolNumLookUp({
+                            toolNum: inventory.toolNum,
+                            businessUnit: self.userData.businessUnit
+                        })
                     })
+                    .then(data => {
+                        if(data.data.valid === false) {
+                            if(self.domain.imSetup.toolNumValidate === 'V') {
+                                let warningMessage = this.vari[0].PO_VALIDATION_MESSAGE;
+                                resolve({warningMessage: warningMessage, data: false, focusElement: '#poNumberInput'})   
+                            } else {
+                                let warningMessage = this.vari[0].TOOL_NUM_INVALID_DO_YOU_WANT_TO_CONTINUE;
+                                self.messageDialogBoxService.show(warningMessage, self.enums.MESSAGE_DIALOG_BOX.YESNO)
+                                    .then(response => {
+                                        if(response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                                            resolve({data: true});
+                                        }
+                                    })
+                            }
+                        } else {
+                            resolve({data:true});
+                        }
+                    });
             }
         });
     }

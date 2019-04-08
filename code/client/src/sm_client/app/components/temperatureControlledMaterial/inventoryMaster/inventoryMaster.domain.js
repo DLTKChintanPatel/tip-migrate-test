@@ -15,6 +15,7 @@ class InventoryMasterDomain {
         this.newRecord = false;
         this.isScreenReadOnly = false;
         this.pwAdmin = {};
+        this.imSetup = {};
 
         // List Tab
         this.inventoryMasterListGridData = [];

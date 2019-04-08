@@ -41,11 +41,28 @@ class InventoryMasterController extends ComponentController {
         });
 
         this.getPwAdmin();
+        this.getImSetup();
         this.activate();
         this.setRequalificationAttachmentConfig();
         this.setAccess();
     }
 
+    getImSetup() {
+        const self = this;
+        let params = {
+            businessUnit: this.userData.businessUnit
+        };
+
+        this.dataService.getTcmImSetup(params)
+            .then(data => {
+                if (data.data.message) {
+                    this.messageDialogBoxService.show(data.data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
+                } else {
+                    self.domain.imSetup = data.data.imSetup;
+                }
+            });
+    }
+    
     getPwAdmin() {
         const self = this;
         let params = {

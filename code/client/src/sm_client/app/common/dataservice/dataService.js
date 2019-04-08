@@ -7132,6 +7132,14 @@ class DataService {
         return this.doPut('tcm/requalification', params);
     }   
 
+    getTcmImSetup(params) {
+        return this.doPut('tcm/getImSetup', params);
+    }
+    
+    toolNumLookUp(params) {
+        return this.doPut('tcm/validateToolNum', params);
+    }
+
    //Allocation status
     getAllocationStatusList(params) {
         return this.doPut("/tcm/cm/allocationStatus/getStatusList", params);
@@ -7151,7 +7159,6 @@ class DataService {
             return this.doPut("tcm/cm/allocationStatus/activateStatus/"+params.id);
 
     } 
-
     static factory($q, $http, restService) {
         // http://www.sitepoint.com/writing-angularjs-apps-using-es6/
         return new DataService($q, $http, restService);
