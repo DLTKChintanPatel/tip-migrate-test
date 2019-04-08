@@ -8,6 +8,7 @@ import org.hibernate.SessionFactory;
 import org.hibernate.query.Query;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
+import org.springframework.transaction.annotation.Transactional;
 
 import javax.persistence.criteria.CriteriaBuilder;
 import javax.persistence.criteria.CriteriaQuery;
@@ -15,6 +16,7 @@ import javax.persistence.criteria.Root;
 import java.util.List;
 
 @Repository
+@Transactional
 public class GWorkOrderDAO {
     private static final Logger logger = LogManager.getLogger(TCMWORelationDAO.class);
     private final SessionFactory factory;
@@ -37,7 +39,7 @@ public class GWorkOrderDAO {
         return factory.getCriteriaBuilder();
     }
 
-    public GWorkOrders get(String workOrder, boolean active, List<String> businessUnits) throws IllegalArgumentException {
+    public GWorkOrders getByWorkOrder(String workOrder, boolean active, List<String> businessUnits) throws IllegalArgumentException {
         if (businessUnits.isEmpty()) {
             throw new IllegalArgumentException("Business Unit can't be empty");
         }

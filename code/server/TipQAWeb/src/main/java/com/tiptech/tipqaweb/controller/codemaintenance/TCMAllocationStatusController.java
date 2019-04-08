@@ -5,8 +5,8 @@ import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
 import com.tiptech.tipqadatamodel.dto.ResponseDTO;
 import com.tiptech.tipqadatamodel.dto.TCMAllocationStatusDTO;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
-import com.tiptech.tipqaservices.error.ResourceNotFoundError;
-import com.tiptech.tipqaservices.error.UnsupportedBusinessUnitError;
+import com.tiptech.tipqaservices.error.ResourceNotFound;
+import com.tiptech.tipqaservices.error.UnsupportedBusinessUnit;
 import com.tiptech.tipqaservices.service.TCMCodeMaintenanceService;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -54,7 +54,7 @@ public class TCMAllocationStatusController {
     public ResponseEntity create(@Valid @RequestBody TCMAllocationStatusDTO dto) {
         try {
             return ResponseEntity.status(201).body(service.create(dto));
-        } catch (ResourceNotFoundError | UnsupportedBusinessUnitError e) {
+        } catch (ResourceNotFound | UnsupportedBusinessUnit e) {
             logger.error(e.getMessage());
             return ResponseEntity.status(200)
                     .body(new ResponseDTO(e));
@@ -77,7 +77,7 @@ public class TCMAllocationStatusController {
         dto.setId(id);
         try {
             return ResponseEntity.status(200).body(service.patch(dto));
-        } catch (ResourceNotFoundError | UnsupportedBusinessUnitError e) {
+        } catch (ResourceNotFound | UnsupportedBusinessUnit e) {
             logger.error(e.getMessage());
             return ResponseEntity.status(200)
                     .body(new ResponseDTO(e));
@@ -97,7 +97,7 @@ public class TCMAllocationStatusController {
         try {
             return ResponseEntity.status(200)
                     .body(service.setAllocationActive(id, true));
-        } catch (ResourceNotFoundError | UnsupportedBusinessUnitError e) {
+        } catch (ResourceNotFound | UnsupportedBusinessUnit e) {
             logger.error(e.getMessage());
             return ResponseEntity.status(200)
                     .body(new ResponseDTO(e));
@@ -113,7 +113,7 @@ public class TCMAllocationStatusController {
         try {
             return ResponseEntity.status(200)
                     .body(service.setAllocationActive(id, false));
-        } catch (UnsupportedBusinessUnitError e) {
+        } catch (UnsupportedBusinessUnit e) {
             logger.error(e.getMessage());
             return ResponseEntity.status(403)
                     .body(new ResponseDTO(e));

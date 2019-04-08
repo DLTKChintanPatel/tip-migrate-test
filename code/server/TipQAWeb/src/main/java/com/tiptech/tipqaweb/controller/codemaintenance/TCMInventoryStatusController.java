@@ -5,8 +5,8 @@ import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
 import com.tiptech.tipqadatamodel.dto.ResponseDTO;
 import com.tiptech.tipqadatamodel.dto.TCMInventoryStatusDTO;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
-import com.tiptech.tipqaservices.error.ResourceNotFoundError;
-import com.tiptech.tipqaservices.error.UnsupportedBusinessUnitError;
+import com.tiptech.tipqaservices.error.ResourceNotFound;
+import com.tiptech.tipqaservices.error.UnsupportedBusinessUnit;
 import com.tiptech.tipqaservices.service.TCMCodeMaintenanceService;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -53,11 +53,11 @@ public class TCMInventoryStatusController {
     public ResponseEntity create(@Valid @RequestBody TCMInventoryStatusDTO dto) {
         try {
             return ResponseEntity.status(201).body(service.create(dto));
-        } catch (ResourceNotFoundError e) {
+        } catch (ResourceNotFound e) {
             logger.error(e.getMessage());
             return ResponseEntity.status(200)
                     .body(new ResponseDTO(e));
-        } catch (UnsupportedBusinessUnitError e) {
+        } catch (UnsupportedBusinessUnit e) {
             logger.error(e.getMessage());
             return ResponseEntity.status(200)
                     .body(new ResponseDTO(e));
@@ -79,7 +79,7 @@ public class TCMInventoryStatusController {
         dto.setId(id);
         try {
             return ResponseEntity.status(200).body(service.patch(dto));
-        } catch (ResourceNotFoundError | UnsupportedBusinessUnitError e) {
+        } catch (ResourceNotFound | UnsupportedBusinessUnit e) {
             logger.error(e.getMessage());
             return ResponseEntity.status(200)
                     .body(new ResponseDTO(e));
@@ -99,7 +99,7 @@ public class TCMInventoryStatusController {
         try {
             return ResponseEntity.status(200)
                     .body(service.setInventoryActive(id, true));
-        } catch (ResourceNotFoundError | UnsupportedBusinessUnitError e) {
+        } catch (ResourceNotFound | UnsupportedBusinessUnit e) {
             logger.error(e.getMessage());
             return ResponseEntity.status(200)
                     .body(new ResponseDTO(e));
@@ -115,7 +115,7 @@ public class TCMInventoryStatusController {
         try {
             return ResponseEntity.status(200)
                     .body(service.setInventoryActive(id, false));
-        } catch (UnsupportedBusinessUnitError e) {
+        } catch (UnsupportedBusinessUnit e) {
             logger.error(e.getMessage());
             return ResponseEntity.status(200)
                     .body(new ResponseDTO(e));

@@ -1,11 +1,8 @@
 package com.tiptech.tipqaweb.controller;
 
 import com.tiptech.tipqadatamodel.aspect.Loggable;
-import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
-import com.tiptech.tipqadatamodel.dto.ResponseDTO;
-import com.tiptech.tipqadatamodel.dto.TCMWOChildRequestDTO;
-import com.tiptech.tipqadatamodel.dto.TCMWORelationChildDTO;
-import com.tiptech.tipqaservices.error.ResourceNotFoundError;
+import com.tiptech.tipqadatamodel.dto.*;
+import com.tiptech.tipqaservices.error.ResourceNotFound;
 import com.tiptech.tipqaservices.service.TCMWORelationsService;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -43,13 +40,13 @@ public class TCMWORelationController {
                 return ResponseEntity.status(404).body(null);
             }
             return ResponseEntity.status(200).body(new ResponseDTO<>(response));
-        } catch (ResourceNotFoundError e) {
+        } catch (ResourceNotFound e) {
             logger.error(e.getMessage());
-            return ResponseEntity.status(404)
+            return ResponseEntity.status(200)
                     .body(new ResponseDTO(e));
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
-            return ResponseEntity.status(500)
+            return ResponseEntity.status(200)
                     .body(new ResponseDTO(e));
         }
     }
@@ -60,9 +57,27 @@ public class TCMWORelationController {
             return ResponseEntity.status(200).body(new ResponseDTO<>(service.getRelationsList("A".equals(request.getrStatus()))));
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
-            return ResponseEntity.status(500)
+            return ResponseEntity.status(200)
                     .body(new ResponseDTO(e));
         }
     }
 
+    @PutMapping("validateRelation")
+    public ResponseEntity validateRelation(@RequestBody TCMWOValidateRequestDTO request) {
+        try {
+            return ResponseEntity.status(200).body(
+                    new ResponseDTO<>(
+                            service.validate(
+                                    request.getParent(),
+                                    request.getChild(),
+                                    "A".equals(request.getrStatus())
+                            )
+                    )
+            );
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            return ResponseEntity.status(200)
+                    .body(new ResponseDTO(e));
+        }
+    }
 }

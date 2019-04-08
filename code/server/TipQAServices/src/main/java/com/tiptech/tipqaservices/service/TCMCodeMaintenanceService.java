@@ -8,8 +8,8 @@ import com.tiptech.tipqadatamodel.dto.ResponseDTO;
 import com.tiptech.tipqadatamodel.dto.TCMAllocationStatusDTO;
 import com.tiptech.tipqadatamodel.dto.TCMInventoryStatusDTO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
-import com.tiptech.tipqaservices.error.ResourceNotFoundError;
-import com.tiptech.tipqaservices.error.UnsupportedBusinessUnitError;
+import com.tiptech.tipqaservices.error.ResourceNotFound;
+import com.tiptech.tipqaservices.error.UnsupportedBusinessUnit;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Scope;
 import org.springframework.stereotype.Service;
@@ -63,11 +63,11 @@ public class TCMCodeMaintenanceService {
         );
     }
 
-    public ResponseDTO setAllocationActive(long id, boolean active) throws UnsupportedBusinessUnitError, ResourceNotFoundError {
+    public ResponseDTO setAllocationActive(long id, boolean active) throws UnsupportedBusinessUnit, ResourceNotFound {
         TCMAllocationStatus e = allocationStatusDAO.getByPk(id);
 
         if (e == null) {
-            throw new ResourceNotFoundError("The target resource was not found");
+            throw new ResourceNotFound("The target resource was not found");
         }
 
         List<String> g = unitService.getBusinessUnitList(
@@ -75,7 +75,7 @@ public class TCMCodeMaintenanceService {
         );
 
         if (!g.contains(e.getBusinessUnit())) {
-            throw new UnsupportedBusinessUnitError("Expected {" + e.getBusinessUnit() + "}, Found " + g.toString());
+            throw new UnsupportedBusinessUnit("Expected {" + e.getBusinessUnit() + "}, Found " + g.toString());
         }
 
         e.setActive(active);
@@ -86,11 +86,11 @@ public class TCMCodeMaintenanceService {
         return new ResponseDTO<>(new TCMAllocationStatusDTO(e));
     }
 
-    public ResponseDTO setInventoryActive(long id, boolean active) throws UnsupportedBusinessUnitError, ResourceNotFoundError {
+    public ResponseDTO setInventoryActive(long id, boolean active) throws UnsupportedBusinessUnit, ResourceNotFound {
         TCMInventoryStatus e = inventoryStatusDAO.getByPk(id);
 
         if (e == null) {
-            throw new ResourceNotFoundError("The target resource was not found");
+            throw new ResourceNotFound("The target resource was not found");
         }
 
         List<String> g = unitService.getBusinessUnitList(
@@ -98,7 +98,7 @@ public class TCMCodeMaintenanceService {
         );
 
         if (!g.contains(e.getBusinessUnit())) {
-            throw new UnsupportedBusinessUnitError("Expected {" + e.getBusinessUnit() + "}, Found " + g.toString());
+            throw new UnsupportedBusinessUnit("Expected {" + e.getBusinessUnit() + "}, Found " + g.toString());
         }
 
         e.setActive(active);
@@ -115,7 +115,7 @@ public class TCMCodeMaintenanceService {
         );
 
         if (!g.contains(dto.getBusinessUnit())) {
-            throw new UnsupportedBusinessUnitError("Expected {" + dto.getBusinessUnit() + "}, Found " + g.toString());
+            throw new UnsupportedBusinessUnit("Expected {" + dto.getBusinessUnit() + "}, Found " + g.toString());
         }
 
         TCMAllocationStatus e = new TCMAllocationStatus();
@@ -156,7 +156,7 @@ public class TCMCodeMaintenanceService {
         );
 
         if (!g.contains(dto.getBusinessUnit())) {
-            throw new UnsupportedBusinessUnitError("Expected {" + dto.getBusinessUnit() + "}, Found " + g.toString());
+            throw new UnsupportedBusinessUnit("Expected {" + dto.getBusinessUnit() + "}, Found " + g.toString());
         }
 
         TCMInventoryStatus e = new TCMInventoryStatus();
@@ -210,7 +210,7 @@ public class TCMCodeMaintenanceService {
         TCMAllocationStatus e = allocationStatusDAO.getByPk(dto.getId());
 
         if (e == null) {
-            throw new ResourceNotFoundError("The target resource was not found");
+            throw new ResourceNotFound("The target resource was not found");
         }
 
         List<String> g = unitService.getBusinessUnitList(
@@ -218,7 +218,7 @@ public class TCMCodeMaintenanceService {
         );
 
         if (!g.contains(e.getBusinessUnit())) {
-            throw new UnsupportedBusinessUnitError("Expected {" + e.getBusinessUnit() + "}, Found " + g.toString());
+            throw new UnsupportedBusinessUnit("Expected {" + e.getBusinessUnit() + "}, Found " + g.toString());
         }
 
         if (!dto.getTitle().isEmpty() && !dto.getTitle().equals(e.getTitle())) {
@@ -256,7 +256,7 @@ public class TCMCodeMaintenanceService {
         TCMInventoryStatus e = inventoryStatusDAO.getByPk(dto.getId());
 
         if (e == null) {
-            throw new ResourceNotFoundError("The target resource was not found");
+            throw new ResourceNotFound("The target resource was not found");
         }
 
         List<String> g = unitService.getBusinessUnitList(
@@ -264,7 +264,7 @@ public class TCMCodeMaintenanceService {
         );
 
         if (!g.contains(e.getBusinessUnit())) {
-            throw new UnsupportedBusinessUnitError("Expected {" + e.getBusinessUnit() + "}, Found " + g.toString());
+            throw new UnsupportedBusinessUnit("Expected {" + e.getBusinessUnit() + "}, Found " + g.toString());
         }
 
 

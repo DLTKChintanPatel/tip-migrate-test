@@ -28,7 +28,7 @@ public class TCMWORelationDAO {
         this.factory = factory;
     }
 
-    public Session getSession() {
+    Session getSession() {
         Session s = factory.getCurrentSession();
         if (!s.isConnected()) {
             return factory.openSession();
@@ -37,11 +37,11 @@ public class TCMWORelationDAO {
         return s;
     }
 
-    public CriteriaBuilder getCriteriaBuilder() {
+    CriteriaBuilder getCriteriaBuilder() {
         return factory.getCriteriaBuilder();
     }
 
-    public GWorkOrdersWithPartDescription getGWorkOrderWithPartDetails(String workOrder, List<String> businessUnits) {
+    public GWorkOrdersWithPartDescription getGWorkOrderWithPartDetails(String workOrder, boolean active, List<String> businessUnits) {
         StringBuilder sb = new StringBuilder(1024);
         sb.append("SELECT DISTINCT G_WORK_ORDERS.WORK_ORDER,");
         sb.append(" G_WORK_ORDERS.G_WORK_ORDERS_PK,");
@@ -57,12 +57,13 @@ public class TCMWORelationDAO {
         sb.append(" AND (G_WORK_ORDERS.BUSINESS_UNIT = G_ITEM_MASTER.BUSINESS_UNIT)");
         sb.append(" WHERE (G_WORK_ORDERS.WORK_ORDER_STATUS IN ('WIP', 'REL'))");
         sb.append(" AND G_WORK_ORDERS.WORK_ORDER = :workOrder");
-        sb.append(" AND G_WORK_ORDERS.R_STATUS = 'A'");
+        sb.append(" AND G_WORK_ORDERS.R_STATUS = :active");
         sb.append(" AND (G_WORK_ORDERS.BUSINESS_UNIT IN (:businessUnitList))\n");
 
         Session session = factory.getCurrentSession();
         SQLQuery query = session.createSQLQuery(sb.toString());
         query.setParameter("workOrder", workOrder);
+        query.setParameter("active", active ? 'A' : 'I');
         query.setParameterList("businessUnitList", businessUnits);
 
         Object[] queryResult = (Object[]) query.getSingleResult();
@@ -89,6 +90,31 @@ public class TCMWORelationDAO {
         logger.debug(q.getQueryString());
 
         return q.getResultList();
+    }
+
+    public TCMWORelation getRelation(String parent, String child, boolean active, List<String> businessUnits) {
+        if (businessUnits.isEmpty()) {
+            throw new IllegalArgumentException("Business Unit can't be empty");
+        }
+
+        CriteriaBuilder b = getCriteriaBuilder();
+        CriteriaQuery<TCMWORelation> c = b.createQuery(TCMWORelation.class);
+        Root<TCMWORelation> r = c.from(TCMWORelation.class);
+
+        Query<TCMWORelation> q = getSession().createQuery(
+                c.select(r).where(
+                        b.equal(r.get("parentName"), parent),
+                        b.equal(r.get("childName"), child),
+                        b.equal(r.get("active"), active),
+                        b.equal(r.get("active"), active),
+                        r.get("businessUnit").in(businessUnits)
+                )
+        );
+
+        logger.debug("sending query to store");
+        logger.debug(q.getQueryString());
+
+        return q.getSingleResult();
     }
 }
 
