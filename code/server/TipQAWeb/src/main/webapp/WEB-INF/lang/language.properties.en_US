@@ -9619,3 +9619,4 @@ PRE_RELEASE_STATE = Pre-Release State
 IN_ACTIVE = In-Active
 STATUS_TYPE = Status Type
 ENTER_INVENTORY_STATUS = Please enter inventory status before continuing.
+ALLOCATION STATUS = Allocation Status
