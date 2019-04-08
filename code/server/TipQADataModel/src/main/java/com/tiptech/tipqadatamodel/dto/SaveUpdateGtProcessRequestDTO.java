@@ -1,0 +1,49 @@
+// LINT_TAG A51396EC117E8555EE72E0015B1ACC8EC4DAC14CB990516B016FCF05B881F50
+/*
+ * To change this license header, choose License Headers in Project Properties.
+ * To change this template file, choose Tools | Templates
+ * and open the template in the editor.
+ */
+package com.tiptech.tipqadatamodel.dto;
+
+import java.util.List;
+
+/**
+ *
+ * @author rs
+ */
+public class SaveUpdateGtProcessRequestDTO extends BaseRequestDTO {
+    //First edit on the process is initiation defaulted to false 
+    private boolean isInit = false;    
+    //init object
+    private GtProcessInitDTO processInit;
+    
+    //put in ident object
+    
+    //toolcriterias
+    private List<gtToolCriteriaSaveDTO> toolCriteria;
+
+    public GtProcessInitDTO getProcessInit() {
+        return processInit;
+    }
+
+    public void setProcessInit(GtProcessInitDTO processInit) {
+        this.processInit = processInit;
+    }
+
+    public boolean isIsInit() {
+        return isInit;
+    }
+
+    public void setIsInit(boolean isInit) {
+        this.isInit = isInit;
+    }
+
+    public List<gtToolCriteriaSaveDTO> getToolCriteria() {
+        return toolCriteria;
+    }
+
+    public void setToolCriteria(List<gtToolCriteriaSaveDTO> toolCriteria) {
+        this.toolCriteria = toolCriteria;
+    }
+}
