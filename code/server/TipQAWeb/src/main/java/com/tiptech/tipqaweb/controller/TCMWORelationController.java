@@ -1,6 +1,7 @@
 package com.tiptech.tipqaweb.controller;
 
 import com.tiptech.tipqadatamodel.aspect.Loggable;
+import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
 import com.tiptech.tipqadatamodel.dto.ResponseDTO;
 import com.tiptech.tipqadatamodel.dto.TCMWOChildRequestDTO;
 import com.tiptech.tipqadatamodel.dto.TCMWORelationChildDTO;
@@ -53,9 +54,15 @@ public class TCMWORelationController {
         }
     }
 
-//    @PutMapping(path = "getRelationsList")
-//    public ResponseEntity getRelList() {
-//        return service.
-//    }
+    @PutMapping(path = "getRelationsList")
+    public ResponseEntity getRelationsList(@RequestBody BaseRequestDTO request) {
+        try {
+            return ResponseEntity.status(200).body(new ResponseDTO<>(service.getRelationsList("A".equals(request.getrStatus()))));
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            return ResponseEntity.status(500)
+                    .body(new ResponseDTO(e));
+        }
+    }
 
 }

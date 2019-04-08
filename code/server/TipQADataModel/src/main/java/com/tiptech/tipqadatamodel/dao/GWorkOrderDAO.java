@@ -1,0 +1,62 @@
+package com.tiptech.tipqadatamodel.dao;
+
+import com.tiptech.tipqadatamodel.domain.GWorkOrders;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
+import org.hibernate.Session;
+import org.hibernate.SessionFactory;
+import org.hibernate.query.Query;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Repository;
+
+import javax.persistence.criteria.CriteriaBuilder;
+import javax.persistence.criteria.CriteriaQuery;
+import javax.persistence.criteria.Root;
+import java.util.List;
+
+@Repository
+public class GWorkOrderDAO {
+    private static final Logger logger = LogManager.getLogger(TCMWORelationDAO.class);
+    private final SessionFactory factory;
+
+    @Autowired
+    public GWorkOrderDAO(SessionFactory factory) {
+        this.factory = factory;
+    }
+
+    public Session getSession() {
+        Session s = factory.getCurrentSession();
+        if (!s.isConnected()) {
+            return factory.openSession();
+        }
+
+        return s;
+    }
+
+    public CriteriaBuilder getCriteriaBuilder() {
+        return factory.getCriteriaBuilder();
+    }
+
+    public GWorkOrders get(String workOrder, boolean active, List<String> businessUnits) throws IllegalArgumentException {
+        if (businessUnits.isEmpty()) {
+            throw new IllegalArgumentException("Business Unit can't be empty");
+        }
+
+        CriteriaBuilder b = getCriteriaBuilder();
+        CriteriaQuery<GWorkOrders> c = b.createQuery(GWorkOrders.class);
+        Root<GWorkOrders> r = c.from(GWorkOrders.class);
+
+        Query<GWorkOrders> q = getSession().createQuery(
+                c.select(r).where(
+                        b.equal(r.get("workOrder"), workOrder),
+                        b.equal(r.get("active"), active),
+                        r.get("businessUnit").in(businessUnits)
+                )
+        );
+
+        logger.debug("sending query to store");
+        logger.debug(q.getQueryString());
+
+        return q.getSingleResult();
+    }
+}

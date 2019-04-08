@@ -1,15 +1,19 @@
 package com.tiptech.tipqadatamodel.dao;
 
+import com.tiptech.tipqadatamodel.domain.TCMWORelation;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.hibernate.SQLQuery;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
+import org.hibernate.query.Query;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
 
 import javax.persistence.criteria.CriteriaBuilder;
+import javax.persistence.criteria.CriteriaQuery;
+import javax.persistence.criteria.Root;
 import java.util.List;
 
 @Repository
@@ -63,6 +67,28 @@ public class TCMWORelationDAO {
 
         Object[] queryResult = (Object[]) query.getSingleResult();
         return new GWorkOrdersWithPartDescription(queryResult);
+    }
+
+    public List<TCMWORelation> getRelationsList(boolean active, List<String> businessUnits) {
+        if (businessUnits.isEmpty()) {
+            throw new IllegalArgumentException("Business Unit can't be empty");
+        }
+
+        CriteriaBuilder b = getCriteriaBuilder();
+        CriteriaQuery<TCMWORelation> c = b.createQuery(TCMWORelation.class);
+        Root<TCMWORelation> r = c.from(TCMWORelation.class);
+
+        Query<TCMWORelation> q = getSession().createQuery(
+                c.select(r).where(
+                        b.equal(r.get("active"), active),
+                        r.get("businessUnit").in(businessUnits)
+                )
+        );
+
+        logger.debug("sending query to store");
+        logger.debug(q.getQueryString());
+
+        return q.getResultList();
     }
 }
 
