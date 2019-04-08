@@ -11,6 +11,7 @@ import viewTransactions from './viewTransactions/viewTransactions';
 import tcmTransactionOut from './tcmTransactionOut/tcmTransactionOut';
 import tcmInventoryStatus from './../codeMaintenance/inventoryStatus/inventoryStatus';
 import materialAllocation from './imProcess/materialAllocation/materialAllocation';
+import allocationStatus from './../codeMaintenance/allocationStatus/allocationStatus';
 
 let temperatureControllerMaterial = angular.module('app.temperaturecontrollermaterial', [
     imSetup.name,
@@ -19,6 +20,7 @@ let temperatureControllerMaterial = angular.module('app.temperaturecontrollermat
     tcmTransactionOut.name,
     tcmInventoryStatus.name,
     viewTransactions.name,
-    materialAllocation.name
+    materialAllocation.name,
+    allocationStatus.name
 ])
 export default temperatureControllerMaterial;

@@ -2196,6 +2196,12 @@ class AppController extends ComponentController {
                                     "url": "app.codemaintenance.inventorystatus.inventorystatuslist",
                                     "accessType":  this.userData.menuAccessMap.TCMfrmInventoryStatus1006?  this.userData.menuAccessMap.TCMfrmInventoryStatus1006.accessType : 'N'
                                 },
+				{
+                                    "isVisible": this.userCanViewPage('TCMfrmAllocationStatus1006'),
+                                    "name": lang.ALLOCATION_STATUS,
+                                    "url": "app.codemaintenance.allocationstatus.allocationstatuslist",
+                                    "accessType": this.getUserAccessTypeValue('TCMfrmAllocationStatus1006')
+				}   
                             ]
                         }]
                     },

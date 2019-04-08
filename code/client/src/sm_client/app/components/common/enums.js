@@ -971,6 +971,11 @@ class Enums {
         // DM module setup
         this.DM_HEADER_PAGE_LIST_GRID_CONTAINER = "dmHeaderPageListGridContainer";
         this.DM_HEADER_PAGE_LIST_GRID_GENERIC_NAME = "dmHeaderPageListGridGenericName";
+	
+	//Allocation Status
+        this.ALLOCATION_STATUS_GRID_CONTAINER = "allocationStatusGridContainer";
+        this.ALLOCATION_STATUS_GRID_GENERIC_NAME = "allocationStatusGridGenericName";
+
 
         
         //Inventory Master

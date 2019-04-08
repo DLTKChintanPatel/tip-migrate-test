@@ -7130,7 +7130,27 @@ class DataService {
 
     requalifyInventory(params) {
         return this.doPut('tcm/requalification', params);
-    }    
+    }   
+
+   //Allocation status
+    getAllocationStatusList(params) {
+        return this.doPut("/tcm/cm/allocationStatus/getStatusList", params);
+    }
+
+    saveOrUpdateAllocationStatus(params) {
+        if(params.id)
+            return this.doPut("tcm/cm/allocationStatus/updateAllocationStatus/"+params.id, params);
+        else
+            return this.doPut("tcm/cm/allocationStatus/createAllocationStatus",params);
+    }
+
+    deactivateOrActivateAllocationStatus(params) {
+        if(params.updatedStatus == 'deactivate')
+            return this.doPut("tcm/cm/allocationStatus/deactivateStatus/"+params.id);
+        else
+            return this.doPut("tcm/cm/allocationStatus/activateStatus/"+params.id);
+
+    } 
 
     static factory($q, $http, restService) {
         // http://www.sitepoint.com/writing-angularjs-apps-using-es6/
