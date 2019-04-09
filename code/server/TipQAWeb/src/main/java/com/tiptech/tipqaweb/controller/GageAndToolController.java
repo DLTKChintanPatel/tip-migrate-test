@@ -45,9 +45,11 @@ import com.tiptech.tipqadatamodel.dto.GtProcCalibResultsResponseDTO;
 import com.tiptech.tipqadatamodel.dto.GtProcessResponseDTO;
 import com.tiptech.tipqaservices.dto.GageRRAnalysisQueryRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GtToolUseRequestDTO;
+import com.tiptech.tipqadatamodel.dto.StandardToolUsedHistoryResponseDTO;
 import com.tiptech.tipqadatamodel.dto.StandardToolUsedResponseList;
 import com.tiptech.tipqadatamodel.dto.SaveUpdateGtProcessRequestDTO;
 import com.tiptech.tipqaservices.dto.GetGtToolUseResponseDTO;
+import com.tiptech.tipqaservices.dto.GtCalibStdToolSaveUpdateRequestDTO;
 import com.tiptech.tipqaservices.dto.GtProcCalibResultsRequestDTO;
 import com.tiptech.tipqaservices.dto.GtUpdateCaliResultsRequestDTO;
 import com.tiptech.tipqaservices.dto.SaveGtIssuedToUpdateRequestDTO;
@@ -412,6 +414,38 @@ public class GageAndToolController {
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
             response = new StandardToolUsedResponseList();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "gt/getGtStdToolsUsedHistoryList", method = RequestMethod.PUT)
+    public StandardToolUsedHistoryResponseDTO getGtStdToolsUsedHistoryList(@RequestBody GtProcCalibResultsRequestDTO request){
+        StandardToolUsedHistoryResponseDTO response = null;
+        try {
+            if (request != null && request.validate()) {
+                response = gageAndToolService.getGtStdToolsUsedHistoryList(request);
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new StandardToolUsedHistoryResponseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "gt/saveUpdateDeleteCalibStdTools", method = RequestMethod.PUT)
+    public GtCalibStdToolSaveUpdateRequestDTO getGtStdToolsUsedHistoryList(@RequestBody GtCalibStdToolSaveUpdateRequestDTO request){
+        GtCalibStdToolSaveUpdateRequestDTO response = null;
+        try {
+            if (request != null && request.validate()) {
+                response = gageAndToolService.saveUpdateDeleteCalibStdTools(request);
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new GtCalibStdToolSaveUpdateRequestDTO();
             response.setMessage(e.getMessage());
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }

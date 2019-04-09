@@ -354,6 +354,22 @@ public class DateUtils {
         return result;        
     }
     
+    //Add or subtract months to a Date. Add (+)months, Subtract (-)months
+    public static Date addOrSubtractWeeks(Date date, int weeks) {
+        Calendar cal = Calendar.getInstance();
+        cal.setTime(date);
+        cal.add(Calendar.WEEK_OF_YEAR, weeks);
+        Date result = cal.getTime();
+        return result;        
+    }
+    
+    public static Date getLastDateOfMonth(Date date){
+        Calendar cal = Calendar.getInstance();
+        cal.setTime(date);
+        cal.set(Calendar.DAY_OF_MONTH, cal.getActualMaximum(Calendar.DAY_OF_MONTH));
+        return cal.getTime();
+    }
+    
         //Add or subtract business days to a Date. Add (+)days, Subtract (-)days
     public static Date addOrSubtractBusinessDays(Date date, int days) {
         Calendar cal = Calendar.getInstance();
