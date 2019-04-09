@@ -11,15 +11,15 @@ import java.util.Date;
 public class GtCalStdUsed  extends DomainBase {
 
 
-     private long gtCalStdUsedPk;
-     private long gtsn;
-     private String toolNum;
-     private String businessUnit;
-     private Date dateUsed;
-     private String autoLoad;
-     private String appliesToInspection;
-     private String whoModified;
-     private Date dateModified;
+     protected long gtCalStdUsedPk;
+     protected long gtsn;
+     protected String toolNum;
+     protected String businessUnit;
+     protected Date dateUsed;
+     protected String autoLoad;
+     protected String appliesToInspection;
+     protected String whoModified;
+     protected Date dateModified;
 
     public GtCalStdUsed() {
     }

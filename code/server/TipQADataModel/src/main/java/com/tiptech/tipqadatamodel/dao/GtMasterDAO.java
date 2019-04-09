@@ -14,6 +14,7 @@ import com.tiptech.tipqadatamodel.dto.GTMasterMassUpdateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GtMasterDTO;
 import com.tiptech.tipqadatamodel.dto.GtMasterRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GtProcessResponseDTO;
+import com.tiptech.tipqadatamodel.dto.GtProcCalibResultsResponseDTO;
 import com.tiptech.tipqadatamodel.dto.GtTransactionInByEmployeeRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GtTransactionInFromCustomerDTO;
 import com.tiptech.tipqadatamodel.dto.GtTransactionInFromSupplierDTO;
@@ -34,7 +35,6 @@ import org.hibernate.Criteria;
 import org.hibernate.Session;
 import org.hibernate.Transaction;
 import org.hibernate.criterion.Restrictions;
-import static org.hibernate.criterion.Restrictions.isNull;
 import org.hibernate.query.NativeQuery;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
@@ -1465,5 +1465,51 @@ public class GtMasterDAO extends BaseDAO {
         
         return response;
         
+    }
+    
+     public GtProcCalibResultsResponseDTO getGtCalibrationRecord(String businessUnit, long gtsn, String toolNum ){
+        StringBuilder sql = new StringBuilder(256);
+        sql.append("SELECT GT_MASTER.FREQUENCY, \n" +
+                "       GT_MASTER.FREQUENCY_TYPE,\n" +
+                "       GT_MASTER.GT_STATUS_CODE,\n" +
+                "       GT_MASTER.LOCATION_CODE,\n" +
+                "       GT_CAL_RECORD.GTSN,\n" +
+                "       GT_CAL_RECORD.START_DATE,\n" +
+                "       GT_CAL_RECORD.COMPLETE_DATE,\n" +
+                "       GT_CAL_RECORD.CAL_DUE_DATE     AS CR_CAL_DUE_DATE,\n" +
+                "       GT_CAL_RECORD.NEXT_CAL_DATE,\n" +
+                "       GT_CAL_RECORD.END_LOGINID,\n" +
+                "       GT_CAL_RECORD.V_NUMBER         AS CR_V_NUMBER,\n" +
+                "       GT_CAL_RECORD.SITE_CODE        AS CR_SITE_CODE,\n" +
+                "       GT_CAL_RECORD.CAL_COMPLETE,\n" +
+                "       GT_CAL_RECORD.PM_COMPLETE      AS CR_PM_COMPLETE,\n" +
+                "       GT_CAL_RECORD.CERTIFICATE_NUM  AS CR_CERTIFICATE_NUM,\n" +
+                "       GT_CAL_RECORD.CALIBRATION_COST AS CR_CALIBRATION_COST,\n" +
+                "       GT_CAL_RECORD.CAL_ADJ_REQ,\n" +
+                "       GT_CAL_RECORD.NCSN,\n" +
+                "       GT_CAL_RECORD.CAL_PASS_FAIL,\n" +
+                "       GT_CAL_RECORD.CAL_RECORD_MTSN,\n" +
+                "       GT_CAL_RECORD.ATTACHMENT_GRP   AS REMARK_GRP,\n" +
+                "       GT_CAL_RECORD.STARTED_BY       AS CAL_AUTHOR,\n" +
+                "       GT_CAL_RECORD.WHO_MODIFIED     AS CAL_WHO_MODIFIED,\n" +
+                "       GT_CAL_RECORD.DATE_MODIFIED    AS CAL_DATE_MODIFIED,\n" +
+                "       GT_MASTER.CAL_STATUS           AS PM_STATUS\n" +
+                "  FROM GT_MASTER \n" +
+                "       LEFT JOIN GT_CAL_RECORD\n" +
+                "           ON     (GT_MASTER.TOOL_NUM = GT_CAL_RECORD.TOOL_NUM)\n" +
+                "              AND (GT_MASTER.BUSINESS_UNIT = GT_CAL_RECORD.BUSINESS_UNIT) \n"+
+                "   WHERE     (GT_CAL_RECORD.GTSN = :gtsn)\n" +
+                    "       AND (GT_MASTER.TOOL_NUM = :toolNum)\n" +
+                    "       AND (GT_MASTER.BUSINESS_UNIT = :businessUnit)");
+
+        Session session = sessionFactory.getCurrentSession();
+        NativeQuery query = session.createNativeQuery(sql.toString());
+        query.setParameter("businessUnit", businessUnit);
+        query.setParameter("gtsn", gtsn);
+        query.setParameter("toolNum", toolNum);
+
+        Object[] queryResponse = (Object[]) query.uniqueResult();
+        GtProcCalibResultsResponseDTO response = new GtProcCalibResultsResponseDTO(queryResponse);
+        return response;
     }
 }

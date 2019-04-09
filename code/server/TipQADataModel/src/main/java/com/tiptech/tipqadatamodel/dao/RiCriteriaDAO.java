@@ -1,4 +1,4 @@
-// LINT_TAG ADB0C23E73E5AF9D9930FCC7FA10D7CFEF9B240408AAAF1B09B55EAAE5E0C408
+// LINT_TAG E60B5714C3FBB82DD693FEDBC28AFA0775BE79A06BCD6BE3775572905254AADF
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.RiCriteria;
@@ -213,7 +213,7 @@ public class RiCriteriaDAO extends BaseDAO{
 
     }
     
-    public List<RiCriteria> getRiSpecificCriteriaHistory(long critSn, String businessUnit){
+    public List<RiCriteria> getRiSpecificCriteriaHistory(Long critSn, String critCode, String businessUnit){
         List<RiCriteria> responseList = null;
         try {
             Session session = sessionFactory.getCurrentSession();
@@ -221,7 +221,12 @@ public class RiCriteriaDAO extends BaseDAO{
             CriteriaQuery<RiCriteria> criteria = builder.createQuery(RiCriteria.class);
             Root<RiCriteria> root = criteria.from(RiCriteria.class);
             final List<Predicate> predicates = new ArrayList<>();
-            predicates.add(builder.equal(root.get("critSn"), critSn));
+            if(!isNull(critSn)) {
+                predicates.add(builder.equal(root.get("critSn"), critSn));
+            }
+            if(!isNullorEmpty(critCode)) {
+                predicates.add(builder.equal(root.get("critCode"), critCode));
+            }
             predicates.add(builder.equal(root.get("businessUnit"), businessUnit));
             criteria.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
             List<Order> orderList = new ArrayList<>();

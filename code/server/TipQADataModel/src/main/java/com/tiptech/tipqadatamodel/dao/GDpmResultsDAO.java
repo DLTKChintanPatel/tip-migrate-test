@@ -26,9 +26,6 @@ import org.springframework.transaction.annotation.Transactional;
 @Repository(value = "GDpmResultsDAO")
 @Transactional
 public class GDpmResultsDAO extends BaseDAO{
-    
-    @Autowired
-    private ProjectAccess projectAccess;
 
      public ViewDpmResultsQueryResponseDTO getDpmResultList(List<String> businessUnitList, String partNumber, String partGroup, String operationCode, Long opportunities, Long defectsm, Long onePointDpm, Long threePointDpm, Date dateCalculatedFrom, Date dateCalculatedTo, String appliesToAll, String appliesToIp, String appliesToSn, String activateProjAccs, String loginId, String businessUnit){
         ViewDpmResultsQueryResponseDTO response = new ViewDpmResultsQueryResponseDTO();
@@ -92,10 +89,7 @@ public class GDpmResultsDAO extends BaseDAO{
         if(!isNull(dateCalculatedTo)){
             sql.append(" AND (G_DPM_RESULTS.CALC_DATE <= :dateCalculatedTo) \n");
         }
-        if(!isNullorEmpty(appliesToAll) || !isNullorEmpty(appliesToIp) || !isNullorEmpty(appliesToSn)){
-            if("T".equals(appliesToAll)){
-                appliesTo.add("B");
-            }
+        if(!isNullorEmpty(appliesToIp) || !isNullorEmpty(appliesToSn)){
             if("T".equals(appliesToIp)){
                 appliesTo.add("I");
             }

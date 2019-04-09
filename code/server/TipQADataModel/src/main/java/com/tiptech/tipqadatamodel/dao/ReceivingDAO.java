@@ -1,4 +1,4 @@
-// LINT_TAG 549C680B4FDD80416DBDF296782349A8A303711EB8C44496674EB2983818CEE2
+// LINT_TAG 7CD558E0E811D0690FE12FB1A709F4A9E57887C0753198C638A87B666ACA0D10
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -735,6 +735,26 @@ public class ReceivingDAO extends BaseDAO {
         criteria.orderBy(builder.desc(root.get("revision")));
 
         List<RiRecordAudit> response = session.createQuery(criteria).getResultList();
+
+        return response;
+    }
+    
+    public List<RiTransactHist> getRiTransactHistList(Session session, String businessUnit, String receiverNum) {
+        CriteriaBuilder builder = session.getCriteriaBuilder();
+        CriteriaQuery<RiTransactHist> criteria = builder.createQuery(RiTransactHist.class);
+        Root<RiTransactHist> root = criteria.from(RiTransactHist.class);
+
+        final List<Predicate> predicates = new ArrayList<>(2);
+
+        predicates.add(builder.equal(root.get("businessUnit"),businessUnit));
+        
+        predicates.add(builder.equal(root.get("receiverNum"), receiverNum));
+
+        criteria.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
+
+        criteria.orderBy(builder.desc(root.get("revision")));
+
+        List<RiTransactHist> response = session.createQuery(criteria).getResultList();
 
         return response;
     }

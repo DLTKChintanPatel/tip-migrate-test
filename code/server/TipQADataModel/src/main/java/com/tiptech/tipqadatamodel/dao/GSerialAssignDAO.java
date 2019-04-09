@@ -163,10 +163,10 @@ public class GSerialAssignDAO {
         return response;
     }
 
-    public List<GSerialAssign> getGSerialAssignRecords(String workOrder, List<String> businessUnitList){
+    public List<GSerialAssign> getGSerialAssignRecords(String workOrder, String businessUnit){
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(GSerialAssign.class);
-        cr.add(Restrictions.in("businessUnit", businessUnitList));
+        cr.add(Restrictions.eq("businessUnit", businessUnit));
         cr.add(Restrictions.eq("workOrder", workOrder));
         List<GSerialAssign> records = (List<GSerialAssign>) cr.list();
         gSerialAssignSort(records);

@@ -1,16 +1,12 @@
+// LINT_TAG D93155A1F267B1029B2FD358AFD23056CBFFDF89D1CDD9C5D0082B60C91357EE
 package com.tiptech.tipqadatamodel.dao;
 
-import com.tiptech.tipqadatamodel.domain.CaTypeHist;
 import com.tiptech.tipqadatamodel.domain.GtCalCriteria;
 import com.tiptech.tipqadatamodel.domain.GtCalCriteriahst;
-import com.tiptech.tipqadatamodel.domain.GtCommCrit;
-import com.tiptech.tipqadatamodel.domain.GtCommCritHist;
 import com.tiptech.tipqadatamodel.dto.GtCalCriteriaSpecificCalibrationRequestDTO;
 
 import com.tiptech.tipqadatamodel.util.StringHelper;
-import java.math.BigDecimal;
 import java.util.ArrayList;
-import java.util.Date;
 import java.util.List;
 import static java.util.Objects.isNull;
 import org.hibernate.Criteria;
@@ -185,6 +181,16 @@ public class GtCalCriteriaSpecificCalibrationDAO extends BaseDAO {
         Criteria cr = session.createCriteria(GtCalCriteria.class);
         cr.add(Restrictions.in("businessUnit", businessUnits));
         cr.add(Restrictions.like("critCode", critCode));
+        GtCalCriteria gtCalCriteria = (GtCalCriteria) cr.uniqueResult();
+        return gtCalCriteria;
+    }
+    
+    public GtCalCriteria getGtCalCriteriaDefault(String businessUnits) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(GtCalCriteria.class);
+        cr.add(Restrictions.like("businessUnit", businessUnits));
+        cr.add(Restrictions.like("toolNum", "DFLT"));
+        cr.add(Restrictions.like("critCode", "DFLT"));
         GtCalCriteria gtCalCriteria = (GtCalCriteria) cr.uniqueResult();
         return gtCalCriteria;
     }

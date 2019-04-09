@@ -1,4 +1,4 @@
-// LINT_TAG 21C7A87DE42109B17D7BDDC7C821C944CAEF65275FC30065D960AAD6F6FD11CE
+// LINT_TAG 406F351B5327B432BE0AE49BD98A3B2AACBF9F1B37C90C93F93872C0504DB45E
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -533,6 +533,7 @@ import com.tiptech.tipqaservices.dto.ManufacturerSiteListRequestDTO;
 import com.tiptech.tipqaservices.dto.ManufacturerSiteListResponseDTO;
 import com.tiptech.tipqaservices.dto.ManufacturerSiteUpdateRequestDTO;
 import com.tiptech.tipqaservices.dto.ManufacturerSiteUpdateResponseDTO;
+import com.tiptech.tipqaservices.dto.MemoRequestDTO;
 import com.tiptech.tipqaservices.dto.OperationStatusListRequestDTO;
 import com.tiptech.tipqaservices.dto.OperationStatusListResponseDTO;
 import com.tiptech.tipqaservices.dto.PartCriticalityUpdateRequestDTO;
@@ -3412,7 +3413,57 @@ public class CommonCodeMaintService {
     
     private List<gtToolCriteriaDTO> transformToolCriteriaResults(List<String> businessUnits, Long gtsn){
         List<gtToolCriteriaDTO> critList = gtToolCriteriaDAO.getGtToolCriteriaList(businessUnits, gtsn);
-        
+        for(gtToolCriteriaDTO crit : critList){
+            
+            //get Common or Specific Criteria
+            if(("C").equals(crit.getCritType())){
+
+                GtCommCritHist calHist = gtCommCritDAO.getCommonCriteriaHist(businessUnits, crit.getCritRev(), crit.getCritSn());
+                crit.setCritDesc(calHist.getCritDesc());
+                crit.setInstructionMtsn(calHist.getInstMtsn());
+                crit.setSpecMin(calHist.getSpecMin());
+                crit.setSpecMax(calHist.getSpecMax());
+                crit.setTarget(calHist.getTarget());
+                crit.setMeasurementReq(calHist.getMeasurementReq());
+                crit.setMinimumNumberToolsRequired(calHist.getMinimumNumberToolsRequired());
+                crit.setUnits2(calHist.getUnits2());
+            } else {
+                GtCalCriteriahst calHist = gtCalCriteriaSpecificDAO.getCommonCalibration(businessUnits, crit.getCritRev(), crit.getCritCode());
+                crit.setCritDesc(calHist.getCritDesc());
+                crit.setInstructionMtsn(calHist.getInstMtsn());
+                crit.setSpecMin(calHist.getSpecMin());
+                crit.setSpecMax(calHist.getSpecMax());
+                crit.setTarget(calHist.getTarget());
+                crit.setMeasurementReq(calHist.getMeasurementReq());
+                crit.setComponentPartNumber(calHist.getComponentPartNumber());
+                crit.setMinimumNumberToolsRequired(calHist.getMinimumNumberToolsRequired());
+                crit.setUnits2(calHist.getUnits2());
+            }
+            
+            // get Memo Text
+            if ( !isNull( crit.getCalResultMtsn()) && crit.getCalResultMtsn() != 0 ) {
+                MemoRequestDTO memoRequestDTO = new MemoRequestDTO();
+                memoRequestDTO.setModuleType( "GT" );
+                memoRequestDTO.setrStatus( "A" );
+                
+                memoRequestDTO.setMtsn( crit.getCalResultMtsn() );
+                crit.setResultText(memoService.getMemoText( memoRequestDTO, crit.getBusinessUnit(), false ).getText() );
+            } else {
+                crit.setResultText( "" );
+            }
+            
+            // get Instruction Text
+            if ( !isNull( crit.getInstructionMtsn()) && crit.getInstructionMtsn() != 0 ) {
+                MemoRequestDTO memoRequestDTO = new MemoRequestDTO();
+                memoRequestDTO.setModuleType( "GT" );
+                memoRequestDTO.setrStatus( "A" );
+                
+                memoRequestDTO.setMtsn( crit.getInstructionMtsn() );
+                crit.setInstructionText(memoService.getMemoText( memoRequestDTO, crit.getBusinessUnit(), false ).getText() );
+            } else {
+                crit.setInstructionText( "" );
+            }
+        }
         return critList;
     }
             

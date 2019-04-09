@@ -618,7 +618,7 @@ public class TestInspectService {
             else if(request.isIsUpdating()){
                 String[] excludedProperties = {"snDevHistRptPk", "bodyText", "isTextRevised"};
                 boolean canSave = (PropertyHelper.isModified(snDevHistRptRec, requestData, false, excludedProperties) ||
-                            ("T".equalsIgnoreCase(requestData.getBodyText())));
+                            ("T".equalsIgnoreCase(requestData.getIsTextRevised())));
                 if(canSave){
                     BeanUtils.copyProperties(requestData, snDevHistRptRec, excluded);
                     if(!isNull(requestData.getIsTextRevised()) && "T".equals(requestData.getIsTextRevised())){

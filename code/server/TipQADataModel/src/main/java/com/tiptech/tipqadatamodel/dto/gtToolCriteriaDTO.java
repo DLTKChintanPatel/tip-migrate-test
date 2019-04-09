@@ -1,4 +1,4 @@
-// LINT_TAG FC345D2B35EBA5D202C3B9E71DF5FD86F846D087F329AE48F11E659D71962201
+// LINT_TAG 5DEE46754CC977BC4C69185346D2DEACE364D7D912037FB204D0C5A51AF1C11E
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -57,11 +57,22 @@ public class gtToolCriteriaDTO {
     private String actionCode;
     private String findingCode;
     private String critDesc;
+    private BigDecimal specMin;
+    private BigDecimal specMax;
+    private BigDecimal target;
+    private String measurementReq;
+    private String componentPartNumber;
+    private Long minimumNumberToolsRequired;
+    private String units2;
+    //added for create num results
+    private String preloadQtyType;
+    private long sampleSize;
+    private long numberRowsPerPiece;
     
     private Long instructionMtsn;
     private String instructionText;
     private String resultText;
-    
+        
     public gtToolCriteriaDTO(Object[] element) {
         this.gtsn = ((BigDecimal) element[0]).longValue();
         this.critSn = ((BigDecimal) element[1]).longValue();
@@ -99,6 +110,86 @@ public class gtToolCriteriaDTO {
     }
 
     public gtToolCriteriaDTO() {
+    }
+
+    public long getNumberRowsPerPiece() {
+        return numberRowsPerPiece;
+    }
+
+    public void setNumberRowsPerPiece(long numberRowsPerPiece) {
+        this.numberRowsPerPiece = numberRowsPerPiece;
+    }
+
+    public long getSampleSize() {
+        return sampleSize;
+    }
+
+    public void setSampleSize(long sampleSize) {
+        this.sampleSize = sampleSize;
+    }
+
+    public String getPreloadQtyType() {
+        return preloadQtyType;
+    }
+
+    public void setPreloadQtyType(String preloadQtyType) {
+        this.preloadQtyType = preloadQtyType;
+    }
+
+    public BigDecimal getSpecMin() {
+        return specMin;
+    }
+
+    public void setSpecMin(BigDecimal specMin) {
+        this.specMin = specMin;
+    }
+
+    public BigDecimal getSpecMax() {
+        return specMax;
+    }
+
+    public void setSpecMax(BigDecimal specMax) {
+        this.specMax = specMax;
+    }
+
+    public BigDecimal getTarget() {
+        return target;
+    }
+
+    public void setTarget(BigDecimal target) {
+        this.target = target;
+    }
+
+    public String getMeasurementReq() {
+        return measurementReq;
+    }
+
+    public void setMeasurementReq(String measurementReq) {
+        this.measurementReq = measurementReq;
+    }
+
+    public String getComponentPartNumber() {
+        return componentPartNumber;
+    }
+
+    public void setComponentPartNumber(String componentPartNumber) {
+        this.componentPartNumber = componentPartNumber;
+    }
+
+    public Long getMinimumNumberToolsRequired() {
+        return minimumNumberToolsRequired;
+    }
+
+    public void setMinimumNumberToolsRequired(Long minimumNumberToolsRequired) {
+        this.minimumNumberToolsRequired = minimumNumberToolsRequired;
+    }
+
+    public String getUnits2() {
+        return units2;
+    }
+
+    public void setUnits2(String units2) {
+        this.units2 = units2;
     }
 
     public Long getInstructionMtsn() {

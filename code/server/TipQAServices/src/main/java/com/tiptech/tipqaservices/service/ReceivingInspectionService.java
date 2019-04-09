@@ -1,4 +1,4 @@
-// LINT_TAG 16D5C143C4DC13978E832D2DC68228EAF9CA89A17E45AFD93BD86EED4AD902D5
+// LINT_TAG 63A2F82CE6C9F9EDDEF54604D9B25412404528A0605FF9CA7FF3DD5AF42A5CBE
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -58,6 +58,7 @@ import com.tiptech.tipqadatamodel.domain.RiSampLevel;
 import com.tiptech.tipqadatamodel.domain.RiSetup;
 import com.tiptech.tipqadatamodel.domain.RiSkipLotTmpl;
 import com.tiptech.tipqadatamodel.domain.RiTransact;
+import com.tiptech.tipqadatamodel.domain.RiTransactHist;
 import com.tiptech.tipqadatamodel.domain.SrReceiver;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import com.tiptech.tipqadatamodel.domain.facade.MemoTextIntfc;
@@ -84,6 +85,7 @@ import com.tiptech.tipqadatamodel.dto.RiMaintainLocByInspListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.RiPriorityByInspListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.RiPriorityListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.RiPriorityWithNamesDTO;
+import com.tiptech.tipqadatamodel.dto.RiRecordAuditListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.RiRecordDeleteRequestDTO;
 import com.tiptech.tipqadatamodel.dto.RiSetupResponseDTO;
 import com.tiptech.tipqadatamodel.dto.RiSpecCriteriaListResponseDTO;
@@ -91,6 +93,7 @@ import com.tiptech.tipqadatamodel.dto.RiSpecCriteriaRequestDTO;
 import com.tiptech.tipqadatamodel.dto.RiSpecificCriteriaHistoryRequestDTO;
 import com.tiptech.tipqadatamodel.dto.RiToolUsageDTO;
 import com.tiptech.tipqadatamodel.dto.RiTransactDTO;
+import com.tiptech.tipqadatamodel.dto.RiTransactHistListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.SaveMultipleRiSpecCritRequestDTO;
 import com.tiptech.tipqadatamodel.dto.ValidateRiSpecCritRequestDTO;
 import com.tiptech.tipqadatamodel.enums.RecordStatus;
@@ -177,7 +180,9 @@ import com.tiptech.tipqaservices.dto.RITransactSplitRequestDTO;
 import com.tiptech.tipqaservices.dto.RiMasterRequestDTO;
 import com.tiptech.tipqaservices.dto.RiMasterResponseDTO;
 import com.tiptech.tipqaservices.dto.RiMasterSaveRequestDTO;
+import com.tiptech.tipqaservices.dto.RiRecordAuditListRequestDTO;
 import com.tiptech.tipqaservices.dto.RiSkipLotRequestDTO;
+import com.tiptech.tipqaservices.dto.RiTransactHistListRequestDTO;
 import com.tiptech.tipqaservices.dto.RiTransactUpdateRequestDTO;
 import com.tiptech.tipqaservices.dto.RiTransactUpdateResponseDTO;
 import com.tiptech.tipqaservices.dto.SrReceiverUpdateResponseDTO;
@@ -1825,6 +1830,9 @@ public class ReceivingInspectionService {
                         critRec.setNumCritType(numRes.getCritType());
                         critRec.setCritDesc(dto.getCritDesc());
                         critRec.setNumResultSn(numRes.getNumResultSn());
+                        critRec.setInstMtsn(dto.getInstMtsn());
+                        critRec.setAttachmentGrp(dto.getAttachmentGrp());
+                        critRec.setAttachmentGrpViewable(dto.getAttachmentGrpViewable());
 
                         recList.add(critRec);
                     }   
@@ -4519,6 +4527,25 @@ public class ReceivingInspectionService {
 
         return response;
     }
+    
+    @Transactional
+    public RiRecordAuditListResponseDTO getRiRecordAuditList(RiRecordAuditListRequestDTO req) throws Exception {
+        RiRecordAuditListResponseDTO response = new RiRecordAuditListResponseDTO();
+        Session session = sessionFactory.getCurrentSession();
+        List<RiRecordAudit> auditList = receivingDAO.getRiRecordAuditList(session, req.getBusinessUnit(), req.getRisn());
+        response.setAuditList(auditList);
+        return response;
+    }
+    
+    @Transactional
+    public RiTransactHistListResponseDTO getRiTransactHistList(RiTransactHistListRequestDTO req) throws Exception {
+        RiTransactHistListResponseDTO response = new RiTransactHistListResponseDTO();
+        Session session = sessionFactory.getCurrentSession();
+        List<RiTransactHist> histList = receivingDAO.getRiTransactHistList(session, req.getBusinessUnit(), req.getReceiverNum());
+        response.setHistList(histList);
+        return response;
+    }
+
 
     @Transactional
     public RIIdentificationRecordDTO reverseRiRecord(RIIdentificationRequestDTO req) throws Exception {
@@ -4816,7 +4843,7 @@ public class ReceivingInspectionService {
     
     public RiSpecCriteriaListResponseDTO getRiSpecificCriteriaHistory(RiSpecificCriteriaHistoryRequestDTO req) {
         RiSpecCriteriaListResponseDTO response = new RiSpecCriteriaListResponseDTO();
-        response.setRiCriteriaRecords(riCriteriaDAO.getRiSpecificCriteriaHistory(req.getCritSn(), req.getBusinessUnit()));
+        response.setRiCriteriaRecords(riCriteriaDAO.getRiSpecificCriteriaHistory(req.getCritSn(), req.getCritCode(), req.getBusinessUnit()));
         return response;
     }
 }

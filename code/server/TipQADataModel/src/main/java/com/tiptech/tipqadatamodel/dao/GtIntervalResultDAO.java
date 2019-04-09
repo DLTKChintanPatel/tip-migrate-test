@@ -1,4 +1,4 @@
-// LINT_TAG DE8C77221F721FAC185B55262C46B3BC6DE16E9FF48C970B411059E3D12B6DF2
+// LINT_TAG 36160A1549087BED78E9EF8996B5340C15D85265FDF45E8BDDC84B475158D07D
 
 package com.tiptech.tipqadatamodel.dao;
 
@@ -40,6 +40,10 @@ public class GtIntervalResultDAO extends BaseDAO{
     
     public GtIntervalResult getGtIntervalResult(String toolNum, String intervalType, String businessUnit, String rStatus){
         Session session = sessionFactory.getCurrentSession();
+        return getGtIntervalResult(session, toolNum, intervalType, businessUnit, rStatus);
+    }
+    
+    public GtIntervalResult getGtIntervalResult(Session session, String toolNum, String intervalType, String businessUnit, String rStatus){
         CriteriaBuilder builder = session.getCriteriaBuilder();
         CriteriaQuery<GtIntervalResult> criteria = builder.createQuery(GtIntervalResult.class);
         Root<GtIntervalResult> root = criteria.from(GtIntervalResult.class);
