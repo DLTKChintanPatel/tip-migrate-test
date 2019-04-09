@@ -1,4 +1,4 @@
-// LINT_TAG 60A1DC3F3C6E674837CB4EC4C86BDFD8FF8A46997A6454918DE4F994C75E2C6A
+// LINT_TAG F91F267E796DF973A69CBFE02B0FC7A1D83DF8BF5AA356D2BB68B78F950DFEA8
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -14,6 +14,8 @@ public class SampleMethodListRequestDTO extends BaseRequestDTO {
     private String planCode;
     private String planName;
     private Long planOrder;
+    private String appliesToRi;
+    private String appliesToIp;
 
     public String getPlanCode() {
         return planCode;
@@ -38,5 +40,22 @@ public class SampleMethodListRequestDTO extends BaseRequestDTO {
     public void setPlanOrder(Long planOrder) {
         this.planOrder = planOrder;
     }
+
+    public String getAppliesToRi() {
+        return appliesToRi;
+    }
+
+    public void setAppliesToRi(String appliesToRi) {
+        this.appliesToRi = appliesToRi;
+    }
+
+    public String getAppliesToIp() {
+        return appliesToIp;
+    }
+
+    public void setAppliesToIp(String appliesToIp) {
+        this.appliesToIp = appliesToIp;
+    }
+    
     
 }

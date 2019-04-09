@@ -1,4 +1,4 @@
-// LINT_TAG 308D4E2E4D58015D61F183DABB311D0DF6450F2BA3D816F5E647EDF4F522E2E3
+// LINT_TAG 63511990DFF740B0EE208C6AC4CC2A5AAC73DF6CCD915830676984FB68BCE134
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -6,14 +6,18 @@
  */
 package com.tiptech.tipqadatamodel.dto;
 
+import java.math.BigDecimal;
+
 /**
  *
  * @author rs
  */
 public class GtProcessInitDTO {
+    // cal type (P) or (C)
+    private String calType;
     
-    private Long temperature;
-    private Long humidity;
+    private BigDecimal temperature;
+    private BigDecimal humidity;
     
     // calibration init 
     //(N = New Article && I = Inspection Calibration)
@@ -30,20 +34,29 @@ public class GtProcessInitDTO {
     private boolean interval;
     
     //add in procedure codes object 
+    
 
-    public Long getTemperature() {
+    public String getCalType() {
+        return calType;
+    }
+
+    public void setCalType(String calType) {
+        this.calType = calType;
+    }
+    
+    public BigDecimal getTemperature() {
         return temperature;
     }
 
-    public void setTemperature(Long temperature) {
+    public void setTemperature(BigDecimal temperature) {
         this.temperature = temperature;
     }
 
-    public Long getHumidity() {
+    public BigDecimal getHumidity() {
         return humidity;
     }
 
-    public void setHumidity(Long humidity) {
+    public void setHumidity(BigDecimal humidity) {
         this.humidity = humidity;
     }
 

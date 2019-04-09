@@ -1,4 +1,4 @@
-// LINT_TAG 406F351B5327B432BE0AE49BD98A3B2AACBF9F1B37C90C93F93872C0504DB45E
+// LINT_TAG 36426C280556C8B07AB08DF364423944EC1ECF1DC7F21364FC1AD016E8792894
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -4604,7 +4604,7 @@ public class CommonCodeMaintService {
 
     public SampleMethodListResponseDTO getSampleMethodList(SampleMethodListRequestDTO request) throws Exception {
         SampleMethodListResponseDTO response = new SampleMethodListResponseDTO();
-        List<GSamplePlans> samplePlans = gSamplePlanDAO.getSamplePlanList(request.getBusinessUnit(), request.getPlanCode(), request.getPlanName(), request.getPlanOrder());
+        List<GSamplePlans> samplePlans = gSamplePlanDAO.getSamplePlanList(request.getBusinessUnit(), request.getPlanCode(), request.getPlanName(), request.getPlanOrder(), request.getAppliesToRi(), request.getAppliesToIp());
         List<GSamplePlansDTO> samplePlanDTO = new ArrayList<>();
         for(GSamplePlans tempLevel : samplePlans) {
             GSamplePlansDTO tempDTO = new GSamplePlansDTO();

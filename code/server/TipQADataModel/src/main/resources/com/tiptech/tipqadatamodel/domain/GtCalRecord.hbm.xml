@@ -136,5 +136,8 @@
     <property name="siteCode" type="string">
       <column length="15" name="SITE_CODE"/>
     </property>
+    <property name="commRefNum" type="string">
+      <column length="81" name="COMM_REF_NUM"/>
+    </property>
   </class>
 </hibernate-mapping>

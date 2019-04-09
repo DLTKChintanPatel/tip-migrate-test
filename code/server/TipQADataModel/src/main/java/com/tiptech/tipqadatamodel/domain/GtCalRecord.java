@@ -1,4 +1,4 @@
-// LINT_TAG C535A5767D296C2C893984622BE91B1D09BE6BC6F1C8BBD8A368299532B30F7A
+// LINT_TAG 18FB4F5B3AADD97E146899BE8014A0C70206A1F6D06339C3734E10B67E310792
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
@@ -39,6 +39,7 @@ public class GtCalRecord  extends DomainBase implements Cloneable {
      private String pmComplete;
      private BigDecimal calibrationCost;
      private String siteCode;
+     private String commRefNum;
 
     public GtCalRecord() {
     }
@@ -81,6 +82,30 @@ public class GtCalRecord  extends DomainBase implements Cloneable {
        this.pmComplete = pmComplete;
        this.calibrationCost = calibrationCost;
        this.siteCode = siteCode;
+    }
+
+    public GtCalRecord(String toolNum, Date startDate, String calComplete, long attachmentGrp, String businessUnit, String startedBy, String whoModified, Date dateModified, BigDecimal temperature, BigDecimal humidity, String calType, String pmComplete, String commRefNum) {
+        this.toolNum = toolNum;
+        this.startDate = startDate;
+        this.calComplete = calComplete;
+        this.attachmentGrp = attachmentGrp;
+        this.businessUnit = businessUnit;
+        this.startedBy = startedBy;
+        this.whoModified = whoModified;
+        this.dateModified = dateModified;
+        this.temperature = temperature;
+        this.humidity = humidity;
+        this.calType = calType;
+        this.pmComplete = pmComplete;
+        this.commRefNum = commRefNum;
+    }
+
+    public String getCommRefNum() {
+        return commRefNum;
+    }
+
+    public void setCommRefNum(String commRefNum) {
+        this.commRefNum = commRefNum;
     }
    
     public long getGtCalRecordPk() {

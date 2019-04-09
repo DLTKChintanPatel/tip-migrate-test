@@ -1,3 +1,4 @@
+// LINT_TAG 9A6E641E10C02AB822C8C3A70D0C0F1BAB61A9D371C755DA6CD57E48E80F3DE2
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -6,6 +7,7 @@
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GtCalRecord;
+import com.tiptech.tipqadatamodel.domain.ZNextId;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.hibernate.Criteria;
@@ -35,6 +37,17 @@ public class GtCalRecordDAO extends BaseDAO{
         return gtMaster;
     }
     
+    public GtCalRecord getGtCalRecordPmNotCompleted(String businessUnit, String toolNum ) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(GtCalRecord.class);
+        cr.add(Restrictions.eq("businessUnit", businessUnit));
+        cr.add(Restrictions.eq("toolNum", toolNum));
+        cr.add(Restrictions.eq("calType", "P"));
+        cr.add(Restrictions.isNull("completeDate"));
+        GtCalRecord gtMaster = (GtCalRecord) cr.uniqueResult();
+        return gtMaster;
+    }
+    
     public void updateGtCalRecord(GtCalRecord gtCalRecord) {
         Transaction tx = null;
         Session session = sessionFactory.openSession();
@@ -51,5 +64,34 @@ public class GtCalRecordDAO extends BaseDAO{
             session.close();
             throw e;
         }
+    }
+    
+    public long saveUpdateGtCalRecord(GtCalRecord gtCalRecord) {
+        Transaction tx = null;
+        ZNextId gtSnNext = null;
+        boolean newGtCal = gtCalRecord.getGtsn() == 0;
+        if ( gtCalRecord.getGtsn()== 0 ) {
+            gtSnNext = getNext( "GT_CAL_RECORD", gtCalRecord.getBusinessUnit(), "GTSN" );
+            gtCalRecord.setGtsn( gtSnNext.getNextId() );
+        }
+        Session session = sessionFactory.openSession();
+        try {
+            tx = session.beginTransaction();
+            tx.setTimeout(2000);
+            if(newGtCal) {
+                session.save(gtCalRecord);
+            } else {
+                session.update(gtCalRecord);
+            }
+            tx.commit();
+            session.close();
+        } catch (Exception e) {
+            if (tx != null) {
+                tx.rollback();
+            }
+            session.close();
+            throw e;
+        }
+        return gtCalRecord.getGtsn();
     }
 }

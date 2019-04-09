@@ -1,4 +1,4 @@
-// LINT_TAG 8A46FB88D5880ACFF13BF0862ECB73375DC4B668FD278F1A03719B8E12B5E192
+// LINT_TAG 39CBD925017AEF327F856F1900F054F9FCAAD44C192B0233ABE225B60FB6525
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -287,7 +287,6 @@ import com.tiptech.tipqaservices.dto.GtMasterPropertyRecordResponseDTO;
 import com.tiptech.tipqaservices.dto.GtMasterResponseListDTO;
 import com.tiptech.tipqaservices.dto.GtMasterUsageResponseDTO;
 import com.tiptech.tipqaservices.dto.GtMasterUsageResponseListDTO;
-import com.tiptech.tipqaservices.dto.GtPreventMaintenanceResponseDTO;
 import com.tiptech.tipqaservices.dto.GtPreventMaintenanceResponseListDTO;
 import com.tiptech.tipqaservices.dto.GtProcessAllowedListDTO;
 import com.tiptech.tipqaservices.dto.GtProcessResponseListDTO;

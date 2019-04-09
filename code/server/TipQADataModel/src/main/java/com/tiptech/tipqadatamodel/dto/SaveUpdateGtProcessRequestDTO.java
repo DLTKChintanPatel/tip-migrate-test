@@ -1,4 +1,4 @@
-// LINT_TAG 18DC43924940FF496CAD747D78115F9CF4BC2ED28C541BAE96171463674C004
+// LINT_TAG 579CE8301B75671DFE5267A3573B8929C2DC0037AEBF4B1BFCD9415885C9F059
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -21,8 +21,18 @@ public class SaveUpdateGtProcessRequestDTO extends BaseRequestDTO {
     
     //put in ident object
     
+    private String toolNum;
+    
     //toolcriterias
     private List<gtToolCriteriaSaveDTO> toolCriteria;
+
+    public String getToolNum() {
+        return toolNum;
+    }
+
+    public void setToolNum(String toolNum) {
+        this.toolNum = toolNum;
+    }
 
     public GtProcessInitDTO getProcessInit() {
         return processInit;

@@ -1,8 +1,12 @@
-// LINT_TAG CA58EECE86B4E7FD1449F5A960F8F0F7CAE4F6D1C9717A725FF583113DA0B561
+// LINT_TAG BC7298F54AD2177B959A8B8705D8D9F83990982338F9944BC860BCD77A8F6AE4
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
 
+import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
+import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import com.tiptech.tipqadatamodel.util.JsonDateDetailedDeserializer;
+import com.tiptech.tipqadatamodel.util.JsonDateDetailedSerializer;
 import java.util.Date;
 
 /**
@@ -19,6 +23,8 @@ public class GtCalStdUsed  extends DomainBase {
      protected String autoLoad;
      protected String appliesToInspection;
      protected String whoModified;
+     @JsonSerialize(using=JsonDateDetailedSerializer.class)
+     @JsonDeserialize(using=JsonDateDetailedDeserializer.class)
      protected Date dateModified;
 
     public GtCalStdUsed() {
