@@ -32,7 +32,7 @@
         <property name="partNumber" type="string">
             <column length="50" name="PART_NUMBER"/>
         </property>
-        <property name="quantity" type="big_decimal">
+        <property name="quantity" type="long">
             <column name="QTY">
             </column>
         </property>

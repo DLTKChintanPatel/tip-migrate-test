@@ -78,7 +78,7 @@ public class TCMWORelationsService {
 
         final TCMWORelation relation = relationDAO.getRelation(parent, child, active, units);
 
-        if (Objects.isNull(relation)) {
+        if (!Objects.isNull(relation)) {
             throw new Conflict("The target combination already exists");
         }
 

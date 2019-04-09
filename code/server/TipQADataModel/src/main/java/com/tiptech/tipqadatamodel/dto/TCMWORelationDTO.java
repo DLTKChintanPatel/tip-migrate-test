@@ -9,6 +9,8 @@ import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
 
+import java.math.BigDecimal;
+
 @Getter
 @Setter
 @NoArgsConstructor
@@ -21,6 +23,15 @@ public class TCMWORelationDTO extends TCMWORelationChildDTO {
 
     public TCMWORelationDTO(TCMWORelation e) {
         setId(e.getId());
+        setParentId(e.getParentId());
+        setParentName(e.getParentName());
+        setChildId(e.getChildId());
+        setChildName(e.getChildName());
+        setPartNumber(e.getPartNumber());
+        setDescription(e.getDescription());
+        setQuantity(new BigDecimal(e.getQuantity()));
+        setScheduledDate(e.getScheduledDate());
+        setReleaseDate(e.getReleaseDate());
     }
 
     public void setParent(GWorkOrders parent) {
