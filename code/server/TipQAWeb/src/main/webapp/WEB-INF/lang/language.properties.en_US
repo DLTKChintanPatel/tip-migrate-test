@@ -9647,3 +9647,4 @@ PROCESS_TYPE = Process Type
 AGENT_TYPE = Agent Type
 LOG_TRACE = Log Trace
 RECORD_SOURCE_INSPECTION = Record Source Inspection
+SAMPLE_METHOD_TO_SAMPLE_SIZE_RELATION = Sample Method to Sample Size Relation
