@@ -3403,7 +3403,7 @@ public class CommonCodeMaintService {
     public GtProcessResponseDTO gtProcessData(GtProcessRequestDTO req) throws Throwable {
         GtProcessResponseDTO response = new GtProcessResponseDTO();
         List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit());
-       
+        response = gtMasterDAO.getGtProcess(req.getBusinessUnit(),businessUnits, req.getGtype());
         //get existing tool criteria
         response.setToolCriteria(transformToolCriteriaResults(businessUnits, req.getGtsn()));
         

@@ -8,6 +8,7 @@ package com.tiptech.tipqadatamodel.dto;
  */
 public class GtProcessRequestDTO extends BaseRequestDTO{
     private Long gtsn;
+    private String gtype;
 
     public Long getGtsn() {
         return gtsn;
@@ -15,5 +16,13 @@ public class GtProcessRequestDTO extends BaseRequestDTO{
 
     public void setGtsn(Long gtsn) {
         this.gtsn = gtsn;
+    }
+
+    public String getGtype() {
+        return gtype;
+    }
+
+    public void setGtype(String gtype) {
+        this.gtype = gtype;
     }
 }

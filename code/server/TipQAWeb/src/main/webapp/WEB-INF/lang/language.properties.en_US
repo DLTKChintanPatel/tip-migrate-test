@@ -9585,3 +9585,4 @@ DUPLICATE_GT_TYPE_USE_HISTORY = Duplicate GT Type use history?
 ASSET_USAGE = Asset Usage
 BEFORE = Before
 AFTER = AfterBUYOFF_NC_LINE = Buyoff NC LineASSET_USAGE = Asset Usage
+CALIBRATION_DUE_DATE = Calibration Due Date
