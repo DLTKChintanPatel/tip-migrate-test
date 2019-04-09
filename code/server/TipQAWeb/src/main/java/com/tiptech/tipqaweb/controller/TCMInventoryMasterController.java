@@ -1,4 +1,4 @@
-// LINT_TAG C8C04319CA719DAFC1CDFF33536F6BF284EEFF9626E73FA57D765B98369B9934
+// LINT_TAG 113233AA9560442643BA285140AFFF28834E6A8481DABA18E77D8E2F39DA646B
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -248,7 +248,7 @@ public class TCMInventoryMasterController {
     }
     
     @RequestMapping(value = "tcm/getViewTransactionQueryList", method = RequestMethod.PUT)
-    public ViewTransactionQueryResponseDTO getViewTransactionQueryList(QueryRequestDTO request) throws Throwable {
+    public ViewTransactionQueryResponseDTO getViewTransactionQueryList(@RequestBody QueryRequestDTO request) throws Throwable {
         ViewTransactionQueryResponseDTO response = new ViewTransactionQueryResponseDTO();
         try {
             if(request != null && request.validate()) {
