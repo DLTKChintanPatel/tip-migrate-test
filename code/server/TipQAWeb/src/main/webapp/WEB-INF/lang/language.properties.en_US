@@ -6971,7 +6971,7 @@ ALLOW_PARTIAL_TEST_STATION_TRANSACTION = Allow Partial Test Station Transaction
 VALIDATE_NO_OF_TOOL_ENTERED= Validate No of Tool Entered
 CERTIFICATION_REPORT_MEMO = Certification Report Memo
 
-TOOL_IDENTIFICATION =Tool Identification
+TOOL_IDENTIFICATION = Tool Identification
 CALIBRATION_CRITERIA = Calibration Results
 PM_RESULTS = PM Results
 DESCRIPTION = Description
@@ -9600,6 +9600,8 @@ DUPLICATE_GT_TYPE = Duplicate GT Type
 DUPLICATE_GT_TYPE_USE_HISTORY = Duplicate GT Type use history?
 ASSET_USAGE = Asset Usage
 BEFORE = Before
+AFTER = AfterBUYOFF_NC_LINE = Buyoff NC LineASSET_USAGE = Asset Usage
+CALIBRATION_DUE_DATE = Calibration Due Date
 AFTER = After
 BUYOFF_NC_LINE = Buyoff NC Line
 ASSET_USAGE = Asset Usage
@@ -9627,6 +9629,7 @@ COMBINE_RECEIVERS = Combine Receivers
 EXPLODE_REF_DESIGNATOR = Explode Reference Designator / Serialized Quantity
 WORK_ORDER_SUB_AGENTS = Work Order Sub-Agents
 WO_PICK_LIST = WO Pick List
+SET_DYNAMIC_PARAMETERS = Set %1% Parameters
 WO_BOM = WO BOM
 WO_ROUTING = WO Routing
 WO_CUSTOMER = WO Customer
@@ -9655,4 +9658,8 @@ CALIBRATED_WITH_ADJUSTMENT = Calibrated with Adjustment
 FAILED_INSP_CANNOT_BE_COMPLETED_WITH_NO_LINKED_NC = A Failed Inspection cannot be completed with no linked Nonconformance 
 INSPECTION_CANNOT_BE_COMPLETED_WITH_AN_OPEN_LINKED_NC =  An inspection cannot be completed with an open linked Nonconformance 
 DUPLICATE_TOOL_NUMBER_EXIST = A Duplicate Tool Number (%1%) already exist.
-PLEASE_ENTER_TOOL_NUM_BEFORE_CONTI = Please Enter Tool Number in the grid record before continuing.
+PLEASE_ENTER_TOOL_NUM_BEFORE_CONTI = Please Enter Tool Number in the grid record before continuing.RECORD_SOURCE_INSPECTION = Record Source Inspection
+SAMPLE_METHOD_TO_SAMPLE_SIZE_RELATION = Sample Method to Sample Size Relation
+ANALYSIS = Analysis
+GAGE_R_R_SEQ = Gage R&R Sequence
+APPRAISER = Appraiser

@@ -1,4 +1,4 @@
-// LINT_TAG C26F2C78145BB4B11B3556E3593D2A8EF3D00CCC45A788B7028DFD1CC5CCD6B9
+// LINT_TAG FD4A17DA1F0400B53C4764EDF426C00142EE9737F305BB31D67C7E257B55DA14
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GtCalCriteria;
@@ -181,6 +181,16 @@ public class GtCalCriteriaSpecificCalibrationDAO extends BaseDAO {
         Criteria cr = session.createCriteria(GtCalCriteria.class);
         cr.add(Restrictions.in("businessUnit", businessUnits));
         cr.add(Restrictions.like("critCode", critCode));
+        GtCalCriteria gtCalCriteria = (GtCalCriteria) cr.uniqueResult();
+        return gtCalCriteria;
+    }
+    
+    public GtCalCriteria getGtCalCriteriaDefault(String businessUnits) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(GtCalCriteria.class);
+        cr.add(Restrictions.like("businessUnit", businessUnits));
+        cr.add(Restrictions.like("toolNum", "DFLT"));
+        cr.add(Restrictions.like("critCode", "DFLT"));
         GtCalCriteria gtCalCriteria = (GtCalCriteria) cr.uniqueResult();
         return gtCalCriteria;
     }

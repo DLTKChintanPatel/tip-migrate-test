@@ -1,4 +1,4 @@
-// LINT_TAG 8A46FB88D5880ACFF13BF0862ECB73375DC4B668FD278F1A03719B8E12B5E192
+// LINT_TAG D5701A271AC259BDA4AF145C4F2D3DD28DC25CCEE0624979B534A9C67178D967
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -287,7 +287,6 @@ import com.tiptech.tipqaservices.dto.GtMasterPropertyRecordResponseDTO;
 import com.tiptech.tipqaservices.dto.GtMasterResponseListDTO;
 import com.tiptech.tipqaservices.dto.GtMasterUsageResponseDTO;
 import com.tiptech.tipqaservices.dto.GtMasterUsageResponseListDTO;
-import com.tiptech.tipqaservices.dto.GtPreventMaintenanceResponseDTO;
 import com.tiptech.tipqaservices.dto.GtPreventMaintenanceResponseListDTO;
 import com.tiptech.tipqaservices.dto.GtProcessAllowedListDTO;
 import com.tiptech.tipqaservices.dto.GtProcessResponseListDTO;
@@ -2533,6 +2532,7 @@ public class CommonCodeMaintController {
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }
         return response;
+        
     }
     
     @RequestMapping(value = "/gt/queryGtProcess", method = RequestMethod.PUT)

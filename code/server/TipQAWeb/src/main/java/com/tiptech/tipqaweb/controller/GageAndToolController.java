@@ -1,4 +1,4 @@
-// LINT_TAG 3B4C8FC260D294B2E4617144CBF09225E769B4743B03638009E802D8D725F4E7
+// LINT_TAG DBB74B22B3EFD94F628B538186B38259E37F03D632FF8FD006FFA009E4A3B85
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -42,10 +42,12 @@ import com.tiptech.tipqaservices.service.SaveGtTransactionInTransferInRequestDTO
 import com.tiptech.tipqadatamodel.aspect.Loggable;
 import com.tiptech.tipqadatamodel.dto.GageRRAnalysisQueryResonseDTO;
 import com.tiptech.tipqadatamodel.dto.GtProcCalibResultsResponseDTO;
+import com.tiptech.tipqadatamodel.dto.GtProcessResponseDTO;
 import com.tiptech.tipqaservices.dto.GageRRAnalysisQueryRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GtToolUseRequestDTO;
 import com.tiptech.tipqadatamodel.dto.StandardToolUsedHistoryResponseDTO;
 import com.tiptech.tipqadatamodel.dto.StandardToolUsedResponseList;
+import com.tiptech.tipqadatamodel.dto.SaveUpdateGtProcessRequestDTO;
 import com.tiptech.tipqaservices.dto.GetGtToolUseResponseDTO;
 import com.tiptech.tipqaservices.dto.GtCalibStdToolSaveUpdateRequestDTO;
 import com.tiptech.tipqaservices.dto.GtProcCalibResultsRequestDTO;
@@ -460,6 +462,24 @@ public class GageAndToolController {
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
             response = new GtProcCalibResultsResponseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "gt/saveUpdateGtProcess", method = RequestMethod.PUT)
+    public GtProcessResponseDTO saveUpdateGtProcess(@RequestBody SaveUpdateGtProcessRequestDTO request){
+        GtProcessResponseDTO response = null;
+        try {
+            if (request != null && request.validate()) {
+                response = gageAndToolService.saveUpdateGtProcess(request);
+            }
+
+
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new GtProcessResponseDTO();
             response.setMessage(e.getMessage());
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }
