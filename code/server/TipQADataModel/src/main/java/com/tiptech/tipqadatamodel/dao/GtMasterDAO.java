@@ -1,4 +1,4 @@
-// LINT_TAG 38227C419DD232771584D2528969DF5B769467B577FF002ACAFD6DE1198E14B0
+// LINT_TAG E5B205FAA363BA96A580171E23B41AB362E1CCDD21C9ACEEA943A2BF8E111805
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -875,7 +875,7 @@ public class GtMasterDAO extends BaseDAO {
             sql.append("        GT_CAL_RECORD.TEMPERATURE, ");
             sql.append("        GT_CAL_RECORD.HUMIDITY, ");
             sql.append("        G_VENDOR.V_NAME, ");
-            sql.append("        GT_CAL_RECORD.PM_TYPE, ");
+            sql.append("        GT_CAL_RECORD.PM_TYPE ");
 //            sql.append("        AS LAST_PM_DATE, ");
 //            sql.append("        AS NEXT_PM_DATE, ");
 //            sql.append("        AS PM_DUE_DATE, ");
@@ -893,7 +893,7 @@ public class GtMasterDAO extends BaseDAO {
             sql.append("               ON     (GT_CAL_RECORD.V_NUMBER = G_VENDOR.V_NUMBER) ");
             sql.append("                    AND (G_VENDOR.BUSINESS_UNIT IN :businessUnitList) ");
             sql.append(" WHERE  ( GT_MASTER.GTYPE  = :gtype ) ");
-            sql.append("        AND ( GT_MASTER.STOCK_ROOM = :stockRoom ) ");
+           // sql.append("        AND ( GT_MASTER.STOCK_ROOM = :stockRoom ) ");
             sql.append("        AND ( (gt_master.gtype IN ('DFLT') AND gt_master.stock_room IN ('00'))) ");
             sql.append("        AND (GT_MASTER.CAL_STATUS <> 'S') ");
             sql.append("        AND (GT_MASTER.CAL_DUE_DATE IS NOT NULL) ");
