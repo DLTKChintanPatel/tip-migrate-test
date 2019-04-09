@@ -9638,3 +9638,5 @@ ENTER_ALLOCATION_STATUS = Please enter Allocation Status before continuing.
 TOOL_NUM_INVALID_DO_YOU_WANT_TO_CONTINUE = The  Storage Location (Asset Number) entered is not a valid Asset Number. Do you wish to continue?
 PLEASE_ENTER_DESCRIPTION_BEFORE_CONTINUING = Please enter description before continuing.
 PLEASE_ENTER_INVENTORY_STATUS_BEFORE_CONTINUING = Please enter inventory status before continuing.
+IM_ = IM
+APPLIES_TO_IM = Applies to IM

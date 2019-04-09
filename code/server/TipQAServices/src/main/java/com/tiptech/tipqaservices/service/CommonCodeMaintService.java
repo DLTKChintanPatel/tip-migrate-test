@@ -1,4 +1,4 @@
-// LINT_TAG D24ADCCC9806CC3B6CE227B0404D0E341671487803268DB1F1A9FC41B5744A22
+// LINT_TAG 8672181D013C0BD136185DC7E4E0F6A41B8377D8371EB0B2C8C2B4CA3C7702DB
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1932,7 +1932,7 @@ public class CommonCodeMaintService {
     public LocationCodeListResponseDTO getLocationCodeList(LocationCodeListRequestDTO req) {
         LocationCodeListResponseDTO response = new LocationCodeListResponseDTO();
         List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit());
-        response.setLocCodeList(gLocationCodeDAO.getLocationList(req.getLocateCode(), req.getLocateCodeDesc(), req.getPrimaryLocationContact(), req.getSecondaryLocationContact(), req.getAlternateLocationContact(), req.getrStatus(), businessUnits));
+        response.setLocCodeList(gLocationCodeDAO.getLocationList(req.getLocateCode(), req.getLocateCodeDesc(), req.getPrimaryLocationContact(), req.getSecondaryLocationContact(), req.getAlternateLocationContact(), req.getrStatus(), businessUnits, req.getAppliesToIm()));
         return response;
     }
 
