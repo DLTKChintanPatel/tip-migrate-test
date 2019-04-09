@@ -9666,3 +9666,6 @@ APPRAISER = Appraiser
 SAMPLE_SIZE_RELATION = Sample Size Relation
 C_ALLOWABLE_DEFECTS = "C" (Allowable Defects)
 SAMPLE_PLAN_TYPE = Sample Plan Type
+A_DUPLICATE_AQL_LOT_QUANTITY_CODE_COMBINATION_ALREADY_EXISTS_PLEASE_REENTER = A Duplicate AQL / Lot Quantity Code Combination already exists. Please Re-enter.
+PLEASE_ENTER_A_LOT_QUANTITY_CODE_BEFORE_CONTINUING = Please enter a Lot Quantity Code before continuing.
+PLEASE_ENTER_AN_AQL_BEFORE_CONTINUING = Please enter an AQL before continuing.
