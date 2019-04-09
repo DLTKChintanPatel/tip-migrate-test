@@ -1,4 +1,4 @@
-// LINT_TAG E99AFC4AE67B0460C2AC7C18A00F82588A9B654A340122BCDDF423F427A8DD16
+// LINT_TAG 1951DF07B21F8B23F34E514A7FB0A9E8A26436ADB109CBF8C02297B6312BA463
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -7088,6 +7088,10 @@ class DataService {
 
     getRiTransactHistList(params) {
         return this.doPut('ri/getRiTransactHistList', params);
+    }
+
+    getSampleMethodToSampleSizeList(params) {
+        return this.doPut('cm/getSampleMethodToSampleSizeList', params);
     }
 
     static factory($q, $http, restService) {

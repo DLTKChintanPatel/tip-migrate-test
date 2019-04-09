@@ -1,4 +1,4 @@
-// LINT_TAG DF5279B511B909597358F37F2B1BCF746E7371CDAAD569788845230EC8E40364
+// LINT_TAG C18E3C8CE0D8A0E87EA248FE110417ED331755C72B41B6790AFAA7601CFF14E8
 'use strict';
 import $log from 'hlog';
 import ReceivingInspectionController from '../receivingInspection.controller'
@@ -62,6 +62,7 @@ class ReceivingInspectionIdentificationController extends ReceivingInspectionCon
         this.isFieldsReadOnly = this.domain.isScreenReadOnly || this.objectIsEmpty(this.domain.currentSelectedRI) || this.getInspStatus() == 'W' || !this.editAccessBasedOnModuleSetup;
 
         let self = this;
+        this.RIIdentDeliveryDateDetailGridContainer = this.enums.RI_IDENT_DELIVERY_DATE_DETAIL_GRID_CONTAINER;
         this.RIIdentDeliveryDateDetailGridConfig = this.listGetDeliveryDateDetailGridConfig(self);
 
         $scope.$on('RECEIVING_INSPECTION_RECORD_CHANGED', (event, arg) => {
@@ -109,6 +110,8 @@ class ReceivingInspectionIdentificationController extends ReceivingInspectionCon
                 data.riRecord.dateInsp = new Date(data.riRecord.dateInsp);
                 this.domain.riIdentRec = data;
                 this.domain.modifiedRiIdentRec = angular.copy(this.domain.riIdentRec);
+                getGridInstance(this.RIIdentDeliveryDateDetailGridContainer).refresh();
+                getGridInstance(this.RIIdentDeliveryDateDetailGridContainer).repaint();
                 this.initializeUILayout();
             }
         });
