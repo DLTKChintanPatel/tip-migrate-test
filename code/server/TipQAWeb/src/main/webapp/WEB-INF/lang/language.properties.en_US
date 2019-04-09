@@ -9617,6 +9617,7 @@ PREVENT_TRANSACTION_CHECKIN = Prevent Transaction Check-In
 PRE_RELEASE_STATE = Pre-Release State
 IN_ACTIVE = In-Active
 STATUS_TYPE = Status Type
+ENTER_INVENTORY_STATUS = Please enter inventory status before continuing.
 ALLOCATION_STATUS = Allocation Status
 MATERIAL_ALLOCATION = Material Allocation
 PLEASE_ENTER_A_VALID_WORK_ORDER_NUMBER = Please enter a valid Work Order Number

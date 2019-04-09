@@ -1,4 +1,4 @@
-// LINT_TAG 502E567D8841E8C48657C7DAC24E9B30560C76022BC967AFAD112410F691E7F8
+// LINT_TAG 504E150AA4F68E68B49A02D015270A3BC4C7F7C3A74D45CA3E255FCB765C625
 package com.tiptech.tipqadatamodel.dto;
 
 import java.util.Date;
@@ -6,14 +6,14 @@ import java.util.Date;
 public class IMInventoryTransactionRecordDTO {
 
     private String workOrder;
-    private String childWorkOrder;
+    private String parentWorkOrder;
     private String allocationStatus;
     private String inventoryItemNumber;
     private String inventoryStatus;
     private String partNumber;
     private String partDesc;
     private String lotCode;
-    private long container;
+    private String container;
     private Date shelfLifeExpirationDate;
     private Long remainingRoomMinutes;
     private String preReleaseNumber;
@@ -30,15 +30,18 @@ public class IMInventoryTransactionRecordDTO {
         this.partNumber = (String) element[i++];
         this.partDesc = (String) element[i++];
         this.lotCode = (String) element[i++];
-        this.container = element[i] == null ? null : ((Number) element[i]).longValue();
-        i++;
+        this.container = (String) element[i++];
         this.shelfLifeExpirationDate = (Date) element[i++];
-        this.remainingRoomMinutes = (Long) element[i++];
+        this.remainingRoomMinutes = element[i] == null ? null : ((Number) element[i]).longValue();
+        i++;
         this.preReleaseNumber = (String) element[i++];
         this.businessUnit = (String) element[i++];
-        this.shelfLifeWarningDays = (Long) element[i++];
+        this.shelfLifeWarningDays = element[i] == null ? null : ((Number) element[i]).longValue();
+        i++;
         if(forWorkOrder){
-            
+          this.workOrder = (String) element[i++];
+          this.allocationStatus = (String) element[i++];
+          this.parentWorkOrder = (String) element[i++];
         }
     }
 
@@ -50,12 +53,12 @@ public class IMInventoryTransactionRecordDTO {
         this.workOrder = workOrder;
     }
 
-    public String getChildWorkOrder() {
-        return childWorkOrder;
+    public String getParentWorkOrder() {
+        return parentWorkOrder;
     }
 
-    public void setChildWorkOrder(String childWorkOrder) {
-        this.childWorkOrder = childWorkOrder;
+    public void setParentWorkOrder(String parentWorkOrder) {
+        this.parentWorkOrder = parentWorkOrder;
     }
 
     public String getAllocationStatus() {
@@ -106,11 +109,11 @@ public class IMInventoryTransactionRecordDTO {
         this.lotCode = lotCode;
     }
 
-    public long getContainer() {
+    public String getContainer() {
         return container;
     }
 
-    public void setContainer(long container) {
+    public void setContainer(String container) {
         this.container = container;
     }
 

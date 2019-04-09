@@ -1,6 +1,8 @@
+// LINT_TAG F38418C74A2EB9D6753BD637FA224BBB4FD133D77F9DAFB289FFDC84F59DB24F
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.TCMInventoryStatus;
+import java.util.ArrayList;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.hibernate.Session;
@@ -18,7 +20,7 @@ import java.util.List;
 @SuppressWarnings("SpringJavaInjectionPointsAutowiringInspection")
 @Repository
 @Transactional
-public class TCMInventoryStatusDAO {
+public class TCMInventoryStatusDAO extends BaseDAO {
     private static final Logger logger = LogManager.getLogger(SupplierPerformanceRIQualityDAO.class);
     private final SessionFactory factory;
 
@@ -74,5 +76,13 @@ public class TCMInventoryStatusDAO {
     public TCMInventoryStatus update(TCMInventoryStatus e) {
         getSession().update(e);
         return e;
+    }
+    
+    public List<TCMInventoryStatus> getInventoryStatusByStatusType(String statusType, List<String> businessUnitList) {
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "status", statusType));
+        conditions.add(new QueryCondition(ConditionType.EQ, "active", true));
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));
+        return queryList(TCMInventoryStatus.class, conditions);
     }
 }

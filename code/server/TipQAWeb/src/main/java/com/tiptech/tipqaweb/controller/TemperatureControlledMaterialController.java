@@ -1,4 +1,4 @@
-// LINT_TAG 555B468E0D9A52DCA554F5CC68FF0B482A3E3A6831F35E5712526606D28843DE
+// LINT_TAG 51A6508E0F9C458B3D2D13A3B99863A16C6010269B053BA7B194C8C293CC8270
 package com.tiptech.tipqaweb.controller;
 
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
@@ -7,6 +7,8 @@ import com.tiptech.tipqaservices.dto.GetInventoryRecordForTransactionOutRequestD
 import com.tiptech.tipqaservices.dto.GetInventoryRecordForTransactionOutResponseDTO;
 import com.tiptech.tipqaservices.dto.ImSetupListResponseDTO;
 import com.tiptech.tipqaservices.dto.SaveImSetupRequestDTO;
+import com.tiptech.tipqaservices.dto.TcmInventoryStatusByStatusTypeRequestDTO;
+import com.tiptech.tipqaservices.dto.TcmInventoryStatusByStatusTypeResponseDTO;
 import com.tiptech.tipqaservices.service.TemperatureControlledMaterialService;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -78,6 +80,21 @@ public class TemperatureControlledMaterialController {
             }
         } catch (Exception e) {
             response = new BaseDTO();
+            logger.error(e.getMessage(), e);
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "tcm/getInventoryStatusByStatusType", method = RequestMethod.PUT)
+    public TcmInventoryStatusByStatusTypeResponseDTO getInventoryStatusByStatusType(@RequestBody TcmInventoryStatusByStatusTypeRequestDTO req) {
+        TcmInventoryStatusByStatusTypeResponseDTO response = null;
+        try {
+            if(req != null && req.validate()) {
+                response = temperatureControlledMaterialService.getInventoryStatusByStatusType(req);
+            }
+        } catch (Exception e) {
+            response = new TcmInventoryStatusByStatusTypeResponseDTO();
             logger.error(e.getMessage(), e);
             response.setMessage(e.getMessage());
         }
