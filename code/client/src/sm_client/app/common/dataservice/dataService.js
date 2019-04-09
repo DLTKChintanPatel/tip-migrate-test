@@ -1,4 +1,4 @@
-// LINT_TAG C7759A8EC04D860E53C990F3BF7CE147E666224266D1C241B166181DEC66E86A
+// LINT_TAG E99AFC4AE67B0460C2AC7C18A00F82588A9B654A340122BCDDF423F427A8DD16
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -3096,7 +3096,11 @@ class DataService {
     }
 
     getPoAuditTrail(params) {
-        return this.doPut('getPoAuditTrail', params);
+        return this.doPut('SupplierManagement/getPoAuditTrail', params);
+    }
+
+    getFullPoAuditTrail(params) {
+        return this.doPut('SupplierManagement/getFullPoAuditTrail', params);
     }
 
     saveSmRecord(params) {
@@ -5966,6 +5970,10 @@ class DataService {
         return this.doPut('gt/saveAndUpdareGtStdUsed', params);
     }
 
+    saveUpdateGtProcess(params) {
+        return this.doPut('gt/saveUpdateGtProcess', params);
+    }
+
     massUpdateGtMaster(params) {
         return this.doPut("massUpdateGtMaster", params);
     }
@@ -6778,30 +6786,36 @@ class DataService {
         return this.doPut('interface/getMrpVersions', params);
     }
 
+    testDbConnection(params) {
+        return this.doPut('interface/testDbConnection', params);
+    }
+
+    getAgentServers() {
+        return this.doPut('interface/getAgentServers');
+    }
+
+    getAgentsInfo(params) {
+        return this.doPut('interface/getAgentsInfo', params);
+    }
+
+    getAgentLog(params) {
+        return this.doPut('interface/getAgentLog', params);
+    }
+
+    getMassDocReassignmentQueryList(params){
+        return this.doPut('getMassDocsReassignmentQueryResult', params);
+    }
+    
+    updateMassRecReassignment(params){
+        return this.doPut('updateMassDocReassignment', params);
+    }
+
     getSkillLevelListByPersonnelAndLoginId(params){
         return this.doPut('tm/getSkillLevelListByPersonnelAndLoginId', params);
     }
 
     updatePersonnelToSkillRealtionByPrompt(params){
         return this.doPut('tm/updatePersonnelToSkillFromWhenChangingLoginId', params);
-    }
-
-    testDbConnection(params) {
-        return this.doPut('interface/testDbConnection', params);
-    }
-
-    getMassDocReassignmentQueryList(params){
-        return this.doPut('getMassDocsReassignmentQueryResult', params);
-    }
-    getAgentsInfo(params) {
-        return this.doPut('interface/getAgentsInfo', params);
-    }
-
-    updateMassRecReassignment(params){
-        return this.doPut('updateMassDocReassignment', params);
-    }
-    getAgentServers() {
-        return this.doPut('interface/getAgentServers');
     }
 
     validateDocumentAttachment(params) {
@@ -7046,6 +7060,34 @@ class DataService {
 
     saveOrUpdateGTType(params){
         return this.doPut('cm/updateSaveGtType', params);
+    }
+
+    getGageRrQueryResult(params){
+        return this.doPut('/gt/getGageRrAnalysisQueryResult', params);
+    }
+
+    getRiRecordAuditList(params) {
+        return this.doPut('ri/getRiRecordAuditList', params);
+    }
+
+    getGtCalibrationRecord(params){
+        return this.doPut('gt/getGtCalibrationRecord', params);
+    }
+
+    getGtStdToolsUsed(params){
+        return this.doPut('gt/getGtStdToolsUsed', params);
+    }
+
+    getGtStdToolsUsedHistoryList(params){
+        return this.doPut('gt/getGtStdToolsUsedHistoryList', params);
+    }
+
+    updateGtCalibResultRecord(params){
+        return this.doPut('gt/updateGtCalibResultRecord', params);
+    }
+
+    getRiTransactHistList(params) {
+        return this.doPut('ri/getRiTransactHistList', params);
     }
 
     static factory($q, $http, restService) {

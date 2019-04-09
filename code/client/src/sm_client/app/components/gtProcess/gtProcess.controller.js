@@ -1,4 +1,4 @@
-// LINT_TAG 65882ADC44F7370E19161A99E221EBA7E408F533277D310C3256D8FAB988D562
+// LINT_TAG D09144245E434EA022638BAF376A732CE3389A7374038E840FB8DDD7514B0FA2
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -17,12 +17,75 @@ class GtProcessController extends ComponentController {
         this.vari = this.dataService.returnLanguage();
         this.userData = this.dataService.getUser().getUserData();
         $log.info("userData: ", this.userData);
+        this.calibrationTypeList = [
+            { "id": 'I', "name": lang.INSPECTION_CALIBRATION },
+            { "id": 'N', "name": lang.NEW_ARTICLE },
+        ]
 
         this.activate();
     }
 
     activate() {
         super.activate();
+        this.getGtType();
+    }
+
+    getGtType() {
+        let params = {
+            gtType: this.userData.gtData.gtype,
+            businessUnit: this.userData.businessUnit
+        }
+        return this.dataService.getGtType(params)
+            .then(data => {
+                data = angular.copy(data.data);
+                if (data.message) {
+                    this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
+                    angular.element('#gtWarn').modal('show');
+                } else {
+                    this.domain.gtType = data.gtType;
+                }
+            })
+    }
+
+    canInitiate() {
+        return (this.domain && this.domain.gtSelectRow && this.domain.gtSelectRow.toolNum && this.domain.gtSelectRow.inspStatus == 'W')
+    }
+
+    initiate() {
+        this.assetNumber = this.domain.gtSelectRow.toolNum;
+        this.dynamicPrefixType = this.calibrationTypeList.find(x => x.id === 'I');
+        angular.element('#initModal').modal('show');
+    }
+
+    initOkClick() {
+        angular.element('#initModal').modal('hide');
+        let params = {
+            isInit : true,
+            processInit: {
+                toolsType : this.dynamicPrefixType,
+                temperature: this.temperature,
+                humidity: this.humidity,
+                assetNumber: this.assetNumber
+            }
+        }
+        this.dataService.saveUpdateGtProcess(params).then( data => {
+            data = data.data;
+            if (data.message) {
+                this.warningMessage = this.getVariMessage(data.message);
+                angular.element('#gtWarn').modal('show');
+            } else {
+                this.domain.toolCriteria = data.data.toolCriteria;
+                this.navigateToState('app.gtprocess.gtprocesstoolcriteria');
+            }
+        });
+    }
+
+    navigateToState(stateName, params, reloadPage) {
+        if (reloadPage) {
+            this.$state.go(stateName, params, { "reload": stateName });
+        } else {
+            this.$state.go(stateName, params);
+        }
     }
 
 }

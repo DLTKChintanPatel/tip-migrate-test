@@ -1,4 +1,4 @@
-// LINT_TAG F9D76FEB030529A2796EA3E359D1AC61D64B2F41B5F1BE9EAC98F24C3BD34CB9
+// LINT_TAG EFF0E71FBE45E9E918DE89BFF2CDF1FCB42E809A665D5C8E237331C9B1ABDAB
 'use strict';
 import $log from 'hlog';
 import ReceivingInspectionController from './receivingInspection.controller'
@@ -29,6 +29,7 @@ import {
 import {
     openPartFamilyFindForm
 } from '../common/partFamilyFindForm/partFamilyFindForm.controller'; 
+import { openSourceCreateModal } from '../sourceInspection/sourceCreate/sourceCreate.controller';
 import GridController from '../grid/grid.controller';
 import {
     getGridInstance
@@ -965,6 +966,12 @@ class ReceivingInspectionStateController extends ReceivingInspectionController {
         });
     }
 
+    openSourceCreateModal() {
+        openSourceCreateModal(this);
+    }
+
+    siCreateCallback(siData) {
+    }
 }
 
 export default ReceivingInspectionStateController;

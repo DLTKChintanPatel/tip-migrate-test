@@ -1,0 +1,40 @@
+<div class="modal" id="riAuditTrailModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+    <div class="modal-dialog" role="document" style="margin-top: 40px; width: 80%; height: 700px;">
+        <div class="modal-content">
+            <div class="modal-header text-center">
+                <div class="center-text">
+                    <h5 class="modal-title " ng-attr-title="{{vm.vari[0].AUDIT_TRAIL}}">
+                        {{vm.vari[0].AUDIT_TRAIL}}
+                    </h5>
+                </div>
+                <div class="pull-right">
+                    <button type="button" class="btn btn-primary" data-dismiss="modal" ng-attr-title="{{vm.vari[0].OK }}">
+                        {{ vm.vari[0].OK }}
+                    </button>
+                </div>
+            </div>
+            <div class="modal-body">
+                <div class="row">
+                    <div class="col-md-12">
+                        <label ng-attr-title="{{vm.vari[0].RECEIVING_INSPECTION_IDENTIFICATION_AUDIT_TRAIL}}">{{vm.vari[0].RECEIVING_INSPECTION_IDENTIFICATION_AUDIT_TRAIL}}</label>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-12">
+                        <tipgrid gridcontainer="vm.riIdentAuditGridContainer" gridconfig="vm.riIdentAuditGridConfig" results="vm.riIdentAuditGridData" lang="vm.vari[0]" pagescope="vm"></tipgrid>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-12">
+                        <label ng-attr-title="{{vm.vari[0].RECEIVING_INSPECTION_TRANSACTIONS_AUDIT_TRAIL}}">{{vm.vari[0].RECEIVING_INSPECTION_TRANSACTIONS_AUDIT_TRAIL}}</label>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-12">
+                        <tipgrid gridcontainer="vm.riTransactAuditGridContainer" gridconfig="vm.riTransactAuditGridConfig" results="vm.riTransactAuditGridData" lang="vm.vari[0]" pagescope="vm"></tipgrid>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

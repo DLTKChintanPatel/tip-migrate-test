@@ -1,4 +1,4 @@
-// LINT_TAG 96893604A170C7CB11D4B9BDD81CD2D88ED85073FA312916A3D19C13966BC364
+// LINT_TAG D529FEA124A3CC33E5CC1D463646FA88BD11F233542499E22690A9F332664C3F
 'use strict';
 import $log from 'hlog';
 import SourceInspectionController from '../sourceInspection.controller';
@@ -314,7 +314,7 @@ class SourceIdentificationController extends SourceInspectionController {
 
     /** bindDataToScreen binds the SI information to the UI: Fields, grids and the SI Objective attachment bar. */
     bindDataToScreen () {
-        this.siRecord = this.siIdentificationData.riRecord ? this.siIdentificationData.riRecord : this.siRecord;
+        this.siRecord = this.a.riRecord ? this.siIdentificationData.riRecord : this.siRecord;
         this.selectedRowData = this.siIdentificationData;
         this.formatDate();
         this.loadUILayout();

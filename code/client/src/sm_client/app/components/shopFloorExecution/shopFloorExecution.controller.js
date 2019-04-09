@@ -1,4 +1,4 @@
-// LINT_TAG A80A1EFB34FB3E30858CE106B7334FBDE0CF9303ABF86B332AA6614481BB4627
+// LINT_TAG C3BBC3E434F10708A73D648186A233B6C19230087E92F8209C98AAC710B48A64
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -62,7 +62,7 @@ class ShopFloorExecutionController extends ComponentController {
         }
         this.domain.showSfeHeader = true;
 
-        this.sfeViewOnly = (this.userData.menuAccessMap.SFEfrmSfeProcess822.accessType === 'E' ? false : true);
+        this.sfeViewOnly = this.hasViewOnlyAccess();
         this.sfeIPAccess = this.userCanViewPage(this.userData.menuAccessMap.IPfrmIpInspect4);
         this.sfeNCAccess = this.userCanViewPage(this.userData.menuAccessMap.NCfrmNcProcess65);
         this.sfeTestAccess = this.userCanViewPage(this.userData.menuAccessMap.SNfrmSnTestInsp5);
@@ -228,6 +228,10 @@ class ShopFloorExecutionController extends ComponentController {
             }
         });
 */
+    }
+
+    hasViewOnlyAccess() {
+        return (this.userData.menuAccessMap.SFEfrmSfeProcess822.accessType === 'E' ? false : true);
     }
 
     afterSplitterDrag() {
@@ -986,7 +990,17 @@ class ShopFloorExecutionController extends ComponentController {
         self.domain.currentOperationInfo.operation = {};
         self.domain.currentOperationInfo.woOperationStepRecord = selectedRow;
         self.domain.setSfeInstructionData(null);
-        self.performValidationForSelectedRow(selectedRow, self);
+        self.performValidationForSelectedRow(selectedRow, self).then(hasSkill => {
+            if(hasSkill) {
+                if(this.priorStepOrdersIncomplete()) {
+                    self.sfeViewOnly = true;
+                    self.domain.sfeViewOnly = self.sfeViewOnly;
+                } else {
+                    self.sfeViewOnly = self.hasViewOnlyAccess();
+                    self.domain.sfeViewOnly = self.sfeViewOnly;
+                }
+            }
+        });
 
         let dataGrid = getGridInstance(this.sfeOperationQuickGridContainer);
         dataGrid.selectRows(this.domain.currentOperationInfo.woOperationStepRecord, false);
@@ -2104,13 +2118,13 @@ class ShopFloorExecutionController extends ComponentController {
             },
             {
                 alignment: 'center',
-                dataField: 'preventIfPriorInComplete',
+                dataField: 'preventIfPriorIncomplete',
                 caption: lang.PREVENT_PROCESSING_IF_PRIOR_OPERATIONS_ARE_INCOMPLETE,
                 allowEditing: false,
                 dataType: 'boolean',
                 width: 190,
                 calculateCellValue: function (data) {
-                    let cellvalue = (data.preventIfPriorInComplete == 'T' || data.preventIfPriorInComplete == true) ? true : false;
+                    let cellvalue = (data.preventIfPriorIncomplete == 'T' || data.preventIfPriorIncomplete == true) ? true : false;
                     return cellvalue;
                 }
             }
@@ -2119,6 +2133,9 @@ class ShopFloorExecutionController extends ComponentController {
     }
 
     completions(completeAll) {
+        if(this.priorStepOrdersIncomplete()) {
+            return;
+        }
         let currentOp = this.domain.currentOperationInfo;
         let params = {
             "workOrder": this.domain.selectedWorkOrderData.workOrder,
@@ -2364,6 +2381,7 @@ class ShopFloorExecutionController extends ComponentController {
     updateCompletionQuantities(serialNumberList) {
         let workOrderOperationStep = {
             "workOrder": this.domain.selectedWorkOrderData.workOrder,
+            "operationCode": this.domain.currentOperationInfo.woOperationStepRecord.operationCode,
             "operationStatus": this.domain.currentOperationInfo.woOperationStepRecord.workOrderQty == (this.domain.currentOperationInfo.woOperationStepRecord.qtyMfg + this.completionQty) ? "C" : "S",
             "whoModifiedStep": this.userData.loginId,
             "stepOrder": this.domain.currentOperationInfo.woOperationStepRecord.stepOrder,
@@ -2411,7 +2429,8 @@ class ShopFloorExecutionController extends ComponentController {
             if (data.data.message == "NOT_SAVED") {
 
             } else if (data.data.message) {
-
+                this.warningMessage = this.getVariMessage(data.data.message);
+                angular.element("#warningModalParent").modal("show");
             } else {
                 this.loadWoOperationsList(this.domain.selectedWorkOrderData, this);
                 if (this.clockOnActive && data.data.isStepComplete == true) {
@@ -4179,6 +4198,27 @@ class ShopFloorExecutionController extends ComponentController {
         angular.element('#assetNumberQuery').modal('hide');
         //this.domain.queryData = rowData[0];
         this.toolNumEntry.toolNum = rowData[0].toolNum;
+    }
+
+    priorStepOrdersIncomplete() {
+        // let deferred = this.$q.defer();
+        let row = this.domain.currentOperationInfo.woOperationStepRecord;
+        let gridData = this.domain.originalOperationGridData;
+        let incompleteOperation = null;
+        if (row && gridData && gridData.length > 1 && row.preventIfPriorIncomplete == "T" && row.operationStatus != "C") {
+            let selectedRowIndex = gridData.indexOf(row);
+            for (let i = 0; i < selectedRowIndex; i++) {
+                if (gridData[i].operationStatus != "C") {
+                    incompleteOperation = gridData[i].operationCode;
+                    break;
+                }
+            }
+        }
+        if(incompleteOperation) {
+            this.warningMessage = this.vari[0].WARN_COMPLETE_PRIOR_OPERATION.replace("%1%", incompleteOperation);
+            angular.element('#sfeWarningMess').modal('show');
+        }
+        return incompleteOperation;
     }
 }
 

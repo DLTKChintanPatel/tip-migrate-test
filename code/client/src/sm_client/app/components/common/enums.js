@@ -1,4 +1,4 @@
-// LINT_TAG E62AE56E75FB6EF04FEF4681D78591EABA68EF105BBC346CD7D54F4FA5C9ED48
+// LINT_TAG 6E8674A6F13D852051DFBED690C1A3AF8DCCB8F5B438F4A21AA54372CEBD3296
 'use strict';
 
 class Enums {
@@ -154,6 +154,8 @@ class Enums {
 
         this.GT_TOOL_CRITERIA_GRID_CONTAINER = 'gtToolCriteriaGridContainer';
         
+        this.GT_STD_TOOL_NUM_CONTAINER = "stdToolNumGridContainer";
+        this.GT_STD_TOOL_NUM_GENERIC_NAME = "stdToolNumGenericName";
 
         //SN
         this.SN_RANGE_GRID_CONTAINER = 'snRangeGridContainer';
@@ -182,6 +184,10 @@ class Enums {
         this.GT_TOOL_USAGE_LIST_GRID_CONTAINER = 'gtToolUsageListGridContainer';
         this.GT_TOOL_USAGE_LIST_GENERIC_NAME = 'gtToolUsageList';
 
+        this.GT_CALIB_STD_TOOL_NUM_HISTORY_LIST_GRID_CONTAINER = "gtCalibStdToolNumHistGridContainer";
+        this.GT_CALIB_STD_TOOL_NUM_HISTORY_LIST_GENERIC_NAME = "gtCalibStdToolNumHistListGenericName";
+        this.GAGE_R_R_LIST_GRID_CONTAINER = "gageRRListGridContainer"
+        this.GAGE_R_R_LIST_GENERIC_NAME = "gageRRListGenericName";
         // MRU
         this.MRUWORKORDER = "workorder";
         this.MRUPARTNUMBER = "partnumber";
@@ -987,6 +993,19 @@ class Enums {
         // RI Criteria constants
         this.FAILED_CRITERIA_LIST_GRID_CONTAINER = "failedCriteriaListGridContainer";
         this.FAILED_CRITERIA_GENERIC_NAME = "failedCriteriaGenericName";
+
+        // RI Identification Audit constants
+        this.RI_IDENT_AUDIT_GRID_CONTAINER = "riIdentAuditGridContainer";
+        this.RI_IDENT_AUDIT_GENERIC_NAME = "riIdentAuditGenericName";
+
+        // RI Transaction Audit constants
+        this.RI_TRANSACT_AUDIT_GRID_CONTAINER = "riTransactAuditGridContainer";
+        this.RI_TRANSACT_AUDIT_GENERIC_NAME = "riTransactAuditGenericName";
+
+        //Agent log
+        this.AGENT_LOG_GRID_CONTAINER = "agentLogGridContainer";
+        this.AGENT_LOG_GRID_GENERIC_NAME = "agentLogGridGenericName";
+
     }
 }
 

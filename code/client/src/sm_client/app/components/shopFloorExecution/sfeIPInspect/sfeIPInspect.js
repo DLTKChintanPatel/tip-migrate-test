@@ -50,7 +50,7 @@ let sfeIpInspect = angular.module( 'sfeipinspect', [
     'ui.router',
     'ui.bootstrap',
     'partnumberfindform', 'locationfindform', 'factoryfindform', 'projectfindform',
-    'workorderfindform', 'operationfindform', 'workcenterfindform',
+    'workorderfindform', 'operationfindform', WorkCenterFindForm.name,
     'programfindform', 'contractfindform', 'warehousefindform', 'twopaneform', 'processcodefindform',
     'sfeclock',
     sfeIpTypeList.name,

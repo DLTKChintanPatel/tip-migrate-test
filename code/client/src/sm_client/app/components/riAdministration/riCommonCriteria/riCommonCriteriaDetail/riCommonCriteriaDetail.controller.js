@@ -1,4 +1,4 @@
-// LINT_TAG 8B8776836830F78F5B4794B52997AEB4331D089BEF7C3EA79D6062FBA66F60D6
+// LINT_TAG 5BAD1BDC043854BFC36410C2A12D89BBA65EF6CE1B430FDEAC5CA168208104EC
 'use strict';
 import $log from 'hlog';
 import RiCommonCriteriaController from '../riCommonCriteria.controller';
@@ -102,7 +102,7 @@ class RiCommonCriteriaDetailController extends RiCommonCriteriaController {
         this.riCommonCriteriaHistoryListGridContainer = this.enums.RI_COMMON_CRITERIA_HISTORY_LIST_GRID_CONTAINER
         this.riCommonCriteriaHistoryListGenericName = this.enums.RI_COMMON_CRITERIA_HISTORY_LIST_GENERIC_NAME
         this.riCommonCriteriaHistoryList = []
-
+        this.riCommonCriteriaHistoryListGridConfig = this.listGetHistoryGridConfig(this);
     }
 
     initAttachmentBars () {
@@ -758,18 +758,35 @@ class RiCommonCriteriaDetailController extends RiCommonCriteriaController {
         let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
         gridConfig.columns = this.getListGridColumns( this.vari[0] );
         gridConfig.height = 300;
-        gridConfig.pageSize = 10;
+        gridConfig.width = "100%";
+        gridConfig.columnAutoWidth = true;
+        gridConfig.wordWrapEnabled = true;
+        gridConfig.allowColumnReordering = true;
+        gridConfig.export = {
+            enabled: false
+        };
+        gridConfig.grouping = {
+            "autoExpandAll": false
+        };
+        gridConfig.groupPanel = {
+            "visible": false
+        };
+        gridConfig.scrolling = {
+            mode: 'infinite'
+        }
         gridConfig.bindingOptions = {
             'dataSource':            'vm.results',
-            'editing.allowUpdating': false,
-            'editing.allowDeleting': false,
-            'editing.allowAdding':   false,
         };
         let superOnContentReady = gridConfig.onContentReady;
-        gridConfig.onContentReady = ( e ) => {
-            $log.info( 'onContentReady', e );
-            superOnContentReady(e); 
-        };
+        gridConfig.onContentReady = (e) => {
+            $log.info('onContentReady');
+            superOnContentReady(e);
+            let dataGrid = getGridInstance(this.riCommonCriteriaHistoryListGridContainer);
+            let selectedRows = dataGrid.getSelectedRowsData();
+            if(!selectedRows || selectedRows.length == 0) {
+                dataGrid.selectRows(this.riCommonCriteriaHistoryList[0], false);
+            }
+        }
         gridConfig.stateStoring = initGridStateStoring( self, self.riCommonCriteriaHistoryListGridContainer, self.riCommonCriteriaHistoryListGenericName );
         gridConfig.onToolbarPreparing = ( e ) => {
             getToolBarConfig( e, self, self.riCommonCriteriaHistoryListGridContainer, self.riCommonCriteriaHistoryListGenericName, self.gridConfigList, self.vari[0], false );
@@ -793,12 +810,12 @@ class RiCommonCriteriaDetailController extends RiCommonCriteriaController {
                 }
                 else{
                     angular.element("#riCommonCriteriaAuditTrailModal").modal("show");
-                    this.riCommonCriteriaHistoryListGridConfig = this.listGetHistoryGridConfig(this);
                     this.riCommonCriteriaHistoryList = [];
                     if(data.riCommCritHistList){
                         this.riCommonCriteriaHistoryList = data.riCommCritHistList
                     }
-                    setTimeout(getGridInstance(this.riCommonCriteriaHistoryListGridContainer).refresh(),300);
+                    getGridInstance(this.riCommonCriteriaHistoryListGridContainer).refresh();
+                    getGridInstance(this.riCommonCriteriaHistoryListGridContainer).repaint();
                 }
             })
         }

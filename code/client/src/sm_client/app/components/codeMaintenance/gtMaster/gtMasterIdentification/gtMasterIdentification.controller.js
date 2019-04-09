@@ -1,4 +1,4 @@
-// LINT_TAG F655799173F4EF5CC1ADDAF012258E11FA4943D5E83AC6FB3F5EF55DCA006554
+// LINT_TAG 5A47F410D095E68BB4106431691F6345AD70E7621DE15B079F2C73B0435A8626
 'use strict';
 import GTMasterController from '../gtMaster.controller'
 import $log from 'hlog';
@@ -41,7 +41,7 @@ class GTMasterIdentificationController extends GTMasterController {
         } );
         $scope.$on( 'CANCEL_DATA', function ( ) {
             self.domain.gtMaster = angular.copy(self.domain.currentSelectedRecord);
-            self.updateViews();
+            self.updateViews(self);
         });
         $scope.$on( 'DELETE_DATA', function ( ) {
             self.domain.gtMaster = angular.copy(self.domain.currentSelectedRecord);
@@ -94,9 +94,10 @@ class GTMasterIdentificationController extends GTMasterController {
         }
         
         this.initAttachmentBars();
+        let self = this;
         this.getGtType().then(() => {
-            this.initUISortingOptions();
-            this.loadGtMasterIdentificationData();
+            self.initUISortingOptions();
+            self.loadGtMasterIdentificationData(self);
         });
     }
 
@@ -243,7 +244,7 @@ class GTMasterIdentificationController extends GTMasterController {
             }
         };
 
-        if (!this.userData.isWebAdmin  || !this.isFromGtMasterUIConfig) {
+        if (!this.userData.isWebAdmin || !this.isFromGtMasterUIConfig) {
             this.sortableOptionsGTDrawer = {
                 "disabled": true,
             };
@@ -290,16 +291,15 @@ class GTMasterIdentificationController extends GTMasterController {
         }
     }
 
-    updateViews() {
+    updateViews(self) {
         $log.info('updateViews');
-        let self = this;
-        this.dataLoading = true;
-        this.formatDate();
-        this.loadCommentData();
-        // this.populateCodes(this.lookUpUIElementById); //TODO
-        this.domain.gtMasterOrig = angular.copy(this.domain.gtMaster);
-        this.assignViewDataSources(this.criticalView, this.poDetailView, this.contractView, this.inventoryView, this.GTDrawerView, this.commentsView, this.revisionHistoryView);
-        this.commentAttachSettings.attachmentGrp = this.domain.gtMaster.attachmentGrp;
+        self.dataLoading = true;
+        self.formatDate(self);
+        self.loadCommentData();
+        // self.populateCodes(self.lookUpUIElementById); //TODO
+        self.domain.gtMasterOrig = angular.copy(self.domain.gtMaster);
+        self.assignViewDataSources(self.criticalView, self.poDetailView, self.contractView, self.inventoryView, self.GTDrawerView, self.commentsView, self.revisionHistoryView);
+        self.commentAttachSettings.attachmentGrp = self.domain.gtMaster.attachmentGrp;
         setTimeout(function () {
             self.dataLoading = false;
         }, 250);
@@ -368,7 +368,7 @@ class GTMasterIdentificationController extends GTMasterController {
         this.domain.gtMaster = angular.copy(this.domain.gtMasterOrig);
         this.domain.isGtMasterUpdating = false;
         this.domain.newRecord = false;
-        this.updateViews();
+        this.updateViews(this);
         // this.$state.go('app.nonconformance.chlist');
         super.navigateToPage('chlist');
     }
@@ -519,19 +519,18 @@ class GTMasterIdentificationController extends GTMasterController {
     }
 
     /** Load Ui layout from database. If there is not configuration exist in database it will load default config. */
-    loadUILayout() {
-        let self = this;
-        this.defaultUiFields();
+    loadUILayout(self) {
+        self.defaultUiFields();
         //TODO - Implement custom elements if needed
-        // let loadCustomElementPromise = this.loadCustomElements();
+        // let loadCustomElementPromise = self.loadCustomElements();
         // Promise.all([loadCustomElementPromise]).then(() => {
             let params = {
-                "loginId": this.userData.loginId,
-                "screenName": this.name,
-                //"typeCode": this.gtType.gtType,
-                "typeCode": this.domain.gtMaster.gtype,
+                "loginId": self.userData.loginId,
+                "screenName": self.name,
+                //"typeCode": self.gtType.gtType,
+                "typeCode": self.domain.gtMaster.gtype,
                 "typeRev": 1,
-                "businessUnit": this.userData.businessUnit
+                "businessUnit": self.userData.businessUnit
             };
             super.loadUILayout(params).then(result => {
                 if (result && angular.isString(result.layoutObject)) {
@@ -539,51 +538,51 @@ class GTMasterIdentificationController extends GTMasterController {
                     if (uiLayoutObj) {
                         $log.info("Loading custom layout from server");
                         let allSavedElements = super.createAndLoadLookUpMap([uiLayoutObj.criticalView, uiLayoutObj.poDetailView, uiLayoutObj.contractView, uiLayoutObj.inventoryView, uiLayoutObj.adminDrawerView, uiLayoutObj.commentsView, uiLayoutObj.revisionHistoryView]);
-                        let allDefaultElements = super.createAndLoadLookUpMap([this.criticalView, this.poDetailView, this.contractView, this.inventoryView, this.GTDrawerView, this.commentsView, this.revisionHistoryView]);
+                        let allDefaultElements = super.createAndLoadLookUpMap([self.criticalView, self.poDetailView, self.contractView, self.inventoryView, self.GTDrawerView, self.commentsView, self.revisionHistoryView]);
                         if (uiLayoutObj.criticalView) {
-                            this.criticalView = this.mergeUiLayout(uiLayoutObj.criticalView, this.criticalView, allSavedElements, allDefaultElements);
+                            self.criticalView = self.mergeUiLayout(uiLayoutObj.criticalView, self.criticalView, allSavedElements, allDefaultElements);
                         }
                         if (uiLayoutObj.poDetailView) {
-                            this.poDetailView = this.mergeUiLayout(uiLayoutObj.poDetailView, this.poDetailView, allSavedElements, allDefaultElements);
+                            self.poDetailView = self.mergeUiLayout(uiLayoutObj.poDetailView, self.poDetailView, allSavedElements, allDefaultElements);
                         }
                         if (uiLayoutObj.contractView) {
-                            this.contractView = this.mergeUiLayout(uiLayoutObj.contractView, this.contractView, allSavedElements, allDefaultElements);
+                            self.contractView = self.mergeUiLayout(uiLayoutObj.contractView, self.contractView, allSavedElements, allDefaultElements);
                         }
                         if (uiLayoutObj.inventoryView) {
-                            this.inventoryView = this.mergeUiLayout(uiLayoutObj.inventoryView, this.inventoryView, allSavedElements, allDefaultElements);
+                            self.inventoryView = self.mergeUiLayout(uiLayoutObj.inventoryView, self.inventoryView, allSavedElements, allDefaultElements);
                         }
                         if (uiLayoutObj.adminDrawerView) {
-                            this.GTDrawerView = this.mergeUiLayout(uiLayoutObj.adminDrawerView, this.GTDrawerView, allSavedElements, allDefaultElements);
+                            self.GTDrawerView = self.mergeUiLayout(uiLayoutObj.adminDrawerView, self.GTDrawerView, allSavedElements, allDefaultElements);
                         }
                         if (uiLayoutObj.commentsView) {
-                            this.commentsView = this.mergeUiLayout(uiLayoutObj.commentsView, this.commentsView, allSavedElements, allDefaultElements);
+                            self.commentsView = self.mergeUiLayout(uiLayoutObj.commentsView, self.commentsView, allSavedElements, allDefaultElements);
                         }
                         if (uiLayoutObj.revisionHistoryView) {
-                            this.revisionHistoryView = this.mergeUiLayout(uiLayoutObj.revisionHistoryView, this.revisionHistoryView, allSavedElements, allDefaultElements);
+                            self.revisionHistoryView = self.mergeUiLayout(uiLayoutObj.revisionHistoryView, self.revisionHistoryView, allSavedElements, allDefaultElements);
                         }
                     }
                 } else {
-                    $log.info("using default UI Layout for screen:" + params.screenName + " type:" + this.gtType.gtType);
+                    $log.info("using default UI Layout for screen:" + params.screenName + " type:" + self.gtType.gtType);
                     if (result && result.message) {
                         $log.warn("Error from server on uiLoad: ", result.message);
                     }
                 }
-                this.assignViewDataSources(this.criticalView, this.poDetailView, this.contractView, this.inventoryView, this.GTDrawerView, this.commentsView, this.revisionHistoryView);
-                let combinedArrayOfAllSection = [this.criticalView, this.poDetailView, this.contractView, this.inventoryView, this.GTDrawerView, this.commentsView, this.revisionHistoryView];
-                this.lookUpUIElementById = super.createAndLoadLookUpMap(combinedArrayOfAllSection);
-                this.setAccess();
-                this.enableDisableFields();
-                if (this.domain.gtMaster && this.domain.gtMaster.toolNum) {
-                    if (!this.getIsStatusViewOnly()) {
+                self.assignViewDataSources(self.criticalView, self.poDetailView, self.contractView, self.inventoryView, self.GTDrawerView, self.commentsView, self.revisionHistoryView);
+                let combinedArrayOfAllSection = [self.criticalView, self.poDetailView, self.contractView, self.inventoryView, self.GTDrawerView, self.commentsView, self.revisionHistoryView];
+                self.lookUpUIElementById = super.createAndLoadLookUpMap(combinedArrayOfAllSection);
+                self.setAccess();
+                self.enableDisableFields();
+                if (self.domain.gtMaster && self.domain.gtMaster.toolNum) {
+                    if (!self.getIsStatusViewOnly()) {
                         // super.lockCh(this.domain.gtMaster.toolNum); //TODO
                     }
                 }
-                if (this.isFromGtMasterUIConfig) {
-                    this.uiConfigSetup(); //Only for GtType maintenance
+                if (self.isFromGtMasterUIConfig) {
+                    self.uiConfigSetup(); //Only for GtType maintenance
                 }
                 //TODO - Implement custom element data
                 // this.loadCustomElementsData();
-                this.updateViews();
+                self.updateViews(self);
             });
         // });
     }
@@ -1795,65 +1794,65 @@ class GTMasterIdentificationController extends GTMasterController {
         ]
     }
 
-    loadGtMasterIdentificationData() {
-        this.bindDataToScreen();
+    loadGtMasterIdentificationData(self) {
+        this.bindDataToScreen(self);
     }
 
     /** bindDataToScreen binds the CH information to the UI: Fields, grids and the CH Objective attachment bar. */
-    bindDataToScreen() {
-        this.populateCodes();
+    bindDataToScreen(self) {
+        self.populateCodes();
         // getDefaultContacts
-        if (this.userData.restrictSupplier) {
-            this.domain.gtMaster.businessUnit = this.userData.businessUnit;
-            this.getDefaultContacts();
+        if (self.userData.restrictSupplier) {
+            self.domain.gtMaster.businessUnit = self.userData.businessUnit;
+            self.getDefaultContacts();
         }
-        if (this.domain.newRecord && this.creationInitiated) {
-            this.domain.gtMaster = {};
-            this.domain.gtMaster.businessUnit = this.userData.businessUnit;
-            if(this.domain.gtMaster && this.gtType.autoSequenceToolnumbers == "T" && this.gtType.forceAutoSequenceUse == "T") {
-                this.isToolNumDisabled = true;
-                if(this.gtType.toolNumPrefix) {
-                    this.domain.gtMaster.toolNum = this.gtType.toolNumPrefix + '-';
+        if (self.domain.newRecord && self.creationInitiated) {
+            self.domain.gtMaster = {};
+            self.domain.gtMaster.businessUnit = self.userData.businessUnit;
+            if(self.domain.gtMaster && self.gtType.autoSequenceToolnumbers == "T" && self.gtType.forceAutoSequenceUse == "T") {
+                self.isToolNumDisabled = true;
+                if(self.gtType.toolNumPrefix) {
+                    self.domain.gtMaster.toolNum = self.gtType.toolNumPrefix + '-';
                 } 
-                this.domain.gtMaster.toolNum = this.domain.gtMaster.toolNum + 'NEW';
-            } else if(this.gtType && this.gtType.autoSequenceToolnumbers == "T" && this.gtType.forceAutoSequenceUse == "F") {
-                this.isToolNumDisabled = false;
+                self.domain.gtMaster.toolNum = self.domain.gtMaster.toolNum + 'NEW';
+            } else if(self.gtType && self.gtType.autoSequenceToolnumbers == "T" && self.gtType.forceAutoSequenceUse == "F") {
+                self.isToolNumDisabled = false;
             }
-            this.domain.gtMaster.gtype = this.userData.gtData.gtype;
-            this.domain.gtMaster.stockRoom = this.userData.gtData.stockRoom;
-            this.domain.gtMaster.toolNumCost = 0;
-            this.domain.gtMaster.calIntOrExt = 'I'
-            this.domain.gtMaster.calUses = 0;
-            this.domain.gtMaster.totalNumUses = 0;
-            this.domain.gtMaster.useAsFreqAdj = 'F';
-            this.domain.gtMaster.gtStatusCode = 'NEW';
-            this.domain.gtMaster.isInitilized = true;
+            self.domain.gtMaster.gtype = self.userData.gtData.gtype;
+            self.domain.gtMaster.stockRoom = self.userData.gtData.stockRoom;
+            self.domain.gtMaster.toolNumCost = 0;
+            self.domain.gtMaster.calIntOrExt = 'I'
+            self.domain.gtMaster.calUses = 0;
+            self.domain.gtMaster.totalNumUses = 0;
+            self.domain.gtMaster.useAsFreqAdj = 'F';
+            self.domain.gtMaster.gtStatusCode = 'NEW';
+            self.domain.gtMaster.isInitilized = true;
             //TODO - initialize if needed
-            // this.setHeaderInfo( this.domain.gtMaster, this.parentScope );
+            // self.setHeaderInfo( self.domain.gtMaster, self.parentScope );
         }
-        this.formatDate();
-        this.loadUILayout();
+        self.formatDate(self);
+        self.loadUILayout(self);
     }
 
     /** Convert all string date into javascript object to display in UI*/
-    formatDate() {
-        this.domain.gtMaster.lastActivityDate = this.frmtDateToDate(this.domain.gtMaster.lastActivityDate);
-        this.domain.gtMaster.lastCalDate = this.frmtDateToDate(this.domain.gtMaster.lastCalDate);
-        this.domain.gtMaster.calDueDate = this.frmtDateToDate(this.domain.gtMaster.calDueDate);
-        this.domain.gtMaster.statusCodeDate = this.frmtDateToDate(this.domain.gtMaster.statusCodeDate);
-        this.domain.gtMaster.delinqNoticeDate = this.frmtDateToDate(this.domain.gtMaster.delinqNoticeDate);
-        this.domain.gtMaster.purchaseDate = this.frmtDateToDate(this.domain.gtMaster.purchaseDate);
-        this.domain.gtMaster.freqChangeDate = this.frmtDateToDate(this.domain.gtMaster.freqChangeDate);
-        this.domain.gtMaster.escCalibDate = this.frmtDateToDate(this.domain.gtMaster.escCalibDate);
-        this.domain.gtMaster.escTransDate = this.frmtDateToDate(this.domain.gtMaster.escTransDate);
-        this.domain.gtMaster.contractAuthDate = this.frmtDateToDate(this.domain.gtMaster.contractAuthDate);
-        this.domain.gtMaster.contractPostDate = this.frmtDateToDate(this.domain.gtMaster.contractPostDate);
-        this.domain.gtMaster.invDate = this.frmtDateToDate(this.domain.gtMaster.invDate);
-        this.domain.gtMaster.invRefDocDate = this.frmtDateToDate(this.domain.gtMaster.invRefDocDate);
-        this.domain.gtMaster.invPostDate = this.frmtDateToDate(this.domain.gtMaster.invPostDate);
-        this.domain.gtMaster.dateService = this.frmtDateToDate(this.domain.gtMaster.dateService);
-        this.domain.gtMaster.recalcCalStatusDate = this.frmtDateToDate(this.domain.gtMaster.recalcCalStatusDate);
-        this.domain.gtMaster.dateConfirmed = this.frmtDateToDate(this.domain.gtMaster.dateConfirmed);
+    formatDate(self) {
+        self.domain.gtMaster.lastActivityDate = self.frmtDateToDate(self.domain.gtMaster.lastActivityDate);
+        self.domain.gtMaster.lastCalDate = self.frmtDateToDate(self.domain.gtMaster.lastCalDate);
+        self.domain.gtMaster.calDueDate = self.frmtDateToDate(self.domain.gtMaster.calDueDate);
+        self.domain.gtMaster.statusCodeDate = self.frmtDateToDate(self.domain.gtMaster.statusCodeDate);
+        self.domain.gtMaster.delinqNoticeDate = self.frmtDateToDate(self.domain.gtMaster.delinqNoticeDate);
+        self.domain.gtMaster.purchaseDate = self.frmtDateToDate(self.domain.gtMaster.purchaseDate);
+        self.domain.gtMaster.freqChangeDate = self.frmtDateToDate(self.domain.gtMaster.freqChangeDate);
+        self.domain.gtMaster.escCalibDate = self.frmtDateToDate(self.domain.gtMaster.escCalibDate);
+        self.domain.gtMaster.escTransDate = self.frmtDateToDate(self.domain.gtMaster.escTransDate);
+        self.domain.gtMaster.contractAuthDate = self.frmtDateToDate(self.domain.gtMaster.contractAuthDate);
+        self.domain.gtMaster.contractPostDate = self.frmtDateToDate(self.domain.gtMaster.contractPostDate);
+        self.domain.gtMaster.invDate = self.frmtDateToDate(self.domain.gtMaster.invDate);
+        self.domain.gtMaster.invRefDocDate = self.frmtDateToDate(self.domain.gtMaster.invRefDocDate);
+        self.domain.gtMaster.invPostDate = self.frmtDateToDate(self.domain.gtMaster.invPostDate);
+        self.domain.gtMaster.dateService = self.frmtDateToDate(self.domain.gtMaster.dateService);
+        self.domain.gtMaster.recalcCalStatusDate = self.frmtDateToDate(self.domain.gtMaster.recalcCalStatusDate);
+        self.domain.gtMaster.dateConfirmed = self.frmtDateToDate(self.domain.gtMaster.dateConfirmed);
     }
 
     populateCodes() {
@@ -1905,7 +1904,7 @@ class GTMasterIdentificationController extends GTMasterController {
         this.getFedSupplyCodeList();
         this.getFedSupplyClassificationList();
         this.getAssetStatusList();
-                    }
+    }
 
     getCurrentDate() {
         let currentDate = new Date();

@@ -1,0 +1,69 @@
+<div role="tabpanel" class="tab-pane active" id="tab_GtInspectInspect">
+    <div id="GtInspectInspect" class="white-bk" style="margin-bottom: 40px">
+        <div class="row">
+            <div style='display:inline-block; margin-left:15px;'> 
+                <button class="btn btn-md btn-sm btn-primary" ng-disabled="" ng-click="vm.manageRows()"> {{ vm.vari[0].MANAGE_ROWS }}</button>
+                <button class="btn btn-md btn-sm btn-primary" ng-disabled="" ng-click="vm.openInsertCriteria()"> {{ vm.vari[0].INSERT_CRITERIA }}</button>
+                <button class="btn btn-md btn-sm btn-primary" ng-disabled="" ng-click="vm.openStandardRemarks()"> {{ vm.vari[0].STANDARD_REMARK }}</button>
+                <button class="btn btn-md btn-sm btn-primary" ng-disabled="" ng-click="vm.createTimeStamp()"> {{ vm.vari[0].TIMESTAMP }}</button>
+                <button class="btn btn-md btn-sm btn-primary" ng-disabled="" ng-click="vm.gtRecordToolsClick()" data-toggle="modal" data-target="#"> {{ vm.vari[0].RECORD_TOOLS }}</button>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-xs-12">
+                <tipgrid 
+                    gridcontainer= "vm.gtToolCriteriaGridContainer" 
+                    gridconfig= "vm.gtToolCriteriaGridConfig" 
+                    results= "vm.gtToolCriteriaGridData" 
+                    gridcanedit= "vm.gtToolCriteriagridCanEdit"
+                    lang= "vm.vari[0]"
+                    pagescope= "vm">
+                </tipgrid>
+            </div>
+        </div>
+        <div style="display: flex; justify-content: center;">
+            <div>
+                <button class="btn" title="{{vm.vari[0].EXPAND}}" ng-click="vm.shrinkGtInspectGrid()"><span class="glyphicon glyphicon-arrow-up"></span></button>
+                <button class="btn" title="{{vm.vari[0].SHOW_ALL}}" ng-click="vm.expandGtInspectGrid()"><span class="glyphicon glyphicon-arrow-down"></span></button>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-xs-12  col-sm-12 col-md-12">
+                <!-- Instructions -->
+                <div class="row">
+                    <div class="col-sm-12">
+                        <label>{{vm.vari[0].INSTRUCTIONS}}</label>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-sm-12" id="criteriaInstructionsContainer">
+                         <div id="instructionsMemo" contenteditable="false" ng-model="vm.selectedCriteria.instructionText" class="form-control input-md" style="overflow:auto;resize:both;height:200px"></div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-sm-12">
+                        <attachmentbar  settings="vm.instructionAttachSettings"></attachmentbar>
+                    </div>
+                </div>
+                <!-- Result Remarks -->
+                <div class="row">
+                    <div class="col-sm-12">
+                        <label>{{vm.vari[0].RESULT}}</label>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-sm-12" id="criteriaResultContainer">
+                        <div id="resultMemo" contenteditable="true" class="form-control input-md" ng-change="vm.changedMemotext()" ng-model="vm.selectedCriteria.resultText" style="overflow:auto;resize:both;height:200px"></div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-sm-12">
+                        <attachmentbar  settings="vm.resultRemarksAttachSettings" save-parent="vm.saveResultRemarksAttachments(attachmentGrp)"></attachmentbar>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<tipmemotextfindform lang='vm.vari[0]' pagescope='vm'></tipmemotextfindform>

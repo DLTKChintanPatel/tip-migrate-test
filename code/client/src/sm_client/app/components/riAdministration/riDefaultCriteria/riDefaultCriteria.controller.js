@@ -1,7 +1,9 @@
-// LINT_TAG 4C4E3515769F59B72448AD1D2284E8EEFDA6B03801B13932F36D8A122BD977FC
+// LINT_TAG B898CA7D0948579F328F338052332A4EF45B772A379CF77E4434B333EFC97AC4
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
+import GridController from '../../grid/grid.controller';
+import { getGridInstance, getToolBarConfig, initGridStateStoring, activatePivotGrid, updatePivotGridConfig } from '../../grid/grid.controller';
 
 class RiDefaultCriteriaController extends ComponentController {
     constructor ( name, dataService, ridefaultcriteriadomain, ridefaultcriteriaservice, $state, $stateParams, $q, $scope, $timeout ) {
@@ -14,6 +16,9 @@ class RiDefaultCriteriaController extends ComponentController {
         this.userData = this.dataService.getUser().getUserData();
         this.defaultCriteriaService = ridefaultcriteriaservice;
         this.vari = this.dataService.returnLanguage();
+        this.riDefaultCriteriaHistoryListGridContainer = this.enums.RI_SPECIFIC_CRITERIA_HISTORY_LIST_GRID_CONTAINER;
+        this.riDefaultCriteriaHistoryListGenericName = this.enums.RI_SPECIFIC_CRITERIA_HISTORY_LIST_GENERIC_NAME;
+        this.riDefaultCriteriaHistoryListGridConfig = this.listGetGridConfig(this);
 
         this.critRecord = {};
 
@@ -623,6 +628,74 @@ class RiDefaultCriteriaController extends ComponentController {
     instAttachmentSaveEvent(attachmentGrp) {
         this.critRecord.attachmentGrp = attachmentGrp;
         this.critRecord.isInstAttachmentRevised = "T";
+    }
+
+    openRiCriteriaHistory(){
+        if(this.critRecord && this.critRecord.critSn > 0){
+            let params ={
+                critSn: 1,
+                businessUnit: this.critRecord.businessUnit
+            }
+            this.defaultCriteriaService.getRiSpecificCriteriaHistory(params).then(data =>{
+                if(data.message){
+                    this.warningMessage = data.message
+                    angular.element("#riCommCriteriaParentWarningModal").modal("show");
+                }
+                else{
+                    angular.element("#criteriaAuditTrailModal").modal("show");
+                    this.riDefaultCriteriaHistoryList = [];
+                    if(data.riCriteriaRecords){
+                        this.riDefaultCriteriaHistoryList = data.riCriteriaRecords;
+                        getGridInstance(this.riDefaultCriteriaHistoryListGridContainer).refresh();
+                        getGridInstance(this.riDefaultCriteriaHistoryListGridContainer).repaint();
+                    }
+                }
+            })
+        }
+
+    }
+
+    
+    listGetGridConfig ( self ) {
+        let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
+        gridConfig.columns = this.defaultCriteriaService.getListGridColumns( this.vari[0] );
+        gridConfig.height = 300;
+        gridConfig.width = "100%";
+        gridConfig.columnAutoWidth = true;
+        gridConfig.wordWrapEnabled = true;
+        gridConfig.allowColumnReordering = true;
+        gridConfig.export = {
+            enabled: false
+        };
+        gridConfig.grouping = {
+            "autoExpandAll": false
+        };
+        gridConfig.groupPanel = {
+            "visible": false
+        };
+        gridConfig.scrolling = {
+            mode: 'infinite'
+        }
+        gridConfig.bindingOptions = {
+            'dataSource':            'vm.results',
+        };
+        let superOnContentReady = gridConfig.onContentReady;
+        gridConfig.onContentReady = (e) => {
+            $log.info('onContentReady');
+            superOnContentReady(e);
+            let dataGrid = getGridInstance(this.riDefaultCriteriaHistoryListGridContainer);
+            let selectedRows = dataGrid.getSelectedRowsData();
+            if(!selectedRows || selectedRows.length == 0) {
+                dataGrid.selectRows(this.riDefaultCriteriaHistoryList[0], false);
+            }
+        }
+        gridConfig.stateStoring = initGridStateStoring( self, self.riDefaultCriteriaHistoryListGridContainer, self.riDefaultCriteriaHistoryListGenericName );
+        gridConfig.onToolbarPreparing = ( e ) => {
+            getToolBarConfig( e, self, self.riDefaultCriteriaHistoryListGridContainer, self.riDefaultCriteriaHistoryListGenericName, self.gridConfigList, self.vari[0], false );
+            //Add pivot grid button
+            activatePivotGrid( e, self.vari[0], self.pivotGridConfig, self.riDefaultCriteriaHistoryList );
+        };
+        return gridConfig;
     }
 }
 

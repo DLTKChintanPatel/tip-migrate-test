@@ -1,4 +1,4 @@
-// LINT_TAG 93249070B238F744E3FF7CE2251ED3082E75A81A8AE210437DD63F2D353665C4
+// LINT_TAG 35F8E0B0F3A507613D63D307BEAD3B0036EA639EDF289A7A9429EAB4FFF9C2CE
 'use strict';
 import $log from 'hlog';
 //import dmProcessController from '../../dmProcess.controller';
@@ -1822,7 +1822,7 @@ class DmParentDocumentController extends dmEvaluationController {
         this.criticalView = [
             {
                 id: 1,
-                elementType: "input",
+                elementType: "mixedcaseinput",
                 displayLabelID: "TITLE",
                 isVisible: true,
                 isReadOnly: false,
@@ -1854,7 +1854,7 @@ class DmParentDocumentController extends dmEvaluationController {
             },
             {
                 id: 3,
-                elementType: "input",
+                elementType: "mixedcaseinput",
                 displayLabelID: "IDENTIFIER",
                 isVisible: true,
                 isReadOnly: false,
@@ -1869,7 +1869,7 @@ class DmParentDocumentController extends dmEvaluationController {
             },
             {
                 id: 4,
-                elementType: "input",
+                elementType: "mixedcaseinput",
                 displayLabelID: "DOCUMENT_REVISION",
                 isVisible: true,
                 isReadOnly: false,
@@ -1884,7 +1884,7 @@ class DmParentDocumentController extends dmEvaluationController {
             },
             {
                 id: 5,
-                elementType: "input",
+                elementType: "mixedcaseinput",
                 displayLabelID: "AUTHOR",
                 isVisible: true,
                 isReadOnly: false,
@@ -1899,7 +1899,7 @@ class DmParentDocumentController extends dmEvaluationController {
             },
             {
                 id: 7,
-                elementType: "input",
+                elementType: "mixedcaseinput",
                 displayLabelID: "OWNER",
                 isVisible: true,
                 isReadOnly: false,
@@ -1944,7 +1944,7 @@ class DmParentDocumentController extends dmEvaluationController {
             },
             {
                 id: 12,
-                elementType: "input",
+                elementType: "mixedcaseinput",
                 displayLabelID: "CHECKED_OUT_BY",
                 isVisible: true,
                 isReadOnly: true,
@@ -2004,7 +2004,7 @@ class DmParentDocumentController extends dmEvaluationController {
             },
             {
                 id: 16,
-                elementType: "input",
+                elementType: "mixedcaseinput",
                 displayLabelID: "REFERENCE_DOCUMENT",
                 isVisible: true,
                 isReadOnly: false,
@@ -2168,7 +2168,7 @@ class DmParentDocumentController extends dmEvaluationController {
                 elementType: "input",
                 displayLabelID: "DM_TYPE_CODE",
                 isVisible: true,
-                isReadOnly: false,
+                isReadOnly: true,
                 dataSourceName: "domain.dmData.dmRecord",
                 ngChangeEventName: "dataUpdated",
                 bindValue: "dmTypeCode",
@@ -2444,6 +2444,7 @@ class DmParentDocumentController extends dmEvaluationController {
         this.domain.dmData.dmRecord.poNumber = rows[0].poNumber;
         this.domain.dmData.dmRecord.docLinkSn = "";
         this.domain.dmData.dmRecord.poLine = rows[0].poLine;
+        this.domain.dmData.dmRecord.releaseNum = rows[0].releaseNum;
         this.dataUpdated();
         this.loadUILayout(this.domain.dmData.dmType.dmTypeCode);
     }

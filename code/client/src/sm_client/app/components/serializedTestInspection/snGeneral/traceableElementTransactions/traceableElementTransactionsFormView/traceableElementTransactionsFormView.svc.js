@@ -1,4 +1,4 @@
-// LINT_TAG 181711503F7D5E5F322D24795A0C4B1FEE4AF64231A01C391AB10F21049FC3D3
+// LINT_TAG B6171656889A9EADE4C905E97723DD419AD185FE28569DE2E628FFABC1D09058
 'use strict';
 import $log from 'hlog';
 
@@ -21,6 +21,10 @@ class traceableElementTransactionsFormViewService {
 
     getSnSpecInstructionsForSnTransHist(request){
         return this.dataService.getSnSpecInstructionsForSnTransHist(request).then(result => result.data);
+    }
+
+    validateSupplier ( params ) {
+        return this.dataService.getSupplierName( params ).then( result => result.data );
     }
 
     getListGridColumns(lang){

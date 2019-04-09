@@ -1,4 +1,4 @@
-// LINT_TAG AF9314789C6940A379BF8E79370D3C4DB4851816889BD289E33FAA72DE36D620
+// LINT_TAG DB797525B867871109C0214D4BFC4F8321EE0F7C6B4E120B61EE0A38281152C6
 'use strict';
 import $log from 'hlog';
 import RIResultController from '../RIResult.controller';
@@ -10,6 +10,8 @@ import {
     activatePivotGrid,
     updatePivotGridConfig
 } from '../../../grid/grid.controller';
+import { openRITraceabilityModal } from '../../receivingInspectionModals/RITraceability/RITraceability.controller';
+import { openRiAuditTrailModal } from '../../receivingInspectionModals/RiAuditTrail/RiAuditTrail.controller';
 
 class TraceableResultController extends RIResultController {
     constructor(traceableResultService, dataService, $state, receivingInspectionDomain, $stateParams, $q, $scope, $location, $timeout, receivingInspectionService, messageDialogBoxService) {
@@ -533,6 +535,37 @@ class TraceableResultController extends RIResultController {
         this.inspectionComplete();
     }
 
+    openRITraceabilityModal() {
+        openRITraceabilityModal();
+    }
+
+    updateTransactList(data) {
+        this.transactList = angular.copy(data);
+        this.saveRITransactList(false).then(res => {
+            this.domain.modifiedRiIdentRec.transactList = res.transactList;
+            this.domain.modifiedRiIdentRec.riRecord.isLotControlled = (data.length) ? 'T' : 'F';
+            angular.element('#riTraceabilityModal').modal('hide');
+            this.valueChanged();
+            this.loadGridData();
+        }).catch(err => {
+            if (err == this.enums.MESSAGE_DIALOG_BOX.NO) {
+                angular.element('#riTraceabilityModal').modal('hide');
+            } else if (err == this.enums.MESSAGE_DIALOG_BOX.OK) {
+                angular.element('#riTraceabilityModal').modal('hide');
+            }
+        });
+    }
+
+    viewAuditTrail() {
+        if(this.domain.modifiedRiIdentRec.riRecord) {
+            let params = {
+                risn: this.domain.modifiedRiIdentRec.riRecord.risn,
+                receiverNum: this.domain.modifiedRiIdentRec.riRecord.receiverNum,
+                businessUnit: this.domain.modifiedRiIdentRec.riRecord.businessUnit
+            };
+            openRiAuditTrailModal(params);
+        }
+    }
 }
 
 export default TraceableResultController;

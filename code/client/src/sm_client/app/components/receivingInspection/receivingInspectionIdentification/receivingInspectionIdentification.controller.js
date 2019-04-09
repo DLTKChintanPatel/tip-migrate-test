@@ -1,4 +1,4 @@
-// LINT_TAG 7B479B0A4C0DC4B3709B3BA946180E75D7AECAB21AC9D724290E98AB724E74BD
+// LINT_TAG DF5279B511B909597358F37F2B1BCF746E7371CDAAD569788845230EC8E40364
 'use strict';
 import $log from 'hlog';
 import ReceivingInspectionController from '../receivingInspection.controller'
@@ -38,6 +38,7 @@ import {
 
 import {openRISerialNumberModal} from '../receivingInspectionModals/RISerialNumber/RISerialNumber.controller';
 import {openRITraceabilityModal} from '../receivingInspectionModals/RITraceability/RITraceability.controller';
+import {openRiAuditTrailModal} from '../receivingInspectionModals/RiAuditTrail/RiAuditTrail.controller';
 class ReceivingInspectionIdentificationController extends ReceivingInspectionController {
     constructor(receivingInspectionIdentificationService, dataService, $state, receivingInspectionDomain, $stateParams, $q, $scope, $location, $timeout, receivingInspectionService, messageDialogBoxService, riParametersDomain) {
         super("receivingInspectionIdentification", receivingInspectionIdentificationService, dataService, $state, receivingInspectionDomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService);
@@ -405,7 +406,7 @@ class ReceivingInspectionIdentificationController extends ReceivingInspectionCon
         }
         gridConfig.height = 500;
         gridConfig.bindingOptions = {
-            dataSource: 'this.results',
+            dataSource: 'vm.results',
         };
         return gridConfig;
     }
@@ -1813,6 +1814,16 @@ class ReceivingInspectionIdentificationController extends ReceivingInspectionCon
         }
     }
 
+    viewAuditTrail() {
+        if(this.domain.modifiedRiIdentRec.riRecord) {
+            let params = {
+                risn: this.domain.modifiedRiIdentRec.riRecord.risn,
+                receiverNum: this.domain.modifiedRiIdentRec.riRecord.receiverNum,
+                businessUnit: this.domain.modifiedRiIdentRec.riRecord.businessUnit
+            };
+            openRiAuditTrailModal(params);
+        }
+    }
 }
 
 export default ReceivingInspectionIdentificationController;

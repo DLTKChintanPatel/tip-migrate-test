@@ -1,4 +1,4 @@
-// LINT_TAG FA6A0463C8AFB9DDDBF7700C8D814E4B8AC854837CA87EF1D3C61D65FED720F5
+// LINT_TAG 881EE646CDEF09EE14517A5A4C9EB4BB65CFE8DD701D24FAC80A1B2C1CAA5A4C
 'use strict';
 import $log from 'hlog';
 import configurationInterface from '../configurationInterface.controller';
@@ -23,7 +23,7 @@ class scheduleController extends configurationInterface {
         if($stateParams) {
             this.queryData = $stateParams.agentData;
             console.log(JSON.stringify(this.queryData));
-            if ((this.queryData) && (this.queryData.interfaceAgentOptionsData)) {
+            if ((this.queryData) && (this.queryData.agentOptions) && (this.queryData.agentOptions.interfaceAgentOptionsData)) {
                 this.interfaceAgentOptionsData = this.queryData.agentOptions.interfaceAgentOptionsData;
             }
         }
