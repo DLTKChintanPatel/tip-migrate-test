@@ -1,4 +1,4 @@
-// LINT_TAG F5CFF73232E50609CC8E024427F40E22D8909DF546ABFA121E9972011C5AAA13
+// LINT_TAG 20B9A2F142EF093B9C259E04B7E4E58AB3F3B29B75AFA3EE352CE762094A7201
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -10,6 +10,7 @@ import com.tiptech.tipqadatamodel.domain.GHostTrans;
 import com.tiptech.tipqadatamodel.domain.GHostTransDisp;
 import com.tiptech.tipqadatamodel.domain.GSerialAssign;
 import com.tiptech.tipqadatamodel.domain.GWorkOrderOperationSteps;
+import com.tiptech.tipqadatamodel.domain.GWorkOrders;
 import com.tiptech.tipqadatamodel.domain.SfeWitnessTrans;
 import com.tiptech.tipqadatamodel.domain.SnSpecInstructions;
 import com.tiptech.tipqadatamodel.domain.SnTransCurr;
@@ -72,6 +73,9 @@ public class ShopFloorDAO extends BaseDAO {
 
     @Autowired
     private ProjectAccess projectAccess;
+    
+    @Autowired
+    private WorkOrderDAO workOrderDao;
     
     @Autowired
     private WorkOrderOperationStepsDAO workOrderOperationStepsDao;
@@ -1310,15 +1314,16 @@ public class ShopFloorDAO extends BaseDAO {
         return predicates;
     }
     
-    public void mrbUpload(UpdateWorkOrderOperationStepsRequestDTO operationStep, String masterBusinessUnit) throws Exception {
+    public void mrbUpload(UpdateWorkOrderOperationStepsRequestDTO operationStep, String masterBusinessUnit, List<String> serialNums) throws Exception {
         if(Objects.isNull(operationStep.getWorkOrder()) || operationStep.getWorkOrder().isEmpty()) {
             return;
         }
-        this.updateGHostTrans(operationStep);
+        this.updateGHostTrans(operationStep, serialNums);
 //        updateGHostTransDisp(aNonconformance, transId, masterBusinessUnit);
     }
     
-    private void updateGHostTrans(UpdateWorkOrderOperationStepsRequestDTO operationStepsReq) throws SQLException, Exception {
+    private void updateGHostTrans(UpdateWorkOrderOperationStepsRequestDTO operationStepsReq, List<String> serialNums) throws SQLException, Exception {
+        GWorkOrders workOrder = workOrderDao.getGWorkOrder(operationStepsReq.getWorkOrder(), operationStepsReq.getBusinessUnit());
         GWorkOrderOperationSteps steps = workOrderOperationStepsDao.getWOOperationStepsRecord(operationStepsReq.getWorkOrder(), operationStepsReq.getRouteRev(), operationStepsReq.getOperationCode(), operationStepsReq.getStepOrder(), operationStepsReq.getStepOrderSub(), operationStepsReq.getBusinessUnit());
         GHostTrans gHostTrans = new GHostTrans();
         gHostTrans.setModuleCode("SFE");
@@ -1334,19 +1339,23 @@ public class ShopFloorDAO extends BaseDAO {
         String opControlOsp = "F";
 
         if(!Objects.isNull(steps)) {
-            if(!Objects.isNull(steps.getHostOrganization()) && !steps.getHostOrganization().isEmpty()) {
+            if(!isNullorEmpty(workOrder.getHostOrganization())) {
+                hostOrg = workOrder.getHostOrganization();
+            }
+            //If operation work order doesn't have host organization then get it from step 
+            if(isNullorEmpty(hostOrg) && !isNullorEmpty(steps.getHostOrganization())) {
                 hostOrg = steps.getHostOrganization();
             }
-
-            if(!Objects.isNull(steps.getOpControlInspection()) && !steps.getOpControlInspection().isEmpty()) {
+                        
+            if(!isNullorEmpty(steps.getOpControlInspection())) {
                 opControlInspection = steps.getOpControlInspection();
             }
 
-            if(!Objects.isNull(steps.getOpControlManufacturing()) && !steps.getOpControlManufacturing().isEmpty()) {
+            if(!isNullorEmpty(steps.getOpControlManufacturing())) {
                 opControlManufacturing = steps.getOpControlManufacturing();
             }
 
-            if(!Objects.isNull(steps.getOpControlOsp()) && !steps.getOpControlOsp().isEmpty()) {
+            if(!isNullorEmpty(steps.getOpControlOsp())) {
                 opControlOsp = steps.getOpControlOsp();
             }
         }
@@ -1359,15 +1368,15 @@ public class ShopFloorDAO extends BaseDAO {
         gHostTrans.setStepOrder(steps.getStepOrder());
         gHostTrans.setStepOrderSub(steps.getStepOrderSub());
         gHostTrans.setHoldStatus("F");
-        gHostTrans.setQtyAccepted(steps.getQtyMfg());
+        gHostTrans.setQtyAccepted(new BigDecimal(operationStepsReq.getDateCodeQuantity()));
         gHostTrans.setQtyRejected(BigDecimal.ZERO);
-        gHostTrans.setQtyScrap(steps.getQtyScrap());
+        gHostTrans.setQtyScrap(BigDecimal.ZERO);
         gHostTrans.setQtyDestroyed(BigDecimal.ZERO);
-        gHostTrans.setQtyMrb(steps.getQtyNcr());
+        gHostTrans.setQtyMrb(BigDecimal.ZERO);
         
         long gHostTransPk = inspectionDao.saveGHostTrans(gHostTrans);
         if(gHostTransPk != 0) {
-            List<GSerialAssign> woSerials = gSerialAssignDao.getGSerialAssignRecords(operationStepsReq.getWorkOrder(), operationStepsReq.getBusinessUnit());
+            List<GSerialAssign> woSerials = gSerialAssignDao.getGSerialAssignRecords(operationStepsReq.getWorkOrder(), operationStepsReq.getBusinessUnit(), serialNums);
             for (GSerialAssign serialDTO : woSerials) {
                 GHostTransDisp gHostTransDisp = new GHostTransDisp();
                 logger.log(Level.DEBUG, "set gHostTransDisp data");

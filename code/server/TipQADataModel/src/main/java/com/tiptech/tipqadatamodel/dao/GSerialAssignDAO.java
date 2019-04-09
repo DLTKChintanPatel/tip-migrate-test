@@ -1,4 +1,4 @@
-// LINT_TAG E12042C5C618039B99506BC5C564CE4B9B543108BA45BB355D9D638D826BDE02
+// LINT_TAG 1727942A104947E95C87DEFFD019A399A43E1F62FF81562A67C52C7FD2B009C6
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -8,7 +8,6 @@ package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GSerialAssign;
 import com.tiptech.tipqadatamodel.domain.GSerialAssignAudit;
-import com.tiptech.tipqadatamodel.domain.SnSpecInstructions;
 import com.tiptech.tipqadatamodel.domain.SnTransCurr;
 import com.tiptech.tipqadatamodel.domain.SnTransHist;
 import com.tiptech.tipqadatamodel.dto.AssignedSerialNumberForWorkOrderDTO;
@@ -169,6 +168,20 @@ public class GSerialAssignDAO {
         cr.add(Restrictions.eq("businessUnit", businessUnit));
         cr.add(Restrictions.eq("workOrder", workOrder));
         List<GSerialAssign> records = (List<GSerialAssign>) cr.list();
+        gSerialAssignSort(records);
+        
+        return records;
+    }
+    
+    public List<GSerialAssign> getGSerialAssignRecords(String workOrder, String businessUnit, List<String> serialNums){
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(GSerialAssign.class);
+        cr.add(Restrictions.eq("businessUnit", businessUnit));
+        cr.add(Restrictions.eq("workOrder", workOrder));
+        if(serialNums != null && !serialNums.isEmpty()) {
+            cr.add(Restrictions.in("serialnum", serialNums));
+        }
+        List<GSerialAssign> records = cr.list();
         gSerialAssignSort(records);
         
         return records;
