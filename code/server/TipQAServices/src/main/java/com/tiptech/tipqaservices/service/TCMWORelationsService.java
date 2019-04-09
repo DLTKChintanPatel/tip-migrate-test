@@ -119,7 +119,7 @@ public class TCMWORelationsService {
 
                 patch.stream()
                         .filter(it -> "U".equals(it.getMeta().getIntent()))
-                        .map(this::fetchId)
+                        .map(this::fetchIdFromTarget)
                         .map(this::mapToEntity)
                         .forEach(relationDAO::updateRelation);
 
@@ -152,6 +152,16 @@ public class TCMWORelationsService {
     }
 
     private TCMWOPatchRequestDTO fetchId(TCMWOPatchRequestDTO c) {
+        TCMWORelation e = relationDAO.getRelation(c.getParentName(), c.getChildName(), "A".equals(c.getActive()), getBusinessUnits());
+        if (Objects.isNull(e)) {
+            throw new ResourceNotFound("The target relation does not exist");
+        }
+
+        c.setId(e.getId());
+        return c;
+    }
+
+    private TCMWOPatchRequestDTO fetchIdFromTarget(TCMWOPatchRequestDTO c) {
         TCMWORelation e = relationDAO.getRelation(c.getParentName(), c.getMeta().getTarget(), "A".equals(c.getActive()), getBusinessUnits());
         if (Objects.isNull(e)) {
             throw new ResourceNotFound("The target relation does not exist");

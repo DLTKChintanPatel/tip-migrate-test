@@ -94,7 +94,7 @@ public class TCMWORelationController {
     public ResponseEntity patchRelations(@RequestBody List<TCMWOPatchRequestDTO> request) {
         try {
             service.patchRelations(request);
-            return ResponseEntity.status(200).body(null);
+            return ResponseEntity.status(200).body(new ResponseDTO<>());
         } catch (Error e) {
             logger.error(e.getMessage(), e);
             return ResponseEntity.status(200)
