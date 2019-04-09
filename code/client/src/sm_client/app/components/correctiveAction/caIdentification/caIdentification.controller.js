@@ -1,4 +1,4 @@
-// LINT_TAG 828EBB58CB3EBD80B6F798B8EAD5F6725A21ABF7362A275FBA529557180D38F3
+// LINT_TAG 3B319DCE94002C38A63B8CF63FE1C2EC0CDB600BBEA69E35AE8ECC6315C469E6
 'use strict';
 import $log from 'hlog';
 import CorrectiveActionController from '../correctiveAction.controller';
@@ -1575,6 +1575,10 @@ class CaIdentificationController extends CorrectiveActionController {
                                         this.domain.setCaRecord(this.caRecord);
                                     }
                                     this.saveCustomElementsData();
+
+                                    if (coRecordParams.isCaCreating) {
+                                        this.$state.go('app.correctiveaction.cadiscrepancy');
+                                    }
                                     // this.drawRedBorders();
                                 }
                             }

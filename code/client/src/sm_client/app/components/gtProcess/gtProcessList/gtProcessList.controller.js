@@ -1,4 +1,4 @@
-// LINT_TAG 3006E70ECE725F0CBDD2C14984F4F7698D4087BFF0E9FBC06F350F9BC17E61AD
+// LINT_TAG C147085EF5C04AAF25D5479C8EFE7A0393862AF803F55717A4A88562D5FCCF08
 'use strict';
 import $log from 'hlog';
 import GtProcessController from '../gtProcess.controller';
@@ -284,7 +284,7 @@ class GtProcessListController extends GtProcessController {
             if ( e.key ) {
                 self.domain.gtSelectRow = e.key;
                 //self.navigateToTab();
-                this.$scope.$parent.vm.userSelectedGtRow();
+                //this.$scope.$parent.vm.userSelectedGtRow();
             }
             self.listGridSelect(e.data, true);
         };
@@ -332,8 +332,8 @@ class GtProcessListController extends GtProcessController {
         $log.info('listGridSelect', rowData);
         if (rowData) {
             self = this;
-            this.domain.currentGtRecordIndex = this.domain.currentGridResults.indexOf(rowData);
-            this.domain.gtSelectRow = this.domain.currentGridResults[this.domain.currentGtRecordIndex];
+            this.domain.currentGtRecordIndex = this.domain.gtProcessListGridData.indexOf(rowData);
+            this.domain.gtSelectRow = this.domain.gtProcessListGridData[this.domain.currentGtRecordIndex];
             // self.domain.setSelectedListRow(rowData);
             self.changeSelectedRow();
             // self.domain.setNcType({});
@@ -347,6 +347,7 @@ class GtProcessListController extends GtProcessController {
                 .then(data => {
                     if (!data.message || data.messageType === 'INFO') {
                         self.domain.selectedGtProcessData = data.data;
+                        self.domain.toolCriteria = data.data.toolCriteria;
                         // super.setHeaderInfo(data.data.ncRecord, this.parentScope);
                         if(navigateToPage){
                             //self.navigateToIdentification();

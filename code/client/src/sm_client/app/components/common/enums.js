@@ -1,4 +1,4 @@
-// LINT_TAG 6E8674A6F13D852051DFBED690C1A3AF8DCCB8F5B438F4A21AA54372CEBD3296
+// LINT_TAG A8A325B636AADA1ABCEF877535DC60B580C67E2F569239CAE87D4277E6482530
 'use strict';
 
 class Enums {
@@ -994,6 +994,9 @@ class Enums {
         this.FAILED_CRITERIA_LIST_GRID_CONTAINER = "failedCriteriaListGridContainer";
         this.FAILED_CRITERIA_GENERIC_NAME = "failedCriteriaGenericName";
 
+        // RI Identification Delivery Date Detail
+        this.RI_IDENT_DELIVERY_DATE_DETAIL_GRID_CONTAINER = "RIIdentDeliveryDateDetailGridContainer";
+
         // RI Identification Audit constants
         this.RI_IDENT_AUDIT_GRID_CONTAINER = "riIdentAuditGridContainer";
         this.RI_IDENT_AUDIT_GENERIC_NAME = "riIdentAuditGenericName";
@@ -1006,6 +1009,11 @@ class Enums {
         this.AGENT_LOG_GRID_CONTAINER = "agentLogGridContainer";
         this.AGENT_LOG_GRID_GENERIC_NAME = "agentLogGridGenericName";
 
+        // Sample method for sample size relation constants
+        this.SAMPLE_METHOD_FOR_SAMPLE_SIZE_RELATION_LIST_GRID_CONTAINER = "sampleMethodForSampleSizeRelationListGridContainer";
+        this.SAMPLE_METHOD_FOR_SAMPLE_SIZE_RELATION_LIST_GENERIC_NAME = "sampleMethodForSampleSizeRelationListGenericName";
+        this.SAMPLE_METHOD_TO_SAMPLE_SIZE_RELATION_LIST_GRID_CONTAINER = "sampleMethodToSampleSizeRelationListGridContainer";
+        this.SAMPLE_METHOD_TO_SAMPLE_SIZE_RELATION_LIST_GENERIC_NAME = "sampleMethodToSampleSizeRelationListGenericName";
     }
 }
 
