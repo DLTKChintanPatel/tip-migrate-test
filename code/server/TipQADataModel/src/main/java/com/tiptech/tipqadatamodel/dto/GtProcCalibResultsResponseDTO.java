@@ -8,11 +8,13 @@ package com.tiptech.tipqadatamodel.dto;
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
 import com.tiptech.tipqadatamodel.domain.GtMaster;
+import com.tiptech.tipqadatamodel.domain.GtStatus;
 import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
 import com.tiptech.tipqadatamodel.util.JsonDateDetailedDeserializer;
 import com.tiptech.tipqadatamodel.util.JsonDateDetailedSerializer;
 import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
 import java.util.Date;
+import java.util.List;
 
 /**
  *
@@ -59,6 +61,7 @@ public class GtProcCalibResultsResponseDTO extends BaseDTO{
     private String locationCode;
     
     private GtMaster gtMasterRec;
+    private List<GtStatus> statusList;
 
     public GtProcCalibResultsResponseDTO() {
     }
@@ -319,6 +322,14 @@ public class GtProcCalibResultsResponseDTO extends BaseDTO{
 
     public void setGtMasterRec(GtMaster gtMasterRec) {
         this.gtMasterRec = gtMasterRec;
+    }
+
+    public List<GtStatus> getStatusList() {
+        return statusList;
+    }
+
+    public void setStatusList(List<GtStatus> statusList) {
+        this.statusList = statusList;
     }
 
 
