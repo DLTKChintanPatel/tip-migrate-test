@@ -1,4 +1,4 @@
-// LINT_TAG 4A1B121EA0BDFB71E50945B30C458B753EB4C115EF8D69C2FE57D0E0C65B7D43
+// LINT_TAG 60F0903AE5F06F18312DE892B2A866BBE22D79F0654AAEB6743AD4693B165694
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -72,6 +72,20 @@ public class GtPreventMaintenanceDAO {
         
         List<GtPreventMaintenance> list = session.createQuery(criteria).getResultList();
         
+        return list;
+    }
+    
+    public List<GtPreventMaintenance> getGtPreventMaintenance(String businessUnit, String toolNum, List<String> intervalType) {
+        Session session = sessionFactory.getCurrentSession();
+        return getGtPreventMaintenance(session, businessUnit, toolNum, intervalType);
+    }
+    
+    public List<GtPreventMaintenance> getGtPreventMaintenance(Session session, String businessUnit, String toolNum, List<String> intervalType) {
+        Criteria cr = session.createCriteria(GtPreventMaintenance.class);
+        cr.add(Restrictions.eq("businessUnit", businessUnit));
+        cr.add(Restrictions.eq("toolNum", toolNum));
+        cr.add(Restrictions.in("intervalType", intervalType));
+        List <GtPreventMaintenance> list = cr.list();
         return list;
     }
 

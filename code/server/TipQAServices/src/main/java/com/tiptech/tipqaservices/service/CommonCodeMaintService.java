@@ -1,4 +1,4 @@
-// LINT_TAG 5B87EB20B429544E77A7564252DA533FB471A5C18789CFDA92831C443DCC9F93
+// LINT_TAG 36D2C5AFFAFD300908A37B5F2C9BC75B15ED2D49C1E3B4B229E7EAB91CAB1EC8
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -3404,7 +3404,7 @@ public class CommonCodeMaintService {
     public GtProcessResponseDTO gtProcessData(GtProcessRequestDTO req) throws Throwable {
         GtProcessResponseDTO response = new GtProcessResponseDTO();
         List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit());
-       
+        response = gtMasterDAO.getGtProcess(req.getBusinessUnit(),businessUnits, req.getGtype());
         //get existing tool criteria
         response.setToolCriteria(transformToolCriteriaResults(businessUnits, req.getGtsn()));
         
