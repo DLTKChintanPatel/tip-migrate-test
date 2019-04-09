@@ -16,8 +16,10 @@ import javax.persistence.criteria.CriteriaBuilder;
 import javax.persistence.criteria.CriteriaQuery;
 import javax.persistence.criteria.Root;
 import java.util.List;
+import java.util.Objects;
 
 @Repository
+@Transactional
 @SuppressWarnings("SpringJavaInjectionPointsAutowiringInspection")
 public class TCMWORelationDAO {
     private static final Logger logger = LogManager.getLogger(TCMWORelationDAO.class);
@@ -29,11 +31,7 @@ public class TCMWORelationDAO {
     }
 
     Session getSession() {
-        try {
-            return factory.getCurrentSession();
-        } catch (HibernateException e) {
-            return factory.openSession();
-        }
+        return factory.getCurrentSession();
     }
 
     CriteriaBuilder getCriteriaBuilder() {
@@ -120,13 +118,11 @@ public class TCMWORelationDAO {
         return getSingleOrNull(q);
     }
 
-    @Transactional
     public TCMWORelation createRelation(TCMWORelation e) {
         getSession().save(e);
         return e;
     }
 
-    @Transactional
     public TCMWORelation updateRelation(TCMWORelation e) {
         getSession().update(e);
         return e;

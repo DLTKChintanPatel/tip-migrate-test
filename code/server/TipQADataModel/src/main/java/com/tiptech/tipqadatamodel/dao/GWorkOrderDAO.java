@@ -27,12 +27,7 @@ public class GWorkOrderDAO {
     }
 
     public Session getSession() {
-        Session s = factory.getCurrentSession();
-        if (!s.isConnected()) {
-            return factory.openSession();
-        }
-
-        return s;
+        return factory.getCurrentSession();
     }
 
     public CriteriaBuilder getCriteriaBuilder() {

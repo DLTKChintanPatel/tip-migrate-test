@@ -13,16 +13,8 @@
         <property name="businessUnit" type="string">
             <column name="BUSINESS_UNIT" length="3" not-null="true"/>
         </property>
-        <property name="parentId" type="long">
-            <column name="P_ID" not-null="true" precision="10" scale="0">
-            </column>
-        </property>
         <property name="parentName" type="string">
             <column name="P_NAME" not-null="true">
-            </column>
-        </property>
-        <property name="childId" type="long">
-            <column name="C_ID" not-null="true" precision="10" scale="0">
             </column>
         </property>
         <property name="childName" type="string">

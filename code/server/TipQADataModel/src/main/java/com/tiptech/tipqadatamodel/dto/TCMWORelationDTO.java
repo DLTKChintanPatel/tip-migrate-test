@@ -16,31 +16,26 @@ import java.math.BigDecimal;
 @NoArgsConstructor
 public class TCMWORelationDTO extends TCMWORelationChildDTO {
     private long id;
-    @JsonIgnore
-    private long parentId;
     @JsonProperty(value = "parentWorkOrder")
     private String parentName;
 
     public TCMWORelationDTO(TCMWORelation e) {
         setId(e.getId());
-        setParentId(e.getParentId());
         setParentName(e.getParentName());
-        setChildId(e.getChildId());
         setChildName(e.getChildName());
         setPartNumber(e.getPartNumber());
         setDescription(e.getDescription());
         setQuantity(new BigDecimal(e.getQuantity()));
         setScheduledDate(e.getScheduledDate());
         setReleaseDate(e.getReleaseDate());
+        setActive(e.isActive()? "A": "I");
     }
 
     public void setParent(GWorkOrders parent) {
-        setParentId(parent.getGWorkOrdersPk());
         setParentName(parent.getWorkOrder());
     }
 
     public void setChild(GWorkOrdersWithPartDescription child) {
-        setChildId(child.getGWorkOrdersPk());
         setChildName(child.getWorkOrder());
         setPartNumber(child.getPartNumber());
         setDescription(child.getPartDescription());

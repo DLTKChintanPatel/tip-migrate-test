@@ -14,8 +14,6 @@ import java.util.Date;
 @Setter
 @NoArgsConstructor
 public class TCMWORelationChildDTO {
-    @JsonIgnore
-    private long childId;
     @JsonProperty(value = "childWorkOrder")
     private String childName;
     @JsonProperty(value = "partNumber")
@@ -32,7 +30,6 @@ public class TCMWORelationChildDTO {
     private String active;
 
     public TCMWORelationChildDTO(GWorkOrdersWithPartDescription workOrder) {
-        setChildId(workOrder.getGWorkOrdersPk());
         setChildName(workOrder.getWorkOrder());
         setPartNumber(workOrder.getPartNumber());
         setDescription(workOrder.getPartDescription());
