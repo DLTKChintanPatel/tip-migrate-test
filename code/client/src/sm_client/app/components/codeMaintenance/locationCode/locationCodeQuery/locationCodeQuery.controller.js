@@ -38,7 +38,14 @@ class LocationCodeQueryController extends LocationCodeController {
             rStatus: this.domain.active == true ? "A" : "I",
             businessUnit: this.userData.businessUnit,
         };
-        this.listLocationCodes( params )
+
+        if (this.domain.queryData.appliesToIm === true) {
+            params.appliesToIm = 'T';
+        } else if (this.domain.queryData.appliesToIm === false) {
+            params.appliesToIm = 'F';
+        }
+
+        this.listLocationCodes(params)
             .then( data => {
                 $log.info( 'listLocationCodes: ', data );
                 if ( data.message ) {

@@ -341,7 +341,7 @@ class inventoryController extends InventoryMasterController {
                         if(data.data.valid === false) {
                             if(self.domain.imSetup.toolNumValidate === 'V') {
                                 let warningMessage = this.vari[0].PO_VALIDATION_MESSAGE;
-                                resolve({warningMessage: warningMessage, data: false, focusElement: '#poNumberInput'})   
+                                resolve({warningMessage: warningMessage, data: false, focusElement: '#toolNumInput'})   
                             } else {
                                 let warningMessage = this.vari[0].TOOL_NUM_INVALID_DO_YOU_WANT_TO_CONTINUE;
                                 self.messageDialogBoxService.show(warningMessage, self.enums.MESSAGE_DIALOG_BOX.YESNO)

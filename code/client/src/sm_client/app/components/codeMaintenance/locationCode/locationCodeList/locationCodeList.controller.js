@@ -150,6 +150,11 @@ class LocationCodeListController extends LocationCodeController {
             },
             {
                 alignment: 'center',
+                dataField: 'appliesToIm',
+                caption: lang.APPLIES_TO_IM
+            },
+            {
+                alignment: 'center',
                 dataField: 'businessUnit',
                 caption: lang.BUSINESS_UNIT
             },
