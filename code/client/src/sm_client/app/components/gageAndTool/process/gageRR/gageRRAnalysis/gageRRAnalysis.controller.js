@@ -1,4 +1,4 @@
-// LINT_TAG 27C57731AA38CC902BE0F6916246E771919DFA43BAA9C76F75CD567DD791240D
+// LINT_TAG 8CB6B80CA7E6CCB38323D40A9DD7B12820E941764C30AE464F23AB788295FF29
 'use strict';
 import $log from 'hlog';
 import GageRRController from '../gageRR.controller';
@@ -9,6 +9,7 @@ class GageRRAnalysisController extends GageRRController {
         this.scope = $scope;
         this.location = $location;
         this.fromState = $stateParams.fromState;
+        this.gageRRAnalysisService = gageRRAnalysisService;
     }
 
     cleanup(eventType, event) {
@@ -18,7 +19,7 @@ class GageRRAnalysisController extends GageRRController {
             case "stateChange":
                 super.cleanup();
                 $log.info("goingtostate=", super.getGoingToState());
-                if (this.domain.dataChanged && !super.getGoingToState().includes("gagerr")) {
+                if (this.domain.dataChanged && !super.getGoingToState().includes("gagerranalysis")) {
                     event.preventDefault();
                     let warningMessage = this.vari[0].SAVE_DATA_WARNING;
                     this.dialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);

@@ -1,4 +1,4 @@
-// LINT_TAG E99AFC4AE67B0460C2AC7C18A00F82588A9B654A340122BCDDF423F427A8DD16
+// LINT_TAG 433ECAC9729A97D50DC5C92C40B54B3155D0DF75A3968E2E1D621AF48C1A48D0
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -7064,6 +7064,10 @@ class DataService {
 
     getGageRrQueryResult(params){
         return this.doPut('/gt/getGageRrAnalysisQueryResult', params);
+    }
+
+    getGageRrDetailsResults(params){
+        return this.doPut('gt/getGageRrDetailsResults', params);
     }
 
     getRiRecordAuditList(params) {

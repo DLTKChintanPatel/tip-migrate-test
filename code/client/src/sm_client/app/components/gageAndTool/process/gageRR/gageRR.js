@@ -1,16 +1,17 @@
-// LINT_TAG 6C339CC710645E59BA2794A6883051D161038CF192A3EF06B473B637C67FDF48
+// LINT_TAG 33A1CBE7EED849CA482D25176179CCC2700AD73BDA7EBE8334D37CA6D8110C92
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
 import 'angular-ui-router';
 import 'angular-sanitize';
-import gageRRComponent from './gageRR.component.js';
-import gageRRDomain from './gageRR.domain.js';
-import gageRRService from './gageRR.svc.js';
+import gageRRComponent from './gageRR.component';
+import gageRRDomain from './gageRR.domain';
+import gageRRService from './gageRR.svc';
 import 'angular-ui-sortable';
-import gageRRQuery from './gageRRQuery/gageRRQuery.js';
-import gageRRList from './gageRRList/gageRRList.js';
-// import gageRRBody from './gageRRBody/gageRRBody.js';
+import gageRRQuery from './gageRRQuery/gageRRQuery';
+import gageRRList from './gageRRList/gageRRList';
+import gageRRAnalysis from './gageRRAnalysis/gageRRAnalysis';
+//
 import partNumberFindForm from '../../../common/partNumberFindForm/partNumberFindForm';
 import customerFindForm from '../../../common/customerFindForm/customerFindForm';
 import assetNumberFindForm from '../../../common/assetNumberFindForm/assetNumberFindForm';
@@ -22,9 +23,9 @@ let gageRR = angular.module( 'app.gagerr', [
     'ui.bootstrap',
     gageRRQuery.name,
     gageRRList.name,
+    'gageRRAnalysis',
     'partnumberfindform', 'customerfindform','assetnumberfindform',
     'assetfamilyfindform'
-    // gageRRBody.name,
 ] )
     .config( ( $stateProvider, $urlRouterProvider )=>{
         $urlRouterProvider.otherwise( '/' );

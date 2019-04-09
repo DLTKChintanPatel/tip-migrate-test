@@ -1,4 +1,4 @@
-// LINT_TAG 2B2FCB5B99DC4B13B79B913C7D5E88186E57256D10A84116F2BF83C88A698D64
+// LINT_TAG E9BC19BB7429C1FCB7F6F0EBBD1A49FBDD9BDA391B9BEA45D158DA74B1843D44
 'use strict';
 import $log from 'hlog';
 import GageRRController from '../gageRR.controller';
@@ -161,12 +161,13 @@ class GageRRListController extends GageRRController {
             // self.domain.clear();
         };
         gridConfig.onRowClick = ( e ) => {
+                this.domain.currentGageRRRecordIndex = this.domain.currentGridResults.indexOf( e.data );
+                this.domain.selectedListRow = this.domain.currentGridResults[this.domain.currentGageRRRecordIndex];
+                this.domain.originalRecord = angular.copy(this.domain.selectedListRow);
+                    
                 if (gridDoubleClick(e)) {
                     this.navigateToDetailPage();
                 } else {
-                    this.domain.currentGageRRRecordIndex = this.domain.currentGridResults.indexOf( e.data );
-                    this.domain.selectedListRow = this.domain.currentGridResults[this.domain.currentGageRRRecordIndex];
-                    this.domain.originalRecord = angular.copy(this.domain.selectedListRow);
                     this.changeSelectedRow()
                 }
 
@@ -204,7 +205,7 @@ class GageRRListController extends GageRRController {
     }
     
     navigateToDetailPage(){
-        // this.$state.go( 'app.gagerr' ); 
+        this.$state.go( 'app.gagerr.gagerranalysis.gagerrappraiser' ); 
     }
 
     cleanup ( eventType, event ) {

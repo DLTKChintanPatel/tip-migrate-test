@@ -1,16 +1,20 @@
-// LINT_TAG 75F170DC47A2F724776AC710125B5C1E61D0A8480CD3C356CDBF8CFFC81C01E8
+// LINT_TAG 953DCE8C843B5644022827A2239E21F87F56DC84C8973EAE27C4DFE7CF4BE1C6
 'use strict';
 
-class GageRRAppraiserService {
+class gageRRAppraiserService {
     constructor ( dataService ) {
         this.dataService = dataService;
     }
 
+    getGageRrDetailsResults(request) {
+        return this.dataService.getGageRrDetailsResults(request).then(result => result.data); 
+    }
+
     static factory ( dataService ) {
         // http://www.sitepoint.com/writing-angularjs-apps-using-es6/
-        return new GageRRAppraiserService( dataService );
+        return new gageRRAppraiserService( dataService );
     }
 }
 
-GageRRAppraiserService.factory.$inject = [ 'dataService' ];
-export default GageRRAppraiserService;
+gageRRAppraiserService.factory.$inject = [ 'dataService' ];
+export default gageRRAppraiserService;

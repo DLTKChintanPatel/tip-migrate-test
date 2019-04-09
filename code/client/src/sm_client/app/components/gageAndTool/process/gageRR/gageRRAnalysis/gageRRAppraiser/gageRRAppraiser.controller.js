@@ -1,7 +1,9 @@
-// LINT_TAG 6767A686F53806FD3A225A1A7204A3662020157667E3A6416334498939FC2676
+// LINT_TAG 7FD24B573AB87ACEA417071E32B1A0297932F5448F03E11A1ACD931485D5D4A9
 'use strict';
 import $log from 'hlog';
-import GageRRController from '../gageRR.controller';
+import GageRRController from '../../gageRR.controller';
+import { openLoginIdFindForm } from '../../../../../common/loginIdFindForm/loginIdFindForm.controller';
+import { openPartNumberFindForm } from '../../../../../common/partNumberFindForm/partNumberFindForm.controller';
 
 class GageRRAppraiserController extends GageRRController {
     constructor(gageRRAppraiserService, dataService, $state, gagerrdomain, $stateParams, $q, $scope, $location, $timeout, messageDialogBoxService) {
@@ -9,6 +11,34 @@ class GageRRAppraiserController extends GageRRController {
         this.scope = $scope;
         this.location = $location;
         this.fromState = $stateParams.fromState;
+        this.gageRRAppraiserService = gageRRAppraiserService;
+
+        if(this.domain.selectedListRow) {
+            this.loadDetails();
+        }
+
+        let self = this;
+
+        $scope.$on('RECORD_CHANGED_OR_SAVED_OR_CANCELED', function(event,arg){
+            self.changeSelectedRow();
+         });
+    }
+
+    loadDetails() {
+        let params = {};
+        params.businessUnit = this.domain.selectedListRow.businessUnit;
+        params.gtrrsn = this.domain.selectedListRow.gtrrsn;
+        let self = this;
+        this.gageRRAppraiserService.getGageRrDetailsResults(params).then( data => {
+            $log.info("getGageRrDetailsResults", data);
+            if(data.message) {
+                let warningMessage = self.getVariMessage(data.message);
+                self.dialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+            } else {
+                self.domain.details = data.details;
+                self.domain.origDetails = angular.copy(self.domain.details);
+            }
+        });
     }
 
     cleanup(eventType, event) {
@@ -35,6 +65,31 @@ class GageRRAppraiserController extends GageRRController {
                 break;
         }
         return doLogout;
+    }
+
+    openLoginFind(idx) {
+        this.idx = idx;
+        angular.element("#loginIdQuery").modal("show");
+        openLoginIdFindForm(this, false);
+    }
+
+    loginIdFindFormGridClickOK(selectedRowData){
+        angular.element("#loginIdQuery").modal("hide");
+        if(selectedRowData && selectedRowData[0].loginId){
+            this.domain.details[this.idx].loginid = selectedRowData[0].loginId;
+        }
+    }
+
+    openPartFind(idx) {
+        this.idx = idx;
+        openPartNumberFindForm(this, true);
+    }
+
+    partNumberFindFormGridClickOK ( row ) {
+        angular.element( '#partNumberQuery' ).modal( 'hide' );
+        if(row && row[0].partNumber){
+            this.domain.headerData.partNumber = row[0].partNumber;
+        }
     }
 
 }

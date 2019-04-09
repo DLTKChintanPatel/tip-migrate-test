@@ -1,11 +1,11 @@
-// LINT_TAG E7350353A0C24EDDBB9D8D4910374002E5BAC7E75A90A007DB1DC595D28C112C
+// LINT_TAG 116219C1313743FBCB21F4E2DD416144E90DE819BD4DF527AEEAAD9E7AEFEBC
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
 import 'angular-ui-router';
 import 'angular-sanitize';
-import gageRRChartComponent from './gageRRChart.component.js';
-import gageRRChartService from './gageRRChart.svc.js';
+import gageRRChartComponent from './gageRRChart.component';
+import gageRRChartService from './gageRRChart.svc';
 import 'angular-ui-sortable';
 
 let gageRRChart = angular.module( 'gageRRChart', [
@@ -23,5 +23,5 @@ let gageRRChart = angular.module( 'gageRRChart', [
             } );
     } )
     .directive( 'gagerrchart', gageRRChartComponent )
-    .factory( 'gagerrchartservice', gageRRChartService.factory );
+    .factory( 'gageRRChartService', gageRRChartService.factory );
 export default gageRRChart;
