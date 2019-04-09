@@ -5916,6 +5916,10 @@ class DataService {
     getgtMasterTestStation(params) {
         return this.doPut("gt/getGtTstStation", params);
     }
+    getgtProcessData(params) {
+        return this.doPut("gt/gtProcessData", params);
+    }
+    
     listTransactionOut(params) {
         return this.doPut("cm/getOutTransactions", params);
     }
