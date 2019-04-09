@@ -1,4 +1,4 @@
-// LINT_TAG D09144245E434EA022638BAF376A732CE3389A7374038E840FB8DDD7514B0FA2
+// LINT_TAG 26C9B55B0A261DBC9D8709F228E994E306BE027B37CD813967CE28D1BF2A55F6
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -18,8 +18,8 @@ class GtProcessController extends ComponentController {
         this.userData = this.dataService.getUser().getUserData();
         $log.info("userData: ", this.userData);
         this.calibrationTypeList = [
-            { "id": 'I', "name": lang.INSPECTION_CALIBRATION },
-            { "id": 'N', "name": lang.NEW_ARTICLE },
+            { "id": 'I', "name": this.vari[0].INSPECTION_CALIBRATION },
+            { "id": 'N', "name": this.vari[0].NEW_ARTICLE },
         ]
 
         this.activate();
@@ -54,6 +54,8 @@ class GtProcessController extends ComponentController {
     initiate() {
         this.assetNumber = this.domain.gtSelectRow.toolNum;
         this.dynamicPrefixType = this.calibrationTypeList.find(x => x.id === 'I');
+        this.initModalLabel = this.vari[0].SET_DYNAMIC_PARAMETERS.replace( "%1%", this.domain.gtType.calScreenDesc? this.domain.gtType.calScreenDesc : "" );
+        this.typeLabel = (this.domain.gtType.calScreenDesc? this.domain.gtType.calScreenDesc + " " : "") + this.vari[0].TYPE;
         angular.element('#initModal').modal('show');
     }
 
