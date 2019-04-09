@@ -1,4 +1,4 @@
-// LINT_TAG FF78E28E81AEB15059F25314BAA7B594BCFD1F71EC17CC3BFE09C8F935E9E008
+// LINT_TAG 7A50F869223AD651D61CEDCF2F8CFEE0BFFE295D5A1E43645D8E9B2115AEE284
 'use strict';
 import $log from 'hlog';
 import ViewTransactionsController from '../viewTransactions.controller'
@@ -13,51 +13,37 @@ class ViewTransactionsListController extends ViewTransactionsController {
         this.$state = $state;
         this.fromState = $stateParams.fromState;
         this.viewTransactionsListService = viewTransactionsListService;
-        this.parentScope = $scope.$parent.$parent.vm;
         this.domain = viewtransactionsdomain;
-
-        this.gridListContainer = 'gridListContainer';
-        this.gridListGenericName = 'viewTransactionsGridList';
+        let self = this;
+        this.domain.clear();
+        this.gridListContainer = this.enums.VIEW_TRANSACTIONS_GRID_LIST_CONTAINER;
+        this.gridListGenericName = this.enums.VIEW_TRANSACTIONS_GRID_LIST_GENERIC_NAME;
         this.gridListConfig = this.getListGridConfigs(this);
 
         this.queryArg = {
-            "queryType": 'TCM',
+            "queryType": 'TCM_VIEW_TRANS',
             "accessName": '',
             "useDefault": true,
             "loadFunction": this.queryData,
-            "autoLoad": this.autoLoad,
+            "autoLoad": false,
             "ctx": this,
             "addCol": this.domain.addCol,
         };
 
 
-        
-        this.viewTransactionsListGridData = []
-        if(this.domain.originalGridData) {
-            this.viewTransactionsListGridData = this.domain.originalGridData;
-            this.queryArg.autoLoad = false;
-        } else if(this.domain.lastQuery) {
-            this.queryData(this.domain.lastQuery);
-        }
-
-        let self = this;
-
         $scope.$on('SEND_QB_PREP', function () {
             $log.info("Broadcast for prep_querybuilder");
             $scope.$broadcast("PREP_QUERYBUILDER", self.queryArg);
         });
-        $scope.$on( 'RECORD_CHANGED', function ( ) {
+        
+        $scope.$on('RECORD_CHANGED', function ( ) {
             self.updateGridRow();
         } );
-        $scope.$on( 'DELETE_DATA', function ( ) {
-            self.updateGridRow();
-        } );
-
     } 
 
     updateGridRow(){
-        let dataGrid = getGridInstance( this.gridListContainer );
-        dataGrid.selectRows(this.domain.currentSelectedRecord, false );
+        let dataGrid = getGridInstance(this.gridListContainer);
+        dataGrid.selectRows(this.domain.currentSelectedRecord, false);
     }
 
     getListGridConfigs (self) {
@@ -71,115 +57,45 @@ class ViewTransactionsListController extends ViewTransactionsController {
         gridConfig.onContentReady = ( e ) => {
             $log.info( 'onContentReady', e ); 
             var keys = e.component.getSelectedRowKeys();
-            if(self.domain.originalGridData.length > 0){
-                if ( keys.length == 0 && self.domain.currentSelectedRecord == null) {
+            if(self.domain.viewTransactionsListGridData.length > 0){
+                if (keys.length == 0 && angular.equals(self.domain.currentSelectedRecord, {})) {
                     e.component.selectRowsByIndexes( 0 );
                     self.domain.currentRecordIndex = 0;
-                    self.domain.currentSelectedRecord = (self.domain.originalGridData && self.domain.originalGridData.length > 0) ? self.domain.originalGridData[0]: {};
-                }else{
-                    e.component.selectRowsByIndexes(self.domain.originalGridData.indexOf(self.domain.currentSelectedRecord));
-                    self.domain.currentRecordIndex = self.domain.originalGridData.indexOf(self.domain.currentSelectedRecord);
-                    self.domain.currentSelectedRecord = self.domain.originalGridData[self.domain.originalGridData.indexOf(self.domain.currentSelectedRecord)];
                 }
-                self.getClassPurpose(self.domain.currentSelectedRecord);
-                self.getInstructorComments(self.domain.currentSelectedRecord);
+                self.domain.currentSelectedRecord = e.component.getSelectedRowsData()[0];
+                self.domain.viewTransactionsListGridDataResult = e.component.getDataSource().items();
+                self.domain.currentRecordIndex = self.domain.viewTransactionsListGridDataResult.indexOf(self.domain.currentSelectedRecord);
             }
         };
-        gridConfig.onSelectionChanged = ( e ) => {
-            $log.info( 'onSelectionChanged', e );  
-            self.domain.currentRecordIndex = self.domain.originalGridData.indexOf(e.selectedRowsData[0]);
-            self.domain.currentSelectedRecord = self.domain.originalGridData[self.domain.originalGridData.indexOf(e.selectedRowsData[0])];
-            self.getClassPurpose(self.domain.currentSelectedRecord);
-            self.getInstructorComments(self.domain.currentSelectedRecord);           
-        };
+
         gridConfig.onRowClick = ( e ) => {
-            $log.info( 'onRowClick', e );
-            if (gridDoubleClick(e)) {
-                self.navToFormViewTab(); 
-            } else {
-                this.domain.currentSelectedRecord = e.data;
-                this.domain.currentRecordIndex = this.domain.originalGridData.indexOf(e.data);
-            }
+            self.domain.currentSelectedRecord = e.data;
+            self.domain.currentRecordIndex = self.domain.viewTransactionsListGridDataResult.indexOf(e.data);
         };
+
         gridConfig.stateStoring = initGridStateStoring(self, self.gridListContainer, self.gridListGenericName);
         gridConfig.onToolbarPreparing = (e) => {
             getToolBarConfig(e, self, self.gridListContainer, self.gridListGenericName, self.gridConfigList, self.vari[0]);
         };
+
         return gridConfig;
     }
 
     queryData(params){
-        params.rStatus =  this.domain.active == true ? "A" : "I";
-        $log.info( 'queryData: ', params );
-        //let params = angular.copy(this.domain.queryData);
-        this.domain.lastQuery = params;
-        this.viewTransactionsListService.queryClassSchedule( params ).then( data => {
-            $log.info( 'queryClassSchedule: ', data );
+        params.rStatus = this.domain.active == true ? "A" : "I";
+        $log.info('queryData: ', params);
+        this.domain.lastQuery = angular.copy(params);
+        this.viewTransactionsListService.getViewTransactionQueryList(params).then(data => {
+            $log.info('getViewTransactionQueryList: ', data);
             if ( data.message ) {
-                this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
+                this.warningMessage = this.getVariMessage(data.message);
                 angular.element('#warningMessViewTransactionsList').modal('show');
             } else {
-                this.domain.originalGridData = data.tmClassScheduleDTO;
-                if(this.domain.originalGridData){
-                    for(var i = 0; i < this.domain.originalGridData.size; i++){
-                        this.domain.originalGridData[i].plannedStartDate = this.frmtDateToDate( this.domain.originalGridData[i].plannedStartDate );
-                        this.domain.originalGridData[i].plannedEndDate = this.frmtDateToDate( this.domain.originalGridData[i].plannedEndDate );
-                        this.domain.originalGridData[i].dateModified = this.frmtDateToDate( this.domain.originalGridData[i].dateModified );
-                    }
-                }
+                this.domain.viewTransactionsListGridData = data.transactionList;
                 this.domain.currentRecordIndex = 0;
-                this.domain.currentSelectedRecord = this.domain.originalGridData[0];
-                this.viewTransactionsListGridData = this.domain.originalGridData;
+                this.domain.currentSelectedRecord = {};
             }
         } );
-    }
-
-    getClassPurpose (ref) {
-        if ( ref.tcMtsn && ref.tcMtsn > 0 && !ref.classPurpose ) {
-            let params = {};
-            params.moduleType = "TM";
-            params.rStatus = "A";
-            params.mtsn = ref.tcMtsn;
-            params.businessUnit = ref.businessUnit;
-
-            let self = this;
-            self.viewTransactionsListService.getMemoText( params ).then( data => {
-                if ( data.message ) {
-                    if ( self.vari[0][data.message] ) {
-                        self.warningMessage = self.vari[0][data.message];
-                    } else {
-                        self.warningMessage = data.message;
-                    }
-                    angular.element( '#warningMess' ).modal( 'show' );
-                } else {
-                    self.domain.currentSelectedRecord.classPurpose= data.text;
-                }
-            } );
-        }
-    }
-
-    getInstructorComments (ref) {
-        if ( ref.tiMtsn && ref.tiMtsn > 0 && !ref.instructorComments ) {
-            let params = {};
-            params.moduleType = "TM";
-            params.rStatus = "A";
-            params.mtsn = ref.tcMtsn;
-            params.businessUnit = ref.businessUnit;
-
-            let self = this;
-            self.viewTransactionsListService.getMemoText( params ).then( data => {
-                if ( data.message ) {
-                    if ( self.vari[0][data.message] ) {
-                        self.warningMessage = self.vari[0][data.message];
-                    } else {
-                        self.warningMessage = data.message;
-                    }
-                    angular.element( '#warningMess' ).modal( 'show' );
-                } else {
-                    self.domain.currentSelectedRecord.instructorComments= data.text;
-                }
-            } );
-        }
     }
 
     getListGridColumns(lang){
@@ -226,7 +142,7 @@ class ViewTransactionsListController extends ViewTransactionsController {
             },
             {
                 alignment: 'center',
-                dataField: 'trainingLocation',
+                dataField: 'vname',
                 caption: lang.SUPPLIER_NAME
             },
             {
@@ -243,7 +159,6 @@ class ViewTransactionsListController extends ViewTransactionsController {
             {
                 alignment: 'center',
                 dataField: 'receivedBy',
-                dataType: 'date',
                 caption: lang.RECEIVED_BY
             },
             {
@@ -283,38 +198,30 @@ class ViewTransactionsListController extends ViewTransactionsController {
             },
             {
                 alignment: 'center',
-                dataField: 'shelfLifeDays',
+                dataField: 'shelfLife',
                 caption: lang.SHELF_LIFE_DAYS
             },
             {
                 alignment: 'center',
                 dataField: 'roomLifeMinutes',
-                dataType: 'date',
                 caption: lang.ROOM_LIFE_MINUTES
             },
             {
                 alignment: 'center',
                 dataField: 'shelfLifeExpirationDate',
+                dataType: 'date',
                 caption: lang.SHELF_LIFE_EXPIRATION_DATE
             },
             {
                 alignment: 'center',
-                dataField: 'requalificationPeformed',
-                dataType: 'boolean',
-                calculateCellValue: function (data) {
-                    let cellvalue = (data.certificateReq == 'T' || data.certificateReq == true)? true: false;
-                    return cellvalue;
-                },
+                dataField: 'requalificationPerformed',
+                dataType: 'number',
                 caption: lang.REQUALIFICATIONS_PERFORMED
             },
             {
                 alignment: 'center',
-                dataField: 'requalificationAllowed',
+                dataField: 'requalificationsAllowed',
                 dataType: 'boolean',
-                calculateCellValue: function (data) {
-                    let cellvalue = (data.gradeReq == 'T' || data.gradeReq == true)? true: false;
-                    return cellvalue;
-                },
                 caption: lang.REQUALIFICATIONS_ALLOWED
             },
             {
@@ -330,6 +237,7 @@ class ViewTransactionsListController extends ViewTransactionsController {
             {
                 alignment: 'center',
                 dataField: 'dateReceiverCompleted',
+                dataType: 'date',
                 caption: lang.DATE_RECEIVER_COMPLETED
             },
             {

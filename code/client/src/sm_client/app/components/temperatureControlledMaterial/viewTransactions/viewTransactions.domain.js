@@ -1,50 +1,20 @@
-// LINT_TAG 23653CC039EFC27B3A9D81C728017138D9606E7DDB7BF363E761DE62A66E3B8E
+// LINT_TAG 4AC9CFFE95D57BF982A8B1ED1F217663CFFE8253F74B034A4FDF72F0E50C5001
 'use strict';
 import $log from 'hlog';
 
 const AP = new WeakMap();
 class viewTransactionsDomain {
     constructor () {
-        AP.set( this, {} );
-        this.mapSource = [];
-        this.active = true;
-        this.queryData = [];
-        this.recordEdited = false;
-        this.newRecord = false;
-        this.saveDataDisable = true;
-        this.originalGridData = [];
-
-        this.addCol = {showLine: {'val': true, 'display': 'ACTIVE'}};
-    }
-
-    createRecord(){
-        this.recordEdited = true;
-        this.newRecord = true;
-        this.saveDataDisable = false;
-    }
-
-    recordIsEdited(){
-        this.recordEdited = true;
-        this.saveDataDisable = false;
-    }
-
-    saveCancel(){
-        this.recordEdited = false;
-        this.newRecord = false;
-        this.saveDataDisable = true;
-    }
-    
-    setCurrentModified () {
-        $log.info( "setCurrentModified" );
-        this.currentModified = true;
-    }
-
-    getCurrentModified () {
-        return this.currentModified;
+        this.clear();
     }
 
     clear () {
         AP.set( this, {} );
+        this.currentSelectedRecord = {};
+        this.currentRecordIndex = 0;
+        this.addCol = {showLine: {'val': true, 'display': 'ACTIVE'}};
+        this.viewTransactionsListGridData = [];
+        this.viewTransactionsListGridDataResult = [];
     }
 
     dumpToLog () {

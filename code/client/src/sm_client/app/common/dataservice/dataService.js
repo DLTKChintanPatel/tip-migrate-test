@@ -1,4 +1,4 @@
-// LINT_TAG 1E9C773E700BD9E8E758897B988E23A124A17446BA3AB71D72594B9AE27F3F95
+// LINT_TAG 358849169C09CE15DB420C0DDCB84D04C1466D31E6827885D3A27F9CB1FBECFC
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -7070,6 +7070,10 @@ class DataService {
 	
     getTcmInventoryList(params) {
         return this.doPut('tcm/queryTcmInventoryList', params);
+    }
+    
+    getViewTransactionQueryList(params) {
+        return this.doPut('tcm/getViewTransactionQueryList', params);
     }
     
     saveOrUpdateInventory(params) {

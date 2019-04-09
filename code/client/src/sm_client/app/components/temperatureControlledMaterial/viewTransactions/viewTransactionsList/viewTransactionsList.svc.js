@@ -1,17 +1,13 @@
-// LINT_TAG AAB80008925C6A1E94C6C90FFC27581E28F2D96E1687BC1B4734F4296C780AAD
+// LINT_TAG 5D78AD780AE8DDF2A47FF6D2152840951C350427C6CA3B08681BE8F938948BEF
 'use strict';
 
 class viewTransactionsListService {
-    constructor ( dataService ) {
+    constructor (dataService) {
         this.dataService = dataService;
     }
 
-    getMemoText ( request ) {
-        return this.dataService.getMemo( request ).then( result => result.data );
-    }
-
-    queryClassSchedule( params ) {
-        return this.dataService.queryClassSchedule(params).then(result => result.data);
+    getViewTransactionQueryList(params) {
+        return this.dataService.getViewTransactionQueryList(params).then(result => result.data);
     }
 
     static factory ( dataService ) {

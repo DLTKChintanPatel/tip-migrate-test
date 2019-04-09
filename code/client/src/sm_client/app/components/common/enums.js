@@ -1,4 +1,4 @@
-// LINT_TAG 87E5E6F893AD5AF8445ECC6FAEC18294721A66440B3C6FFD5F361E8865BC020F
+// LINT_TAG 134A019E61F349BA700D477ED43AAD796F490171E32B4F1C74717BCD56AD5AF6
 'use strict';
 
 class Enums {
@@ -993,6 +993,10 @@ class Enums {
         // Work Order Relation
         this.WORK_ORDER_RELATION_GRID_CONTAINER = "tcmWorkOrderGridContainer";
         this.WORK_ORDER_RELATION_GRID_GENERIC_NAME = "tcmWorkOrderGridListGenericName";
+
+        //View Transactions
+        this.VIEW_TRANSACTIONS_GRID_LIST_CONTAINER = "viewTransactionsGridListContainer";
+        this.VIEW_TRANSACTIONS_GRID_LIST_GENERIC_NAME = "viewTransactionsGridListGenericName";
     }
 }
 
