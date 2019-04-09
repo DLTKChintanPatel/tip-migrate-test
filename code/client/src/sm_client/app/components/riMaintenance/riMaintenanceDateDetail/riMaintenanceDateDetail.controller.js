@@ -1,4 +1,4 @@
-// LINT_TAG 2B3AF9AE44ECDAD8F79BD9CADCC3D0AD123A9CA9A3AEA0D4AE1220699691029
+// LINT_TAG 4DC79D9B41E7DC882C896119379E704AE6E7025F81703AEE4AD04B1A3E1C8D16
 'use strict';
 import $log from 'hlog';
 import RiMaintenanceController from '../riMaintenance.controller'
@@ -45,6 +45,7 @@ class ReceivingInspectionDateDetailController extends RiMaintenanceController {
         this.scope = $scope;
         this.location = $location;
         this.$state = $state;
+        this.timeout = $timeout;
         this.fromState = $stateParams.fromState;
         this.riMaintenanceDateDetailService = riMaintenanceDateDetailService;
         this.parentScope = $scope.$parent.$parent.vm;
@@ -109,7 +110,7 @@ class ReceivingInspectionDateDetailController extends RiMaintenanceController {
         this.handleAdminUIPaneOpenClose("RIDateDetailParentId", displayAdminPane);
 
         if($stateParams.focusId) {
-            setTimeout(() => { $(`#${$stateParams.focusId}`).focus(); }, 500);
+            this.timeout(() => { $(`#${$stateParams.focusId}`).focus(); }, 500);
         }
     }
 
@@ -445,7 +446,6 @@ class ReceivingInspectionDateDetailController extends RiMaintenanceController {
                 rstatus: 'A'
             };
             this.riMaintenanceDateDetailListData.push(dateDetail);
-            this.currentDateDetailGridResults.push(dateDetail);
             this.currentDateDetailIndex = this.currentDateDetailGridResults.length - 1;
             this.createMapSource();
             this.setDateDetail(dateDetail);
@@ -479,7 +479,7 @@ class ReceivingInspectionDateDetailController extends RiMaintenanceController {
                                     this.riMaintenanceDateDetailListData.splice(i, 1);
                                 }
                             }
-                            setTimeout(() => {
+                            this.timeout(() => {
                                 if (this.currentDateDetailIndex > 0) {
                                     this.currentDateDetailIndex--;
                                 }
@@ -526,7 +526,7 @@ class ReceivingInspectionDateDetailController extends RiMaintenanceController {
                                 this.riMaintenanceDateDetailListData.splice(i, 1, data.srReceiverRecord);
                             }
                         }
-                        setTimeout(() => {
+                        this.timeout(() => {
                             this.createMapSource();
                             this.setDateDetail(this.currentDateDetailGridResults[this.currentDateDetailIndex]);
                             this.editedDateDetail = null;
@@ -578,7 +578,7 @@ class ReceivingInspectionDateDetailController extends RiMaintenanceController {
                     }
                 }
             }
-            setTimeout(() => {
+            this.timeout(() => {
                 this.createMapSource();
                 this.setDateDetail(this.currentDateDetailGridResults[this.currentDateDetailIndex]);
                 this.editedDateDetail = null;
