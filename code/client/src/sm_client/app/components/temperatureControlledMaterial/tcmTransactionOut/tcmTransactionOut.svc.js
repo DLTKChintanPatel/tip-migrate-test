@@ -1,3 +1,4 @@
+// LINT_TAG 578F631B4B45FF690E0C25379CA999488B61C4B7F4283033662DF9A8BFE56F55
 'use strict';
 
 class TcmTransactionOutService {
@@ -5,16 +6,20 @@ class TcmTransactionOutService {
         this.dataService = dataService;
     }
 
-    submitTransactionOutItems() {
-        return this.dataService.submitTransactionOutItems(params).then(result => result.data);
+    getInventoryStatusByStatusType(params) {
+        return this.dataService.getInventoryStatusByStatusType(params).then(result => result.data);
     }
 
-    validateInventoryNumber() {
-        return this.dataService.validateInventoryNumber(params).then(result => result.data);
+    getAllocationStatusList(params) {
+        return this.dataService.getAllocationStatusList(params).then(result => result.data);
     }
 
-    getTransactionInInventoryStatus() {
-        return this.dataService.getTransactionInInventoryStatus(params).then(result => result.data);
+    getInventoryRecordForTransactionOut(params) {
+        return this.dataService.getInventoryRecordForTransactionOut(params).then(result => result.data);
+    }
+
+    saveTcmTransactionOutRecord(params) {
+        return this.dataService.saveTcmTransactionOutRecord(params).then(result => result.data);
     }
 
     static factory(dataService) {

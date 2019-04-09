@@ -1,4 +1,4 @@
-// LINT_TAG A9574BA3387E159ED958E0D5B9C44BCF7989EB78FA012B3176A7FF0D02B23DDB
+// LINT_TAG 87E5E6F893AD5AF8445ECC6FAEC18294721A66440B3C6FFD5F361E8865BC020F
 'use strict';
 
 class Enums {
@@ -962,6 +962,11 @@ class Enums {
             'VALIDATION': 'V',
             'NULL_ALLOW': 'N',
             'DISABLED': 'D'
+        };
+        this.INVENTORY_STATUS_TYPES = {
+            'OUT': 'OUT',
+            'IN': 'IN',
+            'INV': 'INV'
         };
 
         // SPC Data Entry constants

@@ -1,3 +1,4 @@
+// LINT_TAG B915A70AAA3085D7DC3EC3AF45AB3639D4F9D654430113108AEDD43121BBC195
 'use strict';
 import $log from 'hlog';
 import ComponentController from './../../../components/components.controller';
@@ -6,11 +7,9 @@ import {
     getGridInstance
 } from './../../grid/grid.controller';
 
-
 class TcmTransactionOutController extends ComponentController {
     constructor(tcmTransactionOutService, tcmTransactionOutDomain, $timeout, messageDialogBoxService,
         dataService, $state, $q, $scope) {
-
         super('tcmTransactionOut', dataService, $state, $q, $scope);
         this.domain = tcmTransactionOutDomain;
         this.scope = $scope;
@@ -19,7 +18,8 @@ class TcmTransactionOutController extends ComponentController {
         this.tcmTransactionOutService = tcmTransactionOutService;
         this.vari = this.dataService.returnLanguage();
         this.messageDialogBoxService = messageDialogBoxService;
-
+        this.$timeout = $timeout;
+        this.visibleItems = [];
         if (!this.vari) {
             this.initLanguage($timeout);
         }
@@ -42,43 +42,70 @@ class TcmTransactionOutController extends ComponentController {
                 this.springlogout();
             }
         });
-
+        this.transactionGridData = [];
         this.gridListContainer = this.enums.TCM_TRANSACTION_OUT_GRID_CONTAINER;
         this.gridListConfig = this.getListGridConfig();
-
+        this.getInventoryStatusByStatusType();
+        this.getAllocationStatusList();
         this.resetScreen();
 
     }
 
+    getAllocationStatusList() {
+        let params = {
+            businessUnit: this.userData.businessUnit
+        };
+        this.tcmTransactionOutService.getAllocationStatusList(params).then(data => {
+            if(data.message) {
+                this.showWarningMessage(data.message);
+            } else {
+                this.allocationStatusList = data.data ? data.data.map(row => {
+                    return row.allocStatus;
+                }).sort() : [];
+            }
+        });
+    }
+
+    getInventoryStatusByStatusType() {
+        let params = {
+            businessUnit: this.userData.businessUnit,
+            statusType: this.enums.INVENTORY_STATUS_TYPES.OUT
+        };
+        this.tcmTransactionOutService.getInventoryStatusByStatusType(params).then(data => {
+            if(data.message) {
+                this.showWarningMessage(data.message);
+            } else {
+                this.inventoryStatusList = data.inventoryStatusList ? data.inventoryStatusList.map(row => {
+                    return row.title;
+                }).sort() : [];
+            }
+        });
+    }
 
     //@Grid Methods
     setFocus(id) {
-        $('#' + id).focus();
+        this.$timeout(()=>{
+            $('#' + id).focus();
+        }, 300);
     }
 
     resetScreen() {
-        this.routingListGridData = [];
+        this.transactionGridData = [];
 
+        if(!this.currentRecord) {
+            this.currentRecord = {};
+            this.currentRecord.transactionType = 'Inventory';
+        }
         this.currentRecord = {
-            transactionType: 'Inventory',
+            ...this.currentRecord,
             inventoryItemNumber: '',
             inventoryStatus: '',
             locationCode: '',
             workOrder: '',
             allocationStatus: '',
-
-        }
-
-        this.disabled = {
-            First: true,
-            Prev: true,
-            Next: true,
-            Last: true,
-            Delete: true,
-
-        }
-
-        this.setFocus('tcm-itemnumber')
+        };
+        this.setFocusToMainField();
+        this.currentSelectedRecord = {};
     }
 
     updateFocusedRow(row) {
@@ -123,7 +150,7 @@ class TcmTransactionOutController extends ComponentController {
         gridConfig.height = 450;
 
         gridConfig.onRowClick = (e) => {
-            self.updateFocusedRow(e.data);
+            this.currentSelectedRecord = e.data;
         }
 
         //Focus row in the grid, when visiting the tab
@@ -134,28 +161,17 @@ class TcmTransactionOutController extends ComponentController {
             let grid = getGridInstance(this.gridListContainer);
             let visibleItems = grid.getDataSource().items();
             self.visibleItems = visibleItems;
-
-            if (visibleItems.length > 0) {
-                if (self.currentRecordIndex == -1) {
-                    self.updateFocusedRow(grid.getKeyByRowIndex(0));
-                }
-                else {
-                    //There is already some data
-                    let row = self.currentSelectedListRecord;
-
-                    if (visibleItems.indexOf(row) == -1) {
-                        //Selected row not in visible list
-                        self.updateFocusedRow(grid.getKeyByRowIndex(0));
-                    }
-                    else {
-                        //Found the selected row
-                        self.updateFocusedRow(row);
-                    }
-                }
+            if (!self.visibleItems) {
+                self.visibleItems = [];
             }
-            else {
-                self.currentSelectedListRecord = {};
-                self.currentRecordIndex = -1;
+            if (this.objectIsEmpty(this.currentSelectedRecord)) {
+                grid.selectRowsByIndexes(0);
+                this.currentSelectedRecord = this.visibleItems[0];
+                if (!this.currentSelectedRecord) {
+                    this.currentSelectedRecord = {};
+                }
+            } else {
+                grid.selectRows([this.currentSelectedRecord]);
             }
         };
         return gridConfig;
@@ -166,97 +182,96 @@ class TcmTransactionOutController extends ComponentController {
         let columns = [
             {
                 alignment: 'center',
-                dataField: 'dmCategory',
-                caption: lang.DM_CATEGORY_CODE
+                dataField: 'parentWorkOrder',
+                caption: lang.WORK_ORDER,
+                visible: false
             },
             {
                 alignment: 'center',
-                dataField: 'dmCategoryDesc',
+                dataField: 'workOrder',
+                caption: lang.CHILD_WORK_ORDER,
+                visible: false
+            },
+            {
+                alignment: 'center',
+                dataField: 'allocationStatus',
+                caption: lang.ALLOCATION_STATUS,
+                visible: false
+            },
+            {
+                alignment: 'center',
+                dataField: 'inventoryItemNumber',
+                caption: lang.INVENTORY_ITEM_NUMBER
+            },
+            {
+                alignment: 'center',
+                dataField: 'inventoryStatus',
+                caption: lang.INVENTORY_STATUS
+            },
+            {
+                alignment: 'center',
+                dataField: 'partNumber',
+                caption: lang.PART_NUMBER
+            },
+            {
+                alignment: 'center',
+                dataField: 'partDesc',
                 caption: lang.DESCRIPTION
             },
             {
                 alignment: 'center',
-                dataField: 'revisedBy' ? 'revisedBy' : null,
-                caption: lang.REVISED_BY,
-                allowEditing: false
+                dataField: 'lotCode',
+                caption: lang.LOT_CODE
             },
             {
                 alignment: 'center',
-                dataField: 'dateRevised' ? 'dateRevised' : null,
-                caption: lang.DATE_REVISED,
+                dataField: 'container',
+                caption: lang.CONTAINER
+            },
+            {
+                alignment: 'center',
+                dataField: 'shelfLifeExpirationDate',
+                caption: lang.SHELF_EXPIRATION_DATE,
                 allowEditing: false,
                 format: 'MM/dd/yyyy hh:mm',
                 dataType: 'date'
             },
             {
                 alignment: 'center',
-                dataField: 'businessUnit',
-                caption: lang.BUSINESS_UNIT
-            }
-
+                dataField: 'remainingRoomMinutes',
+                caption: lang.REMAINING_ROOM_MINUTES
+            },
+            {
+                alignment: 'center',
+                dataField: 'preReleaseNumber',
+                caption: lang.PRE_RELEASE_NUMBER
+            },
         ];
-
         return columns;
     }
 
-    prevRecord() {
-        if (this.visibleItems && this.visibleItems.length > 1 && this.currentListRecordIndex > 0) {
-            this.currentListRecordIndex--;
-            this.updateFocusedRow(this.visibleItems[this.currentListRecordIndex])
-        }
-    }
-
-    nextRecord() {
-        if (this.visibleItems && this.visibleItems.length > 1 && this.currentListRecordIndex < this.visibleItems.length - 1) {
-            this.currentListRecordIndex++;
-            this.updateFocusedRow(this.visibleItems[this.currentListRecordIndex]);
-        }
-    }
-
-    firstRecord() {
-        if (this.visibleItems && this.visibleItems.length > 1) {
-            this.currentListRecordIndex = 0;
-            this.updateFocusedRow(this.visibleItems[this.currentListRecordIndex]);
-        }
-    }
-
-    lastRecord() {
-        if (this.visibleItems && this.visibleItems.length > 1) {
-            this.currentListRecordIndex = this.visibleItems.length - 1;
-            this.updateFocusedRow(this.visibleItems[this.currentListRecordIndex]);
-        }
-    }
-
     //@API Calls
-    populateSelectorList() {
 
-        //TODO: Requirement does not say anything how
-        //to populate allocation status list
-        this.allocationStatusList = [];
-
-        //Populate Status List, default blank element
-        this.inventoryStatusList = [''];
-        this.submitTransactionOutItems(params)
-            .then(data => {
-                data.statusList.forEach(status => {
-                    this.inventoryStatusList.push(element)
-                });
-            });
-    }
-
-    submitTransactionOutItems() {
-        let params = {
-
-        }
-        this.submitTransactionOutItems(params)
-            .then(data => {
+    submitTransactions() {
+        if (this.currentRecord.inventoryStatus && (
+                this.currentRecord.transactionType != 'WorkOrder' ||
+                this.currentRecord.allocationStatus
+            )) {
+            let params = {
+                inventoryList: this.transactionGridData,
+                inventoryStatus: this.currentRecord.inventoryStatus,
+                locationCode: this.currentRecord.locationCode,
+                businessUnit: this.userData.businessUnit,
+            };
+            this.tcmTransactionOutService.saveTcmTransactionOutRecord(params).then(data => {
                 if (data.message) {
-                    let warningMessage = data.message;
-                    this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                    this.showWarningMessage(data.message);
                 } else {
+                    // TODO: Bonding Material Label
                     this.resetScreen();
                 }
             });
+        }
     }
 
     cancelTransactions() {
@@ -264,7 +279,21 @@ class TcmTransactionOutController extends ComponentController {
     }
 
     keydown(event, fieldName) {
+        if(this.currentRecord[fieldName]) {
+            if(event.keyCode == 13 || event.keyCode == 9) {
+                if (this.currentRecord.transactionType == 'Inventory' && fieldName == 'inventoryItemNumber') {
+                    this.reloadForInventoryItemNumber();
+                } else {
+                    // TODO:
+                }
+            }
+        }
+    }
 
+    canSubmit() {
+        return this.transactionGridData && this.transactionGridData.length &&
+            this.currentRecord.inventoryStatus &&
+            (this.currentRecord.transactionType != 'WorkOrder' || this.currentRecord.allocationStatus);
     }
 
     openInventoryItemNumberFindForm() {
@@ -274,29 +303,64 @@ class TcmTransactionOutController extends ComponentController {
     clearInventoryItemNumber() {
         this.currentRecord.inventoryItemNumber = '';
     }
-
-    showWarnings(warningList) {
-        //TODO:Show all the warnings, if everything is fine, 
-        //Add to grid
+    
+    showWarningMessage(msg, errorValue) {
+        if(errorValue) {
+            msg = this.getVariMessage(msg).split('%1%').join(errorValue);
+        }
+        return this.messageDialogBoxService.show(this.getVariMessage(msg), this.enums.MESSAGE_DIALOG_BOX.OK);
     }
+
+    setFocusToMainField() {
+        if(this.currentRecord.transactionType == 'Inventory') {
+            this.setFocus('tcm-itemnumber');
+        } else {
+            this.setFocus('tcm-workorder');
+        }
+    }
+
     reloadForInventoryItemNumber() {
         let params = {
-            inventoryItemNumber : this.currentRecord.inventoryItemNumber
-        }
-        this.validateInventoryNumber(params)
+            inventoryItemNumber: this.currentRecord.inventoryItemNumber,
+            businessUnit: this.userData.businessUnit,
+            transactionType: this.currentRecord.transactionType
+        };
+        this.tcmTransactionOutService.getInventoryRecordForTransactionOut(params)
             .then(data => {
-                if (data.message) {
-                    let warningMessage = data.message;
-                    this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
-                }
-                else if (data.messageList.length != 0) {
-
+                if (data.message && !data.takeConfirmation) {
+                    this.showWarningMessage(data.message, data.errorValue).then(res => {
+                        this.setFocusToMainField();
+                    });
+                } else if (data.message && data.takeConfirmation) {
+                    this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.YESNO).then(res => {
+                        if (res == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                            this.appendGridData(data.inventoryList);
+                        } else {
+                            this.setFocusToMainField();
+                        }
+                    });
                 } else {
-                    this.routingListGridData.push(data.item);
-                    this.visibleItems.push(data.item);
-                    this.updateFocusedRow(data.item);
+                    this.appendGridData(data.inventoryList);
                 }
             });
+    }
+
+    appendGridData(data) {
+        if(this.currentRecord.transactionType == 'Inventory') {
+            this.currentRecord.inventoryItemNumber = '';
+            data.forEach(row => {
+                let findIndex = this.transactionGridData.findIndex(transaction => transaction.inventoryItemNumber == row.inventoryItemNumber);
+                if(findIndex == -1) {
+                    this.transactionGridData.push(row);
+                }
+            });
+            this.setFocus('tcm-itemnumber');
+        }
+    }
+
+    deleteRecord() {
+        this.transactionGridData = this.transactionGridData.filter(row => row != this.currentSelectedRecord);
+        this.currentSelectedRecord = {};
     }
 
     inventoryStatusChanged() {
@@ -306,16 +370,20 @@ class TcmTransactionOutController extends ComponentController {
     valueChanged(event, fieldName) {
 
         if (fieldName == 'transactionType') {
-
-            //Warn User that they will loose their transaction list ??
-
             if (this.currentRecord.transactionType == 'Inventory') {
                 this.currentRecord.workOrder = '';
-                setFocus('tcm-itemnumber');
-            }
-            else {
+                let dataGrid = getGridInstance(this.gridListContainer);
+                dataGrid.columnOption('workOrder', 'visible', false);
+                dataGrid.columnOption('parentWorkOrder', 'visible', false);
+                dataGrid.columnOption('allocationStatus', 'visible', false);
+                this.setFocus('tcm-itemnumber');
+            } else {
                 this.currentRecord.inventoryItemNumber = '';
-                setFocus('tcm-workorder')
+                let dataGrid = getGridInstance(this.gridListContainer);
+                dataGrid.columnOption('workOrder', 'visible', true);
+                dataGrid.columnOption('parentWorkOrder', 'visible', true);
+                dataGrid.columnOption('allocationStatus', 'visible', true);
+                this.setFocus('tcm-workorder')
             }
         }
     }
@@ -326,7 +394,6 @@ class TcmTransactionOutController extends ComponentController {
 
     clearWorkOrder() {
         this.currentRecord.workOrder = '';
-        //TODO: Clear the grid too
     }
 
     reloadForWorkOrder() {
@@ -336,6 +403,58 @@ class TcmTransactionOutController extends ComponentController {
     allocationStatusChanged() {
 
     }
+
+    ///
+    prevRecord() {
+        let currentRecordIndex = this.visibleItems.indexOf(this.currentSelectedRecord);
+        if (this.visibleItems && this.visibleItems.length > 1 && currentRecordIndex > 0) {
+            currentRecordIndex--;
+            this.setRecord(this.visibleItems[currentRecordIndex]);
+        }
+    }
+
+    nextRecord() {
+        let currentRecordIndex = this.visibleItems.indexOf(this.currentSelectedRecord);
+        if (this.visibleItems && this.visibleItems.length > 1 && currentRecordIndex < this.visibleItems.length - 1) {
+            currentRecordIndex++;
+            this.setRecord(this.visibleItems[currentRecordIndex]);
+        }
+    }
+
+    firstRecord() {
+        let currentRecordIndex = this.visibleItems.indexOf(this.currentSelectedRecord);
+        if (this.visibleItems && this.visibleItems.length > 1) {
+            currentRecordIndex = 0;
+            this.setRecord(this.visibleItems[currentRecordIndex]);
+        }
+    }
+
+    lastRecord() {
+        let currentRecordIndex = this.visibleItems.indexOf(this.currentSelectedRecord);
+        if (this.visibleItems && this.visibleItems.length > 1) {
+            currentRecordIndex = this.visibleItems.length - 1;
+            this.setRecord(this.visibleItems[currentRecordIndex]);
+        }
+    }
+
+    setRecord(record) {
+        this.currentSelectedRecord = record;
+    }
+
+    canDelete() {
+        return !this.objectIsEmpty(this.currentSelectedRecord);
+    }
+
+    allowNext() {
+        let currentRecordIndex = this.visibleItems.indexOf(this.currentSelectedRecord);
+        return !this.recordEdited && this.visibleItems.length && currentRecordIndex != -1 && currentRecordIndex != this.visibleItems.length - 1;
+    }
+
+    allowPrev() {
+        let currentRecordIndex = this.visibleItems.indexOf(this.currentSelectedRecord);
+        return !this.recordEdited && this.visibleItems.length && currentRecordIndex != -1 && currentRecordIndex;
+    }
+
 }
 
 export default TcmTransactionOutController;

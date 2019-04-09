@@ -3,16 +3,16 @@
         <div class="col-md-4 col-sm-4">
             <h4>{{ vm.vari[0].INVENTORY_OUT_TRANSACTION}}</h4>
         </div>
-        <div class="col-md-4 col-sm-4 pull-right">
-            <button type="button" class="btn-sm btn-primary" data-dismiss="modal"
+        <div class="col-md-8 col-sm-8 text-right">
+            <button type="button" class="btn btn-primary" ng-disabled="!vm.canSubmit()"
                 ng-click="vm.submitTransactions()">{{vm.vari[0].SUBMIT}}</button>
-            <button type="button" class="btn-sm btn-primary" data-dismiss="modal"
+            <button type="button" class="btn btn-primary" ng-disabled="vm.transactionGridData.length == 0"
                 ng-click="vm.cancelTransactions()">{{vm.vari[0].CANCEL}}</button>
         </div>
     </div>
 </div>
 <div class="white-bk">
-    <div class="row">
+    <div class="row margin-btn-rows">
         <div class="col-md-4">
             <div class="row">
                 <div class="col-md-12">
@@ -21,16 +21,18 @@
                             {{vm.vari[0].TRANSACTION_TYPE}}</legend>
                         <div class="row">
                             <div class="col-md-12">
-                                <input type="radio" ng-model="vm.currentRecord.transactionType" value="Inventory"
+                                <label><input type="radio" ng-model="vm.currentRecord.transactionType" value="Inventory"
+                                    ng-disabled="vm.transactionGridData.length"
                                     ng-change="vm.valueChanged($event,'transactionType')" />
-                                <label>{{vm.vari[0].INVENTORY}}</label>
+                                {{vm.vari[0].INVENTORY}}</label>
                             </div>
                         </div>
                         <div class="row">
                             <div class="col-md-12">
-                                <input type="radio" ng-model="vm.currentRecord.transactionType" value="WorkOrder"
+                                <label><input type="radio" ng-model="vm.currentRecord.transactionType" value="WorkOrder"
+                                    ng-disabled="vm.transactionGridData.length"
                                     ng-change="vm.valueChanged($event,'transactionType')" />
-                                <label>{{vm.vari[0].WORK_ORDER}}</label>
+                                {{vm.vari[0].WORK_ORDER}}</label>
                             </div>
                         </div>
                     </fieldset>
@@ -40,28 +42,30 @@
         <div class="col-md-4">
             <div class="row no-gutters has-feedback">
                 <label class="ng-binding">{{vm.vari[0].INVENTORY_ITEM_NUMBER}}</label>
-                <input type="text" id="tcm-itemnumber" ng-model="vm.currentRecord.inventoryItemNumber"
-                    class="form-control ng-pristine ng-valid ng-not-empty ng-touched"
-                    ng-keydown="vm.keydown($event, 'inventoryItemNumber')"
-                    ng-disabled="vm.currentRecord.transactionType == 'WorkOrder'">
-                <span ng-click="vm.openInventoryItemNumberFindForm()"
-                    style="pointer-events: auto;cursor:pointer;left: calc(70% + 0px); border: 1px solid #ccc; border-radius: 4px;"
-                    class="form-control-feedback" ng-disabled="vm.currentRecord.transactionType == 'WorkOrder'">
-                    <i class="fa fa-ellipsis-v">
-                    </i>
-                </span>
-                <span ng-click="vm.clearInventoryItemNumber()"
-                    style="pointer-events: auto;cursor:pointer;left: calc(70% + 33px); border: 1px solid #ccc; border-radius: 4px;"
-                    class="form-control-feedback" ng-disabled="vm.currentRecord.transactionType == 'WorkOrder'">
-                    <i class="fa fa-eraser">
-                    </i>
-                </span>
-                <span ng-click="vm.reloadForInventoryItemNumber()"
-                    style="pointer-events: auto;cursor:pointer;left: calc(70% + 66px); border: 1px solid #ccc; border-radius: 4px;"
-                    class="form-control-feedback" ng-disabled="vm.currentRecord.transactionType == 'WorkOrder'">
-                    <i class="fa fa-refresh">
-                    </i>
-                </span>
+                <div class="input-group">
+                    <input type="text" id="tcm-itemnumber" ng-model="vm.currentRecord.inventoryItemNumber"
+                        class="form-control"
+                        capitalize="true"
+                        ng-keydown="vm.keydown($event, 'inventoryItemNumber')"
+                        ng-disabled="vm.currentRecord.transactionType == 'WorkOrder'">
+                    <span class="input-group-btn">
+                        <button type="button" ng-click="vm.openInventoryItemNumberFindForm()"
+                            class="btn btn-default" style="line-height: inherit" ng-disabled="vm.currentRecord.transactionType == 'WorkOrder'">
+                            <i class="fa fa-ellipsis-v">
+                            </i>
+                        </button>
+                        <button type="button" ng-click="vm.clearInventoryItemNumber()"
+                            class="btn btn-default" style="line-height: inherit" ng-disabled="vm.currentRecord.transactionType == 'WorkOrder'">
+                            <i class="fa fa-eraser">
+                            </i>
+                        </button>
+                        <button type="button" ng-click="vm.reloadForInventoryItemNumber()"
+                            class="btn btn-default" style="line-height: inherit" ng-disabled="vm.currentRecord.transactionType == 'WorkOrder' || !vm.currentRecord.inventoryItemNumber">
+                            <i class="fa fa-refresh">
+                            </i>
+                        </button>
+                    </span>
+                </div>
             </div>
         </div>
         <div class="col-md-4">
@@ -69,79 +73,79 @@
                 <font color="red">*</font>
             </span>
             <select class="form-control" ng-change="vm.inventoryStatusChanged()"
+                ng-options="type for type in vm.inventoryStatusList"
                 ng-model="vm.currentRecord.inventoryStatus">
-                <option ng-repeat="select in vm.inventoryStatusList" value="{{select}}">{{select}}</option>
             </select>
         </div>
     </div>
-    <div class="row">
+    <div class="row margin-btn-rows">
         <div class="col-md-4">
             <div class="equal-margin">
                 <label>{{vm.vari[0].LOCATION_CODE}}</label>
-                <input type="text" class="form-control input-sm" ng-model="vm.currentRecord.locationCode"
+                <input type="text" class="form-control" ng-model="vm.currentRecord.locationCode"
                     ng-change="vm.valueChanged($event,'locationCode')" />
             </div>
         </div>
         <div class="col-md-4">
             <div class="row no-gutters has-feedback">
                 <label class="ng-binding">{{vm.vari[0].WORK_ORDER}}</label>
-                <input type="text" id="tcm-workorder" ng-model="vm.currentRecord.workOrder"
-                    class="form-control ng-pristine ng-valid ng-not-empty ng-touched"
-                    ng-keydown="vm.keydown($event, 'workOrder')"
-                    ng-disabled="vm.currentRecord.transactionType == 'Inventory'">
-                <span ng-click="vm.openWorkOrderFindForm()"
-                    style="pointer-events: auto;cursor:pointer;left: calc(70% + 0px); border: 1px solid #ccc; border-radius: 4px;"
-                    class="form-control-feedback">
-                    <i class="fa fa-ellipsis-v">
-                    </i>
-                </span>
-                <span ng-click="vm.clearWorkOrder()"
-                    style="pointer-events: auto;cursor:pointer;left: calc(70% + 33px); border: 1px solid #ccc; border-radius: 4px;"
-                    class="form-control-feedback" ng-disabled="vm.currentRecord.transactionType == 'Inventory'">
-                    <i class="fa fa-eraser">
-                    </i>
-                </span>
-                <span ng-click="vm.reloadForWorkOrder()"
-                    style="pointer-events: auto;cursor:pointer;left: calc(70% + 66px); border: 1px solid #ccc; border-radius: 4px;"
-                    class="form-control-feedback" ng-disabled="vm.currentRecord.transactionType == 'Inventory'">
-                    <i class="fa fa-refresh">
-                    </i>
-                </span>
+                <div class="input-group">
+                    <input type="text" id="tcm-workorder" ng-model="vm.currentRecord.workOrder"
+                        class="form-control"
+                        capitalize="true"
+                        ng-keydown="vm.keydown($event, 'workOrder')"
+                        ng-disabled="vm.currentRecord.transactionType == 'Inventory'">
+                    <span class="input-group-btn">
+                        <button type="button" ng-click="vm.openWorkOrderFindForm()" class="btn btn-default"
+                            style="line-height: inherit" ng-disabled="vm.currentRecord.transactionType == 'Inventory'">
+                            <i class="fa fa-ellipsis-v">
+                            </i>
+                        </button>
+                        <button type="button" ng-click="vm.clearWorkOrder()" class="btn btn-default"
+                            style="line-height: inherit" ng-disabled="vm.currentRecord.transactionType == 'Inventory'">
+                            <i class="fa fa-eraser">
+                            </i>
+                        </button>
+                        <button type="button" ng-click="vm.reloadForWorkOrder()" class="btn btn-default"
+                            style="line-height: inherit" ng-disabled="vm.currentRecord.transactionType == 'Inventory'">
+                            <i class="fa fa-refresh">
+                            </i>
+                        </button>
+                    </span>
+                </div>
             </div>
         </div>
         <div class="col-md-4">
             <label class="ng-binding">{{vm.vari[0].ALLOCATION_STATUS}}</label><span>
-                <font color="red">*</font>
+                <font ng-hide="vm.currentRecord.transactionType == 'Inventory'" color="red">*</font>
             </span>
             <select class="form-control" ng-change="vm.allocationStatusChanged()"
-                ng-model="vm.currentRecord.allocationStatus" ng-disabled="vm.currentRecord.transactionType == 'Inventory'">
-                <option ng-repeat="select in vm.allocationStatusList" value="{{select}}">{{select}}</option>
+                ng-model="vm.currentRecord.allocationStatus" ng-disabled="vm.currentRecord.transactionType == 'Inventory'"
+                ng-options = "type for type in vm.allocationStatusList"
+                >
             </select>
         </div>
     </div>
-    <div class="row">
+    <div class="row" style="margin-top: 20px">
         <div class="col-md-12 col-sm-12">
             <div class="pull-right">
-                <button class="btn" title="Beginning" ng-disabled="vm.disabled.First" ng-click="vm.firstRecord()"><i
+                <button class="btn" title="Beginning" ng-disabled="!vm.allowPrev()" ng-click="vm.firstRecord()"><i
                         class="glyphicon glyphicon-step-backward noMargin"></i></button>
-                <button class="btn" title="Back" ng-disabled="vm.disabled.Prev" ng-click="vm.prevRecord()"><i
+                <button class="btn" title="Back" ng-disabled="!vm.allowPrev()" ng-click="vm.prevRecord()"><i
                         class="glyphicon glyphicon-backward noMargin"></i></button>
-                <button class="btn" title="Forward" ng-disabled="vm.disabled.Next" ng-click="vm.nextRecord()"><i
+                <button class="btn" title="Forward" ng-disabled="!vm.allowNext()" ng-click="vm.nextRecord()"><i
                         class="glyphicon glyphicon-forward noMargin"></i></button>
-                <button class="btn" title="End" ng-disabled="vm.disabled.Last" ng-click="vm.lastRecord()"><i
+                <button class="btn" title="End" ng-disabled="!vm.allowNext()" ng-click="vm.lastRecord()"><i
                         class="glyphicon glyphicon-step-forward noMargin"></i></button>
-                <button class="btn" title="Delete" ng-disabled="vm.disabled.Delete" ng-click="vm.deleteRecord()"><i
+                <button class="btn" title="Delete" ng-disabled="!vm.canDelete()" ng-click="vm.deleteRecord()"><i
                         class="glyphicon glyphicon-minus noMargin"></i></button>
             </div>
         </div>
     </div>
-</div>
-
-
-<div class="white-bk" style="padding:20px">
-    <div class="row">
+    <div class="row margin-btn-rows">
         <div class='col-xs-12'>
             <tipgrid gridcontainer="vm.gridListContainer" gridconfig="vm.gridListConfig"
-                results="vm.routingListGridData" lang="vm.vari[0]" pagescope="vm"></tipgrid>
+                results="vm.transactionGridData" lang="vm.vari[0]" pagescope="vm"></tipgrid>
         </div>
     </div>
+</div>

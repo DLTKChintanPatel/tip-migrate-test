@@ -1,4 +1,4 @@
-// LINT_TAG F874EBA5D9BC773250ED0057185B81718B63C668618A972EACF2D54D8D944365
+// LINT_TAG 1E9C773E700BD9E8E758897B988E23A124A17446BA3AB71D72594B9AE27F3F95
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -7159,6 +7159,19 @@ class DataService {
             return this.doPut("tcm/cm/allocationStatus/activateStatus/"+params.id);
 
     } 
+
+    getInventoryStatusByStatusType(params) {
+        return this.doPut("tcm/getInventoryStatusByStatusType", params);
+    }
+
+    getInventoryRecordForTransactionOut(params) {
+        return this.doPut("tcm/getInventoryRecordForTransactionOut", params);
+    }
+
+    saveTcmTransactionOutRecord(params) {
+        return this.doPut("tcm/saveTcmTransactionOutRecord", params);
+    } 
+
     static factory($q, $http, restService) {
         // http://www.sitepoint.com/writing-angularjs-apps-using-es6/
         return new DataService($q, $http, restService);
