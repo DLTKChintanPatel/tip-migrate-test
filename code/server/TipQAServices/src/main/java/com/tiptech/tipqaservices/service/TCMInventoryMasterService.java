@@ -1,4 +1,4 @@
-// LINT_TAG E7F1AEA5DE5228E0C00EF72062CDECF4014C242E94247398B5D3DA9C84B0AB96
+// LINT_TAG 7DEFD9D0AC1855EC6820D47C0C8A1B5D2DFD844FDC189FCA78CD46F07DEDE975
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -269,7 +269,7 @@ public class TCMInventoryMasterService {
         ViewTransactionQueryResponseDTO response = new ViewTransactionQueryResponseDTO();
         List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(userInfo.getBusinessUnit());
         QueryOptionsDTO qOptions = queryService.processQuery(request.getQueryType(), request.getConditions());
-        List<ViewTransactionDTO> transactionList = tcmInventoryDAO.getViewTransactionQueryList(qOptions, request.getrStatus(), request.getBusinessUnit(), businessUnitList);
+        List<ViewTransactionDTO> transactionList = tcmInventoryDAO.getViewTransactionQueryList(qOptions, request.getrStatus(), userInfo.getBusinessUnit(), businessUnitList);
         response.setTransactionList(transactionList);
         return response;
     }

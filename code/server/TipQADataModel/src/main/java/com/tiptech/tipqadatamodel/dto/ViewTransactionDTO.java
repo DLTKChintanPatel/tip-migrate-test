@@ -1,6 +1,7 @@
-// LINT_TAG 43BBA4532C03053BBE2F59574738F046325B0DA3A4C8AA509B68CFAC56D68257
+// LINT_TAG 29915D72FCAEC0C783D657FF7B79A755FDBE2AE8E4ACC6152FB2C7D6687F979E
 package com.tiptech.tipqadatamodel.dto;
 
+import java.math.BigDecimal;
 import java.util.Date;
 import lombok.Getter;
 import lombok.Setter;
@@ -67,13 +68,17 @@ public class ViewTransactionDTO {
         this.inventoryStatus = (String)element[i++];
         this.toolNum = (String)element[i++];
         this.poNumber = (String)element[i++];
-        this.poReleaseNum = (Long)element[i++];
-        this.poLine = (Long)element[i++];
+        this.poReleaseNum = element[i] != null ? ((BigDecimal)element[i]).longValue() : null;
+        i++;
+        this.poLine = element[i] != null ? ((BigDecimal)element[i]).longValue() : null;
+        i++;
         this.dateOfInventory = (Date)element[i++];
         this.receivedBy = (String)element[i++];
         this.shelfLifeExpirationDate = (Date)element[i++];
-        this.requalificationPerformed = (Long)element[i++];
-        this.remainingRoomMinutes = (Long)element[i++];
+        this.requalificationPerformed = element[i] != null ? ((BigDecimal)element[i]).longValue() : null;
+        i++;
+        this.remainingRoomMinutes = element[i] != null ? ((BigDecimal)element[i]).longValue() : null;
+        i++;
         this.receiverNumber = (String)element[i++];
         this.dateReceiverCompleted = (Date)element[i++];
         this.inspectedBy = (String)element[i++];
@@ -89,10 +94,13 @@ public class ViewTransactionDTO {
         this.msdsNumber = (String)element[i++];
         this.partDesc =  (String)element[i++];
         this.mslLevel = (String)element[i++];
-        this.shelfLife = (Long)element[i++];
+        this.shelfLife = element[i] != null ? ((BigDecimal)element[i]).longValue() : null;
+        i++;
         this.cureType = (String)element[i++];
-        this.roomLifeMinutes = (Long)element[i++];
-        this.requalificationLimit = (Long)element[i++];
+        this.roomLifeMinutes = element[i] != null ? ((BigDecimal)element[i]).longValue() : null;
+        i++;
+        this.requalificationLimit = element[i] != null ? ((BigDecimal)element[i]).longValue() : null;
+        i++;
         
         if(this.requalificationLimit != null && this.requalificationPerformed != null) {
             this.requalificationsAllowed = (this.requalificationLimit - this.requalificationPerformed) > 0;

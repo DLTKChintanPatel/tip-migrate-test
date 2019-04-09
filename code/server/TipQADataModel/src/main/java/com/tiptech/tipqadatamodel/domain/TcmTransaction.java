@@ -1,4 +1,4 @@
-// LINT_TAG 739D519CBD71970DA6FA772D4F293705CE330074CE9F6E9FCDB10D8FC9A594C
+// LINT_TAG 51F392921089A8E1ED3C54F8B82164D8472A972CCD93012CBEE6A93A1736C927
 package com.tiptech.tipqadatamodel.domain;
 
 import lombok.Getter;
@@ -35,5 +35,8 @@ public class TcmTransaction extends DomainBase {
     private String inventoryItemNumber;
     private String businessUnit;
     private long tcmTransactionPk;
+    private Date inDate;
+    private Date outDate;
+    private String locationCode;
 
 }

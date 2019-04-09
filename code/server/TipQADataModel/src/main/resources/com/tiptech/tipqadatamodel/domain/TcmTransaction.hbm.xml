@@ -83,6 +83,15 @@
         <property name="businessUnit" type="string">
             <column name="BUSINESS_UNIT" length="3" not-null="true"/>
         </property>
+        <property name="inDate" type="timestamp">
+            <column name="IN_DATE" length="8"/>
+        </property>
+        <property name="outDate" type="timestamp">
+            <column name="OUT_DATE" length="8"/>
+        </property>
+        <property name="locationCode" type="string">
+            <column name="LOCATION_CODE" length="60"/>
+        </property>
     </class>
 </hibernate-mapping>
 
