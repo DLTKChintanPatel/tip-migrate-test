@@ -1,4 +1,4 @@
-// LINT_TAG 32DB436A1A3BD010813027E886AC36EE25F98AB70AEDE35CFF0BCBF6056DD15A
+// LINT_TAG C9F01368E6EEC36ED9B61AD34F99FB512503BBB9C3E23147FE6027F40541E649
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -47,6 +47,8 @@ import com.tiptech.tipqaservices.dto.GageRRAnalysisQueryRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GtToolUseRequestDTO;
 import com.tiptech.tipqadatamodel.dto.StandardToolUsedResponseList;
 import com.tiptech.tipqadatamodel.dto.SaveUpdateGtProcessRequestDTO;
+import com.tiptech.tipqaservices.dto.GageRRDetailsRequestDTO;
+import com.tiptech.tipqaservices.dto.GageRRDetailsResponseDTO;
 import com.tiptech.tipqaservices.dto.GetGtToolUseResponseDTO;
 import com.tiptech.tipqaservices.dto.GtProcCalibResultsRequestDTO;
 import com.tiptech.tipqaservices.dto.GtUpdateCaliResultsRequestDTO;
@@ -339,7 +341,7 @@ public class GageAndToolController {
     }
     
     @RequestMapping(value = "/gt/getGageRrAnalysisQueryResult", method = RequestMethod.PUT)
-    public GageRRAnalysisQueryResonseDTO getTransactionInFromCustomerList(@RequestBody GageRRAnalysisQueryRequestDTO request){
+    public GageRRAnalysisQueryResonseDTO getGageRRAnalysisQueryResult(@RequestBody GageRRAnalysisQueryRequestDTO request){
         GageRRAnalysisQueryResonseDTO response = null;
         try {
             if (request != null && request.validate()) {
@@ -348,6 +350,22 @@ public class GageAndToolController {
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
             response = new GageRRAnalysisQueryResonseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "gt/getGageRrDetailsResults", method = RequestMethod.PUT)
+    public GageRRDetailsResponseDTO getGageRrDetailsResults(@RequestBody GageRRDetailsRequestDTO request){
+        GageRRDetailsResponseDTO response = null;
+        try {
+            if (request != null && request.validate()) {
+                response = gageAndToolService.getGageRrDetailsResults(request);
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new GageRRDetailsResponseDTO();
             response.setMessage(e.getMessage());
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }

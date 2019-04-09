@@ -9652,4 +9652,6 @@ LOG_TRACE = Log Trace
 ANALYSIS = Analysis
 GAGE_R_R_SEQ = Gage R&R Sequence
 APPRAISER = Appraiser
+AVERAGE = Average
+TRIAL = Trial
 RECORD_SOURCE_INSPECTION = Record Source Inspection

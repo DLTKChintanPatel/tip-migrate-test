@@ -1,3 +1,4 @@
+// LINT_TAG 2B7E0EBF92821C2F6D194734C2AE9CC270E871331745AC43FEDC957828C03325
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -5,6 +6,8 @@
  */
 package com.tiptech.tipqadatamodel.dao;
 
+import com.tiptech.tipqadatamodel.domain.GtRrDetail;
+import com.tiptech.tipqadatamodel.domain.GtRrResults;
 import com.tiptech.tipqadatamodel.dto.GageRRAnalysisObj;
 import com.tiptech.tipqadatamodel.dto.GageRRAnalysisQueryResonseDTO;
 import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
@@ -13,6 +16,10 @@ import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
 import static java.util.Objects.isNull;
+import javax.persistence.criteria.CriteriaBuilder;
+import javax.persistence.criteria.CriteriaQuery;
+import javax.persistence.criteria.Predicate;
+import javax.persistence.criteria.Root;
 import org.hibernate.SQLQuery;
 import org.hibernate.Session;
 import org.springframework.stereotype.Repository;
@@ -145,6 +152,47 @@ public class GtRrHeaderDAO extends BaseDAO{
             recList.add(record);
         }
         response.setGageRRAnalysisList(recList);
+        return response;
+    }
+    
+    public List<GtRrDetail> getRRDetail(Session session, long gtrrsn, String businessUnit) {
+        CriteriaBuilder builder = session.getCriteriaBuilder();
+        CriteriaQuery<GtRrDetail> criteria = builder.createQuery(GtRrDetail.class);
+        Root<GtRrDetail> root = criteria.from(GtRrDetail.class);
+
+        final List<Predicate> predicates = new ArrayList<>(6);
+
+        predicates.add(builder.equal(root.get("businessUnit"), businessUnit));
+        predicates.add(builder.equal(root.get("gtrrsn"), gtrrsn));
+        
+        criteria.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
+
+        criteria.orderBy(builder.asc(root.get("sessionSn")));
+        
+        List<GtRrDetail> response = session.createQuery(criteria).getResultList();
+        
+        return response;
+    }
+    
+    public List<GtRrResults> getRRResults(Session session, long gtrrsn, String businessUnit) {
+        CriteriaBuilder builder = session.getCriteriaBuilder();
+        CriteriaQuery<GtRrResults> criteria = builder.createQuery(GtRrResults.class);
+        Root<GtRrResults> root = criteria.from(GtRrResults.class);
+
+        final List<Predicate> predicates = new ArrayList<>(6);
+
+        predicates.add(builder.equal(root.get("businessUnit"), businessUnit));
+        predicates.add(builder.equal(root.get("gtrrsn"), gtrrsn));
+        
+        criteria.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
+
+        criteria.select(root).orderBy(
+            builder.asc(root.get("sessionSn")),
+            builder.asc(root.get("trialNumber"))
+        );
+        
+        List<GtRrResults> response = session.createQuery(criteria).getResultList();
+        
         return response;
     }
 }

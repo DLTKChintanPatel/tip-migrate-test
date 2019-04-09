@@ -1,4 +1,4 @@
-// LINT_TAG 962629C7CBC80C91EEFA71B453C5CAAB6612D2FE3A61D824DF949018899B90AB
+// LINT_TAG 8FCFDEE43980CDEFAD07C60E7D6631A5267C007ACA69422A7D8A78054E9DF826
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -45,6 +45,8 @@ import com.tiptech.tipqadatamodel.domain.GtMasterHist;
 import com.tiptech.tipqadatamodel.domain.GtMasterUsage;
 import com.tiptech.tipqadatamodel.domain.GtPreventMaintenance;
 import com.tiptech.tipqadatamodel.domain.GtNumResult;
+import com.tiptech.tipqadatamodel.domain.GtRrDetail;
+import com.tiptech.tipqadatamodel.domain.GtRrResults;
 import com.tiptech.tipqadatamodel.domain.GtToolUse;
 import com.tiptech.tipqadatamodel.domain.GtTransUse;
 import com.tiptech.tipqadatamodel.domain.GtType;
@@ -62,6 +64,7 @@ import com.tiptech.tipqadatamodel.dto.GtIssuedToUpdateDTO;
 import com.tiptech.tipqadatamodel.dto.GtMasterRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GtProcCalibResultsResponseDTO;
 import com.tiptech.tipqadatamodel.dto.GtProcessResponseDTO;
+import com.tiptech.tipqadatamodel.dto.GtRrDetailsResultsDTO;
 import com.tiptech.tipqadatamodel.dto.GtToolUseRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GtTransRecordDTO;
 import com.tiptech.tipqadatamodel.dto.GtTransactionInFromCustomerDTO;
@@ -81,6 +84,8 @@ import static com.tiptech.tipqadatamodel.util.PropertyHelper.copyProperties;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
 import com.tiptech.tipqaservices.dto.GageRRAnalysisQueryRequestDTO;
+import com.tiptech.tipqaservices.dto.GageRRDetailsRequestDTO;
+import com.tiptech.tipqaservices.dto.GageRRDetailsResponseDTO;
 import com.tiptech.tipqaservices.dto.GetAssetStatusListResponseDTO;
 import com.tiptech.tipqaservices.dto.GetTransactionInByEmployeeListRequestDTO;
 import com.tiptech.tipqaservices.dto.GetTransactionInByEmployeeListResponseDTO;
@@ -1430,6 +1435,39 @@ public class GageAndToolService {
         GageRRAnalysisQueryResonseDTO response = null;
         response =  gtRrHeaderDAO.getGageRRAnalysisQueryResult(request.getBusinessUnit(), request.getSession(), request.getCustomer(), request.getPartNumber(), request.getNominal() , request.getTolerancePlus(), request.getToleranceMinus(), request.getGageNumber(), request.getDateStartedFrom(), request.getDateStartedTo(), request.getPerformedBy(), request.getToolFamily());
         return response;
+    }
+    
+    @Transactional
+    public GageRRDetailsResponseDTO getGageRrDetailsResults(GageRRDetailsRequestDTO req){
+       GageRRDetailsResponseDTO response = new GageRRDetailsResponseDTO();
+
+       Session session = sessionFactory.getCurrentSession();
+       
+       List<GtRrDetail> detList = gtRrHeaderDAO.getRRDetail(session, req.getGtrrsn(), req.getBusinessUnit());
+       
+       List<GtRrResults> resList = gtRrHeaderDAO.getRRResults(session, req.getGtrrsn(), req.getBusinessUnit());
+       
+       List<GtRrDetailsResultsDTO> details = new ArrayList<>();
+       
+       int i = 0;
+       int len = resList.size();
+       
+       for(GtRrDetail det : detList) {
+           GtRrDetailsResultsDTO dto = new GtRrDetailsResultsDTO();
+           copyProperties(det, dto);
+           List<GtRrResults> t = new ArrayList<>();
+           while(i < len && resList.get(i).getSessionSn() == dto.getSessionSn()) {
+               t.add(resList.get(i));
+               i++;
+           }
+           dto.setTrial(t);
+           details.add(dto);
+           
+       }
+       
+       response.setDetails(details);
+
+       return response;
     }
     
     public GetGtToolUseResponseDTO getGtToolUse(GtToolUseRequestDTO request){
