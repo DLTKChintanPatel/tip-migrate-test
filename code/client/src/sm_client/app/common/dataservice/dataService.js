@@ -1,4 +1,4 @@
-// LINT_TAG 1951DF07B21F8B23F34E514A7FB0A9E8A26436ADB109CBF8C02297B6312BA463
+// LINT_TAG C1F309727BB77E209CF73A908F65CFB365F05F7568A0CAD2A084F66F59A13122
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -7092,6 +7092,10 @@ class DataService {
 
     getSampleMethodToSampleSizeList(params) {
         return this.doPut('cm/getSampleMethodToSampleSizeList', params);
+    }
+
+    sampleMethodToSampleSizeSaveOrUpdate(params) {
+        return this.doPut('cm/sampleMethodToSampleSizeSaveOrUpdate', params);
     }
 
     static factory($q, $http, restService) {
