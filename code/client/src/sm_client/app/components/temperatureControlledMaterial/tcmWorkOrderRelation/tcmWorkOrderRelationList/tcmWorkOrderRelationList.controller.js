@@ -16,7 +16,7 @@ class tcmWorkOrderRelationListController extends tcmWorkOrderRelationController 
     constructor(tcmWorkOrderRelationListService, dataService, tcmWorkOrderRelationDomain, $state, $q, $scope, $timeout, messageDialogBoxService) {
         super('tcmWorkOrderList', dataService, tcmWorkOrderRelationDomain, $state, $q, $scope, $timeout, messageDialogBoxService);
 
-        this.tcmWorkOrderListService = tcmWorkOrderRelationListService;
+        this.tcmWorkOrderRelationListService = tcmWorkOrderRelationListService;
         this.dataService = dataService;
         this.domain = tcmWorkOrderRelationDomain;
         this.Scope = $scope;
@@ -51,18 +51,26 @@ class tcmWorkOrderRelationListController extends tcmWorkOrderRelationController 
 
     loadData() {
         let params = {
+            rStatus: 'A',
             parentWorkOrder: this.domain.currentInputField.parentWorkOrder
         };
-        this.tcmWorkOrderListService.getTcmWorkOrderList(params)
+        this.tcmWorkOrderRelationListService.getTcmWorkOrderRelationList(params)
             .then(data => {
-                this.domain.originalGridData = data;
-                // check if there is any data in buffer
-                // if there is then add to originalGridData
-                if (this.domain.currentBuffer.length > 0) {
-                    this.domain.originalGridData = this.domain.originalGridData.concat(this.domain.currentBuffer);
+                if (data.message === null) {
+                    this.domain.originalGridData = data.data;
+                    // check if there is any data in buffer
+                    // if there is then add to originalGridData
+                    if (this.domain.currentBuffer.length > 0) {
+                        let newRecords = this.domain.currentBuffer.filter(function (item) {
+                            return item.meta.intent === 'C';
+                        })
+                        this.domain.originalGridData = this.domain.originalGridData.concat(newRecords);
+                    }
+                    this.tcmWorkOrderGridData = this.domain.originalGridData;
+                } else {
+                    let warningMessage = data.message;
+                    this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 }
-                this.tcmWorkOrderGridData = this.domain.originalGridData;
-
                 this.reLoadData();
             });
     }
@@ -73,7 +81,6 @@ class tcmWorkOrderRelationListController extends tcmWorkOrderRelationController 
         } else {
             this.tcmWorkOrderGridData = this.domain.originalGridData;
         }
-        // this.domain.firstLoad = true;
         this.tcmWorkOrderGridConfig = this.listGetGridConfig(this);
         this.mapSource = new DevExpress.data.DataSource({
             store: this.domain.originalGridData.slice(),
@@ -142,11 +149,9 @@ class tcmWorkOrderRelationListController extends tcmWorkOrderRelationController 
             $log.info('onContentReady');
             superOnContentReady(e);
             let dataGrid = getGridInstance(self.tcmWorkOrderGridContainer);
-            //$log.info('tcm datagrid', dataGrid);
 
             if (this.domain.originalGridData.length > 0) {
                 let filter = dataGrid.getCombinedFilter();
-                //$log.info('filter', filter);
                 let sortOptions = dataGrid.getDataSource() ? dataGrid.getDataSource().sort() : null;
 
                 let lastSelectedRow = self.domain.currentSelectedRecord;
@@ -169,22 +174,14 @@ class tcmWorkOrderRelationListController extends tcmWorkOrderRelationController 
                 if (filter || sortOptions) {
                     self.mapSource.load()
                         .done(function (items) {
-                            //$log.info('My filtered datasource', items);
                             self.domain.currentTcmWorkOrderGridResults = items;
-                            if (!self.domain.firstLoad) {
-                                self.domain.currentRecordIndex = 0;
-                                self.setRecord((self.domain.currentTcmWorkOrderGridResults[self.domain.currentRecordIndex]));
-                                self.changeSelectedRow();
-                            } else {
-                                self.domain.firstLoad = false;
-                            }
                         });
                 }
             }
         }
 
         gridConfig.onSelectionChanged = (e) => {
-            console.log('onSelectionChanged', e);
+            $log.info('onSelectionChanged', e);
             if (this.domain.mode == this.enums.FROM_MODE_NEW || this.domain.mode == this.enums.FROM_MODE_EDIT) {
                 let selectedRows = e.selectedRowKeys;
                 e.component.deselectRows(selectedRows);
@@ -199,7 +196,6 @@ class tcmWorkOrderRelationListController extends tcmWorkOrderRelationController 
             this.domain.currentSelectedRecord = e.data
             this.domain.currentRecordIndex = this.domain.currentTcmWorkOrderGridResults.indexOf(e.data);
 
-            console.log(this.domain);
             // update input field here because onSelectionChanged is fired before onRowClick.
             this.updateInputField();
             // selection change. So, update browse mode button state
@@ -208,24 +204,22 @@ class tcmWorkOrderRelationListController extends tcmWorkOrderRelationController 
             }
 
             if (gridDoubleClick(e)) {
-                console.log(e);
+                $log.info(e);
             }
         }
 
         gridConfig.onRowInserted = (e) => {
-            console.log("Row inserted", e);
             let newRowData = e.data;
-            this.insertRowToDB(newRowData);
+            $log.info(newRowData);
         }
         gridConfig.onRowUpdated = (e) => {
-            console.log("Row Updated", e);
+            $log.info("Row Updated", e);
         }
         gridConfig.onRowRemoved = (e) => {
-            console.log("Row Deleted", e);
+            $log.info("Row Deleted", e);
         }
         gridConfig.onInitNewRow = (e) => {
-            e.data.parentWorkOrder = this.domain.currentInputField.parentWorkOrder;
-            e.data.dateReleased = new Date();
+            $log.info('New row initiated');
         }
 
         gridConfig.stateStoring = initGridStateStoring(self, self.tcmWorkOrderGridContainer, self.tcmWorkOrderGridListGenericName);

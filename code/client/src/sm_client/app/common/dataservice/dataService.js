@@ -31,28 +31,6 @@ class DataService {
         this.systemDelimiter = '';
         this.listDelimiters = ',';
         this.mruMapLoaded = false;
-
-        // dummy data for tcm work order
-        // will be removed on next iteration
-        this.gridData = [
-            {
-                'parentWorkOrder': 'Parent 1', 'childWorkOrder': 'Child 1', 'partNumber': 'part1', 'desc': 'Description 1', 'orderQuantity': 100,
-                'dateReleased': new Date(), 'dateScheduled': new Date()
-            },
-            {
-                'parentWorkOrder': 'Parent 1', 'childWorkOrder': 'Child 2', 'partNumber': 'part1', 'desc': 'Description 1', 'orderQuantity': 200,
-                'dateReleased': new Date(), 'dateScheduled': new Date()
-            },
-            {
-                'parentWorkOrder': 'Parent 1', 'childWorkOrder': 'Child 3', 'partNumber': 'part1', 'desc': 'Description 1', 'orderQuantity': 300,
-                'dateReleased': new Date(), 'dateScheduled': new Date()
-            },
-            {
-                'parentWorkOrder': 'Parent 2', 'childWorkOrder': 'Child 2', 'partNumber': 'part2', 'desc': 'Description 2', 'orderQuantity': 200,     'dateReleased': new Date(), 'dateScheduled': new Date()
-            },
-            {
-                'parentWorkOrder': 'Parent 3', 'childWorkOrder': 'Child 3', 'partNumber': 'part3', 'desc': 'Description 3', 'orderQuantity': 300,     'dateReleased': new Date(), 'dateScheduled': new Date()
-            }];
     }
 
     isUndefinedOrNull(obj) {
@@ -7026,46 +7004,15 @@ class DataService {
         return this.doPut('savetemperaturecontrolledinventorymoduledata', params);
     }
     
-    // tcm work order relation
-    getTcmWorkOrderList(params) {
-        if (params === undefined || params === null || params.length == 0) {
-            return Q.get(this).when([]);
-        }
-        let gridData = angular.copy(this.gridData);
-        let filteredData = gridData.filter((row) => {
-            return row.parentWorkOrder == params.parentWorkOrder;
-        });
-        return Q.get(this).when(filteredData);
+    // tcm work order relation 
+    getTcmWorkOrderRelationList(params) {
+        return this.doPut('tcm/proc/woRelation/getRelationsList', params);
     }
-    addTcmWorkOrderList(params) {
-        if (Array.isArray(params)) {
-            this.gridData = this.gridData.concat(params);
-        } else {
-            this.gridData.push(params);
-        }
+    validateTcmWorkOrderRelationData(params) {
+        return this.doPut('tcm/proc/woRelation/validateRelation', params);
     }
-    deleteTcmWorkOrderRecord(params) {
-        let index = this.gridData.indexOf(params);
-        this.gridData.splice(index, 1);
-    }
-    storeTcmWorkOrderRecord(params) {
-        let data = params;
-        this.gridData = angular.copy(params);
-    }
-    updateTcmWorkOrderRecord(params) {
-        let idx = this.gridData.indexOf(params['old']);
-        let newRecord = angular.copy(params['new']);
-        this.gridData[idx] = newRecord;
-        return Q.get(this).when(true);
-    }
-    checkTcmNewRecordValidity(params) {
-        if (params.parentWorkOrder == null || params.parentWorkOrder == undefined || params.parentWorkOrder.length == 0) {
-            return false;
-        }
-        else if (params.childWorkOrder == null || params.childWorkOrder == undefined || params.childWorkOrder.length == 0) {
-            return false;
-        }
-        return true;
+    patchTcmWorkOrderRelationList(params) {
+        return this.doPut('tcm/proc/woRelation/patchRelations', params);
     }
 	
     getTcmInventoryList(params) {

@@ -5,9 +5,9 @@ class TcmWorkOrderRelationListService {
         this.dataService = dataService;
     }
 
-    getTcmWorkOrderList(params) {
-        return this.dataService.getTcmWorkOrderList(params)
-            .then(result => result);
+    getTcmWorkOrderRelationList(params) {
+        return this.dataService.getTcmWorkOrderRelationList(params)
+            .then(result => result.data);
     }
 
     static factory( dataService ) {
