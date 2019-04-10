@@ -1,21 +1,29 @@
-// LINT_TAG 3F4F5AA10176B4F0445886F3846DDB530ECD87CB9FF0CA994CE9C75A1E8CABE8
+// LINT_TAG B65DF163AF5EF74FB18D20ED10835B29B51B05C6F0EE3D08E914DDA2C293136
 package com.tiptech.tipqadatamodel.dao;
 
-import com.tiptech.tipqadatamodel.domain.*;
-import com.tiptech.tipqadatamodel.dto.*;
 import com.tiptech.tipqadatamodel.util.ConnectionStats;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.ProjectAccess;
 import com.tiptech.tipqadatamodel.util.StringHelper;
-import org.apache.commons.lang.StringUtils;
-import org.apache.logging.log4j.LogManager;
-import org.apache.logging.log4j.Logger;
-import org.hibernate.*;
-import org.hibernate.criterion.Restrictions;
-import org.hibernate.query.NativeQuery;
-import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.stereotype.Repository;
-import org.springframework.transaction.annotation.Transactional;
+import com.tiptech.tipqadatamodel.domain.GWorkOrderOperationSteps;
+import com.tiptech.tipqadatamodel.domain.GWorkOrderType;
+import com.tiptech.tipqadatamodel.domain.GWorkOrders;
+import com.tiptech.tipqadatamodel.domain.GWorkOrdersPickList;
+import com.tiptech.tipqadatamodel.domain.SnBomLower;
+import com.tiptech.tipqadatamodel.domain.SnTransCurr;
+import com.tiptech.tipqadatamodel.domain.ZNextId;
+import com.tiptech.tipqadatamodel.dto.UpdateWorkOrderOperationStepsRequestDTO;
+import com.tiptech.tipqadatamodel.dto.WoOpStepResultDTO;
+import com.tiptech.tipqadatamodel.dto.WorkListResults;
+import com.tiptech.tipqadatamodel.dto.WorkListRouting;
+import com.tiptech.tipqadatamodel.dto.WorkOrderOperationStepDTO;
+import com.tiptech.tipqadatamodel.dto.WorkOrderOperationsListResponseDTO;
+import com.tiptech.tipqadatamodel.dto.WorkOrderOperationsResponseDTO;
+import com.tiptech.tipqadatamodel.dto.WorkOrderQueryRequestDTO;
+import com.tiptech.tipqadatamodel.dto.WorkOrderQueryResult;
+import com.tiptech.tipqadatamodel.dto.WorkOrderTravelerDetailReportDTO;
+import com.tiptech.tipqadatamodel.dto.WorkOrderTravelerInProcessInspectionDTO;
+import com.tiptech.tipqadatamodel.dto.WorkOrderTravelerTransactionSequencesDTO;
 
 import java.math.BigDecimal;
 import java.sql.SQLException;
@@ -1586,12 +1594,48 @@ public class WorkOrderDAO extends BaseDAO {
         return responseList;
     }
     
-    public List<GWorkOrders> getOpenWorkOrders(List<String> businessUnitList) {
-        List<QueryCondition> conditions = new ArrayList<>();
-        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));
-        conditions.add(new QueryCondition(ConditionType.NE, "workOrderStatus", "CLS"));
-        conditions.add(new QueryCondition(ConditionType.EQ, "RStatus", "A"));
-        return queryList(GWorkOrders.class, conditions);
+    public List<GWorkOrders> getOpenWorkOrders(String operationCode, String stepOrder,
+            String stepOrderSub, List<String> businessUnitList, String businessUnit) {
+
+        StringBuilder sb = new StringBuilder(2048);
+        sb.append(" SELECT * FROM G_WORK_ORDERS ");
+        sb.append(" WHERE G_WORK_ORDERS.BUSINESS_UNIT = :businessUnit ");
+        sb.append(" AND G_WORK_ORDERS.R_STATUS = 'A' ");
+        sb.append(" AND G_WORK_ORDERS.WORK_ORDER_STATUS <> 'CLS' ");
+        sb.append(" AND (SELECT COUNT(G_WORK_ORDER_OPERATION_STEPS.G_WORK_ORDER_OPER_STEPS_PK) \n");
+        sb.append(" FROM G_WORK_ORDER_OPERATION_STEPS \n ");
+        sb.append(" LEFT JOIN G_OPERATION_HIST \n ");
+        sb.append(" ON     (G_WORK_ORDER_OPERATION_STEPS.OPERATION_CODE = \n ");
+        sb.append(" G_OPERATION_HIST.OPERATION_CODE) \n ");
+        sb.append(" AND (G_WORK_ORDER_OPERATION_STEPS.OPCODE_REVISION = \n ");
+        sb.append(" G_OPERATION_HIST.REVISION) \n ");
+        sb.append(" AND (G_OPERATION_HIST.BUSINESS_UNIT IN (:businessUnitList)) \n ");
+        sb.append(" WHERE G_WORK_ORDER_OPERATION_STEPS.STEP_SN IN \n ");
+        sb.append(" (  SELECT MAX (STEP_SN) \n ");
+        sb.append(" FROM G_WORK_ORDER_OPERATION_STEPS \n ");
+        sb.append(" WHERE     WORK_ORDER = G_WORK_ORDERS.WORK_ORDER \n ");
+        sb.append(" AND BUSINESS_UNIT = :businessUnit \n ");
+        sb.append(" AND ROUTE_REV <= G_WORK_ORDERS.ROUTE_REV \n ");
+        sb.append(" GROUP BY GROUP_ID) \n ");
+        sb.append(" AND (G_WORK_ORDER_OPERATION_STEPS.STEP_ORDER = :stepOrder) \n ");
+        sb.append(" AND (G_WORK_ORDER_OPERATION_STEPS.OPERATION_CODE = :operationCode) \n ");
+        sb.append(" AND (G_WORK_ORDER_OPERATION_STEPS.STEP_ORDER_SUB = :stepOrderSub) \n ");
+        sb.append(" AND (G_WORK_ORDER_OPERATION_STEPS.OPERATION_STATUS IN ('W','S')) \n ");
+        sb.append(" AND (G_WORK_ORDER_OPERATION_STEPS.BUSINESS_UNIT = :businessUnit) \n ");
+        sb.append(" AND (G_WORK_ORDER_OPERATION_STEPS.R_STATUS = 'A') ) > 0 \n ");
+
+        String sql = sb.toString();
+
+        Session session = sessionFactory.getCurrentSession();
+        NativeQuery query = session.createNativeQuery(sql, GWorkOrders.class);
+        query.setParameterList("businessUnitList", businessUnitList);
+        query.setParameter("businessUnit", businessUnit);
+        query.setParameter("stepOrder", stepOrder);
+        query.setParameter("operationCode", operationCode);
+        query.setParameter("stepOrderSub", stepOrderSub);
+
+        List<GWorkOrders> resultList = query.list();
+        return resultList;
     }
     
     public List<GWorkOrders> getOpenWorkOrders(String routeCode, Long routeNumber, Long routeRev, List<String> businessUnitList) {

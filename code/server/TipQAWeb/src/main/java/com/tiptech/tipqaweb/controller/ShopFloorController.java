@@ -1,4 +1,4 @@
-// LINT_TAG 16227AF07CDA4844E658F8517CA0E1276A3ADDE1A6A922D14A773F4A8031F75E
+// LINT_TAG 9014B9EB1F9E42260F87BC12BA52B6A0AACC8FB2377918986CEFC07401B22D8D
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -61,7 +61,6 @@ import com.tiptech.tipqaservices.dto.WorkOrderSnOperationsListRequestDTO;
 import com.tiptech.tipqaservices.dto.WorkOrderSnOperationsListResponseDTO;
 import com.tiptech.tipqaservices.service.ShopFloorService;
 import com.tiptech.tipqadatamodel.aspect.Loggable;
-import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
 import com.tiptech.tipqaservices.dto.GetOpenWorkOrdersResponseDTO;
 import com.tiptech.tipqaservices.dto.GetRouteOperationStepsForMassUpdateRequestDTO;
 import com.tiptech.tipqaservices.dto.GetRouteOperationStepsForMassUpdateResponseDTO;
@@ -670,7 +669,7 @@ public class ShopFloorController {
     }
     
     @RequestMapping(value = "/getOpenWorkOrdersForWorkInstructionMassUpdate", method = RequestMethod.PUT)
-    public GetOpenWorkOrdersResponseDTO getOpenWorkOrdersForWorkInstructionMassUpdate(@RequestBody BaseRequestDTO req){
+    public GetOpenWorkOrdersResponseDTO getOpenWorkOrdersForWorkInstructionMassUpdate(@RequestBody GetWorkOrderOperationStepsForMassUpdateRequestDTO req){
         GetOpenWorkOrdersResponseDTO response = null;
         try {
             if (req != null && req.validate()) {

@@ -1,4 +1,4 @@
-// LINT_TAG 2A342B9A2A03DC6F2C0ED17D956ACE4BDD1467B10E2AB93F0215BE0C813E6C5D
+// LINT_TAG B2B574C8D96328323EAEF740A3E30EA0013D81F15B6AAF092C8C46808E8BF940
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -57,7 +57,6 @@ import com.tiptech.tipqadatamodel.domain.SnTransSpecInstRel;
 import com.tiptech.tipqadatamodel.domain.ZNextId;
 import com.tiptech.tipqadatamodel.dto.AssignedSerialNumberForWorkOrderDTO;
 import com.tiptech.tipqadatamodel.dto.AttachmentRequestDTO;
-import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
 import com.tiptech.tipqadatamodel.dto.FindFormRouteCodeRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GSerialAssignDTO;
 import com.tiptech.tipqadatamodel.dto.OpenWOWaitingOperationRoutingRecordAndRouteCodeTemplateRequestDTO;
@@ -2384,11 +2383,11 @@ public class ShopFloorService {
        return response;
    }
    
-    public GetOpenWorkOrdersResponseDTO getOpenWorkOrdersForWorkInstructionMassUpdate(BaseRequestDTO req) {
+    public GetOpenWorkOrdersResponseDTO getOpenWorkOrdersForWorkInstructionMassUpdate(GetWorkOrderOperationStepsForMassUpdateRequestDTO req) {
         GetOpenWorkOrdersResponseDTO response = new GetOpenWorkOrdersResponseDTO();
-        List<String> buList = new ArrayList<>();
-        buList.add(req.getBusinessUnit());
-        response.setWorkOrderList(workOrderDAO.getOpenWorkOrders(buList));
+        List<String> buList = businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit());
+        response.setWorkOrderList(workOrderDAO.getOpenWorkOrders(req.getOperationCode(), req.getStepOrder(),
+                    req.getStepOrderSub(), buList, req.getBusinessUnit()));
         return response;
     }
 
