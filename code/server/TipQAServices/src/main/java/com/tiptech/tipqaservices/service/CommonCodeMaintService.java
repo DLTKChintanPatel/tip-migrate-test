@@ -1,4 +1,4 @@
-// LINT_TAG 36426C280556C8B07AB08DF364423944EC1ECF1DC7F21364FC1AD016E8792894
+// LINT_TAG FCFE4BE1ABE355BFABC7CDB2A02B4D722AF2F2DDB6EC3033843015499C1179C
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -3418,7 +3418,6 @@ public class CommonCodeMaintService {
             
             //get Common or Specific Criteria
             if(("C").equals(crit.getCritType())){
-
                 GtCommCritHist calHist = gtCommCritDAO.getCommonCriteriaHist(businessUnits, crit.getCritRev(), crit.getCritSn());
                 crit.setCritDesc(calHist.getCritDesc());
                 crit.setInstructionMtsn(calHist.getInstMtsn());
@@ -3428,7 +3427,7 @@ public class CommonCodeMaintService {
                 crit.setMeasurementReq(calHist.getMeasurementReq());
                 crit.setMinimumNumberToolsRequired(calHist.getMinimumNumberToolsRequired());
                 crit.setUnits2(calHist.getUnits2());
-            } else {
+            } else if(("S").equals(crit.getCritType())){
                 GtCalCriteriahst calHist = gtCalCriteriaSpecificDAO.getCommonCalibration(businessUnits, crit.getCritRev(), crit.getCritCode());
                 crit.setCritDesc(calHist.getCritDesc());
                 crit.setInstructionMtsn(calHist.getInstMtsn());
@@ -3439,6 +3438,9 @@ public class CommonCodeMaintService {
                 crit.setComponentPartNumber(calHist.getComponentPartNumber());
                 crit.setMinimumNumberToolsRequired(calHist.getMinimumNumberToolsRequired());
                 crit.setUnits2(calHist.getUnits2());
+            } else {
+                //blank criteria 
+                crit.setCritDesc("INFO");
             }
             
             // get Memo Text

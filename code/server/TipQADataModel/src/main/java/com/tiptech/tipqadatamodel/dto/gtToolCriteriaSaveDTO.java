@@ -1,4 +1,4 @@
-// LINT_TAG C387A400C7F8C963FBA294EA84B9B04F5896C902947BC21604731235788619A8
+// LINT_TAG 89F8699E722B8C847CE35F60E4AC3761C82C7B474A0869FD026D42E19850B045
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -14,13 +14,21 @@ public class gtToolCriteriaSaveDTO extends gtToolCriteriaDTO {
     private boolean isNewCriteriaRow;
     private boolean isNewMeasurement;
     private boolean isResultTextRevised;
-    private boolean isBlankInstRevised;
-    private boolean isSuppressedCriteriaClearing;
+    private boolean isEdited;
+    
     //fields for validation 
     private boolean hasBeenOverridden;
     private String overrideComments;
     private Long overrideAttachmentGrp; 
     private String whoApprovedOverride;
+
+    public boolean isIsEdited() {
+        return isEdited;
+    }
+
+    public void setIsEdited(boolean isEdited) {
+        this.isEdited = isEdited;
+    }
 
     public boolean isIsNewCriteriaRow() {
         return isNewCriteriaRow;
@@ -44,22 +52,6 @@ public class gtToolCriteriaSaveDTO extends gtToolCriteriaDTO {
 
     public void setIsResultTextRevised(boolean isResultTextRevised) {
         this.isResultTextRevised = isResultTextRevised;
-    }
-
-    public boolean isIsBlankInstRevised() {
-        return isBlankInstRevised;
-    }
-
-    public void setIsBlankInstRevised(boolean isBlankInstRevised) {
-        this.isBlankInstRevised = isBlankInstRevised;
-    }
-
-    public boolean isIsSuppressedCriteriaClearing() {
-        return isSuppressedCriteriaClearing;
-    }
-
-    public void setIsSuppressedCriteriaClearing(boolean isSuppressedCriteriaClearing) {
-        this.isSuppressedCriteriaClearing = isSuppressedCriteriaClearing;
     }
 
     public boolean isHasBeenOverridden() {

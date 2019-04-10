@@ -1,4 +1,4 @@
-// LINT_TAG 92C279EEC5B078A7AD5D0D78A4A8BEA6B609CD88B4556317425BB47C86FE0DA0
+// LINT_TAG 6F2C4DC1E754B0CB32A0280789996E0C681D26F67A1CB83BACCFC6C18C4B8C76
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -6,7 +6,9 @@
  */
 package com.tiptech.tipqadatamodel.dto;
 
+import com.tiptech.tipqadatamodel.domain.GtPreventMaintenance;
 import java.math.BigDecimal;
+import java.util.List;
 
 /**
  *
@@ -33,8 +35,15 @@ public class GtProcessInitDTO {
     private boolean uses;
     private boolean interval;
     
-    //add in procedure codes object 
-    
+    List<GtPreventMaintenance> prevMaintenanceList;
+
+    public List<GtPreventMaintenance> getPrevMaintenanceList() {
+        return prevMaintenanceList;
+    }
+
+    public void setPrevMaintenanceList(List<GtPreventMaintenance> prevMaintenanceList) {
+        this.prevMaintenanceList = prevMaintenanceList;
+    }
 
     public String getCalType() {
         return calType;

@@ -1,4 +1,4 @@
-// LINT_TAG F714B3E7AA1DDB8071022DE924DB4ED6A951E54345B56671649B3551BC521BA
+// LINT_TAG 396945BC1726A75ED010B3C399B2BEB893B1CCCD7C433842591158B7BB6A88C
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -298,6 +298,16 @@ public class GtProcessDAO extends BaseDAO {
         cr.add( Restrictions.eq( "businessUnit", businessUnit ) );
         List<GtCalResult> inspections = cr.list();
         return inspections;
+    }
+    
+    public GtCalResult getGtCalResult ( String businessUnit, long gtsn, String critCode ) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria( GtCalResult.class );
+        cr.add( Restrictions.eq( "gtsn", gtsn ) );
+        cr.add( Restrictions.eq( "critCode", critCode ) );
+        cr.add( Restrictions.eq( "businessUnit", businessUnit ) );
+        GtCalResult inspection = (GtCalResult) cr.uniqueResult();
+        return inspection;
     }
     
     public List<GtCommToCrit> getGtComToCritList ( String businessUnit, String commRefNum ) {
