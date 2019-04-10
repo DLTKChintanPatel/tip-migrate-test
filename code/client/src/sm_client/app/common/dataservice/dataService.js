@@ -1,4 +1,4 @@
-// LINT_TAG 358849169C09CE15DB420C0DDCB84D04C1466D31E6827885D3A27F9CB1FBECFC
+// LINT_TAG 1A181AB553D023D4EC3048725A934EDDE2EDD1C387C51002CE7AFCFFD54EBDD1
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -7175,6 +7175,10 @@ class DataService {
     saveTcmTransactionOutRecord(params) {
         return this.doPut("tcm/saveTcmTransactionOutRecord", params);
     } 
+
+    getInventoryItemNumberRecords(params){
+        return this.doPut('tcm/getInventoryItemNumberRecords', params);
+    }
 
     static factory($q, $http, restService) {
         // http://www.sitepoint.com/writing-angularjs-apps-using-es6/

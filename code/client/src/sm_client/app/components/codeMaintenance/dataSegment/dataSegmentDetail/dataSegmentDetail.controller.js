@@ -1,4 +1,4 @@
-// LINT_TAG CA1B64D3F053B5886A1298A6B0BCA7ED5E4626A89B561455F50722F6B413BA82
+// LINT_TAG 7652F4749E1A3D98002EE88D05BE20C5EB0E4C6A6DA1FBAED59C698DB877BB71
 'use strict';
 import $log from 'hlog';
 import DataSegmentController from './../dataSegment.controller';
@@ -19,6 +19,12 @@ class DataSegmentDetailController extends DataSegmentController {
         this.domain = datasegmentdomain;
         this.dataSegmentHistoryGridContainer = this.enums.DATA_SEGMENT_HISTORY_GRID_CONTAINER;
         this.dataSegmentHistoryGenericName = this.enums.DATA_SEGMENT_HISTORY_GENERIC_NAME;
+        this.invItemNumberGridContainer = "invItemNumberGridContainer";
+        this.invItemNumberGridGenericName = "invItemNumberGridGenericName"; 
+        this.invItemNumberGridData = [];
+        this.currentInvItemNumberSelectedRecord = {};
+        this.submitData = {};
+        this.invItemNumberGridConfig = this.getListInvItemNumberGridConfig(this);
         this.methods = ['%', 'F'];
         this.methodDescs = { '%': this.vari[0].PERCENTAGE, 'F': this.vari[0].FIXED_SIZE }
         this.methodDesc = '';
@@ -52,6 +58,73 @@ class DataSegmentDetailController extends DataSegmentController {
             "connectWith": '#CAIdentificationParentId .tipitem',
             'ui-floating': true
         };
+    }
+
+    getListInvItemNumberGridConfig(self){
+        let gridConfig = new GridController().getGridDefaultConfig();
+        gridConfig.columns = self.dataSegmentDetailService.getInvItemNumberGridColumns(this.vari[0]);
+        gridConfig.columnAutoWidth = true;
+        gridConfig.wordWrapEnabled = true;
+       
+        gridConfig.scrolling = {
+            mode: 'infinite'
+        };
+        gridConfig.height = 200;
+        gridConfig.bindingOptions = {
+            dataSource: 'vm.results'
+        };
+        
+        gridConfig.onContentReady = (e) => {
+            $log.info('onContentReady');
+            this.invItemNumberGridData = e.component.getVisibleRows().map(row => row.data);
+            if(self.invItemNumberGridData.length > 0){
+                var keys = e.component.getSelectedRowKeys();
+                let lastSelectedRow = self.currentInvItemNumberSelectedRecord;
+                if(keys.length == 0 && (lastSelectedRow == null || angular.equals(lastSelectedRow, {}))){
+                    e.component.selectRowsByIndexes(0);
+                    self.currentInvItemNumberSelectedRecord = e.component.getSelectedRowsData()[0];
+                } else{
+                    e.component.selectRows(this.currentInvItemNumberSelectedRecord, false);
+                }
+            }
+        };
+
+        gridConfig.onSelectionChanged = (e) => {
+            $log.info('onSelectionChanged', e);
+            this.currentInvItemNumberSelectedRecord = e.component.getSelectedRowsData()[0];
+        };
+
+        gridConfig.onRowClick = (e) => {
+        };
+        return gridConfig;
+    }
+
+    getInvItemNumberGridDataList(){
+        let params = {
+            inventoryItemNumber: this.submitData.invItemNumber,
+            businessUnit: this.userData.businessUnit
+        };
+        this.dataSegmentDetailService.getInventoryItemNumberRecords(params).then(result => {
+            if(result.message){
+                let msg = result.message;
+                let warningMessage = this.vari[0].msg ? this.vari[0].msg : msg;
+                this.showWarningMessage(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+            } else if(this.objectIsEmpty(result.inventoryRecords)){
+                this.showWarningMessage(this.vari[0].PLEASE_ENTER_A_VALID_INVENTORY_ITEM_NUMBER, this.enums.MESSAGE_DIALOG_BOX.OK);
+            } else{
+                this.invItemNumberGridData = result.inventoryRecords;
+            }
+            this.clearInventoryItemNumber();
+        });
+        
+    }
+
+    showWarningMessage(msg, decision) {
+        return this.messageDialogBoxService.show(this.getVariMessage(msg), decision);
+    }
+
+    clearInventoryItemNumber(){
+        this.submitData.invItemNumber = '';
     }
 
     methodChanged() {
