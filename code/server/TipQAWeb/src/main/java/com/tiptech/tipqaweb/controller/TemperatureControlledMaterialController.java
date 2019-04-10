@@ -1,8 +1,9 @@
-// LINT_TAG 51A6508E0F9C458B3D2D13A3B99863A16C6010269B053BA7B194C8C293CC8270
+// LINT_TAG E8511566183F49C2A0910890AA9A330EC7E8D022C6CE64CA06D8F35ADE6A1B29
 package com.tiptech.tipqaweb.controller;
 
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
+import com.tiptech.tipqadatamodel.dto.TCMInventoryListResponseDTO;
 import com.tiptech.tipqaservices.dto.GetInventoryRecordForTransactionOutRequestDTO;
 import com.tiptech.tipqaservices.dto.GetInventoryRecordForTransactionOutResponseDTO;
 import com.tiptech.tipqaservices.dto.ImSetupListResponseDTO;
@@ -70,7 +71,7 @@ public class TemperatureControlledMaterialController {
         }
         return response;
     }
-
+    
     @RequestMapping(value = "tcm/saveTcmTransactionOutRecord", method = RequestMethod.PUT)
     public BaseDTO saveTcmTransactionOutRecord(@RequestBody GetInventoryRecordForTransactionOutResponseDTO req) {
         BaseDTO response = null;
@@ -95,6 +96,21 @@ public class TemperatureControlledMaterialController {
             }
         } catch (Exception e) {
             response = new TcmInventoryStatusByStatusTypeResponseDTO();
+            logger.error(e.getMessage(), e);
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "tcm/getInventoryItemNumberRecords", method = RequestMethod.PUT)
+    public TCMInventoryListResponseDTO getInventoryItemNumberRecords(@RequestBody GetInventoryRecordForTransactionOutRequestDTO request){
+        TCMInventoryListResponseDTO response = null;
+        try{
+            if(request != null && request.validate()){
+                response = temperatureControlledMaterialService.getInventoryItemNumberRecords(request);
+            }
+        } catch(Exception e){
+            response = new TCMInventoryListResponseDTO();
             logger.error(e.getMessage(), e);
             response.setMessage(e.getMessage());
         }

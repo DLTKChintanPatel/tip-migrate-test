@@ -1,4 +1,4 @@
-// LINT_TAG E1832B19FAC3350D499DA3BBD4F98CFA3A7913BBDEA88425993C0C21EFB57565
+// LINT_TAG AD3DB9A5C26942AD49D55505814CD1D88598DBEFA2CE1D51981F0DD6383E01C5
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.SecurityDAO;
@@ -16,6 +16,8 @@ import com.tiptech.tipqadatamodel.domain.TcmTransaction;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
 import com.tiptech.tipqadatamodel.dto.IMInventoryTransactionRecordDTO;
+import com.tiptech.tipqadatamodel.dto.TCMInventoryListResponseDTO;
+import com.tiptech.tipqadatamodel.dto.TCMInventoryRecordDTO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import com.tiptech.tipqaservices.dto.GetInventoryRecordForTransactionOutRequestDTO;
@@ -200,6 +202,27 @@ public class TemperatureControlledMaterialService {
         List<String> withParentBuList = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
         TcmInventoryStatusByStatusTypeResponseDTO response = new TcmInventoryStatusByStatusTypeResponseDTO();
         response.setInventoryStatusList(tcmInventoryStatusDAO.getInventoryStatusByStatusType(request.getStatusType(), withParentBuList));
+        return response;
+    }
+    
+    public TCMInventoryListResponseDTO getInventoryItemNumberRecords(GetInventoryRecordForTransactionOutRequestDTO req) throws Exception {
+        List<String> buList = new ArrayList<>();
+        buList.add(req.getBusinessUnit());
+        List<String> withParentBuList = businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit());
+        List<TCMInventoryRecordDTO> inventoryRecordList = new ArrayList<>();
+        TCMInventoryListResponseDTO response = new TCMInventoryListResponseDTO();
+        boolean success = true;
+        
+        inventoryRecordList = temperatureControlledMaterialDAO.getInventoryItemNumberRecords(
+                req.getInventoryItemNumber(), buList, withParentBuList);
+
+        if (inventoryRecordList.isEmpty()) {
+            success = false;
+            response.setMessage("PLEASE_ENTER_A_VALID_INVENTORY_ITEM_NUMBER");
+        }
+        if (success == true) {
+            response.setInventoryRecords(inventoryRecordList);
+        }
         return response;
     }
 }
