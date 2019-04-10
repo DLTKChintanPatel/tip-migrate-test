@@ -1,4 +1,4 @@
-// LINT_TAG 608E731D31DEBF5B054CD2341D58B1A2A5C1861E33E25F0F88960C06717597D4
+// LINT_TAG F1C58DD7426C8F568E46A8D41B91474BC0E610745BA615C66F2F6CE1526B9602
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -46,6 +46,8 @@ import com.tiptech.tipqadatamodel.domain.GtMasterHist;
 import com.tiptech.tipqadatamodel.domain.GtMasterUsage;
 import com.tiptech.tipqadatamodel.domain.GtPreventMaintenance;
 import com.tiptech.tipqadatamodel.domain.GtNumResult;
+import com.tiptech.tipqadatamodel.domain.GtRrDetail;
+import com.tiptech.tipqadatamodel.domain.GtRrResults;
 import com.tiptech.tipqadatamodel.domain.GtStatus;
 import com.tiptech.tipqadatamodel.domain.GtToolUse;
 import com.tiptech.tipqadatamodel.domain.GtTransUse;
@@ -65,6 +67,7 @@ import com.tiptech.tipqadatamodel.dto.GtMasterRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GtProcCalibResultsResponseDTO;
 import com.tiptech.tipqadatamodel.dto.GtProcessInitDTO;
 import com.tiptech.tipqadatamodel.dto.GtProcessResponseDTO;
+import com.tiptech.tipqadatamodel.dto.GtRrDetailsResultsDTO;
 import com.tiptech.tipqadatamodel.dto.GtToolUseRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GtTransRecordDTO;
 import com.tiptech.tipqadatamodel.dto.GtTransactionInFromCustomerDTO;
@@ -86,6 +89,8 @@ import static com.tiptech.tipqadatamodel.util.PropertyHelper.getNullPropertyName
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
 import com.tiptech.tipqaservices.dto.GageRRAnalysisQueryRequestDTO;
+import com.tiptech.tipqaservices.dto.GageRRDetailsRequestDTO;
+import com.tiptech.tipqaservices.dto.GageRRDetailsResponseDTO;
 import com.tiptech.tipqaservices.dto.GetAssetStatusListResponseDTO;
 import com.tiptech.tipqaservices.dto.GetTransactionInByEmployeeListRequestDTO;
 import com.tiptech.tipqaservices.dto.GetTransactionInByEmployeeListResponseDTO;
@@ -1443,6 +1448,39 @@ public class GageAndToolService {
         return response;
     }
     
+    @Transactional
+    public GageRRDetailsResponseDTO getGageRrDetailsResults(GageRRDetailsRequestDTO req){
+       GageRRDetailsResponseDTO response = new GageRRDetailsResponseDTO();
+
+       Session session = sessionFactory.getCurrentSession();
+       
+       List<GtRrDetail> detList = gtRrHeaderDAO.getRRDetail(session, req.getGtrrsn(), req.getBusinessUnit());
+       
+       List<GtRrResults> resList = gtRrHeaderDAO.getRRResults(session, req.getGtrrsn(), req.getBusinessUnit());
+       
+       List<GtRrDetailsResultsDTO> details = new ArrayList<>();
+       
+       int i = 0;
+       int len = resList.size();
+       
+       for(GtRrDetail det : detList) {
+           GtRrDetailsResultsDTO dto = new GtRrDetailsResultsDTO();
+           copyProperties(det, dto);
+           List<GtRrResults> t = new ArrayList<>();
+           while(i < len && resList.get(i).getSessionSn() == dto.getSessionSn()) {
+               t.add(resList.get(i));
+               i++;
+           }
+           dto.setTrial(t);
+           details.add(dto);
+           
+       }
+       
+       response.setDetails(details);
+
+       return response;
+    }
+    
     public GetGtToolUseResponseDTO getGtToolUse(GtToolUseRequestDTO request){
         List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
         GetGtToolUseResponseDTO response = new GetGtToolUseResponseDTO();
@@ -2030,7 +2068,7 @@ public class GageAndToolService {
                 
         List<gtToolCriteriaSaveDTO> critList = new ArrayList();
         gtToolCriteriaDTO dto = new gtToolCriteriaDTO();
-        copyProperties( inputCriteriaDTO, dto, PropertyHelper.getNullPropertyNames( inputCriteriaDTO ) );
+        copyProperties( inputCriteriaDTO, dto, getNullPropertyNames( inputCriteriaDTO ) );
         GtNumResult gtNumResult = null;
         // Blank Criteria
         if ( inputCriteriaDTO.getPreloadQtyType() != null ) {
@@ -2096,8 +2134,8 @@ public class GageAndToolService {
             throw new IllegalArgumentException( DebugUtility.objToString( gtNumResult, GtNumResult.class ) );
         }
         gtToolCriteriaSaveDTO c = new gtToolCriteriaSaveDTO();
-        copyProperties( dto, c, PropertyHelper.getNullPropertyNames( dto ) );
-        copyProperties( gtNumResult, c, PropertyHelper.getNullPropertyNames( gtNumResult ) );
+        copyProperties( dto, c, getNullPropertyNames( dto ) );
+        copyProperties( gtNumResult, c, getNullPropertyNames( gtNumResult ) );
         return c;
     }
     
