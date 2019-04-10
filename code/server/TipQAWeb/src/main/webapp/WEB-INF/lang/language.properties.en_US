@@ -9630,6 +9630,7 @@ EXPLODE_REF_DESIGNATOR = Explode Reference Designator / Serialized Quantity
 WORK_ORDER_SUB_AGENTS = Work Order Sub-Agents
 WO_PICK_LIST = WO Pick List
 SET_DYNAMIC_PARAMETERS = Set %1% Parameters
+SET_PM_PARAMETERS = Set PM Parameters
 WO_BOM = WO BOM
 WO_ROUTING = WO Routing
 WO_CUSTOMER = WO Customer
