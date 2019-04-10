@@ -220,13 +220,23 @@
                                 <input type="number" class="form-control input-width" ng-model="vm.humidity">
                             </div>
                         </div>
-                        <div class="row">
+                        <div>
                             <fieldset class="scheduler-border">
                                 <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].PM_TYPE}}">{{vm.vari[0].PM_TYPE}}</legend>
                                 <div class="col-sm-6" ng-repeat="option in vm.pmTypeList">
-                                    <input type="checkbox" ng-model="option.selected" ng-readonly="option.isReadOnly"/>{{option.name}}
+                                    <input type="checkbox" ng-model="option.selected" ng-disabled="!option.available"/>{{option.name}}
+                                    <span ng-show="!option.available && !option.alreadyStarted" class="required">{{vm.vari[0].UNAVAILABLE_LOWERCASE}}</span>
+                                    <span ng-show="option.alreadyStarted" class="required">{{vm.vari[0].ALREADY_STARTED_LOWERCASE}}</span>
                                 </div>
                             </fieldset>
+                        </div>
+                        <div class="row">
+                            <div class="col-sm-6">
+                                <button type="button" class="btn btn-default" class="form-control input-width" ng-click="vm.performAllPmDue()" ng-attr-title="{{vm.vari[0].PERFORM_ALL_PM_DUE}}">{{ vm.vari[0].PERFORM_ALL_PM_DUE}} </button>
+                            </div>
+                            <div class="col-sm-6">
+                                <button type="button" class="btn btn-default" class="form-control input-width" ng-click="vm.resetToSelectedPm()" ng-attr-title="{{vm.vari[0].RESET_TO_SELECTED_PM}}">{{ vm.vari[0].RESET_TO_SELECTED_PM}} </button>
+                            </div>
                         </div>
                         <div class="row">
                             <div class='col-xs-12'>

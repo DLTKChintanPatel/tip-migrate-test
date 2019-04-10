@@ -1,4 +1,4 @@
-// LINT_TAG 685D0C2B2B1D7213D4E0C56582E66AB791D87798980E49107FF0CBF25CC5FA65
+// LINT_TAG F3D5B6FBA183A52602D3A55383766C242682DA42346444DCA07882DE524EFE9E
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -28,9 +28,18 @@ class GtProcessController extends ComponentController {
             { "id": 'I', "name": this.vari[0].INSPECTION_CALIBRATION },
             { "id": 'N', "name": this.vari[0].NEW_ARTICLE },
         ];
+        this.resetPmTypeList();
+        this.defaultPmType = null;
+        this.temperature = null;
+        this.humidity = null;
+        this.allPreventMaintenanceData = [];
+        this.procedureCodeList = [];
+    }
+
+    resetPmTypeList() {
         this.pmTypeList = [
             {   "id": 'newArticle', "name" : 'New Article'   },
-            {   "id": 'semiAnnual', "name" : 'Semi--Annual'   },
+            {   "id": 'semiAnnual', "name" : 'Semi-Annual'   },
             {   "id": 'weekly', "name" : 'Weekly'   },
             {   "id": 'annual', "name" : 'Annual'   },
             {   "id": 'monthly', "name" : 'Monthly'   },
@@ -38,11 +47,6 @@ class GtProcessController extends ComponentController {
             {   "id": 'quarterly', "name" : 'Quarterly'   },
             {   "id": 'interval', "name" : 'Interval'   }
         ];
-        this.defaultPmType = null;
-        this.temperature = null;
-        this.humidity = null;
-        this.allPreventMaintenanceData = [];
-        this.procedureCodeList = [];
     }
 
     activate() {
@@ -84,14 +88,11 @@ class GtProcessController extends ComponentController {
             this.defaultPmType = this.pmTypeList.find(x => x.name === this.domain.gtSelectRow.pmType);
             this.procedureListGridConfig = this.getProcedureListGridConfigs();
             this.getMasterPreventiveMaintenance().then(data => {
+                //Prepare the procedure code list
                 this.procedureCodeList = this.allPreventMaintenanceData.filter(item => item.pmStatus == 'N');
+                this.enableDisablePmType();
             })
             angular.element('#initPmModal').modal('show');
-            for(let i = 0; i< this.pmTypeList.length; i++) {
-                if(this.pmTypeList[i].name == this.defaultPmType.name) {
-                    this.pmTypeList[i].selected = true;
-                }
-            }
         }
     }
 
@@ -99,11 +100,11 @@ class GtProcessController extends ComponentController {
         let params = {
             isInit : true,
             businessUnit : this.userData.businessUnit,
+            assetNumber: this.assetNumber,
             processInit: {
                 calType : this.domain.processChoice,
                 temperature: this.temperature,
                 humidity: this.humidity,
-                assetNumber: this.assetNumber
             }
         }
         if(this.domain.processChoice == 'C') {  //Calibration
@@ -111,7 +112,7 @@ class GtProcessController extends ComponentController {
             params.processInit.toolsType = this.dynamicPrefixType.id;
         } else {
             angular.element('#initPmModal').modal('hide');
-            params.selectedProcedures = gridGetSelectedRowsDataAll(this.procedureCodeGridContainer);
+            params.prevMaintenanceList = gridGetSelectedRowsDataAll(this.procedureCodeGridContainer);
             for(let i = 0; i< this.pmTypeList.length; i++) {
                 params.processInit[this.pmTypeList[i].id] = this.pmTypeList[i].selected;
             }
@@ -134,6 +135,7 @@ class GtProcessController extends ComponentController {
         gridConfig.selection = {
             "mode": 'multiple'
         }
+        gridConfig.height = 260
         return gridConfig;
     }
 
@@ -177,6 +179,36 @@ class GtProcessController extends ComponentController {
             }
         ]
         return columns;
+    }
+
+    enableDisablePmType() {
+        for(let i = 0; i < this.allPreventMaintenanceData.length; i++) {
+            for(let j = 0; j < this.pmTypeList.length; j++) {
+                if(this.pmTypeList[j].name == this.allPreventMaintenanceData[i].pmType && (this.allPreventMaintenanceData[i].pmStatus == 'N' || this.allPreventMaintenanceData[i].pmStatus == 'C')) {
+                    this.pmTypeList[j].available = true;
+                } else if(this.pmTypeList[j].name == this.allPreventMaintenanceData[i].pmType && this.allPreventMaintenanceData[i].pmStatus == 'S') {
+                    this.pmTypeList[j].alreadyStarted = true;
+                }
+            }
+        }
+        for(let i = 0; i< this.pmTypeList.length; i++) {
+            if(this.pmTypeList[i].name == this.defaultPmType.name) {
+                this.pmTypeList[i].selected = true;
+            }
+        }
+    }
+
+    performAllPmDue() {
+        for(let i = 0; i< this.pmTypeList.length; i++) {
+            if(this.pmTypeList[i].available) {
+                this.pmTypeList[i].selected = true;
+            }
+        }
+    }
+
+    resetToSelectedPm() {
+        this.resetPmTypeList();
+        this.enableDisablePmType();
     }
 
     getMasterPreventiveMaintenance(){
