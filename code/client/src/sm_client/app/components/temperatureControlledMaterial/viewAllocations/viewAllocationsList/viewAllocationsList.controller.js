@@ -1,4 +1,4 @@
-// LINT_TAG 7A50F869223AD651D61CEDCF2F8CFEE0BFFE295D5A1E43645D8E9B2115AEE284
+// LINT_TAG B36E6697973F418C7F63375EF803FBB1DFE32B595BC5777368E6EC7994DD9787
 'use strict';
 import $log from 'hlog';
 import ViewAllocationsController from '../viewAllocations.controller'
@@ -21,7 +21,7 @@ class ViewAllocationsListController extends ViewAllocationsController {
         this.gridListConfig = this.getListGridConfigs(this);
 
         this.queryArg = {
-            "queryType": 'TCM_VIEW_TRANS',
+            "queryType": 'IM_VIEW_ALLOC',
             "accessName": '',
             "useDefault": true,
             "loadFunction": this.queryData,
@@ -91,7 +91,7 @@ class ViewAllocationsListController extends ViewAllocationsController {
                 this.warningMessage = this.getVariMessage(data.message);
                 angular.element('#warningMessViewAllocationsList').modal('show');
             } else {
-                this.domain.viewAllocationsListGridData = data.allocationList;
+                this.domain.viewAllocationsListGridData = data.viewAllocationList;
                 this.domain.currentRecordIndex = 0;
                 this.domain.currentSelectedRecord = {};
             }

@@ -1,4 +1,4 @@
-// LINT_TAG 1A181AB553D023D4EC3048725A934EDDE2EDD1C387C51002CE7AFCFFD54EBDD1
+// LINT_TAG A5A487609F6D38F30A43844A2CFA606ADB58D4AC288514662099E447BD73FC31
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -7021,6 +7021,10 @@ class DataService {
     
     getViewTransactionQueryList(params) {
         return this.doPut('tcm/getViewTransactionQueryList', params);
+    }
+
+    getViewAllocationQueryList(params) {
+        return this.doPut('im/getViewAllocationQueryList', params);
     }
     
     saveOrUpdateInventory(params) {

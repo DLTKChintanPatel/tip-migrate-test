@@ -1,4 +1,4 @@
-// LINT_TAG AAB80008925C6A1E94C6C90FFC27581E28F2D96E1687BC1B4734F4296C780AAD
+// LINT_TAG 2A245251CADDE5E9922AABB38552ACDBCDC115D7392F2F9D53C555056D287F7D
 'use strict';
 
 class viewAllocationsListService {
@@ -7,7 +7,7 @@ class viewAllocationsListService {
     }
 
     getViewAllocationQueryList(params) {
-        return this.dataService.getViewTransactionQueryList(params).then(result => result.data);
+        return this.dataService.getViewAllocationQueryList(params).then(result => result.data);
     }
 
     static factory ( dataService ) {
