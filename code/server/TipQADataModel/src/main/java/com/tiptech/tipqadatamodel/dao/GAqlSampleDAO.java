@@ -1,4 +1,4 @@
-// LINT_TAG 2E0C9704A62779EBEE3C7964695D4167342BD8950987EB2E2F9BAF9FEA2124CF
+// LINT_TAG 7BD4AB85F6F4BA1FACD0EDFDE5B6B096431777219D1710EFB2E37EDC515C6F47
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -21,7 +21,6 @@ import org.hibernate.Criteria;
 import org.hibernate.NonUniqueResultException;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
-import org.hibernate.criterion.Projections;
 import org.hibernate.criterion.Restrictions;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
@@ -47,7 +46,7 @@ public class GAqlSampleDAO extends BaseDAO{
         ca.add(Restrictions.in("businessUnit", businessUnitList));
         ca.add(Restrictions.eq("rStatus", "A"));
         ca.add(Restrictions.isNotNull("aql"));
-        ca.setProjection(Projections.distinct(Projections.property("aql")));
+//        ca.setProjection(Projections.distinct(Projections.property("aql")));
         List<GAqlSample> repsonse = ca.list();
         return repsonse;
     }
@@ -107,7 +106,11 @@ public class GAqlSampleDAO extends BaseDAO{
         ca.add(Restrictions.eq("aql", aql));
         ca.add(Restrictions.eq("sampleCode", sampleCode));
         ca.add(Restrictions.eq("rStatus", "A"));
-        GAqlSample repsonse = (GAqlSample) ca.uniqueResult();
-        return repsonse;
+        List<GAqlSample> list = ca.list();
+        if(list.size() == 0) {
+            return null;
+        } else {
+            return list.get(0);
+        }
     }
 }

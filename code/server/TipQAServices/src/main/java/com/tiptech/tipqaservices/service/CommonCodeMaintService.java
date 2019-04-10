@@ -1,4 +1,4 @@
-// LINT_TAG 36426C280556C8B07AB08DF364423944EC1ECF1DC7F21364FC1AD016E8792894
+// LINT_TAG 867BA057D3D0767274D5D0DA52974E3092A9DF39BCF9160CCCD075102CF10207
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -4776,8 +4776,12 @@ public class CommonCodeMaintService {
             copyProperties(request.getAqlSample(), aqlRecord);
             gAqlSampleDAO.saveOrUpdate(aqlRecord);
             GAqlSampleExt extLetter = new GAqlSampleExt();
-            aqlRecord = gAqlSampleDAO.getAqlSample(businessUnitList, aqlRecord.getAql(), aqlRecord.getSampleCode());
-            copyProperties(aqlRecord, extLetter);
+            GAqlSample aqlRecordCopy = gAqlSampleDAO.getAqlSample(businessUnitList, aqlRecord.getAql(), aqlRecord.getSampleCode());
+            if(!isNull(aqlRecordCopy)) {
+                copyProperties(aqlRecordCopy, extLetter);
+            } else {
+                copyProperties(aqlRecord, extLetter);
+            }
             extLetter.setDateRevised(dateUtils.getCurrentDBDate());
             extLetter.setRevisedBy(userInfo.getLoginId());
             gAqlSampleDAO.saveOrUpdate(extLetter);
