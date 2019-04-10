@@ -259,6 +259,26 @@ class ViewAllocationsListController extends ViewAllocationsController {
                 alignment: 'center',
                 dataField: 'preReleaseNumber',
                 caption: lang.PRE_RELEASE_NUMBER
+            },
+            {
+                alignment: 'center',
+                dataField: 'workOrder',
+                caption: lang.WORK_ORDER
+            },
+            {
+                alignment: 'center',
+                dataField: 'operationCode',
+                caption: lang.OPERATION_CODE
+            },
+            {
+                alignment: 'center',
+                dataField: 'stepOrder',
+                caption: lang.STEP_ORDER
+            },
+            {
+                alignment: 'center',
+                dataField: 'stepOrderSub',
+                caption: lang.SUB_STEP_ORDER
             }
         ]
         return columns;
