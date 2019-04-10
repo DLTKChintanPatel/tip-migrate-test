@@ -1,6 +1,5 @@
 package com.tiptech.tipqadatamodel.dto;
 
-import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.tiptech.tipqadatamodel.dao.GWorkOrdersWithPartDescription;
 import com.tiptech.tipqadatamodel.domain.GWorkOrders;
@@ -10,6 +9,7 @@ import lombok.NoArgsConstructor;
 import lombok.Setter;
 
 import java.math.BigDecimal;
+import java.util.Date;
 
 @Getter
 @Setter
@@ -18,6 +18,10 @@ public class TCMWORelationDTO extends TCMWORelationChildDTO {
     private long id;
     @JsonProperty(value = "parentWorkOrder")
     private String parentName;
+    @JsonProperty(value = "revisedBy")
+    private String author;
+    @JsonProperty(value = "revisedAt")
+    private Date authoredAt;
 
     public TCMWORelationDTO(TCMWORelation e) {
         setId(e.getId());
@@ -28,7 +32,9 @@ public class TCMWORelationDTO extends TCMWORelationChildDTO {
         setQuantity(new BigDecimal(e.getQuantity()));
         setScheduledDate(e.getScheduledDate());
         setReleaseDate(e.getReleaseDate());
-        setActive(e.isActive()? "A": "I");
+        setAuthor(e.getAuthor());
+        setAuthoredAt(e.getAuthoredAt());
+        setActive(e.isActive() ? "A" : "I");
     }
 
     public void setParent(GWorkOrders parent) {

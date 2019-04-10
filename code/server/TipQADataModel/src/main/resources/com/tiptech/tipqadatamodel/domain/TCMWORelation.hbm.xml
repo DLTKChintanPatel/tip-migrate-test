@@ -24,6 +24,9 @@
         <property name="partNumber" type="string">
             <column length="50" name="PART_NUMBER"/>
         </property>
+        <property name="description" type="string">
+            <column length="20" name="DESCRIPTION" not-null="true"/>
+        </property>
         <property name="quantity" type="long">
             <column name="QTY">
             </column>
@@ -35,6 +38,12 @@
         <property name="releaseDate" type="date">
             <column name="JOB_DATE">
             </column>
+        </property>
+        <property name="author" type="string">
+            <column length="20" name="AUTHOR"/>
+        </property>
+        <property name="authoredAt" type="date">
+            <column name="AUTHORED_AT"/>
         </property>
         <property name="active" type="boolean">
             <column name="R_STATUS">

@@ -213,12 +213,8 @@ public class TCMCodeMaintenanceService {
             throw new ResourceNotFound("The target resource was not found");
         }
 
-        List<String> g = unitService.getBusinessUnitList(
-                userInfo.getBusinessUnit()
-        );
-
-        if (!g.contains(e.getBusinessUnit())) {
-            throw new UnsupportedBusinessUnit("Expected {" + e.getBusinessUnit() + "}, Found " + g.toString());
+        if (!e.getBusinessUnit().equals(userInfo.getBusinessUnit())) {
+            throw new UnsupportedBusinessUnit("Expected {" + userInfo.getBusinessUnit() + "}, Found " + e.getBusinessUnit());
         }
 
         if (!dto.getTitle().isEmpty() && !dto.getTitle().equals(e.getTitle())) {
@@ -259,12 +255,8 @@ public class TCMCodeMaintenanceService {
             throw new ResourceNotFound("The target resource was not found");
         }
 
-        List<String> g = unitService.getBusinessUnitList(
-                userInfo.getBusinessUnit()
-        );
-
-        if (!g.contains(e.getBusinessUnit())) {
-            throw new UnsupportedBusinessUnit("Expected {" + e.getBusinessUnit() + "}, Found " + g.toString());
+        if (!e.getBusinessUnit().equals(userInfo.getBusinessUnit())) {
+            throw new UnsupportedBusinessUnit("Expected {" + userInfo.getBusinessUnit() + "}, Found " + e.getBusinessUnit());
         }
 
 

@@ -8,8 +8,11 @@ import com.tiptech.tipqadatamodel.domain.TCMWORelation;
 import com.tiptech.tipqadatamodel.dto.TCMWOPatchRequestDTO;
 import com.tiptech.tipqadatamodel.dto.TCMWORelationChildDTO;
 import com.tiptech.tipqadatamodel.dto.TCMWORelationDTO;
+import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqaservices.error.Conflict;
 import com.tiptech.tipqaservices.error.ResourceNotFound;
+import com.tiptech.tipqaservices.error.UnsupportedBusinessUnit;
+import org.apache.logging.log4j.util.Strings;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
 import org.hibernate.Transaction;
@@ -28,20 +31,23 @@ public class TCMWORelationsService {
     private final BusinessUnitService unitService;
     private final UserInfo userInfo;
     private final SessionFactory factory;
+    private final DateUtils dateUtils;
 
     @Autowired
     public TCMWORelationsService(
             TCMWORelationDAO relationDAO,
             BusinessUnitService unitService,
-            UserInfo userInfo,
             GWorkOrderDAO workOrderDAO,
-            SessionFactory factory
+            SessionFactory factory,
+            UserInfo userInfo,
+            DateUtils dateUtils
     ) {
         this.relationDAO = relationDAO;
         this.unitService = unitService;
         this.userInfo = userInfo;
         this.workOrderDAO = workOrderDAO;
         this.factory = factory;
+        this.dateUtils = dateUtils;
     }
 
     List<String> getBusinessUnits() {
@@ -114,20 +120,25 @@ public class TCMWORelationsService {
                 patch.stream()
                         .filter(it -> "C".equals(it.getMeta().getIntent()))
                         .map(this::mapToEntity)
+                        .map(this::setAuthor)
                         .map(this::activateRelation)
                         .forEach(relationDAO::createRelation);
 
                 patch.stream()
                         .filter(it -> "U".equals(it.getMeta().getIntent()))
-                        .map(this::fetchIdFromTarget)
+                        .map(this::fetchEffectiveId)
                         .map(this::mapToEntity)
+                        .map(this::setAuthor)
+                        .map(this::validateBusinessUnit)
                         .forEach(relationDAO::updateRelation);
 
                 patch.stream()
                         .filter(it -> "D".equals(it.getMeta().getIntent()))
-                        .map(this::fetchId)
+                        .map(this::fetchEffectiveId)
                         .map(this::mapToEntity)
+                        .map(this::setAuthor)
                         .map(this::deactivateRelation)
+                        .map(this::validateBusinessUnit)
                         .forEach(relationDAO::updateRelation);
             } catch (ConstraintViolationException e) {
                 throw new Conflict("The target child already exists");
@@ -151,8 +162,14 @@ public class TCMWORelationsService {
         return e;
     }
 
-    private TCMWOPatchRequestDTO fetchId(TCMWOPatchRequestDTO c) {
-        TCMWORelation e = relationDAO.getRelation(c.getParentName(), c.getChildName(), "A".equals(c.getActive()), getBusinessUnits());
+    private TCMWOPatchRequestDTO fetchEffectiveId(TCMWOPatchRequestDTO c) {
+        final String previousChild = c.getMeta().getTarget();
+        final String currentChild = c.getChildName();
+
+        final String targetChild = !Strings.isBlank(previousChild) ? previousChild : currentChild;
+
+        final TCMWORelation e = relationDAO.getRelation(c.getParentName(), targetChild, "A".equals(c.getActive()), getBusinessUnits());
+
         if (Objects.isNull(e)) {
             throw new ResourceNotFound("The target relation does not exist");
         }
@@ -161,14 +178,19 @@ public class TCMWORelationsService {
         return c;
     }
 
-    private TCMWOPatchRequestDTO fetchIdFromTarget(TCMWOPatchRequestDTO c) {
-        TCMWORelation e = relationDAO.getRelation(c.getParentName(), c.getMeta().getTarget(), "A".equals(c.getActive()), getBusinessUnits());
-        if (Objects.isNull(e)) {
-            throw new ResourceNotFound("The target relation does not exist");
+    private TCMWORelation setAuthor(TCMWORelation c) {
+        c.setAuthor(userInfo.getLoginId());
+        c.setAuthoredAt(dateUtils.getDateTime());
+
+        return c;
+    }
+
+    public TCMWORelation validateBusinessUnit(TCMWORelation e) {
+        if (!e.getBusinessUnit().equals(userInfo.getBusinessUnit())) {
+            throw new UnsupportedBusinessUnit("Expected {" + userInfo.getBusinessUnit() + "}, Found " + e.getBusinessUnit());
         }
 
-        c.setId(e.getId());
-        return c;
+        return e;
     }
 
     private TCMWORelation activateRelation(TCMWORelation c) {
@@ -180,6 +202,4 @@ public class TCMWORelationsService {
         c.setActive(false);
         return c;
     }
-
-
 }

@@ -17,5 +17,7 @@ public class TCMWORelation {
     private long quantity;
     private Date scheduledDate;
     private Date releaseDate;
+    private String author;
+    private Date authoredAt;
     private boolean active;
 }
