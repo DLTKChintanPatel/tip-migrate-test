@@ -1,4 +1,4 @@
-// LINT_TAG 18C1009334561EF1EB466C36FBE2EE7561E1C5220C9B6C84363CA44E1C7B2B7C
+// LINT_TAG 7250328304C4DF6794D40CA057133D3A8A243CC88416105602946F5C32E68F2
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -34,7 +34,7 @@ public class GtToolCriteriaDAO extends BaseDAO{
                 + " num.NUM_RESULT_SN, num.MEASURE, num.R_STATUS, num.PIECE, num.ATTRIBUTE, num.MEASUREMENT_TYPE, \n"
                 + " num.WHO_MODIFIED, num.DATE_MODIFIED, num.ACTION_CODE, num.FINDING_CODE, num.GT_NUM_RESULT_PK \n"
                 + " FROM GT_CAL_RESULT cal \n"
-                + " LEFT JOIN GT_NUM_RESULT num ON ( cal.CRIT_CODE = num.CRIT_CODE and cal.BUSINESS_UNIT = num.BUSINESS_UNIT and cal.GTSN = num.GTSN) \n"
+                + " LEFT JOIN GT_NUM_RESULT num ON ( cal.CRIT_CODE = num.CRIT_CODE and cal.BUSINESS_UNIT = num.BUSINESS_UNIT and cal.GTSN = num.GTSN and cal.CRIT_TYPE = num.CRIT_TYPE) \n"
                 + " WHERE cal.GTSN = :gtsn \n"
                 + " AND num.R_STATUS = 'A' \n"
                 + " AND cal.BUSINESS_UNIT IN (:businessUnits) \n"
