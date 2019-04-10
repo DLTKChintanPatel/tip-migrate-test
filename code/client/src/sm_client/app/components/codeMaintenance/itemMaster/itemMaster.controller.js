@@ -88,6 +88,7 @@ class ItemMasterController extends ComponentController {
     setRecord ( record ) {
         this.domain.modifiedItemMasterRecord = null;
         this.domain.selectedListRow = record;
+        Object.assign(this.domain.selectedListRow, record.gItemMasterExt);
         this.domain.recordCreationInProcess = false;
         this.domain.deleteDisable = this.domain.accessType != "E" ? true: false;
         this.domain.createNewDisable = this.domain.accessType != "E" ? true: false;
@@ -172,7 +173,17 @@ class ItemMasterController extends ComponentController {
                 "gItemMaster":          this.domain.modifiedItemMasterRecord,
                 "isCreating":           ( this.domain.modifiedItemMasterRecord.gitemMasterPk != 0 && this.domain.modifiedItemMasterRecord.gitemMasterPk > 0 ) ? false : true,
                 "isUpdating":           this.domain.modifiedItemMasterRecord.gitemMasterPk > 0 ? true : false,
-                "isActivate":           false
+                "isActivate":           false,
+                gItemMasterExt: {
+                    shelfLifeWarningDays: this.domain.modifiedItemMasterRecord.shelfLifeWarningDays,
+                    shelfLifeDaysWip: this.domain.modifiedItemMasterRecord.shelfLifeDaysWip,
+                    temperatureControlledItem: this.domain.modifiedItemMasterRecord.temperatureControlledItem,
+                    roomLifeMinutes: this.domain.modifiedItemMasterRecord.roomLifeMinutes,
+                    roomLifeWarningMinutes: this.domain.modifiedItemMasterRecord.roomLifeWarningMinutes,
+                    minimumWarmupDays: this.domain.modifiedItemMasterRecord.minimumWarmupDays,
+                    requalificationLimit: this.domain.modifiedItemMasterRecord.requalificationLimit,
+                    cureType: this.domain.modifiedItemMasterRecord.cureType
+                }
                 // "userAcceptedWarnings": this.domain.userAcceptedWarnings
             };
             this.dataService.createOrUpdateItemMaster( params ).then( data =>{
@@ -210,6 +221,7 @@ class ItemMasterController extends ComponentController {
                     //     this.domain.currentCritRecordIndex = this.domain.criteriaGridData.length - 1;
                     //     this.domain.criteriaGridData.push(data.data.critRecord);
                     // }
+                    data.data.gItemMaster.gItemMasterExt = data.data.gItemMasterExt;
                     this.setRecord( data.data.gItemMaster, this.Scope );
                 }
             } );
