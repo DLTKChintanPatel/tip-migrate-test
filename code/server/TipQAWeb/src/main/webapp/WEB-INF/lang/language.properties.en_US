@@ -9655,3 +9655,4 @@ PROVIDE_OVEN_AUTOCLAVE_ELEMENT = Provide Oven/Autoclave Element
 OVEN_AUTOCLAVE = Oven/Autoclave
 EXPIRATION_DATE = Expiration Date
 SCAN_BARCODE_OR_ENTER_INVENTORY_ITEM_NUMBER = Scan Barcode or Enter Inventory Item Number
+WORK_ORDER_ALLOCATIONS = Work Order Allocations
