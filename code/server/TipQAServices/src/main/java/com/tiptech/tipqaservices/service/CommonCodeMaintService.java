@@ -1,4 +1,4 @@
-// LINT_TAG 36426C280556C8B07AB08DF364423944EC1ECF1DC7F21364FC1AD016E8792894
+// LINT_TAG E97F15E0DC13A19ED833791BC77E5A7F66D687964D27DC3FD11354223F403D21
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -3566,18 +3566,18 @@ public class CommonCodeMaintService {
             switch(req.getStatus()) {
                 case "W":
                     sb.append("AND (GT_MASTER.CAL_STATUS <> 'S') \n");
-                    sb.append("AND (GT_MASTER.CAL_DUE_DATE IS NOT NULL) \n");
+//                    sb.append("AND (GT_MASTER.CAL_DUE_DATE IS NOT NULL) \n");
                     break;
                 case "S":
                     sb.append("AND (GT_CAL_RECORD.CAL_TYPE = 'C') \n");
                     sb.append("AND (GT_MASTER.CAL_STATUS = 'S') \n");
                     sb.append("AND (GT_CAL_RECORD.CAL_COMPLETE = 'F') \n");
-                    sb.append("AND (GT_CAL_RECORD.CAL_DUE_DATE IS NOT NULL) \n");
+//                    sb.append("AND (GT_CAL_RECORD.CAL_DUE_DATE IS NOT NULL) \n");
                     break;
                 case "C":
                     sb.append("AND (GT_CAL_RECORD.CAL_TYPE = 'C') \n");
                     sb.append("AND (GT_CAL_RECORD.CAL_COMPLETE = 'T') \n");
-                    sb.append("AND (GT_CAL_RECORD.CAL_DUE_DATE IS NOT NULL) \n");
+//                    sb.append("AND (GT_CAL_RECORD.CAL_DUE_DATE IS NOT NULL) \n");
                     break;
                 default:
                     break;
@@ -3587,18 +3587,19 @@ public class CommonCodeMaintService {
             switch(req.getStatus()) {
                 case "W":
                     sb.append("AND (GT_PREVENT_MAINTENANCE.PM_STATUS <> 'S') \n");
-                    sb.append("AND (GT_PREVENT_MAINTENANCE.PM_DUE_DATE IS NOT NULL) \n");
+//                    sb.append("AND (GT_PREVENT_MAINTENANCE.PM_DUE_DATE IS NOT NULL) \n");
                     break;
                 case "S":
                     sb.append("AND (GT_CAL_RECORD.CAL_TYPE = 'P') \n");
+                    sb.append("AND (GT_CAL_RECORD.PM_COMPLETE = 'F') \n");
                     sb.append("AND (GT_PREVENT_MAINTENANCE.PM_STATUS = 'S') \n");
                     sb.append("AND (GT_PREVENT_MAINTENANCE.PM_COMPLETE = 'F') \n");
-                    sb.append("AND (GT_PREVENT_MAINTENANCE.PM_DUE_DATE IS NOT NULL) \n");
+//                    sb.append("AND (GT_PREVENT_MAINTENANCE.PM_DUE_DATE IS NOT NULL) \n");
                     break;
                 case "C":
                     sb.append("AND (GT_CAL_RECORD.CAL_TYPE = 'P') \n");
                     sb.append("AND (GT_CAL_RECORD.PM_COMPLETE = 'T') \n");
-                    sb.append("AND (GT_PREVENT_MAINTENANCE_HIST.PM_DUE_DATE IS NOT NULL) \n");
+//                    sb.append("AND (GT_PREVENT_MAINTENANCE_HIST.PM_DUE_DATE IS NOT NULL) \n");
                     String join = "INNER JOIN GT_PREVENT_MAINTENANCE_HIST ON (GT_PREVENT_MAINTENANCE_HIST.TOOL_NUM = GT_CAL_RECORD.TOOL_NUM) \nAND (GT_PREVENT_MAINTENANCE_HIST.GTSN = GT_CAL_RECORD.GTSN) \nAND (GT_CAL_RECORD.BUSINESS_UNIT = GT_PREVENT_MAINTENANCE_HIST.BUSINESS_UNIT) ";
                     qOptions.addJoin("JOIN GT_PREVENT_MAINTENANCE_HIST ", join);
                     break;
@@ -3606,10 +3607,10 @@ public class CommonCodeMaintService {
                     break;
             }
             if(req.getStrList() != null && !req.getStrList().isEmpty()) {
-                sb.append("AND (GT_PREVENT_MAINTENANCE_HIST.PM_TYPE IN ( ");
+                sb.append("AND (GT_PREVENT_MAINTENANCE.PM_TYPE IN ( ");
                 sb.append(StringHelper.stringListToSQLString(req.getStrList()));
                 sb.append(" ) ) \n");
-                String join = "INNER JOIN GT_PREVENT_MAINTENANCE_HIST ON (GT_PREVENT_MAINTENANCE_HIST.TOOL_NUM = GT_CAL_RECORD.TOOL_NUM) \nAND (GT_PREVENT_MAINTENANCE_HIST.GTSN = GT_CAL_RECORD.GTSN) \nAND (GT_CAL_RECORD.BUSINESS_UNIT = GT_PREVENT_MAINTENANCE_HIST.BUSINESS_UNIT) ";
+                String join = "LEFT JOIN GT_PREVENT_MAINTENANCE_HIST ON (GT_PREVENT_MAINTENANCE_HIST.TOOL_NUM = GT_CAL_RECORD.TOOL_NUM) \nAND (GT_PREVENT_MAINTENANCE_HIST.GTSN = GT_CAL_RECORD.GTSN) \nAND (GT_CAL_RECORD.BUSINESS_UNIT = GT_PREVENT_MAINTENANCE_HIST.BUSINESS_UNIT) ";
                 qOptions.addJoin("JOIN GT_PREVENT_MAINTENANCE_HIST ", join);
 
             }
@@ -3625,7 +3626,7 @@ public class CommonCodeMaintService {
             sb.append(temp);
         }
 
-        List<GtProcessItemDTO> tlist = gtProcessDAO.queryGtProcessList(buList, qOptions, sb.toString());
+        List<GtProcessItemDTO> tlist = gtProcessDAO.queryGtProcessList(buList, qOptions, sb.toString(), req.getStatus(), req.getRadioChoice());
         for(GtProcessItemDTO item : tlist) {
             item.setInspStatus(req.getStatus());
         }
