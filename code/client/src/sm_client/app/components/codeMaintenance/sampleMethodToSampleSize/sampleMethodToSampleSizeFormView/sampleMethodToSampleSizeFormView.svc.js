@@ -1,4 +1,4 @@
-// LINT_TAG 3EEFDD384447939CCC3BE9C2A83D994D3B6B96EB646B81FA13E0AB9A429DB9A
+// LINT_TAG 5D0562763F36B86E88E10D71B9B50A8CAFE8B0225E862D20D1E66878D9AF2696
 'use strict';
 
 class SampleMethodToSampleSizeFormViewService {
@@ -19,7 +19,8 @@ class SampleMethodToSampleSizeFormViewService {
                 alignment: 'center',
                 dataField: 'aql',
                 caption: lang.AQL,
-                allowEditing: true
+                allowEditing: true,
+                dataType: 'number'
             },
             {
                 alignment: 'center',
@@ -31,13 +32,15 @@ class SampleMethodToSampleSizeFormViewService {
                 alignment: 'center',
                 dataField: 'sampleSize',
                 caption: lang.SAMPLE_SIZE,
-                allowEditing: true
+                allowEditing: true,
+                dataType: 'number'
             },
             {
                 alignment: 'center',
                 dataField: 'rejectQty',
                 caption: lang.C_ALLOWABLE_DEFECTS,
-                allowEditing: true
+                allowEditing: true,
+                dataType: 'number'
             },
             {
                 alignment: 'center',
@@ -49,13 +52,13 @@ class SampleMethodToSampleSizeFormViewService {
                 alignment: 'center',
                 dataField: 'revisedBy',
                 caption: lang.REVISED_BY,
-                allowEditing: true
+                allowEditing: false
             },
             {
                 alignment: 'center',
                 dataField: 'dateRevised',
                 caption: lang.DATE_REVISED,
-                allowEditing: true
+                allowEditing: false
             },
         ]
         return columns;

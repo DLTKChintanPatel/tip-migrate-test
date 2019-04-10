@@ -1,4 +1,4 @@
-// LINT_TAG 34E6D176AC9DA121AFF77C492889EEEB7E3B83D31DFBE028E2F96BE69A38A351
+// LINT_TAG 51602F16BB16A3ACD1B682DF69AD2093574B934DA57234E74F402B5E0DB65E8E
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -48,7 +48,7 @@ class SampleMethodToSampleSizeController extends ComponentController {
     }
 
     prevRecord() {
-        if (this.checkNavigationValidity()) return;
+        if (!this.checkNavigationValidity()) return;
         
         if (this.domain.currentSampleMethodGridResults && this.domain.currentSampleMethodGridResults.length > 1 && this.domain.currentRecordIndex > 0) {
             this.domain.currentRecordIndex--;
@@ -57,7 +57,7 @@ class SampleMethodToSampleSizeController extends ComponentController {
     }
 
     nextRecord() {
-        if (this.checkNavigationValidity()) return;
+        if (!this.checkNavigationValidity()) return;
         
         if (this.domain.currentSampleMethodGridResults && this.domain.currentSampleMethodGridResults.length > 1 && this.domain.currentRecordIndex < this.domain.currentSampleMethodGridResults.length - 1) {
             this.domain.currentRecordIndex++;
@@ -66,7 +66,7 @@ class SampleMethodToSampleSizeController extends ComponentController {
     }
 
     firstRecord() {
-        if (this.checkNavigationValidity()) return;
+        if (!this.checkNavigationValidity()) return;
         
         if (this.domain.currentSampleMethodGridResults && this.domain.currentSampleMethodGridResults.length > 1) {
             this.domain.currentRecordIndex = 0;
@@ -75,7 +75,7 @@ class SampleMethodToSampleSizeController extends ComponentController {
     }
 
     lastRecord() {
-        if (this.checkNavigationValidity()) return;
+        if (!this.checkNavigationValidity()) return;
         
         if (this.domain.currentSampleMethodGridResults && this.domain.currentSampleMethodGridResults.length > 1) {
             this.domain.currentRecordIndex = this.domain.currentSampleMethodGridResults.length - 1;
@@ -113,7 +113,7 @@ class SampleMethodToSampleSizeController extends ComponentController {
 
     checkNavigationValidity() {
         if (this.domain.recordEdited) {
-            this.openSaveCancelWarningModal();
+            this.messageDialogBoxService.show(this.vari[0].PLEASE_SAVE_OR_CANCEL_YOUR_CHANGES_BEFORE_CONTINUING, this.enums.MESSAGE_DIALOG_BOX.OK);
             return false;
         }
         return true;

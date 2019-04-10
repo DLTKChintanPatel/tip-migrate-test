@@ -1,4 +1,4 @@
-// LINT_TAG C7996B25B13994C72CD314A28DFB36EA41B5253DFE26197935E0E24C67204EC5
+// LINT_TAG EF039639B1AE80142D0E39AF530D49DD419574CF3DFC777F1206331023962289
 'use strict';
 import $log from 'hlog';
 
@@ -15,12 +15,14 @@ class SampleMethodToSampleSizeDomain {
         this.newRecord = false;
         this.saveDataDisable = true;
         this.originalGridData = [];
+        this.sampleMethodListData = [];
         this.currentRecordIndex = 0;
-        this.currentSelectedRecord = 0;
+        this.currentSelectedRecord = {};
         this.currentSampleMethodGridResults = [];
         this.originalSizeGridData = [];
+        this.sampleMethodToSampleSizeListData = [];
         this.currentSizeRecordIndex = 0;
-        this.currentSelectedSizeRecord = 0;
+        this.currentSelectedSizeRecord = null;
         this.currentSampleMethodToSampleSizeGridResults = [];
         this.loadData = true;
         this.query = {};
