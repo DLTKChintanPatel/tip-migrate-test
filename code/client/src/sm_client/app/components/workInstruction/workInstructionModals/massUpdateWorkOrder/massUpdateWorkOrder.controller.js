@@ -1,4 +1,4 @@
-// LINT_TAG 5DE7C973D3915DCC0BFFA0FD913065B8CB1317D697D87ADD7138BAD30DC145E7
+// LINT_TAG FE7CF57F81C4FEE11542D3E34C3FF384375F146B5AC49D93013F2BEB89478419
 'use strict';
 import GridController from '../../../grid/grid.controller';
 import {
@@ -138,7 +138,10 @@ class MassUpdateWorkOrderController {
 
     loadWorkOrder() {
         let params = {
-            businessUnit: this.userData.businessUnit
+            businessUnit: this.userData.businessUnit,
+            stepOrder: this.specificInstruction.stepOrder,
+            stepOrderSub: this.specificInstruction.stepOrderSub,
+            operationCode: this.specificInstruction.operationCode,
         };
         return this.dataService.getOpenWorkOrdersForWorkInstructionMassUpdate(params).then(result => result.data)
             .then(data => {
