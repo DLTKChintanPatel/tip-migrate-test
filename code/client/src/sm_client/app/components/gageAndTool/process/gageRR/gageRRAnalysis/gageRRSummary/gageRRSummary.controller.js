@@ -1,7 +1,7 @@
-// LINT_TAG AB57A7EE1B1F24ECDFD4CC02B356D883EA48B37504F46DA21C56F3C88668184A
+// LINT_TAG 384A3694CB5273B2CAFACC6E2069179D2FAFC7000B59C413A34002F3F2E884B0
 'use strict';
 import $log from 'hlog';
-import GageRRController from '../gageRR.controller';
+import GageRRController from '../../gageRR.controller';
 
 class GageRRSummaryController extends GageRRController {
     constructor(gageRRSummaryService, dataService, $state, gagerrdomain, $stateParams, $q, $scope, $location, $timeout, messageDialogBoxService) {

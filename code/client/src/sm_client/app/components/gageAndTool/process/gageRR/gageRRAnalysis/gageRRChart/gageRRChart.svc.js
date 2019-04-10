@@ -1,16 +1,16 @@
-// LINT_TAG 2D07795C5BB6C274492332A5A82144DBA5E2FD67A1E415ACD014FEF8A8761A49
+// LINT_TAG A2E3F2C9EF01955613E6FB288A35C944C1D31F59EBAA16AF116122CF0555A49A
 'use strict';
 
-class GageRRChartService {
+class gageRRChartService {
     constructor ( dataService ) {
         this.dataService = dataService;
     }
 
     static factory ( dataService ) {
         // http://www.sitepoint.com/writing-angularjs-apps-using-es6/
-        return new GageRRChartService( dataService );
+        return new gageRRChartService( dataService );
     }
 }
 
-GageRRChartService.factory.$inject = [ 'dataService' ];
-export default GageRRChartService;
+gageRRChartService.factory.$inject = [ 'dataService' ];
+export default gageRRChartService;
