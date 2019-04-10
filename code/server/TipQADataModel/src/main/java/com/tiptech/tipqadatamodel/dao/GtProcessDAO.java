@@ -320,6 +320,16 @@ public class GtProcessDAO extends BaseDAO {
         return inspections;
     }
     
+    public GtCalResult getGtCalResult ( String businessUnit, long gtsn, String critCode ) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria( GtCalResult.class );
+        cr.add( Restrictions.eq( "gtsn", gtsn ) );
+        cr.add( Restrictions.eq( "critCode", critCode ) );
+        cr.add( Restrictions.eq( "businessUnit", businessUnit ) );
+        GtCalResult inspection = (GtCalResult) cr.uniqueResult();
+        return inspection;
+    }
+    
     public List<GtCommToCrit> getGtComToCritList ( String businessUnit, String commRefNum ) {
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria( GtCommToCrit.class );

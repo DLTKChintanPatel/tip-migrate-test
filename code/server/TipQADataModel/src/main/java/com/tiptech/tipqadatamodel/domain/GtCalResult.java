@@ -1,4 +1,4 @@
-// LINT_TAG 28DB5BECF26F30B444D5C6CAB1E60E09CA231B770643B5A27E2993C2262D5A45
+// LINT_TAG 2B2BFD387CF274BDF5F868FC33FA676D7369201D6CB8BE93717F5A5C30C44B33
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
@@ -33,6 +33,8 @@ public class GtCalResult  extends DomainBase {
      private long insertedCriteriaSn;
      private long resultAttachmentGrp;
      private long instAttachmentGrp;
+     
+     private String resultText;
 
     public GtCalResult() {
     }
@@ -72,6 +74,14 @@ public class GtCalResult  extends DomainBase {
        this.insertedCriteriaSn = insertedCriteriaSn;
        this.resultAttachmentGrp = resultAttachmentGrp;
        this.instAttachmentGrp = instAttachmentGrp;
+    }
+
+    public String getResultText() {
+        return resultText;
+    }
+
+    public void setResultText(String resultText) {
+        this.resultText = resultText;
     }
    
     public long getGtCalResultPk() {

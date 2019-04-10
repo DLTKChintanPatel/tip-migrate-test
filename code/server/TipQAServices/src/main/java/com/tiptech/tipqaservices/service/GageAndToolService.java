@@ -1,4 +1,4 @@
-// LINT_TAG F1C58DD7426C8F568E46A8D41B91474BC0E610745BA615C66F2F6CE1526B9602
+// LINT_TAG 6A3389693D864070FBDD0A685B61B1F4031C3C31A442E18BC115EEC66F6B191B
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1855,22 +1855,69 @@ public class GageAndToolService {
     
     public GtProcessResponseDTO saveUpdateGtProcess(SaveUpdateGtProcessRequestDTO req) throws Exception {
         GtProcessResponseDTO response = new GtProcessResponseDTO();
-        GtMaster gtMaster = gtMasterDAO.getGtMaster(req.getBusinessUnit(), req.getToolNum());
+        GtMaster gtMaster = gtMasterDAO.getGtMaster(req.getBusinessUnit(), req.getAssetNumber());
         
         //generate toolCriteria a num results - on init find criteria else check for newly created
         if(req.isIsInit()){
             generateGtCalRecord(gtMaster, req.getProcessInit());
         } else {
-            for(gtToolCriteriaSaveDTO crit : req.getToolCriteria()){
-                if(crit.isIsNewCriteriaRow()){
-                    
-                } else if (crit.isIsNewMeasurement()) {
-                    
+            updateToolCriteria(gtMaster, req.getToolCriteria());
+        }
+        
+        return response;
+    }
+    
+    private String updateToolCriteria(GtMaster gtMaster, List<gtToolCriteriaSaveDTO> toolCriteria) throws Exception{
+        String response = "";
+        List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(gtMaster.getBusinessUnit());
+        //because we save after each criteria is changed we can set this outside the for loop because all the edited measures are going to be the same calResult
+        GtCalResult updateCalRecord = new GtCalResult();
+        boolean resultTextUpdated = false;
+                
+        for(gtToolCriteriaSaveDTO crit : toolCriteria){
+            if(crit.isIsNewCriteriaRow()){
+                GtCalRecord gtCalRecord = gtCalRecordDAO.getGtCalRecord(gtMaster.getBusinessUnit(), crit.getGtsn());
+                //check if critType exists in process already and validate crit
+                GtCommCrit comCrit = gtCommCritDAO.getCommonCalibration(crit.getCritCode(), businessUnitList);
+                GtCalResult calResult = gtProcessDAO.getGtCalResult(gtMaster.getBusinessUnit(), crit.getGtsn(), crit.getCritCode());
+                if(comCrit != null && calResult == null){
+                    List<GtCriteriaDTO> newCritList = new ArrayList<>();
+                    GtCriteriaDTO gtCriteriaDTO = new GtCriteriaDTO();
+                    copyProperties( comCrit, gtCriteriaDTO );
+                    newCritList.add(gtCriteriaDTO);
+                    createGtToolCriteria(gtCalRecord, newCritList);
                 } else {
-                    //default just updated row
+                    if(comCrit == null){
+                        response = "ENTER_VALID_COMM_CRIT";
+                    }
+                    if(calResult != null){
+                        response = "DUPLICATE_CRITERIA_IN_PROCESS";
+                    }
                 }
+            } else if (crit.isIsNewMeasurement()) {
+                gtToolCriteriaDTO gtCriteriaDTO = new gtToolCriteriaDTO();
+                copyProperties( crit, gtCriteriaDTO );
+                appendMeasurement ( gtCriteriaDTO, crit.getGtsn(), Integer.parseInt(crit.getPiece()) );
+            } else if (crit.isIsEdited()) {
+                //default just updated row
+                copyProperties( crit, updateCalRecord );
+                if(crit.isIsResultTextRevised()){
+                    resultTextUpdated = true;
+                }
+                GtNumResult gtNumResult = new GtNumResult();
+                copyProperties( crit, gtNumResult );
+                gtProcessDAO.saveGtNumResult( gtNumResult );
             }
         }
+        
+        //update calResult and hist
+        updateCalRecord.setRevision(updateCalRecord.getRevision()+1);
+        updateCalRecord.setRevisionDate(dateUtils.getCurrentDBDate());
+        updateCalRecord.setLoginId(userInfo.getLoginId());
+        if(resultTextUpdated){
+            updateCalRecord.setCalResultMtsn( memoService.saveMemo("GT", updateCalRecord.getBusinessUnit(), updateCalRecord.getResultText(), updateCalRecord.getCalResultMtsn()) );
+        }
+        gtProcessDAO.saveGtCalResult(updateCalRecord);
         
         return response;
     }
@@ -1905,6 +1952,7 @@ public class GageAndToolService {
         List<GtCalResult> gtCalResultList = gtProcessDAO.getGtCalResultList(gtCalRecord.getBusinessUnit(), gtCalRecord.getGtsn());
         
         //get common criteria list
+        List<GtPreventMaintenance> prevMaintenanceList = new ArrayList<>();
         List<String> intervalType = new ArrayList<>();
         if(initObject.isAnnual()){
             intervalType.add("Annual");
@@ -1925,12 +1973,14 @@ public class GageAndToolService {
             intervalType.add("Semi-Annual");
         }
         if(initObject.isUses()){
-            intervalType.add("Uses");
+            //add selected Prev Maintenance not all intervals 
+            prevMaintenanceList.addAll(initObject.getPrevMaintenanceList());
+            //intervalType.add("Uses");
         }
         if(initObject.isWeekly()){
             intervalType.add("Weekly");
         }
-        List<GtPreventMaintenance> prevMaintenanceList = gtPreventMaintenanceDAO.getGtPreventMaintenance(gtMaster.getBusinessUnit(), gtMaster.getToolNum(), intervalType);
+        prevMaintenanceList.addAll(gtPreventMaintenanceDAO.getGtPreventMaintenance(gtMaster.getBusinessUnit(), gtMaster.getToolNum(), intervalType));
         for(GtPreventMaintenance prevMaintenance : prevMaintenanceList){
             List<GtCommToCrit> comCritList = gtProcessDAO.getGtComToCritList(gtMaster.getBusinessUnit(), prevMaintenance.getCommRefNum());
             for(GtCommToCrit rel : comCritList) {
@@ -1975,6 +2025,13 @@ public class GageAndToolService {
                 criteriaList.add(gtCriteriaDTO);
                 createGtToolCriteria(gtCalRecord, criteriaList); 
             }
+        }
+        
+        //update preventive maintenance to status S
+        for(GtPreventMaintenance prevMaintenance : prevMaintenanceList){
+            prevMaintenance.setPmStatus("S");
+            prevMaintenance.setGtsn(gtCalRecord.getGtsn());
+            gtProcessDAO.saveOrUpdate(prevMaintenance);
         }
     }
     

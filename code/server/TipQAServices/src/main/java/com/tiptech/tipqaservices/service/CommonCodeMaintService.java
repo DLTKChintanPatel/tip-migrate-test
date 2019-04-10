@@ -3418,7 +3418,6 @@ public class CommonCodeMaintService {
             
             //get Common or Specific Criteria
             if(("C").equals(crit.getCritType())){
-
                 GtCommCritHist calHist = gtCommCritDAO.getCommonCriteriaHist(businessUnits, crit.getCritRev(), crit.getCritSn());
                 crit.setCritDesc(calHist.getCritDesc());
                 crit.setInstructionMtsn(calHist.getInstMtsn());
@@ -3428,7 +3427,7 @@ public class CommonCodeMaintService {
                 crit.setMeasurementReq(calHist.getMeasurementReq());
                 crit.setMinimumNumberToolsRequired(calHist.getMinimumNumberToolsRequired());
                 crit.setUnits2(calHist.getUnits2());
-            } else {
+            } else if(("S").equals(crit.getCritType())){
                 GtCalCriteriahst calHist = gtCalCriteriaSpecificDAO.getCommonCalibration(businessUnits, crit.getCritRev(), crit.getCritCode());
                 crit.setCritDesc(calHist.getCritDesc());
                 crit.setInstructionMtsn(calHist.getInstMtsn());
@@ -3439,6 +3438,9 @@ public class CommonCodeMaintService {
                 crit.setComponentPartNumber(calHist.getComponentPartNumber());
                 crit.setMinimumNumberToolsRequired(calHist.getMinimumNumberToolsRequired());
                 crit.setUnits2(calHist.getUnits2());
+            } else {
+                //blank criteria 
+                crit.setCritDesc("INFO");
             }
             
             // get Memo Text
