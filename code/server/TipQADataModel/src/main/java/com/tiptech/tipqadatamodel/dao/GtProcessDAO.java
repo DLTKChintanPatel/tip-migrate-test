@@ -1,4 +1,4 @@
-// LINT_TAG F714B3E7AA1DDB8071022DE924DB4ED6A951E54345B56671649B3551BC521BA
+// LINT_TAG E482A14B5405ED20B22306B5D233DCF872A716F66C42B4F5D9326ED8BAEAD9D2
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -46,7 +46,7 @@ public class GtProcessDAO extends BaseDAO {
     @Autowired
     private GtMasterDAO gtMasterDAO;
     
-    public List<GtProcessItemDTO> queryGtProcessList(List<String> buList, QueryOptionsDTO qOptions, String statusOptions) {
+    public List<GtProcessItemDTO> queryGtProcessList(List<String> buList, QueryOptionsDTO qOptions, String statusOptions, String inspStatus, String inspType) {
         Session session = sessionFactory.getCurrentSession();
         
         List<GtProcessItemDTO> records = new ArrayList<>();
@@ -81,17 +81,31 @@ public class GtProcessDAO extends BaseDAO {
         sql.append("GT_CAL_RECORD.HUMIDITY, \n");
         sql.append("GT_CAL_RECORD.COMM_REF_NUM AS CAL_COMM_REF_NUM, \n");
         sql.append("G_VENDOR.V_NAME, \n");
-        sql.append("GT_PREVENT_MAINTENANCE.PM_TYPE, \n");
-        sql.append("GT_PREVENT_MAINTENANCE.LAST_PM_DATE, \n");
-        sql.append("GT_PREVENT_MAINTENANCE.NEXT_PM_DATE, \n");
-        sql.append("GT_PREVENT_MAINTENANCE.PM_DUE_DATE, \n");
-        sql.append("GT_PREVENT_MAINTENANCE.PM_STATUS AS PM_PM_STATUS, \n");
-        sql.append("GT_PREVENT_MAINTENANCE.PM_COMPLETE, \n");
-        sql.append("GT_PREVENT_MAINTENANCE.INTERVAL_TYPE, \n");
-        sql.append("GT_PREVENT_MAINTENANCE.PM_INTERVAL_FREQUENCY, \n");
-        sql.append("GT_PREVENT_MAINTENANCE.MAINTAINED_INT_OR_EXT, \n");
-        sql.append("GT_PREVENT_MAINTENANCE.COMM_REF_NUM AS CR_COMM_REF_NUM, \n");
-        sql.append("GT_PREVENT_MAINTENANCE.GT_PM_SN");
+        if(("P".equals(inspType) && ("W".equals(inspStatus) || "S".equals(inspStatus))) || "C".equals(inspType)) {	//Load from GT_PREVENT_MAINTENANCE if status is W or S else GT_PREVENT_MAINTENANCE_HIST
+            sql.append("GT_PREVENT_MAINTENANCE.PM_TYPE, \n");
+            sql.append("GT_PREVENT_MAINTENANCE.LAST_PM_DATE, \n");
+            sql.append("GT_PREVENT_MAINTENANCE.NEXT_PM_DATE, \n");
+            sql.append("GT_PREVENT_MAINTENANCE.PM_DUE_DATE, \n");
+            sql.append("GT_PREVENT_MAINTENANCE.PM_STATUS AS PM_PM_STATUS, \n");
+            sql.append("GT_PREVENT_MAINTENANCE.PM_COMPLETE, \n");
+            sql.append("GT_PREVENT_MAINTENANCE.INTERVAL_TYPE, \n");
+            sql.append("GT_PREVENT_MAINTENANCE.PM_INTERVAL_FREQUENCY, \n");
+            sql.append("GT_PREVENT_MAINTENANCE.MAINTAINED_INT_OR_EXT, \n");
+            sql.append("GT_PREVENT_MAINTENANCE.COMM_REF_NUM AS CR_COMM_REF_NUM, \n");
+            sql.append("GT_PREVENT_MAINTENANCE.GT_PM_SN");   
+        } else {
+            sql.append("GT_PREVENT_MAINTENANCE_HIST.PM_TYPE, \n");
+            sql.append("GT_PREVENT_MAINTENANCE_HIST.LAST_PM_DATE, \n");
+            sql.append("GT_PREVENT_MAINTENANCE_HIST.NEXT_PM_DATE, \n");
+            sql.append("GT_PREVENT_MAINTENANCE_HIST.PM_DUE_DATE, \n");
+            sql.append("GT_PREVENT_MAINTENANCE_HIST.PM_STATUS AS PM_PM_STATUS, \n");
+            sql.append("GT_PREVENT_MAINTENANCE_HIST.PM_COMPLETE, \n");
+            sql.append("GT_PREVENT_MAINTENANCE_HIST.INTERVAL_TYPE, \n");
+            sql.append("GT_PREVENT_MAINTENANCE_HIST.PM_INTERVAL_FREQUENCY, \n");
+            sql.append("GT_PREVENT_MAINTENANCE_HIST.MAINTAINED_INT_OR_EXT, \n");
+            sql.append("GT_PREVENT_MAINTENANCE_HIST.COMM_REF_NUM AS CR_COMM_REF_NUM, \n");
+            sql.append("GT_PREVENT_MAINTENANCE_HIST.GT_PM_SN");   
+        }
         
         // handle selection additions here
         for(SelectDTO s : selects) {
@@ -105,8 +119,14 @@ public class GtProcessDAO extends BaseDAO {
         sql.append( "FROM GT_MASTER \n" );
         sql.append( "LEFT JOIN GT_CAL_RECORD ON (GT_MASTER.TOOL_NUM = GT_CAL_RECORD.TOOL_NUM) ");
         sql.append( "AND (GT_MASTER.BUSINESS_UNIT = GT_CAL_RECORD.BUSINESS_UNIT) \n");
+        if( "W".equals(inspStatus) ) {
+            sql.append( "AND (GT_CAL_RECORD.GTSN = 0) \n"); //Our intention is to not join with this table if status is W
+        }
         sql.append( "LEFT JOIN GT_PREVENT_MAINTENANCE ON (GT_MASTER.TOOL_NUM = GT_PREVENT_MAINTENANCE.TOOL_NUM) ");
         sql.append( "AND (GT_MASTER.BUSINESS_UNIT = GT_PREVENT_MAINTENANCE.BUSINESS_UNIT) \n");
+        if("C".equals(inspType)) {  
+            sql.append( "AND (1 = 2) \n"); //Don't worry about join if it's calibration
+        }
         sql.append("LEFT JOIN G_VENDOR ON (GT_CAL_RECORD.V_NUMBER = G_VENDOR.V_NUMBER) ");
         sql.append("AND (G_VENDOR.BUSINESS_UNIT IN ( :buList )) \n");
         
@@ -298,6 +318,16 @@ public class GtProcessDAO extends BaseDAO {
         cr.add( Restrictions.eq( "businessUnit", businessUnit ) );
         List<GtCalResult> inspections = cr.list();
         return inspections;
+    }
+    
+    public GtCalResult getGtCalResult ( String businessUnit, long gtsn, String critCode ) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria( GtCalResult.class );
+        cr.add( Restrictions.eq( "gtsn", gtsn ) );
+        cr.add( Restrictions.eq( "critCode", critCode ) );
+        cr.add( Restrictions.eq( "businessUnit", businessUnit ) );
+        GtCalResult inspection = (GtCalResult) cr.uniqueResult();
+        return inspection;
     }
     
     public List<GtCommToCrit> getGtComToCritList ( String businessUnit, String commRefNum ) {
