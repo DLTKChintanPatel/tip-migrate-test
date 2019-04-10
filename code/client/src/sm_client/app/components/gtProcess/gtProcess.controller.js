@@ -1,7 +1,9 @@
-// LINT_TAG 26C9B55B0A261DBC9D8709F228E994E306BE027B37CD813967CE28D1BF2A55F6
+// LINT_TAG F3D5B6FBA183A52602D3A55383766C242682DA42346444DCA07882DE524EFE9E
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
+import GridController from '../grid/grid.controller';
+import { gridGetSelectedRowsDataAll } from '../grid/grid.controller';
 
 class GtProcessController extends ComponentController {
     // constructor(name, dataService, $state, $stateParams, $q, doSync, $scope) {
@@ -17,16 +19,39 @@ class GtProcessController extends ComponentController {
         this.vari = this.dataService.returnLanguage();
         this.userData = this.dataService.getUser().getUserData();
         $log.info("userData: ", this.userData);
+        this.procedureCodeGridContainer = this.enums.PROCEDURE_CODE_LIST_GRID_CONTAINER;
+        this.activate();
+    }
+
+    init() {
         this.calibrationTypeList = [
             { "id": 'I', "name": this.vari[0].INSPECTION_CALIBRATION },
             { "id": 'N', "name": this.vari[0].NEW_ARTICLE },
-        ]
+        ];
+        this.resetPmTypeList();
+        this.defaultPmType = null;
+        this.temperature = null;
+        this.humidity = null;
+        this.allPreventMaintenanceData = [];
+        this.procedureCodeList = [];
+    }
 
-        this.activate();
+    resetPmTypeList() {
+        this.pmTypeList = [
+            {   "id": 'newArticle', "name" : 'New Article'   },
+            {   "id": 'semiAnnual', "name" : 'Semi-Annual'   },
+            {   "id": 'weekly', "name" : 'Weekly'   },
+            {   "id": 'annual', "name" : 'Annual'   },
+            {   "id": 'monthly', "name" : 'Monthly'   },
+            {   "id": 'uses', "name" : 'Uses'   },
+            {   "id": 'quarterly', "name" : 'Quarterly'   },
+            {   "id": 'interval', "name" : 'Interval'   }
+        ];
     }
 
     activate() {
         super.activate();
+        this.init();
         this.getGtType();
     }
 
@@ -52,22 +77,44 @@ class GtProcessController extends ComponentController {
     }
 
     initiate() {
+        this.init();
         this.assetNumber = this.domain.gtSelectRow.toolNum;
-        this.dynamicPrefixType = this.calibrationTypeList.find(x => x.id === 'I');
-        this.initModalLabel = this.vari[0].SET_DYNAMIC_PARAMETERS.replace( "%1%", this.domain.gtType.calScreenDesc? this.domain.gtType.calScreenDesc : "" );
-        this.typeLabel = (this.domain.gtType.calScreenDesc? this.domain.gtType.calScreenDesc + " " : "") + this.vari[0].TYPE;
-        angular.element('#initModal').modal('show');
+        if(this.domain.processChoice == 'C') {  //Calibration
+            this.dynamicPrefixType = this.calibrationTypeList.find(x => x.id === 'I');
+            this.initModalLabel = this.vari[0].SET_DYNAMIC_PARAMETERS.replace( "%1%", this.domain.gtType.calScreenDesc? this.domain.gtType.calScreenDesc : "" );
+            this.typeLabel = (this.domain.gtType.calScreenDesc? this.domain.gtType.calScreenDesc + " " : "") + this.vari[0].TYPE;
+            angular.element('#initCalModal').modal('show');
+        } else { //PM
+            this.defaultPmType = this.pmTypeList.find(x => x.name === this.domain.gtSelectRow.pmType);
+            this.procedureListGridConfig = this.getProcedureListGridConfigs();
+            this.getMasterPreventiveMaintenance().then(data => {
+                //Prepare the procedure code list
+                this.procedureCodeList = this.allPreventMaintenanceData.filter(item => item.pmStatus == 'N');
+                this.enableDisablePmType();
+            })
+            angular.element('#initPmModal').modal('show');
+        }
     }
 
     initOkClick() {
-        angular.element('#initModal').modal('hide');
         let params = {
             isInit : true,
+            businessUnit : this.userData.businessUnit,
+            assetNumber: this.assetNumber,
             processInit: {
-                toolsType : this.dynamicPrefixType,
+                calType : this.domain.processChoice,
                 temperature: this.temperature,
                 humidity: this.humidity,
-                assetNumber: this.assetNumber
+            }
+        }
+        if(this.domain.processChoice == 'C') {  //Calibration
+            angular.element('#initCalModal').modal('hide');
+            params.processInit.toolsType = this.dynamicPrefixType.id;
+        } else {
+            angular.element('#initPmModal').modal('hide');
+            params.prevMaintenanceList = gridGetSelectedRowsDataAll(this.procedureCodeGridContainer);
+            for(let i = 0; i< this.pmTypeList.length; i++) {
+                params.processInit[this.pmTypeList[i].id] = this.pmTypeList[i].selected;
             }
         }
         this.dataService.saveUpdateGtProcess(params).then( data => {
@@ -80,6 +127,106 @@ class GtProcessController extends ComponentController {
                 this.navigateToState('app.gtprocess.gtprocesstoolcriteria');
             }
         });
+    }
+
+    getProcedureListGridConfigs (self) {
+        let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
+        gridConfig.columns = this.getProcedureListGridColumns( this.vari[0] );
+        gridConfig.selection = {
+            "mode": 'multiple'
+        }
+        gridConfig.height = 260
+        return gridConfig;
+    }
+
+    getProcedureListGridColumns(lang){
+        let columns = [
+           {            
+               alignment: 'center',
+               dataField: 'commRefNum',
+               caption: lang.PROCEDURE_CODE
+           }, 
+           {
+                alignment: 'center',
+                dataField: 'pmDueDate',
+                dataType: 'date',
+                caption: lang.DATE_NEXT_PM_DUE
+            },
+            {
+                alignment: 'center',
+                dataField: 'intervalType',
+                caption: lang.INTERVAL_TYPE
+            },
+            {
+                alignment: 'center',
+                dataField: 'intervalsQtyToDate',
+                caption: lang.CURRENT_INTERVAL
+            },
+            {
+                alignment: 'center',
+                dataField: 'pmLastIntervalCompleted',
+                caption: lang.LAST_INTERVAL_COMPLETED 
+            },
+            {
+                alignment: 'center',
+                dataField: 'pmIntervalFrequency',
+                caption: lang.INTERVAL_FREQUENCY 
+            },
+            {
+                alignment: 'center',
+                dataField: 'pmIntervalsDue',
+                caption: lang.INTERVAL_DUE 
+            }
+        ]
+        return columns;
+    }
+
+    enableDisablePmType() {
+        for(let i = 0; i < this.allPreventMaintenanceData.length; i++) {
+            for(let j = 0; j < this.pmTypeList.length; j++) {
+                if(this.pmTypeList[j].name == this.allPreventMaintenanceData[i].pmType && (this.allPreventMaintenanceData[i].pmStatus == 'N' || this.allPreventMaintenanceData[i].pmStatus == 'C')) {
+                    this.pmTypeList[j].available = true;
+                } else if(this.pmTypeList[j].name == this.allPreventMaintenanceData[i].pmType && this.allPreventMaintenanceData[i].pmStatus == 'S') {
+                    this.pmTypeList[j].alreadyStarted = true;
+                }
+            }
+        }
+        for(let i = 0; i< this.pmTypeList.length; i++) {
+            if(this.pmTypeList[i].name == this.defaultPmType.name) {
+                this.pmTypeList[i].selected = true;
+            }
+        }
+    }
+
+    performAllPmDue() {
+        for(let i = 0; i< this.pmTypeList.length; i++) {
+            if(this.pmTypeList[i].available) {
+                this.pmTypeList[i].selected = true;
+            }
+        }
+    }
+
+    resetToSelectedPm() {
+        this.resetPmTypeList();
+        this.enableDisablePmType();
+    }
+
+    getMasterPreventiveMaintenance(){
+        let params={
+            toolNum: this.domain.gtSelectRow.toolNum,
+            businessUnit: this.domain.gtSelectRow.businessUnit
+        };
+        return this.dataService.getgtMasterPreventiveMaintenance(params)
+            .then(data=>{
+                data = data.data;
+                if(data.message){
+                    this.warningMessage = this.getVariMessage(data.message);
+                    angular.element('#gtWarn').modal('show');
+                }
+                else{
+                    this.allPreventMaintenanceData = data.gtPreventMaintenanceList;
+                }
+            })
     }
 
     navigateToState(stateName, params, reloadPage) {

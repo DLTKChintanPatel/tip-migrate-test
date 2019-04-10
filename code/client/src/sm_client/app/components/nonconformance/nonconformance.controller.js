@@ -1,4 +1,4 @@
-// LINT_TAG 77BD626F1A9E89E9647746EAD50263C9FF17C886D8C5879C6380889312A6B732
+// LINT_TAG 26AA5157336410375789C426DF170A8F266E6DA854475580F890346FA4430D1A
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -2027,6 +2027,8 @@ class NonconformanceController extends ComponentController {
                 "ncLine": ncLine,
                 "businessUnit": this.ncRecord.businessUnit
             };
+            /** Clear the custom data element values before loading them from DB and setting them. */
+            this.clearCustomDataElementValues(elementIdList);
             return this.nonconformanceservice.getSavedCustomElementDataForNc(params).then(data => {
                 let message = data.message;
                 if (message) {
@@ -2040,7 +2042,43 @@ class NonconformanceController extends ComponentController {
             });
         }
     }
+    /** Clears the values for custom data elements */
+    clearCustomDataElementValues(elementIdList) {
+        for (let i = 0; i < elementIdList.length; i++) {
+            for (let key in this.lookUpUIElementById) {
+                if (elementIdList[i] == this.lookUpUIElementById[key].elementId) {
+                    switch (this.lookUpUIElementById[key].elementType) {
+                        case 'input':
+                        case 'checkbox':
+                        case 'dropdown':
+                        case 'radiogroup':
+                            this.customElementData[elementIdList[i]] = '';
+                            break;
+                        case 'textarea':
+                        case 'attachmentbarWithTextarea':
 
+                            this.customElementData[elementIdList[i]] = "";
+                            this.lookUpUIElementById[key].attachmentSettings.attachmentGrp = '';
+                            break;
+                        case 'number':
+                            this.customElementData[elementIdList[i]] = "";
+                            break;
+                        case 'date':
+                        case 'datetime':
+                            this.customElementData[elementIdList[i]] = "";
+                            break;
+                        case 'timeControlled':
+                            this.customElementData[elementIdList[i]] = "";
+                            this.customElementData[elementIdList[i].elementId + 'ev2'] = "";
+                            this.customElementData[elementIdList[i].elementId + 'ev3'] = "";
+                            break;
+                        default:
+                            break;
+                    }
+                }
+            }
+        }
+    }
     /**Assign database data to element to display on screen */
     assignCustomDataToElement(dataFromDb) {
         if (dataFromDb && dataFromDb.length > 0) {

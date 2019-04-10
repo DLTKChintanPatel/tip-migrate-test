@@ -1,4 +1,4 @@
-// LINT_TAG F166AB1FF6421363923C5C49F52FEC128CB929D14E23615D9E5C2F7BEBD37935
+// LINT_TAG 237A5B833A4E2266EFDFD77A11AAD6F51BECCC5DD6954CF2C28A61DBE4BE7198
 'use strict';
 import $log from 'hlog';
 import GTMasterController from '../gtMaster.controller'
@@ -412,7 +412,7 @@ class GTMasterPreventiveMaintenanceController extends GTMasterController {
         let params = {
             isNew: true,
             businessUnit: this.userData.businessUnit,
-            pmStatus: this.domain.currentSelectedRecord.pmStatus ? this.domain.currentSelectedRecord.pmStatus : "N"
+            pmStatus: "N"
         }
 
         if(this.preventiveMaintenanceListGridData.length > 0){

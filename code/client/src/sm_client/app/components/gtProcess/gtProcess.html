@@ -37,12 +37,6 @@
 <div>
     <div class="Header-drawable-wrapper">
         <ul class="nav nav-tabs" role="tablist">
-            <li id="ipTypes" role="presentation" ng-if="vm.userData.isWebAdmin" ui-sref-active="active">
-                <a id="iptype" ng-attr-title="{{vm.vari[0].UI_CONFIG}}" class="inner_tab wrap-lablel" style="width:180px;height:40px;" ui-sref="app.gtprocess.iptypelist"
-                    aria-controls="tab_disposition" role="tab">
-                        {{vm.vari[0].UI_CONFIG}}
-                    </a>
-            </li>
             <li id="ipListing" role="presentation" ui-sref-active="active" style="max-width:12em">
                 <a id="iplist" ng-attr-title="{{vm.vari[0].LISTING}}" class="inner_tab wrap-lablel" ui-sref="app.gtprocess.gtprocesslist"
                     aria-controls="tab_disposition" role="tab">
@@ -136,8 +130,8 @@
         </div>
     </div>
 </div>
-
-<div class="modal" id="initModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+<!-- Init calibration modal -->
+<div class="modal" id="initCalModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
     <div class="modal-dialog" role="document" style="margin-top: 160px;">
         <div class="modal-content">
             <div class="modal-header">
@@ -176,6 +170,83 @@
                             </div>
                             <div class="col-sm-6">
                                 <input type="number" class="form-control input-width" ng-model="vm.humidity">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-default" data-dismiss="modal" ng-attr-title="{{vm.vari[0].CANCEL}}">
+                    <div class="fixed-length" style="width: 50px;">{{ vm.vari[0].CANCEL }}</div>
+                </button>
+                <button type="button" class="btn btn-primary" ng-attr-title="{{vm.vari[0].OK }}" ng-click="vm.initOkClick()">
+                    <div class="fixed-length" style="width: 30px;">{{ vm.vari[0].OK }}</div>
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- Init PM modal -->
+<div class="modal" id="initPmModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+    <div class="modal-dialog" role="document" style="margin-top: 160px;">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h4 class="modal-title text-center">{{vm.vari[0].SET_PM_PARAMETERS}}</h4>
+            </div>
+            <div class="modal-body">
+                <div class="row">
+                    <div class="col-md-12">
+                        <div class="row">
+                            <div class="col-sm-6">
+                                <label ng-attr-title="{{vm.vari[0].ASSET_NUMBER}}">{{vm.vari[0].ASSET_NUMBER}}</label>
+                            </div>
+                            <div class="col-sm-6">
+                                <input type="text" class="form-control input-width" ng-model="vm.assetNumber" readonly>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-sm-6">
+                                <label ng-attr-title="{{vm.vari[0].TEMPERATURE}}">{{vm.vari[0].TEMPERATURE}}</label>
+                            </div>
+                            <div class="col-sm-6">
+                                <input type="number" class="form-control input-width" ng-model="vm.temprature">
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-sm-6">
+                                <label ng-attr-title="{{vm.vari[0].DYNAMIC_PREFIX_TYPE}}">{{vm.vari[0].HUMIDITY}}</label>
+                            </div>
+                            <div class="col-sm-6">
+                                <input type="number" class="form-control input-width" ng-model="vm.humidity">
+                            </div>
+                        </div>
+                        <div>
+                            <fieldset class="scheduler-border">
+                                <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].PM_TYPE}}">{{vm.vari[0].PM_TYPE}}</legend>
+                                <div class="col-sm-6" ng-repeat="option in vm.pmTypeList">
+                                    <input type="checkbox" ng-model="option.selected" ng-disabled="!option.available"/>{{option.name}}
+                                    <span ng-show="!option.available && !option.alreadyStarted" class="required">{{vm.vari[0].UNAVAILABLE_LOWERCASE}}</span>
+                                    <span ng-show="option.alreadyStarted" class="required">{{vm.vari[0].ALREADY_STARTED_LOWERCASE}}</span>
+                                </div>
+                            </fieldset>
+                        </div>
+                        <div class="row">
+                            <div class="col-sm-6">
+                                <button type="button" class="btn btn-default" class="form-control input-width" ng-click="vm.performAllPmDue()" ng-attr-title="{{vm.vari[0].PERFORM_ALL_PM_DUE}}">{{ vm.vari[0].PERFORM_ALL_PM_DUE}} </button>
+                            </div>
+                            <div class="col-sm-6">
+                                <button type="button" class="btn btn-default" class="form-control input-width" ng-click="vm.resetToSelectedPm()" ng-attr-title="{{vm.vari[0].RESET_TO_SELECTED_PM}}">{{ vm.vari[0].RESET_TO_SELECTED_PM}} </button>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class='col-xs-12'>
+                                <tipgrid 
+                                    gridcontainer="vm.procedureCodeGridContainer"
+                                    gridconfig="vm.procedureListGridConfig"
+                                    results="vm.procedureCodeList"
+                                    lang="vm.vari[0]"
+                                    pagescope="vm">
+                                </tipgrid>
                             </div>
                         </div>
                     </div>
