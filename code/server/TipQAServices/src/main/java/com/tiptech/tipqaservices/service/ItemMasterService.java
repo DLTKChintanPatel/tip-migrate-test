@@ -1,4 +1,4 @@
-// LINT_TAG 47DAE04D0955107E491AD68C73D3B7FB7F965FAEF7B7228BB969220A26619ECC
+// LINT_TAG DB7E9F89136991AD6ED3FF279BECE23880239F426777E7B97200F65303958151
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -12,6 +12,7 @@ import com.tiptech.tipqadatamodel.dao.ItemDAO;
 import com.tiptech.tipqadatamodel.domain.GAltItem;
 import com.tiptech.tipqadatamodel.domain.GBusinessUnit;
 import com.tiptech.tipqadatamodel.domain.GItemMaster;
+import com.tiptech.tipqadatamodel.domain.GItemMasterExt;
 import com.tiptech.tipqadatamodel.domain.GPnToOperation;
 import com.tiptech.tipqadatamodel.domain.GProcessCodes;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
@@ -154,6 +155,12 @@ public class ItemMasterService {
                         itemMasterRecord.setDateModified(dateUtils.getCurrentDBDate());
                         itemMasterRecord.setWhoModified(userInfo.getLoginId());
                         itemDAO.saveOrUpdateItemMaster(itemMasterRecord, true);
+                        GItemMasterExt itemMasterExt = req.getgItemMasterExt();
+                        itemMasterExt.setgItemMasterPk(GItemMasterPkTemp);
+                        itemMasterExt.setBusinessUnit(req.getgItemMaster().getBusinessUnit());
+                        itemMasterExt.setPartNumber(req.getgItemMaster().getPartNumber());
+                        itemDAO.saveOrUpdate(itemMasterExt);
+                        response.setgItemMasterExt(itemMasterExt);
                     }
                     else{
                      return response;                   
@@ -171,6 +178,12 @@ public class ItemMasterService {
                             itemMasterRecord.setDateModified(dateUtils.getCurrentDBDate());
                             itemMasterRecord.setWhoModified(userInfo.getLoginId());
                             itemDAO.saveOrUpdateItemMaster(itemMasterRecord, false);
+                            GItemMasterExt itemMasterExt = req.getgItemMasterExt();
+                            itemMasterExt.setgItemMasterPk(GItemMasterPkTemp);
+                            itemMasterExt.setBusinessUnit(req.getgItemMaster().getBusinessUnit());
+                            itemMasterExt.setPartNumber(req.getgItemMaster().getPartNumber());
+                            itemDAO.saveOrUpdate(itemMasterExt);
+                            response.setgItemMasterExt(itemMasterExt);
                             this.performItemMasterSynchronization(itemMasterRecord);
                         }
                         else{

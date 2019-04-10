@@ -1,4 +1,4 @@
-// LINT_TAG 1EE6C1165BF48EB8864702B851C415FBD3B1B9716BB8DE71D315601A6E7BF7A7
+// LINT_TAG 4B3C69526AA674953590906B4C91BD60F868A47CF2E1C85E51A7C6392D936ED4
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -122,6 +122,14 @@ public class GetItemMasterQueryResponseObject {
      private boolean riPlanningRequiredBoolean;
      private String itemTypeFullName;
      private String modelLoginId;
+     private String cureType;
+     private Long minimumWarmupDays;
+     private Long requalificationLimit;
+     private Long roomLifeMinutes;
+     private Long roomLifeWarningMinutes;
+     private Long shelfLifeDaysWip;
+     private Long shelfLifeWarningDays;
+     private String temperatureControlledItem;
 
     public String getModelLoginId() {
         return modelLoginId;
@@ -223,8 +231,15 @@ public class GetItemMasterQueryResponseObject {
         this.allowDupLlForAQty = (String)queryResult[86];
         this.allowDupLlForQty = (queryResult[87] != null) ? ((BigDecimal)queryResult[87]).longValue() : null;
         this.receivingOpportunityCount = (queryResult[88] != null) ? ((BigDecimal)queryResult[88]).longValue() : null;
-        this.modelLoginId = (String)queryResult[89];
-        
+        this.cureType = (String)queryResult[89];
+        this.minimumWarmupDays = (queryResult[90] != null) ? ((BigDecimal)queryResult[90]).longValue() : null;
+        this.requalificationLimit = (queryResult[91] != null) ? ((BigDecimal)queryResult[91]).longValue() : null;
+        this.roomLifeMinutes = (queryResult[92] != null) ? ((BigDecimal)queryResult[92]).longValue() : null;
+        this.roomLifeWarningMinutes = (queryResult[93] != null) ? ((BigDecimal)queryResult[93]).longValue() : null;
+        this.shelfLifeDaysWip = (queryResult[94] != null) ? ((BigDecimal)queryResult[94]).longValue() : null;
+        this.shelfLifeWarningDays = (queryResult[95] != null) ? ((BigDecimal)queryResult[95]).longValue() : null;
+        this.temperatureControlledItem = (String)queryResult[96];
+        this.modelLoginId = (String)queryResult[97];
     }
      
      
@@ -986,8 +1001,68 @@ public class GetItemMasterQueryResponseObject {
     public String toString() {
         return "GetItemMasterQueryResponseObject{" + "GItemMasterPk=" + GItemMasterPk + ", partNumber=" + partNumber + ", partDesc=" + partDesc + ", commRefNum=" + commRefNum + ", partDesc2=" + partDesc2 + ", partStdCost=" + partStdCost + ", classCode=" + classCode + ", invCode=" + invCode + ", partBuyer=" + partBuyer + ", partPlanner=" + partPlanner + ", RStatus=" + RStatus + ", prodGroup=" + prodGroup + ", routeCodeSn=" + routeCodeSn + ", shelfLife=" + shelfLife + ", patternNumber=" + patternNumber + ", tariffCode=" + tariffCode + ", partGroup=" + partGroup + ", primaryLocation=" + primaryLocation + ", factoryCode=" + factoryCode + ", partRevision=" + partRevision + ", businessUnit=" + businessUnit + ", traceBySerialNumber=" + traceBySerialNumber + ", traceByLotCode=" + traceByLotCode + ", traceByDateCode=" + traceByDateCode + ", traceByReceiverNumber=" + traceByReceiverNumber + ", whoModified=" + whoModified + ", dateModified=" + dateModified + ", unitOfMeasure=" + unitOfMeasure + ", modelNumber=" + modelNumber + ", itemMake=" + itemMake + ", itemBuy=" + itemBuy + ", inspRequired=" + inspRequired + ", riPlanningRequired=" + riPlanningRequired + ", designAuthority=" + designAuthority + ", appliesToFracas=" + appliesToFracas + ", traceByHeatCode=" + traceByHeatCode + ", traceByTraceCode=" + traceByTraceCode + ", autoGenSerialNumber=" + autoGenSerialNumber + ", startingSerialNumber=" + startingSerialNumber + ", lastSerialNumberUsed=" + lastSerialNumberUsed + ", serialNumberUniqueness=" + serialNumberUniqueness + ", partFamily=" + partFamily + ", partCriticalityCode=" + partCriticalityCode + ", itemCfeGfe=" + itemCfeGfe + ", proprietary=" + proprietary + ", classKDefectLimit=" + classKDefectLimit + ", countryCode=" + countryCode + ", traceByUid=" + traceByUid + ", drawingNumber=" + drawingNumber + ", traceByWorkOrder=" + traceByWorkOrder + ", configurationRequired=" + configurationRequired + ", excessiveReworkLimit=" + excessiveReworkLimit + ", excessiveDeliddingLimit=" + excessiveDeliddingLimit + ", prvntWoCloseOpenIp=" + prvntWoCloseOpenIp + ", prvntWoCloseOpenNc=" + prvntWoCloseOpenNc + ", prvntWoCloseMissingConfig=" + prvntWoCloseMissingConfig + ", prvntWoCloseIncompConfig=" + prvntWoCloseIncompConfig + ", prvntWoCloseDeviceConfig=" + prvntWoCloseDeviceConfig + ", prvntWoCloseRoutedQty=" + prvntWoCloseRoutedQty + ", endingSerialNumber=" + endingSerialNumber + ", traceByShelfLife=" + traceByShelfLife + ", lifeCycleDuration=" + lifeCycleDuration + ", timeControlledItem=" + timeControlledItem + ", softwareRequired=" + softwareRequired + ", hazmatControlled=" + hazmatControlled + ", msdsNumber=" + msdsNumber + ", nationalStockNumber=" + nationalStockNumber + ", partIsOnHold=" + partIsOnHold + ", itemType=" + itemType + ", softwareType=" + softwareType + ", hostMrpType=" + hostMrpType + ", hostOrganization=" + hostOrganization + ", hostLastImportDate=" + hostLastImportDate + ", lineReplaceableUnit=" + lineReplaceableUnit + ", mslLevel=" + mslLevel + ", productSubgroup=" + productSubgroup + ", released=" + released + ", cotsItem=" + cotsItem + ", promptCustSnInfo=" + promptCustSnInfo + ", manageByAssetNumber=" + manageByAssetNumber + ", customerReportable=" + customerReportable + ", externallyManaged=" + externallyManaged + ", allowQtyGreaterThanOne=" + allowQtyGreaterThanOne + ", routeNumber=" + routeNumber + ", routingSequenceId=" + routingSequenceId + ", allowSnSpecialChars=" + allowSnSpecialChars + ", allowDupLlForAQty=" + allowDupLlForAQty + ", allowDupLlForQty=" + allowDupLlForQty + ", receivingOpportunityCount=" + receivingOpportunityCount + ", itemMakeBoolean=" + itemMakeBoolean + ", itemBuyBoolean=" + itemBuyBoolean + ", inspRequiredBoolean=" + inspRequiredBoolean + ", riPlanningRequiredBoolean=" + riPlanningRequiredBoolean + ", itemTypeFullName=" + itemTypeFullName + ", modelLoginId=" + modelLoginId + '}';
     }
-    
-    
-     
-     
+
+    public String getCureType() {
+        return cureType;
+    }
+
+    public void setCureType(String cureType) {
+        this.cureType = cureType;
+    }
+
+    public Long getMinimumWarmupDays() {
+        return minimumWarmupDays;
+    }
+
+    public void setMinimumWarmupDays(Long minimumWarmupDays) {
+        this.minimumWarmupDays = minimumWarmupDays;
+    }
+
+    public Long getRequalificationLimit() {
+        return requalificationLimit;
+    }
+
+    public void setRequalificationLimit(Long requalificationLimit) {
+        this.requalificationLimit = requalificationLimit;
+    }
+
+    public Long getRoomLifeMinutes() {
+        return roomLifeMinutes;
+    }
+
+    public void setRoomLifeMinutes(Long roomLifeMinutes) {
+        this.roomLifeMinutes = roomLifeMinutes;
+    }
+
+    public Long getRoomLifeWarningMinutes() {
+        return roomLifeWarningMinutes;
+    }
+
+    public void setRoomLifeWarningMinutes(Long roomLifeWarningMinutes) {
+        this.roomLifeWarningMinutes = roomLifeWarningMinutes;
+    }
+
+    public Long getShelfLifeDaysWip() {
+        return shelfLifeDaysWip;
+    }
+
+    public void setShelfLifeDaysWip(Long shelfLifeDaysWip) {
+        this.shelfLifeDaysWip = shelfLifeDaysWip;
+    }
+
+    public Long getShelfLifeWarningDays() {
+        return shelfLifeWarningDays;
+    }
+
+    public void setShelfLifeWarningDays(Long shelfLifeWarningDays) {
+        this.shelfLifeWarningDays = shelfLifeWarningDays;
+    }
+
+    public String getTemperatureControlledItem() {
+        return temperatureControlledItem;
+    }
+
+    public void setTemperatureControlledItem(String temperatureControlledItem) {
+        this.temperatureControlledItem = temperatureControlledItem;
+    }
 }

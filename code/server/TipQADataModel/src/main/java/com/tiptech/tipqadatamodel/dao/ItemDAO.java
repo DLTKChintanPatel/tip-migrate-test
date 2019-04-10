@@ -1,4 +1,4 @@
-// LINT_TAG 5F9A406405C0A7EA72D598A4820C1120F561B29751BB9DDE954A726A73F68748
+// LINT_TAG 399CEAC3A9857205DA36C6B3D3FF7D3B449E1486FDBB7470DD9ABE73D7191180
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GAltItem;
@@ -1441,22 +1441,42 @@ public class ItemDAO extends BaseDAO {
         
         if ( ConnectionStats.USED_DATABASE.equals( ConnectionStats.SUPPORTED_DATABASES.MSSQL ) ) {
             sql.append("SELECT TOP(1000) \n"); 
-            sql.append(" G_ITEM_MASTER.*, CAST ('xxx' AS NVARCHAR(9)) AS MODEL_LOGINID \n" +
-                                " FROM G_ITEM_MASTER WHERE \n");
+            sql.append(" G_ITEM_MASTER.*,"
+                    + "G_ITEM_MASTER_EXT.CURE_TYPE,"
+                    + "G_ITEM_MASTER_EXT.MINIMUM_WARMUP_DAYS,"
+                    + "G_ITEM_MASTER_EXT.REQUALIFICATION_LIMIT, "
+                    + "G_ITEM_MASTER_EXT.ROOM_LIFE_MINUTES, "
+                    + "G_ITEM_MASTER_EXT.ROOM_LIFE_WARNING_MINUTES, "
+                    + "G_ITEM_MASTER_EXT.SHELF_LIFE_DAYS_WIP,"
+                    + "G_ITEM_MASTER_EXT.SHELF_LIFE_WARNING_DAYS,"
+                    + "G_ITEM_MASTER_EXT.TEMPERATURE_CONTROLLED_ITEM,"
+                    + "CAST ('xxx' AS NVARCHAR(9)) AS MODEL_LOGINID \n" +
+                                " FROM G_ITEM_MASTER LEFT JOIN G_ITEM_MASTER_EXT ON G_ITEM_MASTER_EXT.BUSINESS_UNIT = G_ITEM_MASTER.BUSINESS_UNIT AND G_ITEM_MASTER_EXT.PART_NUMBER = G_ITEM_MASTER.PART_NUMBER\n"
+                    + " WHERE \n");
         } else {
             sql.append(" SELECT * FROM (SELECT \n"); 
-            sql.append(" G_ITEM_MASTER.*, CAST ('xxx' AS VARCHAR2(9)) AS MODEL_LOGINID \n" +
-                                " FROM G_ITEM_MASTER WHERE \n");
+            sql.append(" G_ITEM_MASTER.*,"
+                    + "G_ITEM_MASTER_EXT.CURE_TYPE,"
+                    + "G_ITEM_MASTER_EXT.MINIMUM_WARMUP_DAYS,"
+                    + "G_ITEM_MASTER_EXT.REQUALIFICATION_LIMIT, "
+                    + "G_ITEM_MASTER_EXT.ROOM_LIFE_MINUTES, "
+                    + "G_ITEM_MASTER_EXT.ROOM_LIFE_WARNING_MINUTES, "
+                    + "G_ITEM_MASTER_EXT.SHELF_LIFE_DAYS_WIP,"
+                    + "G_ITEM_MASTER_EXT.SHELF_LIFE_WARNING_DAYS,"
+                    + "G_ITEM_MASTER_EXT.TEMPERATURE_CONTROLLED_ITEM,"
+                    + "CAST ('xxx' AS VARCHAR2(9)) AS MODEL_LOGINID \n" +
+                                " FROM G_ITEM_MASTER LEFT JOIN G_ITEM_MASTER_EXT ON G_ITEM_MASTER_EXT.BUSINESS_UNIT = G_ITEM_MASTER.BUSINESS_UNIT AND G_ITEM_MASTER_EXT.PART_NUMBER = G_ITEM_MASTER.PART_NUMBER\n"
+                    + " WHERE \n");
         }
 
-        sql.append(" (BUSINESS_UNIT IN (:businessUnitList))");
+        sql.append(" (G_ITEM_MASTER.BUSINESS_UNIT IN (:businessUnitList))");
         sql.append(" AND (R_STATUS = :RStatus) ");
         if(!isNullorEmpty(request.getPartNumber())){
             if(request.getPartNumber().contains("_") || request.getPartNumber().contains("%")){
-                sql.append(" AND (PART_NUMBER like :partNumber) ");
+                sql.append(" AND (G_ITEM_MASTER.PART_NUMBER like :partNumber) ");
             }
             else{
-                sql.append(" AND (PART_NUMBER = :partNumber) ");
+                sql.append(" AND (G_ITEM_MASTER.PART_NUMBER = :partNumber) ");
             }
         }
         
@@ -1944,10 +1964,10 @@ public class ItemDAO extends BaseDAO {
         }
         
         if(!isNullorEmpty(request.getSupplierPartNumber()) || !isNullorEmpty(request.getMfgPartNumber())){
-            sql.append(" AND PART_NUMBER IN\n" +
+            sql.append(" AND G_ITEM_MASTER.PART_NUMBER IN\n" +
                             "  (SELECT PART_NUMBER\n" +
                             "   FROM G_ALT_ITEM\n" +
-                            "      WHERE      AND (BUSINESS_UNIT IN (:businessUnitList))\n" +
+                            "      WHERE (BUSINESS_UNIT IN (:businessUnitList))\n" +
                             "        AND (R_STATUS = 'A') \n ");
                     if(!isNullorEmpty(request.getSupplierPartNumber())){
                         if(request.getSupplierPartNumber().contains("%") || request.getSupplierPartNumber().contains("_")){
@@ -1966,6 +1986,7 @@ public class ItemDAO extends BaseDAO {
                             sql.append(" AND (MFG_PART_NUMBER = :mfgPartNumber)\n");
                         }
                     }
+                    sql.append(")\n");
         }
         
         if(!isNullorEmpty(request.getEndUsePartModelNumberLoginId()) || !isNullorEmpty(request.getEmailReceipt())){
@@ -1986,7 +2007,7 @@ public class ItemDAO extends BaseDAO {
                 sql.append(" ) ");
         }
         
-        sql.append(" ORDER BY PART_NUMBER \n ");
+        sql.append(" ORDER BY G_ITEM_MASTER.PART_NUMBER \n ");
         
         if ( ConnectionStats.USED_DATABASE.equals( ConnectionStats.SUPPORTED_DATABASES.ORACLE ) ) {
             sql.append( " ) WHERE ROWNUM <= 1000 ");
