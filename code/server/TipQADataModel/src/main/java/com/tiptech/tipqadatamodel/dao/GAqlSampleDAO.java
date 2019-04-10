@@ -1,4 +1,4 @@
-// LINT_TAG 4E716B8D0FB9E97FE7A7C4DA5676528A9CD65C4D6B2AC97B72A1CA9961CA010C
+// LINT_TAG 2E0C9704A62779EBEE3C7964695D4167342BD8950987EB2E2F9BAF9FEA2124CF
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -106,6 +106,7 @@ public class GAqlSampleDAO extends BaseDAO{
         ca.add(Restrictions.in("businessUnit", businessUnitList));
         ca.add(Restrictions.eq("aql", aql));
         ca.add(Restrictions.eq("sampleCode", sampleCode));
+        ca.add(Restrictions.eq("rStatus", "A"));
         GAqlSample repsonse = (GAqlSample) ca.uniqueResult();
         return repsonse;
     }

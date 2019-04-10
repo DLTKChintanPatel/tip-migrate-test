@@ -1,4 +1,4 @@
-// LINT_TAG 36D2C5AFFAFD300908A37B5F2C9BC75B15ED2D49C1E3B4B229E7EAB91CAB1EC8
+// LINT_TAG 36426C280556C8B07AB08DF364423944EC1ECF1DC7F21364FC1AD016E8792894
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -423,6 +423,7 @@ import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
 import com.tiptech.tipqadatamodel.util.StringHelper;
+import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
 import com.tiptech.tipqaservices.dto.ActionCodeUpdateRequestDTO;
 import com.tiptech.tipqaservices.dto.ActionCodeUpdateResponseDTO;
 import com.tiptech.tipqaservices.dto.AssetLimitationResponseDTO;
@@ -1077,7 +1078,7 @@ public class CommonCodeMaintService {
             response.setMessage("DUPLICATE_TASK_CODE");
         } else {
             boolean canSave = true;
-            if(!StringHelper.isNullorEmpty(request.getTaskRecord().getSkillLevel())) {
+            if(!isNullorEmpty(request.getTaskRecord().getSkillLevel())) {
                 GInspSkillLevel skill = gInspSkillLevelDAO.checkSkillLevel(request.getTaskRecord().getSkillLevel(), businessUnits);
                 if(skill == null) {
                     canSave = false;
@@ -1314,7 +1315,7 @@ public class CommonCodeMaintService {
 
     public ClauseCodeUpdateResponseDTO updateSaveClauseCode(ClauseCodeUpdateRequestDTO request) throws Exception {
         ClauseCodeUpdateResponseDTO response = new ClauseCodeUpdateResponseDTO();
-        if(!StringHelper.isNullorEmpty(request.getClauseCode().getClauseCode()) && !request.getClauseCode().getClauseCode().trim().isEmpty()) {
+        if(!isNullorEmpty(request.getClauseCode().getClauseCode()) && !request.getClauseCode().getClauseCode().trim().isEmpty()) {
             List<String> businessUnits = new ArrayList<>();
             businessUnits.add(request.getBusinessUnit());
             ClauseCodeListRequestDTO listRequest = new ClauseCodeListRequestDTO();
@@ -1359,7 +1360,7 @@ public class CommonCodeMaintService {
 
     public ActionCodeUpdateResponseDTO updateSaveActionCode(ActionCodeUpdateRequestDTO request) throws Exception {
         ActionCodeUpdateResponseDTO response = new ActionCodeUpdateResponseDTO();
-        if(!StringHelper.isNullorEmpty(request.getActionCode().getActionCode()) && !request.getActionCode().getActionCode().trim().isEmpty()) {
+        if(!isNullorEmpty(request.getActionCode().getActionCode()) && !request.getActionCode().getActionCode().trim().isEmpty()) {
             List<String> businessUnits = new ArrayList<>();
             businessUnits.add(request.getBusinessUnit());
             ActionCodeListRequestDTO listRequest = new ActionCodeListRequestDTO();
@@ -1401,7 +1402,7 @@ public class CommonCodeMaintService {
 
     public FindingCodeUpdateResponseDTO updateSaveFindingCode(FindingCodeUpdateRequestDTO request) throws Exception {
         FindingCodeUpdateResponseDTO response = new FindingCodeUpdateResponseDTO();
-        if(!StringHelper.isNullorEmpty(request.getFindingCode().getFindingCode()) && !request.getFindingCode().getFindingCode().trim().isEmpty()) {
+        if(!isNullorEmpty(request.getFindingCode().getFindingCode()) && !request.getFindingCode().getFindingCode().trim().isEmpty()) {
             List<String> businessUnits = new ArrayList<>();
             businessUnits.add(request.getBusinessUnit());
             FindingCodeListRequestDTO listRequest = new FindingCodeListRequestDTO();
@@ -1443,7 +1444,7 @@ public class CommonCodeMaintService {
 
     public PartCriticalityUpdateResponseDTO updateSavePartCriticality(PartCriticalityUpdateRequestDTO request) throws Exception {
         PartCriticalityUpdateResponseDTO response = new PartCriticalityUpdateResponseDTO();
-        if(!StringHelper.isNullorEmpty(request.getPartCriticality().getPartCriticalityCode()) && !request.getPartCriticality().getPartCriticalityCode().trim().isEmpty()) {
+        if(!isNullorEmpty(request.getPartCriticality().getPartCriticalityCode()) && !request.getPartCriticality().getPartCriticalityCode().trim().isEmpty()) {
             List<String> businessUnits = new ArrayList<>();
             businessUnits.add(request.getBusinessUnit());
             PartCriticalityListRequestDTO listRequest = new PartCriticalityListRequestDTO();
@@ -1972,7 +1973,7 @@ public class CommonCodeMaintService {
             } else {
                 gLocationCodeDAO.deleteObject(request.getLocToBinLocRel().get(i));
             }
-            if(StringHelper.isNullorEmpty(response.getMessage())) {
+            if(isNullorEmpty(response.getMessage())) {
                 LocCodeBinRelListRequestDTO listRequest = new LocCodeBinRelListRequestDTO();
                 listRequest.setLocationCode(request.getLocationCode().getLocateCode());
                 listRequest.setOrgBu(request.getLocationCode().getBusinessUnit());
@@ -3239,7 +3240,7 @@ public class CommonCodeMaintService {
                 newgtType.getBusinessUnit(), req.getCertReportText(),
                 newgtType.getCertReportMtsn())); 
         }
-        if(StringHelper.isNullorEmpty(newgtType.getPromptPasswd())){
+        if(isNullorEmpty(newgtType.getPromptPasswd())){
             newgtType.setPromptPasswd("F");
         }
         gtTypeDAO.saveOrUpdateGtType(newgtType, req.isIsNew());
@@ -4718,7 +4719,9 @@ public class CommonCodeMaintService {
 
     public GetSampleMethodToSampleSizeListResponseDTO getSampleMethodToSampleSizeList(GetSampleMethodToSampleSizeListRequestDTO request) {
         GetSampleMethodToSampleSizeListResponseDTO response = new GetSampleMethodToSampleSizeListResponseDTO();
-        List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
+        List<String> businessUnitList = new ArrayList<>();
+        businessUnitList.add(request.getBusinessUnit());
+//        List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
         List<GAqlSampleDTO> aqlSampleList = new ArrayList<>();
         List<GAqlSample> aqlList = gAqlSampleDAO.getAQLListByPlanCode(businessUnitList, request.getPlanCode());
         for(GAqlSample temp : aqlList) {
@@ -4738,11 +4741,21 @@ public class CommonCodeMaintService {
 
     public GetSampleMethodToSampleSizeListResponseDTO sampleMethodToSampleSizeSaveOrUpdate(SampleMethodToSampleSizeSaveOrUpdateRequestDTO request) throws SQLException {
         GetSampleMethodToSampleSizeListResponseDTO response = new GetSampleMethodToSampleSizeListResponseDTO();
-        List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
+        if(isNull(request.getAqlSample().getAql())) {
+            response.setMessage("PLEASE_ENTER_AN_AQL_BEFORE_CONTINUING");
+            return response;
+        }
+        if(isNullorEmpty(request.getAqlSample().getSampleCode())) {
+            response.setMessage("PLEASE_ENTER_A_LOT_QUANTITY_CODE_BEFORE_CONTINUING");
+            return response;
+        }
+        List<String> businessUnitList = new ArrayList<>();
+        businessUnitList.add(request.getBusinessUnit());
+//        List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
         GAqlSample sample = gAqlSampleDAO.getAqlSample(businessUnitList, request.getAqlSample().getAql(), request.getAqlSample().getSampleCode());
         if(request.isIsNew() && sample != null && !request.isUseHistory()) {
             //duplicate record already exists in history
-            response.setMessage("DUPLICATE_AQL_LOT_REACTIVATE");
+            response.setMessage("A_DUPLICATE_AQL_LOT_QUANTITY_CODE_COMBINATION_ALREADY_EXISTS_PLEASE_REENTER");
             return response;
         } else if(request.isIsNew() && sample != null && request.isUseHistory()) {
             //use history record ... which is the only option for using the same lot code
@@ -4753,8 +4766,11 @@ public class CommonCodeMaintService {
             extLetter.setDateRevised(dateUtils.getCurrentDBDate());
             extLetter.setRevisedBy(userInfo.getLoginId());
             gAqlSampleDAO.saveOrUpdate(extLetter);
-
         } else {
+            if(!request.isIsNew() && !"I".equals(request.getAqlSample().getrStatus()) && !isNull(sample) && sample.getgAqlSamplePk() != request.getAqlSample().getgAqlSamplePk()) {
+                response.setMessage("A_DUPLICATE_AQL_LOT_QUANTITY_CODE_COMBINATION_ALREADY_EXISTS_PLEASE_REENTER");
+                return response;
+            }
             //is new with no existing or updating/saveing ... has R Status so no hard delete is done
             GAqlSample aqlRecord = new GAqlSample();
             copyProperties(request.getAqlSample(), aqlRecord);
