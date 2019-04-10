@@ -560,4 +560,113 @@ public class TcmInventoryDAO extends BaseDAO{
         
         return response;
     }
+    
+    @Transactional
+    public List<ViewAllocationDTO> getViewAllocationQueryList(QueryOptionsDTO qOptions, String rStatus, String businessUnit, List<String> businessUnitList) {
+        StringBuilder sql = new StringBuilder(4096);
+        sql.append("SELECT IM_MATERIAL_ALLOCATION.WORK_ORDER, ");
+        sql.append("        TCM_INVENTORY.LOT_CODE, ");
+        sql.append("        TCM_INVENTORY.CONTAINER, ");
+        sql.append("        TCM_INVENTORY.INVENTORY_STATUS, ");
+        sql.append("        TCM_INVENTORY.TOOL_NUM, ");
+        sql.append("        TCM_INVENTORY.PO_NUMBER, ");
+        sql.append("        TCM_INVENTORY.PO_RELEASE_NUM, ");
+        sql.append("        TCM_INVENTORY.PO_LINE, ");
+        sql.append("        TCM_INVENTORY.DATE_OF_INVENTORY, ");
+        sql.append("        TCM_INVENTORY.RECEIVED_BY, ");
+        sql.append("        TCM_INVENTORY.SHELF_LIFE_EXPIRATION_DATE, ");
+        sql.append("        TCM_INVENTORY.REQUALIFICATION_PERFORMED, ");
+        sql.append("        TCM_INVENTORY.REMAINING_ROOM_MINUTES, ");
+        sql.append("        TCM_INVENTORY.RECEIVER_NUMBER, ");
+        sql.append("        TCM_INVENTORY.DATE_RECEIVER_COMPLETED, ");
+        sql.append("        TCM_INVENTORY.INSPECTED_BY, ");
+        sql.append("        TCM_INVENTORY.RECEIVER_DISPOSITION, ");
+        sql.append("        TCM_INVENTORY.CERTIFICATE_NUMBER, ");
+        sql.append("        TCM_INVENTORY.PRE_RELEASE_NUMBER, ");
+        sql.append("        RI_PO_LINE_ITEM.SUPPLIER, ");
+        sql.append("        RI_PO_LINE_ITEM.SITE_CODE, ");
+        sql.append("        RI_PO_LINE_ITEM.PART_NUMBER, ");
+        sql.append("        G_VENDOR.V_NAME, ");
+        sql.append("        G_WORK_ORDER_OPERATION_STEPS.OPERATION_CODE, ");
+        sql.append("        G_WORK_ORDER_OPERATION_STEPS.STEP_ORDER, ");
+        sql.append("        G_WORK_ORDER_OPERATION_STEPS.STEP_ORDER_SUB, ");
+        sql.append("        G_ITEM_MASTER.PART_DESC, ");
+        sql.append("        G_ITEM_MASTER.PART_PLANNER, ");
+        sql.append("        G_ITEM_MASTER.PART_BUYER, ");
+        sql.append("        G_ITEM_MASTER.MSL_LEVEL, ");
+        sql.append("        G_ITEM_MASTER.MSDS_NUMBER, ");
+        sql.append("        G_ITEM_MASTER.SHELF_LIFE, ");
+        sql.append("        G_ITEM_MASTER_EXT.CURE_TYPE, ");
+        sql.append("        G_ITEM_MASTER_EXT.ROOM_LIFE_MINUTES, ");
+        sql.append("        G_ITEM_MASTER_EXT.REQUALIFICATION_LIMIT ");
+        
+        for(SelectDTO s : qOptions.getSelects()) {
+            sql.append(", \n");
+            sql.append(s.getDbField());
+            sql.append(" AS ");
+            sql.append(s.getSelectAs());
+        }
+        sql.append(" \n");
+        
+        sql.append("        FROM IM_MATERIAL_ALLOCATION ");
+        sql.append("        LEFT JOIN TCM_INVENTORY ");
+        sql.append("        ON TCM_INVENTORY.INVENTORY_ITEM_NUMBER = IM_MATERIAL_ALLOCATION.INVENTORY_ITEM_NUMBER ");
+        sql.append("        AND TCM_INVENTORY.BUSINESS_UNIT IN ( :businessUnitList ) ");
+        sql.append("        LEFT JOIN RI_PO_LINE_ITEM RI_PO_LINE_ITEM ");
+        sql.append("        ON RI_PO_LINE_ITEM.PO_NUMBER = TCM_INVENTORY.PO_NUMBER ");
+        sql.append("        AND RI_PO_LINE_ITEM.PO_LINE = TCM_INVENTORY.PO_LINE ");
+        sql.append("        AND RI_PO_LINE_ITEM.RELEASE_NUM = TCM_INVENTORY.PO_RELEASE_NUM ");
+        sql.append("        AND RI_PO_LINE_ITEM.BUSINESS_UNIT IN ( :businessUnitList ) ");
+        sql.append("        LEFT JOIN G_VENDOR G_VENDOR ");
+        sql.append("        ON G_VENDOR.V_NUMBER = RI_PO_LINE_ITEM.SUPPLIER ");
+        sql.append("        AND G_VENDOR.BUSINESS_UNIT IN ( :businessUnitList ) ");
+        sql.append("        LEFT JOIN G_ITEM_MASTER G_ITEM_MASTER ");
+        sql.append("        ON G_ITEM_MASTER.PART_NUMBER = RI_PO_LINE_ITEM.PART_NUMBER ");
+        sql.append("        AND G_ITEM_MASTER.BUSINESS_UNIT IN ( :businessUnitList ) ");
+        sql.append("        LEFT JOIN G_ITEM_MASTER_EXT G_ITEM_MASTER_EXT ");
+        sql.append("        ON G_ITEM_MASTER_EXT.PART_NUMBER = G_ITEM_MASTER.PART_NUMBER ");
+        sql.append("        AND G_ITEM_MASTER_EXT.BUSINESS_UNIT IN ( :businessUnitList ) ");
+        sql.append("        LEFT JOIN G_WORK_ORDER_OPERATION_STEPS ");
+        sql.append("        ON G_WORK_ORDER_OPERATION_STEPS.WORK_ORDER = IM_MATERIAL_ALLOCATION.WORK_ORDER ");
+        sql.append("        AND G_WORK_ORDER_OPERATION_STEPS.BUSINESS_UNIT IN ( :businessUnitList ) ");
+        
+        for(String join : qOptions.getJoins()) {
+            sql.append(join);
+            sql.append("\n");
+        }
+        
+        sql.append("        WHERE IM_MATERIAL_ALLOCATION.BUSINESS_UNIT = :businessUnit ");
+        
+        for(String crit : qOptions.getCriteria()) {
+            sql.append(crit);
+            sql.append("\n");
+        }
+        
+        Session session = sessionFactory.getCurrentSession();
+        NativeQuery query = session.createNativeQuery(sql.toString());
+        
+        query.setParameter("businessUnit", businessUnit);
+        //query.setParameter("rStatus", rStatus);
+        query.setParameterList("businessUnitList", businessUnitList);
+        
+        Map<String, List> vars = qOptions.getLists();
+        for(String key : vars.keySet()) {
+            query.setParameterList(key, vars.get(key));
+        }
+        
+        Map<String, Date> dates = qOptions.getDates();
+        for(String key : dates.keySet()) {
+            query.setParameter(key, dates.get(key));
+        }
+        
+        List<Object[]> queryResponse = query.list();
+        List<ViewAllocationDTO> response = new ArrayList();
+        
+        for(Object[] element : queryResponse) {
+            ViewAllocationDTO viewTransactionDTO = new ViewAllocationDTO(element);
+            response.add(viewTransactionDTO);
+        }
+        
+        return response;
+    }
 }

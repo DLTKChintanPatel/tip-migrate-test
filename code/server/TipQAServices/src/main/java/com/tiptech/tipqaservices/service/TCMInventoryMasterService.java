@@ -1,4 +1,4 @@
-// LINT_TAG 7DEFD9D0AC1855EC6820D47C0C8A1B5D2DFD844FDC189FCA78CD46F07DEDE975
+// LINT_TAG 41EF6996EC99977912E432C189F7C66E938A284EF0C9A0A97FA52B6F199DA191
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -42,6 +42,7 @@ import com.tiptech.tipqaservices.dto.DeleteMaterialAllocationRequestDTO;
 import com.tiptech.tipqaservices.dto.GetMaterialAllocationListRequestDTO;
 import com.tiptech.tipqaservices.dto.GetMaterialAllocationListResponseDTO;
 import com.tiptech.tipqaservices.dto.SaveMaterialAllocationRequestDTO;
+import com.tiptech.tipqaservices.dto.ViewAllocationQueryResponseDTO;
 import com.tiptech.tipqaservices.dto.ViewTransactionQueryResponseDTO;
 import com.tiptech.tipqaservices.enums.ValidationType;
 import com.tiptech.tipqaservices.util.ResultAndMessage;
@@ -271,6 +272,14 @@ public class TCMInventoryMasterService {
         QueryOptionsDTO qOptions = queryService.processQuery(request.getQueryType(), request.getConditions());
         List<ViewTransactionDTO> transactionList = tcmInventoryDAO.getViewTransactionQueryList(qOptions, request.getrStatus(), userInfo.getBusinessUnit(), businessUnitList);
         response.setTransactionList(transactionList);
+        return response;
+    }
+    
+    public ViewAllocationQueryResponseDTO getViewAllocationQueryList(QueryRequestDTO request) throws Throwable{
+        ViewAllocationQueryResponseDTO response = new ViewAllocationQueryResponseDTO();
+        List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(userInfo.getBusinessUnit());
+        QueryOptionsDTO qOptions = queryService.processQuery(request.getQueryType(), request.getConditions());
+        response.setViewAllocationList(tcmInventoryDAO.getViewAllocationQueryList(qOptions, request.getrStatus(), userInfo.getBusinessUnit(), businessUnitList));
         return response;
     }
 }
