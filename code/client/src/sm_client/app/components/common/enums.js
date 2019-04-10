@@ -997,6 +997,10 @@ class Enums {
         //View Transactions
         this.VIEW_TRANSACTIONS_GRID_LIST_CONTAINER = "viewTransactionsGridListContainer";
         this.VIEW_TRANSACTIONS_GRID_LIST_GENERIC_NAME = "viewTransactionsGridListGenericName";
+
+        //View Allocations
+        this.VIEW_ALLOCATIONS_GRID_LIST_CONTAINER = "viewAllocationssGridListContainer";
+        this.VIEW_ALLOCATIONS_GRID_LIST_GENERIC_NAME = "viewAllocationsGridListGenericName";
     }
 }
 

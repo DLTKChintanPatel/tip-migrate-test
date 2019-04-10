@@ -2162,6 +2162,12 @@ class AppController extends ComponentController {
                                     "accessType": "E"
                                 },
                                 {
+                                    "isVisible":this.userCanViewPage('TCMfrmViewAllocations998'),
+                                    "name": lang.VIEW_ALLOCATIONS,
+                                    "url": "app.viewallocations.viewallocationslist",
+                                    "accessType": this.userData.menuAccessMap.TCMfrmViewAllocations998 ? this.userData.menuAccessMap.TCMfrmMaterialAllocation998.accessType : "N"
+                                },
+                                {
                                     "isVisible": this.userCanViewPage('TCMfrmWorkOrderRelation998'),
                                     "name": lang.WORK_ORDER_RELATION,
                                     "url": "app.tcmworkorderrelation.tcmworkorderrelationlist",

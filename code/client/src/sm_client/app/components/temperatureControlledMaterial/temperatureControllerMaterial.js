@@ -8,6 +8,7 @@ import imSetup from './imSetup/imSetup';
 import inventoryMaster from './inventoryMaster/inventoryMaster';
 import workorderRelation from './tcmWorkOrderRelation/tcmWorkOrderRelation';
 import viewTransactions from './viewTransactions/viewTransactions';
+import viewAllocations from './viewAllocations/viewAllocations';
 import tcmTransactionOut from './tcmTransactionOut/tcmTransactionOut';
 import tcmInventoryStatus from './../codeMaintenance/inventoryStatus/inventoryStatus';
 import materialAllocation from './imProcess/materialAllocation/materialAllocation';
@@ -21,6 +22,7 @@ let temperatureControllerMaterial = angular.module('app.temperaturecontrollermat
     tcmInventoryStatus.name,
     viewTransactions.name,
     materialAllocation.name,
-    allocationStatus.name
+    allocationStatus.name,
+    viewAllocations.name
 ])
 export default temperatureControllerMaterial;
