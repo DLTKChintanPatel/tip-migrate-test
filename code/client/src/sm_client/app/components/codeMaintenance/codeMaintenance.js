@@ -1,4 +1,4 @@
-// LINT_TAG 9534A154D0512AE813751DD026EB7327EA4E582CA81C19DF6180287E8B76151E
+// LINT_TAG E53D5FD3C14351C9ECA736118BA8608CBF93F1C37839E6A1043736A67E56C137
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -72,6 +72,7 @@ import project from './project/project';
 import standardText from './standardText/standardText';
 import inspectionLevel from './inspectionLevel/inspectionLevel';
 import sampleMethod from './sampleMethod/sampleMethod';
+import sampleMethodToSampleSize from './sampleMethodToSampleSize/sampleMethodToSampleSize';
 import costWorkType from './costWorkType/costWorkType';
 import environment from './environment/environment';
 import customerType from './customerType/customerType';
@@ -144,6 +145,7 @@ let codemaintenance = angular.module('app.codemaintenance', [
         standardText.name,
         inspectionLevel.name,
         sampleMethod.name,
+        sampleMethodToSampleSize.name,
         costWorkType.name,
         environment.name,
         eventLocation.name,

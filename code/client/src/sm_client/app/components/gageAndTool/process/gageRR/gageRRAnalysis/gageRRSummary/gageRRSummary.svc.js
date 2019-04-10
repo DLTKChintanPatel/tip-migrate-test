@@ -1,16 +1,16 @@
-// LINT_TAG 4B291342B322BCFB97B87704A271F990628E09CFE72961267AB897FA5E9440E
+// LINT_TAG 94BBB113F870329AC9D689A3C17FA6360802FEA5FA4B604A91607E72B27EE078
 'use strict';
 
-class GageRRSummaryService {
+class gageRRSummaryService {
     constructor ( dataService ) {
         this.dataService = dataService;
     }
 
     static factory ( dataService ) {
         // http://www.sitepoint.com/writing-angularjs-apps-using-es6/
-        return new GageRRSummaryService( dataService );
+        return new gageRRSummaryService( dataService );
     }
 }
 
-GageRRSummaryService.factory.$inject = [ 'dataService' ];
-export default GageRRSummaryService;
+gageRRSummaryService.factory.$inject = [ 'dataService' ];
+export default gageRRSummaryService;

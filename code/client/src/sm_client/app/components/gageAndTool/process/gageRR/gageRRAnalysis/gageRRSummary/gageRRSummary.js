@@ -1,11 +1,11 @@
-// LINT_TAG 9E8059BA1EAEA77631D1EFD062CEC09CA7B933E219FAA382650694AA223ACD05
+// LINT_TAG DCB3F024CE57098902AB24071A3B4397AFCAA8D65C063CB028A723E09328CF38
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
 import 'angular-ui-router';
 import 'angular-sanitize';
-import gageRRSummaryComponent from './gageRRSummary.component.js';
-import gageRRSummaryService from './gageRRSummary.svc.js';
+import gageRRSummaryComponent from './gageRRSummary.component';
+import gageRRSummaryService from './gageRRSummary.svc';
 import 'angular-ui-sortable';
 
 let gageRRSummary = angular.module( 'gageRRSummary', [
@@ -23,5 +23,5 @@ let gageRRSummary = angular.module( 'gageRRSummary', [
             } );
     } )
     .directive( 'gagerrsummary', gageRRSummaryComponent )
-    .factory( 'gagerrsummaryservice', gageRRSummaryService.factory );
+    .factory( 'gageRRSummaryService', gageRRSummaryService.factory );
 export default gageRRSummary;

@@ -1,4 +1,4 @@
-// LINT_TAG 1951DF07B21F8B23F34E514A7FB0A9E8A26436ADB109CBF8C02297B6312BA463
+// LINT_TAG 1108A8CC06886ECF72027F5C82B592F55F99DCBEE82D3CCE49ACEE79286F0D2
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -7066,6 +7066,10 @@ class DataService {
         return this.doPut('/gt/getGageRrAnalysisQueryResult', params);
     }
 
+    getGageRrDetailsResults(params){
+        return this.doPut('gt/getGageRrDetailsResults', params);
+    }
+
     getRiRecordAuditList(params) {
         return this.doPut('ri/getRiRecordAuditList', params);
     }
@@ -7092,6 +7096,10 @@ class DataService {
 
     getSampleMethodToSampleSizeList(params) {
         return this.doPut('cm/getSampleMethodToSampleSizeList', params);
+    }
+
+    sampleMethodToSampleSizeSaveOrUpdate(params) {
+        return this.doPut('cm/sampleMethodToSampleSizeSaveOrUpdate', params);
     }
 
     static factory($q, $http, restService) {
