@@ -79,25 +79,61 @@ class GtResultsController extends GtProcessController {
         // }
     }
 
-    enableDisableShowHideFields(lookUpUIElementById, gtMasterRec){
+    enableDisableShowHideFields(lookUpUIElementById, gtMasterRec, recordType, pmSchedList){
         let gtTypeObj = this.domain.gtType;
         if(gtTypeObj){
             lookUpUIElementById["startDate"].isReadOnly = gtTypeObj.lockCalStartdate == "T";
+            lookUpUIElementById["locationCode"].isRequiredIconVisible = gtTypeObj.issuedToValidate == 'V';
             lookUpUIElementById["supplier"].isRequiredIconVisible = gtTypeObj.supValidate == "V";
             lookUpUIElementById["siteCode"].isRequiredIconVisible = this.userData.businessUnitObj.activateSupplierBySiteCode == 'T' && gtTypeObj.supValidate == "V";
-            lookUpUIElementById["completeDate"].isReadOnly = gtTypeObj.editCompleteDate == 'F' || (this.domain.gtSelectRow.inspStatus == 'C' && this.userData.gtData.gtPwadmin.editClosedCal != 'T');
-            lookUpUIElementById["endLogin"].isReadOnly = gtTypeObj.editCalEmployee == 'F' || (gtTypeObj.editCalEmployee == 'T' && gtMasterRec.calIntOrExt == 'E');
-            lookUpUIElementById["locationCode"].isRequiredIconVisible = gtTypeObj.issuedToValidate == 'V';
-            lookUpUIElementById["calDueDate"].isReadOnly = gtTypeObj.lockCalDueRslt == 'T' || (this.domain.gtSelectRow.inspStatus == 'C' && this.userData.gtData.gtPwadmin.editClosedCal == 'F');
-            lookUpUIElementById["nextCalDate"].isReadOnly = gtTypeObj.lockNextCalDate == 'T' || (this.domain.gtSelectRow.inspStatus == 'C' && this.userData.gtData.gtPwadmin.editClosedCal == 'F');
+
+            if(recordType == "C"){
+                lookUpUIElementById["endLogin"].isReadOnly = gtTypeObj.editCalEmployee == 'F' || (gtTypeObj.editCalEmployee == 'T' && gtMasterRec.calIntOrExt == 'E');
+                lookUpUIElementById["completeDate"].isReadOnly = gtTypeObj.editCompleteDate == 'F' || (this.domain.gtSelectRow.inspStatus == 'C' && this.userData.gtData.gtPwadmin.editClosedCal != 'T');
+                lookUpUIElementById["calDueDate"].isReadOnly = gtTypeObj.lockCalDueRslt == 'T' || (this.domain.gtSelectRow.inspStatus == 'C' && this.userData.gtData.gtPwadmin.editClosedCal == 'F');
+                lookUpUIElementById["nextCalDate"].isReadOnly = gtTypeObj.lockNextCalDate == 'T' || (this.domain.gtSelectRow.inspStatus == 'C' && this.userData.gtData.gtPwadmin.editClosedCal == 'F');
+            }
+            else{
+                lookUpUIElementById["completeDate"].isReadOnly = gtTypeObj.editCompleteDate == 'F' || (this.domain.gtSelectRow.inspStatus == 'C' && this.userData.gtData.gtPwadmin.allowEditClosedPm != 'T');
+                lookUpUIElementById["endLogin"].isReadOnly = gtTypeObj.editCalEmployee == 'F' || (gtTypeObj.editCalEmployee == 'T' && this.isAllEType(pmSchedList));
+
+            }
         }
-            lookUpUIElementById["supplier"].isReadOnly = gtMasterRec.calIntOrExt == "I";
-            lookUpUIElementById["siteCode"].isReadOnly = gtMasterRec.calIntOrExt == "I";
             lookUpUIElementById["cirtificateNumber"].isReadOnly = this.domain.gtSelectRow.inspStatus == 'C' && this.userData.gtData.gtPwadmin.editClosedCal != 'T';
-            lookUpUIElementById["passOrFail"].isReadOnly = this.domain.gtSelectRow.inspStatus == 'C' && this.userData.gtData.gtPwadmin.editClosedCal != 'T';
-            lookUpUIElementById["locationCode"].isReadOnly = this.domain.gtSelectRow.inspStatus == 'C' && this.userData.gtData.gtPwadmin.editClosedCal != 'T' ? true : (this.domain.gtSelectRow.inspStatus != 'C' ? true: false) 
-            lookUpUIElementById["calibrationCost"].isReadOnly = this.domain.gtSelectRow.inspStatus == 'W' || (this.domain.gtSelectRow.inspStatus == 'C' && this.userData.gtData.gtPwadmin.editClosedCal == 'F');
-            lookUpUIElementById["calibWithAdj"].isReadOnly = this.domain.gtSelectRow.inspStatus == 'C' && this.userData.gtData.gtPwadmin.editClosedCal != 'T';
+            if(recordType == "C"){
+                lookUpUIElementById["passOrFail"].isReadOnly = this.domain.gtSelectRow.inspStatus == 'C' && this.userData.gtData.gtPwadmin.editClosedCal != 'T';
+                lookUpUIElementById["supplier"].isReadOnly = gtMasterRec.calIntOrExt == "I";
+                lookUpUIElementById["siteCode"].isReadOnly = gtMasterRec.calIntOrExt == "I";
+                lookUpUIElementById["calibrationCost"].isReadOnly = this.domain.gtSelectRow.inspStatus == 'W' || (this.domain.gtSelectRow.inspStatus == 'C' && this.userData.gtData.gtPwadmin.editClosedCal == 'F');
+                lookUpUIElementById["calibWithAdj"].isReadOnly = this.domain.gtSelectRow.inspStatus == 'C' && this.userData.gtData.gtPwadmin.editClosedCal != 'T';
+                lookUpUIElementById["locationCode"].isReadOnly = this.domain.gtSelectRow.inspStatus == 'C' && this.userData.gtData.gtPwadmin.editClosedCal != 'T' ? true : (this.domain.gtSelectRow.inspStatus != 'C' ? true: false) 
+
+            }
+            else{
+                lookUpUIElementById["passOrFail"].isReadOnly = this.domain.gtSelectRow.inspStatus == 'C' && this.userData.gtData.gtPwadmin.allowEditClosedPm != 'T';
+                lookUpUIElementById["supplier"].isReadOnly = !this.isSupplierSiteCodeEditable(pmSchedList);
+                lookUpUIElementById["siteCode"].isReadOnly = !this.isSupplierSiteCodeEditable(pmSchedList);
+                lookUpUIElementById["locationCode"].isReadOnly = this.domain.gtSelectRow.inspStatus == 'C' && this.userData.gtData.gtPwadmin.allowEditClosedPm != 'T' ? true : (this.domain.gtSelectRow.inspStatus != 'C' ? true: false) 
+
+            }
+    }
+
+    isSupplierSiteCodeEditable(maintSchedList){
+        let isAnyE = false;
+        let existingMainIOrE = maintSchedList.map(row => row.maintainedIntOrExt);
+        if(existingMainIOrE.includes("E")){
+            isAnyE = true;
+        }
+        return isAnyE;
+    }
+
+    isAllEType(maintSchedList){
+        let isAllE = true;
+        let existingMainIOrE = maintSchedList.map(row => row.maintainedIntOrExt);
+        if(existingMainIOrE.includes("I")){
+            isAllE = false;
+        }
+        return isAllE;
     }
 
     commonValidateSupplierAndGetSiteCodes(mainRecord, supplier, businessUnit) {
@@ -132,25 +168,116 @@ class GtResultsController extends GtProcessController {
             {
                 alignment: 'center',
                 dataField: 'toolDesc',
-                caption: lang.TOOL_DESC
+                caption: lang.TOOL_DESC,
+                allowEditing: false,
+                "cssClass":     'readonly'
             },
             {
                 alignment: 'center',
                 dataField: 'autoLoad',
-                caption: lang.AUTO_LOADED
+                caption: lang.AUTO_LOADED,
+                allowEditing: false,
+                "cssClass":     'readonly',
+                dataType: "boolean",
+                "calculateCellValue": function ( data ) {
+                    let cellvalue = ( data.autoLoad == 'T' || data.autoLoad == true ) ? true : false;
+                    return cellvalue;
+                },
             },
             {
                 alignment: 'center',
                 dataField: 'whoModified',
-                caption: lang.RECORDED_BY
+                caption: lang.RECORDED_BY,
+                allowEditing: false,
+                "cssClass":     'readonly'
             },
             {
                 alignment: 'center',
                 dataField: 'dateModified',
-                caption: lang.DATE_RECORDED
+                caption: lang.DATE_RECORDED,
+                allowEditing: false,
+                "dataType" : 'date',
+                calculateCellValue: data => this.dateToFrmtDateDetailed(data.dateModified),
+                "cssClass":     'readonly'
             },
         ];
         return columns;
+    }
+
+    getMaintSchedulingListGridColumns(lang){
+        let columns = [{
+            alignment: 'center',
+            dataField: 'gtsn',
+            caption: lang.SEQUENCE_NUMBER,
+            allowEditing: false,
+        },
+        {
+            alignment: 'center',
+            dataField: 'pmType',
+            caption: lang.PM_TYPE,
+            allowEditing: false,
+        },
+        {
+            alignment: 'center',
+            dataField: '',
+            caption: lang.CURRENT_PM_DUE,
+            allowEditing: false,
+            "dataType" : 'date',
+            // calculateCellValue: data => this.dateToFrmtDateDetailed(data.dateModified),
+        },
+        {
+            alignment: 'center',
+            dataField: 'pmDueDate',
+            caption: lang.NEXT_DUE_DATE,
+            allowEditing: false,
+            "dataType" : 'date',
+            calculateCellValue: data => this.dateToFrmtDate(data.pmDueDate),
+        },
+        {
+            alignment: 'center',
+            dataField: 'maintainedIntOrExt',
+            caption: lang.MAINTAINED_INTERNAL_EXTERNAL,
+            allowEditing: false,
+        },
+        {
+            alignment: 'center',
+            dataField: 'commRefNum',
+            caption: lang.PROCEDURE_CODE,
+            allowEditing: false,
+        },
+        {
+            alignment: 'center',
+            dataField: 'intervalType',
+            caption: lang.INTERVAL_TYPE,
+            allowEditing: false,
+        },
+        {
+            alignment: 'center',
+            dataField: 'intervalQtyToDate',
+            caption: lang.CURRENT_INTERVAL,
+            allowEditing: false,
+        },
+        {
+            alignment: 'center',
+            dataField: 'pmIntervalFrequency',
+            caption: lang.INTERVAL_FREQUENCY,
+            allowEditing: false,
+        },
+        {
+            alignment: 'center',
+            dataField: 'pmIntervalDue',
+            caption: lang.INTERVAL_DUE,
+            allowEditing: false,
+        },
+        {
+            alignment: 'center',
+            dataField: 'pmLastIntervalCompleted',
+            caption: lang.LAST_INTERVAL_COMPLETED,
+            allowEditing: false,
+        },
+    ];
+    return columns;
+
     }
 
 

@@ -7078,6 +7078,14 @@ class DataService {
         return this.doPut('gt/updateGtCalibResultRecord', params);
     }
 
+    saveUpdateDeleteCalibStdTools(params){
+        return this.doPut('gt/saveUpdateDeleteCalibStdTools', params);
+    }
+
+    getGtPmSchedulingList(params){
+        return this.doPut('gt/getGtPmSchedulingList', params);
+    }
+
     getRiTransactHistList(params) {
         return this.doPut('ri/getRiTransactHistList', params);
     }

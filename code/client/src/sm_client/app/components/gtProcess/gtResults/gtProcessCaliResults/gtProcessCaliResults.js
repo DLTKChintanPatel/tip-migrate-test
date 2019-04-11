@@ -7,9 +7,13 @@ import gtProcessCaliResultsComponent from './gtProcessCaliResults.component';
 import gtProcessCaliResultsService from './gtProcessCaliResults.svc';
 import infoDrilldownForm from '../../../common/infoDrilldownForm/infoDrilldownForm';
 import LinkedNcCreationPrompt from '../../../common/linkedNcCreationPrompt/linkedNcCreationPrompt';
+import standardTextFindForm from '../../../common/standardTextFindForm/standardTextFindForm';
+import assetNumberFindForm from '../../../common/assetNumberFindForm/assetNumberFindForm';
+
+
 
 let GtProcessCaliResults = angular.module('gtProcessCaliResults', [
-	'ui.router','dx','ngSanitize','app.common', 'grid',
+	'ui.router','dx','ngSanitize','app.common', 'grid', 'standardtextfindform','assetnumberfindform',
     infoDrilldownForm.name,
     LinkedNcCreationPrompt.name
 ])
