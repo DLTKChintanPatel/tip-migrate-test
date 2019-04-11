@@ -1,4 +1,4 @@
-// LINT_TAG D0CF633F75D11B7299894354C15A0D1AA7BCDC5EF3F99081C49A000D558AE9C5
+// LINT_TAG 463AC35CD064BE00E055D272A14D602F48C8C399FC7A756CD42DA813D8B4FD70
 'use strict';
 import $log from 'hlog';
 import ComponentController from './../../../components/components.controller';
@@ -7,6 +7,7 @@ import {
     getGridInstance
 } from './../../grid/grid.controller';
 
+import { openWorkOrderFindForm } from "../../common/workOrderFindForm/workOrderFindForm.controller";
 class TcmTransactionInController extends ComponentController {
     constructor(tcmTransactionInService, tcmTransactionInDomain, $timeout, messageDialogBoxService,
         dataService, $state, $q, $scope) {
@@ -237,6 +238,7 @@ class TcmTransactionInController extends ComponentController {
             let params = {
                 inventoryList: this.transactionGridData,
                 inventoryStatus: this.currentRecord.inventoryStatus,
+                allocationStatus: this.currentRecord.allocationStatus,
                 toolNum: this.currentRecord.toolNum,
                 businessUnit: this.userData.businessUnit,
             };
@@ -260,8 +262,8 @@ class TcmTransactionInController extends ComponentController {
             if (event.keyCode == 13 || event.keyCode == 9) {
                 if (this.currentRecord.transactionType == 'Inventory' && fieldName == 'inventoryItemNumber') {
                     this.reloadForInventoryItemNumber();
-                } else {
-                    // TODO:
+                } else if (this.currentRecord.transactionType == 'WorkOrder' && fieldName == 'workOrder') {
+                    this.reloadForWorkOrder();
                 }
             }
         }
@@ -302,7 +304,20 @@ class TcmTransactionInController extends ComponentController {
             businessUnit: this.userData.businessUnit,
             transactionType: this.currentRecord.transactionType
         };
-        this.tcmTransactionInService.getInventoryRecordForTransactionIn(params)
+        this.fetchTransactionList(params);
+    }
+
+    reloadForWorkOrder() {
+        let params = {
+            workOrder: this.currentRecord.workOrder,
+            businessUnit: this.userData.businessUnit,
+            transactionType: this.currentRecord.transactionType
+        };
+        this.fetchTransactionList(params);
+    }
+
+    fetchTransactionList(params) {
+        return this.tcmTransactionInService.getInventoryRecordForTransactionIn(params)
             .then(data => {
                 if (data.message && !data.takeConfirmation) {
                     this.showWarningMessage(data.message, data.errorValue).then(res => {
@@ -332,6 +347,15 @@ class TcmTransactionInController extends ComponentController {
                 }
             });
             this.setFocus('tcm-itemnumber');
+        } else if (this.currentRecord.transactionType == 'WorkOrder') {
+            this.currentRecord.workOrder = '';
+            data.forEach(row => {
+                let findIndex = this.transactionGridData.findIndex(transaction => transaction.inventoryItemNumber == row.inventoryItemNumber);
+                if (findIndex == -1) {
+                    this.transactionGridData.push(row);
+                }
+            });
+            this.setFocus('tcm-workorder');
         }
     }
 
@@ -366,15 +390,16 @@ class TcmTransactionInController extends ComponentController {
     }
 
     openWorkOrderFindForm() {
+        openWorkOrderFindForm(this);
+    }
 
+    selectWorkOrderFind(data) {
+        this.currentRecord.workOrder = data.workOrder;
+        angular.element('#WorkOrderFind').modal('hide');
     }
 
     clearWorkOrder() {
         this.currentRecord.workOrder = '';
-    }
-
-    reloadForWorkOrder() {
-
     }
 
     allocationStatusChanged() {
