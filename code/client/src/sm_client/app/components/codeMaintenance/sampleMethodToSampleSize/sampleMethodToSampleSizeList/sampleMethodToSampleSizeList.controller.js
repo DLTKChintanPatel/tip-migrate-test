@@ -1,4 +1,4 @@
-// LINT_TAG 2E46FE9E17221DB8A7E6F58275C8F53B562E653A3B151BC667D2AC159BF01355
+// LINT_TAG 2C2429EF54B9B3B220615A494E8545D4244C875A7430C5EB3334A00517E457F9
 'use strict';
 import $log from 'hlog';
 import SampleMethodToSampleSizeController from '../sampleMethodToSampleSize.controller'
@@ -17,8 +17,10 @@ class SampleMethodToSampleSizeListController extends SampleMethodToSampleSizeCon
         super("sampleMethodToSampleSizeList", sampleMethodToSampleSizeService, dataService, $state, sampleMethodToSampleSizeDomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService)
         this.scope = $scope;
         this.location = $location;
+        this.timeout = $timeout;
         this.$state = $state;
         this.fromState = $stateParams.fromState;
+        this.domain = sampleMethodToSampleSizeDomain;
         this.sampleMethodToSampleSizeListService = sampleMethodToSampleSizeListService;
         this.parentScope = $scope.$parent.$parent.vm;
         this.sampleMethodToSampleSizeService = sampleMethodToSampleSizeService;
@@ -28,8 +30,6 @@ class SampleMethodToSampleSizeListController extends SampleMethodToSampleSizeCon
         this.sampleMethodGridConfig = this.getListGridConfig(this);
 
         let self = this;
-
-        this.sampleMethodToSampleSizeListData = [];
 
         $scope.$on('SAMPLE_METHOD_RECORD_CHANGED', function (event, arg) {
             self.changeSelectedRow();
@@ -48,6 +48,10 @@ class SampleMethodToSampleSizeListController extends SampleMethodToSampleSizeCon
             store: sampleMethodListData.slice(),
             paginate: false
         });
+        this.timeout(() => {
+            getGridInstance(this.sampleMethodGridContainer).refresh();
+            getGridInstance(this.sampleMethodGridContainer).repaint();
+        }, 0);
     }
 
     changeSelectedRow() {
@@ -83,7 +87,7 @@ class SampleMethodToSampleSizeListController extends SampleMethodToSampleSizeCon
 
                 let lastSelectedRow = self.domain.currentSelectedRecord;
                 let keys = dataGrid.getSelectedRowKeys();
-                if (keys.length == 0 && (lastSelectedRow == null || angular.equals(lastSelectedRow, {}))) {
+                if (keys.length == 0 && (lastSelectedRow == null || this.objectIsEmpty(lastSelectedRow))) {
                     e.component.selectRowsByIndexes(0);
                     let sampleMethodRowData = e.component.getSelectedRowsData(0)[0];
                     if (sampleMethodRowData) {

@@ -5,8 +5,7 @@
         </div>
         <div class="col-md-8 col-sm-8">
             <div class="pull-right">
-                <button class="btn" title="Beginning" ng-disabled="!vm.allowPrev()" ng-click="vm.firstRecord()"><i
-                        class="glyphicon glyphicon-step-backward noMargin"></i></button>
+                <button class="btn" title="Beginning" ng-disabled="!vm.allowPrev()" ng-click="vm.firstRecord()"><i class="glyphicon glyphicon-step-backward noMargin"></i></button>
                 <button class="btn" title="Back" ng-disabled="!vm.allowPrev()" ng-click="vm.prevRecord()"><i class="glyphicon glyphicon-backward noMargin"></i></button>
                 <button class="btn" title="Forward" ng-disabled="!vm.allowNext()" ng-click="vm.nextRecord()"><i class="glyphicon glyphicon-forward noMargin"></i></button>
                 <button class="btn" title="End" ng-disabled="!vm.allowNext()" ng-click="vm.lastRecord()"><i class="glyphicon glyphicon-step-forward noMargin"></i></button>
@@ -20,8 +19,7 @@
                     ng-hide="vm.domain.currentSelectedRecord.status == 'I'" ng-click="vm.cancelData()"><i class="glyphicon glyphicon-remove noMargin"></i></button>
                 <button class="btn" ng-attr-title="{{vm.vari[0].AUDIT_TRAIL}}"  ng-disabled="!(vm.domain.currentSelectedRecord && vm.domain.currentSelectedRecord.toolNum)" ng-click="vm.showAuditTrail('GT_MASTER', vm.domain.currentSelectedRecord.toolNum, vm.domain.dmData.dmRecord.businessUnit)"><i class="fa fa-history"></i></button>
                 <button class="btn btn-primary" title="Reactivate" ng-disabled="vm.domain.viewOnly || vm.domain.currentSelectedRecord.businessUnit != vm.userData.businessUnit"
-                    ng-hide="vm.domain.currentSelectedRecord.status != 'I'" ng-click="vm.reactivateSegment()"> {{
-                    vm.vari[0].REACTIVATE }} </i></button>
+                    ng-hide="vm.domain.currentSelectedRecord.status != 'I'" ng-click="vm.reactivateSegment()"> {{vm.vari[0].REACTIVATE }} </i></button>
             </div>
         </div>
     </div>

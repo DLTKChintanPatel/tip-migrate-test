@@ -1,4 +1,4 @@
-// LINT_TAG 685D0C2B2B1D7213D4E0C56582E66AB791D87798980E49107FF0CBF25CC5FA65
+// LINT_TAG 1A9B44724E4BF0FD0870FEB61154622B7690D162BE13E58F42A5B01E3C6D5F4D
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -13,6 +13,7 @@ class GtProcessController extends ComponentController {
         this.name = "gtProcess";
         this.dataService = dataService;
         this.domain = gtprocessdomain;
+        this.segmentScope = $scope;
         this.gtProcessService = gtprocessservice;
         this.$stateParams = $stateParams;
         this.timeout = $timeout;
@@ -28,9 +29,18 @@ class GtProcessController extends ComponentController {
             { "id": 'I', "name": this.vari[0].INSPECTION_CALIBRATION },
             { "id": 'N', "name": this.vari[0].NEW_ARTICLE },
         ];
+        this.resetPmTypeList();
+        this.defaultPmType = null;
+        this.temperature = null;
+        this.humidity = null;
+        this.allPreventMaintenanceData = [];
+        this.procedureCodeList = [];
+    }
+
+    resetPmTypeList() {
         this.pmTypeList = [
             {   "id": 'newArticle', "name" : 'New Article'   },
-            {   "id": 'semiAnnual', "name" : 'Semi--Annual'   },
+            {   "id": 'semiAnnual', "name" : 'Semi-Annual'   },
             {   "id": 'weekly', "name" : 'Weekly'   },
             {   "id": 'annual', "name" : 'Annual'   },
             {   "id": 'monthly', "name" : 'Monthly'   },
@@ -38,11 +48,6 @@ class GtProcessController extends ComponentController {
             {   "id": 'quarterly', "name" : 'Quarterly'   },
             {   "id": 'interval', "name" : 'Interval'   }
         ];
-        this.defaultPmType = null;
-        this.temperature = null;
-        this.humidity = null;
-        this.allPreventMaintenanceData = [];
-        this.procedureCodeList = [];
     }
 
     activate() {
@@ -84,26 +89,23 @@ class GtProcessController extends ComponentController {
             this.defaultPmType = this.pmTypeList.find(x => x.name === this.domain.gtSelectRow.pmType);
             this.procedureListGridConfig = this.getProcedureListGridConfigs();
             this.getMasterPreventiveMaintenance().then(data => {
+                //Prepare the procedure code list
                 this.procedureCodeList = this.allPreventMaintenanceData.filter(item => item.pmStatus == 'N');
+                this.enableDisablePmType();
             })
             angular.element('#initPmModal').modal('show');
-            for(let i = 0; i< this.pmTypeList.length; i++) {
-                if(this.pmTypeList[i].name == this.defaultPmType.name) {
-                    this.pmTypeList[i].selected = true;
                 }
             }
-        }
-    }
 
     initOkClick() {
         let params = {
             isInit : true,
             businessUnit : this.userData.businessUnit,
+            assetNumber: this.assetNumber,
             processInit: {
                 calType : this.domain.processChoice,
                 temperature: this.temperature,
                 humidity: this.humidity,
-                assetNumber: this.assetNumber
             }
         }
         if(this.domain.processChoice == 'C') {  //Calibration
@@ -111,7 +113,7 @@ class GtProcessController extends ComponentController {
             params.processInit.toolsType = this.dynamicPrefixType.id;
         } else {
             angular.element('#initPmModal').modal('hide');
-            params.selectedProcedures = gridGetSelectedRowsDataAll(this.procedureCodeGridContainer);
+            params.prevMaintenanceList = gridGetSelectedRowsDataAll(this.procedureCodeGridContainer);
             for(let i = 0; i< this.pmTypeList.length; i++) {
                 params.processInit[this.pmTypeList[i].id] = this.pmTypeList[i].selected;
             }
@@ -134,6 +136,7 @@ class GtProcessController extends ComponentController {
         gridConfig.selection = {
             "mode": 'multiple'
         }
+        gridConfig.height = 260
         return gridConfig;
     }
 
@@ -179,6 +182,36 @@ class GtProcessController extends ComponentController {
         return columns;
     }
 
+    enableDisablePmType() {
+        for(let i = 0; i < this.allPreventMaintenanceData.length; i++) {
+            for(let j = 0; j < this.pmTypeList.length; j++) {
+                if(this.pmTypeList[j].name == this.allPreventMaintenanceData[i].pmType && (this.allPreventMaintenanceData[i].pmStatus == 'N' || this.allPreventMaintenanceData[i].pmStatus == 'C')) {
+                    this.pmTypeList[j].available = true;
+                } else if(this.pmTypeList[j].name == this.allPreventMaintenanceData[i].pmType && this.allPreventMaintenanceData[i].pmStatus == 'S') {
+                    this.pmTypeList[j].alreadyStarted = true;
+                }
+            }
+        }
+        for(let i = 0; i< this.pmTypeList.length; i++) {
+            if(this.pmTypeList[i].name == this.defaultPmType.name) {
+                this.pmTypeList[i].selected = true;
+            }
+        }
+    }
+
+    performAllPmDue() {
+        for(let i = 0; i< this.pmTypeList.length; i++) {
+            if(this.pmTypeList[i].available) {
+                this.pmTypeList[i].selected = true;
+            }
+        }
+    }
+
+    resetToSelectedPm() {
+        this.resetPmTypeList();
+        this.enableDisablePmType();
+    }
+
     getMasterPreventiveMaintenance(){
         let params={
             toolNum: this.domain.gtSelectRow.toolNum,
@@ -195,6 +228,75 @@ class GtProcessController extends ComponentController {
                     this.allPreventMaintenanceData = data.gtPreventMaintenanceList;
                 }
             })
+    }
+
+    createNewSegment() {
+        this.domain.createRecord();
+        this.domain.selectedGtProcessData.gtsn = 0;
+        this.domain.selectedGtProcessData.businessUnit = this.userData.businessUnit;
+        this.navigateToState('app.gtprocess.gtprocessident');
+    }
+
+    cancelData() {
+        if (this.domain.newRecord) {
+            if (this.domain.gtSelectRow) {
+                this.domain.saveCancel();
+                this.segmentScope.$broadcast('CANCEL_DATA');
+            } else {
+                this.domain.saveCancel();
+                this.navigateToState('app.gtprocess.gtprocesslist');
+            }
+        } else {
+            this.domain.saveCancel();
+            this.segmentScope.$broadcast('CANCEL_DATA');
+        }
+
+    }
+
+    triggerSave() {
+        this.segmentScope.$broadcast('SAVE_DATA');
+    }
+
+
+    saveGtProcessDataToDb() {
+        if (this.domain.newRecord || this.domain.recordEdited) {
+            let gtProcessParams = {};
+            gtProcessParams = angular.copy(this.domain.gtProcess);
+            gtProcessParams.isNew = this.domain.newRecord;
+            this.dataService.saveUpdateGtProcess(gtProcessParams).then(data => {
+                data = data.data;
+                if (data.message) {
+                    this.warningMessage = this.getVariMessage(data.message);
+                    angular.element('#gtWarn').modal('show');
+                } else {
+                    this.domain.toolCriteria = data.data.toolCriteria;
+                }
+            });
+        }
+    }
+
+    triggerDelete() {
+        this.warningMessage = this.vari[0].DELETE_RECORD_CONFIRM;
+        angular.element('#gtProcessWarningDelete').modal('show');
+    }
+
+        
+    deleteSegment() {
+
+        let params = {
+            businessUnit: this.userData.businessUnit,
+            toolNum: this.domain.currentSelectedRecord.toolNum,
+            isDeleting: true
+        }
+        this.dataService.saveUpdateGtProcess(params).then(data => {
+            data = data.data;
+            if (data.message) {
+                this.warningMessage = this.getVariMessage(data.message);
+                angular.element('#gtWarn').modal('show');
+            } else {
+                this.domain.toolCriteria = data.data.toolCriteria;
+            }
+        });
     }
 
     navigateToState(stateName, params, reloadPage) {

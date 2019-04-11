@@ -531,6 +531,7 @@ export function openAssetNumberFindForm(pageScope, selectionModeMultiple, gtData
     if(gtData) {
         clearObject.gtype = gtData.gtype;
         clearObject.stockRoom = gtData.stockRoom;
+        clearObject.calStandard = gtData.calStandard ? true : false;
         childScope.gtDataReadOnly = gtData.readOnly;
     }
     let fixedStatusList = [];

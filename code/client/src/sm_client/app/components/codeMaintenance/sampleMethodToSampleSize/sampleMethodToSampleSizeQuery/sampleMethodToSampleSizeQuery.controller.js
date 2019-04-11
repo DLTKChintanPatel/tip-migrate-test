@@ -1,4 +1,4 @@
-// LINT_TAG 122621DDA5F43641D7745BA1CCF3838EC384A4CD37E323AD2533A2A2EE99434D
+// LINT_TAG E65E6C2EA240710787734DB4AB67E1C52A20FBFBFE87C2E058741441DB708FC7
 'use strict';
 import $log from 'hlog';
 import SampleMethodToSampleSizeController from '../sampleMethodToSampleSize.controller';
@@ -49,7 +49,10 @@ class SampleMethodToSampleSizeQueryController extends SampleMethodToSampleSizeCo
                 this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
                 this.domain.originalGridData = data.sampleMethodList;
-                this.$state.go('app.specificcalibration.specificcalibrationlist');
+                this.domain.sampleMethodListData = angular.copy(this.domain.originalGridData);
+                this.domain.currentRecordIndex = 0;
+                this.domain.currentSelectedRecord = null;
+                this.$state.go('app.codemaintenance.samplemethodtosamplesize.samplemethodtosamplesizelist');
             }
         });
     }

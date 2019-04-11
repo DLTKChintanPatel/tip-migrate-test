@@ -21,7 +21,16 @@
             <button class="btn" ng-attr-title="{{vm.vari[0].END}}" ng-disabled="!vm.allowNextGT()" ng-click="vm.lastGT()">
                 <i class="glyphicon glyphicon-step-forward noMargin"></i>
             </button>
-            <button class="btn" ng-attr-title="{{vm.vari[0].NEW}}" ng-disabled="!vm.canEditGT()" ng-click="vm.createGTProcess()">
+            <button class="btn" title="New" ng-disabled="vm.domain.recordEdited" ng-hide="vm.domain.gtSelectRow.status == 'I'"
+                ng-click="vm.createNewSegment()"><i class="glyphicon glyphicon-plus noMargin"></i></button>
+            <button class="btn" title="Delete" ng-disabled="vm.domain.recordEdited || vm.domain.gtSelectRow == null || vm.domain.gtSelectRow.businessUnit != vm.userData.businessUnit"
+                ng-hide="vm.domain.gtSelectRow.status == 'I'" ng-click="vm.triggerDelete()"><i class="glyphicon glyphicon-minus noMargin"></i></button>
+            <button class="btn" title="Save" ng-disabled="vm.domain.saveDataDisable || vm.domain.viewOnly || (vm.domain.newRecord == false && vm.domain.gtSelectRow.businessUnit != vm.userData.businessUnit)"
+                ng-hide="vm.domain.gtSelectRow.status == 'I'" ng-click="vm.triggerSave()"><i class="glyphicon glyphicon-ok noMargin"></i></button>
+            <button class="btn" title="Cancel" ng-disabled="vm.domain.saveDataDisable || vm.domain.viewOnly || (vm.domain.newRecord == false && vm.domain.gtSelectRow.businessUnit != vm.userData.businessUnit)"
+                ng-hide="vm.domain.gtSelectRow.status == 'I'" ng-click="vm.cancelData()"><i class="glyphicon glyphicon-remove noMargin"></i></button>
+
+            <!-- <button class="btn" ng-attr-title="{{vm.vari[0].NEW}}" ng-disabled="!vm.canEditGT()" ng-click="vm.createGTProcess()">
                 <i class="glyphicon glyphicon-plus noMargin"></i>
             </button>
             <button class="btn" ng-attr-title="{{vm.vari[0].SAVE}}" ng-disabled="vm.noSaveCancel()" ng-click="vm.saveGTChanges()">
@@ -29,7 +38,7 @@
             </button>
             <button class="btn" ng-attr-title="{{vm.vari[0].CANCEL}}" ng-disabled="vm.noSaveCancel()" ng-click="vm.cancelGTChanges()">
                 <i class="glyphicon glyphicon-remove noMargin"></i>
-            </button>
+            </button> -->
         </div>
     </h4>
 </div>
@@ -67,18 +76,25 @@
                         {{vm.vari[0].RESULT}}
                     </a>
             </li> -->
+            <!-- ng-if="vm.domain.processChoice == 'C'" -->
             <li id="gtCaliResult" role="presentation" ui-sref-active="active" style="max-width:12em" ng-if="true">
                 <a id="caliResults" ng-attr-title="{{vm.vari[0].CALIBRATION_RESULTS}}" class="inner_tab wrap-lablel" ui-sref="app.gtprocess.gtprocesscaliresults"
                     aria-controls="tab_disposition" role="tab">
                     {{vm.vari[0].CALIBRATION_RESULTS}}
                 </a>
             </li>
-            <li id="auditResult" role="presentation" ui-sref-active="active" style="max-width:12em" ng-if="false">
+            <li id="gtPmResult" role="presentation" ui-sref-active="active" style="max-width:12em" ng-if="true">
+                <a id="pmResults" ng-attr-title="{{vm.vari[0].PM_RESULTS}}" class="inner_tab wrap-lablel" ui-sref="app.gtprocess.gtprocesspmresults"
+                    aria-controls="tab_disposition" role="tab">
+                    {{vm.vari[0].PM_RESULTS}}
+                </a>
+            </li>
+            <!-- <li id="auditResult" role="presentation" ui-sref-active="active" style="max-width:12em" ng-if="false">
                 <a id="tab_4" ng-attr-title="{{vm.vari[0].RESULTS}}" class="inner_tab wrap-lablel" ui-sref="app.receivinginspection.traceableresult"
                     aria-controls="tab_disposition" role="tab">
                     {{vm.vari[0].RESULTS}}
                 </a>
-            </li>
+            </li> -->
             <li style="float:right" ng-if="vm.domain.locus === 'SFE'">
                 <button class="btn btn-md btn-sm btn-default pull-right" style="margin-top: 5px" ng-attr-title="{{vm.vari[0].FULL_SCREEN}}" ng-click="vm.fullScreenModal()"> <span class="glyphicon glyphicon-fullscreen"></span></button>
             </li>
@@ -220,13 +236,23 @@
                                 <input type="number" class="form-control input-width" ng-model="vm.humidity">
                             </div>
                         </div>
-                        <div class="row">
+                        <div>
                             <fieldset class="scheduler-border">
                                 <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].PM_TYPE}}">{{vm.vari[0].PM_TYPE}}</legend>
                                 <div class="col-sm-6" ng-repeat="option in vm.pmTypeList">
-                                    <input type="checkbox" ng-model="option.selected" ng-readonly="option.isReadOnly"/>{{option.name}}
+                                    <input type="checkbox" ng-model="option.selected" ng-disabled="!option.available"/>{{option.name}}
+                                    <span ng-show="!option.available && !option.alreadyStarted" class="required">{{vm.vari[0].UNAVAILABLE_LOWERCASE}}</span>
+                                    <span ng-show="option.alreadyStarted" class="required">{{vm.vari[0].ALREADY_STARTED_LOWERCASE}}</span>
                                 </div>
                             </fieldset>
+                        </div>
+                        <div class="row">
+                            <div class="col-sm-6">
+                                <button type="button" class="btn btn-default" class="form-control input-width" ng-click="vm.performAllPmDue()" ng-attr-title="{{vm.vari[0].PERFORM_ALL_PM_DUE}}">{{ vm.vari[0].PERFORM_ALL_PM_DUE}} </button>
+                            </div>
+                            <div class="col-sm-6">
+                                <button type="button" class="btn btn-default" class="form-control input-width" ng-click="vm.resetToSelectedPm()" ng-attr-title="{{vm.vari[0].RESET_TO_SELECTED_PM}}">{{ vm.vari[0].RESET_TO_SELECTED_PM}} </button>
+                            </div>
                         </div>
                         <div class="row">
                             <div class='col-xs-12'>
@@ -249,6 +275,21 @@
                 <button type="button" class="btn btn-primary" ng-attr-title="{{vm.vari[0].OK }}" ng-click="vm.initOkClick()">
                     <div class="fixed-length" style="width: 30px;">{{ vm.vari[0].OK }}</div>
                 </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Gt Process Delete Warning -->
+<div class="modal" id="gtProcessWarningDelete" tabindex="-1" role="dialog" data-backdrop="static">
+    <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
+        <div class="modal-content">
+            <div class="modal-body">
+                {{vm.warningMessage}}
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn-sm btn-primary" data-dismiss="modal">{{vm.vari[0].NO}}</button>
+                <button type="button" class="btn-sm btn-primary" data-dismiss="modal" ng-click="vm.deleteSegment()">{{vm.vari[0].YES}}</button>
             </div>
         </div>
     </div>
