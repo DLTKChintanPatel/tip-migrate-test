@@ -1,4 +1,4 @@
-// LINT_TAG B915A70AAA3085D7DC3EC3AF45AB3639D4F9D654430113108AEDD43121BBC195
+// LINT_TAG BD75D9D359509D018BB3C865A39A8CA1194AD71D072697674D0682960855A60
 'use strict';
 import $log from 'hlog';
 import ComponentController from './../../../components/components.controller';
@@ -42,6 +42,7 @@ class TcmTransactionOutController extends ComponentController {
                 this.springlogout();
             }
         });
+        this.screenReadOnly = this.getUserAccessTypeValue('TCMfrmTransactionOut998') == 'V';
         this.transactionGridData = [];
         this.gridListContainer = this.enums.TCM_TRANSACTION_OUT_GRID_CONTAINER;
         this.gridListConfig = this.getListGridConfig();
@@ -49,6 +50,10 @@ class TcmTransactionOutController extends ComponentController {
         this.getAllocationStatusList();
         this.resetScreen();
 
+    }
+
+    getUserAccessTypeValue(key) {
+        return this.userData.menuAccessMap[key] ? this.userData.menuAccessMap[key].accessType : "N";
     }
 
     getAllocationStatusList() {
@@ -291,7 +296,7 @@ class TcmTransactionOutController extends ComponentController {
     }
 
     canSubmit() {
-        return this.transactionGridData && this.transactionGridData.length &&
+        return this.transactionGridData && this.screenReadOnly == false  && this.transactionGridData.length &&
             this.currentRecord.inventoryStatus &&
             (this.currentRecord.transactionType != 'WorkOrder' || this.currentRecord.allocationStatus);
     }

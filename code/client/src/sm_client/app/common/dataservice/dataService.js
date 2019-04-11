@@ -1,4 +1,4 @@
-// LINT_TAG A5A487609F6D38F30A43844A2CFA606ADB58D4AC288514662099E447BD73FC31
+// LINT_TAG B47E0D702D3353A11DAF320657C03721079BDCD76A540B0FA521905F839ECF98
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -7130,6 +7130,18 @@ class DataService {
     getInventoryItemNumberRecords(params){
         return this.doPut('tcm/getInventoryItemNumberRecords', params);
     }
+
+    getInventoryRecordForTransactionIn(params) {
+        return this.doPut("tcm/getInventoryRecordForTransactionIn", params);
+    }
+
+    saveTcmTransactionInRecord(params) {
+        return this.doPut("tcm/saveTcmTransactionInRecord", params);
+    } 
+
+    splitInventoryItemTransactionIn(params) {
+        return this.doPut("tcm/splitInventoryItemTransactionIn", params);
+    } 
 
     static factory($q, $http, restService) {
         // http://www.sitepoint.com/writing-angularjs-apps-using-es6/

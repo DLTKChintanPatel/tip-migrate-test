@@ -1,4 +1,4 @@
-// LINT_TAG 3CA21FA0EDA8E8ED024EF26F8E38B2FBE5FBDD0915D43E22C6C19A547BED0B9B
+// LINT_TAG 8EA5F25437F1F2B131C9FB4A33F615EBE38C646A45B921753A7393E229EB0DD2
 'use strict';
 import $log from 'hlog';
 import ComponentController from './components/components.controller';
@@ -2136,7 +2136,7 @@ class AppController extends ComponentController {
     }
 
     getUserAccessTypeValue(key) {
-        this.userData.menuAccessMap[key] ? this.userData.menuAccessMap[key].accessType : "N"
+        return this.userData.menuAccessMap[key] ? this.userData.menuAccessMap[key].accessType : "N";
     }
 
     getTemperatureControlledMaterial(lang) {
@@ -2185,6 +2185,12 @@ class AppController extends ComponentController {
                                     "name": lang.TRANSACTION_OUT,
                                     "url": "app.tcmtransactionout",
                                     "accessType": this.getUserAccessTypeValue('TCMfrmTransactionOut998')
+                                },
+				                {
+                                    "isVisible": this.userCanViewPage('TCMfrmTransactionIn998'),
+                                    "name": lang.TRANSACTION_IN,
+                                    "url": "app.tcmtransactionin",
+                                    "accessType": this.getUserAccessTypeValue('TCMfrmTransactionIn998')
                                 }
                             ]
                         }]
@@ -2215,10 +2221,10 @@ class AppController extends ComponentController {
                         "menuName": lang.SET_UP,
                         "ul": [{
                             "li": [{
-                                "isVisible": true, // TODO: check accessType
+                                "isVisible": this.userCanViewPage('TCMfrmIMSetup1009'),
                                 "name": lang.IM_SETUP,
                                 "url": "app.imsetup.revisionhistory",
-                                "accessType": true // TODO: set accessType
+                                "accessType": this.getUserAccessTypeValue('TCMfrmIMSetup1009')
                             }]
                         }]
                     }

@@ -1,4 +1,4 @@
-// LINT_TAG 134A019E61F349BA700D477ED43AAD796F490171E32B4F1C74717BCD56AD5AF6
+// LINT_TAG B564E667EA16097D252498706EC7922DF4F6DA21A9FEE4BB33AD5129E28768CE
 'use strict';
 
 class Enums {
@@ -990,6 +990,9 @@ class Enums {
         //TCM Transaction OUT
         this.TCM_TRANSACTION_OUT_GRID_CONTAINER = 'tcmTransactionOutGridContainer';
         this.TCM_TRANSACTION_OUT_GRID_GENERIC_NAME = 'tcmTransactionOutGenericName';
+        //TCM Transaction IN
+        this.TCM_TRANSACTION_IN_GRID_CONTAINER = 'tcmTransactionInGridContainer';
+        this.TCM_TRANSACTION_IN_GRID_GENERIC_NAME = 'tcmTransactionInGenericName';
         // Work Order Relation
         this.WORK_ORDER_RELATION_GRID_CONTAINER = "tcmWorkOrderGridContainer";
         this.WORK_ORDER_RELATION_GRID_GENERIC_NAME = "tcmWorkOrderGridListGenericName";

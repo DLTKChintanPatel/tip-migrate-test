@@ -1,4 +1,4 @@
-// LINT_TAG 39A24D7C5B0D964A6A2FB3AF1431B5E060CFC0878181A7406328AF0051A2D145
+// LINT_TAG E28DEBB939823EC978C2CFD6CEB77A6B6D2F4C34A0C7EA54BE1E1518BB81E0EF
 'use strict';
 import ComponentController from '../../components.controller';
 
@@ -12,7 +12,7 @@ class ImSetupController extends ComponentController {
         this.messageDialogBoxService = messageDialogBoxService;
         this.$timeout = $timeout;
         this.vari = this.dataService.returnLanguage();
-        this.domain.screenReadOnly = false; // TODO: menu item access
+        this.domain.screenReadOnly = this.getUserAccessTypeValue('TCMfrmIMSetup1009') == 'V';
         if (!this.vari) {
             this.initLanguage($timeout);
         }
@@ -25,6 +25,10 @@ class ImSetupController extends ComponentController {
         if (!$state.previousState.name.includes("app.imsetup")) {
             this.domain.clear();
         }
+    }
+
+    getUserAccessTypeValue(key) {
+        return this.userData.menuAccessMap[key] ? this.userData.menuAccessMap[key].accessType : "N";
     }
 
     getImSetupRevisionHistory() {
