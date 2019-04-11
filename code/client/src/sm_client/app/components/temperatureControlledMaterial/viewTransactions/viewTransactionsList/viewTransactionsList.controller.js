@@ -1,4 +1,4 @@
-// LINT_TAG 7A50F869223AD651D61CEDCF2F8CFEE0BFFE295D5A1E43645D8E9B2115AEE284
+// LINT_TAG E40270BAF906771C1FD6BBD8A3A6A80645F1EDF292D53056C9617E0EF553E1CF
 'use strict';
 import $log from 'hlog';
 import ViewTransactionsController from '../viewTransactions.controller'
@@ -82,7 +82,12 @@ class ViewTransactionsListController extends ViewTransactionsController {
     }
 
     queryData(params){
-        params.rStatus = this.domain.active == true ? "A" : "I";
+        if (!params) {
+            params = {};
+        }
+
+        params.businessUnit = this.userData.businessUnit;
+        params.rStatus = this.domain.addCol.showLine.val ? 'A' : 'I';
         $log.info('queryData: ', params);
         this.domain.lastQuery = angular.copy(params);
         this.viewTransactionsListService.getViewTransactionQueryList(params).then(data => {
