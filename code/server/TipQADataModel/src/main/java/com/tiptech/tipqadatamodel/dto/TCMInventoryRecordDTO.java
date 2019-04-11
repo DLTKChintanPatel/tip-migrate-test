@@ -1,4 +1,4 @@
-// LINT_TAG 83CC9304F8814284A6E587B9347893F89B5C73276B6CE29D79D028D5FD29F2A5
+// LINT_TAG EF89CA1166553A10030828F8EEC1C432BB4E634475646CADB933702CA086F867
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -115,11 +115,30 @@ public class TCMInventoryRecordDTO extends BaseDTO {
         this.roomLifeMinutes = roomLifeMinutes;
         this.roomLifeWarningMinutes = roomLifeWarningMinutes;
     }
-
+    
+    public TCMInventoryRecordDTO(Object[] element){
+        int i = 0;
+        this.inventoryItemNumber = (String) element[i++];
+        this.inventoryStatus = (String) element[i++];
+        this.partNumber = (String) element[i++];
+        this.partDesc = (String) element[i++];
+        this.lotCode = (String) element[i++];
+        this.container = (String) element[i++];
+        this.shelfLifeExpirationDate = (Date) element[i++];
+        this.remainingRoomMinutes = element[i] == null ? 0 : ((Number) element[i]).longValue();
+        i++;
+        this.preReleaseNumber = (String) element[i++];
+        this.businessUnit = (String) element[i++];
+        this.shelfLifeWarningDays = element[i] == null ? 0 : ((Number) element[i]).longValue();
+        i++;
+        this.receivedBy = (String) element[i++];
+        this.dateRevised = (Date) element[i];
+    }
+    
     public String getInventoryItemNumber() {
         return inventoryItemNumber;
     }
-
+    
     public void setInventoryItemNumber(String inventoryItemNumber) {
         this.inventoryItemNumber = inventoryItemNumber;
     }

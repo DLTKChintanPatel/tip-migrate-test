@@ -1,4 +1,4 @@
-// LINT_TAG 29915D72FCAEC0C783D657FF7B79A755FDBE2AE8E4ACC6152FB2C7D6687F979E
+// LINT_TAG 6AE20CA11CD36BEB407AAD66943DF42C7CD5010AF5CAF5D0CAF5120B1664E345
 package com.tiptech.tipqadatamodel.dto;
 
 import java.math.BigDecimal;
@@ -10,6 +10,7 @@ import lombok.Setter;
 @Setter
 public class ViewTransactionDTO {
     //TCM_TRANSACTION
+    private long tcmTransactionPk;
     private String lotCode;
     private String container;
     private String inventoryStatus;
@@ -63,6 +64,7 @@ public class ViewTransactionDTO {
     
     public ViewTransactionDTO(Object[] element) {
         int i = 0;
+        this.tcmTransactionPk = ((BigDecimal)element[i++]).longValue();
         this.lotCode = (String)element[i++];
         this.container = (String)element[i++];
         this.inventoryStatus = (String)element[i++];
