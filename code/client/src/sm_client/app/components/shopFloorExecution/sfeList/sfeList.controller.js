@@ -142,6 +142,37 @@ class SfeListController extends ShopFloorExecutionController {
             $log.info("CONDITIONFORMAT_READY: ", event, val);
             setupConditionFormat(self, "SN");
         });
+
+    }
+
+    getTcmImSetup(e)  {
+        let params = {
+            securityGroup: this.userData.securityGroup,
+            businessUnit: this.userData.businessUnit,
+            moduleType: 'TCM'
+        };
+        let self = this;
+        this.dataService.getModuleSetupData(params).then(result => {
+            let data = result.data;
+            if(data) {
+              self.domain.moduleSetup = data.tcmPwadmin.conditionalFormattingAllowance;
+
+              if(data.tcmPwadmin){
+                self.timeout(()=>{
+                    e.component.option({
+                      "disabled" : !self.domain.moduleSetup
+                    })
+                },0)
+              }
+              else{
+                self.timeout(()=>{
+                    e.component.option({
+                      "disabled" : false
+                    })
+                },0)
+              }
+            }
+        });
     }
 
     gotoClockedInTask(self) {
@@ -386,10 +417,14 @@ class SfeListController extends ShopFloorExecutionController {
                     "widget": "dxButton",
                     "options": {
                         "hint": self.vari[0].CONDITIONAL_FORMATTING,
+                        "disabled":true,
                         "icon": "fa fa-dashboard",
                         "onClick": function () {
                             self.openConditionalFormattingModal();
-                        }
+                        },
+                        "onInitialized":function(e){
+                            self.getTcmImSetup(e)
+                        },
                     }
                 }
             
