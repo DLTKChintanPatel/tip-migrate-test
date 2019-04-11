@@ -354,7 +354,9 @@
                             <span class="title">{{vm.vari[0].TRAINING_MANAGEMENT}}</span>
                         </a>
                     </li>
-                    <li class="nav-item side_Menu" ng-if="(vm.userData.moduleId != vm.enums.MODULE_NAME.SFE) && (vm.vari[0].ENVIRONMENT != 'PROD')">
+                    <li class="nav-item side_Menu"
+                        ng-if="vm.userData.clientModuleList[14].enabled && vm.userData.licenseInfo.sfe && vm.hasModuleAccess('TCM') 
+                        && (vm.vari[0].ENVIRONMENT !='PROD' )">
                         <a ng-click="vm.megaMenu('TCM', 'images/icons/shop_floor_execution.png')">
                             <span class="left-menu-icon">
                                 <img src="images/icons/shop_floor_execution.png" title="Temperature Controlled Material">

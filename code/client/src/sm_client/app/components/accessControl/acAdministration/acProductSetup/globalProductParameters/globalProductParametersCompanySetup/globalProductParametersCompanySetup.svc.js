@@ -1,4 +1,4 @@
-// LINT_TAG 58CEAEEA14DC3F90EF017C630E0113F5EDC7D0D4AB05BB8F3593814FE6A41E67
+// LINT_TAG FB57F7C6B364EFC9F279D3049B9B9A38EC5DFF4583E6AB78748B7AEA3E6410EC
 'use strict';
 import $log from 'hlog';
 
@@ -19,7 +19,10 @@ class globalProductParametersCompanySetupService {
                 "alignment": 'center',
                 "dataField": 'displayKey',
                 "caption":   lang.DESCRIPTION,
-                allowEditing: false
+                allowEditing: false,
+                calculateCellValue: (data) => {
+                    return lang[data.displayKey] ? lang[data.displayKey] : data.displayKey;
+                }
             },
             {
                 "alignment": 'center',

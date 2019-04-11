@@ -1,4 +1,4 @@
-// LINT_TAG 8EA5F25437F1F2B131C9FB4A33F615EBE38C646A45B921753A7393E229EB0DD2
+// LINT_TAG 68890770E23C364DFD871E7FA11614014831DA8B41D5338E3E4370C0938B54B9
 'use strict';
 import $log from 'hlog';
 import ComponentController from './components/components.controller';
@@ -1269,6 +1269,7 @@ class AppController extends ComponentController {
                 }
                 case 'TCM': {
                     availableMenuItems = this.getTCMMenu();
+                    break;
                 }
                 default:
                     availableMenuItems = [];
