@@ -46,6 +46,11 @@ public final class EnumTypes {
         TOOL_USAGE_WO
     };
     
+    public static enum GT_RECORD_TYPE {
+        CALIBRATION,
+        PREVENTIVE_MAINTENANCE,
+    };
+    
     public enum EMAIL_TYPE {
         WARN_USER, ASSIGN, APPROVALS, ESCALATION
     };
@@ -245,5 +250,7 @@ public final class EnumTypes {
         }
         
     };
+    
+    
     
 }

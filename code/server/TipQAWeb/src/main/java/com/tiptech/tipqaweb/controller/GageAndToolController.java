@@ -50,7 +50,8 @@ import com.tiptech.tipqadatamodel.dto.StandardToolUsedResponseList;
 import com.tiptech.tipqadatamodel.dto.SaveUpdateGtProcessRequestDTO;
 import com.tiptech.tipqaservices.dto.GetGtToolUseResponseDTO;
 import com.tiptech.tipqaservices.dto.GtCalibStdToolSaveUpdateRequestDTO;
-import com.tiptech.tipqaservices.dto.GtProcCalibResultsRequestDTO;
+import com.tiptech.tipqaservices.dto.GtPrevMaintSchedulingResponseDTO;
+import com.tiptech.tipqaservices.dto.GtProcCalibPmResultsRequestDTO;
 import com.tiptech.tipqaservices.dto.GtUpdateCaliResultsRequestDTO;
 import com.tiptech.tipqaservices.dto.SaveGtIssuedToUpdateRequestDTO;
 import com.tiptech.tipqaservices.dto.SaveGtIssuedToUpdateResponseDTO;
@@ -389,7 +390,7 @@ public class GageAndToolController {
     }
     
     @RequestMapping(value = "gt/getGtCalibrationRecord", method = RequestMethod.PUT)
-    public GtProcCalibResultsResponseDTO getGtCalibrationRecord(@RequestBody GtProcCalibResultsRequestDTO request){
+    public GtProcCalibResultsResponseDTO getGtCalibrationRecord(@RequestBody GtProcCalibPmResultsRequestDTO request){
         GtProcCalibResultsResponseDTO response = null;
         try {
             if (request != null && request.validate()) {
@@ -405,7 +406,7 @@ public class GageAndToolController {
     }
     
     @RequestMapping(value = "gt/getGtStdToolsUsed", method = RequestMethod.PUT)
-    public StandardToolUsedResponseList getGtStdToolsUsed(@RequestBody GtProcCalibResultsRequestDTO request){
+    public StandardToolUsedResponseList getGtStdToolsUsed(@RequestBody GtProcCalibPmResultsRequestDTO request){
         StandardToolUsedResponseList response = null;
         try {
             if (request != null && request.validate()) {
@@ -421,7 +422,7 @@ public class GageAndToolController {
     }
     
     @RequestMapping(value = "gt/getGtStdToolsUsedHistoryList", method = RequestMethod.PUT)
-    public StandardToolUsedHistoryResponseDTO getGtStdToolsUsedHistoryList(@RequestBody GtProcCalibResultsRequestDTO request){
+    public StandardToolUsedHistoryResponseDTO getGtStdToolsUsedHistoryList(@RequestBody GtProcCalibPmResultsRequestDTO request){
         StandardToolUsedHistoryResponseDTO response = null;
         try {
             if (request != null && request.validate()) {
@@ -480,6 +481,22 @@ public class GageAndToolController {
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
             response = new GtProcessResponseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "gt/getGtPmSchedulingList", method = RequestMethod.PUT)
+    public GtPrevMaintSchedulingResponseDTO getGtPmSchedulingList(@RequestBody GtProcCalibPmResultsRequestDTO request){
+        GtPrevMaintSchedulingResponseDTO response = null;
+        try {
+            if (request != null && request.validate()) {
+                response = gageAndToolService.getGtPmSchedulingList(request);
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new GtPrevMaintSchedulingResponseDTO();
             response.setMessage(e.getMessage());
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }

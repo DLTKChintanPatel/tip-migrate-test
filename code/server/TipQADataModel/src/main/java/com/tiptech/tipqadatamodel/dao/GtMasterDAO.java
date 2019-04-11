@@ -8,6 +8,8 @@ package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GtMaster;
 import com.tiptech.tipqadatamodel.domain.GtMasterHist;
+import com.tiptech.tipqadatamodel.domain.GtMasterUsage;
+import com.tiptech.tipqadatamodel.domain.ZNextId;
 import com.tiptech.tipqadatamodel.dto.CustomDataDTO;
 import com.tiptech.tipqadatamodel.dto.FindFormAssetNumberRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GTMasterMassUpdateRequestDTO;
@@ -389,6 +391,30 @@ public class GtMasterDAO extends BaseDAO {
         GtMasterHist gtMasterHist = new GtMasterHist();
         PropertyHelper.copyProperties(gtMaster, gtMasterHist, excluded);
         session.save(gtMasterHist);
+    }
+    
+    public void saveOrUpdateGtMaster(GtMasterUsage gtMasterUsage) {
+        Transaction tx = null;
+        Session session = sessionFactory.getCurrentSession();
+        ZNextId zNextId = null;
+        if(gtMasterUsage.getGtUsageSn() == 0){
+            zNextId = getNext("GT_MASTER_USAGE", gtMasterUsage.getBusinessUnit(), "GT_USAGE_SN");
+            gtMasterUsage.setGtUsageSn(zNextId.getNextId());
+        }
+        try {
+            tx = session.beginTransaction();
+            tx.setTimeout(2000);
+            session.save(gtMasterUsage);
+            tx.commit();
+            session.close();
+        } catch (Exception e) {
+            if (tx != null) {
+                tx.rollback();
+            }
+            session.close();
+            throw e;
+        }
+    
     }
     
     public void gtMasterSelect(StringBuilder sql) {

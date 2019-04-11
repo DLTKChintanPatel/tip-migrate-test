@@ -7,7 +7,9 @@
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GtPreventMaintenance;
+import com.tiptech.tipqadatamodel.domain.GtPreventMaintenanceHist;
 import com.tiptech.tipqadatamodel.dto.GtPreventMaintenanceRequestDTO;
+import com.tiptech.tipqadatamodel.util.PropertyHelper;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import java.util.ArrayList;
 import java.util.List;
@@ -134,7 +136,7 @@ public class GtPreventMaintenanceDAO {
 
     }
     
-     public void saveOrUpdate(GtPreventMaintenance gtPreventMaintenance, boolean isNewRecord) {
+     public void saveOrUpdateGtPreventMaint(GtPreventMaintenance gtPreventMaintenance, boolean isNewRecord) {
         Transaction transaction = null;
         Session session = sessionFactory.openSession();
         try {
@@ -152,7 +154,10 @@ public class GtPreventMaintenanceDAO {
             
             PropertyHelper.copyProperties(gtPreventMaintenance, gtMasterHist);
             session.save(gtMasterHist);*/
-            
+         
+            GtPreventMaintenanceHist gtPmHist = new GtPreventMaintenanceHist();
+            PropertyHelper.copyProperties(gtPreventMaintenance, gtPmHist);
+            session.save(gtPmHist);
             transaction.commit();
         } catch (Exception e) {
             if (transaction != null) {
@@ -174,6 +179,16 @@ public class GtPreventMaintenanceDAO {
         query.setParameter("pmType", pmType);
         query.executeUpdate();
         return true;
+    }
+    
+    public List<GtPreventMaintenance> getGtPreventMaintenance(String businessUnit, String toolNum, long gtsn) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(GtPreventMaintenance.class);
+        cr.add(Restrictions.eq("businessUnit", businessUnit));
+        cr.add(Restrictions.eq("toolNum", toolNum));
+        cr.add(Restrictions.eq("gtsn", gtsn));
+        List <GtPreventMaintenance> list = cr.list();
+        return list;
     }
 
 }

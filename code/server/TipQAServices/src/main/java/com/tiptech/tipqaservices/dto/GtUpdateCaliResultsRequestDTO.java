@@ -17,6 +17,9 @@ public class GtUpdateCaliResultsRequestDTO extends BaseRequestDTO{
     private boolean isUpdating;
     private boolean userAcceptedAllWarnings;
     private String gtType;
+    private long gtsn;
+    private boolean toolValidWarningAccepted;
+    private String recordType;
     
     public boolean isIsCompleting() {
         return isCompleting;
@@ -56,6 +59,30 @@ public class GtUpdateCaliResultsRequestDTO extends BaseRequestDTO{
 
     public void setGtType(String gtType) {
         this.gtType = gtType;
+    }
+
+    public long getGtsn() {
+        return gtsn;
+    }
+
+    public void setGtsn(long gtsn) {
+        this.gtsn = gtsn;
+    }
+
+    public boolean isToolValidWarningAccepted() {
+        return toolValidWarningAccepted;
+    }
+
+    public void setToolValidWarningAccepted(boolean toolValidWarningAccepted) {
+        this.toolValidWarningAccepted = toolValidWarningAccepted;
+    }
+
+    public String getRecordType() {
+        return recordType;
+    }
+
+    public void setRecordType(String recordType) {
+        this.recordType = recordType;
     }
     
     
