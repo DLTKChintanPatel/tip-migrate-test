@@ -1,4 +1,4 @@
-// LINT_TAG 41EF6996EC99977912E432C189F7C66E938A284EF0C9A0A97FA52B6F199DA191
+// LINT_TAG 2A018803CEB87B92E746C45CDD3A882B67094C412D725021FEBB6B3FAA767E12
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -189,9 +189,10 @@ public class TCMInventoryMasterService {
         return response;
     }
     
-    public GetMaterialAllocationListResponseDTO getMaterialAllocationList(GetMaterialAllocationListRequestDTO request) {
+    public GetMaterialAllocationListResponseDTO getMaterialAllocationList(GetMaterialAllocationListRequestDTO request) throws SQLException {
         GetMaterialAllocationListResponseDTO response = new GetMaterialAllocationListResponseDTO();
-        response.setMaterialAllocationList(tcmInventoryDAO.getMaterialAllocationList(request.getWorkOrder(), request.getBusinessUnit()));
+        List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
+        response.setMaterialAllocationList(tcmInventoryDAO.getMaterialAllocationList(request.getWorkOrder(), request.getBusinessUnit(), businessUnitList));
         return response;
     }
     

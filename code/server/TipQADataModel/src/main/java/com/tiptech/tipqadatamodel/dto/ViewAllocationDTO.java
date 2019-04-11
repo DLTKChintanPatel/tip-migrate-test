@@ -1,4 +1,4 @@
-// LINT_TAG 7D6198A8ABBA4E5DA6EF4653F20187778B6119A9CC85C34CEB1C557A8306778B
+// LINT_TAG 550E9FB834A859192ED2CF4A81E167A296EC7D4BF2166533FB8F9AC2B1B90F4A
 package com.tiptech.tipqadatamodel.dto;
 
 import java.math.BigDecimal;
@@ -11,6 +11,7 @@ import lombok.Setter;
 @Setter
 public class ViewAllocationDTO {
     //IM_MATERIAL_ALLOCATION
+    private long imMaterialAllocationPk;
     private String workOrder;
     
     //TCM_INVENTORY
@@ -70,6 +71,7 @@ public class ViewAllocationDTO {
     
     public ViewAllocationDTO(Object[] element) {
         int i= 0;
+        this.imMaterialAllocationPk = ((BigDecimal)element[i]).longValue();
         this.workOrder = (String)element[i++];
         this.lotCode = (String)element[i++];
         this.container = (String)element[i++];

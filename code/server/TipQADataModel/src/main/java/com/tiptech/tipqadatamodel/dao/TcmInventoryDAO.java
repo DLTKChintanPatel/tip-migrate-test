@@ -1,9 +1,19 @@
-// LINT_TAG AC6390B30BB36E622F2A74CB91D31FAA77C0F3D9D651B07DD1AE9A53EF023D72
+// LINT_TAG 9EEF2DB92D946EC7E4960CFF64D92DEE50134E00EB31A5BB723FEEACC865DA44
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.ImMaterialAllocation;
 import com.tiptech.tipqadatamodel.domain.TcmInventory;
-import com.tiptech.tipqadatamodel.dto.*;
+import com.tiptech.tipqadatamodel.dto.BaseDTO;
+import com.tiptech.tipqadatamodel.dto.MaterialAllocationDTO;
+import com.tiptech.tipqadatamodel.dto.QueryOptionsDTO;
+import com.tiptech.tipqadatamodel.dto.SelectDTO;
+import com.tiptech.tipqadatamodel.dto.TCMInventoryPartDataDTO;
+import com.tiptech.tipqadatamodel.dto.TCMInventoryPartResponseDTO;
+import com.tiptech.tipqadatamodel.dto.TCMInventoryPoValidationDTO;
+import com.tiptech.tipqadatamodel.dto.TCMInventoryRecordDTO;
+import com.tiptech.tipqadatamodel.dto.ViewAllocationDTO;
+import com.tiptech.tipqadatamodel.dto.ViewTransactionDTO;
+import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import org.apache.commons.lang.StringUtils;
 import org.hibernate.Criteria;
@@ -21,6 +31,7 @@ import javax.persistence.criteria.CriteriaQuery;
 import javax.persistence.criteria.Predicate;
 import javax.persistence.criteria.Root;
 import java.math.BigDecimal;
+import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
@@ -43,6 +54,9 @@ import static java.util.Objects.isNull;
 public class TcmInventoryDAO extends BaseDAO{
     @Autowired
     private SessionFactory sessionFactory;
+    
+    @Autowired
+    private DateUtils dateUtils;
     
     @Transactional
     public List<TCMInventoryRecordDTO> queryTcmInventoryList(List<String> buList, QueryOptionsDTO qOptions, String businessUnit, String rStatus) throws Exception {
@@ -411,7 +425,7 @@ public class TcmInventoryDAO extends BaseDAO{
     }
     
     @Transactional
-    public List<MaterialAllocationDTO> getMaterialAllocationList(String workOrder, String businessUnit) {
+    public List<MaterialAllocationDTO> getMaterialAllocationList(String workOrder, String businessUnit, List<String> businessUnitList) throws SQLException {
         StringBuilder sql = new StringBuilder(2056);
         sql.append("SELECT IM_MATERIAL_ALLOCATION.IM_MATERIAL_ALLOCATION_PK, ");
         sql.append("       IM_MATERIAL_ALLOCATION.WORK_ORDER, ");
@@ -432,19 +446,21 @@ public class TcmInventoryDAO extends BaseDAO{
         sql.append("       FROM   IM_MATERIAL_ALLOCATION IM_MATERIAL_ALLOCATION ");
         sql.append("       LEFT JOIN TCM_INVENTORY TCM_INVENTORY ");
         sql.append("       ON ( IM_MATERIAL_ALLOCATION.INVENTORY_ITEM_NUMBER = TCM_INVENTORY.INVENTORY_ITEM_NUMBER ");
-        sql.append("       AND IM_MATERIAL_ALLOCATION.BUSINESS_UNIT = TCM_INVENTORY.BUSINESS_UNIT ) ");
+        sql.append("       AND IM_MATERIAL_ALLOCATION.BUSINESS_UNIT IN ( :businessUnitList ) ) ");
         sql.append("       LEFT JOIN G_WORK_ORDERS G_WORK_ORDERS ");
         sql.append("       ON ( IM_MATERIAL_ALLOCATION.WORK_ORDER = G_WORK_ORDERS.WORK_ORDER ");
-        sql.append("       AND IM_MATERIAL_ALLOCATION.BUSINESS_UNIT = G_WORK_ORDERS.BUSINESS_UNIT ) ");
+        sql.append("       AND IM_MATERIAL_ALLOCATION.BUSINESS_UNIT IN ( :businessUnitList ) ) ");
         sql.append("       LEFT JOIN G_ITEM_MASTER_EXT G_ITEM_MASTER_EXT ");
         sql.append("       ON ( G_WORK_ORDERS.PART_NUMBER = G_ITEM_MASTER_EXT.PART_NUMBER ");
-        sql.append("       AND G_WORK_ORDERS.BUSINESS_UNIT = G_ITEM_MASTER_EXT.BUSINESS_UNIT ) ");
+        sql.append("       AND G_WORK_ORDERS.BUSINESS_UNIT IN ( :businessUnitList ) ) ");
         sql.append("       LEFT JOIN TCM_TRANSACTION TCM_TRANSACTION ");
         sql.append("       ON (TCM_TRANSACTION.INVENTORY_ITEM_NUMBER = IM_MATERIAL_ALLOCATION.INVENTORY_ITEM_NUMBER ");
-        sql.append("       AND TCM_TRANSACTION.BUSINESS_UNIT = IM_MATERIAL_ALLOCATION.BUSINESS_UNIT) ");
+        sql.append("       AND TCM_TRANSACTION.STATUS_TYPE = 'OUT' ");
+        sql.append("       AND TCM_TRANSACTION.R_STATUS = 'A' ");
+        sql.append("       AND TCM_TRANSACTION.BUSINESS_UNIT IN ( :businessUnitList ) ) ");
         sql.append("       LEFT JOIN TCM_INV_STAT TCM_INV_STAT ");
         sql.append("       ON (TCM_INV_STAT.INVENTORY_STATUS = TCM_INVENTORY.INVENTORY_STATUS ");
-        sql.append("       AND TCM_INV_STAT.BUSINESS_UNIT = TCM_INVENTORY.BUSINESS_UNIT) ");
+        sql.append("       AND TCM_INV_STAT.BUSINESS_UNIT IN ( :businessUnitList ) ) ");
         sql.append("       WHERE IM_MATERIAL_ALLOCATION.WORK_ORDER = :workOrder AND IM_MATERIAL_ALLOCATION.BUSINESS_UNIT = :businessUnit ");
 
         Session session = sessionFactory.getCurrentSession();
@@ -452,11 +468,25 @@ public class TcmInventoryDAO extends BaseDAO{
         
         query.setParameter("workOrder", workOrder);
         query.setParameter("businessUnit", businessUnit);
+        query.setParameter("businessUnitList", businessUnitList);
         List<Object[]> queryResponse = query.list();
+        Date currentDate = dateUtils.getCurrentDBDate();
         
         List<MaterialAllocationDTO> response;
         response = queryResponse.stream().map((element) -> new MaterialAllocationDTO(element)).map((materialAllocationDTO) -> {
-            materialAllocationDTO.setShowSelfLifeExpirationWarning(false);
+            if(materialAllocationDTO.getShelfLifeExpirationDate() != null && materialAllocationDTO.getShelfLifeWarningDays() != null) {
+                if(materialAllocationDTO.getShelfLifeExpirationDate().before(dateUtils.addDay(currentDate, materialAllocationDTO.getShelfLifeWarningDays().intValue()))) {
+                    materialAllocationDTO.setShowSelfLifeExpirationWarning(true);
+                    long hours = 0;
+                    if(materialAllocationDTO.getShelfLifeExpirationDate().after(currentDate)) {
+                        hours = (materialAllocationDTO.getShelfLifeExpirationDate().getTime() - currentDate.getTime()) / 3600000;
+                    }
+                    materialAllocationDTO.setSelfLifeExpirationHours(hours);
+                }
+                
+            } else {
+                materialAllocationDTO.setShowSelfLifeExpirationWarning(false);
+            }
             return materialAllocationDTO;
         }).collect(Collectors.toList());
         
@@ -564,7 +594,8 @@ public class TcmInventoryDAO extends BaseDAO{
     @Transactional
     public List<ViewAllocationDTO> getViewAllocationQueryList(QueryOptionsDTO qOptions, String rStatus, String businessUnit, List<String> businessUnitList) {
         StringBuilder sql = new StringBuilder(4096);
-        sql.append("SELECT IM_MATERIAL_ALLOCATION.WORK_ORDER, ");
+        sql.append("SELECT IM_MATERIAL_ALLOCATION.IM_MATERIAL_ALLOCATION_PK, ");
+        sql.append("        IM_MATERIAL_ALLOCATION.WORK_ORDER, ");
         sql.append("        TCM_INVENTORY.LOT_CODE, ");
         sql.append("        TCM_INVENTORY.CONTAINER, ");
         sql.append("        TCM_INVENTORY.INVENTORY_STATUS, ");

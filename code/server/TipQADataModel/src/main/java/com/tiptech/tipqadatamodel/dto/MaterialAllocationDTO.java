@@ -1,6 +1,7 @@
-// LINT_TAG 4040361B2C690FF5733F7B3BB8CC7F9E13A6809116FC09942A581B671D6780E5
+// LINT_TAG 6419D9C28C517AB026518BB52B1E91C8757BB9118A662E0637B8CE15791A0C45
 package com.tiptech.tipqadatamodel.dto;
 
+import java.math.BigDecimal;
 import lombok.Getter;
 import lombok.Setter;
 
@@ -61,7 +62,8 @@ public class MaterialAllocationDTO {
         this.shelfLifeExpirationDate = (Date)element[i++];
         this.remainingRoomMinutes = ((Number)element[i++]).longValue();
         this.partNumber = (String)element[i++];
-        this.shelfLifeWarningDays = (Long)element[i++];
+        this.shelfLifeWarningDays = element[i] != null ? ((BigDecimal)element[i]).longValue() : null;
+        i++;
         this.preReleaseNumber = (String)element[i++];
         this.roomTemperatureExpirationDate = (Date)element[i++];
         
