@@ -1,4 +1,4 @@
-// LINT_TAG BA0EB98BB3B8C880DB1328AC769270596EF5CD12C5B999874A182BF5ABA1A85
+// LINT_TAG 99D38CC2F50C96661A2506A3B16C9CADCFE4CF7B0761757EBC8C6AA483805DD1
 'use strict';
 
 class MaterialAllocationService {
@@ -94,8 +94,9 @@ class MaterialAllocationService {
             },
             {
                 alignment: 'center',
-                dataField: 'toomTempExpiration',
-                caption: lang.TOOM_TEMP_EXPIRATION
+                dataField: 'roomTemperatureExpirationDate',
+                dataType: 'date',
+                caption: lang.ROOM_TEMP_EXPIRATION
             },
             {
                 alignment: 'center',
