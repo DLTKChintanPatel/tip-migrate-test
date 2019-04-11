@@ -848,7 +848,7 @@ public class GtMasterDAO extends BaseDAO {
         return records;
     }
     
-    public GtProcessResponseDTO getGtProcess(String businessUnit, List<String> businessUnitList,String gtype) {
+    public GtProcessResponseDTO getGtProcess(String businessUnit, List<String> businessUnitList,String gtype, String status) {
 
             StringBuilder sql = new StringBuilder(3000);
             sql.append(" SELECT GT_MASTER.*, ");
@@ -894,9 +894,26 @@ public class GtMasterDAO extends BaseDAO {
             sql.append("                    AND (G_VENDOR.BUSINESS_UNIT IN :businessUnitList) ");
             sql.append(" WHERE  ( GT_MASTER.GTYPE  = :gtype ) ");
            // sql.append("        AND ( GT_MASTER.STOCK_ROOM = :stockRoom ) ");
-            sql.append("        AND ( (gt_master.gtype IN ('DFLT') AND gt_master.stock_room IN ('00'))) ");
-            sql.append("        AND (GT_MASTER.CAL_STATUS <> 'S') ");
-            sql.append("        AND (GT_MASTER.CAL_DUE_DATE IS NOT NULL) ");
+            sql.append("        AND ( (gt_master.gtype IN ('DFLT') AND gt_master.stock_room IN ('00'))) ");        
+            switch(status) {
+                case "W":
+                    sql.append("AND (GT_MASTER.CAL_STATUS <> 'S') \n");
+                    sql.append("AND (GT_MASTER.CAL_DUE_DATE IS NOT NULL) \n");
+                    break;
+                case "S":
+                    sql.append("AND (GT_CAL_RECORD.CAL_TYPE = 'C') \n");
+                    sql.append("AND (GT_MASTER.CAL_STATUS = 'S') \n");
+                    sql.append("AND (GT_CAL_RECORD.CAL_COMPLETE = 'F') \n");
+                    sql.append("AND (GT_CAL_RECORD.CAL_DUE_DATE IS NOT NULL) \n");
+                    break;
+                case "C":
+                    sql.append("AND (GT_CAL_RECORD.CAL_TYPE = 'C') \n");
+                    sql.append("AND (GT_CAL_RECORD.CAL_COMPLETE = 'T') \n");
+                    sql.append("AND (GT_CAL_RECORD.CAL_DUE_DATE IS NOT NULL) \n");
+                    break;
+                default:
+                    break;
+            }          
             sql.append("        AND EXISTS ");
             sql.append("       (SELECT AC.* ");
             sql.append("        FROM AC_GT_ACCESS AC ");
