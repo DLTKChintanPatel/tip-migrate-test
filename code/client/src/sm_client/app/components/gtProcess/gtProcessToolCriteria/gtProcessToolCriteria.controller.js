@@ -1,4 +1,4 @@
-// LINT_TAG 5099AC67CFBD82FD04802D27785299C8353826B1ADD940E108E358B5C9E63348
+// LINT_TAG 5BCE6FF9C58344B08A16E97BDC34D36F8CA3BC8261D979562A34718A3DA44E91
 'use strict';
 import $log from 'hlog';
 import GtProcessController from '../gtProcess.controller';
@@ -73,6 +73,8 @@ class GtProcessToolCriteriaController extends GtProcessController {
         };
         gridConfig.onRowClick = ( e ) => {
             $log.info( 'onRowClick', e );
+            this.selectedCriteria = e.data;
+            this.selectedRowIndex = e.dataIndex;
         };
         gridConfig.onEditorPreparing = ( e ) => {
             $log.info( 'onEditorPreparing', e );
@@ -225,6 +227,45 @@ class GtProcessToolCriteriaController extends GtProcessController {
         this.selectedCriteria.resultAttachmentGrp = attachmentGrp;
         this.processResultsAttachment( this.gtToolCriteriaGridData[this.selectedRowIndex] );
         
+    }
+
+    manageRows(){
+        angular.element( '#gtToolCriteriaManageRows' ).modal( 'show' );
+    }
+
+    addMeasurement(){
+
+        //copy the values from the current row.
+        $log.info( "Insert row.  Previous row is:", this.selectedCriteria );
+        
+        var newRow = angular.merge( {}, this.gtToolCriteriaGridData[this.selectedRowIndex] ); //SHALLOW COPY the row.
+        this.appendMeasurement( newRow, this.selectedRowIndex );
+        newRow.isNewMeasurement = true;
+        // ToDo save method 
+        // this.saveRow( newRow ).then( ()=> {
+        //     this.recalculateRowOrder();
+        // } );
+        // this.selectedRowIndex++;
+        // this.selectedCriteria = this.gtToolCriteriaGridData[this.selectedRowIndex];
+        // let dataGrid = getGridInstance( this.gtToolCriteriaGridContainer );
+        // dataGrid.selectRows(this.selectedCriteria, false );
+    }
+
+    appendMeasurement ( newRow, rowIndex ) {
+        newRow.numResultSn = 0; // this will be added at the server
+        newRow.attribute = "";
+        newRow.measure = null;
+        newRow.passQty = 0;
+        newRow.failQty = 0;
+        newRow.serialNumber = null;
+        newRow.piece = null;
+
+        this.gtToolCriteriaGridData.splice( rowIndex + 1, 0, newRow )
+
+    }
+
+    deleteMeasurement(){
+
     }
 
 }

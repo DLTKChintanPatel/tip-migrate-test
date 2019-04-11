@@ -1,4 +1,4 @@
-// LINT_TAG A83FECCCD4E033EDD6ABA9919C2795EB52CD943B454CA187547917D10117F7DB
+// LINT_TAG A0C6AE28B7B6436EA0D4EE29DC3F25C449261E17A5FE166B8D555494B9106D6B
 'use strict';
 
 class ipInspectResultService {
@@ -464,6 +464,11 @@ class ipInspectResultService {
             },
             {
                 "alignment": 'center',
+                "dataField": 'duration',
+                "caption":   lang.ELAPSED_TIME 
+            },
+            {
+                "alignment": 'center',
                 "dataField": 'retestInsp',
                 "caption":   lang.RETEST_INSPECTION 
             },
@@ -484,7 +489,12 @@ class ipInspectResultService {
             },
             {
                 "alignment": 'center',
-                "dataField": 'componentPartNumber',
+                "dataField": 'referenceDesignator',
+                "caption":   lang.REFERENCE_DESIGNATOR 
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'component',
                 "caption":   lang.COMPONENT_PART_NUMBER 
             },
             {
@@ -502,6 +512,11 @@ class ipInspectResultService {
                 "alignment": 'center',
                 "dataField": 'ncnumber',
                 "caption":   lang.NC_NUMBER 
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'ipsn',
+                "caption":   lang.SEQUENCE_NUMBER 
             },
             {
                 "alignment": 'center',
