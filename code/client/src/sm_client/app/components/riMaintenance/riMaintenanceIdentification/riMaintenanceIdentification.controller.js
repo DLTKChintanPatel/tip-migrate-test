@@ -1,4 +1,4 @@
-// LINT_TAG 5AF2B6144A2DDA5BB18339261F6602D98BD42761BB25DBDF4CFF876FE40B098E
+// LINT_TAG 73C0EB12FC45B91F4CCB7EB6DF6622685D3B2918CD1893583B6234080A753232
 'use strict';
 import $log from 'hlog';
 import RiMaintenanceController from '../riMaintenance.controller'
@@ -27,7 +27,8 @@ import { openPartFamilyFindForm } from '../../common/partFamilyFindForm/partFami
 import { openCustomerFindForm } from '../../common/customerFindForm/customerFindForm.controller';
 import { openAlternatePartFindForm } from '../../common/alternatePartFindForm/alternatePartfindForm.controller';
 import { openPartGroupFindForm } from '../../common/partGroupFindForm/partGroupFindForm.controller';
-
+import { openManufacturerFindForm } from '../../common/manufacturerFindForm/manufacturerFindForm.controller';
+import { openZoomMemoForm } from '../../common/zoomMemoForm/zoomMemoForm.controller';
 import { openRISerialNumberModal } from '../../receivingInspection/receivingInspectionModals/RISerialNumber/RISerialNumber.controller';
 import { openRITraceabilityModal } from '../../receivingInspection/receivingInspectionModals/RITraceability/RITraceability.controller';
 import { openRiAuditTrailModal } from '../../receivingInspection/receivingInspectionModals/RiAuditTrail/RiAuditTrail.controller';
@@ -1709,7 +1710,7 @@ class RiMaintenanceIdentificationController extends RiMaintenanceController {
             },
             {
                 "id": "manufacturer",
-                "elementType": "input",
+                "elementType": "searchableinput",
                 "displayLabelID": "MANUFACTURER",
                 "isVisible": true,
                 "isReadOnly": this.domain.isFieldsReadOnly,
@@ -1725,6 +1726,7 @@ class RiMaintenanceIdentificationController extends RiMaintenanceController {
                 "isNullIconVisible": true,
                 "isValidationIconVisible": true,
                 "isDrilldown": true,
+                "ngClickEventName": 'openManufacturerFindForm',
                 "drilldownClickEventName": "manufacturerDrillDownOpen"
             },
             {
@@ -1802,7 +1804,7 @@ class RiMaintenanceIdentificationController extends RiMaintenanceController {
             },
             {
                 "id": "customerNumber",
-                "elementType": "input",
+                "elementType": "searchableinput",
                 "displayLabelID": "CUSTOMER",
                 "isVisible": true,
                 "isReadOnly": this.domain.isFieldsReadOnly,
@@ -1852,7 +1854,7 @@ class RiMaintenanceIdentificationController extends RiMaintenanceController {
                 "dataSourceName": "domain.modifiedRiIdentRec.riRecord",
                 "bindValue": "riComment",
                 "ngChangeEventName": "valueChanged",
-                //"zoomMemoEventName": "openZoomMemoForm",
+                "zoomMemoEventName": "openZoomMemoForm",
                 "isLockIconVisible": false,
                 "isRequiredIconVisible": false,
                 "isLookupIconVisible": false,
@@ -2148,6 +2150,20 @@ class RiMaintenanceIdentificationController extends RiMaintenanceController {
         }
     }
 
+    openManufacturerFindForm(data) {
+        angular.element('#manufacturerQuery').modal('show');
+        openManufacturerFindForm(this);
+    }
+
+
+    manufacturerFindFormGridClickOK(data) {
+        angular.element('#manufacturerQuery').modal('hide');
+        if(data && data.length > 0 && data[0].manufacturer) {
+            this.domain.modifiedRiIdentRec.riRecord.manufacturer = data[0].manufacturer;
+            this.valueChanged();
+        }
+    }
+
     // Info Drill Down / Spy Glass
 
     whoModifiedDrillDownOpen() {
@@ -2204,6 +2220,13 @@ class RiMaintenanceIdentificationController extends RiMaintenanceController {
         openRISerialNumberModal();
         this.scope.$broadcast('INITIALIZE_SERIAL_MODAL');
     }
+
+    openZoomMemoForm(element) {
+        this.zoomElement = element;
+        angular.element("#zoomMemo").modal("show")
+        openZoomMemoForm(this);
+    }
+
 
     updateSerialList(data) {
         this.transactList = angular.copy(data);

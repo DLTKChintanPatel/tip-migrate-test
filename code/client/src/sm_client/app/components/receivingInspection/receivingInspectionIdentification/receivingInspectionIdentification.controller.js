@@ -1,4 +1,4 @@
-// LINT_TAG CE18B623E495FDA3B260399969AE4F6E4E3BA0E36E91610A2D893A32AA23B8EC
+// LINT_TAG CA0473A7B5F702085DB38F659E21370F8A19A56A2DE9EDCA35BA2131B6E206E6
 'use strict';
 import $log from 'hlog';
 import ReceivingInspectionController from '../receivingInspection.controller'
@@ -1681,17 +1681,17 @@ class ReceivingInspectionIdentificationController extends ReceivingInspectionCon
 
     partNumberDrillDownOpen() {
         // TODO: replace UNKNOWN with the correct value
-        this.showInfoDrilldownFrom(this.domain.modifiedRiIdentRec.riRecord.partNumber, this.vari[0].PART_NUMBER, this.enums.INFO_DRILLDOWN_TYPE.UNKNOWN);
+        this.showInfoDrilldownFrom(this.domain.modifiedRiIdentRec.riRecord.partNumber, this.vari[0].PART_NUMBER, this.enums.INFO_DRILLDOWN_TYPE.PARTNUMBER);
     }
 
     supplierDrillDownOpen() {
         // TODO: replace UNKNOWN with the correct value
-        this.showInfoDrilldownFrom(this.domain.modifiedRiIdentRec.riRecord.supplier, this.vari[0].SUPPLIER, this.enums.INFO_DRILLDOWN_TYPE.UNKNOWN);
+        this.showInfoDrilldownFrom(this.domain.modifiedRiIdentRec.riRecord.supplier, this.vari[0].SUPPLIER, this.enums.INFO_DRILLDOWN_TYPE.SUPPLIER);
     }
 
     commRefNumDrillDownOpen() {
         // TODO: replace UNKNOWN with the correct value
-        this.showInfoDrilldownFrom(this.domain.modifiedRiIdentRec.riRecord.commRefNum, this.vari[0].COMMODITY_CODE, this.enums.INFO_DRILLDOWN_TYPE.UNKNOWN);
+        this.showInfoDrilldownFrom(this.domain.modifiedRiIdentRec.riRecord.commRefNum, this.vari[0].COMMODITY_CODE, this.enums.INFO_DRILLDOWN_TYPE.COMMODITY);
     }
 
     startedByDrillDownOpen() {
@@ -1704,12 +1704,12 @@ class ReceivingInspectionIdentificationController extends ReceivingInspectionCon
 
     manufacturerDrillDownOpen() {
         // TODO: replace UNKNOWN with the correct value
-        this.showInfoDrilldownFrom(this.domain.modifiedRiIdentRec.riRecord.manufacturer, this.vari[0].MANUFACTURER, this.enums.INFO_DRILLDOWN_TYPE.UNKNOWN);
+        this.showInfoDrilldownFrom(this.domain.modifiedRiIdentRec.riRecord.manufacturer, this.vari[0].MANUFACTURER, this.enums.INFO_DRILLDOWN_TYPE.MANUFACTURER);
     }
 
     customerNumberDrillDownOpen() {
         // TODO: replace UNKNOWN with the correct value
-        this.showInfoDrilldownFrom(this.domain.modifiedRiIdentRec.riRecord.customerNumber, this.vari[0].CUSTOMER, this.enums.INFO_DRILLDOWN_TYPE.UNKNOWN);
+        this.showInfoDrilldownFrom(this.domain.modifiedRiIdentRec.riRecord.customerNumber, this.vari[0].CUSTOMER, this.enums.INFO_DRILLDOWN_TYPE.CUSTOMER);
     }
 
     showInfoDrilldownFrom(fieldData, caption, type) {
