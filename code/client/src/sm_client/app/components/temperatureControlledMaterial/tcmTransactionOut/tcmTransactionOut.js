@@ -1,4 +1,4 @@
-// LINT_TAG 1D8CBFACCE9566D02FBF1A6CF688156727922EA464E84DB5B356D11C91528209
+// LINT_TAG C8DBDD80214543102DD08FDBC4E295CB14E863D503103A16D867B13BCB64DCFA
 'use strict';
 import angular from 'angular';
 import 'angular-ui-router';
@@ -6,9 +6,10 @@ import 'angular-sanitize';
 import tcmTransactionOutService from './tcmTransactionOut.svc';
 import tcmTransactionOutDomain from './tcmTransactionOut.domain';
 import tcmTransactionOutComponent from './tcmTransactionOut.component';
+import workOrderFindForm from "../../common/workOrderFindForm/workOrderFindForm";
 
 let tcmTransactionOut = angular.module('tcmTransactionOut', [
-    'ui.router','dx','ngSanitize','app.common'
+    'ui.router', 'dx', 'ngSanitize', 'app.common', workOrderFindForm.name
 ])
     .config(($stateProvider, $urlRouterProvider) => {
         $urlRouterProvider.otherwise('/');
@@ -22,7 +23,5 @@ let tcmTransactionOut = angular.module('tcmTransactionOut', [
     .directive('tcmtransactionout', tcmTransactionOutComponent)
     .factory('tcmTransactionOutService', tcmTransactionOutService.factory)
     .factory('tcmTransactionOutDomain', tcmTransactionOutDomain.factory);
-
-    tcmTransactionOutDomain
 
 export default tcmTransactionOut;
