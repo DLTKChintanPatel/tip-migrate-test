@@ -1,4 +1,4 @@
-// LINT_TAG 88B2A2BACF7DBF84989349EA00984C1D9CC29C9884A54E7348EB3092C5FF4716
+// LINT_TAG 891AA11E0F9C12A8F9F2FB9BD58B5C8350AEC3D91AF97E46D9E80093E24FEA81
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GDefectCodes;
@@ -38,6 +38,7 @@ import com.tiptech.tipqadatamodel.dto.FaiDTO;
 import com.tiptech.tipqadatamodel.dto.GetIpCriteriaHistAuditTrailResponseDTO;
 import com.tiptech.tipqadatamodel.dto.IPInspectRecord;
 import com.tiptech.tipqadatamodel.dto.IpSpecificCriteriaRequestDTO;
+import com.tiptech.tipqadatamodel.dto.IpTraceableHistoryResponseDTO;
 import com.tiptech.tipqadatamodel.dto.QueryOptionsDTO;
 import com.tiptech.tipqadatamodel.dto.SelectDTO;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
@@ -2778,6 +2779,85 @@ public class InspectionDAO extends BaseDAO {
         query.addEntity(SnSetup.class);
         query.setParameter("businessUnit", businessUnit);
         SnSetup response = (SnSetup) query.uniqueResult();
+        return response;
+    }
+    
+    public List<IpTraceableHistoryResponseDTO> getIpTraceableHistoryList(String workOrder, String serialNumber, String partNumber, List<String> businessUnitList){
+        List<IpTraceableHistoryResponseDTO> response = new ArrayList<>();
+        StringBuilder sql = new StringBuilder(3000);
+        sql.append( "SELECT ");
+        sql.append( "SN_TRANS_HIST.CONCATENATED_UID, ");
+        sql.append( "SN_TRANS_HIST.DATE_CODE, ");
+        sql.append( "SN_TRANS_HIST.HEAT_CODE, ");
+        sql.append( "SN_TRANS_HIST.LOT_CODE, ");
+        sql.append( "SN_TRANS_HIST.OPERATOR, ");
+        sql.append( "SN_TRANS_HIST.PART_NUMBER, ");
+        sql.append( "SN_TRANS_HIST.REVISION, ");
+        sql.append( "SN_TRANS_HIST.STEP_ORDER, ");
+        sql.append( "SN_TRANS_HIST.STORED_UID, ");
+        sql.append( "SN_TRANS_HIST.WORK_CENTER, ");
+        sql.append( "SN_TRANS_HIST.WORK_ORDER, ");
+        sql.append( "SN_TRANS_HIST.NCNUMBER, ");
+        sql.append( "SN_TRANS_HIST.OPERATION, ");
+        sql.append( "SN_TRANS_HIST.PART_REV, ");
+        sql.append( "SN_TRANS_HIST.DEFECTNUM, ");
+        sql.append( "SN_TRANS_HIST.STEP_ORDER_SUB, ");
+        sql.append( "SN_TRANS_HIST.WHO_MODIFIED, ");
+        sql.append( "SN_TRANS_HIST.DATE_MODIFIED, ");
+        sql.append( "SN_TRANS_HIST.OPDATETIME, ");
+        sql.append( "SN_TRANS_HIST.COMPONENT, ");
+        sql.append( "SN_TRANS_HIST.COMPVEND, ");
+        sql.append( "SN_TRANS_HIST.DEFECT_QTY, ");
+        sql.append( "SN_TRANS_HIST.SERIALNUM, ");
+        sql.append( "SN_TRANS_HIST.IS_TEXT_REVISED, ");
+        sql.append( "SN_TRANS_HIST.RETEST_INSP, ");
+        sql.append( "SN_TRANS_HIST.PREV_WORK_ORDER, ");
+        sql.append( "SN_TRANS_HIST.OPERRESP, ");
+        sql.append( "SN_TRANS_HIST.IS_ATTACHMENT_REVISED, ");
+        sql.append( "SN_TRANS_HIST.SN_TRANS_HIST_PK, ");
+        sql.append( "SN_TRANS_HIST.TRANS_HIST_MTSN, ");
+        sql.append( "SN_TRANS_HIST.ATTACHMENT_GRP, ");
+        sql.append( "SN_TRANS_HIST.NCSN, ");
+        sql.append( "SN_TRANS_HIST.BUSINESS_UNIT, ");
+        sql.append( "IP_RECORD.IPSN, ");
+        sql.append( "NCLINE_D.REFERENCE_DESIGNATOR, ");
+        sql.append( "IP_TIME.DURATION ");
+        sql.append( "FROM SN_TRANS_HIST ");
+        sql.append( "LEFT JOIN IP_RECORD ");
+        sql.append( "ON (IP_RECORD.WORK_ORDER = SN_TRANS_HIST.WORK_ORDER AND IP_RECORD.PART_NUMBER = SN_TRANS_HIST.PART_NUMBER AND IP_RECORD.BUSINESS_UNIT IN (:businessUnitList)) ");
+        sql.append( "LEFT JOIN NCLINE_D ");
+        sql.append( "ON (NCLINE_D.NCSN = SN_TRANS_HIST.NCSN AND NCLINE_D.BUSINESS_UNIT IN (:businessUnitList)) ");
+        sql.append( "LEFT JOIN IP_TIME ");
+        sql.append( "ON (IP_TIME.IPSN = IP_RECORD.IPSN AND IP_TIME.BUSINESS_UNIT IN (:businessUnitList)) ");
+        sql.append( "WHERE  ");
+        sql.append( "SN_TRANS_HIST.R_STATUS = 'A' ");
+        if(!isNullorEmpty(workOrder)) {
+            sql.append( "AND SN_TRANS_HIST.WORK_ORDER = :workOrder  ");
+        }
+        if(!isNullorEmpty(serialNumber)) {
+            sql.append( "AND SN_TRANS_HIST.SERIALNUM = :serialNumber  ");
+        }
+        if(!isNullorEmpty(partNumber)) {
+            sql.append( "AND SN_TRANS_HIST.PART_NUMBER = :partNumber ");
+        }
+        sql.append( "AND SN_TRANS_HIST.BUSINESS_UNIT IN (:businessUnitList) ");
+        
+        Session session = sessionFactory.getCurrentSession();
+        NativeQuery query = session.createNativeQuery(sql.toString());
+        if ( !isNullorEmpty( workOrder ) ) {
+            query.setParameter( "workOrder", workOrder );
+        }
+        if ( !isNullorEmpty( serialNumber ) ) {
+            query.setParameter( "serialNumber", serialNumber );
+        }
+        if ( !isNullorEmpty( partNumber ) ) {
+            query.setParameter( "partNumber", partNumber );
+        }
+        query.setParameterList("businessUnitList", businessUnitList);
+        List<Object[]> records = query.list();
+        for(Object[] record : records){
+            response.add(new IpTraceableHistoryResponseDTO(record));
+        }
         return response;
     }
 }

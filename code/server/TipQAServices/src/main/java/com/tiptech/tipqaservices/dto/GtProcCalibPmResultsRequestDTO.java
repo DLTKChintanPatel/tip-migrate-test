@@ -11,7 +11,7 @@ import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
  *
  * @author Dhaivat
  */
-public class GtProcCalibResultsRequestDTO extends BaseRequestDTO{
+public class GtProcCalibPmResultsRequestDTO extends BaseRequestDTO{
     private long gtsn;
     private String toolNum;
 

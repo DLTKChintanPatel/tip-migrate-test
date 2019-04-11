@@ -1,4 +1,4 @@
-// LINT_TAG F9399E291D4208A8B6BA4ACF56FC6E2DEADA57D01E2D7358EBE4C8AB7894AAE3
+// LINT_TAG 661E2BDEB21BFDA61252B65F0DA6A0C3A2D4A1BB2FA5F15A09ECE94718028250
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -4549,7 +4549,9 @@ public class InspectionService {
 
     public IPInspectionTraceHistListResponseDTO getTraceHistoryList(IPInspectionTraceHistRequestDTO request){
         IPInspectionTraceHistListResponseDTO response = new IPInspectionTraceHistListResponseDTO();
-        response.setIpTraceHistsList(snProcDAO.getSnTransHistList(request.getSerialNumber(), request.getPartNumber(), request.getBusinessUnit()));
+        List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
+        response.setIpTraceHistsList(inspectionDAO.getIpTraceableHistoryList(request.getWorkOrder(), request.getSerialNumber(), request.getPartNumber(), businessUnitList));
+        
         return response;
     }
 }

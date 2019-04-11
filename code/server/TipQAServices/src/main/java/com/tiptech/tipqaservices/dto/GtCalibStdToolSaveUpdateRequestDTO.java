@@ -18,6 +18,7 @@ public class GtCalibStdToolSaveUpdateRequestDTO extends BaseRequestDTO{
     private List<GtCalStdUsed> stdToolUsedList;
     private String toolNum;
     private long gtsn;
+    private String inspType;
 
     public List<GtCalStdUsed> getStdToolUsedList() {
         return stdToolUsedList;
@@ -41,6 +42,14 @@ public class GtCalibStdToolSaveUpdateRequestDTO extends BaseRequestDTO{
 
     public void setGtsn(long gtsn) {
         this.gtsn = gtsn;
+    }
+
+    public String getInspType() {
+        return inspType;
+    }
+
+    public void setInspType(String inspType) {
+        this.inspType = inspType;
     }
     
     

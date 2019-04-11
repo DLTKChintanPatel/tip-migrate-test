@@ -3412,7 +3412,7 @@ public class CommonCodeMaintService {
         return response;
     }
     
-    private List<gtToolCriteriaDTO> transformToolCriteriaResults(List<String> businessUnits, Long gtsn){
+    public List<gtToolCriteriaDTO> transformToolCriteriaResults(List<String> businessUnits, Long gtsn){
         List<gtToolCriteriaDTO> critList = gtToolCriteriaDAO.getGtToolCriteriaList(businessUnits, gtsn);
         for(gtToolCriteriaDTO crit : critList){
             
@@ -3425,6 +3425,7 @@ public class CommonCodeMaintService {
                 crit.setSpecMax(calHist.getSpecMax());
                 crit.setTarget(calHist.getTarget());
                 crit.setMeasurementReq(calHist.getMeasurementReq());
+                crit.setToolNumbersRequired(calHist.getToolNumbersRequired());
                 crit.setMinimumNumberToolsRequired(calHist.getMinimumNumberToolsRequired());
                 crit.setUnits2(calHist.getUnits2());
             } else if(("S").equals(crit.getCritType())){
@@ -3436,6 +3437,7 @@ public class CommonCodeMaintService {
                 crit.setTarget(calHist.getTarget());
                 crit.setMeasurementReq(calHist.getMeasurementReq());
                 crit.setComponentPartNumber(calHist.getComponentPartNumber());
+                crit.setToolNumbersRequired(calHist.getToolNumbersRequired());
                 crit.setMinimumNumberToolsRequired(calHist.getMinimumNumberToolsRequired());
                 crit.setUnits2(calHist.getUnits2());
             } else {
@@ -3859,13 +3861,13 @@ public class CommonCodeMaintService {
         gtMaster = gtMasterDAO.getGtMaster(req.getBusinessUnit(), req.getToolNum());
             PropertyHelper.copyProperties(req, newgtPreventMaintenance);
             if(req.isIsNew()) {
-                gtPreventMaintenanceDAO.saveOrUpdate(newgtPreventMaintenance, req.isIsNew());
+                gtPreventMaintenanceDAO.saveOrUpdateGtPreventMaint(newgtPreventMaintenance, req.isIsNew());
             }else if(req.isIsDeleted()){
                 gtPreventMaintenanceDAO.deleteGtPreventMaintenance(req.getBusinessUnit(), req.getToolNum(), req.getPmType());
             }else {
                 //  newGtMaster.setToolNumRev(gtMaster.getToolNumRev() + 1);
                 PropertyHelper.copyProperties(req, gtPreventMaintenance);
-                gtPreventMaintenanceDAO.saveOrUpdate(gtPreventMaintenance, req.isIsNew());
+                gtPreventMaintenanceDAO.saveOrUpdateGtPreventMaint(gtPreventMaintenance, req.isIsNew());
 
             }
             gtMaster.setCommRefNum(req.getCommRefNum());

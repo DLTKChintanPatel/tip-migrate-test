@@ -62,6 +62,7 @@ public class gtToolCriteriaDTO {
     private BigDecimal target;
     private String measurementReq;
     private String componentPartNumber;
+    private String toolNumbersRequired;
     private Long minimumNumberToolsRequired;
     private String units2;
     //added for create num results
@@ -486,6 +487,14 @@ public class gtToolCriteriaDTO {
 
     public void setFindingCode(String findingCode) {
         this.findingCode = findingCode;
+    }
+
+    public String getToolNumbersRequired() {
+        return toolNumbersRequired;
+    }
+
+    public void setToolNumbersRequired(String toolNumbersRequired) {
+        this.toolNumbersRequired = toolNumbersRequired;
     }
     
     
