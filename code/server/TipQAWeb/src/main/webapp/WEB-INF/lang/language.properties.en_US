@@ -9656,3 +9656,6 @@ OVEN_AUTOCLAVE = Oven/Autoclave
 EXPIRATION_DATE = Expiration Date
 SCAN_BARCODE_OR_ENTER_INVENTORY_ITEM_NUMBER = Scan Barcode or Enter Inventory Item Number
 WORK_ORDER_ALLOCATIONS = Work Order Allocations
+THE_INVENTORY_ITEMS_INVENTORY_STATUS_1_IS_SET_TO_PREVENT_CHECKIN = The Inventory Item's Inventory Status (%1%) is set to Prevent Check-In
+INVENTORY_IN_TRANSACTION = Inventory In Transaction
+SPLIT_ITEM = Split Item

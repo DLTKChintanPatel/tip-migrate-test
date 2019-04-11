@@ -92,6 +92,9 @@
         <property name="locationCode" type="string">
             <column name="LOCATION_CODE" length="60"/>
         </property>
+        <property name="RStatus" type="string">
+            <column name="R_STATUS" length="1"/>
+        </property>
     </class>
 </hibernate-mapping>
 

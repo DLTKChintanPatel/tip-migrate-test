@@ -1,10 +1,11 @@
-// LINT_TAG B7D2DD8D4369962607FFC132E12802A5BA7B52746CE27CCF2D0B111069E67C6A
+// LINT_TAG 3B6BA1F8642E5173A93BE4071B25566EA3266A7C358F6CAB9D650F283206856F
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.ImSetup;
 import com.tiptech.tipqadatamodel.domain.TCMInventoryStatus;
 import com.tiptech.tipqadatamodel.domain.TCMWORelation;
 import com.tiptech.tipqadatamodel.domain.TcmPwadmin;
+import com.tiptech.tipqadatamodel.domain.TcmTransaction;
 import com.tiptech.tipqadatamodel.dto.IMInventoryTransactionRecordDTO;
 import com.tiptech.tipqadatamodel.dto.TCMInventoryRecordDTO;
 import org.apache.logging.log4j.LogManager;
@@ -170,7 +171,7 @@ public class TemperatureControlledMaterialDAO extends BaseDAO {
         }
         sql.append("        AND TCM_INV_STAT.IN_ACTIVE = '0'  ");
         sql.append("        AND TCM_INV_STAT.R_STATUS = '1'  ");
-        sql.append("        AND TCM_INV_STAT.STATUS = 'INV'  "); // TODO: re-check
+        sql.append("        AND TCM_INV_STAT.STATUS = 'IN'  "); // TODO: re-check
         
         Session session = sessionFactory.getCurrentSession();
         NativeQuery query = session.createNativeQuery(sql.toString());
@@ -189,6 +190,15 @@ public class TemperatureControlledMaterialDAO extends BaseDAO {
         conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", buList));
         conditions.add(new QueryCondition(ConditionType.EQ, "title", inventoryStatus));
         return querySingle(TCMInventoryStatus.class, conditions);
+    }
+    
+    public TcmTransaction getTcmOutTransactionRecordByInvetoryNumber(String inventoryItemNumber, List<String> buList) {
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", buList));
+        conditions.add(new QueryCondition(ConditionType.EQ, "inventoryItemNumber", inventoryItemNumber));
+        conditions.add(new QueryCondition(ConditionType.EQ, "RStatus", "A"));
+        conditions.add(new QueryCondition(ConditionType.EQ, "statusType", "OUT"));
+        return querySingle(TcmTransaction.class, conditions); // there will be only one active transaction out record for an inventory item number
     }
     
     public List<TCMInventoryRecordDTO> getInventoryItemNumberRecords(String inventoryItemNumber, List<String> buList, List<String> withParentBuList) {
