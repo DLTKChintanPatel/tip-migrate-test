@@ -1,4 +1,4 @@
-// LINT_TAG F3D5B6FBA183A52602D3A55383766C242682DA42346444DCA07882DE524EFE9E
+// LINT_TAG 1A9B44724E4BF0FD0870FEB61154622B7690D162BE13E58F42A5B01E3C6D5F4D
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -13,6 +13,7 @@ class GtProcessController extends ComponentController {
         this.name = "gtProcess";
         this.dataService = dataService;
         this.domain = gtprocessdomain;
+        this.segmentScope = $scope;
         this.gtProcessService = gtprocessservice;
         this.$stateParams = $stateParams;
         this.timeout = $timeout;
@@ -93,8 +94,8 @@ class GtProcessController extends ComponentController {
                 this.enableDisablePmType();
             })
             angular.element('#initPmModal').modal('show');
-        }
-    }
+                }
+            }
 
     initOkClick() {
         let params = {
@@ -227,6 +228,75 @@ class GtProcessController extends ComponentController {
                     this.allPreventMaintenanceData = data.gtPreventMaintenanceList;
                 }
             })
+    }
+
+    createNewSegment() {
+        this.domain.createRecord();
+        this.domain.selectedGtProcessData.gtsn = 0;
+        this.domain.selectedGtProcessData.businessUnit = this.userData.businessUnit;
+        this.navigateToState('app.gtprocess.gtprocessident');
+    }
+
+    cancelData() {
+        if (this.domain.newRecord) {
+            if (this.domain.gtSelectRow) {
+                this.domain.saveCancel();
+                this.segmentScope.$broadcast('CANCEL_DATA');
+            } else {
+                this.domain.saveCancel();
+                this.navigateToState('app.gtprocess.gtprocesslist');
+            }
+        } else {
+            this.domain.saveCancel();
+            this.segmentScope.$broadcast('CANCEL_DATA');
+        }
+
+    }
+
+    triggerSave() {
+        this.segmentScope.$broadcast('SAVE_DATA');
+    }
+
+
+    saveGtProcessDataToDb() {
+        if (this.domain.newRecord || this.domain.recordEdited) {
+            let gtProcessParams = {};
+            gtProcessParams = angular.copy(this.domain.gtProcess);
+            gtProcessParams.isNew = this.domain.newRecord;
+            this.dataService.saveUpdateGtProcess(gtProcessParams).then(data => {
+                data = data.data;
+                if (data.message) {
+                    this.warningMessage = this.getVariMessage(data.message);
+                    angular.element('#gtWarn').modal('show');
+                } else {
+                    this.domain.toolCriteria = data.data.toolCriteria;
+                }
+            });
+        }
+    }
+
+    triggerDelete() {
+        this.warningMessage = this.vari[0].DELETE_RECORD_CONFIRM;
+        angular.element('#gtProcessWarningDelete').modal('show');
+    }
+
+        
+    deleteSegment() {
+
+        let params = {
+            businessUnit: this.userData.businessUnit,
+            toolNum: this.domain.currentSelectedRecord.toolNum,
+            isDeleting: true
+        }
+        this.dataService.saveUpdateGtProcess(params).then(data => {
+            data = data.data;
+            if (data.message) {
+                this.warningMessage = this.getVariMessage(data.message);
+                angular.element('#gtWarn').modal('show');
+            } else {
+                this.domain.toolCriteria = data.data.toolCriteria;
+            }
+        });
     }
 
     navigateToState(stateName, params, reloadPage) {
