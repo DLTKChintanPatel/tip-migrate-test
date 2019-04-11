@@ -1,4 +1,4 @@
-// LINT_TAG D455B0378107C64AFC58F170FABDD99ACF417F707FE888822BF419499520CA08
+// LINT_TAG E0F0BD92CC2BB84AE85936BEEA603964A7B8CD72B1EDB745E0ADCBCF023E5B31
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1097,6 +1097,11 @@ public class GtMasterDAO extends BaseDAO {
             sql.append("         WHERE  TOOL_NUM = GT_MASTER.TOOL_NUM ");
             sql.append("                AND PM_TYPE = 'Interval' ");
             sql.append("                AND BUSINESS_UNIT = :businessUnit ) AS INTERVAL_COUNT, ");
+            sql.append("        (SELECT Count(*) ");
+            sql.append("         FROM   GT_PREVENT_MAINTENANCE ");
+            sql.append("         WHERE  TOOL_NUM = GT_MASTER.TOOL_NUM ");
+            sql.append("                AND PM_TYPE = 'Uses' ");
+            sql.append("                AND BUSINESS_UNIT = :businessUnit ) AS USES_COUNT, ");
             sql.append("        GT_MASTER.BUSINESS_UNIT ");
             sql.append(" FROM   GT_MASTER ");
             sql.append("        LEFT JOIN GT_VEND_USE ");
