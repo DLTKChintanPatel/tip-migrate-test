@@ -5,6 +5,7 @@ import com.tiptech.tipqadatamodel.dao.GWorkOrdersWithPartDescription;
 import com.tiptech.tipqadatamodel.dao.TCMWORelationDAO;
 import com.tiptech.tipqadatamodel.domain.GWorkOrders;
 import com.tiptech.tipqadatamodel.domain.TCMWORelation;
+import com.tiptech.tipqadatamodel.dto.MaterialInfoResponseDTO;
 import com.tiptech.tipqadatamodel.dto.TCMWOPatchRequestDTO;
 import com.tiptech.tipqadatamodel.dto.TCMWORelationChildDTO;
 import com.tiptech.tipqadatamodel.dto.TCMWORelationDTO;
@@ -17,9 +18,11 @@ import org.hibernate.Session;
 import org.hibernate.SessionFactory;
 import org.hibernate.Transaction;
 import org.hibernate.exception.ConstraintViolationException;
+import org.hibernate.query.NativeQuery;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
 import java.util.stream.Collectors;
@@ -201,5 +204,49 @@ public class TCMWORelationsService {
     private TCMWORelation deactivateRelation(TCMWORelation c) {
         c.setActive(false);
         return c;
+    }
+
+    public List<MaterialInfoResponseDTO> getMaterialInfo(String parentWorkOrder, boolean active) {
+        StringBuilder builder = new StringBuilder(1024);
+
+        builder.append("SELECT TCM_WO_RELATION.P_NAME, ");
+        builder.append("(SELECT G_WORK_ORDERS.PART_NUMBER FROM G_WORK_ORDERS WHERE WORK_ORDER = P_NAME) P_PART, ");
+        builder.append("TCM_WO_RELATION.C_NAME, ");
+        builder.append("TCM_WO_RELATION.PART_NUMBER, ");
+        builder.append("TCM_WO_RELATION.DESCRIPTION, ");
+        builder.append("RI_PO_LINE_ITEM.SUPPLIER, ");
+        builder.append("TCM_INVENTORY.INVENTORY_ITEM_NUMBER, ");
+        builder.append("TCM_INVENTORY.SHELF_LIFE_EXPIRATION_DATE, ");
+        builder.append("TCM_INVENTORY.REMAINING_ROOM_MINUTES, ");
+        builder.append("TCM_INVENTORY.PRE_RELEASE_NUMBER, ");
+        builder.append("TCM_INV_STAT.AUTHOR ");
+        builder.append("FROM IM_MATERIAL_ALLOCATION ");
+        builder.append("JOIN TCM_INVENTORY ON IM_MATERIAL_ALLOCATION.INVENTORY_ITEM_NUMBER = TCM_INVENTORY.INVENTORY_ITEM_NUMBER AND ");
+        builder.append("IM_MATERIAL_ALLOCATION.BUSINESS_UNIT = TCM_INVENTORY.BUSINESS_UNIT ");
+        builder.append("JOIN TCM_INV_STAT ON TCM_INV_STAT.INVENTORY_STATUS = TCM_INVENTORY.INVENTORY_STATUS AND ");
+        builder.append("TCM_INV_STAT.BUSINESS_UNIT = IM_MATERIAL_ALLOCATION.BUSINESS_UNIT ");
+        builder.append("JOIN RI_PO_LINE_ITEM ON RI_PO_LINE_ITEM.PO_NUMBER = TCM_INVENTORY.PO_NUMBER AND ");
+        builder.append("RI_PO_LINE_ITEM.PO_LINE = TCM_INVENTORY.PO_LINE ");
+        builder.append("JOIN G_ITEM_MASTER ON RI_PO_LINE_ITEM.PART_NUMBER = G_ITEM_MASTER.PART_NUMBER AND ");
+        builder.append("RI_PO_LINE_ITEM.BUSINESS_UNIT = IM_MATERIAL_ALLOCATION.BUSINESS_UNIT ");
+        builder.append("JOIN G_ITEM_MASTER_EXT ON G_ITEM_MASTER_EXT.PART_NUMBER = G_ITEM_MASTER.PART_NUMBER AND ");
+        builder.append("G_ITEM_MASTER_EXT.BUSINESS_UNIT = IM_MATERIAL_ALLOCATION.BUSINESS_UNIT ");
+        builder.append("RIGHT JOIN TCM_WO_RELATION ON TCM_WO_RELATION.C_NAME = IM_MATERIAL_ALLOCATION.WORK_ORDER AND ");
+        builder.append("TCM_WO_RELATION.BUSINESS_UNIT = IM_MATERIAL_ALLOCATION.BUSINESS_UNIT ");
+        builder.append("WHERE TCM_WO_RELATION.P_NAME = :workOrder AND TCM_WO_RELATION.R_STATUS = :rStatus");
+
+
+        Session session = factory.getCurrentSession();
+        NativeQuery query = session.createNativeQuery(builder.toString());
+        query.setParameter("workOrder", parentWorkOrder);
+        query.setParameter("rStatus", String.valueOf(active ? 1 : 0));
+
+
+        List<MaterialInfoResponseDTO> results = new ArrayList<>();
+        for (Object item : query.getResultList()) {
+            Object[] raw = (Object[]) item;
+            results.add(new MaterialInfoResponseDTO(raw));
+        }
+        return results;
     }
 }
