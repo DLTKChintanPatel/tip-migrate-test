@@ -1,4 +1,4 @@
-// LINT_TAG 3B6BA1F8642E5173A93BE4071B25566EA3266A7C358F6CAB9D650F283206856F
+// LINT_TAG 5132E2AE8FEC4D2391889FB42D742A9D7E2832BC5755EAA96634EEED2D7BBC96
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.ImSetup;
@@ -118,7 +118,7 @@ public class TemperatureControlledMaterialDAO extends BaseDAO {
         return result;
     }
     
-    public List<IMInventoryTransactionRecordDTO> getInventoryRecordForTransactionOutWorkOrder(String workOrder, List<String> buList, List<String> withParentBuList, TcmPwadmin pwadmin) {
+    public List<IMInventoryTransactionRecordDTO> getInventoryRecordForTransactionOutWorkOrder(String workOrder, List<String> buList, List<String> withParentBuList, TcmPwadmin pwadmin, String statusType) {
         List<String> workOrderList = getAllChildWorkOrderList(workOrder, withParentBuList);
         List<IMInventoryTransactionRecordDTO> response = new ArrayList<>();
         StringBuilder sql = new StringBuilder();
@@ -154,10 +154,10 @@ public class TemperatureControlledMaterialDAO extends BaseDAO {
         sql.append("                    AND RI_PO_LINE_ITEM.BUSINESS_UNIT  IN (:withParentBuList)  )  ");
         sql.append("        LEFT JOIN G_ITEM_MASTER_EXT  ");
         sql.append("               ON ( G_ITEM_MASTER_EXT.PART_NUMBER = G_ITEM_MASTER.PART_NUMBER  ");
-        sql.append("                    AND G_ITEM_MASTER_EXT.BUSINESS_UNIT  IN (:withParentBuList)   ");
+        sql.append("                    AND G_ITEM_MASTER_EXT.BUSINESS_UNIT  IN (:withParentBuList) )  ");
         sql.append("        LEFT JOIN TCM_WO_RELATION  ");
         sql.append("               ON ( TCM_WO_RELATION.C_NAME = IM_MATERIAL_ALLOCATION.WORK_ORDER  ");
-        sql.append("                    AND TCM_WO_RELATION.BUSINESS_UNIT  IN (:withParentBuList)   ");
+        sql.append("                    AND TCM_WO_RELATION.BUSINESS_UNIT  IN (:withParentBuList) )  ");
         sql.append(" WHERE  IM_MATERIAL_ALLOCATION.WORK_ORDER  IN (:workOrderList)   ");
         sql.append("        AND TCM_INVENTORY.BUSINESS_UNIT IN (:buList)  ");
         sql.append("        AND TCM_INVENTORY.R_STATUS = 'A'  ");
@@ -171,13 +171,17 @@ public class TemperatureControlledMaterialDAO extends BaseDAO {
         }
         sql.append("        AND TCM_INV_STAT.IN_ACTIVE = '0'  ");
         sql.append("        AND TCM_INV_STAT.R_STATUS = '1'  ");
-        sql.append("        AND TCM_INV_STAT.STATUS = 'IN'  "); // TODO: re-check
+        sql.append("        AND TCM_INV_STAT.STATUS = :statusType  "); // TODO: re-check
         
         Session session = sessionFactory.getCurrentSession();
         NativeQuery query = session.createNativeQuery(sql.toString());
-        query.setParameter("workOrderList", workOrderList);
+        query.setParameterList("workOrderList", workOrderList);
         query.setParameterList("buList", buList);
         query.setParameterList("withParentBuList", withParentBuList);
+        if(statusType == null) {
+            statusType = "OUT";
+        }
+        query.setParameter("statusType", statusType);
         List<Object[]> records = query.list();
         records.forEach((record) -> {
             response.add(new IMInventoryTransactionRecordDTO(record, true));

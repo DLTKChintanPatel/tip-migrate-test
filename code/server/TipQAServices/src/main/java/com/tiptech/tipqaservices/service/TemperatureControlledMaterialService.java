@@ -1,4 +1,4 @@
-// LINT_TAG 37B371A4280162229B75B79271DB43F492E907F704F1A94AC52EDFACB993770D
+// LINT_TAG 70C908D1F15ABA3A6DFEE6EA44FA991CA3EE19EF5B188B3430ED8052CC26CB49
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.SecurityDAO;
@@ -112,7 +112,7 @@ public class TemperatureControlledMaterialService {
             workOrder = workOrderDAO.getGWorkOrder(req.getWorkOrder(), withParentBuList);
             if(workOrder!= null) {
                 inventoryRecordList = temperatureControlledMaterialDAO.getInventoryRecordForTransactionOutWorkOrder(req.getWorkOrder(), 
-                        buList, withParentBuList, pwadmin);
+                        buList, withParentBuList, pwadmin, "IN");
             }
         } else {
             inventoryRecordList = temperatureControlledMaterialDAO.getInventoryRecordForTransactionOut(
