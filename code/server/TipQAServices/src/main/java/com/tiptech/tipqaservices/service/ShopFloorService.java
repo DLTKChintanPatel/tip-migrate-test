@@ -1,4 +1,4 @@
-// LINT_TAG 969A01F75A1DA19538B71B47ADD26EDE176A91650520B18C3DCA77D0B8369E4D
+// LINT_TAG CA32207BF8491D30C5EF576DE6C7C08860995CF13AF6941FD7B4D921C9777A85
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1721,8 +1721,9 @@ public class ShopFloorService {
                 }
             }
         }
-        if(success && "C".equals(request.getWorkOrderOperationStep().getOperationStatus())) {
-            this.doMrbUploadCreate(request.getWorkOrderOperationStep());
+        if(success && "N".equals(request.getCurrentWoOperationStep().getLaunchExternalType()) && ((request.isSerializedWorkOrder() && !request.getSerialNumbers().isEmpty()) || !request.isSerializedWorkOrder())) {
+            //Do this only for manufacturing operation
+            this.doMrbUploadCreate(request.getWorkOrderOperationStep(), request.getSerialNumbers());
         }
         if(allOperationsComplete){
             GBusinessUnit businessUnitObj = businessUnitDAO.getGBusinessUnit(request.getWorkOrderOperationStep().getBusinessUnit());
@@ -1743,16 +1744,16 @@ public class ShopFloorService {
         return response;
     }
 
-    public void doMrbUploadCreate( UpdateWorkOrderOperationStepsRequestDTO request ) throws Exception {
+    public void doMrbUploadCreate( UpdateWorkOrderOperationStepsRequestDTO request, List<String> serialNums ) throws Exception {
         if (isNull(request)) {
             return;
         }
 //        if ("T".equals(ncTypeHist.getActivateOutboundWorkflow())) {
-            doMrbUpload(request);
+            doMrbUpload(request, serialNums);
 //        }
     }
     
-    public void doMrbUpload(UpdateWorkOrderOperationStepsRequestDTO request) throws Exception {
+    public void doMrbUpload(UpdateWorkOrderOperationStepsRequestDTO request, List<String> serialNums) throws Exception {
         GBusinessUnit gBusinessUnit = businessUnitDAO.getGBusinessUnit(request.getBusinessUnit());
 
         if (isNull(gBusinessUnit)) {
@@ -1761,7 +1762,7 @@ public class ShopFloorService {
         String masterBusinessUnit = gBusinessUnit.getParentBu();
         boolean outboundActivated = (gBusinessUnit.getActivateOutboundMfg().equals("T") && !StringHelper.isNullorEmpty(request.getWorkOrder()));
         if (outboundActivated) {
-            shopFloorDAO.mrbUpload(request, masterBusinessUnit);
+            shopFloorDAO.mrbUpload(request, masterBusinessUnit, serialNums);
         }
     }
 

@@ -1,4 +1,4 @@
-// LINT_TAG 5493F086558A16BD144D813C50E27CF25A048B6F7F266A5FAF66B2168DF8104E
+// LINT_TAG 4EAC0E6F2B2CE5FAD595B1DE23DC5C114426A042BE3D9A37A6D8DC89F775B6A5
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -71,10 +71,10 @@ public class GSamplePlanDAO extends BaseDAO{
             }
         }
         if(!isNullorEmpty(appliesToRi)){
-            ca.add(Restrictions.eq("samplForRiTrace", planName));
+            ca.add(Restrictions.eq("samplForRiTrace", appliesToRi));
         }
         if(!isNullorEmpty(appliesToIp)){
-            ca.add(Restrictions.eq("samplForIpTrace", planName));
+            ca.add(Restrictions.eq("samplForIpTrace", appliesToIp));
         }
         List<GSamplePlans> repsonse = ca.list();
         return repsonse;

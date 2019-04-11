@@ -1,4 +1,4 @@
-// LINT_TAG BD754C45A54A3C78584FBE1CA8372FFA631A8D4E8D1FBCF97A3BA802E278174
+// LINT_TAG 324BCCF4E954D26A991EE3389EBD9066B34EA19A4395FA23419BE33FE36E84CC
 
 package com.tiptech.tipqadatamodel.dto;
 
@@ -9,6 +9,7 @@ package com.tiptech.tipqadatamodel.dto;
 public class GtProcessRequestDTO extends BaseRequestDTO{
     private Long gtsn;
     private String gtype;
+    private String status;
 
     public Long getGtsn() {
         return gtsn;
@@ -24,5 +25,13 @@ public class GtProcessRequestDTO extends BaseRequestDTO{
 
     public void setGtype(String gtype) {
         this.gtype = gtype;
+    }
+    
+    public String getStatus() {
+        return status;
+    }
+
+    public void setStatus(String status) {
+        this.status = status;
     }
 }
