@@ -496,7 +496,8 @@ public class TcmInventoryDAO extends BaseDAO{
     @Transactional
     public List<ViewTransactionDTO> getViewTransactionQueryList(QueryOptionsDTO qOptions, String rStatus, String businessUnit, List<String> businessUnitList) {
         StringBuilder sql = new StringBuilder(4096);
-        sql.append("SELECT TCM_TRANSACTION.LOT_CODE, ");
+        sql.append("SELECT TCM_TRANSACTION.TCM_TRANSACTION_PK, ");
+        sql.append("        TCM_TRANSACTION.LOT_CODE, ");
         sql.append("        TCM_TRANSACTION.CONTAINER, ");
         sql.append("        TCM_TRANSACTION.INVENTORY_STATUS, ");
         sql.append("        TCM_TRANSACTION.TOOL_NUM, ");
@@ -557,6 +558,7 @@ public class TcmInventoryDAO extends BaseDAO{
         }
         
         sql.append("        WHERE TCM_TRANSACTION.BUSINESS_UNIT = :businessUnit ");
+        sql.append("        AND TCM_TRANSACTION.R_STATUS = :rStatus ");
         
         for(String crit : qOptions.getCriteria()) {
             sql.append(crit);
@@ -567,7 +569,7 @@ public class TcmInventoryDAO extends BaseDAO{
         NativeQuery query = session.createNativeQuery(sql.toString());
         
         query.setParameter("businessUnit", businessUnit);
-        //query.setParameter("rStatus", rStatus);
+        query.setParameter("rStatus", rStatus);
         query.setParameterList("businessUnitList", businessUnitList);
         
         Map<String, List> vars = qOptions.getLists();
