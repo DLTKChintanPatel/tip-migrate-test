@@ -1536,7 +1536,8 @@ public class GtMasterDAO extends BaseDAO {
                 "       GT_CAL_RECORD.STARTED_BY       AS CAL_AUTHOR,\n" +
                 "       GT_CAL_RECORD.WHO_MODIFIED     AS CAL_WHO_MODIFIED,\n" +
                 "       GT_CAL_RECORD.DATE_MODIFIED    AS CAL_DATE_MODIFIED,\n" +
-                "       GT_MASTER.CAL_STATUS           AS PM_STATUS\n" +
+                "       GT_MASTER.CAL_STATUS           AS PM_STATUS, \n" +
+                "       GT_MASTER.TOOL_NUM           AS TOOL_NUM \n" +
                 "  FROM GT_MASTER \n" +
                 "       LEFT JOIN GT_CAL_RECORD\n" +
                 "           ON     (GT_MASTER.TOOL_NUM = GT_CAL_RECORD.TOOL_NUM)\n" +

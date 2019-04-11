@@ -9686,3 +9686,6 @@ SAMPLE_PLAN_TYPE = Sample Plan Type
 A_DUPLICATE_AQL_LOT_QUANTITY_CODE_COMBINATION_ALREADY_EXISTS_PLEASE_REENTER = A Duplicate AQL / Lot Quantity Code Combination already exists. Please Re-enter.
 PLEASE_ENTER_A_LOT_QUANTITY_CODE_BEFORE_CONTINUING = Please enter a Lot Quantity Code before continuing.
 PLEASE_ENTER_AN_AQL_BEFORE_CONTINUING = Please enter an AQL before continuing.
+STD_TOOL_OVERDUEW_OR_ASSET_STATUS_MARKED_PREVENT_USAGE = The following tools cannot be recorded as a Standard Tools as they are either overdue for calibration, or their Asset Status is marked as prevent usage (%1%)
+PLEASE_SELECT_A_ROW_TO_PERFORM_DELETE = Please select a row to perform delete operation.
+ENTER_VALID_SUPPLIER_THAT_IS_LIMITED_TO_TOOL_MFG = Please enter a valid Supplier that is limited to Tool Manufacturing only before continuing
