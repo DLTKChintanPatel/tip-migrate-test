@@ -17,6 +17,7 @@ class GtProcessController extends ComponentController {
         this.gtProcessService = gtprocessservice;
         this.$stateParams = $stateParams;
         this.timeout = $timeout;
+        this.$state = $state;
         this.vari = this.dataService.returnLanguage();
         this.userData = this.dataService.getUser().getUserData();
         $log.info("userData: ", this.userData);
@@ -259,19 +260,24 @@ class GtProcessController extends ComponentController {
 
 
     saveGtProcessDataToDb() {
-        if (this.domain.newRecord || this.domain.recordEdited) {
-            let gtProcessParams = {};
-            gtProcessParams = angular.copy(this.domain.gtProcess);
-            gtProcessParams.isNew = this.domain.newRecord;
-            this.dataService.saveUpdateGtProcess(gtProcessParams).then(data => {
-                data = data.data;
-                if (data.message) {
-                    this.warningMessage = this.getVariMessage(data.message);
-                    angular.element('#gtWarn').modal('show');
-                } else {
-                    this.domain.toolCriteria = data.data.toolCriteria;
-                }
-            });
+        if(this.$state.current.name.includes("gtprocess.gtprocesspmresults") || this.$state.current.name.includes("gtprocess.gtprocesscaliresults")){
+            this.segmentScope.$broadcast('SAVE_DATA_IN_RESULTS');
+        }
+        else{ 
+            if(this.domain.newRecord || this.domain.recordEdited) {
+                let gtProcessParams = {};
+                gtProcessParams = angular.copy(this.domain.gtProcess);
+                gtProcessParams.isNew = this.domain.newRecord;
+                this.dataService.saveUpdateGtProcess(gtProcessParams).then(data => {
+                    data = data.data;
+                    if (data.message) {
+                        this.warningMessage = this.getVariMessage(data.message);
+                        angular.element('#gtWarn').modal('show');
+                    } else {
+                        this.domain.toolCriteria = data.data.toolCriteria;
+                    }
+                });
+            }
         }
     }
 

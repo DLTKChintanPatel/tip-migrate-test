@@ -31,13 +31,13 @@
                 <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].STANDARD_TOOL_NUMBERS}}">{{vm.vari[0].STANDARD_TOOL_NUMBERS}}</legend>
                 <div class="row">
                     <div class="col-md-12">
-                        <button class="btn btn-md btn-default" ng-click="vm.openStdToolNumAuditTrail()" ng-disabled = "!vm.domain.gtSelectRow || !vm.domain.gtSelectRow.businessUnit">{{vm.vari[0].AUDIT_TRAIL}}</button>
-                        <button class="btn btn-md btn-default" ng-click="vm.openAssetNumberFindFormModalMutiple()">{{vm.vari[0].INSERT_MULTIPLE}}</button>
+                        <button class="btn btn-md btn-default" ng-click="vm.openStdToolNumAuditTrail()" ng-disabled = "vm.screenIsReadOnly() || !vm.domain.gtSelectRow.businessUnit">{{vm.vari[0].AUDIT_TRAIL}}</button>
+                        <button class="btn btn-md btn-default" ng-click="vm.openAssetNumberFindFormModalMutiple()" ng-disabled="vm.screenIsReadOnly()">{{vm.vari[0].INSERT_MULTIPLE}}</button>
                         <div class="pull-right">
-                            <button class="btn" ng-attr-title="{{vm.vari[0].NEW}}" ng-disabled="" ng-click="vm.addSingleToolRecord()">
+                            <button class="btn" ng-attr-title="{{vm.vari[0].NEW}}" ng-disabled="vm.screenIsReadOnly()" ng-click="vm.addSingleToolRecord()">
                                 <i class="glyphicon glyphicon-plus noMargin"></i>
                             </button>
-                            <button class="btn" ng-attr-title="{{vm.vari[0].DELETE}}" ng-disabled="" ng-click="vm.deleteTool()">
+                            <button class="btn" ng-attr-title="{{vm.vari[0].DELETE}}" ng-disabled="vm.screenIsReadOnly()" ng-click="vm.deleteTool()">
                                 <i class="glyphicon glyphicon-minus noMargin"></i>
                             </button>
                             <button class="btn" ng-attr-title="{{vm.vari[0].SAVE}}" ng-disabled="!vm.gridDataModified" ng-click="vm.saveToolGridData()">
@@ -65,17 +65,17 @@
     <div class="row margin-btn-rows">
         <div class="col-md-12">
             <label>{{ vm.vari[0].INSPECTORS_REMARKS }}</label>
-            <div id="inspRemarks" ng-change="vm.remarkChanged()" ng-model="vm.remarkText" class="form-control" style="height:83px" contenteditable="true"></div>
+            <div id="inspRemarks" ng-change="vm.remarkChanged()" ng-model="vm.remarkText" class="form-control" style="height:150px" contenteditable="true"></div>
             <attachmentbar class="dropdown" settings="vm.inspectorsRemarksSettings" save-parent="vm.inspectorsRemarksSaveEvent(attachmentGrp)"> </attachmentbar>
         </div>
     </div>
     <div class="row" style="margin-top:5px; margin-bottom:5px;">
         <div class="col-md-12">
-            <button type="button" class="btn btn-primary" ng-disabled="false" ng-click="vm.openStandardRemarks()"> {{vm.vari[0].STANDARD_REMARK}} </button>
+            <button type="button" class="btn btn-primary" ng-click="vm.openStandardRemarks()" ng-disabled="vm.screenIsReadOnly()"> {{vm.vari[0].STANDARD_REMARK}} </button>
             <!-- <button type="button" class="btn btn-primary" ng-click="" ng-if="vm.domain.gtSelectRow.inspStatus == 'C'"> {{vm.vari[0].PRINT_LABELS}} </button> -->
             <!-- <button type="button" class="btn btn-primary" ng-click="" ng-disabled="vm.domain.gtSelectRow.inspStatus != 'C' || vm.userData.gtData.gtPwadmin.allowPrintCert == 'F'"> {{vm.vari[0].PRINT_CERTIFICATE}} </button> -->
-            <button type="button" class="btn btn-primary" ng-disabled="false " ng-click=""> {{vm.vari[0].PM_COMPLETE}} </button>
-            <button type="button" class="btn btn-primary" ng-disabled="!vm.allowGenerateNc()" ng-click="vm.generateNc()"> {{vm.vari[0].GENERATE_NC}} </button>
+            <button type="button" class="btn btn-primary" ng-disabled="vm.screenIsReadOnly()" ng-click="vm.validateBeforeCompletion()"> {{vm.vari[0].PM_COMPLETE}} </button>
+            <button type="button" class="btn btn-primary" ng-disabled="!vm.allowGenerateNc() || vm.screenIsReadOnly()" ng-click="vm.generateNc()"> {{vm.vari[0].GENERATE_NC}} </button>
         </div>
     </div>
 </div>

@@ -6,9 +6,9 @@ class GtProcessPmResultsService {
         this.dataService = dataService;
     }
 
-    // getGtCalibrationRecord(request){
-    //     return this.dataService.getGtCalibrationRecord(request).then(result => result.data);
-    // }
+    getGtCalibrationRecord(request){
+        return this.dataService.getGtCalibrationRecord(request).then(result => result.data);
+    }
 
     getGtStdToolsUsed(request){
         return this.dataService.getGtStdToolsUsed(request).then(result => result.data);
@@ -28,6 +28,10 @@ class GtProcessPmResultsService {
 
     getGtPmSchedulingList(request){
         return this.dataService.getGtPmSchedulingList(request).then(result => result.data);
+    }
+
+    updateGtCalibResultRecord(request){
+        return this.dataService.updateGtCalibResultRecord(request).then(result => result.data);
     }
 
     static factory(dataService) {
