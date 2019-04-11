@@ -66,4 +66,42 @@
     </div>
 </div>
 
+<!-- Manage Row Modal -->
+<div class="modal" style="margin-top: 160px" id="gtToolCriteriaManageRows" tabindex="-1" role="dialog">
+    <div class="modal-dialog modal-sm" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+
+                <h4 class="modal-title text-center" ng-attr-title="{{vm.vari[0].MANAGE_ROWS_TO_RECORD }}"><div class="fixed-length">{{ vm.vari[0].MANAGE_ROWS_TO_RECORD }}</div> </h4>
+
+                <h4 class="modal-title text-center" ng-attr-title="{{vm.vari[0].VARIABLE_DATA }}"><div class="fixed-length">{{ vm.vari[0].VARIABLE_DATA }}</div></h4>
+
+            </div>
+            <div class="modal-body">
+                <div class="row" style="text-align:center">
+                    <div class="col-sm-12">
+                        <button type="button" class="btn btn-primary center-block" type="submit" ng-click="vm.addMeasurement()" data-dismiss="modal" ng-attr-title="{{vm.vari[0].ADD_ADDITIONAL_ROW }}"><div class="fixed-length" style="width: 140px;">{{ vm.vari[0].ADD_ADDITIONAL_ROW}}</div></button>
+                    </div>
+                </div>
+                </br>
+                <!-- GT Only has qty of one so this will never be valid -->
+                <!-- <div class="row">
+                    <div class="col-sm-12">
+                        <button type="button" class="btn btn-primary center-block" type="submit" ng-click="vm.addRemainingMeasureRows()" data-dismiss="modal" ng-attr-title="{{vm.vari[0].ADD_ALL_ADDITIONAL }}"><div class="fixed-length" style="width: 140px;">{{ vm.vari[0].ADD_ALL_ADDITIONAL }}</div></button>
+                    </div>
+                </div> -->
+                </br>
+                <div class="row" style="text-align:center">
+                    <div class="col-sm-12">
+                        <button type="button" class="btn btn-primary center-block" type="submit" ng-click="vm.deleteMeasurement()" data-dismiss="modal" ng-attr-title="{{vm.vari[0].REMOVE_ADDED_ROW }}"><div class="fixed-length" style="width: 140px;">{{ vm.vari[0].REMOVE_ADDED_ROW }}</div></button>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-primary center-block" data-dismiss="modal" ng-attr-title="{{vm.vari[0].CANCEL }}"><div class="fixed-length" style="width: 60px;">{{ vm.vari[0].CANCEL }}</div></button>
+            </div>
+        </div>
+    </div>
+</div>
+
 <tipmemotextfindform lang='vm.vari[0]' pagescope='vm'></tipmemotextfindform>
