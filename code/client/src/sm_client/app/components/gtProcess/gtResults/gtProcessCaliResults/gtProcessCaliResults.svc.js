@@ -18,6 +18,14 @@ class GtProcessCaliResultsService {
         return this.dataService.getGtStdToolsUsedHistoryList(request).then(result => result.data);
     }
 
+    getMemoText(request) {
+        return this.dataService.getMemo(request).then(result => result.data);
+    }
+
+    saveUpdateDeleteCalibStdTools(request){
+        return this.dataService.saveUpdateDeleteCalibStdTools(request).then(result => result.data);
+    }
+
     static factory(dataService) {
         return new GtProcessCaliResultsService(dataService);
     }

@@ -156,6 +156,8 @@ class Enums {
         
         this.GT_STD_TOOL_NUM_CONTAINER = "stdToolNumGridContainer";
         this.GT_STD_TOOL_NUM_GENERIC_NAME = "stdToolNumGenericName";
+        this.MAINT_SCHEDULING_CONTAINER = "maintSchedulingContainer";
+        this.MAINT_SCHEDULING_GENERIC_NAME = "maintSchedulingGenericName";
 
         //SN
         this.SN_RANGE_GRID_CONTAINER = 'snRangeGridContainer';

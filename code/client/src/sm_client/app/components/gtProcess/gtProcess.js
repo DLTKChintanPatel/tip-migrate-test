@@ -17,6 +17,8 @@ import gtProcessIdent from './gtProcessIdent/gtProcessIdent';
 import gtProcessToolCriteria from './gtProcessToolCriteria/gtProcessToolCriteria';
 import gtProcessPmResult from './gtProcessPmResult/gtProcessPmResult';
 import GtProcessCaliResults from './gtResults/gtProcessCaliResults/gtProcessCaliResults';
+import GtProcessPmResults from './gtResults/gtProcessPmResults/gtProcessPmResults';
+
 // import RINonTraceableResult from './receivingInspectionResult/nonTraceableResult/nonTraceableResult';
 //'warehousefindform',
 let gtProcessModule = angular.module( 'app.gtprocess', [
@@ -25,7 +27,8 @@ let gtProcessModule = angular.module( 'app.gtprocess', [
     gtProcessIdent.name,
     gtProcessToolCriteria.name,
     gtProcessPmResult.name,
-    GtProcessCaliResults.name
+    GtProcessCaliResults.name,
+    GtProcessPmResults.name
 ] )
     .config( ( $stateProvider, $urlRouterProvider )=>{
         $urlRouterProvider.otherwise( '/' );
