@@ -1,4 +1,4 @@
-// LINT_TAG C48AE8CFCBD5966A131511CDB2948E73057976D44AD71D3A941AAFF18FDF93B6
+// LINT_TAG 5AF2B6144A2DDA5BB18339261F6602D98BD42761BB25DBDF4CFF876FE40B098E
 'use strict';
 import $log from 'hlog';
 import RiMaintenanceController from '../riMaintenance.controller'
@@ -2161,12 +2161,12 @@ class RiMaintenanceIdentificationController extends RiMaintenanceController {
 
     supplierDrillDownOpen() {
         // TODO: replace UNKNOWN with the correct value
-        this.showInfoDrilldownFrom(this.domain.modifiedRiIdentRec.riRecord.supplier, this.vari[0].SUPPLIER, this.enums.INFO_DRILLDOWN_TYPE.UNKNOWN);
+        this.showInfoDrilldownFrom(this.domain.modifiedRiIdentRec.riRecord.supplier, this.vari[0].SUPPLIER, this.enums.INFO_DRILLDOWN_TYPE.SUPPLIER);
     }
 
     commRefNumDrillDownOpen() {
         // TODO: replace UNKNOWN with the correct value
-        this.showInfoDrilldownFrom(this.domain.modifiedRiIdentRec.riRecord.commRefNum, this.vari[0].COMMODITY_CODE, this.enums.INFO_DRILLDOWN_TYPE.UNKNOWN);
+        this.showInfoDrilldownFrom(this.domain.modifiedRiIdentRec.riRecord.commRefNum, this.vari[0].COMMODITY_CODE, this.enums.INFO_DRILLDOWN_TYPE.COMMODITY);
     }
 
     startedByDrillDownOpen() {
@@ -2179,12 +2179,12 @@ class RiMaintenanceIdentificationController extends RiMaintenanceController {
 
     manufacturerDrillDownOpen() {
         // TODO: replace UNKNOWN with the correct value
-        this.showInfoDrilldownFrom(this.domain.modifiedRiIdentRec.riRecord.manufacturer, this.vari[0].MANUFACTURER, this.enums.INFO_DRILLDOWN_TYPE.UNKNOWN);
+        this.showInfoDrilldownFrom(this.domain.modifiedRiIdentRec.riRecord.manufacturer, this.vari[0].MANUFACTURER, this.enums.INFO_DRILLDOWN_TYPE.MANUFACTURER);
     }
 
     customerNumberDrillDownOpen() {
         // TODO: replace UNKNOWN with the correct value
-        this.showInfoDrilldownFrom(this.domain.modifiedRiIdentRec.riRecord.customerNumber, this.vari[0].CUSTOMER, this.enums.INFO_DRILLDOWN_TYPE.UNKNOWN);
+        this.showInfoDrilldownFrom(this.domain.modifiedRiIdentRec.riRecord.customerNumber, this.vari[0].CUSTOMER, this.enums.INFO_DRILLDOWN_TYPE.CUSTOMER);
     }
 
     showInfoDrilldownFrom(fieldData, caption, type) {

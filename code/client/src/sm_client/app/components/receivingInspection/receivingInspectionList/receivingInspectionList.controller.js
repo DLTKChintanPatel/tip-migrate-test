@@ -1,4 +1,4 @@
-// LINT_TAG A21C28F20C050411F8D9D0CD179636CDE5E4ED3F79D89DFFF206D54508947EC2
+// LINT_TAG F3BE8EA4AFC7320E8B21185C25E991551A82B30ECF9F5B0EAD408AE9C998512C
 'use strict';
 import $log from 'hlog';
 import ReceivingInspectionController from '../receivingInspection.controller'
@@ -80,7 +80,7 @@ class ReceivingInspectionListController extends ReceivingInspectionController {
                     store: self.domain.receivingInspectionListData,
                     paginate: false
                 });
-                if ( self.domain.receivingInspectionListData.length > 0 ) {
+                if ( self.domain.receivingInspectionListData && self.domain.receivingInspectionListData.length > 0 ) {
                     self.domain.currentSelectedRI = null;
                     self.domain.currentRIIndex = 0;
                 }
@@ -118,7 +118,7 @@ class ReceivingInspectionListController extends ReceivingInspectionController {
             superOnContentReady(e);
             let dataGrid = getGridInstance(self.receivingInspectionGridContainer);
 
-            if (self.domain.receivingInspectionListData.length > 0) {
+            if (self.domain.receivingInspectionListData && self.domain.receivingInspectionListData.length > 0) {
                 let filter = dataGrid.getCombinedFilter();
                 $log.info('filter', filter);
                 let sortOptions = dataGrid.getDataSource().sort();

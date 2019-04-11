@@ -1,4 +1,4 @@
-// LINT_TAG 9CB11353BA8DBF50D7A22E71B5AD5309AFC1EAD2303442E08F45EF0BE8384F99
+// LINT_TAG 65BA586D094A2F10AEA1E807F378AF693EF73734D7ADEDD0817B404C6ADC5416
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -191,7 +191,7 @@ export function openSupplierFindForm(pageScope, params){
     parentScope = pageScope;
     currentScope.findForm.mfgOnly = undefined;
     currentScope.mfgReadOnly = false;
-    if(params.mfgOnly){
+    if(params && params.mfgOnly){
         currentScope.findForm.mfgOnly = true;
         currentScope.mfgReadOnly = true;
     }

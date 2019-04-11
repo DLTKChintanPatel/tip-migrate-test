@@ -1,0 +1,648 @@
+// LINT_TAG 3D41FF3D06FB7651B9B30B569F426E18FD434CB8BC023834E74136C9763481B4
+'use strict';
+import $log from 'hlog';
+import ComponentController from '../../components.controller';
+import { openSupplierFindForm } from '../../common/supplierFindForm/supplierFindForm.controller';
+import { openPoNumberFindForm } from '../../common/poNumberFindForm/poNumberFindForm.controller';
+import { openManufacturerFindForm } from '../../common/manufacturerFindForm/manufacturerFindForm.controller';
+
+let parentScope;
+let childScope;
+class SourceCreateController extends ComponentController{
+    constructor(dataService, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService){
+        super("sourcecreate", dataService, $state, $q, $scope);
+        childScope = this;
+        this.dataService = dataService;
+        this.messageDialogBoxService = messageDialogBoxService;
+        this.userData = this.dataService.getUser().getUserData();
+        this.siscope = $scope;
+        this.Scope = $scope.vm;
+        this.vari = this.dataService.returnLanguage();
+        this.getPwadmin(); 
+        this.riSetupData();
+        this.state = $state;
+        this.internalUser = (this.userData.restrictSupplier == null ? true : false);
+        if (!this.vari){
+            this.initLanguage($timeout);
+        }
+        this.defaultContacts = [];
+        this.poNumber = null;
+        this.poLineNumber = null;
+        this.siPoPartNumber = null;
+        this.internalContact = null;
+        this.disPartTraceBySerialNumber = false;
+        this.siScheduleDate = null;
+        this.minusQty = false;
+        this.InspQtyError = false;
+        this.inspQty = null;
+        this.siPoPartRevision = null;
+        this.releaseNum = 0;
+        this.createFlag = false;
+        this.deleteFlag = false;
+        this.saveFlag = false;
+        this.cancelFlag = false;
+        this.createHide = false;
+        this.deleteHide = false;
+        this.saveHide = false;
+        this.cancelHide = false;
+        this.poResolve = null;
+        this.poReject = null;
+        let self = this;
+        $scope.$on('UPDATE_LANG',function(event,arg){
+            self.vari = self.dataService.returnLanguage();
+        });      
+    }
+    
+    riSetupData() {
+        let params = {
+            businessUnit: this.userData.businessUnit
+        }
+        this.dataService.getSIConfig(params).then(result => {
+            $log.info('Received: ', result.data);
+            if (result.data.message) {
+                this.$state.go('error', { data: this.getVariMessage(result.data.message) });
+            } else {
+                this.siConfigData = result.data.riSetup;
+                this.canCreateSiSetup = this.siConfigData.activateSrcInsp == 'T';
+            }
+        });
+    }
+
+
+    getPwadmin(){
+        let params = {
+            loginId: this.userData.loginId,
+            businessUnit: this.userData.businessUnit
+        }
+
+        this.dataService.getSiPwAdmin(params).then(data => {
+            $log.info('get pwadmin: ', data.data);
+            if (data.data.message) {
+                this.$state.go('error', { data: this.getVariMessage(data.data.message) });
+            } else {
+                this.riPwadmin = data.data.riPwAdmin;
+                this.psPwadmin = data.data.psPwAdmin;
+                this.canCreateSiModule = this.psPwadmin.allowCreateSi == 'T';
+            }
+        });
+    }
+
+    createSI(riRecord) {
+        this.supplierLength = this.userData.suppliers.length;
+        if (this.supplierLength == 1) {
+            //Auto select supplier if there is only one in list
+            this.supplier = this.userData.suppliers[0];
+            //Disable the supplier select field if businessunit is not manage by sitecode
+            if(this.userData.businessUnitObj.activateSupplierBySiteCode == 'F'){
+                this.disableSupplierField = true;
+            }else{
+                this.updateSiteCode();
+            }
+        }else{
+            //Auto select default supplier and site code if there is multiple available in list
+            this.supplier = this.userData.restrictSupplier;
+            this.siteCode  = this.userData.restrictSupplierSite;
+            this.updateSiteCode();
+        }
+        this.poNumberValidate = this.siConfigData.poNumberValidate;
+        if (this.siConfigData.lockPoFld == 'T') {
+            this.siPoLock = true;
+        } else {
+            this.siPoLock = false;
+        }
+        if (this.siConfigData.reqPoLineNumSi == 'T') {
+            this.reqPoLineSI = true;
+        } else {
+            this.reqPoLineSI = false;
+        }
+        if (this.siConfigData.lockPoLineFld == "T") {
+            this.siPoLineLock = true;
+        } else {
+            this.siPoLineLock = false;
+        }
+        if (this.siConfigData.appliesToSiPoNumber == 'T') {
+            this.appliesToSiPoNumber = true;
+        } else {
+            this.appliesToSiPoNumber = false;
+        }
+        if (this.siConfigData.allowModPartRev == "T") {
+            this.editPartRev = true;
+        } else {
+            this.editPartRev = false;
+        }
+        if (this.supplier && this.siConfigData.autofillManWSup == "T") {
+            this.siPomfgPartNumber = this.supplier;
+        } else {
+            this.siPomfgPartNumber = "";
+        }
+        if (this.siConfigData.appliesToSiMan == "F") {
+            this.disManDropDown = true;
+        }
+        this.internalContact = this.userData.loginId;
+
+        $log.info('RESULTS: ', this.siConfigData);
+        angular.element('#siCreate').modal('show');
+    }
+
+    openNcSupplierFindForm() {
+        angular.element('#supplierQuery').modal('show');
+        openSupplierFindForm(this, this.supplier);
+    }
+
+    queryManufacturer() {
+        angular.element('#manufacturerQuery').modal('show');
+        openManufacturerFindForm(this);
+    }
+
+    manufacturerFindFormGridClickOK(rows) {
+        this.siPomfgPartNumber = this.singleValueFromArray(rows, 'manufacturer');
+        angular.element('#manufacturerQuery').modal('hide');
+    }
+
+    singleValueFromArray(array, field) {
+        return array && array.length > 0 && array[0][field] != undefined && array[0][field] != null ? array[0][field] : "";
+    }
+
+    getDefaultContacts() {
+        this.invalidSiteCode = false;
+        let params = {
+            "supplier": this.supplier,
+            "siteCode": this.siteCode,
+            "businessUnit": this.userData.businessUnit
+        }
+        this.dataService.getSupplierDefaultContacts(params).then(data => {
+            if (data.data.message) {
+                //
+            } else {
+                if (data.data.contactList.length > 0) {
+                    this.defaultContacts[0] = data.data.contactList[0];
+                    if (data.data.contactList[1]) {
+                        this.defaultContacts[1] = data.data.contactList[1];
+                    }
+                }
+            }
+        });
+    }
+
+    populateFields() {
+        if (!this.siPoLineLock && this.poNumber != null && this.poLineNumber != null) {
+            this.populateData();
+        } else if (this.siPoLineLock && this.poNumber != null) {
+            this.populateData();
+        }
+
+    }
+
+    populateData() {
+        this.poLineReq = this.siConfigData.reqPoLineNumSi;
+        let requestData = {
+            poNumber: angular.uppercase(this.poNumber),
+            poLineNumber: this.poLineNumber,
+            releaseNum: this.releaseNum,
+            reqPoLineNumSi: this.poLineReq
+        }
+        this.siPoRecord = this.getSIRecordData(requestData)
+            .then(data => {
+                $log.info('Received: ', data);
+                this.disableSupplierField = false;
+                if (data.message) {
+                    this.invalidPO = true;
+                    this.invalidPOLine = true;
+                    this.invalidInput = true;
+                    this.siPoPartNumber = null;
+                    this.siScheduleDate = null;
+                    this.siPoPartRevision = null;
+                    this.internalContact = null;
+                    this.siPartTraceBySerialNumber = null;
+                } else {
+                    this.siPoRecord = data.siRecord;
+                    this.siPartRecord = data.siPartRecord;
+                    this.setSerialization();               
+                    this.siPoPartNumber = this.siPoRecord.partNumber;
+                    this.shipmentList = data.shipmentList;
+                    this.createdQty = data.createdQty;
+                    this.siScheduleDate = this.siScheduleDate? this.siScheduleDate : this.siPoRecord.scheduleDate;
+                    this.formatDate();
+                    if (this.siPoRecord.partRevision) {
+                        this.siPoPartRevision = this.siPoRecord.partRevision;
+                    } else {
+                        this.siPoPartRevision = this.siConfigData.substPartRev;
+                    }
+
+                    this.internalContact = this.userData.loginId;
+                    this.invalidInput = false;
+                    this.invalidPO = false;
+                    this.invalidPOLine = false;
+                    this.countAvailableQty();
+                    //Auto populate supplier and sitecode associated to po line and disable the input field.
+                    this.supplier = this.siPoRecord.supplier;
+                    this.siteCode = this.siPoRecord.siteCode;
+                    this.updateSiteCode();
+                    if(this.supplier){
+                        this.disableSupplierField = true;
+                    }
+                }
+                $log.info('RESULTS: ', this.siPoRecord, this.siPartRecord, this.vendorDetail);
+            });
+
+    }
+    
+    validateSupplier(params){
+        return this.dataService.getSupplierName(params).then(result => result.data);
+    }
+
+    getSIRecordData(requestData){
+        let userData = this.dataService.getUser().getUserData();
+        let request = {
+            "supplier": requestData.supplier,
+            "businessUnit": userData.businessUnit,
+            "masterBusinessUnit": userData.masterBusinessUnit,
+            "poNumber": requestData.poNumber,
+            "poLine": requestData.poLineNumber,
+            "releaseNum": requestData.releaseNum,
+            "siteCode": requestData.siteCode,
+            "reqPoLineNumSi": requestData.reqPoLineNumSi
+        }
+        
+        return this.dataService.getSIRecord(request).then(result => result.data);
+    }
+
+    /** Convert all string date into javascript object to display in UI*/
+    formatDate() {
+        this.siScheduleDate = this.siScheduleDate ? this.frmtDateToDate(this.siScheduleDate) : null;
+    }
+
+    setSerialization() {
+        if(this.siPartRecord.traceBySerialNumber == "T"){
+        switch (this.siConfigData.invokeTraceControl.toUpperCase()) {
+            case "M":
+                this.siPartTraceBySerialNumber = this.siPartRecord.traceBySerialNumber;
+                this.disPartTraceBySerialNumber = false;
+                break;
+            case "P":
+                this.siPartTraceBySerialNumber = "T";
+                this.disPartTraceBySerialNumber = true;
+                break;
+            }
+        }
+    }
+
+    countAvailableQty() {
+        this.countPOQty();
+        this.InspQtyError = false;
+        this.minusQty = false;
+        this.zeroQty = false;
+        this.inspectionQty = this.shipmentQty;
+        this.availableQty = this.inspectionQty - this.createdQty;
+
+        if (!this.inspQty) {
+            this.inspQty = this.availableQty;
+        }
+    }
+
+    validateInspQty(inspQty) {
+        this.invalidInput = false;
+        this.countAvailableQty();
+        if (this.availableQty <= 0) {
+            this.zeroQty = true;
+            this.inspQty = 0;
+            this.invalidInput = true;
+        } else if (inspQty > this.availableQty) {
+            this.InspQtyError = true;
+            this.invalidInput = true;
+        } else if (inspQty < 0) {
+            this.minusQty = true;
+            this.invalidInput = true;
+        }
+    }
+
+    countPOQty() {
+        let poQty = [];
+        if ( this.shipmentList ) {
+            for (let i = 0; i < this.shipmentList.length; i++) {
+                poQty.push(this.shipmentList[i].shipmentQty);
+            }
+        }
+        let shipmentQty = 0;
+        for (let j = 0; j < poQty.length; j++) {
+            shipmentQty = shipmentQty + poQty[j];
+        }
+        this.shipmentQty = shipmentQty;
+    }
+
+    populateInternalContact() {
+        this.internalContact = this.newWhoResp;
+    }
+
+    getInternalContact() {
+        this.infoMessage = "";
+        if (!this.supplier) {
+            this.invalidSupplier = true;
+        } else if (!this.siteCode) {
+            if (this.supplierLength == 1 && this.siteCodeList.length > 0) {
+                this.invalidSiteCode = true;
+            }
+            if (this.supplierLength > 1 && this.userData.supplierSiteCodeMap[this.supplier].length > 0) {
+                this.invalidSiteCode = true;
+            }
+        } else {
+            if (this.defaultContacts.length == 0) {
+                this.infoMessage = this.vari[0].NO_INTERNAL_CONTACTS;
+                angular.element("#modalWarn").modal('show');
+            } else {
+                angular.element("#reassignModel").modal('show');
+            }
+        }
+    }
+
+    siCreate() {
+        this.siValidate().then(() => this.siDbCreate()).catch(() => {});
+        }
+
+    siDbCreate(){
+        let params = {
+                supplier: this.supplier,
+                siteCode: this.siteCode,
+                poNumber: angular.uppercase(this.poNumber),
+                lineNumber: this.poLineNumber,
+                partNumber: this.siPoPartNumber,
+                dueDate: this.siScheduleDate,
+                partRevision: this.siPoPartRevision,
+                lotQty: this.inspQty,
+                manufacturer: this.siPomfgPartNumber,
+                isSerialized: this.siPartTraceBySerialNumber,
+                whoResp: this.internalContact,
+                releaseNum: this.releaseNum
+            }
+            this.siCreated = this.setSICreateData(params).then(data => {
+                    $log.info('Received: ', data);
+                    if (data.message) {
+                        this.messageDialogBoxService.show(this.getVariMessage(this.warningMessage), this.enums.MESSAGE_DIALOG_BOX.OK);           
+                    } else {
+                        if (data.isSuccess) {
+                            angular.element("#siCreate").modal('hide');
+                            this.clearModelFields();
+                            this.siRecord = data;
+                            this.identificationOnCreate();
+                        }
+                    }
+                    $log.info('SI CREATE RESULTS: ', this.successCreate);
+                });
+    }
+
+    setSICreateData(params){
+        let userData = this.dataService.getUser().getUserData();
+        let request = {
+            "supplier": params.supplier,
+            "businessUnit": userData.businessUnit,
+            "siteCode": params.siteCode,
+            "whoModified":userData.loginId,
+            "inspOrigin":"S",
+            "poNumber": params.poNumber,
+            "dueDate" : params.dueDate,
+            "lineNumber": params.lineNumber,
+            "partNumber": params.partNumber,
+            "partRevision": params.partRevision,
+            "lotQty": params.lotQty,
+            "manufacturer":params.manufacturer,
+            "isSerialized": params.isSerialized,
+            "whoResp": params.whoResp,
+            "releaseNum": params.releaseNum
+        }
+        
+        return this.dataService.setSICreate(request).then(result => result.data);
+    }
+
+    siValidate() {
+        return new Promise((resolve, reject) => {
+        let isValid = true;
+        if (this.siConfigData.appliesToSiMan == "T" && this.siConfigData.manufactrValidate == "V" && !this.siPomfgPartNumber) {
+            this.manufactureReq = true;
+            isValid = false;
+        } else {
+            this.manufactureReq = false;
+        }
+            if (!this.siPoLineLock && this.reqPoLineSI && this.poLineNumber == null && this.appliesToSiPoNumber) {
+                this.invalidPOLine = true;
+            isValid = false;
+        } 
+            // if (this.releaseNum == null || this.releaseNum === '') {
+            //     this.invalidPO = true;
+            //     isValid = false;
+            // }
+        if (this.inspQty == null || this.inspQty === '') {
+            this.requiredInspQty = true;
+            isValid = false;
+        } else {
+            this.requiredInspQty = false;
+        }
+        this.validateInspQty();
+        if ( this.invalidInput ) {
+            isValid = false;
+            this.warningMessage = this.vari[0].SI_QUANTITY_IS_LARGER_THEN_AVALIABLE;
+            angular.element("#modalQtyWarn").modal('show');
+        }
+            if (isValid && this.appliesToSiPoNumber && !this.siPoLock) {
+                if (this.poNumber && this.poLineNumber && (this.releaseNum || this.releaseNum == 0) && (this.poNumberValidate == "V" || this.poNumberValidate == "N")) {
+                    let params = {
+                        "businessUnit": this.userData.businessUnit,
+                        "poNumber": this.poNumber.toUpperCase(),
+                        "poLine": this.poLineNumber,
+                        "releaseNum": this.ncRecord.releaseNum
+                    };
+                    this.validatePO(params).then(data => {
+                        let message = data.message;
+                        if (message) {
+                            this.invalidPO = true;
+                            reject(this.warningMessage);
+                        } else {
+                            resolve(true);
+    }
+                    });
+                }
+            } else {
+                if (isValid) {
+                    resolve(true);
+                } else {
+                    reject('validation failed');
+                }
+            }
+        });
+    }
+
+    validatePO ( params ) {
+        return this.dataService.validatePO( params ).then( result => result.data );
+    }
+
+    clearModelFields() {
+        this.supplier = null;
+        this.siteCode = null;
+        this.poNumber = null;
+        this.poLineNumber = null;
+        this.siPoPartNumber = null;
+        this.siScheduleDate = null;
+        this.siPoPartRevision = null;
+        this.inspQty = null;
+        this.siPomfgPartNumber = null,
+        this.siPartTraceBySerialNumber = null;
+        this.internalContact = null;
+        this.InspQtyError = false;
+        this.minusQty = false;
+        this.zeroQty = false;
+        this.invalidPO = false;
+        this.invalidPOLine = false;
+        this.invalidInput = false;
+        this.manufactureReq = false;
+        this.requiredInspQty = false;
+        this.disableSupplierField = false;
+    }
+
+    cancelSI() {
+        this.clearModelFields();
+    }
+
+    updateSiteCode() {
+        if (this.userData.restrictSupplier) {
+            this.siteCodeList = [];
+            this.defaultContacts = [];
+            for (var i in this.userData.supplierSiteCodeMap[this.supplier]) {
+                this.siteCodeList.push(this.userData.supplierSiteCodeMap[this.supplier][i]);
+            }
+            if(this.supplierLength && this.supplierLength ==1 && this.siteCodeList.length == 1){
+                this.disableSupplierField = true;
+            }
+            if(!this.siteCode && this.siteCodeList && this.siteCodeList.length > 0){
+                this.siteCode = this.siteCodeList[0];
+            }
+            //Remove the site code if it doesn't exist in populated list
+            if(this.siteCodeList && this.siteCode && this.siteCodeList.indexOf(this.siteCode) < 0){
+                this.siteCode = "";
+            }
+            this.invalidSupplier = false;
+        }
+        else {
+            this.validateSupplierAndGetSiteCodes()
+        }
+    }
+
+    validateSupplierAndGetSiteCodes() {
+        if (this.supplier) {
+            let params = {
+                businessUnit: this.userData.businessUnit,
+                supplier: this.supplier
+            }
+            this.validateSupplier(params).then(data => {
+                this.siteCodeList = data.siteCodeList ? data.siteCodeList : [];
+                if(!this.siteCode && this.siteCodeList && this.siteCodeList.length > 0){
+                    this.siteCode = this.siteCodeList[0];
+                }
+                //Remove the site code if it doesn't exist in populated list
+                if(this.siteCodeList && this.siteCode && this.siteCodeList.indexOf(this.siteCode) < 0){
+                    this.siteCode = "";
+                }
+            })
+        }
+
+    }
+
+    identificationOnCreate() {
+        let siRecord = this.siRecord;
+        let reqParams = {
+            risn: siRecord.risn,
+            supplier: siRecord.supplier,
+            lotQty: siRecord.lotQty,
+            poNumber: angular.uppercase(siRecord.poNumber),
+            poLine: siRecord.lineNumber,
+            partNumber: siRecord.partNumber,
+            manufacturer: siRecord.manufacturer,
+            inspStatus: siRecord.inspStatus,
+        }
+        let defer = this.getSiIdentification(reqParams, true);
+        defer.then(data => {
+            $log.info('Received Selected Row Data: ', data);
+            if (data.message) {
+                this.$state.go('error', { data: data.message });
+            } else {
+                if (data) {
+                    parentScope.siCreateCallback(data);
+                }
+            }
+        });
+
+    }
+    
+    getSiIdentification(rowData, lockRecord) {
+        if (rowData) {
+            return this.dataService.getSiIdentiData(rowData, lockRecord).then(result => result.data);
+        }
+    }
+
+    updatePartTraceBySerialNum() {
+        if (this.siPartTraceBySerialNumber == "F" && this.siPartRecord.traceBySerialNumber == "T") {
+            switch (this.siConfigData.invokeTraceControl.toUpperCase()) {
+                case "M":
+                    this.messageDialogBoxService.show(this.vari[0].NON_SERIALIZED_WARN_MSG, this.enums.MESSAGE_DIALOG_BOX.OK);
+                    break;
+            }
+        }
+    }
+
+    setDefaultTraceBySerial(){
+        this.siPartTraceBySerialNumber = this.siPartRecord.traceBySerialNumber;
+    }
+
+    insertPoNumber() {
+        angular.element('#poNumberQuery').modal('show');
+        openPoNumberFindForm(this);
+
+    }
+
+    supplierFindFormGridClickOK(supplier) {
+        //To differentiate incase of mutiple supplier fields, set a flag anf then assign the value
+        this.disableSupplierField = false;
+        this.supplier = supplier.supplierNumber;
+    }
+
+    poNumberFindFormGridClickOK(selectedRow) {
+        angular.element('#poNumberQuery').modal('hide');
+        this.poNumber = selectedRow[0].poNumber;
+        this.poLineNumber = selectedRow[0].poLine;
+        this.releaseNum = selectedRow[0].releaseNum;
+        this.populateFields();
+    }
+    
+    getSiIdentificationData(params, lockRecord){
+        let userData = this.dataService.getUser().getUserData();
+        let request = {
+            "risn": params.risn,
+            "supplier": params.supplier,
+            "businessUnit": userData.businessUnit,
+            "masterBusinessUnit": userData.masterBusinessUnit,
+            "lotQty": params.lotQty,
+            "whoModified":userData.loginId,
+            "poNumber": params.poNumber,
+            "poLine": params.lineNumber,
+            "partNumber": params.partNumber,
+            "manufacturer": params.manufacturer,
+            "inspStatus": params.inspStatus,
+            "allowRiUseCriteriaStatus": userData.consolidatedSecurityGroup.allowRiUseCriteriaStatus,
+            "securityGroups": userData.securityGroups,
+            "lockRecord": lockRecord 
+        }
+        
+        return this.dataService.getSiIdentiData(request).then(result => result.data);    
+    }
+
+    drilldownAssignedTo() {
+        this.viewInfoDrilldown(this.whoResp, this.vari[0].ASSIGNED_TO, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
+    }
+}
+
+export function openSourceCreateModal(pageScope) {
+    parentScope = pageScope;
+    if(childScope.canCreateSiSetup && childScope.canCreateSiModule) {
+        childScope.createSI();
+    }
+}
+
+export default SourceCreateController;

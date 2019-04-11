@@ -1,4 +1,4 @@
-// LINT_TAG 6A89C6B872483DED95D0D2929BD80A3D31A80B20E2B368FD3013317D9F77C093
+// LINT_TAG F63EEBDFF993E5C1AF663CFED6EF711B1C8ED91841001113F50500A0B5CD8B9A
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -22,6 +22,7 @@ import RISerialNumber from './receivingInspectionModals/RISerialNumber/RISerialN
 import RITraceability from './receivingInspectionModals/RITraceability/RITraceability';
 import RiNcHistory from './receivingInspectionModals/RiNcHistory/RiNcHistory';
 import RiAuditTrail from './receivingInspectionModals/RiAuditTrail/RiAuditTrail';
+import SourceCreate from '../sourceInspection/sourceCreate/sourceCreate';
 import InspectionLevelToLotQty from './inspectionLevelToLotQty/inspectionLevelToLotQty';
 
 import RiCommodityToCommonCrit from './commodityToCommonCrit/riCommodityToCommonRelation';
@@ -65,6 +66,7 @@ let receivingInspection = angular.module('app.receivinginspection', [
     RiPartGroupToCommonRelation.name,
     RiClauseToCommonRelation.name,
     RiAuditTrail.name,
+    SourceCreate.name,
     InspectionLevelToLotQty.name,
     DataSegmentFindForm.name
 ])

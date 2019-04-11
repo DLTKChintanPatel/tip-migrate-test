@@ -1,4 +1,4 @@
-// LINT_TAG 3006E70ECE725F0CBDD2C14984F4F7698D4087BFF0E9FBC06F350F9BC17E61AD
+// LINT_TAG 68DBE18F530F5C931D491AEA5B0B30AE4E7B14A2EE5DFBDCCBB3E44C89D560C9
 'use strict';
 import $log from 'hlog';
 import GtProcessController from '../gtProcess.controller';
@@ -284,8 +284,9 @@ class GtProcessListController extends GtProcessController {
             if ( e.key ) {
                 self.domain.gtSelectRow = e.key;
                 //self.navigateToTab();
-                this.$scope.$parent.vm.userSelectedGtRow();
+                //this.$scope.$parent.vm.userSelectedGtRow();
             }
+            self.listGridSelect(e.data, true);
         };
         gridConfig.stateStoring = initGridStateStoring( this, this.gtProcessGridContainer, this.gtProcessGenericName );
         gridConfig.onToolbarPreparing = ( e ) => getToolBarConfig( e, this, this.gtProcessGridContainer, this.gtProcessGenericName, this.gridConfigList, this.vari[0] );
@@ -320,15 +321,51 @@ class GtProcessListController extends GtProcessController {
                 if ( self.domain.gtProcessListGridData.length > 0 ) {
                     self.domain.gtSelectRow = null;
                     self.domain.currentGtRecordIndex = 0;
+                    this.listGridSelect(self.domain.gtProcessListGridData[0], true);
                 }
             }
         });
+    }
+
+    
+    listGridSelect(rowData, navigateToPage) {
+        $log.info('listGridSelect', rowData);
+        if (rowData) {
+            self = this;
+            this.domain.currentGtRecordIndex = this.domain.gtProcessListGridData.indexOf(rowData);
+            this.domain.gtSelectRow = this.domain.gtProcessListGridData[this.domain.currentGtRecordIndex];
+            // self.domain.setSelectedListRow(rowData);
+            self.changeSelectedRow();
+            // self.domain.setNcType({});
+
+            let request = {
+                "businessUnit": self.userData.businessUnit,
+                "gtsn": rowData.gtsn,
+                "gtype": rowData.gtype.businessUnit,
+                "status": self.domain.calStatus
+            };
+            this.dataService.getgtProcessData(request)
+                .then(data => {
+                    if ( data.data.message ) {
+                        self.warningMessage = self.getVariMessage(data.data.message);
+                        angular.element( '#warningMessGtList' ).modal( 'show' );
+                    } else {
+                        self.domain.selectedGtProcessData = data.data;
+                        self.domain.toolCriteria = data.data.toolCriteria;
+                        // super.setHeaderInfo(data.data.ncRecord, this.parentScope);
+                        if(navigateToPage){
+                            //self.navigateToIdentification();
+                        }
+                    }
+                });
+        }
     }
 
     changeSelectedRow () {
         let dataGrid = getGridInstance( this.gtProcessGridContainer );
         dataGrid.selectRows( [ this.domain.gtSelectRow ], false );
     }
+
 }
 
 export default GtProcessListController;

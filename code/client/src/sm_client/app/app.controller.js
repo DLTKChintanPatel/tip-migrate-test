@@ -1,4 +1,4 @@
-// LINT_TAG 29CE6A5D83CC4AF6FBCBF6A8CA0912C0E24CD034F3D64FA6639851E50CA8B2ED
+// LINT_TAG AA4D308BC0F266D3603F2AE59E4CB9920A8FA1713A1CE47F03D8803F2F70C5BD
 'use strict';
 import $log from 'hlog';
 import ComponentController from './components/components.controller';
@@ -3085,7 +3085,7 @@ class AppController extends ComponentController {
                                     {
                                         "isVisible": this.userCanViewPageForGt('GTfrmGageRRAnalysis231'),
                                         "name": lang.GAGE_R_R_ANALYSIS,
-                                        "url": "app.gagerranalysis.gagerranalysisquery",
+                                        "url": "app.gagerr.gagerrquery",
                                         "accessType": this.userData.gtData.gtAccessMap.GTfrmGageRRAnalysis231 ? this.userData.gtData.gtAccessMap.GTfrmGageRRAnalysis231.accessType : "N"
                                     }
                                 ]
@@ -4044,7 +4044,14 @@ class AppController extends ComponentController {
                                         "name": lang.SAMPLE_METHOD,
                                         "url": "app.codemaintenance.samplemethod.samplemethodlist",
                                         "accessType": this.userData.menuAccessMap.RIfrmGSamplePlans99 ? this.userData.menuAccessMap.RIfrmGSamplePlans99.accessType : "N"
+                                    },
+                                    {
+                                        "isVisible": this.userCanViewPage('RIfrmGSampleMthdToAql99'),
+                                        "name": lang.SAMPLE_METHOD_TO_SAMPLE_SIZE_RELATION,
+                                        "url": "app.codemaintenance.samplemethodtosamplesize.samplemethodtosamplesizequery",
+                                        "accessType": this.userData.menuAccessMap.RIfrmGSampleMthdToAql99 ? this.userData.menuAccessMap.RIfrmGSampleMthdToAql99.accessType : "N"
                                     }
+                                    
                                 ]
                             }
                         ]

@@ -1,4 +1,4 @@
-// LINT_TAG 37614592317D45D01FC15DDCEDE56E32E2B40C7C7AB5B6A24B50BCA20E136F31
+// LINT_TAG 1108A8CC06886ECF72027F5C82B592F55F99DCBEE82D3CCE49ACEE79286F0D2
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -5916,6 +5916,10 @@ class DataService {
     getgtMasterTestStation(params) {
         return this.doPut("gt/getGtTstStation", params);
     }
+    getgtProcessData(params) {
+        return this.doPut("gt/gtProcessData", params);
+    }
+    
     listTransactionOut(params) {
         return this.doPut("cm/getOutTransactions", params);
     }
@@ -5964,6 +5968,10 @@ class DataService {
 
     saveAndUpdareGtStdUsed(params) {
         return this.doPut('gt/saveAndUpdareGtStdUsed', params);
+    }
+
+    saveUpdateGtProcess(params) {
+        return this.doPut('gt/saveUpdateGtProcess', params);
     }
 
     massUpdateGtMaster(params) {
@@ -7054,8 +7062,12 @@ class DataService {
         return this.doPut('cm/updateSaveGtType', params);
     }
 
-    getGageRrAnalysisQueryResult(params){
+    getGageRrQueryResult(params){
         return this.doPut('/gt/getGageRrAnalysisQueryResult', params);
+    }
+
+    getGageRrDetailsResults(params){
+        return this.doPut('gt/getGageRrDetailsResults', params);
     }
 
     getRiRecordAuditList(params) {
@@ -7088,6 +7100,14 @@ class DataService {
 
     getRiTransactHistList(params) {
         return this.doPut('ri/getRiTransactHistList', params);
+    }
+
+    getSampleMethodToSampleSizeList(params) {
+        return this.doPut('cm/getSampleMethodToSampleSizeList', params);
+    }
+
+    sampleMethodToSampleSizeSaveOrUpdate(params) {
+        return this.doPut('cm/sampleMethodToSampleSizeSaveOrUpdate', params);
     }
 
     static factory($q, $http, restService) {

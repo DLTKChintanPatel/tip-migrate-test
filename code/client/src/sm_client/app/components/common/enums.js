@@ -1,4 +1,4 @@
-// LINT_TAG 84F998538D8BF45467EBFA6F7DF7F284C162AC01D7A6A8D0F5550B939861D6C3
+// LINT_TAG 738F049E54B91F7384E7916A01F8F1A264D2ED153270C1E210E2FA3F97795D2D
 'use strict';
 
 class Enums {
@@ -188,9 +188,8 @@ class Enums {
 
         this.GT_CALIB_STD_TOOL_NUM_HISTORY_LIST_GRID_CONTAINER = "gtCalibStdToolNumHistGridContainer";
         this.GT_CALIB_STD_TOOL_NUM_HISTORY_LIST_GENERIC_NAME = "gtCalibStdToolNumHistListGenericName";
-
-        this.GAGE_R_R_ANALYSIS_LIST_GRID_CONTAINER = "gageRRAnalysisListGridContainer"
-        this.GAGE_R_R_ANALYSIS_LIST_GENERIC_NAME = "gageRRAnalysisListGenericName";
+        this.GAGE_R_R_LIST_GRID_CONTAINER = "gageRRListGridContainer"
+        this.GAGE_R_R_LIST_GENERIC_NAME = "gageRRListGenericName";
         // MRU
         this.MRUWORKORDER = "workorder";
         this.MRUPARTNUMBER = "partnumber";
@@ -366,7 +365,11 @@ class Enums {
             "SUPERVISOR": 4,
             "PARTNUMBER": 5,
             "WORKORDER":  6,
-            "SPCCRITERIA": 7
+            "SPCCRITERIA": 7,
+            "SUPPLIER": 8,
+            "COMMODITY": 9,
+            "CUSTOMER": 10,
+            "MANUFACTURER": 11,
         };
 
         //MasterData > Data Segment
@@ -997,6 +1000,9 @@ class Enums {
         this.FAILED_CRITERIA_LIST_GRID_CONTAINER = "failedCriteriaListGridContainer";
         this.FAILED_CRITERIA_GENERIC_NAME = "failedCriteriaGenericName";
 
+        // RI Identification Delivery Date Detail
+        this.RI_IDENT_DELIVERY_DATE_DETAIL_GRID_CONTAINER = "RIIdentDeliveryDateDetailGridContainer";
+
         // RI Identification Audit constants
         this.RI_IDENT_AUDIT_GRID_CONTAINER = "riIdentAuditGridContainer";
         this.RI_IDENT_AUDIT_GENERIC_NAME = "riIdentAuditGenericName";
@@ -1009,6 +1015,11 @@ class Enums {
         this.AGENT_LOG_GRID_CONTAINER = "agentLogGridContainer";
         this.AGENT_LOG_GRID_GENERIC_NAME = "agentLogGridGenericName";
 
+        // Sample method for sample size relation constants
+        this.SAMPLE_METHOD_FOR_SAMPLE_SIZE_RELATION_LIST_GRID_CONTAINER = "sampleMethodForSampleSizeRelationListGridContainer";
+        this.SAMPLE_METHOD_FOR_SAMPLE_SIZE_RELATION_LIST_GENERIC_NAME = "sampleMethodForSampleSizeRelationListGenericName";
+        this.SAMPLE_METHOD_TO_SAMPLE_SIZE_RELATION_LIST_GRID_CONTAINER = "sampleMethodToSampleSizeRelationListGridContainer";
+        this.SAMPLE_METHOD_TO_SAMPLE_SIZE_RELATION_LIST_GENERIC_NAME = "sampleMethodToSampleSizeRelationListGenericName";
     }
 }
 
