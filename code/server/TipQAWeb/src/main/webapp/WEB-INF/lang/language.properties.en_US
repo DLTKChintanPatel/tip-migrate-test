@@ -9660,3 +9660,4 @@ INVENTORY_IN_TRANSACTION = Inventory In Transaction
 SPLIT_ITEM = Split Item
 ROOM_TEMP_EXPIRATION = Room Temperature Expiration Date
 WARNING_MATERIAL_WILL_EXPIRE_IN_LESS_THAN_HOURS = WARNING: Material will expire in less than %1% Hours!!!
+TCM_MODULE = TCM
