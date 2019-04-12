@@ -55,6 +55,7 @@ public class GtProcCalibResultsResponseDTO extends BaseDTO{
     private Date dateModified;
     private String calStatus;
     private long ncsn;
+    private String toolNum;
     
     private Long frequency;
     private String frequencyType;
@@ -96,11 +97,9 @@ public class GtProcCalibResultsResponseDTO extends BaseDTO{
         this.whoModified = (String) element[22];
         this.dateModified = (Date) element[23];
         this.calStatus = (String) element[24];
+        this.toolNum = (String) element[25];
     }
     
-    
-    
-
     public long getGtsn() {
         return gtsn;
     }
@@ -331,6 +330,14 @@ public class GtProcCalibResultsResponseDTO extends BaseDTO{
 
     public void setStatusList(List<GtStatus> statusList) {
         this.statusList = statusList;
+    }
+
+    public String getToolNum() {
+        return toolNum;
+    }
+
+    public void setToolNum(String toolNum) {
+        this.toolNum = toolNum;
     }
 
 

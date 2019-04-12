@@ -1,23 +1,32 @@
-// LINT_TAG 2D5CB1B52ACA692018F5F19BBD8FA534E91324347018381720BF3F826997A96D
+// LINT_TAG 2792AB2B9144942E0400BA46F09D2AD840750865FE32EDF472143C0F817FFF8E
 package com.tiptech.tipqaservices.service;
+import com.tiptech.tipqadatamodel.dao.CustomerDAO;
 import com.tiptech.tipqaservices.dto.InfoDrilldownRequestDTO;
 import com.tiptech.tipqaservices.dto.InforDrilldownResponseDTO;
 import com.tiptech.tipqadatamodel.dao.FindPersonOrApprGrpDAO;
 import com.tiptech.tipqadatamodel.dao.GApprovalGroupsDAO;
+import com.tiptech.tipqadatamodel.dao.GCommCodeDAO;
+import com.tiptech.tipqadatamodel.dao.GManufacturerDAO;
 import com.tiptech.tipqadatamodel.dao.ItemDAO;
 import com.tiptech.tipqadatamodel.dao.SpcDAO;
 import com.tiptech.tipqadatamodel.dao.SupplierDAO;
 import com.tiptech.tipqadatamodel.dao.WorkOrderDAO;
 import com.tiptech.tipqadatamodel.domain.GApprGroups;
+import com.tiptech.tipqadatamodel.domain.GCommCode;
+import com.tiptech.tipqadatamodel.domain.GCustomer;
 import com.tiptech.tipqadatamodel.domain.GItemMaster;
+import com.tiptech.tipqadatamodel.domain.GManufacturer;
 import com.tiptech.tipqadatamodel.domain.GVendor;
 import com.tiptech.tipqadatamodel.domain.GWorkOrders;
 import com.tiptech.tipqadatamodel.domain.SpcCommCrit;
 import com.tiptech.tipqadatamodel.domain.SpcCriteria;
 import com.tiptech.tipqadatamodel.dto.ApprovalGroupToLoginDTO;
+import com.tiptech.tipqadatamodel.dto.CustomerMasterQueryRequestDTO;
 import com.tiptech.tipqadatamodel.dto.FindAssigneeRequestDTO;
+import com.tiptech.tipqadatamodel.dto.FindFormManufacturerRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SpcCriteriaDTO;
 import com.tiptech.tipqadatamodel.util.EnumTypes.APPROVAL_GROUP_LOGIN_REL;
+import java.util.ArrayList;
 import java.util.LinkedHashMap;
 import java.util.Map;
 import java.util.List;
@@ -53,6 +62,15 @@ public class InfoDrilldownService {
     
     @Autowired
     private SupplierDAO supplierDAO;
+    
+    @Autowired
+    private GCommCodeDAO gCommCodeDAO;
+    
+    @Autowired
+    private CustomerDAO customerDAO;
+    
+    @Autowired
+    private GManufacturerDAO gManufacturerDAO;
     
     @Autowired
     private WorkOrderDAO workOrderDAO;
@@ -340,67 +358,103 @@ public class InfoDrilldownService {
     
     private Map<String, String> getSupplierInfo(InfoDrilldownRequestDTO request) {
         Map<String,String> response = new LinkedHashMap();
-        List<String> buList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
-        GVendor supplier = supplierDAO.getSupplier(request.getDrilldownValue(), buList.get(0), buList.size() > 1 ? buList.get(1) : null);
+        GVendor supplier = supplierDAO.getSupplier(request.getDrilldownValue(), request.getBusinessUnit(), null);
         if (supplier == null) {
             response.put("RECORD_NOT_FOUND", "");
         } else {
-            response.put("VENDOR_NUMBER", supplier.getVNumber());
-            response.put("VENDOR_NAME", supplier.getVName());
-            response.put("VENDOR_STATUS", supplier.getVStatus());
-            response.put("LAST_RECEIPT", !isNull(supplier.getVLastRec()) ? supplier.getVLastRec().toString() : "");
-            response.put("BUS_CODE", supplier.getVBussCode());
-            response.put("LABOR_TYPE", supplier.getVLaborType());
-            response.put("QUALITY_RATE", supplier.getVQualityRate());
-            response.put("DELIVER_RATE", supplier.getVDeliverRate());
-            response.put("PRICE_RATE", supplier.getVPriceRate());
-            response.put("OTHER_RATE", supplier.getVOtherRate());
-            response.put("PERCENT_GOAL", !isNull(supplier.getVPercentGoal()) ? supplier.getVPercentGoal().toString() : "");
-            response.put("NUMBER_GOAL", !isNull(supplier.getVNumberGoal()) ? supplier.getVNumberGoal().toString() : "");
-            response.put("VENDER_TYPE", supplier.getVType());
-            response.put("DOCK_DATE", !isNull(supplier.getDockDate()) ? supplier.getDockDate().toString() : "");
-            response.put("MONTHLY RATE", !isNull(supplier.getRatemonth()) ? supplier.getRatemonth().toString() : "");
-            response.put("YEARLY RATE", !isNull(supplier.getRateyear()) ? supplier.getRateyear().toString() : "");
-            response.put("BUS_TYPE", supplier.getVBussType());
-            response.put("ACTIVITY", supplier.getActivity());
-            response.put("VENDOR_OVERALL", !isNull(supplier.getVOverall6()) ? supplier.getVOverall6().toString() : "");
-            response.put("VENDOR_QUALITY", !isNull(supplier.getVQuality6()) ? supplier.getVQuality6().toString() : "");
-            response.put("BUSINESS_UNIT", supplier.getBusinessUnit());
-            response.put("SUPPLIER_RATING_CATEGORY", supplier.getSrCategory());
-            response.put("PURCHASING_ORDER_YEAR_TO_DATE_AMOUNT", !isNull(supplier.getPoYrToDateAmt()) ? supplier.getPoYrToDateAmt().toString() : "");
-            response.put("PAYMENT_YEAR_TO_DATE_AMOUNT", !isNull(supplier.getPymntYrToDateAmt()) ? supplier.getPymntYrToDateAmt().toString() : "");
-            response.put("PREVIOUS_YEAR_PURCHASING_ORDER_TOTAL_AMOUNT", !isNull(supplier.getPrevsYrPoTotalAmt()) ? supplier.getPrevsYrPoTotalAmt().toString() : "");
-            response.put("SUPPLIER_STATUS", supplier.getSupplierStatus());
+            response.put("SUPPLIER_NUMBER", supplier.getVNumber());
+            response.put("SUPPLIER_NAME", supplier.getVName());
             response.put("APPLIES_TO_FRACAS", supplier.getAppliesToFracas());
-            response.put("PARENT_VENDOR_NUMBER", supplier.getParentVNumber());
+            response.put("PARENT_SUPPLIER_NUMBER", supplier.getParentVNumber());
             response.put("ISSUING_AGENCY_CODE", supplier.getIssuingAgencyCode());
             response.put("ENTERPRISE_IDENTIFIER", supplier.getEnterpriseIdentifier());
             response.put("FROM_HOST", supplier.getFromHost());
             response.put("HOST_MRP_TYPE", supplier.getHostMrpType());
             response.put("HOST_ORGANIZATION", supplier.getHostOrganization());
-            response.put("HOST_LAST_IMPORT_DATE", !isNull(supplier.getHostLastImportDate()) ? supplier.getHostLastImportDate().toString() : "");
-            response.put("DATE_LAST_LOGIN", !isNull(supplier.getDateLastLogin()) ? supplier.getDateLastLogin().toString() : "");
             response.put("TOOL_MANUFACTURER_ONLY", supplier.getToolMfgOnly());
             response.put("SUBTIER_TYPE", supplier.getSubtierType());
+            response.put("BUSINESS_UNIT", supplier.getBusinessUnit());
         }
         return response;
     }
 
     private Map<String, String> getCommodityInfo(InfoDrilldownRequestDTO request) {
         Map<String,String> response = new LinkedHashMap();
-        if(request != null) {}
+        List<String> buList = new ArrayList<>();
+        buList.add(request.getBusinessUnit());
+        List<GCommCode> commodityCodeList = gCommCodeDAO.getCommodityCodeList(request.getDrilldownValue(), null, buList);
+        if(commodityCodeList.size() == 0) {
+            response.put("RECORD_NOT_FOUND", "");
+        } else {
+            GCommCode commodityCode = commodityCodeList.get(0);
+            response.put("COMMODITY_CODE", commodityCode.getCommRefNum());
+            response.put("DESCRIPTION", commodityCode.getCommDesc());
+            response.put("OPPORTUNITY_COUNT", new Long(commodityCode.getOpportunityCount()).toString());
+            response.put("BUSINESS_UNIT", commodityCode.getBusinessUnit());
+        }
         return response;
     }
     
     private Map<String, String> getCustomerInfo(InfoDrilldownRequestDTO request) {
         Map<String,String> response = new LinkedHashMap();
-        if(request != null) {}
+        List<String> buList = new ArrayList<>();
+        buList.add(request.getBusinessUnit());
+        CustomerMasterQueryRequestDTO req = new CustomerMasterQueryRequestDTO();
+        req.setCustomerNumber(request.getDrilldownValue());
+        req.setRStatus("A");
+        List<GCustomer> customerList = customerDAO.getCustomerInfo(req, buList);
+        if(customerList.size() == 0) {
+            response.put("RECORD_NOT_FOUND", "");
+        } else {
+            GCustomer customer = customerList.get(0);
+            response.put("CUSTOMER_NUMBER", customer.getCustomerNumber());
+            response.put("CUSTOMER_NAME", customer.getCustomerName());
+            response.put("HOST_CUSTOMER_ID", customer.getHostCustomerId());
+            response.put("APPLIES_TO_FRACAS", customer.getAppliesToFracas());
+            response.put("DATE_LAST_LOGIN", !isNull(customer.getDateLastLogin()) ? customer.getDateLastLogin().toString() : "");
+            response.put("ISSUING_AGENCY_CODE", customer.getIssuingAgencyCode());
+            response.put("ENTERPRISE_IDENTIFIER", customer.getEnterpriseIdentifier());
+            response.put("HOST_MRP_TYPE", customer.getHostMrpType());
+            response.put("HOST_ORGANIZATION", customer.getHostOrganization());
+            response.put("HOST_LAST_IMPORT_DATE", !isNull(customer.getHostLastImportDate()) ? customer.getHostLastImportDate().toString() : "");
+            response.put("BUSINESS_UNIT", customer.getBusinessUnit());
+        }
         return response;
     }
 
     private Map<String, String> getManufacturerInfo(InfoDrilldownRequestDTO request) {
         Map<String,String> response = new LinkedHashMap();
-        if(request != null) {}
+        List<String> buList = new ArrayList<>();
+        buList.add(request.getBusinessUnit());
+        FindFormManufacturerRequestDTO req = new FindFormManufacturerRequestDTO();
+        req.setManufacturer(request.getDrilldownValue());
+        req.setrStatus("A");
+        List<GManufacturer> manufacturerList = gManufacturerDAO.getManufacturerList(buList, req);
+        if(manufacturerList.size() == 0) {
+            response.put("RECORD_NOT_FOUND", "");
+        } else {
+            GManufacturer manufacturer = manufacturerList.get(0);
+            response.put("MANUFACTURER", manufacturer.getManufacturer());
+            response.put("DESCRIPTION", manufacturer.getManufacturerDesc());
+            response.put("ADDRESS_1", manufacturer.getAdd1());
+            response.put("ADDRESS_2", manufacturer.getAdd2());
+            response.put("ADDRESS_3", manufacturer.getAdd3());
+            response.put("ADDRESS_4", manufacturer.getAdd4());
+            response.put("ADDRESS_5", manufacturer.getAdd5());
+            response.put("ADDRESS_6", manufacturer.getAdd6());
+            response.put("CITY", manufacturer.getCity());
+            response.put("STATE", manufacturer.getState());
+            response.put("ZIP_CODE", manufacturer.getZip());
+            response.put("PROVINCE", manufacturer.getProvince());
+            response.put("COUNTY", manufacturer.getCounty());
+            response.put("COUNTRY", manufacturer.getCountry());
+            response.put("PHONE_NUMBER", manufacturer.getPhone());
+            response.put("FAX_NUMBER", manufacturer.getFax());
+            response.put("WWW", manufacturer.getWww());
+            response.put("ISSUING_AGENCY_CODE", manufacturer.getIssuingAgencyCode());
+            response.put("ENTERPRISE_IDENTIFIER", manufacturer.getEnterpriseIdentifier());
+            response.put("BUSINESS_UNIT", manufacturer.getBusinessUnit());
+        }
         return response;
     }
 }

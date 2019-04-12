@@ -1,4 +1,4 @@
-// LINT_TAG EEB23061ACFCCF854092773E3B64E852B28F296007A660D9D19A684C409BB99E
+// LINT_TAG 570B6E35D157E2D60CEE9C1A081FEF552E7A5D1B338217053EAC85886BEF205A
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GVendor;
@@ -74,6 +74,7 @@ public class SupplierDAO extends BaseDAO {
         return responseList;
     }
     
+    @Transactional
     public GVendor getSupplier(String supplier, String businessUnit, String masterBusinessUnit) {
         Session session = sessionFactory.getCurrentSession();
         return getSupplier(session, supplier, businessUnit, masterBusinessUnit);
