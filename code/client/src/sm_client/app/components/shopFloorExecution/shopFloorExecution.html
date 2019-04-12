@@ -512,15 +512,13 @@
                     </div>
                 </div>
                 <div id="toolUsageEntry" class="tabcontent" style="display: none;">
-                    <div class="row">
                         <div class="row">
                             <div class="col-sm-5 form-group has-feedback">
                                 <label for="txtToolNumber">{{vm.vari[0].TOOL_NUMBER}}</label>
-                                <input type="text" id="txtToolNumber" ng-model="vm.toolNumEntry.toolNum" ng-readonly="vm.toolNumEntry.toolBeingValidated || vm.recordIsViewOnly" capitalize="true"><span
-                                ng-click="vm.openAssetNumberFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px"
-                                class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>   
+                                <input type="text" id="txtToolNumber" ng-model="vm.toolNumEntry.toolNum" class="form-control" ng-readonly="vm.toolNumEntry.toolBeingValidated || vm.recordIsViewOnly" capitalize="true"/>
+			                    <span ng-click="!vm.recordIsViewOnly && vm.openAssetNumberFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                             </div>
-                            <div class="col-sm-2">
+                            <div class="col-sm-2" style="margin-top:24px;"> 
                                 <button type="button" class="btn btn-primary" ng-click="vm.addTool()" ng-disabled="vm.recordIsViewOnly || vm.sfeViewOnly">Add</button>
                             </div>
                         </div>
@@ -535,7 +533,6 @@
                                 <button type="button" class="btn btn-sm btn-primary" data-dismiss="modal">{{vm.vari[0].OK}}</button>
                             </div>
                         </div>
-                    </div>
                 </div>
                 <div id="customElements" class="tabcontent" style="display: none;">
                     <div class="col-xs-12 col-sm-12 col-md-12" ng-if="!vm.enableCustomDataCapture">

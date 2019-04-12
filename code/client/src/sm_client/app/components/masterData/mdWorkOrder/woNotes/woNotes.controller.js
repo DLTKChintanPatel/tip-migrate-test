@@ -1,4 +1,4 @@
-// LINT_TAG 456B072D00732CDFEFA82AF783B514656D9C139A99C8CA056498D0B302B7DDC2
+// LINT_TAG FC4EA4A049B08A0BCDCEEF60D3563E20653CC233AA9B14E398B47A3BA0F1053E
 'use strict';
 import $log from 'hlog';
 //import MDWorkOrderController from '../mdWorkOrder.controller';
@@ -45,7 +45,7 @@ class WONotesController extends MasterDataController {
             "attachmentGrp":       0,
             "viewingDoc":          false
         };
-
+        this.setupAttachBars( this.workOrderAttachSettings );
         $scope.$on('WORK_ORDER_SAVE', (event, arg) => {
             this.saveWorkOrderNotesData();
         });
