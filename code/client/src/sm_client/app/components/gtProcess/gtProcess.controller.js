@@ -1,4 +1,4 @@
-// LINT_TAG 5D2BAF5EF6143D4F26407D40BDE03F553FBEA7ED72B8BA80DCF42116942A1AA4
+// LINT_TAG C940F2B16BA2306DE555515502BBB2ED84AE5C2EB3A68ABEBAF032D120C8B3F8
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -17,6 +17,7 @@ class GtProcessController extends ComponentController {
         this.gtProcessService = gtprocessservice;
         this.$stateParams = $stateParams;
         this.timeout = $timeout;
+        this.$state = $state;
         this.vari = this.dataService.returnLanguage();
         this.userData = this.dataService.getUser().getUserData();
         $log.info("userData: ", this.userData);
@@ -124,7 +125,7 @@ class GtProcessController extends ComponentController {
                 this.warningMessage = this.getVariMessage(data.message);
                 angular.element('#gtWarn').modal('show');
             } else {
-                this.domain.toolCriteria = data.data.toolCriteria;
+                this.domain.toolCriteria = data.toolCriteria;
                 this.navigateToState('app.gtprocess.gtprocesstoolcriteria');
             }
         });
@@ -252,20 +253,25 @@ class GtProcessController extends ComponentController {
 
 
     saveGtProcessDataToDb() {
-        if (this.domain.recordEdited) {
-            let gtProcessParams = {};
-            gtProcessParams.isNew = this.domain.newRecord;
-            gtProcessParams.gtCalRecord = this.domain.gtProcessIdent;
-            this.dataService.saveUpdateGtProcess(gtProcessParams).then(data => {
-                data = data.data;
-                if (data.message) {
-                    this.warningMessage = this.getVariMessage(data.message);
-                    angular.element('#gtWarn').modal('show');
-                } else {
-                    this.domain.toolCriteria = data.data.toolCriteria;
-                    this.domain.recordEdited = false;
-                }
-            });
+        if (this.$state.current.name.includes("gtprocess.gtprocesspmresults") || this.$state.current.name.includes("gtprocess.gtprocesscaliresults")) {
+            this.segmentScope.$broadcast('SAVE_DATA_IN_RESULTS');
+        }
+        else {
+            if (this.domain.recordEdited) {
+                let gtProcessParams = {};
+                gtProcessParams.isNew = this.domain.newRecord;
+                gtProcessParams.gtCalRecord = this.domain.gtProcessIdent;
+                this.dataService.saveUpdateGtProcess(gtProcessParams).then(data => {
+                    data = data.data;
+                    if (data.message) {
+                        this.warningMessage = this.getVariMessage(data.message);
+                        angular.element('#gtWarn').modal('show');
+                    } else {
+                        this.domain.toolCriteria = data.data.toolCriteria;
+                        this.domain.recordEdited = false;
+                    }
+                });
+            }
         }
     }
 
@@ -276,7 +282,5 @@ class GtProcessController extends ComponentController {
             this.$state.go(stateName, params);
         }
     }
-
 }
-
 export default GtProcessController;

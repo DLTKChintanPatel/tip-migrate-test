@@ -1,0 +1,1076 @@
+// LINT_TAG 6DC15F1BF40E5EE343CA0ED0E6729E889083CAB27D72FC7162EAC0C5F93B8C89
+'use strict';
+import $log from 'hlog';
+import GtResultController from '../gtResults.controller'
+import GridController, { gridDoubleClick } from '../../../grid/grid.controller';
+import {
+    getGridInstance,
+    getToolBarConfig,
+    initGridStateStoring,
+    activatePivotGrid,
+    updatePivotGridConfig,
+    gridGetRowIndexByKey,
+    gridDeleteRow
+} from '../../../grid/grid.controller';
+import { openLocationFindForm } from '../../../common/locationFindForm/locationFindForm.controller';
+import { openSupplierFindForm } from '../../../common/supplierFindForm/supplierFindForm.controller';
+import { openStandardTextFindForm } from '../../../common/standardTextFindForm/standardTextFindForm.controller';
+import { openAssetNumberFindForm } from '../../../common/assetNumberFindForm/assetNumberFindForm.controller';
+
+
+
+class GtProcessPmResultsController extends GtResultController {
+    constructor(gtProcessPmResultsService, dataService, $state, gtprocessdomain, $stateParams, $q, $scope, $location, $timeout, gtprocessservice, $compile) {
+        super("gtProcessPmResults",  dataService, $state, gtprocessdomain, $stateParams, $q, $scope,$timeout, gtprocessservice)
+        this.scope = $scope;
+        this.location = $location;
+        this.$state = $state;
+        this.gtProcessPmResultsService = gtProcessPmResultsService;
+        this.$compile = $compile;
+        // this.parentScope = $scope.$parent.$parent.vm;
+        this.domain = gtprocessdomain;
+        this.stdToolNumGridContainer = this.enums.GT_STD_TOOL_NUM_CONTAINER;
+        this.stdToolNumGenericName = this.enums.GT_STD_TOOL_NUM_GENERIC_NAME;
+        this.stdToolNumGridData = [];
+
+        this.maintSchedulingContainer = this.enums.MAINT_SCHEDULING_CONTAINER;
+        this.maintSchedulingGenericName = this.enums.MAINT_SCHEDULING_GENERIC_NAME;
+        this.maintSchedulingGridData = [];
+
+        this.historyListGridContainer = this.enums.GT_CALIB_STD_TOOL_NUM_HISTORY_LIST_GRID_CONTAINER;
+        this.historyListGenericName = this.enums.GT_CALIB_STD_TOOL_NUM_HISTORY_LIST_GENERIC_NAME;
+        this.historyList = [];
+
+        let self = this;
+        this.loadPmSchedulingGridData();
+        // this.getAttachmentSettings();
+        // this.quantities = {};
+        // this.previousQuantity = {};
+        // $scope.$on('RECEIVING_INSPECTION_RECORD_CHANGED', () => {
+        //     if (this.isTraceControlled()) {
+        //         this.$state.go('app.receivinginspection.traceableresult');
+        //     }
+        // });
+        // this.loadGridData();
+        // this.defaultUiFields();
+        this.savedDataWarningMsgs = [];
+        this.userAcceptedAllWarnings = false;
+        this.skipPassFailValidation = false;
+        this.toolValidWarningAccepted = false;
+        this.getStandardToolNumbers();
+        this.loadPmSchedulingGridData().then(data => { this.loadData(); })
+        this.getAttachmentSettings();
+
+        if ( this.vari ) {
+            this.stdToolNumGridConfig = this.getListGridConfig( this );
+            this.maintSchedulingGridConfig = this.getMaintScheGridConfig(this);
+        } else {
+            $scope.$on( 'LANGUAGE_READY', function () {
+                self.vari = self.dataService.returnLanguage();
+                self.stdToolNumGridConfig = self.getListGridConfig( self );
+                self.maintSchedulingGridConfig = self.getMaintScheGridConfig(self);
+            } );
+        }
+
+        $scope.$on( 'SAVE_DATA_IN_RESULTS', function () {
+            self.performSave();
+        } );
+
+
+    }
+
+    covertDateFieldsForUI(){
+        if(this.currentPrevMaintRec){
+            this.currentPrevMaintRec.dateModifiedString = this.dateToFrmtDateDetailed(this.currentPrevMaintRec.dateModified);
+            this.currentPrevMaintRec.completeDate = this.frmtDateToDate(this.currentPrevMaintRec.completeDate);
+            this.currentPrevMaintRec.calDueDate = this.frmtDateToDate(this.currentPrevMaintRec.calDueDate);
+            this.currentPrevMaintRec.nextCalDate = this.frmtDateToDate(this.currentPrevMaintRec.nextCalDate);
+            this.currentPrevMaintRec.startDate = this.frmtDateToDate(this.currentPrevMaintRec.startDate);
+        }
+    }
+
+    covertDateFieldsForDB(){
+        if(this.currentPrevMaintRec){
+            // this.currentPrevMaintRec.dateModifiedString = this.dateToFrmtDateDetailed(this.currentPrevMaintRec.dateModified);
+            this.currentPrevMaintRec.completeDate = this.dateToFrmtDate(this.currentPrevMaintRec.completeDate);
+            this.currentPrevMaintRec.calDueDate = this.dateToFrmtDate(this.currentPrevMaintRec.calDueDate);
+            this.currentPrevMaintRec.nextCalDate = this.dateToFrmtDate(this.currentPrevMaintRec.nextCalDate);
+            this.currentPrevMaintRec.startDate = this.dateToFrmtDate(this.currentPrevMaintRec.startDate);
+        }
+    }
+
+    loadData() {
+        if(this.domain.gtSelectRow.gtsn > 0 && this.domain.gtSelectRow.businessUnit){
+            let params = {};
+            params.gtsn = this.domain.gtSelectRow.gtsn;
+            params.businessUnit = this.domain.gtSelectRow.businessUnit;
+            params.toolNum = this.domain.gtSelectRow.toolNum;
+            this.gtProcessPmResultsService.getGtCalibrationRecord(params).then(data => {
+                if(data.message) {
+                    this.warningMessage = data.message;
+                    angular.element("#gtPrevMaintResultsWarningModal").modal("show");
+                } else {
+                    this.currentPrevMaintRec = data;
+                    this.orignalPrevMaintRec = angular.copy(data);
+                    this.checkSupplier();
+                    this.inspectorsRemarksSettings.attachmentGrp = this.currentPrevMaintRec ? this.currentPrevMaintRec.attachmentGrp : 0;
+                    this.covertDateFieldsForUI();
+                    this.loadUILayout();
+                    this.loadResultRemarks();
+                }
+            });
+        }
+        else{
+            this.currentPrevMaintRec = {};
+            this.orignalPrevMaintRec = {};
+            this.loadUILayout();
+        }
+    }
+
+    getStandardToolNumbers(){
+        if(this.domain.gtSelectRow.gtsn > 0 && this.domain.gtSelectRow.businessUnit){
+            let params ={
+                gtsn : this.domain.gtSelectRow.gtsn,
+                businessUnit:  this.domain.gtSelectRow.businessUnit
+            }
+            this.gtProcessPmResultsService.getGtStdToolsUsed(params).then(data =>{
+                if(data.message){
+                    this.warningMessage = data.message;
+                    angular.element("#gtPrevMaintResultsWarningModal").modal("show");
+                }
+                else{
+                    this.stdToolNumGridData = data.standardToolUsedList || [];
+                    this.origStdToolNumGridData = angular.copy(this.stdToolNumGridData);
+                    this.gridDataModified = false;
+                }
+            })
+        }
+    }
+
+    loadPmSchedulingGridData(){
+        if(this.domain.gtSelectRow.gtsn > 0 && this.domain.gtSelectRow.businessUnit){
+            let params ={
+                gtsn : this.domain.gtSelectRow.gtsn,
+                businessUnit:  this.domain.gtSelectRow.businessUnit,
+                toolNum: this.domain.gtSelectRow.toolNum
+            }
+             return this.gtProcessPmResultsService.getGtPmSchedulingList(params).then(data =>{
+                if(data.message){
+                    this.warningMessage = data.message;
+                    angular.element("#gtPrevMaintResultsWarningModal").modal("show");
+                }
+                else{
+                    this.maintSchedulingGridData = data.gtPreventMaintenanceList || [];
+                }
+            })
+        }
+    }
+
+
+    loadUILayout() {
+        this.defaultUiFields();
+        let uiView = this.getUILayoutView();
+        if (!this.objectIsEmpty(this.currentPrevMaintRec) && !this.objectIsEmpty(this.domain.gtSelectRow)) {
+            uiView.forEach(view => {
+                this.assignUILayoutDataSources(view);
+            });
+        }
+        this.lookUpUIElementById = super.createAndLoadLookUpMap( uiView );
+        if(!this.currentPrevMaintRec.gtMasterRec){
+            this.currentPrevMaintRec.gtMasterRec = {}
+        }
+        this.enableDisableShowHideFields(this.lookUpUIElementById, this.currentPrevMaintRec.gtMasterRec, "P", this.maintSchedulingGridData);
+    }
+
+    getAttachmentSettings() {
+        this.inspectorsRemarksSettings = {
+            "isViewOnly": this.fieldReadOnly,
+            "moduleType": "GT",
+            "canInsertAttachment": true,
+            "maxAttachmentSize": 0,
+            "allowProprietary": false,
+            "canShowProprietary": false,
+            "businessUnit": "",
+            "attachmentGrp":  0,
+            "viewingDoc": false,
+        };
+        this.setupAttachBars(this.inspectorsRemarksSettings);
+    }
+
+    loadResultRemarks() {
+        let self = this;
+        this.getMemoText(this.currentPrevMaintRec.calRecMtsn).then(data => {
+            self.timeout(function() {
+                self.currentPrevMaintRec.remarkText = data;
+                self.orignalPrevMaintRec.remarkText = data;
+                $("#inspRemarks").html(data);
+            });
+        }).catch(err => {
+            // self.showWarningMessages(err);
+            this.warningMessage = err
+            angular.element("#gtPrevMaintResultsWarningModal").modal("show");
+        })
+    }
+
+    getMemoText(mtsn) {
+        if (!mtsn) {
+            return new Promise((resolve, reject) => {
+                resolve('');
+            });
+        }
+        return new Promise((res, rej) => {
+            if (this.userData) {
+                let gtMemoTextRequestDTO = {
+                    "moduleType": "GT",
+                    "rStatus": "A",
+                    "mtsn": mtsn,
+                    "businessUnit": this.userData.businessUnit
+                };
+                if (gtMemoTextRequestDTO.mtsn != null && gtMemoTextRequestDTO.mtsn != 0) {
+                    this.gtProcessPmResultsService.getMemoText(gtMemoTextRequestDTO).then(data => {
+                        if (data.message) {
+                            rej(this.vari[0][data.message] ? this.vari[0][data.message] : data.message);
+                        } else {
+                            res(data.memoHtml);
+                        }
+                    });
+                } else {
+                    res('');
+                }
+            } else {
+                res('');
+            }
+        });
+    }
+
+    inspectorsRemarksSaveEvent(attachmentGrp) {
+        this.domain.modifiedRiIdentRec.riRecord.attachmentGrp = attachmentGrp;
+        this.valueChanged();
+    }
+
+    // loadGridData() {
+    //     this.domain.RINonTraceableResultData = this.domain.modifiedRiIdentRec ? (this.domain.modifiedRiIdentRec.linkedNcRecords ? this.domain.modifiedRiIdentRec.linkedNcRecords : []) : [];
+    //     this.mapSource = new DevExpress.data.DataSource({
+    //         store: this.domain.RINonTraceableResultData,
+    //         paginate: false
+    //     });
+    //     this.RINonTraceableResultGridConfig = this.getListGridConfig(this);
+    // }
+
+    getListGridConfig(self) {
+        let gridConfig = new GridController().getGridDefaultConfig();
+        gridConfig.columns = self.getListGridColumns(this.vari[0]);
+        gridConfig.columnAutoWidth = true;
+        gridConfig.wordWrapEnabled = true;
+        gridConfig.export = {
+            enabled: true
+        };
+        gridConfig.scrolling = {
+            mode: 'infinite'
+        };
+        gridConfig.editing = {
+            "mode": 'cell',
+            "allowUpdating": true,
+        };
+        gridConfig.height = 300;
+        gridConfig.bindingOptions = {
+            dataSource: 'vm.results'
+        };
+        let superOnContentReady = gridConfig.onContentReady;
+        gridConfig.onContentReady = (e) => {
+            $log.info('onContentReady');
+            superOnContentReady(e);
+        };
+        let superCustomizeColumns = gridConfig.customizeColumns;
+        gridConfig.customizeColumns = (columns, refreshColumnOnly) => {
+            superCustomizeColumns(columns);
+            if (refreshColumnOnly) {
+                return;
+            }
+            $.each(columns, function (index, col) {
+                if (col.dataField === 'toolNum') {
+                    col.cellTemplate = (container, options) => {
+                        if (options.data.toolNum) {
+                            container.append(`${options.data.toolNum} `);
+                        } else {
+                            container.append(`${""} `);
+                        }
+                        if (options.data.businessUnit == self.userData.businessUnit) {
+                            container.append(self.$compile(`<i class="fa fa-ellipsis-v pull-right cell-findform" ng-click="vm.openAssetNumberFindFormModal(${options.rowIndex})"></i>`)(self.scope));
+                        }
+                    };
+                    // col.validationRules = [
+                    //     {
+                    //         type: "required",
+                    //         message: self.vari[0].PLEASE_ENTER_VALID_APPROVAL_GROUP
+                    //     },
+                    // ];
+                }
+            });
+        };
+        gridConfig.onCellClick = (e) => {
+            if (e.data && e.data.businessUnit != self.userData.businessUnit) {
+                e.component.columnOption("toolNum", "allowEditing", false);
+            } else {
+                e.component.columnOption("toolNum", "allowEditing", true);
+            }
+            e.component.selectRows([e.data], false);
+
+
+        }
+        gridConfig.stateStoring = initGridStateStoring(self, self.stdToolNumGridContainer, self.stdToolNumGenericName);
+        gridConfig.onToolbarPreparing = (e) => {
+            getToolBarConfig(e, self, self.stdToolNumGridContainer, self.stdToolNumGenericName, self.gridConfigList, self.vari[0]);
+        };
+        gridConfig.onRowRemoved = (e) => {
+            this.toolGridDataModified();
+        };
+        gridConfig.onEditorPreparing = (e) => {
+            $log.info('onEditorPreparing', e);
+
+            if (e.dataField == "toolNum") {
+                e.editorOptions.onValueChanged = function (args) {
+                    $log.info('onValueChanged', args);
+                    e.row.data.toolNum = args.value;
+                    self.gridDataModified = true;
+                };
+            }
+        };
+
+        return gridConfig;
+    }
+
+    getUILayoutView() {
+        return [this.generalFields];
+    }
+
+
+    defaultUiFields() {
+        this.generalFields = [{
+                "id": "startDate",
+                "elementType": "date",
+                "displayLabelID": "DATE_STARTED",
+                "isVisible": true,
+                "isReadOnly": false,
+                "dataSourceName": "currentPrevMaintRec",
+                "bindValue": "startDate",
+                "ngChangeEventName": "calibDataModified",
+            },
+            {
+                "id": "supplier",
+                "elementType": "searchableinput",
+                "displayLabelID": "SUPPLIER",
+                "isVisible": true,
+                "isReadOnly": true,
+                "dataSourceName": "currentPrevMaintRec",
+                "bindValue": "supplier",
+                "ngClickEventName":  "handleSupplierFindForm",
+                "isRequiredIconVisible":    false,
+                "ngChangeEventName": "calibDataModified",
+                "ngBlurEventName": "checkSupplier"
+
+            },
+            {
+                "id": "siteCode",
+                "elementType": "dropdown",
+                "displayLabelID": "SITE_CODE",
+                "isVisible": true,
+                "isReadOnly": true,
+                "dataSourceName": "currentPrevMaintRec",
+                "bindValue": "siteCode",
+                "isRequiredIconVisible":    false,
+                "ngChangeEventName": "calibDataModified",
+                "dropdownselection": "siteCodeList"
+
+            },
+            {
+                "id": "cirtificateNumber",
+                "elementType": "input",
+                "displayLabelID": "CIRTIFICATE_NUMBER",
+                "isVisible": true,
+                "isReadOnly": true,
+                "dataSourceName": "currentPrevMaintRec",
+                "bindValue": "cirtificateNumber",
+                "ngChangeEventName": "calibDataModified",
+
+            },
+            {
+                "id": "completeDate",
+                "elementType": "date",
+                "displayLabelID": "DATE_PM_COMPLETED",
+                "isVisible": true,
+                "isReadOnly": false,
+                "dataSourceName": "currentPrevMaintRec",
+                "bindValue": "completeDate",
+                "ngBlurEventName": "",
+                "ngChangeEventName": "calibDataModified",
+
+            },
+            {
+                "id": "endLogin",
+                "elementType": "input",
+                "displayLabelID": "COMPLETED_BY",
+                "isVisible": true,
+                "isReadOnly": false,
+                "dataSourceName": "currentPrevMaintRec",
+                "bindValue": "endLogin",
+                "ngChangeEventName": "calibDataModified",
+
+            },
+            // {
+            //     "id": "calDueDate",
+            //     "elementType": "date",
+            //     "displayLabelID": "DATE_CURRENT_CALIBRATION_DUE",
+            //     "isVisible": true,
+            //     "isReadOnly": false,
+            //     "dataSourceName": "currentPrevMaintRec",
+            //     "bindValue": "calDueDate",
+            //     "ngChangeEventName": "calibDataModified",
+
+            // },
+            // {
+            //     "id": "frequency",
+            //     "elementType": "number",
+            //     "displayLabelID": "FREQUENCY",
+            //     "isVisible": true,
+            //     "isReadOnly": true,
+            //     "dataSourceName": "currentPrevMaintRec",
+            //     "bindValue": "frequency",
+            //     "ngBlurEventName": "",
+            // },
+            // {
+            //     "id": "frequencyType",
+            //     "elementType": "input",
+            //     "displayLabelID": "FREQUENCY_TYPE",
+            //     "isVisible": true,
+            //     "isReadOnly": true,
+            //     "dataSourceName": "currentPrevMaintRec",
+            //     "bindValue": "frequencyType",
+            // },
+            // {
+            //     "id": "nextCalDate",
+            //     "elementType": "date",
+            //     "displayLabelID": "NEXT_CALIBRATION_DATE",
+            //     "isVisible": true,
+            //     "isReadOnly": false,
+            //     "dataSourceName": "currentPrevMaintRec",
+            //     "bindValue": "nextCalDate",
+            //     "ngChangeEventName": "calibDataModified",
+
+            // },
+            {
+                "id": "passOrFail",
+                "elementType": "dropdown",
+                "displayLabelID": "PASS_OR_FAIL",
+                "isVisible": true,
+                "isReadOnly": false,
+                "dataSourceName": "currentPrevMaintRec",
+                "dropdownselection": ['P','F'],
+                "bindValue": "passOrFail",
+                "ngBlurEventName": "",
+                "ngChangeEventName": "calibDataModified",
+
+            },
+            {
+                "id": "ncNumber",
+                "elementType": "input",
+                "displayLabelID": "NC_NUMBER",
+                "isVisible": true,
+                "isReadOnly": true,
+                "dataSourceName": "currentPrevMaintRec",
+                "bindValue": "ncNumber",
+            },
+            {
+                "id": "ncStatus",
+                "elementType": "input",
+                "displayLabelID": "NC_STATUS",
+                "isVisible": true,
+                "isReadOnly": true,
+                "dataSourceName": "currentPrevMaintRec",
+                "bindValue": "ncStatus",
+            },
+            // {
+            //     "id": "calibWithAdj",
+            //     "elementType": "checkbox",
+            //     "displayLabelID": "CALIBRATED_WITH_ADJUSTMENT",
+            //     "isVisible": true,
+            //     "drawRedBorder": false,
+            //     "isReadOnly": true,
+            //     "dataSourceName": "currentPrevMaintRec",
+            //     "bindValue": "calibWithAdj",
+            //     "ngChangeEventName": "",
+            //     "ngChangeEventName": "calibDataModified",
+
+            // },
+            {
+                "id": "startedBy",
+                "elementType": "input",
+                "displayLabelID": "STARTED_BY",
+                "isVisible": true,
+                "isReadOnly": true,
+                "dataSourceName": "currentPrevMaintRec",
+                "bindValue": "startedBy",
+                "ngBlurEventName": "",
+            },
+            {
+                "id": "whoModified",
+                "elementType": "input",
+                "displayLabelID": "REVISED_BY",
+                "isVisible": true,
+                "isReadOnly": true,
+                "dataSourceName": "currentPrevMaintRec",
+                "bindValue": "whoModified",
+            },
+            {
+                "id": "dateModifiedString",
+                "elementType": "input",
+                "displayLabelID": "DATE_MODIFIED",
+                "isVisible": true,
+                "isReadOnly": true,
+                "dataSourceName": "currentPrevMaintRec",
+                "bindValue": "dateModifiedString",
+            },
+            // {
+            //     "id": "calibrationCost",
+            //     "elementType": "number",
+            //     "displayLabelID": "CALIBRATION_COST",
+            //     "isVisible": true,
+            //     "isReadOnly": false,
+            //     "dataSourceName": "currentPrevMaintRec",
+            //     "bindValue": "calibrationCost",
+            //     "ngBlurEventName": "",
+            //     "ngChangeEventName": "calibDataModified",
+
+            // },
+            {
+                "id":                "toolStatus",
+                "elementType":       "codeWithDescription",
+                "displayLabelID":    "TOOL_STATUS",
+                "isVisible":         true,
+                "isReadOnly":        true,
+                "dataSourceName":    "currentPrevMaintRec",
+                "dropdownselection": "statusList",
+                "bindValue":         "toolStatus",
+                "codePropertyName":  "gtStatusCode",
+                "descriptionPropertyName":  "statusDesc",
+
+            },
+            {
+                "id":                "locationCode",
+                "elementType":       "searchableinput",
+                "displayLabelID":    "LOCATION_CODE",
+                "isVisible":         true,
+                "isReadOnly":        true,
+                "dataSourceName":    "currentPrevMaintRec",
+                "bindValue":         "locationCode",
+                // "ngChangeEventName": "handleCaChange",
+                "ngClickEventName":  "openLocationFind",
+                // "showSearch":        false,
+                "isRequiredIconVisible":    false,
+                "ngChangeEventName": "calibDataModified",
+
+            },
+        ];
+    }
+
+    checkSupplier(){
+        if(this.currentPrevMaintRec && this.currentPrevMaintRec.gtsn > 0 && this.currentPrevMaintRec.businessUnit && this.currentPrevMaintRec.supplier && gtMasterRec.calIntOrExt == "E"){
+            this.commonValidateSupplierAndGetSiteCodes(this.currentPrevMaintRec, this.currentPrevMaintRec.supplier, this.currentPrevMaintRec.businessUnit);
+        }
+    }
+
+    handleSupplierFindForm(){
+        let params = {
+            mfgOnly : this.domain.gtType.toolMfgOnly == 'T'
+        }
+        angular.element("#supplierQuery").modal("show");
+        openSupplierFindForm(this, params);
+    }
+
+    supplierFindFormGridClickOK(selectedRow){
+        angular.element( '#supplierQuery' ).modal( 'hide' );
+        if(selectedRow && selectedRow.supplierNumber){
+            this.currentPrevMaintRec.supplier = selectedRow.supplierNumber;
+        }
+    }
+
+    validateSupplierAndGetSiteCodes(){
+        this.checkSupplier();
+    }
+
+    openLocationFind() {
+        angular.element( '#locationQuery' ).modal( 'show' );
+        let lookupParams = {
+            moduleType : "GT"
+        }
+        openLocationFindForm(this, lookupParams, false);
+    }
+
+    locationFindFormGridClickOK ( row ) {
+        angular.element( '#locationQuery' ).modal( 'hide' );
+        if(row && row[0].locateCode){
+            this.currentPrevMaintRec.locationCode = row[0].locateCode;
+        }
+    }
+
+    openStandardRemarks() {
+        let copyToAttachmentDTO = {
+            moduleType : this.inspectorsRemarksSettings.moduleType,
+            rStatus : "A",
+            businessUnit : this.inspectorsRemarksSettings.businessUnit,
+            attachmentGrp : this.inspectorsRemarksSettings.attachmentGrp
+        }
+        angular.element( '#standardTextQuery' ).modal( 'show' );
+        openStandardTextFindForm( this, this.userData.businessUnit, "appliesToGtResult", copyToAttachmentDTO );
+    }
+
+    standardTextFindFormGridClickOK ( memo, attachmentGrp, attachmentGrpUpdated ) {
+        angular.element( '#standardTextQuery' ).modal( 'hide' );
+        if ( this.currentPrevMaintRec.remarkText ) {
+            this.remarkText = this.currentPrevMaintRec.remarkText + "\n" + memo;
+            this.currentPrevMaintRec.remarkText = this.remarkText
+        } else {
+            this.remarkText = memo;
+            this.currentPrevMaintRec.remarkText = this.remarkText
+        }
+        if(attachmentGrpUpdated) {
+            this.inspectorsRemarksSettings.attachmentGrp = attachmentGrp;
+            this.currentPrevMaintRec.attachmentGrp = attachmentGrp;
+        }
+        this.currentPrevMaintRec.isRemarkRevised = 'T';
+        this.dataModified();
+    }
+
+    openStdToolNumAuditTrail(){
+        if(this.domain.gtSelectRow && this.domain.gtSelectRow.toolNum){
+            let params = {
+                gtsn: this.domain.gtSelectRow.gtsn,
+                businessUnit: this.domain.gtSelectRow.businessUnit
+            }
+            this.gtProcessPmResultsService.getGtStdToolsUsedHistoryList(params).then(data =>{
+                if(data.message){
+                    this.warningMessage = data.message
+                    angular.element("#gtPrevMaintResultsWarningModal").modal("show");
+                }
+                else{
+                    this.historyList = data.standardToolUsedHistoryList || [];
+                    angular.element("#stdToolUsageAuditModal").modal("show");
+                    this.stdToolNumHistoryListGridConfig = this.getAuditListGridConfig(this);
+                }
+            })
+        }
+    }
+
+    performSave(){
+        if(!this.validateBeforeSave()){
+            return;
+        }
+        this.saveOrCompleteCalibration(false);
+    }
+
+
+    validateBeforeSave(){
+        if(this.domain.gtType.supValidate == 'V' && !this.currentPrevMaintRec.supplier){
+            this.warningMessage = this.vari[0].ENTER_VALID_SUPPLIER
+            angular.element("#gtPrevMaintResultsWarningModal").modal("show");
+            return false;
+        }
+        return true;
+    }
+
+    validateBeforeCompletion(){
+        if(!this.validateBeforeSave()){
+            return;
+        }
+        else if(!this.currentPrevMaintRec.passOrFail){
+            if(this.domain.gtType.reqPassFail == "P"){
+                this.warningMessage = this.vari[0].ENTER_PASS_FAIL_VALUE_ON_REUSLTS_TAB
+                angular.element("#gtPrevMaintResultsWarningModal").modal("show");
+                return;
+            }
+            else if(this.domain.gtType.reqPassFail == "M" && !this.skipPassFailValidation){
+                this.warningYesNoMessage = this.vari[0].CONTINUE_PASS_FAIL_VALUE_ON_RESULTS_TAB
+                angular.element("#gtPmResultsYesNoWarningModal").modal("show");
+                return;
+            }
+        }
+        if(this.domain.gtType.reqNcCalComplete == 'T' && this.domain.gtType.passOrFail == 'F' && !this.currentPrevMaintRec.ncNumber){
+            this.warningMessage = this.vari[0].FAILED_INSP_CANNOT_BE_COMPLETED_WITH_NO_LINKED_NC
+            angular.element("#gtPrevMaintResultsWarningModal").modal("show");
+            return;
+        }
+        if(this.domain.gtType.reqNcClsCalComplete == 'T' && this.currentPrevMaintRec.ncStatus != 'CLS' && this.currentPrevMaintRec.ncNumber && this.currentPrevMaintRec.ncStatus){
+            this.warningMessage = this.vari[0].INSPECTION_CANNOT_BE_COMPLETED_WITH_AN_OPEN_LINKED_NC
+            angular.element("#gtPrevMaintResultsWarningModal").modal("show");
+            return;
+        }
+        // Criteria validation  gtType.statusRequired == 'T'
+        
+        this.saveOrCompleteCalibration(true);
+    }
+
+    saveOrCompleteCalibration(isComplete){
+        if(this.domain.gtSelectRow.gtsn && this.currentPrevMaintRec.gtsn){
+            this.covertDateFieldsForDB();
+            this.currentPrevMaintRec.remarkText = this.removeHeadAndBodyTagsFromHTML(this.currentPrevMaintRec.remarkText);
+            let params ={
+                isCompleting : isComplete? true: false,
+                isUpdating: !isComplete,
+                gtCalRecordDTO: this.currentPrevMaintRec,
+
+                userAcceptedAllWarnings : this.userAcceptedAllWarnings,
+                gtType: this.userData.gtData.gtype,
+                businessUnit : this.domain.gtSelectRow.businessUnit,
+                gtsn: this.domain.gtSelectRow.gtsn,
+                toolValidWarningAccepted : this.toolValidWarningAccepted ? true : false,
+                recordType: "PREVENTIVE_MAINTENANCE"
+            }
+            this.gtProcessPmResultsService.updateGtCalibResultRecord(params).then(data =>{
+                if(data.message && !data.message.includes("TOOL_VALID_FAILED=") && !data.message.includes("CRIT_STATUS_VALID_FAILED=")){
+                    this.handleValidationErrors(data.message);
+                }
+                else if(data.message && data.message.includes("TOOL_VALID_FAILED=")){
+                    this.handleFailedToolValidation(data.message);
+                }
+                else if(data.message && data.message.includes("CRIT_STATUS_VALID_FAILED=")){
+                    this.handleFailedValidation(data.message, this.vari[0].GT_CRIT_STATUS_VALIDATION_FAILED);
+                }
+                else{
+                    this.userAcceptedAllWarnings = false;
+                    this.skipPassFailValidation = false;
+                    this.toolValidWarningAccepted = false;
+                    this.domain.gtSelectRow.inspStatus = 'C';
+                    this.loadData();
+                }
+            });
+        }
+    }
+
+    handleFailedToolValidation(message){
+        this.critCodeString = message.split("=")[1];
+        let errorMessage ="";
+        if(this.domain.gtType.toolNumbersEntered == 'P'){
+            errorMessage = this.vari[0].GT_COMPLETE_TOOL_VALIDATION_FAILED;
+            errorMessage = errorMessage.replace("%1%", this.critCodeString);
+            this.warningMessage = errorMessage;
+            angular.element("#gtPrevMaintResultsWarningModal").modal("show");
+        }
+        else if(this.domain.gtType.toolNumbersEntered == 'M'){
+            errorMessage = this.vari[0].GT_COMPLETE_TOOL_VALIDATION_FAILED_YES_NO;
+            errorMessage = errorMessage.replace("%1%", this.critCodeString);
+            this.warningYesNoMessage = errorMessage;
+            angular.element("#gtPmResultsYesNoWarningModal").modal("show");
+        }
+    }
+
+    handleFailedValidation(message, warningLangValue){
+        let failedValueString = message.split("=")[1];
+        let errorMessage ="";
+        errorMessage = warningLangValue;
+        errorMessage = errorMessage.replace("%1%", failedValueString);
+        this.warningMessage = errorMessage;
+        angular.element("#gtPrevMaintResultsWarningModal").modal("show");
+    }
+
+    warningYesNoClickYes(){
+        switch(this.warningYesNoMessage){
+            case this.vari[0].CONTINUE_PASS_FAIL_VALUE_ON_RESULTS_TAB:
+                this.skipPassFailValidation = true;
+                this.validateBeforeCompletion();
+                break;
+            case this.vari[0].GT_COMPLETE_TOOL_VALIDATION_FAILED_YES_NO.replace("%1%", this.critCodeString):
+                this.toolValidWarningAccepted = true;
+                this.validateBeforeCompletion();
+                break;
+            default:
+                break;
+        }
+    }
+
+    warningYesNoClickNo(){
+        switch(this.warningYesNoMessage){
+            case this.vari[0].CONTINUE_PASS_FAIL_VALUE_ON_RESULTS_TAB:
+                this.skipPassFailValidation = false;
+                setTimeout($("#passOrFail").focus(),200);
+                break;
+            case this.vari[0].GT_COMPLETE_TOOL_VALIDATION_FAILED_YES_NO.replace("%1%", this.critCodeString):
+                this.toolValidWarningAccepted = false;
+                break;
+            default:
+                break;
+        }
+    }
+
+
+    warningYesNoClickYes2() {
+        // if (this.addingAssociatedWO) {
+        //     this.deleteAssocWOClickYes();
+        // } else {
+        let index = this.savedDataWarningMsgs.indexOf(this.focusId);
+        if (index > -1) {
+            this.savedDataWarningMsgs.splice(index, 1);
+        }
+
+        angular.element('#gtPmResultsYesNoWarningModal2').modal('hide');
+        this.showNextWarningMessage();
+        // }
+    }
+
+    warningYesNoClickNo2() {
+        angular.element('#gtPmResultsYesNoWarningModal2').modal('hide');
+        this.doFocus();
+    }
+
+    showNextWarningMessage() {
+        if (this.savedDataWarningMsgs.length) {
+            let key = this.savedDataWarningMsgs[0];
+
+            this.focusId = key;
+            this.warningYesNoMessage2 = this.vari[0].YES_NO_VARIABLE;
+            this.warningYesNoMessage2 = this.warningYesNoMessage2.replace("%1%", this.vari[0][this.lookUpUIElementById[key].displayLabelID]);
+            
+            angular.element('#gtPmResultsYesNoWarningModal2').modal('show');
+            return false;
+        } else {
+            this.userAcceptedAllWarnings = true;
+            // this.saveNcDataToDb();
+            return true;
+        }
+    }
+
+    IsJsonString(str) {
+        try {
+            JSON.parse(str);
+        } catch (e) {
+            return false;
+        }
+        return true;
+    }
+
+    handleValidationErrors(message) {
+        if (message.indexOf("exception") >= 0 || !this.IsJsonString(message)) {
+            this.warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
+            angular.element('#gtPrevMaintResultsWarningModal').modal('show');
+        } else {
+            this.warningMessage = '';
+            this.focusId = "";
+            this.validData = true;
+            this.savedDataWarningMsgs = [];
+            this.userAcceptedAllWarnings = false;
+
+            let errors = JSON.parse(message);
+            let str = "";
+            let errorMsg = "";
+
+            Object.keys(errors).forEach(key => {
+                if (errors[key] == 'V' || errors[key] == 'N') {
+                    this.validData = false;
+                    this.lookUpUIElementById[key].drawRedBorder = true;
+                    str = this.vari[0].ENTER_VALID_VARIABLE;
+                    errorMsg += str.replace("%1%", this.vari[0][this.lookUpUIElementById[key].displayLabelID]) + '\n';
+                    if (this.focusId == "") {
+                        this.focusId = key;
+                    }
+                    
+                } else {
+                    this.savedDataWarningMsgs.push(key);
+                }
+            });
+
+            if (!this.validData) {
+                // If there are Errors, user cannot continue.
+                this.savedDataWarningMsgs = [];
+                this.warningMessage = errorMsg;
+                angular.element('#gtPrevMaintResultsWarningModal').modal('show');
+            } else {
+                // If there are Warnings, user must accept them to continue
+                if (this.savedDataWarningMsgs != []) {
+                    this.showNextWarningMessage();
+                }
+            }
+        }
+    }
+
+    doFocus() {
+        if (this.focusId) { //set focus for validation.
+            $('#' + this.focusId).focus();
+            this.focusId = "";
+        }
+    }
+
+    allowGenerateNc(){
+        let allowNcCreate = true;
+        if(!this.currentPrevMaintRec || this.currentPrevMaintRec.passOrFail == 'P' || !this.domain.gtSelectRow || !this.domain.gtSelectRow.businessUnit){
+            allowNcCreate = false;
+        }
+        return allowNcCreate;
+    }
+
+
+    openAssetNumberFindFormModal(index) {
+        let datagrid = getGridInstance(this.stdToolNumGridContainer);
+        this.gridKey = datagrid.getKeyByRowIndex(index);
+        angular.element('#assetNumberQuery').modal('show');
+        let gtData = {
+            gtype: this.userData.gtData.gtype,
+            stockRoom: this.userData.gtData.stockRoom,
+            calStandard: true,
+            readOnly: false
+        };
+        openAssetNumberFindForm(this, false, gtData, null);
+    }
+
+    openAssetNumberFindFormModalMutiple() {
+        angular.element('#assetNumberQuery').modal('show');
+        let gtData = {
+            gtype: this.userData.gtData.gtype,
+            stockRoom: this.userData.gtData.stockRoom,
+            calStandard: true,
+            readOnly: false
+        };
+        openAssetNumberFindForm(this, true, gtData, null);
+    }
+
+
+    assetNumberFindFormGridClickOK(dataList, multiSelect){
+        angular.element('#assetNumberQuery').modal('hide');
+        if(multiSelect && dataList && dataList.length > 0){
+            for(let i =0;i<dataList.length;i++){
+                let existingTools = this.stdToolNumGridData ? this.stdToolNumGridData.map(row => row.toolNum) : [];
+                if(existingTools.includes(dataList[i].toolNum)){
+                    this.warningMessage = this.vari[0].DUPLICATE_TOOL_NUMBER_EXIST;
+                    this.warningMessage = this.warningMessage.replace("%1%",dataList[i].toolNum);
+                    angular.element("#gtPrevMaintResultsWarningModal").modal("show");
+                    break
+                }
+                this.addToolToGridDataSource(dataList[i]);
+            }
+        } 
+        else if(!multiSelect && dataList){
+            let existingTools = this.stdToolNumGridData ? this.stdToolNumGridData.map(row => row.toolNum) : [];
+            if(existingTools.includes(dataList[0].toolNum)){
+                this.warningMessage = this.vari[0].DUPLICATE_TOOL_NUMBER_EXIST;
+                this.warningMessage = this.warningMessage.replace("%1%",dataList[0].toolNum);
+                angular.element("#gtPrevMaintResultsWarningModal").modal("show");
+                return;
+            }
+            this.gridKey.toolNum = dataList[0].toolNum;
+            this.gridKey.toolDesc = dataList[0].toolNumDesc;
+            this.gridKey.businessUnit =  dataList[0].businessUnit;
+            this.toolGridDataModified();
+        }
+    }
+
+    addToolToGridDataSource(record){
+        let row ={
+            gtCalStdUsedPk:0,
+            gtsn : this.domain.gtSelectRow.gtsn,
+            toolNum: record ? record.toolNum : "",
+            businessUnit: record ? record.businessUnit : "",
+            dateUsed: null,
+            autoLoad: 'F',
+            appliesToInspection: 'F',
+            whoModified: this.userData.loginId,
+            dateModified: null,
+            toolDesc : record? record.toolNumDesc : ""
+        }
+        this.stdToolNumGridData.push(row);
+        this.toolGridDataModified();
+    }
+
+    toolGridDataModified(){
+        this.gridDataModified = true;
+    }
+
+    cancelToolGridEdit(){
+        this.stdToolNumGridData = angular.copy( this.origStdToolNumGridData );
+        this.gridDataModified = false;
+    }
+
+    addSingleToolRecord() {
+        this.addToolToGridDataSource();
+        this.selectedRelationIndex = this.stdToolNumGridData.length - 1;
+        let dataGrid = getGridInstance(this.stdToolNumGridContainer);
+        dataGrid.selectRowsByIndexes(this.selectedRelationIndex);
+    }
+
+    deleteTool(){
+        let dataGrid = getGridInstance(this.stdToolNumGridContainer);
+        let rowKeys = dataGrid.getSelectedRowKeys();
+        if(!rowKeys || !rowKeys[0]){
+            this.warningMessage = this.vari[0].PLEASE_SELECT_A_ROW_TO_PERFORM_DELETE;
+            angular.element("#gtPrevMaintResultsWarningModal").modal("show");
+            return;
+        }
+        let rIndex = gridGetRowIndexByKey(this.stdToolNumGridContainer, rowKeys[0]);
+        dataGrid.deleteRow(rIndex);
+    }
+
+    saveToolGridData(){
+        if(this.validateSavingToolData()){
+            let params = {
+                stdToolUsedList : this.stdToolNumGridData,
+                gtsn: this.domain.gtSelectRow.gtsn,
+                businessUnit: this.domain.gtSelectRow.businessUnit,
+                inspType: "PREVENTIVE_MAINTENANCE"
+            }
+            this.gtProcessPmResultsService.saveUpdateDeleteCalibStdTools(params).then(data =>{
+                if(data.message && !data.message.includes("STD_TOOL_INVALID_FAILED=")  && !data.message.includes("STD_TOOL_DUE_DATE_FAILED=")){
+                    this.warningMessage = data.message;
+                    angular.element("#gtPrevMaintResultsWarningModal").modal("show");
+                }
+                else if(data.message &&data.message.includes("STD_TOOL_INVALID_FAILED=")){
+                    this.handleFailedValidation(data.message, this.vari[0].FOLLOWING_TOOLS_ARE_INVALID_PLEASE_ENTER_VALID_TOOL_NUM);
+                }
+                else if(data.message && data.message.includes("STD_TOOL_DUE_DATE_FAILED=")){
+                    this.handleFailedValidation(data.message, this.vari[0].STD_TOOL_OVERDUEW_OR_ASSET_STATUS_MARKED_PREVENT_USAGE);
+                }
+                else{
+                    this.getStandardToolNumbers();
+                }
+            })
+        }
+    }
+
+    validateSavingToolData(){
+        if(this.stdToolNumGridData){
+            for(let i =0; i< this.stdToolNumGridData.length;i++){
+                if(!this.stdToolNumGridData[i].toolNum){
+                    this.warningMessage = this.vari[0].PLEASE_ENTER_TOOL_NUM_BEFORE_CONTI
+                    angular.element("#gtPrevMaintResultsWarningModal").modal("show");
+                    return false;
+                }
+            }
+        }
+        return true;
+    }
+
+
+    //Maint Scheduling grid
+    getMaintScheGridConfig(self) {
+        let gridConfig = new GridController().getGridDefaultConfig();
+        gridConfig.columns = self.getMaintSchedulingListGridColumns(this.vari[0]);
+        gridConfig.columnAutoWidth = true;
+        gridConfig.wordWrapEnabled = true;
+        gridConfig.export = {
+            enabled: true
+        };
+        gridConfig.scrolling = {
+            mode: 'infinite'
+        };
+        gridConfig.height = 300;
+        gridConfig.bindingOptions = {
+            dataSource: 'vm.results'
+        };
+        let superOnContentReady = gridConfig.onContentReady;
+        gridConfig.onContentReady = (e) => {
+            $log.info('onContentReady');
+            superOnContentReady(e);
+        };
+        return gridConfig;
+    }
+
+
+}
+
+export default GtProcessPmResultsController;

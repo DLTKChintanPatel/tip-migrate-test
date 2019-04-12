@@ -1,5 +1,5 @@
 
-// LINT_TAG 5A485BA5045D9BE447BF2F5AE9F2D25509DCFEF860DE24E5C6F56EAB5B2F9F61
+// LINT_TAG E800305F4D990B86BF8EA821417FE19675EECA88C96417CC459CDEE790F44652
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -531,6 +531,7 @@ export function openAssetNumberFindForm(pageScope, selectionModeMultiple, gtData
     if(gtData) {
         clearObject.gtype = gtData.gtype;
         clearObject.stockRoom = gtData.stockRoom;
+        clearObject.calStandard = gtData.calStandard ? true : false;
         childScope.gtDataReadOnly = gtData.readOnly;
     }
     let fixedStatusList = [];

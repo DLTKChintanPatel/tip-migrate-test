@@ -1,4 +1,4 @@
-// LINT_TAG C48AE8CFCBD5966A131511CDB2948E73057976D44AD71D3A941AAFF18FDF93B6
+// LINT_TAG A91B407910E0B9FEA8EE759D028FC3AD1C88C950234BB779273E31148D687764
 'use strict';
 import $log from 'hlog';
 import RiMaintenanceController from '../riMaintenance.controller'
@@ -27,7 +27,8 @@ import { openPartFamilyFindForm } from '../../common/partFamilyFindForm/partFami
 import { openCustomerFindForm } from '../../common/customerFindForm/customerFindForm.controller';
 import { openAlternatePartFindForm } from '../../common/alternatePartFindForm/alternatePartfindForm.controller';
 import { openPartGroupFindForm } from '../../common/partGroupFindForm/partGroupFindForm.controller';
-
+import { openManufacturerFindForm } from '../../common/manufacturerFindForm/manufacturerFindForm.controller';
+import { openZoomMemoForm } from '../../common/zoomMemoForm/zoomMemoForm.controller';
 import { openRISerialNumberModal } from '../../receivingInspection/receivingInspectionModals/RISerialNumber/RISerialNumber.controller';
 import { openRITraceabilityModal } from '../../receivingInspection/receivingInspectionModals/RITraceability/RITraceability.controller';
 import { openRiAuditTrailModal } from '../../receivingInspection/receivingInspectionModals/RiAuditTrail/RiAuditTrail.controller';
@@ -1709,7 +1710,7 @@ class RiMaintenanceIdentificationController extends RiMaintenanceController {
             },
             {
                 "id": "manufacturer",
-                "elementType": "input",
+                "elementType": "searchableinput",
                 "displayLabelID": "MANUFACTURER",
                 "isVisible": true,
                 "isReadOnly": this.domain.isFieldsReadOnly,
@@ -1725,6 +1726,7 @@ class RiMaintenanceIdentificationController extends RiMaintenanceController {
                 "isNullIconVisible": true,
                 "isValidationIconVisible": true,
                 "isDrilldown": true,
+                "ngClickEventName": 'openManufacturerFindForm',
                 "drilldownClickEventName": "manufacturerDrillDownOpen"
             },
             {
@@ -1802,7 +1804,7 @@ class RiMaintenanceIdentificationController extends RiMaintenanceController {
             },
             {
                 "id": "customerNumber",
-                "elementType": "input",
+                "elementType": "searchableinput",
                 "displayLabelID": "CUSTOMER",
                 "isVisible": true,
                 "isReadOnly": this.domain.isFieldsReadOnly,
@@ -1852,7 +1854,7 @@ class RiMaintenanceIdentificationController extends RiMaintenanceController {
                 "dataSourceName": "domain.modifiedRiIdentRec.riRecord",
                 "bindValue": "riComment",
                 "ngChangeEventName": "valueChanged",
-                //"zoomMemoEventName": "openZoomMemoForm",
+                "zoomMemoEventName": "openZoomMemoForm",
                 "isLockIconVisible": false,
                 "isRequiredIconVisible": false,
                 "isLookupIconVisible": false,
@@ -2148,6 +2150,20 @@ class RiMaintenanceIdentificationController extends RiMaintenanceController {
         }
     }
 
+    openManufacturerFindForm(data) {
+        angular.element('#manufacturerQuery').modal('show');
+        openManufacturerFindForm(this);
+    }
+
+
+    manufacturerFindFormGridClickOK(data) {
+        angular.element('#manufacturerQuery').modal('hide');
+        if(data && data.length > 0 && data[0].manufacturer) {
+            this.domain.modifiedRiIdentRec.riRecord.manufacturer = data[0].manufacturer;
+            this.valueChanged();
+        }
+    }
+
     // Info Drill Down / Spy Glass
 
     whoModifiedDrillDownOpen() {
@@ -2161,12 +2177,12 @@ class RiMaintenanceIdentificationController extends RiMaintenanceController {
 
     supplierDrillDownOpen() {
         // TODO: replace UNKNOWN with the correct value
-        this.showInfoDrilldownFrom(this.domain.modifiedRiIdentRec.riRecord.supplier, this.vari[0].SUPPLIER, this.enums.INFO_DRILLDOWN_TYPE.UNKNOWN);
+        this.showInfoDrilldownFrom(this.domain.modifiedRiIdentRec.riRecord.supplier, this.vari[0].SUPPLIER, this.enums.INFO_DRILLDOWN_TYPE.SUPPLIER);
     }
 
     commRefNumDrillDownOpen() {
         // TODO: replace UNKNOWN with the correct value
-        this.showInfoDrilldownFrom(this.domain.modifiedRiIdentRec.riRecord.commRefNum, this.vari[0].COMMODITY_CODE, this.enums.INFO_DRILLDOWN_TYPE.UNKNOWN);
+        this.showInfoDrilldownFrom(this.domain.modifiedRiIdentRec.riRecord.commRefNum, this.vari[0].COMMODITY_CODE, this.enums.INFO_DRILLDOWN_TYPE.COMMODITY);
     }
 
     startedByDrillDownOpen() {
@@ -2179,12 +2195,12 @@ class RiMaintenanceIdentificationController extends RiMaintenanceController {
 
     manufacturerDrillDownOpen() {
         // TODO: replace UNKNOWN with the correct value
-        this.showInfoDrilldownFrom(this.domain.modifiedRiIdentRec.riRecord.manufacturer, this.vari[0].MANUFACTURER, this.enums.INFO_DRILLDOWN_TYPE.UNKNOWN);
+        this.showInfoDrilldownFrom(this.domain.modifiedRiIdentRec.riRecord.manufacturer, this.vari[0].MANUFACTURER, this.enums.INFO_DRILLDOWN_TYPE.MANUFACTURER);
     }
 
     customerNumberDrillDownOpen() {
         // TODO: replace UNKNOWN with the correct value
-        this.showInfoDrilldownFrom(this.domain.modifiedRiIdentRec.riRecord.customerNumber, this.vari[0].CUSTOMER, this.enums.INFO_DRILLDOWN_TYPE.UNKNOWN);
+        this.showInfoDrilldownFrom(this.domain.modifiedRiIdentRec.riRecord.customerNumber, this.vari[0].CUSTOMER, this.enums.INFO_DRILLDOWN_TYPE.CUSTOMER);
     }
 
     showInfoDrilldownFrom(fieldData, caption, type) {
@@ -2204,6 +2220,13 @@ class RiMaintenanceIdentificationController extends RiMaintenanceController {
         openRISerialNumberModal();
         this.scope.$broadcast('INITIALIZE_SERIAL_MODAL');
     }
+
+    openZoomMemoForm(element) {
+        this.zoomElement = element;
+        angular.element("#zoomMemo").modal("show")
+        openZoomMemoForm(this);
+    }
+
 
     updateSerialList(data) {
         this.transactList = angular.copy(data);

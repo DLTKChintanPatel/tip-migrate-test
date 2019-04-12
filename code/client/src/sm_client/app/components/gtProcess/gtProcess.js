@@ -1,4 +1,4 @@
-// LINT_TAG 27649F6F3055CEF8F2D6D25CC2345DBE1A6C2D65A079572FA8DC0C64682AE8D0
+// LINT_TAG 3B854F4E671898AC36AED19DF4A7E4F5AFFDFA7EF77731E8EEC631649A0E8A91
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -17,6 +17,8 @@ import gtProcessIdent from './gtProcessIdent/gtProcessIdent';
 import gtProcessToolCriteria from './gtProcessToolCriteria/gtProcessToolCriteria';
 import gtProcessPmResult from './gtProcessPmResult/gtProcessPmResult';
 import GtProcessCaliResults from './gtResults/gtProcessCaliResults/gtProcessCaliResults';
+import GtProcessPmResults from './gtResults/gtProcessPmResults/gtProcessPmResults';
+
 // import RINonTraceableResult from './receivingInspectionResult/nonTraceableResult/nonTraceableResult';
 //'warehousefindform',
 let gtProcessModule = angular.module( 'app.gtprocess', [
@@ -25,7 +27,8 @@ let gtProcessModule = angular.module( 'app.gtprocess', [
     gtProcessIdent.name,
     gtProcessToolCriteria.name,
     gtProcessPmResult.name,
-    GtProcessCaliResults.name
+    GtProcessCaliResults.name,
+    GtProcessPmResults.name
 ] )
     .config( ( $stateProvider, $urlRouterProvider )=>{
         $urlRouterProvider.otherwise( '/' );

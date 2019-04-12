@@ -1,4 +1,4 @@
-// LINT_TAG F6CD7E48EC73DC46DB7454771FAD1AEB88E4FAA4801FDA40FE910A342F2F4935
+// LINT_TAG 96C4C695AF962D2A27F49C45C9162875C1C936CF165C5B1175271D89B8AF1EEE
 'use strict';
 import $log from 'hlog';
 import IpInspectController from '../ipInspect.controller';
@@ -2976,6 +2976,7 @@ class IpInspectResultController extends IpInspectController {
     openTraceableHistory(){
         this.traceableHistoryListGridConfig = this.getTraceableHistoryListGridConfig();
         let params = {
+            workOrder: this.inspectionData.ipRec.workOrder,
             serialNumber: this.ipResultTransRow.serialNum,
             partNumber: this.ipResultTransRow.partNumber,
             businessUnit: this.userData.businessUnit

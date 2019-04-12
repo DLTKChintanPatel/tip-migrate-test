@@ -1,4 +1,4 @@
-// LINT_TAG 1B2C8D63B429B35EC3FEC869A1E7ECD06014E33C9034A51BCDBA0F2B1F9E8F2E
+// LINT_TAG C0D62DB2C0E5C50101CA3A34102731549CD1285A300212F8C07DFB9310A7AFB0
 'use strict';
 
 class GtProcessCaliResultsService {
@@ -16,6 +16,18 @@ class GtProcessCaliResultsService {
 
     getGtStdToolsUsedHistoryList(request){
         return this.dataService.getGtStdToolsUsedHistoryList(request).then(result => result.data);
+    }
+
+    getMemoText(request) {
+        return this.dataService.getMemo(request).then(result => result.data);
+    }
+
+    saveUpdateDeleteCalibStdTools(request){
+        return this.dataService.saveUpdateDeleteCalibStdTools(request).then(result => result.data);
+    }
+
+    updateGtCalibResultRecord(request){
+        return this.dataService.updateGtCalibResultRecord(request).then(result => result.data);
     }
 
     static factory(dataService) {

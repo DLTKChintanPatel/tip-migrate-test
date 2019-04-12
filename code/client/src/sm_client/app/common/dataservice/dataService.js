@@ -1,4 +1,4 @@
-// LINT_TAG 1108A8CC06886ECF72027F5C82B592F55F99DCBEE82D3CCE49ACEE79286F0D2
+// LINT_TAG DB79491CC530889F42E8A7C010620516CB08C0567CDB510B133030C353700C9C
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -7088,6 +7088,14 @@ class DataService {
 
     updateGtCalibResultRecord(params){
         return this.doPut('gt/updateGtCalibResultRecord', params);
+    }
+
+    saveUpdateDeleteCalibStdTools(params){
+        return this.doPut('gt/saveUpdateDeleteCalibStdTools', params);
+    }
+
+    getGtPmSchedulingList(params){
+        return this.doPut('gt/getGtPmSchedulingList', params);
     }
 
     getRiTransactHistList(params) {

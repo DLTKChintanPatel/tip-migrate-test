@@ -62,18 +62,25 @@
                         {{vm.vari[0].RESULT}}
                     </a>
             </li> -->
+            <!-- ng-if="vm.domain.processChoice == 'C'" -->
             <li id="gtCaliResult" role="presentation" ui-sref-active="active" style="max-width:12em" ng-if="true">
                 <a id="caliResults" ng-attr-title="{{vm.vari[0].CALIBRATION_RESULTS}}" class="inner_tab wrap-lablel" ui-sref="app.gtprocess.gtprocesscaliresults"
                     aria-controls="tab_disposition" role="tab">
                     {{vm.vari[0].CALIBRATION_RESULTS}}
                 </a>
             </li>
-            <li id="auditResult" role="presentation" ui-sref-active="active" style="max-width:12em" ng-if="false">
+            <li id="gtPmResult" role="presentation" ui-sref-active="active" style="max-width:12em" ng-if="true">
+                <a id="pmResults" ng-attr-title="{{vm.vari[0].PM_RESULTS}}" class="inner_tab wrap-lablel" ui-sref="app.gtprocess.gtprocesspmresults"
+                    aria-controls="tab_disposition" role="tab">
+                    {{vm.vari[0].PM_RESULTS}}
+                </a>
+            </li>
+            <!-- <li id="auditResult" role="presentation" ui-sref-active="active" style="max-width:12em" ng-if="false">
                 <a id="tab_4" ng-attr-title="{{vm.vari[0].RESULTS}}" class="inner_tab wrap-lablel" ui-sref="app.receivinginspection.traceableresult"
                     aria-controls="tab_disposition" role="tab">
                     {{vm.vari[0].RESULTS}}
                 </a>
-            </li>
+            </li> -->
             <li style="float:right" ng-if="vm.domain.locus === 'SFE'">
                 <button class="btn btn-md btn-sm btn-default pull-right" style="margin-top: 5px" ng-attr-title="{{vm.vari[0].FULL_SCREEN}}" ng-click="vm.fullScreenModal()"> <span class="glyphicon glyphicon-fullscreen"></span></button>
             </li>
