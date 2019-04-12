@@ -85,6 +85,7 @@
     <p ng-if="vm.sfePwadmin.allowViewWorkOrderNotes == 'T'">
         <label>{{vm.vari[0].WO_NOTES}}:</label>
         <textarea class="form-control form-control-static" resize="none" rows="4" readonly ng-model="vm.woNotes"></textarea>
+        <attachmentbar class="dropdown" settings="vm.workOrderAttachSettings"  save-parent="vm.saveAttachments(attachmentGrp)"></attachmentbar>
     </p>
     <p>{{vm.vari[0].WO_NUMBER}}:
         <span class="blue-text">{{vm.woNumber}}</span>
@@ -210,8 +211,8 @@
         <!-- for witness, remove operationStatus== 'S' if not needed-->
         <button class="btn btn-md btn-sm btn-primary" ng-hide="!(vm.$state.current.url =='/sfeoperations' || vm.$state.current.url == '/sfeinstructions')" ng-disabled="vm.domain.currentOperationInfo.woOperationStepRecord.reqSfeWitness =='N' || vm.domain.currentOperationInfo.woOperationStepRecord.reqSfeWitness == 'null'" ng-click="vm.addWitness()"> {{ vm.vari[0].WITNESS }}</button>
         <div class="pull-right" style="display: -webkit-inline-box">
-            <button class="btn btn-md btn-sm btn-primary " ng-hide="vm.userData.businessUnitObj.activateTimeCharging == 'F'" ng-if="vm.domain.sfeClockState.transactType != 'I' && !vm.sfeViewOnly" ng-attr-title="{{vm.vari[0].CLOCK_OFF}}" ng-click="vm.clockOff()"> <span class="glyphicon glyphicon-time"></button>
-            <button class="btn btn-md btn-sm btn-default " ng-hide="vm.userData.businessUnitObj.activateTimeCharging == 'F'"  ng-if="vm.domain.sfeClockState.transactType == 'I' && !vm.sfeViewOnly" ng-disabled="vm.clockOnDisable" ng-attr-title="{{vm.vari[0].CLOCK_ON}}" ng-click="vm.performClockOn()"> <span class="glyphicon glyphicon-time"></button>
+            <button class="btn btn-md btn-sm btn-primary " ng-hide="vm.userData.businessUnitObj.activateTimeCharging == 'F' || !vm.clockOnActive" ng-if="!vm.sfeViewOnly" ng-attr-title="{{vm.vari[0].CLOCK_OFF}}" ng-click="vm.clockOff()"> <span class="glyphicon glyphicon-time"></button>
+            <button class="btn btn-md btn-sm btn-default " ng-hide="vm.userData.businessUnitObj.activateTimeCharging == 'F' || vm.clockOnActive"  ng-if="!vm.sfeViewOnly" ng-attr-title="{{vm.vari[0].CLOCK_ON}}" ng-click="vm.performClockOn()"> <span class="glyphicon glyphicon-time"></button>
             <button class="btn btn-md btn-sm btn-primary" ng-hide="vm.userData.businessUnitObj.activateTimeCharging == 'F'" ng-disabled="vm.viewTimeDisabled" ng-click="vm.getViewTimeData()"> {{ vm.vari[0].VIEW_TIME }}</button>
             <button class="btn btn-md btn-sm btn-default" ng-attr-title="{{vm.vari[0].LEGEND}}" ng-click="vm.openLegendModal()"> <span class="glyphicon glyphicon-list-alt"></span> </button>
             <button class="btn btn-md btn-sm btn-default" ng-attr-title="{{vm.vari[0].FULLSCREEN}}" ng-click="vm.fullScreenModal()"> <span class="glyphicon glyphicon-fullscreen"></span></button>

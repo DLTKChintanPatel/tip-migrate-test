@@ -1,4 +1,4 @@
-// LINT_TAG 157F96755BA666EB15F1FEF127632A0621E6EB9360AB3D091759384771364A8C
+// LINT_TAG 8932C06D7BFFB3E3B12905962E96191497ACE92E8E110B5AEB961677F190C3F5
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -201,6 +201,18 @@ class ShopFloorExecutionController extends ComponentController {
             "attachmentGrp": 0,
             "viewingDoc": false
         };
+        this.workOrderAttachSettings = {
+            "isViewOnly":          true,
+            "moduleType":          "G",
+            "canInsertAttachment": true,
+            "maxAttachmentSize":   0,
+            "allowProprietary":    false,
+            "canShowProprietary":  false,
+            "businessUnit":        "",
+            "attachmentGrp":       0,
+            "viewingDoc":          false
+        };
+        this.setupAttachBars( this.workOrderAttachSettings );
         this.setupAttachBars(this.operationAttachSettings);
         this.setupAttachBars(this.lowerLevelAttachSettings);
 
@@ -907,6 +919,7 @@ class ShopFloorExecutionController extends ComponentController {
             if (this.sfePwadmin.allowViewWorkOrderNotes == "T") {
                 this.loadMemoText(rowData, thisScope);
             }
+            thisScope.workOrderAttachSettings.attachmentGrp = rowData.attachmentGrp;
             thisScope.partIsOnHold = (rowData.partIsOnHold == "T");
             thisScope.woIsActive = (rowData.rstatus == "A");
         }
