@@ -1836,7 +1836,6 @@ public class GageAndToolService {
                 long instMtsn = memoService.saveMemoHtml("GT", request.getBusinessUnit(), request.getGtCalRecordDTO().getRemarkText(), request.getGtCalRecordDTO().getCalRecMtsn());
                 gtCalRecordFromReq.setCalRecordMtsn(instMtsn);
             }
-//            this.handleClibrationDates(gtCalRecordFromReq, gtMaster, gtType, request);
             Date today = dateUtils.getCurrentDBDate();
             gtCalRecordFromReq.setWhoModified(userInfo.getLoginId());
             gtCalRecordFromReq.setDateModified(today);
@@ -1857,7 +1856,8 @@ public class GageAndToolService {
                 }
                 gtCalRecordFromReq.setCalComplete("T");
                 gtCalRecordFromReq.setCompleteDate(today);
-                gtMaster.setCalStatus("C");
+                gtCalRecordFromReq.setEndLoginid(userInfo.getLoginId());
+                
                 gtMaster.setEscCalibLoginid("");
                 gtMaster.setPassFail(gtCalRecordFromReq.getCalPassFail());
                 
@@ -1900,19 +1900,23 @@ public class GageAndToolService {
     //                    gtCalRecordFromReq.setNextCalDate(null);
     //                    gtMaster.setCalDueDate(null);
     //                }
-                    if(request.isIsCompleting() || isLocationUpdated){
-                        if(gtMaster.getToolNumRev() != null){
-                            gtMaster.setToolNumRev(gtMaster.getToolNumRev() + 1);
-                        }
-                        if(gtMaster.getTotalNumUses() != null){
-                            gtMaster.setTotalNumUses(gtMaster.getTotalNumUses() + 1);
-                        }
-                        gtMaster.setCalUses(gtMaster.getCalUses() != null? gtMaster.getCalUses() + 1 : null);
-                        gtMasterDAO.saveOrUpdateGtMaster(gtMaster, false);
-                    }
+
+                    // DDD: Saw int he database trace hence inplemented following
+                    gtMaster.setToolNumRev(gtMaster.getToolNumRev() != null? gtMaster.getToolNumRev() + 1 : 1);
+                    gtMaster.setTotalNumUses(gtMaster.getTotalNumUses() != null? gtMaster.getTotalNumUses() + 1 : 1);
+                    gtMaster.setCalUses(gtMaster.getCalUses() != null? gtMaster.getCalUses() + 1 : 1);
+                    
+                    gtMaster.setCalStatus("C");
+                    gtMasterDAO.saveOrUpdateGtMaster(gtMaster, false);
                 }
                 else{
                     this.handlePMCompletion(gtCalRecordFromReq, gtMaster, request.getGtCalRecordDTO().getGtsn(), request.getGtCalRecordDTO().getToolNum(), today, gtType);
+                }
+            }
+            else{
+                if(isLocationUpdated){
+                    gtMaster.setToolNumRev(gtMaster.getToolNumRev() != null? gtMaster.getToolNumRev() + 1 : 1);
+                    gtMasterDAO.saveOrUpdateGtMaster(gtMaster, false);
                 }
             }
             
@@ -1938,7 +1942,7 @@ public class GageAndToolService {
         }
         else{
             response =  new GtProcCalibResultsResponseDTO();
-            response.setMessage("NO_CHANGES_MADE");
+//            response.setMessage("NO_CHANGES_MADE");
         }
         
         return response;  
@@ -2008,9 +2012,11 @@ public class GageAndToolService {
     
     private String validateSupplierByGtParams(String supplier, GtType gtType, String businessUnit){
         String errorString = "";
-        GVendor aRecord = supplierDAO.getSupplier(supplier, businessUnit, userService.getParentBusinessUnit(businessUnit));
-        if("F".equals(aRecord.getToolMfgOnly()) && "T".equals(gtType.getToolMfgOnly())){
-            errorString = "ENTER_VALID_SUPPLIER_THAT_IS_LIMITED_TO_TOOL_MFG";
+        if(!isNullorEmpty(supplier)){
+            GVendor aRecord = supplierDAO.getSupplier(supplier, businessUnit, userService.getParentBusinessUnit(businessUnit));
+            if("F".equals(aRecord.getToolMfgOnly()) && "T".equals(gtType.getToolMfgOnly())){
+                errorString = "ENTER_VALID_SUPPLIER_THAT_IS_LIMITED_TO_TOOL_MFG";
+            }
         }
         return errorString;
     }
@@ -2122,7 +2128,8 @@ public class GageAndToolService {
             gtMasterUsage.setGtMasterUsagePk(0);
             gtMasterUsage.setGtUsageSn(0);
             gtMasterUsage.setModule("GT");
-            gtMasterUsage.setModuleSn(0);
+            gtMasterUsage.setModuleSn(gtsn);
+            gtMasterDAO.saveOrUpdateGtMasterUsage(gtMasterUsage);
         }
         
     }
@@ -2151,17 +2158,15 @@ public class GageAndToolService {
             gtPreventMaintenanceDAO.saveOrUpdateGtPreventMaint(record, false);
         }
 
-        if(gtMaster.getToolNumRev() != null){
-            gtMaster.setToolNumRev(gtMaster.getToolNumRev() + 1);
-        }
-        if(gtMaster.getTotalNumUses() != null){
-            gtMaster.setTotalNumUses(gtMaster.getTotalNumUses() + 1);
-        }
-        if(!isCalUsesZero){
-            gtMaster.setCalUses(gtMaster.getCalUses() != null? gtMaster.getCalUses() + 1 : null);
-        }
-        gtMasterDAO.saveOrUpdateGtMaster(gtMaster, false);
 
+        gtMaster.setToolNumRev(gtMaster.getToolNumRev() != null? gtMaster.getToolNumRev() + 1 : 1);
+        gtMaster.setTotalNumUses(gtMaster.getTotalNumUses() != null? gtMaster.getTotalNumUses() + 1 : 1);
+        if(!isCalUsesZero){
+            gtMaster.setCalUses(gtMaster.getCalUses() != null? gtMaster.getCalUses() + 1 : 1);
+        }
+        gtCalRecordFromReq.setPmComplete("T");
+        gtMaster.setPmStatus("C");
+        gtMasterDAO.saveOrUpdateGtMaster(gtMaster, false);
     }
     
     private void calculateNextPmDueDateWhenCompleting(GtPreventMaintenance gtPreventMaintenance, GtType gtType, Date today){
@@ -2171,9 +2176,9 @@ public class GageAndToolService {
             if("T".equals(gtType.getCalDueConfig())){
                 baseDate = today;
             }
-//            else if("C".equals(gtType.getCalDueConfig())){
-//                baseDate = gtPreventMaintenance.getCalDueDate();
-//            }
+            else if("C".equals(gtType.getCalDueConfig())){
+                baseDate = gtPreventMaintenance.getPmDueDate(); // DDD: As per discussion with NJP use PM_DUE_DATE
+            }
             else if("D".equals(gtType.getCalDueConfig())){
                 baseDate = gtPreventMaintenance.getCompleteDate();
             }

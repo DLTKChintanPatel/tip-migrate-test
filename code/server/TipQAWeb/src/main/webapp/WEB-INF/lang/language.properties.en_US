@@ -9712,3 +9712,4 @@ HOST_MRP_TYPE = Host MRP Type
 DATE_LAST_LOGIN = Date Last Login
 TOOL_MANUFACTURER_ONLY = Tool Manufacturer Only
 SUBTIER_TYPE = Subtier Type
+STANDARD_COMMENT = Standard Comment

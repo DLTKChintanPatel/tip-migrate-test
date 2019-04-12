@@ -393,7 +393,7 @@ public class GtMasterDAO extends BaseDAO {
         session.save(gtMasterHist);
     }
     
-    public void saveOrUpdateGtMaster(GtMasterUsage gtMasterUsage) {
+    public void saveOrUpdateGtMasterUsage(GtMasterUsage gtMasterUsage) {
         Transaction tx = null;
         Session session = sessionFactory.getCurrentSession();
         ZNextId zNextId = null;
