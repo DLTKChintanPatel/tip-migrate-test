@@ -1,4 +1,4 @@
-// LINT_TAG 773604867D9585D1F0BBFC2FEA0E76DE88F32D2CBE3A04D2BAE91936B8625B13
+// LINT_TAG 958D42ED51D89C1EFA2BD7F13700658EE445B6A5685BAB2DE1B7E0B4DF930053
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2207,19 +2207,28 @@ public class GageAndToolService {
     public GtProcessResponseDTO saveUpdateGtProcess(SaveUpdateGtProcessRequestDTO req) throws Exception {
         GtProcessResponseDTO response = new GtProcessResponseDTO();
         GtMaster gtMaster = gtMasterDAO.getGtMaster(req.getBusinessUnit(), req.getAssetNumber());
+        List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(gtMaster.getBusinessUnit());
+        
+        //calRecord Record needed for return object
+        GtCalRecord calRecord = new GtCalRecord();
         
         //generate toolCriteria a num results - on init find criteria else check for newly created
         if(req.isIsInit()){
-            generateGtCalRecord(gtMaster, req.getProcessInit());
+            calRecord = generateGtCalRecord(gtMaster, req.getProcessInit());
         } else {
-            updateToolCriteria(gtMaster, req.getToolCriteria());
+            gtToolCriteriaDTO toolCritDTO = updateToolCriteria(gtMaster, req.getToolCriteria());
+            calRecord.setGtsn(toolCritDTO.getGtsn());
+        }
+        
+        if(isNullorEmpty(response.getMessage())){
+            response.setToolCriteria(commonCodeMaintService.transformToolCriteriaResults(businessUnitList, calRecord.getGtsn()));    
         }
         
         return response;
     }
     
-    private String updateToolCriteria(GtMaster gtMaster, List<gtToolCriteriaSaveDTO> toolCriteria) throws Exception{
-        String response = "";
+    private gtToolCriteriaDTO updateToolCriteria(GtMaster gtMaster, List<gtToolCriteriaSaveDTO> toolCriteria) throws Exception{
+        gtToolCriteriaDTO response = new gtToolCriteriaDTO();
         List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(gtMaster.getBusinessUnit());
         //because we save after each criteria is changed we can set this outside the for loop because all the edited measures are going to be the same calResult
         GtCalResult updateCalRecord = new GtCalResult();
@@ -2239,16 +2248,18 @@ public class GageAndToolService {
                     createGtToolCriteria(gtCalRecord, newCritList);
                 } else {
                     if(comCrit == null){
-                        response = "ENTER_VALID_COMM_CRIT";
+                        response.setMessage("ENTER_VALID_COMM_CRIT");
                     }
                     if(calResult != null){
-                        response = "DUPLICATE_CRITERIA_IN_PROCESS";
+                        response.setMessage("DUPLICATE_CRITERIA_IN_PROCESS");
                     }
                 }
+                copyProperties( gtCalRecord, updateCalRecord );
             } else if (crit.isIsNewMeasurement()) {
                 gtToolCriteriaDTO gtCriteriaDTO = new gtToolCriteriaDTO();
                 copyProperties( crit, gtCriteriaDTO );
-                appendMeasurement ( gtCriteriaDTO, crit.getGtsn(), Integer.parseInt(crit.getPiece()), crit.getRowOrder() );
+                appendMeasurement ( gtCriteriaDTO, crit.getGtsn(), !isNullorEmpty(crit.getPiece()) ? Integer.parseInt(crit.getPiece()) : 0, crit.getRowOrder() );
+                copyProperties( crit, updateCalRecord );
             } else if (crit.isIsEdited()) {
                 //default just updated row
                 copyProperties( crit, updateCalRecord );
@@ -2270,6 +2281,7 @@ public class GageAndToolService {
         }
         gtProcessDAO.saveGtCalResult(updateCalRecord);
         
+        copyProperties( updateCalRecord, response );
         return response;
     }
     
