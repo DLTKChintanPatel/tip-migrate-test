@@ -95,8 +95,8 @@ class GtProcessController extends ComponentController {
                 this.enableDisablePmType();
             })
             angular.element('#initPmModal').modal('show');
-        }
-    }
+                }
+            }
 
     initOkClick() {
         let params = {
@@ -264,21 +264,21 @@ class GtProcessController extends ComponentController {
             this.segmentScope.$broadcast('SAVE_DATA_IN_RESULTS');
         }
         else{ 
-            if(this.domain.newRecord || this.domain.recordEdited) {
-                let gtProcessParams = {};
-                gtProcessParams = angular.copy(this.domain.gtProcess);
-                gtProcessParams.isNew = this.domain.newRecord;
-                this.dataService.saveUpdateGtProcess(gtProcessParams).then(data => {
-                    data = data.data;
-                    if (data.message) {
-                        this.warningMessage = this.getVariMessage(data.message);
-                        angular.element('#gtWarn').modal('show');
-                    } else {
-                        this.domain.toolCriteria = data.data.toolCriteria;
-                    }
-                });
-            }
+        if (this.domain.newRecord || this.domain.recordEdited) {
+            let gtProcessParams = {};
+            gtProcessParams = angular.copy(this.domain.gtProcess);
+            gtProcessParams.isNew = this.domain.newRecord;
+            this.dataService.saveUpdateGtProcess(gtProcessParams).then(data => {
+                data = data.data;
+                if (data.message) {
+                    this.warningMessage = this.getVariMessage(data.message);
+                    angular.element('#gtWarn').modal('show');
+                } else {
+                    this.domain.toolCriteria = data.data.toolCriteria;
+                }
+            });
         }
+    }
     }
 
     triggerDelete() {
