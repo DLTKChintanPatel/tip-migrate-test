@@ -43,7 +43,7 @@ class GtProcessPmResultsController extends GtResultController {
         this.historyList = [];
 
         let self = this;
-
+        this.loadPmSchedulingGridData();
         // this.getAttachmentSettings();
         // this.quantities = {};
         // this.previousQuantity = {};
@@ -59,8 +59,7 @@ class GtProcessPmResultsController extends GtResultController {
         this.skipPassFailValidation = false;
         this.toolValidWarningAccepted = false;
         this.getStandardToolNumbers();
-        this.loadPmSchedulingGridData();
-        this.loadData();
+        this.loadPmSchedulingGridData().then(data => { this.loadData(); })
         this.getAttachmentSettings();
 
         if ( this.vari ) {
@@ -73,6 +72,12 @@ class GtProcessPmResultsController extends GtResultController {
                 self.maintSchedulingGridConfig = self.getMaintScheGridConfig(self);
             } );
         }
+
+        $scope.$on( 'SAVE_DATA_IN_RESULTS', function () {
+            self.performSave();
+        } );
+
+
     }
 
     covertDateFieldsForUI(){
@@ -108,6 +113,7 @@ class GtProcessPmResultsController extends GtResultController {
                 } else {
                     this.currentPrevMaintRec = data;
                     this.orignalPrevMaintRec = angular.copy(data);
+                    this.checkSupplier();
                     this.inspectorsRemarksSettings.attachmentGrp = this.currentPrevMaintRec ? this.currentPrevMaintRec.attachmentGrp : 0;
                     this.covertDateFieldsForUI();
                     this.loadUILayout();
@@ -146,9 +152,10 @@ class GtProcessPmResultsController extends GtResultController {
         if(this.domain.gtSelectRow.gtsn > 0 && this.domain.gtSelectRow.businessUnit){
             let params ={
                 gtsn : this.domain.gtSelectRow.gtsn,
-                businessUnit:  this.domain.gtSelectRow.businessUnit
+                businessUnit:  this.domain.gtSelectRow.businessUnit,
+                toolNum: this.domain.gtSelectRow.toolNum
             }
-            this.gtProcessPmResultsService.getGtPmSchedulingList(params).then(data =>{
+             return this.gtProcessPmResultsService.getGtPmSchedulingList(params).then(data =>{
                 if(data.message){
                     this.warningMessage = data.message;
                     angular.element("#gtPrevMaintResultsWarningModal").modal("show");
@@ -196,7 +203,8 @@ class GtProcessPmResultsController extends GtResultController {
         this.getMemoText(this.currentPrevMaintRec.calRecMtsn).then(data => {
             self.timeout(function() {
                 self.currentPrevMaintRec.remarkText = data;
-                self.orignalPrevMaintRec.resultText = data;
+                self.orignalPrevMaintRec.remarkText = data;
+                $("#inspRemarks").html(data);
             });
         }).catch(err => {
             // self.showWarningMessages(err);
@@ -224,7 +232,7 @@ class GtProcessPmResultsController extends GtResultController {
                         if (data.message) {
                             rej(this.vari[0][data.message] ? this.vari[0][data.message] : data.message);
                         } else {
-                            res(data.text);
+                            res(data.memoHtml);
                         }
                     });
                 } else {
@@ -315,9 +323,8 @@ class GtProcessPmResultsController extends GtResultController {
         gridConfig.onToolbarPreparing = (e) => {
             getToolBarConfig(e, self, self.stdToolNumGridContainer, self.stdToolNumGenericName, self.gridConfigList, self.vari[0]);
         };
-        gridConfig.onRowClick = (e) => {
-            
-
+        gridConfig.onRowRemoved = (e) => {
+            this.toolGridDataModified();
         };
         gridConfig.onEditorPreparing = (e) => {
             $log.info('onEditorPreparing', e);
@@ -361,20 +368,22 @@ class GtProcessPmResultsController extends GtResultController {
                 "ngClickEventName":  "handleSupplierFindForm",
                 "isRequiredIconVisible":    false,
                 "ngChangeEventName": "calibDataModified",
+                "ngBlurEventName": "checkSupplier"
 
             },
-            // {
-            //     "id": "siteCode",
-            //     "elementType": "input",
-            //     "displayLabelID": "SITE_CODE",
-            //     "isVisible": true,
-            //     "isReadOnly": true,
-            //     "dataSourceName": "currentPrevMaintRec",
-            //     "bindValue": "siteCode",
-            //     "isRequiredIconVisible":    false,
-            //     "ngChangeEventName": "calibDataModified",
+            {
+                "id": "siteCode",
+                "elementType": "dropdown",
+                "displayLabelID": "SITE_CODE",
+                "isVisible": true,
+                "isReadOnly": true,
+                "dataSourceName": "currentPrevMaintRec",
+                "bindValue": "siteCode",
+                "isRequiredIconVisible":    false,
+                "ngChangeEventName": "calibDataModified",
+                "dropdownselection": "siteCodeList"
 
-            // },
+            },
             {
                 "id": "cirtificateNumber",
                 "elementType": "input",
@@ -618,8 +627,8 @@ class GtProcessPmResultsController extends GtResultController {
 
     standardTextFindFormGridClickOK ( memo, attachmentGrp, attachmentGrpUpdated ) {
         angular.element( '#standardTextQuery' ).modal( 'hide' );
-        if ( this.chLineItem.clsCommentsText ) {
-            this.remarkText = this.chLineItem.clsCommentsText + "\n" + memo;
+        if ( this.currentPrevMaintRec.remarkText ) {
+            this.remarkText = this.currentPrevMaintRec.remarkText + "\n" + memo;
             this.currentPrevMaintRec.remarkText = this.remarkText
         } else {
             this.remarkText = memo;
@@ -686,7 +695,7 @@ class GtProcessPmResultsController extends GtResultController {
                 return;
             }
         }
-        if(this.domain.gtType.recNcCalComplete == 'T' && this.domain.gtType.passOrFail == 'F' && !this.currentPrevMaintRec.ncNumber){
+        if(this.domain.gtType.reqNcCalComplete == 'T' && this.domain.gtType.passOrFail == 'F' && !this.currentPrevMaintRec.ncNumber){
             this.warningMessage = this.vari[0].FAILED_INSP_CANNOT_BE_COMPLETED_WITH_NO_LINKED_NC
             angular.element("#gtPrevMaintResultsWarningModal").modal("show");
             return;
@@ -702,35 +711,40 @@ class GtProcessPmResultsController extends GtResultController {
     }
 
     saveOrCompleteCalibration(isComplete){
-        this.covertDateFieldsForDB();
-        let params ={
-            isCompleting : isComplete? true: false,
-            isUpdating: !isComplete,
-            gtCalRecordDTO: this.currentPrevMaintRec,
+        if(this.domain.gtSelectRow.gtsn && this.currentPrevMaintRec.gtsn){
+            this.covertDateFieldsForDB();
+            this.currentPrevMaintRec.remarkText = this.removeHeadAndBodyTagsFromHTML(this.currentPrevMaintRec.remarkText);
+            let params ={
+                isCompleting : isComplete? true: false,
+                isUpdating: !isComplete,
+                gtCalRecordDTO: this.currentPrevMaintRec,
 
-            userAcceptedAllWarnings : this.userAcceptedAllWarnings,
-            gtType: this.userData.gtData.gtType,
-            businessUnit : this.domain.gtSelectRow.businessUnit,
-            gtsn: this.domain.gtSelectRow.gtsn,
-            toolValidWarningAccepted : this.toolValidWarningAccepted ? true : false
+                userAcceptedAllWarnings : this.userAcceptedAllWarnings,
+                gtType: this.userData.gtData.gtype,
+                businessUnit : this.domain.gtSelectRow.businessUnit,
+                gtsn: this.domain.gtSelectRow.gtsn,
+                toolValidWarningAccepted : this.toolValidWarningAccepted ? true : false,
+                recordType: "PREVENTIVE_MAINTENANCE"
+            }
+            this.gtProcessPmResultsService.updateGtCalibResultRecord(params).then(data =>{
+                if(data.message && !data.message.includes("TOOL_VALID_FAILED=") && !data.message.includes("CRIT_STATUS_VALID_FAILED=")){
+                    this.handleValidationErrors(data.message);
+                }
+                else if(data.message && data.message.includes("TOOL_VALID_FAILED=")){
+                    this.handleFailedToolValidation(data.message);
+                }
+                else if(data.message && data.message.includes("CRIT_STATUS_VALID_FAILED=")){
+                    this.handleFailedValidation(data.message, this.vari[0].GT_CRIT_STATUS_VALIDATION_FAILED);
+                }
+                else{
+                    this.userAcceptedAllWarnings = false;
+                    this.skipPassFailValidation = false;
+                    this.toolValidWarningAccepted = false;
+                    this.domain.gtSelectRow.inspStatus = 'C';
+                    this.loadData();
+                }
+            });
         }
-        this.gtProcessPmResultsService.saveOrCompleteGtCalib(params).then(data =>{
-            if(data.message && !data.message.inclues("TOOL_VALID_FAILED=") && !data.message.inclues("CRIT_STATUS_VALID_FAILED=")){
-                this.handleValidationErrors(data.message);
-            }
-            else if(data.message.inclues("TOOL_VALID_FAILED=")){
-                this.handleFailedToolValidation(data.message);
-            }
-            else if(data.message.inclues("CRIT_STATUS_VALID_FAILED=")){
-                this.handleFailedValidation(data.message, this.vari[0].GT_CRIT_STATUS_VALIDATION_FAILED);
-            }
-            else{
-                this.loadData();
-                this.userAcceptedAllWarnings = false;
-                this.skipPassFailValidation = false;
-                this.toolValidWarningAccepted = false;
-            }
-        });
     }
 
     handleFailedToolValidation(message){
@@ -836,7 +850,7 @@ class GtProcessPmResultsController extends GtResultController {
 
     handleValidationErrors(message) {
         if (message.indexOf("exception") >= 0 || !this.IsJsonString(message)) {
-            this.warningMessage = message;
+            this.warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
             angular.element('#gtPrevMaintResultsWarningModal').modal('show');
         } else {
             this.warningMessage = '';
@@ -943,6 +957,7 @@ class GtProcessPmResultsController extends GtResultController {
             }
             this.gridKey.toolNum = dataList[0].toolNum;
             this.gridKey.toolDesc = dataList[0].toolNumDesc;
+            this.gridKey.businessUnit =  dataList[0].businessUnit;
             this.toolGridDataModified();
         }
     }
@@ -952,7 +967,7 @@ class GtProcessPmResultsController extends GtResultController {
             gtCalStdUsedPk:0,
             gtsn : this.domain.gtSelectRow.gtsn,
             toolNum: record ? record.toolNum : "",
-            businessUnit: this.domain.gtSelectRow.businessUnit,
+            businessUnit: record ? record.businessUnit : "",
             dateUsed: null,
             autoLoad: 'F',
             appliesToInspection: 'F',
@@ -983,6 +998,11 @@ class GtProcessPmResultsController extends GtResultController {
     deleteTool(){
         let dataGrid = getGridInstance(this.stdToolNumGridContainer);
         let rowKeys = dataGrid.getSelectedRowKeys();
+        if(!rowKeys || !rowKeys[0]){
+            this.warningMessage = this.vari[0].PLEASE_SELECT_A_ROW_TO_PERFORM_DELETE;
+            angular.element("#gtPrevMaintResultsWarningModal").modal("show");
+            return;
+        }
         let rIndex = gridGetRowIndexByKey(this.stdToolNumGridContainer, rowKeys[0]);
         dataGrid.deleteRow(rIndex);
     }
@@ -992,15 +1012,19 @@ class GtProcessPmResultsController extends GtResultController {
             let params = {
                 stdToolUsedList : this.stdToolNumGridData,
                 gtsn: this.domain.gtSelectRow.gtsn,
-                businessUnit: this.domain.gtSelectRow.businessUnit
+                businessUnit: this.domain.gtSelectRow.businessUnit,
+                inspType: "PREVENTIVE_MAINTENANCE"
             }
             this.gtProcessPmResultsService.saveUpdateDeleteCalibStdTools(params).then(data =>{
-                if(data.message && !data.message.inclues("STD_TOOL_INVALID_FAILED=")){
+                if(data.message && !data.message.includes("STD_TOOL_INVALID_FAILED=")  && !data.message.includes("STD_TOOL_DUE_DATE_FAILED=")){
                     this.warningMessage = data.message;
                     angular.element("#gtPrevMaintResultsWarningModal").modal("show");
                 }
-                else if(data.message.inclues("STD_TOOL_INVALID_FAILED=")){
+                else if(data.message &&data.message.includes("STD_TOOL_INVALID_FAILED=")){
                     this.handleFailedValidation(data.message, this.vari[0].FOLLOWING_TOOLS_ARE_INVALID_PLEASE_ENTER_VALID_TOOL_NUM);
+                }
+                else if(data.message && data.message.includes("STD_TOOL_DUE_DATE_FAILED=")){
+                    this.handleFailedValidation(data.message, this.vari[0].STD_TOOL_OVERDUEW_OR_ASSET_STATUS_MARKED_PREVENT_USAGE);
                 }
                 else{
                     this.getStandardToolNumbers();
@@ -1018,8 +1042,8 @@ class GtProcessPmResultsController extends GtResultController {
                     return false;
                 }
             }
-            return true;
         }
+        return true;
     }
 
 

@@ -1,5 +1,5 @@
 <div class="modal3" id="infoDrilldownModal" tabindex="-1" role="dialog" data-backdrop="static">
-    <div class="modal-dialog modal-md" role="document" style="margin-top: 50px;">
+    <div class="modal-dialog modal-md" role="document" style="margin-top: 50px; max-height: 800px; overflow: auto;">
         <div class="modal-content" ng-disabled="vm.getDisabled()">
             <div class="modal-header">
                 <h5 class="modal-title text-center">{{vm.formCaption}}</h5>
@@ -31,7 +31,8 @@
                 {{vm.getWarning()}}
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-primary" data-dismiss="modal" ng-attr-title="{{vm.lang.OK}}" ><div class="fixed-length" style="width: 30px;">{{vm.lang.OK}}</div></button>
+                <button type="button" class="btn btn-primary" data-dismiss="modal" ng-attr-title="{{vm.lang.OK}}"><div class="fixed-length"
+                        style="width: 30px;">{{vm.lang.OK}}</div></button>
             </div>
         </div>
     </div>
