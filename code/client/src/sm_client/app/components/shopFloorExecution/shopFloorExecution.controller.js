@@ -1,4 +1,4 @@
-// LINT_TAG C3BBC3E434F10708A73D648186A233B6C19230087E92F8209C98AAC710B48A64
+// LINT_TAG F637DDE8B8067D97D828F310B61673166368364AC789B56D40DB50A5AD85522B
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -201,6 +201,18 @@ class ShopFloorExecutionController extends ComponentController {
             "attachmentGrp": 0,
             "viewingDoc": false
         };
+        this.workOrderAttachSettings = {
+            "isViewOnly":          true,
+            "moduleType":          "G",
+            "canInsertAttachment": true,
+            "maxAttachmentSize":   0,
+            "allowProprietary":    false,
+            "canShowProprietary":  false,
+            "businessUnit":        "",
+            "attachmentGrp":       0,
+            "viewingDoc":          false
+        };
+        this.setupAttachBars( this.workOrderAttachSettings );
         this.setupAttachBars(this.operationAttachSettings);
         this.setupAttachBars(this.lowerLevelAttachSettings);
 
@@ -907,6 +919,7 @@ class ShopFloorExecutionController extends ComponentController {
             if (this.sfePwadmin.allowViewWorkOrderNotes == "T") {
                 this.loadMemoText(rowData, thisScope);
             }
+            thisScope.workOrderAttachSettings.attachmentGrp = rowData.attachmentGrp;
             thisScope.partIsOnHold = (rowData.partIsOnHold == "T");
             thisScope.woIsActive = (rowData.rstatus == "A");
         }
@@ -1723,7 +1736,8 @@ class ShopFloorExecutionController extends ComponentController {
             this.focusId = "txtToolNumber";
             if (!validation.validated) {
                 this.toolNumEntry.toolBeingValidated = false;
-                this.warningMessage = validation.message;
+                let str = this.getVariMessage(validation.message);
+                this.warningMessage = str.replace("%1%", this.vari[0].TOOL_NUMBER);
                 if (validation.askToContinue) {
                     this.modalYesEvent = this.saveToolNumEntered;
                     angular.element('#warningMessYesNo').modal('show');
@@ -4196,8 +4210,7 @@ class ShopFloorExecutionController extends ComponentController {
 
     assetNumberFindFormGridClickOK(data) {
         angular.element('#assetNumberQuery').modal('hide');
-        //this.domain.queryData = rowData[0];
-        this.toolNumEntry.toolNum = rowData[0].toolNum;
+        this.toolNumEntry.toolNum = data[0].toolNum;
     }
 
     priorStepOrdersIncomplete() {

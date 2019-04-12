@@ -21,24 +21,10 @@
             <button class="btn" ng-attr-title="{{vm.vari[0].END}}" ng-disabled="!vm.allowNextGT()" ng-click="vm.lastGT()">
                 <i class="glyphicon glyphicon-step-forward noMargin"></i>
             </button>
-            <button class="btn" title="New" ng-disabled="vm.domain.recordEdited" ng-hide="vm.domain.gtSelectRow.status == 'I'"
-                ng-click="vm.createNewSegment()"><i class="glyphicon glyphicon-plus noMargin"></i></button>
-            <button class="btn" title="Delete" ng-disabled="vm.domain.recordEdited || vm.domain.gtSelectRow == null || vm.domain.gtSelectRow.businessUnit != vm.userData.businessUnit"
-                ng-hide="vm.domain.gtSelectRow.status == 'I'" ng-click="vm.triggerDelete()"><i class="glyphicon glyphicon-minus noMargin"></i></button>
-            <button class="btn" title="Save" ng-disabled="vm.domain.saveDataDisable || vm.domain.viewOnly || (vm.domain.newRecord == false && vm.domain.gtSelectRow.businessUnit != vm.userData.businessUnit)"
+            <button class="btn" title="Save" ng-disabled="!vm.domain.recordEdited || vm.domain.saveDataDisable || (vm.domain.newRecord == false && vm.domain.gtSelectRow.businessUnit != vm.userData.businessUnit)"
                 ng-hide="vm.domain.gtSelectRow.status == 'I'" ng-click="vm.triggerSave()"><i class="glyphicon glyphicon-ok noMargin"></i></button>
-            <button class="btn" title="Cancel" ng-disabled="vm.domain.saveDataDisable || vm.domain.viewOnly || (vm.domain.newRecord == false && vm.domain.gtSelectRow.businessUnit != vm.userData.businessUnit)"
+            <button class="btn" title="Cancel" ng-disabled="!vm.domain.recordEdited || vm.domain.saveDataDisable || (vm.domain.newRecord == false && vm.domain.gtSelectRow.businessUnit != vm.userData.businessUnit)"
                 ng-hide="vm.domain.gtSelectRow.status == 'I'" ng-click="vm.cancelData()"><i class="glyphicon glyphicon-remove noMargin"></i></button>
-
-            <!-- <button class="btn" ng-attr-title="{{vm.vari[0].NEW}}" ng-disabled="!vm.canEditGT()" ng-click="vm.createGTProcess()">
-                <i class="glyphicon glyphicon-plus noMargin"></i>
-            </button>
-            <button class="btn" ng-attr-title="{{vm.vari[0].SAVE}}" ng-disabled="vm.noSaveCancel()" ng-click="vm.saveGTChanges()">
-                <i class="glyphicon glyphicon-ok noMargin"></i>
-            </button>
-            <button class="btn" ng-attr-title="{{vm.vari[0].CANCEL}}" ng-disabled="vm.noSaveCancel()" ng-click="vm.cancelGTChanges()">
-                <i class="glyphicon glyphicon-remove noMargin"></i>
-            </button> -->
         </div>
     </h4>
 </div>
@@ -275,21 +261,6 @@
                 <button type="button" class="btn btn-primary" ng-attr-title="{{vm.vari[0].OK }}" ng-click="vm.initOkClick()">
                     <div class="fixed-length" style="width: 30px;">{{ vm.vari[0].OK }}</div>
                 </button>
-            </div>
-        </div>
-    </div>
-</div>
-
-<!-- Gt Process Delete Warning -->
-<div class="modal" id="gtProcessWarningDelete" tabindex="-1" role="dialog" data-backdrop="static">
-    <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
-        <div class="modal-content">
-            <div class="modal-body">
-                {{vm.warningMessage}}
-            </div>
-            <div class="modal-footer">
-                <button type="button" class="btn-sm btn-primary" data-dismiss="modal">{{vm.vari[0].NO}}</button>
-                <button type="button" class="btn-sm btn-primary" data-dismiss="modal" ng-click="vm.deleteSegment()">{{vm.vari[0].YES}}</button>
             </div>
         </div>
     </div>
