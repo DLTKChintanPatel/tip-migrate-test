@@ -1,4 +1,4 @@
-// LINT_TAG 9A4A0F5F2C00CDB9EEA86A19AF028E5FA56CE99ED17C3F622E0EEA4DFB89E10D
+// LINT_TAG A4AA04BE09B01A30097D0E3D017F558860CBF184FF9DB7732E1C0DE9ABC7BB10
 'use strict';
 import $log from 'hlog';
 import GtResultController from '../gtResults.controller'
@@ -9,7 +9,6 @@ import {
     initGridStateStoring,
     activatePivotGrid,
     updatePivotGridConfig,
-    superCustomizeColumns,
     gridGetRowIndexByKey,
     gridDeleteRow
 } from '../../../grid/grid.controller';
@@ -50,15 +49,7 @@ class GtProcessCaliResultsController extends GtResultController {
         // });
         // this.loadGridData();
         // this.defaultUiFields();
-        this.savedDataWarningMsgs = [];
-        this.userAcceptedAllWarnings = false;
-        this.skipPassFailValidation = false;
-        this.toolValidWarningAccepted = false;
-        this.completeLabel = this.domain.gtType.calScreenDesc + " " +this.vari[0].COMPLETE
-        this.loadData();
-        this.getStandardToolNumbers();
-        this.getAttachmentSettings();
-
+        this.initializeData();
         if ( this.vari ) {
             this.stdToolNumGridConfig = this.getListGridConfig( this );
         } else {
@@ -71,6 +62,24 @@ class GtProcessCaliResultsController extends GtResultController {
         $scope.$on( 'SAVE_DATA_IN_RESULTS', function () {
             self.performSave();
         } );
+
+        $scope.$on( 'CANCEL_DATA', function () {
+            self.initializeData();
+        } );
+    }
+
+    initializeData(){
+        this.savedDataWarningMsgs = [];
+        this.userAcceptedAllWarnings = false;
+        this.skipPassFailValidation = false;
+        this.toolValidWarningAccepted = false;
+        this.calibResultDataModified = false;
+        this.calibResultDataModified = false;
+        this.domain.recordEdited = false;
+        this.completeLabel = this.domain.gtType.calScreenDesc + " " +this.vari[0].COMPLETE
+        this.loadData();
+        this.getStandardToolNumbers();
+        this.getAttachmentSettings();
     }
 
     covertDateFieldsForUI(){
@@ -158,7 +167,7 @@ class GtProcessCaliResultsController extends GtResultController {
 
     getAttachmentSettings() {
         this.inspectorsRemarksSettings = {
-            "isViewOnly": this.fieldReadOnly,
+            "isViewOnly": this.screenIsReadOnly(),
             "moduleType": "GT",
             "canInsertAttachment": true,
             "maxAttachmentSize": 0,
@@ -173,6 +182,8 @@ class GtProcessCaliResultsController extends GtResultController {
 
     loadResultRemarks() {
         let self = this;
+        $("#inspRemarks").attr('contenteditable',!this.screenIsReadOnly());
+        this.currentCalibRec.isRemarkRevised = 'F';
         this.getMemoText(this.currentCalibRec.calRecMtsn).then(data => {
             self.timeout(function() {
                 self.currentCalibRec.remarkText = data;
@@ -218,8 +229,8 @@ class GtProcessCaliResultsController extends GtResultController {
     }
 
     inspectorsRemarksSaveEvent(attachmentGrp) {
-        this.domain.modifiedRiIdentRec.riRecord.attachmentGrp = attachmentGrp;
-        this.valueChanged();
+        this.currentCalibRec.attachmentGrp = attachmentGrp;
+        this.screenDataModified();
     }
 
     // loadGridData() {
@@ -328,7 +339,7 @@ class GtProcessCaliResultsController extends GtResultController {
                 "isReadOnly": false,
                 "dataSourceName": "currentCalibRec",
                 "bindValue": "startDate",
-                "ngChangeEventName": "calibDataModified",
+                "ngChangeEventName": "screenDataModified",
             },
             {
                 "id": "supplier",
@@ -340,7 +351,7 @@ class GtProcessCaliResultsController extends GtResultController {
                 "bindValue": "supplier",
                 "ngClickEventName":  "handleSupplierFindForm",
                 "isRequiredIconVisible":    false,
-                "ngChangeEventName": "calibDataModified",
+                "ngChangeEventName": "screenDataModified",
                 "ngBlurEventName": "checkSupplier"
 
             },
@@ -353,7 +364,7 @@ class GtProcessCaliResultsController extends GtResultController {
                 "dataSourceName": "currentCalibRec",
                 "bindValue": "siteCode",
                 "isRequiredIconVisible":    false,
-                "ngChangeEventName": "calibDataModified",
+                "ngChangeEventName": "screenDataModified",
                 "dropdownselection": "siteCodeList"
 
             },
@@ -365,7 +376,7 @@ class GtProcessCaliResultsController extends GtResultController {
                 "isReadOnly": true,
                 "dataSourceName": "currentCalibRec",
                 "bindValue": "cirtificateNumber",
-                "ngChangeEventName": "calibDataModified",
+                "ngChangeEventName": "screenDataModified",
 
             },
             {
@@ -377,7 +388,7 @@ class GtProcessCaliResultsController extends GtResultController {
                 "dataSourceName": "currentCalibRec",
                 "bindValue": "completeDate",
                 "ngBlurEventName": "",
-                "ngChangeEventName": "calibDataModified",
+                "ngChangeEventName": "screenDataModified",
 
             },
             {
@@ -388,7 +399,7 @@ class GtProcessCaliResultsController extends GtResultController {
                 "isReadOnly": false,
                 "dataSourceName": "currentCalibRec",
                 "bindValue": "endLogin",
-                "ngChangeEventName": "calibDataModified",
+                "ngChangeEventName": "screenDataModified",
 
             },
             {
@@ -399,7 +410,7 @@ class GtProcessCaliResultsController extends GtResultController {
                 "isReadOnly": false,
                 "dataSourceName": "currentCalibRec",
                 "bindValue": "calDueDate",
-                "ngChangeEventName": "calibDataModified",
+                "ngChangeEventName": "screenDataModified",
 
             },
             {
@@ -429,7 +440,7 @@ class GtProcessCaliResultsController extends GtResultController {
                 "isReadOnly": false,
                 "dataSourceName": "currentCalibRec",
                 "bindValue": "nextCalDate",
-                "ngChangeEventName": "calibDataModified",
+                "ngChangeEventName": "screenDataModified",
 
             },
             {
@@ -442,7 +453,7 @@ class GtProcessCaliResultsController extends GtResultController {
                 "dropdownselection": ['P','F'],
                 "bindValue": "passOrFail",
                 "ngBlurEventName": "",
-                "ngChangeEventName": "calibDataModified",
+                "ngChangeEventName": "screenDataModified",
 
             },
             {
@@ -472,8 +483,7 @@ class GtProcessCaliResultsController extends GtResultController {
                 "isReadOnly": true,
                 "dataSourceName": "currentCalibRec",
                 "bindValue": "calibWithAdj",
-                "ngChangeEventName": "",
-                "ngChangeEventName": "calibDataModified",
+                "ngChangeEventName": "screenDataModified",
 
             },
             {
@@ -513,7 +523,7 @@ class GtProcessCaliResultsController extends GtResultController {
                 "dataSourceName": "currentCalibRec",
                 "bindValue": "calibrationCost",
                 "ngBlurEventName": "",
-                "ngChangeEventName": "calibDataModified",
+                "ngChangeEventName": "screenDataModified",
 
             },
             {
@@ -541,15 +551,15 @@ class GtProcessCaliResultsController extends GtResultController {
                 "ngClickEventName":  "openLocationFind",
                 // "showSearch":        false,
                 "isRequiredIconVisible":    false,
-                "ngChangeEventName": "calibDataModified",
+                "ngChangeEventName": "screenDataModified",
 
             },
         ];
     }
 
     checkSupplier(){
-        if(this.currentCalibRec && this.currentCalibRec.gtsn > 0 && this.currentCalibRec.businessUnit && this.currentCalibRec.supplier && gtMasterRec.calIntOrExt == "E"){
-            this.commonValidateSupplierAndGetSiteCodes(this.currentCalibRec, this.currentCalibRec.supplier, this.currentCalibRec.businessUnit);
+        if(this.currentCalibRec && this.currentCalibRec.gtsn > 0 && this.domain.gtSelectRow && this.domain.gtSelectRow.gtsn > 0 && this.domain.gtSelectRow.businessUnit &&  this.currentCalibRec.supplier && gtMasterRec.calIntOrExt == "E"){
+            this.commonValidateSupplierAndGetSiteCodes(this.currentCalibRec, this.currentCalibRec.supplier, this.domain.gtSelectRow.businessUnit);
         }
     }
 
@@ -612,7 +622,7 @@ class GtProcessCaliResultsController extends GtResultController {
             this.currentCalibRec.attachmentGrp = attachmentGrp;
         }
         this.currentCalibRec.isRemarkRevised = 'T';
-        this.dataModified();
+        this.screenDataModified();
     }
 
     openStdToolNumAuditTrail(){
@@ -709,10 +719,15 @@ class GtProcessCaliResultsController extends GtResultController {
                 this.handleFailedValidation(data.message, this.vari[0].GT_CRIT_STATUS_VALIDATION_FAILED);
             }
             else{
-                this.loadData();
                 this.userAcceptedAllWarnings = false;
                 this.skipPassFailValidation = false;
                 this.toolValidWarningAccepted = false;
+                this.calibResultDataModified = false;
+                this.domain.recordEdited = false;
+                if(isComplete){
+                    this.domain.gtSelectRow.inspStatus = "C";
+                }
+                this.loadData();
             }
         });
     }
@@ -869,7 +884,7 @@ class GtProcessCaliResultsController extends GtResultController {
 
     allowGenerateNc(){
         let allowNcCreate = true;
-        if(!this.currentCalibRec || this.currentCalibRec.passOrFail == 'P' || !this.domain.gtSelectRow || !this.domain.gtSelectRow.businessUnit){
+        if(!this.currentCalibRec || this.currentCalibRec.passOrFail == 'P' || !this.currentCalibRec.passOrFail || !this.domain.gtSelectRow || !this.domain.gtSelectRow.businessUnit){
             allowNcCreate = false;
         }
         return allowNcCreate;
@@ -1016,7 +1031,43 @@ class GtProcessCaliResultsController extends GtResultController {
         return true;
     }
 
+    screenDataModified(){
+        this.calibResultDataModified = true;
+        this.domain.recordEdited = true;
+    }
 
+    remarkChanged(){
+        this.currentCalibRec.remarkText = $("inspRemarks").html();
+        this.currentCalibRec.isRemarkRevised = 'T';
+        this.screenDataModified();
+    }
+
+
+    cleanup ( eventType, event ) {
+        $log.info( "cleanup eventType =" + eventType );
+        var doLogout = true;
+        switch ( eventType ) {
+            case "stateChange":
+                super.cleanup();
+                $log.info( "goingtostate=", super.getGoingToState() );
+                if (this.domain.recordEdited) {
+                    event.preventDefault();
+                    this.warningMessage = this.vari[0].SAVE_DATA_WARNING;
+                    angular.element( '#gtCalibResultsWarningModal' ).modal( 'show' );
+                }
+                doLogout = false;
+                break;
+            case "tip:download":
+                doLogout = false;
+                break;
+            case "unloadHandler":
+            case "tip:logout":
+                $log.info( "unloadHandler" );
+                doLogout = false;
+                break;
+        }
+        return doLogout;
+     }
 
 }
 

@@ -1,4 +1,4 @@
-// LINT_TAG 68DBE18F530F5C931D491AEA5B0B30AE4E7B14A2EE5DFBDCCBB3E44C89D560C9
+// LINT_TAG 3C56958CE8DADE7798A8D1269229C848317837ACB6527C6CA1CA32CED1C83F20
 'use strict';
 import $log from 'hlog';
 import GtProcessController from '../gtProcess.controller';
@@ -341,8 +341,9 @@ class GtProcessListController extends GtProcessController {
             let request = {
                 "businessUnit": self.userData.businessUnit,
                 "gtsn": rowData.gtsn,
-                "gtype": rowData.gtype.businessUnit,
-                "status": self.domain.calStatus
+                "gtype": rowData.gtype,
+                "status": self.domain.calStatus,
+                "stockRoom": rowData.stockRoom
             };
             this.dataService.getgtProcessData(request)
                 .then(data => {
@@ -351,6 +352,7 @@ class GtProcessListController extends GtProcessController {
                         angular.element( '#warningMessGtList' ).modal( 'show' );
                     } else {
                         self.domain.selectedGtProcessData = data.data;
+                        self.domain.gtCalRecord = data.data.gtCalRecord;
                         self.domain.toolCriteria = data.data.toolCriteria;
                         // super.setHeaderInfo(data.data.ncRecord, this.parentScope);
                         if(navigateToPage){
