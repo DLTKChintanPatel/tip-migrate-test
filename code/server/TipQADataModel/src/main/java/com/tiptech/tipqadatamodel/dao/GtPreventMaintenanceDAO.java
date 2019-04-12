@@ -186,7 +186,9 @@ public class GtPreventMaintenanceDAO {
         Criteria cr = session.createCriteria(GtPreventMaintenance.class);
         cr.add(Restrictions.eq("businessUnit", businessUnit));
         cr.add(Restrictions.eq("toolNum", toolNum));
-        cr.add(Restrictions.eq("gtsn", gtsn));
+        if(gtsn > 0){
+            cr.add(Restrictions.eq("gtsn", gtsn));
+        }
         List <GtPreventMaintenance> list = cr.list();
         return list;
     }
