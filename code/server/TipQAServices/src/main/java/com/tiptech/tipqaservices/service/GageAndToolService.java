@@ -2223,6 +2223,7 @@ public class GageAndToolService {
         if(isNullorEmpty(response.getMessage())){
             response.setToolCriteria(commonCodeMaintService.transformToolCriteriaResults(businessUnitList, calRecord.getGtsn()));    
         }
+        gtCalRecordDAO.saveUpdateGtCalRecord(req.getGtCalRecord());
         
         return response;
     }
