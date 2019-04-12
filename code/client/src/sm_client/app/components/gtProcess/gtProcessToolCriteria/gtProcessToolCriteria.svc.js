@@ -1,4 +1,4 @@
-// LINT_TAG 8BFA8C076EE1F11839E3555F1517B6A1DD07650A22B35012436E08508FC5BE66
+// LINT_TAG BC1161D2497D6295F320103E83F8A0436294331B3F084606917D3A9794CCDF19
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -44,6 +44,7 @@ class GtProcessToolCriteriaService {
                 "alignment":    "center",
                 "dataField":    'piece',
                 "caption":      lang.PIECE,
+                "allowEditing": true,
             },
             {
                 "alignment":    "center",

@@ -1,4 +1,4 @@
-// LINT_TAG B53CC4EAE640E9E9C81574375CDA4C1E42969A9722768F1DF291D3E67D19284F
+// LINT_TAG BA692AE3925FCF4F2312A43A0C303B63375F153F5738B3AF3B9D3E2A498805F2
 'use strict';
 import angular from 'angular';
 import 'angular-ui-router';
@@ -9,11 +9,12 @@ import infoDrilldownForm from '../../../common/infoDrilldownForm/infoDrilldownFo
 import LinkedNcCreationPrompt from '../../../common/linkedNcCreationPrompt/linkedNcCreationPrompt';
 import standardTextFindForm from '../../../common/standardTextFindForm/standardTextFindForm';
 import assetNumberFindForm from '../../../common/assetNumberFindForm/assetNumberFindForm';
-
+import locationFindForm from '../../../common/locationFindForm/locationFindForm';
+import maintenanceDetailsModule from '../../../gageAndTool/common/maintenanceDetails/maintenanceDetails';
 
 
 let GtProcessPmResults = angular.module('gtProcessPmResults', [
-	'ui.router','dx','ngSanitize','app.common', 'grid', 'standardtextfindform','assetnumberfindform',
+	'ui.router','dx','ngSanitize','app.common', 'grid', 'standardtextfindform','assetnumberfindform','locationfindform',maintenanceDetailsModule.name,
     infoDrilldownForm.name,
     LinkedNcCreationPrompt.name
 ])

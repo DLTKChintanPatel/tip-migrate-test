@@ -1,4 +1,4 @@
-// LINT_TAG BB9EB83A04D39D5C07C3EE3813C4C93FAC57E84BDF292BA1A44254B8D24FB9E3
+// LINT_TAG C940F2B16BA2306DE555515502BBB2ED84AE5C2EB3A68ABEBAF032D120C8B3F8
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -231,13 +231,6 @@ class GtProcessController extends ComponentController {
             })
     }
 
-    createNewSegment() {
-        this.domain.createRecord();
-        this.domain.selectedGtProcessData.gtsn = 0;
-        this.domain.selectedGtProcessData.businessUnit = this.userData.businessUnit;
-        this.navigateToState('app.gtprocess.gtprocessident');
-    }
-
     cancelData() {
         if (this.domain.newRecord) {
             if (this.domain.gtSelectRow) {
@@ -260,49 +253,31 @@ class GtProcessController extends ComponentController {
 
 
     saveGtProcessDataToDb() {
-        if(this.$state.current.name.includes("gtprocess.gtprocesspmresults") || this.$state.current.name.includes("gtprocess.gtprocesscaliresults")){
-            this.segmentScope.$broadcast('SAVE_DATA_IN_RESULTS');
+        if (this.$state.current.name.includes("gtprocess.gtprocesspmresults") || this.$state.current.name.includes("gtprocess.gtprocesscaliresults")) {
+            this.segmentScope.$broadcast('SAVE_DATA');
         }
-        else{ 
-        if (this.domain.newRecord || this.domain.recordEdited) {
-            let gtProcessParams = {};
-            gtProcessParams = angular.copy(this.domain.gtProcess);
-            gtProcessParams.isNew = this.domain.newRecord;
-            this.dataService.saveUpdateGtProcess(gtProcessParams).then(data => {
-                data = data.data;
-                if (data.message) {
-                    this.warningMessage = this.getVariMessage(data.message);
-                    angular.element('#gtWarn').modal('show');
-                } else {
-                    this.domain.toolCriteria = data.data.toolCriteria;
-                }
-            });
-        }
-    }
-    }
-
-    triggerDelete() {
-        this.warningMessage = this.vari[0].DELETE_RECORD_CONFIRM;
-        angular.element('#gtProcessWarningDelete').modal('show');
-    }
-
-        
-    deleteSegment() {
-
-        let params = {
-            businessUnit: this.userData.businessUnit,
-            toolNum: this.domain.currentSelectedRecord.toolNum,
-            isDeleting: true
-        }
-        this.dataService.saveUpdateGtProcess(params).then(data => {
-            data = data.data;
-            if (data.message) {
-                this.warningMessage = this.getVariMessage(data.message);
-                angular.element('#gtWarn').modal('show');
-            } else {
-                this.domain.toolCriteria = data.data.toolCriteria;
+        else {
+            if (this.domain.recordEdited) {
+                let gtProcessParams = {};
+                gtProcessParams.businessUnit = this.domain.gtSelectRow.businessUnit;
+                gtProcessParams.gtCalRecord = this.domain.gtProcessIdent;
+                gtProcessParams.assetNumber =  this.assetNumber;
+                this.dataService.saveUpdateGtProcess(gtProcessParams).then(data => {
+                    data = data.data;
+                    if (data.message) {
+                        this.warningMessage = this.getVariMessage(data.message);
+                        angular.element('#gtWarn').modal('show');
+                    } else {
+                        if(data.toolCriteria){
+                            this.domain.toolCriteria = data.toolCriteria;
+                        }else if(data.gtCalRecord){
+                            this.domain.gtCalRecord = data.gtCalRecord;
+                        }
+                        this.domain.recordEdited = false;
+                    }
+                });
             }
-        });
+        }
     }
 
     navigateToState(stateName, params, reloadPage) {
@@ -312,7 +287,5 @@ class GtProcessController extends ComponentController {
             this.$state.go(stateName, params);
         }
     }
-
 }
-
 export default GtProcessController;
