@@ -9,11 +9,12 @@ import infoDrilldownForm from '../../../common/infoDrilldownForm/infoDrilldownFo
 import LinkedNcCreationPrompt from '../../../common/linkedNcCreationPrompt/linkedNcCreationPrompt';
 import standardTextFindForm from '../../../common/standardTextFindForm/standardTextFindForm';
 import assetNumberFindForm from '../../../common/assetNumberFindForm/assetNumberFindForm';
-
+import locationFindForm from '../../../common/locationFindForm/locationFindForm';
+import maintenanceDetailsModule from '../../../gageAndTool/common/maintenanceDetails/maintenanceDetails';
 
 
 let GtProcessPmResults = angular.module('gtProcessPmResults', [
-	'ui.router','dx','ngSanitize','app.common', 'grid', 'standardtextfindform','assetnumberfindform',
+	'ui.router','dx','ngSanitize','app.common', 'grid', 'standardtextfindform','assetnumberfindform','locationfindform',maintenanceDetailsModule.name,
     infoDrilldownForm.name,
     LinkedNcCreationPrompt.name
 ])

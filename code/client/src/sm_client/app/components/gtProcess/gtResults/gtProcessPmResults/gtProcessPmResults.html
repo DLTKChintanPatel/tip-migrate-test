@@ -12,6 +12,14 @@
             </div>
         </div>
     </div>
+    <div class="row margin-btn-rows" >
+        <div class="col-md-12">
+            <button type="button" class="btn btn-primary" ng-click="vm.openMaintenanceDetails()" ng-disabled="vm.screenIsReadOnly()"> {{vm.vari[0].MAINTENANCE_DETAILS}} </button>
+            <button type="button" class="btn btn-primary" ng-disabled="vm.screenIsReadOnly()" ng-click="vm.validateBeforeCompletion()"> {{vm.vari[0].PM_COMPLETE}} </button>
+            <button type="button" class="btn btn-primary" ng-disabled="!vm.allowGenerateNc() || vm.screenIsReadOnly()" ng-click="vm.generateNc()"> {{vm.vari[0].GENERATE_NC}} </button>
+            <button type="button" class="btn btn-primary" ng-click="vm.openStandardRemarks()" ng-disabled="vm.screenIsReadOnly()"> {{vm.vari[0].STANDARD_COMMENT}} </button>
+        </div>
+    </div>
     <div class="row margin-btn-rows">
         <div class="col-md-12">
             <fieldset class="scheduler-border">
@@ -69,15 +77,6 @@
             <attachmentbar class="dropdown" settings="vm.inspectorsRemarksSettings" save-parent="vm.inspectorsRemarksSaveEvent(attachmentGrp)"> </attachmentbar>
         </div>
     </div>
-    <div class="row" style="margin-top:5px; margin-bottom:5px;">
-        <div class="col-md-12">
-            <button type="button" class="btn btn-primary" ng-click="vm.openStandardRemarks()" ng-disabled="vm.screenIsReadOnly()"> {{vm.vari[0].STANDARD_REMARK}} </button>
-            <!-- <button type="button" class="btn btn-primary" ng-click="" ng-if="vm.domain.gtSelectRow.inspStatus == 'C'"> {{vm.vari[0].PRINT_LABELS}} </button> -->
-            <!-- <button type="button" class="btn btn-primary" ng-click="" ng-disabled="vm.domain.gtSelectRow.inspStatus != 'C' || vm.userData.gtData.gtPwadmin.allowPrintCert == 'F'"> {{vm.vari[0].PRINT_CERTIFICATE}} </button> -->
-            <button type="button" class="btn btn-primary" ng-disabled="vm.screenIsReadOnly()" ng-click="vm.validateBeforeCompletion()"> {{vm.vari[0].PM_COMPLETE}} </button>
-            <button type="button" class="btn btn-primary" ng-disabled="!vm.allowGenerateNc() || vm.screenIsReadOnly()" ng-click="vm.generateNc()"> {{vm.vari[0].GENERATE_NC}} </button>
-        </div>
-    </div>
 </div>
 
 <tipspcpastresultsdetails lang='vm.vari[0]' pagescope='vm'></tipspcpastresultsdetails>
@@ -85,6 +84,9 @@
 <tipmemotextfindform lang='vm.vari[0]' pagescope='vm'></tipmemotextfindform>
 <tipstandardtextfindform lang='vm.vari[0]' pagescope='vm'></tipstandardtextfindform>
 <tipassetnumberfindform lang='vm.vari[0]' pagescope='vm'></tipassetnumberfindform>
+<tiplocationfindform lang='vm.vari[0]' pagescope='vm'></tiplocationfindform>
+<maintenancedetails lang="vm.vari[0]" pagescope="vm"></maintenancedetails>
+
 
 <!-- General warning modal -->
 <div class="modal2" id="gtPrevMaintResultsWarningModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">

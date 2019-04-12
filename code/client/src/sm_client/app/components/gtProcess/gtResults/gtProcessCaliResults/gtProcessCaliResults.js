@@ -9,11 +9,10 @@ import infoDrilldownForm from '../../../common/infoDrilldownForm/infoDrilldownFo
 import LinkedNcCreationPrompt from '../../../common/linkedNcCreationPrompt/linkedNcCreationPrompt';
 import standardTextFindForm from '../../../common/standardTextFindForm/standardTextFindForm';
 import assetNumberFindForm from '../../../common/assetNumberFindForm/assetNumberFindForm';
-
-
+import locationFindForm from '../../../common/locationFindForm/locationFindForm';
 
 let GtProcessCaliResults = angular.module('gtProcessCaliResults', [
-	'ui.router','dx','ngSanitize','app.common', 'grid', 'standardtextfindform','assetnumberfindform',
+	'ui.router','dx','ngSanitize','app.common', 'grid', 'standardtextfindform','assetnumberfindform','locationfindform',
     infoDrilldownForm.name,
     LinkedNcCreationPrompt.name
 ])
