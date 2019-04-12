@@ -16,7 +16,7 @@ import { openLocationFindForm } from '../../../common/locationFindForm/locationF
 import { openSupplierFindForm } from '../../../common/supplierFindForm/supplierFindForm.controller';
 import { openStandardTextFindForm } from '../../../common/standardTextFindForm/standardTextFindForm.controller';
 import { openAssetNumberFindForm } from '../../../common/assetNumberFindForm/assetNumberFindForm.controller';
-
+import { openMaintenanceDetails } from '../../../gageAndTool/common/maintenanceDetails/maintenanceDetails.controller';
 
 
 class GtProcessPmResultsController extends GtResultController {
@@ -53,14 +53,7 @@ class GtProcessPmResultsController extends GtResultController {
         // });
         // this.loadGridData();
         // this.defaultUiFields();
-        this.savedDataWarningMsgs = [];
-        this.userAcceptedAllWarnings = false;
-        this.skipPassFailValidation = false;
-        this.toolValidWarningAccepted = false;
-        this.getStandardToolNumbers();
-        this.loadPmSchedulingGridData().then(data => { this.loadData(); })
-        this.getAttachmentSettings();
-
+        this.initializeData();
         if ( this.vari ) {
             this.stdToolNumGridConfig = this.getListGridConfig( this );
             this.maintSchedulingGridConfig = this.getMaintScheGridConfig(this);
@@ -72,11 +65,26 @@ class GtProcessPmResultsController extends GtResultController {
             } );
         }
 
-        $scope.$on( 'SAVE_DATA_IN_RESULTS', function () {
+        $scope.$on( 'SAVE_DATA', function () {
             self.performSave();
         } );
 
+        $scope.$on( 'CANCEL_DATA', function () {
+            self.initializeData();
+        } );
 
+    }
+
+    initializeData(){
+        this.savedDataWarningMsgs = [];
+        this.userAcceptedAllWarnings = false;
+        this.skipPassFailValidation = false;
+        this.toolValidWarningAccepted = false;
+        this.pmResultDataModified = false;
+        this.domain.recordEdited = false;
+        this.getStandardToolNumbers();
+        this.loadPmSchedulingGridData().then(data => { this.loadData(); })
+        this.getAttachmentSettings();
     }
 
     covertDateFieldsForUI(){
@@ -164,6 +172,11 @@ class GtProcessPmResultsController extends GtResultController {
                 }
             })
         }
+        else {
+            return new Promise((resolve, reject) => {
+                resolve('');
+            });
+        }
     }
 
 
@@ -184,7 +197,7 @@ class GtProcessPmResultsController extends GtResultController {
 
     getAttachmentSettings() {
         this.inspectorsRemarksSettings = {
-            "isViewOnly": this.fieldReadOnly,
+            "isViewOnly": this.screenIsReadOnly(),
             "moduleType": "GT",
             "canInsertAttachment": true,
             "maxAttachmentSize": 0,
@@ -199,6 +212,8 @@ class GtProcessPmResultsController extends GtResultController {
 
     loadResultRemarks() {
         let self = this;
+        $("#inspRemarks").attr('contenteditable',!this.screenIsReadOnly());
+        this.currentPrevMaintRec.isRemarkRevised = 'F';
         this.getMemoText(this.currentPrevMaintRec.calRecMtsn).then(data => {
             self.timeout(function() {
                 self.currentPrevMaintRec.remarkText = data;
@@ -244,18 +259,9 @@ class GtProcessPmResultsController extends GtResultController {
     }
 
     inspectorsRemarksSaveEvent(attachmentGrp) {
-        this.domain.modifiedRiIdentRec.riRecord.attachmentGrp = attachmentGrp;
-        this.valueChanged();
+        this.currentPrevMaintRec.attachmentGrp = attachmentGrp;
+        this.screenDataModified();
     }
-
-    // loadGridData() {
-    //     this.domain.RINonTraceableResultData = this.domain.modifiedRiIdentRec ? (this.domain.modifiedRiIdentRec.linkedNcRecords ? this.domain.modifiedRiIdentRec.linkedNcRecords : []) : [];
-    //     this.mapSource = new DevExpress.data.DataSource({
-    //         store: this.domain.RINonTraceableResultData,
-    //         paginate: false
-    //     });
-    //     this.RINonTraceableResultGridConfig = this.getListGridConfig(this);
-    // }
 
     getListGridConfig(self) {
         let gridConfig = new GridController().getGridDefaultConfig();
@@ -354,7 +360,7 @@ class GtProcessPmResultsController extends GtResultController {
                 "isReadOnly": false,
                 "dataSourceName": "currentPrevMaintRec",
                 "bindValue": "startDate",
-                "ngChangeEventName": "calibDataModified",
+                "ngChangeEventName": "screenDataModified",
             },
             {
                 "id": "supplier",
@@ -366,7 +372,7 @@ class GtProcessPmResultsController extends GtResultController {
                 "bindValue": "supplier",
                 "ngClickEventName":  "handleSupplierFindForm",
                 "isRequiredIconVisible":    false,
-                "ngChangeEventName": "calibDataModified",
+                "ngChangeEventName": "screenDataModified",
                 "ngBlurEventName": "checkSupplier"
 
             },
@@ -379,7 +385,7 @@ class GtProcessPmResultsController extends GtResultController {
                 "dataSourceName": "currentPrevMaintRec",
                 "bindValue": "siteCode",
                 "isRequiredIconVisible":    false,
-                "ngChangeEventName": "calibDataModified",
+                "ngChangeEventName": "screenDataModified",
                 "dropdownselection": "siteCodeList"
 
             },
@@ -391,7 +397,7 @@ class GtProcessPmResultsController extends GtResultController {
                 "isReadOnly": true,
                 "dataSourceName": "currentPrevMaintRec",
                 "bindValue": "cirtificateNumber",
-                "ngChangeEventName": "calibDataModified",
+                "ngChangeEventName": "screenDataModified",
 
             },
             {
@@ -403,7 +409,7 @@ class GtProcessPmResultsController extends GtResultController {
                 "dataSourceName": "currentPrevMaintRec",
                 "bindValue": "completeDate",
                 "ngBlurEventName": "",
-                "ngChangeEventName": "calibDataModified",
+                "ngChangeEventName": "screenDataModified",
 
             },
             {
@@ -414,7 +420,7 @@ class GtProcessPmResultsController extends GtResultController {
                 "isReadOnly": false,
                 "dataSourceName": "currentPrevMaintRec",
                 "bindValue": "endLogin",
-                "ngChangeEventName": "calibDataModified",
+                "ngChangeEventName": "screenDataModified",
 
             },
             // {
@@ -468,7 +474,7 @@ class GtProcessPmResultsController extends GtResultController {
                 "dropdownselection": ['P','F'],
                 "bindValue": "passOrFail",
                 "ngBlurEventName": "",
-                "ngChangeEventName": "calibDataModified",
+                "ngChangeEventName": "screenDataModified",
 
             },
             {
@@ -563,7 +569,7 @@ class GtProcessPmResultsController extends GtResultController {
                 "isReadOnly":        true,
                 "dataSourceName":    "currentPrevMaintRec",
                 "bindValue":         "locationCode",
-                // "ngChangeEventName": "handleCaChange",
+                "ngChangeEventName": "screenDataModified",
                 "ngClickEventName":  "openLocationFind",
                 // "showSearch":        false,
                 "isRequiredIconVisible":    false,
@@ -638,7 +644,7 @@ class GtProcessPmResultsController extends GtResultController {
             this.currentPrevMaintRec.attachmentGrp = attachmentGrp;
         }
         this.currentPrevMaintRec.isRemarkRevised = 'T';
-        this.dataModified();
+        this.screenDataModified();
     }
 
     openStdToolNumAuditTrail(){
@@ -739,7 +745,11 @@ class GtProcessPmResultsController extends GtResultController {
                     this.userAcceptedAllWarnings = false;
                     this.skipPassFailValidation = false;
                     this.toolValidWarningAccepted = false;
-                    this.domain.gtSelectRow.inspStatus = 'C';
+                    this.pmResultDataModified = false;
+                    this.domain.recordEdited = false;
+                    if(isComplete){
+                        this.domain.gtSelectRow.inspStatus = 'C';
+                    }
                     this.loadData();
                 }
             });
@@ -900,7 +910,7 @@ class GtProcessPmResultsController extends GtResultController {
 
     allowGenerateNc(){
         let allowNcCreate = true;
-        if(!this.currentPrevMaintRec || this.currentPrevMaintRec.passOrFail == 'P' || !this.domain.gtSelectRow || !this.domain.gtSelectRow.businessUnit){
+        if(!this.currentPrevMaintRec || this.currentPrevMaintRec.passOrFail == 'P' || !this.currentPrevMaintRec.passOrFail || !this.domain.gtSelectRow || !this.domain.gtSelectRow.businessUnit){
             allowNcCreate = false;
         }
         return allowNcCreate;
@@ -1070,6 +1080,52 @@ class GtProcessPmResultsController extends GtResultController {
         return gridConfig;
     }
 
+    screenDataModified(){
+        this.pmResultDataModified = true;
+        this.domain.recordEdited = true;
+    }
+
+    //Maintenance Detail Screen
+    openMaintenanceDetails() {
+        let dataGrid = getGridInstance(this.maintSchedulingContainer);
+        let selectedRows = dataGrid.getSelectedRowsData();
+        if(selectedRows && selectedRows[0] && selectedRows[0].pmType == "Interval") {
+            openMaintenanceDetails(this, selectedRows[0])
+        }
+    }
+
+    remarkChanged(){
+        this.currentPrevMaintRec.remarkText = $("inspRemarks").html();
+        this.currentPrevMaintRec.isRemarkRevised = 'T';
+        this.screenDataModified();
+    }
+
+    
+    cleanup ( eventType, event ) {
+        $log.info( "cleanup eventType =" + eventType );
+        var doLogout = true;
+        switch ( eventType ) {
+            case "stateChange":
+                super.cleanup();
+                $log.info( "goingtostate=", super.getGoingToState() );
+                if (this.domain.recordEdited) {
+                    event.preventDefault();
+                    this.warningMessage = this.vari[0].SAVE_DATA_WARNING;
+                    angular.element( '#gtPrevMaintResultsWarningModal' ).modal( 'show' );
+                }
+                doLogout = false;
+                break;
+            case "tip:download":
+                doLogout = false;
+                break;
+            case "unloadHandler":
+            case "tip:logout":
+                $log.info( "unloadHandler" );
+                doLogout = false;
+                break;
+        }
+        return doLogout;
+     }
 
 }
 

@@ -254,7 +254,7 @@ class GtProcessController extends ComponentController {
 
     saveGtProcessDataToDb() {
         if (this.$state.current.name.includes("gtprocess.gtprocesspmresults") || this.$state.current.name.includes("gtprocess.gtprocesscaliresults")) {
-            this.segmentScope.$broadcast('SAVE_DATA_IN_RESULTS');
+            this.segmentScope.$broadcast('SAVE_DATA');
         }
         else {
             if (this.domain.recordEdited) {
