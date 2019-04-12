@@ -1,4 +1,4 @@
-// LINT_TAG AA4D308BC0F266D3603F2AE59E4CB9920A8FA1713A1CE47F03D8803F2F70C5BD
+// LINT_TAG 2A06FBFB4AD7EF522F37C4BD12094F34A77EF3114054C94FB64769092B736CD5
 'use strict';
 import $log from 'hlog';
 import ComponentController from './components/components.controller';
@@ -2456,9 +2456,6 @@ class AppController extends ComponentController {
                                 ]
                             }
                         ]
-                    },
-                    {
-                        "menuName": lang.SET_UP
                     }
                 ]
             }
@@ -2998,9 +2995,6 @@ class AppController extends ComponentController {
                         ]
                             }
                         ]
-                    },
-                    {
-                        "menuName": lang.SET_UP
                     }
                 ]
             }

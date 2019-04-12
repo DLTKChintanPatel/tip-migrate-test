@@ -1,4 +1,4 @@
-// LINT_TAG F654CC41C181B11DB86151312688C930C7BA723472F6C1CD1DC3E434C69C9745
+// LINT_TAG CAA1111C2794F621EF2CB2AF2EDE6C0E9F0FF8863EBE7571BF5DE5A643E9AA45
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -23,7 +23,7 @@ class ncDiscrepancyController extends NonconformanceController {
         }
 
         this.lookUp = {};
-        this.ncTypeListGridContainer = "ncTypeListGridContainer"
+        this.ncTypeListGridContainerFailChain = "ncTypeListGridContainerFailChain"
         this.standardDispoGridContainer = 'standardDispoGridContainer';
         this.serialAssignGridContainer = 'serialAssignGridContainer';
         this.traceGridContainer = 'traceGridContainer';
@@ -1442,7 +1442,7 @@ class ncDiscrepancyController extends NonconformanceController {
 
     openNcTypeModal() {
         // let parentScope = this.$scope.$parent.$parent.vm;
-        this.ncTypeListGridConfig = this.getNcTypeListGridConfigs( this.ncTypeListGridContainer );
+        this.ncTypeListGridConfig = this.getNcTypeListGridConfigs( this.ncTypeListGridContainerFailChain );
         this.ncTypeListGridConfig.onRowClick = ( e ) => {
             if ( gridDoubleClick( e ) ) {
                 this.createChildNc();
@@ -1471,7 +1471,7 @@ class ncDiscrepancyController extends NonconformanceController {
 
     createChildNc () {
         $log.info( 'Submit NC type' );
-        let dataGrid = getGridInstance( this.ncTypeListGridContainer );
+        let dataGrid = getGridInstance( this.ncTypeListGridContainerFailChain );
         let selectedRows = dataGrid.getSelectedRowsData( 0 );
         let pass = true;
 
@@ -2443,7 +2443,7 @@ class ncDiscrepancyController extends NonconformanceController {
                             this.autoAssignSerial = false;
                             if(self.ncSerialMasterListBasedOnLetterForTrace.length == 1 && self.ncSerialMasterListBasedOnLetterForAssign.length == 0){
                                 this.moveData = self.ncSerialMasterListBasedOnLetterForTrace;
-                                this.moveData[0].ncLetter = "A";
+                                this.moveData[0].ncLetter = this.ncLineItem.ncLetter;
                                 this.autoAssignSerial = true;
                                 this.insertNcSerialCreate ( this.moveData );
                                 self.ncSerialMasterListBasedOnLetterForAssign = self.ncSerialMasterListBasedOnLetterForTrace;
