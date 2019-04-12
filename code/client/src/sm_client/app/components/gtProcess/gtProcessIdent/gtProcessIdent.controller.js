@@ -1,4 +1,4 @@
-// LINT_TAG 4BAFBBEA5BCE43D3408509D4DC84BC7C8F1F6150817A416F4A675B64EB041878
+// LINT_TAG 43C8DF32286CBF3CD75F3047DD287A58D05DCC2CA1D210183CA7324E24F4FB0A
 'use strict';
 import $log from 'hlog';
 import GtProcessController from '../gtProcess.controller';
@@ -27,22 +27,33 @@ class GtProcessIdentController extends GtProcessController {
         let self = this;
         self.initAttachmentBars();
         $scope.$on( 'CANCEL_DATA', function ( ) {
-            self.domain.gtProcess = angular.copy(self.domain.gtProcessOrig);
+            self.domain.gtProcessIdent = angular.copy(self.domain.gtProcessOrig);
             self.updateViews(self);
         });
 
         $scope.$on( 'SAVE_DATA', function ( ) {
-            self.saveData(self.domain.gtProcess);
+            self.saveData(self.domain.gtProcessIdent);
         } );
 
-        self.domain.gtProcess = {};
-        if(self.domain.selectedGtProcessData){
-            self.domain.gtProcess = angular.copy(self.domain.selectedGtProcessData);
+        self.defaultUiFields();
+        self.domain.gtProcessIdent = {};
+        if(self.domain.gtCalRecord){
+            self.domain.gtProcessIdent = angular.copy(self.domain.gtCalRecord);
         }
+        self.domain.gtProcessIdent.priority = self.domain.gtSelectRow.priority;
+        self.domain.gtProcessIdent.toolCriticalityCode = self.domain.gtSelectRow.toolCriticalityCode;
+        self.domain.gtProcessIdent.gtStatusCode = self.domain.gtSelectRow.gtStatusCode;
+        self.domain.gtProcessIdent.owningDepartment = self.domain.gtSelectRow.owningDepartment;
+        self.domain.gtProcessIdent.modelNum = self.domain.gtSelectRow.modelNum;
+        self.domain.gtProcessIdent.toolFamily = self.domain.gtSelectRow.toolFamily;
+        self.domain.gtProcessIdent.custodian = self.domain.gtSelectRow.custodian;
+        self.domain.gtProcessIdent.calStatus = self.domain.gtSelectRow.calStatus;
+        self.domain.gtProcessIdent.locationCode = self.domain.gtSelectRow.locationCode;
+        self.domain.gtProcessIdent.category = self.domain.gtSelectRow.category;
+        self.domain.gtProcessIdent.location = self.domain.gtSelectRow.location;
+        self.domain.gtProcessIdent.toolNumDesc = self.domain.gtSelectRow.toolNumDesc;
         
         self.updateViews(self);
-        self.assignViewDataSources(self.criticalView, self.commentsView);
-        self.defaultUiFields();
     }
 
     initAttachmentBars () {
@@ -76,7 +87,7 @@ class GtProcessIdentController extends GtProcessController {
                 "isReadOnly": true,
                 "isRequired": false,
                 "drawRedBorder": false,
-                "dataSourceName": "domain.gtProcess",
+                "dataSourceName": "domain.gtProcessIdent",
                 "bindValue": "gtsn",
                 "isLockIconVisible": false,
                 "isRequiredIconVisible": false,
@@ -93,7 +104,7 @@ class GtProcessIdentController extends GtProcessController {
                 "isReadOnly": true,
                 "isRequired": false,
                 "drawRedBorder": false,
-                "dataSourceName": "domain.gtProcess",
+                "dataSourceName": "domain.gtProcessIdent",
                 "bindValue": "toolNum",
                 "isLockIconVisible": false,
                 "isRequiredIconVisible": false,
@@ -110,7 +121,7 @@ class GtProcessIdentController extends GtProcessController {
                 "isReadOnly": true,
                 "isRequired": false,
                 "drawRedBorder": false,
-                "dataSourceName": "domain.gtProcess",
+                "dataSourceName": "domain.gtProcessIdent",
                 "bindValue": "toolNumDesc",
                 "isLockIconVisible": false,
                 "isRequiredIconVisible": false,
@@ -127,7 +138,7 @@ class GtProcessIdentController extends GtProcessController {
                 "isReadOnly": true,
                 "isRequired": false,
                 "drawRedBorder": false,
-                "dataSourceName": "domain.gtProcess",
+                "dataSourceName": "domain.gtProcessIdent",
                 "bindValue": "category",
                 "isLockIconVisible": false,
                 "isRequiredIconVisible": false,
@@ -145,7 +156,7 @@ class GtProcessIdentController extends GtProcessController {
                 "isRequired": false,
                 "drawRedBorder": false,
                 "maxlength": '255',
-                "dataSourceName": "domain.gtProcess",
+                "dataSourceName": "domain.gtProcessIdent",
                 "bindValue": "location",
                 "ngChangeEventName": "dataModified",
                 "zoomMemoEventName": "openZoomMemoForm",
@@ -163,7 +174,7 @@ class GtProcessIdentController extends GtProcessController {
                 "isReadOnly": true,
                 "isRequired": false,
                 "drawRedBorder": false,
-                "dataSourceName": "domain.gtProcess",
+                "dataSourceName": "domain.gtProcessIdent",
                 "bindValue": "locationCode",
                 "isLockIconVisible": false,
                 "isRequiredIconVisible": false,
@@ -179,7 +190,7 @@ class GtProcessIdentController extends GtProcessController {
                 "isReadOnly": true,
                 "isRequired": false,
                 "drawRedBorder": false,
-                "dataSourceName": "domain.gtProcess",
+                "dataSourceName": "domain.gtProcessIdent",
                 "bindValue": "calDueDate",
                 "isLockIconVisible": false,
                 "isRequiredIconVisible": false,
@@ -195,7 +206,7 @@ class GtProcessIdentController extends GtProcessController {
                 "isReadOnly": true,
                 "isRequired": false,
                 "drawRedBorder": false,
-                "dataSourceName": "domain.gtProcess",
+                "dataSourceName": "domain.gtProcessIdent",
                 "bindValue": "calStatus",
                 "isLockIconVisible": false,
                 "isRequiredIconVisible": false,
@@ -211,7 +222,7 @@ class GtProcessIdentController extends GtProcessController {
                 "isReadOnly": true,
                 "isRequired": false,
                 "drawRedBorder": false,
-                "dataSourceName": "domain.gtProcess",
+                "dataSourceName": "domain.gtProcessIdent",
                 "bindValue": "custodian",
                 "isLockIconVisible": false,
                 "isRequiredIconVisible": false,
@@ -228,7 +239,7 @@ class GtProcessIdentController extends GtProcessController {
                 "isReadOnly": true,
                 "isRequired": false,
                 "drawRedBorder": false,
-                "dataSourceName": "domain.gtProcess",
+                "dataSourceName": "domain.gtProcessIdent",
                 "bindValue": "toolFamily",
                 "isLockIconVisible": false,
                 "isRequiredIconVisible": false,
@@ -245,7 +256,7 @@ class GtProcessIdentController extends GtProcessController {
                 "isReadOnly": true,
                 "isRequired": false,
                 "drawRedBorder": false,
-                "dataSourceName": "domain.gtProcess",
+                "dataSourceName": "domain.gtProcessIdent",
                 "bindValue": "modelNum",
                 "isLockIconVisible": false,
                 "isRequiredIconVisible": false,
@@ -262,7 +273,7 @@ class GtProcessIdentController extends GtProcessController {
                 "isReadOnly": true,
                 "isRequired": false,
                 "drawRedBorder": false,
-                "dataSourceName": "domain.gtProcess",
+                "dataSourceName": "domain.gtProcessIdent",
                 "bindValue": "owningDepartment",
                 "isLockIconVisible": false,
                 "isRequiredIconVisible": false,
@@ -279,8 +290,9 @@ class GtProcessIdentController extends GtProcessController {
                 "isReadOnly": false,
                 "isRequired": false,
                 "drawRedBorder": false,
-                "dataSourceName": "domain.gtProcess",
+                "dataSourceName": "domain.gtProcessIdent",
                 "bindValue": "temperature",
+                "ngChangeEventName": "updateIdenti",
                 "isLockIconVisible": false,
                 "isRequiredIconVisible": false,
                 "isLookupIconVisible": false,
@@ -296,7 +308,8 @@ class GtProcessIdentController extends GtProcessController {
                 "isReadOnly": false,
                 "isRequired": false,
                 "drawRedBorder": false,
-                "dataSourceName": "domain.gtProcess",
+                "dataSourceName": "domain.gtProcessIdent",
+                "ngChangeEventName": "updateIdenti",
                 "bindValue": "humidity",
                 "isLockIconVisible": false,
                 "isRequiredIconVisible": false,
@@ -313,7 +326,7 @@ class GtProcessIdentController extends GtProcessController {
                 "isReadOnly": true,
                 "isRequired": false,
                 "drawRedBorder": false,
-                "dataSourceName": "domain.gtProcess",
+                "dataSourceName": "domain.gtProcessIdent",
                 "bindValue": "gtStatusCode",
                 "isLockIconVisible": false,
                 "isRequiredIconVisible": false,
@@ -330,7 +343,7 @@ class GtProcessIdentController extends GtProcessController {
                 "isReadOnly": true,
                 "isRequired": false,
                 "drawRedBorder": false,
-                "dataSourceName": "domain.gtProcess",
+                "dataSourceName": "domain.gtProcessIdent",
                 "bindValue": "toolCriticalityCode",
                 "isLockIconVisible": false,
                 "isRequiredIconVisible": false,
@@ -347,7 +360,7 @@ class GtProcessIdentController extends GtProcessController {
                 "isReadOnly": true,
                 "isRequired": false,
                 "drawRedBorder": false,
-                "dataSourceName": "domain.gtProcess",
+                "dataSourceName": "domain.gtProcessIdent",
                 "bindValue": "priority",
                 "isLockIconVisible": false,
                 "isRequiredIconVisible": false,
@@ -367,7 +380,7 @@ class GtProcessIdentController extends GtProcessController {
                 "isReadOnly":              true,
                 "isRequired":              false,
                 "width":                   "col-xs-6 col-sm-6 col-md-6",
-                "dataSourceName":          "domain.gtProcess",
+                "dataSourceName":          "domain.gtProcessIdent",
                 "bindValue":               "commentText",
                 "attachmentSettingsName":  "commentAttachSettings",
                 "attachmentSaveEventName": "saveCommentAttachments",
@@ -385,34 +398,38 @@ class GtProcessIdentController extends GtProcessController {
 
     
     loadCommentData() {
-        if ( this.domain.gtProcess && this.domain.gtProcess.gtMasterMtsn > 0 && this.domain.gtProcess.gtMasterMtsn != this.domain.gtProcess.gtMasterMtsnLoaded ) {
+        if ( this.domain.gtProcessIdent && this.domain.gtProcessIdent.gtMasterMtsn > 0 && this.domain.gtProcessIdent.gtMasterMtsn != this.domain.gtProcessIdent.gtMasterMtsnLoaded ) {
             let memoRequestDto = {
                 "moduleType": "GT",
                 "rStatus": "A",
-                "mtsn": this.domain.gtProcess.gtMasterMtsn,
+                "mtsn": this.domain.gtProcessIdent.gtMasterMtsn,
                 "businessUnit": this.userData.businessUnit
             };
             if (memoRequestDto.mtsn != null && memoRequestDto.mtsn != 0) {
                 this.dataService.getMemo(memoRequestDto)
                     .then(data => {
-                        this.domain.gtProcess.commentText = data.data.text;
-                        this.domain.gtProcess.gtMasterMtsnLoaded = angular.copy(memoRequestDto.mtsn);
+                        this.domain.gtProcessIdent.commentText = data.data.text;
+                        this.domain.gtProcessIdent.gtMasterMtsnLoaded = angular.copy(memoRequestDto.mtsn);
                     });
             } else {
-                this.domain.gtProcess.commentText = "";
+                this.domain.gtProcessIdent.commentText = "";
             }
         }
     }
 
     /** Convert all string date into javascript object to display in UI*/
     formatDate(self) {
-        self.domain.gtProcess.calDueDate = self.frmtDateToDate(self.domain.gtProcess.calDueDate);
+        self.domain.gtProcessIdent.calDueDate = self.frmtDateToDate(self.domain.gtProcessIdent.calDueDate);
     }
 
     saveData() {
         if (this.validateRequiredFields()) {
             this.saveGtProcessDataToDb();
         }
+    }
+
+    updateIdenti(){
+        this.domain.recordEdited = true;
     }
 
     validateRequiredFields() {
@@ -424,9 +441,9 @@ class GtProcessIdentController extends GtProcessController {
         self.dataLoading = true;
         self.formatDate(self);
         self.loadCommentData();
-        self.domain.gtProcessOrig = angular.copy(self.domain.gtProcess);
+        self.domain.gtProcessOrig = angular.copy(self.domain.gtProcessIdent);
         self.assignViewDataSources(self.criticalView, self.commentsView);
-        self.commentAttachSettings.attachmentGrp = self.domain.gtProcess.attachmentGrp;
+        self.commentAttachSettings.attachmentGrp = self.domain.gtProcessIdent.attachmentGrp;
         setTimeout(function () {
             self.dataLoading = false;
         }, 250);

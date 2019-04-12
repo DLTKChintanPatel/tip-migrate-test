@@ -1,4 +1,4 @@
-// LINT_TAG 106B9D36AD302008F58AC702DB3DC7ED737F5CEF915BA12D0499B433D0637DE6
+// LINT_TAG 7B94F67A2A35846B73972711D053C7038C4948DABEB67BF2EF060A83F00E0965
 'use strict';
 import $log from 'hlog';
 
@@ -15,14 +15,12 @@ class GtProcessDomain {
         this.gtSelectRow = [];
         this.recordEdited = false;
         this.newRecord = false;
-        this.saveDataDisable = true;
         this.selectedGtProcessData = [];
     }
 
     createRecord(){
         this.recordEdited = true;
         this.newRecord = true;
-        this.saveDataDisable = false;
     }
     
     saveCancel(){
@@ -30,7 +28,6 @@ class GtProcessDomain {
         this.newRecord = false;
         this.commentUpdated = false;
         this.attachmentUpdated = false;
-        this.saveDataDisable = true;
     }
 
 
