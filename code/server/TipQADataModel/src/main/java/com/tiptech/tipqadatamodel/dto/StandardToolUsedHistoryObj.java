@@ -25,8 +25,8 @@ public class StandardToolUsedHistoryObj extends GtCalStdUsedHist{
         this.appliesToInspection = (String) element[5];
         this.whoModified = (String) element[6];
         this.dateModified = (Date) element[7];
-        this.gtCalStdUsedPk = element[8] != null ? ((Number)element[8]).longValue() : 0;
-        this.toolDesc = (String) element[9];
+//        this.gtCalStdUsedPk = element[8] != null ? ((Number)element[8]).longValue() : 0;
+        this.toolDesc = (String) element[10];
     }
 
     public String getToolDesc() {
