@@ -1,4 +1,4 @@
-// LINT_TAG 738F049E54B91F7384E7916A01F8F1A264D2ED153270C1E210E2FA3F97795D2D
+// LINT_TAG 7B4379C5D6F3D743C77AC492690C6C3EF27CAB81F2C4C7FFACD6D2242EED0A31
 'use strict';
 
 class Enums {
@@ -1020,6 +1020,10 @@ class Enums {
         this.SAMPLE_METHOD_FOR_SAMPLE_SIZE_RELATION_LIST_GENERIC_NAME = "sampleMethodForSampleSizeRelationListGenericName";
         this.SAMPLE_METHOD_TO_SAMPLE_SIZE_RELATION_LIST_GRID_CONTAINER = "sampleMethodToSampleSizeRelationListGridContainer";
         this.SAMPLE_METHOD_TO_SAMPLE_SIZE_RELATION_LIST_GENERIC_NAME = "sampleMethodToSampleSizeRelationListGenericName";
+
+        // PO Audit constants
+        this.PO_AUDIT_GRID_CONTAINER = "poAuditGridContainer";
+        this.PO_AUDIT_GENERIC_NAME = "poAuditGenericName";
     }
 }
 

@@ -1,4 +1,4 @@
-// LINT_TAG AA4D308BC0F266D3603F2AE59E4CB9920A8FA1713A1CE47F03D8803F2F70C5BD
+// LINT_TAG 64B4AA4CF41AB93A43CA15738D137FD00CB768541CDA9A54611880C7D30210F4
 'use strict';
 import $log from 'hlog';
 import ComponentController from './components/components.controller';
@@ -2103,6 +2103,12 @@ class AppController extends ComponentController {
                                 "name": lang.INSPECTION_LEVEL_TO_LOT_QUANTITY_RELATION,
                                 "url": "app.inspectionleveltolotqty.inspectionlevellist",
                                 "accessType": this.userData.menuAccessMap.RIfrmGInspLevelToLot99 ? this.userData.menuAccessMap.RIfrmGInspLevelToLot99.accessType : "N"
+                            },
+                            {
+                                "isVisible": this.userCanViewPage('NCfrmProjectToProgram199'),
+                                "name": lang.PROJECT_TO_PROGRAM_RELATION,
+                                "url": "app.projecttoprogramrelation.projecttoprogramrelationquery",
+                                "accessType": this.userData.menuAccessMap.NCfrmProjectToProgram199 ? this.userData.menuAccessMap.NCfrmProjectToProgram199.accessType : "N"
                             },
                         ]
                     },
