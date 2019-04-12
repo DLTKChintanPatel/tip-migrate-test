@@ -398,11 +398,11 @@ class GtProcessIdentController extends GtProcessController {
 
     
     loadCommentData() {
-        if ( this.domain.gtProcessIdent && this.domain.gtProcessIdent.gtMasterMtsn > 0 && this.domain.gtProcessIdent.gtMasterMtsn != this.domain.gtProcessIdent.gtMasterMtsnLoaded ) {
+        if ( this.domain.gtProcessIdent && this.domain.gtSelectRow.gtMasterMtsn > 0 && this.domain.gtSelectRow.gtMasterMtsn != this.domain.gtProcessIdent.gtMasterMtsnLoaded ) {
             let memoRequestDto = {
                 "moduleType": "GT",
                 "rStatus": "A",
-                "mtsn": this.domain.gtProcessIdent.gtMasterMtsn,
+                "mtsn": this.domain.gtSelectRow.gtMasterMtsn,
                 "businessUnit": this.userData.businessUnit
             };
             if (memoRequestDto.mtsn != null && memoRequestDto.mtsn != 0) {
@@ -439,6 +439,7 @@ class GtProcessIdentController extends GtProcessController {
     updateViews(self) {
         $log.info('updateViews');
         self.dataLoading = true;
+        this.domain.recordEdited = false;
         self.formatDate(self);
         self.loadCommentData();
         self.domain.gtProcessOrig = angular.copy(self.domain.gtProcessIdent);

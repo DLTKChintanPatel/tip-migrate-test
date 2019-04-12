@@ -259,15 +259,20 @@ class GtProcessController extends ComponentController {
         else {
             if (this.domain.recordEdited) {
                 let gtProcessParams = {};
-                gtProcessParams.isNew = this.domain.newRecord;
+                gtProcessParams.businessUnit = this.domain.gtSelectRow.businessUnit;
                 gtProcessParams.gtCalRecord = this.domain.gtProcessIdent;
+                gtProcessParams.assetNumber =  this.assetNumber;
                 this.dataService.saveUpdateGtProcess(gtProcessParams).then(data => {
                     data = data.data;
                     if (data.message) {
                         this.warningMessage = this.getVariMessage(data.message);
                         angular.element('#gtWarn').modal('show');
                     } else {
-                        this.domain.toolCriteria = data.data.toolCriteria;
+                        if(data.toolCriteria){
+                            this.domain.toolCriteria = data.toolCriteria;
+                        }else if(data.gtCalRecord){
+                            this.domain.gtCalRecord = data.gtCalRecord;
+                        }
                         this.domain.recordEdited = false;
                     }
                 });
