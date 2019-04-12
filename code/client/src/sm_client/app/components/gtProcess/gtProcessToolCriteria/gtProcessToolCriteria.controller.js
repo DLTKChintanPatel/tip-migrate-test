@@ -1,4 +1,4 @@
-// LINT_TAG 5BCE6FF9C58344B08A16E97BDC34D36F8CA3BC8261D979562A34718A3DA44E91
+// LINT_TAG B883B36CB8A4E761C85CB639965D2C8E7DBC0800979229DEF7E626337F8E0AE
 'use strict';
 import $log from 'hlog';
 import GtProcessController from '../gtProcess.controller';
@@ -242,13 +242,13 @@ class GtProcessToolCriteriaController extends GtProcessController {
         this.appendMeasurement( newRow, this.selectedRowIndex );
         newRow.isNewMeasurement = true;
         // ToDo save method 
-        // this.saveRow( newRow ).then( ()=> {
-        //     this.recalculateRowOrder();
-        // } );
-        // this.selectedRowIndex++;
-        // this.selectedCriteria = this.gtToolCriteriaGridData[this.selectedRowIndex];
-        // let dataGrid = getGridInstance( this.gtToolCriteriaGridContainer );
-        // dataGrid.selectRows(this.selectedCriteria, false );
+        this.saveRow( newRow ).then( ()=> {
+            this.selectedRowIndex++;
+            this.selectedCriteria = this.gtToolCriteriaGridData[this.selectedRowIndex];
+            let dataGrid = getGridInstance( this.gtToolCriteriaGridContainer );
+            dataGrid.selectRows(this.selectedCriteria, false );
+        });
+        
     }
 
     appendMeasurement ( newRow, rowIndex ) {
@@ -260,12 +260,117 @@ class GtProcessToolCriteriaController extends GtProcessController {
         newRow.serialNumber = null;
         newRow.piece = null;
 
-        this.gtToolCriteriaGridData.splice( rowIndex + 1, 0, newRow )
+        this.gtToolCriteriaGridData.splice( rowIndex + 1, 0, newRow );
+        this.recalculateRowOrder();
 
     }
 
     deleteMeasurement(){
+         //Calculate the minium number of rows for this currently selected criteria. if serialized skip preload type 1.
 
+        this.selectedCriteria;
+        let numRows = this.getMeasurementQtyRows( this.selectedCriteria ).numRows;
+        let measurementRows = 0;
+        this.gtToolCriteriaGridData.forEach( c =>{
+            if ( ( c.critCode === this.selectedCriteria.critCode ) && ( c.critSN === this.selectedCriteria.critSN ) && ( c.critType === this.selectedCriteria.critType ) ) {
+                measurementRows++;
+            }
+        } );
+        //Allow delete if the number of rows for the criteria is above the minimum requirement.
+        if ( measurementRows > numRows ) {
+            // let deleteRequest = {
+                
+            // };
+            //this.ipInspectService.ipDeleteCriteria( deleteRequest );
+
+        } else {
+            this.warningMessage = this.vari[0].ROW_CAN_NOT_BE_DELETED;
+            angular.element('#gtWarn').modal('show');
+        }
+    }
+
+    getMeasurementQtyRows ( criteria ) {
+        let preLoad = "";
+        if ( criteria.preloadQtyType ) {
+            preLoad = criteria.preloadQtyType.toUpperCase();
+        }
+        let sampleSize = criteria.sampleSize < 1 ? 1 : criteria.sampleSize;
+        let rowsPerPiece = criteria.numberRowsPerPiece ? criteria.numberRowsPerPiece : 0;
+        let numRows = 0;
+        let rpp = 1;
+        switch ( preLoad ) {
+            case "1":
+                numRows = ( this.inspectionData.ipRec.isSerialized === 'T' ) ? sampleSize : 1;
+                break;
+            case "M":
+                numRows = sampleSize;
+                break;
+            case "S":
+                numRows = sampleSize * rowsPerPiece;
+                rpp = rowsPerPiece;
+                break;
+            default:
+                $log.warn( "Unknown preloadQtyType value when evaluating deletion of measurement row." );
+        }
+        if ( numRows < 1 ) {
+            numRows = 1;
+        }
+        let response = {
+            "numRows":      numRows,
+            "rowsPerPiece": rpp //For looping, to count pieces.
+        };
+        return response;
+    }
+
+    recalculateRowOrder () {
+        for ( let i = 0; i < this.gtToolCriteriaGridData.length; i++ ) {
+            this.gtToolCriteriaGridData[i].rowOrder = i + 1;
+        }
+    }
+
+    saveCritRows ( ) {
+       
+        let saveToolCriteriaRowRequestDTO = {
+            "assetNumber":         this.domain.selectedGtProcessData.toolNum,
+            "businessUnit":        this.domain.selectedGtProcessData.businessUnit,
+            "isInit":              false,
+            "toolCriteria":              [],
+        };
+        for (var i=0; i < this.gtToolCriteriaGridData.length; i++){
+            var saveChecks = {
+                "isNewCriteriaRow":             false,
+                "isNewMeasurement":             false,
+                "isTextRevised":                false
+            };
+            if ( !this.gtToolCriteriaGridData[i].isNewCriteriaRow ) {
+                this.gtToolCriteriaGridData[i].isNewCriteriaRow = false;
+            }
+            if ( !this.gtToolCriteriaGridData[i].isNewMeasurement ) {
+                this.gtToolCriteriaGridData[i].isNewMeasurement = false;
+            }
+            if ( !this.gtToolCriteriaGridData[i].isTextRevised ) {
+                this.gtToolCriteriaGridData[i].isTextRevised = false;
+            }
+
+            this.processResultsRemarks( this.gtToolCriteriaGridData[i] );
+
+            this.gtToolCriteriaGridData[i] = angular.merge( {}, saveChecks, this.gtToolCriteriaGridData[i] ); //set some defaults.
+            $log.info( "rowData: ", this.gtToolCriteriaGridData[i] );
+            saveToolCriteriaRowRequestDTO.toolCriteria.push( this.gtToolCriteriaGridData[i] );
+        }
+        $log.info( 'saveToolCriteriaRowRequestDTO', saveToolCriteriaRowRequestDTO );
+        // return this.ipInspectService.ipInspectionSave( saveToolCriteriaRowRequestDTO ).then( result =>{
+        //     data = data.data;
+        //     if (data.message) {
+        //         this.warningMessage = this.getVariMessage(data.message);
+        //         angular.element('#gtWarn').modal('show');
+        //     } else {
+        //         this.domain.toolCriteria = data.data.toolCriteria;
+        //         this.gtToolCriteriaGridData = this.domain.toolCriteria ? this.domain.toolCriteria : [];
+        //         this.selectedCriteria = this.gtToolCriteriaGridData[this.selectedRowIndex];
+        //     }      
+            
+        // } );
     }
 
 }

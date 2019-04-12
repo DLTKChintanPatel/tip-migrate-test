@@ -1,4 +1,4 @@
-// LINT_TAG 1A9B44724E4BF0FD0870FEB61154622B7690D162BE13E58F42A5B01E3C6D5F4D
+// LINT_TAG 6035A643AC8A78F40B4BA06B14533F05B14A40B750D03151D357D0E8C26BF7CD
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -124,7 +124,7 @@ class GtProcessController extends ComponentController {
                 this.warningMessage = this.getVariMessage(data.message);
                 angular.element('#gtWarn').modal('show');
             } else {
-                this.domain.toolCriteria = data.data.toolCriteria;
+                this.domain.toolCriteria = data.toolCriteria;
                 this.navigateToState('app.gtprocess.gtprocesstoolcriteria');
             }
         });
