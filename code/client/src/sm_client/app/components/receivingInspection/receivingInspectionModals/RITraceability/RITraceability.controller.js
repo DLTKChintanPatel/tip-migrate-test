@@ -1,4 +1,4 @@
-// LINT_TAG FA8AEF4DC93EE417F97CE15A09ED6C970B221BBB5397C4836CF31E87B921374
+// LINT_TAG E914002F33C67DBE1060F9D199EE186D8926244CC864EB6CE675056EF627229B
 'use strict';
 import $log from 'hlog';
 import ReceivingInspectionController from '../../receivingInspection.controller';
@@ -169,7 +169,7 @@ class RITraceabilityController extends ReceivingInspectionController {
 
     openManufacturerFindForm(data) {
         this.currentEditedRow = data;
-        openManufacturerFindForm();
+        openManufacturerFindForm(this);
         angular.element('#manufacturerQuery').modal('show');
     }
     manufacturerFindFormGridClickOK(data) {

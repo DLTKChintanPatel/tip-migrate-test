@@ -1,4 +1,4 @@
-// LINT_TAG C3BBC3E434F10708A73D648186A233B6C19230087E92F8209C98AAC710B48A64
+// LINT_TAG 157F96755BA666EB15F1FEF127632A0621E6EB9360AB3D091759384771364A8C
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -1723,7 +1723,8 @@ class ShopFloorExecutionController extends ComponentController {
             this.focusId = "txtToolNumber";
             if (!validation.validated) {
                 this.toolNumEntry.toolBeingValidated = false;
-                this.warningMessage = validation.message;
+                let str = this.getVariMessage(validation.message);
+                this.warningMessage = str.replace("%1%", this.vari[0].TOOL_NUMBER);
                 if (validation.askToContinue) {
                     this.modalYesEvent = this.saveToolNumEntered;
                     angular.element('#warningMessYesNo').modal('show');
@@ -4196,8 +4197,7 @@ class ShopFloorExecutionController extends ComponentController {
 
     assetNumberFindFormGridClickOK(data) {
         angular.element('#assetNumberQuery').modal('hide');
-        //this.domain.queryData = rowData[0];
-        this.toolNumEntry.toolNum = rowData[0].toolNum;
+        this.toolNumEntry.toolNum = data[0].toolNum;
     }
 
     priorStepOrdersIncomplete() {

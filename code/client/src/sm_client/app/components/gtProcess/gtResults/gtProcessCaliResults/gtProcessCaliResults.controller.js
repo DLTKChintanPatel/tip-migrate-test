@@ -67,6 +67,10 @@ class GtProcessCaliResultsController extends GtResultController {
                 self.stdToolNumGridConfig = self.getListGridConfig( self );
             } );
         }
+
+        $scope.$on( 'SAVE_DATA_IN_RESULTS', function () {
+            self.performSave();
+        } );
     }
 
     covertDateFieldsForUI(){
@@ -102,6 +106,7 @@ class GtProcessCaliResultsController extends GtResultController {
                 } else {
                     this.currentCalibRec = data;
                     this.orignalCalibRec = angular.copy(data);
+                    this.checkSupplier();
                     this.inspectorsRemarksSettings.attachmentGrp = this.currentCalibRec ? this.currentCalibRec.attachmentGrp : 0;
                     this.covertDateFieldsForUI();
                     this.loadUILayout();
@@ -110,6 +115,8 @@ class GtProcessCaliResultsController extends GtResultController {
             });
         }
         else{
+            this.currentCalibRec = {};
+            this.orignalCalibRec = {};
             this.loadUILayout();
         }
     }
@@ -169,7 +176,8 @@ class GtProcessCaliResultsController extends GtResultController {
         this.getMemoText(this.currentCalibRec.calRecMtsn).then(data => {
             self.timeout(function() {
                 self.currentCalibRec.remarkText = data;
-                self.orignalCalibRec.resultText = data;
+                self.orignalCalibRec.remarkText = data;
+                $("#inspRemarks").html(data);
             });
         }).catch(err => {
             // self.showWarningMessages(err);
@@ -197,7 +205,7 @@ class GtProcessCaliResultsController extends GtResultController {
                         if (data.message) {
                             rej(this.vari[0][data.message] ? this.vari[0][data.message] : data.message);
                         } else {
-                            res(data.text);
+                            res(data.memoHtml);
                         }
                     });
                 } else {
@@ -288,9 +296,8 @@ class GtProcessCaliResultsController extends GtResultController {
         gridConfig.onToolbarPreparing = (e) => {
             getToolBarConfig(e, self, self.stdToolNumGridContainer, self.stdToolNumGenericName, self.gridConfigList, self.vari[0]);
         };
-        gridConfig.onRowClick = (e) => {
-            
-
+        gridConfig.onRowRemoved = (e) => {
+            this.toolGridDataModified();
         };
         gridConfig.onEditorPreparing = (e) => {
             $log.info('onEditorPreparing', e);
@@ -334,11 +341,12 @@ class GtProcessCaliResultsController extends GtResultController {
                 "ngClickEventName":  "handleSupplierFindForm",
                 "isRequiredIconVisible":    false,
                 "ngChangeEventName": "calibDataModified",
+                "ngBlurEventName": "checkSupplier"
 
             },
             {
                 "id": "siteCode",
-                "elementType": "input",
+                "elementType": "dropdown",
                 "displayLabelID": "SITE_CODE",
                 "isVisible": true,
                 "isReadOnly": true,
@@ -346,6 +354,7 @@ class GtProcessCaliResultsController extends GtResultController {
                 "bindValue": "siteCode",
                 "isRequiredIconVisible":    false,
                 "ngChangeEventName": "calibDataModified",
+                "dropdownselection": "siteCodeList"
 
             },
             {
@@ -591,8 +600,8 @@ class GtProcessCaliResultsController extends GtResultController {
 
     standardTextFindFormGridClickOK ( memo, attachmentGrp, attachmentGrpUpdated ) {
         angular.element( '#standardTextQuery' ).modal( 'hide' );
-        if ( this.chLineItem.clsCommentsText ) {
-            this.remarkText = this.chLineItem.clsCommentsText + "\n" + memo;
+        if ( this.currentCalibRec.remarkText ) {
+            this.remarkText = this.currentCalibRec.remarkText + "\n" + memo;
             this.currentCalibRec.remarkText = this.remarkText
         } else {
             this.remarkText = memo;
@@ -660,7 +669,7 @@ class GtProcessCaliResultsController extends GtResultController {
                 return;
             }
         }
-        if(this.domain.gtType.recNcCalComplete == 'T' && this.domain.gtType.passOrFail == 'F' && !this.currentCalibRec.ncNumber){
+        if(this.domain.gtType.reqNcCalComplete == 'T' && this.domain.gtType.passOrFail == 'F' && !this.currentCalibRec.ncNumber){
             this.warningMessage = this.vari[0].FAILED_INSP_CANNOT_BE_COMPLETED_WITH_NO_LINKED_NC
             angular.element("#gtCalibResultsWarningModal").modal("show");
             return;
@@ -677,24 +686,26 @@ class GtProcessCaliResultsController extends GtResultController {
 
     saveOrCompleteCalibration(isComplete){
         this.covertDateFieldsForDB();
+        this.currentCalibRec.remarkText = this.removeHeadAndBodyTagsFromHTML(this.currentCalibRec.remarkText);
         let params ={
             isCompleting : isComplete? true: false,
             isUpdating: !isComplete,
             gtCalRecordDTO: this.currentCalibRec,
             userAcceptedAllWarnings : this.userAcceptedAllWarnings,
-            gtType: this.userData.gtData.gtType,
+            gtType: this.userData.gtData.gtype,
             businessUnit : this.domain.gtSelectRow.businessUnit,
             gtsn: this.domain.gtSelectRow.gtsn,
-            toolValidWarningAccepted : this.toolValidWarningAccepted ? true : false
+            toolValidWarningAccepted : this.toolValidWarningAccepted ? true : false,
+            recordType: "CALIBRATION"
         }
-        this.gtProcessCaliResultsService.saveOrCompleteGtCalib(params).then(data =>{
-            if(data.message && !data.message.inclues("TOOL_VALID_FAILED=") && !data.message.inclues("CRIT_STATUS_VALID_FAILED=")){
+        this.gtProcessCaliResultsService.updateGtCalibResultRecord(params).then(data =>{
+            if(data.message && !data.message.includes("TOOL_VALID_FAILED=") && !data.message.includes("CRIT_STATUS_VALID_FAILED=")){
                 this.handleValidationErrors(data.message);
             }
-            else if(data.message.inclues("TOOL_VALID_FAILED=")){
+            else if(data.message && data.message.includes("TOOL_VALID_FAILED=")){
                 this.handleFailedToolValidation(data.message);
             }
-            else if(data.message.inclues("CRIT_STATUS_VALID_FAILED=")){
+            else if(data.message && data.message.includes("CRIT_STATUS_VALID_FAILED=")){
                 this.handleFailedValidation(data.message, this.vari[0].GT_CRIT_STATUS_VALIDATION_FAILED);
             }
             else{
@@ -915,6 +926,7 @@ class GtProcessCaliResultsController extends GtResultController {
             }
             this.gridKey.toolNum = dataList[0].toolNum;
             this.gridKey.toolDesc = dataList[0].toolNumDesc;
+            this.gridKey.businessUnit =  dataList[0].businessUnit;
             this.toolGridDataModified();
         }
     }
@@ -924,7 +936,7 @@ class GtProcessCaliResultsController extends GtResultController {
             gtCalStdUsedPk:0,
             gtsn : this.domain.gtSelectRow.gtsn,
             toolNum: record ? record.toolNum : "",
-            businessUnit: this.domain.gtSelectRow.businessUnit,
+            businessUnit: record ? record.businessUnit : "",
             dateUsed: null,
             autoLoad: 'F',
             appliesToInspection: 'F',
@@ -955,8 +967,14 @@ class GtProcessCaliResultsController extends GtResultController {
     deleteTool(){
         let dataGrid = getGridInstance(this.stdToolNumGridContainer);
         let rowKeys = dataGrid.getSelectedRowKeys();
+        if(!rowKeys || !rowKeys[0]){
+            this.warningMessage = this.vari[0].PLEASE_SELECT_A_ROW_TO_PERFORM_DELETE;
+            angular.element("#gtCalibResultsWarningModal").modal("show");
+            return;
+        }
         let rIndex = gridGetRowIndexByKey(this.stdToolNumGridContainer, rowKeys[0]);
         dataGrid.deleteRow(rIndex);
+        // this.toolGridDataModified();
     }
 
     saveToolGridData(){
@@ -964,15 +982,19 @@ class GtProcessCaliResultsController extends GtResultController {
             let params = {
                 stdToolUsedList : this.stdToolNumGridData,
                 gtsn: this.domain.gtSelectRow.gtsn,
-                businessUnit: this.domain.gtSelectRow.businessUnit
+                businessUnit: this.domain.gtSelectRow.businessUnit,
+                inspType: "CALIBRATION"
             }
             this.gtProcessCaliResultsService.saveUpdateDeleteCalibStdTools(params).then(data =>{
-                if(data.message && !data.message.inclues("STD_TOOL_INVALID_FAILED=")){
+                if(data.message && !data.message.includes("STD_TOOL_INVALID_FAILED=") && !data.message.includes("STD_TOOL_DUE_DATE_FAILED=")){
                     this.warningMessage = data.message;
                     angular.element("#gtCalibResultsWarningModal").modal("show");
                 }
-                else if(data.message.inclues("STD_TOOL_INVALID_FAILED=")){
+                else if(data.message && data.message.includes("STD_TOOL_INVALID_FAILED=")){
                     this.handleFailedValidation(data.message, this.vari[0].FOLLOWING_TOOLS_ARE_INVALID_PLEASE_ENTER_VALID_TOOL_NUM);
+                }
+                else if(data.message && data.message.includes("STD_TOOL_DUE_DATE_FAILED=")){
+                    this.handleFailedValidation(data.message, this.vari[0].STD_TOOL_OVERDUEW_OR_ASSET_STATUS_MARKED_PREVENT_USAGE);
                 }
                 else{
                     this.getStandardToolNumbers();
@@ -990,8 +1012,8 @@ class GtProcessCaliResultsController extends GtResultController {
                     return false;
                 }
             }
-            return true;
         }
+        return true;
     }
 
 

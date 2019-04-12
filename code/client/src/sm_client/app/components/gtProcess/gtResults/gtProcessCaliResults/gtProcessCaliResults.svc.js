@@ -26,6 +26,10 @@ class GtProcessCaliResultsService {
         return this.dataService.saveUpdateDeleteCalibStdTools(request).then(result => result.data);
     }
 
+    updateGtCalibResultRecord(request){
+        return this.dataService.updateGtCalibResultRecord(request).then(result => result.data);
+    }
+
     static factory(dataService) {
         return new GtProcessCaliResultsService(dataService);
     }

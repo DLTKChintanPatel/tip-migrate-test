@@ -1,4 +1,4 @@
-// LINT_TAG 6035A643AC8A78F40B4BA06B14533F05B14A40B750D03151D357D0E8C26BF7CD
+// LINT_TAG BB9EB83A04D39D5C07C3EE3813C4C93FAC57E84BDF292BA1A44254B8D24FB9E3
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -17,6 +17,7 @@ class GtProcessController extends ComponentController {
         this.gtProcessService = gtprocessservice;
         this.$stateParams = $stateParams;
         this.timeout = $timeout;
+        this.$state = $state;
         this.vari = this.dataService.returnLanguage();
         this.userData = this.dataService.getUser().getUserData();
         $log.info("userData: ", this.userData);
@@ -259,6 +260,10 @@ class GtProcessController extends ComponentController {
 
 
     saveGtProcessDataToDb() {
+        if(this.$state.current.name.includes("gtprocess.gtprocesspmresults") || this.$state.current.name.includes("gtprocess.gtprocesscaliresults")){
+            this.segmentScope.$broadcast('SAVE_DATA_IN_RESULTS');
+        }
+        else{ 
         if (this.domain.newRecord || this.domain.recordEdited) {
             let gtProcessParams = {};
             gtProcessParams = angular.copy(this.domain.gtProcess);
@@ -273,6 +278,7 @@ class GtProcessController extends ComponentController {
                 }
             });
         }
+    }
     }
 
     triggerDelete() {
