@@ -1,4 +1,4 @@
-// LINT_TAG 9A4A0F5F2C00CDB9EEA86A19AF028E5FA56CE99ED17C3F622E0EEA4DFB89E10D
+// LINT_TAG 5A5E5BAE051AD900EB9239DC3F0CCCFE6C4CD4D80A0A32F3166850890C42F13A
 'use strict';
 import $log from 'hlog';
 import GtResultController from '../gtResults.controller'
@@ -9,7 +9,6 @@ import {
     initGridStateStoring,
     activatePivotGrid,
     updatePivotGridConfig,
-    superCustomizeColumns,
     gridGetRowIndexByKey,
     gridDeleteRow
 } from '../../../grid/grid.controller';
@@ -472,7 +471,6 @@ class GtProcessCaliResultsController extends GtResultController {
                 "isReadOnly": true,
                 "dataSourceName": "currentCalibRec",
                 "bindValue": "calibWithAdj",
-                "ngChangeEventName": "",
                 "ngChangeEventName": "calibDataModified",
 
             },

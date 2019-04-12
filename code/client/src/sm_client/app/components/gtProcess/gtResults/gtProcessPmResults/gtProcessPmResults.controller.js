@@ -1,4 +1,4 @@
-// LINT_TAG 66BC4EE35ABEC8798D023BC28ED807F11AD341904D3C66789EBBBFFCA1E7FB27
+// LINT_TAG 6DC15F1BF40E5EE343CA0ED0E6729E889083CAB27D72FC7162EAC0C5F93B8C89
 'use strict';
 import $log from 'hlog';
 import GtResultController from '../gtResults.controller'
@@ -9,7 +9,6 @@ import {
     initGridStateStoring,
     activatePivotGrid,
     updatePivotGridConfig,
-    superCustomizeColumns,
     gridGetRowIndexByKey,
     gridDeleteRow
 } from '../../../grid/grid.controller';
