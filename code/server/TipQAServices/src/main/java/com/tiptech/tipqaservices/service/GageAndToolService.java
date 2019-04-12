@@ -2212,10 +2212,16 @@ public class GageAndToolService {
         if(req.isIsInit()){
             generateGtCalRecord(gtMaster, req.getProcessInit());
         } else {
-            updateToolCriteria(gtMaster, req.getToolCriteria());
+            if(!isNull(req.getToolCriteria())){
+                updateToolCriteria(gtMaster, req.getToolCriteria());
+            }         
         }
-        gtCalRecordDAO.saveUpdateGtCalRecord(req.getGtCalRecord());
-        
+        if(!isNull(req.getGtCalRecord())){
+            gtCalRecordDAO.saveUpdateGtCalRecord(req.getGtCalRecord());
+            GtCalRecord gtCalRecord = gtCalRecordDAO.getGtCalRecord(req.getBusinessUnit(), req.getGtCalRecord().getGtsn());
+            response.setGtCalRecord(gtCalRecord);
+        }
+
         return response;
     }
     
