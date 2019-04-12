@@ -840,7 +840,7 @@ public class ValidationService {
                     boolean done = false;
                     if (toolRecord.getCalDueDate() != null && toolRecord.getCalDueDate().before(currentDBDate)) {
                         if (gageValidate.equals(ValidationType.Lookup)) {
-                            message.append("The Tool Number entered is due for Calibration and/or Preventive Maintenance. Do you wish to continue and record the Tool Usage?");
+                            message.append("The Tool Number entered is due for Calibration and/or Preventive Maintenance. ");
                             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
                             response.setAskToContinue(true);
                         } else if (gageValidate.equals(ValidationType.Validation) || gageValidate.equals(ValidationType.NullAllow)) {

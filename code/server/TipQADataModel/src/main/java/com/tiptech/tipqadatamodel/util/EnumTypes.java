@@ -1,4 +1,4 @@
-// LINT_TAG 18D099D4E03942F64EE075EDAE5804F9ACD43DDDF079BE21395631C120ECEC2C
+// LINT_TAG 11F7284B2F39C5E1E56982AF7063B2709A8A9BEE34D85899242E4323C94F07B9
 package com.tiptech.tipqadatamodel.util;
 
 public final class EnumTypes {
@@ -44,6 +44,11 @@ public final class EnumTypes {
         UPDATE_LOCATION,
         TOOL_USAGE_IP,
         TOOL_USAGE_WO
+    };
+    
+    public static enum GT_RECORD_TYPE {
+        CALIBRATION,
+        PREVENTIVE_MAINTENANCE,
     };
     
     public enum EMAIL_TYPE {
@@ -201,7 +206,11 @@ public final class EnumTypes {
         SUPERVISOR(4),
         PARTNUMBER(5),
         WORKORDER(6),
-        SPCCRITERIA(7);
+        SPCCRITERIA(7),
+        SUPPLIER(8),
+        COMMODITY(9),
+        CUSTOMER(10),
+        MANUFACTURER(11);
         
         private final int value;
         private INFO_DRILLDOWN_TYPE(int value) {
@@ -245,5 +254,7 @@ public final class EnumTypes {
         }
         
     };
+    
+    
     
 }

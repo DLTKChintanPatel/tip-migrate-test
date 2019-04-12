@@ -1,4 +1,4 @@
-// LINT_TAG B5D79CE5D95A8F1F1A6A2FA0737C46C21D11716ACF31727F931BEBDC3A9C155B
+// LINT_TAG 9676E91E8D58F8391F622ED7F28503F98CCFD44AF51CFA7411C753CF99FDC5E2
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -7,7 +7,9 @@
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GtPreventMaintenance;
+import com.tiptech.tipqadatamodel.domain.GtPreventMaintenanceHist;
 import com.tiptech.tipqadatamodel.dto.GtPreventMaintenanceRequestDTO;
+import com.tiptech.tipqadatamodel.util.PropertyHelper;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import java.util.ArrayList;
 import java.util.List;
@@ -84,7 +86,7 @@ public class GtPreventMaintenanceDAO {
         Criteria cr = session.createCriteria(GtPreventMaintenance.class);
         cr.add(Restrictions.eq("businessUnit", businessUnit));
         cr.add(Restrictions.eq("toolNum", toolNum));
-        cr.add(Restrictions.in("intervalType", intervalType));
+        cr.add(Restrictions.in("pmType", intervalType));
         List <GtPreventMaintenance> list = cr.list();
         return list;
     }
@@ -134,7 +136,7 @@ public class GtPreventMaintenanceDAO {
 
     }
     
-     public void saveOrUpdate(GtPreventMaintenance gtPreventMaintenance, boolean isNewRecord) {
+     public void saveOrUpdateGtPreventMaint(GtPreventMaintenance gtPreventMaintenance, boolean isNewRecord) {
         Transaction transaction = null;
         Session session = sessionFactory.openSession();
         try {
@@ -152,7 +154,10 @@ public class GtPreventMaintenanceDAO {
             
             PropertyHelper.copyProperties(gtPreventMaintenance, gtMasterHist);
             session.save(gtMasterHist);*/
-            
+         
+            GtPreventMaintenanceHist gtPmHist = new GtPreventMaintenanceHist();
+            PropertyHelper.copyProperties(gtPreventMaintenance, gtPmHist);
+            session.save(gtPmHist);
             transaction.commit();
         } catch (Exception e) {
             if (transaction != null) {
@@ -174,6 +179,18 @@ public class GtPreventMaintenanceDAO {
         query.setParameter("pmType", pmType);
         query.executeUpdate();
         return true;
+    }
+    
+    public List<GtPreventMaintenance> getGtPreventMaintenance(String businessUnit, String toolNum, long gtsn) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(GtPreventMaintenance.class);
+        cr.add(Restrictions.eq("businessUnit", businessUnit));
+        cr.add(Restrictions.eq("toolNum", toolNum));
+        if(gtsn > 0){
+            cr.add(Restrictions.eq("gtsn", gtsn));
+        }
+        List <GtPreventMaintenance> list = cr.list();
+        return list;
     }
 
 }

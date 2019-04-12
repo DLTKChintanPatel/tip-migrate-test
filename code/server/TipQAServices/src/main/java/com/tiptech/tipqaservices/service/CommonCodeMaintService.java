@@ -1,4 +1,4 @@
-// LINT_TAG E97F15E0DC13A19ED833791BC77E5A7F66D687964D27DC3FD11354223F403D21
+// LINT_TAG 888F5C4C9F7DF70E0FFCD7E45E68798C948132532FB204327955D7E12A6F0330
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -3418,7 +3418,7 @@ public class CommonCodeMaintService {
         return response;
     }
     
-    private List<gtToolCriteriaDTO> transformToolCriteriaResults(List<String> businessUnits, Long gtsn){
+    public List<gtToolCriteriaDTO> transformToolCriteriaResults(List<String> businessUnits, Long gtsn){
         List<gtToolCriteriaDTO> critList = gtToolCriteriaDAO.getGtToolCriteriaList(businessUnits, gtsn);
         for(gtToolCriteriaDTO crit : critList){
             
@@ -3431,8 +3431,11 @@ public class CommonCodeMaintService {
                 crit.setSpecMax(calHist.getSpecMax());
                 crit.setTarget(calHist.getTarget());
                 crit.setMeasurementReq(calHist.getMeasurementReq());
+                crit.setToolNumbersRequired(calHist.getToolNumbersRequired());
                 crit.setMinimumNumberToolsRequired(calHist.getMinimumNumberToolsRequired());
                 crit.setUnits2(calHist.getUnits2());
+                crit.setNumberRowsPerPiece(calHist.getNumberRowsPerPiece());
+                crit.setPreloadQtyType(calHist.getPreloadQtyType());
             } else if(("S").equals(crit.getCritType())){
                 GtCalCriteriahst calHist = gtCalCriteriaSpecificDAO.getCommonCalibration(businessUnits, crit.getCritRev(), crit.getCritCode());
                 crit.setCritDesc(calHist.getCritDesc());
@@ -3442,11 +3445,15 @@ public class CommonCodeMaintService {
                 crit.setTarget(calHist.getTarget());
                 crit.setMeasurementReq(calHist.getMeasurementReq());
                 crit.setComponentPartNumber(calHist.getComponentPartNumber());
+                crit.setToolNumbersRequired(calHist.getToolNumbersRequired());
                 crit.setMinimumNumberToolsRequired(calHist.getMinimumNumberToolsRequired());
                 crit.setUnits2(calHist.getUnits2());
+                crit.setNumberRowsPerPiece(calHist.getNumberRowsPerPiece());
+                crit.setPreloadQtyType(calHist.getPreloadQtyType());
             } else {
                 //blank criteria 
                 crit.setCritDesc("INFO");
+                crit.setPreloadQtyType("1");
             }
             
             // get Memo Text
@@ -3865,13 +3872,13 @@ public class CommonCodeMaintService {
         gtMaster = gtMasterDAO.getGtMaster(req.getBusinessUnit(), req.getToolNum());
             PropertyHelper.copyProperties(req, newgtPreventMaintenance);
             if(req.isIsNew()) {
-                gtPreventMaintenanceDAO.saveOrUpdate(newgtPreventMaintenance, req.isIsNew());
+                gtPreventMaintenanceDAO.saveOrUpdateGtPreventMaint(newgtPreventMaintenance, req.isIsNew());
             }else if(req.isIsDeleted()){
                 gtPreventMaintenanceDAO.deleteGtPreventMaintenance(req.getBusinessUnit(), req.getToolNum(), req.getPmType());
             }else {
                 //  newGtMaster.setToolNumRev(gtMaster.getToolNumRev() + 1);
                 PropertyHelper.copyProperties(req, gtPreventMaintenance);
-                gtPreventMaintenanceDAO.saveOrUpdate(gtPreventMaintenance, req.isIsNew());
+                gtPreventMaintenanceDAO.saveOrUpdateGtPreventMaint(gtPreventMaintenance, req.isIsNew());
 
             }
             gtMaster.setCommRefNum(req.getCommRefNum());

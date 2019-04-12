@@ -18,6 +18,7 @@ import com.tiptech.tipqadatamodel.dao.GtIntervalResultDAO;
 import com.tiptech.tipqadatamodel.dao.GtMasterDAO;
 import com.tiptech.tipqadatamodel.dao.GtPreventMaintenanceDAO;
 import com.tiptech.tipqadatamodel.dao.GtProcessDAO;
+import com.tiptech.tipqadatamodel.dao.GtResultToolUsageDAO;
 import com.tiptech.tipqadatamodel.dao.GtRrHeaderDAO;
 import com.tiptech.tipqadatamodel.dao.GtStatusDAO;
 import com.tiptech.tipqadatamodel.dao.GtStockRoomDAO;
@@ -28,9 +29,12 @@ import com.tiptech.tipqadatamodel.dao.GtTypeDOA;
 import com.tiptech.tipqadatamodel.dao.GtVendUseDAO;
 import com.tiptech.tipqadatamodel.dao.NonconformanceDAO;
 import com.tiptech.tipqadatamodel.dao.SecurityDAO;
+import com.tiptech.tipqadatamodel.dao.SupplierDAO;
+import com.tiptech.tipqadatamodel.dao.ToolDAO;
 import com.tiptech.tipqadatamodel.dao.UtilDAO;
 import com.tiptech.tipqadatamodel.dao.WorkOrderDAO;
 import com.tiptech.tipqadatamodel.domain.AcGtAccess;
+import com.tiptech.tipqadatamodel.domain.GVendor;
 import com.tiptech.tipqadatamodel.domain.GWorkOrders;
 import com.tiptech.tipqadatamodel.domain.GtCalCriteria;
 import com.tiptech.tipqadatamodel.domain.GtCalRecord;
@@ -46,6 +50,7 @@ import com.tiptech.tipqadatamodel.domain.GtMasterHist;
 import com.tiptech.tipqadatamodel.domain.GtMasterUsage;
 import com.tiptech.tipqadatamodel.domain.GtPreventMaintenance;
 import com.tiptech.tipqadatamodel.domain.GtNumResult;
+import com.tiptech.tipqadatamodel.domain.GtResultToolUsage;
 import com.tiptech.tipqadatamodel.domain.GtRrDetail;
 import com.tiptech.tipqadatamodel.domain.GtRrResults;
 import com.tiptech.tipqadatamodel.domain.GtStatus;
@@ -105,7 +110,8 @@ import com.tiptech.tipqaservices.dto.GtAssetTransactionsResponseDTO;
 import com.tiptech.tipqaservices.dto.GtCalibStdToolSaveUpdateRequestDTO;
 import com.tiptech.tipqaservices.dto.GtIntervalResultResponseListDTO;
 import com.tiptech.tipqaservices.dto.GtMasterResponseDTO;
-import com.tiptech.tipqaservices.dto.GtProcCalibResultsRequestDTO;
+import com.tiptech.tipqaservices.dto.GtPrevMaintSchedulingResponseDTO;
+import com.tiptech.tipqaservices.dto.GtProcCalibPmResultsRequestDTO;
 import com.tiptech.tipqaservices.dto.GtStockRoomListResponse;
 import com.tiptech.tipqaservices.dto.GtTransactionInByEmployeeResponseDTO;
 import com.tiptech.tipqaservices.dto.GtTypeGetRequestDTO;
@@ -136,6 +142,7 @@ import java.util.HashSet;
 import java.util.Iterator;
 import java.util.List;
 import java.util.Map;
+import java.util.Objects;
 import static java.util.Objects.isNull;
 import java.util.Set;
 import org.apache.commons.lang3.SerializationUtils;
@@ -158,6 +165,13 @@ import org.springframework.transaction.annotation.Transactional;
 public class GageAndToolService {
 
     final static Logger logger = LogManager.getLogger(GageAndToolService.class);
+    long displayNum = 1;
+    
+    @Autowired
+    private SupplierDAO supplierDAO;
+    
+    @Autowired
+    private ToolDAO toolDAO;
 
     @Autowired
     private GtStockRoomDAO stockRoomDao;
@@ -197,6 +211,9 @@ public class GageAndToolService {
     
     @Autowired
     private GtToolUseDAO gtToolUseDAO;
+    
+    @Autowired
+    private UserService userService;
     
 //    @Autowired
 //    private GtLocationDAO gtLocationDAO;
@@ -257,6 +274,12 @@ public class GageAndToolService {
     
     @Autowired
     private GtCalRecordDAO gtCalRecordDAO;
+        
+    @Autowired
+    private CommonCodeMaintService commonCodeMaintService;
+    
+    @Autowired
+    private GtResultToolUsageDAO gtResultToolUsageDAO;
 
     public GtStockRoomListResponse getToolTypeToStockRoomLocation(BaseRequestDTO req) {
         GtStockRoomListResponse response = new GtStockRoomListResponse();
@@ -1594,7 +1617,7 @@ public class GageAndToolService {
         return response;
     }
     
-    public GtProcCalibResultsResponseDTO getGtCalibrationRecord(GtProcCalibResultsRequestDTO request){
+    public GtProcCalibResultsResponseDTO getGtCalibrationRecord(GtProcCalibPmResultsRequestDTO request){
         GtProcCalibResultsResponseDTO response = null;
         List<String> buList = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
         response =  gtMasterDAO.getGtCalibrationRecord(request.getBusinessUnit(), request.getGtsn(), request.getToolNum());
@@ -1611,21 +1634,34 @@ public class GageAndToolService {
         return response;
     }
     
-    public StandardToolUsedResponseList getGtStdToolsUsed(GtProcCalibResultsRequestDTO request){
+    public StandardToolUsedResponseList getGtStdToolsUsed(GtProcCalibPmResultsRequestDTO request){
         StandardToolUsedResponseList response = null;
         response =  gstCalStdUsedDAO.getGtStdToolUsed(request.getBusinessUnit(), request.getGtsn());
         return response;
     }
     
-    public StandardToolUsedHistoryResponseDTO getGtStdToolsUsedHistoryList(GtProcCalibResultsRequestDTO request){
+    public StandardToolUsedHistoryResponseDTO getGtStdToolsUsedHistoryList(GtProcCalibPmResultsRequestDTO request){
         StandardToolUsedHistoryResponseDTO response = null;
         response =  gstCalStdUsedDAO.getGtStdToolUsedHist(request.getBusinessUnit(), request.getGtsn());
+        return response;
+    }
+    
+    public GtPrevMaintSchedulingResponseDTO getGtPmSchedulingList(GtProcCalibPmResultsRequestDTO request){
+        GtPrevMaintSchedulingResponseDTO response = new GtPrevMaintSchedulingResponseDTO();
+        List<GtPreventMaintenance> resultList =  gtPreventMaintenanceDAO.getGtPreventMaintenance(request.getBusinessUnit(), request.getToolNum(), request.getGtsn());
+        response.setGtPreventMaintenanceList(resultList);
         return response;
     }
     
     public GtCalibStdToolSaveUpdateRequestDTO saveUpdateDeleteCalibStdTools(GtCalibStdToolSaveUpdateRequestDTO req) throws Exception{
         GtCalibStdToolSaveUpdateRequestDTO response = new GtCalibStdToolSaveUpdateRequestDTO();
         List<GtCalStdUsed> gtCalStdUsedList = req.getStdToolUsedList();
+        String errorMessage = this.validateAllStdTools(gtCalStdUsedList, req.getInspType());
+        if(!isNullorEmpty(errorMessage)){
+            response.setMessage(errorMessage);
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+            return response;
+        }
         List<GtCalStdUsed> gtCalStdUsedListFromDb = gstCalStdUsedDAO.getCalStdUsedList(req.getGtsn(), req.getBusinessUnit());
         if(!isNull(gtCalStdUsedListFromDb)){
             gtCalStdUsedListFromDb.forEach((gtCalStdUsedFromDb) -> {
@@ -1682,6 +1718,87 @@ public class GageAndToolService {
         }
         return response;
     }
+    
+    private String validateAllStdTools(List<GtCalStdUsed> gtCalStdUsedList, String inspType) throws SQLException{
+        String errorMessage = "";
+        Date today = dateUtils.getCurrentDBDate();
+        if(gtCalStdUsedList != null && !gtCalStdUsedList.isEmpty()){
+            String failureType = "";
+            String listOfFailedTools = "";
+            HashMap<String, GtMaster> toolMap = new HashMap<>();
+            for(GtCalStdUsed record : gtCalStdUsedList){
+                GtMaster toolRecord = toolDAO.getToolNumber(record.getToolNum(), record.getBusinessUnit());
+                if(isNull(toolRecord)){
+                    if(listOfFailedTools.length() == 0){
+                        listOfFailedTools = listOfFailedTools + record.getToolNum();
+                        failureType = "STD_TOOL_INVALID_FAILED=";
+                    }
+                    else{
+                        listOfFailedTools = listOfFailedTools + ", " + record.getToolNum();
+                    }
+                }
+                else {
+                    toolMap.put(toolRecord.getToolNum(), toolRecord);
+                }
+                  
+            }
+            
+            if(isNullorEmpty(failureType) && isNullorEmpty(listOfFailedTools)){
+                for(String tool : toolMap.keySet()){
+                    GtMaster gtMaster = toolMap.get(tool);
+                    if(EnumTypes.GT_RECORD_TYPE.CALIBRATION.equals(inspType)){
+                        if(!isNull(gtMaster.getCalDueDate()) && gtMaster.getCalDueDate().before(today)){
+                            if(listOfFailedTools.length() == 0){
+                                listOfFailedTools = listOfFailedTools + tool;
+                                failureType = "STD_TOOL_DUE_DATE_FAILED=";
+                            }
+                            else{
+                                listOfFailedTools = listOfFailedTools + ", " + tool;
+                            }
+                        }
+                    }
+                    else{
+                        List<GtPreventMaintenance> resultList =  gtPreventMaintenanceDAO.getGtPreventMaintenance(toolMap.get(tool).getBusinessUnit(), tool, 0);
+                        for(GtPreventMaintenance gtPreventMaintenance : resultList){
+                            if(!isNull(gtPreventMaintenance.getPmDueDate()) && gtPreventMaintenance.getPmDueDate().before(today)){
+                                if(listOfFailedTools.length() == 0){
+                                    listOfFailedTools = listOfFailedTools + tool;
+                                    failureType = "STD_TOOL_DUE_DATE_FAILED=";
+                                }
+                                else{
+                                    listOfFailedTools = listOfFailedTools + ", " + tool;
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+            
+            if(isNullorEmpty(failureType) && isNullorEmpty(listOfFailedTools)){
+                for(String tool : toolMap.keySet()){
+                    GtMaster gtMaster = toolMap.get(tool);
+                    if(!isNullorEmpty(gtMaster.getGtStatusCode())){
+                        List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(gtMaster.getBusinessUnit());
+                        GtStatus gtStatus = gtStatusDAO.getAssetStatus(gtMaster.getGtStatusCode(), "A", businessUnits);
+                        if(!isNull(gtStatus) && "T".equals(gtStatus.getPreventModUsage())){
+                            if(listOfFailedTools.length() == 0){
+                                listOfFailedTools = listOfFailedTools + tool;
+                                failureType = "STD_TOOL_DUE_DATE_FAILED=";
+                            }
+                            else{
+                                listOfFailedTools = listOfFailedTools + ", " + tool;
+                            }
+                        }
+                    }
+                }
+            }
+            
+            if(!listOfFailedTools.isEmpty()){
+                errorMessage = failureType + listOfFailedTools;
+            }
+        }
+        return errorMessage;
+    }
 
     
     public GtProcCalibResultsResponseDTO updateGtCalibResultRecord(GtUpdateCaliResultsRequestDTO request) throws Exception {
@@ -1706,6 +1823,16 @@ public class GageAndToolService {
                 response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
                 return response;
             }
+            else{
+                resp = validateSupplierByGtParams(gtCalRecordFromReq.getVNumber(), gtType, request.getBusinessUnit());
+                if (!isNullorEmpty(resp)) {
+                    response =  new GtProcCalibResultsResponseDTO();
+                    response.setMessage(resp);
+                    response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+                    return response;
+                }
+            }
+            
             if(!isNull(request.getGtCalRecordDTO().getIsRemarkRevised()) && "T".equals(request.getGtCalRecordDTO().getIsRemarkRevised())){
                 long instMtsn = memoService.saveMemoHtml("GT", request.getBusinessUnit(), request.getGtCalRecordDTO().getRemarkText(), request.getGtCalRecordDTO().getCalRecMtsn());
                 gtCalRecordFromReq.setCalRecordMtsn(instMtsn);
@@ -1720,54 +1847,82 @@ public class GageAndToolService {
             }
             
             if(request.isIsCompleting()){
+                if(!request.isToolValidWarningAccepted()){
+                    String toolValidationResp = toolAndCritStatusValidateForCriteria(request.getGtsn(), request.getBusinessUnit(), gtType);
+                    if (!("".equals(toolValidationResp))) {
+                        response =  new GtProcCalibResultsResponseDTO();
+                        response.setMessage(toolValidationResp);
+                        response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+                        return response;
+                    }
+                }
                 gtCalRecordFromReq.setCalComplete("T");
                 gtCalRecordFromReq.setCompleteDate(today);
                 gtMaster.setCalStatus("C");
                 gtMaster.setEscCalibLoginid("");
                 gtMaster.setPassFail(gtCalRecordFromReq.getCalPassFail());
-                // DDD 4/8/2019: After to talking to NJP only update excalation and next calibration due date when completing
-                if("P".equals(gtCalRecordFromReq.getCalPassFail()) && !isNullorEmpty(gtType.getCalDueConfig())  && !isNullorEmpty(gtMaster.getFrequencyType()) && !"Uses".equals(gtMaster.getFrequencyType()) && !isNull(gtMaster.getFrequency()) && gtMaster.getFrequency() > 0){
-                    Date baseDate = null;
-                    if("T".equals(gtType.getCalDueConfig())){
-                        baseDate = today;
-                    }
-                    else if("C".equals(gtType.getCalDueConfig())){
-                        baseDate = gtCalRecordFromReq.getCalDueDate();
-                    }
-                    else if("D".equals(gtType.getCalDueConfig())){
-                        baseDate = gtCalRecordFromReq.getCompleteDate();
-                    }
-                    Date newNextCalDue = null;
-                    if("Days".equals(gtMaster.getFrequencyType())){
-                        newNextCalDue = dateUtils.addDay(baseDate, Math.toIntExact(gtMaster.getFrequency()));
-                    }
-                    else if("Weeks".equals(gtMaster.getFrequencyType())){
-                        newNextCalDue = dateUtils.addOrSubtractWeeks(baseDate, Math.toIntExact(gtMaster.getFrequency()));
-                    }
-                    else if("Months".equals(gtMaster.getFrequencyType())){
-                        newNextCalDue = dateUtils.addOrSubtractMonths(baseDate, Math.toIntExact(gtMaster.getFrequency()));
-                        if(gtType.getCalcCalibFreqEndOfMonth().equals("T")){
-                            Date lastDayOfMonth = dateUtils.getLastDateOfMonth(newNextCalDue);
-                            newNextCalDue = lastDayOfMonth;
+                
+                if(request.getRecordType().equals(EnumTypes.GT_RECORD_TYPE.CALIBRATION)){
+                    // DDD 4/8/2019: After to talking to NJP only update excalation and next calibration due date when completing
+                    if("P".equals(gtCalRecordFromReq.getCalPassFail()) && !isNullorEmpty(gtType.getCalDueConfig())  && !isNullorEmpty(gtMaster.getFrequencyType()) && !"Uses".equals(gtMaster.getFrequencyType()) && !isNull(gtMaster.getFrequency()) && gtMaster.getFrequency() > 0){
+                        Date baseDate = null;
+                        if("T".equals(gtType.getCalDueConfig())){
+                            baseDate = today;
+                        }
+                        else if("C".equals(gtType.getCalDueConfig())){
+                            baseDate = gtCalRecordFromReq.getCalDueDate();
+                        }
+                        else if("D".equals(gtType.getCalDueConfig())){
+                            baseDate = gtCalRecordFromReq.getCompleteDate();
+                        }
+                        Date newNextCalDue = null;
+                        if(baseDate != null){
+                            if("Days".equals(gtMaster.getFrequencyType())){
+                                newNextCalDue = dateUtils.addDay(baseDate, Math.toIntExact(gtMaster.getFrequency()));
+                            }
+                            else if("Weeks".equals(gtMaster.getFrequencyType())){
+                                newNextCalDue = dateUtils.addOrSubtractWeeks(baseDate, Math.toIntExact(gtMaster.getFrequency()));
+                            }
+                            else if("Months".equals(gtMaster.getFrequencyType())){
+                                newNextCalDue = dateUtils.addOrSubtractMonths(baseDate, Math.toIntExact(gtMaster.getFrequency()));
+                                if(gtType.getCalcCalibFreqEndOfMonth().equals("T")){
+                                    Date lastDayOfMonth = dateUtils.getLastDateOfMonth(newNextCalDue);
+                                    newNextCalDue = lastDayOfMonth;
+                                }
+                            }
+                            gtCalRecordFromReq.setNextCalDate(newNextCalDue);
+                            gtMaster.setCalDueDate(gtCalRecordFromReq.getNextCalDate());
+                            if(!isNull(gtType.getEscNotifyCalib())){
+                                gtMaster.setEscCalibDate(nextDateInRange.calculateNextDate(gtMaster.getCalDueDate(), gtType.getEscNotifyCalib(), gtCalRecordFromReq.getBusinessUnit()));
+                            }
                         }
                     }
-                    gtCalRecordFromReq.setNextCalDate(newNextCalDue);
-                    gtMaster.setCalDueDate(gtCalRecordFromReq.getNextCalDate());
-                    if(!isNull(gtType.getEscNotifyCalib())){
-                        gtMaster.setEscCalibDate(nextDateInRange.calculateNextDate(gtMaster.getCalDueDate(), gtType.getEscNotifyCalib(), gtCalRecordFromReq.getBusinessUnit()));
+    //                else if(!isNullorEmpty(gtMaster.getFrequencyType()) && "Uses".equals(gtMaster.getFrequencyType())){
+    //                    gtCalRecordFromReq.setNextCalDate(null);
+    //                    gtMaster.setCalDueDate(null);
+    //                }
+                    if(request.isIsCompleting() || isLocationUpdated){
+                        if(gtMaster.getToolNumRev() != null){
+                            gtMaster.setToolNumRev(gtMaster.getToolNumRev() + 1);
+                        }
+                        if(gtMaster.getTotalNumUses() != null){
+                            gtMaster.setTotalNumUses(gtMaster.getTotalNumUses() + 1);
+                        }
+                        gtMaster.setCalUses(gtMaster.getCalUses() != null? gtMaster.getCalUses() + 1 : null);
+                        gtMasterDAO.saveOrUpdateGtMaster(gtMaster, false);
                     }
                 }
-                else if(!isNullorEmpty(gtMaster.getFrequencyType()) && "Uses".equals(gtMaster.getFrequencyType())){
-                    gtCalRecordFromReq.setNextCalDate(null);
-                    gtMaster.setCalDueDate(null);
+                else{
+                    this.handlePMCompletion(gtCalRecordFromReq, gtMaster, request.getGtCalRecordDTO().getGtsn(), request.getGtCalRecordDTO().getToolNum(), today, gtType);
                 }
-                
-
             }
             
             
             gtCalRecordDAO.updateGtCalRecord(gtCalRecordFromReq);
-            gtMasterDAO.saveOrUpdateGtMaster(gtMaster, false);
+            
+            if(request.isIsCompleting()){
+                this.updateToolsAndInsertIntoGtMasterUsage(request.getGtsn(), request.getBusinessUnit(), request.getRecordType(), gtType.getCalculateToolUsage(), today);
+            }
             
             response = gtMasterDAO.getGtCalibrationRecord(request.getBusinessUnit(), request.getGtCalRecordDTO().getGtsn(), request.getGtCalRecordDTO().getToolNum());
             if(response.getNcsn() > 0){
@@ -1781,7 +1936,6 @@ public class GageAndToolService {
             List<GtStatus> assetStatusList = gtStatusDAO.getAssetStatusList(buList, "A");
             response.setStatusList(assetStatusList);
             response.setGtMasterRec(gtMaster);
-            
         }
         else{
             response =  new GtProcCalibResultsResponseDTO();
@@ -1853,6 +2007,203 @@ public class GageAndToolService {
         return tempMessage.trim();
     }
     
+    private String validateSupplierByGtParams(String supplier, GtType gtType, String businessUnit){
+        String errorString = "";
+        GVendor aRecord = supplierDAO.getSupplier(supplier, businessUnit, userService.getParentBusinessUnit(businessUnit));
+        if("F".equals(aRecord.getToolMfgOnly()) && "T".equals(gtType.getToolMfgOnly())){
+            errorString = "ENTER_VALID_SUPPLIER_THAT_IS_LIMITED_TO_TOOL_MFG";
+        }
+        return errorString;
+    }
+    
+    private String toolAndCritStatusValidateForCriteria(long gtsn, String businessUnit, GtType gtType){
+        String errorMsg = "";
+        List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(businessUnit);
+        List<gtToolCriteriaDTO> critList = commonCodeMaintService.transformToolCriteriaResults(businessUnits, gtsn);
+        List<String>  failedCritCodes = new ArrayList<>();
+        if("T".equals(gtType.getStatusRequired())){
+            for(gtToolCriteriaDTO critRec: critList){
+                if(isNullorEmpty(critRec.getOperationStatus())){
+                    failedCritCodes.add(critRec.getCritCode());
+                }
+            }
+            if(!failedCritCodes.isEmpty()){
+                errorMsg = "CRIT_STATUS_VALID_FAILED=";
+            }
+        }
+        if(!"N".equals(gtType.getToolNumbersEntered()) && failedCritCodes.isEmpty()){
+            List<GtResultToolUsage>  toolUsageList = gtResultToolUsageDAO.getGtResultToolUsageList(gtsn, businessUnits);
+            HashMap<String, List<GtResultToolUsage>> toolUsageMap = new HashMap<>();
+            if(toolUsageList != null && toolUsageList.size() > 0){
+                List<GtResultToolUsage> gtResultValueList = null;
+                for(GtResultToolUsage gtResultToolUsageRec : toolUsageList){
+                    if(toolUsageMap.containsKey(gtResultToolUsageRec.getCritCode())){
+                        gtResultValueList = toolUsageMap.get(gtResultToolUsageRec.getCritCode());
+                    }
+                    else{
+                        gtResultValueList = new ArrayList<>();
+                        toolUsageMap.put(gtResultToolUsageRec.getCritCode(), gtResultValueList);
+                    }
+                    gtResultValueList.add(gtResultToolUsageRec);
+                }
+            }
+
+            
+            for(gtToolCriteriaDTO critRec: critList){
+                if("T".equals(critRec.getToolNumbersRequired()) && !isNull(critRec.getMinimumNumberToolsRequired()) && critRec.getMinimumNumberToolsRequired() > 0 ){
+                    if(!toolUsageMap.containsKey(critRec.getCritCode())){
+                        failedCritCodes.add(critRec.getCritCode());
+                    }
+                    else{
+                        List<GtResultToolUsage> existingTools = toolUsageMap.get(critRec.getCritCode());
+                        if(existingTools.size() < critRec.getMinimumNumberToolsRequired()){
+                            failedCritCodes.add(critRec.getCritCode());
+                        }
+                    }
+                }
+            }
+            
+            if(!failedCritCodes.isEmpty()){
+                errorMsg = "CRIT_STATUS_VALID_FAILED=";
+            }
+            
+        }
+        
+        if(failedCritCodes.size() > 0 && !isNullorEmpty(errorMsg)){
+            String listOfFailedCritCode = "";
+            for(String critCode: failedCritCodes){
+                if(listOfFailedCritCode.length() == 0){
+                    listOfFailedCritCode = listOfFailedCritCode + critCode;
+                }
+                else{
+                    listOfFailedCritCode = listOfFailedCritCode + ", " + critCode;
+                }
+            }
+            errorMsg = errorMsg + listOfFailedCritCode;
+        }
+        return errorMsg;
+        
+    }
+    
+    private void updateToolsAndInsertIntoGtMasterUsage(long gtsn, String businessUnit, String inspType, String calculateToolUsage, Date today){
+        List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(businessUnit);
+        List<GtResultToolUsage>  toolUsageList = gtResultToolUsageDAO.getGtResultToolUsageList(gtsn, businessUnits);
+        for(GtResultToolUsage record: toolUsageList){
+            GtMaster gtMaster = gtMasterDAO.getGtMaster(businessUnit, record.getToolNum());
+            gtMaster.setToolNumRev(gtMaster.getToolNumRev() != null? gtMaster.getToolNumRev() + 1 : null);
+            if(inspType.equals(EnumTypes.GT_RECORD_TYPE.CALIBRATION)){
+                if(("T".equals(calculateToolUsage) || "B".equals(calculateToolUsage)) && "Uses".equals(gtMaster.getFrequencyType())){
+                    gtMaster.setTotalNumUses(gtMaster.getTotalNumUses() != null? gtMaster.getTotalNumUses() + 1 : 1);
+                    gtMaster.setCalUses(gtMaster.getCalUses() != null? gtMaster.getCalUses() + 1 : 1);
+                    if(Objects.equals(gtMaster.getCalUses(), gtMaster.getFrequency())){
+                        gtMaster.setCalDueDate(today);
+                    }
+                }
+            }
+            else {
+                 if(("T".equals(calculateToolUsage) || "B".equals(calculateToolUsage))){
+                    List<GtPreventMaintenance> resultList =  gtPreventMaintenanceDAO.getGtPreventMaintenance(gtMaster.getBusinessUnit(), gtMaster.getToolNum(), 0);
+                    for(GtPreventMaintenance gtPreventMaintenance : resultList){
+                        if(!isNullorEmpty(gtPreventMaintenance.getPmType()) && "Uses".equals(gtPreventMaintenance.getPmType())){
+                            gtPreventMaintenance.setIntervalsQtyToDate(gtPreventMaintenance.getIntervalsQtyToDate() != null? gtPreventMaintenance.getIntervalsQtyToDate().add(BigDecimal.ONE) : BigDecimal.ONE);
+                            gtPreventMaintenance.setPmTotalNumUses(gtPreventMaintenance.getPmTotalNumUses() != null? gtPreventMaintenance.getPmTotalNumUses() + 1 : 1);
+                            gtPreventMaintenance.setPmCalUses(gtPreventMaintenance.getPmCalUses() != null? gtPreventMaintenance.getPmCalUses() + 1 : 1);
+                            Long currentIntvl = ((Number)gtPreventMaintenance.getIntervalsQtyToDate()).longValue();
+                            if(Objects.equals(currentIntvl, gtPreventMaintenance.getPmCalUses())){
+                                gtPreventMaintenance.setPmDueDate(today);
+                            }
+                        }
+                    }
+                 }
+            }
+            gtMaster.setLastActivityDate(today);
+            gtMasterDAO.saveOrUpdateGtMaster(gtMaster, false);
+            GtMasterUsage  gtMasterUsage =  new GtMasterUsage();
+            copyProperties(gtMaster, gtMasterUsage);
+            gtMasterUsage.setGtMasterUsagePk(0);
+            gtMasterUsage.setGtUsageSn(0);
+            gtMasterUsage.setModule("GT");
+            gtMasterUsage.setModuleSn(0);
+        }
+        
+    }
+    
+    private void handlePMCompletion(GtCalRecord gtCalRecordFromReq, GtMaster gtMaster, long gtsn, String toolNum, Date today, GtType gtType){
+        Boolean isCalUsesZero = false;
+        List<GtPreventMaintenance> resultList =  gtPreventMaintenanceDAO.getGtPreventMaintenance(gtCalRecordFromReq.getBusinessUnit(), toolNum, gtsn);
+        for(GtPreventMaintenance record: resultList){
+            record.setCompleteDate(today);
+            if("Uses".equals(record.getPmType()) || "Interval".equals(record.getPmType())){
+                record.setPmDueDate(null);
+                if("Uses".equals(record.getPmType())){
+                    gtMaster.setCalUses(0L);
+                    isCalUsesZero = true;
+                }
+            }
+            else{
+                this.calculateNextPmDueDateWhenCompleting(record, gtType, today);
+            }
+            record.setPmIntervalsDue(record.getPmIntervalsDue() != null ? (record.getPmIntervalFrequency() != null ? record.getPmIntervalsDue().add(record.getPmIntervalFrequency()) : record.getPmIntervalsDue()) : record.getPmIntervalFrequency() != null ? record.getPmIntervalFrequency(): null);
+            record.setPmLastIntervalCompleted(record.getIntervalsQtyToDate() != null ? record.getIntervalsQtyToDate() : null);
+            record.setLastPmDate(today);
+            record.setCertificateNum(gtCalRecordFromReq.getCertificateNum());
+            record.setPmStatus("C");
+            record.setPmComplete("T");
+            gtPreventMaintenanceDAO.saveOrUpdateGtPreventMaint(record, false);
+        }
+
+        if(gtMaster.getToolNumRev() != null){
+            gtMaster.setToolNumRev(gtMaster.getToolNumRev() + 1);
+        }
+        if(gtMaster.getTotalNumUses() != null){
+            gtMaster.setTotalNumUses(gtMaster.getTotalNumUses() + 1);
+        }
+        if(!isCalUsesZero){
+            gtMaster.setCalUses(gtMaster.getCalUses() != null? gtMaster.getCalUses() + 1 : null);
+        }
+        gtMasterDAO.saveOrUpdateGtMaster(gtMaster, false);
+
+    }
+    
+    private void calculateNextPmDueDateWhenCompleting(GtPreventMaintenance gtPreventMaintenance, GtType gtType, Date today){
+        String pmType = gtPreventMaintenance.getPmType();
+        if(!isNullorEmpty(pmType) && !isNullorEmpty(gtType.getCalDueConfig())){
+            Date baseDate = null;
+            if("T".equals(gtType.getCalDueConfig())){
+                baseDate = today;
+            }
+//            else if("C".equals(gtType.getCalDueConfig())){
+//                baseDate = gtPreventMaintenance.getCalDueDate();
+//            }
+            else if("D".equals(gtType.getCalDueConfig())){
+                baseDate = gtPreventMaintenance.getCompleteDate();
+            }
+            if(baseDate != null){
+                Date newNextCalDue = null;
+                switch(pmType){
+                    case "Weekly":
+                        newNextCalDue = dateUtils.addOrSubtractWeeks(baseDate, 1);
+                        break;
+                    case "Monthly":
+                        newNextCalDue = dateUtils.addOrSubtractMonths(baseDate, 1);
+                        break;
+                    case "Quarterly":
+                        newNextCalDue = dateUtils.addOrSubtractMonths(baseDate, 3);
+                        break;
+                    case "Semi-Annual":
+                        newNextCalDue = dateUtils.addOrSubtractMonths(baseDate, 6);
+                        break;
+                    case "Annual":
+                        newNextCalDue = dateUtils.addOrSubtractMonths(baseDate, 12);
+                        break;
+                    default:
+                        break;
+                }
+                gtPreventMaintenance.setPmDueDate(newNextCalDue);
+            }
+        }
+    }
+    
     public GtProcessResponseDTO saveUpdateGtProcess(SaveUpdateGtProcessRequestDTO req) throws Exception {
         GtProcessResponseDTO response = new GtProcessResponseDTO();
         GtMaster gtMaster = gtMasterDAO.getGtMaster(req.getBusinessUnit(), req.getAssetNumber());
@@ -1898,7 +2249,7 @@ public class GageAndToolService {
             } else if (crit.isIsNewMeasurement()) {
                 gtToolCriteriaDTO gtCriteriaDTO = new gtToolCriteriaDTO();
                 copyProperties( crit, gtCriteriaDTO );
-                appendMeasurement ( gtCriteriaDTO, crit.getGtsn(), Integer.parseInt(crit.getPiece()) );
+                appendMeasurement ( gtCriteriaDTO, crit.getGtsn(), Integer.parseInt(crit.getPiece()), crit.getRowOrder() );
             } else if (crit.isIsEdited()) {
                 //default just updated row
                 copyProperties( crit, updateCalRecord );
@@ -1940,6 +2291,11 @@ public class GageAndToolService {
         if(("C").equals(initObject.getCalType())){
             gtCalRecord = new GtCalRecord(gtMaster.getToolNum(), dateUtils.getCurrentDBDate(), "F", 0L, gtMaster.getBusinessUnit(), userInfo.getLoginId(), userInfo.getLoginId(), dateUtils.getCurrentDBDate(), initObject.getTemperature(), initObject.getHumidity(), "C", "F", gtMaster.getCommRefNum());
             gtCalRecord.setGtsn(gtCalRecordDAO.saveUpdateGtCalRecord(gtCalRecord));
+            
+            //update GtMaster.CalStatus
+            gtMaster.setCalStatus("S");
+            gtProcessDAO.saveOrUpdate(gtMaster);
+            
             initiateGtCalToolCriteria(gtCalRecord, gtMaster, initObject.getToolsType());
         }
         
@@ -1954,7 +2310,7 @@ public class GageAndToolService {
         
         //get common criteria list
         List<GtPreventMaintenance> prevMaintenanceList = new ArrayList<>();
-        List<String> intervalType = new ArrayList<>();
+        List<String> intervalType = new ArrayList<String>();
         if(initObject.isAnnual()){
             intervalType.add("Annual");
         }
@@ -1983,13 +2339,27 @@ public class GageAndToolService {
         }
         prevMaintenanceList.addAll(gtPreventMaintenanceDAO.getGtPreventMaintenance(gtMaster.getBusinessUnit(), gtMaster.getToolNum(), intervalType));
         for(GtPreventMaintenance prevMaintenance : prevMaintenanceList){
+            //update preventmaintenance pmStatus to started
+            prevMaintenance.setPmStatus("S");
+            gtProcessDAO.saveOrUpdate(prevMaintenance);
             List<GtCommToCrit> comCritList = gtProcessDAO.getGtComToCritList(gtMaster.getBusinessUnit(), prevMaintenance.getCommRefNum());
             for(GtCommToCrit rel : comCritList) {
                 GtCommCrit comm = gtCommCritDAO.getCommonCalibration(rel.getCritCode(), businessUnitList);
                 // might need to add check for matching prevMaintenance interval type to comm interval type
-                GtCriteriaDTO gtCriteriaDTO = new GtCriteriaDTO();
-                copyProperties( comm, gtCriteriaDTO );
-                criteriaList.add(gtCriteriaDTO);
+                if( (initObject.isNewArticle() && ("T").equals(comm.getAppliesToPmNewArticle()) ) 
+                        || (initObject.isAnnual() && ("T").equals(comm.getAppliesToPmAnnual()) )
+                        || (initObject.isInterval() && ("T").equals(comm.getAppliesToPmIntervals()) )
+                        || (initObject.isMonthly() && ("T").equals(comm.getAppliesToPmMonthly()) ) 
+                        || (initObject.isQuarterly() && ("T").equals(comm.getAppliesToPmQuarterly()) )
+                        || (initObject.isSemiAnnual() && ("T").equals(comm.getAppliesToPmSemiAnnual()) )
+                        || (initObject.isUses() && ("T").equals(comm.getAppliesToPmUses()) )
+                        || (initObject.isWeekly() && ("T").equals(comm.getAppliesToPmWeekly()) ) ) {
+                    GtCriteriaDTO gtCriteriaDTO = new GtCriteriaDTO();
+                    copyProperties( comm, gtCriteriaDTO );
+                    gtCriteriaDTO.setCritType("C");
+                    gtCriteriaDTO.setCritCodeOrder(rel.getCritCodeOrder());
+                    criteriaList.add(gtCriteriaDTO);
+                }
             }
         }
         
@@ -2010,6 +2380,8 @@ public class GageAndToolService {
         for(GtCalCriteria rel : specCritList) { 
             GtCriteriaDTO gtCriteriaDTO = new GtCriteriaDTO();
             copyProperties( rel, gtCriteriaDTO );
+            gtCriteriaDTO.setCritType("S");
+            gtCriteriaDTO.setCritCodeOrder(rel.getCritCodeOrder());
             criteriaList.add(gtCriteriaDTO); 
         }
         
@@ -2023,6 +2395,8 @@ public class GageAndToolService {
                 GtCalCriteria dflt = gtCalCriteriaSpecificCalibrationDAO.getGtCalCriteriaDefault(gtMaster.getBusinessUnit());
                 GtCriteriaDTO gtCriteriaDTO = new GtCriteriaDTO();
                 copyProperties( dflt, gtCriteriaDTO );
+                gtCriteriaDTO.setCritType("D");
+                gtCriteriaDTO.setCritCodeOrder(0L);
                 criteriaList.add(gtCriteriaDTO);
                 createGtToolCriteria(gtCalRecord, criteriaList); 
             }
@@ -2046,6 +2420,8 @@ public class GageAndToolService {
             if((("N").equals(toolsType) && ("T").equals(comm.getNewArticle())) || (("I").equals(toolsType) && ("T").equals(comm.getCalArticle()))){
                 GtCriteriaDTO gtCriteriaDTO = new GtCriteriaDTO();
                 copyProperties( comm, gtCriteriaDTO );
+                gtCriteriaDTO.setCritType("C");
+                gtCriteriaDTO.setCritCodeOrder(rel.getCritCodeOrder());
                 criteriaList.add(gtCriteriaDTO);
             }
         }
@@ -2058,6 +2434,8 @@ public class GageAndToolService {
             if((("N").equals(toolsType) && ("T").equals(rel.getNewArticle())) || (("I").equals(toolsType) && ("T").equals(rel.getCalArticle()))){
                 GtCriteriaDTO gtCriteriaDTO = new GtCriteriaDTO();
                 copyProperties( rel, gtCriteriaDTO );
+                gtCriteriaDTO.setCritType("S");
+                gtCriteriaDTO.setCritCodeOrder(rel.getCritCodeOrder());
                 criteriaList.add(gtCriteriaDTO);
             }
         }
@@ -2069,6 +2447,8 @@ public class GageAndToolService {
             GtCalCriteria dflt = gtCalCriteriaSpecificCalibrationDAO.getGtCalCriteriaDefault(gtMaster.getBusinessUnit());
             GtCriteriaDTO gtCriteriaDTO = new GtCriteriaDTO();
             copyProperties( dflt, gtCriteriaDTO );
+            gtCriteriaDTO.setCritType("D");
+            gtCriteriaDTO.setCritCodeOrder(0L);
             criteriaList.add(gtCriteriaDTO);
         }
         
@@ -2093,6 +2473,7 @@ public class GageAndToolService {
             calResult.setInsertedCriteriaSn(crit.getInstMtsn());
             calResult.setResultAttachmentGrp( 0L );
             calResult.setInstAttachmentGrp(crit.getAttachmentGrp());
+            calResult.setCritGroupOrder(0L);
 
             if ( !"H".equals( calResult.getCritType() ) ) {
                 //TIPQA doesn't save hidden criteria
@@ -2140,14 +2521,14 @@ public class GageAndToolService {
 //                    }
 //                    break;
                 case "1":
-                    gtNumResult = appendMeasurement( dto, gtsn, 0 );
+                    gtNumResult = appendMeasurement( dto, gtsn, 0, displayNum++ );
                     critList.add( mergeBackGtNumResult( dto, gtNumResult ) );
                     break;
                 case "S":
                     numRows = dto.getNumberRowsPerPiece() == 0 ? 1 : dto.getNumberRowsPerPiece();
                     for ( int i = 1; i <= sampleSize; i++ ) {
                         for ( int j = 1; j <= numRows; j++ ) {
-                            gtNumResult = appendMeasurement( dto, gtsn, i  );
+                            gtNumResult = appendMeasurement( dto, gtsn, i, displayNum++ );
                             critList.add( mergeBackGtNumResult( dto, gtNumResult ) );
                         }
                     }
@@ -2156,13 +2537,13 @@ public class GageAndToolService {
                     break;
             }
         } else if ( inputCriteriaDTO.getCritType().equals( "X" ) ) {
-            gtNumResult = appendMeasurement( dto, gtsn, 0 );
+            gtNumResult = appendMeasurement( dto, gtsn, 0, displayNum++ );
             critList.add( mergeBackGtNumResult( dto, gtNumResult ) );
         }
         return critList;
     }
     
-    private GtNumResult appendMeasurement ( gtToolCriteriaDTO dto, long gtsn, int piece ) throws Exception {
+    private GtNumResult appendMeasurement ( gtToolCriteriaDTO dto, long gtsn, int piece, long displayNum ) throws Exception {
         if ( isNull( dto ) ) {
             throw new IllegalArgumentException( DebugUtility.objToString( dto, gtToolCriteriaDTO.class ) );
         }
@@ -2180,7 +2561,7 @@ public class GageAndToolService {
             gtNumResult.setPiece( "" );
         }
         gtNumResult.setMeasurementType( dto.getMeasurementType() );
-
+        gtNumResult.setDisplayNumber( displayNum );
         if ( !gtNumResult.getCritType().equals( "X" ) ) {
             gtNumResult.setGtsn( gtProcessDAO.saveGtNumResult( gtNumResult ) );
         }
@@ -2194,6 +2575,7 @@ public class GageAndToolService {
         gtToolCriteriaSaveDTO c = new gtToolCriteriaSaveDTO();
         copyProperties( dto, c, getNullPropertyNames( dto ) );
         copyProperties( gtNumResult, c, getNullPropertyNames( gtNumResult ) );
+        c.setRowOrder( gtNumResult.getDisplayNumber() );
         return c;
     }
     

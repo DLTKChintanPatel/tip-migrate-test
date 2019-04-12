@@ -1,4 +1,4 @@
-// LINT_TAG 5DEE46754CC977BC4C69185346D2DEACE364D7D912037FB204D0C5A51AF1C11E
+// LINT_TAG B5E0002A8E0EB956888F269311ABE51F23FC32901864433A67C7F061B33A91F
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -62,12 +62,14 @@ public class gtToolCriteriaDTO {
     private BigDecimal target;
     private String measurementReq;
     private String componentPartNumber;
+    private String toolNumbersRequired;
     private Long minimumNumberToolsRequired;
     private String units2;
+    private long rowOrder;
     //added for create num results
     private String preloadQtyType;
     private long sampleSize;
-    private long numberRowsPerPiece;
+    private Long numberRowsPerPiece;
     
     private Long instructionMtsn;
     private String instructionText;
@@ -107,16 +109,25 @@ public class gtToolCriteriaDTO {
         this.actionCode = (String) element[30];
         this.findingCode = (String) element[31];
         this.gtNumResultPk = ((BigDecimal) element[32]).longValue();
+        this.rowOrder = ((BigDecimal) element[32]) == null ? ((BigDecimal) element[32]).longValue() : 0;
     }
 
     public gtToolCriteriaDTO() {
     }
 
-    public long getNumberRowsPerPiece() {
+    public long getRowOrder() {
+        return rowOrder;
+    }
+
+    public void setRowOrder(long rowOrder) {
+        this.rowOrder = rowOrder;
+    }
+
+    public Long getNumberRowsPerPiece() {
         return numberRowsPerPiece;
     }
 
-    public void setNumberRowsPerPiece(long numberRowsPerPiece) {
+    public void setNumberRowsPerPiece(Long numberRowsPerPiece) {
         this.numberRowsPerPiece = numberRowsPerPiece;
     }
 
@@ -486,6 +497,14 @@ public class gtToolCriteriaDTO {
 
     public void setFindingCode(String findingCode) {
         this.findingCode = findingCode;
+    }
+
+    public String getToolNumbersRequired() {
+        return toolNumbersRequired;
+    }
+
+    public void setToolNumbersRequired(String toolNumbersRequired) {
+        this.toolNumbersRequired = toolNumbersRequired;
     }
     
     

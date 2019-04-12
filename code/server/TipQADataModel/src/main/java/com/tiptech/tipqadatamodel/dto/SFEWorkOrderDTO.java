@@ -90,6 +90,7 @@ public class SFEWorkOrderDTO extends WorkOrderOperationsResponseDTO{
     private String partBuyer;
     private String partFamily;
     private String priorityRating;
+    private long attachmentGrp;
 
     public SFEWorkOrderDTO () {
         super();
@@ -589,5 +590,13 @@ public class SFEWorkOrderDTO extends WorkOrderOperationsResponseDTO{
 
     public void setPriorityRating(String priorityRating) {
         this.priorityRating = priorityRating;
+    }
+
+    public long getAttachmentGrp() {
+        return attachmentGrp;
+    }
+
+    public void setAttachmentGrp(long attachmentGrp) {
+        this.attachmentGrp = attachmentGrp;
     }
 }

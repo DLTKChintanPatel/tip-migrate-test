@@ -1,4 +1,4 @@
-// LINT_TAG D455B0378107C64AFC58F170FABDD99ACF417F707FE888822BF419499520CA08
+// LINT_TAG E0F0BD92CC2BB84AE85936BEEA603964A7B8CD72B1EDB745E0ADCBCF023E5B31
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -8,6 +8,8 @@ package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GtMaster;
 import com.tiptech.tipqadatamodel.domain.GtMasterHist;
+import com.tiptech.tipqadatamodel.domain.GtMasterUsage;
+import com.tiptech.tipqadatamodel.domain.ZNextId;
 import com.tiptech.tipqadatamodel.dto.CustomDataDTO;
 import com.tiptech.tipqadatamodel.dto.FindFormAssetNumberRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GTMasterMassUpdateRequestDTO;
@@ -389,6 +391,30 @@ public class GtMasterDAO extends BaseDAO {
         GtMasterHist gtMasterHist = new GtMasterHist();
         PropertyHelper.copyProperties(gtMaster, gtMasterHist, excluded);
         session.save(gtMasterHist);
+    }
+    
+    public void saveOrUpdateGtMaster(GtMasterUsage gtMasterUsage) {
+        Transaction tx = null;
+        Session session = sessionFactory.getCurrentSession();
+        ZNextId zNextId = null;
+        if(gtMasterUsage.getGtUsageSn() == 0){
+            zNextId = getNext("GT_MASTER_USAGE", gtMasterUsage.getBusinessUnit(), "GT_USAGE_SN");
+            gtMasterUsage.setGtUsageSn(zNextId.getNextId());
+        }
+        try {
+            tx = session.beginTransaction();
+            tx.setTimeout(2000);
+            session.save(gtMasterUsage);
+            tx.commit();
+            session.close();
+        } catch (Exception e) {
+            if (tx != null) {
+                tx.rollback();
+            }
+            session.close();
+            throw e;
+        }
+    
     }
     
     public void gtMasterSelect(StringBuilder sql) {
@@ -922,6 +948,11 @@ public class GtMasterDAO extends BaseDAO {
             sql.append("         WHERE  TOOL_NUM = GT_MASTER.TOOL_NUM ");
             sql.append("                AND PM_TYPE = 'Interval' ");
             sql.append("                AND BUSINESS_UNIT = :businessUnit ) AS INTERVAL_COUNT, ");
+            sql.append("        (SELECT Count(*) ");
+            sql.append("         FROM   GT_PREVENT_MAINTENANCE ");
+            sql.append("         WHERE  TOOL_NUM = GT_MASTER.TOOL_NUM ");
+            sql.append("                AND PM_TYPE = 'Uses' ");
+            sql.append("                AND BUSINESS_UNIT = :businessUnit ) AS USES_COUNT, ");
             sql.append("        GT_MASTER.BUSINESS_UNIT ");
             sql.append(" FROM   GT_MASTER ");
             sql.append("        LEFT JOIN GT_VEND_USE ");
@@ -1361,7 +1392,8 @@ public class GtMasterDAO extends BaseDAO {
                 "       GT_CAL_RECORD.STARTED_BY       AS CAL_AUTHOR,\n" +
                 "       GT_CAL_RECORD.WHO_MODIFIED     AS CAL_WHO_MODIFIED,\n" +
                 "       GT_CAL_RECORD.DATE_MODIFIED    AS CAL_DATE_MODIFIED,\n" +
-                "       GT_MASTER.CAL_STATUS           AS PM_STATUS\n" +
+                "       GT_MASTER.CAL_STATUS           AS PM_STATUS, \n" +
+                "       GT_MASTER.TOOL_NUM           AS TOOL_NUM \n" +
                 "  FROM GT_MASTER \n" +
                 "       LEFT JOIN GT_CAL_RECORD\n" +
                 "           ON     (GT_MASTER.TOOL_NUM = GT_CAL_RECORD.TOOL_NUM)\n" +
