@@ -146,7 +146,8 @@ public class ShopFloorDAO extends BaseDAO {
         sb.append( " AND G_SERIAL_ASSIGN.BUSINESS_UNIT = G_WORK_ORDERS.BUSINESS_UNIT\n" );
         sb.append( ") WO_SERIAL_COUNT, \n" );
         sb.append( "G_WORK_ORDERS.WAREHOUSE, \n" );
-        sb.append( "G_ITEM_MASTER.FACTORY_CODE \n" );
+        sb.append( "G_ITEM_MASTER.FACTORY_CODE, \n" );
+        sb.append( "G_WORK_ORDERS.ATTACHMENT_GRP \n" );
         sb.append( "FROM G_WORK_ORDERS \n" );
 
         sb.append( "LEFT JOIN SFE_PRIORITY ON SFE_PRIORITY.WORK_ORDER = G_WORK_ORDERS.WORK_ORDER AND SFE_PRIORITY.BUSINESS_UNIT = G_WORK_ORDERS.BUSINESS_UNIT \n" );
@@ -266,7 +267,7 @@ public class ShopFloorDAO extends BaseDAO {
             }
             dto.setWarehouse( (String) item[48] );
             dto.setFactoryCode( (String) item[49] );
-
+            dto.setAttachmentGrp(( (BigDecimal) item[50] ).longValue());
             response.add( dto );
         }
         return response;
@@ -779,7 +780,8 @@ public class ShopFloorDAO extends BaseDAO {
         sb.append( "G_ITEM_MASTER.COMM_REF_NUM,  \n" );
         sb.append( "G_ITEM_MASTER.PART_BUYER,  \n" );
         sb.append( "G_ITEM_MASTER.PART_FAMILY,  \n" );
-        sb.append( "G_CONTRACT.PRIORITY_RATING \n" ); 
+        sb.append( "G_CONTRACT.PRIORITY_RATING, \n" ); 
+        sb.append( "G_WORK_ORDERS.ATTACHMENT_GRP \n" ); 
         sb.append( "FROM G_WORK_ORDERS \n" );
         for ( String join : joins ) {
             sb.append( join );
@@ -868,7 +870,7 @@ public class ShopFloorDAO extends BaseDAO {
             dto.setPartBuyer( (String) item[35] );
             dto.setPartFamily( (String) item[36] );
             dto.setPriorityRating( (String) item[37] );
-
+            dto.setAttachmentGrp(( (BigDecimal) item[21] ).longValue() );
             response.add( dto );
         }
 

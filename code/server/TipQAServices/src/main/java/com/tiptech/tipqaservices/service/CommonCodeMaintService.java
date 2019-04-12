@@ -1,4 +1,4 @@
-// LINT_TAG E97F15E0DC13A19ED833791BC77E5A7F66D687964D27DC3FD11354223F403D21
+// LINT_TAG 888F5C4C9F7DF70E0FFCD7E45E68798C948132532FB204327955D7E12A6F0330
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -48,6 +48,7 @@ import com.tiptech.tipqadatamodel.dao.GSampleLevelsDAO;
 import com.tiptech.tipqadatamodel.dao.GSamplePlanDAO;
 import com.tiptech.tipqadatamodel.dao.GStandardTextDAO;
 import com.tiptech.tipqadatamodel.dao.GTransactLogDAO;
+import com.tiptech.tipqadatamodel.dao.GtCalRecordDAO;
 import com.tiptech.tipqadatamodel.dao.GtCategoryDAO;
 import com.tiptech.tipqadatamodel.dao.GtCommCodeDAO;
 import com.tiptech.tipqadatamodel.dao.GtCommCritDAO;
@@ -166,6 +167,7 @@ import com.tiptech.tipqadatamodel.domain.GWorkOrderType;
 import com.tiptech.tipqadatamodel.domain.GWorkOrders;
 import com.tiptech.tipqadatamodel.domain.GtCalCriteria;
 import com.tiptech.tipqadatamodel.domain.GtCalCriteriahst;
+import com.tiptech.tipqadatamodel.domain.GtCalRecord;
 import com.tiptech.tipqadatamodel.domain.GtCategory;
 import com.tiptech.tipqadatamodel.domain.GtCommCode;
 import com.tiptech.tipqadatamodel.domain.GtCommCrit;
@@ -873,6 +875,9 @@ public class CommonCodeMaintService {
     
     @Autowired
     private GtToolCriteriaDAO gtToolCriteriaDAO;
+    
+    @Autowired
+    private GtCalRecordDAO gtCalRecordDAO;
     
     @Transactional
     public GtPwadminResponseDTO getGtPwadmin(GtPwadminRequestDTO req) throws Exception {
@@ -3405,7 +3410,8 @@ public class CommonCodeMaintService {
     public GtProcessResponseDTO gtProcessData(GtProcessRequestDTO req) throws Throwable {
         GtProcessResponseDTO response = new GtProcessResponseDTO();
         List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit());
-        response = gtMasterDAO.getGtProcess(req.getBusinessUnit(),businessUnits, req.getGtype(), req.getStatus());
+        GtCalRecord gtCalRecord = gtCalRecordDAO.getGtCalRecord(req.getBusinessUnit(), req.getGtsn());
+        response.setGtCalRecord(gtCalRecord);
         //get existing tool criteria
         response.setToolCriteria(transformToolCriteriaResults(businessUnits, req.getGtsn()));
         
@@ -3428,6 +3434,8 @@ public class CommonCodeMaintService {
                 crit.setToolNumbersRequired(calHist.getToolNumbersRequired());
                 crit.setMinimumNumberToolsRequired(calHist.getMinimumNumberToolsRequired());
                 crit.setUnits2(calHist.getUnits2());
+                crit.setNumberRowsPerPiece(calHist.getNumberRowsPerPiece());
+                crit.setPreloadQtyType(calHist.getPreloadQtyType());
             } else if(("S").equals(crit.getCritType())){
                 GtCalCriteriahst calHist = gtCalCriteriaSpecificDAO.getCommonCalibration(businessUnits, crit.getCritRev(), crit.getCritCode());
                 crit.setCritDesc(calHist.getCritDesc());
@@ -3440,9 +3448,12 @@ public class CommonCodeMaintService {
                 crit.setToolNumbersRequired(calHist.getToolNumbersRequired());
                 crit.setMinimumNumberToolsRequired(calHist.getMinimumNumberToolsRequired());
                 crit.setUnits2(calHist.getUnits2());
+                crit.setNumberRowsPerPiece(calHist.getNumberRowsPerPiece());
+                crit.setPreloadQtyType(calHist.getPreloadQtyType());
             } else {
                 //blank criteria 
                 crit.setCritDesc("INFO");
+                crit.setPreloadQtyType("1");
             }
             
             // get Memo Text

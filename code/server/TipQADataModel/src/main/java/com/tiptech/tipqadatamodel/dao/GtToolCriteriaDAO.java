@@ -1,4 +1,4 @@
-// LINT_TAG 7250328304C4DF6794D40CA057133D3A8A243CC88416105602946F5C32E68F2
+// LINT_TAG 1307FE59C62325386B1D5F1A82B688D1841F309656E18B6B6D44FF80BF731F94
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -32,7 +32,7 @@ public class GtToolCriteriaDAO extends BaseDAO{
         StringBuilder sql = new StringBuilder(2048);
         sql.append(" SELECT cal.*, \n"
                 + " num.NUM_RESULT_SN, num.MEASURE, num.R_STATUS, num.PIECE, num.ATTRIBUTE, num.MEASUREMENT_TYPE, \n"
-                + " num.WHO_MODIFIED, num.DATE_MODIFIED, num.ACTION_CODE, num.FINDING_CODE, num.GT_NUM_RESULT_PK \n"
+                + " num.WHO_MODIFIED, num.DATE_MODIFIED, num.ACTION_CODE, num.FINDING_CODE, num.GT_NUM_RESULT_PK, num.DISPLAY_NUMBER \n"
                 + " FROM GT_CAL_RESULT cal \n"
                 + " LEFT JOIN GT_NUM_RESULT num ON ( cal.CRIT_CODE = num.CRIT_CODE and cal.BUSINESS_UNIT = num.BUSINESS_UNIT and cal.GTSN = num.GTSN and cal.CRIT_TYPE = num.CRIT_TYPE) \n"
                 + " WHERE cal.GTSN = :gtsn \n"

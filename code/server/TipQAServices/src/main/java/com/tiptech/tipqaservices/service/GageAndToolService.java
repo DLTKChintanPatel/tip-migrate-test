@@ -165,6 +165,7 @@ import org.springframework.transaction.annotation.Transactional;
 public class GageAndToolService {
 
     final static Logger logger = LogManager.getLogger(GageAndToolService.class);
+    long displayNum = 1;
     
     @Autowired
     private SupplierDAO supplierDAO;
@@ -2124,7 +2125,7 @@ public class GageAndToolService {
             gtMaster.setLastActivityDate(today);
             gtMasterDAO.saveOrUpdateGtMaster(gtMaster, false);
             GtMasterUsage  gtMasterUsage =  new GtMasterUsage();
-            PropertyHelper.copyProperties(gtMaster, gtMasterUsage);
+            copyProperties(gtMaster, gtMasterUsage);
             gtMasterUsage.setGtMasterUsagePk(0);
             gtMasterUsage.setGtUsageSn(0);
             gtMasterUsage.setModule("GT");
@@ -2216,9 +2217,16 @@ public class GageAndToolService {
         if(req.isIsInit()){
             generateGtCalRecord(gtMaster, req.getProcessInit());
         } else {
-            updateToolCriteria(gtMaster, req.getToolCriteria());
+            if(!isNull(req.getToolCriteria())){
+                updateToolCriteria(gtMaster, req.getToolCriteria());
+            }         
         }
-        
+        if(!isNull(req.getGtCalRecord())){
+            gtCalRecordDAO.saveUpdateGtCalRecord(req.getGtCalRecord());
+            GtCalRecord gtCalRecord = gtCalRecordDAO.getGtCalRecord(req.getBusinessUnit(), req.getGtCalRecord().getGtsn());
+            response.setGtCalRecord(gtCalRecord);
+        }
+
         return response;
     }
     
@@ -2252,7 +2260,7 @@ public class GageAndToolService {
             } else if (crit.isIsNewMeasurement()) {
                 gtToolCriteriaDTO gtCriteriaDTO = new gtToolCriteriaDTO();
                 copyProperties( crit, gtCriteriaDTO );
-                appendMeasurement ( gtCriteriaDTO, crit.getGtsn(), Integer.parseInt(crit.getPiece()) );
+                appendMeasurement ( gtCriteriaDTO, crit.getGtsn(), Integer.parseInt(crit.getPiece()), crit.getRowOrder() );
             } else if (crit.isIsEdited()) {
                 //default just updated row
                 copyProperties( crit, updateCalRecord );
@@ -2294,6 +2302,11 @@ public class GageAndToolService {
         if(("C").equals(initObject.getCalType())){
             gtCalRecord = new GtCalRecord(gtMaster.getToolNum(), dateUtils.getCurrentDBDate(), "F", 0L, gtMaster.getBusinessUnit(), userInfo.getLoginId(), userInfo.getLoginId(), dateUtils.getCurrentDBDate(), initObject.getTemperature(), initObject.getHumidity(), "C", "F", gtMaster.getCommRefNum());
             gtCalRecord.setGtsn(gtCalRecordDAO.saveUpdateGtCalRecord(gtCalRecord));
+            
+            //update GtMaster.CalStatus
+            gtMaster.setCalStatus("S");
+            gtProcessDAO.saveOrUpdate(gtMaster);
+            
             initiateGtCalToolCriteria(gtCalRecord, gtMaster, initObject.getToolsType());
         }
         
@@ -2308,7 +2321,7 @@ public class GageAndToolService {
         
         //get common criteria list
         List<GtPreventMaintenance> prevMaintenanceList = new ArrayList<>();
-        List<String> intervalType = new ArrayList<>();
+        List<String> intervalType = new ArrayList<String>();
         if(initObject.isAnnual()){
             intervalType.add("Annual");
         }
@@ -2337,13 +2350,27 @@ public class GageAndToolService {
         }
         prevMaintenanceList.addAll(gtPreventMaintenanceDAO.getGtPreventMaintenance(gtMaster.getBusinessUnit(), gtMaster.getToolNum(), intervalType));
         for(GtPreventMaintenance prevMaintenance : prevMaintenanceList){
+            //update preventmaintenance pmStatus to started
+            prevMaintenance.setPmStatus("S");
+            gtProcessDAO.saveOrUpdate(prevMaintenance);
             List<GtCommToCrit> comCritList = gtProcessDAO.getGtComToCritList(gtMaster.getBusinessUnit(), prevMaintenance.getCommRefNum());
             for(GtCommToCrit rel : comCritList) {
                 GtCommCrit comm = gtCommCritDAO.getCommonCalibration(rel.getCritCode(), businessUnitList);
                 // might need to add check for matching prevMaintenance interval type to comm interval type
-                GtCriteriaDTO gtCriteriaDTO = new GtCriteriaDTO();
-                copyProperties( comm, gtCriteriaDTO );
-                criteriaList.add(gtCriteriaDTO);
+                if( (initObject.isNewArticle() && ("T").equals(comm.getAppliesToPmNewArticle()) ) 
+                        || (initObject.isAnnual() && ("T").equals(comm.getAppliesToPmAnnual()) )
+                        || (initObject.isInterval() && ("T").equals(comm.getAppliesToPmIntervals()) )
+                        || (initObject.isMonthly() && ("T").equals(comm.getAppliesToPmMonthly()) ) 
+                        || (initObject.isQuarterly() && ("T").equals(comm.getAppliesToPmQuarterly()) )
+                        || (initObject.isSemiAnnual() && ("T").equals(comm.getAppliesToPmSemiAnnual()) )
+                        || (initObject.isUses() && ("T").equals(comm.getAppliesToPmUses()) )
+                        || (initObject.isWeekly() && ("T").equals(comm.getAppliesToPmWeekly()) ) ) {
+                    GtCriteriaDTO gtCriteriaDTO = new GtCriteriaDTO();
+                    copyProperties( comm, gtCriteriaDTO );
+                    gtCriteriaDTO.setCritType("C");
+                    gtCriteriaDTO.setCritCodeOrder(rel.getCritCodeOrder());
+                    criteriaList.add(gtCriteriaDTO);
+                }
             }
         }
         
@@ -2364,6 +2391,8 @@ public class GageAndToolService {
         for(GtCalCriteria rel : specCritList) { 
             GtCriteriaDTO gtCriteriaDTO = new GtCriteriaDTO();
             copyProperties( rel, gtCriteriaDTO );
+            gtCriteriaDTO.setCritType("S");
+            gtCriteriaDTO.setCritCodeOrder(rel.getCritCodeOrder());
             criteriaList.add(gtCriteriaDTO); 
         }
         
@@ -2377,6 +2406,8 @@ public class GageAndToolService {
                 GtCalCriteria dflt = gtCalCriteriaSpecificCalibrationDAO.getGtCalCriteriaDefault(gtMaster.getBusinessUnit());
                 GtCriteriaDTO gtCriteriaDTO = new GtCriteriaDTO();
                 copyProperties( dflt, gtCriteriaDTO );
+                gtCriteriaDTO.setCritType("D");
+                gtCriteriaDTO.setCritCodeOrder(0L);
                 criteriaList.add(gtCriteriaDTO);
                 createGtToolCriteria(gtCalRecord, criteriaList); 
             }
@@ -2400,6 +2431,8 @@ public class GageAndToolService {
             if((("N").equals(toolsType) && ("T").equals(comm.getNewArticle())) || (("I").equals(toolsType) && ("T").equals(comm.getCalArticle()))){
                 GtCriteriaDTO gtCriteriaDTO = new GtCriteriaDTO();
                 copyProperties( comm, gtCriteriaDTO );
+                gtCriteriaDTO.setCritType("C");
+                gtCriteriaDTO.setCritCodeOrder(rel.getCritCodeOrder());
                 criteriaList.add(gtCriteriaDTO);
             }
         }
@@ -2412,6 +2445,8 @@ public class GageAndToolService {
             if((("N").equals(toolsType) && ("T").equals(rel.getNewArticle())) || (("I").equals(toolsType) && ("T").equals(rel.getCalArticle()))){
                 GtCriteriaDTO gtCriteriaDTO = new GtCriteriaDTO();
                 copyProperties( rel, gtCriteriaDTO );
+                gtCriteriaDTO.setCritType("S");
+                gtCriteriaDTO.setCritCodeOrder(rel.getCritCodeOrder());
                 criteriaList.add(gtCriteriaDTO);
             }
         }
@@ -2423,6 +2458,8 @@ public class GageAndToolService {
             GtCalCriteria dflt = gtCalCriteriaSpecificCalibrationDAO.getGtCalCriteriaDefault(gtMaster.getBusinessUnit());
             GtCriteriaDTO gtCriteriaDTO = new GtCriteriaDTO();
             copyProperties( dflt, gtCriteriaDTO );
+            gtCriteriaDTO.setCritType("D");
+            gtCriteriaDTO.setCritCodeOrder(0L);
             criteriaList.add(gtCriteriaDTO);
         }
         
@@ -2447,6 +2484,7 @@ public class GageAndToolService {
             calResult.setInsertedCriteriaSn(crit.getInstMtsn());
             calResult.setResultAttachmentGrp( 0L );
             calResult.setInstAttachmentGrp(crit.getAttachmentGrp());
+            calResult.setCritGroupOrder(0L);
 
             if ( !"H".equals( calResult.getCritType() ) ) {
                 //TIPQA doesn't save hidden criteria
@@ -2494,14 +2532,14 @@ public class GageAndToolService {
 //                    }
 //                    break;
                 case "1":
-                    gtNumResult = appendMeasurement( dto, gtsn, 0 );
+                    gtNumResult = appendMeasurement( dto, gtsn, 0, displayNum++ );
                     critList.add( mergeBackGtNumResult( dto, gtNumResult ) );
                     break;
                 case "S":
                     numRows = dto.getNumberRowsPerPiece() == 0 ? 1 : dto.getNumberRowsPerPiece();
                     for ( int i = 1; i <= sampleSize; i++ ) {
                         for ( int j = 1; j <= numRows; j++ ) {
-                            gtNumResult = appendMeasurement( dto, gtsn, i  );
+                            gtNumResult = appendMeasurement( dto, gtsn, i, displayNum++ );
                             critList.add( mergeBackGtNumResult( dto, gtNumResult ) );
                         }
                     }
@@ -2510,13 +2548,13 @@ public class GageAndToolService {
                     break;
             }
         } else if ( inputCriteriaDTO.getCritType().equals( "X" ) ) {
-            gtNumResult = appendMeasurement( dto, gtsn, 0 );
+            gtNumResult = appendMeasurement( dto, gtsn, 0, displayNum++ );
             critList.add( mergeBackGtNumResult( dto, gtNumResult ) );
         }
         return critList;
     }
     
-    private GtNumResult appendMeasurement ( gtToolCriteriaDTO dto, long gtsn, int piece ) throws Exception {
+    private GtNumResult appendMeasurement ( gtToolCriteriaDTO dto, long gtsn, int piece, long displayNum ) throws Exception {
         if ( isNull( dto ) ) {
             throw new IllegalArgumentException( DebugUtility.objToString( dto, gtToolCriteriaDTO.class ) );
         }
@@ -2534,7 +2572,7 @@ public class GageAndToolService {
             gtNumResult.setPiece( "" );
         }
         gtNumResult.setMeasurementType( dto.getMeasurementType() );
-
+        gtNumResult.setDisplayNumber( displayNum );
         if ( !gtNumResult.getCritType().equals( "X" ) ) {
             gtNumResult.setGtsn( gtProcessDAO.saveGtNumResult( gtNumResult ) );
         }
@@ -2548,6 +2586,7 @@ public class GageAndToolService {
         gtToolCriteriaSaveDTO c = new gtToolCriteriaSaveDTO();
         copyProperties( dto, c, getNullPropertyNames( dto ) );
         copyProperties( gtNumResult, c, getNullPropertyNames( gtNumResult ) );
+        c.setRowOrder( gtNumResult.getDisplayNumber() );
         return c;
     }
     

@@ -1,4 +1,4 @@
-// LINT_TAG 3F6BF32AD1270B28C155CDB4B351A5934F72B9EC084BE5585AF4D1FA6DB59A27
+// LINT_TAG B4B0E56DB3A6B6C48E8ADC5E0B2F211E35B7CD8F957285F3D3DA61FC76EC609B
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
@@ -28,6 +28,7 @@ public class GtNumResult  extends DomainBase {
      private String findingCode;
      private String critType;
      private Long critSn;
+     private Long displayNumber;
 
     public GtNumResult() {
     }
@@ -57,6 +58,14 @@ public class GtNumResult  extends DomainBase {
        this.findingCode = findingCode;
        this.critType = critType;
        this.critSn = critSn;
+    }
+
+    public Long getDisplayNumber() {
+        return displayNumber;
+    }
+
+    public void setDisplayNumber(Long displayNumber) {
+        this.displayNumber = displayNumber;
     }
    
     public long getGtNumResultPk() {

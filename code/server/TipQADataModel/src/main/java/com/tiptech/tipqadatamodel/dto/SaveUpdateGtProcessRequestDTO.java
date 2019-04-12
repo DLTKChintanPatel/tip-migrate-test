@@ -6,6 +6,7 @@
  */
 package com.tiptech.tipqadatamodel.dto;
 
+import com.tiptech.tipqadatamodel.domain.GtCalRecord;
 import java.util.List;
 
 /**
@@ -18,6 +19,7 @@ public class SaveUpdateGtProcessRequestDTO extends BaseRequestDTO {
     private String assetNumber;
     //init object
     private GtProcessInitDTO processInit;
+    private GtCalRecord gtCalRecord;
     
     //put in ident object
     
@@ -56,4 +58,13 @@ public class SaveUpdateGtProcessRequestDTO extends BaseRequestDTO {
     public void setToolCriteria(List<gtToolCriteriaSaveDTO> toolCriteria) {
         this.toolCriteria = toolCriteria;
     }
+
+    public GtCalRecord getGtCalRecord() {
+        return gtCalRecord;
+    }
+
+    public void setGtCalRecord(GtCalRecord gtCalRecord) {
+        this.gtCalRecord = gtCalRecord;
+    }
+    
 }
