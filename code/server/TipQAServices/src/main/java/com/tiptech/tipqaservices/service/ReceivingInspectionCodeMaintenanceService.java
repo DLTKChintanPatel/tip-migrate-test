@@ -1,4 +1,4 @@
-// LINT_TAG CFF294643D125C2F256C7D6110B3A093040DE7F14ED58DF266B28A5B11C1E94A
+// LINT_TAG 1B13EB4DB5CC6842A89FF31A04768F73F470960FC7F4EA1F856F87896969089E
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -442,7 +442,8 @@ public class ReceivingInspectionCodeMaintenanceService {
             }
         }
         else if(request.isIsCreating()){
-            riCriteria = riCriteriaDAO.getRiSpecificCrit(requestData.getCritCode(),requestData.getPartNumber(), requestData.getSupplier(), requestData.getPartRevision(), requestData.getCustomerNumber(), requestData.getSiteCode(), requestData.getManufacturer(), requestData.getPoNumber(), requestData.getPoLine(), requestData.getBusinessUnit());
+            riCriteria = riCriteriaDAO.getRiSpecificCrit(requestData.getCritCode(), null, null, null, null, null, null, null, null, requestData.getBusinessUnit());
+//            riCriteria = riCriteriaDAO.getRiSpecificCrit(requestData.getCritCode(),requestData.getPartNumber(), requestData.getSupplier(), requestData.getPartRevision(), requestData.getCustomerNumber(), requestData.getSiteCode(), requestData.getManufacturer(), requestData.getPoNumber(), requestData.getPoLine(), requestData.getBusinessUnit());
             if(!isNull(riCriteria)){
                 if(riCriteria.getRStatus().equals("A")){
                     request.setMessage("RI_SPEC_CRIT_EXIST");
