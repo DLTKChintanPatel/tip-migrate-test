@@ -1863,6 +1863,7 @@ public class GageAndToolService {
         } else {
             updateToolCriteria(gtMaster, req.getToolCriteria());
         }
+        gtCalRecordDAO.saveUpdateGtCalRecord(req.getGtCalRecord());
         
         return response;
     }
