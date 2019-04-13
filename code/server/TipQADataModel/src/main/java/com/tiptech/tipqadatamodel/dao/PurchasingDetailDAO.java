@@ -1,4 +1,4 @@
-// LINT_TAG 60996DBD2E75F4995F07BA554A2F6231C5EFA09D61AF74E0BB7EBAAFE4BFDD2B
+// LINT_TAG 1F86467E254FA65B210D2C3D4B430D6D7137448B27DA510BF0903C996A1C6D2B
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -41,6 +41,7 @@ import org.hibernate.Criteria;
 import org.hibernate.SQLQuery;
 import org.hibernate.Session;
 import org.hibernate.Transaction;
+import org.hibernate.criterion.Order;
 import org.hibernate.criterion.Restrictions;
 import org.hibernate.query.NativeQuery;
 import org.springframework.beans.BeanUtils;
@@ -835,7 +836,7 @@ public class PurchasingDetailDAO extends BaseDAO {
         cr.add(Restrictions.eq("releaseNum", request.getReleaseNumber()));
         cr.add(Restrictions.eq("poLine", request.getPoLine()));
         cr.add(Restrictions.eq("businessUnit", request.getBusinessUnit()));
-
+        cr.addOrder(Order.desc("revision"));
         List<RiPoLineItemAudit> qryResponse = cr.list();
 
         List<PurchasingDetailAuditTrailDTO> resultList = new ArrayList<>();
@@ -855,6 +856,7 @@ public class PurchasingDetailDAO extends BaseDAO {
         cr.add(Restrictions.eq("releaseNum", request.getReleaseNumber()));
         cr.add(Restrictions.eq("poLine", request.getPoLine()));
         cr.add(Restrictions.eq("businessUnit", request.getBusinessUnit()));
+        cr.addOrder(Order.desc("revision"));
         return (List<RiPoLineItemAudit>)cr.list();
     }
     

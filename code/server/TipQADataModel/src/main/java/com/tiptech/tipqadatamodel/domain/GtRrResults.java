@@ -1,4 +1,4 @@
-// LINT_TAG F8D49E309701E3F5A6A8589AF4892852BB93966C820FE650D352D547EBA674E4
+// LINT_TAG 1383615F413EBEC0E1AF97B22B0687E291CBAD3A8AE9F56E051078D357BFA05C
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
@@ -172,6 +172,40 @@ public class GtRrResults  extends DomainBase {
     }
 
 
+    public int getTestCount() {
+        int cnt = 0;
+        if(test1 != null) {
+            cnt++;
+        }
+        if(test2 != null) {
+            cnt++;
+        }
+        if(test3 != null) {
+            cnt++;
+        }
+        if(test4 != null) {
+            cnt++;
+        }
+        if(test5 != null) {
+            cnt++;
+        }
+        if(test6 != null) {
+            cnt++;
+        }
+        if(test7 != null) {
+            cnt++;
+        }
+        if(test8 != null) {
+            cnt++;
+        }
+        if(test9 != null) {
+            cnt++;
+        }
+        if(test10 != null) {
+            cnt++;
+        }
+        return cnt;
+    }
 
 
 }

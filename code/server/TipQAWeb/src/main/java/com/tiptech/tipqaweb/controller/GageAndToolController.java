@@ -1,4 +1,4 @@
-// LINT_TAG 83371F5B8C10AD927FBDC4DB6539F93D72DE172B529BCDCFFB580726E1C8531C
+// LINT_TAG 43CEF837B0D74130E7B12988F4A423A92F93172B01CE8DA6E8F403B895673DC5
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -54,6 +54,7 @@ import com.tiptech.tipqaservices.dto.GetGtToolUseResponseDTO;
 import com.tiptech.tipqaservices.dto.GtCalibStdToolSaveUpdateRequestDTO;
 import com.tiptech.tipqaservices.dto.GtPrevMaintSchedulingResponseDTO;
 import com.tiptech.tipqaservices.dto.GtProcCalibPmResultsRequestDTO;
+import com.tiptech.tipqaservices.dto.GtRRValuesDTO;
 import com.tiptech.tipqaservices.dto.GtUpdateCaliResultsRequestDTO;
 import com.tiptech.tipqaservices.dto.SaveGtIssuedToUpdateRequestDTO;
 import com.tiptech.tipqaservices.dto.SaveGtIssuedToUpdateResponseDTO;
@@ -517,6 +518,36 @@ public class GageAndToolController {
             response = new GtPrevMaintSchedulingResponseDTO();
             response.setMessage(e.getMessage());
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "gt/saveGtRRValues", method = RequestMethod.PUT)
+    public GtRRValuesDTO saveGtRRValues(@RequestBody GtRRValuesDTO request) {
+        GtRRValuesDTO response = null;
+        try {
+            if (request != null && request.validate()) {
+                response = gageAndToolService.saveGtRRValues(request);
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new GtRRValuesDTO();
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "gt/deleteGtRrRecord", method = RequestMethod.PUT)
+    public SuccessDTO deleteGtRrRecord(@RequestBody GageRRDetailsRequestDTO request) {
+        SuccessDTO response = null;
+        try {
+            if (request != null && request.validate()) {
+                response = gageAndToolService.deleteGtRrRecord(request);
+            }
+        } catch (Throwable e) {
+            logger.error(e.getMessage(), e);
+            response = new SuccessDTO();
+            response.setMessage(e.getMessage());
         }
         return response;
     }

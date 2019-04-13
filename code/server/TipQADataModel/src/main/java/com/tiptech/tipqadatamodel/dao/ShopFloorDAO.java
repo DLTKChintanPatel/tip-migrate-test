@@ -1,4 +1,4 @@
-// LINT_TAG 74AFFA92D72392CF13019CEAD5DF23126C6E599BAAAA51B6B9B25FC4F41F2E68
+// LINT_TAG 5CE1B722050774F73F0C0554A8558DCA7D7350159202B5A539C52825131BB754
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -870,7 +870,7 @@ public class ShopFloorDAO extends BaseDAO {
             dto.setPartBuyer( (String) item[35] );
             dto.setPartFamily( (String) item[36] );
             dto.setPriorityRating( (String) item[37] );
-            dto.setAttachmentGrp(( (BigDecimal) item[21] ).longValue() );
+            dto.setAttachmentGrp(( (BigDecimal) item[38] ).longValue() );
             response.add( dto );
         }
 

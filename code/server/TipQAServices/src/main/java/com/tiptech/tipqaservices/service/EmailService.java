@@ -1,4 +1,4 @@
-// LINT_TAG 377C982CF57A72D9B309EE566222D4D7F17C438681BFCB89639ECAC91DE5F9E
+// LINT_TAG EFD98440F0AE5F400719CE689889DA6D3ADB0E6D95FFD22FAEF6B0F98A6BDF3E
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -250,11 +250,11 @@ public class EmailService {
         emailRecord.setMessageType(msgType);
         
         if (msgText.length() > 255) {
-            emailRecord.setMessageText(msgText.substring(1, 255));
+            emailRecord.setMessageText(msgText.substring(0, 255));
             if (msgText.length() <= 510) {
-                emailRecord.setMessageText2(msgText.substring(256, msgText.length()));
+                emailRecord.setMessageText2(msgText.substring(255, msgText.length()));
             } else {
-                emailRecord.setMessageText2(msgText.substring(256, 490) + " [Message Too Large]");
+                emailRecord.setMessageText2(msgText.substring(255, 490) + " [Message Too Large]");
             }   
         } else {
             emailRecord.setMessageText(msgText);
