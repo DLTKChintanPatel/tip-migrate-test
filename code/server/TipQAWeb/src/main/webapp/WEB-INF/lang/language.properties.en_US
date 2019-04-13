@@ -9703,6 +9703,7 @@ RATE_MONTH = Rate Month
 RATE_YEAR = Rate Year
 BUS_TYPE = Bus Type
 ACTIVITY = Activity
+FIND_PERSONAL_ID = Find Personnel Id
 SUPPLIER_RATING_CATEGORY = Supplier Rating Category
 PURCHASING_ORDER_YEAR_TO_DATE_AMOUNT = Purchasing Order Year to Date Amount
 PAYMENT_YEAR_TO_DATE_AMOUNT = Payment Year to Date Amount
