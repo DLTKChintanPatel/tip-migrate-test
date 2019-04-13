@@ -1,4 +1,4 @@
-// LINT_TAG 6DC15F1BF40E5EE343CA0ED0E6729E889083CAB27D72FC7162EAC0C5F93B8C89
+// LINT_TAG A4BBD105D2CA343E1E6C8624CCC5B8A02C1051CE92807E9D9D33BE53774F0B2A
 'use strict';
 import $log from 'hlog';
 import GtResultController from '../gtResults.controller'
@@ -569,7 +569,7 @@ class GtProcessPmResultsController extends GtResultController {
                 "isReadOnly":        true,
                 "dataSourceName":    "currentPrevMaintRec",
                 "bindValue":         "locationCode",
-                "ngChangeEventName": "screenDataModified",
+                // "ngChangeEventName": "screenDataModified",
                 "ngClickEventName":  "openLocationFind",
                 // "showSearch":        false,
                 "isRequiredIconVisible":    false,

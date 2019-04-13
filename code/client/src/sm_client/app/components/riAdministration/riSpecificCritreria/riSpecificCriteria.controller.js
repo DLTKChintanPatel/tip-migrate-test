@@ -1,4 +1,4 @@
-// LINT_TAG 26B35727ECA5FE678315369071BD9B1362EC574227B62549DF975D6E53726FA0
+// LINT_TAG 38E1C1D266A01C6E54F52EDC9FFC0433D8FDFFA53F2A1335C84AE80F2A4AFF28
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -240,6 +240,7 @@ class RiSpecificCriteriaController extends ComponentController {
         this.domain.headerData.customerNumber = critRecord ? critRecord.customerNumber : "";
         this.domain.headerData.critStatus = critRecord ? critRecord.critStatus : "";
         this.domain.headerData.partRevision = critRecord ? critRecord.partRevision : "";
+        this.domain.headerData.supplier = critRecord ? critRecord.supplier : "";
     }
 
     mergeHeaderInfoToDataToBeSaved ( objToBeMerged, objToBeMergedWith ) {

@@ -1,4 +1,4 @@
-// LINT_TAG 62E43C1DF969E3147FE73F020AE0FBA447DB3A51F1F36BFDA4DEF520E21E3C6F
+// LINT_TAG E0AF334D57179A970AEDBE7B383ED654FDEFBB44E7E45CC8B5CCB5FE29400C1D
 'use strict';
 import $log from 'hlog';
 
@@ -195,11 +195,6 @@ class ncDiscrepancyService {
 
      getStandardDispoGridColumns(lang) {
         let columns = [
-            {
-                alignment: 'center',
-                dataField: 'factoryCode',
-                caption: lang.STANDARD_TEXT_CODE
-            },
             {
                 alignment: 'center',
                 dataField: 'shortDesc',

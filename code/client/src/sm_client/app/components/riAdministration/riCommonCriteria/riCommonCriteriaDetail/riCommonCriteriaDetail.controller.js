@@ -1,4 +1,4 @@
-// LINT_TAG 5BAD1BDC043854BFC36410C2A12D89BBA65EF6CE1B430FDEAC5CA168208104EC
+// LINT_TAG D375DA567C8AE6CF380DBB6F3872E26061FD20320EBF9B80AA9FC42B4FC6534E
 'use strict';
 import $log from 'hlog';
 import RiCommonCriteriaController from '../riCommonCriteria.controller';
@@ -174,11 +174,13 @@ class RiCommonCriteriaDetailController extends RiCommonCriteriaController {
             this.enableDisableMeasurmentReq();
             this.handleTolearenceTypeSelection();
             this.methodChanged();
-            if(!this.domain.selectedListRow.isInstTextRevised || this.domain.selectedListRow.isInstTextRevised == "F"){
-                this.loadInstructionMemoText();
-            }
-            else{
-                $("#instructionsMemo").html(this.domain.selectedListRow.instText);
+            if(!this.domain.recordCreationInProcess) {
+                if(!this.domain.selectedListRow.isInstTextRevised || this.domain.selectedListRow.isInstTextRevised == "F"){
+                    this.loadInstructionMemoText();
+                }
+                else{
+                    $("#instructionsMemo").html(this.domain.selectedListRow.instText);
+                }
             }
             // this.updateHeaderInfo(this.critRecord)
         }

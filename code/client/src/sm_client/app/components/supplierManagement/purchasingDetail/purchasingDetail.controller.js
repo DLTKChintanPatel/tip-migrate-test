@@ -1,8 +1,16 @@
-// LINT_TAG 86E06EB1259000FF03AE037320BAF62EC1BFAF00B2031B84B7615DAA97F561BA
+// LINT_TAG 6A0664A464BA0D02F2E96BC9147F094F9F1614E344F04867CB3A45CA499879BE
 'use strict';
 import $log from 'hlog';
 import SupplierManagementController from '../supplierManagement.controller';
-import { getGridInstance, getToolBarConfig, initGridStateStoring } from '../../grid/grid.controller';
+import GridController from '../../grid/grid.controller';
+import {
+    getGridInstance,
+    getToolBarConfig,
+    initGridStateStoring,
+    activatePivotGrid,
+    updatePivotGridConfig
+} from '../../grid/grid.controller';
+
 
 class PurchasingDetailController extends SupplierManagementController{
     constructor(purchasingDetailService, dataService, suppliermanagementdomain, $state, $stateParams, $q, $scope, $timeout) {
@@ -16,6 +24,11 @@ class PurchasingDetailController extends SupplierManagementController{
         this.pdService.vari = this.vari;
         this.$state = $state;
         
+        this.poAuditGridContainer = this.enums.PO_AUDIT_GRID_CONTAINER;
+        this.poAuditGenericName = this.enums.PO_AUDIT_GENERIC_NAME;
+        this.poAuditGridData = [];
+        this.poAuditGridConfig = this.getPoAuditGridConfig(this);
+
         this.currentShipmentIndex = 0;
         this.purchaseData = this.pdService.purchaseData;
 
@@ -401,21 +414,73 @@ class PurchasingDetailController extends SupplierManagementController{
     }
 
     displayAuditTrail() {
-        let params = {
-            businessUnit: this.pdService.currentPOLine.businessUnit,
-            poNumber: this.pdService.currentPOLine.poNumber,
-            releaseNumber: this.pdService.currentPOLine.releaseNumber,
-            poLine: this.pdService.currentPOLine.poLine
+        if (this.pdService.currentPOLine) {
+            let params = {
+                businessUnit: this.pdService.currentPOLine.businessUnit ? this.pdService.currentPOLine.businessUnit : this.userData.businessUnit,
+                poNumber: this.pdService.currentPOLine.poNumber,
+                releaseNumber: this.pdService.currentPOLine.releaseNumber,
+                poLine: this.pdService.currentPOLine.poLine
+            }
+            this.dataService.getPoAuditTrail(params).then(result => {
+                let data = result.data;
+                if (data.message) {
+                    this.warningMessage = this.getVariMessage(data.message);
+                    this.$state.go('error', { data: this.warningMessage });
+                }
+                else {
+                    this.poAuditGridData = data.auditTrail;
+                    getGridInstance(this.poAuditGridContainer).refresh();
+                    angular.element('#poAuditTrailModal').modal('show');
+                }
+            });
         }
-        this.dataService.getPoAuditTrail(params).then(data => {
-            if (data.message) {
-                this.warningMessage = data.message;
-                this.$state.go('error', { data: this.warningMessage });     
+    }
+
+    
+    getPoAuditGridConfig(self) {
+        //Load default config from Grid Component
+        let gridConfig = new GridController().getGridDefaultConfig();
+        gridConfig.columns = self.pdService.getPoAuditTrailListGridColumns(self.vari[0]);
+        gridConfig.columnAutoWidth = true;
+        gridConfig.wordWrapEnabled = true;
+        gridConfig.allowColumnReordering = true;
+        gridConfig.export = {
+            enabled: false
+        };
+        gridConfig.grouping = {
+            "autoExpandAll": false
+        };
+        gridConfig.groupPanel = {
+            "visible": false
+        };
+        gridConfig.scrolling = {
+            mode: 'infinite'
+        }
+        gridConfig.height = 250;
+        gridConfig.width = "100%";
+        gridConfig.bindingOptions = {
+            dataSource: 'vm.results',
+        };
+        let superOnContentReady = gridConfig.onContentReady;
+        gridConfig.onContentReady = (e) => {
+            $log.info('onContentReady');
+            superOnContentReady(e);
+            let dataGrid = getGridInstance(this.poAuditGridContainer);
+            let selectedRows = dataGrid.getSelectedRowsData();
+            if(!selectedRows || selectedRows.length == 0) {
+                dataGrid.selectRows(this.poAuditGridData[0], false);
             }
-            else {
-                //Display a modal form from result data
-            }
-        });
+        }
+        gridConfig.stateStoring = initGridStateStoring( this, this.poAuditGridContainer, this.poAuditGenericName );
+        gridConfig.onToolbarPreparing = (e) => getToolBarConfig(
+            e, 
+            this, 
+            this.poAuditGridContainer, 
+            this.poAuditGenericName, 
+            this.gridConfigList, 
+            this.vari[0]);
+
+        return gridConfig;
     }
 
 }

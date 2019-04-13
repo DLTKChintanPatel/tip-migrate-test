@@ -1,4 +1,4 @@
-// LINT_TAG C940F2B16BA2306DE555515502BBB2ED84AE5C2EB3A68ABEBAF032D120C8B3F8
+// LINT_TAG EB788D0BBA57F5A4DECF1223BCA2402FB8063F7EE1ECC8197B3DFB44C0ED8E5
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -259,15 +259,20 @@ class GtProcessController extends ComponentController {
         else {
             if (this.domain.recordEdited) {
                 let gtProcessParams = {};
-                gtProcessParams.isNew = this.domain.newRecord;
+                gtProcessParams.businessUnit = this.domain.gtSelectRow.businessUnit;
                 gtProcessParams.gtCalRecord = this.domain.gtProcessIdent;
+                gtProcessParams.assetNumber =  this.assetNumber;
                 this.dataService.saveUpdateGtProcess(gtProcessParams).then(data => {
                     data = data.data;
                     if (data.message) {
                         this.warningMessage = this.getVariMessage(data.message);
                         angular.element('#gtWarn').modal('show');
                     } else {
-                        this.domain.toolCriteria = data.data.toolCriteria;
+                        if(data.toolCriteria){
+                            this.domain.toolCriteria = data.toolCriteria;
+                        }else if(data.gtCalRecord){
+                            this.domain.gtCalRecord = data.gtCalRecord;
+                        }
                         this.domain.recordEdited = false;
                     }
                 });

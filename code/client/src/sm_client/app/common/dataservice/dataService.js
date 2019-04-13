@@ -1,4 +1,4 @@
-// LINT_TAG DB79491CC530889F42E8A7C010620516CB08C0567CDB510B133030C353700C9C
+// LINT_TAG 2A098DF6BD3E715419EF8A70F6DD7155EFBD33629A5BE7A133976E315DF76B0D
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -7068,6 +7068,14 @@ class DataService {
 
     getGageRrDetailsResults(params){
         return this.doPut('gt/getGageRrDetailsResults', params);
+    }
+
+    saveGtRrValues(params) {
+        return this.doPut('gt/saveGtRRValues', params);
+    }
+
+    deleteGtRrRecord(params) {
+        return this.doPut('gt/deleteGtRrRecord', params);
     }
 
     getRiRecordAuditList(params) {
