@@ -1,4 +1,4 @@
-// LINT_TAG 773604867D9585D1F0BBFC2FEA0E76DE88F32D2CBE3A04D2BAE91936B8625B13
+// LINT_TAG EC7884D1EA99F50E7D961605B2B84CB7EBB96784F05BB48C104FEF9D5EF4B207
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -52,6 +52,7 @@ import com.tiptech.tipqadatamodel.domain.GtPreventMaintenance;
 import com.tiptech.tipqadatamodel.domain.GtNumResult;
 import com.tiptech.tipqadatamodel.domain.GtResultToolUsage;
 import com.tiptech.tipqadatamodel.domain.GtRrDetail;
+import com.tiptech.tipqadatamodel.domain.GtRrHeader;
 import com.tiptech.tipqadatamodel.domain.GtRrResults;
 import com.tiptech.tipqadatamodel.domain.GtStatus;
 import com.tiptech.tipqadatamodel.domain.GtToolUse;
@@ -59,8 +60,10 @@ import com.tiptech.tipqadatamodel.domain.GtTransUse;
 import com.tiptech.tipqadatamodel.domain.GtType;
 import com.tiptech.tipqadatamodel.domain.GtVendUse;
 import com.tiptech.tipqadatamodel.domain.Nonconform;
+import com.tiptech.tipqadatamodel.domain.ZNextId;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
+import com.tiptech.tipqadatamodel.dto.GageRRAnalysisObj;
 import com.tiptech.tipqadatamodel.dto.GageRRAnalysisQueryResonseDTO;
 import com.tiptech.tipqadatamodel.dto.GtAllowPairDTO;
 import com.tiptech.tipqadatamodel.dto.GtCalCriteriaSpecificCalibrationRequestDTO;
@@ -112,6 +115,7 @@ import com.tiptech.tipqaservices.dto.GtIntervalResultResponseListDTO;
 import com.tiptech.tipqaservices.dto.GtMasterResponseDTO;
 import com.tiptech.tipqaservices.dto.GtPrevMaintSchedulingResponseDTO;
 import com.tiptech.tipqaservices.dto.GtProcCalibPmResultsRequestDTO;
+import com.tiptech.tipqaservices.dto.GtRRValuesDTO;
 import com.tiptech.tipqaservices.dto.GtStockRoomListResponse;
 import com.tiptech.tipqaservices.dto.GtTransactionInByEmployeeResponseDTO;
 import com.tiptech.tipqaservices.dto.GtTypeGetRequestDTO;
@@ -133,7 +137,10 @@ import com.tiptech.tipqaservices.enums.ValidationType;
 import com.tiptech.tipqaservices.util.ResultAndMessage;
 import com.tiptech.tipqaservices.util.DebugUtility;
 import com.tiptech.tipqaservices.util.NextDateInRange;
+import java.lang.reflect.Method;
 import java.math.BigDecimal;
+import java.math.MathContext;
+import java.math.RoundingMode;
 import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.Date;
@@ -166,6 +173,14 @@ public class GageAndToolService {
 
     final static Logger logger = LogManager.getLogger(GageAndToolService.class);
     long displayNum = 1;
+    
+    final static BigDecimal[] D4 = new BigDecimal[]{ null, null, new BigDecimal("3.268"), new BigDecimal("2.574"), new BigDecimal("2.282"), new BigDecimal("2.114") };
+    final static BigDecimal[] A2 = new BigDecimal[]{ null, null, new BigDecimal("1.88"), new BigDecimal("1.023"), new BigDecimal("0.729"), new BigDecimal("0.577") };
+    final static BigDecimal[] D2 = new BigDecimal[]{ null, null, new BigDecimal("1.410"), new BigDecimal("1.910"), new BigDecimal("2.240"), new BigDecimal("2.480"), new BigDecimal("2.670"), new BigDecimal("2.830"), new BigDecimal("2.960"), new BigDecimal("3.080"), new BigDecimal("3.180") };
+    final static BigDecimal[] D2EV = new BigDecimal[]{ null, null, new BigDecimal("1.128"), new BigDecimal("1.693") };
+
+    final static BigDecimal Five15 = new BigDecimal("5.15");
+    final static BigDecimal CENT = new BigDecimal(100);
     
     @Autowired
     private SupplierDAO supplierDAO;
@@ -1837,7 +1852,6 @@ public class GageAndToolService {
                 long instMtsn = memoService.saveMemoHtml("GT", request.getBusinessUnit(), request.getGtCalRecordDTO().getRemarkText(), request.getGtCalRecordDTO().getCalRecMtsn());
                 gtCalRecordFromReq.setCalRecordMtsn(instMtsn);
             }
-//            this.handleClibrationDates(gtCalRecordFromReq, gtMaster, gtType, request);
             Date today = dateUtils.getCurrentDBDate();
             gtCalRecordFromReq.setWhoModified(userInfo.getLoginId());
             gtCalRecordFromReq.setDateModified(today);
@@ -1858,7 +1872,8 @@ public class GageAndToolService {
                 }
                 gtCalRecordFromReq.setCalComplete("T");
                 gtCalRecordFromReq.setCompleteDate(today);
-                gtMaster.setCalStatus("C");
+                gtCalRecordFromReq.setEndLoginid(userInfo.getLoginId());
+                
                 gtMaster.setEscCalibLoginid("");
                 gtMaster.setPassFail(gtCalRecordFromReq.getCalPassFail());
                 
@@ -1901,19 +1916,23 @@ public class GageAndToolService {
     //                    gtCalRecordFromReq.setNextCalDate(null);
     //                    gtMaster.setCalDueDate(null);
     //                }
-                    if(request.isIsCompleting() || isLocationUpdated){
-                        if(gtMaster.getToolNumRev() != null){
-                            gtMaster.setToolNumRev(gtMaster.getToolNumRev() + 1);
-                        }
-                        if(gtMaster.getTotalNumUses() != null){
-                            gtMaster.setTotalNumUses(gtMaster.getTotalNumUses() + 1);
-                        }
-                        gtMaster.setCalUses(gtMaster.getCalUses() != null? gtMaster.getCalUses() + 1 : null);
-                        gtMasterDAO.saveOrUpdateGtMaster(gtMaster, false);
-                    }
+
+                    // DDD: Saw int he database trace hence inplemented following
+                    gtMaster.setToolNumRev(gtMaster.getToolNumRev() != null? gtMaster.getToolNumRev() + 1 : 1);
+                    gtMaster.setTotalNumUses(gtMaster.getTotalNumUses() != null? gtMaster.getTotalNumUses() + 1 : 1);
+                    gtMaster.setCalUses(gtMaster.getCalUses() != null? gtMaster.getCalUses() + 1 : 1);
+                    
+                    gtMaster.setCalStatus("C");
+                    gtMasterDAO.saveOrUpdateGtMaster(gtMaster, false);
                 }
                 else{
                     this.handlePMCompletion(gtCalRecordFromReq, gtMaster, request.getGtCalRecordDTO().getGtsn(), request.getGtCalRecordDTO().getToolNum(), today, gtType);
+                }
+            }
+            else{
+                if(isLocationUpdated){
+                    gtMaster.setToolNumRev(gtMaster.getToolNumRev() != null? gtMaster.getToolNumRev() + 1 : 1);
+                    gtMasterDAO.saveOrUpdateGtMaster(gtMaster, false);
                 }
             }
             
@@ -1939,7 +1958,7 @@ public class GageAndToolService {
         }
         else{
             response =  new GtProcCalibResultsResponseDTO();
-            response.setMessage("NO_CHANGES_MADE");
+//            response.setMessage("NO_CHANGES_MADE");
         }
         
         return response;  
@@ -2009,9 +2028,11 @@ public class GageAndToolService {
     
     private String validateSupplierByGtParams(String supplier, GtType gtType, String businessUnit){
         String errorString = "";
-        GVendor aRecord = supplierDAO.getSupplier(supplier, businessUnit, userService.getParentBusinessUnit(businessUnit));
-        if("F".equals(aRecord.getToolMfgOnly()) && "T".equals(gtType.getToolMfgOnly())){
-            errorString = "ENTER_VALID_SUPPLIER_THAT_IS_LIMITED_TO_TOOL_MFG";
+        if(!isNullorEmpty(supplier)){
+            GVendor aRecord = supplierDAO.getSupplier(supplier, businessUnit, userService.getParentBusinessUnit(businessUnit));
+            if("F".equals(aRecord.getToolMfgOnly()) && "T".equals(gtType.getToolMfgOnly())){
+                errorString = "ENTER_VALID_SUPPLIER_THAT_IS_LIMITED_TO_TOOL_MFG";
+            }
         }
         return errorString;
     }
@@ -2123,7 +2144,8 @@ public class GageAndToolService {
             gtMasterUsage.setGtMasterUsagePk(0);
             gtMasterUsage.setGtUsageSn(0);
             gtMasterUsage.setModule("GT");
-            gtMasterUsage.setModuleSn(0);
+            gtMasterUsage.setModuleSn(gtsn);
+            gtMasterDAO.saveOrUpdateGtMasterUsage(gtMasterUsage);
         }
         
     }
@@ -2152,17 +2174,15 @@ public class GageAndToolService {
             gtPreventMaintenanceDAO.saveOrUpdateGtPreventMaint(record, false);
         }
 
-        if(gtMaster.getToolNumRev() != null){
-            gtMaster.setToolNumRev(gtMaster.getToolNumRev() + 1);
-        }
-        if(gtMaster.getTotalNumUses() != null){
-            gtMaster.setTotalNumUses(gtMaster.getTotalNumUses() + 1);
-        }
-        if(!isCalUsesZero){
-            gtMaster.setCalUses(gtMaster.getCalUses() != null? gtMaster.getCalUses() + 1 : null);
-        }
-        gtMasterDAO.saveOrUpdateGtMaster(gtMaster, false);
 
+        gtMaster.setToolNumRev(gtMaster.getToolNumRev() != null? gtMaster.getToolNumRev() + 1 : 1);
+        gtMaster.setTotalNumUses(gtMaster.getTotalNumUses() != null? gtMaster.getTotalNumUses() + 1 : 1);
+        if(!isCalUsesZero){
+            gtMaster.setCalUses(gtMaster.getCalUses() != null? gtMaster.getCalUses() + 1 : 1);
+        }
+        gtCalRecordFromReq.setPmComplete("T");
+        gtMaster.setPmStatus("C");
+        gtMasterDAO.saveOrUpdateGtMaster(gtMaster, false);
     }
     
     private void calculateNextPmDueDateWhenCompleting(GtPreventMaintenance gtPreventMaintenance, GtType gtType, Date today){
@@ -2172,9 +2192,9 @@ public class GageAndToolService {
             if("T".equals(gtType.getCalDueConfig())){
                 baseDate = today;
             }
-//            else if("C".equals(gtType.getCalDueConfig())){
-//                baseDate = gtPreventMaintenance.getCalDueDate();
-//            }
+            else if("C".equals(gtType.getCalDueConfig())){
+                baseDate = gtPreventMaintenance.getPmDueDate(); // DDD: As per discussion with NJP use PM_DUE_DATE
+            }
             else if("D".equals(gtType.getCalDueConfig())){
                 baseDate = gtPreventMaintenance.getCompleteDate();
             }
@@ -2212,9 +2232,16 @@ public class GageAndToolService {
         if(req.isIsInit()){
             generateGtCalRecord(gtMaster, req.getProcessInit());
         } else {
-            updateToolCriteria(gtMaster, req.getToolCriteria());
+            if(!isNull(req.getToolCriteria())){
+                updateToolCriteria(gtMaster, req.getToolCriteria());
+            }         
         }
-        
+        if(!isNull(req.getGtCalRecord())){
+            gtCalRecordDAO.saveUpdateGtCalRecord(req.getGtCalRecord());
+            GtCalRecord gtCalRecord = gtCalRecordDAO.getGtCalRecord(req.getBusinessUnit(), req.getGtCalRecord().getGtsn());
+            response.setGtCalRecord(gtCalRecord);
+        }
+
         return response;
     }
     
@@ -2610,5 +2637,644 @@ public class GageAndToolService {
         }
         List<GtCriteriaDTO> cleanList = new ArrayList( criteriaMap.values() );
         return cleanList;
+    }
+    
+    private int processRrResults(List<GtRrResults> rrList, String busUnit, long gtrrsn, long session) throws Exception {
+        MathContext mc = new MathContext(13, RoundingMode.HALF_UP);
+
+        int totalTest = 0;
+        Class<?> rclass = GtRrResults.class;
+        int trial = 0;
+        for(GtRrResults r : rrList) {
+
+            trial++;
+            int cnt = 0;
+            BigDecimal total = BigDecimal.ZERO;
+
+            try {
+                for(int i = 1; i <= 10; i++) {
+                    String name = "getTest" + i;
+                    Method gmeth = rclass.getDeclaredMethod(name);
+                    gmeth.setAccessible(true);
+
+                    BigDecimal val = (BigDecimal)gmeth.invoke(r);
+                    if(val != null) {
+                        cnt++;
+                        total = total.add(val);
+                    }
+                }
+            } catch (Exception e) {
+                logger.error(e);
+                throw (e);
+            }
+
+            if(cnt > 0) {
+                BigDecimal temp = total.divide(new BigDecimal(cnt), mc);
+                BigDecimal avg = temp.setScale(6, RoundingMode.HALF_UP);
+                r.setXbar(avg);
+            } else {
+                r.setXbar(null);
+            }
+
+            totalTest += cnt;
+
+            r.setGtrrsn(gtrrsn);
+            r.setSessionSn(session);
+            r.setBusinessUnit(busUnit);
+            r.setTrialNumber(trial);
+        }
+
+        return totalTest;
+    }
+
+    private void processRrDetail(GtRrDetail det, List<GtRrResults> rrList) throws Exception {
+        MathContext mc = new MathContext(13, RoundingMode.HALF_UP);
+
+        Class<?> rclass = GtRrResults.class;
+        Class<?> dclass = GtRrDetail.class;
+
+        int[] cnt = new int[] {0, 0, 0, 0, 0, 0, 0, 0, 0, 0};
+        BigDecimal[] tot = new BigDecimal[] {BigDecimal.ZERO, BigDecimal.ZERO, BigDecimal.ZERO, BigDecimal.ZERO, BigDecimal.ZERO, BigDecimal.ZERO, BigDecimal.ZERO, BigDecimal.ZERO, BigDecimal.ZERO, BigDecimal.ZERO};
+        BigDecimal[] max = new BigDecimal[10];
+        BigDecimal[] min = new BigDecimal[10];
+        int idx;
+        BigDecimal val;
+        BigDecimal detmax = null;
+        BigDecimal detmin = null;
+
+        if(rrList != null && !rrList.isEmpty()) {
+
+            for(int i = 0; i < rrList.size(); i++) {
+                GtRrResults r = rrList.get(i);
+
+                for(int y = 1; y <= 10; y++) {
+                    val = null;
+                    try {
+                        String name = "getTest" + y;
+                        Method gmeth = rclass.getDeclaredMethod(name);
+                        gmeth.setAccessible(true);
+
+                        val = (BigDecimal)gmeth.invoke(r);
+                    } catch (Exception e) {
+                        logger.error(e.getMessage(), e);
+                        throw (e);
+                    }
+                    idx = y - 1;
+                    if(val != null) {
+                        cnt[idx]++;
+                        tot[idx] = tot[idx].add(val);
+                        if(max[idx] == null || max[idx].compareTo(val) < 0) {
+                            max[idx] = val;
+                        }
+                        if(detmax == null || detmax.compareTo(val) < 0) {
+                            detmax = val;
+                        }
+                        if(min[idx] == null || min[idx].compareTo(val) > 0) {
+                            min[idx] = val;
+                        }
+                        if(detmin == null || detmin.compareTo(val) > 0) {
+                            detmin = val;
+                        }
+                    }
+                }
+            } // end of data gathering          
+        }
+        int ccnt = 0;
+        BigDecimal ctot = BigDecimal.ZERO;
+        BigDecimal rtot = BigDecimal.ZERO;
+        BigDecimal temp;
+        BigDecimal avg;
+        String name;
+
+        for(int y = 1; y <= 10; y++) {
+            try {
+                idx = y - 1;
+                name = "setAvg" + y;
+                Method setAvgMth = dclass.getMethod(name, BigDecimal.class);
+                setAvgMth.setAccessible(true);
+                name = "setRange" + y;
+                Method setRangeMth = dclass.getMethod(name, BigDecimal.class);
+                setRangeMth.setAccessible(true);
+                if(cnt[idx] > 0) {
+                    ccnt++;
+                    temp = tot[idx].divide(new BigDecimal(cnt[idx]), mc);
+                    avg = temp.setScale(6, RoundingMode.HALF_UP);
+                    ctot = ctot.add(avg);
+                    setAvgMth.invoke(det, avg);
+                    temp = max[idx].subtract(min[idx]);
+                    avg = temp.setScale(6, RoundingMode.HALF_UP);
+                    rtot = rtot.add(avg);
+                    setRangeMth.invoke(det, avg);
+                } else {
+                    avg = null;
+                    setAvgMth.invoke(det, avg);
+                    setRangeMth.invoke(det, avg);
+                }
+
+            } catch (Exception e) {
+                logger.error(e.getMessage(), e);
+                throw (e);
+            }
+        }
+
+        if(ccnt > 0) {
+            temp = ctot.divide(new BigDecimal(ccnt), mc);
+            avg = temp.setScale(6, RoundingMode.HALF_UP);
+            det.setXbar(avg);
+
+            temp = rtot.divide(new BigDecimal(ccnt), mc);
+            avg = temp.setScale(6, RoundingMode.HALF_UP);
+            det.setRbar(avg);
+
+            det.setMaxTest(detmax);
+            det.setMinTest(detmin);
+        } else {
+            det.setXbar(null);
+            det.setRbar(null);
+            det.setMaxTest(null);
+            det.setMinTest(null);
+        }
+    }
+
+    private BigDecimal rrAverage(BigDecimal one, BigDecimal two, BigDecimal three) {
+        MathContext mc = new MathContext(13, RoundingMode.HALF_UP);
+        int cnt = 0;
+        BigDecimal tot = BigDecimal.ZERO;
+        if(one != null) {
+            cnt++;
+            tot = tot.add(one, mc);
+        }
+        if(two != null) {
+            cnt++;
+            tot = tot.add(two, mc);
+        }
+        if(three != null) {
+            cnt++;
+            tot = tot.add(three, mc);
+        }
+
+        if(cnt > 0) {
+            return tot.divide(new BigDecimal(cnt), mc).setScale(6, RoundingMode.HALF_UP);
+        }
+        return null;
+    }
+
+    @Transactional
+    public GtRRValuesDTO saveGtRRValues(GtRRValuesDTO req) throws Exception {
+        GtRRValuesDTO response = new GtRRValuesDTO();
+
+        MathContext mc = new MathContext(13, RoundingMode.HALF_UP);
+
+        GageRRAnalysisObj inbh = req.getHeader();
+
+        Session session = sessionFactory.getCurrentSession();
+
+        boolean headerOnly = false;
+        boolean newRecord = false;
+
+        if(req.getDetails() == null) {
+            headerOnly = true;
+        }
+
+        boolean recompTolerance = false;
+
+        GtRrHeader head = null;
+        if(inbh.getGtRrHeaderPk() > 0) {
+            //update existing header
+            head = gtRrHeaderDAO.getGtRrHeader(session, inbh.getGtRrHeaderPk());
+
+            if(head.getTolerancePlus() != null && inbh.getTolerancePlus() != null) {
+                if(head.getTolerancePlus().compareTo(inbh.getTolerancePlus()) != 0) {
+                    recompTolerance = true;
+                } else {
+                    recompTolerance = false;
+                }
+            } else if(inbh.getTolerancePlus() != null) {
+                recompTolerance = true;
+            } else if(head.getTolerancePlus() != null) {
+                recompTolerance = true;
+            } else {
+                recompTolerance = false;
+            }
+
+            if(!recompTolerance) {
+                if(head.getToleranceMinus() != null && inbh.getToleranceMinus() != null) {
+                    if(head.getToleranceMinus().compareTo(inbh.getToleranceMinus()) != 0) {
+                        recompTolerance = true;
+                    } else {
+                        recompTolerance = false;
+                    }
+                } else if(inbh.getToleranceMinus() != null) {
+                    recompTolerance = true;
+                } else if(head.getToleranceMinus() != null) {
+                    recompTolerance = true;
+                } else {
+                    recompTolerance = false;
+                }
+            }
+
+            copyProperties(inbh, head);
+
+            if(headerOnly) {
+                BigDecimal tp = head.getTolerancePlus();
+                BigDecimal tm = head.getToleranceMinus();
+                BigDecimal tptm;
+                if(tp != null && tm != null) {
+                    tptm = tp.add(tm, mc).setScale(6, RoundingMode.HALF_UP);
+                } else if(tp != null) {
+                    tptm = tp.setScale(6, RoundingMode.HALF_UP);
+                } else if(tm != null) {
+                    tptm = tm.setScale(6, RoundingMode.HALF_UP);
+                } else {
+                    tptm = null;
+                }
+
+                BigDecimal rrpercenttol = null;
+                if(head.getRr() != null && tptm != null && (tptm.compareTo(BigDecimal.ZERO) != 0)) {
+                    rrpercenttol = (head.getRr().divide(tptm, mc)).multiply(CENT, mc).setScale(6, RoundingMode.HALF_UP);
+                }
+                head.setRrpercenttol(rrpercenttol);
+
+                BigDecimal partvartol = null;
+                if(head.getPartPv() != null && tptm != null && (tptm.compareTo(BigDecimal.ZERO) != 0)) {
+                    partvartol = (head.getPartPv().divide(tptm, mc)).multiply(CENT, mc).setScale(6, RoundingMode.HALF_UP);
+                }
+                head.setPartvartol(partvartol);
+
+                BigDecimal eqptol = null;
+                if(head.getRepEv() != null && tptm != null && (tptm.compareTo(BigDecimal.ZERO) != 0)) {
+                    eqptol = (head.getRepEv().divide(tptm, mc)).multiply(CENT, mc).setScale(6, RoundingMode.HALF_UP);
+                }
+                head.setEqptol(eqptol);
+
+                BigDecimal apprtol = null;
+                if(head.getRepAv() != null && tptm != null && (tptm.compareTo(BigDecimal.ZERO) != 0)) {
+                    apprtol = (head.getRepAv().divide(tptm, mc)).multiply(CENT, mc).setScale(6, RoundingMode.HALF_UP);
+                }
+                head.setApprtol(apprtol);
+            }
+
+        } else {
+            //new record set
+            newRecord = true;
+            head = new GtRrHeader();
+            copyProperties(inbh, head);
+
+            ZNextId ni = gtRrHeaderDAO.getNext("GT_RR_HEADER", head.getBusinessUnit(), "GTRRSN");
+            head.setGtrrsn(ni.getNextId());
+        }
+
+        if(headerOnly) {
+            head.setWhoModified(userInfo.getLoginId());
+            head.setDateModified(utilDAO.getDBCurrentDate(session));
+            session.saveOrUpdate(head);
+
+            copyProperties(head, inbh);
+            response.setHeader(inbh);
+
+            return response;
+        }
+
+        // we have details, do the computations
+        GtRrDetail det1 = new GtRrDetail();
+        GtRrDetail det2 = new GtRrDetail();
+        GtRrDetail det3 = new GtRrDetail();
+        GtRrDetail det = null;
+
+        List<GtRrResults> t1 = null;
+        List<GtRrResults> t2 = null;
+        List<GtRrResults> t3 = null;
+
+        for(GtRrDetailsResultsDTO detail : req.getDetails()) {
+
+            switch((int)detail.getSessionSn()) {
+                case 1:
+                    det = det1;
+                    t1 = detail.getTrial();
+                    break;
+                case 2:
+                    det = det2;
+                    t2 = detail.getTrial();
+                    break;
+                case 3:
+                    det = det3;
+                    t3 = detail.getTrial();
+                    break;
+                default:
+                    logger.error("unknown index: " + detail.getSessionSn());
+                    det = null;
+                    break;
+            }
+            if(det != null) {
+                copyProperties(detail, det);
+                if(newRecord) {
+                    det.setGtrrsn(head.getGtrrsn());
+                }
+            }
+        }
+
+        int sessionOneTotalTest = 0;
+
+        if(t1 != null) {
+            sessionOneTotalTest = processRrResults(t1, head.getBusinessUnit(), head.getGtrrsn(), 1);
+        }
+        if(t2 != null) {
+            processRrResults(t2, head.getBusinessUnit(), head.getGtrrsn(), 2);
+        }
+        if(t3 != null) {
+            processRrResults(t3, head.getBusinessUnit(), head.getGtrrsn(), 3);
+        }
+
+        processRrDetail(det1, t1);
+        processRrDetail(det2, t2);
+        processRrDetail(det3, t3);
+
+        BigDecimal tp = head.getTolerancePlus();
+        BigDecimal tm = head.getToleranceMinus();
+        BigDecimal tptm;
+        if(tp != null && tm != null) {
+            tptm = tp.add(tm, mc).setScale(6, RoundingMode.HALF_UP);
+        } else if(tp != null) {
+            tptm = tp.setScale(6, RoundingMode.HALF_UP);
+        } else if(tm != null) {
+            tptm = tm.setScale(6, RoundingMode.HALF_UP);
+        } else {
+            tptm = null;
+        }
+
+        BigDecimal[] xbarP = new BigDecimal[10];
+        xbarP[0] = rrAverage(det1.getAvg1(), det2.getAvg1(), det3.getAvg1());
+        xbarP[1] = rrAverage(det1.getAvg2(), det2.getAvg2(), det3.getAvg2());
+        xbarP[2] = rrAverage(det1.getAvg3(), det2.getAvg3(), det3.getAvg3());
+        xbarP[3] = rrAverage(det1.getAvg4(), det2.getAvg4(), det3.getAvg4());
+        xbarP[4] = rrAverage(det1.getAvg5(), det2.getAvg5(), det3.getAvg5());
+        xbarP[5] = rrAverage(det1.getAvg6(), det2.getAvg6(), det3.getAvg6());
+        xbarP[6] = rrAverage(det1.getAvg7(), det2.getAvg7(), det3.getAvg7());
+        xbarP[7] = rrAverage(det1.getAvg8(), det2.getAvg8(), det3.getAvg8());
+        xbarP[8] = rrAverage(det1.getAvg9(), det2.getAvg9(), det3.getAvg9());
+        xbarP[9] = rrAverage(det1.getAvg10(), det2.getAvg10(), det3.getAvg10());
+        
+        BigDecimal maxAvg = null;
+        BigDecimal minAvg = null;
+        int xbarPcnt = 0;
+        BigDecimal xbarPtot = BigDecimal.ZERO;
+        for(int i = 0; i < 10; i++) {
+            if(xbarP[i] != null) {
+                xbarPcnt++;
+                xbarPtot = xbarPtot.add(xbarP[i]);
+                if(maxAvg == null || xbarP[i].compareTo(maxAvg) > 0) {
+                    maxAvg = xbarP[i];
+                }
+                if(minAvg == null || xbarP[i].compareTo(minAvg) < 0) {
+                    minAvg = xbarP[i];
+                }
+            }
+        }
+        
+        BigDecimal xbarbar = null;
+        if(xbarPcnt > 0) {
+            xbarbar = xbarPtot.divide(new BigDecimal(xbarPcnt),mc).setScale(6, RoundingMode.HALF_UP);
+        }
+        head.setXbarbar(xbarbar);
+        
+        BigDecimal rp = null;
+        if(maxAvg != null) {
+            rp = maxAvg.subtract(minAvg, mc).setScale(6, RoundingMode.HALF_UP);
+        }
+        head.setRp(rp);
+
+        BigDecimal rbarbar = rrAverage(det1.getRbar(), det2.getRbar(), det3.getRbar());
+        head.setRbarbar(rbarbar);
+
+        int detCnt = 0;
+        BigDecimal maxXbar = null;
+        BigDecimal minXbar = null;
+
+        BigDecimal xBar = det1.getXbar();
+        if(xBar != null) {
+            detCnt++;
+            if(maxXbar == null || xBar.compareTo(maxXbar) > 0) {
+                maxXbar = xBar;
+            }
+            if(minXbar == null || xBar.compareTo(minXbar) < 0) {
+                minXbar = xBar;
+            }
+        }
+        xBar = det2.getXbar();
+        if(xBar != null) {
+            detCnt++;
+            if(maxXbar == null || xBar.compareTo(maxXbar) > 0) {
+                maxXbar = xBar;
+            }
+            if(minXbar == null || xBar.compareTo(minXbar) < 0) {
+                minXbar = xBar;
+            }
+        }
+        xBar = det3.getXbar();
+        if(xBar != null) {
+            detCnt++;
+            if(maxXbar == null || xBar.compareTo(maxXbar) > 0) {
+                maxXbar = xBar;
+            }
+            if(minXbar == null || xBar.compareTo(minXbar) < 0) {
+                minXbar = xBar;
+            }
+        }
+        BigDecimal xdiff = null;
+        if(maxXbar != null) {
+            xdiff = maxXbar.subtract(minXbar, mc).setScale(6, RoundingMode.HALF_UP);
+        }
+        head.setXdiff(xdiff);
+
+        BigDecimal d2up = D2[detCnt];
+        BigDecimal av1 = null;
+        if(xdiff != null && d2up != null) {
+            av1 = (xdiff.multiply(Five15).divide(d2up, mc)).pow(2, mc).setScale(6, RoundingMode.HALF_UP);
+        }
+
+        BigDecimal rlcl = null;
+        BigDecimal rucl = null;
+        BigDecimal xlcl = null;
+        BigDecimal xucl = null;
+        BigDecimal repEv = null;
+
+        BigDecimal d4up = D4[detCnt];
+
+        if(rbarbar != null) {
+            BigDecimal d2evup = D2EV[detCnt];
+            if(d2evup != null && d2evup.compareTo(BigDecimal.ZERO) != 0) {
+                repEv = rbarbar.multiply(Five15).divide(d2evup, mc).setScale(6, RoundingMode.HALF_UP);
+            }
+            if(d4up != null) {
+                if(rbarbar.compareTo(BigDecimal.ZERO) > 0) {
+                    rlcl = BigDecimal.ZERO;
+                    rucl = rbarbar.multiply(d4up, mc).setScale(6, RoundingMode.HALF_UP);
+                } else {
+                    rlcl = rbarbar.multiply(d4up, mc).setScale(6, RoundingMode.HALF_UP);
+                    rucl = BigDecimal.ZERO;
+                }
+            }
+        }
+        BigDecimal a2up = A2[detCnt];
+        if(xbarbar != null && rbarbar != null && a2up != null) {
+            BigDecimal temp = rbarbar.multiply(a2up, mc);
+            xlcl = xbarbar.subtract(temp, mc).setScale(6, RoundingMode.HALF_UP);
+            xucl = xbarbar.add(temp, mc).setScale(6, RoundingMode.HALF_UP);
+        }
+
+        head.setRlcl(rlcl);
+        head.setRucl(rucl);
+        head.setXlcl(xlcl);
+        head.setXucl(xucl);
+        head.setRepEv(repEv);
+
+        BigDecimal av2 = null;
+        if(repEv != null && sessionOneTotalTest > 0) {
+            av2 = repEv.pow(2).divide(new BigDecimal(sessionOneTotalTest), mc).setScale(6, RoundingMode.HALF_UP);
+        }
+
+        BigDecimal repAv = null;
+        if(av1 != null && av2 != null) {
+            if(av1.compareTo(av2) > 0) {
+                BigDecimal t = av1.subtract(av2);
+                repAv = new BigDecimal(Math.sqrt(t.doubleValue()), mc).setScale(6, RoundingMode.HALF_UP);
+            } else {
+                repAv = BigDecimal.ZERO;
+            }
+        }
+        head.setRepAv(repAv);
+
+        BigDecimal rr = null;
+        if(repEv != null && repAv != null) {
+            BigDecimal t = repEv.pow(2);
+            t = t.add(repAv.pow(2));
+            rr = new BigDecimal(Math.sqrt(t.doubleValue()), mc).setScale(6, RoundingMode.HALF_UP);
+        }
+        head.setRr(rr);
+
+        BigDecimal partPv = null;
+        int testRowCnt = t1.get(0).getTestCount();
+        BigDecimal d2up2 = D2[testRowCnt];
+        if(rp != null && d2up2 != null && d2up2.compareTo(BigDecimal.ZERO) != 0) {
+            partPv = rp.multiply(Five15).divide(d2up2, mc).setScale(6, RoundingMode.HALF_UP);
+        }
+        head.setPartPv(partPv);
+
+        BigDecimal totalTv = null;
+        if(rr != null && partPv != null) {
+            BigDecimal t = rr.pow(2);
+            t = t.add(partPv.pow(2));
+            totalTv = new BigDecimal(Math.sqrt(t.doubleValue()), mc).setScale(6, RoundingMode.HALF_UP);
+        }
+        head.setTotalTv(totalTv);
+
+        BigDecimal rrpercent = null;
+        if(rr != null && totalTv != null) {
+            rrpercent = (rr.divide(totalTv, mc)).multiply(CENT, mc).setScale(6, RoundingMode.HALF_UP);
+        }
+        head.setRrpercent(rrpercent);
+
+        BigDecimal rrpercenttol = null;
+        if(rr != null && tptm != null && (tptm.compareTo(BigDecimal.ZERO) != 0)) {
+            rrpercenttol = (rr.divide(tptm, mc)).multiply(CENT, mc).setScale(6, RoundingMode.HALF_UP);
+        }
+        head.setRrpercenttol(rrpercenttol);
+
+        BigDecimal partvari = null;
+        if(partPv != null && totalTv != null) {
+            partvari = (partPv.divide(totalTv, mc)).multiply(CENT, mc).setScale(6, RoundingMode.HALF_UP);
+        }
+        head.setPartvari(partvari);
+
+        BigDecimal partvartol = null;
+        if(partPv != null && tptm != null && (tptm.compareTo(BigDecimal.ZERO) != 0)) {
+            partvartol = (partPv.divide(tptm, mc)).multiply(CENT, mc).setScale(6, RoundingMode.HALF_UP);
+        }
+        head.setPartvartol(partvartol);
+
+        BigDecimal eqpvar = null;
+        if(repEv != null && totalTv != null) {
+            eqpvar = (repEv.divide(totalTv, mc)).multiply(CENT, mc).setScale(6, RoundingMode.HALF_UP);
+        }
+        head.setEqpvar(eqpvar);
+
+        BigDecimal eqptol = null;
+        if(repEv != null && tptm != null && (tptm.compareTo(BigDecimal.ZERO) != 0)) {
+            eqptol = (repEv.divide(tptm, mc)).multiply(CENT, mc).setScale(6, RoundingMode.HALF_UP);
+        }
+        head.setEqptol(eqptol);
+
+        BigDecimal apprvari = null;
+        if(repAv != null && totalTv != null) {
+            apprvari = (repAv.divide(totalTv, mc)).multiply(CENT, mc).setScale(6, RoundingMode.HALF_UP);
+        }
+        head.setApprvari(apprvari);
+
+        BigDecimal apprtol = null;
+        if(repAv != null && tptm != null && (tptm.compareTo(BigDecimal.ZERO) != 0)) {
+            apprtol = (repAv.divide(tptm, mc)).multiply(CENT, mc).setScale(6, RoundingMode.HALF_UP);
+        }
+        head.setApprtol(apprtol);
+
+        Date now = utilDAO.getDBCurrentDate(session);
+        head.setWhoModified(userInfo.getLoginId());
+        head.setDateModified(now);
+        session.saveOrUpdate(head);
+
+        det1.setWhoModified(userInfo.getLoginId());
+        det1.setDateModified(now);
+        session.saveOrUpdate(det1);
+
+        det2.setWhoModified(userInfo.getLoginId());
+        det2.setDateModified(now);
+        session.saveOrUpdate(det2);
+
+        det3.setWhoModified(userInfo.getLoginId());
+        det3.setDateModified(now);
+        session.saveOrUpdate(det3);
+
+        for(GtRrResults res : t1) {
+            session.saveOrUpdate(res);
+        }
+        for(GtRrResults res : t2) {
+            session.saveOrUpdate(res);
+        }
+        for(GtRrResults res : t3) {
+            session.saveOrUpdate(res);
+        }
+
+        GageRRAnalysisObj outbh = req.getHeader();
+        copyProperties(head, outbh);
+
+        response.setHeader(outbh);
+        List<GtRrDetailsResultsDTO> outarr = new ArrayList<>();
+        response.setDetails(outarr);
+
+        GtRrDetailsResultsDTO odet1 = new GtRrDetailsResultsDTO();
+        copyProperties(det1, odet1);
+        odet1.setTrial(t1);
+        outarr.add(odet1);
+
+        GtRrDetailsResultsDTO odet2 = new GtRrDetailsResultsDTO();
+        copyProperties(det2, odet2);
+        odet2.setTrial(t2);
+        outarr.add(odet2);
+
+        GtRrDetailsResultsDTO odet3 = new GtRrDetailsResultsDTO();
+        copyProperties(det3, odet3);
+        odet3.setTrial(t3);
+        outarr.add(odet3);
+
+        return response;
+    }
+
+    public SuccessDTO deleteGtRrRecord(GageRRDetailsRequestDTO req) throws Exception {
+        SuccessDTO response = new SuccessDTO();
+
+        boolean result = gtRrHeaderDAO.deleteGtRrRecord(req.getGtrrsn(), req.getBusinessUnit());
+
+        response.setSuccess(result);
+
+        return response;
     }
 }

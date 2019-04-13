@@ -48,6 +48,7 @@ import com.tiptech.tipqadatamodel.dao.GSampleLevelsDAO;
 import com.tiptech.tipqadatamodel.dao.GSamplePlanDAO;
 import com.tiptech.tipqadatamodel.dao.GStandardTextDAO;
 import com.tiptech.tipqadatamodel.dao.GTransactLogDAO;
+import com.tiptech.tipqadatamodel.dao.GtCalRecordDAO;
 import com.tiptech.tipqadatamodel.dao.GtCategoryDAO;
 import com.tiptech.tipqadatamodel.dao.GtCommCodeDAO;
 import com.tiptech.tipqadatamodel.dao.GtCommCritDAO;
@@ -166,6 +167,7 @@ import com.tiptech.tipqadatamodel.domain.GWorkOrderType;
 import com.tiptech.tipqadatamodel.domain.GWorkOrders;
 import com.tiptech.tipqadatamodel.domain.GtCalCriteria;
 import com.tiptech.tipqadatamodel.domain.GtCalCriteriahst;
+import com.tiptech.tipqadatamodel.domain.GtCalRecord;
 import com.tiptech.tipqadatamodel.domain.GtCategory;
 import com.tiptech.tipqadatamodel.domain.GtCommCode;
 import com.tiptech.tipqadatamodel.domain.GtCommCrit;
@@ -873,6 +875,9 @@ public class CommonCodeMaintService {
     
     @Autowired
     private GtToolCriteriaDAO gtToolCriteriaDAO;
+    
+    @Autowired
+    private GtCalRecordDAO gtCalRecordDAO;
     
     @Transactional
     public GtPwadminResponseDTO getGtPwadmin(GtPwadminRequestDTO req) throws Exception {
@@ -3405,7 +3410,8 @@ public class CommonCodeMaintService {
     public GtProcessResponseDTO gtProcessData(GtProcessRequestDTO req) throws Throwable {
         GtProcessResponseDTO response = new GtProcessResponseDTO();
         List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit());
-        response = gtMasterDAO.getGtProcess(req.getBusinessUnit(),businessUnits, req.getGtype(), req.getStatus());
+        GtCalRecord gtCalRecord = gtCalRecordDAO.getGtCalRecord(req.getBusinessUnit(), req.getGtsn());
+        response.setGtCalRecord(gtCalRecord);
         //get existing tool criteria
         response.setToolCriteria(transformToolCriteriaResults(businessUnits, req.getGtsn()));
         
