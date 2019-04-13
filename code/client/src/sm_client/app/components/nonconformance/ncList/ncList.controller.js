@@ -1,4 +1,4 @@
-// LINT_TAG 916E3CC208A65DF189E714CBE99DF93ACC5F0E7266A784DAB2A8EF0824848015
+// LINT_TAG 179BD0B59DC9D74A1240D9FCCF205BDF3C5B09C30FBED9E28B0416E77B44E697
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -339,6 +339,11 @@ class NcListController extends NonconformanceController {
                     self.loadSelectedListRow(self.domain.selectedListRow);
                 }
 
+                if(self.ncListGridData && self.ncListGridData.length == 1 && self.autoSelectFirst) {
+                    self.autoSelectFirst = false;
+                    self.listGridSelect(self.ncListGridData[0], true);
+                }
+
                 if (self.repaintGrid) { // grid isn't always loading showing all data
                     self.repaintGrid = false;
                     dataGrid.repaint();
@@ -444,10 +449,8 @@ class NcListController extends NonconformanceController {
                         self.firstLoad = true;
                         self.repaintGrid = true;
                         if(self.ncListGridData && self.ncListGridData.length == 1) {
-                            setTimeout(function () {
-                                // console.log('single');
-                                self.listGridSelect(self.ncListGridData[0], true);
-                            }, 350);
+                            self.autoSelectFirst = true;
+                            // self.listGridSelect(self.ncListGridData[0], true);
                         }
                     }
                     self.domain.listGridLoadModule = self.getCurrentModule(self.$state.current.name);
