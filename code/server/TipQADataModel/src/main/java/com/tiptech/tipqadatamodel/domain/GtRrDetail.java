@@ -1,4 +1,4 @@
-// LINT_TAG B0378303ADEE4A1C76EE0CAC8AE9E3B6D87C277D335BB2E7879105758082351D
+// LINT_TAG 41028540A519421D758EF850A698BD869E3D88CA94DAECC3D7E1E2D9BE4ECA8E
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
@@ -314,9 +314,6 @@ public class GtRrDetail  extends DomainBase {
     public void setMaxTest(BigDecimal maxTest) {
         this.maxTest = maxTest;
     }
-
-
-
 
 }
 
