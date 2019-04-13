@@ -66,8 +66,8 @@ class caEscalationQueryController extends caEscalationController {
             this.domain.queriedData = this.queryData;
             let params = {
                 caType: this.queryData.caType ? this.queryData.caType : null,
-                canumber: this.queryData.ncnumber ? this.queryData.ncnumber : null,
-                nextEscDate: this.queryData.nextEscDate ? this.queryData.nextEscDate : null,
+                canumber: this.queryData.canumber ? this.queryData.canumber : null,
+                nextEscDate: this.queryData.nextEscDate ? this.dateToFrmtDate(this.queryData.nextEscDate) : null,
                 businessUnit: this.userData.businessUnit,
                 selectedNcStatus: this.queryData.selectedStatus
             }

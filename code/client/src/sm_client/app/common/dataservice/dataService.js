@@ -6355,7 +6355,7 @@ class DataService {
     }
 
     saveCaEscalationData(params) {
-        return this.doPut('ncGeneral/saveCaEscalationData', params);
+        return this.doPut('caGeneral/saveCaEscalationData', params);
     }
 
     getCaTaskPlanTemplateNameData(params) {
