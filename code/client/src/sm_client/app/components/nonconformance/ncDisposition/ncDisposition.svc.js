@@ -1,4 +1,4 @@
-// LINT_TAG 16B59EE94576AFE6B8B29B616E480552CD16289DF845877C44E50C832FF19EE4
+// LINT_TAG 7A02FE3F2DE8DB76BE43B43DAF79AE30EF4AEBB2B6490F2237CA20B5E470F6A
 'use strict';
 import $log from 'hlog';
 
@@ -228,11 +228,6 @@ class ncDispositionService {
 
      getStandardDispoGridColumns(lang) {
         let columns = [
-            {
-                alignment: 'center',
-                dataField: 'factoryCode',
-                caption: lang.STANDARD_TEXT_CODE
-            },
             {
                 alignment: 'center',
                 dataField: 'shortDesc',

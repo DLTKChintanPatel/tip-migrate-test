@@ -1,4 +1,4 @@
-// LINT_TAG 96A07B9CA7BC81CD4C36E08550D054217E207D844B04A5F790C39C44FB713831
+// LINT_TAG 1FC0C0D06977C684F95502D6393AB561CB7D4FF70C7E259F341DCD23993F5E4B
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -2569,7 +2569,6 @@ class ncDiscrepancyController extends NonconformanceController {
         gridConfig.onContentReady = ( e ) => {
             $log.info( 'onContentReady', e );
             superOnContentReady( e );
-            e.component.selectRowsByIndexes( 0 );
         };
         gridConfig.paging = {
             "pageSize": 3
