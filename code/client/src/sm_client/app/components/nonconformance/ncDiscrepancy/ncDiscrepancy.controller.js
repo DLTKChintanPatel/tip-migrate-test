@@ -1,4 +1,4 @@
-// LINT_TAG 495FE066753598D0ED035C8520325E0F19AE0CB6232010D95F619D6CDA6B9AAF
+// LINT_TAG 96A07B9CA7BC81CD4C36E08550D054217E207D844B04A5F790C39C44FB713831
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -356,7 +356,7 @@ class ncDiscrepancyController extends NonconformanceController {
 
     defectCodeModified(){
         this.dataModified();
-        if ( this.ncType.autofillNcdescWithSummary == 'T' && this.ncLineItem.defectCode != '' ) {
+        if ( this.ncType.ncShowDefDesc == 'T' && this.ncLineItem.defectCode != '' ) {
             this.getDefectCodeDesc();
         }
     }
