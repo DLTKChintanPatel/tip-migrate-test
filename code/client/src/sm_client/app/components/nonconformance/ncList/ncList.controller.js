@@ -1,4 +1,4 @@
-// LINT_TAG 345854B0021517802DAE7CEB675687E3BA11E490D90644FCE08D39A3164DD33A
+// LINT_TAG 916E3CC208A65DF189E714CBE99DF93ACC5F0E7266A784DAB2A8EF0824848015
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -444,7 +444,10 @@ class NcListController extends NonconformanceController {
                         self.firstLoad = true;
                         self.repaintGrid = true;
                         if(self.ncListGridData && self.ncListGridData.length == 1) {
-                            this.listGridSelect(self.ncListGridData[0], true);
+                            setTimeout(function () {
+                                // console.log('single');
+                                self.listGridSelect(self.ncListGridData[0], true);
+                            }, 350);
                         }
                     }
                     self.domain.listGridLoadModule = self.getCurrentModule(self.$state.current.name);
