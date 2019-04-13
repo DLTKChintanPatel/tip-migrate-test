@@ -21,7 +21,7 @@ public class SaveCaEscalationDataRequestDTO {
     @JsonSerialize(using=JsonDateSerializer.class)
     @JsonDeserialize(using=JsonDateDeserializer.class)
     private Date nextEscDate;
-    private List<String> selectedNcStatus;
+    private List<String> selectedNcStatus; //DDD: Need to change name. Do not have time for me to fix everything as nothing was working for April 2019 release.
     private String businessUnit;
 
     public Correct getCorrect() {

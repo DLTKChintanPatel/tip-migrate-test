@@ -1876,7 +1876,7 @@ public class CorrectiveActionDAO extends BaseDAO {
 
         sb.append(" SELECT DISTINCT ca.CANUMBER, ca.CA_SUMMARY, ca.CA_DATE_CREAT, ca.CUSTOMER_DUE_DATE, ca.CA_NCNUMBER \n");
         sb.append(" FROM CORRECT ca \n");
-        sb.append(" WHERE ca.CUSTOMER_DUE_DATE < (:date) ");
+        sb.append(" WHERE ca.CA_DATE_REQ < (:date) ");
         sb.append(" AND ca.BUSINESS_UNIT IN (:businessUnits)");
         sb.append(" AND ca.CA_STATUS <> 'CLS'");
         sb.append(" AND ca.CA_STATUS <> 'VD'");
@@ -2024,12 +2024,12 @@ public class CorrectiveActionDAO extends BaseDAO {
                 entry.setCanumber((String)result[0]);
                 entry.setCaSummary((String)result[1]);
                 entry.setCaDateCreat((Date)result[2]);
-                entry.setCustomerDueDate((Date)result[3]);
+                entry.setCaDateReq((Date)result[3]);
                 entry.setCaNcnumber((String)result[4]);
                 response.add(entry);
             }
         }
-        
+//        ca.CANUMBER, ca.CA_SUMMARY, ca.CA_DATE_CREAT, ca.CUSTOMER_DUE_DATE, ca.CA_NCNUMBER 
         return response;
     }
     
@@ -2531,7 +2531,8 @@ public class CorrectiveActionDAO extends BaseDAO {
             cr.add(Restrictions.in("caStatus", request.getSelectedNcStatus()));
         }
         if (!isNull(request.getNextEscDate())) {
-            cr.add(Restrictions.eq("nextEscDate", request.getNextEscDate()));
+            cr.add(Restrictions.ge("nextEscDate", request.getNextEscDate()));
+            cr.add(Restrictions.lt("nextEscDate", dateUtils.addDay(request.getNextEscDate(), 1)));
         }
         cr.add(Restrictions.eq("businessUnit", request.getBusinessUnit()));
         List<Correct> caRecord = cr.list();

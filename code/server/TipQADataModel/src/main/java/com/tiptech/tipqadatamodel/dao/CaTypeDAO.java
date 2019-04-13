@@ -26,6 +26,7 @@ import com.tiptech.tipqadatamodel.dto.CaTypeDefectLocRelDTO;
 import com.tiptech.tipqadatamodel.dto.CaTypeProcessCdRelDTO;
 import com.tiptech.tipqadatamodel.dto.CaTypeStdLnRelDTO;
 import com.tiptech.tipqadatamodel.dto.CaTypeTaskPlanTempRelDTO;
+import com.tiptech.tipqadatamodel.util.PropertyHelper;
 import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
 import java.util.ArrayList;
 import java.util.Date;
@@ -44,6 +45,7 @@ import org.hibernate.SessionFactory;
 import org.hibernate.criterion.Order;
 import org.hibernate.criterion.Restrictions;
 import org.hibernate.query.NativeQuery;
+import org.springframework.beans.BeanUtils;
 import static org.springframework.beans.BeanUtils.copyProperties;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
@@ -60,6 +62,24 @@ public class CaTypeDAO {
     
     @Autowired
     private SessionFactory sessionFactory;
+    
+    public CaType getCaType(String aTypeCode, long aTypeRev, List<String> aBusinessUnitList) {
+        CaType caType;
+
+        if (aTypeRev > 0) {
+            CaTypeHist caTypeHist = getCaType(aBusinessUnitList, aTypeRev, aTypeCode );
+            caType = new CaType();
+            BeanUtils.copyProperties(caTypeHist, caType, PropertyHelper.getNullPropertyNames(caTypeHist));
+        } else { //lgh 12/9/2015: get current type from NC_TYPE
+            Session session = sessionFactory.getCurrentSession();
+            Criteria cr = session.createCriteria(CaType.class);
+
+            cr.add(Restrictions.eq("type", aTypeCode));
+            cr.add(Restrictions.in("businessUnit", aBusinessUnitList));
+            caType = (CaType) cr.uniqueResult();
+        }
+        return caType;
+    }
      
     public CaTypeHist getCaType(List<String> businessUnitList,long typeRev, String type ){
         Session session = sessionFactory.getCurrentSession();
@@ -204,6 +224,7 @@ public class CaTypeDAO {
         CaType caTypeNew = getCaType(businessUnits, caType.getType());
         if(isNull(caTypeNew)) {
             caTypeNew = new CaType();
+            caTypeNew.setCaTypePk(caType.getCaTypePk());
         }
         String[] excluded = {"caTypePk"};
         copyProperties(caType, caTypeNew, excluded);

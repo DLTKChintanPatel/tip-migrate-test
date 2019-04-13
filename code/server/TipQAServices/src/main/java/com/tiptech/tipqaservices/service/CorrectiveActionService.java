@@ -1035,7 +1035,12 @@ public class CorrectiveActionService extends BaseDAO {
                 }
                 List<String> businessUnitList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
 
-                CaTypeHist caType = caTypeDAO.getCaType(businessUnitList, requestCaRecord.getTypeRev(), requestCaRecord.getCaType());
+                CaType caType = null;
+                if (request.isIsCaCreating()) {
+                    caType = caTypeDAO.getCaType(requestCaRecord.getCaType(), 0, businessUnitList);
+                } else {
+                    caType = caTypeDAO.getCaType(requestCaRecord.getCaType(), requestCaRecord.getTypeRev(), businessUnitList);
+                }
                 String resp = validateCorrectiveActionData(caRecord, caType, request.getUserAcceptedAllWarnings());
                 if (!isNullorEmpty(resp)) {
                     response.setMessage(resp);
@@ -2214,7 +2219,7 @@ public class CorrectiveActionService extends BaseDAO {
         return fail;
     }
 
-    private String validateCorrectiveActionData(Correct aCorrect, CaTypeHist aType, boolean userAcceptedWarnings) throws Exception {
+    private String validateCorrectiveActionData(Correct aCorrect, CaType aType, boolean userAcceptedWarnings) throws Exception {
 
         ResultAndMessage resultPair;
         Map<String, String> fails = new HashMap();
@@ -2445,9 +2450,8 @@ public class CorrectiveActionService extends BaseDAO {
                 caTypeList.add(caType.getCaTypes().get(i).getType());
             }
         }
-//DDD: commented cause it was throwing an error that method not found
-//        List<Correct> getCaListForEsca = correctiveActionDAO.getCaEscList(request, caTypeList); 
-//        response.setCaList(getCaListForEsca);
+        List<Correct> getCaListForEsca = correctiveActionDAO.getCaEscList(request, caTypeList); 
+        response.setCaList(getCaListForEsca);
 
         return response;
     }
