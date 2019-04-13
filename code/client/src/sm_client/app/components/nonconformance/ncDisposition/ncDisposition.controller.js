@@ -1,4 +1,4 @@
-// LINT_TAG 16AA3604E82BBCDF885AADBE09E535F3BC27E3BB393C534C20907F4CA17C6F8A
+// LINT_TAG 3C9D1F9794517179B06D71C826C4CC98C91331B463F4858EA9777C2FC099497D
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -20,7 +20,7 @@ class ncDispositionController extends NonconformanceController {
         this.ncDispositionService = ncDispositionService;
         this.lookUp = {};
         this.ncScope = $scope;
-        this.ncTypeListGridContainer = "ncTypeListGridContainer"
+        this.ncTypeListGridContainerFailChain = "ncTypeListGridContainerFailChain"
         this.standardDispoGridContainer = 'standardDispoGridContainer';
         this.serialAssignGridContainer = 'serialAssignGridContainer';
         this.traceGridContainer = 'traceGridContainer';
@@ -1224,7 +1224,7 @@ class ncDispositionController extends NonconformanceController {
 
     openNcTypeModal() {
         // let parentScope = this.$scope.$parent.$parent.vm;
-        this.ncTypeListGridConfig = this.getNcTypeListGridConfigs( this.ncTypeListGridContainer );
+        this.ncTypeListGridConfig = this.getNcTypeListGridConfigs( this.ncTypeListGridContainerFailChain );
         this.ncTypeListGridConfig.onRowClick = ( e ) => {
             if ( gridDoubleClick( e ) ) {
                 this.createChildNc();
@@ -1253,7 +1253,7 @@ class ncDispositionController extends NonconformanceController {
 
     createChildNc () {
         $log.info( 'Submit NC type' );
-        let dataGrid = getGridInstance( this.ncTypeListGridContainer );
+        let dataGrid = getGridInstance( this.ncTypeListGridContainerFailChain );
         let selectedRows = dataGrid.getSelectedRowsData( 0 );
         let pass = true;
 
