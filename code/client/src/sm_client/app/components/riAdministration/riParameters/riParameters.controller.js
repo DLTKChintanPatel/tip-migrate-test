@@ -1,4 +1,4 @@
-// LINT_TAG 1932E42B88B9EA93ABF384291AB48B7F6132CE295222B02CFAFEF4F674EF5DB3
+// LINT_TAG A22CB626A904C0AB822F73629CBFC2E7409F34A1774CE14ED6FC46B8BD7543FD
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -193,7 +193,7 @@ class RiParametersController extends ComponentController {
         switch (eventType) {
             case "stateChange":
                 super.cleanup();
-                if ((super.getGoingToState() == 'app.riparameters.revisionhistory' || !super.getGoingToState().includes('app.riparameters')) && this.checkNavigationValidity()) {
+                if (((super.getGoingToState() == 'app.riparameters.revisionhistory' || !super.getGoingToState().includes('app.riparameters')) && this.checkNavigationValidity()) || this.domain.identificationUILayoutChanged) {
                     event.preventDefault();
                     this.warningMessage = this.vari[0].SAVE_DATA_WARNING;
                     this.openSaveCancelWarningModal();

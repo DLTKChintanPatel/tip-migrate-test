@@ -1,3 +1,106 @@
 <div>
-    <p> Summary Tab</p>
+    <div class="col-sm-12 text-center h1">
+        {{vm.vari[0].GAGE_R_R_SUMMARY}}
+    </div>
+    <div class="col-sm-12 text-center h3">
+        {{vm.vari[0].MEASURE_UNIT_ANALYSIS}}
+    </div>
+    <div class="col-sm-12">
+        <div class="col-sm-5">
+            <label style="text-align: right; float: right">{{vm.vari[0].REPEATABILITY}} (EV)<br/>({{vm.vari[0].EQUIP_VARIATION}})</label>
+        </div>
+        <div class="col-sm-7">
+            <input type=number readonly ng-model="vm.domain.selectedListRow.repEv" />
+        </div>
+    </div>
+    <div class="col-sm-12">
+        <div class="col-sm-5">
+            <label style="text-align: right; float: right">{{vm.vari[0].REPRODUCIBILITY}} (AV)<br/>({{vm.vari[0].APPRAISER_VARIATION}})</label>
+        </div>
+        <div class="col-sm-7">
+            <input type=number readonly ng-model="vm.domain.selectedListRow.repAv" />
+        </div>
+    </div>
+    <div class="col-sm-12">
+        <div class="col-sm-5">
+            <label style="text-align: right; float: right">{{vm.vari[0].RR}}<br/>({{vm.vari[0].REPEATABILITY_REPRODUCIBILITY}})</label>
+        </div>
+        <div class="col-sm-7">
+            <input type=number readonly ng-model="vm.domain.selectedListRow.rr" />
+        </div>
+    </div>
+    <div class="col-sm-12">
+        <div class="col-sm-5">
+            <label style="float: right">{{vm.vari[0].PART_VARIATION}} (PV)</label>
+        </div>
+        <div class="col-sm-7">
+            <input type=number readonly ng-model="vm.domain.selectedListRow.partPv" />
+        </div>
+    </div>
+    <div class="col-sm-12">
+        <div class="col-sm-5">
+            <label style="float: right">{{vm.vari[0].TOTAL_VARIATION}} (TV)</label>
+        </div>
+        <div class="col-sm-7">
+            <input type=number readonly ng-model="vm.domain.selectedListRow.totalTv" />
+        </div>
+    </div>
+    <div class="col-sm-12">
+        <div class="col-sm-5">
+            <label>&nbsp;</label>
+        </div>
+        <div class="col-sm-3">
+            <label style="float: center">% {{vm.vari[0].PROCESS_VARIATION}} (TV)</label>
+        </div>
+        <div class="col-sm-3">
+            <label style="float: center">% {{vm.vari[0].TOLERANCE_VARIATION}} (TOL)</label>
+        </div>
+    </div>
+    <div class="col-sm-12">
+        <div class="col-sm-5">
+            <label style="float: right">% {{vm.vari[0].EQUIP_VARIATION}}</label>
+        </div>
+        <div class="col-sm-3">
+            <input type=number readonly ng-model="vm.domain.selectedListRow.eqpvar" />
+        </div>
+        <div class="col-sm-3">
+            <input type=number readonly ng-model="vm.domain.selectedListRow.eqptol" />
+        </div>
+    </div>
+    <div class="col-sm-12">
+        <div class="col-sm-5">
+            <label style="float: right">% {{vm.vari[0].APPRAISER_VARIATION}}</label>
+        </div>
+        <div class="col-sm-3">
+            <input type=number readonly ng-model="vm.domain.selectedListRow.apprvari" />
+        </div>
+        <div class="col-sm-3">
+            <input type=number readonly ng-model="vm.domain.selectedListRow.apprtol" />
+        </div>
+    </div>
+    <div class="col-sm-12">
+        <div class="col-sm-5">
+            <label style="float: right">% {{vm.vari[0].RR}}</label>
+        </div>
+        <div class="col-sm-3">
+            <input type=number readonly ng-model="vm.domain.selectedListRow.rrpercent" />
+        </div>
+        <div class="col-sm-3">
+            <input type=number readonly ng-model="vm.domain.selectedListRow.rrpercenttol" />
+        </div>
+        <div class="col-sm-1">
+            <label>{{vm.vari[0].PT_RATIO}}</label>
+        </div>
+    </div>
+    <div class="col-sm-12">
+        <div class="col-sm-5">
+            <label style="float: right">% {{vm.vari[0].PART_VARIATION}}</label>
+        </div>
+        <div class="col-sm-3">
+            <input type=number readonly ng-model="vm.domain.selectedListRow.partvari" />
+        </div>
+        <div class="col-sm-3">
+            <input type=number readonly ng-model="vm.domain.selectedListRow.partvartol" />
+        </div>
+    </div>
 </div>

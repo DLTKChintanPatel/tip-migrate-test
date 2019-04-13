@@ -178,10 +178,11 @@ class ReceivingInspectionIdentificationController extends ReceivingInspectionCon
 
     updateRiSetup(scope) {
         let self = scope;
-        if (!self.isFromRiUIConfig || !self.riParametersDomain.recordIsEdited) {
+        if (!self.isFromRiUIConfig) {
             self.setTypeCodes();
             return;
         }
+        self.riParametersDomain.recordIsEdited = true;
         self.domain.riSetup.lockSiteCode = self.lookUpUIElementById.siteCode.isLocked ? 'T' : 'F';
         self.domain.riSetup.lockPoFld = self.lookUpUIElementById.poNumber.isLocked ? 'T' : 'F';
         self.domain.riSetup.lockPoLineFld = self.lookUpUIElementById.lineNumber.isLocked ? 'T' : 'F';
@@ -255,29 +256,36 @@ class ReceivingInspectionIdentificationController extends ReceivingInspectionCon
     }
 
     saveConfiguration() {
+        this.riParametersDomain.stateController.saveChanges(true).then(success => {
+            
+            if (success) {
 
-        let RIDrawerView = this.getViewWithoutDataSources(this.RIDrawerView);
-        let revisionView = this.getViewWithoutDataSources(this.revisionView);
-        let criticalView = this.getViewWithoutDataSources(this.criticalView);
+                this.domain.setRiSetup(this.riParametersDomain.currentSelectedRevision);
 
-        let uiLayout = { "RIDrawerView": RIDrawerView, "revisionView": revisionView, "criticalView": criticalView };
-        let uiLayoutString = angular.toJson(uiLayout); //Angular toJson strips out any $$ properties.
+                let RIDrawerView = this.getViewWithoutDataSources(this.RIDrawerView);
+                let revisionView = this.getViewWithoutDataSources(this.revisionView);
+                let criticalView = this.getViewWithoutDataSources(this.criticalView);
 
-        let params = {
-            "loginId": this.userData.loginId,
-            "screenName": this.name,
-            "typeCode": 'RI',
-            "typeRev": this.isFromRiUIConfig ? this.riParametersDomain.currentRiSetupSn : this.domain.riSetup.risetupSn,
-            "businessUnit": this.userData.businessUnit,
-            "layoutObject": uiLayoutString
-        };
-        $log.info("UI Layout save obj:", params);
-        super.saveUILayout(params).then(result => {
-            if (result.message) {
-                this.warningMessage = this.vari[0].ERROR_SAVING_UI_LAYOUT + result.message;
-                angular.element('#warningMessRiIdent').modal('show');
+                let uiLayout = { "RIDrawerView": RIDrawerView, "revisionView": revisionView, "criticalView": criticalView };
+                let uiLayoutString = angular.toJson(uiLayout); //Angular toJson strips out any $$ properties.
+
+                let params = {
+                    "loginId": this.userData.loginId,
+                    "screenName": this.name,
+                    "typeCode": 'RI',
+                    "typeRev": this.isFromRiUIConfig ? this.riParametersDomain.currentRiSetupSn : this.domain.riSetup.risetupSn,
+                    "businessUnit": this.userData.businessUnit,
+                    "layoutObject": uiLayoutString
+                };
+                $log.info("UI Layout save obj:", params);
+                super.saveUILayout(params).then(result => {
+                    if (result.message) {
+                        this.warningMessage = this.vari[0].ERROR_SAVING_UI_LAYOUT + result.message;
+                        angular.element('#warningMessRiIdent').modal('show');
+                    }
+                    this.initializeUILayout();
+                });
             }
-            this.initializeUILayout();
         });
     }
 

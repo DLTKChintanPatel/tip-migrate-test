@@ -2104,6 +2104,12 @@ class AppController extends ComponentController {
                                 "url": "app.inspectionleveltolotqty.inspectionlevellist",
                                 "accessType": this.userData.menuAccessMap.RIfrmGInspLevelToLot99 ? this.userData.menuAccessMap.RIfrmGInspLevelToLot99.accessType : "N"
                             },
+                            {
+                                "isVisible": this.userCanViewPage('NCfrmProjectToProgram199'),
+                                "name": lang.PROJECT_TO_PROGRAM_RELATION,
+                                "url": "app.projecttoprogramrelation.projecttoprogramrelationquery",
+                                "accessType": this.userData.menuAccessMap.NCfrmProjectToProgram199 ? this.userData.menuAccessMap.NCfrmProjectToProgram199.accessType : "N"
+                            },
                         ]
                     },
                     {

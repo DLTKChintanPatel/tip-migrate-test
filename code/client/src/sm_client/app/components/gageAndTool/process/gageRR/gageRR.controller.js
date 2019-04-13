@@ -1,4 +1,4 @@
-// LINT_TAG 18547785BBE5726AAAF290A8FC273F5F6EA7EB563ECEC727BEB3016D9713FB48
+// LINT_TAG 9393975EA09967DC973B616A389DFB5F18D032105D9F509857D21DC1082183B0
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../../components.controller';
@@ -25,6 +25,8 @@ class GageRRController extends ComponentController {
             this.initLanguage( $timeout );
         }
 
+        this.domain.viewOnly = this.userData.menuAccessMap.GTfrmGageRRAnalysis231.accessType == 'E' ? false : true;
+
         // this.gageRRListGridContainer = this.enums.TM_SKILL_LEVEL_HISTORY_LIST_GRID_CONTAINER;
         // this.gageRRListGenericName = this.enums.TM_SKILL_LEVEL_HISTORY_LIST_GENERIC_NAME;
         // this.gageRRList = [];
@@ -50,80 +52,115 @@ class GageRRController extends ComponentController {
     }
 
 
-    checkSaveDataFlag () {
-        return this.domain.saveDataDisable;
+    markChanged() {
+        this.domain.dataChanged = true;
     }
+    clearChanged() {
+        this.domain.dataChanged = false;
+    }
+    
 
-    setRecord ( record, scope ) {
+    setRecord ( record, flag ) {
         // this.domain.modifiedCritRecord = null;
         this.domain.selectedListRow = record;
         this.domain.originalRecord = angular.copy(this.domain.selectedListRow);
         this.domain.recordCreationInProcess = false;
-        this.domain.dataChanged = false;
-        this.domain.deleteDisable = false;
-        this.domain.createNewDisable = false;
-        this.domain.saveDataDisable = true;
+        this.clearChanged();
         // this.domain.headerDisable = false;
-        this.parentScope.$broadcast( 'RECORD_CHANGED_OR_SAVED_OR_CANCELED' );
+        switch(flag) {
+            case "save":
+                this.parentScope.$broadcast( 'RECORD_CHANGED_OR_SAVED_OR_CANCELED' );
+                break;
+            default:
+                this.parentScope.$broadcast( 'RECORD_CHANGED' );
+                this.parentScope.$broadcast( 'RECORD_CHANGED_OR_SAVED_OR_CANCELED' );
+                break;
+        }
+        
+        
     }
 
     // Navigation
-    prevRecord () {
+    prevRecord ( flag ) {
         $log.info( 'prevRecord' );
         if ( !this.checkIfUnsavedDataAvailable() ) {
             if ( this.domain.currentGridResults && this.domain.currentGridResults.length > 1 && this.domain.currentGageRRRecordIndex > 0 ) {
                 this.domain.currentGageRRRecordIndex--;
-                this.setRecord( this.domain.currentGridResults[this.domain.currentGageRRRecordIndex], this.Scope );
+                this.setRecord( this.domain.currentGridResults[this.domain.currentGageRRRecordIndex], flag );
             }
         }
     }
 
-    nextRecord () {
+    nextRecord ( flag ) {
         $log.info( 'nextRecord' );
         if ( !this.checkIfUnsavedDataAvailable() ) {
             if ( this.domain.currentGridResults && this.domain.currentGridResults.length > 1 && this.domain.currentGageRRRecordIndex < this.domain.currentGridResults.length - 1 ) {
                 this.domain.currentGageRRRecordIndex++;
-                this.setRecord( this.domain.currentGridResults[this.domain.currentGageRRRecordIndex], this.Scope );
+                this.setRecord( this.domain.currentGridResults[this.domain.currentGageRRRecordIndex], flag );
             }
         }
     }
 
-    firstRecord () {
+    firstRecord ( flag ) {
         $log.info( 'firstRecord' );
         if ( !this.checkIfUnsavedDataAvailable() ) {
             if ( this.domain.currentGridResults && this.domain.currentGridResults.length > 1 ) {
                 this.domain.currentGageRRRecordIndex = 0;
-                this.setRecord( this.domain.currentGridResults[this.domain.currentGageRRRecordIndex], this.Scope );
+                this.setRecord( this.domain.currentGridResults[this.domain.currentGageRRRecordIndex], flag );
             }
         }
     }
 
-    lastRecord () {
+    lastRecord ( flag ) {
         $log.info( 'lastRecord' );
         if ( !this.checkIfUnsavedDataAvailable() ) {
             if ( this.domain.currentGridResults && this.domain.currentGridResults.length > 1 ) {
                 this.domain.currentGageRRRecordIndex = this.domain.currentGridResults.length - 1;
-                this.setRecord( this.domain.currentGridResults[this.domain.currentGageRRRecordIndex], this.Scope );
+                this.setRecord( this.domain.currentGridResults[this.domain.currentGageRRRecordIndex], flag );
             }
         }
     }
 
     deleteWarning(){
-        this.warningYesNoMessage = this.vari[0].ARE_YOU_SURE_YOU_WANT_TO_DELETE_THIS_RECORD;
-        angular.element( "#gageRRYesNoParentWarningModal" ).modal( "show" );
-        this.softWarningMessageClickYes = this.deleteRecord
+        let warningMessage = this.vari[0].ARE_YOU_SURE_YOU_WANT_TO_DELETE_THIS_RECORD;
+        this.dialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
+            if(response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                this.deleteRecord();
+            }
+        });
     }
 
     deleteRecord(){
-        this.saveDataToDb(true);
+        let params = {};
+        params.gtrrsn = this.domain.selectedListRow.gtrrsn;
+        params.businessUnit = this.domain.selectedListRow.businessUnit;
+        this.dataService.deleteGtRrRecord(params).then( data => {
+            $log.info("deleteRecord result: ", data);
+            if(data.data.message) {
+                let warningMessage = this.getVariMessage(data.data.message);
+                this.dialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+            } else {
+                this.domain.currentGridResults.splice(this.domain.currentGageRRRecordIndex,1);
+                this.domain.selectedListRow = null;
+                this.domain.originalRecord = null;
+                this.domain.details = null;
+                this.domain.origDetails = null;
+                if(this.domain.currentGridResults.length > 0) {
+                    this.firstRecord( "delete" );
+                } else {
+                    this.$state.go( "app.gagerr.gagerrquery", {},  { "reload": 'app.gagerr.gagerrquery' } );
+                }
+                
+            }
+        });
     }
 
     allowPrev () {
-        return ( this.domain.currentGridResults && this.domain.saveDataDisable && this.domain.currentGageRRRecordIndex > 0 ) ? true : false;
+        return ( this.domain.currentGridResults && !this.domain.dataChanged && this.domain.currentGageRRRecordIndex > 0 ) ? true : false;
     }
 
     allowNext () {
-        return ( this.domain.currentGridResults && this.domain.saveDataDisable && this.domain.currentGageRRRecordIndex < ( this.domain.currentGridResults.length - 1 ) ) ? true : false;
+        return ( this.domain.currentGridResults && !this.domain.dataChanged && this.domain.currentGageRRRecordIndex < ( this.domain.currentGridResults.length - 1 ) ) ? true : false;
     }
 
     isGageRRViewOnly(){
@@ -134,125 +171,92 @@ class GageRRController extends ComponentController {
         return isViewOnly;
     }
 
-    // saveDataToDb (isDeleting) {
-    //     $log.info( "saveDataToDb" );
-    //     if(this.domain.selectedListRow){
-    //         this.domain.selectedListRow.bodyText = this.removeHeadAndBodyTagsFromHTML(this.domain.selectedListRow.bodyText);
-    //         let params = {
-    //             "snProcRptRec":             this.domain.selectedListRow,
-    //             "businessUnit":             this.domain.selectedListRow.businessUnit,
-    //             "isCreating":               ( this.domain.selectedListRow.snDevHistRptPk != 0 && this.domain.selectedListRow.snDevHistRptPk > 0 ) ? false : true,
-    //             "isUpdating":               !isDeleting && this.domain.selectedListRow.snDevHistRptPk > 0 ? true : false,
-    //             "isDeleting" :              isDeleting? true: false,
-    //         };
-    //         if((params.isCreating || params.isUpdating) && !this.validateData()){
-    //             return;
-    //         }
-    //         this.dataService.saveUpdateDelSnProcRptType( params ).then( data =>{
-    //             $log.info( "saveDataToDb result: ", data );
-    //             if ( data.data.message ) {
-    //                 this.warningMessage = this.vari[0][data.data.message] ? this.vari[0][data.data.message] : data.data.message;
-    //                 angular.element( "#gageRRParentWarningModal" ).modal( "show" );
-    //             } else {
-    //                 if ( params.isUpdating ) {
-    //                     this.domain.currentGridResults[this.domain.currentGageRRRecordIndex] = data.data.snProcRptRec;
-    //                 } else if(params.isCreating) {
-    //                     this.domain.currentGridResults.push( data.data.snProcRptRec );
-    //                     this.domain.currentGageRRRecordIndex = this.domain.currentGridResults.length - 1;
-    //                 } else if(params.isDeleting) {
-    //                     if ( this.domain.gageRRGridData && this.domain.gageRRGridData.length > 0 ) {
-    //                         let rowIndex = this.domain.gageRRGridData.indexOf( this.domain.selectedListRow );
-    //                         if ( rowIndex > -1 ) {
-    //                             this.domain.gageRRGridData.splice( rowIndex, 1 );
-    //                         }
-    //                     }
-    //                     if ( this.domain.currentGridResults && this.domain.currentGridResults.length > 0 ) {
-    //                         let rowIndex = this.domain.currentGridResults.indexOf( this.domain.selectedListRow );
-    //                         if ( rowIndex > -1 ) {
-    //                             this.domain.currentGridResults.splice( rowIndex, 1 );
-    //                         }
-    //                     }
-    //                     this.domain.selectedListRow = null;
-    //                     this.domain.originalRecord = null;
-    //                     this.$state.go( "app.snprocreporttype.snprocreporttypelist", {},  { "reload": 'app.snprocreporttype.snprocreporttypelist' } );
-    //                     return;
-    //                 }
-                    
-    //                 this.setRecord( data.data.snProcRptRec, this.Scope );
-    //             }
-    //         });
-    //     }
-    // }
+    saveDataToDb() {
+        $log.info( "saveDataToDb" );
+        let params = {};
+        params.header = this.domain.selectedListRow;
+        params.details = this.domain.details;
+        let isNew = false;
+        if(!params.header.gtrrsn) {
+            isNew = true;
+        }
+
+        this.dataService.saveGtRrValues(params).then( data => {
+            $log.info("saveGtRrValues result: ", data);
+            if(data.data.message) {
+                let warningMessage = this.getVariMessage(data.data.message);
+                this.dialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+            } else {
+                this.clearChanged();
+                this.domain.details = data.data.details;
+                this.domain.origDetails = angular.copy(this.domain.details);
+                if(isNew) {
+                    this.domain.currentGridResults.push(data.data.header);
+                    this.lastRecord( "save" );
+                } else {
+                    this.domain.currentGridResults[this.domain.currentGageRRRecordIndex] = data.data.header;
+                    this.setRecord( this.domain.currentGridResults[this.domain.currentGageRRRecordIndex], "save" );
+                }
+            }
+        });
+        
+    }
+
+    createResults(sn, trial) {
+        let rec = {};
+        rec.businessUnit = this.userData.businessUnit;
+        rec.gtrrsn = 0;
+        rec.gtRrResultslPk = 0;
+        rec.sessionSn = sn;
+        rec.trialNumber = trial;
+        return rec;
+    }
+
+    createDetail(sn) {
+        let rec = {}
+        rec.businessUnit = this.userData.businessUnit;
+        rec.gtrrsn = 0;
+        rec.gtRrDetailPk = 0;
+        rec.sessionSn = sn;
+        rec.trial = [];
+        rec.trial.push(this.createResults(sn,1));
+        rec.trial.push(this.createResults(sn,2));
+        rec.trial.push(this.createResults(sn,3));
+        return rec;
+    }
 
     createNewRecord(){
-        // this.domain.recordCreationInProcess = true;
-        // this.domain.saveDataDisable = this.domain.recordCreationInProcess ? false : true;
-        // this.domain.createNewDisable = true
-        // this.domain.deleteDisable = true
-        // this.domain.dataChanged = true;
+        this.domain.recordCreationInProcess = true;
+        this.domain.dataChanged = true;
 
+        this.domain.selectedListRow = {};
+        this.domain.selectedListRow.gtRrHeaderPk = 0;
+        this.domain.selectedListRow.gtrrsn = 0;
+        this.domain.selectedListRow.businessUnit = this.userData.businessUnit;
 
-        // this.domain.selectedListRow = {};
-        // this.domain.selectedListRow.snDevHistRptPk = 0;
-        // this.domain.selectedListRow.isTextRevised = "F";
-        // this.domain.selectedListRow.snRptType = "";
-        // this.domain.selectedListRow.snRptTypeOrder = null;
-        // this.domain.selectedListRow.listNc = "F";
-        // this.domain.selectedListRow.listLinkedCa = "F";
-        // this.domain.selectedListRow.listRiSummary = "F";
-        // this.domain.selectedListRow.listIpSummary = "F";
-        // this.domain.selectedListRow.listTiSummary = "F";
-        // this.domain.selectedListRow.useDevHistOnly = "F";
-        // this.domain.selectedListRow.showDevHistApproval = "F";
-        // this.domain.selectedListRow.addPageFooter = "F";
-        // this.domain.selectedListRow.pageFooterMtsn = 0;
-        // this.domain.selectedListRow.businessUnit = this.userData.businessUnit;
+        this.domain.details = [];
+        this.domain.details.push(this.createDetail(1));
+        this.domain.details.push(this.createDetail(2));
+        this.domain.details.push(this.createDetail(3));
 
-
-        // this.$state.go( "app.snprocreporttype.snprocreporttypegeneral", {},  { "reload": 'app.snprocreporttype.snprocreporttypegeneral' } );
+        this.$state.go( "app.gagerr.gagerranalysis.gagerrappraiser", {},  { "reload": 'app.gagerr.gagerranalysis.gagerrappraiser' } );
     }
 
     cancelEdit () {
-        this.domain.saveDataDisable = true;
-        this.domain.createNewDisable = false;
-        this.domain.deleteDisable = false;
         this.domain.dataChanged = false;
         this.domain.recordCreationInProcess = false;
         this.domain.selectedListRow = angular.copy(this.domain.originalRecord);
-        this.parentScope.$broadcast( 'RECORD_CHANGED_OR_SAVED_OR_CANCELED' );
-    }
-
-    // validateData(){
-    //     let isValid = true;
-    //     this.warningMessage = "";
-    //     if(!this.domain.selectedListRow.snRptType){
-    //         this.warningMessage = this.vari[0].PLEASE_ENTER_SN_REPORT_SETUP_TYPE;
-    //     }
-    //     else if(!this.domain.selectedListRow.snRptTypeOrder){
-    //         this.warningMessage = this.vari[0].PLEASE_ENTER_A_DISAPLAY_ORDER;
-    //     }
-
-    //     if(this.warningMessage){
-    //         isValid = false;
-    //         angular.element( "#gageRRParentWarningModal" ).modal( "show" );
-    //     }
-    //     return isValid;
-    // }
-
-    dataModified(){
-        if (!this.isGageRRViewOnly() ) {
-            this.domain.dataChanged = true;
-            this.domain.saveDataDisable = false;
-            this.domain.createNewDisable = true;
-            this.domain.deleteDisable = true;
+        if(this.domain.origDetails) {
+            this.domain.details = angular.copy(this.domain.origDetails);
         }
+        this.parentScope.$broadcast( 'RECORD_CHANGED_OR_SAVED_OR_CANCELED' );
     }
 
     
     checkIfUnsavedDataAvailable(){
         if(this.domain.dataChanged){
-            this.warningMessage = this.vari[0].SAVE_DATA_WARNING;
-            angular.element( "#gageRRParentWarningModal" ).modal( "show" );
+            let warningMessage = this.vari[0].SAVE_DATA_WARNING;
+            this.dialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             return true
         }
         return false;
@@ -290,6 +294,9 @@ class GageRRController extends ComponentController {
         angular.element('#assetNumberQuery').modal("hide")
         if(selectedRows && selectedRows.length > 0){
             this.domain.selectedListRow.toolNum = selectedRows[0].toolNum;
+            this.domain.selectedListRow.toolDesc = selectedRows[0].toolNumDesc;
+            this.domain.selectedListRow.toolType = selectedRows[0].gtype;
+            this.domain.selectedListRow.toolFamily = selectedRows[0].toolFamily;
         }
     }
 
