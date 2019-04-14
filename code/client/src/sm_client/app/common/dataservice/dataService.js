@@ -1,4 +1,4 @@
-// LINT_TAG DB79491CC530889F42E8A7C010620516CB08C0567CDB510B133030C353700C9C
+// LINT_TAG E2E1E1D10DACE148CB2CF2DA4075C506596EEC2B59918973E5D30A4202B2BE6
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -7108,6 +7108,10 @@ class DataService {
 
     sampleMethodToSampleSizeSaveOrUpdate(params) {
         return this.doPut('cm/sampleMethodToSampleSizeSaveOrUpdate', params);
+    }
+
+    gtProcessDeleteCritRow(params) {
+        return this.doPut('gt/gtProcessDeleteCritRow', params);
     }
 
     static factory($q, $http, restService) {
