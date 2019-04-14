@@ -9741,3 +9741,4 @@ AUTO_CREATE_LOT_CONFIGURATION = When Applying a Lot Number Assignment, Auto-Crea
 WORK_ORDER_AS_LOT_CODE = Assign Work Order Number as Lot Code
 EXPLODE_BOM = Explode BOM Reference Designator/ Serialized QuantitySTANDARD_COMMENT = Standard Comment
 CA_CATEGORY_CODE = CA Category Code
+DUPLICATE_CORRECTIVE_ACTION_CODE_EXIST = A Duplicate Corrective Action Code Exist. Please re-enter.

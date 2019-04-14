@@ -2600,9 +2600,15 @@ public class CorrectiveActionService extends BaseDAO {
         for (int i = 0; i < request.getTaskPlanTemplateLowerData().size(); i++) {
             GCaCode caCodeData = correctiveActionDAO.getCaCodeData(request.getTaskPlanTemplateLowerData().get(i).getCorrectCode(), request.getTaskPlanTemplateLowerData().get(i).getBusinessUnit());
             if (!isNull(caCodeData)) {
-                if (request.getOldRecordKey() != 0) {
-                    correctiveActionDAO.deleteCaCodeTemplateData(request.getOldRecordKey());
+                List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(request.getTaskPlanTemplateLowerData().get(i).getBusinessUnit());
+                List<CaTaskPlanTemplateLower> existingRecs = correctiveActionDAO.getCaTaskPlanTemplateLowerData(request.getTaskPlanTemplateLowerData().get(i).getTemplateUlsn(), businessUnits, request.getTaskPlanTemplateLowerData().get(i).getCorrectCode());
+                if(existingRecs.size() > 0){
+                    response.setMessage("DUPLICATE_CORRECTIVE_ACTION_CODE_EXIST");
+                    return response;
                 }
+//                if (request.getOldRecordKey() != 0) {
+//                    correctiveActionDAO.deleteCaCodeTemplateData(request.getOldRecordKey());
+//                }
                 CaTaskPlanTemplateLower caTaskPlanTemplateLower = new CaTaskPlanTemplateLower();
                 PropertyHelper.copyProperties(request.getTaskPlanTemplateLowerData().get(i), caTaskPlanTemplateLower);
 //                if(memo Text update){
