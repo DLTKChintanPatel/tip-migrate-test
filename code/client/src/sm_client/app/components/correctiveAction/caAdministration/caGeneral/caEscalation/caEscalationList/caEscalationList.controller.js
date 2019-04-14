@@ -165,7 +165,7 @@ class caEscalationListController extends caEscalationController {
             {
                 "alignment":    'center',
                 "dataField":    'businessUnit',
-                "caption":      lang.PROJECT,
+                "caption":      lang.BUSINESS_UNIT,
                 "cssClass":     'readonly'
             },
         ];

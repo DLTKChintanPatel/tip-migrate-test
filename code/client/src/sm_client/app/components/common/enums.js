@@ -1020,6 +1020,10 @@ class Enums {
         this.SAMPLE_METHOD_FOR_SAMPLE_SIZE_RELATION_LIST_GENERIC_NAME = "sampleMethodForSampleSizeRelationListGenericName";
         this.SAMPLE_METHOD_TO_SAMPLE_SIZE_RELATION_LIST_GRID_CONTAINER = "sampleMethodToSampleSizeRelationListGridContainer";
         this.SAMPLE_METHOD_TO_SAMPLE_SIZE_RELATION_LIST_GENERIC_NAME = "sampleMethodToSampleSizeRelationListGenericName";
+
+        // PO Audit constants
+        this.PO_AUDIT_GRID_CONTAINER = "poAuditGridContainer";
+        this.PO_AUDIT_GENERIC_NAME = "poAuditGenericName";
     }
 }
 

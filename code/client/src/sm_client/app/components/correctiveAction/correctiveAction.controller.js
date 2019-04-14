@@ -770,7 +770,7 @@ class CorrectiveActionController extends ComponentController {
             $log.info( "Select Corrective Action before continue." );
             isValid = false;
             // this.warningMessage = "Select Corrective Action before continue.";
-            // angular.element('#warningMess').modal('show');
+            // angular.element('#warningMessCa').modal('show');
         }
         //Todo
         return isValid;
@@ -782,14 +782,14 @@ class CorrectiveActionController extends ComponentController {
         if ( !this.isNullOrEmpty( this.caRecord.casn ) ) {
             if ( this.userData.restrictSupplier && this.defaultContacts.length == 0 ) {
                 this.warningMessage = this.vari[0].NO_CONTACT_FOR_REASSIGN;
-                angular.element( '#warningMess' ).modal( 'show' );
+                angular.element( '#warningMessCa' ).modal( 'show' );
             } else {
                 angular.element( '#reassignModel' ).modal( 'show' );
                 openReassignModal( this.caType, this, "CA" );
             }
         } else {
             this.warningMessage = this.vari[0].SAVE_CA_FIRST;
-            angular.element( '#warningMess' ).modal( 'show' );
+            angular.element( '#warningMessCa' ).modal( 'show' );
         }
     }
 
@@ -808,16 +808,16 @@ class CorrectiveActionController extends ComponentController {
             this.dataService.reassignCa( params ).then( data =>{
                 if ( data.data.message ) {
                     self.warningMessage = data.data.message;
-                    angular.element( '#warningMess' ).modal( 'show' );
+                    angular.element( '#warningMessCa' ).modal( 'show' );
                 } else {
                     self.updateCaRecordFieldAfterReassign( self, data.data.caRecord );
                     self.warningMessage = self.vari[0].CA_REASSIGNED_TO + " " + data.data.caRecord.caWhoResp;
-                    angular.element( '#warningMess' ).modal( 'show' );
+                    angular.element( '#warningMessCa' ).modal( 'show' );
                 }
             } );
         } else {
             this.warningMessage = this.vari[0].SAVE_CA_FIRST;
-            angular.element( '#warningMess' ).modal( 'show' );
+            angular.element( '#warningMessCa' ).modal( 'show' );
         }
     }
 
@@ -831,7 +831,7 @@ class CorrectiveActionController extends ComponentController {
         caRecord.caWhoResp = data.caWhoResp;
         caRecord.correctPk = data.correctPk;
         self.domain.setCaRecord( caRecord );
-        super.setHeaderInfo( caRecord, self.parentScope );
+        this.setHeaderInfo( caRecord, this.Scope);
     }
 
     constructDownloadForm () {

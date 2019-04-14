@@ -1,4 +1,4 @@
-// LINT_TAG AA4D308BC0F266D3603F2AE59E4CB9920A8FA1713A1CE47F03D8803F2F70C5BD
+// LINT_TAG 2A06FBFB4AD7EF522F37C4BD12094F34A77EF3114054C94FB64769092B736CD5
 'use strict';
 import $log from 'hlog';
 import ComponentController from './components/components.controller';
@@ -2104,6 +2104,12 @@ class AppController extends ComponentController {
                                 "url": "app.inspectionleveltolotqty.inspectionlevellist",
                                 "accessType": this.userData.menuAccessMap.RIfrmGInspLevelToLot99 ? this.userData.menuAccessMap.RIfrmGInspLevelToLot99.accessType : "N"
                             },
+                            {
+                                "isVisible": this.userCanViewPage('NCfrmProjectToProgram199'),
+                                "name": lang.PROJECT_TO_PROGRAM_RELATION,
+                                "url": "app.projecttoprogramrelation.projecttoprogramrelationquery",
+                                "accessType": this.userData.menuAccessMap.NCfrmProjectToProgram199 ? this.userData.menuAccessMap.NCfrmProjectToProgram199.accessType : "N"
+                            },
                         ]
                     },
                     {
@@ -2456,9 +2462,6 @@ class AppController extends ComponentController {
                                 ]
                             }
                         ]
-                    },
-                    {
-                        "menuName": lang.SET_UP
                     }
                 ]
             }
@@ -2998,9 +3001,6 @@ class AppController extends ComponentController {
                         ]
                             }
                         ]
-                    },
-                    {
-                        "menuName": lang.SET_UP
                     }
                 ]
             }

@@ -1,4 +1,4 @@
-// LINT_TAG E2E1E1D10DACE148CB2CF2DA4075C506596EEC2B59918973E5D30A4202B2BE6
+// LINT_TAG 2A098DF6BD3E715419EF8A70F6DD7155EFBD33629A5BE7A133976E315DF76B0D
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -6355,7 +6355,7 @@ class DataService {
     }
 
     saveCaEscalationData(params) {
-        return this.doPut('ncGeneral/saveCaEscalationData', params);
+        return this.doPut('caGeneral/saveCaEscalationData', params);
     }
 
     getCaTaskPlanTemplateNameData(params) {
@@ -7068,6 +7068,14 @@ class DataService {
 
     getGageRrDetailsResults(params){
         return this.doPut('gt/getGageRrDetailsResults', params);
+    }
+
+    saveGtRrValues(params) {
+        return this.doPut('gt/saveGtRRValues', params);
+    }
+
+    deleteGtRrRecord(params) {
+        return this.doPut('gt/deleteGtRrRecord', params);
     }
 
     getRiRecordAuditList(params) {

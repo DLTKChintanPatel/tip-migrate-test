@@ -1,4 +1,4 @@
-// LINT_TAG 6BB1E9694935D36984784038F1F51F91693CECEF2486AC65B37C5BF4BA872D71
+// LINT_TAG 940B4EB28F9C1C607765716905E5C3D95FFA2F2908525FA4A9167658AC8979A2
 'use strict';
 import $log from 'hlog';
 
@@ -642,6 +642,41 @@ class PurchasingDetailService {
             }
         ];
         
+        return columns;
+    }
+
+    getPoAuditTrailListGridColumns(lang) {
+        let columns = [{
+                alignment: 'center',
+                dataField: 'routeCode',
+                caption: lang.ROUTE_CODE
+            },
+            {
+                alignment: 'center',
+                dataField: 'planningStatus',
+                caption: lang.PLANNING_STATUS
+            },
+            {
+                alignment: 'center',
+                dataField: 'inspRequired',
+                caption: lang.INSPECTION_REQUIRED
+            },
+            {
+                alignment: 'center',
+                dataField: 'revision',
+                caption: lang.REVISION
+            },
+            {
+                alignment: 'center',
+                dataField: 'revisedBy',
+                caption: lang.REVISED_BY
+            },
+            {
+                alignment: 'center',
+                dataField: 'dateRevised',
+                caption: lang.DATE_REVISED
+            },
+        ];
         return columns;
     }
     

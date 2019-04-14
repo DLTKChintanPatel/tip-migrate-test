@@ -1,4 +1,4 @@
-// LINT_TAG 43C8DF32286CBF3CD75F3047DD287A58D05DCC2CA1D210183CA7324E24F4FB0A
+// LINT_TAG 8E67D8C50763AD98866E9BFC93F83A683E10F74600284FD486364DEA8B17B628
 'use strict';
 import $log from 'hlog';
 import GtProcessController from '../gtProcess.controller';
@@ -398,11 +398,11 @@ class GtProcessIdentController extends GtProcessController {
 
     
     loadCommentData() {
-        if ( this.domain.gtProcessIdent && this.domain.gtProcessIdent.gtMasterMtsn > 0 && this.domain.gtProcessIdent.gtMasterMtsn != this.domain.gtProcessIdent.gtMasterMtsnLoaded ) {
+        if ( this.domain.gtProcessIdent && this.domain.gtSelectRow.gtMasterMtsn > 0 && this.domain.gtSelectRow.gtMasterMtsn != this.domain.gtProcessIdent.gtMasterMtsnLoaded ) {
             let memoRequestDto = {
                 "moduleType": "GT",
                 "rStatus": "A",
-                "mtsn": this.domain.gtProcessIdent.gtMasterMtsn,
+                "mtsn": this.domain.gtSelectRow.gtMasterMtsn,
                 "businessUnit": this.userData.businessUnit
             };
             if (memoRequestDto.mtsn != null && memoRequestDto.mtsn != 0) {
@@ -439,6 +439,7 @@ class GtProcessIdentController extends GtProcessController {
     updateViews(self) {
         $log.info('updateViews');
         self.dataLoading = true;
+        this.domain.recordEdited = false;
         self.formatDate(self);
         self.loadCommentData();
         self.domain.gtProcessOrig = angular.copy(self.domain.gtProcessIdent);
