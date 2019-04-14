@@ -7118,6 +7118,10 @@ class DataService {
         return this.doPut('cm/sampleMethodToSampleSizeSaveOrUpdate', params);
     }
 
+    gtProcessDeleteCritRow(params) {
+        return this.doPut('gt/gtProcessDeleteCritRow', params);
+    }
+
     static factory($q, $http, restService) {
         // http://www.sitepoint.com/writing-angularjs-apps-using-es6/
         return new DataService($q, $http, restService);

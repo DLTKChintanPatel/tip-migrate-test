@@ -279,13 +279,13 @@
                     <div class="row equal-margin">
                         <div class="col-md-6">
                             <label>
-                                <div dx-check-box="{value: true}" ng-model="vm.nonConformance.allowSubscribeOwnLogin"></div>
+                                <div dx-check-box="{value: true, onValueChanged: vm.allowSubscribeOwnLoginUpdated}" ng-model="vm.nonConformance.allowSubscribeOwnLogin"></div>
                                 {{vm.vari[0].ALLOW_SUBSCRIPTION_OF_DOCUMENTS_TO_CURRENTLY_LOGGED_IN_USER_ONLY}}
                             </label>
                         </div>
                         <div class="col-md-6">
                             <label>
-                                <div dx-check-box="{value: true}" ng-model="vm.nonConformance.allowSubscribeAllLogin"></div>
+                                <div dx-check-box="{value: true, onValueChanged: vm.allowSubscribeAllLoginUpdated}" ng-model="vm.nonConformance.allowSubscribeAllLogin"></div>
                                 {{vm.vari[0].ALLOW_SUBSCRIPTION_OF_DOCUMENTS_TO_ANY_LOGIN_ID}}
                             </label>
                         </div>
