@@ -1,4 +1,4 @@
-// LINT_TAG E39C93A3568706A4566E57BAACEAF03F845F45310C616CE0582D39E19E07E63C
+// LINT_TAG 8FA97F32C71D83A4D33AB70F2C0E85547DA41F024E1E492A18016BE2BBC4411B
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -7,6 +7,7 @@
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GtRrDetail;
+import com.tiptech.tipqadatamodel.domain.GtRrHeader;
 import com.tiptech.tipqadatamodel.domain.GtRrResults;
 import com.tiptech.tipqadatamodel.dto.GageRRAnalysisObj;
 import com.tiptech.tipqadatamodel.dto.GageRRAnalysisQueryResonseDTO;
@@ -22,6 +23,7 @@ import javax.persistence.criteria.Predicate;
 import javax.persistence.criteria.Root;
 import org.hibernate.SQLQuery;
 import org.hibernate.Session;
+import org.hibernate.query.NativeQuery;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -35,7 +37,14 @@ public class GtRrHeaderDAO extends BaseDAO{
     
     public GageRRAnalysisQueryResonseDTO getGageRRAnalysisQueryResult(String businessUnit, Number sessionNumber, String customer, String partNumber, BigDecimal nominal, BigDecimal tolerancePlus, BigDecimal toleranceMinus, String toolNum, Date dateStartedFrom, Date dateStartedTo, String performedBy, String toolFamily ){
         StringBuilder sql = new StringBuilder(256);
-        sql.append("SELECT HEADER.*, GT.TOOL_NUM_DESC, GT.GTYPE FROM GT_RR_HEADER HEADER LEFT JOIN GT_MASTER GT ON HEADER.TOOL_NUM = GT.TOOL_NUM AND HEADER.BUSINESS_UNIT = GT.BUSINESS_UNIT \n");
+        sql.append("SELECT HEADER.GTRRSN, HEADER.BUSINESS_UNIT, HEADER.CUSTOMER_NAME, HEADER.PART_NUMBER, ");
+        sql.append("HEADER.TOOL_NUM, HEADER.CHARACTERISTIC, HEADER.NOMINAL, HEADER.TOLERANCE_PLUS, ");
+        sql.append("HEADER.TOLERANCE_MINUS, HEADER.DATE_MODIFIED, HEADER.WHO_MODIFIED, HEADER.REP_EV, ");
+        sql.append("HEADER.REP_AV, HEADER.RR, HEADER.PART_PV, HEADER.TOTAL_TV, HEADER.EQPVAR, HEADER.APPRVARI, ");
+        sql.append("HEADER.RRPERCENT, HEADER.PARTVARI, HEADER.EQPTOL, HEADER.APPRTOL, HEADER.RRPERCENTTOL, ");
+        sql.append("HEADER.PARTVARTOL, HEADER.XBARBAR, HEADER.RBARBAR, HEADER.XUCL, HEADER.XLCL, HEADER.RUCL, ");
+        sql.append("HEADER.RLCL, HEADER.RP, HEADER.XDIFF, HEADER.TOOL_FAMILY, HEADER.GT_RR_HEADER_PK, ");
+        sql.append("GT.TOOL_NUM_DESC, GT.GTYPE FROM GT_RR_HEADER HEADER LEFT JOIN GT_MASTER GT ON HEADER.TOOL_NUM = GT.TOOL_NUM AND HEADER.BUSINESS_UNIT = GT.BUSINESS_UNIT \n");
         sql.append("WHERE HEADER.BUSINESS_UNIT = :businessUnit \n");
         if(!isNull(sessionNumber)){
             sql.append(" AND (HEADER.GTRRSN = :sessionNumber) \n"); 
@@ -194,5 +203,84 @@ public class GtRrHeaderDAO extends BaseDAO{
         List<GtRrResults> response = session.createQuery(criteria).getResultList();
         
         return response;
+    }
+    
+    public GtRrHeader getGtRrHeader(Session session, long pk) {
+        CriteriaBuilder builder = session.getCriteriaBuilder();
+        CriteriaQuery<GtRrHeader> criteria = builder.createQuery(GtRrHeader.class);
+        Root<GtRrHeader> root = criteria.from(GtRrHeader.class);
+
+        final List<Predicate> predicates = new ArrayList<>(1);
+
+        predicates.add(builder.equal(root.get("gtRrHeaderPk"), pk));
+        criteria.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
+
+        List<GtRrHeader> response = session.createQuery(criteria).getResultList();
+        
+        if(response.isEmpty()) {
+            return null;
+        }
+        
+        return response.get(0);
+    }
+    
+    private boolean deleteGtRrHeader(Session session, long gtrrsn, String businessUnit) {
+        String sql = "DELETE FROM GT_RR_HEADER WHERE GTRRSN = :gtrrsn AND BUSINESS_UNIT = :busUnit ";
+        
+        NativeQuery query = session.createNativeQuery(sql.toString());
+        query.setParameter("busUnit", businessUnit);
+        query.setParameter("gtrrsn", gtrrsn);
+        
+        int cnt = query.executeUpdate();
+        
+        if (cnt > 0) {
+            return true;
+        }
+        return false;
+    }
+    
+    private boolean deleteGtRrDetail(Session session, long gtrrsn, String businessUnit) {
+        String sql = "DELETE FROM GT_RR_DETAIL WHERE GTRRSN = :gtrrsn AND BUSINESS_UNIT = :busUnit ";
+        
+        NativeQuery query = session.createNativeQuery(sql.toString());
+        query.setParameter("busUnit", businessUnit);
+        query.setParameter("gtrrsn", gtrrsn);
+        
+        int cnt = query.executeUpdate();
+        
+        if (cnt > 0) {
+            return true;
+        }
+        return false;
+    }
+    
+    private boolean deleteGtRrResults(Session session, long gtrrsn, String businessUnit) {
+        String sql = "DELETE FROM GT_RR_RESULTS WHERE GTRRSN = :gtrrsn AND BUSINESS_UNIT = :busUnit ";
+        
+        NativeQuery query = session.createNativeQuery(sql.toString());
+        query.setParameter("busUnit", businessUnit);
+        query.setParameter("gtrrsn", gtrrsn);
+        
+        int cnt = query.executeUpdate();
+        
+        if (cnt > 0) {
+            return true;
+        }
+        return false;
+    }
+    
+    public boolean deleteGtRrRecord(long gtrrsn, String businessUnit) throws Exception {
+
+        Session session = sessionFactory.getCurrentSession();
+
+        boolean hres = deleteGtRrHeader(session, gtrrsn, businessUnit);
+        boolean dres = deleteGtRrDetail(session, gtrrsn, businessUnit);
+        boolean rres = deleteGtRrResults(session, gtrrsn, businessUnit);
+
+        if(!hres || !dres || !rres) {
+            throw new Exception("Not all deletes succeeded. Rolled back");
+        }
+
+        return true;
     }
 }

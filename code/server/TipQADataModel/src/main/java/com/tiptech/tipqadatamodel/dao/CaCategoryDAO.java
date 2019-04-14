@@ -59,10 +59,10 @@ public class CaCategoryDAO {
         Criteria cr = session.createCriteria(CaCategory.class);
         cr.add(Restrictions.in("businessUnit", businessUnitList));
         if(!isNullorEmpty(req.getCaCategory())){
-            cr.add(Restrictions.eq("caCategory", req.getCaCategory()));
+            cr.add(Restrictions.like("caCategory", req.getCaCategory()));
         }
         if(!isNullorEmpty(req.getCaCategoryDesc())){
-            cr.add(Restrictions.eq("caCategoryDesc", req.getCaCategoryDesc()));
+            cr.add(Restrictions.like("caCategoryDesc", req.getCaCategoryDesc()));
         }
         if("I".equals(req.getRStatus())){
             cr.add(Restrictions.eq("RStatus", "I"));

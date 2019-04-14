@@ -865,7 +865,7 @@ public class NonconformanceService {
                             nonconformance.getNcWhoResp(), nonconformance.getNcDeptResp(), nonconformance.getNcRev(),
                             null, userInfo.getLoginId(), nonconformance.getBusinessUnit());
 
-        createNcEmail(nonconformance);
+        createNcEmail(nonconformance, null);
 
 //        aRequest.setNcsn(nonconformance.getNcsn());
 //        aRequest.setNcnumber(nonconformance.getNcnumber());
@@ -994,7 +994,7 @@ public class NonconformanceService {
             }
 
             if (!"CLS".equals(fetched.getNcStatus()) && !previousResp.equals(fetched.getNcWhoResp())) {
-                createNcEmail(fetched);
+                createNcEmail(fetched, null);
             }
         }
 
@@ -1245,7 +1245,7 @@ public class NonconformanceService {
         return aNonconformance;
     }
 
-    private void createNcEmail(Nonconform aNonconformance) throws Exception{
+    private void createNcEmail(Nonconform aNonconformance, String agingMemo) throws Exception{
         String customEmailValue = "";
 
         if (!isNullorEmpty(aNonconformance.getNcPn())) {
@@ -1273,7 +1273,7 @@ public class NonconformanceService {
         }
 
         emailService.createEmailRecord(null, aNonconformance.getNcnumber(), "NC", aNonconformance.getNcWhoResp(), aNonconformance.getNcStatus(),
-                                        userInfo.getLoginId(), aNonconformance.getBusinessUnit(), null, null, customEmailValue, aNonconformance.getNcsn(),
+                                        userInfo.getLoginId(), aNonconformance.getBusinessUnit(), agingMemo, null, customEmailValue, aNonconformance.getNcsn(),
                                         0, aNonconformance.getNcQtyNc(), null, null, null, false, false, "", "", "");
 
     }
@@ -3453,7 +3453,7 @@ public class NonconformanceService {
         }
 
         if (!"CLS".equals(fetched.getNcStatus()) && !previousResp.equals(fetched.getNcWhoResp())) {
-            createNcEmail(fetched);
+            createNcEmail(fetched, agingMemo);
         }
         return fetched;
     }
