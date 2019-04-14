@@ -6355,7 +6355,7 @@ class DataService {
     }
 
     saveCaEscalationData(params) {
-        return this.doPut('ncGeneral/saveCaEscalationData', params);
+        return this.doPut('caGeneral/saveCaEscalationData', params);
     }
 
     getCaTaskPlanTemplateNameData(params) {
@@ -7116,6 +7116,10 @@ class DataService {
 
     sampleMethodToSampleSizeSaveOrUpdate(params) {
         return this.doPut('cm/sampleMethodToSampleSizeSaveOrUpdate', params);
+    }
+
+    gtProcessDeleteCritRow(params) {
+        return this.doPut('gt/gtProcessDeleteCritRow', params);
     }
 
     static factory($q, $http, restService) {
