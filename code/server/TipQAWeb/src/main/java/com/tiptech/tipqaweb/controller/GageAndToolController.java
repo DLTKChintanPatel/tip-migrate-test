@@ -40,6 +40,7 @@ import com.tiptech.tipqaservices.dto.SaveUpdateRecordToolUsagesRequestDTO;
 import com.tiptech.tipqaservices.service.GageAndToolService;
 import com.tiptech.tipqaservices.service.SaveGtTransactionInTransferInRequestDTO;
 import com.tiptech.tipqadatamodel.aspect.Loggable;
+import com.tiptech.tipqadatamodel.dto.DeleteGtProcessRowRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GageRRAnalysisQueryResonseDTO;
 import com.tiptech.tipqadatamodel.dto.GtProcCalibResultsResponseDTO;
 import com.tiptech.tipqadatamodel.dto.GtProcessResponseDTO;
@@ -506,6 +507,22 @@ public class GageAndToolController {
         return response;
     }
     
+    @RequestMapping(value = "gt/gtProcessDeleteCritRow", method = RequestMethod.PUT)
+    public GtProcessResponseDTO gtProcessDeleteCritRow(@RequestBody DeleteGtProcessRowRequestDTO req) {
+        GtProcessResponseDTO response = null;
+        try {
+            if (req != null && req.validate()) {
+                response = gageAndToolService.gtProcessDeleteCritRow(req);
+            }
+        } catch (Throwable e) {
+            logger.error(e.getMessage(), e);
+            response = new GtProcessResponseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+    
     @RequestMapping(value = "gt/getGtPmSchedulingList", method = RequestMethod.PUT)
     public GtPrevMaintSchedulingResponseDTO getGtPmSchedulingList(@RequestBody GtProcCalibPmResultsRequestDTO request){
         GtPrevMaintSchedulingResponseDTO response = null;
@@ -528,7 +545,7 @@ public class GageAndToolController {
         try {
             if (request != null && request.validate()) {
                 response = gageAndToolService.saveGtRRValues(request);
-            }
+}
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
             response = new GtRRValuesDTO();

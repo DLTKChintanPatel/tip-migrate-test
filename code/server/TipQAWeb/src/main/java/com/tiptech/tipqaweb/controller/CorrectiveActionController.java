@@ -1124,7 +1124,7 @@ public class CorrectiveActionController {
         return response;
     }
     
-    @RequestMapping(value = "/ncGeneral/saveCaEscalationData", method = RequestMethod.PUT)
+    @RequestMapping(value = "/caGeneral/saveCaEscalationData", method = RequestMethod.PUT)
     public @ResponseBody
     CorrectListResponseDTO saveCaEscalationData(@RequestBody SaveCaEscalationDataRequestDTO req) {
         CorrectListResponseDTO response = null;

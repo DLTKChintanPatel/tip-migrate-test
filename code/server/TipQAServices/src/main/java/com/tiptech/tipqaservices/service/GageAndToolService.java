@@ -64,6 +64,7 @@ import com.tiptech.tipqadatamodel.domain.ZNextId;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GageRRAnalysisObj;
+import com.tiptech.tipqadatamodel.dto.DeleteGtProcessRowRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GageRRAnalysisQueryResonseDTO;
 import com.tiptech.tipqadatamodel.dto.GtAllowPairDTO;
 import com.tiptech.tipqadatamodel.dto.GtCalCriteriaSpecificCalibrationRequestDTO;
@@ -1923,8 +1924,8 @@ public class GageAndToolService {
                     gtMaster.setCalUses(gtMaster.getCalUses() != null? gtMaster.getCalUses() + 1 : 1);
                     
                     gtMaster.setCalStatus("C");
-                    gtMasterDAO.saveOrUpdateGtMaster(gtMaster, false);
-                }
+                        gtMasterDAO.saveOrUpdateGtMaster(gtMaster, false);
+                    }
                 else{
                     this.handlePMCompletion(gtCalRecordFromReq, gtMaster, request.getGtCalRecordDTO().getGtsn(), request.getGtCalRecordDTO().getToolNum(), today, gtType);
                 }
@@ -2029,10 +2030,10 @@ public class GageAndToolService {
     private String validateSupplierByGtParams(String supplier, GtType gtType, String businessUnit){
         String errorString = "";
         if(!isNullorEmpty(supplier)){
-            GVendor aRecord = supplierDAO.getSupplier(supplier, businessUnit, userService.getParentBusinessUnit(businessUnit));
-            if("F".equals(aRecord.getToolMfgOnly()) && "T".equals(gtType.getToolMfgOnly())){
-                errorString = "ENTER_VALID_SUPPLIER_THAT_IS_LIMITED_TO_TOOL_MFG";
-            }
+        GVendor aRecord = supplierDAO.getSupplier(supplier, businessUnit, userService.getParentBusinessUnit(businessUnit));
+        if("F".equals(aRecord.getToolMfgOnly()) && "T".equals(gtType.getToolMfgOnly())){
+            errorString = "ENTER_VALID_SUPPLIER_THAT_IS_LIMITED_TO_TOOL_MFG";
+        }
         }
         return errorString;
     }
@@ -2227,26 +2228,33 @@ public class GageAndToolService {
     public GtProcessResponseDTO saveUpdateGtProcess(SaveUpdateGtProcessRequestDTO req) throws Exception {
         GtProcessResponseDTO response = new GtProcessResponseDTO();
         GtMaster gtMaster = gtMasterDAO.getGtMaster(req.getBusinessUnit(), req.getAssetNumber());
+        List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(gtMaster.getBusinessUnit());
+        
+        //calRecord Record needed for return object
+        GtCalRecord calRecord = new GtCalRecord();
         
         //generate toolCriteria a num results - on init find criteria else check for newly created
         if(req.isIsInit()){
-            generateGtCalRecord(gtMaster, req.getProcessInit());
+            calRecord = generateGtCalRecord(gtMaster, req.getProcessInit());
         } else {
             if(!isNull(req.getToolCriteria())){
                 updateToolCriteria(gtMaster, req.getToolCriteria());
-            }         
+				gtToolCriteriaDTO toolCritDTO = updateToolCriteria(gtMaster, req.getToolCriteria());
+            	calRecord.setGtsn(toolCritDTO.getGtsn());
+        	}
         }
         if(!isNull(req.getGtCalRecord())){
             gtCalRecordDAO.saveUpdateGtCalRecord(req.getGtCalRecord());
             GtCalRecord gtCalRecord = gtCalRecordDAO.getGtCalRecord(req.getBusinessUnit(), req.getGtCalRecord().getGtsn());
             response.setGtCalRecord(gtCalRecord);
         }
-
+        
+        
         return response;
     }
     
-    private String updateToolCriteria(GtMaster gtMaster, List<gtToolCriteriaSaveDTO> toolCriteria) throws Exception{
-        String response = "";
+    private gtToolCriteriaDTO updateToolCriteria(GtMaster gtMaster, List<gtToolCriteriaSaveDTO> toolCriteria) throws Exception{
+        gtToolCriteriaDTO response = new gtToolCriteriaDTO();
         List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(gtMaster.getBusinessUnit());
         //because we save after each criteria is changed we can set this outside the for loop because all the edited measures are going to be the same calResult
         GtCalResult updateCalRecord = new GtCalResult();
@@ -2262,20 +2270,24 @@ public class GageAndToolService {
                     List<GtCriteriaDTO> newCritList = new ArrayList<>();
                     GtCriteriaDTO gtCriteriaDTO = new GtCriteriaDTO();
                     copyProperties( comCrit, gtCriteriaDTO );
+                    gtCriteriaDTO.setCritType("C");
+                    gtCriteriaDTO.setCritCodeOrder(0L);
                     newCritList.add(gtCriteriaDTO);
                     createGtToolCriteria(gtCalRecord, newCritList);
                 } else {
                     if(comCrit == null){
-                        response = "ENTER_VALID_COMM_CRIT";
+                        response.setMessage("ENTER_VALID_COMM_CRIT");
                     }
                     if(calResult != null){
-                        response = "DUPLICATE_CRITERIA_IN_PROCESS";
+                        response.setMessage("DUPLICATE_CRITERIA_IN_PROCESS");
                     }
                 }
+                copyProperties( gtCalRecord, updateCalRecord );
             } else if (crit.isIsNewMeasurement()) {
                 gtToolCriteriaDTO gtCriteriaDTO = new gtToolCriteriaDTO();
                 copyProperties( crit, gtCriteriaDTO );
-                appendMeasurement ( gtCriteriaDTO, crit.getGtsn(), Integer.parseInt(crit.getPiece()), crit.getRowOrder() );
+                appendMeasurement ( gtCriteriaDTO, crit.getGtsn(), !isNullorEmpty(crit.getPiece()) ? Integer.parseInt(crit.getPiece()) : 0, crit.getRowOrder() );
+                copyProperties( crit, updateCalRecord );
             } else if (crit.isIsEdited()) {
                 //default just updated row
                 copyProperties( crit, updateCalRecord );
@@ -2284,6 +2296,8 @@ public class GageAndToolService {
                 }
                 GtNumResult gtNumResult = new GtNumResult();
                 copyProperties( crit, gtNumResult );
+                gtNumResult.setWhoModified(userInfo.getLoginId());
+                gtNumResult.setDateModified(dateUtils.getCurrentDBDate());
                 gtProcessDAO.saveGtNumResult( gtNumResult );
             }
         }
@@ -2297,6 +2311,7 @@ public class GageAndToolService {
         }
         gtProcessDAO.saveGtCalResult(updateCalRecord);
         
+        copyProperties( updateCalRecord, response );
         return response;
     }
     
@@ -2496,7 +2511,7 @@ public class GageAndToolService {
             calResult.setRevision( 1 );
             calResult.setIsTextRevised( "F" );
             calResult.setCritCode(crit.getCritCode());
-            calResult.setInsertedCriteriaSn(crit.getInstMtsn());
+            calResult.setInsertedCriteriaSn(crit.getInstMtsn() != null ? crit.getInstMtsn() : 0L);
             calResult.setResultAttachmentGrp( 0L );
             calResult.setInstAttachmentGrp(crit.getAttachmentGrp());
             calResult.setCritGroupOrder(0L);
@@ -3275,6 +3290,33 @@ public class GageAndToolService {
 
         response.setSuccess(result);
 
+        return response;
+    }
+
+    public GtProcessResponseDTO gtProcessDeleteCritRow ( DeleteGtProcessRowRequestDTO dto ) throws Exception {
+        GtProcessResponseDTO response = new GtProcessResponseDTO();
+        List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(dto.getBusinessUnit());
+        if ( isNull( dto ) ) {
+            throw new IllegalArgumentException( DebugUtility.objToString( dto, DeleteGtProcessRowRequestDTO.class ) );
+        }
+        
+        if ( dto.isDeleteCriteria() ) {
+            GtCalResult gtCalResult = gtProcessDAO.getGtCalResult( dto.getBusinessUnit(), dto.getGtsn(), dto.getCritCode(), dto.getCritType() );
+            gtProcessDAO.deleteObject(gtCalResult);
+            
+            List<GtNumResult> gtNumResultList = gtProcessDAO.getGtNumResultList( dto.getBusinessUnit(), dto.getGtsn(), dto.getCritCode() );
+            for ( GtNumResult gtr : gtNumResultList ) {
+                gtProcessDAO.deleteObject(gtr);
+            }
+        } else {
+            GtNumResult gtNumResult = gtProcessDAO.getGtNumResult( dto.getBusinessUnit(), dto.getNumResultSn() );
+            gtProcessDAO.deleteObject(gtNumResult);          
+        }
+        
+        if(isNullorEmpty(response.getMessage())){
+            response.setToolCriteria(commonCodeMaintService.transformToolCriteriaResults(businessUnitList, dto.getGtsn()));    
+        }
+        
         return response;
     }
 }
