@@ -1399,7 +1399,7 @@ class caDiscrepancyController extends CorrectiveActionController {
         this.assignTypeCodeChangeEvent();
     }
 
-    /**When user click on validation icons for NcType setup, it doesn't update the actual value in NcType object. So we have to manualy update the NcType in domain object */
+    /**When user click on validation icons for CaType setup, it doesn't update the actual value in CaType object. So we have to manualy update the CaType in domain object */
     updateCaType(scope) {
         let self = scope;
         if (self.userData.isWebAdmin) {
@@ -1407,8 +1407,8 @@ class caDiscrepancyController extends CorrectiveActionController {
             self.caType.defLocValidate = self.lookUpUIElementById.defectLocation.validationType;
             self.caType.lockCategoryFld = self.lookUpUIElementById.caCategory.isLocked ? "T" : "F";
             self.caType.lockDefLocFld = self.lookUpUIElementById.defectLocation.isLocked ? "T" : "F";
-            self.caTyhpe.lockProcessFld = self.lookUpUIElementById.processCode.isLocked ? "T" : "F";
-            self.caTyhpe.processValidate = self.lookUpUIElementById.processCode.validationType;
+            self.caType.lockProcessFld = self.lookUpUIElementById.processCode.isLocked ? "T" : "F";
+            self.caType.processValidate = self.lookUpUIElementById.processCode.validationType;
         }
     }
 
