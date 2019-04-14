@@ -1,4 +1,4 @@
-// LINT_TAG A075732757D3D7C8A6A260A54F54E6A81B3493092189EA06E4F609B0831F4DC8
+// LINT_TAG 59C5C179D784723E7CF024C288F496B114CB04085538816CABC19B3B3681DB20
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -93,7 +93,7 @@ class NcTaskPlanController extends NonconformanceController {
         if ( !this.gridCanEdit || this.ncRecord.ncStatus == 'WCL' || this.ncRecord.ncStatus == 'CLS' || this.ncPwadmin.allowTaskPlanSequence == "F" ) {
             this.addDeleteDisable = true;
         }
-        if ( this.ncPwadmin.allowTaskPlanSequence == "F" ) {
+        if ( this.ncPwadmin.allowTaskPlanSequence == "F" || this.recordIsViewOnly) {
             this.reSeqDisable = true;
         }
         this.letterList = [];
@@ -240,7 +240,7 @@ class NcTaskPlanController extends NonconformanceController {
             }
             // e.component.selectRowsByIndexes(0);
             this.updateViews();
-            if ( this.ncPwadmin.allowTaskPlanSequence == "T" ) {
+            if ( this.ncPwadmin.allowTaskPlanSequence == "T" && !this.recordIsViewOnly) {
                 this.initDragging( e.element, this );
             }
         };
@@ -1296,10 +1296,11 @@ class NcTaskPlanController extends NonconformanceController {
         }
     }
 
-    disableTextArea(){
-        let isDisabled = false;
-        this.dispoTaskInsAttachSettings.isViewOnly = false;
-        this.resultsAttachSettings.isViewOnly = false;
+    disableTextArea(isInstruction){
+        let canEditInstruction = !this.recordIsViewOnly && ( this.ncRecord.ncStatus != 'WCL' || ( this.ncPwadmin.allowEditKeyTaskData == 'T' && this.ncRecord.ncStatus == 'WCL' ));
+        let isDisabled = ((isInstruction && !canEditInstruction) || this.recordIsViewOnly);
+        this.dispoTaskInsAttachSettings.isViewOnly = !canEditInstruction;
+        this.resultsAttachSettings.isViewOnly = this.recordIsViewOnly;
         let datagrid = getGridInstance( this.ncTaskPlanGridContainer );
         if(datagrid){
             let keys = datagrid.getSelectedRowKeys();
