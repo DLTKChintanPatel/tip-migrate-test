@@ -1,4 +1,4 @@
-// LINT_TAG 83371F5B8C10AD927FBDC4DB6539F93D72DE172B529BCDCFFB580726E1C8531C
+// LINT_TAG 1D33FD789B72453B0E729886E38793F1B7B222E2E5C280554DC8EE19296139D9
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -40,6 +40,7 @@ import com.tiptech.tipqaservices.dto.SaveUpdateRecordToolUsagesRequestDTO;
 import com.tiptech.tipqaservices.service.GageAndToolService;
 import com.tiptech.tipqaservices.service.SaveGtTransactionInTransferInRequestDTO;
 import com.tiptech.tipqadatamodel.aspect.Loggable;
+import com.tiptech.tipqadatamodel.dto.DeleteGtProcessRowRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GageRRAnalysisQueryResonseDTO;
 import com.tiptech.tipqadatamodel.dto.GtProcCalibResultsResponseDTO;
 import com.tiptech.tipqadatamodel.dto.GtProcessResponseDTO;
@@ -497,6 +498,22 @@ public class GageAndToolController {
 
 
         } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new GtProcessResponseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "gt/gtProcessDeleteCritRow", method = RequestMethod.PUT)
+    public GtProcessResponseDTO gtProcessDeleteCritRow(@RequestBody DeleteGtProcessRowRequestDTO req) {
+        GtProcessResponseDTO response = null;
+        try {
+            if (req != null && req.validate()) {
+                response = gageAndToolService.gtProcessDeleteCritRow(req);
+            }
+        } catch (Throwable e) {
             logger.error(e.getMessage(), e);
             response = new GtProcessResponseDTO();
             response.setMessage(e.getMessage());
