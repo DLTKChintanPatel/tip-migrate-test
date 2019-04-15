@@ -1,4 +1,4 @@
-// LINT_TAG 201ABFF044EE6E36ED4865E3AE98181E8A83995B75DEF2DECF711C104C2AC9DF
+// LINT_TAG 85EE3BD15110A9A8D0E7BC5A757876DEA738AE9C8DB904E2360B8412DE47BCA
 'use strict';
 import $log from 'hlog';
 import moment from 'moment';
@@ -64,6 +64,7 @@ class GtProcessToolCriteriaController extends GtProcessController {
         gridConfig.columnAutoWidth = true;
         gridConfig.editing = {
             "mode":          'cell',
+            "allowUpdating": true,
         };
         gridConfig.paging = {
             "pageSize": 10
@@ -101,6 +102,52 @@ class GtProcessToolCriteriaController extends GtProcessController {
         };
         gridConfig.onEditingStart = ( e ) => {
             $log.info( 'onEditingStart', e );
+        };
+        let superCustomizeColumns = gridConfig.customizeColumns;
+        gridConfig.customizeColumns = ( columns, refreshColumnOnly ) => {
+            superCustomizeColumns( columns );
+            if ( refreshColumnOnly ) {
+                return;
+            }
+            $.each( columns, function ( index, col ) {
+                if ( col.dataField === 'attribute' ) {
+                    col.lookup = {
+                        "dataSource": [
+                            { "key": 'PASS', "value": 'PASS' },
+                            { "key": 'FAIL', "value": 'FAIL' },
+                            { "key": '', "value": '' } ],
+                        "valueExpr":   'key',
+                        "displayExpr": 'value'
+                    };
+                }
+                if ( col.dataField === 'passFail' ) {
+                    col.lookup = {
+                        "dataSource": [
+                            { "key": 'P', "value": 'P' },
+                            { "key": 'F', "value": 'F' },
+                            { "key": '', "value": '' } ],
+                        "valueExpr":   'key',
+                        "displayExpr": 'value'
+                    };
+                }
+            } );
+        };
+        gridConfig.onEditingStart = ( e ) => {
+            $log.info( 'onEditingStart', e );
+            if ( e.column.dataField == "measure" ) {
+                if ( e.data.measurementType === 'A' ) {
+                    e.cancel = true;
+                }
+            }
+
+            if ( e.column.dataField == "attribute" ) {
+                if ( e.data.measurementType === 'V' ) {
+                    e.cancel = true;
+                }
+            }
+            this.selectedRowIndex = this.gtToolCriteriaGridData.indexOf( e.data );
+            e.component.selectRowsByIndexes( this.selectedRowIndex );
+            this.selectedCriteria = this.gtToolCriteriaGridData[this.selectedRowIndex];
         };
         return gridConfig;
     }

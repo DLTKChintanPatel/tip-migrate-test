@@ -1,4 +1,4 @@
-// LINT_TAG 1DB2963E14EAD0C4DB260A1A9E3BF8928975ABDE7BF368586F282A02F412E0F9
+// LINT_TAG 588F8197F0FC5987761822ADFA82FD27FAA21CC41E0BABC9E5A2A9F5F5035D4C
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -114,7 +114,7 @@ class GtProcessToolCriteriaService {
                 "dataField":    'attribute',
                 "caption":      lang.ATTRIBUTE,
                 "cellTemplate": function ( container, options ) {
-                    container[0].innerText = options.data.measure;
+                    container[0].innerText = options.data.attribute;
                     if ( options.data.measurementType != "A" ) {
                         container.addClass( 'readonly' );
                     } else {
