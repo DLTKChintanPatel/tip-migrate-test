@@ -1,4 +1,4 @@
-// LINT_TAG BDB14ADB64605E2489043C68D976227EDEF2013A8275B445D1D3D989938ADCE
+// LINT_TAG 53DE7DD83A8CE298DCAF9ABFAB4E6B6007E6577FE5767F052C4AA9371CFDE14
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -74,6 +74,9 @@ public class gtToolCriteriaDTO extends BaseDTO{
     private Long instructionMtsn;
     private String instructionText;
     private String resultText;
+    
+    private byte[] attachment;
+    private long attachmentGrpViewable;
         
     public gtToolCriteriaDTO(Object[] element) {
         this.gtsn = ((BigDecimal) element[0]).longValue();
@@ -113,6 +116,22 @@ public class gtToolCriteriaDTO extends BaseDTO{
     }
 
     public gtToolCriteriaDTO() {
+    }
+
+    public long getAttachmentGrpViewable() {
+        return attachmentGrpViewable;
+    }
+
+    public void setAttachmentGrpViewable(long attachmentGrpViewable) {
+        this.attachmentGrpViewable = attachmentGrpViewable;
+    }
+
+    public byte[] getAttachment() {
+        return attachment;
+    }
+
+    public void setAttachment(byte[] attachment) {
+        this.attachment = attachment;
     }
 
     public long getRowOrder() {
