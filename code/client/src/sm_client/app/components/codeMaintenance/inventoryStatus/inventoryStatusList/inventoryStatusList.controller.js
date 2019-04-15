@@ -33,15 +33,15 @@ class InventoryStatusListController extends InventoryStatusController {
 
 
         this.gridParameters = {
-            containerName: 'inventoryStatusGridContainer',
-            stateGenericName: 'inventoryStatusGenericName',
+            containerName: this.vari[0].INVENTORY_STATUS_GRID_CONTAINER,
+            stateGenericName:this.vari[0].INVENTORY_STATUS_GENERIC_NAME ,
             lang: this.vari[0],
             securityGroups: this.securityGroups,
             savestate: this.saveGridConfigOkClick,
             deletestate: this.onGridConfigDeleteClick,
             selectedgridlayoutconfig:
                 this.selectedGridLayoutConfig[
-                'inventoryStatusGridContainer']
+                    this.vari[0].INVENTORY_STATUS_GRID_CONTAINER]
         }
         this.gridParameters.gridConfig = this.getListGridConfig(this);
         

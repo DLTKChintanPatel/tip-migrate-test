@@ -41,15 +41,15 @@ class ConditionFormatController extends ComponentController {
         this.initialSetup = true;
 
         this.gridParameters = {
-            containerName: 'conditionalFormattingGridContainer',
-            stateGenericName: 'conditionalFormattingGenericName',
+            containerName: this.vari[0].CONDITIONAL_FORMATTING_GRID_CONTAINER,
+            stateGenericName: this.vari[0].CONDITIONAL_FORMATTING_GRID_CONTAINER,
             lang: this.vari[0],
             securityGroups: this.securityGroups,
             savestate: this.saveGridConfigOkClick,
             deletestate: this.onGridConfigDeleteClick,
             selectedgridlayoutconfig:
                 this.selectedGridLayoutConfig[
-                'conditionalFormattingGridContainer']
+                    this.vari[0].CONDITIONAL_FORMATTING_GRID_CONTAINER]
         }
 
         this.gridConfig = this.getListGridConfig(this);
