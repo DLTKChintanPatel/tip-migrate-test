@@ -1,4 +1,4 @@
-// LINT_TAG 5132E2AE8FEC4D2391889FB42D742A9D7E2832BC5755EAA96634EEED2D7BBC96
+// LINT_TAG FC56085670576157FC49C1CDC91C0D765E2ABD847DC130FD2CC011B28ACB3FDF
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.ImSetup;
@@ -7,6 +7,7 @@ import com.tiptech.tipqadatamodel.domain.TCMWORelation;
 import com.tiptech.tipqadatamodel.domain.TcmPwadmin;
 import com.tiptech.tipqadatamodel.domain.TcmTransaction;
 import com.tiptech.tipqadatamodel.dto.IMInventoryTransactionRecordDTO;
+import com.tiptech.tipqadatamodel.dto.InvAndInStatusResponseDTO;
 import com.tiptech.tipqadatamodel.dto.TCMInventoryRecordDTO;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -249,4 +250,20 @@ public class TemperatureControlledMaterialDAO extends BaseDAO {
         return response;
     }
 
+    public InvAndInStatusResponseDTO getInvAndInInventoryStatuses(List<String> businessUnitList) {
+        List<QueryCondition> conditions = new ArrayList<>();
+        List<String> statusTypeList = new ArrayList<>();
+        statusTypeList.add("IN");
+        statusTypeList.add("INV");
+        conditions.add(new QueryCondition(ConditionType.IN, "status", statusTypeList));
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));
+        List<TCMInventoryStatus> list = queryList(TCMInventoryStatus.class, conditions);
+        List<String> statusList = new ArrayList<>();
+        for (TCMInventoryStatus statusObj : list) {
+            statusList.add(statusObj.getTitle());
+        }
+        InvAndInStatusResponseDTO dto = new InvAndInStatusResponseDTO();
+        dto.setStatuses(statusList);
+        return dto;
+    }
 }

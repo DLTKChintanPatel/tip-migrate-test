@@ -1,4 +1,4 @@
-// LINT_TAG 8FFCE035DF59386EE6CF7F7C7366D96D42E884F6BFC5A287D135E7E2EEC0D316
+// LINT_TAG 2AA69C207C6839D415FFFFA374112A0391AC15A2B0426C44E8CBBE6FF0A48866
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.SecurityDAO;
@@ -16,6 +16,7 @@ import com.tiptech.tipqadatamodel.domain.TcmTransaction;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
 import com.tiptech.tipqadatamodel.dto.IMInventoryTransactionRecordDTO;
+import com.tiptech.tipqadatamodel.dto.InvAndInStatusResponseDTO;
 import com.tiptech.tipqadatamodel.dto.TCMInventoryListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.TCMInventoryRecordDTO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
@@ -403,5 +404,10 @@ public class TemperatureControlledMaterialService {
             response.setInventoryRecords(inventoryRecordList);
         }
         return response;
+    }
+
+    public InvAndInStatusResponseDTO getInvAndInInventoryStatuses(BaseRequestDTO request) {
+        List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
+        return temperatureControlledMaterialDAO.getInvAndInInventoryStatuses(businessUnitList);
     }
 }
