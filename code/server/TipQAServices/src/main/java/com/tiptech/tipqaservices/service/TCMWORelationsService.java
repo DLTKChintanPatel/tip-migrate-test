@@ -22,6 +22,7 @@ import org.springframework.stereotype.Service;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
+import java.util.StringJoiner;
 import java.util.stream.Collectors;
 
 @Service
@@ -203,48 +204,45 @@ public class TCMWORelationsService {
         return c;
     }
 
-    public MaterialInfoResponseDTO getMaterialInfo(String parentWorkOrder, boolean active) {
-        StringBuilder builder = new StringBuilder(1024);
+    public WOMaterialInfoResponseDTO getMaterialInfo(String parentWorkOrder, boolean active) {
+        StringJoiner sql = new StringJoiner(" ");
+        sql.add("SELECT")
+                .add("TCM_WO_RELATION.P_NAME,")
+                .add("(SELECT G_WORK_ORDERS.PART_NUMBER FROM G_WORK_ORDERS WHERE WORK_ORDER = P_NAME) P_PART,")
+                .add("TCM_WO_RELATION.C_NAME,")
+                .add("TCM_WO_RELATION.PART_NUMBER,")
+                .add("TCM_WO_RELATION.DESCRIPTION,")
+                .add("RI_PO_LINE_ITEM.SUPPLIER,")
+                .add("TCM_INVENTORY.INVENTORY_ITEM_NUMBER,")
+                .add("TCM_INVENTORY.SHELF_LIFE_EXPIRATION_DATE,")
+                .add("TCM_INVENTORY.REMAINING_ROOM_MINUTES,")
+                .add("TCM_INVENTORY.PRE_RELEASE_NUMBER,")
+                .add("TCM_WO_RELATION.AUTHOR");
 
-        builder.append("SELECT")
-                .append(" TCM_WO_RELATION.P_NAME,")
-                .append(" (SELECT G_WORK_ORDERS.PART_NUMBER FROM G_WORK_ORDERS WHERE WORK_ORDER = P_NAME) P_PART,")
-                .append(" TCM_WO_RELATION.C_NAME,")
-                .append(" TCM_WO_RELATION.PART_NUMBER,")
-                .append(" TCM_WO_RELATION.DESCRIPTION,")
-                .append(" RI_PO_LINE_ITEM.SUPPLIER,")
-                .append(" TCM_INVENTORY.INVENTORY_ITEM_NUMBER,")
-                .append(" TCM_INVENTORY.SHELF_LIFE_EXPIRATION_DATE,")
-                .append(" TCM_INVENTORY.REMAINING_ROOM_MINUTES,")
-                .append(" TCM_INVENTORY.PRE_RELEASE_NUMBER,")
-                .append(" TCM_WO_RELATION.AUTHOR");
+        sql.add("FROM TCM_WO_RELATION");
 
-        builder.append(" FROM TCM_WO_RELATION");
+        sql.add("INNER JOIN IM_MATERIAL_ALLOCATION ON (")
+                .add("IM_MATERIAL_ALLOCATION.WORK_ORDER = TCM_WO_RELATION.C_NAME").add("AND")
+                .add("IM_MATERIAL_ALLOCATION.BUSINESS_UNIT = TCM_WO_RELATION.BUSINESS_UNIT)");
 
-        builder.append(" INNER JOIN IM_MATERIAL_ALLOCATION ON (")
-                .append(" IM_MATERIAL_ALLOCATION.WORK_ORDER = TCM_WO_RELATION.C_NAME")
-                .append(" AND")
-                .append(" IM_MATERIAL_ALLOCATION.BUSINESS_UNIT = TCM_WO_RELATION.BUSINESS_UNIT)");
+        sql.add("INNER JOIN TCM_INVENTORY ON (")
+                .add("TCM_INVENTORY.INVENTORY_ITEM_NUMBER = IM_MATERIAL_ALLOCATION.INVENTORY_ITEM_NUMBER").add("AND")
+                .add("TCM_INVENTORY.BUSINESS_UNIT = IM_MATERIAL_ALLOCATION.BUSINESS_UNIT)");
 
-        builder.append(" INNER JOIN TCM_INVENTORY ON (")
-                .append(" TCM_INVENTORY.INVENTORY_ITEM_NUMBER = IM_MATERIAL_ALLOCATION.INVENTORY_ITEM_NUMBER")
-                .append(" AND")
-                .append(" TCM_INVENTORY.BUSINESS_UNIT = IM_MATERIAL_ALLOCATION.BUSINESS_UNIT)");
-
-        builder.append(" INNER JOIN RI_PO_LINE_ITEM ON (")
-                .append(" RI_PO_LINE_ITEM.PO_NUMBER = TCM_INVENTORY.PO_NUMBER")
-                .append(" AND")
-                .append(" RI_PO_LINE_ITEM.PO_LINE = TCM_INVENTORY.PO_LINE)");
+        sql.add("INNER JOIN RI_PO_LINE_ITEM ON (")
+                .add("RI_PO_LINE_ITEM.PO_NUMBER = TCM_INVENTORY.PO_NUMBER").add("AND")
+                .add("RI_PO_LINE_ITEM.PO_LINE = TCM_INVENTORY.PO_LINE)");
 
 
-        builder.append(" WHERE TCM_WO_RELATION.P_NAME = :workOrder")
-                .append(" AND")
-                .append(" TCM_WO_RELATION.R_STATUS = :rStatus");
+        sql.add("WHERE TCM_WO_RELATION.P_NAME = :workOrder").add("AND")
+                .add("TCM_WO_RELATION.R_STATUS = :rStatus").add("AND")
+                .add("TCM_WO_RELATION.BUSINESS_UNIT IN (:businessUnits)");
 
         Session session = factory.openSession();
-        NativeQuery query = session.createNativeQuery(builder.toString());
+        NativeQuery query = session.createNativeQuery(sql.toString());
         query.setParameter("workOrder", parentWorkOrder);
         query.setParameter("rStatus", String.valueOf(active ? 1 : 0));
+        query.setParameterList("businessUnits", unitService.getBusinessUnitList(userInfo.getBusinessUnit()));
 
 
         List<MaterialInfoQueryResultDTO> results = new ArrayList<>();
@@ -253,7 +251,7 @@ public class TCMWORelationsService {
             results.add(new MaterialInfoQueryResultDTO(raw));
         }
 
-        MaterialInfoResponseDTO result = new MaterialInfoResponseDTO(parentWorkOrder);
+        WOMaterialInfoResponseDTO result = new WOMaterialInfoResponseDTO(parentWorkOrder);
         if ((long) results.size() < 1) {
             return result;
         }
