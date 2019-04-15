@@ -1,4 +1,4 @@
-// LINT_TAG 888F5C4C9F7DF70E0FFCD7E45E68798C948132532FB204327955D7E12A6F0330
+// LINT_TAG 5D6CCF0D8E9CC39D8DEFBC9F61A87EAB9A8F43E0D0B6AB9B2E8C30E5BF37CBD7
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -216,6 +216,8 @@ import com.tiptech.tipqadatamodel.dto.ActionCodeListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.ActionCodeListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.AssetLimitationRequestDTO;
 import com.tiptech.tipqadatamodel.dto.AssetStatusRequestDTO;
+import com.tiptech.tipqadatamodel.dto.AttachmentRequestDTO;
+import com.tiptech.tipqadatamodel.dto.AttachmentResponseDTO;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import com.tiptech.tipqadatamodel.dto.CauseCodeListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.ClassCodeListRequestDTO;
@@ -878,6 +880,8 @@ public class CommonCodeMaintService {
     
     @Autowired
     private GtCalRecordDAO gtCalRecordDAO;
+    
+    @Autowired AttachmentsService attachmentService;
     
     @Transactional
     public GtPwadminResponseDTO getGtPwadmin(GtPwadminRequestDTO req) throws Exception {
@@ -3410,15 +3414,17 @@ public class CommonCodeMaintService {
     public GtProcessResponseDTO gtProcessData(GtProcessRequestDTO req) throws Throwable {
         GtProcessResponseDTO response = new GtProcessResponseDTO();
         List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit());
-        GtCalRecord gtCalRecord = gtCalRecordDAO.getGtCalRecord(req.getBusinessUnit(), req.getGtsn());
-        response.setGtCalRecord(gtCalRecord);
+        if(req.getGtsn() != null){
+            GtCalRecord gtCalRecord = gtCalRecordDAO.getGtCalRecord(req.getBusinessUnit(), req.getGtsn());
+            response.setGtCalRecord(gtCalRecord);
+        }
         //get existing tool criteria
         response.setToolCriteria(transformToolCriteriaResults(businessUnits, req.getGtsn()));
         
         return response;
     }
     
-    public List<gtToolCriteriaDTO> transformToolCriteriaResults(List<String> businessUnits, Long gtsn){
+    public List<gtToolCriteriaDTO> transformToolCriteriaResults(List<String> businessUnits, Long gtsn) throws SQLException{
         List<gtToolCriteriaDTO> critList = gtToolCriteriaDAO.getGtToolCriteriaList(businessUnits, gtsn);
         for(gtToolCriteriaDTO crit : critList){
             
@@ -3436,6 +3442,9 @@ public class CommonCodeMaintService {
                 crit.setUnits2(calHist.getUnits2());
                 crit.setNumberRowsPerPiece(calHist.getNumberRowsPerPiece());
                 crit.setPreloadQtyType(calHist.getPreloadQtyType());
+                crit.setAttachmentGrpViewable(calHist.getAttachmentGrpViewable());
+                crit.setInstAttachmentGrp(calHist.getAttachmentGrp());
+                crit.setPassFailRequired(calHist.getPassFailRequired());
             } else if(("S").equals(crit.getCritType())){
                 GtCalCriteriahst calHist = gtCalCriteriaSpecificDAO.getCommonCalibration(businessUnits, crit.getCritRev(), crit.getCritCode());
                 crit.setCritDesc(calHist.getCritDesc());
@@ -3450,6 +3459,9 @@ public class CommonCodeMaintService {
                 crit.setUnits2(calHist.getUnits2());
                 crit.setNumberRowsPerPiece(calHist.getNumberRowsPerPiece());
                 crit.setPreloadQtyType(calHist.getPreloadQtyType());
+                crit.setAttachmentGrpViewable(calHist.getAttachmentGrpViewable());
+                crit.setInstAttachmentGrp(calHist.getAttachmentGrp());
+                crit.setPassFailRequired(calHist.getPassFailRequired());
             } else {
                 //blank criteria 
                 crit.setCritDesc("INFO");
@@ -3478,6 +3490,18 @@ public class CommonCodeMaintService {
                 crit.setInstructionText(memoService.getMemoText( memoRequestDTO, crit.getBusinessUnit(), false ).getText() );
             } else {
                 crit.setInstructionText( "" );
+            }
+            
+            if (crit.getAttachmentGrpViewable() > 0) {
+                AttachmentRequestDTO attachRequest = new AttachmentRequestDTO();
+                attachRequest.setAtRev(0);
+                attachRequest.setAtSn(0);
+                attachRequest.setAttachmentGrp(crit.getAttachmentGrpViewable());
+                attachRequest.setModuleType("GT");
+                attachRequest.setBusinessUnit(crit.getBusinessUnit());
+                attachRequest.setrStatus("A");
+                AttachmentResponseDTO attachResponse = attachmentService.getAttachment(attachRequest);
+                crit.setAttachment(attachResponse.getAttachment());
             }
         }
         return critList;

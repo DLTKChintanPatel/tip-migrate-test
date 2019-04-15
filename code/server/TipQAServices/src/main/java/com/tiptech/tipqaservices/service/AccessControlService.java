@@ -1,8 +1,9 @@
-// LINT_TAG 643E2F15AF33E1613CC8B03167807E1DB217C84DB5B26A228D6F48D4BDA93E8C
+// LINT_TAG 54F09FA26478E5B75B71600A158787D06FFA6934B87A3F03ABC5FF3DECE80D23
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
 import com.tiptech.tipqadatamodel.dao.AuditDAO;
+import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
 import com.tiptech.tipqadatamodel.dao.CaTypeDAO;
 import com.tiptech.tipqadatamodel.dao.ComplaintHandlingDAO;
 import com.tiptech.tipqadatamodel.dao.CorrectiveActionDAO;
@@ -29,6 +30,7 @@ import com.tiptech.tipqadatamodel.domain.Correct;
 import com.tiptech.tipqadatamodel.domain.CorrectHist;
 import com.tiptech.tipqadatamodel.domain.DmDocument;
 import com.tiptech.tipqadatamodel.domain.DmDocumentHist;
+import com.tiptech.tipqadatamodel.domain.GBusinessUnit;
 import com.tiptech.tipqadatamodel.domain.GCountryCode;
 import com.tiptech.tipqadatamodel.domain.GCustomer;
 import com.tiptech.tipqadatamodel.domain.GDepartments;
@@ -80,7 +82,6 @@ import com.tiptech.tipqaservices.dto.LoginIdProjectAccessSaveRequestDTO;
 import com.tiptech.tipqaservices.dto.LoginIdSecurityGroupListRequestDTO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
-import com.tiptech.tipqadatamodel.util.StringHelper;
 import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
 import com.tiptech.tipqaservices.dto.LoginIdSupplierAccessAllBusinessUnitsRequestDTO;
 import com.tiptech.tipqaservices.dto.LoginIdSupplierAccessAllBusinessUnitsResponseDTO;
@@ -182,8 +183,8 @@ public class AccessControlService {
     @Autowired
     private CaTypeDAO caTypeDAO;
     
-    @Autowired 
-    private CorrectiveActionService correctiveActionService;
+    @Autowired
+    private BusinessUnitDAO businessUnitDao;
     
     @Autowired
     private ApprovalGroupService approvalGroupService;
@@ -345,14 +346,14 @@ public class AccessControlService {
     private void getCurrentBusinessUnitDetails(CurrentBusinessUnitDTO currentBusinessUnitDTO) {
         List<String> businessUnits = businessUnitService.getBusinessUnitList(currentBusinessUnitDTO.getBusinessUnit());
 
-        if(!StringHelper.isNullorEmpty(currentBusinessUnitDTO.getPersonnelTitle())) {
+        if(!isNullorEmpty(currentBusinessUnitDTO.getPersonnelTitle())) {
             AcPersonnelTitle acPersonelTitle = accessControlDAO.getPersonnelTitle(currentBusinessUnitDTO.getPersonnelTitle(), businessUnits);
             if(acPersonelTitle != null) {
                 currentBusinessUnitDTO.setPersonnelTitleDescription(acPersonelTitle.getPersonnelTitleDesc());
             }
         }
 
-        if(!StringHelper.isNullorEmpty(currentBusinessUnitDTO.getSupervisor())) {
+        if(!isNullorEmpty(currentBusinessUnitDTO.getSupervisor())) {
             AcIds supervisor = accessControlDAO.getLoginId(currentBusinessUnitDTO.getSupervisor());
             if(supervisor != null) {
                 currentBusinessUnitDTO.setSupervisorFirstName(supervisor.getFirstname());
@@ -360,21 +361,21 @@ public class AccessControlService {
             }
         }
 
-        if(!StringHelper.isNullorEmpty(currentBusinessUnitDTO.getDeptNum())) {
+        if(!isNullorEmpty(currentBusinessUnitDTO.getDeptNum())) {
             GDepartments gDepartment = accessControlDAO.getDepartmentByDepartmentNumber(currentBusinessUnitDTO.getDeptNum(), businessUnits);
             if(gDepartment != null) {
                 currentBusinessUnitDTO.setDeptNumDescription(gDepartment.getDeptName());
             }
         }
 
-        if(!StringHelper.isNullorEmpty(currentBusinessUnitDTO.getWorkShift())) {
+        if(!isNullorEmpty(currentBusinessUnitDTO.getWorkShift())) {
             TmWorkShift tmWorkShift = accessControlDAO.getTmWorkShift(currentBusinessUnitDTO.getWorkShift(), businessUnits);
             if(tmWorkShift != null) {
                 currentBusinessUnitDTO.setWorkShiftDescription(tmWorkShift.getWorkShiftDesc());
             }
         }
 
-        if(!StringHelper.isNullorEmpty(currentBusinessUnitDTO.getRestrictCustomer())) {
+        if(!isNullorEmpty(currentBusinessUnitDTO.getRestrictCustomer())) {
             GCustomer gCustomer = customerDAO.getCustomerRecord(currentBusinessUnitDTO.getRestrictCustomer(), businessUnits);
             if(gCustomer != null) {
                 currentBusinessUnitDTO.setRestrictCustomerName(gCustomer.getCustomerName());
@@ -416,12 +417,12 @@ public class AccessControlService {
             }
             
             if(isValid && !isNull(acIdsDTO)){
-                if(!isNullorEmpty(acIdsDTO.getPersonnelId()) && ((!isNull(acIdsDTO) && acIdsDTO.getAcIdsPk() == 0) || !acIdsDTO.getPersonnelId().equals(existingAcIds.getPersonnelId()))){
+                if(!isNullorEmpty(acIdsDTO.getPersonnelId()) && ((!isNull(acIdsDTO) && acIdsDTO.getAcIdsPk() == 0) || !acIdsDTO.getPersonnelId().equals(existingAcIds.getPersonnelId()))){  //NOPMD
                     PersonnelIdFindFormResponseListDTO personnelListValid = tmPersonnelDAO.getTmPersonnelRecordList(businessUnitList, null, null, acIdsDTO.getPersonnelId(), null, null, null, null, null, null, null, null);
                     if(!isNull(personnelListValid.getPersonnelIdList()) && personnelListValid.getPersonnelIdList().size() > 0){
                         personnelListWithLoginId = tmPersonnelDAO.getTmPersonnelRecordList(businessUnitList, "DO_NOT_CARE", acIdsDTO.getLoginid(), null, null, null, null, null, null, null, null, null);
                         if(isNull(request.getIsPersonnelIdRecordModified()) || !request.getIsPersonnelIdRecordModified()){
-                            if(!isNull(personnelListWithLoginId.getPersonnelIdList()) && personnelListWithLoginId.getPersonnelIdList().size() > 0 && ( isNullorEmpty(personnelListWithLoginId.getPersonnelIdList().get(0).getPersonnelId()) || !personnelListWithLoginId.getPersonnelIdList().get(0).getPersonnelId().equals(acIdsDTO.getPersonnelId()))){
+                            if(!isNull(personnelListWithLoginId.getPersonnelIdList()) && personnelListWithLoginId.getPersonnelIdList().size() > 0 && ( isNullorEmpty(personnelListWithLoginId.getPersonnelIdList().get(0).getPersonnelId()) || !personnelListWithLoginId.getPersonnelIdList().get(0).getPersonnelId().equals(acIdsDTO.getPersonnelId()))){  //NOPMD
                                 isValid = false;
                                 errorMessage = "A_PERSONNEL_MASTER_RECORD_WITH_SAME_LOGIN_ID";
                             }
@@ -433,14 +434,25 @@ public class AccessControlService {
                     }
                 }
             }
-
             
+            if(isValid) {
+                if(!isNullorEmpty(acIdsDTO.getDfltBusinessUnit())) {
+                    GBusinessUnit gBusinessUnit = businessUnitDao.getGBusinessUnit(acIdsDTO.getDfltBusinessUnit());
+                    if(gBusinessUnit == null) {
+                        isValid = false;
+                        errorMessage = "ENTER_VALID_DEFAULT_BUSINESS_UNIT";
+                    }
+                } else {
+                    isValid = false;
+                    errorMessage = "ENTER_VALID_DEFAULT_BUSINESS_UNIT";
+                }
+            }
 
             if(isValid && !isNull(request.getCurrentBusinessUnit())) {
                CurrentBusinessUnitDTO currentBusinessUnitDTO = request.getCurrentBusinessUnit();
                List<String> businessUnits = businessUnitService.getBusinessUnitList(currentBusinessUnitDTO.getBusinessUnit());
 
-               if(!StringHelper.isNullorEmpty(currentBusinessUnitDTO.getPersonnelTitle())) {
+               if(!isNullorEmpty(currentBusinessUnitDTO.getPersonnelTitle())) {
                     AcPersonnelTitle acPersonelTitle = accessControlDAO.getPersonnelTitle(currentBusinessUnitDTO.getPersonnelTitle(), businessUnits);
                     if(isNull(acPersonelTitle)) {
                         isValid = false;
@@ -448,7 +460,7 @@ public class AccessControlService {
                     }
                 }
 
-                if(isValid && !StringHelper.isNullorEmpty(currentBusinessUnitDTO.getSupervisor())) {
+                if(isValid && !isNullorEmpty(currentBusinessUnitDTO.getSupervisor())) {
                     AcIds supervisor = accessControlDAO.getLoginId(currentBusinessUnitDTO.getSupervisor());
                     if(isNull(supervisor)) {
                         isValid = false;
@@ -456,7 +468,7 @@ public class AccessControlService {
                     }
                 }
 
-                if(isValid && !StringHelper.isNullorEmpty(currentBusinessUnitDTO.getDeptNum())) {
+                if(isValid && !isNullorEmpty(currentBusinessUnitDTO.getDeptNum())) {
                     GDepartments gDepartment = accessControlDAO.getDepartmentByDepartmentNumber(currentBusinessUnitDTO.getDeptNum(), businessUnits);
                     if(isNull(gDepartment)) {
                         isValid = false;
@@ -464,7 +476,7 @@ public class AccessControlService {
                     }
                 }
 
-                if(isValid && !StringHelper.isNullorEmpty(currentBusinessUnitDTO.getWorkShift())) {
+                if(isValid && !isNullorEmpty(currentBusinessUnitDTO.getWorkShift())) {
                     TmWorkShift tmWorkShift = accessControlDAO.getTmWorkShift(currentBusinessUnitDTO.getWorkShift(), businessUnits);
                     if(isNull(tmWorkShift)) {
                         isValid = false;
@@ -472,7 +484,7 @@ public class AccessControlService {
                     }
                 }
 
-                if(isValid && !StringHelper.isNullorEmpty(currentBusinessUnitDTO.getRestrictCustomer())) {
+                if(isValid && !isNullorEmpty(currentBusinessUnitDTO.getRestrictCustomer())) {
                     GCustomer gCustomer = customerDAO.getCustomerRecord(currentBusinessUnitDTO.getRestrictCustomer(), businessUnits);
                     if(isNull(gCustomer)) {
                         isValid = false;
