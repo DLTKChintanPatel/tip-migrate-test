@@ -1,4 +1,4 @@
-// LINT_TAG BFA3141476393A0384832E822CF20C838392051657837576E80DFDFD5B5EEF8D
+// LINT_TAG 6AEB211BDDC8DD89026967BB7CC47CD14133BB18750218A076E31388EA977B0C
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -20,7 +20,6 @@ import org.hibernate.criterion.DetachedCriteria;
 import org.hibernate.criterion.Projections;
 import org.hibernate.criterion.Restrictions;
 import org.hibernate.criterion.Subqueries;
-import org.hibernate.query.NativeQuery;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
@@ -59,10 +58,10 @@ public class CaCategoryDAO {
         Criteria cr = session.createCriteria(CaCategory.class);
         cr.add(Restrictions.in("businessUnit", businessUnitList));
         if(!isNullorEmpty(req.getCaCategory())){
-            cr.add(Restrictions.eq("caCategory", req.getCaCategory()));
+            cr.add(Restrictions.like("caCategory", req.getCaCategory()));
         }
         if(!isNullorEmpty(req.getCaCategoryDesc())){
-            cr.add(Restrictions.eq("caCategoryDesc", req.getCaCategoryDesc()));
+            cr.add(Restrictions.like("caCategoryDesc", req.getCaCategoryDesc()));
         }
         if("I".equals(req.getRStatus())){
             cr.add(Restrictions.eq("RStatus", "I"));

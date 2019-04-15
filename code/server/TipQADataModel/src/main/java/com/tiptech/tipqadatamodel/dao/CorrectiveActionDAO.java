@@ -1,4 +1,4 @@
-// LINT_TAG C91523C2FFCA16276279967BEA0DE81A41419AD27A181BE20914EF50BD49BC38
+// LINT_TAG EEE701F2D056D963A8CE1310D434C490CFE120E9E764C73F8A68863B72E8B6B1
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1876,7 +1876,7 @@ public class CorrectiveActionDAO extends BaseDAO {
 
         sb.append(" SELECT DISTINCT ca.CANUMBER, ca.CA_SUMMARY, ca.CA_DATE_CREAT, ca.CUSTOMER_DUE_DATE, ca.CA_NCNUMBER \n");
         sb.append(" FROM CORRECT ca \n");
-        sb.append(" WHERE ca.CUSTOMER_DUE_DATE < (:date) ");
+        sb.append(" WHERE ca.CA_DATE_REQ < (:date) ");
         sb.append(" AND ca.BUSINESS_UNIT IN (:businessUnits)");
         sb.append(" AND ca.CA_STATUS <> 'CLS'");
         sb.append(" AND ca.CA_STATUS <> 'VD'");
@@ -2024,12 +2024,12 @@ public class CorrectiveActionDAO extends BaseDAO {
                 entry.setCanumber((String)result[0]);
                 entry.setCaSummary((String)result[1]);
                 entry.setCaDateCreat((Date)result[2]);
-                entry.setCustomerDueDate((Date)result[3]);
+                entry.setCaDateReq((Date)result[3]);
                 entry.setCaNcnumber((String)result[4]);
                 response.add(entry);
             }
         }
-        
+//        ca.CANUMBER, ca.CA_SUMMARY, ca.CA_DATE_CREAT, ca.CUSTOMER_DUE_DATE, ca.CA_NCNUMBER 
         return response;
     }
     
@@ -2531,7 +2531,8 @@ public class CorrectiveActionDAO extends BaseDAO {
             cr.add(Restrictions.in("caStatus", request.getSelectedNcStatus()));
         }
         if (!isNull(request.getNextEscDate())) {
-            cr.add(Restrictions.eq("nextEscDate", request.getNextEscDate()));
+            cr.add(Restrictions.ge("nextEscDate", request.getNextEscDate()));
+            cr.add(Restrictions.lt("nextEscDate", dateUtils.addDay(request.getNextEscDate(), 1)));
         }
         cr.add(Restrictions.eq("businessUnit", request.getBusinessUnit()));
         List<Correct> caRecord = cr.list();
@@ -2576,6 +2577,18 @@ public class CorrectiveActionDAO extends BaseDAO {
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(CaTaskPlanTemplateLower.class);
         cr.add(Restrictions.eq("templateUlsn", templateUlsn));
+        cr.add(Restrictions.in("businessUnit", businessUnits));
+        cr.addOrder(Order.asc("taskSequence"));
+        cr.addOrder(Order.asc("correctCode"));
+        List<CaTaskPlanTemplateLower> defectLocationDefectData = cr.list();
+        return defectLocationDefectData;
+    }
+    
+    public List<CaTaskPlanTemplateLower> getCaTaskPlanTemplateLowerData(long templateUlsn, List<String> businessUnits, String correctCode) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(CaTaskPlanTemplateLower.class);
+        cr.add(Restrictions.eq("templateUlsn", templateUlsn));
+        cr.add(Restrictions.eq("correctCode", correctCode));
         cr.add(Restrictions.in("businessUnit", businessUnits));
         cr.addOrder(Order.asc("taskSequence"));
         cr.addOrder(Order.asc("correctCode"));
@@ -2738,7 +2751,7 @@ public class CorrectiveActionDAO extends BaseDAO {
         sql.append(" \n");
         
         sql.append("FROM CORRECT \n");
-        sql.append("LEFT JOIN G_ITEM_MASTER GI ON CORRECT.CA_PN = GI.PART_NUMBER \n");
+        sql.append("LEFT JOIN G_ITEM_MASTER GI ON CORRECT.CA_PN = GI.PART_NUMBER AND CORRECT.BUSINESS_UNIT = GI.BUSINESS_UNIT \n");
         for (String join : qOptions.getJoins()) {
             sql.append(join);
             sql.append("\n");
@@ -2753,6 +2766,7 @@ public class CorrectiveActionDAO extends BaseDAO {
                 sql.append(crit.getKey());
                 sql.append("\n");
             } else {
+                sql.append("AND ");
                 sql.append(crit.getKey());
                 sql.append(" = :");
                 sql.append(crit.getKey());

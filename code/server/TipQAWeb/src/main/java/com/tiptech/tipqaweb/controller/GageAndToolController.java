@@ -1,4 +1,4 @@
-// LINT_TAG 83371F5B8C10AD927FBDC4DB6539F93D72DE172B529BCDCFFB580726E1C8531C
+// LINT_TAG 1855A552B1880409205E02E5F7C2DB84BC66899487603CC296822F6D939BB02A
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -40,6 +40,7 @@ import com.tiptech.tipqaservices.dto.SaveUpdateRecordToolUsagesRequestDTO;
 import com.tiptech.tipqaservices.service.GageAndToolService;
 import com.tiptech.tipqaservices.service.SaveGtTransactionInTransferInRequestDTO;
 import com.tiptech.tipqadatamodel.aspect.Loggable;
+import com.tiptech.tipqadatamodel.dto.DeleteGtProcessRowRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GageRRAnalysisQueryResonseDTO;
 import com.tiptech.tipqadatamodel.dto.GtProcCalibResultsResponseDTO;
 import com.tiptech.tipqadatamodel.dto.GtProcessResponseDTO;
@@ -54,6 +55,7 @@ import com.tiptech.tipqaservices.dto.GetGtToolUseResponseDTO;
 import com.tiptech.tipqaservices.dto.GtCalibStdToolSaveUpdateRequestDTO;
 import com.tiptech.tipqaservices.dto.GtPrevMaintSchedulingResponseDTO;
 import com.tiptech.tipqaservices.dto.GtProcCalibPmResultsRequestDTO;
+import com.tiptech.tipqaservices.dto.GtRRValuesDTO;
 import com.tiptech.tipqaservices.dto.GtUpdateCaliResultsRequestDTO;
 import com.tiptech.tipqaservices.dto.SaveGtIssuedToUpdateRequestDTO;
 import com.tiptech.tipqaservices.dto.SaveGtIssuedToUpdateResponseDTO;
@@ -505,6 +507,22 @@ public class GageAndToolController {
         return response;
     }
     
+    @RequestMapping(value = "gt/gtProcessDeleteCritRow", method = RequestMethod.PUT)
+    public GtProcessResponseDTO gtProcessDeleteCritRow(@RequestBody DeleteGtProcessRowRequestDTO req) {
+        GtProcessResponseDTO response = null;
+        try {
+            if (req != null && req.validate()) {
+                response = gageAndToolService.gtProcessDeleteCritRow(req);
+            }
+        } catch (Throwable e) {
+            logger.error(e.getMessage(), e);
+            response = new GtProcessResponseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+    
     @RequestMapping(value = "gt/getGtPmSchedulingList", method = RequestMethod.PUT)
     public GtPrevMaintSchedulingResponseDTO getGtPmSchedulingList(@RequestBody GtProcCalibPmResultsRequestDTO request){
         GtPrevMaintSchedulingResponseDTO response = null;
@@ -517,6 +535,36 @@ public class GageAndToolController {
             response = new GtPrevMaintSchedulingResponseDTO();
             response.setMessage(e.getMessage());
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "gt/saveGtRRValues", method = RequestMethod.PUT)
+    public GtRRValuesDTO saveGtRRValues(@RequestBody GtRRValuesDTO request) {
+        GtRRValuesDTO response = null;
+        try {
+            if (request != null && request.validate()) {
+                response = gageAndToolService.saveGtRRValues(request);
+}
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new GtRRValuesDTO();
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "gt/deleteGtRrRecord", method = RequestMethod.PUT)
+    public SuccessDTO deleteGtRrRecord(@RequestBody GageRRDetailsRequestDTO request) {
+        SuccessDTO response = null;
+        try {
+            if (request != null && request.validate()) {
+                response = gageAndToolService.deleteGtRrRecord(request);
+            }
+        } catch (Throwable e) {
+            logger.error(e.getMessage(), e);
+            response = new SuccessDTO();
+            response.setMessage(e.getMessage());
         }
         return response;
     }

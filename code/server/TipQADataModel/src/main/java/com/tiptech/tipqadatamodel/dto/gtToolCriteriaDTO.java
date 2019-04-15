@@ -1,4 +1,4 @@
-// LINT_TAG B5E0002A8E0EB956888F269311ABE51F23FC32901864433A67C7F061B33A91F
+// LINT_TAG BDB14ADB64605E2489043C68D976227EDEF2013A8275B445D1D3D989938ADCE
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -17,7 +17,7 @@ import java.util.Date;
  *
  * @author rs
  */
-public class gtToolCriteriaDTO {
+public class gtToolCriteriaDTO extends BaseDTO{
     
     private long gtCalResultPk;
     private long gtsn;
