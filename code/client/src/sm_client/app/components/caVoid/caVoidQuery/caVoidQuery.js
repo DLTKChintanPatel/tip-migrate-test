@@ -16,11 +16,12 @@ import PartNumberFindForm from '../../common/partNumberFindForm/partNumberFindFo
 import ReceiverFindForm from '../../common/receiverFindForm/receiverFindForm';
 import SupplierFindForm from '../../common/supplierFindForm/supplierFindForm';
 import CommodityFindForm from '../../common/commodityFindForm/commodityFindForm';
+import correctiveActionFindForm from '../../common/correctiveActionFindForm/correctiveActionFindForm';
 
 let cavoidquery = angular.module( 'cavoidquery', [
     'ui.router', 'ui.bootstrap', 'ngSanitize', 'app.common',
     'loginidfindform', 'workorderfindform', 'partnumberfindform', 'receiverfindform',
-    'supplierfindform', 'commodityfindform'
+    'supplierfindform', 'commodityfindform','correctiveactionfindform'
 ] )
     .config( ( $stateProvider, $urlRouterProvider )=>{
         $urlRouterProvider.otherwise( '/' );

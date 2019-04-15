@@ -9,6 +9,7 @@ import { openPartNumberFindForm } from '../../common/partNumberFindForm/partNumb
 import { openReceiverFindForm } from '../../common/receiverFindForm/receiverFindForm.controller';
 import { openSupplierFindForm } from '../../common/supplierFindForm/supplierFindForm.controller';
 import { openCommodityFindForm } from '../../common/commodityFindForm/commodityFindForm.controller';
+import { openCorrectiveActionFindForm } from '../../common/correctiveActionFindForm/correctiveActionFindForm.controller';
 
 class CaVoidQueryController extends CaVoidController {
     constructor(caVoidQueryService, dataService, $state, cavoiddomain, $stateParams, $q, $scope, $timeout) {
@@ -54,7 +55,7 @@ class CaVoidQueryController extends CaVoidController {
         this.criticalView = [
             {
                 "id": "canumber",
-                "elementType": "input",
+                "elementType": "searchableinput",
                 "displayLabelID": "CA_NUMBER",
                 "showLabel": true,
                 "isVisible": true,
@@ -62,7 +63,8 @@ class CaVoidQueryController extends CaVoidController {
                 "isRequired": false,
                 "drawRedBorder": false,
                 "dataSourceName": "query",
-                "bindValue": "canumber"
+                "bindValue": "canumber",
+                "ngClickEventName": "openCaNumberFindForm"
             },
             {
                 "id": "caStatus",
@@ -259,6 +261,7 @@ class CaVoidQueryController extends CaVoidController {
 
     clearQuery() {
         this.query = this.newQuery();
+        this.initialize();
     }
 
     // Lookups
@@ -319,6 +322,19 @@ class CaVoidQueryController extends CaVoidController {
     commodityFindFormGridClickOK(rows) {
         angular.element('#commodityQuery').modal('hide');
         this.query.caCommodity = rows[0].commRefNum;
+    }
+
+    openCaNumberFindForm () {
+        angular.element( '#correctiveActionQuery' ).modal( 'show' );
+        openCorrectiveActionFindForm( this, 'CA', null );
+        
+    }
+
+    correctiveActionFindFormGridClickOK ( row ) {
+        if ( row && row.caNumber) {
+            this.query.canumber = row.caNumber;
+            angular.element( '#correctiveActionQuery' ).modal( 'hide' );
+        }
     }
 
 }

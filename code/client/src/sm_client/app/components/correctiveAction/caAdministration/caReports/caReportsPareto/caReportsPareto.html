@@ -328,6 +328,20 @@
     </div>
 </div>
 
+<!-- General warning model -->
+<div class="modal2 fade" id="warningMessCaPareto" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel" style="margin-top: 40px;">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-body" style="white-space:pre-line;">
+                {{vm.warningMessage}}
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-primary" ng-attr-title="{{vm.vari[0].OK }}" ng-click="vm.warningClickOk()"><div class="fixed-length" style="width: 30px;">{{ vm.vari[0].OK }}</div></button>
+            </div>
+        </div>
+    </div>
+</div>
+
 <!-- Find Form -->
 <tiplocationfindform lang="vm.vari[0]" pagescope="vm"></tiplocationfindform>
 <tippartnumberfindform lang="vm.vari[0]" pagescope="vm"></tippartnumberfindform>
@@ -341,5 +355,5 @@
 <tipponumberfindform lang="vm.vari[0]" pagescope="vm"></tipponumberfindform>
 <tipsupplierfindform lang="vm.vari[0]" pagescope="vm"></tipsupplierfindform>
 <tipcustomerfindform lang="vm.vari[0]" pagescope="vm"></tipcustomerfindform>
-<tipworkcenterfindform lang="vm.vari[0]" pagescope="vm"></tipworkcenterfindform>
+<tipworkcenterfind lang="vm.vari[0]" pagescope="vm"></tipworkcenterfind>
 <tipreassigneefindform lang="vm.vari[0]" pagescope="vm"></tipreassigneefindform>
