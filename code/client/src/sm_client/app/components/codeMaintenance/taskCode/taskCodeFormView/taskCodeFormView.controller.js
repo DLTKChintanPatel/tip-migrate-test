@@ -1,4 +1,4 @@
-// LINT_TAG E755EF0D370E1E7D93FF6E13C15D4F00EE758D54D45D8A00762B31456814ED1F
+// LINT_TAG 5ED7AB84151A8F721C4C15E0E95FF575BE6B70052CA0F30DC78CF705831F3DA5
 'use strict';
 import $log from 'hlog';
 import TaskCodeController from '../taskCode.controller'
@@ -67,10 +67,8 @@ class TaskCodeFormViewController extends TaskCodeController {
         $scope.$on( 'CANCEL_DATA', function ( ) {
             self.recordChange();
         } );
-        $scope.$on( 'CREATE_DATA', () => {
-            this.createRecord();
-        } );
         if($stateParams.createData) {
+            this.domain.createRecord();
             this.createRecord();
         }
         $scope.$on( 'DELETE_DATA', function ( ) {
