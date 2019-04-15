@@ -213,7 +213,7 @@ public class TrainingManagementService {
             // TODO: Validate the data based on requirements
 
 
-            if ( (request.isIsCreating()  || request.isIsUpdating()) && !this.validateSkillClassificationAndTrainingType(businessUnitList, requestData.getTrainingType(), requestData.getSkillClass(), request)) {
+            if ( (request.isIsCreating()  || request.isIsUpdating()) && !request.isIsReactivating() && !this.validateSkillClassificationAndTrainingType(businessUnitList, requestData.getTrainingType(), requestData.getSkillClass(), request)) {
                 return request;
             }
 
@@ -228,7 +228,7 @@ public class TrainingManagementService {
             String[] excluded = {"gInspSkillLevelPk", "dateModified"};
             if(request.isIsReactivating()){
 //                org.springframework.beans.BeanUtils.copyProperties(requestData, skillLevelRec, excluded);
-                inspSkillLevelDAO.saveUpdateDeleteInspSkillLevelRecord(skillLevelRec, false);
+                inspSkillLevelDAO.saveUpdateDeleteInspSkillLevelRecord(requestData, false);
             }
             else if(request.isIsCreating()){         
                 if(!isNull(request.getIsAppicableProcModified()) && request.getIsAppicableProcModified()){

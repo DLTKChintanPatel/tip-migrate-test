@@ -1874,7 +1874,7 @@ public class CorrectiveActionDAO extends BaseDAO {
         Session session = sessionFactory.getCurrentSession();
         StringBuilder sb = new StringBuilder( 2048 );
 
-        sb.append(" SELECT DISTINCT ca.CANUMBER, ca.CA_SUMMARY, ca.CA_DATE_CREAT, ca.CUSTOMER_DUE_DATE, ca.CA_NCNUMBER \n");
+        sb.append(" SELECT DISTINCT ca.CANUMBER, ca.CA_SUMMARY, ca.CA_DATE_CREAT, ca.CA_DATE_REQ, ca.CA_NCNUMBER \n");
         sb.append(" FROM CORRECT ca \n");
         sb.append(" WHERE ca.CA_DATE_REQ < (:date) ");
         sb.append(" AND ca.BUSINESS_UNIT IN (:businessUnits)");
@@ -2029,7 +2029,7 @@ public class CorrectiveActionDAO extends BaseDAO {
                 response.add(entry);
             }
         }
-//        ca.CANUMBER, ca.CA_SUMMARY, ca.CA_DATE_CREAT, ca.CUSTOMER_DUE_DATE, ca.CA_NCNUMBER 
+
         return response;
     }
     
