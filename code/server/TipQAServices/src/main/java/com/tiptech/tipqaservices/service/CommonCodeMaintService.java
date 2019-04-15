@@ -1,4 +1,4 @@
-// LINT_TAG 19A8A7B28243FE9A5722421B74E061001B34B0A837EDE6F847EDA5872A2EAEEE
+// LINT_TAG 5D6CCF0D8E9CC39D8DEFBC9F61A87EAB9A8F43E0D0B6AB9B2E8C30E5BF37CBD7
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -3444,6 +3444,7 @@ public class CommonCodeMaintService {
                 crit.setPreloadQtyType(calHist.getPreloadQtyType());
                 crit.setAttachmentGrpViewable(calHist.getAttachmentGrpViewable());
                 crit.setInstAttachmentGrp(calHist.getAttachmentGrp());
+                crit.setPassFailRequired(calHist.getPassFailRequired());
             } else if(("S").equals(crit.getCritType())){
                 GtCalCriteriahst calHist = gtCalCriteriaSpecificDAO.getCommonCalibration(businessUnits, crit.getCritRev(), crit.getCritCode());
                 crit.setCritDesc(calHist.getCritDesc());
@@ -3460,6 +3461,7 @@ public class CommonCodeMaintService {
                 crit.setPreloadQtyType(calHist.getPreloadQtyType());
                 crit.setAttachmentGrpViewable(calHist.getAttachmentGrpViewable());
                 crit.setInstAttachmentGrp(calHist.getAttachmentGrp());
+                crit.setPassFailRequired(calHist.getPassFailRequired());
             } else {
                 //blank criteria 
                 crit.setCritDesc("INFO");

@@ -1,4 +1,4 @@
-// LINT_TAG 53DE7DD83A8CE298DCAF9ABFAB4E6B6007E6577FE5767F052C4AA9371CFDE14
+// LINT_TAG 46C66AB36CAAD8FD2EEBF307CC33256BA3DD2512A23CE6BECDD8717E519A3B5C
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -66,6 +66,7 @@ public class gtToolCriteriaDTO extends BaseDTO{
     private Long minimumNumberToolsRequired;
     private String units2;
     private long rowOrder;
+    private String passFailRequired;
     //added for create num results
     private String preloadQtyType;
     private long sampleSize;
@@ -116,6 +117,14 @@ public class gtToolCriteriaDTO extends BaseDTO{
     }
 
     public gtToolCriteriaDTO() {
+    }
+
+    public String getPassFailRequired() {
+        return passFailRequired;
+    }
+
+    public void setPassFailRequired(String passFailRequired) {
+        this.passFailRequired = passFailRequired;
     }
 
     public long getAttachmentGrpViewable() {
