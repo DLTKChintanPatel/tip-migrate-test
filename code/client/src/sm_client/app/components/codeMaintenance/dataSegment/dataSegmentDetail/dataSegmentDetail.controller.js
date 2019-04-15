@@ -1,4 +1,4 @@
-// LINT_TAG D315E584775F76B02034AE947CD113A982E5D61CFA1E7D135C75FE16B4BCBB15
+// LINT_TAG 92EBD0094F6903B2BD85D0C919C0DD56B7904450045254B33A640814184B5FFF
 'use strict';
 import $log from 'hlog';
 import DataSegmentController from './../dataSegment.controller';
@@ -130,7 +130,13 @@ class DataSegmentDetailController extends DataSegmentController {
             if (this.previewElement.elementType === 'timeControlled') {
                 this.previewElement.width = 'col-xs-12 col-sm-12 col-md-12';
             }
-            this.customDataCaptureView.push(this.previewElement);
+            /*
+                Badri 04/14 : Temporary solution to prevent the bad preview of radio group
+                till an engineer addresses it.
+            */
+            if ('radiogroup' != this.previewElement.elementType) { 
+                this.customDataCaptureView.push(this.previewElement);
+            }
         }
     }
 
