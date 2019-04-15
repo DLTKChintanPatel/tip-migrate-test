@@ -1,4 +1,4 @@
-// LINT_TAG 19EB193B0DBA5BE132154A46A73C87BBE8EE3E4EF5988C65721CB9130C934254
+// LINT_TAG 992838A41DB8B56214B0954A76DBC5C01C63D0DC162D26DA627BE51E15665E85
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -105,7 +105,7 @@ class RIResultController extends ReceivingInspectionController {
             if(data.message) {
                 this.showWarningMessages(data.message);
             } else {
-                data.riRecord.dateInsp = new Date(data.riRecord.dateInsp);
+                data.riRecord.dateInsp = data.riRecord.dateInsp ? new Date(data.riRecord.dateInsp) : null;
                 this.domain.riIdentRec = data;
                 this.domain.modifiedRiIdentRec = angular.copy(data);
                 this.loadUILayout();

@@ -1,12 +1,12 @@
-// LINT_TAG 9E1EC7A072E3CC9B974F95B19E8C27AA31A8282661B46ED354D1758C9CDA0F21
+// LINT_TAG 1525B7E4A08FA7914B9DD123399992F7EF83530F9D677879382F1DDC528460B6
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
 import moment from 'moment';
+import { openAssetNumberFindForm } from '../../common/assetNumberFindForm/assetNumberFindForm.controller';
 import { openCommonCriteriaFindForm } from "../../common/commonCriteriaFindForm/commonCriteriaFindForm.controller";
 import { openMemoTextFindForm } from '../../common/memoTextFindForm/memoTextFindForm.controller';
 import { checkSkillValidation } from '../../common/skillValidation/skillValidation.controller';
-import { openAssetNumberFindForm } from '../../common/assetNumberFindForm/assetNumberFindForm.controller';
 import GridController, { getGridInstance, getToolBarConfig, gridGetSelectedRowsDataAll, initGridStateStoring } from '../../grid/grid.controller';
 import ReceivingInspectionController from '../receivingInspection.controller';
 
@@ -207,7 +207,7 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
                         this.showWarningMessages(data.message);
                         reject();
                     } else {
-                        data.riRecord.dateInsp = new Date(data.riRecord.dateInsp);
+                        data.riRecord.dateInsp = data.riRecord.dateInsp ? new Date(data.riRecord.dateInsp) : null;
                         this.domain.riIdentRec = data;
                         this.domain.modifiedRiIdentRec = angular.copy(data);
                         this.setEditingStatus();
@@ -309,9 +309,9 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
     loadInspectionData() {
         this.zoom = 1;
         $('#resultRemarks').attr('contenteditable', (this.getInspStatus() != 'C') && !this.fieldReadOnly);
-        $('#instructions').attr('contenteditable', (this.domain.currentSelectedRICriteria.critType == 'X') && !this.fieldReadOnly);
+        $('#instructions').attr('contenteditable', (this.domain.currentSelectedRICriteria && this.domain.currentSelectedRICriteria.critType == 'X') && !this.fieldReadOnly);
         //this.resultAttachSettings.attachmentGrp = this.domain.currentSelectedRICriteria.resultAttachmentGrp;
-        this.getAttachmentImage(this.domain.currentSelectedRICriteria.attachmentGrpViewable);
+        this.getAttachmentImage(this.domain.currentSelectedRICriteria ? this.domain.currentSelectedRICriteria.attachmentGrpViewable : 0);
         // this.getAttachmentImage(6);
         this.loadMemoTexts();
         this.getAttachmentSettings();
@@ -726,7 +726,7 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
     skillValidationDone(validation, overrideComments, attachmentGrp, whoApproved){
         this.validatedCriteria = validation;
         if(validation){
-            this.validationData.hasBeenOverridden = this.validationData.skillLevel? true : false;   //Set to true only if criteria require skill level
+            this.validationData.hasBeenOverridden = this.validationData.skillLevel? (whoApproved ? true : false) : false;   //Set to true only if criteria require skill level
             if(this.validationData.hasBeenOverridden) {
                 this.validationData.overrideComments = overrideComments;
                 this.validationData.overrideAttachmentGrp = attachmentGrp;
@@ -2068,7 +2068,7 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
                     let multiComplete = 0;
                     let multiFailed = 0;
                     for (var i = 0; i < dupRows.length; i++) {
-                        if (dupRows[i].measure != null && this.isMeasurementPass(dupRows[i].measure, dupRows[i].specMin, dupRows[i].specMax, dupRows[i].toleranceType)) {
+                        if (dupRows[i].measure != null && this.isMeasurementPass(dupRows[i].measure, dupRows[i].specMin, dupRows[i].specMax, dupRows[i].target, dupRows[i].toleranceType)) {
                             multiComplete++;
                             data.isMeasurementFailed = false;
                         } else if (dupRows[i].measure != null) {
@@ -2088,7 +2088,7 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
                         }
                     }
                     if (totalDone < 2) {
-                        if (data.measure != null && this.isMeasurementPass(data.measure, data.specMin, data.specMax, data.toleranceType)) {
+                        if (data.measure != null && this.isMeasurementPass(data.measure, data.specMin, data.specMax, data.target, data.toleranceType)) {
                             data.passQty++;
                             data.isMeasurementFailed = false;
                         } else if (data.measure != null) {
@@ -2100,11 +2100,11 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
             }
             //one row per criteria
             else {
-                if (data.measure >= data.specMin && data.measure <= data.specMax) {
+                if (data.measure != null && this.isMeasurementPass(data.measure, data.specMin, data.specMax, data.target, data.toleranceType)) {
                     data.passQty = data.sampleSize;
                     data.failQty = 0;
                     data.isMeasurementFailed = false;
-                } else {
+                } else if(data.measure != null) {
                     data.passQty = 0;
                     data.failQty = data.sampleSize;
                     data.isMeasurementFailed = true;
@@ -2172,20 +2172,20 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
 
     }
 
-    isMeasurementPass(measure, specMin, specMax, toleranceType) {
+    isMeasurementPass(measure, specMin, specMax, target, toleranceType) {
         let measurementPass = true;
         if (toleranceType == null) toleranceType = "T"; //JPC - Inserted blank criteria have no tolernace type and the client receives blank instead of null. In web we will treat it as "T".
         switch (toleranceType.toUpperCase()) {
             case "B":
             case "U":
             case "M": // Strict
-                measurementPass = ((specMin <= measure) && (measure <= specMax));
+                measurementPass = ((specMin <= measure) && (measure <= specMax)) || (measure == target);
                 break;
             case "N": //Min only
-                measurementPass = (measure >= specMin);
+                measurementPass = (measure >= specMin) || (measure == target);
                 break;
             case "X": //Max only
-                measurementPass = (measure <= specMax);
+                measurementPass = (measure <= specMax) || (measure == target);
                 break;
             case "T":
             case "D":
