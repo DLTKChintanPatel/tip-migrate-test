@@ -1,4 +1,4 @@
-// LINT_TAG 99D38CC2F50C96661A2506A3B16C9CADCFE4CF7B0761757EBC8C6AA483805DD1
+// LINT_TAG 2D695C916D419F89685816EB4B41793C15DD4E222F019C0B135D7F45420A49EA
 'use strict';
 
 class MaterialAllocationService {
@@ -20,7 +20,7 @@ class MaterialAllocationService {
             },
             {
                 alignment: 'center',
-                dataField: '???',
+                dataField: 'partDesc',
                 caption: lang.DESCRIPTION,
             },
             {
@@ -32,12 +32,6 @@ class MaterialAllocationService {
                 alignment: 'center',
                 dataField: 'jobdate',
                 caption: lang.DATE_RELEASED,
-                dataType: 'date'
-            },
-            {
-                alignment: 'center',
-                dataField: 'schCompleteDate',
-                caption: lang.DATE_COMPLETION, // ???
                 dataType: 'date'
             }
         ];
