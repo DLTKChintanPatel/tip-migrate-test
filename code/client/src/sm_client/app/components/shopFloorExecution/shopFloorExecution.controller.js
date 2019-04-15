@@ -1,4 +1,4 @@
-// LINT_TAG 4CCE3F84B130D4B277570D5F152B41E4F48307AF1651C4E482F8488D4C924EA9
+// LINT_TAG 2884D1318C48D17B3DDF28DEC481E1D7C54199AE49AE2BB8B9C0265DA7A17AC
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -50,6 +50,10 @@ class ShopFloorExecutionController extends ComponentController {
         this.shopToolsGridContainer = "shopToolsGridContainer";
         this.sfeOperationQuickGridContainer = this.enums.SFE_OPERATION_MIN_GRID_CONTAINER;
         this.sfeOperationQuickListGenericName = this.enums.SFE_OPERATION_MIN_GENERIC_NAME;
+        this.invItemNumberGridContainer = this.enums.SFE_DATA_SEGMENT_INVENTORY_GRID_CONTAINER;
+        this.invItemNumberGridGenericName = this.enums.SFE_DATA_SEGMENT_INVENTORY_GRID_GENERIC_NAME;
+        this.promptInvItemNumberGridContainer = this.enums.SFE_PROMPT_DATA_SEGMENT_INVENTORY_GRID_CONTAINER;
+        this.promptInvItemNumberGridGenericName = this.enums.SFE_PROMPT_DATA_SEGMENT_INVENTORY_GRID_GENERIC_NAME;
         this.skillLevelInfoGridData = [];
         this.serialNumbersGridData = [];
         this.viewTimeGridData = [];
@@ -1635,12 +1639,14 @@ class ShopFloorExecutionController extends ComponentController {
             this.shopToolsGridData = [];
             this.shopToolsGridConfig = this.getShopToolsGridConfig();
         }
+        this.loadPartNumberRecord();
         //Load custom data capture elements
         let promise1 = this.loadCustomElements();
         Promise.all([promise1]).then(data => {
             this.getSavedElementsData();
             this.loadUILayout();
         });
+        this.invItemNumberGridConfig = this.getListInvItemNumberGridConfig(this);
         this.recordIsViewOnly = this.domain.currentOperationInfo.isOperationReadOnly;
         this.operationAttachSettings.isViewOnly = this.recordIsViewOnly;
         //Load operation notes data
@@ -3381,6 +3387,8 @@ class ShopFloorExecutionController extends ComponentController {
             //Stemp
             this.dataService.getCurrentDBTime().then(result => {
                 element.dataSource[element.bindValue2] = this.frmtDateToDate(result.data.currentDate, true);
+                this.startOperationIfNotStarted();
+                this.initiateInventoryGrid(element, true);
             });
         } else {
             //Un-Stemp
@@ -3396,12 +3404,185 @@ class ShopFloorExecutionController extends ComponentController {
             this.dataService.getCurrentDBTime().then(result => {
                 element.dataSource[element.bindValue3] = this.frmtDateToDate(result.data.currentDate, true);
                 this.updateTimeDurationFields(element);
+                this.cureMaterialAllocationRecords(element);
             });
         } else {
             //Un-Stemp
             element.dataSource[element.bindValue3] = "";
             this.updateTimeDurationFields(element);
         }
+    }
+
+    // Inventory allocation record integration on start stamp
+
+    initiateInventoryGrid(element, fromStartTimeStamp) {
+        if (element.requireInventoryItems == 'T') {
+            let params = {
+                workOrder: this.domain.selectedWorkOrderData.workOrder,
+                businessUnit: this.userData.businessUnit
+            };
+            this.fromStartTimeStamp = fromStartTimeStamp;
+            this.currentElementRecord = element;
+            this.dataService.getMaterialAllocationListWithBlankDataSegment(params).then(result => result.data)
+            .then(data => {
+                if(data.message) {
+                    this.warningMessage = this.getVariMessage(data.message);
+                    angular.element('#warningMessageTcDetail').modal('show');
+                } else {
+                    let materialAllocationList = data.materialAllocationList;
+                    if (this.partNumberRecordWithExtention.cureType == 'Multiple Cure') {
+                        element.promptInvItemNumberGridData = materialAllocationList;
+                        this.invItemNumberMultipleSelectGridConfig = this.getInvItemNumberMultipleSelectGridConfig(this);
+                        angular.element('#inventoryItemAllocationModal').modal('show');
+                    } else {
+                        element.invItemNumberGridData = materialAllocationList;
+                    }
+                }
+            });
+        }
+    }
+
+    materialAllocationModalClickOk() {
+        let dataGrid = getGridInstance(this.promptInvItemNumberGridContainer);
+        let selectedRows = dataGrid.getSelectedRowsData();
+        if(selectedRows) {
+            this.currentElementRecord.invItemNumberGridData = this.currentElementRecord.invItemNumberGridData ? this.currentElementRecord.invItemNumberGridData : [];
+            selectedRows.forEach(row => {
+                if (this.currentElementRecord.invItemNumberGridData.findIndex(record => record.imMaterialAllocationPk == row.imMaterialAllocationPk) == -1) {
+                    this.currentElementRecord.invItemNumberGridData.push(row);
+                }
+            });
+        }
+    }
+
+    materialAllocationModalClickCancel() {
+        if (this.fromStartTimeStamp) {
+            this.currentElementRecord.dataSource[this.currentElementRecord.bindValue2] = "";
+            this.updateTimeDurationFields(this.currentElementRecord);
+        }
+    }
+
+    cureMaterialAllocationRecords(element) {
+        let params = {
+            materialAllocationList: element.invItemNumberGridData,
+            ovenAutoclave: element.ovenAutoclave,
+            elementId: element.id,
+            businessUnit: this.userData.businessUnit
+        };
+        this.dataService.sfeCureMaterialAllocationRecord(params).then(result=> result.data)
+        .then(data => {
+            if(data.message) {
+                this.warningMessage = this.getVariMessage(data.message);
+                angular.element('#warningMessageTcDetail').modal('show');
+            } else {
+                element.invItemNumberGridData = [];
+            }
+        })
+    }
+    
+    canAddDataSegmentInvRecord(element) {
+        return element.dataSource[element.bindValue2] && this.partNumberRecordWithExtention.cureType == 'Multiple Cure';
+    }
+    
+    canDeleteDataSegmentInvRecord(element) {
+        let dataGrid = getGridInstance(this.invItemNumberGridContainer + element.elementId);
+        if(dataGrid) {
+            let selectedRow = dataGrid.getSelectedRowsData();
+            return selectedRow && selectedRow.length && this.partNumberRecordWithExtention.cureType == 'Multiple Cure';
+        }
+        return false;
+    }
+
+    deleteDataSegmentInvRecord(element) {
+        let dataGrid = getGridInstance(this.invItemNumberGridContainer + element.elementId);
+        let selectedRow = dataGrid.getSelectedRowsData()[0];
+        element.invItemNumberGridData = element.invItemNumberGridData.filter(row => row.elementId != selectedRow.elementId);
+    }
+
+    getListInvItemNumberGridConfig(self) {
+        if(!self) {
+            self = this;
+        }
+        let gridConfig = new GridController().getGridDefaultConfig();
+        gridConfig.columns = self.shopFloorExecutionService.getInvItemNumberGridColumns(this.vari[0]);
+        gridConfig.columnAutoWidth = true;
+        gridConfig.wordWrapEnabled = true;
+
+        gridConfig.scrolling = {
+            mode: 'infinite'
+        };
+        gridConfig.height = 200;
+        gridConfig.bindingOptions = {
+            dataSource: 'vm.results'
+        };
+
+        gridConfig.onContentReady = (e) => {
+            $log.info('onContentReady');
+            let invItemNumberGridData = e.component.getVisibleRows().map(row => row.data);
+            if (invItemNumberGridData.length > 0) {
+                let keys = e.component.getSelectedRowKeys();
+                if (keys.length == 0) {
+                    e.component.selectRowsByIndexes(0);
+                } else {
+                    e.component.selectRows(this.currentInvItemNumberSelectedRecord, false);
+                }
+            }
+        };
+        return gridConfig;
+    }
+
+    getInvItemNumberMultipleSelectGridConfig(self) {
+        if(!self) {
+            self = this;
+        }
+        let gridConfig = new GridController().getGridDefaultConfig();
+        gridConfig.columns = self.shopFloorExecutionService.getInvItemNumberGridColumns(this.vari[0]);
+        gridConfig.columnAutoWidth = true;
+        gridConfig.wordWrapEnabled = true;
+
+        gridConfig.scrolling = {
+            mode: 'infinite'
+        };
+        gridConfig.height = 200;
+        gridConfig.bindingOptions = {
+            dataSource: 'vm.results'
+        };
+        gridConfig.selection = {
+            mode: 'multiple'
+        };
+
+        gridConfig.onContentReady = (e) => {
+            $log.info('onContentReady');
+            let invItemNumberGridData = e.component.getVisibleRows().map(row => row.data);
+            if (invItemNumberGridData.length > 0) {
+                let keys = e.component.getSelectedRowKeys();
+                if (keys.length == 0) {
+                    e.component.selectRowsByIndexes(0);
+                } else {
+                    e.component.selectRows(this.currentInvItemNumberSelectedRecord, false);
+                }
+            }
+        };
+        return gridConfig;
+    }
+
+    loadPartNumberRecord() {
+        let params = {
+            partNumber: this.domain.selectedWorkOrderData.partNumber,
+            businessUnit: this.userData.businessUnit
+        };
+        this.dataService.getItemMaster(params).then(result => result.data)
+        .then(data => {
+            if(data.message) {
+                this.warningMessage = this.getVariMessage(data.message);
+                angular.element('#warningMessageTcDetail').modal('show');
+            } else {
+                this.partNumberRecordWithExtention = {
+                    ...data.itemMaster,
+                    ...data.itemMasterExt
+                };
+            }
+        });
     }
 
     viewPastResultsEvent() {

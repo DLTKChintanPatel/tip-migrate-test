@@ -1,4 +1,4 @@
-// LINT_TAG 2265BE1151E037F128CC0AD5DFFBAA89582CAC0E0FB83D163D322C98AE9C3313
+// LINT_TAG ECB4F6F14959B9946E55A0471F46BBB97E6D9B4F964F50F372DC53ADCDE52130
 'use strict';
 
 class dataSegmentDetailService {
@@ -105,7 +105,7 @@ class dataSegmentDetailService {
             {
                 alignment: 'center',
                 dataField: 'partDesc',
-                caption: lang.DESCRIPTION // ???
+                caption: lang.DESCRIPTION
             },
             {
                 alignment: 'center',

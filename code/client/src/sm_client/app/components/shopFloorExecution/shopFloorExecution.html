@@ -552,6 +552,38 @@
                             <div>
                                 <div class="col-sm-12 tipqaui-dotted-border">
                                     <tipqaui element="element" lang="vm.vari[0]"></tipqaui>
+                                    <div class="row" style="margin-bottom: 10px;" ng-show="element.elementType === 'timeControlled'">
+                                        <div class="col-sm-6" style="padding-left: 0px">
+                                            <input type="text" ng-model="element.ovenAutoclave"
+                                                class="form-control col-md-6"
+                                                ng-disabled="element.ovenAutoclaveNeeded != 'T'" />
+                                        </div>
+                                        <div class="col-sm-6">
+                                            <label >{{vm.vari[0].OVEN_AUTOCLAVE}}</label>	
+                                        </div>
+                                    </div>
+                                    <div class="row margin-btn-rows" ng-show="element.elementType === 'timeControlled'">
+                                        <div class='col-xs-12 text-right'>
+                                            <button class="btn" title="New" ng-click="vm.initiateInventoryGrid(element)"
+                                                ng-disabled="!vm.canAddDataSegmentInvRecord(element)"><i
+                                                    class="glyphicon glyphicon-plus noMargin"></i>
+                                            </button>
+                                            <button class="btn" title="Delete"
+                                                ng-click="vm.deleteDataSegmentInvRecord(element)"
+                                                ng-disabled="!vm.canDeleteDataSegmentInvRecord(element)"><i
+                                                    class="glyphicon glyphicon-minus noMargin"></i>
+                                            </button>
+                                        </div>
+                                        <div class='col-xs-12 margin-btn-rows'>
+                                            <tipgrid gridcontainer="vm.invItemNumberGridContainer + element.id"
+                                                gridconfig="vm.invItemNumberGridConfig"
+                                                results="element.invItemNumberGridData"
+                                                stategenericname="vm.invItemNumberGridGenericName"
+                                                selectedgridlayoutconfig="vm.selectedGridLayoutConfig[vm.invItemNumberGridContainer]"
+                                                lang="vm.vari[0]" securitygroups="vm.securityGroups" pagescope="vm">
+                                            </tipgrid>
+                                        </div>
+                                    </div>
                                 </div>
                             </div>
                         </div>
@@ -597,6 +629,33 @@
     </div>
 </div>
 
+<!-- Serial Number Completion Modal -->
+<div class="modal" id="inventoryItemAllocationModal" tabindex="-1" role="dialog" data-backdrop="static">
+    <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">{{vm.vari[0].SELECT_WORK_ORDER_MATERIAL_ALLOCATION_RECORDS}}</h5>
+            </div>
+            <div class="modal-body">
+                <div class="row">
+                    <div class='col-xs-12 margin-btn-rows'>
+                        <tipgrid gridcontainer="vm.promptInvItemNumberGridContainer"
+                            gridconfig="vm.invItemNumberMultipleSelectGridConfig" 
+                            results="vm.currentElementRecord.promptInvItemNumberGridData"
+                            stategenericname="vm.promptInvItemNumberGridGenericName"
+                            selectedgridlayoutconfig="vm.selectedGridLayoutConfig[vm.promptInvItemNumberGridContainer]"
+                            lang="vm.vari[0]" securitygroups="vm.securityGroups" pagescope="vm">
+                        </tipgrid>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-primary" data-dismiss="modal" ng-click="vm.materialAllocationModalClickCancel()">{{vm.vari[0].CANCEL}}</button>
+                <button type="button" class="btn btn-primary" data-dismiss="modal" ng-click="vm.materialAllocationModalClickOk()">{{vm.vari[0].OK}}</button>
+            </div>
+        </div>
+    </div>
+</div>
 
 <!-- Serial Number Completion Modal -->
 <div class="modal" id="serialCompletionModal" tabindex="-1" role="dialog" data-backdrop="static">

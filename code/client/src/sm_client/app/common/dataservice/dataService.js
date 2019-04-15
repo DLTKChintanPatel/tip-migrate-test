@@ -1,4 +1,4 @@
-// LINT_TAG B47E0D702D3353A11DAF320657C03721079BDCD76A540B0FA521905F839ECF98
+// LINT_TAG 77D553307345E42AB7CBFF738E35F847F40F019A3CE42DAC91463644395D7582
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -6974,6 +6974,14 @@ class DataService {
 
     getMaterialAllocationList(params){
         return this.doPut('im/getMaterialAllocationList', params);
+    }
+
+    getMaterialAllocationListWithBlankDataSegment(params){
+        return this.doPut('im/getMaterialAllocationListWithBlankDataSegment', params);
+    }
+
+    sfeCureMaterialAllocationRecord(params){
+        return this.doPut('im/sfeCureMaterialAllocationRecord', params);
     }
 
     getMaterialAllocationListByInvItemNumber(params){

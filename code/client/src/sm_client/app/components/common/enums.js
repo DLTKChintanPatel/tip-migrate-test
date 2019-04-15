@@ -1,4 +1,4 @@
-// LINT_TAG B564E667EA16097D252498706EC7922DF4F6DA21A9FEE4BB33AD5129E28768CE
+// LINT_TAG 896AFBDBCF880FC31DAC1214FEB8CEE23D51CE5B1997680B011E1F137F38F3EF
 'use strict';
 
 class Enums {
@@ -993,6 +993,13 @@ class Enums {
         //TCM Transaction IN
         this.TCM_TRANSACTION_IN_GRID_CONTAINER = 'tcmTransactionInGridContainer';
         this.TCM_TRANSACTION_IN_GRID_GENERIC_NAME = 'tcmTransactionInGenericName';
+        
+        this.DATA_SEGMENT_INVENTORY_GRID_CONTAINER = 'dataSegmentInvItemNumberGridContainer';
+        this.DATA_SEGMENT_INVENTORY_GRID_GENERIC_NAME = 'dataSegmentTcmTransactionInGenericName';
+        this.SFE_DATA_SEGMENT_INVENTORY_GRID_CONTAINER = 'sfeDataSegmentInvItemNumberGridContainer';
+        this.SFE_DATA_SEGMENT_INVENTORY_GRID_GENERIC_NAME = 'sfeDataSegmentTcmTransactionInGenericName';
+        this.SFE_PROMPT_DATA_SEGMENT_INVENTORY_GRID_CONTAINER = 'sfePromptDataSegmentInvItemNumberGridContainer';
+        this.SFE_PROMPT_DATA_SEGMENT_INVENTORY_GRID_GENERIC_NAME = 'sfePromptDataSegmentTcmTransactionInGenericName';
         // Work Order Relation
         this.WORK_ORDER_RELATION_GRID_CONTAINER = "tcmWorkOrderGridContainer";
         this.WORK_ORDER_RELATION_GRID_GENERIC_NAME = "tcmWorkOrderGridListGenericName";

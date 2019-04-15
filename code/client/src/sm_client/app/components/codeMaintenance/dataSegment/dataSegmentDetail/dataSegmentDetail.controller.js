@@ -1,4 +1,4 @@
-// LINT_TAG 7652F4749E1A3D98002EE88D05BE20C5EB0E4C6A6DA1FBAED59C698DB877BB71
+// LINT_TAG 619D222BB46198C19DC23A793409CAC5C2A72D1756D1EE57B57AC7A750BBE20E
 'use strict';
 import $log from 'hlog';
 import DataSegmentController from './../dataSegment.controller';
@@ -19,8 +19,8 @@ class DataSegmentDetailController extends DataSegmentController {
         this.domain = datasegmentdomain;
         this.dataSegmentHistoryGridContainer = this.enums.DATA_SEGMENT_HISTORY_GRID_CONTAINER;
         this.dataSegmentHistoryGenericName = this.enums.DATA_SEGMENT_HISTORY_GENERIC_NAME;
-        this.invItemNumberGridContainer = "invItemNumberGridContainer";
-        this.invItemNumberGridGenericName = "invItemNumberGridGenericName"; 
+        this.invItemNumberGridContainer = this.enums.DATA_SEGMENT_INVENTORY_GRID_CONTAINER;
+        this.invItemNumberGridGenericName = this.enums.DATA_SEGMENT_INVENTORY_GRID_GENERIC_NAME; 
         this.invItemNumberGridData = [];
         this.currentInvItemNumberSelectedRecord = {};
         this.submitData = {};
@@ -368,6 +368,18 @@ class DataSegmentDetailController extends DataSegmentController {
         if ( this.segmentRecord.duration || this.segmentRecord.duration == 0) {
             customAttributes.duration = this.segmentRecord.duration;
         }
+        // Time controlled new data elements
+        if ( this.segmentRecord.minDuration || this.segmentRecord.minDuration == 0) {
+            customAttributes.minDuration = this.segmentRecord.minDuration;
+        }
+        if ( this.segmentRecord.maxDuration || this.segmentRecord.maxDuration == 0) {
+            customAttributes.maxDuration = this.segmentRecord.maxDuration;
+        }
+        if (this.selectedElementType.id == 'timeControlled') {
+            customAttributes.requireInventoryItems = this.segmentRecord.requireInventoryItems ? this.segmentRecord.requireInventoryItems : 'F';
+            customAttributes.ovenAutoclaveNeeded = this.segmentRecord.ovenAutoclaveNeeded ? this.segmentRecord.ovenAutoclaveNeeded : 'F';
+        }
+
         params.attributes = JSON.stringify( customAttributes );
         //create clob---End
         params.businessUnit = this.userData.businessUnit;

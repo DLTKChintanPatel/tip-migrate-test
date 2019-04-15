@@ -62,11 +62,11 @@
                     <input type="number" class="form-control" ng-model="vm.segmentRecord.maxDuration" ng-disabled="vm.screenIsViewOnly" ng-change="vm.dataModified(); vm.updatePreviewElement();">
                 </div> 
                 <div class="equal-margin" ng-show="vm.selectedElementType.id == 'timeControlled'">
-                    <input type="checkbox" ng-model="vm.segmentRecord.selectInvenItemNumber" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.dataModified(); vm.updatePreviewElement();">    
+                    <input type="checkbox" ng-model="vm.segmentRecord.requireInventoryItems" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.dataModified(); vm.updatePreviewElement();">    
                     <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].PROMPT_USER_TO_SELECT_INVENTORY_ITEMS}}">{{vm.vari[0].PROMPT_USER_TO_SELECT_INVENTORY_ITEMS}}</label>
                 </div>
                 <div class="equal-margin" ng-show="vm.selectedElementType.id == 'timeControlled'">
-                    <input type="checkbox" ng-model="vm.segmentRecord.ovenAutoclaveElement" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.dataModified(); vm.updatePreviewElement();"> 
+                    <input type="checkbox" ng-model="vm.segmentRecord.ovenAutoclaveNeeded" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.dataModified(); vm.updatePreviewElement();"> 
                     <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].PROVIDE_OVEN_AUTOCLAVE_ELEMENT}}">{{vm.vari[0].PROVIDE_OVEN_AUTOCLAVE_ELEMENT}}</label>
                 </div>
                 <div class="equal-margin">
@@ -140,14 +140,14 @@
                                     </div>                     
                                     <div class="row" style="margin-bottom: 10px;" ng-if="vm.segmentRecord.oven">
                                         <div class="col-sm-6" style="padding-left: 0px">
-                                            <input type="text" ng-model="vm.segmentRecord.oven" class="form-control col-md-6" readonly/>
+                                            <input type="text" ng-model="vm.segmentRecord.ovenAutoclave" class="form-control col-md-6" readonly/>
                                         </div>
                                         <div class="col-sm-6">
                                             <label >{{vm.vari[0].OVEN_AUTOCLAVE}}</label>	
                                         </div>
                                     </div>
 
-                                    <div ng-show="vm.segmentRecord.selectInvenItemNumber == 'T'">
+                                    <div ng-show="vm.segmentRecord.requireInventoryItems == 'T'">
                                         <div class="row margin-btn-rows">
                                             <div class="col-md-12">
                                                 <label>{{vm.vari[0].SCAN_BARCODE_OR_ENTER_INVENTORY_ITEM_NUMBER}}</label> 

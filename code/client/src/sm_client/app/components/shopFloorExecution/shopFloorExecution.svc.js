@@ -1,4 +1,4 @@
-// LINT_TAG 192F0EB3653C1E8BDB9F1A2A293AA1D31226388CDA72BFE64910C32B19FFEDEB
+// LINT_TAG 6A5616231DF50A9DF1A7E5C2D983A405B685109370172751E9303485B4A51362
 'use strict';
 import $log from 'hlog';
 
@@ -431,6 +431,43 @@ class ShopFloorExecutionService {
                 "caption": lang.DATE_REVISED,
                 "cssClass": 'readonly'
             },
+        ];
+        return columns;
+    }
+
+    getInvItemNumberGridColumns(lang) {
+        let columns = [{
+                alignment: 'center',
+                dataField: 'inventoryItemNumber',
+                caption: lang.INVENTORY_ITEM_NUMBER
+            },
+            {
+                alignment: 'center',
+                dataField: 'partNumber',
+                caption: lang.PART_NUMBER
+            },
+            {
+                alignment: 'center',
+                dataField: 'description',
+                caption: lang.DESCRIPTION
+            },
+            {
+                alignment: 'center',
+                dataField: 'shelfLifeExpirationDate',
+                dataType: 'date',
+                caption: lang.EXPIRATION_DATE
+            },
+            {
+                alignment: 'center',
+                dataField: 'whoModified',
+                caption: lang.REVISED_BY
+            },
+            {
+                alignment: 'center',
+                dataField: 'dateModified',
+                dataType: 'date',
+                caption: lang.DATE_REVISED
+            }
         ];
         return columns;
     }
