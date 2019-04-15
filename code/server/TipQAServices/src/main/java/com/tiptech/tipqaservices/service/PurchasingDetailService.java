@@ -1,4 +1,4 @@
-// LINT_TAG BBCFB7E64B01ABE663966FC87D28ABE5DB65A218BB8D7C450DA063093BE8AD9D
+// LINT_TAG EFB8D4232BCEC801EA48AD686062D4241E9C42CC4293F516612BE64AEE89280E
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -150,7 +150,7 @@ public class PurchasingDetailService {
 
     private PurchasingDetailUpdateResponseDTO PurchasingDetailUpdate(PurchasingDetailUpdatePo poRecord, RiSetup riSetup,
             String newRouteCode, String newPlanningStatus, String newInspRequired, String rStatusNeedsUpdate, 
-            String activateOutboundPoRouting, String loginId, long mtsn ) throws Exception {
+            String activateOutboundPoRouting, String loginId, long mtsn, long attachmentGrp, String isAttachmentRevised) throws Exception {
         PurchasingDetailUpdateResponseDTO response = new PurchasingDetailUpdateResponseDTO();
         String validatePoInspRequired = riSetup.getPoInspRequiredValidate();
 
@@ -164,7 +164,7 @@ public class PurchasingDetailService {
                 && rStatusNeedsUpdate.compareTo("true") == 0);
 
         boolean updatePlanningStatus = !(newPlanningStatus == null) && !StringHelper.areEqual(newPlanningStatus, poRecord.getPlanningStatus());
-
+        
         String failedRecordMessage = "";
 
         if (updateInspRequired) {
@@ -183,9 +183,9 @@ public class PurchasingDetailService {
 
         response.setMessage(failedRecordMessage);
         //only update records if there is something to update
-        if ( updateRouteCode || updateInspRequired || updateRStatus || updatePlanningStatus || mtsn > -1 ) {
+        if ( updateRouteCode || updateInspRequired || updateRStatus || updatePlanningStatus || mtsn > -1 || "T".equals(isAttachmentRevised)) {
             RiPoLineItem poResponse = purchasingDetailDao.updatePoLineRecord(poRecord, loginId, newRouteCode,
-                    newInspRequired,  poRecord.getrStatus(), newPlanningStatus, updateInspRequired, updateRouteCode, updateRStatus, updatePlanningStatus, mtsn);
+                    newInspRequired,  poRecord.getrStatus(), newPlanningStatus, updateInspRequired, updateRouteCode, updateRStatus, updatePlanningStatus, mtsn, attachmentGrp);
             if ("T".equals(riSetup.getActivatePurchOutbound())) {
                 purchasingDetailDao.processPurchasingOutbound(poRecord, newInspRequired);
             }
@@ -216,7 +216,7 @@ public class PurchasingDetailService {
         //now the method is returning the actual response
         response = PurchasingDetailUpdate(request.getPurchasingDetailRecord(),riSetup, 
                 request.getNewRouteCode(),request.getNewPlanningStatus(), request.getNewInspRequired(), request.getrStatusNeedsUpdate(), 
-                request.getActivateOutboundPoRouting(), request.getLoginId(), newMtsn);
+                request.getActivateOutboundPoRouting(), request.getLoginId(), newMtsn, request.getAttachmentGrp(), request.getIsAttachmentRevised());
 
         return(response);
     }
@@ -238,7 +238,7 @@ public class PurchasingDetailService {
         for (PurchasingDetailUpdatePo poRecord : purchasingDetailRecords) {
             tempMessage = PurchasingDetailUpdate(poRecord, riSetup, 
                 request.getNewRouteCode(), poRecord.getPlanningStatus(), request.getNewInspRequired(), null,
-                request.getActivateOutboundPoRouting(), request.getLoginId(), mtsn).getMessage();
+                request.getActivateOutboundPoRouting(), request.getLoginId(), mtsn, -1, "F").getMessage();
             failedRecordMessage.append(tempMessage);
         }
         

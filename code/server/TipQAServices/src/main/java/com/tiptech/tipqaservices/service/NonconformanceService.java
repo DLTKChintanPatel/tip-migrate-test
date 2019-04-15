@@ -4208,8 +4208,7 @@ public class NonconformanceService {
             nclineDUpdate.setNdate(dateUtils.getCurrentDBDate());
             nclineDUpdate.setLoginid(req.getLoginId());
             //Force to create child NC (only if disposition code is changed)
-            if((isNew && !isNullorEmpty(nclineDUpdate.getDisposition())) || (!isNew && !isNullorEmpty(updatesNclineD.getDisposition()) && !updatesNclineD.getDisposition().equals(fetchedNclineD.getDisposition()))) {
-                if(("WD".equals(ncRecord.getNcStatus()) && "T".equals(ncType.getActivateDis()))){   //NOPMD
+            if(((isNew && !isNullorEmpty(nclineDUpdate.getDisposition())) || (!isNew && !isNullorEmpty(updatesNclineD.getDisposition()) && !updatesNclineD.getDisposition().equals(fetchedNclineD.getDisposition()))) && "WD".equals(ncRecord.getNcStatus()) && "T".equals(ncType.getActivateDis())){
                     GDispCodes gDispositionCode = dispositionCodesDAO.getDisposition(updatesNclineD.getDisposition(), updatesNclineD.getBusinessUnit());
                     if(gDispositionCode != null && "T".equals(gDispositionCode.getForceFailChain()) && (null != updatesNclineD.getChildDocNcsn() && updatesNclineD.getChildDocNcsn() == 0)){
                         List<NcPwadmin> ncPwadmins = nonconformanceDAO.getNcPwadmins(req.getLoginId(), req.getBusinessUnit());
@@ -4222,7 +4221,6 @@ public class NonconformanceService {
     //                    return response;
                     }
                 }
-            }
 
             if (isNew) {
                 nclineDUpdate.setRevision(1);

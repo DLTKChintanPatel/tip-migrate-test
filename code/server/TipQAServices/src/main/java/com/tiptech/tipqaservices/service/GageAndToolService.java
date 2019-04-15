@@ -1,4 +1,4 @@
-// LINT_TAG EC7884D1EA99F50E7D961605B2B84CB7EBB96784F05BB48C104FEF9D5EF4B207
+// LINT_TAG C7414DAD68A09290C09827F729ABBA753CD344CC9243FB19E407FDC2D65B0D22
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2228,7 +2228,6 @@ public class GageAndToolService {
     public GtProcessResponseDTO saveUpdateGtProcess(SaveUpdateGtProcessRequestDTO req) throws Exception {
         GtProcessResponseDTO response = new GtProcessResponseDTO();
         GtMaster gtMaster = gtMasterDAO.getGtMaster(req.getBusinessUnit(), req.getAssetNumber());
-        List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(gtMaster.getBusinessUnit());
         
         //calRecord Record needed for return object
         GtCalRecord calRecord = new GtCalRecord();

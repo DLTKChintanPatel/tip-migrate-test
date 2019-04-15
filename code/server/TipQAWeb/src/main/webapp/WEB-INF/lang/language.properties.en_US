@@ -9746,4 +9746,6 @@ AUTO_CREATE_CONFIGURATION = When Applying a Serial Number Assignment, Auto-Creat
 AUTO_CREATE_LOT_CONFIGURATION = When Applying a Lot Number Assignment, Auto-Create Configuration(s) where there is a Record Required by the Item Master
 WORK_ORDER_AS_LOT_CODE = Assign Work Order Number as Lot Code
 EXPLODE_BOM = Explode BOM Reference Designator/ Serialized QuantitySTANDARD_COMMENT = Standard Comment
+FIND_PART_CRITICALITY = Find Part Criticality
 CA_CATEGORY_CODE = CA Category Code
+DUPLICATE_CORRECTIVE_ACTION_CODE_EXIST = A Duplicate Corrective Action Code Exist. Please re-enter.

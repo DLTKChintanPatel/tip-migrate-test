@@ -1,4 +1,4 @@
-// LINT_TAG C91523C2FFCA16276279967BEA0DE81A41419AD27A181BE20914EF50BD49BC38
+// LINT_TAG EEE701F2D056D963A8CE1310D434C490CFE120E9E764C73F8A68863B72E8B6B1
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2583,6 +2583,18 @@ public class CorrectiveActionDAO extends BaseDAO {
         List<CaTaskPlanTemplateLower> defectLocationDefectData = cr.list();
         return defectLocationDefectData;
     }
+    
+    public List<CaTaskPlanTemplateLower> getCaTaskPlanTemplateLowerData(long templateUlsn, List<String> businessUnits, String correctCode) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(CaTaskPlanTemplateLower.class);
+        cr.add(Restrictions.eq("templateUlsn", templateUlsn));
+        cr.add(Restrictions.eq("correctCode", correctCode));
+        cr.add(Restrictions.in("businessUnit", businessUnits));
+        cr.addOrder(Order.asc("taskSequence"));
+        cr.addOrder(Order.asc("correctCode"));
+        List<CaTaskPlanTemplateLower> defectLocationDefectData = cr.list();
+        return defectLocationDefectData;
+    }
 
     public void saveUpdateCaTaskPlanCaCodeData(CaTaskPlanTemplateLower caTaskPlanTemplateLower) {
 
@@ -2739,7 +2751,7 @@ public class CorrectiveActionDAO extends BaseDAO {
         sql.append(" \n");
         
         sql.append("FROM CORRECT \n");
-        sql.append("LEFT JOIN G_ITEM_MASTER GI ON CORRECT.CA_PN = GI.PART_NUMBER \n");
+        sql.append("LEFT JOIN G_ITEM_MASTER GI ON CORRECT.CA_PN = GI.PART_NUMBER AND CORRECT.BUSINESS_UNIT = GI.BUSINESS_UNIT \n");
         for (String join : qOptions.getJoins()) {
             sql.append(join);
             sql.append("\n");
@@ -2754,6 +2766,7 @@ public class CorrectiveActionDAO extends BaseDAO {
                 sql.append(crit.getKey());
                 sql.append("\n");
             } else {
+                sql.append("AND ");
                 sql.append(crit.getKey());
                 sql.append(" = :");
                 sql.append(crit.getKey());

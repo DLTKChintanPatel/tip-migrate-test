@@ -1,4 +1,4 @@
-// LINT_TAG 1F86467E254FA65B210D2C3D4B430D6D7137448B27DA510BF0903C996A1C6D2B
+// LINT_TAG 9AC634A1546350732328689631DE0944E4C30A753DE4AC50D8B00776709520CF
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -25,6 +25,7 @@ import com.tiptech.tipqadatamodel.dto.PurchasingDetailClauseListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.PurchasingDetailListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.PurchasingDetailListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.PurchasingDetailRequestDTO;
+import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.EnumTypes.INSP_PLAN_CRIT_TYPE;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import java.lang.reflect.InvocationTargetException;
@@ -568,18 +569,7 @@ public class PurchasingDetailDAO extends BaseDAO {
         try { 
             tx = session.beginTransaction();
             tx.setTimeout(10000);
-
-            RiPoLineItemClause newClause = new RiPoLineItemClause();
-
-            newClause.setBusinessUnit(businessUnit);
-            newClause.setPoNumber(poNum);
-            newClause.setPoLine(poLine);
-            newClause.setClauseCode(clause);
-            newClause.setOrigBusinessUnit(origBU);
-            newClause.setShipmentNum(shipmentNumber);
-
-            session.save(newClause);
-
+            
             StringBuilder sql = new StringBuilder(2048);
             sql.append("select RC.BUSINESS_UNIT, RC.CLAUSE_CODE, RC.ORIG_BUSINESS_UNIT, ");
             sql.append("GC.CLAUSE_DESC, GC.CLAUSE_MTSN, GC.ATTACHMENT_GRP, RC.RI_PO_LINE_ITEM_CLAUSE_PK ");
@@ -597,6 +587,42 @@ public class PurchasingDetailDAO extends BaseDAO {
             query.setParameter("mbu", origBU);
 
             List<Object[]> dtos = query.list();
+            
+            if (dtos.size() > 0) {
+                response = new PurchasingDetailClauseCreateResponseDTO();
+                response.setMessage("DUPLICATE_CLAUSE_CODE_RELATION");
+                response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+                return response;
+            }
+
+            RiPoLineItemClause newClause = new RiPoLineItemClause();
+
+            newClause.setBusinessUnit(businessUnit);
+            newClause.setPoNumber(poNum);
+            newClause.setPoLine(poLine);
+            newClause.setClauseCode(clause);
+            newClause.setOrigBusinessUnit(origBU);
+            newClause.setShipmentNum(shipmentNumber);
+
+            session.save(newClause);
+
+            sql = new StringBuilder(2048);
+            sql.append("select RC.BUSINESS_UNIT, RC.CLAUSE_CODE, RC.ORIG_BUSINESS_UNIT, ");
+            sql.append("GC.CLAUSE_DESC, GC.CLAUSE_MTSN, GC.ATTACHMENT_GRP, RC.RI_PO_LINE_ITEM_CLAUSE_PK ");
+            sql.append("from RI_PO_LINE_ITEM_CLAUSE RC, G_CLAUSE_CODE GC ");
+            sql.append("where RC.CLAUSE_CODE = :CLAUSE ");
+            sql.append("and RC.CLAUSE_CODE = GC.CLAUSE_CODE and GC.BUSINESS_UNIT IN (:businessUnit, :mbu) ");
+            sql.append("and RC.PO_NUMBER = :poNumber and RC.PO_LINE = :poLine ");
+            sql.append("and RC.BUSINESS_UNIT IN (:businessUnit, :mbu) ");
+            sql.append("order by RC.CLAUSE_CODE");
+            query = session.createSQLQuery(sql.toString());
+            query.setParameter("businessUnit", businessUnit);
+            query.setParameter("poNumber", poNum);
+            query.setParameter("poLine", poLine);
+            query.setParameter("CLAUSE", clause);
+            query.setParameter("mbu", origBU);
+
+            dtos = query.list();
             
             if (dtos.size() > 0) {
                 response = new PurchasingDetailClauseCreateResponseDTO(dtos.get(0));
@@ -638,7 +664,7 @@ public class PurchasingDetailDAO extends BaseDAO {
     }
 
     public RiPoLineItem updatePoLineRecord(PurchasingDetailUpdatePo request, String loginId, String newRouteCode,
-            String newInspRequired, String rStatus, String planningStatus, boolean updateInspRequired, boolean updateRouteCode, boolean updateRStatus, boolean updatePlanningStatus, long mtsn) throws Exception {
+            String newInspRequired, String rStatus, String planningStatus, boolean updateInspRequired, boolean updateRouteCode, boolean updateRStatus, boolean updatePlanningStatus, long mtsn, long attachmentGrp) throws Exception {
         Session session = sessionFactory.openSession();
         Transaction tx = session.beginTransaction();
         tx.setTimeout(10000);
@@ -647,7 +673,7 @@ public class PurchasingDetailDAO extends BaseDAO {
         RiPoLineItemAudit riPoLineAudit = new RiPoLineItemAudit();
 
         try {
-            riPoLineItem = getRiPoLineItemRecord(request.getBusinessUnit(), request.getPoLine(), request.getPoNumber(), request.getReleaseNumber(), request.getRevision());
+            riPoLineItem = getRiPoLineItemRecord(session, request.getBusinessUnit(), request.getPoLine(), request.getPoNumber(), request.getReleaseNumber(), request.getRevision());
             riPoLineItem.setWhoModified(loginId);
             Date currentDate = dateUtils.getCurrentDBDate();
             riPoLineItem.setDateModified(currentDate);
@@ -667,6 +693,9 @@ public class PurchasingDetailDAO extends BaseDAO {
             }
             if (mtsn > -1) {
                 riPoLineItem.setPurchNotesMtsn(mtsn);
+            }
+            if (attachmentGrp > -1) {
+                riPoLineItem.setAttachmentGrp(attachmentGrp);
             }
 
             session.update(riPoLineItem);
@@ -794,6 +823,19 @@ public class PurchasingDetailDAO extends BaseDAO {
     @Transactional
     public RiPoLineItem getRiPoLineItemRecord(String businessUnit, long poLine, String poNumber, long releaseNumber, long poRevision) {
         Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(RiPoLineItem.class);
+        cr.add(Restrictions.eq("poNumber", poNumber));
+        cr.add(Restrictions.eq("poLine", poLine));
+        cr.add(Restrictions.eq("businessUnit", businessUnit));
+        cr.add(Restrictions.eq("releaseNum", releaseNumber));
+        if (poRevision > 0) {
+            cr.add(Restrictions.eq("revision", poRevision));
+        }    
+        RiPoLineItem poLineItem = (RiPoLineItem) cr.uniqueResult();
+        return poLineItem;
+    }
+    
+    public RiPoLineItem getRiPoLineItemRecord(Session session, String businessUnit, long poLine, String poNumber, long releaseNumber, long poRevision) {
         Criteria cr = session.createCriteria(RiPoLineItem.class);
         cr.add(Restrictions.eq("poNumber", poNumber));
         cr.add(Restrictions.eq("poLine", poLine));
