@@ -1,22 +1,18 @@
-// LINT_TAG 9BF1BBBEF57B6389E8CEA91A6AE789AF2C78DB89253BE8CC08B679EECECA13E
+// LINT_TAG BBD6C163CE9BF747EF417541F4C00A884A00E63DCF404A5BFBE6073EA76CF71D
 'use strict';
 import $log from 'hlog';
+import GridController, { activatePivotGrid, getGridInstance, getToolBarConfig, initGridStateStoring } from '../../../grid/grid.controller';
 import RiMasterRelationController from '../riMasterRelation.controller';
-import GridController from '../../../grid/grid.controller';
-// import { openOperationFindForm } from '../../../common/operationFindForm/operationFindForm.controller';
-// import { openProcessCodeFindForm } from '../../../common/processCodeFindForm/processCodeFindForm.controller';
-// import { openPartNumberFindForm } from '../../../common/partNumberFindForm/partNumberFindForm.controller';
-// import { openCustomerFindForm } from '../../../common/customerFindForm/customerFindForm.controller';
-import { getGridInstance, getToolBarConfig, initGridStateStoring, activatePivotGrid, updatePivotGridConfig } from '../../../grid/grid.controller';
 
 class RiMasterRelationSamplingController extends RiMasterRelationController {
-    constructor(riMasterRelationSamplingService, dataService, $state, rimasterrelationdomain, $stateParams, $q, $scope, $location, $timeout) {
+    constructor(riMasterRelationSamplingService, dataService, $state, rimasterrelationdomain, $stateParams, $q, $scope, $location, $timeout, messageDialogBoxService) {
         super('riMasterRelationSampling', dataService, rimasterrelationdomain,riMasterRelationSamplingService, $state, $stateParams, $q, $scope, $timeout, $location);
         this.scope = $scope;
         this.location =  $location;
         this.fromState = $stateParams.fromState;
         this.domain = rimasterrelationdomain;
         this.riMasterRelationSamplingService = riMasterRelationSamplingService;
+        this.messageDialogBoxService = messageDialogBoxService
         this.userData = this.dataService.getUser().getUserData();
         this.parentScope = $scope.$parent.$parent.vm;
         var self = this;
@@ -294,6 +290,8 @@ class RiMasterRelationSamplingController extends RiMasterRelationController {
             if ( e.oldData.currLevel ) {
                 e.newData.prevLevel = e.oldData.currLevel ? e.oldData.currLevel : null;
             }
+            e.newData.isEdited = 'T';
+            this.isGridDataModified = true;
         };
         // gridConfig.onRowRemoving = ( e ) => {
         //     $log.info( 'onRowRemoving', e );
@@ -385,7 +383,42 @@ class RiMasterRelationSamplingController extends RiMasterRelationController {
 
     }
 
-
+    deleteRow () {
+        if(this.selectedRelationIndex !== undefined && this.selectedRelationIndex !== null) {
+            this.messageDialogBoxService.show(this.vari[0].ARE_YOU_SURE_YOU_WANT_TO_DELETE_THIS_RECORD, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(result => {
+                if(result == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                    if (!this.domain.selectedListRow.riMasterPk) {
+                        this.riMasterRelationSamplingList.splice(this.selectedRelationIndex, 1);
+                    } else {
+                        let deletedRow = angular.copy(this.riMasterRelationSamplingList[this.selectedRelationIndex]);
+                        deletedRow.rStatus = 'I';
+                        let params = {
+                            riMaster: this.domain.selectedListRow,
+                            isCreatingRiMaster: false,
+                            riSampleLevelList: [deletedRow],
+                            businessUnit: this.domain.selectedListRow.businessUnit
+                        }
+                        this.riMasterRelationSamplingService.saveUpdateRiSampleLevelList(params).then(data => {
+                            if (data.message) {
+                                this.warningMessage = data.message;
+                                angular.element("#riMasterRelationSamplingWarningMess").modal("show");
+                            } else {
+                                this.riMasterRelationSamplingList.splice(this.selectedRelationIndex, 1);
+                                this.selectedRelationIndex = this.selectedRelationIndex > 0 ? this.selectedRelationIndex - 1 : 0;
+                                this.newRecIndex = 0;
+                                // this.domain.dataChanged = false;
+                                // this.domain.deleteDisable = false;
+                                // this.domain.createNewDisable = false;
+                                // this.domain.saveDataDisable = true;
+                                // this.isGridDataModified = false;
+                                // this.loadGridData();
+                            }
+                        });
+                    }
+                }
+            });
+        }
+    }
 
     saveData () {
         let error = false;

@@ -1,4 +1,4 @@
-// LINT_TAG 11959A0A76C8315EF76EB4A7EE8F814DA83DFD52D610BAAF2DCFF77317157BA2
+// LINT_TAG 87ADEF7D6F3FD5F8B9CB4411E7BB58C4793F0393E47B963AA612E9345D63EAB2
 'use strict';
 import $log from 'hlog';
 import ReceivingInspectionController from '../receivingInspection.controller'
@@ -261,6 +261,8 @@ class ReceivingInspectionIdentificationController extends ReceivingInspectionCon
             if (success) {
 
                 this.domain.setRiSetup(this.riParametersDomain.currentSelectedRevision);
+                
+                // this.updateRecordsToElementsRelation();
 
                 let RIDrawerView = this.getViewWithoutDataSources(this.RIDrawerView);
                 let revisionView = this.getViewWithoutDataSources(this.revisionView);
