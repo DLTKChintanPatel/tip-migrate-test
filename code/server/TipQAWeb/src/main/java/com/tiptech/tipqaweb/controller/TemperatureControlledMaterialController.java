@@ -1,8 +1,9 @@
-// LINT_TAG 959041CDC79486F2D1AE9796C156405AB751D0C94D1124E1A94EAD06E51F5B9B
+// LINT_TAG CD35D5CC405DB9DD17B0B318BBED1A08FE743F561FBE0A3F615EF6C49A4D36C8
 package com.tiptech.tipqaweb.controller;
 
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
+import com.tiptech.tipqadatamodel.dto.InvAndInStatusResponseDTO;
 import com.tiptech.tipqadatamodel.dto.TCMInventoryListResponseDTO;
 import com.tiptech.tipqaservices.dto.GetInventoryRecordForTransactionOutRequestDTO;
 import com.tiptech.tipqaservices.dto.GetInventoryRecordForTransactionOutResponseDTO;
@@ -163,4 +164,18 @@ public class TemperatureControlledMaterialController {
         return response;
     }
     
+    @RequestMapping(value = "tcm/getInvAndInInventoryStatuses", method = RequestMethod.PUT)
+    public InvAndInStatusResponseDTO getInvAndInInventoryStatuses(@RequestBody BaseRequestDTO request){
+        InvAndInStatusResponseDTO response = null;
+        try{
+            if(request != null && request.validate()){
+                response = temperatureControlledMaterialService.getInvAndInInventoryStatuses(request);
+            }
+        } catch(Exception e){
+            response = new InvAndInStatusResponseDTO();
+            logger.error(e.getMessage(), e);
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
 }
