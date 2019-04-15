@@ -8857,6 +8857,7 @@ AM_ABBR = AM
 CH_ABBR = CH
 DM_ABBR = DM
 GENERAL_CODE_USAGE = General Code Usage
+ENTER_VALID_DEFAULT_BUSINESS_UNIT = Please enter valid Default Business Unit before continuing.
 USE_CUSTOMER_NUMBER_TO_PART_NUMBER_RELATION = Use Customer Number to Part Number Relation
 USE_CH_TYPE_TO_CAUSE_CODE_RELATION = Use CH Type to Cause Code Relation
 USE_CH_TYPE_TO_COMPLAINT_CODE_RELATION = Use CH Type to Complaint Code Relation
