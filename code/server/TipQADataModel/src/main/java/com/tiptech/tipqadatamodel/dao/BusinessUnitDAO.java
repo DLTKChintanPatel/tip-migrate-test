@@ -1,4 +1,4 @@
-// LINT_TAG 124FE25442748A18D23134364533164514D7EF81390570348F49353E0B1885DC
+// LINT_TAG 6C3CEE95F2620C081E77FF9706AC0AA4D0EE79DBC74111EE29C49B059C8F3E23
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.AcIdSecgrpRel;
@@ -330,6 +330,20 @@ public class BusinessUnitDAO extends BaseDAO {
                 mstrBUDTO = masterBuHashMap.get(parentBU);
                 if (mstrBUDTO != null && mstrBUDTO.getChildBU() != null) {
                     mstrBUDTO.getChildBU().add(childBUDTO);
+                } else if (mstrBUDTO == null) {
+                    mstrBUDTO = new MasterBUDTO();
+                    mstrBUDTO.setBusinessUnit((String)record[0]);
+                    if(isNullorEmpty((String)record[2])){
+                        mstrBUDTO.setParentBu("");
+                    }
+                    else{
+                        mstrBUDTO.setParentBu((String)record[2]);
+                    }
+                    mstrBUDTO.setBusinessUnitDesc((String)record[3]);
+                    mstrBUDTO.setBuIsMasterBu((String)record[1]);
+                    List<ChildBUDTO> childBUList = new ArrayList<ChildBUDTO>();
+                    mstrBUDTO.setChildBU(childBUList);
+                    masterBuHashMap.put((String)record[0], mstrBUDTO);
                 }
             }
         }
