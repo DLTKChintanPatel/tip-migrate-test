@@ -693,7 +693,7 @@ public class CorrectiveActionReportService {
                 map.put("columnHeader2", "Cause Code");
                 map.put("columnHeader3", "Description");
                 break;
-            case "caCode": 
+            case "correctCode": 
                 map.put("joinCa", "lncaco.CORRECT_CODE");
                 map.put("groupTable", "G_CA_CODE");
                 map.put("joinGroup", "CORRECT_CODE");
