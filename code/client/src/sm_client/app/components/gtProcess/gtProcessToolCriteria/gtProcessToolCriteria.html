@@ -2,8 +2,10 @@
     <div id="GtInspectInspect" class="white-bk" style="margin-bottom: 40px">
         <div class="row">
             <div style='display:inline-block; margin-left:15px;'> 
+                <button class="btn btn-md btn-sm btn-default" ng-click="vm.zoomOut()" ng-disabled="vm.zoom <= 1 || vm.inspectionImage == vm.transparentImage"><i class="fa fa-search-minus noMargin"></i></button> 
+                <button class="btn btn-md btn-sm btn-default" ng-click="vm.zoomIn()" ng-disabled="vm.inspectionImage == vm.transparentImage"><i class="fa fa-search-plus noMargin"></i></button>
                 <button class="btn btn-md btn-sm btn-primary" ng-disabled="" ng-click="vm.manageRows()"> {{ vm.vari[0].MANAGE_ROWS }}</button>
-                <button class="btn btn-md btn-sm btn-primary" ng-disabled="" ng-click="vm.openInsertCriteria()"> {{ vm.vari[0].INSERT_CRITERIA }}</button>
+                <button class="btn btn-md btn-sm btn-primary" ng-disabled="vm.userData.gtData.gtPwadmin.insertCriteria != 'T'" ng-click="vm.openInsertCriteria()"> {{ vm.vari[0].INSERT_CRITERIA }}</button>
                 <button class="btn btn-md btn-sm btn-primary" ng-disabled="" ng-click="vm.openStandardRemarks()"> {{ vm.vari[0].STANDARD_REMARK }}</button>
                 <button class="btn btn-md btn-sm btn-primary" ng-disabled="" ng-click="vm.createTimeStamp()"> {{ vm.vari[0].TIMESTAMP }}</button>
                 <button class="btn btn-md btn-sm btn-primary" ng-disabled="" ng-click="vm.gtRecordToolsClick()" data-toggle="modal" data-target="#"> {{ vm.vari[0].RECORD_TOOLS }}</button>
@@ -28,7 +30,17 @@
             </div>
         </div>
         <div class="row">
-            <div class="col-xs-12  col-sm-12 col-md-12">
+            <div class="col-xs-12 col-sm-12 col-md-6">
+                <div style="height:400px;"> 
+                    <!--image-->
+                    <div id="gtImageDiv" style='height:390px; overflow: hidden; width:100%'>
+                        <div id='gtInspectionImageDiv' style='display:inline-block;width:100%; height:inherit' > 
+                            <img ng-src="data:image/*;base64,{{vm.inspectionImage}}" id="gtInspectionImage" style="height:inherit;display: block; margin-left: auto;margin-right: auto; height: 300px;" />
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-xs-12  col-sm-12 col-md-6">
                 <!-- Instructions -->
                 <div class="row">
                     <div class="col-sm-12">
@@ -127,7 +139,7 @@
             </div>
             <div class="modal-body">
                 <div class="row margin-btn-rows" style="text-align: center">
-                    <button type="button" class="btn btn-primary" ng-click="vm.insertCriteriaType(false)" ng-attr-title="{{vm.vari[0].INSERT_BLANK }}"><div class="fixed-length" >{{vm.vari[0].INSERT_BLANK }}</div></button>
+                    <button type="button" class="btn btn-primary" ng-click="vm.insertBlankCrit()" ng-attr-title="{{vm.vari[0].INSERT_BLANK }}"><div class="fixed-length" >{{vm.vari[0].INSERT_BLANK }}</div></button>
                     <button type="button" class="btn btn-primary" ng-click="vm.insertCriteriaType(true)" ng-attr-title="{{vm.vari[0].INSERT_COMMON }}"><div class="fixed-length" >{{vm.vari[0].INSERT_COMMON }}</div></button>
                     <button type="button" data-dismiss="modal" class="btn btn-primary" ng-click="vm.deleteCriteria()" ng-hide="vm.selectedCriteria.critType != 'X'" ng-attr-title="{{vm.vari[0].DELETE_INSERTED }}"><div class="fixed-length" >{{vm.vari[0].DELETE_INSERTED }}</div></button>
                     <div style="margin-top: 5px; margin-bottom: 5px">

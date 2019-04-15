@@ -1,6 +1,7 @@
-// LINT_TAG 782B646673DACD41E27A391F622A36BDFD4A302A5E7EEE8F6F4042BAF6F05309
+// LINT_TAG 201ABFF044EE6E36ED4865E3AE98181E8A83995B75DEF2DECF711C104C2AC9DF
 'use strict';
 import $log from 'hlog';
+import moment from 'moment';
 import GtProcessController from '../gtProcess.controller';
 import GridController from '../../grid/grid.controller';
 import { getGridInstance, getToolBarConfig, initGridStateStoring } from '../../grid/grid.controller';
@@ -16,7 +17,9 @@ class GtProcessToolCriteriaController extends GtProcessController {
 
         this.gtToolCriteriaGridContainer = this.enums.GT_TOOL_CRITERIA_GRID_CONTAINER;
         this.gtToolCriteriaGridData = this.domain.toolCriteria ? this.domain.toolCriteria : [];
-
+        this.userData = this.dataService.getUser().getUserData();
+        this.transparentImage = "R0lGODlhAQABAPAAAP///wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw==";
+        this.inspectionImage = this.transparentImage;
 
         $scope.$on( 'tip:logout', ( event ) => {
             $log.info( "processToolCriteria tip:logout", event );
@@ -41,8 +44,17 @@ class GtProcessToolCriteriaController extends GtProcessController {
     }
 
     activateCal(){
+        $( "#gtInspectionImageDiv" ).draggable( {
+            "handle": 'img',
+        } );
         this.attachmentBarSetup();
         this.gtToolCriteriaGridConfig = this.getGridConfig(this.vari[0]);
+
+        this.setScreenAccess();
+    }
+
+    setScreenAccess() {
+        this.userData.gtData.gtPwadmin
     }
 
     getGridConfig ( lang ) {
@@ -72,6 +84,7 @@ class GtProcessToolCriteriaController extends GtProcessController {
                     this.selectedCriteria = this.gtToolCriteriaGridData[this.selectedRowIndex];
                     e.component.selectRowsByIndexes( this.selectedRowIndex );
                 }
+                this.loadInspectionData();
             }
         };
         gridConfig.onSelectionChanged = ( e ) => {
@@ -81,6 +94,7 @@ class GtProcessToolCriteriaController extends GtProcessController {
             $log.info( 'onRowClick', e );
             this.selectedCriteria = e.data;
             this.selectedRowIndex = e.dataIndex;
+            this.loadInspectionData();
         };
         gridConfig.onEditorPreparing = ( e ) => {
             $log.info( 'onEditorPreparing', e );
@@ -139,6 +153,17 @@ class GtProcessToolCriteriaController extends GtProcessController {
         this.setupAttachBars( this.instructionAttachSettings );
         this.setupAttachBars( this.resultRemarksAttachSettings );
         this.setupAttachBars( this.instructionEditAttachSettings );
+    }
+
+    loadInspectionData () {
+        this.zoom = 1;
+        this.resultRemarksAttachSettings.attachmentGrp = this.selectedCriteria.resultAttachmentGrp;
+        this.instructionAttachSettings.attachmentGrp = this.selectedCriteria.instAttachmentGrp;
+        if ( this.selectedCriteria.attachment != null ) {
+            this.inspectionImage = this.selectedCriteria.attachment;
+        } else {
+            this.inspectionImage = this.transparentImage;
+        }
     }
 
     openStandardRemarks () {
@@ -457,6 +482,7 @@ class GtProcessToolCriteriaController extends GtProcessController {
                 "isNewCriteriaRow": true,
                 "gtsn": this.domain.gtSelectRow.gtsn,
                 "businessUnit": this.userData.businessUnit,
+                "critType": "C",
             };
             let insert = {
                 "isInit": false,
@@ -479,14 +505,52 @@ class GtProcessToolCriteriaController extends GtProcessController {
                 }
             } );
                                    
-        // } else if ( this.insertCriteriaObj.blankCriteria != null ) {
-        //     //save blank criteria
-        //     let blankCriteria = {
+        } else if ( this.insertCriteriaObj.blankDescription != null ) {
+            
+        }
+    }
 
-        //     };
-            
-        // } else if ( this.insertCriteriaObj.blankDescription != null ) {
-            
+    insertBlankCrit() {
+        angular.element( "#gtInsertCriteria" ).modal( "hide" );
+        //save blank criteria
+        let blankCriteria = {
+            "critCode":     this.selectedCriteria.critCode,
+            "isNewCriteriaRow": true,
+            "gtsn": this.domain.gtSelectRow.gtsn,
+            "businessUnit": this.userData.businessUnit,
+            "critType": "X",
+            "measurementType": this.selectedCriteria.measurementType,
+        };
+        let insert = {
+            "isInit": false,
+            "assetNumber": this.domain.gtSelectRow.toolNum,
+            "toolCriteria": [],
+            "businessUnit": this.domain.gtSelectRow.businessUnit,
+        }
+        insert.toolCriteria.push(blankCriteria);
+        this.dataService.saveUpdateGtProcess( insert ).then( data =>{
+            data = data.data;
+            if ( data.message ) {
+                this.domain.ipInspectMessage = data.message;
+                angular.element( "#gToolCriteriatWarn" ).modal( "show" );
+            } else {
+                this.domain.toolCriteria = data.toolCriteria;
+                this.gtToolCriteriaGridData = this.domain.toolCriteria ? this.domain.toolCriteria : [];
+                this.selectedCriteria = this.gtToolCriteriaGridData[this.selectedRowIndex];
+            }
+        } );
+
+    }
+
+    zoomIn () {
+        this.zoom++;
+        $( '#gtImageDiv img' ).css( 'transform', 'scale(' + this.zoom + ')' );
+    }
+
+    zoomOut () {
+        if ( this.zoom > 0 ) {
+            this.zoom--;
+            $( '#gtImageDiv img' ).css( 'transform', 'scale(' + this.zoom + ')' );
         }
     }
 
