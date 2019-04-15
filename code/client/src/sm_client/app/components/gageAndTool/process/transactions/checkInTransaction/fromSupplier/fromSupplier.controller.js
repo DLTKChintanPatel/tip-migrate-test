@@ -1,5 +1,6 @@
-// LINT_TAG A97256E99EBC21087676C957E4A1A2E4B89AAA007654CB532D5DA3C39B24A7EA
+// LINT_TAG 205E36FC643B6B6C13B3ADA33781B201723A8AE5B64B4B2382EF14BDF1B448AB
 'use strict';
+import moment from 'moment';
 import CheckInTransactionController from '../checkInTransaction.controller';
 import TreeListController from "../../../../../treeList/treeList.controller";
 import {getTreeListInstance} from "../../../../../treeList/treeList.controller";
@@ -44,6 +45,28 @@ class FromSupplierController extends CheckInTransactionController {
         gridRow.calDueDate = this.currentSelectedRecord.calDueDate;
         gridRow.inDateCompleted = this.currentSelectedRecord.inDateCompleted;
         gridRow.location = this.currentSelectedRecord.location;
+        gridRow.maintenanceDetailsUpdated = true;
+        if(this.currentSelectedRecord && this.currentSelectedRecord.frequencyType != 'Uses' && this.currentSelectedRecord.frequency) {
+            if(this.domain.gtSetup.calculateToolUsage && this.domain.gtSetup.calDueConfig == 'D') {
+                if(this.currentSelectedRecord.inDateCompleted) {
+                    gridRow.calDueDate = moment(this.currentSelectedRecord.inDateCompleted).add(this.currentSelectedRecord.frequency, this.currentSelectedRecord.frequencyType).toDate();
+                }
+            } else if(this.domain.gtSetup.calDueConfig && this.domain.gtSetup.calDueConfig == 'T') {
+                this.dataService.getCurrentDBTime().then(result => {
+                    if(result.data.message) {
+
+                    } else {
+                        let currentDate = new Date(result.data.currentDate);
+                        gridRow.calDueDate = moment(currentDate).add(this.currentSelectedRecord.frequency, this.currentSelectedRecord.frequencyType).toDate();
+                        this.currentSelectedRecord.calDueDate = gridRow.calDueDate;
+                    }
+                });
+            } else if(this.domain.gtSetup.calDueConfig && this.domain.gtSetup.calDueConfig == 'C') {
+                if(this.currentSelectedRecord.calDueDate) {
+                    gridRow.calDueDate = moment(this.currentSelectedRecord.calDueDate).add(this.currentSelectedRecord.frequency, this.currentSelectedRecord.frequencyType).toDate();
+                }
+            }
+        }
         super.cancelChanges();
     }
 

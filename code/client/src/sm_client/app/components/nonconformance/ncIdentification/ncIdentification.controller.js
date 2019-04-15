@@ -1,4 +1,4 @@
-// LINT_TAG ABCA9AEAB503614D7814DD2D88501526D7D1C5B983E1329FF0742C66012AFEC4
+// LINT_TAG 89CCF2F1A3BC965FCF0ABC39A2924075E4E82B2FF4C529C6C1B2E7F719B2C954
 'use strict';
 import $log from 'hlog';
 import { openAlternatePartFindForm } from '../../common/alternatePartFindForm/alternatePartFindForm.controller';
@@ -1752,23 +1752,38 @@ class NcIdentificationController extends NonconformanceController {
                 }
                 this.ncIdentificationService.getWorkOrder(params).then(data => {
                     if (data.message) {
-                        this.warningMessage = this.vari[0][data.data.message] ? this.vari[0][data.data.message] : data.data.message;
-                        angular.element('#warningMessNcIdent').modal('show');
+                        //Do not display message otherwise it will bother the user while typing the workorder manually
+                        // this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
+                        // angular.element('#warningMessNcIdent').modal('show');
                     } else if (data.workOrder) {
                         let workOrder = data.workOrder;
                         this.workOrder = workOrder;
                         this.ncRecord.ncLotQty = null;
                         this.checkNcQuantity();
                         this.dataLoading = true;
+                        this.populateWorkOrderFields(workOrder);
                         this.ncRecord.ncPn = workOrder.partNumber;
                         setTimeout(() => { this.dataLoading = false; }, 600);
                         this.loadPartNumberDetails(workOrder.partNumber);
 						this.dataModified();
-        
                     }
                 });
             }
         }
+    }
+    
+    populateWorkOrderFields(woData) {
+        this.ncRecord.workOrder = woData.workOrder;
+        this.ncRecord.ncPn = woData.partNumber;
+        this.ncRecord.ncProject = woData.project;
+        this.ncRecord.ncPnRev = woData.partRevision;
+        this.ncRecord.planner = woData.planner;
+        this.ncRecord.productGroup = woData.productGroup;
+        this.ncRecord.productSubgroup = woData.productSubgroup;
+        this.ncRecord.fracasIdentifier = woData.fracasIdentifier;
+        this.ncRecord.warehouse = woData.warehouse;
+        this.ncRecord.ncFactoryCode = woData.factoryCode;
+        this.ncRecord.ncContract = woData.contract;
     }
 
     loadPartNumberDetails(partNumber) {
@@ -3716,6 +3731,7 @@ class NcIdentificationController extends NonconformanceController {
     }
 
     partInfoFromItemMaster(rec) {
+        this.ncRecord.ncBuyer = rec.partBuyer;
         this.ncRecord.ncPn = rec.partNumber;
         this.ncRecord.ncPnDesc = rec.partDesc;
         this.ncRecord.ncPnRev = rec.partRevision;
@@ -3729,6 +3745,7 @@ class NcIdentificationController extends NonconformanceController {
         this.ncRecord.productSubgroup = rec.productSubgroup;
         this.ncRecord.ncEndItemSn = rec.endingSerialNumber; 
         this.loadedPn = this.ncRecord.ncPn;
+        this.ncRecord.ncDrawNum = rec.drawingNumber;
     }
 
     partNumberFindFormGridClickOK(selectedRow) {
@@ -3828,26 +3845,7 @@ class NcIdentificationController extends NonconformanceController {
             this.addNewAssociatedWO(selectedRow);
         } else {
             this.ncRecord.workOrder = selectedRow.workOrder;
-            this.ncRecord.ncPn = selectedRow.partNumber;
-            this.ncRecord.ncProject = selectedRow.project;
-            this.ncRecord.ncPnRev = selectedRow.partRevision;
-            this.ncRecord.planner = selectedRow.planner;
-            this.ncRecord.ncPnDesc = selectedRow.partDesc;
-            this.ncRecord.ncPartCriticality = selectedRow.partCriticalityCode;
-            this.ncRecord.mslLevel = selectedRow.moistureSensitivityLevel;
-            this.ncRecord.unitOfMeasure = selectedRow.unitOfMeasure;
-            this.ncRecord.productGroup = selectedRow.productGroup;
-            this.ncRecord.productSubgroup = selectedRow.productSubgroup;
-            this.ncRecord.fracasIdentifier = selectedRow.fracasIdentifier;
-            this.ncRecord.warehouse = selectedRow.warehouse;
-            this.ncRecord.ncFactoryCode = selectedRow.factoryCode;
-            this.ncRecord.ncModelNumber = selectedRow.modelNumber;
-            this.ncRecord.ncCommodity = selectedRow.commodityCode;
-            this.ncRecord.ncBuyer = selectedRow.partBuyer;
-            this.ncRecord.partFamily = selectedRow.partFamily;
             this.ncRecord.ncPriority = selectedRow.priorityRating;
-            this.ncRecord.ncContract = selectedRow.contract;
-            this.ncRecord.ncDrawNum = selectedRow.drawingNumber;
             this.workOrderModified();
         }
     }

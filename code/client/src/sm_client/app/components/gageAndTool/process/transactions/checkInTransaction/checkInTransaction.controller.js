@@ -1,4 +1,4 @@
-// LINT_TAG 353082F4370DDA5818A88C399A427BB808254E092A776DD62D9724C7AB40E575
+// LINT_TAG A111F02958F305AEA1523842F0C9EA130748405D7F289DC4DCE20946A98D988D
 'use strict';
 import $log from 'hlog';
 import { openLoginIdFindForm } from '../../../../common/loginIdFindForm/loginIdFindForm.controller';
@@ -93,6 +93,11 @@ class CheckInTransactionController extends ComponentController {
         $scope.$on('GT_TRANSACTION_DATA_FETCHED', ()=> {
             if (this.name != 'checkInTransaction') {
                 this.selectAll = true;
+                this.domain.transactionTreeData = this.domain.transactionTreeData.map(item => {
+                    item.maintenanceDetailsNeeded = item.usesCount && item.usesCount > 0 && self.domain.gtSetup.calculateToolUsage != 'I';
+                    item.maintenanceDetailsUpdated = false;
+                    return item;
+                });
                 this.domain.originalTreeListData = this.domain.originalTreeListData.concat(this.domain.transactionTreeData);
                 let size = this.domain.originalTreeListData.length;
                 this.domain.originalTreeListData = this.sanitizeSelectedList(this.domain.originalTreeListData);
