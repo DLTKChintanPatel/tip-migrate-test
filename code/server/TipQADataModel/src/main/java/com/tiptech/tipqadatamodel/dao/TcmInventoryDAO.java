@@ -1,4 +1,4 @@
-// LINT_TAG 9EEF2DB92D946EC7E4960CFF64D92DEE50134E00EB31A5BB723FEEACC865DA44
+// LINT_TAG B62A0E6FC0B70497A0FA9078A48F9E03FD694B76D6EE4BBFB83BB8125D7590E6
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.ImMaterialAllocation;
@@ -440,6 +440,7 @@ public class TcmInventoryDAO extends BaseDAO{
         sql.append("       TCM_INVENTORY.SHELF_LIFE_EXPIRATION_DATE, ");
         sql.append("       TCM_INVENTORY.REMAINING_ROOM_MINUTES, ");
         sql.append("       G_WORK_ORDERS.PART_NUMBER, ");
+        sql.append("       G_ITEM_MASTER.PART_DESC, ");
         sql.append("       G_ITEM_MASTER_EXT.SHELF_LIFE_WARNING_DAYS, ");
         sql.append("       TCM_TRANSACTION.PRE_RELEASE_NUMBER, ");
         sql.append("       TCM_TRANSACTION.ROOM_TEMPERATURE_EXPIRATION_DATE ");
@@ -450,6 +451,9 @@ public class TcmInventoryDAO extends BaseDAO{
         sql.append("       LEFT JOIN G_WORK_ORDERS G_WORK_ORDERS ");
         sql.append("       ON ( IM_MATERIAL_ALLOCATION.WORK_ORDER = G_WORK_ORDERS.WORK_ORDER ");
         sql.append("       AND IM_MATERIAL_ALLOCATION.BUSINESS_UNIT IN ( :businessUnitList ) ) ");
+        sql.append("       LEFT JOIN G_ITEM_MASTER G_ITEM_MASTER ");
+        sql.append("       ON ( G_WORK_ORDERS.PART_NUMBER = G_ITEM_MASTER.PART_NUMBER ");
+        sql.append("       AND G_WORK_ORDERS.BUSINESS_UNIT IN ( :businessUnitList ) ) ");
         sql.append("       LEFT JOIN G_ITEM_MASTER_EXT G_ITEM_MASTER_EXT ");
         sql.append("       ON ( G_WORK_ORDERS.PART_NUMBER = G_ITEM_MASTER_EXT.PART_NUMBER ");
         sql.append("       AND G_WORK_ORDERS.BUSINESS_UNIT IN ( :businessUnitList ) ) ");
