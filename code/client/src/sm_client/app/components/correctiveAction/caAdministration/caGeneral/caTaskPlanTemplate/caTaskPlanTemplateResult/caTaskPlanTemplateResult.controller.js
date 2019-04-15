@@ -285,7 +285,8 @@ class caTaskPlanTemplateResultController extends caTaskPlanTemplateController {
         let params = {
             businessUnit: this.userData.businessUnit,
             caTaskPlanTemplateLowPk: 0,
-            taskSequence: 1
+            taskSequence: 1,
+            whoModified : this.userData.loginId
             // preventPriorTaskEditSeq: "N",
             // taskPlanType: "B"
         }
@@ -569,8 +570,6 @@ class caTaskPlanTemplateResultController extends caTaskPlanTemplateController {
     //Find Form End
 
     saveCaCodeTemplateData(data) {
-        this.domain.caCodeDataEdited = false;
-        this.templateNameNewRecord = false;
         this.newRec = this.selectedCaCodeIndex;
 
         let params = {
@@ -631,23 +630,16 @@ class caTaskPlanTemplateResultController extends caTaskPlanTemplateController {
         // if (!exists) {
         this.dataService.saveCaTaskPlanCaCodeTemplate(params).then(result => {
             if (result.data.message) {
-                if (result.data.message == "ENTER_VALID_CORRECTIVE_ACTION_CODE") {
-                    this.warningMessage = this.vari[0].ENTER_VALID_CORRECTIVE_ACTION_CODE;
-                    angular.element('#caCodeDataWarningModal').modal('show');
-                    // if (this.oldRecord.caTaskPlanTemplateLowPk != 0) {
-                    //     this.loadCaCodeTemplateData();
-                    // }
-                } else {
-                    this.warningMessage = result.data.message;
-                    angular.element('#caCodeDataWarningModal').modal('show');
-                }
-
+                this.warningMessage = this.vari[0][result.data.message] ? this.vari[0][result.data.message] : result.data.message;
+                angular.element('#caCodeDataWarningModal').modal('show');
             } else {
                 if (this.multiSelectCaCodeFindForm) {
                     this.domain.caCodeDataEdited = false;
                     this.templateNameNewRecord = false;
                     this.multiSelectCaCodeFindForm = false;
                 }
+                this.domain.caCodeDataEdited = false;
+                this.templateNameNewRecord = false;
                 this.templateCaCodeGridData = result.data.taskPlanTemplateNameData;
                 getGridInstance(this.caTaskPlanTemplateResultListGridContainer).refresh();
             }

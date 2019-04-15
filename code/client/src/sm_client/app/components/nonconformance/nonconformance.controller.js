@@ -1,4 +1,4 @@
-// LINT_TAG 26AA5157336410375789C426DF170A8F266E6DA854475580F890346FA4430D1A
+// LINT_TAG 2CCE7181285FABC9E0182128D2D188C2F52208483AC0231CDF2D54343D9F07E4
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -769,7 +769,7 @@ class NonconformanceController extends ComponentController {
             let ncList = this.domain.getNcList();
             ncList.push(row);
             this.domain.setNcList(ncList);
-            this.domain.currentGridResults.push(row);
+            // this.domain.currentGridResults.push(row);
             this.domain.currentNcRecordIndex = this.domain.currentGridResults.length - 1;
             this.domain.setSelectedListRow(row);
         }

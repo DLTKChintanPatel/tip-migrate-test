@@ -470,7 +470,7 @@ class CaIdentificationController extends CorrectiveActionController {
             },
             {
                 "id": "workSupervisor",
-                "elementType": "input",
+                "elementType": "mixedcaseinput",
                 "displayLabelID": "WORK_SUPERVISOR",
                 "isVisible": true,
                 "isReadOnly": false,

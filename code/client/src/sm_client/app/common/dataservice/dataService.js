@@ -1,4 +1,4 @@
-// LINT_TAG C193B30816F0DB85B601777E7AB3B0EDB004630FFFB4012A09A3D252AB378591
+// LINT_TAG 2A098DF6BD3E715419EF8A70F6DD7155EFBD33629A5BE7A133976E315DF76B0D
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -6355,7 +6355,7 @@ class DataService {
     }
 
     saveCaEscalationData(params) {
-        return this.doPut('ncGeneral/saveCaEscalationData', params);
+        return this.doPut('caGeneral/saveCaEscalationData', params);
     }
 
     getCaTaskPlanTemplateNameData(params) {
@@ -7070,6 +7070,14 @@ class DataService {
         return this.doPut('gt/getGageRrDetailsResults', params);
     }
 
+    saveGtRrValues(params) {
+        return this.doPut('gt/saveGtRRValues', params);
+    }
+
+    deleteGtRrRecord(params) {
+        return this.doPut('gt/deleteGtRrRecord', params);
+    }
+
     getRiRecordAuditList(params) {
         return this.doPut('ri/getRiRecordAuditList', params);
     }
@@ -7108,6 +7116,10 @@ class DataService {
 
     sampleMethodToSampleSizeSaveOrUpdate(params) {
         return this.doPut('cm/sampleMethodToSampleSizeSaveOrUpdate', params);
+    }
+
+    gtProcessDeleteCritRow(params) {
+        return this.doPut('gt/gtProcessDeleteCritRow', params);
     }
 
     static factory($q, $http, restService) {

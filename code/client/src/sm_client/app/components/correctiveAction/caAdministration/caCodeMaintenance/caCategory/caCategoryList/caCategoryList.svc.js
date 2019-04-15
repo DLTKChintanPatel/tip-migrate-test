@@ -11,7 +11,7 @@ class caCategoryListService {
             {            
                 alignment: 'center',
                 dataField: 'caCategory',
-                caption: lang.DM_CATEGORY_CODE
+                caption: lang.CA_CATEGORY_CODE
             },
             {            
                 alignment: 'center',

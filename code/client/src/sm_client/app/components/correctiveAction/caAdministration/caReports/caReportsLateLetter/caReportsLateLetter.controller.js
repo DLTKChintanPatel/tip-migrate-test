@@ -18,7 +18,7 @@ class caReportsLateLetterController extends caReportsController {
         this.scope = $scope;
         this.domain = careportsdomain;
         this.caReportsLateLetterService = caReportsLateLetterService;
-        this.record = [];
+        this.record = {};
         this.siteCodes = [''];
         this.setupReport();
         this.activate();
@@ -30,10 +30,25 @@ class caReportsLateLetterController extends caReportsController {
         this.projectMRUValues = this.dataService.getMRUList('projectMRU');
         this.programCodeMRUValues = this.dataService.getMRUList('programCodeMRU');
 
+        $scope.$on('tip:logout', ( ) => {
+            $log.info("caReportsLateLetterController tip:logout");
+            this.removeOrAddListeners(false);
+            var doLogout = this.cleanup("tip:logout");
+            if ( angular.isUndefined(doLogout) ) {
+                doLogout = true;
+            }
+            if (doLogout) {
+                this.logout(true);
+            } else {
+                this.springlogout();
+            }
+        });
+
     }
 
     activate(){
     }
+
 
     triggerReport(){
         this.updateMRUs();
@@ -151,6 +166,7 @@ class caReportsLateLetterController extends caReportsController {
     }
 
     setupReport(){
+        this.record = {}
         this.record.actionLetter = 'F';
         this.record.includeImage = true;
     }
