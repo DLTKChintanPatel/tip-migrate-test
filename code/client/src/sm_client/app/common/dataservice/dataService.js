@@ -7141,7 +7141,11 @@ class DataService {
 
     splitInventoryItemTransactionIn(params) {
         return this.doPut("tcm/splitInventoryItemTransactionIn", params);
-    } 
+    }
+
+    getInvAndInInventoryStatuses(params) {
+        return this.doPut("tcm/getInvAndInInventoryStatuses", params);
+    }
 
     static factory($q, $http, restService) {
         // http://www.sitepoint.com/writing-angularjs-apps-using-es6/

@@ -16,12 +16,18 @@ class InventoryMasterDomain {
         this.isScreenReadOnly = false;
         this.pwAdmin = {};
         this.imSetup = {};
+        this.activeStatuses = [];
 
         // List Tab
         this.inventoryMasterListGridData = [];
         this.currentInventoryMasterListGridResults = [];
         this.currentIMIndex = 0;
         this.currentSelectedIM = {};
+
+        //Change Status
+        this.statusChangedBy = '';
+        this.changeStatusComment = '';
+        this.inventoryStatus = '';
 
         this.clearRequalificationData();
 

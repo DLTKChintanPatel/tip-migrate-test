@@ -236,39 +236,6 @@ class inventoryController extends InventoryMasterController {
         return moment(self.record.shelfLifeExpirationDate).isBefore(moment().add(self.record.shelfLifeWarningDays, 'd')) && self.record.shelfLifeWarningDays;
     }
 
-    formateBeforeSaving(params) {
-        const self = this;
-        if (!params.inventory.dateRevised) {
-            params.inventory.dateRevised = self.dateToFrmtDate(new Date());
-        }
-
-        if (self.domain.recordEdited && !self.domain.newRecord) {
-            params.inventory.revision++;
-            params.inventory.revisedBy = self.userData.loginId;
-        }
-
-        if (self.domain.newRecord) {
-            params.inventory.dateOfInventory = self.dateToFrmtDate(new Date());
-            params.inventory.shelfLifeExpirationDate = self.dateToFrmtDate(new Date(moment().add(self.record.shelfLife, 'd')));
-        }
-
-        if (typeof params.inventory.dateOfInventory === 'object') {
-            params.inventory.dateOfInventory = self.dateToFrmtDate(params.inventory.dateOfInventory);
-        }
-
-        if (typeof params.inventory.dateRevised === 'object') {
-            params.inventory.dateRevised = self.dateToFrmtDate(params.inventory.dateRevised);
-        }
-
-        if (typeof params.inventory.shelfLifeExpirationDate === 'object') {
-            params.inventory.shelfLifeExpirationDate = self.dateToFrmtDate(params.inventory.shelfLifeExpirationDate);
-        }
-
-        if (typeof params.inventory.dateReceiverCompleted === 'object') {
-            params.inventory.dateReceiverCompleted = self.dateToFrmtDate(params.inventory.dateReceiverCompleted);
-        }
-    }
-
     formatForUi(record) {
         const self = this;
         if (record.shelfLifeWarningDays) {
@@ -311,7 +278,7 @@ class inventoryController extends InventoryMasterController {
                 let warningMessage = this.vari[0].PO_VALIDATION_MESSAGE;
                 resolve({warningMessage: warningMessage, data: false, focusElement: '#poNumberInput'})
             } else if (!inventory.toolNum) {
-                if(self.domain.imSetup.reqToolNum === 'T') {
+                if (self.domain.imSetup.reqToolNum === 'T') {
                     let warningMessage = this.vari[0].TOOL_NUM_REQUIRED;
                     resolve({warningMessage: warningMessage, data: false, focusElement: '#toolNumInput'});
                 } else {
@@ -338,21 +305,21 @@ class inventoryController extends InventoryMasterController {
                         })
                     })
                     .then(data => {
-                        if(data.data.valid === false) {
-                            if(self.domain.imSetup.toolNumValidate === 'V') {
+                        if (data.data.valid === false) {
+                            if (self.domain.imSetup.toolNumValidate === 'V') {
                                 let warningMessage = this.vari[0].PO_VALIDATION_MESSAGE;
-                                resolve({warningMessage: warningMessage, data: false, focusElement: '#toolNumInput'})   
+                                resolve({warningMessage: warningMessage, data: false, focusElement: '#toolNumInput'})
                             } else {
                                 let warningMessage = this.vari[0].TOOL_NUM_INVALID_DO_YOU_WANT_TO_CONTINUE;
                                 self.messageDialogBoxService.show(warningMessage, self.enums.MESSAGE_DIALOG_BOX.YESNO)
                                     .then(response => {
-                                        if(response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                                        if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                                             resolve({data: true});
                                         }
                                     })
                             }
                         } else {
-                            resolve({data:true});
+                            resolve({data: true});
                         }
                     });
             }

@@ -44,7 +44,21 @@ class InventoryMasterController extends ComponentController {
         this.getImSetup();
         this.activate();
         this.setRequalificationAttachmentConfig();
+        this.setChangeStatusAttachmentConfig();
         this.setAccess();
+        this.getActiveStatuses();
+    }
+
+    disableChangeStatus() {
+        return !this.domain.currentSelectedIM.inventoryItemNumber || !this.domain.activeStatuses.includes(this.domain.currentSelectedIM.inventoryStatus);
+    }
+
+    getActiveStatuses() {
+        const self = this;
+        this.dataService.getInvAndInInventoryStatuses({businessUnit: self.userData.businessUnit})
+            .then(data => {
+                self.domain.activeStatuses = data.data.statuses.sort();
+            });
     }
 
     getImSetup() {
@@ -62,7 +76,7 @@ class InventoryMasterController extends ComponentController {
                 }
             });
     }
-    
+
     getPwAdmin() {
         const self = this;
         let params = {
@@ -106,6 +120,122 @@ class InventoryMasterController extends ComponentController {
 
     saveRequalificationAttachments(attachmentGrp) {
         this.domain.requalificationAttachmentGrp = attachmentGrp;
+    }
+
+    setChangeStatusAttachmentConfig() {
+        this.changeStatusAttachmentSettings = {
+            'isViewOnly': this.domain.isScreenReadOnly,
+            'moduleType': 'TCM',
+            'canInsertAttachment': true,
+            'maxAttachmentSize': 2,
+            'allowProprietary': false,
+            'canShowProprietary': true,
+            'businessUnit': '',
+            'attachmentGrp': 0,
+            'viewingDoc': false
+        };
+        this.changeStatusAttachmentSettings.attachmentGrp = this.domain.currentSelectedIM.changeStatusAttachmentGrp;
+        this.setupAttachBars(this.changeStatusAttachmentSettings);
+    }
+
+    saveChangeStatusAttachment(attachmentGrp) {
+        this.domain.currentSelectedIM.changeStatusAttachmentGrp = attachmentGrp;
+    }
+
+    openChangeStatusPrompt() {
+        const self = this;
+        self.getMemoText();
+        self.domain.statusChangedBy = this.userData.loginId;
+        self.domain.inventoryStatus = this.domain.currentSelectedIM.inventoryStatus;
+        angular.element('#changeStatus').modal('show');
+    }
+
+    changeStatusClickOk() {
+        const self = this;
+        angular.element('#changeStatus').modal('hide');
+        self.changeStatus();
+    }
+
+    changeStatus() {
+        const self = this;
+        const params = {
+            inventory: {},
+            businessUnit: self.userData.businessUnit,
+            commentUpdated: true,
+            commentText: self.domain.changeStatusComment,
+            isNew: false
+        };
+
+        Object.assign(params.inventory, self.domain.currentSelectedIM);
+        params.inventory.dateRevised = self.dateToFrmtDate(new Date());
+        params.inventory.revision = self.domain.currentSelectedIM.revision + 1;
+        params.inventory.revisedBy = self.domain.statusChangedBy;
+        params.inventory.inventoryStatus = self.domain.inventoryStatus;
+
+        self.formateBeforeSaving(params);
+
+        self.dataService.saveOrUpdateInventory(params)
+            .then(() => {
+                Object.assign(self.domain.currentSelectedIM, params.inventory);
+                self.domain.currentInventoryMasterListGridResults[self.domain.currentIMIndex] = self.domain.currentSelectedIM;
+                self.domain.inventoryMasterListGridData[self.domain.currentIMIndex] = self.domain.currentSelectedIM;
+            })
+    }
+
+    formateBeforeSaving(params) {
+        const self = this;
+        if (!params.inventory.dateRevised) {
+            params.inventory.dateRevised = self.dateToFrmtDate(new Date());
+        }
+
+        if (self.domain.recordEdited && !self.domain.newRecord) {
+            params.inventory.revision++;
+            params.inventory.revisedBy = self.userData.loginId;
+        }
+
+        if (self.domain.newRecord) {
+            params.inventory.dateOfInventory = self.dateToFrmtDate(new Date());
+            params.inventory.shelfLifeExpirationDate = self.dateToFrmtDate(new Date(moment().add(self.record.shelfLife, 'd')));
+        }
+
+        if (typeof params.inventory.dateOfInventory === 'object') {
+            params.inventory.dateOfInventory = self.dateToFrmtDate(params.inventory.dateOfInventory);
+        }
+
+        if (typeof params.inventory.dateRevised === 'object') {
+            params.inventory.dateRevised = self.dateToFrmtDate(params.inventory.dateRevised);
+        }
+
+        if (typeof params.inventory.shelfLifeExpirationDate === 'object') {
+            params.inventory.shelfLifeExpirationDate = self.dateToFrmtDate(params.inventory.shelfLifeExpirationDate);
+        }
+
+        if (typeof params.inventory.dateReceiverCompleted === 'object') {
+            params.inventory.dateReceiverCompleted = self.dateToFrmtDate(params.inventory.dateReceiverCompleted);
+        }
+    }
+
+    getMemoText() {
+        if (this.domain.currentSelectedIM.commentMtsn && this.domain.currentSelectedIM.commentMtsn > 0) {
+            let params = {
+                rStatus: 'A',
+                mtsn: this.domain.currentSelectedIM.commentMtsn,
+                moduleType: 'TCM',
+                businessUnit: this.userData.businessUnit
+            };
+            this.dataService.getMemo(params)
+                .then(data => {
+                    if (data.data.message) {
+                        this.scope.$emit('SET_WARNING_MESS', data.data.message);
+                        angular.element('#warningMess').modal('show');
+                    } else {
+                        this.domain.changeStatusComment = data.data.memoHtml;
+                    }
+                });
+        }
+        else {
+            this.memoText = '';
+        }
     }
 
     activate() {

@@ -10,7 +10,8 @@
                         ng-click="vm.openRequalificationPrompt()">
                     {{vm.vari[0].REQUALIFICATION}}
                 </button>
-                <button class="btn btn-md bg-primary" type="button">
+                <button class="btn btn-md bg-primary" type="button" ng-disabled="vm.disableChangeStatus()"
+                        ng-click="vm.openChangeStatusPrompt()">
                     {{vm.vari[0].CHANGE_STATUS}}
                 </button>
                 <button class="btn btn-md bg-primary" type="button">
@@ -170,6 +171,71 @@
                                 </div>
                             </div>
                         </fieldset>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!--Change Status Modal-->
+    <div class="modal" id="changeStatus" tabindex="-1" role="dialog" data-backdrop="static">
+        <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <div class="pull-left">
+                        <strong>Change Status</strong>
+                    </div>
+                    <div class="pull-right">
+                        <button type="button" class="btn-sm bg-primary" data-dismiss="modal">{{vm.vari[0].CANCEL}}
+                        </button>
+                        <button type="button" class="btn-sm bg-primary" ng-click="vm.changeStatusClickOk()">
+                            {{vm.vari[0].OK}}
+                        </button>
+                    </div>
+                </div>
+                <div class="modal-body">
+                    <div class="row" style="padding-top:15px">
+                        <div class="col-md-12">
+                            <label class="formText">{{vm.vari[0].ITEM_NUMBER}}</label>
+                            <input type="text" ng-disabled="true"
+                                   ng-model="vm.domain.currentSelectedIM.inventoryItemNumber" class="form-control"
+                                   style="width:80%">
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-12">
+                            <label class="formText">{{vm.vari[0].STATUS_CHANGED_BY}}</label>
+                            <input type="text" ng-disabled="true"
+                                   ng-model="vm.domain.statusChangedBy" class="form-control"
+                                   style="width:80%">
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-12">
+                            <label class="formText">{{vm.vari[0].INVENTORY_STATUS}}</label>
+                            <input type="text" capitalize="true"
+                                   ng-model="vm.domain.inventoryStatus" class="form-control"
+                                   style="width:80%" list="activeStatusList">
+                            <datalist id="activeStatusList">
+                                <option ng-repeat="status in vm.domain.activeStatuses" value="{{status}}"></option>
+                            </datalist>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-12">
+                            <fieldset>
+                                <div class="row mt50">
+                                    <div class="col-md-12">
+                                        <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].COMMENTS}}">{{vm.vari[0].COMMENTS}}</label>
+                                        <div ng-model="vm.domain.changeStatusComment"
+                                             contenteditable="true"
+                                             class="form-control input-md"
+                                             style="overflow:auto;resize:both;height:300px;"></div>
+                                        <attachmentbar class="dropup" settings="vm.changeStatusAttachmentSettings"
+                                                       save-parent="vm.saveChangeStatusAttachment(attachmentGrp)"></attachmentbar>
+                                    </div>
+                                </div>
+                            </fieldset>
+                        </div>
                     </div>
                 </div>
             </div>
