@@ -2,18 +2,21 @@
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
+import GridController from '../../grid/grid.controller';
+import { openLoginIdFindForm } from '../../common/loginIdFindForm/loginIdFindForm.controller';
 
 var parentScope = {};
 var cfc;
 
 class ConditionFormatController extends ComponentController {
-    constructor($stateParams, $state, $q, $scope, dataService) {
+    constructor($stateParams, $state, $q, $scope, dataService, messageDialogBoxService) {
         super('ConditionFormatController', dataService, $state, $q, $scope);
         $log.info("ConditionFormatController");
         this.dataService = dataService
         this.myScope = $scope;
         this.userData = this.dataService.getUser().getUserData();
         this.vari = this.dataService.returnLanguage();
+        this.messageDialogBoxService = messageDialogBoxService;
         this.currCF = {};
         this.ogDefaults = {};
         this.colsrc = {};
@@ -31,10 +34,27 @@ class ConditionFormatController extends ComponentController {
         this.currChanged = false;
         this.messageBase = "The Condition '%1%' has been met for the following Work Order:\n<Work Order>\n<Operation Code>\n<Step Order>";
         this.messageTo = this.userData.loginId;
+        this.cancelDisable = true;
 
         cfc = this;
 
         this.initialSetup = true;
+
+        this.gridParameters = {
+            containerName: 'conditionalFormattingGridContainer',
+            stateGenericName: 'conditionalFormattingGenericName',
+            lang: this.vari[0],
+            securityGroups: this.securityGroups,
+            savestate: this.saveGridConfigOkClick,
+            deletestate: this.onGridConfigDeleteClick,
+            selectedgridlayoutconfig:
+                this.selectedGridLayoutConfig[
+                'conditionalFormattingGridContainer']
+        }
+
+        this.gridConfig = this.getListGridConfig(this);
+        this.emailRecipientList = [
+        ];
         this.activate();
     }
 
@@ -45,7 +65,120 @@ class ConditionFormatController extends ComponentController {
         }
     }
 
+    getListGridConfig(self) {
+        let gridConfig = new GridController().getGridDefaultConfig();
+        gridConfig.columns = this.getListGridColumns(this.vari[0]);
+        gridConfig.columnAutoWidth = true;
+        gridConfig.wordWrapEnabled = true;
+        gridConfig.export = {
+            enabled: true
+        };
+        gridConfig.scrolling = {
+            mode: 'infinite'
+        };
+        gridConfig.height = 450;
 
+        gridConfig.bindingOptions = {
+            dataSource: 'vm.results'
+        };
+
+        let superOnContentReady = gridConfig.onContentReady;
+        gridConfig.onContentReady = (e) => {
+            $log.info('onContentReady', e);
+            superOnContentReady(e);
+
+        };
+
+        gridConfig.onRowClick = (e) => {
+                this.currentSelectedRecord = e.data
+
+        }
+        return gridConfig;
+    }
+
+    getListGridColumns(lang) {
+        let columns = [
+            {
+                alignment: 'center',
+                dataField: 'loginId',
+                caption: 'Login Id'
+            },
+            {
+                alignment: 'center',
+                dataField: 'firstName',
+                caption: 'First Name'
+            },
+            {
+                alignment: 'center',
+                dataField: 'lastName',
+                caption: 'Last Name'
+            },
+            {
+                alignment: 'center',
+                dataField: 'departmentNumber',
+                caption: 'Department Number'
+            },
+            {
+                alignment: 'center',
+                dataField: 'revisedBy',
+                caption: 'Revised By'
+            },
+            {
+                alignment: 'center',
+                dataField: 'revisedAt',
+                caption: 'Date Reviesed'
+            }
+
+        ];
+        return columns;
+    }
+
+    openLoginFindForm(multipleType) {
+        angular.element('#loginIdQuery').modal('show');
+        openLoginIdFindForm(this, multipleType);
+    }
+
+    loginIdFindFormGridClickOK(selectedRowData) {
+        angular.element("#loginIdQuery").modal("hide");
+        let count = selectedRowData.length;
+        if (selectedRowData && selectedRowData.length > 0) {
+            for (let item of selectedRowData) {
+                let available = this.emailRecipientList
+                    .findIndex(login => login.loginId === item.loginId) > -1;
+        
+                if (!available) {
+                    this.emailRecipientList.push(item);
+                    this.cancelDisable = false;
+                }
+            }
+            this.deleteDisable = false;
+        }
+    }
+
+    cancelChangeLoginIdList() {
+        this.emailRecipientList =  angular.copy(this.originalEmailRecipient);
+        this.cancelDisable = true;
+        if(!this.emailRecipientList.length) {
+            this.deleteDisable = true;
+        }
+    } 
+
+    openDeleteConfirmModal() {
+        let warningMessage = this.vari[0].DELETE_REC_YES_NO;
+        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
+            .then(response => {
+                if(response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                    this.deleteSelectedRecord();
+                }
+            });
+    }
+
+    deleteSelectedRecord() {
+        this.emailRecipientList = this.emailRecipientList.filter(item=> item.loginId !== this.currentSelectedRecord.loginId);
+        if(!this.emailRecipientList.length) {
+            this.deleteDisable = true;
+        }
+    }
 
     buildRelations(self) {
         $log.info("buildRelations", self.lang.ALL_MET);
@@ -186,7 +319,7 @@ class ConditionFormatController extends ComponentController {
     }
 
     getColumnById(cid) {
-        return this.columns.find(function(o){return o.id == cid});
+        return this.columns.find(function (o) { return o.id == cid });
     }
 
     onColumnChange(bindValue, id) {
@@ -217,9 +350,9 @@ class ConditionFormatController extends ComponentController {
     getOpById(oid) {
         var iter = this.ops.values();
         var arr;
-        while ( arr = iter.next().value ) {
-            var op = arr.find(function(o){return o.id === oid;});
-            if ( op ) {
+        while (arr = iter.next().value) {
+            var op = arr.find(function (o) { return o.id === oid; });
+            if (op) {
                 return op;
             }
         }
@@ -400,6 +533,9 @@ class ConditionFormatController extends ComponentController {
             "details": {}
         };
         this.isNew = true;
+        this.sendEmailRecipient = false;
+        this.deleteDisable = true;
+        this.originalEmailRecipient = [];
         this.addGroup();
         this.showList = false;
         this.showMessage = false;
@@ -420,13 +556,13 @@ class ConditionFormatController extends ComponentController {
         this.textOn = this.currCF.textColor ? true : false;
         this.messageToSend = this.messageBase.replace("%1%", this.currCF.formatName);
         let cw = $("#color-box-fill").dxColorBox("instance");
-        if ( this.fillOn ) {
+        if (this.fillOn) {
             cw.option("disabled", false);
         } else {
             cw.option("disabled", true);
         }
         cw = $("#color-box-text").dxColorBox("instance");
-        if ( this.textOn ) {
+        if (this.textOn) {
             cw.option("disabled", false);
         } else {
             cw.option("disabled", true);
@@ -667,7 +803,7 @@ class ConditionFormatController extends ComponentController {
     }
 
     getSavedCFByName(name) {
-        return this.savedCF.find(function(o){return o.formatName == name});
+        return this.savedCF.find(function (o) { return o.formatName == name });
     }
 
     saveCF() {
@@ -980,7 +1116,7 @@ class ConditionFormatController extends ComponentController {
                             }
                             break;
                         case "number":
-                            if (criteriaValue[0] === null || criteriaValue[0] === "")  {
+                            if (criteriaValue[0] === null || criteriaValue[0] === "") {
                                 isValid = false;
                                 break validate;
                             }
