@@ -1162,6 +1162,7 @@ class caDiscrepancyController extends CorrectiveActionController {
         let today = new Date();
         this.caLineItem.eraImplemented === 'T' ? this.caLineItem.dateEraComplete = this.dateToFrmtDate( today ) : this.caLineItem.dateEraComplete = null;
         this.caLineItem.eraImplemented === 'T' ? this.caLineItem.eraPerformedBy = this.userData.loginId : this.caLineItem.eraPerformedBy = null;
+        this.dataModified();
     }
 
     setResetContainment () {
@@ -1169,6 +1170,7 @@ class caDiscrepancyController extends CorrectiveActionController {
         let today = new Date();
         this.caLineItem.containImplemented === 'T' ? this.caLineItem.dateContainComplete = this.dateToFrmtDate( today ) : this.caLineItem.dateContainComplete = null;
         this.caLineItem.containImplemented === 'T' ? this.caLineItem.containPerformedBy = this.userData.loginId : this.caLineItem.containPerformedBy = null;
+        this.dataModified();
     }
 
     setResetRiskAssessment () {
@@ -1176,6 +1178,7 @@ class caDiscrepancyController extends CorrectiveActionController {
         let today = new Date();
         this.caLineItem.riskCompleted === 'T' ? this.caLineItem.dateRiskCompleted = this.dateToFrmtDate( today ) : this.caLineItem.dateRiskCompleted = null;
         this.caLineItem.riskCompleted === 'T' ? this.caLineItem.riskCompletedBy = this.userData.loginId : this.caLineItem.riskCompletedBy = null;
+        this.dataModified();
     }
 
     updateDiscrepancyText () {
