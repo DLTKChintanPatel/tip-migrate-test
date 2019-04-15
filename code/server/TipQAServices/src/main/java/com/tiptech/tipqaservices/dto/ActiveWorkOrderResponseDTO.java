@@ -1,18 +1,18 @@
-// LINT_TAG D9D1ED9CB8A92895EEBEB72CFA8706FE47727948CA71CA3D32BF480165F7991
+// LINT_TAG FD08C68A57A223CAA0045FDA06B2E92FBD6DC53246396962F23D035416D73920
 package com.tiptech.tipqaservices.dto;
 
-import com.tiptech.tipqadatamodel.domain.GWorkOrders;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
+import com.tiptech.tipqadatamodel.dto.MaterialAllocationWorkOrderDTO;
 
 
 public class ActiveWorkOrderResponseDTO extends BaseDTO{
-    private GWorkOrders workOrder;
+    private MaterialAllocationWorkOrderDTO workOrder;
 
-    public void setWorkOrder(GWorkOrders workOrder) {
+    public void setWorkOrder(MaterialAllocationWorkOrderDTO workOrder) {
         this.workOrder = workOrder;
     }
 
-    public GWorkOrders getWorkOrder() {
+    public MaterialAllocationWorkOrderDTO getWorkOrder() {
         return workOrder;
     }
 }

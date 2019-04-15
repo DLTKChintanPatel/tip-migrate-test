@@ -1067,3 +1067,29 @@ IF OBJECT_ID('SN_SPEC_INSTRUCTIONS', 'U') IS NOT NULL
       ALTER TABLE dbo.SN_SPEC_INSTRUCTIONS ADD ROUTE_NUMBER numeric(10, 0) NULL
     END
   END
+
+-- Add data segment element id and cure related columns into IM_MATERIAL_ALLOCATION Table
+
+IF OBJECT_ID('IM_MATERIAL_ALLOCATION', 'U') IS NOT NULL
+  BEGIN
+    IF NOT EXISTS (select * from INFORMATION_SCHEMA.columns where table_name = 'IM_MATERIAL_ALLOCATION' and column_name = 'ELEMENT_ID')
+    BEGIN
+      ALTER TABLE v710_dev.dbo.IM_MATERIAL_ALLOCATION ADD ELEMENT_ID numeric(10, 0)
+    END
+    IF NOT EXISTS (select * from INFORMATION_SCHEMA.columns where table_name = 'IM_MATERIAL_ALLOCATION' and column_name = 'IS_CURED')
+    BEGIN
+      ALTER TABLE v710_dev.dbo.IM_MATERIAL_ALLOCATION ADD IS_CURED nvarchar(1)
+    END
+    IF NOT EXISTS (select * from INFORMATION_SCHEMA.columns where table_name = 'IM_MATERIAL_ALLOCATION' and column_name = 'CURE_LOGIN_ID')
+    BEGIN
+      ALTER TABLE v710_dev.dbo.IM_MATERIAL_ALLOCATION ADD CURE_LOGIN_ID nvarchar(8)
+    END
+    IF NOT EXISTS (select * from INFORMATION_SCHEMA.columns where table_name = 'IM_MATERIAL_ALLOCATION' and column_name = 'DATE_CURED')
+    BEGIN
+      ALTER TABLE v710_dev.dbo.IM_MATERIAL_ALLOCATION ADD DATE_CURED datetime
+    END
+    IF NOT EXISTS (select * from INFORMATION_SCHEMA.columns where table_name = 'IM_MATERIAL_ALLOCATION' and column_name = 'OVEN_AUTOCLAVE')
+    BEGIN
+      ALTER TABLE v710_dev.dbo.IM_MATERIAL_ALLOCATION ADD OVEN_AUTOCLAVE nvarchar(100)
+    END
+  END

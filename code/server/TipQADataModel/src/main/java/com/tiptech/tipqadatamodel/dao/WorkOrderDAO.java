@@ -1,4 +1,4 @@
-// LINT_TAG B65DF163AF5EF74FB18D20ED10835B29B51B05C6F0EE3D08E914DDA2C293136
+// LINT_TAG A311807D740D801E27395CB52747A83143BB6935F0EF32C839873AC37914D672
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.util.ConnectionStats;
@@ -12,6 +12,7 @@ import com.tiptech.tipqadatamodel.domain.GWorkOrdersPickList;
 import com.tiptech.tipqadatamodel.domain.SnBomLower;
 import com.tiptech.tipqadatamodel.domain.SnTransCurr;
 import com.tiptech.tipqadatamodel.domain.ZNextId;
+import com.tiptech.tipqadatamodel.dto.MaterialAllocationWorkOrderDTO;
 import com.tiptech.tipqadatamodel.dto.UpdateWorkOrderOperationStepsRequestDTO;
 import com.tiptech.tipqadatamodel.dto.WoOpStepResultDTO;
 import com.tiptech.tipqadatamodel.dto.WorkListResults;
@@ -1720,6 +1721,35 @@ public class WorkOrderDAO extends BaseDAO {
         predicates.add(builder.in(root.get("RStatus")).value("A"));
         criteria.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
         GWorkOrders response = session.createQuery(criteria).uniqueResult();
+        return response;
+    }
+    
+    public MaterialAllocationWorkOrderDTO getMaterialAllocationWorkOrder(String workOrder, List<String> businessUnitList) {
+        StringBuilder sql = new StringBuilder(1024);
+        sql.append("SELECT G_WORK_ORDERS.G_WORK_ORDERS_PK,");
+        sql.append("        G_WORK_ORDERS.WORK_ORDER,");
+        sql.append("        G_WORK_ORDERS.PART_NUMBER,");
+        sql.append("        G_WORK_ORDERS.ORDER_QTY,");
+        sql.append("        G_WORK_ORDERS.JOBDATE,");
+        sql.append("        G_ITEM_MASTER.PART_DESC");
+        sql.append("        FROM G_WORK_ORDERS");
+        sql.append("        LEFT JOIN G_ITEM_MASTER");
+        sql.append("        ON G_WORK_ORDERS.PART_NUMBER = G_ITEM_MASTER.PART_NUMBER");
+        sql.append("        AND G_WORK_ORDERS.BUSINESS_UNIT = G_ITEM_MASTER.BUSINESS_UNIT");
+        sql.append("        WHERE WORK_ORDER = :workOrder");
+        sql.append("        AND G_WORK_ORDERS.BUSINESS_UNIT IN ( :businessUnitList )");
+        sql.append("        AND G_WORK_ORDERS.R_STATUS = 'A'");
+        Session session = sessionFactory.getCurrentSession();
+        NativeQuery query = session.createNativeQuery(sql.toString());
+        query.setParameter("workOrder", workOrder);
+        query.setParameter("businessUnitList", businessUnitList);
+        List<Object[]> queryResult = query.list();
+        MaterialAllocationWorkOrderDTO response;
+        if(queryResult.size() > 0) {
+            response = new MaterialAllocationWorkOrderDTO(queryResult.get(0));
+        } else {
+            response = null;
+        }
         return response;
     }
 }

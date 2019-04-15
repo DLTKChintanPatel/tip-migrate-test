@@ -1,4 +1,4 @@
-// LINT_TAG 824C6B0689BF47DF265A680E4DE4934E191B83BFFD26E9E01B97092E8836650C
+// LINT_TAG 42E2FC52065BC15F5CEE320A87A21587FA578048BD65C0EE21471EFEAE9901AD
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -695,7 +695,7 @@ public class WorkOrderService {
         ActiveWorkOrderResponseDTO response = new ActiveWorkOrderResponseDTO();
         List<String> businessUnitList = new ArrayList<>();
         businessUnitList.add(request.getBusinessUnit());
-        response.setWorkOrder(workOrderDAO.getActiveWorkOrder(request.getWorkOrder(), businessUnitList));
+        response.setWorkOrder(workOrderDAO.getMaterialAllocationWorkOrder(request.getWorkOrder(), businessUnitList));
         return response;
     }
 }
