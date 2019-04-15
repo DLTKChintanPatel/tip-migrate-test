@@ -1,9 +1,10 @@
-// LINT_TAG 399CEAC3A9857205DA36C6B3D3FF7D3B449E1486FDBB7470DD9ABE73D7191180
+// LINT_TAG 57EA37CD0A522AA88AF10BD57656B6C60CB9E223062270D7C75CF87485D6DFC0
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GAltItem;
 import com.tiptech.tipqadatamodel.domain.GFracasIdentifier;
 import com.tiptech.tipqadatamodel.domain.GItemMaster;
+import com.tiptech.tipqadatamodel.domain.GItemMasterExt;
 import com.tiptech.tipqadatamodel.domain.GPnToOperation;
 import com.tiptech.tipqadatamodel.domain.GWarehouse;
 import com.tiptech.tipqadatamodel.domain.GWorkOrdersPickList;
@@ -434,6 +435,21 @@ public class ItemDAO extends BaseDAO {
 
         GItemMaster gItemMaster = (GItemMaster) cr.uniqueResult();
         return gItemMaster;
+    }
+    
+    @Transactional
+    public GItemMasterExt getItemMasterExt(String partNumber, List<String> businessUnits) {
+        Session session = sessionFactory.getCurrentSession();
+        return getItemMasterExt( partNumber, businessUnits, session);
+    }
+
+    public GItemMasterExt getItemMasterExt(String partNumber, List<String> businessUnits, Session session) {
+        
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnits));
+        conditions.add(new QueryCondition(ConditionType.EQ, "partNumber", partNumber));
+        GItemMasterExt gItemMasterExt = (GItemMasterExt) querySingle(GItemMasterExt.class, conditions);
+        return gItemMasterExt;
     }
     
     @Transactional

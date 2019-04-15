@@ -1,4 +1,4 @@
-// LINT_TAG 856B9980AB0001CA75F69E5FB401CE13E082BD7EAE7BB0F2B15B741CC186BC19
+// LINT_TAG DA1B1A71190E2721E5D8203014336095778958373CE96FFE0AB03701A629DA47
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -25,6 +25,7 @@ import com.tiptech.tipqadatamodel.dto.ValidateResponseDTO;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqaservices.dto.AddMaterialAllocationToGridRequestDTO;
 import com.tiptech.tipqaservices.dto.AddMaterialAllocationToGridResponseDTO;
+import com.tiptech.tipqaservices.dto.CureMaterialAllocationRecordRequestDTO;
 import com.tiptech.tipqaservices.dto.DeleteMaterialAllocationRequestDTO;
 import com.tiptech.tipqaservices.dto.GetMaterialAllocationListRequestDTO;
 import com.tiptech.tipqaservices.dto.GetMaterialAllocationListResponseDTO;
@@ -164,6 +165,40 @@ public class TCMInventoryMasterController {
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
             response = new GetMaterialAllocationListResponseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        
+        return response;
+    }
+    
+    @RequestMapping(value = "im/getMaterialAllocationListWithBlankDataSegment", method = RequestMethod.PUT)
+    public GetMaterialAllocationListResponseDTO getMaterialAllocationListWithBlankDataSegment(@RequestBody GetMaterialAllocationListRequestDTO request) {
+        GetMaterialAllocationListResponseDTO response = null;
+        try {
+            if(request != null && request.validate()) {
+                response = tcmInventoryMasterService.getMaterialAllocationListWithBlankDataSegment(request);
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new GetMaterialAllocationListResponseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        
+        return response;
+    }
+    
+    @RequestMapping(value = "im/sfeCureMaterialAllocationRecord", method = RequestMethod.PUT)
+    public BaseDTO sfeCureMaterialAllocationRecord(@RequestBody CureMaterialAllocationRecordRequestDTO request) {
+        BaseDTO response = null;
+        try {
+            if(request != null && request.validate()) {
+                response = tcmInventoryMasterService.sfeCureMaterialAllocationRecord(request);
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new BaseDTO();
             response.setMessage(e.getMessage());
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }

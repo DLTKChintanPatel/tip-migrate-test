@@ -1,4 +1,4 @@
-// LINT_TAG 2A018803CEB87B92E746C45CDD3A882B67094C412D725021FEBB6B3FAA767E12
+// LINT_TAG 588CD4690E770E9816AE49F08AA9849400F04424189DABBD7F8B8D12C38BD330
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -38,6 +38,7 @@ import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import com.tiptech.tipqaservices.dto.AddMaterialAllocationToGridRequestDTO;
 import com.tiptech.tipqaservices.dto.AddMaterialAllocationToGridResponseDTO;
+import com.tiptech.tipqaservices.dto.CureMaterialAllocationRecordRequestDTO;
 import com.tiptech.tipqaservices.dto.DeleteMaterialAllocationRequestDTO;
 import com.tiptech.tipqaservices.dto.GetMaterialAllocationListRequestDTO;
 import com.tiptech.tipqaservices.dto.GetMaterialAllocationListResponseDTO;
@@ -196,6 +197,13 @@ public class TCMInventoryMasterService {
         return response;
     }
     
+    public GetMaterialAllocationListResponseDTO getMaterialAllocationListWithBlankDataSegment(GetMaterialAllocationListRequestDTO request) throws SQLException {
+        GetMaterialAllocationListResponseDTO response = new GetMaterialAllocationListResponseDTO();
+        List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
+        response.setMaterialAllocationList(tcmInventoryDAO.getMaterialAllocationListWithBlankDataSegment(request.getWorkOrder(), request.getBusinessUnit(), businessUnitList));
+        return response;
+    }
+    
     public void saveMaterialAllocations(SaveMaterialAllocationRequestDTO request) throws SQLException {
         List<ImMaterialAllocation> materialAllocations = request.getMaterialAllocationList();
         if(materialAllocations != null && materialAllocations.size() > 0) {
@@ -282,5 +290,24 @@ public class TCMInventoryMasterService {
         QueryOptionsDTO qOptions = queryService.processQuery(request.getQueryType(), request.getConditions());
         response.setViewAllocationList(tcmInventoryDAO.getViewAllocationQueryList(qOptions, request.getrStatus(), userInfo.getBusinessUnit(), businessUnitList));
         return response;
+    }
+    
+    public BaseDTO sfeCureMaterialAllocationRecord(CureMaterialAllocationRecordRequestDTO request) throws SQLException {
+        List<MaterialAllocationDTO> materialAllocationList = request.getMaterialAllocationList();
+        List<Object> saveObjectList = new ArrayList<>();
+        for(MaterialAllocationDTO record: materialAllocationList) {
+            ImMaterialAllocation allocationRecord = tcmInventoryDAO.getMaterialAllocationByPk(record.getImMaterialAllocationPk());
+            if(allocationRecord == null) {
+                continue;
+            }
+            allocationRecord.setIsCured("T");
+            allocationRecord.setCureLoginId(userInfo.getLoginId());
+            allocationRecord.setDateCured(dateUtils.getCurrentDBDate());
+            allocationRecord.setElementId(request.getElementId());
+            allocationRecord.setOvenAutoclave(request.getOvenAutoclave());
+            saveObjectList.add(allocationRecord);
+        }
+        tcmInventoryDAO.saveOrUpdateObjects(saveObjectList);
+        return new BaseDTO();
     }
 }

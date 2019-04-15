@@ -1,4 +1,4 @@
-// LINT_TAG F2AC7769433AFC37AFAF8574937D01A1AF33345BC7A015D9563A52C4B8EA4C1
+// LINT_TAG 2DB90EBA16963B0740A11D0CDEFF7083D2612835FD7CCAB9EA649AB8EFD3911B
 package com.tiptech.tipqadatamodel.domain;
 
 import java.util.Date;
@@ -12,7 +12,11 @@ public class ImMaterialAllocation {
     private String whoModified;
     private Date dateModified;
     private String businessUnit;
-    
+    private Long elementId;
+    private String isCured;
+    private String cureLoginId;
+    private Date dateCured;
+    private String ovenAutoclave;
     ImMaterialAllocation() {
         
     }
@@ -71,5 +75,45 @@ public class ImMaterialAllocation {
 
     public String getBusinessUnit() {
         return businessUnit;
+    }
+
+    public Long getElementId() {
+        return elementId;
+    }
+
+    public void setElementId(Long elementId) {
+        this.elementId = elementId;
+    }
+
+    public String getIsCured() {
+        return isCured;
+    }
+
+    public void setIsCured(String isCured) {
+        this.isCured = isCured;
+    }
+
+    public String getCureLoginId() {
+        return cureLoginId;
+    }
+
+    public void setCureLoginId(String cureLoginId) {
+        this.cureLoginId = cureLoginId;
+    }
+
+    public Date getDateCured() {
+        return dateCured;
+    }
+
+    public void setDateCured(Date dateCured) {
+        this.dateCured = dateCured;
+    }
+
+    public String getOvenAutoclave() {
+        return ovenAutoclave;
+    }
+
+    public void setOvenAutoclave(String ovenAutoclave) {
+        this.ovenAutoclave = ovenAutoclave;
     }
 }

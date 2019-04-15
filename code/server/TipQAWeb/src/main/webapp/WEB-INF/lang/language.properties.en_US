@@ -9662,3 +9662,4 @@ ROOM_TEMP_EXPIRATION = Room Temperature Expiration Date
 WARNING_MATERIAL_WILL_EXPIRE_IN_LESS_THAN_HOURS = WARNING: Material will expire in less than %1% Hours!!!
 TCM_MODULE = TCM
 STATUS_CHANGED_BY = Status Changed By
+SELECT_WORK_ORDER_MATERIAL_ALLOCATION_RECORDS = Select Work Order Material Allocation Records
