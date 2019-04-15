@@ -1,10 +1,13 @@
 package com.tiptech.tipqadatamodel.dto;
 
 import com.fasterxml.jackson.annotation.JsonProperty;
+import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
+import com.tiptech.tipqadatamodel.util.UnixDateDeserializer;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
 
+import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
 
@@ -19,15 +22,20 @@ public class MaterialInfoResponseDTO {
     @JsonProperty
     private List<Child> children;
 
-    public MaterialInfoResponseDTO(Object[] rawQueryResult){
-        setWorkOrder((String) rawQueryResult[0]);
-//        setPartNumber();
-//        setChildren();
+
+    public MaterialInfoResponseDTO(String workOrder) {
+        setWorkOrder(workOrder);
+        setChildren(new ArrayList<>());
+    }
+
+    public void appendChild(MaterialInfoQueryResultDTO child) {
+        children.add(new Child(child));
     }
 }
 
 @Getter
 @Setter
+@NoArgsConstructor
 class Child {
     @JsonProperty
     private String workOrder;
@@ -40,11 +48,25 @@ class Child {
     @JsonProperty
     private String inventoryItemNumber;
     @JsonProperty
-    private Date shelfExipiresAt;
+    @JsonDeserialize(using = UnixDateDeserializer.class)
+    private Date shelfExpiresAt;
     @JsonProperty
-    private Date roomExipiresAt;
+    private long remainingRoomMinutes;
     @JsonProperty
     private String preReleaseNumber;
     @JsonProperty
     private String author;
+
+    Child(MaterialInfoQueryResultDTO dto) {
+        setWorkOrder(dto.getWorkOrder());
+        setPartNumber(dto.getPartNumber());
+        setPartDescription(dto.getPartDescription());
+        setMaterialSupplier(dto.getMaterialSupplier());
+        setInventoryItemNumber(dto.getInventoryItemNumber());
+        setShelfExpiresAt(dto.getShelfExpiresAt());
+        setRemainingRoomMinutes(dto.getRemainingRoomMinutes());
+        setPreReleaseNumber(dto.getPreReleaseNumber());
+        setAuthor(dto.getAuthor());
+    }
 }
+

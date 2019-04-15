@@ -1,0 +1,32 @@
+package com.tiptech.tipqadatamodel.dto;
+
+import com.fasterxml.jackson.annotation.JsonIgnore;
+import lombok.Getter;
+import lombok.Setter;
+
+import java.math.BigDecimal;
+import java.sql.Timestamp;
+import java.util.Date;
+
+@Getter
+@Setter
+public class MaterialInfoQueryResultDTO extends Child {
+    @JsonIgnore
+    private String parentWorkOrder;
+    @JsonIgnore
+    private String parentPartNumber;
+
+    public MaterialInfoQueryResultDTO(Object[] rawQueryResult) {
+        setParentWorkOrder((String) rawQueryResult[0]);
+        setParentPartNumber((String) rawQueryResult[1]);
+        setWorkOrder((String) rawQueryResult[2]);
+        setPartNumber((String) rawQueryResult[3]);
+        setPartDescription((String) rawQueryResult[4]);
+        setMaterialSupplier((String) rawQueryResult[5]);
+        setInventoryItemNumber((String) rawQueryResult[6]);
+        setShelfExpiresAt(new Date(((Timestamp) rawQueryResult[7]).getTime()));
+        setRemainingRoomMinutes(((BigDecimal) rawQueryResult[8]).longValue());
+        setPreReleaseNumber((String) rawQueryResult[9]);
+        setAuthor((String) rawQueryResult[10]);
+    }
+}
