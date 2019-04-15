@@ -1,4 +1,4 @@
-// LINT_TAG 940B4EB28F9C1C607765716905E5C3D95FFA2F2908525FA4A9167658AC8979A2
+// LINT_TAG 7E2FC5E8911FFACA44449D1F1A5846EE8497B94158166743E1AD25E87FD6281A
 'use strict';
 import $log from 'hlog';
 
@@ -184,7 +184,6 @@ class PurchasingDetailService {
                 }
                 angular.element('#warningMess').modal('show');
             } else {
-                this.scope.$broadcast('PO_RECORD_CHANGED');
                 this.currentPOLine = angular.extend(rowData, data.data);
                 
                 if (this.currentPOLine.shipments){
@@ -202,8 +201,10 @@ class PurchasingDetailService {
                     }
                 }
                 
+                let promises = [];
+
                 if (this.currentPOLine.purchaseNotesMtsn && this.currentPOLine.purchaseNotesMtsn != 0) {
-                    this.getSpecificRemarks(this.currentPOLine.purchaseNotesMtsn).then(dataRemarks => {
+                    promises.push(this.getSpecificRemarks(this.currentPOLine.purchaseNotesMtsn).then(dataRemarks => {
                         if (message) {
                             if (message.indexOf("exception") >= 0) {
                                 this.warningMessage = message;
@@ -217,10 +218,10 @@ class PurchasingDetailService {
                             this.currentPOLine.poLineNotes = dataRemarks.text;
                             this.origPoLineNotes = dataRemarks.text;
                         }
-                    });
+                    }));
                 }
                 if (this.currentPOLine.purchaseHeaderNotesMtsn && this.currentPOLine.purchaseHeaderNotesMtsn != 0){
-                    this.getSpecificRemarks(this.currentPOLine.purchaseHeaderNotesMtsn).then(dataRemarks => {
+                    promises.push(this.getSpecificRemarks(this.currentPOLine.purchaseHeaderNotesMtsn).then(dataRemarks => {
                         if (message) {
                             if (message.indexOf("exception") >= 0) {
                                 this.warningMessage = message;
@@ -233,8 +234,10 @@ class PurchasingDetailService {
                             
                             this.currentPOLine.poHeaderNotes = dataRemarks.text
                         }
-                    });
+                    }));
                 }
+                this.currentPOLine.isAttachmentRevised = 'F';
+                Promise.all(promises).then(() => { this.scope.$broadcast('PO_RECORD_CHANGED'); });
             }
         });
     }
@@ -761,8 +764,9 @@ class PurchasingDetailService {
                     this.warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
                 }
                 angular.element('#warningMess').modal('show');
+                return null;
             } else {
-                this.DeleteClauseData = data.data; 
+                return data.data; 
             }
         })
         return this.DeleteClauseData;
@@ -778,8 +782,9 @@ class PurchasingDetailService {
                     this.warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
                 }
                 angular.element('#warningMess').modal('show');
+                return null;
             } else {
-                this.CreateClauseData = data.data; 
+                return data.data; 
             }
         })
         return this.CreateClauseData;

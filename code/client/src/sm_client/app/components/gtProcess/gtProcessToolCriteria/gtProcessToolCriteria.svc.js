@@ -1,4 +1,4 @@
-// LINT_TAG 9A5A41439BD9517F4A551A65A7278F704103E22C2C42B905CAD44EE1F37AFC77
+// LINT_TAG 1DB2963E14EAD0C4DB260A1A9E3BF8928975ABDE7BF368586F282A02F412E0F9
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -100,13 +100,27 @@ class GtProcessToolCriteriaService {
                 "alignment":    "center",
                 "dataField":    'measure',
                 "caption":      lang.VARIABLE_ACTUAL,
+                "cellTemplate": function ( container, options ) {
+                    container[0].innerText = options.data.measure;
+                    if ( options.data.measurementType == "A" ) {
+                        container.addClass( 'readonly' );
+                    } else {
+                        container.css('background-color', 'yellow'); 
+                    }
+                }
             },
             {
                 "alignment":    "center",
                 "dataField":    'attribute',
                 "caption":      lang.ATTRIBUTE,
-                "allowEditing": false,
-                "cssClass":     'readonly',
+                "cellTemplate": function ( container, options ) {
+                    container[0].innerText = options.data.measure;
+                    if ( options.data.measurementType != "A" ) {
+                        container.addClass( 'readonly' );
+                    } else {
+                        container.css('background-color', 'yellow'); 
+                    }
+                }
             },
             {
                 "alignment":    "center",

@@ -81,7 +81,7 @@
                         <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].DEFAULT_BUSINESS_UNIT}}">{{vm.vari[0].DEFAULT_BUSINESS_UNIT}}</label>
                     </div>
                     <div class="col-sm-2 col-md-2" style="padding-left: 0;">
-                        <input type="text" class="form-control" maxlength="3" ng-disabled="vm.domain.isScreenReadOnly" style="text-transform:uppercase" ng-model="vm.domain.currentSelectedLoginIdDetail.dfltBusinessUnit" readonly>
+                        <input type="text" class="form-control" maxlength="3" ng-disabled="vm.domain.isScreenReadOnly" ng-change="vm.loginIdDataChenged()" ng-model="vm.domain.currentSelectedLoginIdDetail.dfltBusinessUnit" capitalize="true">
                     </div>
                     <div class="col-sm-3 col-md-3 text-right">
                         <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].DATE_LAST_LOGGED_IN}}">{{vm.vari[0].DATE_LAST_LOGGED_IN}}</label>

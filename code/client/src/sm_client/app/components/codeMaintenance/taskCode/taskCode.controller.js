@@ -1,4 +1,4 @@
-// LINT_TAG 4972CEF033B9F1FB65E5E2C30D8791B4BAE820BB28BA51E5E1FE74F1E2ED0FBD
+// LINT_TAG D9DF816241ACB8E2B9E2B01E0DAC31520122CF1C0E224A652A3C8098DF34F94F
 'use strict';
 import $log from 'hlog';
 import CodeMaintenanceController from '../codeMaintenance.controller';
@@ -105,7 +105,6 @@ class TaskCodeController extends CodeMaintenanceController {
     }
 
     createNewSegment(){
-        this.domain.createRecord();
         this.navToFormViewTab({'createData': true});
         this.segmentScope.$broadcast('CREATE_DATA');
     }

@@ -14,7 +14,7 @@
                     <label>{{vm.vari[0].REPORT_SETUP_ORDER}}</label>
                 </div>
                 <div class="col-sm-8">
-                    <input type="number" class="form-control" ng-model="vm.domain.currentSelectedRecord.caRptTypeOrder" ng-change="vm.dataModified()" max="9999999999" onkeypress="if(this.value.length == 10) return false;">
+                    <input type="number" class="form-control" ng-disabled="vm.domain.isScreenReadOnly" ng-model="vm.domain.currentSelectedRecord.caRptTypeOrder" ng-change="vm.dataModified()" max="9999999999" onkeypress="if(this.value.length == 10) return false;">
                 </div>
             </div>
             <div class="row equal-margin">
@@ -53,19 +53,19 @@
                         <label>{{vm.vari[0].IN_HEADER}}</label>
                     </div>
                     <div class="col-sm-2">
-                        <input type="number" class="form-control" ng-model="vm.domain.currentSelectedRecord.dfltLinesHeader" ng-change="vm.dataModified()" max="9999999999" onkeypress="if(this.value.length == 10) return false;">
+                        <input type="number" class="form-control" ng-disabled="vm.domain.isScreenReadOnly" ng-model="vm.domain.currentSelectedRecord.dfltLinesHeader" ng-change="vm.dataModified()" max="9999999999" onkeypress="if(this.value.length == 10) return false;">
                     </div>
                     <div class="col-sm-2 text-right">
                         <label>{{vm.vari[0].IN_BODY}}</label>
                     </div>
                     <div class="col-sm-2">
-                        <input type="number" class="form-control" ng-model="vm.domain.currentSelectedRecord.dfltLinesBody" ng-change="vm.dataModified()" max="9999999999" onkeypress="if(this.value.length == 10) return false;">
+                        <input type="number" class="form-control" ng-disabled="vm.domain.isScreenReadOnly" ng-model="vm.domain.currentSelectedRecord.dfltLinesBody" ng-change="vm.dataModified()" max="9999999999" onkeypress="if(this.value.length == 10) return false;">
                     </div>
                     <div class="col-sm-2 text-right">
                         <label>{{vm.vari[0].IN_FOOTER}}</label>
                     </div>
                     <div class="col-sm-2">
-                        <input type="number" class="form-control" ng-model="vm.domain.currentSelectedRecord.dfltLinesFooter" ng-change="vm.dataModified()" max="9999999999" onkeypress="if(this.value.length == 10) return false;">
+                        <input type="number" class="form-control" ng-disabled="vm.domain.isScreenReadOnly" ng-model="vm.domain.currentSelectedRecord.dfltLinesFooter" ng-change="vm.dataModified()" max="9999999999" onkeypress="if(this.value.length == 10) return false;">
                     </div>
                 </div>
             </fieldset>
@@ -88,7 +88,7 @@
                                 <label>{{vm.vari[0].HEADER}}</label>
                             </div>
                             <div class="col-sm-8">
-                                <input type="text" maxlength="225" class="form-control" ng-model="vm.domain.currentSelectedRecord.caHeaderMessage" ng-change="vm.dataModified()">
+                                <input type="text" maxlength="225" class="form-control" ng-disabled="vm.domain.isScreenReadOnly" ng-model="vm.domain.currentSelectedRecord.caHeaderMessage" ng-change="vm.dataModified()">
                             </div>
                         </div>
                         <div class="row equal-margin">
@@ -96,7 +96,7 @@
                                 <label>{{vm.vari[0].SUBJECT}}</label>
                             </div>
                             <div class="col-sm-8">
-                                <input type="text" maxlength="225" class="form-control" ng-model="vm.domain.currentSelectedRecord.caHeaderSubject" ng-change="vm.dataModified()">
+                                <input type="text" maxlength="225" class="form-control" ng-disabled="vm.domain.isScreenReadOnly" ng-model="vm.domain.currentSelectedRecord.caHeaderSubject" ng-change="vm.dataModified()">
                             </div>
                         </div>
                     </div>

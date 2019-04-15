@@ -1,4 +1,4 @@
-// LINT_TAG AB15C733315E69DFE0668AFED6CC3C1A3ECFD4489804DC914BDB5D2CD8D4116F
+// LINT_TAG 1F5AF37210BC52B0E1BD4FEE15BE9850DE634CE767BB9E97F99DAFF902570503
 'use strict';
 import $log from 'hlog';
 
@@ -277,7 +277,7 @@ class ncTaskPlanService {
             {
                 alignment: 'center',
                 dataField: 'skillLevel',
-                caption: lang.APPLIES_TO_FRACAS
+                caption: lang.SKILL_LEVEL
             },
             {
                 alignment: 'center',
@@ -314,12 +314,12 @@ class ncTaskPlanService {
             {            
                 alignment: 'center',
                 dataField: 'taskCode',
-                caption: lang.CORRECTIVE_ACTION_CODE
+                caption: lang.TASK_CODE
             }, 
             {
                 alignment: 'center',
                 dataField: 'taskDesc',
-                caption: lang.CORRECTIVE_ACTION_CODE_DESC
+                caption: lang.DESCRIPTION
             },
             {
                 alignment: 'center',
@@ -328,12 +328,7 @@ class ncTaskPlanService {
             },
             {
                 alignment: 'center',
-                dataField: 'whoModified',
-                caption: lang.TASK_SEQUENCE
-            },
-            {
-                alignment: 'center',
-                dataField: 'skillLevel',
+                dataField: 'taskSquence',
                 caption: lang.TASK_SEQUENCE
             },
             {

@@ -1,4 +1,4 @@
-// LINT_TAG 3F5735C646D8DFB12B1CE547530283B0DC301154983563E44FE0B1CA822F2562
+// LINT_TAG 9A7B0DDA24EBEA3FEE9629C375F2F0B2B4E23CBD6BED609E1DC5D23EF1CF183
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -305,7 +305,9 @@ class NcApprovalsController extends NonconformanceController {
     process () {
         let approvedList = [];
         for ( let i = 0; i < this.ncApprovalsGridData.length; i++ ) {
-            approvedList.push( this.ncApprovalsGridData[i].datetimeAppr );
+            if(this.ncApprovalsGridData[i].revision == this.ncRecord.ncRev) {
+                approvedList.push( this.ncApprovalsGridData[i].datetimeAppr );
+            }
         }
         let count = 0;
         for ( let j = 0; j < approvedList.length; j++ ) {

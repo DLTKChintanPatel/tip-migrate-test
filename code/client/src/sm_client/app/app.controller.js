@@ -1,4 +1,4 @@
-// LINT_TAG 2A06FBFB4AD7EF522F37C4BD12094F34A77EF3114054C94FB64769092B736CD5
+// LINT_TAG 4B3B9F45624F92225F895EA180BF65F258FB75385224BE7D06A93C25AFD157EF
 'use strict';
 import $log from 'hlog';
 import ComponentController from './components/components.controller';
@@ -399,7 +399,7 @@ class AppController extends ComponentController {
                     }
                 },
                 "columnAutoWidth": false,
-                "height": 200,
+                "height": 450,
                 "headerFilter": { "visible": false },
                 "wordWrapEnabled": false,
                 "onRowClick": (info) => {

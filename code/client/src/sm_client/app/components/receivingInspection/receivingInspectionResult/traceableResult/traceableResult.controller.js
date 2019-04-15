@@ -1,4 +1,4 @@
-// LINT_TAG DB797525B867871109C0214D4BFC4F8321EE0F7C6B4E120B61EE0A38281152C6
+// LINT_TAG 56C84CDF96B8D99DB03B06E96ECC2F1E4F4410BF3B0E6020759CFF2AD83403A3
 'use strict';
 import $log from 'hlog';
 import RIResultController from '../RIResult.controller';
@@ -60,7 +60,11 @@ class TraceableResultController extends RIResultController {
             store: self.domain.RITraceableResultData,
             paginate: false
         });
-        self.setQtyColumn(self, 1);
+        // self.setQtyColumn(self, 1);
+        self.Timeout(() => {
+            getGridInstance(this.RITraceableResultGridContainer).refresh();
+            getGridInstance(this.RITraceableResultGridContainer).repaint();
+        }, 0);
     }
 
     clearQuantities() {
@@ -80,7 +84,7 @@ class TraceableResultController extends RIResultController {
                     dataGrid.columnOption("qtySn", "visible", "true");
                     $log.info("qtySn visible to true");
                 }
-                dataGrid.repaint();
+                this.Timeout(() => { dataGrid.repaint(); }, 0);
             }
         }
     }
