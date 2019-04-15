@@ -29,9 +29,9 @@ class TmSkillLevelController extends ComponentController {
             this.domain.viewOnly = true;
         }
 
-        this.tmSkillLevelListGridContainer = this.enums.TM_SKILL_LEVEL_HISTORY_LIST_GRID_CONTAINER;
-        this.tmSkillLevelListGenericName = this.enums.TM_SKILL_LEVEL_HISTORY_LIST_GENERIC_NAME;
-        this.tmSkillLevelList = [];
+        this.skillLevelHistoryListGridContainer = this.enums.TM_SKILL_LEVEL_HISTORY_LIST_GRID_CONTAINER;
+        this.skillLevelHistoryListGenericName = this.enums.TM_SKILL_LEVEL_HISTORY_LIST_GENERIC_NAME;
+        this.skillLevelHistoryList = [];
         
         let self = this;
         $scope.$on('UPDATE_LANG', function ( ) {
@@ -321,9 +321,9 @@ class TmSkillLevelController extends ComponentController {
             $log.info( 'onContentReady', e );
             superOnContentReady(e); 
         };
-        gridConfig.stateStoring = initGridStateStoring( this, this.tmSkillLevelListGridContainer, this.tmSkillLevelListGenericName );
+        gridConfig.stateStoring = initGridStateStoring( this, this.skillLevelHistoryListGridContainer, this.skillLevelHistoryListGenericName );
         gridConfig.onToolbarPreparing = ( e ) => {
-            getToolBarConfig( e, this, this.tmSkillLevelListGridContainer, this.tmSkillLevelListGenericName, this.gridConfigList, this.vari[0], false );
+            getToolBarConfig( e, this, this.skillLevelHistoryListGridContainer, this.skillLevelHistoryListGenericName, this.gridConfigList, this.vari[0], false );
             //Add pivot grid button
             activatePivotGrid( e, this.vari[0], this.pivotGridConfig, this.domain.skillLevelHistoryList );
         };

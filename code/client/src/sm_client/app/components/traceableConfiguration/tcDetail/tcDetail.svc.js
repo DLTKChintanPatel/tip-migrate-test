@@ -83,6 +83,10 @@ class tcDetailService {
         return this.dataService.findSerialAssignList( request ).then( result => result.data );
     }
 
+    deleteTcRecord(request){
+        return this.dataService.deleteTcRecord( request ).then( result => result.data );
+    }
+
     getLowerLevelGridColumns ( lang, userCanEdit, domain, isMassDataEntry ) {
         $log.info( "getLowerLevelGridColumns: ", userCanEdit );
         let massDataEntryActivation = isMassDataEntry ? true : false;
