@@ -1,4 +1,4 @@
-// LINT_TAG E42900B6B4F05E1596710BD24BA5ED9E9AB988E234269A99F0E58FDB5F9D02D2
+// LINT_TAG 4571E637A8C8D9438D54540142BD042757D0F083FD1DAD548604BCE4418F1E4E
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -60,6 +60,22 @@ public class GtCriteriaDTO {
      private String appliesToPmUses;
      private String appliesToPmIntervals;
      private String critType;
+
+    public GtCriteriaDTO(long critSn, String critCode, long critRev, Long instMtsn, Long critCodeOrder, String skillLevel, long attachmentGrp, String businessUnit, String critType) {
+        this.critSn = critSn;
+        this.critCode = critCode;
+        this.critRev = critRev;
+        this.instMtsn = instMtsn;
+        this.critCodeOrder = critCodeOrder;
+        this.skillLevel = skillLevel;
+        this.attachmentGrp = attachmentGrp;
+        this.businessUnit = businessUnit;
+        this.critType = critType;
+    }
+
+    public GtCriteriaDTO() {
+    }
+    
 
     public String getCritType() {
         return critType;

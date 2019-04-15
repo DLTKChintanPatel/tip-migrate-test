@@ -1,3 +1,4 @@
+// LINT_TAG C1D3E7E87C006204EBF9BD5A1AB6776228E1E68F21D6820FC1942C7CBB043BA
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -6,7 +7,6 @@
 package com.tiptech.tipqadatamodel.dto;
 
 import com.tiptech.tipqadatamodel.domain.PurchasingDetailUpdatePo;
-import java.util.List;
 
 /**
  *
@@ -26,6 +26,8 @@ public class PurchasingDetailUpdateRequestDTO {
     private long purchaseNotesMtsn;
     private String purchaseNotes;
     private boolean purchaseNotesChanged;
+    private long attachmentGrp;
+    private String isAttachmentRevised;
     private String loginId;
 
     public PurchasingDetailUpdatePo getPurchasingDetailRecord() {
@@ -130,6 +132,22 @@ public class PurchasingDetailUpdateRequestDTO {
 
     public void setLoginId(String loginId) {
         this.loginId = loginId;
+    }
+
+    public long getAttachmentGrp() {
+        return attachmentGrp;
+    }
+
+    public void setAttachmentGrp(long attachmentGrp) {
+        this.attachmentGrp = attachmentGrp;
+    }
+
+    public String getIsAttachmentRevised() {
+        return isAttachmentRevised;
+    }
+
+    public void setIsAttachmentRevised(String isAttachmentRevised) {
+        this.isAttachmentRevised = isAttachmentRevised;
     }
 
     public boolean validate() throws Exception {

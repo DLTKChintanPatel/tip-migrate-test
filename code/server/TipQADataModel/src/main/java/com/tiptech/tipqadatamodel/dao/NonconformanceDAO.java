@@ -1,4 +1,4 @@
-// LINT_TAG 6F8B0EA643E6B99E4E332E7E241B4ED4D12770C4149E84B0FD07E9A13524D2A7
+// LINT_TAG E59DF1D7B57941B734ABA878DEBE556FB3D15759376421F1DFDDEDC509B90942
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1678,6 +1678,7 @@ public class NonconformanceDAO extends BaseDAO {
         Criteria cr = session.createCriteria(NcAppr.class);
         cr.add(Restrictions.eq("businessUnit", businessUnits));
         cr.add(Restrictions.eq("ncsn", ncsn));
+        cr.addOrder(Order.desc("revision"));
         cr.addOrder(Order.asc("asmntOrder"));
         List<NcAppr> ncApprovals = (List<NcAppr>)cr.list();
         return ncApprovals;

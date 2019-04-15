@@ -1,4 +1,4 @@
-// LINT_TAG D84AD903E3005EF5B53484A5EE1944743BB02935533B1B814E9F44F22BC8588F
+// LINT_TAG 46C66AB36CAAD8FD2EEBF307CC33256BA3DD2512A23CE6BECDD8717E519A3B5C
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -66,6 +66,7 @@ public class gtToolCriteriaDTO extends BaseDTO{
     private Long minimumNumberToolsRequired;
     private String units2;
     private long rowOrder;
+    private String passFailRequired;
     //added for create num results
     private String preloadQtyType;
     private long sampleSize;
@@ -74,6 +75,9 @@ public class gtToolCriteriaDTO extends BaseDTO{
     private Long instructionMtsn;
     private String instructionText;
     private String resultText;
+    
+    private byte[] attachment;
+    private long attachmentGrpViewable;
         
     public gtToolCriteriaDTO(Object[] element) {
         this.gtsn = ((BigDecimal) element[0]).longValue();
@@ -113,6 +117,30 @@ public class gtToolCriteriaDTO extends BaseDTO{
     }
 
     public gtToolCriteriaDTO() {
+    }
+
+    public String getPassFailRequired() {
+        return passFailRequired;
+    }
+
+    public void setPassFailRequired(String passFailRequired) {
+        this.passFailRequired = passFailRequired;
+    }
+
+    public long getAttachmentGrpViewable() {
+        return attachmentGrpViewable;
+    }
+
+    public void setAttachmentGrpViewable(long attachmentGrpViewable) {
+        this.attachmentGrpViewable = attachmentGrpViewable;
+    }
+
+    public byte[] getAttachment() {
+        return attachment;
+    }
+
+    public void setAttachment(byte[] attachment) {
+        this.attachment = attachment;
     }
 
     public long getRowOrder() {
