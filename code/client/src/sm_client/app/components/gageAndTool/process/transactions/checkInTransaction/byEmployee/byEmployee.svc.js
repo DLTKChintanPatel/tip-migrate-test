@@ -1,4 +1,4 @@
-// LINT_TAG 521594F669E668D10C002CE435BE9DFB2843D767466EF4B3DCDE9EACADA48852
+// LINT_TAG DE27561635A60EAEE23A7D4825993C39F8FB7208982FB1CFF9CF1A7E0A9A52D7
 'use strict';
 
 class byEmployee {
@@ -113,7 +113,7 @@ class byEmployee {
             },
             {
                 alignment: 'center',
-                dataField: '???',
+                dataField: '1',
                 caption: lang.IN_QUANTITY
             },
             {
@@ -123,13 +123,13 @@ class byEmployee {
             },
             {
                 alignment: 'center',
-                dataField: '???',
+                dataField: 'maintenanceDetailsNeeded',
                 caption: lang.MAINTENANCE_DETAILS_NEEDED
             },
             {
                 alignment: 'center',
-                dataField: 'recalcCalDue',
-                dataType : 'date',
+                dataType: 'boolean',
+                dataField: 'maintenanceDetailsUpdated',
                 caption: lang.MAINTENANCE_DETAILS_UPDATED
             },
             {

@@ -1,4 +1,4 @@
-// LINT_TAG 2F4941D9F39BB3A6C613BFD988ADDE6798294B2B60F33AAF261B6F2BEF22B790
+// LINT_TAG FE2ED42D77512CA6FCB3B2E81EA600C77FE13FEF2BC30698C57D57ABCCA7790F
 'use strict';
 
 class FromSupplier {
@@ -136,12 +136,13 @@ class FromSupplier {
             },
             {
                 alignment: 'center',
-                dataField: '???',
+                dataField: 'maintenanceDetailsUpdated',
                 caption: lang.MAINTENANCE_DETAILS_UPDATED
             },
             {
                 alignment: 'center',
-                dataField: '???',
+                dataField: 'maintenanceDetailsNeeded',
+                dataType: 'boolean',
                 caption: lang.MAINTENANCE_DETAILS_NEEDED
             },
             {
