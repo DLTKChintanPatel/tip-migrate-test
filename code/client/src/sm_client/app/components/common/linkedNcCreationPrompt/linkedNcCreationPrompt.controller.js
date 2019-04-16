@@ -1,4 +1,4 @@
-// LINT_TAG 5E6E44F46A050F5CE46F4B3729CBFD1CF090B53522708F428D1681F6715E4379
+// LINT_TAG A0D7C5DA4666E5E11142DCADFE82802658D84C29354AFCEF47CCD9008E3B4C22
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -48,7 +48,7 @@ class LinkedNcCreationPromptController {
             this.lettersForCreateNCListData = [];
             if (this.serialList && this.serialList.length > 0) {
                 for (let i = 0; i < this.serialList.length; i++) {
-                    if (!this.serialList[i][this.ncDataField]) {    //TODO
+                    if (!this.serialList[i][this.ncDataField]) { //TODO
                         this.lettersForCreateNCListData.push(this.serialList[i]);
                     }
                 }
@@ -213,6 +213,7 @@ class LinkedNcCreationPromptController {
             serialMaster : this.isSerialized? this.generateSerialList() : []
         };
         this.dataService.saveNcIdentification(params).then(data => {
+            $log.info("saveNcIdentification result: ", data);
             data = data.data;
             if (!data.message && data.nonconformance && data.nonconformance.ncsn) {
                 this.handleCreatedNcRecord(data.nonconformance);
@@ -262,7 +263,7 @@ class LinkedNcCreationPromptController {
                 this.ncLineList.push(this.getNcLineItem(
                     ncRecord.ncsn, j, this.userData.businessUnit, 
                     this.parentLines[j].processCode, this.parentLines[j].defectLocation, this.parentLines[j].defectCode,
-                    this.parentLines[j].ncDesc, this.parentLines[j].ncInvestigation));  //TODO
+                    this.parentLines[j].ncDesc, this.parentLines[j].ncInvestigation)); //TODO
             }
         }
         if(this.ncLineList.length > 0){

@@ -1,4 +1,4 @@
-// LINT_TAG 5019543D55A4C217131E38BEFC1CF4A7FE933D8B9C7A31A650F71F5C6C45874D
+// LINT_TAG A07EB4F12462C657D9BC177BA38CA1B5851F0DD98CAF4159EF07A11F97287628
 'use strict';
 import $log from 'hlog';
 import PurchasingDetailController from '../purchasingDetail.controller';
@@ -13,6 +13,7 @@ class PoLineController extends PurchasingDetailController{
         this.dataService = dataService;
         this.poLineService = poLineService;
         this.vari = this.dataService.returnLanguage();
+        this.timeout = $timeout;
 
         this.poLineNoteAttachSettings = {};
         this.clauseNotesAttachSettings = {};
@@ -40,8 +41,11 @@ class PoLineController extends PurchasingDetailController{
         });
 
         $scope.$on('PO_RECORD_CHANGED', (event, arg) => {
-            this.initAttachmentBars();
-            $scope.$apply();
+            this.timeout(() => {
+                this.initAttachmentBars();
+                this.assignUILayoutDataSources(this.purchaseOrderLineNotes);
+                this.assignUILayoutDataSources(this.clauseNotes);
+            }, 0);
         });
 
         if ( ! this.poLineService.routeCodeList || this.poLineService.routeCodeList.length == 0 ) {

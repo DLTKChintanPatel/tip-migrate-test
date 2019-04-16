@@ -1,4 +1,4 @@
-// LINT_TAG AFAAAA5991AFCA50FCA0AA116D7E2A2196577355D6480992823615915E2C1437
+// LINT_TAG 7F53BF82A0F581D94487FDF4D4866098BA3600E911E6F94CC1418BEAEC3D972E
 'use strict';
 
 class Enums {
@@ -1024,6 +1024,10 @@ class Enums {
         // PO Audit constants
         this.PO_AUDIT_GRID_CONTAINER = "poAuditGridContainer";
         this.PO_AUDIT_GENERIC_NAME = "poAuditGenericName";
+
+        // RI SKip Lot constants
+        this.RI_SKIP_LOT_GENERAL_LIST_GRID_CONTAINER = "riSkipLotGeneralListGridContainer";
+        this.RI_SKIP_LOT_GENERAL_LIST_GRID_GENERIC_NAME = "riSkipLotGeneralListGridGenericName";
     }
 }
 
