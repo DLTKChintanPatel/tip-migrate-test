@@ -7168,6 +7168,12 @@ class DataService {
         return this.doPut('label/getWOMaterialInfo', params);
     }    
 
+    // view transactions list //
+
+    getMaterialInfo(params) {
+        return this.doPut("label/getMaterialInfo", params);
+    }
+
     static factory($q, $http, restService) {
         // http://www.sitepoint.com/writing-angularjs-apps-using-es6/
         return new DataService($q, $http, restService);

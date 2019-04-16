@@ -39,7 +39,11 @@ class ViewTransactionsListController extends ViewTransactionsController {
         $scope.$on('RECORD_CHANGED', function ( ) {
             self.updateGridRow();
         } );
-    } 
+        $scope.$on( 'PRINT_LABEL', function ( ) {
+            self.printLabel();
+        } );
+
+    }
 
     updateGridRow(){
         let dataGrid = getGridInstance(this.gridListContainer);
@@ -268,7 +272,35 @@ class ViewTransactionsListController extends ViewTransactionsController {
         ]
         return columns;
     }
-  
+
+    printLabel()
+    {
+        this.materialLabelPdf = this.domain.materialLabelPdf;
+
+        let that = this;
+
+        JsBarcode("#barcode", this.materialLabelPdf.inventoryItemNumber, {
+            format: "CODE39"
+        });
+
+        var labelElement = document.querySelector('#material-label');
+        let opt = {
+            margin: 0,
+            filename: this.materialLabelPdf.inventoryItemNumber + '.pdf',
+            image: { type: 'jpeg', quality: 1.0 },
+            html2canvas: { scale: 2 },
+            jsPDF: { unit: 'in', format: [8.0, 11.0], orientation: 'portrait' }
+        };
+
+        html2pdf().set(opt).from(labelElement).toPdf()
+            .get('pdf').then(function (pdf) {
+            pdf.autoPrint();
+            window.open(pdf.output('bloburl'), '_blank');
+
+        });
+
+    }
+
 }
 
 export default ViewTransactionsListController;

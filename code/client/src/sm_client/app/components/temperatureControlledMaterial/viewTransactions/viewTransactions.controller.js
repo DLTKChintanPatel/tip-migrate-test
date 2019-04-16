@@ -17,7 +17,7 @@ class ViewTransactionsController extends ComponentController {
         if ( !this.vari ) {
             this.initLanguage( $timeout );
         }
-        
+
         $scope.$on('UPDATE_LANG', function ( ) {
             self.vari = self.dataService.returnLanguage();
         });
@@ -75,6 +75,40 @@ class ViewTransactionsController extends ComponentController {
 
     allowNext () {
         return ( this.domain.viewTransactionsListGridData && this.domain.currentRecordIndex < ( this.domain.viewTransactionsListGridData.length - 1 ) ) ? true : false;
+    }
+
+    printMaterialLabel()
+    {
+        var params = {
+            "transactionId": this.domain.currentSelectedRecord.tcmTransactionPk,
+            "rStatus": this.domain.addCol.showLine.val ? 'A' : 'I'
+        }
+        this.viewTransactionsService.getMaterialInfo(params).
+        then( data=> {
+            if(data.message) {
+                console.log("error");
+                this.parentScope.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
+                angular.element("#warningMessViewTransactions").modal("show");
+            }
+            else {
+                let concatenatedText = data.data.supplier;
+                if(!!data.data.siteCode && data.data.siteCode != 'N/A') {
+                    concatenatedText = concatenatedText + " - " + data.data.siteCode;
+                }
+                this.domain.materialLabelPdf = {
+                    'materialDescription':data.data.desc,
+                    'partNumber':data.data.partNumber,
+                    'supplierOrSiteCode':concatenatedText,
+                    'dateOfInventory':this.dateToFrmtDate(data.data.dateOfInventory),
+                    'supplierLotCode':data.data.lotCode,
+                    'container':data.data.containerCode,
+                    'materialExpirationDate':this.dateToFrmtDate(data.data.dateOfExpiration),
+                    'inventoryItemNumber':data.data.inventoryItemNumber,
+                    'currentDate':this.dateToFrmtDate(data.data.utc),
+                };
+                this.segmentScope.$broadcast('PRINT_LABEL');
+            }
+        });
     }
 }
 
