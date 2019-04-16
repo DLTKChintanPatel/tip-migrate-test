@@ -397,6 +397,18 @@ class TcmWorkOrderRelationController extends ComponentController {
                     let formattedDate = new Date(that.labelData.utc);
                     formattedDate = formattedDate.toLocaleDateString('en-US');
                     that.labelData.printDate = formattedDate;
+                    if (that.labelData['earliestNonCuredAt']) {
+                        that.labelData['earliestNonCuredAt'] = new Date(that.labelData['earliestNonCuredAt']).toLocaleString("en-US", { hour12: false });
+                    }
+                    that.labelData.children = that.labelData.children.map((item) => {
+                        if (item['shelfExpiresAt']) {
+                            item['shelfExpiresAt'] = new Date(item['shelfExpiresAt']).toLocaleString("en-US", { hour12: false });
+                        }
+                        if (item['roomExpiresAt']) {
+                            item['roomExpiresAt'] = new Date(item['roomExpiresAt']).toLocaleString("en-US", { hour12: false });
+                        }
+                        return item;
+                    })
 
                     let labelElement = angular.element('#wo-allocation-label')[0];
                     let opt = {

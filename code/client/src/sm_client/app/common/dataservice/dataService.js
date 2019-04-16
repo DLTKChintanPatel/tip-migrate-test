@@ -7158,10 +7158,6 @@ class DataService {
     getWOYellowSheetMaterialInfo(params) {
         return this.doPut('label/getWOMaterialInfo', params);
     }
-    // Yellow Sheet
-    getWOYellowSheetMaterialInfo(params) {
-        return this.doPut('label/getWOMaterialInfo', params);
-    }
 
     static factory($q, $http, restService) {
         // http://www.sitepoint.com/writing-angularjs-apps-using-es6/
