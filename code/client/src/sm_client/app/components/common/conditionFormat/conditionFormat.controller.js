@@ -291,17 +291,18 @@ class ConditionFormatController extends ComponentController {
                 angular.element('#cfWarningMess').modal('show');
             } else {
                 //
-                this.populateCFList(self, data.data.list);
+                this.populateCFList(self, data.data.list, data.data.recipientList);
             }
         });
     }
 
-    populateCFList(self, list) {
+    populateCFList(self, list, rlist) {
         this.savedCF = [];
 
         if (list && list.length > 0) {
             for (var item of list) {
                 let condDetails = JSON.parse(item.conditions);
+                let key = item.ownerId +"_"+ item.moduleType +"_"+ item.formatName;
                 var newq = {
                     "formatName": item.formatName,
                     "enabled": item.enabled,
@@ -310,7 +311,8 @@ class ConditionFormatController extends ComponentController {
                     "sendEmail": item.sendEmail,
                     "sendSms": item.sendSms,
                     "recipients": item.recipients,
-                    "details": condDetails
+                    "details": condDetails,
+                    "recipientLIst": rlist[key]
                 };
                 this.savedCF.push(newq);
             }
