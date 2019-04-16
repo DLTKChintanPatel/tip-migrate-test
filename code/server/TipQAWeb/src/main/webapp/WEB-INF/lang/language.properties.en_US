@@ -9681,3 +9681,16 @@ ROOM_EXPIRE = Room Expire
 PRE_RELEASE_NUMBER = Pre-Release Number
 EXPIRE_DATE = Expire Date
 CURED = Cured
+
+BONDING_MATERIAL_LABEL = Bonding Material Label
+PART_DESC = Part Desc
+SUPPLIER_LOT_CODE = Supplier Lot Code
+RECEIVING_INSPECTION_DISPOSITION = Receiving Inspection Disposition
+INSPECTION_COMPLETION_DATE = Inspection Completion Date
+INSPECTION_COMPLETED_BY = Inspection Completed By
+IN_DATE = In Date
+OUT_DATE = Out Date
+CERT_NUMBER = Cert. Number
+SHELF_EXPIRATION_DATE = Shelf Expiration Date
+ROOM_TEMP_EXPIRATION_DATE = Room Temp. Expiration Date
+PRE_RELEASE_NUM = Pre Release #
