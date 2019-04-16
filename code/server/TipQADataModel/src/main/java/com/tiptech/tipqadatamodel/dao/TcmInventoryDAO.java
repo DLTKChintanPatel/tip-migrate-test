@@ -581,7 +581,8 @@ public class TcmInventoryDAO extends BaseDAO{
         sql.append("        G_ITEM_MASTER_EXT.CURE_TYPE, ");
         sql.append("        G_ITEM_MASTER_EXT.ROOM_LIFE_MINUTES, ");
         sql.append("        G_ITEM_MASTER_EXT.REQUALIFICATION_LIMIT, ");
-        sql.append("        TCM_TRANSACTION.TRANSACTION_SN ");
+        sql.append("        TCM_TRANSACTION.TRANSACTION_SN, ");
+        sql.append("        TCM_TRANSACTION.STATUS_TYPE ");
         
         for(SelectDTO s : qOptions.getSelects()) {
             sql.append(", \n");

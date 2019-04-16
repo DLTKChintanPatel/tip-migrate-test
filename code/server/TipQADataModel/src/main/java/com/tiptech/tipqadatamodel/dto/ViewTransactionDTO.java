@@ -57,6 +57,7 @@ public class ViewTransactionDTO {
     //Additional fields
     private boolean requalificationsAllowed;
     private Long transactionSn;
+    private String statusType;
     
     public ViewTransactionDTO() {
         
@@ -103,7 +104,8 @@ public class ViewTransactionDTO {
         i++;
         this.requalificationLimit = element[i] != null ? ((BigDecimal)element[i]).longValue() : null;
         i++;
-        this.transactionSn = element[i] != null ? ((BigDecimal)element[i]).longValue() : null;
+        this.transactionSn = element[i] != null ? ((BigDecimal)element[i]).longValue() : null;i++;
+        this.statusType = (String) element[i];
         if(this.requalificationLimit != null && this.requalificationPerformed != null) {
             this.requalificationsAllowed = (this.requalificationLimit - this.requalificationPerformed) > 0;
         }

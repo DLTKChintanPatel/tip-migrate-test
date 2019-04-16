@@ -9704,3 +9704,4 @@ CERT_NUMBER = Cert. Number
 SHELF_EXPIRATION_DATE = Shelf Expiration Date
 ROOM_TEMP_EXPIRATION_DATE = Room Temp. Expiration Date
 PRE_RELEASE_NUM = Pre Release #
+REJECT = Reject
