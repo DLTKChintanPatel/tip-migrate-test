@@ -1,4 +1,4 @@
-// LINT_TAG 126190B1A012FADF7A2A09287581F8C4A758D4953DB68D5FFF163F088AB984C9
+// LINT_TAG 8E590A6CD3B22F46F166E4D164984E46515310C4E21E32A4BE09A75D4CA236F6
 'use strict';
 import $log from 'hlog';
 
@@ -16,6 +16,7 @@ class GtProcessDomain {
         this.recordEdited = false;
         this.newRecord = false;
         this.selectedGtProcessData = [];
+        this.toolCriteria = [];
     }
 
     createRecord(){
@@ -28,6 +29,15 @@ class GtProcessDomain {
         this.newRecord = false;
         this.commentUpdated = false;
         this.attachmentUpdated = false;
+    }
+
+    setToolCriteria(data){
+        this.toolCriteria = angular.copy(data);
+        this.toolCriteriaOrg = angular.copy(data);
+    }
+
+    resetToolCriteria(){
+        this.toolCriteria = angular.copy(this.toolCriteriaOrg);
     }
 
 
