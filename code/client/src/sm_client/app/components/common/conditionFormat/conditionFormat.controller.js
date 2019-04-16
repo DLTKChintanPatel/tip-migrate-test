@@ -49,7 +49,7 @@ class ConditionFormatController extends ComponentController {
             deletestate: this.onGridConfigDeleteClick,
             selectedgridlayoutconfig:
                 this.selectedGridLayoutConfig[
-                    this.vari[0].CONDITIONAL_FORMATTING_GRID_CONTAINER]
+                this.vari[0].CONDITIONAL_FORMATTING_GRID_CONTAINER]
         }
 
         this.gridConfig = this.getListGridConfig(this);
@@ -76,7 +76,7 @@ class ConditionFormatController extends ComponentController {
         gridConfig.scrolling = {
             mode: 'infinite'
         };
-        gridConfig.height = 450;
+        gridConfig.height = 200;
 
         gridConfig.bindingOptions = {
             dataSource: 'vm.results'
@@ -90,8 +90,8 @@ class ConditionFormatController extends ComponentController {
         };
 
         gridConfig.onRowClick = (e) => {
-                this.currentSelectedRecord = e.data
-
+            this.currentSelectedRecord = e.data
+            this.cancelDisable = false;
         }
         return gridConfig;
     }
@@ -145,7 +145,7 @@ class ConditionFormatController extends ComponentController {
             for (let item of selectedRowData) {
                 let available = this.emailRecipientList
                     .findIndex(login => login.loginId === item.loginId) > -1;
-        
+
                 if (!available) {
                     this.emailRecipientList.push(item);
                     this.cancelDisable = false;
@@ -156,26 +156,26 @@ class ConditionFormatController extends ComponentController {
     }
 
     cancelChangeLoginIdList() {
-        this.emailRecipientList =  angular.copy(this.originalEmailRecipient);
+        this.emailRecipientList = angular.copy(this.originalEmailRecipient);
         this.cancelDisable = true;
-        if(!this.emailRecipientList.length) {
+        if (!this.emailRecipientList.length) {
             this.deleteDisable = true;
         }
-    } 
+    }
 
     openDeleteConfirmModal() {
         let warningMessage = this.vari[0].DELETE_REC_YES_NO;
         this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
             .then(response => {
-                if(response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                     this.deleteSelectedRecord();
                 }
             });
     }
 
     deleteSelectedRecord() {
-        this.emailRecipientList = this.emailRecipientList.filter(item=> item.loginId !== this.currentSelectedRecord.loginId);
-        if(!this.emailRecipientList.length) {
+        this.emailRecipientList = this.emailRecipientList.filter(item => item.loginId !== this.currentSelectedRecord.loginId);
+        if (!this.emailRecipientList.length) {
             this.deleteDisable = true;
         }
     }
@@ -302,7 +302,7 @@ class ConditionFormatController extends ComponentController {
         if (list && list.length > 0) {
             for (var item of list) {
                 let condDetails = JSON.parse(item.conditions);
-                let key = item.ownerId +"_"+ item.moduleType +"_"+ item.formatName;
+                let key = item.ownerId + "_" + item.moduleType + "_" + item.formatName;
                 var newq = {
                     "formatName": item.formatName,
                     "enabled": item.enabled,
@@ -311,9 +311,10 @@ class ConditionFormatController extends ComponentController {
                     "sendEmail": item.sendEmail,
                     "sendSms": item.sendSms,
                     "recipients": item.recipients,
-                    "details": condDetails,
-                    "recipientLIst": rlist[key]
+                    "details": condDetails
                 };
+
+                newq.recipientList = rlist && rlist[key] ? rlist[key] : [];
                 this.savedCF.push(newq);
             }
         }
@@ -538,6 +539,7 @@ class ConditionFormatController extends ComponentController {
         this.sendEmailRecipient = false;
         this.deleteDisable = true;
         this.originalEmailRecipient = [];
+        this.emailRecipientList = [];
         this.addGroup();
         this.showList = false;
         this.showMessage = false;
@@ -552,6 +554,8 @@ class ConditionFormatController extends ComponentController {
         this.showMessage = (type == "gears" ? false : true);
         this.currCF = angular.copy(cf);
         this.prepareUIFields(this.currCF);
+        this.emailRecipientList = this.currCF.recipientList ? this.currCF.recipientList : [];
+        this.originalEmailRecipient = angular.copy(this.emailRecipientList);
         this.isNew = false;
         this.currChanged = false;
         this.fillOn = this.currCF.fillColor ? true : false;
@@ -795,7 +799,7 @@ class ConditionFormatController extends ComponentController {
                 self.warningMessage = self.getVariMessage(data.data.message);
                 angular.element('#cfWarningMess').modal('show');
             } else {
-                this.populateCFList(self, data.data.list);
+                this.populateCFList(self, data.data.list, data.data.recipientList);
             }
         });
     }
@@ -851,7 +855,8 @@ class ConditionFormatController extends ComponentController {
             "sendEmail": cf.sendEmail,
             "sendSms": cf.sendSms,
             "recipients": cf.recipients,
-            "conditions": JSON.stringify(cf.details)
+            "conditions": JSON.stringify(cf.details),
+            "recipientList": this.emailRecipientList
         }
 
         var self = this;
@@ -862,7 +867,7 @@ class ConditionFormatController extends ComponentController {
                 this.warningMessage = this.getVariMessage(data.data.message);
                 angular.element('#cfWarningMess').modal('show');
             } else {
-                this.populateCFList(self, data.data.list);
+                this.populateCFList(self, data.data.list, data.data.recipientList);
                 self.showList = true;
                 parentScope.refreshGrid();
             }
