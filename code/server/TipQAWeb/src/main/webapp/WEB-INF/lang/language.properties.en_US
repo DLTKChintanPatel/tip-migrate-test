@@ -9684,6 +9684,16 @@ CURED = Cured
 
 BONDING_MATERIAL_LABEL = Bonding Material Label
 PART_DESC = Part Desc
+PROMPT_TO_ASSOCIATE_INVENTORY = Prompt User to Associate Inventory Master Records
+SELECT_INVENTORY_RECORDS = Select Inventory Master Records
+MORE_INVENTORY_RECORDS_SELECTED = You have selected more Inventory Item Records that the Quantity Received on the Receiver record
+INVALID_INVENTORIES = List of Invalid Inventories
+SELECTED_INVENTORIES_LESS_THAN_RECEIVER_QUANTITY = The number of selected Inventory Items is less that the Receiver Quantity with no Inventory Item Associations. Do you wish to continue?
+PLEASE_ENTER_ALLOCATION_STATUS_BEFORE_CONTINUING = Please enter Allocation Status before continuing.
+MATERIAL_LABEL = Material Label
+MATERIAL_DESCRIPTION = Material Description
+PRINTED_ON = Printed On
+SUPPLIER_OR_SITE_CODE = Supplier / Site Code
 SUPPLIER_LOT_CODE = Supplier Lot Code
 RECEIVING_INSPECTION_DISPOSITION = Receiving Inspection Disposition
 INSPECTION_COMPLETION_DATE = Inspection Completion Date
