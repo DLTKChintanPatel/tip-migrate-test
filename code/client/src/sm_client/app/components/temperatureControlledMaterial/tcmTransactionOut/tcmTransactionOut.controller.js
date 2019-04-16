@@ -1,4 +1,4 @@
-// LINT_TAG 725933313294A7B8A439F6F1AEB9E6DC19C1F9DC571382C4F60DB5323518984C
+// LINT_TAG 7A0195CA80E7A7210E4D511112ED7A978D74A4164D70B94FDEC11A2EDAD09D72
 'use strict';
 import $log from 'hlog';
 import ComponentController from './../../../components/components.controller';
@@ -43,6 +43,7 @@ class TcmTransactionOutController extends ComponentController {
                 this.springlogout();
             }
         });
+        this.nextId = 1;
         this.screenReadOnly = this.getUserAccessTypeValue('TCMfrmTransactionOut998') == 'V';
         this.transactionGridData = [];
         this.gridListContainer = this.enums.TCM_TRANSACTION_OUT_GRID_CONTAINER;
@@ -369,6 +370,7 @@ class TcmTransactionOutController extends ComponentController {
         if(this.currentRecord.transactionType == 'Inventory') {
             this.currentRecord.inventoryItemNumber = '';
             data.forEach(row => {
+                row.id = this.nextId++;
                 let findIndex = this.transactionGridData.findIndex(transaction => transaction.inventoryItemNumber == row.inventoryItemNumber);
                 if(findIndex == -1) {
                     this.transactionGridData.push(row);
@@ -377,8 +379,12 @@ class TcmTransactionOutController extends ComponentController {
             this.setFocus('tcm-itemnumber');
         } else if(this.currentRecord.transactionType == 'WorkOrder') {
             this.currentRecord.workOrder = '';
+            let clonedTransactionGridData = angular.copy(this.transactionGridData);
             data.forEach(row => {
-                let findIndex = this.transactionGridData.findIndex(transaction => transaction.inventoryItemNumber == row.inventoryItemNumber);
+                row.id = this.nextId ++;
+                let findIndex = clonedTransactionGridData.findIndex(transaction =>
+                    transaction.inventoryItemNumber == row.inventoryItemNumber 
+                    && transaction.workOrder == row.workOrder);
                 if(findIndex == -1) {
                     this.transactionGridData.push(row);
                 }

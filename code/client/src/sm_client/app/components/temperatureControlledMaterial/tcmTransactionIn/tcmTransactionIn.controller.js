@@ -1,4 +1,4 @@
-// LINT_TAG 463AC35CD064BE00E055D272A14D602F48C8C399FC7A756CD42DA813D8B4FD70
+// LINT_TAG 58BDB80F1F4E72ED466189BE47F60B214887B64ADB3BA930748B9D7BA380376E
 'use strict';
 import $log from 'hlog';
 import ComponentController from './../../../components/components.controller';
@@ -43,6 +43,7 @@ class TcmTransactionInController extends ComponentController {
                 this.springlogout();
             }
         });
+        this.nextId = 1;
         this.transactionGridData = [];
         this.gridListContainer = this.enums.TCM_TRANSACTION_IN_GRID_CONTAINER;
         this.gridListConfig = this.getListGridConfig();
@@ -341,6 +342,7 @@ class TcmTransactionInController extends ComponentController {
         if (this.currentRecord.transactionType == 'Inventory') {
             this.currentRecord.inventoryItemNumber = '';
             data.forEach(row => {
+                row.id = this.nextId++;
                 let findIndex = this.transactionGridData.findIndex(transaction => transaction.inventoryItemNumber == row.inventoryItemNumber);
                 if (findIndex == -1) {
                     this.transactionGridData.push(row);
@@ -349,8 +351,12 @@ class TcmTransactionInController extends ComponentController {
             this.setFocus('tcm-itemnumber');
         } else if (this.currentRecord.transactionType == 'WorkOrder') {
             this.currentRecord.workOrder = '';
+            let clonedTransactionGridData = angular.copy(this.transactionGridData);
             data.forEach(row => {
-                let findIndex = this.transactionGridData.findIndex(transaction => transaction.inventoryItemNumber == row.inventoryItemNumber);
+                row.id = this.nextId ++;
+                let findIndex = clonedTransactionGridData.findIndex(transaction =>
+                    transaction.inventoryItemNumber == row.inventoryItemNumber &&
+                    transaction.workOrder == row.workOrder);
                 if (findIndex == -1) {
                     this.transactionGridData.push(row);
                 }
