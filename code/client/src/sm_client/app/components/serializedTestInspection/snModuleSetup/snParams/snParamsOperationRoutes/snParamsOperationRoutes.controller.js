@@ -41,19 +41,12 @@ class SnParamsOperationRoutesController extends SnParamsController {
         
     }
 
-    openOperationFindFormModalForAssign(){
-        this.opCodeFfFrom = "A";
-        openOperationFindForm(this, {}, false);
-    }
-
-    openOperationFindFormModalForReassign(){
-        this.opCodeFfFrom = "R";
-        openOperationFindForm(this, {}, false);
-    }
-
-    openOperationFindFormModalForUnassign(){
-        this.opCodeFfFrom = "U";
-        openOperationFindForm(this, {}, false);
+    openOperationFindFormModal(opCodeFfFrom){
+        this.opCodeFfFrom = opCodeFfFrom;
+        let params ={
+            appliesTo:[]
+        }
+        openOperationFindForm(this, params, false);
     }
 
     selectOperationFind(selectedRows){
@@ -68,6 +61,8 @@ class SnParamsOperationRoutesController extends SnParamsController {
                 case "U":
                     this.domain.selectedListRow.dfltUnAsgnOpcde = selectedRows[0].operationCode
                     break;
+                default:
+                    break
             }
         }
     }

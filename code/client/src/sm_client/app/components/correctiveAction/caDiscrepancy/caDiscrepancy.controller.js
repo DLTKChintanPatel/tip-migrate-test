@@ -1300,55 +1300,6 @@ class caDiscrepancyController extends CorrectiveActionController {
             this.domain.setMemoText( 0, "" );
             deferred.resolve( [] );
         }
-
-        // if ( !this.textLoadedSet.has( lineIndex ) ) {
-        //     this.textLoadedSet.add( lineIndex );
-        //     // Nonconformance Description
-            // let memoTextReqDto = {
-            //     "moduleType":   "NC",
-            //     "rStatus":      "A",
-            //     "mtsn":         this.ncData.nclines[lineIndex].nclineMtsn,
-            //     "businessUnit": this.userData.businessUnit
-            // };
-
-            // if ( memoTextReqDto.mtsn != null && memoTextReqDto.mtsn != 0 ) {
-            // if (this.ncData.nclines[lineIndex].isTextRevised !== 'T') {
-            //     let memoText = this.domain.getMemoText( memoTextReqDto.mtsn );
-
-            //     if ( this.ncData.nclines[lineIndex].nclineMtsn !== 0 && memoText != null ) {
-            //         this.ncData.nclines[lineIndex].ncDesc = memoText;
-            //         deferred.resolve( [] );
-            //     } else {
-            //         return this.ncDiscrepancyService.getMemoText( memoTextReqDto )
-            //             .then( data => {
-            //                 if ( data && data.text !== null && data.text !== "" ) {
-            //                     this.ncData.nclines[lineIndex].ncDesc = data.text;
-            //                     this.domain.setMemoText( memoTextReqDto.mtsn, data.text );
-            //                 }
-            //                 deferred.resolve( [] );
-            //             } );
-            //     }
-            // } else {
-            //     if ( !this.creatingNC ) {
-            //         if ( this.ncType.autofillNcdescWithSummary == 'T' && this.ncLineItem.ncLetter == 'A' && !this.ncData.nclines[lineIndex].ncDesc) {
-            //             this.ncData.nclines[lineIndex].ncDesc = this.ncRecord.ncSummary;
-            //             this.ncData.nclines[lineIndex].isTextRevised = 'T';
-            //         }
-            //         // } else {
-            //         //     this.ncData.nclines[lineIndex].ncDesc = '';
-            //         // }
-            //     }else{
-            //         this.ncData.nclines[lineIndex].ncDesc = this.ncLineItem.ncDesc ? this.ncLineItem.ncDesc : '';
-            //     }
-            //     deferred.resolve( [] );
-            // }
-        // } else {
-        //     if ( this.ncData.nclines[lineIndex].nclineMtsn == 0 ) {
-        //         this.ncData.nclines[lineIndex].ncDesc = this.ncLineItem.ncDesc ? this.ncLineItem.ncDesc : '';
-        //     }
-        //     deferred.resolve( [] );
-        // }
-
         return deferred.promise;
     }
 

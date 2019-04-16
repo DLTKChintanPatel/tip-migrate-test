@@ -76,6 +76,7 @@ class SpecificInstructionDetailsController extends SpecificInstructionController
                 }
             });
         }
+        editorConfig.readOnly = 'vm.screenIsViewOnly' 
         editorConfig.bindingOptions = {
             value: 'vm.specificInstructionRecord.specificInstruction'
         }
