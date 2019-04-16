@@ -4,6 +4,9 @@ import ComponentController from '../../components.controller';
 import {getGridInstance} from '../../grid/grid.controller';
 import {openWorkOrderFindForm} from '../../common/workOrderFindForm/workOrderFindForm.controller';
 
+// import * as jsPDF from 'jspdf';
+//import 'jspdf-autotable';
+
 class TcmWorkOrderRelationController extends ComponentController {
     constructor(name, dataService, tcmWorkOrderRelationDomain, $state, $q, $scope, $timeout, messageDialogBoxService) {
         super(name, dataService, $state, $q, $scope);
@@ -14,6 +17,8 @@ class TcmWorkOrderRelationController extends ComponentController {
         this.messageDialogBoxService = messageDialogBoxService;
         this.vari = this.dataService.returnLanguage();
         this.domain.mode = this.enums.FROM_MODE_BROWSE;
+        this.timeout = $timeout;
+        this.labelData = {};
         
         this.isCreatingNew = false;
 
@@ -302,6 +307,8 @@ class TcmWorkOrderRelationController extends ComponentController {
             if (data.message === null) {
                 that.domain.currentBuffer = [];
                 that.queryData();
+                // print label
+                that.printSheet();
             } else {
                 let warningMessage = data.message;
                 that.messageDialogBoxService.show(warningMessage, that.enums.MESSAGE_DIALOG_BOX.OK)
@@ -373,6 +380,45 @@ class TcmWorkOrderRelationController extends ComponentController {
             this.domain.mode = this.enums.FROM_MODE_EDIT;
             this.domain.setEditModeButtonState();
         }
+    }
+
+    printSheet() {
+        if (!this.domain.currentInputField.parentWorkOrder) return;
+        let params = {
+            parentWorkOrder: this.domain.currentInputField.parentWorkOrder,
+            rStatus: "I"
+        }
+        let that = this;
+        this.dataService.getWOYellowSheetMaterialInfo(params)
+            .then(result => {
+                let data = result.data;
+                if (data.message === null) {
+                    that.labelData = data.data;
+                    let formattedDate = new Date(that.labelData.utc);
+                    formattedDate = formattedDate.toLocaleDateString('en-US');
+                    that.labelData.printDate = formattedDate;
+
+                    let labelElement = angular.element('#wo-allocation-label')[0];
+                    let opt = {
+                        margin: 0,
+                        filename: that.labelData.workOrder + '.pdf',
+                        image: { type: 'jpeg', quality: 1.0 },
+                        html2canvas: { scale: 2 },
+                        jsPDF: { unit: 'in', format: [8.0, 11.0], orientation: 'portrait' }
+                    };
+
+                    // Build PDF and output to new window
+                    that.timeout(() => {
+                        html2pdf().set(opt).from(labelElement).toPdf()
+                            .get('pdf').then(function (pdf) {
+                                pdf.autoPrint();
+                                window.open(pdf.output('bloburl'), '_blank');
+
+                                that.labelData = {};
+                            });
+                    });
+                }
+            })
     }
 }
 

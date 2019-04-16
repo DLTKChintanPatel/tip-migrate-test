@@ -7153,6 +7153,9 @@ class DataService {
 
     getInvAndInInventoryStatuses(params) {
         return this.doPut("tcm/getInvAndInInventoryStatuses", params);
+    // Yellow Sheet
+    getWOYellowSheetMaterialInfo(params) {
+        return this.doPut('label/getWOMaterialInfo', params);
     }
 
     static factory($q, $http, restService) {
