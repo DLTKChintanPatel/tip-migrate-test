@@ -1,4 +1,4 @@
-// LINT_TAG B2D9DE184CB65BBAF7EC0DCD39D0CE5E84B58EC808409EC6FCC2A768B99A8509
+// LINT_TAG 279160B39AFF9A7E7FA3DBA85761D7BE5A47E151EB783573879F2D3CEF645AF1
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.ImMaterialAllocation;
@@ -578,7 +578,8 @@ public class TcmInventoryDAO extends BaseDAO{
         sql.append("        G_ITEM_MASTER.SHELF_LIFE, ");
         sql.append("        G_ITEM_MASTER_EXT.CURE_TYPE, ");
         sql.append("        G_ITEM_MASTER_EXT.ROOM_LIFE_MINUTES, ");
-        sql.append("        G_ITEM_MASTER_EXT.REQUALIFICATION_LIMIT ");
+        sql.append("        G_ITEM_MASTER_EXT.REQUALIFICATION_LIMIT, ");
+        sql.append("        TCM_TRANSACTION.TRANSACTION_SN ");
         
         for(SelectDTO s : qOptions.getSelects()) {
             sql.append(", \n");
