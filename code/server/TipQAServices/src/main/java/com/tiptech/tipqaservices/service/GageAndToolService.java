@@ -1,4 +1,4 @@
-// LINT_TAG 4E8DCFA3BB95042B8856D8B5BB0D1DEC79E12CE9998CB7145A4B3FEB82A7AE5A
+// LINT_TAG 728D208A345655D80838C4A528E25C576278062565AF92874BCB4F7DB933F8DB
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -97,6 +97,7 @@ import static com.tiptech.tipqadatamodel.util.PropertyHelper.copyProperties;
 import static com.tiptech.tipqadatamodel.util.PropertyHelper.getNullPropertyNames;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
+import com.tiptech.tipqadatamodel.util.TipUtils;
 import com.tiptech.tipqaservices.dto.GageRRAnalysisQueryRequestDTO;
 import com.tiptech.tipqaservices.dto.GageRRDetailsRequestDTO;
 import com.tiptech.tipqaservices.dto.GageRRDetailsResponseDTO;
@@ -111,6 +112,8 @@ import com.tiptech.tipqaservices.dto.GetTransactionInFromSupplierListResponseDTO
 import com.tiptech.tipqaservices.dto.GetTransactionInFromTransferListRequestDTO;
 import com.tiptech.tipqaservices.dto.GetTransactionInFromTransferListResponseDTO;
 import com.tiptech.tipqaservices.dto.GtAssetTransactionsResponseDTO;
+import com.tiptech.tipqaservices.dto.GtCalResultRequestDTO;
+import com.tiptech.tipqaservices.dto.GtCalResultResponseDTO;
 import com.tiptech.tipqaservices.dto.GtCalibStdToolSaveUpdateRequestDTO;
 import com.tiptech.tipqaservices.dto.GtIntervalResultResponseListDTO;
 import com.tiptech.tipqaservices.dto.GtMasterResponseDTO;
@@ -1826,7 +1829,10 @@ public class GageAndToolService {
         GtCalRecord gtCalRecord = gtCalRecordDAO.getGtCalRecord(request.getBusinessUnit(), request.getGtCalRecordDTO().getGtsn());
         GtCalRecord gtCalRecordFromReq =  gtCalRecord.clone();
         this.fillDataGtCalRecFromReq(gtCalRecordFromReq, request.getGtCalRecordDTO());
-        boolean isLocationUpdated = ( (!isNullorEmpty(gtMaster.getLocationCode())  && isNullorEmpty(request.getGtCalRecordDTO().getLocationCode())) || (!isNullorEmpty(request.getGtCalRecordDTO().getLocationCode())  && isNullorEmpty(gtMaster.getLocationCode())) ||  !gtMaster.getLocationCode().equals(request.getGtCalRecordDTO().getLocationCode()));
+        boolean isLocationUpdated = !TipUtils.stringEqual(gtMaster.getLocationCode(), request.getGtCalRecordDTO().getLocationCode());
+//                ( (!isNullorEmpty(gtMaster.getLocationCode())  && isNullorEmpty(request.getGtCalRecordDTO().getLocationCode())) 
+//                || (!isNullorEmpty(request.getGtCalRecordDTO().getLocationCode())  && isNullorEmpty(gtMaster.getLocationCode())) 
+//                ||  !gtMaster.getLocationCode().equals(request.getGtCalRecordDTO().getLocationCode()));
         String[] excludedProperties = {"gtCalRecordPk", "remarkText", "isRemarkRevised"};
         boolean canSave = (PropertyHelper.isModified(gtCalRecord, gtCalRecordFromReq, false, excludedProperties) ||
                             ("T".equalsIgnoreCase(request.getGtCalRecordDTO().getIsRemarkRevised())) || isLocationUpdated);
@@ -1982,6 +1988,7 @@ public class GageAndToolService {
         gtCalRecordFromReq.setCalPassFail(request.getPassOrFail());
         gtCalRecordFromReq.setAttachmentGrp(request.getAttachmentGrp());
         gtCalRecordFromReq.setStartedBy(request.getStartedBy());
+        gtCalRecordFromReq.setNcsn(request.getNcsn());
     }
     
 //    private void handleClibrationDates(GtCalRecord gtCalRecordFromReq, GtMaster gtMaster, GtType gtType, GtUpdateCaliResultsRequestDTO request){
@@ -3332,6 +3339,26 @@ public class GageAndToolService {
         if(isNullorEmpty(response.getMessage())){
             response.setToolCriteria(commonCodeMaintService.transformToolCriteriaResults(businessUnitList, dto.getGtsn()));    
         }
+        
+        return response;
+    }
+    
+    public GtMasterResponseDTO getGtMasterRecord(GtMasterRequestDTO req) {
+        GtMasterResponseDTO response = new GtMasterResponseDTO();
+        
+        GtMaster res = gtMasterDao.getGtMaster(req.getBusinessUnit(), req.getToolNum());
+        
+        copyProperties(res, response);
+        
+        return response;
+    }
+        
+    public GtCalResultResponseDTO getGtCalResultList(GtCalResultRequestDTO req) {
+        GtCalResultResponseDTO response = new GtCalResultResponseDTO();
+        
+        List<GtCalResult> res = gtProcessDAO.getGtCalResultList(req.getBusinessUnit(), req.getGtsn());
+        
+        response.setCalResults(res);
         
         return response;
     }

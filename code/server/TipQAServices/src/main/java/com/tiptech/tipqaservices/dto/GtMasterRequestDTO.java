@@ -1,4 +1,4 @@
-// LINT_TAG ACC086A50701A3ECD9CC31C9EC8262529AB3D8CA013304B77740B532989D688C
+// LINT_TAG 367B264139995EEA83EFC139A174180F0A28CF7661ABD28F2949A2951713B1E3
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -7,8 +7,11 @@
 
 package com.tiptech.tipqaservices.dto;
 
+import com.tiptech.tipqadatamodel.dto.RequestDTO;
+import org.apache.commons.lang3.StringUtils;
 
-public class GtMasterRequestDTO {
+
+public class GtMasterRequestDTO extends RequestDTO {
     
     private String toolNum;
     private String businessUnit;
@@ -29,6 +32,18 @@ public class GtMasterRequestDTO {
         this.businessUnit = businessUnit;
     }
     
-    
+    @Override
+    protected StringBuffer validateMsg() {
+        StringBuffer message = null;
+        if(StringUtils.isEmpty(getBusinessUnit())) {
+            message = addMessage(message, "\nBusiness Unit : ");
+            message.append(getBusinessUnit());
+        }
+        if(StringUtils.isEmpty(getToolNum())) {
+            message = addMessage(message, "\nTool Number : ");
+            message.append(getToolNum());
+        }
+        return message;
+    }
 
 }
