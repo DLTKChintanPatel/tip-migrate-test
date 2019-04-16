@@ -386,7 +386,7 @@ class TcmWorkOrderRelationController extends ComponentController {
         if (!this.domain.currentInputField.parentWorkOrder) return;
         let params = {
             parentWorkOrder: this.domain.currentInputField.parentWorkOrder,
-            rStatus: "I"
+            rStatus: "A"
         }
         let that = this;
         this.dataService.getWOYellowSheetMaterialInfo(params)
