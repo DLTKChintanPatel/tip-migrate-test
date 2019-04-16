@@ -1,4 +1,4 @@
-// LINT_TAG 3C56958CE8DADE7798A8D1269229C848317837ACB6527C6CA1CA32CED1C83F20
+// LINT_TAG 9EC04DC8C7C5960E8CE6009A544118C537E88CC4C4BE3048580AA5C746484DE1
 'use strict';
 import $log from 'hlog';
 import GtProcessController from '../gtProcess.controller';
@@ -353,7 +353,9 @@ class GtProcessListController extends GtProcessController {
                     } else {
                         self.domain.selectedGtProcessData = data.data;
                         self.domain.gtCalRecord = data.data.gtCalRecord;
-                        self.domain.toolCriteria = data.data.toolCriteria;
+                        
+                        //self.domain.toolCriteria = data.data.toolCriteria;
+                        self.domain.setToolCriteria(data.data.toolCriteria);
                         // super.setHeaderInfo(data.data.ncRecord, this.parentScope);
                         if(navigateToPage){
                             //self.navigateToIdentification();
