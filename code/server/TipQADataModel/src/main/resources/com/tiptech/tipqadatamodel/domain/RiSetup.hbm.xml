@@ -1099,5 +1099,10 @@
     <property name="riGoodDays1916" type="java.lang.Long">
       <column name="RI_GOOD_DAYS_1916" precision="10" scale="0"/>
     </property>
+    <property name="promptToAssociateInventory" type="string">
+      <column length="1" name="PROMPT_TO_ASSOCIATE_INVENTORY" not-null="true">
+        <comment>Prompt User To Associate Inventory Master Records with Receiving Inspection</comment>
+      </column>
+    </property>
   </class>
 </hibernate-mapping>

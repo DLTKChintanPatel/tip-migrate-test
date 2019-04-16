@@ -1,4 +1,4 @@
-// LINT_TAG E7E10488B5DAD2F58AB777B98A19B82CC4730C73429D4471F4880A88F9E173D4
+// LINT_TAG D9715071C1C051D6572EDA361A6522241240095449A62CB3429EAC2E4CB3D128
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -29,6 +29,7 @@ import com.tiptech.tipqadatamodel.dao.RiSkipLotTmplDAO;
 import com.tiptech.tipqadatamodel.dao.RiToolUsageDAO;
 import com.tiptech.tipqadatamodel.dao.RiTransactDAO;
 import com.tiptech.tipqadatamodel.dao.SrReceiverDAO;
+import com.tiptech.tipqadatamodel.dao.TcmInventoryDAO;
 import com.tiptech.tipqadatamodel.dao.UiLayoutDAO;
 import com.tiptech.tipqadatamodel.dao.UtilDAO;
 import com.tiptech.tipqadatamodel.domain.GAqlSample;
@@ -59,8 +60,11 @@ import com.tiptech.tipqadatamodel.domain.RiSetup;
 import com.tiptech.tipqadatamodel.domain.RiSkipLotTmpl;
 import com.tiptech.tipqadatamodel.domain.RiTransact;
 import com.tiptech.tipqadatamodel.domain.SrReceiver;
+import com.tiptech.tipqadatamodel.domain.TcmInventory;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import com.tiptech.tipqadatamodel.domain.facade.MemoTextIntfc;
+import com.tiptech.tipqadatamodel.dto.AssociatedInventoryRequestDTO;
+import com.tiptech.tipqadatamodel.dto.AssociatedInventoryResponseDTO;
 import com.tiptech.tipqadatamodel.dto.FindFormNCRequestDTO;
 import com.tiptech.tipqadatamodel.dto.InspectionPlanDTO;
 import com.tiptech.tipqadatamodel.dto.InspectionPlanRequestDTO;
@@ -91,6 +95,7 @@ import com.tiptech.tipqadatamodel.dto.RiSpecificCriteriaHistoryRequestDTO;
 import com.tiptech.tipqadatamodel.dto.RiToolUsageDTO;
 import com.tiptech.tipqadatamodel.dto.RiTransactDTO;
 import com.tiptech.tipqadatamodel.dto.SaveMultipleRiSpecCritRequestDTO;
+import com.tiptech.tipqadatamodel.dto.UpdateAssociatedInventoriesRequestDTO;
 import com.tiptech.tipqadatamodel.dto.ValidateRiSpecCritRequestDTO;
 import com.tiptech.tipqadatamodel.enums.RecordStatus;
 //import com.tiptech.tipqadatamodel.interfaces.MasterKeySelectIF;
@@ -307,6 +312,9 @@ public class ReceivingInspectionService {
 
     @Autowired
     private UtilDAO utilDAO;
+    
+    @Autowired
+    private TcmInventoryDAO tcmInventoryDAO;
 
     private void transactMinInfo(RiTransact rt, RiRecord riRecord) throws Exception {
         if(StringUtils.isEmpty(rt.getReceiverNum())) {
@@ -4791,5 +4799,44 @@ public class ReceivingInspectionService {
         RiSpecCriteriaListResponseDTO response = new RiSpecCriteriaListResponseDTO();
         response.setRiCriteriaRecords(riCriteriaDAO.getRiSpecificCriteriaHistory(req.getCritSn(), req.getBusinessUnit()));
         return response;
+    }
+
+    public AssociatedInventoryResponseDTO getAssociatedInventories(AssociatedInventoryRequestDTO req) {
+        List<String> businessUnitList = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
+        AssociatedInventoryResponseDTO response = new AssociatedInventoryResponseDTO();
+        response.setInventoryList(tcmInventoryDAO.getRiAssociatedRecords(businessUnitList, req));
+        return response;
+    }
+    
+    public BaseDTO updateInventoryAndTraceable(UpdateAssociatedInventoriesRequestDTO req){
+        List<TcmInventory> inventoryList = req.getInventoryList();
+        List<RiTransact> transactList = req.getTransactList();
+        
+        List<TcmInventory> saveObjectList = new ArrayList<>();
+       
+        RiTransact transact = transactList.stream()
+                    .filter(traceable -> traceable.getQtySn() == BigDecimal.ONE)
+                    .findAny()
+                    .orElse(null);
+        
+        for(TcmInventory item : inventoryList){
+ 
+            /*We Need to know the criteria by which we match those inventory
+            and traceable elements. like the following,
+            here we searched for matched lot code to 
+            find a matched tracelable element */ 
+            /*transact = transactList.stream()
+                    .filter(traceable -> traceable.getLotCode()== item.getLotCode())
+                    .findAny()
+                    .orElse(null);*/
+            
+            item.setReceiverNumber(transact.getReceiverNum());
+            item.setDateReceiverCompleted(transact.getDateTransact());
+            
+            saveObjectList.add(item);
+        }
+        
+        tcmInventoryDAO.saveOrUpdateObjects(saveObjectList);
+        return new BaseDTO();
     }
 }
