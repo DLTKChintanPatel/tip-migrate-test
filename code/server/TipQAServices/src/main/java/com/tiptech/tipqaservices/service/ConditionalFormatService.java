@@ -1,15 +1,17 @@
-// LINT_TAG 52D187272B9C2A2C0DEB9B6FAEBB53F88640AC283B84D0B5FF73E5ADB7F1F04A
+// LINT_TAG 66D1FDAE362A4CC7E40EDEE5EFD48A78C0F9BD3E3729AAFB1441E7F82826097F
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.ConditionalFormatDAO;
 import com.tiptech.tipqadatamodel.domain.ConditionalField;
 import com.tiptech.tipqadatamodel.domain.ConditionalFormat;
+import com.tiptech.tipqadatamodel.domain.ConditionalFormatEmailRecipient;
 import com.tiptech.tipqadatamodel.domain.ConditionalOpGroup;
 import com.tiptech.tipqadatamodel.domain.ConditionalOperation;
 import com.tiptech.tipqadatamodel.dto.ConditionalFieldDTO;
 import com.tiptech.tipqadatamodel.dto.ConditionalFormatEmailRecipientDTO;
 import com.tiptech.tipqadatamodel.dto.ConditionalOperationDTO;
 import com.tiptech.tipqadatamodel.dto.QueryChoiceDTO;
+import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqaservices.dto.ConditionalFormatDeleteRequestDTO;
 import com.tiptech.tipqaservices.dto.ConditionalFormatListRequestDTO;
 import com.tiptech.tipqaservices.dto.ConditionalFormatListResultDTO;
@@ -40,19 +42,16 @@ public class ConditionalFormatService {
 
     @Autowired
     private ConditionalFormatDAO conditionalFormatDAO;
+    @Autowired
+    private DateUtils dateUtils;
 
     @Autowired
     private UserInfo userInfo;
 
-    public ConditionalFormatListResultDTO getList(ConditionalFormatListRequestDTO request) throws Throwable {
-        ConditionalFormatListResultDTO response = new ConditionalFormatListResultDTO();
-
-        String userId = userInfo.getLoginId();
-        List<ConditionalFormat> result = conditionalFormatDAO.getList(userId, request.getModuleType());
-
-
+    private Map<String, List<ConditionalFormatEmailRecipientDTO>>
+            getRecipientMap(String userId, String moduleId) {
         List<ConditionalFormatEmailRecipientDTO> emailRList
-                = conditionalFormatDAO.getEmailRecipientList(userId, request.getModuleType());
+                = conditionalFormatDAO.getEmailRecipientListDTO(userId, moduleId);
 
         Map<String, List<ConditionalFormatEmailRecipientDTO>> recipientMap
                 = new HashMap<>();
@@ -64,16 +63,24 @@ public class ConditionalFormatService {
                     item.getFormatName());
 
             if (!recipientMap.containsKey(key)) {
-                recipientMap.put(key, new ArrayList<> ());
+                recipientMap.put(key, new ArrayList<>());
             }
-            
-            List<ConditionalFormatEmailRecipientDTO> currentList                
-                    = recipientMap.get(key);       
+
+            List<ConditionalFormatEmailRecipientDTO> currentList
+                    = recipientMap.get(key);
             currentList.add(item);
         });
+        return recipientMap;
+    }
 
-        response.setRecipientList(recipientMap);
-        
+    public ConditionalFormatListResultDTO getList(ConditionalFormatListRequestDTO request) throws Throwable {
+        ConditionalFormatListResultDTO response = new ConditionalFormatListResultDTO();
+
+        String userId = userInfo.getLoginId();
+        List<ConditionalFormat> result = conditionalFormatDAO.getList(userId, request.getModuleType());
+
+        response.setRecipientList(getRecipientMap(userId, request.getModuleType()));
+
         response.setList(result);
         return response;
     }
@@ -131,8 +138,10 @@ public class ConditionalFormatService {
         return response;
     }
 
-    public ConditionalFormatListResultDTO save(ConditionalFormatSaveRequestDTO request) throws Throwable {
-        ConditionalFormatListResultDTO response = new ConditionalFormatListResultDTO();
+    public ConditionalFormatListResultDTO save(
+            ConditionalFormatSaveRequestDTO request) throws Throwable {
+        ConditionalFormatListResultDTO response
+                = new ConditionalFormatListResultDTO();
 
         String userId = userInfo.getLoginId();
         ConditionalFormat format = new ConditionalFormat();
@@ -155,6 +164,29 @@ public class ConditionalFormatService {
         }
         format.setConditions(request.getConditions());
         conditionalFormatDAO.save(request.getIsNew(), format);
+
+        //Delete Previous list
+        List<ConditionalFormatEmailRecipient> oldList
+                = conditionalFormatDAO.getEmailRecipientList(
+                        userId,
+                        request.getFormatName(),
+                        request.getModuleType());
+        conditionalFormatDAO.deleteObjects(oldList);
+
+        //Prepare List conditionalFormat list
+        List<ConditionalFormatEmailRecipient> list = request.getRecipientList();
+
+        for (ConditionalFormatEmailRecipient object : list) {
+            object.setDateRevised(dateUtils.getCurrentDBDate());
+            object.setRevisedBy(userId);
+            object.setModuleType(request.getModuleType());
+            object.setFormatName(request.getFormatName());
+            object.setOwnerId(userId);
+        }
+        conditionalFormatDAO.saveOrUpdateObjects(list);
+
+        response.setRecipientList(getRecipientMap(userId, request.getModuleType()));
+
         List<ConditionalFormat> result = conditionalFormatDAO.getList(userId, request.getModuleType());
         response.setList(result);
         return response;
@@ -170,7 +202,7 @@ public class ConditionalFormatService {
             response.setMessage("CONDFORMAT_DELETE_FAIL");
             return response;
         }
-
+        response.setRecipientList(getRecipientMap(userId, request.getModuleType()));
         List<ConditionalFormat> result = conditionalFormatDAO.getList(userId, request.getModuleType());
         response.setList(result);
         return response;

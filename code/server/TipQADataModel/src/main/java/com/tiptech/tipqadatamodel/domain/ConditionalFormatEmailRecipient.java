@@ -1,4 +1,4 @@
-// LINT_TAG C16598C1F19062FE40FC8E3A34BED186A9DB1007BBD3DA30227C8D400B05C271
+// LINT_TAG 922BBA1464ADE44576E24E9DD470EE4950B4D7DFA33D5EE3DDC2762752072B86
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -22,6 +22,7 @@ public class ConditionalFormatEmailRecipient extends DomainBase {
     @JsonSerialize(using = JsonDateSerializer.class)
     @JsonDeserialize(using = JsonDateDeserializer.class)
     private Date dateRevised;
+    private Long conditionalFormatEmailRecipientPk;
 
     public ConditionalFormatEmailRecipient() {
     }
@@ -74,4 +75,11 @@ public class ConditionalFormatEmailRecipient extends DomainBase {
         this.dateRevised = dateRevised;
     }
 
+    public Long getConditionalFormatEmailRecipientPk() {
+        return conditionalFormatEmailRecipientPk;
+    }
+
+    public void setConditionalFormatEmailRecipientPk(Long conditionalFormatEmailRecipientPk) {
+        this.conditionalFormatEmailRecipientPk = conditionalFormatEmailRecipientPk;
+    }
 }

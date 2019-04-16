@@ -1,4 +1,4 @@
-// LINT_TAG EBACD2445B220EDF6F1778F57124A3613F81FB9897029BF38A2821E1595456E0
+// LINT_TAG 261820DDFDABB980A486652A677AD7379092FD7A299950E80C5038AE08A49ABC
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.ConditionalField;
@@ -11,6 +11,10 @@ import com.tiptech.tipqadatamodel.dto.QueryChoiceDTO;
 import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
+import javax.persistence.criteria.CriteriaBuilder;
+import javax.persistence.criteria.CriteriaQuery;
+import javax.persistence.criteria.Predicate;
+import javax.persistence.criteria.Root;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.hibernate.Criteria;
@@ -30,7 +34,7 @@ import org.springframework.transaction.annotation.Transactional;
  */
 @Repository(value = "ConditionalFormatDAO")
 @Transactional
-public class ConditionalFormatDAO {
+public class ConditionalFormatDAO extends BaseDAO {
 
     final static Logger logger = LogManager.getLogger(ConditionalFormatDAO.class);
 
@@ -51,7 +55,13 @@ public class ConditionalFormatDAO {
         return resultList;
     }
 
-    public List<ConditionalFormatEmailRecipientDTO> getEmailRecipientList(String ownerId, String moduleType) {
+    public List<ConditionalFormatEmailRecipientDTO> getEmailRecipientListDTO(
+            String ownerId, String moduleType) {
+        return getEmailRecipientListDTO(ownerId, moduleType, null);
+    }
+
+    public List<ConditionalFormatEmailRecipientDTO> getEmailRecipientListDTO(
+            String ownerId, String moduleType, String formatName) {
         Session session = sessionFactory.getCurrentSession();
 
         StringBuilder sql = new StringBuilder(200);
@@ -62,26 +72,33 @@ public class ConditionalFormatDAO {
         sql.append(" WHERE OWNER_ID = :ownerId");
         sql.append(" AND MODULE_TYPE = :moduleType");
 
+        if (formatName != null && !formatName.isEmpty()) {
+            sql.append(" AND FORMAT_NAME = :formatName");
+        }
+
         NativeQuery query = session.createNativeQuery(sql.toString());
         query.setParameter("ownerId", ownerId);
         query.setParameter("moduleType", moduleType);
+        if (formatName != null && !formatName.isEmpty()) {
+            query.setParameter("formatName", formatName);
+        }
         List<Object[]> list = query.list();
 
-        List<ConditionalFormatEmailRecipientDTO> resultList =  new ArrayList<>();
+        List<ConditionalFormatEmailRecipientDTO> resultList = new ArrayList<>();
         for (Object[] item : list) {
-           ConditionalFormatEmailRecipientDTO object =  
-                   new ConditionalFormatEmailRecipientDTO();
-           
-           object.setOwnerId((String)item[0]);
-           object.setModuleType((String)item[2]);
-           object.setFormatName((String)item[1]);
-           object.setLoginId((String)item[3]);
-           object.setRevisedBy((String)item[4]);
-           object.setDateRevised((Date)item[5]);
-           object.setFirstName((String) item[7]);
-           object.setLastName((String) item[8]);
-           object.setDepartmentNumber((String) item[9]);
-           resultList.add(object);
+            ConditionalFormatEmailRecipientDTO object
+                    = new ConditionalFormatEmailRecipientDTO();
+
+            object.setOwnerId((String) item[0]);
+            object.setModuleType((String) item[2]);
+            object.setFormatName((String) item[1]);
+            object.setLoginId((String) item[3]);
+            object.setRevisedBy((String) item[4]);
+            object.setDateRevised((Date) item[5]);
+            object.setFirstName((String) item[7]);
+            object.setLastName((String) item[8]);
+            object.setDepartmentNumber((String) item[9]);
+            resultList.add(object);
 
         }
         return resultList;
@@ -123,6 +140,27 @@ public class ConditionalFormatDAO {
         return true;
     }
 
+    public List<ConditionalFormatEmailRecipient> getEmailRecipientList(
+            String ownerId, String formatName, String moduleType
+    ) {
+        Session session = sessionFactory.getCurrentSession();
+        CriteriaBuilder builder = session.getCriteriaBuilder();
+        CriteriaQuery<ConditionalFormatEmailRecipient> criteria
+                = builder.createQuery(ConditionalFormatEmailRecipient.class);
+        Root<ConditionalFormatEmailRecipient> root
+                = criteria.from(ConditionalFormatEmailRecipient.class);
+        final List<Predicate> predicates = new ArrayList<>(2);
+        predicates.add(builder.equal(root.get("ownerId"), ownerId));
+        predicates.add(builder.equal(root.get("formatName"), formatName));
+        predicates.add(builder.equal(root.get("moduleType"), moduleType));
+        criteria.select(root).where(builder.and(
+                predicates.toArray(new Predicate[predicates.size()])));
+
+        List<ConditionalFormatEmailRecipient> recordList
+                = session.createQuery(criteria).getResultList();
+        return recordList;
+    }
+
     public boolean delete(String ownerId, String formatName, String moduleType) throws Throwable {
         Transaction tx = null;
         boolean result = true;
@@ -134,10 +172,21 @@ public class ConditionalFormatDAO {
             cr.add(Restrictions.eq("formatName", formatName));
             cr.add(Restrictions.eq("moduleType", moduleType));
             ConditionalFormat cf = (ConditionalFormat) cr.uniqueResult();
+
+            //Delete the corresponding email recipients 
             if (cf != null) {
                 session.delete(cf);
             } else {
                 result = false;
+            }
+
+            //Delete the corresponding email recipients 
+            List<ConditionalFormatEmailRecipient> recordList
+                    = getEmailRecipientList(ownerId, formatName, moduleType);
+            if (recordList != null) {
+                for (ConditionalFormatEmailRecipient object : recordList) {
+                    session.delete(object);
+                }
             }
             tx.commit();
         } catch (Throwable e) {
