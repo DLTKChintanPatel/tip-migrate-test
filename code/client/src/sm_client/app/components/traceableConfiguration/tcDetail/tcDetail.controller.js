@@ -173,7 +173,7 @@ class TcDetailController extends TraceableConfigurationController {
         if(this.$state.current.name.includes("traceconfigmassdataentry")){
             setTimeout(function(){ 
                 self.tcdomain.accessType = self.stateParams.accessType;
-                self.tcLowerLevelGridConfig = self.getLowerLevelGridConfig( self.vari[0], true );
+                self.tcLowerLevelGridConfig = self.getLowerLevelGridConfig( self.vari[0]);
                 self.selectMassDataEntry(); 
                 // self.getTcLowerLevelList();
             },2000);
@@ -703,7 +703,7 @@ class TcDetailController extends TraceableConfigurationController {
         return gridConfig;
     }
 
-    getLowerLevelGridConfig ( lang , isSelcetionModeMultiple) {
+    getLowerLevelGridConfig ( lang ) {
         let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
         gridConfig.columns = this.tcDetailService.getLowerLevelGridColumns( lang, this.gridCanEdit, this.tcdomain );
         gridConfig.columnAutoWidth = true;
@@ -711,9 +711,6 @@ class TcDetailController extends TraceableConfigurationController {
         gridConfig.editing = {
             "mode":          'row',
             'allowUpdating': 'vm.gridcanedit'
-        };
-        gridConfig.selection = {
-            "mode":         isSelcetionModeMultiple? 'multiple' : 'single'
         };
         var self = this;
         let superOnContentReady = gridConfig.onContentReady;
@@ -941,7 +938,7 @@ class TcDetailController extends TraceableConfigurationController {
             } else {
                 this.tcModifiedLowerLevelList = [];
                 this.tcDetailService.updateTcDetailData ( data.itemList, this );
-                this.tcLowerLevelGridConfig = this.getLowerLevelGridConfig( this.vari[0] , true);
+                this.tcLowerLevelGridConfig = this.getLowerLevelGridConfig( this.vari[0] );
                 // wait to apply filter so all is prepped before we do
                 this.$timeout( this.filterChange, 1000, true, this );
                 return deferred.resolve( [] );
