@@ -1,4 +1,4 @@
-// LINT_TAG 514FE2BADB0D460A319EE14E6D96D774A5A008C3902A3F2C8209DAB8BB502024
+// LINT_TAG FA4B7B1D93B29DDE26A9789AF65F9EE018BA3A2F1B028DCBA2C09715237D527F
 'use strict';
 import $log from 'hlog';
 import SupplierManagementController from '../supplierManagement.controller';
@@ -157,25 +157,50 @@ class PurchasingDetailController extends SupplierManagementController{
 
         this.pdService.getPurchaseLineData(rowData);
     }
+
+    needToSaveOrCancel() {
+        let warningMessage = this.vari[0].SAVE_DATA_WARNING;
+        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+    }
+
     moveToFirst(){
-        this.pdService.opLineIndex = 0;
-        this.selectPOLine(this.pdService.sortedFilteredGpoLineList[this.pdService.opLineIndex]); 
+        if(!this.pdService.canSave) {
+            this.pdService.opLineIndex = 0;
+            this.selectPOLine(this.pdService.sortedFilteredGpoLineList[this.pdService.opLineIndex]);
+        } else {
+            this.needToSaveOrCancel();
+        }
     }
+
     movePrev(){
-        if (this.pdService.opLineIndex > 0){
-            this.pdService.opLineIndex--;            
+        if(!this.pdService.canSave) {
+            if (this.pdService.opLineIndex > 0){
+                this.pdService.opLineIndex--;            
+            }
+            this.selectPOLine(this.pdService.sortedFilteredGpoLineList[this.pdService.opLineIndex]);
+        } else {
+            this.needToSaveOrCancel();
         }
-        this.selectPOLine(this.pdService.sortedFilteredGpoLineList[this.pdService.opLineIndex]);                
     }
-    moveNext(){
-        if (this.pdService.opLineIndex < this.pdService.sortedFilteredGpoLineList.length-1){
-            this.pdService.opLineIndex++;            
+
+    moveNext() {
+        if (!this.pdService.canSave) {
+            if (this.pdService.opLineIndex < this.pdService.sortedFilteredGpoLineList.length - 1) {
+                this.pdService.opLineIndex++;
+            }
+            this.selectPOLine(this.pdService.sortedFilteredGpoLineList[this.pdService.opLineIndex]);
+        } else {
+            this.needToSaveOrCancel();
         }
-        this.selectPOLine(this.pdService.sortedFilteredGpoLineList[this.pdService.opLineIndex]);        
     }
+
     moveToLast(){
-        this.pdService.opLineIndex = this.pdService.sortedFilteredGpoLineList.length-1;
-        this.selectPOLine(this.pdService.sortedFilteredGpoLineList[this.pdService.opLineIndex]); 
+        if(!this.pdService.canSave) {
+            this.pdService.opLineIndex = this.pdService.sortedFilteredGpoLineList.length-1;
+            this.selectPOLine(this.pdService.sortedFilteredGpoLineList[this.pdService.opLineIndex]);
+        } else {
+            this.needToSaveOrCancel();
+        }
     }
 
     cancelPO() {
