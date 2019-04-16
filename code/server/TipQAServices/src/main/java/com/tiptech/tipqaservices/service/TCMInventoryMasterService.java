@@ -6,6 +6,10 @@
  */
 package com.tiptech.tipqaservices.service;
 
+import com.tiptech.tipqadatamodel.dto.*;
+import org.hibernate.Session;
+import org.hibernate.SessionFactory;
+import org.hibernate.query.NativeQuery;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import com.tiptech.tipqadatamodel.dao.TcmInventoryDAO;
@@ -18,22 +22,6 @@ import com.tiptech.tipqadatamodel.domain.TCMInventoryStatus;
 import com.tiptech.tipqadatamodel.domain.TcmInventory;
 import com.tiptech.tipqadatamodel.domain.TcmInventoryHist;
 import com.tiptech.tipqadatamodel.domain.TcmInventoryRequalification;
-import com.tiptech.tipqadatamodel.dto.BaseDTO;
-import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
-import com.tiptech.tipqadatamodel.dto.MaterialAllocationDTO;
-import com.tiptech.tipqadatamodel.dto.QueryOptionsDTO;
-import com.tiptech.tipqadatamodel.dto.QueryRequestDTO;
-import com.tiptech.tipqadatamodel.dto.TCMInventoryDeleteOrReactivateRequestDTO;
-import com.tiptech.tipqadatamodel.dto.TCMInventoryListResponseDTO;
-import com.tiptech.tipqadatamodel.dto.TCMInventoryPartDataDTO;
-import com.tiptech.tipqadatamodel.dto.TCMInventoryPartResponseDTO;
-import com.tiptech.tipqadatamodel.dto.TCMInventoryPoValidationDTO;
-import com.tiptech.tipqadatamodel.dto.TCMInventoryRecordDTO;
-import com.tiptech.tipqadatamodel.dto.TCMInventorySaveOrUpdateRequestDTO;
-import com.tiptech.tipqadatamodel.dto.TCMInventorySaveOrUpdateResponseDTO;
-import com.tiptech.tipqadatamodel.dto.TcmRequalificationRequestDTO;
-import com.tiptech.tipqadatamodel.dto.ToolNumLookUpRequestDTO;
-import com.tiptech.tipqadatamodel.dto.ViewTransactionDTO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import com.tiptech.tipqaservices.dto.AddMaterialAllocationToGridRequestDTO;
@@ -51,6 +39,7 @@ import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
+import java.util.StringJoiner;
 import java.util.stream.Collectors;
 import org.springframework.beans.BeanUtils;
 
@@ -86,6 +75,9 @@ public class TCMInventoryMasterService {
     
     @Autowired
     private ValidationService validationService;
+
+    @Autowired
+    private SessionFactory factory;
     
     public TCMInventoryListResponseDTO queryTcmInventoryList(QueryRequestDTO req) throws Throwable {
         TCMInventoryListResponseDTO response = new TCMInventoryListResponseDTO();
@@ -309,5 +301,52 @@ public class TCMInventoryMasterService {
         }
         tcmInventoryDAO.saveOrUpdateObjects(saveObjectList);
         return new BaseDTO();
+    }
+
+    public MaterialInfoResponseDTO getMaterialInfo(String transactionId, boolean active) {
+        StringJoiner sql = new StringJoiner(" ");
+
+        sql.add("SELECT")
+                .add("TCM_TRANSACTION.TCM_TRANSACTION_PK,")
+                .add("TCM_INV_STAT.DESCRIPTION,")
+                .add("RI_PO_LINE_ITEM.PART_NUMBER,")
+                .add("RI_PO_LINE_ITEM.SUPPLIER,")
+                .add("RI_PO_LINE_ITEM.SITE_CODE,")
+                .add("TCM_INVENTORY.DATE_OF_INVENTORY,")
+                .add("TCM_TRANSACTION.LOT_CODE,")
+                .add("TCM_TRANSACTION.CONTAINER,")
+                .add("TCM_INVENTORY.SHELF_LIFE_EXPIRATION_DATE");
+
+        sql.add("FROM TCM_TRANSACTION");
+
+        sql.add("INNER JOIN TCM_INVENTORY ON (")
+                .add("TCM_INVENTORY.INVENTORY_ITEM_NUMBER = TCM_TRANSACTION.INVENTORY_ITEM_NUMBER")
+                .add("AND")
+                .add("TCM_INVENTORY.BUSINESS_UNIT = TCM_TRANSACTION.BUSINESS_UNIT)");
+
+
+        sql.add("INNER JOIN RI_PO_LINE_ITEM ON (")
+                .add("RI_PO_LINE_ITEM.PO_NUMBER = TCM_INVENTORY.PO_NUMBER")
+                .add("AND")
+                .add("RI_PO_LINE_ITEM.PO_LINE = TCM_INVENTORY.PO_LINE)");
+
+        sql.add("INNER JOIN TCM_INV_STAT ON (")
+                .add("TCM_INV_STAT.INVENTORY_STATUS = TCM_INVENTORY.INVENTORY_STATUS")
+                .add("AND")
+                .add("TCM_INV_STAT.BUSINESS_UNIT = TCM_INVENTORY.BUSINESS_UNIT)");
+
+        sql.add("WHERE TCM_TRANSACTION.TCM_TRANSACTION_PK = :transactionId").add("AND")
+                .add("TCM_INVENTORY.R_STATUS = :rStatus").add("AND")
+                .add("TCM_TRANSACTION.BUSINESS_UNIT IN (:businessUnits)");
+
+        Session session = factory.openSession();
+        NativeQuery query = session.createNativeQuery(sql.toString());
+
+        query.setParameter("transactionId", transactionId);
+        query.setParameter("rStatus", String.valueOf(active ? 'A' : 'I'));
+        query.setParameterList("businessUnits", businessUnitService.getBusinessUnitList(userInfo.getBusinessUnit()));
+
+        Object[] rawQResult = (Object[]) query.getSingleResult();
+        return new MaterialInfoResponseDTO(rawQResult);
     }
 }

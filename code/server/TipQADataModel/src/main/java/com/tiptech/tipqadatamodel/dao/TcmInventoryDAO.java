@@ -534,7 +534,7 @@ public class TcmInventoryDAO extends BaseDAO{
             newRecord.setImMaterialAllocationPk(((Number)element[i++]).longValue());
             newRecord.setInventoryItemNumber((String) element[i++]);
             newRecord.setPartNumber((String) element[i++]);
-            newRecord.setDescription((String) element[i++]);
+            newRecord.setPartDesc((String) element[i++]);
             newRecord.setShelfLifeExpirationDate((Date) element[i++]);
             newRecord.setWhoModified((String) element[i++]);
             newRecord.setDateModified((Date) element[i++]);
