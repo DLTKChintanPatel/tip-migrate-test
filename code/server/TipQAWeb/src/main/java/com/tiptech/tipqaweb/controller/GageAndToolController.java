@@ -1,4 +1,4 @@
-// LINT_TAG 1855A552B1880409205E02E5F7C2DB84BC66899487603CC296822F6D939BB02A
+// LINT_TAG 4A02D188EB12AAFC2011A01FEF2BD57115E7598350DA997ABBB732D73129B15F
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -52,6 +52,8 @@ import com.tiptech.tipqadatamodel.dto.SaveUpdateGtProcessRequestDTO;
 import com.tiptech.tipqaservices.dto.GageRRDetailsRequestDTO;
 import com.tiptech.tipqaservices.dto.GageRRDetailsResponseDTO;
 import com.tiptech.tipqaservices.dto.GetGtToolUseResponseDTO;
+import com.tiptech.tipqaservices.dto.GtCalResultRequestDTO;
+import com.tiptech.tipqaservices.dto.GtCalResultResponseDTO;
 import com.tiptech.tipqaservices.dto.GtCalibStdToolSaveUpdateRequestDTO;
 import com.tiptech.tipqaservices.dto.GtPrevMaintSchedulingResponseDTO;
 import com.tiptech.tipqaservices.dto.GtProcCalibPmResultsRequestDTO;
@@ -564,6 +566,36 @@ public class GageAndToolController {
         } catch (Throwable e) {
             logger.error(e.getMessage(), e);
             response = new SuccessDTO();
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "gt/getGtMasterRecord", method = RequestMethod.PUT)
+    public GtMasterResponseDTO getGtMasterRecord(@RequestBody GtMasterRequestDTO request) {
+        GtMasterResponseDTO response = null;
+        try {
+            if (request != null && request.validate()) {
+                response = gageAndToolService.getGtMasterRecord(request);
+            }
+        } catch (Throwable e) {
+            logger.error(e.getMessage(), e);
+            response = new GtMasterResponseDTO();
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "gt/getGtCalResultList", method = RequestMethod.PUT)
+    public GtCalResultResponseDTO getGtCalResultList(@RequestBody GtCalResultRequestDTO request) {
+        GtCalResultResponseDTO response = null;
+        try {
+            if (request != null && request.validate()) {
+                response = gageAndToolService.getGtCalResultList(request);
+            }
+        } catch (Throwable e) {
+            logger.error(e.getMessage(), e);
+            response = new GtCalResultResponseDTO();
             response.setMessage(e.getMessage());
         }
         return response;
