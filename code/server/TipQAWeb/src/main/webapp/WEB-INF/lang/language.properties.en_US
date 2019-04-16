@@ -9669,3 +9669,15 @@ CONDITIONAL_FORMATTING_GENERIC_NAME = conditionalFormattingGenericName
 EMAIL_RECIPIENTS = Email Recipients
 INVENTORY_STATUS_GRID_CONTAINER = inventoryStatusGridContainer
 INVENTORY_STATUS_GENERIC_NAME = inventoryStatusGenericName
+
+MATERIAL_INFORMATION_YELLOW_SHEET = Material Information - Yellow Sheet
+PRINTED_ON = Printed On
+PART = Part#:
+WO = W/O#:
+CHILD_WO = Child W/O
+MATERIAL_SUPPLIER = Material Supplier
+SHELF_EXPIRE = Shelf Expire
+ROOM_EXPIRE = Room Expire
+PRE_RELEASE_NUMBER = Pre-Release Number
+EXPIRE_DATE = Expire Date
+CURED = Cured
