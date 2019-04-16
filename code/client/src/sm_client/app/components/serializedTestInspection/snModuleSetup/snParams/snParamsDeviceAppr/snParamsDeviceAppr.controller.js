@@ -2,6 +2,8 @@
 'use strict';
 import $log from 'hlog';
 import SnParamsController from '../snParams.controller';
+import { openSkillLevelFindForm } from '../../../../common/skillLevelFindForm/skillLevelFindForm.controller';
+
 
 class SnParamsDeviceApprController extends SnParamsController {
     constructor(snParamsDeviceApprService, dataService, $state, snparamsdomain, $stateParams, $q, $scope, $location, $timeout) {
@@ -40,6 +42,19 @@ class SnParamsDeviceApprController extends SnParamsController {
 
     }
 
+    openSkillLevelFindFormModal(){
+        angular.element("#skillLevelQuery").modal("show");
+        openSkillLevelFindForm(this, "SN", false);
+    }
+
+    skillLevelFindFormGridClickOK(selectedRow){
+        angular.element("#skillLevelQuery").modal("hide");
+        if(selectedRow && selectedRow.skillLevel){
+            this.domain.selectedListRow.deviceApprSkillLevel = selectedRow.skillLevel;
+        }
+    }
+
+    
     cleanup ( eventType, event ) {
         $log.info( "cleanup eventType =" + eventType );
         var doLogout = true;

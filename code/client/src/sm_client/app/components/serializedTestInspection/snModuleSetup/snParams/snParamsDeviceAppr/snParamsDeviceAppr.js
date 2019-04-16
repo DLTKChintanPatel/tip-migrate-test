@@ -8,9 +8,11 @@ import * as Globalize from 'jquery/globalize';
 import * as dx from 'DevExpress';
 import snParamsDeviceApprComponent from './snParamsDeviceAppr.component';
 import snParamsDeviceApprService from './snParamsDeviceAppr.svc';
+import skillLevelFindForm from '../../../../common/skillLevelFindForm/skillLevelFindForm';
+
 
 let snParamsDeviceAppr = angular.module('snParamsDeviceAppr', [
-	'ui.router','ngSanitize','app.common'
+	'ui.router','ngSanitize','app.common','skilllevelfindform'
 ])
     .config(($stateProvider, $urlRouterProvider)=>{
         $urlRouterProvider.otherwise('/');

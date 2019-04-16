@@ -22,7 +22,7 @@ class TraceableBOMQueryController extends TraceableBOMController {
         this.softwareTypes = {};
         this.itemTypes = {};
         
-        $('#ulCommentsMemo').attr('contenteditable', this.domain.newRecord);
+        // $('#ulCommentsMemo').attr('contenteditable', this.domain.newRecord);
 
         $scope.$on( 'tip:logout', () => {
             $log.info( "traceableBOMQuery tip:logout" );
@@ -40,7 +40,7 @@ class TraceableBOMQueryController extends TraceableBOMController {
     }
 
     performQuery() {
-        const params = {
+        let params = {
             ...this.domain.query,
             businessUnit: this.userData.businessUnit
         }
@@ -155,6 +155,8 @@ class TraceableBOMQueryController extends TraceableBOMController {
     clear() {
         this.domain.query = {};
         this.domain.query.active = true;
+        this.softwareTypes = {};
+        this.itemTypes = {};
     }
 }
 
