@@ -59,7 +59,7 @@ class Child {
     @JsonProperty
     @JsonDeserialize(using = UnixDateDeserializer.class)
     private Date shelfExpiresAt;
-    @JsonProperty
+    @JsonProperty(value = "roomExpiresAt")
     private long remainingRoomMinutes;
     @JsonProperty
     private String preReleaseNumber;
