@@ -9,8 +9,9 @@ package com.tiptech.tipqaservices.dto;
 import com.tiptech.tipqadatamodel.domain.ConditionalFormat;
 import com.tiptech.tipqadatamodel.domain.ConditionalFormatEmailRecipient;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
-import java.util.Map;
+import com.tiptech.tipqadatamodel.dto.ConditionalFormatEmailRecipientDTO;
 import java.util.List;
+import java.util.Map;
 
 /**
  *
@@ -20,7 +21,7 @@ public class ConditionalFormatListResultDTO extends BaseDTO {
 
     private List<ConditionalFormat> list;
 
-    private Map<String, List<ConditionalFormatEmailRecipient>> recipientList;
+    private Map<String, List<ConditionalFormatEmailRecipientDTO>> recipientList;
 
     public ConditionalFormatListResultDTO() {
     }
@@ -33,13 +34,13 @@ public class ConditionalFormatListResultDTO extends BaseDTO {
         this.list = list;
     }
 
-    public Map<String, List<ConditionalFormatEmailRecipient>>
+    public Map<String, List<ConditionalFormatEmailRecipientDTO>>
             getRecipientList() {
         return recipientList;
     }
 
     public void setRecipientList(
-            Map<String, List<ConditionalFormatEmailRecipient>> recipientList) {
+            Map<String, List<ConditionalFormatEmailRecipientDTO>> recipientList) {
         this.recipientList = recipientList;
     }
 

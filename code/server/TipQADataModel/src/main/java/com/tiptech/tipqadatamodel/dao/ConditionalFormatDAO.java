@@ -6,6 +6,7 @@ import com.tiptech.tipqadatamodel.domain.ConditionalFormat;
 import com.tiptech.tipqadatamodel.domain.ConditionalFormatEmailRecipient;
 import com.tiptech.tipqadatamodel.domain.ConditionalOpGroup;
 import com.tiptech.tipqadatamodel.domain.ConditionalOperation;
+import com.tiptech.tipqadatamodel.dto.ConditionalFormatEmailRecipientDTO;
 import com.tiptech.tipqadatamodel.dto.QueryChoiceDTO;
 import java.util.ArrayList;
 import java.util.Date;
@@ -50,34 +51,37 @@ public class ConditionalFormatDAO {
         return resultList;
     }
 
-    public List<ConditionalFormatEmailRecipient> getEmailRecipientList(String ownerId, String moduleType) {
+    public List<ConditionalFormatEmailRecipientDTO> getEmailRecipientList(String ownerId, String moduleType) {
         Session session = sessionFactory.getCurrentSession();
 
         StringBuilder sql = new StringBuilder(200);
-        sql.append("SELECT CFER.*, AI.FIRST_NAME, AI.LAST_NAME, AI.DEPERTMENT");
+        sql.append("SELECT CFER.*, AI.FIRSTNAME, AI.LASTNAME, GD.DEPT_NUM");
         sql.append(" FROM CONDITIONAL_FORMAT_EMAIL_RECIPIENT CFER");
-        sql.append(" LEFT JOIN AC_IDS AI ON CFER.LOGIN_ID = AI.LOGIN_ID");
-        sql.append(" WHERE OWENER_ID = :ownerId \n");
-        sql.append(" AND MODULE_TYPE = :moduleType ");
+        sql.append(" LEFT JOIN AC_IDS AI ON CFER.LOGIN_ID = AI.LOGINID");
+        sql.append(" LEFT JOIN AC_IDS_BUM GD ON CFER.LOGIN_ID = GD.LOGINID");
+        sql.append(" WHERE OWNER_ID = :ownerId");
+        sql.append(" AND MODULE_TYPE = :moduleType");
 
         NativeQuery query = session.createNativeQuery(sql.toString());
         query.setParameter("ownerId", ownerId);
         query.setParameter("moduleType", moduleType);
         List<Object[]> list = query.list();
 
-        List<ConditionalFormatEmailRecipient> resultList =  new ArrayList<>();
+        List<ConditionalFormatEmailRecipientDTO> resultList =  new ArrayList<>();
         for (Object[] item : list) {
-           ConditionalFormatEmailRecipient object =  
-                   new ConditionalFormatEmailRecipient();
+           ConditionalFormatEmailRecipientDTO object =  
+                   new ConditionalFormatEmailRecipientDTO();
            
            object.setOwnerId((String)item[0]);
            object.setModuleType((String)item[1]);
            object.setFormatName((String)item[2]);
            object.setLoginId((String)item[3]);
            object.setRevisedBy((String)item[4]);
-           object.setDateRevised((Date)item[4]);
-           
-           //TODO: Fill the others
+           object.setDateRevised((Date)item[5]);
+           object.setFirstName((String) item[7]);
+           object.setLastName((String) item[8]);
+           resultList.add(object);
+
         }
         return resultList;
     }
