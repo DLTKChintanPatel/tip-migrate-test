@@ -1074,23 +1074,43 @@ IF OBJECT_ID('IM_MATERIAL_ALLOCATION', 'U') IS NOT NULL
   BEGIN
     IF NOT EXISTS (select * from INFORMATION_SCHEMA.columns where table_name = 'IM_MATERIAL_ALLOCATION' and column_name = 'ELEMENT_ID')
     BEGIN
-      ALTER TABLE v710_dev.dbo.IM_MATERIAL_ALLOCATION ADD ELEMENT_ID numeric(10, 0)
+      ALTER TABLE dbo.IM_MATERIAL_ALLOCATION ADD ELEMENT_ID numeric(10, 0)
     END
     IF NOT EXISTS (select * from INFORMATION_SCHEMA.columns where table_name = 'IM_MATERIAL_ALLOCATION' and column_name = 'IS_CURED')
     BEGIN
-      ALTER TABLE v710_dev.dbo.IM_MATERIAL_ALLOCATION ADD IS_CURED nvarchar(1)
+      ALTER TABLE dbo.IM_MATERIAL_ALLOCATION ADD IS_CURED nvarchar(1)
     END
     IF NOT EXISTS (select * from INFORMATION_SCHEMA.columns where table_name = 'IM_MATERIAL_ALLOCATION' and column_name = 'CURE_LOGIN_ID')
     BEGIN
-      ALTER TABLE v710_dev.dbo.IM_MATERIAL_ALLOCATION ADD CURE_LOGIN_ID nvarchar(8)
+      ALTER TABLE dbo.IM_MATERIAL_ALLOCATION ADD CURE_LOGIN_ID nvarchar(8)
     END
     IF NOT EXISTS (select * from INFORMATION_SCHEMA.columns where table_name = 'IM_MATERIAL_ALLOCATION' and column_name = 'DATE_CURED')
     BEGIN
-      ALTER TABLE v710_dev.dbo.IM_MATERIAL_ALLOCATION ADD DATE_CURED datetime
+      ALTER TABLE dbo.IM_MATERIAL_ALLOCATION ADD DATE_CURED datetime
     END
     IF NOT EXISTS (select * from INFORMATION_SCHEMA.columns where table_name = 'IM_MATERIAL_ALLOCATION' and column_name = 'OVEN_AUTOCLAVE')
     BEGIN
-      ALTER TABLE v710_dev.dbo.IM_MATERIAL_ALLOCATION ADD OVEN_AUTOCLAVE nvarchar(100)
+      ALTER TABLE dbo.IM_MATERIAL_ALLOCATION ADD OVEN_AUTOCLAVE nvarchar(100)
+    END
+  END
+
+-- Add transaction sn column
+
+IF OBJECT_ID('TCM_TRANSACTION', 'U') IS NOT NULL
+  BEGIN
+    IF NOT EXISTS (select * from INFORMATION_SCHEMA.columns where table_name = 'TCM_TRANSACTION' and column_name = 'TRANSACTION_SN')
+    BEGIN
+      ALTER TABLE dbo.TCM_TRANSACTION ADD TRANSACTION_SN numeric(15) NOT NULL
+    END
+  END
+
+-- Add transaction sn column
+
+IF OBJECT_ID('TCM_INVENTORY', 'U') IS NOT NULL
+  BEGIN
+    IF NOT EXISTS (select * from INFORMATION_SCHEMA.columns where table_name = 'TCM_INVENTORY' and column_name = 'TRANSACTION_SN')
+    BEGIN
+      ALTER TABLE dbo.TCM_INVENTORY ADD TRANSACTION_SN numeric(15)
     END
   END
 
