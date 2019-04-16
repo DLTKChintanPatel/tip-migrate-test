@@ -6,6 +6,7 @@ import lombok.NoArgsConstructor;
 import lombok.Setter;
 import sun.reflect.generics.reflectiveObjects.NotImplementedException;
 
+import java.sql.Timestamp;
 import java.util.Date;
 
 @Getter
@@ -18,16 +19,25 @@ public class MaterialInfoResponseDTO {
     private String partNumber;
     @JsonProperty(value = "supplier")
     private String supplier;
+    @JsonProperty
+    private String siteCode;
     @JsonProperty(value = "dateOfInventory")
     private Date inAt;
     @JsonProperty
     private long lotCode;
     @JsonProperty
-    private int containerCode;
+    private String containerCode;
     @JsonProperty(value = "dateOfExpiration")
     private Date expiresAt;
 
     public MaterialInfoResponseDTO(Object[] rawQResult) {
-        throw new NotImplementedException();
+        setDescription((String)rawQResult[1]);
+        setPartNumber((String)rawQResult[2]);
+        setSupplier((String)rawQResult[3]);
+        setSiteCode((String)rawQResult[4]);
+        setInAt(new Date(((Timestamp) rawQResult[5]).getTime()));
+        setLotCode(Long.parseLong((String)rawQResult[6]));
+        setContainerCode((String)rawQResult[7]);
+        setExpiresAt(new Date(((Timestamp) rawQResult[8]).getTime()));
     }
 }

@@ -91,5 +91,8 @@ and open the template in the editor.
     <property name="businessUnit" type="string">
       <column name="BUSINESS_UNIT" length="3" not-null="true"/>
     </property>
+    <property name="transactionSn" type="java.lang.Long">
+        <column name="TRANSACTION_SN" precision="15" scale="0"/>
+    </property>
   </class>
 </hibernate-mapping>

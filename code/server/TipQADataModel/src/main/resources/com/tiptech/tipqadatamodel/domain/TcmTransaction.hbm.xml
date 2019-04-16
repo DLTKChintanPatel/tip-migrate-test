@@ -95,6 +95,9 @@
         <property name="RStatus" type="string">
             <column name="R_STATUS" length="1"/>
         </property>
+        <property name="transactionSn" type="long">
+            <column name="TRANSACTION_SN" precision="15" scale="0" not-null="true"/>
+        </property>
     </class>
 </hibernate-mapping>
 

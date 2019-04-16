@@ -1,4 +1,4 @@
-// LINT_TAG FC56085670576157FC49C1CDC91C0D765E2ABD847DC130FD2CC011B28ACB3FDF
+// LINT_TAG E89C8C154C9E13DA9698D62D52EED325EDE8D1FBB18F5571BF1F91BB22A0F150
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.ImSetup;
@@ -9,6 +9,9 @@ import com.tiptech.tipqadatamodel.domain.TcmTransaction;
 import com.tiptech.tipqadatamodel.dto.IMInventoryTransactionRecordDTO;
 import com.tiptech.tipqadatamodel.dto.InvAndInStatusResponseDTO;
 import com.tiptech.tipqadatamodel.dto.TCMInventoryRecordDTO;
+import com.tiptech.tipqadatamodel.dto.TcmBondingMaterialLabelDTO;
+import com.tiptech.tipqadatamodel.util.StringHelper;
+import java.sql.SQLException;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.hibernate.Session;
@@ -80,7 +83,7 @@ public class TemperatureControlledMaterialDAO extends BaseDAO {
         sql.append("                    AND RI_PO_LINE_ITEM.BUSINESS_UNIT IN (:withParentBuList) ) ");
         sql.append("        LEFT JOIN G_ITEM_MASTER ");
         sql.append("               ON ( RI_PO_LINE_ITEM.PART_NUMBER = G_ITEM_MASTER.PART_NUMBER ");
-        sql.append("                    AND RI_PO_LINE_ITEM.BUSINESS_UNIT IN (:withParentBuList) ) ");
+        sql.append("                    AND G_ITEM_MASTER.BUSINESS_UNIT IN (:withParentBuList) ) ");
         sql.append("        LEFT JOIN G_ITEM_MASTER_EXT ");
         sql.append("               ON ( G_ITEM_MASTER_EXT.PART_NUMBER = G_ITEM_MASTER.PART_NUMBER ");
         sql.append("                    AND G_ITEM_MASTER_EXT.BUSINESS_UNIT = G_ITEM_MASTER.BUSINESS_UNIT ) ");
@@ -124,7 +127,7 @@ public class TemperatureControlledMaterialDAO extends BaseDAO {
         List<IMInventoryTransactionRecordDTO> response = new ArrayList<>();
         StringBuilder sql = new StringBuilder();
 
-        sql.append(" SELECT DISTINCT TCM_INVENTORY.INVENTORY_ITEM_NUMBER,  ");
+        sql.append(" SELECT TCM_INVENTORY.INVENTORY_ITEM_NUMBER,  ");
         sql.append("                 TCM_INVENTORY.INVENTORY_STATUS,  ");
         sql.append("                 G_ITEM_MASTER.PART_NUMBER,  ");
         sql.append("                 G_ITEM_MASTER.PART_DESC,  ");
@@ -152,7 +155,7 @@ public class TemperatureControlledMaterialDAO extends BaseDAO {
         sql.append("                    AND RI_PO_LINE_ITEM.BUSINESS_UNIT  IN (:withParentBuList)  )  ");
         sql.append("        LEFT JOIN G_ITEM_MASTER  ");
         sql.append("               ON ( RI_PO_LINE_ITEM.PART_NUMBER = G_ITEM_MASTER.PART_NUMBER  ");
-        sql.append("                    AND RI_PO_LINE_ITEM.BUSINESS_UNIT  IN (:withParentBuList)  )  ");
+        sql.append("                    AND G_ITEM_MASTER.BUSINESS_UNIT  IN (:withParentBuList)  )  ");
         sql.append("        LEFT JOIN G_ITEM_MASTER_EXT  ");
         sql.append("               ON ( G_ITEM_MASTER_EXT.PART_NUMBER = G_ITEM_MASTER.PART_NUMBER  ");
         sql.append("                    AND G_ITEM_MASTER_EXT.BUSINESS_UNIT  IN (:withParentBuList) )  ");
@@ -172,7 +175,7 @@ public class TemperatureControlledMaterialDAO extends BaseDAO {
         }
         sql.append("        AND TCM_INV_STAT.IN_ACTIVE = '0'  ");
         sql.append("        AND TCM_INV_STAT.R_STATUS = '1'  ");
-        sql.append("        AND TCM_INV_STAT.STATUS = :statusType  "); // TODO: re-check
+        sql.append("        AND TCM_INV_STAT.STATUS = :statusType  ");
         
         Session session = sessionFactory.getCurrentSession();
         NativeQuery query = session.createNativeQuery(sql.toString());
@@ -206,6 +209,13 @@ public class TemperatureControlledMaterialDAO extends BaseDAO {
         return querySingle(TcmTransaction.class, conditions); // there will be only one active transaction out record for an inventory item number
     }
     
+    public TcmTransaction getTcmTransactionRecordByTransactionSn(Long transactionSn, List<String> buList) {
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", buList));
+        conditions.add(new QueryCondition(ConditionType.EQ, "transactionSn", transactionSn));
+        return querySingle(TcmTransaction.class, conditions);
+    }
+    
     public List<TCMInventoryRecordDTO> getInventoryItemNumberRecords(String inventoryItemNumber, List<String> buList, List<String> withParentBuList) {
         List<TCMInventoryRecordDTO> response = new ArrayList<>();
         StringBuilder sql = new StringBuilder();
@@ -230,7 +240,7 @@ public class TemperatureControlledMaterialDAO extends BaseDAO {
         sql.append("                    AND RI_PO_LINE_ITEM.BUSINESS_UNIT IN (:withParentBuList) ) ");
         sql.append("        LEFT JOIN G_ITEM_MASTER ");
         sql.append("               ON ( RI_PO_LINE_ITEM.PART_NUMBER = G_ITEM_MASTER.PART_NUMBER ");
-        sql.append("                    AND RI_PO_LINE_ITEM.BUSINESS_UNIT IN (:withParentBuList) ) ");
+        sql.append("                    AND G_ITEM_MASTER.BUSINESS_UNIT IN (:withParentBuList) ) ");
         sql.append("        LEFT JOIN G_ITEM_MASTER_EXT ");
         sql.append("               ON ( G_ITEM_MASTER_EXT.PART_NUMBER = G_ITEM_MASTER.PART_NUMBER ");
         sql.append("                    AND G_ITEM_MASTER_EXT.BUSINESS_UNIT = G_ITEM_MASTER.BUSINESS_UNIT ) ");
@@ -265,5 +275,63 @@ public class TemperatureControlledMaterialDAO extends BaseDAO {
         InvAndInStatusResponseDTO dto = new InvAndInStatusResponseDTO();
         dto.setStatuses(statusList);
         return dto;
+    }
+    
+    public TcmBondingMaterialLabelDTO getBondingMaterialInformation(String transactionSn, List<String> buList, List<String> withParentBuList) throws SQLException {
+
+        StringBuilder sql = new StringBuilder();
+        sql.append(" SELECT  ");
+        sql.append(" 	TCM_INVENTORY.INVENTORY_ITEM_NUMBER, ");
+        sql.append(" 	G_ITEM_MASTER.PART_NUMBER, ");
+        sql.append(" 	G_ITEM_MASTER.PART_DESC, ");
+        sql.append(" 	RI_PO_LINE_ITEM.SUPPLIER, ");
+        sql.append(" 	RI_PO_LINE_ITEM.SITE_CODE, ");
+        sql.append(" 	TCM_INVENTORY.LOT_CODE, ");
+        sql.append(" 	TCM_INVENTORY.CONTAINER, ");
+        sql.append(" 	TCM_INVENTORY.RECEIVER_DISPOSITION, ");
+        sql.append(" 	TCM_INVENTORY.DATE_RECEIVER_COMPLETED, ");
+        sql.append(" 	TCM_INVENTORY.INSPECTED_BY, ");
+        sql.append(" 	TCM_INVENTORY.DATE_OF_INVENTORY, ");
+        sql.append(" 	TCM_TRANSACTION.IN_DATE, ");
+        sql.append(" 	TCM_TRANSACTION.OUT_DATE, ");
+        sql.append(" 	TCM_TRANSACTION.CERTIFICATE_NUMBER, ");
+        sql.append(" 	TCM_INVENTORY.SHELF_LIFE_EXPIRATION_DATE, ");
+        sql.append(" 	TCM_TRANSACTION.ROOM_TEMPERATURE_EXPIRATION_DATE, ");
+        sql.append(" 	TCM_INVENTORY.PRE_RELEASE_NUMBER ");
+        sql.append(" FROM TCM_TRANSACTION  ");
+        sql.append(" JOIN TCM_INVENTORY ON  ");
+        sql.append(" 	TCM_TRANSACTION.INVENTORY_ITEM_NUMBER = TCM_INVENTORY.INVENTORY_ITEM_NUMBER ");
+        sql.append(" 	AND TCM_TRANSACTION.BUSINESS_UNIT = TCM_INVENTORY.BUSINESS_UNIT ");
+        sql.append(" LEFT JOIN RI_PO_LINE_ITEM ON ( ");
+        sql.append(" 	RI_PO_LINE_ITEM.PO_NUMBER = TCM_INVENTORY.PO_NUMBER ");
+        sql.append(" 	AND RI_PO_LINE_ITEM.PO_LINE = TCM_INVENTORY.PO_LINE ");
+        sql.append(" 	AND RI_PO_LINE_ITEM.RELEASE_NUM = TCM_INVENTORY.PO_RELEASE_NUM ");
+        sql.append(" 	AND RI_PO_LINE_ITEM.BUSINESS_UNIT IN ( :withParentBuList ) ");
+        sql.append(" ) ");
+        sql.append(" LEFT JOIN G_ITEM_MASTER ON ( ");
+        sql.append(" 	RI_PO_LINE_ITEM.PART_NUMBER = G_ITEM_MASTER.PART_NUMBER ");
+        sql.append(" 	AND G_ITEM_MASTER.BUSINESS_UNIT IN ( :withParentBuList ) ");
+        sql.append(" ) ");
+        sql.append(" WHERE TCM_TRANSACTION.TRANSACTION_SN = :transactionSn ");
+        sql.append(" AND TCM_INVENTORY.BUSINESS_UNIT IN ( :buList ) ");
+        
+        Session session = sessionFactory.getCurrentSession();
+        NativeQuery query = session.createNativeQuery(sql.toString());
+        query.setParameter("transactionSn", transactionSn);
+        query.setParameterList("buList", buList);
+        query.setParameterList("withParentBuList", withParentBuList);
+        List<Object[]> records = query.list();
+        TcmBondingMaterialLabelDTO response = null;
+        if(records != null && !records.isEmpty()) {
+            response = new TcmBondingMaterialLabelDTO(records.get(0));
+            response.setCurrentDate(dateUtils.getCurrentDBDate());
+            response.setExpirationTime(response.getRoomTemperatureExpirationDate());
+            String concatenatedSupplierSiteCode = response.getSupplier();
+            if(!StringHelper.isNullorEmpty(response.getSiteCode()) && !("N/A".equals(response.getSiteCode()))) {
+                concatenatedSupplierSiteCode = concatenatedSupplierSiteCode.concat(" - ".concat(response.getSiteCode()));
+            }
+            response.setConcatenatedSupplierSiteCode(concatenatedSupplierSiteCode);
+        }
+        return response;
     }
 }

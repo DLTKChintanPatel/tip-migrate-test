@@ -19,10 +19,7 @@ import org.hibernate.query.NativeQuery;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
-import java.util.ArrayList;
-import java.util.List;
-import java.util.Objects;
-import java.util.StringJoiner;
+import java.util.*;
 import java.util.stream.Collectors;
 
 @Service
@@ -206,7 +203,7 @@ public class TCMWORelationsService {
 
     public WOMaterialInfoResponseDTO getMaterialInfo(String parentWorkOrder, boolean active) {
         StringJoiner sql = new StringJoiner(" ");
-        sql.add("SELECT")
+        sql.add("SELECT DISTINCT")
                 .add("TCM_WO_RELATION.P_NAME,")
                 .add("(SELECT G_WORK_ORDERS.PART_NUMBER FROM G_WORK_ORDERS WHERE WORK_ORDER = P_NAME) P_PART,")
                 .add("TCM_WO_RELATION.C_NAME,")
@@ -217,33 +214,42 @@ public class TCMWORelationsService {
                 .add("TCM_INVENTORY.SHELF_LIFE_EXPIRATION_DATE,")
                 .add("TCM_INVENTORY.REMAINING_ROOM_MINUTES,")
                 .add("TCM_INVENTORY.PRE_RELEASE_NUMBER,")
-                .add("TCM_WO_RELATION.AUTHOR");
+                .add("IM_MATERIAL_ALLOCATION.CURE_LOGIN_ID,")
+                .add("IM_MATERIAL_ALLOCATION.OVEN_AUTOCLAVE");
 
         sql.add("FROM TCM_WO_RELATION");
 
         sql.add("INNER JOIN IM_MATERIAL_ALLOCATION ON (")
-                .add("IM_MATERIAL_ALLOCATION.WORK_ORDER = TCM_WO_RELATION.C_NAME").add("AND")
+                .add("IM_MATERIAL_ALLOCATION.WORK_ORDER = TCM_WO_RELATION.C_NAME")
+                .add("AND")
                 .add("IM_MATERIAL_ALLOCATION.BUSINESS_UNIT = TCM_WO_RELATION.BUSINESS_UNIT)");
 
         sql.add("INNER JOIN TCM_INVENTORY ON (")
-                .add("TCM_INVENTORY.INVENTORY_ITEM_NUMBER = IM_MATERIAL_ALLOCATION.INVENTORY_ITEM_NUMBER").add("AND")
+                .add("TCM_INVENTORY.INVENTORY_ITEM_NUMBER = IM_MATERIAL_ALLOCATION.INVENTORY_ITEM_NUMBER")
+                .add("AND")
                 .add("TCM_INVENTORY.BUSINESS_UNIT = IM_MATERIAL_ALLOCATION.BUSINESS_UNIT)");
 
         sql.add("INNER JOIN RI_PO_LINE_ITEM ON (")
-                .add("RI_PO_LINE_ITEM.PO_NUMBER = TCM_INVENTORY.PO_NUMBER").add("AND")
-                .add("RI_PO_LINE_ITEM.PO_LINE = TCM_INVENTORY.PO_LINE)");
+                .add("RI_PO_LINE_ITEM.PO_NUMBER = TCM_INVENTORY.PO_NUMBER")
+                .add("AND")
+                .add("RI_PO_LINE_ITEM.PO_LINE = TCM_INVENTORY.PO_LINE")
+                .add("AND")
+                .add("RI_PO_LINE_ITEM.BUSINESS_UNIT = TCM_INVENTORY.BUSINESS_UNIT)")
+        ;
 
 
-        sql.add("WHERE TCM_WO_RELATION.P_NAME = :workOrder").add("AND")
-                .add("TCM_WO_RELATION.R_STATUS = :rStatus").add("AND")
+        sql.add("WHERE TCM_WO_RELATION.P_NAME = :workOrder")
+                .add("AND")
+                .add("TCM_WO_RELATION.R_STATUS = :rStatus")
+                .add("AND")
                 .add("TCM_WO_RELATION.BUSINESS_UNIT IN (:businessUnits)");
 
         Session session = factory.openSession();
         NativeQuery query = session.createNativeQuery(sql.toString());
+
         query.setParameter("workOrder", parentWorkOrder);
         query.setParameter("rStatus", String.valueOf(active ? 1 : 0));
         query.setParameterList("businessUnits", unitService.getBusinessUnitList(userInfo.getBusinessUnit()));
-
 
         List<MaterialInfoQueryResultDTO> results = new ArrayList<>();
         for (Object item : query.getResultList()) {
@@ -252,6 +258,7 @@ public class TCMWORelationsService {
         }
 
         WOMaterialInfoResponseDTO result = new WOMaterialInfoResponseDTO(parentWorkOrder);
+
         if ((long) results.size() < 1) {
             return result;
         }
@@ -259,6 +266,18 @@ public class TCMWORelationsService {
         MaterialInfoQueryResultDTO first = results.get(0);
         result.setPartNumber(first.getParentPartNumber());
         results.forEach(result::appendChild);
+
+        final boolean cured = results.stream().noneMatch(k -> k.getAuthor().isEmpty());
+
+        if (!cured) {
+            results.stream()
+                    .filter(k -> k.getAuthor().isEmpty())
+                    .min(Comparator.comparing(k -> k.getRemainingRoomMinutes()))
+                    .ifPresent(k -> result.setEarliestNonCuredAt(k.getRemainingRoomMinutes()));
+        } else {
+            result.setCured(true);
+        }
+
         return result;
     }
 }

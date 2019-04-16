@@ -1,4 +1,4 @@
-// LINT_TAG C102A72727D7C26A3260C38B8F3D6817F7D5033EC7B73E939071EE107893E1AF
+// LINT_TAG B2F4A988698B3600E6CE94A3FE21BB5FDE4A2F2BF7CE977FB1F630A61B95D77A
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -55,6 +55,7 @@ public class TcmInventory extends DomainBase {
     @JsonDeserialize(using=JsonDateDeserializer.class)
     private Date dateReceiverCompleted;
     private Long remainingRoomMinutes;
+    private Long transactionSn;
     
     public TcmInventory() {
     }
@@ -302,5 +303,13 @@ public class TcmInventory extends DomainBase {
 
     public void setAttachmentGrp(Long attachmentGrp) {
         this.attachmentGrp = attachmentGrp;
+    }
+
+    public Long getTransactionSn() {
+        return transactionSn;
+    }
+
+    public void setTransactionSn(Long transactionSn) {
+        this.transactionSn = transactionSn;
     }
 }
