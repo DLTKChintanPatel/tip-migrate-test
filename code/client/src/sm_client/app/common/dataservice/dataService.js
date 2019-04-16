@@ -1,4 +1,4 @@
-// LINT_TAG 2A098DF6BD3E715419EF8A70F6DD7155EFBD33629A5BE7A133976E315DF76B0D
+// LINT_TAG 9EF469275140154B6ACE13A23CF27DFF64D41DC2E187AB9381BFC8B5A9B815D1
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -7120,6 +7120,14 @@ class DataService {
 
     gtProcessDeleteCritRow(params) {
         return this.doPut('gt/gtProcessDeleteCritRow', params);
+    }
+
+    getRiSkipLotTmplList(params) {
+        return this.doPut("ri/getRiSkipLotTmplList", params);
+    }
+    
+    updateSaveRiSkipLotTmpl(params) {
+        return this.doPut("ri/updateSaveRiSkipLotTmpl", params);
     }
 
     static factory($q, $http, restService) {
