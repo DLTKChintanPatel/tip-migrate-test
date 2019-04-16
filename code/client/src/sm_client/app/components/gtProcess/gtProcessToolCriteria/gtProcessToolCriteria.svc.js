@@ -1,4 +1,4 @@
-// LINT_TAG 588F8197F0FC5987761822ADFA82FD27FAA21CC41E0BABC9E5A2A9F5F5035D4C
+// LINT_TAG 4B5DAE211645929EEE8BCDA705809C432B8CA998B584ECD75FBAB871FACB963A
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -126,15 +126,11 @@ class GtProcessToolCriteriaService {
                 "alignment":    "center",
                 "dataField":    'actionCode',
                 "caption":      lang.ACTION,
-                "allowEditing": false,
-                "cssClass":     'readonly',
             },
             {
                 "alignment":    "center",
                 "dataField":    'findingCode',
                 "caption":      lang.FINDING,
-                "allowEditing": false,
-                "cssClass":     'readonly',
             },
             {
                 "alignment":    "center",
@@ -166,7 +162,7 @@ class GtProcessToolCriteriaService {
             {
                 "alignment":    "center",
                 "dataField":    'measurementReq',
-                "caption":      lang.MEASUREMENT_REQUIRED,
+                "caption":      lang.MEASUREMENT_REQUIRED_FIELD,
                 "allowEditing": false,
                 "cssClass":     'readonly',
             },

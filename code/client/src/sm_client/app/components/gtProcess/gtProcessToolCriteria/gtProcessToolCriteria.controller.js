@@ -1,4 +1,4 @@
-// LINT_TAG 85EE3BD15110A9A8D0E7BC5A757876DEA738AE9C8DB904E2360B8412DE47BCA
+// LINT_TAG D1986122DBEF356AA8211ACDF0C9CA3025E977D0DE4B261AB5B8A5538169AAB6
 'use strict';
 import $log from 'hlog';
 import moment from 'moment';
@@ -9,18 +9,18 @@ import { openMemoTextFindForm } from '../../common/memoTextFindForm/memoTextFind
 import { openCommonCriteriaFindForm } from '../../common/commonCriteriaFindForm/commonCriteriaFindForm.controller';
 
 class GtProcessToolCriteriaController extends GtProcessController {
-    constructor ( gtProcessToolCriteriaService, dataService, $state, gtprocessdomain, $stateParams, $q, $scope, $location, $timeout) {
+    constructor ( gtProcessToolCriteriaService, dataService, $state, gtprocessdomain, $stateParams, $q, $scope, $location, $timeout, messageDialogBoxService) {
         super("gtProcessToolCriteria", dataService, gtprocessdomain, gtProcessToolCriteriaService, $state, $stateParams, $q, $scope, $timeout);
 
         this.gtProcessToolCriteriaService = gtProcessToolCriteriaService;
         this.domain = gtprocessdomain;
-
+        this.messageDialogBoxService = messageDialogBoxService;
         this.gtToolCriteriaGridContainer = this.enums.GT_TOOL_CRITERIA_GRID_CONTAINER;
         this.gtToolCriteriaGridData = this.domain.toolCriteria ? this.domain.toolCriteria : [];
         this.userData = this.dataService.getUser().getUserData();
         this.transparentImage = "R0lGODlhAQABAPAAAP///wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw==";
         this.inspectionImage = this.transparentImage;
-
+        this.futureRowIndex = null;
         $scope.$on( 'tip:logout', ( event ) => {
             $log.info( "processToolCriteria tip:logout", event );
             this.removeOrAddListeners( false );
@@ -39,6 +39,25 @@ class GtProcessToolCriteriaController extends GtProcessController {
         $scope.$on( 'SAVE_DATA', function () {
             self.saveCritRows();
         } );
+        $scope.$on( 'CANCEL_DATA', function () {
+            self.domain.resetToolCriteria();
+            self.gtToolCriteriaGridData = self.domain.toolCriteria ? self.domain.toolCriteria : [];
+            self.loadInspectionData();
+        } );
+
+        $scope.$on('tip:logout', () => {
+            $log.info("gtToolCriteria tip:logout");
+            self.removeOrAddListeners(false);
+            var doLogout = self.cleanup("tip:logout");
+            if (angular.isUndefined(doLogout)) {
+                doLogout = true;
+            }
+            if (doLogout) {
+                self.logout(true);
+            } else {
+                self.springlogout();
+            }
+        });
         
         this.activateCal();
     }
@@ -48,13 +67,27 @@ class GtProcessToolCriteriaController extends GtProcessController {
             "handle": 'img',
         } );
         this.attachmentBarSetup();
-        this.gtToolCriteriaGridConfig = this.getGridConfig(this.vari[0]);
-
         this.setScreenAccess();
     }
 
     setScreenAccess() {
-        this.userData.gtData.gtPwadmin
+        this.screenViewOnly = false;
+        if(this.domain.gtSelectRow.inspStatus != "S"){
+            if(this.domain.gtSelectRow.inspStatus == "C"){
+                if(this.userData.gtData.gtPwadmin.editClosedCal === "T" && this.domain.gtSelectRow.inspStatus == "C"){
+                    this.screenViewOnly = false;
+                } else if(this.userData.gtData.gtPwadmin.allowEditClosedPm === "T" && this.domain.gtSelectRow.inspStatus == "P"){
+                    this.screenViewOnly = false;
+                }else {
+                    this.screenViewOnly = true;
+                }  
+            } else {
+                this.screenViewOnly = true;
+            }
+        }
+
+        $('#resultRemarks').attr('contenteditable',!this.screenViewOnly);
+        this.gtToolCriteriaGridConfig = this.getGridConfig(this.vari[0]);
     }
 
     getGridConfig ( lang ) {
@@ -64,7 +97,7 @@ class GtProcessToolCriteriaController extends GtProcessController {
         gridConfig.columnAutoWidth = true;
         gridConfig.editing = {
             "mode":          'cell',
-            "allowUpdating": true,
+            "allowUpdating": !this.screenViewOnly,
         };
         gridConfig.paging = {
             "pageSize": 10
@@ -90,15 +123,38 @@ class GtProcessToolCriteriaController extends GtProcessController {
         };
         gridConfig.onSelectionChanged = ( e ) => {
             $log.info( 'onSelectionChanged', e );
+            if(e.selectedRowsData.length > 0 && e.selectedRowsData[0].critCode != this.selectedCriteria.critCode && this.selectedCriteria.critSn != e.selectedRowsData[0].critSn){
+                if(this.domain.recordEdited){
+                    this.futureRowIndex = this.gtToolCriteriaGridData.indexOf( e.selectedRowsData[0] );
+                    if(this.checkPassFail() && this.checkResultText()){
+                        this.saveCritRows().then( () => {
+                            this.selectedCriteria = angular.copy(this.gtToolCriteriaGridData[this.futureRowIndex]);
+                            this.selectedRowIndex = angular.copy(this.futureRowIndex);
+                            this.futureRowIndex = null;
+                            this.loadInspectionData();
+                        });
+                    } else {
+                        e.component.selectRowsByIndexes( this.selectedRowIndex );
+                    }
+                } else {
+                    this.selectedCriteria = e.selectedRowsData[0];
+                    this.selectedRowIndex = this.gtToolCriteriaGridData.indexOf( this.selectedCriteria );
+                    this.loadInspectionData();
+                }
+            } else {
+                if(this.futureRowIndex == null){
+                    if(e.selectedRowsData.length > 0){
+                        this.selectedCriteria = e.selectedRowsData[0];
+                    }
+                    this.selectedRowIndex = this.gtToolCriteriaGridData.indexOf( this.selectedCriteria );
+                    this.loadInspectionData();
+                }
+            }
         };
         gridConfig.onRowClick = ( e ) => {
             $log.info( 'onRowClick', e );
-            this.selectedCriteria = e.data;
-            this.selectedRowIndex = e.dataIndex;
-            this.loadInspectionData();
-        };
-        gridConfig.onEditorPreparing = ( e ) => {
-            $log.info( 'onEditorPreparing', e );
+            let currentRow = this.gtToolCriteriaGridData.indexOf( e.data );
+            e.component.selectRowsByIndexes( currentRow );
         };
         gridConfig.onEditingStart = ( e ) => {
             $log.info( 'onEditingStart', e );
@@ -145,9 +201,71 @@ class GtProcessToolCriteriaController extends GtProcessController {
                     e.cancel = true;
                 }
             }
-            this.selectedRowIndex = this.gtToolCriteriaGridData.indexOf( e.data );
-            e.component.selectRowsByIndexes( this.selectedRowIndex );
-            this.selectedCriteria = this.gtToolCriteriaGridData[this.selectedRowIndex];
+            let currentRow = this.gtToolCriteriaGridData.indexOf( e.data );
+            e.component.selectRowsByIndexes( currentRow );
+        };
+        gridConfig.onEditorPreparing = ( e ) => {
+            $log.info( 'onEditorPreparing', e );
+            e.editorOptions.onValueChanged = function (args) {
+                if ( e.dataField == "passFail" ) {
+                    $log.info( 'onValueChanged', args );
+                    e.row.data.passFail = args.value;
+                    e.row.data.isEdited = true;
+                    self.setHasChanged();
+                    self.processMatchCrit(e.row.data);
+                }
+                if ( e.dataField == "piece" ) {
+                    $log.info( 'onValueChanged', args );
+                    e.row.data.piece = args.value;
+                    e.row.data.isEdited = true;
+                    self.setHasChanged();
+                }
+                if ( e.dataField == "beforeCal" ) {
+                    $log.info( 'onValueChanged', args );
+                    e.row.data.beforeCal = args.value;
+                    e.row.data.isEdited = true;
+                    self.setHasChanged();
+                    self.processMatchCrit(e.row.data);
+                }
+                if ( e.dataField == "afterCal" ) {
+                    $log.info( 'onValueChanged', args );
+                    e.row.data.afterCal = args.value;
+                    e.row.data.isEdited = true;
+                    self.setHasChanged();
+                    self.processMatchCrit(e.row.data);
+                }
+                if ( e.dataField == "operationStatus" ) {
+                    $log.info( 'onValueChanged', args );
+                    e.row.data.operationStatus = args.value;
+                    e.row.data.isEdited = true;
+                    self.setHasChanged();
+                    self.processMatchCrit(e.row.data);
+                }
+                if ( e.dataField == "measure" ) {
+                    $log.info( 'onValueChanged', args );
+                    e.row.data.measure = args.value;
+                    e.row.data.isEdited = true;
+                    self.setHasChanged();
+                }
+                if ( e.dataField == "attribute" ) {
+                    $log.info( 'onValueChanged', args );
+                    e.row.data.attribute = args.value;
+                    e.row.data.isEdited = true;
+                    self.setHasChanged();
+                }
+                if ( e.dataField == "actionCode" ) {
+                    $log.info( 'onValueChanged', args );
+                    e.row.data.actionCode = args.value;
+                    e.row.data.isEdited = true;
+                    self.setHasChanged();
+                }
+                if ( e.dataField == "findingCode" ) {
+                    $log.info( 'onValueChanged', args );
+                    e.row.data.findingCode = args.value;
+                    e.row.data.isEdited = true;
+                    self.setHasChanged();
+                }
+            }
         };
         return gridConfig;
     }
@@ -202,6 +320,55 @@ class GtProcessToolCriteriaController extends GtProcessController {
         this.setupAttachBars( this.instructionEditAttachSettings );
     }
 
+    checkPassFail(){
+        if(this.selectedCriteria.passFailRequired === "T" && (this.selectedCriteria.passFail == null || this.selectedCriteria.passFail == "") && this.domain.recordEdited ) {
+            this.warningMessage = this.vari[0].PASS_FAIL_VALUE_NEEDED_ON_CRIT;
+            angular.element('#gToolCriteriatWarn').modal('show');
+            return false;
+        } else {
+            return true;
+        }
+    }
+
+    checkResultText(){
+        if(this.domain.gtType.reqResultText === "M" && (this.selectedCriteria.resultText == null ||  this.selectedCriteria.resultText == "") && this.domain.recordEdited) {
+            this.warningMessage = this.vari[0].RESULT_TEXT_HAS_NOT_BEEN_ENTERED_WARN;
+            this.warningMessage = this.warningMessage.replace("%1%", this.selectedCriteria.critCode);
+            let warningMessage = this.warningMessage;
+            this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
+                .then(response => {
+                    if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                        this.saveCritRows().then( () => {
+                            this.selectedCriteria = angular.copy(this.gtToolCriteriaGridData[this.futureRowIndex]);
+                            this.selectedRowIndex = angular.copy(this.futureRowIndex);
+                            this.futureRowIndex = null;
+                            this.loadInspectionData();
+                        });
+                    }
+                });
+            return false;
+        } else if(this.domain.gtType.reqResultText === "P" && (this.selectedCriteria.resultText == null ||  this.selectedCriteria.resultText == "") && this.domain.recordEdited) {
+            this.warningMessage = this.vari[0].RESULT_TEXT_HAS_NOT_BEEN_ENTERED_PRVT;
+            this.warningMessage = this.warningMessage.replace("%1%", this.selectedCriteria.critCode);
+            angular.element('#gToolCriteriatWarn').modal('show');
+            return false;
+        } else {
+            return true;
+        }
+    }
+
+    processMatchCrit ( rowData ) {
+        var critList = this.gtToolCriteriaGridData.filter( c =>{
+            return ( c.critCode === rowData.critCode ) && ( c.critSN === rowData.critSN ) && ( c.critType === rowData.critType );
+        } );
+        critList.forEach( e => {
+            e.passFail = rowData.passFail;
+            e.beforeCal = rowData.beforeCal;
+            e.afterCal = rowData.afterCal;
+            e.operationStatus = rowData.operationStatus;
+        } );
+    }
+
     loadInspectionData () {
         this.zoom = 1;
         this.resultRemarksAttachSettings.attachmentGrp = this.selectedCriteria.resultAttachmentGrp;
@@ -242,7 +409,7 @@ class GtProcessToolCriteriaController extends GtProcessController {
     }
 
     setHasChanged() {
-        this.domain.flagChange = true;
+        this.domain.recordEdited = true;
     }
 
     createTimeStamp () {
@@ -251,7 +418,7 @@ class GtProcessToolCriteriaController extends GtProcessController {
 
         let userData = super.getUser().getUserData();
         var timeStamp = userData.firstName + ' ' + userData.lastName + ' ' + currentTime;
-        var input = document.getElementById( "resultRemarks" );
+        var input = document.getElementById( "resultMemo" );
 
         if ( input == undefined ) {
             return;
@@ -374,7 +541,8 @@ class GtProcessToolCriteriaController extends GtProcessController {
             };
             this.dataService.gtProcessDeleteCritRow( deleteRequest ).then( data =>{
                 data = data.data;
-                this.domain.toolCriteria = data.toolCriteria;
+                this.domain.setToolCriteria(data.toolCriteria);
+                //this.domain.toolCriteria = data.toolCriteria;
                 this.gtToolCriteriaGridData = this.domain.toolCriteria ? this.domain.toolCriteria : [];
                 this.selectedRowIndex--;
                 this.selectedCriteria = this.gtToolCriteriaGridData[this.selectedRowIndex];
@@ -463,9 +631,11 @@ class GtProcessToolCriteriaController extends GtProcessController {
                 this.warningMessage = this.getVariMessage(data.message);
                 angular.element('#gToolCriteriatWarn').modal('show');
             } else {
-                this.domain.toolCriteria = data.toolCriteria;
+                this.domain.setToolCriteria(data.toolCriteria);
+                //this.domain.toolCriteria = data.toolCriteria;
                 this.gtToolCriteriaGridData = this.domain.toolCriteria ? this.domain.toolCriteria : [];
                 this.selectedCriteria = this.gtToolCriteriaGridData[this.selectedRowIndex];
+                this.domain.recordEdited = false;
             }               
         } );
     }
@@ -494,7 +664,8 @@ class GtProcessToolCriteriaController extends GtProcessController {
         };
         this.dataService.gtProcessDeleteCritRow( params ).then( data =>{
             data = data.data;
-            this.domain.toolCriteria = data.toolCriteria;
+            this.domain.setToolCriteria(data.toolCriteria);
+            //this.domain.toolCriteria = data.toolCriteria;
             this.gtToolCriteriaGridData = this.domain.toolCriteria ? this.domain.toolCriteria : [];
             this.selectedRowIndex--;
             this.selectedCriteria = this.gtToolCriteriaGridData[this.selectedRowIndex];
@@ -546,7 +717,8 @@ class GtProcessToolCriteriaController extends GtProcessController {
                     this.domain.ipInspectMessage = data.message;
                     angular.element( "#gToolCriteriatWarn" ).modal( "show" );
                 } else {
-                   this.domain.toolCriteria = data.toolCriteria;
+                    this.domain.setToolCriteria(data.toolCriteria);
+                   //this.domain.toolCriteria = data.toolCriteria;
                     this.gtToolCriteriaGridData = this.domain.toolCriteria ? this.domain.toolCriteria : [];
                     this.selectedCriteria = this.gtToolCriteriaGridData[this.selectedRowIndex];
                 }
@@ -581,7 +753,8 @@ class GtProcessToolCriteriaController extends GtProcessController {
                 this.domain.ipInspectMessage = data.message;
                 angular.element( "#gToolCriteriatWarn" ).modal( "show" );
             } else {
-                this.domain.toolCriteria = data.toolCriteria;
+                this.domain.setToolCriteria(data.toolCriteria);
+                //this.domain.toolCriteria = data.toolCriteria;
                 this.gtToolCriteriaGridData = this.domain.toolCriteria ? this.domain.toolCriteria : [];
                 this.selectedCriteria = this.gtToolCriteriaGridData[this.selectedRowIndex];
             }
@@ -599,6 +772,41 @@ class GtProcessToolCriteriaController extends GtProcessController {
             this.zoom--;
             $( '#gtImageDiv img' ).css( 'transform', 'scale(' + this.zoom + ')' );
         }
+    }
+
+    cleanup ( eventType, event ) {
+        $log.info( "cleanup eventType =" + eventType );
+        var doLogout = true;
+        switch ( eventType ) {
+            case "messageHandler":
+                super.cleanup();
+                doLogout = false;
+                break;
+            case "stateChange":
+                $log.info( "cleanup event: ", event );
+                if ( event ) {
+                    //Need to show warning when user wants to navigate to different screen without saving
+                    if ( this.domain.recordEdited ) {
+                        this.goingToStateWithoutSaving = super.getGoingToState();
+                        event.preventDefault();
+                        doLogout = false;
+                        this.warningMessage = this.vari[0].WARN_ON_NAVIGATION;
+                        angular.element( '#gToolCriteriatWarn' ).modal( 'show' );
+                        break;
+                    }
+                }
+                super.cleanup();
+                let goingTo = super.getGoingToState();
+                $log.info( "goingtostate=", goingTo );
+                doLogout = false;
+                break;
+            case "unloadHandler":
+            case "tip:logout":
+                super.cleanup();
+                doLogout = false;
+                break;
+        }
+        return doLogout;
     }
 
 }

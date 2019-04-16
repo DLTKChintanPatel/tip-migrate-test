@@ -1,4 +1,4 @@
-// LINT_TAG 9EF469275140154B6ACE13A23CF27DFF64D41DC2E187AB9381BFC8B5A9B815D1
+// LINT_TAG 79420E6579ABE16ACCBEFB909E9B5D3DAC12FADE584BA18043B3CD230611A158
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -5889,6 +5889,9 @@ class DataService {
     listGTMaster(params) {
         return this.doPut("gt/getGtMaster", params);
     }
+    getGTMasterRecord(params) {
+        return this.doPut("gt/getGtMasterRecord", params);
+    }
     queryGtMaster(params) {
         return this.doPut("gt/queryGtMaster", params);
     }
@@ -7104,6 +7107,10 @@ class DataService {
 
     getGtPmSchedulingList(params){
         return this.doPut('gt/getGtPmSchedulingList', params);
+    }
+
+    getGtCalResultList(params) {
+        return this.doPut('gt/getGtCalResultList', params);
     }
 
     getRiTransactHistList(params) {

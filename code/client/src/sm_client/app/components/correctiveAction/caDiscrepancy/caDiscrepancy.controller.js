@@ -1,4 +1,4 @@
-// LINT_TAG B7A039C3D9DDEFF3E8D86B6D075E927381B7DA500113FC2A42368216C78F537
+// LINT_TAG AE8556ECCB0045FC6DF52F0142204748655C52EA11CAD5D025606173BAED2B41
 
 'use strict';
 import $log from 'hlog';
@@ -1255,17 +1255,155 @@ class caDiscrepancyController extends CorrectiveActionController {
         }
     }
 
+    // validateNclinesData () {
+    //     // $log.info("validateNclinesData");
+    //     let deferred = this.$q.defer();
+    //     this.origIdx = this.scope.currentNumber;
+    //     let promise1 = this.preloadAllMemos();
+    //     promise1.then( () => {
+    //         this.validateNclinesRequired( 0, deferred );
+    //     }, () => {
+    //         deferred.reject( "nclines not valid" );
+    //     } );
+
+    //     return deferred.promise;
+    // }
+
+    loadDescMemoTextForLetter ( caLineItem ) {
+        var deferred = this.$q.defer();
+
+        let descriptionMemoReqDto = {
+            "moduleType":   "CA",
+            "rStatus":      "A",
+            "mtsn":         caLineItem.discrepMtsn,
+            "businessUnit": this.userData.businessUnit
+        };
+
+        if ( descriptionMemoReqDto.mtsn != null && descriptionMemoReqDto.mtsn != 0 ) {
+            let deMemoText = this.domain.getMemoText( descriptionMemoReqDto.mtsn );
+
+            if ( deMemoText != null ) {
+                caLineItem.descriptionText = deMemoText;
+                deferred.resolve( [] );
+            } else {
+                this.caDiscrepancyService.getMemoText( descriptionMemoReqDto )
+                    .then( data => {
+                        if ( data && data.text !== null && data.text !== "" ) {
+                            caLineItem.descriptionText = data.text;
+                            this.domain.setMemoText( descriptionMemoReqDto.mtsn, data.text );
+                        }
+                        deferred.resolve( [] );
+                    } );
+            }
+        } else {
+            this.caLineItem.descriptionText = "";
+            this.domain.setMemoText( 0, "" );
+            deferred.resolve( [] );
+        }
+
+        // if ( !this.textLoadedSet.has( lineIndex ) ) {
+        //     this.textLoadedSet.add( lineIndex );
+        //     // Nonconformance Description
+            // let memoTextReqDto = {
+            //     "moduleType":   "NC",
+            //     "rStatus":      "A",
+            //     "mtsn":         this.ncData.nclines[lineIndex].nclineMtsn,
+            //     "businessUnit": this.userData.businessUnit
+            // };
+
+            // if ( memoTextReqDto.mtsn != null && memoTextReqDto.mtsn != 0 ) {
+            // if (this.ncData.nclines[lineIndex].isTextRevised !== 'T') {
+            //     let memoText = this.domain.getMemoText( memoTextReqDto.mtsn );
+
+            //     if ( this.ncData.nclines[lineIndex].nclineMtsn !== 0 && memoText != null ) {
+            //         this.ncData.nclines[lineIndex].ncDesc = memoText;
+            //         deferred.resolve( [] );
+            //     } else {
+            //         return this.ncDiscrepancyService.getMemoText( memoTextReqDto )
+            //             .then( data => {
+            //                 if ( data && data.text !== null && data.text !== "" ) {
+            //                     this.ncData.nclines[lineIndex].ncDesc = data.text;
+            //                     this.domain.setMemoText( memoTextReqDto.mtsn, data.text );
+            //                 }
+            //                 deferred.resolve( [] );
+            //             } );
+            //     }
+            // } else {
+            //     if ( !this.creatingNC ) {
+            //         if ( this.ncType.autofillNcdescWithSummary == 'T' && this.ncLineItem.ncLetter == 'A' && !this.ncData.nclines[lineIndex].ncDesc) {
+            //             this.ncData.nclines[lineIndex].ncDesc = this.ncRecord.ncSummary;
+            //             this.ncData.nclines[lineIndex].isTextRevised = 'T';
+            //         }
+            //         // } else {
+            //         //     this.ncData.nclines[lineIndex].ncDesc = '';
+            //         // }
+            //     }else{
+            //         this.ncData.nclines[lineIndex].ncDesc = this.ncLineItem.ncDesc ? this.ncLineItem.ncDesc : '';
+            //     }
+            //     deferred.resolve( [] );
+            // }
+        // } else {
+        //     if ( this.ncData.nclines[lineIndex].nclineMtsn == 0 ) {
+        //         this.ncData.nclines[lineIndex].ncDesc = this.ncLineItem.ncDesc ? this.ncLineItem.ncDesc : '';
+        //     }
+        //     deferred.resolve( [] );
+        // }
+
+        return deferred.promise;
+    }
+
+    // Need memos loaded so we can do validation correctly
+    preloadAllMemos () {
+        var deferred = this.$q.defer();
+        var promiseList = [];
+        for ( let i = 0; i < this.caDiscrepancyData.calineD.length;i++ ) {
+            let promise = this.loadMemosForLine( i );
+            promiseList.push( promise );
+        }
+
+        Promise.all( promiseList ).then( function () {
+            deferred.resolve( [] );
+        } );
+        return deferred.promise;
+    }
+
+    loadMemosForLine ( lineIndex ) {
+        var deferred = this.$q.defer();
+        if ( lineIndex > -1 && this.caDiscrepancyData.calineD.length > lineIndex ) {
+            let promise1 = this.loadDescMemoTextForLetter( this.caDiscrepancyData.calineD[lineIndex] );
+            // let promise2 = this.loadInvestMemoTextForLetter( lineIndex );
+            Promise.all( [ promise1 ] ).then( function () {
+                deferred.resolve( [] );
+            } );
+        } else {
+            deferred.resolve( [] );
+        }
+        return deferred.promise;
+    }
+
     process () {
         this.saveData().then( () => {
             let self = this;
-            if ( self.validateCaLines() ) {
-                self.processToWCA();
-            }
+            let deferred = this.$q.defer();
+            // self.origIdx = self.scope.currentNumber;
+            let promise1 = self.preloadAllMemos();
+            promise1.then( () => {
+                if ( self.validateCaLines() ) {
+                    this.acceptedDescFailLetterList = [];
+                    self.processToWCA();
+                }
+            }, () => {
+                deferred.reject( "nclines not valid" );
+            } );
+
+            return deferred.promise;
+            
         } );
     }
 
     validateCaLines () {
         this.warningMessage = '';
+        this.warningYesNoMessage = "";
         let caType = this.caData.caTypes;
         for ( let i = 0; i < this.caDiscrepancyData.calineD.length; i++ ) {
             if ( this.lookUpUIElementById.containmentText.isRequired && this.isZeroNullOrEmpty( this.caDiscrepancyData.calineD[i].containMtsn ) ) {
@@ -1287,16 +1425,41 @@ class caDiscrepancyController extends CorrectiveActionController {
                 this.warningMessage = this.vari[0].PROCESS_CODE_REQUIRED + ": " + this.caDiscrepancyData.calineD[i].caLetter;
             } else if ( !this.caDiscrepancyData.calineD[i].defectLocation && this.lookUpUIElementById.defectLocation.isRequired ) {
                 this.warningMessage = this.vari[0].DEFECT_LOC_REQUIRED + ": " + this.caDiscrepancyData.calineD[i].caLetter;
+            } else if ( !this.caDiscrepancyData.calineD[i].descriptionText && caType.mustEnterDiscrepancyDesc == "P" ) {
+                this.warningMessage = this.vari[0].CA_DESC_REQUIRED + ": " + this.caDiscrepancyData.calineD[i].caLetter;
+            } else if ( !this.caDiscrepancyData.calineD[i].descriptionText && caType.mustEnterDiscrepancyDesc == "M" && (!this.acceptedDescFailLetterList || !(this.acceptedDescFailLetterList.indexOf(this.caDiscrepancyData.calineD[i].caLetter) > -1))) {
+                this.warningYesNoMessage = this.vari[0].CA_DESC_EMPTY_YES_NO;
+                this.warningYesNoMessage = this.warningYesNoMessage.replace("%1%", this.caDiscrepancyData.calineD[i].caLetter);
+                this.descValidFailedLetter = this.caDiscrepancyData.calineD[i].caLetter;
             }
-            if ( this.warningMessage ) {
+            if ( this.warningMessage || this.warningYesNoMessage) {
                 break;
             }
+            // this.caDescTextContinue = false;
         }
         if ( this.warningMessage ) {
             angular.element( '#warningMessCaDis' ).modal( 'show' );
             return false;
         }
+        else if(this.warningYesNoMessage){
+            angular.element( '#warningMessCaDisYesNo' ).modal( 'show' );
+            return false;
+        }
         return true;
+    }
+
+    clickWarningYes(){
+        switch(this.warningYesNoMessage){
+            case this.vari[0].CA_DESC_EMPTY_YES_NO.replace("%1%", this.descValidFailedLetter):
+                if( !(this.acceptedDescFailLetterList instanceof Array)){
+                    this.acceptedDescFailLetterList = [];
+                }
+                this.acceptedDescFailLetterList.push(this.descValidFailedLetter)
+                this.process();
+                break;
+            default:
+                break;
+        }
     }
 
     processToWCA () {
