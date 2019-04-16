@@ -9753,3 +9753,6 @@ DUPLICATE_CORRECTIVE_ACTION_CODE_EXIST = A Duplicate Corrective Action Code Exis
 CA_DESC_REQUIRED = Descripancy Description required and found empty for letter
 CA_DESC_EMPTY_YES_NO = Descripancy Description required and found empty for letter %1%. Do you want to continue? 
 SKILL_LEVEL_AUDIT_TRAIL = Skill Level Audit Trail
+PASS_FAIL_VALUE_NEEDED_ON_CRIT = A Pass or Fail value has not been entered on criteria
+RESULT_TEXT_HAS_NOT_BEEN_ENTERED_WARN = Result text has not been entered on criteria (%1%). Do you wish to continue?
+RESULT_TEXT_HAS_NOT_BEEN_ENTERED_PRVT = Result text has not been entered on criteria (%1%). 
