@@ -15,6 +15,8 @@ import masterDataDomain from './masterData.domain';
 import mdRouting from './mdRouting/mdRouting';
 import mdRoutingList from './mdRouting/mdRoutingList/mdRoutingList';
 
+import mdManufacturingPlan from './mdManufacturingPlan/mdManufacturingPlan';
+
 import 'angular-ui-sortable';
 
 let masterData = angular.module('app.masterdata', [
@@ -24,7 +26,8 @@ let masterData = angular.module('app.masterdata', [
      mdRouting.name,
      mdRoutingList.name,
      workOrder.name,
-     woQuery.name
+     woQuery.name,
+     mdManufacturingPlan.name
 ])
     .config(($stateProvider, $urlRouterProvider)=>{
         $urlRouterProvider.otherwise('/');

@@ -4071,6 +4071,12 @@ class AppController extends ComponentController {
                                         "accessType": this.userData.menuAccessMap.MDfrmRouting953 ? this.userData.menuAccessMap.MDfrmRouting953.accessType : "N"
                                     },
                                     {
+                                        "isVisible": this.userCanViewPage('MDfrmRouting953'),
+                                        "name": lang.MANUFACTURING_PLAN,
+                                        "url": "app.masterdata.mdmanufacturingplan",
+                                        "accessType": this.userData.menuAccessMap.MDfrmRouting953 ? this.userData.menuAccessMap.MDfrmRouting953.accessType : "N"
+                                    },
+                                    {
                                         "isVisible": this.userCanViewPage('SFEtsWOPriority834'),//TODO: need to update
                                         "name": lang.WORK_ORDER,
                                         "url": "app.masterdata.mdworkorder.woquery",
