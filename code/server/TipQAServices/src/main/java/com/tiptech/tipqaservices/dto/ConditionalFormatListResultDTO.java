@@ -1,3 +1,4 @@
+// LINT_TAG D6935EBF4DBA7D8168CA3E2A9D921AD489620D973302279F7784F7813CA9A030
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -6,7 +7,9 @@
 package com.tiptech.tipqaservices.dto;
 
 import com.tiptech.tipqadatamodel.domain.ConditionalFormat;
+import com.tiptech.tipqadatamodel.domain.ConditionalFormatEmailRecipient;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
+import java.util.Map;
 import java.util.List;
 
 /**
@@ -17,6 +20,8 @@ public class ConditionalFormatListResultDTO extends BaseDTO {
 
     private List<ConditionalFormat> list;
 
+    private Map<String, List<ConditionalFormatEmailRecipient>> recipientList;
+
     public ConditionalFormatListResultDTO() {
     }
 
@@ -26,6 +31,16 @@ public class ConditionalFormatListResultDTO extends BaseDTO {
 
     public void setList(List<ConditionalFormat> list) {
         this.list = list;
+    }
+
+    public Map<String, List<ConditionalFormatEmailRecipient>>
+            getRecipientList() {
+        return recipientList;
+    }
+
+    public void setRecipientList(
+            Map<String, List<ConditionalFormatEmailRecipient>> recipientList) {
+        this.recipientList = recipientList;
     }
 
 }

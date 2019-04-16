@@ -1,9 +1,10 @@
-// LINT_TAG 422551A7156ADF75FA3152C2F77809D37678ADC1CA8EF6AEBC75B35E49CF7E50
+// LINT_TAG 52D187272B9C2A2C0DEB9B6FAEBB53F88640AC283B84D0B5FF73E5ADB7F1F04A
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.ConditionalFormatDAO;
 import com.tiptech.tipqadatamodel.domain.ConditionalField;
 import com.tiptech.tipqadatamodel.domain.ConditionalFormat;
+import com.tiptech.tipqadatamodel.domain.ConditionalFormatEmailRecipient;
 import com.tiptech.tipqadatamodel.domain.ConditionalOpGroup;
 import com.tiptech.tipqadatamodel.domain.ConditionalOperation;
 import com.tiptech.tipqadatamodel.dto.ConditionalFieldDTO;
@@ -15,8 +16,10 @@ import com.tiptech.tipqaservices.dto.ConditionalFormatListResultDTO;
 import com.tiptech.tipqaservices.dto.ConditionalFormatSaveRequestDTO;
 import com.tiptech.tipqaservices.dto.ConditionalFormatSetupResultDTO;
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.HashSet;
 import java.util.List;
+import java.util.Map;
 import java.util.Set;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -32,7 +35,7 @@ import org.springframework.stereotype.Service;
 @Service(value = "ConditionalFormatService")
 @Scope("singleton")
 public class ConditionalFormatService {
-    
+
     final static Logger logger = LogManager.getLogger(ConditionalFormatService.class);
 
     @Autowired
@@ -43,26 +46,52 @@ public class ConditionalFormatService {
 
     public ConditionalFormatListResultDTO getList(ConditionalFormatListRequestDTO request) throws Throwable {
         ConditionalFormatListResultDTO response = new ConditionalFormatListResultDTO();
-        
+
         String userId = userInfo.getLoginId();
         List<ConditionalFormat> result = conditionalFormatDAO.getList(userId, request.getModuleType());
+
+        //@TODO DAO will return DTO
+        List<ConditionalFormatEmailRecipient> emailRList
+                = conditionalFormatDAO.getEmailRecipientList(userId, request.getModuleType());
+
+        Map<String, List<ConditionalFormatEmailRecipient>> recipientList
+                = new HashMap<>();
+
+        emailRList.forEach((item) -> {
+            String key = String.format("%s_%s_%s",
+                    item.getOwnerId(),
+                    item.getModuleType(),
+                    item.getFormatName());
+
+            if (!recipientList.containsKey(key)) {
+                recipientList.put(key, 
+                        new ArrayList< > ());
+            }
+            
+            List<ConditionalFormatEmailRecipient> currentList
+                    = recipientList.get(key);
+            
+            currentList.add(item);
+        });
+
         response.setList(result);
+        response.setRecipientList(recipientList);
         return response;
     }
-    
+
     public ConditionalFormatSetupResultDTO getSetup(ConditionalFormatListRequestDTO request) throws Throwable {
         ConditionalFormatSetupResultDTO response = new ConditionalFormatSetupResultDTO();
-        
+
         List<String> buList = new ArrayList<>();
         buList.add(userInfo.getBusinessUnit());
-        if(userInfo.getMasterBusinessUnit() != null) {
+        if (userInfo.getMasterBusinessUnit() != null) {
             buList.add(userInfo.getMasterBusinessUnit());
         }
-        
+
         List<ConditionalField> cfTemp = conditionalFormatDAO.getFields(request.getModuleType());
         Set<String> og = new HashSet<>();
         List<ConditionalFieldDTO> cfList = new ArrayList<>();
-        for ( ConditionalField cf : cfTemp ) {
+        for (ConditionalField cf : cfTemp) {
             ConditionalFieldDTO dto = new ConditionalFieldDTO();
             dto.setId(cf.getId());
             dto.setDisplayKey(cf.getDisplayKey());
@@ -71,47 +100,47 @@ public class ConditionalFormatService {
             cfList.add(dto);
         }
         response.setFields(cfList);
-        
+
         List<ConditionalOperationDTO> top = new ArrayList<>();
         List<String> ogl = new ArrayList<>(og);
         List<ConditionalOpGroup> ogList = conditionalFormatDAO.getOpGroups(ogl);
-        for (ConditionalOpGroup cog : ogList ){
+        for (ConditionalOpGroup cog : ogList) {
             // Query? get Choices...
             List<QueryChoiceDTO> choices = null;
-            if ( StringUtils.isNotEmpty(cog.getQuery()) ) {
+            if (StringUtils.isNotEmpty(cog.getQuery())) {
                 choices = conditionalFormatDAO.getChoices(cog.getQuery(), buList, request.getModuleType());
             }
-            
+
             // get Ops
             List<ConditionalOperation> copList = conditionalFormatDAO.getOperations(cog.getName());
-            for ( ConditionalOperation cop : copList) {
+            for (ConditionalOperation cop : copList) {
                 ConditionalOperationDTO copdto = new ConditionalOperationDTO();
                 copdto.setId(cop.getId());
                 copdto.setDisplayKey(cop.getDisplayKey());
                 copdto.setOpGroupName(cop.getOpGroupName());
                 copdto.setValueType(cop.getValueType());
                 copdto.setValueAllowed(cop.getValueAllowed());
-                if ( choices != null && cop.getValueType().contains("choice") ) {
+                if (choices != null && cop.getValueType().contains("choice")) {
                     copdto.setChoices(choices);
                 }
                 top.add(copdto);
             }
         }
-        
+
         response.setOperations(top);
-        
+
         return response;
     }
-    
+
     public ConditionalFormatListResultDTO save(ConditionalFormatSaveRequestDTO request) throws Throwable {
         ConditionalFormatListResultDTO response = new ConditionalFormatListResultDTO();
-        
+
         String userId = userInfo.getLoginId();
         ConditionalFormat format = new ConditionalFormat();
         format.setOwnerId(userId);
         format.setFormatName(request.getFormatName());
         format.setModuleType(request.getModuleType());
-        if ( StringUtils.isNotEmpty(request.getEnabled())) {
+        if (StringUtils.isNotEmpty(request.getEnabled())) {
             format.setEnabled(request.getEnabled());
         } else {
             format.setEnabled("T");
@@ -120,7 +149,7 @@ public class ConditionalFormatService {
         format.setTextColor(request.getTextColor());
         format.setSendEmail(request.getSendEmail());
         format.setSendSms(request.getSendSms());
-        if ( StringUtils.isNotEmpty(request.getRecipients())) {
+        if (StringUtils.isNotEmpty(request.getRecipients())) {
             format.setRecipients(request.getRecipients());
         } else {
             format.setRecipients(userId);
@@ -131,21 +160,21 @@ public class ConditionalFormatService {
         response.setList(result);
         return response;
     }
-    
+
     public ConditionalFormatListResultDTO delete(ConditionalFormatDeleteRequestDTO request) throws Throwable {
         ConditionalFormatListResultDTO response = new ConditionalFormatListResultDTO();
-        
+
         String userId = userInfo.getLoginId();
-        
+
         boolean res = conditionalFormatDAO.delete(userId, request.getFormatName(), request.getModuleType());
-        if ( !res ) {
+        if (!res) {
             response.setMessage("CONDFORMAT_DELETE_FAIL");
             return response;
         }
-        
+
         List<ConditionalFormat> result = conditionalFormatDAO.getList(userId, request.getModuleType());
         response.setList(result);
         return response;
     }
-    
+
 }
