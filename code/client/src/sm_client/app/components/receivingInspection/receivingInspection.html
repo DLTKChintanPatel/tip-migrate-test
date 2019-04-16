@@ -419,6 +419,31 @@
     </div>
 </div>
 
+ <!-- Invalid Inventory Grid -->
+<div class="modal" id="riinvalidinventories" tabindex="-1" role="dialog" data-backdrop="static"
+     aria-labelledby="myModalLabel">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-header row">
+                <div class="col-md-10">
+                    <h5 class="modal-title text-left">{{vm.vari[0].INVALID_INVENTORIES}}</h5>
+                </div>
+                <div class="col-md-2">
+                    <button class="btn btn-md btn-sm btn-primary" data-dismiss="modal">
+                        {{vm.vari[0].OK}}
+                    </button>
+                </div>
+
+            </div>
+            <div class="modal-body">
+                <tipgrid gridcontainer="vm.invalidInventoryListGridContainer" gridconfig="vm.invalidInventoryGridConfig"
+                         results="vm.invalidInventories">
+                </tipgrid>
+            </div>
+        </div>
+    </div>
+</div>
+
 <tipwarehousefindform lang="vm.vari[0]" pagescope="vm"></tipwarehousefindform>
 <tippartnumberfindform lang="vm.vari[0]" pagescope="vm"></tippartnumberfindform>
 <tippartgroupfindform lang="vm.vari[0]" pagescope="vm"></tippartgroupfindform>
@@ -431,3 +456,6 @@
 <riinitiationmodal parentscope="vm" okfunction="RIInitiationClickOK"></riinitiationmodal>
 <riskiplotmodal parentscope="vm" lang="vm.vari[0]"></riskiplotmodal>
 <rinchistorymodal pagescope='vm'></rinchistorymodal>
+
+<riinventorymaster lang="vm.vari[0]" parentscope="vm" okfunction="riInventoryMasterClickOk"
+                   cancelfunction="riInventoryMasterClickCancel"></riinventorymaster>

@@ -55,6 +55,16 @@
                 </div>
             </div>
         </div>
+        <div class="row" style="">
+            <div class="col-md-12">
+                <div>
+                    <label><input type="checkbox" ng-disabled="vm.isFieldDisabled()" ng-readonly="vm.isFieldReadOnly()"
+                                  ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.valueChanged()"
+                                  ng-model="vm.domain.currentSelectedRevision.promptToAssociateInventory"/>
+                        {{vm.vari[0].PROMPT_TO_ASSOCIATE_INVENTORY}}</label>
+                </div>
+            </div>
+        </div>
     </fieldset>
 
     <fieldset class="scheduler-border">
