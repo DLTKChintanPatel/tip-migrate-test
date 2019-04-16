@@ -73,13 +73,14 @@ public class ConditionalFormatDAO {
                    new ConditionalFormatEmailRecipientDTO();
            
            object.setOwnerId((String)item[0]);
-           object.setModuleType((String)item[1]);
-           object.setFormatName((String)item[2]);
+           object.setModuleType((String)item[2]);
+           object.setFormatName((String)item[1]);
            object.setLoginId((String)item[3]);
            object.setRevisedBy((String)item[4]);
            object.setDateRevised((Date)item[5]);
            object.setFirstName((String) item[7]);
            object.setLastName((String) item[8]);
+           object.setDepartmentNumber((String) item[9]);
            resultList.add(object);
 
         }

@@ -4,7 +4,6 @@ package com.tiptech.tipqaservices.service;
 import com.tiptech.tipqadatamodel.dao.ConditionalFormatDAO;
 import com.tiptech.tipqadatamodel.domain.ConditionalField;
 import com.tiptech.tipqadatamodel.domain.ConditionalFormat;
-import com.tiptech.tipqadatamodel.domain.ConditionalFormatEmailRecipient;
 import com.tiptech.tipqadatamodel.domain.ConditionalOpGroup;
 import com.tiptech.tipqadatamodel.domain.ConditionalOperation;
 import com.tiptech.tipqadatamodel.dto.ConditionalFieldDTO;

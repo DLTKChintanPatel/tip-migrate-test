@@ -21,7 +21,7 @@ public class ConditionalFormatEmailRecipientDTO {
     private String revisedBy;
     private String firstName;
     private String lastName;
-    private String departmentName;
+    private String departmentNumber;
     @JsonSerialize(using = JsonDateSerializer.class)
     @JsonDeserialize(using = JsonDateDeserializer.class)
     private Date dateRevised;
@@ -30,18 +30,18 @@ public class ConditionalFormatEmailRecipientDTO {
     }
     
     public String getOwnerId() {
-        return firstName;
+        return ownerId;
     }
     
-      public void setOwnerId(String firstName) {
-        this.firstName = firstName;
+      public void setOwnerId(String ownerId) {
+        this.ownerId = ownerId;
     }
     
     public void setFirstName(String firstName) {
         this.firstName = firstName;
     }
     public String getFirstName() {
-        return lastName;
+        return firstName;
     }
 
     public void setLastName(String lastName) {
@@ -51,12 +51,12 @@ public class ConditionalFormatEmailRecipientDTO {
         return lastName;
     }
 
-    public void setDepartmentName(String departmentName) {
-        this.departmentName = departmentName;
+    public void setDepartmentNumber(String departmentNumber) {
+        this.departmentNumber = departmentNumber;
     }
     
-    public String getDepartmentName() {
-        return departmentName;
+    public String getDepartmentNumber() {
+        return departmentNumber;
     }
     
     public String getFormatName() {
