@@ -1,4 +1,4 @@
-// LINT_TAG 54F09FA26478E5B75B71600A158787D06FFA6934B87A3F03ABC5FF3DECE80D23
+// LINT_TAG FC9C5D031F2F0F665CDB56CCDE137B1CEA12D8F97C765E6BB01B12FF36BE78E0
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
@@ -435,7 +435,7 @@ public class AccessControlService {
                 }
             }
             
-            if(isValid) {
+            if(isValid && !isNull(acIdsDTO)) {
                 if(!isNullorEmpty(acIdsDTO.getDfltBusinessUnit())) {
                     GBusinessUnit gBusinessUnit = businessUnitDao.getGBusinessUnit(acIdsDTO.getDfltBusinessUnit());
                     if(gBusinessUnit == null) {
