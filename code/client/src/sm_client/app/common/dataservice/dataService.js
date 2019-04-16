@@ -1,4 +1,4 @@
-// LINT_TAG 77D553307345E42AB7CBFF738E35F847F40F019A3CE42DAC91463644395D7582
+// LINT_TAG CB3CE64C6F0648BBF1840EA8FBF0FB1EBE013FE9E2564D4406E070BB96F08A42
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -7172,6 +7172,10 @@ class DataService {
 
     getMaterialInfo(params) {
         return this.doPut("label/getMaterialInfo", params);
+    }
+
+    getTcmBondingMaterialInfo(params) {
+        return this.doPut("label/getTcmBondingMaterialInfo", params);
     }
 
     static factory($q, $http, restService) {

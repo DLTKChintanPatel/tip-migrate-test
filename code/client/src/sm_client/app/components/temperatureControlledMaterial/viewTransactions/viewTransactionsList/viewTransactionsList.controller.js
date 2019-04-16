@@ -1,4 +1,4 @@
-// LINT_TAG E40270BAF906771C1FD6BBD8A3A6A80645F1EDF292D53056C9617E0EF553E1CF
+// LINT_TAG 750F953C8DF03AE5F03FA225A75C47A94229A9FDF00E2D7311162743F266D06
 'use strict';
 import $log from 'hlog';
 import ViewTransactionsController from '../viewTransactions.controller'
@@ -19,7 +19,7 @@ class ViewTransactionsListController extends ViewTransactionsController {
         this.gridListContainer = this.enums.VIEW_TRANSACTIONS_GRID_LIST_CONTAINER;
         this.gridListGenericName = this.enums.VIEW_TRANSACTIONS_GRID_LIST_GENERIC_NAME;
         this.gridListConfig = this.getListGridConfigs(this);
-
+        this.timeout = $timeout;
         this.queryArg = {
             "queryType": 'TCM_VIEW_TRANS',
             "accessName": '',
@@ -274,13 +274,16 @@ class ViewTransactionsListController extends ViewTransactionsController {
     }
 
     printTransactionReport() {
-        this.printSheet();
+        if (this.domain.currentSelectedRecord.statusType == "OUT") {
+            this.printSheet();
+        } else {
+            this.printLabel();
+        }
     }
     
     printSheet() {
-        if (!this.domain.currentInputField.parentWorkOrder) return;
         let params = {
-            transactionSn: 18,//this.domain.currentSelectedRecord.transactionSn,
+            transactionSn: this.domain.currentSelectedRecord.transactionSn,
             businessUnit: this.userData.businessUnit
         };
         let that = this;

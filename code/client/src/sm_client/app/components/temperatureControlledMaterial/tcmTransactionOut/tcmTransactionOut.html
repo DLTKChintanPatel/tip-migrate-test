@@ -150,3 +150,160 @@
     </div>
 </div>
 <tipworkorderfindform lang="vm.vari[0]" pagescope="vm"></tipworkorderfindform>
+
+
+<div style="display: none">
+    <style>
+        #bonding-material-label {
+            width: 768px;
+            margin: 0 auto;
+        }
+
+        #material-table {
+            width: 97%;
+            border: 1px solid gray;
+            margin: 0 auto;
+            border-collapse: collapse;
+            table-layout: fixed;
+            overflow-wrap: break-word;
+        }
+
+        #material-table tr {
+            border: 1px solid gray;
+        }
+
+        #material-table th {
+            font-size: 18px;
+            font-family: Helvetica;
+            background-color: lightgray;
+            text-align: center;
+            font-weight: bold;
+            padding: 5px 4px;
+            border-right: 1px solid gray;
+        }
+
+        #material-table td {
+            font-size: 16px;
+            font-family: Helvetica;
+            text-align: center;
+            padding: 5px 4px;
+            border-right: 1px solid gray;
+        }
+
+        div.heading {
+            margin-top: 20px;
+            text-align: left;
+            vertical-align: middle;
+            position: relative;
+        }
+
+        div.heading span {
+            vertical-align: middle;
+        }
+
+        div.heading span.title {
+            font-size: 28px;
+            font-weight: bold;
+            font-family: Helvetica;
+            float: left;
+            margin-left: 15px;
+        }
+
+        div.heading span.print-date {
+            font-size: 16px;
+            font-family: Helvetica;
+            position: absolute;
+            right: 15px;
+        }
+
+        #bonding-material-barcode {
+            width: 40%;
+            height: 50%;
+            float: right;
+            margin-right: 16px;
+            margin-top: 30px;
+            margin-bottom: 10px;
+        }
+
+        .col-1 {
+            width: 100%;
+        }
+
+        .col-2 {
+            width: 50%;
+        }
+
+        .col-3 {
+            width: 33.3%;
+        }
+    </style>
+    <div>
+        <div id="bonding-material-label">
+            <div class="heading">
+                <span class="title">{{vm.vari[0].BONDING_MATERIAL_LABEL}}</span>
+                <span class="print-date">{{vm.vari[0].PRINTED_ON}}
+                    {{vm.dateToFrmtDate(vm.labelData.currentDate)}}</span>
+            </div>
+            <img id="bonding-material-barcode">
+
+            <table id="material-table">
+                <tr>
+                    <th colspan="2" class="col-3">{{vm.vari[0].PART_DESC}}</th>
+                    <th colspan="2" class="col-3">{{vm.vari[0].SUPPLIER_SITE_CODE}}</th>
+                    <th colspan="2" class="col-3">{{vm.vari[0].DATE_OF_INVENTORY}}</th>
+                </tr>
+                <tr>
+                    <td colspan="2" class="col-3">{{vm.labelData.partDesc}}</td>
+                    <td colspan="2" class="col-3">{{vm.labelData.concatenatedSupplierSiteCode}}</td>
+                    <td colspan="2" class="col-3">{{vm.dateToFrmtDate(vm.labelData.dateOfInventory)}}</td>
+                </tr>
+                <tr>
+                    <th colspan="2" class="col-3">{{vm.vari[0].PART_NUMBER}}</th>
+                    <th colspan="2" class="col-3">{{vm.vari[0].SUPPLIER_LOT_CODE}}</th>
+                    <th colspan="2" class="col-3">{{vm.vari[0].CONTAINER}}</th>
+                </tr>
+                <tr>
+                    <td colspan="2" class="col-3">{{vm.labelData.partNumber}}</td>
+                    <td colspan="2" class="col-3"><b>{{vm.labelData.lotCode}}</b></td>
+                    <td colspan="2" class="col-3">{{vm.labelData.container}}</td>
+                </tr>
+                <tr>
+                    <th colspan="2" class="col-3">{{vm.vari[0].RECEIVING_INSPECTION_DISPOSITION}}</th>
+                    <th colspan="2" class="col-3">{{vm.vari[0].INSPECTION_COMPLETION_DATE}}</th>
+                    <th colspan="2" class="col-3">{{vm.vari[0].INSPECTION_COMPLETED_BY}}</th>
+                </tr>
+                <tr>
+                    <td colspan="2" class="col-3">{{vm.labelData.receiverDisposition}}</td>
+                    <td colspan="2" class="col-3">{{vm.dateToFrmtDate(vm.labelData.dateReceiverCompleted)}}</td>
+                    <td colspan="2" class="col-3">{{vm.labelData.inspectedBy}}</td>
+                </tr>
+                <tr>
+                    <th colspan="2" class="col-3">{{vm.vari[0].IN_DATE}}</th>
+                    <th colspan="2" class="col-3">{{vm.vari[0].OUT_DATE}}</th>
+                    <th colspan="2" class="col-3">{{vm.vari[0].CERT_NUMBER}}</th>
+                </tr>
+                <tr>
+                    <td colspan="2" class="col-3">{{vm.dateToFrmtDate(vm.labelData.inDate)}}</td>
+                    <td colspan="2" class="col-3">{{vm.dateToFrmtDate(vm.labelData.outDate)}}</td>
+                    <td colspan="2" class="col-3">{{vm.labelData.certificateNumber}}</td>
+                </tr>
+                <tr>
+                    <th colspan="2" class="col-3">{{vm.vari[0].SHELF_EXPIRATION_DATE}}</th>
+                    <th colspan="2" class="col-3">{{vm.vari[0].ROOM_TEMP_EXPIRATION_DATE}}</th>
+                    <th colspan="2" class="col-3">{{vm.vari[0].PRE_RELEASE_NUM}}</th>
+                </tr>
+                <tr>
+                    <td colspan="2" class="col-3">{{vm.dateToFrmtDate(vm.labelData.shelfLifeExpirationDate)}}</td>
+                    <td colspan="2" class="col-3">{{vm.dateToFrmtDate(vm.labelData.roomTemperatureExpirationDate)}}</td>
+                    <td colspan="2" class="col-3">{{vm.labelData.preReleaseNumber}}</td>
+                </tr>
+                <tr>
+                    <th colspan="6" class="col-1">{{vm.vari[0].EXPIRATION_DATE}}</th>
+                </tr>
+                <tr>
+                    <td colspan="6" class="col-1">{{vm.dateToFrmtDate(vm.labelData.expirationTime)}}</td>
+                </tr>
+            </table>
+        </div>
+    </div>
+</div>

@@ -1,4 +1,4 @@
-// LINT_TAG 7A0195CA80E7A7210E4D511112ED7A978D74A4164D70B94FDEC11A2EDAD09D72
+// LINT_TAG 2A24B635BE8FD09AA8D0F24CB25D0A23F9C0B7119A309539E9574FA22BA77169
 'use strict';
 import $log from 'hlog';
 import ComponentController from './../../../components/components.controller';
@@ -275,7 +275,11 @@ class TcmTransactionOutController extends ComponentController {
                 if (data.message) {
                     this.showWarningMessage(data.message);
                 } else {
-                    // TODO: Bonding Material Label
+                    if (data.transactionSnList) {
+                        data.transactionSnList.forEach(transactionSn => {
+                            this.printSheet(transactionSn);
+                        });
+                    }
                     this.resetScreen();
                 }
             });
@@ -490,6 +494,62 @@ class TcmTransactionOutController extends ComponentController {
         let currentRecordIndex = this.visibleItems.indexOf(this.currentSelectedRecord);
         return !this.recordEdited && this.visibleItems.length && currentRecordIndex != -1 && currentRecordIndex;
     }
+
+    printSheet(transactionSn) {
+        let params = {
+            transactionSn: transactionSn,
+            businessUnit: this.userData.businessUnit
+        };
+        let that = this;
+        this.dataService.getTcmBondingMaterialInfo(params)
+            .then(result => result.data)
+            .then(data => {
+                if (data.message === null) {
+                    that.labelData = data.data;
+                    let dispositionMapping = {
+                        A: 'ACCEPT',
+                        O: 'SHORT_FORM_OPEN',
+                        R: 'REJECT',
+                        S: 'SCRAP',
+                        D: 'DESTROYED_IN_TEST'
+                    };
+                    let tempKey = dispositionMapping[that.labelData.receiverDisposition];
+                    that.labelData.receiverDisposition = this.vari[0][tempKey] ? this.vari[0][tempKey] : tempKey;
+                    let labelElement = angular.element('#bonding-material-label')[0];
+                    let opt = {
+                        margin: 0,
+                        filename: that.labelData.workOrder + '.pdf',
+                        image: {
+                            type: 'jpeg',
+                            quality: 1.0
+                        },
+                        html2canvas: {
+                            scale: 2
+                        },
+                        jsPDF: {
+                            unit: 'in',
+                            format: [8.0, 11.0],
+                            orientation: 'portrait'
+                        }
+                    };
+
+                    // Build PDF and output to new window
+                    that.$timeout(() => {
+                        JsBarcode("#bonding-material-barcode", this.labelData.inventoryItemNumber, {
+                            format: "CODE39"
+                        });
+                        html2pdf().set(opt).from(labelElement).toPdf()
+                            .get('pdf').then(function (pdf) {
+                                pdf.autoPrint();
+                                window.open(pdf.output('bloburl'), '_blank');
+
+                                that.labelData = {};
+                            });
+                    });
+                }
+            })
+    }
+
 
 }
 
