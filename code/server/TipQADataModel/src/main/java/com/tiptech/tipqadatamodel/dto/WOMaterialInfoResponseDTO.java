@@ -3,6 +3,7 @@ package com.tiptech.tipqadatamodel.dto;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.tiptech.tipqadatamodel.util.UnixDateDeserializer;
+import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
@@ -22,6 +23,10 @@ public class WOMaterialInfoResponseDTO {
     @JsonProperty
     @JsonDeserialize(using = UnixDateDeserializer.class)
     private Date utc;
+    @JsonProperty
+    private long earliestNonCuredAt;
+    @JsonProperty
+    private boolean cured;
     @JsonProperty
     private List<Child> children;
 
@@ -54,12 +59,14 @@ class Child {
     @JsonProperty
     @JsonDeserialize(using = UnixDateDeserializer.class)
     private Date shelfExpiresAt;
-    @JsonProperty
+    @JsonProperty(value = "roomExpiresAt")
     private long remainingRoomMinutes;
     @JsonProperty
     private String preReleaseNumber;
     @JsonProperty
     private String author;
+    @JsonProperty
+    private String oven;
 
     Child(MaterialInfoQueryResultDTO dto) {
         setWorkOrder(dto.getWorkOrder());
@@ -71,6 +78,7 @@ class Child {
         setRemainingRoomMinutes(dto.getRemainingRoomMinutes());
         setPreReleaseNumber(dto.getPreReleaseNumber());
         setAuthor(dto.getAuthor());
+        setOven(dto.getOven());
     }
 }
 

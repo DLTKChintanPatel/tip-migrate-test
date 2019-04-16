@@ -28,5 +28,6 @@ public class MaterialInfoQueryResultDTO extends Child {
         setRemainingRoomMinutes(((BigDecimal) rawQueryResult[8]).longValue());
         setPreReleaseNumber((String) rawQueryResult[9]);
         setAuthor((String) rawQueryResult[10]);
+        setOven((String) rawQueryResult[11]);
     }
 }

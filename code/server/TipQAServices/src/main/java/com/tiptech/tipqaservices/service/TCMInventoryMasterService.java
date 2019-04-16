@@ -324,7 +324,6 @@ public class TCMInventoryMasterService {
                 .add("AND")
                 .add("TCM_INVENTORY.BUSINESS_UNIT = TCM_TRANSACTION.BUSINESS_UNIT)");
 
-
         sql.add("INNER JOIN RI_PO_LINE_ITEM ON (")
                 .add("RI_PO_LINE_ITEM.PO_NUMBER = TCM_INVENTORY.PO_NUMBER")
                 .add("AND")
