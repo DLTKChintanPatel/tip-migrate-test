@@ -1,4 +1,4 @@
-// LINT_TAG EBB390B5FAC65F1C1F9032AC1D8B325CE4A1FA074A520ECCEA61396C8B8F1A7A
+// LINT_TAG E073FC9BE85A21C21F840A350F345D19A037B5BDE013D5CF7F4DBC1DC16FDFD9
 'use strict';
 
 class GtProcessCaliResultsService {
@@ -8,6 +8,10 @@ class GtProcessCaliResultsService {
 
     getGtCalibrationRecord(request){
         return this.dataService.getGtCalibrationRecord(request).then(result => result.data);
+    }
+
+    getGtCalResultList(request) {
+        return this.dataService.getGtCalResultList(request).then(result => result.data);
     }
 
     getGtStdToolsUsed(request){

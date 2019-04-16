@@ -1,4 +1,4 @@
-// LINT_TAG 3C56958CE8DADE7798A8D1269229C848317837ACB6527C6CA1CA32CED1C83F20
+// LINT_TAG D2BA88498A3585E5F071998067DD0E624D86F9E431788B02F9095F9EF8CDC34C
 'use strict';
 import $log from 'hlog';
 import GtProcessController from '../gtProcess.controller';
@@ -62,7 +62,7 @@ class GtProcessListController extends GtProcessController {
 
     init() {
         super.initialize();
-        if ( this.userData.gtData.gtPwadmin) {
+        if ( this.userData.gtData && this.userData.gtData.gtPwadmin) {
             this.initialLoad(this);
         }
     }

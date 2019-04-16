@@ -1,4 +1,4 @@
-// LINT_TAG A4AA04BE09B01A30097D0E3D017F558860CBF184FF9DB7732E1C0DE9ABC7BB10
+// LINT_TAG BF5A616EC0F255CB10B0B77E71951BC066082B2E3A0E3AC058B26C74587D2B07
 'use strict';
 import $log from 'hlog';
 import GtResultController from '../gtResults.controller'
@@ -16,12 +16,12 @@ import { openLocationFindForm } from '../../../common/locationFindForm/locationF
 import { openSupplierFindForm } from '../../../common/supplierFindForm/supplierFindForm.controller';
 import { openStandardTextFindForm } from '../../../common/standardTextFindForm/standardTextFindForm.controller';
 import { openAssetNumberFindForm } from '../../../common/assetNumberFindForm/assetNumberFindForm.controller';
-
+import { openLinkedNcCreationPrompt } from '../../../common/linkedNcCreationPrompt/linkedNcCreationPrompt.controller';
 
 
 class GtProcessCaliResultsController extends GtResultController {
     constructor(gtProcessCaliResultsService, dataService, $state, gtprocessdomain, $stateParams, $q, $scope, $location, $timeout, gtprocessservice, $compile) {
-        super("gtProcessCaliResults",  dataService, $state, gtprocessdomain, $stateParams, $q, $scope,$timeout, gtprocessservice)
+        super("gtProcessCaliResults", dataService, $state, gtprocessdomain, $stateParams, $q, $scope,$timeout, gtprocessservice)
         this.scope = $scope;
         this.location = $location;
         this.$state = $state;
@@ -76,7 +76,8 @@ class GtProcessCaliResultsController extends GtResultController {
         this.calibResultDataModified = false;
         this.calibResultDataModified = false;
         this.domain.recordEdited = false;
-        this.completeLabel = this.domain.gtType.calScreenDesc + " " +this.vari[0].COMPLETE
+        this.completeLabel = this.domain.gtType.calScreenDesc + " " + this.vari[0].COMPLETE;
+        this.getNcPwadmin();
         this.loadData();
         this.getStandardToolNumbers();
         this.getAttachmentSettings();
@@ -115,9 +116,11 @@ class GtProcessCaliResultsController extends GtResultController {
                 } else {
                     this.currentCalibRec = data;
                     this.orignalCalibRec = angular.copy(data);
+                    this.gtMaster = data.gtMasterRec ? data.gtMasterRec : {};
                     this.checkSupplier();
                     this.inspectorsRemarksSettings.attachmentGrp = this.currentCalibRec ? this.currentCalibRec.attachmentGrp : 0;
                     this.covertDateFieldsForUI();
+                    this.loadCalResults();
                     this.loadUILayout();
                     this.loadResultRemarks();
                 }
@@ -147,6 +150,28 @@ class GtProcessCaliResultsController extends GtResultController {
                     this.gridDataModified = false;
                 }
             })
+        }
+    }
+
+    loadCalResults() {
+        if (this.domain.gtSelectRow.gtsn > 0) {
+            let bu = this.domain.gtSelectRow.businessUnit ? this.domain.gtSelectRow.businessUnit : this.userData.businessUnit;
+            let params = {
+                gtsn: this.domain.gtSelectRow.gtsn,
+                businessUnit: bu
+            }
+            this.gtProcessCaliResultsService.getGtCalResultList(params).then(data => {
+                $log.info("getGtCalResultList result: ", data);
+                if (data.message) {
+                    this.warningMessage = data.message;
+                    angular.element("#gtPrevMaintResultsWarningModal").modal("show");
+                }
+                else {
+                    this.gtCalResultList = data.calResults || [];
+                }
+            });
+        } else {
+            this.gtCalResultList = [];
         }
     }
 
@@ -558,7 +583,7 @@ class GtProcessCaliResultsController extends GtResultController {
     }
 
     checkSupplier(){
-        if(this.currentCalibRec && this.currentCalibRec.gtsn > 0 && this.domain.gtSelectRow && this.domain.gtSelectRow.gtsn > 0 && this.domain.gtSelectRow.businessUnit &&  this.currentCalibRec.supplier && gtMasterRec.calIntOrExt == "E"){
+        if(this.currentCalibRec && this.currentCalibRec.gtsn > 0 && this.domain.gtSelectRow && this.domain.gtSelectRow.gtsn > 0 && this.domain.gtSelectRow.businessUnit && this.currentCalibRec.supplier && gtMasterRec.calIntOrExt == "E"){
             this.commonValidateSupplierAndGetSiteCodes(this.currentCalibRec, this.currentCalibRec.supplier, this.domain.gtSelectRow.businessUnit);
         }
     }
@@ -884,12 +909,140 @@ class GtProcessCaliResultsController extends GtResultController {
 
     allowGenerateNc(){
         let allowNcCreate = true;
-        if(!this.currentCalibRec || this.currentCalibRec.passOrFail == 'P' || !this.currentCalibRec.passOrFail || !this.domain.gtSelectRow || !this.domain.gtSelectRow.businessUnit){
+        let haveFail = false;
+        if(this.gtCalResultList) {
+            for(let i = 0; i < this.gtCalResultList.length; i++) {
+                let item = this.gtCalResultList[i];
+                if(item.passFail == 'F') {
+                    haveFail = true;
+                }
+            }
+        }
+        
+        if(!this.currentCalibRec || this.currentCalibRec.passOrFail != 'F' || !this.currentCalibRec.passOrFail || !this.domain.gtSelectRow || 
+                !this.domain.gtSelectRow.businessUnit || this.domain.gtType.usingNcTrace != 'T' || this.domain.ncPwadmin.allowDocumentCreation != 'T' || !haveFail){
             allowNcCreate = false;
         }
         return allowNcCreate;
     }
 
+    generateNc() {
+        let record = Object.assign({}, this.currentCalibRec);
+
+        record.partNumber = this.gtMaster.partNumber;
+        record.partRevision = this.gtMaster.partRevision;
+        record.owningContract = this.gtMaster.owningContract;
+        record.modelNum = this.gtMaster.modelNum;
+        record.location = this.gtMaster.location;
+        record.poNumber = this.gtMaster.poNumber;
+        record.lineNumber = this.gtMaster.lineNumber;
+        this.generateNcInfo(record);
+    }
+    getResultsText(calResult) {
+        let params = {
+            moduleType: 'GT',
+            businessUnit: calResult.businessUnit,
+            rStatus: 'A',
+            mtsn: calResult.calResultMtsn
+        }
+        return this.gtProcessCaliResultsService.getMemoText(params).then( data => {
+            $log.info("getMemoText result: ", data);
+            if (data.message) {
+                this.warningMessage = data.message;
+                angular.element("#gtPrevMaintResultsWarningModal").modal("show");
+            } else {
+                calResult.memoText = data.text;
+            }
+        });
+    }
+
+    getLetterFromNumber(currentNumber) {
+        if (currentNumber < 0) {
+            return '';
+        }
+        let firstLetter = '';
+        let secondLetter = '';
+        if (currentNumber / 26 < 1) {
+            firstLetter = '';
+        } else {
+            firstLetter = String.fromCharCode((currentNumber / 26) + 64);
+        }
+        secondLetter = String.fromCharCode((currentNumber % 26) + 65);
+        return firstLetter + secondLetter;
+    }
+
+    generateNcInfo(record) {
+        let propertyMap = {
+            ncRecNum: "toolNum",
+            ncPn: "partNumber",
+            ncPnRev: "partRevision",
+            ncSupplier: "vNumber",
+            siteCode: "siteCode",
+            ncContract: "owningContract",
+            ncModelNumber: "modelNum",
+            ncLocation: "location",
+            ncPo: "poNumber",
+            ncLn: "lineNumber",
+            modLinkSn: "gtsn",
+            ncLotQty: "1",
+            ncQtyNc: "1",
+            ncQtyInsp: "1"
+        }
+
+        let evaluations = [];
+        let promises = [];
+        for(let i = 0; i < this.gtCalResultList.length; i++) {
+            if (this.gtCalResultList[i].passFail == 'F') {
+                promises.push(this.getResultsText(this.gtCalResultList[i]));
+            }
+        }
+        Promise.all(promises).then( () => {
+            for(let i = 0; i < this.gtCalResultList.length; i++) {
+                if (this.gtCalResultList[i].passFail == 'F') {
+                    evaluations.push({
+                        letter: this.getLetterFromNumber(i),
+                        defectCode: "",
+                        ncDesc: this.gtCalResultList[i].memoText
+                    });
+                }
+            }
+            if(evaluations.length == 0) {
+                evaluations.push({
+                    letter: 'A',
+                    defectCode: "",
+                    ncDesc: ""
+                });
+            }
+            if(evaluations.length == 1) {
+                evaluations[0].letter = 'A';
+            }
+
+            let params = {
+                parentRecord: record, //Object from where you want to copy data to NC identification
+                parentLines: evaluations, //Object(s) from where you want to copy data to NC Discrepancy
+                propertyMap: propertyMap, //Map which map properties of two module
+                currentModule: 'GT', //Module in which you are currently in
+                //letterFieldName: 'ncLetter',    //Filled name of letter eg: ncLetter, chLetter
+                allowLetterSelect: false, //If you want to create CA using multiple letter then true, else false
+                defaultLine: evaluations[0], //allowLetterSelect is false than set the current line as default line
+                serialList: null,
+                ncDataField: 'ncsn', //ncsn or ncnumber in defaultLine/serialList
+                isSerialized: false,
+                selectLinesNotSerialNumbers: true
+            }
+            openLinkedNcCreationPrompt(this, params);
+        });     
+    }
+
+    createLinkedNcCallback(ncRecord, selectedRecords) {
+        this.info("createLinkedNcCallback ncRecord: ", ncRecord);
+        this.currentCalibRec.ncsn = ncRecord.ncsn;
+        this.currentCalibRec.ncnumber = ncRecord.ncnumber;
+        this.currentCalibRec.ncStatus = ncRecord.ncStatus;
+        
+        this.saveOrCompleteCalibration(false);
+        this.loadData();
+    }
 
     openAssetNumberFindFormModal(index) {
 
@@ -941,7 +1094,7 @@ class GtProcessCaliResultsController extends GtResultController {
             }
             this.gridKey.toolNum = dataList[0].toolNum;
             this.gridKey.toolDesc = dataList[0].toolNumDesc;
-            this.gridKey.businessUnit =  dataList[0].businessUnit;
+            this.gridKey.businessUnit = dataList[0].businessUnit;
             this.toolGridDataModified();
         }
     }

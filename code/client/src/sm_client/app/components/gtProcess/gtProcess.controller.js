@@ -1,4 +1,4 @@
-// LINT_TAG EB788D0BBA57F5A4DECF1223BCA2402FB8063F7EE1ECC8197B3DFB44C0ED8E5
+// LINT_TAG CEF4B115721110B339F3F1BE4DF6208D8AC9ED8934C530D84E70C51AAD8754BF
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -40,14 +40,14 @@ class GtProcessController extends ComponentController {
 
     resetPmTypeList() {
         this.pmTypeList = [
-            {   "id": 'newArticle', "name" : 'New Article'   },
-            {   "id": 'semiAnnual', "name" : 'Semi-Annual'   },
-            {   "id": 'weekly', "name" : 'Weekly'   },
-            {   "id": 'annual', "name" : 'Annual'   },
-            {   "id": 'monthly', "name" : 'Monthly'   },
-            {   "id": 'uses', "name" : 'Uses'   },
-            {   "id": 'quarterly', "name" : 'Quarterly'   },
-            {   "id": 'interval', "name" : 'Interval'   }
+            { "id": 'newArticle', "name" : 'New Article' },
+            { "id": 'semiAnnual', "name" : 'Semi-Annual' },
+            { "id": 'weekly', "name" : 'Weekly' },
+            { "id": 'annual', "name" : 'Annual' },
+            { "id": 'monthly', "name" : 'Monthly' },
+            { "id": 'uses', "name" : 'Uses' },
+            { "id": 'quarterly', "name" : 'Quarterly' },
+            { "id": 'interval', "name" : 'Interval' }
         ];
     }
 
@@ -58,12 +58,12 @@ class GtProcessController extends ComponentController {
     }
 
     getGtType() {
-        let params = {
-            gtType: this.userData.gtData.gtype,
-            businessUnit: this.userData.businessUnit
-        }
-        return this.dataService.getGtType(params)
-            .then(data => {
+        if(this.userData.gtData && this.userData.gtData.gtype) {
+            let params = {
+                gtType: this.userData.gtData.gtype,
+                businessUnit: this.userData.businessUnit
+            }
+            return this.dataService.getGtType(params).then(data => {
                 data = angular.copy(data.data);
                 if (data.message) {
                     this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
@@ -71,7 +71,8 @@ class GtProcessController extends ComponentController {
                 } else {
                     this.domain.gtType = data.gtType;
                 }
-            })
+            });
+        }
     }
 
     canInitiate() {
@@ -81,7 +82,7 @@ class GtProcessController extends ComponentController {
     initiate() {
         this.init();
         this.assetNumber = this.domain.gtSelectRow.toolNum;
-        if(this.domain.processChoice == 'C') {  //Calibration
+        if(this.domain.processChoice == 'C') { //Calibration
             this.dynamicPrefixType = this.calibrationTypeList.find(x => x.id === 'I');
             this.initModalLabel = this.vari[0].SET_DYNAMIC_PARAMETERS.replace( "%1%", this.domain.gtType.calScreenDesc? this.domain.gtType.calScreenDesc : "" );
             this.typeLabel = (this.domain.gtType.calScreenDesc? this.domain.gtType.calScreenDesc + " " : "") + this.vari[0].TYPE;
@@ -109,7 +110,7 @@ class GtProcessController extends ComponentController {
                 humidity: this.humidity,
             }
         }
-        if(this.domain.processChoice == 'C') {  //Calibration
+        if(this.domain.processChoice == 'C') { //Calibration
             angular.element('#initCalModal').modal('hide');
             params.processInit.toolsType = this.dynamicPrefixType.id;
         } else {
@@ -261,7 +262,7 @@ class GtProcessController extends ComponentController {
                 let gtProcessParams = {};
                 gtProcessParams.businessUnit = this.domain.gtSelectRow.businessUnit;
                 gtProcessParams.gtCalRecord = this.domain.gtProcessIdent;
-                gtProcessParams.assetNumber =  this.assetNumber;
+                gtProcessParams.assetNumber = this.assetNumber;
                 this.dataService.saveUpdateGtProcess(gtProcessParams).then(data => {
                     data = data.data;
                     if (data.message) {
@@ -285,6 +286,23 @@ class GtProcessController extends ComponentController {
             this.$state.go(stateName, params, { "reload": stateName });
         } else {
             this.$state.go(stateName, params);
+        }
+    }
+
+    getNcPwadmin() {
+        if(this.objectIsEmpty(this.domain.ncPwadmin)) {
+            let params = {
+                "loginId": this.userData.loginId,
+                "businessUnit": this.userData.businessUnit
+            };
+            this.dataService.getNcPwAdmin(params).then(data => {
+                $log.info('get pwadmin: ', data);
+                if (data.data.message) {
+                    this.$state.go('error', { "data": data.data.message });
+                } else {
+                    this.domain.ncPwadmin = data.data.ncPwAdmin;
+                }
+            });
         }
     }
 }

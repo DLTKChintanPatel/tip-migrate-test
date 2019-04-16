@@ -1,4 +1,4 @@
-// LINT_TAG 5299ABD307F8CD034DAE684403AF409CE1E1B4FC9A64C524B58C62CA7876DA9F
+// LINT_TAG A993FB1562277288B8AA0D42C78A4A62CAF6A2786C78BA00FE11D94307A422E
 'use strict';
 
 class GtProcessPmResultsService {
@@ -28,6 +28,10 @@ class GtProcessPmResultsService {
 
     getGtPmSchedulingList(request){
         return this.dataService.getGtPmSchedulingList(request).then(result => result.data);
+    }
+
+    getGtCalResultList(request) {
+        return this.dataService.getGtCalResultList(request).then(result => result.data);
     }
 
     updateGtCalibResultRecord(request){
