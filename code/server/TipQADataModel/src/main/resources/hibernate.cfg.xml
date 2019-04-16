@@ -509,6 +509,7 @@
         <mapping resource="com/tiptech/tipqadatamodel/domain/RiSerial.hbm.xml"/>
         <mapping resource="com/tiptech/tipqadatamodel/domain/RiSetup.hbm.xml"/>
         <mapping resource="com/tiptech/tipqadatamodel/domain/RiSkipLotHist.hbm.xml"/>
+        <mapping resource="com/tiptech/tipqadatamodel/domain/RiSkipLotTmpl.hbm.xml"/>
         <mapping resource="com/tiptech/tipqadatamodel/domain/RiSrcResult.hbm.xml"/>
         <mapping resource="com/tiptech/tipqadatamodel/domain/RiSrcResultAudit.hbm.xml"/>
         <mapping resource="com/tiptech/tipqadatamodel/domain/RiTime.hbm.xml"/>
