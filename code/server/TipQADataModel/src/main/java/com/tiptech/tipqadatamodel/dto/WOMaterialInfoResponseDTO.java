@@ -1,9 +1,9 @@
+// LINT_TAG 6610B1EC12231145D279172C25D17A2F5217E59C3BD669B177D58F639A3B0120
 package com.tiptech.tipqadatamodel.dto;
 
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.tiptech.tipqadatamodel.util.UnixDateDeserializer;
-import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
@@ -67,6 +67,9 @@ class Child {
     private String author;
     @JsonProperty
     private String oven;
+    @JsonProperty
+    @JsonDeserialize(using = UnixDateDeserializer.class)
+    private Date roomExpire;
 
     Child(MaterialInfoQueryResultDTO dto) {
         setWorkOrder(dto.getWorkOrder());

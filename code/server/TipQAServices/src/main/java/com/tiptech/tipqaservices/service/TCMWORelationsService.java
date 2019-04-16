@@ -1,3 +1,4 @@
+// LINT_TAG 768FFEB0A4086742D4D092A848729715FBC5E5946970D1447708FC50746221AF
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.GWorkOrderDAO;
@@ -5,11 +6,20 @@ import com.tiptech.tipqadatamodel.dao.GWorkOrdersWithPartDescription;
 import com.tiptech.tipqadatamodel.dao.TCMWORelationDAO;
 import com.tiptech.tipqadatamodel.domain.GWorkOrders;
 import com.tiptech.tipqadatamodel.domain.TCMWORelation;
-import com.tiptech.tipqadatamodel.dto.*;
+import com.tiptech.tipqadatamodel.dto.MaterialInfoQueryResultDTO;
+import com.tiptech.tipqadatamodel.dto.TCMWOPatchRequestDTO;
+import com.tiptech.tipqadatamodel.dto.TCMWORelationChildDTO;
+import com.tiptech.tipqadatamodel.dto.TCMWORelationDTO;
+import com.tiptech.tipqadatamodel.dto.WOMaterialInfoResponseDTO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqaservices.error.Conflict;
 import com.tiptech.tipqaservices.error.ResourceNotFound;
 import com.tiptech.tipqaservices.error.UnsupportedBusinessUnit;
+import java.util.ArrayList;
+import java.util.Comparator;
+import java.util.List;
+import java.util.Objects;
+import java.util.StringJoiner;
 import org.apache.logging.log4j.util.Strings;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
@@ -19,7 +29,6 @@ import org.hibernate.query.NativeQuery;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
-import java.util.*;
 import java.util.stream.Collectors;
 
 @Service
@@ -212,7 +221,7 @@ public class TCMWORelationsService {
                 .add("RI_PO_LINE_ITEM.SUPPLIER,")
                 .add("TCM_INVENTORY.INVENTORY_ITEM_NUMBER,")
                 .add("TCM_INVENTORY.SHELF_LIFE_EXPIRATION_DATE,")
-                .add("TCM_INVENTORY.REMAINING_ROOM_MINUTES,")
+                .add("TCM_TRANSACTION.ROOM_TEMPERATURE_EXPIRATION_DATE,")
                 .add("TCM_INVENTORY.PRE_RELEASE_NUMBER,")
                 .add("IM_MATERIAL_ALLOCATION.CURE_LOGIN_ID,")
                 .add("IM_MATERIAL_ALLOCATION.OVEN_AUTOCLAVE");
@@ -228,7 +237,13 @@ public class TCMWORelationsService {
                 .add("TCM_INVENTORY.INVENTORY_ITEM_NUMBER = IM_MATERIAL_ALLOCATION.INVENTORY_ITEM_NUMBER")
                 .add("AND")
                 .add("TCM_INVENTORY.BUSINESS_UNIT = IM_MATERIAL_ALLOCATION.BUSINESS_UNIT)");
-
+        
+        sql.add(" LEFT JOIN TCM_TRANSACTION ON ( ")
+                .add("TCM_INVENTORY.TRANSACTION_SN = TCM_TRANSACTION.TRANSACTION_SN")
+                .add(" AND ")
+                .add(" TCM_INVENTORY.BUSINESS_UNIT = TCM_TRANSACTION.BUSINESS_UNIT ")
+                .add(" ) ");
+        
         sql.add("INNER JOIN RI_PO_LINE_ITEM ON (")
                 .add("RI_PO_LINE_ITEM.PO_NUMBER = TCM_INVENTORY.PO_NUMBER")
                 .add("AND")
