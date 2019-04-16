@@ -8,6 +8,7 @@ import com.tiptech.tipqadatamodel.domain.ConditionalFormatEmailRecipient;
 import com.tiptech.tipqadatamodel.domain.ConditionalOpGroup;
 import com.tiptech.tipqadatamodel.domain.ConditionalOperation;
 import com.tiptech.tipqadatamodel.dto.ConditionalFieldDTO;
+import com.tiptech.tipqadatamodel.dto.ConditionalFormatEmailRecipientDTO;
 import com.tiptech.tipqadatamodel.dto.ConditionalOperationDTO;
 import com.tiptech.tipqadatamodel.dto.QueryChoiceDTO;
 import com.tiptech.tipqaservices.dto.ConditionalFormatDeleteRequestDTO;
@@ -50,11 +51,11 @@ public class ConditionalFormatService {
         String userId = userInfo.getLoginId();
         List<ConditionalFormat> result = conditionalFormatDAO.getList(userId, request.getModuleType());
 
-        //@TODO DAO will return DTO
-        List<ConditionalFormatEmailRecipient> emailRList
+
+        List<ConditionalFormatEmailRecipientDTO> emailRList
                 = conditionalFormatDAO.getEmailRecipientList(userId, request.getModuleType());
 
-        Map<String, List<ConditionalFormatEmailRecipient>> recipientList
+        Map<String, List<ConditionalFormatEmailRecipientDTO>> recipientMap
                 = new HashMap<>();
 
         emailRList.forEach((item) -> {
@@ -63,19 +64,18 @@ public class ConditionalFormatService {
                     item.getModuleType(),
                     item.getFormatName());
 
-            if (!recipientList.containsKey(key)) {
-                recipientList.put(key, 
-                        new ArrayList< > ());
+            if (!recipientMap.containsKey(key)) {
+                recipientMap.put(key, new ArrayList<> ());
             }
             
-            List<ConditionalFormatEmailRecipient> currentList
-                    = recipientList.get(key);
-            
+            List<ConditionalFormatEmailRecipientDTO> currentList                
+                    = recipientMap.get(key);       
             currentList.add(item);
         });
 
+        response.setRecipientList(recipientMap);
+        
         response.setList(result);
-        response.setRecipientList(recipientList);
         return response;
     }
 
