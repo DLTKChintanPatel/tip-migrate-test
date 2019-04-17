@@ -1,4 +1,4 @@
-// LINT_TAG 5D6CCF0D8E9CC39D8DEFBC9F61A87EAB9A8F43E0D0B6AB9B2E8C30E5BF37CBD7
+// LINT_TAG 3F27786CDFF533AA0ADC9CAE70B58AA47FB20B3550403A74A625A7874E4D9DBB
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -3445,6 +3445,7 @@ public class CommonCodeMaintService {
                 crit.setAttachmentGrpViewable(calHist.getAttachmentGrpViewable());
                 crit.setInstAttachmentGrp(calHist.getAttachmentGrp());
                 crit.setPassFailRequired(calHist.getPassFailRequired());
+                
             } else if(("S").equals(crit.getCritType())){
                 GtCalCriteriahst calHist = gtCalCriteriaSpecificDAO.getCommonCalibration(businessUnits, crit.getCritRev(), crit.getCritCode());
                 crit.setCritDesc(calHist.getCritDesc());
@@ -3464,8 +3465,9 @@ public class CommonCodeMaintService {
                 crit.setPassFailRequired(calHist.getPassFailRequired());
             } else {
                 //blank criteria 
-                crit.setCritDesc("INFO");
+                //crit.setCritDesc("INFO");
                 crit.setPreloadQtyType("1");
+                crit.setInstructionMtsn(crit.getBlankInstMtsn());
             }
             
             // get Memo Text
@@ -3487,7 +3489,11 @@ public class CommonCodeMaintService {
                 memoRequestDTO.setrStatus( "A" );
                 
                 memoRequestDTO.setMtsn( crit.getInstructionMtsn() );
-                crit.setInstructionText(memoService.getMemoText( memoRequestDTO, crit.getBusinessUnit(), false ).getText() );
+                if(("X").equals(crit.getCritType())){
+                    crit.setInstructionText(memoService.getMemoText( memoRequestDTO, crit.getBusinessUnit(), false ).getText() );
+                } else {
+                    crit.setInstructionText(memoService.getMemoText( memoRequestDTO, crit.getBusinessUnit(), true ).getText() );
+                }
             } else {
                 crit.setInstructionText( "" );
             }

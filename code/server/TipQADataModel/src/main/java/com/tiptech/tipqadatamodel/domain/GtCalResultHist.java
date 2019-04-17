@@ -1,4 +1,4 @@
-// LINT_TAG C2E139556FE1AF3DC94FCEF56AB3D34B0453410C52642F4DEED4972DE4039750
+// LINT_TAG 4CA48B3EE0AC59F8D8C93852714C8083D0DD4FEFCA7519C65070B83EDE596D09
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
@@ -34,6 +34,9 @@ public class GtCalResultHist  extends DomainBase {
      private long resultAttachmentGrp;
      private Long gtCalResultPk;
      private long instAttachmentGrp;
+     private String critDesc;
+     private Long blankInstMtsn;
+     private Long blankInstAttachmentGrp;
 
     public GtCalResultHist() {
     }
@@ -72,6 +75,30 @@ public class GtCalResultHist  extends DomainBase {
        this.resultAttachmentGrp = resultAttachmentGrp;
        this.gtCalResultPk = gtCalResultPk;
        this.instAttachmentGrp = instAttachmentGrp;
+    }
+
+    public Long getBlankInstMtsn() {
+        return blankInstMtsn;
+    }
+
+    public void setBlankInstMtsn(Long blankInstMtsn) {
+        this.blankInstMtsn = blankInstMtsn;
+    }
+
+    public Long getBlankInstAttachmentGrp() {
+        return blankInstAttachmentGrp;
+    }
+
+    public void setBlankInstAttachmentGrp(Long blankInstAttachmentGrp) {
+        this.blankInstAttachmentGrp = blankInstAttachmentGrp;
+    }
+
+    public String getCritDesc() {
+        return critDesc;
+    }
+
+    public void setCritDesc(String critDesc) {
+        this.critDesc = critDesc;
     }
    
     public long getGtCalResultHistPk() {
