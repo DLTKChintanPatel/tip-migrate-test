@@ -1,4 +1,4 @@
-// LINT_TAG 329189F0140E5E09C6BC6921C25B1DBA6A942047D15FC9B3E511F942A184F972
+// LINT_TAG B69F33C831772A03023510774D0C916B3BF1B28C07D5E7463785C284BF2CE2BC
 package com.tiptech.tipqaweb.controller;
 
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
@@ -6,7 +6,6 @@ import com.tiptech.tipqaservices.dto.DeleteGdProgramToLoginRequestDTO;
 import com.tiptech.tipqaservices.dto.GdProgramToLoginListRequestDTO;
 import com.tiptech.tipqaservices.dto.GdProgramToLoginListResponseDTO;
 import com.tiptech.tipqaservices.dto.SaveUpdateGdProgramToLoginRequestDTO;
-import com.tiptech.tipqaservices.dto.SaveUpdateGdProgramToLoginResponseDTO;
 import com.tiptech.tipqaservices.service.ManufacturingPlanService;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -37,14 +36,14 @@ public class ManufacturingPlanController {
         return response;
     }
     
-    public SaveUpdateGdProgramToLoginResponseDTO saveUpdateGdProgramToLogin(@RequestBody SaveUpdateGdProgramToLoginRequestDTO request) {
-        SaveUpdateGdProgramToLoginResponseDTO response = null;
+    public BaseDTO saveUpdateGdProgramToLogin(@RequestBody SaveUpdateGdProgramToLoginRequestDTO request) {
+        BaseDTO response = null;
         try {
             if(request != null && request.validate()) {
                 response = manufacturingPlanService.saveUpdateGdProgramToLogin(request);
             }
         } catch (Exception e) {
-            response = new SaveUpdateGdProgramToLoginResponseDTO();
+            response = new BaseDTO();
             response.setMessage(e.getMessage());
             logger.error(e.getMessage(), e);
         }

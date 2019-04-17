@@ -1,4 +1,4 @@
-// LINT_TAG 2624AD9D0972BC151C2618814B1840598A0F23154EF08F0E7EE0685F44ED87C9
+// LINT_TAG 93B28832FEACAF35FFA7E2715D61F6C239A4DE68BB7FCEBF9D04D0548A6E4F26
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.AcIdSupplierRel;
@@ -736,6 +736,11 @@ public class AccessControlDAO extends BaseDAO {
         cr.add(Restrictions.eq("loginid", loginid));
         AcIds acIds = (AcIds) cr.uniqueResult();
         return acIds;
+    }
+    
+    public List<AcIds> getLoginIdRecords(List<String> loginids) {
+        Session session = sessionFactory.getCurrentSession();
+        return getLoginIdRecords(session, loginids);
     }
     
     public List<AcIds> getLoginIdRecords(Session session, List<String> ids) {

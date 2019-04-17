@@ -1,18 +1,19 @@
-// LINT_TAG EA18EA18AF80B8C67E2A2BE281259009EB1911392D1E63C79A4595E392694F99
+// LINT_TAG 928F40A340D3B29D6769E07B48BC31B3C6476147A2AD8364E67A6F59F5F0330
 package com.tiptech.tipqaservices.dto;
 
 import com.tiptech.tipqadatamodel.domain.GdProgramToLogin;
 import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
+import java.util.List;
 
 
 public class SaveUpdateGdProgramToLoginRequestDTO extends BaseRequestDTO{
-    private GdProgramToLogin gdProgramToLogin;
+    private List<GdProgramToLogin> gdProgramToLoginList;
 
-    public GdProgramToLogin getGdProgramToLogin() {
-        return gdProgramToLogin;
+    public void setGdProgramToLoginList(List<GdProgramToLogin> gdProgramToLoginList) {
+        this.gdProgramToLoginList = gdProgramToLoginList;
     }
 
-    public void setGdProgramToLogin(GdProgramToLogin gdProgramToLogin) {
-        this.gdProgramToLogin = gdProgramToLogin;
+    public List<GdProgramToLogin> getGdProgramToLoginList() {
+        return gdProgramToLoginList;
     }
 }
