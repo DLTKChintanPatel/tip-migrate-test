@@ -1159,16 +1159,17 @@ public class SnProcDAO extends BaseDAO {
             result = checkTableForTrans( sql.toString(), businessUnit, workOrder, partNumber );
         }
 
-        if ( result ) {
-            sql.setLength( 0 );
-
-            sql.append( "SELECT SERIALNUM FROM SN_TRANS_HIST " );
-            sql.append( " WHERE (SERIALNUM in (" ).append( serialStr ).append( "))" );
-            sql.append( " and (BUSINESS_UNIT = :businessUnit) and (R_STATUS = 'A')" );
-            sql.append( " and (PART_NUMBER = :partNumber) and (WORK_ORDER = :workOrder)" );
-            sql.append( " and (operation not in ('" ).append( snSetup.getDfltLabelOpCode() ).append( "','" ).append( snSetup.getDfltReAsgnOpcde() ).append( "','" ).append( snSetup.getDfltUnAsgnOpcde() ).append( "'))" );
-            result = checkTableForTrans( sql.toString(), businessUnit, workOrder, partNumber );
-        }
+//        DDD 4/16/2019: Commented following code as per MK we should not be checking into SN_TRANS_HIST. Also this was reported as failure
+//        if ( result ) {
+//            sql.setLength( 0 );
+//
+//            sql.append( "SELECT SERIALNUM FROM SN_TRANS_HIST " );
+//            sql.append( " WHERE (SERIALNUM in (" ).append( serialStr ).append( "))" );
+//            sql.append( " and (BUSINESS_UNIT = :businessUnit) and (R_STATUS = 'A')" );
+//            sql.append( " and (PART_NUMBER = :partNumber) and (WORK_ORDER = :workOrder)" );
+//            sql.append( " and (operation not in ('" ).append( snSetup.getDfltLabelOpCode() ).append( "','" ).append( snSetup.getDfltReAsgnOpcde() ).append( "','" ).append( snSetup.getDfltUnAsgnOpcde() ).append( "'))" );
+//            result = checkTableForTrans( sql.toString(), businessUnit, workOrder, partNumber );
+//        }
 
         if ( !result ) {
             response.setMessageType( EnumTypes.MESSAGE_TYPE.ERROR );

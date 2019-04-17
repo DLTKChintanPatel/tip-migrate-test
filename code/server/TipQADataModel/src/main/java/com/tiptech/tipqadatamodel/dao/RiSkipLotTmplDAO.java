@@ -1,4 +1,4 @@
-// LINT_TAG 99DCE267D0605D159133DB77414EC1D4238FCD1BA0D13D693B3425422551FB12
+// LINT_TAG 44666E04DEC753ECD54451C5BE98DFD38A883E1784077A6478D4175EA3FA0ABC
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -7,13 +7,18 @@
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.RiSkipLotTmpl;
+import com.tiptech.tipqadatamodel.dto.RiSkipLotTmplListRequestDTO;
+import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
 import java.util.ArrayList;
+import static java.util.Collections.list;
 import java.util.List;
+import static java.util.Objects.isNull;
 import javax.persistence.criteria.CriteriaBuilder;
 import javax.persistence.criteria.CriteriaQuery;
 import javax.persistence.criteria.Predicate;
 import javax.persistence.criteria.Root;
 import org.hibernate.Session;
+import static org.hibernate.annotations.common.util.StringHelper.root;
 import org.springframework.stereotype.Repository;
 
 /**
@@ -44,4 +49,44 @@ public class RiSkipLotTmplDAO {
         return list.get(0);
     }
     
+    public List<RiSkipLotTmpl> getRiSkipLotTmplList(Session session, RiSkipLotTmplListRequestDTO req, List<String> businessUnits) {
+        CriteriaBuilder builder = session.getCriteriaBuilder();
+        CriteriaQuery<RiSkipLotTmpl> criteria = builder.createQuery(RiSkipLotTmpl.class);
+        Root<RiSkipLotTmpl> root = criteria.from(RiSkipLotTmpl.class);
+
+        final List<Predicate> predicates = new ArrayList<>(2);
+
+        predicates.add(builder.in(root.get("businessUnit")).value(businessUnits));
+        if(!isNullorEmpty(req.getPartGroup())) {
+            if(req.getPartGroup().contains("%") || req.getPartGroup().contains("_")) {
+                predicates.add(builder.like(root.get("partGroup"), req.getPartGroup()));
+            } else {
+                predicates.add(builder.equal(root.get("partGroup"), req.getPartGroup()));
+            }
+        }
+        if(!isNull(req.getSkipFrequency())) {
+            predicates.add(builder.equal(root.get("skipFrequency"), req.getSkipFrequency()));
+        }
+        if(!isNull(req.getOverrideDays())) {
+            predicates.add(builder.equal(root.get("overrideDays"), req.getOverrideDays()));
+        }
+        if(!isNull(req.getQualLotsReq())) {
+            predicates.add(builder.equal(root.get("qualLotsReq"), req.getQualLotsReq()));
+        }
+        if(!isNull(req.getRStatus())) {
+            predicates.add(builder.equal(root.get("RStatus"), req.getRStatus()));
+        }
+     
+        criteria.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
+        
+        return session.createQuery(criteria).getResultList();
+    }
+    
+    public void updateSaveRiSkipLotTmpl(Session session, RiSkipLotTmpl template, boolean isNew) {
+        if(isNew) {
+            session.save(template);
+        } else {
+            session.update(template);
+        }
+    }
 }

@@ -661,10 +661,10 @@ public class BusinessUnitHelperDAO {
             query.setParameter("CHECK_PART_REV","F");
             query.setParameter("DFLT_UN_ASGN_OPCDE","UNASSIGN");
             query.setParameter("USE_SN_FROM_RI","T");
-            query.setParameter("LOCK_PART_REV","F");
+            query.setParameter("LOCK_PART_REV","T");
             query.setParameter("REV_FROM_BOM_RECV","R");
             query.setParameter("BUSINESS_UNIT",businessUnit);
-            query.setParameter("LOCK_UL_CONFG_CMNT","F");
+            query.setParameter("LOCK_UL_CONFG_CMNT","T");
             query.setParameter("SUBST_PART_REV","N/A");
             query.setParameter("USING_SPEC_INSTRUCTIONS","T");
             query.setParameter("INVOKE_TRACE_CONTROL","P");
@@ -696,14 +696,14 @@ public class BusinessUnitHelperDAO {
             query.setParameter("LOWER_WORK_ORDER_VALIDATE","O");
             query.setParameter("DEFAULT_ALLOW_REV_DIFF_VALUE","F");
             query.setParameter("SUBST_WORK_ORDER","N/A");
-            query.setParameter("MOVE_OPCODE_AFTER_PART","T");
+            query.setParameter("MOVE_OPCODE_AFTER_PART","F");
             query.setParameter("UPDATE_OPCODE_IN_CONFIG_CHAIN","T");
             query.setParameter("FILTER_OPCODE_FIND_FORM","F");
             query.setParameter("UPDATE_CONFIG_FROM_BOM","D");
             query.setParameter("AUTO_CREATE_CONFIGURATION","T");
             query.setParameter("ALLOW_PHANTOM_SN_ASSIGN","F");
             query.setParameter("DEFAULT_OPCODE_CONFIG","ASBLT");
-            query.setParameter("ACTIVATE_REV_DIFF_CHECK","T");
+            query.setParameter("ACTIVATE_REV_DIFF_CHECK","F");
             query.setParameter("IGNORE_TRACE_BY_UID","T");
             query.setParameter("VALIDATE_LOWER_LEVEL_COMPLETE","P");
             query.setParameter("ENABLE_LOWER_QA_CONFIRM","F");
@@ -740,6 +740,11 @@ public class BusinessUnitHelperDAO {
             query.setParameter("TURN_OFF_PART_REV_SPEC_INST","T");
             query.setParameter("SUBST_PART_REV_SPEC_INST","N/A");
             query.executeUpdate();
+            
+            StringBuilder sb2 = new StringBuilder(2000);
+            sb2.append(" INSERT INTO SN_SETUP_EXT SELECT SN_SETUP_PK, 'F','F','F','F','F','F','F' FROM SN_SETUP ");
+            SQLQuery query2 = session.createSQLQuery(sb2.toString());
+            query2.executeUpdate();
         }
     }
     
