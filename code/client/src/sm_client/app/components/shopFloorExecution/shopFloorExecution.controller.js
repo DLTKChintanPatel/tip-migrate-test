@@ -1,4 +1,4 @@
-// LINT_TAG EA2FCD31F62DCCCABCF4D4E3FCE797F11CB5660F20651D5A4B165C9C16DA169B
+// LINT_TAG D8C01D8A9B7BA6D6D74B99EAEC9B6E7CA863CA00F7B6B994FE4E3FB03DB063C2
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -1011,6 +1011,16 @@ class ShopFloorExecutionController extends ComponentController {
                 } else {
                     self.sfeViewOnly = self.hasViewOnlyAccess();
                     self.domain.sfeViewOnly = self.sfeViewOnly;
+                }
+            }
+            let currentName = self.$state.current.name;
+            if(!currentName.includes('sfelist') && !currentName.includes('sfeoperations')) {
+                if (selectedRow.launchExternalType == 'I') {
+                    self.$state.go('app.shopfloorexecution.sfeipinspect.sfeipinspectlist');
+                } else if (selectedRow.launchExternalType == 'N') {
+                    self.$state.go('app.shopfloorexecution.sfenonconformance.sfenclist');
+                } else if (selectedRow.launchExternalType == 'S') {
+                    self.$state.go('app.shopfloorexecution.sfetestinspect.sfetestinspectlist');
                 }
             }
         });
