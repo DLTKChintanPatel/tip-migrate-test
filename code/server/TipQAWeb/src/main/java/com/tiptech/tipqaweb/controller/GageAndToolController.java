@@ -43,6 +43,10 @@ import com.tiptech.tipqadatamodel.aspect.Loggable;
 import com.tiptech.tipqadatamodel.dto.GageRRAnalysisQueryResonseDTO;
 import com.tiptech.tipqadatamodel.dto.GtProcCalibResultsResponseDTO;
 import com.tiptech.tipqadatamodel.dto.GtProcessResponseDTO;
+import com.tiptech.tipqadatamodel.dto.GtResultToolUsageRequestDTO;
+import com.tiptech.tipqadatamodel.dto.GtResultToolUsageResponseDTO;
+import com.tiptech.tipqadatamodel.dto.GtToolUsageDTO;
+import com.tiptech.tipqadatamodel.dto.GtToolUsageSaveResponseDTO;
 import com.tiptech.tipqaservices.dto.GageRRAnalysisQueryRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GtToolUseRequestDTO;
 import com.tiptech.tipqadatamodel.dto.StandardToolUsedHistoryResponseDTO;
@@ -519,5 +523,37 @@ public class GageAndToolController {
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }
         return response;
+    }
+    
+    @RequestMapping(value = "gt/getGtResultToolUsage", method = RequestMethod.PUT)
+    public GtResultToolUsageResponseDTO getGtResultToolUsage(@RequestBody GtResultToolUsageRequestDTO request){
+        GtResultToolUsageResponseDTO response = null;
+        try {
+            if (request != null && request.validate()) {
+                response = gageAndToolService.getGtResultToolUsage(request);
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new GtResultToolUsageResponseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "/GTInspection/saveTool", method = RequestMethod.PUT)
+    public GtToolUsageSaveResponseDTO ipSaveTool(@RequestBody GtToolUsageDTO req) {
+        GtToolUsageSaveResponseDTO resp = null;
+        try {
+            if (req != null && req.validate()) {
+                resp = gageAndToolService.saveTool(req);
+            }
+        } catch (Throwable th) {
+            logger.error(th.getMessage(), th);
+            resp = new GtToolUsageSaveResponseDTO();
+            resp.setMessage(th.getMessage());
+            resp.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return resp;
     }
 }

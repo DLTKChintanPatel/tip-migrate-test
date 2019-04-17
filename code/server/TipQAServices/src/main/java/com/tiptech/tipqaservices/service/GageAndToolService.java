@@ -72,7 +72,11 @@ import com.tiptech.tipqadatamodel.dto.GtMasterRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GtProcCalibResultsResponseDTO;
 import com.tiptech.tipqadatamodel.dto.GtProcessInitDTO;
 import com.tiptech.tipqadatamodel.dto.GtProcessResponseDTO;
+import com.tiptech.tipqadatamodel.dto.GtResultToolUsageRequestDTO;
+import com.tiptech.tipqadatamodel.dto.GtResultToolUsageResponseDTO;
 import com.tiptech.tipqadatamodel.dto.GtRrDetailsResultsDTO;
+import com.tiptech.tipqadatamodel.dto.GtToolUsageDTO;
+import com.tiptech.tipqadatamodel.dto.GtToolUsageSaveResponseDTO;
 import com.tiptech.tipqadatamodel.dto.GtToolUseRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GtTransRecordDTO;
 import com.tiptech.tipqadatamodel.dto.GtTransactionInFromCustomerDTO;
@@ -2623,4 +2627,27 @@ public class GageAndToolService {
         List<GtCriteriaDTO> cleanList = new ArrayList( criteriaMap.values() );
         return cleanList;
     }
+    
+    public GtResultToolUsageResponseDTO getGtResultToolUsage(GtResultToolUsageRequestDTO req) {
+        GtResultToolUsageResponseDTO response = new GtResultToolUsageResponseDTO();
+        List<String> buList = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
+        List<GtResultToolUsage>  toolUsageList = gtResultToolUsageDAO.getGtResultToolUsageList(req.getGtsn(), buList);
+        response.setGtResultToolUsageList(toolUsageList);
+        return response;
+    }
+    
+    public GtToolUsageSaveResponseDTO saveTool(GtToolUsageDTO req) throws Exception{
+        GtToolUsageSaveResponseDTO resp = new GtToolUsageSaveResponseDTO();
+        GtResultToolUsage gtResultToolUsage = new GtResultToolUsage();
+        
+        BeanUtils.copyProperties(gtResultToolUsage, req);        
+        gtResultToolUsage.setReasonModified("I");
+        gtResultToolUsage.setRevision(1L);
+        gtResultToolUsage.setDateUsed(dateUtils.getCurrentDBDate());
+        gtResultToolUsage = gtResultToolUsageDAO.saveTool(gtResultToolUsage);        
+        BeanUtils.copyProperties(req, gtResultToolUsage);   //merge back modified values.     
+        resp.setGtToolUsage(req); //return new values to caller. 
+        return resp;
+    }
+    
 }
