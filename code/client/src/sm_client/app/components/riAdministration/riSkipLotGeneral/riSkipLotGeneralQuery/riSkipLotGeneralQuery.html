@@ -1,0 +1,42 @@
+<div id="reporting" class="white-bk" style="padding:20px">
+    <div class="row">
+        <div class="col-sm-6">
+            <div class="row equal-margin">
+                <div class="col-md-6 col-sm-12">
+                    <label>{{vm.vari[0].PART_GROUP}}</label>
+                    <div class="input-group add-on" style="width: 100%;">
+                        <input id="clauseCode" type="text" class="form-control" maxlength="20" ng-model="vm.domain.query.partGroup"
+                            capitalize="true" /><span ng-click="vm.openPartGroupFindForm()" style="pointer-events: auto;cursor:pointer;" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                    </div>
+                </div>
+            </div>
+            <div class="row equal-margin">
+                <div class="col-md-6 col-sm-12">
+                    <label>{{vm.vari[0].SKIP_FREQUENCY}}</label>
+                    <input type="number" min="0" step="1" class="form-control" ng-model="vm.domain.query.skipFrequency"/>
+                </div>
+            </div>
+            <div class="row equal-margin">
+                <div class="col-md-6 col-sm-12">
+                    <label>{{vm.vari[0].OVERRIDE_DAYS}}</label>
+                    <input type="number" min="0" step="1" class="form-control" ng-model="vm.domain.query.overrideDays"/>
+                </div>
+            </div>
+            <div class="row equal-margin">
+                <div class="col-md-6 col-sm-12">
+                    <label>{{vm.vari[0].QUALIFYING_LOTS_REQUESTED}}</label>
+                    <input type="number" min="0" step="1" class="form-control" ng-model="vm.domain.query.qualLotsReq"/>
+                </div>
+            </div>
+        </div>
+        <div class="col-sm-6">
+            <div class="pull-right">
+                <button class="btn btn-md btn-primary" ng-click="vm.clearQuery()">{{vm.vari[0].CLEAR}}</button>
+                <button class="btn btn-md btn-primary" ng-click="vm.query()">{{vm.vari[0].OK}}</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- PartGroup Find Form -->
+<tippartgroupfindform lang='vm.vari[0]' pagescope='vm'></tippartgroupfindform>

@@ -1,4 +1,4 @@
-// LINT_TAG 46B58D7BD8F78A535F8E01EFF9DA877CC003D0BCDA73E1F2562FB53A89A5372E
+// LINT_TAG CE4DEF2C8A2F786AC8F855E3EFC033A683E59F5A7BDE79EB37DFBB3B37953941
 // import '../../styles/devExTheme.css!';
 import angular from 'angular';
 import './nonconformance/nonconformance';
@@ -112,6 +112,7 @@ import riPriorityByPartNumber from './receivingInspection/riProcess/riPriorityBy
 import riPriorityByPoLineNumber from './receivingInspection/riProcess/riPriorityByPoLineNumber/riPriorityByPoLineNumber';
 import riPriorityByProject from './receivingInspection/riProcess/riPriorityByProject/riPriorityByProject';
 import riClause from './riAdministration/riClause/riClause';
+import riSkipLotGeneral from './riAdministration/riSkipLotGeneral/riSkipLotGeneral';
 import './ipInspectAdministration/ipGlobalParams/ipGlobalParams';
 import './ipInspectAdministration/ipTypeParams/ipTypeParams';
 import './ipInspectAdministration/ipDefaultCriteria/ipDefaultCriteria';
@@ -317,6 +318,7 @@ export default angular.module('app.components', [
     //issuedToUpdate.name
     "app.serialnumassignments",
     "app.traceconfigmassdataentry",
-    "app.gagerr"
+    "app.gagerr",
+    riSkipLotGeneral.name
 ])
     .controller('ComponentController', ComponentController);

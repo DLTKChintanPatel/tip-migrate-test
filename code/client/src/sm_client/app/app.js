@@ -1,17 +1,14 @@
-// LINT_TAG 6C5F5F5CDADB23A18F483254E483742A88B578F498ED4E9DC024C2CB603D97C
+// LINT_TAG 94043620DB442A9F99D02DE2ABB75C8F027B7B05674EDCDEF6553FAA7C53BDBB
 import angular from 'angular';
 import 'angular-ui-router';
 import 'gsklee/ngStorage';
-
+import $log from 'hlog';
+import AppComponent from './app.component';
 import Common from './common/common';
 import Components from './components/components';
-import AppComponent from './app.component';
-import lodash from 'lodash';
-import $log from 'hlog';
-import Grid from './components/grid/grid';
+import tipSplitter from './components/splitter/splitter';
 import domain from './components/transfer/transfer.domain';
-import OperationFindForm from './components/common/operationFindForm/operationFindForm';
-import tipSplitter from './components/splitter/splitter'
+
 
 function ConfigureHttpProvider ( $httpProvider ) {
     $log.info( 'Configuring httpProvider' );

@@ -85,6 +85,14 @@
                 </div>
                 <div class="row margin-btn-rows">
                     <div class="col-md-10 col-sm-6 col-xs-6 ">
+                        <label style="float:right">{{ vm.vari[0].LOCK_OP_CODE_ON_FAIL_CHAIN}}</label>
+                    </div>
+                    <div class="col-md-2 col-sm-6 col-xs-6 ">
+                        <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'"  ng-change="vm.dataChanged()" ng-disabled="!vm.domain.setScreenAccess()" ng-model="vm.domain.selectedListRow.lockOpcodeOnFailChain"/>
+                    </div>
+                </div>
+                <div class="row margin-btn-rows">
+                    <div class="col-md-10 col-sm-6 col-xs-6 ">
                         <label style="float:right">{{ vm.vari[0].SHOW_ITEM_MASTER_PART_REVISION}}</label>
                     </div>
                     <div class="col-md-2 col-sm-6 col-xs-6 ">
@@ -163,7 +171,7 @@
                                     <label style="float:right">{{ vm.vari[0].AUTO_MARK_RETEST_REINSP_IF_A_PREVIOUS_INSPECTION_TRANSACTION_EXISTS_FOR_A_GIVEN_OPERATION_SERIAL_NUM_AND_PART_NUM}}</label>
                                 </div>
                                 <div class="col-md-2 col-sm-6 col-xs-6 ">
-                                    <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'"  ng-change="vm.dataChanged()" ng-disabled="!vm.domain.setScreenAccess()" ng-model="vm.domain.selectedListRow.setRetestReinspct"/>
+                                    <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'"  ng-change="vm.dataChanged()" ng-disabled="!vm.domain.setScreenAccess()" ng-model="vm.domain.selectedListRow.setRetstReinspct"/>
                                 </div>
                             </div>
                             <div class="row margin-btn-rows" nf-if="vm.domain.selectedListRow.setRetestReinspct == 'T'">
@@ -179,7 +187,7 @@
                                     <label style="float:right">{{ vm.vari[0].PRESENT_WARNING_MESSAGE_IF_RETEST_IS_CHECKED_FOR_A_SERIAL_NUM_PAN_COMB}}</label>
                                 </div>
                                 <div class="col-md-2 col-sm-6 col-xs-6 ">
-                                    <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'"  ng-change="vm.dataChanged()" ng-disabled="!vm.domain.setScreenAccess()" ng-model="vm.domain.selectedListRow.warnIfRetstInsp"/>
+                                    <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'"  ng-change="vm.dataChanged()" ng-disabled="!vm.domain.setScreenAccess()" ng-model="vm.domain.selectedListRow.warnIfRetestInsp"/>
                                 </div>
                             </div>
                         </fieldset>

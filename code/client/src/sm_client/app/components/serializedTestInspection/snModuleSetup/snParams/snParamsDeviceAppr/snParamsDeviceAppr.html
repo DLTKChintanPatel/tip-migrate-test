@@ -8,7 +8,8 @@
                         <label style="float:right">{{ vm.vari[0].SKILL_LEVEL_NEEDED_TO_PERFORM_DEVICE_APPROVAL}}</label>
                     </div>
                     <div class="col-md-2 col-sm-6 col-xs-6 ">
-                        <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'"  ng-change="vm.dataChanged()" ng-disabled="!vm.domain.setScreenAccess()" ng-model="vm.domain.selectedListRow.deviceApprSkillLevel"/>
+                        <!-- <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'"  ng-change="vm.dataChanged()" ng-disabled="!vm.domain.setScreenAccess()" ng-model="vm.domain.selectedListRow.deviceApprSkillLevel"/> -->
+                        <input type="text" class="form-control" ng-change="vm.dataChanged()" ng-disabled="!vm.domain.setScreenAccess()" ng-model="vm.domain.selectedListRow.deviceApprSkillLevel"><span ng-click="vm.domain.setScreenAccess() && vm.openSkillLevelFindFormModal()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                     </div>
                 </div>
                 <div class="row margin-btn-rows">
@@ -169,6 +170,7 @@
     </div>
 </div>
 
+<tipskilllevelfindform lang='vm.vari[0]' pagescope='vm'></tipskilllevelfindform>
     
 <!-- Warning Modal -->
 <div class="modal fade" id="snParamsDeviceApprWarningModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
