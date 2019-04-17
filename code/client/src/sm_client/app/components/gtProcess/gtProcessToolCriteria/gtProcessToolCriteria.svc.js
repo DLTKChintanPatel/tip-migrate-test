@@ -1,4 +1,4 @@
-// LINT_TAG 9A5A41439BD9517F4A551A65A7278F704103E22C2C42B905CAD44EE1F37AFC77
+// LINT_TAG ED90A3A3F6D38F27619F5AE6AF584238CB4D9322A3456F1A82230BBD53096292
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -206,6 +206,168 @@ class GtProcessToolCriteriaService {
             //     "cssClass":     'readonly',
             // },
         ]
+    }
+
+    getGtToolUsageColumns ( lang, $scope, $compile ) {
+        return [
+            {
+                "alignment":    "center",
+                "allowEditing": false,
+                "caption":      lang.GTSN,
+                "dataField":    'gtsn'
+            },
+            {
+                "alignment":    "center",
+                "allowEditing": false,
+                "caption":      lang.TOOL_NUMBER,
+                "dataField":    'toolNum'
+            },
+            {
+                "alignment":    "center",
+                "allowEditing": false,
+                "caption":      lang.CRITERIA_CODE,
+                "dataField":    'critCode'
+            },
+            {
+                "alignment":    "center",
+                "allowEditing": false,
+                "caption":      lang.CRITERIA_TYPE,
+                "dataField":    'critType'
+            },
+            {
+                "alignment":    "center",
+                "allowEditing": false,
+                "caption":      lang.RECORDED_BY,
+                "dataField":    'loginid'
+            },
+            {
+                "alignment":    "center",
+                "allowEditing": false,
+                "caption":      lang.DATE_RECORDED,
+                "dataField":    'dateUsed'
+            },
+            {
+                "alignment":    "center",
+                "allowEditing": false,
+                "caption":      lang.BUSINESS_UNIT,
+                "dataField":    'businessUnit'
+            }
+        ];
+    }
+
+    getGtCriteriaColumns( lang ){
+        return [
+            {
+                "alignment":    "center",
+                "dataField":    'critCode',
+                "caption":      lang.CRITERIA_CODE,
+                "allowEditing": false,
+                "cssClass":     'readonly',
+            },
+            {
+                "alignment":    "center",
+                "dataField":    'piece',
+                "caption":      lang.PIECE,
+                "allowEditing": true,
+            },
+            {
+                "alignment":    "center",
+                "dataField":    'critType',
+                "caption":      lang.CRITERIA_TYPE,
+                "allowEditing": false,
+                "cssClass":     'readonly',
+            },
+            {
+                "alignment":    "center",
+                "dataField":    'specMin',
+                "caption":      lang.MIN,
+                "allowEditing": false,
+                "cssClass":     'readonly',
+            },   
+            {
+                "alignment":    "center",
+                "dataField":    'critDesc',
+                "caption":      lang.DESCRIPTION,
+                "allowEditing": false,
+                "cssClass":     'readonly',
+            },
+            {
+                "alignment":    "center",
+                "dataField":    'measurementType',
+                "caption":      lang.AV_TYPE,
+                "allowEditing": false,
+                "cssClass":     'readonly',
+            },
+            {
+                "alignment":    "center",
+                "dataField":    'minimumNumberToolsRequired',
+                "caption":      lang.MINIMUM_DECIMAL_PRECISION,
+                "allowEditing": false,
+                "cssClass":     'readonly',
+            }  
+        ]
+    }
+
+    validateToolNumber ( toolNum, criteriaRow, toolUsage, skillsToEmpList, gageValidate ) {
+        var deferred = this.$q.defer();
+        let validation = {};
+        const dupExits = toolUsage.some( row => {
+            return ( row.toolNum === toolNum ) && ( row.critCode === criteriaRow.critCode ) && ( row.critSn === criteriaRow.critSN ) && ( row.critType === criteriaRow.critType );
+        } );
+
+        if ( dupExits ) {
+            validation.validated = false;
+            validation.message = "ERROR: The Tool, " + toolNum + ", has already been entered for this criteria " + criteriaRow.critCode + ".";
+            validation.askToContinue = false;
+            validation.toolNumDesc = "";
+            deferred.resolve( validation );
+        } else {
+            this.doToolValidation( toolNum, gageValidate ).then( result => {
+                deferred.resolve( result );
+            } );
+        }
+        return deferred.promise;
+    }
+
+    doToolValidation ( toolNum, gageValidate ) {
+        //call server to validate tool and skill.
+        return this.dataService.validateToolNumber( toolNum, gageValidate ).then( result =>{
+            return { "validated": result.data.validated, "message": result.data.message, "askToContinue": result.data.askToContinue, "toolNumDesc": result.data.toolNumDesc };
+        } );
+    }
+
+    saveToolNumEntered ( toolNum, currentCriteriaRow, gtsn, businessUnit, loginId, gtCritToolData, criteriaToolUsageData ) {
+        criteriaToolUsageData = gtCritToolData.filter( row => {
+            return ( row.critCode === currentCriteriaRow.critCode ) && ( row.critSn === currentCriteriaRow.critSN ) && ( row.critType === currentCriteriaRow.critType );
+        } );
+        //add tool to grid.
+        let newTool = {
+            "usageSn":             0,
+            "gtsn":                gtsn,
+            "toolNum":             toolNum.toolNum,
+            "toolNumDesc":         toolNum.toolNumDesc,
+            "critCode":            currentCriteriaRow.critCode,
+            "critType":            currentCriteriaRow.critType,
+            "critSn":              currentCriteriaRow.critSN,
+            "loginid":             loginId,
+            "dateUsed":            0,
+            "businessUnit":        businessUnit,
+            "revision":            1,
+            "reasonModified":      "I",
+            "gtResultToolUsagePk": 0
+        };
+        $log.info( 'New Tool entered. ', newTool );
+        //Save to database
+        return this.saveTool( newTool ).then( result => {
+            if ( result.gtToolUsage ) {
+                gtCritToolData.push( result.gtToolUsage );
+                criteriaToolUsageData.push( result.gtToolUsage );
+            }
+        } );
+    }
+
+    saveTool ( gtToolUsageRec ) {
+        return this.dataService.gtSaveTool( gtToolUsageRec ).then( result => result.data );
     }
 
     static factory(dataService) {
