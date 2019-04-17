@@ -1,4 +1,4 @@
-// LINT_TAG 29F49174AE7750F1790DA51D73154C96FCE86B25DEAA3C8291EF6B0BE7A0D1FE
+// LINT_TAG 9C5B576EB61B2E2C87FBB8C15C2375A09C36F349B923414A2825A4FAAD34C9DF
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -63,7 +63,7 @@ public class CustomerDAO {
         sql.append("    G_CUSTOMER_SITES.EMAIL_ADDRESS, \n");
         sql.append("    G_CUSTOMER_SITES.INSTITUTION \n");
         sql.append("    FROM G_CUSTOMER \n");
-        sql.append("    LEFT JOIN G_CUSTOMER_SITES ON(G_CUSTOMER.CUSTOMER_NUMBER = G_CUSTOMER_SITES.CUSTOMER_NUMBER) \n");
+        sql.append("    LEFT JOIN G_CUSTOMER_SITES ON (G_CUSTOMER.CUSTOMER_NUMBER = G_CUSTOMER_SITES.CUSTOMER_NUMBER) \n");
         sql.append("    AND (G_CUSTOMER.BUSINESS_UNIT = G_CUSTOMER_SITES.BUSINESS_UNIT) \n");
         sql.append("    WHERE  G_CUSTOMER.BUSINESS_UNIT IN (:businessUnit) AND G_CUSTOMER.R_STATUS = 'A' \n");
 
