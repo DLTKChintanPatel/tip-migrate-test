@@ -1,4 +1,4 @@
-// LINT_TAG 4E58FEF019331F271D21FFA639563F6855C6D807152A1DC4C56EE2F626C2BD6E
+// LINT_TAG F166403FC751AF5ADBF70599889966C7F556F67BE67E1BF58C53FDCE02258D88
 package com.tiptech.tipqaweb.controller;
 
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
@@ -39,7 +39,7 @@ public class ManufacturingPlanController {
         return response;
     }
     
-    @RequestMapping(value = "gd/deleteGdProgramToLogin", method = RequestMethod.PUT)
+    @RequestMapping(value = "gd/saveUpdateGdProgramToLogin", method = RequestMethod.PUT)
     public BaseDTO saveUpdateGdProgramToLogin(@RequestBody SaveUpdateGdProgramToLoginRequestDTO request) {
         BaseDTO response = null;
         try {
