@@ -1,4 +1,4 @@
-// LINT_TAG 6AE20CA11CD36BEB407AAD66943DF42C7CD5010AF5CAF5D0CAF5120B1664E345
+// LINT_TAG CF8D33A64A29A7F9B29B4E5A1E0977027F12962E90D2366D513493C21E77C577
 package com.tiptech.tipqadatamodel.dto;
 
 import java.math.BigDecimal;
@@ -56,7 +56,8 @@ public class ViewTransactionDTO {
     
     //Additional fields
     private boolean requalificationsAllowed;
-    
+    private Long transactionSn;
+    private String statusType;
     
     public ViewTransactionDTO() {
         
@@ -103,7 +104,8 @@ public class ViewTransactionDTO {
         i++;
         this.requalificationLimit = element[i] != null ? ((BigDecimal)element[i]).longValue() : null;
         i++;
-        
+        this.transactionSn = element[i] != null ? ((BigDecimal)element[i]).longValue() : null;i++;
+        this.statusType = (String) element[i];
         if(this.requalificationLimit != null && this.requalificationPerformed != null) {
             this.requalificationsAllowed = (this.requalificationLimit - this.requalificationPerformed) > 0;
         }

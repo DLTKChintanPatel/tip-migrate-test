@@ -334,16 +334,17 @@ public class TCMInventoryMasterService {
                 .add("AND")
                 .add("TCM_INV_STAT.BUSINESS_UNIT = TCM_INVENTORY.BUSINESS_UNIT)");
 
-        sql.add("WHERE TCM_TRANSACTION.TCM_TRANSACTION_PK = :transactionId").add("AND")
-                .add("TCM_INVENTORY.R_STATUS = :rStatus").add("AND")
-                .add("TCM_TRANSACTION.BUSINESS_UNIT IN (:businessUnits)");
+        sql.add("WHERE TCM_TRANSACTION.TCM_TRANSACTION_PK = :transactionId");
+//                .add("AND")
+//                .add("TCM_INVENTORY.R_STATUS = :rStatus").add("AND")
+//                .add("TCM_TRANSACTION.BUSINESS_UNIT IN (:businessUnits)");
 
         Session session = factory.openSession();
         NativeQuery query = session.createNativeQuery(sql.toString());
 
         query.setParameter("transactionId", transactionId);
-        query.setParameter("rStatus", String.valueOf(active ? 'A' : 'I'));
-        query.setParameterList("businessUnits", businessUnitService.getBusinessUnitList(userInfo.getBusinessUnit()));
+//        query.setParameter("rStatus", String.valueOf(active ? "A" : "I"));
+//        query.setParameterList("businessUnits", businessUnitService.getBusinessUnitList(userInfo.getBusinessUnit()));
 
         Object[] rawQResult = (Object[]) query.getSingleResult();
         return new MaterialInfoResponseDTO(rawQResult);

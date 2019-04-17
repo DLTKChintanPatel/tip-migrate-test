@@ -1,4 +1,4 @@
-// LINT_TAG 6CD3105485CD019293F737CA581190949EBA8702CE3628E499BBF50E62C75AE9
+// LINT_TAG 7EE8381E90337516BF811FCB6E169473C8250BD62624CAC1A2E65180CBFFDE8D
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1260,7 +1260,8 @@ public class ReceivingDAO extends BaseDAO {
         sql.append("  RI_PO_LINE_ITEM.CONTRACT_HEADER, \n");
         sql.append("  RI_PO_LINE_ITEM.CONTRACT_LINE_ITEM, \n");      // 85
         sql.append("  RI_PO_LINE_ITEM.PRIORITY_RATING, \n");
-        sql.append("  G_VENDOR.V_NAME");    // 87
+        sql.append("  G_VENDOR.V_NAME, \n");    // 87
+        sql.append("  RI_RECORD.SHELF_LIFE_EXPIRE");
         // handle selection additions here
         for(SelectDTO s : selects) {
             sql.append(", \n");
@@ -1503,10 +1504,13 @@ public class ReceivingDAO extends BaseDAO {
             }
             dto.setPriorityRating((String)item[86]);
             dto.setVname((String)item[87]);
+            if(item[88] != null) {
+                dto.setShelfLifeExpire((Date)item[88]);
+            }
             // additional fields?
             List<CustomDataDTO> addFields = new ArrayList<>();
             if(selects.size() > 0) {
-                int i = 87;
+                int i = 88;
                 for(SelectDTO s : selects) {
                     i++;
                     CustomDataDTO data = new CustomDataDTO();

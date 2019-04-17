@@ -1,9 +1,9 @@
+// LINT_TAG 6610B1EC12231145D279172C25D17A2F5217E59C3BD669B177D58F639A3B0120
 package com.tiptech.tipqadatamodel.dto;
 
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.tiptech.tipqadatamodel.util.UnixDateDeserializer;
-import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
@@ -59,7 +59,7 @@ class Child {
     @JsonProperty
     @JsonDeserialize(using = UnixDateDeserializer.class)
     private Date shelfExpiresAt;
-    @JsonProperty(value = "roomExpiresAt")
+    @JsonProperty
     private long remainingRoomMinutes;
     @JsonProperty
     private String preReleaseNumber;
@@ -67,6 +67,13 @@ class Child {
     private String author;
     @JsonProperty
     private String oven;
+    @JsonProperty
+    @JsonDeserialize(using = UnixDateDeserializer.class)
+    private Date roomExpire;
+    @JsonProperty
+    private Date transactionOut;
+    @JsonProperty
+    private Date roomExpiresAt;
 
     Child(MaterialInfoQueryResultDTO dto) {
         setWorkOrder(dto.getWorkOrder());
@@ -79,6 +86,7 @@ class Child {
         setPreReleaseNumber(dto.getPreReleaseNumber());
         setAuthor(dto.getAuthor());
         setOven(dto.getOven());
+        setRoomExpiresAt(new Date(dto.getRemainingRoomMinutes()*60*1000 + dto.getTransactionOut().getTime()));
     }
 }
 

@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE hibernate-mapping PUBLIC "-//Hibernate/Hibernate Mapping DTD 3.0//EN" "http://www.hibernate.org/dtd/hibernate-mapping-3.0.dtd">
+<!-- Generated Mar 28, 2019 6:13:00 PM -->
+<hibernate-mapping>
+    <class name="com.tiptech.tipqadatamodel.domain.ConditionalFormatEmailRecipient" optimistic-lock="version" table="CONDITIONAL_FORMAT_EMAIL_RECIPIENT">
+        <comment></comment>
+        <id name="conditionalFormatEmailRecipientPk" type="long">
+            <column name="CONDITIONAL_FORMAT_EMAIL_RECIPIENT_PK" precision="10" scale="0"/>
+            <generator class="identity" />
+        </id>
+        <property name="ownerId" type="string">
+  <column name="OWNER_ID" length="8" not-null="true"/>
+</property>
+<property name="formatName" type="string">
+  <column name="FORMAT_NAME" length="255" not-null="true"/>
+</property>
+<property name="moduleType" type="string">
+  <column name="MODULE_TYPE" length="20" not-null="true"/>
+</property>
+<property name="loginId" type="string">
+  <column name="LOGIN_ID" length="8" not-null="true"/>
+</property>
+<property name="revisedBy" type="string">
+  <column name="REVISED_BY" length="8" not-null="true"/>
+</property>
+<property name="dateRevised" type="timestamp">
+  <column name="DATE_REVISED" length="8" not-null="true"/>
+</property>
+
+    </class>
+</hibernate-mapping>
+

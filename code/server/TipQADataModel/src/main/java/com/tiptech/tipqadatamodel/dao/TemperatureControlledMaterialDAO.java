@@ -1,4 +1,4 @@
-// LINT_TAG B71418340962961614476BEABBC9A3D5646778B2C4998ABA61EC830A0E69A29B
+// LINT_TAG E89C8C154C9E13DA9698D62D52EED325EDE8D1FBB18F5571BF1F91BB22A0F150
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.ImSetup;
@@ -327,10 +327,10 @@ public class TemperatureControlledMaterialDAO extends BaseDAO {
             response.setCurrentDate(dateUtils.getCurrentDBDate());
             response.setExpirationTime(response.getRoomTemperatureExpirationDate());
             String concatenatedSupplierSiteCode = response.getSupplier();
-            if(!StringHelper.isNullorEmpty(response.getSiteCode())) {
+            if(!StringHelper.isNullorEmpty(response.getSiteCode()) && !("N/A".equals(response.getSiteCode()))) {
                 concatenatedSupplierSiteCode = concatenatedSupplierSiteCode.concat(" - ".concat(response.getSiteCode()));
-                response.setConcatenatedSupplierSiteCode(concatenatedSupplierSiteCode);
             }
+            response.setConcatenatedSupplierSiteCode(concatenatedSupplierSiteCode);
         }
         return response;
     }
