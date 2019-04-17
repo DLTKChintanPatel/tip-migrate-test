@@ -1,4 +1,4 @@
-// LINT_TAG 126FE5B291A189BEB81F301502F4EA851F547382870D43EDB4916AE5975A44B1
+// LINT_TAG C0C36A688FF1CB0EAF6F0F276232CE8407B34C217E9424AB41B871F93A4154D2
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -57,7 +57,7 @@ class OperationFindFormController extends ComponentController {
     findOperation () {
         $log.info( "findOperation" );
         try{
-            $('#findOperationQueryResultTab').trigger('click');
+            angular.element('#findOperationQueryResultTab').trigger('click');
         }catch(e){console.log(e)}
        
         this.operationListGridData = [];
@@ -239,7 +239,7 @@ export function openOperationFindForm ( pageScope, params,  selectionModeMultipl
     // ffo.appliesTo = applyModules;
     angular.element( '#OperationFind' ).modal( 'show' );
     try{
-        $('#findOperationQueryTab').trigger('click');
+        angular.element('#findOperationQueryTab').trigger('click');
     }catch(e){console.log(e)}
 }
 
