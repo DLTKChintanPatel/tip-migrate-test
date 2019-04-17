@@ -1,4 +1,4 @@
-// LINT_TAG 39066F148981A0D096DB9A36665D2D10C51217529FC0539B7B7B2EA309CD307D
+// LINT_TAG 37E67AC326423C8BCA5B18A92F0ED6D465B661F03486257BA55683B9CF1C4441
 package com.tiptech.tipqadatamodel.dto;
 
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
@@ -33,14 +33,14 @@ public class GdProgramToLoginDTO {
      
      public GdProgramToLoginDTO(Object[] element) {
         int i = 0;
-        this.gdProgramToLoginPk = ((Number)element[i]).longValue();
-        this.programCode = (String)element[i];
-        this.loginid = (String)element[i];
-        this.dateModified = (Date)element[i];
-        this.whoModified = (String)element[i];
-        this.businessUnit = (String)element[i];
-        this.origBusinessUnit = (String)element[i];
-        this.firstname = (String)element[i];
+        this.gdProgramToLoginPk = ((Number)element[i++]).longValue();
+        this.programCode = (String)element[i++];
+        this.loginid = (String)element[i++];
+        this.businessUnit = (String)element[i++];
+        this.origBusinessUnit = (String)element[i++];
+        this.whoModified = (String)element[i++];
+        this.dateModified = (Date)element[i++];
+        this.firstname = (String)element[i++];
         this.lastname = (String)element[i];
      }
 }
