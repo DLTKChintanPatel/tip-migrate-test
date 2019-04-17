@@ -1515,6 +1515,7 @@ class ShopFloorExecutionController extends ComponentController {
             {
                 "alignment": 'center',
                 "dataField": 'clockInOutTime',
+                "dataType": 'datetime',
                 "caption": lang.CLOCK_IN_OUT
             },
             {

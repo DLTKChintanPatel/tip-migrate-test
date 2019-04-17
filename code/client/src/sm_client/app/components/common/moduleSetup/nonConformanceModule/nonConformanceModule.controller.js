@@ -1,4 +1,4 @@
-// LINT_TAG E474D3071B3D629AA65B8F8F7927E9DE2D9F3157D2A4ED4F276DB4C1D9FE365C
+// LINT_TAG 78A6A7A30F3D0520942D694622F9B1ED6FCA67422B5734261CFD0DDD06D675BA
 'use strict';
 var parentScope = {};
 var currentScope = {};
@@ -152,6 +152,18 @@ class NonConformanceModuleController {
                 self.nonConformance = data.ncPwadmin;
             }
         });
+    }
+
+    allowSubscribeAllLoginUpdated() {
+        if(this.vm && this.vm.nonConformance) {
+            this.vm.nonConformance.allowSubscribeOwnLogin = this.vm.nonConformance.allowSubscribeAllLogin ? false : this.vm.nonConformance.allowSubscribeOwnLogin;
+        }
+    }
+
+    allowSubscribeOwnLoginUpdated() {
+        if(this.vm && this.vm.nonConformance) {
+            this.vm.nonConformance.allowSubscribeAllLogin = this.vm.nonConformance.allowSubscribeOwnLogin ? false : this.vm.nonConformance.allowSubscribeAllLogin;
+        }
     }
 
     performUpdate() {

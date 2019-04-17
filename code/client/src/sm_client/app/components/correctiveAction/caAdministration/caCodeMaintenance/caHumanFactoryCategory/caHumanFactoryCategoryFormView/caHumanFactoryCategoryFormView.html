@@ -11,7 +11,7 @@
 
             <div class="equal-margin form-group">
                 <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DESCRIPTION}}">{{vm.vari[0].DESCRIPTION}}</label>
-                <input type="text" class="form-control" ng-model="vm.segmentRecord.humanFactorCategoryDesc" maxlength="40"
+                <input type="text" class="form-control" ng-model="vm.segmentRecord.humanFactorCategoryDesc" ng-readonly="vm.screenIsViewOnly" maxlength="40"
                     ng-change="vm.dataModified();">
             </div>
             <div class="equal-margin form-group"></div>

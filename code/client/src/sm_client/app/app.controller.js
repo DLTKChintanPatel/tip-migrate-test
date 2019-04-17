@@ -1,4 +1,4 @@
-// LINT_TAG 2A06FBFB4AD7EF522F37C4BD12094F34A77EF3114054C94FB64769092B736CD5
+// LINT_TAG 4E0B2DA036030DE95E00C28A0F15220979B746702505207B091152B9E32BD615
 'use strict';
 import $log from 'hlog';
 import ComponentController from './components/components.controller';
@@ -399,7 +399,7 @@ class AppController extends ComponentController {
                     }
                 },
                 "columnAutoWidth": false,
-                "height": 200,
+                "height": 450,
                 "headerFilter": { "visible": false },
                 "wordWrapEnabled": false,
                 "onRowClick": (info) => {
@@ -2110,6 +2110,12 @@ class AppController extends ComponentController {
                                 "url": "app.projecttoprogramrelation.projecttoprogramrelationquery",
                                 "accessType": this.userData.menuAccessMap.NCfrmProjectToProgram199 ? this.userData.menuAccessMap.NCfrmProjectToProgram199.accessType : "N"
                             },
+                            {
+                                "isVisible": this.userCanViewPage('RIfrmRISkipLotTmpl70'),
+                                "name": lang.SKIP_LOT,
+                                "url": "app.riskiplotgeneral.riskiplotgeneralquery",
+                                "accessType": this.userData.menuAccessMap.RIfrmRISkipLotTmpl70 ? this.userData.menuAccessMap.RIfrmRISkipLotTmpl70.accessType : "N"
+                            }
                         ]
                     },
                     {

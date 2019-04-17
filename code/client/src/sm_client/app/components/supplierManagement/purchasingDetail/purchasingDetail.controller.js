@@ -1,4 +1,4 @@
-// LINT_TAG 6A0664A464BA0D02F2E96BC9147F094F9F1614E344F04867CB3A45CA499879BE
+// LINT_TAG FA4B7B1D93B29DDE26A9789AF65F9EE018BA3A2F1B028DCBA2C09715237D527F
 'use strict';
 import $log from 'hlog';
 import SupplierManagementController from '../supplierManagement.controller';
@@ -13,7 +13,7 @@ import {
 
 
 class PurchasingDetailController extends SupplierManagementController{
-    constructor(purchasingDetailService, dataService, suppliermanagementdomain, $state, $stateParams, $q, $scope, $timeout) {
+    constructor(purchasingDetailService, dataService, suppliermanagementdomain, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService) {
         super('purchasingDetail', dataService, suppliermanagementdomain, $state, $stateParams, $q, $scope, $timeout);
         this.domain = suppliermanagementdomain;        
         this.dataService = dataService;   
@@ -23,6 +23,7 @@ class PurchasingDetailController extends SupplierManagementController{
         this.vari = this.dataService.returnLanguage();  
         this.pdService.vari = this.vari;
         this.$state = $state;
+        this.messageDialogBoxService = messageDialogBoxService;
         
         this.poAuditGridContainer = this.enums.PO_AUDIT_GRID_CONTAINER;
         this.poAuditGenericName = this.enums.PO_AUDIT_GENERIC_NAME;
@@ -156,30 +157,56 @@ class PurchasingDetailController extends SupplierManagementController{
 
         this.pdService.getPurchaseLineData(rowData);
     }
+
+    needToSaveOrCancel() {
+        let warningMessage = this.vari[0].SAVE_DATA_WARNING;
+        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+    }
+
     moveToFirst(){
-        this.pdService.opLineIndex = 0;
-        this.selectPOLine(this.pdService.sortedFilteredGpoLineList[this.pdService.opLineIndex]); 
+        if(!this.pdService.canSave) {
+            this.pdService.opLineIndex = 0;
+            this.selectPOLine(this.pdService.sortedFilteredGpoLineList[this.pdService.opLineIndex]);
+        } else {
+            this.needToSaveOrCancel();
+        }
     }
+
     movePrev(){
-        if (this.pdService.opLineIndex > 0){
-            this.pdService.opLineIndex--;            
+        if(!this.pdService.canSave) {
+            if (this.pdService.opLineIndex > 0){
+                this.pdService.opLineIndex--;            
+            }
+            this.selectPOLine(this.pdService.sortedFilteredGpoLineList[this.pdService.opLineIndex]);
+        } else {
+            this.needToSaveOrCancel();
         }
-        this.selectPOLine(this.pdService.sortedFilteredGpoLineList[this.pdService.opLineIndex]);                
     }
-    moveNext(){
-        if (this.pdService.opLineIndex < this.pdService.sortedFilteredGpoLineList.length-1){
-            this.pdService.opLineIndex++;            
+
+    moveNext() {
+        if (!this.pdService.canSave) {
+            if (this.pdService.opLineIndex < this.pdService.sortedFilteredGpoLineList.length - 1) {
+                this.pdService.opLineIndex++;
+            }
+            this.selectPOLine(this.pdService.sortedFilteredGpoLineList[this.pdService.opLineIndex]);
+        } else {
+            this.needToSaveOrCancel();
         }
-        this.selectPOLine(this.pdService.sortedFilteredGpoLineList[this.pdService.opLineIndex]);        
     }
+
     moveToLast(){
-        this.pdService.opLineIndex = this.pdService.sortedFilteredGpoLineList.length-1;
-        this.selectPOLine(this.pdService.sortedFilteredGpoLineList[this.pdService.opLineIndex]); 
+        if(!this.pdService.canSave) {
+            this.pdService.opLineIndex = this.pdService.sortedFilteredGpoLineList.length-1;
+            this.selectPOLine(this.pdService.sortedFilteredGpoLineList[this.pdService.opLineIndex]);
+        } else {
+            this.needToSaveOrCancel();
+        }
     }
 
     cancelPO() {
         this.pdService.canSave = false;
-        this.selectPOLine(this.pdService.origPoLine);
+        angular.merge(this.pdService.currentPOLine, this.pdService.origPoLine);
+        this.selectPOLine(this.pdService.currentPOLine);
     }
 
     savePO() {
@@ -189,6 +216,7 @@ class PurchasingDetailController extends SupplierManagementController{
         if (self.pdService.currentPOLine.routeCode !== self.pdService.newRouteCode ||
                self.pdService.TFtoBoolean(self.pdService.currentPOLine.inspRequired) !== self.pdService.newInspRequired ||
                self.pdService.currentPOLine.poLineNotes !== self.pdService.origPoLineNotes ||
+               self.pdService.TFtoBoolean(self.pdService.currentPOLine.isAttachmentRevised) ||
                self.pdService.currentPOLine.planningStatus !== self.pdService.newPlanningStatus ||
                self.pdService.AStatusToBoolean(self.pdService.currentPOLine.rStatus) !== self.pdService.activeStatusToggle) {
             var params = this.pdService.getParamBase();
@@ -229,6 +257,8 @@ class PurchasingDetailController extends SupplierManagementController{
             $log.info("purchaseNotes: " + params.purchaseNotes);
             params.purchaseNotesChanged = (self.pdService.currentPOLine.poLineNotes !== self.pdService.origPoLineNotes);
             $log.info("purchaseNotesChanged: " + params.purchaseNotesChanged);
+            params.attachmentGrp = self.pdService.currentPOLine.attachmentGrp;
+            params.isAttachmentRevised = self.pdService.currentPOLine.isAttachmentRevised;
             this.pdService.updatePD(params);
             if(params.rStatusNeedsUpdate)
             {
@@ -481,6 +511,24 @@ class PurchasingDetailController extends SupplierManagementController{
             this.vari[0]);
 
         return gridConfig;
+    }
+
+    cleanup ( eventType, event ) {
+        $log.info( "cleanup eventType =" + eventType );
+        var doLogout = true;
+        switch ( eventType ) {
+            case "stateChange":
+                super.cleanup();
+                $log.info( "goingtostate=", super.getGoingToState() );
+                if (this.pdService.canSave) {
+                    event.preventDefault();
+                    let warningMessage = this.vari[0].SAVE_DATA_WARNING;
+                    this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                }
+                doLogout = false;
+                break;
+        }
+        return doLogout;
     }
 
 }

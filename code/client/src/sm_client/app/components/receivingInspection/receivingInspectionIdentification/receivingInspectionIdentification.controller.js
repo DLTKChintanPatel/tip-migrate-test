@@ -1,4 +1,4 @@
-// LINT_TAG 3EE6A2F44D6EC92C97785EE67571C3C826B9E416AF74054D60A0FC5AE97CC90C
+// LINT_TAG 87ADEF7D6F3FD5F8B9CB4411E7BB58C4793F0393E47B963AA612E9345D63EAB2
 'use strict';
 import $log from 'hlog';
 import ReceivingInspectionController from '../receivingInspection.controller'
@@ -107,7 +107,7 @@ class ReceivingInspectionIdentificationController extends ReceivingInspectionCon
                 this.warningMessage = this.getVariMessage(data.message);
                 angular.element('#warningMessRiIdent').modal('show');
             } else {
-                data.riRecord.dateInsp = new Date(data.riRecord.dateInsp);
+                data.riRecord.dateInsp = data.riRecord.dateInsp ? new Date(data.riRecord.dateInsp) : null;
                 this.domain.riIdentRec = data;
                 this.domain.modifiedRiIdentRec = angular.copy(this.domain.riIdentRec);
                 getGridInstance(this.RIIdentDeliveryDateDetailGridContainer).refresh();
@@ -261,6 +261,8 @@ class ReceivingInspectionIdentificationController extends ReceivingInspectionCon
             if (success) {
 
                 this.domain.setRiSetup(this.riParametersDomain.currentSelectedRevision);
+                
+                // this.updateRecordsToElementsRelation();
 
                 let RIDrawerView = this.getViewWithoutDataSources(this.RIDrawerView);
                 let revisionView = this.getViewWithoutDataSources(this.revisionView);

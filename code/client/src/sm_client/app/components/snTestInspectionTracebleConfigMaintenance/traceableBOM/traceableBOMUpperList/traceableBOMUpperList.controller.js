@@ -33,7 +33,7 @@ class TraceableBOMUpperListController extends TraceableBOMController {
             paginate: false
         })
 
-        $('#ulCommentsMemo').attr('contenteditable', this.domain.newRecord);
+        // $('#ulCommentsMemo').attr('contenteditable', this.domain.newRecord);
 
         $scope.$on( 'tip:logout', () => {
             $log.info( "traceableBOMUpperList tip:logout" );

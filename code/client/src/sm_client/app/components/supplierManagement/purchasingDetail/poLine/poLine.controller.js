@@ -1,4 +1,4 @@
-// LINT_TAG 7849E668ABF551C78669AC0F94AB576799B62632F49BEEC387D21D47ED9BBDE5
+// LINT_TAG A07EB4F12462C657D9BC177BA38CA1B5851F0DD98CAF4159EF07A11F97287628
 'use strict';
 import $log from 'hlog';
 import PurchasingDetailController from '../purchasingDetail.controller';
@@ -7,12 +7,13 @@ import { getGridInstance, getToolBarConfig, initGridStateStoring } from '../../.
 import { openZoomMemoForm } from '../../../common/zoomMemoForm/zoomMemoForm.controller';
 
 class PoLineController extends PurchasingDetailController{
-    constructor(poLineService, dataService, suppliermanagementdomain, $state, $stateParams, $q, $scope, $timeout){
-        super(poLineService, dataService, suppliermanagementdomain, $state,$stateParams, $q, $scope, $timeout);
+    constructor(poLineService, dataService, suppliermanagementdomain, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService){
+        super(poLineService, dataService, suppliermanagementdomain, $state,$stateParams, $q, $scope, $timeout, messageDialogBoxService);
         this.domain = suppliermanagementdomain;
         this.dataService = dataService;
         this.poLineService = poLineService;
         this.vari = this.dataService.returnLanguage();
+        this.timeout = $timeout;
 
         this.poLineNoteAttachSettings = {};
         this.clauseNotesAttachSettings = {};
@@ -37,6 +38,14 @@ class PoLineController extends PurchasingDetailController{
         let self = this;
         $scope.$on('UPDATE_LANG',function(event,arg){
             self.vari = self.dataService.returnLanguage();
+        });
+
+        $scope.$on('PO_RECORD_CHANGED', (event, arg) => {
+            this.timeout(() => {
+                this.initAttachmentBars();
+                this.assignUILayoutDataSources(this.purchaseOrderLineNotes);
+                this.assignUILayoutDataSources(this.clauseNotes);
+            }, 0);
         });
 
         if ( ! this.poLineService.routeCodeList || this.poLineService.routeCodeList.length == 0 ) {
@@ -90,6 +99,20 @@ class PoLineController extends PurchasingDetailController{
         this.assignUILayoutDataSources(this.purchaseOrderLineNotes);
         this.assignUILayoutDataSources(this.clauseNotes);
 
+        $scope.$on('tip:logout', () => {
+            $log.info("poLine tip:logout");
+            self.removeOrAddListeners(false);
+            var doLogout = self.cleanup("tip:logout");
+            if (angular.isUndefined(doLogout)) {
+                doLogout = true;
+            }
+            if (doLogout) {
+                self.logout(true);
+            } else {
+                self.springlogout();
+            }
+        });
+
         if ( this.poLineService.userCanEdit ) {
             this.poLineService.activeNew = true;
         } else {
@@ -109,7 +132,7 @@ class PoLineController extends PurchasingDetailController{
             allowProprietary: false,
             canShowProprietary: false,
             businessUnit: "",
-            attachmentGrp: 0,
+            attachmentGrp: this.poLineService.currentPOLine.attachmentGrp,
             viewingDoc: false
         };
 
@@ -133,6 +156,7 @@ class PoLineController extends PurchasingDetailController{
     savePOLineNoteAttachments(attachmentGrp) {
         this.poLineService.currentPOLine.attachmentGrp = attachmentGrp;
         this.poLineService.currentPOLine.isAttachmentRevised = 'T';
+        this.needUpdate();
     }
 
     listGridConfig(){
@@ -244,30 +268,33 @@ class PoLineController extends PurchasingDetailController{
             var params = self.poLineService.getParamBase();
             params.riPoLineItemClausePk = pk;
             $log.info("delete params: " + params);
-            var response = self.poLineService.deleteClause(params);
-            $log.info("delete response: " + response.completed)
+            self.poLineService.deleteClause(params).then(response => {
+                if (response != null) {
+                    $log.info("delete response: " + response.completed)
 
-            // delete from model
-            var idx = dataGrid.getRowIndexByKey(keys[0]);
-            $log.info("delete RowIndex: " + idx);
-            if (self.poLineService.currentPOLine.clauses[idx].riPoLineItemClausePk === pk) {
-                self.poLineService.currentPOLine.clauses.splice(idx, 1);
-            } else {
-                // find the right index
-                for (var i = 0; i < self.poLineService.clauseList.length; i++) {
-                    if (self.poLineService.currentPOLine.clauses[i].riPoLineItemClausePk === pk) {
-                        $log.info("delete RowIndex: " + i);
-                        self.poLineService.currentPOLine.clauses.splice(i, 1);
-                        break;
+                    // delete from model
+                    var idx = dataGrid.getRowIndexByKey(keys[0]);
+                    $log.info("delete RowIndex: " + idx);
+                    if (self.poLineService.currentPOLine.clauses[idx].riPoLineItemClausePk === pk) {
+                        self.poLineService.currentPOLine.clauses.splice(idx, 1);
+                    } else {
+                        // find the right index
+                        for (var i = 0; i < self.poLineService.clauseList.length; i++) {
+                            if (self.poLineService.currentPOLine.clauses[i].riPoLineItemClausePk === pk) {
+                                $log.info("delete RowIndex: " + i);
+                                self.poLineService.currentPOLine.clauses.splice(i, 1);
+                                break;
+                            }
+                        }
                     }
-                }
-            }
-            dataGrid.repaint();
+                    dataGrid.repaint();
 
-            this.poLineService.activeNew = true;
-            this.poLineService.activeDelete = false;
-            this.poLineService.activeSave = false;
-            this.poLineService.activeCancel = false;
+                    this.poLineService.activeNew = true;
+                    this.poLineService.activeDelete = false;
+                    this.poLineService.activeSave = false;
+                    this.poLineService.activeCancel = false;
+                }
+            });
         }
 
     }
@@ -330,23 +357,26 @@ class PoLineController extends PurchasingDetailController{
         params.poLine = pol;
         params.poNumber = po;
         params.shipmentNum = 0;
-        var response = self.poLineService.createClause(params);
-        // save to model
-        dataGrid.saveEditData();
-        //
-        var cl = self.poLineService.currentPOLine.clauses;
-        for (var i = 0; i < cl.length; i++ ) {
-            var c = cl[i];
-            if ( c.clauseCode !== cc ) {
-                continue;
+        self.poLineService.createClause(params).then(response => {
+            if (response != null) {
+                // save to model
+                dataGrid.saveEditData();
+                //
+                var cl = self.poLineService.currentPOLine.clauses;
+                for (var i = 0; i < cl.length; i++) {
+                    var c = cl[i];
+                    if (c.clauseCode !== cc) {
+                        continue;
+                    }
+                    c.riPoLineItemClausePk = response.riPoLineItemClausePk;
+                    break;
+                }
+                this.poLineService.activeNew = true;
+                this.poLineService.activeDelete = false;
+                this.poLineService.activeSave = false;
+                this.poLineService.activeCancel = false;
             }
-            c.riPoLineItemClausePk = response.riPoLineItemClausePk;
-            break;
-        }
-        this.poLineService.activeNew = true;
-        this.poLineService.activeDelete = false;
-        this.poLineService.activeSave = false;
-        this.poLineService.activeCancel = false;
+        });
     }
 
     cancelClause(){

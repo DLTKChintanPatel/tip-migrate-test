@@ -100,27 +100,37 @@ class GtProcessToolCriteriaService {
                 "alignment":    "center",
                 "dataField":    'measure',
                 "caption":      lang.VARIABLE_ACTUAL,
+                "cellTemplate": function ( container, options ) {
+                    container[0].innerText = options.data.measure;
+                    if ( options.data.measurementType == "A" ) {
+                        container.addClass( 'readonly' );
+                    } else {
+                        container.css('background-color', 'yellow'); 
+                    }
+                }
             },
             {
                 "alignment":    "center",
                 "dataField":    'attribute',
                 "caption":      lang.ATTRIBUTE,
-                "allowEditing": false,
-                "cssClass":     'readonly',
+                "cellTemplate": function ( container, options ) {
+                    container[0].innerText = options.data.attribute;
+                    if ( options.data.measurementType != "A" ) {
+                        container.addClass( 'readonly' );
+                    } else {
+                        container.css('background-color', 'yellow'); 
+                    }
+                }
             },
             {
                 "alignment":    "center",
                 "dataField":    'actionCode',
                 "caption":      lang.ACTION,
-                "allowEditing": false,
-                "cssClass":     'readonly',
             },
             {
                 "alignment":    "center",
                 "dataField":    'findingCode',
                 "caption":      lang.FINDING,
-                "allowEditing": false,
-                "cssClass":     'readonly',
             },
             {
                 "alignment":    "center",
@@ -152,7 +162,7 @@ class GtProcessToolCriteriaService {
             {
                 "alignment":    "center",
                 "dataField":    'measurementReq',
-                "caption":      lang.MEASUREMENT_REQUIRED,
+                "caption":      lang.MEASUREMENT_REQUIRED_FIELD,
                 "allowEditing": false,
                 "cssClass":     'readonly',
             },

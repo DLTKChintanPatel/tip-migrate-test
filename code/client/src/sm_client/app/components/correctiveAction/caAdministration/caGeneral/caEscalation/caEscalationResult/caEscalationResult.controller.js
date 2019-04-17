@@ -98,12 +98,12 @@ class caEscalationResultController extends caEscalationController {
             this.domain.selectedEscalation.lastEscLoginid = this.lastEscLoginid;
             this.domain.selectedEscalation.nextEscDate =  this.dateToFrmtDate(this.nextEscDate);
             let params = {
-                nonconform:  this.domain.selectedEscalation,
-                ncType: this.domain.queriedData.ncType ? this.domain.queriedData.ncType: null,
-                ncnumber: this.domain.queriedData.ncnumber ? this.domain.queriedData.ncnumber: null,
+                correct:  this.domain.selectedEscalation,
+                caType: this.domain.queriedData.caType ? this.domain.queriedData.caType: null,
+                canumber: this.domain.queriedData.canumber ? this.domain.queriedData.canumber: null,
                 nextEscDate: this.nextEscDate ? this.dateToFrmtDate(this.nextEscDate) : null,
                 businessUnit: this.userData.businessUnit,
-                selectedNcStatus: this.domain.queriedData.selectedStatus
+                selectedNcStatus: this.domain.queriedData.selectedStatus // DDD: TODO - Change name 
             }
             this.dataService.saveCaEscalationData(params)
                 .then(data => {

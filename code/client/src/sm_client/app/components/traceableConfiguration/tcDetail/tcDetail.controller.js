@@ -173,7 +173,7 @@ class TcDetailController extends TraceableConfigurationController {
         if(this.$state.current.name.includes("traceconfigmassdataentry")){
             setTimeout(function(){ 
                 self.tcdomain.accessType = self.stateParams.accessType;
-                self.tcLowerLevelGridConfig = self.getLowerLevelGridConfig( self.vari[0] );
+                self.tcLowerLevelGridConfig = self.getLowerLevelGridConfig( self.vari[0]);
                 self.selectMassDataEntry(); 
                 // self.getTcLowerLevelList();
             },2000);

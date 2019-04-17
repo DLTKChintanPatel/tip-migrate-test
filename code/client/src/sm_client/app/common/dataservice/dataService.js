@@ -5890,6 +5890,9 @@ class DataService {
     listGTMaster(params) {
         return this.doPut("gt/getGtMaster", params);
     }
+    getGTMasterRecord(params) {
+        return this.doPut("gt/getGtMasterRecord", params);
+    }
     queryGtMaster(params) {
         return this.doPut("gt/queryGtMaster", params);
     }
@@ -6360,7 +6363,7 @@ class DataService {
     }
 
     saveCaEscalationData(params) {
-        return this.doPut('ncGeneral/saveCaEscalationData', params);
+        return this.doPut('caGeneral/saveCaEscalationData', params);
     }
 
     getCaTaskPlanTemplateNameData(params) {
@@ -7114,6 +7117,9 @@ class DataService {
     getGtResultToolUsage(params){
         return this.doPut('gt/getGtResultToolUsage', params);
     }
+    getGtCalResultList(params) {
+        return this.doPut('gt/getGtCalResultList', params);
+    }
 
     getRiTransactHistList(params) {
         return this.doPut('ri/getRiTransactHistList', params);
@@ -7125,6 +7131,18 @@ class DataService {
 
     sampleMethodToSampleSizeSaveOrUpdate(params) {
         return this.doPut('cm/sampleMethodToSampleSizeSaveOrUpdate', params);
+    }
+
+    gtProcessDeleteCritRow(params) {
+        return this.doPut('gt/gtProcessDeleteCritRow', params);
+    }
+
+    getRiSkipLotTmplList(params) {
+        return this.doPut("ri/getRiSkipLotTmplList", params);
+    }
+    
+    updateSaveRiSkipLotTmpl(params) {
+        return this.doPut("ri/updateSaveRiSkipLotTmpl", params);
     }
 
     static factory($q, $http, restService) {

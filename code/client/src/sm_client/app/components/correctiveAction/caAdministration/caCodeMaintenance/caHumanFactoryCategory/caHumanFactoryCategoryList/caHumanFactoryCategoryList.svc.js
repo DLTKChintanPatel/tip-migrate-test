@@ -11,7 +11,7 @@ class caHumanFactoryCategoryListService {
             {            
                 alignment: 'center',
                 dataField: 'humanFactorCategory',
-                caption: lang.DM_CATEGORY_CODE
+                caption: lang.HUMAN_FACTORY_CATEGORY
             },
             {            
                 alignment: 'center',

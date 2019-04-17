@@ -12,6 +12,7 @@ import {
 import { openPartNumberFindForm } from '../../common/partNumberFindForm/partNumberFindForm.controller';
 import { openWorkOrderFindForm } from '../../common/workOrderFindForm/workOrderFindForm.controller';
 import { showInfoDrilldown } from '../../common/infoDrilldownForm/infoDrilldownForm.controller';
+// import { S_IFREG } from 'constants';
 
 class TraceableBOMController extends ComponentController {
 	constructor ( name, traceableBOMService, dataService, traceablebomdomain, $state, $stateParams, $q, $scope, $location, $timeout, messageDialogBoxService ) {
@@ -91,6 +92,7 @@ class TraceableBOMController extends ComponentController {
     setRecord(record){
         this.domain.currentSelectedRecord = record;
         this.Scope.$broadcast('TRACEABLE_BOM_RECORD_CHANGED');
+        this.loadTraceableConfiguration();
     }
 
     firstRecord() {
@@ -358,6 +360,9 @@ class TraceableBOMController extends ComponentController {
         this.domain.traceableBOMUpperListGridData.push(newUpperLevelRecord);
         this.domain.currentSelectedRecord = newUpperLevelRecord;
         this.domain.currentRecordIndex = this.domain.traceableBOMUpperListGridData.length - 1;
+        this.domain.traceableBOMLowerRelOriginalGridData = angular.copy(this.domain.traceableBOMLowerRelGridData);
+        this.domain.traceableBOMLowerRelGridData = [];
+        this.domain.traceableBOMLowerGridResults = [];
         this.domain.newRecord = true;
         this.dataChanged();
     }
@@ -461,6 +466,9 @@ class TraceableBOMController extends ComponentController {
     cancelChanges() {
         this.domain.clearFlags();
         this.domain.traceableBOMUpperListGridData = this.domain.traceableBOMUpperListOriginalGridData;
+        this.domain.currentSelectedRecord = angular.copy(this.domain.currentSelectedRecordOriginalData);
+        this.domain.currentRecordIndex = this.domain.currentSelectedRecord ? this.domain.traceableBOMUpperListGridData.indexOf(this.domain.currentSelectedRecord) : 0;
+        this.loadTraceableConfiguration();
     }
 
     updateMemoText() {
@@ -469,16 +477,14 @@ class TraceableBOMController extends ComponentController {
     }
 
     loadUlMemoText (element) {
-        $(element).attr('contenteditable', !this.isScreenReadOnly && 
-            this.domain.newRecord && 
-            this.domain.currentSelectedRecord);
+        $(element).attr('contenteditable', !this.isScreenReadOnly &&  this.domain.currentSelectedRecord); //this.domain.newRecord
 
         var deferred = this.$q.defer();
         // crit instruction
         let memoTextReqDto = {
             "moduleType":   "SN",
             "rStatus":      "A",
-            "mtsn":         this.domain.currentSelectedRecord.ulBomMtsn,
+            "mtsn":         this.domain.currentSelectedRecord ? this.domain.currentSelectedRecord.ulBomMtsn : 0,
             "businessUnit": this.userData.businessUnit
         };
 
@@ -565,26 +571,38 @@ class TraceableBOMController extends ComponentController {
     }
 
     loadTraceableConfiguration () {
-        const params = {
-            ulsn: this.domain.currentSelectedRecord.ulsn,
-            rev: this.domain.currentSelectedRecord.ulRev,
-            businessUnit: this.userData.businessUnit
-        };
+        if(this.domain.currentSelectedRecord && this.domain.currentSelectedRecord.ulsn ){
+            const params = {
+                ulsn: this.domain.currentSelectedRecord.ulsn,
+                rev: this.domain.currentSelectedRecord.ulRev,
+                businessUnit: this.userData.businessUnit
+            };
 
-        return this.traceableBOMService.getTraceableConfiguration(params).then(data => {
-            if (data.message) {
-                const message = this.vari[0][data.message] || data.message;
-                this.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK);
-            } else {
-                this.domain.currentTraceableBOMConfig = data;
-                Object.assign(this.domain.currentSelectedRecord, data.upperLevel);
-                this.domain.traceableBOMLowerRelGridData = data.lowerLevels;
-                this.domain.traceableBOMLowerRelOriginalGridData = angular.copy(data.lowerLevels);
-                this.domain.memoText = '';
-                this.domain.modKeyMemo = '';
-                this.loadUlMemoText('#ulCommentsMemo');
-            }
-        });
+            return this.traceableBOMService.getTraceableConfiguration(params).then(data => {
+                if (data.message) {
+                    const message = this.vari[0][data.message] || data.message;
+                    this.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK);
+                } else {
+                    this.domain.currentTraceableBOMConfig = data;
+                    Object.assign(this.domain.currentSelectedRecord, data.upperLevel);
+                    this.domain.traceableBOMLowerRelGridData = data.lowerLevels;
+                    this.domain.traceableBOMLowerRelOriginalGridData = angular.copy(data.lowerLevels);
+                    this.domain.memoText = '';
+                    this.domain.modKeyMemo = '';
+                    this.loadUlMemoText('#ulCommentsMemo');
+                }
+            });
+        }
+        // else{
+        //     this.domain.currentTraceableBOMConfig = [];
+        //     this.domain.traceableBOMUpperListGridData = [];
+        //     this.domain.traceableBOMUpperListOriginalGridData = angular.copy([]);
+        //     this.domain.traceableBOMLowerRelGridData = [];
+        //     this.domain.traceableBOMLowerRelOriginalGridData = angular.copy(this.domain.traceableBOMLowerRelGridData);
+        //     this.domain.currentSelectedRecord = null;
+        //     this.domain.currentSelectedLowerRecord = null;
+        //     this.domain.memoText =  "";
+        // }
     }
 }
 
