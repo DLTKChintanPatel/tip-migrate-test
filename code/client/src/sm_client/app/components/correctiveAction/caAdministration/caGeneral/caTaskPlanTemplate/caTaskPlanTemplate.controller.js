@@ -14,7 +14,7 @@ class CaTaskPlanTemplateController extends ComponentController {
         this.userData = this.dataService.getUser().getUserData();
         this.Scope = $scope;
         this.vari = this.dataService.returnLanguage();
-
+        this.domain.screenIsViewOnly = false;
         if ( this.userData.menuAccessMap.CAfrmCaTaskPlanTemplates160.accessType == "V" || !this.userData.menuAccessMap.CAfrmCaTaskPlanTemplates160.accessType ) {
             this.domain.screenIsViewOnly = true;
         }
@@ -22,7 +22,7 @@ class CaTaskPlanTemplateController extends ComponentController {
 
     getTemplateNameData(templateNameData, onClick) {
         let params = {
-            businessUnit: this.userData.businessUnit,
+            businessUnit: templateNameData.businessUnit,
             templateUlsn: templateNameData.templateUlsn
         }
         this.dataService.getCaTaskPlanTemplateNameData(params)

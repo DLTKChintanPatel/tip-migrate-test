@@ -1,4 +1,4 @@
-// LINT_TAG 78ECF1613C5EC2A9958693F313A4828FFE214855C8361F36B07FDCCBA493922F
+// LINT_TAG CEE6749FBBFFEB1D4A3346A573F7B65C9DC290E01CC3F97C9092D8A93EEA9167
 'use strict';
 import mdRoutingController from '../mdRouting.controller';
 import GridController from '../../../grid/grid.controller';
@@ -114,8 +114,13 @@ class mdRoutingListController extends mdRoutingController {
             },
             {
                 alignment: 'center',
+                dataField: 'routeNumber',
+                caption: lang.ROUTING_NUMBER
+            },
+            {
+                alignment: 'center',
                 dataField: 'mrpRouteRev',
-                caption: lang.MPR_REVISION
+                caption: lang.MRP_REVISION
             },
             {
                 alignment: 'center',

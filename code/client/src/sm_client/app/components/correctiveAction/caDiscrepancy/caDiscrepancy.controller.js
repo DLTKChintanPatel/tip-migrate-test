@@ -362,7 +362,7 @@ class caDiscrepancyController extends CorrectiveActionController {
                 "descriptionPropertyName":  "defectLocation",
                 "ngChangeEventName": "dataModified",
                 "isLockIconVisible":       true,
-                "isRequiredIconVisible":   true,
+                "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     true,
                 "isNullIconVisible":       true,
                 "isValidationIconVisible": true

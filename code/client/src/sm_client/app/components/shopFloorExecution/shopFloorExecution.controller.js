@@ -1,4 +1,4 @@
-// LINT_TAG D8C01D8A9B7BA6D6D74B99EAEC9B6E7CA863CA00F7B6B994FE4E3FB03DB063C2
+// LINT_TAG 99F693E553C9AA006829A9BC432312BDA447D6616038BF932F423110A22E5410
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -1057,6 +1057,7 @@ class ShopFloorExecutionController extends ComponentController {
             "workOrder": self.domain.selectedWorkOrderData.workOrder,
             "stepOrder": selectedRow.stepOrder ? selectedRow.stepOrder.toString() : "",
             "stepOrderSub": selectedRow.stepOrderSub ? selectedRow.stepOrderSub.toString() : "",
+            "stepSn" : selectedRow.stepSn
         };
         return self.shopFloorExecutionService.validateUserSkillLevelForOperation(params).then(data => {
             if (data.message) {
@@ -1215,6 +1216,7 @@ class ShopFloorExecutionController extends ComponentController {
         this.errorMessageShow = false;
         this.supervisorLoginId = "";
         this.supervisorPassword = "";
+        this.overrideComment = "";
         this.supervisorAuthenticateSuccess = false;
         this.drawRedBorder = false;
         angular.element("#skillLevelModal").modal("hide");
@@ -1250,18 +1252,35 @@ class ShopFloorExecutionController extends ComponentController {
     }
 
     performOverride() {
+        let self = this;
         if (this.overrideComments) {
-            this.domain.currentOperationInfo.isOperationEditable = true;
-            this.domain.currentOperationInfo.isOperationReadOnly = false;
-            this.domain.currentOperationInfo.hasBeenOverridden = true;
-            this.domain.currentOperationInfo.overrideComments = this.overrideComments;
-            this.domain.currentOperationInfo.overrideAttachmentGrp = this.resultsAttachSettings.attachmentGrp;
-            this.domain.userHasSkill = true;
-            this.drawRedBorder = false;
-            this.enableCompletion(this, true);
-            this.enableShopData(this, true);
-            this.enableClockOn(this, true);
-            angular.element("#supervisorOverride").modal("hide");
+            let params = {
+                modLinkFrom: "SN",
+                modLinkPk: this.domain.currentOperationInfo.woOperationStepRecord.stepSn,
+                overrideAttachmentGrp: this.resultsAttachSettings.attachmentGrp,
+                whoApproved: this.supervisorLoginId,
+                overriddenFor: this.userData.loginId,
+                businessUnit: this.userData.businessUnit,
+                comments: this.overrideComments
+            }
+            this.dataService.saveSkillOverride(params).then(data => {
+                if(data.data.message) {
+                    self.warningMessage = data.data.message;
+                    angular.element("#warningModalParent").modal("show");
+                } else {
+                    self.domain.currentOperationInfo.isOperationEditable = true;
+                    self.domain.currentOperationInfo.isOperationReadOnly = false;
+                    self.domain.currentOperationInfo.hasBeenOverridden = true;
+                    self.domain.currentOperationInfo.overrideComments = self.overrideComments;
+                    self.domain.currentOperationInfo.overrideAttachmentGrp = self.resultsAttachSettings.attachmentGrp;
+                    self.domain.userHasSkill = true;
+                    self.drawRedBorder = false;
+                    self.enableCompletion(self, true);
+                    self.enableShopData(self, true);
+                    self.enableClockOn(self, true);
+                    angular.element("#supervisorOverride").modal("hide");
+                }
+            })
         } else {
             this.drawRedBorder = true;
             angular.element("#supervisorOverride").modal("hide");
@@ -2862,6 +2881,16 @@ class ShopFloorExecutionController extends ComponentController {
 
     validateWitnessSkillLevel() {
         if (this.domain.currentOperationInfo.woOperationStepRecord.launchExternalType === 'S') {
+            let params = {
+                "operationCode": this.domain.currentOperationInfo.woOperationStepRecord.operationCode,
+                "businessUnit": this.userData.businessUnit,
+                "masterBusinessUnit": this.userData.masterBusinessUnit,
+                "loginid": this.userData.loginId,
+                "workOrder": this.domain.selectedWorkOrderData.workOrder,
+                "stepOrder": this.domain.currentOperationInfo.woOperationStepRecord.stepOrder ? this.domain.currentOperationInfo.woOperationStepRecord.stepOrder.toString() : "",
+                "stepOrderSub": this.domain.currentOperationInfo.woOperationStepRecord.stepOrderSub ? this.domain.currentOperationInfo.woOperationStepRecord.stepOrderSub.toString() : "",
+                "stepSn" : this.domain.currentOperationInfo.woOperationStepRecord.stepSn
+            };
             this.shopFloorExecutionService.validateUserSkillLevelForOperation().then(data => {
                 this.witnessSkillLevelList = [];
                 if (data.message) {

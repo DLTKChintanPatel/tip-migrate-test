@@ -1571,7 +1571,7 @@ class CaIdentificationController extends CorrectiveActionController {
                                         let CaList = this.domain.getCurrentGridResults();
                                         CaList.push(this.caRecord);
                                         this.domain.setCurrentGridResults(CaList);
-                                        this.domain.currentCaRecordIndex = (this.domain.getCurrentGridResults().length);
+                                        this.domain.currentCaRecordIndex = (this.domain.getCurrentGridResults().length - 1);
                                         this.domain.setCaRecord(this.caRecord);
                                     }
                                     this.saveCustomElementsData();
@@ -2583,8 +2583,8 @@ class CaIdentificationController extends CorrectiveActionController {
         if (this.isFromCaUIConfig) {
             return false;
         } else {
-        return !this.caLinkedDocumentModified && this.caRecord.caStatus == 'NEW' && !this.isStatusViewOnly;
-    }
+            return !this.caLinkedDocumentModified && this.caRecord.caStatus == 'NEW' && !this.isStatusViewOnly;
+        }
     }
 
     canDeleteCaLinkedDocument() {

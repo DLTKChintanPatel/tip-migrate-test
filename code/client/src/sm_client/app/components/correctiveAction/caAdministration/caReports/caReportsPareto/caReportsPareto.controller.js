@@ -55,7 +55,7 @@ class caReportsParetoController extends caReportsController {
                     this.$state.go( 'error', { "data": data.message } );
                 } else {
                     this.caTypes = data.caTypeList;
-                    this.record.caType = angular.copy(data.caTypeList);
+                    // this.record.caType = angular.copy(data.caTypeList);
                 }
             } );
     }
