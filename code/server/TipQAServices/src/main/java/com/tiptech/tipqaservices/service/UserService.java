@@ -1,4 +1,4 @@
-// LINT_TAG 178B344CA87795273967F30B8D85639D919639BEBE851EF4D1D004C57C101B0E
+// LINT_TAG 2CEC1F4711D11736A234CD59E31715C3A4715DC9374B621E0A5ADCC9A0108D4A
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -52,6 +52,8 @@ import com.tiptech.tipqaservices.enums.AccessPrivilege;
 import com.tiptech.tipqadatamodel.util.EnumTypes.APPLICATION_ID;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.aspect.Loggable;
+import com.tiptech.tipqadatamodel.dao.ShopFloorDAO;
+import com.tiptech.tipqadatamodel.domain.GSkillLevelOverride;
 import com.tiptech.tipqadatamodel.util.UserPref;
 import com.tiptech.tipqaservices.dto.GtMenuItemAccessRequestDTO;
 import com.tiptech.tipqaservices.dto.MenuItemAccessMapRespDTO;
@@ -144,6 +146,9 @@ public class UserService {
     
     @Autowired
     private GlobalProductSetupService globalProductSetupService;
+    
+    @Autowired
+    private ShopFloorDAO  shopFloorDao;
     
     private final AtomicLong loginSession = new AtomicLong(0);
     
@@ -1065,8 +1070,12 @@ public class UserService {
         hasSkill = testInspectListService.doesUserHaveSkillLevel(req);
         clockOn = sfeClockDao.getClockOnOrOffStateForOperation(req.getWorkOrder(), req.getOperationCode(), req.getStepOrder(), req.getStepOrderSub(), req.getBusinessUnit(), req.getLoginid());
         if(!hasSkill){
-            List<UserSkillLevelAccessInfo> userSkillLevelAccessInfoList = userDAO.getRequiredSkillLevelList(req.getOperationCode(), req.getBusinessUnit(), req.getLoginid());
-            response.setUserRequiredSkillLevelAccessInfo(userSkillLevelAccessInfoList);
+            List<GSkillLevelOverride> skillOverrides = shopFloorDao.getOverriddedSkill(req.getBusinessUnit(), "SN", req.getStepSn(), req.getLoginid());
+            hasSkill = !skillOverrides.isEmpty();
+            if(!hasSkill) {
+                List<UserSkillLevelAccessInfo> userSkillLevelAccessInfoList = userDAO.getRequiredSkillLevelList(req.getOperationCode(), req.getBusinessUnit(), req.getLoginid());
+                response.setUserRequiredSkillLevelAccessInfo(userSkillLevelAccessInfoList);
+            }
         }
         GOperation operationRecord = operationDAO.getOperation(req.getOperationCode(), businessUnitList);
         response.setOperationRecord(operationRecord);

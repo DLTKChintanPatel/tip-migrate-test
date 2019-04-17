@@ -1,4 +1,4 @@
-// LINT_TAG 5B33CD115744F61148C78F671A82973FA73D0DC7512A99AAA37ED1422FC9493B
+// LINT_TAG 628B88423A9F3DF81A0E1E29C617A5A21AA50BA51F0D58A9F9871F2A1BC982F0
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -9,6 +9,7 @@ package com.tiptech.tipqadatamodel.dao;
 import com.tiptech.tipqadatamodel.domain.GHostTrans;
 import com.tiptech.tipqadatamodel.domain.GHostTransDisp;
 import com.tiptech.tipqadatamodel.domain.GSerialAssign;
+import com.tiptech.tipqadatamodel.domain.GSkillLevelOverride;
 import com.tiptech.tipqadatamodel.domain.GWorkOrderOperationSteps;
 import com.tiptech.tipqadatamodel.domain.GWorkOrders;
 import com.tiptech.tipqadatamodel.domain.SfeWitnessTrans;
@@ -1121,6 +1122,17 @@ public class ShopFloorDAO extends BaseDAO {
         cr.add( Restrictions.in( "serialnum", serialNumbers ) );
         cr.add( Restrictions.eq( "workOrder", workOrder ) );
         List<SnTransCurr> snList = cr.list();
+        return snList;
+    }
+    
+    public List<GSkillLevelOverride> getOverriddedSkill( String businessUnitList, String modLinkFrom, long modLinkPk, String overriddenFor ) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria( GSkillLevelOverride.class );
+        cr.add( Restrictions.eq( "businessUnit", businessUnitList ) );
+        cr.add( Restrictions.eq( "modLinkPk", modLinkPk ) );
+        cr.add( Restrictions.eq( "modLinkFrom", modLinkFrom ) );
+        cr.add( Restrictions.eq( "overriddenFor", overriddenFor ) );
+        List<GSkillLevelOverride> snList = cr.list();
         return snList;
     }
 

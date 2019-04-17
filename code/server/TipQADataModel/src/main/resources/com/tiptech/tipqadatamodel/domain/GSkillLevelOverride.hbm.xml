@@ -20,6 +20,11 @@
               <comment>Who Approved</comment>
             </column>
         </property>
+        <property name="overriddenFor" type="string">
+            <column length="8" name="OVERRIDDEN_FOR" not-null="true">
+              <comment>For whom skill was overridden</comment>
+            </column>
+        </property>
         <property name="modLinkFrom" type="string">
             <column length="20" name="MOD_LINK_FROM" not-null="true">
               <comment>Mod Link From</comment>
