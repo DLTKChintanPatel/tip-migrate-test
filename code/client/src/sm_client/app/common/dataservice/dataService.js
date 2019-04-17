@@ -1,4 +1,4 @@
-// LINT_TAG 79420E6579ABE16ACCBEFB909E9B5D3DAC12FADE584BA18043B3CD230611A158
+// LINT_TAG B00D11CEF54E0AB5C157E1589110553F5F5D1DBDE95EFF35B8287AA1615C2FE1
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -3648,6 +3648,10 @@ class DataService {
 
     getSkillLevelValidation(params) {
         return this.doPut('skillValidation/getSkillLevelValidation', params);
+    }
+
+    saveSkillOverride(params) {
+        return this.doPut('saveSkillOverride', params);
     }
 
     supervisorAuthenticate(params) {
