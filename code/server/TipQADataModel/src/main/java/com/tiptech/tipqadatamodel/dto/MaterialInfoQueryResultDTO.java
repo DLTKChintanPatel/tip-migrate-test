@@ -29,5 +29,6 @@ public class MaterialInfoQueryResultDTO extends Child {
         setPreReleaseNumber((String) rawQueryResult[9]);
         setAuthor((String) rawQueryResult[10]);
         setOven((String) rawQueryResult[11]);
+        setTransactionOut(new Date(((Timestamp) rawQueryResult[12]).getTime()));
     }
 }

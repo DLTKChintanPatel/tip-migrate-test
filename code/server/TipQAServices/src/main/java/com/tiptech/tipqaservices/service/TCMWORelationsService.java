@@ -224,7 +224,9 @@ public class TCMWORelationsService {
                 .add("TCM_TRANSACTION.ROOM_TEMPERATURE_EXPIRATION_DATE,")
                 .add("TCM_INVENTORY.PRE_RELEASE_NUMBER,")
                 .add("IM_MATERIAL_ALLOCATION.CURE_LOGIN_ID,")
-                .add("IM_MATERIAL_ALLOCATION.OVEN_AUTOCLAVE");
+                .add("IM_MATERIAL_ALLOCATION.OVEN_AUTOCLAVE,")
+                .add("TCM_TRANSACTION.OUT_DATE");
+
 
         sql.add("FROM TCM_WO_RELATION");
 
@@ -282,6 +284,8 @@ public class TCMWORelationsService {
         result.setPartNumber(first.getParentPartNumber());
         results.forEach(result::appendChild);
 
+        
+        // jahir
         final boolean cured = results.stream().noneMatch(k -> k.getAuthor().isEmpty());
 
         if (!cured) {
