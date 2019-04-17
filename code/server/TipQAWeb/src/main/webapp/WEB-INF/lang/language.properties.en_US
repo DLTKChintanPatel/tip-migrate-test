@@ -9686,3 +9686,5 @@ ROUTING = Routing
 OPERATION_CODE = Operation Code
 SPECIFIC_INSTRUCTIONS = Specific Instructions
 DUPLICATE_PROGRAM_TO_APPROVAL_RELATION = A duplicate Program to Plan Approval Relation exist. Please re-enter
+PROGRAM_TO_PLAN_APPROVAL_RELATION = program To Plan Approval Relation
+PLAN_APPROVAL_RELATION = Plan Approval Relation
