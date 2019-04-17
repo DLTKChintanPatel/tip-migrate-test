@@ -1,4 +1,4 @@
-// LINT_TAG 74331282D770CA791A7ECE19E720ABF396685605E2E7121DCE3DC64D592FD12F
+// LINT_TAG F4956CF9D9554C675D0562D789DB03534182DCE9E6A63307C703902C42FCAAC1
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GWorkOrderOperationSteps;
@@ -1075,7 +1075,7 @@ public class WorkOrderDAO extends BaseDAO {
         sb.append("      AND SFE_PRIORITY.BUSINESS_UNIT IN ( :businessUnitList ) \n ");
         sb.append("WHERE G_WORK_ORDERS.BUSINESS_UNIT IN ( :businessUnitList ) \n ");
         
-        if(req.getWorkOrderStatus().size() > 0 ){
+        if(req.getWorkOrderStatus() != null && req.getWorkOrderStatus().size() > 0 ){
             sb.append(" AND (G_WORK_ORDERS.WORK_ORDER_STATUS IN (:workOrderStatus)) \n ");
         }
         if(!StringHelper.isNullorEmpty(req.getRStatus())){
@@ -1137,7 +1137,7 @@ public class WorkOrderDAO extends BaseDAO {
         //Add parameters in:
         query.setParameterList("businessUnitList", buList);
         //query.setParameter("businessUnit", req.getBusinessUnit());
-        if(req.getWorkOrderStatus().size() > 0){
+        if(req.getWorkOrderStatus() != null && req.getWorkOrderStatus().size() > 0){
             query.setParameterList("workOrderStatus", req.getWorkOrderStatus());
         }
         if(!StringHelper.isNullorEmpty(req.getRStatus())){

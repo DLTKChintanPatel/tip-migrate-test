@@ -1,4 +1,4 @@
-// LINT_TAG 94398FFD23143F7FC80F02F457BBD7A4553542B86E393B171DA7AFED47B61F04
+// LINT_TAG 951A02EC89E91A7543779BB96C4E1EDFE03CE2201BE8CB3094FA1BEF069E67BB
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
@@ -683,7 +683,7 @@ public class SnProcService {
                 } else {
                     if ((snTransHist.getRetestInsp() == null || snTransHist.getRetestInsp().equalsIgnoreCase("F")) 
                             && (snTransHist.getDefectnum() == null || snTransHist.getDefectnum().equals("0"))) {
-                        quantityToUpdate = quantityToUpdate.add(BigDecimal.ZERO);
+                        quantityToUpdate = quantityToUpdate.add(BigDecimal.ONE);
                     } else if ((snTransHist.getRetestInsp() != null && snTransHist.getRetestInsp().equalsIgnoreCase("T")) 
                             && (snTransHist.getDefectnum() == null || snTransHist.getDefectnum().equals("0"))) {
                         //When passing re inspection which is previously passed, don't do anything
