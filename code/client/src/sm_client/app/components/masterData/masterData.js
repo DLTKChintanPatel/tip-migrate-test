@@ -1,3 +1,4 @@
+// LINT_TAG CFA2F07825873D0F3FCA679C1B1A94B7742FDC24BEFA5EF632CACB645E99FD1C
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -16,6 +17,7 @@ import mdRouting from './mdRouting/mdRouting';
 import mdRoutingList from './mdRouting/mdRoutingList/mdRoutingList';
 
 import mdManufacturingPlan from './mdManufacturingPlan/mdManufacturingPlan';
+import mdProgramToPlanApprovalRelationModule from './General/programToPlanApprovalRelation/programToPlanApprovalRelation';
 
 import 'angular-ui-sortable';
 
@@ -27,7 +29,8 @@ let masterData = angular.module('app.masterdata', [
      mdRoutingList.name,
      workOrder.name,
      woQuery.name,
-     mdManufacturingPlan.name
+     mdManufacturingPlan.name,
+     mdProgramToPlanApprovalRelationModule.name
 ])
     .config(($stateProvider, $urlRouterProvider)=>{
         $urlRouterProvider.otherwise('/');

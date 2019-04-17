@@ -1,4 +1,4 @@
-// LINT_TAG 77D553307345E42AB7CBFF738E35F847F40F019A3CE42DAC91463644395D7582
+// LINT_TAG 7DC856991999CD82E2E3B775CBDDBE94173B6B2A6383EC0E865921F973D8D99C
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -4748,6 +4748,18 @@ class DataService {
 
     getProgramCodeList(params) {
         return this.doPut('cm/getProgramCodeList', params);
+    }
+
+    getGdProgramToLoginList(params) {
+        return this.doPut('gd/getGdProgramToLoginList', params);
+    }
+
+    saveUpdateGdProgramToLogin(params) {
+        return this.doPut('gd/saveUpdateGdProgramToLogin', params);
+    }
+
+    deleteGdProgramToLogin(params) {
+        return this.doPut('gd/deleteGdProgramToLogin', params);
     }
 
     saveUpdateProcessCode(params) {

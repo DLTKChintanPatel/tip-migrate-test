@@ -1,4 +1,4 @@
-// LINT_TAG 896AFBDBCF880FC31DAC1214FEB8CEE23D51CE5B1997680B011E1F137F38F3EF
+// LINT_TAG D9C407583DA11DA9DE7768BD7DCE7EBF4B125730C71FF6FFF0BDE477FA3055B1
 'use strict';
 
 class Enums {
@@ -351,6 +351,12 @@ class Enums {
         this.DATA_SEGMENT_HISTORY_GRID_CONTAINER = "dataSegmentAuditTrailGridContainer";
         this.DATA_SEGMENT_HISTORY_GENERIC_NAME = "dataSegmentAuditTrail";
 
+        //Program to Plan Approval Relation
+        this.PROGRAM_TO_PLAN_APPROVAL_GRID_CONTAINER = "programToPlanApprovalGridContainer";
+        this.PROGRAM_TO_PLAN_APPROVAL_GRID_GENERIC_NAME = "programToPlanApprovalGridGenericName";
+        this.LOGIN_ID_APPROVAL_GRID_CONTAINER = "loginIdApprovalRelationGridContainer";
+        this.LOGIN_ID_APPROVAL_GENERIC_NAME = "loginIdApprovalRelationGridGenericName";
+        
         //Operation to Common Relation
         this.OPERATION_TO_COMMON_LIST_GRID_CONTAINER = "operationToCommonListGridContainer";
         this.OPERATION_TO_COMMON_LIST_GENERIC_NAME = "operationToCommonList";

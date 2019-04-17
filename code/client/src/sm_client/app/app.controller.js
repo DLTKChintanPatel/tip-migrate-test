@@ -1,4 +1,4 @@
-// LINT_TAG 68890770E23C364DFD871E7FA11614014831DA8B41D5338E3E4370C0938B54B9
+// LINT_TAG 785EBF72A2B185B29F5E7FF78F71C5BA9204133B85944C417ECBD87CFBA48D71
 'use strict';
 import $log from 'hlog';
 import ComponentController from './components/components.controller';
@@ -4048,6 +4048,13 @@ class AppController extends ComponentController {
                                         "name": lang.PROJECT_TO_PROGRAM_RELATION,
                                         "url": "app.projecttoprogramrelation.projecttoprogramrelationquery",
                                         "accessType": this.userData.menuAccessMap.NCfrmProjectToProgram199 ? this.userData.menuAccessMap.NCfrmProjectToProgram199.accessType : "N"
+                                    },
+                                    {
+                                        //TODO:
+                                        "isVisible": true,
+                                        "name": lang.PROGRAM_TO_PLAN_APPROVAL_RELATION,
+                                        "url": "app.programtoplanapprovalrelation.programtoplanapprovalrelationquery",
+                                        "accessType": 'E'
                                     },
                                 ]
                             }

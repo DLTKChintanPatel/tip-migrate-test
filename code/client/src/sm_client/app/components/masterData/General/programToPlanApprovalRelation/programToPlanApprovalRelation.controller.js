@@ -1,0 +1,90 @@
+// LINT_TAG 5D339AB35C243753D5B4AE6C3E7B1CB1D2A244A9B5684BC1E4A5FBBDB592B649
+'use strict';
+import $log from 'hlog';
+import lodash from 'lodash';
+import ComponentController from '../../../components.controller';
+
+class ProgramToPlanApprovalRelationController extends ComponentController {
+    constructor(name, programToPlanApprovalRelationService, dataService, $state, programToPlanApprovalRelationDomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService) {
+        super(name, dataService, $state, $q, $scope);
+        this.domain = programToPlanApprovalRelationDomain;
+        this.programToPlanApprovalRelationService = programToPlanApprovalRelationService;
+        this.messageDialogBoxService = messageDialogBoxService;
+        this.Scope = $scope;
+        this.$stateParams = $stateParams;
+        this.$timeout = $timeout;
+        this.dataService = dataService;
+        this.userData = this.dataService.getUser().getUserData();
+        this.vari = this.dataService.returnLanguage();
+
+        if ( this.userData.menuAccessMap.NCfrmProjectToProgram199.accessType == "V" || !this.userData.menuAccessMap.NCfrmProjectToProgram199.accessType ) {
+            this.domain.screenIsViewOnly = true;
+        }
+    }
+
+    showWarningMessage(msg, decision) {
+        return this.messageDialogBoxService.show(this.getVariMessage(msg), decision);
+    }
+
+    navigateToListTab() {
+        this.$state.go('app.programtoplanapprovalrelation.programtoplanapprovalrelationlist');
+    }
+
+    navigateToPlanApprovalRelTab() {
+        this.$state.go('app.programtoplanapprovalrelation.programtoplanapprovalrelationformview');
+    }
+    
+    //navigation
+    prevRecord() {
+        let currentRecordIndex = this.domain.originalProgramCodeGridData.indexOf(this.domain.currentSelectedProgramCodeRecord);
+        if (this.domain.originalProgramCodeGridData && this.domain.originalProgramCodeGridData.length > 1 && currentRecordIndex > 0) {
+            currentRecordIndex--;
+            this.domain.currentProgramCodeRecordIndex = currentRecordIndex;
+            this.setRecord();
+        }
+    }
+
+    nextRecord() {
+        let currentRecordIndex = this.domain.originalProgramCodeGridData.indexOf(this.domain.currentSelectedProgramCodeRecord);
+        if (this.domain.originalProgramCodeGridData && this.domain.originalProgramCodeGridData.length > 1 && currentRecordIndex < this.domain.originalProgramCodeGridData.length - 1) {
+            currentRecordIndex++;
+            this.domain.currentProgramCodeRecordIndex = currentRecordIndex;
+            this.setRecord();
+        }
+    }
+
+    firstRecord() {
+        let currentRecordIndex = this.domain.originalProgramCodeGridData.indexOf(this.domain.currentSelectedProgramCodeRecord);
+        if (this.domain.originalProgramCodeGridData && this.domain.originalProgramCodeGridData.length > 1) {
+            currentRecordIndex = 0;
+            this.domain.currentProgramCodeRecordIndex = currentRecordIndex;
+            this.setRecord();
+        }
+    }
+
+    lastRecord() {
+        let currentRecordIndex = this.domain.originalProgramCodeGridData.indexOf(this.domain.currentSelectedProgramCodeRecord);
+        if (this.domain.originalProgramCodeGridData && this.domain.originalProgramCodeGridData.length > 1) {
+            currentRecordIndex = this.domain.originalProgramCodeGridData.length - 1;
+            this.domain.currentProgramCodeRecordIndex = currentRecordIndex;
+            this.setRecord();
+        }
+    }
+    
+    setRecord() {
+        this.domain.currentSelectedProgramCodeRecord = this.domain.originalProgramCodeGridData[this.domain.currentProgramCodeRecordIndex];
+        this.Scope.$broadcast('PROGRAM_CODE_RECORD_CHANGED');
+    }
+
+    allowNext() {
+        let currentRecordIndex = this.domain.originalProgramCodeGridData.indexOf(this.domain.currentSelectedProgramCodeRecord);
+        return !this.domain.relationDataEdited && this.domain.originalProgramCodeGridData.length && currentRecordIndex != -1 && currentRecordIndex != this.domain.originalProgramCodeGridData.length - 1;
+    }
+
+    allowPrev() {
+        let currentRecordIndex = this.domain.originalProgramCodeGridData.indexOf(this.domain.currentSelectedProgramCodeRecord);
+        return !this.domain.relationDataEdited && this.domain.originalProgramCodeGridData.length && currentRecordIndex != -1 && currentRecordIndex;
+    }
+
+}
+export default ProgramToPlanApprovalRelationController;
