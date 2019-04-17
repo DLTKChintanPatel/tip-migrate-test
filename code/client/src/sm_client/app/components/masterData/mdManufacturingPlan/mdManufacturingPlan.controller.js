@@ -1,15 +1,16 @@
 'use strict';
 
+import GridController from '../../grid/grid.controller';
 import masterDataController from '../masterData.controller';
 
 class MdManufacturingPlanController extends masterDataController {
-    constructor(dataService, mdmanufacturingplandomain, mdmanufacturingplanservice, $state, $stateParams, $q, $scope, $timeout) {
-        super('mdManufacturingPlan', dataService, mdmanufacturingplandomain, mdmanufacturingplanservice, $state, $stateParams, $q, $scope, $timeout);
-        this.domain = mdmanufacturingplandomain;
+    constructor(dataService, mdManufacturingPlanDomain, mdManufacturingPlanService, $state, $stateParams, $q, $scope, $timeout) {
+        super('mdManufacturingPlan', dataService, mdManufacturingPlanDomain, mdManufacturingPlanService, $state, $stateParams, $q, $scope, $timeout);
+        this.domain = mdManufacturingPlanDomain;
         this.scope = $scope;
         this.dataService = dataService;
         this.userData = this.dataService.getUser().getUserData();
-        this.service = mdmanufacturingplanservice;
+        this.service = mdManufacturingPlanService;
         this.vari = this.dataService.returnLanguage();
 
         if (!this.vari) {

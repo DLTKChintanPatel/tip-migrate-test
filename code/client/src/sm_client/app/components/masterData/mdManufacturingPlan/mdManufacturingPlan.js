@@ -8,10 +8,13 @@ import mdManufacturingPlanComponent from './mdManufacturingPlan.component';
 import mdManufacturingPlanDomain from './mdManufacturingPlan.domain';
 import mdManufacturingPlanService from './mdManufacturingPlan.svc';
 
+import mdManufacturingPlanFormView from './mdManufacturingPlanFormView/mdManufacturingPlanFormView';
+
 
 let mdManufacturingPlan = angular.module('mdManufacturingPlan', [
     'ui.router',
-    'ui.bootstrap'
+    'ui.bootstrap',
+    mdManufacturingPlanFormView.name
 ])
 .config(($stateProvider, $urlRouterProvider)=>{
     $urlRouterProvider.otherwise('/');
@@ -23,7 +26,7 @@ let mdManufacturingPlan = angular.module('mdManufacturingPlan', [
     });
 })
 .directive('mdmanufacturingplan', mdManufacturingPlanComponent)
-.factory('mdmanufacturingplandomain', mdManufacturingPlanDomain.factory)
-.factory('mdmanufacturingplanservice', mdManufacturingPlanService.factory)
+.factory('mdManufacturingPlanDomain', mdManufacturingPlanDomain.factory)
+.factory('mdManufacturingPlanService', mdManufacturingPlanService.factory)
 
 export default mdManufacturingPlan;

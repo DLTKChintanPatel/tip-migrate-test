@@ -21,6 +21,6 @@ let mdManufacturingPlanFormView = angular.module('mdManufacturingPlanFormView', 
     });
 })
 .directive('mdmanufacturingplanformview', mdManufacturingPlanFormViewComponent)
-.factory('mdmanufacturingplanformviewservice', MdManufacturingPlanFormViewService.factory)
+.factory('mdManufacturingPlanFormViewService', MdManufacturingPlanFormViewService.factory)
 
 export default mdManufacturingPlanFormView;

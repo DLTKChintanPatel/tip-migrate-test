@@ -1,0 +1,148 @@
+<div class="white-bk">
+    <div class="col-md-12">
+        <!-- Form -->
+        <div class="row">
+            <div class="grooveBorder" style="margin-top: 10px; padding: 5px;">
+                <div class="row">
+                    <div class="col-md-4">
+                        <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].PART_NUMBER}}">{{vm.vari[0].PART_NUMBER}}</label><span class="required">*</span>
+                        <input type="text" class="form-control input-sm" ng-model="vm.dataModel" ng-disabled="vm.domain.isScreenReadOnly">
+                    </div>
+                    <div class="col-md-4">
+                        <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DESCRIPTION}}">{{vm.vari[0].DESCRIPTION}}</label>
+                        <input type="text" class="form-control input-sm" ng-model="vm.dataModel" ng-disabled="vm.domain.isScreenReadOnly">
+                    </div>
+                    <div class="col-md-4">
+                        <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].PART_REVISION}}">{{vm.vari[0].PART_REVISION}}</label><span class="required">*</span>
+                        <input type="text" class="form-control input-sm" ng-model="vm.dataModel" ng-disabled="vm.domain.isScreenReadOnly">
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-4">
+                        <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].ALTERNATE}}">{{vm.vari[0].ALTERNATE}}</label>
+                        <input type="text" class="form-control input-sm" ng-model="vm.dataModel" ng-disabled="vm.domain.isScreenReadOnly">
+                    </div>
+                    <div class="col-md-4">
+                        <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].PLANNING_TYPE}}">{{vm.vari[0].PLANNING_TYPE}}</label>
+                        <select ng-model="vm.dataModel" class="form-control input-sm" ng-disabled="vm.domain.isScreenReadOnly"></select>
+                    </div>
+                    <div class="col-md-4">
+                        <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].PLANNING_APPROVAL_TYPE}}">{{vm.vari[0].PLANNING_APPROVAL_TYPE}}</label>
+                        <select ng-model="vm.dataModel" class="form-control input-sm" ng-disabled="vm.domain.isScreenReadOnly"></select>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-sm-12 col-md-4 col-lg-4 has-feedback">
+                        <label for="">{{vm.vari[0].PLANNER}}</label>
+                        <input class="form-control input-sm" ng-model="vm.dataModel">
+                        <span ng-click="" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback glyphicon glyphicon-question-sign"></span>
+                    </div>
+                    <div class="col-md-4">
+                        <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].PART_GROUP}}">{{vm.vari[0].PART_GROUP}}</label>
+                        <input type="text" class="form-control input-sm" ng-model="vm.dataModel" >
+                    </div>
+                    <div class="col-md-4">
+                        <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].PRODUCT_GROUP}}">{{vm.vari[0].PRODUCT_GROUP}}</label>
+                        <input type="text" class="form-control input-sm" ng-model="vm.dataModel" >
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-4">
+                        <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].END_USE_PART}}/{{vm.vari[0].MODEL_NUMBER}}">{{vm.vari[0].END_USE_PART}} / {{vm.vari[0].MODEL_NUMBER}}</label>
+                        <input type="text" class="form-control input-sm" ng-model="vm.dataModel" >
+                    </div>
+                    <div class="col-md-4">
+                        <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].COMMODITY_CODE}}">{{vm.vari[0].COMMODITY_CODE}}</label>
+                        <input type="text" class="form-control input-sm" ng-model="vm.dataModel" >
+                    </div>
+                    <div class="col-md-4">
+                        <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].MSDS_NUMBER}}">{{vm.vari[0].MSDS_NUMBER}}</label>
+                        <input type="text" class="form-control input-sm" ng-model="vm.dataModel" >
+                    </div>
+                </div>
+            </div>
+        </div>
+        <br>
+        <!-- Table -->
+        <div class="row">
+            <div class="row">
+                <div class="col-xs-12">
+                    <label>Summary Change Items For This Revision</label>
+                </div>
+            </div>
+            <div class="row">
+                <div class='col-xs-12'>
+                    <tipgrid 
+                    gridcontainer="vm.gridListContainer" 
+                    gridconfig="vm.gridListConfig" 
+                    results="vm.routingListGridData"
+                    stategenericname= "vm.routingListGenericName"
+                    selectedgridlayoutconfig= "vm.selectedGridLayoutConfig[vm.gridContainer]" 
+                    lang= "vm.vari[0]"
+                    securitygroups= "vm.securityGroups"
+                    savestate= "vm.saveGridConfigOkClick"
+                    deletestate= "vm.onGridConfigDeleteClick"
+                    pagescope= "vm"></tipgrid>    
+                </div>
+            </div>
+        </div>
+        <br>
+        <!-- Textarea -->
+        <div class="row">
+            <div class="row">
+                <div class="col-xs-12">
+                    <label>{{vm.vari[0].CHANGE_COMMENTS}}</label>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-sm-12">
+                    <div id="" contenteditable="true" class="form-control input-md" style="overflow:auto;resize:both;height:150px" ng-model="vm.dataModel"></div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-sm-12 col-md-12 col-lg-12">
+                    <div class="well well-sm">
+                        <attachmentbar settings="" save-parent=""></attachmentbar>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- Textarea -->
+        <div class="row">
+            <div class="row">
+                <div class="col-xs-12">
+                    <label>{{vm.vari[0].PLAN_COMMENTS}}</label>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-sm-12">
+                    <div id="" contenteditable="true" class="form-control input-md" style="overflow:auto;resize:both;height:150px" ng-model="vm.dataModel"></div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-sm-12 col-md-12 col-lg-12">
+                    <div class="well well-sm">
+                        <attachmentbar settings="" save-parent=""></attachmentbar>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <br>
+    <!-- Input Fields -->
+    <div class="row">
+        <div class="col-md-4 col-lg-4">
+            <label for="">{{vm.vari[0].DATE_REVISED}}</label>
+            <input type="date" class="form-control input-sm" ng-model="vm.dataModel" readonly>
+        </div>
+        <div class="col-md-4 col-lg-4 has-feedback">
+            <label for="">{{vm.vari[0].REVISED_BY}}</label>
+            <input class="form-control input-sm" ng-model="vm.dataModel" readonly>
+            <span ng-click="" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback glyphicon glyphicon-question-sign"></span>
+        </div>
+        <div class="col-md-4 col-lg-4">
+            <label for="">{{vm.vari[0].AUDIT_REVISION}}</label>
+            <input type="text" class="form-control input-sm" ng-model="vm.dataModel" readonly>
+        </div>
+    </div>
+</div>
