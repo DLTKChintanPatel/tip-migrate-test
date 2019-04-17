@@ -12,6 +12,7 @@ class TcManageIndentureNcController extends TcManageIndentureController {
         this.tcManageIndentureNcService = tcManageIndentureNcService; 
         this.traceableconfigurationdomain = traceableconfigurationdomain;
         this.tcNcListGridContainer = "tcNcListGridContainer";
+        this.$state = $state;
         this.tcNcListGridConfig = this.getNcListGridConfig(this.vari);
         if(this.traceableconfigurationdomain.manageIndenturedListsData){
             this.traceableConfigNcList = this.traceableconfigurationdomain.manageIndenturedListsData.ncList;
@@ -47,7 +48,9 @@ class TcManageIndentureNcController extends TcManageIndentureController {
         let params = {
             "ncsn": data.ncsn
         }
-        state.go('app.nonconformance.ncidentification', params);
+        if(data.ncsn) {
+            this.$state.go('app.shopfloorexecution.sfenonconformance.sfencidentification', params);
+        }
     }
 
     getTcNcListGridColumns(lang){
@@ -64,7 +67,7 @@ class TcManageIndentureNcController extends TcManageIndentureController {
            },
            {
                alignment: 'center',
-               dataField: 'ncNumber',
+               dataField: 'ncnumber',
                caption: lang.NC_NUMBER
            },
            {            
@@ -84,7 +87,7 @@ class TcManageIndentureNcController extends TcManageIndentureController {
            },
            {
                alignment: 'center',
-               dataField: 'ncPartNumber',
+               dataField: 'ncPn',
                caption: lang.PART_NUMBER
            },
            {
