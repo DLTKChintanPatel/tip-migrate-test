@@ -1,4 +1,4 @@
-// LINT_TAG F4B7DDB3FD56CEBD77C66F515619F952D7410C680E5C0348986AEF7894EE2090
+// LINT_TAG 460676C3731FB9D243CC9C01373D8AA00641B0E1D13DC226DB564C70BDAFF296
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -2363,7 +2363,7 @@ public class ReceivingInspectionService {
                     
                     if(first.isHasBeenOverridden()) {
                         long overrideMtsn = memosDAO.updateMemo(session, "RI", first.getOverrideComments(), req.getBusinessUnit(), 0);
-                        GSkillLevelOverride skillOverride = new GSkillLevelOverride("RI_RESULT", riResult.getRiResultPk(), riResult.getRevision(), overrideMtsn, first.getOverrideAttachmentGrp(), first.getWhoApprovedOverride(), now, riResult.getBusinessUnit());
+                        GSkillLevelOverride skillOverride = new GSkillLevelOverride("RI_RESULT", riResult.getRiResultPk(), riResult.getRevision(), overrideMtsn, first.getOverrideAttachmentGrp(), first.getWhoApprovedOverride(), who, now, riResult.getBusinessUnit());
                         riResultDAO.saveRiResultSkillOverride(session, skillOverride);
                     }
                     

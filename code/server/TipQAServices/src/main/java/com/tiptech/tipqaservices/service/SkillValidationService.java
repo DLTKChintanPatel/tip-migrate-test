@@ -8,13 +8,21 @@ package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.CriteriaDAO;
 import com.tiptech.tipqadatamodel.dao.RiCriteriaDAO;
+import com.tiptech.tipqadatamodel.domain.GInspSkillLevel;
+import com.tiptech.tipqadatamodel.domain.GSkillLevelOverride;
+import com.tiptech.tipqadatamodel.domain.facade.MemoTextIntfc;
+import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import com.tiptech.tipqadatamodel.dto.SkillLevelValidationRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SkillLevelValidationResponseDTO;
 import com.tiptech.tipqadatamodel.dto.UserSkillLevelAccessInfo;
+import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.StringHelper;
+import com.tiptech.tipqaservices.dto.MemoRequestDTO;
+import com.tiptech.tipqaservices.dto.SkillLevelOverrideDTO;
 import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.List;
+import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Scope;
 import org.springframework.stereotype.Service;
@@ -39,6 +47,12 @@ public class SkillValidationService {
     
     @Autowired
     private BusinessUnitService businessUnitService;
+    
+    @Autowired
+    private MemoService memoService;
+    
+    @Autowired
+    private DateUtils dateUtils;
     
     public SkillLevelValidationResponseDTO getSkillLevelValidation(SkillLevelValidationRequestDTO req) throws SQLException{
         SkillLevelValidationResponseDTO response = new SkillLevelValidationResponseDTO();
@@ -70,4 +84,18 @@ public class SkillValidationService {
         return skillList;
     }
     
+    public BaseDTO saveSkillOverride(SkillLevelOverrideDTO overriddenSkill) throws SQLException{
+        BaseDTO resp = new BaseDTO();
+        if(overriddenSkill != null) {
+            GSkillLevelOverride req = new GSkillLevelOverride();
+            BeanUtils.copyProperties(overriddenSkill, req);
+            req.setDateApproved(dateUtils.getCurrentDBDate());
+            if(!StringHelper.isNullorEmpty(overriddenSkill.getComments())) {
+                long mtsn = memoService.saveMemo("G", overriddenSkill.getBusinessUnit(), overriddenSkill.getComments(), new Long(0));
+                req.setOverrideMtsn(mtsn);
+            }
+            riCriteriaDAO.saveObject(req);
+        }
+        return resp;
+    }
 }
