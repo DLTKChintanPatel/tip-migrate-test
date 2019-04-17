@@ -2,6 +2,9 @@
     <div id="GtInspectInspect" class="white-bk" style="margin-bottom: 40px">
         <div class="row">
             <div style='display:inline-block; margin-left:15px;'> 
+                <button class="btn" ng-attr-title="{{vm.vari[0].AUDIT_TRAIL}}" ng-disabled="!vm.selectedCriteria" ng-click="vm.showAuditTrail('GT_CAL_RESULT', vm.selectedCriteria.gtCalResultPk, vm.selectedCriteria.businessUnit)">
+                    <i class="fa fa-history"></i>
+                </button>
                 <button class="btn btn-md btn-sm btn-primary" ng-disabled="vm.screenViewOnly || vm.domain.recordEdited" ng-click="vm.manageRows()"> {{ vm.vari[0].MANAGE_ROWS }}</button>
                 <button class="btn btn-md btn-sm btn-primary" ng-disabled="vm.screenViewOnly || vm.userData.gtData.gtPwadmin.insertCriteria != 'T' || vm.domain.recordEdited" ng-click="vm.openInsertCriteria()"> {{ vm.vari[0].INSERT_CRITERIA }}</button>
                 <button class="btn btn-md btn-sm btn-primary" ng-disabled="vm.screenViewOnly" ng-click="vm.openStandardRemarks()"> {{ vm.vari[0].STANDARD_REMARK }}</button>
