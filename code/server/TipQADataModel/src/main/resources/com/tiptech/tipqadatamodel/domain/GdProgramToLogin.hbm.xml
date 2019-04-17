@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE hibernate-mapping PUBLIC "-//Hibernate/Hibernate Mapping DTD 3.0//EN" "http://www.hibernate.org/dtd/hibernate-mapping-3.0.dtd">
+<!-- Generated April 17, 2019-->
+<hibernate-mapping>
+    <class name="com.tiptech.tipqadatamodel.domain.GdProgramToLogin" optimistic-lock="version" table="GD_PROGRAM_TO_LOGIN">
+        <comment>Gd Program To Login.</comment>
+        <id name="gdProgramToLoginPk" type="long">
+            <column name="GD_PROGRAM_TO_LOGIN_PK" precision="10" scale="0"/>
+            <generator class="identity" />
+        </id>
+        <property name="programCode" type="string">
+            <column length="20" name="PROGRAM_CODE" not-null="true"/>
+        </property>
+        <property name="loginid" type="string">
+            <column length="8" name="LOGINID" not-null="true"/>
+        </property>
+        <property name="dateModified" type="timestamp">
+            <column length="7" name="DATE_MODIFIED"/>
+        </property>
+        <property name="whoModified" type="string">
+            <column length="8" name="WHO_MODIFIED"/>
+        </property>
+        <property name="businessUnit" type="string">
+            <column length="3" name="BUSINESS_UNIT" not-null="true"/>
+        </property>
+        <property name="origBusinessUnit" type="string">
+            <column length="3" name="ORIG_BUSINESS_UNIT" not-null="true"/>
+        </property>
+    </class>
+</hibernate-mapping>
