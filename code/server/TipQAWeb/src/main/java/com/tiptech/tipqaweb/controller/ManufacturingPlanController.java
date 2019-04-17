@@ -1,4 +1,4 @@
-// LINT_TAG B69F33C831772A03023510774D0C916B3BF1B28C07D5E7463785C284BF2CE2BC
+// LINT_TAG 4E58FEF019331F271D21FFA639563F6855C6D807152A1DC4C56EE2F626C2BD6E
 package com.tiptech.tipqaweb.controller;
 
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
@@ -11,6 +11,8 @@ import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestMethod;
 import org.springframework.web.bind.annotation.RestController;
 
 @RestController(value = "ManufacturingPlanController")
@@ -21,6 +23,7 @@ public class ManufacturingPlanController {
     @Autowired
     private ManufacturingPlanService manufacturingPlanService;
     
+    @RequestMapping(value = "gd/getGdProgramToLoginList", method = RequestMethod.PUT)
     public GdProgramToLoginListResponseDTO getGdProgramToLoginList(@RequestBody GdProgramToLoginListRequestDTO request) {
         GdProgramToLoginListResponseDTO response = null;
         try {
@@ -36,6 +39,7 @@ public class ManufacturingPlanController {
         return response;
     }
     
+    @RequestMapping(value = "gd/deleteGdProgramToLogin", method = RequestMethod.PUT)
     public BaseDTO saveUpdateGdProgramToLogin(@RequestBody SaveUpdateGdProgramToLoginRequestDTO request) {
         BaseDTO response = null;
         try {
@@ -51,6 +55,7 @@ public class ManufacturingPlanController {
         return response;
     }
     
+    @RequestMapping(value = "gd/deleteGdProgramToLogin", method = RequestMethod.PUT)
     public BaseDTO deleteGdProgramToLogin(@RequestBody DeleteGdProgramToLoginRequestDTO request) {
         BaseDTO response = null;
         try {
