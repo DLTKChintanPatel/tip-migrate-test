@@ -1,4 +1,4 @@
-// LINT_TAG 728D208A345655D80838C4A528E25C576278062565AF92874BCB4F7DB933F8DB
+// LINT_TAG 1D9A1302B2ACE98881310CC7C05496CBEF215FB9F10D28EA18A036474066D5CC
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2248,6 +2248,9 @@ public class GageAndToolService {
                 //updateToolCriteria(gtMaster, req.getToolCriteria());
                 gtToolCriteriaDTO toolCritDTO = updateToolCriteria(gtMaster, req.getToolCriteria());
             	calRecord.setGtsn(toolCritDTO.getGtsn());
+                if(!isNullorEmpty(toolCritDTO.getMessage())){
+                    response.setMessage(toolCritDTO.getMessage());
+                }
             }
         }
         if(!isNull(req.getGtCalRecord())){
@@ -2269,6 +2272,7 @@ public class GageAndToolService {
         //because we save after each criteria is changed we can set this outside the for loop because all the edited measures are going to be the same calResult
         GtCalResult updateCalRecord = new GtCalResult();
         boolean resultTextUpdated = false;
+        boolean instTextUpdated = false;
                 
         for(gtToolCriteriaSaveDTO crit : toolCriteria){
             if(crit.isIsNewCriteriaRow()){
@@ -2289,9 +2293,11 @@ public class GageAndToolService {
                     } else {
                         if(comCrit == null){
                             response.setMessage("ENTER_VALID_COMM_CRIT");
+                            return response;
                         }
                         if(calResult != null){
                             response.setMessage("DUPLICATE_CRITERIA_IN_PROCESS");
+                            return response;
                         }
                     }
                 } else if(("X").equals(crit.getCritType())) {
@@ -2299,6 +2305,7 @@ public class GageAndToolService {
                     GtCriteriaDTO gtCriteriaDTO = new GtCriteriaDTO(0L, crit.getCritCode(), 1L, 0L, 0L, null, 0L, crit.getBusinessUnit(), "X");
                     gtCriteriaDTO.setPreloadQtyType("1");
                     gtCriteriaDTO.setMeasurementType(crit.getMeasurementType());
+                    gtCriteriaDTO.setCritDesc(crit.getCritDesc());
                     newCritList.add(gtCriteriaDTO);
                     saveResponseDTO = createGtToolCriteria(gtCalRecord, newCritList);
                 }
@@ -2316,6 +2323,9 @@ public class GageAndToolService {
                 if(crit.isIsResultTextRevised()){
                     resultTextUpdated = true;
                 }
+                if(crit.isIsInstTextRevised()) {
+                    instTextUpdated = true;
+                }
                 GtNumResult gtNumResult = new GtNumResult();
                 copyProperties( crit, gtNumResult );
                 gtNumResult.setWhoModified(userInfo.getLoginId());
@@ -2331,9 +2341,17 @@ public class GageAndToolService {
         if(resultTextUpdated){
             updateCalRecord.setCalResultMtsn( memoService.saveMemo("GT", updateCalRecord.getBusinessUnit(), updateCalRecord.getResultText(), updateCalRecord.getCalResultMtsn()) );
         }
-        gtProcessDAO.saveGtCalResult(updateCalRecord);
+        if(instTextUpdated){
+            updateCalRecord.setBlankInstMtsn(memoService.saveMemo("GT", updateCalRecord.getBusinessUnit(), updateCalRecord.getInstructionText(), updateCalRecord.getBlankInstMtsn()) );
+        }
+        if(!isNullorEmpty(updateCalRecord.getCritCode())){
+            gtProcessDAO.saveGtCalResult(updateCalRecord);
+            copyProperties( updateCalRecord, response );
+        } else {
+            response.setMessage("No Edit flag set");
+        }
         
-        copyProperties( updateCalRecord, response );
+        
         return response;
     }
     
@@ -2537,6 +2555,7 @@ public class GageAndToolService {
             calResult.setResultAttachmentGrp( 0L );
             calResult.setInstAttachmentGrp(crit.getAttachmentGrp());
             calResult.setCritGroupOrder(0L);
+            calResult.setCritDesc(!isNullorEmpty(crit.getCritDesc()) ? crit.getCritDesc() : null);
 
             if ( !"H".equals( calResult.getCritType() ) ) {
                 //TIPQA doesn't save hidden criteria
@@ -3327,7 +3346,7 @@ public class GageAndToolService {
             GtCalResult gtCalResult = gtProcessDAO.getGtCalResult( dto.getBusinessUnit(), dto.getGtsn(), dto.getCritCode(), dto.getCritType() );
             gtProcessDAO.deleteObject(gtCalResult);
             
-            List<GtNumResult> gtNumResultList = gtProcessDAO.getGtNumResultList( dto.getBusinessUnit(), dto.getGtsn(), dto.getCritCode() );
+            List<GtNumResult> gtNumResultList = gtProcessDAO.getGtNumResultList( dto.getBusinessUnit(), dto.getGtsn(), dto.getCritCode(), dto.getCritType() );
             for ( GtNumResult gtr : gtNumResultList ) {
                 gtProcessDAO.deleteObject(gtr);
             }

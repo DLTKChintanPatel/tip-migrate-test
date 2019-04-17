@@ -1,4 +1,4 @@
-// LINT_TAG 46C66AB36CAAD8FD2EEBF307CC33256BA3DD2512A23CE6BECDD8717E519A3B5C
+// LINT_TAG 825CDE9102DBF033DF9ACAEE70CC8DB6179D105DD5DBBF2D5B0F67BF73F67985
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -67,6 +67,7 @@ public class gtToolCriteriaDTO extends BaseDTO{
     private String units2;
     private long rowOrder;
     private String passFailRequired;
+    private Long blankInstMtsn;
     //added for create num results
     private String preloadQtyType;
     private long sampleSize;
@@ -102,21 +103,31 @@ public class gtToolCriteriaDTO extends BaseDTO{
         this.resultAttachmentGrp = ((BigDecimal) element[19]).longValue();
         this.gtCalResultPk = ((BigDecimal) element[20]).longValue();
         this.instAttachmentGrp = ((BigDecimal) element[21]).longValue();
-        this.numResultSn = ((BigDecimal) element[22]).longValue();
-        this.measure = (BigDecimal) element[23];
-        this.RStatus = (String) element[24];
-        this.piece = (String) element[25];
-        this.attribute = (String) element[26];
-        this.measurementType = (String) element[27];
-        this.whoModified = (String) element[28];
-        this.dateModified = (Date) element[29];
-        this.actionCode = (String) element[30];
-        this.findingCode = (String) element[31];
-        this.gtNumResultPk = ((BigDecimal) element[32]).longValue();
-        this.rowOrder = ((BigDecimal) element[32]) == null ? ((BigDecimal) element[32]).longValue() : 0;
+        this.critDesc = (String) element[22];
+        this.blankInstMtsn = ((BigDecimal) element[23]) != null ? ((BigDecimal) element[23]).longValue() : 0;
+        this.numResultSn = ((BigDecimal) element[24]).longValue();
+        this.measure = (BigDecimal) element[25];
+        this.RStatus = (String) element[26];
+        this.piece = (String) element[27];
+        this.attribute = (String) element[28];
+        this.measurementType = (String) element[29];
+        this.whoModified = (String) element[30];
+        this.dateModified = (Date) element[31];
+        this.actionCode = (String) element[32];
+        this.findingCode = (String) element[33];
+        this.gtNumResultPk = ((BigDecimal) element[34]).longValue();
+        this.rowOrder = ((BigDecimal) element[35]) != null ? ((BigDecimal) element[35]).longValue() : 0;
     }
 
     public gtToolCriteriaDTO() {
+    }
+
+    public Long getBlankInstMtsn() {
+        return blankInstMtsn;
+    }
+
+    public void setBlankInstMtsn(Long blankInstMtsn) {
+        this.blankInstMtsn = blankInstMtsn;
     }
 
     public String getPassFailRequired() {

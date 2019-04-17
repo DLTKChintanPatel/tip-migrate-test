@@ -9764,3 +9764,5 @@ LOCK_OP_CODE_ON_FAIL_CHAIN = Lock Operation Code on Test/Inspection Fail Chain S
 PASS_FAIL_VALUE_NEEDED_ON_CRIT = A Pass or Fail value has not been entered on criteria
 RESULT_TEXT_HAS_NOT_BEEN_ENTERED_WARN = Result text has not been entered on criteria (%1%). Do you wish to continue?
 RESULT_TEXT_HAS_NOT_BEEN_ENTERED_PRVT = Result text has not been entered on criteria (%1%). 
+DUPLICATE_CRITERIA_IN_PROCESS = Duplicate criteria in process
+ENTER_VALID_COMM_CRIT = Please enter valid common criteria code
