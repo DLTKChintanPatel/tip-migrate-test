@@ -267,16 +267,18 @@ public class TCMWORelationsService {
         result.setPartNumber(first.getParentPartNumber());
         results.forEach(result::appendChild);
 
-        final boolean cured = results.stream().noneMatch(k -> k.getAuthor().isEmpty());
-
-        if (!cured) {
-            results.stream()
-                    .filter(k -> k.getAuthor().isEmpty())
-                    .min(Comparator.comparing(k -> k.getRemainingRoomMinutes()))
-                    .ifPresent(k -> result.setEarliestNonCuredAt(k.getRemainingRoomMinutes()));
-        } else {
+        if (results.stream().noneMatch(k -> k.getAuthor().isEmpty())) {
             result.setCured(true);
+            return result;
         }
+
+        result.setCured(false);
+        result.setEarliestNonCuredAt(results.stream()
+                .filter(k -> k.getAuthor().isEmpty())
+                .min(Comparator.comparing(k -> k.getRemainingRoomMinutes()))
+                .map(k -> k.getRemainingRoomMinutes())
+                .orElse(0L)
+        );
 
         return result;
     }
