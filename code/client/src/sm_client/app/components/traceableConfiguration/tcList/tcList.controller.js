@@ -73,11 +73,7 @@ class TcListController extends TraceableConfigurationController {
         };
 
         if (this.domain.externalDomain) {
-            if (this.domain.tcList) {
-                this.traceableConfigList = this.domain.tcList;
-            } else {
-                this.getTcList();
-            }
+            this.getTcList();
         } else if (this.domain.tcList) {
             this.queryArg.autoload = false;
             this.traceableConfigList = this.domain.tcList;

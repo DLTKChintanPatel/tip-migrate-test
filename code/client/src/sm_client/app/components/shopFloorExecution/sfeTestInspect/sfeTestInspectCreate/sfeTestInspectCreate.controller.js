@@ -910,7 +910,7 @@ class SfeTestInspectCreateController extends SfeTestInspectController {
             "attachmentGrp": this.dataObject.resultAttachmentGrp,
             "isAttachmentRevised": (this.dataObject.resultAttachmentGrp > 0),
             "resultsMemo": this.dataObject.resultRemarks,
-            "inspectionQty": this.dataObject.inspQty,
+            "inspectionQty": this.dataObject.isTraceBySerialNumber? 1 : this.dataObject.inspQty,
             "snPopupType": this.dataObject.operation.snPopupType,
             "customPopupRevision": customPopupRevision,
             "itemMasterPartRev": this.dataObject.itemMasterPartRev,
@@ -1227,9 +1227,38 @@ class SfeTestInspectCreateController extends SfeTestInspectController {
                 } else { //This TI is a single defect or has finished the multiple defects, so clear the domain data and go back to the list view. 
                     this.checkClockOff();
                 }
+                // this.$scope.$emit('UPDATE_STEP_NC_STATUS');
+                this.updateOperationStepRow()
             }
-            this.$scope.$emit('UPDATE_OP_STATUS');
+            // this.$scope.$emit('UPDATE_OP_STATUS');
         });
+    }
+
+    updateOperationStepRow() {
+        if (this.domain.currentOperationInfo.woOperationStepRecord && this.domain.currentOperationInfo.woOperationStepRecord.workOrder && this.domain.currentOperationInfo.woOperationStepRecord.routeRev) {
+            let params = {
+                "workOrder": this.domain.currentOperationInfo.woOperationStepRecord.workOrder,
+                "routeRev": this.domain.currentOperationInfo.woOperationStepRecord.routeRev,
+                "businessUnit": this.userData.businessUnit,
+                "allowQueryLbu": this.userData.consolidatedSecurityGroup.allowQueryLbuCodeMaint ? "T" : "F"
+            };
+            this.dataService.getOperationsList(params).then(data => {
+                $log.info("loadWoOperationsList: ", data);
+                if (data.data.message) {
+                } else {
+                    let operationList = data.data.workOrderOperationsList;
+                    for(let i = 0; i< operationList.length; i++) {
+                        if(operationList[i].stepSn == this.domain.currentOperationInfo.woOperationStepRecord.stepSn) {
+                            let index = this.domain.originalOperationGridData.indexOf(this.domain.currentOperationInfo.woOperationStepRecord);
+                            if(index > -1) {
+                                this.domain.originalOperationGridData[index] = operationList[i];
+                                this.domain.currentOperationInfo.woOperationStepRecord =  this.domain.originalOperationGridData[index];
+                            }
+                        }
+                    }
+                }
+            });
+        }
     }
 
     checkClockOff() {
@@ -1483,9 +1512,7 @@ class SfeTestInspectCreateController extends SfeTestInspectController {
         if (this.dataObject.inspQty > 0) {
             this.disableStartingSN = true;
         }
-        if (this.dataObject.selectedSerials == undefined) {
-            this.dataObject.selectedSerials = [];
-        }
+        this.dataObject.selectedSerials = [];
         for (var i = 0; i < selectedSerialNumbers.length; i++) {
             this.dataObject.selectedSerials.push(selectedSerialNumbers[i]);
         }
