@@ -4,9 +4,14 @@
             <div style='display:inline-block; margin-left:15px;'> 
                 <button class="btn btn-md btn-sm btn-primary" ng-disabled="vm.screenViewOnly || vm.domain.recordEdited" ng-click="vm.manageRows()"> {{ vm.vari[0].MANAGE_ROWS }}</button>
                 <button class="btn btn-md btn-sm btn-primary" ng-disabled="vm.screenViewOnly || vm.userData.gtData.gtPwadmin.insertCriteria != 'T' || vm.domain.recordEdited" ng-click="vm.openInsertCriteria()"> {{ vm.vari[0].INSERT_CRITERIA }}</button>
+                <button class="btn" ng-attr-title="{{vm.vari[0].AUDIT_TRAIL}}" ng-disabled="!vm.selectedCriteria" ng-click="vm.showAuditTrail('GT_CAL_RESULT', vm.selectedCriteria.gtCalResultPk, vm.selectedCriteria.businessUnit)">
+                    <i class="fa fa-history"></i>
+                </button>
+                <button class="btn btn-md btn-sm btn-primary" ng-disabled="" ng-click="vm.manageRows()"> {{ vm.vari[0].MANAGE_ROWS }}</button>
+                <button class="btn btn-md btn-sm btn-primary" ng-disabled="" ng-click="vm.openInsertCriteria()"> {{ vm.vari[0].INSERT_CRITERIA }}</button>
                 <button class="btn btn-md btn-sm btn-primary" ng-disabled="vm.screenViewOnly" ng-click="vm.openStandardRemarks()"> {{ vm.vari[0].STANDARD_REMARK }}</button>
                 <button class="btn btn-md btn-sm btn-primary" ng-disabled="vm.screenViewOnly" ng-click="vm.createTimeStamp()"> {{ vm.vari[0].TIMESTAMP }}</button>
-                <button class="btn btn-md btn-sm btn-primary" ng-disabled="vm.screenViewOnly || vm.domain.recordEdited" ng-click="vm.gtRecordToolsClick()" data-toggle="modal" data-target="#"> {{ vm.vari[0].RECORD_TOOLS }}</button>
+                <button class="btn btn-md btn-sm btn-primary" ng-disabled="" ng-click="vm.gtRecordToolsClick()" data-toggle="modal" data-target="#gtProcessRecordTools"> {{ vm.vari[0].RECORD_TOOLS }}</button>
             </div>
         </div>
         <div class="row">
@@ -38,7 +43,7 @@
                 <div class="row">
                     <div class="col-md-12">
                         <div style="height:465px;"> 
-                            <!--image-->
+                <!-- Instructions -->
                             <div id="gtImageDiv" style='height:455px; overflow: hidden; width:100%; border: 1px solid #ccc; margin-top: 8px;'>
                                 <div id='gtInspectionImageDiv' style='display:inline-block;width:100%; height:inherit' > 
                                     <img ng-src="data:image/*;base64,{{vm.inspectionImage}}" id="gtInspectionImage" style="height:inherit;display: block; margin-left: auto;margin-right: auto; height: 300px;" />
@@ -147,7 +152,7 @@
             </div>
             <div class="modal-body">
                 <div class="row margin-btn-rows" style="text-align: center">
-                    <button type="button" class="btn btn-primary" ng-click="vm.insertBlankCrit()" ng-attr-title="{{vm.vari[0].INSERT_BLANK }}"><div class="fixed-length" >{{vm.vari[0].INSERT_BLANK }}</div></button>
+                    <button type="button" class="btn btn-primary" ng-click="vm.insertCriteriaType(false)" ng-attr-title="{{vm.vari[0].INSERT_BLANK }}"><div class="fixed-length" >{{vm.vari[0].INSERT_BLANK }}</div></button>
                     <button type="button" class="btn btn-primary" ng-click="vm.insertCriteriaType(true)" ng-attr-title="{{vm.vari[0].INSERT_COMMON }}"><div class="fixed-length" >{{vm.vari[0].INSERT_COMMON }}</div></button>
                     <button type="button" data-dismiss="modal" class="btn btn-primary" ng-click="vm.deleteCriteria()" ng-hide="vm.selectedCriteria.critType != 'X'" ng-attr-title="{{vm.vari[0].DELETE_INSERTED }}"><div class="fixed-length" >{{vm.vari[0].DELETE_INSERTED }}</div></button>
                     <div style="margin-top: 5px; margin-bottom: 5px">
@@ -188,24 +193,98 @@
                     </div>
                     <div class="row">
                         <div class="col-sm-12" id="resultInstructionsContainer">
-                            <textarea id="instructionsMemo" ng-change="vm.changedMemotext()" ng-readonly='false' ng-model="vm.instructionsEditMemo" class="form-control textarea-smaller" rows="5"></textarea>
+                            <textarea id="instructionsMemoEdit" ng-change="vm.changedInstText()" ng-readonly='false' ng-model="vm.instructionsEditMemo" class="form-control textarea-smaller" rows="5"></textarea>
                         </div>
                     </div>
                     <div class="row">
                         <div class="col-sm-12">
-                            <attachmentbar  settings="vm.instructionEditAttachSettings"></attachmentbar>
+                            <attachmentbar  settings="vm.instructionEditAttachSettings" save-parent="vm.saveInstructionEditAttachSettings(attachmentGrp)"></attachmentbar>
                         </div>
                     </div>
                 </div>
             </div>
             <div class="modal-footer">
                 <button type="button" class="btn btn-primary" data-dismiss="modal" ng-attr-title="{{vm.vari[0].CANCEL }}"><div class="fixed-length" >{{vm.vari[0].CANCEL }}</div></button>
-                <button type="button" class="btn btn-primary" ng-click="vm.insertCriteriaDone()" ng-disabled="!vm.insertCriteriaObj.commonCriteria && !vm.insertCriteriaObj.blankCriteria && !vm.insertCriteriaObj.blankDescription" data-dismiss="modal" ng-attr-title="{{vm.vari[0].DONE }}"><div class="fixed-length" >{{vm.vari[0].DONE }}</div></button>
+                <button type="button" class="btn btn-primary" ng-click="vm.insertCriteriaDone()" ng-disabled="!vm.insertCriteriaObj.commonCriteria && !vm.insertCriteriaObj.blankCriteria && !vm.insertCriteriaObj.blankDescription && !vm.updateBlankCriteria" data-dismiss="modal" ng-attr-title="{{vm.vari[0].DONE }}"><div class="fixed-length" >{{vm.vari[0].DONE }}</div></button>
             </div>
         </div>
     </div>
 </div>
 
-<tipmemotextfindform lang='vm.vari[0]' pagescope='vm'></tipmemotextfindform>
+<!-- Record Tools Modal -->
+<div class="modal fade" id="gtProcessRecordTools" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+    <div class="modal-dialog" role="document" style="margin-top: 5px; margin-bottom: 5px">
+        <div class="modal-content">
+            <div class="modal-header">
+                <div class="row">
+                    <div class="col-sm-5">
+                        <h5 class="modal-title text-left">{{vm.vari[0].TOOL_USAGE_ENTRY }}</h5>
+                    </div>   
+                </div>          
+            </div>
+            <div class="modal-body">
+                <div class="row margin-btn-rows">
+                    <div class="col-sm-2">
+                        <label for="txtToolNumber">{{vm.vari[0].TOOL_NUMBER }}:</label>
+                    </div>
+                    <div class="col-sm-8">
+                        <input type="text" class=" form-control" id="txtToolNumber" ng-model="vm.toolNumEntry.toolNum" ng-readonly="vm.toolNumEntry.toolBeingValidated " capitalize="true">
+                        <!-- || vm.recordIsViewOnly -->
+                    </div>
+                    <div class="col-sm-1">
+                        <button type="button" class="btn btn-sm btn-primary" ng-click="vm.addTool()" >{{vm.vari[0].ADD }}</button> 
+                        <!-- ng-disabled="vm.recordIsViewOnly" -->
+                    </div>
+                </div> 
+                <div class="row">
+                    <div class="col-xs-12" style="height: 300px">
+                        <tipgrid 
+                            gridcontainer= "vm.gtCriteriaGridContainer" 
+                            gridconfig= "vm.gtToolCriteriaGridConfig" 
+                            results= "vm.gtToolCriteriaGridData" 
+                            gridcanedit= "vm.gtToolCriteriagridCanEdit"
+                            lang= "vm.vari[0]"
+                            pagescope= "vm">
+                        </tipgrid>
+                    </div>
+                </div>   
+                <div class="row margin-btn-rows">
+                    <div class="col-sm-12" style="height: 300px">
+                        <tipgrid 
+                            gridcontainer= "vm.gtToolUsageGridContainer" 
+                            gridconfig= "vm.gtToolUsageGridConfiguration" 
+                            results= "vm.criteriaToolUsageData" 
+                            gridcanedit= "false"
+                            lang= "vm.vari[0]"
+                            pagescope= "vm">
+                        </tipgrid>
+                    </div>
+                </div>
+           </div>
+           <div class="modal-footer">
+                <button type="button" class="btn btn-sm btn-primary" ng-click="vm.deleteTool()" >{{vm.vari[0].DELETE_SELECTED_TOOLS }}</button>
+                <!-- ng-disabled="vm.recordIsViewOnly" -->
+                <button type="button" class="btn btn-sm btn-primary" data-dismiss="modal" >{{vm.vari[0].OK }}</button>
+           </div>
+        </div>
+    </div>
+</div>
 
+ <!-- Warning Yes/No Modal  -->
+ <div class="modal2" id="warningMessYesNo" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-body" >
+                {{vm.warningMessage}}
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-primary" ng-click="vm.modalContinueClickYes()">{{vm.vari[0].YES}}</button>
+                <button type="button" class="btn btn-primary" ng-click="vm.clickHideWarningYesNo()">{{vm.vari[0].NO}}</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<tipmemotextfindform lang="vm.vari[0]" pagescope="vm"></tipmemotextfindform>
 <tipcommoncriteriafindform lang='vm.vari[0]' pagescope='vm'></tipcommoncriteriafindform>

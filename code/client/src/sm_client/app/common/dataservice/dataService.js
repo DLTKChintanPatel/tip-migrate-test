@@ -1,4 +1,4 @@
-// LINT_TAG 79420E6579ABE16ACCBEFB909E9B5D3DAC12FADE584BA18043B3CD230611A158
+// LINT_TAG B00D11CEF54E0AB5C157E1589110553F5F5D1DBDE95EFF35B8287AA1615C2FE1
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -1272,6 +1272,7 @@ class DataService {
     validateTestInspect(params) {
         return this.doPut('testInspectValidate/validateTestInspect', params, false);
     }
+
     ipSaveTool(params) {
         return this.doPut('IPInspection/saveTool', params, true);
     }
@@ -3650,6 +3651,10 @@ class DataService {
         return this.doPut('skillValidation/getSkillLevelValidation', params);
     }
 
+    saveSkillOverride(params) {
+        return this.doPut('saveSkillOverride', params);
+    }
+
     supervisorAuthenticate(params) {
         return this.doPut('sf/supervisorValidate', params);
     }
@@ -5977,6 +5982,10 @@ class DataService {
         return this.doPut('gt/saveUpdateGtProcess', params);
     }
 
+    gtSaveTool(params) {
+        return this.doPut('GTInspection/saveTool', params, true);
+    }
+
     massUpdateGtMaster(params) {
         return this.doPut("massUpdateGtMaster", params);
     }
@@ -7109,6 +7118,9 @@ class DataService {
         return this.doPut('gt/getGtPmSchedulingList', params);
     }
 
+    getGtResultToolUsage(params){
+        return this.doPut('gt/getGtResultToolUsage', params);
+    }
     getGtCalResultList(params) {
         return this.doPut('gt/getGtCalResultList', params);
     }

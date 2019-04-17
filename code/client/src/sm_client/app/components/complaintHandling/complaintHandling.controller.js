@@ -1,4 +1,4 @@
-// LINT_TAG 95CFC20A125038B504E8C57E46525B303905CE837049FB94211ECCC8FF9A85EE
+// LINT_TAG 19DA189C91B5FE1747917C577182A91BA396705ECF929488464D2329886E86C7
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -25,6 +25,8 @@ class ComplaintHandlingController extends ComponentController {
         this.$compile = $compile;
         this.Scope = $scope.vm;
         this.timeout = $timeout;
+        this.$state = $state;
+        $log.info("ch $state: ", this.$state);
         this.name = name;
         this.vari = this.dataService.returnLanguage();
         this.userData = this.dataService.getUser().getUserData();
@@ -437,13 +439,16 @@ class ComplaintHandlingController extends ComponentController {
     }
 
     allowNcCreate () {
-        return (
-            (this.domain.getProcessEnabled() && 
+        let result = false;
+        if(this.domain.getProcessEnabled() && 
             this.domain.ncPwadmin && 
             this.domain.ncPwadmin.allowDocumentCreation == 'T' && 
             this.domain.chData && this.domain.chData.chTypeObject && this.domain.chData.chTypeObject.usingNcTrace == 'T' &&
             (this.domain.chData.chRecord.chStatus == 'WE' || this.domain.chData.chRecord.chStatus == 'WCA') && 
-            this.domain.chData.chProductComplaint && this.domain.chData.chProductComplaint.length > 0) ? true : false);
+            this.domain.chData.chProductComplaint && this.domain.chData.chProductComplaint.length > 0) {
+                result = true;
+            } 
+        return result;
     }
 
     allowCaCreate () {
