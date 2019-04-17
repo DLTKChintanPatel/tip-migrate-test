@@ -99,7 +99,7 @@ public class SfeClockDAO extends BaseDAO {
         sb.append( "FROM SFE_CLOCK \n" );
         sb.append( "WHERE LOGINID = :loginId \n" );
         sb.append( "AND BUSINESS_UNIT = :busUnit \n" );
-        sb.append( "AND CLOCK_IN_OUT_TIME = (SELECT MAX(CLOCK_IN_OUT_TIME) FROM SFE_CLOCK WHERE LOGINID = :loginId AND BUSINESS_UNIT = :busUnit) \n" );
+        sb.append( "AND CLOCK_SN = (SELECT MAX(CLOCK_SN) FROM SFE_CLOCK WHERE LOGINID = :loginId AND BUSINESS_UNIT = :busUnit) \n" );
         
         // Session session = sessionFactory.openSession();
         Session session = sessionFactory.getCurrentSession();
