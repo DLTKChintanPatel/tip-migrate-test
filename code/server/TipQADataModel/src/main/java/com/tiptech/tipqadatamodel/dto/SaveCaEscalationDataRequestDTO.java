@@ -1,4 +1,4 @@
-// LINT_TAG 4B2C28CD8A5D847A92A1151B47311F1DDA22AAE740196458C20BF4DC17DE984E
+// LINT_TAG C8A6DA1F3FA836E60B3EB2EE346C9F6339C955398161723DC059352E5306B7AB
 
 package com.tiptech.tipqadatamodel.dto;
 
@@ -21,7 +21,7 @@ public class SaveCaEscalationDataRequestDTO {
     @JsonSerialize(using=JsonDateSerializer.class)
     @JsonDeserialize(using=JsonDateDeserializer.class)
     private Date nextEscDate;
-    private List<String> selectedNcStatus;
+    private List<String> selectedNcStatus; //DDD: Need to change name. Do not have time for me to fix everything as nothing was working for April 2019 release.
     private String businessUnit;
 
     public Correct getCorrect() {

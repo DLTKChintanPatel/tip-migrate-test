@@ -1,4 +1,4 @@
-// LINT_TAG 4275BAF846E4AEEF58204C59FF8F31847AE75012420040D96290723BFD476EA7
+// LINT_TAG 5292965EB1E0E32340882858982157D75C8290B057A24A96E403249361F955C4
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -41,12 +41,12 @@ public class FindFormCustomerResponseDTO {
         this.businessUnit = (String)element[7];
         this.address1 = (String)element[8];
         this.address2 = (String)element[9];
-        this.address3 = (String)element[9];
-        this.address4 = (String)element[10];
-        this.province = (String)element[11];
-        this.postalCode = (String)element[12];
-        this.phoneNumber = (String)element[13];
-        this.faxNumber = (String)element[14];
+        this.address3 = (String)element[10];
+        this.address4 = (String)element[11];
+        this.province = (String)element[12];
+        this.postalCode = (String)element[13];
+        this.phoneNumber = (String)element[14];
+        this.faxNumber = (String)element[15];
         this.emailAddress = (String)element[16];
         this.institution = (String)element[17];
     }

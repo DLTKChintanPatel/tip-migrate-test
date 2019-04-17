@@ -1,4 +1,4 @@
-// LINT_TAG 3E72E5A719FB662CA09B8399445596C9F3E7A347CF209046BA91782D4A7EECD2
+// LINT_TAG 96BF9F06565EC7524C6AC51A81D5B12176D328FA44C997FDD00F8F0F415DAC28
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -601,7 +601,7 @@ public class CustomElementDAO extends BaseDAO {
         if( !StringHelper.isNullorEmpty(appliesToRi) ) {
             sql.append( " AND APPLIES_TO_RI = :appliesToRi \n");
         }
-        if( !StringHelper.isNullorEmpty(appliesToRi) ) {
+        if( !StringHelper.isNullorEmpty(appliesToIp) ) {
             sql.append( " AND APPLIES_TO_IP = :appliesToIp \n");
         }
         if( !StringHelper.isNullorEmpty(appliesToCa) ) {

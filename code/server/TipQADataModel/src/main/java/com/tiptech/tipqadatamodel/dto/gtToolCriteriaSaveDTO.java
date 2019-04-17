@@ -1,4 +1,4 @@
-// LINT_TAG 9BCA687FD07D6FECB22C299FAC52FEEBF20251825F731CB2B96BD653B8E84BEF
+// LINT_TAG 36C69B58F71CBA00562738FBC149378DE5C1E88BFA04543E7088B0AAABA3F1A1
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -14,6 +14,7 @@ public class gtToolCriteriaSaveDTO extends gtToolCriteriaDTO {
     private boolean isNewCriteriaRow;
     private boolean isNewMeasurement;
     private boolean isResultTextRevised;
+    private boolean isInstTextRevised;
     private boolean isEdited;
     
     //fields for validation 
@@ -21,6 +22,14 @@ public class gtToolCriteriaSaveDTO extends gtToolCriteriaDTO {
     private String overrideComments;
     private Long overrideAttachmentGrp; 
     private String whoApprovedOverride;
+
+    public boolean isIsInstTextRevised() {
+        return isInstTextRevised;
+    }
+
+    public void setIsInstTextRevised(boolean isInstTextRevised) {
+        this.isInstTextRevised = isInstTextRevised;
+    }
 
     public boolean isIsEdited() {
         return isEdited;

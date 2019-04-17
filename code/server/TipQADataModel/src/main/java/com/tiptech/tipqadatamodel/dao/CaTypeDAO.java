@@ -1,4 +1,4 @@
-// LINT_TAG 6A5C0501045DB493FEC7EA60694F39E0717E7D9C6CE8DC7AD1C24BC25BD20E10
+// LINT_TAG 80AC055D9A6FA2C0EBF565CA80F5CF8025F6A470B4250AA542FBE784F8F88637
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -26,6 +26,7 @@ import com.tiptech.tipqadatamodel.dto.CaTypeDefectLocRelDTO;
 import com.tiptech.tipqadatamodel.dto.CaTypeProcessCdRelDTO;
 import com.tiptech.tipqadatamodel.dto.CaTypeStdLnRelDTO;
 import com.tiptech.tipqadatamodel.dto.CaTypeTaskPlanTempRelDTO;
+import com.tiptech.tipqadatamodel.util.PropertyHelper;
 import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
 import java.util.ArrayList;
 import java.util.Date;
@@ -44,7 +45,7 @@ import org.hibernate.SessionFactory;
 import org.hibernate.criterion.Order;
 import org.hibernate.criterion.Restrictions;
 import org.hibernate.query.NativeQuery;
-import static org.springframework.beans.BeanUtils.copyProperties;
+import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
@@ -60,6 +61,24 @@ public class CaTypeDAO {
     
     @Autowired
     private SessionFactory sessionFactory;
+    
+    public CaType getCaType(String aTypeCode, long aTypeRev, List<String> aBusinessUnitList) {
+        CaType caType;
+
+        if (aTypeRev > 0) {
+            CaTypeHist caTypeHist = getCaType(aBusinessUnitList, aTypeRev, aTypeCode );
+            caType = new CaType();
+            BeanUtils.copyProperties(caTypeHist, caType, PropertyHelper.getNullPropertyNames(caTypeHist));
+        } else { //lgh 12/9/2015: get current type from NC_TYPE
+            Session session = sessionFactory.getCurrentSession();
+            Criteria cr = session.createCriteria(CaType.class);
+
+            cr.add(Restrictions.eq("type", aTypeCode));
+            cr.add(Restrictions.in("businessUnit", aBusinessUnitList));
+            caType = (CaType) cr.uniqueResult();
+        }
+        return caType;
+    }
      
     public CaTypeHist getCaType(List<String> businessUnitList,long typeRev, String type ){
         Session session = sessionFactory.getCurrentSession();
@@ -204,11 +223,12 @@ public class CaTypeDAO {
         CaType caTypeNew = getCaType(businessUnits, caType.getType());
         if(isNull(caTypeNew)) {
             caTypeNew = new CaType();
+            caTypeNew.setCaTypePk(caType.getCaTypePk());
         }
         String[] excluded = {"caTypePk"};
-        copyProperties(caType, caTypeNew, excluded);
+        BeanUtils.copyProperties(caType, caTypeNew, excluded);
         CaTypeHist caTypeHist = new CaTypeHist();
-        copyProperties(caTypeNew, caTypeHist);
+        BeanUtils.copyProperties(caTypeNew, caTypeHist);
         session.save(caTypeHist);
     }
     

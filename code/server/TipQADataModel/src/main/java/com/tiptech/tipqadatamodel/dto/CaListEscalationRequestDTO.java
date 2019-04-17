@@ -1,7 +1,11 @@
-// LINT_TAG 615B3D38794B666ED097135B4D4CAA0A6BC4E1D9F1198184D1ED05FDD022A1DF
+// LINT_TAG 8CE0C6E16D960EE0DA1A6D451C979CAE26279E233ED6BDC443D06AFA7310CC47
 
 package com.tiptech.tipqadatamodel.dto;
 
+import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
+import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
+import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
 import java.util.Date;
 import java.util.List;
 
@@ -12,6 +16,8 @@ import java.util.List;
 public class CaListEscalationRequestDTO {
     private String caType;
     private String canumber;
+    @JsonSerialize(using=JsonDateSerializer.class)
+    @JsonDeserialize(using=JsonDateDeserializer.class)
     private Date nextEscDate;
     private List<String> selectedNcStatus;
     private String businessUnit;
