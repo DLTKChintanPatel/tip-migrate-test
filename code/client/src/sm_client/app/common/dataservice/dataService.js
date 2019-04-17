@@ -1272,6 +1272,7 @@ class DataService {
     validateTestInspect(params) {
         return this.doPut('testInspectValidate/validateTestInspect', params, false);
     }
+
     ipSaveTool(params) {
         return this.doPut('IPInspection/saveTool', params, true);
     }
@@ -5981,6 +5982,10 @@ class DataService {
         return this.doPut('gt/saveUpdateGtProcess', params);
     }
 
+    gtSaveTool(params) {
+        return this.doPut('GTInspection/saveTool', params, true);
+    }
+
     massUpdateGtMaster(params) {
         return this.doPut("massUpdateGtMaster", params);
     }
@@ -7113,6 +7118,9 @@ class DataService {
         return this.doPut('gt/getGtPmSchedulingList', params);
     }
 
+    getGtResultToolUsage(params){
+        return this.doPut('gt/getGtResultToolUsage', params);
+    }
     getGtCalResultList(params) {
         return this.doPut('gt/getGtCalResultList', params);
     }

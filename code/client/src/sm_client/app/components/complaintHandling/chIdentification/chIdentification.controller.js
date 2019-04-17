@@ -1,4 +1,4 @@
-// LINT_TAG 6E1AED033009DE4D6BB689E3B362646444C80C3D2D1BFCBF1AF2B7263B551CDF
+// LINT_TAG 81BFB60C37A2AC300A78D95402C3D90793C70C33E2BF6DC48DC3442BAA9B7B9E
 'use strict';
 import $log from 'hlog';
 import { openCustomerFindForm } from '../../common/customerFindForm/customerFindForm.controller';
@@ -168,7 +168,7 @@ class ChIdentificationController extends ComplaintHandlingController {
                         this.chData = this.domain.getChData();
                         this.chType = this.chData.chTypeObject ? this.chData.chTypeObject : this.domain.getChType();
                         this.chRecord = this.chData.chRecord;
-                        //super.setHeaderInfo( this.chRecord, this.parentScope );
+                        this.setHeaderInfo( this.chRecord, this.parentScope );
                         // let row = {
                         //     "chSupplier":    this.chRecord.chSupplier,
                         //     "siteCode":      this.chRecord.siteCode,

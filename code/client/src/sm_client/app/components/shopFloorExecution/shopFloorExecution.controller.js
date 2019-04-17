@@ -1013,6 +1013,16 @@ class ShopFloorExecutionController extends ComponentController {
                     self.domain.sfeViewOnly = self.sfeViewOnly;
                 }
             }
+            let currentName = self.$state.current.name;
+            if(!currentName.includes('sfelist') && !currentName.includes('sfeoperations')) {
+                if (selectedRow.launchExternalType == 'I') {
+                    self.$state.go('app.shopfloorexecution.sfeipinspect.sfeipinspectlist');
+                } else if (selectedRow.launchExternalType == 'N') {
+                    self.$state.go('app.shopfloorexecution.sfenonconformance.sfenclist');
+                } else if (selectedRow.launchExternalType == 'S') {
+                    self.$state.go('app.shopfloorexecution.sfetestinspect.sfetestinspectlist');
+                }
+            }
         });
 
         let dataGrid = getGridInstance(this.sfeOperationQuickGridContainer);

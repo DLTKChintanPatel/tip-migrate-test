@@ -28,7 +28,7 @@
                     <div class="col-sm-12 has-feedback">
                         <label>{{vm.vari[0].CH_NUMBER}}</label>
                         <input type="text" maxlength="10" class="form-control" ng-model="vm.domain.queryData.chnumber" capitalize="true"/>
-                        <span ng-click="vm.openComplaintFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                        <span ng-click="vm.openComplaintFind()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                     </div>
                 </div>
                 <div class="row equal-margin">
@@ -72,3 +72,5 @@
         </div>
     </form>
 </div>
+
+<tipcomplaintfindform lang="vm.vari[0]" pagescope="vm"></tipcomplaintfindform>

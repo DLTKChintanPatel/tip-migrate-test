@@ -1,4 +1,4 @@
-// LINT_TAG 92F797C9F0CBE29E703BB856FFF1E3925A27E71F0B6B54643BF4F5C6F27E6BBA
+// LINT_TAG D8019A1F22CAD8C64160B2314B578E92083D3F486FBF36770DD738EEB6B945B9
 'use strict';
 import angular from 'angular';
 import 'angular-ui-router';
@@ -9,19 +9,19 @@ import * as dx from 'DevExpress';
 import Grid from '../../grid/grid';
 import complaintFindFormComponent from './complaintFindForm.component';
 import messageDialogBox from '../../messageDialogBox/messageDialogBox';
-import partNumber from "../partNumberFindForm/partNumberFindForm";
-import customer from "../customerFindForm/customerFindForm";
-import productGroup from "../productGroupFindForm/productGroupFindForm";
-import program from "../programFindForm/programFindForm";
-import project from "../projectFindForm/projectFindForm";
+import partNumberFindForm from "../partNumberFindForm/partNumberFindForm";
+import customerFindForm from "../customerFindForm/customerFindForm";
+import productGroupFindForm from "../productGroupFindForm/productGroupFindForm";
+import programFindForm from "../programFindForm/programFindForm";
+import projectFindForm from "../projectFindForm/projectFindForm";
 
 let complaintFindFormModule = angular.module('complaintfindform', [
     'ui.router', 'ui.bootstrap', 'app.common', 'ui.sortable', 'attachmentBar', 'documentBar', messageDialogBox.name,
-    partNumber.name,
-    customer.name,
-    productGroup.name,
-    program.name,
-    project.name,
+    partNumberFindForm.name,
+    customerFindForm.name,
+    productGroupFindForm.name,
+    programFindForm.name,
+    projectFindForm.name
 ])
 .directive('tipcomplaintfindform', complaintFindFormComponent);
 
