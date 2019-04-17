@@ -168,7 +168,8 @@ class ItemMasterQueryController extends ItemMasterController {
         this.itemmasterdomain.queryObj.externallyManaged = undefined;
         this.itemmasterdomain.queryObj.allowSnSpecialChars = undefined;
         this.itemmasterdomain.queryObj.whoModified = "";
-        this.itemmasterdomain.queryObj.dateModified = null;
+        this.itemmasterdomain.queryObj.dateModifiedFrom = null;
+        this.itemmasterdomain.queryObj.dateModifiedTo = null;
         this.itemmasterdomain.queryObj.businessUnit = this.userData.businessUnit;
         this.itemmasterdomain.queryObj.RStatus = "A";
         this.itemmasterdomain.queryObj.rStatus = "A";
@@ -178,7 +179,8 @@ class ItemMasterQueryController extends ItemMasterController {
         let params ={
             itemMasterQueryObj: angular.copy(this.itemmasterdomain.queryObj)
         }
-        params.itemMasterQueryObj.dateModified = this.itemmasterdomain.queryObj.dateModified? this.dateToFrmtDate(this.itemmasterdomain.queryObj.dateModified) : this.itemmasterdomain.queryObj.dateModified;
+        params.itemMasterQueryObj.dateModifiedFrom = this.itemmasterdomain.queryObj.dateModifiedFrom? this.dateToFrmtDate(this.itemmasterdomain.queryObj.dateModifiedFrom) : this.itemmasterdomain.queryObj.dateModifiedFrom;
+        params.itemMasterQueryObj.dateModifiedTo = this.itemmasterdomain.queryObj.dateModifiedTo? this.dateToFrmtDate(this.itemmasterdomain.queryObj.dateModifiedTo) : this.itemmasterdomain.queryObj.dateModifiedTo;
         this.convertCheckBoxToValues(params.itemMasterQueryObj);
         this.itemMasterQueryService.getItemMasterList(params.itemMasterQueryObj).then(data =>{
             if(data.message){
