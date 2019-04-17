@@ -1,7 +1,8 @@
-// LINT_TAG E84B2C1710637E88EEE7A1F9F62415AEA93440157FA4ED6124D3F0D60A903200
+// LINT_TAG 15C4FDA60B5FDE31558A80B2CEDC3B50D8951CC91CEF5048C7B6014C5944EFFD
 'use strict';
 import $log from 'hlog';
-import ChEscalationController from '../chEscalation.controller'
+import ChEscalationController from '../chEscalation.controller';
+import { openComplaintFindForm } from '../../../../../common/complaintFindForm/complaintFindForm.controller';
 
 class ChEscalationQueryController extends ChEscalationController {
     constructor(chEscalationQueryService, dataService, $state, chEscalationDomain, $stateParams, $q, $scope, $location, $timeout, chEscalationService, messageDialogBoxService) {
@@ -102,8 +103,12 @@ class ChEscalationQueryController extends ChEscalationController {
         }
     }
 
-    openComplaintFindForm() {
+    openComplaintFind() {
+        openComplaintFindForm(this, false);
+    }
 
+    complaintFindFormGridClickOK(row) {
+        this.domain.queryData.chnumber = row.chnumber;
     }
 }
 
