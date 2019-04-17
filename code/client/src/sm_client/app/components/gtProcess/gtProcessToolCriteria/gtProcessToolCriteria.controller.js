@@ -1,4 +1,4 @@
-// LINT_TAG D1986122DBEF356AA8211ACDF0C9CA3025E977D0DE4B261AB5B8A5538169AAB6
+// LINT_TAG F3971C8FF5D773C8A7D2260818B33AFB294D52311B9EACE43C3D7B79B6DDC3A3
 'use strict';
 import $log from 'hlog';
 import moment from 'moment';
@@ -21,6 +21,11 @@ class GtProcessToolCriteriaController extends GtProcessController {
         this.transparentImage = "R0lGODlhAQABAPAAAP///wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw==";
         this.inspectionImage = this.transparentImage;
         this.futureRowIndex = null;
+        this.gtToolUsageGridContainer = 'gtProcessToolGridContainer';
+        this.gtCriteriaGridContainer = 'gtCriteriaGridContainer';
+        this.toolNumEntry = { "toolNum": "", "toolNumDesc": "", "toolBeingValidated": false }; //Tool entered on record tools dialog
+        this.criteriaToolUsageData = []; //Dataset used by the record tools grid.
+
         $scope.$on( 'tip:logout', ( event ) => {
             $log.info( "processToolCriteria tip:logout", event );
             this.removeOrAddListeners( false );
@@ -123,7 +128,7 @@ class GtProcessToolCriteriaController extends GtProcessController {
         };
         gridConfig.onSelectionChanged = ( e ) => {
             $log.info( 'onSelectionChanged', e );
-            if(e.selectedRowsData.length > 0 && e.selectedRowsData[0].critCode != this.selectedCriteria.critCode && this.selectedCriteria.critSn != e.selectedRowsData[0].critSn){
+            if(e.selectedRowsData.length > 0 && e.selectedRowsData[0].critCode != this.selectedCriteria.critCode && this.selectedCriteria.critType != e.selectedRowsData[0].critType){
                 if(this.domain.recordEdited){
                     this.futureRowIndex = this.gtToolCriteriaGridData.indexOf( e.selectedRowsData[0] );
                     if(this.checkPassFail() && this.checkResultText()){
@@ -370,13 +375,15 @@ class GtProcessToolCriteriaController extends GtProcessController {
     }
 
     loadInspectionData () {
-        this.zoom = 1;
-        this.resultRemarksAttachSettings.attachmentGrp = this.selectedCriteria.resultAttachmentGrp;
-        this.instructionAttachSettings.attachmentGrp = this.selectedCriteria.instAttachmentGrp;
-        if ( this.selectedCriteria.attachment != null ) {
-            this.inspectionImage = this.selectedCriteria.attachment;
-        } else {
-            this.inspectionImage = this.transparentImage;
+        if(this.selectedCriteria){
+            this.zoom = 1;
+            this.resultRemarksAttachSettings.attachmentGrp = this.selectedCriteria.resultAttachmentGrp;
+            this.instructionAttachSettings.attachmentGrp = this.selectedCriteria.instAttachmentGrp;
+            if ( this.selectedCriteria.attachment != null ) {
+                this.inspectionImage = this.selectedCriteria.attachment;
+            } else {
+                this.inspectionImage = this.transparentImage;
+            }
         }
     }
 
@@ -466,6 +473,8 @@ class GtProcessToolCriteriaController extends GtProcessController {
         input.scrollTop = scrollPos;
         $log.info( angular.element( input ).val() );
         this.gtToolCriteriaGridData[this.selectedRowIndex].resultText = input.value || '';
+        this.gtToolCriteriaGridData[this.selectedRowIndex].isResultTextRevised = true;
+        this.gtToolCriteriaGridData[this.selectedRowIndex].isEdited = true;
         this.processResultsRemarks( this.gtToolCriteriaGridData[this.selectedRowIndex]);
         this.setHasChanged();
     }
@@ -480,9 +489,19 @@ class GtProcessToolCriteriaController extends GtProcessController {
 
     saveResultRemarksAttachments ( attachmentGrp ) {
         this.setHasChanged();
-        this.selectedCriteria.resultAttachmentGrp = attachmentGrp;
+        this.gtToolCriteriaGridData[this.selectedRowIndex].resultAttachmentGrp = attachmentGrp;
+        this.gtToolCriteriaGridData[this.selectedRowIndex].isEdited = true;
         this.processResultsAttachment( this.gtToolCriteriaGridData[this.selectedRowIndex] );
         
+    }
+
+    processResultsAttachment(rowData) {
+        var critList = this.gtToolCriteriaGridData.filter( c =>{
+            return ( c.critCode === rowData.critCode ) && ( c.critSN === rowData.critSN ) && ( c.critType === rowData.critType );
+        } );
+        critList.forEach( e => {
+            e.resultAttachmentGrp = rowData.resultAttachmentGrp;
+        } );
     }
 
     manageRows(){
@@ -542,7 +561,7 @@ class GtProcessToolCriteriaController extends GtProcessController {
             this.dataService.gtProcessDeleteCritRow( deleteRequest ).then( data =>{
                 data = data.data;
                 this.domain.setToolCriteria(data.toolCriteria);
-                //this.domain.toolCriteria = data.toolCriteria;
+            // let deleteRequest = {
                 this.gtToolCriteriaGridData = this.domain.toolCriteria ? this.domain.toolCriteria : [];
                 this.selectedRowIndex--;
                 this.selectedCriteria = this.gtToolCriteriaGridData[this.selectedRowIndex];
@@ -640,13 +659,220 @@ class GtProcessToolCriteriaController extends GtProcessController {
         } );
     }
 
+    gtRecordToolsClick () {
+        this.getGtRecordToolsGridSettings();
+        this.gtToolCriteriaGridConfig = this.getGridCriteriaModalConfig(this.vari[0]);
+        //JPC 8/18/16 ID#31946
+        //Filter by current criteria.
+        // let rows = getGridInstance( this.gtCriteriaGridContainer ).getSelectedRowsData();
+        // let currRow = rows[0];
+        // this.criteriaToolUsageData = this.gtCritToolData.filter( row => {
+        //     return ( row.critCode === currRow.critCode ) && ( row.critSn === currRow.critSN ) && ( row.critType === currRow.critType );
+        // } );
+        // $log.info( "criteriaToolUsageData", this.criteriaToolUsageData );
+        //modal is already launched by button click.
+    }
+
+    getGtRecordToolsGridSettings () {
+
+        this.gtToolUsageGridConfiguration = this.getGtToolUsageGridConfig( this.vari[0] );
+        //mwi 4/15/2016 #31946 - auto focus does not work in modal windows, so we need to set
+        //focus on the window is shown instead of using auto focus in the html
+        $( '#ipRecordTools' ).on( 'shown.bs.modal', function () {
+            $( '#txtToolNumber' ).focus();
+        } );
+        //mwi 4/15/2016 #31946 - if we are in the tool number text box, we want to tab (keyCode 9) and enter (keyCode 13)
+        //keys to process the tool number entered in the text box
+        $( document ).delegate( '#txtToolNumber', 'keydown', ( e ) => {
+            var keyCode = e.keyCode || e.which;
+            if ( keyCode == 9 || keyCode == 13 ) {
+                e.preventDefault(); //stops the tab key from moving to the next field
+                // if(!this.recordIsViewOnly){
+                this.addTool();
+                // }
+            }
+        } );
+    }
+
+    getGtToolUsageGridConfig ( lang ) {
+        let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
+        gridConfig.columns = this.gtProcessToolCriteriaService.getGtToolUsageColumns( lang, this.$scope, this.$compile );
+        gridConfig.columnAutoWidth = true;
+        gridConfig.scrolling = {
+            "mode": 'virtual'
+        };
+        gridConfig.height = 300;
+        // let superOnContentReady = gridConfig.onContentReady;
+        gridConfig.onContentReady = ( e ) => {
+            $log.info( 'onContentReady', e );
+            this.gridInstance = getGridInstance( this.gtToolUsageGridContainer );
+            var keys = this.gridInstance.getSelectedRowKeys();
+            if ( keys.length == 0 ) {
+                e.component.selectRowsByIndexes( 0 );
+            }
+        };
+        gridConfig.onSelectionChanged = ( e ) => {
+            $log.info( 'onSelectionChanged', e );
+        };
+        gridConfig.onRowClick = ( e ) => {
+            $log.info( 'onRowClick', e );
+        };
+        return gridConfig;
+    }
+
+
+    getGridCriteriaModalConfig ( lang ) {
+        let self = this;
+        let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
+        gridConfig.columns = this.gtProcessToolCriteriaService.getGtCriteriaColumns( lang );
+        gridConfig.columnAutoWidth = true;
+        gridConfig.editing = {
+            "mode":          'cell',
+        };
+        gridConfig.paging = {
+            "pageSize": 10
+        };
+        gridConfig.selection = {
+            mode: 'multiple'
+        };
+        gridConfig.onRowPrepared = ( e ) => {
+            $log.info( 'onRowPrepared', e );
+        };
+        gridConfig.onContentReady = ( e ) => {
+            $log.info( 'onContentReady', e );
+            this.gridInstance = getGridInstance( this.gtToolCriteriaGridContainer );
+            if(this.gtToolCriteriaGridData && this.gtToolCriteriaGridData.length > 0) {
+                //var keys = this.gridInstance.getSelectedRowKeys();
+                if ( !this.selectedGtToolCriteria || !this.selectedGtToolRowIndex ) {
+                    this.selectedGtToolCriteria = this.gtToolCriteriaGridData[0];
+                    e.component.selectRowsByIndexes( 0 );
+                    this.selectedGtToolRowIndex = 0;
+                } else {
+                    this.selectedGtToolCriteria = this.gtToolCriteriaGridData[this.selectedGtToolRowIndex];
+                    e.component.selectRowsByIndexes( this.selectedGtToolRowIndex );
+                }
+                this.getGtCritToolData();
+            }
+        };
+
+        gridConfig.onSelectionChanged = (e) => {
+            $log.info( 'onSelectionChanged', e );
+            this.selectedGtCrits = e.selectedRowsData;
+        }
+
+        gridConfig.onRowClick = ( e ) => {
+            $log.info( 'onRowClick', e );
+            this.selectedGtToolCriteria = e.data;
+            this.selectedGtToolRowIndex = e.dataIndex;
+            this.getGtCritToolData();
+        };
+        gridConfig.onEditorPreparing = ( e ) => {
+            $log.info( 'onEditorPreparing', e );
+        };
+        gridConfig.onEditingStart = ( e ) => {
+            $log.info( 'onEditingStart', e );
+        };
+        return gridConfig;
+    }
+
+    getGtCritToolData(){
+        let params={
+            gtsn: this.selectedGtToolCriteria.gtsn,
+            businessUnit: this.selectedGtToolCriteria.businessUnit
+        };
+        return this.dataService.getGtResultToolUsage(params)
+            .then(data=>{
+                data = data.data;
+                if(data.message){
+                    this.warningMessage = data.message;
+                    angular.element('#gToolCriteriatWarn').modal('show');
+                }
+                else{
+                    this.gtCritToolData = data.gtResultToolUsageList;
+                }
+            })
+    }
+
+    addTool () { //Validate entered Tool Number and save.
+        if ( this.toolNumEntry.toolNum && !this.toolNumEntry.toolBeingValidated ) {
+            this.toolNumEntry.toolNum = angular.uppercase( this.toolNumEntry.toolNum );
+            this.validateAndSaveToolNumberEntry();
+
+            if ( this.failedValidation ) {
+                this.toolNumEntry.toolBeingValidated = false;
+                this.warningMessage = this.failedValidation.message;
+                if ( this.failedValidation.askToContinue ) {
+                    this.modalYesEvent = this.saveToolNumEntered;
+                    if ( this.failedValidation.message == "YES_NO_VARIABLE" ) {
+                        this.warningMessage = this.vari[0].ENTER_VALID_TOOL_SOFT_WARN;
+                    }
+                    angular.element( '#warningMessYesNo' ).modal( 'show' );
+                } else {
+                    angular.element( '#ipInspectInspectWarn' ).modal( 'show' );
+                    this.toolNumEntry.toolNum = "";
+                    this.toolNumEntry.toolNumDesc = "";
+                }
+            } else {
+                this.saveToolNumEntered();
+            }
+        }
+    }
+
+    validateAndSaveToolNumberEntry () {
+        this.failedValidation = null;
+        //Check for duplicate entry for this criteria.
+        this.toolNumEntry.toolBeingValidated = true;
+        // let rows = angular.element('#gridContainer').dxDataGrid('instance').getSelectedRowsData();
+        // this.currentCriteriaRow = rows[0];
+        for(let criteria of this.selectedGtCrits){
+            this.gtProcessToolCriteriaService.validateToolNumber( this.toolNumEntry.toolNum, criteria, this.gtCritToolData, null, this.domain.gtType.gageValidate ).then( validation => {
+                this.toolNumEntry.toolNumDesc = validation.toolNumDesc;
+                $( '#txtToolNumber' ).focus();
+                this.focusId = "txtToolNumber";
+                if ( !validation.validated ) {
+                    this.failedValidation = validation;
+                }
+            } );
+        }
+    }
+
+    saveToolNumEntered () {
+        for(let criteria of this.selectedGtCrits){
+            this.gtProcessToolCriteriaService.saveToolNumEntered( this.toolNumEntry, criteria, this.selectedGtToolCriteria.gtsn, this.selectedGtToolCriteria.businessUnit, this.userData.loginId, this.gtCritToolData, this.criteriaToolUsageData ).then( () => {
+                let dataGrid = getGridInstance( this.gtToolUsageGridContainer );
+                dataGrid.refresh();
+                this.toolNumEntry.toolBeingValidated = false;
+                $( '#txtToolNumber' ).focus();
+            } );
+        }
+        this.toolNumEntry.toolNum = ""; //clear tool entered so the user can scan another tool.
+        this.toolNumEntry.toolNumDesc = "";
+    }
+
+    clickHideWarningYesNo () {
+        angular.element( '#warningMessYesNo' ).modal( 'hide' );
+        this.toolNumEntry.toolNum = "";
+        this.toolNumEntry.toolNumDesc = "";
+        this.doFocus();
+    }
+
+    modalContinueClickYes () {
+        angular.element( '#warningMessYesNo' ).modal( 'hide' );
+        this.modalYesEvent();
+        this.modalYesEvent = null;
+        this.doFocus();
+    }
     openInsertCriteria () {
         this.insertCriteriaObj = [];
+        this.updateBlankCriteria = false;
+        this.instructionsEditMemo = angular.copy(this.gtToolCriteriaGridData[this.selectedRowIndex].instructionText)
+        this.instructionEditAttachSettings.attachmentGrp = angular.copy(this.selectedCriteria.instAttachmentGrp);
         angular.element( "#gtInsertCriteria" ).modal( "show" );
     }
 
     insertCriteriaType ( common ) {
         this.insertCriteriaObj = [];
+        this.updateBlankCriteria = false;
         if ( common == true ) {
             this.insertCriteriaObj.insertCommon = true;
         } else {
@@ -676,6 +902,7 @@ class GtProcessToolCriteriaController extends GtProcessController {
 
     editCriteria ( description ) {
         this.insertCriteriaObj = [];
+        this.updateBlankCriteria = false;
         if ( description == true ) {
             this.insertCriteriaObj.editBlank = true;
         } else {
@@ -724,9 +951,110 @@ class GtProcessToolCriteriaController extends GtProcessController {
                 }
             } );
                                    
-        } else if ( this.insertCriteriaObj.blankDescription != null ) {
+        } else if ( this.insertCriteriaObj.insertBlank ) {
+            angular.element( "#gtInsertCriteria" ).modal( "hide" );
+            //save blank criteria
+            let blankCriteria = {
+                "critCode":     this.selectedCriteria.critCode,
+                "critDesc": this.insertCriteriaObj.blankCriteria,
+                "isNewCriteriaRow": true,
+                "gtsn": this.domain.gtSelectRow.gtsn,
+                "businessUnit": this.userData.businessUnit,
+                "critType": "X",
+                "measurementType": this.selectedCriteria.measurementType,
+            };
+            let insert = {
+                "isInit": false,
+                "assetNumber": this.domain.gtSelectRow.toolNum,
+                "toolCriteria": [],
+                "businessUnit": this.domain.gtSelectRow.businessUnit,
+            }
+            insert.toolCriteria.push(blankCriteria);
+            this.dataService.saveUpdateGtProcess( insert ).then( data =>{
+                data = data.data;
+                if ( data.message ) {
+                    this.domain.ipInspectMessage = data.message;
+                    angular.element( "#gToolCriteriatWarn" ).modal( "show" );
+                } else {
+                    this.domain.setToolCriteria(data.toolCriteria);
+                    //this.domain.toolCriteria = data.toolCriteria;
+                    this.gtToolCriteriaGridData = this.domain.toolCriteria ? this.domain.toolCriteria : [];
+                    this.selectedCriteria = this.gtToolCriteriaGridData[this.selectedRowIndex];
+                }
+            } );
+        } else if ( this.insertCriteriaObj.editBlank ) {
+            angular.element( "#gtInsertCriteria" ).modal( "hide" );
+            this.gtToolCriteriaGridData[this.selectedRowIndex].critDesc = this.insertCriteriaObj.blankDescription;
+            this.gtToolCriteriaGridData[this.selectedRowIndex].isEdited = true;
+            this.InstructionEditUpdate( this.gtToolCriteriaGridData[this.selectedRowIndex] );
+            let insert = {
+                "isInit": false,
+                "assetNumber": this.domain.gtSelectRow.toolNum,
+                "toolCriteria": this.gtToolCriteriaGridData,
+                "businessUnit": this.domain.gtSelectRow.businessUnit,
+            }
+            this.dataService.saveUpdateGtProcess( insert ).then( data =>{
+                data = data.data;
+                if ( data.message ) {
+                    this.domain.ipInspectMessage = data.message;
+                    angular.element( "#gToolCriteriatWarn" ).modal( "show" );
+                } else {
+                    this.domain.setToolCriteria(data.toolCriteria);
+                    //this.domain.toolCriteria = data.toolCriteria;
+                    this.gtToolCriteriaGridData = this.domain.toolCriteria ? this.domain.toolCriteria : [];
+                    this.selectedCriteria = this.gtToolCriteriaGridData[this.selectedRowIndex];
+                }
+            } );
             
+        } else if ( this.insertCriteriaObj.editInstructions ) {
+            angular.element( "#gtInsertCriteria" ).modal( "hide" );
+            this.gtToolCriteriaGridData[this.selectedRowIndex].instAttachmentGrp = this.insertCriteriaObj.attachmentGroup;
+            if(this.insertCriteriaObj.isInstTextRevised){
+                this.gtToolCriteriaGridData[this.selectedRowIndex].instructionText = this.instructionsEditMemo;
+                this.gtToolCriteriaGridData[this.selectedRowIndex].isInstTextRevised = true;
+            }
+            this.gtToolCriteriaGridData[this.selectedRowIndex].isEdited = true;
+            this.InstructionEditUpdate( this.gtToolCriteriaGridData[this.selectedRowIndex] );
+            let insert = {
+                "isInit": false,
+                "assetNumber": this.domain.gtSelectRow.toolNum,
+                "toolCriteria": this.gtToolCriteriaGridData,
+                "businessUnit": this.domain.gtSelectRow.businessUnit,
+            }
+            this.dataService.saveUpdateGtProcess( insert ).then( data =>{
+                data = data.data;
+                if ( data.message ) {
+                    this.domain.ipInspectMessage = data.message;
+                    angular.element( "#gToolCriteriatWarn" ).modal( "show" );
+                } else {
+                    this.domain.setToolCriteria(data.toolCriteria);
+                    //this.domain.toolCriteria = data.toolCriteria;
+                    this.gtToolCriteriaGridData = this.domain.toolCriteria ? this.domain.toolCriteria : [];
+                    this.selectedCriteria = this.gtToolCriteriaGridData[this.selectedRowIndex];
+                }
+            } );
         }
+    }
+
+    changedInstText(){
+        this.updateBlankCriteria = true;
+        this.insertCriteriaObj.isInstTextRevised = true;
+    }
+
+    saveInstructionEditAttachSettings(attachmentGrp){
+        this.updateBlankCriteria = true;
+        this.insertCriteriaObj.attachmentGroup = attachmentGrp;
+    }
+
+    InstructionEditUpdate(rowData) {
+        var critList = this.gtToolCriteriaGridData.filter( c =>{
+            return ( c.critCode === rowData.critCode ) && ( c.critSN === rowData.critSN ) && ( c.critType === rowData.critType );
+        } );
+        critList.forEach( e => {
+            e.instAttachmentGrp = rowData.instAttachmentGrp;
+            e.instructionText = rowData.instructionText;
+            e.critDesc = rowData.critDesc;
+        } );
     }
 
     insertBlankCrit() {

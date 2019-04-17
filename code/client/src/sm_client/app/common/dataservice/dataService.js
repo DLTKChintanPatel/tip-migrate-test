@@ -1,4 +1,4 @@
-// LINT_TAG 79420E6579ABE16ACCBEFB909E9B5D3DAC12FADE584BA18043B3CD230611A158
+// LINT_TAG A56EB2551DEEAF5694DBEA9ED8C976C01D5AF4DF8E531961626C080E95D65B11
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -1272,6 +1272,7 @@ class DataService {
     validateTestInspect(params) {
         return this.doPut('testInspectValidate/validateTestInspect', params, false);
     }
+
     ipSaveTool(params) {
         return this.doPut('IPInspection/saveTool', params, true);
     }
@@ -5977,6 +5978,10 @@ class DataService {
         return this.doPut('gt/saveUpdateGtProcess', params);
     }
 
+    gtSaveTool(params) {
+        return this.doPut('GTInspection/saveTool', params, true);
+    }
+
     massUpdateGtMaster(params) {
         return this.doPut("massUpdateGtMaster", params);
     }
@@ -7109,6 +7114,9 @@ class DataService {
         return this.doPut('gt/getGtPmSchedulingList', params);
     }
 
+    getGtResultToolUsage(params){
+        return this.doPut('gt/getGtResultToolUsage', params);
+    }
     getGtCalResultList(params) {
         return this.doPut('gt/getGtCalResultList', params);
     }
