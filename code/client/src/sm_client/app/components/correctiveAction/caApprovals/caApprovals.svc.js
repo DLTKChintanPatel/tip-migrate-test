@@ -62,15 +62,15 @@ class caApprovalsService {
             },
             {
                 alignment: 'center',
-                dataField: 'na',
+                dataField: 'approvalStatus',
                 caption: lang.N_A,
                 dataType: 'boolean',
                 calculateCellValue: function (data) {
-                    let cellvalue = (data.na == 'T') ? true : false;
+                    let cellvalue = (data.approvalStatus == 'N/A') ? true : false;
                     return cellvalue;
                 },
                 setCellValue: function (rowData, value) {
-                    var newValue = (value == true ? 'T' : 'F');
+                    var newValue = (value == true ? 'N/A' : null);
                     this.defaultSetCellValue(rowData, newValue);
                 },
                 width: '10%'

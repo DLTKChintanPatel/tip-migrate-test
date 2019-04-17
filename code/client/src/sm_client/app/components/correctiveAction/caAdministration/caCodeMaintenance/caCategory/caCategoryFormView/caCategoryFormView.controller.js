@@ -91,6 +91,8 @@ class CACategoryFormViewController extends CACategoryController {
         
         if (this.domain.viewOnly) {
             this.screenIsViewOnly = true;
+            this.domain.createNewDisable = true;
+            this.domain.deleteDisable = this.screenIsViewOnly;
         }
     }
 

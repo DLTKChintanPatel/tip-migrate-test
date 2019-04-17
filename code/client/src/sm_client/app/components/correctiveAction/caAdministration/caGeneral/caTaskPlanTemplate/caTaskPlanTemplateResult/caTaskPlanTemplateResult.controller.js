@@ -22,6 +22,7 @@ class caTaskPlanTemplateResultController extends caTaskPlanTemplateController {
         // this.gridDataCopyBeforeInserting = [];
         if (this.domain.selectedTemplateName) {
             this.dataObject = this.domain.selectedTemplateName;
+            this.curruntDataObjectCopy = angular.copy(this.dataObject);
             this.dateModified = this.frmtDateToDate(this.dataObject.dateModified);
         }
         if (!this.domain.templateNameList) {
@@ -29,6 +30,7 @@ class caTaskPlanTemplateResultController extends caTaskPlanTemplateController {
         }
         if (this.domain.taskPlanTemplateNameData && this.domain.taskPlanTemplateNameData.length > 0) {
             this.templateCaCodeGridData = this.domain.taskPlanTemplateNameData;
+            this.curruntGridDataCopy = angular.copy(this.templateCaCodeGridData );
         } else if(this.domain.selectedTemplateName) {
             this.loadCaCodeTemplateData();
         }
@@ -62,9 +64,9 @@ class caTaskPlanTemplateResultController extends caTaskPlanTemplateController {
         });
 
         $scope.$on('CANCEL_NEW_TEMPLATE', function (event, arg) {
-            self.templateCaCodeGridData = self.curruntGridDataCopy;
-            self.dataObject = self.curruntDataObjectCopy;
-            self.caCodeNotes = self.currunCaCodeNotesCopy;
+            self.templateCaCodeGridData = angular.copy(self.curruntGridDataCopy);
+            self.dataObject = angular.copy(self.curruntDataObjectCopy);
+            self.caCodeNotes = angular.copy(self.currunCaCodeNotesCopy);
             self.disabledLowerDataField = false;
             self.disabledUpperDataField = true;
             self.domain.templateNameDataEdited = false;
@@ -78,6 +80,7 @@ class caTaskPlanTemplateResultController extends caTaskPlanTemplateController {
 
         $scope.$on('TEMPLATE_NAME_CHANGED', function (event, arg) {
             self.templateCaCodeGridData = self.domain.taskPlanTemplateNameData;
+            self.curruntGridDataCopy = angular.copy(self.templateCaCodeGridData);
             if (self.templateCaCodeGridData && self.templateCaCodeGridData.length > 0) {
                 self.selectedCaCodeIndex = 0;
                 self.selectedCaCode = self.templateCaCodeGridData[self.selectedCaCodeIndex];
@@ -144,6 +147,7 @@ class caTaskPlanTemplateResultController extends caTaskPlanTemplateController {
         this.disabledLowerDataField = true;
         this.disabledUpperDataField = false;
         this.dataObject.whoModified = this.userData.loginId;
+        this.dataObject.businessUnit = this.userData.businessUnit;
         this.dateModified = new Date();
         this.dataObject.dateModified = this.dateToFrmtDate(this.dateModified);
     }
@@ -245,6 +249,7 @@ class caTaskPlanTemplateResultController extends caTaskPlanTemplateController {
                         this.dateModified = null;
                         this.domain.taskPlanTemplateNameData = [];
                         this.templateCaCodeGridData = [];
+                        this.curruntGridDataCopy = angular.copy(this.templateCaCodeGridData );
                     }
                     this.domain.disabledNavigationBar = false;
                     break;
@@ -270,12 +275,14 @@ class caTaskPlanTemplateResultController extends caTaskPlanTemplateController {
                     else {
                         this.domain.taskPlanTemplateNameData = data.data.taskPlanTemplateNameData;
                         this.templateCaCodeGridData = data.data.taskPlanTemplateNameData;
+                        this.curruntGridDataCopy = angular.copy(this.templateCaCodeGridData );
                         getGridInstance(this.caTaskPlanTemplateResultListGridContainer).refresh();
                     }
                 });
         } else {
             this.domain.taskPlanTemplateNameData = [];
             this.templateCaCodeGridData = [];
+            this.curruntGridDataCopy = angular.copy(this.templateCaCodeGridData );
         }
     }
 
@@ -398,7 +405,7 @@ class caTaskPlanTemplateResultController extends caTaskPlanTemplateController {
         gridConfig.wordWrapEnabled = true;
         gridConfig.editing = {
             "mode": 'cell',
-            "allowUpdating": true,
+            "allowUpdating": !this.domain.screenIsViewOnly,
         };
         gridConfig.onContentReady = (e) => {
             $log.info('onContentReady', e);
@@ -478,7 +485,7 @@ class caTaskPlanTemplateResultController extends caTaskPlanTemplateController {
                             container.append(`${""} `);
                         }
                         if (options.data.businessUnit == self.userData.businessUnit) {
-                            container.append(self.$compile(`<i class="fa fa-ellipsis-v pull-right cell-findform" ng-click="vm.openGridCaCodeFindForm(${options.rowIndex})"></i>`)(self.scope));
+                            container.append(self.$compile(`<i class="fa fa-ellipsis-v pull-right cell-findform" ng-click=" !vm.domain.screenIsViewOnly && vm.openGridCaCodeFindForm(${options.rowIndex})"></i>`)(self.scope));
                         }
                     };
                     col.validationRules = [
@@ -528,7 +535,7 @@ class caTaskPlanTemplateResultController extends caTaskPlanTemplateController {
 
     openGridCaCodeFindForm(index) {
         let datagrid = getGridInstance(this.caTaskPlanTemplateResultListGridContainer);
-        if (!this.domain.caCodeDataEdited || this.selectedCaCode == datagrid.getKeyByRowIndex(index)) {
+        if ((!this.domain.caCodeDataEdited || this.selectedCaCode == datagrid.getKeyByRowIndex(index) ) && this.dataObject && this.dataObject.businessUnit == this.userData.businessUnit) {
             this.domain.caCodeDataEdited = true;
             this.selectedCaCodeIndex = index;
             this.LocationGridkey = datagrid.getKeyByRowIndex(index);
@@ -660,6 +667,8 @@ class caTaskPlanTemplateResultController extends caTaskPlanTemplateController {
             this.caCodeAttachSettings.attachmentGrp = 0;
             this.caCodeNotes = '';
         }
+        this.currunCaCodeNotesCopy = angular.copy(this.caCodeNotes);
+
     }
 
     updateText() {
