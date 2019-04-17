@@ -221,12 +221,10 @@ public class TCMWORelationsService {
                 .add("RI_PO_LINE_ITEM.SUPPLIER,")
                 .add("TCM_INVENTORY.INVENTORY_ITEM_NUMBER,")
                 .add("TCM_INVENTORY.SHELF_LIFE_EXPIRATION_DATE,")
-                .add("TCM_INVENTORY.REMAINING_ROOM_MINUTES,")
+                .add("TCM_TRANSACTION.ROOM_TEMPERATURE_EXPIRATION_DATE,")
                 .add("TCM_INVENTORY.PRE_RELEASE_NUMBER,")
                 .add("IM_MATERIAL_ALLOCATION.CURE_LOGIN_ID,")
-                .add("IM_MATERIAL_ALLOCATION.OVEN_AUTOCLAVE,")
-                .add("TCM_TRANSACTION.OUT_DATE");
-
+                .add("IM_MATERIAL_ALLOCATION.OVEN_AUTOCLAVE");
 
         sql.add("FROM TCM_WO_RELATION");
 
@@ -240,11 +238,10 @@ public class TCMWORelationsService {
                 .add("AND")
                 .add("TCM_INVENTORY.BUSINESS_UNIT = IM_MATERIAL_ALLOCATION.BUSINESS_UNIT)");
 
-        sql.add(" LEFT JOIN TCM_TRANSACTION ON ( ")
-                .add("TCM_INVENTORY.TRANSACTION_SN = TCM_TRANSACTION.TRANSACTION_SN")
-                .add(" AND ")
-                .add(" TCM_INVENTORY.BUSINESS_UNIT = TCM_TRANSACTION.BUSINESS_UNIT ")
-                .add(" ) ");
+        sql.add("LEFT JOIN TCM_TRANSACTION ON (")
+                .add("TCM_TRANSACTION.TRANSACTION_SN  = TCM_INVENTORY.TRANSACTION_SN")
+                .add("AND")
+                .add("TCM_TRANSACTION.BUSINESS_UNIT = TCM_INVENTORY.BUSINESS_UNIT)");
 
         sql.add("INNER JOIN RI_PO_LINE_ITEM ON (")
                 .add("RI_PO_LINE_ITEM.PO_NUMBER = TCM_INVENTORY.PO_NUMBER")
@@ -290,8 +287,8 @@ public class TCMWORelationsService {
         result.setCured(false);
         result.setEarliestNonCuredAt(results.stream()
                 .filter(k -> k.getAuthor().isEmpty())
-                .min(Comparator.comparing(k -> k.getRemainingRoomMinutes()))
-                .map(k -> k.getRemainingRoomMinutes())
+                .min(Comparator.comparing(k -> k.getRoomExpiresAt().getTime()))
+                .map(k -> k.getRoomExpiresAt().getTime())
                 .orElse(0L)
         );
 

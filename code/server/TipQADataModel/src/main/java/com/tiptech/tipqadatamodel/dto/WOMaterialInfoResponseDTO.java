@@ -60,20 +60,14 @@ class Child {
     @JsonDeserialize(using = UnixDateDeserializer.class)
     private Date shelfExpiresAt;
     @JsonProperty
-    private long remainingRoomMinutes;
+    @JsonDeserialize(using = UnixDateDeserializer.class)
+    private Date roomExpiresAt;
     @JsonProperty
     private String preReleaseNumber;
     @JsonProperty
     private String author;
     @JsonProperty
     private String oven;
-    @JsonProperty
-    @JsonDeserialize(using = UnixDateDeserializer.class)
-    private Date roomExpire;
-    @JsonProperty
-    private Date transactionOut;
-    @JsonProperty
-    private Date roomExpiresAt;
 
     Child(MaterialInfoQueryResultDTO dto) {
         setWorkOrder(dto.getWorkOrder());
@@ -82,11 +76,10 @@ class Child {
         setMaterialSupplier(dto.getMaterialSupplier());
         setInventoryItemNumber(dto.getInventoryItemNumber());
         setShelfExpiresAt(dto.getShelfExpiresAt());
-        setRemainingRoomMinutes(dto.getRemainingRoomMinutes());
+        setRoomExpiresAt(dto.getRoomExpiresAt());
         setPreReleaseNumber(dto.getPreReleaseNumber());
         setAuthor(dto.getAuthor());
         setOven(dto.getOven());
-        setRoomExpiresAt(new Date(dto.getRemainingRoomMinutes()*60*1000 + dto.getTransactionOut().getTime()));
     }
 }
 
