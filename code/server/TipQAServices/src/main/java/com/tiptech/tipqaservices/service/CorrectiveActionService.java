@@ -2571,7 +2571,7 @@ public class CorrectiveActionService extends BaseDAO {
         CaTaskPlanTemplateNameResponseDTO response = new CaTaskPlanTemplateNameResponseDTO();
         List<CaTaskPlanTemplateLowerDTO> res = new ArrayList();
 
-        List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(userInfo.getBusinessUnit());
+        List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
         List<CaTaskPlanTemplateLower> caTaskPlanTemplateLowerData = correctiveActionDAO.getCaTaskPlanTemplateLowerData(request.getTemplateUlsn(), businessUnits);
 
         for (int i = 0; i < caTaskPlanTemplateLowerData.size(); i++) {

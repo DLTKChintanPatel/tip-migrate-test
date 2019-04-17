@@ -54,10 +54,10 @@ public class CaHumanFactorCategoryDAO {
         Criteria cr = session.createCriteria(CaHumanFactorCategory.class);
         cr.add(Restrictions.in("businessUnit", businessUnitList));
         if (!isNullorEmpty(req.getHumanFactorCategory())) {
-            cr.add(Restrictions.eq("humanFactorCategory", req.getHumanFactorCategory()));
+            cr.add(Restrictions.like("humanFactorCategory", req.getHumanFactorCategory()));
         }
         if (!isNullorEmpty(req.getHumanFactorCategoryDesc())) {
-            cr.add(Restrictions.eq("humanFactorCategoryDesc", req.getHumanFactorCategoryDesc()));
+            cr.add(Restrictions.like("humanFactorCategoryDesc", req.getHumanFactorCategoryDesc()));
         }
         if ("I".equals(req.getRStatus())) {
             cr.add(Restrictions.eq("RStatus", "I"));
