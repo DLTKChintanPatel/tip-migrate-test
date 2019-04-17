@@ -1,3 +1,4 @@
+// LINT_TAG 34C7ABD5C7869EAB9ED1BE9D8DD6BA425E161BBB7D92CFA85C4FF616D2C6B1A7
 package com.tiptech.tipqadatamodel.dto;
 
 import com.fasterxml.jackson.annotation.JsonProperty;
@@ -59,11 +60,11 @@ public class TCMInventoryStatusDTO {
         setStatus(e.getStatus());
         setAuthor(e.getAuthor());
         setAuthoredAt(e.getAuthoredAt());
-        setPreventCheckIn(e.isPreventCheckIn() ? "T" : "F");
-        setPreventCheckOut(e.isPreventCheckOut() ? "T" : "F");
-        setPreReleaseState(e.isPreReleaseState() ? "T" : "F");
-        setDefaultForNew(e.isDefaultForNew() ? "T" : "F");
-        setInActive(e.isInActive() ? "T" : "F");
-        setActive(e.isActive() ? "A" : "I");
+        setPreventCheckIn(e.getPreventCheckIn());
+        setPreventCheckOut(e.getPreventCheckOut());
+        setPreReleaseState(e.getPreReleaseState());
+        setDefaultForNew(e.getDefaultForNew());
+        setInActive(e.getInActive());
+        setActive(e.getActive());
     }
 }

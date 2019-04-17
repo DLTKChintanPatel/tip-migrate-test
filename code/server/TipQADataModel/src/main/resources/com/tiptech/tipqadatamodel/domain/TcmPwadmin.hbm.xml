@@ -15,15 +15,15 @@
             <column name="BUSINESS_UNIT" length="3" not-null="true"/>
         </property>
         <property name="conditionalFormattingAllowance" type="long">
-            <column name="CONDITIONAL_FORMATTING_ALLOWANCE" precision="10" scale="0" not-null="true">
+            <column name="CONDITIONAL_FORMATTING_ALW" precision="10" scale="0" not-null="true">
                 <comment>Conditional Formatting Allowances: 0 - Disabled, 1 - User, 2 - Department, 3 - No Restriction</comment>
             </column>
         </property>
         <property name="limitChangeInventoryStatusOnly" type="string">
-            <column name="LIMIT_CHANGE_INVENTORY_STATUS_ONLY" length="1" not-null="true"/>
+            <column name="LIMIT_CHANGE_INV_STAT_ONLY" length="1" not-null="true"/>
         </property>
         <property name="allowInventoryRequalification" type="string">
-            <column name="ALLOW_INVENTORY_REQUALIFICATION" length="1" not-null="true"/>
+            <column name="ALLOW_INV_REQUALIFICATION" length="1" not-null="true"/>
         </property>
         <property name="allowPreReleaseCheckOut" type="string">
             <column name="ALLOW_PRE_RELEASE_CHECK_OUT" length="1" not-null="true"/>

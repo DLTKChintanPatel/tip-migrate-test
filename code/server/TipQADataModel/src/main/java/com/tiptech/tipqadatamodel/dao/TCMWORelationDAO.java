@@ -60,7 +60,7 @@ public class TCMWORelationDAO {
         Session session = factory.getCurrentSession();
         SQLQuery query = session.createSQLQuery(sb.toString());
         query.setParameter("workOrder", workOrder);
-        query.setParameter("active", active ? 'A' : 'I');
+        query.setParameter("active", active ? "A" : "I");
         query.setParameterList("businessUnitList", businessUnits);
 
         try {
@@ -83,7 +83,7 @@ public class TCMWORelationDAO {
         Query<TCMWORelation> q = getSession().createQuery(
                 c.select(r).where(
                         b.equal(r.get("parentName"), parent),
-                        b.equal(r.get("active"), active),
+                        b.equal(r.get("active"), active ? "A":"I"),
                         r.get("businessUnit").in(businessUnits)
                 )
         );
@@ -107,7 +107,7 @@ public class TCMWORelationDAO {
                 c.select(r).where(
                         b.equal(r.get("parentName"), parent),
                         b.equal(r.get("childName"), child),
-                        b.equal(r.get("active"), active),
+                        b.equal(r.get("active"), active ? "A": "I"),
                         r.get("businessUnit").in(businessUnits)
                 )
         );
@@ -128,6 +128,11 @@ public class TCMWORelationDAO {
         return e;
     }
 
+     public TCMWORelation deleteRelation(TCMWORelation e) {
+        getSession().delete(e);
+        return e;
+    }
+    
     <T> T getSingleOrNull(Query<T> query) {
         try {
             return query.getSingleResult();

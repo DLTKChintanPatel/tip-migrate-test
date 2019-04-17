@@ -1,4 +1,4 @@
-// LINT_TAG 768FFEB0A4086742D4D092A848729715FBC5E5946970D1447708FC50746221AF
+// LINT_TAG A30E7C86360E8D3D094E5A50D2575D2283BAF131215038DFD0D63F82DE724CB2
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.GWorkOrderDAO;
@@ -146,7 +146,7 @@ public class TCMWORelationsService {
                         .map(this::setAuthor)
                         .map(this::deactivateRelation)
                         .map(this::validateBusinessUnit)
-                        .forEach(relationDAO::updateRelation);
+                        .forEach(relationDAO::deleteRelation);
             } catch (ConstraintViolationException e) {
                 throw new Conflict("The target child already exists");
             }
@@ -164,7 +164,7 @@ public class TCMWORelationsService {
         e.setQuantity(c.getQuantity().longValue());
         e.setScheduledDate(c.getScheduledDate());
         e.setReleaseDate(c.getReleaseDate());
-        e.setActive("A".equals(c.getActive()));
+        e.setActive(c.getActive());
 
         return e;
     }
@@ -201,12 +201,12 @@ public class TCMWORelationsService {
     }
 
     private TCMWORelation activateRelation(TCMWORelation c) {
-        c.setActive(true);
+        c.setActive("A");
         return c;
     }
 
     private TCMWORelation deactivateRelation(TCMWORelation c) {
-        c.setActive(false);
+        c.setActive("I");
         return c;
     }
 
@@ -260,7 +260,7 @@ public class TCMWORelationsService {
         NativeQuery query = session.createNativeQuery(sql.toString());
 
         query.setParameter("workOrder", parentWorkOrder);
-        query.setParameter("rStatus", String.valueOf(active ? 1 : 0));
+        query.setParameter("rStatus", active ? "A" : "I");
         query.setParameterList("businessUnits", unitService.getBusinessUnitList(userInfo.getBusinessUnit()));
 
         List<MaterialInfoQueryResultDTO> results = new ArrayList<>();

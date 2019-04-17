@@ -2,14 +2,14 @@
 <!DOCTYPE hibernate-mapping PUBLIC "-//Hibernate/Hibernate Mapping DTD 3.0//EN" "http://www.hibernate.org/dtd/hibernate-mapping-3.0.dtd">
 <!-- Generated Mar 28, 2019 6:13:00 PM -->
 <hibernate-mapping>
-    <class name="com.tiptech.tipqadatamodel.domain.ImSetup" optimistic-lock="version" table="IM_SETUP">
+    <class name="com.tiptech.tipqadatamodel.domain.ImSetup" optimistic-lock="version" table="TCM_SETUP">
         <comment>IM Module Setup Parameters.</comment>
         <id name="imSetupPk" type="long">
-            <column name="IM_SETUP_PK" precision="10" scale="0"/>
+            <column name="TCM_SETUP_PK" precision="10" scale="0"/>
             <generator class="identity" />
         </id>
         <property name="allowShelfLifeExpirationEntry" type="string">
-            <column name="ALLOW_SHELF_LIFE_EXPIRATION_ENTRY" length="1"/>
+            <column name="ALW_SHELF_LIFE_EXP_ENTRY" length="1"/>
         </property>
         <property name="businessUnit" type="string">
             <column name="BUSINESS_UNIT" length="3" not-null="true"/>

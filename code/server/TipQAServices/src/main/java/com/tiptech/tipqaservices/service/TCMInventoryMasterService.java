@@ -160,7 +160,7 @@ public class TCMInventoryMasterService {
         
         if(workOrder != null && inventory != null) {
             TCMInventoryStatus tCMInventoryStatus = temperatureControlledMaterialDAO.getInventoryStatus(inventory.getInventoryStatus(), businessUnitList);
-            if(tCMInventoryStatus != null && tCMInventoryStatus.getStatus().equals("IN")) {
+            if(tCMInventoryStatus != null && tCMInventoryStatus.getStatus().equals("OUT")) {
                 MaterialAllocationDTO materialAllocation = new MaterialAllocationDTO();
                 materialAllocation.setWorkOrder(workOrder.getWorkOrder());
                 materialAllocation.setPartNumber(workOrder.getPartNumber());

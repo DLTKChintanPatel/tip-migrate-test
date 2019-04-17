@@ -1,4 +1,4 @@
-// LINT_TAG E89C8C154C9E13DA9698D62D52EED325EDE8D1FBB18F5571BF1F91BB22A0F150
+// LINT_TAG 4E437A3020481CC8D3782A08F99F9BA34AD1191C014679FF98475CCC68974584
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.ImSetup;
@@ -51,7 +51,7 @@ public class TemperatureControlledMaterialDAO extends BaseDAO {
     
     public long getMaxImSetupRevision(String businessUnit) {
         StringBuilder sql = new StringBuilder();
-        sql.append("SELECT MAX(REVISION) AS MAXSN FROM IM_SETUP WHERE BUSINESS_UNIT = :bu ");
+        sql.append("SELECT MAX(REVISION) AS MAXSN FROM TCM_SETUP WHERE BUSINESS_UNIT = :bu ");
 
         Session session = sessionFactory.getCurrentSession();
         NativeQuery query = session.createNativeQuery(sql.toString());
@@ -165,16 +165,16 @@ public class TemperatureControlledMaterialDAO extends BaseDAO {
         sql.append(" WHERE  IM_MATERIAL_ALLOCATION.WORK_ORDER  IN (:workOrderList)   ");
         sql.append("        AND TCM_INVENTORY.BUSINESS_UNIT IN (:buList)  ");
         sql.append("        AND TCM_INVENTORY.R_STATUS = 'A'  ");
-        sql.append("        AND TCM_INV_STAT.PREVENT_CHECK_OUT = '0'  ");
+        sql.append("        AND TCM_INV_STAT.PREVENT_CHECK_OUT = 'F'  ");
         if("F".equals(pwadmin.getAllowPreReleaseCheckOut())) {
-            sql.append("        AND TCM_INV_STAT.PRE_RELEASE = '0'  ");
+            sql.append("        AND TCM_INV_STAT.PRE_RELEASE = 'F'  ");
         } else {
-            sql.append("        AND ( TCM_INV_STAT.PRE_RELEASE = '0'  ");
+            sql.append("        AND ( TCM_INV_STAT.PRE_RELEASE = 'F'  ");
             sql.append("               OR ( TCM_INVENTORY.PRE_RELEASE_NUMBER IS NOT NULL )  ");
             sql.append("               OR ( TCM_INVENTORY.PRE_RELEASE_NUMBER <> '' ) )  ");
         }
-        sql.append("        AND TCM_INV_STAT.IN_ACTIVE = '0'  ");
-        sql.append("        AND TCM_INV_STAT.R_STATUS = '1'  ");
+        sql.append("        AND TCM_INV_STAT.IN_ACTIVE = 'F'  ");
+        sql.append("        AND TCM_INV_STAT.R_STATUS = 'A'  ");
         sql.append("        AND TCM_INV_STAT.STATUS = :statusType  ");
         
         Session session = sessionFactory.getCurrentSession();

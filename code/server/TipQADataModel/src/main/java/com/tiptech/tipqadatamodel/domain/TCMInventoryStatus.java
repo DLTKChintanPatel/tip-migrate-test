@@ -1,4 +1,4 @@
-// LINT_TAG 5F37EE516065A12A1C97971A507A07E9B1C646C326B626D0D590BB65F46C7600
+// LINT_TAG 2E23206632E433DEB4C04BDE57A5668CC6F5D6DD863379C661B475AAD4F72B64
 package com.tiptech.tipqadatamodel.domain;
 
 import lombok.Getter;
@@ -17,10 +17,10 @@ public class TCMInventoryStatus extends DomainBase implements Serializable {
     private String businessUnit;
     private String author;
     private Date authoredAt;
-    private boolean preventCheckIn;
-    private boolean preventCheckOut;
-    private boolean preReleaseState;
-    private boolean defaultForNew;
-    private boolean inActive;
-    private boolean active;
+    private String preventCheckIn;
+    private String preventCheckOut;
+    private String preReleaseState;
+    private String defaultForNew;
+    private String inActive;
+    private String active;
 }

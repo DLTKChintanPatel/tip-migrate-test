@@ -1,3 +1,4 @@
+// LINT_TAG 9D11215331D33CD24EC70838546C526EB31254047605305D2E537E341BBC19EF
 package com.tiptech.tipqadatamodel.domain;
 
 
@@ -16,7 +17,7 @@ public class TCMAllocationStatus extends DomainBase implements Serializable {
     private String businessUnit;
     private String author;
     private Date authoredAt;
-    private boolean preventMaterialUsage;
-    private boolean defaultForNewAllocation;
-    private boolean active;
+    private String preventMaterialUsage;
+    private String defaultForNewAllocation;
+    private String active;
 }
