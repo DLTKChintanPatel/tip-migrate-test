@@ -1,8 +1,8 @@
-// LINT_TAG 7FF635BB00A804FAB6DE850C575B0D749B9CCCD23DE6D5DA85AF9646754310F8
+// LINT_TAG E48A60D95EE8053AC6D60308BF120E81C8631069DC1AB417706E813FCF253F0
 'use strict';
 import ComponentController from './../../components.controller';
 import {openLoginIdFindForm} from './../../common/loginIdFindForm/loginIdFindForm.controller';
-
+import moment from 'moment';
 class InventoryMasterController extends ComponentController {
     constructor(name, dataService, $state, $q, $scope, inventoryMasterDomain, inventoryMasterService, $stateParams, $compile, $timeout, messageDialogBoxService) {
         super(name, dataService, $state, $q, $scope);

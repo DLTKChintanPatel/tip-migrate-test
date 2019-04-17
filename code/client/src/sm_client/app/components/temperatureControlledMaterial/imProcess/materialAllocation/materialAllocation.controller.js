@@ -1,4 +1,4 @@
-// LINT_TAG 2BC6E7B78B2786DE51E0DBEF5DCB64ECECA6F33F8ABFDE00EB8CDCA12ED655EB
+// LINT_TAG 979E465ADB8F6A213E45E79D7D76C13CBDA5F5096A38B8486E366F71D6340DD9
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../../components.controller';
@@ -150,6 +150,7 @@ class MaterialAllocationController extends ComponentController {
             if(result.message){
                 this.showWarningMessage(result.message, this.enums.MESSAGE_DIALOG_BOX.OK); 
             } else{
+                this.allocationStatusList = [];
                 result.data.forEach(element => {
                     if(element.defaultForNewAlloc === 'T'){
                         this.allocationStatusList.push(element);

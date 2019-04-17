@@ -1,4 +1,4 @@
-// LINT_TAG 52143C9EC0106BCB3B8B2AB4AF954D4E123FC5A7E9F8C76AE35934AD0F7B8BAC
+// LINT_TAG D94F76A2DCC147633FD51493D9D45C893036C9B0F9254E1C04CCF5AD5351193C
 'use strict';
 import $log from 'hlog';
 import ComponentController from './../../../components/components.controller';
@@ -60,7 +60,8 @@ class TcmTransactionInController extends ComponentController {
 
     getAllocationStatusList() {
         let params = {
-            businessUnit: this.userData.businessUnit
+            businessUnit: this.userData.businessUnit,
+            rStatus: "A"
         };
         this.tcmTransactionInService.getAllocationStatusList(params).then(data => {
             if (data.message) {
