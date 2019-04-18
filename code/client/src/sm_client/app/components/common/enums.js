@@ -1,4 +1,4 @@
-// LINT_TAG 7F53BF82A0F581D94487FDF4D4866098BA3600E911E6F94CC1418BEAEC3D972E
+// LINT_TAG 64C9BBFFC5E6A539211E1C40296142904F8AD5868788313E04B23800279DB8BA
 'use strict';
 
 class Enums {
@@ -158,6 +158,7 @@ class Enums {
         this.GT_STD_TOOL_NUM_GENERIC_NAME = "stdToolNumGenericName";
         this.MAINT_SCHEDULING_CONTAINER = "maintSchedulingContainer";
         this.MAINT_SCHEDULING_GENERIC_NAME = "maintSchedulingGenericName";
+        this.GT_PREVIEW_CRIT_GRID_CONTAINER = "gtPreviewCritGridContainer";
 
         //SN
         this.SN_RANGE_GRID_CONTAINER = 'snRangeGridContainer';

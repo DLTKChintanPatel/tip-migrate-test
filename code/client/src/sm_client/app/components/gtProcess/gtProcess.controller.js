@@ -1,4 +1,4 @@
-// LINT_TAG 84D51CD3A83DDFA028C00AF1161CFF197A4B454249824BA53DD6EAB6B5EF11A9
+// LINT_TAG B2334D67362893FAB08F99FD48B0E70D4B351E05E4B845920DAF79CA3A24D32F
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -303,6 +303,86 @@ class GtProcessController extends ComponentController {
                     this.domain.ncPwadmin = data.data.ncPwAdmin;
                 }
             });
+        }
+    }
+
+    getPreviewCrit() {
+        if(!this.objectIsEmpty(this.domain.gtSelectRow)) {
+            let params = {
+                "loginId": this.userData.loginId,
+                "businessUnit": this.userData.businessUnit,
+                "gtsn": this.domain.gtSelectRow.gtsn,
+                "calType": this.domain.processChoice,
+                "commRefNum": this.domain.gtSelectRow.crCommRefNum,
+                "toolNum": this.domain.gtSelectRow.toolNum,
+                "toolsType": this.domain.gtSelectRow.pmType
+            };
+            this.dataService.getGtPreviewCrit(params).then(data => {
+                $log.info('get pwadmin: ', data);
+                if (data.data.message) {
+                    this.$state.go('error', { "data": data.data.message });
+                } else {
+                    this.domain.gtPreviewCriteria = data.data.gtPreviewCriteria;
+                    angular.element('#previewCritModal').modal('show');
+                }
+            });
+        }
+    }
+
+    IsCritSelected() {
+        if (!this.objectIsEmpty(this.domain.gtSelectRow)) {
+            return true;
+        } else {
+            return false;
+        }
+    }
+
+    getGtPreviewCritGridConfig(self) {
+        //Load default config from Grid Component
+        let gridConfig = new GridController().getGridDefaultConfig();
+        gridConfig.columns = self.gtProcessService.getGtCriteriaColumns(self.vari[0]);
+        gridConfig.columnAutoWidth = true;
+        gridConfig.wordWrapEnabled = true;
+        gridConfig.allowColumnReordering = true;
+        gridConfig.export = {
+            enabled: false
+        };
+        gridConfig.grouping = {
+            "autoExpandAll": false
+        };
+        gridConfig.groupPanel = {
+            "visible": false
+        };
+        gridConfig.scrolling = {
+            mode: 'infinite'
+        }
+        gridConfig.height = 250;
+        gridConfig.width = "100%";
+        gridConfig.bindingOptions = {
+            dataSource: 'vm.results',
+        };
+        let superOnContentReady = gridConfig.onContentReady;
+        gridConfig.onContentReady = (e) => {
+            $log.info('onContentReady');
+            superOnContentReady(e);
+            let dataGrid = getGridInstance(this.gtPreviewCritGridContainer);
+            let selectedRows = dataGrid.getSelectedRowsData();
+            if(!selectedRows || selectedRows.length == 0) {
+                dataGrid.selectRows(this.domain.gtPreviewCriteria[0], false);
+            }
+        }
+
+        return gridConfig;
+    }
+
+    openPreviewCriteriaModal(){
+        if(this.domain.gtSelectRow.inspStatus == 'W'){
+            this.gtPreviewCritGridContainer = this.enums.GT_PREVIEW_CRIT_GRID_CONTAINER;
+            this.gtPreviewCritGridConfig = this.getGtPreviewCritGridConfig(this);
+            this.getPreviewCrit();
+        }else{
+            this.warningMessage = this.vari[0].ONLY_WAITING_INSP_PREVIEW_WARRING;
+            angular.element('#inspectionWarning').modal('show');
         }
     }
 }
