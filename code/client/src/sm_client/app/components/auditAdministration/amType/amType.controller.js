@@ -196,12 +196,12 @@ class AmTypeController extends ComponentController {
             lockFactoryFld: 'F',
             lockProjectFld: 'F',
             resetEscIfReassign: 'F',
-            allowCompleteWithoutCa: 'F',
+            allowCompleteWithoutCa: 'N',
             attachmentGrp: 0,
             typeCostPopup: 'N',
             popupComplete: 'F',
             lockDateCompleted: 'T',
-            passCritInstToCa: 'F',
+            passCritInstToCa: 'T',
             reqPassFail: 'N',
             clearSupplier: 'F',
             clearProject: 'F',
@@ -220,10 +220,10 @@ class AmTypeController extends ComponentController {
             reqApprovalBeforeComplete: 'F',
             fracasValidate: 'F',
             siteCodeValidate: 'F',
-            showTabProcessCode: 'F',
-            showTabCommCode: 'F',
-            showTabPartGroup: 'F',
-            showTabPartNumber: 'F'
+            showTabProcessCode: 'T',
+            showTabCommCode: 'T',
+            showTabPartGroup: 'T',
+            showTabPartNumber: 'T'
         };
 
         this.domain.amTypeGridData.push(newAuditType);

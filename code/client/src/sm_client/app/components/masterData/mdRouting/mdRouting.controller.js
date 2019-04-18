@@ -1,4 +1,4 @@
-// LINT_TAG 3F161BA01CB3524FC33172A802A385AE491277F8C6503C6FFABB5CCB1A37E148
+// LINT_TAG 3ACC7C1BAFD6CB6DC747B2981C63ED142078E440567FEC95EFBCCD0F5878DE9B
 'use strict';
 import masterDataController from '../masterData.controller';
 import GridController from '../../grid/grid.controller';
@@ -402,7 +402,7 @@ class mdRoutingController extends masterDataController {
             routeCode: routeData.routeCode,
             routeRev: routeData.routeRev,
             alternate: routeData.alternate,
-            rStatus: routeData.rStatus,
+            rStatus: routeData.rstatus,
             routingSequenceId: routeData.routingSequenceId,
         }
          this.dataService.getRoutingData(params)
@@ -443,7 +443,7 @@ class mdRoutingController extends masterDataController {
             {
                 alignment: 'center',
                 dataField: 'mrpRouteRev',
-                caption: lang.MPR_REVISION
+                caption: lang.MRP_REVISION
             },
             {
                 alignment: 'center',

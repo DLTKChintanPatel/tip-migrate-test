@@ -34,7 +34,7 @@
     <div class="row">
         <div class="col-sm-12">
             <label>{{ vm.vari[0].REVIEW_APPROVAL_COMMENTS }}</label>
-            <div id="reviewApprovalComments" contenteditable="true" class="form-control input-md" style="overflow:auto;resize:both;height:500px"></div>
+            <div id="reviewApprovalComments" ng-model="vm.critRecord.reviewText" ng-change="vm.reviewTextEdited()" contenteditable="true" class="form-control input-md" style="overflow:auto;resize:both;height:500px"></div>
         </div>
     </div>
 </div>
