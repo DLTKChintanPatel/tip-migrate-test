@@ -1,4 +1,4 @@
-// LINT_TAG CEE6749FBBFFEB1D4A3346A573F7B65C9DC290E01CC3F97C9092D8A93EEA9167
+// LINT_TAG 19EA2323044936FEBBF17F59677DF7533EC6CF95EDE1C46F3763140BFBDD1BA0
 'use strict';
 import mdRoutingController from '../mdRouting.controller';
 import GridController from '../../../grid/grid.controller';
@@ -75,17 +75,27 @@ class mdRoutingListController extends mdRoutingController {
         };
         gridConfig.onSelectionChanged = ( e ) => {
             $log.info( 'onSelectionChanged', e );  
-            self.domain.selectedRoutingIndex = self.domain.routingList.indexOf(e.selectedRowsData[0]);
-            self.domain.selectedRouting = self.domain.routingList[self.domain.routingList.indexOf(e.selectedRowsData[0])];           
+            // self.domain.selectedRoutingIndex = self.domain.routingList.indexOf(e.selectedRowsData[0]);
+            // self.domain.selectedRouting = self.domain.routingList[self.domain.routingList.indexOf(e.selectedRowsData[0])];           
         };
         gridConfig.onRowClick = ( e ) => {
             $log.info( 'onRowClick', e );
-            if (gridDoubleClick(e)) {
-                self.getRouteCodeData(self.domain.selectedRouting,true);  
+
+            self.domain.selectedRoutingIndex = self.domain.routingList.indexOf(e.data);
+            self.domain.selectedRouting = e.data;
+            if (this.clickTimer && this.lastRowClickedId === e.rowIndex) {
+                clearTimeout(this.clickTimer);
+                this.clickTimer = null;
+                this.lastRowClickedId = e.rowIndex;
+                self.getRouteCodeData(self.domain.selectedRouting, true);
             } else {
-                self.domain.selectedRoutingIndex = self.domain.routingList.indexOf(e.data);
-                self.domain.selectedRouting = e.data;
+                this.lastRowClickedId = e.rowIndex;
+                this.clickTimer = setTimeout(function () {
+                    // console.log('single');
+                    self.getRouteCodeData(self.domain.selectedRouting, false);
+                }, 350);
             }
+            
         };
         return gridConfig;
     }
