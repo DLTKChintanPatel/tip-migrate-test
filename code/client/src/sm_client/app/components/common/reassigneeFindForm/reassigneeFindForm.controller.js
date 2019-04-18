@@ -13,9 +13,11 @@ var viewLoginIdOnly = false;
 var multiSelect = false;
 var isApproval = false;
 var funcModule = "";
+var timeout;
+var thisScope;
 
 class ReassigneeFindFormController {
-    constructor($stateParams, $state, $q, $scope, $compile, dataService) {
+    constructor($stateParams, $state, $q, $scope, $compile, dataService, $timeout) {
         this.name = 'assigneeFindForm';
         this.dataService = dataService
         this.assigneeListGridContainer = 'assigneeListGridContainer'
@@ -24,6 +26,10 @@ class ReassigneeFindFormController {
         this.enums = new Enums();
         this.$scope = $scope;
         this.$compile = $compile;
+        this.searchBy = "";
+        this.hideSearchOn = false;
+        timeout = $timeout;
+        thisScope = this;
         this.initialize();
 
     }
@@ -724,6 +730,13 @@ export function openPersonApprovalGroupModal(pageScope, fromModule, approvalOnly
     viewApprovalGroupOnly = approvalOnly;
     angular.element('#findAssigneeModel').modal('show');
     angular.element('#approvalGroupQueryTab').trigger('click');
+    if(approvalOnly){
+
+        timeout(()=>{
+                thisScope.searchBy = "apprGroup";
+                thisScope.hideSearchOn = true;
+            }, 0);
+    }
     if (selectionModeMultiple) {
         if (selectionModeMultiple == true) {
             multiSelect = true;

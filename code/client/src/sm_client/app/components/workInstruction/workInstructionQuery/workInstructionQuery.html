@@ -68,8 +68,19 @@
                         </div>
                         <div class="row">
                             <div class="col-md-6">
-                                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DATE_REVISED}}">{{vm.vari[0].DATE_REVISED}}</label>
-                                <input type="text" class="form-control" ng-model="vm.domain.queryData.dateRevised">
+                                <fieldset class="scheduler-border">
+                                    <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].DATE_REVISED}}">{{vm.vari[0].DATE_REVISED}}</legend>
+                                    <div class="row">
+                                        <div class="col-md-12">
+                                            <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].FROM}}">{{vm.vari[0].FROM}}</label>
+                                            <input type="date" class="form-control" ng-model="vm.domain.queryData.dateRevisedFrom">
+                                        </div>
+                                        <div class="col-md-12">
+                                            <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].TO}}">{{vm.vari[0].TO}}</label>
+                                            <input type="date" class="form-control" ng-model="vm.domain.queryData.dateRevisedTo">
+                                        </div>
+                                    </div>
+                                </fieldset>
                             </div>
                             <div class="col-md-6">
                                 <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].REVISED_BY}}">{{vm.vari[0].REVISED_BY}}</label>
@@ -201,8 +212,8 @@
         
                 <div class="row">
                     <div class="col-sm-12 col-md-4 col-lg-4">
-                        <label for="mdDateAddedToSystem">{{vm.vari[0].DATE_ADDED_TO_SYSTEM}}</label>
-                        <input type="date" class="form-control input-sm" ng-model="vm.domain.dataObject.mdDateAddedToSystem">
+                        <label for="mdOrderQty">{{vm.vari[0].ORDER_QUANTITY}}</label>
+                        <input type="number" class="form-control   input-sm" ng-model="vm.domain.dataObject.mdOrderQty" >
                     </div>
                     <div class="col-sm-12 col-md-4 col-lg-4">
                         <label for="mdSubJobNumber">{{vm.vari[0].SUB_JOB_NUMBER}}</label>
@@ -212,24 +223,54 @@
                         <label for="mdCustomerNumber">{{vm.vari[0].CUSTOMER_NUM}}</label>
                         <input class="form-control   input-sm" ng-model="vm.domain.dataObject.mdCustomerNumber" capitalize="true">
                         <span ng-click="vm.openCustomerFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
-                        <!-- <span ng-click="vm.queryCustomer()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback">
-                            <i class="fa fa-ellipsis-v"></i>
-                        </span> -->
                     </div>
                 </div>
         
                 <div class="row">
                     <div class="col-sm-12 col-md-4 col-lg-4">
-                        <label for="mdOrderQty">{{vm.vari[0].ORDER_QUANTITY}}</label>
-                        <input type="number" class="form-control   input-sm" ng-model="vm.domain.dataObject.mdOrderQty" >
+                        <fieldset class="scheduler-border">
+                            <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].DATE_ADDED_TO_SYSTEM}}">{{vm.vari[0].DATE_ADDED_TO_SYSTEM}}</legend>
+                            <div class="row">
+                                <div class="col-md-12">
+                                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].FROM}}">{{vm.vari[0].FROM}}</label>
+                                    <input type="date" class="form-control" ng-model="vm.domain.dataObject.mdDateAddedToSystemFrom">
+                                </div>
+                                <div class="col-md-12">
+                                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].TO}}">{{vm.vari[0].TO}}</label>
+                                    <input type="date" class="form-control" ng-model="vm.domain.dataObject.mdDateAddedToSystemTo">
+                                </div>
+                            </div>
+                        </fieldset>
                     </div>
                     <div class="col-sm-12 col-md-4 col-lg-4">
-                        <label for="mdDateReleased">{{vm.vari[0].DATE_RELEASED}}</label>
-                        <input type="date" class="form-control input-sm" ng-model="vm.domain.dataObject.mdDateReleased">
+                        <fieldset class="scheduler-border">
+                            <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].DATE_RELEASED}}">{{vm.vari[0].DATE_RELEASED}}</legend>
+                            <div class="row">
+                                <div class="col-md-12">
+                                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].FROM}}">{{vm.vari[0].FROM}}</label>
+                                    <input type="date" class="form-control" ng-model="vm.domain.dataObject.mdDateReleasedFrom">
+                                </div>
+                                <div class="col-md-12">
+                                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].TO}}">{{vm.vari[0].TO}}</label>
+                                    <input type="date" class="form-control" ng-model="vm.domain.dataObject.mdDateReleasedTo">
+                                </div>
+                            </div>
+                        </fieldset>
                     </div>
                     <div class="col-sm-12 col-md-4 col-lg-4">
-                        <label for="mdDateCompletionScheduled">{{vm.vari[0].DATE_COMPLETION_SCHEDULED}}</label>
-                        <input type="date" class="form-control input-sm" ng-model="vm.domain.dataObject.mdDateCompletionScheduled">
+                        <fieldset class="scheduler-border">
+                            <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].DATE_COMPLETION_SCHEDULED}}">{{vm.vari[0].DATE_COMPLETION_SCHEDULED}}</legend>
+                            <div class="row">
+                                <div class="col-md-12">
+                                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].FROM}}">{{vm.vari[0].FROM}}</label>
+                                    <input type="date" class="form-control" ng-model="vm.domain.dataObject.mdDateCompletionScheduledFrom">
+                                </div>
+                                <div class="col-md-12">
+                                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].TO}}">{{vm.vari[0].TO}}</label>
+                                    <input type="date" class="form-control" ng-model="vm.domain.dataObject.mdDateCompletionScheduledTo">
+                                </div>
+                            </div>
+                        </fieldset>
                     </div>
                 </div>
         
