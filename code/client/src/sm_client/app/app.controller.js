@@ -3621,6 +3621,12 @@ class AppController extends ComponentController {
                                         "name": lang.AUDIT_MANAGEMENT,
                                         "url": "app.auditprocess.auditlist",
                                         "accessType":  (this.userData.menuAccessMap.AMfrmAMAudit384 ? this.userData.menuAccessMap.AMfrmAMAudit384.accessType : "N")
+                                    }, 
+                                    {
+                                        "isVisible": this.userCanViewPage('AMfrmAmAuditMaint384'),
+                                        "name": lang.AUDIT_SCHEDULING,
+                                        "url": "app.auditscheduling.auditschedulinglist",
+                                        "accessType": (this.userData.menuAccessMap.AMfrmAmAuditMaint384 ? this.userData.menuAccessMap.AMfrmAmAuditMaint384.accessType : "N")
                                     }
                                 ]
                             }
