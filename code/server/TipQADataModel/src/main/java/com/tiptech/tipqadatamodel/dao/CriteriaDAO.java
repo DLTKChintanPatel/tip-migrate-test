@@ -1088,7 +1088,8 @@ public class CriteriaDAO extends BaseDAO{
            }
         }
         if(critDate != null){
-           cr.add(Restrictions.eq("critDate", critDate));
+           cr.add(Restrictions.ge("critDate", critDate));
+           cr.add(Restrictions.lt("critDate", dateUtils.addDay(critDate, 1)));
         }
         if(!isNullorEmpty(whoModified)){
            if(whoModified.contains("%") || whoModified.contains("_")){
