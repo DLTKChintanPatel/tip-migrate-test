@@ -1,9 +1,9 @@
-// LINT_TAG B2334D67362893FAB08F99FD48B0E70D4B351E05E4B845920DAF79CA3A24D32F
+// LINT_TAG C8331CACF6183728C56B2F033FF6865CEDEEAC883CB58B554781C1383CC38E5F
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
 import GridController from '../grid/grid.controller';
-import { gridGetSelectedRowsDataAll } from '../grid/grid.controller';
+import { gridGetSelectedRowsDataAll, getGridInstance } from '../grid/grid.controller';
 
 class GtProcessController extends ComponentController {
     // constructor(name, dataService, $state, $stateParams, $q, doSync, $scope) {
