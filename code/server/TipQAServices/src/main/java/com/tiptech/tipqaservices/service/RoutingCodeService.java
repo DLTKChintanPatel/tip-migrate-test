@@ -1,4 +1,4 @@
-// LINT_TAG CEEC26246EAC77B8EC4E1F1CEE448648E61420C48F103C6BEADCD53A04242AD8
+// LINT_TAG E2A8AA6E4048526AD13C5F057FC4457425585CCBA78AAC4DE9675E1D2690F050
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -41,17 +41,20 @@ import org.springframework.stereotype.Service;
 @Service(value = "RoutingCodeService")
 public class RoutingCodeService {
     
-    @Autowired 
-    private GRouteCodeDAO routeCodeDAO;
-    
     @Autowired
     private BusinessUnitService businessUnitService;
     
     @Autowired
     private DateUtils dateUtils;
     
+    @Autowired 
+    private GRouteCodeDAO routeCodeDAO;
+    
     @Autowired
     private OperationDAO operationDAO;
+    
+    @Autowired
+    private UserInfo userInfo;
     
    public RoutingListResponseDTO getRoutingList(RoutingListRequestDTO req){
        RoutingListResponseDTO response = new RoutingListResponseDTO();
@@ -70,8 +73,10 @@ public class RoutingCodeService {
    public RoutingDataResponseDTO getRoutingData(RoutingDataRequestDTO req){
        RoutingDataResponseDTO response = new RoutingDataResponseDTO();
        List<String> businessUnitList = businessUnitService.getBusinessUnitList( req.getBusinessUnit() );
-       response.setRouteCode(routeCodeDAO.getRouteCodeDetail(req.getRouteCode(), req.getRouteRev(), req.getRoutingSequenceId(), businessUnitList, req.getrStatus()));
-       response.setOperationSteps(routeCodeDAO.getRouteOperationDetail(req.getRouteCode(), req.getRouteRev(), req.getRoutingSequenceId(), businessUnitList, response.getRouteCode().getRouteNumber()));
+       GRouteCode gRouteCode = routeCodeDAO.getRouteCodeDetail(req.getRouteCode(), req.getRouteRev(), req.getRoutingSequenceId(), businessUnitList, req.getrStatus());
+       response.setRouteCode(gRouteCode);
+       List<GRouteOperationSteps> stepList = routeCodeDAO.getRouteOperationDetail(req.getRouteCode(), req.getRouteRev(), req.getRoutingSequenceId(), businessUnitList, gRouteCode.getRouteNumber());
+       response.setOperationSteps(stepList);
        return response;
    }
    
@@ -107,6 +112,7 @@ public class RoutingCodeService {
             }else{
      
                 routeNew.setDateModified(now);
+                routeNew.setWhoModified(userInfo.getLoginId());
                 routeNew.setRStatus("A");
                 routeCodeDAO.saveOrUpdateRouteCode(routeNew, true);
 
@@ -132,6 +138,7 @@ public class RoutingCodeService {
            routeCodeDAO.saveOrUpdateRouteCode(routeOld, false);
            
            GRouteCode routeNew = req.getRouteCode();
+           routeNew.setWhoModified(userInfo.getLoginId());
            routeNew.setDateModified(now);
            routeNew.setRouteRev(routeNew.getRouteRev()+1);
            routeCodeDAO.saveOrUpdateRouteCode(routeNew, true);
