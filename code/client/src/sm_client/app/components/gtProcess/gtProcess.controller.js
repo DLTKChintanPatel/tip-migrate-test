@@ -1,4 +1,4 @@
-// LINT_TAG C8331CACF6183728C56B2F033FF6865CEDEEAC883CB58B554781C1383CC38E5F
+// LINT_TAG BC699844B0F8920A8D806EE47A054B507374701BC35C017E5759CF080BF25981
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -365,10 +365,10 @@ class GtProcessController extends ComponentController {
         gridConfig.onContentReady = (e) => {
             $log.info('onContentReady');
             superOnContentReady(e);
-            let dataGrid = getGridInstance(this.gtPreviewCritGridContainer);
+            let dataGrid = getGridInstance(self.gtPreviewCritGridContainer);
             let selectedRows = dataGrid.getSelectedRowsData();
             if(!selectedRows || selectedRows.length == 0) {
-                dataGrid.selectRows(this.domain.gtPreviewCriteria[0], false);
+                dataGrid.selectRows(self.domain.gtPreviewCriteria[0], false);
             }
         }
 
