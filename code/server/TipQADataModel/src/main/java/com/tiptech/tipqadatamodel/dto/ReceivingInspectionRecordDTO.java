@@ -1,4 +1,4 @@
-// LINT_TAG 35C78BD823D6084C0CF7E6F3C189F99F473DE5AC0038D27CD4282409BA5CBFD4
+// LINT_TAG 3DCE24EBC81F2B7C65D1163C8767CCBB73FB0DF187075747C8B1C89D99D890F7
 package com.tiptech.tipqadatamodel.dto;
 
 import java.math.BigDecimal;
@@ -92,6 +92,7 @@ public class ReceivingInspectionRecordDTO {
     private String forceFOnNextR;
     private List<CustomDataDTO> additionalFields;
     private Date shelfLifeExpire;
+    private String certNum;
 
     public ReceivingInspectionRecordDTO() {
     }
@@ -775,5 +776,12 @@ public class ReceivingInspectionRecordDTO {
     public void setShelfLifeExpire(Date shelfLifeExpire) {
         this.shelfLifeExpire = shelfLifeExpire;
     }
-    
+
+    public String getCertNum() {
+        return certNum;
+    }
+
+    public void setCertNum(String certNum) {
+        this.certNum = certNum;
+    }   
 }

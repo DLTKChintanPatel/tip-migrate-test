@@ -1,10 +1,12 @@
-// LINT_TAG 47683B69576FFABD68E25CE5945ED271A91C029B8AA3B92CBCF36581D4057317
+// LINT_TAG 1B05667980F0C07B06C2C89125BCFD7E94969C194D683256C90C9046AF333ADF
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
  * and open the template in the editor.
  */
 package com.tiptech.tipqadatamodel.dto;
+
+import java.util.List;
 
 /**
  *
@@ -15,6 +17,7 @@ public class AssociatedInventoryRequestDTO extends BaseRequestDTO {
     private long poLine;
     private long poReleaseNum;
     private String partNumber;
+    private List<String> lotCodeList;
 
     public AssociatedInventoryRequestDTO() {
     }
@@ -56,5 +59,13 @@ public class AssociatedInventoryRequestDTO extends BaseRequestDTO {
 
     public void setPartNumber(String partNumber) {
         this.partNumber = partNumber;
+    }
+
+    public List<String> getLotCodeList() {
+        return lotCodeList;
+    }
+
+    public void setLotCodeList(List<String> lotCodeList) {
+        this.lotCodeList = lotCodeList;
     }
 }

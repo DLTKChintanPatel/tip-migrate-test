@@ -1,4 +1,4 @@
-// LINT_TAG 7EE8381E90337516BF811FCB6E169473C8250BD62624CAC1A2E65180CBFFDE8D
+// LINT_TAG 92DCB5C21859DDDC5ED88CC21FFAE63D4F726D3144B49066C0F8150CAFC3C3B7
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1261,7 +1261,8 @@ public class ReceivingDAO extends BaseDAO {
         sql.append("  RI_PO_LINE_ITEM.CONTRACT_LINE_ITEM, \n");      // 85
         sql.append("  RI_PO_LINE_ITEM.PRIORITY_RATING, \n");
         sql.append("  G_VENDOR.V_NAME, \n");    // 87
-        sql.append("  RI_RECORD.SHELF_LIFE_EXPIRE");
+        sql.append("  RI_RECORD.SHELF_LIFE_EXPIRE, \n");
+        sql.append("  RI_RECORD_EXT.CERT_NUM");
         // handle selection additions here
         for(SelectDTO s : selects) {
             sql.append(", \n");
@@ -1296,6 +1297,8 @@ public class ReceivingDAO extends BaseDAO {
         sql.append("    AND (RI_SKIP_LOT_TMPL.BUSINESS_UNIT = RI_RECORD.BUSINESS_UNIT OR RI_SKIP_LOT_TMPL.BUSINESS_UNIT = 'NULL') \n");
         sql.append("    AND (RI_SKIP_LOT_TMPL.R_STATUS = 'A') \n");
         sql.append("    AND (RI_SKIP_LOT_TMPL.SKIP_FREQUENCY > 0) \n");
+        sql.append("LEFT JOIN RI_RECORD_EXT ON (RI_RECORD_EXT.RI_RECORD_PK = RI_RECORD.RI_RECORD_PK) \n");
+        sql.append("    AND (RI_RECORD_EXT.BUSINESS_UNIT = RI_RECORD.BUSINESS_UNIT) \n");
 
         for(String join : qOptions.getJoins()) {
             sql.append(join);
@@ -1507,10 +1510,11 @@ public class ReceivingDAO extends BaseDAO {
             if(item[88] != null) {
                 dto.setShelfLifeExpire((Date)item[88]);
             }
+            dto.setCertNum((String)item[89]);
             // additional fields?
             List<CustomDataDTO> addFields = new ArrayList<>();
             if(selects.size() > 0) {
-                int i = 88;
+                int i = 89;
                 for(SelectDTO s : selects) {
                     i++;
                     CustomDataDTO data = new CustomDataDTO();

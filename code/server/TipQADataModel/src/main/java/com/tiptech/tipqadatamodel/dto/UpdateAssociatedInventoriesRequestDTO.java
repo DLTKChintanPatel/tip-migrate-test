@@ -1,4 +1,4 @@
-// LINT_TAG 1B42D839AF2F4A205E52D8D2D1F0D97703FDC245714980B426424F69F36BE1FC
+// LINT_TAG 89081A5D3354F58C5E8468779C84CC2EC3E8502604416F2DF2121E852FC1A120
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -6,8 +6,6 @@
  */
 package com.tiptech.tipqadatamodel.dto;
 
-import com.tiptech.tipqadatamodel.domain.RiTransact;
-import com.tiptech.tipqadatamodel.domain.TcmInventory;
 import java.util.List;
 import lombok.Getter;
 import lombok.Setter;
@@ -19,6 +17,7 @@ import lombok.Setter;
 @Getter
 @Setter
 public class UpdateAssociatedInventoriesRequestDTO extends BaseRequestDTO{
-    private List<TcmInventory> inventoryList;
-    private List<RiTransact> transactList;
+    private List<RiTransactWithInventoriesDTO> transactList;
+    private String certNum;
+    private String inspectedBy;
 }

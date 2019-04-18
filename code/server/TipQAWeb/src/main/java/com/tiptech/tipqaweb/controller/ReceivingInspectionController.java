@@ -1,4 +1,4 @@
-// LINT_TAG A07C2B719491D7958E3217FD7931F44AAF81F00CBC683BE486BE93724665408F
+// LINT_TAG DDC340139A8A6BDB99EAF1ADE23B638D9B6B08EF70D79243F6ED16F97E9EE268
 package com.tiptech.tipqaweb.controller;
 
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
@@ -889,7 +889,9 @@ public class ReceivingInspectionController {
     public BaseDTO updateAssociatedInventories(@RequestBody UpdateAssociatedInventoriesRequestDTO req) {
         BaseDTO response = null;
         try {
-            receivingInspectionService.updateInventoryAndTraceable(req);
+            if(req != null && req.validate()) {
+                receivingInspectionService.updateInventoryAndTraceable(req);
+            }
         } catch (Throwable e) {
             response = new BaseDTO();
             logger.error(e.getMessage(), e);

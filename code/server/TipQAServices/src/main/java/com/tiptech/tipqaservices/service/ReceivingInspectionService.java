@@ -1,4 +1,4 @@
-// LINT_TAG D9715071C1C051D6572EDA361A6522241240095449A62CB3429EAC2E4CB3D128
+// LINT_TAG F4FD968FD602DA28FE6C177927674DD0ABA87B3B6BCE6E535AC849EA2826DD55
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -59,6 +59,7 @@ import com.tiptech.tipqadatamodel.domain.RiSampLevel;
 import com.tiptech.tipqadatamodel.domain.RiSetup;
 import com.tiptech.tipqadatamodel.domain.RiSkipLotTmpl;
 import com.tiptech.tipqadatamodel.domain.RiTransact;
+import com.tiptech.tipqadatamodel.domain.RiTransactExt;
 import com.tiptech.tipqadatamodel.domain.SrReceiver;
 import com.tiptech.tipqadatamodel.domain.TcmInventory;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
@@ -94,6 +95,7 @@ import com.tiptech.tipqadatamodel.dto.RiSpecCriteriaRequestDTO;
 import com.tiptech.tipqadatamodel.dto.RiSpecificCriteriaHistoryRequestDTO;
 import com.tiptech.tipqadatamodel.dto.RiToolUsageDTO;
 import com.tiptech.tipqadatamodel.dto.RiTransactDTO;
+import com.tiptech.tipqadatamodel.dto.RiTransactWithInventoriesDTO;
 import com.tiptech.tipqadatamodel.dto.SaveMultipleRiSpecCritRequestDTO;
 import com.tiptech.tipqadatamodel.dto.UpdateAssociatedInventoriesRequestDTO;
 import com.tiptech.tipqadatamodel.dto.ValidateRiSpecCritRequestDTO;
@@ -186,6 +188,7 @@ import com.tiptech.tipqaservices.dto.RiTransactUpdateRequestDTO;
 import com.tiptech.tipqaservices.dto.RiTransactUpdateResponseDTO;
 import com.tiptech.tipqaservices.dto.SrReceiverUpdateResponseDTO;
 import com.tiptech.tipqaservices.dto.SrReceiverUpdateRequestDTO;
+import java.sql.SQLException;
 import java.time.Instant;
 import java.time.LocalDateTime;
 import java.time.ZoneId;
@@ -4808,35 +4811,84 @@ public class ReceivingInspectionService {
         return response;
     }
     
-    public BaseDTO updateInventoryAndTraceable(UpdateAssociatedInventoriesRequestDTO req){
-        List<TcmInventory> inventoryList = req.getInventoryList();
-        List<RiTransact> transactList = req.getTransactList();
-        
-        List<TcmInventory> saveObjectList = new ArrayList<>();
-       
-        RiTransact transact = transactList.stream()
-                    .filter(traceable -> traceable.getQtySn() == BigDecimal.ONE)
-                    .findAny()
-                    .orElse(null);
-        
-        for(TcmInventory item : inventoryList){
- 
-            /*We Need to know the criteria by which we match those inventory
-            and traceable elements. like the following,
-            here we searched for matched lot code to 
-            find a matched tracelable element */ 
-            /*transact = transactList.stream()
-                    .filter(traceable -> traceable.getLotCode()== item.getLotCode())
-                    .findAny()
-                    .orElse(null);*/
+    public List<Object> addInventoryAndRiTransactExt(RiTransact savedRiTransact, List<Object> saveObjectList, String inventoryItemNumber, String certNum, String inspectedBy, List<String> buList) throws SQLException {
+        TcmInventory inventoryToSave = tcmInventoryDAO.getTCMInventoryRecord(buList, inventoryItemNumber, "A");
             
-            item.setReceiverNumber(transact.getReceiverNum());
-            item.setDateReceiverCompleted(transact.getDateTransact());
+        inventoryToSave.setReceiverNumber(savedRiTransact.getReceiverNum());
+        inventoryToSave.setDateReceiverCompleted(dateUtils.getCurrentDBDate());
+        inventoryToSave.setInspectedBy(inspectedBy);
+        inventoryToSave.setCertificateNumber(certNum);
+
+        RiTransactExt riTransactExt = new RiTransactExt();
+        riTransactExt.setBusinessUnit(savedRiTransact.getBusinessUnit());
+        riTransactExt.setInventoryItemNumber(inventoryToSave.getInventoryItemNumber());
+        riTransactExt.setRiTransactPk(savedRiTransact.getRiTransactPk());
+
+        saveObjectList.add(inventoryToSave);
+        saveObjectList.add(riTransactExt);
+        return saveObjectList;
+    }
+    
+    public void splitRiTransactByQtyAndUpdate(RiTransact sourceTransact, List<String> inventoryList, List<String> buList, String certNum, String inspectedBy) throws Exception {
+        BigDecimal currentQtySn = sourceTransact.getQtySn();
+        int remainingRequired = inventoryList.size();
+        
+        String[] ignore = {"riTransactPk", "riTransactSn", "qtySn", "revision", "dateTransact", "riNcsn"};
+        
+        int currentInventoryIndex = 0;
+        List<Object> saveObjectList = new ArrayList<>();
+        while(currentQtySn.compareTo(BigDecimal.ONE) == 1 & remainingRequired > 0) {
+            RiTransact newTransact = new RiTransact();
+
+            copyProperties(sourceTransact, newTransact, ignore);
+            newTransact.setRevision(1L);
+            newTransact.setQtySn(BigDecimal.ONE);
+            newTransact.setDateTransact(dateUtils.getCurrentDBDate());
+            RiTransact savedRiTransact = riTransactDAO.saveRiTransact(newTransact);
+            saveObjectList = addInventoryAndRiTransactExt(savedRiTransact, saveObjectList, inventoryList.get(currentInventoryIndex), certNum, inspectedBy, buList);
             
-            saveObjectList.add(item);
+            currentInventoryIndex ++;
+            remainingRequired --;
+            currentQtySn = currentQtySn.subtract(BigDecimal.ONE);
         }
         
-        tcmInventoryDAO.saveOrUpdateObjects(saveObjectList);
+        if(remainingRequired > 0) {
+            if(currentQtySn.compareTo(BigDecimal.ONE) == 0) {
+                sourceTransact.setQtySn(currentQtySn);
+                sourceTransact.setRevision(sourceTransact.getRevision() + 1);
+                RiTransact savedRiTransact = riTransactDAO.saveRiTransact(sourceTransact);
+                saveObjectList = addInventoryAndRiTransactExt(savedRiTransact, saveObjectList, inventoryList.get(currentInventoryIndex), certNum, inspectedBy, buList);
+                currentInventoryIndex ++;
+            } else {
+                RiTransact newTransact = new RiTransact();
+                copyProperties(sourceTransact, newTransact, ignore);
+                newTransact.setRevision(1L);
+                newTransact.setQtySn(BigDecimal.ONE);
+                newTransact.setDateTransact(dateUtils.getCurrentDBDate());
+                RiTransact savedRiTransact = riTransactDAO.saveRiTransact(newTransact);
+                saveObjectList = addInventoryAndRiTransactExt(savedRiTransact, saveObjectList, inventoryList.get(currentInventoryIndex), certNum, inspectedBy, buList);
+                
+                currentQtySn = currentQtySn.subtract(BigDecimal.ONE);
+                sourceTransact.setQtySn(currentQtySn);
+                saveObjectList.add(sourceTransact);
+                currentInventoryIndex ++;
+            }
+        }
+        
+        receivingDAO.saveOrUpdateObjects(saveObjectList);
+    }
+    
+    public BaseDTO updateInventoryAndTraceable(UpdateAssociatedInventoriesRequestDTO req) throws Exception{
+        List<RiTransactWithInventoriesDTO> transactList = req.getTransactList();
+        List<String> businessUnits = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
+        
+        for(RiTransactWithInventoriesDTO transactInfo : transactList) {
+            RiTransact sourceTransact = transactInfo.getTransact();
+            List<String> inventoryList = transactInfo.getInventoryList();
+            if(inventoryList.size() > 0) {
+                splitRiTransactByQtyAndUpdate(sourceTransact, inventoryList, businessUnits, req.getCertNum(), req.getInspectedBy());   
+            }
+        }
         return new BaseDTO();
     }
 }
