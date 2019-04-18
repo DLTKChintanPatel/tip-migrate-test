@@ -1,3 +1,4 @@
+// LINT_TAG F3716C86ACEC9C7FA3BA19184BF73B5259F7971CCDAA055EB7E7B9EE85F8AC3A
 'use strict';
 import 'angular-ui';
 import angular from 'angular';
@@ -10,9 +11,17 @@ import Grid from '../../../grid/grid';
 import ipCommonCriteriaQueryComponent from './ipCommonCriteriaQuery.component';
 import TipqaUi from '../../../common/tipqaUi/tipqaUi';
 import TipAdminUIDrawer from '../../../common/adminUiDrawer/adminUiDrawer';
+import defectLocationFindFormModule from '../../../common/defectLocationFindForm/defectLocationFindForm';
+import loginIdFindForm from '../../../common/loginIdFindForm/loginIdFindForm';
+import skillLevelFindForm from '../../../common/skillLevelFindForm/skillLevelFindForm';
+import CommonCriteriaFindForm from '../../../common/commonCriteriaFindForm/commonCriteriaFindForm';
 
 let IpCommonCriteriaQuery = angular.module( 'ipcommoncriteriaquery', [
-    'ui.router', 'dx', 'ngSanitize', 'app.common', 'grid'
+    'ui.router', 'dx', 'ngSanitize', 'app.common', 'grid',
+    defectLocationFindFormModule.name,
+    'loginidfindform',
+    'skilllevelfindform',
+    'commoncriteriafindform'
 ] )
     .config( ( $stateProvider, $urlRouterProvider )=>{
         $urlRouterProvider.otherwise( '/' );
