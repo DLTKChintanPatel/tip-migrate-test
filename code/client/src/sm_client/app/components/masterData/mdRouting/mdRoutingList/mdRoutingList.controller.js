@@ -18,7 +18,8 @@ class mdRoutingListController extends mdRoutingController {
         this.vari = this.dataService.returnLanguage();
 
         this.routingListGridData = [];
-        this.gridListContainer = 'gridListContainer';
+        this.gridListContainer = 'opRoutingGridListContainer';
+        this.routingListGenericName = 'opRoutingListGenericName';
         this.gridListConfig = this.getListGridConfigs(this);
 
         if ( !this.vari ) {
@@ -32,7 +33,7 @@ class mdRoutingListController extends mdRoutingController {
         });
 
         $scope.$on('ROUTING_CHANGED', function(event,arg){
-            self.updateGridRow();
+            self.changeSelectedRow();
         });
 
         this.activate();
@@ -46,10 +47,10 @@ class mdRoutingListController extends mdRoutingController {
         
     }
 
-    updateGridRow(){
-        let dataGrid = getGridInstance( this.gridListContainer );
-        dataGrid.selectRows(this.domain.selectedRouting, false );
-    }
+    // updateGridRow(){
+    //     let dataGrid = getGridInstance( this.gridListContainer );
+    //     dataGrid.selectRows(this.domain.selectedRouting, false );
+    // }
 
     getListGridConfigs (self) {
         let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
@@ -71,12 +72,15 @@ class mdRoutingListController extends mdRoutingController {
                 e.component.selectRowsByIndexes(self.domain.routingList.indexOf(self.domain.selectedRouting));
                 self.domain.selectedRoutingIndex = self.domain.routingList.indexOf(self.domain.selectedRouting);
                 self.domain.selectedRouting = self.domain.routingList[self.domain.routingList.indexOf(self.domain.selectedRouting)];
+                self.getRouteCodeData(self.domain.selectedRouting,false);
+                this.changeSelectedRow();
             }
         };
         gridConfig.onSelectionChanged = ( e ) => {
             $log.info( 'onSelectionChanged', e );  
             self.domain.selectedRoutingIndex = self.domain.routingList.indexOf(e.selectedRowsData[0]);
-            self.domain.selectedRouting = self.domain.routingList[self.domain.routingList.indexOf(e.selectedRowsData[0])];           
+            self.domain.selectedRouting = self.domain.routingList[self.domain.routingList.indexOf(e.selectedRowsData[0])];         
+            self.getRouteCodeData(self.domain.selectedRouting,false);  
         };
         gridConfig.onRowClick = ( e ) => {
             $log.info( 'onRowClick', e );
@@ -85,9 +89,27 @@ class mdRoutingListController extends mdRoutingController {
             } else {
                 self.domain.selectedRoutingIndex = self.domain.routingList.indexOf(e.data);
                 self.domain.selectedRouting = e.data;
+                self.getRouteCodeData(self.domain.selectedRouting,false);  
             }
         };
         return gridConfig;
+    }
+
+    changeSelectedRow () {
+        let dataGrid = getGridInstance( this.gridListContainer );
+        dataGrid.selectRows( this.domain.selectedRouting, false );
+        this.scrollToSelectedListRow( dataGrid, this.domain.selectedRoutingIndex );
+    }
+
+    // www.devexpress.com/Support/Center/Question/Details/T501746/dxdatagrid-how-to-scroll-to-the-selected-row-on-another-page
+    scrollToSelectedListRow ( dataGrid, rowIndex ) {
+        if ( rowIndex >= 0 ) {
+            let pgSize = dataGrid.pageSize();
+            let pageIndex = Math.floor( rowIndex / pgSize );
+            if ( pageIndex !== dataGrid.pageIndex() ) {
+                dataGrid.pageIndex( pageIndex );
+            }
+        }
     }
 
     getListGridColumns(lang){

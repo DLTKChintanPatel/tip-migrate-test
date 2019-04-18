@@ -377,7 +377,7 @@
 <div ng-if="vm.element.elementType == 'uiquerycheckbox'" ng-show="vm.element.isVisible">
 	<div class="row form-inline">
 		<div class="col-sm-12" ng-class="{'required-field': vm.element.drawRedBorder}" >
-			<div id="{{vm.element.id}}" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.element.dataSource[vm.element.bindValue]" ng-disabled="vm.element.isReadOnly || vm.element.isDisabled"  ng-true-value="'T'" ng-false-value="'F'"></div>
+			<div id="{{vm.element.id}}" dx-check-box='{value: undefined, onValueChanged: vm.element.ngChangeEvent}' ng-model="vm.element.dataSource[vm.element.bindValue]" ng-disabled="vm.element.isReadOnly || vm.element.isDisabled"  ng-true-value="'T'" ng-false-value="'F'"></div>
 			<label>{{vm.lang[vm.element.displayLabelID] || vm.element.label}}</label><span ng-show="vm.element.isRequired" class="required">*</span>
 		</div>
 	</div>

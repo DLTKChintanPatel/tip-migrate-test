@@ -20,12 +20,14 @@ class OperationFindFormController extends ComponentController {
         this.methodTypes = [];
         this.setupDone = false;
         this.isOKDisabled = true;
+        this.vari = this.dataService.returnLanguage();
         ffo = this;
+        
     }
 
     setup () {
         this.userData = this.dataService.getUser().getUserData();
-        this.vari = this.dataService.returnLanguage();
+        // this.vari = this.dataService.returnLanguage();
         this.findForm = {};
         this.operationListGridData = [];
         if ( !this.setupDone ) {
@@ -237,7 +239,7 @@ export function openOperationFindForm ( pageScope, params,  selectionModeMultipl
     // ffo.lang = parentScope.vari[0];
     // ffo.setup();
     // ffo.appliesTo = applyModules;
-    angular.element( '#OperationFind' ).modal( 'show' );
+    // angular.element( '#OperationFind' ).modal( 'show' );
     try{
         angular.element('#findOperationQueryTab').trigger('click');
     }catch(e){console.log(e)}

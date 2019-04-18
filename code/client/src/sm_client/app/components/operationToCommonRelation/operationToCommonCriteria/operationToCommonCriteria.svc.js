@@ -33,7 +33,7 @@ class OperationToCommonCriteriaService {
                 "alignment":    'center',
                 "dataField":    'criteriaCode',
                 "allowEditing": false,
-                "caption":      lang.SPECIFIC_CRIT_CODE,
+                "caption":      lang.COMMON_CRITERIA_CODE,
                 "customizeText": (e) => e.value ? e.value.toUpperCase() : null,
                 /*cellTemplate = (container, options) => {
                     if (options.data.criteriaCode) {

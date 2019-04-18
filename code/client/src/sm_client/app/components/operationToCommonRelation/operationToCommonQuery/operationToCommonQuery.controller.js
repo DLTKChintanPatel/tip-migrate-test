@@ -72,15 +72,15 @@ class OperationToCommonQueryController extends OperationToCommonRelationControll
     }
 
     openOperationFind () {
+        angular.element( '#OperationFind' ).modal( 'show' );
         let findFormParams = {};
         findFormParams.appliesTo = [];
         findFormParams.appliesTo.push( "APPLIES_TO_IP" );
-        openOperationFindForm( this.self1, findFormParams );
-        angular.element( '#operationQuery' ).modal( 'show' );
+        openOperationFindForm( this, findFormParams );
     }
 
     selectOperationFind ( rowData ) {
-        angular.element( '#operationQuery' ).modal( 'hide' );
+        angular.element( '#OperationFind' ).modal( 'hide' );
         this.operationCode = rowData[0].operationCode;
     }
 }
