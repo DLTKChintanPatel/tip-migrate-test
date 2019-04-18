@@ -18,20 +18,7 @@ class ApprovalGroupController extends ComponentController {
         this.approvalGroupService = approvalgroupservice;
         this.vari = this.dataService.returnLanguage();
 
-        this.domain.viewOnly = true;
-        this.domain.createNewDisable = true;
-        this.domain.deleteDisable = true;
-        this.domain.saveDataDisable = true;
-        this.domain.screenIsViewOnly = true;
-        // this.domain.saveDataDisable = true;
-        if (this.userData.menuAccessMap.ACfrmGApprGroups330) {
-            if (this.userData.menuAccessMap.ACfrmGApprGroups330.accessType == "E") {
-                this.domain.viewOnly = false;
-                this.domain.createNewDisable = false;
-                this.domain.deleteDisable = false;
-                this.domain.screenIsViewOnly = false;
-            }
-        }
+
 
         if ( !this.vari ) {
             this.initLanguage( $timeout );
