@@ -10,11 +10,13 @@ import mdManufacturingPlanService from './mdManufacturingPlan.svc';
 
 import mdManufacturingPlanFormView from './mdManufacturingPlanFormView/mdManufacturingPlanFormView';
 
+import mdManufacturingPlanApproval from './mdManufacturingPlanApproval/mdManufacturingPlanApproval'
 
 let mdManufacturingPlan = angular.module('mdManufacturingPlan', [
     'ui.router',
     'ui.bootstrap',
-    mdManufacturingPlanFormView.name
+    mdManufacturingPlanFormView.name,
+    mdManufacturingPlanApproval.name
 ])
 .config(($stateProvider, $urlRouterProvider)=>{
     $urlRouterProvider.otherwise('/');

@@ -21,6 +21,5 @@ let mdManufacturingPlanApproval = angular.module('mdManufacturingPlanApproval', 
     });
 })
 .directive('mdmanufacturingplanapproval', mdManufacturingPlanApprovalComponent)
-.factory('mdmanufacturingplanapprovalservice', MdManufacturingPlanApprovalService.factory)
-
+.factory('mdManufacturingPlanApprovalService', MdManufacturingPlanApprovalService.factory)
 export default mdManufacturingPlanApproval;

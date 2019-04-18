@@ -1,0 +1,68 @@
+<div class="white-bk">
+  <div class="row">
+    <div class="col-md-3"></div>
+    <div class="col-md-3">
+      <label for="{{vm.vari[0].DATE_COMPLETED}}">{{vm.vari[0].DATE_COMPLETED}}</label>
+    </div>
+    <div class="col-md-3">
+      <label for="{{vm.vari[0].COMPLETED_BY}}">{{vm.vari[0].COMPLETED_BY}}</label>
+    </div>
+  </div>
+  
+  <div class="row">
+    <div class="col-md-3">
+      <button class="btn btn-md btn-primary ng-binding" ng-attr-title="{{vm.vari[0].READY_FOR_APPROVAL}}">{{vm.vari[0].READY_FOR_APPROVAL}}</button>
+    </div>
+    <div class="col-md-3">
+      <input type="date" class="form-control" ng-model="vm.dataModel" ng-disable="vm.domain.isScreenReadOnly" readonly>
+    </div>
+    <div class="col-md-3">
+      <input type="text" class="form-control" ng-model="vm.dataModel" ng-disable="vm.domain.isScreenReadOnly" readonly>
+    </div>
+  </div>
+  <br>
+  <div class="row">
+    <div class="col-md-12">
+      <div class="pull-right">
+        <!-- To Do: checkbox should be toggle-switch button -->
+        <label>
+          <div dx-check-box='{value: true, text: vm.vari[0].AUTHORITY_TO_APPROVE}' ng-model="vm.domain.queryData.active" class="dx-check-box-font-fix"></div>
+        </label>
+        <button class="btn btn-md btn-primary ng-binding" ng-disable="vm.domain.isScreenReadOnly" ng-attr-title="{{vm.vari[0].ADD_REQUIREMENT}}">{{vm.vari[0].ADD_REQUIREMENT}}</button>
+        <button class="btn btn-md btn-primary ng-binding" ng-disable="vm.domain.isScreenReadOnly" ng-attr-title="{{vm.vari[0].MARK_NOT_APPLICABLE}}">{{vm.vari[0].MARK_NOT_APPLICABLE}}</button>
+        <button class="btn btn-md btn-primary ng-binding" ng-disable="vm.domain.isScreenReadOnly" ng-attr-title="{{vm.vari[0].MARK_AS_APPROVED}}">{{vm.vari[0].MARK_AS_APPROVED}}</button>
+        <button class="btn btn-md btn-primary ng-binding" ng-disable="vm.domain.isScreenReadOnly" ng-attr-title="{{vm.vari[0].MARK_AS_REJECT}}">{{vm.vari[0].MARK_AS_REJECT}}</button>
+        <button class="btn btn-md btn-primary ng-binding" ng-disable="vm.domain.isScreenReadOnly" ng-attr-title="{{vm.vari[0].COMMENTS}}">{{vm.vari[0].COMMENTS}}</button>
+      </div>
+    </div>
+  </div>
+  
+  <div role="tabpanel" class="tab-pane active white-bk" id="tab_identification">
+    <tipgrid 
+        gridcontainer="vm.manufacturingPlanApprovalListGridContainer" 
+        gridconfig="vm.manufacturingPlanApprovalListGridConfig"
+        results="vm.domain.planApprovalGridData"
+        stategenericname="vm.manufacturingPlanApprovalListGridGenericName"
+        selectedgridlayoutconfig="vm.selectedGridLayoutConfig[vm.manufacturingPlanApprovalListGridContainer]"
+        lang="vm.vari[0]"
+        securitygroups= "vm.securityGroups"
+        savestate="vm.saveGridConfigOkClick"
+        deletestate="vm.onGridConfigDeleteClick"
+        pagescope="vm">
+  </div>
+  
+  <div class="row">
+    <div class="col-md-12">
+        <div class="col-sm-12">
+            <div id="" contenteditable="true" class="form-control input-md" style="overflow:auto;resize:both;height:150px" ng-model="vm.demoModel"></div>
+        </div>
+    </div>
+    <div class="col-md-12">
+        <div class="col-sm-12 col-md-12 col-lg-12">
+            <div class="well well-sm">
+                <attachmentbar settings="" save-parent=""></attachmentbar>
+            </div>
+        </div>
+    </div>
+  </div>
+</div>
