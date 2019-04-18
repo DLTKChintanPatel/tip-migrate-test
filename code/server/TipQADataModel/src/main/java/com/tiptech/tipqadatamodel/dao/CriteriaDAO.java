@@ -1599,7 +1599,7 @@ public class CriteriaDAO extends BaseDAO{
             commCodeComCrit.setWarehouse((String) item[7] );
             commCodeComCrit.setOperationCode((String) item[8] );
             commCodeComCrit.setIpCommToCritPk(item[9] != null ? ((BigDecimal) item[9]).longValue() : null);
-                        
+            commCodeComCrit.setCommRefNum(commRefNum);
             criteriaList.add(commCodeComCrit);
         }
         response.setIpCommodityToCommonCriteriaList(criteriaList);

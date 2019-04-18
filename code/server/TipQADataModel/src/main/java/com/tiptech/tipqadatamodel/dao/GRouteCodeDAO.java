@@ -449,6 +449,19 @@ public class GRouteCodeDAO {
          return response;
     }
     
+    public GRouteCode getRouteCodeDetail (String routeCode,Long routeRev, Long routingSequenceId, List<String> businessUnitList, String rStatus, long routeNumber){
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(GRouteCode.class);
+        cr.add(Restrictions.in("businessUnit", businessUnitList));
+        cr.add(Restrictions.eq("RStatus", rStatus));
+        cr.add(Restrictions.eq("routeCode", routeCode));
+        cr.add(Restrictions.eq("routeRev", routeRev));
+        cr.add(Restrictions.eq("routingSequenceId", routingSequenceId)); 
+        cr.add(Restrictions.eq("routeNumber", routeNumber)); 
+        GRouteCode response = (GRouteCode) cr.uniqueResult();   
+        return response;
+    }
+    
     public GRouteCode getRouteCodeDetail (String routeCode,Long routeRev, Long routingSequenceId, List<String> businessUnitList, String rStatus){
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(GRouteCode.class);
