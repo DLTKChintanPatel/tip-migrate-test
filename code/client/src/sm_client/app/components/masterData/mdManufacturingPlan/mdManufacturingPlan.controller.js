@@ -4,8 +4,8 @@ import GridController from '../../grid/grid.controller';
 import masterDataController from '../masterData.controller';
 
 class MdManufacturingPlanController extends masterDataController {
-    constructor(dataService, mdManufacturingPlanDomain, mdManufacturingPlanService, $state, $stateParams, $q, $scope, $timeout) {
-        super('mdManufacturingPlan', dataService, mdManufacturingPlanDomain, mdManufacturingPlanService, $state, $stateParams, $q, $scope, $timeout);
+    constructor(name, dataService, mdManufacturingPlanDomain, mdManufacturingPlanService, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService) {
+        super(name, dataService, mdManufacturingPlanDomain, mdManufacturingPlanService, $state, $stateParams, $q, $scope, $timeout);
         this.domain = mdManufacturingPlanDomain;
         this.scope = $scope;
         this.dataService = dataService;

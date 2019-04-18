@@ -6,7 +6,7 @@ import { getGridInstance, gridDoubleClick } from '../../../grid/grid.controller'
 
 class MdManufacturingPlanFormViewController extends MdManufacturingPlanController {
     constructor(dataService, mdManufacturingPlanDomain, mdManufacturingPlanFormViewService, $state, $stateParams, $q, $scope, $timeout) {
-        super(dataService, mdManufacturingPlanDomain, mdManufacturingPlanFormViewService, $state, $stateParams, $q, $scope, $timeout);
+        super('mdManufacturingPlanFormView', dataService, mdManufacturingPlanDomain, mdManufacturingPlanFormViewService, $state, $stateParams, $q, $scope, $timeout);
         this.scope = $scope;
         this.dataService = dataService;
         this.domain = mdManufacturingPlanDomain;
