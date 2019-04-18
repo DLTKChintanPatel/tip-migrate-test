@@ -1,4 +1,4 @@
-// LINT_TAG 324959E7573D5FC06E23F7A48BF128BE6146342D8BBA9240B4FE02AA28790FD
+// LINT_TAG 71A4546E8DE599E40EBFFBA1291CCA46638A432748CBDE220CBC65C538242870
 'use strict';
 import $log from 'hlog';
 
@@ -33,7 +33,7 @@ class OperationToCommonCriteriaService {
                 "alignment":    'center',
                 "dataField":    'critCode',
                 "allowEditing": false,
-                "caption":      lang.SPECIFIC_CRIT_CODE,
+                "caption":      lang.COMMON_CRITERIA_CODE,
                 "cssClass": "uppercase"
             },
             {

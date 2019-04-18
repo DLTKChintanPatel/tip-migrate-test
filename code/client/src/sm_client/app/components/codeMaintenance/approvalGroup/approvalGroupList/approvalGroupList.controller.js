@@ -106,11 +106,11 @@ class ApprovalGroupListController extends ApprovalGroupController {
         }
         gridConfig.onRowClick = (e) => {
             $log.info('onRowClick', e);
+            this.domain.currentSelectedRecord = e.data
+            this.domain.currentRecordIndex = this.domain.originalGridData.indexOf(e.data);
+            this.changeSelectedRow();
             if (gridDoubleClick(e)) {
                 this.$state.go("app.approvalgroup.approvalgroupformview.ncloginidrelation");
-            } else {
-                this.domain.currentSelectedRecord = e.data
-                this.domain.currentRecordIndex = this.domain.originalGridData.indexOf(e.data);
             }
         }
         gridConfig.stateStoring = initGridStateStoring(self, self.approvalGroupListGridContainer, self.approvalGroupListGenericName);
