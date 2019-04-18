@@ -35,7 +35,8 @@ import {
 } from '../grid/grid.controller';
 
 import {openRIInventoryMasterModal} from './receivingInspectionModals/RIInventoryMaster/RIInventoryMaster.controller';
-import moment from 'moment'
+import moment from 'moment';
+import _ from 'lodash';
 
 class ReceivingInspectionStateController extends ReceivingInspectionController {
     constructor(dataService, receivingInspectionDomain, receivingInspectionService, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService, $compile) {
@@ -194,27 +195,59 @@ class ReceivingInspectionStateController extends ReceivingInspectionController {
         });
     }
 
-    validateInventories(selectedRows) {
+    validateAndGroupInventories(selectedRows) {
         const self = this;
+
+        const sortedInventories = selectedRows.sort((item1, item2) => {
+            if (item1.lotCode < item2.lotCode) {
+                return -1;
+            } else {
+                return 1;
+            }
+        });
+
+        const transactList = self.domain.riIdentRec.transactList;
+        const groupedInventories = [];
+
+        let qtySnError = false;
+        let lessInventoryWarning = false;
+        
+        transactList.forEach(transact => {
+            let currentTransact = transact;
+            const firstIndex = _.findIndex(sortedInventories, ['lotCode', transact.lotCode]);
+            const lastIndex = _.findLastIndex(sortedInventories, ['lotCode', transact.lotCode]);
+            const inventoriesToTake = lastIndex - firstIndex + 1;
+            if(transact.qtySn < inventoriesToTake) {
+                qtySnError = true;
+            }
+            if(transact.qtySn > inventoriesToTake) {
+                lessInventoryWarning = true;
+            }
+            const currentInventoryList = firstIndex === -1 ? [] : sortedInventories.splice(firstIndex, inventoriesToTake)
+                .map(inventory => inventory.inventoryItemNumber);
+            groupedInventories.push({transact: currentTransact, inventoryList: currentInventoryList});
+        });
+        
         const invalidRows = selectedRows
             ? selectedRows.filter(inventory => inventory.shelfLifeExpirationDate !== moment(self.domain.currentSelectedRI.shelfLifeExpire).format('MM/DD/YYYY'))
             : [];
+        
         return new Promise((resolve, reject) => {
-            if (selectedRows.length > this.domain.currentSelectedRI.lotQty) {
+            if (qtySnError) {
                 this.messageDialogBoxService.show(this.vari[0].MORE_INVENTORY_RECORDS_SELECTED, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else if (invalidRows.length > 0) {
                 self.invalidInventories = invalidRows;
                 self.invalidInventoryGridConfig = new GridController().getGridDefaultConfig();
                 angular.element('#riinvalidinventories').modal('show');
-            } else if(selectedRows.length < this.domain.currentSelectedRI.logQty) {
+            } else if(lessInventoryWarning) {
                 self.messageDialogBoxService.show(this.vari[0].SELECTED_INVENTORIES_LESS_THAN_RECEIVER_QUANTITY, this.enums.MESSAGE_DIALOG_BOX.YESNO)
                     .then(response => {
                         if(response === this.enums.MESSAGE_DIALOG_BOX.YES) {
-                            resolve(selectedRows);
+                            resolve(groupedInventories);
                         }
                     });
             } else {
-                resolve(selectedRows);
+                resolve(groupedInventories);
             }
         });
     }
@@ -224,16 +257,14 @@ class ReceivingInspectionStateController extends ReceivingInspectionController {
         if(!selectedRows || (selectedRows && selectedRows.length === 0)) {
             self.resolveInventoryPromise();
         }
-        self.validateInventories(selectedRows)
-            .then(inventoryList => {
+        self.validateAndGroupInventories(selectedRows)
+            .then(groupedInventories => {
                 const params = {
-                    inventoryList: inventoryList,
-                    transactList: self.domain.riIdentRec.transactList
+                    transactList: groupedInventories,
+                    businessUnit: self.userData.businessUnit,
+                    certNum: self.domain.currentSelectedRI.certNum,
+                    inspectedBy: self.domain.currentSelectedRI.inspBy
                 };
-                params.inventoryList = params.inventoryList.map(inventory => {
-                    inventory.inspectedBy = self.domain.currentSelectedRI.inspBy;
-                    return inventory;
-                });
                 self.dataService.updateAssociatedInventories(params);
                 angular.element('#riinventorymastermodal').modal('hide');
                 self.resolveInventoryPromise(); 

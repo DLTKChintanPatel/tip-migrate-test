@@ -17,7 +17,6 @@ class RIInventoryMasterController extends ReceivingInspectionController {
         this.messageDialogBoxService = messageDialogBoxService;
         this.riInventoryListGridContainer = this.enums.RI_INVENTORY_LIST_GRID_CONTAINER;
         childscope = this;
-        this.getAssociatedInventory()
     }
 
     getAssociatedInventory() {
@@ -29,6 +28,11 @@ class RIInventoryMasterController extends ReceivingInspectionController {
             poReleaseNum: this.domain.currentSelectedRI.releaseNum,
             partNumber: this.domain.currentSelectedRI.partNumber
         };
+
+        params.lotCodeList = self.domain.riIdentRec.transactList.map(transact => transact.lotCode);
+
+        this.riInventoryListGridConfig = this.getRiInventoryListGridConfig();
+
         this.dataService.getAssociatedInventories(params)
             .then(data => {
                 if (data.data.message || (data.data.inventoryList && data.data.inventoryList.length === 0)) {
@@ -36,7 +40,6 @@ class RIInventoryMasterController extends ReceivingInspectionController {
                 }
                 self.riInventoryListGridData = data.data.inventoryList;
             });
-        this.riInventoryListGridConfig = this.getRiInventoryListGridConfig();
     }
 
     getRiInventoryListGridConfig() {
