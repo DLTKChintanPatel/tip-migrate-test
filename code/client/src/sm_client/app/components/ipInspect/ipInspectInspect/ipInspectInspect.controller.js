@@ -1,4 +1,4 @@
-// LINT_TAG 86F6C6134D390378A34BFA835EF236437664AFA8CD560019DB88B1308646EB3B
+// LINT_TAG B6FAA435629C04976FBAB7C6DF7ED23A79C1FBD5E1CEA7316734626B78D8CB8C
 'use strict';
 import $log from 'hlog';
 import IpInspectController from '../ipInspect.controller';
@@ -250,6 +250,18 @@ class IpInspectInspectController extends IpInspectController {
                         "displayExpr": 'value'
                     };
                 }
+                if ( col.dataField === 'operationStatus' ) {
+                    col.lookup = {
+                        "dataSource": function (options) {
+                            var dataSourceConfiguration = {
+                                store: self.inspectionData.gOperationStatusList
+                            };
+                            return dataSourceConfiguration;
+                        },
+                        "valueExpr":   'statusCode',
+                        "displayExpr": 'statusCode'
+                    };
+                }
             } );
         };
         gridConfig.onRowPrepared = ( e ) => {
@@ -267,7 +279,7 @@ class IpInspectInspectController extends IpInspectController {
             superOnContentReady( e );
             this.gridInstance = getGridInstance( this.ipInspectInspectionGridContainer );
             var keys = this.gridInstance.getSelectedRowKeys();
-            if ( keys.length == 0 ) {
+            if ( keys.length == 0  && !this.selectedCriteria.critCode) {
                 this.selectedCriteria = this.ipInspectInspectionGridData[0];
                 e.component.selectRowsByIndexes( 0 );
                 this.selectedRowIndex = 0;
@@ -343,7 +355,7 @@ class IpInspectInspectController extends IpInspectController {
                 }
             }
             if(e.selectedRowsData && e.selectedRowsData.length > 0 && e.selectedRowsData[0]) {
-                self.calculatePassFailQty(e.selectedRowsData[0]);
+                //self.calculatePassFailQty(e.selectedRowsData[0]);
             }
         };
         gridConfig.onRowClick = ( e ) => {
@@ -445,7 +457,7 @@ class IpInspectInspectController extends IpInspectController {
                         }
                     }
                     //had issues with focus after grid was updating
-                    e.component.selectRowsByIndexes( this.selectedRowIndex );
+                    e.component.selectRowsByIndexes( self.selectedRowIndex );
                     self.criteriaStatusUpdate( e );
                 } else {
                     let params = {
@@ -453,7 +465,7 @@ class IpInspectInspectController extends IpInspectController {
                         valueSn: e.row.data.pk,
                         valueType: "ipCriteria"
                     }
-                    if (this.inspectionData.ipRec.inspStatus != 'C') {
+                    if (self.inspectionData.ipRec.inspStatus != 'C') {
                         checkSkillValidation(self, params);
                     }
                 } 
@@ -472,8 +484,15 @@ class IpInspectInspectController extends IpInspectController {
                     e.cancel = true;
                 }
             }
-            let currentRow = this.ipInspectInspectionGridData.indexOf( e.data );
-            e.component.selectRowsByIndexes( currentRow );
+            // let currentRow = this.ipInspectInspectionGridData.indexOf( e.data );
+            // let oldRow = this.ipInspectInspectionGridData.indexOf( this.selectedCriteria );
+            // if( currentRow != oldRow && oldRow != -1){
+            //     e.component.selectRowsByIndexes( currentRow );
+            // }
+        };
+        gridConfig.onCellClick = ( e ) => {
+            $log.info( 'onCellClick', e );
+            e.component.selectRowsByIndexes( e.rowIndex );
         };
         return gridConfig;
     }
