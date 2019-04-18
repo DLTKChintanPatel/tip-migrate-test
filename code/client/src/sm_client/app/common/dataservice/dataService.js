@@ -1,4 +1,4 @@
-// LINT_TAG B00D11CEF54E0AB5C157E1589110553F5F5D1DBDE95EFF35B8287AA1615C2FE1
+// LINT_TAG 528C31577716B7A9850C8AF7F7193047620A1EAF185FF5D767CB881C0494FB57
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -5970,6 +5970,11 @@ class DataService {
     getGtType(params) {
         return this.doPut('gt/getGtType', params);
     }
+
+    getGtPreviewCrit(params) {
+        return this.doPut('gt/getGtPreviewCrit', params);
+    }
+
     saveAndUpdateGtTstStation(params) {
         return this.doPut('gt/saveAndUpdateGtTstStation', params);
     }
