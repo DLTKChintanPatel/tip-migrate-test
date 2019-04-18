@@ -445,7 +445,7 @@ public class TcmInventoryDAO extends BaseDAO{
         sql.append("       G_ITEM_MASTER.PART_DESC, ");
         sql.append("       G_ITEM_MASTER_EXT.SHELF_LIFE_WARNING_DAYS, ");
         sql.append("       TCM_TRANSACTION.PRE_RELEASE_NUMBER, ");
-        sql.append("       TCM_TRANSACTION.ROOM_TEMPERATURE_EXPIRATION_DATE ");
+        sql.append("       TCM_TRANSACTION.ROOM_TEMP_EXPIRATION ");
         sql.append("       FROM   IM_MATERIAL_ALLOCATION IM_MATERIAL_ALLOCATION ");
         sql.append("       LEFT JOIN TCM_INVENTORY TCM_INVENTORY ");
         sql.append("       ON ( IM_MATERIAL_ALLOCATION.INVENTORY_ITEM_NUMBER = TCM_INVENTORY.INVENTORY_ITEM_NUMBER ");

@@ -72,7 +72,7 @@
             <column name="ALLOCATION_STATUS" length="50"/>
         </property>
         <property name="roomTemperatureExpirationDate" type="timestamp">
-            <column name="ROOM_TEMPERATURE_EXPIRATION_DATE" length="8"/>
+            <column name="ROOM_TEMP_EXPIRATION" length="8"/>
         </property>
         <property name="statusType" type="string">
             <column name="STATUS_TYPE" length="3"/>

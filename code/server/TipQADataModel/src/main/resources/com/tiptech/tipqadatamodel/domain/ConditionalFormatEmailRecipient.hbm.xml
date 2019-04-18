@@ -2,10 +2,10 @@
 <!DOCTYPE hibernate-mapping PUBLIC "-//Hibernate/Hibernate Mapping DTD 3.0//EN" "http://www.hibernate.org/dtd/hibernate-mapping-3.0.dtd">
 <!-- Generated Mar 28, 2019 6:13:00 PM -->
 <hibernate-mapping>
-    <class name="com.tiptech.tipqadatamodel.domain.ConditionalFormatEmailRecipient" optimistic-lock="version" table="CONDITIONAL_FORMAT_EMAIL_RECIPIENT">
+    <class name="com.tiptech.tipqadatamodel.domain.ConditionalFormatEmailRecipient" optimistic-lock="version" table="CONDTNL_FRMT_EMAIL_RCPNT">
         <comment></comment>
         <id name="conditionalFormatEmailRecipientPk" type="long">
-            <column name="CONDITIONAL_FORMAT_EMAIL_RECIPIENT_PK" precision="10" scale="0"/>
+            <column name="CONDTNL_FRMT_EMAIL_RCPNT_PK" precision="10" scale="0"/>
             <generator class="identity" />
         </id>
         <property name="ownerId" type="string">

@@ -31,11 +31,11 @@
             <column name="QTY">
             </column>
         </property>
-        <property name="scheduledDate" type="date">
+        <property name="scheduledDate" type="timestamp">
             <column name="SCH_COMPLETE_DATE">
             </column>
         </property>
-        <property name="releaseDate" type="date">
+        <property name="releaseDate" type="timestamp">
             <column name="JOB_DATE">
             </column>
         </property>
