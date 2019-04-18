@@ -220,10 +220,10 @@ class AmTypeController extends ComponentController {
             reqApprovalBeforeComplete: 'F',
             fracasValidate: 'F',
             siteCodeValidate: 'F',
-            showTabProcessCode: 'F',
-            showTabCommCode: 'F',
-            showTabPartGroup: 'F',
-            showTabPartNumber: 'F'
+            showTabProcessCode: 'T',
+            showTabCommCode: 'T',
+            showTabPartGroup: 'T',
+            showTabPartNumber: 'T'
         };
 
         this.domain.amTypeGridData.push(newAuditType);
