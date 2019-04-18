@@ -1,4 +1,4 @@
-// LINT_TAG CB219DFF14529FFF297DB6340568C82853C5052F6A91828F79C02CF18502CE67
+// LINT_TAG 1134E268A276932F0286E697902EF528B0B12D71DA0C0C9F1A2CA69A741243C0
 'use strict';
 import $log from 'hlog';
 // import MDWorkOrderController from '../mdWorkOrder.controller';
@@ -254,12 +254,16 @@ class WOQueryController extends MasterDataController {
             "partNumber": this.dataObject.mdPartNumber ? this.dataObject.mdPartNumber : null,
             "partRevision": this.dataObject.mdPartRevision ? this.dataObject.mdPartRevision : null,
             "snPattern": this.dataObject.mdSNPatternFormat ? this.dataObject.mdSNPatternFormat : null,
-            "adddate": this.dataObject.mdDateAddedToSystem ? this.dataObject.mdDateAddedToSystem : null,
+            "adddateFrom": this.dataObject.mdDateAddedToSystemFrom ? this.dateToFrmtDate(this.dataObject.mdDateAddedToSystemFrom) : null,
+            "adddateTo": this.dataObject.mdDateAddedToSystemTo ? this.dateToFrmtDate(this.dataObject.mdDateAddedToSystemTo) : null,
             "subjobNum": this.dataObject.mdSubJobNumber ? this.dataObject.mdSubJobNumber : null,
             "customerId": this.dataObject.mdCustomerNumber ? this.dataObject.mdCustomerNumber : null,
             "orderQty": this.dataObject.mdOrderQty ? this.dataObject.mdOrderQty : null,
             // date released
-            "schCompleteDate": this.dataObject.mdDateCompletionScheduled ? this.dataObject.mdDateCompletionScheduled : null,
+            "dateReleasedFrom": this.dataObject.mdDateReleasedFrom ? this.dateToFrmtDate(this.domain.dataObject.mdDateReleasedFrom) : null,
+            "dateReleasedTo": this.dataObject.mdDateReleasedTo ? this.dateToFrmtDate(this.domain.dataObject.mdDateReleasedTo) : null,
+            "schCompleteDateFrom": this.dataObject.mdDateCompletionScheduledFrom ? this.dateToFrmtDate(this.domain.dataObject.mdDateCompletionScheduledFrom) : null,
+            "schCompleteDateTo": this.dataObject.mdDateCompletionScheduledTo ? this.dateToFrmtDate(this.domain.dataObject.mdDateCompletionScheduledTo) : null,
             "contract": this.dataObject.mdContract ? this.dataObject.mdContract : null,
             "woPriority": this.dataObject.mdWOPriority ? this.dataObject.mdWOPriority : null,
             "woOffset": this.dataObject.mdWOOffset ? this.dataObject.mdWOOffset : null,
