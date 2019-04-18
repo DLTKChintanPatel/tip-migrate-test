@@ -1,3 +1,4 @@
+// LINT_TAG 3E389F6F18A44B07CBD9AC5FD7C5C2DCC7E225BEB48B68E8AF85CFD2AB23AEB5
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -6,7 +7,6 @@
 package com.tiptech.tipqaservices.dto;
 
 import com.tiptech.tipqadatamodel.domain.GWorkOrders;
-import com.tiptech.tipqadatamodel.dto.WoOpStepResultDTO;
 import com.tiptech.tipqadatamodel.dto.WoOpStepResultTextDTO;
 import java.util.List;
 import org.apache.commons.lang3.StringUtils;
