@@ -9,6 +9,7 @@ import mdManufacturingPlanDomain from './mdManufacturingPlan.domain';
 import mdManufacturingPlanService from './mdManufacturingPlan.svc';
 
 import mdManufacturingPlanFormView from './mdManufacturingPlanFormView/mdManufacturingPlanFormView';
+import mdManufacturingPlanOperationCode from './mdManufacturingPlanOperationCode/mdManufacturingPlanOperationCode';
 
 import mdManufacturingPlanApproval from './mdManufacturingPlanApproval/mdManufacturingPlanApproval'
 
@@ -16,7 +17,8 @@ let mdManufacturingPlan = angular.module('mdManufacturingPlan', [
     'ui.router',
     'ui.bootstrap',
     mdManufacturingPlanFormView.name,
-    mdManufacturingPlanApproval.name
+    mdManufacturingPlanApproval.name,
+    mdManufacturingPlanOperationCode.name
 ])
 .config(($stateProvider, $urlRouterProvider)=>{
     $urlRouterProvider.otherwise('/');

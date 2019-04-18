@@ -31,6 +31,20 @@ class MdManufacturingPlanDomain {
                 approvalStatus: 'status2'
             }
         ];
+
+        this.operationCodeListGridData = [
+            {
+               operationCode: 'Code1',
+               operationDesc: 'Desc1',
+               routeCode: 'route1'
+            },
+            {
+                operationCode: 'Code2',
+                operationDesc: 'Desc2',
+                routeCode: 'route2'
+            }
+        ]
+
         this.originalGridDataResults = [];
         this.isScreenReadOnly = false;
         this.query = {
