@@ -1,4 +1,4 @@
-// LINT_TAG 2041B8DB676636B3A48658EBDA37A233AD21FAFD8291972CDA702DE014DA2548
+// LINT_TAG B8F333C6CB9BFFD4F2AE204EE4D81A9DD1CCC730FA6BAF9DF05A061F2C8A599C
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -112,16 +112,16 @@ class workOrderTravellerController extends ComponentController {
 
     prepParamsForReport () {
         let params = {};
-        params.workOrder = this.record.workOrder;
+        params.workOrder = this.record.workOrder ? this.record.workOrder : "";
         params.businessUnit = this.userData.businessUnit;
-        params.partNumber = this.record.partNumber;
-        params.schCompleteDate = this.record.schCompleteDate;
-        params.partRevision = this.record.partRevision;
-        params.project = this.record.project;
-        params.jobdate = this.record.jobdate;
-        params.workCenter = this.record.workCenter;
-        params.serialNmber = this.record.serialNmber;
-        params.woRoutingTemplate = this.record.woRoutingTemplate;
+        params.partNumber = this.record.partNumber ? this.record.partNumber : "";
+        params.schCompleteDate = this.record.schCompleteDate ? this.record.schCompleteDate : "";
+        params.partRevision = this.record.partRevision ? this.record.partRevision : "";
+        params.project = this.record.project ? this.record.project : "";
+        params.jobdate = this.record.jobdate ? this.record.jobdate : "";
+        params.workCenter = this.record.workCenter ? this.record.workCenter : "";
+        params.serialNmber = this.record.serialNmber ? this.record.serialNmber : "";
+        params.woRoutingTemplate = this.record.woRoutingTemplate ? this.record.woRoutingTemplate : "";
         return params;
     }
 

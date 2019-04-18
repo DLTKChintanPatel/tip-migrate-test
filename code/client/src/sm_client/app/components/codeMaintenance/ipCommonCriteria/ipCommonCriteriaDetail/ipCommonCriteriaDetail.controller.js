@@ -1,4 +1,4 @@
-// LINT_TAG 45FD54F68F198F343CFF6F245C82C690E7BDF025B2620D98E316160E49833161
+// LINT_TAG E6F2989F2C7FED17012A0D092B23089D46DAF023596CACA7242AE6F73E2CAF5D
 'use strict';
 import $log from 'hlog';
 import IpCommonCriteriaController from '../ipCommonCriteria.controller';
@@ -19,7 +19,7 @@ class IpCommonCriteriaListController extends IpCommonCriteriaController {
         this.dataService = dataService;
         this.userData = this.dataService.getUser().getUserData();
         this.vari = this.dataService.returnLanguage();
-
+        this.gdtPrimaryList = ["~", "!", "#", "$", "%", "^", "&", "*", "_", "{", "}", "|", ":", "<", ">", "?", ";" ,"[", "]", "\\"];
         var self = this;
 
         $scope.$on( 'tip:logout', () => {
@@ -605,6 +605,7 @@ class IpCommonCriteriaListController extends IpCommonCriteriaController {
     instAttachmentSaveEvent ( attachmentGrp ) {
         this.critRecord.attachmentGrp = attachmentGrp;
         this.critRecord.isInstAttachmentRevised = "T";
+        this.dataChanged();
     }
 
     updateDomainCritObjectOnTabChange () {
@@ -997,8 +998,8 @@ class IpCommonCriteriaListController extends IpCommonCriteriaController {
     }
 
     instTextEdited(){
-        self.critRecord.isInstTextRevised = 'T';
-        self.dataChanged();
+        this.critRecord.isInstTextRevised = 'T';
+        this.dataChanged();
     }
 
     toggleSpcCriteria(){

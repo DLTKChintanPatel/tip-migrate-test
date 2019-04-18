@@ -10,14 +10,14 @@
         <div class="row">
             <div class="col-md-8 col-sm-12">
                 <div class="row">
-                    <div class="col-xs-12 col-sm-12 col-lg-6 col-md-6">
+                    <div class="col-xs-12 col-sm-12 col-lg-6 col-md-6 has-feedback">
                         <label for="serial">{{vm.vari[0].SERIAL_NUMBER}}</label>
                         <input class="form-control input-sm" ng-model="vm.record.serialNmber" maxlength="50" 
                             capitalize="true" >
                     </div>
                 </div>
                 <div class="row">
-                    <div class="col-xs-12 col-sm-12 col-lg-6 col-md-6">
+                    <div class="col-xs-12 col-sm-12 col-lg-6 col-md-6 has-feedback">
                         <label for="PartNumber">{{vm.vari[0].PART_NUMBER}}</label>
                         <input class="form-control input-sm" maxlength="50"
                             capitalize="true" ng-model="vm.record.partNumber"><span ng-click="vm.openPartNumberFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)"
@@ -25,7 +25,7 @@
                     </div>
                 </div>
                 <div class="row">
-                    <div class="col-xs-12 col-sm-12 col-lg-6 col-md-6">
+                    <div class="col-xs-12 col-sm-12 col-lg-6 col-md-6 has-feedback">
                         <label for="partrevision">{{vm.vari[0].PART_REVISION}}</label>
                         <input class="form-control input-sm" maxlength="50" ng-model="vm.record.partRevision"
                             capitalize="true" ><span ng-click="vm.openPartNumberFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)"
@@ -33,7 +33,7 @@
                     </div>
                 </div>
                 <div class="row">
-                    <div class="col-xs-12 col-sm-12 col-lg-6 col-md-6">
+                    <div class="col-xs-12 col-sm-12 col-lg-6 col-md-6 has-feedback">
                         <label for="workorder">{{vm.vari[0].WORK_ORDER}}</label>
                         <input class="form-control input-sm" maxlength="50" 
                             capitalize="true" ng-model="vm.record.workOrder" ><span ng-click="vm.openWorkOrderFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)"
@@ -41,7 +41,7 @@
                     </div>
                 </div>
                 <div class="row">
-                    <div class="col-xs-12 col-sm-12 col-lg-6 col-md-6">
+                    <div class="col-xs-12 col-sm-12 col-lg-6 col-md-6 has-feedback">
                         <label for="workcenter">{{vm.vari[0].WORK_CENTER}}</label>
                         <input class="form-control input-sm" maxlength="50" 
                             capitalize="true" ng-model="vm.record.workCenter" ><span ng-click="vm.openWorkCenterFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)"
@@ -49,7 +49,7 @@
                     </div>
                 </div>
                 <div class="row">
-                    <div class="col-xs-12 col-sm-12 col-lg-6 col-md-6">
+                    <div class="col-xs-12 col-sm-12 col-lg-6 col-md-6 has-feedback">
                         <label for="project">{{vm.vari[0].PROJECT}}</label>
                         <input class="form-control input-sm" maxlength="50"
                             capitalize="true" ng-model="vm.record.project"><span ng-click="vm.openProjectFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)"
@@ -57,7 +57,7 @@
                     </div>
                 </div>
                 <div class="row">
-                    <div class="col-xs-12 col-sm-12 col-lg-6 col-md-6">
+                    <div class="col-xs-12 col-sm-12 col-lg-6 col-md-6 has-feedback">
                         <label for="woRoutingTemplate">{{vm.vari[0].ROUTING_TEMPLATE_USED}}</label>
                         <input class="form-control input-sm" maxlength="50"
                             capitalize="true" ng-model="vm.record.woRoutingTemplate" ><span ng-click="vm.openRouteCodeFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)"

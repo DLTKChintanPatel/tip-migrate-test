@@ -1,7 +1,11 @@
-// LINT_TAG 11CA53A3262BC31082E43555D8D9B1D53D127371250B75C85BB6F21F2861786C
+// LINT_TAG FD1937EE0E9D0417582D25A627E253CBDA35F4B9772BAB6CFD8D41D595C800EE
 'use strict';
 import $log from 'hlog';
 import IpCommonCriteriaController from '../ipCommonCriteria.controller';
+import { openDefectLocationFindForm } from '../../../common/defectLocationFindForm/defectLocationFindForm.controller';
+import { openLoginIdFindForm } from '../../../common/loginIdFindForm/loginIdFindForm.controller';
+import { openSkillLevelFindForm } from '../../../common/skillLevelFindForm/skillLevelFindForm.controller';
+import { openCommonCriteriaFindForm } from '../../../common/commonCriteriaFindForm/commonCriteriaFindForm.controller';
 
 class IpCommonCriteriaQueryController extends IpCommonCriteriaController {
     constructor ( ipCommonCriteriaService, dataService, ipcommoncriteriadomain, $state, $stateParams, $q, $scope, $location, $timeout ) {
@@ -127,6 +131,53 @@ class IpCommonCriteriaQueryController extends IpCommonCriteriaController {
 
     clickWarningOk () {
     }
+
+    //Find Form
+    openDefectLocationFindForm() {
+        angular.element('#defectLocationQuery').modal('show');
+        openDefectLocationFindForm(this);
+    }
+
+    defectLocationFindFormGridClickOK(selectedRow) {
+        angular.element('#defectLocationQuery').modal('hide');
+        this.ipcommoncriteriadomain.query.defectLocation = selectedRow.defectLocation;
+    }
+
+    openLoginIdForm(fieldToUpdate){
+        this.fieldToUpdate = fieldToUpdate;
+        angular.element("#loginIdQuery").modal("show");
+        openLoginIdFindForm(this,false)
+    }
+
+    loginIdFindFormGridClickOK(selectedRowsData){
+        angular.element("#loginIdQuery").modal("hide");
+        if(selectedRowsData && selectedRowsData.length > 0){
+            this.ipcommoncriteriadomain.query[this.fieldToUpdate] = selectedRowsData[0].loginId;
+        }
+    }
+
+    openSkillLevelFindFormModal () {
+        angular.element( '#skillLevelQuery' ).modal( 'show' );
+        openSkillLevelFindForm( this, "IP" );
+    }
+
+    skillLevelFindFormGridClickOK ( rowData ) {
+        angular.element( '#skillLevelQuery' ).modal( 'hide' );
+        if(rowData && rowData.skillLevel){
+            this.ipcommoncriteriadomain.query.skillLevel = rowData.skillLevel;
+        }
+    }
+
+    findFormCommonCrit () {
+        angular.element( '#commonCriteriaQuery' ).modal( 'show' );
+        openCommonCriteriaFindForm( this, "IP" );
+    }
+
+    commonCriteriaFindFormGridClickOK ( rowData ) {
+        angular.element( '#commonCriteriaQuery' ).modal( 'hide' );
+        this.ipcommoncriteriadomain.query.critCode = rowData[0].critCode;
+    }
+
 }
 
 export default IpCommonCriteriaQueryController;

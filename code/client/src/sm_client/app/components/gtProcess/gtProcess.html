@@ -9,6 +9,7 @@
             <button type="button" class="btn btn-default" ng-attr-title="{{vm.vari[0].INITIATE}}" ng-disabled="!vm.canInitiate()" ng-click="vm.initiate()">
                 {{vm.vari[0].INITIATE }}
             </button>
+            <button class="btn btn-primary" type="button" ng-click="vm.openPreviewCriteriaModal()" ng-disabled="vm.domain.recordEdited || !vm.IsCritSelected()" ng-attr-title="{{vm.vari[0].PREVIEW_CRITERIA}}" style="width: 140px;">{{vm.vari[0].PREVIEW_CRITERIA}}</button>
             <button class="btn" ng-attr-title="{{vm.vari[0].BEGINNING}}" ng-disabled="!vm.allowPrevGT()" ng-click="vm.firstGT()">
                 <i class="glyphicon glyphicon-step-backward noMargin"></i>
             </button>
@@ -261,6 +262,34 @@
                 <button type="button" class="btn btn-primary" ng-attr-title="{{vm.vari[0].OK }}" ng-click="vm.initOkClick()">
                     <div class="fixed-length" style="width: 30px;">{{ vm.vari[0].OK }}</div>
                 </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="modal" id="previewCritModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+    <div class="modal-dialog" role="document" style="margin-top: 40px; width: 80%; height: 700px;">
+        <div class="modal-content">
+            <div class="modal-header text-center">
+                <div class="center-text">
+                    <h5 class="modal-title " ng-attr-title="{{vm.vari[0].PREVIEW_CRITERIA}}">
+                        {{vm.vari[0].PREVIEW_CRITERIA}}
+                    </h5>
+                </div>
+            </div>
+            <div class="modal-body">
+                <div class="row">
+                    <div class="col-md-12">
+                        <tipgrid gridcontainer="vm.gtPreviewCritGridContainer" gridconfig="vm.gtPreviewCritGridConfig" results="vm.domain.gtPreviewCriteria" lang="vm.vari[0]" pagescope="vm"></tipgrid>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <div class="pull-right">
+                    <button type="button" class="btn btn-primary" data-dismiss="modal" ng-attr-title="{{vm.vari[0].OK }}">
+                        {{ vm.vari[0].OK }}
+                    </button>
+                </div>
             </div>
         </div>
     </div>
