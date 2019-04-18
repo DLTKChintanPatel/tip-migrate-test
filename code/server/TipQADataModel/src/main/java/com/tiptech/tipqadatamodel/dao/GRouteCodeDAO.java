@@ -1,4 +1,4 @@
-// LINT_TAG DF495949F3F40755D12693DF064114979DE1BCB5A32D2572E66B03AE6364977F
+// LINT_TAG C10A2C7986DE98289B3FE9CA073D8145E198FF0A08035677A1929F925E0E111A
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -12,6 +12,7 @@ import com.tiptech.tipqadatamodel.domain.GWorkOrderOperationSteps;
 import com.tiptech.tipqadatamodel.dto.FindFormRouteCodeRequestDTO;
 import com.tiptech.tipqadatamodel.dto.RoutingListDTO;
 import com.tiptech.tipqadatamodel.dto.RoutingListRequestDTO;
+import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import java.util.ArrayList;
 import java.util.List;
@@ -38,6 +39,9 @@ public class GRouteCodeDAO {
     
     @Autowired
     private SessionFactory sessionFactory;
+    
+    @Autowired
+    private DateUtils dateUtils;
     
     public List<Object> getRouteCodeList (List<String> businessUnitList){
         Session session = sessionFactory.getCurrentSession();
@@ -293,8 +297,11 @@ public class GRouteCodeDAO {
             sql.append(" AND rc.ROUTE_TYPE = :routingType "); 
         }
         
-        if(req.getDateRevised() != null){
-            sql.append(" AND rc.DATE_MODIFIED = :dateRevised "); 
+        if(req.getDateRevisedFrom() != null){
+            sql.append(" AND rc.DATE_MODIFIED >= :dateRevisedFrom "); 
+        }
+        if(req.getDateRevisedTo() != null){
+            sql.append(" AND rc.DATE_MODIFIED <= :dateRevisedTo "); 
         }
         
         if(!StringHelper.isNullorEmpty(req.getWhoModified())){
@@ -434,8 +441,12 @@ public class GRouteCodeDAO {
            query.setParameter("whoModified", req.getWhoModified()); 
         }
         
-        if(req.getDateRevised() != null){
-           query.setParameter("dateRevised", req.getDateRevised()); 
+        if(req.getDateRevisedFrom() != null){
+           query.setParameter("dateRevisedFrom", req.getDateRevisedFrom()); 
+        }
+        
+        if(req.getDateRevisedTo() != null){
+           query.setParameter("dateRevisedTo", dateUtils.addDay(req.getDateRevisedTo(), 1)); 
         }
                 
         List<Object[]> queryResult = query.list();
