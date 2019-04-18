@@ -280,6 +280,7 @@
         <mapping resource="com/tiptech/tipqadatamodel/domain/GPartCriticality.hbm.xml"/>
         <mapping resource="com/tiptech/tipqadatamodel/domain/GPartGroup.hbm.xml"/>
         <mapping resource="com/tiptech/tipqadatamodel/domain/GPartGroupToClauseRel.hbm.xml"/>
+        <mapping resource="com/tiptech/tipqadatamodel/domain/GPlanningType.hbm.xml"/>
         <mapping resource="com/tiptech/tipqadatamodel/domain/GPnToOperation.hbm.xml"/>
         <mapping resource="com/tiptech/tipqadatamodel/domain/GProcessCodes.hbm.xml"/>
         <mapping resource="com/tiptech/tipqadatamodel/domain/GProcessToDefectRel.hbm.xml"/>

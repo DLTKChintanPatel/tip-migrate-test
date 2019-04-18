@@ -1,8 +1,12 @@
-// LINT_TAG F166403FC751AF5ADBF70599889966C7F556F67BE67E1BF58C53FDCE02258D88
+// LINT_TAG 8EAE78431BC08BCC7C2555A5DEB0B67AE267A48B36E4E0D06EABE9E6B8A74D3D
 package com.tiptech.tipqaweb.controller;
 
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import com.tiptech.tipqaservices.dto.DeleteGdProgramToLoginRequestDTO;
+import com.tiptech.tipqaservices.dto.GPlanningTypeRequestDTO;
+import com.tiptech.tipqaservices.dto.GPlanningTypeResponseDTO;
+import com.tiptech.tipqaservices.dto.GPlanningTypeResponseListDTO;
+import com.tiptech.tipqaservices.dto.GPlanningTypeUpdateRequestDTO;
 import com.tiptech.tipqaservices.dto.GdProgramToLoginListRequestDTO;
 import com.tiptech.tipqaservices.dto.GdProgramToLoginListResponseDTO;
 import com.tiptech.tipqaservices.dto.SaveUpdateGdProgramToLoginRequestDTO;
@@ -68,6 +72,37 @@ public class ManufacturingPlanController {
             logger.error(e.getMessage(), e);
         }
         
+        return response;
+    }
+    
+    @RequestMapping(value = "gd/getGPlanningTypeList", method = RequestMethod.PUT)
+    public GPlanningTypeResponseListDTO getGPlanningTypeList(@RequestBody GPlanningTypeRequestDTO request){
+        GPlanningTypeResponseListDTO response = null;
+        try {
+            if(request != null && request.validate()){
+                response = manufacturingPlanService.getGPlanningTypeList(request);
+            }
+        } catch (Exception e) {
+            response = new GPlanningTypeResponseListDTO();
+            response.setMessage(e.getMessage());
+            logger.error(e.getMessage(), e);
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "gd/saveOrUpdateGPlanningType", method = RequestMethod.PUT)
+    public GPlanningTypeResponseDTO saveOrUpdateGPlanningType(@RequestBody GPlanningTypeUpdateRequestDTO request) {
+        GPlanningTypeResponseDTO response = null;
+        try {
+            if (request != null && request.validate()) {
+                response = manufacturingPlanService.saveOrUpdateGPlanningType(request);
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new GPlanningTypeResponseDTO();
+            response.setMessage(e.getMessage());
+            return response;
+        }
         return response;
     }
 }

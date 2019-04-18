@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE hibernate-mapping PUBLIC "-//Hibernate/Hibernate Mapping DTD 3.0//EN" "http://www.hibernate.org/dtd/hibernate-mapping-3.0.dtd">
+<!-- Generated April 18, 2019-->
+<hibernate-mapping>
+    <class name="com.tiptech.tipqadatamodel.domain.GPlanningType" optimistic-lock="version" table="G_PLANNING_TYPE">
+        <comment>G Planning Type.</comment>
+        <id name="gPlanningTypePk" type="long">
+            <column name="G_PLANNING_TYPE_PK" precision="10" scale="0"/>
+            <generator class="identity" />
+        </id>
+        <property name="planningType" type="string">
+            <column length="50" name="PLANNING_TYPE" not-null="true"/>
+        </property>
+        <property name="planningDesc" type="string">
+            <column length="240" name="PLANNING_DESC"/>
+        </property>
+        <property name="isDefault" type="string">
+            <column length="1" name="IS_DEFAULT" not-null="true"/>
+        </property>
+        <property name="rStatus" type="string">
+            <column length="1" name="R_STATUS" not-null="true"/>
+        </property>
+        <property name="businessUnit" type="string">
+            <column length="3" name="BUSINESS_UNIT" not-null="true"/>
+        </property>
+        <property name="whoModified" type="string">
+            <column length="8" name="WHO_MODIFIED"/>
+        </property>
+        <property name="dateModified" type="timestamp">
+            <column length="23" name="DATE_MODIFIED"/>
+        </property>
+    </class>
+</hibernate-mapping>
