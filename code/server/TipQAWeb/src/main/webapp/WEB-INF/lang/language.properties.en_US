@@ -9768,3 +9768,4 @@ DUPLICATE_CRITERIA_IN_PROCESS = Duplicate criteria in process
 ENTER_VALID_COMM_CRIT = Please enter valid common criteria code
 EXPLODE_BOM = Explode BOM Reference Designator/ Serialized QuantitySTANDARD_COMMENT = Standard Comment
 GTSN = GTSN
+ONLY_WAITING_INSP_PREVIEW_WARRING = Only Waiting inspections can be previewed
