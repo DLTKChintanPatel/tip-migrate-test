@@ -1,4 +1,4 @@
-// LINT_TAG F4956CF9D9554C675D0562D789DB03534182DCE9E6A63307C703902C42FCAAC1
+// LINT_TAG C9BC29EDC7848A89C2E42A0D04B7446AF3260056F3679139C8C2A6D60F230452
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GWorkOrderOperationSteps;
@@ -1115,15 +1115,23 @@ public class WorkOrderDAO extends BaseDAO {
             sb.append( ( req.getWoRoutingTemplate().contains("%") || req.getWoRoutingTemplate().contains("_") ) ? "LIKE" : "=" );
             sb.append(" :routingTemplateUsed \n ");
         }
-        if (req.getJobDate()!= null) {
-            sb.append("AND G_WORK_ORDERS.JOBDATE ");
-            //sb.append( ( req.getPartRevision().contains("%") || req.getPartRevision().contains("_") ) ? "LIKE" : "=" );
-            sb.append(" :jobDate \n ");
+        if (req.getSchCompleteDateFrom()!= null) {
+            sb.append(" AND G_WORK_ORDERS.SCH_COMPLETE_DATE >= :dateModifiedFrom \n");
         }
-        if (req.getSchCompleteDate()!= null) {
-            sb.append("AND G_WORK_ORDERS.SCH_COMPLETE_DATE ");
-           // sb.append( ( req.getSchCompleteDate().contains("%") || req.getPartRevision().contains("_") ) ? "LIKE" : "=" );
-            sb.append(" :completedDate \n ");
+        if (req.getSchCompleteDateTo()!= null) {
+            sb.append(" AND G_WORK_ORDERS.SCH_COMPLETE_DATE <= :dateModifiedTo \n");
+        }
+        if (req.getAdddateFrom()!= null) {
+            sb.append(" AND G_WORK_ORDERS.ADDDATE >= :adddateFrom \n");
+        }
+        if (req.getAdddateTo()!= null) {
+            sb.append(" AND G_WORK_ORDERS.ADDDATE <= :adddateTo \n");
+        }
+        if (req.getDateReleasedFrom()!= null) {
+            sb.append(" AND G_WORK_ORDERS.JOBDATE >= :dateReleasedFrom \n");
+        }
+        if (req.getDateReleasedTo()!= null) {
+            sb.append(" AND G_WORK_ORDERS.JOBDATE <= :dateReleasedTo \n");
         }
         if(ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.ORACLE)){
             sb.append("AND ROWNUM <= 1000 \n ");
@@ -1167,8 +1175,23 @@ public class WorkOrderDAO extends BaseDAO {
         if (req.getJobDate()!= null) {
             query.setParameter("jobDate", req.getJobDate());
         }
-        if (!isNull(req.getSchCompleteDate())) {
-            query.setParameter("completedDate", req.getSchCompleteDate());
+        if (!isNull(req.getSchCompleteDateFrom())) {
+            query.setParameter("schCompleteDateFrom", req.getSchCompleteDateFrom());
+        }
+        if (!isNull(req.getSchCompleteDateTo())) {
+            query.setParameter("schCompleteDateTo", dateUtils.addDay(req.getSchCompleteDateTo(), 1));
+        }
+        if (!isNull(req.getAdddateFrom())) {
+            query.setParameter("adddateFrom", req.getAdddateFrom());
+        }
+        if (!isNull(req.getAdddateTo())) {
+            query.setParameter("adddateTo", dateUtils.addDay(req.getAdddateTo(), 1));
+        }
+        if (!isNull(req.getDateReleasedFrom())) {
+            query.setParameter("dateReleasedFrom", req.getDateReleasedFrom());
+        }
+        if (!isNull(req.getDateReleasedTo())) {
+            query.setParameter("dateReleasedTo", dateUtils.addDay(req.getDateReleasedTo(), 1));
         }
         //Execute query and get response:
         List<Object[]> queryResponseList = query.list();

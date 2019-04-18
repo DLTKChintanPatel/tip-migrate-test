@@ -9769,4 +9769,4 @@ ENTER_VALID_COMM_CRIT = Please enter valid common criteria code
 EXPLODE_BOM = Explode BOM Reference Designator/ Serialized QuantitySTANDARD_COMMENT = Standard Comment
 GTSN = GTSN
 PLEASE_ENTER_NEW_ROUTE_CODE_BEFORE = Please enter New Route Code before continuing
-PLEASE_ENTER_NEW_ROUTE_NUMBER_BEFORE = Please enter greater then Zero New Route Code Number before continuing
+PLEASE_ENTER_NEW_ROUTE_NUMBER_BEFORE = Please enter greater then Zero New Route Code Number before continuingONLY_WAITING_INSP_PREVIEW_WARRING = Only Waiting inspections can be previewed
