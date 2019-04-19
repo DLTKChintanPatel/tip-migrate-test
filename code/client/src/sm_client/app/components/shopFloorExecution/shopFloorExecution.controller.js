@@ -1,4 +1,4 @@
-// LINT_TAG 99F693E553C9AA006829A9BC432312BDA447D6616038BF932F423110A22E5410
+// LINT_TAG 55C906EDAF92613E3728270A3F7D45EB61FD79049FFD7C024D5B65CBEFBD2D49
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -23,6 +23,7 @@ class ShopFloorExecutionController extends ComponentController {
         this.myscope = $scope;
         this.Scope = $scope.vm;
         this.$state = $state;
+        this.timeout = $timeout;
         let someDate = new Date();
         $log.info("someDate:", someDate.toJSON());
         let nextDate = new Date(someDate.toJSON());
@@ -996,6 +997,14 @@ class ShopFloorExecutionController extends ComponentController {
 
     setCurrentOperation(selectedRow, self) {
         $log.info("setCurrentOperation enter");
+        let changedRecord = false;
+        if(self.domain.currentOperationInfo.woOperationStepRecord) {
+            if(self.domain.currentOperationInfo.woOperationStepRecord.gworkOrderOperStepsPk != selectedRow.gworkOrderOperStepsPk) {
+                changedRecord = true;
+            }
+        } else {
+            changedRecord = true;
+        }
         self.domain.currentOperationInfo = {};
         self.domain.currentOperationInfo.isOperationEditable = false;
         self.domain.currentOperationInfo.isOperationReadOnly = false;
@@ -1013,14 +1022,20 @@ class ShopFloorExecutionController extends ComponentController {
                     self.domain.sfeViewOnly = self.sfeViewOnly;
                 }
             }
-            let currentName = self.$state.current.name;
-            if(!currentName.includes('sfelist') && !currentName.includes('sfeoperations')) {
-                if (selectedRow.launchExternalType == 'I') {
-                    self.$state.go('app.shopfloorexecution.sfeipinspect.sfeipinspectlist');
-                } else if (selectedRow.launchExternalType == 'N') {
-                    self.$state.go('app.shopfloorexecution.sfenonconformance.sfenclist');
-                } else if (selectedRow.launchExternalType == 'S') {
-                    self.$state.go('app.shopfloorexecution.sfetestinspect.sfetestinspectlist');
+            if(changedRecord) {
+                let currentName = self.$state.current.name;
+                if (!currentName.includes('sfelist') &&
+                    !currentName.includes('sfeoperations') &&
+                    !currentName.includes('sfeinstructions') &&
+                    !currentName.includes('sfetraceableconfiguration') &&
+                    !currentName.includes('sfeorderstatus')) {
+                    if (selectedRow.launchExternalType == 'I') {
+                        self.$state.go('app.shopfloorexecution.sfeipinspect.sfeipinspectlist');
+                    } else if (selectedRow.launchExternalType == 'N') {
+                        self.$state.go('app.shopfloorexecution.sfenonconformance.sfenclist');
+                    } else if (selectedRow.launchExternalType == 'S') {
+                        self.$state.go('app.shopfloorexecution.sfetestinspect.sfetestinspectlist');
+                    }
                 }
             }
         });
@@ -1647,6 +1662,7 @@ class ShopFloorExecutionController extends ComponentController {
             this.loadShopRecordToolsData(true);
         } else {
             angular.element("#shopDataModal").modal("show");
+            angular.element("#operationNotesTab").trigger('click');
             this.shopToolsGridData = [];
             this.shopToolsGridConfig = this.getShopToolsGridConfig();
         }
@@ -1694,6 +1710,7 @@ class ShopFloorExecutionController extends ComponentController {
                 } else {
                     if(openShopDataModal) {
                         angular.element("#shopDataModal").modal("show");
+                        angular.element("#operationNotesTab").trigger('click');
                     }
                     if (data.data.sfeToolUsage) {
                         this.shopToolsGridData = data.data.sfeToolUsage;

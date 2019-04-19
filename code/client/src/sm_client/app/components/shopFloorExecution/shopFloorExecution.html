@@ -200,10 +200,10 @@
             <button class="btn btn-md btn-sm btn-primary" ng-click="vm.sideBar()" ng-disabled="vm.domain.originalOperationGridData.length < 1 || vm.Scope.$state.current.name == 'app.shopfloorexecution.sfeoperations' || vm.Scope.$state.current.name == 'app.shopfloorexecution.sfelist'" ng-hide=""><i class="glyphicon glyphicon-tasks noMargin"></i> </button>
 
         <i class="tasks"></i>
-        <button style="margin-left: 10px;" class="btn btn-md btn-sm btn-default" ng-disabled="!vm.allowPrevOp()" title="First" ng-click="vm.moveToFirstOperation()"><i class="glyphicon glyphicon-step-backward noMargin"></i></button>
-        <button class="btn btn-md btn-sm btn-default" ng-disabled="!vm.allowPrevOp()" title="Previous" ng-click="vm.movePrevOperation()"><i class="glyphicon glyphicon-backward noMargin"></i></button>
-        <button class="btn btn-md btn-sm btn-default" ng-disabled="!vm.allowNextOp()" title="Next" ng-click="vm.moveNextOperation()"><i class="glyphicon glyphicon-forward noMargin"></i></button>
-        <button class="btn btn-md btn-sm btn-default" ng-disabled="!vm.allowNextOp()" title="Last" ng-click="vm.moveToLastOperation()"><i class="glyphicon glyphicon-step-forward noMargin"></i></button>
+        <button style="margin-left: 10px;" class="btn btn-md btn-sm btn-default" ng-hide="vm.Scope.$state.current.name == 'app.shopfloorexecution.sfelist'" ng-disabled="!vm.allowPrevOp()" title="First" ng-click="vm.moveToFirstOperation()"><i class="glyphicon glyphicon-step-backward noMargin"></i></button>
+        <button class="btn btn-md btn-sm btn-default" ng-hide="vm.Scope.$state.current.name == 'app.shopfloorexecution.sfelist'" ng-disabled="!vm.allowPrevOp()" title="Previous" ng-click="vm.movePrevOperation()"><i class="glyphicon glyphicon-backward noMargin"></i></button>
+        <button class="btn btn-md btn-sm btn-default" ng-hide="vm.Scope.$state.current.name == 'app.shopfloorexecution.sfelist'" ng-disabled="!vm.allowNextOp()" title="Next" ng-click="vm.moveNextOperation()"><i class="glyphicon glyphicon-forward noMargin"></i></button>
+        <button class="btn btn-md btn-sm btn-default" ng-hide="vm.Scope.$state.current.name == 'app.shopfloorexecution.sfelist'" ng-disabled="!vm.allowNextOp()" title="Last" ng-click="vm.moveToLastOperation()"><i class="glyphicon glyphicon-step-forward noMargin"></i></button>
         <button class="btn btn-md btn-sm btn-primary" ng-disabled="vm.completionDisabled" ng-click="vm.completions(true)" ng-hide="!vm.completionsVisible || vm.sfeViewOnly"> {{ vm.vari[0].COMPLETE_ALL }}</button>
         <button class="btn btn-md btn-sm btn-primary" ng-disabled="vm.completionDisabled" ng-click="vm.completions(false)" ng-hide="!vm.completionsVisible || vm.sfeViewOnly"> {{ vm.vari[0].COMPLETE_PARTIAL }}</button>
         <button class="btn btn-md btn-sm btn-primary" ng-disabled="vm.shopDataDisabled" ng-click="vm.shopData()"> {{ vm.vari[0].SHOP_DATA }}</button>
@@ -654,6 +654,10 @@
                 <button type="button" ng-disabled="vm.assignedSerialNumbers.length < 1" class="btn btn-sm btn-primary" data-dismiss="modal" ng-click="vm.allocateSerialNumbers()">{{vm.vari[0].OK}}</button>
             </div>
         </div>
+    </div>
+</div>
+<!-- info Model -->
+<div class="modal3" id="
     </div>
 </div>
 <!-- info Model -->

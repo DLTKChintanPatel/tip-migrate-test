@@ -1,4 +1,4 @@
-// LINT_TAG A17F9C309189BF17BC9A5B2AB2DC039C7DD7F8A3C3B9A4013786CBE9A412C56B
+// LINT_TAG 7B0F5D9B95B376676482FF637952584265168A6A86D879A7FCE1970784CDFF4
 'use strict';
 import $log from 'hlog';
 import SpecificCriteriaController from '../specificCriteria.controller';
@@ -130,6 +130,8 @@ class SpecificCriteriaDetailController extends SpecificCriteriaController {
         if(this.$state.current.name.includes("workinstruction")){
             $("#workInstructionIpSpecificCriteria").addClass("active");
         }
+
+        console.log(`this.specificcriteriadomain.accessType: ${this.specificcriteriadomain.accessType}`);
     }
 
     initAttachmentBars () {
@@ -676,6 +678,14 @@ class SpecificCriteriaDetailController extends SpecificCriteriaController {
         this.specificcriteriadomain.deleteDisable = true;
         this.specificcriteriadomain.createNewDisable = true;
         this.critRecord = {};
+        if(this.workinstructiondomain && this.workinstructiondomain.workInstructions) {
+            let currentRecord = this.workinstructiondomain.workInstructions.queryType == "routing" ? this.workinstructiondomain.workInstructions.selectedRouting  : this.workinstructiondomain.workInstructions.selectedWo;
+            let selectedOperationStep = this.workinstructiondomain.workInstructions.selectedOperationStep;
+            this.critRecord.operationCode = selectedOperationStep ? selectedOperationStep.operationCode : null;
+            this.critRecord.stepOrderSub = selectedOperationStep ? selectedOperationStep.stepOrderSub : null;
+            this.critRecord.stepOrder = selectedOperationStep ? selectedOperationStep.stepOrder : null;
+            this.critRecord.partNumber = currentRecord ? currentRecord.partNumber : "";
+        }
         this.critRecord.measurementType = "A";
         this.critRecord.planCode = this.specificcriteriadomain.ipSetup.sampMthdDflt ? this.specificcriteriadomain.ipSetup.sampMthdDflt : "";
         this.critRecord.aql = this.specificcriteriadomain.ipSetup.aqlDflt ? this.specificcriteriadomain.ipSetup.aqlDflt : "";
@@ -704,13 +714,13 @@ class SpecificCriteriaDetailController extends SpecificCriteriaController {
         this.critRecord.ipCriteriaPk = 0;
         this.critRecord.critSn = 0;
         this.critRecord.measurementReq = "F";
-        this.critRecord.businessUnit = this.userData.businessUnit;
         this.critRecord.periodType = "N";
         this.critRecord.accountability = "C";
         this.critRecord.critStatus = this.getCritStatusBasedOnParams();
         this.critRecord.toleranceType = "T";
         this.critRecord.dateExpires = null;
         this.critRecord.spcCritSn = null;
+        this.critRecord.businessUnit = this.userData.businessUnit;
         this.dateExpires = null;
         this.critRecord.critDate = null;
         this.critDate = null;
@@ -739,6 +749,7 @@ class SpecificCriteriaDetailController extends SpecificCriteriaController {
             this.populateDescriptionField( "classificationCodeDesc", "description", "classification", this.classCodeList );
         }
         this.dataChanged();
+        this.manageScreenAccess();
     }
 
     copyHeaderFromCurrentRecord(){

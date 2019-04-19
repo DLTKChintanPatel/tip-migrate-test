@@ -1,4 +1,4 @@
-// LINT_TAG 11289EFB2E07D0FF7664DFBBDD04318E9E5F2D9BFCF401955EF339FA15838071
+// LINT_TAG DC6C6F32CA7A1BBD3A8617EFC9DE5E5A888A9820596FF7DB9F8973079F9B772E
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -179,7 +179,7 @@ class SpecificCriteriaController extends ComponentController {
 
     customerFindFormGridClickOK ( selectedRow ) {
         angular.element( '#customerQuery' ).modal( 'hide' );
-        this.domain.headerData.customer = selectedRow[0].customer;
+        this.domain.headerData.customerNumber = selectedRow[0].customer;
     }
 
     saveRecord () {
