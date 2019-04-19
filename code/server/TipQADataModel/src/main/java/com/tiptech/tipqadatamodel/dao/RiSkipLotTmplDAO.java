@@ -1,4 +1,4 @@
-// LINT_TAG 44666E04DEC753ECD54451C5BE98DFD38A883E1784077A6478D4175EA3FA0ABC
+// LINT_TAG A0F1BAD2FB4FA64645A9EA7E6F775784346B9CCDAE16CC4B68601244F96112F6
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -54,7 +54,7 @@ public class RiSkipLotTmplDAO {
         CriteriaQuery<RiSkipLotTmpl> criteria = builder.createQuery(RiSkipLotTmpl.class);
         Root<RiSkipLotTmpl> root = criteria.from(RiSkipLotTmpl.class);
 
-        final List<Predicate> predicates = new ArrayList<>(2);
+        final List<Predicate> predicates = new ArrayList<>(5);
 
         predicates.add(builder.in(root.get("businessUnit")).value(businessUnits));
         if(!isNullorEmpty(req.getPartGroup())) {

@@ -1,4 +1,4 @@
-// LINT_TAG 628B88423A9F3DF81A0E1E29C617A5A21AA50BA51F0D58A9F9871F2A1BC982F0
+// LINT_TAG 1D1788781A8A949B71C1C3DB6268C7D3BBEFDC60B25586F111663AB832ECB865
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1116,6 +1116,9 @@ public class ShopFloorDAO extends BaseDAO {
     }
 
     public List<SnTransCurr> checkSnNextStep ( List<String> businessUnitList, List<String> serialNumbers, String workOrder ) {
+        if(serialNumbers.isEmpty()) {
+            return new ArrayList<>();
+        }
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria( SnTransCurr.class );
         cr.add( Restrictions.in( "businessUnit", businessUnitList ) );
