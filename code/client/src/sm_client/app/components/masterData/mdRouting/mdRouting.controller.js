@@ -1,4 +1,4 @@
-// LINT_TAG 3F161BA01CB3524FC33172A802A385AE491277F8C6503C6FFABB5CCB1A37E148
+// LINT_TAG 3ACC7C1BAFD6CB6DC747B2981C63ED142078E440567FEC95EFBCCD0F5878DE9B
 'use strict';
 import masterDataController from '../masterData.controller';
 import GridController from '../../grid/grid.controller';
@@ -53,6 +53,7 @@ class mdRoutingController extends masterDataController {
             alternate: routeData.alternate,
             routingSequenceId: routeData.routingSequenceId,
             routeRev: routeData.routeRev,
+            routeNumber: routeData.routeNumber,
             rStatus: this.domain.active ? "A" : "I"
         }
          this.dataService.getRoutingData(params)
@@ -179,25 +180,43 @@ class mdRoutingController extends masterDataController {
         return result;
     }
 
+    validateNewRouteCodeData(){
+        let warningMessage = "";
+        if(!this.newRouteCode || !this.newRouteCode.trim()){
+            warningMessage = this.vari[0].PLEASE_ENTER_NEW_ROUTE_CODE_BEFORE;
+        }
+        else if(!this.newRouteCodeNumber){
+            warningMessage = this.vari[0].PLEASE_ENTER_NEW_ROUTE_NUMBER_BEFORE;
+        }
+        if(warningMessage){
+            this.warningMessage = warningMessage;
+            angular.element("#generalRoutingWarningModal").modal("show");
+            return false;
+        }
+        return true;
+    }
+
     copyRouting(){
-        this.domain.newRecord = true;
-        this.domain.recordEdited = true;
-        this.domain.selectedRouting = null;
-        this.copyRoute.routeRev = 1;
-        this.copyRoute.whoModified = this.userData.loginId;
-        this.copyRoute.routingSequenceId = 0;
-        this.copyRoute.routeCode = this.newRouteCode;
-        this.copyRoute.routeNumber = this.newRouteCodeNumber;
-        this.copyRoute.routeDesc = this.newRouteCodeDesc;
-        // this.domain.routingData.routeCode.routeRev = 1;
-        // this.domain.routingData.routeCode.whoModified = this.userData.loginId;
-        // this.domain.routingData.routeCode.routingSequenceId = 0;
-        // this.domain.routingData.routeCode.routeCode = this.newRouteCode;
-        // this.domain.routingData.routeCode.routeNumber = this.newRouteCodeNumber;
-        // this.domain.routingData.routeCode.routeDesc = this.newRouteCodeDesc;
-        //this.Scope.$broadcast('ROUTING_CREATE');
-        //this.navigateToRouteTab()
-        this.saveCopy();
+        if(this.validateNewRouteCodeData()){
+            this.domain.newRecord = true;
+            this.domain.recordEdited = true;
+            this.domain.selectedRouting = null;
+            this.copyRoute.routeRev = 1;
+            this.copyRoute.whoModified = this.userData.loginId;
+            this.copyRoute.routingSequenceId = 0;
+            this.copyRoute.routeCode = this.newRouteCode;
+            this.copyRoute.routeNumber = this.newRouteCodeNumber;
+            this.copyRoute.routeDesc = this.newRouteCodeDesc;
+            // this.domain.routingData.routeCode.routeRev = 1;
+            // this.domain.routingData.routeCode.whoModified = this.userData.loginId;
+            // this.domain.routingData.routeCode.routingSequenceId = 0;
+            // this.domain.routingData.routeCode.routeCode = this.newRouteCode;
+            // this.domain.routingData.routeCode.routeNumber = this.newRouteCodeNumber;
+            // this.domain.routingData.routeCode.routeDesc = this.newRouteCodeDesc;
+            //this.Scope.$broadcast('ROUTING_CREATE');
+            //this.navigateToRouteTab()
+            this.saveCopy();
+        }
     }
 
     openCopyRouting(){
@@ -233,7 +252,7 @@ class mdRoutingController extends masterDataController {
                     if ( this.domain.newRecord == true ) {
                         this.domain.routingList.push( data.data.routeCode );
                         this.domain.selectedRouting = data.data.routeCode;
-                        this.domain.selectedRoutingIndex = ( this.domain.routingList.length - 1 );
+                        this.domain.selectedRoutingIndex =  this.domain.routingList.length - 1 ;
                     } else {
                         this.domain.routingList[this.domain.selectedRoutingIndex] = data.data.routeCode;
                         this.domain.selectedRouting = data.data.routeCode;
@@ -402,7 +421,7 @@ class mdRoutingController extends masterDataController {
             routeCode: routeData.routeCode,
             routeRev: routeData.routeRev,
             alternate: routeData.alternate,
-            rStatus: routeData.rStatus,
+            rStatus: routeData.rstatus,
             routingSequenceId: routeData.routingSequenceId,
         }
          this.dataService.getRoutingData(params)
@@ -443,7 +462,7 @@ class mdRoutingController extends masterDataController {
             {
                 alignment: 'center',
                 dataField: 'mrpRouteRev',
-                caption: lang.MPR_REVISION
+                caption: lang.MRP_REVISION
             },
             {
                 alignment: 'center',

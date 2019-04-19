@@ -36,7 +36,7 @@ class PartGroupToCommonCriteriaController extends PartGroupToCommonRelationContr
         } );
         $scope.$on( 'PART_GROUP_RECORD_CHANGED', function ( event, arg ) {
             self1.partGroupToCommonCriteriaGridData = [];
-            self1.loadPartGroupCommonCriteriaList();
+            self1.loadData();
         } );
 
         $scope.$on( 'tip:logout', () => {
@@ -55,6 +55,15 @@ class PartGroupToCommonCriteriaController extends PartGroupToCommonRelationContr
     }
 
     loadData () {
+        if(this.domain.accessType != 'E'){
+            this.screenIsViewOnly = true;
+        }
+        else{
+            this.screenIsViewOnly = !(this.userData.businessUnit == this.domain.currentSelectedPartGroupRecord.businessUnit);
+        }
+
+        this.currentCriteriaRecord = {};
+        this.gridClean = true;
         this.loadPartGroupCommonCriteriaList();
         this.partGroupToCommonCriteriaGridConfig = this.partGroupToCommonCriteriaSetGridConfig( this );
     }

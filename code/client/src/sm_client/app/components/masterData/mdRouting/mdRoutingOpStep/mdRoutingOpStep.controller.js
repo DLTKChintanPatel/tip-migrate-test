@@ -20,7 +20,8 @@ class mdRoutingOpStepController extends mdRoutingController {
         this.getOperationCodes();
 
         this.opStepListGridData = [];
-        this.gridListContainer = 'gridListContainer';
+        this.gridListContainer = 'routingOpStepGridListContainer';
+        this.opStepListGenericName = "routingOpStepListGenericName";
        
 
         if(this.domain.routingData && this.domain.routingData.operationSteps){

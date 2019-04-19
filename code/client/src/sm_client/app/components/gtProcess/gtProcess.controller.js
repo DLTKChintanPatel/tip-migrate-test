@@ -1,9 +1,9 @@
-// LINT_TAG 84D51CD3A83DDFA028C00AF1161CFF197A4B454249824BA53DD6EAB6B5EF11A9
+// LINT_TAG BC699844B0F8920A8D806EE47A054B507374701BC35C017E5759CF080BF25981
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
 import GridController from '../grid/grid.controller';
-import { gridGetSelectedRowsDataAll } from '../grid/grid.controller';
+import { gridGetSelectedRowsDataAll, getGridInstance } from '../grid/grid.controller';
 
 class GtProcessController extends ComponentController {
     // constructor(name, dataService, $state, $stateParams, $q, doSync, $scope) {
@@ -303,6 +303,86 @@ class GtProcessController extends ComponentController {
                     this.domain.ncPwadmin = data.data.ncPwAdmin;
                 }
             });
+        }
+    }
+
+    getPreviewCrit() {
+        if(!this.objectIsEmpty(this.domain.gtSelectRow)) {
+            let params = {
+                "loginId": this.userData.loginId,
+                "businessUnit": this.userData.businessUnit,
+                "gtsn": this.domain.gtSelectRow.gtsn,
+                "calType": this.domain.processChoice,
+                "commRefNum": this.domain.gtSelectRow.crCommRefNum,
+                "toolNum": this.domain.gtSelectRow.toolNum,
+                "toolsType": this.domain.gtSelectRow.pmType
+            };
+            this.dataService.getGtPreviewCrit(params).then(data => {
+                $log.info('get pwadmin: ', data);
+                if (data.data.message) {
+                    this.$state.go('error', { "data": data.data.message });
+                } else {
+                    this.domain.gtPreviewCriteria = data.data.gtPreviewCriteria;
+                    angular.element('#previewCritModal').modal('show');
+                }
+            });
+        }
+    }
+
+    IsCritSelected() {
+        if (!this.objectIsEmpty(this.domain.gtSelectRow)) {
+            return true;
+        } else {
+            return false;
+        }
+    }
+
+    getGtPreviewCritGridConfig(self) {
+        //Load default config from Grid Component
+        let gridConfig = new GridController().getGridDefaultConfig();
+        gridConfig.columns = self.gtProcessService.getGtCriteriaColumns(self.vari[0]);
+        gridConfig.columnAutoWidth = true;
+        gridConfig.wordWrapEnabled = true;
+        gridConfig.allowColumnReordering = true;
+        gridConfig.export = {
+            enabled: false
+        };
+        gridConfig.grouping = {
+            "autoExpandAll": false
+        };
+        gridConfig.groupPanel = {
+            "visible": false
+        };
+        gridConfig.scrolling = {
+            mode: 'infinite'
+        }
+        gridConfig.height = 250;
+        gridConfig.width = "100%";
+        gridConfig.bindingOptions = {
+            dataSource: 'vm.results',
+        };
+        let superOnContentReady = gridConfig.onContentReady;
+        gridConfig.onContentReady = (e) => {
+            $log.info('onContentReady');
+            superOnContentReady(e);
+            let dataGrid = getGridInstance(self.gtPreviewCritGridContainer);
+            let selectedRows = dataGrid.getSelectedRowsData();
+            if(!selectedRows || selectedRows.length == 0) {
+                dataGrid.selectRows(self.domain.gtPreviewCriteria[0], false);
+            }
+        }
+
+        return gridConfig;
+    }
+
+    openPreviewCriteriaModal(){
+        if(this.domain.gtSelectRow.inspStatus == 'W'){
+            this.gtPreviewCritGridContainer = this.enums.GT_PREVIEW_CRIT_GRID_CONTAINER;
+            this.gtPreviewCritGridConfig = this.getGtPreviewCritGridConfig(this);
+            this.getPreviewCrit();
+        }else{
+            this.warningMessage = this.vari[0].ONLY_WAITING_INSP_PREVIEW_WARRING;
+            angular.element('#inspectionWarning').modal('show');
         }
     }
 }

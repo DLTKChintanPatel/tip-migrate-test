@@ -11,9 +11,10 @@ import * as dx from 'DevExpress';
 import 'angular-ui-sortable';
 import Grid from '../../grid/grid';
 import commonCriteriaFindForm from '../../common/commonCriteriaFindForm/commonCriteriaFindForm';
+import operationFindForm  from '../../common/operationFindForm/operationFindForm';
 
 let commodityToCommonCriteria = angular.module('commoditytocommoncriteria', [
-    'ui.router','dx','ngSanitize','app.common','ui.sortable', 'commoncriteriafindform'
+    'ui.router','dx','ngSanitize','app.common','ui.sortable', 'commoncriteriafindform','operationfindform'
 ])
     .config(($stateProvider, $urlRouterProvider)=>{
         $urlRouterProvider.otherwise('/');

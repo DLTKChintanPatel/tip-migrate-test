@@ -135,8 +135,8 @@ class OperationToCommonCriteriaController extends OperationToCommonRelationContr
             this.gridClean = false;
         };
         gridConfig.onRowUpdating = ( e ) => {
-            e.newData.criteriaCode = e.newData.criteriaCode ? e.newData.criteriaCode.toUpperCase() : null;
-            e.newData.warehouse = e.newData.warehouse ? e.newData.warehouse.toUpperCase() : null;
+            e.newData.criteriaCode = e.newData.criteriaCode ? e.newData.criteriaCode.toUpperCase() : e.oldData.criteriaCode ;
+            e.newData.warehouse = e.newData.warehouse ? e.newData.warehouse.toUpperCase() : e.oldData.warehouse;
         };
         gridConfig.onRowUpdated = ( e ) =>{
             let defer = $.Deferred();

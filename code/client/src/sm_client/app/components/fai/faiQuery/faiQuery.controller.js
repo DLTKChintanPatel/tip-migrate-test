@@ -89,6 +89,36 @@ class FaiQueryController extends FaiController {
                 this.springlogout();
             }
         } );
+
+    }
+
+    checkBoxToggled(e) {
+        $log.info(e);
+        if (e.value == undefined) {
+            /**
+             * Return - in this case, else we get into a loop
+             *  and go out of stack.
+             */
+            return;
+        }
+        if (e.previousValue) {
+            /** Handles the case when the previous value is true */
+            $("#" + e.element.context.id).dxCheckBox({
+                "value": false
+            });
+        } else {
+            if (e.previousValue === false) {
+                /** Handles the case when the previous value is defined and is false */
+                $("#" + e.element.context.id).dxCheckBox({
+                    "value": undefined
+                });
+            } else {
+                /** Handles the case when the previous value is undefined */
+                $("#" + e.element.context.id).dxCheckBox({
+                    "value": true
+                });
+            }
+        }
     }
 
     activate () {
@@ -373,7 +403,7 @@ class FaiQueryController extends FaiController {
                 "drawRedBorder":  false,
                 "dataSourceName": "domain.queryData",
                 "bindValue":      "customerApprovalReq",
-                "ngChangeEvent":  "toggleQueryCheck"
+                "ngChangeEvent":  "checkBoxToggled"
             },
             {
                 "id":             "customerEngEval",
@@ -385,7 +415,7 @@ class FaiQueryController extends FaiController {
                 "drawRedBorder":  false,
                 "dataSourceName": "domain.queryData",
                 "bindValue":      "customerEngEval",
-                "ngChangeEvent":  "toggleQueryCheck"
+                "ngChangeEvent":  "checkBoxToggled"
             },
             {
                 "id":             "customerOversightReq",
@@ -397,7 +427,7 @@ class FaiQueryController extends FaiController {
                 "drawRedBorder":  false,
                 "dataSourceName": "domain.queryData",
                 "bindValue":      "customerOversightReq",
-                "ngChangeEvent":  "toggleQueryCheck"
+                "ngChangeEvent":  "checkBoxToggled"
             }
         ];
 
@@ -545,7 +575,8 @@ class FaiQueryController extends FaiController {
 
     openWorkOrderFind () {
         angular.element( '#WorkOrderFind' ).modal( 'show' );
-        openWorkOrderFindForm( this, traceMethod, forcedPartNumber );
+        openWorkOrderFindForm( this, null, null );
+        //DDD: was "traceMethod" in place of null. Idk Why?
     }
     selectWorkOrderFind ( selectRow ) {
         angular.element( '#WorkOrderFind' ).modal( 'hide' );
