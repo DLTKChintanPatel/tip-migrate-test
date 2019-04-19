@@ -42,6 +42,8 @@ import com.tiptech.tipqaservices.service.SaveGtTransactionInTransferInRequestDTO
 import com.tiptech.tipqadatamodel.aspect.Loggable;
 import com.tiptech.tipqadatamodel.dto.DeleteGtProcessRowRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GageRRAnalysisQueryResonseDTO;
+import com.tiptech.tipqadatamodel.dto.GtPreviewCritRequestDTO;
+import com.tiptech.tipqadatamodel.dto.GtPreviewCritResponseDTO;
 import com.tiptech.tipqadatamodel.dto.GtProcCalibResultsResponseDTO;
 import com.tiptech.tipqadatamodel.dto.GtProcessResponseDTO;
 import com.tiptech.tipqadatamodel.dto.GtResultToolUsageRequestDTO;
@@ -635,6 +637,24 @@ public class GageAndToolController {
             resp.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }
         return resp;
+    }
+    
+    
+    @RequestMapping(value = "gt/getGtPreviewCrit", method = RequestMethod.PUT)
+    public GtPreviewCritResponseDTO getGtPreviewCrit(@RequestBody GtPreviewCritRequestDTO request){
+        GtPreviewCritResponseDTO response = null;
+        try {
+            if (request != null && request.validate()) {
+                response = gageAndToolService.getGtPreviewCrit(request);
+            }
+
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new GtPreviewCritResponseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
     }
 
 }

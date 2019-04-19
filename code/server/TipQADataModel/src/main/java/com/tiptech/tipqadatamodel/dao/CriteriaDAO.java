@@ -1088,7 +1088,8 @@ public class CriteriaDAO extends BaseDAO{
            }
         }
         if(critDate != null){
-           cr.add(Restrictions.eq("critDate", critDate));
+           cr.add(Restrictions.ge("critDate", critDate));
+           cr.add(Restrictions.lt("critDate", dateUtils.addDay(critDate, 1)));
         }
         if(!isNullorEmpty(whoModified)){
            if(whoModified.contains("%") || whoModified.contains("_")){
@@ -1599,7 +1600,7 @@ public class CriteriaDAO extends BaseDAO{
             commCodeComCrit.setWarehouse((String) item[7] );
             commCodeComCrit.setOperationCode((String) item[8] );
             commCodeComCrit.setIpCommToCritPk(item[9] != null ? ((BigDecimal) item[9]).longValue() : null);
-                        
+            commCodeComCrit.setCommRefNum(commRefNum);
             criteriaList.add(commCodeComCrit);
         }
         response.setIpCommodityToCommonCriteriaList(criteriaList);

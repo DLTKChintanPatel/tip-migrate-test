@@ -73,6 +73,8 @@ import com.tiptech.tipqadatamodel.dto.GtCriteriaDTO;
 import com.tiptech.tipqadatamodel.dto.GtIntervalResultRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GtIssuedToUpdateDTO;
 import com.tiptech.tipqadatamodel.dto.GtMasterRequestDTO;
+import com.tiptech.tipqadatamodel.dto.GtPreviewCritRequestDTO;
+import com.tiptech.tipqadatamodel.dto.GtPreviewCritResponseDTO;
 import com.tiptech.tipqadatamodel.dto.GtProcCalibResultsResponseDTO;
 import com.tiptech.tipqadatamodel.dto.GtProcessInitDTO;
 import com.tiptech.tipqadatamodel.dto.GtProcessResponseDTO;
@@ -2369,7 +2371,7 @@ public class GageAndToolService {
                 gtCalRecord = new GtCalRecord(gtMaster.getToolNum(), dateUtils.getCurrentDBDate(), "F", 0L, gtMaster.getBusinessUnit(), userInfo.getLoginId(), userInfo.getLoginId(), dateUtils.getCurrentDBDate(), initObject.getTemperature(), initObject.getHumidity(), "P", "F", gtMaster.getCommRefNum());
                 gtCalRecord.setGtsn(gtCalRecordDAO.saveUpdateGtCalRecord(gtCalRecord));
             }
-            initiateGtPmToolCriteria(gtCalRecord, gtMaster, initObject);  
+            initiateGtPmToolCriteria(gtCalRecord, gtMaster, initObject, false);  
         }
 
         //calibration
@@ -2381,13 +2383,13 @@ public class GageAndToolService {
             gtMaster.setCalStatus("S");
             gtProcessDAO.saveOrUpdate(gtMaster);
             
-            initiateGtCalToolCriteria(gtCalRecord, gtMaster, initObject.getToolsType());
+            initiateGtCalToolCriteria(gtCalRecord, gtMaster, initObject.getToolsType(), false);
         }
         
         return gtCalRecord;
     }
     
-    private void initiateGtPmToolCriteria(GtCalRecord gtCalRecord, GtMaster gtMaster, GtProcessInitDTO initObject) throws Exception {
+    private List<GtCriteriaDTO> initiateGtPmToolCriteria(GtCalRecord gtCalRecord, GtMaster gtMaster, GtProcessInitDTO initObject, boolean isPreviewCrit) throws Exception {
         List<GtCriteriaDTO> criteriaList = new ArrayList<>();
         List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(gtMaster.getBusinessUnit());
         //get get current list if exists
@@ -2424,9 +2426,11 @@ public class GageAndToolService {
         }
         prevMaintenanceList.addAll(gtPreventMaintenanceDAO.getGtPreventMaintenance(gtMaster.getBusinessUnit(), gtMaster.getToolNum(), intervalType));
         for(GtPreventMaintenance prevMaintenance : prevMaintenanceList){
-            //update preventmaintenance pmStatus to started
-            prevMaintenance.setPmStatus("S");
-            gtProcessDAO.saveOrUpdate(prevMaintenance);
+            if(!isPreviewCrit){
+                //update preventmaintenance pmStatus to started
+                prevMaintenance.setPmStatus("S");
+                gtProcessDAO.saveOrUpdate(prevMaintenance);
+            }
             List<GtCommToCrit> comCritList = gtProcessDAO.getGtComToCritList(gtMaster.getBusinessUnit(), prevMaintenance.getCommRefNum());
             for(GtCommToCrit rel : comCritList) {
                 GtCommCrit comm = gtCommCritDAO.getCommonCalibration(rel.getCritCode(), businessUnitList);
@@ -2474,7 +2478,9 @@ public class GageAndToolService {
         if(criteriaList.size() > 0){
             criteriaList = removeDuplicates(criteriaList);
             criteriaList = removeExistingGtCriteria(criteriaList, gtCalResultList);
-            createGtToolCriteria(gtCalRecord, criteriaList); 
+            if(!isPreviewCrit){
+                createGtToolCriteria(gtCalRecord, criteriaList);    
+            }
         } else {
             if(gtCalResultList.isEmpty()){
                 GtCalCriteria dflt = gtCalCriteriaSpecificCalibrationDAO.getGtCalCriteriaDefault(gtMaster.getBusinessUnit());
@@ -2483,19 +2489,26 @@ public class GageAndToolService {
                 gtCriteriaDTO.setCritType("D");
                 gtCriteriaDTO.setCritCodeOrder(0L);
                 criteriaList.add(gtCriteriaDTO);
-                createGtToolCriteria(gtCalRecord, criteriaList); 
+                if(!isPreviewCrit){
+                    createGtToolCriteria(gtCalRecord, criteriaList);
+                }
             }
         }
         
+        if(!isPreviewCrit){
         //update preventive maintenance to status S
-        for(GtPreventMaintenance prevMaintenance : prevMaintenanceList){
-            prevMaintenance.setPmStatus("S");
-            prevMaintenance.setGtsn(gtCalRecord.getGtsn());
-            gtProcessDAO.saveOrUpdate(prevMaintenance);
+            for(GtPreventMaintenance prevMaintenance : prevMaintenanceList){
+                prevMaintenance.setPmStatus("S");
+                prevMaintenance.setGtsn(gtCalRecord.getGtsn());
+                gtProcessDAO.saveOrUpdate(prevMaintenance);
+            }
         }
+        //only Needed For Preview criteria
+        return criteriaList;
+        
     }
     
-    private void initiateGtCalToolCriteria(GtCalRecord gtCalRecord, GtMaster gtMaster, String toolsType) throws Exception {
+    private List<GtCriteriaDTO> initiateGtCalToolCriteria(GtCalRecord gtCalRecord, GtMaster gtMaster, String toolsType, boolean isPreviewCrit) throws Exception {
         List<GtCriteriaDTO> criteriaList = new ArrayList<>();
         List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(gtMaster.getBusinessUnit());
         //get common criteria list
@@ -2537,7 +2550,12 @@ public class GageAndToolService {
             criteriaList.add(gtCriteriaDTO);
         }
         
-        createGtToolCriteria(gtCalRecord, criteriaList);
+        if(!isPreviewCrit){
+            createGtToolCriteria(gtCalRecord, criteriaList);
+        }
+        
+        return criteriaList;
+        
     }
     
     private List<gtToolCriteriaSaveDTO> createGtToolCriteria ( GtCalRecord gtCalRecord, List<GtCriteriaDTO> gtCriteriaDTO ) throws Exception {
@@ -3407,4 +3425,34 @@ public class GageAndToolService {
         resp.setGtToolUsage(req); //return new values to caller. 
         return resp;
     }
+    
+    public GtPreviewCritResponseDTO getGtPreviewCrit(GtPreviewCritRequestDTO req) throws Exception{
+        GtPreviewCritResponseDTO resp = new GtPreviewCritResponseDTO();
+        List<GtCriteriaDTO> criteriaList = new ArrayList<>();
+        GtCalRecord gtCalRecord = new GtCalRecord();
+        GtMaster gtMaster = new GtMaster();
+        gtMaster.setBusinessUnit(req.getBusinessUnit());
+        gtMaster.setCommRefNum(req.getCommRefNum());
+        gtMaster.setToolNum(req.getToolNum());
+        
+        GtProcessInitDTO initObject = new GtProcessInitDTO();
+        
+        if(("P").equals(req.getCalType())){
+            //check if nonCompleted GtCalRecord Exists
+            gtCalRecord = gtCalRecordDAO.getGtCalRecordPmNotCompleted(gtMaster.getBusinessUnit(), gtMaster.getToolNum());
+            if(gtCalRecord == null){
+                gtCalRecord = new GtCalRecord(gtMaster.getToolNum(), dateUtils.getCurrentDBDate(), "F", 0L, gtMaster.getBusinessUnit(), userInfo.getLoginId(), userInfo.getLoginId(), dateUtils.getCurrentDBDate(), initObject.getTemperature(), initObject.getHumidity(), "P", "F", gtMaster.getCommRefNum());
+            }
+            criteriaList = initiateGtPmToolCriteria(gtCalRecord, gtMaster, initObject, true);  
+        }
+
+        //calibration
+        if(("C").equals(req.getCalType())){
+            gtCalRecord = new GtCalRecord(gtMaster.getToolNum(), dateUtils.getCurrentDBDate(), "F", 0L, gtMaster.getBusinessUnit(), userInfo.getLoginId(), userInfo.getLoginId(), dateUtils.getCurrentDBDate(), initObject.getTemperature(), initObject.getHumidity(), "C", "F", gtMaster.getCommRefNum());        
+            criteriaList = initiateGtCalToolCriteria(gtCalRecord, gtMaster, initObject.getToolsType(), true);
+        }
+        resp.setGtPreviewCriteria(criteriaList);
+        return resp;
+    }
+    
 }
