@@ -21,6 +21,7 @@ import statisticalProcessControlModule from '../../../common/moduleSetup/statist
 import gageAndToolModule from '../../../common/moduleSetup/gageAndToolModule/gageAndToolModule';
 import shopFloorExecutionModule from '../../../common/moduleSetup/shopFloorExecutionModule/shopFloorExecutionModule';
 import temperatureControlledInventoryModule from '../../../common/moduleSetup/temperatureControlledInventoryModule/temperatureControlledInventoryModule';
+import masterDataModule from '../../../common/moduleSetup/masterDataModule/masterDataModule';
 
 import 'angular-sanitize';
 import * as jQuery from 'jquery';
@@ -46,7 +47,8 @@ let menuItemAccessDetails = angular.module('menuItemAccessDetails', [
         statisticalProcessControlModule.name,
         gageAndToolModule.name,
         shopFloorExecutionModule.name,
-        temperatureControlledInventoryModule.name
+        temperatureControlledInventoryModule.name,
+        masterDataModule.name
     ])
     .config(($stateProvider, $urlRouterProvider) => {
         $urlRouterProvider.otherwise('/');
