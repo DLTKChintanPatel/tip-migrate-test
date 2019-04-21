@@ -31,7 +31,7 @@ class AmTypeListService {
                 alignment: 'center',
                 dataField: 'revDate',
                 caption: lang.DATE_REVISED,
-                calculateCellValue: data => this.dataService.dateToFrmtDateDetailed(data.dateModified),
+                calculateCellValue: data => this.dataService.dateToFrmtDateDetailed(data.revDate),
                 dataType : 'date'
             },
             {

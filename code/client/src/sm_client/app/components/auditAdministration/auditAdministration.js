@@ -14,6 +14,7 @@ import amToCaRelationReport from './amToCaRelationReport/amToCaRelationReport';
 import auditCompletionReport from './auditCompletionReport/auditCompletionReport';
 import auditScheduleReport from './auditScheduleReport/auditScheduleReport';
 import auditScheduleCalendarReport from './auditScheduleCalendarReport/auditScheduleCalendarReport';
+import auditObjectiveComments from './auditObjectiveComments/auditObjectiveComments';
 import amType from './amType/amType';
 import 'angular-ui-sortable';
 
@@ -25,6 +26,7 @@ let auditadministration = angular.module('app.auditadministration', [
         auditScheduleReport.name,
         auditScheduleCalendarReport.name,
         amType.name,
+        auditObjectiveComments.name
 ])
     .config(($stateProvider, $urlRouterProvider) => {
         $urlRouterProvider.otherwise('/');
