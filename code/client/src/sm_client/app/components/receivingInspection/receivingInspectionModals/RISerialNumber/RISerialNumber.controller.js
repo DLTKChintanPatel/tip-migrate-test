@@ -114,7 +114,7 @@ class RISerialNumberController extends ReceivingInspectionController {
 
     removeSerialNum() {
         if (!this.objectIsEmpty(this.currentSelectedSNRecord)) {
-            this.RISerialData = this.RISerialData.filter(row => row.serialNumber != this.currentSelectedSNRecord.serialNumber);
+            this.RISerialData = this.RISerialData.filter(row => row.beginningSn != this.currentSelectedSNRecord.beginningSn);
             this.serialNumberParams.numberOfSn = this.RISerialData.length;
         }
     }

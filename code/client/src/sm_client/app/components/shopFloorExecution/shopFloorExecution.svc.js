@@ -1,4 +1,4 @@
-// LINT_TAG 6A5616231DF50A9DF1A7E5C2D983A405B685109370172751E9303485B4A51362
+// LINT_TAG CBF228C3594A717643B30668DDAD76D64ED405D982DE7D235B5AF9251FC1260C
 'use strict';
 import $log from 'hlog';
 
@@ -448,7 +448,7 @@ class ShopFloorExecutionService {
             },
             {
                 alignment: 'center',
-                dataField: 'description',
+                dataField: 'partDesc',
                 caption: lang.DESCRIPTION
             },
             {

@@ -34,6 +34,9 @@ import {
     getGridInstance
 } from '../grid/grid.controller';
 
+import {openRIInventoryMasterModal} from './receivingInspectionModals/RIInventoryMaster/RIInventoryMaster.controller';
+import moment from 'moment';
+import _ from 'lodash';
 
 class ReceivingInspectionStateController extends ReceivingInspectionController {
     constructor(dataService, receivingInspectionDomain, receivingInspectionService, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService, $compile) {
@@ -48,6 +51,8 @@ class ReceivingInspectionStateController extends ReceivingInspectionController {
         this.currentKeyDataResults = [];
         this.currentSelectedKeyDataIndex = 0;
         this.currentSelectedKeyData = 0;
+        this.resolveInventoryPromise;
+        this.invalidInventoryListGridContainer = this.enums.INVALID_INVENTORY_LIST_GRID_CONTAINER;
 
         this.activate();
     }
@@ -179,37 +184,131 @@ class ReceivingInspectionStateController extends ReceivingInspectionController {
         }
     }
 
-    RIInitiationClickOK() {
-        angular.element('#riinitiationmodal').modal('hide');
-        if(this.domain.riSetup.skipactive == "T" && this.domain.modifiedRiIdentRec.riRecord.inspOrigin == "R" 
-                && this.domain.skipMaster && this.domain.skipMaster.useAsSkipLot == "T"
-                && this.domain.skipMaster.qualLotsReq && this.domain.skipMaster.qualLotsReq > 0) {
-            let qlotReq = this.domain.skipMaster.qualLotsReq;
-            let qlotComplete = (this.domain.skipMaster.qualLotsCompl ? this.domain.skipMaster.qualLotsCompl : 0);
-            let lotsSkipped = (this.domain.skipMaster.lotsSkipped ? this.domain.skipMaster.lotsSkipped : 0);
-            let skipLots = (this.domain.skipMaster.skipFrequency ? this.domain.skipMaster.skipFrequency : 0);
-            if(qlotComplete >= qlotReq && lotsSkipped < skipLots) {
-                // show skip lot screen 
-                this.openSkipLotModal();
-            } else if(qlotComplete < qlotReq) {
-                // increment qualLotsCompl then initiate
-                qlotComplete++;
-                this.domain.skipMaster.qualLotsCompl = qlotComplete;
-                let params = {
-                    "riMaster": this.confirmModalClickNo.skipMaster
-                }
-                this.receivingInspectionService.saveRiMaster(params);
-                this.openRiNcHistoryModal();
-                this.doInitiation();
+    integrateInventory() {
+        return new Promise((resolve, reject) => {
+            if (this.domain.riSetup.promptToAssociateInventory === 'F') {
+                resolve();
             } else {
-                this.openRiNcHistoryModal();
-                this.doInitiation();
+                openRIInventoryMasterModal(this);
+                this.resolveInventoryPromise = resolve;
             }
-        } else {
-            // need to inspect, initiate
-            this.openRiNcHistoryModal();
-            this.doInitiation();
+        });
+    }
+
+    validateAndGroupInventories(selectedRows) {
+        const self = this;
+
+        const sortedInventories = selectedRows.sort((item1, item2) => {
+            if (item1.lotCode < item2.lotCode) {
+                return -1;
+            } else {
+                return 1;
+            }
+        });
+
+        const transactList = self.domain.riIdentRec.transactList;
+        const groupedInventories = [];
+
+        let qtySnError = false;
+        let lessInventoryWarning = false;
+        
+        transactList.forEach(transact => {
+            let currentTransact = transact;
+            const firstIndex = _.findIndex(sortedInventories, ['lotCode', transact.lotCode]);
+            const lastIndex = _.findLastIndex(sortedInventories, ['lotCode', transact.lotCode]);
+            const inventoriesToTake = lastIndex - firstIndex + 1;
+            if(transact.qtySn < inventoriesToTake) {
+                qtySnError = true;
+            }
+            if(transact.qtySn > inventoriesToTake) {
+                lessInventoryWarning = true;
+            }
+            const currentInventoryList = firstIndex === -1 ? [] : sortedInventories.splice(firstIndex, inventoriesToTake)
+                .map(inventory => inventory.inventoryItemNumber);
+            groupedInventories.push({transact: currentTransact, inventoryList: currentInventoryList});
+        });
+        
+        const invalidRows = selectedRows
+            ? selectedRows.filter(inventory => inventory.shelfLifeExpirationDate !== moment(self.domain.currentSelectedRI.shelfLifeExpire).format('MM/DD/YYYY'))
+            : [];
+        
+        return new Promise((resolve, reject) => {
+            if (qtySnError) {
+                this.messageDialogBoxService.show(this.vari[0].MORE_INVENTORY_RECORDS_SELECTED, this.enums.MESSAGE_DIALOG_BOX.OK);
+            } else if (invalidRows.length > 0) {
+                self.invalidInventories = invalidRows;
+                self.invalidInventoryGridConfig = new GridController().getGridDefaultConfig();
+                angular.element('#riinvalidinventories').modal('show');
+            } else if(lessInventoryWarning) {
+                self.messageDialogBoxService.show(this.vari[0].SELECTED_INVENTORIES_LESS_THAN_RECEIVER_QUANTITY, this.enums.MESSAGE_DIALOG_BOX.YESNO)
+                    .then(response => {
+                        if(response === this.enums.MESSAGE_DIALOG_BOX.YES) {
+                            resolve(groupedInventories);
+                        }
+                    });
+            } else {
+                resolve(groupedInventories);
+            }
+        });
+    }
+    
+    riInventoryMasterClickOk(selectedRows) {
+        const self = this;
+        if(!selectedRows || (selectedRows && selectedRows.length === 0)) {
+            self.resolveInventoryPromise();
         }
+        self.validateAndGroupInventories(selectedRows)
+            .then(groupedInventories => {
+                const params = {
+                    transactList: groupedInventories,
+                    businessUnit: self.userData.businessUnit,
+                    certNum: self.domain.currentSelectedRI.certNum,
+                    inspectedBy: self.domain.currentSelectedRI.inspBy
+                };
+                self.dataService.updateAssociatedInventories(params);
+                angular.element('#riinventorymastermodal').modal('hide');
+                self.resolveInventoryPromise(); 
+            })
+    }
+
+    riInventoryMasterClickCancel() {
+        this.resolveInventoryPromise();
+    }
+
+    RIInitiationClickOK() {
+        this.integrateInventory()
+            .then(() => {
+                angular.element('#riinitiationmodal').modal('hide');
+                if (this.domain.riSetup.skipactive == "T" && this.domain.modifiedRiIdentRec.riRecord.inspOrigin == "R"
+                    && this.domain.skipMaster && this.domain.skipMaster.useAsSkipLot == "T"
+                    && this.domain.skipMaster.qualLotsReq && this.domain.skipMaster.qualLotsReq > 0) {
+                    let qlotReq = this.domain.skipMaster.qualLotsReq;
+                    let qlotComplete = (this.domain.skipMaster.qualLotsCompl ? this.domain.skipMaster.qualLotsCompl : 0);
+                    let lotsSkipped = (this.domain.skipMaster.lotsSkipped ? this.domain.skipMaster.lotsSkipped : 0);
+                    let skipLots = (this.domain.skipMaster.skipFrequency ? this.domain.skipMaster.skipFrequency : 0);
+                    if (qlotComplete >= qlotReq && lotsSkipped < skipLots) {
+                        // show skip lot screen 
+                        this.openSkipLotModal();
+                    } else if (qlotComplete < qlotReq) {
+                        // increment qualLotsCompl then initiate
+                        qlotComplete++;
+                        this.domain.skipMaster.qualLotsCompl = qlotComplete;
+                        let params = {
+                            "riMaster": this.confirmModalClickNo.skipMaster
+                        };
+                        this.receivingInspectionService.saveRiMaster(params);
+                        this.openRiNcHistoryModal();
+                        this.doInitiation();
+                    } else {
+                        this.openRiNcHistoryModal();
+                        this.doInitiation();
+                    }
+                } else {
+                    // need to inspect, initiate
+                    this.openRiNcHistoryModal();
+                    this.doInitiation();
+                }
+            });
     }
 
     doInitiation() {

@@ -1,4 +1,4 @@
-// LINT_TAG 914F165D060904579D91A8FD9BB5D02509922193A87065878E80D4721A3F118C
+// LINT_TAG 5B5597BCDEAA3FE7D09A20A38FBEC4B5C1E3DECF8371FE33BED3F71C1F24BFAE
 'use strict';
 import $log from 'hlog';
 import ComponentController from './../../components.controller';
@@ -17,7 +17,7 @@ class ViewTransactionsController extends ComponentController {
         if ( !this.vari ) {
             this.initLanguage( $timeout );
         }
-        
+
         $scope.$on('UPDATE_LANG', function ( ) {
             self.vari = self.dataService.returnLanguage();
         });
@@ -75,6 +75,50 @@ class ViewTransactionsController extends ComponentController {
 
     allowNext () {
         return ( this.domain.viewTransactionsListGridData && this.domain.currentRecordIndex < ( this.domain.viewTransactionsListGridData.length - 1 ) ) ? true : false;
+    }
+
+    printMaterialLabel()
+    {
+        if (this.objectIsEmpty(this.domain.currentSelectedRecord)) {
+            return;
+        }
+        if (this.domain.currentSelectedRecord.statusType == "OUT") {
+            this.segmentScope.$broadcast('PRINT_LABEL');
+            return;
+        }
+        var params = {
+            "transactionId": this.domain.currentSelectedRecord.tcmTransactionPk,
+            "rStatus": this.domain.addCol.showLine.val ? 'A' : 'I'
+        }
+        this.dataService.getCurrentDBTime().then(result => {
+            //Create dto to save
+            let currentDate = this.dateToFrmtDate(result.data.currentDate);
+            this.viewTransactionsService.getMaterialInfo(params).
+            then(data => {
+                if (data.message) {
+                    console.log("error");
+                    this.parentScope.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
+                    angular.element("#warningMessViewTransactions").modal("show");
+                } else {
+                    let concatenatedText = data.data.supplier;
+                    if (!!data.data.siteCode && data.data.siteCode != 'N/A') {
+                        concatenatedText = concatenatedText + " - " + data.data.siteCode;
+                    }
+                    this.domain.materialLabelPdf = {
+                        'materialDescription': data.data.desc,
+                        'partNumber': data.data.partNumber,
+                        'supplierOrSiteCode': concatenatedText,
+                        'dateOfInventory': this.dateToFrmtDate(data.data.dateOfInventory),
+                        'supplierLotCode': data.data.lotCode,
+                        'container': data.data.containerCode,
+                        'materialExpirationDate': this.dateToFrmtDate(data.data.dateOfExpiration),
+                        'inventoryItemNumber': data.data.inventoryItemNumber,
+                        'currentDate': currentDate,
+                    };
+                    this.segmentScope.$broadcast('PRINT_LABEL');
+                }
+            });
+        });
     }
 }
 

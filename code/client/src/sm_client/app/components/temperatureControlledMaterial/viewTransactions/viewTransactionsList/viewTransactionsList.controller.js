@@ -1,4 +1,4 @@
-// LINT_TAG E40270BAF906771C1FD6BBD8A3A6A80645F1EDF292D53056C9617E0EF553E1CF
+// LINT_TAG 750F953C8DF03AE5F03FA225A75C47A94229A9FDF00E2D7311162743F266D06
 'use strict';
 import $log from 'hlog';
 import ViewTransactionsController from '../viewTransactions.controller'
@@ -19,7 +19,7 @@ class ViewTransactionsListController extends ViewTransactionsController {
         this.gridListContainer = this.enums.VIEW_TRANSACTIONS_GRID_LIST_CONTAINER;
         this.gridListGenericName = this.enums.VIEW_TRANSACTIONS_GRID_LIST_GENERIC_NAME;
         this.gridListConfig = this.getListGridConfigs(this);
-
+        this.timeout = $timeout;
         this.queryArg = {
             "queryType": 'TCM_VIEW_TRANS',
             "accessName": '',
@@ -39,7 +39,11 @@ class ViewTransactionsListController extends ViewTransactionsController {
         $scope.$on('RECORD_CHANGED', function ( ) {
             self.updateGridRow();
         } );
-    } 
+        $scope.$on( 'PRINT_LABEL', function ( ) {
+            self.printTransactionReport();
+        } );
+
+    }
 
     updateGridRow(){
         let dataGrid = getGridInstance(this.gridListContainer);
@@ -268,7 +272,89 @@ class ViewTransactionsListController extends ViewTransactionsController {
         ]
         return columns;
     }
-  
+
+    printTransactionReport() {
+        if (this.domain.currentSelectedRecord.statusType == "OUT") {
+            this.printSheet();
+        } else {
+            this.printLabel();
+        }
+    }
+    
+    printSheet() {
+        let params = {
+            transactionSn: this.domain.currentSelectedRecord.transactionSn,
+            businessUnit: this.userData.businessUnit
+        };
+        let that = this;
+        this.dataService.getTcmBondingMaterialInfo(params)
+            .then(result => result.data)
+            .then(data => {
+                if (data.message === null) {
+                    that.labelData = data.data;
+                    let dispositionMapping = {
+                        A: 'ACCEPT',
+                        O: 'SHORT_FORM_OPEN',
+                        R: 'REJECT',
+                        S: 'SCRAP',
+                        D: 'DESTROYED_IN_TEST'
+                    };
+                    let tempKey = dispositionMapping[that.labelData.receiverDisposition];
+                    that.labelData.receiverDisposition = this.vari[0][tempKey] ? this.vari[0][tempKey] : tempKey;
+                    let labelElement = angular.element('#bonding-material-label')[0];
+                    let opt = {
+                        margin: 0,
+                        filename: that.labelData.workOrder + '.pdf',
+                        image: { type: 'jpeg', quality: 1.0 },
+                        html2canvas: { scale: 2 },
+                        jsPDF: { unit: 'in', format: [8.0, 11.0], orientation: 'portrait' }
+                    };
+
+                    // Build PDF and output to new window
+                    that.timeout(() => {
+                        JsBarcode("#bonding-material-barcode", this.labelData.inventoryItemNumber, {
+                            format: "CODE39"
+                        });
+                        html2pdf().set(opt).from(labelElement).toPdf()
+                            .get('pdf').then(function (pdf) {
+                                pdf.autoPrint();
+                                window.open(pdf.output('bloburl'), '_blank');
+
+                                that.labelData = {};
+                            });
+                    });
+                }
+            })
+    }
+
+    printLabel()
+    {
+        this.materialLabelPdf = this.domain.materialLabelPdf;
+
+        let that = this;
+
+        JsBarcode("#barcode", this.materialLabelPdf.inventoryItemNumber, {
+            format: "CODE39"
+        });
+
+        var labelElement = document.querySelector('#material-label');
+        let opt = {
+            margin: 0,
+            filename: this.materialLabelPdf.inventoryItemNumber + '.pdf',
+            image: { type: 'jpeg', quality: 1.0 },
+            html2canvas: { scale: 2 },
+            jsPDF: { unit: 'in', format: [8.0, 11.0], orientation: 'portrait' }
+        };
+
+        html2pdf().set(opt).from(labelElement).toPdf()
+            .get('pdf').then(function (pdf) {
+            pdf.autoPrint();
+            window.open(pdf.output('bloburl'), '_blank');
+
+        });
+
+    }
+
 }
 
 export default ViewTransactionsListController;

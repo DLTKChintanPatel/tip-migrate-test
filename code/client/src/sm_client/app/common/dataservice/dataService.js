@@ -1,4 +1,4 @@
-// LINT_TAG 7DC856991999CD82E2E3B775CBDDBE94173B6B2A6383EC0E865921F973D8D99C
+// LINT_TAG CB3CE64C6F0648BBF1840EA8FBF0FB1EBE013FE9E2564D4406E070BB96F08A42
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -7165,6 +7165,29 @@ class DataService {
 
     getInvAndInInventoryStatuses(params) {
         return this.doPut("tcm/getInvAndInInventoryStatuses", params);
+    }
+    
+    getAssociatedInventories(params) {
+        return this.doPut("ri/getAssociatedInventories", params);
+    }
+
+    updateAssociatedInventories(params) {
+        return this.doPut("ri/updateAssociatedInventories", params);
+    }
+
+    // Yellow Sheet
+    getWOYellowSheetMaterialInfo(params) {
+        return this.doPut('label/getWOMaterialInfo', params);
+    }    
+
+    // view transactions list //
+
+    getMaterialInfo(params) {
+        return this.doPut("label/getMaterialInfo", params);
+    }
+
+    getTcmBondingMaterialInfo(params) {
+        return this.doPut("label/getTcmBondingMaterialInfo", params);
     }
 
     static factory($q, $http, restService) {

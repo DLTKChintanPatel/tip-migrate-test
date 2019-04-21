@@ -1,3 +1,4 @@
+// LINT_TAG 6BBC7F98A6F56F4E2253973A374B4FCF60D61430259C4A68CF092A284AF8BA3
 'use strict';
 
 import $log from 'hlog';
@@ -40,8 +41,9 @@ class tcmWorkOrderRelationListController extends tcmWorkOrderRelationController 
         this.Scope.$on('NEW_QUERY', function(evt, arg) {
             self.loadData();
         });
-
-        this.loadData();
+        if (this.domain.currentInputField.parentWorkOrder && this.domain.currentInputField.parentWorkOrder != "") {
+            this.loadData();
+        }
     }
 
     changeSelectedRow() {

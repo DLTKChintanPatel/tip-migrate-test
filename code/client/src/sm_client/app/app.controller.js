@@ -1,4 +1,4 @@
-// LINT_TAG 785EBF72A2B185B29F5E7FF78F71C5BA9204133B85944C417ECBD87CFBA48D71
+// LINT_TAG 366C80DF3DBBE978201A99268A16F3C0BED4EA406EE41C5E88F2BA813BBA007E
 'use strict';
 import $log from 'hlog';
 import ComponentController from './components/components.controller';
@@ -2222,10 +2222,10 @@ class AppController extends ComponentController {
                         "menuName": lang.SET_UP,
                         "ul": [{
                             "li": [{
-                                "isVisible": this.userCanViewPage('TCMfrmIMSetup1009'),
+                                "isVisible": this.userCanViewPage('TCMfrmIMSetup1010'),
                                 "name": lang.IM_SETUP,
                                 "url": "app.imsetup.revisionhistory",
-                                "accessType": this.getUserAccessTypeValue('TCMfrmIMSetup1009')
+                                "accessType": this.getUserAccessTypeValue('TCMfrmIMSetup1010')
                             }]
                         }]
                     }

@@ -1,4 +1,4 @@
-// LINT_TAG E28DEBB939823EC978C2CFD6CEB77A6B6D2F4C34A0C7EA54BE1E1518BB81E0EF
+// LINT_TAG 7A8E1758FA7C4B3C0D40D6B3686B486C9A17EAF83E5D7961609E1A7DD159C996
 'use strict';
 import ComponentController from '../../components.controller';
 
@@ -12,7 +12,7 @@ class ImSetupController extends ComponentController {
         this.messageDialogBoxService = messageDialogBoxService;
         this.$timeout = $timeout;
         this.vari = this.dataService.returnLanguage();
-        this.domain.screenReadOnly = this.getUserAccessTypeValue('TCMfrmIMSetup1009') == 'V';
+        this.domain.screenReadOnly = this.getUserAccessTypeValue('TCMfrmIMSetup1010') == 'V';
         if (!this.vari) {
             this.initLanguage($timeout);
         }

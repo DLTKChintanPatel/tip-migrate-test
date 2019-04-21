@@ -5,7 +5,11 @@ class ViewTransactionsService {
     constructor ( dataService ) {
         this.dataService = dataService;
     }
-    
+
+    getMaterialInfo( params ) {
+        return this.dataService.getMaterialInfo(params).then(result => result.data);
+    }
+
     static factory ( dataService ) {
         // http://www.sitepoint.com/writing-angularjs-apps-using-es6/
         return new ViewTransactionsService( dataService );

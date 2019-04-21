@@ -1017,6 +1017,10 @@ class Enums {
         //View Allocations
         this.VIEW_ALLOCATIONS_GRID_LIST_CONTAINER = "viewAllocationssGridListContainer";
         this.VIEW_ALLOCATIONS_GRID_LIST_GENERIC_NAME = "viewAllocationsGridListGenericName";
+        
+        //RI InventoryList
+        this.RI_INVENTORY_LIST_GRID_CONTAINER = "riInventoryListGridContainer";
+        this.INVALID_INVENTORY_LIST_GRID_CONTAINER = "invalidInventoryListGridContainer";
     }
 }
 

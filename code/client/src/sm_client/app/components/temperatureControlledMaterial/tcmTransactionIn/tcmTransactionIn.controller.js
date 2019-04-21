@@ -1,4 +1,4 @@
-// LINT_TAG 463AC35CD064BE00E055D272A14D602F48C8C399FC7A756CD42DA813D8B4FD70
+// LINT_TAG D94F76A2DCC147633FD51493D9D45C893036C9B0F9254E1C04CCF5AD5351193C
 'use strict';
 import $log from 'hlog';
 import ComponentController from './../../../components/components.controller';
@@ -43,6 +43,7 @@ class TcmTransactionInController extends ComponentController {
                 this.springlogout();
             }
         });
+        this.nextId = 1;
         this.transactionGridData = [];
         this.gridListContainer = this.enums.TCM_TRANSACTION_IN_GRID_CONTAINER;
         this.gridListConfig = this.getListGridConfig();
@@ -59,7 +60,8 @@ class TcmTransactionInController extends ComponentController {
 
     getAllocationStatusList() {
         let params = {
-            businessUnit: this.userData.businessUnit
+            businessUnit: this.userData.businessUnit,
+            rStatus: "A"
         };
         this.tcmTransactionInService.getAllocationStatusList(params).then(data => {
             if (data.message) {
@@ -246,7 +248,11 @@ class TcmTransactionInController extends ComponentController {
                 if (data.message) {
                     this.showWarningMessage(data.message);
                 } else {
-                    // TODO: Bonding Material Label
+                    if (data.transactionSnList) {
+                        data.transactionSnList.forEach(transactionSn => {
+                            this.printSheet(transactionSn);
+                        });
+                    }
                     this.resetScreen();
                 }
             });
@@ -341,6 +347,7 @@ class TcmTransactionInController extends ComponentController {
         if (this.currentRecord.transactionType == 'Inventory') {
             this.currentRecord.inventoryItemNumber = '';
             data.forEach(row => {
+                row.id = this.nextId++;
                 let findIndex = this.transactionGridData.findIndex(transaction => transaction.inventoryItemNumber == row.inventoryItemNumber);
                 if (findIndex == -1) {
                     this.transactionGridData.push(row);
@@ -349,8 +356,12 @@ class TcmTransactionInController extends ComponentController {
             this.setFocus('tcm-itemnumber');
         } else if (this.currentRecord.transactionType == 'WorkOrder') {
             this.currentRecord.workOrder = '';
+            let clonedTransactionGridData = angular.copy(this.transactionGridData);
             data.forEach(row => {
-                let findIndex = this.transactionGridData.findIndex(transaction => transaction.inventoryItemNumber == row.inventoryItemNumber);
+                row.id = this.nextId ++;
+                let findIndex = clonedTransactionGridData.findIndex(transaction =>
+                    transaction.inventoryItemNumber == row.inventoryItemNumber &&
+                    transaction.workOrder == row.workOrder);
                 if (findIndex == -1) {
                     this.transactionGridData.push(row);
                 }
@@ -484,6 +495,62 @@ class TcmTransactionInController extends ComponentController {
     canSplit() {
         return this.screenReadOnly == false && this.currentRecord.transactionType == 'Inventory' && !this.objectIsEmpty(this.currentSelectedRecord) && this.transactionGridData.length;
     }
+
+    printSheet(transactionSn) {
+        let params = {
+            transactionSn: transactionSn,
+            businessUnit: this.userData.businessUnit
+        };
+        let that = this;
+        this.dataService.getTcmBondingMaterialInfo(params)
+            .then(result => result.data)
+            .then(data => {
+                if (data.message === null) {
+                    that.labelData = data.data;
+                    let dispositionMapping = {
+                        A: 'ACCEPT',
+                        O: 'SHORT_FORM_OPEN',
+                        R: 'REJECT',
+                        S: 'SCRAP',
+                        D: 'DESTROYED_IN_TEST'
+                    };
+                    let tempKey = dispositionMapping[that.labelData.receiverDisposition];
+                    that.labelData.receiverDisposition = this.vari[0][tempKey] ? this.vari[0][tempKey] : tempKey;
+                    let labelElement = angular.element('#bonding-material-label')[0];
+                    let opt = {
+                        margin: 0,
+                        filename: that.labelData.workOrder + '.pdf',
+                        image: {
+                            type: 'jpeg',
+                            quality: 1.0
+                        },
+                        html2canvas: {
+                            scale: 2
+                        },
+                        jsPDF: {
+                            unit: 'in',
+                            format: [8.0, 11.0],
+                            orientation: 'portrait'
+                        }
+                    };
+
+                    // Build PDF and output to new window
+                    that.$timeout(() => {
+                        JsBarcode("#bonding-material-barcode", this.labelData.inventoryItemNumber, {
+                            format: "CODE39"
+                        });
+                        html2pdf().set(opt).from(labelElement).toPdf()
+                            .get('pdf').then(function (pdf) {
+                                pdf.autoPrint();
+                                window.open(pdf.output('bloburl'), '_blank');
+
+                                that.labelData = {};
+                            });
+                    });
+                }
+            })
+    }
+
 
 }
 
