@@ -1,4 +1,4 @@
-// LINT_TAG 12A34CF4AFF82BE1186FC63489DA24922CB918060EC7F5C1F64896FAFF7C177B
+// LINT_TAG D97B291EBCCBF645D6343F636B15E5D320D2093EA7494DE0CD9C7CF7F594E57A
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -821,7 +821,7 @@ public class AuditService {
             List<String> auditTypesToEdit = securityDAO.getUserAMTypesEdit(businessUnit, businessUnitList, userInfo.getSecurityGroups());
             //List<String> auditTypesToEdit = allowDenyMap.get("AMTypesEdit");
             if (auditTypesToEdit != null && !auditTypesToEdit.isEmpty()) {
-                auditTypes = auditDAO.getAmTypeForEditing(businessUnit, auditTypesToEdit);
+                auditTypes = auditDAO.getAmTypeForEditing(businessUnitList, auditTypesToEdit);
             }
             for (AmType amType : auditTypes) {
                 AmType amTypeDto = new AmType();
