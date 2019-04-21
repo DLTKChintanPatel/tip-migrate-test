@@ -1,4 +1,4 @@
-// LINT_TAG DA1B1A71190E2721E5D8203014336095778958373CE96FFE0AB03701A629DA47
+// LINT_TAG DD6979AF2A916E518E98AEB73EF0A1C92211EE795C32B3052DD16C6CB1DECC10
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -57,7 +57,7 @@ public class TCMInventoryMasterController {
     public TCMInventoryListResponseDTO queryTcmInventoryList(@RequestBody QueryRequestDTO req) {
         TCMInventoryListResponseDTO response = null;
         try {
-            if(true || (req != null && req.validate())) {
+            if(req != null && req.validate()) {
                 response = tcmInventoryMasterService.queryTcmInventoryList(req);
             }
         } catch (Throwable e) {
@@ -72,7 +72,7 @@ public class TCMInventoryMasterController {
     public TCMInventorySaveOrUpdateResponseDTO saveOrUpdateInventory(@RequestBody TCMInventorySaveOrUpdateRequestDTO req) {
         TCMInventorySaveOrUpdateResponseDTO response = null;
         try {
-            if(true || (req != null && req.validate())) {
+            if(req != null && req.validate()) {
                 response = tcmInventoryMasterService.saveOrUpdateInventory(req);
             }
         } catch (Throwable e) {

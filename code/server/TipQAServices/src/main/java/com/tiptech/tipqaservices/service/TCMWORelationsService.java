@@ -1,3 +1,4 @@
+// LINT_TAG CF917D1659F0838C0BD369E63C8D1CF895F704633B53A9202292B53C47E7D99
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.GWorkOrderDAO;
@@ -5,11 +6,20 @@ import com.tiptech.tipqadatamodel.dao.GWorkOrdersWithPartDescription;
 import com.tiptech.tipqadatamodel.dao.TCMWORelationDAO;
 import com.tiptech.tipqadatamodel.domain.GWorkOrders;
 import com.tiptech.tipqadatamodel.domain.TCMWORelation;
-import com.tiptech.tipqadatamodel.dto.*;
+import com.tiptech.tipqadatamodel.dto.MaterialInfoQueryResultDTO;
+import com.tiptech.tipqadatamodel.dto.TCMWOPatchRequestDTO;
+import com.tiptech.tipqadatamodel.dto.TCMWORelationChildDTO;
+import com.tiptech.tipqadatamodel.dto.TCMWORelationDTO;
+import com.tiptech.tipqadatamodel.dto.WOMaterialInfoResponseDTO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqaservices.error.Conflict;
 import com.tiptech.tipqaservices.error.ResourceNotFound;
 import com.tiptech.tipqaservices.error.UnsupportedBusinessUnit;
+import java.util.ArrayList;
+import java.util.Comparator;
+import java.util.List;
+import java.util.Objects;
+import java.util.StringJoiner;
 import org.apache.logging.log4j.util.Strings;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
@@ -19,10 +29,6 @@ import org.hibernate.query.NativeQuery;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
-import java.util.ArrayList;
-import java.util.List;
-import java.util.Objects;
-import java.util.StringJoiner;
 import java.util.stream.Collectors;
 
 @Service
@@ -140,7 +146,7 @@ public class TCMWORelationsService {
                         .map(this::setAuthor)
                         .map(this::deactivateRelation)
                         .map(this::validateBusinessUnit)
-                        .forEach(relationDAO::updateRelation);
+                        .forEach(relationDAO::deleteRelation);
             } catch (ConstraintViolationException e) {
                 throw new Conflict("The target child already exists");
             }
@@ -158,7 +164,7 @@ public class TCMWORelationsService {
         e.setQuantity(c.getQuantity().longValue());
         e.setScheduledDate(c.getScheduledDate());
         e.setReleaseDate(c.getReleaseDate());
-        e.setActive("A".equals(c.getActive()));
+        e.setActive(c.getActive());
 
         return e;
     }
@@ -195,18 +201,18 @@ public class TCMWORelationsService {
     }
 
     private TCMWORelation activateRelation(TCMWORelation c) {
-        c.setActive(true);
+        c.setActive("A");
         return c;
     }
 
     private TCMWORelation deactivateRelation(TCMWORelation c) {
-        c.setActive(false);
+        c.setActive("I");
         return c;
     }
 
     public WOMaterialInfoResponseDTO getMaterialInfo(String parentWorkOrder, boolean active) {
         StringJoiner sql = new StringJoiner(" ");
-        sql.add("SELECT")
+        sql.add("SELECT DISTINCT")
                 .add("TCM_WO_RELATION.P_NAME,")
                 .add("(SELECT G_WORK_ORDERS.PART_NUMBER FROM G_WORK_ORDERS WHERE WORK_ORDER = P_NAME) P_PART,")
                 .add("TCM_WO_RELATION.C_NAME,")
@@ -215,35 +221,47 @@ public class TCMWORelationsService {
                 .add("RI_PO_LINE_ITEM.SUPPLIER,")
                 .add("TCM_INVENTORY.INVENTORY_ITEM_NUMBER,")
                 .add("TCM_INVENTORY.SHELF_LIFE_EXPIRATION_DATE,")
-                .add("TCM_INVENTORY.REMAINING_ROOM_MINUTES,")
+                .add("TCM_TRANSACTION.ROOM_TEMP_EXPIRATION,")
                 .add("TCM_INVENTORY.PRE_RELEASE_NUMBER,")
-                .add("TCM_WO_RELATION.AUTHOR");
+                .add("IM_MATERIAL_ALLOCATION.CURE_LOGIN_ID,")
+                .add("IM_MATERIAL_ALLOCATION.OVEN_AUTOCLAVE");
 
         sql.add("FROM TCM_WO_RELATION");
 
         sql.add("INNER JOIN IM_MATERIAL_ALLOCATION ON (")
-                .add("IM_MATERIAL_ALLOCATION.WORK_ORDER = TCM_WO_RELATION.C_NAME").add("AND")
+                .add("IM_MATERIAL_ALLOCATION.WORK_ORDER = TCM_WO_RELATION.C_NAME")
+                .add("AND")
                 .add("IM_MATERIAL_ALLOCATION.BUSINESS_UNIT = TCM_WO_RELATION.BUSINESS_UNIT)");
 
         sql.add("INNER JOIN TCM_INVENTORY ON (")
-                .add("TCM_INVENTORY.INVENTORY_ITEM_NUMBER = IM_MATERIAL_ALLOCATION.INVENTORY_ITEM_NUMBER").add("AND")
+                .add("TCM_INVENTORY.INVENTORY_ITEM_NUMBER = IM_MATERIAL_ALLOCATION.INVENTORY_ITEM_NUMBER")
+                .add("AND")
                 .add("TCM_INVENTORY.BUSINESS_UNIT = IM_MATERIAL_ALLOCATION.BUSINESS_UNIT)");
 
+        sql.add("LEFT JOIN TCM_TRANSACTION ON (")
+                .add("TCM_TRANSACTION.TRANSACTION_SN  = TCM_INVENTORY.TRANSACTION_SN")
+                .add("AND")
+                .add("TCM_TRANSACTION.BUSINESS_UNIT = TCM_INVENTORY.BUSINESS_UNIT)");
+
         sql.add("INNER JOIN RI_PO_LINE_ITEM ON (")
-                .add("RI_PO_LINE_ITEM.PO_NUMBER = TCM_INVENTORY.PO_NUMBER").add("AND")
-                .add("RI_PO_LINE_ITEM.PO_LINE = TCM_INVENTORY.PO_LINE)");
+                .add("RI_PO_LINE_ITEM.PO_NUMBER = TCM_INVENTORY.PO_NUMBER")
+                .add("AND")
+                .add("RI_PO_LINE_ITEM.PO_LINE = TCM_INVENTORY.PO_LINE")
+                .add("AND")
+                .add("RI_PO_LINE_ITEM.BUSINESS_UNIT = TCM_INVENTORY.BUSINESS_UNIT)");
 
-
-        sql.add("WHERE TCM_WO_RELATION.P_NAME = :workOrder").add("AND")
-                .add("TCM_WO_RELATION.R_STATUS = :rStatus").add("AND")
+        sql.add("WHERE TCM_WO_RELATION.P_NAME = :workOrder")
+                .add("AND")
+                .add("TCM_WO_RELATION.R_STATUS = :rStatus")
+                .add("AND")
                 .add("TCM_WO_RELATION.BUSINESS_UNIT IN (:businessUnits)");
 
         Session session = factory.openSession();
         NativeQuery query = session.createNativeQuery(sql.toString());
-        query.setParameter("workOrder", parentWorkOrder);
-        query.setParameter("rStatus", String.valueOf(active ? 1 : 0));
-        query.setParameterList("businessUnits", unitService.getBusinessUnitList(userInfo.getBusinessUnit()));
 
+        query.setParameter("workOrder", parentWorkOrder);
+        query.setParameter("rStatus", active ? "A" : "I");
+        query.setParameterList("businessUnits", unitService.getBusinessUnitList(userInfo.getBusinessUnit()));
 
         List<MaterialInfoQueryResultDTO> results = new ArrayList<>();
         for (Object item : query.getResultList()) {
@@ -252,6 +270,7 @@ public class TCMWORelationsService {
         }
 
         WOMaterialInfoResponseDTO result = new WOMaterialInfoResponseDTO(parentWorkOrder);
+
         if ((long) results.size() < 1) {
             return result;
         }
@@ -259,6 +278,20 @@ public class TCMWORelationsService {
         MaterialInfoQueryResultDTO first = results.get(0);
         result.setPartNumber(first.getParentPartNumber());
         results.forEach(result::appendChild);
+
+        if (results.stream().noneMatch(k -> k.getAuthor().isEmpty())) {
+            result.setCured(true);
+            return result;
+        }
+
+        result.setCured(false);
+        result.setEarliestNonCuredAt(results.stream()
+                .filter(k -> k.getAuthor().isEmpty())
+                .min(Comparator.comparing(k -> k.getRoomExpiresAt().getTime()))
+                .map(k -> k.getRoomExpiresAt().getTime())
+                .orElse(0L)
+        );
+
         return result;
     }
 }

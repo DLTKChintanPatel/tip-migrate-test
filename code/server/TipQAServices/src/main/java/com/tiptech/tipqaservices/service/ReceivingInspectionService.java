@@ -1,4 +1,4 @@
-// LINT_TAG E7E10488B5DAD2F58AB777B98A19B82CC4730C73429D4471F4880A88F9E173D4
+// LINT_TAG D6F9FB3AA59432F91C32F813BCB374440402C45CF80DCABAD802AC3B2433E4F9
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -29,6 +29,7 @@ import com.tiptech.tipqadatamodel.dao.RiSkipLotTmplDAO;
 import com.tiptech.tipqadatamodel.dao.RiToolUsageDAO;
 import com.tiptech.tipqadatamodel.dao.RiTransactDAO;
 import com.tiptech.tipqadatamodel.dao.SrReceiverDAO;
+import com.tiptech.tipqadatamodel.dao.TcmInventoryDAO;
 import com.tiptech.tipqadatamodel.dao.UiLayoutDAO;
 import com.tiptech.tipqadatamodel.dao.UtilDAO;
 import com.tiptech.tipqadatamodel.domain.GAqlSample;
@@ -58,9 +59,13 @@ import com.tiptech.tipqadatamodel.domain.RiSampLevel;
 import com.tiptech.tipqadatamodel.domain.RiSetup;
 import com.tiptech.tipqadatamodel.domain.RiSkipLotTmpl;
 import com.tiptech.tipqadatamodel.domain.RiTransact;
+import com.tiptech.tipqadatamodel.domain.RiTransactExt;
 import com.tiptech.tipqadatamodel.domain.SrReceiver;
+import com.tiptech.tipqadatamodel.domain.TcmInventory;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import com.tiptech.tipqadatamodel.domain.facade.MemoTextIntfc;
+import com.tiptech.tipqadatamodel.dto.AssociatedInventoryRequestDTO;
+import com.tiptech.tipqadatamodel.dto.AssociatedInventoryResponseDTO;
 import com.tiptech.tipqadatamodel.dto.FindFormNCRequestDTO;
 import com.tiptech.tipqadatamodel.dto.InspectionPlanDTO;
 import com.tiptech.tipqadatamodel.dto.InspectionPlanRequestDTO;
@@ -90,7 +95,9 @@ import com.tiptech.tipqadatamodel.dto.RiSpecCriteriaRequestDTO;
 import com.tiptech.tipqadatamodel.dto.RiSpecificCriteriaHistoryRequestDTO;
 import com.tiptech.tipqadatamodel.dto.RiToolUsageDTO;
 import com.tiptech.tipqadatamodel.dto.RiTransactDTO;
+import com.tiptech.tipqadatamodel.dto.RiTransactWithInventoriesDTO;
 import com.tiptech.tipqadatamodel.dto.SaveMultipleRiSpecCritRequestDTO;
+import com.tiptech.tipqadatamodel.dto.UpdateAssociatedInventoriesRequestDTO;
 import com.tiptech.tipqadatamodel.dto.ValidateRiSpecCritRequestDTO;
 import com.tiptech.tipqadatamodel.enums.RecordStatus;
 //import com.tiptech.tipqadatamodel.interfaces.MasterKeySelectIF;
@@ -181,6 +188,7 @@ import com.tiptech.tipqaservices.dto.RiTransactUpdateRequestDTO;
 import com.tiptech.tipqaservices.dto.RiTransactUpdateResponseDTO;
 import com.tiptech.tipqaservices.dto.SrReceiverUpdateResponseDTO;
 import com.tiptech.tipqaservices.dto.SrReceiverUpdateRequestDTO;
+import java.sql.SQLException;
 import java.time.Instant;
 import java.time.LocalDateTime;
 import java.time.ZoneId;
@@ -307,6 +315,9 @@ public class ReceivingInspectionService {
 
     @Autowired
     private UtilDAO utilDAO;
+    
+    @Autowired
+    private TcmInventoryDAO tcmInventoryDAO;
 
     private void transactMinInfo(RiTransact rt, RiRecord riRecord) throws Exception {
         if(StringUtils.isEmpty(rt.getReceiverNum())) {
@@ -4791,5 +4802,93 @@ public class ReceivingInspectionService {
         RiSpecCriteriaListResponseDTO response = new RiSpecCriteriaListResponseDTO();
         response.setRiCriteriaRecords(riCriteriaDAO.getRiSpecificCriteriaHistory(req.getCritSn(), req.getBusinessUnit()));
         return response;
+    }
+
+    public AssociatedInventoryResponseDTO getAssociatedInventories(AssociatedInventoryRequestDTO req) {
+        List<String> businessUnitList = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
+        AssociatedInventoryResponseDTO response = new AssociatedInventoryResponseDTO();
+        response.setInventoryList(tcmInventoryDAO.getRiAssociatedRecords(businessUnitList, req));
+        return response;
+    }
+    
+    public List<Object> addInventoryAndRiTransactExt(RiTransact savedRiTransact, List<Object> saveObjectList, String inventoryItemNumber, String certNum, String inspectedBy, List<String> buList) throws SQLException {
+        TcmInventory inventoryToSave = tcmInventoryDAO.getTCMInventoryRecord(buList, inventoryItemNumber, "A");
+            
+        inventoryToSave.setReceiverNumber(savedRiTransact.getReceiverNum());
+        inventoryToSave.setDateReceiverCompleted(dateUtils.getCurrentDBDate());
+        inventoryToSave.setInspectedBy(inspectedBy);
+        inventoryToSave.setCertificateNumber(certNum);
+
+        RiTransactExt riTransactExt = new RiTransactExt();
+        riTransactExt.setBusinessUnit(savedRiTransact.getBusinessUnit());
+        riTransactExt.setInventoryItemNumber(inventoryToSave.getInventoryItemNumber());
+        riTransactExt.setRiTransactPk(savedRiTransact.getRiTransactPk());
+
+        saveObjectList.add(inventoryToSave);
+        saveObjectList.add(riTransactExt);
+        return saveObjectList;
+    }
+    
+    public void splitRiTransactByQtyAndUpdate(RiTransact sourceTransact, List<String> inventoryList, List<String> buList, String certNum, String inspectedBy) throws Exception {
+        BigDecimal currentQtySn = sourceTransact.getQtySn();
+        int remainingRequired = inventoryList.size();
+        
+        String[] ignore = {"riTransactPk", "riTransactSn", "qtySn", "revision", "dateTransact", "riNcsn"};
+        
+        int currentInventoryIndex = 0;
+        List<Object> saveObjectList = new ArrayList<>();
+        while(currentQtySn.compareTo(BigDecimal.ONE) == 1 & remainingRequired > 0) {
+            RiTransact newTransact = new RiTransact();
+
+            copyProperties(sourceTransact, newTransact, ignore);
+            newTransact.setRevision(1L);
+            newTransact.setQtySn(BigDecimal.ONE);
+            newTransact.setDateTransact(dateUtils.getCurrentDBDate());
+            RiTransact savedRiTransact = riTransactDAO.saveRiTransact(newTransact);
+            saveObjectList = addInventoryAndRiTransactExt(savedRiTransact, saveObjectList, inventoryList.get(currentInventoryIndex), certNum, inspectedBy, buList);
+            
+            currentInventoryIndex ++;
+            remainingRequired --;
+            currentQtySn = currentQtySn.subtract(BigDecimal.ONE);
+        }
+        
+        if(remainingRequired > 0) {
+            if(currentQtySn.compareTo(BigDecimal.ONE) == 0) {
+                sourceTransact.setQtySn(currentQtySn);
+                sourceTransact.setRevision(sourceTransact.getRevision() + 1);
+                RiTransact savedRiTransact = riTransactDAO.saveRiTransact(sourceTransact);
+                saveObjectList = addInventoryAndRiTransactExt(savedRiTransact, saveObjectList, inventoryList.get(currentInventoryIndex), certNum, inspectedBy, buList);
+                currentInventoryIndex ++;
+            } else {
+                RiTransact newTransact = new RiTransact();
+                copyProperties(sourceTransact, newTransact, ignore);
+                newTransact.setRevision(1L);
+                newTransact.setQtySn(BigDecimal.ONE);
+                newTransact.setDateTransact(dateUtils.getCurrentDBDate());
+                RiTransact savedRiTransact = riTransactDAO.saveRiTransact(newTransact);
+                saveObjectList = addInventoryAndRiTransactExt(savedRiTransact, saveObjectList, inventoryList.get(currentInventoryIndex), certNum, inspectedBy, buList);
+                
+                currentQtySn = currentQtySn.subtract(BigDecimal.ONE);
+                sourceTransact.setQtySn(currentQtySn);
+                saveObjectList.add(sourceTransact);
+                currentInventoryIndex ++;
+            }
+        }
+        
+        receivingDAO.saveOrUpdateObjects(saveObjectList);
+    }
+    
+    public BaseDTO updateInventoryAndTraceable(UpdateAssociatedInventoriesRequestDTO req) throws Exception{
+        List<RiTransactWithInventoriesDTO> transactList = req.getTransactList();
+        List<String> businessUnits = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
+        
+        for(RiTransactWithInventoriesDTO transactInfo : transactList) {
+            RiTransact sourceTransact = transactInfo.getTransact();
+            List<String> inventoryList = transactInfo.getInventoryList();
+            if(inventoryList.size() > 0) {
+                splitRiTransactByQtyAndUpdate(sourceTransact, inventoryList, businessUnits, req.getCertNum(), req.getInspectedBy());   
+            }
+        }
+        return new BaseDTO();
     }
 }

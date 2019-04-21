@@ -1,3 +1,4 @@
+// LINT_TAG F96D5F7120B4468DE1ACEAA4DFF4EB8158FF3A877BDB01860F8B2DD6BDF2AC7E
 package com.tiptech.tipqadatamodel.dto;
 
 import com.fasterxml.jackson.annotation.JsonProperty;
@@ -34,7 +35,7 @@ public class TCMWORelationDTO extends TCMWORelationChildDTO {
         setReleaseDate(e.getReleaseDate());
         setAuthor(e.getAuthor());
         setAuthoredAt(e.getAuthoredAt());
-        setActive(e.isActive() ? "A" : "I");
+        setActive(e.getActive());
     }
 
     public void setParent(GWorkOrders parent) {

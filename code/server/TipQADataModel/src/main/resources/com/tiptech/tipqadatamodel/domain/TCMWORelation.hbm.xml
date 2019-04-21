@@ -5,7 +5,7 @@
 <hibernate-mapping>
     <class name="com.tiptech.tipqadatamodel.domain.TCMWORelation" table="TCM_WO_RELATION">
         <id name="id" type="long">
-            <column name="TCM_WO_REL_PK" precision="10" scale="0"/>
+            <column name="TCM_WO_RELATION_PK" precision="10" scale="0"/>
             <generator class="native">
                 <param name="sequence">TCM_WO_REL_SEQ</param>
             </generator>
@@ -31,11 +31,11 @@
             <column name="QTY">
             </column>
         </property>
-        <property name="scheduledDate" type="date">
+        <property name="scheduledDate" type="timestamp">
             <column name="SCH_COMPLETE_DATE">
             </column>
         </property>
-        <property name="releaseDate" type="date">
+        <property name="releaseDate" type="timestamp">
             <column name="JOB_DATE">
             </column>
         </property>
@@ -45,8 +45,8 @@
         <property name="authoredAt" type="date">
             <column name="AUTHORED_AT"/>
         </property>
-        <property name="active" type="boolean">
-            <column name="R_STATUS">
+        <property name="active" type="string">
+            <column name="R_STATUS" length="1">
             </column>
         </property>
     </class>

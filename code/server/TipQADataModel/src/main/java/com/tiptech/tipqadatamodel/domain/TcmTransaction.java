@@ -1,4 +1,4 @@
-// LINT_TAG C2BD3389BC16397431916E0152A6D4EEBBD8CCF490F7E7159E57CC68CCC55C6C
+// LINT_TAG B83DE28DD9590FCADE5EEEEEFE966762F1AD708172EAAC15CA443CFF3FB42AD9
 package com.tiptech.tipqadatamodel.domain;
 
 import com.fasterxml.jackson.annotation.JsonProperty;
@@ -37,6 +37,7 @@ public class TcmTransaction extends DomainBase {
     private String locationCode;
     @JsonProperty("RStatus")
     private String RStatus;
+    private long transactionSn;
 
     public TcmTransaction() {
     }
@@ -279,5 +280,13 @@ public class TcmTransaction extends DomainBase {
 
     public void setRStatus(String RStatus) {
         this.RStatus = RStatus;
+    }
+
+    public long getTransactionSn() {
+        return transactionSn;
+    }
+
+    public void setTransactionSn(long transactionSn) {
+        this.transactionSn = transactionSn;
     }
 }

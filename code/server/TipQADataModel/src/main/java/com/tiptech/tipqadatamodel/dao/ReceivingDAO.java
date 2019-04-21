@@ -1,4 +1,4 @@
-// LINT_TAG 6CD3105485CD019293F737CA581190949EBA8702CE3628E499BBF50E62C75AE9
+// LINT_TAG 21B540A237E0CC93D9E4F784C5A0C8D7B953B799894A90406093DE0E7915DA3F
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1260,7 +1260,9 @@ public class ReceivingDAO extends BaseDAO {
         sql.append("  RI_PO_LINE_ITEM.CONTRACT_HEADER, \n");
         sql.append("  RI_PO_LINE_ITEM.CONTRACT_LINE_ITEM, \n");      // 85
         sql.append("  RI_PO_LINE_ITEM.PRIORITY_RATING, \n");
-        sql.append("  G_VENDOR.V_NAME");    // 87
+        sql.append("  G_VENDOR.V_NAME, \n");    // 87
+        sql.append("  RI_RECORD.SHELF_LIFE_EXPIRE, \n");
+        sql.append("  RI_RECORD_EXT.CERT_NUM");
         // handle selection additions here
         for(SelectDTO s : selects) {
             sql.append(", \n");
@@ -1295,6 +1297,8 @@ public class ReceivingDAO extends BaseDAO {
         sql.append("    AND (RI_SKIP_LOT_TMPL.BUSINESS_UNIT = RI_RECORD.BUSINESS_UNIT OR RI_SKIP_LOT_TMPL.BUSINESS_UNIT = 'NULL') \n");
         sql.append("    AND (RI_SKIP_LOT_TMPL.R_STATUS = 'A') \n");
         sql.append("    AND (RI_SKIP_LOT_TMPL.SKIP_FREQUENCY > 0) \n");
+        sql.append("LEFT JOIN RI_RECORD_EXT ON (RI_RECORD_EXT.RI_RECORD_PK = RI_RECORD.RI_RECORD_PK) \n");
+        sql.append("    AND (RI_RECORD_EXT.BUSINESS_UNIT = RI_RECORD.BUSINESS_UNIT) \n");
 
         for(String join : qOptions.getJoins()) {
             sql.append(join);
@@ -1503,10 +1507,14 @@ public class ReceivingDAO extends BaseDAO {
             }
             dto.setPriorityRating((String)item[86]);
             dto.setVname((String)item[87]);
+            if(item[88] != null) {
+                dto.setShelfLifeExpire((Date)item[88]);
+            }
+            dto.setCertNum((String)item[89]);
             // additional fields?
             List<CustomDataDTO> addFields = new ArrayList<>();
             if(selects.size() > 0) {
-                int i = 87;
+                int i = 89;
                 for(SelectDTO s : selects) {
                     i++;
                     CustomDataDTO data = new CustomDataDTO();

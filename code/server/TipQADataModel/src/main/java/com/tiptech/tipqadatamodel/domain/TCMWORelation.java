@@ -1,3 +1,4 @@
+// LINT_TAG DC94EA18958A1FE56CB2348A307951994888E91DFA254AB7E356C2B211B5B76C
 package com.tiptech.tipqadatamodel.domain;
 
 import lombok.Getter;
@@ -19,5 +20,5 @@ public class TCMWORelation {
     private Date releaseDate;
     private String author;
     private Date authoredAt;
-    private boolean active;
+    private String active;
 }

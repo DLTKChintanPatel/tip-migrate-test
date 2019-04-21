@@ -1,7 +1,6 @@
-// LINT_TAG CD35D5CC405DB9DD17B0B318BBED1A08FE743F561FBE0A3F615EF6C49A4D36C8
+// LINT_TAG 6C1A9CF3EBECDF412AADF08FCFD4B92F4D4B3AE09347656A50A678F0081C2785
 package com.tiptech.tipqaweb.controller;
 
-import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
 import com.tiptech.tipqadatamodel.dto.InvAndInStatusResponseDTO;
 import com.tiptech.tipqadatamodel.dto.TCMInventoryListResponseDTO;
@@ -12,6 +11,7 @@ import com.tiptech.tipqaservices.dto.SaveImSetupRequestDTO;
 import com.tiptech.tipqaservices.dto.SplitInventoryItemTransactionInRequestDTO;
 import com.tiptech.tipqaservices.dto.TcmInventoryStatusByStatusTypeRequestDTO;
 import com.tiptech.tipqaservices.dto.TcmInventoryStatusByStatusTypeResponseDTO;
+import com.tiptech.tipqaservices.dto.TcmTransactionSnListResponseDTO;
 import com.tiptech.tipqaservices.service.TemperatureControlledMaterialService;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -75,14 +75,14 @@ public class TemperatureControlledMaterialController {
     }
     
     @RequestMapping(value = "tcm/saveTcmTransactionOutRecord", method = RequestMethod.PUT)
-    public BaseDTO saveTcmTransactionOutRecord(@RequestBody GetInventoryRecordForTransactionOutResponseDTO req) {
-        BaseDTO response = null;
+    public TcmTransactionSnListResponseDTO saveTcmTransactionOutRecord(@RequestBody GetInventoryRecordForTransactionOutResponseDTO req) {
+        TcmTransactionSnListResponseDTO response = null;
         try {
             if(req != null && req.validate()) {
                 response = temperatureControlledMaterialService.saveTcmTransactionOutRecord(req);
             }
         } catch (Exception e) {
-            response = new BaseDTO();
+            response = new TcmTransactionSnListResponseDTO();
             logger.error(e.getMessage(), e);
             response.setMessage(e.getMessage());
         }
@@ -105,14 +105,14 @@ public class TemperatureControlledMaterialController {
     }
 
     @RequestMapping(value = "tcm/saveTcmTransactionInRecord", method = RequestMethod.PUT)
-    public BaseDTO saveTcmTransactionInRecord(@RequestBody GetInventoryRecordForTransactionOutResponseDTO req) {
-        BaseDTO response = null;
+    public TcmTransactionSnListResponseDTO saveTcmTransactionInRecord(@RequestBody GetInventoryRecordForTransactionOutResponseDTO req) {
+        TcmTransactionSnListResponseDTO response = null;
         try {
             if(req != null && req.validate()) {
                 response = temperatureControlledMaterialService.saveTcmTransactionInRecord(req);
             }
         } catch (Exception e) {
-            response = new BaseDTO();
+            response = new TcmTransactionSnListResponseDTO();
             logger.error(e.getMessage(), e);
             response.setMessage(e.getMessage());
         }

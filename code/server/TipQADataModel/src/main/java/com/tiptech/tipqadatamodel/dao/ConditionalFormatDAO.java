@@ -1,13 +1,20 @@
-// LINT_TAG 12452D06EDBCBBD5904AA98DD75B01404C5C833883D8F7C938EF68494C815297
+// LINT_TAG DAA1C6AB95B8C2FA386B0F1A48263032DB58280EDCAB3801303D5974F7AB8D0C
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.ConditionalField;
 import com.tiptech.tipqadatamodel.domain.ConditionalFormat;
+import com.tiptech.tipqadatamodel.domain.ConditionalFormatEmailRecipient;
 import com.tiptech.tipqadatamodel.domain.ConditionalOpGroup;
 import com.tiptech.tipqadatamodel.domain.ConditionalOperation;
+import com.tiptech.tipqadatamodel.dto.ConditionalFormatEmailRecipientDTO;
 import com.tiptech.tipqadatamodel.dto.QueryChoiceDTO;
 import java.util.ArrayList;
+import java.util.Date;
 import java.util.List;
+import javax.persistence.criteria.CriteriaBuilder;
+import javax.persistence.criteria.CriteriaQuery;
+import javax.persistence.criteria.Predicate;
+import javax.persistence.criteria.Root;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.hibernate.Criteria;
@@ -27,7 +34,7 @@ import org.springframework.transaction.annotation.Transactional;
  */
 @Repository(value = "ConditionalFormatDAO")
 @Transactional
-public class ConditionalFormatDAO {
+public class ConditionalFormatDAO extends BaseDAO {
 
     final static Logger logger = LogManager.getLogger(ConditionalFormatDAO.class);
 
@@ -42,12 +49,61 @@ public class ConditionalFormatDAO {
         cr.add(Restrictions.eq("moduleType", moduleType));
 
         List<ConditionalFormat> resultList = cr.list();
-        if(resultList == null) {
+        if (resultList == null) {
             resultList = new ArrayList<>();
         }
         return resultList;
     }
-    
+
+    public List<ConditionalFormatEmailRecipientDTO> getEmailRecipientListDTO(
+            String ownerId, String moduleType) {
+        return getEmailRecipientListDTO(ownerId, moduleType, null);
+    }
+
+    public List<ConditionalFormatEmailRecipientDTO> getEmailRecipientListDTO(
+            String ownerId, String moduleType, String formatName) {
+        Session session = sessionFactory.getCurrentSession();
+
+        StringBuilder sql = new StringBuilder(200);
+        sql.append("SELECT CFER.*, AI.FIRSTNAME, AI.LASTNAME, GD.DEPT_NUM");
+        sql.append(" FROM CONDTNL_FRMT_EMAIL_RCPNT CFER");
+        sql.append(" LEFT JOIN AC_IDS AI ON CFER.LOGIN_ID = AI.LOGINID");
+        sql.append(" LEFT JOIN AC_IDS_BUM GD ON CFER.LOGIN_ID = GD.LOGINID");
+        sql.append(" WHERE OWNER_ID = :ownerId");
+        sql.append(" AND MODULE_TYPE = :moduleType");
+
+        if (formatName != null && !formatName.isEmpty()) {
+            sql.append(" AND FORMAT_NAME = :formatName");
+        }
+
+        NativeQuery query = session.createNativeQuery(sql.toString());
+        query.setParameter("ownerId", ownerId);
+        query.setParameter("moduleType", moduleType);
+        if (formatName != null && !formatName.isEmpty()) {
+            query.setParameter("formatName", formatName);
+        }
+        List<Object[]> list = query.list();
+
+        List<ConditionalFormatEmailRecipientDTO> resultList = new ArrayList<>();
+        for (Object[] item : list) {
+            ConditionalFormatEmailRecipientDTO object
+                    = new ConditionalFormatEmailRecipientDTO();
+
+            object.setOwnerId((String) item[0]);
+            object.setModuleType((String) item[2]);
+            object.setFormatName((String) item[1]);
+            object.setLoginId((String) item[3]);
+            object.setRevisedBy((String) item[4]);
+            object.setDateRevised((Date) item[5]);
+            object.setFirstName((String) item[7]);
+            object.setLastName((String) item[8]);
+            object.setDepartmentNumber((String) item[9]);
+            resultList.add(object);
+
+        }
+        return resultList;
+    }
+
     public List<ConditionalFormat> getEnabledList(String userId, String moduleType) {
         Session session = sessionFactory.getCurrentSession();
 
@@ -57,7 +113,7 @@ public class ConditionalFormatDAO {
         cr.add(Restrictions.eq("enabled", "T"));
 
         List<ConditionalFormat> resultList = cr.list();
-        if(resultList == null) {
+        if (resultList == null) {
             resultList = new ArrayList<>();
         }
         return resultList;
@@ -65,17 +121,17 @@ public class ConditionalFormatDAO {
 
     public boolean save(boolean isNew, ConditionalFormat format) throws Throwable {
         Transaction tx = null;
-        try(Session session = sessionFactory.openSession()) {
+        try (Session session = sessionFactory.openSession()) {
             tx = session.beginTransaction();
             tx.setTimeout(1000);
-            if(isNew) {
+            if (isNew) {
                 session.persist(format);
             } else {
                 session.update(format);
             }
             tx.commit();
         } catch (Throwable e) {
-            if(tx != null) {
+            if (tx != null) {
                 tx.rollback();
             }
             logger.error(e.getMessage());
@@ -83,11 +139,32 @@ public class ConditionalFormatDAO {
         }
         return true;
     }
-    
+
+    public List<ConditionalFormatEmailRecipient> getEmailRecipientList(
+            String ownerId, String formatName, String moduleType
+    ) {
+        Session session = sessionFactory.getCurrentSession();
+        CriteriaBuilder builder = session.getCriteriaBuilder();
+        CriteriaQuery<ConditionalFormatEmailRecipient> criteria
+                = builder.createQuery(ConditionalFormatEmailRecipient.class);
+        Root<ConditionalFormatEmailRecipient> root
+                = criteria.from(ConditionalFormatEmailRecipient.class);
+        final List<Predicate> predicates = new ArrayList<>(2);
+        predicates.add(builder.equal(root.get("ownerId"), ownerId));
+        predicates.add(builder.equal(root.get("formatName"), formatName));
+        predicates.add(builder.equal(root.get("moduleType"), moduleType));
+        criteria.select(root).where(builder.and(
+                predicates.toArray(new Predicate[predicates.size()])));
+
+        List<ConditionalFormatEmailRecipient> recordList
+                = session.createQuery(criteria).getResultList();
+        return recordList;
+    }
+
     public boolean delete(String ownerId, String formatName, String moduleType) throws Throwable {
         Transaction tx = null;
         boolean result = true;
-        try(Session session = sessionFactory.openSession()) {
+        try (Session session = sessionFactory.openSession()) {
             tx = session.beginTransaction();
             tx.setTimeout(1000);
             Criteria cr = session.createCriteria(ConditionalFormat.class);
@@ -95,14 +172,25 @@ public class ConditionalFormatDAO {
             cr.add(Restrictions.eq("formatName", formatName));
             cr.add(Restrictions.eq("moduleType", moduleType));
             ConditionalFormat cf = (ConditionalFormat) cr.uniqueResult();
-            if ( cf != null ) {
+
+            //Delete the corresponding email recipients 
+            if (cf != null) {
                 session.delete(cf);
             } else {
                 result = false;
             }
+
+            //Delete the corresponding email recipients 
+            List<ConditionalFormatEmailRecipient> recordList
+                    = getEmailRecipientList(ownerId, formatName, moduleType);
+            if (recordList != null) {
+                for (ConditionalFormatEmailRecipient object : recordList) {
+                    session.delete(object);
+                }
+            }
             tx.commit();
         } catch (Throwable e) {
-            if(tx != null) {
+            if (tx != null) {
                 tx.rollback();
             }
             logger.error(e.getMessage());
@@ -110,7 +198,7 @@ public class ConditionalFormatDAO {
         }
         return result;
     }
-    
+
     public List<ConditionalField> getFields(String moduleType) {
         Session session = sessionFactory.getCurrentSession();
 
@@ -119,74 +207,73 @@ public class ConditionalFormatDAO {
         cr.addOrder(Order.asc("displayOrder"));
 
         List<ConditionalField> resultList = cr.list();
-        if(resultList == null) {
+        if (resultList == null) {
             resultList = new ArrayList<>();
         }
         return resultList;
     }
-    
+
     public List<ConditionalOpGroup> getOpGroups(List<String> ogs) {
         Session session = sessionFactory.getCurrentSession();
 
         Criteria cr = session.createCriteria(ConditionalOpGroup.class);
         cr.add(Restrictions.in("name", ogs));
-        
+
         List<ConditionalOpGroup> resultList = cr.list();
-        if(resultList == null) {
+        if (resultList == null) {
             resultList = new ArrayList<>();
         }
         return resultList;
     }
-    
+
     public List<QueryChoiceDTO> getChoices(String sql, List<String> buList, String moduleType) {
         Session session = sessionFactory.getCurrentSession();
-        
-        NativeQuery query = session.createNativeQuery( sql );
-        if ( sql.contains( ":businessUnit" ) ) {
-            query.setParameter( "businessUnit", buList.get( 0 ) );
+
+        NativeQuery query = session.createNativeQuery(sql);
+        if (sql.contains(":businessUnit")) {
+            query.setParameter("businessUnit", buList.get(0));
         }
-        if ( sql.contains( ":buList" ) ) {
-            query.setParameter( "buList", buList );
+        if (sql.contains(":buList")) {
+            query.setParameter("buList", buList);
         }
-        if ( sql.contains( ":moduleType" ) ) {
-            query.setParameter( "moduleType", moduleType );
+        if (sql.contains(":moduleType")) {
+            query.setParameter("moduleType", moduleType);
         }
 
         List queryResponse = query.list();
         List<QueryChoiceDTO> choices = new ArrayList<>();
-        if ( !queryResponse.isEmpty() && queryResponse.get(0) instanceof String ) {
-            List<String> qr = (List<String>)queryResponse;
-            for ( String line : qr ) {
+        if (!queryResponse.isEmpty() && queryResponse.get(0) instanceof String) {
+            List<String> qr = (List<String>) queryResponse;
+            for (String line : qr) {
                 QueryChoiceDTO tmp = new QueryChoiceDTO();
                 tmp.setId(line);
                 tmp.setName(line);
-                choices.add( tmp );
+                choices.add(tmp);
             }
         } else {
-            List<Object[]> qr = (List<Object[]>)queryResponse;
-            for ( Object[] line : qr ) {
+            List<Object[]> qr = (List<Object[]>) queryResponse;
+            for (Object[] line : qr) {
                 QueryChoiceDTO tmp = new QueryChoiceDTO();
-                tmp.setId( (String) line[0] );
-                tmp.setName( (String) line[1]);
-                choices.add( tmp );
+                tmp.setId((String) line[0]);
+                tmp.setName((String) line[1]);
+                choices.add(tmp);
             }
         }
-        
+
         return choices;
     }
-    
+
     public List<ConditionalOperation> getOperations(String opGroupName) {
         Session session = sessionFactory.getCurrentSession();
 
         Criteria cr = session.createCriteria(ConditionalOperation.class);
         cr.add(Restrictions.eq("opGroupName", opGroupName));
-        
+
         List<ConditionalOperation> resultList = cr.list();
-        if(resultList == null) {
+        if (resultList == null) {
             resultList = new ArrayList<>();
         }
         return resultList;
     }
-    
 
 }

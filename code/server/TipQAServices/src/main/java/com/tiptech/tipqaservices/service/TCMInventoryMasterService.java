@@ -1,12 +1,10 @@
-// LINT_TAG 588CD4690E770E9816AE49F08AA9849400F04424189DABBD7F8B8D12C38BD330
+// LINT_TAG CE07857678C7DE6DA9C5DB3B621ADDC303256F34B8999F17C42EFA0380F69E06
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
  * and open the template in the editor.
  */
 package com.tiptech.tipqaservices.service;
-
-import com.tiptech.tipqadatamodel.dto.*;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
 import org.hibernate.query.NativeQuery;
@@ -22,6 +20,23 @@ import com.tiptech.tipqadatamodel.domain.TCMInventoryStatus;
 import com.tiptech.tipqadatamodel.domain.TcmInventory;
 import com.tiptech.tipqadatamodel.domain.TcmInventoryHist;
 import com.tiptech.tipqadatamodel.domain.TcmInventoryRequalification;
+import com.tiptech.tipqadatamodel.dto.BaseDTO;
+import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
+import com.tiptech.tipqadatamodel.dto.MaterialAllocationDTO;
+import com.tiptech.tipqadatamodel.dto.MaterialInfoResponseDTO;
+import com.tiptech.tipqadatamodel.dto.QueryOptionsDTO;
+import com.tiptech.tipqadatamodel.dto.QueryRequestDTO;
+import com.tiptech.tipqadatamodel.dto.TCMInventoryDeleteOrReactivateRequestDTO;
+import com.tiptech.tipqadatamodel.dto.TCMInventoryListResponseDTO;
+import com.tiptech.tipqadatamodel.dto.TCMInventoryPoValidationDTO;
+import com.tiptech.tipqadatamodel.dto.TCMInventoryRecordDTO;
+import com.tiptech.tipqadatamodel.dto.TCMInventorySaveOrUpdateRequestDTO;
+import com.tiptech.tipqadatamodel.dto.TcmRequalificationRequestDTO;
+import com.tiptech.tipqadatamodel.dto.ToolNumLookUpRequestDTO;
+import com.tiptech.tipqadatamodel.dto.TCMInventorySaveOrUpdateResponseDTO;
+import com.tiptech.tipqadatamodel.dto.TCMInventoryPartResponseDTO;
+import com.tiptech.tipqadatamodel.dto.ViewTransactionDTO;
+import com.tiptech.tipqadatamodel.dto.TCMInventoryPartDataDTO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import com.tiptech.tipqaservices.dto.AddMaterialAllocationToGridRequestDTO;
@@ -160,7 +175,7 @@ public class TCMInventoryMasterService {
         
         if(workOrder != null && inventory != null) {
             TCMInventoryStatus tCMInventoryStatus = temperatureControlledMaterialDAO.getInventoryStatus(inventory.getInventoryStatus(), businessUnitList);
-            if(tCMInventoryStatus != null && tCMInventoryStatus.getStatus().equals("IN")) {
+            if(tCMInventoryStatus != null && tCMInventoryStatus.getStatus().equals("OUT")) {
                 MaterialAllocationDTO materialAllocation = new MaterialAllocationDTO();
                 materialAllocation.setWorkOrder(workOrder.getWorkOrder());
                 materialAllocation.setPartNumber(workOrder.getPartNumber());
@@ -324,7 +339,6 @@ public class TCMInventoryMasterService {
                 .add("AND")
                 .add("TCM_INVENTORY.BUSINESS_UNIT = TCM_TRANSACTION.BUSINESS_UNIT)");
 
-
         sql.add("INNER JOIN RI_PO_LINE_ITEM ON (")
                 .add("RI_PO_LINE_ITEM.PO_NUMBER = TCM_INVENTORY.PO_NUMBER")
                 .add("AND")
@@ -335,16 +349,17 @@ public class TCMInventoryMasterService {
                 .add("AND")
                 .add("TCM_INV_STAT.BUSINESS_UNIT = TCM_INVENTORY.BUSINESS_UNIT)");
 
-        sql.add("WHERE TCM_TRANSACTION.TCM_TRANSACTION_PK = :transactionId").add("AND")
-                .add("TCM_INVENTORY.R_STATUS = :rStatus").add("AND")
-                .add("TCM_TRANSACTION.BUSINESS_UNIT IN (:businessUnits)");
+        sql.add("WHERE TCM_TRANSACTION.TCM_TRANSACTION_PK = :transactionId");
+//                .add("AND")
+//                .add("TCM_INVENTORY.R_STATUS = :rStatus").add("AND")
+//                .add("TCM_TRANSACTION.BUSINESS_UNIT IN (:businessUnits)");
 
         Session session = factory.openSession();
         NativeQuery query = session.createNativeQuery(sql.toString());
 
         query.setParameter("transactionId", transactionId);
-        query.setParameter("rStatus", String.valueOf(active ? 'A' : 'I'));
-        query.setParameterList("businessUnits", businessUnitService.getBusinessUnitList(userInfo.getBusinessUnit()));
+//        query.setParameter("rStatus", String.valueOf(active ? "A" : "I"));
+//        query.setParameterList("businessUnits", businessUnitService.getBusinessUnitList(userInfo.getBusinessUnit()));
 
         Object[] rawQResult = (Object[]) query.getSingleResult();
         return new MaterialInfoResponseDTO(rawQResult);

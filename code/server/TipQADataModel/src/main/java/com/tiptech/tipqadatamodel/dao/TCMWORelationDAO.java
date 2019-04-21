@@ -1,9 +1,9 @@
+// LINT_TAG B61CB569139D8067230B39AD14951100FE258A1374566D0996C5B21392B0035D
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.TCMWORelation;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
-import org.hibernate.HibernateException;
 import org.hibernate.SQLQuery;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
@@ -16,7 +16,6 @@ import javax.persistence.criteria.CriteriaBuilder;
 import javax.persistence.criteria.CriteriaQuery;
 import javax.persistence.criteria.Root;
 import java.util.List;
-import java.util.Objects;
 
 @Repository
 @Transactional
@@ -60,7 +59,7 @@ public class TCMWORelationDAO {
         Session session = factory.getCurrentSession();
         SQLQuery query = session.createSQLQuery(sb.toString());
         query.setParameter("workOrder", workOrder);
-        query.setParameter("active", active ? 'A' : 'I');
+        query.setParameter("active", active ? "A" : "I");
         query.setParameterList("businessUnitList", businessUnits);
 
         try {
@@ -83,7 +82,7 @@ public class TCMWORelationDAO {
         Query<TCMWORelation> q = getSession().createQuery(
                 c.select(r).where(
                         b.equal(r.get("parentName"), parent),
-                        b.equal(r.get("active"), active),
+                        b.equal(r.get("active"), active ? "A":"I"),
                         r.get("businessUnit").in(businessUnits)
                 )
         );
@@ -107,7 +106,7 @@ public class TCMWORelationDAO {
                 c.select(r).where(
                         b.equal(r.get("parentName"), parent),
                         b.equal(r.get("childName"), child),
-                        b.equal(r.get("active"), active),
+                        b.equal(r.get("active"), active ? "A": "I"),
                         r.get("businessUnit").in(businessUnits)
                 )
         );
@@ -128,6 +127,11 @@ public class TCMWORelationDAO {
         return e;
     }
 
+     public TCMWORelation deleteRelation(TCMWORelation e) {
+        getSession().delete(e);
+        return e;
+    }
+    
     <T> T getSingleOrNull(Query<T> query) {
         try {
             return query.getSingleResult();

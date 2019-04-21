@@ -8,7 +8,7 @@ and open the template in the editor.
 <hibernate-mapping>
   <class name="com.tiptech.tipqadatamodel.domain.TcmInventoryRequalification" optimistic-lock="version" table="TCM_INVENTORY_REQUALIFICATION">
     <id name="tcmInventoryRequalificationPk" type="long">
-      <column name="TCM_INVENTORY_REQUALIFICATION_PK" precision="10" scale="0"/>
+      <column name="TCM_INV_REQUALIFICATION_PK" precision="10" scale="0"/>
       <generator class="native">
           <param name="sequence">TCM_INVENTORY_REQUALIFICATION_SEQ</param>
       </generator>
@@ -26,7 +26,7 @@ and open the template in the editor.
       <column name="AUTHORIZING_DOCUMENT" length="200"/>
     </property>
     <property name="currentShelfLifeExpirationDate" type="timestamp">
-      <column name="CURRENT_SHELF_LIFE_EXPIRATION_DATE" length="8"/>
+      <column name="CURRENT_SHELF_LIFE_EXP_DATE" length="8"/>
     </property>
     <property name="currentRemainingRoomMinutes" type="java.lang.Long">
       <column name="CURRENT_REMAINING_ROOM_MINUTES" precision="18" scale="0"/>

@@ -1,3 +1,4 @@
+// LINT_TAG 3C36ED8DA676DA99733366EAE7C8B4383E8784C05DE71C587CA9AC634C6D368E
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.TCMAllocationStatus;
@@ -51,7 +52,7 @@ public class TCMAllocationStatusDAO {
 
         Query<TCMAllocationStatus> q = getSession().createQuery(
                 c.select(r).where(
-                        b.equal(r.get("active"), active),
+                        b.equal(r.get("active"), active ? "A" : "I"),
                         r.get("businessUnit").in(businessUnits)
                 )
         );

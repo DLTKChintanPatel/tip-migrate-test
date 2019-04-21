@@ -1,11 +1,8 @@
+// LINT_TAG CD4A25A05A3280EBB7C9E39FE2A6D0B04C632BEA7403FB67746910BE1900AFEF
 package com.tiptech.tipqadatamodel.dto;
 
 import com.fasterxml.jackson.annotation.JsonProperty;
-import com.fasterxml.jackson.core.JsonParser;
-import com.fasterxml.jackson.databind.DeserializationContext;
-import com.fasterxml.jackson.databind.JsonDeserializer;
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
-import com.fasterxml.jackson.databind.annotation.JsonSerialize;
 import com.tiptech.tipqadatamodel.domain.TCMAllocationStatus;
 import com.tiptech.tipqadatamodel.util.UnixDateDeserializer;
 import lombok.Getter;
@@ -14,7 +11,6 @@ import lombok.Setter;
 
 import javax.validation.constraints.NotBlank;
 import javax.validation.constraints.Size;
-import java.io.IOException;
 import java.util.Date;
 
 
@@ -57,10 +53,10 @@ public class TCMAllocationStatusDTO {
         this.setTitle(e.getTitle());
         this.setDescription(e.getDescription());
         this.setBusinessUnit(e.getBusinessUnit());
-        this.setPreventMaterialUsage(e.isPreventMaterialUsage() ? "T" : "F");
-        this.setDefaultForNewAlloc(e.isDefaultForNewAllocation() ? "T" : "F");
+        this.setPreventMaterialUsage(e.getPreventMaterialUsage());
+        this.setDefaultForNewAlloc(e.getDefaultForNewAllocation());
         this.setAuthor(e.getAuthor());
         this.setAuthoredAt(e.getAuthoredAt());
-        this.setActive(e.isActive() ? "A" : "I");
+        this.setActive(e.getActive());
     }
 }

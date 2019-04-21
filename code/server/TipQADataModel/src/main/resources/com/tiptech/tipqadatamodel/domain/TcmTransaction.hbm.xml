@@ -72,7 +72,7 @@
             <column name="ALLOCATION_STATUS" length="50"/>
         </property>
         <property name="roomTemperatureExpirationDate" type="timestamp">
-            <column name="ROOM_TEMPERATURE_EXPIRATION_DATE" length="8"/>
+            <column name="ROOM_TEMP_EXPIRATION" length="8"/>
         </property>
         <property name="statusType" type="string">
             <column name="STATUS_TYPE" length="3"/>
@@ -94,6 +94,9 @@
         </property>
         <property name="RStatus" type="string">
             <column name="R_STATUS" length="1"/>
+        </property>
+        <property name="transactionSn" type="long">
+            <column name="TRANSACTION_SN" precision="15" scale="0" not-null="true"/>
         </property>
     </class>
 </hibernate-mapping>

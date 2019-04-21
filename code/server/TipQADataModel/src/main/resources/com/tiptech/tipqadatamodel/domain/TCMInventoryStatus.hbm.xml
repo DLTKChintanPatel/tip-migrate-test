@@ -7,7 +7,7 @@
            table="TCM_INV_STAT">
 
         <id name="pk" type="long">
-            <column name="TCM_IS_PK" precision="10" scale="0"/>
+            <column name="TCM_INV_STAT_PK" precision="10" scale="0"/>
             <generator class="native">
                 <param name="sequence">TCM_IS_SEQ</param>
             </generator>
@@ -30,23 +30,23 @@
         <property name="authoredAt" type="date">
             <column name="AUTHORED_AT"/>
         </property>
-        <property name="preventCheckIn" type="boolean">
-            <column name="PREVENT_CHECK_IN" not-null="true"/>
+        <property name="preventCheckIn" type="string">
+            <column name="PREVENT_CHECK_IN" length="1" not-null="true"/>
         </property>
-        <property name="preventCheckOut" type="boolean">
-            <column name="PREVENT_CHECK_OUT" not-null="true"/>
+        <property name="preventCheckOut" type="string">
+            <column name="PREVENT_CHECK_OUT" length="1" not-null="true"/>
         </property>
-        <property name="preReleaseState" type="boolean">
-            <column name="PRE_RELEASE" not-null="true"/>
+        <property name="preReleaseState" type="string">
+            <column name="PRE_RELEASE" length="1" not-null="true"/>
         </property>
-        <property name="defaultForNew" type="boolean">
-            <column name="DEFAULT_FOR_NEW" not-null="true"/>
+        <property name="defaultForNew" type="string">
+            <column name="DEFAULT_FOR_NEW" length="1" not-null="true"/>
         </property>
-        <property name="inActive" type="boolean">
-            <column name="IN_ACTIVE" not-null="true"/>
+        <property name="inActive" type="string">
+            <column name="IN_ACTIVE" length="1" not-null="true"/>
         </property>
-        <property name="active" type="boolean">
-            <column name="R_STATUS" not-null="true"/>
+        <property name="active" type="string">
+            <column name="R_STATUS" length="1" not-null="true"/>
         </property>
     </class>
 </hibernate-mapping>

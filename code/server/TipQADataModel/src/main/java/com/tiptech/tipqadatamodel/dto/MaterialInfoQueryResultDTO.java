@@ -1,12 +1,14 @@
+// LINT_TAG 9182E5239D45B5FFD5FD5DB4526845B8ABB806A4AC836228A11F6AC74891D680
 package com.tiptech.tipqadatamodel.dto;
 
 import com.fasterxml.jackson.annotation.JsonIgnore;
 import lombok.Getter;
 import lombok.Setter;
 
-import java.math.BigDecimal;
 import java.sql.Timestamp;
+import java.util.Arrays;
 import java.util.Date;
+import java.util.Objects;
 
 @Getter
 @Setter
@@ -24,9 +26,14 @@ public class MaterialInfoQueryResultDTO extends Child {
         setPartDescription((String) rawQueryResult[4]);
         setMaterialSupplier((String) rawQueryResult[5]);
         setInventoryItemNumber((String) rawQueryResult[6]);
-        setShelfExpiresAt(new Date(((Timestamp) rawQueryResult[7]).getTime()));
-        setRemainingRoomMinutes(((BigDecimal) rawQueryResult[8]).longValue());
+        if (!Objects.isNull(Arrays.asList(rawQueryResult).get(7))){
+            setShelfExpiresAt(new Date(((Timestamp) rawQueryResult[7]).getTime()));
+        }
+        if (!Objects.isNull(Arrays.asList(rawQueryResult).get(8))){
+            setRoomExpiresAt(new Date(((Timestamp) rawQueryResult[8]).getTime()));
+        }
         setPreReleaseNumber((String) rawQueryResult[9]);
         setAuthor((String) rawQueryResult[10]);
+        setOven((String) rawQueryResult[11]);
     }
 }

@@ -1,3 +1,4 @@
+// LINT_TAG 3927D96085CE0D5A5AC29FC1C8BF9BF95039F93F79CD373F911D8DAB2B8DF512
 package com.tiptech.tipqadatamodel.dto;
 
 import com.fasterxml.jackson.annotation.JsonProperty;
@@ -22,6 +23,10 @@ public class WOMaterialInfoResponseDTO {
     @JsonProperty
     @JsonDeserialize(using = UnixDateDeserializer.class)
     private Date utc;
+    @JsonProperty
+    private long earliestNonCuredAt;
+    @JsonProperty
+    private boolean cured;
     @JsonProperty
     private List<Child> children;
 
@@ -55,11 +60,14 @@ class Child {
     @JsonDeserialize(using = UnixDateDeserializer.class)
     private Date shelfExpiresAt;
     @JsonProperty
-    private long remainingRoomMinutes;
+    @JsonDeserialize(using = UnixDateDeserializer.class)
+    private Date roomExpiresAt;
     @JsonProperty
     private String preReleaseNumber;
     @JsonProperty
     private String author;
+    @JsonProperty
+    private String oven;
 
     Child(MaterialInfoQueryResultDTO dto) {
         setWorkOrder(dto.getWorkOrder());
@@ -68,9 +76,10 @@ class Child {
         setMaterialSupplier(dto.getMaterialSupplier());
         setInventoryItemNumber(dto.getInventoryItemNumber());
         setShelfExpiresAt(dto.getShelfExpiresAt());
-        setRemainingRoomMinutes(dto.getRemainingRoomMinutes());
+        setRoomExpiresAt(dto.getRoomExpiresAt());
         setPreReleaseNumber(dto.getPreReleaseNumber());
         setAuthor(dto.getAuthor());
+        setOven(dto.getOven());
     }
 }
 

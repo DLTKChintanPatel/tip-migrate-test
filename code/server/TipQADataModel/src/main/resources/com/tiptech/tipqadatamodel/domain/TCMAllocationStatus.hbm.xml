@@ -7,7 +7,7 @@
            table="TCM_ALLOC_STAT">
 
         <id name="pk" type="long">
-            <column name="TCM_AS_PK" precision="10" scale="0"/>
+            <column name="TCM_ALLOC_STAT_PK" precision="10" scale="0"/>
             <generator class="native">
                 <param name="sequence">TCM_AS_SEQ</param>
             </generator>
@@ -27,14 +27,14 @@
         <property name="authoredAt" type="date">
             <column name="AUTHORED_AT"/>
         </property>
-        <property name="preventMaterialUsage" type="boolean">
-            <column name="PREVENT_MATERIAL_USAGE" not-null="true"/>
+        <property name="preventMaterialUsage" type="string">
+            <column name="PREVENT_MATERIAL_USAGE" not-null="true" length="1"/>
         </property>
-        <property name="defaultForNewAllocation" type="boolean">
-            <column name="DEFAULT_FOR_NEW_ALLOC" not-null="true"/>
+        <property name="defaultForNewAllocation" type="string">
+            <column name="DEFAULT_FOR_NEW_ALLOC" not-null="true" length="1"/>
         </property>
-        <property name="active" type="boolean">
-            <column name="R_STATUS" not-null="true"/>
+        <property name="active" type="string">
+            <column name="R_STATUS" not-null="true" length="1"/>
         </property>
     </class>
 </hibernate-mapping>

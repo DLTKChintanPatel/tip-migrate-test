@@ -1,7 +1,9 @@
+// LINT_TAG B68AAEE0D3D99077D0C4D59121B3949030E796E60CE3D66937E26DA518C56E81
 package com.tiptech.tipqaservices.dto;
 
+import com.tiptech.tipqadatamodel.domain.ConditionalFormatEmailRecipient;
 import com.tiptech.tipqadatamodel.dto.RequestDTO;
-import java.sql.Clob;
+import java.util.List;
 import org.apache.commons.lang3.StringUtils;
 
 /**
@@ -20,11 +22,22 @@ public class ConditionalFormatSaveRequestDTO extends RequestDTO {
     private String sendSms;
     private String recipients;
     private String conditions;
+    
+    private List<ConditionalFormatEmailRecipient> recipientList;
 
     public ConditionalFormatSaveRequestDTO() {
         isNew = Boolean.FALSE;
     }
 
+    public List<ConditionalFormatEmailRecipient> getRecipientList() {
+        return recipientList;
+    }
+
+    public void setRecipientList(
+            List<ConditionalFormatEmailRecipient> recipientList) {
+        this.recipientList = recipientList;
+    }
+    
     public Boolean getIsNew() {
         return isNew;
     }

@@ -1,4 +1,4 @@
-// LINT_TAG B426CF26DDBE11AD7903ED221524881A29763BBE080A1779FDDEEB9797BF46EA
+// LINT_TAG A684A36C6944B6A5146F2FB096F1DBFEB40FA5BF018A5431ABCD0BF286D89EBF
 package com.tiptech.tipqaweb.controller;
 
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
@@ -69,6 +69,9 @@ import com.tiptech.tipqaservices.dto.SuccessDTO;
 import com.tiptech.tipqaservices.service.ReceivingInspectionService;
 import com.tiptech.tipqaservices.service.RiToolUsageService;
 import com.tiptech.tipqadatamodel.aspect.Loggable;
+import com.tiptech.tipqadatamodel.dto.AssociatedInventoryRequestDTO;
+import com.tiptech.tipqadatamodel.dto.AssociatedInventoryResponseDTO;
+import com.tiptech.tipqadatamodel.dto.UpdateAssociatedInventoriesRequestDTO;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -861,6 +864,36 @@ public class ReceivingInspectionController {
             }
         } catch (Throwable e) {
             response = new SrReceiverUpdateResponseDTO();
+            logger.error(e.getMessage(), e);
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "ri/getAssociatedInventories", method = RequestMethod.PUT)
+    public AssociatedInventoryResponseDTO getAssociatedInventories(@RequestBody AssociatedInventoryRequestDTO req) {
+        AssociatedInventoryResponseDTO response = null;
+        try {
+            if(req != null && req.validate()) {
+                response = receivingInspectionService.getAssociatedInventories(req);
+            }
+        } catch (Throwable e) {
+            response = new AssociatedInventoryResponseDTO();
+            logger.error(e.getMessage(), e);
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "ri/updateAssociatedInventories", method = RequestMethod.PUT)
+    public BaseDTO updateAssociatedInventories(@RequestBody UpdateAssociatedInventoriesRequestDTO req) {
+        BaseDTO response = null;
+        try {
+            if(req != null && req.validate()) {
+                receivingInspectionService.updateInventoryAndTraceable(req);
+            }
+        } catch (Throwable e) {
+            response = new BaseDTO();
             logger.error(e.getMessage(), e);
             response.setMessage(e.getMessage());
         }
