@@ -1,22 +1,31 @@
-// LINT_TAG DD9A3D30756A493444797625782C1EA7758452C2B4675DBBF525EB62185BB78B
+// LINT_TAG 59D96B4F86FA1F82071FFFCE8011315C4CA95CB91CDB5694899105251F6B1D50
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
+import com.tiptech.tipqadatamodel.dao.ContractDAO;
 import com.tiptech.tipqadatamodel.dao.GPlanningTypeDAO;
 import com.tiptech.tipqadatamodel.dao.GdProgramToLoginDAO;
+import com.tiptech.tipqadatamodel.dao.GdProjectToLoginDAO;
 import com.tiptech.tipqadatamodel.domain.AcIds;
 import com.tiptech.tipqadatamodel.domain.GPlanningType;
 import com.tiptech.tipqadatamodel.domain.GdProgramToLogin;
+import com.tiptech.tipqadatamodel.domain.GdProjectToLogin;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
+import com.tiptech.tipqadatamodel.dto.GetContractRequestDTO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqaservices.dto.DeleteGdProgramToLoginRequestDTO;
+import com.tiptech.tipqaservices.dto.DeleteGdProjectToLoginRequestDTO;
 import com.tiptech.tipqaservices.dto.GPlanningTypeRequestDTO;
 import com.tiptech.tipqaservices.dto.GPlanningTypeResponseDTO;
 import com.tiptech.tipqaservices.dto.GPlanningTypeResponseListDTO;
 import com.tiptech.tipqaservices.dto.GPlanningTypeUpdateRequestDTO;
 import com.tiptech.tipqaservices.dto.GdProgramToLoginListRequestDTO;
 import com.tiptech.tipqaservices.dto.GdProgramToLoginListResponseDTO;
+import com.tiptech.tipqaservices.dto.GdProjectToLoginListRequestDTO;
+import com.tiptech.tipqaservices.dto.GdProjectToLoginListResponseDTO;
+import com.tiptech.tipqaservices.dto.GetContractListRequestDTO;
 import com.tiptech.tipqaservices.dto.SaveUpdateGdProgramToLoginRequestDTO;
+import com.tiptech.tipqaservices.dto.SaveUpdateGdProjectToLoginRequestDTO;
 import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.Date;
@@ -46,6 +55,12 @@ public class ManufacturingPlanService {
     
     @Autowired
     private GPlanningTypeDAO gPlanningTypeDAO;
+    
+    @Autowired
+    private ContractDAO contractDAO;
+    
+    @Autowired
+    private GdProjectToLoginDAO gdProjectToLoginDAO;
     
     public GdProgramToLoginListResponseDTO getGdProgramToLoginList(GdProgramToLoginListRequestDTO request) {
         GdProgramToLoginListResponseDTO response = new GdProgramToLoginListResponseDTO();
@@ -131,6 +146,65 @@ public class ManufacturingPlanService {
             gPlanningTypeDAO.saveOrUpdateObjects(gPlanningTypes);
             response.setGPlanningType(gPlanningTypeDAO.getGPlanningType(request.getGPlanningType().getPlanningType(), businessUnitList));
         }
+        return response;
+    }
+    
+    public GetContractListRequestDTO getContractList(GetContractRequestDTO request){
+        GetContractListRequestDTO response = new GetContractListRequestDTO();
+        List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
+        response.setContractList(contractDAO.getContractList(request.getProject(), request.getContract(), request.getPriorityRating(), request.getRStatus(), businessUnitList));
+        return response;
+    } 
+    
+    public GdProjectToLoginListResponseDTO getGdProjectToLoginList(GdProjectToLoginListRequestDTO request){
+        GdProjectToLoginListResponseDTO response = new GdProjectToLoginListResponseDTO();
+        List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
+        response.setGdProjectToLoginList(gdProjectToLoginDAO.getGdProjectToLoginList(request.getProject(), businessUnitList));
+        return response;
+    }
+    
+    public BaseDTO saveUpdateGdProjectToLogin(SaveUpdateGdProjectToLoginRequestDTO request) throws SQLException{
+        BaseDTO response = new BaseDTO();
+        List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
+        List<GdProjectToLogin> gdProjectToLoginList = request.getGdProjectToLoginList();
+        if(gdProjectToLoginList != null && gdProjectToLoginList.size() > 0){
+            boolean isExist = false;
+            for(GdProjectToLogin gdProjectToLogin : gdProjectToLoginList){
+                GdProjectToLogin existingGdProjectToLogin = gdProjectToLoginDAO.getGdProjectToLogin(gdProjectToLogin.getProject(), gdProjectToLogin.getLoginid(), businessUnitList);
+                if(existingGdProjectToLogin != null){
+                    isExist = true;
+                    break;
+                }
+            }
+            if(isExist){
+                response.setMessage("DUPLICATE_PROJECT_TO_PLAN_APPROVAL_REL");
+            } else{
+                List<String> loginIds = gdProjectToLoginList.stream()
+                        .map(item -> item.getLoginid())
+                        .collect(Collectors.toList());
+                List<AcIds> acIds = accessControlDAO.getLoginIdRecords(loginIds);
+                List<String> existingLoginIds = acIds.stream().map(item -> item.getLoginid())
+                        .collect(Collectors.toList());
+                if(existingLoginIds.containsAll(loginIds)) {
+                    Date currentDate = dateUtils.getCurrentDBDate();
+                    gdProjectToLoginList = gdProjectToLoginList.stream().map(item -> {
+                        item.setWhoModified(userInfo.getLoginId());
+                        item.setDateModified(currentDate);
+                        return item;
+                    }).collect(Collectors.toList());
+                    
+                    gdProgramToLoginDAO.saveOrUpdateObjects(gdProjectToLoginList);
+                } else {
+                    response.setMessage("ENTER_VALID_LOGIN_ID");
+                }
+            }
+        }
+        return  response;
+    }
+    
+    public BaseDTO deleteGdProjectToLogin(DeleteGdProjectToLoginRequestDTO request){
+        BaseDTO response = new BaseDTO();
+        gdProjectToLoginDAO.deleteObject(request.getGdProjectToLogin());
         return response;
     }
 }

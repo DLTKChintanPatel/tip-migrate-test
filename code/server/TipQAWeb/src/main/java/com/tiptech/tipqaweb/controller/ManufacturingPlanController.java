@@ -1,15 +1,21 @@
-// LINT_TAG 8EAE78431BC08BCC7C2555A5DEB0B67AE267A48B36E4E0D06EABE9E6B8A74D3D
+// LINT_TAG E4C4E5C543336C0AD8DFE376BD137A593EDA13444CF9FD23DF3D049CC7D93ADB
 package com.tiptech.tipqaweb.controller;
 
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
+import com.tiptech.tipqadatamodel.dto.GetContractRequestDTO;
 import com.tiptech.tipqaservices.dto.DeleteGdProgramToLoginRequestDTO;
+import com.tiptech.tipqaservices.dto.DeleteGdProjectToLoginRequestDTO;
 import com.tiptech.tipqaservices.dto.GPlanningTypeRequestDTO;
 import com.tiptech.tipqaservices.dto.GPlanningTypeResponseDTO;
 import com.tiptech.tipqaservices.dto.GPlanningTypeResponseListDTO;
 import com.tiptech.tipqaservices.dto.GPlanningTypeUpdateRequestDTO;
 import com.tiptech.tipqaservices.dto.GdProgramToLoginListRequestDTO;
 import com.tiptech.tipqaservices.dto.GdProgramToLoginListResponseDTO;
+import com.tiptech.tipqaservices.dto.GdProjectToLoginListRequestDTO;
+import com.tiptech.tipqaservices.dto.GdProjectToLoginListResponseDTO;
+import com.tiptech.tipqaservices.dto.GetContractListRequestDTO;
 import com.tiptech.tipqaservices.dto.SaveUpdateGdProgramToLoginRequestDTO;
+import com.tiptech.tipqaservices.dto.SaveUpdateGdProjectToLoginRequestDTO;
 import com.tiptech.tipqaservices.service.ManufacturingPlanService;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -103,6 +109,68 @@ public class ManufacturingPlanController {
             response.setMessage(e.getMessage());
             return response;
         }
+        return response;
+    }
+    
+    @RequestMapping(value = "gd/getContractProjectList", method = RequestMethod.PUT)
+    public GetContractListRequestDTO getContractProjectList(@RequestBody GetContractRequestDTO request){
+        GetContractListRequestDTO response = null;
+        try {
+            if(request != null && request.validate()){
+                response = manufacturingPlanService.getContractList(request);
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new GetContractListRequestDTO();
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "gd/getGdProjectToLoginList", method = RequestMethod.PUT)
+    public GdProjectToLoginListResponseDTO getGdProjectToLoginList(@RequestBody GdProjectToLoginListRequestDTO request){
+        GdProjectToLoginListResponseDTO response = null;
+        try {
+            if(request != null && request.validate()){
+                response = manufacturingPlanService.getGdProjectToLoginList(request);
+            }
+        } catch (Exception e) {
+            response = new GdProjectToLoginListResponseDTO();
+            response.setMessage(e.getMessage());
+            logger.error(e.getMessage(), e);
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "gd/saveUpdateGdProjectToLogin", method = RequestMethod.PUT)
+    public BaseDTO saveUpdateGdProjectToLogin(@RequestBody SaveUpdateGdProjectToLoginRequestDTO request) {
+        BaseDTO response = null;
+        try {
+            if(request != null && request.validate()) {
+                response = manufacturingPlanService.saveUpdateGdProjectToLogin(request);
+            }
+        } catch (Exception e) {
+            response = new BaseDTO();
+            response.setMessage(e.getMessage());
+            logger.error(e.getMessage(), e);
+        }
+        
+        return response;
+    }
+    
+    @RequestMapping(value = "gd/deleteGdProjectToLogin", method = RequestMethod.PUT)
+    public BaseDTO deleteGdProjectToLogin(@RequestBody DeleteGdProjectToLoginRequestDTO request) {
+        BaseDTO response = null;
+        try {
+            if(request != null && request.validate()) {
+                response = manufacturingPlanService.deleteGdProjectToLogin(request);
+            }
+        } catch (Exception e) {
+            response = new BaseDTO();
+            response.setMessage(e.getMessage());
+            logger.error(e.getMessage(), e);
+        }
+        
         return response;
     }
 }

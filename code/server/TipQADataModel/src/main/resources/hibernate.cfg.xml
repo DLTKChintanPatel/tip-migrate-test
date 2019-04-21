@@ -427,6 +427,7 @@
         <mapping resource="com/tiptech/tipqadatamodel/domain/NcProcessReport.hbm.xml"/>
         <mapping resource="com/tiptech/tipqadatamodel/domain/NcProgramToLogin.hbm.xml"/>
         <mapping resource="com/tiptech/tipqadatamodel/domain/GdProgramToLogin.hbm.xml"/>
+        <mapping resource="com/tiptech/tipqadatamodel/domain/GdProjectToLogin.hbm.xml"/>
         <mapping resource="com/tiptech/tipqadatamodel/domain/NcPwadmin.hbm.xml"/>
         <mapping resource="com/tiptech/tipqadatamodel/domain/NcSerialCls.hbm.xml"/>
         <mapping resource="com/tiptech/tipqadatamodel/domain/NcSerialCreate.hbm.xml"/>

@@ -1,4 +1,4 @@
-// LINT_TAG 1E0AB1EA03D00B191ECAA1F3EB7D5A89A1F655B7AB19306908413E1063F40148
+// LINT_TAG 274EE4C6E0530BAA2A7B3363FD50D17B80EBE983A4C67275411AC51418CA4F81
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -229,6 +229,32 @@ public class ContractDAO extends BaseDAO {
         List<GContract> contractCodes = cr.list();
         
         return contractCodes;
+    }
+    
+    @Transactional
+    public List<GContract> getContractList(String project, String contract, String priorityRating, String rStatus, List<String> businessUnitList){
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));
+        
+        if(!isNullorEmpty(project)){
+            conditions.add(new QueryCondition((ConditionType.LIKE), "project", project));
+        }
+        
+        if(!isNullorEmpty(contract)){
+            conditions.add(new QueryCondition((ConditionType.LIKE), "contract", contract));
+        }
+        
+        if(!isNullorEmpty(priorityRating)){
+            conditions.add(new QueryCondition((ConditionType.LIKE), "priorityRating", priorityRating));
+        }
+        
+        if(isNullorEmpty(rStatus)){
+            rStatus = "A";
+        }
+        conditions.add(new QueryCondition(ConditionType.EQ, "RStatus", rStatus));
+        
+        List<GContract> response = queryList(GContract.class, conditions);
+        return response;
     }
     
 }
