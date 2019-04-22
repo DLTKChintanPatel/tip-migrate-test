@@ -1,4 +1,4 @@
-// LINT_TAG 2276B26E976D230EEB00824E6F8A9D31F58528712D73B9D3D6C5523D645B5ACC
+// LINT_TAG DD43E09278E2027BCA5A635ACE7CB32CF5E1C1A5AB424709D9FF81D41F0D6B44
 'use strict';
 import $log from 'hlog';
 import GTMasterController from '../gtMaster.controller'
@@ -27,7 +27,7 @@ class GTMasterGridViewController extends GTMasterController {
         this.queryArg = {
             queryType: 'GT_MS',
             accessName: '',
-            useDefault: false,
+            useDefault: true,
             loadFunction: this.loadGTMasterData,
             autoLoad: true,
             ctx: this
