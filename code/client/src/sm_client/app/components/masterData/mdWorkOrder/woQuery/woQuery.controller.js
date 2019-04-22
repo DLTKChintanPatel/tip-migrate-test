@@ -1,4 +1,4 @@
-// LINT_TAG AF47134C90EAB5D2F92B26AC214AE924778D00F089D83C647436199359103804
+// LINT_TAG F16CE62652FA6C36F9ADC2A3AEEDD2849994EC52BE662BC2F4AC70CA5C488907
 'use strict';
 import $log from 'hlog';
 // import MDWorkOrderController from '../mdWorkOrder.controller';
@@ -289,9 +289,9 @@ class WOQueryController extends MasterDataController {
             "repairNumber": this.dataObject.mdRepairNum ? this.dataObject.mdRepairNum : null,
             "workSupervisor": this.dataObject.mdWorkSupervisor ? this.dataObject.mdWorkSupervisor : null,
             "fracasIdentifier": this.dataObject.mdFracasIdentifier ? this.dataObject.mdFracasIdentifier : null,
+            "serialNmber": this.dataObject.mdSerialNumber ? this.dataObject.mdSerialNumber : null,
             "warehouse": this.dataObject.mdWareHouse ? this.dataObject.mdWareHouse : null,
-            //Serial Number
-            //Current SN Assigment only
+            "mdCurrentSNAssignment": this.dataObject.mdCurrentSNAssignment == true ? 'T' : (this.dataObject.mdCurrentSNAssignment == false ? 'F' : this.dataObject.mdCurrentSNAssignment),
             "partStdCost": this.dataObject.mdPartStandardCost ? this.dataObject.mdPartStandardCost : null,
             "actualCost": this.dataObject.mdActualCost ? this.dataObject.mdActualCost : null,
             "totalIncurredCost": this.dataObject.mdTotalIncurCost ? this.dataObject.mdTotalIncurCost : null,
@@ -299,8 +299,8 @@ class WOQueryController extends MasterDataController {
             "templateRouteRevUsed": this.dataObject.mdRoutingTemplateRev ? this.dataObject.mdRoutingTemplateRev : null,
             "templateRouteNumberUsed": this.dataObject.mdRoutingNum ? this.dataObject.mdRoutingNum : null,
             "mrpRouteRev": this.dataObject.mdMRPRev ? this.dataObject.mdMRPRev : null,
-            "routeReleased": this.dataObject.routingReleased ? this.dataObject.routingReleased : null,
-            "routingFromHost": this.dataObject.fromHost ? this.dataObject.fromHost : null,
+            "routeReleased": this.dataObject.routingReleased == true ? 'T' : (this.dataObject.routingReleased == false ? 'F' : this.dataObject.routingReleased),
+            "routingFromHost": this.dataObject.fromHost == true ? 'T' : (this.dataObject.fromHost == false ? 'F' : this.dataObject.fromHost),
             "woRoutingTemplate": this.dataObject.mdWOTemplateUsed ? this.dataObject.mdWOTemplateUsed : null,
             "woRoutingTemplateRev": this.dataObject.mdWOTemplateRev ? this.dataObject.mdWOTemplateRev : null,
             "routeType": this.dataObject.mdRoutingType ? this.dataObject.mdRoutingType : null,
