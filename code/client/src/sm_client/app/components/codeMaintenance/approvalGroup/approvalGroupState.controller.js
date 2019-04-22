@@ -8,6 +8,20 @@ class ApprovalGroupStateController extends ApprovalGroupController{
         super('approvalgroup', dataService, approvalgroupdomain, approvalgroupservice, $state, $stateParams, $q, $scope, $timeout);
         this.scope = $scope;
         this.activate();
+        this.domain.viewOnly = true;
+        this.domain.createNewDisable = true;
+        this.domain.deleteDisable = true;
+        this.domain.saveDataDisable = true;
+        this.domain.screenIsViewOnly = true;
+        // this.domain.saveDataDisable = true;
+        if (this.userData.menuAccessMap.ACfrmGApprGroups330) {
+            if (this.userData.menuAccessMap.ACfrmGApprGroups330.accessType == "E") {
+                this.domain.viewOnly = false;
+                this.domain.createNewDisable = false;
+                this.domain.deleteDisable = false;
+                this.domain.screenIsViewOnly = false;
+            }
+        }
     }   
     activate() {      
         super.activate();        
