@@ -1,4 +1,4 @@
-// LINT_TAG 5CE1B722050774F73F0C0554A8558DCA7D7350159202B5A539C52825131BB754
+// LINT_TAG 13C713EEAED9282A26AFF203AF491E0C475F9DD1186EE9EC86C76CA3C8C09112
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -9,6 +9,7 @@ package com.tiptech.tipqadatamodel.dao;
 import com.tiptech.tipqadatamodel.domain.GHostTrans;
 import com.tiptech.tipqadatamodel.domain.GHostTransDisp;
 import com.tiptech.tipqadatamodel.domain.GSerialAssign;
+import com.tiptech.tipqadatamodel.domain.GSkillLevelOverride;
 import com.tiptech.tipqadatamodel.domain.GWorkOrderOperationSteps;
 import com.tiptech.tipqadatamodel.domain.GWorkOrders;
 import com.tiptech.tipqadatamodel.domain.SfeWitnessTrans;
@@ -1115,12 +1116,26 @@ public class ShopFloorDAO extends BaseDAO {
     }
 
     public List<SnTransCurr> checkSnNextStep ( List<String> businessUnitList, List<String> serialNumbers, String workOrder ) {
+        if(serialNumbers.isEmpty()) {
+            return new ArrayList<>();
+        }
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria( SnTransCurr.class );
         cr.add( Restrictions.in( "businessUnit", businessUnitList ) );
         cr.add( Restrictions.in( "serialnum", serialNumbers ) );
         cr.add( Restrictions.eq( "workOrder", workOrder ) );
         List<SnTransCurr> snList = cr.list();
+        return snList;
+    }
+    
+    public List<GSkillLevelOverride> getOverriddedSkill( String businessUnitList, String modLinkFrom, long modLinkPk, String overriddenFor ) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria( GSkillLevelOverride.class );
+        cr.add( Restrictions.eq( "businessUnit", businessUnitList ) );
+        cr.add( Restrictions.eq( "modLinkPk", modLinkPk ) );
+        cr.add( Restrictions.eq( "modLinkFrom", modLinkFrom ) );
+        cr.add( Restrictions.eq( "overriddenFor", overriddenFor ) );
+        List<GSkillLevelOverride> snList = cr.list();
         return snList;
     }
 

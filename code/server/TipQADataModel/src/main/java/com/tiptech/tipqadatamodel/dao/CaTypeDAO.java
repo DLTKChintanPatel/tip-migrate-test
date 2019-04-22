@@ -1,4 +1,4 @@
-// LINT_TAG 6A5C0501045DB493FEC7EA60694F39E0717E7D9C6CE8DC7AD1C24BC25BD20E10
+// LINT_TAG CC76F852EAAC0764939C4DB10B3C8EE326655B3FF33E8E003CF05AC0EFA2BAE3
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -46,7 +46,6 @@ import org.hibernate.criterion.Order;
 import org.hibernate.criterion.Restrictions;
 import org.hibernate.query.NativeQuery;
 import org.springframework.beans.BeanUtils;
-import static org.springframework.beans.BeanUtils.copyProperties;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
@@ -227,9 +226,9 @@ public class CaTypeDAO {
             caTypeNew.setCaTypePk(caType.getCaTypePk());
         }
         String[] excluded = {"caTypePk"};
-        copyProperties(caType, caTypeNew, excluded);
+        BeanUtils.copyProperties(caType, caTypeNew, excluded);
         CaTypeHist caTypeHist = new CaTypeHist();
-        copyProperties(caTypeNew, caTypeHist);
+        BeanUtils.copyProperties(caTypeNew, caTypeHist);
         session.save(caTypeHist);
     }
     

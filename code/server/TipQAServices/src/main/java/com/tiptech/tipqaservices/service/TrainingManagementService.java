@@ -1,4 +1,4 @@
-// LINT_TAG F919EBA99B2DAE4C07D5667BF9F2C4FC95E98DACB2AD582C9511EB6FDD25C574
+// LINT_TAG 325FE722F11788D68F1ED0B98599C288CCAC7B107C135074D6D5FDCAA13D6EDF
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -213,7 +213,7 @@ public class TrainingManagementService {
             // TODO: Validate the data based on requirements
 
 
-            if ( (request.isIsCreating()  || request.isIsUpdating()) && !this.validateSkillClassificationAndTrainingType(businessUnitList, requestData.getTrainingType(), requestData.getSkillClass(), request)) {
+            if ( (request.isIsCreating()  || request.isIsUpdating()) && !request.isIsReactivating() && !this.validateSkillClassificationAndTrainingType(businessUnitList, requestData.getTrainingType(), requestData.getSkillClass(), request)) {
                 return request;
             }
 
@@ -228,7 +228,7 @@ public class TrainingManagementService {
             String[] excluded = {"gInspSkillLevelPk", "dateModified"};
             if(request.isIsReactivating()){
 //                org.springframework.beans.BeanUtils.copyProperties(requestData, skillLevelRec, excluded);
-                inspSkillLevelDAO.saveUpdateDeleteInspSkillLevelRecord(skillLevelRec, false);
+                inspSkillLevelDAO.saveUpdateDeleteInspSkillLevelRecord(requestData, false);
             }
             else if(request.isIsCreating()){         
                 if(!isNull(request.getIsAppicableProcModified()) && request.getIsAppicableProcModified()){

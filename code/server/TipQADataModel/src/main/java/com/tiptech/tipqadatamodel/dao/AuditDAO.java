@@ -1,4 +1,4 @@
-// LINT_TAG 42982F74A566C7081FBF3E9C4E53888D8F159AC0C506A0ACD525D04806F627E6
+// LINT_TAG D0D3FEAD5C76432872570E3CC51E2F6D5B31C1E563AB73406D583825A4E82A17
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -312,13 +312,13 @@ public class AuditDAO extends BaseDAO{
         return amTypeRecord;
     }
         
-    public List<AmType> getAmTypeForEditing(String businessUnit, List<String> auditTypesToEdit) throws Exception {
+    public List<AmType> getAmTypeForEditing(List<String> businessUnitList, List<String> auditTypesToEdit) throws Exception {
         List<AmType> amTypeRecord = null;
         try {
             Session session = sessionFactory.getCurrentSession();
             Criteria cr = session.createCriteria(AmType.class);
             cr.add(Restrictions.eq("RStatus", "A"));
-            cr.add(Restrictions.eq("businessUnit", businessUnit));
+            cr.add(Restrictions.in("businessUnit", businessUnitList));
             cr.add(Restrictions.in("auditTypeCode", auditTypesToEdit));
 
             amTypeRecord = cr.list();
@@ -329,7 +329,7 @@ public class AuditDAO extends BaseDAO{
                     .append("Audit Type Codes :")
                     .append(auditTypesToEdit.toString())
                     .append(" and Business Unit :")
-                    .append(businessUnit);
+                    .append(businessUnitList);
             logger.log(Level.ERROR, strBuild.toString(), ex);
             throw new Exception("There are no AM types configured for editing. Please verify user setup.");//BADRI : TODO from Lang
         }

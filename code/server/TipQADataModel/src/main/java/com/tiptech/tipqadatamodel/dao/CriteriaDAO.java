@@ -1,4 +1,4 @@
-// LINT_TAG 5136C835A01C3015D7B06241A8D1DB16929BF58DA991F70E0D26A32A3F1D8E9F
+// LINT_TAG 1BDDEE7AD893901A7F928C463844A247B14D2AF2A301C947529E3BBCCED2CFD3
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqadatamodel.dao;
 
@@ -1088,7 +1088,8 @@ public class CriteriaDAO extends BaseDAO{
            }
         }
         if(critDate != null){
-           cr.add(Restrictions.eq("critDate", critDate));
+           cr.add(Restrictions.ge("critDate", critDate));
+           cr.add(Restrictions.lt("critDate", dateUtils.addDay(critDate, 1)));
         }
         if(!isNullorEmpty(whoModified)){
            if(whoModified.contains("%") || whoModified.contains("_")){
@@ -1599,7 +1600,7 @@ public class CriteriaDAO extends BaseDAO{
             commCodeComCrit.setWarehouse((String) item[7] );
             commCodeComCrit.setOperationCode((String) item[8] );
             commCodeComCrit.setIpCommToCritPk(item[9] != null ? ((BigDecimal) item[9]).longValue() : null);
-                        
+            commCodeComCrit.setCommRefNum(commRefNum);
             criteriaList.add(commCodeComCrit);
         }
         response.setIpCommodityToCommonCriteriaList(criteriaList);

@@ -1,4 +1,4 @@
-// LINT_TAG E482A14B5405ED20B22306B5D233DCF872A716F66C42B4F5D9326ED8BAEAD9D2
+// LINT_TAG 1972AA2D1E487F38FF6D51583125D85714509768D9BB0310EC78D4E881CA69D2
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -288,6 +288,26 @@ public class GtProcessDAO extends BaseDAO {
         return gtNumResult.getNumResultSn();
     }
     
+    public List<GtNumResult> getGtNumResultList ( String businessUnit, long gtsn, String critCode, String critType ) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria( GtNumResult.class );
+        cr.add( Restrictions.eq( "gtsn", gtsn ) );
+        cr.add( Restrictions.eq( "critCode", critCode ) );
+        cr.add( Restrictions.eq( "critType", critType ) );
+        cr.add( Restrictions.eq( "businessUnit", businessUnit ) );
+        List<GtNumResult> numList = cr.list();
+        return numList;
+    }
+    
+    public GtNumResult getGtNumResult ( String businessUnit, long numResultSn ) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria( GtNumResult.class );
+        cr.add( Restrictions.eq( "numResultSn", numResultSn ) );
+        cr.add( Restrictions.eq( "businessUnit", businessUnit ) );
+        GtNumResult num = (GtNumResult) cr.uniqueResult();
+        return num;
+    }
+    
     public void saveGtCalResult ( GtCalResult gtResult ) throws Exception {
         Transaction tx = null;
         Session session = sessionFactory.openSession();
@@ -325,6 +345,17 @@ public class GtProcessDAO extends BaseDAO {
         Criteria cr = session.createCriteria( GtCalResult.class );
         cr.add( Restrictions.eq( "gtsn", gtsn ) );
         cr.add( Restrictions.eq( "critCode", critCode ) );
+        cr.add( Restrictions.eq( "businessUnit", businessUnit ) );
+        GtCalResult inspection = (GtCalResult) cr.uniqueResult();
+        return inspection;
+    }
+        
+    public GtCalResult getGtCalResult ( String businessUnit, long gtsn, String critCode, String critType) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria( GtCalResult.class );
+        cr.add( Restrictions.eq( "gtsn", gtsn ) );
+        cr.add( Restrictions.eq( "critCode", critCode ) );
+        cr.add( Restrictions.eq( "critType", critType ) );
         cr.add( Restrictions.eq( "businessUnit", businessUnit ) );
         GtCalResult inspection = (GtCalResult) cr.uniqueResult();
         return inspection;

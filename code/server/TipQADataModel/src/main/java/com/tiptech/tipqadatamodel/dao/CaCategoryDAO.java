@@ -1,4 +1,4 @@
-// LINT_TAG BFA3141476393A0384832E822CF20C838392051657837576E80DFDFD5B5EEF8D
+// LINT_TAG A171C71255907CA1791853591B8576E8BAD11A88563110D9DA35F8F694473766
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -20,7 +20,6 @@ import org.hibernate.criterion.DetachedCriteria;
 import org.hibernate.criterion.Projections;
 import org.hibernate.criterion.Restrictions;
 import org.hibernate.criterion.Subqueries;
-import org.hibernate.query.NativeQuery;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;

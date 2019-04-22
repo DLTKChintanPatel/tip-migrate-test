@@ -1,4 +1,4 @@
-// LINT_TAG 693F17FDF87BD5C9BE4BF181264AB4045839B754E7D3C7791115469487CD3511
+// LINT_TAG 10FEC2DC016BE19DE2FC5CB8A94E967B1D4F2325943FA2AE8B977407B6CFFFE1
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GAltItem;
@@ -1641,9 +1641,12 @@ public class ItemDAO extends BaseDAO {
             }
         }
         
-        if(request.getDateModified()!= null){
+        if(request.getDateModifiedFrom()!= null){
             sql.append("         AND (DATE_MODIFIED >= :dateModifiedFrom)\n" );
-            sql.append("         AND (DATE_MODIFIED < :dateModifiedTo)\n" );
+        } 
+        
+        if(request.getDateModifiedTo()!= null) {
+            sql.append("         AND (DATE_MODIFIED <= :dateModifiedTo)\n" );
         }
         
         //Date
@@ -2266,11 +2269,13 @@ public class ItemDAO extends BaseDAO {
         if(!isNullorEmpty(request.getEmailReceipt())){
             query.setParameter("emailRecipient", request.getEmailReceipt());
         }
-        if(request.getDateModified() != null){
-            query.setParameter( "dateModifiedFrom", request.getDateModified());
-            query.setParameter( "dateModifiedTo", dateUtils.addDay(request.getDateModified(), 1));
+        if(request.getDateModifiedFrom() != null){
+            query.setParameter( "dateModifiedFrom", request.getDateModifiedFrom());
         }
-                                                                        
+        if(request.getDateModifiedTo() != null){
+            query.setParameter( "dateModifiedTo",  dateUtils.addDay(request.getDateModifiedTo(), 1));
+        }
+                                                             
         query.setParameterList("businessUnitList", businessUnitList);
 //        query.setParameter("rStatus", request.getrStatus());
         

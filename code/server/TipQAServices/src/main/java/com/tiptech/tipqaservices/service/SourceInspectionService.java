@@ -1,4 +1,4 @@
-// LINT_TAG 20492107BDC6C2DD1D5993D510AEB89AF902B1C43C7B4EF9723A8B26F6965313
+// LINT_TAG DBC4DFEF83BECCA5DD3AC13B3CB26C73D41DE7817EA9CB96B6C6413E63DB1146
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1337,7 +1337,7 @@ public class SourceInspectionService {
             siInitiateResponseDTO.setDateInsp(dateUtils.getCurrentDBDate());
 
             List<RiCriteria> ipCriteriaList = criteriaDAO.getSpecificCritForSourceInspection(businessUnits, siInitiateRequestDTO.getSupplier(), siInitiateRequestDTO.getSiteCode(),
-                    siInitiateRequestDTO.getPartNumber(), siInitiateRequestDTO.getPoLine(),
+                    siInitiateRequestDTO.getPartNumber(), !isNull(siInitiateRequestDTO.getPoLine()) ? siInitiateRequestDTO.getPoLine() : 0,
                     siInitiateRequestDTO.getPoNumber(), siInitiateRequestDTO.getPartRevision(),
                     riSetup.getIgnorePartRev(), siInitiateRequestDTO.getIsCriteriaCert());
 
@@ -1353,7 +1353,7 @@ public class SourceInspectionService {
             } else {
                 siComnPgrpCrit = new ArrayList<>();
             }
-            List<RiPoLineItemClause> clauseCodes = riPoLineItemClauseDAO.getClauseCodes(siInitiateRequestDTO.getBusinessUnit(), siInitiateRequestDTO.getPoNumber(), siInitiateRequestDTO.getPoLine(), siInitiateRequestDTO.getReleaseNum());
+            List<RiPoLineItemClause> clauseCodes = riPoLineItemClauseDAO.getClauseCodes(siInitiateRequestDTO.getBusinessUnit(), siInitiateRequestDTO.getPoNumber(), !isNull(siInitiateRequestDTO.getPoLine()) ? siInitiateRequestDTO.getPoLine() : 0, siInitiateRequestDTO.getReleaseNum());
             List clauseCodesList = new ArrayList();
             for (int i = 0; i < clauseCodes.size(); i++) {
                 clauseCodesList.add(clauseCodes.get(i).getClauseCode());

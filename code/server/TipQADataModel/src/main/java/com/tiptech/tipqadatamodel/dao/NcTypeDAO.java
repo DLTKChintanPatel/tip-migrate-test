@@ -1,4 +1,4 @@
-// LINT_TAG FA1A105001A9EB5FAF423AC451E2CF70FE40F59506D3D1C2EAF28C8563D05E46
+// LINT_TAG 66E80E4374B20738DF8AA9E90FA5E5486508233EF6EE512AB962602E2202CB04
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -363,20 +363,38 @@ public class NcTypeDAO extends BaseDAO {
                 modLinkFrom = "";
             }
             switch (modLinkFrom) {
-                case "NC": 
-                    cr.add(Restrictions.eq("appliesToNc", "T"));
+                case "AM":
+                    cr.add(Restrictions.eq("appliesToAm", "T"));
                     break;
-                case "RI": 
-                    cr.add(Restrictions.eq("appliesToRi", "T"));
+                case "CA":
+                    cr.add(Restrictions.eq("appliesToCa", "T"));
+                    break;
+                case "CH":
+                    cr.add(Restrictions.eq("appliesToCh", "T"));
+                    break;
+                case "DM":
+                    cr.add(Restrictions.eq("appliesToDm", "T"));
+                    break;
+                case "GT": 
+                    cr.add(Restrictions.eq("appliesToGt", "T"));
                     break;
                 case "IP": 
                     cr.add(Restrictions.eq("appliesToIp", "T"));
                     break;
+                case "NC": 
+                    cr.add(Restrictions.eq("appliesToNc", "T"));
+                    break;
                 case "PS": 
                     cr.add(Restrictions.eq("appliesToPs", "T"));                
                     break;
+                case "RI": 
+                    cr.add(Restrictions.eq("appliesToRi", "T"));
+                    break;
                 case "SN": 
                     cr.add(Restrictions.eq("appliesToSn", "T"));
+                    break;
+                case "SPC": 
+                    cr.add(Restrictions.eq("appliesToSpc", "T"));
                     break;
                 default:
                     logger.log(Level.DEBUG, "Mod link from value is empty.");

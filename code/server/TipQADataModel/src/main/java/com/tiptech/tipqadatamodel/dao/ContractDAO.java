@@ -1,4 +1,4 @@
-// LINT_TAG 1E0AB1EA03D00B191ECAA1F3EB7D5A89A1F655B7AB19306908413E1063F40148
+// LINT_TAG D38F6C7EEBF114CBA884AEA50511F6A631F3639C5C8BC59509FFA81E1CCD748A
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -211,7 +211,7 @@ public class ContractDAO extends BaseDAO {
             }
         }
         
-        if(!isNullorEmpty(req.getDescription())){            
+        if(!isNullorEmpty(req.getContractType())){            
             if(req.getDescription().contains("%") || req.getDescription().contains("_")){
                 cr.add(Restrictions.like("contractType", req.getContractType()));
             }else{
@@ -222,7 +222,13 @@ public class ContractDAO extends BaseDAO {
         if ("T".equals(req.getUseProgramToProject())) {
             DetachedCriteria detachedCr = DetachedCriteria.forClass(GProgramProjectRel.class);
             detachedCr.add(Restrictions.in("businessUnit", businessUnitList));
-            detachedCr.add(Restrictions.eq("programCode", req.getProgramCode()));
+            if(!isNullorEmpty(req.getProgramCode())) {
+                if(req.getProgramCode().contains("%") || req.getProgramCode().contains("_")) {
+                    detachedCr.add(Restrictions.like("programCode", req.getProgramCode()));
+                } else {
+                    detachedCr.add(Restrictions.eq("programCode", req.getProgramCode()));
+                }
+            }
             detachedCr.setProjection(Projections.projectionList().add(Projections.groupProperty("project")));
             cr.add(Subqueries.propertyIn("project", detachedCr));            
         }        

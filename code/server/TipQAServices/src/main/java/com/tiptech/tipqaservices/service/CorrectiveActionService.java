@@ -1,4 +1,4 @@
-// LINT_TAG 4A47100ECCB2318268242F7A73A559EB19F6A5B426BF8EB5F3D4712776BDB3F8
+// LINT_TAG BA4E1AD1EFEC1CB01D38C107627F2D62B090A71FF2D886510942CC2C114D28C
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -2571,7 +2571,7 @@ public class CorrectiveActionService extends BaseDAO {
         CaTaskPlanTemplateNameResponseDTO response = new CaTaskPlanTemplateNameResponseDTO();
         List<CaTaskPlanTemplateLowerDTO> res = new ArrayList();
 
-        List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(userInfo.getBusinessUnit());
+        List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
         List<CaTaskPlanTemplateLower> caTaskPlanTemplateLowerData = correctiveActionDAO.getCaTaskPlanTemplateLowerData(request.getTemplateUlsn(), businessUnits);
 
         for (int i = 0; i < caTaskPlanTemplateLowerData.size(); i++) {
@@ -2600,9 +2600,15 @@ public class CorrectiveActionService extends BaseDAO {
         for (int i = 0; i < request.getTaskPlanTemplateLowerData().size(); i++) {
             GCaCode caCodeData = correctiveActionDAO.getCaCodeData(request.getTaskPlanTemplateLowerData().get(i).getCorrectCode(), request.getTaskPlanTemplateLowerData().get(i).getBusinessUnit());
             if (!isNull(caCodeData)) {
-                if (request.getOldRecordKey() != 0) {
-                    correctiveActionDAO.deleteCaCodeTemplateData(request.getOldRecordKey());
+                List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(request.getTaskPlanTemplateLowerData().get(i).getBusinessUnit());
+                List<CaTaskPlanTemplateLower> existingRecs = correctiveActionDAO.getCaTaskPlanTemplateLowerData(request.getTaskPlanTemplateLowerData().get(i).getTemplateUlsn(), businessUnits, request.getTaskPlanTemplateLowerData().get(i).getCorrectCode());
+                if(existingRecs.size() > 0){
+                    response.setMessage("DUPLICATE_CORRECTIVE_ACTION_CODE_EXIST");
+                    return response;
                 }
+//                if (request.getOldRecordKey() != 0) {
+//                    correctiveActionDAO.deleteCaCodeTemplateData(request.getOldRecordKey());
+//                }
                 CaTaskPlanTemplateLower caTaskPlanTemplateLower = new CaTaskPlanTemplateLower();
                 PropertyHelper.copyProperties(request.getTaskPlanTemplateLowerData().get(i), caTaskPlanTemplateLower);
 //                if(memo Text update){

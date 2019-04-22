@@ -1,4 +1,4 @@
-// LINT_TAG 9821BB9E9940A147A9C78725D54FBB21E9BA8EC920B7BCDE5F9BF5448A56BADB
+// LINT_TAG 799BF8D7110651C2023B5D5B3B7301688719F89481D1EB09EFF49E3DECCBE3F9
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -425,7 +425,8 @@ public class LookupService {
         List<GItemMaster> gItemMasterList = itemDao.findPartNumberList(buList, request);
         List<GItemMaster> filteredItemMaster = new ArrayList<>();
         for (GItemMaster item : gItemMasterList) {
-            if (!exportLicenseSvc.exportRestricted(item.getPartNumber(), "", true)) {
+            if (!exportLicenseSvc.exportRestricted(item, "", true)) {
+                System.out.println("part number: " + item.getPartNumber());
                 item.setItemBuyBoolean(simpleStringToBoolean(item.getItemBuy()));
                 item.setItemMakeBoolean(simpleStringToBoolean(item.getItemMake()));
                 item.setInspRequiredBoolean(simpleStringToBoolean(item.getInspRequired()));

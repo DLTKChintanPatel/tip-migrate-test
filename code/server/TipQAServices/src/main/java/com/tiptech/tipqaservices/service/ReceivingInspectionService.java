@@ -1,4 +1,4 @@
-// LINT_TAG 63A2F82CE6C9F9EDDEF54604D9B25412404528A0605FF9CA7FF3DD5AF42A5CBE
+// LINT_TAG EF93AD293812B8CC84ED649678A69216197528D2F8EA2CE1A6E96EDECD6F698F
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -37,6 +37,7 @@ import com.tiptech.tipqadatamodel.domain.GBusinessUnit;
 import com.tiptech.tipqadatamodel.domain.GDefectCodes;
 import com.tiptech.tipqadatamodel.domain.GItemMaster;
 import com.tiptech.tipqadatamodel.domain.GOperationStatus;
+import com.tiptech.tipqadatamodel.domain.GPartGroup;
 import com.tiptech.tipqadatamodel.domain.GSampleLetters;
 import com.tiptech.tipqadatamodel.domain.GSkillLevelOverride;
 import com.tiptech.tipqadatamodel.domain.GVendor;
@@ -88,6 +89,8 @@ import com.tiptech.tipqadatamodel.dto.RiPriorityWithNamesDTO;
 import com.tiptech.tipqadatamodel.dto.RiRecordAuditListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.RiRecordDeleteRequestDTO;
 import com.tiptech.tipqadatamodel.dto.RiSetupResponseDTO;
+import com.tiptech.tipqadatamodel.dto.RiSkipLotTmplListRequestDTO;
+import com.tiptech.tipqadatamodel.dto.RiSkipLotTmplListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.RiSpecCriteriaListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.RiSpecCriteriaRequestDTO;
 import com.tiptech.tipqadatamodel.dto.RiSpecificCriteriaHistoryRequestDTO;
@@ -182,6 +185,8 @@ import com.tiptech.tipqaservices.dto.RiMasterResponseDTO;
 import com.tiptech.tipqaservices.dto.RiMasterSaveRequestDTO;
 import com.tiptech.tipqaservices.dto.RiRecordAuditListRequestDTO;
 import com.tiptech.tipqaservices.dto.RiSkipLotRequestDTO;
+import com.tiptech.tipqaservices.dto.RiSkipLotTmplUpdateRequestDTO;
+import com.tiptech.tipqaservices.dto.RiSkipLotTmplUpdateResponseDTO;
 import com.tiptech.tipqaservices.dto.RiTransactHistListRequestDTO;
 import com.tiptech.tipqaservices.dto.RiTransactUpdateRequestDTO;
 import com.tiptech.tipqaservices.dto.RiTransactUpdateResponseDTO;
@@ -2358,7 +2363,7 @@ public class ReceivingInspectionService {
                     
                     if(first.isHasBeenOverridden()) {
                         long overrideMtsn = memosDAO.updateMemo(session, "RI", first.getOverrideComments(), req.getBusinessUnit(), 0);
-                        GSkillLevelOverride skillOverride = new GSkillLevelOverride("RI_RESULT", riResult.getRiResultPk(), riResult.getRevision(), overrideMtsn, first.getOverrideAttachmentGrp(), first.getWhoApprovedOverride(), now, riResult.getBusinessUnit());
+                        GSkillLevelOverride skillOverride = new GSkillLevelOverride("RI_RESULT", riResult.getRiResultPk(), riResult.getRevision(), overrideMtsn, first.getOverrideAttachmentGrp(), first.getWhoApprovedOverride(), who, now, riResult.getBusinessUnit());
                         riResultDAO.saveRiResultSkillOverride(session, skillOverride);
                     }
                     
@@ -4844,6 +4849,67 @@ public class ReceivingInspectionService {
     public RiSpecCriteriaListResponseDTO getRiSpecificCriteriaHistory(RiSpecificCriteriaHistoryRequestDTO req) {
         RiSpecCriteriaListResponseDTO response = new RiSpecCriteriaListResponseDTO();
         response.setRiCriteriaRecords(riCriteriaDAO.getRiSpecificCriteriaHistory(req.getCritSn(), req.getCritCode(), req.getBusinessUnit()));
+        return response;
+    }
+
+    @Transactional
+    public RiSkipLotTmplListResponseDTO getRiSkipLotTmplList(RiSkipLotTmplListRequestDTO req) {
+        RiSkipLotTmplListResponseDTO response = new RiSkipLotTmplListResponseDTO();
+        List<String> businessUnits = new ArrayList<>();
+        businessUnits.add(req.getBusinessUnit());
+        response.setRiSkipLotTmplList(riSkipLotTmplDAO.getRiSkipLotTmplList(sessionFactory.getCurrentSession(), req, businessUnits));
+        return response;
+    }
+    
+    @Transactional
+    public RiSkipLotTmplUpdateResponseDTO updateSaveRiSkipLotTmpl(RiSkipLotTmplUpdateRequestDTO req) {
+        RiSkipLotTmplUpdateResponseDTO response = new RiSkipLotTmplUpdateResponseDTO();
+        Session session = sessionFactory.getCurrentSession();
+        List<String> businessUnits = new ArrayList();
+        businessUnits.add(req.getRiSkipLotTmplRecord().getBusinessUnit());
+        GPartGroup partGroup = gPartGroupDAO.getPartGroup(session, req.getRiSkipLotTmplRecord().getPartGroup(), businessUnits);
+        if(isNull(partGroup)) {
+            response.setMessage("PLEASE_ENTER_A_VALID_PART_GROUP");
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+            return response;
+        }
+        RiSkipLotTmpl record = riSkipLotTmplDAO.getRiSkipLotTmpl(session, req.getRiSkipLotTmplRecord().getBusinessUnit(), req.getRiSkipLotTmplRecord().getPartGroup());
+        if(!req.isIsNew()) {
+            if(isNull(record)) {
+                response.setMessage("RI_SKIP_LOT_TEMPLATE_NOT_FOUND");
+                response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+                return response;
+            }
+            String[] excluded = { "riSkipLotTmplPk" };
+            copyProperties(req.getRiSkipLotTmplRecord(), record, excluded);
+        } else {
+            businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(req.getRiSkipLotTmplRecord().getBusinessUnit());
+            businessUnits.remove(req.getRiSkipLotTmplRecord().getBusinessUnit());
+            RiSkipLotTmplListRequestDTO listReq = new RiSkipLotTmplListRequestDTO();
+            listReq.setPartGroup(req.getRiSkipLotTmplRecord().getPartGroup());
+            List<RiSkipLotTmpl> otherRecords = riSkipLotTmplDAO.getRiSkipLotTmplList(sessionFactory.getCurrentSession(), listReq, businessUnits);
+            for(RiSkipLotTmpl otherRecord : otherRecords) {
+                if("A".equals(otherRecord.getRStatus())) {
+                    response.setMessage("DUPLICATE_RI_SKIP_LOT_TEMPLATE");
+                    response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+                    return response;
+                }
+            }
+            if(!isNull(record)) {
+                if("A".equals(record.getRStatus())) {
+                    response.setMessage("DUPLICATE_RI_SKIP_LOT_TEMPLATE");
+                    response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+                    return response;
+                }
+            } else {
+                record = new RiSkipLotTmpl();req.getRiSkipLotTmplRecord();
+                copyProperties(req.getRiSkipLotTmplRecord(), record);
+                record.setRiSkipLotTmplPk(0);
+            }
+        }
+        riSkipLotTmplDAO.updateSaveRiSkipLotTmpl(session, record, req.isIsNew());
+        RiSkipLotTmpl newRecord = riSkipLotTmplDAO.getRiSkipLotTmpl(session, req.getRiSkipLotTmplRecord().getBusinessUnit(), req.getRiSkipLotTmplRecord().getPartGroup());
+        response.setRiSkipLotTmplRecord(newRecord);
         return response;
     }
 }

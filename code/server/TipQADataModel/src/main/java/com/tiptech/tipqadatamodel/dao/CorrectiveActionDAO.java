@@ -1,4 +1,4 @@
-// LINT_TAG C91523C2FFCA16276279967BEA0DE81A41419AD27A181BE20914EF50BD49BC38
+// LINT_TAG 6E1DF9FD04B6488FDA974DE71D41F91A79CB366FD823F9C2F7A0986B6180C16D
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1874,7 +1874,7 @@ public class CorrectiveActionDAO extends BaseDAO {
         Session session = sessionFactory.getCurrentSession();
         StringBuilder sb = new StringBuilder( 2048 );
 
-        sb.append(" SELECT DISTINCT ca.CANUMBER, ca.CA_SUMMARY, ca.CA_DATE_CREAT, ca.CUSTOMER_DUE_DATE, ca.CA_NCNUMBER \n");
+        sb.append(" SELECT DISTINCT ca.CANUMBER, ca.CA_SUMMARY, ca.CA_DATE_CREAT, ca.CA_DATE_REQ, ca.CA_NCNUMBER \n");
         sb.append(" FROM CORRECT ca \n");
         sb.append(" WHERE ca.CA_DATE_REQ < (:date) ");
         sb.append(" AND ca.BUSINESS_UNIT IN (:businessUnits)");
@@ -2029,7 +2029,7 @@ public class CorrectiveActionDAO extends BaseDAO {
                 response.add(entry);
             }
         }
-//        ca.CANUMBER, ca.CA_SUMMARY, ca.CA_DATE_CREAT, ca.CUSTOMER_DUE_DATE, ca.CA_NCNUMBER 
+
         return response;
     }
     
@@ -2583,6 +2583,18 @@ public class CorrectiveActionDAO extends BaseDAO {
         List<CaTaskPlanTemplateLower> defectLocationDefectData = cr.list();
         return defectLocationDefectData;
     }
+    
+    public List<CaTaskPlanTemplateLower> getCaTaskPlanTemplateLowerData(long templateUlsn, List<String> businessUnits, String correctCode) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(CaTaskPlanTemplateLower.class);
+        cr.add(Restrictions.eq("templateUlsn", templateUlsn));
+        cr.add(Restrictions.eq("correctCode", correctCode));
+        cr.add(Restrictions.in("businessUnit", businessUnits));
+        cr.addOrder(Order.asc("taskSequence"));
+        cr.addOrder(Order.asc("correctCode"));
+        List<CaTaskPlanTemplateLower> defectLocationDefectData = cr.list();
+        return defectLocationDefectData;
+    }
 
     public void saveUpdateCaTaskPlanCaCodeData(CaTaskPlanTemplateLower caTaskPlanTemplateLower) {
 
@@ -2739,7 +2751,7 @@ public class CorrectiveActionDAO extends BaseDAO {
         sql.append(" \n");
         
         sql.append("FROM CORRECT \n");
-        sql.append("LEFT JOIN G_ITEM_MASTER GI ON CORRECT.CA_PN = GI.PART_NUMBER \n");
+        sql.append("LEFT JOIN G_ITEM_MASTER GI ON CORRECT.CA_PN = GI.PART_NUMBER AND CORRECT.BUSINESS_UNIT = GI.BUSINESS_UNIT \n");
         for (String join : qOptions.getJoins()) {
             sql.append(join);
             sql.append("\n");
@@ -2754,6 +2766,7 @@ public class CorrectiveActionDAO extends BaseDAO {
                 sql.append(crit.getKey());
                 sql.append("\n");
             } else {
+                sql.append("AND ");
                 sql.append(crit.getKey());
                 sql.append(" = :");
                 sql.append(crit.getKey());

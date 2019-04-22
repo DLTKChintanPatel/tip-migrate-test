@@ -1,4 +1,4 @@
-// LINT_TAG 73417B27E7D8733FE85803F246EC98D6406B14617188AF848A482FB54B07ADF7
+// LINT_TAG A9F634CB779D8669D4CFFA9B192D2B24DC7718DDA70329A39825AF32034D1B6C
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -19,19 +19,21 @@ public class GSkillLevelOverride extends DomainBase{
     private Long overrideMtsn;
     private Long overrideAttachmentGrp;
     private String whoApproved;
+    private String overriddenFor;
     private Date dateApproved;
     private String businessUnit;
 
     public GSkillLevelOverride() {
     }
 
-    public GSkillLevelOverride(String modLinkFrom, Long modLinkPk, Long modLinkRev, Long overrideMtsn, Long overrideAttachmentGrp, String whoApproved, Date dateApproved, String businessUnit) {
+    public GSkillLevelOverride(String modLinkFrom, Long modLinkPk, Long modLinkRev, Long overrideMtsn, Long overrideAttachmentGrp, String whoApproved, String overriddenFor, Date dateApproved, String businessUnit) {
         this.modLinkFrom = modLinkFrom;
         this.modLinkPk = modLinkPk;
         this.modLinkRev = modLinkRev;
         this.overrideMtsn = overrideMtsn;
         this.overrideAttachmentGrp = overrideAttachmentGrp;
         this.whoApproved = whoApproved;
+        this.overriddenFor = overriddenFor;
         this.dateApproved = dateApproved;
         this.businessUnit = businessUnit;
     }
@@ -98,6 +100,14 @@ public class GSkillLevelOverride extends DomainBase{
 
     public void setBusinessUnit(String businessUnit) {
         this.businessUnit = businessUnit;
+    }
+
+    public String getOverriddenFor() {
+        return overriddenFor;
+    }
+
+    public void setOverriddenFor(String overriddenFor) {
+        this.overriddenFor = overriddenFor;
     }
     
 }

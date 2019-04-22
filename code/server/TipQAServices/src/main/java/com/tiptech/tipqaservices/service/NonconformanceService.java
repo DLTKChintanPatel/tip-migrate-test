@@ -1,4 +1,4 @@
-// LINT_TAG 51F3B0AE12360A3AE5809EFFF61F5D803EA1425B0FA95D50E1F17999D1EBAFE9
+// LINT_TAG B54ED09CCD5B0E852DA89B5E3E016C74863AB82007D690E9A7061CD6C6AD3123
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -4208,8 +4208,7 @@ public class NonconformanceService {
             nclineDUpdate.setNdate(dateUtils.getCurrentDBDate());
             nclineDUpdate.setLoginid(req.getLoginId());
             //Force to create child NC (only if disposition code is changed)
-            if((isNew && !StringHelper.isNullorEmpty(nclineDUpdate.getDisposition())) || (!isNew && !StringHelper.isNullorEmpty(updatesNclineD.getDisposition()) && !updatesNclineD.getDisposition().equals(fetchedNclineD.getDisposition()))) {
-                if(("WD".equals(ncRecord.getNcStatus()) && "T".equals(ncType.getActivateDis()))){
+            if(((isNew && !isNullorEmpty(nclineDUpdate.getDisposition())) || (!isNew && !isNullorEmpty(updatesNclineD.getDisposition()) && !updatesNclineD.getDisposition().equals(fetchedNclineD.getDisposition()))) && "WD".equals(ncRecord.getNcStatus()) && "T".equals(ncType.getActivateDis())){
                     GDispCodes gDispositionCode = dispositionCodesDAO.getDisposition(updatesNclineD.getDisposition(), updatesNclineD.getBusinessUnit());
                     if(gDispositionCode != null && "T".equals(gDispositionCode.getForceFailChain()) && (null != updatesNclineD.getChildDocNcsn() && updatesNclineD.getChildDocNcsn() == 0)){
                         List<NcPwadmin> ncPwadmins = nonconformanceDAO.getNcPwadmins(req.getLoginId(), req.getBusinessUnit());
@@ -4222,7 +4221,6 @@ public class NonconformanceService {
     //                    return response;
                     }
                 }
-            }
 
             if (isNew) {
                 nclineDUpdate.setRevision(1);
@@ -4793,7 +4791,7 @@ public class NonconformanceService {
         List<NcAppr> approvalGroups = nonconformanceDAO.getNcApprovals(request.getNcsn(), request.getBusinessUnit());
         NcTypeHist ncTypeObj = ncTypeDAO.getNcTypeHist(ncRecord.getNcType(), ncRecord.getNcTypeRev(), businessUnit);
         for(NcAppr apprList : approvalGroups){
-            if(apprList.getDatetimeAppr() == null){
+            if(apprList.getDatetimeAppr() == null && apprList.getRevision().equals(ncRecord.getNcRev())){
                 reassignNc(null, ncRecord, request.getBusinessUnit(), ncTypeObj, apprList.getPresp());
                 break;
             }

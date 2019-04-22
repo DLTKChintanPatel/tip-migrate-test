@@ -1,4 +1,4 @@
-// LINT_TAG 8A046E6CDC02D658A629FDE8F0794A5A1D5E2AE3FEB48455E4B2DDDDEFEC7EB7
+// LINT_TAG 575678600BAFAC1F096E7ABA0BC70D59E026922FC4936C85BC33A16D7CFD1842
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AuditTrailDAO;
@@ -20,6 +20,7 @@ import com.tiptech.tipqadatamodel.domain.ChProductAudit;
 import com.tiptech.tipqadatamodel.domain.ChProductStdAudit;
 import com.tiptech.tipqadatamodel.domain.CorrectHist;
 import com.tiptech.tipqadatamodel.domain.DmChildDocsHist;
+import com.tiptech.tipqadatamodel.domain.GtCalResultHist;
 import com.tiptech.tipqadatamodel.domain.GtMasterHist;
 import com.tiptech.tipqadatamodel.domain.GtStdUsedHist;
 import com.tiptech.tipqadatamodel.domain.GtTstStationHst;
@@ -176,6 +177,11 @@ public class AuditTrailService {
         gtTstStationHistTables.put( GtStdUsedHist.class, "toolNum" );
         gtTstStationHistTables.put( GtMasterHist.class, "toolNum" );
         auditTrailTableByModule.put(EnumTypes.MODULE_NAME.GT_MASTER.toString(), gtTstStationHistTables);
+        
+        // GT Audit Trail
+        Map gtToolCritHistTables = new LinkedHashMap();
+        gtToolCritHistTables.put( GtCalResultHist.class, "gtCalResultPk" );
+        auditTrailTableByModule.put("GT_CAL_RESULT", gtToolCritHistTables);
     }
 
     public AuditTrailResponseDTO getAuditTrailRecords(String moduleParam, String moduleName, String businessUnit) throws Exception{

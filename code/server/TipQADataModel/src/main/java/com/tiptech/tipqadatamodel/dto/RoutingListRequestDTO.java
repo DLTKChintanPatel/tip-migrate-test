@@ -1,3 +1,4 @@
+// LINT_TAG DE342E608BEA37D0E5C512983CA18EE02E2C1827D9542FB5A82E0E0DB88E55D2
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -28,7 +29,10 @@ public class RoutingListRequestDTO extends BaseRequestDTO{
     private String ncNumber;
     @JsonSerialize(using=JsonDateSerializer.class)
     @JsonDeserialize(using=JsonDateDeserializer.class)
-    private Date dateRevised;
+    private Date dateRevisedFrom;
+    @JsonSerialize(using=JsonDateSerializer.class)
+    @JsonDeserialize(using=JsonDateDeserializer.class)
+    private Date dateRevisedTo;
     private String whoModified;
     private String routingType;
     private String operationCode;
@@ -47,12 +51,20 @@ public class RoutingListRequestDTO extends BaseRequestDTO{
         this.routingSequenceId = routingSequenceId;
     }
 
-    public Date getDateRevised() {
-        return dateRevised;
+    public Date getDateRevisedFrom() {
+        return dateRevisedFrom;
     }
 
-    public void setDateRevised(Date dateRevised) {
-        this.dateRevised = dateRevised;
+    public void setDateRevisedFrom(Date dateRevisedFrom) {
+        this.dateRevisedFrom = dateRevisedFrom;
+    }
+
+    public Date getDateRevisedTo() {
+        return dateRevisedTo;
+    }
+
+    public void setDateRevisedTo(Date dateRevisedTo) {
+        this.dateRevisedTo = dateRevisedTo;
     }
 
     public String getWhoModified() {
