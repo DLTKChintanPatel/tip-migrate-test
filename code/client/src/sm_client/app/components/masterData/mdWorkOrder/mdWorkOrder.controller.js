@@ -32,6 +32,7 @@ class MDWorkOrderController extends MasterDataController {
             }
         });
 
+        this.domain.screenIsViewOnly = false;
         if ( this.userData.menuAccessMap.SFEtsWOPriority834.accessType == "V" || !this.userData.menuAccessMap.SFEtsWOPriority834.accessType ) {
             this.domain.screenIsViewOnly = true;
             if ( !this.userData.menuAccessMap.SFEtsWOPriority834 ) {
