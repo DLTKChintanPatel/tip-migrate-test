@@ -1,4 +1,4 @@
-// LINT_TAG 59D96B4F86FA1F82071FFFCE8011315C4CA95CB91CDB5694899105251F6B1D50
+// LINT_TAG 3EE2D707DBD6395EF88A6176229F0D3B1A040DC99C1421C02A6FF7FE0067AB71
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
@@ -135,10 +135,12 @@ public class ManufacturingPlanService {
             List<GPlanningType> gPlanningTypes = new ArrayList();
             if(request.getGPlanningType().getIsDefault().equals("T")) {
                 GPlanningType defaultPlanningType = gPlanningTypeDAO.getDefaultGPlanningType();
-                defaultPlanningType.setIsDefault("F");
-                defaultPlanningType.setWhoModified(userInfo.getLoginId());
-                defaultPlanningType.setDateModified(dateUtils.getCurrentDBDate());
-                gPlanningTypes.add(defaultPlanningType);
+                if(defaultPlanningType != null){
+                    defaultPlanningType.setIsDefault("F");
+                    defaultPlanningType.setWhoModified(userInfo.getLoginId());
+                    defaultPlanningType.setDateModified(dateUtils.getCurrentDBDate());
+                    gPlanningTypes.add(defaultPlanningType);
+                }
             }
             request.getGPlanningType().setWhoModified(userInfo.getLoginId());
             request.getGPlanningType().setDateModified(dateUtils.getCurrentDBDate());
