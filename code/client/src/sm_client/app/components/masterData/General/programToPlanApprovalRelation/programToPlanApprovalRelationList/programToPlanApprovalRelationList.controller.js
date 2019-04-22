@@ -1,4 +1,4 @@
-// LINT_TAG 7B6549AFC1FEA861B98B68347FA1AF406C52C5CCE71C01AB36CBBA0FB4EFB490
+// LINT_TAG 17362430E2FC606612172D80885F00B0D80989C51416B2F8BCFE5DE3600F3755
 'use strict';
 import $log from 'hlog';
 import ProgramToPlanApprovalRelationController from '../programToPlanApprovalRelation.controller';
@@ -73,7 +73,11 @@ class ProgramToPlanApprovalRelationListController extends ProgramToPlanApprovalR
         };
 
         gridConfig.onRowClick = (e) => {
-            this.domain.currentSelectedProgramCodeRecord = e.data;
+            if (gridDoubleClick(e)) {
+                this.$state.go('app.programtoplanapprovalrelation.programtoplanapprovalrelationformview');
+            }else{
+                this.domain.currentSelectedProgramCodeRecord = e.data;
+            }
         };
         return gridConfig;
     }

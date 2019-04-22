@@ -1,4 +1,4 @@
-// LINT_TAG ECA504F82775834CB3D16DFE82E22F7F130BA75C26173822569939DD3A6B2B57
+// LINT_TAG A075475C73E4F13E5C6D547B2867E0E6091858AAFDEAD14BE588D0BDCC0B31AE
 'use strict';
 import $log from 'hlog';
 import ProgramToPlanApprovalRelationController from '../programToPlanApprovalRelation.controller'
@@ -84,6 +84,9 @@ class ProgramToPlanApprovalRelationFormViewController extends ProgramToPlanAppro
                 } else{
                     e.component.selectRows(self.selectedRelation, false);
                 }
+                if(self.domain.screenIsViewOnly || (this.selectedRelation.businessUnit != self.userData.businessUnit)){
+                    self.disableDeleteButton = true;
+                }
             }
         };
 
@@ -111,16 +114,6 @@ class ProgramToPlanApprovalRelationFormViewController extends ProgramToPlanAppro
         gridConfig.onRowClick = (e) => {
             $log.info('onRowClick', e);
             e.component.selectRows(self.selectedRelation, false);
-            // if(self.domain.relationDataEdited == false){
-            //     self.selectedRelation = e.data;
-            // }
-            // let dataGrid = getGridInstance(self.loginIdApprovalRelationGridContainer);
-            // dataGrid.selectRows(self.selectedRelation, false);
-            // if(self.selectedRelation.businessUnit != self.userData.businessUnit){
-            //     self.disableDeleteButton = true;
-            // } else {
-            //     self.disableDeleteButton = false;
-            // }
         };
 
         gridConfig.onEditingStart = (e) => {
@@ -177,22 +170,28 @@ class ProgramToPlanApprovalRelationFormViewController extends ProgramToPlanAppro
     }
 
     openGridLoginIdFindForm(index){
-        this.selectMultipleRelation = false;
-        angular.element('#loginIdQuery').modal('show');
-        openLoginIdFindForm(this, false);
+        let dataGrid = getGridInstance(this.loginIdApprovalRelationGridContainer);
+        let record = dataGrid.getKeyByRowIndex(index);
+        if (!(this.domain.relationDataEdited && record != this.selectedRelation)) {
+            this.selectMultipleRelation = false;
+            if(!this.domain.relationDataEdited || this.originalLoginIdApprovalGridData[index] == this.selectedRelation) {
+                angular.element('#loginIdQuery').modal('show');
+                openLoginIdFindForm(this, this.selectMultipleRelation);
+            }
+        }
     }
     
     openLoginIdFindForm(){
         this.selectMultipleRelation = true;
         angular.element('#loginIdQuery').modal('show');
-        openLoginIdFindForm(this, true);
+        openLoginIdFindForm(this, this.selectMultipleRelation);
     }
 
     loginIdFindFormGridClickOK(selectedRows){
         angular.element('#loginIdQuery').modal('hide');
         if(this.selectMultipleRelation){
             if(selectedRows && selectedRows.length > 0){
-                let exist = selectedRows.some(item => this.originalLoginIdApprovalGridData.some(item2 => item2.loginid == item.loginid)); //TODO: check item2.loginid == item.loginid
+                let exist = selectedRows.some(item => this.originalLoginIdApprovalGridData.some(item2 => item2.loginid == item.loginid)); 
                 let relationList = [];
                 if(exist){
                     let warningMessage = this.vari[0].DUPLICATE_LOGIN_ID_APPROVAL_REL;
