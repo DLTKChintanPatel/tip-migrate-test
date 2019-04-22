@@ -4056,6 +4056,13 @@ class AppController extends ComponentController {
                                         "url": "app.programtoplanapprovalrelation.programtoplanapprovalrelationquery",
                                         "accessType": 'E'
                                     },
+                                    {
+                                        //TODO:
+                                        "isVisible": true,
+                                        "name": lang.PLANNING_APPROVAL_TYPE,
+                                        "url": "app.planningapprovaltype.planningapprovaltypequery",
+                                        "accessType": 'E'
+                                    },
                                 ]
                             }
                         ]

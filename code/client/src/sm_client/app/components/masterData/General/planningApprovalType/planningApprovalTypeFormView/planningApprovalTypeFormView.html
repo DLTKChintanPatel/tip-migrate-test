@@ -1,0 +1,71 @@
+<div id="reporting" class="white-bk" style="padding:20px">
+    <div class="row">
+        <div class="col-md-4">
+            <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].APPROVAL_TYPE}}">{{vm.vari[0].APPROVAL_TYPE}}</label>
+            <input type="text" class="form-control" ng-model="vm.record.programCode" ng-disabled="vm.domain.isScreenReadOnly">
+        </div>
+        <div class="col-md-4">
+            <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DESCRIPTION}}">{{vm.vari[0].DESCRIPTION}}</label>
+            <input type="text" class="form-control" ng-model="vm.record.loginid" ng-disabled="vm.domain.isScreenReadOnly">
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-md-4">
+            <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].BUSINESS_UNIT}}">{{vm.vari[0].BUSINESS_UNIT}}</label>
+            <input type="text" class="form-control" ng-model="vm.record.businessUnit" ng-disabled='true' >
+        </div>
+        <div class="col-md-4">
+            <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].REVISED_BY}}">{{vm.vari[0].REVISED_BY}}</label>
+            <input type="text" class="form-control" ng-model="vm.record.whoModified" ng-disabled='true' >
+        </div>
+        <div class="col-md-4">
+            <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DATE_REVISED}}">{{vm.vari[0].DATE_REVISED}}</label>
+            <input type="date" class="form-control" ng-model="vm.dateModified" ng-disabled='true' >
+        </div>
+    </div>
+</div>
+<hr>
+<div role="tabpanel" class="tab-pane active white-bk" id="tab_projectToProgram">
+    <div class="row margin-btn-rows">
+        <div class="col-md-4"></div>
+        <div class="col-md-4"></div>
+        <div class="col-md-4">
+            <div class="pull-right">
+                <button class="btn" ng-attr-title="{{vm.vari[0].NEW}}" ng-disabled="(vm.domain.relationDataEdited == true || vm.domain.screenIsViewOnly)"
+                    ng-click="vm.addRelation()">
+                    <i class="glyphicon glyphicon-plus noMargin"></i>
+                </button>
+                <button class="btn" ng-attr-title="{{vm.vari[0].DELETE}}" ng-disabled="(vm.domain.relationDataEdited == true  || vm.domain.screenIsViewOnly || vm.disableDeleteButton)"
+                    ng-click="vm.openDeleteRelationConfirmation()">
+                    <i class="glyphicon glyphicon-minus noMargin"></i>
+                </button>
+                <button class="btn" ng-attr-title="{{vm.vari[0].SAVE}}" ng-disabled="vm.domain.relationDataEdited == false || vm.domain.screenIsViewOnly"
+                    ng-click="vm.saveRelationChanges()">
+                    <i class="glyphicon glyphicon-ok noMargin"></i>
+                </button>
+                <button class="btn" ng-attr-title="{{vm.vari[0].CANCEL}}" ng-disabled="vm.domain.relationDataEdited == false || vm.domain.screenIsViewOnly"
+                    ng-click="vm.cancelRelationChanges()">
+                    <i class="glyphicon glyphicon-remove noMargin"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+    <div class="row margin-btn-rows">
+        <div class="col-xs-12">
+            <tipgrid 
+            gridcontainer="vm.approvalGroupRelationGridContainer"
+            gridconfig="vm.approvalGroupRelationGridConfig"
+            results="vm.originalApprovalGroupRelationGridData"
+            stategenericname="vm.approvalGroupRelationGridGenericName"
+            selectedgridlayoutconfig="vm.selectedGridLayoutConfig[vm.approvalGroupRelationGridContainer]"
+            lang="vm.vari[0]"
+            securitygroups= "vm.securityGroups"
+            savestate="vm.saveGridConfigOkClick"
+            deletestate="vm.onGridConfigDeleteClick"
+            pagescope="vm">
+            </tipgrid>
+        </div>
+    </div>
+</div>
+
+<tiploginidfindform lang="vm.vari[0]" pagescope="vm"></tiploginidfindform>

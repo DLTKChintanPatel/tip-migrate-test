@@ -1,0 +1,39 @@
+<div class="white-bk">
+    <div class="row">
+        <div class="col-md-8 col-sm-12">
+            <div class="row">
+                <div class="col-md-12">
+                    <div class="row margin-btn-rows">
+                        <div class="col-md-12 equal-margin">
+                            <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].APPROVAL_TYPE}}">{{vm.vari[0].APPROVAL_TYPE}}</label>
+                            <input type="text" class="form-control uppercase" ng-disabled="vm.domain.screenIsViewOnly" ng-model="vm.domain.queryData.programCode">
+                        </div>
+                    </div>
+                    <div class="row margin-btn-rows">
+                        <div class="col-md-12 equal-margin">
+                            <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DESCRIPTION}}">{{vm.vari[0].DESCRIPTION}}</label>
+                            <input type="text" ng-disabled="vm.domain.screenIsViewOnly" class="form-control" ng-model="vm.domain.queryData.programDesc">
+                        </div>
+                    </div>
+                    <div class="row margin-btn-rows">
+                        <div class="col-md-12 equal-margin">
+                            <label class="wrap-lablel"  ng-attr-title="{{vm.vari[0].APPROVAL_GROUP}}">{{vm.vari[0].APPROVAL_GROUP}}</label>
+                            <input type="text" ng-disabled="vm.domain.screenIsViewOnly" class="form-control" ng-model="vm.domain.queryData.approvalGroup">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="pull-right">
+                <label>
+                    <div dx-check-box='{value: true, text: vm.vari[0].ACTIVE}' ng-model="vm.domain.query.active" class="dx-check-box-font-fix"></div>
+                </label>
+                <button class="btn btn-md btn-primary" ng-disabled="vm.domain.screenIsViewOnly" ng-click="vm.clearQuery()">{{vm.vari[0].CLEAR}}</button>
+                <button class="btn btn-md btn-primary" ng-disabled="vm.domain.screenIsViewOnly" ng-click="vm.getQueryData()">{{vm.vari[0].OK}}</button>
+            </div>
+        </div>
+    </div>
+</div>
+    
+<tipprojectfindform lang="vm.vari[0]" pagescope="vm"></tipprojectfindform>

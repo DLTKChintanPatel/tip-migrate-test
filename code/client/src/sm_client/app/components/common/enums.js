@@ -356,6 +356,13 @@ class Enums {
         this.PROGRAM_TO_PLAN_APPROVAL_GRID_GENERIC_NAME = "programToPlanApprovalGridGenericName";
         this.LOGIN_ID_APPROVAL_GRID_CONTAINER = "loginIdApprovalRelationGridContainer";
         this.LOGIN_ID_APPROVAL_GENERIC_NAME = "loginIdApprovalRelationGridGenericName";
+
+        //Planning Approval Type
+
+        this.PLANNING_APPROVAL_TYPE_GRID_CONTAINER = "planningApprovalTypeGridContainer";
+        this.PLANNING_APPROVAL_TYPE_GRID_GENERIC_NAME = "planningApprovalTypeGridGenericName";
+        this.APPROVAL_GROUP_RELATION_GRID_CONTAINER = "approvalGroupRelationGridContainer";
+        this.APPROVAL_GROUP_RELATION_GRID_GENERIC_NAME = "approvalGroupRelationGridGenericName"; 
         
         //Operation to Common Relation
         this.OPERATION_TO_COMMON_LIST_GRID_CONTAINER = "operationToCommonListGridContainer";
