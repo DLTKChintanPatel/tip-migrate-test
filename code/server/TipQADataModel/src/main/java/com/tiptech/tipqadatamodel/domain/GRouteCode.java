@@ -1,4 +1,4 @@
-// LINT_TAG D8673230EDFABE7C2E12632665307486343B8F2BEE56CA90126B0B4CDF38484E
+// LINT_TAG 4C66ABDDADEF22543F968D0CBB4A2E41F9F1F4532F5AB3BDB572BA98B5C6D7AB
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
@@ -43,6 +43,9 @@ public class GRouteCode  extends DomainBase {
      private long routeNumber;
      private long routingSequenceId;
      private String alternate;
+     private Long planNumber;
+     private Long planRevision;
+     private String planApprovalStatus;
 
     public GRouteCode() {
     }
@@ -257,7 +260,29 @@ public class GRouteCode  extends DomainBase {
         this.alternate = alternate;
     }
 
+    public Long getPlanNumber() {
+        return planNumber;
+    }
 
+    public void setPlanNumber(Long planNumber) {
+        this.planNumber = planNumber;
+    }
+
+    public Long getPlanRevision() {
+        return planRevision;
+    }
+
+    public void setPlanRevision(Long planRevision) {
+        this.planRevision = planRevision;
+    }
+
+    public String getPlanApprovalStatus() {
+        return planApprovalStatus;
+    }
+
+    public void setPlanApprovalStatus(String planApprovalStatus) {
+        this.planApprovalStatus = planApprovalStatus;
+    }
 
 
 }

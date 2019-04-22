@@ -107,5 +107,16 @@
     <property name="alternate" type="string">
       <column length="10" name="ALTERNATE"/>
     </property>
+    <property name="planNumber" type="java.lang.Long">
+      <column name="PLAN_NUMBER" precision="10" scale="0">
+      </column>
+    </property>
+    <property name="planRevision" type="java.lang.Long">
+      <column name="PLAN_REVISION" precision="10" scale="0">
+      </column>
+    </property>
+    <property name="planApprovalStatus" type="string">
+      <column length="8" name="PLAN_APPROVAL_STATUS"/>
+    </property>
   </class>
 </hibernate-mapping>
