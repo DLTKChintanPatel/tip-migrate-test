@@ -1,4 +1,4 @@
-// LINT_TAG B6FAA435629C04976FBAB7C6DF7ED23A79C1FBD5E1CEA7316734626B78D8CB8C
+// LINT_TAG DE5BA63B26B471DBFEE7B7251277F6EF0593AA12B3451CAA0443D588B2617F5C
 'use strict';
 import $log from 'hlog';
 import IpInspectController from '../ipInspect.controller';
@@ -370,6 +370,7 @@ class IpInspectInspectController extends IpInspectController {
                         e.row.data.serialNumber = args.value;
                         self.setHasChanged();
                         self.domain.setFlagChange( true );
+                        self.checkPieceSerialCombo(e.row.data);
                     }
 
                     if ( e.dataField == "piece" ) {
@@ -377,6 +378,7 @@ class IpInspectInspectController extends IpInspectController {
                         e.row.data.piece = args.value;
                         self.setHasChanged();
                         self.domain.setFlagChange( true );
+                        self.checkPieceSerialCombo(e.row.data);
                     }
 
                     if ( e.dataField == "measure" ) {
@@ -495,6 +497,18 @@ class IpInspectInspectController extends IpInspectController {
             e.component.selectRowsByIndexes( e.rowIndex );
         };
         return gridConfig;
+    }
+
+    checkPieceSerialCombo(rowData){
+        if(this.inspectionData.ipRec.isSerialized === "T") {
+            for(var i=0; i < this.ipInspectInspectionGridData.length; i++) {
+                if(this.ipInspectInspectionGridData[i].piece == rowData.piece && this.ipInspectInspectionGridData[i].critCode == rowData.critCode && this.ipInspectInspectionGridData[i].serialNumber == rowData.serialNumber && this.ipInspectInspectionGridData[i].serialNumber != "" && this.selectedRowIndex != i){
+                    this.ipInspectInspectionGridData[i].serialNumber = "";
+                    this.ipInspectInspectMessage = this.vari[0].DUPLICATE_SN_PIECE_COMBO;
+                    angular.element( '#ipInspectInspectWarn' ).modal( 'show' );
+                }
+            }
+        }         
     }
 
     skillValidationDone(validation, overrideComments, attachmentGrp, whoApproved){
