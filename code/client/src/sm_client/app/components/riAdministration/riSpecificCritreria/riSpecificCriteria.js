@@ -1,4 +1,4 @@
-// LINT_TAG 219C7FEB228550B4F4F9A60011148D49D901E958B697B8A3C53182F789906BC7
+// LINT_TAG B85E3E07F7A2F96744C2808BE658E91AAD315F9E60D85B03389922BDE54DE60D
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -11,7 +11,7 @@ import * as dx from 'DevExpress';
 // import riSpecificCriteriaService from './riSpecificCriteria.svc';
 import riSpecificCriteriaQuery from './riSpecificCriteriaQuery/riSpecificCriteriaQuery';
 import riSpecificCriteriaDetails from './riSpecificCriteriaDetails/riSpecificCriteriaDetails';
-//import riSpecificCriteriaReview from './riSpecificCriteriaReview/riSpecificCriteriaReview';
+import riSpecificCriteriaReview from './riSpecificCriteriaReview/riSpecificCriteriaReview';
 import riSpecificCriteriaList from './riSpecificCriteriaList/riSpecificCriteriaList';
 import riSpecificCriteriaUsage from './riSpecificCriteriaUsage/riSpecificCriteriaUsage';
 import riSpecificCriteriaDomain from './riSpecificCriteria.domain';
@@ -28,7 +28,7 @@ let riSpecificCriteria = angular.module('app.rispecificcriteria', [
     'partnumberfindform','customerfindform', 'skilllevelfindform',
     riSpecificCriteriaQuery.name,
     riSpecificCriteriaDetails.name,
-//    riSpecificCriteriaReview.name,
+    riSpecificCriteriaReview.name,
     riSpecificCriteriaList.name,
     riSpecificCriteriaUsage.name,
     supplierCodeFindForm.name

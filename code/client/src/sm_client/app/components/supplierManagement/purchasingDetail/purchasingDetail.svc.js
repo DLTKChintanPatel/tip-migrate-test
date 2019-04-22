@@ -1,4 +1,4 @@
-// LINT_TAG 7E2FC5E8911FFACA44449D1F1A5846EE8497B94158166743E1AD25E87FD6281A
+// LINT_TAG BEAD6DB9B065B2AAC7B83A4E5DEA669366DFE76E15B8554957CFC025627141BE
 'use strict';
 import $log from 'hlog';
 
@@ -205,35 +205,15 @@ class PurchasingDetailService {
 
                 if (this.currentPOLine.purchaseNotesMtsn && this.currentPOLine.purchaseNotesMtsn != 0) {
                     promises.push(this.getSpecificRemarks(this.currentPOLine.purchaseNotesMtsn).then(dataRemarks => {
-                        if (message) {
-                            if (message.indexOf("exception") >= 0) {
-                                this.warningMessage = message;
-                            } else {
-                                this.warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
-                            }
-                            angular.element('#warningMess').modal('show');
-                        } else {   
-                            $log.info('current purchase notes data', dataRemarks);
-                            
-                            this.currentPOLine.poLineNotes = dataRemarks.text;
-                            this.origPoLineNotes = dataRemarks.text;
-                        }
+                        $log.info('current purchase notes data', dataRemarks);
+                        this.currentPOLine.poLineNotes = dataRemarks.text;
+                        this.origPoLineNotes = dataRemarks.text;
                     }));
                 }
                 if (this.currentPOLine.purchaseHeaderNotesMtsn && this.currentPOLine.purchaseHeaderNotesMtsn != 0){
                     promises.push(this.getSpecificRemarks(this.currentPOLine.purchaseHeaderNotesMtsn).then(dataRemarks => {
-                        if (message) {
-                            if (message.indexOf("exception") >= 0) {
-                                this.warningMessage = message;
-                            } else {
-                                this.warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
-                            }
-                            angular.element('#warningMess').modal('show');
-                        } else {   
-                            $log.info('current purchase header notes data', dataRemarks);
-                            
-                            this.currentPOLine.poHeaderNotes = dataRemarks.text
-                        }
+                        $log.info('current purchase header notes data', dataRemarks);
+                        this.currentPOLine.poHeaderNotes = dataRemarks.text
                     }));
                 }
                 this.currentPOLine.isAttachmentRevised = 'F';
