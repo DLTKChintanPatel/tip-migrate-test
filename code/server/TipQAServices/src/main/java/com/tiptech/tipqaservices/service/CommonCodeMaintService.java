@@ -1,4 +1,4 @@
-// LINT_TAG 483C29F206E83F5F36D416F3A257B0B3EE7806D791404BD53762968CDC884164
+// LINT_TAG F9DBB4310434D7BE2FAFA4C07338EC9541BFE77980216A03F36A78859D15C383
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -5016,6 +5016,7 @@ public class CommonCodeMaintService {
                     parentTables.put("G_CUSTOMER", "G_CUSTOMER_PK");
                     parentTables.put("G_DEPARTMENT_TO_APROVALS", "G_DEPARTMENT_TO_APROVALS");
                     parentTables.put("G_HOST_TRANS", "G_HOST_TRANS_PK");
+                    parentTables.put("G_ITEM_MASTER", "G_ITEM_MASTER_PK");
                     parentTables.put("G_MANUFACTURER", "G_MANUFACTURER_PK");
                     parentTables.put("G_SAMPLE_LETTERS", "G_SAMPLE_LETTERS_PK");
                     parentTables.put("G_SAMPLE_LEVELS", "G_SAMPLE_LEVELS_PK");
@@ -5030,6 +5031,7 @@ public class CommonCodeMaintService {
                     parentTables.put("RI_RESULT", "RI_RESULT_PK");
                     parentTables.put("SN_SETUP", "SN_SETUP_PK");
                     parentTables.put("SR_VENDOR_LETTER", "SR_VENDOR_LETTER_PK");
+                    parentTables.put("TCM_INVENTORY", "TCM_INVENTORY_PK");
         
                     //create a map of the child tables and fields
                     logger.debug( "Mapping child tables. " );
@@ -5043,6 +5045,7 @@ public class CommonCodeMaintService {
                     childTables.put("G_DM_CUSTOMER_REL", "DM_DOCUMENT_PK", "DM_DOCUMENT_PK");
                     childTables.put("G_DM_CUSTOMER_REL", "G_CUSTOMER_PK", "G_CUSTOMER_PK");
                     childTables.put("G_HOST_TRANS_DISP", "G_HOST_TRANS_PK", "G_HOST_TRANS_PK");
+                    childTables.put("G_ITEM_MASTER_EXT", "G_ITEM_MASTER_PK", "G_ITEM_MASTER_PK");
                     childTables.put("G_MANUFACTURER_EXT", "G_MANUFACTURER_PK", "G_MANUFACTURER_PK");
                     childTables.put("G_SAMPLE_LETTERS_EXT", "G_SAMPLE_LETTERS_PK", "G_SAMPLE_LETTERS_PK");
                     childTables.put("G_SAMPLE_LEVELS_EXT", "G_SAMPLE_LEVELS_PK", "G_SAMPLE_LEVELS_PK");
@@ -5057,20 +5060,40 @@ public class CommonCodeMaintService {
                     childTables.put("RI_SAMP_LEVEL_HIST", "RI_MASTER_PK", "RI_MASTER_PK");
                     childTables.put("SN_SETUP_EXT", "SN_SETUP_PK", "SN_SETUP_PK");
                     childTables.put("SR_VENDOR_LETTER_QM", "SR_VENDOR_LETTER_PK", "SR_VENDOR_LETTER_PK");
+                    childTables.put("TCM_INVENTORY_HIST", "TCM_INVENTORY_PK", "TCM_INVENTORY_PK");
 
                     Map<String, String> sequenceOnlyTables = new HashMap<String, String>();
                     logger.debug( "Mapping sequence only tables. " );
+                    sequenceOnlyTables.put("AM_CUSTOM_DATA", "AM_CUSTOM_DATA_SEQ");
                     sequenceOnlyTables.put("CA_CUSTOM_DATA", "CA_CUSTOM_DATA_SEQ");
                     sequenceOnlyTables.put("CH_CUSTOM_DATA", "CH_CUSTOM_DATA_SEQ");
+                    sequenceOnlyTables.put("DM_CUSTOM_DATA", "DM_CUSTOM_DATA_SEQ");
                     sequenceOnlyTables.put("G_DASHBOARD_USER_WEB", "G_DASHBOARD_USER_WEB_SEQ");
                     sequenceOnlyTables.put("G_NOTIFICATION", "G_NOTIFICATION_SEQ");
                     sequenceOnlyTables.put("G_TRANSACT_LOG", "G_TRANSACT_LOG_SEQ");
+                    sequenceOnlyTables.put("GT_CUSTOM_DATA", "GT_CUSTOM_DATA_SEQ");
+                    sequenceOnlyTables.put("IM_MATERIAL_ALLOCATION", "IM_MATERIAL_ALLOCATION_SEQ");
+                    sequenceOnlyTables.put("IP_CUSTOM_DATA", "IP_CUSTOM_DATA_SEQ");
                     sequenceOnlyTables.put("NC_CUSTOM_DATA", "NC_CUSTOM_DATA_SEQ");
+                    sequenceOnlyTables.put("RI_CUSTOM_DATA", "RI_CUSTOM_DATA_SEQ");
                     sequenceOnlyTables.put("SN_CUSTOM_DATA", "SN_CUSTOM_DATA_SEQ");
                     sequenceOnlyTables.put("SPC_CRITERIA_EXT", "SPC_CRITERIA_EXT_SEQ"); 
                     sequenceOnlyTables.put("SPC_CRITERIA_EXT_HIST", "SPC_CRITERIA_EXT_HIST_SEQ"); 
                     sequenceOnlyTables.put("SPC_WECO_RESULT", "SPC_WECO_RESULT_SEQ");
-                    sequenceOnlyTables.put("SPC_WECO_SETUP", "SPC_WECO_SETUP_SEQ");        
+                    sequenceOnlyTables.put("SPC_WECO_SETUP", "SPC_WECO_SETUP_SEQ");
+                    sequenceOnlyTables.put("TCM_ALLOC_STAT", "TCM_ALLOC_STAT_SEQ");
+                    sequenceOnlyTables.put("TCM_CRIT_ATTACH", "TCM_CRIT_ATTACH_SEQ");
+                    sequenceOnlyTables.put("TCM_GRP_TO_ATTACH", "TCM_GRP_TO_ATTACH_SEQ");
+                    sequenceOnlyTables.put("TCM_INV_STAT", "TCM_INV_STAT_SEQ");
+                    sequenceOnlyTables.put("TCM_INVENTORY", "TCM_INVENTORY_SEQ");
+                    sequenceOnlyTables.put("TCM_INVENTORY_HIST", "TCM_INVENTORY_HIST_SEQ");
+                    sequenceOnlyTables.put("TCM_INVENTORY_REQUALIFICATION", "TCM_INV_REQUALIFICATION_SEQ");
+                    sequenceOnlyTables.put("TCM_MEMO_TEXT", "TCM_MEMO_TEXT_SEQ");
+                    sequenceOnlyTables.put("TCM_MEMO_HIST", "TCM_MEMO_HIST_SEQ");
+                    sequenceOnlyTables.put("TCM_PWADMIN", "TCM_PWADMIN_SEQ");
+                    sequenceOnlyTables.put("TCM_SETUP", "TCM_SETUP_SEQ");
+                    sequenceOnlyTables.put("TCM_TRANSACTION", "TCM_TRANSACTION_SEQ");
+                    sequenceOnlyTables.put("TCM_WO_RELATION", "TCM_WO_RELATION_SEQ");
 
                     MultiKeyMap oldNewDataMap = new MultiKeyMap();
 
