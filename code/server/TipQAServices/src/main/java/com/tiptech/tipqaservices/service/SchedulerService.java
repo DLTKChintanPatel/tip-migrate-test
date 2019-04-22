@@ -1,9 +1,4 @@
- // LINT_TAG 7681238115C73506CED739FB5BAB3273800458983AEE13A53397BCDB139F92D8
-/*
- * To change this license header, choose License Headers in Project Properties.
- * To change this template file, choose Tools | Templates
- * and open the template in the editor.
- */
+// LINT_TAG 3B7F5CA64023B1AD1D61CC499E00F821BC3802B583FB5678C7936C5B916FD8AE
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.core.JsonProcessingException;
@@ -28,6 +23,7 @@ import static java.util.Objects.isNull;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.context.ApplicationContext;
 import org.springframework.context.annotation.Scope;
 import org.springframework.scheduling.annotation.EnableScheduling;
@@ -63,6 +59,7 @@ public class SchedulerService {
     @Autowired
     GDashboardUserWebDAO gDashboardUserWebDAO;
 
+    @Qualifier(value = "SpringScheduler")
     @Autowired
     ThreadPoolTaskScheduler taskScheduler;
 
@@ -88,7 +85,7 @@ public class SchedulerService {
     }
 
 //    @PostConstruct
-    public void scheduleOverdueJobs() {
+private void scheduleOverdueJobs() {
         List<GDashboardConfigWeb> jobs = gDashboardConfigWebDAO.getScheduledJobs();
 
         LOGGER.info (jobs.size() + " jobs found ===================================");
@@ -264,7 +261,7 @@ public class SchedulerService {
         return query.toString();
     }
 
-    public long calculateDelay(GDashboardConfigWeb request) {
+    private long calculateDelay(GDashboardConfigWeb request) {
         long delay = 0;
         if (!isNull(request.getScheduleType())) {
             switch (request.getScheduleType()) {
