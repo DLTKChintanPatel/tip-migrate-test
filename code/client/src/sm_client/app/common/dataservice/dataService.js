@@ -4762,6 +4762,22 @@ class DataService {
         return this.doPut('gd/deleteGdProgramToLogin', params);
     }
 
+    getContractProjectList(params) {
+        return this.doPut('gd/getContractProjectList', params);
+    }
+    
+    getGdProjectToLoginList(params) {
+        return this.doPut('gd/getGdProjectToLoginList', params);
+    }
+
+    saveUpdateGdProjectToLogin(params) {
+        return this.doPut('gd/saveUpdateGdProjectToLogin', params);
+    }
+
+    deleteGdProjectToLogin(params) {
+        return this.doPut('gd/deleteGdProjectToLogin', params);
+    }
+
     saveUpdateProcessCode(params) {
         return this.doPut('cm/updateSaveProcessCode', params);
     }

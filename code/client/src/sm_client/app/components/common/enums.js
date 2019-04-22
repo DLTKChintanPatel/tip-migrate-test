@@ -364,6 +364,10 @@ class Enums {
         this.APPROVAL_GROUP_RELATION_GRID_CONTAINER = "approvalGroupRelationGridContainer";
         this.APPROVAL_GROUP_RELATION_GRID_GENERIC_NAME = "approvalGroupRelationGridGenericName"; 
         
+        //PROJECT_TO_PLAN_APPROVAL
+        this.PROJECT_TO_PLAN_APPROVAL_GRID_CONTAINER = "projectToPlanApprovalGridContainer";
+        this.PROJECT_TO_PLAN_APPROVAL_GRID_GENERIC_NAME = "projectToPlanApprovalGridGenericName";
+        
         //Operation to Common Relation
         this.OPERATION_TO_COMMON_LIST_GRID_CONTAINER = "operationToCommonListGridContainer";
         this.OPERATION_TO_COMMON_LIST_GENERIC_NAME = "operationToCommonList";
