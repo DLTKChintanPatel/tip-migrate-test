@@ -36,20 +36,27 @@ class PlanningApprovalTypeController extends ComponentController {
     
     //navigation
     prevRecord() {
-        if (this.domain.originalApprovalTypeGridData && this.domain.originalApprovalTypeGridData.length > 1 && currentRecordIndex > 0) {
+        if (this.domain.originalApprovalTypeGridData && this.domain.originalApprovalTypeGridData.length > 1) {
             let currentRecordIndex = this.domain.originalApprovalTypeGridData.indexOf(this.domain.currentSelectedApprovalTypeRecord);
-            currentRecordIndex--;
-            this.domain.currentApprovalTypeRecordIndex = currentRecordIndex;
-            this.setRecord();
+            if(currentRecordIndex>0)
+            {
+                currentRecordIndex--;
+                this.domain.currentApprovalTypeRecordIndex = currentRecordIndex;
+                this.setRecord();
+            }
+            
         }
     }
 
     nextRecord() {
-        if (this.domain.originalApprovalTypeGridData && this.domain.originalApprovalTypeGridData.length > 1 && currentRecordIndex < this.domain.originalApprovalTypeGridData.length - 1) {
+        if (this.domain.originalApprovalTypeGridData && this.domain.originalApprovalTypeGridData.length > 1) {
             let currentRecordIndex = this.domain.originalApprovalTypeGridData.indexOf(this.domain.currentSelectedApprovalTypeRecord);
-            currentRecordIndex++;
-            this.domain.currentApprovalTypeRecordIndex = currentRecordIndex;
-            this.setRecord();
+            if(currentRecordIndex < this.domain.originalApprovalTypeGridData.length - 1)
+            {
+                currentRecordIndex++;
+                this.domain.currentApprovalTypeRecordIndex = currentRecordIndex;
+                this.setRecord();
+            }
         }
     }
 
