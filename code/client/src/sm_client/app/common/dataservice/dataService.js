@@ -1829,6 +1829,14 @@ class DataService {
         return this.doPut('cm/updateSavePartCriticality', params);
     }
 
+    saveOrUpdatePlanningType(params) {
+        return this.doPut('gd/saveOrUpdateGPlanningType', params);
+    }
+
+    listPlanningTypes(params) {
+        return this.doPut('gd/getGPlanningTypeList', params);
+    }
+
     //Corrective Action
     // TODO Remove
     getCAList(params) {

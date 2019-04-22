@@ -1032,6 +1032,10 @@ class Enums {
         //RI InventoryList
         this.RI_INVENTORY_LIST_GRID_CONTAINER = "riInventoryListGridContainer";
         this.INVALID_INVENTORY_LIST_GRID_CONTAINER = "invalidInventoryListGridContainer";
+
+        //PLANNING TYPE
+        this.PLANNING_TYPE_GRID_CONTAINER = "planningTypeGridContainer";
+        this.PLANNING_TYPE_GRID_GENERIC_NAME = "planningTypeGridGenericName";
     }
 }
 

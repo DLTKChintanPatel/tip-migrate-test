@@ -21,6 +21,7 @@ import mdProgramToPlanApprovalRelationModule from './General/programToPlanApprov
 import mdPlanningApprovalType from './General/planningApprovalType/planningApprovalType';
 import projectToPlanApprovalRelation from './General/projectToPlanApprovalRelation/projectToPlanApprovalRelation';
 
+import planningType from './General/planningType/planningType';
 import 'angular-ui-sortable';
 
 let masterData = angular.module('app.masterdata', [
@@ -34,7 +35,8 @@ let masterData = angular.module('app.masterdata', [
      mdManufacturingPlan.name,
      mdProgramToPlanApprovalRelationModule.name,
      mdPlanningApprovalType.name,
-     projectToPlanApprovalRelation.name
+     projectToPlanApprovalRelation.name,
+     planningType.name
 ])
     .config(($stateProvider, $urlRouterProvider)=>{
         $urlRouterProvider.otherwise('/');

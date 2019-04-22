@@ -3980,6 +3980,13 @@ class AppController extends ComponentController {
                                         "url": "app.codemaintenance.workordertype.workordertypequery",
                                         "accessType": this.userData.menuAccessMap.NCfrmGWorkOrderType188 ? this.userData.menuAccessMap.NCfrmGWorkOrderType188.accessType : "N"
                                     },
+                                    {
+                                        //TODO: Add proper menu item access key
+                                        "isVisible": true,
+                                        "name": lang.PLANNING_TYPE,
+                                        "url": "app.masterdata.planningtype.planningtypequery",
+                                        "accessType": this.userData.menuAccessMap.MDfrmPartCriticalityCode953 ? this.userData.menuAccessMap.MDfrmPartCriticalityCode953.accessType : "N"
+                                    }
                                 ]
                             }
                         ]
