@@ -623,5 +623,6 @@
         <mapping resource="com/tiptech/tipqadatamodel/domain/RiRecordExt.hbm.xml"/>
         <mapping resource="com/tiptech/tipqadatamodel/domain/RiTransactExt.hbm.xml"/>
         <mapping resource="com/tiptech/tipqadatamodel/domain/GManufacturingPlan.hbm.xml"/>
+        <mapping resource="com/tiptech/tipqadatamodel/domain/GManufacturingChangeRecord.hbm.xml"/>
     </session-factory>
 </hibernate-configuration>
