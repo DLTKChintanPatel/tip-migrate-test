@@ -56,6 +56,5 @@
         <property name="whoModified" type="string">
             <column length="8" name="WHO_MODIFIED"/>
         </property>
-        </property>
     </class>
 </hibernate-mapping>

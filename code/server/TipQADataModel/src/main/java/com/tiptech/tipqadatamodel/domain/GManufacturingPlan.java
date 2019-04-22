@@ -1,3 +1,4 @@
+// LINT_TAG F6B803EF8E8A23637200822BA38FD005E02999EE11EAE7960E41ACC5949251C0
 package com.tiptech.tipqadatamodel.domain;
 
 import com.fasterxml.jackson.annotation.JsonProperty;
@@ -62,6 +63,22 @@ public class GManufacturingPlan extends DomainBase{
         this.rStatus = rStatus;
     }
 
+    public void setChangeCommentsMtsn(long changeCommentsMtsn) {
+        this.changeCommentsMtsn = changeCommentsMtsn;
+    }
+
+    public void setChangeCommentsAttachmentGrp(long changeCommentsAttachmentGrp) {
+        this.changeCommentsAttachmentGrp = changeCommentsAttachmentGrp;
+    }
+
+    public void setPlanCommentsMtsn(long planCommentsMtsn) {
+        this.planCommentsMtsn = planCommentsMtsn;
+    }
+
+    public void setPlanCommentsAttachmentGrp(long planCommentsAttachmentGrp) {
+        this.planCommentsAttachmentGrp = planCommentsAttachmentGrp;
+    }
+
     public void setBusinessUnit(String businessUnit) {
         this.businessUnit = businessUnit;
     }
@@ -112,6 +129,22 @@ public class GManufacturingPlan extends DomainBase{
 
     public String getrStatus() {
         return rStatus;
+    }
+
+    public long getChangeCommentsMtsn() {
+        return changeCommentsMtsn;
+    }
+
+    public long getChangeCommentsAttachmentGrp() {
+        return changeCommentsAttachmentGrp;
+    }
+
+    public long getPlanCommentsMtsn() {
+        return planCommentsMtsn;
+    }
+
+    public long getPlanCommentsAttachmentGrp() {
+        return planCommentsAttachmentGrp;
     }
 
     public String getBusinessUnit() {
