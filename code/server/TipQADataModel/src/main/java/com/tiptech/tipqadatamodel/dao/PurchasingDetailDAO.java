@@ -1,4 +1,4 @@
-// LINT_TAG 8403958C7C643A55548709F31667DB5AE9BF05B877496D5E7A07BF2E3CA07EEC
+// LINT_TAG 2AEFC4DE5259AE61B64EC1865C228C825484038B4EDADDF8B98E673C92D9D052
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -571,19 +571,19 @@ public class PurchasingDetailDAO extends BaseDAO {
             tx.setTimeout(10000);
             
             StringBuilder sql = new StringBuilder(2048);
-            sql.append("select RC.BUSINESS_UNIT, RC.CLAUSE_CODE, RC.ORIG_BUSINESS_UNIT, ");
-            sql.append("GC.CLAUSE_DESC, GC.CLAUSE_MTSN, GC.ATTACHMENT_GRP, RC.RI_PO_LINE_ITEM_CLAUSE_PK ");
-            sql.append("from RI_PO_LINE_ITEM_CLAUSE RC, G_CLAUSE_CODE GC ");
-            sql.append("where RC.CLAUSE_CODE = :CLAUSE ");
-            sql.append("and RC.CLAUSE_CODE = GC.CLAUSE_CODE and GC.BUSINESS_UNIT IN (:businessUnit, :mbu) ");
-            sql.append("and RC.PO_NUMBER = :poNumber and RC.PO_LINE = :poLine ");
+            sql.append("select RC.RI_PO_LINE_ITEM_CLAUSE_PK ");
+            sql.append("from RI_PO_LINE_ITEM_CLAUSE RC ");
+            sql.append("where (RC.SHIPMENT_NUM = :shipmentNum OR RC.CLAUSE_CODE = :clause) ");
+            sql.append("and RC.PO_NUMBER = :poNumber ");
+            sql.append("and RC.PO_LINE = :poLine ");
             sql.append("and RC.BUSINESS_UNIT IN (:businessUnit, :mbu) ");
             sql.append("order by RC.CLAUSE_CODE");
             SQLQuery query = session.createSQLQuery(sql.toString());
             query.setParameter("businessUnit", businessUnit);
             query.setParameter("poNumber", poNum);
             query.setParameter("poLine", poLine);
-            query.setParameter("CLAUSE", clause);
+            query.setParameter("shipmentNum", shipmentNumber);
+            query.setParameter("clause", clause);
             query.setParameter("mbu", origBU);
 
             List<Object[]> dtos = query.list();
@@ -608,7 +608,7 @@ public class PurchasingDetailDAO extends BaseDAO {
 
             sql = new StringBuilder(2048);
             sql.append("select RC.BUSINESS_UNIT, RC.CLAUSE_CODE, RC.ORIG_BUSINESS_UNIT, ");
-            sql.append("GC.CLAUSE_DESC, GC.CLAUSE_MTSN, GC.ATTACHMENT_GRP, RC.RI_PO_LINE_ITEM_CLAUSE_PK ");
+            sql.append("GC.CLAUSE_DESC, GC.CLAUSE_MTSN, GC.ATTACHMENT_GRP, RC.RI_PO_LINE_ITEM_CLAUSE_PK, RC.SHIPMENT_NUM ");
             sql.append("from RI_PO_LINE_ITEM_CLAUSE RC, G_CLAUSE_CODE GC ");
             sql.append("where RC.CLAUSE_CODE = :CLAUSE ");
             sql.append("and RC.CLAUSE_CODE = GC.CLAUSE_CODE and GC.BUSINESS_UNIT IN (:businessUnit, :mbu) ");
