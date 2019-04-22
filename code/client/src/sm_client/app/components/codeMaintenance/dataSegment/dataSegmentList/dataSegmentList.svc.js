@@ -1,4 +1,4 @@
-// LINT_TAG EF526C3FA2CE5278E52A671DEF533AC6DFF7FB66FDBA8758292C8803FDE1FFB0
+// LINT_TAG F9E91B29CD934B1711BFDB79D264E24D8F122392A57B26646AAA50B58F5D2920
 'use strict';
 
 class dataSegmentListService {
@@ -76,6 +76,8 @@ class dataSegmentListService {
                 dataField: 'appliesToSN',
                 caption: lang.APPLIES_TO_SN,
                 dataType: 'boolean',
+                allowEditing: false,
+                cssClass:     'readonly',
                 calculateCellValue: function (data) {
                     let cellvalue = (data.appliesToSN == 'T' || data.appliesToSN == true)? true: false;
                     return cellvalue;

@@ -1,4 +1,4 @@
-// LINT_TAG 138F9B8493738F43BF07B2C509D761820BAE6EBC8A6F14A9A3315803A0A90D00
+// LINT_TAG 5BEEBB832DE402C7061B0F0E944D8E9E307D13B7B510B49452E021CAA6FF685E
 'use strict';
 import $log from 'hlog';
 //import MDWorkOrderController from '../mdWorkOrder.controller';
@@ -11,6 +11,7 @@ import { openContractFindForm } from '../../../common/contractFindForm/contractF
 import { openProductGroupFindForm } from '../../../common/productGroupFindForm/productGroupFindForm.controller';
 import { openProductSubGroupFindForm } from '../../../common/productSubGroupFindForm/productSubGroupFindForm.controller';
 import { openCustomerFindForm } from '../../../common/customerFindForm/customerFindForm.controller';
+import { openLoginIdFindForm } from '../../../common/loginIdFindForm/loginIdFindForm.controller';
 import GridController from '../../../grid/grid.controller';
 import { getGridInstance, getToolBarConfig, initGridStateStoring, activatePivotGrid, updatePivotGridConfig } from '../../../grid/grid.controller';
 
@@ -248,7 +249,7 @@ class WorkOrderController extends MasterDataController {
 
     checkViewOnlyState() {
         this.viewOnlyState = false;
-        if (!this.domain.active) {
+        if (!this.domain.active && !this.domain.newRecord) {
             this.viewOnlyState = true;
         }
     }
@@ -311,7 +312,7 @@ class WorkOrderController extends MasterDataController {
             this.openRouteCode();
             this.useRoutingTemp = false;
         }else if(this.useWORouting){
-            this.queryWorkOrderRouting();
+            this.queryWorkOrderTemplateUsed();
             this.useWORouting = false;
         }
     }
@@ -581,6 +582,10 @@ class WorkOrderController extends MasterDataController {
                     }else if(completeWorkOrder && this.woCanClose != "N"){
                         this.workOrderData.workOrderStatus = "CLS";
                         this.saveRecord();
+                    }
+                    else if(!completeWorkOrder && this.woCanClose == "Y"){
+                        this.warningMessage = this.vari[0].WORK_ORDER_CAN_BE_CLOSED;
+                        angular.element('#warningMessWorkOrder').modal('show');
                     }
                 }
             });
