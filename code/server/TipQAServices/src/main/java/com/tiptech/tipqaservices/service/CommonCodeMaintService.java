@@ -1,4 +1,4 @@
-// LINT_TAG EC534F3D0EEE41F4A05775B9A1816368A2A01219BB0F5D0E57C4163BC781275B
+// LINT_TAG F9DBB4310434D7BE2FAFA4C07338EC9541BFE77980216A03F36A78859D15C383
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -5064,13 +5064,18 @@ public class CommonCodeMaintService {
 
                     Map<String, String> sequenceOnlyTables = new HashMap<String, String>();
                     logger.debug( "Mapping sequence only tables. " );
+                    sequenceOnlyTables.put("AM_CUSTOM_DATA", "AM_CUSTOM_DATA_SEQ");
                     sequenceOnlyTables.put("CA_CUSTOM_DATA", "CA_CUSTOM_DATA_SEQ");
                     sequenceOnlyTables.put("CH_CUSTOM_DATA", "CH_CUSTOM_DATA_SEQ");
+                    sequenceOnlyTables.put("DM_CUSTOM_DATA", "DM_CUSTOM_DATA_SEQ");
                     sequenceOnlyTables.put("G_DASHBOARD_USER_WEB", "G_DASHBOARD_USER_WEB_SEQ");
                     sequenceOnlyTables.put("G_NOTIFICATION", "G_NOTIFICATION_SEQ");
                     sequenceOnlyTables.put("G_TRANSACT_LOG", "G_TRANSACT_LOG_SEQ");
+                    sequenceOnlyTables.put("GT_CUSTOM_DATA", "GT_CUSTOM_DATA_SEQ");
                     sequenceOnlyTables.put("IM_MATERIAL_ALLOCATION", "IM_MATERIAL_ALLOCATION_SEQ");
+                    sequenceOnlyTables.put("IP_CUSTOM_DATA", "IP_CUSTOM_DATA_SEQ");
                     sequenceOnlyTables.put("NC_CUSTOM_DATA", "NC_CUSTOM_DATA_SEQ");
+                    sequenceOnlyTables.put("RI_CUSTOM_DATA", "RI_CUSTOM_DATA_SEQ");
                     sequenceOnlyTables.put("SN_CUSTOM_DATA", "SN_CUSTOM_DATA_SEQ");
                     sequenceOnlyTables.put("SPC_CRITERIA_EXT", "SPC_CRITERIA_EXT_SEQ"); 
                     sequenceOnlyTables.put("SPC_CRITERIA_EXT_HIST", "SPC_CRITERIA_EXT_HIST_SEQ"); 
