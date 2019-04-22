@@ -1,4 +1,4 @@
-// LINT_TAG 66C13352012E3B14BC2D7E2FAE50CD4672F13F07F08D3BE31B3136A5790E55F3
+// LINT_TAG 2339AB38D507AAFC935FC43C9080B0B91B0B0AF8A1EF01EC8A4D2D2A3B8AAB60
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -174,8 +174,6 @@ public class SnProcDAO extends BaseDAO {
         }
         snTransCurr.setDateModified( dateUtils.getCurrentDBDate() );
         snTransCurr.setOpdatetime( snTransCurr.getDateModified() );
-
-        return;
     }
     
     public SnTransCurr saveSnTransCurr ( SnTransCurr snTransCurr, Session session, String user ) throws Exception {
@@ -832,7 +830,7 @@ public class SnProcDAO extends BaseDAO {
         GSerialAssign gSerialAssign = new GSerialAssign();
         // handle NotNull fields
         BeanUtils.copyProperties( serialAssignDTO, gSerialAssign, PropertyHelper.getNullPropertyNames( serialAssignDTO ) );
-        gSerialAssign.setRevision( isNull( serialAssignDTO.getRevision() ) ? 1 : serialAssignDTO.getRevision() );
+        gSerialAssign.setRevision( (serialAssignDTO != null && serialAssignDTO.getRevision() != null ) ? serialAssignDTO.getRevision() : 1L );
         gSerialAssign.setLabelPrinted( isNull( serialAssignDTO.getLabelPrinted() ) ? "F" : serialAssignDTO.getLabelPrinted() );
         gSerialAssign.setCustSnMtsn( isNull( serialAssignDTO.getCustSnMtsn() ) ? 0 : serialAssignDTO.getCustSnMtsn() );
         gSerialAssign.setIsCustSnTextRevised( isNull( serialAssignDTO.getIsCustSnTextRevised() ) ? "F" : serialAssignDTO.getIsCustSnTextRevised() );
@@ -1061,7 +1059,7 @@ public class SnProcDAO extends BaseDAO {
             tx = session.beginTransaction();
             tx.setTimeout( 1000 );
 
-            result = transactionsExistForWo( snSetup, businessUnit, workOrder, partNumber, request );
+            result = transactionsExistForWo(businessUnit, workOrder, partNumber, request );
             if ( result.getMessageType() == EnumTypes.MESSAGE_TYPE.ERROR ) {
                 return result;
             }
@@ -1105,7 +1103,7 @@ public class SnProcDAO extends BaseDAO {
         return ( ipResults.isEmpty() );
     }
 
-    private BaseDTO transactionsExistForWo ( SnSetup snSetup, String businessUnit, String workOrder, String partNumber, List<GSerialAssignDTO> request ) throws Exception {
+    private BaseDTO transactionsExistForWo (String businessUnit, String workOrder, String partNumber, List<GSerialAssignDTO> request ) throws Exception {
         BaseDTO response = new BaseDTO();
         response.setMessageType( EnumTypes.MESSAGE_TYPE.INFO );
 
@@ -1159,16 +1157,17 @@ public class SnProcDAO extends BaseDAO {
             result = checkTableForTrans( sql.toString(), businessUnit, workOrder, partNumber );
         }
 
-        if ( result ) {
-            sql.setLength( 0 );
-
-            sql.append( "SELECT SERIALNUM FROM SN_TRANS_HIST " );
-            sql.append( " WHERE (SERIALNUM in (" ).append( serialStr ).append( "))" );
-            sql.append( " and (BUSINESS_UNIT = :businessUnit) and (R_STATUS = 'A')" );
-            sql.append( " and (PART_NUMBER = :partNumber) and (WORK_ORDER = :workOrder)" );
-            sql.append( " and (operation not in ('" ).append( snSetup.getDfltLabelOpCode() ).append( "','" ).append( snSetup.getDfltReAsgnOpcde() ).append( "','" ).append( snSetup.getDfltUnAsgnOpcde() ).append( "'))" );
-            result = checkTableForTrans( sql.toString(), businessUnit, workOrder, partNumber );
-        }
+//        DDD 4/16/2019: Commented following code as per MK we should not be checking into SN_TRANS_HIST. Also this was reported as failure
+//        if ( result ) {
+//            sql.setLength( 0 );
+//
+//            sql.append( "SELECT SERIALNUM FROM SN_TRANS_HIST " );
+//            sql.append( " WHERE (SERIALNUM in (" ).append( serialStr ).append( "))" );
+//            sql.append( " and (BUSINESS_UNIT = :businessUnit) and (R_STATUS = 'A')" );
+//            sql.append( " and (PART_NUMBER = :partNumber) and (WORK_ORDER = :workOrder)" );
+//            sql.append( " and (operation not in ('" ).append( snSetup.getDfltLabelOpCode() ).append( "','" ).append( snSetup.getDfltReAsgnOpcde() ).append( "','" ).append( snSetup.getDfltUnAsgnOpcde() ).append( "'))" );
+//            result = checkTableForTrans( sql.toString(), businessUnit, workOrder, partNumber );
+//        }
 
         if ( !result ) {
             response.setMessageType( EnumTypes.MESSAGE_TYPE.ERROR );

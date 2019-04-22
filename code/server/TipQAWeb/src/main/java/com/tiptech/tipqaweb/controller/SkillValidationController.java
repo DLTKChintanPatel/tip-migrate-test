@@ -1,4 +1,4 @@
-// LINT_TAG A3F5731A79F80F1E0529F744002819E01F9C1BDBD61B00A4C4D0D499D4D3D4CD
+// LINT_TAG 3BE483DF27B619EFE649BFA5D49F2E3F929D2ACB1B1B19A5FF2750329C9A2435
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -6,8 +6,10 @@
  */
 package com.tiptech.tipqaweb.controller;
 
+import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import com.tiptech.tipqadatamodel.dto.SkillLevelValidationRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SkillLevelValidationResponseDTO;
+import com.tiptech.tipqaservices.dto.SkillLevelOverrideDTO;
 import com.tiptech.tipqaservices.service.SkillValidationService;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -39,6 +41,22 @@ public class SkillValidationController {
             }
         } catch (Throwable th) {
             response = new SkillLevelValidationResponseDTO();
+            logger.error(th.getMessage(), th);
+            response.setMessage(th.getMessage());
+        }
+        return response;
+    }
+    
+    
+    @RequestMapping(value = "/saveSkillOverride", method = RequestMethod.PUT)
+    public BaseDTO saveSkillOverride(@RequestBody SkillLevelOverrideDTO request) {
+        BaseDTO response = null;
+        try {
+            if (request.validate()) {
+                response = skillValidationService.saveSkillOverride(request);
+            }
+        } catch (Throwable th) {
+            response = new BaseDTO();
             logger.error(th.getMessage(), th);
             response.setMessage(th.getMessage());
         }
