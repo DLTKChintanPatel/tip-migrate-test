@@ -1,4 +1,4 @@
-// LINT_TAG 3EE2D707DBD6395EF88A6176229F0D3B1A040DC99C1421C02A6FF7FE0067AB71
+// LINT_TAG AFEFB1BA9275AA779DD0994485C2AFBD1BC6BBDE57A758B1FBA1394CFE2754CE
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
@@ -133,7 +133,7 @@ public class ManufacturingPlanService {
             response.setMessage("DUPLICATE_RECORD");
         } else {
             List<GPlanningType> gPlanningTypes = new ArrayList();
-            if(request.getGPlanningType().getIsDefault().equals("T")) {
+            if(request.getGPlanningType().getrStatus().equals("A") && request.getGPlanningType().getIsDefault().equals("T")) {
                 GPlanningType defaultPlanningType = gPlanningTypeDAO.getDefaultGPlanningType();
                 if(defaultPlanningType != null){
                     defaultPlanningType.setIsDefault("F");
