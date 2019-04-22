@@ -1365,7 +1365,7 @@ public class WorkOrderDAO extends BaseDAO {
             query.setParameter("routeType", req.getRouteType());
         }
         if(!StringHelper.isNullorEmpty(req.getSerialNmber())) {
-            query.setParameter("serialNmber", req.getSerialNmber());
+            query.setParameter("serialNumber", req.getSerialNmber());
         }
         //Execute query and get response:
         List<Object[]> queryResponseList = query.list();
