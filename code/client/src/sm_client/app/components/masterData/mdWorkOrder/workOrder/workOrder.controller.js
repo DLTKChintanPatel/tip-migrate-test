@@ -1,4 +1,4 @@
-// LINT_TAG 138F9B8493738F43BF07B2C509D761820BAE6EBC8A6F14A9A3315803A0A90D00
+// LINT_TAG 5BEEBB832DE402C7061B0F0E944D8E9E307D13B7B510B49452E021CAA6FF685E
 'use strict';
 import $log from 'hlog';
 //import MDWorkOrderController from '../mdWorkOrder.controller';
@@ -11,6 +11,7 @@ import { openContractFindForm } from '../../../common/contractFindForm/contractF
 import { openProductGroupFindForm } from '../../../common/productGroupFindForm/productGroupFindForm.controller';
 import { openProductSubGroupFindForm } from '../../../common/productSubGroupFindForm/productSubGroupFindForm.controller';
 import { openCustomerFindForm } from '../../../common/customerFindForm/customerFindForm.controller';
+import { openLoginIdFindForm } from '../../../common/loginIdFindForm/loginIdFindForm.controller';
 import GridController from '../../../grid/grid.controller';
 import { getGridInstance, getToolBarConfig, initGridStateStoring, activatePivotGrid, updatePivotGridConfig } from '../../../grid/grid.controller';
 

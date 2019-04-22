@@ -1,3 +1,4 @@
+// LINT_TAG 4D31DEA931824DC9F3A7B716AF51D9626BBC1BAB0F62D1722BFACEC1CB45F804
 'use strict';
 import $log from 'hlog';
 import SpecificCriteriaController from '../specificCriteria.controller';
@@ -39,16 +40,6 @@ class SpecificCriteriaReviewController extends SpecificCriteriaController {
         $scope.$on( 'LANGUAGE_READY', function () {
             self.vari = self.dataService.returnLanguage();
         } );
-        
-
-        $('#reviewApprovalComments').on("DOMSubtreeModified",function(){
-            console.log("DOMSubtreeModified: reviewApprovalComments")
-            if(!self.dataLoading){
-                self.critRecord.isReviewTextRevised = 'T';
-                self.critRecord.reviewText = $("#reviewApprovalComments").html();
-                self.dataChanged();
-            }
-        });
 
         $scope.$on('CRIT_RECORD_CHANGED_OR_SAVED_OR_CANCELED', function(event,arg){
             self.isDataModified = false
@@ -123,8 +114,11 @@ class SpecificCriteriaReviewController extends SpecificCriteriaController {
             this.dataChangedParentClass();
         }
     }
-
-
+    
+    reviewTextUpdated() {
+        this.critRecord.isReviewTextRevised = 'T';
+        this.dataChanged();
+    }
 
     loadReviewCommentMemoText(){
         var deferred = this.$q.defer();

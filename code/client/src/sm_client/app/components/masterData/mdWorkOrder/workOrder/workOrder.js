@@ -1,3 +1,4 @@
+// LINT_TAG 3962EDBFF7DB73400CB7A68159A291DB6F38084D8C2D8E6138F24E459A4D80F3
 'use strict';
 import angular from 'angular';
 import 'angular-ui-router';
@@ -8,13 +9,15 @@ import * as dx from 'DevExpress';
 import Grid from '../../../grid/grid';
 import workOrderComponent from './workOrder.component';
 import workOrderService from './workOrder.svc';
+import loginIdFindForm from '../../../common/loginIdFindForm/loginIdFindForm';
 
 let workOrder = angular.module('workOrder', [
     'ui.router',
     'dx',
     'ngSanitize',
     'app.common',
-    'grid'
+    'grid',
+    'loginidfindform'
 ])
     .config(($stateProvider, $urlRouterProvider)=>{
         $urlRouterProvider.otherwise('/');

@@ -17,7 +17,7 @@
             <div class="col-sm-12 col-md-4 col-lg-4 has-feedback">
                 <label for="mdWorkOrder">{{vm.vari[0].WORK_ORDER}}</label>
                 <input class="form-control   input-sm" ng-model="vm.dataObject.mdWorkOrder" capitalize="true">
-                <span ng-click="vm.queryWorkOrder()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)"
+                <span ng-click="vm.queryWorkOrder('mdWorkOrder')" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)"
                     class="form-control-feedback">
                     <i class="fa fa-ellipsis-v"></i>
                 </span>
@@ -188,7 +188,10 @@
             <div class="col-sm-12 col-md-4 col-lg-4 has-feedback">
                 <label for="mdWorkSupervisor">{{vm.vari[0].WORK_SUPERVISOR}}</label>
                 <input class="form-control input-sm" ng-model="vm.dataObject.mdWorkSupervisor">
-                <span ng-click="vm.drilldownSupervisor()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback glyphicon glyphicon-question-sign"></span>
+                <span ng-click="vm.drilldownSupervisor()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 76px)" class="form-control-feedback glyphicon glyphicon-question-sign"></span>
+                <span ng-click="vm.openLoginFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback">
+                    <i class="fa fa-ellipsis-v"></i>
+                </span>
             </div>
             <div class="col-sm-12 col-md-4 col-lg-4">
                 <label for="mdFracasIdentifier">{{vm.vari[0].FRACAS_IDENTIFIER}}</label>
@@ -273,7 +276,7 @@
                 <div class="col-sm-12 col-md-4 col-lg-4 has-feedback">
                     <label for="mdWOTemplateUsed">{{vm.vari[0].WORK_ORDER_TEMPLATE_USED}}</label>
                     <input class="form-control   input-sm" ng-model="vm.dataObject.mdWOTemplateUsed" capitalize="true">
-                    <span class="form-control-feedback" ng-click="vm.queryWorkOrder()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)">
+                    <span class="form-control-feedback" ng-click="vm.queryWorkOrder('mdWOTemplateUsed')" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)">
                         <i class="fa fa-ellipsis-v"></i>
                     </span>
                 </div>
@@ -352,3 +355,4 @@
 <tipcustomerfindform lang="vm.lang" pagescope="vm"></tipcustomerfindform>
 <tiproutecodefindform lang="vm.vari[0]" pagescope="vm"></tiproutecodefindform>
 <tipworkorderfindform lang="vm.vari[0]" pagescope="vm"></tipworkorderfindform>
+<tiploginidfindform lang="vm.vari[0]" pagescope="vm"></tiploginidfindform>

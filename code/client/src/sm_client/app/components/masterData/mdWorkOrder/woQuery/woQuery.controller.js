@@ -1,4 +1,4 @@
-// LINT_TAG 1134E268A276932F0286E697902EF528B0B12D71DA0C0C9F1A2CA69A741243C0
+// LINT_TAG AF47134C90EAB5D2F92B26AC214AE924778D00F089D83C647436199359103804
 'use strict';
 import $log from 'hlog';
 // import MDWorkOrderController from '../mdWorkOrder.controller';
@@ -13,6 +13,8 @@ import { openProductGroupFindForm } from '../../../common/productGroupFindForm/p
 import { openProductSubGroupFindForm } from '../../../common/productSubGroupFindForm/productSubGroupFindForm.controller';
 import { openCustomerFindForm } from '../../../common/customerFindForm/customerFindForm.controller';
 import { openRouteCodeFindForm } from '../../../common/routeCodeFindForm/routeCodeFindForm.controller';
+import { openLoginIdFindForm } from '../../../common/loginIdFindForm/loginIdFindForm.controller';
+
 class WOQueryController extends MasterDataController {
     constructor(woQueryService, dataService, $state, mdworkorderdomain, $stateParams, $q, $scope, $location, $timeout) {
         super('woQuery', dataService, mdworkorderdomain, woQueryService, $state, $stateParams, $q, $scope, $timeout, $location);
@@ -150,14 +152,15 @@ class WOQueryController extends MasterDataController {
         } );
     }
 
-    queryWorkOrder() {
+    queryWorkOrder(woFindField) {
+        this.woFindField = woFindField;
         angular.element('#WorkOrderFind').modal('show');
         openWorkOrderFindForm(this);
     }
 
     selectWorkOrderFind (data){
         angular.element( '#WorkOrderFind' ).modal( 'hide' );
-        this.dataObject.mdWorkOrder = data.workOrder;
+        this.dataObject[this.woFindField] = data.workOrder;
     }
 
     insertPartNumber() {
@@ -186,7 +189,7 @@ class WOQueryController extends MasterDataController {
         // findFormParams.programCode = this.dataObject.programCode;
 
         angular.element('#projectQuery').modal('show');
-        openProjectFindForm(this, findFormParams);
+        openProjectFindForm(this);
     }
 
     projectFindFormGridClickOK(rowData) {
@@ -201,7 +204,7 @@ class WOQueryController extends MasterDataController {
 
     productGroupFindFormGridClickOK(selectedRow) {
         angular.element('#productGroupQuery').modal('hide');
-        dataObject.mdProductGroup = selectedRow[0].productGroup;
+        this.dataObject.mdProductGroup = selectedRow[0].productGroup;
     }
 
     openProductSubGroupFindForm() {
@@ -233,6 +236,16 @@ class WOQueryController extends MasterDataController {
     routeCodeFindFormGridClickOK(routeCodeSelectedRow) {
         angular.element("#routeCodeQuery").modal("hide");
         this.dataObject.mdRoutingTemplateUsed = routeCodeSelectedRow.routeCode;
+    }
+
+    openLoginFindForm() {
+        angular.element('#loginIdQuery').modal('show');
+        openLoginIdFindForm(this, false);
+    }
+
+    loginIdFindFormGridClickOK(data) {
+        angular.element('#loginIdQuery').modal('hide');
+        this.dataObject.mdWorkSupervisor = data[0].loginId;
     }
 
     drilldownPlanner() {
