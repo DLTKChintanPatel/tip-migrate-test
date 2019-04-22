@@ -8265,7 +8265,7 @@ SKIP_LOT_PARAMETERS = Skip Lot Parameters
 ALLOW_AUTOMATIC_FROM_UPDATED_FROM_SKIP_LOT_TEMPLATE = Allow Automatic Updates From Skip Lot Template
 DATE_CODE_ENTRTY = Date Code Entry
 SKIP_CONTROL = Skip Control
-MARK_INSPECTION_TYPE_OF_FIRST_RECEIPT_ON_NEXT_RECEIPT = Mark Inspection Type of First Receipt on Next Door
+MARK_INSPECTION_TYPE_OF_FIRST_RECEIPT_ON_NEXT_RECEIPT = Mark Inspection Type of First Receipt on Next Receipt
 DISCONTINUE = Discontinue
 SKIP_LOT_HISTORY = Skip Lot History
 ACTIVE_RI_MASTER_EXIST =  A Duplicate Active RI Master record already exist in the database. Please re-enter.
@@ -9771,3 +9771,4 @@ GTSN = GTSN
 PLEASE_ENTER_NEW_ROUTE_CODE_BEFORE = Please enter New Route Code before continuing
 PLEASE_ENTER_NEW_ROUTE_NUMBER_BEFORE = Please enter greater then Zero New Route Code Number before continuingONLY_WAITING_INSP_PREVIEW_WARRING = Only Waiting inspections can be previewedCA_CATEGORY_CODE = CA Category Code
 COMMA_SEPARATED = Comma Separated 
+NO_FAILED_RESULTS_WITHOUT_CHILD_NCS_ARE_AVAILABLE_TO_GENERATE_NC_FROM = No failed Results without child NCs are available to Generate NC from
