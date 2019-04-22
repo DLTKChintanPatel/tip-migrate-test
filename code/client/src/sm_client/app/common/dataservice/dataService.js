@@ -7206,6 +7206,11 @@ class DataService {
         return this.doPut("label/getTcmBondingMaterialInfo", params);
     }
 
+    // MD save/update
+    saveOrUpdatemasterDataModule(params) {
+        return this.doPut("savemasterdatamoduledata", params);
+    }
+
     static factory($q, $http, restService) {
         // http://www.sitepoint.com/writing-angularjs-apps-using-es6/
         return new DataService($q, $http, restService);

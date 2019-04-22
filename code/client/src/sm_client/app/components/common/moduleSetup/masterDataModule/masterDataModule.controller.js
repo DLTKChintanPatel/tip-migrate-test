@@ -37,15 +37,19 @@ class masterDataModuleController {
     }
 
     performUpdate() {
-        this.accessControl.alwEditMfgPlan = this.accessControl.alwEditMfgPlan == true ? 'T' : 'F';
-        this.accessControl.alwPriorRlsPlan = this.accessControl.alwPriorRlsPlan == true ? 'T' : 'F';
-        this.accessControl.alwRmvHold = this.accessControl.alwRmvHold == true ? 'T' : 'F';
-        this.accessControl.alwAssocMfgPlan = this.accessControl.alwAssocMfgPlan == true ? 'T' : 'F';
-        this.accessControl.alwAddRequirement = this.accessControl.alwAddRequirement == true ? 'T' : 'F';
-        this.accessControl.allowApprovalOverride = this.accessControl.allowApprovalOverride == true ? 'T' : 'F';
+        let request = {};
+        request.alwEditMfgPlan = this.accessControl.alwEditMfgPlan == true ? 'T' : 'F';
+        request.alwPriorRlsPlan = this.accessControl.alwPriorRlsPlan == true ? 'T' : 'F';
+        request.alwRmvHold = this.accessControl.alwRmvHold == true ? 'T' : 'F';
+        request.alwAssocMfgPlan = this.accessControl.alwAssocMfgPlan == true ? 'T' : 'F';
+        request.alwAddRequirement = this.accessControl.alwAddRequirement == true ? 'T' : 'F';
+        request.allowApprovalOverride = this.accessControl.allowApprovalOverride == true ? 'T' : 'F';
+        request.mdPwadminPk = this.accessControl.mdPwadminPk;
 
         let params = {
-            mdPwadmin: this.accessControl
+            mdPwadmin: request,
+            securityGroup: parentScope.domain.currentSelectedSecurityGroupRecord.securityGroup,
+            businessUnit: this.userData.businessUnit
         }
 
         this.dataService.saveOrUpdatemasterDataModule( params ).then( result => {
