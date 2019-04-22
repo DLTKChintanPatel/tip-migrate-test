@@ -1,3 +1,4 @@
+// LINT_TAG FE0A81B37001777431520977225EE8648EF43D56B2A5A9C19FC8640C53C0B055
 'use strict';
 import angular from 'angular';
 import 'angular-ui-router';
@@ -15,6 +16,7 @@ import ProjectFindForm from '../../../common/projectFindForm/projectFindForm';
 import ProductGroupFindForm from '../../../common/productGroupFindForm/productGroupFindForm';
 import CustomerFindForm from '../../../common/customerFindForm/customerFindForm';
 import RouteCodeFindForm from '../../../common/routeCodeFindForm/routeCodeFindForm';
+import loginIdFindForm from '../../../common/loginIdFindForm/loginIdFindForm';
 
 let woQuery = angular.module('woQuery', [
     'ui.router',
@@ -29,6 +31,7 @@ let woQuery = angular.module('woQuery', [
     'productgroupfindform',
     'customerfindform',
     'routecodefindform',
+    'loginidfindform'
 ])
     .config(($stateProvider, $urlRouterProvider)=>{
         $urlRouterProvider.otherwise('/');
