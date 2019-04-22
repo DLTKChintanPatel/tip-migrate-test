@@ -154,8 +154,8 @@ class loginIdListController extends LoginIdController {
             } else {
                 this.domain.currentSelectedLoginIdRecord = e.data
                 this.domain.currentRecordIndex = this.domain.currentLoginIdGridResults.indexOf(e.data);
-                this.domain.currentSelectedLoginIdDetail = {};
-                this.domain.loginIdCountryCodeGridData = [];
+                //this.domain.currentSelectedLoginIdDetail = {};
+                //this.domain.loginIdCountryCodeGridData = [];
             }
         }
 
