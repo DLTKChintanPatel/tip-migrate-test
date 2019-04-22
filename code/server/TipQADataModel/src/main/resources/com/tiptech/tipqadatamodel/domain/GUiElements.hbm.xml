@@ -61,5 +61,14 @@
         <property name="appliesToCA" type="string">
             <column name="APPLIES_TO_CA" length="1" not-null="true" />
         </property>
+        <property name="appliesToAM" type="string">
+            <column name="APPLIES_TO_AM" length="1" not-null="true" />
+        </property>
+        <property name="appliesToDM" type="string">
+            <column name="APPLIES_TO_DM" length="1" not-null="true" />
+        </property>
+        <property name="appliesToGT" type="string">
+            <column name="APPLIES_TO_GT" length="1" not-null="true" />
+        </property>
     </class>
 </hibernate-mapping>

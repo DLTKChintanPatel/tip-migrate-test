@@ -1,4 +1,4 @@
-// LINT_TAG DDF1C2D214A502F529FAB50BB678A18279890B8BBBD6C2EE1FA2976369D549E
+// LINT_TAG 92853EC413BBCA2313946001D7B09E29CDB4358327E16EFE10C5FF1F8E1C8EA6
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GWorkOrderOperationSteps;
@@ -1348,15 +1348,11 @@ public class WorkOrderDAO extends BaseDAO {
         if ( req.getOrderQty()!= null ) {
             query.setParameter("orderQty", req.getOrderQty());
         }
-        if ( !StringHelper.isNullorEmpty( req.getRoutingFromHost()) ) {
-            if("T".equals(req.getRoutingFromHost()) || "F".equals(req.getRoutingFromHost())) {
-                query.setParameter("routingFromHost", req.getRoutingFromHost());
-            } 
+        if ( !StringHelper.isNullorEmpty( req.getRoutingFromHost())&& ("T".equals(req.getRoutingFromHost()) || "F".equals(req.getRoutingFromHost()))) {
+            query.setParameter("routingFromHost", req.getRoutingFromHost());
         }
-        if ( !StringHelper.isNullorEmpty( req.getRouteReleased()) ) {
-            if("T".equals(req.getRouteReleased()) || "F".equals(req.getRouteReleased())) {
-                query.setParameter("routeReleased", req.getRouteReleased());
-            }
+        if ( !StringHelper.isNullorEmpty( req.getRouteReleased()) && ("T".equals(req.getRouteReleased()) || "F".equals(req.getRouteReleased()))) {
+            query.setParameter("routeReleased", req.getRouteReleased());
         }
         if ( req.getWoPriority() != null ) {
             query.setParameter("woPriority", req.getWoPriority());
