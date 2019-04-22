@@ -1,4 +1,4 @@
-// LINT_TAG 21F828030CD85E6A1165C601ABCA395E33384A051D5B8922C53A3E99FF52A722
+// LINT_TAG FD9B92D1738CD01EF7E72A03C31E839944D67F40F389553FB88C303403F45C84
 'use strict';
 import $log from 'hlog';
 import AssetTransactionController from '../assetTransaction.controller'
@@ -24,7 +24,7 @@ class AssetTransactionGridViewController extends AssetTransactionController {
         this.queryArg = {
             queryType: 'GT_AT',
             accessName: '',
-            useDefault: false,
+            useDefault: true,
             loadFunction: this.loadGTAssetTransData,
             autoLoad: true,
             ctx: this

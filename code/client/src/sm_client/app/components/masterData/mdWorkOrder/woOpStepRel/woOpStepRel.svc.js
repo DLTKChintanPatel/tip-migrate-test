@@ -1,4 +1,4 @@
-// LINT_TAG 156B56DAEA5F1A4E6DA28A6C82ED772ADEAAD10922A16690ECDE10F033A5FB40
+// LINT_TAG 1991928CEBBBE93949E2D2D7D8373FA302F226A0876546FB7C592D456BDBBCE5
 'use strict';
 
 class woOpStepRelService {
@@ -28,7 +28,7 @@ class woOpStepRelService {
                 caption: lang.SUB_STEP_ORDER
             },
             {            
-                alignment: 'center',  //can edit
+                alignment: 'center', //can edit
                 dataField: 'operationCode',
                 caption: lang.OPERATION_CODE,
                 cssClass: 'uppercase'
@@ -41,12 +41,12 @@ class woOpStepRelService {
                 cssClass:     'readonly'
              },
              {            
-                alignment: 'center',  //can edit
+                alignment: 'center', //can edit
                 dataField: 'operationStatus',
                 caption: lang.OPERATION_STATUS
             },
             {            
-                alignment: 'center',  //can edit
+                alignment: 'center', //can edit
                 dataField: 'launchExternalType',
                 caption: lang.OPERATION_METHOD
             },
@@ -91,18 +91,18 @@ class woOpStepRelService {
                 cssClass:     'readonly'
             },
             {            
-                alignment: 'center',   //can edit
+                alignment: 'center', //can edit
                 dataField: 'opControlOsp',
                 caption: lang.OSP
                // dataType: 'boolean',
             },
             {            
-                alignment: 'center',  //can edit
+                alignment: 'center', //can edit
                 dataField: 'deptCode',
                 caption: lang.DEPARTMENT_CODE
             },
             {            
-                alignment: 'center',  //can edit
+                alignment: 'center', //can edit
                 dataField: 'workCenter',
                 caption: lang.WORK_CENTER
             },
@@ -113,22 +113,22 @@ class woOpStepRelService {
                 //dataType: 'boolean',
             },
             {            
-                alignment: 'center',  //can edit
+                alignment: 'center', //can edit
                 dataField: 'reworkType',
                 caption: lang.REWORK_TYPE
             },
             {            
-                alignment: 'center',  //can edit
+                alignment: 'center', //can edit
                 dataField: 'operationHours',
                 caption: lang.OPERATION_HOURS
             },
             {            
-                alignment: 'center',  //can edit
+                alignment: 'center', //can edit
                 dataField: 'altOperation',
                 caption: lang.ALTERNATE_OPERATION
             },
             {            
-                alignment: 'center',  //can edit
+                alignment: 'center', //can edit
                 dataField: 'priorityOverrideType',
                 caption: lang.PRIORITY_OVERRIDE_TYPE
             },
@@ -141,7 +141,7 @@ class woOpStepRelService {
                 dataType: 'boolean',
                 width: 190,
                 calculateCellValue: function (data) {
-                    let cellvalue = (data.preventIfPriorIncomplete == 'T' || data.preventIfPriorIncomplete == true) ? true : false;
+                    let cellvalue = (data != null && data != undefined && (data.preventIfPriorIncomplete == 'T' || data.preventIfPriorIncomplete == true)) ? true : false;
                     return cellvalue;
                 }
             },
