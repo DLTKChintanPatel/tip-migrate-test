@@ -16,6 +16,38 @@
             </div>
         </div>
     </div>
+    <div class="row margin-btn-rows">
+        <div class="col-md-12 col-sm-12">
+            <div class="row margin-btn-rows">
+                <div class="col-md-1 col-sm-3">
+                    <label style="float:right">{{ vm.vari[0].REVISION}}</label>
+                </div>
+                <div class="col-md-3 col-sm-3">
+                    <input type="text" ng-model="vm.domain.currentSelectedRecord.tmsetupSn" class="form-control" readonly>
+                </div>
+                <div class="col-md-1 col-sm-3">
+                    <label style="float:right">{{ vm.vari[0].DATE_REVISED}}</label>
+                </div>
+                <div class="col-md-3 col-sm-3">
+                    <input type="text" ng-model="vm.domain.currentSelectedRecord.revisionDateString" class="form-control" readonly>
+                </div>
+            </div>
+            <div class="row margin-btn-rows">
+                <div class="col-md-1 col-sm-3">
+                    <label style="float:right">{{ vm.vari[0].REVISED_BY}}</label>
+                </div>
+                <div class="col-md-3 col-sm-3">
+                    <input type="text" ng-model="vm.domain.currentSelectedRecord.revisedBy" class="form-control" readonly>
+                </div>
+                <div class="col-md-1 col-sm-3">
+                    <label style="float:right">{{ vm.vari[0].BUSINESS_UNIT}}</label>
+                </div>
+                <div class="col-md-3 col-sm-3">
+                    <input type="text" ng-model="vm.domain.currentSelectedRecord.businessUnit" class="form-control" readonly>
+                </div>
+            </div>
+        </div>
+    </div>
 </div>
 <div id="print-view-container">
     <div class="Header-drawable-wrapper">

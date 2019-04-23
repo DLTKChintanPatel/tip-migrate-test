@@ -6,6 +6,7 @@ const AP = new WeakMap();
 class TmCourseTemplateDomain {
 
     constructor () {
+        this.isScreenReadOnly = false;
         this.clear();
     }
 
@@ -15,7 +16,6 @@ class TmCourseTemplateDomain {
         this.newRecord = false;
         this.relationDataEdited = false;
         this.saveDataDisable = true;
-        this.isScreenReadOnly = false;
         this.currentRecordIndex = 0;
         this.currentSelectedRecord = {};
         this.tmCourseTemplateListData = [];

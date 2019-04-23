@@ -84,6 +84,7 @@ class TmSetupListController extends TmSetupController {
                     self.domain.currentRecordIndex = self.domain.originalGridData.indexOf(self.domain.currentSelectedRecord);
                     self.domain.currentSelectedRecord = self.domain.originalGridData[self.domain.originalGridData.indexOf(self.domain.currentSelectedRecord)];
                 }
+                this.detailedRevisionDate();
             }
         };
         gridConfig.onSelectionChanged = ( e ) => {
@@ -95,9 +96,11 @@ class TmSetupListController extends TmSetupController {
             $log.info( 'onRowClick', e );
             if (gridDoubleClick(e)) {
                 self.navToValidationTab(); 
+                this.detailedRevisionDate();
             } else {
                 self.domain.currentRecordIndex = self.domain.originalGridData.indexOf(e.data);
                 self.domain.currentSelectedRecord = e.data;
+                this.detailedRevisionDate();
             }
         };
         return gridConfig;
