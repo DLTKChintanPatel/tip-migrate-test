@@ -1,4 +1,4 @@
-// LINT_TAG CEEC26246EAC77B8EC4E1F1CEE448648E61420C48F103C6BEADCD53A04242AD8
+// LINT_TAG 5A309D8C218CB467B02DDC4A5A3BC80357883EE9C9B26B24A38AE72966A2A49F
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -9,6 +9,7 @@ package com.tiptech.tipqaservices.service;
 import com.tiptech.tipqadatamodel.dao.GRouteCodeDAO;
 import com.tiptech.tipqadatamodel.dao.OperationDAO;
 import com.tiptech.tipqadatamodel.domain.GOperation;
+import com.tiptech.tipqadatamodel.domain.GOperationExt;
 import com.tiptech.tipqadatamodel.domain.GRouteCode;
 import com.tiptech.tipqadatamodel.domain.GRouteOperationSteps;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
@@ -30,6 +31,7 @@ import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
 import static java.util.Objects.isNull;
+import java.util.stream.Collectors;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
@@ -90,6 +92,7 @@ public class RoutingCodeService {
                 query.setBusinessUnit(routeNew.getBusinessUnit());
                 query.setRouteCode(routeNew.getRouteCode());
                 query.setrStatus("A");
+                query.setPlanNumber(routeNew.getPlanNumber());
                 List<RoutingListDTO> activeList = routeCodeDAO.getRouteCodeQuery(query, businessUnitList);
                 if(activeList.size() > 0){
                    response.setMessage("DUPLICATE_ROUTING"); 
@@ -171,6 +174,17 @@ public class RoutingCodeService {
        opCodeReq.setBusinessUnit(req.getBusinessUnit());
        
        List<GOperation> operationList = operationDAO.getOperationCodes(opCodeReq, businessUnitList);
+       List<String> operationCodeIds = operationList.stream()
+               .map(item -> item.getOperationCode())
+               .collect(Collectors.toList());
+       List<GOperationExt> operationExtensions = operationDAO.getOperationCodeExtensionList(businessUnitList, operationCodeIds);
+       List<String> withoutPlanningOperationCodes = operationExtensions.stream()
+               .filter(item -> (item.getPlanNumber() == null))
+               .map(item -> item.getOperationCode())
+               .collect(Collectors.toList());
+       operationList = operationList.stream()
+               .filter(item -> withoutPlanningOperationCodes.contains(item.getOperationCode()))
+               .collect(Collectors.toList());
        response.setOperationList(operationList);
        
        return response;

@@ -26,5 +26,9 @@
             <comment>NMP: Does the operation require an SFE Witness on completion. N:no. M:give Message warning, P:prevent completion</comment>
           </column>
         </property>
+        <property name="planNumber" type="java.lang.Long">
+          <column name="PLAN_NUMBER" precision="10" scale="0">
+          </column>
+        </property>
     </class>
 </hibernate-mapping>
