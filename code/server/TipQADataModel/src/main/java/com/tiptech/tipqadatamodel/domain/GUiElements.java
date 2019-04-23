@@ -1,4 +1,4 @@
-// LINT_TAG 10EE57E4FEE0974B9509560523E4B7C5409C6086AEFD7758F6DD92036565DDA2
+// LINT_TAG 33AEE89581D592E5DB3E61438F5529CB00E1A8D9168084C092DFC52E7FD6C616
 package com.tiptech.tipqadatamodel.domain;
 // Generated May 16, 2018 8:49:42 AM by Hibernate Tools 4.3.1
 
@@ -42,8 +42,11 @@ public class GUiElements  extends DomainBase {
      private String appliesToCH;
      private String appliesToRI;
      private String appliesToIP;
-      private String appliesToCA;
-
+     private String appliesToCA;
+     private String appliesToAM;
+     private String appliesToDM;
+     private String appliesToGT;
+     
     public GUiElements() {
     }
 
@@ -183,5 +186,29 @@ public class GUiElements  extends DomainBase {
 
     public void setAppliesToCA(String appliesToCA) {
         this.appliesToCA = appliesToCA;
+    }
+
+    public String getAppliesToAM() {
+        return appliesToAM;
+    }
+
+    public void setAppliesToAM(String appliesToAM) {
+        this.appliesToAM = appliesToAM;
+    }
+
+    public String getAppliesToDM() {
+        return appliesToDM;
+    }
+
+    public void setAppliesToDM(String appliesToDM) {
+        this.appliesToDM = appliesToDM;
+    }
+
+    public String getAppliesToGT() {
+        return appliesToGT;
+    }
+
+    public void setAppliesToGT(String appliesToGT) {
+        this.appliesToGT = appliesToGT;
     }
 }

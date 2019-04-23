@@ -16,7 +16,7 @@
       </column>
     </property>
     <property name="wcDesc" type="string">
-      <column length="40" name="WC_DESC">
+      <column length="255" name="WC_DESC">
         <comment>Work Center Description : An explanation of the Work Center.</comment>
       </column>
     </property>
