@@ -37,6 +37,12 @@
                         {{ vm.vari[0].ALLOW_USER_TO_SET_AN_ASSOCIATED_MANUFACTURING_PLAN_RECORD_AS_READY_FOR_APPROVAL }}
                     </label>
                 </div>
+                <div class="row equal-margin">
+                    <label>
+                        <div dx-check-box="{value: false}" ng-model="vm.accessControl.alwEditWorkOrder"></div>
+                        {{ vm.vari[0].ALLOW_USER_TO_MODIFY_WORK_ORDER_OPERATIONS_FROM_THE_WORK_INSTRUCTION_MENU_SCREEN }}
+                    </label>
+                </div>
 
                 <div class="row equal-margin">
                     <div class="col-md-12">

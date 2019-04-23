@@ -31,6 +31,7 @@ class masterDataModuleController {
                 data.mdPwadmin.alwAssocMfgPlan = data.mdPwadmin.alwAssocMfgPlan == 'T' ? true : false;
                 data.mdPwadmin.alwAddRequirement = data.mdPwadmin.alwAddRequirement == 'T' ? true : false;
                 data.mdPwadmin.allowApprovalOverride = data.mdPwadmin.allowApprovalOverride == 'T' ? true : false;
+                data.mdPwadmin.alwEditWorkOrder = data.mdPwadmin.alwEditWorkOrder == 'T' ? true : false;
                 self.accessControl = data.mdPwadmin;
             }
         });
@@ -44,6 +45,7 @@ class masterDataModuleController {
         request.alwAssocMfgPlan = this.accessControl.alwAssocMfgPlan == true ? 'T' : 'F';
         request.alwAddRequirement = this.accessControl.alwAddRequirement == true ? 'T' : 'F';
         request.allowApprovalOverride = this.accessControl.allowApprovalOverride == true ? 'T' : 'F';
+        request.alwEditWorkOrder = this.accessControl.alwEditWorkOrder == true ? 'T' : 'F';
         request.mdPwadminPk = this.accessControl.mdPwadminPk;
 
         let params = {
