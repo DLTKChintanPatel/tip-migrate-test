@@ -9659,7 +9659,8 @@ CALIBRATED_WITH_ADJUSTMENT = Calibrated with Adjustment
 FAILED_INSP_CANNOT_BE_COMPLETED_WITH_NO_LINKED_NC = A Failed Inspection cannot be completed with no linked Nonconformance
 INSPECTION_CANNOT_BE_COMPLETED_WITH_AN_OPEN_LINKED_NC =  An inspection cannot be completed with an open linked Nonconformance
 DUPLICATE_TOOL_NUMBER_EXIST = A Duplicate Tool Number (%1%) already exist.
-PLEASE_ENTER_TOOL_NUM_BEFORE_CONTI = Please Enter Tool Number in the grid record before continuing.RECORD_SOURCE_INSPECTION = Record Source Inspection
+PLEASE_ENTER_TOOL_NUM_BEFORE_CONTI = Please Enter Tool Number in the grid record before continuing.
+RECORD_SOURCE_INSPECTION = Record Source Inspection
 SAMPLE_METHOD_TO_SAMPLE_SIZE_RELATION = Sample Method to Sample Size Relation
 ANALYSIS = Analysis
 GAGE_R_R_SEQ = Gage R & R Sequence
@@ -9765,18 +9766,26 @@ RESULT_TEXT_HAS_NOT_BEEN_ENTERED_WARN = Result text has not been entered on crit
 RESULT_TEXT_HAS_NOT_BEEN_ENTERED_PRVT = Result text has not been entered on criteria (%1%). 
 DUPLICATE_CRITERIA_IN_PROCESS = Duplicate criteria in process
 ENTER_VALID_COMM_CRIT = Please enter valid common criteria code
-EXPLODE_BOM = Explode BOM Reference Designator/ Serialized QuantitySTANDARD_COMMENT = Standard Comment
+EXPLODE_BOM = Explode BOM Reference Designator/ Serialized Quantity
+STANDARD_COMMENT = Standard Comment
 GTSN = GTSN
 PLEASE_ENTER_NEW_ROUTE_CODE_BEFORE = Please enter New Route Code before continuing
-PLEASE_ENTER_NEW_ROUTE_NUMBER_BEFORE = Please enter greater then Zero New Route Code Number before continuingONLY_WAITING_INSP_PREVIEW_WARRING = Only Waiting inspections can be previewedCA_CATEGORY_CODE = CA Category Code
+PLEASE_ENTER_NEW_ROUTE_NUMBER_BEFORE = Please enter greater then Zero New Route Code Number before continuing
+ONLY_WAITING_INSP_PREVIEW_WARRING = Only Waiting inspections can be previewed
+CA_CATEGORY_CODE = CA Category Code
 COMMA_SEPARATED = Comma Separated 
 NO_FAILED_RESULTS_WITHOUT_CHILD_NCS_ARE_AVAILABLE_TO_GENERATE_NC_FROM = No failed Results without child NCs are available to Generate NC from
+PART_REVISION_DOES_NOT_MATCH_CURRENT_REVISION_CONTINUE = Part Revision does not match current Revision. Do you wish to continue?
+PART_REVISION_DOES_NOT_MATCH_CURRENT_REVISION = Part Revision does not match current Revision.
+NO_CURRENT_PART_REVISION_IS_AVAILABLE_CONTINUE = No current Part Revision is available. Do you wish to continue?
+NO_CURRENT_PART_REVISION_IS_AVAILABLE = No current Part Revision is available.
 INBOUND_INTERFACE = Inbound Interface
 MOD_SUP_STAT_CHNG = Automatically Modify Supplier MRP Status to Unapproved if Supplier Address is Changed by the Interface
 ALLOW_EDIT_ROUTE_FROM_HOST = Allow Edit of Work Order Specific Routings that came From Host
 USE_ORG_FOR_CRITERIA = Use Organization for Criteria
 REFERENTIAL_TRACEABILITY = Populate Work Order Pick List with "Referential Traceability" from Inspections
-USE_PICK_LIST_CREATE_CONFIG = Populate Lower Level of Serialized Configuration using the Work Order Pick ListPLEASE_ENTER_NEW_ROUTE_NUMBER_BEFORE = Please enter greater then Zero New Route Code Number before continuing
+USE_PICK_LIST_CREATE_CONFIG = Populate Lower Level of Serialized Configuration using the Work Order Pick List
+PLEASE_ENTER_NEW_ROUTE_NUMBER_BEFORE = Please enter greater then Zero New Route Code Number before continuing
 ONLY_WAITING_INSP_PREVIEW_WARRING = Only Waiting inspections can be previewed
 DUPLICATE_SN_PIECE_COMBO = Duplicate Serial Number/Piece Combo
 PLEASE_SELECT_AN_CH_TYPE = Please Select an CH Type
