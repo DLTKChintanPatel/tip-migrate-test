@@ -1,4 +1,4 @@
-// LINT_TAG A3F5731A79F80F1E0529F744002819E01F9C1BDBD61B00A4C4D0D499D4D3D4CD
+// LINT_TAG 3BE483DF27B619EFE649BFA5D49F2E3F929D2ACB1B1B19A5FF2750329C9A2435
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -6,7 +6,6 @@
  */
 package com.tiptech.tipqaweb.controller;
 
-import com.tiptech.tipqadatamodel.domain.GSkillLevelOverride;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import com.tiptech.tipqadatamodel.dto.SkillLevelValidationRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SkillLevelValidationResponseDTO;

@@ -1,4 +1,4 @@
-// LINT_TAG 6C3CEE95F2620C081E77FF9706AC0AA4D0EE79DBC74111EE29C49B059C8F3E23
+// LINT_TAG 54DDE4FE19C57FA2AC53224619C48FEA2FB625491290EF64804742A629C64F42
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.AcIdSecgrpRel;
@@ -263,40 +263,17 @@ public class BusinessUnitDAO extends BaseDAO {
         List<MasterBUDTO> response = new ArrayList();
         Session session = sessionFactory.getCurrentSession();
         StringBuilder sql = new StringBuilder(2048);
-        
-//        sql.append("SELECT A.BUSINESS_UNIT, B.BU_IS_MASTER_BU, B.PARENT_BU, B.BUSINESS_UNIT_DESC \n" +
-//                    "FROM  AC_IDS_BUM A, G_BUSINESS_UNIT B  \n" +
-//                    "WHERE  (A.BUSINESS_UNIT=B.BUSINESS_UNIT (+))  \n" +
-//                    "AND B.BUSINESS_UNIT_REV IN \n" +
-//                    "(SELECT MAX(BUSINESS_UNIT_REV) \n" +
-//                    "FROM  G_BUSINESS_UNIT \n" +
-//                    "WHERE BUSINESS_UNIT = B.BUSINESS_UNIT) \n" +
-//                    "AND  A.LOGINID = :loginId \n" +
-//                    "and B.R_STATUS = 'A'");
-//        
-        sql.append("SELECT A.BUSINESS_UNIT, B.BU_IS_MASTER_BU, B.PARENT_BU, B.BUSINESS_UNIT_DESC \n" +
-                    "FROM AC_IDS_BUM A \n" +
-                    "LEFT JOIN G_BUSINESS_UNIT B ON \n" +
-                    "  A.BUSINESS_UNIT   =B.BUSINESS_UNIT AND \n" +
-                    "  B.BUSINESS_UNIT_REV IN \n" +
-                    "  (SELECT MAX(BUSINESS_UNIT_REV) \n" +
-                    "    FROM G_BUSINESS_UNIT \n" +
-                    "    WHERE BUSINESS_UNIT = B.BUSINESS_UNIT \n" +
-                    "  ) \n" +
-                    "WHERE A.LOGINID  = :loginId \n" +
-                    "AND B.R_STATUS = 'A'");
-        
+
+        sql.append(" SELECT A.BUSINESS_UNIT, B.BU_IS_MASTER_BU, B.PARENT_BU, B.BUSINESS_UNIT_DESC  \n"
+                + "  FROM AC_IDS_BUM A \n"
+                + "   INNER JOIN G_BUSINESS_UNIT B \n"
+                + "       ON A.BUSINESS_UNIT   = B.BUSINESS_UNIT \n"
+                + "       AND B.R_STATUS = 'A' \n"
+                + "  WHERE A.LOGINID  = :loginId");
+
         SQLQuery query = session.createSQLQuery(sql.toString());
         query.setParameter("loginId", loginId);
         List<Object[]> queryResult = query.list();
-        
-//        Set<String> mbuList = new HashSet<>();
-//        
-//        for(Object[] record : queryResult){
-//            if(!isNullorEmpty((String)record[2])  && ((String)record[0]).equals((String)record[2])){
-//                mbuList.add((String)record[0]);
-//            }
-//        }
         
         HashMap<String, MasterBUDTO> masterBuHashMap = new HashMap<>();
         MasterBUDTO mstrBUDTO = null;
@@ -335,16 +312,16 @@ public class BusinessUnitDAO extends BaseDAO {
                     mstrBUDTO.setBusinessUnit((String)record[0]);
                     if(isNullorEmpty((String)record[2])){
                         mstrBUDTO.setParentBu("");
-                    }
+                }
                     else{
                         mstrBUDTO.setParentBu((String)record[2]);
-                    }
+            }
                     mstrBUDTO.setBusinessUnitDesc((String)record[3]);
                     mstrBUDTO.setBuIsMasterBu((String)record[1]);
                     List<ChildBUDTO> childBUList = new ArrayList<ChildBUDTO>();
                     mstrBUDTO.setChildBU(childBUList);
                     masterBuHashMap.put((String)record[0], mstrBUDTO);
-                }
+        }
             }
         }
         
