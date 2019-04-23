@@ -139,7 +139,10 @@
             <div class="col-sm-12 col-md-4 col-lg-4 has-feedback">
                 <label for="workSupervisor">{{vm.vari[0].WORK_SUPERVISOR}}</label>
                 <input class="form-control input-sm" ng-change="vm.dataChanged()" ng-disabled="vm.viewOnlyState" ng-model="vm.workOrderData.workSupervisor">
-                <span ng-click="vm.drilldownSupervisor()" ng-hide="vm.viewOnlyState" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback glyphicon glyphicon-question-sign"></span>
+                <span ng-click="vm.drilldownSupervisor()" ng-hide="vm.viewOnlyState" style="pointer-events: auto;cursor:pointer;left: calc(100% - 76px)" class="form-control-feedback glyphicon glyphicon-question-sign"></span>
+                <span ng-click="vm.openLoginFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback">
+                    <i class="fa fa-ellipsis-v"></i>
+                </span>
             </div>
             <div class="col-sm-12 col-md-4 col-lg-4">
                 <label for="fracasIdentifier">{{vm.vari[0].FRACAS_IDENTIFIER}}</label>
@@ -241,7 +244,7 @@
                 <div class="col-sm-12 col-md-4 col-lg-4 has-feedback">
                     <label for="woRoutingTemplate">{{vm.vari[0].WORK_ORDER_TEMPLATE_USED}}</label>
                     <input class="form-control   input-sm" ng-change="vm.dataChanged()" ng-disabled="vm.viewOnlyState || vm.domain.newRecord" ng-model="vm.workOrderData.woRoutingTemplate" capitalize="true">
-                    <span class="form-control-feedback" ng-hide="vm.viewOnlyState || vm.domain.newRecord" ng-click="vm.queryWorkOrder()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)">
+                    <span class="form-control-feedback" ng-hide="vm.viewOnlyState || vm.domain.newRecord" ng-click="vm.queryWorkOrderRouting()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)">
                         <i class="fa fa-ellipsis-v"></i>
                     </span>
                 </div>
@@ -381,3 +384,4 @@
 <tiproutecodefindform lang="vm.vari[0]" pagescope="vm"></tiproutecodefindform>
 <tipworkorderfindform lang="vm.vari[0]" pagescope="vm"></tipworkorderfindform>
 <tiproutecodefindform lang="vm.vari[0]" pagescope="vm"></tiproutecodefindform>
+<tiploginidfindform lang="vm.vari[0]" pagescope="vm"></tiploginidfindform>

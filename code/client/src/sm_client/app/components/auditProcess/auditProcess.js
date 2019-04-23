@@ -21,6 +21,7 @@ import auditProcessDomain from './auditProcess.domain';
 import infoDrilldownForm from '../common/infoDrilldownForm/infoDrilldownForm';
 import amType from '../auditAdministration/amType/amType'
 import 'angular-ui-sortable';
+import queryBuilder from './../common/queryBuilder/queryBuilder';
 
 let auditProcess = angular.module('app.auditprocess', [
     'ui.router',
@@ -32,7 +33,8 @@ let auditProcess = angular.module('app.auditprocess', [
     offlineAudit.name,
     'auditSchedulingQuery',
     'infodrilldownform',
-    amType.name
+    amType.name,
+    queryBuilder.name
 ])
     .config(($stateProvider, $urlRouterProvider)=>{
         $urlRouterProvider.otherwise('/');

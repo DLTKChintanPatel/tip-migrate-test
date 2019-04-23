@@ -1,4 +1,4 @@
-// LINT_TAG FA4B7B1D93B29DDE26A9789AF65F9EE018BA3A2F1B028DCBA2C09715237D527F
+// LINT_TAG 51CB4ABBB9A82489480D24574F40FD21BA0FF2BB110ED5F8059D6D64BD383F2C
 'use strict';
 import $log from 'hlog';
 import SupplierManagementController from '../supplierManagement.controller';
@@ -286,12 +286,12 @@ class PurchasingDetailController extends SupplierManagementController{
     }
 
     clickWarningYes () {
-        this.newInspRequired = true;
+        this.pdService.newInspRequired = true;
         angular.element("#warnPoInspRequired").modal("hide");
     }
 
     clickWarningNo () {
-        //this.newInspRequired = false;
+        //this.pdService.newInspRequired = false;
         angular.element("#warnPoInspRequired").modal("hide");
     }
     

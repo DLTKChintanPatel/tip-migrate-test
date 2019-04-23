@@ -1,4 +1,4 @@
-// LINT_TAG 55C906EDAF92613E3728270A3F7D45EB61FD79049FFD7C024D5B65CBEFBD2D49
+// LINT_TAG 49D8FF8250E50E58F209211FB8C805C6E525B857E451A54F4406F6A738DB05AF
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -1231,7 +1231,7 @@ class ShopFloorExecutionController extends ComponentController {
         this.errorMessageShow = false;
         this.supervisorLoginId = "";
         this.supervisorPassword = "";
-        this.overrideComment = "";
+        this.overrideComments = "";
         this.supervisorAuthenticateSuccess = false;
         this.drawRedBorder = false;
         angular.element("#skillLevelModal").modal("hide");

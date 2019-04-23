@@ -14,7 +14,7 @@
                     <label>{{vm.vari[0].REPORT_SETUP_ORDER}}</label>
                 </div>
                 <div class="col-sm-8">
-                    <input id="chRptTypeOrder" type="number" class="form-control" ng-model="vm.domain.currentSelectedRecord.chRptTypeOrder" ng-change="vm.dataModified()" max="9999999999" min="0" onkeypress="if(this.value.length == 10) return false;">
+                    <input id="chRptTypeOrder" type="number" ng-disabled="vm.domain.isScreenReadOnly" class="form-control" ng-model="vm.domain.currentSelectedRecord.chRptTypeOrder" ng-change="vm.dataModified()" max="9999999999" min="0" onkeypress="if(this.value.length == 10) return false;">
                 </div>
             </div>
         </div>
@@ -45,19 +45,19 @@
                         <label>{{vm.vari[0].IN_HEADER}}</label>
                     </div>
                     <div class="col-sm-2">
-                        <input type="number" id="dfltLinesHeader" class="form-control" ng-model="vm.domain.currentSelectedRecord.dfltLinesHeader" ng-change="vm.dataModified()" max="9999999999" min="0" onkeypress="if(this.value.length == 10) return false;">
+                        <input type="number" id="dfltLinesHeader" ng-disabled="vm.domain.isScreenReadOnly" class="form-control" ng-model="vm.domain.currentSelectedRecord.dfltLinesHeader" ng-change="vm.dataModified()" max="9999999999" min="0" onkeypress="if(this.value.length == 10) return false;">
                     </div>
                     <div class="col-sm-2 text-right">
                         <label>{{vm.vari[0].IN_BODY}}</label>
                     </div>
                     <div class="col-sm-2">
-                        <input type="number" id="dfltLinesBody" class="form-control" ng-model="vm.domain.currentSelectedRecord.dfltLinesBody" ng-change="vm.dataModified()" max="9999999999" min="0" onkeypress="if(this.value.length == 10) return false;">
+                        <input type="number" id="dfltLinesBody" ng-disabled="vm.domain.isScreenReadOnly" class="form-control" ng-model="vm.domain.currentSelectedRecord.dfltLinesBody" ng-change="vm.dataModified()" max="9999999999" min="0" onkeypress="if(this.value.length == 10) return false;">
                     </div>
                     <div class="col-sm-2 text-right">
                         <label>{{vm.vari[0].IN_FOOTER}}</label>
                     </div>
                     <div class="col-sm-2">
-                        <input type="number" id="dfltLinesFooter" class="form-control" ng-model="vm.domain.currentSelectedRecord.dfltLinesFooter" ng-change="vm.dataModified()" max="9999999999" min="0" onkeypress="if(this.value.length == 10) return false;">
+                        <input type="number" id="dfltLinesFooter" ng-disabled="vm.domain.isScreenReadOnly" class="form-control" ng-model="vm.domain.currentSelectedRecord.dfltLinesFooter" ng-change="vm.dataModified()" max="9999999999" min="0" onkeypress="if(this.value.length == 10) return false;">
                     </div>
                 </div>
             </fieldset>

@@ -1,4 +1,4 @@
-// LINT_TAG 4E0B2DA036030DE95E00C28A0F15220979B746702505207B091152B9E32BD615
+// LINT_TAG 566518B4727866CE6C3070F6F1926A3D332D38484814218D2C6F2F050F1E50C3
 'use strict';
 import $log from 'hlog';
 import ComponentController from './components/components.controller';
@@ -3559,10 +3559,10 @@ class AppController extends ComponentController {
                                         "accessType": (this.userData.menuAccessMap.CHfrmChEscalation508 ? this.userData.menuAccessMap.CHfrmChEscalation508.accessType : "N")
                                     },
                                     {
-                                        "isVisible": this.userCanViewPage('CAfrmViewPersonOrApprGrp160'),
+                                        "isVisible": this.userCanViewPage('CHfrmViewPersonOrApprGrp508'),
                                         "name": lang.VIEW_PERSON_APPR_GRP,
                                         "url": "app.chpersonorapprovalgroup.chpersonorapprovalgroupquery",
-                                        "accessType": (this.userData.menuAccessMap.CAfrmViewPersonOrApprGrp160 ? this.userData.menuAccessMap.CAfrmViewPersonOrApprGrp160.accessType : "N")
+                                        "accessType": (this.userData.menuAccessMap.CHfrmViewPersonOrApprGrp508 ? this.userData.menuAccessMap.CHfrmViewPersonOrApprGrp508.accessType : "N")
                                     },
                                     {
                                         "isVisible": this.userCanViewPage('CHfrmChVoid508'),
@@ -3582,10 +3582,10 @@ class AppController extends ComponentController {
                                         "accessType": (this.userData.menuAccessMap.CHfrmChStandardLetter506 ? this.userData.menuAccessMap.CHfrmChStandardLetter506.accessType : "N")
                                     },
                                     {
-                                        "isVisible": this.userCanViewPage('CAfrmCaProcessReport416'),
+                                        "isVisible": this.userCanViewPage('CHfrmChProcessRptSetup506'),
                                         "name": lang.CH_PROCESS_REPORT_TYPE,
                                         "url": "app.chprocessreporttype.chprocessreporttypelist",
-                                        "accessType": this.userData.menuAccessMap.CAfrmCaProcessReport416 ? this.userData.menuAccessMap.CAfrmCaProcessReport416.accessType : "N"
+                                        "accessType": this.userData.menuAccessMap.CHfrmChProcessRptSetup506 ? this.userData.menuAccessMap.CHfrmChProcessRptSetup506.accessType : "N"
                                     },
                                     {
                                         "isVisible": this.userCanViewPage('CHfrmChType506'),

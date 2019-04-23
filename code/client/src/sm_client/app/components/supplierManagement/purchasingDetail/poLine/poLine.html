@@ -149,7 +149,7 @@
                             ng-disabled="!vm.poLineService.userCanEdit || !vm.poLineService.currentPoActiveStatus || vm.poLineService.riSetupData.poInspRequiredValidate=='P' || vm.poLineService.riSetupData.lockInspectionRequired=='T' " 
                             ng-change="vm.needUpdate()" 
                             ng-click="vm.inspReqClick()" 
-                            ng-model="vm.newInspRequired"
+                            ng-model="vm.poLineService.newInspRequired"
                         >
                     </label>
                 </div>

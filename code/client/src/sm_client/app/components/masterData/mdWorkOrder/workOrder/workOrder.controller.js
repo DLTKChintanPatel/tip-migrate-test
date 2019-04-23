@@ -1,4 +1,4 @@
-// LINT_TAG 138F9B8493738F43BF07B2C509D761820BAE6EBC8A6F14A9A3315803A0A90D00
+// LINT_TAG 5BEEBB832DE402C7061B0F0E944D8E9E307D13B7B510B49452E021CAA6FF685E
 'use strict';
 import $log from 'hlog';
 //import MDWorkOrderController from '../mdWorkOrder.controller';
@@ -11,6 +11,7 @@ import { openContractFindForm } from '../../../common/contractFindForm/contractF
 import { openProductGroupFindForm } from '../../../common/productGroupFindForm/productGroupFindForm.controller';
 import { openProductSubGroupFindForm } from '../../../common/productSubGroupFindForm/productSubGroupFindForm.controller';
 import { openCustomerFindForm } from '../../../common/customerFindForm/customerFindForm.controller';
+import { openLoginIdFindForm } from '../../../common/loginIdFindForm/loginIdFindForm.controller';
 import GridController from '../../../grid/grid.controller';
 import { getGridInstance, getToolBarConfig, initGridStateStoring, activatePivotGrid, updatePivotGridConfig } from '../../../grid/grid.controller';
 
@@ -411,24 +412,39 @@ class WorkOrderController extends MasterDataController {
     }
 
     selectWorkOrderFind(data){
+        let self = this;
         angular.element('#WorkOrderFind').modal('hide');
         if (this.queryWO) {
             this.domain.currentWorkOrderData.workOrder = data.workOrder;
         } else if (this.queryWOTemplateUsed) {
             this.domain.currentWorkOrderData.woRoutingTemplate = data.workOrder;
         } else {
-            this.warningMessage = this.vari[0].OPERATION_STEP_APPLIED_WO;
-            this.warningMessage = this.warningMessage.replace("%1%", data.workOrder);
-            angular.element('#warningMessWorkOrder').modal('show');
-            this.workOrderData.woRoutingTemplate = data.woRoutingTemplate;
-            this.workOrderData.woRoutingTemplateRev = data.woRoutingTemplateRev;
-            this.workOrderData.templateRoutingSeqIdUsed = data.templateRoutingSeqIdUsed;
-            this.workOrderData.templateRouteCodeUsed = "";
-            this.workOrderData.templateRouteRevUsed = "";
-            this.workOrderData.templateRouteNumberUsed = "";
-            this.workOrderData.mrpRouteRev = "";
-            this.skipSpecificRouting = false;
-            this.domain.recordEdited = true;
+            if (data.workOrder) {
+                let params = {
+                    workOrder: data.workOrder,
+                    businessUnit: this.userData.businessUnit
+                }
+                this.dataService.getWorkOrder(params).then(data => {
+                    data = data.data;
+                    if (data.message) {
+                    } else if (data.workOrder) {
+                        let woData = data.workOrder;
+                        self.domain.currentWorkOrderData.woRoutingTemplate = woData.workOrder;
+                        self.warningMessage = self.vari[0].OPERATION_STEP_APPLIED_WO;
+                        self.warningMessage = self.warningMessage.replace("%1%", woData.workOrder);
+                        angular.element('#warningMessWorkOrder').modal('show');
+                        self.workOrderData.woRoutingTemplate = woData.workOrder;
+                        self.workOrderData.woRoutingTemplateRev = woData.routeRev;
+                        self.workOrderData.templateRoutingSeqIdUsed = "";
+                        self.workOrderData.templateRouteCodeUsed = "";
+                        self.workOrderData.templateRouteRevUsed = "";
+                        self.workOrderData.templateRouteNumberUsed = "";
+                        self.workOrderData.mrpRouteRev = "";
+                        self.skipSpecificRouting = false;
+                        self.domain.recordEdited = true;
+                    }
+                });
+            }
         }
     }
 
@@ -581,6 +597,10 @@ class WorkOrderController extends MasterDataController {
                     }else if(completeWorkOrder && this.woCanClose != "N"){
                         this.workOrderData.workOrderStatus = "CLS";
                         this.saveRecord();
+                    }
+                    else if(!completeWorkOrder && this.woCanClose == "Y"){
+                        this.warningMessage = this.vari[0].WORK_ORDER_CAN_BE_CLOSED;
+                        angular.element('#warningMessWorkOrder').modal('show');
                     }
                 }
             });

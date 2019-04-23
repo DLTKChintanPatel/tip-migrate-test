@@ -1,4 +1,4 @@
-// LINT_TAG 3859275BCF4B3B661B24D738A2D7CA2DF701B340836993EC8131EA97CF8B8001
+// LINT_TAG B014BB9B449A9BCEE4512E74AEBB5825E90077B62D9445A24971B6FCA5C04272
 'use strict';
 import $log from 'hlog';
 import IpMaintenanceController from '../ipMaintenance.controller';
@@ -39,7 +39,7 @@ class IpMaintenanceListController extends IpMaintenanceController {
         this.queryArg = {
             queryType: 'IP',
             accessName: '',
-            useDefault: false,
+            useDefault: true,
             loadFunction: this.loadIpListGrid,
             autoLoad: true,
             ctx: this

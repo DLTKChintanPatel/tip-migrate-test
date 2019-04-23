@@ -1,4 +1,4 @@
-// LINT_TAG 6C9FBF346111E0DD532890688C5E2F6E0CC811AC93DB77828F17154C47B01C0
+// LINT_TAG B850028C0266D3C8E743352D65823D160B342B9B273AE5E72B644FB80B1E1BE
 'use strict';
 import $log from 'hlog';
 import RiSpecificCriteriaController from '../riSpecificCriteria.controller';
@@ -6,13 +6,14 @@ import GridController from '../../../grid/grid.controller';
 import { getGridInstance, getToolBarConfig, initGridStateStoring, activatePivotGrid, updatePivotGridConfig } from '../../../grid/grid.controller';
 
 class RiSpecificCriteriaReviewController extends RiSpecificCriteriaController {
-    constructor(riSpecificCriteriaReviewService, dataService, $state, rispecificcriteriadomain, $stateParams, $q, $scope, $location, $timeout) {
+    constructor(riSpecificCriteriaReviewService, dataService, $state, rispecificcriteriadomain, $stateParams, $q, $scope, $location, $timeout, messageDialogBoxService) {
         super('riSpecificCriteriaReview', dataService, rispecificcriteriadomain, $state, $stateParams, $q, $scope, $timeout);
         this.scope = $scope;
         this.location =  $location;
         this.fromState = $stateParams.fromState;
         // this.domain.clear();
         this.riSpecificCriteriaReviewService = riSpecificCriteriaReviewService;
+        this.messageDialogBoxService = messageDialogBoxService;
         this.parentScope = $scope.$parent.$parent.vm;
         this.domain = rispecificcriteriadomain;
         this.$state = $state;
@@ -95,8 +96,7 @@ class RiSpecificCriteriaReviewController extends RiSpecificCriteriaController {
 
     isLoginIdSameAsRevisedBy(){
         if(this.domain.ipSetup.reqApprovalDiff == "T" && this.domain.selectedListRow && this.domain.selectedListRow.whoModified == this.userData.loginId){
-            this.warningMessage = this.vari[0].CRITERIA_CANNOT_BE_REVISED_AND_APPROVED_BY_THE_SAME_PERSON;
-            angular.element( '#riSpecificCriteriaReviewWarningModal' ).modal( 'show' );
+            this.messageDialogBoxService.show(this.vari[0].CRITERIA_CANNOT_BE_REVISED_AND_APPROVED_BY_THE_SAME_PERSON, this.enums.MESSAGE_DIALOG_BOX.OK);
             return true;
         }
         return false;
@@ -104,9 +104,9 @@ class RiSpecificCriteriaReviewController extends RiSpecificCriteriaController {
 
     isLoginIdApprGrpInRiSetupApprGrp(){
         if(this.domain.ipSetup.approvalGroup && (this.userData.approvalGroups.IP.indexOf(this.domain.ipSetup.approvalGroup) == -1)){
-            this.warningMessage = this.vari[0].YOU_DO_NOT_BELONG_TO_THE_APPROVAL_GROUP_AS_REQUIRED_IN_THE_SETUP_PARAMETERS;
-            this.warningMessage = this.warningMessage.replace( "%1%", this.domain.ipSetup.approvalGroup );
-            angular.element( '#riSpecificCriteriaReviewWarningModal' ).modal( 'show' );
+            let warningMessage = this.vari[0].YOU_DO_NOT_BELONG_TO_THE_APPROVAL_GROUP_AS_REQUIRED_IN_THE_SETUP_PARAMETERS;
+            warningMessage = warningMessage.replace( "%1%", this.domain.ipSetup.approvalGroup );
+            this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             return true
         }
         return false;

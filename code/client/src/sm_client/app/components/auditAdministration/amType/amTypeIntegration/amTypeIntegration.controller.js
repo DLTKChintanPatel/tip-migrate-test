@@ -40,7 +40,7 @@ class AmTypeIntegrationController extends AmTypeController {
 
         this.amTypeService.getSupplierStatusList(params).then(data => {
             if (!data.message && data.supplierStatusCodes && data.supplierStatusCodes.length) {
-                this.statusCodeList = data.map(item => item.statusCode);
+                this.statusCodeList = data.supplierStatusCodes.map(item => item.statusCode);
             }
         })
     }

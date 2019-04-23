@@ -1,4 +1,4 @@
-// LINT_TAG 8204399089F080DF3AFC43D2BB21BD897BD03451EE0AB8CD98B59D2CD274D452
+// LINT_TAG EABA53F7041315CFDE1DB7CB75D03B3381C84C84BEFC1DB0D3721CF0B841CC7E
 'use strict';
 import $log from 'hlog';
 import ComplaintHandlingController from '../complaintHandling.controller';
@@ -277,7 +277,7 @@ class ChEvaluationController extends ComplaintHandlingController {
                 }
             }
         };
-        if ( !this.userData.isWebAdmin || !this.isFromChUIConfig ) {
+        if ( !this.userData.isWebAdmin || !this.isFromChUIConfig || this.userData.menuAccessMap.CHfrmChType506.accessType != 'E') {
             this.sortableOptionsCHDrawer = {
                 "disabled": true
             };

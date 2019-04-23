@@ -1,4 +1,4 @@
-// LINT_TAG 67707C0986601907B3C4868164082587FF3BB6F1D4672DCD035673E95E671C89
+// LINT_TAG ED96CC8BA38119E926DC8E17222D64501415CD8197EC4B9CE213C79D48EA0695
 'use strict';
 import $log from 'hlog';
 import ComplaintHandlingController from '../complainthandling.controller';
@@ -160,7 +160,7 @@ class chClosureController extends ComplaintHandlingController {
             "helper": 'clone'
         };
 
-        if ( !this.userData.isWebAdmin || !this.isFromChUIConfig ) {
+        if ( !this.userData.isWebAdmin || !this.isFromChUIConfig || this.userData.menuAccessMap.CHfrmChType506.accessType != 'E') {
             this.sortableOptionsCHDrawer = {
                 "disabled": true
             };
@@ -242,6 +242,17 @@ class chClosureController extends ComplaintHandlingController {
                 "width":          'col-xs-6 col-sm-3 col-md-3',
                 "dataSourceName": "scope",
                 "bindValue":      "letterHighest",
+            },
+            {
+                "id":             "revision",
+                "elementType":    "number",
+                "displayLabelID": "REVISION",
+                "isVisible":      true,
+                "isReadOnly":     true,
+                "width":          'col-xs-6 col-sm-3 col-md-3',
+                "dataSourceName": "chLineItem",
+                "bindValue":      "revision",
+                "drawRedBorder":  false
             },
             {
                 "id":             "whoModified",

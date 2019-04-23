@@ -1,4 +1,4 @@
-// LINT_TAG 36B9B1B76728CCAD6BE1A102D47BB58E45E2891FF39648FFBD0BB26C399961D9
+// LINT_TAG 32B3BB51E6560E45AEF6B4243957C87C60C23A06BA24BC7598F45E70D5FBC3CD
 'use strict';
 import $log from 'hlog';
 import TmPersonnelToSkillRelController from '../tmPersonnelToSkillRelation.controller';
@@ -35,7 +35,7 @@ class TmPersonnelToSkillRelListController extends TmPersonnelToSkillRelControlle
             "accessName": '',
             "useDefault": true,
             "loadFunction": this.performQuery,
-            "autoLoad": this.autoLoad,
+            "autoLoad": true,
             "ctx": this
         };
 
