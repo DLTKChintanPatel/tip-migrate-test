@@ -9765,8 +9765,10 @@ RESULT_TEXT_HAS_NOT_BEEN_ENTERED_WARN = Result text has not been entered on crit
 RESULT_TEXT_HAS_NOT_BEEN_ENTERED_PRVT = Result text has not been entered on criteria (%1%). 
 DUPLICATE_CRITERIA_IN_PROCESS = Duplicate criteria in process
 ENTER_VALID_COMM_CRIT = Please enter valid common criteria code
-EXPLODE_BOM = Explode BOM Reference Designator/ Serialized QuantitySTANDARD_COMMENT = Standard Comment
+EXPLODE_BOM = Explode BOM Reference Designator/ Serialized Quantity
+STANDARD_COMMENT = Standard Comment
 GTSN = GTSN
+DUPLICATE_RELATION_WARN = One or more duplicate records have not been added.
 PLEASE_ENTER_NEW_ROUTE_CODE_BEFORE = Please enter New Route Code before continuing
 PLEASE_ENTER_NEW_ROUTE_NUMBER_BEFORE = Please enter greater then Zero New Route Code Number before continuingONLY_WAITING_INSP_PREVIEW_WARRING = Only Waiting inspections can be previewedCA_CATEGORY_CODE = CA Category Code
 COMMA_SEPARATED = Comma Separated 
