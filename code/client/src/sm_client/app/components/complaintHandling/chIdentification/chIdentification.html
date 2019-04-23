@@ -7,7 +7,7 @@
             </div>
             <div class="col-sm-8">
                 <div class="pull-right">
-                    <button class="btn btn-sm btn-primary" type="button" name="button" ng-hide="!vm.isFromChUIConfig"
+                    <button class="btn btn-sm btn-primary" type="button" name="button" ng-hide="!vm.isFromChUIConfig || vm.userData.menuAccessMap.CHfrmChType506.accessType != 'E'"
                         ng-click="vm.addDataSegment()">{{vm.vari[0].ADD_DATA_SEGMENT}}</button>
                     <button class="btn btn-sm btn-primary" type="button" name="button" ng-hide="!vm.isWorkflowEnabled"
                         ng-click="vm.openWorkflowModal()">{{vm.vari[0].WORKFLOW}}</button>
@@ -50,7 +50,7 @@
             </div>
         </div>
         <div ng-include="'./app/common/html/global/validationTypeInfo.html'" ng-show="vm.isFromChUIConfig && vm.userData.isWebAdmin"></div>
-        <div class="fixed-footer-button" ng-show="vm.isFromChUIConfig && vm.userData.isWebAdmin && vm.chTypeDomain && !vm.chTypeDomain.showHistory">
+        <div class="fixed-footer-button" ng-show="vm.isFromChUIConfig && vm.userData.isWebAdmin && vm.chTypeDomain && !vm.chTypeDomain.showHistory && vm.userData.menuAccessMap.CHfrmChType506.accessType == 'E'">
             <div class="div-display-inline">
                 <button class="btn btn-primary btn-md" type="button" name="button" ng-click="vm.saveConfiguration()">{{vm.vari[0].SAVE_CONFIGURATION}}</button>
             </div>

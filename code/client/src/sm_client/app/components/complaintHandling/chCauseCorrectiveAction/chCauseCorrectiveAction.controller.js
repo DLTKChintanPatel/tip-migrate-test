@@ -1,4 +1,4 @@
-// LINT_TAG AAFC5C62993B81B74F66EAAA8979F3982243C74A87544472435E01081BFC2DB4
+// LINT_TAG D80D27D130EEF900040400764B2CB81CFBCA0F66CBBCFBCA9755B729F2CB1184
 'use strict';
 import $log from 'hlog';
 import ComplaintHandlingController from '../complainthandling.controller';
@@ -145,7 +145,7 @@ class chCauseCorrectiveActionController extends ComplaintHandlingController {
             "helper": 'clone'
         };
 
-        if ( !this.userData.isWebAdmin || !this.isFromChUIConfig ) {
+        if ( !this.userData.isWebAdmin || !this.isFromChUIConfig || this.userData.menuAccessMap.CHfrmChType506.accessType != 'E') {
             this.sortableOptionsAdminDrawerView = {
                 "disabled": true
             };

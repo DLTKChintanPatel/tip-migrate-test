@@ -1,4 +1,4 @@
-// LINT_TAG 67707C0986601907B3C4868164082587FF3BB6F1D4672DCD035673E95E671C89
+// LINT_TAG 8E6C4606F77436DEAA8716843662B61282BAB86FF6D75261200CA84581433CFD
 'use strict';
 import $log from 'hlog';
 import ComplaintHandlingController from '../complainthandling.controller';
@@ -160,7 +160,7 @@ class chClosureController extends ComplaintHandlingController {
             "helper": 'clone'
         };
 
-        if ( !this.userData.isWebAdmin || !this.isFromChUIConfig ) {
+        if ( !this.userData.isWebAdmin || !this.isFromChUIConfig || this.userData.menuAccessMap.CHfrmChType506.accessType != 'E') {
             this.sortableOptionsCHDrawer = {
                 "disabled": true
             };

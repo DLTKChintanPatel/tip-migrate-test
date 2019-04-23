@@ -1,4 +1,4 @@
-// LINT_TAG 4E0B2DA036030DE95E00C28A0F15220979B746702505207B091152B9E32BD615
+// LINT_TAG 53E291732118F4CE1C0259379762BB6FCD07F6D9AA4A83781B63D38BAF44552E
 'use strict';
 import $log from 'hlog';
 import ComponentController from './components/components.controller';
@@ -3582,10 +3582,10 @@ class AppController extends ComponentController {
                                         "accessType": (this.userData.menuAccessMap.CHfrmChStandardLetter506 ? this.userData.menuAccessMap.CHfrmChStandardLetter506.accessType : "N")
                                     },
                                     {
-                                        "isVisible": this.userCanViewPage('CAfrmCaProcessReport416'),
+                                        "isVisible": this.userCanViewPage('CHfrmChProcessRptSetup506'),
                                         "name": lang.CH_PROCESS_REPORT_TYPE,
                                         "url": "app.chprocessreporttype.chprocessreporttypelist",
-                                        "accessType": this.userData.menuAccessMap.CAfrmCaProcessReport416 ? this.userData.menuAccessMap.CAfrmCaProcessReport416.accessType : "N"
+                                        "accessType": this.userData.menuAccessMap.CHfrmChProcessRptSetup506 ? this.userData.menuAccessMap.CHfrmChProcessRptSetup506.accessType : "N"
                                     },
                                     {
                                         "isVisible": this.userCanViewPage('CHfrmChType506'),

@@ -1,4 +1,4 @@
-// LINT_TAG 81BFB60C37A2AC300A78D95402C3D90793C70C33E2BF6DC48DC3442BAA9B7B9E
+// LINT_TAG 403A7CEAD8BF3D80CDA2FECAAABECE18678EDCEC3210B8FE896CC06F89F5193B
 'use strict';
 import $log from 'hlog';
 import { openCustomerFindForm } from '../../common/customerFindForm/customerFindForm.controller';
@@ -329,7 +329,7 @@ class ChIdentificationController extends ComplaintHandlingController {
             }
         };
 
-        if (!this.userData.isWebAdmin || !this.isFromChUIConfig) {
+        if (!this.userData.isWebAdmin || !this.isFromChUIConfig || this.userData.menuAccessMap.CHfrmChType506.accessType != 'E') {
             this.sortableOptionsCHDrawer = {
                 "disabled": true,
             };

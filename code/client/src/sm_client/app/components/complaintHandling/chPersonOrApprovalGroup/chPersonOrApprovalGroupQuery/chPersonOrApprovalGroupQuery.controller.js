@@ -1,4 +1,4 @@
-// LINT_TAG CA8FBC26C81D6EFE54C2856EAF02A34C62DDCD4498CEB99857123EB75E529E79
+// LINT_TAG 55C6C06F15FCA3C205EE79A305F78ABD873AC6301174AA3350A3B2106A6F2FE1
 
 'use strict';
 import ChPersonOrApprovalGroupController from '../chPersonOrApprovalGroup.controller';
@@ -37,7 +37,11 @@ class ChPersonOrApprovalGroupQueryController extends ChPersonOrApprovalGroupCont
     queryData() {
         if (this.domain.queryScreen === 'P') {
             const params = {
-                ...this.domain.query.person,
+                loginid: this.domain.query.person.loginId,
+                deptNum: this.domain.query.person.deptNum,
+                firstname: this.domain.query.person.firstName,
+                lastname: this.domain.query.person.lastName,
+                orderBy: this.domain.query.person.orderBy,
                 businessUnit: this.userData.businessUnit
             };
             this.chPersonOrApprovalGroupQueryService.getChPersonList(params).then(data => {
@@ -51,7 +55,8 @@ class ChPersonOrApprovalGroupQueryController extends ChPersonOrApprovalGroupCont
             });
         } else if (this.domain.queryScreen === 'A') {
             const params = {
-                ...this.domain.approvalGroup,
+                approvalGroup: this.domain.query.approvalGroup.approvalGroup,
+                description: this.domain.query.approvalGroup.description,
                 businessUnit: this.userData.businessUnit
             };
             this.chPersonOrApprovalGroupQueryService.getChApprovalGroupList(params).then(data => {
