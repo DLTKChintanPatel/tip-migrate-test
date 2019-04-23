@@ -1,6 +1,7 @@
 
 package com.tiptech.tipqadatamodel.dto;
 
+import com.tiptech.tipqadatamodel.domain.DmCustomData;
 import java.util.List;
 
 /**

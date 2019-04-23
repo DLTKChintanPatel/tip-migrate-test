@@ -1,9 +1,8 @@
 
-package com.tiptech.tipqadatamodel.dto;
+package com.tiptech.tipqadatamodel.domain;
 
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
-import com.tiptech.tipqadatamodel.domain.DomainBase;
 import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
 import com.tiptech.tipqadatamodel.util.JsonDateDetailedDeserializer;
 import com.tiptech.tipqadatamodel.util.JsonDateDetailedSerializer;
@@ -15,39 +14,38 @@ import java.util.Date;
  *
  * @author Anand
  */
-public class AmCustomData extends DomainBase{
-    private long AmCustomDataPk;
+public class DmCustomData {
+    private long DmCustomDataPk;
     private String textValue;
     private BigDecimal  numberValue;
-    @JsonSerialize(using=JsonDateDetailedSerializer.class)
-    @JsonDeserialize(using=JsonDateDetailedDeserializer.class)
+    @JsonSerialize(using= JsonDateDetailedSerializer.class)
+    @JsonDeserialize(using= JsonDateDetailedDeserializer.class)
     private Date dateValue;
     private long textMtsn;
     private long attachmentGrp;
-    @JsonSerialize(using=JsonDateDetailedSerializer.class)
-    @JsonDeserialize(using=JsonDateDetailedDeserializer.class)
+    @JsonSerialize(using= JsonDateDetailedSerializer.class)
+    @JsonDeserialize(using= JsonDateDetailedDeserializer.class)
     private Date startTime;
-    @JsonSerialize(using=JsonDateDetailedSerializer.class)
-    @JsonDeserialize(using=JsonDateDetailedDeserializer.class)
+    @JsonSerialize(using= JsonDateDetailedSerializer.class)
+    @JsonDeserialize(using= JsonDateDetailedDeserializer.class)
     private Date endTime;
     private Long elapsedTime;
     private String whoModified;
     @JsonSerialize(using=JsonDateSerializer.class)
-    @JsonDeserialize(using=JsonDateDeserializer.class)
+    @JsonDeserialize(using= JsonDateDeserializer.class)
     private Date dateModified;
     private long revision;
-    private long amsn;
-    private String screenName;
+    private long dmsn;
     private long GUiElementsFk;
     private long elementId;
     private String businessUnit;
 
-    public long getAmCustomDataPk() {
-        return AmCustomDataPk;
+    public long getDmCustomDataPk() {
+        return DmCustomDataPk;
     }
 
-    public void setAmCustomDataPk(long AmCustomDataPk) {
-        this.AmCustomDataPk = AmCustomDataPk;
+    public void setDmCustomDataPk(long DmCustomDataPk) {
+        this.DmCustomDataPk = DmCustomDataPk;
     }
 
     public String getTextValue() {
@@ -138,20 +136,12 @@ public class AmCustomData extends DomainBase{
         this.revision = revision;
     }
 
-    public long getAmsn() {
-        return amsn;
+    public long getDmsn() {
+        return dmsn;
     }
 
-    public void setAmsn(long amsn) {
-        this.amsn = amsn;
-    }
-
-    public String getScreenName() {
-        return screenName;
-    }
-
-    public void setScreenName(String screenName) {
-        this.screenName = screenName;
+    public void setDmsn(long dmsn) {
+        this.dmsn = dmsn;
     }
 
     public long getGUiElementsFk() {

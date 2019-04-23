@@ -1,5 +1,5 @@
 
-package com.tiptech.tipqadatamodel.dto;
+package com.tiptech.tipqadatamodel.domain;
 
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
@@ -14,38 +14,39 @@ import java.util.Date;
  *
  * @author Anand
  */
-public class DmCustomData {
-    private long DmCustomDataPk;
+public class GtCustomData {
+    private long GtCustomDataPk;
     private String textValue;
     private BigDecimal  numberValue;
-    @JsonSerialize(using= JsonDateDetailedSerializer.class)
-    @JsonDeserialize(using= JsonDateDetailedDeserializer.class)
+    @JsonSerialize(using=JsonDateDetailedSerializer.class)
+    @JsonDeserialize(using=JsonDateDetailedDeserializer.class)
     private Date dateValue;
     private long textMtsn;
     private long attachmentGrp;
-    @JsonSerialize(using= JsonDateDetailedSerializer.class)
-    @JsonDeserialize(using= JsonDateDetailedDeserializer.class)
+    @JsonSerialize(using=JsonDateDetailedSerializer.class)
+    @JsonDeserialize(using=JsonDateDetailedDeserializer.class)
     private Date startTime;
-    @JsonSerialize(using= JsonDateDetailedSerializer.class)
-    @JsonDeserialize(using= JsonDateDetailedDeserializer.class)
+    @JsonSerialize(using=JsonDateDetailedSerializer.class)
+    @JsonDeserialize(using=JsonDateDetailedDeserializer.class)
     private Date endTime;
     private Long elapsedTime;
     private String whoModified;
     @JsonSerialize(using=JsonDateSerializer.class)
-    @JsonDeserialize(using= JsonDateDeserializer.class)
+    @JsonDeserialize(using=JsonDateDeserializer.class)
     private Date dateModified;
     private long revision;
-    private long dmsn;
+    private long toolnum;
+    private String screenName;
     private long GUiElementsFk;
     private long elementId;
     private String businessUnit;
 
-    public long getDmCustomDataPk() {
-        return DmCustomDataPk;
+    public long getGtCustomDataPk() {
+        return GtCustomDataPk;
     }
 
-    public void setDmCustomDataPk(long DmCustomDataPk) {
-        this.DmCustomDataPk = DmCustomDataPk;
+    public void setGtCustomDataPk(long GtCustomDataPk) {
+        this.GtCustomDataPk = GtCustomDataPk;
     }
 
     public String getTextValue() {
@@ -136,12 +137,20 @@ public class DmCustomData {
         this.revision = revision;
     }
 
-    public long getDmsn() {
-        return dmsn;
+    public long getToolnum() {
+        return toolnum;
     }
 
-    public void setDmsn(long dmsn) {
-        this.dmsn = dmsn;
+    public void setToolnum(long toolnum) {
+        this.toolnum = toolnum;
+    }
+
+    public String getScreenName() {
+        return screenName;
+    }
+
+    public void setScreenName(String screenName) {
+        this.screenName = screenName;
     }
 
     public long getGUiElementsFk() {
