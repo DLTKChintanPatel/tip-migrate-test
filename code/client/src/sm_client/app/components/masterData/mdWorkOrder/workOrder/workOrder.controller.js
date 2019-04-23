@@ -312,7 +312,7 @@ class WorkOrderController extends MasterDataController {
             this.openRouteCode();
             this.useRoutingTemp = false;
         }else if(this.useWORouting){
-            this.queryWorkOrderRouting();
+            this.queryWorkOrderTemplateUsed();
             this.useWORouting = false;
         }
     }
@@ -582,6 +582,10 @@ class WorkOrderController extends MasterDataController {
                     }else if(completeWorkOrder && this.woCanClose != "N"){
                         this.workOrderData.workOrderStatus = "CLS";
                         this.saveRecord();
+                    }
+                    else if(!completeWorkOrder && this.woCanClose == "Y"){
+                        this.warningMessage = this.vari[0].WORK_ORDER_CAN_BE_CLOSED;
+                        angular.element('#warningMessWorkOrder').modal('show');
                     }
                 }
             });

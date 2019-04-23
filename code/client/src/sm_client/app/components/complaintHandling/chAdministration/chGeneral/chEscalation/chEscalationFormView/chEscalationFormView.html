@@ -14,7 +14,7 @@
     <div class="row equal-margin">
         <div class="col-md-6 col-sm-12">
             <label>{{vm.vari[0].DATE_NEXT_ESCALATION_DUE}}</label>
-            <input type="date" class="form-control" ng-model="vm.record.nextEscDateObject" ng-disabled='vm.domain.isScreenReadOnly' ng-change="vm.dataModified()"/>
+            <input type="date" class="form-control" ng-model="vm.record.nextEscDateObject" ng-disabled='vm.domain.isScreenReadOnly || vm.record.chStatus == "CLS" || vm.record.chStatus == "VD"' ng-change="vm.dataModified()"/>
         </div>
     </div>
     <div class="row equal-margin">

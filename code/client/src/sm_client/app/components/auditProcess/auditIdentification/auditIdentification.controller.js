@@ -39,6 +39,7 @@ class AuditIdentificationController extends AuditProcessController {
         this.isRecordLocked = false;
         this.$scope = $scope;
         this.$compile = $compile;
+        this.$state = $state;
 
         this.openCommodityFindForm = openCommodityFindForm;
         this.assignVariables();
@@ -431,6 +432,11 @@ class AuditIdentificationController extends AuditProcessController {
         let auditTypeRev = this.auditIdentificationData.auditTypeRev? this.auditIdentificationData.amRecord.auditTypeRev : (this.domain.getAuditIdentificationParams().auditTypeRev ? this.domain.getAuditIdentificationParams().auditTypeRev : this.domain.getAuditIdentificationParams().typeRev) ;
         this.saveUILayout(auditType, auditTypeRev);
     }
+    
+    setFieldReadOnlyStatus() {
+        return this.userData.menuAccessMap.AMfrmAmAuditMaint384 && this.userData.menuAccessMap.AMfrmAmAuditMaint384.accessType == "V";
+    }
+    
     defaultUiFields() {
 
         this.adminDrawerView = [
@@ -628,7 +634,7 @@ class AuditIdentificationController extends AuditProcessController {
                 elementType: "textarea",
                 displayLabelID: "AUDIT_SUMMARY",
                 isVisible: true,
-                isReadOnly: false,
+                isReadOnly: this.setFieldReadOnlyStatus(),
                 dataSourceName: "auditIdentificationData.amRecord",
                 ngChangeEventName: "dataUpdated",
                 bindValue: "summary",
@@ -647,7 +653,7 @@ class AuditIdentificationController extends AuditProcessController {
                 displayButtonID:"INSERT",
                 ngClickEventName: "insertMemoText",
                 isVisible: true,
-                isReadOnly: false,
+                isReadOnly: this.setFieldReadOnlyStatus(),
                 dataSourceName: "auditIdentificationData",
                 bindValue: "objCommentText",
                 ngChangeEventName: "updatedObjComment",
@@ -697,7 +703,7 @@ class AuditIdentificationController extends AuditProcessController {
                 elementType: "dropdown",
                 displayLabelID: "SITE_CODE",
                 isVisible: true,
-                isReadOnly: false,
+                isReadOnly: this.setFieldReadOnlyStatus(),
                 dataSourceName: "auditIdentificationData.amRecord",
                 bindValue: "siteCode",
                 ngChangeEventName: "dataUpdated",
@@ -713,7 +719,7 @@ class AuditIdentificationController extends AuditProcessController {
                 elementType: "date",
                 displayLabelID: "DATE_AUDIT_DUE",
                 isVisible: true,
-                isReadOnly: false,
+                isReadOnly: this.setFieldReadOnlyStatus(),
                 dataSourceName: "auditIdentificationData.amRecord",
                 ngChangeEventName: "dataUpdated",
                 bindValue: "scheduledDate",
@@ -728,7 +734,7 @@ class AuditIdentificationController extends AuditProcessController {
                 elementType: "mixedcasesearchableinput",
                 displayLabelID: "TO_BE_AUDITED",
                 isVisible: true,
-                isReadOnly: false,
+                isReadOnly: this.setFieldReadOnlyStatus(),
                 dataSourceName: "auditIdentificationData.amRecord",
                 bindValue: "toBeAudited",
                 ngChangeEventName: "dataUpdated",
@@ -759,7 +765,7 @@ class AuditIdentificationController extends AuditProcessController {
                 elementType: "mixedcasesearchableinput",
                 displayLabelID: "ASSIGNED_TO",
                 isVisible: true,
-                isReadOnly: false,
+                isReadOnly: this.setFieldReadOnlyStatus(),
                 dataSourceName: "auditIdentificationData.amRecord",
                 bindValue: "assignedTo",
                 ngChangeEventName: "dataUpdated",
@@ -794,7 +800,7 @@ class AuditIdentificationController extends AuditProcessController {
                 elementType: this.userData.restrictSupplier? "dropdown": "searchableinput",
                 displayLabelID: "FACTORY_CODE",
                 isVisible: true,
-                isReadOnly: false,
+                isReadOnly: this.setFieldReadOnlyStatus(),
                 dataSourceName: "auditIdentificationData.amRecord",
                 dropdownselection: "factoryCodeList",
                 ngChangeEventName: "dataUpdated",
@@ -811,7 +817,7 @@ class AuditIdentificationController extends AuditProcessController {
                 elementType: "searchableinput",
                 displayLabelID: "PROGRAM_CODE",
                 isVisible: true,
-                isReadOnly: false,
+                isReadOnly: this.setFieldReadOnlyStatus(),
                 dataSourceName: "auditIdentificationData.amRecord",
                 bindValue: "programCode",
                 ngChangeEventName: "dataUpdated",
@@ -875,7 +881,7 @@ class AuditIdentificationController extends AuditProcessController {
                 elementType: "dropdown",
                 displayLabelID: "FRACAS_IDENTIFIER",
                 isVisible: true,
-                isReadOnly: false,
+                isReadOnly: this.setFieldReadOnlyStatus(),
                 dataSourceName: "auditIdentificationData.amRecord",
                 dropdownselection: "fracasIdentifierList",
                 ngChangeEventName: "dataUpdated",
@@ -937,7 +943,7 @@ class AuditIdentificationController extends AuditProcessController {
                 elementType: "input",
                 displayLabelID: "CUSTOMER",
                 isVisible: true,
-                isReadOnly: false,
+                isReadOnly: this.setFieldReadOnlyStatus(),
                 dataSourceName: "auditIdentificationData.amRecord",
                 ngChangeEventName: "dataUpdated",
                 bindValue: "customerNumber",
@@ -1278,13 +1284,13 @@ class AuditIdentificationController extends AuditProcessController {
 
 
             if(!this.domain.isAuditReadOnly){
-                this.lookUpUIElementById["5"].isReadOnly = false
+                this.lookUpUIElementById["5"].isReadOnly = this.userData.menuAccessMap.AMfrmAmAuditMaint384 && this.userData.menuAccessMap.AMfrmAmAuditMaint384.accessType == "V";
                 // if(this.amTypeData.lockSiteCode == "T"){
                 //     this.lookUpUIElementById["5"].isReadOnly = true;
                 // }
 
                 this.lookUpUIElementById["11"].isReadOnly = false
-                if(this.amTypeData.lockFactoryFld == "T"){
+                if(this.amTypeData.lockFactoryFld == "T" || (this.userData.menuAccessMap.AMfrmAmAuditMaint384 && this.userData.menuAccessMap.AMfrmAmAuditMaint384.accessType == "V")){
                     this.lookUpUIElementById["11"].isReadOnly = true;
                 }
 
@@ -1989,6 +1995,7 @@ class AuditIdentificationController extends AuditProcessController {
             this.auditIdentificationData.amRecord.toBeAudited = newValue;
             this.fromToBeAudited = false;
         }
+        this.dataUpdated();
     }
 
     openAmSupplierFindForm(){
@@ -2168,6 +2175,7 @@ class AuditIdentificationController extends AuditProcessController {
     }
 
     clickOkSetAuditParameters(){
+        const self = this;
         let params={
             amsn : this.auditIdentificationData.amRecord.amsn,
             supplier: this.setParams.supplier,
@@ -2197,6 +2205,7 @@ class AuditIdentificationController extends AuditProcessController {
                 this.setHeaderInfo(this.amRecord, this.parentScope);
                 this.dataChanged = false;
                 this.clearRecordChanged();
+                self.$state.go('app.auditprocess.auditresult');
             }
         })
     }
@@ -2211,6 +2220,7 @@ class AuditIdentificationController extends AuditProcessController {
     programFindFormGridClickOK(programRowData){
         angular.element('#programQuery').modal('hide');
         this.auditIdentificationData.amRecord.programCode = programRowData[0].programCode;
+        this.dataUpdated();
     }
 
     //project find form
@@ -2223,6 +2233,7 @@ class AuditIdentificationController extends AuditProcessController {
     projectFindFormGridClickOK(projectRowData){
         angular.element('#projectQuery').modal('hide');
         this.auditIdentificationData.amRecord.project = projectRowData[0].project;
+        this.dataUpdated();
     }
 
     openZoomMemoForm(element) {
@@ -2239,6 +2250,7 @@ class AuditIdentificationController extends AuditProcessController {
     factoryFindFormGridClickOK(RowData){
         angular.element('#factoryQuery').modal('hide');
         this.auditIdentificationData.amRecord.factoryCode = RowData[0].factoryCode;
+        this.dataUpdated();
     }
 
     //Location find form
@@ -2253,6 +2265,7 @@ class AuditIdentificationController extends AuditProcessController {
     locationFindFormGridClickOK(RowData){
         angular.element('#locationQuery').modal('hide');
         this.auditIdentificationData.amRecord.location = RowData[0].locateCode;
+        this.dataUpdated();
     }
 
     drilldownApprovedBy() {

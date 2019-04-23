@@ -199,15 +199,7 @@ class AmSpecificCriteriaListController extends AmSpecificCriteriaController {
     changeSelectedRow (self) {
         let dataGrid = getGridInstance( self.amSpecificCriteriaListGridContainer );
         dataGrid.selectRows( self.domain.selectedListRow, false );
-        self.scrollToSelectedListRow( self.domain.currentCritRecordIndex );
         self.updateHeaderInfo( self.domain.selectedListRow );
-    }
-
-    // www.devexpress.com/Support/Center/Question/Details/T501746/dxdatagrid-how-to-scroll-to-the-selected-row-on-another-page
-    scrollToSelectedListRow ( rowIndex ) {
-        if ( rowIndex >= 0 ) {
-            gridScrollToRow ( this.amSpecificCriteriaListGridContainer, rowIndex );
-        }
     }
 
     getListGridColumns ( lang ) {

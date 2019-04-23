@@ -1,4 +1,4 @@
-// LINT_TAG 7D8A34CF9301BC33C57B19EE3630153880CC27D6AEA05D6762CDE65383F2C86C
+// LINT_TAG 1598D1EF5CFDF2FB0071D637350019AD9885523148539476368E9FA4BF8F5D96
 'use strict';
 import $log from 'hlog';
 import ComplaintHandlingController from '../complaintHandling.controller';
@@ -14,6 +14,7 @@ import { openProjectFindForm } from '../../common/projectFindForm/projectFindFor
 import { openContractFindForm } from '../../common/contractFindForm/contractFindForm.controller';
 import { openAlternatePartFindForm } from '../../common/alternatePartFindForm/alternatePartFindForm.controller';
 import { openProgramFindForm } from '../../common/programFindForm/programFindForm.controller';
+import { openLoginIdFindForm } from '../../common/loginIdFindForm/loginIdFindForm.controller';
 import { openStandardTextFindForm } from '../../common/standardTextFindForm/standardTextFindForm.controller';
 
 
@@ -309,7 +310,7 @@ class ChProductComplaintController extends ComplaintHandlingController {
                 }
             }
         };
-        if ( !this.userData.isWebAdmin || !this.isFromChUIConfig ) {
+        if ( !this.userData.isWebAdmin || !this.isFromChUIConfig || this.userData.menuAccessMap.CHfrmChType506.accessType != 'E') {
             this.sortableOptionsCHDrawer = {
                 "disabled": true
             };
@@ -550,13 +551,14 @@ class ChProductComplaintController extends ComplaintHandlingController {
             },
             {
                 "id": "workSupervisor",
-                "elementType": "mixedcaseinput",
+                "elementType": "searchableinputwithaddbutton",
                 "displayLabelID": "WORK_SUPERVISOR",
                 "isVisible": true,
                 "isReadOnly": false,
                 "dataSourceName": "chProductComplaint.product",
                 "bindValue": "workSupervisor",
                 "ngChangeEventName": "dataModified",
+                "ngClickEventName": "openworkSupervisorFindForm",
                 "isDrilldown": true,
                 "drilldownClickEventName": "drilldownSupervisor",
                 "isLockIconVisible": true,
@@ -844,7 +846,7 @@ class ChProductComplaintController extends ComplaintHandlingController {
             },
             {
                 "id": "quantityShipped",
-                "elementType": "input",
+                "elementType": "number",
                 "displayLabelID": "QUANTITY_SHIPPED",
                 "isVisible": true,
                 "drawRedBorder": false,
@@ -3339,6 +3341,17 @@ class ChProductComplaintController extends ComplaintHandlingController {
             }
             this.updateCommentsText();
         }
+    }
+
+    openworkSupervisorFindForm(){
+        angular.element( '#loginIdQuery' ).modal( 'show' );
+        openLoginIdFindForm(this);
+    }
+
+    loginIdFindFormGridClickOK(rows){
+        angular.element( '#loginIdQuery' ).modal( 'hide' );
+        this.chProductComplaint.product.workSupervisor = rows[0].loginId;
+        this.dataModified();
     }
 
 }

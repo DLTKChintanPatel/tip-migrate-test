@@ -1,4 +1,4 @@
-// LINT_TAG BD5DAC1F379F8F771B82556146D53182E476A503AEC4B60FF970BDAF473EB66A
+// LINT_TAG 96D468DECBFD1862588BCEB37BABB0242EDCBF68B334C9993E6F6A8DE3F7488B
 'use strict';
 import $log from 'hlog';
 import TmPersonnelMasterController from '../tmPersonnelMaster.controller'
@@ -35,7 +35,7 @@ class TmPersonnelMasterListController extends TmPersonnelMasterController {
             "accessName": '',
             "useDefault": true,
             "loadFunction": this.queryData,
-            "autoLoad": this.autoLoad,
+            "autoLoad": true,
             "ctx": this
         };
 

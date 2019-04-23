@@ -266,8 +266,8 @@ class WorkInstructionQueryController extends WorkInstructionController {
             "workSupervisor": this.domain.dataObject.mdWorkSupervisor ? this.domain.dataObject.mdWorkSupervisor : null,
             "fracasIdentifier": this.domain.dataObject.mdFracasIdentifier ? this.domain.dataObject.mdFracasIdentifier : null,
             "warehouse": this.domain.dataObject.mdWareHouse ? this.domain.dataObject.mdWareHouse : null,
-            //Serial Number
-            //Current SN Assigment only
+            "serialNmber": this.domain.dataObject.mdSerialNumber ? this.domain.dataObject.mdSerialNumber : null,
+            "mdCurrentSNAssignment": this.domain.dataObject.mdCurrentSNAssignment == true ? 'T' : (this.domain.dataObject.mdCurrentSNAssignment == false ? 'F' : this.domain.dataObject.mdCurrentSNAssignment),
             "partStdCost": this.domain.dataObject.mdPartStandardCost ? this.domain.dataObject.mdPartStandardCost : null,
             "actualCost": this.domain.dataObject.mdActualCost ? this.domain.dataObject.mdActualCost : null,
             "totalIncurredCost": this.domain.dataObject.mdTotalIncurCost ? this.domain.dataObject.mdTotalIncurCost : null,
@@ -275,8 +275,8 @@ class WorkInstructionQueryController extends WorkInstructionController {
             "templateRouteRevUsed": this.domain.dataObject.mdRoutingTemplateRev ? this.domain.dataObject.mdRoutingTemplateRev : null,
             "templateRouteNumberUsed": this.domain.dataObject.mdRoutingNum ? this.domain.dataObject.mdRoutingNum : null,
             "mrpRouteRev": this.domain.dataObject.mdMRPRev ? this.domain.dataObject.mdMRPRev : null,
-            "routeReleased": this.domain.dataObject.routingReleased ? this.domain.dataObject.routingReleased : null,
-            "routingFromHost": this.domain.dataObject.fromHost ? this.domain.dataObject.fromHost : null,
+            "routeReleased": this.domain.dataObject.routingReleased == true ? 'T' : (this.domain.dataObject.routingReleased == false ? 'F' : this.domain.dataObject.routingReleased),
+            "routingFromHost": this.domain.dataObject.fromHost == true ? 'T' : (this.domain.dataObject.fromHost == false ? 'F' : this.domain.dataObject.fromHost),
             "woRoutingTemplate": this.domain.dataObject.mdWOTemplateUsed ? this.domain.dataObject.mdWOTemplateUsed : null,
             "woRoutingTemplateRev": this.domain.dataObject.mdWOTemplateRev ? this.domain.dataObject.mdWOTemplateRev : null,
             "routeType": this.domain.dataObject.mdRoutingType ? this.domain.dataObject.mdRoutingType : null,
