@@ -1,4 +1,4 @@
-// LINT_TAG 85A57C18E60EF966F24ADEA24D91F5059047AF5EB7D3641C8080C8C0DE99E6BE
+// LINT_TAG D18117DB34FBF2E89C60640A631D21AB673CBA3C8753A0241BC90BF135C418EB
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -185,6 +185,7 @@ import org.apache.maven.shared.utils.StringUtils;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
 import org.hibernate.Transaction;
+import org.springframework.transaction.annotation.Transactional;
 
 @Service( value = "InspectionService" )
 @Scope( "singleton" )
@@ -4184,31 +4185,38 @@ public class InspectionService {
         return response;
     }
     
+    @Transactional
     public IpGetDefaultCritResponseDTO updateDefaultCriteria(IpUpdateDefaultCritRequestDTO req) throws InvalidParameterException, IOException, SQLException, Exception{
         IpGetDefaultCritResponseDTO response = new IpGetDefaultCritResponseDTO();
+        
+        Session session = sessionFactory.getCurrentSession();
+        
         IpCriteria ipCriteria = req.getCritRecord();
         
         if("".equals(req.getParentBu())){
             req.setParentBu(req.getBusinessUnit());
         }
-        IpCriteria oldCriteria = inspectionDAO.getIpCriteria(ipCriteria.getCritSn(), req.getParentBu());
-        IpCriteriaHist histRecord = new IpCriteriaHist();
-        BeanUtils.copyProperties( oldCriteria, histRecord );
-        inspectionDAO.saveOrUpdate(histRecord);
+        IpCriteria criteria = inspectionDAO.getIpCriteria(session, ipCriteria.getCritSn(), req.getParentBu());
+        copyProperties( ipCriteria, criteria );
         
-                     
         if(!isNull(ipCriteria.getIsInstTextRevised()) && ipCriteria.getIsInstTextRevised().equals("T")){
-            long instMtsn = memoService.saveMemoHtml("IP", ipCriteria.getBusinessUnit(), ipCriteria.getInstText(), ipCriteria.getInstMtsn());
-            ipCriteria.setInstMtsn(instMtsn);
+            long instMtsn = memosDAO.updateMemo(session, "IP", ipCriteria.getInstText(), ipCriteria.getBusinessUnit(), ipCriteria.getInstMtsn());
+            criteria.setInstMtsn(instMtsn);
         }
         
-        ipCriteria.setCritDate(dateUtils.getCurrentDBDate());
-        ipCriteria.setWhoModified(userInfo.getLoginId());
-        ipCriteria.setCritRev(ipCriteria.getCritRev() + 1);
+        criteria.setCritDate(utilDAO.getDBCurrentDate(session));
+        criteria.setWhoModified(userInfo.getLoginId());
+        criteria.setCritRev(criteria.getCritRev() + 1);
        
-        inspectionDAO.saveIpCriteria(ipCriteria);
+        inspectionDAO.saveIpCriteria(session, criteria);
         
-        ipCriteria.setIsInstTextRevised("F");      
+        IpCriteriaHist histRecord = new IpCriteriaHist();
+        copyProperties( criteria, histRecord );
+        session.save(histRecord);
+        
+        criteria.setIsInstTextRevised("F");    
+        
+        response.setCriteria(criteria);
         
         return response;
     }
