@@ -5,8 +5,8 @@ package com.tiptech.tipqadatamodel.domain;
 
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
-import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
-import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
+import com.tiptech.tipqadatamodel.util.JsonDateDetailedDeserializer;
+import com.tiptech.tipqadatamodel.util.JsonDateDetailedSerializer;
 import java.util.Date;
 
 /**
@@ -24,8 +24,8 @@ public class TmSetup  extends DomainBase {
      private Integer escNotify;
      private Integer escOverdue;
      private String escSentTo;
-    @JsonSerialize(using=JsonDateSerializer.class)
-    @JsonDeserialize(using=JsonDateDeserializer.class)
+    @JsonSerialize(using=JsonDateDetailedSerializer.class)
+    @JsonDeserialize(using=JsonDateDetailedDeserializer.class)
      private Date revisionDate;
      private String revisedBy;
      private Long commentsMtsn;

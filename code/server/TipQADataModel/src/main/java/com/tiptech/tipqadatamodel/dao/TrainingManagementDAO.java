@@ -928,6 +928,7 @@ public class TrainingManagementDAO extends BaseDAO {
             sql.append("\n");
         }
         
+        sql.append(" AND TM_PERSONNEL_BUM.BUSINESS_UNIT in (:buList) ");
         String qStr = sql.toString();
         logger.debug(qStr);
                 

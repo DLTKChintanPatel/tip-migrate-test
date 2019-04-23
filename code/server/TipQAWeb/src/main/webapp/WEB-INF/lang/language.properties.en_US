@@ -8844,7 +8844,7 @@ LIMIT_TOOL_REPAIR_TRANSACTIONS_TO_CURRENT_GT_TYPE = Limit Tool Repair Transactio
 ALLOW_EDIT_OF_VIEW_TRANSACTIONS = Allow Edit of View Transactions
 ROW_CAN_NOT_BE_DELETED = The row cannnot be deleted.
 COURSE_TEMPLATE_RECORD_EXIST = A Duplicate Course Template(%1%) already exist. Please re-enter.
-FIND_COURSE_TEMPLATE = Find Course TemplateALLOW_USER_TO_RECALCULATE_CONTROL_LIMITS = Allow user to Re-Calculate Control Limits
+FIND_COURSE_TEMPLATE = Find Course Template
 IP_CRITERIA = IP Criteria
 RI_CRITERIA = RI Criteria
 NC_TASKS = NC Tasks

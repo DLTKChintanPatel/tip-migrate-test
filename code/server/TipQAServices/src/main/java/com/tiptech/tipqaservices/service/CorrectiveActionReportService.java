@@ -789,10 +789,11 @@ public class CorrectiveActionReportService {
             return response;
         }
         
-        businessUnits = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
+//        businessUnits = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
         
-        List<Correct> correctData = correctiveActionDAO.getCaLateLetter(request, businessUnits);
-        JRBeanCollectionDataSource caLateLetterDataSource = new JRBeanCollectionDataSource(correctData);
+        List<Correct> correctData = correctiveActionDAO.getCaLateLetter(request, request.getBusinessUnit());
+        List<Correct> correctFilteredList = filterCaRecordsListByReportType(request.isActionLetter() ? "LTACTION" : "LTRESPONSE", correctData);
+        JRBeanCollectionDataSource caLateLetterDataSource = new JRBeanCollectionDataSource(correctFilteredList);
  
         Map parameters = new HashMap();
         byte dearr[] = userInfo.getReportHeaderImage();
@@ -830,6 +831,26 @@ public class CorrectiveActionReportService {
         reportService.exportToPdf(jasperPrint, response, "CA Late Letter.pdf");
         
         return response;
+    }
+    
+    private List<Correct> filterCaRecordsListByReportType(String reportType, List<Correct> allCaList) throws SQLException{
+        List<Correct> filteredList = new ArrayList<>();
+        Date today = dateUtils.getCurrentDBDate();
+        if("LTACTION".equals(reportType)){
+            for(Correct record: allCaList){
+                if("WFL".equals(record.getCaStatus()) && !isNull(record.getCaFlwActionDue()) && record.getCaFlwActionDue().before(today)){
+                    filteredList.add(record);
+                }
+            }
+        }
+        else{
+            for(Correct record: allCaList){
+                if("WCA".equals(record.getCaStatus()) && !isNull(record.getCaDateReq()) && ((!isNull(record.getCaExtension()) && record.getCaDateReq().before(today) && record.getCaExtension().before(today)) || (isNull(record.getCaExtension()) && record.getCaDateReq().before(today))) ){
+                    filteredList.add(record);
+                }
+            }
+        }
+        return filteredList;
     }
     
     public ReportResponseDTO generateAgingReport(CaAgingReportRequestDTO request) throws JRException, IOException, Exception {

@@ -43,7 +43,7 @@ public class TmPersonnelDAO {
     @Autowired
     private SessionFactory sessionFactory;
     
-    public List<PersonnelToSkillRelationObject> queryPersonnelToSkillRel(List<String> buList, QueryOptionsDTO qOptions, List<String> addCrit) {
+    public List<PersonnelToSkillRelationObject> queryPersonnelToSkillRel(String businessUnit, QueryOptionsDTO qOptions, List<String> addCrit) {
         StringBuilder sql = new StringBuilder( 1024 );
         
         List<SelectDTO> selects = qOptions.getSelects();
@@ -84,14 +84,15 @@ public class TmPersonnelDAO {
             sql.append("\n");
         }
         
+        sql.append(" AND TM_PERSONNEL_BUM.BUSINESS_UNIT IN = :businessUnit ");
         String qStr = sql.toString();
         logger.debug(qStr);
         
         Session session = sessionFactory.getCurrentSession();
         NativeQuery query = session.createNativeQuery(qStr);
         
-        if(qStr.contains("buList")) {
-            query.setParameterList("buList", buList);
+        if(qStr.contains("businessUnit")) {
+            query.setParameter("businessUnit", businessUnit);
         }
         
         Map<String, List> vars = qOptions.getLists();

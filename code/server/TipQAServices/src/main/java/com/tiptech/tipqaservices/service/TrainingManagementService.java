@@ -692,7 +692,7 @@ public class TrainingManagementService {
     public PersonnelToSkillRelationQueryResponseDTO queryPersonnelToSkillRel(QueryRequestDTO req) throws Throwable {
         PersonnelToSkillRelationQueryResponseDTO response = new PersonnelToSkillRelationQueryResponseDTO();
         
-        List<String> buList = businessUnitService.getListOfCBUAndMBU();
+//        List<String> buList = businessUnitService.getChildrenOrParentBusinessUnits(userInfo.getBusinessUnit());
         
         QueryOptionsDTO qOptions = queryService.processQuery(req.getQueryType(), req.getConditions());
         
@@ -705,7 +705,7 @@ public class TrainingManagementService {
         
         //String active = StringUtils.isNotEmpty(req.getrStatus()) ? req.getrStatus() : "A";
         
-        List<PersonnelToSkillRelationObject> list = tmPersonnelDAO.queryPersonnelToSkillRel(buList, qOptions, additionalCriteria);
+        List<PersonnelToSkillRelationObject> list = tmPersonnelDAO.queryPersonnelToSkillRel(userInfo.getBusinessUnit(), qOptions, additionalCriteria);
         
         response.setPersonnelToSkillRelList(list);
         
@@ -976,7 +976,7 @@ public class TrainingManagementService {
             throw new Exception("THE_SKILL_LEVEL_ENTERED_IS_NOT_VALID");
         }
 
-        if (request.isMemoTextEdited()) {
+        if (!isNull(request.isMemoTextEdited()) && request.isMemoTextEdited()) {
             tmCourseTemplate.setCtMtsn(memoService.saveMemoHtml("TM", request.getBusinessUnit(), request.getMemoText(), tmCourseTemplate.getCtMtsn()));
         }
 
