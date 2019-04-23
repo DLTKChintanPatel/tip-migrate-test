@@ -113,6 +113,7 @@ class AuditObjectiveCommentsFormController extends AuditObjectiveCommentsControl
     saveRecord() {
         if (this.validateRecord()) {
             let params = angular.copy(this.domain.currentAOCRecord);
+            let memoTxt = this.domain.currentAOCRecord.memoText;
             let isNew = (params.amObjCommentsPk ? false : true);
             let self = this;
             this.saveObjComment(params).then(data => {
@@ -122,7 +123,7 @@ class AuditObjectiveCommentsFormController extends AuditObjectiveCommentsControl
                     this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
                     self.domain.setCurrentAOC(data.objectiveComment, self.userData.businessUnit);
-
+                    this.domain.currentAOCRecord.memoText = memoTxt;
                     if (isNew) {
                         self.domain.currentRecordIndex = self.domain.aocListGridData.push(self.domain.origAOCRecord) - 1;
                     } else {
@@ -159,7 +160,7 @@ class AuditObjectiveCommentsFormController extends AuditObjectiveCommentsControl
         let self = this;
         let editorConfig = this.getDefaultHtmlEditorConfig();
         editorConfig.height = 350;
-        editorConfig.readOnly = false;
+        editorConfig.readOnly = self.domain.readOnly;
         editorConfig.onContentReady = (e) => {
             $log.info('onContentReady');
             let instance = e.component;

@@ -103,7 +103,7 @@ class AuditProcessController extends ComponentController {
             if (selectedRow && selectedRow.businessUnit == this.userData.businessUnit) {
                 if (!this.isAmSchedulingDisabled && this.domain.getSelectedListRow()) {
                     if (params.alwDelStatWa == "T" && selectedRow.auditStatus == "W") {
-                        disableDelete = false;
+                        disableDelete = true;
                     }
                     if (params.alwDelStatAll == "T") {
                         disableDelete = false;
@@ -387,7 +387,7 @@ class AuditProcessController extends ComponentController {
     //unlockAudit
     unlockAudit() {
         let params = {
-            amSn: this.domain.getSelectedListRow().amsn,
+            amSn: this.domain.selectedListRow.amsn,
             businessUnit: this.domain.getSelectedListRow().businessUnit,
             loginId: this.userData.loginId
         }

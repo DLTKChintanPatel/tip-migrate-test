@@ -14,7 +14,8 @@
                 <div class="equal-margin-forms">
                     <label class="wrap-lablel"
                         ng-attr-title="{{vm.vari[0].SEQUENCE_NUMBER}}">{{vm.vari[0].SEQUENCE_NUMBER}}</label>&nbsp;
-                    <input type="number" readonly ng-model="vm.domain.currentEscRecord.amsn">
+                    <input type="number" ng-change="vm.domain.markChanged();" ng-disabled="vm.domain.readOnly"
+                           ng-model="vm.domain.currentEscRecord.amsn">
                 </div>
             </div>
         </div>
@@ -22,7 +23,8 @@
             <div class="col-lg-8 col-md-12">
                 <div class="equal-margin-forms">
                     <label ng-attr-title="{{vm.vari[0].AUDIT_STATUS}}">{{vm.vari[0].AUDIT_STATUS}}</label>&nbsp;
-                    <input type="text" readonly ng-model="vm.domain.currentEscRecord.auditStatus">
+                    <input type="text" ng-change="vm.domain.markChanged();" ng-disabled="vm.domain.readOnly"
+                           ng-model="vm.domain.currentEscRecord.auditStatus">
                 </div>
             </div>
         </div>
