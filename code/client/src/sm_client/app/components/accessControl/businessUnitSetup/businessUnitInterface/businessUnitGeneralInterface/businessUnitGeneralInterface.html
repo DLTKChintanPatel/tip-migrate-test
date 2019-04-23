@@ -34,6 +34,43 @@
             <fieldset class="scheduler-border">
             </fieldset>
         </div>
+        <div class="col-md-8 col-sm-12">
+            <fieldset class="scheduler-border">
+                <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].RECEIPT_AUTOMATION}}">{{vm.vari[0].INBOUND_INTERFACE}}</legend>
+                <div class="row margin-btn-rows">
+                    <div class="col-sm-12">
+                        <label>
+                            <input type="checkbox" ng-disabled="vm.screenIsViewOnly" ng-change="vm.dataModified()" ng-model="vm.domain.currentBuRecord.modSupStatChng" ng-true-value="'T'" ng-false-value="'F'" > 
+                            {{vm.vari[0].MOD_SUP_STAT_CHNG}} 
+                        </label>                                  
+                    </div>
+                    <div class="col-sm-12">
+                        <label>
+                            <input type="checkbox" ng-disabled="vm.screenIsViewOnly" ng-change="vm.dataModified()" ng-model="vm.domain.currentBuRecord.allowEditRouteFromHost" ng-true-value="'T'" ng-false-value="'F'" >
+                            {{vm.vari[0].ALLOW_EDIT_ROUTE_FROM_HOST}}
+                        </label>                                    
+                    </div>
+                    <div class="col-sm-12">
+                        <label>
+                            <input type="checkbox" ng-disabled="vm.screenIsViewOnly" ng-change="vm.dataModified()" ng-model="vm.domain.currentBuRecord.useOrgForCriteria" ng-true-value="'T'" ng-false-value="'F'" >
+                            {{vm.vari[0].USE_ORG_FOR_CRITERIA}}
+                        </label>                                    
+                    </div>
+                    <div class="col-sm-12">
+                        <label>
+                            <input type="checkbox" ng-disabled="vm.screenIsViewOnly" ng-change="vm.dataModified()" ng-model="vm.domain.currentBuRecord.referentialTraceability" ng-true-value="'T'" ng-false-value="'F'" > 
+                            {{vm.vari[0].REFERENTIAL_TRACEABILITY}}  
+                        </label>                                 
+                    </div>
+                    <div class="col-sm-12">
+                        <label>
+                            <input type="checkbox" ng-disabled="vm.screenIsViewOnly" ng-change="vm.dataModified()" ng-model="vm.domain.currentBuRecord.usePickListCreateConfig" ng-true-value="'T'" ng-false-value="'F'" > 
+                            {{vm.vari[0].USE_PICK_LIST_CREATE_CONFIG}}  
+                        </label>                                 
+                    </div>
+                </div>
+            </fieldset>
+        </div>
     </div>
 </div>
 

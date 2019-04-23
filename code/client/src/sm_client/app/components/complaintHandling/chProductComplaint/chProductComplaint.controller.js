@@ -1,4 +1,4 @@
-// LINT_TAG 948A3DAB8C460E3FC1C702EB7AD2CC14214530DA9514B170C3CFDF941A0F0E8
+// LINT_TAG 1598D1EF5CFDF2FB0071D637350019AD9885523148539476368E9FA4BF8F5D96
 'use strict';
 import $log from 'hlog';
 import ComplaintHandlingController from '../complaintHandling.controller';
@@ -846,7 +846,7 @@ class ChProductComplaintController extends ComplaintHandlingController {
             },
             {
                 "id": "quantityShipped",
-                "elementType": "input",
+                "elementType": "number",
                 "displayLabelID": "QUANTITY_SHIPPED",
                 "isVisible": true,
                 "drawRedBorder": false,
