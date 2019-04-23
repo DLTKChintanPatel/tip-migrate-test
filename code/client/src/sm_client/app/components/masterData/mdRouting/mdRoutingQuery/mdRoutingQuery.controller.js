@@ -1,4 +1,4 @@
-// LINT_TAG 8EC7BFD79A1FD3E3F6B23B3234DB2B6DE77A30A3F74400899E73C346DE20F55B
+// LINT_TAG DA919B11D6D82A353681F6E4E870F03D18A1819D179BBDF3D5DE849F06AB89CA
 'use strict';
 import mdRoutingController from '../mdRouting.controller';
 import { openNonconformanceFindForm } from '../../../common/nonconformanceFindForm/nonconformanceFindForm.controller';
@@ -72,6 +72,7 @@ class mdRoutingQueryController extends mdRoutingController {
             toolNumber: this.queryData.toolNumber? this.queryData.toolNumber.toUpperCase() : "" ,
             skillLevel: this.queryData.skillLevel? this.queryData.skillLevel.toUpperCase(): "",
             rStatus: (this.active == true ? "A" : "I"),
+            planNumber: this.queryData.planNumber
         }
         this.dataService.getRoutingList(params)
             .then(data => {

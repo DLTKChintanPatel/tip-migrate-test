@@ -1,4 +1,4 @@
-// LINT_TAG B1DCBB6E7B9544D19FD02BA3BED177A3094C93EA98B162F96209C913250D706B
+// LINT_TAG 605F74CB79132EF2C84DB63D7697F4C01F1E990DCA87BCB61EF83B6B19EB87C5
 'use strict';
 import mdRoutingController from '../mdRouting.controller';
 import GridController from '../../../grid/grid.controller';
@@ -76,7 +76,12 @@ class mdRoutingListController extends mdRoutingController {
         gridConfig.onSelectionChanged = ( e ) => {
             $log.info( 'onSelectionChanged', e );  
             self.domain.selectedRoutingIndex = self.domain.routingList.indexOf(e.selectedRowsData[0]);
-            self.domain.selectedRouting = self.domain.routingList[self.domain.routingList.indexOf(e.selectedRowsData[0])];           
+            self.domain.selectedRouting = self.domain.routingList[self.domain.routingList.indexOf(e.selectedRowsData[0])];
+            if(self.domain.selectedRouting && self.domain.selectedRouting.planNumber != null){
+                self.domain.screenIsViewOnly = true;
+            }else {
+                self.domain.screenIsViewOnly = false;
+            }          
         };
         gridConfig.onRowClick = ( e ) => {
             $log.info( 'onRowClick', e );
@@ -182,6 +187,11 @@ class mdRoutingListController extends mdRoutingController {
                 dataField: 'businessUnit',
                 caption: lang.BUSINESS_UNIT
             },
+            {
+                alignment: 'center',
+                dataField: 'planNumber',
+                caption: lang.PLAN_NUMBER
+            }
        ];
        return columns;
    }
