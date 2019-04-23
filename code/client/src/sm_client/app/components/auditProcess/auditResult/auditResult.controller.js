@@ -417,7 +417,7 @@ class AuditResultController extends AuditProcessController {
                 bindValue: "resultText",
                 attachmentSettingsName: "resultAttachSettings",
                 attachmentSaveEventName: "saveResultAttachments",
-                ngChangeEventName: "inputChanged",
+                ngChangeEventName: "recChanged",
                 zoomMemoEventName: "openZoomMemoForm"
             }, {
                 id: 3,

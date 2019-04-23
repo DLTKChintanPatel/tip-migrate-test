@@ -39,6 +39,7 @@ class AuditIdentificationController extends AuditProcessController {
         this.isRecordLocked = false;
         this.$scope = $scope;
         this.$compile = $compile;
+        this.$state = $state;
 
         this.openCommodityFindForm = openCommodityFindForm;
         this.assignVariables();
@@ -1989,6 +1990,7 @@ class AuditIdentificationController extends AuditProcessController {
             this.auditIdentificationData.amRecord.toBeAudited = newValue;
             this.fromToBeAudited = false;
         }
+        this.dataUpdated();
     }
 
     openAmSupplierFindForm(){
@@ -2168,6 +2170,7 @@ class AuditIdentificationController extends AuditProcessController {
     }
 
     clickOkSetAuditParameters(){
+        const self = this;
         let params={
             amsn : this.auditIdentificationData.amRecord.amsn,
             supplier: this.setParams.supplier,
@@ -2197,6 +2200,7 @@ class AuditIdentificationController extends AuditProcessController {
                 this.setHeaderInfo(this.amRecord, this.parentScope);
                 this.dataChanged = false;
                 this.clearRecordChanged();
+                self.$state.go('app.auditprocess.auditresult');
             }
         })
     }
@@ -2211,6 +2215,7 @@ class AuditIdentificationController extends AuditProcessController {
     programFindFormGridClickOK(programRowData){
         angular.element('#programQuery').modal('hide');
         this.auditIdentificationData.amRecord.programCode = programRowData[0].programCode;
+        this.dataUpdated();
     }
 
     //project find form
@@ -2223,6 +2228,7 @@ class AuditIdentificationController extends AuditProcessController {
     projectFindFormGridClickOK(projectRowData){
         angular.element('#projectQuery').modal('hide');
         this.auditIdentificationData.amRecord.project = projectRowData[0].project;
+        this.dataUpdated();
     }
 
     openZoomMemoForm(element) {
@@ -2239,6 +2245,7 @@ class AuditIdentificationController extends AuditProcessController {
     factoryFindFormGridClickOK(RowData){
         angular.element('#factoryQuery').modal('hide');
         this.auditIdentificationData.amRecord.factoryCode = RowData[0].factoryCode;
+        this.dataUpdated();
     }
 
     //Location find form
@@ -2253,6 +2260,7 @@ class AuditIdentificationController extends AuditProcessController {
     locationFindFormGridClickOK(RowData){
         angular.element('#locationQuery').modal('hide');
         this.auditIdentificationData.amRecord.location = RowData[0].locateCode;
+        this.dataUpdated();
     }
 
     drilldownApprovedBy() {

@@ -74,6 +74,7 @@ class AmEscalationFormController extends AmEscalationController {
     loginIdFindFormGridClickOK(data) {
         angular.element('#loginIdQuery').modal('hide');
         this.domain.currentEscRecord.lastEscLoginid = data[0].loginId;
+        this.domain.markChanged();
     }
 
 }
