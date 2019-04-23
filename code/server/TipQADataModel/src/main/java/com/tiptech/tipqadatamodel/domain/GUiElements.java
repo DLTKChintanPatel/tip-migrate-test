@@ -43,7 +43,9 @@ public class GUiElements  extends DomainBase {
      private String appliesToRI;
      private String appliesToIP;
       private String appliesToCA;
-
+    private String appliesToAM;
+    private String appliesToDM;
+    private String appliesToGT;
     public GUiElements() {
     }
 
@@ -183,5 +185,29 @@ public class GUiElements  extends DomainBase {
 
     public void setAppliesToCA(String appliesToCA) {
         this.appliesToCA = appliesToCA;
+    }
+
+    public String getAppliesToAM() {
+        return appliesToAM;
+    }
+
+    public void setAppliesToAM(String appliesToAM) {
+        this.appliesToAM = appliesToAM;
+    }
+
+    public String getAppliesToDM() {
+        return appliesToDM;
+    }
+
+    public void setAppliesToDM(String appliesToDM) {
+        this.appliesToDM = appliesToDM;
+    }
+
+    public String getAppliesToGT() {
+        return appliesToGT;
+    }
+
+    public void setAppliesToGT(String appliesToGT) {
+        this.appliesToGT = appliesToGT;
     }
 }
