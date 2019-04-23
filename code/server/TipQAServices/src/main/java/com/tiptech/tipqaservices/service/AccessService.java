@@ -421,6 +421,7 @@ public class AccessService {
             mdPwadmin.setAlwAssocMfgPlan("F");
             mdPwadmin.setAlwAddRequirement("F");
             mdPwadmin.setAllowApprovalOverride("F");
+            mdPwadmin.setAlwEditWorkOrder("F");
             mdPwadmin.setMdPwadminPk(0);
         }
         response.setMdPwadmin(mdPwadmin);

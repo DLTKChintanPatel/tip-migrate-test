@@ -52,5 +52,10 @@
         <comment>Allow to override approval</comment>
       </column>
     </property>
+    <property name="alwEditWorkOrder" type="string">
+      <column name="ALW_EDIT_WORK_ORDER" not-null="true" length="1">
+        <comment>Allow user to modify Work Order Operations from the Work Instruction Menu Screen</comment>
+      </column>
+    </property>
   </class>
 </hibernate-mapping>

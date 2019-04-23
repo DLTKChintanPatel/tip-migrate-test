@@ -24,5 +24,6 @@ public class MdPwadmin extends DomainBase {
     private String alwAssocMfgPlan;
     private String alwAddRequirement;
     private String allowApprovalOverride;
+    private String alwEditWorkOrder;
     private long mdPwadminPk;
 }
