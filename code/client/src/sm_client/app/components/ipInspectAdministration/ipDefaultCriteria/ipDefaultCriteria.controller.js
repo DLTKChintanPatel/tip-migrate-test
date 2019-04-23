@@ -1,4 +1,4 @@
-// LINT_TAG 35EC9F067746EAAC3B1120F4CF0018B58EE556DE3DC863A283A52FA39A393927
+// LINT_TAG 2D3E4845018B295C9A7E685AE35281D81E422204039651B659E9D9247FC9CBF1
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -385,7 +385,11 @@ class IpDefaultCriteriaController extends ComponentController {
                     deferred.reject();
                 } else {
                     this.aqlArrayList = [];
-                    this.aqlArrayList = data.aqlSampleList;
+                    for(let item of data.aqlSampleList) {
+                        if(this.aqlArrayList.indexOf(item.aql) == -1) {
+                            this.aqlArrayList.push(item.aql);
+                        }
+                    }
                     deferred.resolve();
                 }
             });

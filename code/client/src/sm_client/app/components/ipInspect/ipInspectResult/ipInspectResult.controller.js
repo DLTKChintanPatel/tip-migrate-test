@@ -1,4 +1,4 @@
-// LINT_TAG D5AD26D315E703C690474D40926FDB077E05AC0B6CBC83F8199CDE18305955EF
+// LINT_TAG 81B585093792A397F4F52C89DD4EDAA108DB28BE83BB1B4473C2EAFCCB27E213
 'use strict';
 import $log from 'hlog';
 import IpInspectController from '../ipInspect.controller';
@@ -565,6 +565,7 @@ class IpInspectResultController extends IpInspectController {
                         "elementType":     "number",
                         "displayLabelID":  "ACCEPTED_QUANTITY_CHANGED",
                         "isVisible":       true,
+                        "isReadOnly":      !this.canEditIP(),
                         "dataSourceName":  "quantities",
                         "bindValue":       "qtyAcceptedChanged",
                         "ngBlurEventName": "updateNewAcceptedQuantity",
@@ -595,6 +596,7 @@ class IpInspectResultController extends IpInspectController {
                         "elementType":     "number",
                         "displayLabelID":  "SCRAPPED_QUANTITY_CHANGED",
                         "isVisible":       true,
+                        "isReadOnly":      !this.canEditIP(),
                         "dataSourceName":  "quantities",
                         "bindValue":       "qtyScrapChanged",
                         "ngBlurEventName": "updateNewScrappedQuantity",
@@ -625,6 +627,7 @@ class IpInspectResultController extends IpInspectController {
                         "elementType":     "number",
                         "displayLabelID":  "NONCONFORMING_QUANTITY_CHANGED",
                         "isVisible":       true,
+                        "isReadOnly":      !this.canEditIP(),
                         "dataSourceName":  "quantities",
                         "bindValue":       "qtyMrbChanged",
                         "ngBlurEventName": "updateNewNonconformQuantity",
@@ -696,7 +699,7 @@ class IpInspectResultController extends IpInspectController {
 
     attachmentBarSetup () {
         this.inspectorRemarksAttachSettings = {
-            "isViewOnly":          false,
+            "isViewOnly":          !this.canEditIP(),
             "moduleType":          "IP",
             "canInsertAttachment": false,
             "maxAttachmentSize":   0,

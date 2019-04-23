@@ -1,4 +1,4 @@
-// LINT_TAG 1525B7E4A08FA7914B9DD123399992F7EF83530F9D677879382F1DDC528460B6
+// LINT_TAG DD79E81572D5FA1F3B457D45288354D681EA0C484437F1D2E8AB94FE109583CE
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -2205,7 +2205,9 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
     }
 
     assetNumberFindFormGridClickOK(dataList, multiple) {
-        this.toolNumEntry.toolNum = dataList[0].toolNum;
+        if(dataList && dataList.length > 0) {
+            this.toolNumEntry.toolNum = dataList[0].toolNum;
+        }
         angular.element('#assetNumberQuery').modal('hide');
     }
 }
