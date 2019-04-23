@@ -1,4 +1,4 @@
-// LINT_TAG 41163F430DE9853C481583C79325A77674D10AD24B376350C7A948D4DC0C5236
+// LINT_TAG 169A24C1C21C57F907711EEBFA0137BA24C65EA67BD112A11CF4E1C5DD8E09FB
 'use strict';
 import $log from 'hlog';
 import { openPartNumberFindForm } from '../../common/partNumberFindForm/partNumberFindForm.controller';
@@ -260,7 +260,8 @@ class FaiQueryController extends FaiController {
                 "isRequired":     false,
                 "drawRedBorder":  false,
                 "dataSourceName": "domain.queryData",
-                "bindValue":      "faiComplete"
+                "bindValue":      "faiComplete",
+                "ngChangeEventName":  "checkBoxToggled"
             },
             {
                 "id":             "hardCopy",
@@ -271,7 +272,8 @@ class FaiQueryController extends FaiController {
                 "isRequired":     false,
                 "drawRedBorder":  false,
                 "dataSourceName": "domain.queryData",
-                "bindValue":      "hardCopy"
+                "bindValue":      "hardCopy",
+                "ngChangeEventName":  "checkBoxToggled"
             }
         ];
 
@@ -285,7 +287,8 @@ class FaiQueryController extends FaiController {
                 "isRequired":     false,
                 "drawRedBorder":  false,
                 "dataSourceName": "domain.queryData",
-                "bindValue":      "designChange"
+                "bindValue":      "designChange",
+                "ngChangeEventName":  "checkBoxToggled"
             },
             {
                 "id":             "configEffectiveDate",
@@ -296,7 +299,8 @@ class FaiQueryController extends FaiController {
                 "isRequired":     false,
                 "drawRedBorder":  false,
                 "dataSourceName": "domain.queryData",
-                "bindValue":      "configEffectiveDate"
+                "bindValue":      "configEffectiveDate",
+                "ngChangeEventName":  "checkBoxToggled"
             },
             {
                 "id":             "productionLapse",
@@ -307,7 +311,8 @@ class FaiQueryController extends FaiController {
                 "isRequired":     false,
                 "drawRedBorder":  false,
                 "dataSourceName": "domain.queryData",
-                "bindValue":      "productionLapse"
+                "bindValue":      "productionLapse",
+                "ngChangeEventName":  "checkBoxToggled"
             },
             {
                 "id":             "naturalManMadeEvent",
@@ -318,7 +323,8 @@ class FaiQueryController extends FaiController {
                 "isRequired":     false,
                 "drawRedBorder":  false,
                 "dataSourceName": "domain.queryData",
-                "bindValue":      "naturalManMadeEvent"
+                "bindValue":      "naturalManMadeEvent",
+                "ngChangeEventName":  "checkBoxToggled"
             },
             {
                 "id":             "toolingMaterials",
@@ -329,7 +335,8 @@ class FaiQueryController extends FaiController {
                 "isRequired":     false,
                 "drawRedBorder":  false,
                 "dataSourceName": "domain.queryData",
-                "bindValue":      "toolingMaterials"
+                "bindValue":      "toolingMaterials",
+                "ngChangeEventName":  "checkBoxToggled"
             },
             {
                 "id":             "faiOther",
@@ -341,7 +348,8 @@ class FaiQueryController extends FaiController {
                 "drawRedBorder":  false,
                 "dataSourceName": "domain.queryData",
                 "bindValue":      "faiOther",
-                "maxlength":      "255"
+                "maxlength":      "255",
+                "ngChangeEventName":  "checkBoxToggled"
             }
         ];
 
@@ -355,7 +363,8 @@ class FaiQueryController extends FaiController {
                 "isRequired":     false,
                 "drawRedBorder":  false,
                 "dataSourceName": "domain.queryData",
-                "bindValue":      "mfgSources"
+                "bindValue":      "mfgSources",
+                "ngChangeEventName":  "checkBoxToggled"
             },
             {
                 "id":             "mfgProcesses",
@@ -366,7 +375,8 @@ class FaiQueryController extends FaiController {
                 "isRequired":     false,
                 "drawRedBorder":  false,
                 "dataSourceName": "domain.queryData",
-                "bindValue":      "mfgProcesses"
+                "bindValue":      "mfgProcesses",
+                "ngChangeEventName":  "checkBoxToggled"
             },
             {
                 "id":             "mfgInspMethods",
@@ -377,7 +387,8 @@ class FaiQueryController extends FaiController {
                 "isRequired":     false,
                 "drawRedBorder":  false,
                 "dataSourceName": "domain.queryData",
-                "bindValue":      "mfgInspMethods"
+                "bindValue":      "mfgInspMethods",
+                "ngChangeEventName":  "checkBoxToggled"
             },
             {
                 "id":             "mfgLocation",
@@ -388,7 +399,8 @@ class FaiQueryController extends FaiController {
                 "isRequired":     false,
                 "drawRedBorder":  false,
                 "dataSourceName": "domain.queryData",
-                "bindValue":      "mfgLocation"
+                "bindValue":      "mfgLocation",
+                "ngChangeEventName":  "checkBoxToggled"
             }
         ];
 
@@ -403,7 +415,7 @@ class FaiQueryController extends FaiController {
                 "drawRedBorder":  false,
                 "dataSourceName": "domain.queryData",
                 "bindValue":      "customerApprovalReq",
-                "ngChangeEvent":  "checkBoxToggled"
+                "ngChangeEventName":  "checkBoxToggled"
             },
             {
                 "id":             "customerEngEval",
@@ -415,7 +427,7 @@ class FaiQueryController extends FaiController {
                 "drawRedBorder":  false,
                 "dataSourceName": "domain.queryData",
                 "bindValue":      "customerEngEval",
-                "ngChangeEvent":  "checkBoxToggled"
+                "ngChangeEventName":  "checkBoxToggled"
             },
             {
                 "id":             "customerOversightReq",
@@ -427,7 +439,7 @@ class FaiQueryController extends FaiController {
                 "drawRedBorder":  false,
                 "dataSourceName": "domain.queryData",
                 "bindValue":      "customerOversightReq",
-                "ngChangeEvent":  "checkBoxToggled"
+                "ngChangeEventName":  "checkBoxToggled"
             }
         ];
 

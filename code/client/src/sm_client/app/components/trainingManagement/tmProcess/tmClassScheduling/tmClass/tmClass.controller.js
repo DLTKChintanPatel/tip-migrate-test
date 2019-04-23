@@ -1,7 +1,7 @@
 // LINT_TAG B978E4DA7555AFADC30A18E67C6F1D19897C2B8CB64A6A9E757171B53ADE2B44
 'use strict';
 import TmClassSchedulingController from '../tmClassScheduling.controller'
-// import { openLoginIdFindForm } from '../../../../common/loginIdFindForm/loginIdFindForm.controller';
+import { openSkillLevelFindForm } from '../../../../common/skillLevelFindForm/skillLevelFindForm.controller';
 
 class TmClassController extends TmClassSchedulingController {
     constructor ( tmClassService, dataService, $state, tmclassschedulingdomain, $stateParams, $q, $scope, $compile, $location, $timeout) {
@@ -153,6 +153,19 @@ class TmClassController extends TmClassSchedulingController {
     valChanged () {
         this.domain.setCurrentModified();
     }
+
+    openSkillLevelFindFormModal(){
+        angular.element("#skillLevelQuery").modal("show");
+        openSkillLevelFindForm(this, "TM", false)
+    }
+
+    skillLevelFindFormGridClickOK(selectedRowData){
+        if(selectedRowData){
+            this.record.skillLevel= selectedRowData.skillLevel;
+            this.valChanged();
+        }
+    }
+
 
 }
 

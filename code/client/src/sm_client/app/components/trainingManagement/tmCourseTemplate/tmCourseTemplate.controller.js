@@ -1,6 +1,7 @@
 // LINT_TAG EB64870A3DE97C8F761199DA39595F95A391E57826DBDFDE42FCF78284DAC623
 
 'use strict';
+import $log from 'hlog';
 import ComponentController from './../../components.controller';
 import Enums from './../../common/enums';
 
@@ -17,8 +18,6 @@ class TmCourseTemplateController extends ComponentController {
         this.enums = new Enums();
         this.vari = this.dataService.returnLanguage();
 
-        this.domain.isScreenReadOnly = $stateParams && $stateParams.accessType && $stateParams.accessType == "E";
-
         $scope.$on( 'tip:logout', () => {
             $log.info( "tmCourseTemplate tip:logout" );
             this.removeOrAddListeners( false );
@@ -34,6 +33,60 @@ class TmCourseTemplateController extends ComponentController {
         });
 
         let self = this;
+    }
+
+    disableNext() {
+        return this.domain.recordEdited || !this.domain.currentTmCourseTemplateGridResults || !this.domain.currentTmCourseTemplateGridResults.length || this.domain.currentRecordIndex == this.domain.currentTmCourseTemplateGridResults.length - 1;
+    }
+
+    disablePrev() {
+        return this.domain.recordEdited || !this.domain.currentTmCourseTemplateGridResults || !this.domain.currentTmCourseTemplateGridResults.length || !this.domain.currentRecordIndex;
+    }
+
+    prevRecord() {
+        if (this.domain.currentTmCourseTemplateGridResults && this.domain.currentTmCourseTemplateGridResults.length > 1 && this.domain.currentRecordIndex > 0) {
+            this.domain.currentRecordIndex--;
+            this.setRecord(this.domain.currentTmCourseTemplateGridResults[this.domain.currentRecordIndex]);
+        }
+    }
+
+    nextRecord() {
+        if (this.domain.currentTmCourseTemplateGridResults && this.domain.currentTmCourseTemplateGridResults.length > 1 && this.domain.currentRecordIndex < this.domain.currentTmCourseTemplateGridResults.length - 1) {
+            this.domain.currentRecordIndex++;
+            this.setRecord(this.domain.currentTmCourseTemplateGridResults[this.domain.currentRecordIndex]);
+        }
+    }
+
+    firstRecord() {
+        if (this.domain.currentTmCourseTemplateGridResults && this.domain.currentTmCourseTemplateGridResults.length > 1) {
+            this.domain.currentRecordIndex = 0;
+            this.setRecord(this.domain.currentTmCourseTemplateGridResults[this.domain.currentRecordIndex]);
+        }
+    }
+
+    lastRecord() {
+        if (this.domain.currentTmCourseTemplateGridResults && this.domain.currentTmCourseTemplateGridResults.length > 1) {
+            this.domain.currentRecordIndex = this.domain.currentTmCourseTemplateGridResults.length - 1;
+            this.setRecord(this.domain.currentTmCourseTemplateGridResults[this.domain.currentRecordIndex]);
+        }
+    }
+
+    setRecord(record) {
+        this.domain.currentSelectedRecord = record;
+        this.domain.originalRecord = angular.copy(this.domain.currentSelectedRecord)
+        this.domain.recordEdited = false;
+        this.domain.saveDataDisable = true;
+        this.domain.newRecord = false;
+        // this.setAccess();
+        this.Scope.$broadcast('RECORD_CHANGED');
+    }
+
+    cancelData() {
+        this.domain.currentSelectedRecord = Object.assign(this.domain.currentSelectedRecord, this.domain.originalRecord);
+        this.domain.recordEdited = false;
+        this.domain.saveDataDisable = true;
+        this.domain.newRecord = false;
+        this.Scope.$broadcast('RECORD_CHANGED');
     }
 
     saveData() {
@@ -62,8 +115,11 @@ class TmCourseTemplateController extends ComponentController {
                         this.domain.originalGridData.push( data.tmCourseTemplate );
                         this.domain.tmCourseTemplateListData = angular.copy(this.domain.originalGridData);
                         this.domain.currentRecordIndex = ( this.domain.originalGridData.length - 1 );
+                        this.domain.currentTmCourseTemplateGridResults.push(data.tmCourseTemplate);
+                        this.domain.newRecord = false;
                     } else {
                         this.domain.originalGridData[this.domain.currentRecordIndex] = data.tmCourseTemplate;
+                        this.domain.currentTmCourseTemplateGridResults[this.domain.currentRecordIndex] = data.tmCourseTemplate;
                     }
                     this.domain.saveCancel();
                 }
@@ -91,6 +147,7 @@ class TmCourseTemplateController extends ComponentController {
                                 1
                             );
                             this.domain.saveCancel();
+                            this.$state.go( "app.tmcoursetemplate.tmcoursetemplatelist", {},  { "reload": 'app.tmcoursetemplate.tmcoursetemplatelist' } );
                         }
                     })
                 }
@@ -113,14 +170,9 @@ class TmCourseTemplateController extends ComponentController {
                     1
                 );
                 this.domain.saveCancel();
+                this.$state.go( "app.tmcoursetemplate.tmcoursetemplatelist", {},  { "reload": 'app.tmcoursetemplate.tmcoursetemplatelist' } );
             }
         })
-    }
-
-    cancelData() {
-        this.domain.currentSelectedRecord = Object.assign(this.domain.currentSelectedRecord, this.domain.originalRecord);
-        this.domain.recordEdited = false;
-        this.domain.saveDataDisable = true;
     }
 
     createNew() {

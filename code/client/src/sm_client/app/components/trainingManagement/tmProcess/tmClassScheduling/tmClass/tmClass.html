@@ -37,9 +37,12 @@
     <div class="row">
         <div class="col-md-12 col-sm-12">
             <fieldset class="scheduler-border">
-                <div class="col-md-4 col-sm-10">
+                <div class="col-md-4 col-sm-10 has-feedback">
                     <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].SKILL_LEVEL}}">{{vm.vari[0].SKILL_LEVEL}}</label>
                     <input type="text" maxlength="10" class="form-control" ng-model="vm.record.skillLevel" ng-change="vm.domain.recordIsEdited()">
+                    <span ng-click="vm.openSkillLevelFindFormModal()" style="pointer-events: auto;cursor:pointer; padding-right:20px;" class="form-control-feedback">
+                        <i class="fa fa-ellipsis-v"></i>
+                    </span>
                 </div>
                 <div class="col-md-8 col-sm-12">
                     <input type="text" maxlength="20" style="margin-top: 19px;" class="form-control" ng-model="vm.record.skillDesc" readonly>
@@ -303,3 +306,4 @@
 </div>
 
 <tiploginidfindform lang="vm.vari[0]" pagescope="vm"></tiploginidfindform>
+<tipskilllevelfindform lang="vm.vari[0]" pagescope="vm"></tipskilllevelfindform>

@@ -140,6 +140,12 @@ class TmSetupController extends TrainingManagementController {
         this.$state.go('app.trainingmanagement.tmsetup.tmsetupvalidation');
     }
 
+    detailedRevisionDate(){
+        if(this.domain.currentSelectedRecord){
+            this.domain.currentSelectedRecord.revisionDateString = this.dateToFrmtDateDetailed(this.domain.currentSelectedRecord.revisionDate);
+        }
+    }
+
 }
 
 export default TmSetupController;

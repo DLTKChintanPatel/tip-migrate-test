@@ -1,6 +1,7 @@
 // LINT_TAG F0AA1AA0241E118E2056162BB8F4DD1D505CABF0DAC9452C325ED25161B9BA31
 
 'use strict';
+import $log from 'hlog';
 import TmCourseTemplateController from '../tmCourseTemplate.controller';
 import { openSkillLevelFindForm } from '../../../common/skillLevelFindForm/skillLevelFindForm.controller';
 
@@ -16,11 +17,13 @@ class TmCourseTemplateCourseController extends TmCourseTemplateController {
         this.tmCourseTemplateCourseService = tmCourseTemplateCourseService;
         this.vari = this.dataService.returnLanguage();
 
-        this.domain.isScreenReadOnly = $stateParams && $stateParams.accessType && $stateParams.accessType == "E";
-
+        this.initAttachmentBars ();
         this.loadInstructionMemoText();
         this.getTrainingMethodList();
         this.getRoomSetupList();
+        this.getFollowupFrequencyList();
+
+        let self = this;
 
         $scope.$on( 'tip:logout', () => {
             $log.info( "tmCourseTemplateCourse tip:logout" );
@@ -36,7 +39,9 @@ class TmCourseTemplateCourseController extends TmCourseTemplateController {
             }
         });
 
-        let self = this;
+        $scope.$on('RECORD_CHANGED', function (event, arg) {
+            self.loadInstructionMemoText();
+        });
     }
 
     initAttachmentBars () {
@@ -57,36 +62,36 @@ class TmCourseTemplateCourseController extends TmCourseTemplateController {
     }
 
     loadInstructionMemoText () {
-        $('#coursePurposeMemo').attr('contenteditable', !this.isScreenReadOnly);
-        var deferred = this.$q.defer();
-        // crit instruction
-        let memoTextReqDto = {
-            "moduleType":   "TM",
-            "rStatus":      "A",
-            "mtsn":         this.domain.currentSelectedRecord.ctMtsn,
-            "businessUnit": this.domain.currentSelectedRecord.businessUnit
-        };
+        if(this.domain.currentSelectedRecord){
+            this.coursePurposeAttachmentSettings.attachmentGrp = this.domain.currentSelectedRecord ? this.domain.currentSelectedRecord.attachmentGrp : 0;
+            this.coursePurposeAttachmentSettings.isViewOnly = this.domain.isScreenReadOnly  || this.domain.currentSelectedRecord.rstatus == 'I'
+            $('#coursePurposeMemo').attr('contenteditable', !this.domain.isScreenReadOnly  && this.domain.currentSelectedRecord.rstatus != 'I' );
+            // crit instruction
+            let memoTextReqDto = {
+                "moduleType":   "TM",
+                "rStatus":      "A",
+                "mtsn":         this.domain.currentSelectedRecord.ctMtsn,
+                "businessUnit": this.domain.currentSelectedRecord.businessUnit
+            };
 
-        if ( memoTextReqDto.mtsn != null && memoTextReqDto.mtsn != 0 ) {
-            return this.dataService
-                .getMemoText( memoTextReqDto )
-                .then(result => result.data)
-                .then( data => {
-                    if ( data && data.memoHtml !== null && data.memoHtml !== "" ) {
-                        this.memoText = data.memoHtml;
-                    } else {
-                        this.memoText = '';
-                    }
-                    this.dataLoading = false;
-                    deferred.resolve();
-                } );
-        } else {
-            this.memoText = '';
-            this.memoTextEdited = false;
-            deferred.resolve();
+            if ( memoTextReqDto.mtsn != null && memoTextReqDto.mtsn != 0 ) {
+                this.dataService
+                    .getMemoText( memoTextReqDto )
+                    .then(result => result.data)
+                    .then( data => {
+                        if ( data && data.memoHtml !== null && data.memoHtml !== "" ) {
+                            this.memoText = data.memoHtml;
+                        } else {
+                            this.memoText = '';
+                        }
+                        $("#coursePurposeMemo").html(this.memoText);
+                    } );
+            } else {
+                this.memoText = '';
+                this.memoTextEdited = false;
+                $("#coursePurposeMemo").html('');
+            }
         }
-
-        return deferred.promise;
     }
 
     getTrainingMethodList() {
@@ -136,6 +141,10 @@ class TmCourseTemplateCourseController extends TmCourseTemplateController {
     memoTextUpdated() {
         this.domain.memoTextEdited = true;
         this.dataChanged();
+    }
+
+    coursePurposeAttachmentSaveEvent(attachmentGrp){
+        this.domain.currentSelectedRecord.attachmentGrp = attachmentGrp;
     }
 }
 
