@@ -9772,3 +9772,7 @@ PLEASE_ENTER_NEW_ROUTE_CODE_BEFORE = Please enter New Route Code before continui
 PLEASE_ENTER_NEW_ROUTE_NUMBER_BEFORE = Please enter greater then Zero New Route Code Number before continuingONLY_WAITING_INSP_PREVIEW_WARRING = Only Waiting inspections can be previewedCA_CATEGORY_CODE = CA Category Code
 COMMA_SEPARATED = Comma Separated 
 NO_FAILED_RESULTS_WITHOUT_CHILD_NCS_ARE_AVAILABLE_TO_GENERATE_NC_FROM = No failed Results without child NCs are available to Generate NC from
+PART_REVISION_DOES_NOT_MATCH_CURRENT_REVISION_CONTINUE = Part Revision does not match current Revision. Do you wish to continue?
+PART_REVISION_DOES_NOT_MATCH_CURRENT_REVISION = Part Revision does not match current Revision.
+NO_CURRENT_PART_REVISION_IS_AVAILABLE_CONTINUE = No current Part Revision is available. Do you wish to continue?
+NO_CURRENT_PART_REVISION_IS_AVAILABLE = No current Part Revision is available.

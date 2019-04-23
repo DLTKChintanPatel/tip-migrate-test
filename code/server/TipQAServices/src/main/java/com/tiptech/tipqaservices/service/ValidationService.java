@@ -1,4 +1,4 @@
-// LINT_TAG CE256D4EC007689F6B55B0D218505BA8BED9A1B3B6417007DE2C3E3860EB8062
+// LINT_TAG 22BCBA2226CEA4FE210B7774A380E3782808FB1AB3991DFF081AD9B4EC6DC751
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -364,9 +364,9 @@ public class ValidationService {
             if ( isNull(aRecord) ) {
                 resultPair.setIsSuccessful( false );
                 if(aValidationType == ValidationType.Lookup) {
-                    resultPair.setMessage( "YES_NO_VARIABLE" );
+                    resultPair.setMessage( "NO_CURRENT_PART_REVISION_IS_AVAILABLE_CONTINUE" );
                 } else {
-                    resultPair.setMessage( "VARIABLE_IS_NOT_VALID" );
+                    resultPair.setMessage( "NO_CURRENT_PART_REVISION_IS_AVAILABLE" );
                 }
             } else if ( StringUtils.equals( aPartRev, aRecord.getPartRevision() ) ) {
                 resultPair.setIsSuccessful( true );
@@ -375,9 +375,9 @@ public class ValidationService {
             } else {
                 resultPair.setIsSuccessful( false );
                 if(aValidationType == ValidationType.Lookup) {
-                    resultPair.setMessage( "YES_NO_VARIABLE" );
+                    resultPair.setMessage( "PART_REVISION_DOES_NOT_MATCH_CURRENT_REVISION_CONTINUE" );
                 } else {
-                    resultPair.setMessage( "VARIABLE_IS_NOT_VALID" );
+                    resultPair.setMessage( "PART_REVISION_DOES_NOT_MATCH_CURRENT_REVISION" );
                 }
             }
         
