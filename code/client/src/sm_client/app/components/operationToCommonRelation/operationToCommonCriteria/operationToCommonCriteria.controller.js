@@ -1,4 +1,4 @@
-// LINT_TAG 308555F366B39A8F0D7C5E59AD851680357A5973EDB51C2A1524445B1C846F50
+// LINT_TAG 7E20AAF5FEA3B23DBAB92600089DFA47F8CC98DAF0417983BB9FBC4A9E893BC
 'use strict';
 import $log from 'hlog';
 import OperationToCommonRelationController from '../operationToCommonRelation.controller';
@@ -179,6 +179,7 @@ class OperationToCommonCriteriaController extends OperationToCommonRelationContr
             let defer = $.Deferred();
             this.insertRow( e.data, defer, e );
             e.cancel = defer.promise();
+            
         };
         gridConfig.onRowInserted = ( e ) => {
             e.component.columnOption( "criteriaCode", "allowEditing", false );

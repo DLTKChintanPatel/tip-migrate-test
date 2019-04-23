@@ -1,3 +1,4 @@
+// LINT_TAG A1DB57311FE8C251466C2C9C3DCF6BF732429C959338D695FE1B809CF47A66B5
 'use strict';
 import $log from 'hlog';
 import PartGroupToCommonRelationController from '../partGroupToCommonRelation.controller';
@@ -6,12 +7,14 @@ import { gridGetSelectedRowKeys, getGridInstance, gridDoubleClick, getQueryConfi
 import { openCommonCriteriaFindForm } from '../../common/commonCriteriaFindForm/commonCriteriaFindForm.controller';
 
 class PartGroupToCommonCriteriaController extends PartGroupToCommonRelationController {
-    constructor ( partGroupToCommonCriteriaService, dataService, $state, partgrouptocommonrelationdomain, $stateParams, $q, $scope, $location, $timeout ) {
+    constructor ( partGroupToCommonCriteriaService, dataService, $state, partgrouptocommonrelationdomain, $stateParams, $q, $scope, $location, $timeout, $compile ) {
         super( 'partGroupToCommonCriteria', dataService, partgrouptocommonrelationdomain, partGroupToCommonCriteriaService, $state, $stateParams, $q, $scope, $timeout, $location );
         super.activate();
         this.parentScope = $scope.$parent.$parent.vm;
         this.partGroupToCommonCriteriaService = partGroupToCommonCriteriaService;
         this.domain = partgrouptocommonrelationdomain;
+        this.$scope = $scope;
+        this.$compile = $compile;
         this.queryButton = false;
         this.partGroupToCommonCriteriaGridContainer = this.enums.PART_GROUP_TO_COMMON_CRITERIA_GRID_CONTAINER;
         this.partGroupToCommonCriteriaGenericName = this.enums.PART_GROUP_TO_COMMON_CRITERIA_GENERIC_NAME;
@@ -174,9 +177,13 @@ class PartGroupToCommonCriteriaController extends PartGroupToCommonRelationContr
             if ( e.rowType != "data" || !e.row.isEditing ) {
                 return;
             }
-            if ( e.column.dataField === 'criteriaCode' && !e.row.inserted ) {
-                // e.component.columnOption( "StatusCode", "cssClass", 'readonly' );
-                e.component.columnOption("criteriaCode", "allowEditing", false);
+            if ( e.column.dataField === 'criteriaCode') {
+                if(!e.row.inserted ) {
+                    //e.component.columnOption( "criteriaCode", "cssClass", 'readonly' );
+                    e.component.columnOption("criteriaCode", "allowEditing", false);
+                } else {
+                    e.cellElement.append(self.$compile(`<i class="fa fa-ellipsis-v pull-right cell-findform" ng-click="vm.openCommonCriteriaForm(true)"></i>`)(self.$scope));
+                }
             }
         };
         gridConfig.onRowInserting = ( e ) => {
@@ -349,9 +356,14 @@ class PartGroupToCommonCriteriaController extends PartGroupToCommonRelationContr
         this.gridClean = true;
     }
 
-    openCommonCriteriaForm () {
+    openCommonCriteriaForm (isNew) {
+        this.isNewRow = isNew;
         angular.element( '#commonCriteriaQuery' ).modal( 'show' );
-        openCommonCriteriaFindForm( this, "IP", true );
+        if(isNew) {
+            openCommonCriteriaFindForm( this, "IP", false );
+        } else {
+            openCommonCriteriaFindForm( this, "IP", true );
+        }
     }
 
     commonCriteriaFindFormGridClickOK ( data ) {
@@ -359,33 +371,53 @@ class PartGroupToCommonCriteriaController extends PartGroupToCommonRelationContr
         let params = {
             "pgToCritList": []
         };
-        for ( var i = 0; i < data.length; i++ ) {
+        if(this.isNewRow) {
             let exists = false;
             for ( var j = 0; j < this.partGroupToCommonCriteriaGridData.length; j++ ) {
-                exists = false;
-                if ( this.partGroupToCommonCriteriaGridData[j].criteriaCode == data[i].critCode ) {
+                if ( this.partGroupToCommonCriteriaGridData[j].criteriaCode == data[0].critCode ) {
                     exists = true;
                     break;
                 }
             }
-            if ( !exists ) {
-                var opToCrit = {
-                    "partGroup":    this.domain.currentSelectedPartGroupRecord.partGroup.toUpperCase(),
-                    "criteriaCode": data[i].critCode,
-                    "businessUnit": this.userData.businessUnit,
-                    "loginId":      this.userData.loginId
-                };
-                params.pgToCritList.push( opToCrit );
-            }
-        }
-        this.partGroupToCommonCriteriaService.saveMultiplePartGroupToCommonCriteria( params ).then( data2 =>{
-            if ( data2.message ) {
-                this.warningMessage = data2.message;
+            if(exists) {
+                this.warningMessage = this.vari[0].DUPLICATE_CRITERIA_EXISTS;
+                angular.element("#pgrpToCommonRelWarningModal").modal("show");
             } else {
-                this.loadPartGroupCommonCriteriaList();
-                getGridInstance( this.partGroupToCommonCriteriaGridContainer ).refresh();
+                // add to row
+                let gi = getGridInstance( this.partGroupToCommonCriteriaGridContainer );
+                gi.cellValue(0, 'criteriaCode', data[0].critCode);
+                gi.cellValue(0, 'description', data[0].critDesc);
             }
-        } );
+            
+        } else {
+            for ( var i = 0; i < data.length; i++ ) {
+                let exists = false;
+                for ( var j = 0; j < this.partGroupToCommonCriteriaGridData.length; j++ ) {
+                    exists = false;
+                    if ( this.partGroupToCommonCriteriaGridData[j].criteriaCode == data[i].critCode ) {
+                        exists = true;
+                        break;
+                    }
+                }
+                if ( !exists ) {
+                    var opToCrit = {
+                        "partGroup":    this.domain.currentSelectedPartGroupRecord.partGroup.toUpperCase(),
+                        "criteriaCode": data[i].critCode,
+                        "businessUnit": this.userData.businessUnit,
+                        "loginId":      this.userData.loginId
+                    };
+                    params.pgToCritList.push( opToCrit );
+                }
+            }
+            this.partGroupToCommonCriteriaService.saveMultiplePartGroupToCommonCriteria( params ).then( data2 =>{
+                if ( data2.message ) {
+                    this.warningMessage = data2.message;
+                } else {
+                    this.loadPartGroupCommonCriteriaList();
+                    getGridInstance( this.partGroupToCommonCriteriaGridContainer ).refresh();
+                }
+            } );
+        }
     }
 }
 
