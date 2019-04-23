@@ -34,9 +34,15 @@ import com.tiptech.tipqaservices.dto.NcCustomDataGetResponseDTO;
 import com.tiptech.tipqaservices.dto.NcCustomDataSaveRequestDTO;
 import com.tiptech.tipqaservices.service.CustomDataCaptureService;
 import com.tiptech.tipqadatamodel.aspect.Loggable;
+import com.tiptech.tipqadatamodel.dto.AmCustomDataGetRequestDTO;
+import com.tiptech.tipqadatamodel.dto.AmCustomDataGetResponseDTO;
+import com.tiptech.tipqadatamodel.dto.DmCustomDataGetRequestDTO;
+import com.tiptech.tipqadatamodel.dto.DmCustomDataGetResponseDTO;
+import com.tiptech.tipqaservices.dto.AmCustomDataSaveRequestDTO;
 import com.tiptech.tipqaservices.dto.CaCustomDataGetRequestDTO;
 import com.tiptech.tipqaservices.dto.CaCustomDataGetResponseDTO;
 import com.tiptech.tipqaservices.dto.CaCustomDataSaveRequestDTO;
+import com.tiptech.tipqaservices.dto.DmCustomDataSaveRequestDTO;
 import com.tiptech.tipqaservices.dto.SfeSpcDataEntryUpdateRequestDTO;
 import com.tiptech.tipqaservices.dto.SfeSpcDataEntryUpdateResponseDTO;
 import org.apache.logging.log4j.LogManager;
@@ -182,6 +188,66 @@ public class CustomDataCaptureController {
         try {
             if(request != null && request.validate()){
                 response = customDataCaptureService.saveChCustomData(request);
+            }
+        } catch (Throwable e) {
+            response = new CustomElementSaveResponseDTO();
+            logger.error(e.getMessage(), e);
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "am/dataCapture/getSavedData", method = RequestMethod.PUT)
+    public @ResponseBody AmCustomDataGetResponseDTO getSavedCustomElementDataForAm(@RequestBody AmCustomDataGetRequestDTO request) {
+        AmCustomDataGetResponseDTO response = null;
+        try {
+            if(request != null && request.validate()){
+                response = customDataCaptureService.getAmCustomElementsData(request);
+            }
+        } catch (Exception e) {
+            response = new AmCustomDataGetResponseDTO();
+            logger.error(e.getMessage(), e);
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "am/dataCapture/saveData", method = RequestMethod.PUT)
+    public @ResponseBody CustomElementSaveResponseDTO saveCustomElementDataForCh(@RequestBody AmCustomDataSaveRequestDTO request) {
+        CustomElementSaveResponseDTO response = null;
+        try {
+            if(request != null && request.validate()){
+                response = customDataCaptureService.saveAmCustomData(request);
+            }
+        } catch (Throwable e) {
+            response = new CustomElementSaveResponseDTO();
+            logger.error(e.getMessage(), e);
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "dm/dataCapture/getSavedData", method = RequestMethod.PUT)
+    public @ResponseBody DmCustomDataGetResponseDTO getSavedCustomElementDataForDm(@RequestBody DmCustomDataGetRequestDTO request) {
+        DmCustomDataGetResponseDTO response = null;
+        try {
+            if(request != null && request.validate()){
+                response = customDataCaptureService.getDmCustomElementsData(request);
+            }
+        } catch (Exception e) {
+            response = new DmCustomDataGetResponseDTO();
+            logger.error(e.getMessage(), e);
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "dm/dataCapture/saveData", method = RequestMethod.PUT)
+    public @ResponseBody CustomElementSaveResponseDTO saveCustomElementDataForCh(@RequestBody DmCustomDataSaveRequestDTO request) {
+        CustomElementSaveResponseDTO response = null;
+        try {
+            if(request != null && request.validate()){
+                response = customDataCaptureService.saveDmCustomData(request);
             }
         } catch (Throwable e) {
             response = new CustomElementSaveResponseDTO();
