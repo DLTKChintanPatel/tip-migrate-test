@@ -16,6 +16,12 @@
                             </div>
                         </div>
                         <div class="row">
+                            <div class="col-md-12">
+                                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].PLAN_NUMBER}}">{{vm.vari[0].PLAN_NUMBER}}</label>
+                                <input type="number" class="form-control"  ng-disabled="vm.domain.active == false || vm.domain.screenIsViewOnly" ng-change="vm.startedEditing()" ng-model="vm.routeCode.planNumber" >
+                            </div>
+                        </div>
+                        <div class="row">
                             <div class="col-md-6">
                                 <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].ROUTING_NUMBER}}">{{vm.vari[0].ROUTING_NUMBER}}</label>
                                 <input id="routeNumber" type="number" class="form-control" ng-disabled="vm.domain.active == false || vm.domain.screenIsViewOnly || !vm.domain.newRecord" max="9999999999" ng-change="vm.startedEditing()" ng-model="vm.routeCode.routeNumber">
@@ -65,6 +71,10 @@
                             <div class="col-md-6">
                                 <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].REVISION}}">{{vm.vari[0].REVISION}}</label>
                                 <input type="text" class="form-control" ng-model="vm.routeCode.routeRev"  readonly>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].APPROVAL_STATUS}}">{{vm.vari[0].APPROVAL_STATUS}}</label>
+                                <input type="text" class="form-control" ng-disabled="vm.domain.active == false || vm.domain.screenIsViewOnly" ng-change="vm.startedEditing()" ng-model="vm.routeCode.planApprovalStatus">
                             </div>
                         </div>
                     </div>

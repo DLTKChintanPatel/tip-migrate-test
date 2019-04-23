@@ -1,4 +1,4 @@
-// LINT_TAG 248BCF8FF29915ED31B7F36C7B4EAD87BEA7F639E19AECC44D9A8EFF79D2C786
+// LINT_TAG 6435376B362C8C9F3F663ED2F1DC357AD02B28F12DF256C7251C41FF0007FB99
 'use strict';
 import masterDataController from '../masterData.controller';
 import GridController from '../../grid/grid.controller';
@@ -262,6 +262,7 @@ class mdRoutingController extends masterDataController {
             routeType: "S",
             routeReleased: "T",
             routeNumber: 1,
+            planApprovalStatus: "APPROVED"
         }
 
         this.Scope.$broadcast('ROUTING_CREATE');
