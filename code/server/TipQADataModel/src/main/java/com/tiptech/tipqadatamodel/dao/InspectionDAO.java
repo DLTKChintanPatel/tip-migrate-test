@@ -1,4 +1,4 @@
-// LINT_TAG 891AA11E0F9C12A8F9F2FB9BD58B5C8350AEC3D91AF97E46D9E80093E24FEA81
+// LINT_TAG E7D17560C5234E949B765871A8C1C8199B919FBC26229ED414688DFC5A9DA7F5
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GDefectCodes;
@@ -329,6 +329,10 @@ public class InspectionDAO extends BaseDAO {
 
         List<IpResultAudit> ipResultAuditList = cr.list();
         return ipResultAuditList;
+    }
+    
+    public void saveIpCriteria ( Session session, IpCriteria ipCriteria ) throws Exception {
+        session.saveOrUpdate( ipCriteria );
     }
 
     // This method saves the Ip Criteria when using criteria in the inspection
@@ -2644,7 +2648,10 @@ public class InspectionDAO extends BaseDAO {
     
     public IpCriteria getIpCriteria(long critSn, String busUnit) {
         Session session = sessionFactory.getCurrentSession();
-
+        return getIpCriteria(session, critSn, busUnit);
+    }
+    
+    public IpCriteria getIpCriteria(Session session, long critSn, String busUnit) {
         CriteriaBuilder builder = session.getCriteriaBuilder();
         CriteriaQuery<IpCriteria> criteria = builder.createQuery(IpCriteria.class);
         Root<IpCriteria> root = criteria.from(IpCriteria.class);

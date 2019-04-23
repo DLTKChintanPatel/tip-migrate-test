@@ -1867,17 +1867,17 @@ public class CorrectiveActionDAO extends BaseDAO {
         return sb;
     }
     
-    public List<Correct> getCaLateLetter(CaLateLetterRequestDTO request, List<String> businessUnits) {
+    public List<Correct> getCaLateLetter(CaLateLetterRequestDTO request, String businessUnit) {
         Date date = utilDAO.getDBCurrentDate();
         
         List<Correct> response = new ArrayList<>();
         Session session = sessionFactory.getCurrentSession();
         StringBuilder sb = new StringBuilder( 2048 );
 
-        sb.append(" SELECT DISTINCT ca.CANUMBER, ca.CA_SUMMARY, ca.CA_DATE_CREAT, ca.CA_DATE_REQ, ca.CA_NCNUMBER \n");
+        sb.append(" SELECT DISTINCT ca.CANUMBER, ca.CA_SUMMARY, ca.CA_DATE_CREAT, ca.CA_DATE_REQ, ca.CA_NCNUMBER, ca.CA_STATUS, ca.CA_EXTENSION, ca.CA_FLW_ACTION_DUE \n");
         sb.append(" FROM CORRECT ca \n");
-        sb.append(" WHERE ca.CA_DATE_REQ < (:date) ");
-        sb.append(" AND ca.BUSINESS_UNIT IN (:businessUnits)");
+//        sb.append(" WHERE ca.CA_DATE_REQ < (:date) ");
+        sb.append(" WHERE ca.BUSINESS_UNIT = :businessUnit ");
         sb.append(" AND ca.CA_STATUS <> 'CLS'");
         sb.append(" AND ca.CA_STATUS <> 'VD'");
         
@@ -1974,8 +1974,8 @@ public class CorrectiveActionDAO extends BaseDAO {
         }
         
         NativeQuery query = session.createNativeQuery( sb.toString() );
-        query.setParameter("date", date);
-        query.setParameterList("businessUnits", businessUnits);
+//        query.setParameter("date", date);
+        query.setParameter("businessUnit", businessUnit);
         
         if(!isNullorEmpty(request.getCaSupplier())) {
             query.setParameter("caSupplier", request.getCaSupplier());
@@ -2026,6 +2026,9 @@ public class CorrectiveActionDAO extends BaseDAO {
                 entry.setCaDateCreat((Date)result[2]);
                 entry.setCaDateReq((Date)result[3]);
                 entry.setCaNcnumber((String)result[4]);
+                entry.setCaStatus((String)result[5]);
+                entry.setCaExtension((Date)result[6]);
+                entry.setCaFlwActionDue((Date)result[7]);
                 response.add(entry);
             }
         }

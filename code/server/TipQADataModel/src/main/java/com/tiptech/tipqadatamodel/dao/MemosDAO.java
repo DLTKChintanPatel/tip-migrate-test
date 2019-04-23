@@ -23,6 +23,8 @@ import com.tiptech.tipqadatamodel.domain.RiMemoText;
 import com.tiptech.tipqadatamodel.domain.SnMemoHist;
 import com.tiptech.tipqadatamodel.domain.SnMemoText;
 import com.tiptech.tipqadatamodel.domain.SrMemoText;
+import com.tiptech.tipqadatamodel.domain.TmMemoHist;
+import com.tiptech.tipqadatamodel.domain.TmMemoText;
 import com.tiptech.tipqadatamodel.domain.ZNextId;
 import com.tiptech.tipqadatamodel.domain.facade.MemoTextIntfc;
 import java.io.BufferedReader;
@@ -72,6 +74,8 @@ public class MemosDAO extends BaseDAO {
         memoTextTableMap.put("AC_MEMO_HIST", AcMemoHist.class);
         memoTextTableMap.put("GT_MEMO_TEXT", GtMemoText.class);
         memoTextTableMap.put("GT_MEMO_HIST", GtMemoHist.class);
+        memoTextTableMap.put("TM_MEMO_TEXT", TmMemoText.class);
+        memoTextTableMap.put("TM_MEMO_HIST", TmMemoHist.class);
     }
 
     private long getMemoSN(String moduleType, String businessUnit) {

@@ -505,36 +505,64 @@ public class WorkOrderService {
         workOrderDAO.deleteWoStepRelation(workOrder.getWorkOrder(),null, businessUnits);
         
         Date now = dateUtils.getCurrentDBDate();
-        RoutingDataRequestDTO opStepReqDTO = new RoutingDataRequestDTO();
-        opStepReqDTO.setRouteCode(workOrder.getTemplateRouteCodeUsed());
-        opStepReqDTO.setRouteRev(workOrder.getTemplateRouteRevUsed());
-        opStepReqDTO.setRoutingSequenceId(workOrder.getTemplateRoutingSeqIdUsed());
-        opStepReqDTO.setBusinessUnit(workOrder.getBusinessUnit());
-        opStepReqDTO.setRouteNumber(workOrder.getTemplateRouteNumberUsed());
-        RoutingStepRelationResponseDTO opStepResponseDTO = routingCodeService.getRoutingStepRelation(opStepReqDTO);
-        for(GRouteOperationSteps opSp : opStepResponseDTO.getOperationSteps()){
-            GWorkOrderOperationSteps gWorkOrderOperationSteps = new GWorkOrderOperationSteps();
-            BeanUtils.copyProperties(workOrder, gWorkOrderOperationSteps);
-            BeanUtils.copyProperties(opSp, gWorkOrderOperationSteps);
-            if(StringHelper.isNullorEmpty(gWorkOrderOperationSteps.getOperationStatus())){
-                gWorkOrderOperationSteps.setOperationStatus("W");
-            }
-            if(gWorkOrderOperationSteps.getQtyAccepted() == null){
-                gWorkOrderOperationSteps.setQtyAccepted(BigDecimal.ZERO);
-            }
-            if(gWorkOrderOperationSteps.getQtyScrap()== null){
-                gWorkOrderOperationSteps.setQtyScrap(BigDecimal.ZERO);
-            }
-            if(gWorkOrderOperationSteps.getQtyNcr()== null){
-                gWorkOrderOperationSteps.setQtyNcr(BigDecimal.ZERO);
-            }
-            if(gWorkOrderOperationSteps.getQtyMfg()== null){
-                gWorkOrderOperationSteps.setQtyMfg(BigDecimal.ZERO);
-            }
-            gWorkOrderOperationSteps.setRouteRev(workOrder.getRouteRev());
-            gWorkOrderOperationSteps.setDateModifiedStep(now);
-            gWorkOrderOperationSteps.setWhoModifiedStep(userInfo.getLoginId());
-            workOrderDAO.saveGWorkOrderOperationSteps(gWorkOrderOperationSteps);
+        if(!StringHelper.isNullorEmpty(workOrder.getTemplateRouteCodeUsed())) {
+            RoutingDataRequestDTO opStepReqDTO = new RoutingDataRequestDTO();
+            opStepReqDTO.setRouteCode(workOrder.getTemplateRouteCodeUsed());
+            opStepReqDTO.setRouteRev(workOrder.getTemplateRouteRevUsed());
+            opStepReqDTO.setRoutingSequenceId(workOrder.getTemplateRoutingSeqIdUsed());
+            opStepReqDTO.setBusinessUnit(workOrder.getBusinessUnit());
+            opStepReqDTO.setRouteNumber(workOrder.getTemplateRouteNumberUsed());
+            RoutingStepRelationResponseDTO opStepResponseDTO = routingCodeService.getRoutingStepRelation(opStepReqDTO);
+            for(GRouteOperationSteps opSp : opStepResponseDTO.getOperationSteps()){
+                GWorkOrderOperationSteps gWorkOrderOperationSteps = new GWorkOrderOperationSteps();
+                BeanUtils.copyProperties(workOrder, gWorkOrderOperationSteps);
+                BeanUtils.copyProperties(opSp, gWorkOrderOperationSteps);
+                if(StringHelper.isNullorEmpty(gWorkOrderOperationSteps.getOperationStatus())){
+                    gWorkOrderOperationSteps.setOperationStatus("W");
+                }
+                if(gWorkOrderOperationSteps.getQtyAccepted() == null){
+                    gWorkOrderOperationSteps.setQtyAccepted(BigDecimal.ZERO);
+                }
+                if(gWorkOrderOperationSteps.getQtyScrap()== null){
+                    gWorkOrderOperationSteps.setQtyScrap(BigDecimal.ZERO);
+                }
+                if(gWorkOrderOperationSteps.getQtyNcr()== null){
+                    gWorkOrderOperationSteps.setQtyNcr(BigDecimal.ZERO);
+                }
+                if(gWorkOrderOperationSteps.getQtyMfg()== null){
+                    gWorkOrderOperationSteps.setQtyMfg(BigDecimal.ZERO);
+                }
+                gWorkOrderOperationSteps.setRouteRev(workOrder.getRouteRev());
+                gWorkOrderOperationSteps.setDateModifiedStep(now);
+                gWorkOrderOperationSteps.setWhoModifiedStep(userInfo.getLoginId());
+                workOrderDAO.saveGWorkOrderOperationSteps(gWorkOrderOperationSteps);
+            } 
+        } else if(!StringHelper.isNullorEmpty(workOrder.getWoRoutingTemplate())) {
+            List<WoOpStepResultDTO> woOpStepRelList = workOrderDAO.getWoOpStepRel(workOrder.getWoRoutingTemplate(), workOrder.getBusinessUnit(), businessUnits, workOrder.getWoRoutingTemplateRev());
+            for(WoOpStepResultDTO opSp : woOpStepRelList){
+                GWorkOrderOperationSteps gWorkOrderOperationSteps = new GWorkOrderOperationSteps();
+                BeanUtils.copyProperties(opSp, gWorkOrderOperationSteps);
+                BeanUtils.copyProperties(workOrder, gWorkOrderOperationSteps);
+                if(StringHelper.isNullorEmpty(gWorkOrderOperationSteps.getOperationStatus())){
+                    gWorkOrderOperationSteps.setOperationStatus("W");
+                }
+                if(gWorkOrderOperationSteps.getQtyAccepted() == null){
+                    gWorkOrderOperationSteps.setQtyAccepted(BigDecimal.ZERO);
+                }
+                if(gWorkOrderOperationSteps.getQtyScrap()== null){
+                    gWorkOrderOperationSteps.setQtyScrap(BigDecimal.ZERO);
+                }
+                if(gWorkOrderOperationSteps.getQtyNcr()== null){
+                    gWorkOrderOperationSteps.setQtyNcr(BigDecimal.ZERO);
+                }
+                if(gWorkOrderOperationSteps.getQtyMfg()== null){
+                    gWorkOrderOperationSteps.setQtyMfg(BigDecimal.ZERO);
+                }
+                gWorkOrderOperationSteps.setRouteRev(workOrder.getRouteRev());
+                gWorkOrderOperationSteps.setDateModifiedStep(now);
+                gWorkOrderOperationSteps.setWhoModifiedStep(userInfo.getLoginId());
+                workOrderDAO.saveGWorkOrderOperationSteps(gWorkOrderOperationSteps);
+            } 
         }
     }
 
