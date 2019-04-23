@@ -9779,4 +9779,5 @@ REFERENTIAL_TRACEABILITY = Populate Work Order Pick List with "Referential Trace
 USE_PICK_LIST_CREATE_CONFIG = Populate Lower Level of Serialized Configuration using the Work Order Pick ListPLEASE_ENTER_NEW_ROUTE_NUMBER_BEFORE = Please enter greater then Zero New Route Code Number before continuing
 ONLY_WAITING_INSP_PREVIEW_WARRING = Only Waiting inspections can be previewed
 DUPLICATE_SN_PIECE_COMBO = Duplicate Serial Number/Piece Combo
-PLEASE_SELECT_AN_CH_TYPE = = Please Select an CH Type
+PLEASE_SELECT_AN_CH_TYPE = Please Select an CH Type
+SEL_NC_TYPE = Select NC Type
