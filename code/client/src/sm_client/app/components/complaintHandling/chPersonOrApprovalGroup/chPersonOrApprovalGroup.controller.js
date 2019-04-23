@@ -1,6 +1,7 @@
-// LINT_TAG 9774BD95D6EAC9ABCD6109B9911AFD5E3EB1B00E749EC474F72FBFBF2BC1478B
+// LINT_TAG 1B6A99006CB60AF4936CAD7C65160A4C411F36E637A904E42E01D4583C78252C
 
 'use strict';
+import $log from 'hlog';
 import ComponentController from './../../components.controller';
 
 class ChPersonOrApprovalGroupController extends ComponentController {

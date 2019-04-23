@@ -1,4 +1,4 @@
-// LINT_TAG 8E6C4606F77436DEAA8716843662B61282BAB86FF6D75261200CA84581433CFD
+// LINT_TAG ED96CC8BA38119E926DC8E17222D64501415CD8197EC4B9CE213C79D48EA0695
 'use strict';
 import $log from 'hlog';
 import ComplaintHandlingController from '../complainthandling.controller';
@@ -242,6 +242,17 @@ class chClosureController extends ComplaintHandlingController {
                 "width":          'col-xs-6 col-sm-3 col-md-3',
                 "dataSourceName": "scope",
                 "bindValue":      "letterHighest",
+            },
+            {
+                "id":             "revision",
+                "elementType":    "number",
+                "displayLabelID": "REVISION",
+                "isVisible":      true,
+                "isReadOnly":     true,
+                "width":          'col-xs-6 col-sm-3 col-md-3',
+                "dataSourceName": "chLineItem",
+                "bindValue":      "revision",
+                "drawRedBorder":  false
             },
             {
                 "id":             "whoModified",
