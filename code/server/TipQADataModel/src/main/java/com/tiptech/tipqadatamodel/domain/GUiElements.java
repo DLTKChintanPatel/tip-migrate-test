@@ -42,10 +42,11 @@ public class GUiElements  extends DomainBase {
      private String appliesToCH;
      private String appliesToRI;
      private String appliesToIP;
-      private String appliesToCA;
-    private String appliesToAM;
-    private String appliesToDM;
-    private String appliesToGT;
+     private String appliesToCA;
+     private String appliesToAM;
+     private String appliesToDM;
+     private String appliesToGT;
+     
     public GUiElements() {
     }
 

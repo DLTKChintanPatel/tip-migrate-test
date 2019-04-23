@@ -617,10 +617,10 @@
     <mapping resource="com/tiptech/tipqadatamodel/domain/GtCalStdUsedHist.hbm.xml"/>
     <mapping resource="com/tiptech/tipqadatamodel/domain/GtNumResult.hbm.xml"/>
     <mapping resource="com/tiptech/tipqadatamodel/domain/GtCalResultHist.hbm.xml"/>
-<!--    <mapping resource="com/tiptech/tipqadatamodel/domain/AmCustomData.hbm.xml"/>
+    <mapping resource="com/tiptech/tipqadatamodel/domain/AmCustomData.hbm.xml"/>
     <mapping resource="com/tiptech/tipqadatamodel/domain/DmCustomData.hbm.xml"/>
     <mapping resource="com/tiptech/tipqadatamodel/domain/GtCustomData.hbm.xml"/>
     <mapping resource="com/tiptech/tipqadatamodel/domain/IpCustomData.hbm.xml"/>
-    <mapping resource="com/tiptech/tipqadatamodel/domain/RiCustomData.hbm.xml"/>-->
+    <mapping resource="com/tiptech/tipqadatamodel/domain/RiCustomData.hbm.xml"/>
   </session-factory>
 </hibernate-configuration>
