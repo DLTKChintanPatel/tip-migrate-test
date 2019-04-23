@@ -9745,7 +9745,6 @@ CONFIGURATION_AUTOMATION = Configuration Automation
 AUTO_CREATE_CONFIGURATION = When Applying a Serial Number Assignment, Auto-Create Configuration(s) where there is a Record Required by the Item Master
 AUTO_CREATE_LOT_CONFIGURATION = When Applying a Lot Number Assignment, Auto-Create Configuration(s) where there is a Record Required by the Item Master
 WORK_ORDER_AS_LOT_CODE = Assign Work Order Number as Lot Code
-EXPLODE_BOM = Explode BOM Reference Designator/ Serialized QuantitySTANDARD_COMMENT = Standard Comment
 EXPLODE_BOM = Explode BOM Reference Designator/ Serialized Quantity
 STANDARD_COMMENT = Standard Comment
 FIND_PART_CRITICALITY = Find Part Criticality
@@ -9772,3 +9771,9 @@ PLEASE_ENTER_NEW_ROUTE_CODE_BEFORE = Please enter New Route Code before continui
 PLEASE_ENTER_NEW_ROUTE_NUMBER_BEFORE = Please enter greater then Zero New Route Code Number before continuingONLY_WAITING_INSP_PREVIEW_WARRING = Only Waiting inspections can be previewedCA_CATEGORY_CODE = CA Category Code
 COMMA_SEPARATED = Comma Separated 
 NO_FAILED_RESULTS_WITHOUT_CHILD_NCS_ARE_AVAILABLE_TO_GENERATE_NC_FROM = No failed Results without child NCs are available to Generate NC from
+INBOUND_INTERFACE = Inbound Interface
+MOD_SUP_STAT_CHNG = Automatically Modify Supplier MRP Status to Unapproved if Supplier Address is Changed by the Interface
+ALLOW_EDIT_ROUTE_FROM_HOST = Allow Edit of Work Order Specific Routings that came From Host
+USE_ORG_FOR_CRITERIA = Use Organization for Criteria
+REFERENTIAL_TRACEABILITY = Populate Work Order Pick List with "Referential Traceability" from Inspections
+USE_PICK_LIST_CREATE_CONFIG = Populate Lower Level of Serialized Configuration using the Work Order Pick List
