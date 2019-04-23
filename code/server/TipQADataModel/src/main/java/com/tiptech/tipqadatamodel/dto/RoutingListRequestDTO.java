@@ -1,3 +1,4 @@
+// LINT_TAG 64C5B74DD535C61C003CF5C1B021F27BFEE6F3C67BFE49149E64FD33CD1A5723
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -38,30 +39,7 @@ public class RoutingListRequestDTO extends BaseRequestDTO{
     private String toolNumber;
     private String skillLevel;
     private long routingSequenceId;
-
-    public long getRoutingSequenceId() {
-        return routingSequenceId;
-    }
-
-    public void setRoutingSequenceId(long routingSequenceId) {
-        this.routingSequenceId = routingSequenceId;
-    }
-
-    public Date getDateRevised() {
-        return dateRevised;
-    }
-
-    public void setDateRevised(Date dateRevised) {
-        this.dateRevised = dateRevised;
-    }
-
-    public String getWhoModified() {
-        return whoModified;
-    }
-
-    public void setWhoModified(String whoModified) {
-        this.whoModified = whoModified;
-    }
+    private Long planNumber;
 
     public String getRouteCode() {
         return routeCode;
@@ -143,6 +121,22 @@ public class RoutingListRequestDTO extends BaseRequestDTO{
         this.ncNumber = ncNumber;
     }
 
+    public Date getDateRevised() {
+        return dateRevised;
+    }
+
+    public void setDateRevised(Date dateRevised) {
+        this.dateRevised = dateRevised;
+    }
+
+    public String getWhoModified() {
+        return whoModified;
+    }
+
+    public void setWhoModified(String whoModified) {
+        this.whoModified = whoModified;
+    }
+
     public String getRoutingType() {
         return routingType;
     }
@@ -197,6 +191,22 @@ public class RoutingListRequestDTO extends BaseRequestDTO{
 
     public void setSkillLevel(String skillLevel) {
         this.skillLevel = skillLevel;
+    }
+
+    public long getRoutingSequenceId() {
+        return routingSequenceId;
+    }
+
+    public void setRoutingSequenceId(long routingSequenceId) {
+        this.routingSequenceId = routingSequenceId;
+    }
+
+    public Long getPlanNumber() {
+        return planNumber;
+    }
+
+    public void setPlanNumber(Long planNumber) {
+        this.planNumber = planNumber;
     }
     
 }

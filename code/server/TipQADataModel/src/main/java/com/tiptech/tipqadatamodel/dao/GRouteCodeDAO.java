@@ -1,4 +1,4 @@
-// LINT_TAG 71284CAC93BA3D37F5985D3689A0B481BCCFE21D12B04EB48DA128B9870AEDE1
+// LINT_TAG 94CA8BD97F953A95822346920F2AB77AD939B7E07E76E649D438388E908E13EA
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -307,6 +307,10 @@ public class GRouteCodeDAO {
             }
         }
         
+        if(req.getPlanNumber() != null){
+            sql.append(" AND rc.PLAN_NUMBER = :planNumber "); 
+        }
+        
         if(!StringHelper.isNullorEmpty(req.getOperationCode())){
             if(req.getOperationCode().contains("%") || req.getOperationCode().contains("_")){
                 sql.append(" AND op.OPERATION_CODE LIKE :operationCode "); 
@@ -434,6 +438,10 @@ public class GRouteCodeDAO {
         
         if(!StringHelper.isNullorEmpty(req.getWhoModified())){
            query.setParameter("whoModified", req.getWhoModified()); 
+        }
+        
+        if(req.getPlanNumber()!= null){
+            query.setParameter("planNumber", req.getPlanNumber()); 
         }
         
         if(req.getDateRevised() != null){

@@ -1,4 +1,4 @@
-// LINT_TAG CDBE2BF1118638EFA5686E20016DE5A3A6BA91502DF891C2E6E6B48431A51CB7
+// LINT_TAG 8914549D01D8876422BDE967E5F18E8829C29CBCC34CCB3D22B24ED54F58F753
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GOperation;
@@ -220,7 +220,12 @@ public class OperationDAO extends BaseDAO {
 //        return getOperationCodeExtensionList(session, businessUnitList);
 //    }
     
-    private List<GOperationExt> getOperationCodeExtensionList(Session session, List<String> businessUnitList){
+    public List<GOperationExt> getOperationCodeExtensionList(List<String> businessUnitList, List<String> operationCodeIds) {
+        Session session = sessionFactory.getCurrentSession();
+        return getOperationCodeExtensionList(session, businessUnitList, operationCodeIds);
+    }
+    
+    private List<GOperationExt> getOperationCodeExtensionList(Session session, List<String> businessUnitList, List<String> operationCodeIds){
         
         
         List<GOperationExt> extensionList = new ArrayList<GOperationExt>();
@@ -236,8 +241,15 @@ public class OperationDAO extends BaseDAO {
                 + "GROUP BY B.OPERATION_CODE, B.BUSINESS_UNIT) C\n"
                 + "ON A.OPERATION_CODE = C.OPERATION_CODE AND A.BUSINESS_UNIT = C.BUSINESS_UNIT and A.REVISION = C.REVISION\n"
                 + "AND A.BUSINESS_UNIT IN (:businessUnitList)");
+        
+        if(operationCodeIds != null && operationCodeIds.size() > 0) {
+            sb.append(" WHERE A.OPERATION_CODE IN ( :operationCodeIds )");
+        }
         SQLQuery query = session.createSQLQuery(sb.toString()).addEntity(GOperationExt.class);
         query.setParameterList("businessUnitList", businessUnitList);
+        if(operationCodeIds != null && operationCodeIds.size() > 0) {
+           query.setParameterList("operationCodeIds", operationCodeIds); 
+        }
         extensionList = query.list();
 
         return extensionList;
@@ -251,7 +263,7 @@ public class OperationDAO extends BaseDAO {
     public OperationCodeQueryResponseDTO getOperationCodeQueryResult(Session session, OperationCodeQueryRequestDTO request, List<String> businessUnitList){
         OperationCodeQueryResponseDTO response = new OperationCodeQueryResponseDTO();
         List<GOperation> operations = getOperationCodes(session, request, businessUnitList);
-        List<GOperationExt> extensions = getOperationCodeExtensionList(session, businessUnitList);
+        List<GOperationExt> extensions = getOperationCodeExtensionList(session, businessUnitList, null);
         for(GOperation gOp : operations){
             for(GOperationExt ext : extensions){
                 if(ext.getOperationCode().equals(gOp.getOperationCode())
