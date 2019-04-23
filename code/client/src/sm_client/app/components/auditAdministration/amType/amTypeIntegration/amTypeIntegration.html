@@ -38,7 +38,7 @@
                                     ng-change="vm.dataChanged()"
                                     ng-disabled="vm.isScreenReadOnly"
                                 >
-                                <option ng-repeat="select in vm.statusCodeList"value="{{select}}">{{select}}</option>
+                                <option ng-repeat="select in vm.statusCodeList track by $index" value="{{select}}">{{select}}</option>
                                 </select>
                             </div>
                         </div> 
@@ -54,7 +54,7 @@
                                     ng-change="vm.dataChanged()"
                                     ng-disabled="vm.isScreenReadOnly"
                                 >
-                                <option ng-repeat="select in vm.statusCodeList"value="{{select}}">{{select}}</option>
+                                <option ng-repeat="select in vm.statusCodeList  track by $index" value="{{select}}">{{select}}</option>
                                 </select>
                             </div>
                         </div>

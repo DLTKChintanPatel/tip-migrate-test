@@ -1,4 +1,4 @@
-// LINT_TAG 1134E268A276932F0286E697902EF528B0B12D71DA0C0C9F1A2CA69A741243C0
+// LINT_TAG F16CE62652FA6C36F9ADC2A3AEEDD2849994EC52BE662BC2F4AC70CA5C488907
 'use strict';
 import $log from 'hlog';
 // import MDWorkOrderController from '../mdWorkOrder.controller';
@@ -13,6 +13,8 @@ import { openProductGroupFindForm } from '../../../common/productGroupFindForm/p
 import { openProductSubGroupFindForm } from '../../../common/productSubGroupFindForm/productSubGroupFindForm.controller';
 import { openCustomerFindForm } from '../../../common/customerFindForm/customerFindForm.controller';
 import { openRouteCodeFindForm } from '../../../common/routeCodeFindForm/routeCodeFindForm.controller';
+import { openLoginIdFindForm } from '../../../common/loginIdFindForm/loginIdFindForm.controller';
+
 class WOQueryController extends MasterDataController {
     constructor(woQueryService, dataService, $state, mdworkorderdomain, $stateParams, $q, $scope, $location, $timeout) {
         super('woQuery', dataService, mdworkorderdomain, woQueryService, $state, $stateParams, $q, $scope, $timeout, $location);
@@ -150,14 +152,15 @@ class WOQueryController extends MasterDataController {
         } );
     }
 
-    queryWorkOrder() {
+    queryWorkOrder(woFindField) {
+        this.woFindField = woFindField;
         angular.element('#WorkOrderFind').modal('show');
         openWorkOrderFindForm(this);
     }
 
     selectWorkOrderFind (data){
         angular.element( '#WorkOrderFind' ).modal( 'hide' );
-        this.dataObject.mdWorkOrder = data.workOrder;
+        this.dataObject[this.woFindField] = data.workOrder;
     }
 
     insertPartNumber() {
@@ -186,7 +189,7 @@ class WOQueryController extends MasterDataController {
         // findFormParams.programCode = this.dataObject.programCode;
 
         angular.element('#projectQuery').modal('show');
-        openProjectFindForm(this, findFormParams);
+        openProjectFindForm(this);
     }
 
     projectFindFormGridClickOK(rowData) {
@@ -201,7 +204,7 @@ class WOQueryController extends MasterDataController {
 
     productGroupFindFormGridClickOK(selectedRow) {
         angular.element('#productGroupQuery').modal('hide');
-        dataObject.mdProductGroup = selectedRow[0].productGroup;
+        this.dataObject.mdProductGroup = selectedRow[0].productGroup;
     }
 
     openProductSubGroupFindForm() {
@@ -233,6 +236,16 @@ class WOQueryController extends MasterDataController {
     routeCodeFindFormGridClickOK(routeCodeSelectedRow) {
         angular.element("#routeCodeQuery").modal("hide");
         this.dataObject.mdRoutingTemplateUsed = routeCodeSelectedRow.routeCode;
+    }
+
+    openLoginFindForm() {
+        angular.element('#loginIdQuery').modal('show');
+        openLoginIdFindForm(this, false);
+    }
+
+    loginIdFindFormGridClickOK(data) {
+        angular.element('#loginIdQuery').modal('hide');
+        this.dataObject.mdWorkSupervisor = data[0].loginId;
     }
 
     drilldownPlanner() {
@@ -276,9 +289,9 @@ class WOQueryController extends MasterDataController {
             "repairNumber": this.dataObject.mdRepairNum ? this.dataObject.mdRepairNum : null,
             "workSupervisor": this.dataObject.mdWorkSupervisor ? this.dataObject.mdWorkSupervisor : null,
             "fracasIdentifier": this.dataObject.mdFracasIdentifier ? this.dataObject.mdFracasIdentifier : null,
+            "serialNmber": this.dataObject.mdSerialNumber ? this.dataObject.mdSerialNumber : null,
             "warehouse": this.dataObject.mdWareHouse ? this.dataObject.mdWareHouse : null,
-            //Serial Number
-            //Current SN Assigment only
+            "mdCurrentSNAssignment": this.dataObject.mdCurrentSNAssignment == true ? 'T' : (this.dataObject.mdCurrentSNAssignment == false ? 'F' : this.dataObject.mdCurrentSNAssignment),
             "partStdCost": this.dataObject.mdPartStandardCost ? this.dataObject.mdPartStandardCost : null,
             "actualCost": this.dataObject.mdActualCost ? this.dataObject.mdActualCost : null,
             "totalIncurredCost": this.dataObject.mdTotalIncurCost ? this.dataObject.mdTotalIncurCost : null,
@@ -286,8 +299,8 @@ class WOQueryController extends MasterDataController {
             "templateRouteRevUsed": this.dataObject.mdRoutingTemplateRev ? this.dataObject.mdRoutingTemplateRev : null,
             "templateRouteNumberUsed": this.dataObject.mdRoutingNum ? this.dataObject.mdRoutingNum : null,
             "mrpRouteRev": this.dataObject.mdMRPRev ? this.dataObject.mdMRPRev : null,
-            "routeReleased": this.dataObject.routingReleased ? this.dataObject.routingReleased : null,
-            "routingFromHost": this.dataObject.fromHost ? this.dataObject.fromHost : null,
+            "routeReleased": this.dataObject.routingReleased == true ? 'T' : (this.dataObject.routingReleased == false ? 'F' : this.dataObject.routingReleased),
+            "routingFromHost": this.dataObject.fromHost == true ? 'T' : (this.dataObject.fromHost == false ? 'F' : this.dataObject.fromHost),
             "woRoutingTemplate": this.dataObject.mdWOTemplateUsed ? this.dataObject.mdWOTemplateUsed : null,
             "woRoutingTemplateRev": this.dataObject.mdWOTemplateRev ? this.dataObject.mdWOTemplateRev : null,
             "routeType": this.dataObject.mdRoutingType ? this.dataObject.mdRoutingType : null,

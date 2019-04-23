@@ -28,7 +28,7 @@
             <button class="btn" ng-attr-title="{{vm.vari[0].CANCEL}}" ng-disabled="!(vm.domain.recordEdited == true) || vm.domain.screenIsViewOnly == true" ng-click="vm.cancelWorkOrder()">
                 <i class="glyphicon glyphicon-remove noMargin"></i>
             </button>
-            <button class="btn btn-md btn-primary" ng-disabled="vm.domain.active" ng-click="vm.reactiveWorkOrder() || vm.domain.screenIsViewOnly == true">{{vm.vari[0].REACTIVATE}}
+            <button class="btn btn-md btn-primary" ng-disabled="vm.domain.active" ng-click="!vm.domain.screenIsViewOnly && vm.reactiveWorkOrder()">{{vm.vari[0].REACTIVATE}}
             </button>
         </div>
     </div>

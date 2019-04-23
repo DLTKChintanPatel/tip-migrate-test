@@ -1,4 +1,4 @@
-// LINT_TAG A29E29E9CC00FF6E92ED7F33112F664D7F7BDD2757BAEE3CE4A239428BBC5D88
+// LINT_TAG E621BA883D3E891AAB871179940D0CDA3110517E2BA3FBD5EEB38DB4CB8A793F
 'use strict';
 import $log from 'hlog';
 import SourceInspectionController from '../sourceInspection.controller';
@@ -51,7 +51,7 @@ class SourceListController extends SourceInspectionController {
         this.queryArg = {
             queryType: 'SI',
             accessName: '',
-            useDefault: false,
+            useDefault: true,
             loadFunction: this.loadSIListGrid,
             autoLoad: true,
             ctx: this

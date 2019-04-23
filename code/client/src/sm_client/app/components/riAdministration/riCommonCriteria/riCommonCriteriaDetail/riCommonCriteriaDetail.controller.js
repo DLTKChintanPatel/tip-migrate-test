@@ -1,4 +1,4 @@
-// LINT_TAG D375DA567C8AE6CF380DBB6F3872E26061FD20320EBF9B80AA9FC42B4FC6534E
+// LINT_TAG 243E0C22B9E19D2D6BE0F5B2A131721C33DB4E34B86EC0585A38140EA85919F6
 'use strict';
 import $log from 'hlog';
 import RiCommonCriteriaController from '../riCommonCriteria.controller';
@@ -473,7 +473,11 @@ class RiCommonCriteriaDetailController extends RiCommonCriteriaController {
                     deferred.reject();
                 } else {
                     this.aqlArrayList = [];
-                    this.aqlArrayList =  data.aqlSampleList;
+                    for(let item of data.aqlSampleList) {
+                        if(this.aqlArrayList.indexOf(item.aql) == -1) {
+                            this.aqlArrayList.push(item.aql);
+                        }
+                    }
                     deferred.resolve();
                 }
             } );

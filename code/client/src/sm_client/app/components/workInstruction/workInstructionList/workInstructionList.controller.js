@@ -211,7 +211,7 @@ class WorkInstructionListController extends WorkInstructionController {
             {
                 alignment: 'center',
                 dataField: 'mrpRouteRev',
-                caption: lang.MPR_REVISION
+                caption: lang.MRP_REVISION
             },
             {
                 alignment: 'center',

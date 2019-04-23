@@ -1,4 +1,4 @@
-// LINT_TAG 992838A41DB8B56214B0954A76DBC5C01C63D0DC162D26DA627BE51E15665E85
+// LINT_TAG 6128F9F71E207E2460990FCE521EA091CF9306E208BAA90553B340775F5D97A9
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -809,6 +809,10 @@ class RIResultController extends ReceivingInspectionController {
             this.failedCriteriaListGridData = []
             for (let criterion of failedCriteriaMap.values()) {
                 this.failedCriteriaListGridData.push(criterion);
+            }
+            if(this.failedCriteriaListGridData.length === 0) {
+                this.messageDialogBoxService.show(this.vari[0].NO_FAILED_RESULTS_WITHOUT_CHILD_NCS_ARE_AVAILABLE_TO_GENERATE_NC_FROM, this.enums.MESSAGE_DIALOG_BOX.OK);
+                return;
             }
             for (let criterion of this.failedCriteriaListGridData) {
                 promiseList.push(new Promise((resolve, reject) => {

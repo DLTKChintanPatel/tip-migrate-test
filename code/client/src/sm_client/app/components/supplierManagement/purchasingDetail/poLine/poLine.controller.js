@@ -1,4 +1,4 @@
-// LINT_TAG A07EB4F12462C657D9BC177BA38CA1B5851F0DD98CAF4159EF07A11F97287628
+// LINT_TAG 548E56AFFA7D045F1EC618B3622A0F129D2EB5CA42A9944F1FB2FAA3C02FE5ED
 'use strict';
 import $log from 'hlog';
 import PurchasingDetailController from '../purchasingDetail.controller';
@@ -227,17 +227,8 @@ class PoLineController extends PurchasingDetailController{
     getClauseNote(rowData){
         if (rowData.clauseMtsn && rowData.clauseMtsn != 0){
             this.poLineService.getSpecificRemarks(rowData.clauseMtsn).then(data => {
-                if (message) {
-                    if (message.indexOf("exception") >= 0) {
-                        this.warningMessage = message;
-                    } else {
-                        this.warningMessage = this.vari[0][message];
-                    }
-                    angular.element('#warningMess').modal('show');
-                } else {
-                    $log.info('selectedClauseNote return data', data);
-                    this.selectedClauseNote = data;
-                }
+                $log.info('selectedClauseNote return data', data);
+                this.selectedClauseNote = data.text;
             });
 
         }
@@ -287,6 +278,7 @@ class PoLineController extends PurchasingDetailController{
                             }
                         }
                     }
+                    dataGrid.refresh();
                     dataGrid.repaint();
 
                     this.poLineService.activeNew = true;
@@ -337,7 +329,7 @@ class PoLineController extends PurchasingDetailController{
     selectClauseRow() {
         if (this.poLineService.activeSave ) {
             // We're adding a row
-            cancelClause();
+            this.cancelClause();
         }
         this.poLineService.activeNew = true;
         this.poLineService.activeDelete = true;
@@ -356,25 +348,29 @@ class PoLineController extends PurchasingDetailController{
         params.clauseCode = cc;
         params.poLine = pol;
         params.poNumber = po;
-        params.shipmentNum = 0;
+        params.shipmentNum = dataGrid.cellValue(0, "shipmentNumber");
         self.poLineService.createClause(params).then(response => {
             if (response != null) {
-                // save to model
-                dataGrid.saveEditData();
-                //
-                var cl = self.poLineService.currentPOLine.clauses;
-                for (var i = 0; i < cl.length; i++) {
-                    var c = cl[i];
-                    if (c.clauseCode !== cc) {
-                        continue;
+                if(response.message) {
+                    this.messageDialogBoxService.show(this.getVariMessage(response.message), this.enums.MESSAGE_DIALOG_BOX.OK);
+                } else {
+                    // save to model
+                    dataGrid.saveEditData();
+                    //
+                    var cl = self.poLineService.currentPOLine.clauses;
+                    for (var i = 0; i < cl.length; i++) {
+                        var c = cl[i];
+                        if (c.clauseCode !== cc) {
+                            continue;
+                        }
+                        c.riPoLineItemClausePk = response.riPoLineItemClausePk;
+                        break;
                     }
-                    c.riPoLineItemClausePk = response.riPoLineItemClausePk;
-                    break;
+                    this.poLineService.activeNew = true;
+                    this.poLineService.activeDelete = false;
+                    this.poLineService.activeSave = false;
+                    this.poLineService.activeCancel = false;
                 }
-                this.poLineService.activeNew = true;
-                this.poLineService.activeDelete = false;
-                this.poLineService.activeSave = false;
-                this.poLineService.activeCancel = false;
             }
         });
     }

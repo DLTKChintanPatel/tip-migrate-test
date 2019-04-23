@@ -170,7 +170,7 @@
         </div> -->
 
         <div ng-include="'./app/common/html/global/validationTypeInfo.html'" ng-show="vm.domain.isFromUIConfiguration"></div>
-        <div class="footer-button pull-right" ng-show="vm.domain.isFromUIConfiguration && vm.userData.isWebAdmin">
+        <div class="fixed-footer-button" style="z-index: 1000" ng-show="vm.domain.isFromUIConfiguration && vm.userData.isWebAdmin">
             <div class="div-display-inline">
                 <button class="btn btn-primary btn-md" type="button" name="button" ng-click="vm.saveConfiguration()">{{vm.vari[0].SAVE_CONFIGURATION}}</button>
             </div>
