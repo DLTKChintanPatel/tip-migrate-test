@@ -1,3 +1,4 @@
+// LINT_TAG ABC25BC385C0AC41966EF090D982863D33C82C690ABCB4884D97332B86C6BA31
 'use strict';
 import $log from 'hlog';
 import PartGroupToCommonRelationController from '../partGroupToCommonRelation.controller';
@@ -226,7 +227,8 @@ class PartGroupToCommonCriteriaController extends PartGroupToCommonRelationContr
                 angular.element("#pgrpToCommonRelWarningModal").modal("show");
                 row.critCodeOrder = this.currentCriteriaRecord.critCodeOrder;
                 row.operationCode = this.currentCriteriaRecord.operationCode;
-                defer.reject( this.warningMessage );
+                defer.resolve( true ); //e.cancel = true;
+                angular.element("#pgrpToCommonRelWarningModal").modal("show");
             } else {
                 let params2 = {
                     "partGroup":    this.domain.currentSelectedPartGroupRecord.partGroup.toUpperCase(),
@@ -258,7 +260,8 @@ class PartGroupToCommonCriteriaController extends PartGroupToCommonRelationContr
         var newRow = e;
         if(!row.criteriaCode){
             this.warningMessage = this.vari[0].PLEASE_ENTER_VALID_CRITERIA;
-            defer.reject ( this.warningMessage);
+            defer.resolve( true ); //e.cancel = true;
+            angular.element("#pgrpToCommonRelWarningModal").modal("show");
         }else{
             let params = {
                 "partGroup":     this.domain.currentSelectedPartGroupRecord.partGroup.toUpperCase(),
@@ -286,9 +289,7 @@ class PartGroupToCommonCriteriaController extends PartGroupToCommonRelationContr
                         this.warningMessage = data.message;
                     }
                     angular.element("#pgrpToCommonRelWarningModal").modal("show");
-                    defer.reject( this.warningMessage );
-                   
-                    // e.cancel();
+                    defer.resolve( true ); //e.cancel = true;
                 } else {
                     let params2 = {
                         "partGroup":     this.domain.currentSelectedPartGroupRecord.partGroup.toUpperCase(),
@@ -331,8 +332,8 @@ class PartGroupToCommonCriteriaController extends PartGroupToCommonRelationContr
         this.partGroupToCommonCriteriaService.deletePartGroupToCommonCriteria( params ).then( data =>{
             if ( data.message ) {
                 this.warningMessage = data.message;
-                defer.reject( this.warningMessage );
-                e.cancel();
+                defer.resolve( true ); //e.cancel = true;
+                angular.element("#pgrpToCommonRelWarningModal").modal("show");
             } else {
                 defer.resolve();
             }
@@ -376,6 +377,9 @@ class PartGroupToCommonCriteriaController extends PartGroupToCommonRelationContr
                     "loginId":      this.userData.loginId
                 };
                 params.pgToCritList.push( opToCrit );
+            } else {
+                this.warningMessage = this.vari[0].DUPLICATE_RELATION_WARN;    
+                angular.element("#pgrpToCommonRelWarningModal").modal("show");
             }
         }
         this.partGroupToCommonCriteriaService.saveMultiplePartGroupToCommonCriteria( params ).then( data2 =>{

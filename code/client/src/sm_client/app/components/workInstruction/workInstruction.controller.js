@@ -1,4 +1,4 @@
-// LINT_TAG 26297D846CB52BD4CAC5CBF891F34C4EBCE5467F335FC9AFEFB3BD3247D9B16F
+// LINT_TAG EF7819C69022EC8409AB33D095937180EFDCDA22971AE1F3AD9D371CF8A8A97B
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -141,7 +141,7 @@ class WorkInstructionController extends ComponentController {
         this.domain.workInstructions.specificInstructionsHeaderText = "";
     }
 
-    getSpecificInstructionList (selectedOpStep ) {
+    getSpecificInstructionList (selectedOpStep, navigate) {
         this.clearSpecificInstructionDomain();
         let selectedRecord = this.domain.workInstructions.header;
         let params = {
@@ -162,7 +162,9 @@ class WorkInstructionController extends ComponentController {
                 } else {
                     this.domain.workInstructions.specificInstructionList = data.data.specInstructionList;
                     this.scope.$broadcast( 'OP_STEP_CHANGED' );
-                    this.navigateToSpecificInstructionTab();
+                    if(navigate) {
+                        this.navigateToSpecificInstructionTab();
+                    }
                 }
             } );
     }

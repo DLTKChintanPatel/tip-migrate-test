@@ -1,7 +1,7 @@
-// LINT_TAG B78488BB1A3A891E476A01C3E42BDE81F375EAD855B53528FE19AADF9DE0DF12
+// LINT_TAG CEC24D5165FBEFBB832BEEF02FA148BFEB8B189D210D3799AB4B6C2C5ED193A0
 'use strict';
 import WorkInstructionController from '../workInstruction.controller';
-import GridController from '../../grid/grid.controller';
+import GridController, { gridDoubleClick } from '../../grid/grid.controller';
 import { getGridInstance, initGridStateStoring } from '../../grid/grid.controller';
 import $log from 'hlog';
 
@@ -78,7 +78,11 @@ class WorkInstructionStepRelationController extends WorkInstructionController {
         };
         gridConfig.onRowClick = ( e ) => {
             $log.info( 'onRowClick', e );
-            this.getSpecificInstructionList(self.domain.workInstructions.selectedOperationStep);
+            if (gridDoubleClick(e)) {
+                this.getSpecificInstructionList(self.domain.workInstructions.selectedOperationStep, true);
+            } else {
+                this.getSpecificInstructionList(self.domain.workInstructions.selectedOperationStep);
+            }
         };
         return gridConfig;
     }
