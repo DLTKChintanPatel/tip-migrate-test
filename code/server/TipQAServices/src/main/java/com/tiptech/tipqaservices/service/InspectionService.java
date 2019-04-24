@@ -1,4 +1,4 @@
-// LINT_TAG 947C87D8E98097152F07E37A57FB221B9E7A845F45CC08EC9C72E3E989C583DB
+// LINT_TAG FBE6549628C752B7B4ABEB51BE3EA7266A17480366C5A37F393B990F7976A2E
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -3392,7 +3392,7 @@ public class InspectionService {
         if ( StringUtils.isEmpty( businessUnit ) ) {
             businessUnit = userInfo.getBusinessUnit();
         }
-        //List<String> buList = businessUnitService.getChildrenOrParentBusinessUnits( businessUnit );
+        List<String> buList = businessUnitService.getChildrenOrParentBusinessUnits( businessUnit );
         List<String> criteria = new ArrayList<>();
         Map<String, Object> values = new HashMap<>();
         
@@ -3429,7 +3429,7 @@ public class InspectionService {
         valcnt = addCriteria( req.getCompletedBy(), "IP_FIRST_RECEIPT.COMPLETED_BY", valcnt, criteria, values );
         valcnt = addCriteria( req.getDateCompleted(), "IP_FIRST_RECEIPT.DATE_COMPLETED", valcnt, criteria, values );
         
-        List<FaiDTO> list = inspectionDAO.queryFai( businessUnit, criteria, values );
+        List<FaiDTO> list = inspectionDAO.queryFai( buList, criteria, values );
         // export restricted?
         List<FaiDTO> res = new ArrayList<>();
         for ( FaiDTO dto : list ) {

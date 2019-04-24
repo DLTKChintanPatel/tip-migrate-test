@@ -1,4 +1,4 @@
-// LINT_TAG 217E46DEC116FADC4EE4A281229F6F90F743A66F7AB5C9CAF24A8D082B79F55B
+// LINT_TAG CB9045ACC54A2980C755AD5269735CF64F5407D3177DD51C7E12358FE88633A8
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GDefectCodes;
@@ -2430,13 +2430,13 @@ public class InspectionDAO extends BaseDAO {
         return dto;
     }
 
-    public List<FaiDTO> queryFai ( String busUnit, List<String> criteria, Map<String, Object> values ) {
+    public List<FaiDTO> queryFai ( List<String> buList, List<String> criteria, Map<String, Object> values ) {
         StringBuilder sql = new StringBuilder( 2048 );
         sql.append( faiDtoSelect() );
         sql.append( "FROM IP_FIRST_RECEIPT \n" );
         sql.append( "LEFT JOIN IP_RECORD ON IP_RECORD.BUSINESS_UNIT = IP_FIRST_RECEIPT.BUSINESS_UNIT \n" );
         sql.append( "      AND IP_RECORD.IPSN = IP_FIRST_RECEIPT.IPSN \n" );
-        sql.append( "WHERE IP_FIRST_RECEIPT.BUSINESS_UNIT = :bus \n " );
+        sql.append( "WHERE IP_FIRST_RECEIPT.BUSINESS_UNIT IN ( :bus ) \n " );
         
         for ( String item : criteria ) {
             sql.append( "AND " );
@@ -2447,7 +2447,7 @@ public class InspectionDAO extends BaseDAO {
         logger.debug( "queryFai: " + sql.toString() );
         Session session = sessionFactory.getCurrentSession();
         NativeQuery query = session.createNativeQuery( sql.toString() );
-        query.setParameter( "bus", busUnit );
+        query.setParameterList( "bus", buList );
         
         Iterator it = values.entrySet().iterator();
         while ( it.hasNext() ) {
