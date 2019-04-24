@@ -43,6 +43,7 @@ class TmClassController extends TmClassSchedulingController {
 
 
         $scope.$on( 'CANCEL_DATA', function ( ) {
+            self.domain.currentSelectedRecord =angular.copy(self.domain.originalRecord);
             self.record = angular.copy(self.domain.currentSelectedRecord);
             self.convertDate(self.record);
         } );
@@ -121,9 +122,11 @@ class TmClassController extends TmClassSchedulingController {
     }
 
     convertDate(record){
-        this.record.plannedStartDate = this.frmtDateToDate( record.plannedStartDate );
-        this.record.plannedEndDate = this.frmtDateToDate( record.plannedEndDate );
-        this.record.dateModified = this.frmtDateToDate( record.dateModified );
+        if(record){
+            this.record.plannedStartDate = this.frmtDateToDate( record.plannedStartDate );
+            this.record.plannedEndDate = this.frmtDateToDate( record.plannedEndDate );
+            this.record.dateModified = this.frmtDateToDate( record.dateModified );
+        }
     }
 
     openLoginIdForm(contact){

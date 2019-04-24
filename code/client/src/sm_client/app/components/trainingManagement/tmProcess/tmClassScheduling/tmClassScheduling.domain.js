@@ -13,6 +13,7 @@ class tmClassSchedulingDomain {
         this.newRecord = false;
         this.saveDataDisable = true;
         this.originalGridData = [];
+        this.originalRecord = {};
     }
 
     createRecord(){
