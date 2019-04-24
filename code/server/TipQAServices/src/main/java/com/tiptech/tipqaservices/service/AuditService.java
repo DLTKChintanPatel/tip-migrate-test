@@ -1,4 +1,4 @@
-// LINT_TAG 91E19922649100D7C9C1DBE149636CF9959120986614BD2ADC9D893E686CF3A2
+// LINT_TAG A5D1FB28EDD856CF0AE060509723D866395B4E8AF36FB7D34B8C0C0C920E3EB3
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -3032,7 +3032,7 @@ public class AuditService {
             saveType.setRStatus("A");
             saveType.setWhoModified(userInfo.getLoginId());
             saveType.setRevDate(dateUtils.getCurrentDBDate());
-            saveType.setTypeRev(saveType.getTypeRev()+ 1);
+            saveType.setTypeRev(amType.getTypeRev()+ 1);
             if (request.isMemoTextEdited()) {
                 saveType.setCommentsMtsn(memoService.saveMemoHtml("AM", request.getBusinessUnit(), request.getMemoText(), saveType.getCommentsMtsn()));
             }
