@@ -34,6 +34,8 @@ import com.tiptech.tipqaservices.dto.SaveUpdateGdProgramToLoginRequestDTO;
 import com.tiptech.tipqaservices.dto.SaveUpdateGdProjectToLoginRequestDTO;
 import com.tiptech.tipqaservices.dto.SaveUpdateManufacturingPlanRequestDTO;
 import com.tiptech.tipqaservices.dto.SaveUpdateManufacturingPlanResponseDTO;
+import java.io.IOException;
+import java.security.InvalidParameterException;
 import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.Date;
@@ -75,6 +77,9 @@ public class ManufacturingPlanService {
     
     @Autowired
     private QueryService queryService;
+    
+    @Autowired
+    private MemoService memoService;
     
     public GdProgramToLoginListResponseDTO getGdProgramToLoginList(GdProgramToLoginListRequestDTO request) {
         GdProgramToLoginListResponseDTO response = new GdProgramToLoginListResponseDTO();
@@ -224,16 +229,30 @@ public class ManufacturingPlanService {
         return response;
     }
     
-    public SaveUpdateManufacturingPlanResponseDTO saveUpdateManufacturingPlan(SaveUpdateManufacturingPlanRequestDTO request) {
+    public SaveUpdateManufacturingPlanResponseDTO saveUpdateManufacturingPlan(SaveUpdateManufacturingPlanRequestDTO request) throws SQLException, InvalidParameterException, IOException {
         SaveUpdateManufacturingPlanResponseDTO response = new SaveUpdateManufacturingPlanResponseDTO();
         GManufacturingPlan manufacturinPlan = request.getManufacturingPlan();
         List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(userInfo.getBusinessUnit());
         if(manufacturinPlan != null) {
             if(manufacturinPlan.getgManufacturingPlanPk() == 0) {
                 manufacturinPlan.setPlanNumber(manufacturingPlanDAO.getNextManufacturingPlanNumber(userInfo.getBusinessUnit()));
+                manufacturinPlan.setAuditRevision(1);
                 manufacturinPlan.setPlanRevision(1);
+            } else {
+                manufacturinPlan.setAuditRevision(manufacturinPlan.getAuditRevision() + 1);
             }
+            
+            if(request.isChangeCommentsUpdated()) {
+                manufacturinPlan.setChangeCommentsMtsn(memoService.saveMemoHtml("G", manufacturinPlan.getBusinessUnit(), request.getChangeCommentsText(), manufacturinPlan.getChangeCommentsMtsn(), false));
+            }
+            if(request.isPlanCommentsUpdated()) {
+                manufacturinPlan.setPlanCommentsMtsn(memoService.saveMemoHtml("G", manufacturinPlan.getBusinessUnit(), request.getPlanCommentsText(), manufacturinPlan.getPlanCommentsMtsn(), false));
+            }
+            
             manufacturinPlan.setWhoModified(userInfo.getLoginId());
+            manufacturinPlan.setDateModified(dateUtils.getCurrentDBDate());
+            
+            //TODO: Need to save AUDIT. Then need to add new save method for Manufacturing Plan
             manufacturingPlanDAO.saveOrUpdate(manufacturinPlan);
             response.setManufacturingPlan(manufacturingPlanDAO.getLatestManufacturingPlan(manufacturinPlan.getPlanNumber(), manufacturinPlan.getBusinessUnit(), businessUnitList));
         }
