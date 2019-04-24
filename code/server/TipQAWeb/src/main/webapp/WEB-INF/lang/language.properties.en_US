@@ -9733,3 +9733,7 @@ APPROVALS_TAB = Approvals Tab
 ALLOW_REQUIREMENTS_TO_BE_ADDED = Allow Requirements to be added
 ALLOW_APPROVAL_OVERRIDE_TO_MARK_AS_NOT_APPLICABLE = Allow Approval Override to Mark as Not Applicable
 ALLOW_USER_TO_MODIFY_WORK_ORDER_OPERATIONS_FROM_THE_WORK_INSTRUCTION_MENU_SCREEN = Allow user to modify Work Order Operations from the Work Instruction Menu Screen
+PLANNING_APPROVAL_TYPE  = Planning Approval Type
+APPROVAL_TYPE = Approval Type
+ADD_TO_PLAN = Add to Plan
+COMMON_OPERATION = Common Operation
