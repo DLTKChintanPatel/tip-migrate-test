@@ -12,15 +12,21 @@ import mdManufacturingPlanFormView from './mdManufacturingPlanFormView/mdManufac
 import mdManufacturingPlanOperationCode from './mdManufacturingPlanOperationCode/mdManufacturingPlanOperationCode';
 
 import mdManufacturingPlanApproval from './mdManufacturingPlanApproval/mdManufacturingPlanApproval'
+import mdManufacturingPlanList from './mdManufacturingPlanList/mdManufacturingPlanList';
 import mdManufacturingPlanSpecificInstructions from './mdManufacturingPlanSpecificInstructions/mdManufacturingPlanSpecificInstructions';
 
+import queryBuilder from './../../common/queryBuilder/queryBuilder';
+import tipqaUi from './../../common/tipqaui/tipqaUi';
 let mdManufacturingPlan = angular.module('mdManufacturingPlan', [
     'ui.router',
     'ui.bootstrap',
     mdManufacturingPlanFormView.name,
     mdManufacturingPlanApproval.name,
     mdManufacturingPlanOperationCode.name,
-    mdManufacturingPlanSpecificInstructions.name
+    mdManufacturingPlanSpecificInstructions.name,
+    mdManufacturingPlanList.name,
+    queryBuilder.name,
+    tipqaUi.name
 ])
 .config(($stateProvider, $urlRouterProvider)=>{
     $urlRouterProvider.otherwise('/');

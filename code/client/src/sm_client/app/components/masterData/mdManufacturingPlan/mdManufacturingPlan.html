@@ -5,16 +5,16 @@
         </div>
         <div class="col-md-6">
             <div class="pull-right">
-                <button class="btn" ng-attr-title="{{vm.vari[0].BEGINNING}}" ng-disabled="vm.domain.isScreenReadOnly" ng-click="">
+                <button class="btn" ng-attr-title="{{vm.vari[0].BEGINNING}}" ng-disabled="vm.domain.isScreenReadOnly" ng-click="vm.firstRecord()">
                     <i class="glyphicon glyphicon-step-backward noMargin"></i>
                 </button>
-                <button class="btn" ng-attr-title="{{vm.vari[0].BACK}}" ng-disabled="vm.domain.isScreenReadOnly" ng-click="">
+                <button class="btn" ng-attr-title="{{vm.vari[0].BACK}}" ng-disabled="vm.domain.isScreenReadOnly" ng-click="vm.prevRecord()">
                     <i class="glyphicon glyphicon-backward noMargin"></i>
                 </button>
-                <button class="btn" ng-attr-title="{{vm.vari[0].FORWARD}}" ng-disabled="vm.domain.isScreenReadOnly" ng-click="">
+                <button class="btn" ng-attr-title="{{vm.vari[0].FORWARD}}" ng-disabled="vm.domain.isScreenReadOnly" ng-click="vm.nextRecord()">
                     <i class="glyphicon glyphicon-forward noMargin"></i>
                 </button>
-                <button class="btn" ng-attr-title="{{vm.vari[0].END}}" ng-disabled="vm.domain.isScreenReadOnly" ng-click="">
+                <button class="btn" ng-attr-title="{{vm.vari[0].END}}" ng-disabled="vm.domain.isScreenReadOnly" ng-click="vm.lastRecord()">
                     <i class="glyphicon glyphicon-step-forward noMargin"></i>
                 </button>
                 <button class="btn" ng-attr-title="{{vm.vari[0].NEW}}" ng-disabled="vm.domain.isScreenReadOnly" ng-click="" >

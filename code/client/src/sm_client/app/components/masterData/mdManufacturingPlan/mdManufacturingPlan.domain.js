@@ -11,6 +11,13 @@ class MdManufacturingPlanDomain {
         this.newRecord = false;
         this.currentSelectedRecord = {};
         this.originalGridData = [];
+        this.lastQuery = {};
+        this.addCol = {showLine: {'val': true, 'display': 'ACTIVE'}};
+        this.currentManufacturingPlanListRecordIndex = 0;
+        this.currentSelectedManufacturingPlanListRecord = {};
+        this.manufacturingPlanListGridData = [];
+        this.manufacturingPlanListGridDataResult = [];
+
         this.planApprovalGridData = [
             {
                 planItem: 'Item1',

@@ -7219,6 +7219,10 @@ class DataService {
         return this.doPut("savemasterdatamoduledata", params);
     }
 
+    getManufacturingPlanQueryList(params) {
+        return this.doPut("gd/getManufacturingPlanQueryList", params);
+    }
+
     static factory($q, $http, restService) {
         // http://www.sitepoint.com/writing-angularjs-apps-using-es6/
         return new DataService($q, $http, restService);

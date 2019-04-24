@@ -1036,6 +1036,10 @@ class Enums {
         //PLANNING TYPE
         this.PLANNING_TYPE_GRID_CONTAINER = "planningTypeGridContainer";
         this.PLANNING_TYPE_GRID_GENERIC_NAME = "planningTypeGridGenericName";
+
+        //MD MANUFACTURING PLAN LIST
+        this.MD_MANUFACTURING_PLAN_GRID_LIST_CONTAINER = "mdManufacturingPlanGridListContainer";
+        this.MD_MANUFACTURING_PLAN_GRID_LIST_GENERIC_NAME = "mdManufacturingPlanGridListGenericName";
     }
 }
 
