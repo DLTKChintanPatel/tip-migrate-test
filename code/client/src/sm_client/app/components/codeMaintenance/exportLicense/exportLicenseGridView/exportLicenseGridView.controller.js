@@ -3,7 +3,7 @@
 import $log from 'hlog';
 import ExportLicenseController from './../exportLicense.controller';
 import GridController from './../../../grid/grid.controller';
-import { getGridInstance, getToolBarConfig, initGridStateStoring, activatePivotGrid, updatePivotGridConfig } from './../../../grid/grid.controller';
+import {gridDoubleClick, getGridInstance, getToolBarConfig, initGridStateStoring, activatePivotGrid, updatePivotGridConfig } from './../../../grid/grid.controller';
 
 class ExportLicenseGridViewController extends ExportLicenseController {
     constructor(exportLicenseGridViewService, dataService, $state, exportlicensedomain, $stateParams, $q, $scope, $location, $timeout, exportlicenseservice) {
@@ -67,16 +67,17 @@ class ExportLicenseGridViewController extends ExportLicenseController {
             var keys = e.component.getSelectedRowKeys();
             if(self.domain.exportLicenseListGridData.length > 0){
                 if ( keys.length == 0 &&  self.domain.currentSelectedRecord == null) {
-                    e.component.selectRowsByIndexes( 0 );
+                    //e.component.selectRowsByIndexes( 0 );
                     self.domain.currentRecordIndex = 0;
                     self.domain.currentSelectedRecord = (self.domain.exportLicenseListGridData && self.domain.exportLicenseListGridData.length > 0) ? self.domain.exportLicenseListGridData[0]: {};
                 }else{
-                    e.component.selectRowsByIndexes(self.domain.exportLicenseListGridData.indexOf(self.domain.currentSelectedRecord));
+                    //e.component.selectRowsByIndexes(self.domain.exportLicenseListGridData.indexOf(self.domain.currentSelectedRecord));
                     self.domain.currentRecordIndex = self.domain.exportLicenseListGridData.indexOf(self.domain.currentSelectedRecord);
                     self.domain.currentSelectedRecord = self.domain.exportLicenseListGridData[self.domain.exportLicenseListGridData.indexOf(self.domain.currentSelectedRecord)];
                 }
+                self.updateGridRow();
                 self.domain.copycurrentSelectedRecord = angular.copy(self.domain.currentSelectedRecord);
-                self.loadExportLicenseData(false);
+                //self.loadExportLicenseData(false);
             }
         };
         gridConfig.onSelectionChanged = ( e ) => {
@@ -93,7 +94,13 @@ class ExportLicenseGridViewController extends ExportLicenseController {
             if(e.data){
                 self.domain.currentSelectedRecord = e.data;
                 self.domain.copycurrentSelectedRecord = angular.copy(self.domain.currentSelectedRecord);
+            }
+            if (gridDoubleClick(e)) {
                 self.loadExportLicenseData(true);
+            }
+            else{
+                //self.loadExportLicenseData(false);
+                self.updateGridRow();
             }
         };
         return gridConfig;

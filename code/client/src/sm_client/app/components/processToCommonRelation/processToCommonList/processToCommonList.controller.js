@@ -1,9 +1,9 @@
-// LINT_TAG DDA74A6C60DD5C3CC08B6518797BEEF480F3A59288101D4550525BB1442EA919
+// LINT_TAG B38B33DFBD71D95A6332826B6FCEA8C96FC1FF82F78E60002C7D8E17862068D5
 'use strict';
 import $log from 'hlog';
 import ProcessToCommonRelationController from '../processToCommonRelation.controller';
 import GridController from '../../grid/grid.controller';
-import { gridGetSelectedRowKeys, getGridInstance, gridDoubleClick, getQueryConfig, getToolBarConfig, initGridStateStoring, gridScrollToRow } from '../../grid/grid.controller';
+import { gridGetSelectedRowKeys, getGridInstance, gridDoubleClick, getQueryConfig, getToolBarConfig, initGridStateStoring } from '../../grid/grid.controller';
 
 class ProcessToCommonListController extends ProcessToCommonRelationController {
     constructor ( processToCommonListService, dataService, $state, processtocommonrelationdomain, $stateParams, $q, $scope, $location, $timeout ) {
@@ -55,7 +55,7 @@ class ProcessToCommonListController extends ProcessToCommonRelationController {
             this.processToCommonListGridData = [];
         }
         this.processToCommonListGridConfig = this.listGetGridConfig( this );
-        setTimeout(() => { gridScrollToRow( this.processToCommonListGridContainer, this.domain.currentRecordIndex ); }, 500);
+        // setTimeout(() => { gridScrollToRow( this.processToCommonListGridContainer, this.domain.currentRecordIndex ); }, 500);
     }
 
     listGetGridConfig ( self ) {
@@ -133,7 +133,7 @@ class ProcessToCommonListController extends ProcessToCommonRelationController {
     changeSelectedRow () {
         let dataGrid = getGridInstance( this.processToCommonListGridContainer );
         dataGrid.selectRows( this.domain.currentSelectedProcessRecord, false );
-        gridScrollToRow( this.processToCommonListGridContainer, this.domain.currentRecordIndex );
+        // gridScrollToRow( this.processToCommonListGridContainer, this.domain.currentRecordIndex );
     }
 }
 

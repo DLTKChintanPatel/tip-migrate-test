@@ -439,24 +439,26 @@ class TmSkillRelationListController extends TmPersonnelToSkillRelController {
 
     saveDataToDb(){
         if(this.validateSavingData()){
-            let params ={
-                personnelToSkillRelList: this.tmSkillRelationListGridData,
-                businessUnit: this.userData.businessUnit,
-                pisn: this.domain.selectedListRow.pisn
-            }
-            this.tmSkillRelationListService.saveUpdateDeletePersonnelToSkillRel(params).then(data =>{
-                if(data.message){
-                    if(data.message.includes("Skill Level:")){
-                        this.warningMessage = this.vari[0].PREREQ_SKILL_REQUIRED_OR_EXPIRED;
-                        this.warningMessage = this.warningMessage + "\n" + data.message;
-                    }else{
-                        this.warningMessage = this.vari[0][data.message]? this.vari[0][data.message] : data.message;
+            getGridInstance(this.tmSkillRelationListGridContainer).saveEditData().then(data => {
+                let params ={
+                    personnelToSkillRelList: this.tmSkillRelationListGridData,
+                    businessUnit: this.userData.businessUnit,
+                    pisn: this.domain.selectedListRow.pisn
+                }
+                this.tmSkillRelationListService.saveUpdateDeletePersonnelToSkillRel(params).then(data =>{
+                    if(data.message){
+                        if(data.message.includes("Skill Level:")){
+                            this.warningMessage = this.vari[0].PREREQ_SKILL_REQUIRED_OR_EXPIRED;
+                            this.warningMessage = this.warningMessage + "\n" + data.message;
+                        }else{
+                            this.warningMessage = this.vari[0][data.message]? this.vari[0][data.message] : data.message;
+                        }
+                        angular.element("#tmSkillRelationWarningModal").modal("show");
                     }
-                    angular.element("#tmSkillRelationWarningModal").modal("show");
-                }
-                else{
-                    this.loadListData();
-                }
+                    else{
+                        this.loadListData();
+                    }
+                })
             })
         }
     }

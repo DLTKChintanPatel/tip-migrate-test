@@ -10,7 +10,7 @@
                                     <label style="float: right;">{{vm.vari[0].DEFAULT_SAMPLE_METHOD}}</label>
                                 </div>
                                 <div class="col-md-6 col-sm-6 col-xs-6 ">
-                                    <select class="form-control" ng-model="vm.domain.selectedListRow.sampMthdDflt" ng-disabled="!vm.domain.setScreenAccess()" ng-change="vm.dataChanged()">
+                                    <select class="form-control" ng-model="vm.domain.selectedListRow.sampMthdDflt" ng-disabled="!vm.domain.setScreenAccess()" ng-change="vm.methodChanged()">
                                         <option ng-repeat="select in vm.domain.methodElementArrayList" value="{{select}}">{{select}}</option>
                                     </select>
                                     <!-- <input type="text"class="form-control" ng-change="vm.methodChanged()" ng-model="vm.domain.selectedListRow.sampMthdDflt" ng-disabled="!vm.domain.setScreenAccess()"/> -->

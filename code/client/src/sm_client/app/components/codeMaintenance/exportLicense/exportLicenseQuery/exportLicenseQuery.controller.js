@@ -84,6 +84,7 @@ class ExportLicenseQueryController extends ExportLicenseController {
                     angular.element('#elQueryWarningModal').modal('show');
                 } else {
                     this.domain.exportLicenseListGridData =  data.data.exportLicenseList;
+                    this.domain.currentSelectedRecord = null;
                     this.navToListTab();
                 }
             } );

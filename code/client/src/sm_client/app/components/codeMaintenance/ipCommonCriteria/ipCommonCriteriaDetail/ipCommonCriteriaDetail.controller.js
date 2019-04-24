@@ -1,4 +1,4 @@
-// LINT_TAG E6F2989F2C7FED17012A0D092B23089D46DAF023596CACA7242AE6F73E2CAF5D
+// LINT_TAG 60E07E5DA9EBC04C17011A15621FECB88B5CDD323E0DFF69411DDEFA3085CE51
 'use strict';
 import $log from 'hlog';
 import IpCommonCriteriaController from '../ipCommonCriteria.controller';
@@ -550,7 +550,11 @@ class IpCommonCriteriaListController extends IpCommonCriteriaController {
                     deferred.reject();
                 } else {
                     this.aqlArrayList = [];
-                    this.aqlArrayList =  data.aqlSampleList;
+                    for(let item of data.aqlSampleList) {
+                        if(this.aqlArrayList.indexOf(item.aql) == -1) {
+                            this.aqlArrayList.push(item.aql);
+                        }
+                    }
                     deferred.resolve();
                 }
             } );
