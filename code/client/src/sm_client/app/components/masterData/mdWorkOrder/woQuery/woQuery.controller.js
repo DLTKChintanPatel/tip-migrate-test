@@ -1,4 +1,4 @@
-// LINT_TAG F16CE62652FA6C36F9ADC2A3AEEDD2849994EC52BE662BC2F4AC70CA5C488907
+// LINT_TAG BD7E96BD767530F83E757015FE7EC54FA29532F79D419040E867CECBD69A07ED
 'use strict';
 import $log from 'hlog';
 // import MDWorkOrderController from '../mdWorkOrder.controller';
@@ -28,6 +28,7 @@ class WOQueryController extends MasterDataController {
 
         var self = this;
         this.userData = this.dataService.getUser().getUserData();
+        self.partNumberMRUValues = self.dataService.getMRUList('partNumberMRU');
         this.allOpenStatusSelected = true;
         this.toggleBtn = this.vari[0].CLEAR;
         $scope.$on('tip:logout', () => {
