@@ -99,8 +99,25 @@ class TmClassSchedulingController extends ComponentController {
 
     createNewSegment(){
         this.domain.createRecord();
+        // this.segmentScope.$broadcast('CREATE_DATA');
+        let record = {
+            businessUnit: this.userData.businessUnit,
+            updatePersonnelToSkillrel: 'F',
+            followupSurveyReq: 'F',
+            refresherCourseOnly:'F',
+            certificateReq:'F',
+            gradeReq:'F',
+            testingReq:'F',
+            registrationNotificationSent:'F',
+            attachmentGrp2 : 0,
+            budgetApproved : 'F',
+            trainingClassSn : 0,
+            tmTrainingClassPk: 0,
+            attachmentGrp : 0,
+            surveyReq: 'F'
+        }
+        this.domain.currentSelectedRecord = record;
         this.navToFormViewTab();
-        this.segmentScope.$broadcast('CREATE_DATA');
     }
 
     triggerDelete(){

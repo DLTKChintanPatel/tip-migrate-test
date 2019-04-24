@@ -16,6 +16,7 @@ class DeviceApprovalController extends TraceableConfigurationController {
 
         this.deviceApproved = this.traceableconfigurationdomain.tcSelectedRow.deviceApproved  == "T" ? true: false;
         this.isSerialized = this.traceableconfigurationdomain.snUpperLevel.ulSerialNumber ? true: false;
+        this.approveDeviceHistoryButtonDisabled = this.deviceApproved ? false : true;
         this.isCheckOpenNC = true;
         this.isCheckClosedNonAcceptedDispoNC = true;
         this.preventMessageDeviceAppr = ""
@@ -338,7 +339,7 @@ class DeviceApprovalController extends TraceableConfigurationController {
 
     openDeviceApprHistoryModal(){
         let params ={
-            ulsn: 1071,
+            ulsn: this.traceableconfigurationdomain.tcSelectedRow.ulsn,
             businessUnit: this.userData.businessUnit
         }
         this.deviceapprovalservice.getSnUpperLevelHistory(params).then(data =>{
