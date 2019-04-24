@@ -24,7 +24,6 @@ class DeviceApprovalController extends TraceableConfigurationController {
         this.snSetupObj = null
         this.deviceApprHistGridContainer = "deviceApprHistGridContainer"
         this.deviceApprHistGridData = []
-        this.approveDeviceHistoryButtonDisabled = false;
         
         this.setWarningVisitedFlags();
 
