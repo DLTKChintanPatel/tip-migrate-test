@@ -1,3 +1,4 @@
+// LINT_TAG 683552BB57E7B966DBF26A122CA5772ABAAB947805CE470BE5171A687A7287EF
 'use strict';
 import $log from 'hlog';
 import TraceableConfigurationController from '../traceableConfiguration.controller';
@@ -22,7 +23,8 @@ class DeviceApprovalController extends TraceableConfigurationController {
         this.snSetupObj = null
         this.deviceApprHistGridContainer = "deviceApprHistGridContainer"
         this.deviceApprHistGridData = []
-    
+        this.approveDeviceHistoryButtonDisabled = false;
+        
         this.setWarningVisitedFlags();
 
         if ( !this.vari ) {
