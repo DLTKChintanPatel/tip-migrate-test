@@ -1,4 +1,4 @@
-// LINT_TAG 179BD0B59DC9D74A1240D9FCCF205BDF3C5B09C30FBED9E28B0416E77B44E697
+// LINT_TAG C5A08CED92A876124C2B4CD2F927EB26AD4F924AF79C484B69781CC302418A4
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -476,26 +476,26 @@ class NcListController extends NonconformanceController {
             self.domain.setSelectedListRow(rowData);
             self.changeSelectedRow();
             self.domain.setNcType({});
-
-            let request = {
-                "loginId": self.userData.loginId,
-                "businessUnit": self.userData.businessUnit,
-                "ncsn": rowData.ncsn,
-                "ncnumber": rowData.ncNumber,
-                "securityGroups": self.userData.securityGroups,
-                "siteCode": self.userData.restrictSupplierSite,
-                "supplierNumber": self.userData.restrictSupplier,
-                "isNcViewOnly": navigateToPage ? rowData.isNcViewOnly : true
-            };
-            this.dataService.getNcRecord(request, hideLoadPanel)
-                .then(data => {
-                    if (!data.message || data.messageType === 'INFO') {
-                        self.domain.setNcData(data.data);
-                        super.setHeaderInfo(data.data.ncRecord, this.parentScope);
-                        self.loadNCTypeObject(data.data.ncRecord.ncType, data.data.ncRecord.ncTypeRev, navigateToPage, rowData, hideLoadPanel);
-
-                    }
-                });
+            setTimeout(function () {
+                let request = {
+                    "loginId": self.userData.loginId,
+                    "businessUnit": self.userData.businessUnit,
+                    "ncsn": rowData.ncsn,
+                    "ncnumber": rowData.ncNumber,
+                    "securityGroups": self.userData.securityGroups,
+                    "siteCode": self.userData.restrictSupplierSite,
+                    "supplierNumber": self.userData.restrictSupplier,
+                    "isNcViewOnly": navigateToPage ? rowData.isNcViewOnly : true
+                };
+                self.dataService.getNcRecord(request, hideLoadPanel)
+                    .then(data => {
+                        if (!data.message || data.messageType === 'INFO') {
+                            self.domain.setNcData(data.data);
+                            super.setHeaderInfo(data.data.ncRecord, self.parentScope);
+                            self.loadNCTypeObject(data.data.ncRecord.ncType, data.data.ncRecord.ncTypeRev, navigateToPage, rowData, hideLoadPanel);
+                        }
+                    });
+            }, 600);
         }
     }
 
