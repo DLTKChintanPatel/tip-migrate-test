@@ -7,6 +7,7 @@ public class SnSpecInstructionsExt extends DomainBase {
     private String businessUnit;
     private long planNumber;
     private long planRevision;
+    private String planApprovalStatus;
     private long snSpecInstructionsPk;
 
     public void setSpecInstSn(long specInstSn) {
@@ -27,6 +28,10 @@ public class SnSpecInstructionsExt extends DomainBase {
 
     public void setPlanRevision(long planRevision) {
         this.planRevision = planRevision;
+    }
+
+    public void setPlanApprovalStatus(String planApprovalStatus) {
+        this.planApprovalStatus = planApprovalStatus;
     }
 
     public void setSnSpecInstructionsPk(long snSpecInstructionsPk) {
@@ -51,6 +56,10 @@ public class SnSpecInstructionsExt extends DomainBase {
 
     public long getPlanRevision() {
         return planRevision;
+    }
+
+    public String getPlanApprovalStatus() {
+        return planApprovalStatus;
     }
 
     public long getSnSpecInstructionsPk() {
