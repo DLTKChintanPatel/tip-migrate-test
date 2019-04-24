@@ -1,4 +1,4 @@
-// LINT_TAG 5BEEBB832DE402C7061B0F0E944D8E9E307D13B7B510B49452E021CAA6FF685E
+// LINT_TAG E87EE2CA985035EFA593D277C4E13076D636AF1233E5939FEBDE540A4B123E0D
 'use strict';
 import $log from 'hlog';
 //import MDWorkOrderController from '../mdWorkOrder.controller';
@@ -26,6 +26,7 @@ class WorkOrderController extends MasterDataController {
         this.parentScope = $scope.$parent.$parent.vm;
         this.workOrderData = {};
         let self = this;
+        self.partNumberMRUValues = self.dataService.getMRUList('partNumberMRU');
         $scope.$on('tip:logout', () => {
             $log.info("workOrder tip:logout");
             self.removeOrAddListeners(false);
@@ -73,14 +74,17 @@ class WorkOrderController extends MasterDataController {
 
 
         this.activate();
-        document.getElementById("partNumber").onchange = function() {
-            if(!self.isDataLoading){
-                self.pnChanged = true;
-                self.isPnMessageFromSave = false;
-                self.skipPartValidation = false;
-            }
-            self.dataChanged();
-        };
+        let partNumTemp = document.getElementById("partNumber");
+        if (partNumTemp) {
+            partNumTemp.onchange = function () {
+                if (!self.isDataLoading) {
+                    self.pnChanged = true;
+                    self.isPnMessageFromSave = false;
+                    self.skipPartValidation = false;
+                }
+                self.dataChanged();
+            };
+        }
     }
 
     activate() {
@@ -424,8 +428,8 @@ class WorkOrderController extends MasterDataController {
                     workOrder: data.workOrder,
                     businessUnit: this.userData.businessUnit
                 }
-                this.dataService.getWorkOrder(params).then(data => {
-                    data = data.data;
+                this.dataService.getWorkOrder(params).then(data1 => {
+                    data = data1.data;
                     if (data.message) {
                     } else if (data.workOrder) {
                         let woData = data.workOrder;

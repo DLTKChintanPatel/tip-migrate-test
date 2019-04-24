@@ -20,12 +20,24 @@
         </div>
 
         <div class="row">
-            <div class="col-sm-12 col-md-4 col-lg-4 has-feedback">
+            <!-- <div class="col-sm-12 col-md-4 col-lg-4 has-feedback">
                 <label for="partNumber">{{vm.vari[0].PART_NUMBER}}</label>
                 <input id="partNumber" class="form-control   input-sm" ng-change="vm.dataChanged()" ng-disabled="vm.viewOnlyState" ng-blur="vm.validateAndPopulatePartNumData()" ng-model="vm.workOrderData.partNumber" capitalize="true">
                 <span ng-click="vm.insertPartNumber()" ng-hide="vm.viewOnlyState" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback">
                     <i class="fa fa-ellipsis-v"></i>
                 </span>
+            </div>-->
+            <div class="col-sm-12 col-md-4 col-lg-4 has-feedback">
+                <label for="partNumber">{{vm.vari[0].PART_NUMBER}}</label>
+                <div class="input-group add-on" style="width: 100%;">
+                    <input type="text" class="form-control input" list="partNumberMRUList" ng-change="vm.dataChanged()" ng-disabled="vm.viewOnlyState" ng-blur="vm.validateAndPopulatePartNumData()" ng-model="vm.workOrderData.partNumber"  capitalize="true"/>
+                    <datalist id="partNumberMRUList">
+                        <option ng-repeat="partNumberMRUData in vm.partNumberMRUValues" value="{{partNumberMRUData}}"></option>
+                    </datalist>
+                    <span class="form-control-feedback" ng-hide="vm.viewOnlyState" style="pointer-events: auto;cursor:pointer;left: calc(100% - 35px);" ng-click="vm.insertPartNumber()">
+                        <i class="fa fa-ellipsis-v" />
+                    </span>
+                </div>
             </div>
             <div class="col-sm-12 col-md-4 col-lg-4">
                 <label for="partRevision">{{vm.vari[0].PART_REVISION}}</label>

@@ -5,13 +5,14 @@ import 'angular-ui-router';
 import 'angular-sanitize';
 import tmClassSchedulingComponent from './tmClass.component';
 import tmClassService from './tmClass.svc';
-// import loginIdFindForm from '../../../../common/loginIdFindForm/loginIdFindForm';
 import skillLevelFindForm from '../../../../common/skillLevelFindForm/skillLevelFindForm';
+import courseTemplateFindForm from '../../../../common/courseTemplateFindForm/courseTemplateFindForm';
+import personnelIdFindForm from '../../../../common/personnelIdFindForm/personnelIdFindForm';
 
 
 let tmClass = angular.module('tmClass', [
     'ui.router','dx','ngSanitize','app.common', 'grid', 
-    'skilllevelfindform'
+    'skilllevelfindform','coursetemplatefindform','personnelidfindform'
 ])
     .config(($stateProvider, $urlRouterProvider)=>{
         $urlRouterProvider.otherwise('/');
