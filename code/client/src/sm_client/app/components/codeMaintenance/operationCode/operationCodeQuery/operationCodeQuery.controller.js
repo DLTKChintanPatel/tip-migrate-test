@@ -103,7 +103,14 @@ class OperationCodeQueryController extends OperationCodeController {
                 }
                 this.domain.firstLoad = true;
                 this.domain.currentSelectedOperationRecord = {};
-                this.$state.go("app.operationcode.operationcodelist");
+                if(this.$state.current.name.includes("app.masterdata.mdmanufacturingplan.mdmanufacturingplanoperationcode"))
+                {
+                    this.$state.go("app.masterdata.mdmanufacturingplan.mdmanufacturingplanoperationcode.mdmanufacturingplanoperationcodelist");
+                }
+                else
+                {
+                    this.$state.go( "app.operationcode.operationcodelist" );
+                }
 
             }
         })

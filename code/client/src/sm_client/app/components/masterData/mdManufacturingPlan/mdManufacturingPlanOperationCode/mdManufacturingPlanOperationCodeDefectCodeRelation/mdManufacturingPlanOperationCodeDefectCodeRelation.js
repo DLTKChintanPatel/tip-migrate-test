@@ -1,0 +1,30 @@
+'use strict';
+import angular from 'angular';
+import 'angular-ui';
+import 'angular-ui-router';
+import operationCodeDefectRelationComponent from '../../../../codeMaintenance/operationCode/operationCodeDefectRelation/operationCodeDefectRelation.component';
+import 'angular-sanitize';
+import * as jQuery from 'jquery';
+import * as Globalize from 'jquery/globalize';
+import * as dx from 'DevExpress';
+import 'angular-ui-sortable';
+import grid from '../../../../grid/grid';
+import defectCodeFindForm from '../../../../common/defectCodeFindForm/defectCodeFindForm';
+
+let mdManufacturingPlanOperationCodeDefectCodeRelation = angular.module('mdManufacturingPlanOperationCodeDefectCodeRelation', [
+    'ui.router','dx','ngSanitize','app.common','ui.sortable',
+    defectCodeFindForm.name,
+    grid.name
+])
+    .config(($stateProvider, $urlRouterProvider)=>{
+        $urlRouterProvider.otherwise('/');
+
+        $stateProvider
+            .state('app.masterdata.mdmanufacturingplan.mdmanufacturingplanoperationcode.mdmanufacturingplanoperationcodedefectcoderelation', {
+                url: '/mdmanufacturingplanoperationcodedefectcoderelation',
+                template: '<mdmanufacturingplanoperationcodedefectcoderelation></mdmanufacturingplanoperationcodedefectcoderelation>'
+            });
+    })
+.directive('mdmanufacturingplanoperationcodedefectcoderelation', operationCodeDefectRelationComponent);
+
+export default mdManufacturingPlanOperationCodeDefectCodeRelation;

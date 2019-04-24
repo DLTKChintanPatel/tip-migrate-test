@@ -30,7 +30,7 @@ let operationCode = angular.module('app.operationcode', [
     operationCodeDetails.name,
     operationCustomDataCapture.name,
     operationCodeSkillLevelRelation.name,
-    operationCodeDefectRelation.name,
+    operationCodeDefectRelation.name
 ])
     .config(($stateProvider, $urlRouterProvider)=>{
         $urlRouterProvider.otherwise('/');

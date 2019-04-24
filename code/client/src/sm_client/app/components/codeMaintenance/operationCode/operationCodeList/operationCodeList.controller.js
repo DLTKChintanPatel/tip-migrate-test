@@ -114,7 +114,14 @@ class OperationCodeListController extends OperationCodeController {
         gridConfig['onRowClick'] = (e) => {
             $log.info('onRowClick', e);
             if (gridDoubleClick(e)) {
-                this.$state.go("app.operationcode.operationcodedetails");
+                if(this.$state.current.name.includes("app.masterdata.mdmanufacturingplan.mdmanufacturingplanoperationcode"))
+                {
+                    this.$state.go("app.masterdata.mdmanufacturingplan.mdmanufacturingplanoperationcode.mdmanufacturingplanoperationcodedetails");
+                }
+                else
+                {
+                    this.$state.go( "app.operationcode.operationcodedetails" );
+                }
             } else {
                 this.domain.currentSelectedOperationRecord = e.data
                 this.domain.currentRecordIndex = this.domain.currentOperationCodeGridResults.indexOf(e.data);

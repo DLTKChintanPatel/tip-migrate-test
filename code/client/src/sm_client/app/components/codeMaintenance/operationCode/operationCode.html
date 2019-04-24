@@ -56,37 +56,37 @@
 <div class="Header-drawable-wrapper">
     <ul class="nav nav-tabs" role="tablist">
         <li id="query" role="presentation" ui-sref-active="active" style="max-width:6em">
-            <a id="tab_0" ng-attr-title="{{vm.vari[0].QUERY}}" class="inner_tab wrap-lablel" ui-sref="app.operationcode.operationcodequery"
+            <a id="tab_0" ng-attr-title="{{vm.vari[0].QUERY}}" class="inner_tab wrap-lablel" ui-sref="{{vm.queryState}}"
                 aria-controls="" role="tab">
                     {{vm.vari[0].QUERY}}
                 </a>
         </li>
         <li id="list" role="presentation" ui-sref-active="active" style="max-width:6em">
-            <a id="tab_1" ng-attr-title="{{vm.vari[0].LIST}}" class="inner_tab wrap-lablel" ui-sref="app.operationcode.operationcodelist"
+            <a id="tab_1" ng-attr-title="{{vm.vari[0].LIST}}" class="inner_tab wrap-lablel" ui-sref="{{vm.listState}}"
                 aria-controls="" role="tab">
                     {{vm.vari[0].LIST}}
                 </a>
         </li>
         <li id="opeartionCode" role="presentation" ui-sref-active="active" style="max-width:12em">
-            <a id="tab_2" ng-attr-title="{{vm.vari[0].OPERATION_CODE}}" class="inner_tab wrap-lablel" ui-sref="app.operationcode.operationcodedetails"
+            <a id="tab_2" ng-attr-title="{{vm.vari[0].OPERATION_CODE}}" class="inner_tab wrap-lablel" ui-sref="{{vm.codeDetailsState}}"
                 aria-controls="" role="tab">
                     {{vm.vari[0].OPERATION_CODE}}
                 </a>
         </li>
         <li id="dataCapture" role="presentation" ui-sref-active="active" style="max-width:12em">
-            <a id="tab_3" ng-attr-title="{{vm.vari[0].DATA_CAPTURE}}" class="inner_tab wrap-lablel" ui-sref="app.operationcode.operationcustomdatacapture"
+            <a id="tab_3" ng-attr-title="{{vm.vari[0].DATA_CAPTURE}}" class="inner_tab wrap-lablel" ui-sref="{{vm.dataCaptureState}}"
                 aria-controls="" role="tab">
                     {{vm.vari[0].DATA_CAPTURE}}
                 </a>
         </li>
         <li id="skillLevelRelation" role="presentation" ui-sref-active="active" style="max-width:19em">
-            <a id="tab_4" ng-attr-title="{{vm.vari[0].SKILL_LEVEL_RELATION}}" class="inner_tab wrap-lablel" ui-sref="app.operationcode.operationcodeskilllevelrelation"
+            <a id="tab_4" ng-attr-title="{{vm.vari[0].SKILL_LEVEL_RELATION}}" class="inner_tab wrap-lablel" ui-sref="{{vm.skillLevelRelationState}}"
                 aria-controls="" role="tab">
                     {{vm.vari[0].SKILL_LEVEL_RELATION}}
                 </a>
         </li>
         <li id="defectCodeRelation" role="presentation" ui-sref-active="active"  style="max-width:19em">
-            <a id="tab_5" ng-attr-title="{{vm.vari[0].DEFECT_CODE_RELATION}}" class="inner_tab wrap-lablel" ui-sref="app.operationcode.operationcodedefectrelation"
+            <a id="tab_5" ng-attr-title="{{vm.vari[0].DEFECT_CODE_RELATION}}" class="inner_tab wrap-lablel" ui-sref="{{vm.defectCodeRelationState}}"
                 aria-controls="" role="tab">
                     {{vm.vari[0].DEFECT_CODE_RELATION}}
                 </a>

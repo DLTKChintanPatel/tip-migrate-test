@@ -8,14 +8,13 @@ import 'angular-ui-sortable';
 import * as jQuery from 'jquery';
 import * as Globalize from 'jquery/globalize';
 import * as dx from 'DevExpress';
-import Grid from '../../../../grid/grid';
-
-import mdManufacturingPlanOperationCodeListComponent from './mdManufacturingPlanOperationCodeList.component';
-import mdManufacturingPlanOperationCodeListService from './mdManufacturingPlanOperationCodeList.svc';
+import grid from '../../../../grid/grid';
+import operationCodeListComponent from '../../../../codeMaintenance/operationCode/operationCodeList/operationCodeList.component';
 
 let mdManufacturingPlanOperationCodeList = angular.module('mdManufacturingPlanOperationCodeList',[
     'ui.router', 
-    'ui.bootstrap'
+    'ui.bootstrap',
+    grid.name
 ])
 .config(($stateProvider, $urlRouterProvider)=> {
     $urlRouterProvider.otherwise('/');
@@ -24,8 +23,7 @@ let mdManufacturingPlanOperationCodeList = angular.module('mdManufacturingPlanOp
         template: '<mdmanufacturingplanoperationcodelist></mdmanufacturingplanoperationcodelist>'
     });
 })
-.directive('mdmanufacturingplanoperationcodelist', mdManufacturingPlanOperationCodeListComponent)
-.factory('mdManufacturingPlanOperationCodeListService', mdManufacturingPlanOperationCodeListService.factory)
+.directive('mdmanufacturingplanoperationcodelist', operationCodeListComponent);
 
 export default mdManufacturingPlanOperationCodeList;
 

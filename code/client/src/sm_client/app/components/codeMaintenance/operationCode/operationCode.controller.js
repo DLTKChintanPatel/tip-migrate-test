@@ -44,6 +44,7 @@ class OperationCodeController extends ComponentController{
             }
         });
 
+        this.initializeStateVariables();
     }
 
     dateToFrmtDate(dateObj) {
@@ -146,8 +147,16 @@ class OperationCodeController extends ComponentController{
                         this.domain.currentOperationCodeGridResults.splice(rowIndex, 1)
                     }
                 }
-                this.domain.currentSelectedOperationRecord = {}
-                this.$state.go("app.operationcode.operationcodelist")
+                
+                this.domain.currentSelectedOperationRecord = {};
+                if(this.$state.current.name.includes("app.masterdata.mdmanufacturingplan.mdmanufacturingplanoperationcode"))
+                {
+                    this.$state.go("app.masterdata.mdmanufacturingplan.mdmanufacturingplanoperationcode.mdmanufacturingplanoperationcodelist");
+                }
+                else
+                {
+                    this.$state.go("app.operationcode.operationcodelist");
+                }
             }
         })
     }
@@ -217,7 +226,84 @@ class OperationCodeController extends ComponentController{
         {operationCode : (this.domain.currentSelectedOperationRecord ? this.domain.currentSelectedOperationRecord.operationCode : null)});
     }
 
+    initializeStateVariables()
+    {
+        this.navigateToOperationCodeQueryTab();
+        this.navigateToOperationCodeListTab();
+        this.navigateToOperationCodeDetailsTab();
+        this.navigateToOperationCodeDataCaptureTab();
+        this.navigateToOperationCodeSkillLevelRelationTab();
+        this.navigateToOperationCodeDefectCodeRelationTab();
+    }
 
+    navigateToOperationCodeQueryTab()
+    {
+        if(this.$state.current.name.includes("app.masterdata.mdmanufacturingplan.mdmanufacturingplanoperationcode")) {
+            this.queryState = "app.masterdata.mdmanufacturingplan.mdmanufacturingplanoperationcode.mdmanufacturingplanoperationcodequery";
+        } else {
+            this.queryState = "app.operationcode.operationcodequery";
+        }
+    }
+
+    navigateToOperationCodeListTab()
+    {
+        if(this.$state.current.name.includes("app.masterdata.mdmanufacturingplan.mdmanufacturingplanoperationcode"))
+        {
+            this.listState = "app.masterdata.mdmanufacturingplan.mdmanufacturingplanoperationcode.mdmanufacturingplanoperationcodelist";
+        }
+        else
+        {
+            this.listState = "app.operationcode.operationcodelist";
+        }
+    }
+
+    navigateToOperationCodeDetailsTab()
+    {
+        if(this.$state.current.name.includes("app.masterdata.mdmanufacturingplan.mdmanufacturingplanoperationcode"))
+        {
+            this.codeDetailsState = "app.masterdata.mdmanufacturingplan.mdmanufacturingplanoperationcode.mdmanufacturingplanoperationcodedetails";
+        }
+        else
+        {
+            this.codeDetailsState = "app.operationcode.operationcodedetails"
+        }
+    }
+
+    navigateToOperationCodeDataCaptureTab()
+    {
+        if(this.$state.current.name.includes("app.masterdata.mdmanufacturingplan.mdmanufacturingplanoperationcode"))
+        {
+            this.dataCaptureState = "app.masterdata.mdmanufacturingplan.mdmanufacturingplanoperationcode.mdmanufacturingplanoperationcodedatacapture";
+        }
+        else
+        {
+            this.dataCaptureState = "app.operationcode.operationcustomdatacapture";
+        }
+    }
+
+    navigateToOperationCodeSkillLevelRelationTab()
+    {
+        if(this.$state.current.name.includes("app.masterdata.mdmanufacturingplan.mdmanufacturingplanoperationcode"))
+        {
+            this.skillLevelRelationState = "app.masterdata.mdmanufacturingplan.mdmanufacturingplanoperationcode.mdmanufacturingplanoperationcodeskilllevelrelation";
+        }
+        else
+        {
+            this.skillLevelRelationState = "app.operationcode.operationcodeskilllevelrelation";
+        }
+    }
+
+    navigateToOperationCodeDefectCodeRelationTab()
+    {
+        if(this.$state.current.name.includes("app.masterdata.mdmanufacturingplan.mdmanufacturingplanoperationcode"))
+        {
+            this.defectCodeRelationState = "app.masterdata.mdmanufacturingplan.mdmanufacturingplanoperationcode.mdmanufacturingplanoperationcodedefectcoderelation";
+        }
+        else
+        {
+            this.defectCodeRelationState = "app.operationcode.operationcodedefectrelation";
+        }
+    }
 }
 
 export default OperationCodeController;
