@@ -39,6 +39,14 @@ class SpecificInstructionListController extends SpecificInstructionController {
             }
         } );
 
+        if (this.isInMfgPlanSpecificInstruction()) {
+            if (!this.$state.previousState.name.includes("app.masterdata.mdmanufacturingplan.mdmanufacturingplanspecificinstructions")) {
+                this.domain.clearDomain();
+            }
+        } else if (!this.$state.previousState.name.includes("app.codemaintenance.specificinstruction")) {
+            this.domain.clearDomain();
+        }
+
         $scope.$on('SPECIFIC_INSTRUCTION_RECORD_CHANGED', function(event,arg){
             self1.changeSelectedRow();
          });
@@ -128,7 +136,11 @@ class SpecificInstructionListController extends SpecificInstructionController {
         gridConfig.onRowClick = (e) => {
             $log.info('onRowClick', e);
             if (gridDoubleClick(e)) {
-                this.$state.go("app.codemaintenance.specificinstruction.specificinstructiondetails");
+                if (!this.isInMfgPlanSpecificInstruction()) {
+                    this.state.go('app.codemaintenance.specificinstruction.specificinstructiondetails');
+                } else {
+                    this.state.go('app.masterdata.mdmanufacturingplan.mdmanufacturingplanspecificinstructions.mfgspecificinstructiondetails');
+                }
             } else {
                 this.domain.currentSelectedSpecificInstructionRecord = e.data
                 this.domain.currentRecordIndex = this.domain.currentSpecificInstructionGridResults.indexOf(e.data);

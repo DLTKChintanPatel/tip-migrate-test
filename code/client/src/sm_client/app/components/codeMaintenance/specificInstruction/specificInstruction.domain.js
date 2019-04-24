@@ -24,6 +24,15 @@ class SpecificInstructionDomain {
         this.auditTrailDisable = true;
         this.isCreatingNewSpecificInstruction = false;
         this.snSetupObj = {};
+
+        this.hideField = {
+            routeCode: true,
+            routingNumber: true,
+            planNumber: false,
+            approvalStatus: false,
+            approvalType: false,
+            planRevision: false
+        };
     }
 
     clearDomain() {

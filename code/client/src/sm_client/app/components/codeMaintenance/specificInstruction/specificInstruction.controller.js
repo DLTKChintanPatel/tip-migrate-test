@@ -9,6 +9,7 @@ import { openWorkOrderFindForm } from '../../common/workOrderFindForm/workOrderF
 class SpecificInstructionController extends ComponentController{
     constructor(name, dataService, specificInstructionDomain, specificInstructionService, $state, $stateParams, $q, $scope) {
         super(name, dataService, $state, $q, $scope);
+        this.state = $state;
         this.dataService = dataService;
         this.specificInstructionScope = $scope;
         this.domain = specificInstructionDomain;
@@ -18,6 +19,43 @@ class SpecificInstructionController extends ComponentController{
         if(!this.userData.menuAccessMap.SNfrmSnSpecInstruct218){
             this.warningMessage = this.vari[0].NOT_AUTHORIZED_SPECIFIC_INSTRUCTIONS;
             this.$state.go('error', {data: this.warningMessage });
+        }
+        
+        this.initStateForManufacturingPlan();
+    }
+
+    isInMfgPlanSpecificInstruction() {
+        let currentUrl = this.state.current.name;
+        return !(currentUrl.includes('app.codemaintenance.specificinstruction'));
+    }
+
+    initStateForManufacturingPlan() {
+        if (this.isInMfgPlanSpecificInstruction()) {
+            this.domain.hideField = {
+                routeCode: true,
+                routingNumber: true,
+                planNumber: false,
+                approvalStatus: false,
+                approvalType: false,
+                planRevision: false
+            };
+
+            this.urlNavigateToQuery = "app.masterdata.mdmanufacturingplan.mdmanufacturingplanspecificinstructions.mfgspecificinstructionquery";
+            this.urlNavigateToList = "app.masterdata.mdmanufacturingplan.mdmanufacturingplanspecificinstructions.mfgspecificinstructionlist";
+            this.urlNavigateToDetails = "app.masterdata.mdmanufacturingplan.mdmanufacturingplanspecificinstructions.mfgspecificinstructiondetails";
+        } else {
+            this.domain.hideField = {
+                routeCode: false,
+                routingNumber: false,
+                planNumber: true,
+                approvalStatus: true,
+                approvalType: true,
+                planRevision: true
+            };
+
+            this.urlNavigateToQuery = "app.codemaintenance.specificinstruction.specificinstructionquery";
+            this.urlNavigateToList = "app.codemaintenance.specificinstruction.specificinstructionlist";
+            this.urlNavigateToDetails = "app.codemaintenance.specificinstruction.specificinstructiondetails";
         }
     }
 

@@ -6,12 +6,18 @@ import 'angular-ui-router';
 import 'angular-sanitize';
 import 'angular-ui-sortable';
 
-import mdManufacturingPlanSpecificInstructionsComponent from './mdManufacturingPlanSpecificInstructions.component';
-import MdManufacturingPlanSpecificInstructionsService from './mdManufacturingPlanSpecificInstructions.svc';
+import mfgSpecificInstructionQuery from './MdMfgSpecificInstructionQuery/MdMfgSpecificInstructionQuery';
+import mfgSpecificInstructionList from './MdMfgSpecificInstructionList/MdMfgSpecificInstructionList';
+import mfgSpecificInstructionDetails from './MdMfgSpecificInstructionDetails/MdMfgSpecificInstructionDetails';
+
+import specificInstructionComponent from '../../../codeMaintenance/specificInstruction/specificInstruction.component';
 
 let mdManufacturingPlanSpecificInstructions = angular.module('mdManufacturingPlanSpecificInstructions', [
     'ui.router',
-    'ui.bootstrap'
+    'ui.bootstrap',
+    mfgSpecificInstructionQuery.name,
+    mfgSpecificInstructionList.name,
+    mfgSpecificInstructionDetails.name
 ])
 .config(($stateProvider, $urlRouterProvider)=> {
     $urlRouterProvider.otherwise('/');
@@ -20,7 +26,6 @@ let mdManufacturingPlanSpecificInstructions = angular.module('mdManufacturingPla
         template: '<mdmanufacturingplanspecificinstructions></mdmanufacturingplanspecificinstructions>'
     });
 })
-.directive('mdmanufacturingplanspecificinstructions', mdManufacturingPlanSpecificInstructionsComponent)
-.factory('mdmanufacturingplanspecificinstructionsservice', MdManufacturingPlanSpecificInstructionsService.factory)
+.directive('mdmanufacturingplanspecificinstructions', specificInstructionComponent)
 
 export default mdManufacturingPlanSpecificInstructions;

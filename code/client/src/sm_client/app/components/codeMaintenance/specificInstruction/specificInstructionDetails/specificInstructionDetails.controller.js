@@ -31,6 +31,15 @@ class SpecificInstructionDetailsController extends SpecificInstructionController
                 self.springlogout();
             }
         } );
+
+        if (this.isInMfgPlanSpecificInstruction()) {
+            if (!this.$state.previousState.name.includes("app.masterdata.mdmanufacturingplan.mdmanufacturingplanspecificinstructions")) {
+                this.domain.clearDomain();
+            }
+        } else if (!this.$state.previousState.name.includes("app.codemaintenance.specificinstruction")) {
+            this.domain.clearDomain();
+        }
+
         if(this.stateParams.invokeCreateNew) {
             self.createNewSpecificInstruction(false, this.stateParams.initialValues ? this.stateParams.initialValues : {});
         }
@@ -479,7 +488,11 @@ class SpecificInstructionDetailsController extends SpecificInstructionController
             if ( this.specificInstructionRecord.RStatus == 'I' && this.originalRStatus == 'A') {
                 this.domain.currentSelectedSpecificInstructionRecord = {};
                 this.specificInstructionRecord = {};
-                this.$state.go( "app.codemaintenance.specificinstruction.specificinstructionlist" );
+                if (this.isInMfgPlanSpecificInstruction()) {
+                    this.state.go('app.masterdata.mdmanufacturingplan.mdmanufacturingplanspecificinstructions.mfgspecificinstructionlist');
+                } else {
+                    this.state.go('app.codemaintenance.specificinstruction.specificinstructionlist');
+                }
             }
         } else {
             if ( this.specificInstructionRecord.RStatus == this.originalRStatus ) {

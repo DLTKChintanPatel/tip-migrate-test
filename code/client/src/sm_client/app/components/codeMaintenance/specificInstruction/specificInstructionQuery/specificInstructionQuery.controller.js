@@ -39,9 +39,14 @@ class SpecificInstructionQueryController extends SpecificInstructionController {
             }
         } );
 
-        if(!this.$state.previousState.name.includes("app.codemaintenance.specificinstruction")){
+        if (this.isInMfgPlanSpecificInstruction()) {
+            if (!this.$state.previousState.name.includes("app.masterdata.mdmanufacturingplan.mdmanufacturingplanspecificinstructions")) {
+                this.domain.clearDomain();
+            }
+        } else if (!this.$state.previousState.name.includes("app.codemaintenance.specificinstruction")) {
             this.domain.clearDomain();
         }
+
         this.initializeVariables();
         if ( $stateParams.operationCode) {
             this.specificInstructionQuery.operationCode = $stateParams.operationCode;
@@ -90,18 +95,30 @@ class SpecificInstructionQueryController extends SpecificInstructionController {
                 this.domain.firstLoad = true;
                 if(this.domain.specificInstructionGridData.length == 1) {
                     this.domain.currentSelectedSpecificInstructionRecord = this.domain.specificInstructionGridData[0];
-                    this.$state.go("app.codemaintenance.specificinstruction.specificinstructiondetails");
-                } else if(this.domain.specificInstructionGridData.length > 1) {
+                    if (this.isInMfgPlanSpecificInstruction()) {
+                        this.state.go('app.masterdata.mdmanufacturingplan.mdmanufacturingplanspecificinstructions.mfgspecificinstructiondetails');
+                    } else {
+                        this.state.go('app.codemaintenance.specificinstruction.specificinstructiondetails');
+                    }
+                } else if (this.domain.specificInstructionGridData.length > 1) {
                     this.domain.currentSelectedSpecificInstructionRecord = {};
-                    this.$state.go("app.codemaintenance.specificinstruction.specificinstructionlist");
+                    if (this.isInMfgPlanSpecificInstruction()) {
+                        this.state.go('app.masterdata.mdmanufacturingplan.mdmanufacturingplanspecificinstructions.mfgspecificinstructionlist');
+                    } else {
+                        this.state.go('app.codemaintenance.specificinstruction.specificinstructionlist');
+                    }
                 } else if(this.domain.specificInstructionGridData.length == 0 && fromOperationScreen) {
                     let stateParams = {
-                        invokeCreateNew : true,
-                        initialValues : {
-                            operationCode : this.specificInstructionQuery.operationCode
+                        invokeCreateNew: true,
+                        initialValues: {
+                            operationCode: this.specificInstructionQuery.operationCode
                         }
                     }
-                    this.$state.go("app.codemaintenance.specificinstruction.specificinstructiondetails", stateParams);
+                    if (this.isInMfgPlanSpecificInstruction()) {
+                        this.state.go('app.masterdata.mdmanufacturingplan.mdmanufacturingplanspecificinstructions.mfgspecificinstructiondetails');
+                    } else {
+                        this.state.go('app.codemaintenance.specificinstruction.specificinstructiondetails');
+                    }
                 }
             }
         })

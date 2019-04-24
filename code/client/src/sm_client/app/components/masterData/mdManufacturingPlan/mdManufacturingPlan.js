@@ -12,13 +12,15 @@ import mdManufacturingPlanFormView from './mdManufacturingPlanFormView/mdManufac
 import mdManufacturingPlanOperationCode from './mdManufacturingPlanOperationCode/mdManufacturingPlanOperationCode';
 
 import mdManufacturingPlanApproval from './mdManufacturingPlanApproval/mdManufacturingPlanApproval'
+import mdManufacturingPlanSpecificInstructions from './mdManufacturingPlanSpecificInstructions/mdManufacturingPlanSpecificInstructions';
 
 let mdManufacturingPlan = angular.module('mdManufacturingPlan', [
     'ui.router',
     'ui.bootstrap',
     mdManufacturingPlanFormView.name,
     mdManufacturingPlanApproval.name,
-    mdManufacturingPlanOperationCode.name
+    mdManufacturingPlanOperationCode.name,
+    mdManufacturingPlanSpecificInstructions.name
 ])
 .config(($stateProvider, $urlRouterProvider)=>{
     $urlRouterProvider.otherwise('/');
