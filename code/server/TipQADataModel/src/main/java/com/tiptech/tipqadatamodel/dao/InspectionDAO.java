@@ -1,4 +1,4 @@
-// LINT_TAG E7D17560C5234E949B765871A8C1C8199B919FBC26229ED414688DFC5A9DA7F5
+// LINT_TAG CB9045ACC54A2980C755AD5269735CF64F5407D3177DD51C7E12358FE88633A8
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GDefectCodes;
@@ -2436,7 +2436,7 @@ public class InspectionDAO extends BaseDAO {
         sql.append( "FROM IP_FIRST_RECEIPT \n" );
         sql.append( "LEFT JOIN IP_RECORD ON IP_RECORD.BUSINESS_UNIT = IP_FIRST_RECEIPT.BUSINESS_UNIT \n" );
         sql.append( "      AND IP_RECORD.IPSN = IP_FIRST_RECEIPT.IPSN \n" );
-        sql.append( "WHERE IP_FIRST_RECEIPT.BUSINESS_UNIT in ( :bus ) \n " );
+        sql.append( "WHERE IP_FIRST_RECEIPT.BUSINESS_UNIT IN ( :bus ) \n " );
         
         for ( String item : criteria ) {
             sql.append( "AND " );

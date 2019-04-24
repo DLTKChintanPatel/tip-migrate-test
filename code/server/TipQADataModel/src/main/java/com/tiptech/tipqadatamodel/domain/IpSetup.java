@@ -1,11 +1,10 @@
-// LINT_TAG C39B3B7250517C35C2C5C5C4BBA18A48840AEF5B0B46927854B6987B77753C13
+// LINT_TAG 739D36834ACC0572A7910E2CBBE4EABD309EB05314FD09E31764AB1ED846BF5E
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
 
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
-import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
 import com.tiptech.tipqadatamodel.util.JsonDateDetailedDeserializer;
 import com.tiptech.tipqadatamodel.util.JsonDateDetailedSerializer;
 import java.math.BigDecimal;
@@ -46,7 +45,7 @@ public class IpSetup  extends DomainBase {
      private String ipDfltInspLevel;
      private String ipInitAutoLevel;
      @JsonSerialize(using=JsonDateDetailedSerializer.class)
-     @JsonDeserialize(using=JsonDateDeserializer.class)
+     @JsonDeserialize(using=JsonDateDetailedDeserializer.class)
      private Date autoSampRunDate;
      private String z14StopSampling;
      private int z14NumStopSamp;
