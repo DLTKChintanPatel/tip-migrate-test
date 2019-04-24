@@ -29,6 +29,7 @@ import com.tiptech.tipqaservices.dto.LowerLevelRowValidationResponseDTO;
 import com.tiptech.tipqaservices.dto.PartNumberValidationResponseDTO;
 import com.tiptech.tipqaservices.dto.SnBOMResponseListDTO;
 import com.tiptech.tipqaservices.dto.SnBomLowerRequestDTO;
+import com.tiptech.tipqaservices.dto.SnUpperLevelListRepsonseDTO;
 import com.tiptech.tipqaservices.dto.StandaloneTcCreateRequestDTO;
 import com.tiptech.tipqaservices.dto.TcBOMLowerRequestDTO;
 import com.tiptech.tipqaservices.dto.TcBOMLowerResponseDTO;
@@ -454,6 +455,22 @@ public class TraceableConfigurationController {
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
             response = new DeviceApprovalResponseDTO();
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "deviceApproval/snUpperLevelHistory", method = RequestMethod.PUT)
+    public @ResponseBody
+    SnUpperLevelListRepsonseDTO getDeviceApproval(@RequestBody TcGetRequestDTO req) {
+        SnUpperLevelListRepsonseDTO response = null;
+        try {
+            if (req != null && req.validate()) {
+                response =  deviceApprovalService.getSnUpperLevelHistory(req);
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new SnUpperLevelListRepsonseDTO();
             response.setMessage(e.getMessage());
         }
         return response;

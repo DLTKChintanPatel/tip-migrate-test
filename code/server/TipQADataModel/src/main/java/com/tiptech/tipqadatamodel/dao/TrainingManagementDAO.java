@@ -12,6 +12,7 @@ import com.tiptech.tipqadatamodel.domain.TmJobCode;
 import com.tiptech.tipqadatamodel.domain.TmJobCodeToSkills;
 import com.tiptech.tipqadatamodel.dto.QueryOptionsDTO;
 import com.tiptech.tipqadatamodel.domain.TmTrainingClassHist;
+import com.tiptech.tipqadatamodel.domain.ZNextId;
 import com.tiptech.tipqadatamodel.dto.CustomDataDTO;
 import com.tiptech.tipqadatamodel.dto.SelectDTO;
 import com.tiptech.tipqadatamodel.dto.TmClassListRequestDTO;
@@ -594,6 +595,13 @@ public class TrainingManagementDAO extends BaseDAO {
          
     public void updateSaveTrainingClass(TmTrainingClass tmTrainingClass, Boolean isNewRecord) throws Exception{
         Transaction tx = null;
+        if(isNewRecord){
+            ZNextId zNextIdNonconform = null;
+            if(tmTrainingClass.getTrainingClassSn() == 0){
+                zNextIdNonconform = getNext("TM_TRAINING_CLASS", tmTrainingClass.getBusinessUnit(), "TRAINING_CLASS_SN");
+                tmTrainingClass.setTrainingClassSn(zNextIdNonconform.getNextId());
+            }
+        }
         Session session = sessionFactory.openSession();
         try {
             tx = session.beginTransaction();

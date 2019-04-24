@@ -536,7 +536,7 @@ public class TrainingManagementService {
         if(req.isIsClassUpdated()){
             //Save Training Class Data
             TmTrainingClass  tmTrainingClass = new TmTrainingClass();
-        PropertyHelper.copyProperties(tmClassScheduleDTO, tmTrainingClass, getNullPropertyNames(tmClassScheduleDTO));
+            PropertyHelper.copyProperties(tmClassScheduleDTO, tmTrainingClass, getNullPropertyNames(tmClassScheduleDTO));
             tmTrainingClass.setWhoModified(userInfo.getLoginId());
             tmTrainingClass.setDateModified(dateUtils.getCurrentDBDate());
             if(req.isIsNew()){
