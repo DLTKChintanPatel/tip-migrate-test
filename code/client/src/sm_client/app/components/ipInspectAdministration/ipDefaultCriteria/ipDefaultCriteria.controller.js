@@ -1,4 +1,4 @@
-// LINT_TAG 2D3E4845018B295C9A7E685AE35281D81E422204039651B659E9D9247FC9CBF1
+// LINT_TAG E9AE195431CC1D837E7034FF04DF257FEAC11368EB2A72A42D13A993CC9A212A
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -61,7 +61,7 @@ class IpDefaultCriteriaController extends ComponentController {
     }
 
     getIpSetup () {
-        if (  !this.domain.ipSetup ||  !this.domain.ipSetup.ipsetupSn ) {
+        if ( !this.domain.ipSetup || !this.domain.ipSetup.ipsetupSn ) {
             this.dataService.getIpSetup( {} ).then( data => {
                 if ( data.data.message ) {
                     this.warningMessage = data.data.message;
