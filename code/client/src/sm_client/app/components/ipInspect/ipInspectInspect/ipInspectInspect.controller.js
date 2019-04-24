@@ -1,4 +1,4 @@
-// LINT_TAG DE5BA63B26B471DBFEE7B7251277F6EF0593AA12B3451CAA0443D588B2617F5C
+// LINT_TAG BAF8B34033F86BA783A68CC5B33C98C297094CFB07B1820CACD24B28B03D6CED
 'use strict';
 import $log from 'hlog';
 import IpInspectController from '../ipInspect.controller';
@@ -8,6 +8,7 @@ import GridController from '../../grid/grid.controller';
 import { getGridInstance, gridDeleteRow, gridGetRowIndexByKey, gridGetSelectedRowsDataAll, gridSaveEditData, gridRefresh } from '../../grid/grid.controller';
 import { openCommonCriteriaFindForm } from '../../common/commonCriteriaFindForm/commonCriteriaFindForm.controller';
 import { openMemoTextFindForm } from '../../common/memoTextFindForm/memoTextFindForm.controller';
+import { openAssetNumberFindForm } from '../../common/assetNumberFindForm/assetNumberFindForm.controller';
 import { checkSkillValidation } from '../../common/skillValidation/skillValidation.controller';
 
 class IpInspectInspectController extends IpInspectController {
@@ -32,7 +33,7 @@ class IpInspectInspectController extends IpInspectController {
         this.domain.setFlagChange( false );
         this.sfeRO = ( this.domain.locus === 'SFE' ? true : false );
 
-        this.ipInspectInspectiongridCanEdit = true;
+        this.ipInspectInspectiongridCanEdit = this.canEditIP();
 
         // this.isRecordToolsHidden = true;
         this.ipToolUsageData = [];
@@ -49,6 +50,8 @@ class IpInspectInspectController extends IpInspectController {
         } else {
             this.getData();
         }
+
+        $('#resultRemarks').attr('contenteditable', this.canEditIP());
 
         var self = this;
 
@@ -883,7 +886,7 @@ class IpInspectInspectController extends IpInspectController {
             "viewingDoc":          false
         };
         this.resultRemarksAttachSettings = {
-            "isViewOnly":          false,
+            "isViewOnly":          !this.canEditIP(),
             "moduleType":          "IP",
             "canInsertAttachment": true,
             "maxAttachmentSize":   0,
@@ -894,7 +897,7 @@ class IpInspectInspectController extends IpInspectController {
             "viewingDoc":          false
         };
         this.instructionEditAttachSettings = {
-            "isViewOnly":          false,
+            "isViewOnly":          !this.canEditIP(),
             "moduleType":          "IP",
             "canInsertAttachment": true,
             "maxAttachmentSize":   0,
@@ -1839,6 +1842,20 @@ class IpInspectInspectController extends IpInspectController {
     shrinkIPInspectGrid() {
         this.showInspectionText = true;
         getGridInstance(this.ipInspectInspectionGridContainer).option('height', 500);
+    }
+
+    openAssetNumberFindForm() {
+        if(!this.toolNumEntry.toolBeingValidated) {
+            angular.element('#assetNumberQuery').modal('show');
+            openAssetNumberFindForm(this, false, null, null);
+        }
+    }
+
+    assetNumberFindFormGridClickOK(dataList, multiple) {
+        if(dataList && dataList.length > 0) {
+            this.toolNumEntry.toolNum = dataList[0].toolNum;
+        }
+        angular.element('#assetNumberQuery').modal('hide');
     }
 }
 

@@ -32,7 +32,7 @@
         <div class="row margin-btn-rows">
             <div class="col-md-4">
                 <div class="col-md-6" style="padding-top:10px" >
-                    <button type="button" ng-click="vm.addStandardRemarks()" ng-disabled=" vm.domain.inspectDetails.ipRec.inspStatus == 'C'" class="btn btn-primary " ng-attr-title="{{vm.vari[0].STANDARD_REMARKS}}"><div class="fixed-length" style="width: 125px; font-size:12px" >{{vm.vari[0].STANDARD_REMARKS}}</div></button>
+                    <button type="button" ng-click="vm.addStandardRemarks()" ng-disabled="!vm.canEditIP() || vm.domain.inspectDetails.ipRec.inspStatus == 'C'" class="btn btn-primary " ng-attr-title="{{vm.vari[0].STANDARD_REMARKS}}"><div class="fixed-length" style="width: 125px; font-size:12px" >{{vm.vari[0].STANDARD_REMARKS}}</div></button>
                 </div>
                 <div class="col-md-6" style="padding-top:10px">
                     <button type="button" class="btn btn-primary " ng-attr-title="{{vm.vari[0].AUDIT_TRAIL}}" ng-click="vm.showAuditTrail('IP', vm.domain.inspectDetails.ipRec.ipsn)"><div class="fixed-length" style="width: 135px; font-size:12px">{{vm.vari[0].AUDIT_TRAIL}}</div></button>
@@ -53,16 +53,16 @@
                     <button type="button" class="btn btn-primary btn-block" ng-attr-title="{{vm.vari[0].CREATE_NC}}" ng-click="vm.createNCFromIP()"  ng-disabled="vm.isCreateNcDisable || vm.domain.inspectDetails.ipRec.inspStatus == 'C'"><div class="fixed-length" style="width: 100%;"div style="font-size:12px">{{vm.vari[0].CREATE_NC}}</div></button>
                 </div>
                 <div class="col-md-8" style="padding-top:10px">
-                    <button type="button" class="btn btn-primary btn-block" ng-disabled="vm.domain.inspectDetails.ipRec.inspStatus == 'C'" ng-click="vm.completionsClick()" ng-attr-title="{{vm.vari[0].INSP_COMPLETE}}"><div class="fixed-length" style="width: 100%;" style="font-size:12px">{{vm.vari[0].INSP_COMPLETE}}</div></button>
+                    <button type="button" class="btn btn-primary btn-block" ng-disabled="!vm.canEditIP() || vm.domain.inspectDetails.ipRec.inspStatus == 'C'" ng-click="vm.completionsClick()" ng-attr-title="{{vm.vari[0].INSP_COMPLETE}}"><div class="fixed-length" style="width: 100%;" style="font-size:12px">{{vm.vari[0].INSP_COMPLETE}}</div></button>
                 </div>
                 <div class="col-md-4" style="padding-top:10px">
-                    <button type="button" class="btn btn-primary btn-block" ng-attr-title="{{vm.vari[0].SPLIT}}" ng-disabled="vm.serializedRecord || !vm.canSplitRecord()" ng-click="vm.splitRecord()"><div class="fixed-length" style="width: 100%; font-size:12px">{{vm.vari[0].SPLIT}}</div></button>
+                    <button type="button" class="btn btn-primary btn-block" ng-attr-title="{{vm.vari[0].SPLIT}}" ng-disabled="!vm.canEditIP() || vm.serializedRecord || !vm.canSplitRecord()" ng-click="vm.splitRecord()"><div class="fixed-length" style="width: 100%; font-size:12px">{{vm.vari[0].SPLIT}}</div></button>
                 </div>
             </div>
             <div class="col-md-4">
                 <div class="row col-md-12">
                     <div class="col-md-4" style="padding-top:10px">
-                        <button type="button" class="btn btn-primary" ng-attr-title="{{vm.vari[0].TRACEABLE_CONFIGURATION}}" ng-disabled="!vm.canCreateConfig" ng-click="vm.clickConfiguration()">{{vm.vari[0].CONFIGURATION}}</button>
+                        <button type="button" class="btn btn-primary" ng-attr-title="{{vm.vari[0].TRACEABLE_CONFIGURATION}}" ng-disabled="!vm.canEditIP() || !vm.canCreateConfig" ng-click="vm.clickConfiguration()">{{vm.vari[0].CONFIGURATION}}</button>
                     </div>
                     <div class="col-md-6" style="padding-top:10px">
                         <button type="button" class="btn btn-primary" ng-attr-title="{{vm.vari[0].VIEW_SPC_PAST_RESULTS}}" ng-click="vm.viewSpcPastResults()">{{vm.vari[0].VIEW_SPC_PAST_RESULTS}}</button>
@@ -80,16 +80,16 @@
                     <button type="button" class="btn btn-primary" ng-attr-title="{{vm.vari[0].MODIFY_KEY_DATA}}"><div class="fixed-length" style="width: 120px;" style="font-size:12px">{{vm.vari[0].MODIFY_KEY_DATA}}</div></button>
                 </div> -->
                 <div class="col-md-3" style="padding-top:10px">
-                    <button type="button" class="btn btn-primary" ng-attr-title="{{vm.vari[0].ACCEPT}}" ng-disabled="!vm.tAccept || vm.domain.inspectDetails.ipRec.inspStatus == 'C'" ng-click="vm.acceptTraceable()"><div class="fixed-length" style="width: 60px; font-size:12px">{{vm.vari[0].ACCEPT}}</div></button>
+                    <button type="button" class="btn btn-primary" ng-attr-title="{{vm.vari[0].ACCEPT}}" ng-disabled="!vm.canEditIP() || !vm.tAccept || vm.domain.inspectDetails.ipRec.inspStatus == 'C'" ng-click="vm.acceptTraceable()"><div class="fixed-length" style="width: 60px; font-size:12px">{{vm.vari[0].ACCEPT}}</div></button>
                 </div>
                 <div class="col-md-3" style="padding-top:10px">
-                    <button type="button" class="btn btn-primary" ng-attr-title="{{vm.vari[0].NCR}}" ng-disabled="!vm.tNcr || vm.domain.inspectDetails.ipRec.inspStatus == 'C'" ng-click="vm.ncrTraceable()"><div class="fixed-length" style="width: 50px; font-size:12px">{{vm.vari[0].NCR}}</div></button>
+                    <button type="button" class="btn btn-primary" ng-attr-title="{{vm.vari[0].NCR}}" ng-disabled="!vm.canEditIP() || !vm.tNcr || vm.domain.inspectDetails.ipRec.inspStatus == 'C'" ng-click="vm.ncrTraceable()"><div class="fixed-length" style="width: 50px; font-size:12px">{{vm.vari[0].NCR}}</div></button>
                 </div>
                 <div class="col-md-3" style="padding-top:10px">
-                    <button type="button" class="btn btn-primary" ng-attr-title="{{vm.vari[0].SCRAP}}" ng-disabled="!vm.tScrap || vm.domain.inspectDetails.ipRec.inspStatus == 'C'" ng-click="vm.scrapTraceable()"><div class="fixed-length" style="width: 50px; font-size:12px">{{vm.vari[0].SCRAP}}</div></button>
+                    <button type="button" class="btn btn-primary" ng-attr-title="{{vm.vari[0].SCRAP}}" ng-disabled="!vm.canEditIP() || !vm.tScrap || vm.domain.inspectDetails.ipRec.inspStatus == 'C'" ng-click="vm.scrapTraceable()"><div class="fixed-length" style="width: 50px; font-size:12px">{{vm.vari[0].SCRAP}}</div></button>
                 </div>                
                 <div class="col-md-3" style="padding-top:10px">
-                    <button type="button" class="btn btn-primary" ng-attr-title="{{vm.vari[0].OPEN}}" ng-disabled="!vm.tOpen || vm.domain.inspectDetails.ipRec.inspStatus == 'C'" ng-click="vm.openTraceable()"><div class="fixed-length" style="width: 50px; font-size:12px">{{vm.vari[0].OPEN}}</div></button>    
+                    <button type="button" class="btn btn-primary" ng-attr-title="{{vm.vari[0].OPEN}}" ng-disabled="!vm.canEditIP() || !vm.tOpen || vm.domain.inspectDetails.ipRec.inspStatus == 'C'" ng-click="vm.openTraceable()"><div class="fixed-length" style="width: 50px; font-size:12px">{{vm.vari[0].OPEN}}</div></button>    
                 </div>
             </div>
         </div>

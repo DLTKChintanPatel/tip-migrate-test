@@ -1,4 +1,4 @@
-// LINT_TAG 7A5C1780DC502715E8F7D8466289D87CEE696AF5AE31223C40EF141946BDEC76
+// LINT_TAG DD2A02DC3C13F226E7A7D4075CCC9B74EE474CD6B24932A1B4D6536C345AF6CB
 'use strict';
 import $log from 'hlog';
 import SpecificCriteriaController from '../specificCriteria.controller';
@@ -7,11 +7,12 @@ import { openOperationFindForm } from '../../../common/operationFindForm/operati
 import { openProcessCodeFindForm } from '../../../common/processCodeFindForm/processCodeFindForm.controller';
 import { openPartNumberFindForm } from '../../../common/partNumberFindForm/partNumberFindForm.controller';
 import { openCustomerFindForm } from '../../../common/customerFindForm/customerFindForm.controller';
+import { openLoginIdFindForm } from '../../../common/loginIdFindForm/loginIdFindForm.controller';
 import { getGridInstance, getToolBarConfig, initGridStateStoring, activatePivotGrid, updatePivotGridConfig } from '../../../grid/grid.controller';
 
 class SpecificCriteriaQueryController extends SpecificCriteriaController {
-    constructor(specificCriteriaQueryService, dataService, $state, specificcriteriadomain, $stateParams, $q, $scope, $location, $timeout) {
-        super('specificCriteriaQuery', dataService, specificcriteriadomain,specificCriteriaQueryService, $state, $stateParams, $q, $scope, $timeout, $location);
+    constructor(specificCriteriaQueryService, dataService, $state, specificcriteriadomain, $stateParams, $q, $scope, $location, $timeout, messageDialogBoxService) {
+        super('specificCriteriaQuery', dataService, specificcriteriadomain,specificCriteriaQueryService, $state, $stateParams, $q, $scope, $timeout, $location, messageDialogBoxService);
         this.scope = $scope;
         this.location =  $location;
         this.fromState = $stateParams.fromState;
@@ -172,7 +173,18 @@ class SpecificCriteriaQueryController extends SpecificCriteriaController {
         this.specificcriteriadomain.queryObject.customer = selectedRow[0].customer;
     }
     
-  
+    openLoginIdFindForm(field){
+        this.selectedField = field;
+        angular.element("#loginIdQuery").modal("show");
+        openLoginIdFindForm(this, false);
+    }
+
+    loginIdFindFormGridClickOK(selectedRowData){
+        angular.element("#loginIdQuery").modal("hide");
+        if(selectedRowData && selectedRowData[0].loginId){
+            this.specificcriteriadomain.queryObject[this.selectedField] = selectedRowData[0].loginId;
+        }
+    }
 }
 
 export default SpecificCriteriaQueryController;

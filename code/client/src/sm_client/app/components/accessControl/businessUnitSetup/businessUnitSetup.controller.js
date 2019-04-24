@@ -249,6 +249,7 @@ class BusinessUnitSetupController extends ComponentController {
                     // this.useHistory = false
                     this.domain.currentBuRecord = data.data.businessUnitResponseObj;
                     this.domain.currentBuRecord.isCommentRevised = "F";
+                    this.domain.originalRecord = angular.copy(this.domain.currentBuRecord);
                     this.domain.currentBuRecord.commentText ="";
                     this.domain.originalNcType = angular.copy(this.domain.currentBuRecord);
                     if ( !params.isCreating ) {

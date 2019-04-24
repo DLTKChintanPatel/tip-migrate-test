@@ -18,7 +18,7 @@
                     <input type="checkbox" ng-disabled="true" ng-model="vm.configurationComplete" />{{vm.vari[0].CONFIGURATION_COMPLETE}}
                 </div>
                 <div ng-if="!vm.massDataEntry">
-                    <input type="checkbox" ng-model="vm.tcdomain.tcSelectedRow.deviceApproved" ng-disabled="vm.tcdomain.externalDomain == null && vm.tcdomain.accessType != 'E'" ng-true-value="'T'" ng-false-value="'F'"/>{{vm.vari[0].DEVICE_APPROVED}}
+                    <input type="checkbox" ng-model="vm.tcdomain.tcSelectedRow.deviceApproved" ng-disabled="true" ng-true-value="'T'" ng-false-value="'F'"/>{{vm.vari[0].DEVICE_APPROVED}}
                 </div>
             </div>
             <div class="pull-right" ng-if="!vm.massDataEntry">
