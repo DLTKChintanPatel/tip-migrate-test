@@ -1,8 +1,9 @@
-// LINT_TAG E4C4E5C543336C0AD8DFE376BD137A593EDA13444CF9FD23DF3D049CC7D93ADB
+// LINT_TAG 3B2ACBFFA9130F1E4586BE1C0A5838BEE57742B2AE2CB3EBD7E51F0C0B7553E6
 package com.tiptech.tipqaweb.controller;
 
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import com.tiptech.tipqadatamodel.dto.GetContractRequestDTO;
+import com.tiptech.tipqadatamodel.dto.QueryRequestDTO;
 import com.tiptech.tipqaservices.dto.DeleteGdProgramToLoginRequestDTO;
 import com.tiptech.tipqaservices.dto.DeleteGdProjectToLoginRequestDTO;
 import com.tiptech.tipqaservices.dto.GPlanningTypeRequestDTO;
@@ -14,8 +15,11 @@ import com.tiptech.tipqaservices.dto.GdProgramToLoginListResponseDTO;
 import com.tiptech.tipqaservices.dto.GdProjectToLoginListRequestDTO;
 import com.tiptech.tipqaservices.dto.GdProjectToLoginListResponseDTO;
 import com.tiptech.tipqaservices.dto.GetContractListRequestDTO;
+import com.tiptech.tipqaservices.dto.ManufacturingPlanQueryListResponseDTO;
 import com.tiptech.tipqaservices.dto.SaveUpdateGdProgramToLoginRequestDTO;
 import com.tiptech.tipqaservices.dto.SaveUpdateGdProjectToLoginRequestDTO;
+import com.tiptech.tipqaservices.dto.SaveUpdateManufacturingPlanRequestDTO;
+import com.tiptech.tipqaservices.dto.SaveUpdateManufacturingPlanResponseDTO;
 import com.tiptech.tipqaservices.service.ManufacturingPlanService;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -171,6 +175,36 @@ public class ManufacturingPlanController {
             logger.error(e.getMessage(), e);
         }
         
+        return response;
+    }
+    
+    @RequestMapping(value = "gd/saveUpdateManufacturingPlan", method = RequestMethod.PUT)
+    public SaveUpdateManufacturingPlanResponseDTO saveUpdateManufacturingPlan(@RequestBody SaveUpdateManufacturingPlanRequestDTO request) {
+        SaveUpdateManufacturingPlanResponseDTO response = null;
+        try{
+            if(request != null && request.validate()) {
+                response = manufacturingPlanService.saveUpdateManufacturingPlan(request);
+            }
+        } catch(Exception e) {
+            response = new SaveUpdateManufacturingPlanResponseDTO();
+            response.setMessage(e.getMessage());
+            logger.error(e.getMessage(), e);
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "gd/getManufacturingPlanQueryList", method = RequestMethod.PUT)
+    public ManufacturingPlanQueryListResponseDTO getManufacturingPlanQueryList(@RequestBody QueryRequestDTO request) throws Throwable {
+        ManufacturingPlanQueryListResponseDTO response = null;
+        try{
+            if(request != null && request.validate()) {
+                response = manufacturingPlanService.getManufacturingPlanQueryList(request);
+            }
+        } catch(Exception e) {
+            response = new ManufacturingPlanQueryListResponseDTO();
+            response.setMessage(e.getMessage());
+            logger.error(e.getMessage(), e);
+        }
         return response;
     }
 }

@@ -39,6 +39,9 @@
         <property name="businessUnit" type="string">
             <column name="BUSINESS_UNIT" length="3"/>
         </property>
+        <property name="planningApprovalType" type="string">
+            <column name="PLANNING_APPROVAL_TYPE" length="50"/>
+        </property>
     </class>
 </hibernate-mapping>
 

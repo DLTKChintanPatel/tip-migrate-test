@@ -1,4 +1,4 @@
-// LINT_TAG AFEFB1BA9275AA779DD0994485C2AFBD1BC6BBDE57A758B1FBA1394CFE2754CE
+// LINT_TAG 1ED2137216CA522002EBF264C9614C7DA871D2855D0BB9D754B36A010B1E92E5
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
@@ -6,12 +6,17 @@ import com.tiptech.tipqadatamodel.dao.ContractDAO;
 import com.tiptech.tipqadatamodel.dao.GPlanningTypeDAO;
 import com.tiptech.tipqadatamodel.dao.GdProgramToLoginDAO;
 import com.tiptech.tipqadatamodel.dao.GdProjectToLoginDAO;
+import com.tiptech.tipqadatamodel.dao.ManufacturingPlanDAO;
 import com.tiptech.tipqadatamodel.domain.AcIds;
+import com.tiptech.tipqadatamodel.domain.GManufacturingPlan;
 import com.tiptech.tipqadatamodel.domain.GPlanningType;
 import com.tiptech.tipqadatamodel.domain.GdProgramToLogin;
 import com.tiptech.tipqadatamodel.domain.GdProjectToLogin;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import com.tiptech.tipqadatamodel.dto.GetContractRequestDTO;
+import com.tiptech.tipqadatamodel.dto.ManufacturingPlanDTO;
+import com.tiptech.tipqadatamodel.dto.QueryOptionsDTO;
+import com.tiptech.tipqadatamodel.dto.QueryRequestDTO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqaservices.dto.DeleteGdProgramToLoginRequestDTO;
 import com.tiptech.tipqaservices.dto.DeleteGdProjectToLoginRequestDTO;
@@ -24,8 +29,11 @@ import com.tiptech.tipqaservices.dto.GdProgramToLoginListResponseDTO;
 import com.tiptech.tipqaservices.dto.GdProjectToLoginListRequestDTO;
 import com.tiptech.tipqaservices.dto.GdProjectToLoginListResponseDTO;
 import com.tiptech.tipqaservices.dto.GetContractListRequestDTO;
+import com.tiptech.tipqaservices.dto.ManufacturingPlanQueryListResponseDTO;
 import com.tiptech.tipqaservices.dto.SaveUpdateGdProgramToLoginRequestDTO;
 import com.tiptech.tipqaservices.dto.SaveUpdateGdProjectToLoginRequestDTO;
+import com.tiptech.tipqaservices.dto.SaveUpdateManufacturingPlanRequestDTO;
+import com.tiptech.tipqaservices.dto.SaveUpdateManufacturingPlanResponseDTO;
 import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.Date;
@@ -61,6 +69,12 @@ public class ManufacturingPlanService {
     
     @Autowired
     private GdProjectToLoginDAO gdProjectToLoginDAO;
+    
+    @Autowired
+    private ManufacturingPlanDAO manufacturingPlanDAO;
+    
+    @Autowired
+    private QueryService queryService;
     
     public GdProgramToLoginListResponseDTO getGdProgramToLoginList(GdProgramToLoginListRequestDTO request) {
         GdProgramToLoginListResponseDTO response = new GdProgramToLoginListResponseDTO();
@@ -207,6 +221,32 @@ public class ManufacturingPlanService {
     public BaseDTO deleteGdProjectToLogin(DeleteGdProjectToLoginRequestDTO request){
         BaseDTO response = new BaseDTO();
         gdProjectToLoginDAO.deleteObject(request.getGdProjectToLogin());
+        return response;
+    }
+    
+    public SaveUpdateManufacturingPlanResponseDTO saveUpdateManufacturingPlan(SaveUpdateManufacturingPlanRequestDTO request) {
+        SaveUpdateManufacturingPlanResponseDTO response = new SaveUpdateManufacturingPlanResponseDTO();
+        GManufacturingPlan manufacturinPlan = request.getManufacturingPlan();
+        List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(userInfo.getBusinessUnit());
+        if(manufacturinPlan != null) {
+            if(manufacturinPlan.getgManufacturingPlanPk() == 0) {
+                manufacturinPlan.setPlanNumber(manufacturingPlanDAO.getNextManufacturingPlanNumber(userInfo.getBusinessUnit()));
+                manufacturinPlan.setPlanRevision(1);
+            }
+            manufacturinPlan.setWhoModified(userInfo.getLoginId());
+            manufacturingPlanDAO.saveOrUpdate(manufacturinPlan);
+            response.setManufacturingPlan(manufacturingPlanDAO.getLatestManufacturingPlan(manufacturinPlan.getPlanNumber(), manufacturinPlan.getBusinessUnit(), businessUnitList));
+        }
+        
+        return response;
+    }
+    
+    public ManufacturingPlanQueryListResponseDTO getManufacturingPlanQueryList(QueryRequestDTO request) throws Throwable {
+        ManufacturingPlanQueryListResponseDTO response = new ManufacturingPlanQueryListResponseDTO();
+        List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(userInfo.getBusinessUnit());
+        QueryOptionsDTO qOptions = queryService.processQuery(request.getQueryType(), request.getConditions());
+        List<ManufacturingPlanDTO> manufacturinPlanList = manufacturingPlanDAO.getManufacturingPlanQueryList(qOptions, request.getrStatus(), userInfo.getBusinessUnit(), businessUnitList);
+        response.setManufacturingPlanList(manufacturinPlanList);
         return response;
     }
 }

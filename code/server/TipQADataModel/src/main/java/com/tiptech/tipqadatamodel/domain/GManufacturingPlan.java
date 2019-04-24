@@ -1,4 +1,4 @@
-// LINT_TAG F6B803EF8E8A23637200822BA38FD005E02999EE11EAE7960E41ACC5949251C0
+// LINT_TAG 4698F34303EF59537C7962A45F93CEE6BCFB9405044EF1A44A27E67B1871B9DC
 package com.tiptech.tipqadatamodel.domain;
 
 import com.fasterxml.jackson.annotation.JsonProperty;
@@ -10,7 +10,7 @@ import java.util.Date;
 
 
 public class GManufacturingPlan extends DomainBase{
-    private String gManufacturingPlanPk;
+    private long gManufacturingPlanPk;
     private long planNumber;
     private long planRevision;
     private String partNumber;
@@ -31,7 +31,7 @@ public class GManufacturingPlan extends DomainBase{
     @JsonDeserialize(using=JsonDateDeserializer.class)
     private Date dateModified;
 
-    public void setgManufacturingPlanPk(String gManufacturingPlanPk) {
+    public void setgManufacturingPlanPk(long gManufacturingPlanPk) {
         this.gManufacturingPlanPk = gManufacturingPlanPk;
     }
 
@@ -99,7 +99,7 @@ public class GManufacturingPlan extends DomainBase{
         this.dateModified = dateModified;
     }
 
-    public String getgManufacturingPlanPk() {
+    public long getgManufacturingPlanPk() {
         return gManufacturingPlanPk;
     }
 
