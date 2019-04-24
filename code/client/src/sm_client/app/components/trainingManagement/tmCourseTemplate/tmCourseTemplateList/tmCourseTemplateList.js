@@ -15,7 +15,10 @@ let tmCourseTemplateList = angular.module('app.tmcoursetemplate.tmcoursetemplate
         $stateProvider
             .state('app.tmcoursetemplate.tmcoursetemplatelist', {
                 url: '/tmcoursetemplatelist',
-                template: '<tmcoursetemplatelist></tmcoursetemplatelist>'
+                template: '<tmcoursetemplatelist></tmcoursetemplatelist>',
+                params: {
+                    accessType : null, 
+                },
             });
     })
 .directive('tmcoursetemplatelist', tmCourseTemplateListComponent)

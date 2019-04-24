@@ -119,6 +119,10 @@ class TmSkillLevelDetailController extends TmSkillLevelController {
         this.loadCommentData();
     }
 
+    openAuditTrail(){
+        this.scope.$emit("OPEN_AUDIT_TRAIL");
+    }
+
     cleanup ( eventType, event ) {
         // return this.cleanupHandlerEvent ( eventType, event ) ;
     }

@@ -790,7 +790,9 @@ class TmSkillLevelTrainingController extends TmSkillLevelController {
         }
     }
 
-
+    openAuditTrail(){
+        this.scope.$emit("OPEN_AUDIT_TRAIL");
+    }
     
 }
 

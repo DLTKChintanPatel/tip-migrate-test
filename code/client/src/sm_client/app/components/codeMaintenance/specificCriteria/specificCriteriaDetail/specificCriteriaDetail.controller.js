@@ -1,4 +1,4 @@
-// LINT_TAG 7B0F5D9B95B376676482FF637952584265168A6A86D879A7FCE1970784CDFF4
+// LINT_TAG C1FDA14CC673371633BDB3CB093B4D1165A0FB374904243DB4E0356774AEF9CB
 'use strict';
 import $log from 'hlog';
 import SpecificCriteriaController from '../specificCriteria.controller';
@@ -9,8 +9,8 @@ import { showInfoDrilldown } from '../../../common/infoDrilldownForm/infoDrilldo
 import { getGridInstance, getToolBarConfig, initGridStateStoring, activatePivotGrid, updatePivotGridConfig } from '../../../grid/grid.controller';
 
 class SpecificCriteriaDetailController extends SpecificCriteriaController {
-    constructor ( specificCriteriaDetailService, dataService, $state, specificcriteriadomain, $stateParams, $q, $scope, $location, $timeout, workinstructiondomain ) {
-        super( 'specificCriteriaDetail', dataService, specificcriteriadomain, specificCriteriaDetailService, $state, $stateParams, $q, $scope, $timeout, $location );
+    constructor ( specificCriteriaDetailService, dataService, $state, specificcriteriadomain, $stateParams, $q, $scope, $location, $timeout, workinstructiondomain, messageDialogBoxService ) {
+        super( 'specificCriteriaDetail', dataService, specificcriteriadomain, specificCriteriaDetailService, $state, $stateParams, $q, $scope, $timeout, $location, messageDialogBoxService );
         this.scope = $scope;
         this.location = $location;
         this.fromState = $stateParams.fromState;
@@ -575,7 +575,11 @@ class SpecificCriteriaDetailController extends SpecificCriteriaController {
                     deferred.reject();
                 } else {
                     this.aqlArrayList = [];
-                    this.aqlArrayList =  data.aqlSampleList;
+                    for(let item of data.aqlSampleList) {
+                        if(this.aqlArrayList.indexOf(item.aql) == -1) {
+                            this.aqlArrayList.push(item.aql);
+                        }
+                    }
                     deferred.resolve();
                 }
             } );

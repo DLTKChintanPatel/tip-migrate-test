@@ -44,7 +44,7 @@ class TmEscalationQueryController extends TmEscalationController {
                 } else {
                     let modifiedData = data.escalationList.map(item => {
                         item.nextEscDateValue = this.dateToFrmtDateDetailed(item.nextEscDate);
-                        item.nextEscDateObject = new Date(item.nextEscDate);
+                        item.nextEscDateObject = this.frmtDateToDate(item.nextEscDate);
                         return item;
                     })
                     this.domain.originalGridData = modifiedData;

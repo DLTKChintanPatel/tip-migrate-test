@@ -31,7 +31,7 @@ class TmSkillLevelController extends ComponentController {
 
         this.skillLevelHistoryListGridContainer = this.enums.TM_SKILL_LEVEL_HISTORY_LIST_GRID_CONTAINER;
         this.skillLevelHistoryListGenericName = this.enums.TM_SKILL_LEVEL_HISTORY_LIST_GENERIC_NAME;
-        this.skillLevelHistoryList = [];
+        this.domain.skillLevelHistoryList = [];
         
         let self = this;
         $scope.$on('UPDATE_LANG', function ( ) {
@@ -49,6 +49,10 @@ class TmSkillLevelController extends ComponentController {
             } else {
                 this.springlogout();
             }
+        });
+
+        $scope.$on('OPEN_AUDIT_TRAIL', function ( ) {
+            self.getSkillLevelHistoryList();
         });
 
     }
@@ -132,7 +136,7 @@ class TmSkillLevelController extends ComponentController {
 
     isTmSkillLevelViewOnly(){
         let isViewOnly = false;
-        if(this.domain.accessType != 'E' || !this.domain.selectedListRow || this.domain.selectedListRow.businessUnit != this.userData.businessUnit){
+        if(this.domain.accessType != 'E' || !this.domain.selectedListRow || this.domain.selectedListRow.businessUnit != this.userData.businessUnit || this.domain.selectedListRow.rstatus == 'I'){
             isViewOnly = true;
         }
         return isViewOnly;
@@ -239,6 +243,7 @@ class TmSkillLevelController extends ComponentController {
         this.domain.createNewDisable = false;
         this.domain.deleteDisable = false;
         this.domain.recordCreationInProcess = false;
+        this.domain.dataChanged = false;
         this.domain.selectedListRow = angular.copy(this.domain.originalRecord);
         this.domain.selectedListRow.isAttachmentRevised = "F";
         this.domain.selectedListRow.isCommentTextRevised = "F";
@@ -275,23 +280,27 @@ class TmSkillLevelController extends ComponentController {
         }
         return false;
     }
+    
 
     getSkillLevelHistoryList(){
-        let params ={
-            skillLevel: this.domain.selectedListRow.skillLevel,
-            businessUnit: this.domain.selectedListRow.businessUnit
+        if(this.domain.selectedListRow && this.domain.selectedListRow.ginspSkillLevelPk > 0 ){
+            let params ={
+                skillLevel: this.domain.selectedListRow.skillLevel,
+                businessUnit: this.domain.selectedListRow.businessUnit
+            }
+            this.dataService.getSkillLevelHistoryList(params).then(data =>{
+                if(data.data.message){
+                    this.warningMessage = data.data.message
+                    angular.element("#tmSkillLevelParentWarningModal").modal("show");
+                }
+                else{
+                    angular.element("#skillLevelAuditModal").modal("show");
+                    this.skillLevelHistoryListGridConfig = this.getSkillLevelHistoryListGridConfig();
+                    this.domain.skillLevelHistoryList = data.data.skillLevelHistoryList;
+                    getGridInstance(this.skillLevelHistoryListGridContainer).refresh();
+                }
+            });
         }
-        this.dataService.getSkillLevelHistoryList(params).then(data =>{
-            if(data.data.message){
-                this.warningMessage = data.data.message
-                angular.element("#tmSkillLevelParentWarningModal").modal("show");
-            }
-            else{
-                angular.element("#skillLevelAuditModal").modal("show");
-                this.skillLevelHistoryListGridConfig = this.getSkillLevelHistoryListGridConfig(this);
-                this.domain.skillLevelHistoryList = data.data.skillLevelHistoryList;
-            }
-        });
     }
 
     getSkillLevelHistoryListGridConfig (  ) {

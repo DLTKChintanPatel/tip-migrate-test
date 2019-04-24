@@ -150,10 +150,10 @@ class CaListController extends CorrectiveActionController {
             enabled: this.domain.getCaPwadmin().alwProcessGridExport == 'T',
             allowExportSelectedData: this.domain.getCaPwadmin().alwProcessGridExport == 'T'
         };
-        gridConfig.selection = {
-            //mode: this.domain.getCaPwadmin().alwProcessRptPrint == 'T' ? 'multiple' : 'single'
-            mode : 'single'
-        };
+        // gridConfig.selection = {
+        //     //mode: this.domain.getCaPwadmin().alwProcessRptPrint == 'T' ? 'multiple' : 'single'
+        //     mode : 'multiple'
+        // };
         gridConfig.bindingOptions = {
             dataSource: 'vm.results'
         };
@@ -332,9 +332,20 @@ class CaListController extends CorrectiveActionController {
                         this.getDataAndGo(this.domain.getSelectedListRow());
                     }
                     this.updateColumns(params.showLine, this.vari);
+                    // this.setGridOptions();
                 }
             } );
     }
+
+    // setGridOptions() {
+    //     let datagrid = getGridInstance(this.caListGridContainer);
+    //     if (this.domain && this.domain.caPwadmin && this.domain.caPwadmin.alwProcessRptPrint == 'T') {
+    //         datagrid.option("selection.mode", "multiple");
+    //     } else {
+    //         datagrid.option("selection.mode", "single");
+    //     }
+    //     datagrid.repaint();
+    // }
 
     clearGridColumnsToBase(dataGrid) {
         if ( this.columns ) {

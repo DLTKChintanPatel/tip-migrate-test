@@ -9,7 +9,7 @@
                     </div>
                 </div>
                 <div class="row">
-                    <div class="col-md-12">
+                    <div class="col-md-4">
                         <div class="equal-margin has-feedback">
                             <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].WARN_USER_SUPERVISOR}}">{{vm.vari[0].WARN_USER_SUPERVISOR}}</label>
                             <input type="number" ng-disabled="!vm.domain.isEditing" class="form-control" ng-model="vm.domain.currentSelectedRecord.escNotify" ng-change="">
@@ -22,7 +22,7 @@
                     </div>
                 </div>
                 <div class="row">
-                    <div class="col-md-12">
+                    <div class="col-md-4">
                         <div class="equal-margin has-feedback">
                             <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].ESCALATION}}">{{vm.vari[0].ESCALATION}}</label>
                             <input type="number" ng-disabled="!vm.domain.isEditing" class="form-control" ng-model="vm.domain.currentSelectedRecord.escOverdue" ng-change="">
@@ -58,7 +58,7 @@
     <fieldset class="scheduler-border" ng-disabled="!vm.domain.isEditing">
         <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].CLASS_SCHEDULING}}">{{vm.vari[0].CLASS_SCHEDULING}}</legend>
         <div class="row">
-            <div class="col-md-12">
+            <div class="col-md-3">
                 <div class="equal-margin has-feedback">
                     <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].CLASS_REGISTRATION_NOTIFICATION_TO}}">{{vm.vari[0].CLASS_REGISTRATION_NOTIFICATION_TO}}</label>
                     <input type="text" ng-disabled="!vm.domain.isEditing" class="form-control" ng-model="vm.domain.currentSelectedRecord.escNotify" ng-change="">
@@ -91,7 +91,7 @@
             </div>
         </div>
         <div class="row">
-            <div class="col-md-12">
+            <div class="col-md-3">
                 <div class="equal-margin has-feedback">
                     <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DEFAULT_LOOK_AHEAD_PERIOD_IN_DAYS_FOR_ALL_EXPIRED_SKILLS_WHEN_SCHEDULING_A_CLASS}}">{{vm.vari[0].DEFAULT_LOOK_AHEAD_PERIOD_IN_DAYS_FOR_ALL_EXPIRED_SKILLS_WHEN_SCHEDULING_A_CLASS}}</label>
                     <input type="text" ng-disabled="vm.domain.viewOnly" class="form-control" ng-model="vm.domain.currentSelectedRecord.escNotify" ng-change="">

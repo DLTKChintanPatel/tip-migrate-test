@@ -1,4 +1,4 @@
-// LINT_TAG 47336BB6ABFF939674DEAA5E93046B403720EF31B22C87078859A22CE65EE133
+// LINT_TAG 91C3B3ACE6A1E95CA1A3BC1B57E9F74471CD434573B72D67BCCD4BD50FC8D9
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -43,7 +43,11 @@ class IpGlobalParamsController extends ComponentController {
                     deferred.reject();
                 } else {
                     this.domain.aqlArrayList = [];
-                    this.domain.aqlArrayList =  data.data.aqlSampleList;
+                    for(let item of data.data.aqlSampleList) {
+                        if(this.domain.aqlArrayList.indexOf(item.aql) == -1) {
+                            this.domain.aqlArrayList.push(item.aql);
+                        }
+                    }
                     deferred.resolve();
                 }
                 this.domain.isAqlListDataLoaded = true;

@@ -22,7 +22,9 @@ class TmCourseTemplateListController extends TmCourseTemplateController {
         this.tmCourseTemplateGenericName = this.enums.TM_COURSE_TEMPLATE_LIST_GENERIC_NAME;
         this.tmCourseTemplateGridConfig = this.getListGridConfig(this);
 
-        this.domain.isScreenReadOnly = $stateParams && $stateParams.accessType && $stateParams.accessType == "E";
+        if($stateParams && $stateParams.accessType){
+            this.domain.isScreenReadOnly = $stateParams && $stateParams.accessType && $stateParams.accessType != "E";
+        }
 
         $scope.$on( 'tip:logout', () => {
             $log.info( "tmCourseTemplateList tip:logout" );
@@ -51,6 +53,10 @@ class TmCourseTemplateListController extends TmCourseTemplateController {
         $scope.$on('SEND_QB_PREP', function (event, arg) {
             $log.info("Broadcast for prep_querybuilder");
             $scope.$broadcast("PREP_QUERYBUILDER", self.domain.queryArg);
+        });
+
+        $scope.$on('RECORD_CHANGED', function (event, arg) {
+            self.changeSelectedRow();
         });
     }
 
