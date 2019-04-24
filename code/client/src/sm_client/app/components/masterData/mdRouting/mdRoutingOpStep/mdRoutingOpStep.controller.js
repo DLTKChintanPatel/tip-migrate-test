@@ -1,8 +1,8 @@
-// LINT_TAG 847EB09396DE83A5A2D376D3AA02052513DD15372DD16FCA2651E31B6C5F07
+// LINT_TAG D684DD3FDCDAFE68C948FEF6058AE04C0ABB3977D786A2ED39A76FAB382D4B82
 'use strict';
 import mdRoutingController from '../mdRouting.controller';
 import GridController from '../../../grid/grid.controller';
-import {gridAddRow, getGridInstance } from '../../../grid/grid.controller';
+import {gridAddRow, getGridInstance, getToolBarConfig, initGridStateStoring } from '../../../grid/grid.controller';
 import $log from 'hlog';
 
 class mdRoutingOpStepController extends mdRoutingController {
@@ -527,6 +527,10 @@ class mdRoutingOpStepController extends mdRoutingController {
                 e.data.routingSequenceId = e.data.routingSequenceId ? e.data.routingSequenceId.toUpperCase() : null;
             }
         };
+        gridConfig.stateStoring = initGridStateStoring(self.gridListContainer, self.opStepListGenericName);
+        gridConfig.onToolbarPreparing = (e) => {
+            getToolBarConfig(e, self, self.gridListContainer, self.opStepListGenericName, self.gridConfigList, self.vari[0], null);
+        };
 
         return gridConfig;
     }
@@ -573,13 +577,11 @@ class mdRoutingOpStepController extends mdRoutingController {
                 dataField: 'operationCode',
                 caption: lang.OPERATION_CODE
             },
-            // {            
-            //     alignment: 'center',
-            //     dataField: '',
-            //     caption: lang.DESCRIPTION,
-            //     allowEditing: false,
-            //     cssClass:     'readonly',
-            //  },
+            {            
+                 alignment: 'center',
+                 dataField: 'operationDesc',
+                 caption: lang.DESCRIPTION,
+            },
             {            
                 alignment: 'center',  
                 dataField: 'launchExternalType',

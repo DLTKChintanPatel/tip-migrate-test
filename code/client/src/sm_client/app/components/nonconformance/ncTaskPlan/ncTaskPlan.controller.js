@@ -1314,6 +1314,11 @@ class NcTaskPlanController extends NonconformanceController {
                 this.dispoTaskInsAttachSettings.isViewOnly = true;
                 this.resultsAttachSettings.isViewOnly = true;
             }
+            else if(keys.length == 1) {
+                isDisabled = keys[0].taskComplete == "T"? true : isDisabled;
+                this.dispoTaskInsAttachSettings.isViewOnly = isDisabled;
+                this.resultsAttachSettings.isViewOnly = isDisabled;
+            }
         } else {
             isDisabled = true;
             this.dispoTaskInsAttachSettings.isViewOnly = true;
