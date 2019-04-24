@@ -1,3 +1,4 @@
+// LINT_TAG 9442A828FE6225D0FE54A145B5D14F62852E5E13CF7BEE89358AE2C6817CEFC0
 'use strict';
 
 import GridController from '../../grid/grid.controller';
@@ -7,6 +8,7 @@ class MdManufacturingPlanController extends masterDataController {
     constructor(name, dataService, mdManufacturingPlanDomain, mdManufacturingPlanService, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService) {
         super(name, dataService, mdManufacturingPlanDomain, mdManufacturingPlanService, $state, $stateParams, $q, $scope, $timeout);
         this.domain = mdManufacturingPlanDomain;
+        this.messageDialogBoxService = messageDialogBoxService;
         this.scope = $scope;
         this.dataService = dataService;
         this.userData = this.dataService.getUser().getUserData();
@@ -18,51 +20,55 @@ class MdManufacturingPlanController extends masterDataController {
         }
     }
 
+    showWarningMessage(msg, decision) {
+        return this.messageDialogBoxService.show(this.getVariMessage(msg), decision);
+    }
+
      //navigation
      prevRecord() {
-        if (this.domain.manufacturingPlanListGridData && this.domain.manufacturingPlanListGridData.length > 1) {
-            let currentRecordIndex = this.domain.manufacturingPlanListGridData.indexOf(this.domain.currentSelectedManufacturingPlanListRecord);
-            if(currentRecordIndex>0)
+        if (this.domain.manufacturingPlanListGridDataResult && this.domain.manufacturingPlanListGridDataResult.length > 1) {
+            let currentRecordIndex = this.domain.manufacturingPlanListGridDataResult.indexOf(this.domain.currentSelectedRecord);
+            if(currentRecordIndex > 0)
             {
                 currentRecordIndex--;
-                this.domain.currentManufacturingPlanListRecordIndex = currentRecordIndex;
+                this.domain.currentRecordIndex = currentRecordIndex;
                 this.setRecord();
             }
-            
         }
     }
 
     nextRecord() {
-        if (this.domain.manufacturingPlanListGridData && this.domain.manufacturingPlanListGridData.length > 1) {
-            let currentRecordIndex = this.domain.manufacturingPlanListGridData.indexOf(this.domain.currentSelectedManufacturingPlanListRecord);
-            if(currentRecordIndex < this.domain.manufacturingPlanListGridData.length - 1)
+        if (this.domain.manufacturingPlanListGridDataResult && this.domain.manufacturingPlanListGridDataResult.length > 1) {
+            let currentRecordIndex = this.domain.manufacturingPlanListGridDataResult.indexOf(this.domain.currentSelectedRecord);
+            if(currentRecordIndex < this.domain.manufacturingPlanListGridDataResult.length - 1)
             {
                 currentRecordIndex++;
-                this.domain.currentManufacturingPlanListRecordIndex = currentRecordIndex;
+                this.domain.currentRecordIndex = currentRecordIndex;
                 this.setRecord();
             }
         }
     }
 
     firstRecord() {
-        if (this.domain.manufacturingPlanListGridData && this.domain.manufacturingPlanListGridData.length > 1) {
+        if (this.domain.manufacturingPlanListGridDataResult && this.domain.manufacturingPlanListGridDataResult.length > 1) {
             let currentRecordIndex = 0;
-            this.domain.currentManufacturingPlanListRecordIndex = currentRecordIndex;
+            this.domain.currentRecordIndex = currentRecordIndex;
             this.setRecord();
         }
     }
 
     lastRecord() {
-        if (this.domain.manufacturingPlanListGridData && this.domain.manufacturingPlanListGridData.length > 1) {
-            let currentRecordIndex = this.domain.manufacturingPlanListGridData.length - 1;
-            this.domain.currentManufacturingPlanListRecordIndex = currentRecordIndex;
+        if (this.domain.manufacturingPlanListGridDataResult && this.domain.manufacturingPlanListGridDataResult.length > 1) {
+            let currentRecordIndex = this.domain.manufacturingPlanListGridDataResult.length - 1;
+            this.domain.currentRecordIndex = currentRecordIndex;
             this.setRecord();
         }
     }
 
     setRecord() {
-        this.domain.currentSelectedManufacturingPlanListRecord = this.domain.manufacturingPlanListGridData[this.domain.currentManufacturingPlanListRecordIndex];
-        this.scope.$broadcast('RECORD_CHANGED');
+        this.domain.currentSelectedRecord = this.domain.manufacturingPlanListGridDataResult[this.domain.currentRecordIndex];
+        this.domain.currentSelectedRecordOriginalData = angular.copy(this.domain.currentSelectedRecord);
+        this.scope.$broadcast('MANUFACTURING_PLAN_RECORD_CHANGED');
     }
 }
 

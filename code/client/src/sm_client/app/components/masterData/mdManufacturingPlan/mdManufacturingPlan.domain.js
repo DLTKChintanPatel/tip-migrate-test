@@ -1,3 +1,4 @@
+// LINT_TAG 59E56F653756BAF8FBB70454050FB48B4D19E6FB9AE0C4B0E91BACD530960C9A
 'use strict';
 const AP = new WeakMap();
 class MdManufacturingPlanDomain {
@@ -8,13 +9,13 @@ class MdManufacturingPlanDomain {
     clear() {
         AP.set(this, {});
         this.recordEdited = false;
+        this.isScreenReadOnly = false;
         this.newRecord = false;
         this.currentSelectedRecord = {};
-        this.originalGridData = [];
+        this.currentRecordIndex = 0;
+        this.currentSelectedRecordOriginalData = {};
         this.lastQuery = {};
         this.addCol = {showLine: {'val': true, 'display': 'ACTIVE'}};
-        this.currentManufacturingPlanListRecordIndex = 0;
-        this.currentSelectedManufacturingPlanListRecord = {};
         this.manufacturingPlanListGridData = [];
         this.manufacturingPlanListGridDataResult = [];
 
@@ -39,32 +40,6 @@ class MdManufacturingPlanDomain {
             }
         ];
 
-        this.operationCodeListGridData = [
-            {
-               operationCode: 'Code1',
-               operationDesc: 'Desc1',
-               routeCode: 'route1'
-            },
-            {
-                operationCode: 'Code2',
-                operationDesc: 'Desc2',
-                routeCode: 'route2'
-            }
-        ]
-
-        this.originalGridDataResults = [];
-        this.isScreenReadOnly = false;
-        this.query = {
-            active: true
-        }
-        this.mapSource = {};
-    }
-
-    createMapSource() {
-        this.mapSource = new DevExpress.data.DataSource({
-            store: this.originalGridData.slice(),
-            paginate: false
-        });
     }
 
     static factory() {

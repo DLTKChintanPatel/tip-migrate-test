@@ -1,4 +1,4 @@
-// LINT_TAG 366C80DF3DBBE978201A99268A16F3C0BED4EA406EE41C5E88F2BA813BBA007E
+// LINT_TAG D9FC6B20D30B87B3DD01384D42B83F2799CB450D7C5BB2D3FEA1DF6C07AA52EA
 'use strict';
 import $log from 'hlog';
 import ComponentController from './components/components.controller';
@@ -4098,9 +4098,10 @@ class AppController extends ComponentController {
                                         "accessType": this.userData.menuAccessMap.MDfrmRouting953 ? this.userData.menuAccessMap.MDfrmRouting953.accessType : "N"
                                     },
                                     {
+                                        //TODO: Need to add proper Menu Item Access key
                                         "isVisible": this.userCanViewPage('MDfrmRouting953'),
                                         "name": lang.MANUFACTURING_PLAN,
-                                        "url": "app.masterdata.mdmanufacturingplan",
+                                        "url": "app.masterdata.mdmanufacturingplan.mdmanufacturingplanlist",
                                         "accessType": this.userData.menuAccessMap.MDfrmRouting953 ? this.userData.menuAccessMap.MDfrmRouting953.accessType : "N"
                                     },
                                     {

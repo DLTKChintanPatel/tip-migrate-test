@@ -1,5 +1,5 @@
 'use strict';
-// LINT_TAG 750F953C8DF03AE5F03FA225A75C47A94229A9FDF00E2D7311162743F266D06
+// LINT_TAG 49C08906C03A83673F1BC40001E4A76FEC9EC61184BB0545DCF644D9725E84C6
 'use strict';
 import $log from 'hlog';
 import GridController from './../../../grid/grid.controller';
@@ -14,7 +14,6 @@ class MdManufacturingPlanListController extends MdManufacturingPlanController {
         this.mdManufacturingPlanListService = mdmanufacturingplanlistservice;
         this.userData = this.dataService.getUser().getUserData();
         this.vari = this.dataService.returnLanguage();
-
         this.scope = $scope;
         this.$state = $state;
         this.fromState = $stateParams.fromState;
@@ -38,13 +37,12 @@ class MdManufacturingPlanListController extends MdManufacturingPlanController {
             //TO DO update domail.addCol
         };
 
-
         $scope.$on('SEND_QB_PREP', function () {
             $log.info("Broadcast for prep_querybuilder");
             $scope.$broadcast("PREP_QUERYBUILDER", self.queryArg);
         });
         
-        $scope.$on('RECORD_CHANGED', function ( ) {
+        $scope.$on('MANUFACTURING_PLAN_RECORD_CHANGED', function ( ) {
             self.updateGridRow();
         });
 
@@ -64,11 +62,10 @@ class MdManufacturingPlanListController extends MdManufacturingPlanController {
         this.domain.lastQuery = angular.copy(params);
         this.mdManufacturingPlanListService.getManufacturingPlanQueryList(params).then(data => {
             $log.info('getManufacturingPlanQueryList: ', data);
-            if ( data.message ) {
-                this.warningMessage = this.getVariMessage(data.message);
-                angular.element('#warningMessViewTransactionsList').modal('show');
+            if (data.message) {
+                let warningMessage = this.getVariMessage(data.message);
+                this.showWarningMessage(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
-                //TO DO: UPDATE data.transactionList
                 this.domain.manufacturingPlanListGridData = data.manufacturingPlanList;
                 this.domain.currentRecordIndex = 0;
                 this.domain.currentSelectedRecord = {};
@@ -91,21 +88,23 @@ class MdManufacturingPlanListController extends MdManufacturingPlanController {
         };
         gridConfig.onContentReady = ( e ) => {
             $log.info( 'onContentReady', e ); 
-            var keys = e.component.getSelectedRowKeys();
-            self.domain.manufacturingPlanListGridData = e.component.getVisibleRows().map(row => row.data);
+            self.domain.manufacturingPlanListGridDataResult = e.component.getVisibleRows().map(row => row.data);
             if(self.domain.manufacturingPlanListGridData.length > 0){
+                var keys = e.component.getSelectedRowKeys();
                 if (keys.length == 0 && angular.equals(self.domain.currentSelectedRecord, {})) {
-                    e.component.selectRowsByIndexes( 0 );
+                    e.component.selectRowsByIndexes(0);
                     self.domain.currentRecordIndex = 0;
+                    self.domain.currentSelectedRecord = e.component.getSelectedRowsData()[0];
+                    self.domain.currentSelectedRecordOriginalData = angular.copy(self.domain.currentSelectedRecord);
+                } else {
+                    self.updateGridRow();
                 }
-                self.domain.currentSelectedRecord = e.component.getSelectedRowsData()[0];
-                self.domain.manufacturingPlanListGridDataResult = e.component.getDataSource().items();
-                self.domain.currentRecordIndex = self.domain.manufacturingPlanListGridDataResult.indexOf(self.domain.currentSelectedRecord);
             }
         };
 
         gridConfig.onRowClick = ( e ) => {
             self.domain.currentSelectedRecord = e.data;
+            self.domain.currentSelectedRecordOriginalData = angular.copy(self.domain.currentSelectedRecord);
             self.domain.currentRecordIndex = self.domain.manufacturingPlanListGridDataResult.indexOf(e.data);
         };
 
