@@ -79,7 +79,4 @@
     <listener>
         <listener-class>com.tiptech.tipqaweb.listener.TipServletContextListener</listener-class>
     </listener>
-    <session-config>
-        <session-timeout>1000</session-timeout> <!-- in minutes -->
-    </session-config>
 </web-app>
