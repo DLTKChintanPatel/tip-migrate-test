@@ -1,4 +1,4 @@
-// LINT_TAG B6E894E9D39A587D33140CBCE89FC7756EB538AB853BD24B166440D2F5D8D095
+// LINT_TAG AB92B85545FF06367CA74D317CED0F7347F3B6DCE368E1604C37ECAFF0F644F5
 'use strict';
 import $log from 'hlog';
 import { openPartNumberFindForm } from '../../common/partNumberFindForm/partNumberFindForm.controller';
@@ -22,7 +22,7 @@ class FaiInspectController extends FaiController {
         } else {
             this.userCanEdit = this.domain.getUserCanEdit();
         }
-        this.userViewOnly = !this.userCanEdit;
+        this.userViewOnly = !this.userCanEdit && this.userData.businessUnit != this.domain.currentRecord.businessUnit;
 
         this.turnOffPartRev = this.domain.ipSetup.ignorePartRev == 'T' ? true : false;
         this.turnOffComplete = this.domain.ipPwadmin.allowCheckFaiRecComplete != 'T' ? true : false;
