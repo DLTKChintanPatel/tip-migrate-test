@@ -88,6 +88,7 @@ class WorkOrderController extends MasterDataController {
         if(this.domain.selectedListRow && !this.domain.newRecord) {
             this.workOrderData = angular.copy(this.domain.selectedListRow);
         } else if(this.domain.newRecord) {
+            this.domain.selectedListRow.approvalStatus = "APPROVED";
             this.workOrderData = {};
             this.workOrderData.whoModifiedRouting = this.userData.loginId;
             let currentDate = new Date();
