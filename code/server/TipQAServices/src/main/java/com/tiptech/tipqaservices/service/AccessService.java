@@ -11,6 +11,7 @@ import com.tiptech.tipqadatamodel.domain.AcModuleAccess;
 import com.tiptech.tipqadatamodel.domain.AcPwadmin;
 import com.tiptech.tipqadatamodel.domain.GtPwadmin;
 import com.tiptech.tipqadatamodel.domain.IpPwadmin;
+import com.tiptech.tipqadatamodel.domain.MdPwadmin;
 import com.tiptech.tipqadatamodel.domain.SnPwadmin;
 import com.tiptech.tipqadatamodel.domain.SfePwadmin;
 import com.tiptech.tipqadatamodel.dto.AcMenuItemListResponseDTO;
@@ -55,6 +56,7 @@ import com.tiptech.tipqaservices.dto.AllowedModulesRequestDTO;
 import com.tiptech.tipqaservices.dto.AllowedModulesResponseDTO;
 import com.tiptech.tipqaservices.dto.GtPwadminResponseDTO;
 import com.tiptech.tipqaservices.dto.IpPwAdminResponseDTO;
+import com.tiptech.tipqaservices.dto.MdPwadminResponseDTO;
 import com.tiptech.tipqaservices.dto.SaveSnPwAdminRequestDTO;
 import com.tiptech.tipqaservices.dto.SnPwAdminResponseDTO;
 import java.util.ArrayList;
@@ -396,6 +398,45 @@ public class AccessService {
         pwadmin.setBusinessUnit(request.getBusinessUnit());
         securityDAO.saveOrUpdate(pwadmin);
         BaseDTO response = new BaseDTO();
+        return response;
+    }
+    
+    public MdPwadminResponseDTO getMasterDataModuleData(ModuleSetupRequestDTO request) throws Exception {
+        MdPwadminResponseDTO response = new MdPwadminResponseDTO();
+        List<String> securityGroupList = new ArrayList<>();
+        if (request.getSecurityGroup() == null ) {
+            securityGroupList = userInfo.getSecurityGroups();
+        } else {
+            securityGroupList.add((String) request.getSecurityGroup());
+        }
+        MdPwadmin mdPwadmin = securityDAO.getPwadmin(securityGroupList, request.getBusinessUnit(), MdPwadmin.class);
+        // set default if not found
+        if (mdPwadmin == null) {
+            mdPwadmin = new MdPwadmin();
+            mdPwadmin.setBusinessUnit(request.getBusinessUnit());
+            mdPwadmin.setSecurityGroup(request.getSecurityGroup());
+            mdPwadmin.setAlwEditMfgPlan("F");
+            mdPwadmin.setAlwPriorRlsPlan("F");
+            mdPwadmin.setAlwRmvHold("F");
+            mdPwadmin.setAlwAssocMfgPlan("F");
+            mdPwadmin.setAlwAddRequirement("F");
+            mdPwadmin.setAllowApprovalOverride("F");
+            mdPwadmin.setMdPwadminPk(0);
+        }
+        response.setMdPwadmin(mdPwadmin);
+        return response;
+    }
+
+    public MdPwadminResponseDTO saveOrUpdateMasterDataModule(MdPwadminResponseDTO request) throws Exception {
+        MdPwadminResponseDTO response = new MdPwadminResponseDTO();
+        MdPwadmin mdPwadmin = request.getMdPwadmin();
+        mdPwadmin.setSecurityGroup(request.getSecurityGroup());
+        mdPwadmin.setBusinessUnit(request.getBusinessUnit());
+        
+        securityDAO.saveOrUpdate(mdPwadmin);
+        List<String> securityGroupList = new ArrayList<>();
+        securityGroupList.add(request.getSecurityGroup());
+        response.setMdPwadmin(securityDAO.getPwadmin(securityGroupList, request.getBusinessUnit(), MdPwadmin.class));
         return response;
     }
 }

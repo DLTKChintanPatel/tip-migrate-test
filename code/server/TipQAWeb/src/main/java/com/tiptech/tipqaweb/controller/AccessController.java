@@ -43,6 +43,7 @@ import com.tiptech.tipqaservices.dto.GtPwadminResponseDTO;
 import com.tiptech.tipqaservices.dto.IpPwAdminResponseDTO;
 import com.tiptech.tipqaservices.dto.MassDocumentReassignRequestDTO;
 import com.tiptech.tipqaservices.dto.MassDocumentReassignmentUpdateRequestDTO;
+import com.tiptech.tipqaservices.dto.MdPwadminResponseDTO;
 import com.tiptech.tipqaservices.dto.MenuItemAccessMapRespDTO;
 import com.tiptech.tipqaservices.dto.SaveSnPwAdminRequestDTO;
 import com.tiptech.tipqaservices.dto.SnPwAdminResponseDTO;
@@ -192,6 +193,9 @@ public class AccessController {
                     break;
                 case "TCM":
                     response = accessService.getTemperatureControlledInventoryModuleData(request);
+                    break;
+                case "MD":
+                    response = accessService.getMasterDataModuleData(request);
                     break;
                 default:
                     break;
@@ -424,6 +428,20 @@ public class AccessController {
         } catch(Exception e){
             logger.error(e.getMessage(), e);
             response = new BaseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "/savemasterdatamoduledata", method = RequestMethod.PUT)
+    public MdPwadminResponseDTO saveOrUpdateMasterDataModule(@RequestBody MdPwadminResponseDTO request) throws Exception {
+        MdPwadminResponseDTO response = null;
+        try {
+            response = accessService.saveOrUpdateMasterDataModule(request);
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new MdPwadminResponseDTO();
             response.setMessage(e.getMessage());
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }
