@@ -1,4 +1,4 @@
-// LINT_TAG A8726968D3B75EDB59E881BCE1139536E9A0611B23EF5DE01BB8210684CF2D13
+// LINT_TAG 3E3619B8BF4FD1483B81AAF5C321B39C1E3590A8AE3DA1B17143788C1460E2EF
 'use strict';
 import $log from 'hlog';
 import SupplierMasterController from '../supplierMaster.controller';
@@ -203,8 +203,10 @@ class SmStatusUpdateController extends SupplierMasterController {
 
     saveSupplierStatus(rowData) {
         $log.info("rowData: " + rowData)
-        rowData.VNumber = this.suppliermasterSelectedRow.supplier;
-        rowData.siteCode = this.suppliermasterSelectedRow.siteCode;
+        if(rowData){
+            rowData.VNumber = this.suppliermasterSelectedRow.supplier;
+            rowData.siteCode = this.suppliermasterSelectedRow.siteCode;
+        }
         let request = {
             loginId : this.userData.loginId,
             businessUnit: this.userData.businessUnit,
