@@ -6,58 +6,58 @@
                 <div class="row">
                     <div class="col-md-4">
                         <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].PART_NUMBER}}">{{vm.vari[0].PART_NUMBER}}</label><span class="required">*</span>
-                        <input type="text" class="form-control input-sm" ng-model="vm.dataModel" ng-disabled="vm.domain.isScreenReadOnly">
+                        <input type="text" class="form-control input-sm" ng-model="vm.domain.currentSelectedRecord.partNumber" ng-disabled="vm.domain.isScreenReadOnly">
                     </div>
                     <div class="col-md-4">
                         <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DESCRIPTION}}">{{vm.vari[0].DESCRIPTION}}</label>
-                        <input type="text" class="form-control input-sm" ng-model="vm.dataModel" ng-disabled="vm.domain.isScreenReadOnly">
+                        <input type="text" class="form-control input-sm" ng-model="vm.domain.currentSelectedRecord.partDesc" ng-disabled="vm.domain.isScreenReadOnly">
                     </div>
                     <div class="col-md-4">
                         <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].PART_REVISION}}">{{vm.vari[0].PART_REVISION}}</label><span class="required">*</span>
-                        <input type="text" class="form-control input-sm" ng-model="vm.dataModel" ng-disabled="vm.domain.isScreenReadOnly">
+                        <input type="text" class="form-control input-sm" ng-model="vm.domain.currentSelectedRecord.partRevision" ng-disabled="vm.domain.isScreenReadOnly">
                     </div>
                 </div>
                 <div class="row">
                     <div class="col-md-4">
                         <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].ALTERNATE}}">{{vm.vari[0].ALTERNATE}}</label>
-                        <input type="text" class="form-control input-sm" ng-model="vm.dataModel" ng-disabled="vm.domain.isScreenReadOnly">
+                        <input type="text" class="form-control input-sm" ng-model="vm.domain.currentSelectedRecord.alternate" ng-disabled="vm.domain.isScreenReadOnly">
                     </div>
                     <div class="col-md-4">
                         <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].PLANNING_TYPE}}">{{vm.vari[0].PLANNING_TYPE}}</label>
-                        <select ng-model="vm.dataModel" class="form-control input-sm" ng-disabled="vm.domain.isScreenReadOnly"></select>
+                        <select ng-model="vm.domain.currentSelectedRecord.planningType" class="form-control input-sm" ng-disabled="vm.domain.isScreenReadOnly"></select>
                     </div>
                     <div class="col-md-4">
                         <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].PLANNING_APPROVAL_TYPE}}">{{vm.vari[0].PLANNING_APPROVAL_TYPE}}</label>
-                        <select ng-model="vm.dataModel" class="form-control input-sm" ng-disabled="vm.domain.isScreenReadOnly"></select>
+                        <select ng-model="vm.domain.currentSelectedRecord.planningApprovalType" class="form-control input-sm" ng-disabled="vm.domain.isScreenReadOnly"></select>
                     </div>
                 </div>
                 <div class="row">
                     <div class="col-sm-12 col-md-4 col-lg-4 has-feedback">
                         <label for="">{{vm.vari[0].PLANNER}}</label>
-                        <input class="form-control input-sm" ng-model="vm.dataModel">
+                        <input class="form-control input-sm" ng-model="vm.domain.currentSelectedRecord.partPlanner">
                         <span ng-click="" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback glyphicon glyphicon-question-sign"></span>
                     </div>
                     <div class="col-md-4">
                         <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].PART_GROUP}}">{{vm.vari[0].PART_GROUP}}</label>
-                        <input type="text" class="form-control input-sm" ng-model="vm.dataModel" >
+                        <input type="text" class="form-control input-sm" ng-model="vm.domain.currentSelectedRecord.partGroup" >
                     </div>
                     <div class="col-md-4">
                         <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].PRODUCT_GROUP}}">{{vm.vari[0].PRODUCT_GROUP}}</label>
-                        <input type="text" class="form-control input-sm" ng-model="vm.dataModel" >
+                        <input type="text" class="form-control input-sm" ng-model="vm.domain.currentSelectedRecord.prodGroup" >
                     </div>
                 </div>
                 <div class="row">
                     <div class="col-md-4">
                         <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].END_USE_PART}}/{{vm.vari[0].MODEL_NUMBER}}">{{vm.vari[0].END_USE_PART}} / {{vm.vari[0].MODEL_NUMBER}}</label>
-                        <input type="text" class="form-control input-sm" ng-model="vm.dataModel" >
+                        <input type="text" class="form-control input-sm" ng-model="vm.domain.currentSelectedRecord.modelNumber" >
                     </div>
                     <div class="col-md-4">
                         <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].COMMODITY_CODE}}">{{vm.vari[0].COMMODITY_CODE}}</label>
-                        <input type="text" class="form-control input-sm" ng-model="vm.dataModel" >
+                        <input type="text" class="form-control input-sm" ng-model="vm.domain.currentSelectedRecord.commRefNum" >
                     </div>
                     <div class="col-md-4">
                         <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].MSDS_NUMBER}}">{{vm.vari[0].MSDS_NUMBER}}</label>
-                        <input type="text" class="form-control input-sm" ng-model="vm.dataModel" >
+                        <input type="text" class="form-control input-sm" ng-model="vm.domain.currentSelectedRecord.msdsNumber" >
                     </div>
                 </div>
             </div>
@@ -96,7 +96,7 @@
             </div>
             <div class="row">
                 <div class="col-sm-12">
-                    <div id="" contenteditable="true" class="form-control input-md" style="overflow:auto;resize:both;height:150px" ng-model="vm.demoModel"></div>
+                    <div id="changeComments" contenteditable="true" class="form-control input-md" style="overflow:auto;resize:both;height:150px" ng-model="vm.demoModel"></div>
                 </div>
             </div>
             <div class="row">
@@ -116,7 +116,7 @@
             </div>
             <div class="row">
                 <div class="col-sm-12">
-                    <div id="" contenteditable="true" class="form-control input-md" style="overflow:auto;resize:both;height:150px" ng-model="vm.demoModel"></div>
+                    <div id="planComments" contenteditable="true" class="form-control input-md" style="overflow:auto;resize:both;height:150px" ng-model="vm.demoModel"></div>
                 </div>
             </div>
             <div class="row">
@@ -133,16 +133,16 @@
     <div class="row">
         <div class="col-md-4 col-lg-4">
             <label for="">{{vm.vari[0].DATE_REVISED}}</label>
-            <input type="date" class="form-control input-sm" ng-model="vm.dataModel" readonly>
+            <input class="form-control input-sm" ng-model="vm.domain.currentSelectedRecord.dateModified" >
         </div>
         <div class="col-md-4 col-lg-4 has-feedback">
             <label for="">{{vm.vari[0].REVISED_BY}}</label>
-            <input class="form-control input-sm" ng-model="vm.dataModel" readonly>
+            <input class="form-control input-sm" ng-model="vm.domain.currentSelectedRecord.whoModified" >
             <span ng-click="" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback glyphicon glyphicon-question-sign"></span>
         </div>
         <div class="col-md-4 col-lg-4">
             <label for="">{{vm.vari[0].AUDIT_REVISION}}</label>
-            <input type="text" class="form-control input-sm" ng-model="vm.dataModel" readonly>
+            <input type="text" class="form-control input-sm" ng-model="vm.domain.currentSelectedRecord.auditRevision" >
         </div>
     </div>
 </div>
