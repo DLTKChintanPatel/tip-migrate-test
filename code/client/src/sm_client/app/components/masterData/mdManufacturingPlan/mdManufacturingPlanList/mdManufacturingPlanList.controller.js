@@ -1,5 +1,5 @@
 'use strict';
-// LINT_TAG 49C08906C03A83673F1BC40001E4A76FEC9EC61184BB0545DCF644D9725E84C6
+// LINT_TAG EF1018ED12780729BAB24275FD936D54742AA3C91FD04691B544F2EFDDDA59DF
 'use strict';
 import $log from 'hlog';
 import GridController from './../../../grid/grid.controller';
@@ -93,8 +93,8 @@ class MdManufacturingPlanListController extends MdManufacturingPlanController {
                 if (keys.length == 0 && angular.equals(self.domain.currentSelectedRecord, {})) {
                     e.component.selectRowsByIndexes(0);
                     self.domain.currentRecordIndex = 0;
-                    self.domain.currentSelectedRecord = e.component.getSelectedRowsData()[0];
-                    self.domain.currentSelectedRecordOriginalData = angular.copy(self.domain.currentSelectedRecord);
+                    self.domain.currentSelectedRecordOriginalData = e.component.getSelectedRowsData()[0];
+                    self.domain.currentSelectedRecord = angular.copy(self.domain.currentSelectedRecordOriginalData);
                 } else {
                     self.updateGridRow();
                 }
@@ -102,8 +102,8 @@ class MdManufacturingPlanListController extends MdManufacturingPlanController {
         };
 
         gridConfig.onRowClick = ( e ) => {
-            self.domain.currentSelectedRecord = e.data;
-            self.domain.currentSelectedRecordOriginalData = angular.copy(self.domain.currentSelectedRecord);
+            self.domain.currentSelectedRecordOriginalData = e.data;
+            self.domain.currentSelectedRecord = angular.copy(self.domain.currentSelectedRecordOriginalData);
             self.domain.currentRecordIndex = self.domain.manufacturingPlanListGridDataResult.indexOf(e.data);
         };
 
