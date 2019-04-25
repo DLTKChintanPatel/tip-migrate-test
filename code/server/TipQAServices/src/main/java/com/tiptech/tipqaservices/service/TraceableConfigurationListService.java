@@ -1,4 +1,4 @@
-// LINT_TAG 5CA3AB0D90744258CECF944F5A2D5531BC02001A707AAA66BF1D05BA77256F2E
+// LINT_TAG AC82BAA56FBFBB66DD73DA8C2B434F5F97ECE472F34909BC113F565F646E6AC1
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqaservices.service;
 
@@ -1222,7 +1222,7 @@ public class TraceableConfigurationListService {
                         if(!nc.getNcStatus().equals("VD")){ 
                             TraceableIndenturedChartView ncChildChart = new TraceableIndenturedChartView();
                             ncChildChart.setNcCount(ncList.size());
-                            ncChildChart.setClassName("isNc");
+                            ncChildChart.setClassName("CLS".equals(nc.getNcStatus()) ? "isNcButClosed" : "isNcButOpen");
                             ncChildChart.setNcnumber(nc.getNcnumber());
                             ncChildChart.setNcsn(nc.getNcsn());
                             ncChildChart.setNcStatus(nc.getNcStatus());
