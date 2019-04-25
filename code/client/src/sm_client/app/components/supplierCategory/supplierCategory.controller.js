@@ -1,4 +1,4 @@
-// LINT_TAG 8039D47680B7C8143B347F17734866DA7EB41991DCC3E8C65CF9B26B814038EB
+// LINT_TAG 2864A4CF530BB8002CBFF4369632460EA4B959FC3038C9AD076E2DD9B46A10DC
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -435,6 +435,10 @@ class SupplierCategoryController extends ComponentController {
         this.overrideDays = this.srCategorySpecificData.supplierCategory.overrideDays;
         this.lowRatingDisableSkipLot = this.srCategorySpecificData.supplierCategory.lowRatingDisableSkipLot;
         this.lowRatingResetQualLots = this.srCategorySpecificData.supplierCategory.lowRatingResetQualLots;
+        this.carryoverForNoActiv = this.srCategorySpecificData.supplierCategory.carryoverForNoActiv;
+        this.valueForNoActiv = this.srCategorySpecificData.supplierCategory.valueForNoActiv;
+        this.carryoverForNoRecpt = this.srCategorySpecificData.supplierCategory.carryoverForNoRecpt;
+        this.valueForNoRecpt = this.srCategorySpecificData.supplierCategory.valueForNoRecpt;
         
         //History 
         this.historyGridData = this.srCategorySpecificData.supplierCategoryHist;
@@ -553,6 +557,10 @@ class SupplierCategoryController extends ComponentController {
         this.lowRatingResetQualLots = "F";
         this.defaultInternalContact1 = "";
         this.defaultInternalContact2 = "";
+        this.carryoverForNoActiv = "T";
+        this.valueForNoActiv = "";
+        this.carryoverForNoRecpt = "T";
+        this.valueForNoRecpt = "";
 
         // caTab
         this.caPoints = "";
@@ -1015,7 +1023,11 @@ class SupplierCategoryController extends ComponentController {
             rca: this.rca,
             rriQual: this.rriQual,
             defaultInternalContact1: this.defaultInternalContact1,
-            defaultInternalContact2: this.defaultInternalContact2
+            defaultInternalContact2: this.defaultInternalContact2,
+            carryoverForNoActiv: this.carryoverForNoActiv,
+            valueForNoActiv: this.valueForNoActiv,
+            carryoverForNoRecpt: this.carryoverForNoRecpt,
+            valueForNoRecpt: this.valueForNoRecpt,
         }
 
         let isValidSrCategory = this.validateSrcategorySetup();

@@ -1,3 +1,4 @@
+// LINT_TAG 1DD5C684D76F848AC6A9916F35A7F99301D5FEADD4797E5C0C5C25E55503C819
 'use strict';
 import $log from 'hlog';
 import SupplierMasterController from '../supplierMaster.controller';
@@ -128,6 +129,15 @@ class SmReportSetupController extends SupplierMasterController {
                     self.loadUILayout();
                 });
         });
+
+        $scope.$on('SR_RECORD_SAVE', function () {
+            self.saveData();
+        });
+
+        $scope.$on('SR_RECORD_CANCEL', function () {
+            self.activate();
+            self.getReportSetup();
+        });
     }
 
     activate() {
@@ -137,6 +147,24 @@ class SmReportSetupController extends SupplierMasterController {
         this.smRecord = {};
         this.smReportSetupData = this.domain.getDomainData();
         this.smPwadmin = this.domain.getSmPwadmin();
+    }
+
+    getReportSetup(){
+        let vendorReportSetupRequestDTO = {
+            businessUnit: this.domain.supplierBusinessUnit,
+            siteCode: this.domain.currentSiteCode,
+            supplierNumber: this.domain.currentSupplierNumber,
+            rStatus: "A"
+        };
+        this.dataService.getReportSetupRecord(vendorReportSetupRequestDTO)
+            .then(data => {
+                $log.info("reportSetup: ", data);
+                this.smRecord = data.data;
+                this.updateOrCreate();
+                this.smRecord.isCommentsRevised = "F";
+                this.lookupCodes.alertUseRate = this.smRecord.alertUseRate;
+                this.loadUILayout();
+            });
     }
 
     updateOrCreate() {
@@ -220,7 +248,8 @@ class SmReportSetupController extends SupplierMasterController {
                 drawRedBorder: false,
                 dataSourceName: "smRecord",
                 bindValue: "vqualFirst",
-                maxlength: "20"
+                maxlength: "20",
+                ngChangeEventName: "dataModified",
             },
             {
                 id: "vqualLast",
@@ -232,7 +261,8 @@ class SmReportSetupController extends SupplierMasterController {
                 drawRedBorder: false,
                 dataSourceName: "smRecord",
                 bindValue: "vqualLast",
-                maxlength: "30"
+                maxlength: "30",
+                ngChangeEventName: "dataModified",
             },
             {
                 id: "vqualEmail",
@@ -244,7 +274,8 @@ class SmReportSetupController extends SupplierMasterController {
                 drawRedBorder: false,
                 dataSourceName: "smRecord",
                 bindValue: "vqualEmail",
-                maxlength: "100"
+                maxlength: "100",
+                ngChangeEventName: "dataModified",
             },
             {
                 id: "dlvrPrfmTrgt",
@@ -255,7 +286,8 @@ class SmReportSetupController extends SupplierMasterController {
                 isRequired: false,
                 drawRedBorder: false,
                 dataSourceName: "smRecord",
-                bindValue: "dlvrPrfmTrgt"
+                bindValue: "dlvrPrfmTrgt",
+                ngChangeEventName: "dataModified",
             },
             {
                 id: "qltyPrfmTrgt",
@@ -266,7 +298,8 @@ class SmReportSetupController extends SupplierMasterController {
                 isRequired: false,
                 drawRedBorder: false,
                 dataSourceName: "smRecord",
-                bindValue: "qltyPrfmTrgt"
+                bindValue: "qltyPrfmTrgt",
+                ngChangeEventName: "dataModified",
             },
             {
                 id: "letterGroup",
@@ -278,7 +311,8 @@ class SmReportSetupController extends SupplierMasterController {
                 drawRedBorder: false,
                 dataSourceName: "smRecord",
                 bindValue: "letterGroup",
-                maxlength: "3"
+                maxlength: "3",
+                ngChangeEventName: "dataModified",
             },
             {
                 id: "useAlertRating",
@@ -289,7 +323,8 @@ class SmReportSetupController extends SupplierMasterController {
                 isRequired: false,
                 drawRedBorder: false,
                 dataSourceName: "smRecord",
-                bindValue: "useAlertRating"
+                bindValue: "useAlertRating",
+                ngChangeEventName: "dataModified",
             },
             {
                 id: "ratingAlertUser",
@@ -300,7 +335,8 @@ class SmReportSetupController extends SupplierMasterController {
                 isRequired: false,
                 drawRedBorder: false,
                 dataSourceName: "smRecord",
-                bindValue: "ratingAlertUser"
+                bindValue: "ratingAlertUser",
+                ngChangeEventName: "dataModified",
             },
             {
                 id: "alertUseRate",
@@ -312,7 +348,8 @@ class SmReportSetupController extends SupplierMasterController {
                 drawRedBorder: false,
                 bindValue: "alertUseRate",
                 dataSourceName: "lookupCodes",
-                dropdownselection: "alertUseRateOptions"
+                dropdownselection: "alertUseRateOptions",
+                ngChangeEventName: "dataModified",
             },
             {
                 id: "alertRatingPercnt",
@@ -323,11 +360,16 @@ class SmReportSetupController extends SupplierMasterController {
                 isRequired: false,
                 drawRedBorder: false,
                 dataSourceName: "smRecord",
-                bindValue: "alertRatingPercnt"
+                bindValue: "alertRatingPercnt",
+                ngChangeEventName: "dataModified",
             }
         ];
         this.standardView = [];
 
+    }
+
+    dataModified(){
+        this.domain.dataEdited = true;
     }
 
     loadSMReportSetupData() {
@@ -336,7 +378,7 @@ class SmReportSetupController extends SupplierMasterController {
 
     processReportSetup(path) {
         this.location.path(path);
-    };
+    }
 
     /** bindDataToScreen binds the SM information to the UI: Fields, grids and the SM Objective attachment bar. */
     bindDataToScreen() {
@@ -382,6 +424,7 @@ class SmReportSetupController extends SupplierMasterController {
                         self.updateOrCreate();
                         self.eraseRedBorders();
                         self.assignViewDataSources(this.criticalView, this.adminDrawerView);
+                        this.domain.dataEdited = false;
                     }
                 });
         } else {

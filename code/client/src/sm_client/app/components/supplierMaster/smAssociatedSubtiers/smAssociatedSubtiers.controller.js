@@ -1,4 +1,4 @@
-// LINT_TAG CF16BDD74FB053443DCBCFCA355F16DC04EA0C2AA12FB3D19730258A7CBEB3D7
+// LINT_TAG AEF50647B410648E9160F6623C2C7C20C3E9CEAEA47ECE5AAF99CE4A150E6228
 'use strict';
 import $log from 'hlog';
 import SupplierMasterController from '../supplierMaster.controller';
@@ -110,6 +110,14 @@ class SmAssociatedSubtiersController extends SupplierMasterController {
             
             self.loadSMAssociatedSubtiersGrid();
         });
+
+        $scope.$on('SR_RECORD_SAVE', function () {
+            self.clickSave();
+        });
+
+        $scope.$on('SR_RECORD_CANCEL', function () {
+            self.cancelSubtierClick();
+        }); 
     }
     
   getListGridConfig(vari){
@@ -352,6 +360,7 @@ class SmAssociatedSubtiersController extends SupplierMasterController {
                 } else {
                     dataGrid.cancelEditData();
                     this.smAssociatedSubtiersGridData = data.data.subtiers;
+                    this.domain.dataEdited = false;
                 }
             });   
         this.subtAdd = true;

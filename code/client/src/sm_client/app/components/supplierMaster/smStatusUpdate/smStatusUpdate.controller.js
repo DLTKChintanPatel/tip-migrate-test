@@ -1,4 +1,4 @@
-// LINT_TAG 3E3619B8BF4FD1483B81AAF5C321B39C1E3590A8AE3DA1B17143788C1460E2EF
+// LINT_TAG E2ABDF78594F09CA87733BC100E24D705A18609B535C9F6084C6C8A52E74A073
 'use strict';
 import $log from 'hlog';
 import SupplierMasterController from '../supplierMaster.controller';
@@ -71,6 +71,14 @@ class SmStatusUpdateController extends SupplierMasterController {
                 self.loadSupplierStatus();                
             }
             self.applyMenuItemAccess();
+        });
+
+        $scope.$on('SR_RECORD_SAVE', function () {
+            self.saveSupplierStatus();
+        });
+
+        $scope.$on('SR_RECORD_CANCEL', function () {
+            $log.info("cancel");
         });
             
     }
@@ -230,9 +238,11 @@ class SmStatusUpdateController extends SupplierMasterController {
                     angular.element('#warningMess').modal('show');
                     if (data.messageType == 'INFO'){
                         this.smSupplierStatusGridData = data.supplierSupplierStatus;
+                        this.domain.dataEdited = false;
                     }
                 }else{
                     this.loadStatusCodeList();
+                    this.domain.dataEdited = false;
                 }
         });
     }
