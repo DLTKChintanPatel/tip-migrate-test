@@ -1,4 +1,4 @@
-// LINT_TAG 3D02AF6F32D83630D43C10B16E2648C9121B8D850C5B360F210F246E34E665DB
+// LINT_TAG F1CA1F95D3652F1F39709036B0F9CCE52EF947555701351552EB0D5D1E7039D6
 'use strict';
 import $log from 'hlog';
 import AuditProcessController from '../auditProcess.controller';
@@ -11,7 +11,7 @@ import { openZoomMemoForm } from '../../common/zoomMemoForm/zoomMemoForm.control
 class AuditResultController extends AuditProcessController {
     constructor(auditResultService, dataService, $state, auditprocessdomain, $stateParams, $q, $scope, $compile, $timeout, amTypeDomain, messageDialogBoxService) {
         super('auditResult', dataService, auditprocessdomain, auditResultService, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService);
-
+        this.name = 'auditResult';
         this.gridContainer = this.enums.AUDIT_RESULT_GRID_CONTAINER;
         this.generatingCaSelectListGridContainer = 'generatingCaSelectListGridContainer';
         this.caTypeListGridContainer = 'caTypeListGridContainer';
@@ -34,9 +34,10 @@ class AuditResultController extends AuditProcessController {
         this.$scope = $scope;
         this.$compile = $compile;
         this.uiDataSource = {};
-
+        this.isFromAmUIConfig = false;
         if (this.$state.current.name.includes('amtypeuiconfig')) {
             //this.domain.clear();
+            this.isFromAmUIConfig = true;
             this.domain.isFromUIConfiguration = true;
             this.amTypeDomain = amTypeDomain;
             this.domain.setAmType(this.amTypeDomain.currentSelectedRecord);
@@ -107,7 +108,7 @@ class AuditResultController extends AuditProcessController {
             connectWith: '#parentId .tipitem',
             'ui-floating': true,
             stop: function (e, ui) {
-                var logEntry = self.adminDrawerElements.map(function (i) {
+                var logEntry = self.adminDrawerView.map(function (i) {
                     return i.id;
                 }).join(', ');
                 console.log('After: ' + logEntry);
@@ -392,7 +393,7 @@ class AuditResultController extends AuditProcessController {
     }
 
     defaultUiFields() {
-        this.adminDrawerElements = [
+        this.adminDrawerView = [
 
         ];
 
@@ -582,51 +583,55 @@ class AuditResultController extends AuditProcessController {
     }
 
     loadUILayout(auditType, revision) {
-        let params = {
-            loginId: this.userData.loginId,
-            screenName: 'auditResult',
-            typeCode: auditType,
-            typeRev: revision,
-            businessUnit: this.userData.businessUnit
-        }
-        super.loadUILayout(params).then(result => {
-            if (result && angular.isString(result.layoutObject)) {
-                this.defaultUiFields();
-                let uiLayoutObj = angular.fromJson(result.layoutObject);
-                let allSavedElements = super.createAndLoadLookUpMap([uiLayoutObj.criticalView, uiLayoutObj.standardView, uiLayoutObj.adminDrawerView]);
-                let allDefaultElements = super.createAndLoadLookUpMap([this.criteriaSectionElements, this.resultSectionElements, this.adminDrawerElements]);
-                if (uiLayoutObj) {
-                    $log.info("Loading custom layout from server");
-                    if (uiLayoutObj.criticalView) {
-                        this.criteriaSectionElements = this.mergeUiLayout(uiLayoutObj.criticalView, this.criteriaSectionElements, allSavedElements, allDefaultElements);
-                    }
-                    if (uiLayoutObj.standardView) {
-                        this.resultSectionElements = this.mergeUiLayout(uiLayoutObj.standardView, this.resultSectionElements, allSavedElements, allDefaultElements);
-                    }
-                    if (uiLayoutObj.adminDrawerView) {
-                        this.adminDrawerElements = this.mergeUiLayout(uiLayoutObj.adminDrawerView, this.adminDrawerElements, allSavedElements, allDefaultElements);
+        this.defaultUiFields();
+        let loadCustomElementPromise = this.loadCustomElements();
+        Promise.all([loadCustomElementPromise]).then(() => {
+            let params = {
+                loginId: this.userData.loginId,
+                screenName: 'auditResult',
+                typeCode: auditType,
+                typeRev: revision,
+                businessUnit: this.userData.businessUnit
+            }
+            super.loadUILayout(params).then(result => {
+                if (result && angular.isString(result.layoutObject)) {
+                    
+                    let uiLayoutObj = angular.fromJson(result.layoutObject);
+                    let allSavedElements = super.createAndLoadLookUpMap([uiLayoutObj.criticalView, uiLayoutObj.standardView, uiLayoutObj.adminDrawerView]);
+                    let allDefaultElements = super.createAndLoadLookUpMap([this.criteriaSectionElements, this.resultSectionElements, this.adminDrawerView]);
+                    if (uiLayoutObj) {
+                        $log.info("Loading custom layout from server");
+                        if (uiLayoutObj.criticalView) {
+                            this.criteriaSectionElements = this.mergeUiLayout(uiLayoutObj.criticalView, this.criteriaSectionElements, allSavedElements, allDefaultElements);
+                        }
+                        if (uiLayoutObj.standardView) {
+                            this.resultSectionElements = this.mergeUiLayout(uiLayoutObj.standardView, this.resultSectionElements, allSavedElements, allDefaultElements);
+                        }
+                        if (uiLayoutObj.adminDrawerView) {
+                            this.adminDrawerView = this.mergeUiLayout(uiLayoutObj.adminDrawerView, this.adminDrawerView, allSavedElements, allDefaultElements);
+                        }
                     }
                 }
-            }
-            else {
-                this.defaultUiFields();
-                $log.info("using default UI Layout for screen:" + params.screenName + " type:" + auditType);
-                if (result && result.message) {
-                    $log.warn("Error from server on uiLoad: ", result.message);
+                else {
+                    $log.info("using default UI Layout for screen:" + params.screenName + " type:" + auditType);
+                    if (result && result.message) {
+                        $log.warn("Error from server on uiLoad: ", result.message);
+                    }
                 }
-            }
-            this.assingViewDataSources(this.criteriaSectionElements, this.resultSectionElements, this.adminDrawerElements);
-            let combinedArrayOfAllSection = [this.criteriaSectionElements, this.resultSectionElements, this.adminDrawerElements];
-            this.lookUpUIElementById = super.createAndLoadLookUpMap(combinedArrayOfAllSection);
-            this.applyMenuItemAccess();
-            if (this.isRecordViewOnly) {
-                this.lookUpUIElementById[5].isReadOnly = true;
-                this.auditorsRemarksAttachSettings.isViewOnly = true;
-            }
-            if (this.internalUser) {
-                this.lookUpUIElementById[2].isReadOnly = this.domain.isAuditReadOnly;
-                this.resultAttachSettings.isViewOnly = this.domain.isAuditReadOnly;
-            }
+                this.assingViewDataSources(this.criteriaSectionElements, this.resultSectionElements, this.adminDrawerView);
+                let combinedArrayOfAllSection = [this.criteriaSectionElements, this.resultSectionElements, this.adminDrawerView];
+                this.lookUpUIElementById = super.createAndLoadLookUpMap(combinedArrayOfAllSection);
+                this.applyMenuItemAccess();
+                this.loadCustomElementsData();
+                if (this.isRecordViewOnly) {
+                    this.lookUpUIElementById[5].isReadOnly = true;
+                    this.auditorsRemarksAttachSettings.isViewOnly = true;
+                }
+                if (this.internalUser) {
+                    this.lookUpUIElementById[2].isReadOnly = this.domain.isAuditReadOnly;
+                    this.resultAttachSettings.isViewOnly = this.domain.isAuditReadOnly;
+                }
+            });
         });
     }
 
@@ -713,6 +718,7 @@ class AuditResultController extends AuditProcessController {
                 } else {
                     self2.auditResultService.saveAuditRecordAndCleanup(params, cleanup);
                 }
+                this.saveCustomElementsData();
             }
             self2.unsavedDataIsOk = true;
         });
@@ -732,7 +738,7 @@ class AuditResultController extends AuditProcessController {
         //remove dataSource so the object is not saved in the json string in the database.
         let criticalView = this.getViewWithoutDataSources(this.criteriaSectionElements);
         let standardView = this.getViewWithoutDataSources(this.resultSectionElements);
-        let adminDrawerView = this.getViewWithoutDataSources(this.adminDrawerElements);
+        let adminDrawerView = this.getViewWithoutDataSources(this.adminDrawerView);
 
         let uiLayout = { criticalView: criticalView, standardView: standardView, adminDrawerView: adminDrawerView };
         let uiLayoutString = angular.toJson(uiLayout); //Angular toJson strips out any $$ properties.
@@ -756,7 +762,13 @@ class AuditResultController extends AuditProcessController {
     saveConfiguration() {
         let auditType = this.uiDataSource.auditType ? this.uiDataSource.auditType : this.params.auditTypeCode;
         let auditTypeRev = this.uiDataSource.auditTypeRev ? this.uiDataSource.auditTypeRev : this.params.auditTypeRev;
+        this.updateRecordsToElementsRelation();
         this.saveUILayout(auditType, auditTypeRev);
+    }
+
+    displayErrorMessage(message) {
+        this.warningMessage = message;
+        angular.element('#warningMess').modal('show');
     }
 
     applyMenuItemAccess() {
