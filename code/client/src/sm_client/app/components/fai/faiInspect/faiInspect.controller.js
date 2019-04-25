@@ -1,4 +1,4 @@
-// LINT_TAG 668F58B0033708BC82E23C82A8CB67EB453956E3D91EECE85A9D0C7FA1FFC6D0
+// LINT_TAG AB92B85545FF06367CA74D317CED0F7347F3B6DCE368E1604C37ECAFF0F644F5
 'use strict';
 import $log from 'hlog';
 import { openPartNumberFindForm } from '../../common/partNumberFindForm/partNumberFindForm.controller';
@@ -22,7 +22,7 @@ class FaiInspectController extends FaiController {
         } else {
             this.userCanEdit = this.domain.getUserCanEdit();
         }
-        this.userViewOnly = !this.userCanEdit;
+        this.userViewOnly = !this.userCanEdit && this.userData.businessUnit != this.domain.currentRecord.businessUnit;
 
         this.turnOffPartRev = this.domain.ipSetup.ignorePartRev == 'T' ? true : false;
         this.turnOffComplete = this.domain.ipPwadmin.allowCheckFaiRecComplete != 'T' ? true : false;
@@ -202,7 +202,7 @@ class FaiInspectController extends FaiController {
                 "elementType":       "searchableinput",
                 "displayLabelID":    "WORK_ORDER",
                 "isVisible":         true,
-                "isReadOnly":        this.userViewOnly || this.domain.isNewRecord,
+                "isReadOnly":        this.userViewOnly || !this.domain.isNewRecord,
                 "isRequired":        false,
                 "drawRedBorder":     false,
                 "dataSourceName":    "domain.currentRecord",

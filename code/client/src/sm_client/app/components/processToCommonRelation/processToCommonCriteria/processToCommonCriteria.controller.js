@@ -1,4 +1,4 @@
-// LINT_TAG 7837AB131566F8CE9E7C00445C7125868F134A4052EEE609E4CD171548EB6082
+// LINT_TAG F3504E597583D59B199AC08AFE7D5A1F204CC7B9917B8D9D1B4FF45F6D75579B
 'use strict';
 import $log from 'hlog';
 import ProcessToCommonRelationController from '../processToCommonRelation.controller';
@@ -337,7 +337,7 @@ class ProcessToCommonCriteriaController extends ProcessToCommonRelationControlle
         angular.element( '#commonCriteriaQuery' ).modal( 'hide' );
         if( this.criteriaFindFormOpen = "multiple") {
             let exists = false;
-            for ( var j = 0; j < this.processToCommonCriteriaGridData.length; j++ ) {
+            for ( let j = 0; j < this.processToCommonCriteriaGridData.length; j++ ) {
                 if ( this.processToCommonCriteriaGridData[j].criteriaCode == data[0].critCode ) {
                     exists = true;
                     break;
@@ -357,9 +357,9 @@ class ProcessToCommonCriteriaController extends ProcessToCommonRelationControlle
             let params = {
                 "processToCritList": []
             };
-            for ( var i = 0; i < data.length; i++ ) {
+            for ( let i = 0; i < data.length; i++ ) {
                 let exists = false;
-                for ( var j = 0; j < this.processToCommonCriteriaGridData.length; j++ ) {
+                for ( let j = 0; j < this.processToCommonCriteriaGridData.length; j++ ) {
                     exists = false;
                     if ( this.processToCommonCriteriaGridData[j].criteriaCode == data[i].critCode ) {
                         exists = true;
@@ -370,7 +370,7 @@ class ProcessToCommonCriteriaController extends ProcessToCommonRelationControlle
                     let warningMessage = this.vari[0].DUPLICATE_CRITERIA_EXISTS;
                     this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
-                    var processToCrit = {
+                    let processToCrit = {
                         "processCode":  this.domain.currentSelectedProcessRecord.processCode.toUpperCase(),
                         "criteriaCode": data[i].critCode,
                         "businessUnit": this.userData.businessUnit,
