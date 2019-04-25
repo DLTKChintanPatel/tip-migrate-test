@@ -12,6 +12,7 @@ public class IpCustomDataSaveRequestDTO {
     private List<NcCustomElementDataDTO> customElementsData;
     private String loginId;
     private long ipsn;
+    private String screenName;
     private String businessUnit;
 
     public List<NcCustomElementDataDTO> getCustomElementsData() {
@@ -36,6 +37,14 @@ public class IpCustomDataSaveRequestDTO {
 
     public void setIpsn(long ipsn) {
         this.ipsn = ipsn;
+    }
+
+    public String getScreenName() {
+        return screenName;
+    }
+
+    public void setScreenName(String screenName) {
+        this.screenName = screenName;
     }
 
     public String getBusinessUnit() {
