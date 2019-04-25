@@ -1,11 +1,13 @@
-// LINT_TAG 6E460CC807E8F14D7DD7047A9F5A195B000DA8681A0FA0C8B1A61CC9DE71A47E
+// LINT_TAG 782F4F27FE22173C39917A897A454092D07B1AACAAD5D46E6088B4B3F936CEED
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GManufacturingPlan;
+import com.tiptech.tipqadatamodel.domain.GManufacturingPlanAudit;
 import com.tiptech.tipqadatamodel.domain.ZNextId;
 import com.tiptech.tipqadatamodel.dto.ManufacturingPlanDTO;
 import com.tiptech.tipqadatamodel.dto.QueryOptionsDTO;
 import com.tiptech.tipqadatamodel.dto.SelectDTO;
+import com.tiptech.tipqadatamodel.util.PropertyHelper;
 import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
@@ -13,6 +15,7 @@ import java.util.Map;
 import java.util.Objects;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
+import org.hibernate.Transaction;
 import org.hibernate.query.NativeQuery;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
@@ -119,33 +122,30 @@ public class ManufacturingPlanDAO extends BaseDAO{
         sql.append("        G_MANUFACTURING_PLAN.PLAN_COMMENTS_ATTACHMENT_GRP,");
         sql.append("        G_MANUFACTURING_PLAN.BUSINESS_UNIT,");
         sql.append("        G_MANUFACTURING_PLAN.PLAN_APPROVAL_STATUS,");
+        sql.append("        G_MANUFACTURING_PLAN.PLANNING_APPROVAL_TYPE,");
         sql.append("        G_MANUFACTURING_PLAN.PLANNING_TYPE,");
         sql.append("        G_MANUFACTURING_PLAN.WHO_MODIFIED,");
         sql.append("        G_MANUFACTURING_PLAN.DATE_MODIFIED,");
-        sql.append("		G_ITEM_MASTER.PART_DESC,");
-        sql.append("		G_ITEM_MASTER.PART_PLANNER,");
-        sql.append("		G_ITEM_MASTER.PART_GROUP,");
-        sql.append("		G_ITEM_MASTER.PROD_GROUP,");
-        sql.append("		G_ITEM_MASTER.MODEL_NUMBER,");
-        sql.append("		G_ITEM_MASTER.COMM_REF_NUM,");
-        sql.append("		G_ITEM_MASTER.MSDS_NUMBER,");
-        sql.append("		G_ITEM_MASTER_EXT.PLANNING_APPROVAL_TYPE,");
-        sql.append("		G_ROUTE_CODE.ROUTE_CODE,");
-        sql.append("		G_ROUTE_CODE.ROUTE_NUMBER,");
-        sql.append("		G_ROUTE_CODE.ALTERNATE");
+        sql.append("        G_ITEM_MASTER.PART_DESC,");
+        sql.append("        G_ITEM_MASTER.PART_PLANNER,");
+        sql.append("        G_ITEM_MASTER.PART_GROUP,");
+        sql.append("        G_ITEM_MASTER.PROD_GROUP,");
+        sql.append("        G_ITEM_MASTER.MODEL_NUMBER,");
+        sql.append("        G_ITEM_MASTER.COMM_REF_NUM,");
+        sql.append("        G_ITEM_MASTER.MSDS_NUMBER,");
+        sql.append("        G_ROUTE_CODE.ROUTE_CODE,");
+        sql.append("        G_ROUTE_CODE.ROUTE_NUMBER,");
+        sql.append("        G_ROUTE_CODE.ALTERNATE");
     }
     
     private void addManufacturingPlanDTOJoinString(StringBuilder sql) {
         sql.append("        LEFT JOIN G_ITEM_MASTER");
-        sql.append("		ON G_ITEM_MASTER.PART_NUMBER = G_MANUFACTURING_PLAN.PART_NUMBER");
-        sql.append("		AND G_ITEM_MASTER.BUSINESS_UNIT IN ( :businessUnitList )");
-        sql.append("		LEFT JOIN G_ITEM_MASTER_EXT");
-        sql.append("		ON G_ITEM_MASTER_EXT.PART_NUMBER = G_MANUFACTURING_PLAN.PART_NUMBER");
-        sql.append("		AND G_ITEM_MASTER_EXT.BUSINESS_UNIT IN ( :businessUnitList )");
-        sql.append("		LEFT JOIN G_ROUTE_CODE");
-        sql.append("		ON G_ROUTE_CODE.PLAN_NUMBER = G_MANUFACTURING_PLAN.PLAN_NUMBER");
-        sql.append("		AND G_ROUTE_CODE.PLAN_REVISION = G_MANUFACTURING_PLAN.PLAN_REVISION");
-        sql.append("		AND G_ROUTE_CODE.BUSINESS_UNIT IN ( :businessUnitList )");
+        sql.append("        ON G_ITEM_MASTER.PART_NUMBER = G_MANUFACTURING_PLAN.PART_NUMBER");
+        sql.append("        AND G_ITEM_MASTER.BUSINESS_UNIT IN ( :businessUnitList )");
+        sql.append("        LEFT JOIN G_ROUTE_CODE");
+        sql.append("        ON G_ROUTE_CODE.PLAN_NUMBER = G_MANUFACTURING_PLAN.PLAN_NUMBER");
+        sql.append("        AND G_ROUTE_CODE.PLAN_REVISION = G_MANUFACTURING_PLAN.PLAN_REVISION");
+        sql.append("        AND G_ROUTE_CODE.BUSINESS_UNIT IN ( :businessUnitList )");
     }
     
     public GManufacturingPlan getLatestManufacturingPlanByPlanNumber(Long planNumber, List<String> businessUnitList) {
@@ -172,5 +172,35 @@ public class ManufacturingPlanDAO extends BaseDAO{
         zNextId = getNext("G_MANUFACTURING_PLAN", businessUnit, "PLAN_NUMBER");
         long planNumber = zNextId.getNextId();
         return planNumber;
+    }
+    
+    public boolean saveOrUpdateManufacturingPlan(GManufacturingPlan manufacturingPlan, List<Object> additionalObjectsToSave){
+        boolean isSuccess = false;
+        Transaction tx = null;
+        Session session = sessionFactory.openSession();
+        try{
+            tx = session.beginTransaction();
+            tx.setTimeout(1000);
+            session.saveOrUpdate(manufacturingPlan);
+            GManufacturingPlanAudit manufacturingPlanAudit = new GManufacturingPlanAudit();
+            PropertyHelper.copyProperties(manufacturingPlan, manufacturingPlanAudit);
+            session.save(manufacturingPlanAudit);
+            if(additionalObjectsToSave != null) {
+                additionalObjectsToSave.forEach((item) -> {
+                    session.saveOrUpdate(item);
+                });
+            }
+            tx.commit(); 
+            isSuccess = true;
+        } catch(Exception e) {
+            if (tx != null) { 
+                tx.rollback(); 
+            } 
+            throw e; 
+        } finally {
+            session.close();
+        }
+        
+        return isSuccess;
     }
 }

@@ -1,3 +1,4 @@
+// LINT_TAG 82322D2B54F2E645D0E4569085AB0904F9921D41A270FEFF29935F0F1BE241AD
 
 package com.tiptech.tipqadatamodel.domain;
 
@@ -7,6 +8,8 @@ import java.util.Date;
 
 public class GManufacturingChangeRecord extends DomainBase {
     private long manufacturingChangeRecordPk;
+    private long planNumber;
+    private long planRevision;
     private String changeEvent;
     private String changed;
     private String whoModified;
@@ -16,6 +19,14 @@ public class GManufacturingChangeRecord extends DomainBase {
 
     public void setManufacturingChangeRecordPk(long manufacturingChangeRecordPk) {
         this.manufacturingChangeRecordPk = manufacturingChangeRecordPk;
+    }
+
+    public void setPlanNumber(long planNumber) {
+        this.planNumber = planNumber;
+    }
+
+    public void setPlanRevision(long planRevision) {
+        this.planRevision = planRevision;
     }
 
     public void setChangeEvent(String changeEvent) {
@@ -44,6 +55,14 @@ public class GManufacturingChangeRecord extends DomainBase {
 
     public long getManufacturingChangeRecordPk() {
         return manufacturingChangeRecordPk;
+    }
+
+    public long getPlanNumber() {
+        return planNumber;
+    }
+
+    public long getPlanRevision() {
+        return planRevision;
     }
 
     public String getChangeEvent() {

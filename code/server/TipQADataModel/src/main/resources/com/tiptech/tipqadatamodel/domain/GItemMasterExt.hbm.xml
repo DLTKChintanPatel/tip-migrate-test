@@ -42,6 +42,9 @@
         <property name="planningApprovalType" type="string">
             <column name="PLANNING_APPROVAL_TYPE" length="50"/>
         </property>
+        <property name="manufacturingPlanRequired" type="string">
+            <column name="MANUFACTURING_PLAN_REQUIRED" length="1"/>
+        </property>
     </class>
 </hibernate-mapping>
 

@@ -1,4 +1,4 @@
-// LINT_TAG 4698F34303EF59537C7962A45F93CEE6BCFB9405044EF1A44A27E67B1871B9DC
+// LINT_TAG D4CA6A83E63798839DC540AC21B14EF5CE4D2DE921F5E95833C4B173CFA3316F
 package com.tiptech.tipqadatamodel.domain;
 
 import com.fasterxml.jackson.annotation.JsonProperty;
@@ -25,6 +25,7 @@ public class GManufacturingPlan extends DomainBase{
     private long planCommentsAttachmentGrp;
     private String businessUnit;
     private String planApprovalStatus;
+    private String planningApprovalType;
     private String planningType;
     private String whoModified;
     @JsonSerialize(using=JsonDateSerializer.class)
@@ -85,6 +86,10 @@ public class GManufacturingPlan extends DomainBase{
 
     public void setPlanApprovalStatus(String planApprovalStatus) {
         this.planApprovalStatus = planApprovalStatus;
+    }
+
+    public void setPlanningApprovalType(String planningApprovalType) {
+        this.planningApprovalType = planningApprovalType;
     }
 
     public void setPlanningType(String planningType) {
@@ -153,6 +158,10 @@ public class GManufacturingPlan extends DomainBase{
 
     public String getPlanApprovalStatus() {
         return planApprovalStatus;
+    }
+
+    public String getPlanningApprovalType() {
+        return planningApprovalType;
     }
 
     public String getPlanningType() {

@@ -1,4 +1,4 @@
-// LINT_TAG A715B4A088EE7EE0EA0D348BF05F2D13F90D7CF2CE40086ADFBF6DEEF7B7192D
+// LINT_TAG 85BB9232E6CF69B398AA08C1CC7B82FABD68AB7C17B35A304DFF9486C5BB1913
 package com.tiptech.tipqadatamodel.domain;
 
 public class GItemMasterExt extends DomainBase {
@@ -15,6 +15,7 @@ public class GItemMasterExt extends DomainBase {
     private String businessUnit;
     private long gItemMasterPk;
     private String planningApprovalType;
+    private String manufacturingPlanRequired;
 
     public GItemMasterExt() {
     }
@@ -113,5 +114,13 @@ public class GItemMasterExt extends DomainBase {
 
     public String getPlanningApprovalType() {
         return planningApprovalType;
+    }
+
+    public void setManufacturingPlanRequired(String manufacturingPlanRequired) {
+        this.manufacturingPlanRequired = manufacturingPlanRequired;
+    }
+
+    public String getManufacturingPlanRequired() {
+        return manufacturingPlanRequired;
     }
 }

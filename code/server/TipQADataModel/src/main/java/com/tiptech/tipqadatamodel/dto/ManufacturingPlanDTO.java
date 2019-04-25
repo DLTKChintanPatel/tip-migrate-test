@@ -1,4 +1,4 @@
-// LINT_TAG D4AD5D4B4615CE015B87ABBF656DE18B1B5419CA4BC44AD3EDE222109A350296
+// LINT_TAG 860B1BD0FF452D174EC21CEB9329D9FD04BB12938D6820E6CCA23FE2EFEC949
 package com.tiptech.tipqadatamodel.dto;
 
 import com.fasterxml.jackson.annotation.JsonProperty;
@@ -27,6 +27,7 @@ public class ManufacturingPlanDTO {
     private long planCommentsAttachmentGrp;
     private String businessUnit;
     private String planApprovalStatus;
+    private String planningApprovalType;
     private String planningType;
     private String whoModified;
     @JsonSerialize(using=JsonDateSerializer.class)
@@ -41,9 +42,6 @@ public class ManufacturingPlanDTO {
     private String modelNumber;
     private String commRefNum;
     private String msdsNumber;
-    
-    //G_ITEM_MASTER_EXT
-    private String planningApprovalType;
     
     //G_ROUTE_CODE
     private String routeCode;
@@ -78,6 +76,7 @@ public class ManufacturingPlanDTO {
         i++;
         this.businessUnit = (String)element[i++];
         this.planApprovalStatus = (String)element[i++];
+        this.planningApprovalType = (String)element[i++];
         this.planningType = (String)element[i++];
         this.whoModified = (String)element[i++];
         this.dateModified = (Date)element[i++];
@@ -88,7 +87,6 @@ public class ManufacturingPlanDTO {
         this.modelNumber = (String)element[i++];
         this.commRefNum = (String)element[i++];
         this.msdsNumber = (String)element[i++];
-        this.planningApprovalType = (String)element[i++];
         this.routeCode = (String)element[i++];
         this.routeNumber = element[i] == null ? 0 : ((BigDecimal)element[i]).longValue();
         i++;

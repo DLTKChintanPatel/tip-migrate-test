@@ -8,8 +8,16 @@
             <column name="MANUFACTURING_CHANGE_RECORD_PK" precision="10" scale="0"/>
             <generator class="identity" />
         </id>
+        <property name="planNumber" type="long">
+            <column length="10" scale="0" name="PLAN_NUMBER" not-null="true"/>
+        </property>
+        <property name="planRevision" type="long">
+            <column length="10" scale="0" name="PLAN_REVISION" not-null="true"/>
+        </property>
         <property name="changeEvent" type="string">
-            <column name="CHANGE_EVENT" length="1" not-null="true"/>
+            <column name="CHANGE_EVENT" length="1" not-null="true">
+                <comment>R: Routing, S: Specific Instruction, O:Operation Code</comment>
+            </column>
         </property>
         <property name="changed" type="string">
             <column name="CHANGED" length="1" not-null="true"/>

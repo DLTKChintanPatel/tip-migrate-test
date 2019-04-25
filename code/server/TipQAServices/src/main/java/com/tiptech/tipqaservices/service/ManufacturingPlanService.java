@@ -1,4 +1,4 @@
-// LINT_TAG 46851792A0284DDA77209785EC5704B32CFCBA9645763D2852D4CE0CD2E8D4AF
+// LINT_TAG 81CA4DAB2461CF2D2E46733E5FC32906386990E76A8B8986001A1DCF6D23F9FE
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
@@ -7,9 +7,13 @@ import com.tiptech.tipqadatamodel.dao.GPlanningTypeDAO;
 import com.tiptech.tipqadatamodel.dao.GRouteCodeDAO;
 import com.tiptech.tipqadatamodel.dao.GdProgramToLoginDAO;
 import com.tiptech.tipqadatamodel.dao.GdProjectToLoginDAO;
+import com.tiptech.tipqadatamodel.dao.ItemDAO;
 import com.tiptech.tipqadatamodel.dao.ManufacturingPlanDAO;
 import com.tiptech.tipqadatamodel.dao.OperationDAO;
 import com.tiptech.tipqadatamodel.domain.AcIds;
+import com.tiptech.tipqadatamodel.domain.GItemMaster;
+import com.tiptech.tipqadatamodel.domain.GItemMasterExt;
+import com.tiptech.tipqadatamodel.domain.GManufacturingChangeRecord;
 import com.tiptech.tipqadatamodel.domain.GManufacturingPlan;
 import com.tiptech.tipqadatamodel.domain.GOperation;
 import com.tiptech.tipqadatamodel.domain.GOperationExt;
@@ -31,6 +35,7 @@ import com.tiptech.tipqadatamodel.dto.QueryRequestDTO;
 import com.tiptech.tipqadatamodel.dto.OperationCodeQueryResponseDTO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
+import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
 import com.tiptech.tipqaservices.dto.DeleteGdProgramToLoginRequestDTO;
 import com.tiptech.tipqaservices.dto.DeleteGdProjectToLoginRequestDTO;
 import com.tiptech.tipqaservices.dto.GPlanningTypeRequestDTO;
@@ -109,6 +114,9 @@ public class ManufacturingPlanService {
     
     @Autowired
     private MemoService memoService;
+    
+    @Autowired
+    private ItemDAO itemDAO;
     
     public GdProgramToLoginListResponseDTO getGdProgramToLoginList(GdProgramToLoginListRequestDTO request) {
         GdProgramToLoginListResponseDTO response = new GdProgramToLoginListResponseDTO();
@@ -542,30 +550,97 @@ public class ManufacturingPlanService {
         GManufacturingPlan manufacturinPlan = request.getManufacturingPlan();
         List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(userInfo.getBusinessUnit());
         if(manufacturinPlan != null) {
-            if(manufacturinPlan.getgManufacturingPlanPk() == 0) {
-                manufacturinPlan.setPlanNumber(manufacturingPlanDAO.getNextManufacturingPlanNumber(userInfo.getBusinessUnit()));
-                manufacturinPlan.setAuditRevision(1);
-                manufacturinPlan.setPlanRevision(1);
+            String errorMessage = manufacturingPlanValidationCheck(request, businessUnitList);
+            if(isNullorEmpty(errorMessage)) {
+                List<Object> additionalObjectsToSave = new ArrayList();
+                if(manufacturinPlan.getgManufacturingPlanPk() == 0) {
+                    manufacturinPlan.setPlanNumber(manufacturingPlanDAO.getNextManufacturingPlanNumber(userInfo.getBusinessUnit()));
+                    manufacturinPlan.setAuditRevision(1);
+                    manufacturinPlan.setPlanRevision(1);
+                    manufacturinPlan.setPlanApprovalStatus("NEW");
+                    
+                    GItemMasterExt itemMasterExt = itemDAO.getItemMasterExt(manufacturinPlan.getPartNumber(), businessUnitList);
+                    if(request.isSetManufacturingPlanRequired()) {
+                        itemMasterExt.setManufacturingPlanRequired("T");
+                        itemMasterExt.setPlanningApprovalType(request.getPlanningApprovalType());
+                        additionalObjectsToSave.add(itemMasterExt);
+                    }
+                    
+                    if(itemMasterExt != null) {
+                        manufacturinPlan.setPlanningApprovalType(itemMasterExt.getPlanningApprovalType());
+                    }
+                    
+                    GManufacturingChangeRecord manufacturingChangeRecord = new GManufacturingChangeRecord();
+                    manufacturingChangeRecord.setApprovalStatus(manufacturinPlan.getPlanApprovalStatus());
+                    manufacturingChangeRecord.setBusinessUnit(manufacturinPlan.getBusinessUnit());
+                    manufacturingChangeRecord.setChanged("F");
+                    manufacturingChangeRecord.setDateModified(dateUtils.getCurrentDBDate());
+                    manufacturingChangeRecord.setPlanRevision(1);
+                    manufacturingChangeRecord.setPlanNumber(manufacturinPlan.getPlanNumber());
+                    manufacturingChangeRecord.setWhoModified(userInfo.getLoginId());
+                    
+                    GManufacturingChangeRecord manufacturingChangeRecordToSave = new GManufacturingChangeRecord();
+                    
+                    //For Routing
+                    PropertyHelper.copyProperties(manufacturingChangeRecord, manufacturingChangeRecordToSave);
+                    manufacturingChangeRecordToSave.setChangeEvent("R");
+                    additionalObjectsToSave.add(manufacturingChangeRecordToSave);
+                    
+                    //For Specific Instruction
+                    manufacturingChangeRecordToSave = new GManufacturingChangeRecord();
+                    PropertyHelper.copyProperties(manufacturingChangeRecord, manufacturingChangeRecordToSave);
+                    manufacturingChangeRecordToSave.setChangeEvent("S");
+                    additionalObjectsToSave.add(manufacturingChangeRecordToSave);
+                    
+                    //For Operation Code
+                    manufacturingChangeRecordToSave = new GManufacturingChangeRecord();
+                    PropertyHelper.copyProperties(manufacturingChangeRecord, manufacturingChangeRecordToSave);
+                    manufacturingChangeRecordToSave.setChangeEvent("O");
+                    additionalObjectsToSave.add(manufacturingChangeRecordToSave);
+                    
+                } else {
+                    manufacturinPlan.setAuditRevision(manufacturinPlan.getAuditRevision() + 1);
+                }
+
+                if(request.isChangeCommentsUpdated()) {
+                    manufacturinPlan.setChangeCommentsMtsn(memoService.saveMemoHtml("G", manufacturinPlan.getBusinessUnit(), request.getChangeCommentsText(), manufacturinPlan.getChangeCommentsMtsn(), false));
+                }
+                if(request.isPlanCommentsUpdated()) {
+                    manufacturinPlan.setPlanCommentsMtsn(memoService.saveMemoHtml("G", manufacturinPlan.getBusinessUnit(), request.getPlanCommentsText(), manufacturinPlan.getPlanCommentsMtsn(), false));
+                }
+
+                manufacturinPlan.setWhoModified(userInfo.getLoginId());
+                manufacturinPlan.setDateModified(dateUtils.getCurrentDBDate());
+
+                //TODO: Need to save AUDIT. Then need to add new save method for Manufacturing Plan
+                manufacturingPlanDAO.saveOrUpdateManufacturingPlan(manufacturinPlan, additionalObjectsToSave);
+                response.setManufacturingPlan(manufacturingPlanDAO.getLatestManufacturingPlan(manufacturinPlan.getPlanNumber(), manufacturinPlan.getBusinessUnit(), businessUnitList));
             } else {
-                manufacturinPlan.setAuditRevision(manufacturinPlan.getAuditRevision() + 1);
+                response.setMessage(errorMessage);
             }
-            
-            if(request.isChangeCommentsUpdated()) {
-                manufacturinPlan.setChangeCommentsMtsn(memoService.saveMemoHtml("G", manufacturinPlan.getBusinessUnit(), request.getChangeCommentsText(), manufacturinPlan.getChangeCommentsMtsn(), false));
-            }
-            if(request.isPlanCommentsUpdated()) {
-                manufacturinPlan.setPlanCommentsMtsn(memoService.saveMemoHtml("G", manufacturinPlan.getBusinessUnit(), request.getPlanCommentsText(), manufacturinPlan.getPlanCommentsMtsn(), false));
-            }
-            
-            manufacturinPlan.setWhoModified(userInfo.getLoginId());
-            manufacturinPlan.setDateModified(dateUtils.getCurrentDBDate());
-            
-            //TODO: Need to save AUDIT. Then need to add new save method for Manufacturing Plan
-            manufacturingPlanDAO.saveOrUpdate(manufacturinPlan);
-            response.setManufacturingPlan(manufacturingPlanDAO.getLatestManufacturingPlan(manufacturinPlan.getPlanNumber(), manufacturinPlan.getBusinessUnit(), businessUnitList));
         }
         
         return response;
+    }
+    
+    private String manufacturingPlanValidationCheck(SaveUpdateManufacturingPlanRequestDTO request, List<String> businessUnitList) {
+        String errorMessage = null;
+        GManufacturingPlan manufacturingPlan = request.getManufacturingPlan();
+        GItemMaster validPartNumber = itemDAO.getItemMaster(manufacturingPlan.getPartNumber(), businessUnitList);
+        if(validPartNumber == null) {
+            errorMessage = "ENTER_VALID_PART_NUMBER";
+        }
+        
+        if(isNullorEmpty(errorMessage) && !request.isSetManufacturingPlanRequired()) {
+            GItemMasterExt itemMasterExt = itemDAO.getItemMasterExt(manufacturingPlan.getPartNumber(), businessUnitList);
+            
+            //TODO: Need a clarification. When extension table is null then what is our action
+            if(itemMasterExt != null && (isNullorEmpty(itemMasterExt.getManufacturingPlanRequired()) || itemMasterExt.getManufacturingPlanRequired().equals("F"))) {
+                errorMessage = "MANUFACTURING_PLAN_REQUIRED";
+            }
+        }
+        
+        return errorMessage;
     }
     
     public ManufacturingPlanQueryListResponseDTO getManufacturingPlanQueryList(QueryRequestDTO request) throws Throwable {

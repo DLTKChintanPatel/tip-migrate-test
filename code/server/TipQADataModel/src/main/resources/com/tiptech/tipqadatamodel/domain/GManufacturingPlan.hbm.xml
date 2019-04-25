@@ -47,6 +47,9 @@
         <property name="planApprovalStatus" type="string">
             <column length="8" name="PLAN_APPROVAL_STATUS" not-null="true"/>
         </property>
+        <property name="planningApprovalType" type="string">
+            <column name="PLANNING_APPROVAL_TYPE" length="50" not-null="true"/>
+        </property>
         <property name="planningType" type="string">
             <column length="20" name="PLANNING_TYPE" not-null="true"/>
         </property>

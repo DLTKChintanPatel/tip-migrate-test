@@ -9751,3 +9751,4 @@ ITEM_VALUE = Item Value
 PLEASE_ENTER_A_PLANNING_TYPE_BEFORE_CONTINUING = Please enter a Planning Type before continuing
 DEFAULT_FOR_NEW_MANUFACTURING_PLAN = Default for new Manufacturing Plan
 AUTHORITY_TO_APPROVE = Authority to Approve
+MANUFACTURING_PLAN_REQUIRED = The Part Number entered will be marked as "Manufacturing Plan Required". Please select a "Plan Approval Type" to apply to the Item Master and Manufacturing Plan. Do you wish to continue?
