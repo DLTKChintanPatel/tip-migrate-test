@@ -9827,3 +9827,7 @@ NC_CREATE_OUTBOUND_ON_CREATE = Create
 NC_CREATE_OUTBOUND_ON_COMPLETE = Completion
 NC_CREATE_OUTBOUND_ON_BOTH = Both
 ACTIVATE_OUTBOUND_WO_COMP = Create Outbound Work Order Completion Records 
+IF_NO_ACTIVITY_IN_PERIOD = If No Activity in Period(Activity=N)
+IF_NO_RECEIPTS_IN_PERIOD = If No Receipts in Period(Activity=N)
+CARRY_OVER_PREVIOUS_MONTH = Carry Over Previous Month
+RATING_APPLIED = Rating Applied
