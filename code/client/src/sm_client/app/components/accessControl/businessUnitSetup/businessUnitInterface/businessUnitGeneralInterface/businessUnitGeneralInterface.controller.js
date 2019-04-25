@@ -1,6 +1,7 @@
-// LINT_TAG F937A4785BD20ED06A3938FAD5C0A3BD4B29FE6C856F0DC3FC391A75EC22AC8E
+// LINT_TAG CC668A7566DAC0974A950A39D4404E48F5B8D6BA2ED01BDC6EE0EB35DF6C07
 'use strict';
 import BusinessUnitSetupController from '../../businessUnitSetup.controller';
+import { openSecurityGroupFindForm } from '../../../../common/securityGroupFindForm/securityGroupFindForm.controller';
 
 class businessUnitGeneralInterfaceController extends BusinessUnitSetupController {
     constructor(dataService, businessUnitSetupDomain, businessUnitGeneralInterfaceService, $state, $stateParams, $q, $scope, $timeout) {
@@ -9,12 +10,16 @@ class businessUnitGeneralInterfaceController extends BusinessUnitSetupController
         this.queryData = {};
         this.userData = this.dataService.getUser().getUserData();
         this.interfaceProfiles = [];
+        this.srCategoryList = [];
+        this.ipTypeCodeList = [];
         this.activate();
     }
 
     activate() {
         this.getInterfaceProfile();
         this.getMrpTypes();
+        this.getSrCategoryList();
+        this.getIpTypeCodeList();
     }
 
     getInterfaceProfile() {
@@ -137,7 +142,51 @@ class businessUnitGeneralInterfaceController extends BusinessUnitSetupController
             }
             
         });
-}
+    }
+
+    openSecurityGroupFindForm() {
+        angular.element('#securityGroupQuery').modal('show');
+        openSecurityGroupFindForm(this);
+    }
+
+    securityGroupFindFormGridClickOK(selectedRows) {
+        if(selectedRows != null && selectedRows[0] != null) {
+            this.domain.currentBuRecord.securityGroupDefault = selectedRows[0].securityGroup;
+        }
+        angular.element('#securityGroupQuery').modal('hide');
+    }
+
+    getSrCategoryList() {
+        let params = {
+            "loginId": this.userData.loginId,
+            "businessUnit": this.userData.businessUnit
+        }
+        this.dataService.getSupplierList(params).then(data => {
+            if (data.data.srCategoryList) {
+                this.srCategoryResults = [];
+                this.srCategoryResults = data.data.srCategoryList;
+                for(var i=0; i < this.srCategoryResults.length; i++){
+                    this.srCategoryList.push(this.srCategoryResults[i].srCategory);
+                }
+            } else {
+                this.srCategoryList = [];
+            }    
+        });
+    }
+
+    getIpTypeCodeList() {
+        this.dataService.getIPTypeList().then(data => {
+            if (data.data.types) {
+                this.ipTypeCodeResults = [];
+                this.ipTypeCodeResults = data.data.types;
+                for(var i=0; i < this.ipTypeCodeResults.length; i++){
+                    this.ipTypeCodeList.push(this.ipTypeCodeResults[i].typeCode);
+                }
+            } else {
+                this.ipTypeCodeList = [];
+            }    
+        });
+    }
 
     redirectTo(to, query) {
         let params = query;

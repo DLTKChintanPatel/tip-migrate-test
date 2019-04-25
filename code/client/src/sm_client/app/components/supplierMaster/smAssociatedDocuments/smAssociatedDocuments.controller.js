@@ -1,4 +1,4 @@
-// LINT_TAG 9922113A518731E949E7EBA3ECE7252979B842773C1A26FDB5A24628FFF87840
+// LINT_TAG FD7B8DAF8C7F71D44369696F03527A7175E24C840B2877C0483B3BD0BF093E9A
 'use strict';
 import $log from 'hlog';
 import 'angular-ui';
@@ -655,11 +655,18 @@ class SmAssociatedDocumentsController extends SupplierMasterController {
         gridConfig.selection = { "mode": 'single' };
         gridConfig.editing = {
             "mode": 'cell',
+            //"allowDeleting": true,
+            "texts": {
+                "confirmDeleteMessage": ''
+            }
         };
-        gridConfig.bindingOptions = {
-            "dataSource":            'vm.results',
-            'editing.allowUpdating': 'vm.gridcanedit'
+        gridConfig.onContentReady = ( e ) => {
+            $log.info( 'onContentReady', e );
         };
+        // gridConfig.bindingOptions = {
+        //     "dataSource":            'vm.results',
+        //     'editing.allowUpdating': 'vm.gridcanedit'
+        // };
         gridConfig.paging = {
             "pageSize": 10
         };
@@ -715,9 +722,23 @@ class SmAssociatedDocumentsController extends SupplierMasterController {
             Array.prototype.forEach.call( this.fileRef, fileObj => {
                 self.preparedFile( fileObj );
             } );
-            this.smDocumentsSubmittalGridData = this.attachedDocuments;
-            gridRefresh( this.smDocumentsSubmittalGridContainer );
+            self.fileCheckDone();
+            // self.smDocumentsSubmittalGridData = this.attachedDocuments;
+            // self.smDocumentsSubmittalGridConfig = self.getDocumentsSubmittalListGridConfig();
         }
+    }
+
+    fileCheckDone(){
+        let self = this;
+        //grid refresh would not load upntil a record was added not ideal solution 
+        let gridData = getGridInstance( this.smDocumentsSubmittalGridContainer );
+        gridData.addRow(); 
+        gridData.deleteRow(0);
+        self.smDocumentsSubmittalGridData = this.attachedDocuments;
+        self.smDocumentsSubmittalGridConfig = [];
+        self.smDocumentsSubmittalGridConfig = self.getDocumentsSubmittalListGridConfig();
+        //refresh was just creating an infinate loop for some reason 
+        //gridData.refresh();
     }
 
     preparedFile ( fileInfo ) {

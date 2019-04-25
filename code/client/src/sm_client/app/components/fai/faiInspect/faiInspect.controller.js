@@ -1,4 +1,4 @@
-// LINT_TAG EB5E8787AAB3C87B165EC3B13B7FB778C14E27EACF3904BA939E3AB164957BC1
+// LINT_TAG 2604B98E6BDA446C275BB958603FD0EBBB469E4754C8B243037E516428723926
 'use strict';
 import $log from 'hlog';
 import { openPartNumberFindForm } from '../../common/partNumberFindForm/partNumberFindForm.controller';
@@ -22,7 +22,7 @@ class FaiInspectController extends FaiController {
         } else {
             this.userCanEdit = this.domain.getUserCanEdit();
         }
-        this.userViewOnly = !this.userCanEdit;
+        this.userViewOnly = !this.userCanEdit && this.userData.businessUnit != this.domain.currentRecord.businessUnit;
 
         this.turnOffPartRev = this.domain.ipSetup.ignorePartRev == 'T' ? true : false;
         this.turnOffComplete = this.domain.ipPwadmin.allowCheckFaiRecComplete != 'T' ? true : false;
@@ -108,7 +108,7 @@ class FaiInspectController extends FaiController {
 
     initAttachmentBars () {
         this.faiScopeAttachSettings = {
-            "isViewOnly":          false,
+            "isViewOnly":          !this.userCanEdit,
             "moduleType":          "IP",
             "canInsertAttachment": true,
             "maxAttachmentSize":   0,
@@ -123,10 +123,18 @@ class FaiInspectController extends FaiController {
     }
 
     loadUILayout ( self ) {
+        if(!this.userCanEdit) {
+            this.setScreenViewOnly();
+        }
         self.defaultUiFields();
         let combinedArrayOfAllSection = [ self.criticalView, self.eventView, self.mfgView, self.customerView, self.standardView ];
         self.lookUpUIElementById = super.createAndLoadLookUpMap( combinedArrayOfAllSection );
         self.assignViewDataSources( self.criticalView, self.eventView, self.mfgView, self.customerView, self.standardView );
+    }
+
+    setScreenViewOnly() {
+        let combinedArrayOfAllSection = [ self.criticalView, self.eventView, self.mfgView, self.customerView, self.standardView ];
+        super.setScreenViewOnly(combinedArrayOfAllSection);
     }
 
     defaultUiFields () {
@@ -194,7 +202,7 @@ class FaiInspectController extends FaiController {
                 "elementType":       "searchableinput",
                 "displayLabelID":    "WORK_ORDER",
                 "isVisible":         true,
-                "isReadOnly":        this.userViewOnly || this.domain.isNewRecord,
+                "isReadOnly":        this.userViewOnly || !this.domain.isNewRecord,
                 "isRequired":        false,
                 "drawRedBorder":     false,
                 "dataSourceName":    "domain.currentRecord",

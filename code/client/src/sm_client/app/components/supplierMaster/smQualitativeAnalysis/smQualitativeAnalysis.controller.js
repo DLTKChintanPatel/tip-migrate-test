@@ -1,3 +1,4 @@
+// LINT_TAG FBA0E69A6FC9B9C9278BF7130090289CC14AB806D09B405DF2A89546795381B9
 'use strict';
 import $log from 'hlog';
 import SupplierMasterController from '../supplierMaster.controller';
@@ -64,6 +65,14 @@ class SmQualitativeAnalysisController extends SupplierMasterController {
             
             self.loadQAData();
         }); 
+
+        $scope.$on('SR_RECORD_SAVE', function () {
+            self.saveData();
+        });
+
+        $scope.$on('SR_RECORD_CANCEL', function () {
+            self.loadQAData();
+        });
 
         this.activate();
         
@@ -187,6 +196,7 @@ class SmQualitativeAnalysisController extends SupplierMasterController {
                 let result = this.calculateIndividualScore(data)
                 this.smQAGridData = result.srQICRanksList
                 this.calculateTotalScore();
+                this.domain.dataEdited = false;
             }
         })
     }

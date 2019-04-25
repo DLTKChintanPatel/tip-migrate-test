@@ -1,0 +1,166 @@
+<div role="tabpanel" class="tab-pane active white-bk">
+    <div class="row">
+        <div class="col-md-8 col-sm-12">
+            <fieldset class="scheduler-border">
+                <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].PROCUREMENT}}">{{vm.vari[0].PROCUREMENT}}</legend>
+                <div class="row margin-btn-rows">
+                    <div class="col-sm-12">
+                        <label>
+                            <input type="checkbox" ng-disabled="vm.screenIsViewOnly" ng-change="vm.dataModified()" ng-model="vm.domain.currentBuRecord.autoProcessRiDispOut" ng-true-value="'T'" ng-false-value="'F'" >
+                            {{vm.vari[0].AUTO_PROCESS_RI_DISP_OUT}}
+                        </label>                                      
+                    </div>
+                </div>
+                <div class="row">    
+                    <div class="col-sm-12">
+                        <label>
+                            <input type="checkbox" ng-disabled="vm.screenIsViewOnly" ng-change="vm.dataModified()" ng-model="vm.domain.currentBuRecord.activateOutboundPoRouting" ng-true-value="'T'" ng-false-value="'F'" >
+                            {{vm.vari[0].ACTIVATE_OUTBOUND_PO_ROUTING}}
+                        </label>                                    
+                    </div>
+                </div>
+                <div class="row">    
+                    <div class="col-sm-12">
+                        <label>
+                            <input type="checkbox" ng-disabled="vm.screenIsViewOnly" ng-change="vm.dataModified()" ng-model="vm.domain.currentBuRecord.oraMaterialLotTransaction" ng-true-value="'T'" ng-false-value="'F'" >
+                            {{vm.vari[0].ORA_MATERIAL_LOT_TRANSACTION}}
+                        </label>                                    
+                    </div>
+                </div>
+                <div class="row">    
+                    <div class="col-sm-12" style="padding-left:40px">
+                        <label>
+                            <input type="checkbox" ng-disabled="vm.screenIsViewOnly" ng-change="vm.dataModified()" ng-model="vm.domain.currentBuRecord.receiverAsLotCode" ng-true-value="'T'" ng-false-value="'F'" >
+                            {{vm.vari[0].OUTBOUND_RECEIVER_AS_LOT_CODE}}
+                        </label>
+                    </div>
+                </div>
+                <div class="row">    
+                    <div class="col-sm-12">
+                        <label>
+                            <input type="checkbox" ng-disabled="vm.screenIsViewOnly" ng-change="vm.dataModified()" ng-model="vm.domain.currentBuRecord.sendOnlyCompletedReceiver" ng-true-value="'T'" ng-false-value="'F'" > 
+                            {{vm.vari[0].SEND_ONLY_COMPLETED_RECEIVER}}
+                        </label>                                   
+                    </div>
+                </div>
+                <div class="row">    
+                    <div class="col-sm-12">
+                        <label>
+                            <input type="checkbox" ng-disabled="vm.screenIsViewOnly" ng-change="vm.dataModified()" ng-model="vm.domain.currentBuRecord.oraRiSerialTrans" ng-true-value="'T'" ng-false-value="'F'" > 
+                            {{vm.vari[0].ORA_RI_SERIAL_TRANS}} 
+                        </label>                                  
+                    </div>
+                </div>
+            </fieldset>
+        </div>
+        <div class="col-md-8 col-sm-12">
+            <fieldset class="scheduler-border">
+                <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].OUTBOUND_SHOP_FLOOR}}">{{vm.vari[0].OUTBOUND_SHOP_FLOOR}}</legend>
+                <div class="row margin-btn-rows">
+                    <div class="col-sm-12">
+                        <label>
+                            <input type="checkbox" ng-disabled="vm.screenIsViewOnly" ng-change="vm.dataModified()" ng-model="vm.domain.currentBuRecord.activateOutboundTestInsp" ng-true-value="'T'" ng-false-value="'F'" > 
+                            {{vm.vari[0].ACTIVATE_OUTBOUND_TEST_INSP}} 
+                        </label>                                  
+                    </div>
+                </div>
+                <div class="row">    
+                    <div class="col-sm-12">
+                        <label>
+                            <input type="checkbox" ng-disabled="vm.screenIsViewOnly" ng-change="vm.dataModified()" ng-model="vm.domain.currentBuRecord.activateOutboundIpInspect" ng-true-value="'T'" ng-false-value="'F'" >
+                            {{vm.vari[0].ACTIVATE_OUTBOUND_IP_INSPECT}}
+                        </label>                                    
+                    </div>
+                </div>
+                <div class="row">    
+                    <div class="col-sm-3" style="padding-left:40px">
+                        <fieldset class="scheduler-border">
+                            <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].INTERFACE_REASON_CODE}}">{{vm.vari[0].OUTBOUND_IP_TRANSACTION_TYPE}}</legend>
+                            <div class="row margin-btn-rows">
+                                <div class="col-sm-12">
+                                    <label>
+                                        <input type="checkbox" ng-disabled="vm.screenIsViewOnly" ng-change="vm.dataModified()" ng-model="vm.domain.currentBuRecord.ipCreateOutboundOnInsert" ng-true-value="'T'" ng-false-value="'F'" >
+                                        {{vm.vari[0].IP_CREATE_OUTBOUND_ON_INSERT}}
+                                    </label>
+                                </div>
+                            </div>
+                            <div class="row">    
+                                <div class="col-sm-12">
+                                    <label>
+                                        <input type="checkbox" ng-disabled="vm.screenIsViewOnly" ng-change="vm.dataModified()" ng-model="vm.domain.currentBuRecord.ipCreateOutboundOnUpdate" ng-true-value="'T'" ng-false-value="'F'" >
+                                        {{vm.vari[0].IP_CREATE_OUTBOUND_ON_UPDATE}}
+                                    </label>
+                                </div>
+                            </div>
+                            <div class="row">    
+                                <div class="col-sm-12">
+                                    <label>
+                                        <input type="checkbox" ng-disabled="vm.screenIsViewOnly" ng-change="vm.dataModified()" ng-model="vm.domain.currentBuRecord.ipCreateOutboundOnComplete" ng-true-value="'T'" ng-false-value="'F'" >
+                                        {{vm.vari[0].IP_CREATE_OUTBOUND_ON_COMPLETE}}
+                                    </label>
+                                </div>
+                            </div>
+                        </fieldset>                                                
+                    </div>
+                </div>
+                <div class="row">    
+                    <div class="col-sm-12">
+                        <label>
+                            <input type="checkbox" ng-disabled="vm.screenIsViewOnly" ng-change="vm.dataModified()" ng-model="vm.domain.currentBuRecord.activateOutboundMfg" ng-true-value="'T'" ng-false-value="'F'" > 
+                            {{vm.vari[0].ACTIVATE_OUTBOUND_MFG}}  
+                        </label>                                 
+                    </div>
+                </div>
+                <div class="row">    
+                    <div class="col-sm-12">
+                        <label>
+                            <input type="checkbox" ng-disabled="vm.screenIsViewOnly" ng-change="vm.dataModified()" ng-model="vm.domain.currentBuRecord.activateOutSnAssignments" ng-true-value="'T'" ng-false-value="'F'" > 
+                            {{vm.vari[0].ACTIVATE_OUT_SN_ASSIGNMENTS}}  
+                        </label>                                 
+                    </div>
+                </div>
+                <div class="row">    
+                    <div class="col-sm-12">
+                        <label>
+                            <input type="checkbox" ng-disabled="vm.screenIsViewOnly" ng-change="vm.dataModified()" ng-model="vm.domain.currentBuRecord.activateOutboundNc" ng-true-value="'T'" ng-false-value="'F'" > 
+                            {{vm.vari[0].ACTIVATE_OUTBOUND_NC}}  
+                        </label>                                 
+                    </div>
+                </div>
+                <div class="row">    
+                    <div class="col-sm-3" style="padding-left:40px">
+                        <fieldset class="scheduler-border">
+                            <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].INTERFACE_REASON_CODE}}">{{vm.vari[0].OUTBOUND_NC_TRANSACTION_TYPE}}</legend>
+                            <div class="row margin-btn-rows">
+                                <div class="col-sm-12">
+                                    <input type="radio" ng-model="vm.domain.currentBuRecord.ncTransType" value="N"/>
+                                    <label>{{vm.vari[0].NC_CREATE_OUTBOUND_ON_CREATE}}</label>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-sm-12">
+                                    <input type="radio" ng-model="vm.domain.currentBuRecord.ncTransType" value="C"/>
+                                    <label>{{vm.vari[0].NC_CREATE_OUTBOUND_ON_COMPLETE}}</label>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-sm-12">
+                                    <input type="radio" ng-model="vm.domain.currentBuRecord.ncTransType" value="B"/>
+                                    <label>{{vm.vari[0].NC_CREATE_OUTBOUND_ON_BOTH}}</label>
+                                </div>
+                            </div>
+                        </fieldset>                                                
+                    </div>
+                </div>
+                <div class="row">    
+                    <div class="col-sm-12">
+                        <label>
+                            <input type="checkbox" ng-disabled="vm.screenIsViewOnly" ng-change="vm.dataModified()" ng-model="vm.domain.currentBuRecord.activateOutboundWoComp" ng-true-value="'T'" ng-false-value="'F'" > 
+                            {{vm.vari[0].ACTIVATE_OUTBOUND_WO_COMP}}  
+                        </label>                                 
+                    </div>
+                </div>
+            </fieldset>
+        </div>
+    </div>
+</div>

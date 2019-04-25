@@ -30,7 +30,7 @@
             <button class="btn" ng-attr-title="{{vm.vari[0].CANCEL}}" ng-disabled="vm.noSaveCancel()" ng-click="vm.cancelIpChanges()">
                 <i class="glyphicon glyphicon-remove noMargin"></i>
             </button>
-            <button class="btn" ng-attr-title="{{vm.vari[0].REVERSE}}" ng-disabled="!vm.canEditIP | !vm.domain.inspectDetails || !vm.domain.inspectDetails.ipPwadmin || !vm.domain.inspectDetails.ipRec || vm.domain.inspectDetails.ipRec.inspStatus == 'W' || vm.domain.inspectDetails.ipPwadmin.allowInspectReverse != 'T' " ng-click="vm.reverseIP()">
+            <button class="btn" ng-attr-title="{{vm.vari[0].REVERSE}}" ng-disabled="!vm.canEditIP || !vm.domain.inspectDetails || !vm.domain.inspectDetails.ipPwadmin || !vm.domain.inspectDetails.ipRec || vm.domain.inspectDetails.ipRec.inspStatus == 'W' || vm.domain.inspectDetails.ipPwadmin.allowInspectReverse != 'T' " ng-click="vm.reverseIP()">
                 {{ vm.vari[0].REVERSE }}
             </button>
         </div>
@@ -308,13 +308,13 @@
 
 <tipoperationfindform lang="vm.vari[0]" pagescope="vm" style="z-index: 1070;"></tipoperationfindform>
 
-<tipworkcenterfindform lang="vm.vari[0]" pagescope="vm" style="z-index: 1070;"></tipworkcenterfindform>
+<tipworkcenterfind lang="vm.vari[0]" pagescope="vm" style="z-index: 1070;"></tipworkcenterfind>
 
 <tipprogramfindform lang="vm.vari[0]" pagescope="vm" style="z-index: 1070;"></tipprogramfindform>
 
 <tipcontractfindform lang="vm.vari[0]" pagescope="vm" style="z-index: 1070;"></tipcontractfindform>
 
-<tipwarehousefindform lang="vm.vari[0]" pagescope="vm"></tipwarehousefindform>
+<tipwarehousefindform lang="vm.vari[0]" pagescope="vm" style="z-index: 1070;"></tipwarehousefindform>
 
 <tiptwopaneform lang="vm.vari[0]" pagescope="vm" style="z-index: 1070;"></tiptwopaneform>
 

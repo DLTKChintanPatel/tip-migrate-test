@@ -1,4 +1,4 @@
-// LINT_TAG 92E69C480AF6D22957EDD8AC4C6E677084851DAAF99031AB682F9C6CAF1DA766
+// LINT_TAG A5D4FCF2FC55BC0F93D35B356DE460B3DEB66FF0540D8EE2A9951B679EF7D504
 'use strict';
 import $log from 'hlog';
 import SupplierMasterController from '../supplierMaster.controller';
@@ -89,6 +89,14 @@ class SmCommodityController extends SupplierMasterController {
             }
             self.loadSMCommodityGrid();    
                 //self.domain.currentSupplierNumber = self.smCommodityGridData[0].supplierNumber;           
+        });
+
+        $scope.$on('SR_RECORD_SAVE', function () {
+            self.processMassUpdate();
+        });
+
+        $scope.$on('SR_RECORD_CANCEL', function () {
+            //self.activate();
         }); 
 
         this.checkPrerequisites();
@@ -533,6 +541,7 @@ activate() {
                 }
                 this.dataService.processCommodityStatusMassUpdate(params).then(result => {
                     this.loadSMCommodityGrid();
+                    this.domain.dataEdited = false;
                 })
             }
             angular.element('#massUpdate').modal('hide');   

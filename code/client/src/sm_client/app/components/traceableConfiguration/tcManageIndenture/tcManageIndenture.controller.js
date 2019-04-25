@@ -1,4 +1,4 @@
-// LINT_TAG AB6A8D7A3307ABD2575EF0A84C9832BF43718D296FA685048D66F6A8033E5491
+// LINT_TAG 277694EE1FB11F2FE93B7965E7CC89493E413DD08C8C8B751DCD34C73235E1A8
 'use strict';
 import $log from 'hlog';
 import TraceableConfigurationController from '../traceableConfiguration.controller';
@@ -29,11 +29,11 @@ class TcManageIndentureController extends TraceableConfigurationController {
 
         this.treeListOptions = this.getTreeListGridConfig();
          this.nodeView = new NodeViewController();
+         this.showNc = "show";
         if(this.tcIndenturedNodeList){
-            this.removeNcNode(this.tcIndenturedNodeList);
+            this.ncNodeView(this.showNc);
         }
-        this.showNc = "hide";
-
+        
         $scope.$on( 'tip:logout', () => {
             $log.info( "tcManageIndenture tip:logout" );
             self.removeOrAddListeners( false );
@@ -53,13 +53,15 @@ class TcManageIndentureController extends TraceableConfigurationController {
         if(value == "show"){
             
             this.nodeView.nodeViewConfig(this.tcIndenturedNodeList, this.state, true);
-            $(".hasNc").css("background-color", "#ff3333");
+            //$(".hasNc").css("background-color", "#ff3333");
+            $(".isNcButOpen").css("background-color", "#ff3333");
+            $(".isNcButClosed").css("background-color", "#33ff33");
             $(".isNc").addClass("ncOrgchart");
         }else{
             if(this.tcIndenturedNodeList){
                 this.removeNcNode(this.tcIndenturedNodeList);
             }
-            $(".hasNc").css("background-color", "steelblue");
+            //$(".hasNc").css("background-color", "steelblue");
 
         }
     }

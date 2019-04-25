@@ -5,18 +5,20 @@
                 <div class="row">
                     <div class="col-sm-6 form-group has-feedback">
                         <label>{{vm.vari[0].COMMON_CRITERIA_CODE}}</label>
-                        <input type="text" class="form-control input" ng-model="vm.ipcommoncriteriadomain.query.critCode" capitalize="true"/>
-                        <span ng-click="vm.findFormCommonCrit()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);"
-                            class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                        <div class="input-group add-on" style="width: 100%;">
+                            <input type="text" class="form-control input" ng-model="vm.ipcommoncriteriadomain.query.critCode" capitalize="true"/>
+                            <span ng-click="vm.findFormCommonCrit()" style="pointer-events: auto;cursor:pointer;" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                        </div>
                     </div>
                     <div class="col-sm-6 form-group has-feedback">
                         <label>{{vm.vari[0].SKILL_LEVEL}}</label>
-                        <input type="text" class="form-control input" list="skillLevelMRUList" ng-model="vm.ipcommoncriteriadomain.query.skillLevel" capitalize="true" />
-                        <span ng-click="vm.openSkillLevelFindFormModal()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);"
-                            class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
-                        <datalist id="skillLevelMRUList">
-                            <option ng-repeat="mruData in vm.skillLevelMRUValues" value="{{mruData}}"></option>
-                        </datalist>
+                        <div class="input-group add-on" style="width: 100%;">
+                            <input type="text" class="form-control input" list="skillLevelMRUList" ng-model="vm.ipcommoncriteriadomain.query.skillLevel" capitalize="true" />
+                            <span ng-click="vm.openSkillLevelFindFormModal()" style="pointer-events: auto;cursor:pointer;"class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                            <datalist id="skillLevelMRUList">
+                                <option ng-repeat="mruData in vm.skillLevelMRUValues" value="{{mruData}}"></option>
+                            </datalist>
+                        </div>
                     </div>
                     <div class="col-sm-6 form-group has-feedback">
                         <label>{{vm.vari[0].CLASSIFICATION_CODE}}</label>
@@ -28,12 +30,13 @@
                     </div>
                     <div class="col-sm-6 form-group has-feedback">
                         <label>{{vm.vari[0].DEFECT_LOCATION}}</label>
-                        <input type="text" class="form-control input" list="defectLocationMRUList" ng-model="vm.ipcommoncriteriadomain.query.defectLocation" capitalize="true" />
-                        <span ng-click="vm.openDefectLocationFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);"
-                            class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
-                        <datalist id="defectLocationMRUList">
-                            <option ng-repeat="mruData in vm.defectLocationMRUValues" value="{{mruData}}"></option>
-                        </datalist>
+                        <div class="input-group add-on" style="width: 100%;">
+                            <input type="text" class="form-control input" list="defectLocationMRUList" ng-model="vm.ipcommoncriteriadomain.query.defectLocation" capitalize="true" />
+                            <span ng-click="vm.openDefectLocationFindForm()" style="pointer-events: auto;cursor:pointer;" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                            <datalist id="defectLocationMRUList">
+                                <option ng-repeat="mruData in vm.defectLocationMRUValues" value="{{mruData}}"></option>
+                            </datalist>
+                        </div>
                     </div>
                     <div class="col-sm-6 form-group has-feedback">
                         <label>{{vm.vari[0].REFERENCE_LOCATION}}</label>
@@ -47,9 +50,10 @@
                     </div> -->
                     <div class="col-sm-6 form-group has-feedback">
                         <label>{{vm.vari[0].REVISED_BY}}</label>
-                        <input type="text" class="form-control input" ng-model="vm.ipcommoncriteriadomain.query.whoModified" />
-                        <span ng-click="vm.openLoginIdForm('whoModified')" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);"
-                            class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                        <div class="input-group add-on" style="width: 100%;">
+                            <input type="text" class="form-control input" ng-model="vm.ipcommoncriteriadomain.query.whoModified"/>
+                            <span ng-click="vm.openLoginIdForm('whoModified')" style="pointer-events: auto;cursor:pointer;" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                        </div>
                     </div>
                     <div class="col-sm-6 form-group has-feedback" style="height: 58px;">
                         <div id="revisionRequired" dx-check-box="{value: undefined, onValueChanged: checkBoxToggled}" ng-model="vm.ipcommoncriteriadomain.query.revisionRequired" ></div><label> {{vm.vari[0].REVISION_REQUIRED}}</label>
@@ -74,9 +78,10 @@
                             </div>
                             <div class="col-sm-6 form-group has-feedback">
                                 <label>{{vm.vari[0].APPROVED_BY}}</label>
-                                <input type="text" class="form-control input" ng-model="vm.ipcommoncriteriadomain.query.approvedBy"/>
-                                <span ng-click="vm.openLoginIdForm('approvedBy')" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);"
-                                class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                                <div class="input-group add-on" style="width: 100%;">
+                                    <input type="text" class="form-control input" ng-model="vm.ipcommoncriteriadomain.query.approvedBy"/>
+                                    <span ng-click="vm.openLoginIdForm('approvedBy')" style="pointer-events: auto;cursor:pointer;" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                                </div>
                             </div>
                             <div class="col-sm-6 form-group has-feedback">
                                 <label>{{vm.vari[0].DATE_COMPLETED}}</label>
@@ -84,9 +89,10 @@
                             </div>
                             <div class="col-sm-6 form-group has-feedback">
                                 <label>{{vm.vari[0].COMPLETED_BY}}</label>
-                                <input type="text" class="form-control input" ng-model="vm.ipcommoncriteriadomain.query.completedBy"/>
-                                <span ng-click="vm.openLoginIdForm('completedBy')" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);"
-                                        class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                                <div class="input-group add-on" style="width: 100%;">
+                                    <input type="text" class="form-control input" ng-model="vm.ipcommoncriteriadomain.query.completedBy"/>
+                                    <span ng-click="vm.openLoginIdForm('completedBy')" style="pointer-events: auto;cursor:pointer;" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                                </div>
                             </div>
                         </div>
                     </div>

@@ -168,9 +168,37 @@
                             <select ng-options="key as value for (key, value) in vm.ratingOptions" class="form-control" ng-model="vm.bidcalcUseRate" ng-disabled="vm.isSrSetupReadOnly" ng-change="vm.updateField()"></select>
                         </div>
                     </div>
+                    <div class="row equal-margin">
+                        <div class="col-sm-9">
+                            <label class="sr-cat-header-fontsize wrap-lablel" style="width:110px" ng-attr-title="{{vm.vari[0].IF_NO_ACTIVITY_IN_PERIOD}}">{{vm.vari[0].IF_NO_ACTIVITY_IN_PERIOD}}</label>
+                            <hr class="sqm-hr">
+                            <div class="equal-margin">
+                                <label ng-attr-title="{{vm.vari[0].CARRY_OVER_PREVIOUS_MONTH}}" >{{vm.vari[0].CARRY_OVER_PREVIOUS_MONTH}}</label>
+                                <input type="checkbox" class="sqm-checkbox" ng-model="vm.carryoverForNoActiv"  ng-true-value="'T'" ng-false-value="'F'" style="float:right" ng-disabled="vm.isSrSetupReadOnly" ng-change="vm.updateField()">
+                            </div>
+                            <div class="equal-margin">
+                                <label ng-attr-title="{{vm.vari[0].RATING_APPLIED}}" class="wrap-lablel" style="width:95px">{{vm.vari[0].RATING_APPLIED}}</label>
+                                <input type="number" class="form-control" ng-readonly="vm.carryoverForNoActiv != 'F'" ng-model="vm.valueForNoActiv" ng-change="vm.updateField()">
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row equal-margin">
+                        <div class="col-sm-9">
+                            <label class="sr-cat-header-fontsize wrap-lablel" style="width:110px" ng-attr-title="{{vm.vari[0].IF_NO_ACTIVITY_IN_PERIOD}}">{{vm.vari[0].IF_NO_RECEIPTS_IN_PERIOD}}</label>
+                            <hr class="sqm-hr">
+                            <div class="equal-margin">
+                                <label ng-attr-title="{{vm.vari[0].CARRY_OVER_PREVIOUS_MONTH}}" >{{vm.vari[0].CARRY_OVER_PREVIOUS_MONTH}}</label>
+                                <input type="checkbox" class="sqm-checkbox" ng-model="vm.carryoverForNoRecpt"  ng-true-value="'T'" ng-false-value="'F'" style="float:right" ng-disabled="vm.isSrSetupReadOnly" ng-change="vm.updateField()">
+                            </div>
+                            <div class="equal-margin">
+                                <label ng-attr-title="{{vm.vari[0].RATING_APPLIED}}" class="wrap-lablel" style="width:95px">{{vm.vari[0].RATING_APPLIED}}</label>
+                                <input type="number" class="form-control" ng-readonly="vm.carryoverForNoRecpt != 'F'" ng-model="vm.valueForNoRecpt" ng-change="vm.updateField()">
+                            </div>
+                        </div>
+                    </div>
                 </div>
 
-                <!-- div class="col-md-4 col-sm-6 col-xs-12">
+                <div class="col-md-4 col-sm-6 col-xs-12">
                     
                     <label class="sr-cat-header-fontsize wrap-lablel" style="width:175px" ng-attr-title="{{vm.vari[0].SKIP_LOT_MANAGEMENT}}">{{vm.vari[0].SKIP_LOT_MANAGEMENT}}</label>
                     <hr class="sqm-hr">
@@ -226,7 +254,7 @@
                             </div>
                         </div>
                     </div>
-                </div>-->
+                </div>
             </div>
             <div class="row">
                 <div class="col-md-offset-11 col-md-1 col-sm-12">

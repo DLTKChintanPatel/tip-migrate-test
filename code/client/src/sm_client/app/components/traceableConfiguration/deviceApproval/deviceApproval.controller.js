@@ -1,3 +1,4 @@
+// LINT_TAG A2924698D66DB9CE99DDED1AB52B76749FEDEA58D01DE98F6342B0B845A7F283
 'use strict';
 import $log from 'hlog';
 import TraceableConfigurationController from '../traceableConfiguration.controller';
@@ -16,13 +17,14 @@ class DeviceApprovalController extends TraceableConfigurationController {
 
         this.deviceApproved = this.traceableconfigurationdomain.tcSelectedRow.deviceApproved  == "T" ? true: false;
         this.isSerialized = this.traceableconfigurationdomain.snUpperLevel.ulSerialNumber ? true: false;
+        this.approveDeviceHistoryButtonDisabled = this.deviceApproved ? false : true;
         this.isCheckOpenNC = true;
         this.isCheckClosedNonAcceptedDispoNC = true;
         this.preventMessageDeviceAppr = ""
         this.snSetupObj = null
         this.deviceApprHistGridContainer = "deviceApprHistGridContainer"
         this.deviceApprHistGridData = []
-    
+        
         this.setWarningVisitedFlags();
 
         if ( !this.vari ) {
@@ -338,7 +340,7 @@ class DeviceApprovalController extends TraceableConfigurationController {
 
     openDeviceApprHistoryModal(){
         let params ={
-            ulsn: 1071,
+            ulsn: this.traceableconfigurationdomain.tcSelectedRow.ulsn,
             businessUnit: this.userData.businessUnit
         }
         this.deviceapprovalservice.getSnUpperLevelHistory(params).then(data =>{

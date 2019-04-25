@@ -1,4 +1,4 @@
-// LINT_TAG 59C5C179D784723E7CF024C288F496B114CB04085538816CABC19B3B3681DB20
+// LINT_TAG 33D413951AE98640FA17CDFF59F087195C05F0D043A9E06878332EA415C48F43
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -1313,6 +1313,11 @@ class NcTaskPlanController extends NonconformanceController {
                 isDisabled = true;
                 this.dispoTaskInsAttachSettings.isViewOnly = true;
                 this.resultsAttachSettings.isViewOnly = true;
+            }
+            else if(keys.length == 1) {
+                isDisabled = keys[0].taskComplete == "T"? true : isDisabled;
+                this.dispoTaskInsAttachSettings.isViewOnly = isDisabled;
+                this.resultsAttachSettings.isViewOnly = isDisabled;
             }
         } else {
             isDisabled = true;

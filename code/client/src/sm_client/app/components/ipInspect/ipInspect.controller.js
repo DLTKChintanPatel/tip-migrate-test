@@ -1,4 +1,4 @@
-// LINT_TAG 974635F9F7152F6259151CF4C871E2BB44FF8ED1CF89BF26FC2C218D365D74EC
+// LINT_TAG A798ED4D64E0F9DECAFC232D5034D1F184C1307D55B4B59CB40EA555CC76117B
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -16,7 +16,7 @@ import { openProcessCodeFindForm } from '../common/processCodeFindForm/processCo
 import { runClockOn } from '../common/sfeClock/sfeClock.controller';
 import { checkItemMasterControl } from '../common/itemMasterControlForm/itemMasterControlForm.controller';
 import { openDataSegmentFindForm } from '../common/dataSegmentFindForm/dataSegmentFindForm.controller';
-// import { openWarehouseFindForm } from '../common/warehouseFindForm/warehouseFindForm.controller';
+import { openWarehouseFindForm } from '../common/warehouseFindForm/warehouseFindForm.controller';
 import Enums from '../common/enums';
 import GridController from '../grid/grid.controller';
 import { gridGetSelectedRowKeys, getGridInstance, gridGetRowIndexByKey, gridDeleteRow } from '../grid/grid.controller';
@@ -256,8 +256,8 @@ class IpInspectController extends ComponentController {
     }
 
     noSaveCancel () {
-        let result = !this.canEditIP() && this.domain.getFlagChange() ? false : true;
-        $log.info( "noSaveCancel: ", result );
+        let result = this.canEditIP() && this.domain.getFlagChange() ? false : true;
+        $log.info( "noSaveCancel: ", result, this.canEditIP(), this.domain.getFlagChange() );
         return result;
     }
 
@@ -619,7 +619,7 @@ class IpInspectController extends ComponentController {
                 "drawRedBorder":    false,
                 "dataSourceName":   "newRec",
                 "bindValue":        "partNumber",
-                "ngClickEventName": "getPartNumberData",
+                "ngClickEventName": "openPartFind",
                 "ngBlurEventName":  "getPartNumberData",
                 "maxlength":        "50"
             },
@@ -1795,14 +1795,14 @@ class IpInspectController extends ComponentController {
     }
 
     reinspectChanged () {
-        if ( this.domain.ipDto.serialList.length > 0 ) {
-            this.domain.ipDto.serialList = [];
-        }
-        let self = this;
-        this.getSerialNums().then( () => {
-            self.setTpTrans ( "ipCreate" );
-            self.serialNum();
-        } );
+        // if ( this.domain.ipDto.serialList.length > 0 ) {
+        //     this.domain.ipDto.serialList = [];
+        // }
+        // let self = this;
+        // this.getSerialNums().then( () => {
+        //     self.setTpTrans ( "ipCreate" );
+        //     self.serialNum();
+        // } );
     }
 
     getSerialNums () {
@@ -2477,8 +2477,11 @@ class IpInspectController extends ComponentController {
 
     partNumberFindFormGridClickOK ( rowData ) {
         angular.element( '#partNumberQuery' ).modal( 'hide' );
-        this.newRec.partNumber = rowData[0].partNumber;
-        this.newRec.partDesc = rowData[0].partDesc;
+        if(rowData && rowData.length > 0) {
+            this.newRec.partNumber = rowData[0].partNumber;
+            this.newRec.partDesc = rowData[0].partDesc;
+            this.getPartNumberData();
+        }
     }
 
     openFactoryFind () {
@@ -2488,7 +2491,9 @@ class IpInspectController extends ComponentController {
 
     factoryFindFormGridClickOK ( rowData ) {
         angular.element( '#factoryQuery' ).modal( 'hide' );
-        this.newRec.factoryCode = rowData[0].factoryCode;
+        if(rowData && rowData.length > 0) {
+            this.newRec.factoryCode = rowData[0].factoryCode;
+        }
     }
 
     openLocationFind () {
@@ -2503,18 +2508,22 @@ class IpInspectController extends ComponentController {
 
     locationFindFormGridClickOK ( rowData ) {
         angular.element( '#locationQuery' ).modal( 'hide' );
-        this.newRec.location = rowData[0].locateCode;
+        if(rowData && rowData.length > 0) {
+            this.newRec.location = rowData[0].locateCode;
+        }
     }
 
-    // openWarehouseFind() {
-    //     openWarehouseFindForm(this);
-    //     angular.element('#warehouseQuery').modal('show');
-    // }
+    openWarehouseFind() {
+        openWarehouseFindForm(this);
+        angular.element('#warehouseQuery').modal('show');
+    }
 
-    // warehouseFindFormGridClickOK(rowData) {
-    //     angular.element('#warehouseQuery').modal('hide');
-    //     this.newRec.warehouse = rowData[0].warehouse;
-    // }
+    warehouseFindFormGridClickOK(rowData) {
+        angular.element('#warehouseQuery').modal('hide');
+        if(rowData) {
+            this.newRec.warehouse = rowData.warehouse;
+        }
+    }
 
     openProjectFind () {
         let params = {};
@@ -2525,7 +2534,9 @@ class IpInspectController extends ComponentController {
 
     projectFindFormGridClickOK ( rowData ) {
         angular.element( '#projectQuery' ).modal( 'hide' );
-        this.newRec.project = rowData.project;
+        if(rowData && rowData.length > 0) {
+            this.newRec.project = rowData[0].project;
+        }
     }
 
     openWorkOrderFind () {
@@ -2535,8 +2546,10 @@ class IpInspectController extends ComponentController {
 
     selectWorkOrderFind ( rowData ) {
         angular.element( '#WorkOrderFind' ).modal( 'hide' );
-        this.newRec.workOrder = rowData.workOrder;
-        this.setWorkOrderRelatedData(rowData);
+        if(rowData) {
+            this.newRec.workOrder = rowData.workOrder;
+            this.setWorkOrderRelatedData(rowData);
+        }
     }
 
     openOperationFind () {
@@ -2547,12 +2560,14 @@ class IpInspectController extends ComponentController {
         }
         findFormParams.appliesTo.push( "APPLIES_TO_IP" );
         openOperationFindForm( this, findFormParams );
-        angular.element( '#operationQuery' ).modal( 'show' );
+        angular.element( '#OperationFind' ).modal( 'show' );
     }
 
     selectOperationFind ( rowData ) {
-        angular.element( '#operationQuery' ).modal( 'hide' );
-        this.newRec.operationCode = rowData[0].operationCode;
+        angular.element( '#OperationFind' ).modal( 'hide' );
+        if(rowData && rowData.length > 0) {
+            this.newRec.operationCode = rowData[0].operationCode;
+        }
     }
 
     openWorkCenterFind () {
@@ -2562,7 +2577,9 @@ class IpInspectController extends ComponentController {
 
     workCenterFindFormGridClickOK ( rowData ) {
         angular.element( '#workCenterQuery' ).modal( 'hide' );
-        this.newRec.workCenter = rowData[0].workCenter;
+        if(rowData) {
+            this.newRec.workCenter = rowData.workCenter;
+        }
     }
 
     openProgramFind () {
@@ -2580,7 +2597,9 @@ class IpInspectController extends ComponentController {
 
     programFindFormGridClickOK ( rowData ) {
         angular.element( '#programQuery' ).modal( 'hide' );
-        this.newRec.programCode = rowData[0].programCode;
+        if(rowData && rowData.length > 0) {
+            this.newRec.programCode = rowData[0].programCode;
+        }
     }
 
     openContractFind () {
@@ -2590,7 +2609,9 @@ class IpInspectController extends ComponentController {
 
     contractFindFormGridClickOK ( rowData ) {
         angular.element( '#contractQuery' ).modal( 'hide' );
-        this.newRec.contract = rowData[0].contract;
+        if(rowData && rowData.length > 0) {
+            this.newRec.contract = rowData[0].contract;
+        }
     }
 
     navigateToListTab () {
