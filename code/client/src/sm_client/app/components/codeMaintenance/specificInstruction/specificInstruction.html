@@ -37,7 +37,7 @@
             </div>
             <div ng-hide="vm.domain.hideField.planNumber" class="equal-margin has-feedback" >
                 <label>{{ vm.vari[0].PLAN_NUMBER}}</label>
-                <input type="number" class="form-control" ng-readonly="">
+                <input type="number" class="form-control" ng-model="vm.domain.currentSelectedSpecificInstructionRecord.planNumber" ng-readonly="!vm.domain.isCreatingNewSpecificInstruction">
             </div>
         </div>
 
@@ -56,7 +56,7 @@
             </div>
             <div ng-hide="vm.domain.hideField.approvalStatus" class="equal-margin has-feedback" >
                 <label>{{ vm.vari[0].APPROVAL_STATUS}}</label>
-                <input type="text" class="form-control" ng-readonly="">
+                <input type="text" class="form-control" ng-model="vm.domain.currentSelectedSpecificInstructionRecord.planApprovalStatus" ng-readonly="!vm.domain.isCreatingNewSpecificInstruction">
             </div>
             <div ng-hide="vm.domain.hideField.approvalType" class="equal-margin has-feedback" >
                 <label>{{ vm.vari[0].APPROVAL_TYPE}}</label>

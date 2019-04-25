@@ -1,4 +1,4 @@
-// LINT_TAG C5C34D665B6EE0751C38ADCC70FC80D55D88713FFBE6F6B5D7FC82B936C6F8EE
+// LINT_TAG 9FDCFE876E3EAD39E05CDC05F8098CF5270896BD050A4BBE0A123A261F03ED83
 'use strict';
 import $log from 'hlog';
 
@@ -77,6 +77,11 @@ class SpecificInstructionListService {
                 alignment: 'center',
                 dataField: 'businessUnit',
                 caption: lang.BUSINESS_UNIT
+            },
+            {            
+                alignment: 'center',
+                dataField: 'planNumber',
+                caption: lang.PLAN_NUMBER
             },
         ];
         return columns;

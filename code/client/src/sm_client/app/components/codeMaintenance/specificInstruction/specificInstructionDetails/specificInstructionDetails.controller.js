@@ -1,4 +1,4 @@
-// LINT_TAG 699483E81C203AF47D9CC3D0A2012BFD56C7D59D9521A78D4C62DB53B17BDF9C
+// LINT_TAG 8F30D96F64DD45DC84F9D3AF00465A97D3395673B8D4FE598045F04991F34056
 'use strict';
 import $log from 'hlog';
 import SpecificInstructionController from '../specificInstruction.controller';
@@ -101,6 +101,7 @@ class SpecificInstructionDetailsController extends SpecificInstructionController
     createNewSpecificInstruction ( isForCopyHeader, initialValues ) {
         this.originalSpecificInstruction = this.domain.currentSelectedSpecificInstructionRecord;
         this.domain.currentSelectedSpecificInstructionRecord = {};
+        this.domain.currentSelectedSpecificInstructionRecord.planApprovalStatus = "APPROVED";
         this.specificInstructionRecord = this.domain.currentSelectedSpecificInstructionRecord;
         this.specificInstructionRecord.snSpecInstructionsPk = 0;
         this.specificInstructionRecord.partNumber = isForCopyHeader ? this.originalSpecificInstruction.partNumber : ((initialValues && initialValues.partNumber)? initialValues.partNumber : "");

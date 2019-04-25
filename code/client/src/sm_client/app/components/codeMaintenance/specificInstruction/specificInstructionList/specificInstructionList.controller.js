@@ -1,4 +1,4 @@
-// LINT_TAG D9838906DCD882216B0B2891669D164CEA049795B357B4EDCA136FE3666D651C
+// LINT_TAG 62957D1997D4C6D6C1F9249A4ADDEF1B6108D85D2228C0CD0637D7A3D6D69236
 'use strict';
 import $log from 'hlog';
 import SpecificInstructionController from '../specificInstruction.controller';
@@ -130,6 +130,19 @@ class SpecificInstructionListController extends SpecificInstructionController {
 
         gridConfig.onSelectionChanged = (e) => {
             $log.info('onSelectionChanged', e);
+            if(this.domain.currentSelectedSpecificInstructionRecord.planNumber != null){
+                this.domain.createNewDisable = true;
+                this.domain.deleteDisable = true;
+                this.domain.isCopyHeaderDisable = true;
+                this.domain.auditTrailDisable = true;
+                this.specificInstructionListGridCanEdit = false;
+            } else {
+                this.domain.createNewDisable = false;
+                this.domain.deleteDisable = false;
+                this.domain.isCopyHeaderDisable = false;
+                this.domain.auditTrailDisable = false;
+                this.specificInstructionListGridCanEdit = true;
+            }
 
         }
 
