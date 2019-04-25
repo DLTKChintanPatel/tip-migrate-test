@@ -1,4 +1,4 @@
-// LINT_TAG 169A24C1C21C57F907711EEBFA0137BA24C65EA67BD112A11CF4E1C5DD8E09FB
+// LINT_TAG A5512A6DCAFCB0AC4F8AF0C18C8D8EA43508D06CA402133DFE33928B64EB8D7E
 'use strict';
 import $log from 'hlog';
 import { openPartNumberFindForm } from '../../common/partNumberFindForm/partNumberFindForm.controller';
@@ -300,7 +300,7 @@ class FaiQueryController extends FaiController {
                 "drawRedBorder":  false,
                 "dataSourceName": "domain.queryData",
                 "bindValue":      "configEffectiveDate",
-                "ngChangeEventName":  "checkBoxToggled"
+                // "ngChangeEventName":  "checkBoxToggled"
             },
             {
                 "id":             "productionLapse",
@@ -340,7 +340,7 @@ class FaiQueryController extends FaiController {
             },
             {
                 "id":             "faiOther",
-                "elementType":    "input",
+                "elementType":    "mixedcaseinput",
                 "displayLabelID": "OTHER",
                 "isVisible":      true,
                 "isReadOnly":     false,
@@ -349,7 +349,7 @@ class FaiQueryController extends FaiController {
                 "dataSourceName": "domain.queryData",
                 "bindValue":      "faiOther",
                 "maxlength":      "255",
-                "ngChangeEventName":  "checkBoxToggled"
+                // "ngChangeEventName":  "checkBoxToggled"
             }
         ];
 
@@ -503,6 +503,10 @@ class FaiQueryController extends FaiController {
         ];
     }
 
+    selectTForAny(state) {
+        return state ? 'T' : state == false ? 'F' : null;
+    }
+
     runFaiQuery () {
         // build params
         let params = {};
@@ -511,25 +515,26 @@ class FaiQueryController extends FaiController {
         params.workOrder = this.domain.queryData.workOrder;
         params.operationCode = this.domain.queryData.operationCode;
         params.factoryCode = this.domain.queryData.factoryCode;
-        params.firstDate = this.domain.queryData.firstDate;
-        params.reviewDate = this.domain.queryData.reviewDate;
+        params.firstDate = this.dateToFrmtDate(this.domain.queryData.firstDate);
+        params.reviewDate = this.dateToFrmtDate(this.domain.queryData.reviewDate);
         params.reviewedBy = this.domain.queryData.reviewedBy;
         params.faiType = this.domain.queryData.faiType;
-        params.faiComplete = this.domain.queryData.faiComplete;
-        params.hardCopy = this.domain.queryData.hardCopy;
-        params.designChange = this.domain.queryData.designChange;
+        params.faiComplete = this.selectTForAny(this.domain.queryData.faiComplete);
+        params.hardCopy = this.selectTForAny(this.domain.queryData.hardCopy);
+        params.designChange = this.selectTForAny(this.domain.queryData.designChange);
         params.configEffectiveDate = this.dateToFrmtDate( this.domain.queryData.configEffectiveDate );
-        params.productionLapse = this.domain.queryData.productionLapse;
-        params.naturalManMadeEvent = this.domain.queryData.naturalManMadeEvent;
-        params.toolingMaterials = this.domain.queryData.toolingMaterials;
-        params.mfgSources = this.domain.queryData.mfgSources;
-        params.mfgInspMethods = this.domain.queryData.mfgInspMethods;
-        params.mfgProcesses = this.domain.queryData.mfgProcesses;
-        params.mfgLocation = this.domain.queryData.mfgLocation;
-        params.customerApprovalReq = this.domain.queryData.customerApprovalReq;
-        params.customerEngEval = this.domain.queryData.customerEngEval;
-        params.customerOversightReq = this.domain.queryData.customerOversightReq;
+        params.productionLapse = this.selectTForAny(this.domain.queryData.productionLapse);
+        params.naturalManMadeEvent = this.selectTForAny(this.domain.queryData.naturalManMadeEvent);
+        params.toolingMaterials = this.selectTForAny(this.domain.queryData.toolingMaterials);
+        params.mfgSources = this.selectTForAny(this.domain.queryData.mfgSources);
+        params.mfgInspMethods = this.selectTForAny(this.domain.queryData.mfgInspMethods);
+        params.mfgProcesses = this.selectTForAny(this.domain.queryData.mfgProcesses);
+        params.mfgLocation = this.selectTForAny(this.domain.queryData.mfgLocation);
+        params.customerApprovalReq = this.selectTForAny(this.domain.queryData.customerApprovalReq);
+        params.customerEngEval = this.selectTForAny(this.domain.queryData.customerEngEval);
+        params.customerOversightReq = this.selectTForAny(this.domain.queryData.customerOversightReq);
         params.faiOrgCode = this.domain.queryData.faiOrgCode;
+        params.faiOther = this.domain.queryData.faiOther;
         params.poNumber = this.domain.queryData.poNumber;
         params.ipsn = this.domain.queryData.ipsn;
         params.completedBy = this.domain.queryData.completedBy;
