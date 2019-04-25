@@ -4,7 +4,9 @@
             <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].COMMODITY_CODE}}">{{vm.vari[0].COMMODITY_CODE}}</label>    
         </div> 
         <div class="col-md-4 co-md-6">
-            <input type="text" class="form-control" ng-model="vm.domain.queryObj.commodityCode" capitalize="true">    
+            <input type="text" class="form-control" ng-model="vm.domain.queryObj.commodityCode" capitalize="true">
+            <span ng-click="vm.insertCommodityCode()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)"
+                            class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>    
         </div> 
         <div class="col-md-offset-3 col-md-3 co-md-4">
             <button class="btn btn-default" ng-click="vm.clear()">{{vm.vari[0].CLEAR}}</button>   
@@ -52,4 +54,4 @@
     </div>
 </div>
 
-
+<tipcommodityfindform lang='vm.vari[0]' pagescope='vm' ></tipcommodityfindform>
