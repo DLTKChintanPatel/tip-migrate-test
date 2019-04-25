@@ -114,7 +114,7 @@ class ProgramCodeListController extends ProgramCodeController {
             {            
                 alignment: 'center',
                 dataField: 'useProgramMrbAppr',
-                caption: lang.USE_PROGRAM_TO_NCR_RELATION_FOR_APPROVING_THIS_PROGRAM,
+                caption: lang.USE_PROGRAM_TO_NCR_OR_PLAN_RELATION_FOR_APPROVING_THIS_PROGRAM,
                 calculateCellValue: function (data) {
                     let cellvalue = (data.useProgramMrbAppr == 'T' || data.useProgramMrbAppr == true)? true: false;
                     return cellvalue;

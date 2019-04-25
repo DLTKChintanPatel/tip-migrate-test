@@ -40,7 +40,7 @@ class ProjectListService {
             {
                 alignment: 'center',
                 dataField: 'useProjMrbAppr',
-                caption: lang.USE_PROJECT_TO_NCR_RELATION_FOR_APPROVING_THIS_PROJECT,
+                caption: lang.USE_PROJECT_TO_NCR_OR_PLAN_RELATION_FOR_APPROVING_THIS_PROJECT,
                 calculateCellValue: (data) => {
                     if(data.useProjMrbAppr == 'T' || data.useProjMrbAppr == 'F') return data.useProjMrbAppr;
                     return data.useProjMrbAppr ? 'T' : 'F';
