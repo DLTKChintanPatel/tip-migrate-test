@@ -1,3 +1,4 @@
+// LINT_TAG 9540E8069577BD766CE6CA19418CFB53031ACB013214089732E7B169CE841EC0
 'use strict';
 import $log from 'hlog';
 import SupplierMasterController from '../supplierMaster.controller';
@@ -54,6 +55,14 @@ class SmSurveyResultsController extends SupplierMasterController {
             }
             self.loadSurveyResults();
         });
+
+        $scope.$on('SR_RECORD_SAVE', function () {
+            self.saveData();
+        });
+
+        $scope.$on('SR_RECORD_CANCEL', function () {
+            self.loadSurveyResults();
+        }); 
 
     }
 
@@ -156,7 +165,8 @@ class SmSurveyResultsController extends SupplierMasterController {
                 isRequired: false,
                 drawRedBorder: false,
                 dataSourceName: "smRecord",
-                bindValue: "surveyLast"
+                bindValue: "surveyLast",
+                ngChangeEventName: "dataModified",
             },
             {
                 id: "surveyBy",
@@ -170,7 +180,8 @@ class SmSurveyResultsController extends SupplierMasterController {
                 dataSourceName: "smRecord",
                 bindValue: "surveyBy",
                 isDrilldown: true,
-                drilldownClickEventName: "drilldownSurveyBy"
+                drilldownClickEventName: "drilldownSurveyBy",
+                ngChangeEventName: "dataModified",
             },
             {
                 id: "amsn",
@@ -181,7 +192,8 @@ class SmSurveyResultsController extends SupplierMasterController {
                 isRequired: false,
                 drawRedBorder: false,
                 dataSourceName: "smRecord",
-                bindValue: "amsn"
+                bindValue: "amsn",
+                ngChangeEventName: "dataModified",
             },
             {
                 id: "surveyNext",
@@ -192,7 +204,8 @@ class SmSurveyResultsController extends SupplierMasterController {
                 isRequired: false,
                 drawRedBorder: false,
                 dataSourceName: "smRecord",
-                bindValue: "surveyNext"
+                bindValue: "surveyNext",
+                ngChangeEventName: "dataModified",
             },
             {
                 id: "sfollowDue",
@@ -203,7 +216,8 @@ class SmSurveyResultsController extends SupplierMasterController {
                 isRequired: false,
                 drawRedBorder: false,
                 dataSourceName: "smRecord",
-                bindValue: "sfollowDue"
+                bindValue: "sfollowDue",
+                ngChangeEventName: "dataModified",
             },
             {
                 id: "pcntMaxWeighted",
@@ -214,7 +228,8 @@ class SmSurveyResultsController extends SupplierMasterController {
                 isRequired: false,
                 drawRedBorder: false,
                 dataSourceName: "smRecord",
-                bindValue: "pcntMaxWeighted"
+                bindValue: "pcntMaxWeighted",
+                ngChangeEventName: "dataModified",
             },
             {
                 id: "surveyType",
@@ -226,7 +241,8 @@ class SmSurveyResultsController extends SupplierMasterController {
                 drawRedBorder: false,
                 maxlength: 10,
                 dataSourceName: "smRecord",
-                bindValue: "surveyType"
+                bindValue: "surveyType",
+                ngChangeEventName: "dataModified",
             },
             {
                 id: "sfollowDone",
@@ -237,7 +253,8 @@ class SmSurveyResultsController extends SupplierMasterController {
                 isRequired: false,
                 drawRedBorder: false,
                 dataSourceName: "smRecord",
-                bindValue: "sfollowDone"
+                bindValue: "sfollowDone",
+                ngChangeEventName: "dataModified",
             },
             {
                 id: "pcntPassed",
@@ -248,7 +265,8 @@ class SmSurveyResultsController extends SupplierMasterController {
                 isRequired: false,
                 drawRedBorder: false,
                 dataSourceName: "smRecord",
-                bindValue: "pcntPassed"
+                bindValue: "pcntPassed",
+                ngChangeEventName: "dataModified",
             },
             {
                 id: "surveyReq",
@@ -260,7 +278,8 @@ class SmSurveyResultsController extends SupplierMasterController {
                 drawRedBorder: false,
                 maxlength: 1,
                 dataSourceName: "smRecord",
-                bindValue: "surveyReq"
+                bindValue: "surveyReq",
+                ngChangeEventName: "dataModified",
             },
             {
                 id: "appClass",
@@ -272,7 +291,8 @@ class SmSurveyResultsController extends SupplierMasterController {
                 drawRedBorder: false,
                 maxlength: 10,
                 dataSourceName: "smRecord",
-                bindValue: "appClass"
+                bindValue: "appClass",
+                ngChangeEventName: "dataModified",
             },
             {
                 id: "certificationFlag",
@@ -283,7 +303,8 @@ class SmSurveyResultsController extends SupplierMasterController {
                 isRequired: false,
                 drawRedBorder: false,
                 dataSourceName: "smRecord",
-                bindValue: "certificationFlag"
+                bindValue: "certificationFlag",
+                ngChangeEventName: "dataModified",
             },
             {
                 id: "comments",
@@ -299,11 +320,15 @@ class SmSurveyResultsController extends SupplierMasterController {
                 attachmentSettingsName: "commentsAttachSettings",
                 attachmentSaveEventName: "saveCommentsAttachments",
                 ngChangeEventName: "updateCommentsText",
-                zoomMemoEventName: "openZoomMemoForm"
+                zoomMemoEventName: "openZoomMemoForm",
             }
 
         ];
 
+    }
+
+    dataModified(){
+        this.domain.dataEdited = true;
     }
 
     initAttachmentBars() {
@@ -344,6 +369,7 @@ class SmSurveyResultsController extends SupplierMasterController {
                         //this.formatDate();
                         this.eraseRedBorders();
                         this.assingViewDataSources(this.criticalView, this.adminDrawerView);
+                        this.domain.dataEdited = false;
                     }
                     this.smRecord.isCommentsRevised = "F";
                     this.smRecord.isAttachmentRevised = "F";
@@ -484,6 +510,7 @@ class SmSurveyResultsController extends SupplierMasterController {
     updateCommentsText() {
         console.log("updateCommentsText");
         this.smRecord.isCommentsRevised = "T";
+        this.dataModified();
 
     }
 

@@ -1,3 +1,4 @@
+// LINT_TAG 7D19BFF07B8004E73EF887A87B184F9511479AB8A7EB9E2D09D8C4CA021C05DB
 'use strict';
 import $log from 'hlog';
 import SupplierMasterController from '../supplierMaster.controller';
@@ -28,18 +29,20 @@ class SmGeneralController extends SupplierMasterController {
         } else {
             this.userCanEdit = false;
         }
-        this.isSmGeneralViewOnly = (this.domain.getSupplierReadOnly() || !this.userCanEdit);
-        this.smLineItem = {};
 
-        this.activate();
-        this.loadGVendor();        
+        if(this.domain.supplierSelected){
+            this.isSmGeneralViewOnly = (this.domain.getSupplierReadOnly() || !this.userCanEdit);
+            this.loadGVendor(); 
+        }
+        this.smLineItem = {};
+        this.activate();     
         this.populateCodes();
         this.initUISortingOptions();
         this.loadUILayout();
         this.loadSMGeneralData();
         this.subtierTypeTransform();
-        this.onSupplierTypeChange(null,null);
-        this.onSrCategoryChange(null,null);
+        //this.onSupplierTypeChange(null,null);
+        //this.onSrCategoryChange(null,null);
         //this.initAttachmentBars();
         
         //this.smRecord.isSmUpdating = "T";
@@ -83,7 +86,18 @@ class SmGeneralController extends SupplierMasterController {
                     }
                 }
         }); 
-        
+
+        $scope.$on('SR_RECORD_SAVE', function () {
+            self.saveData();
+        });
+
+        $scope.$on('SR_RECORD_CANCEL', function () {
+            self.cancelClick();
+        });
+
+        $scope.$on('SR_RECORD_CREATE', function () {
+            self.clickAdd();
+        });
     }
     
     populateCodes() {
@@ -214,7 +228,8 @@ class SmGeneralController extends SupplierMasterController {
                 isRequired: true,
                 drawRedBorder: false,
                 dataSourceName: "smRecord",
-                bindValue: "supplier"
+                bindValue: "supplier",
+                ngChangeEventName: "dataModified",
             },
             {
                 id: "parentSupplierID",
@@ -226,6 +241,7 @@ class SmGeneralController extends SupplierMasterController {
                 drawRedBorder: false,
                 dataSourceName: "smRecord",
                 bindValue: "parentSupplierID",
+                ngChangeEventName: "dataModified",
             },
             {
                 id: "poYearToDate",
@@ -236,7 +252,8 @@ class SmGeneralController extends SupplierMasterController {
                 isRequired: false,
                 drawRedBorder: false,
                 dataSourceName: "smRecord",
-                bindValue: "poYearToDate"
+                bindValue: "poYearToDate",
+                ngChangeEventName: "dataModified",
            },
             {
                 id: "supplierName",
@@ -247,7 +264,8 @@ class SmGeneralController extends SupplierMasterController {
                 isRequired: false,
                 drawRedBorder: false,
                 dataSourceName: "smRecord",
-                bindValue: "supplierName"
+                bindValue: "supplierName",
+                ngChangeEventName: "dataModified",
             },
             {
                 id: "subtierType",
@@ -272,6 +290,7 @@ class SmGeneralController extends SupplierMasterController {
                 drawRedBorder: false,
                 dataSourceName: "smRecord",
                 bindValue: "paymentYearToDate",
+                ngChangeEventName: "dataModified",
             },   
             {
                 id: "srCategory",
@@ -296,6 +315,7 @@ class SmGeneralController extends SupplierMasterController {
                 drawRedBorder: false,
                 dataSourceName: "smRecord",
                 bindValue: "appliesToFracas",
+                ngChangeEventName: "dataModified",
             },
             {
                 id: "previousYearPOTotal",
@@ -307,6 +327,7 @@ class SmGeneralController extends SupplierMasterController {
                 drawRedBorder: false,
                 dataSourceName: "smRecord",
                 bindValue: "previousYearPOTotal",
+                ngChangeEventName: "dataModified",
             },
             {
                 id: "supplierType",
@@ -331,6 +352,7 @@ class SmGeneralController extends SupplierMasterController {
                 drawRedBorder: false,
                 dataSourceName: "smRecord",
                 bindValue: "supplierLimitedToToolManufacturing",
+                ngChangeEventName: "dataModified",
             }
         ];
         this.quantityView = [
@@ -366,6 +388,7 @@ class SmGeneralController extends SupplierMasterController {
                 drawRedBorder: false,
                 dataSourceName: "smRecord",
                 bindValue: "lastReceipt",
+                ngChangeEventName: "dataModified",
             }, 
             {
                 id: "dateLastLogin",
@@ -376,7 +399,8 @@ class SmGeneralController extends SupplierMasterController {
                 isRequired: false,
                 drawRedBorder: false,
                 dataSourceName: "smRecord",
-                bindValue: "dateLastLogin"
+                bindValue: "dateLastLogin",
+                ngChangeEventName: "dataModified",
             },
             {
                 id: "comments",
@@ -397,6 +421,10 @@ class SmGeneralController extends SupplierMasterController {
         ];
     }
 
+    dataModified(){
+        this.domain.dataEdited = true;
+    }
+
     loadSMGeneralData() {   
         $log.info("loadSMGeneralData");
         this.bindDataToScreen();         
@@ -404,7 +432,7 @@ class SmGeneralController extends SupplierMasterController {
 
     processGeneral( path ) {
         this.location.path( path );
-    };
+    }
 
      /** bindDataToScreen binds the SM information to the UI: Fields, grids and the SM Objective attachment bar. */
     bindDataToScreen() {
@@ -500,6 +528,7 @@ class SmGeneralController extends SupplierMasterController {
                         this.eraseRedBorders();
                         this.assingViewDataSources(this.criticalView, this.quantityView, this.standardView, this.adminDrawerView);
                         this.setHeaderInfo(this.smRecord); 
+                        this.domain.dataEdited = false;
                     }                                            
                 });
             }
@@ -756,11 +785,13 @@ class SmGeneralController extends SupplierMasterController {
 
     
     onSupplierTypeChange(bindValue,id) {
-        this.smRecord.vtype = this.smLineItem.vtype;        
+        this.smRecord.vtype = this.smLineItem.vtype;   
+        this.dataModified();     
     }
         
     onSrCategoryChange(bindValue,id) {
-        this.smRecord.srCategory = this.smLineItem.srCategory ;        
+        this.smRecord.srCategory = this.smLineItem.srCategory ;
+        this.dataModified();        
     }
         
     onSubtierTypeChange(bindValue,id) {
@@ -774,6 +805,8 @@ class SmGeneralController extends SupplierMasterController {
         } else {
             this.smRecord.subtierType = '';                    
         }
+
+        this.dataModified();
     }
 
     updateViews(){
@@ -811,6 +844,7 @@ class SmGeneralController extends SupplierMasterController {
     updateCommentsText() {
         console.log("updateCommentsText");
         this.smRecord.isCommentsRevised = "T";
+        this.dataModified();
         
     }
 

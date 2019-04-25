@@ -1,4 +1,4 @@
-// LINT_TAG 59A84060FFA43F3B6021578CD78A1AB99906B9EC9CE1E52526C90B3C33960F75
+// LINT_TAG AEC1C686C68204B67B4F70066D6A5E7A4DC095E439AFF599B4948F017E60B0CF
 'use strict';
 import $log from 'hlog';
 import SupplierMasterController from '../supplierMaster.controller';
@@ -101,6 +101,15 @@ class SmListController extends SupplierMasterController {
                 self.loadSupplierCertification();
             }
         });
+
+        $scope.$on('SR_RECORD_SAVE', function () {
+            self.savePartCertification();
+        });
+
+        $scope.$on('SR_RECORD_CANCEL', function () {
+            //self.activate();
+        }); 
+
         this.applyMenuItemAccess();
 
     }
@@ -448,6 +457,7 @@ class SmListController extends SupplierMasterController {
                 }else{
                     if(data.refreshGrid){
                         this.smPartCertificationGridData = data.pnCertifications;
+                        this.domain.dataEdited = false;
                     }
                 }
         });

@@ -1,4 +1,4 @@
-// LINT_TAG 4035C32790A8BC25A62FE32D333245B2555B71681E64B1184F3E9371E95F0AE6
+// LINT_TAG 7178CB3730D22FC025F6492670F60908CD584729CE32F4EAF9F37451D5158B1D
 'use strict';
 import $log from 'hlog';
 import SupplierMasterController from '../supplierMaster.controller';
@@ -142,7 +142,8 @@ class SupplierQueryController extends SupplierMasterController {
             }
         }
         gridConfig.onSelectionChanged = (e) => {    
-            $log.info('onSelectionChanged', e);  
+            $log.info('onSelectionChanged', e); 
+            this.domain.dataEdited = false; 
         }
         gridConfig.onRowClick = (e) => {
             $log.info('onRowClick', e);

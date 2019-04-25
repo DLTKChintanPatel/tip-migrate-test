@@ -1,3 +1,4 @@
+// LINT_TAG 42A0380133876DAA70FACC65E593EA40442959E806BF618CF66FCB84ECA91DA8
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -10,9 +11,10 @@ import * as dx from 'DevExpress';
 import commodityToCommonQueryService from './commodityToCommonQuery.svc';
 import 'angular-ui-sortable';
 import Grid from '../../grid/grid';
+import CommodityFindForm from '../../common/commodityFindForm/commodityFindForm';
 
 let commodityToCommonQuery = angular.module('commoditytocommonquery', [
-    'ui.router','dx','ngSanitize','app.common','ui.sortable'
+    'ui.router','dx','ngSanitize','app.common','ui.sortable', 'commodityfindform'
 ])
     .config(($stateProvider, $urlRouterProvider)=>{
         $urlRouterProvider.otherwise('/');

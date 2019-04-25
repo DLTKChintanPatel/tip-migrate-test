@@ -1,9 +1,10 @@
+// LINT_TAG 1C893E4AE50A175A2EDC1552F2A0C6C268BDB1CF8A79B4E780E896ABEA79D671
 'use strict';
 import $log from 'hlog';
 import IpCommodityToCommonRelationController from '../ipCommodityToCommonRelation.controller';
 import GridController from '../../grid/grid.controller';
 import { gridGetSelectedRowKeys , getGridInstance } from '../../grid/grid.controller';
-
+import { openCommodityFindForm } from '../../common/commodityFindForm/commodityFindForm.controller'
 
 class CommodityToCommonQueryController extends IpCommodityToCommonRelationController {
     constructor(commodityToCommonQueryService, dataService, $state, ipcommoditytocommonrelationdomain, $stateParams, $q, $scope, $location, $timeout) {
@@ -73,6 +74,16 @@ class CommodityToCommonQueryController extends IpCommodityToCommonRelationContro
     clear(){
         this.domain.queryObj.commodityCode = "";
         this.domain.queryObj.description = "";
+    }
+
+    insertCommodityCode(){
+        angular.element('#commodityQuery').modal('show');
+        openCommodityFindForm(this)
+    }
+
+    commodityFindFormGridClickOK(selectedRows){
+        angular.element('#commodityQuery').modal('hide');
+        this.domain.queryObj.commodityCode = selectedRows[0].commRefNum;
     }
 }
 

@@ -1,4 +1,4 @@
-// LINT_TAG 5AE494690EC5E0FF9FFC71CCB373B1683D0D969AB5F154D03C39D39460BCBD23
+// LINT_TAG 5A9428FDA151FCBBDDB6E1F205C072DC1E4073E5A8F0AC2EAF619ACC42A3F2C8
 'use strict';
 import $log from 'hlog';
 
@@ -32,7 +32,7 @@ class ipInspectInspectService {
         return this.dataService.ipDeleteCriteria( params ).then( data => data.data );
     }
 
-    validateToolNumber ( toolNum, criteriaRow, toolUsage, skillsToEmpList, gageValidate ) {
+    validateToolNumber ( toolNum, criteriaRow, toolUsage, skillsToEmpList, gageValidate, lang ) {
         var deferred = this.$q.defer();
         let validation = {};
         const dupExits = toolUsage.some( row => {
@@ -41,22 +41,26 @@ class ipInspectInspectService {
 
         if ( dupExits ) {
             validation.validated = false;
-            validation.message = "ERROR: The Tool, " + toolNum + ", has already been entered for this criteria " + criteriaRow.critCode + ".";
+            let message = lang.TOOL_ALREADY_ENTERED_ERROR
+            message = message.replace("%1%", toolNum);
+            message = message.replace("%2%", criteriaRow.critCode);
+            validation.message = message;
             validation.askToContinue = false;
             validation.toolNumDesc = "";
             deferred.resolve( validation );
         } else {
-            this.doToolValidation( toolNum, gageValidate ).then( result => {
+            this.doToolValidation( toolNum, gageValidate, lang ).then( result => {
                 deferred.resolve( result );
             } );
         }
         return deferred.promise;
     }
 
-    doToolValidation ( toolNum, gageValidate ) {
+    doToolValidation ( toolNum, gageValidate, lang ) {
         //call server to validate tool and skill.
         return this.dataService.validateToolNumber( toolNum, gageValidate ).then( result =>{
-            return { "validated": result.data.validated, "message": result.data.message, "askToContinue": result.data.askToContinue, "toolNumDesc": result.data.toolNumDesc };
+            let message = lang[result.data.message] ? lang[result.data.message] : result.data.message;
+            return { "validated": result.data.validated, "message": message, "askToContinue": result.data.askToContinue, "toolNumDesc": result.data.toolNumDesc };
         } );
     }
 

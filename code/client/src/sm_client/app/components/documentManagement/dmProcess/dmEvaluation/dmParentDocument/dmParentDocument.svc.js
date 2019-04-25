@@ -1,4 +1,4 @@
-// LINT_TAG 88F5AC8D94508034EED32BA1C781DC87D38B3A5C908E342CF695A1675E65FFB8
+// LINT_TAG FA67B7BE9511366DBC58D7E95951B5B32A8C5F1B8892CF6CA36991CDCAD091AC
 'use strict';
 
 class dmParentDocumentService {
@@ -11,6 +11,22 @@ class dmParentDocumentService {
     }
     getMemoText(request) {
         return this.dataService.getMemo(request).then(result => result.data);
+    }
+
+    getSavedCustomElementDataForAm ( request ) {
+        return this.dataService.getSavedCustomElementDataForAm( request ).then( result => result.data );
+    }
+
+    saveCustomElementDataForAm ( request ) {
+        return this.dataService.saveCustomElementDataForAm( request ).then( result => result.data );
+    }
+    
+    getAllCustomElements ( params ) {
+        return this.dataService.getAllCustomElements( params ).then( result => result.data );
+    }
+    
+    updateRecordsToElementsRelation ( params ) {
+        return this.dataService.updateRecordsToElementsRelation( params ).then( result => result.data );
     }
 
     static factory ( dataService ) {

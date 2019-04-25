@@ -1,6 +1,5 @@
 <div role="tabpanel" class="tab-pane active" id="tab_identification" style="margin-bottom: 100px">
     <div id="parentDocumentId" class="white-bk">
-        
         <div class="row">
             <div class="col-md-2">
                 <!-- <button class="btn" title="Save" ng-click="vm.saveData()" ng-disabled="vm.domain.saveDataDisable"><i
@@ -21,6 +20,8 @@
                         ng-disabled="!vm.allowNc()" ng-click="vm.generateNc()">{{vm.vari[0].GENERATE_NC}}</button>
                     <button class="btn btn-sm btn-primary" type="button" name="button" title="{{vm.vari[0].TASK_PLANNING}}"
                         ng-disabled="!vm.allowTaskPlanning()" ng-click="vm.showTaskPlanning()">{{vm.vari[0].TASK_PLANNING}}</button>
+                    <button class="btn btn-sm btn-primary" type="button" name="button" ng-hide="!vm.isFromUIConfiguration || vm.userData.menuAccessMap.DMfrmDmType651.accessType != 'E'"
+                    ng-click="vm.addDataSegment()">{{vm.vari[0].ADD_DATA_SEGMENT}}</button>
                 </div>
             </div>
         </div>
@@ -226,3 +227,5 @@
 <tipreceiverfindform lang="vm.vari[0]" pagescope="vm"></tipreceiverfindform>
 <tipponumberfindform lang="vm.vari[0]" pagescope="vm"></tipponumberfindform>
 <tiplinkednccreationprompt lang="vm.vari[0]" pagescope="vm"></tiplinkednccreationprompt>
+<!-- Data segment find form -->
+<tipdatasegmentfindform lang='vm.vari[0]' pagescope='vm'></tipdatasegmentfindform>

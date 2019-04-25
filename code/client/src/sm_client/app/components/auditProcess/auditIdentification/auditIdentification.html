@@ -1,5 +1,11 @@
 <div role="tabpanel" class="tab-pane active" id="tab_identification">
     <div id="auditIdentificationParentId" class="white-bk">
+        <div class="row" style="margin-left: 0px;margin-right: 0px">
+            <div class="pull-right">
+                <button class="btn btn-sm btn-primary" type="button" name="button" ng-hide="!vm.isFromAmUIConfig || vm.userData.menuAccessMap.AMfrmAmType472.accessType != 'E'"
+                    ng-click="vm.addDataSegment()">{{vm.vari[0].ADD_DATA_SEGMENT}}</button>
+            </div>
+        </div>
         <tipadminuidrawer ng-show="vm.domain.isFromUIConfiguration"  sortable-obptions="vm.sortableOptionsAdminDrawer" elements-array="vm.adminDrawerView" lang="vm.vari[0]" is-visible="true"></tipadminuidrawer>
         <div>
             <div class="tipitem margin-betn-divs" ui-sortable="vm.sortableOptionsCriticalView" ng-model="vm.criticalView">
@@ -302,3 +308,5 @@
 <tipzoommemoform lang='vm.vari[0]' pagescope='vm'></tipzoommemoform>
 
 <tipinfodrilldownform lang='vm.vari[0]' pagescope='vm'></tipinfodrilldownform>
+<!-- Data segment find form -->
+<tipdatasegmentfindform lang='vm.vari[0]' pagescope='vm'></tipdatasegmentfindform>

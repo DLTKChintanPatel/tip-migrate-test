@@ -2,6 +2,12 @@
     <div id="parentId">
 
         <div  class="white-bk">
+            <div class="row" style="margin-left: 0px;margin-right: 0px">
+                <div class="pull-right">
+                    <button class="btn btn-sm btn-primary" type="button" name="button" ng-hide="!vm.isFromAmUIConfig || vm.userData.menuAccessMap.AMfrmAmType472.accessType != 'E'"
+                        ng-click="vm.addDataSegment()">{{vm.vari[0].ADD_DATA_SEGMENT}}</button>
+                </div>
+            </div>
             <div ng-hide="vm.domain.isFromUIConfiguration" class="row">
                 <div class="col-sm-12">
                     <tipgrid
@@ -288,3 +294,5 @@
 <tipzoommemoform lang='vm.vari[0]' pagescope='vm'></tipzoommemoform>
 
 <tipinfodrilldownform lang='vm.vari[0]' pagescope='vm'></tipinfodrilldownform>
+<!-- Data segment find form -->
+<tipdatasegmentfindform lang='vm.vari[0]' pagescope='vm'></tipdatasegmentfindform>
