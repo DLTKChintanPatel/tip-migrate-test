@@ -16,16 +16,133 @@ class TmSetupCommentsController extends TmSetupController {
         this.tmSetupService = tmsetupservice;
         this.domain = tmsetupdomain;
 
-        let self = this;
+        var self = this;
 
-        $scope.$on( 'RECORD_CHANGED', function ( event, arg ) {
-            self.updateGridRow();
+        $scope.$on( 'tip:logout', () => {
+            $log.info("tmParamsComments tip:logout");
+            self.removeOrAddListeners(false);
+            var doLogout = self.cleanup("tip:logout");
+            if ( angular.isUndefined(doLogout) ) {
+                doLogout = true;
+            }
+            if (doLogout) {
+                self.logout(true);
+            } else {
+                self.springlogout();
+            }
+        });
+
+
+        $scope.$on( 'LANGUAGE_READY', function () {
+            self.vari = self.dataService.returnLanguage();
         } );
-        $scope.$on( 'DELETE_DATA', function ( event, arg ) {
-            self.updateGridRow();
-        } );
+
+        $scope.$on('RECORD_CHANGED_OR_SAVED_OR_CANCELED', function(event,arg){
+            self.loadTmSetupCommentsData();
+         });
+
+        $scope.$on('RECORD_EDITABLE', function(event,arg){
+            $('#setupMemo').attr('contenteditable', true);
+            self.setupAttachSettings.isViewOnly = !self.domain.setScreenAccess();
+        });
+        
+        this.initAttachmentBars();
+        this.loadTmSetupCommentsData();
+
 
     }   
+
+    initAttachmentBars () {
+        this.setupAttachSettings = {
+            "isViewOnly":          false,
+            "moduleType":          "TM",
+            "canInsertAttachment": true,
+            "maxAttachmentSize":   0,
+            "allowProprietary":    false,
+            "canShowProprietary":  false,
+            "businessUnit":        "",
+            "attachmentGrp":       0,
+            "viewingDoc":          false,
+        };
+
+        this.setupAttachBars( this.setupAttachSettings );
+    }
+
+    loadTmSetupCommentsData(){
+        this.setupAttachSettings.attachmentGrp = 0;
+        if(this.domain.currentSelectedRecord){
+            $('#setupMemo').attr('contenteditable',this.domain.setScreenAccess());
+            this.setupAttachSettings.attachmentGrp = this.domain.currentSelectedRecord.attachmentGrp;
+            this.setupAttachSettings.isViewOnly = !this.domain.setScreenAccess();
+            let memoTextReqDto = {
+                "moduleType": "TM",
+                "rStatus": "A",
+                "mtsn": this.domain.currentSelectedRecord.commentsMtsn,
+                "businessUnit": this.domain.currentSelectedRecord.businessUnit
+            };
+
+            if (this.domain.currentSelectedRecord.businessUnit && memoTextReqDto.mtsn != null && memoTextReqDto.mtsn != 0) {
+                return this.dataService.getMemoText(memoTextReqDto)
+                    .then(data => {
+                        if (data.data && data.data.memoHtml !== null && data.data.memoHtml !== "") {
+                            this.tmComments = data.data.memoHtml;
+                            $("#setupMemo").html(this.tmComments);
+                            this.domain.currentSelectedRecord.commentsText = this.tmComments
+                        }
+                        else{
+                            $("#setupMemo").html("");
+                        }
+                    });
+            }
+            else{
+                $("#setupMemo").html("");
+            }
+        }
+        else{
+            $("#setupMemo").html("");
+            $('#setupMemo').attr('contenteditable',false);
+        }
+    }
+
+    saveSetupAttachments(attachmentGrp){
+        this.domain.currentSelectedRecord.attachmentGrp = attachmentGrp;
+        this.dataChanged()
+    }
+
+    commentChanged(){
+        this.domain.currentSelectedRecord.commentsText = $("#setupMemo").html();
+        this.domain.currentSelectedRecord.isCommentRevised = "T";
+        this.dataChanged()
+    }
+
+    cleanup ( eventType, event ) {
+        $log.info( "cleanup eventType =" + eventType );
+        var doLogout = true;
+        switch ( eventType ) {
+            case "stateChange":
+                super.cleanup();
+                $log.info( "goingtostate=", super.getGoingToState() );
+                if(this.domain.currentSelectedRecord){
+                    if (this.domain.dataChanged ) {
+                        event.preventDefault();
+                        this.warningMessage = this.vari[0].SAVE_DATA_WARNING;
+                        angular.element( '#tmParamsCommentsWarningModal' ).modal( 'show' );
+                    }
+                }
+                doLogout = false;
+
+                break;
+            case "tip:download":
+                doLogout = false;
+                break;
+            case "unloadHandler":
+            case "tip:logout":
+                $log.info( "unloadHandler" );
+                doLogout = false;
+                break;
+        }
+        return doLogout;
+     }
 }
 
 export default TmSetupCommentsController;

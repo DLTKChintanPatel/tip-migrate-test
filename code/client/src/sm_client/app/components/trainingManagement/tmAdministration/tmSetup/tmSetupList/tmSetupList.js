@@ -18,7 +18,11 @@ let tmSetupList = angular.module('tmSetupList', [
         $stateProvider
             .state('app.trainingmanagement.tmsetup.tmsetuplist', {
                 url: '/tmsetuplist',
-                template: '<tmsetuplist></tmsetuplist>'
+                template: '<tmsetuplist></tmsetuplist>',
+                params: {
+                    accessType: null,
+                    module: null
+                },
             });
     })
 .directive('tmsetuplist', tmSetupListComponent)
