@@ -56,8 +56,6 @@ public class TmClassScheduleDTO {
     private String RStatus;
     private long revision;
     private String whoModified;
-    @JsonSerialize(using=JsonDateDetailedSerializer.class)
-    @JsonDeserialize(using=JsonDateDetailedDeserializer.class)
     private Date dateModified;
     private Long tiMtsn;
     private long attachmentGrp2;
