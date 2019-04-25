@@ -1962,7 +1962,7 @@ public class Nonconformance extends ApplicationKeywords {
 
 	public void clickOnButton(String buttonName) {
 		try {
-			String buttonXpath = "" + buttonName + " Button#xpath=//button[normalize-space(text())='" + buttonName + "']";
+			String buttonXpath = "" + buttonName + " Button#xpath=//div[@id='NcTypeSelect']/div[@class='modal-dialog']/div/div[@class='modal-footer']//button[normalize-space()='"+buttonName+"']";
 			if (isElementDisplayed(buttonXpath)) {
 				clickOn(buttonXpath);
 			} else {
@@ -5403,5 +5403,41 @@ public void relaseNumber() {
         			e.printStackTrace();
         			testStepFailed("Exception while clicking on" + title + "");
         		}
-        	}  
+        	} 
+            
+            public void verifyDataAddedInNCGrid(String headerName, String id) {
+        		String actualResult = null;
+        		int index = 1;
+        		String ncNumberxpath = "Nc Number#xpath=(//div[@title='NC Number']/following-sibling::div)[1]";
+        		String table = "Table#xpath=//div[@id='"+id+"']";
+        		try {
+        			String ncNumber = findWebElement(ncNumberxpath).getAttribute("value");
+        			int coloumnheaderIndex = getTableColumnIndexs(id, table, tableHeader, headerName);
+        			List<WebElement> tableRows = getTableRows(table, tableRow);
+        			if(!tableRows.isEmpty()) {
+        				for (WebElement tableRow : tableRows) {
+        					actualResult = tableRow.findElement(By.xpath("//div[@id='"+id+"']//tr[contains(@class,'dx-data-row')]["+index+"]//td["+coloumnheaderIndex+"]")).getText();
+        					if(actualResult.equals("")) {
+        						JavascriptExecutor js = (JavascriptExecutor) driver;
+        						WebElement scrollBar = driver.findElement(By.xpath("//div[@id='"+id+"']//tr[contains(@class,'dx-data-row')]["+index+"]//td["+coloumnheaderIndex+"]"));
+        						js.executeScript("arguments[0].scrollIntoView();", scrollBar);
+        					}
+        					else if(actualResult.equals(ncNumber)){
+        						testStepPassed("Data added to the grid successfully");
+        						break;
+        					}
+        					else
+        					{
+        						index++;
+        					}
+        				}
+        			}
+        			else {
+        				testStepFailed("No row may be present in grid containing table");
+        			}
+        		}
+        		catch(Exception e) {
+        			e.printStackTrace();
+        		}
+        	}
 }

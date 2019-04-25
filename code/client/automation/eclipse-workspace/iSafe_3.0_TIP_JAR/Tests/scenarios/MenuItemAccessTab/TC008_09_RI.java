@@ -53,7 +53,7 @@ testStepInfo("WR-V-35484-0020.02");
 accessControl.verifyDefaultDropdownOption("N");
 accessControl.validateColumnDetailsMenuItemAccess();
 
-testStepInfo("WR-V-35484-0017.03");
+testStepInfo("WR-V-35484-0020.03");
 clickOnButton("Module Setup");
 accessControl.verifyAccessControlSetupFormisDisplayed("Receiving Inspection Setup");
 
@@ -82,6 +82,7 @@ accessControl_MenuItemAccess.verifyCheckboxDefaultValueisTrue("Receiving Inspect
 
 testStepInfo("WR-V-35484-0020.10");
 accessControl_MenuItemAccess.verifyCheckboxDefaultValueisTrue("Receiving Inspection Setup","Allow Edit of Closed Inspections With the Exception of Quantities on the Lot Results Tab");	
+accessControl.clickOnCheckbox("Receiving Inspection Setup","Allow Edit of Quantities for Closed Inspections on the Lot Results Tab","false");
 accessControl.clickOnCheckbox("Receiving Inspection Setup","Allow Edit of Closed Inspections With the Exception of Quantities on the Lot Results Tab","true");
 accessControl_MenuItemAccess.verifyCheckboxDefaultValueisFalse("Receiving Inspection Setup","Allow Edit of Quantities for Closed Inspections on the Lot Results Tab");	
 
@@ -177,6 +178,7 @@ clickOnButton("Module Setup");
 accessControl.verifyAccessControlSetupFormisDisplayed("Receiving Inspection Setup");
 accessControl.verifyCheckboxDefaultValueisFalse("Receiving Inspection Setup","Allow user to check First Article Inspection Complete");
 
+
 //WR-V-35484-0020.33
 testStepInfo("WR-V-35484-0020.33");
 accessControl.verifyCheckboxDefaultValueisFalse("Receiving Inspection Setup","Allow user to check First Article Inspection Complete");
@@ -185,12 +187,14 @@ accessControl.clickOnButton1("Cancel","receivingInspectionModule");
 clickOnButton("Module Setup");
 accessControl.verifyAccessControlSetupFormisDisplayed("Receiving Inspection Setup");
 accessControl.verifyCheckboxDefaultValueisFalse("Receiving Inspection Setup","Allow user to check First Article Inspection Complete");
+
+testStepInfo("To stablize the application");
 accessControl.clickOnCheckbox("Receiving Inspection Setup","Allow user to check First Article Inspection Complete","false");
 accessControl.clickOnButton1("Ok","receivingInspectionModule");
-
-
+clickOnButton("Module Setup");
+accessControl.verifyAccessControlSetupFormisDisplayed("Receiving Inspection Setup");
+accessControl.verifyCheckboxDefaultValueisTrue("Receiving Inspection Setup","Allow user to check First Article Inspection Complete");
 accessControl.clickOnButton1("Ok","receivingInspectionModule");
-
 if(accessControl.testFailure||accessControl_MenuItemAccess.testFailure) {
 this.testFailure = true;
 }

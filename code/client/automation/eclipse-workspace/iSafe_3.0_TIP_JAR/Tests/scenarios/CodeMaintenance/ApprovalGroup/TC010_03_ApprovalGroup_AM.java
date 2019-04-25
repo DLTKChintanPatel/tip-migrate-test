@@ -163,6 +163,7 @@ public class TC010_03_ApprovalGroup_AM extends ApplicationKeywords{
 		//accessControl.verifyModalWindowIsDisplayed();
 		administration.verifyEmailIdMayNotHave("Ok","Cancel","amLoginIdRelationWarningModal");
 		clickOnConfigurationButton("Cancel","tab_secGrpToNcType");
+		waitTime(2);
 		/*accessControl.verifyModalWindowText("Login ID "+loginIDMissingEmail+" does not have a corresponding email address in Login ID Setup. This user will not receive email notifications until this is corrected.");
 		clickOnButton("Ok");*/
 		//Not sure if we need below line of code for this test or not...

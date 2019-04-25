@@ -38,6 +38,8 @@ public class TC012_04_BusinessSetup extends ApplicationKeywords{
 		String licenseExpirationDate = retrieve("LicenseExpirationDate");
 		String shopFloorLicense = retrieve("ShopFloorLicense");
 		String sqmLicenseSuppliers = retrieve("SQMLicenseSuppliers");
+		String fileName=retrieve("fileName");
+		String fileName1=retrieve("fileName1");
 
 		clickOnSideTab("Access Control");
 		clickOnAccessControlTab("Login ID");	
@@ -90,6 +92,17 @@ public class TC012_04_BusinessSetup extends ApplicationKeywords{
 		setup.uploadtextFileInsteadofImage();
 		setup.verifyWarningPopupMayDisplayed("modal-content","warningMess");
 		administration.clickOnpopupOkButton("Ok", "warningMess");
+		
+		testStepInfo("WR-V-35484-0490.12");
+		clickOnButton("Get Image");
+		setup.uploadImage(fileName);
+		setup.verifySelectedFileDispalyed(fileName);
+		
+		testStepInfo("WR-V-35484-0490.14");
+		clickOnButton("Get Image");
+		setup.overWriteImage(fileName1);
+		setup.verifySelectedFileDispalyed(fileName1);
+		clickOnButton("Remove Image");
 		
 		//WR-V-35484-0490.15  william may say to put this case on hold because it's functionality is different that what we are refer in spreadsheet. updated on 21/12/2018 
 		//testStepInfo("WR-V-35484-0490.15 william may say to put this case on hold because it's functionality is different that what we are refer in spreadsheet. updated on 21/12/2018");

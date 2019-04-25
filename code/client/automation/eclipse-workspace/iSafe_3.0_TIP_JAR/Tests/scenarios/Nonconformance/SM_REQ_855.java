@@ -52,7 +52,7 @@ public class SM_REQ_855 extends ApplicationKeywords {
 		
 		String expectedResult=retrieve("expectedResult");
 		clickOnSideTab("Access Control");
-		clickOnAccessControlTab("LogIn Id");
+		clickOnAccessControlTab("Login ID");
 		accessControl.enterQueryDetails(loginIdFieldName, loginId);
 		clickOnButton("Ok");
 		clickOnSideTab("Nonconformance");
@@ -60,21 +60,23 @@ public class SM_REQ_855 extends ApplicationKeywords {
 		clickOnConfigurationButton("New", "ncPageContainer");
 		//nonConformance.addButton();
 		
-		accessControl.clickOnExistingGridColumn("NC Type", "JW","ncTypeListGridContainer");
+		accessControl.clickOnExistingGridColumn("NC Type", "RI","ncTypeListGridContainer");
 		//clickOnButton("Ok");
 		nonConformance.clickOnButton("Ok");
-		nonConformance.enterText(txt_Supplier, txt_SuppValue);
+		//nonConformance.enterText(txt_Supplier, txt_SuppValue);
 		nonConformance.enterText(txt_Lot, txt_LotValue);
 		nonConformance.enterText(txt_Nonconform, txt_NonconformValue);
+
+		
 		clickOnConfigurationButton("Save","ncPageContainer");
 		waitTime(5);
 		nonConformance.clickOnSaveButton("Save");
 		waitTime(5);
-		nonConformance.clickOnDropDown("DEF2 - ");
+		nonConformance.clickOnDropDown("DEFECT - Demonstration Defect");
 		//nonConformance.enterText(txt_Quantity, txt_QuantityValue);
 		clickOnConfigurationButton("Save","ncPageContainer");
 		clickOnTab("List");
-		nonConformance.verifyDataAddedInGrid("Supplier", expectedResult,"ncListGridContainer");
+		nonConformance.verifyDataAddedInNCGrid("NC Number","ncListGridContainer");
 
 		
 		if (accessControl.testFailure || setup.testFailure|| nonConformance.testFailure ) {

@@ -48,12 +48,7 @@ public class TC008_15_MD extends ApplicationKeywords{
 			this.testFailure = true;
 		}
 
-
-
 	}
-
-
-
 
 	public void login() {
 

@@ -356,7 +356,19 @@ public class ApplicationKeywords extends APIKeywords {
 		}
 
 	}
+	public void clickOnButtonI1(String buttonName) {
+		try {
+			String buttonXpath = "" + buttonName + " Button#xpath=//button[normalize-space(text())='" + buttonName + "']";
+			if (isElementDisplayed(buttonXpath)) {
+				clickOnSpecialElement(buttonXpath);
+			} else {
+				testStepFailed("[" + buttonName + "] button is not available");
+			}
+		} catch (Exception e) {
+			testStepFailed("Click on button [" + buttonName + "]");
+		}
 
+	}
 	public void clickOnRadioButton(String buttonName) {
 		try {
 			String buttonXpath = "" + buttonName + " RadioButton#xpath=//label[contains(text(),'" + buttonName + "')]//input[@type='radio']";
@@ -443,7 +455,7 @@ public class ApplicationKeywords extends APIKeywords {
 		boolean flag = true;
 		try {
 			String lnk_sideTab = "Side tab#xpath=//span[normalize-space()='"+tabName+"']";
-			String module_drpdwn = "module dropdown#xpath=//div[@id='headingTwo']//span[text()='Modules']";
+			String module_drpdwn = "module dropdown#xpath=//div[@id='headingTwo']//span[text()='Modules\u00a0'] | //div[@id='headingTwo']//span[text()='Modules']";
 			if(isElementDisplayed(lnk_sideTab)) {
 				testStepInfo("Old Side Panel UI");
 				flag = false;

@@ -804,23 +804,24 @@ public class TestCases {
 		TestEnd();
 	}
 	
-	
 	@Test(alwaysRun = true)
 	public void TC003_04_LoginID(Method method) {
 
 		TestStart(method.getName());
-		TC003_04_LoginID logins = new TC003_04_LoginID(obj);
-		logins.login();
-		for (int i = 0; i < logins.iterationCount.size(); i++) {
-			logins.dataRowNo = Integer.parseInt(logins.iterationCount.get(i).toString());
-			logins.testStepInfo(
+		TC003_04_LoginID loginID = new TC003_04_LoginID(obj);
+		loginID.login();
+		for (int i = 0; i < loginID.iterationCount.size(); i++) {
+			
+			loginID.dataRowNo = Integer.parseInt(loginID.iterationCount.get(i).toString());
+			loginID.testStepInfo(
 					"################################DataSet: " + (i + 1) + "################################");
-			logins.logins();
+			loginID.loginID();
 		}
-		obj.testFailure = logins.testFailure;
-		logins.logout();
+		obj.testFailure = loginID.testFailure;
+		loginID.logout();
 		TestEnd();
 	}
+	
 	
 	@Test(alwaysRun = true)
 	public void TC003_05(Method method) {

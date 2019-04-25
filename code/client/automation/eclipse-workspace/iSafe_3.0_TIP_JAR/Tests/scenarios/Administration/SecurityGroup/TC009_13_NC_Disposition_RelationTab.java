@@ -115,6 +115,25 @@ public class TC009_13_NC_Disposition_RelationTab extends ApplicationKeywords{
 		clickOnConfigurationButton("Delete","tab_secGrpToDispCd");
 		administration.clickonDeletePopupButton("Delete Record","Yes");
 
+		
+		//WR-V-35484-210.15
+		testStepInfo("WR-V-35484-210.15");
+		String value = administration.verifyInactiveDispositionCode("Disposition Code");
+		clickOnSideTab("Access Control");
+		clickOnAccessControlTab("Security Group");	
+		clickOnButton("Ok");
+		waitTime(5);
+		clickOnTab("NC Disposition Relation");
+		clickOnConfigurationButton("New","tab_secGrpToDispCd");
+		administration.clickonFindFormIcon("Disposition Code");
+		clickOnConfigurationButton("Query","dispositionCodeQuery");
+		administration.verifyFindFormDataNotPresent1(value);
+		clickOnConfigurationButton( "Cancel","findDispositionCodeQueryResult");
+		clickOnConfigurationButton("Cancel","tab_secGrpToDispCd");
+
+		testStepInfo("WR-V-35484-210.16");
+		accessControl.verifyCheckboxDefaultingtoFalse1("Force Disposition Code restriction by Security Group");
+		
 		//WR-V-35484-210.12
 		testStepInfo("WR-V-35484-210.12");
 		administration.validateDropdownDefaultValue("D");
@@ -137,21 +156,6 @@ public class TC009_13_NC_Disposition_RelationTab extends ApplicationKeywords{
 		administration.validateDropdownDefaultValue("A");
 		administration.selectTypeAccessDropdownValue("D");
 		administration.validateDropdownDefaultValue("D");
-
-		//WR-V-35484-210.15
-		
-		String value = administration.verifyInactiveDispositionCode("Disposition Code");
-		clickOnSideTab("Access Control");
-		clickOnAccessControlTab("Security Group");	
-		clickOnButton("Ok");
-		waitTime(5);
-		clickOnTab("NC Disposition Relation");
-		clickOnConfigurationButton("New","tab_secGrpToDispCd");
-		administration.clickonFindFormIcon("Disposition Code");
-		clickOnConfigurationButton("Query","dispositionCodeQuery");
-		administration.verifyFindFormDataNotPresent1(value);
-		clickOnConfigurationButton( "Cancel","findDispositionCodeQueryResult");
-		clickOnConfigurationButton("Cancel","tab_secGrpToDispCd");
 
 
 

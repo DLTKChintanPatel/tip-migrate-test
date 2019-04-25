@@ -21,7 +21,11 @@ public class TC002_03 extends ApplicationKeywords {
 
 			//String input = retrieve("InputData");
 
-			
+			//WR-V-35484-0002.21
+			testStepInfo("WR-V-35484-0002.21");
+			accessControl.QueryinLoginIdPage("Personnel Id");
+			accessControl.clickQueryInFindPage("findPersonnelQuery","Query");
+			accessControl.clickonDepartmentQueryCancel();	
 			
 			//WR-V-35484-0002.22
 			testStepInfo("WR-V-35484-0002.22");

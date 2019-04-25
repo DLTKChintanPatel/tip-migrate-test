@@ -24,6 +24,7 @@ public class TC010_05_ApprovalGroup_CH extends ApplicationKeywords{
 
 	public void approvalGroup_CH()
 	{
+		try {
 		obj.driver = driver;
 		accessControl = new AccessControl(obj);
 		administration = new Administration(obj);
@@ -90,7 +91,8 @@ public class TC010_05_ApprovalGroup_CH extends ApplicationKeywords{
 		//WR-V-35484-0350.04
 		testStepInfo("WR-V-35484-0350.04");
 		administration.clickOnelipseIcon("Login ID", "right");
-		administration.verifyDataMayPresentinElipse("Login ID",loginIdwithMailID);	
+		administration.verifyDataMayPresentinElipse("Login ID",loginIdwithMailID);
+		waitTime(2);
 		administration.clickonElipseOkButton("OK");
 
 		//WR-V-35484-0350.07
@@ -105,22 +107,32 @@ public class TC010_05_ApprovalGroup_CH extends ApplicationKeywords{
 		//WR-V-35484-0350.05
 		testStepInfo("WR-V-35484-0350.05");
 		administration.verifyGridContainingCheckboxDefaultValue("Primary CH Email Recipient", "true");	
+		clickOnConfigurationButton("New","tab_secGrpToNcType");
+		administration.verifyGridContainingNewCheckboxDefaultValue("Primary CH Email Recipient", "false");
+		clickOnConfigurationButton("Cancel","tab_secGrpToNcType");
 		//WR-V-35484-0350.13
 		testStepInfo("WR-V-35484-0350.13");
+		administration.clickOnExistingRow("Revised By", loginId, "tab_secGrpToNcType");
 		administration.verifyUserMaytoChangeGridCheckboxValue("Primary CH Email Recipient");
 		//WR-V-35484-0350.14
 		testStepInfo("WR-V-35484-0350.14");
 		administration.verifyUserMaytoChangeGridCheckboxValue("Primary CH Email Recipient");
+		clickOnConfigurationButton("Save","tab_secGrpToNcType");
 
 		//WR-V-35484-0350.06
 		testStepInfo("WR-V-35484-0350.06");
 		administration.verifyGridContainingCheckboxDefaultValue("Use for CH Escalation", "true");
+		clickOnConfigurationButton("New","tab_secGrpToNcType");
+		administration.verifyGridContainingNewCheckboxDefaultValue("Use for CH Escalation", "false");
+		clickOnConfigurationButton("Cancel","tab_secGrpToNcType");
 		//WR-V-35484-0350.15
 		testStepInfo("WR-V-35484-0350.15");
+		administration.clickOnExistingRow("Revised By", loginId, "tab_secGrpToNcType");
 		administration.verifyUserMaytoChangeGridCheckboxValue("Use for CH Escalation");
 		//WR-V-35484-0350.17
 		testStepInfo("WR-V-35484-0350.17");
 		administration.verifyUserMaytoChangeGridCheckboxValue("Use for CH Escalation");
+		clickOnConfigurationButton("Save","tab_secGrpToNcType");
 
 
 		//WR-V-35484-0350.11
@@ -137,12 +149,12 @@ public class TC010_05_ApprovalGroup_CH extends ApplicationKeywords{
 		testStepInfo("WR-V-35484-0350.16");
 		clickOnConfigurationButton("New","tab_secGrpToNcType");
 		administration.clickonRightScopeIcon("Login ID");
-		accessControl.enterQueryDetailsofProjectAccess("Login ID", loginId3);
+		accessControl.enterQueryDetailsofProjectAccess("Login ID", loginId);
 		clickOnButton("Query");
-		administration.clickOnApprovalGroupExistingRow("Login Id", loginId3, "loginIdQuery");
+		administration.clickOnApprovalGroupExistingRow("Login Id", loginId, "loginIdQuery");
 		accessControl.clickOnOkButtonForFindProject("loginIdQuery","Ok");
 		clickOnConfigurationButton("Save","tab_secGrpToNcType");
-		administration.verifyGridContainingApprovalCheckboxisDefaultValue(loginId3,"Use for CH Escalation", "false");
+		administration.verifyGridContainingApprovalCheckboxisDefaultValue(loginId,"Use for CH Escalation", "false");
 
 
 		//WR-V-35484-0350.10
@@ -203,10 +215,6 @@ public class TC010_05_ApprovalGroup_CH extends ApplicationKeywords{
 		clickOnConfigurationButton("Save","tab_secGrpToNcType");
 		administration.verifyApprovedGroupGridData("Login ID", "indium,indium1");
 
-
-		//To delete all existing Rows	
-		administration.deleteApprovalGroupExistingGridRow("Login ID","tab_secGrpToNcType", "Delete","Delete Record","Yes");
-		
 		//TODO:WR-V-35484-0350.23
 		testStepInfo("WR-V-35484-0350.23");
 		clickOnConfigurationButton("New","tab_secGrpToNcType");
@@ -218,7 +226,10 @@ public class TC010_05_ApprovalGroup_CH extends ApplicationKeywords{
 		clickOnConfigurationButton("Cancel","tab_secGrpToNcType");
 
 		//Out of Scope WR-V-35484-0350.18
+	} finally {
+		administration.deleteApprovalGroupExistingGridRow("Login ID","tab_secGrpToNcType", "Delete","Delete Record","Yes");
 
+	}
 
 
 		if(accessControl.testFailure || administration.testFailure || setup.testFailure) {

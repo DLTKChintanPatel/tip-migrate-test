@@ -68,10 +68,10 @@ clickOnConfigurationButton("New","reporting");
 accessControl.enterQueryDetailsofProjectAccess(projectFieldName,projectFieldValue);
 //accessControl.enterQueryDetailsofProjectAccess(contractFieldName,contactFieldValue);
 clickOnButton("Query");
-waitTime(5);
+waitTime(2);
 adminstration.clickOnExistingRow("Project", projectFieldValue, "projectQuery");
 accessControl.clickOnOkButtonForFindProject("findProjectQueryResult","Ok");
-waitTime(5);
+waitTime(2);
 clickOnConfigurationButton("Save","pageContent");
 
 //WR-V-35484-0007.10
@@ -88,7 +88,7 @@ accessControl.validateColumnDetails(priorityFieldName, priorityFieldValue);
 
 //WR-V-35484-0007.13
 testStepInfo("WR-V-35484-0007.13");
-accessControl.verifyLoginDetailsforRevisebByField(loginId, "Revised By", loginId);
+accessControl.verifyLoginDetailsforRevisebByField(loginId, "Revised By", "indium");
 
 //WR-V-35484-0007.14
 testStepInfo("WR-V-35484-0007.14");

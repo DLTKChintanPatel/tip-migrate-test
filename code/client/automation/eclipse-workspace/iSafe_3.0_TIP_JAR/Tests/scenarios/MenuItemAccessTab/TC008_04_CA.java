@@ -53,11 +53,6 @@ public class TC008_04_CA extends ApplicationKeywords{
 		testStepInfo("WR-V-35484-0013.02");
 		accessControl.verifyDefaultDropdownOption("N");
 		accessControl.validateColumnDetailsMenuItemAccess();
-		
-		//WR-V-35484-0013.04 Base Script Developed We want to insert Model Name not yet Tested. Developed on 9/1/2019
-		testStepInfo("WR-V-35484-0013.04");
-		clickOnButton("Module Setup");
-		accessControl_MenuItemAccess.verifyMenuItemAccessTabPopupGroupName("General CA Setup");
 
 		//WR-V-35484-0013.05 Base Script Developed We want to insert Model Name not yet Tested. Developed on 9/1/2019
 		testStepInfo("WR-V-35484-0013.05");
@@ -153,15 +148,15 @@ public class TC008_04_CA extends ApplicationKeywords{
 		
 		//WR-V-35484-0013.28 Base Script Developed We want to insert Model Name not yet Tested. Developed on 10/1/2019
 		testStepInfo("WR-V-35484-0013.28");
-		accessControl_MenuItemAccess.verifyCheckboxDefaultValueisFalse("Corrective Action Setup","Allow Selection of Cc.. Email Login ID when Reassigning a Document");
+		accessControl_MenuItemAccess.verifyCheckboxDefaultValueisFalse("Corrective Action Setup","Allow Selection of Cc... Email Login ID When Reassigning a Document");
 		
 		//WR-V-35484-0013.29 Base Script Developed We want to insert Model Name not yet Tested. Developed on 10/1/2019
 		testStepInfo("WR-V-35484-0013.29");
-		accessControl_MenuItemAccess.verifyCheckboxDefaultValueisFalse("Corrective Action Setup","Allow Process Report to be Printed/ Previewed");
+		accessControl_MenuItemAccess.verifyCheckboxDefaultValueisFalse("Corrective Action Setup","Allow Process Report to be Printed/Previewed");
 		
 		//WR-V-35484-0013.30 Base Script Developed We want to insert Model Name not yet Tested. Developed on 10/1/2019
 		testStepInfo("WR-V-35484-0013.30");
-		accessControl_MenuItemAccess.verifyCheckboxDefaultValueisFalse("Corrective Action Setup","Allow Process Data Grid to be Exported/ Printed");
+		accessControl_MenuItemAccess.verifyCheckboxDefaultValueisFalse("Corrective Action Setup","Allow Process Data Grid to be Exported / Printed");
 				
 		//WR-V-35484-0013.31 Base Script Developed We want to insert Model Name not yet Tested. Developed on 10/1/2019
 		testStepInfo("WR-V-35484-0013.31");
@@ -225,15 +220,15 @@ public class TC008_04_CA extends ApplicationKeywords{
 
 		// access control WR-V-35484-0013.03 12/03/2019
 		testStepInfo("WR-V-35484-0013.03");
-		clickOnButton("Module Setup");
-		accessControl.verifyPage(pageTitle);
+		//clickOnButton("Module Setup");
+		accessControl.verifyPage("Corrective Action Setup");
 		accessControl.okAndCancelButton(id, action);
 		
 
 		// access control WR-V-35484-0013.04 12/03/2019
 		testStepInfo("WR-V-35484-0013.04");
 		clickOnButton("Module Setup");
-		accessControl.verifyPage(pageTitle);
+		accessControl.verifyPage("Corrective Action Setup");
 		accessControl.innerText(titilevalues);
 		accessControl.okAndCancelButton(id, action);
 		
@@ -241,23 +236,32 @@ public class TC008_04_CA extends ApplicationKeywords{
 
 		testStepInfo("WR-V-35484-0013.46");
 		clickOnButton("Module Setup");
-		accessControl.verifyPage(pageTitle);
-		accessControl.moduleSetUpSingleCheckBoxUnCheck(contents, action, id);
+		accessControl.verifyCheckboxDefaultValueisTrue("Corrective Action Setup","Maintain Module Specific Message of the Day");
+		accessControl.clickOnCheckbox("Corrective Action Setup","Maintain Module Specific Message of the Day","true");
+		accessControl.clickOnButton1("Ok","correctiveActionModule");
 		clickOnButton("Module Setup");
-		accessControl.verifymoduleSetUpSingleCheckBoxUnChecked(contents,action);
-		accessControl.moduleSetUpSingleCheckBox(contents, action,id);
+		accessControl.verifyAccessControlSetupFormisDisplayed("Corrective Action Setup");
+		accessControl.verifyCheckboxDefaultValueisFalse("Corrective Action Setup","Maintain Module Specific Message of the Day");
+
 		
 		// access control WR-V-35484-0013.47 12/03/2019
 		testStepInfo("WR-V-35484-0013.47");
+		accessControl.verifyCheckboxDefaultValueisFalse("Corrective Action Setup","Maintain Module Specific Message of the Day");
+		accessControl.clickOnCheckbox("Corrective Action Setup","Maintain Module Specific Message of the Day","false");
+		accessControl.clickOnButton1("Cancel","correctiveActionModule");
 		clickOnButton("Module Setup");
-		accessControl.verifyPage(pageTitle);
-		accessControl.moduleSetUpSingleCheckBoxUnCheck(contents, action1,id);
-		clickOnButton("Module Setup");
-		accessControl.moduleSetUpSingleCheckBox(contents, action,id);	
-		
-		accessControl.okAndCancelButton(id, action);
+		accessControl.verifyAccessControlSetupFormisDisplayed("Corrective Action Setup");
+		accessControl.verifyCheckboxDefaultValueisFalse("Corrective Action Setup","Maintain Module Specific Message of the Day");
 
-		if(accessControl.testFailure || login_logout.testFailure) {
+		testStepInfo("To stablize the application");
+		accessControl.clickOnCheckbox("Corrective Action Setup","Maintain Module Specific Message of the Day","false");
+		accessControl.clickOnButton1("Ok","correctiveActionModule");
+		clickOnButton("Module Setup");
+		accessControl.verifyAccessControlSetupFormisDisplayed("Corrective Action Setup");
+		accessControl.verifyCheckboxDefaultValueisTrue("Corrective Action Setup","Maintain Module Specific Message of the Day");
+		accessControl.clickOnButton1("Ok","correctiveActionModule");
+
+		if(accessControl.testFailure || login_logout.testFailure || accessControl_MenuItemAccess.testFailure) {
 			this.testFailure = true;
 		}
 		

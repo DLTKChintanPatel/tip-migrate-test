@@ -23,7 +23,6 @@ public class TC012_03_Integration extends ApplicationKeywords{
 
 	}
 
-
 	public void integrationTab()
 	{		obj.driver = driver;
 		accessControl = new AccessControl(obj);

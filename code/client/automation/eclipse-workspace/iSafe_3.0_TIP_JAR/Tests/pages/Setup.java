@@ -767,18 +767,28 @@ public class Setup extends ApplicationKeywords {
 	}
 
 	public void validateInputFieldContains(String type, String fieldName, String fieldValue) {
+
+		try {
+			//int inputFieldValue = Integer.parseInt(fieldValue);
 		// TODO: This method may not correctly pull the text from the actual input field
 		// for Global Product Parameters pages. Need to test.
-		String inputField = "Input field#xpath=//legend[text()='" + type + "']/..//label[text()='" + fieldName + "']";
-		String value = findWebElement(inputField).getText().trim();
+		String inputField = "Input field #xpath=//legend[text()='" + type + "']/..//label[text()='" + fieldName
+		+ "']/parent::div/following-sibling::div/input";
+		String value = findWebElement(inputField).getAttribute("value");
+		
+		//int finalvalue = Integer.parseInt(value);
 
-		if (value == fieldValue) {
-			testStepPassed(fieldName + " correctly contains: " + value + "");
+		if (fieldValue.equals(value)) {
+		testStepPassed(fieldName + " correctly contains: " + value + "");
 		} else {
-			testStepFailed(fieldName + " incorrectly contains: " + value + "");
+		testStepFailed(fieldName + " incorrectly contains: " + value + "");
 		}
 
-	}
+		} catch (Exception e) {
+		testStepFailed(e.getMessage());
+		}
+
+		}
 
 	public void verifyInputFieldType(String fieldName, String type) {
 		try {
@@ -2002,5 +2012,311 @@ public class Setup extends ApplicationKeywords {
 		} catch (Exception e) {
 			testStepFailed(e.getMessage());
 		}	}
+	public void uploadImage(String fileName) {
 
+		try {
+			String configButton = " Configuration button#xpath=//fieldset[@class='scheduler-border']//button[@id='attachment-management']";
+			String currentDirectory = System.getProperty("user.dir");
+			Process p = Runtime.getRuntime().exec("" + currentDirectory + "\\AutoIt\\imageupload.exe" + " " + currentDirectory + "\\ToUpload\\"+fileName+"");
+			p.waitFor();
+			waitTime(5);
+			clickOn(configButton);
+		} catch (Exception e) {
+			testStepFailed("Upload file functionality failed");
+			e.printStackTrace();
+		}
+
+	}
+	public void overWriteImage(String fileName) {
+
+		try {
+			
+			String configButton = " Configuration button#xpath=//fieldset[@class='scheduler-border']//button[@id='attachment-management']";
+			String currentDirectory = System.getProperty("user.dir");
+			Process p = Runtime.getRuntime().exec("" + currentDirectory + "\\AutoIt\\imageupload1.exe" + " " + currentDirectory + "\\ToUpload\\"+fileName+"");
+			p.waitFor();
+			clickOn(configButton);
+		} catch (Exception e) {
+			testStepFailed("Upload file functionality failed");
+			e.printStackTrace();
+		}
+
+	}
+	public void verifySelectedFileDispalyed(String fileName) {
+		try {
+
+			String fileSource = "" + fileName + " file#xpath=//label[text()='Image File Name']/following-sibling::span[normalize-space()='"+ fileName + "']";
+					
+			if (isElementPresent(fileSource)) {
+				testStepPassed(" Graphic Image group displays the selected filename " +fileName + " of the image selected from the 'Load Image' button successfully");
+			} else {
+				testStepFailed(" "+fileName+ "The selected image file is not displayed in the Graphic Image group");
+
+			}
+
+		} catch (Exception e) {
+			testStepFailed("file insertion failed");
+			e.printStackTrace();
+		}
+
+	}
+	
+	public void checkBoxSelection(String title) {
+		try {
+			String checkbox ="Checking whether it is default to false #xpath=//label[@title='"+title+"']/../following-sibling::div/input[contains(@class,'ng-empty')]";
+			if (!isCheckBoxSelected(checkbox)) {
+				
+				clickOn(checkbox);
+				
+			} else {
+				
+				testStepInfo("Checkbox is already selected");
+
+			}
+		
+		} catch (Exception e) {
+			testStepFailed(e.getMessage());
+		}
+	}
+	
+	public void saveButton(String title) {
+		try {
+			
+			String save="saving the changes #xpath=//button[@title='"+title+"']";
+			clickOn(save);
+		} catch (Exception e) {
+			testStepFailed(e.getMessage());
+		}
+	}
+	
+	public void actions(String actions) {
+		
+		try {
+			
+			String action="Selecting the required action #xpath=//button[@title='"+actions+"']";
+			clickOn(action);
+			
+		} catch (Exception e) {
+			testStepFailed(e.getMessage());
+		}
+	}
+
+	public void unCheckBoxSelection(String title) {
+		try {
+			String checkbox ="Checking whether it is default to false #xpath=//label[@title='"+title+"']/../following-sibling::div/input[contains(@class,'ng-not-empty')]";
+			if (isCheckBoxSelected(checkbox)) {
+				
+				clickOn(checkbox);
+				
+			} else {
+				
+				testStepInfo("Checkbox is already selected");
+
+			}
+		
+		} catch (Exception e) {
+			testStepFailed(e.getMessage());
+		}
+	}
+	
+	public void getNumber() {
+		try {
+			
+			WebElement number=driver.findElement(By.xpath("//label[@title='Force Password Change Every(days)']/../following-sibling::div/input")); 
+			String test =number.getAttribute("value");
+			int number1= Integer.parseInt(test);
+			if (number1==0 ) {
+				
+				testStepInfo("the value is 0");
+				testStepPassed("Number is default to 0");
+				
+			} else {
+
+				testStepFailed("Number is not default to 0");
+			}
+			
+	
+			
+			
+		} catch (Exception e) {
+			testStepInfo(e.getMessage());
+		}
+	}
+
+	public void verifyInputFieldEnabledI2(String fieldName) {
+		try {
+			String fieldPath = "Label input #xpath=//label[normalize-space(text())='Minimum Password Length (3 - 24)']/parent::div/following-sibling::div/select";
+		//	String fieldDisabled = findWebElement(fieldPath).getAttribute("disabled");
+			
+
+			if (isElementPresent(fieldPath)) {
+				testStepPassed(fieldName + " field is enabled.");
+
+			} else {
+
+				testStepFailed(fieldName + " field is disabled.");
+
+			}
+		} catch (Exception e) {
+			testStepFailed(e.getMessage());
+		}
+	}
+	
+	public void passwordRequirement() {
+		String row1 = null;
+	
+		try {
+			List<String> fieldList1 = new ArrayList<String>();
+			List<String> fieldList2 = new ArrayList<String>();
+			List<WebElement> approvalList=driver.findElements(By.xpath("//label[@title='Minimum Password Length (3 - 24)']/../following-sibling::div/select/option"));
+			int counts= approvalList.size();
+			System.out.println(counts);
+			int index ;
+			
+			for (index=1;index<=counts; index++) {
+				String dropDown = "Drop down #xpath=//label[@title='Minimum Password Length (3 - 24)']/../following-sibling::div/select/option["+index+"]";
+		
+				row1 = findWebElement(dropDown).getText().trim();
+				if (row1.equals("")) {
+					row1 = findWebElement(dropDown).getText().trim();
+					fieldList1.add(row1);
+					
+				} else {
+					fieldList1.add(row1);
+					
+					
+
+
+				}
+			
+				System.out.println(fieldList1);
+				
+			}
+			
+			if (!fieldList1.contains("[1]") && !fieldList1.contains("[2]") && !fieldList1.contains("[25]") ) {
+				
+				System.out.println("The password field does not contain the value");
+				
+			} else {
+				
+				System.out.println("The password field validation is having the following field value");
+
+			}
+			
+			for (index=1;index<=counts; index++) {
+				String dropDown = "Drop down #xpath=//label[@title='Minimum Password Length (3 - 24)']/../following-sibling::div/select/option["+index+"]";
+		
+				row1 = findWebElement(dropDown).getText().trim();
+				if (row1.equals("")) {
+					row1 = findWebElement(dropDown).getText().trim();
+					fieldList2.add(row1);
+					
+
+				} else {
+					fieldList2.add(row1);
+					
+					
+
+
+				}
+				System.out.println(fieldList2);
+				
+			}
+			
+			if (fieldList1.equals(fieldList2)) {
+				testStepPassed("all the required password validation are there");
+				
+			} else {
+
+				testStepFailed("Some of the validation are missing in the password required");
+			}
+
+
+			
+		} catch (Exception e) {
+			testStepFailed(e.getMessage());
+		}
+	
+		
+}
+	
+	public void verifyInputFieldTypeI1(String fieldName, String value) {
+
+		try {
+			String fieldPath = "Label input #xpath=//label[normalize-space(text())='Minimum Password Length (3 - 24)']/parent::div/following-sibling::div/select";
+			String fieldType = findWebElement(fieldPath).getAttribute("value");
+
+			if (fieldType.contains(value)) {
+				testStepPassed(fieldName + " field is correctly set to type: " + value);
+			} else {
+				testStepFailed(fieldName + " field is incorrectly not set to type: " + value);
+			}
+
+		} catch (Exception e) {
+			testStepFailed(e.getMessage());
+		}
+	}
+
+public void checkBoxFalse(String title) {
+		
+		String checkbox ="Checking whether it is default to false #xpath=//label[@title='"+title+"']/../following-sibling::div/input[contains(@class,'ng-empty')]";
+		if (!isCheckBoxSelected(checkbox)) {
+			
+			testStepPassed("Check box is default to false");
+			
+		} else {
+			
+			testStepFailed("Check box is not default to false");
+
+		}
+	}
+public void validateInputFieldLessthan100(String type, String fieldName, String fieldValue) {
+
+	try {
+
+	// TODO: This method may not correctly pull the text from the actual input field
+	// for Global Product Parameters pages. Need to test.
+	String inputField = "Input field #xpath=//legend[text()='" + type + "']/..//label[text()='" + fieldName
+	+ "']";
+	String value = findWebElement(inputField).getText().trim();
+
+	if (value == fieldValue) {
+	testStepFailed(fieldName + " correctly contains: " + value + "");
+	} else {
+	testStepPassed(fieldName + " incorrectly contains: " + value + "");
+	}
+
+	} catch (Exception e) {
+	testStepFailed(e.getMessage());
+	}
+
+	}
+
+
+public void validateInputFieldContainsNegativeValues(String type, String fieldName, String fieldValue) {
+
+	try {
+		//int inputFieldValue = Integer.parseInt(fieldValue);
+	// TODO: This method may not correctly pull the text from the actual input field
+	// for Global Product Parameters pages. Need to test.
+	String inputField = "Input field #xpath=//legend[text()='" + type + "']/..//label[text()='" + fieldName
+	+ "']/parent::div/following-sibling::div/input";
+	String value = findWebElement(inputField).getAttribute("value");
+	
+	//int finalvalue = Integer.parseInt(value);
+
+	if (!fieldValue.contains("-")) {
+	testStepPassed(fieldName + "shall not accept a value of zero or below");
+	} else {
+	testStepFailed(fieldName + "shall accept a value of zero or below");
+	}
+
+	} catch (Exception e) {
+	testStepFailed(e.getMessage());
+	}
+
+	}
+
+
+	
 }

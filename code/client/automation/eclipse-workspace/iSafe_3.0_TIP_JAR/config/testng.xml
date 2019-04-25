@@ -23,7 +23,7 @@
         <exclude name="TC002_02"/>
         <exclude name="TC003_01"/>
         <exclude name="TC003_03"/>
-        <exclude name="TC003_04_LoginID"/>
+        <include name="TC003_04_LoginID"/>
         <exclude name="TC003_05"/>
         <exclude name="TC004_01"/>
         <exclude name="TC005_01"/>
@@ -76,7 +76,7 @@
         <exclude name="TC012_01_BusinessUnitList"/>
         <exclude name="TC012_02_Activationtab"/>
         <exclude name="TC012_03_Integration"/>
-        <include name="TC012_04_BusinessSetup"/>
+        <exclude name="TC012_04_BusinessSetup"/>
         <exclude name="TC012_05_History"/>
         <exclude name="TC013_01_ActivationTab"/>
         <exclude name="TC013_02_CompanySetupTab"/>
@@ -249,6 +249,7 @@
         <exclude name="SM_REQN_2014"/>
         <exclude name="autoLogin_generation"/>
         <exclude name="TC002_03"/>
+        <exclude name="SM_REQ_855"/>
       </methods>
     </classes>
   </test>

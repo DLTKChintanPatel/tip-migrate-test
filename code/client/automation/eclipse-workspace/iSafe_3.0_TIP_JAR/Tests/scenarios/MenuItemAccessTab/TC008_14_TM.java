@@ -58,12 +58,12 @@ public class TC008_14_TM extends ApplicationKeywords{
 		accessControl.selectDropdownMenuItemAccessValue("TM");
 		clickOnTab("Menu Item Access");
 
-		/*
+		
 		//WR-V-35484-0025.02 Base Script Developed We want to insert Model Name not yet Tested. Developed on 9/1/2019
 		testStepInfo("WR-V-35484-0025.02");
 		accessControl.verifyDefaultDropdownOption("N");
-		accessControl.validateColumnDetailsMenuItemAccess(tabelColumndata);
-		*/
+		accessControl.validateColumnDetailsMenuItemAccess();
+		
 	
 		
 		// Vasanth 12/03/2019

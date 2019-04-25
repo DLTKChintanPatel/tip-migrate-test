@@ -23,6 +23,8 @@ public class TC010_04_ApprovalGroup_CA extends ApplicationKeywords{
 
 	public void approvalGroup_CA()
 	{
+		try {
+			
 		obj.driver = driver;
 		accessControl = new AccessControl(obj);
 		administration = new Administration(obj);
@@ -71,15 +73,19 @@ public class TC010_04_ApprovalGroup_CA extends ApplicationKeywords{
 		//WR-V-35484-0340.13
 		testStepInfo("WR-V-35484-0340.13");
 		administration.clickonRightScopeIcon("Login ID");
-		//WR-V-35484-0340.26 -------------------------------------
-		testStepInfo("WR-V-35484-0340.26");
+
 		administration.verifyFindFormPresent("loginIdQuery");
-		//--------------------------------------------------------
 		accessControl.enterQueryDetailsofProjectAccess("Login ID", loginId);
 		clickOnButton("Query");
 		accessControl.clickOnOkButtonForFindProject("loginIdQuery","Ok");
 		clickOnConfigurationButton("Save","tab_secGrpToNcType");
-
+		
+		//WR-V-35484-0340.26 
+		testStepInfo("WR-V-35484-0340.26");
+		administration.clickOnelipseIcon("Login ID", "right");
+		administration.verifyDataMayPresentinElipse("Login ID",loginId);
+		waitTime(2);
+		administration.clickonElipseOkButton("OK");
 
 		//WR-V-35484-0340.06
 		testStepInfo("WR-V-35484-0340.06");
@@ -96,11 +102,18 @@ public class TC010_04_ApprovalGroup_CA extends ApplicationKeywords{
 		//WR-V-35484-0340.03
 		testStepInfo("WR-V-35484-0340.03");
 		administration.verifyGridContainingCheckboxDefaultValue("Primary CA Email Recipient", "true");
+		clickOnConfigurationButton("New","tab_secGrpToNcType");
+		administration.verifyGridContainingNewCheckboxDefaultValue("Primary CA Email Recipient", "false");
+		clickOnConfigurationButton("Cancel","tab_secGrpToNcType");
 		//WR-V-35484-0340.04
 		testStepInfo("WR-V-35484-0340.04");
 		administration.verifyGridContainingCheckboxDefaultValue("Use for CA Escalation", "true");
+		clickOnConfigurationButton("New","tab_secGrpToNcType");
+		administration.verifyGridContainingNewCheckboxDefaultValue("Use for CA Escalation", "false");
+		clickOnConfigurationButton("Cancel","tab_secGrpToNcType");
 		//WR-V-35484-0340.05
 		testStepInfo("WR-V-35484-0340.05");
+		administration.clickOnExistingRow("Revised By", loginId, "tab_secGrpToNcType");
 		administration.verifyGridContainingCheckboxDefaultValue("Applies To Approvals", "true");
 
 		//WR-V-35484-0340.08
@@ -158,7 +171,7 @@ public class TC010_04_ApprovalGroup_CA extends ApplicationKeywords{
 		administration.clickOnExistingColumn("gridListContainer","Login ID",loginId);
 		clickOnConfigurationButton("Delete","tab_secGrpToNcType");
 		administration.clickonDeletePopupButton("Delete Record","Yes");
-
+		waitTime(2);
 		//To delete all existing Rows	
 		administration.deleteApprovalGroupExistingGridRow("Login ID","tab_secGrpToNcType", "Delete","Delete Record","Yes");
 
@@ -204,17 +217,15 @@ public class TC010_04_ApprovalGroup_CA extends ApplicationKeywords{
 		clickOnButton("Query");
 		administration.clickOnfindFormCheckBox("Select all");
 		administration.clickOnfindFormCheckBox("Select all");
+		waitTime(2);
 		administration.clickOnFindFormelipseIcon("Login Id", "right");
 		administration.enterDatainElipseForm("indium,indium1");
+		waitTime(2);
 		administration.clickOnfindFormCheckBox("Select all");
 		accessControl.clickOnOkButtonForFindProject("loginIdQuery","Ok");
 		clickOnConfigurationButton("Save","tab_secGrpToNcType");
 		administration.verifyApprovedGroupGridData("Login ID", "indium,indium1");
 
-
-		//To delete all existing Rows	
-		administration.deleteApprovalGroupExistingGridRow("Login ID","tab_secGrpToNcType", "Delete","Delete Record","Yes");
-		
 		//WR-V-35484-0340.28
 		testStepInfo("WR-V-35484-0340.28");
 		clickOnConfigurationButton("New","tab_secGrpToNcType");
@@ -230,7 +241,10 @@ public class TC010_04_ApprovalGroup_CA extends ApplicationKeywords{
 		//WR-V-35484-0340.21 - Possibly Out of Scope
 		//WR-V-35484-0340.22 - Possibly Out of Scope
 
+	} finally {
+		administration.deleteApprovalGroupExistingGridRow("Login ID","tab_secGrpToNcType", "Delete","Delete Record","Yes");
 
+	}
 
 
 

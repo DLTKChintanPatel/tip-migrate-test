@@ -47,10 +47,10 @@ public class TC_019_01_CountryCode extends ApplicationKeywords{
 		
 		//WR-IV-AC/NC-0008.01
 		testStepInfo("WR-IV-AC/NC-0008.01");
-		administration.verifyQueryTabByDefault("QUERY", "Country Code");
+		administration.verifyQueryTabByDefault("Query", "Country Code");
 
 		//No requirement for these steps???
-		administration.verifyTabMayPresent("QUERY");
+		administration.verifyTabMayPresent("Query");
 		administration.validateInputFieldDisplayed("Country Code");
 		administration.validateInputFieldDisplayed("Country Name");
 		administration.verifyButtonisDisplayed("OK");
@@ -76,7 +76,7 @@ public class TC_019_01_CountryCode extends ApplicationKeywords{
 		
 		//WR-IV-AC/NC-0008.03 - Continued from above
 		testStepInfo("WR-IV-AC/NC-0007.01");
-		administration.clickOnTabs("QUERY");
+		administration.clickOnTabs("Query");
 		administration.clickOnDivCheckbox("Active");
 		administration.verifyDivCheckboxState("Active","true");
 		
@@ -137,7 +137,7 @@ public class TC_019_01_CountryCode extends ApplicationKeywords{
 		
 		//WR-IV-AC/NC-0008.13 and WR-IV-AC/NC-0008.14 --------------------------------------------------------------------------------
 		testStepInfo("WR-IV-AC/NC-0008.13 and WR-IV-AC/NC-0008.14");	
-		administration.clickOnTabs("QUERY");
+		administration.clickOnTabs("Query");
 			clickOnButton("Clear");
 			clickOnButton("OK");
 			String value1 = administration.getFieldValue("Country Code");
@@ -236,7 +236,7 @@ public class TC_019_01_CountryCode extends ApplicationKeywords{
 		
 		//WR-IV-AC/NC-0008.08
 		testStepInfo("WR-IV-AC/NC-0008.08");
-		administration.clickOnTabs("QUERY");
+		administration.clickOnTabs("Query");
 		administration.enterDatainInputBox("Country Code", nonexistentCountryCode);
 		clickOnButton("OK");
 		administration.verifyTableIsEmpty(countryCodeGridId);

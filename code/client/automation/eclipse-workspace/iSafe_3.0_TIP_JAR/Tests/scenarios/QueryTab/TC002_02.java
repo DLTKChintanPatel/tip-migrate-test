@@ -33,25 +33,25 @@ public class TC002_02 extends ApplicationKeywords {
 			String toDate = retrieve("ToDate");
 			
 			
-			/*//WR-V-35484-0002.25
+			//WR-V-35484-0002.25
 			testStepInfo("WR-V-35484-0002.25");
 			accessControl.verifyDateFieldisDisplayed("Date Last Logged In");			
 			
-			//WR-V-35484-0002.26
-			testStepInfo("WR-V-35484-0002.26");
-			accessControl.enterDateinInputBox("To:", toDate, "vm.domain.loginIdQuery.lastLoggedInDateTo");
-			accessControl.enterDateinInputBox("From:", fromDate, "vm.domain.loginIdQuery.lastLoggedInDateFrom");
+			//WR-V-35484-0002.26 & WR-V-35484-0002.27
+			testStepInfo("WR-V-35484-0002.26 & WR-V-35484-0002.27");
+			accessControl.enterDateinInputBox("To:", toDate, "pageContent");
+			accessControl.enterDateinInputBox("From:", fromDate, "pageContent");
 			clickOnButton("Ok");
 			accessControl.validateQueryDetails("Date Last Logged In", "Date Last Logged In");
-			*/
-		/*//WR-V-35484-0002.31
+			
+		//WR-V-35484-0002.31
 			testStepInfo("WR-V-35484-0002.31");
 			clickOnSideTab("Access Control");
 			clickOnAccessControlTab("Login ID");
 			administration.validateDivCheckboxDisplayed("Active");
 			//administration.verifyDivCheckboxEnabled("Active");
 			administration.verifyDivCheckboxState("Active", "checked");
-			*/
+				
 			//WR-V-35484-0002.32
 			testStepInfo("WR-V-35484-0002.32");
 			clickOnButton("Ok");

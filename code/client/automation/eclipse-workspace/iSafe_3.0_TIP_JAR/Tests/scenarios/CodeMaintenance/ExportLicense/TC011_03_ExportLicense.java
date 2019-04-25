@@ -107,21 +107,21 @@ public class TC011_03_ExportLicense extends ApplicationKeywords{
 		clickOnConfigurationButton("Cancel","pageContent");
 		administration.verifyModifyData("Export License", "Cancel", exportLicense);
 		
-		//WR-V-35484-0420.34
+		/*//WR-V-35484-0420.34
 		testStepInfo("WR-V-35484-0420.34");
 		//clickOnButton("Audit Trail");
 		administration.verifyRevisionNo("Revision","Save","pageContent","Ok","auditTrailExportLicense","Audit Trail","AUTOMATION1");
 				
 		//WR-V-35484-0420.18
 		testStepInfo("WR-V-35484-0420.18");
-		clickOnButton("Audit Trail");
+		administration.clickOnAuditButton("Audit Trail");
 		administration.verifyBeforeStatus("Export License","Save","AUTOMATION", exportLicense,"Ok","auditTrailExportLicense","Audit Trail");
 		administration.enterDatainInputBox("Export License",exportLicense,"reporting");
 		clickOnConfigurationButton("Save","pageContent");
 		
 		//WR-V-35484-0420.17
 		testStepInfo("WR-V-35484-0420.17");
-		clickOnButton("Audit Trail");
+		administration.clickOnAuditButton("Audit Trail");
 		administration.verifyCodeMaintainanceTabMayPresent("Export License","auditTrailExportLicense");
 		//WR-V-35484-0420.19
 		testStepInfo("WR-V-35484-0420.19");
@@ -149,7 +149,7 @@ public class TC011_03_ExportLicense extends ApplicationKeywords{
 		//clickOnButton("Audit Trail");
 		administration.verifyCommentBox("resultInstructionsContainer",comments);
 		
-		/*//WR-V-35484-0420.20//No data avaliable
+		//WR-V-35484-0420.20//No data avaliable
 		testStepInfo("WR-V-35484-0420.20");
 		clickOnTab("Part Number Relation");
 		administration.clickonGridButton("pageContent","Insert Multiple");
@@ -162,7 +162,7 @@ public class TC011_03_ExportLicense extends ApplicationKeywords{
 		clickOnButton("Audit Trail");
 	    administration.clickOnTabs("Part Number Relation");
 		administration.verifyBeforeStatusInPartNumber("Upper Part Number","Save","pageContent", "F50020","Ok","auditTrailExportLicense","Audit Trail");
-		*/
+		
 		//WR-V-35484-0420.24
 		testStepInfo("WR-V-35484-0420.24");
 		clickOnTab("Country Code Relation");
@@ -178,7 +178,7 @@ public class TC011_03_ExportLicense extends ApplicationKeywords{
 		clickOnButton("Audit Trail");
 		administration.verifyBeforeStatusInCountryCode("Country Code","Save","pageContent", "CAN","Ok","auditCountryCodeRelationListGridContainer","Audit Trail");
 		
-		/*//WR-V-35484-0420.27
+		//WR-V-35484-0420.27
 		testStepInfo("WR-V-35484-0420.27");
 		administration.uploadAttachments("Insert File", "Ok", "Yes");
 		administration.verifyFileMayInsert("Automation Test");
@@ -186,7 +186,7 @@ public class TC011_03_ExportLicense extends ApplicationKeywords{
 		//WR-V-35484-0420.28
 		testStepInfo("WR-V-35484-0420.28");
 		administration.deleteAttachment("Remove Attachment", "Ok", "Yes");
-		administration.verifyFileMayDelete("Automation Test");*/
+		administration.verifyFileMayDelete("Automation Test");
 		
 		//WR-V-35484-0420.29
 		testStepInfo("WR-V-35484-0420.29");
@@ -210,7 +210,7 @@ public class TC011_03_ExportLicense extends ApplicationKeywords{
 		clickOnButton("Audit Trail");
 		administration.verifyPopUpWindow(popupHeaderName);
 		administration.clickOnpopupOkButton("Ok","auditTrailExportLicense");
-	
+*/	
 		if(accessControl.testFailure || administration.testFailure) {
 			this.testFailure = true;
 		}

@@ -24,7 +24,7 @@ public class TC008_16_DM extends ApplicationKeywords {
 		String fieldValue = retrieve("FieldValue");
 		String tabelColumndata = retrieve("TabelColumndata");
 		clickOnSideTab("Access Control");
-		clickOnAccessControlTab("LogIn Id");
+		clickOnAccessControlTab("Login ID");
 		accessControl.enterQueryDetails(loginIdFieldName, loginId);
 		clickOnButton("Ok");
 		clickOnSideTab("Access Control");
@@ -113,7 +113,7 @@ public class TC008_16_DM extends ApplicationKeywords {
 		// WR-V-35484-0015.18
 		testStepInfo("WR-V-35484-0015.18");
 		accessControl.verifyCheckboxDefaultValueisFalse("Document Management Setup",
-				"Allow Selection of Cc.. Email Login ID When Reassigning a Document");
+				"Allow Selection of Cc... Email Login ID When Reassigning a Document");
 
 		// WR-V-35484-0015.19
 		testStepInfo("WR-V-35484-0015.19");
@@ -122,7 +122,7 @@ public class TC008_16_DM extends ApplicationKeywords {
 		// WR-V-35484-0015.20
 		testStepInfo("WR-V-35484-0015.20");
 		accessControl.verifyCheckboxDefaultValueisTrue("Document Management Setup",
-				"Allow Process Report to be Printed / Previewed");
+				"Allow Process Report to be Printed/Previewed");
 
 		// WR-V-35484-0015.21
 		testStepInfo("WR-V-35484-0015.21");
@@ -150,19 +150,29 @@ public class TC008_16_DM extends ApplicationKeywords {
 
 		// WR-V-35484-0015.26
 		testStepInfo("WR-V-35484-0015.26");
-		accessControl.moduleSetUpSingleCheckBoxUnCheckDM("Document Management Setup", "Allow Reassign", "Ok");
-		testStepInfo("The action is saved");
+		accessControl.verifyCheckboxDefaultValueisTrue("Document Management Setup", "Allow Documents to be marked Obsolete");
+		accessControl.clickOnCheckbox("Document Management Setup", "Allow Documents to be marked Obsolete","true");
+		accessControl.clickOnButton1("Ok","documentManagementModule");
 		clickOnButton("Module Setup");
-		accessControl.verifyCheckboxUnSelected("Document Management Setup", "Allow Reassign");
-		accessControl.moduleSetUpSingleCheckBoxCheckDM("Document Management Setup", "Allow Reassign", "Ok");
+		accessControl.verifyAccessControlSetupFormisDisplayed("Document Management Setup");
+		accessControl.verifyCheckboxDefaultValueisFalse("Document Management Setup", "Allow Documents to be marked Obsolete");
 
 		// WR-V-35484-0015.27
 		testStepInfo("WR-V-35484-0015.27");
-		accessControl.moduleSetUpSingleCheckBoxUnCheckDM("Document Management Setup", "Allow Reassign", "Cancel");
-		testStepInfo("The action is cancelled");
+		accessControl.verifyCheckboxDefaultValueisFalse("Document Management Setup", "Allow Documents to be marked Obsolete");
+		accessControl.clickOnCheckbox("Document Management Setup", "Allow Documents to be marked Obsolete","false");
+		accessControl.clickOnButton1("Cancel","documentManagementModule");
 		clickOnButton("Module Setup");
-		accessControl.verifyCheckboxSelected("Document Management Setup", "Allow Reassign");
-		accessControl.moduleSetUpSingleCheckBoxCheckDM("Document Management Setup", "Allow Reassign", "Ok");
+		accessControl.verifyAccessControlSetupFormisDisplayed("Document Management Setup");
+		accessControl.verifyCheckboxDefaultValueisFalse("Document Management Setup", "Allow Documents to be marked Obsolete");
+
+		testStepInfo("To stablize the application");
+		accessControl.clickOnCheckbox("Document Management Setup", "Allow Documents to be marked Obsolete","false");
+		accessControl.clickOnButton1("Ok","documentManagementModule");
+		clickOnButton("Module Setup");
+		accessControl.verifyAccessControlSetupFormisDisplayed("Document Management Setup");
+		accessControl.verifyCheckboxDefaultValueisTrue("Document Management Setup", "Allow Documents to be marked Obsolete");
+		accessControl.clickOnButton1("Ok","documentManagementModule");
 
 		if (accessControl.testFailure) {
 			this.testFailure = true;

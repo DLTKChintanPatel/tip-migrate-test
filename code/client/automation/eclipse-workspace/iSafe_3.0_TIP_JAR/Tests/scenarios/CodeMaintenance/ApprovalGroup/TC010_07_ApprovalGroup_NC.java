@@ -202,10 +202,9 @@ public class TC010_07_ApprovalGroup_NC extends ApplicationKeywords{
 		administration.clickOnApprovalGroupExistingRow("Login Id", loginIDMissingEmail, "findLoginIdQueryResult");
 		accessControl.clickOnOkButtonForFindProject("loginIdQuery","Ok");
 		clickOnConfigurationButton("Save","tab_secGrpToNcType");
-		//accessControl.verifyModalWindowIsDisplayed();
+		accessControl.verifyModalWindowIsDisplayed("ncLoginIdRelationWarningModal");
+		//Unsure on module name/code that should be used for below message like "from this module CA". The requirements have it as "<module>", indicating it is a variable the application will fill in.
 		administration.verifyEmailIdMayNotHave("Ok","Cancel","ncLoginIdRelationWarningModal");
-		//accessControl.verifyModalWindowText("Login ID "+loginIDMissingEmail+" Is not configured to receive emails from this module DM. This user will not receive email notifications from DM until this is corrected.");
-		clickOnButton("Ok");
 		clickOnConfigurationButton("Cancel","tab_secGrpToNcType");
 
 		//WR-V-35484-0370.24
