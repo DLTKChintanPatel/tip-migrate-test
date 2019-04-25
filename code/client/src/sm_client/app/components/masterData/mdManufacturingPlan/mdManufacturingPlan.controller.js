@@ -70,6 +70,16 @@ class MdManufacturingPlanController extends masterDataController {
         this.domain.currentSelectedRecordOriginalData = angular.copy(this.domain.currentSelectedRecord);
         this.scope.$broadcast('MANUFACTURING_PLAN_RECORD_CHANGED');
     }
+
+    allowPrev() {
+        let currentRecordIndex = this.domain.manufacturingPlanListGridDataResult.indexOf(this.domain.currentSelectedRecord);
+        return !this.domain.recordEdited && this.domain.manufacturingPlanListGridDataResult.length && currentRecordIndex != -1 && currentRecordIndex;
+    }
+    
+    allowNext() {
+        let currentRecordIndex = this.domain.manufacturingPlanListGridDataResult.indexOf(this.domain.currentSelectedRecord);
+        return !this.domain.recordEdited && this.domain.manufacturingPlanListGridDataResult.length && currentRecordIndex != -1 && currentRecordIndex != this.domain.manufacturingPlanListGridDataResult.length - 1;
+    }
 }
 
 export default MdManufacturingPlanController;

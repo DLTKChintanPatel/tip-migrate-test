@@ -18,7 +18,6 @@ class MdManufacturingPlanListController extends MdManufacturingPlanController {
         this.$state = $state;
         this.fromState = $stateParams.fromState;
         let self = this;
-        this.domain.clear();
         this.gridListContainer = this.enums.MD_MANUFACTURING_PLAN_GRID_LIST_CONTAINER;
         this.gridListGenericName = this.enums.MD_MANUFACTURING_PLAN_GRID_LIST_GENERIC_NAME;
         this.gridListConfig = this.getListGridConfigs(this);
