@@ -1,4 +1,4 @@
-// LINT_TAG 663114E2156F55C7D070B508D6D01F156485AC527B7D64BBC39611F8D39158CB
+// LINT_TAG F0CE4432734579978AC38DF12F8EC52CB12C0FA6A5D13D519A0E55A991A65D3F
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -24,7 +24,6 @@ public class SchedulerConfiguration {
     
     @Qualifier(value = "SpringScheduler")
     @Bean
-    @Qualifier(value = "SpringScheduler")
     public ThreadPoolTaskScheduler threadPoolTaskScheduler(){
         ThreadPoolTaskScheduler threadPoolTaskScheduler = new ThreadPoolTaskScheduler();
         threadPoolTaskScheduler.setPoolSize(10);

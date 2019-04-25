@@ -1,4 +1,4 @@
-// LINT_TAG 7515788028676C8CB3AD57561E48652E0C3A97B3341AE8AF7B86ABBD698D45F
+// LINT_TAG 5ED2CF461A3C9E31F07513E0E8C5C581FB549D765B248FB2FC6C6869DE011E1
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.core.JsonProcessingException;
@@ -62,7 +62,6 @@ public class SchedulerService {
 
     @Qualifier(value = "SpringScheduler")
     @Autowired
-    @Qualifier(value = "SpringScheduler")
     ThreadPoolTaskScheduler taskScheduler;
 
     @Autowired
