@@ -28,6 +28,7 @@ class DataSegmentDetailController extends DataSegmentController {
         this.setUserAccess();
         this.redirectToState = $stateParams.redirectToState;
         let self = this;
+        this.newRecord = true;
         $scope.$on('LANGUAGE_READY', function (event, arg) {
             self.vari = self.dataService.returnLanguage();
             self.segmentTypeList = self.dataSegmentService.getSegmentTypeList(self.vari[0]);

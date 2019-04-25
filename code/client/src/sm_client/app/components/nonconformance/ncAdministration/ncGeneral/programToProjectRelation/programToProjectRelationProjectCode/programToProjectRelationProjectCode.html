@@ -9,7 +9,7 @@
                     ng-click="vm.addProjectCodeRelation()">
                     <i class="glyphicon glyphicon-plus noMargin"></i>
                 </button>
-                <button class="btn" ng-attr-title="{{vm.vari[0].DELETE}}" ng-disabled="((!this.domain.selectedProgram) || vm.relationDataEdited == true  || vm.domain.screenIsViewOnly || vm.disableDeleteButton)"
+                <button class="btn" ng-attr-title="{{vm.vari[0].DELETE}}" ng-disabled="vm.disableDelete()"
                     ng-click="vm.deleteProjectCodeRelation()">
                     <i class="glyphicon glyphicon-minus noMargin"></i>
                 </button>
