@@ -1,4 +1,4 @@
-// LINT_TAG 49D8FF8250E50E58F209211FB8C805C6E525B857E451A54F4406F6A738DB05AF
+// LINT_TAG 9E501A3DA62E45D73DFF1147781846CEF3AEA31ABD573ED91B8B6E642E5EF076
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -1013,15 +1013,16 @@ class ShopFloorExecutionController extends ComponentController {
         self.domain.currentOperationInfo.woOperationStepRecord = selectedRow;
         self.domain.setSfeInstructionData(null);
         self.performValidationForSelectedRow(selectedRow, self).then(hasSkill => {
-            if(hasSkill) {
-                if(this.priorStepOrdersIncomplete()) {
-                    self.sfeViewOnly = true;
-                    self.domain.sfeViewOnly = self.sfeViewOnly;
-                } else {
-                    self.sfeViewOnly = self.hasViewOnlyAccess();
-                    self.domain.sfeViewOnly = self.sfeViewOnly;
-                }
-            }
+            //Per new requirment we need to check for prior operation completion by serial number
+            // if(hasSkill) {
+            //     if(this.priorStepOrdersIncomplete()) {
+            //         self.sfeViewOnly = true;
+            //         self.domain.sfeViewOnly = self.sfeViewOnly;
+            //     } else {
+            //         self.sfeViewOnly = self.hasViewOnlyAccess();
+            //         self.domain.sfeViewOnly = self.sfeViewOnly;
+            //     }
+            // }
             if(changedRecord) {
                 let currentName = self.$state.current.name;
                 if (!currentName.includes('sfelist') &&
@@ -2194,9 +2195,9 @@ class ShopFloorExecutionController extends ComponentController {
     }
 
     completions(completeAll) {
-        if(this.priorStepOrdersIncomplete()) {
-            return;
-        }
+        // if(this.priorStepOrdersIncomplete()) {
+        //     return;
+        // }
         let currentOp = this.domain.currentOperationInfo;
         let params = {
             "workOrder": this.domain.selectedWorkOrderData.workOrder,
