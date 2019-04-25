@@ -1,4 +1,4 @@
-// LINT_TAG 84D3E76083F5D3BCF4B3C40A7C332569DE5DAE49A0A9316F973385AC50B307F3
+// LINT_TAG BB82D01B9812E45344F1D752F4AA0D36E1DA9F4E6DE46B30F2B5986E2BA33F1A
 'use strict';
 import angular from 'angular';
 import 'angular-ui-router';
@@ -28,11 +28,12 @@ import AuditFindForm from '../../../../common/auditFindForm/auditFindForm';
 import ReceiverFindForm from '../../../../common/receiverFindForm/receiverFindForm';
 import PoNumberFindForm from '../../../../common/poNumberFindForm/poNumberFindForm';
 import LinkedNcCreationPrompt from '../../../../common/linkedNcCreationPrompt/linkedNcCreationPrompt';
+import DataSegmentFindForm from '../../../../common/dataSegmentFindForm/dataSegmentFindForm';
 
 let dmParentDocument = angular.module('dmparentdocument', [
     'ui.router','dx','ngSanitize','app.common', 'grid','partnumberfindform', 'adminuidrawer', 'tipqauicomponent', 'customerfindform', 'supplierfindform', 'projectfindform', 'contractfindform', 'programfindform',
      ,FactoryFindForm.name, DepartmentFindForm.name, loginidfindform.name, opendmcategoryFindForm.name, openkeywordFindForm.name, ProductGroupFindForm.name, ProductSubGroupFindForm.name, LocationFindForm.name,
-     AuditFindForm.name, ReceiverFindForm.name, PoNumberFindForm.name, LinkedNcCreationPrompt.name,
+     AuditFindForm.name, ReceiverFindForm.name, PoNumberFindForm.name, DataSegmentFindForm.name, LinkedNcCreationPrompt.name,
 ])
     .config(($stateProvider, $urlRouterProvider)=>{
         $urlRouterProvider.otherwise('/');

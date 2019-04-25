@@ -96,7 +96,11 @@ class CriteriaStatusFormViewController extends CriteriaStatusController {
             businessUnit: this.userData.businessUnit,
             isNew: this.domain.newRecord
         };
-
+        
+        if(typeof params.criteriaStatus.dateModified === 'string') {
+            params.criteriaStatus.dateModified = new Date(params.criteriaStatus.dateModified);   
+        }
+        
         this.criteriaStatusFormViewService.updateSaveCriteriaStatus(params).then(data => {
             if(data.message){
                 let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;

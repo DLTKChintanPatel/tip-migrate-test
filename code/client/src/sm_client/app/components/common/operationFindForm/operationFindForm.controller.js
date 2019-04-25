@@ -1,4 +1,4 @@
-// LINT_TAG C0C36A688FF1CB0EAF6F0F276232CE8407B34C217E9424AB41B871F93A4154D2
+// LINT_TAG A0CDF4FA921F50FBB0D222CA62CB8DAAFE90F34710E4E7B51705B12BFE7059F1
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -13,7 +13,7 @@ var multiSelect = false;
 class OperationFindFormController extends ComponentController {
     constructor ( $stateParams, $state, $q, $scope, dataService ) {
         super( 'OperationFindFormController', dataService, $state, $q, $scope );
-        this.name = 'operationFindForm';
+        // this.name = 'operationFindForm';
         this.dataService = dataService;
         this.scope = $scope;
         this.operationListGridContainer = 'operationListGridContainer';

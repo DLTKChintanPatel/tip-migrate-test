@@ -107,9 +107,9 @@ class ProcessToCommonCriteriaController extends ProcessToCommonRelationControlle
         gridConfig.height = 500;
         gridConfig.bindingOptions = {
             "dataSource":            'vm.results',
-            'editing.allowUpdating': '!vm.screenIsViewOnly',
-            'editing.allowDeleting': '!vm.screenIsViewOnly',
-            'editing.allowAdding':   '!vm.screenIsViewOnly'
+            'editing.allowUpdating': 'vm.gridcanedit',
+            'editing.allowDeleting': 'vm.gridcanedit',
+            'editing.allowAdding':   'vm.gridcanedit'
         };
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {

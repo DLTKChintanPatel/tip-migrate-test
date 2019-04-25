@@ -6,14 +6,14 @@ import $log from 'hlog';
 const AP = new WeakMap();
 class programToProjectRelationDomain{
     constructor(){
-        AP.set( this, {} );
+        this.clear();
+        this.screenIsViewOnly = false;
         this.contractList = {};
     }
     
     
     clear () {
         AP.set( this, {} );
-        
     }
 
     dumpToLog () {

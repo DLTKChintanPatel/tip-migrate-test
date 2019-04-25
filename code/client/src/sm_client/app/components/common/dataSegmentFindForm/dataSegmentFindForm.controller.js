@@ -1,4 +1,4 @@
-// LINT_TAG 247F924D72DAA491863BF1D82EE9FC656A6C60E3475F66316A7918184B3893D4
+// LINT_TAG 5A78951EC5E4F48616EB98EC39AAEE4627FFBF109AF768244D9D63B22B110982
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -44,6 +44,9 @@ class DataSegmentFindFormController {
             businessUnit: self.userData.businessUnit,
             appliesToNC: lookupParams.appliesTo == 'NC' ? "T" : null,
             appliesToCH: lookupParams.appliesTo == 'CH' ? "T" : null,
+            appliesToAM: lookupParams.appliesTo == 'AM' ? "T" : null,
+            appliesToDM: lookupParams.appliesTo == 'DM' ? "T" : null,
+            appliesToGT: lookupParams.appliesTo == 'GT' ? "T" : null,
             appliesToCA: lookupParams.appliesTo == 'CA' ? "T" : null,
             appliesToRI: lookupParams.appliesTo == 'RI' ? "T" : null,
             appliesToOperation: lookupParams.appliesTo == 'OPERATION' ? 'T' : null,
@@ -158,6 +161,33 @@ class DataSegmentFindFormController {
                 caption: lang.APPLIES_TO_CH,
                 calculateCellValue: function (data) {
                     let cellvalue = (data.appliesToCH == 'T' || data.appliesToCH == true)? true: false;
+                    return cellvalue;
+                }
+            },
+            {            
+                alignment: 'center',
+                dataField: 'appliesToAM',
+                caption: lang.APPLIES_TO_AM,
+                calculateCellValue: function (data) {
+                    let cellvalue = (data.appliesToAM == 'T' || data.appliesToAM == true)? true: false;
+                    return cellvalue;
+                }
+            },
+            {            
+                alignment: 'center',
+                dataField: 'appliesToDM',
+                caption: lang.APPLIES_TO_DM,
+                calculateCellValue: function (data) {
+                    let cellvalue = (data.appliesToDM == 'T' || data.appliesToDM == true)? true: false;
+                    return cellvalue;
+                }
+            },
+            {            
+                alignment: 'center',
+                dataField: 'appliesToGT',
+                caption: lang.APPLIES_TO_GT,
+                calculateCellValue: function (data) {
+                    let cellvalue = (data.appliesToGT == 'T' || data.appliesToGT == true)? true: false;
                     return cellvalue;
                 }
             },

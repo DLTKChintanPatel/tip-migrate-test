@@ -1,3 +1,4 @@
+// LINT_TAG B6D64555F4AA0556BA85381E870C643B56F955A21540E41F920C3BBDAEC8A212
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -14,9 +15,10 @@ import TipAdminUIDrawer from '../../common/adminUiDrawer/adminUiDrawer';
 import TipqaUi from '../../common/tipqaUi/tipqaUi';
 import ZoomMemoForm from '../../common/zoomMemoForm/zoomMemoForm';
 import infoDrilldownForm from '../../common/infoDrilldownForm/infoDrilldownForm';
+import DataSegmentFindForm from './../../common/dataSegmentFindForm/dataSegmentFindForm';
 
 let auditResult = angular.module('auditResult', [
-	'ui.router','dx','ngSanitize','app.common','ui.sortable','adminuidrawer','tipqauicomponent', 'zoommemoform', 'infodrilldownform'
+	'ui.router','dx','ngSanitize','app.common','ui.sortable','adminuidrawer', 'datasegmentfindform','tipqauicomponent', 'zoommemoform', 'infodrilldownform'
 ])
     .config(($stateProvider, $urlRouterProvider)=>{
         $urlRouterProvider.otherwise('/');

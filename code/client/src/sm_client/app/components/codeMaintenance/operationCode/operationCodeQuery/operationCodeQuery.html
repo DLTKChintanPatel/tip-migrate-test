@@ -46,8 +46,8 @@
                 <label>{{vm.vari[0].SFE_OP_WITNESS_REQUIRED}}</label>
             </div>
             <div>
-                <select class="form-control" ng-model="vm.reqSfeWitness" ng-disabled="vm.launchExternalType != 'N'">
-                    <option ng-repeat="select in vm.reqSfeWitnessList"value="{{select}}">{{select}}</option>
+                <select class="form-control" ng-model="vm.reqSfeWitness">
+                    <option ng-repeat="select in vm.reqSfeWitnessList" value="{{select}}">{{select}}</option>
                 </select>
             </div>
         </div>

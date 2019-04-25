@@ -1,4 +1,4 @@
-// LINT_TAG 35F8E0B0F3A507613D63D307BEAD3B0036EA639EDF289A7A9429EAB4FFF9C2CE
+// LINT_TAG E25B43777AA298A3E0D2102FB4A7CF92AB5AF24C5DC6E76F34D3615401B4EF6E
 'use strict';
 import $log from 'hlog';
 //import dmProcessController from '../../dmProcess.controller';
@@ -583,6 +583,7 @@ class DmParentDocumentController extends dmEvaluationController {
                     this.domain.saveDataDisable = true;
                     this.dropAutoLink = false;
                     this.domain.makeDmCopy();
+                    this.saveCustomElementsData();
                     if (data.data.message && data.data.message === "AUTO_PROCESS") {
                         this.scope.$emit("PROCESS_DM", "PROCESS_DM");
                     }
@@ -1417,64 +1418,67 @@ class DmParentDocumentController extends dmEvaluationController {
 
     loadUILayout(dmType) {
         //dm does not have type so default to 1 always get the latest config
-        let params = {
-            loginId: this.userData.loginId,
-            screenName: this.name,
-            typeCode: dmType,
-            typeRev: 1,
-            businessUnit: this.userData.businessUnit
-        }
-        super.loadUILayout(params).then(result => {
-            if (result && angular.isString(result.layoutObject)) {
-                this.defaultUiFields();
-                let uiLayoutObj = angular.fromJson(result.layoutObject);
-                if (uiLayoutObj) {
-                    $log.info("Loading custom layout from server");
-                    let allSavedElements = super.createAndLoadLookUpMap([uiLayoutObj.criticalView, uiLayoutObj.projectView, uiLayoutObj.classificationView, uiLayoutObj.linkView, uiLayoutObj.nonconfomView, uiLayoutObj.adminDrawerView]);
-                    let allDefaultElements = super.createAndLoadLookUpMap([this.criticalView, this.projectView, this.classificationView, this.linkView, this.nonconfomView, this.adminDrawerView]);
-                    if (uiLayoutObj.criticalView) {
-                        this.criticalView = this.mergeUiLayout(uiLayoutObj.criticalView, this.criticalView, allSavedElements, allDefaultElements);
-                    }
-                    if (uiLayoutObj.projectView) {
-                        this.projectView = this.mergeUiLayout(uiLayoutObj.projectView, this.projectView, allSavedElements, allDefaultElements);
-                    }
-                    if (uiLayoutObj.classificationView) {
-                        this.classificationView = this.mergeUiLayout(uiLayoutObj.classificationView, this.classificationView, allSavedElements, allDefaultElements);
-                    }
-                    if (uiLayoutObj.linkView) {
-                        this.linkView = this.mergeUiLayout(uiLayoutObj.linkView, this.linkView, allSavedElements, allDefaultElements);
-                    }
-                    if (uiLayoutObj.nonconfomView) {
-                        this.nonconfomView = this.mergeUiLayout(uiLayoutObj.nonconfomView, this.nonconfomView, allSavedElements, allDefaultElements);
-                    }
-                    if (uiLayoutObj.adminDrawerView) {
-                        this.adminDrawerView = this.mergeUiLayout(uiLayoutObj.adminDrawerView, this.adminDrawerView, allSavedElements, allDefaultElements);
+        let loadCustomElementPromise = this.loadCustomElements();
+        Promise.all([loadCustomElementPromise]).then(() => {
+            let params = {
+                loginId: this.userData.loginId,
+                screenName: this.name,
+                typeCode: dmType,
+                typeRev: 1,
+                businessUnit: this.userData.businessUnit
+            }
+            super.loadUILayout(params).then(result => {
+                if (result && angular.isString(result.layoutObject)) {
+                    this.defaultUiFields();
+                    let uiLayoutObj = angular.fromJson(result.layoutObject);
+                    if (uiLayoutObj) {
+                        $log.info("Loading custom layout from server");
+                        let allSavedElements = super.createAndLoadLookUpMap([uiLayoutObj.criticalView, uiLayoutObj.projectView, uiLayoutObj.classificationView, uiLayoutObj.linkView, uiLayoutObj.nonconfomView, uiLayoutObj.adminDrawerView]);
+                        let allDefaultElements = super.createAndLoadLookUpMap([this.criticalView, this.projectView, this.classificationView, this.linkView, this.nonconfomView, this.adminDrawerView]);
+                        if (uiLayoutObj.criticalView) {
+                            this.criticalView = this.mergeUiLayout(uiLayoutObj.criticalView, this.criticalView, allSavedElements, allDefaultElements);
+                        }
+                        if (uiLayoutObj.projectView) {
+                            this.projectView = this.mergeUiLayout(uiLayoutObj.projectView, this.projectView, allSavedElements, allDefaultElements);
+                        }
+                        if (uiLayoutObj.classificationView) {
+                            this.classificationView = this.mergeUiLayout(uiLayoutObj.classificationView, this.classificationView, allSavedElements, allDefaultElements);
+                        }
+                        if (uiLayoutObj.linkView) {
+                            this.linkView = this.mergeUiLayout(uiLayoutObj.linkView, this.linkView, allSavedElements, allDefaultElements);
+                        }
+                        if (uiLayoutObj.nonconfomView) {
+                            this.nonconfomView = this.mergeUiLayout(uiLayoutObj.nonconfomView, this.nonconfomView, allSavedElements, allDefaultElements);
+                        }
+                        if (uiLayoutObj.adminDrawerView) {
+                            this.adminDrawerView = this.mergeUiLayout(uiLayoutObj.adminDrawerView, this.adminDrawerView, allSavedElements, allDefaultElements);
+                        }
                     }
                 }
-            }
-            else {
-                this.defaultUiFields();
-                $log.info("using default UI Layout for screen:" + params.screenName + " type:" + dmType);
-                if (result && result.message) {
-                    $log.warn("Error from server on uiLoad: ", result.message);
+                else {
+                    this.defaultUiFields();
+                    $log.info("using default UI Layout for screen:" + params.screenName + " type:" + dmType);
+                    if (result && result.message) {
+                        $log.warn("Error from server on uiLoad: ", result.message);
+                    }
                 }
-            }
-            if (this.isFromUIConfiguration) {
-                this.uiConfigSetup(); //Only for Type maintenance
-            }
-            let combinedArrayOfAllSection = [this.criticalView, this.projectView, this.classificationView, this.linkView, this.nonconfomView, this.adminDrawerView];
-            this.lookUpUIElementById = super.createAndLoadLookUpMap(combinedArrayOfAllSection);
-            this.assingViewDataSources(this.criticalView, this.projectView, this.classificationView, this.linkView, this.nonconfomView, this.adminDrawerView);
-            this.setAccess();
-            this.enableDisableFields();
-            this.enableLink();
-            this.drawAsterisks();
+                if (this.isFromUIConfiguration) {
+                    this.uiConfigSetup(); //Only for Type maintenance
+                }
+                let combinedArrayOfAllSection = [this.criticalView, this.projectView, this.classificationView, this.linkView, this.nonconfomView, this.adminDrawerView];
+                this.lookUpUIElementById = super.createAndLoadLookUpMap(combinedArrayOfAllSection);
+                this.assingViewDataSources(this.criticalView, this.projectView, this.classificationView, this.linkView, this.nonconfomView, this.adminDrawerView);
+                this.setAccess();
+                this.enableDisableFields();
+                this.enableLink();
+                this.drawAsterisks();
+                this.loadCustomElementsData();
 
-            
-            self = this;
-            setTimeout(function () {
-                self.dataChanged = false;
-            }, 250);
+                self = this;
+                setTimeout(function () {
+                    self.dataChanged = false;
+                }, 250);
+            });
         });
     }
 
@@ -1783,7 +1787,13 @@ class DmParentDocumentController extends dmEvaluationController {
 
     saveConfiguration() {
         let type = this.domain.dmData.dmType.dmTypeCode;
+        this.updateRecordsToElementsRelation();
         this.saveUILayout(type);
+    }
+
+    displayErrorMessage(message) {
+        this.warningMessage = message;
+        angular.element('#warningMess').modal('show');
     }
 
     /** saveUILayout */
