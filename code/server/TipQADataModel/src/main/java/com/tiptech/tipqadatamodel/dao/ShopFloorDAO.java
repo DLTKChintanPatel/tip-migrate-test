@@ -1,4 +1,4 @@
-// LINT_TAG 83347E4452DA74F248054DA50CA84DDB1F0479DC131F9CA7821DEBB2EDBF63A3
+// LINT_TAG A86549E617FF4D600224F2FD2A3AC18F36C14B3652200F04CB129608A8B6474E
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -9,6 +9,7 @@ package com.tiptech.tipqadatamodel.dao;
 import com.tiptech.tipqadatamodel.domain.GWorkOrderOperationSteps;
 import com.tiptech.tipqadatamodel.domain.SfeWitnessTrans;
 import com.tiptech.tipqadatamodel.domain.SnSpecInstructions;
+import com.tiptech.tipqadatamodel.domain.SnSpecInstructionsExt;
 import com.tiptech.tipqadatamodel.domain.SnTransCurr;
 import com.tiptech.tipqadatamodel.domain.SnTransHist;
 import com.tiptech.tipqadatamodel.domain.SnTransSpecInstRel;
@@ -451,6 +452,12 @@ public class ShopFloorDAO extends BaseDAO {
         criteria.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
         List<SnSpecInstructions> snSpecInstructionsList = session.createQuery(criteria).getResultList();
         
+        CriteriaQuery<SnSpecInstructionsExt> criteriaExt = builder.createQuery(SnSpecInstructionsExt.class);
+        Root<SnSpecInstructionsExt> rootExt = criteriaExt.from(SnSpecInstructionsExt.class);
+        List<Predicate> predicatesExt= buildPredicatesForSpecInstQuery(builder, rootExt, request, businessUnits);
+        criteriaExt.select(rootExt).where(builder.and(predicatesExt.toArray(new Predicate[predicatesExt.size()])));
+        List<SnSpecInstructionsExt> snSpecInstructionsExtList = session.createQuery(criteriaExt).getResultList();
+        
         List<SnSpecInstructions> specificInstructions = null;
         if ( request.getIncludeAllRevision() == false ) {
             specificInstructions = new ArrayList<SnSpecInstructions>();
@@ -481,7 +488,31 @@ public class ShopFloorDAO extends BaseDAO {
                 }
             }
         }
-        response.setSpecificInstructionList( specificInstructions );
+        
+        for(SnSpecInstructions item : specificInstructions){
+            for(SnSpecInstructionsExt itemExt: snSpecInstructionsExtList){
+                if(item.getBusinessUnit().equals(itemExt.getBusinessUnit()) && item.getSpecInstSn() == itemExt.getSpecInstSn() && item.getSpecInstRev() == itemExt.getSpecInstRev()){
+                    item.setPlanNumber(itemExt.getPlanNumber());
+                    item.setPlanRevision(itemExt.getPlanRevision());
+                    item.setPlanApprovalStatus(itemExt.getPlanApprovalStatus());
+                    break;
+                }
+            }
+        }
+        
+        if(request.getPlanNumber() != null) {
+            specificInstructions = specificInstructions.stream()
+                    .filter(item -> {
+                        if(item.getPlanNumber() == null){
+                            return false;
+                        } else {
+                            return item.getPlanNumber().equals(request.getPlanNumber());
+                        }
+                    })
+                    .collect(Collectors.toList());
+        }
+        
+        response.setSpecificInstructionList(specificInstructions);
         return response;
     }
 

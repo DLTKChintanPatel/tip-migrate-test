@@ -1,4 +1,4 @@
-// LINT_TAG 5D96C986D7B02A13850E6C897EEF5A6A5680750E77CE56F96F774885E0D9A984
+// LINT_TAG 8C0BDF767F6575694F0331BA1A00E0EDCA8726A698DD1B578085181E6460056
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -24,7 +24,8 @@ public class SFEInstructionDataRequestDTO extends BaseRequestDTO{
     private Long specInstRev;
     private String routeCode;
     private Long routeNumber;
-
+    private Long planNumber;
+    
     public SFEInstructionDataRequestDTO() {
         super();
     }
@@ -150,6 +151,14 @@ public class SFEInstructionDataRequestDTO extends BaseRequestDTO{
         this.routeNumber = routeNumber;
     }
 
+    public Long getPlanNumber() {
+        return planNumber;
+    }
+
+    public void setPlanNumber(Long planNumber) {
+        this.planNumber = planNumber;
+    }
+    
     public boolean validate() throws Exception {
         boolean result;
         if (this.getOperationCode() == null && this.getBusinessUnit() == null && this.getPartNumber() == null && this.getPartRevision() == null && this.getStepOrder() == null && this.getSubStepOrder() == null && this.getWorkOrder() == null) {

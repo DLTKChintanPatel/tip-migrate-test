@@ -1,4 +1,4 @@
-// LINT_TAG B2B574C8D96328323EAEF740A3E30EA0013D81F15B6AAF092C8C46808E8BF940
+// LINT_TAG C0759B6DB1D78D3C359CABF8351E0FB565EF71A047319F117306CD8E9DCAA744
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -17,6 +17,7 @@ import com.tiptech.tipqadatamodel.dao.GSerialAssignDAO;
 import com.tiptech.tipqadatamodel.dao.GSetupDAO;
 import com.tiptech.tipqadatamodel.dao.InspectionDAO;
 import com.tiptech.tipqadatamodel.dao.ItemDAO;
+import com.tiptech.tipqadatamodel.dao.ManufacturingPlanDAO;
 import com.tiptech.tipqadatamodel.dao.NonconformanceListDAO;
 import com.tiptech.tipqadatamodel.dao.OperationDAO;
 import com.tiptech.tipqadatamodel.dao.SFEToolUsageDAO;
@@ -51,6 +52,7 @@ import com.tiptech.tipqadatamodel.domain.SnSetup;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import com.tiptech.tipqadatamodel.dto.QueryOptionsDTO;
 import com.tiptech.tipqadatamodel.domain.SnSpecInstructions;
+import com.tiptech.tipqadatamodel.domain.SnSpecInstructionsExt;
 import com.tiptech.tipqadatamodel.domain.SnTransCurr;
 import com.tiptech.tipqadatamodel.domain.SnTransHist;
 import com.tiptech.tipqadatamodel.domain.SnTransSpecInstRel;
@@ -59,6 +61,7 @@ import com.tiptech.tipqadatamodel.dto.AssignedSerialNumberForWorkOrderDTO;
 import com.tiptech.tipqadatamodel.dto.AttachmentRequestDTO;
 import com.tiptech.tipqadatamodel.dto.FindFormRouteCodeRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GSerialAssignDTO;
+import com.tiptech.tipqadatamodel.dto.ManufacturingPlanDTO;
 import com.tiptech.tipqadatamodel.dto.OpenWOWaitingOperationRoutingRecordAndRouteCodeTemplateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.OpenWOWaitingOperationRoutingRecordResponseDTO;
 import com.tiptech.tipqadatamodel.dto.OpenWOWithWaitingOperationRoutingRecordsUpdateDTO;
@@ -291,6 +294,9 @@ public class ShopFloorService {
     
     @Autowired
     private RoutingCodeService routingCodeService;
+    
+    @Autowired
+    private ManufacturingPlanDAO manufacturingPlanDAO;
 
     public SFEWorkOrderListResponseDTO getWorkOrderList ( QueryRequestDTO req ) throws Throwable {
 
@@ -580,11 +586,19 @@ public class ShopFloorService {
             SnSpecInstructions specificInstructionToSave = request.getSnSpecificInstruction();
             List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(specificInstructionToSave.getBusinessUnit());
             
-            
+            ManufacturingPlanDTO existingManufacturingPlanDto = null;
             if(!isNull(specificInstructionToSave.getSnSpecInstructionsPk()) && specificInstructionToSave.getSnSpecInstructionsPk() != 0) {
                 SFEInstructionDataRequestDTO sfeInstDataRequestDto = new SFEInstructionDataRequestDTO(specificInstructionToSave.getBusinessUnit(), 
                                                                                                       specificInstructionToSave.getSpecInstSn(), 
                                                                                                       specificInstructionToSave.getSpecInstRev());
+                
+                if(!isNull(specificInstructionToSave.getPlanNumber())){
+                    existingManufacturingPlanDto = manufacturingPlanDAO.getLatestManufacturingPlan(specificInstructionToSave.getPlanNumber(), specificInstructionToSave.getBusinessUnit(), businessUnits);
+                }
+                if(isNull(existingManufacturingPlanDto)){
+                    response.setMessage("INVALID_PLAN_NUMBER");
+                    return response; 
+                } 
                 
                 List<SnSpecInstructions> existingInstructions = shopFloorDAO.getSpecificInstructions(sfeInstDataRequestDto, businessUnits, false);
                 if(existingInstructions.size() > 0) {
@@ -673,6 +687,20 @@ public class ShopFloorService {
             specificInstructionToSave.setWhoModified(userInfo.getLoginId());
             shopFloorDAO.saveOrUpdateSpecificInstruction(specificInstructionToSave, true);
             response.setSnSpecificInstruction(specificInstructionToSave);
+            
+            SnSpecInstructionsExt snSpecInstructionsExt = new SnSpecInstructionsExt();
+            snSpecInstructionsExt.setSpecInstSn(specificInstructionToSave.getSpecInstSn());
+            snSpecInstructionsExt.setSpecInstRev(specificInstructionToSave.getSpecInstRev());
+            snSpecInstructionsExt.setBusinessUnit(specificInstructionToSave.getBusinessUnit());
+            snSpecInstructionsExt.setSnSpecInstructionsPk(specificInstructionToSave.getSnSpecInstructionsPk());
+            snSpecInstructionsExt.setPlanNumber(specificInstructionToSave.getPlanNumber());
+            if(!isNull(specificInstructionToSave.getPlanRevision())){
+                snSpecInstructionsExt.setPlanRevision(specificInstructionToSave.getPlanRevision());
+            } else {
+                snSpecInstructionsExt.setPlanRevision(existingManufacturingPlanDto.getPlanRevision());
+            }
+            snSpecInstructionsExt.setPlanApprovalStatus(specificInstructionToSave.getPlanApprovalStatus());
+            shopFloorDAO.saveOrUpdate(snSpecInstructionsExt);
         }
 
         return response;
