@@ -1,4 +1,4 @@
-// LINT_TAG BCDFBAF3861750631375A1B69D8288112ED8BBF202728DE7A1F97125FBC78898
+// LINT_TAG 18947C70CE7C9652F99ACAFB2265B8484879CDE5748BFB6D4188368D1192BDE6
 'use strict';
 import $log from 'hlog';
 import IpTypeParamsController from '../ipTypeParams.controller';
@@ -83,6 +83,13 @@ class IpTypeParamsListController extends IpTypeParamsController {
                     angular.element("#ipTypeParamsListWarningModal").modal("show");
                 }
                 else{
+                    for(let type of data.types) {
+                        if(type.labelSn === 0) {
+                            type.labelSn = '0';
+                        } else if(type.labelSn === 1) {
+                            type.labelSn = '1';
+                        }
+                    }
                     this.domain.ipTypeParamsGridData = data.types;
                     this.ipTypeParamsList = this.domain.ipTypeParamsGridData;
                     this.resetGridSettings();

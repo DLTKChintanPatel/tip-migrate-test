@@ -1,4 +1,4 @@
-// LINT_TAG D684DD3FDCDAFE68C948FEF6058AE04C0ABB3977D786A2ED39A76FAB382D4B82
+// LINT_TAG 802660631900EA481C1E2418498F719ECEDD70A79AABC7B1EF378ACFB8B4E6E9
 'use strict';
 import mdRoutingController from '../mdRouting.controller';
 import GridController from '../../../grid/grid.controller';
@@ -527,7 +527,7 @@ class mdRoutingOpStepController extends mdRoutingController {
                 e.data.routingSequenceId = e.data.routingSequenceId ? e.data.routingSequenceId.toUpperCase() : null;
             }
         };
-        gridConfig.stateStoring = initGridStateStoring(self.gridListContainer, self.opStepListGenericName);
+        gridConfig.stateStoring = initGridStateStoring(self, self.gridListContainer, self.opStepListGenericName);
         gridConfig.onToolbarPreparing = (e) => {
             getToolBarConfig(e, self, self.gridListContainer, self.opStepListGenericName, self.gridConfigList, self.vari[0], null);
         };
