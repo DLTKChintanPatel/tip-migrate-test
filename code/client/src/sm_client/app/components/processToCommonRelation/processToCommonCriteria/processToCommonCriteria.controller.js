@@ -1,4 +1,4 @@
-// LINT_TAG 5109FC2A336BD60C9976BBD8AEABFF8FC627B74E1FDAEB08B8BDB72EB2200F17
+// LINT_TAG F3504E597583D59B199AC08AFE7D5A1F204CC7B9917B8D9D1B4FF45F6D75579B
 'use strict';
 import $log from 'hlog';
 import ProcessToCommonRelationController from '../processToCommonRelation.controller';
@@ -107,9 +107,9 @@ class ProcessToCommonCriteriaController extends ProcessToCommonRelationControlle
         gridConfig.height = 500;
         gridConfig.bindingOptions = {
             "dataSource":            'vm.results',
-            'editing.allowUpdating': '!vm.screenIsViewOnly',
-            'editing.allowDeleting': '!vm.screenIsViewOnly',
-            'editing.allowAdding':   '!vm.screenIsViewOnly'
+            'editing.allowUpdating': 'vm.gridcanedit',
+            'editing.allowDeleting': 'vm.gridcanedit',
+            'editing.allowAdding':   'vm.gridcanedit'
         };
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {
@@ -337,7 +337,7 @@ class ProcessToCommonCriteriaController extends ProcessToCommonRelationControlle
         angular.element( '#commonCriteriaQuery' ).modal( 'hide' );
         if( this.criteriaFindFormOpen = "multiple") {
             let exists = false;
-            for ( var j = 0; j < this.processToCommonCriteriaGridData.length; j++ ) {
+            for ( let j = 0; j < this.processToCommonCriteriaGridData.length; j++ ) {
                 if ( this.processToCommonCriteriaGridData[j].criteriaCode == data[0].critCode ) {
                     exists = true;
                     break;
@@ -357,9 +357,9 @@ class ProcessToCommonCriteriaController extends ProcessToCommonRelationControlle
             let params = {
                 "processToCritList": []
             };
-            for ( var i = 0; i < data.length; i++ ) {
+            for ( let i = 0; i < data.length; i++ ) {
                 let exists = false;
-                for ( var j = 0; j < this.processToCommonCriteriaGridData.length; j++ ) {
+                for ( let j = 0; j < this.processToCommonCriteriaGridData.length; j++ ) {
                     exists = false;
                     if ( this.processToCommonCriteriaGridData[j].criteriaCode == data[i].critCode ) {
                         exists = true;
@@ -370,7 +370,7 @@ class ProcessToCommonCriteriaController extends ProcessToCommonRelationControlle
                     let warningMessage = this.vari[0].DUPLICATE_CRITERIA_EXISTS;
                     this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
-                    var processToCrit = {
+                    let processToCrit = {
                         "processCode":  this.domain.currentSelectedProcessRecord.processCode.toUpperCase(),
                         "criteriaCode": data[i].critCode,
                         "businessUnit": this.userData.businessUnit,

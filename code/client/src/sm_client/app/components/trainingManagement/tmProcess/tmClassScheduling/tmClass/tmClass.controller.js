@@ -1,7 +1,9 @@
-// LINT_TAG B978E4DA7555AFADC30A18E67C6F1D19897C2B8CB64A6A9E757171B53ADE2B44
+// LINT_TAG 1AB8BCAA5387372900B8467EED7D56FEEDC45BE5E53E58AADCE16730AFAA20E3
 'use strict';
 import TmClassSchedulingController from '../tmClassScheduling.controller'
 import { openSkillLevelFindForm } from '../../../../common/skillLevelFindForm/skillLevelFindForm.controller';
+import { openCourseTemplateFindForm } from '../../../../common/courseTemplateFindForm/courseTemplateFindForm.controller';
+import { openPersonnelIdFindForm } from '../../../../common/personnelIdFindForm/personnelIdFindForm.controller';
 
 class TmClassController extends TmClassSchedulingController {
     constructor ( tmClassService, dataService, $state, tmclassschedulingdomain, $stateParams, $q, $scope, $compile, $location, $timeout) {
@@ -16,29 +18,15 @@ class TmClassController extends TmClassSchedulingController {
         this.warningMessOkClickAction = null;
 
         this.record = {};
-        if(this.domain.currentSelectedRecord && this.domain.recordEdited == false){
+        if(this.domain.currentSelectedRecord){
             this.record = angular.copy(this.domain.currentSelectedRecord);
             this.convertDate(this.record);
         }
 
-        if(this.domain.recordEdited){
-            this.record = {
-                businessUnit: this.userData.businessUnit,
-                appliesToAm: "F",
-                appliesToCa: "F",
-                appliesToCh: "F",
-                appliesToGt: "F",
-                appliesToIp: "F",
-                appliesToNc: "F",
-                appliesToRi: "F",
-                appliesToTm: "F",
-                appliesToDm: "F",
-                appliesToSn: "F",
-                fromHost: "F",
-                useLocToBinLocRel: "F",
-                locateCode: "",
-            }
-        }
+        this.getTrainingMethodList();
+        this.getRoomSetupList();
+        this.getFollowupFrequencyList();
+        this.durationTypeList = ["H","D","W","M","Y"];
 
         let self = this;
 
@@ -51,18 +39,16 @@ class TmClassController extends TmClassSchedulingController {
 
         $scope.$on( 'ERROR_ON_SAVE', function ( event, arg ) {
             self.warningMessage = self.vari[0][arg];
-         } );
+         } ); 
 
 
         $scope.$on( 'CANCEL_DATA', function ( ) {
+            self.domain.currentSelectedRecord =angular.copy(self.domain.originalRecord);
             self.record = angular.copy(self.domain.currentSelectedRecord);
             self.convertDate(self.record);
         } );
         $scope.$on( 'CREATE_DATA', function ( ) {
-            self.record = [];
-            self.record = {
-                businessUnit: self.userData.businessUnit
-            }
+
         } );
         $scope.$on( 'DELETE_DATA', function ( ) {
             self.record = angular.copy(self.domain.currentSelectedRecord);
@@ -108,10 +94,39 @@ class TmClassController extends TmClassSchedulingController {
         this.setupAttachBars( this.instructorCommentsAttachSettings );
     }
 
+    getTrainingMethodList() {
+        this.dataService
+            .getTmTrainingMethodList({businessUnit: this.userData.businessUnit})
+            .then(result => result.data)
+            .then(data => {
+                this.domain.trainingMethodList = data.trainingMethodList.map(item => item.trainingMethod) || [];
+            });
+    }
+
+    getRoomSetupList() {
+        this.dataService
+            .getTmRoomSetupList({businessUnit: this.userData.businessUnit})
+            .then(result => result.data)
+            .then(data => {
+                this.domain.roomSetupList = data.roomSetupList.map(item => item.roomSetup) || [];
+            });
+    }
+
+    getFollowupFrequencyList() {
+        this.dataService
+            .getTmSurveyFollowUpFreqList({businessUnit: this.userData.businessUnit})
+            .then(result => result.data)
+            .then(data => {
+                this.domain.followUpFrequencyList = data.surveyFollowUpList.map(item => item.surveyFreq) || [];
+            });
+    }
+
     convertDate(record){
-        this.record.plannedStartDate = this.frmtDateToDate( record.plannedStartDate );
-        this.record.plannedEndDate = this.frmtDateToDate( record.plannedEndDate );
-        this.record.dateModified = this.frmtDateToDate( record.dateModified );
+        if(record){
+            this.record.plannedStartDate = this.frmtDateToDate( record.plannedStartDate );
+            this.record.plannedEndDate = this.frmtDateToDate( record.plannedEndDate );
+            this.record.dateModified = this.frmtDateToDate( record.dateModified );
+        }
     }
 
     openLoginIdForm(contact){
@@ -151,7 +166,7 @@ class TmClassController extends TmClassSchedulingController {
     }
 
     valChanged () {
-        this.domain.setCurrentModified();
+        this.domain.recordIsEdited();
     }
 
     openSkillLevelFindFormModal(){
@@ -162,6 +177,30 @@ class TmClassController extends TmClassSchedulingController {
     skillLevelFindFormGridClickOK(selectedRowData){
         if(selectedRowData){
             this.record.skillLevel= selectedRowData.skillLevel;
+            this.valChanged();
+        }
+    }
+
+    openCourseTemplateFindFormModal(){
+        angular.element("#courseTemplateQuery").modal("show");
+        openCourseTemplateFindForm(this, false);
+    }
+
+    courseTemplateFindFormGridClickOK(selectedRow){
+        if(selectedRow){
+            this.record.courseId = selectedRow.courseId
+            this.valChanged();
+        }
+    }
+
+    openPersonnelIdFindFormModal(){
+        angular.element("#personnelIdQuery").modal("show");
+        openPersonnelIdFindForm(this, false);
+    }
+
+    personnelIdFindFormGridClickOK(selectedRow){
+        if(selectedRow){
+            this.record.instructorId = selectedRow.personnelId
             this.valChanged();
         }
     }

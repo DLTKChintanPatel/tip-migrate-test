@@ -1,4 +1,4 @@
-// LINT_TAG FF78E28E81AEB15059F25314BAA7B594BCFD1F71EC17CC3BFE09C8F935E9E008
+// LINT_TAG 31EAE8CA65EE4582F09176E55510B5EAE719FB83CCECEE6F38ED318189C1DA7E
 'use strict';
 import $log from 'hlog';
 import TmClassSchedulingController from '../tmClassScheduling.controller'
@@ -80,6 +80,7 @@ class ClassSchedulingListController extends TmClassSchedulingController {
                     self.domain.currentRecordIndex = self.domain.originalGridData.indexOf(self.domain.currentSelectedRecord);
                     self.domain.currentSelectedRecord = self.domain.originalGridData[self.domain.originalGridData.indexOf(self.domain.currentSelectedRecord)];
                 }
+                this.domain.originalRecord = angular.copy(self.domain.currentSelectedRecord);
                 self.getClassPurpose(self.domain.currentSelectedRecord);
                 self.getInstructorComments(self.domain.currentSelectedRecord);
             }
@@ -88,8 +89,16 @@ class ClassSchedulingListController extends TmClassSchedulingController {
             $log.info( 'onSelectionChanged', e );  
             self.domain.currentRecordIndex = self.domain.originalGridData.indexOf(e.selectedRowsData[0]);
             self.domain.currentSelectedRecord = self.domain.originalGridData[self.domain.originalGridData.indexOf(e.selectedRowsData[0])];
-            self.getClassPurpose(self.domain.currentSelectedRecord);
-            self.getInstructorComments(self.domain.currentSelectedRecord);           
+            if( self.domain.currentRecordIndex > -1){
+                this.domain.originalRecord = angular.copy(this.domain.currentSelectedRecord);
+                this.getClassPurpose(this.domain.currentSelectedRecord);
+                this.getInstructorComments(this.domain.currentSelectedRecord);   
+            }
+            else{
+                this.domain.currentSelectedRecord ={}
+                this.domain.originalRecord = {}
+            }
+        
         };
         gridConfig.onRowClick = ( e ) => {
             $log.info( 'onRowClick', e );
@@ -98,6 +107,7 @@ class ClassSchedulingListController extends TmClassSchedulingController {
             } else {
                 this.domain.currentSelectedRecord = e.data;
                 this.domain.currentRecordIndex = this.domain.originalGridData.indexOf(e.data);
+                this.domain.originalRecord = angular.copy(this.domain.currentSelectedRecord);
             }
         };
         gridConfig.stateStoring = initGridStateStoring(self, self.gridListContainer, self.gridListGenericName);
@@ -149,9 +159,9 @@ class ClassSchedulingListController extends TmClassSchedulingController {
                     } else {
                         self.warningMessage = data.message;
                     }
-                    angular.element( '#warningMess' ).modal( 'show' );
+                    angular.element( '#warningMessClassScheduleList' ).modal( 'show' );
                 } else {
-                    self.domain.currentSelectedRecord.classPurpose= data.text;
+                    self.domain.currentSelectedRecord.classPurpose = data.text;
                 }
             } );
         }
@@ -173,7 +183,7 @@ class ClassSchedulingListController extends TmClassSchedulingController {
                     } else {
                         self.warningMessage = data.message;
                     }
-                    angular.element( '#warningMess' ).modal( 'show' );
+                    angular.element( '#warningMessClassScheduleList' ).modal( 'show' );
                 } else {
                     self.domain.currentSelectedRecord.instructorComments= data.text;
                 }

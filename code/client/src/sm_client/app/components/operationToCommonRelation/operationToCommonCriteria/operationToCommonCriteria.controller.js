@@ -1,4 +1,4 @@
-// LINT_TAG 7E20AAF5FEA3B23DBAB92600089DFA47F8CC98DAF0417983BB9FBC4A9E893BC
+// LINT_TAG FC70FCCFD72B3E66515A5CA2B75EEC7F02B579CF1CFBB9536B9AE04E2B41F3A7
 'use strict';
 import $log from 'hlog';
 import OperationToCommonRelationController from '../operationToCommonRelation.controller';
@@ -347,7 +347,7 @@ class OperationToCommonCriteriaController extends OperationToCommonRelationContr
         };
         if(this.isNewRow) {
             let exists = false;
-            for ( var j = 0; j < this.operationToCommonCriteriaGridData.length; j++ ) {
+            for ( let j = 0; j < this.operationToCommonCriteriaGridData.length; j++ ) {
                 if ( this.operationToCommonCriteriaGridData[j].criteriaCode == data[0].critCode ) {
                     exists = true;
                     break;
@@ -364,9 +364,9 @@ class OperationToCommonCriteriaController extends OperationToCommonRelationContr
             }
             
         } else {
-            for ( var i = 0; i < data.length; i++ ) {
+            for ( let i = 0; i < data.length; i++ ) {
                 let exists = false;
-                for ( var j = 0; j < this.operationToCommonCriteriaGridData.length; j++ ) {
+                for ( let j = 0; j < this.operationToCommonCriteriaGridData.length; j++ ) {
                     exists = false;
                     if ( this.operationToCommonCriteriaGridData[j].criteriaCode == data[i].critCode ) {
                         exists = true;
@@ -374,7 +374,7 @@ class OperationToCommonCriteriaController extends OperationToCommonRelationContr
                     }
                 }
                 if ( !exists ) {
-                    var opToCrit = {
+                    let opToCrit = {
                         "operationCode": this.domain.currentSelectedOperationRecord.operationCode,
                         "criteriaCode":  data[i].critCode,
                         "businessUnit":  this.userData.businessUnit,

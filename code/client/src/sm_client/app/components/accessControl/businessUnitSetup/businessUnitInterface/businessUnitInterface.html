@@ -15,6 +15,12 @@
                         {{vm.vari[0].AUTOMATION}}
                     </a>
                 </li>
+                <li id="query" role="presentation" ui-sref-active="active" style="max-width:20em">
+                    <a id="nav_sub_tab_outbound_interface" ng-attr-title="{{vm.vari[0].OUTBOUND_INTERFACE}}" class="inner_tab wrap-lablel" ui-sref="app.accesscontrol.businessunitsetup.businessunitinterface.businessunitoutboundinterface" aria-controls="tab_disposition"
+                        role="tab">
+                        {{vm.vari[0].OUTBOUND_INTERFACE}}
+                    </a>
+                </li>
             </ul>
             <ui-view></ui-view>
         </div>
