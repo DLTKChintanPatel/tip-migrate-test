@@ -1,3 +1,4 @@
+// LINT_TAG B20DE23F0DD2BE5C423400EA478655E50B3B69505EDBF7F9DE7515090BEAE0A2
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqadatamodel.dto;
 
@@ -59,7 +60,9 @@ public class NonconformanceListDTO {
         this.whoModified = (String)queryResponse[11];
         this.ncPn = (String)queryResponse[12];
         this.partDesc = (String)queryResponse[13];
-        this.ncQtyNc = ((BigDecimal) queryResponse[14]).longValue();
+        if (queryResponse[14] != null) {
+            this.ncQtyNc = ((BigDecimal) queryResponse[14]).longValue();
+        }
         this.ncSummary = (String)queryResponse[15];  //JPC 3/9/16 ID#31952
         this.ncWhoResp = (String)queryResponse[16];
         this.ncsn = ((BigDecimal) queryResponse[17]).longValue();
