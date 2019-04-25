@@ -9791,3 +9791,4 @@ ONLY_WAITING_INSP_PREVIEW_WARRING = Only Waiting inspections can be previewed
 DUPLICATE_SN_PIECE_COMBO = Duplicate Serial Number/Piece Combo
 PLEASE_SELECT_AN_CH_TYPE = Please Select an CH Type
 SEL_NC_TYPE = Select NC Type
+DO_YOU_WISH_TO_UPDATE_TM_SETUP = Do you wish to implement these changes to the Training Management Setup Perameters?

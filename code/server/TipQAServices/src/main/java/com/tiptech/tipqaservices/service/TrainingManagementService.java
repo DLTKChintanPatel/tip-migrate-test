@@ -545,6 +545,14 @@ public class TrainingManagementService {
             }else{
                 tmTrainingClass.setRevision(tmClassScheduleDTO.getRevision() + 1);
             }
+            if(!isNullorEmpty(req.getIsClassPurposeRevised()) && "T".equals(req.getIsClassPurposeRevised())){
+                long instMtsn = memoService.saveMemoHtml("TM", req.getBusinessUnit(), tmClassScheduleDTO.getClassPurpose(), tmTrainingClass.getTcMtsn());
+                tmTrainingClass.setTcMtsn(instMtsn);
+            }
+            if(!isNullorEmpty(req.getIsInstCommentsRevised()) && "T".equals(req.getIsInstCommentsRevised())){
+                long instMtsn = memoService.saveMemoHtml("TM", req.getBusinessUnit(), tmClassScheduleDTO.getInstructorComments(), tmTrainingClass.getTiMtsn());
+                tmTrainingClass.setTiMtsn(instMtsn);
+            }
             trainingManagementDAO.updateSaveTrainingClass(tmTrainingClass, req.isIsNew());
         }else{
         //Save Scheduling Data
@@ -559,8 +567,8 @@ public class TrainingManagementService {
                 }else{
                     tmClassSchedule.setRevision(tmClassScheduleDTO.getRevision() + 1);
                 }     
-                    tmClassSchedule.setWhoModified(userInfo.getLoginId());
-                    tmClassSchedule.setDateModified(dateUtils.getCurrentDBDate());
+                tmClassSchedule.setWhoModified(userInfo.getLoginId());
+                tmClassSchedule.setDateModified(dateUtils.getCurrentDBDate());
                 trainingManagementDAO.updateSaveTmClassSchedule(tmClassSchedule, req.isIsNew());
                 
             }
