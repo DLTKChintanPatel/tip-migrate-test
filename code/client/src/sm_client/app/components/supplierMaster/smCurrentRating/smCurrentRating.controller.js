@@ -1,3 +1,4 @@
+// LINT_TAG D0D847CDFC6CE2AAE8985FEBF7D308A67164901F5E007280658143C2F9EF5AB7
 'use strict';
 import $log from 'hlog';
 import SupplierMasterController from '../supplierMaster.controller';
@@ -92,6 +93,7 @@ class SmCurrentRatingController extends SupplierMasterController {
                 drawRedBorder: false,
                 dataSourceName: "currentRating",
                 bindValue: "businessUnit",
+                ngChangeEventName: "dataModified",
             },     
             {
                 id: "ratingMonth",
@@ -103,6 +105,7 @@ class SmCurrentRatingController extends SupplierMasterController {
                 drawRedBorder: false,
                 dataSourceName: "currentRating",
                 bindValue: "ratingMonth",
+                ngChangeEventName: "dataModified",
             },
             {
                 id: "ratingYear",
@@ -114,6 +117,7 @@ class SmCurrentRatingController extends SupplierMasterController {
                 drawRedBorder: false,
                 dataSourceName: "currentRating",
                 bindValue: "ratingYear",
+                ngChangeEventName: "dataModified",
             },
             {
                 id: "riActivity",
@@ -125,6 +129,7 @@ class SmCurrentRatingController extends SupplierMasterController {
                 drawRedBorder: false,
                 dataSourceName: "currentRating",
                 bindValue: "riActivity",
+                ngChangeEventName: "dataModified",
             },
             {
                 id: "poActivity",
@@ -136,6 +141,7 @@ class SmCurrentRatingController extends SupplierMasterController {
                 drawRedBorder: false,
                 dataSourceName: "currentRating",
                 bindValue: "poActivity",
+                ngChangeEventName: "dataModified",
             },
             {
                 id: "ncActivity",
@@ -147,6 +153,7 @@ class SmCurrentRatingController extends SupplierMasterController {
                 drawRedBorder: false,
                 dataSourceName: "currentRating",
                 bindValue: "ncActivity",
+                ngChangeEventName: "dataModified",
             }
         ];
 
@@ -162,6 +169,7 @@ class SmCurrentRatingController extends SupplierMasterController {
                  drawRedBorder: false,
                  dataSourceName: "currentRating",
                  bindValue: "overall1Month",
+                 ngChangeEventName: "dataModified",
              },
              {
                 id: "delivery1Month",
@@ -173,6 +181,7 @@ class SmCurrentRatingController extends SupplierMasterController {
                 drawRedBorder: false,
                 dataSourceName: "currentRating",
                 bindValue: "delivery1Month",
+                ngChangeEventName: "dataModified",
             },
             {
                 id: "quality1Month",
@@ -184,6 +193,7 @@ class SmCurrentRatingController extends SupplierMasterController {
                 drawRedBorder: false,
                 dataSourceName: "currentRating",
                 bindValue: "quality1Month",
+                ngChangeEventName: "dataModified",
             },
              {
                  id: "overall3Month",
@@ -195,6 +205,7 @@ class SmCurrentRatingController extends SupplierMasterController {
                  drawRedBorder: false,
                  dataSourceName: "currentRating",
                  bindValue: "overall3Month",
+                 ngChangeEventName: "dataModified",
              },
              {
                 id: "delivery3Month",
@@ -206,6 +217,7 @@ class SmCurrentRatingController extends SupplierMasterController {
                 drawRedBorder: false,
                 dataSourceName: "currentRating",
                 bindValue: "delivery3Month",
+                ngChangeEventName: "dataModified",
             },
             {
                 id: "quality3Month",
@@ -217,6 +229,7 @@ class SmCurrentRatingController extends SupplierMasterController {
                 drawRedBorder: false,
                 dataSourceName: "currentRating",
                 bindValue: "quality3Month",
+                ngChangeEventName: "dataModified",
             },
              {
                  id: "overall6Month",
@@ -228,6 +241,7 @@ class SmCurrentRatingController extends SupplierMasterController {
                  drawRedBorder: false,
                  dataSourceName: "currentRating",
                  bindValue: "overall6Month",
+                 ngChangeEventName: "dataModified",
              },
              {
                 id: "delivery6Month",
@@ -239,6 +253,7 @@ class SmCurrentRatingController extends SupplierMasterController {
                 drawRedBorder: false,
                 dataSourceName: "currentRating",
                 bindValue: "delivery6Month",
+                ngChangeEventName: "dataModified",
             },
             {
                 id: "quality6Month",
@@ -250,6 +265,7 @@ class SmCurrentRatingController extends SupplierMasterController {
                 drawRedBorder: false,
                 dataSourceName: "currentRating",
                 bindValue: "quality6Month",
+                ngChangeEventName: "dataModified",
             }, 
              {
                  id: "overall12Month",
@@ -261,6 +277,7 @@ class SmCurrentRatingController extends SupplierMasterController {
                  drawRedBorder: false,
                  dataSourceName: "currentRating",
                  bindValue: "overall12Month",
+                 ngChangeEventName: "dataModified",
              },
              {
                  id: "delivery12Month",
@@ -272,6 +289,7 @@ class SmCurrentRatingController extends SupplierMasterController {
                  drawRedBorder: false,
                  dataSourceName: "currentRating",
                  bindValue: "delivery12Month",
+                 ngChangeEventName: "dataModified",
              },
               {
                  id: "quality12Month",
@@ -283,8 +301,13 @@ class SmCurrentRatingController extends SupplierMasterController {
                  drawRedBorder: false,
                  dataSourceName: "currentRating",
                  bindValue: "quality12Month",
+                 ngChangeEventName: "dataModified",
              } 
          ];
+    }
+
+    dataModified(){
+        this.domain.dataEdited = true;
     }
 
     loadUILayout() {

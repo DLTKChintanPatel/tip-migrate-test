@@ -1,4 +1,4 @@
-// LINT_TAG 55071E9AD3145DFBA7205E373EA8663A7B99A27763D9396E51807E7632EB76CD
+// LINT_TAG 6BBB47B9B8913CA4C9083FA7B52B7C4278C37F23CD3035AD0401C9157476FECF
 'use strict';
 import $log from 'hlog';
 
@@ -54,6 +54,22 @@ class AuditIdentificationService
 
     auditInitiate(request){
         return this.dataService.auditInitiate(request).then(result => result.data);
+    }
+
+    getSavedCustomElementDataForAm ( request ) {
+        return this.dataService.getSavedCustomElementDataForAm( request ).then( result => result.data );
+    }
+
+    saveCustomElementDataForAm ( request ) {
+        return this.dataService.saveCustomElementDataForAm( request ).then( result => result.data );
+    }
+    
+    getAllCustomElements ( params ) {
+        return this.dataService.getAllCustomElements( params ).then( result => result.data );
+    }
+    
+    updateRecordsToElementsRelation ( params ) {
+        return this.dataService.updateRecordsToElementsRelation( params ).then( result => result.data );
     }
 
     getProcessCodeListGridColumns(lang, $scope, $compile) {

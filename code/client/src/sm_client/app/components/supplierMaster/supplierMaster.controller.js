@@ -1,4 +1,4 @@
-// LINT_TAG 57337D23B92D1400276A82A7E86840DE2C077073CC45D962FC4505E0D44AFEC5
+// LINT_TAG 5FEC604F76CAF83273E3674295809FCBDA41E1A4831B5A848FB7B0CB77ACD2F
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -15,6 +15,7 @@ class SupplierMasterController extends ComponentController{
         if (!this.vari){
             this.initLanguage($timeout);
         }  
+        this.$state = $state;
         this.userData = this.dataService.getUser().getUserData();
         this.activateBySiteCode = this.userData.businessUnitObj.activateSupplierBySiteCode == 'T'? true : false;
         this.buildAccessMap();
@@ -331,6 +332,30 @@ class SupplierMasterController extends ComponentController{
                     this.dmPwadmin = data.data.dmPwadmin;
                 }
             } );
+    }
+
+    createSupplier(){
+        if(this.$state.current.name.includes('smgeneral')){
+            this.domain.dataEdited = true;
+            this.scope.$broadcast('SR_RECORD_CREATE');
+        } else {
+            this.domain.dataEdited = true;
+            this.$state.go("app.suppliermaster.smgeneral");
+        }
+    }
+
+    saveChanges(){
+        this.scope.$broadcast('SR_RECORD_SAVE');
+    }
+
+    cancelChanges(){
+        this.domain.dataEdited = false;
+        if(this.domain.supplierSelected){
+            this.scope.$broadcast('SR_RECORD_CANCEL');
+        } else {
+            this.$state.go("app.suppliermaster.supplierquery");
+        }
+        
     }
 
 }

@@ -1,4 +1,4 @@
-// LINT_TAG 928ED7FFE92A742DFA4CC89D57FABB565A6AF4F6E02105B2C3B53AD5121F413F
+// LINT_TAG A6A1B38FABCE4F2DC2844AE882C10269694010B72AF3BD8C73CE35729B3F8CC4
 'use strict';
 import $log from 'hlog';
 import SupplierMasterController from '../supplierMaster.controller';
@@ -102,6 +102,15 @@ class SmPartStatusController extends SupplierMasterController {
             self.loadSMPartStatusGrid();
 
         });
+
+        $scope.$on('SR_RECORD_SAVE', function () {
+            self.saveData();
+        });
+
+        $scope.$on('SR_RECORD_CANCEL', function () {
+            //self.activate();
+        });
+
         this.applyMenuItemAccess();
     }
 
@@ -553,8 +562,11 @@ class SmPartStatusController extends SupplierMasterController {
                 if (data.data.message) {
                     this.warningMessage = this.buildFailureMsg(data.data.partStatusSaveResponseDTOList);
                     angular.element('#warningMess').modal('show');
-                } 
+                } else {
+                    this.domain.dataEdited = false;
+                }
                 this.loadSMPartStatusGrid();
+                
             });
         }
     }

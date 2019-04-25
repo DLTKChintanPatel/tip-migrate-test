@@ -1,4 +1,4 @@
-// LINT_TAG 4D9201E60DF18221BA05F51AF12BC69BE441049FEECE0DB40F633CF7F76DC641
+// LINT_TAG 126009512BF0423A52CE64C7029668AE6B89F1525E31248599ADD0B376244E00
 'use strict';
 import $log from 'hlog';
 
@@ -52,7 +52,23 @@ class AuditResultService
     return this.dataService.getCaTypesListForCaGeneration(request).then(result => result.data);
   }
 
-  
+    getSavedCustomElementDataForAm(request) {
+        return this.dataService.getSavedCustomElementDataForAm(request).then(result => result.data);
+    }
+
+    saveCustomElementDataForAm(request) {
+        return this.dataService.saveCustomElementDataForAm(request).then(result => result.data);
+    }
+
+    
+    getAllCustomElements ( params ) {
+        return this.dataService.getAllCustomElements( params ).then( result => result.data );
+    }
+
+    updateRecordsToElementsRelation ( params ) {
+        return this.dataService.updateRecordsToElementsRelation( params ).then( result => result.data );
+    }
+    
     getAuditResultGridColumns(lang, $scope, $compile) {
         let columns = [
             {
