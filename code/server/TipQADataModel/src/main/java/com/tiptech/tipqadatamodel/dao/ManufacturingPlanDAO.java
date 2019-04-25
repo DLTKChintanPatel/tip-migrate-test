@@ -1,6 +1,7 @@
-// LINT_TAG 132F264F495B81164350E43FDCDB056CD69E67BD597E422D099C91BC0E4A1666
+// LINT_TAG 6E460CC807E8F14D7DD7047A9F5A195B000DA8681A0FA0C8B1A61CC9DE71A47E
 package com.tiptech.tipqadatamodel.dao;
 
+import com.tiptech.tipqadatamodel.domain.GManufacturingPlan;
 import com.tiptech.tipqadatamodel.domain.ZNextId;
 import com.tiptech.tipqadatamodel.dto.ManufacturingPlanDTO;
 import com.tiptech.tipqadatamodel.dto.QueryOptionsDTO;
@@ -145,6 +146,25 @@ public class ManufacturingPlanDAO extends BaseDAO{
         sql.append("		ON G_ROUTE_CODE.PLAN_NUMBER = G_MANUFACTURING_PLAN.PLAN_NUMBER");
         sql.append("		AND G_ROUTE_CODE.PLAN_REVISION = G_MANUFACTURING_PLAN.PLAN_REVISION");
         sql.append("		AND G_ROUTE_CODE.BUSINESS_UNIT IN ( :businessUnitList )");
+    }
+    
+    public GManufacturingPlan getLatestManufacturingPlanByPlanNumber(Long planNumber, List<String> businessUnitList) {
+        StringBuilder sql = new StringBuilder(4096);
+        sql.append(" SELECT * FROM G_MANUFACTURING_PLAN A  ");
+        sql.append(" INNER JOIN ( ");
+        sql.append(" SELECT MAX(PLAN_REVISION) PLAN_REVISION, PLAN_NUMBER FROM G_MANUFACTURING_PLAN ");
+        sql.append(" GROUP BY PLAN_NUMBER ");
+        sql.append(" ) B ");
+        sql.append(" ON  ");
+        sql.append(" A.PLAN_NUMBER = B.PLAN_NUMBER ");
+        sql.append(" AND A.PLAN_REVISION = B.PLAN_REVISION ");
+        sql.append(" WHERE A.PLAN_NUMBER = :planNumber ");
+        sql.append(" AND A.BUSINESS_UNIT IN ( :businessUnitList ) ");
+        Session session = sessionFactory.getCurrentSession();
+        NativeQuery query = session.createNativeQuery(sql.toString(), GManufacturingPlan.class);
+        query.setParameter("planNumber", planNumber);
+        query.setParameterList("businessUnitList", businessUnitList);
+        return (GManufacturingPlan) query.uniqueResult();
     }
     
     public long getNextManufacturingPlanNumber(String businessUnit) {

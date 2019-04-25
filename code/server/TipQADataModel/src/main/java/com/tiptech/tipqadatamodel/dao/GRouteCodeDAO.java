@@ -1,4 +1,4 @@
-// LINT_TAG 94CA8BD97F953A95822346920F2AB77AD939B7E07E76E649D438388E908E13EA
+// LINT_TAG 8B935F42A709B3C65F8D5CC51478AB772F2398886FF24A386D9303E0E4A1483
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -9,6 +9,7 @@ package com.tiptech.tipqadatamodel.dao;
 import com.tiptech.tipqadatamodel.domain.GRouteCode;
 import com.tiptech.tipqadatamodel.domain.GRouteOperationSteps;
 import com.tiptech.tipqadatamodel.domain.GWorkOrderOperationSteps;
+import com.tiptech.tipqadatamodel.domain.SnSpecInstructions;
 import com.tiptech.tipqadatamodel.dto.FindFormRouteCodeRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GRouteOperationStepsDetailsDTO;
 import com.tiptech.tipqadatamodel.dto.RoutingListDTO;
@@ -36,7 +37,7 @@ import org.springframework.transaction.annotation.Transactional;
  */
 @Repository(value = "GRouteCodeDAO")
 @Transactional
-public class GRouteCodeDAO {
+public class GRouteCodeDAO extends BaseDAO{
     
     @Autowired
     private SessionFactory sessionFactory;
@@ -557,5 +558,49 @@ public class GRouteCodeDAO {
             response.add(new GRouteOperationStepsDetailsDTO(element));
         });
         return response;
+    }
+    
+    public GRouteCode getRouteCodeByManufacturingPlan(Long planNumber, Long planRevision, List<String> businessUnitList) {
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));
+        conditions.add(new QueryCondition(ConditionType.EQ, "planNumber", planNumber));
+        conditions.add(new QueryCondition(ConditionType.EQ, "planRevision", planRevision));
+        return querySingle(GRouteCode.class, conditions);
+    }
+    
+    public List<SnSpecInstructions> getSnSpecInstructionsForOperationCode(String operationCode, List<String> businessUnitList) {
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));
+        conditions.add(new QueryCondition(ConditionType.EQ, "operationCode", operationCode));
+        conditions.add(new QueryCondition(ConditionType.EQ, "workOrder", "N/A"));
+        return queryList(SnSpecInstructions.class, conditions);
+    }
+    
+    public SnSpecInstructions getSnSpecInstructionBySnAndRev(Long specInstSn, Long specInstRev, List<String> businessUnitList) {
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));
+        conditions.add(new QueryCondition(ConditionType.EQ, "specInstSn", specInstSn));
+        conditions.add(new QueryCondition(ConditionType.EQ, "specInstRev", specInstRev));
+        return querySingle(SnSpecInstructions.class, conditions);
+    }
+    
+    public List<SnSpecInstructions> getSnSpecInstructionByPlan(List<String> businessUnitList, Long planNumber, Long planRevision){
+        List<SnSpecInstructions> instructionList = new ArrayList<>();
+        Session session = sessionFactory.getCurrentSession();
+        StringBuilder sb = new StringBuilder(1024);
+        sb.append("SELECT A.*\n"
+                + " FROM SN_SPEC_INSTRUCTIONS A "
+                + " INNER JOIN SN_SPEC_INSTRUCTIONS_EXT C "
+                + " ON A.SN_SPEC_INSTRUCTIONS_PK = C.SN_SPEC_INSTRUCTIONS_PK ");
+        
+        sb.append(" WHERE C.PLAN_NUMBER = :planNumber ");
+        sb.append(" AND C.PLAN_REVISION = :planRevision ");
+        sb.append(" AND A.BUSINESS_UNIT IN (:businessUnitList) ");
+        SQLQuery query = session.createSQLQuery(sb.toString()).addEntity(SnSpecInstructions.class);
+        query.setParameterList("businessUnitList", businessUnitList);
+        query.setParameter("planNumber", planNumber);
+        query.setParameter("planRevision", planRevision);
+        instructionList = query.list();
+        return instructionList;
     }
 }

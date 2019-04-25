@@ -1,8 +1,10 @@
-// LINT_TAG 3B2ACBFFA9130F1E4586BE1C0A5838BEE57742B2AE2CB3EBD7E51F0C0B7553E6
+// LINT_TAG 9E4523AD2E07C06B4944DE2D840A265B212535AFE788FF24159C28572A4CE36E
 package com.tiptech.tipqaweb.controller;
 
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
+import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GetContractRequestDTO;
+import com.tiptech.tipqadatamodel.dto.OperationCodeQueryResponseDTO;
 import com.tiptech.tipqadatamodel.dto.QueryRequestDTO;
 import com.tiptech.tipqaservices.dto.DeleteGdProgramToLoginRequestDTO;
 import com.tiptech.tipqaservices.dto.DeleteGdProjectToLoginRequestDTO;
@@ -15,6 +17,8 @@ import com.tiptech.tipqaservices.dto.GdProgramToLoginListResponseDTO;
 import com.tiptech.tipqaservices.dto.GdProjectToLoginListRequestDTO;
 import com.tiptech.tipqaservices.dto.GdProjectToLoginListResponseDTO;
 import com.tiptech.tipqaservices.dto.GetContractListRequestDTO;
+import com.tiptech.tipqaservices.dto.GetRouteCodeByPlanRequestDTO;
+import com.tiptech.tipqaservices.dto.RoutingStepRelationResponseDTO;
 import com.tiptech.tipqaservices.dto.ManufacturingPlanQueryListResponseDTO;
 import com.tiptech.tipqaservices.dto.SaveUpdateGdProgramToLoginRequestDTO;
 import com.tiptech.tipqaservices.dto.SaveUpdateGdProjectToLoginRequestDTO;
@@ -178,6 +182,38 @@ public class ManufacturingPlanController {
         return response;
     }
     
+    @RequestMapping(value = "gd/getRouteCodeByManufacturingPlan", method = RequestMethod.PUT)
+    public RoutingStepRelationResponseDTO getRouteCodeByManufacturingPlan(@RequestBody GetRouteCodeByPlanRequestDTO request){
+        RoutingStepRelationResponseDTO response = null;
+        try {
+            if(request != null && request.validate()) {
+                response = manufacturingPlanService.getRouteCodeByManufacturingPlan(request);
+            }
+        } catch (Exception e) {
+            response = new RoutingStepRelationResponseDTO();
+            response.setMessage(e.getMessage());
+            logger.error(e.getMessage(), e);
+        }
+        
+        return response;
+    }
+    
+    @RequestMapping(value = "gd/getOperationCodeDetailsList", method = RequestMethod.PUT)
+    public OperationCodeQueryResponseDTO getOperationCodeDetailsList(@RequestBody BaseRequestDTO request) {
+        OperationCodeQueryResponseDTO response = null;
+        try {
+            if(request != null && request.validate()) {
+                response = manufacturingPlanService.getOperationCodeDetailsList(request);
+            }
+        } catch (Exception e) {
+            response = new OperationCodeQueryResponseDTO();
+            response.setMessage(e.getMessage());
+            logger.error(e.getMessage(), e);
+        }
+        
+        return response;
+    }
+
     @RequestMapping(value = "gd/saveUpdateManufacturingPlan", method = RequestMethod.PUT)
     public SaveUpdateManufacturingPlanResponseDTO saveUpdateManufacturingPlan(@RequestBody SaveUpdateManufacturingPlanRequestDTO request) {
         SaveUpdateManufacturingPlanResponseDTO response = null;

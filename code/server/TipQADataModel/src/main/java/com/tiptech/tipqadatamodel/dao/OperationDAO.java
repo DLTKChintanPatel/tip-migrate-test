@@ -1,4 +1,4 @@
-// LINT_TAG 8914549D01D8876422BDE967E5F18E8829C29CBCC34CCB3D22B24ED54F58F753
+// LINT_TAG 8DFDE75A6882EFF6B94870CD8A669A6F3B01791F13ADA194D197977132E3EA80
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GOperation;
@@ -17,10 +17,12 @@ import com.tiptech.tipqadatamodel.dto.OperationDefectRelationDTO;
 import com.tiptech.tipqadatamodel.dto.OperationDefectRelationListResponseDTO;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import java.math.BigDecimal;
+import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.Iterator;
 import java.util.List;
+import java.util.Objects;
 import java.util.Set;
 import java.util.stream.Collectors;
 import org.hibernate.Criteria;
@@ -61,6 +63,7 @@ public class OperationDAO extends BaseDAO {
         //grab and add any extension parameters (or default the value) to GOperation
         if(gOp != null){
             GOperationExt ext = getOperationCodeExtension(gOp);
+            BeanUtils.copyProperties(ext, gOp);
             gOp.setReqSfeWitness(ext != null ? ext.getReqSfeWitness() : "N" );
         }
         return gOp;
@@ -611,5 +614,136 @@ public class OperationDAO extends BaseDAO {
         } 
         return isSuccess;
     }
-   
+    
+    public OperationCodeQueryResponseDTO getOperationCodeDetailsList(Session session, OperationCodeQueryRequestDTO request, List<String> businessUnitList) {
+        if(session == null) {
+            session = sessionFactory.getCurrentSession();
+        }
+        OperationCodeQueryResponseDTO response = new OperationCodeQueryResponseDTO();
+        if(request == null) {
+            request = new OperationCodeQueryRequestDTO();
+        }
+        List<GOperation> operations = getOperationCodes(session, request, businessUnitList);
+        List<String> operationCodeIds = new ArrayList<>();
+        operations.forEach((gOp) -> {
+            operationCodeIds.add(gOp.getOperationCode());
+        });
+        List<GOperationExt> extensions = getOperationCodeExtensionList(session, businessUnitList, operationCodeIds);
+        for(GOperation gOp : operations){
+            for(GOperationExt ext : extensions){
+                if(ext.getOperationCode().equals(gOp.getOperationCode())
+                   && ext.getBusinessUnit().equals(gOp.getBusinessUnit())){
+                   //set extension parameters
+                    BeanUtils.copyProperties(ext, gOp);
+                   break;
+                }
+            }
+            //set any null extension parameters to default values
+            if(StringHelper.isNullorEmpty(gOp.getReqSfeWitness())){
+                gOp.setReqSfeWitness("N");
+            }
+            if(StringHelper.isNullorEmpty(gOp.getCommonOperation())){
+                gOp.setCommonOperation("F");
+            }
+        }
+        response.setOperationCodeList(operations);
+        return response;
+    }
+    
+    public List<GOperationToSkill> getOperationToSkillList(String operationCode, Long planNumber, Long planRevision, List<String> businessUnitList) {
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));
+        conditions.add(new QueryCondition(ConditionType.EQ, "operationCode", operationCode));
+        conditions.add(new QueryCondition(ConditionType.EQ, "planNumber", planNumber));
+        conditions.add(new QueryCondition(ConditionType.EQ, "planRevision", planRevision));
+        return queryList(GOperationToSkill.class, conditions);
+    }
+    
+    public List<GOperationToSnDefect> getOperationToDefectList(String operationCode, Long planNumber, Long planRevision, List<String> businessUnitList) {
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));
+        conditions.add(new QueryCondition(ConditionType.EQ, "operationCode", operationCode));
+        conditions.add(new QueryCondition(ConditionType.EQ, "planNumber", planNumber));
+        conditions.add(new QueryCondition(ConditionType.EQ, "planRevision", planRevision));
+        return queryList(GOperationToSnDefect.class, conditions);
+    }
+    
+    public GOperation cloneOperationCodeForPlan(String operationCode, List<String> businessUnitList,
+            Long planNumber, Long planRevision, String whoModified,
+            boolean cloneRelations, List<Object> saveObjectList) throws SQLException {
+        GOperation gOp = getOperation(operationCode, businessUnitList);
+        Long oldOpPk = gOp.getGOperationPk();
+        if(!"T".equals(gOp.getCommonOperation()) && !Objects.equals(gOp.getPlanNumber(), planNumber) && !Objects.equals(gOp.getPlanRevision(), planRevision)) {
+            gOp.setRevision(gOp.getRevision() + 1);
+            gOp.setPlanNumber(planNumber);
+            gOp.setPlanRevision(planRevision);
+            gOp.setPlanApprovalStatus("NEW");
+            gOp.setWhoModified(whoModified);
+            gOp.setDateModified(dateUtils.getCurrentDBDate());
+            gOp.setGOperationPk(0);
+            saveObject(gOp); // saving the element. If any error occurs during saving other objects, it need to be deleted for transactional purpose.
+            GOperation newOp = getOperation(operationCode, businessUnitList);
+            if(cloneRelations == true) {
+                List<GOperationToSkill> skillList = getOperationToSkillList(operationCode, planNumber, planRevision, businessUnitList);
+                skillList.forEach(skill -> {
+                    GOperationToSkill newSkill = new GOperationToSkill();
+                    BeanUtils.copyProperties(skill, newSkill);
+                    newSkill.setOperationCode(newOp.getOperationCode());
+                    newSkill.setPlanNumber(planNumber);
+                    newSkill.setPlanRevision(planRevision);
+                    newSkill.setGOperationToSkillPk(0);
+                    saveObjectList.add(newSkill);
+                });
+                List<GOperationToSnDefect> defectList = getOperationToDefectList(operationCode, planNumber, planRevision, businessUnitList);
+                defectList.forEach(defect -> {
+                    GOperationToSnDefect newDefect = new GOperationToSnDefect();
+                    BeanUtils.copyProperties(defect, newDefect);
+                    newDefect.setOperationCode(newOp.getOperationCode());
+                    newDefect.setPlanNumber(planNumber);
+                    newDefect.setPlanRevision(planRevision);
+                    newDefect.setGOperationToSnDefectPk(0);
+                    saveObjectList.add(newDefect);
+                });
+                
+                List<Long> operationPkList = new ArrayList<>();
+                operationPkList.add(oldOpPk);
+                List<GUiCustomRecords> customRecords = new ArrayList<>();
+                customRecords = customElementDao.getCustomRecordsByList(operationPkList, "SN");
+                customRecords.forEach(customRecord -> {
+                    GUiCustomRecords newCustomeRecord = new GUiCustomRecords();
+                    BeanUtils.copyProperties(customRecord, newCustomeRecord);
+                    newCustomeRecord.setModuleFk(newOp.getGOperationPk());
+                    newCustomeRecord.setGUiCustomRecordsPk(0);
+                    saveObjectList.add(newCustomeRecord);
+                });
+            }
+            gOp = newOp;
+        } else {
+            gOp = null;
+        }
+        return gOp;
+    }
+    
+    public List<GOperation> getOperationCodeListByPlanNumber(Session session, List<String> businessUnitList, Long planNumber, Long planRevision){
+        List<GOperation> operationList = new ArrayList<GOperation>();
+        if(session == null) {
+            session = sessionFactory.getCurrentSession();
+        }
+        StringBuilder sb = new StringBuilder(1024);
+        sb.append("SELECT A.*\n"
+                + " FROM G_OPERATION A "
+                + " INNER JOIN G_OPERATION_EXT C "
+                + " ON A.OPERATION_CODE = C.OPERATION_CODE AND A.BUSINESS_UNIT = C.BUSINESS_UNIT and A.REVISION = C.REVISION ");
+        
+        sb.append(" WHERE C.PLAN_NUMBER = :planNumber ");
+        sb.append(" AND C.PLAN_REVISION = :planRevision ");
+        sb.append(" AND C.COMMON_OPERATION <> 'T' ");
+        sb.append(" AND A.BUSINESS_UNIT IN (:businessUnitList) ");
+        SQLQuery query = session.createSQLQuery(sb.toString()).addEntity(GOperation.class);
+        query.setParameterList("businessUnitList", businessUnitList);
+        query.setParameter("planNumber", planNumber);
+        query.setParameter("planRevision", planRevision);
+        operationList = query.list();
+        return operationList;
+    }
 }

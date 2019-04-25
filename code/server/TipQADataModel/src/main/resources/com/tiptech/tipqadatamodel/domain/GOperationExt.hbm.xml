@@ -27,8 +27,16 @@
           </column>
         </property>
         <property name="planNumber" type="java.lang.Long">
-          <column name="PLAN_NUMBER" precision="10" scale="0">
-          </column>
+          <column name="PLAN_NUMBER" precision="10" scale="0"/>
+        </property>
+        <property name="planRevision" type="java.lang.Long">
+          <column name="PLAN_REVISION" precision="10" scale="0"/>
+        </property>
+        <property name="planApprovalStatus" type="string">
+          <column length="8" name="PLAN_APPROVAL_STATUS"/>
+        </property>
+        <property name="commonOperation" type="string">
+          <column length="1" name="COMMON_OPERATION"/>
         </property>
     </class>
 </hibernate-mapping>
