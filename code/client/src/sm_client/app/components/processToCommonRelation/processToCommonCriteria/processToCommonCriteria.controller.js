@@ -1,4 +1,4 @@
-// LINT_TAG 5109FC2A336BD60C9976BBD8AEABFF8FC627B74E1FDAEB08B8BDB72EB2200F17
+// LINT_TAG 7837AB131566F8CE9E7C00445C7125868F134A4052EEE609E4CD171548EB6082
 'use strict';
 import $log from 'hlog';
 import ProcessToCommonRelationController from '../processToCommonRelation.controller';
@@ -107,9 +107,9 @@ class ProcessToCommonCriteriaController extends ProcessToCommonRelationControlle
         gridConfig.height = 500;
         gridConfig.bindingOptions = {
             "dataSource":            'vm.results',
-            'editing.allowUpdating': '!vm.screenIsViewOnly',
-            'editing.allowDeleting': '!vm.screenIsViewOnly',
-            'editing.allowAdding':   '!vm.screenIsViewOnly'
+            'editing.allowUpdating': 'vm.gridcanedit',
+            'editing.allowDeleting': 'vm.gridcanedit',
+            'editing.allowAdding':   'vm.gridcanedit'
         };
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {

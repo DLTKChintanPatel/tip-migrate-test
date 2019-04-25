@@ -1,4 +1,4 @@
-// LINT_TAG BAF8B34033F86BA783A68CC5B33C98C297094CFB07B1820CACD24B28B03D6CED
+// LINT_TAG F6B64A39FFFA6C392836D391F29A27FBE158B8D25772E187156D8EC15CF5E9E2
 'use strict';
 import $log from 'hlog';
 import IpInspectController from '../ipInspect.controller';
@@ -50,8 +50,6 @@ class IpInspectInspectController extends IpInspectController {
         } else {
             this.getData();
         }
-
-        $('#resultRemarks').attr('contenteditable', this.canEditIP());
 
         var self = this;
 
@@ -105,7 +103,7 @@ class IpInspectInspectController extends IpInspectController {
         } );
 
         this.ipInspectInspectionGridData = this.inspectionData.specificCriteriaDTOList;
-        $('#resultRemarks').attr('contenteditable',!(this.domain.inspectDetails.ipRec.inspStatus == 'C')); 
+        $('#resultRemarks').attr('contenteditable', this.canEditIP() && !(this.domain.inspectDetails.ipRec.inspStatus == 'C')); 
         this.ipFaiDetailGridData = [];
         //this.selectedRowIndex = 0;
         this.ipType = this.inspectionData.ipTypeObj;
@@ -207,7 +205,7 @@ class IpInspectInspectController extends IpInspectController {
         gridConfig.columnAutoWidth = true;
         gridConfig.editing = {
             "mode":          'cell',
-            "allowUpdating": self.inspectionData.ipRec.inspStatus != 'C',
+            "allowUpdating": this.canEditIP() && self.inspectionData.ipRec.inspStatus != 'C',
         };
         gridConfig.paging = {
             "pageSize": 10

@@ -1,4 +1,4 @@
-// LINT_TAG EB5E8787AAB3C87B165EC3B13B7FB778C14E27EACF3904BA939E3AB164957BC1
+// LINT_TAG 668F58B0033708BC82E23C82A8CB67EB453956E3D91EECE85A9D0C7FA1FFC6D0
 'use strict';
 import $log from 'hlog';
 import { openPartNumberFindForm } from '../../common/partNumberFindForm/partNumberFindForm.controller';
@@ -108,7 +108,7 @@ class FaiInspectController extends FaiController {
 
     initAttachmentBars () {
         this.faiScopeAttachSettings = {
-            "isViewOnly":          false,
+            "isViewOnly":          !this.userCanEdit,
             "moduleType":          "IP",
             "canInsertAttachment": true,
             "maxAttachmentSize":   0,
@@ -123,10 +123,18 @@ class FaiInspectController extends FaiController {
     }
 
     loadUILayout ( self ) {
+        if(!this.userCanEdit) {
+            this.setScreenViewOnly();
+        }
         self.defaultUiFields();
         let combinedArrayOfAllSection = [ self.criticalView, self.eventView, self.mfgView, self.customerView, self.standardView ];
         self.lookUpUIElementById = super.createAndLoadLookUpMap( combinedArrayOfAllSection );
         self.assignViewDataSources( self.criticalView, self.eventView, self.mfgView, self.customerView, self.standardView );
+    }
+
+    setScreenViewOnly() {
+        let combinedArrayOfAllSection = [ self.criticalView, self.eventView, self.mfgView, self.customerView, self.standardView ];
+        super.setScreenViewOnly(combinedArrayOfAllSection);
     }
 
     defaultUiFields () {
