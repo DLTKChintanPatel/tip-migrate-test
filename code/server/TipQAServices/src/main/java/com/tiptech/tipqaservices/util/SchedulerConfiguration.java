@@ -1,4 +1,4 @@
-// LINT_TAG A8AFA66A198AC6C5E46F824873F73044731FD46AF5F06368BACEF1F12A5570A0
+// LINT_TAG 663114E2156F55C7D070B508D6D01F156485AC527B7D64BBC39611F8D39158CB
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -22,6 +22,7 @@ public class SchedulerConfiguration {
     
     final static Logger LOGGER = LogManager.getLogger(SchedulerConfiguration.class);
     
+    @Qualifier(value = "SpringScheduler")
     @Bean
     @Qualifier(value = "SpringScheduler")
     public ThreadPoolTaskScheduler threadPoolTaskScheduler(){

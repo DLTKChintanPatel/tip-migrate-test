@@ -1,4 +1,4 @@
-// LINT_TAG 3B7F5CA64023B1AD1D61CC499E00F821BC3802B583FB5678C7936C5B916FD8AE
+// LINT_TAG 7515788028676C8CB3AD57561E48652E0C3A97B3341AE8AF7B86ABBD698D45F
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.core.JsonProcessingException;
@@ -39,6 +39,7 @@ import org.springframework.stereotype.Service;
 @Scope("singleton")
 @EnableScheduling
 public class SchedulerService {
+
     final static Logger LOGGER = LogManager.getLogger(SchedulerService.class);
 
     @Autowired
@@ -61,6 +62,7 @@ public class SchedulerService {
 
     @Qualifier(value = "SpringScheduler")
     @Autowired
+    @Qualifier(value = "SpringScheduler")
     ThreadPoolTaskScheduler taskScheduler;
 
     @Autowired
@@ -80,7 +82,7 @@ public class SchedulerService {
         LOGGER.debug("Database Connection Properties: " + connectionStats.getConnectionStats());
         if (ConnectionStats.USED_DATABASE != null) {
             scheduleOverdueJobs();
-           LOGGER.debug("scheduleDashboard run Server.DateTime: " + new Date(Calendar.getInstance().getTimeInMillis()));
+            LOGGER.debug("scheduleDashboard run Server.DateTime: " + new Date(Calendar.getInstance().getTimeInMillis()));
         }
     }
 
@@ -88,7 +90,7 @@ public class SchedulerService {
 private void scheduleOverdueJobs() {
         List<GDashboardConfigWeb> jobs = gDashboardConfigWebDAO.getScheduledJobs();
 
-        LOGGER.info (jobs.size() + " jobs found ===================================");
+        LOGGER.info(jobs.size() + " jobs found ===================================");
 
         jobs.forEach(job -> {
             taskScheduler.schedule(
@@ -125,12 +127,12 @@ private void scheduleOverdueJobs() {
         return response;
     }
 
-    public void executeQuery(long getDashboardConfigWebPk){
+    public void executeQuery(long getDashboardConfigWebPk) {
 //         LOGGER.info("Executing query with configwebPK id: " + getDashboardConfigWebPk);
         GDashboardConfigWeb request = gDashboardConfigWebDAO.getDashboardWebQuery(getDashboardConfigWebPk);
         String queryClob = null;
         try {
-            queryClob = request.getQuery().getSubString(1, (int)request.getQuery().length());
+            queryClob = request.getQuery().getSubString(1, (int) request.getQuery().length());
         } catch (Exception e) {
             //TODOs Need to decide appropriate action in this case
             LOGGER.error("Error reading query clob for scheduled execution.", e);
@@ -151,7 +153,7 @@ private void scheduleOverdueJobs() {
 
                     query = formatQuery(q);
                     LOGGER.debug("Query formed :: \n" + query);
-                     List<Object[]> response = gDashboardConfigWebDAO.executeQuery(query);
+                    List<Object[]> response = gDashboardConfigWebDAO.executeQuery(query);
 
                     gDashboardConfigWebDAO.saveDashboardValue(request.getItemId(), q.getAggregate(), q.getColumnList(), response, value);
                 }
@@ -193,7 +195,7 @@ private void scheduleOverdueJobs() {
             column = dbField.split("[.]")[1];
 
             switch (q.getAggregateFunction()) {
-                case "sum" :
+                case "sum":
                     aggregate = " sum(" + column + ") ";
                     break;
                 case "avg":
@@ -207,19 +209,19 @@ private void scheduleOverdueJobs() {
             q.setAggregate(aggregate);
 
             query.append(aggregate)
-                 .append(" FROM ")
-                 .append(tableName)
-                 .append(" WHERE 1=1 ");
+                    .append(" FROM ")
+                    .append(tableName)
+                    .append(" WHERE 1=1 ");
 
-            for ( String crit : queryOptions.getCriteria() ) {
+            for (String crit : queryOptions.getCriteria()) {
                 crit = crit.replace(tableName, "");
                 crit = crit.replace(".", "");
                 query.append(crit)
-                     .append("\n");
+                        .append("\n");
             }
             //check for businessUnit
-             query.append(" and BUSINESS_UNIT = '").append(q.getExecuteBusinessUnit()).append("'")
-                     .append("\n");
+            query.append(" and BUSINESS_UNIT = '").append(q.getExecuteBusinessUnit()).append("'")
+                    .append("\n");
         }
         return query.toString();
     }
@@ -242,16 +244,16 @@ private void scheduleOverdueJobs() {
             column = dbField.split("[.]")[1];
 
             query.append(delim)
-                 .append("qb.")
-                 .append(column);
+                    .append("qb.")
+                    .append(column);
             delim = ", ";
         }
 
         query.append(" FROM ")
-             .append(tableName)
-             .append(" qb WHERE 1=1 ");
+                .append(tableName)
+                .append(" qb WHERE 1=1 ");
 
-        for ( String crit : queryOptions.getCriteria() ) {
+        for (String crit : queryOptions.getCriteria()) {
             query.append(crit.replace(tableName, "qb"));
             query.append("\n");
         }
