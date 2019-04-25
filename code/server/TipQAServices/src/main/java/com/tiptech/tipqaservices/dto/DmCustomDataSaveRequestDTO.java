@@ -12,6 +12,7 @@ public class DmCustomDataSaveRequestDTO {
     private List<NcCustomElementDataDTO> customElementsData;
     private String loginId;
     private long dmsn;
+    private String screenName;
     private String businessUnit;
 
     public List<NcCustomElementDataDTO> getCustomElementsData() {
@@ -38,6 +39,14 @@ public class DmCustomDataSaveRequestDTO {
         this.dmsn = dmsn;
     }
 
+    public String getScreenName() {
+        return screenName;
+    }
+
+    public void setScreenName(String screenName) {
+        this.screenName = screenName;
+    }
+    
     public String getBusinessUnit() {
         return businessUnit;
     }
