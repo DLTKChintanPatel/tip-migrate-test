@@ -1,4 +1,4 @@
-// LINT_TAG B978E4DA7555AFADC30A18E67C6F1D19897C2B8CB64A6A9E757171B53ADE2B44
+// LINT_TAG 1AB8BCAA5387372900B8467EED7D56FEEDC45BE5E53E58AADCE16730AFAA20E3
 'use strict';
 import TmClassSchedulingController from '../tmClassScheduling.controller'
 import { openSkillLevelFindForm } from '../../../../common/skillLevelFindForm/skillLevelFindForm.controller';
@@ -43,6 +43,7 @@ class TmClassController extends TmClassSchedulingController {
 
 
         $scope.$on( 'CANCEL_DATA', function ( ) {
+            self.domain.currentSelectedRecord =angular.copy(self.domain.originalRecord);
             self.record = angular.copy(self.domain.currentSelectedRecord);
             self.convertDate(self.record);
         } );
@@ -121,9 +122,11 @@ class TmClassController extends TmClassSchedulingController {
     }
 
     convertDate(record){
-        this.record.plannedStartDate = this.frmtDateToDate( record.plannedStartDate );
-        this.record.plannedEndDate = this.frmtDateToDate( record.plannedEndDate );
-        this.record.dateModified = this.frmtDateToDate( record.dateModified );
+        if(record){
+            this.record.plannedStartDate = this.frmtDateToDate( record.plannedStartDate );
+            this.record.plannedEndDate = this.frmtDateToDate( record.plannedEndDate );
+            this.record.dateModified = this.frmtDateToDate( record.dateModified );
+        }
     }
 
     openLoginIdForm(contact){

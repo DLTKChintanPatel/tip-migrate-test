@@ -1,4 +1,4 @@
-// LINT_TAG E2CD7FA76C1CA080C0D8E74478F87836CE8547CB9F9C6F499D139DF43F2A8BB4
+// LINT_TAG 66B1919C9F45F75F24903683741BF45D2E5D35442195D5339F5ABF3F065E9EE0
 'use strict';
 import $log from 'hlog';
 //import TrainingManagementController from '../../trainingManagement.controller';
@@ -72,6 +72,7 @@ class TmClassSchedulingController extends ComponentController {
                         if ( this.domain.newRecord == true ) {
                             this.domain.originalGridData.push( data.tmClassScheduleDTO[0] );
                             this.domain.currentRecordIndex = ( this.domain.originalGridData.length - 1 );
+                            this.domain.originalRecord = angular.copy(this.domain.currentSelectedRecord);
                         } else {
                             this.domain.originalGridData[this.domain.currentRecordIndex] = data.tmClassScheduleDTO[0];
                         }
@@ -94,15 +95,14 @@ class TmClassSchedulingController extends ComponentController {
             this.domain.saveCancel();
             this.segmentScope.$broadcast('CANCEL_DATA');
         }
-        
     }
 
     createNewSegment(){
         this.domain.createRecord();
-        // this.segmentScope.$broadcast('CREATE_DATA');
+       
         let record = {
             businessUnit: this.userData.businessUnit,
-            updatePersonnelToSkillrel: 'F',
+            updatePersonnelToSkillRel: 'F',
             followupSurveyReq: 'F',
             refresherCourseOnly:'F',
             certificateReq:'F',
@@ -117,7 +117,7 @@ class TmClassSchedulingController extends ComponentController {
             surveyReq: 'F'
         }
         this.domain.currentSelectedRecord = record;
-        this.navToFormViewTab();
+        this.$state.go( "app.trainingmanagement.tmclassscheduling.tmclass", {},  { "reload": 'app.trainingmanagement.tmclassscheduling.tmclass' } );
     }
 
     triggerDelete(){
@@ -150,10 +150,12 @@ class TmClassSchedulingController extends ComponentController {
                             this.domain.currentRecordIndex--;
                             this.domain.currentSelectedRecord = this.domain.originalGridData[this.domain.currentRecordIndex];
                         }
+                        this.domain.originalRecord = angular.copy(self.domain.currentSelectedRecord);
                         this.domain.saveCancel();
                         this.segmentScope.$broadcast('DELETE_DATA');
                     }else{
                         this.domain.currentSelectedRecord = null;
+                        this.domain.originalRecord = angular.copy(self.domain.currentSelectedRecord);
                         this.domain.saveCancel();
                         this.navToQueryTab();
                     }
@@ -186,10 +188,12 @@ class TmClassSchedulingController extends ComponentController {
                             this.domain.currentRecordIndex--;
                             this.domain.currentSelectedRecord = this.domain.originalGridData[this.domain.currentRecordIndex];
                         }
+                        this.domain.originalRecord = angular.copy(self.domain.currentSelectedRecord);
                         this.domain.saveCancel();
                         this.segmentScope.$broadcast('DELETE_DATA');
                     }else{
                         this.domain.currentSelectedRecord = null;
+                        this.domain.originalRecord = angular.copy(self.domain.currentSelectedRecord);
                         this.domain.saveCancel();
                         this.navToQueryTab();
                     }

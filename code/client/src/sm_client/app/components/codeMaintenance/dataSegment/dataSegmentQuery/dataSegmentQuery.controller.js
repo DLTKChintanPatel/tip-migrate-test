@@ -19,6 +19,7 @@ class DataSegmentQueryController extends DataSegmentController {
         this.domain.clear();
         this.warningMessage = ""
         this.initializeVariables();
+        this.setUserAccess();
         let self1= this;
         $scope.$on('LANGUAGE_READY', function (event, arg) {
             self1.vari = self.dataService.returnLanguage();
@@ -26,6 +27,17 @@ class DataSegmentQueryController extends DataSegmentController {
         });
     }
 
+    setUserAccess() {
+        this.screenIsViewOnly = false;
+        if (this.segmentRecord && !angular.equals(this.segmentRecord, {})) {
+            this.screenIsViewOnly = (this.userData.businessUnit != this.segmentRecord.businessUnit);
+        } else {
+            this.screenIsViewOnly = true;
+        }
+        this.domain.createNewDisable = false;
+        this.domain.deleteDisable = this.screenIsViewOnly ? true : false;
+        this.domain.saveDataDisable = true;
+    }
     initializeVariables(){
         this.segmentTypeList = this.dataSegmentService.getSegmentTypeList(this.vari[0]);
         this.segmentName = "";
