@@ -1,4 +1,4 @@
-// LINT_TAG 705E658ED3245230524E411EB563380C31E7D043CA775AF7693736896ED4999E
+// LINT_TAG 44084DE10E9C95D8C9AFC9588AB98D0BE9A17F0BDDB9547160FEC1FC90FB7C11
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -149,6 +149,7 @@ class IpTypeParamsController extends ComponentController {
         this.domain.selectedListRow.commentsText = this.domain.removeHeadAndBodyTagsFromHTML( this.domain.selectedListRow.commentsText );
         this.domain.selectedListRow.reportHeaderCommentsText = this.domain.removeHeadAndBodyTagsFromHTML( this.domain.selectedListRow.reportHeaderCommentsText );
         this.domain.selectedListRow.reportFooterCommentsText = this.domain.removeHeadAndBodyTagsFromHTML( this.domain.selectedListRow.reportFooterCommentsText );
+        this.domain.selectedListRow.labelSn = this.domain.selectedListRow.labelSn === '1' ? 1 : 0;
         let params = {
             "ipTypeRecord":          this.domain.selectedListRow,
             "businessUnit":          this.domain.selectedListRow.businessUnit,
@@ -166,6 +167,13 @@ class IpTypeParamsController extends ComponentController {
                 // if(data.data.message == "NO_MODIFICATION_MADE"){
                 //     this.cancelEdit()
                 // }
+                if(data.data.ipTypeRecord) {
+                    if(data.data.ipTypeRecord.labelSn === 0) {
+                        data.data.ipTypeRecord.labelSn = '0';
+                    } else if(data.data.ipTypeRecord.labelSn === 1) {
+                        data.data.ipTypeRecord.labelSn = '1';
+                    }
+                }
 
                 if ( params.isUpdating ) {
                     this.domain.currentGridResults[this.domain.currentIpTypeParamsRecordIndex] = data.data.ipTypeRecord;
@@ -257,7 +265,7 @@ class IpTypeParamsController extends ComponentController {
             this.domain.selectedListRow.hostOrderNumValidate = "O";
             this.domain.selectedListRow.ipTypePk = 0;
             this.domain.selectedListRow.labelPrompt = "F";
-            this.domain.selectedListRow.labelSn = 0;
+            this.domain.selectedListRow.labelSn = "0";
             this.domain.selectedListRow.locationValidate = "O";
             this.domain.selectedListRow.lockInspectedBy = "F";
             this.domain.selectedListRow.lockManProcRef = "F";
