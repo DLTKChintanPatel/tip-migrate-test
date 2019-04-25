@@ -453,7 +453,9 @@ public class InspectionService {
         for(IpRecordToProc procRec : recordToProcess){
             GProcessCodes tempProcCode = gProcessCodesDAO.getProcessCode(procRec.getProcessCode(), businessUnits, EnumTypes.MODULE_NAME.IP, false);
             IpRecordToProcDTO tempProcessToProc = new IpRecordToProcDTO();
-            BeanUtils.copyProperties(tempProcessToProc, tempProcCode);
+            if(!isNull(tempProcCode)) {
+                BeanUtils.copyProperties(tempProcessToProc, tempProcCode);
+            }
             tempProcessToProc.setIpRecordToProcPk(procRec.getIpRecordToProcPk());
             tempProcessToProc.setDateModified(procRec.getDateModified());
             tempProcessToProc.setWhoModified(procRec.getWhoModified());

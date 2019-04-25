@@ -1,3 +1,4 @@
+// LINT_TAG 2B7C880C58A48A629E9E5A69212136D7D49BB9EBEA58431841AD58BBA34B4DD5
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -47,6 +48,10 @@ public class SrCategoryUpdateRequestDTO {
     private String lowRatingDisableSkipLot;
     private String lowRatingResetQualLots;
     private long srCategoryRev;
+    private String carryoverForNoActiv;
+    private long valueForNoActiv;
+    private String carryoverForNoRecpt;
+    private long valueForNoRecpt;
     //Corrective Action
     private BigDecimal caPoints;
     private BigDecimal caLatePoints;
@@ -129,6 +134,38 @@ public class SrCategoryUpdateRequestDTO {
     //Supplier Master Address Tab
     private String defaultInternalContact1;
     private String defaultInternalContact2;
+
+    public String getCarryoverForNoActiv() {
+        return carryoverForNoActiv;
+    }
+
+    public void setCarryoverForNoActiv(String carryoverForNoActiv) {
+        this.carryoverForNoActiv = carryoverForNoActiv;
+    }
+
+    public long getValueForNoActiv() {
+        return valueForNoActiv;
+    }
+
+    public void setValueForNoActiv(long valueForNoActiv) {
+        this.valueForNoActiv = valueForNoActiv;
+    }
+
+    public String getCarryoverForNoRecpt() {
+        return carryoverForNoRecpt;
+    }
+
+    public void setCarryoverForNoRecpt(String carryoverForNoRecpt) {
+        this.carryoverForNoRecpt = carryoverForNoRecpt;
+    }
+
+    public long getValueForNoRecpt() {
+        return valueForNoRecpt;
+    }
+
+    public void setValueForNoRecpt(long valueForNoRecpt) {
+        this.valueForNoRecpt = valueForNoRecpt;
+    }
 
     public boolean isUpdatePnCert() {
         return updatePnCert;
