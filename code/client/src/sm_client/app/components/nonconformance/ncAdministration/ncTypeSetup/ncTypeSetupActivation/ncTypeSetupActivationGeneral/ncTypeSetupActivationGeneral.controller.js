@@ -1,4 +1,4 @@
-// LINT_TAG 639F6A2EDA56EB8D46E356909BFE40D5F5CC3F303C3CF1FF241460C4B36B1481
+// LINT_TAG FF4E98B6BCDEE90B53419EED9C35B20271789904892FB3ABB4A32694B243AA74
 'use strict';
 import $log from 'hlog';
 import ncTypeSetupController from '../../ncTypeSetup.controller';
@@ -181,22 +181,6 @@ class ncTypeSetupActivationGeneralController extends ncTypeSetupController {
             this.domain.setNcTypeAndEditedType('adjustNcQtyToRiQty', 'F');
             this.domain.setNcTypeAndEditedType('autoAllocateRiSnTrace', 'F');
         }
-    }
-    
-    enableApprovalRelationEdit(val){
-        if(val == 'T'){
-            angular.element('#activateApprovalRelationCheckedModal').modal('show');
-        }else if(val == 'F'){
-            angular.element('#activateApprovalRelationUncheckedModal').modal('show');
-        }
-    }
-
-    activateApprovalRelationCheckedModalClickCancel(){
-        this.domain.setNcTypeAndEditedType('enableApprovalRelation', 'F');
-    }
-
-    activateApprovalRelationUncheckedModalClickCancel(){
-        this.domain.setNcTypeAndEditedType('enableApprovalRelation', 'T');
     }
 
     applyTaskPlanToEntireNcEdit(val){

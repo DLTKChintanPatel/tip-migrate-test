@@ -1,4 +1,4 @@
-// LINT_TAG 52B82FD27DAAD0D375FE67F7B86DFFE985BB73AEFCA4E6EA7C05898682594E88
+// LINT_TAG B9695E2DCB41AB45D7B0141EB58EB74664EE561300936E41A9A8A0B0737E04FB
 'use strict';
 import $log from 'hlog';
 import IpInspectController from '../ipInspect.controller';
@@ -1074,7 +1074,7 @@ class IpInspectIdentController extends IpInspectController {
             self.setElementState("dateInsp", self.myType.alwDtEntOnLot, "O", "F");
             self.setElementState("stepOrder", "F", "O", self.myType.requireStepOrder);
             self.setElementState("stepOrderSub", "F", "O", self.myType.requireStepOrderSub);
-            // this.lookUpUIElementById["contract"].isReadOnly = self.myType.editContract == "T"? true: false;
+            // r nmbr validate
             // this.lookUpUIElementById["contract"].isLocked = self.myType.editContract == "T"? true: false;
             // this.lookUpUIElementById["dateInsp"].isReadOnly = self.myType.alwDtEntOnLot == "T" ? true : false;
             // this.lookUpUIElementById["dateInsp"].isLocked = self.myType.alwDtEntOnLot == "T" ? true : false;

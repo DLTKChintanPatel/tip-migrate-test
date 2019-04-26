@@ -16,6 +16,10 @@ class ClassSchedulingListController extends TmClassSchedulingController {
         this.parentScope = $scope.$parent.$parent.vm;
         this.domain = tmclassschedulingdomain;
 
+        if($stateParams && $stateParams.accessType){
+            this.domain.accessType = $stateParams.accessType
+        }
+
         this.gridListContainer = 'gridListContainer';
         this.gridListGenericName = 'tmClassSchedulingGridList';
         this.gridListConfig = this.getListGridConfigs(this);

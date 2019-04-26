@@ -5,7 +5,7 @@
                 <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].APPLY_COURSE_TEMPLATE}}">{{vm.vari[0].APPLY_COURSE_TEMPLATE}}</legend>
                 <div class="col-md-4 col-sm-10">
                     <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].COURSE_ID}}">{{vm.vari[0].COURSE_ID}}</label>
-                    <input type="text" maxlength="20" class="form-control" ng-model="vm.record.courseId" ng-change="vm.domain.recordIsEdited()">
+                    <input type="text" maxlength="20" class="form-control" ng-model="vm.record.courseId" ng-change="vm.domain.recordIsEdited()" ng-disabled ="vm.isScreenReadOnly()">
                 </div>
                 <div class="col-md-8 col-sm-12">
                     <input type="text" maxlength="20" style="margin-top: 19px;" class="form-control" ng-model="vm.record.courseDesc" readonly>
@@ -27,7 +27,7 @@
                 <div class="row">
                     <div class="col-md-12 col-sm-11" style="height:24px;">
                         <attachmentbar class="dropdown" settings="vm.classPurposeAttachSettings" save-parent="vm.classPurposeAttachments(attachmentGrp)"
-                            ng-disabled="vm.userViewOnly">
+                            >
                         </attachmentbar>
                     </div>
                 </div>
@@ -39,8 +39,8 @@
             <fieldset class="scheduler-border">
                 <div class="col-md-4 col-sm-10 has-feedback">
                     <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].SKILL_LEVEL}}">{{vm.vari[0].SKILL_LEVEL}}</label>
-                    <input type="text" maxlength="10" class="form-control" ng-model="vm.record.skillLevel" ng-change="vm.domain.recordIsEdited()" capitalize="true">
-                    <span ng-click="vm.openSkillLevelFindFormModal()" style="pointer-events: auto;cursor:pointer; padding-right:20px;" class="form-control-feedback">
+                    <input type="text" maxlength="10" class="form-control" ng-model="vm.record.skillLevel" ng-change="vm.domain.recordIsEdited()" capitalize="true" ng-disabled ="vm.isScreenReadOnly()">
+                    <span ng-click="!vm.isScreenReadOnly() && vm.openSkillLevelFindFormModal()" style="pointer-events: auto;cursor:pointer; padding-right:20px;" class="form-control-feedback">
                         <i class="fa fa-ellipsis-v"></i>
                     </span>
                 </div>
@@ -59,13 +59,13 @@
                         <div class="col-md-4 col-sm-10">
                             <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DURATION_ONLY}}">{{vm.vari[0].DURATION_ONLY}}</label>
                             <input type="text" maxlength="12" class="form-control" ng-model="vm.record.courseDuration"
-                                ng-change="vm.domain.recordIsEdited()">
+                                ng-change="vm.domain.recordIsEdited()" ng-disabled ="vm.isScreenReadOnly()">
                         </div>
                         <div class="col-md-8 col-sm-12">
                             <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].TRAINING_METHOD}}">{{vm.vari[0].TRAINING_METHOD}}</label>
                             <select class="form-control" ng-model="vm.record.trainingMethod" 
                                 ng-change="vm.domain.recordIsEdited()"  
-                                ng-options="x for x in vm.domain.trainingMethodList">
+                                ng-options="x for x in vm.domain.trainingMethodList" ng-disabled ="vm.isScreenReadOnly()">
                                 <option value=""></option>
                             </select>
                         </div>
@@ -77,8 +77,8 @@
                                 ng-change="vm.domain.recordIsEdited()"> -->
                             <select class="form-control" 
                                 ng-model="vm.record.courseDurationType" 
-                                ng-change="vmdomain.recordIsEdited()"
-                                ng-options="x for x in vm.durationTypeList">
+                                ng-change="vm.domain.recordIsEdited()"
+                                ng-options="x for x in vm.durationTypeList" ng-disabled ="vm.isScreenReadOnly()">
                                 <option value=""></option>
                             </select>
                         </div>
@@ -86,7 +86,7 @@
                             <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].ROOM_SETUP}}">{{vm.vari[0].ROOM_SETUP}}</label>
                             <select class="form-control" ng-model="vm.record.roomSetup" 
                                 ng-change="vm.domain.recordIsEdited()"
-                                ng-options="x for x in vm.domain.roomSetupList">
+                                ng-options="x for x in vm.domain.roomSetupList" ng-disabled ="vm.isScreenReadOnly()">
                                 <option value=""></option>
                             </select>
                         </div>
@@ -95,15 +95,15 @@
                         <div class="col-md-8 col-sm-10">
                             <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].TRAINING_LOCATION}}">{{vm.vari[0].TRAINING_LOCATION}}</label>
                             <input type="text" maxlength="40" class="form-control" ng-model="vm.record.trainingLocation"
-                                ng-change="vm.domain.recordIsEdited()">
+                                ng-change="vm.domain.recordIsEdited()" ng-disabled ="vm.isScreenReadOnly()">
                         </div>
                     </div>
                     <div class="row">
                         <div class="col-md-6 col-sm-8 has-feedback">
                             <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].INSTRUCTOR_ID}}">{{vm.vari[0].INSTRUCTOR_ID}}</label>
                             <input type="text" maxlength="40" class="form-control" ng-model="vm.record.instructorId"
-                                ng-change="vm.domain.recordIsEdited()" capitalize="true">
-                            <span ng-click="vm.openPersonnelIdFindFormModal()" style="pointer-events: auto;cursor:pointer; padding-right:20px;" class="form-control-feedback">
+                                ng-change="vm.domain.recordIsEdited()" capitalize="true" ng-disabled ="vm.isScreenReadOnly()">
+                            <span ng-click="!vm.isScreenReadOnly() && vm.openPersonnelIdFindFormModal()" style="pointer-events: auto;cursor:pointer; padding-right:20px;" class="form-control-feedback">
                                 <i class="fa fa-ellipsis-v"></i>
                             </span>
                         </div>
@@ -111,33 +111,33 @@
                     <div class="row">
                         <div class="col-md-5 col-sm-12">
                             <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].PLANNED_START_DATE}}">{{vm.vari[0].PLANNED_START_DATE}}</label>
-                            <input type="date" class="form-control" ng-model="vm.record.plannedStartDate" ng-change="vm.domain.recordIsEdited()">
+                            <input type="date" class="form-control" ng-model="vm.record.plannedStartDate" ng-change="vm.domain.recordIsEdited()" ng-disabled ="vm.isScreenReadOnly()">
                         </div>
                         <div class="col-md-5 col-sm-12">
                             <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].START_TIME}}">{{vm.vari[0].START_TIME}}</label>
                             <input type="text" maxlength="10" class="form-control" ng-model="vm.record.startTime"
-                                ng-change="vm.domain.recordIsEdited()">
+                                ng-change="vm.domain.recordIsEdited()" ng-disabled ="vm.isScreenReadOnly()" ng-disabled ="vm.isScreenReadOnly()">
                         </div>
                         <div class="col-md-2 col-sm-12">
                             <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].MIN_ATTENDEES}}">{{vm.vari[0].MIN_ATTENDEES}}</label>
                             <input type="text" maxlength="5" class="form-control" ng-model="vm.record.minAttendees"
-                                ng-change="vm.domain.recordIsEdited()">
+                                ng-change="vm.domain.recordIsEdited()" ng-disabled ="vm.isScreenReadOnly()"> 
                         </div>
                     </div>
                     <div class="row">
                         <div class="col-md-5 col-sm-12">
                             <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].PLANNED_END_DATE}}">{{vm.vari[0].PLANNED_END_DATE}}</label>
-                            <input type="date" class="form-control" ng-model="vm.record.plannedEndDate" ng-change="vm.domain.recordIsEdited()">
+                            <input type="date" class="form-control" ng-model="vm.record.plannedEndDate" ng-change="vm.domain.recordIsEdited()" ng-disabled ="vm.isScreenReadOnly()">
                         </div>
                         <div class="col-md-5 col-sm-12">
                             <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].END_TIME}}">{{vm.vari[0].END_TIME}}</label>
                             <input type="text" maxlength="10" class="form-control" ng-model="vm.record.endTime"
-                                ng-change="vm.domain.recordIsEdited()">
+                                ng-change="vm.domain.recordIsEdited()" ng-disabled ="vm.isScreenReadOnly()">
                         </div>
                         <div class="col-md-2 col-sm-12">
                             <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].MAX_ATTENDEES}}">{{vm.vari[0].MAX_ATTENDEES}}</label>
                             <input type="text" maxlength="5" class="form-control" ng-model="vm.record.maxAttendees"
-                                ng-change="vm.domain.recordIsEdited()">
+                                ng-change="vm.domain.recordIsEdited()" ng-disabled ="vm.isScreenReadOnly()">
                         </div>
                     </div>
 
@@ -150,7 +150,7 @@
                                 <label>{{vm.vari[0].TESTING_REQUIRED}}</label>
                                 <!-- <div id="testingReqChkBox" dx-check-box="{value: undefined, onValueChanged: checkBoxToggled}"
                                     ng-model="vm.record.testingReq"></div> -->
-                                    <input type="checkbox" ng-model="vm.record.testingReq" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.domain.recordIsEdited()">
+                                    <input type="checkbox" ng-model="vm.record.testingReq" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.domain.recordIsEdited()" ng-disabled ="vm.isScreenReadOnly()">
                             </div>
                         </div>
                         <div class="row">
@@ -158,7 +158,7 @@
                                 <label>{{vm.vari[0].CERTIFICATE_REQUIRED}}</label>
                                 <!-- <div id="certificateReqChkBox" dx-check-box="{value: undefined, onValueChanged: checkBoxToggled}"
                                     ng-model="vm.record.certificateReq"></div> -->
-                                    <input type="checkbox" ng-model="vm.record.certificateReq" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.domain.recordIsEdited()">
+                                    <input type="checkbox" ng-model="vm.record.certificateReq" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.domain.recordIsEdited()" ng-disabled ="vm.isScreenReadOnly()">
                             </div>
                         </div>
                         <div class="row">
@@ -166,14 +166,14 @@
                                 <label>{{vm.vari[0].GRADE_REQUIRED}}</label>
                                 <!-- <div id="gradeReqChkBox" dx-check-box="{value: undefined, onValueChanged: checkBoxToggled}"
                                     ng-model="vm.record.gradeReq"></div> -->
-                                <input type="checkbox" ng-model="vm.record.gradeReq" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.domain.recordIsEdited()">
+                                <input type="checkbox" ng-model="vm.record.gradeReq" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.domain.recordIsEdited()" ng-disabled ="vm.isScreenReadOnly()">
                             </div>
                         </div>
                         <div class="row">
                             <div class="col-md-3 col-sm-6">
                                 <div class="equal-margin">
                                     <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].GRADE_PARAMETERS}}">{{vm.vari[0].GRADE_PARAMETERS}}</label>
-                                    <input type="text" maxlength="10" class="form-control" ng-model="vm.record.gradeParams">
+                                    <input type="text" maxlength="10" class="form-control" ng-model="vm.record.gradeParams" ng-disabled ="vm.isScreenReadOnly()">
                                 </div>
                             </div>
                         </div>
@@ -184,7 +184,7 @@
                                 <label>{{vm.vari[0].REFRESHER_COURSE_ONLY}}</label>
                                 <!-- <div id="refresherCourseOnlyChkBox" dx-check-box="{value: undefined, onValueChanged: checkBoxToggled}"
                                     ng-model="vm.record.refresherCourseOnly"></div> -->
-                                <input type="checkbox" ng-model="vm.record.refresherCourseOnly" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.domain.recordIsEdited()">
+                                <input type="checkbox" ng-model="vm.record.refresherCourseOnly" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.domain.recordIsEdited()" ng-disabled ="vm.isScreenReadOnly()">
                             </div>
                         </div>
                     </fieldset>
@@ -204,7 +204,7 @@
                             <div class="col-md-10 col-sm-10">
                                 <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].BUDGET}}">{{vm.vari[0].BUDGET}}</label>
                                 <input type="number"  class="form-control" ng-model="vm.record.courseBudget"
-                                    ng-change="vm.domain.recordIsEdited()">
+                                    ng-change="vm.domain.recordIsEdited()" ng-disabled ="vm.isScreenReadOnly()">
                             </div>
                         </div>
                         <div class="row">
@@ -212,14 +212,14 @@
                                 <label>{{vm.vari[0].BUDGET_APPROVED}}</label>
                                 <!-- <div id="budgetApprovedChkBox" dx-check-box="{value: undefined, onValueChanged: checkBoxToggled}"
                                     ng-model="vm.record.budgetApproved"></div> -->
-                                <input type="checkbox" ng-model="vm.record.budgetApproved" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.domain.recordIsEdited()">
+                                <input type="checkbox" ng-model="vm.record.budgetApproved" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.domain.recordIsEdited()" ng-disabled ="vm.isScreenReadOnly()">
                             </div>
                         </div>
                         <div class="row">
                             <div class="col-md-10 col-sm-10">
                                 <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].ACTUAL_COST}}">{{vm.vari[0].ACTUAL_COST}}</label>
                                 <input type="number"  class="form-control" ng-model="vm.record.actualCost"
-                                    ng-change="vm.domain.recordIsEdited()">
+                                    ng-change="vm.domain.recordIsEdited()" ng-disabled ="vm.isScreenReadOnly()">
                             </div>
                         </div>
                     </fieldset>
@@ -232,7 +232,7 @@
                                 <label>{{vm.vari[0].SURVEY_REQUIRED}}</label>
                                 <!-- <div id="surveyReqChkBox" dx-check-box="{value: undefined, onValueChanged: checkBoxToggled}"
                                     ng-model="vm.record.surveyReq"></div> -->
-                                <input type="checkbox" ng-model="vm.record.surveyReq" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.domain.recordIsEdited()">
+                                <input type="checkbox" ng-model="vm.record.surveyReq" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.domain.recordIsEdited()" ng-disabled ="vm.isScreenReadOnly()">
                             </div>
                         </div>
                         <div class="row">
@@ -240,7 +240,7 @@
                                 <label>{{vm.vari[0].FOLLOW_UP_SURVEY_REQ }}</label>
                                 <!-- <div id="followupSurveyReqChkBox" dx-check-box="{value: undefined, onValueChanged: checkBoxToggled}"
                                     ng-model="vm.record.followupSurveyReq"></div> -->
-                                <input type="checkbox" ng-model="vm.record.followupSurveyReq" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.domain.recordIsEdited()" ng-disabled="vm.record.surveyReq != 'T'">
+                                <input type="checkbox" ng-model="vm.record.followupSurveyReq" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.domain.recordIsEdited()" ng-disabled="vm.record.surveyReq != 'T' || vm.isScreenReadOnly()" >
                             </div>
                         </div>
                         <div class="row">
@@ -249,9 +249,9 @@
                                 <!-- <input type="text" maxlength="30" class="form-control" ng-model="vm.record.surveyFreq" readonly> -->
                                 <select class="form-control" 
                                     ng-model="vm.record.surveyFreq" 
-                                    ng-change="vmdomain.recordIsEdited()"
+                                    ng-change="vm.domain.recordIsEdited()"
                                     ng-options="x for x in vm.domain.followUpFrequencyList"
-                                    ng-disabled="vm.record.surveyReq != 'T' || vm.record.followupSurveyReq != 'T'">
+                                    ng-disabled="vm.record.surveyReq != 'T' || vm.record.followupSurveyReq != 'T' || vm.isScreenReadOnly()">
                                     <option value="" ></option>
                                 </select>
                             </div>
@@ -284,13 +284,13 @@
                 <div class="row">
                     <div class="col-md-3 col-sm-4">
                         <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DATE_COMPLETED}}">{{vm.vari[0].DATE_COMPLETED}}</label>
-                        <input type="date" class="form-control" ng-model="vm.record.dateCompleted" ng-change="vm.domain.recordIsEdited()">
+                        <input type="date" class="form-control" ng-model="vm.record.dateCompleted" ng-change="vm.domain.recordIsEdited()" ng-disabled ="vm.isScreenReadOnly()">
                     </div>
                     <div class="pull-left" style="margin-top: 19px;">
                         <label>{{vm.vari[0].UPDATE_PERSONNEL_TO_SKILL_REL}}</label>
                         <!-- <div id="updatePersonnelToSkillRelChkBox" dx-check-box="{value: undefined, onValueChanged: checkBoxToggled}"
                             ng-model="vm.record.updatePersonnelToSkillRel"></div> -->
-                        <input type="checkbox" ng-model="vm.record.updatePersonnelToSkillRel" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.domain.recordIsEdited()">
+                        <input type="checkbox" ng-model="vm.record.updatePersonnelToSkillRel" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.domain.recordIsEdited()" ng-disabled ="vm.isScreenReadOnly()">
                     </div>
                     <div class="col-md-3 col-sm-4">
             

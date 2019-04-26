@@ -1,4 +1,4 @@
-// LINT_TAG D6C9AFF0E3314F66A956E93BB9D39748F96F7358925C5DDC41B7E17EA417BFAB
+// LINT_TAG 930083924DCEAA024C818BA50F878D1097AF11A7A4B9859ED24641CC31CE0745
 'use strict';
 import $log from 'hlog';
 import SpcParametersController from '../spcParameters.controller'
@@ -10,11 +10,14 @@ class SpcParametersCommentsController extends SpcParametersController {
         this.location = $location;
         this.spcParametersCommentsService = spcParametersCommentsService;
         this.parentScope = $scope.$parent.$parent;
+        this.timeout = $timeout;
         let self = this;
 
         this.loading = false;
         let editable = document.getElementById('commentsMemo');
-        editable.addEventListener('input', () => { this.updateSpcParametersCommentsText(); });
+        editable.addEventListener('input', () => {
+            this.updateSpcParametersCommentsText();
+        });
         this.scope.$on('SPC_PARAMETERS_RECORD_CHANGED', (event, arg) => {
             this.initializeAttachmentBar();
             this.loadSpcParametersComments();
@@ -47,7 +50,6 @@ class SpcParametersCommentsController extends SpcParametersController {
         if(!this.loading && $('#commentsMemo').html() != this.domain.currentSelectedRecord.commentsText) {
             this.domain.currentSelectedRecord.commentsUpdated = true;
             this.domain.currentSelectedRecord.commentsText = $('#commentsMemo').html();
-            setTimeout(() => { this.dataModified(); }, 0);
         }
     }
 
@@ -70,14 +72,20 @@ class SpcParametersCommentsController extends SpcParametersController {
                         this.domain.currentSelectedRecord.commentsUpdated = false;
                         this.domain.currentSelectedRecord.commentsText = data.memoHtml;
                         $('#commentsMemo').html(data.memoHtml);
-                        setTimeout(() => { this.loading = false; }, 300);
+                        this.timeout(() => { this.loading = false; }, 300);
                     }
                 });
             } else {
+                this.loading = true;
                 this.domain.currentSelectedRecord.commentsUpdated = false;
                 this.domain.currentSelectedRecord.commentsText = '';
                 $('#commentsMemo').html('');
+                this.timeout(() => { this.loading = false; }, 300);
             }
+        } else if(this.domain.currentSelectedRecord && this.domain.currentSelectedRecord.commentsUpdated) {
+            this.loading = true;
+            $('#commentsMemo').html(this.domain.currentSelectedRecord.commentsText);
+            this.timeout(() => { this.loading = false; }, 300);
         }
     }
        
