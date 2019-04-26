@@ -1,4 +1,4 @@
-// LINT_TAG CC668A7566DAC0974A950A39D4404E48F5B8D6BA2ED01BDC6EE0EB35DF6C07
+// LINT_TAG 6D1B8F3D1D26961D114DB17A664BCC034BAC4E016C246ECD9178100391136849
 'use strict';
 import BusinessUnitSetupController from '../../businessUnitSetup.controller';
 import { openSecurityGroupFindForm } from '../../../../common/securityGroupFindForm/securityGroupFindForm.controller';
@@ -190,7 +190,7 @@ class businessUnitGeneralInterfaceController extends BusinessUnitSetupController
 
     redirectTo(to, query) {
         let params = query;
-        this.$state.go('app.configurationinterface.schedule', {'listData': params, 'agentData': null});
+        this.$state.go('app.configurationinterface.agentlog', {'listData': params, 'agentData': null});
     }
 
 }
