@@ -16,6 +16,7 @@ import com.tiptech.tipqadatamodel.domain.QTypeFields;
 import com.tiptech.tipqadatamodel.dto.QFieldDTO;
 import com.tiptech.tipqadatamodel.dto.QueryChoiceDTO;
 import com.tiptech.tipqadatamodel.dto.QueryOperationDTO;
+import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
 import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.List;
@@ -318,7 +319,7 @@ public class QueryDAO {
             
             String sql = grp.getQuery();
             List<QueryChoiceDTO> choices = null;
-            if ( sql != null ) {
+            if ( !isNullorEmpty(sql)) {
                 NativeQuery query = session.createNativeQuery( sql )
                         .addScalar( "VAL", StandardBasicTypes.STRING );
                 if ( sql.contains( ":businessUnit" ) ) {
