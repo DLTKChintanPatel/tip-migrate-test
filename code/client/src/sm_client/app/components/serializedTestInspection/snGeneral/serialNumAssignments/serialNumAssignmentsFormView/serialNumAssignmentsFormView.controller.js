@@ -1,4 +1,4 @@
-// LINT_TAG F1AF6025B7A5F3DFE9B4827D19185B780ED0D4B402F66583158B2437520B3F8B
+// LINT_TAG 2B4F5C70C7F37B00937F743168380DCBD3C3E4522D8ED01330AEFEE6EB13B389
 'use strict';
 import $log from 'hlog';
 import SerialNumAssignments from '../serialNumAssignments.controller';
@@ -19,6 +19,7 @@ class SerialNumAssignmentsFormViewController extends SerialNumAssignments {
         this.location =  $location;
         this.fromState = $stateParams.fromState;
         this.$state = $state;
+        this.timeout = $timeout;
         this.domain = serialnumassignmentsdomain;
         this.serialNumAssignmentsFormViewService = serialNumAssignmentsFormViewService;
         this.parentScope = $scope.$parent.$parent.vm;
@@ -55,8 +56,9 @@ class SerialNumAssignmentsFormViewController extends SerialNumAssignments {
             self.loadCommentData();
          });
 
-         this.initAttachmentBars();
-         this.loadCommentData();
+        this.initAttachmentBars();
+        
+        this.timeout(() => { this.loadCommentData(); }, 0);
     }
 
     initAttachmentBars () {
@@ -80,7 +82,7 @@ class SerialNumAssignmentsFormViewController extends SerialNumAssignments {
         if(this.domain.selectedListRow){
             this.domain.selectedListRow.dateModifiedString = this.domain.selectedListRow ? this.frmtDateToDate(this.domain.selectedListRow.dateModified) : "";
         }
-        $('#snComments').attr('contenteditable',true);
+        $('#snComments').attr('contenteditable', !this.isSerialNumAssignmentsViewOnly());
         this.loadCommentsTextData();
     }
 
