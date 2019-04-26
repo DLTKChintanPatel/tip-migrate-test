@@ -46,6 +46,10 @@ public class TmSetup  extends DomainBase {
      private String absenceNotificationTo;
      private Long daysToSkillExpire;
      private String skillClassValidate;
+     
+     private String isActive = "F";
+     private String commentsText;
+     private String isCommentRevised;
 
     public TmSetup() {
     }
@@ -311,8 +315,29 @@ public class TmSetup  extends DomainBase {
         this.skillClassValidate = skillClassValidate;
     }
 
+    public String getIsActive() {
+        return isActive;
+    }
 
+    public void setIsActive(String isActive) {
+        this.isActive = isActive;
+    }
 
+    public String getCommentsText() {
+        return commentsText;
+    }
+
+    public void setCommentsText(String commentsText) {
+        this.commentsText = commentsText;
+    }
+
+    public String getIsCommentRevised() {
+        return isCommentRevised;
+    }
+
+    public void setIsCommentRevised(String isCommentRevised) {
+        this.isCommentRevised = isCommentRevised;
+    }
 
 }
 

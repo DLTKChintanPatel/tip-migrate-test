@@ -284,7 +284,7 @@ public class TestInspectController {
     
     @RequestMapping(value = "sn/updateSnSetup", method = RequestMethod.PUT)
     public @ResponseBody
-    UpdateSnSetupRequestDTO getViewDpmResultsQueryResult(@RequestBody UpdateSnSetupRequestDTO request) {
+    UpdateSnSetupRequestDTO updateSnSetupParams(@RequestBody UpdateSnSetupRequestDTO request) {
         UpdateSnSetupRequestDTO response = null;
         try {
             response = testInspectService.updateSnSetup(request);

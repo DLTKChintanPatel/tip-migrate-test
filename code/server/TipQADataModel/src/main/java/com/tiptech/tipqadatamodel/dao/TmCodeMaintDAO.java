@@ -17,12 +17,18 @@ import com.tiptech.tipqadatamodel.domain.TmSurveyFreq;
 import com.tiptech.tipqadatamodel.domain.TmTrainingMethod;
 import com.tiptech.tipqadatamodel.domain.TmTrainingType;
 import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
+import java.util.Date;
 import java.util.List;
 import org.hibernate.Criteria;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
+import org.hibernate.Transaction;
+import org.hibernate.criterion.DetachedCriteria;
 import org.hibernate.criterion.Order;
+import org.hibernate.criterion.Projection;
+import org.hibernate.criterion.Projections;
 import org.hibernate.criterion.Restrictions;
+import org.hibernate.criterion.Subqueries;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
@@ -371,8 +377,47 @@ public class TmCodeMaintDAO extends BaseDAO{
         Criteria cr = session.createCriteria(TmSetup.class);
         cr.add(Restrictions.eq("businessUnit", businessUnit));
         cr.addOrder((Order.desc("tmsetupSn")));
-        List<TmSetup> trainingType = cr.list();   
-        return trainingType;        
+        List<TmSetup> tmSetupList = cr.list();   
+        tmSetupList.get(0).setIsActive("A");
+        return tmSetupList;        
+    }
+    
+    public TmSetup getTmSetupRecord (String businessUnit){
+        Session session = sessionFactory.getCurrentSession();
+        DetachedCriteria maxRevisionQuery = DetachedCriteria.forClass(TmSetup.class);
+        Projection proj = Projections.max("tmsetupSn");
+        maxRevisionQuery.add(Restrictions.eq("businessUnit", businessUnit));
+        maxRevisionQuery.setProjection(proj);
+
+        Criteria cr = session.createCriteria(TmSetup.class);
+        cr.add(Restrictions.eq("businessUnit", businessUnit));
+        cr.add(Subqueries.propertyEq("tmsetupSn", maxRevisionQuery));
+        TmSetup result = (TmSetup) cr.uniqueResult();   
+        return result;
+    }
+    
+    public void saveTmSetup(TmSetup tmSetup) throws Exception {
+        Transaction tx = null;
+        Session session = sessionFactory.openSession();
+        
+        try {  //This list should never be so big we need to commit in batches. 
+            Date currentDate = dateUtils.getCurrentDBDate();
+            tmSetup.setRevisionDate(currentDate);
+//            snSetup.setSnsetupSn(snSetup.getSnsetupSn() + 1); DDD: added in the service
+            tx = session.beginTransaction();
+            tx.setTimeout( 1000 );
+            session.save( tmSetup );
+            tx.commit();
+//                session.flush();  //Hibernate doesn't connect to the pk generator so a flush after each save is needed.
+            session.clear();
+            session.close();
+        } catch ( Exception e ) {
+            if ( tx != null ) {
+                tx.rollback();
+            }
+            session.close();
+            throw e;
+        }
     }
     
     public List<TmCourseTemplates> getTmCourseTemplateList (String businessUnit, String courseId, String courseDesc, String RStatus){

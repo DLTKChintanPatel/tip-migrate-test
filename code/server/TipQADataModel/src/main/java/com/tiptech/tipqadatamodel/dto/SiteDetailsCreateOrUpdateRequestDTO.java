@@ -1,6 +1,7 @@
-// LINT_TAG 8EA4793219411CA64772904AC29CEE35E2906B6BC6420F07E5FF6346BE4DB8D1
+// LINT_TAG 7B03417E3F3B5B60E39236650FF61039801CD66382ED248E27B348DC0BF08EDA
 package com.tiptech.tipqadatamodel.dto;
 
+import com.fasterxml.jackson.annotation.JsonProperty;
 import java.math.BigDecimal;
 
 public class SiteDetailsCreateOrUpdateRequestDTO {
@@ -66,8 +67,9 @@ public class SiteDetailsCreateOrUpdateRequestDTO {
      private String codeUsedForUid;
      private String defaultInternalContact1;
      private String defaultInternalContact2;     
-     
+     @JsonProperty("isSmCreating")
      private String isSmCreating;
+     @JsonProperty("isSmUpdating")
      private String isSmUpdating;
      private String isReportsUpdating;
      private String isOnlySite;
