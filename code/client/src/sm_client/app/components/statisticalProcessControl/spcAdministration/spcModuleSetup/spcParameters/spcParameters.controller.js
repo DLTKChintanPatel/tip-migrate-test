@@ -1,4 +1,4 @@
-// LINT_TAG 69D578833713B0CCEAEFAD9959A71C11A52E0A4502C07FE2995D1288813B7D99
+// LINT_TAG 1D4AE3E9AA3480F461F9DFDEA250A66AE3E4F4BA7457080B23ACD04505CBC3FE
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../../../components.controller';
@@ -18,7 +18,7 @@ class SpcParametersController extends ComponentController {
         if(!this.$state.previousState.name.includes("app.statisticalprocesscontrol.spcparameters")){
             this.domain.clear();
         }
-        this.domain.readOnly = this.userData.menuAccessMap.SPCfrmSpcSetup481 && this.userData.menuAccessMap.SPCfrmSpcSetup481 === 'E';
+        this.domain.readOnly = !this.userData.menuAccessMap.SPCfrmSpcSetup481 || this.userData.menuAccessMap.SPCfrmSpcSetup481.accessType !== 'E';
         $log.info("SpcParameters:", this);
         if (!this.vari) {
             this.initLanguage(timeout);
