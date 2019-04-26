@@ -699,7 +699,10 @@ public class CustomDataCaptureService {
                     request.getAppliesToRI(), 
                     request.getAppliesToIP(), 
                     request.getAppliesToCH(), 
-                    request.getAppliesToCA());
+                    request.getAppliesToCA(),
+                    request.getAppliesToAM(),
+                    request.getAppliesToDM(),
+                    request.getAppliesToGT());
             
             if(!customElements.isEmpty()) {
                 response.setMessage("DUPLICATE_DATA_SEGMENT_ALREADY_EXIST");
@@ -752,7 +755,7 @@ public class CustomDataCaptureService {
                     customElementCreateReq.getBusinessUnit(), customElementCreateReq.getAppliesToOperation(), 
                     customElementCreateReq.getAppliesToNC(), customElementCreateReq.getAppliesToRI(), 
                     customElementCreateReq.getAppliesToIP(), customElementCreateReq.getAppliesToCH(),
-                     customElementCreateReq.getAppliesToCA());
+                     customElementCreateReq.getAppliesToCA(), customElementCreateReq.getAppliesToAM(), customElementCreateReq.getAppliesToDM(), customElementCreateReq.getAppliesToGT());
             if(customElements.size() > 0) {
                 customElementCreateReq.setGUiElementsPk(customElements.get(0).getGUiElementsPk());
                 customElementCreateReq.setRevision(customElements.get(0).getRevision());
@@ -1717,7 +1720,7 @@ public class CustomDataCaptureService {
         List<GUiElements> customElements = customElementDao.findCustomElements(
                 request.getLabel(), request.getElementType(), request.getBusinessUnit(), 
                 request.getAppliesToOperation(), request.getAppliesToNC(), request.getAppliesToRI(), request.getAppliesToIP(), 
-                request.getAppliesToCH(), request.getAppliesToCA());
+                request.getAppliesToCH(), request.getAppliesToCA(), request.getAppliesToAM(), request.getAppliesToDM(), request.getAppliesToGT());
         List<CustomElementDTO> customElementsDto = new ArrayList<>();
         for(GUiElements element : customElements){
             CustomElementDTO customElement = new CustomElementDTO();

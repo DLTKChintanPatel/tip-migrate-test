@@ -12,6 +12,7 @@ public class GtCustomDataSaveRequestDTO {
     private List<NcCustomElementDataDTO> customElementsData;
     private String loginId;
     private long toolNum;
+    private String screenName;
     private String businessUnit;
 
     public List<NcCustomElementDataDTO> getCustomElementsData() {
@@ -38,6 +39,14 @@ public class GtCustomDataSaveRequestDTO {
         this.toolNum = toolNum;
     }
 
+    public String getScreenName() {
+        return screenName;
+    }
+
+    public void setScreenName(String screenName) {
+        this.screenName = screenName;
+    }
+    
     public String getBusinessUnit() {
         return businessUnit;
     }

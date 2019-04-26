@@ -1,4 +1,4 @@
-// LINT_TAG D18117DB34FBF2E89C60640A631D21AB673CBA3C8753A0241BC90BF135C418EB
+// LINT_TAG FBE6549628C752B7B4ABEB51BE3EA7266A17480366C5A37F393B990F7976A2E
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -453,7 +453,9 @@ public class InspectionService {
         for(IpRecordToProc procRec : recordToProcess){
             GProcessCodes tempProcCode = gProcessCodesDAO.getProcessCode(procRec.getProcessCode(), businessUnits, EnumTypes.MODULE_NAME.IP, false);
             IpRecordToProcDTO tempProcessToProc = new IpRecordToProcDTO();
-            BeanUtils.copyProperties(tempProcessToProc, tempProcCode);
+            if(!isNull(tempProcCode)) {
+                BeanUtils.copyProperties(tempProcessToProc, tempProcCode);
+            }
             tempProcessToProc.setIpRecordToProcPk(procRec.getIpRecordToProcPk());
             tempProcessToProc.setDateModified(procRec.getDateModified());
             tempProcessToProc.setWhoModified(procRec.getWhoModified());

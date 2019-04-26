@@ -2,6 +2,12 @@
 package com.tiptech.tipqadatamodel.dto;
 
 import com.fasterxml.jackson.annotation.JsonProperty;
+import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
+import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
+import com.tiptech.tipqadatamodel.util.JsonDateDetailedDeserializer;
+import com.tiptech.tipqadatamodel.util.JsonDateDetailedSerializer;
+import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
 import java.math.BigDecimal;
 import java.util.Date;
 import java.util.List;
@@ -24,8 +30,14 @@ public class TmClassScheduleDTO {
     private String roomSetup;
     private String trainingLocation;
     private String instructorId;
+    @JsonSerialize(using=JsonDateSerializer.class)
+    @JsonDeserialize(using=JsonDateDeserializer.class)
     private Date plannedStartDate;
+    @JsonSerialize(using=JsonDateSerializer.class)
+    @JsonDeserialize(using=JsonDateDeserializer.class)
     private Date plannedEndDate;
+    @JsonSerialize(using=JsonDateSerializer.class)
+    @JsonDeserialize(using=JsonDateDeserializer.class)
     private Date dateCompleted;
     private String startTime;
     private String endTime;
@@ -58,6 +70,9 @@ public class TmClassScheduleDTO {
     private String courseDesc;
     //GInspSkillLevel
     private String skillDesc;
+    //MemoText
+    private String classPurpose;
+    private String instructorComments;
 
     private List<TmSchedulingDTO> tmSchedulingDTO;
     List<CustomDataDTO> additionalFields;
@@ -413,5 +428,23 @@ public class TmClassScheduleDTO {
     public void setAdditionalFields(List<CustomDataDTO> additionalFields) {
         this.additionalFields = additionalFields;
     }
+
+    public String getClassPurpose() {
+        return classPurpose;
+    }
+
+    public void setClassPurpose(String classPurpose) {
+        this.classPurpose = classPurpose;
+    }
+
+    public String getInstructorComments() {
+        return instructorComments;
+    }
+
+    public void setInstructorComments(String instructorComments) {
+        this.instructorComments = instructorComments;
+    }
+    
+    
 
 }

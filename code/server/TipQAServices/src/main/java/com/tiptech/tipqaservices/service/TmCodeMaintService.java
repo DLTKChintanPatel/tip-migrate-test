@@ -12,6 +12,7 @@ import com.tiptech.tipqadatamodel.domain.TmJobCode;
 import com.tiptech.tipqadatamodel.domain.TmPersonnelClass;
 import com.tiptech.tipqadatamodel.domain.TmPersonnelType;
 import com.tiptech.tipqadatamodel.domain.TmRoomSetup;
+import com.tiptech.tipqadatamodel.domain.TmSetup;
 import com.tiptech.tipqadatamodel.domain.TmSurveyFreq;
 import com.tiptech.tipqadatamodel.domain.TmTrainingMethod;
 import com.tiptech.tipqadatamodel.domain.TmTrainingType;
@@ -49,6 +50,11 @@ import com.tiptech.tipqadatamodel.dto.TrainingTypeListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.TrainingTypeListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.TrainingTypeUpdateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.TrainingTypeUpdateResponseDTO;
+import com.tiptech.tipqadatamodel.util.DateUtils;
+import com.tiptech.tipqadatamodel.util.PropertyHelper;
+import com.tiptech.tipqaservices.dto.TmSetupUpdateRequestDTO;
+import java.io.IOException;
+import java.security.InvalidParameterException;
 //import com.tiptech.tipqadatamodel.util.DateUtils;
 import java.util.List;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -62,11 +68,15 @@ import org.springframework.stereotype.Service;
 @Service(value = "TmCodeMaintService")
 public class TmCodeMaintService {
     
-//    @Autowired
-//    private UserInfo userInfo;
-//
-//    @Autowired
-//    private DateUtils dateUtils;
+    @Autowired
+    private UserInfo userInfo;
+
+    @Autowired
+    private DateUtils dateUtils;
+    
+    @Autowired
+    MemoService memoService;
+    
 
     @Autowired
     private BusinessUnitService businessUnitService;
@@ -269,6 +279,25 @@ public class TmCodeMaintService {
     public TmParametersListResponseDTO tmParametersList(TmParametersListRequestDTO req) {
         TmParametersListResponseDTO response = new TmParametersListResponseDTO();
         response.setSetupList(tmCodeMaintDAO.getTmSetupList(req.getBusinessUnit()));
+        return response;
+    }
+    
+    public TmSetupUpdateRequestDTO updateTmSetup(TmSetupUpdateRequestDTO request) throws InvalidParameterException, IOException, Exception{
+        TmSetupUpdateRequestDTO response = new TmSetupUpdateRequestDTO();
+        TmSetup potentiallyUpdatedTmSetup = request.getTmSetupRecord();
+        TmSetup tmSetupFromDb = tmCodeMaintDAO.getTmSetupRecord(request.getBusinessUnit());
+        String[] excludedProperties = {"isCommentRevised", "commentsText","isActive","tmSetupPk","tmsetupSn"};
+        boolean isUpdated = (PropertyHelper.isModified(tmSetupFromDb, potentiallyUpdatedTmSetup, false, excludedProperties) ||
+                        ("T".equalsIgnoreCase(potentiallyUpdatedTmSetup.getIsCommentRevised())));
+        if(isUpdated){
+            if("T".equalsIgnoreCase(potentiallyUpdatedTmSetup.getIsCommentRevised())){
+                potentiallyUpdatedTmSetup.setCommentsMtsn(memoService.saveMemoHtml("TM", potentiallyUpdatedTmSetup.getBusinessUnit(), potentiallyUpdatedTmSetup.getCommentsText(), potentiallyUpdatedTmSetup.getCommentsMtsn()));
+            }
+            potentiallyUpdatedTmSetup.setRevisedBy(userInfo.getLoginId());
+            potentiallyUpdatedTmSetup.setTmsetupSn(potentiallyUpdatedTmSetup.getTmsetupSn() + 1);
+            tmCodeMaintDAO.saveTmSetup(potentiallyUpdatedTmSetup);
+            response.setTmSetupRecord(potentiallyUpdatedTmSetup);
+        }
         return response;
     }
 }

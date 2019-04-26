@@ -1,4 +1,4 @@
-// LINT_TAG 11ED1D45F65004E2F550AE9821A7B1071F8EC3A69E43B6B15BEA8DE12F2C79D6
+// LINT_TAG 150D035D57B187148E807FD179705CA3A5BF04F736446440BE74B26ABFB0E242
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GInspSkillLevel;
@@ -12,6 +12,7 @@ import com.tiptech.tipqadatamodel.domain.TmJobCode;
 import com.tiptech.tipqadatamodel.domain.TmJobCodeToSkills;
 import com.tiptech.tipqadatamodel.dto.QueryOptionsDTO;
 import com.tiptech.tipqadatamodel.domain.TmTrainingClassHist;
+import com.tiptech.tipqadatamodel.domain.ZNextId;
 import com.tiptech.tipqadatamodel.dto.CustomDataDTO;
 import com.tiptech.tipqadatamodel.dto.SelectDTO;
 import com.tiptech.tipqadatamodel.dto.TmClassListRequestDTO;
@@ -594,6 +595,13 @@ public class TrainingManagementDAO extends BaseDAO {
          
     public void updateSaveTrainingClass(TmTrainingClass tmTrainingClass, Boolean isNewRecord) throws Exception{
         Transaction tx = null;
+        if(isNewRecord){
+            ZNextId zNextIdNonconform = null;
+            if(tmTrainingClass.getTrainingClassSn() == 0){
+                zNextIdNonconform = getNext("TM_TRAINING_CLASS", tmTrainingClass.getBusinessUnit(), "TRAINING_CLASS_SN");
+                tmTrainingClass.setTrainingClassSn(zNextIdNonconform.getNextId());
+            }
+        }
         Session session = sessionFactory.openSession();
         try {
             tx = session.beginTransaction();

@@ -1,4 +1,4 @@
-// LINT_TAG 325FE722F11788D68F1ED0B98599C288CCAC7B107C135074D6D5FDCAA13D6EDF
+// LINT_TAG 380282AD1D97C49A7EB97D353816840C4B8C050ED6CF877504AA56D862FFED37
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -536,7 +536,7 @@ public class TrainingManagementService {
         if(req.isIsClassUpdated()){
             //Save Training Class Data
             TmTrainingClass  tmTrainingClass = new TmTrainingClass();
-        PropertyHelper.copyProperties(tmClassScheduleDTO, tmTrainingClass, getNullPropertyNames(tmClassScheduleDTO));
+            PropertyHelper.copyProperties(tmClassScheduleDTO, tmTrainingClass, getNullPropertyNames(tmClassScheduleDTO));
             tmTrainingClass.setWhoModified(userInfo.getLoginId());
             tmTrainingClass.setDateModified(dateUtils.getCurrentDBDate());
             if(req.isIsNew()){
@@ -544,6 +544,14 @@ public class TrainingManagementService {
                 tmTrainingClass.setRStatus("A");
             }else{
                 tmTrainingClass.setRevision(tmClassScheduleDTO.getRevision() + 1);
+            }
+            if(!isNullorEmpty(req.getIsClassPurposeRevised()) && "T".equals(req.getIsClassPurposeRevised())){
+                long instMtsn = memoService.saveMemoHtml("TM", req.getBusinessUnit(), tmClassScheduleDTO.getClassPurpose(), tmTrainingClass.getTcMtsn());
+                tmTrainingClass.setTcMtsn(instMtsn);
+            }
+            if(!isNullorEmpty(req.getIsInstCommentsRevised()) && "T".equals(req.getIsInstCommentsRevised())){
+                long instMtsn = memoService.saveMemoHtml("TM", req.getBusinessUnit(), tmClassScheduleDTO.getInstructorComments(), tmTrainingClass.getTiMtsn());
+                tmTrainingClass.setTiMtsn(instMtsn);
             }
             trainingManagementDAO.updateSaveTrainingClass(tmTrainingClass, req.isIsNew());
         }else{
@@ -559,8 +567,8 @@ public class TrainingManagementService {
                 }else{
                     tmClassSchedule.setRevision(tmClassScheduleDTO.getRevision() + 1);
                 }     
-                    tmClassSchedule.setWhoModified(userInfo.getLoginId());
-                    tmClassSchedule.setDateModified(dateUtils.getCurrentDBDate());
+                tmClassSchedule.setWhoModified(userInfo.getLoginId());
+                tmClassSchedule.setDateModified(dateUtils.getCurrentDBDate());
                 trainingManagementDAO.updateSaveTmClassSchedule(tmClassSchedule, req.isIsNew());
                 
             }

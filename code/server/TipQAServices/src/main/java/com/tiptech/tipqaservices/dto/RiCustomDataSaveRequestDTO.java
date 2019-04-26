@@ -12,6 +12,7 @@ public class RiCustomDataSaveRequestDTO {
     private List<NcCustomElementDataDTO> customElementsData;
     private String loginId;
     private long risn;
+    private String screenName;
     private String businessUnit;
 
     public List<NcCustomElementDataDTO> getCustomElementsData() {
@@ -38,6 +39,14 @@ public class RiCustomDataSaveRequestDTO {
         this.risn = risn;
     }
 
+    public String getScreenName() {
+        return screenName;
+    }
+
+    public void setScreenName(String screenName) {
+        this.screenName = screenName;
+    }
+    
     public String getBusinessUnit() {
         return businessUnit;
     }

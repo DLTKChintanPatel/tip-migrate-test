@@ -9,6 +9,8 @@ public class SaveClassSchedulingRequestDTO extends BaseRequestDTO{
     private TmClassScheduleDTO tmClassScheduleDTO;
     private boolean isNew;
     private boolean isClassUpdated;
+    private String isClassPurposeRevised;
+    private String isInstCommentsRevised;
 
     public TmClassScheduleDTO getTmClassScheduleDTO() {
         return tmClassScheduleDTO;
@@ -33,5 +35,23 @@ public class SaveClassSchedulingRequestDTO extends BaseRequestDTO{
     public void setIsClassUpdated(boolean isClassUpdated) {
         this.isClassUpdated = isClassUpdated;
     }
+
+    public String getIsClassPurposeRevised() {
+        return isClassPurposeRevised;
+    }
+
+    public void setIsClassPurposeRevised(String isClassPurposeRevised) {
+        this.isClassPurposeRevised = isClassPurposeRevised;
+    }
+
+    public String getIsInstCommentsRevised() {
+        return isInstCommentsRevised;
+    }
+
+    public void setIsInstCommentsRevised(String isInstCommentsRevised) {
+        this.isInstCommentsRevised = isInstCommentsRevised;
+    }
+    
+    
 
 }
