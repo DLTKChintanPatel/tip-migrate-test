@@ -1,4 +1,4 @@
-// LINT_TAG 6F1186213FBD8C4F887D1BC017FBC01D61BED45446F2392AF727F41AB4D1209A
+// LINT_TAG 1816B82B71799B9EB444AB324483279450A7F2BFB49AE3115EA6A0E0D6757A82
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -84,7 +84,7 @@ public class TmPersonnelDAO {
             sql.append("\n");
         }
         
-        sql.append(" AND TM_PERSONNEL_BUM.BUSINESS_UNIT IN = :businessUnit ");
+        sql.append(" AND TM_PERSONNEL_BUM.BUSINESS_UNIT = :businessUnit ");
         String qStr = sql.toString();
         logger.debug(qStr);
         
