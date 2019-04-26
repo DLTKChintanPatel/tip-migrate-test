@@ -1,3 +1,4 @@
+// LINT_TAG 21118CE7F00991D2B0C737E578FEBC2218D4C737AFC6D7754C5667BAD3364739
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -152,20 +153,20 @@ public class SupplierCommunicationService {
             long closeMtsn = memoService.saveMemo("SR", letterSetup.getBusinessUnit(), memoText.getCloseText(), letterSetup.getCloseMtsn());
             letterSetup.setCloseMtsn(closeMtsn);
         }
-        letterSetup.setShowMonthlyRange((request.getLetterSetup().getShowMonthlyRange() == null) ? "": request.getLetterSetup().getShowMonthlyRange());
-        letterSetup.setShowNewCa((request.getLetterSetup().getShowNewCa() == null) ? "": request.getLetterSetup().getShowNewCa());
-        letterSetup.setShowLateResponse((request.getLetterSetup().getShowLateResponse() == null) ? "": request.getLetterSetup().getShowLateResponse());
-        letterSetup.setShowRFinalnc((request.getLetterSetup().getShowRFinalnc() == null) ? "": request.getLetterSetup().getShowRFinalnc());
-        letterSetup.setShowPFinalnc((request.getLetterSetup().getShowPFinalnc() == null) ? "": request.getLetterSetup().getShowPFinalnc());
-        letterSetup.setShowDelivery((request.getLetterSetup().getShowDelivery() == null) ? "": request.getLetterSetup().getShowDelivery());
-        letterSetup.setShowQuality((request.getLetterSetup().getShowQuality() == null) ? "": request.getLetterSetup().getShowQuality());
-        letterSetup.setShowQ1month((request.getLetterSetup().getShowQ1month() == null) ? "": request.getLetterSetup().getShowQ1month());
-        letterSetup.setShowO1month((request.getLetterSetup().getShowO1month() == null) ? "": request.getLetterSetup().getShowO1month());
-        letterSetup.setMonthCaHist((request.getLetterSetup().getMonthCaHist() == null) ? "": request.getLetterSetup().getMonthCaHist());
-        letterSetup.setMonthsNcHist((request.getLetterSetup().getMonthsNcHist() == null) ? "": request.getLetterSetup().getMonthsNcHist());
-        letterSetup.setMonthsDeliveryHist((request.getLetterSetup().getMonthsDeliveryHist() == null) ? "": request.getLetterSetup().getMonthsDeliveryHist());
-        letterSetup.setMonthsChartHist((request.getLetterSetup().getMonthsChartHist() == null) ? "": request.getLetterSetup().getMonthsChartHist());
-        letterSetup.setMonthsBlendedHist((request.getLetterSetup().getMonthsBlendedHist() == null) ? "": request.getLetterSetup().getMonthsBlendedHist());
+        letterSetup.setShowMonthlyRange((request.getLetterSetup().getShowMonthlyRange() == null) ? "F": request.getLetterSetup().getShowMonthlyRange());
+        letterSetup.setShowNewCa((request.getLetterSetup().getShowNewCa() == null) ? "F": request.getLetterSetup().getShowNewCa());
+        letterSetup.setShowLateResponse((request.getLetterSetup().getShowLateResponse() == null) ? "F": request.getLetterSetup().getShowLateResponse());
+        letterSetup.setShowRFinalnc((request.getLetterSetup().getShowRFinalnc() == null) ? "F": request.getLetterSetup().getShowRFinalnc());
+        letterSetup.setShowPFinalnc((request.getLetterSetup().getShowPFinalnc() == null) ? "F": request.getLetterSetup().getShowPFinalnc());
+        letterSetup.setShowDelivery((request.getLetterSetup().getShowDelivery() == null) ? "F": request.getLetterSetup().getShowDelivery());
+        letterSetup.setShowQuality((request.getLetterSetup().getShowQuality() == null) ? "F": request.getLetterSetup().getShowQuality());
+        letterSetup.setShowQ1month((request.getLetterSetup().getShowQ1month() == null) ? "F": request.getLetterSetup().getShowQ1month());
+        letterSetup.setShowO1month((request.getLetterSetup().getShowO1month() == null) ? "F": request.getLetterSetup().getShowO1month());
+        letterSetup.setMonthCaHist((request.getLetterSetup().getMonthCaHist() == null) ? "F": request.getLetterSetup().getMonthCaHist());
+        letterSetup.setMonthsNcHist((request.getLetterSetup().getMonthsNcHist() == null) ? "F": request.getLetterSetup().getMonthsNcHist());
+        letterSetup.setMonthsDeliveryHist((request.getLetterSetup().getMonthsDeliveryHist() == null) ? "F": request.getLetterSetup().getMonthsDeliveryHist());
+        letterSetup.setMonthsChartHist((request.getLetterSetup().getMonthsChartHist() == null) ? "F": request.getLetterSetup().getMonthsChartHist());
+        letterSetup.setMonthsBlendedHist((request.getLetterSetup().getMonthsBlendedHist() == null) ? "F": request.getLetterSetup().getMonthsBlendedHist());
         
         letterSetup.setRevisedBy(request.getLoginId());
         letterSetup.setRevisionDate(dateUtils.getCurrentDBDate());

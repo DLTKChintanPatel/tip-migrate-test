@@ -1,3 +1,4 @@
+// LINT_TAG 73CBD55F234B15D3A8E866CA5A395475838461792653E14C90C34C236E034944
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -71,12 +72,12 @@ public class SupplierCommunicationSaveRequestDTO {
 
     public boolean validate() throws Exception {
         boolean result; //= super.validate(); //To change body of generated methods, choose Tools | Templates.
-        if (this.getDatabaseType() == null || this.getLetterSetupQm() == null || this.getLetterSetup() == null) {
-            String message = "Supplier Communication Save request expects a value for the following : \nReceived the values :\nDatabase Type : " + getDatabaseType()
-                    + ":\nLetter Setup Qm : " + getLetterSetupQm()
-                    + ":\nLetter Setup : " + getLetterSetup();
-            throw new IllegalArgumentException(message);
-        }
+//        if (this.getDatabaseType() == null || this.getLetterSetupQm() == null || this.getLetterSetup() == null) {
+//            String message = "Supplier Communication Save request expects a value for the following : \nReceived the values :\nDatabase Type : " + getDatabaseType()
+//                    + ":\nLetter Setup Qm : " + getLetterSetupQm()
+//                    + ":\nLetter Setup : " + getLetterSetup();
+//            throw new IllegalArgumentException(message);
+//        }
         result = true;
 
         return result;
