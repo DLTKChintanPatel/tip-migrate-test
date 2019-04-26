@@ -112,7 +112,6 @@ class TmClassSchedulingController extends ComponentController {
 
     createNewSegment(){
         this.domain.createRecord();
-       
         let record = {
             businessUnit: this.userData.businessUnit,
             updatePersonnelToSkillRel: 'F',
