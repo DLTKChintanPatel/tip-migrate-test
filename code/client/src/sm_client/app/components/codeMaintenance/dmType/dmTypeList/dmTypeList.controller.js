@@ -1,4 +1,4 @@
-// LINT_TAG E81D3D31D54EC2A7E0EC53054E1E8BE11B1067FEC13B3E7A96A8922EC8ED6674
+// LINT_TAG 300F3C0CAF3E39830799A1B99F4F99EB12FFC5E751EE504E335FBDCE753FB650
 'use strict';
 import $log from 'hlog';
 import dmTypeController from '../dmType.controller';
@@ -11,11 +11,7 @@ class dmTypeListController extends dmTypeController {
         super('dmTypeList', dataService, dmtypedomain, dmTypeListService, $state, $stateParams, $q, $scope, $timeout);
         // super.activate();
         this.dataService = dataService;
-        this.scope = $scope;
-        this.domain = dmtypedomain;
         this.dmTypeListService = dmTypeListService;
-        this.userData = this.dataService.getUser().getUserData();
-        this.vari = this.dataService.returnLanguage();
         this.$state = $state;
 
         if($stateParams && $stateParams.accessType){
@@ -106,6 +102,7 @@ class dmTypeListController extends dmTypeController {
             this.domain.setDMType( e.data );
             this.domain.currentRecordIndex = this.domain.dmTypeListGridData.indexOf(e.data);
             this.domain.dmType = this.domain.dmTypeListGridData[this.domain.currentRecordIndex];
+            this.domain.dmTypeOriginal = angular.copy(this.domain.dmType);
             this.formatDate();
             if(gridDoubleClick(e)) {
                 this.$state.go("app.dmtype.dmtypeactivation");  

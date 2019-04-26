@@ -1,4 +1,4 @@
-// LINT_TAG 96ADB868DDEB31A8353A1058D58D6058F7A27579B083B66002FB18F88D925AE7
+// LINT_TAG 79195F5BACB1BCB93CEDD4F6687780ADFFE6893DC21C22ECFDC1AFB57BD0CE9F
 'use strict';
 import $log from 'hlog';
 import dmTypeController from '../dmType.controller';
@@ -8,11 +8,7 @@ class dmTypeVoidRevReassignController extends dmTypeController {
         super('dmTypeVoidRevReassign', dataService, dmtypedomain, dmTypeVoidRevReassignService, $state, $stateParams, $q, $scope, $timeout);
         // super.activate();
         this.dataService = dataService;
-        this.scope = $scope;
-        this.domain = dmtypedomain;
         this.dmTypeVoidRevReassignService = dmTypeVoidRevReassignService;
-        this.userData = this.dataService.getUser().getUserData();
-        this.vari = this.dataService.returnLanguage();
         this.manageScreenAccess();
 
         let self = this;
@@ -39,6 +35,20 @@ class dmTypeVoidRevReassignController extends dmTypeController {
         if(this.isDMTypeModuleViewOnly()){
             this.screenIsViewOnly = true;
         }
+    }
+
+    reassignPromptModified() {
+        if(this.domain.dmType.promptForCommentsReassign == 'F') {
+            this.domain.dmType.forceReassignComment = 'F';
+        }
+        this.dataModified();
+    }
+
+    reversePromptModified() {
+        if(this.domain.dmType.promptForCommentsReverse == 'F') {
+            this.domain.dmType.forceReverseComment = 'F';
+        }
+        this.dataModified();
     }
 
     cleanup ( eventType, event ) {
