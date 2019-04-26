@@ -1,4 +1,4 @@
-// LINT_TAG FD7B8DAF8C7F71D44369696F03527A7175E24C840B2877C0483B3BD0BF093E9A
+// LINT_TAG D26243F76266399E9891DA3BD21248A5D4ADCAD351D2B561A9761EC41EB7F3F7
 'use strict';
 import $log from 'hlog';
 import 'angular-ui';
@@ -11,7 +11,7 @@ import { openReceiverFindForm } from '../../common/receiverFindForm/receiverFind
 import { openPoNumberFindForm } from '../../common/poNumberFindForm/poNumberFindForm.controller';
 
 class SmAssociatedDocumentsController extends SupplierMasterController {
-    constructor ( smAssociatedDocumentsService, dataService, $state, suppliermasterdomain, $stateParams, $q, $scope, $compile, $location, restService ) {
+    constructor ( smAssociatedDocumentsService, dataService, $state, suppliermasterdomain, $stateParams, $q, $scope, $compile, $location, restService, $http) {
         super( 'smAssociatedDocuments', dataService, suppliermasterdomain, $state, $stateParams, $q, $scope, $location );
 
         this.location = $location;
@@ -39,6 +39,7 @@ class SmAssociatedDocumentsController extends SupplierMasterController {
         this.fileRef = [];
         this.disableSubmitBtn = true;
         this.attachedDocuments = [];
+        this.rowClickCount = 0;
         if ( !this.domain.accessMap.tsAssocDox7 ) {
             // should never get here as this tab should have been hidden
             this.userCanEdit = false;
@@ -52,6 +53,7 @@ class SmAssociatedDocumentsController extends SupplierMasterController {
         this.isSmAssocViewOnly = this.domain.getSupplierReadOnly();
         this.gridCanEdit = !this.isSmAssocViewOnly;
         this.submitGridCanEdit = true;
+        this.$http = $http;
 
         let self = this;
         $scope.$on('UPDATE_LANG',function(event,arg){
@@ -146,12 +148,27 @@ class SmAssociatedDocumentsController extends SupplierMasterController {
         gridConfig.onRowClick = ( e ) => {
             $log.info( 'onRowClick', e );
 
-            if ( e.data.dmsn === undefined || e.data.dmStatus != 'REL' ) {
+            // if ( e.data.dmsn === undefined || e.data.dmStatus != 'REL' ) {
+            //     e.cancel = true;
+            //     return;
+            // }
+            // if(gridDoubleClick(e)) {
+            //     this.showDocument( e.data );
+            // }
+            $log.info( 'onRowClick', e );
+            this.DMListRowSelectedData = e.data;
+            var dmsn = e.data.dmsn;
+            this.rowClickCount = this.rowClickCount + 1;
+            this.parentDmNumber = dmsn;
+            if (dmsn === undefined){
                 e.cancel = true;
-                return;
+                return;                                
             }
-            if(gridDoubleClick(e)) {
-                this.showDocument( e.data );
+            if(this.rowClickCount > 1 && this.temp_dmsn == dmsn){
+                this.validationBeforeDownload(e);  
+                this.rowClickCount = 0;
+            }else{
+                this.temp_dmsn = dmsn;
             }
         };
 
@@ -248,6 +265,64 @@ class SmAssociatedDocumentsController extends SupplierMasterController {
         gridConfig.stateStoring = initGridStateStoring( this, this.smAssociatedDocumentsGridContainer, this.smAssociatedDocumentsGenericName );
         gridConfig.onToolbarPreparing = ( e ) => getToolBarConfig( e, this, this.smAssociatedDocumentsGridContainer, this.smAssociatedDocumentsGenericName, this.gridConfigList, this.vari[0] );
         return gridConfig;
+    }
+
+    validationBeforeDownload(e){
+        let lang = this.vari[0];
+        let params= {
+            // businessUnit:  e.data.businessUnit,
+            businessUnit:  this.userData.businessUnit,
+            dmType: e.data.dmTypeCode
+        };
+        this.dataService.getDmType(params).then(dmTypeRtn => {
+            $log.info( 'DMType Received: ', dmTypeRtn.data );
+            let data = dmTypeRtn.data;
+            if ( data.message ) {
+                if ( lang[data.message] ) {
+                    this.warningMessage = lang[data.message];
+                } else {
+                    this.warningMessage = data.message;
+                }
+                angular.element( '#warningMess' ).modal( 'show' );
+            } else {
+                let dmType = data.dmType;
+                let dmDocumentDownloadRequestDTO = {
+                    dmsn: e.data.dmsn,
+                    docRev: e.data.docRev,
+                    fileName: e.data.filename,
+                    businessUnit:  data.businessUnit
+                };
+                this.dmDocumentDownloadRequestDTO = dmDocumentDownloadRequestDTO;
+                let currDate = new Date();
+            //    if((e.data.docSuperseded == "T") && (dmType.alwViewSupersededDoc == "M")){
+            //         this.warningMessage = this.vari[0].DM_SUPERSED_DOCUMENT_DOWNLOAD_YES_NO;
+            //         angular.element('#downloadWarningMessYesNo').modal('show');
+            //     }else if((e.data.docSuperseded == "T") && (dmType.alwViewSupersededDoc == "P")){
+            //         this.warningMessage =  this.vari[0].DM_SUPERSED_DOCUMENT_DOWNLOAD_OK;
+            //         angular.element('#warningMess').modal('show');
+            //     }else if((e.data.dmStatus == "OBS") && (dmType.alwViewObsDoc == "M")){
+            //         this.warningMessage = this.vari[0].DM_OBS_DOCUMENT_DOWNLOAD_YES_NO;
+            //         angular.element('#downloadWarningMessYesNo').modal('show');
+            //     }else if((e.data.dmStatus == "OBS") && (dmType.alwViewObsDoc == "P")){
+            //         this.warningMessage =  this.vari[0].DM_OBS_DOCUMENT_DOWNLOAD_OK;
+            //         angular.element('#warningMess').modal('show');
+            //     }else if((e.data.docReviewDate < this.dateToFrmtDate( currDate )) && (dmType.alwViewExpReviewDateDoc == "M")){
+            //         this.warningMessage = this.vari[0].DM_PERIODIC_DOCUMENT_DOWNLOAD_YES_NO;
+            //         angular.element('#downloadWarningMessYesNo').modal('show');
+            //     }else if((e.data.docReviewDate < this.dateToFrmtDate( currDate )) && (dmType.alwViewExpReviewDateDoc == "P")){
+            //         this.warningMessage =  this.vari[0].DM_PERIODIC_DOCUMENT_DOWNLOAD_OK;
+            //         angular.element('#warningMess').modal('show');
+            //     }else if((e.data.dmStatus == "REL")){
+                    this.showDocument(dmDocumentDownloadRequestDTO);
+                //}
+        
+            }
+        });
+        
+    }
+
+    showDocument(data) {
+        this.downloadFile(data);
     }
 
     loadSMAssociatedDocumentsGrid () {
@@ -390,69 +465,126 @@ class SmAssociatedDocumentsController extends SupplierMasterController {
         }
     }
 
-    showDocument ( rowData ) {
-        if(rowData.dmStatus != 'REL' ) {
-            return;
-        } else {
-            this.domain.setDomainData( rowData );
-            let dmDocumentDownloadRequestDTO = {
-                "dmsn":         rowData.dmsn,
-                "docRev":       rowData.docRev,
-                "fileName":     rowData.filename,
-                "businessUnit": this.userData.businessUnit
-            };
-            this.downloadFile( dmDocumentDownloadRequestDTO );
-        }
-    }
+    // showDocument ( rowData ) {
+    //     if(rowData.dmStatus != 'REL' ) {
+    //         return;
+    //     } else {
+    //         this.domain.setDomainData( rowData );
+    //         let dmDocumentDownloadRequestDTO = {
+    //             "dmsn":         rowData.dmsn,
+    //             "docRev":       rowData.docRev,
+    //             "fileName":     rowData.filename,
+    //             "businessUnit": this.userData.businessUnit
+    //         };
+    //         this.downloadFile( dmDocumentDownloadRequestDTO );
+    //     }
+    // }
 
-    downloadFile ( data ) {
-        this.API_BASE_URL = this.restService.getUrl();
+    // downloadFile ( data ) {
+    //     this.API_BASE_URL = this.restService.getUrl();
+    //     var url = this.API_BASE_URL + 'downloadDMDocument';
+    //     var form = document.createElement( "form" );
+    //     form.method = "POST";
+    //     form.action = url;
+    //     form.encoding = "application/x-www-form-urlencoded";
+
+    //     var hiddenField = document.createElement( "input" );
+    //     hiddenField.setAttribute( "type", "hidden" );
+    //     hiddenField.setAttribute( "name", "dmsn" );
+    //     hiddenField.setAttribute( "value", data.dmsn );
+    //     form.appendChild( hiddenField );
+
+    //     hiddenField = document.createElement( "input" );
+    //     hiddenField.setAttribute( "type", "hidden" );
+    //     hiddenField.setAttribute( "name", "docRev" );
+    //     hiddenField.setAttribute( "value", data.docRev );
+    //     form.appendChild( hiddenField );
+
+    //     hiddenField = document.createElement( "input" );
+    //     hiddenField.setAttribute( "type", "hidden" );
+    //     hiddenField.setAttribute( "name", "fileName" );
+    //     hiddenField.setAttribute( "value", data.fileName );
+    //     form.appendChild( hiddenField );
+
+    //     hiddenField = document.createElement( "input" );
+    //     hiddenField.setAttribute( "type", "hidden" );
+    //     hiddenField.setAttribute( "name", "businessUnit" );
+    //     hiddenField.setAttribute( "value", data.businessUnit );
+    //     form.appendChild( hiddenField );
+
+    //     hiddenField = document.createElement("input");
+    //     hiddenField.setAttribute("type", "hidden");
+    //     hiddenField.setAttribute("name", "useDmDocument");
+    //     hiddenField.setAttribute("value", false);
+    //     form.appendChild(hiddenField);
+
+    //     hiddenField = document.createElement( "input" );
+    //     hiddenField.setAttribute( "type", "hidden" );
+    //     hiddenField.setAttribute( "name", "_csrf" );
+    //     hiddenField.setAttribute( "value", this.xsrf );
+    //     form.appendChild( hiddenField );
+
+    //     document.body.appendChild( form );
+    //     form.submit();
+    //     document.body.removeChild( form );
+    //     return form.data;
+    // }
+
+    downloadFile(data) {
+        let self = this;
+        this.API_BASE_URL = this.dataService.API_BASE_URL;
         var url = this.API_BASE_URL + 'downloadDMDocument';
-        var form = document.createElement( "form" );
-        form.method = "POST";
-        form.action = url;
-        form.encoding = "application/x-www-form-urlencoded";
+        let downloadFileParams = {}
+        downloadFileParams.dmsn = data.dmsn;
+        downloadFileParams.docRev = data.docRev;
+        downloadFileParams.fileName = data.fileName;
+        downloadFileParams.businessUnit = data.businessUnit;
+        downloadFileParams.useDmDocument = true;
+        downloadFileParams._csrf = this.xsrf;
+        this.dataService.updateRequests(false); //Show load panel
+        return this.$http({
+            method: 'POST',
+            url: url,
+            data: 'dmsn=' + data.dmsn + '&docRev=' + data.docRev + '&fileName=' + data.fileName + '&businessUnit=' + data.businessUnit + '&useDmDocument=' + true + '&_csrf=' + data._csrf,
+            headers: {
+                'Content-Type': 'application/x-www-form-urlencoded; charset=UTF-8',
+                'Accept': 'text/html, */*'
+            },
+            responseType: 'arraybuffer'
+        }).then(function (resp, status) {
+            self.dataService.updateReponses(false); //Hide load panel
+            let respData = resp.data;
+            console.log('success');
+            let headers = new Headers();
 
-        var hiddenField = document.createElement( "input" );
-        hiddenField.setAttribute( "type", "hidden" );
-        hiddenField.setAttribute( "name", "dmsn" );
-        hiddenField.setAttribute( "value", data.dmsn );
-        form.appendChild( hiddenField );
+            var filename = headers['x-filename'];
+            var contentType = headers['content-type'];
 
-        hiddenField = document.createElement( "input" );
-        hiddenField.setAttribute( "type", "hidden" );
-        hiddenField.setAttribute( "name", "docRev" );
-        hiddenField.setAttribute( "value", data.docRev );
-        form.appendChild( hiddenField );
+            var linkElement = document.createElement('a');
+            try {
+                var blob = new Blob([respData], { type: contentType });
+                var downloadUrl = window.URL.createObjectURL(blob);
 
-        hiddenField = document.createElement( "input" );
-        hiddenField.setAttribute( "type", "hidden" );
-        hiddenField.setAttribute( "name", "fileName" );
-        hiddenField.setAttribute( "value", data.fileName );
-        form.appendChild( hiddenField );
+                linkElement.setAttribute('href', downloadUrl);
+                linkElement.setAttribute("download", data.fileName);
 
-        hiddenField = document.createElement( "input" );
-        hiddenField.setAttribute( "type", "hidden" );
-        hiddenField.setAttribute( "name", "businessUnit" );
-        hiddenField.setAttribute( "value", data.businessUnit );
-        form.appendChild( hiddenField );
-
-        hiddenField = document.createElement("input");
-        hiddenField.setAttribute("type", "hidden");
-        hiddenField.setAttribute("name", "useDmDocument");
-        hiddenField.setAttribute("value", false);
-        form.appendChild(hiddenField);
-
-        hiddenField = document.createElement( "input" );
-        hiddenField.setAttribute( "type", "hidden" );
-        hiddenField.setAttribute( "name", "_csrf" );
-        hiddenField.setAttribute( "value", this.xsrf );
-        form.appendChild( hiddenField );
-
-        document.body.appendChild( form );
-        form.submit();
-        document.body.removeChild( form );
-        return form.data;
+                var clickEvent = new MouseEvent("click", {
+                    "view": window,
+                    "bubbles": true,
+                    "cancelable": false
+                });
+                linkElement.dispatchEvent(clickEvent);
+            } catch (ex) {
+                console.log(ex);
+            }
+            return true;
+        },
+            function (response) {
+                self.dataService.updateReponses(false);
+                console.log('error');
+                return false;
+            }
+        );
     }
 
     /** bindDataToScreen binds the SM information to the UI: Fields, grids and the SM Objective attachment bar. */
