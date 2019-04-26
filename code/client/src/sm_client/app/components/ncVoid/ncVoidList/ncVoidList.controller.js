@@ -1,4 +1,4 @@
-// LINT_TAG E2CDA3459BF102537CB5C4221B79D2BF62C823FB44F1B911B2EB141A07FDD44
+// LINT_TAG 3573843AB728D9C8733430A50FB1EC9A89B73444FD39A56BA0802D9B02E896FA
 'use strict';
 import $log from 'hlog';
 import ncVoidController from '../ncVoid.controller';
@@ -56,9 +56,10 @@ class ncVoidListController extends ncVoidController {
                     self.domain.currentVoidIndex = 0;
                     self.domain.currentVoidRecord = self.domain.voidGridData[0];
                 } else {
-                    $log.info("currentVoidIndex:", self.domain.currentVoidIndex)
-                    this.scrollToListRow(e.component, this.domain.currentVoidIndex);
-                    e.component.selectRows([self.domain.currentVoidRecord]);
+                    //Uncommenting following code take user to selected row hence use can't scroll where he/she want
+                    // $log.info("currentVoidIndex:", self.domain.currentVoidIndex)
+                    // this.scrollToListRow(e.component, this.domain.currentVoidIndex);
+                    // e.component.selectRows([self.domain.currentVoidRecord]);
                     //e.component.selectRowsByIndexes([self.domain.currentVoidIndex]);
                 }
             }

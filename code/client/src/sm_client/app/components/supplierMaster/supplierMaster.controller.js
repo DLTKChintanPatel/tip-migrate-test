@@ -1,4 +1,4 @@
-// LINT_TAG 5FEC604F76CAF83273E3674295809FCBDA41E1A4831B5A848FB7B0CB77ACD2F
+// LINT_TAG CC3FFB98604C985B52F2057F4ADB9FAE93C7EF82585BD942CACFE110328A7BDA
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -335,6 +335,7 @@ class SupplierMasterController extends ComponentController{
     }
 
     createSupplier(){
+        this.domain.isCreating = true;
         if(this.$state.current.name.includes('smgeneral')){
             this.domain.dataEdited = true;
             this.scope.$broadcast('SR_RECORD_CREATE');
@@ -350,6 +351,7 @@ class SupplierMasterController extends ComponentController{
 
     cancelChanges(){
         this.domain.dataEdited = false;
+        this.domain.isCreating = false;
         if(this.domain.supplierSelected){
             this.scope.$broadcast('SR_RECORD_CANCEL');
         } else {

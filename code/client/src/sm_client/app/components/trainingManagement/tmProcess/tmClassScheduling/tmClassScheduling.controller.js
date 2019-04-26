@@ -127,7 +127,8 @@ class TmClassSchedulingController extends ComponentController {
             trainingClassSn : 0,
             tmTrainingClassPk: 0,
             attachmentGrp : 0,
-            surveyReq: 'F'
+            surveyReq: 'F',
+            RStatus : 'A'
         }
         this.domain.currentSelectedRecord = record;
         this.$state.go( "app.trainingmanagement.tmclassscheduling.tmclass", {},  { "reload": 'app.trainingmanagement.tmclassscheduling.tmclass' } );
@@ -283,6 +284,14 @@ class TmClassSchedulingController extends ComponentController {
 
     saveUpdateClassScheduling(params) {
         return this.dataService.saveUpdateClassScheduling(params).then(result => result.data);
+    }
+
+    isScreenReadOnly(){
+        let isReadOnly = false;
+        if(this.domain.accessType != 'E' || !this.domain.currentSelectedRecord || this.domain.currentSelectedRecord.RStatus != 'A' || this.domain.currentSelectedRecord.businessUnit != this.userData.businessUnit){
+            isReadOnly = true;
+        }
+        return isReadOnly;
     }
 }
 

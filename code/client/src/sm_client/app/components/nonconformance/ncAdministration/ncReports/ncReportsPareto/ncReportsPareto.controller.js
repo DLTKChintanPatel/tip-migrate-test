@@ -1,4 +1,4 @@
-// LINT_TAG 9CB0D9376FF0C910721AA22E465B6E981ED946E3A9D5F3C8329FA8E1DB2616EA
+// LINT_TAG 4136B3B3DA46E53184151D4BA7E93BF731BBBF70C09279CAB5BE4C6B610F9898
 'use strict';
 import $log from 'hlog';
 import ncReportsController from '../ncReports.controller';
@@ -22,6 +22,8 @@ import { openDefectCodeFindForm } from '../../../../common/defectCodeFindForm/de
 import { openDefectLocationFindForm } from '../../../../common/defectLocationFindForm/defectLocationFindForm.controller';
 import { openDispositionCodeFindForm } from '../../../../common/dispositionCodeFindForm/dispositionCodeFindForm.controller';
 import { openCauseCodeFindForm } from '../../../../common/causeCodeFindForm/causeCodeFindForm.controller';
+import { openLoginIdFindForm } from '../../../../common/loginIdFindForm/loginIdFindForm.controller';
+import { openComplaintCodeFindForm } from '../../../../common/complaintCodeFindForm/complaintCodeFindForm.controller';
 
 class ncReportsParetoController extends ncReportsController {
     constructor(ncReportsParetoService, dataService, $state, ncprocessreporttypedomain, $stateParams, $q, $scope, $timeout) {
@@ -382,6 +384,39 @@ class ncReportsParetoController extends ncReportsController {
     causeCodeFindFormGridClickOK ( selectedRow ) {
         angular.element( '#causeCodeQuery' ).modal( 'hide' );
         this.record.lineCauseCode = selectedRow.causeCode;
+    }
+
+    openProcessCodeFindForm () {
+        angular.element( '#processCodeQuery' ).modal( 'show' );
+        openProcessCodeFindForm( this );
+    }
+
+    processCodeFindFormGridClickOK ( selectedRow ) {
+        angular.element( '#processCodeQuery' ).modal( 'hide' );
+        this.record.lineProcessCode = selectedRow[0].processCode;
+    }
+
+    openLoginIdForm(){
+        angular.element("#loginIdQuery").modal("show");
+        openLoginIdFindForm(this,false)
+    }
+
+    loginIdFindFormGridClickOK(selectedRowsData){
+        angular.element("#loginIdQuery").modal("hide");
+        if(selectedRowsData && selectedRowsData.length > 0){
+            this.record.whoModified = selectedRowsData[0].loginId
+        }
+    }
+
+    openComplaintCodeForm(){
+        angular.element('#complaintCodeQuery').modal('show');
+        openComplaintCodeFindForm(this, false);
+    }
+
+    complaintFindFormGridClickOK(selectedRow){
+        if(selectedRow){
+            this.record.lineComplaintCode = selectedRow.complaintCode;
+        }
     }
 }
 

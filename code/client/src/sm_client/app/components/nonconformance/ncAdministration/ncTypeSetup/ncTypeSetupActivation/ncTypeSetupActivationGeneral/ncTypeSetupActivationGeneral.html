@@ -279,11 +279,6 @@
                 <select class="form-control" ng-model="vm.domain.ncType.reqAssignBeforeComplete" style="max-width:80px" ng-options="x for x in vm.nmpOptions" ng-disabled="vm.screenIsViewOnly"
                 ng-change="vm.domain.setEditedNcType('reqAssignBeforeComplete', vm.domain.ncType.reqAssignBeforeComplete)"/>
             </div>
-            <div>
-                <input type="checkbox" id="enableApprovalRelation" class="ng-pristine ng-untouched ng-valid ng-empty" ng-disabled="vm.screenIsViewOnly" ng-true-value="'T'" ng-false-value="'F'"
-                ng-model="vm.domain.ncType.enableApprovalRelation" ng-change="vm.enableApprovalRelationEdit(vm.domain.ncType.enableApprovalRelation)"/>
-                <label>{{vm.vari[0].NCTYPE_ENABLE_APPROVAL_RELATION}}</label>
-            </div>
             <fieldset class="scheduler-border">
                 <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].SELECT_ONLY_ONE}}">{{vm.vari[0].SELECT_ONLY_ONE}}</legend>        
                 <div>
@@ -302,14 +297,14 @@
                 <div class="col-xs-12">
                     <div class="col-xs-12">
                         <input type="radio" value="K" ng-model="vm.domain.ncType.splitNcWithTaskPlan" ng-disabled="vm.screenIsViewOnly" id="splitNcWithTaskPlanK" ng-change="vm.domain.setEditedNcType('splitNcWithTaskPlan', vm.domain.ncType.splitNcWithTaskPlan)">
-                        <label class="ng-binding">{{vm.vari[0].NCTYPE_SPLIT_NC_WITH_TASK_PLAN_K}}</label>
+                        <label class="ng-binding">{{vm.vari[0].NCTYPE_SPLIT_NC_WITH_TASK_PLAN_K}} - {{vm.domain.ncType.splitNcWithTaskPlan}}</label>
                     </div>
                     <div class="col-xs-12">
-                        <input type="radio" value="A" ng-model="vm.domain.ncType.splitNcWithTaskPlan" ng-disabled="vm.screenIsViewOnly" id="splitNcWithTaskPlanP" ng-change="vm.domain.setEditedNcType('splitNcWithTaskPlan', vm.domain.ncType.splitNcWithTaskPlan)">
+                        <input type="radio" value="P" ng-model="vm.domain.ncType.splitNcWithTaskPlan" ng-disabled="vm.screenIsViewOnly" id="splitNcWithTaskPlanP" ng-change="vm.domain.setEditedNcType('splitNcWithTaskPlan', vm.domain.ncType.splitNcWithTaskPlan)">
                         <label class="ng-binding">{{vm.vari[0].NCTYPE_SPLIT_NC_WITH_TASK_PLAN_P}}</label>
                     </div>
                     <div class="col-xs-12">
-                        <input type="radio" value="P" ng-model="vm.domain.ncType.splitNcWithTaskPlan" ng-disabled="vm.screenIsViewOnly" id="splitNcWithTaskPlanA" ng-change="vm.domain.setEditedNcType('splitNcWithTaskPlan', vm.domain.ncType.splitNcWithTaskPlan)">
+                        <input type="radio" value="A" ng-model="vm.domain.ncType.splitNcWithTaskPlan" ng-disabled="vm.screenIsViewOnly" id="splitNcWithTaskPlanA" ng-change="vm.domain.setEditedNcType('splitNcWithTaskPlan', vm.domain.ncType.splitNcWithTaskPlan)">
                         <label class="ng-binding">{{vm.vari[0].NCTYPE_SPLIT_NC_WITH_TASK_PLAN_A}}</label>
                     </div>
                 </div>
@@ -317,32 +312,6 @@
         </fieldset>
     </div>
 </div>
-<div class="modal fade" id="activateApprovalRelationCheckedModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
-    <div class="modal-dialog" role="document" style="margin-top: 160px;">
-        <div class="modal-content">
-            <div class="modal-body" style="white-space:pre-line;">
-                {{vm.vari[0].NCTYPE_ACTIVATE_APPROVAL_WARN}}
-            </div>
-            <div class="modal-footer">
-                <button type="button" class="btn btn-primary" data-dismiss="modal" ng-click= "vm.activateApprovalRelationCheckedModalClickCancel()" ng-attr-title="{{vm.vari[0].NO}}"><div class="fixed-length" style="width: 55px;">{{vm.vari[0].NO}}</div></button>
-                <button type="button" class="btn btn-primary" data-dismiss="modal" ng-attr-title="{{vm.vari[0].YES}}"><div class="fixed-length" style="width: 30px;">{{vm.vari[0].OK}}</div></button>
-            </div>
-        </div>
-    </div>
-</div>
-<div class="modal fade" id="activateApprovalRelationUncheckedModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
-        <div class="modal-dialog" role="document" style="margin-top: 160px;">
-            <div class="modal-content">
-                <div class="modal-body" style="white-space:pre-line;">
-                    {{vm.vari[0].NCTYPE_ACTIVATE_APPROVAL_UNCHECK_WARN}}
-                </div>
-                <div class="modal-footer">
-                    <button type="button" class="btn btn-primary" data-dismiss="modal" ng-click= "vm.activateApprovalRelationUncheckedModalClickCancel()" ng-attr-title="{{vm.vari[0].NO}}"><div class="fixed-length" style="width: 55px;">{{vm.vari[0].NO}}</div></button>
-                    <button type="button" class="btn btn-primary" data-dismiss="modal" ng-attr-title="{{vm.vari[0].YES}}"><div class="fixed-length" style="width: 30px;">{{vm.vari[0].OK}}</div></button>
-                </div>
-            </div>
-        </div>
-    </div>
 
 <!-- Warning Modal -->
 <div class="modal fade" id="generalActivationWarningMess" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">

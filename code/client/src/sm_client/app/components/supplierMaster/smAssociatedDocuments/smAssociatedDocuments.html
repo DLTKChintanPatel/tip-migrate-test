@@ -1,10 +1,13 @@
 <div role="tabpanel" class="tab-pane active" id="tab_identification">
     <div id="SMListParentId" class="white-bk">
         <div class="row">
-            <div class="col-sm-7">
+            <div class="col-sm-4">
                 <button type="button" class="btn btn-primary" ng-click="vm.initSubmitDocument()" ng-disabled="vm.dmPwadmin.allowDocumentCreation == 'F'" ng-attr-title="{{ vm.vari[0].SUBMIT_DOC }}">
                     <div class="fixed-length" style="width: 150px;">{{vm.vari[0].SUBMIT_DOC}}</div>
                 </button>
+            </div>
+            <div class="col-md-8 ">
+                <p>{{vm.vari[0].DOUBLE_CLICK_TO_VIEW_DOC}}</p>
             </div>
         </div>
         <tipgrid gridcontainer="vm.smAssociatedDocumentsGridContainer" gridconfig="vm.smAssociatedDocumentsGridConfig" results="vm.smAssociatedDocumentsGridData"

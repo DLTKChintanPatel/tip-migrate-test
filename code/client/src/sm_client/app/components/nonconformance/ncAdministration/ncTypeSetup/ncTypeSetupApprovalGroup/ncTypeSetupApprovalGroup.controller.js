@@ -1,4 +1,4 @@
-// LINT_TAG DB5392D08C16E5BF00A8331700B4F11AE12DE6A97E144EE394F996EBC44031EC
+// LINT_TAG 14794CE01636468DF15370184C6820844899D0CB5836C6E997E34B0F7FF40ECF
 'use strict';
 import $log from 'hlog';
 import ncTypeSetupController from '../ncTypeSetup.controller';
@@ -47,6 +47,7 @@ class ncTypeSetupApprovalGroupController extends ncTypeSetupController {
             self.newRecIndex = 0;
             self.isGridDataModified = false;
             self.loadGridData(self.domain.ncType);
+            self.enableDisableLocation();
         } );
 
         $scope.$on( 'SAVE_DATA', function ( event, arg ) {
@@ -605,8 +606,31 @@ class ncTypeSetupApprovalGroupController extends ncTypeSetupController {
     }
     
     locationChange(){
+        this.enableApprovalRelationEdit(this.domain.ncType.enableApprovalRelation)
+    }
+
+    enableDisableLocation() {
         getGridInstance(this.approvalGroupNcTypeListGridContainer).columnOption( "locateCode", "visible",  this.domain.ncType.enableApprovalRelation =="T" );
-        getGridInstance(this.approvalGroupNcTypeListGridContainer).refresh()
+        getGridInstance(this.approvalGroupNcTypeListGridContainer).refresh();
+    }
+
+    enableApprovalRelationEdit(val){
+        if(val == 'T'){
+            angular.element('#activateApprovalRelationCheckedModal').modal('show');
+        }else if(val == 'F'){
+            angular.element('#activateApprovalRelationUncheckedModal').modal('show');
+        }
+        this.enableDisableLocation();
+    }
+
+    activateApprovalRelationCheckedModalClickCancel(){
+        this.domain.setNcTypeAndEditedType('enableApprovalRelation', 'F');
+        this.enableDisableLocation();
+    }
+
+    activateApprovalRelationUncheckedModalClickCancel(){
+        this.domain.setNcTypeAndEditedType('enableApprovalRelation', 'T');
+        this.enableDisableLocation();
     }
 
     cleanup ( eventType, event ) {
