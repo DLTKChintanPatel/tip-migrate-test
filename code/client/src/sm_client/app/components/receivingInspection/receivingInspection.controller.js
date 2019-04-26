@@ -1,4 +1,4 @@
-// LINT_TAG C0E3BFBFE9883850BF5CD0C76A02CB7F8CD3DFE3F4FF5B900D470F9A6896D10C
+// LINT_TAG 3148DDC8DD586DAE8327C03777F69A16170424DEB4580695663D75844E8A04CF
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -244,7 +244,7 @@ class ReceivingInspectionController extends ComponentController {
     getMemoTextByMtsn( mtsn ) {
         let chParams = {
             "businessUnit": this.userData.businessUnit,
-            "moduleType":   'CH',
+            "moduleType":   'RI',
             "rStatus":      'A',
             "mtsn":         mtsn
         };

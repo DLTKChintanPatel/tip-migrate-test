@@ -1,4 +1,4 @@
-// LINT_TAG 4D512D05A4B7E4559573A0A7D09E4A2C410E6D020634F10952F375D629BCDE5C
+// LINT_TAG B9695E2DCB41AB45D7B0141EB58EB74664EE561300936E41A9A8A0B0737E04FB
 'use strict';
 import $log from 'hlog';
 import IpInspectController from '../ipInspect.controller';
@@ -15,7 +15,7 @@ import { openContractFindForm } from '../../common/contractFindForm/contractFind
 import { openWorkCenterFindForm } from '../../common/workCenterFind/workCenterFind.controller';
 import { openCustomerFindForm } from '../../common/customerFindForm/customerFindForm.controller';
 import GridController from '../../grid/grid.controller';
-import openDataSegmentFindForm from '../../common/dataSegmentFindForm/dataSegmentFindForm.controller';
+import { openDataSegmentFindForm } from '../../common/dataSegmentFindForm/dataSegmentFindForm.controller';
 
 import { gridGetSelectedRowKeys, getGridInstance, gridGetRowIndexByKey, gridDeleteRow } from '../../grid/grid.controller';
 
