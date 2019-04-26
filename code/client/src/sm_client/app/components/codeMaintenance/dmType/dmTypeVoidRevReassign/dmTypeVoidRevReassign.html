@@ -11,14 +11,14 @@
                                 <div class="row equal-margin">
                                     <div class="col-md-12 col-sm-12">
                                         <input type="checkbox" ng-disabled="vm.screenIsViewOnly" ng-true-value="'T'"
-                                            ng-false-value="'F'" ng-model="vm.domain.dmType.promptForCommentsReassign" ng-change="vm.dataModified();" />
+                                            ng-false-value="'F'" ng-model="vm.domain.dmType.promptForCommentsReassign" ng-change="vm.reassignPromptModified();" />
                                         <label>{{vm.vari[0].WHEN_REASSIGNING_THIS_DOCUMENT_TYPE_PROMPT_USER_FOR_COMMENT_INPUT}}</label>
                                     </div>
                                 </div>
                                 <div class="row equal-margin">
                                     <div class="col-md-12 col-sm-12">
-                                        <input type="checkbox" ng-disabled="vm.screenIsViewOnly" ng-true-value="'T'"
-                                            ng-false-value="'F'" ng-model="vm.domain.forceReassignComment" ng-change="vm.dataModified();" />
+                                        <input type="checkbox" ng-disabled="vm.screenIsViewOnly || vm.domain.dmType.promptForCommentsReassign == 'F'" ng-true-value="'T'"
+                                            ng-false-value="'F'" ng-model="vm.domain.dmType.forceReassignComment" ng-change="vm.dataModified();" />
                                         <label>{{vm.vari[0].FORCE_REASSIGNMENT_COMMENT}}</label>
                                     </div>
                                 </div>
@@ -33,13 +33,13 @@
                                 <div class="row equal-margin">
                                     <div class="col-md-12 col-sm-12">
                                         <input type="checkbox" ng-disabled="vm.screenIsViewOnly" ng-true-value="'T'"
-                                            ng-false-value="'F'" ng-model="vm.domain.dmType.promptForCommentsReverse" ng-change="vm.dataModified();" />
+                                            ng-false-value="'F'" ng-model="vm.domain.dmType.promptForCommentsReverse" ng-change="vm.reversePromptModified();" />
                                         <label>{{vm.vari[0].WHEN_REVERSING_THIS_DOCUMENT_TYPE_PROMPT_USER_FOR_COMMENT_INPUT}}</label>
                                     </div>
                                 </div>
                                 <div class="row equal-margin">
                                     <div class="col-md-12 col-sm-12">
-                                        <input type="checkbox"  ng-disabled="vm.screenIsViewOnly || vm.domain.forceReverseComment == 'F'" ng-true-value="'T'"
+                                        <input type="checkbox"  ng-disabled="vm.screenIsViewOnly || vm.domain.dmType.promptForCommentsReverse == 'F'" ng-true-value="'T'"
                                             ng-false-value="'F'" ng-model="vm.domain.dmType.forceReverseComment" ng-change="vm.dataModified();" />
                                         <label>{{vm.vari[0].FORCE_REVERSAL_COMMENT}}</label>
                                     </div>

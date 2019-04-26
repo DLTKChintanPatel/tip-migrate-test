@@ -5,12 +5,12 @@
                 <button class="btn btn-default" ng-disabled="vm.isSmPartStatusViewOnly" ng-click="vm.insertRow()">
                     <span class="glyphicon glyphicon-plus"></span>
                 </button>
-                <button class="btn btn-default" ng-disabled="vm.isSmPartStatusViewOnly" ng-click="vm.clickDelete()">
+                <button class="btn btn-default" ng-disabled="vm.isSmPartStatusViewOnly || vm.domain.dataEdited" ng-click="vm.clickDelete()">
                     <span class="glyphicon glyphicon-minus"></span>
                 </button>
-                <button class="btn btn-default" ng-click="vm.clickCancel()" ng-disabled="vm.isSmPartStatusViewOnly">
+                <!-- <button class="btn btn-default" ng-click="vm.clickCancel()" ng-disabled="vm.isSmPartStatusViewOnly">
                     <span class="glyphicon glyphicon-remove"></span>
-                </button>
+                </button> -->
                 <span ng-hide="vm.isSmPartStatusViewOnly">
                     <button class="btn btn-default" title="{{vm.vari[0].MASS_UPDATE }}" ng-attr-title="{{vm.vari[0].MASS_UPDATE }}" ng-hide="vm.isSmPartStatusViewOnly" ng-disabled="!vm.multipleSelection" ng-click="vm.massUpdatePopup()"><div class="fixed-length" style="width: 90px;">{{vm.vari[0].MASS_UPDATE }}</div></button>
                     <label>

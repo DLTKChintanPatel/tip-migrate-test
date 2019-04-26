@@ -1,4 +1,4 @@
-// LINT_TAG AEC1C686C68204B67B4F70066D6A5E7A4DC095E439AFF599B4948F017E60B0CF
+// LINT_TAG DE724F81D53247D98C7FCCE5FD936BD09D5AB16150BC0023787D0A700F2D8CE9
 'use strict';
 import $log from 'hlog';
 import SupplierMasterController from '../supplierMaster.controller';
@@ -6,7 +6,7 @@ import GridController from '../../grid/grid.controller';
 import { gridAddRow, gridGetSelectedRowKeys, getGridInstance, gridDeleteRow, gridGetRowIndexByKey, gridSelectRows, gridSaveEditData, initGridStateStoring, getToolBarConfig, gridGetSelectedRowsDataAll } from '../../grid/grid.controller';
 
 class SmListController extends SupplierMasterController {
-    constructor(smPartCertificationService, dataService, $state, suppliermasterdomain, $stateParams, $q, $scope, $location, $timeout) {
+    constructor(smPartCertificationService, dataService, $state, suppliermasterdomain, $stateParams, $q, $scope, $location, $timeout, messageDialogBoxService) {
         super('smPartCertification', dataService, suppliermasterdomain, $state, $stateParams, $q, $scope, $location, $timeout);
 
         this.location = $location;
@@ -16,6 +16,7 @@ class SmListController extends SupplierMasterController {
         this.smPartCertificationService = smPartCertificationService;
         this.smPartCertificationGridContainer = 'smPartCertificationGridContainer';
         this.smPartCertificationGenericName = this.enums.SUPPLIER_MASTER_PART_CERT_GENERIC_NAME;
+        this.messageDialogBoxService = messageDialogBoxService;
         
         let self = this;
         this.suppliermasterSelectedRow = this.domain.getSmRecord(); 
@@ -769,16 +770,32 @@ class SmListController extends SupplierMasterController {
 
     clickDelete(){
         $log.info('clickDelete getSelectedRowKeys', this.gridInstance.getSelectedRowKeys());
+        // let rowKeys = this.gridInstance.getSelectedRowKeys();
+
+        // let self = this;
+        // angular.forEach(rowKeys, (row, key) => {
+        //     $log.info('clickDelete row', row);
+        //     let rIndex = gridGetRowIndexByKey(self.smPartCertificationGridContainer, row);
+        //     gridDeleteRow(self.smPartCertificationGridContainer, rIndex);
+        // });
         let rowKeys = this.gridInstance.getSelectedRowKeys();
-
         let self = this;
-        angular.forEach(rowKeys, (row, key) => {
-            $log.info('clickDelete row', row);
-            let rIndex = gridGetRowIndexByKey(self.smPartCertificationGridContainer, row);
-            gridDeleteRow(self.smPartCertificationGridContainer, rIndex);
-        });
+        if(rowKeys.length > 0){
+            let warningMessage = this.vari[0].DELETE_REC_YES_NO;
+            this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
+                .then(response => {
+                    if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {                
+                        angular.forEach(rowKeys, (row, key) => {
+                            $log.info('clickDelete row', row); 
+                            let index = self.smPartCertificationGridData.indexOf(row);
+                            self.smPartCertificationGridData.splice(index, 1);     
+                        });  
+                    }
+                    this.savePartCertification(true);
+                });
+        }
 
-       // this.savePartCertification(true);
+        
     }
 
     clickCancel(){

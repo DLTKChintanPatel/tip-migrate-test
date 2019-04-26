@@ -1,10 +1,7 @@
-// LINT_TAG 9591043540AF5F452A4D31B081BE4C8F10D43DD46D45A04E2207853BFC776780
+// LINT_TAG 4A5B1FBDBECBF6497BD1E19EC226B2EF4FB8CC38FF4AA42B00A780FDDEE43E04
 'use strict';
 import $log from 'hlog';
 import dmDepartmentToApprovalRelationController from '../dmDepartmentToApprovalRelation.controller';
-import {
-    openLoginIdFindForm
-} from '../../../common/loginIdFindForm/loginIdFindForm.controller';
 import GridController from '../../../grid/grid.controller';
 import {
     getGridInstance,
@@ -12,6 +9,7 @@ import {
     initGridStateStoring,
     gridDoubleClick,
 } from '../../../grid/grid.controller';
+import { openPersonApprovalGroupModal } from '../../../common/reassigneeFindForm/reassigneeFindForm.controller';
 
 class dmDepartmentToApprovalRelationFormViewController extends dmDepartmentToApprovalRelationController {
     constructor(dmDepartmentToApprovalRelationFormViewService, dmDepartmentToApprovalRelationService, dataService, $state, dmDepartmentToApprovalRelationDomain, $stateParams, $q, $scope, $timeout, $compile, messageDialogBoxService) {
@@ -37,6 +35,7 @@ class dmDepartmentToApprovalRelationFormViewController extends dmDepartmentToApp
         } else {
             this.loadGridData();
         }
+        this.myModule = "DM_DEPT_TO_APPROVAL"
         this.oldData = {};
     }
 
@@ -164,7 +163,7 @@ class dmDepartmentToApprovalRelationFormViewController extends dmDepartmentToApp
             }
         };
         gridConfig.onCellClick = (row) => {
-            if (row.data.approvalGroup != this.domain.currentSelectedRelation.approvalGroup && this.domain.recordEdited) {
+            if (this.domain.currentSelectedRelation && row.data.approvalGroup != this.domain.currentSelectedRelation.approvalGroup && this.domain.recordEdited) {
                 row.cancel = true;
             } else if (row.data.businessUnit != this.userData.businessUnit) {
                 row.cancel = true;
@@ -262,7 +261,7 @@ class dmDepartmentToApprovalRelationFormViewController extends dmDepartmentToApp
                             container.append(`${""} `);
                         }
                         if (options.data.businessUnit == self.userData.businessUnit && self.domain.screenReadOnly == false) {
-                            container.append(self.$compile(`<i class="fa fa-ellipsis-v pull-right cell-findform" ng-click="vm.openLoginIdFindForm(${options.rowIndex})"></i>`)(self.scope));
+                            container.append(self.$compile(`<i class="fa fa-ellipsis-v pull-right cell-findform" ng-click="vm.openFindForm(${options.rowIndex})"></i>`)(self.scope));
                         }
                     };
                 }
@@ -294,27 +293,28 @@ class dmDepartmentToApprovalRelationFormViewController extends dmDepartmentToApp
     }
 
     openInsertMultiple() {
-        angular.element("#loginIdQuery").modal('show');
+        $log.info("openInsertMultiple");
         this.insertMultiple = true;
-        openLoginIdFindForm(this, true);
+        openPersonApprovalGroupModal(this, this.myModule, false, this.insertMultiple);
     }
 
-    loginIdFindFormGridClickOK(data) {
-        angular.element("#loginIdQuery").modal('hide');
+    approverFindFormGridClickOK(data) {
         if (this.insertMultiple) {
             this.insertMultiple = false;
             this.approvalGroupInsertMultiple(data);
         } else {
-            this.domain.currentSelectedRelation.approvalGroup = data[0].loginId;
+            this.domain.currentSelectedRelation.approvalGroup = data[0].approver;
             this.domain.currentSelectedRelation.origBusinessUnit = data[0].businessUnit;
             this.domain.recordEdited = true;
         }
     }
 
-    openLoginIdFindForm(rowIndex) {
+    openFindForm(rowIndex) {
+        $log.info("openFindForm: ", rowIndex);
         if (!this.domain.recordEdited || this.domain.currentSelectedRelation == this.domain.currentRelationGridResults[rowIndex]) {
-            angular.element("#loginIdQuery").modal('show');
-            openLoginIdFindForm(this);
+            this.insertMultiple = false;
+            $log.info("insertMultiple: ", this.insertMultiple);
+            openPersonApprovalGroupModal(this, this.myModule, false, this.insertMultiple);
             this.domain.currentSelectedRelation = this.domain.currentRelationGridResults[rowIndex];
             this.domain.originalRelationData[this.domain.currentSelectedRecord.deptNumber].forEach(row => {
                 if (row.gdepartmentToAprovalsPk == this.domain.currentSelectedRelation.gdepartmentToAprovalsPk) {
@@ -327,7 +327,7 @@ class dmDepartmentToApprovalRelationFormViewController extends dmDepartmentToApp
 
     approvalGroupInsertMultiple(approvalGroupList) {
         approvalGroupList = approvalGroupList.map(row => {
-            row.approvalGroup = row.loginId;
+            row.approvalGroup = row.approver;
             row.origBusinessUnit = row.businessUnit;
             row.deptNumber = this.domain.currentSelectedRecord.deptNumber;
             row.businessUnit = this.userData.businessUnit;

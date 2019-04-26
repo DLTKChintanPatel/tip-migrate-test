@@ -1,4 +1,4 @@
-// LINT_TAG 566518B4727866CE6C3070F6F1926A3D332D38484814218D2C6F2F050F1E50C3
+// LINT_TAG FF8BB48779C646FD801A423E41BF286D4B1567F1FF6BB072067C09BCB1B55C98
 'use strict';
 import $log from 'hlog';
 import ComponentController from './components/components.controller';
@@ -2433,7 +2433,7 @@ class AppController extends ComponentController {
                                 "li": [
                                     {
                                         "isVisible": this.userCanViewPage('SPCfrmSpcPastResults302') && this.userData.businessUnitObj.buIsMasterBu === 'F',
-                                        "name": "SPC Past Result",
+                                        "name": lang.SPC_PAST_RESULTS,
                                         "url": "app.statisticalprocesscontrol.spcpastresults.spcpastresultsquery",
                                         "accessType": this.userData.menuAccessMap.SPCfrmSpcPastResults302 ? (this.userData.businessUnitObj.buIsMasterBu === 'F' ? this.userData.menuAccessMap.SPCfrmSpcPastResults302.accessType : "N") : "N"
                                     }
@@ -2460,10 +2460,10 @@ class AppController extends ComponentController {
                                 "name": lang.MODULE_SETUP,
                                 "li": [
                                     {
-                                        "isVisible": this.userCanViewPage('SPCfrmSpcSetup481'),
+                                        "isVisible": this.userCanViewPage('SPCfrmSpcSetup481') && this.userData.businessUnitObj.buIsMasterBu === 'F',
                                         "name": lang.SPC_PARAMETERS,
                                         "url": "app.statisticalprocesscontrol.spcparameters.spcparametersrevisionhistory",
-                                        "accessType": this.userData.menuAccessMap.SPCfrmSpcSetup481 ? this.userData.menuAccessMap.SPCfrmSpcSetup481.accessType : "N"
+                                        "accessType": this.userData.menuAccessMap.SPCfrmSpcSetup481 ? (this.userData.businessUnitObj.buIsMasterBu === 'F' ? this.userData.menuAccessMap.SPCfrmSpcSetup481.accessType : "N") : "N"
                                     }
                                 ]
                             }

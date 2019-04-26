@@ -1,4 +1,4 @@
-// LINT_TAG 8332F55FDD9EA135CCC508F9EE0E9ED58939ABE6D224186292BA86958D29D20F
+// LINT_TAG CD6E970A0257C87077E526EEA9843116F6D21EF4B8DB96DF85F17504FA7863E5
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -494,12 +494,22 @@ class ReassigneeFindFormController {
 
     assigneeGridClickOK() {
         var dataGrid = getGridInstance(this.assigneeListGridContainer);
-        let assigneeRowData = dataGrid.getSelectedRowsData()[0];
+        let rows = dataGrid.getSelectedRowsData();
+        let assigneeRowData = rows[0];
+        let multiResults = [];
         if (assigneeRowData) {
             if (this.searchBy == "apprGroup" && assigneeRowData.apprGrp ) {
+                for(let i = 0; i < rows.length; i++) {
+                    let row = rows[i];
+                    multiResults.push({"approver": row.apprGrp, "businessUnit": row.businessUnit});
+                }
                 this.newWhoResp = assigneeRowData.apprGrp;
             }
             else {
+                for(let i = 0; i < rows.length; i++) {
+                    let row = rows[i];
+                    multiResults.push({"approver": row.loginId, "businessUnit": row.businessUnit});
+                }
                 this.newWhoResp = assigneeRowData.loginId;
             }
             this.validateAssignee().then( () => {
@@ -561,6 +571,9 @@ class ReassigneeFindFormController {
                         }
                     }
                     parentScope.approvalGroupFindFormGridClickOK(assignedToValue);
+                    angular.element('#findAssigneeModel').modal('hide');
+                } else if (fromModuleScreen == "DM_DEPT_TO_APPROVAL"){
+                    parentScope.approverFindFormGridClickOK(multiResults);
                     angular.element('#findAssigneeModel').modal('hide');
                 }
                 else {
@@ -704,6 +717,7 @@ export function openReassignModal(parentType, pageScope, fromModule) {
         case "AM":
         case "SI":
         case "RI":
+        case "DM":
         case "DM_CATEGORY_APPROVALS_NOTIFICATION":
             $('#commentSection').hide();
             break;
@@ -728,8 +742,6 @@ export function openPersonApprovalGroupModal(pageScope, fromModule, approvalOnly
             break;
     }
     viewApprovalGroupOnly = approvalOnly;
-    angular.element('#findAssigneeModel').modal('show');
-    angular.element('#approvalGroupQueryTab').trigger('click');
     if(approvalOnly){
 
         timeout(()=>{
@@ -746,6 +758,9 @@ export function openPersonApprovalGroupModal(pageScope, fromModule, approvalOnly
     } else {
         multiSelect = false;
     }
+    $log.info("openPersonApprovalGroupModal: ", fromModule, approvalOnly, multiSelect);
+    angular.element('#findAssigneeModel').modal('show');
+    angular.element('#approvalGroupQueryTab').trigger('click');    
 }
 
 export default ReassigneeFindFormController;

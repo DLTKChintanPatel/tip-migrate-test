@@ -1,4 +1,4 @@
-// LINT_TAG A6A1B38FABCE4F2DC2844AE882C10269694010B72AF3BD8C73CE35729B3F8CC4
+// LINT_TAG E93D5F0B6713D8DBADF698A644DB164A0EBAC1EF96E89823DA57ABEFFEB591F2
 'use strict';
 import $log from 'hlog';
 import SupplierMasterController from '../supplierMaster.controller';
@@ -8,7 +8,7 @@ import ComponentController from '../../components.controller';
 import { openPartNumberFindForm } from '../../common/partNumberFindForm/partNumberFindForm.controller';
 
 class SmPartStatusController extends SupplierMasterController {
-    constructor(smPartStatusService, dataService, $state, suppliermasterdomain, $stateParams, $q, $scope, $compile, $location, $timeout) {
+    constructor(smPartStatusService, dataService, $state, suppliermasterdomain, $stateParams, $q, $scope, $compile, $location, $timeout, messageDialogBoxService) {
         super('smPartStatus', dataService, suppliermasterdomain, $state, $stateParams, $q, $scope, $location, $timeout);
 
         this.location = $location;
@@ -19,6 +19,7 @@ class SmPartStatusController extends SupplierMasterController {
         this.smPartStatusGenericName = this.enums.SUPPLIER_MASTER_PARTS_STATUS_GENERIC_NAME;
         this.srSetup = {}
         this.$scope = $scope;
+        this.messageDialogBoxService = messageDialogBoxService;
         this.$compile = $compile;
         this.loadGVendor().then(data =>{
             $log.info("constructor GVendor");
@@ -109,6 +110,7 @@ class SmPartStatusController extends SupplierMasterController {
 
         $scope.$on('SR_RECORD_CANCEL', function () {
             //self.activate();
+            self.clickCancel();
         });
 
         this.applyMenuItemAccess();
@@ -286,6 +288,7 @@ class SmPartStatusController extends SupplierMasterController {
 
         gridConfig['onRowUpdated'] = (e) => {
             $log.info('onRowUpdated', e);
+            this.domain.dataEdited = true;
             this.newRow.supplierNumber = this.domain.currentSupplierNumber;
             this.newRow.siteCode = this.userData.businessUnitObj.activateSupplierBySiteCode == 'T'? this.domain.getCurrentSiteCode() : this.userData.businessUnitObj.defaultSiteCode;
             this.newRow.supplierStatus = e.key.supplierStatus;
@@ -576,12 +579,49 @@ class SmPartStatusController extends SupplierMasterController {
         let rowKeys = this.gridInstance.getSelectedRowKeys();
 
         let self = this;
-        angular.forEach(rowKeys, (row, key) => {
-            $log.info('clickDelete row', row);
-            let rIndex = gridGetRowIndexByKey(self.smPartStatusGridContainer, row);
-            gridDeleteRow(self.smPartStatusGridContainer, rIndex);
-        });
+        // angular.forEach(rowKeys, (row, key) => {
+        //     $log.info('clickDelete row', row);
+        //     let rIndex = gridGetRowIndexByKey(self.smPartStatusGridContainer, row);
+        //     gridDeleteRow(self.smPartStatusGridContainer, rIndex);
+        // });
 
+        if(rowKeys.length > 0){
+            let warningMessage = this.vari[0].DELETE_REC_YES_NO;
+            this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
+                .then(response => {
+                    if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {                
+                        angular.forEach(rowKeys, (row, key) => {
+                            $log.info('clickDelete row', row); 
+                            let index = self.smPartStatusGridData.indexOf(row);
+                            self.smPartStatusGridData.splice(index, 1);     
+                            self.deleteRow(row);
+                        });  
+                    }
+                    
+                });
+        }
+
+    }
+
+    deleteRow(row){
+        let partStatusDeleteRequestDTO = {
+            businessUnit: this.userData.businessUnit,
+            siteCode: row.siteCode,
+            supplierNumber: row.supplierNumber,
+            supplierStatus: row.supplierStatus,
+            effectiveFrom: row.effectiveFrom,
+            effectiveTo: row.effectiveTo,
+            partNumber: row.partNumber,
+            hostOrganization: row.hostOrganization
+        }
+        this.dataService.deletePartStatus(partStatusDeleteRequestDTO)
+            .then(data => {
+                $log.info('Received: ', data);
+                if (data.message) {
+                    this.$state.go('error', { data: data.message });
+                }
+                $log.info('row deleted');
+            });
     }
 
     validateRequiredFields(smRecord) {
@@ -734,6 +774,7 @@ class SmPartStatusController extends SupplierMasterController {
 
     partNumberFindFormGridClickOK(selectedRows){
         angular.element('#partNumberQuery').modal('hide');
+        //this.domain.dataEdited = true;
         //valid
         if(selectedRows){
             let isPartNumberExist = false
@@ -773,6 +814,8 @@ class SmPartStatusController extends SupplierMasterController {
                     }
                     this.smPartStatusGridData.push(element)
                 }
+
+                this.domain.dataEdited = true;
             }
         }
     }

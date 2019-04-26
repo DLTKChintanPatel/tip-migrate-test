@@ -1,6 +1,6 @@
 <div role="tabpanel" class="tab-pane" id="tab_body" style="margin-bottom: 10%">
     <div class="white-bk">
-        <div class="row form-inline">
+        <div class="row">
             <div class="col-sm-8 col-md-8" style="width:520px">
                 <div class="col-sm-12">
                     <label>
@@ -12,7 +12,7 @@
                     <textarea ng-change="vm.updateTrendsText()" ng-model="vm.bodytextService.commAdminMemoData.trendsText" id='trendsPara' rows="8" cols="70" ng-disabled="vm.bodytextService.isLetterReadOnly || vm.bodytextService.commAdminData.showTrendsMtsn == 'F'" ng-readonly="vm.bodytextService.isLetterReadOnly || vm.bodytextService.commAdminData.showTrendsMtsn == 'F'"></textarea>
                 </div>
             </div>
-            <div class="col-sm-4 col-md-4" style="width:400px">
+            <div class="col-sm-4 col-md-4">
                 <div class="col-sm-12">&nbsp;</div>
                 <div class="col-sm-7">
                     <label class="pull-right">
@@ -69,7 +69,7 @@
                 </div>
             </div>
             <div class="col-sm-12 text-center">&nbsp;</div>
-            <div class="col-sm-6"  style="width:470px" id="Summary_Detail_Information">
+            <div class="col-sm-6"  id="Summary_Detail_Information">
                 <div class="col-sm-7">
                     <label class="pull-right">
                         {{vm.vari[0].SHOW_CURRENT_MONTH_DETAIL}}
@@ -109,7 +109,7 @@
                         ng-options="temp for temp in vm.availablePeriods"></select>
                 </div>
             </div>
-            <div class="col-sm-5"  style="width:420px" id='Rating_History'>
+            <div class="col-sm-5"  id='Rating_History'>
                 <div class="col-sm-7">
                     <label class="pull-right">
                         {{vm.vari[0].SHOW_DELIVERY_WINDOW}}
