@@ -15,6 +15,7 @@ class ClassSchedulingQueryController extends TmClassSchedulingController {
         this.parentScope = $scope.$parent.$parent.vm;
         this.domain = tmclassschedulingdomain;
 
+
         $scope.$on( 'RECORD_CHANGED', function ( ) {
             $log.info( 'recordChanged' );
         } );

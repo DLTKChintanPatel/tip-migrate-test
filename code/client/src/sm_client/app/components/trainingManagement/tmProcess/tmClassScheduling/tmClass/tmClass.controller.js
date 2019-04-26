@@ -141,7 +141,11 @@ class TmClassController extends TmClassSchedulingController {
 
     loadAttachmentsAndMemoText(){
         this.classPurposeAttachSettings.attachmentGrp = this.record ? this.record.attachmentGrp:0;
+        this.classPurposeAttachSettings.isViewOnly = this.isScreenReadOnly();
         this.instructorCommentsAttachSettings.attachmentGrp = this.record ? this.record.attachmentGrp2 : 0;
+        this.instructorCommentsAttachSettings.isViewOnly = this.isScreenReadOnly();
+        $("#classPurpose").attr("contenteditable", !this.isScreenReadOnly());
+        $("#instructorComments").attr("contenteditable", !this.isScreenReadOnly());
         $("#classPurpose").html(this.record.classPurpose);
         $("#instructorComments").html(this.record.instructorComments);
         if(this.record.tcMtsn > 0 && !this.record.classPurpose){
