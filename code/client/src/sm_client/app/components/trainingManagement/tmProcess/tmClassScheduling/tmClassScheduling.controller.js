@@ -52,13 +52,25 @@ class TmClassSchedulingController extends ComponentController {
         this.segmentScope.$broadcast('SAVE_DATA');
     }
     
+    convertDateBackToDbCompatible(record){
+        record.plannedStartDate = this.dateToFrmtDate( record.plannedStartDate );
+        record.plannedEndDate = this.dateToFrmtDate( record.plannedEndDate );
+        record.dateCompleted = this.dateToFrmtDate( record.dateCompleted );
+        // record.dateModified = this.dateToFrmtDate( record.dateModified );
+    }
 
     saveData(record){
+        if(record){
+            record.classPurpose = this.removeHeadAndBodyTagsFromHTML(record.classPurpose);
+            record.instructorComments = this.removeHeadAndBodyTagsFromHTML(record.instructorComments);
+            this.convertDateBackToDbCompatible(record);
             let params = {
                 isNew: this.domain.newRecord,
                 tmClassScheduleDTO: record,
                 businessUnit: this.userData.businessUnit,
-                isClassUpdated: true
+                isClassUpdated: true,
+                isClassPurposeRevised: record.isClassPurposeRevised,
+                isInstCommentsRevised: record.isInstCommentsRevised
             };
 
             this.saveUpdateClassScheduling( params )
@@ -80,6 +92,7 @@ class TmClassSchedulingController extends ComponentController {
                         this.segmentScope.$broadcast('RECORD_CHANGED');
                     }
                 } );
+            }
     }
 
     cancelData(){
@@ -234,6 +247,7 @@ class TmClassSchedulingController extends ComponentController {
         record.plannedEndDate = this.frmtDateToDate( record.plannedEndDate );
         record.dateModified = this.frmtDateToDate( record.dateModified );
         this.domain.currentSelectedRecord = record;
+        this.originalRecord = angular.copy(this.domain.currentSelectedRecord);
         this.segmentScope.$broadcast('RECORD_CHANGED');
     }
 

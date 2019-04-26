@@ -160,7 +160,7 @@ class IpInspectIdentController extends IpInspectController {
     setElementState(element, readOnlyValue, validateValue, forceRequired) {
         if (readOnlyValue == 'T') {
             this.lookUpUIElementById[element].isReadOnly = true;
-        } 
+        }
         this.lookUpUIElementById[element].validationType = validateValue;
         this.lookUpUIElementById[element].isLocked = readOnlyValue == 'T' ? true : false;
         this.lookUpUIElementById[element].forceRequired = forceRequired == 'T' ? true : false;
@@ -175,8 +175,8 @@ class IpInspectIdentController extends IpInspectController {
         self.iptypeparamsdomain.selectedListRow.editPn = self.lookUpUIElementById.partNumber.isLocked ? "T" :"F";
         self.iptypeparamsdomain.selectedListRow.commCodeValidate = self.lookUpUIElementById.commRefNum.validationType;
         self.iptypeparamsdomain.selectedListRow.partgroupValidate = self.lookUpUIElementById.partGroup.validationType;
-        // self.iptypeparamsdomain.selectedListRow.productGroupValidate = self.lookUpUIElementById.productGroup.validationType;
-        // self.iptypeparamsdomain.selectedListRow.customerNumberValidate = self.lookUpUIElementById.productSubGroup.validationType;
+        self.iptypeparamsdomain.selectedListRow.productGroupValidate = self.lookUpUIElementById.productGroup.validationType;
+        self.iptypeparamsdomain.selectedListRow.productSubgroupValidate = self.lookUpUIElementById.productSubgroup.validationType;
         self.iptypeparamsdomain.selectedListRow.locationValidate = self.lookUpUIElementById.location.validationType;
         self.iptypeparamsdomain.selectedListRow.factoryValidate = self.lookUpUIElementById.factoryCode.validationType;
         self.iptypeparamsdomain.selectedListRow.warehouseValidate = self.lookUpUIElementById.warehouse.validationType;
@@ -184,13 +184,17 @@ class IpInspectIdentController extends IpInspectController {
         self.iptypeparamsdomain.selectedListRow.operationValidate = self.lookUpUIElementById.operationCode.validationType;
         // self.iptypeparamsdomain.selectedListRow.customerNumberValidate = self.lookUpUIElementById.stepOrder.validationType;
         // self.iptypeparamsdomain.selectedListRow.customerNumberValidate = self.lookUpUIElementById.subStepOrder.validationType;
+        // self.iptypeparamsdomain.selectedListRow.customerNumberValidate = self.lookUpUIElementById.stepOrder.validationType;
         self.iptypeparamsdomain.selectedListRow.wcValidate = self.lookUpUIElementById.workCenter.validationType;
         self.iptypeparamsdomain.selectedListRow.workSupervisorValidate = self.lookUpUIElementById.workSupervisor.validationType;
         self.iptypeparamsdomain.selectedListRow.lockWorkSupervisorFld = self.lookUpUIElementById.workSupervisor.isLocked ? "T" :"F";
         self.iptypeparamsdomain.selectedListRow.programValidate = self.lookUpUIElementById.programCode.validationType;
         self.iptypeparamsdomain.selectedListRow.projectValidate = self.lookUpUIElementById.project.validationType;
+        self.iptypeparamsdomain.selectedListRow.alwDtEntOnLot = self.lookUpUIElementById.dateInsp.isLocked ? "T" : "F";
         self.iptypeparamsdomain.selectedListRow.editProject = self.lookUpUIElementById.partNumber.isLocked ? "T" :"F";
         self.iptypeparamsdomain.selectedListRow.editContract = self.lookUpUIElementById.contract.isLocked ? "T" :"F";
+        self.iptypeparamsdomain.selectedListRow.requireStepOrder = self.lookUpUIElementById.stepOrder.forceRequired ? "T" :"F";
+        self.iptypeparamsdomain.selectedListRow.requireStepOrderSub = self.lookUpUIElementById.stepOrderSub.forceRequired ? "T" :"F";
     }
 
     /**Set typeCodeSetup to true for each element so that user can value validationType icons such as lock, validate, lookup... */
@@ -557,6 +561,11 @@ class IpInspectIdentController extends IpInspectController {
                 "dataSourceName":    "domain.inspectDetails.ipRec",
                 "bindValue":         "stepOrder",
                 "ngChangeEventName": "valChanged",
+                "isLockIconVisible": false,
+                "isRequiredIconVisible": true,
+                "isLookupIconVisible": false,
+                "isNullIconVisible": false,
+                "isValidationIconVisible": false
             },
             {
                 "id":                "stepOrderSub",
@@ -569,6 +578,11 @@ class IpInspectIdentController extends IpInspectController {
                 "dataSourceName":    "domain.inspectDetails.ipRec",
                 "bindValue":         "stepOrderSub",
                 "ngChangeEventName": "valChanged",
+                "isLockIconVisible": false,
+                "isRequiredIconVisible": true,
+                "isLookupIconVisible": false,
+                "isNullIconVisible": false,
+                "isValidationIconVisible": false
             },
             {
                 "id":                "workCenter",
@@ -783,7 +797,12 @@ class IpInspectIdentController extends IpInspectController {
                 "drawRedBorder":     false,
                 "dataSourceName":    "domain.inspectDetails.ipRec",
                 "bindValue":         "dateInsp",
-                "ngChangeEventName": "valChanged"
+                "ngChangeEventName": "valChanged",
+                "isLockIconVisible": true,
+                "isRequiredIconVisible": false,
+                "isLookupIconVisible": false,
+                "isNullIconVisible": false,
+                "isValidationIconVisible": false
             },
             {
                 "id":                      "startedBy",
@@ -968,6 +987,7 @@ class IpInspectIdentController extends IpInspectController {
                 elem.isVisible = false;
             }
             this.addDisableElementToAdminDrawer(self.myType.supplierPartNumValidate, "supplierPartNumber" );
+            self.setElementState("supplierPartNumber", "F", self.myType.supplierPartNumValidate, "F");
 
             //manufacturing part number
             elem = self.lookUpUIElementById.mfgPartNumber;
@@ -977,6 +997,7 @@ class IpInspectIdentController extends IpInspectController {
                 elem.isVisible = false;
             }
             this.addDisableElementToAdminDrawer(self.myType.manPartNumValidate, "mfgPartNumber");
+            self.setElementState("mfgPartNumber", "F", self.myType.manPartNumValidate, "F");
 
             //fracas
             elem = self.lookUpUIElementById.fracasIdentifier;
@@ -986,6 +1007,7 @@ class IpInspectIdentController extends IpInspectController {
                 elem.isVisible = false;
             }
             this.addDisableElementToAdminDrawer(self.myType.fracasIdValidate, "fracasIdentifier");
+            self.setElementState("fracasIdentifier", "F", self.myType.fracasIdValidate, "F");
 
             //product group
             elem = self.lookUpUIElementById.productGroup;
@@ -995,15 +1017,17 @@ class IpInspectIdentController extends IpInspectController {
                 elem.isVisible = false;
             }
             this.addDisableElementToAdminDrawer(self.myType.productGroupValidate, "productGroup");
+            self.setElementState("productGroup", "F", self.myType.productGroupValidate, "F");
 
             //product sub group
             elem = self.lookUpUIElementById.productSubgroup;
             elem.isVisible = true;
             elem.isRequired = false;
-            if ( self.myType.productSubGroupValidate == 'D' ) {
+            if ( self.myType.productSubgroupValidate == 'D' ) {
                 elem.isVisible = false;
             }
-            this.addDisableElementToAdminDrawer(self.myType.productSubGroupValidate,"productSubgroup");
+            this.addDisableElementToAdminDrawer(self.myType.productSubgroupValidate,"productSubgroup");
+            self.setElementState("productSubgroup", "F", self.myType.productSubgroupValidate, "F");
 
             //sales order
             elem = self.lookUpUIElementById.salesOrderNumber;
@@ -1013,6 +1037,7 @@ class IpInspectIdentController extends IpInspectController {
                 elem.isVisible = false;
             }
             this.addDisableElementToAdminDrawer(self.myType.salesOrdNumValidate,"salesOrderNumber");
+            self.setElementState("salesOrderNumber", "F", self.myType.salesOrdNumValidate, "F");
 
             //sales order line
             elem = self.lookUpUIElementById.salesOrderLineNumber;
@@ -1022,6 +1047,7 @@ class IpInspectIdentController extends IpInspectController {
                 elem.isVisible = false;
             }
             this.addDisableElementToAdminDrawer(self.myType.salesOrdLineNumValidate,"salesOrderLineNumber");
+            self.setElementState("salesOrderLineNumber", "F", self.myType.salesOrdLineNumValidate, "F");
 
             //commodity code ref
             elem = self.lookUpUIElementById.commRefNum;
@@ -1044,7 +1070,14 @@ class IpInspectIdentController extends IpInspectController {
             self.setElementState("workSupervisor", self.myType.lockWorkSupervisorFld, self.myType.workSupervisorValidate, "F"); 
             self.setElementState("programCode", "F", self.myType.programValidate, "F"); 
             self.setElementState("project", self.myType.editProject, self.myType.projectValidate, "F");
-            this.lookUpUIElementById["contract"].isLocked = self.myType.editContract == "T"? true: false;
+            self.setElementState("contract", self.myType.editContract, "O", "F");
+            self.setElementState("dateInsp", self.myType.alwDtEntOnLot, "O", "F");
+            self.setElementState("stepOrder", "F", "O", self.myType.requireStepOrder);
+            self.setElementState("stepOrderSub", "F", "O", self.myType.requireStepOrderSub);
+            // r nmbr validate
+            // this.lookUpUIElementById["contract"].isLocked = self.myType.editContract == "T"? true: false;
+            // this.lookUpUIElementById["dateInsp"].isReadOnly = self.myType.alwDtEntOnLot == "T" ? true : false;
+            // this.lookUpUIElementById["dateInsp"].isLocked = self.myType.alwDtEntOnLot == "T" ? true : false;
             // r nmbr validate
 
             // sn validate

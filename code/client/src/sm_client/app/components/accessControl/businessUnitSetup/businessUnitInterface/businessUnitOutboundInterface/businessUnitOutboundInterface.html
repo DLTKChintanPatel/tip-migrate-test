@@ -30,7 +30,7 @@
                 <div class="row">    
                     <div class="col-sm-12" style="padding-left:40px">
                         <label>
-                            <input type="checkbox" ng-disabled="vm.screenIsViewOnly" ng-change="vm.dataModified()" ng-model="vm.domain.currentBuRecord.receiverAsLotCode" ng-true-value="'T'" ng-false-value="'F'" >
+                            <input type="checkbox" ng-disabled="vm.screenIsViewOnly || vm.domain.currentBuRecord.oraMaterialLotTransaction == 'F'" ng-change="vm.dataModified()" ng-model="vm.domain.currentBuRecord.receiverAsLotCode" ng-true-value="'T'" ng-false-value="'F'" >
                             {{vm.vari[0].OUTBOUND_RECEIVER_AS_LOT_CODE}}
                         </label>
                     </div>
@@ -79,7 +79,7 @@
                             <div class="row margin-btn-rows">
                                 <div class="col-sm-12">
                                     <label>
-                                        <input type="checkbox" ng-disabled="vm.screenIsViewOnly" ng-change="vm.dataModified()" ng-model="vm.domain.currentBuRecord.ipCreateOutboundOnInsert" ng-true-value="'T'" ng-false-value="'F'" >
+                                        <input type="checkbox" ng-disabled="vm.screenIsViewOnly || vm.domain.currentBuRecord.activateOutboundIpInspect == 'F'" ng-change="vm.dataModified()" ng-model="vm.domain.currentBuRecord.ipCreateOutboundOnInsert" ng-true-value="'T'" ng-false-value="'F'" >
                                         {{vm.vari[0].IP_CREATE_OUTBOUND_ON_INSERT}}
                                     </label>
                                 </div>
@@ -87,7 +87,7 @@
                             <div class="row">    
                                 <div class="col-sm-12">
                                     <label>
-                                        <input type="checkbox" ng-disabled="vm.screenIsViewOnly" ng-change="vm.dataModified()" ng-model="vm.domain.currentBuRecord.ipCreateOutboundOnUpdate" ng-true-value="'T'" ng-false-value="'F'" >
+                                        <input type="checkbox" ng-disabled="vm.screenIsViewOnly || vm.domain.currentBuRecord.activateOutboundIpInspect == 'F'" ng-change="vm.dataModified()" ng-model="vm.domain.currentBuRecord.ipCreateOutboundOnUpdate" ng-true-value="'T'" ng-false-value="'F'" >
                                         {{vm.vari[0].IP_CREATE_OUTBOUND_ON_UPDATE}}
                                     </label>
                                 </div>
@@ -95,7 +95,7 @@
                             <div class="row">    
                                 <div class="col-sm-12">
                                     <label>
-                                        <input type="checkbox" ng-disabled="vm.screenIsViewOnly" ng-change="vm.dataModified()" ng-model="vm.domain.currentBuRecord.ipCreateOutboundOnComplete" ng-true-value="'T'" ng-false-value="'F'" >
+                                        <input type="checkbox" ng-disabled="vm.screenIsViewOnly || vm.domain.currentBuRecord.activateOutboundIpInspect == 'F'" ng-change="vm.dataModified()" ng-model="vm.domain.currentBuRecord.ipCreateOutboundOnComplete" ng-true-value="'T'" ng-false-value="'F'" >
                                         {{vm.vari[0].IP_CREATE_OUTBOUND_ON_COMPLETE}}
                                     </label>
                                 </div>
@@ -133,19 +133,19 @@
                             <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].INTERFACE_REASON_CODE}}">{{vm.vari[0].OUTBOUND_NC_TRANSACTION_TYPE}}</legend>
                             <div class="row margin-btn-rows">
                                 <div class="col-sm-12">
-                                    <input type="radio" ng-model="vm.domain.currentBuRecord.ncTransType" value="N"/>
+                                    <input type="radio" ng-disabled="vm.screenIsViewOnly || vm.domain.currentBuRecord.activateOutboundNc == 'F'" ng-change="vm.dataModified()" ng-model="vm.domain.currentBuRecord.ncTransType" value="N"/>
                                     <label>{{vm.vari[0].NC_CREATE_OUTBOUND_ON_CREATE}}</label>
                                 </div>
                             </div>
                             <div class="row">
                                 <div class="col-sm-12">
-                                    <input type="radio" ng-model="vm.domain.currentBuRecord.ncTransType" value="C"/>
+                                    <input type="radio" ng-disabled="vm.screenIsViewOnly || vm.domain.currentBuRecord.activateOutboundNc == 'F'" ng-change="vm.dataModified()" ng-model="vm.domain.currentBuRecord.ncTransType" value="C"/>
                                     <label>{{vm.vari[0].NC_CREATE_OUTBOUND_ON_COMPLETE}}</label>
                                 </div>
                             </div>
                             <div class="row">
                                 <div class="col-sm-12">
-                                    <input type="radio" ng-model="vm.domain.currentBuRecord.ncTransType" value="B"/>
+                                    <input type="radio" ng-disabled="vm.screenIsViewOnly || vm.domain.currentBuRecord.activateOutboundNc == 'F'" ng-change="vm.dataModified()" ng-model="vm.domain.currentBuRecord.ncTransType" value="B"/>
                                     <label>{{vm.vari[0].NC_CREATE_OUTBOUND_ON_BOTH}}</label>
                                 </div>
                             </div>

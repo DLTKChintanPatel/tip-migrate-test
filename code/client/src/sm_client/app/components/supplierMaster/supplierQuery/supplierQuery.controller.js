@@ -1,4 +1,4 @@
-// LINT_TAG 7178CB3730D22FC025F6492670F60908CD584729CE32F4EAF9F37451D5158B1D
+// LINT_TAG B5E9EB1B49670E26C55A4D0814A7417E18A3882EADEE71481E60131C4CA01422
 'use strict';
 import $log from 'hlog';
 import SupplierMasterController from '../supplierMaster.controller';
@@ -126,7 +126,7 @@ class SupplierQueryController extends SupplierMasterController {
                 }
             }     
             
-            if(!this.firstLoad && this.domain.currentRecordIndex != null){
+            if( this.domain.currentRecordIndex != null){
                 this.smRowData = this.smListGridData[this.domain.currentRecordIndex];
                     this.domain.setSmRecord(this.smRowData);
                     super.setHeaderInfo(this.smRowData);
@@ -422,7 +422,12 @@ class SupplierQueryController extends SupplierMasterController {
                 }
             }
         } else {
-            this.smListGridData = [];
+            if(this.domain.supplierList && this.domain.supplierList.length > 0){
+                this.smListGridData = this.domain.supplierList;
+            } else {
+                this.smListGridData = [];  
+            }
+            
             if(this.smListGridData){
                 for(var i=0; i < this.smListGridData.length; i++){
                     this.smListGridData[i].lastReceipt = this.dateToFrmtDate(this.smListGridData[i].lastReceipt);
@@ -444,6 +449,12 @@ class SupplierQueryController extends SupplierMasterController {
             }
             this.loadUILayout();
             $log.info('loadSupplierList RESULTS: ', this.smListGridData);
+            if(this.domain.currentSupplier){
+                let dataGrid = getGridInstance(this.smListGridContainer);
+                if ( dataGrid ) {
+                    dataGrid.selectRows(this.domain.currentSupplier, false);
+                }
+            }
         }
         
     }

@@ -1,3 +1,4 @@
+// LINT_TAG 8DF1B0A960F4F957F6A2740E2823F84F8F6B1415ABC5567B801DE882DAEACD82
 'use strict';
 import $log from 'hlog';
 import PartGroupToCommonRelationController from '../partGroupToCommonRelation.controller';
@@ -43,7 +44,7 @@ class PartGroupToCommonQueryController extends PartGroupToCommonRelationControll
     performQuery () {
         let params = {
             "partGroup":     this.partGroup ? this.partGroup.toUpperCase() : "",
-            "partGroupDesc": this.partGroupDesc
+            "description": this.partGroupDesc
             //"businessUnit": this.userData.businessUnit, //not needed as server is doing all the checks
             //"allowQueryLbuCodeMaint": this.userData.consolidatedSecurityGroup.allowQueryLbuCodeMaint //not needed as server call is apparently doing all the security checks
         };

@@ -6299,6 +6299,10 @@ class DataService {
     getTmParametersList(params) {
         return this.doPut('cm/tmParametersList', params);
     }
+    
+    updateTmSetup(params) {
+        return this.doPut('cm/updateTmSetup', params);
+    }
 
     riReverseRiRecord(params) {
         return this.doPut('ri/reverseRiRecord', params);
