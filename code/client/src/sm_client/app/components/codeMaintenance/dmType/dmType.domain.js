@@ -1,4 +1,4 @@
-// LINT_TAG 1B4D75B0DDB9B66C38604F19352304CC10E70292B5799E3FCF3E75A431C40B54
+// LINT_TAG 672BEDA27D824C55C30ED1EAD04E43E940AB1F3D74945885002359FF990FD1A5
 'use strict';
 import $log from 'hlog';
 import Enums from '../../common/enums';
@@ -10,7 +10,6 @@ class dmTypeDomain{
         this.deleteDisable = false;
         this.saveDataDisable = true;
         this.dmType = {};
-        this.originalDMType = {};
         this.editedDMType = {};
         this.dmTypeHist = {};
         this.dmTypeNameList = [];
@@ -110,30 +109,23 @@ class dmTypeDomain{
             "editDocRevisionWoReverse": "F",
             "activeViewReleasedNoti":"P"
         }
-        this.originalDMType = {};
     }
 
     setDMType( dmType ) {
         this.dmType = dmType;
-        this.originalDMType = angular.copy( dmType );
+        this.dmTypeOriginal = angular.copy( dmType );
         this.editedDMType = {};
         this.edited = false;
         this.saveDataDisable = true;
     }
     
     resetDMType(){
-        if(this.originalDMType.typeCode != null) {
-            this.dmType = angular.copy(this.originalDMType);
-        }else{
-            this.dmType = {
-                autoAssignTaskplanWcl: 'F'
-            };
-            this.setDefaults();
-        }
+        this.dmType = angular.copy(this.dmTypeOriginal);
         this.editedDMType = {};
         this.edited = false;
         this.saveDataDisable = true;
     }
+
     //used to set message on save
     setEditedDMType(param, value){
         this.editedDMType[param] = value;

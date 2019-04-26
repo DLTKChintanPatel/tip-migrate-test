@@ -1,4 +1,4 @@
-// LINT_TAG A5D4FCF2FC55BC0F93D35B356DE460B3DEB66FF0540D8EE2A9951B679EF7D504
+// LINT_TAG F8596D142BD76DF3257D9BCB7BA4D1A4770282B4CE587AA760FBF611AB93A13F
 'use strict';
 import $log from 'hlog';
 import SupplierMasterController from '../supplierMaster.controller';
@@ -7,7 +7,7 @@ import { gridGetSelectedRowKeys , getGridInstance, getToolBarConfig, initGridSta
 import ComponentController from '../../components.controller';
 
 class SmCommodityController extends SupplierMasterController {
-    constructor(smCommodityService, dataService, $state, suppliermasterdomain, $stateParams, $q, $scope, $compile, $location, $timeout) {
+    constructor(smCommodityService, dataService, $state, suppliermasterdomain, $stateParams, $q, $scope, $compile, $location, $timeout, messageDialogBoxService) {
         super('smCommodity', dataService, suppliermasterdomain, $state, $stateParams, $q, $scope, $location, $timeout);
         
         this.location =  $location;
@@ -19,6 +19,7 @@ class SmCommodityController extends SupplierMasterController {
         this.scope = {};
         this.smLineItem = {};
         this.currentIndex = 0;
+        this.messageDialogBoxService = messageDialogBoxService;
         this.smDomainData =  {};
         this.smDomainData.smLine =  {};
         this.$scope = $scope;
@@ -479,11 +480,27 @@ activate() {
         let rowKeys = this.gridInstance.getSelectedRowKeys();
 
         let self = this;
-        angular.forEach(rowKeys, (row, key) => {
-            $log.info('clickDelete row', row);
-            let rIndex = gridGetRowIndexByKey(self.smCommodityGridContainer, row);
-            gridDeleteRow(self.smCommodityGridContainer, rIndex);
-        });
+        // angular.forEach(rowKeys, (row, key) => {
+        //     $log.info('clickDelete row', row);
+        //     let rIndex = gridGetRowIndexByKey(self.smCommodityGridContainer, row);
+        //     gridDeleteRow(self.smCommodityGridContainer, rIndex);
+        // });
+
+        if(rowKeys.length > 0){
+            let warningMessage = this.vari[0].DELETE_REC_YES_NO;
+            this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
+                .then(response => {
+                    if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {                
+                        angular.forEach(rowKeys, (row, key) => {
+                            $log.info('clickDelete row', row); 
+                            let index = self.smCommodityGridData.indexOf(row);
+                            self.smCommodityGridData.splice(index, 1);     
+                            self.deleteGridRows(row);
+                        });  
+                    }
+                    
+                });
+        }
         
     }
 

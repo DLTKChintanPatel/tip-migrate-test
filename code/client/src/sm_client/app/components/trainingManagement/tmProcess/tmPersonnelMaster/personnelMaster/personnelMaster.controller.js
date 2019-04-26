@@ -21,6 +21,7 @@ class PersonnelMasterController extends TmPersonnelMasterController {
             this.record = angular.copy(this.domain.currentSelectedRecord);
             this.personnelMasterListData = angular.copy(this.domain.currentSelectedRecord.tmpersonnelJobDTO);
             this.convertDate(this.record);
+            $("#commentsText").attr("contenteditable", !this.isScreenReadOnly());
         }
 
         if(this.domain.recordEdited){
@@ -32,6 +33,7 @@ class PersonnelMasterController extends TmPersonnelMasterController {
 
         $scope.$on( 'RECORD_CHANGED', function ( ) {
             self.record = angular.copy(self.domain.currentSelectedRecord);
+            $("#commentsText").attr("contenteditable", !self.isScreenReadOnly());
         } );
         $scope.$on( 'SAVE_DATA', function ( ) {
             self.saveData(self.record);
