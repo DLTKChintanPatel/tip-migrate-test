@@ -1,4 +1,4 @@
-// LINT_TAG BE4EAF5BBF7C35E3FA101B7151906FC087291793E05F4E26BEC90B033BBE766C
+// LINT_TAG 33ADF0367C7E68AB7F4DD7288E17C2F2C28A9A9E10F4A1F622E7D2EA7846CAA2
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -135,7 +135,7 @@ public class InterfaceService {
         try {
             connection = getDbConnection(request);
             if (connection.isValid(0)) {
-                response.setMessage("Connection test passed!");
+                response.setMessage("Connection Success!");
                 response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
             }
         }

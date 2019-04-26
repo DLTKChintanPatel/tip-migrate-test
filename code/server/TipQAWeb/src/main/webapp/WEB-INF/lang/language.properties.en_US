@@ -9079,7 +9079,7 @@ TEST_CONNECTION = Test Connection
 PROFILE_WARNING = Please Enter Profile Name
 EDIT_INTERFACE_PROFILE = Edit Interface Profile
 CONFIGURE_SCHEMA = Configure Schema
-CONFIGURE_AGENTS = Configure Agents`
+CONFIGURE_AGENTS = Configure Agents
 DELETE_CONFIGURATION = Delete Configuration
 CA_DISCREPANCY = CA Discrepancy Tab
 CA_CAUSE = CA Cause Tab
@@ -9831,4 +9831,5 @@ IF_NO_ACTIVITY_IN_PERIOD = If No Activity in Period(Activity=N)
 IF_NO_RECEIPTS_IN_PERIOD = If No Receipts in Period(Activity=N)
 CARRY_OVER_PREVIOUS_MONTH = Carry Over Previous Month
 RATING_APPLIED = Rating Applied
-DO_YOU_WISH_TO_UPDATE_TM_SETUP = Do you wish to implement these changes to the Training Management Setup Perameters?
+DO_YOU_WISH_TO_UPDATE_TM_SETUP = Do you wish to implement these changes to the Training Management Setup Parameters?
+INTERFACE_PROFILES = Interface Profiles
