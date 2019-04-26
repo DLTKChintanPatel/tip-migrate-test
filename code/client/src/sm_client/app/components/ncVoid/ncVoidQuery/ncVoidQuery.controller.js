@@ -1,4 +1,4 @@
-// LINT_TAG CB4ACD7C7E8296A4B09C9A5E4C57D6280BC5E8CA9E4AA43AFE0A4090097D61CD
+// LINT_TAG 4FE01FCAE0A1B86CE7CD2EA2D5AE08FD19E757475AAAA87B5E9E48DAF3DA5261
 'use strict';
 import $log from 'hlog';
 import NcVoidController from '../ncVoid.controller';
@@ -261,6 +261,7 @@ class NcVoidQueryController extends NcVoidController {
 
     clearQuery() {
         this.query = this.newQuery();
+        this.assignUILayoutDataSources(this.criticalView);
     }
 
     // Lookups
@@ -295,7 +296,7 @@ class NcVoidQueryController extends NcVoidController {
     }
 
     lookupReceiver() {
-        $log.info("lookupReceiver");
+        angular.element( '#receiverQuery' ).modal( 'show' );
         openReceiverFindForm(this);
     }
     receiverFindFormGridClickOK(row) {

@@ -1,4 +1,4 @@
-// LINT_TAG 8D174650F51B024D0CE00BCAA7E14B49B0DDA7C2CA6CBBBC7D6D255FCFDBAA27
+// LINT_TAG 58A0CD65F238CFF0B58B3CE236DC93C3A5E4A031E43DADF43116639F61D39B9D
 'use strict';
 import $log from 'hlog';
 
@@ -43,9 +43,10 @@ class ncTaskPlanTemplateResultService {
                 "allowEditing": false,
                 "cssClass":     'readonly',
                 cellTemplate: function (container, options) {
-                    let taskType = taskPlanTypeList.find( x => x.id === options.data.elementType );
-                    container[0].innerText = taskType ? taskType.name : options.data.elementType;
-                }
+                    let taskType = taskPlanTypeList.find( x => x.id === options.data.preventPriorTaskEditSeq );
+                    container[0].innerText = taskType ? taskType.name : options.data.preventPriorTaskEditSeq;
+                },
+                "width" : 230
             },
             {
                 "alignment":    'center',
@@ -54,8 +55,8 @@ class ncTaskPlanTemplateResultService {
                 "allowEditing": false,
                 "cssClass":     'readonly',
                 cellTemplate: function (container, options) {
-                    let taskType = taskPlanTypeList.find( x => x.id === options.data.elementType );
-                    container[0].innerText = taskType ? taskType.name : options.data.elementType;
+                    let taskType = taskPlanTypeList.find( x => x.id === options.data.taskPlanType );
+                    container[0].innerText = taskType ? taskType.name : options.data.taskPlanType;
                 }
             },
             {

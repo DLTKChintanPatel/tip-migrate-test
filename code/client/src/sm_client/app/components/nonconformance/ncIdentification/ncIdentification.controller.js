@@ -1,4 +1,4 @@
-// LINT_TAG 89CCF2F1A3BC965FCF0ABC39A2924075E4E82B2FF4C529C6C1B2E7F719B2C954
+// LINT_TAG 6121043AA0FAD4AC7DE71D6C4EF65EAE442CB6AA2241B398672398CD904B502A
 'use strict';
 import $log from 'hlog';
 import { openAlternatePartFindForm } from '../../common/alternatePartFindForm/alternatePartFindForm.controller';
@@ -3007,13 +3007,28 @@ class NcIdentificationController extends NonconformanceController {
                 this.ncData.gfracasIdentifierList.forEach(function (code) {
                     self.ncRecord.fracasIdentifierList.push(code.fracasIdentifier);
                 });
-            }
-
+            } 
             if (this.ncData.gpartCriticalityList) {
                 this.ncData.gpartCriticalityList.forEach(function (code) {
                     self.ncRecord.partCriticalityList.push(code.partCriticalityCode);
                 });
             }
+        } else {
+            let params = {
+                "rStatus": "A",
+                "businessUnit": this.userData.businessUnit
+            };
+            this.dataService.getFracasIdentifierList(params).then(data => {
+                if (data.data.message) {
+                    this.warningMessage = data.data.message;
+                    angular.element('#warningMessNcIdent').modal('show');
+                } else {
+                    self.ncRecord.fracasIdentifierList = [];
+                    data.data.fracasIdentifierStringList.forEach(function (code) {
+                        self.ncRecord.fracasIdentifierList.push(code);
+                    });
+                }
+            });
         }
         this.updateSiteCode(lookUpArrayIsReady);
     }
