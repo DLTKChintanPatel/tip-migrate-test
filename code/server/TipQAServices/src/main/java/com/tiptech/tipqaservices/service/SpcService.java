@@ -1,4 +1,4 @@
-// LINT_TAG 5391AE41C48CCE744C83D6ACED2694E888CEABA24588A69384541BB6B7D75173
+// LINT_TAG DDADF8382AC6CE972FEB43E79298235F1A899FB972DD4EA9E26B529D16E1E394
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -113,7 +113,7 @@ public class SpcService {
         copyProperties(request.getSpcSetup(), dto);
         dto.setRevisedBy(userInfo.getLoginId());
         if (dto.isCommentsUpdated()) {
-            dto.setCommentsMtsn(memoService.saveMemo("SPC", dto.getBusinessUnit(), dto.getCommentsText(), dto.getCommentsMtsn()));
+            dto.setCommentsMtsn(memoService.saveMemo("SPC", dto.getBusinessUnit(), dto.getCommentsText(), 0L));
         }
         response.setSpcSetup(spcSetupDAO.saveSpcSetup(dto));
         return response;

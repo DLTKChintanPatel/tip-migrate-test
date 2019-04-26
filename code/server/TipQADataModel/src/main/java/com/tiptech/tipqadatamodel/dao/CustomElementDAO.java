@@ -788,14 +788,14 @@ public class CustomElementDAO extends BaseDAO {
     
     public List<GUiElements> findCustomElements(
             String label, String elementType, String businessUnit, String appliesToOperation, 
-            String appliesToNc, String appliesToRi, String appliesToIp, String appliesToCh, String appliesToCa) {
+            String appliesToNc, String appliesToRi, String appliesToIp, String appliesToCh, String appliesToCa, String appliesToAm, String appliesToDm, String appliesToGt) {
         Session session = sessionFactory.getCurrentSession();
-        return findCustomElements(session, label, elementType, businessUnit, appliesToOperation, appliesToNc, appliesToRi, appliesToIp, appliesToCh, appliesToCa);
+        return findCustomElements(session, label, elementType, businessUnit, appliesToOperation, appliesToNc, appliesToRi, appliesToIp, appliesToCh, appliesToCa, appliesToAm, appliesToDm, appliesToGt);
     }
     
     public List<GUiElements> findCustomElements(
             Session session, String label, String elementType, String businessUnit, String appliesToOperation, 
-            String appliesToNc, String appliesToRi, String appliesToIp, String appliesToCh, String appliesToCa) {
+            String appliesToNc, String appliesToRi, String appliesToIp, String appliesToCh, String appliesToCa, String appliesToAm, String appliesToDm, String appliesToGt) {
         StringBuilder sql = new StringBuilder(2048);
         sql.append("SELECT A.*\n" +
                     "FROM G_UI_ELEMENTS A\n" +
@@ -821,6 +821,15 @@ public class CustomElementDAO extends BaseDAO {
         }
         if( !StringHelper.isNullorEmpty(appliesToCa) ) {
             sql.append( " AND APPLIES_TO_CA = :appliesToCa \n");
+        }
+        if( !StringHelper.isNullorEmpty(appliesToAm) ) {
+            sql.append( " AND APPLIES_TO_AM = :appliesToAm \n");
+        }
+        if( !StringHelper.isNullorEmpty(appliesToDm) ) {
+            sql.append( " AND APPLIES_TO_DM = :appliesToDm \n");
+        }
+        if( !StringHelper.isNullorEmpty(appliesToGt) ) {
+            sql.append( " AND APPLIES_TO_GT = :appliesToGt \n");
         }
         
         if(!StringHelper.isNullorEmpty(label)){            
@@ -869,6 +878,15 @@ public class CustomElementDAO extends BaseDAO {
         }
         if(!StringHelper.isNullorEmpty(appliesToCa)){          
             query.setParameter("appliesToCa", appliesToCa);
+        }
+        if(!StringHelper.isNullorEmpty(appliesToAm)){          
+            query.setParameter("appliesToAm", appliesToAm);
+        }
+        if(!StringHelper.isNullorEmpty(appliesToDm)){          
+            query.setParameter("appliesToDm", appliesToDm);
+        }
+        if(!StringHelper.isNullorEmpty(appliesToGt)){          
+            query.setParameter("appliesToGt", appliesToGt);
         }
         List<GUiElements> result = query.list();
         return result;

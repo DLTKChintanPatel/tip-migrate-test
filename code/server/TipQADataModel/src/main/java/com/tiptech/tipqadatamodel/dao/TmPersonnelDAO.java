@@ -84,7 +84,7 @@ public class TmPersonnelDAO {
             sql.append("\n");
         }
         
-        sql.append(" AND TM_PERSONNEL_BUM.BUSINESS_UNIT IN = :businessUnit ");
+        sql.append(" AND TM_PERSONNEL_BUM.BUSINESS_UNIT = :businessUnit ");
         String qStr = sql.toString();
         logger.debug(qStr);
         
