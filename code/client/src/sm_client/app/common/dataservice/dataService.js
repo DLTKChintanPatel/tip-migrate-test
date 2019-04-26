@@ -1,4 +1,4 @@
-// LINT_TAG 528C31577716B7A9850C8AF7F7193047620A1EAF185FF5D767CB881C0494FB57
+// LINT_TAG 8FE4F91161BC37C80A0D64DDE8462476668C6509D3C49B10363EC7B63A810522
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -4204,6 +4204,14 @@ class DataService {
         return this.doPut('ch/dataCapture/saveData', params);
     }
 
+    getSavedCustomElementDataForAm(params) {
+        return this.doPut('am/dataCapture/getSavedData', params);
+    }
+
+    saveCustomElementDataForAm(params) {
+        return this.doPut('am/dataCapture/saveData', params);
+    }
+
     getSavedCustomElementDataForCa(params) {
         return this.doPut('ca/dataCapture/getSavedData', params);
     }
@@ -6290,6 +6298,10 @@ class DataService {
 
     getTmParametersList(params) {
         return this.doPut('cm/tmParametersList', params);
+    }
+    
+    updateTmSetup(params) {
+        return this.doPut('cm/updateTmSetup', params);
     }
 
     riReverseRiRecord(params) {

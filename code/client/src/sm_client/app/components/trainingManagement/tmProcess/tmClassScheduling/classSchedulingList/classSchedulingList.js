@@ -15,7 +15,10 @@ let classSchedulingList = angular.module('classSchedulingList', [
         $stateProvider
             .state('app.trainingmanagement.tmclassscheduling.classschedulinglist', {
                 url: '/classschedulinglist',
-                template: '<classschedulinglist></classschedulinglist>'
+                template: '<classschedulinglist></classschedulinglist>',
+                params: {
+                    accessType : null, 
+                },
             });
     })
 .directive('classschedulinglist', classSchedulingListComponent)

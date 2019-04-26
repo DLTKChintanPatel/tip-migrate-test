@@ -16,6 +16,10 @@ class ClassSchedulingListController extends TmClassSchedulingController {
         this.parentScope = $scope.$parent.$parent.vm;
         this.domain = tmclassschedulingdomain;
 
+        if($stateParams && $stateParams.accessType){
+            this.domain.accessType = $stateParams.accessType
+        }
+
         this.gridListContainer = 'gridListContainer';
         this.gridListGenericName = 'tmClassSchedulingGridList';
         this.gridListConfig = this.getListGridConfigs(this);
@@ -144,7 +148,7 @@ class ClassSchedulingListController extends TmClassSchedulingController {
     }
 
     getClassPurpose (ref) {
-        if ( ref.tcMtsn && ref.tcMtsn > 0 && !ref.classPurpose ) {
+        if ( ref.tcMtsn && ref.tcMtsn > 0  ) {
             let params = {};
             params.moduleType = "TM";
             params.rStatus = "A";
@@ -161,18 +165,18 @@ class ClassSchedulingListController extends TmClassSchedulingController {
                     }
                     angular.element( '#warningMessClassScheduleList' ).modal( 'show' );
                 } else {
-                    self.domain.currentSelectedRecord.classPurpose = data.text;
+                    self.domain.currentSelectedRecord.classPurpose = data.memoHtml;
                 }
             } );
         }
     }
 
     getInstructorComments (ref) {
-        if ( ref.tiMtsn && ref.tiMtsn > 0 && !ref.instructorComments ) {
+        if ( ref.tiMtsn && ref.tiMtsn > 0  ) {
             let params = {};
             params.moduleType = "TM";
             params.rStatus = "A";
-            params.mtsn = ref.tcMtsn;
+            params.mtsn = ref.tiMtsn;
             params.businessUnit = ref.businessUnit;
 
             let self = this;
@@ -185,7 +189,7 @@ class ClassSchedulingListController extends TmClassSchedulingController {
                     }
                     angular.element( '#warningMessClassScheduleList' ).modal( 'show' );
                 } else {
-                    self.domain.currentSelectedRecord.instructorComments= data.text;
+                    self.domain.currentSelectedRecord.instructorComments= data.memoHtml;
                 }
             } );
         }

@@ -6,28 +6,57 @@ const AP = new WeakMap();
 class TmSetupDomain {
     constructor () {
         AP.set( this, {} );
-        this.mapSource = [];
-        this.active = true;
-        this.queryData = [];
-        this.isEditing = false;
-        this.originalGridData = [];
-    }
+        this.saveDataDisable = true;
+        this.dataChanged = false;
+        // this.isDefaultListsLoaded = false;
+        // this.isAqlListDataLoaded = false
+        // this.showSnHistory = false;
 
-    modifyRecord(){
-        this.isEditing = true;
-    }
-
-    saveCancel(){
-        this.isEditing = false;
+        this.mapSource = [];  
+        this.tmParamsGridData = [];
+        this.currentSelectedRecord = null;
+        this.originalRecord = null;
+        this.currentRecordIndex = 0;
+        this.recordNotEditing = true;
     }
 
     clear () {
-        AP.set( this, {} );
+        this.mapSource = [];  
+        this.tmParamsGridData = []
+        this.currentSelectedRecord = null;
+        this.originalRecord = null;
+        this.currentRecordIndex = 0
+    }
+
+    getSelectedListRow(){
+        return this.currentSelectedRecord;
+    }
+
+    setSelectedListRow(currentSelectedRecord){
+        this.originalRecord = angular.copy(currentSelectedRecord);
+        this.currentSelectedRecord = currentSelectedRecord
+    }
+
+    getCurrentGridResults(){
+        return this.currentGridResults;
+    }
+
+    setCurrentGridResults(data){
+        this.currentGridResults = data
     }
 
     dumpToLog () {
-        $log.info( 'TmSetupDomain ', AP.get( this ) );
-    }   
+        $log.info( 'ipTypeParamsDomain ', SC.get( this ) );
+    }
+
+    setScreenAccess(){
+        let isEditable = true;
+        if(!this.currentSelectedRecord || this.accessType != 'E' || this.recordNotEditing){
+            isEditable = false;
+        }
+        return isEditable;
+    }
+ 
 
     static factory () {
         return new TmSetupDomain();

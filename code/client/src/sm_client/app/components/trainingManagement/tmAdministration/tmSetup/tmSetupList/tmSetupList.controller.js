@@ -18,23 +18,47 @@ class TmSetupListController extends TmSetupController {
         this.domain = tmsetupdomain;
 
         this.gridListContainer = 'gridListContainer';
-        this.gridListConfig = this.getListGridConfigs(this);
         this.listGridData = [];
 
+        if($stateParams && $stateParams.accessType){
+            this.domain.accessType = $stateParams.accessType
+        }
+        if($stateParams && $stateParams.module){
+            this.domain.module = $stateParams.module;
+        }
 
         let self = this;
 
         this.routingListGridData = []
-        if(this.domain.originalGridData && this.domain.originalGridData.length > 0){
+        if(this.domain.originalGridData && this.domain.originalGridData.length > 0 && this.$state.previousState.name.includes("tmsetup")){
             this.listGridData = this.domain.originalGridData;
+            this.gridListConfig = this.getListGridConfigs(this);
         } else {
             this.getSetupList();
         }
 
+        $scope.$on( 'tip:logout', () => {
+            $log.info("tmSetupListController tip:logout");
+            self.removeOrAddListeners(false);
+            var doLogout = self.cleanup("tip:logout");
+            if ( angular.isUndefined(doLogout) ) {
+                doLogout = true;
+            }
+            if (doLogout) {
+                self.logout(true);
+            } else {
+                self.springlogout();
+            }
+        });
+
+        if ( !this.vari ) {
+            $scope.$on( 'LANGUAGE_READY', function () {
+                self.vari = self.dataService.returnLanguage();
+                self.gridListConfig = self.getListGridConfigs(self);
+            } );
+        }
+
         $scope.$on( 'RECORD_CHANGED', function ( event, arg ) {
-            self.updateGridRow();
-        } );
-        $scope.$on( 'DELETE_DATA', function ( event, arg ) {
             self.updateGridRow();
         } );
 
@@ -54,6 +78,7 @@ class TmSetupListController extends TmSetupController {
                 } else {
                     this.listGridData = data.data.setupList;
                     this.domain.originalGridData = data.data.setupList;
+                    this.gridListConfig = this.getListGridConfigs(this);
                 }
             } );
     }
@@ -71,6 +96,7 @@ class TmSetupListController extends TmSetupController {
         gridConfig.editing = {
             "mode": 'row'
         };
+        gridConfig.headerFilter = { "visible": false }
         gridConfig.onContentReady = ( e ) => {
             $log.info( 'onContentReady', e ); 
             var keys = e.component.getSelectedRowKeys();
@@ -83,6 +109,12 @@ class TmSetupListController extends TmSetupController {
                     e.component.selectRowsByIndexes(self.domain.originalGridData.indexOf(self.domain.currentSelectedRecord));
                     self.domain.currentRecordIndex = self.domain.originalGridData.indexOf(self.domain.currentSelectedRecord);
                     self.domain.currentSelectedRecord = self.domain.originalGridData[self.domain.originalGridData.indexOf(self.domain.currentSelectedRecord)];
+                }
+                if(self.domain.currentRecordIndex > -1){
+                    self.domain.originalRecord = angular.copy(self.domain.currentSelectedRecord);
+                }
+                else{
+                    self.domain.originalRecord = null
                 }
                 this.detailedRevisionDate();
             }
@@ -100,6 +132,12 @@ class TmSetupListController extends TmSetupController {
             } else {
                 self.domain.currentRecordIndex = self.domain.originalGridData.indexOf(e.data);
                 self.domain.currentSelectedRecord = e.data;
+                if(self.domain.currentRecordIndex > -1){
+                    self.domain.originalRecord = angular.copy(self.domain.currentSelectedRecord);
+                }
+                else{
+                    self.domain.originalRecord = null
+                }
                 this.detailedRevisionDate();
             }
         };
@@ -132,6 +170,35 @@ class TmSetupListController extends TmSetupController {
         ]
         return columns;
     }
+
+    cleanup ( eventType, event ) {
+        $log.info( "cleanup eventType =" + eventType );
+        var doLogout = true;
+        switch ( eventType ) {
+            case "stateChange":
+                super.cleanup();
+                $log.info( "goingtostate=", super.getGoingToState() );
+                if(this.domain.currentSelectedRecord){
+                    if (this.domain.dataChanged && !super.getGoingToState().includes("tmsetup")) {
+                        event.preventDefault();
+                        this.warningMessage = this.vari[0].SAVE_DATA_WARNING;
+                        angular.element( '#tmParamsListWarningModal' ).modal( 'show' );
+                    }
+                }
+                doLogout = false;
+
+                break;
+            case "tip:download":
+                doLogout = false;
+                break;
+            case "unloadHandler":
+            case "tip:logout":
+                $log.info( "unloadHandler" );
+                doLogout = false;
+                break;
+        }
+        return doLogout;
+     }
   
 }
 
