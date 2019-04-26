@@ -20,7 +20,7 @@
                 <div class="row">
                     <div class="col-md-12 col-sm-11">
                         <div id="classPurpose" contenteditable="true" class="form-control input-md" style="overflow:auto;resize:both;height:200px;"
-                            ng-model="vm.record.classPurpose" ng-change="vm.domain.recordIsEdited()">
+                            ng-model="vm.classPurpose" ng-change="vm.classPurposeChanged()">
                         </div>
                     </div>
                 </div>
@@ -240,7 +240,7 @@
                                 <label>{{vm.vari[0].FOLLOW_UP_SURVEY_REQ }}</label>
                                 <!-- <div id="followupSurveyReqChkBox" dx-check-box="{value: undefined, onValueChanged: checkBoxToggled}"
                                     ng-model="vm.record.followupSurveyReq"></div> -->
-                                <input type="checkbox" ng-model="vm.record.followupSurveyReq" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.domain.recordIsEdited()">
+                                <input type="checkbox" ng-model="vm.record.followupSurveyReq" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.domain.recordIsEdited()" ng-disabled="vm.record.surveyReq != 'T'">
                             </div>
                         </div>
                         <div class="row">
@@ -250,8 +250,9 @@
                                 <select class="form-control" 
                                     ng-model="vm.record.surveyFreq" 
                                     ng-change="vmdomain.recordIsEdited()"
-                                    ng-options="x for x in vm.domain.followUpFrequencyList">
-                                    <option value=""></option>
+                                    ng-options="x for x in vm.domain.followUpFrequencyList"
+                                    ng-disabled="vm.record.surveyReq != 'T' || vm.record.followupSurveyReq != 'T'">
+                                    <option value="" ></option>
                                 </select>
                             </div>
                         </div>
@@ -305,7 +306,7 @@
                 <div class="row">
                     <div class="col-md-12 col-sm-11">
                         <div id="instructorComments" contenteditable="true" class="form-control input-md" style="overflow:auto;resize:both;height:200px;"
-                            ng-model="vm.record.instructorComments" ng-change="vm.domain.recordIsEdited()">
+                            ng-model="vm.instructorComments" ng-change="vm.instructorCommentsChanged()">
                         </div>
                     </div>
                 </div>

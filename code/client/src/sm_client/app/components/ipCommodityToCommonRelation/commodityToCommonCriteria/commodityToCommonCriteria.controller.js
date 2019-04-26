@@ -1,4 +1,4 @@
-// LINT_TAG 6E52F62481E250B938F709DBD4C212434407EB8657B830BAE309F8D5DF84ECF8
+// LINT_TAG 77650215B66AB2D731A54B5F800B3ED3C6E47E5A901D4757983E62304ABF4C87
 'use strict';
 import $log from 'hlog';
 import IpCommodityToCommonRelationController from '../ipCommodityToCommonRelation.controller';
@@ -377,16 +377,17 @@ class CommodityToCommonCriteriaController extends IpCommodityToCommonRelationCon
     }
 
     openOperationFind(index) {  
+        $log.info("openOperationFind: ", index);
         let datagrid = getGridInstance(this.ipCommodityToCommonCriteriaGridContainer);
         this.gridKey = datagrid.getKeyByRowIndex(index);
         let findFormParams = {};
         findFormParams.appliesTo = ['APPLIES_TO_IP'];
         openOperationFindForm(this, findFormParams, false);
-        angular.element('#operationQuery').modal('show');
+        angular.element('#OperationFind').modal('show');
     }
 
     selectOperationFind(rowData) {
-        angular.element('#operationQuery').modal('hide');
+        angular.element('#OperationFind').modal('hide');
         this.gridKey.operationCode = rowData[0].operationCode;
     }
 

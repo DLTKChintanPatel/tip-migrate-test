@@ -1,5 +1,6 @@
 // LINT_TAG 1AB8BCAA5387372900B8467EED7D56FEEDC45BE5E53E58AADCE16730AFAA20E3
 'use strict';
+import $log from 'hlog';
 import TmClassSchedulingController from '../tmClassScheduling.controller'
 import { openSkillLevelFindForm } from '../../../../common/skillLevelFindForm/skillLevelFindForm.controller';
 import { openCourseTemplateFindForm } from '../../../../common/courseTemplateFindForm/courseTemplateFindForm.controller';
@@ -16,11 +17,13 @@ class TmClassController extends TmClassSchedulingController {
         this.parentScope = $scope.$parent.$parent.vm;
         this.domain = tmclassschedulingdomain;
         this.warningMessOkClickAction = null;
+        this.initializeAttachmentSetting();
 
         this.record = {};
         if(this.domain.currentSelectedRecord){
             this.record = angular.copy(this.domain.currentSelectedRecord);
             this.convertDate(this.record);
+            this.loadAttachmentsAndMemoText();
         }
 
         this.getTrainingMethodList();
@@ -32,6 +35,8 @@ class TmClassController extends TmClassSchedulingController {
 
         $scope.$on( 'RECORD_CHANGED', function ( ) {
             self.record = angular.copy(self.domain.currentSelectedRecord);
+            self.convertDate(self.record);
+            self.loadAttachmentsAndMemoText();
         } );
         $scope.$on( 'SAVE_DATA', function ( ) {
             self.saveData(self.record);
@@ -46,17 +51,17 @@ class TmClassController extends TmClassSchedulingController {
             self.domain.currentSelectedRecord =angular.copy(self.domain.originalRecord);
             self.record = angular.copy(self.domain.currentSelectedRecord);
             self.convertDate(self.record);
+            self.loadAttachmentsAndMemoText();
         } );
         $scope.$on( 'CREATE_DATA', function ( ) {
 
         } );
         $scope.$on( 'DELETE_DATA', function ( ) {
-            self.record = angular.copy(self.domain.currentSelectedRecord);
-            self.convertDate(self.record);
+            self.$state.go( "app.trainingmanagement.tmclassscheduling.classschedulinglist" );
         } );
         
         $scope.$on( '$stateChangeStart', function ( event ) {
-            if ( self.domain.recordEdited ) {
+            if ( self.domain.recordEdited && !self.domain.newRecord) {
                 event.preventDefault();
                 self.warningMessage = self.vari[0].SAVE_DATA_WARNING;
                 angular.element('#warningMessTmClass').modal('show');
@@ -65,6 +70,10 @@ class TmClassController extends TmClassSchedulingController {
             // a 'transition prevented' error
         } );
 
+        
+    }
+
+    initializeAttachmentSetting(){
         this.classPurposeAttachSettings = {
             "isViewOnly":          false,
             "moduleType":          "TM",
@@ -125,9 +134,88 @@ class TmClassController extends TmClassSchedulingController {
         if(record){
             this.record.plannedStartDate = this.frmtDateToDate( record.plannedStartDate );
             this.record.plannedEndDate = this.frmtDateToDate( record.plannedEndDate );
+            this.record.dateCompleted = this.frmtDateToDate( record.dateCompleted );
             this.record.dateModified = this.frmtDateToDate( record.dateModified );
         }
     }
+
+    loadAttachmentsAndMemoText(){
+        this.classPurposeAttachSettings.attachmentGrp = this.record ? this.record.attachmentGrp:0;
+        this.instructorCommentsAttachSettings.attachmentGrp = this.record ? this.record.attachmentGrp2 : 0;
+        $("#classPurpose").html(this.record.classPurpose);
+        $("#instructorComments").html(this.record.instructorComments);
+        if(this.record.tcMtsn > 0 && !this.record.classPurpose){
+            this.loadClassPurpose(this.record);
+        }
+        if(this.record.tiMtsn > 0 && !this.record.instructorComments){
+            this.loadInstCommnets(this.record);
+        }
+    }
+
+    loadClassPurpose (ref) {
+        if ( ref.tcMtsn && ref.tcMtsn > 0  ) {
+            let params = {};
+            params.moduleType = "TM";
+            params.rStatus = "A";
+            params.mtsn = ref.tcMtsn;
+            params.businessUnit = ref.businessUnit;
+
+            let self = this;
+            self.tmClassService.getMemoText( params ).then( data => {
+                if ( data.message ) {
+                    if ( self.vari[0][data.message] ) {
+                        self.warningMessage = self.vari[0][data.message];
+                    } else {
+                        self.warningMessage = data.message;
+                    }
+                    angular.element( '#warningMessTmClass' ).modal( 'show' );
+                } else {
+                    self.domain.currentSelectedRecord.classPurpose = data.memoHtml;
+                    self.record.classPurpose = data.memoHtml;
+                    $("#classPurpose").html(data.memoHtml);
+                }
+            } );
+        }
+        else{
+            $("#classPurpose").html("");
+            self.domain.currentSelectedRecord.classPurpose = "";
+            self.record.classPurpose = "";
+        }
+        this.domain.originalRecord.classPurpose = this.record.classPurpose
+    }
+
+    loadInstCommnets (ref) {
+        if ( ref.tiMtsn && ref.tiMtsn > 0  ) {
+            let params = {};
+            params.moduleType = "TM";
+            params.rStatus = "A";
+            params.mtsn = ref.tiMtsn;
+            params.businessUnit = ref.businessUnit;
+
+            let self = this;
+            self.tmClassService.getMemoText( params ).then( data => {
+                if ( data.message ) {
+                    if ( self.vari[0][data.message] ) {
+                        self.warningMessage = self.vari[0][data.message];
+                    } else {
+                        self.warningMessage = data.message;
+                    }
+                    angular.element( '#warningMessTmClass' ).modal( 'show' );
+                } else {
+                    self.domain.currentSelectedRecord.instructorComments= data.memoHtml;
+                    self.record.instructorComments = data.memoHtml;
+                    $("#instructorComments").html(data.memoHtml);
+                }
+            } );
+        }
+        else{
+            $("#instructorComments").html("");
+            self.domain.currentSelectedRecord.instructorComments = "";
+            self.record.instructorComments = "";
+        }
+        this.domain.originalRecord.instructorComments = this.record.instructorComments
+    }
+
 
     openLoginIdForm(contact){
         this.contactLoginFind = contact;
@@ -153,15 +241,25 @@ class TmClassController extends TmClassSchedulingController {
 
     classPurposeAttachments ( attachmentGrp ) {
         $log.info( "classPurposeAttachments: ", attachmentGrp );
-        this.domain.currentRecord.attachmentGrp = attachmentGrp;
-        this.domain.currentRecord.isFaiAttachmentRevised = 'T';
+        this.record.attachmentGrp = attachmentGrp;
+        this.valChanged();
+    }
+
+    classPurposeChanged(){
+        this.record.isClassPurposeRevised = 'T';
+        this.record.classPurpose = this.classPurpose;
         this.valChanged();
     }
 
     instructorCommentsAttachments ( attachmentGrp ) {
         $log.info( "instructorCommentsAttachments: ", attachmentGrp );
-        this.domain.currentRecord.attachmentGrp2 = attachmentGrp;
-        this.domain.currentRecord.isFaiAttachmentRevised = 'T';
+        this.record.attachmentGrp2 = attachmentGrp;
+        this.valChanged();
+    }
+
+    instructorCommentsChanged(){
+        this.record.isInstCommentsRevised = 'T';
+        this.record.instructorComments = this.instructorComments;
         this.valChanged();
     }
 

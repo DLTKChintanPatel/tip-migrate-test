@@ -31,10 +31,6 @@ let tmSetup = angular.module('tmsetup', [
             .state('app.trainingmanagement.tmsetup', {
                 abstract: false,
                 url: '/tmsetup',
-                params: {
-                    accessType: null,
-                    module: null
-                },
                 template: '<tmsetup></tmsetup>'
             });
     })
