@@ -9833,3 +9833,5 @@ CARRY_OVER_PREVIOUS_MONTH = Carry Over Previous Month
 RATING_APPLIED = Rating Applied
 DO_YOU_WISH_TO_UPDATE_TM_SETUP = Do you wish to implement these changes to the Training Management Setup Parameters?
 INTERFACE_PROFILES = Interface Profiles
+STORED_ID = Stored ID
+CONCATENATED_ID = Concatenated ID
