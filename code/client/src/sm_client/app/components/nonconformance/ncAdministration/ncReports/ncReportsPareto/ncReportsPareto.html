@@ -63,7 +63,7 @@
                         <div class="row">
                             <div class="col-md-12">
                                 <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].ASSIGNED_TO}}">{{vm.vari[0].ASSIGNED_TO}}</label>
-                                <input type="text" class="form-control" ng-model="vm.record.whoModified">
+                                <input type="text" class="form-control" ng-model="vm.record.whoModified"><span ng-click="vm.openLoginIdForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                             </div>
                         </div>
                         <div class="row">
@@ -385,13 +385,13 @@
                         <div class="row">
                             <div class="col-md-12">
                                 <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].COMPLAINT_CODE}}">{{vm.vari[0].COMPLAINT_CODE}}</label>
-                                <input type="text" class="form-control" ng-model="vm.record.lineComplaintCode">
+                                <input type="text" class="form-control" ng-model="vm.record.lineComplaintCode"><span ng-click="vm.openComplaintCodeForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                             </div>
                         </div>
                         <div class="row">
                             <div class="col-md-12">
                                 <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].PROCESS_CODE}}">{{vm.vari[0].PROCESS_CODE}}</label>
-                                <input type="text" class="form-control" ng-model="vm.record.lineProcessCode">
+                                <input type="text" class="form-control" ng-model="vm.record.lineProcessCode"><span ng-click="vm.openProcessCodeFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                             </div>
                         </div>
                         <div class="row">
@@ -428,3 +428,5 @@
 <tipdefectlocationfindform lang="vm.vari[0]" pagescope="vm"></tipdefectlocationfindform>
 <tipdispositioncodefindform lang="vm.vari[0]" pagescope="vm"></tipdispositioncodefindform>
 <tipcausecodefindform lang="vm.vari[0]" pagescope="vm"></tipcausecodefindform>
+<tiploginidfindform lang='vm.vari[0]' pagescope='vm'></tiploginidfindform>
+<tipcomplaintcodefindform lang="vm.vari[0]" pagescope="vm"></tipcomplaintcodefindform>

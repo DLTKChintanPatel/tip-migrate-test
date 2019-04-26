@@ -1,4 +1,4 @@
-// LINT_TAG 83CF84AFAD7571070DBDF59CC29673AB4C8E1833244BB5110FA60DFE858C3353
+// LINT_TAG 50AFFE16B5269472125A1C368A1484C947F447948F75BDBC0A2122A94AB97830
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -26,10 +26,14 @@ import DefectCodeFindForm from '../../../../common/defectCodeFindForm/defectCode
 import DefectLocationFindForm from '../../../../common/defectLocationFindForm/defectLocationFindForm';
 import DispositionCodeFindForm from '../../../../common/dispositionCodeFindForm/dispositionCodeFindForm';
 import CauseCodeFindForm from '../../../../common/causeCodeFindForm/causeCodeFindForm';
+import loginIdFindForm from '../../../../common/loginIdFindForm/loginIdFindForm';
+import complaintCodeFindForm from '../../../../common/complaintCodeFindForm/complaintCodeFindForm';
 
 let ncreportspareto = angular.module( 'ncreportspareto', [
     'ui.router',
     'ui.bootstrap',
+    'loginidfindform',
+    complaintCodeFindForm.name,
     LocationFindForm.name, partNumberFindForm.name, ProgramFindForm.name,
     FactoryFindForm.name, ProjectFindForm.name, ContractFindForm.name,
     CommodityFindForm.name, DepartmentFindForm.name, SupplierFindForm.name,

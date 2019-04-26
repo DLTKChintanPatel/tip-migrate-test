@@ -1,4 +1,4 @@
-// LINT_TAG EE7D62DA87FB10BAFDAFA4476585F913E6B117F7AAF8E3904D1D724B428A0F7C
+// LINT_TAG 24124E567C35BEE10CC010AFEF0D627B3DDBC5D20843B5C61A74AC797356E079
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -42,6 +42,20 @@ class NcActionHistoryController extends NonconformanceController {
                 self.$state.go( self.stateName, {}, { "reload": self.stateName } );
             } );
         }
+
+        $scope.$on('tip:logout', () => {
+            $log.info("ncActionHistory tip:logout");
+            self.removeOrAddListeners(false);
+            var doLogout = self.cleanup("tip:logout");
+            if (angular.isUndefined(doLogout)) {
+                doLogout = true;
+            }
+            if (doLogout) {
+                self.logout(true);
+            } else {
+                self.springlogout();
+            }
+        });
     }
 
     loadData () {
