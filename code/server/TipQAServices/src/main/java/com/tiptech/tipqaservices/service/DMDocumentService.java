@@ -1,4 +1,4 @@
-// LINT_TAG 24A299915251D51AA6BFBA2E1CC6822678B3AA0C2AE729819DC6198E4D01545B
+// LINT_TAG 79AADB0864F74E9B188BF2CDB7523130C02E143F59133F1482B62DB5CB5BBED9
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -25,6 +25,7 @@ import com.tiptech.tipqadatamodel.dao.ReceivingDAO;
 import com.tiptech.tipqadatamodel.dao.SecurityDAO;
 import com.tiptech.tipqadatamodel.dao.SubscriptionDAO;
 import com.tiptech.tipqadatamodel.dao.UserDAO;
+import com.tiptech.tipqadatamodel.dao.UtilDAO;
 import com.tiptech.tipqadatamodel.domain.AcIds;
 import com.tiptech.tipqadatamodel.domain.AmRecord;
 import com.tiptech.tipqadatamodel.domain.DmAging;
@@ -116,6 +117,7 @@ import com.tiptech.tipqaservices.dto.DmDocumentCheckInOutRequestDTO;
 import com.tiptech.tipqaservices.dto.DmDocumentNextStatusResponseDTO;
 import com.tiptech.tipqaservices.dto.DmNotificationsListResponseDTO;
 import com.tiptech.tipqaservices.dto.DmSortApprovalRequestDTO;
+import com.tiptech.tipqaservices.dto.DmTypeDeleteRequestDTO;
 import com.tiptech.tipqaservices.dto.DmTypeResponseDTO;
 import com.tiptech.tipqaservices.dto.GEscalationResponseDTO;
 import com.tiptech.tipqaservices.dto.GetDmEscalationListRequestDTO;
@@ -144,9 +146,11 @@ import org.apache.commons.lang.StringUtils;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.hibernate.Session;
+import org.hibernate.SessionFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Scope;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 /**
  *
@@ -216,6 +220,9 @@ public class DMDocumentService {
     private SecurityDAO securityDAO;
     
     @Autowired
+    private SessionFactory sessionFactory;
+    
+    @Autowired
     private QueryService queryService;
 
     @Autowired
@@ -223,6 +230,9 @@ public class DMDocumentService {
 
     @Autowired
     private UserInfo userInfo;
+    
+    @Autowired
+    private UtilDAO utilDAO;
     
     @Autowired
     private KeywordDAO keywordDAO;
@@ -2098,6 +2108,39 @@ public class DMDocumentService {
             null, userInfo.getLoginId(), dmDocument.getBusinessUnit());
 
         response.setDmDocument(dmDocument);
+        
+        return response;
+    }
+    
+    @Transactional
+    public ResultDTO deleteDmType(DmTypeDeleteRequestDTO req) {
+        ResultDTO response = new ResultDTO();
+        
+        Session session = sessionFactory.getCurrentSession();
+        
+        DmType dmType = dmTypeDAO.getDmType(session, req.getDmTypePk());
+        
+        if(dmType != null) {
+            if(!userInfo.getBusinessUnit().equals(dmType.getBusinessUnit())) {
+                response.setMessage("CHANGE_BU_TO_DELETE");
+                return response;
+            }
+            
+            // Create hist record
+            DmTypeHist dmHist = new DmTypeHist();
+            PropertyHelper.copyProperties(dmType, dmHist);
+            dmHist.setRevision(dmHist.getRevision()+1);
+            dmHist.setRevisedBy(userInfo.getLoginId());
+            dmHist.setRevisionDate(utilDAO.getDBCurrentDate(session));
+            
+            session.delete(dmType);
+            
+            session.save(dmHist);
+            
+            response.setSuccess(true);    
+        } else {
+            response.setMessage("RECORD_NOT_FOUND");
+        }
         
         return response;
     }

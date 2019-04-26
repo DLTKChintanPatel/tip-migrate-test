@@ -1,4 +1,4 @@
-// LINT_TAG 590C6B6BF1D9C2511D76309118DD377BD76F168080E30C9CFD5D4D8D6D573172
+// LINT_TAG 9ABF11899CF305521AC12A46A216ECD05AB67BF270FCC4EA44DB47F7F77B7FAE
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -81,6 +81,7 @@ import com.tiptech.tipqadatamodel.dto.DmDocumentSecondaryDocRequestDTO;
 import com.tiptech.tipqadatamodel.dto.DmGetDocumentSubscriptionRelRequestDTO;
 import com.tiptech.tipqadatamodel.dto.DmGetDocumentSubscriptionRelResponseDTO;
 import com.tiptech.tipqadatamodel.dto.DmUpdateSubscriptionRelRequestDTO;
+import com.tiptech.tipqaservices.dto.DmTypeDeleteRequestDTO;
 import com.tiptech.tipqaservices.dto.RecordLockingResponseDTO;
 import com.tiptech.tipqaservices.dto.UserLoginRequestDTO;
 import com.tiptech.tipqaservices.service.RecordLockingService;
@@ -346,18 +347,12 @@ public class DMDocumentController {
     }
     
     @RequestMapping(value = "dm/deleteDmType", method = RequestMethod.PUT)
-    public ResultDTO deleteDmType(@RequestBody DmTypePageHeaderRequestDTO req) {
-        ResultDTO response = new ResultDTO();
-        boolean isDeleted = false;
+    public ResultDTO deleteDmType(@RequestBody DmTypeDeleteRequestDTO req) {
+        ResultDTO response = null;
         try {
 
-            if (req != null) {
-                isDeleted = dmTypeDAO.deleteDmType(req);
-                if (isDeleted) {
-                    response.setSuccess(isDeleted);
-                    response.setMessage("RECORD_DELETED");
-                    response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
-                }
+            if (req != null && req.validate()) {
+                response = dmDocumentService.deleteDmType(req);
             }
         } catch (Throwable e) {
             logger.error(e.getMessage(), e);

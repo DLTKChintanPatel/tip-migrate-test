@@ -1,4 +1,4 @@
-// LINT_TAG 4A8DE83AC8EA454E739FEEDC5F856273B983F5D555EA9D8159B639CC598B814D
+// LINT_TAG 9B8DBAF1BDEA7A25CEFB948D551A3DA649EAE1716E4DB6E27257BBFA7218D648
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -10,15 +10,17 @@ import com.tiptech.tipqadatamodel.domain.DmDocument;
 import com.tiptech.tipqadatamodel.domain.DmDocumentHist;
 import com.tiptech.tipqadatamodel.domain.DmType;
 import com.tiptech.tipqadatamodel.domain.DmTypeHist;
-import com.tiptech.tipqadatamodel.domain.DmTypePageHeaderRequestDTO;
 import com.tiptech.tipqadatamodel.domain.DmTypeToAprovals;
 import com.tiptech.tipqadatamodel.domain.DmTypeToCatRel;
 import com.tiptech.tipqadatamodel.dto.DmTypeToCategoryRelRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GEscalationDocumentQueryRequestDTO;
-import com.tiptech.tipqadatamodel.util.PropertyHelper;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import java.util.ArrayList;
 import java.util.List;
+import javax.persistence.criteria.CriteriaBuilder;
+import javax.persistence.criteria.CriteriaQuery;
+import javax.persistence.criteria.Predicate;
+import javax.persistence.criteria.Root;
 import org.hibernate.SQLQuery;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -53,6 +55,24 @@ public class DMTypeDAO {
         ca.add( Restrictions.eq( "dmTypeCode", type ) );
         DmType dmTypes = (DmType) ca.uniqueResult();
         return dmTypes;
+    }
+    
+    public DmType getDmType (Session session, long dmTypePk) {
+        CriteriaBuilder builder = session.getCriteriaBuilder();
+        CriteriaQuery<DmType> criteria = builder.createQuery(DmType.class);
+        Root<DmType> root = criteria.from(DmType.class);
+
+        final List<Predicate> predicates = new ArrayList<>(6);
+
+        predicates.add(builder.equal(root.get("dmTypePk"), dmTypePk));
+        
+        criteria.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
+        
+        List<DmType> response = session.createQuery(criteria).getResultList();
+        if(response.isEmpty()) {
+            return null;
+        }
+        return response.get(0);
     }
 
     public List<DmType> getDmTypeList ( String businessUnit, List<String> allowedTypes ) {
@@ -225,19 +245,7 @@ public class DMTypeDAO {
         return dmDocument;
     }
     
-    public Boolean deleteDmType(DmTypePageHeaderRequestDTO req) throws Throwable {
-         Session session = sessionFactory.getCurrentSession();
-        StringBuilder sb = new StringBuilder(2000);
-        sb.append("DELETE FROM DM_TYPE \n"
-                + "WHERE DM_TYPE_PK = :DM_TYPE_PK");
-        SQLQuery query = session.createSQLQuery(sb.toString());
-        query.setParameter("DM_TYPE_PK", req.getDmTypePk());
-        query.executeUpdate();
-        saveDmtypeHist(req);
-        return true;
-    }
-    
-     public boolean saveOrUpdateDmTypeToApprovals(DmTypeToAprovals dmTypeToAprovals) throws Throwable {
+    public boolean saveOrUpdateDmTypeToApprovals(DmTypeToAprovals dmTypeToAprovals) throws Throwable {
         Transaction tx = null;
         try (Session session = sessionFactory.openSession()) {
             tx = session.beginTransaction();
@@ -362,16 +370,4 @@ public class DMTypeDAO {
         return resList;
     }
      
-     private void saveDmtypeHist(DmTypePageHeaderRequestDTO req){
-        Session session = sessionFactory.openSession();
-        Transaction tx = null;
-         tx = session.beginTransaction();
-       tx.setTimeout(1000);
-       DmTypeHist dmTypeHist=new DmTypeHist();
-       
-        PropertyHelper.copyProperties(req, dmTypeHist);
-        dmTypeHist.setRevision(req.getRevision()+1);
-        session.save(dmTypeHist);
-        tx.commit();
-     }
 }
