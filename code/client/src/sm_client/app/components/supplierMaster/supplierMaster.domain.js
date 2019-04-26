@@ -1,4 +1,4 @@
-// LINT_TAG 97D1B351E31B235DF9850F5D632C321750898412A02BAFF18CC8DA4E01F31AC2
+// LINT_TAG 85D0616DBAAF0938356070A7A277B6461B3EF15B65AFC91FA35C80322128AF1B
 'use strict';
 import $log from 'hlog';
 
@@ -19,6 +19,7 @@ class SupplierMasterDomain {
          this.supplierReadOnly = false;
          this.rwChange = false;
          this.dataEdited = false;
+         this.isCreating = false;
     }
 
     setSupplierList(supplierList) {
