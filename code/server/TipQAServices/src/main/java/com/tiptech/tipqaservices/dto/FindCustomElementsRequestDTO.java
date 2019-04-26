@@ -21,6 +21,9 @@ public class FindCustomElementsRequestDTO {
     private String appliesToIP;
     private String appliesToCH;
     private String appliesToCA;
+    private String appliesToAM;
+    private String appliesToDM;
+    private String appliesToGT;
 
     public String getLabel() {
         return label;
@@ -93,6 +96,31 @@ public class FindCustomElementsRequestDTO {
     public void setAppliesToCA(String appliesToCA) {
         this.appliesToCA = appliesToCA;
     }
+
+    public String getAppliesToAM() {
+        return appliesToAM;
+    }
+
+    public void setAppliesToAM(String appliesToAM) {
+        this.appliesToAM = appliesToAM;
+    }
+
+    public String getAppliesToDM() {
+        return appliesToDM;
+    }
+
+    public void setAppliesToDM(String appliesToDM) {
+        this.appliesToDM = appliesToDM;
+    }
+
+    public String getAppliesToGT() {
+        return appliesToGT;
+    }
+
+    public void setAppliesToGT(String appliesToGT) {
+        this.appliesToGT = appliesToGT;
+    }
+    
 
     public boolean validate() throws Exception {
         boolean result;

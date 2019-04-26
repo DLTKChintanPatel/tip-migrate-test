@@ -1,4 +1,4 @@
-// LINT_TAG 670D5B9BE8F435F9DA8834827629668A5C32AEB58E87D79E816BFE4616C581DF
+// LINT_TAG D6791D37E60BE83EDEF9ADB5B00927EAB5C029375E57243FE74B20E9F16F3274
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -533,7 +533,7 @@ public class SupplierMasterService {
                 if ( isSuccess ) {
                     response.setSmRecord( smRecord );
                     //Create default site if supplier is managed by sites
-                    if ( !request.isManageSupplierBySiteCode() ) {
+                    if ( !request.isManageSupplierBySiteCode() && "T".equalsIgnoreCase( request.getIsSmCreating() ) ) {
                         this.createDefaultSite( response, request );
                     }
                 }
