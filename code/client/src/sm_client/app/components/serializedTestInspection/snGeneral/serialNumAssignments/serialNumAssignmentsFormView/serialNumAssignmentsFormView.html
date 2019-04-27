@@ -83,7 +83,7 @@
                     <label class="wrap-lablel" style="width:170px;float: right" ng-attr-title="{{vm.vari[0].ASSIGN_REVISION}}">{{vm.vari[0].ASSIGN_REVISION}}</label>
                 </div>
                 <div class="col-md-3 col-sm-6 has-feedback">
-                    <input type="text" class="form-control"  ng-model="vm.domain.selectedListRow.assignRevision" >
+                    <input type="text" class="form-control"  ng-model="vm.domain.selectedListRow.assignRevision" ng-disabled="vm.isSerialNumAssignmentsViewOnly()">
                 </div>
             </div>
             <div class="row margin-btn-rows">
@@ -91,7 +91,7 @@
                     <label class="wrap-lablel" style="width:170px;float: right" ng-attr-title="{{vm.vari[0].DATE_OF_OPERATION_FROM}}">{{vm.vari[0].DATE_OF_OPERATION_FROM}}</label>
                 </div>
                 <div class="col-md-6 col-sm-6 has-feedback">
-                    <input type="date" class="form-control"  ng-model="vm.domain.selectedListRow.dateOfOperation" >
+                    <input type="date" class="form-control"  ng-model="vm.domain.selectedListRow.dateOfOperation" ng-disabled="vm.isSerialNumAssignmentsViewOnly()">
                 </div>
             </div>
             <div class="row margin-btn-rows">
@@ -99,7 +99,7 @@
                     <label class="wrap-lablel" style="width:170px;float: right" ng-attr-title="{{vm.vari[0].STORED_ID}}">{{vm.vari[0].STORED_ID}}</label>
                 </div>
                 <div class="col-md-6 col-sm-6 has-feedback">
-                    <input type="date" class="form-control"  ng-model="vm.domain.selectedListRow.storedId" readonly>
+                    <input type="text" class="form-control"  ng-model="vm.domain.selectedListRow.storedId" readonly>
                 </div>
             </div>
             <div class="row margin-btn-rows">
@@ -107,7 +107,7 @@
                     <label class="wrap-lablel" style="width:170px;float: right" ng-attr-title="{{vm.vari[0].CONCATENATED_ID}}">{{vm.vari[0].CONCATENATED_ID}}</label>
                 </div>
                 <div class="col-md-6 col-sm-6 has-feedback">
-                    <input type="date" class="form-control"  ng-model="vm.domain.selectedListRow.concatenatedId" readonly>
+                    <input type="text" class="form-control"  ng-model="vm.domain.selectedListRow.concatenatedId" readonly>
                 </div>
             </div>
             <div class="row margin-btn-rows">
