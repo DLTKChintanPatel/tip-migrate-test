@@ -1,4 +1,4 @@
-// LINT_TAG 33ADF0367C7E68AB7F4DD7288E17C2F2C28A9A9E10F4A1F622E7D2EA7846CAA2
+// LINT_TAG B432C6F6CECFFC5007BD919014FAB0C9887E950BA4E44867634B0B12C20673DA
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -148,10 +148,10 @@ public class InterfaceService {
         return response;
     }    
     
-    public AgentInfoListResponseDTO getAgentsInfo(String agentServer, String businessUnit, String serviceType) throws SQLException, IOException {
+    public AgentInfoListResponseDTO getAgentsInfo(String businessUnit, String serviceType) throws SQLException, IOException {
         AgentInfoListResponseDTO response = new AgentInfoListResponseDTO();
         
-        List<AgentInfoDTO> agentsInfo = interfaceDAO.getAgentsInfo(agentServer, businessUnit, serviceType);
+        List<AgentInfoDTO> agentsInfo = interfaceDAO.getAgentsInfo(businessUnit, serviceType);
         response.setAgentInfoList(agentsInfo);
         
         return response;
