@@ -99,26 +99,11 @@ class TmPersonnelMasterController extends ComponentController {
     }
 
     createNewSegment(){
+        // DDD 4/27/2019: Reverting back to Andand's orginal code. I do not have enought time to fix this as of now
         this.domain.createRecord();
-        let record = {
-            businessUnit: this.userData.businessUnit,
-            updatePersonnelToSkillRel: 'F',
-            followupSurveyReq: 'F',
-            refresherCourseOnly:'F',
-            certificateReq:'F',
-            gradeReq:'F',
-            testingReq:'F',
-            registrationNotificationSent:'F',
-            attachmentGrp2 : 0,
-            budgetApproved : 'F',
-            trainingClassSn : 0,
-            tmTrainingClassPk: 0,
-            attachmentGrp : 0,
-            surveyReq: 'F',
-            rstatus : 'A'
-        }
-        this.domain.currentSelectedRecord = record;
-        this.$state.go( "app.trainingmanagement.tmpersonnelmaster.personnelmaster", {},  { "reload": 'app.trainingmanagement.tmpersonnelmaster.personnelmaster' } );
+        this.navToFormViewTab();
+        this.segmentScope.$broadcast('CREATE_DATA');
+        // this.$state.go( "app.trainingmanagement.tmpersonnelmaster.personnelmaster", {},  { "reload": 'app.trainingmanagement.tmpersonnelmaster.personnelmaster' } );
     }
 
     triggerDelete(){

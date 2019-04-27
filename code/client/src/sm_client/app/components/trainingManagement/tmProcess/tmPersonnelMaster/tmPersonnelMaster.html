@@ -15,9 +15,9 @@
                 <button class="btn" title="Delete" ng-disabled="vm.domain.recordEdited || vm.domain.accessType != 'E' || !vm.domain.currentSelectedRecord || vm.domain.currentSelectedRecord.rstatus != 'A' ||vm.domain.currentSelectedRecord.businessUnit != vm.userData.businessUnit"
                      ng-click="vm.triggerDelete()"><i class="glyphicon glyphicon-minus noMargin"></i></button>
                 <button class="btn" title="Save"
-                    ng-disabled="vm.isScreenReadOnly()"ng-click="vm.triggerSave()"><i class="glyphicon glyphicon-ok noMargin"></i></button>
+                    ng-disabled="vm.domain.saveDataDisable || (vm.domain.newRecord == false && vm.domain.currentSelectedRecord.businessUnit != vm.userData.businessUnit)" ng-hide="vm.domain.currentSelectedRecord.rstatus == 'I'" ng-click="vm.triggerSave()"><i class="glyphicon glyphicon-ok noMargin"></i></button>
                 <button class="btn" title="Cancel" 
-                    ng-disabled="vm.isScreenReadOnly()" ng-click="vm.cancelData()"><i class="glyphicon glyphicon-remove noMargin"></i></button>
+                    ng-disabled="vm.domain.saveDataDisable || (vm.domain.newRecord == false && vm.domain.currentSelectedRecord.businessUnit != vm.userData.businessUnit)" ng-hide="vm.domain.currentSelectedRecord.rstatus == 'I'" ng-click="vm.cancelData()"><i class="glyphicon glyphicon-remove noMargin"></i></button>
                 <button class="btn btn-primary" title="Reactivate" ng-disabled="vm.domain.currentSelectedRecord.businessUnit != vm.userData.businessUnit"
                     ng-hide="vm.domain.currentSelectedRecord.rstatus != 'I'" ng-click="vm.reactivateSegment()"> {{vm.vari[0].REACTIVATE }} </i></button>
             </div>
