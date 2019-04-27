@@ -1,4 +1,4 @@
-// LINT_TAG A70730061AFF42C171F16B67EEDB2E4FE50D38DF468FF1200010F020ECAE045A
+// LINT_TAG A7C7A9D93E4D25E59F6A47F5F5646491265117F1B11573E7AA332FA62352A8E7
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -43,9 +43,8 @@ class configurationInterfaceController extends ComponentController {
     
     getResults() {
         let params = {
-            "agentServer": "BUILDER-V710",
-            "businessUnit": "PRD",
-            "serviceType": "ORACLE"
+            "businessUnit": this.domain.originalGridDataFromInterface.businessUnit,
+            "serviceType": this.domain.originalGridDataFromInterface.mrpType
         };
 
         this.dataService.getAgentsInfo(params).then(data => {

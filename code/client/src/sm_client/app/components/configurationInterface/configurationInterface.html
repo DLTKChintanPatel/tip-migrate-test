@@ -2,9 +2,21 @@
     <!-- <fieldset class="scheduler-border"> -->
         <!-- <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].AGENT}}">{{vm.vari[0].AGENT}}</legend> -->
     <div class="sidenav">
-        <ul ng-if="vm.domain.originalGridData">
+        <ul style="list-style-type:none; padding-left: 0; padding-right:0;" ng-if="vm.domain.originalGridData">
             <li ng-repeat="agents in vm.domain.originalGridData">
-                    <a ng-click="vm.redirectToSchedule(agents)">{{agents.agentType}}</a>
+                <div class="col-md-12">
+                    <div class="row">
+                        <div class="col-md-8">
+                            <a ng-click="vm.redirectToSchedule(agents)">{{agents.agentType}}</a>
+                        </div> 
+                        <div class="col-md-4" style="padding-top:10px">   
+                            <label class="switch">
+                                <input type="checkbox"/>
+                                <span class="slider round" style="color: #6A759B;"></span>
+                            </label>
+                        </div>   
+                    </div>     
+                </div>
             </li>
         </ul>
     </div>
