@@ -1,9 +1,9 @@
-// LINT_TAG FC9A30212711971C79F021F63BAD919E37F683224D1315A5E8C8B354281D23AE
+// LINT_TAG 433353DDB3D5986C0A2EA6063DA2631191CD9FE5F31273FB14AD896AB6499B4E
 'use strict';
 import MdManufacturingPlanRoutingController from '../mdManufacturingPlanRouting.controller';
 import GridController from '../../../../grid/grid.controller';
 import {gridAddRow, getGridInstance } from '../../../../grid/grid.controller';
-import {openMassUpdateWorkOrder} from './massUpdateWorkOrder/massUpdateWorkOrder.controller';
+import {openMassUpdateWorkOrder} from './../../../mdRouting/mdRoutingOpStep/massUpdateWorkOrder/massUpdateWorkOrder.controller';
 import $log from 'hlog';
 
 class MdManufacturingPlanRoutingOpStepController extends MdManufacturingPlanRoutingController {
