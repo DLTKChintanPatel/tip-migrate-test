@@ -1,4 +1,4 @@
-// LINT_TAG CA435DF96C6D1BB466D3F70462D05C0E2B0029BCA54BAA9E53BE3CB5D21CE132
+// LINT_TAG 1DA7D6EF948AB7FE263CF16EDA0876764BE309504C98841A8DE873B3BF417A44
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -86,6 +86,7 @@ import lombok.Getter;
 import lombok.Setter;
 
 /**
+ *
  * @author Paul
  */
 @RestController(value = "ShopFloorController")
@@ -293,6 +294,11 @@ public class ShopFloorController {
         BaseDTO response = null;
         try {
             shopFloorService.startWorkOrderOperation(req);
+            final String businessUnit = req.getBusinessUnit();
+            WorkOrderUpdate payload = new WorkOrderUpdate();
+            payload.setWorkOrderInfo(req);
+            payload.setAuthorInfo(userInfo);
+            pushNotificationService.publish(businessUnit, payload);
         } catch (Exception e) {
             response = new BaseDTO();
             logger.error(e.getMessage(), e);
@@ -779,9 +785,8 @@ public class ShopFloorController {
                 for (GWorkOrders r : req.getWorkOrderList()) {
                     final String businessUnit = r.getBusinessUnit();
                     WorkOrderUpdate payload = new WorkOrderUpdate();
-                    payload.setWorkOrderInfo(r, true);
+                    payload.setWorkOrderInfo(r);
                     payload.setAuthorInfo(userInfo);
-                    payload.setOperationStep(step);
                     pushNotificationService.publish(businessUnit, payload);
                 }
             }
@@ -827,17 +832,30 @@ class WorkOrderUpdate {
     private String operationStep;
     private boolean isForWOInst;
 
+    void setWorkOrderInfo(GWorkOrders workOrder) {
+        setWorkOrder(workOrder.getWorkOrder());
+        setRoutingRev(workOrder.getRouteRev());
+        setBusinessUnit(workOrder.getBusinessUnit());
+    }
+
+    void setWorkOrderInfo(UpdateWorkOrderOperationStepsRequestDTO workOrder) {
+        setWorkOrder(workOrder.getWorkOrder());
+        setRoutingRev(workOrder.getRouteRev());
+        setBusinessUnit(workOrder.getBusinessUnit());
+    }
+
+    void setAuthorInfo(UserInfo userInfo) {
+        setLoginId(userInfo.getLoginId());
+        setFirstName(userInfo.getFirstName());
+        setLastName(userInfo.getLastName());
+    }
+
+
     public void setWorkOrderInfo(GWorkOrders workOrder, boolean isForWOInst) {
         setWorkOrder(workOrder.getWorkOrder());
         setRoutingRev(workOrder.getRouteRev());
         setBusinessUnit(workOrder.getBusinessUnit());
         setIsForWOInst(isForWOInst);
-    }
-
-    public void setAuthorInfo(UserInfo userInfo) {
-        setLoginId(userInfo.getLoginId());
-        setFirstName(userInfo.getFirstName());
-        setLastName(userInfo.getLastName());
     }
 
     private void setIsForWOInst(boolean forWOInst) {
