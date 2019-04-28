@@ -1,4 +1,4 @@
-// LINT_TAG 4F3727B258C18EDB2179F756F21BC536E3F33CE074B5BF45DA5722AD25F744C1
+// LINT_TAG E5AE9D6E26616F1A54BD4C7EF95B061CFD5C035EE8E1AB3F47708705EAEC1C86
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -46,7 +46,9 @@ class RouteCodeFindFormController{
             ncNumber: this.findForm.ncNumber,
             routingType: this.findForm.routingType,
             routingReleased: this.findForm.routingReleased == true ? 'T': (this.findForm.routingReleased == false ? 'F': this.findForm.routingReleased),
-            businessUnit: this.userData.businessUnit
+            businessUnit: this.userData.businessUnit,
+            planNumber: this.findForm.planNumber,
+            planRevision: this.findForm.planRevision,
         };
 
         if(this.currentBusinessUnitOnly) {
@@ -152,6 +154,16 @@ class RouteCodeFindFormController{
                 alignment: 'center',
                 dataField: 'businessUnit',
                 caption: lang.BUSINESS_UNIT,
+            },
+            {
+                alignment: 'center',
+                dataField: 'planNumber',
+                caption: lang.PLAN_NUMBER,
+            },
+            {
+                alignment: 'center',
+                dataField: 'planRevision',
+                caption: lang.PLAN_REVISION,
             },
            
         ]

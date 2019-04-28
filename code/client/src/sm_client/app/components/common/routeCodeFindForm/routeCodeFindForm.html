@@ -111,7 +111,23 @@
                         <div class="col-sm-9">
                             <div id="routingReleased" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.findForm.routingReleased"></div>
                         </div>
-                    </div>          
+                    </div>    
+                    <div class="row margin-btn-rows">
+                        <div class="col-sm-3">
+                            <label>{{vm.vari[0].PLAN_NUMBER}}</label>
+                        </div>
+                        <div class="col-sm-9">
+                            <input type="text" class="form-control input-sm " ng-model="vm.findForm.planNumber" />
+                        </div>
+                    </div>
+                    <div class="row margin-btn-rows">
+                        <div class="col-sm-3">
+                            <label>{{vm.vari[0].PLAN_REVISION}}</label>
+                        </div>
+                        <div class="col-sm-9">
+                            <input type="text" class="form-control input-sm " ng-model="vm.findForm.planRevision" />
+                        </div>
+                    </div>      
                 </div>
                 <div id="findRouteCodeQueryResult" class="tabcontent white-bk">
                     <div class="row margin-btn-rows">
