@@ -1,4 +1,4 @@
-// LINT_TAG 4D4FDE1E58317BF7E392DE81CB7C3472FFC7575B102FB590D19DC1C65EC1DA09
+// LINT_TAG 7AF3B235B9371DA22C335D195DB71EC7AC0270726A982BF24D207997F167D2D2
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -23,6 +23,8 @@ public class FindFormRouteCodeRequestDTO extends BaseRequestDTO{
     private String routingReleased;
     private long routeRev;
     private boolean currentBusinessUnitOnly;
+    private Long planNumber;
+    private Long planRevision;
 
     public long getRouteRev() {
         return routeRev;
@@ -121,10 +123,26 @@ public class FindFormRouteCodeRequestDTO extends BaseRequestDTO{
     public void setCurrentBusinessUnitOnly(boolean currentBusinessUnitOnly) {
         this.currentBusinessUnitOnly = currentBusinessUnitOnly;
     }
+    
+    public Long getPlanNumber() {
+        return planNumber;
+    }
+
+    public void setPlanNumber(Long planNumber) {
+        this.planNumber = planNumber;
+    }
+
+    public Long getPlanRevision() {
+        return planRevision;
+    }
+
+    public void setPlanRevision(Long planRevision) {
+        this.planRevision = planRevision;
+    }
 
     @Override
     public String toString() {
-        return "FindFormRouteCodeRequestDTO{" + "routeCode=" + routeCode + ", routingNumber=" + routingNumber + ", description=" + description + ", mrpRevision=" + mrpRevision + ", alternate=" + alternate + ", hostOrganization=" + hostOrganization + ", orgRouteCode=" + orgRouteCode + ", ncNumber=" + ncNumber + ", routingType=" + routingType + ", routingReleased=" + routingReleased + ", routeRev=" + routeRev + '}';
+        return "FindFormRouteCodeRequestDTO{" + "routeCode=" + routeCode + ", routingNumber=" + routingNumber + ", description=" + description + ", mrpRevision=" + mrpRevision + ", alternate=" + alternate + ", hostOrganization=" + hostOrganization + ", orgRouteCode=" + orgRouteCode + ", ncNumber=" + ncNumber + ", routingType=" + routingType + ", routingReleased=" + routingReleased + ", routeRev=" + routeRev + ", planNumber=" + planNumber + ", planRevision=" + planRevision + '}';
     }
 
    

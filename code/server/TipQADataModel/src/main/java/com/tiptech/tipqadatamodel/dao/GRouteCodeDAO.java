@@ -1,4 +1,4 @@
-// LINT_TAG FBF1B97D8EE092F0DC2EF87B1076292E08908792D79DB2109F46066DFDF44CA3
+// LINT_TAG C335242399594E7DFCBC04A99D00B42587001C0FE43B79141E7A96E83185F84B
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -138,6 +138,15 @@ public class GRouteCodeDAO extends BaseDAO{
         if( !isNull(req.getRouteRev()) && req.getRouteRev() != 0){
           cr.add(Restrictions.eq("routeRev", req.getRouteRev()));  
         }
+        
+        if (!isNull(req.getPlanNumber())) {
+            cr.add(Restrictions.eq("planNumber", req.getPlanNumber()));
+        }
+        
+        if (!isNull(req.getPlanRevision()) && req.getPlanRevision() != 0) {
+            cr.add(Restrictions.eq("planRevision", req.getPlanRevision()));
+        }
+        
         cr.add(Restrictions.eq("RStatus", "A"));
         cr.add(Restrictions.in("businessUnit", businessUnitList));
         List<GRouteCode> response = cr.list();
