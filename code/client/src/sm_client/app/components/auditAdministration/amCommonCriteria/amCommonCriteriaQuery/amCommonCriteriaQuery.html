@@ -16,7 +16,7 @@
             <div class="col-sm-5">
                 <div class="row">
                     <div class="pull-right">
-                        <span ng-if="vm.userData.businessUnitObj.buIsMasterBu == 'T' && vm.userData.consolidatedSecurityGroup.allowQueryLbuCodeMaint == 'T'"><input type="checkbox" ng-model="vm.domain.query.usingChildren"><label>{{vm.vari[0].INCLUDE_CHILD_BU}}</label></span>
+                        <span ng-if="vm.showChildBUCheckBox()"><input type="checkbox" ng-model="vm.domain.query.usingChildren"><label>{{vm.vari[0].INCLUDE_CHILD_BU}}</label></span>
                         <span><input type="checkbox" ng-model="vm.domain.query.active"><label>{{vm.vari[0].ACTIVE}}</label></span>
                         <button class="btn btn-primary" type="button" ng-click="vm.queryClear()" ng-attr-title="{{vm.vari[0].CLEAR}}">{{vm.vari[0].CLEAR}}</button>
                         <button class="btn btn-primary" type="button" ng-click="vm.queryOk()" ng-attr-title="{{vm.vari[0].OK}}">{{vm.vari[0].OK}}</button>

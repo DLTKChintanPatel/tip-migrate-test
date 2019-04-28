@@ -71,6 +71,11 @@ class AmCommonCriteriaQueryController extends AmCommonCriteriaController {
         } );
     }
 
+    showChildBUCheckBox() {
+        let a = this.userData.businessUnitObj.buIsMasterBu == 'T' && this.userData.consolidatedSecurityGroup.allowQueryLbuCodeMaint == 'T';
+        return a;
+    }
+    
     queryClear () {
         this.domain.query = {
             "critCode":          "",
