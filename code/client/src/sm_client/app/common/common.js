@@ -3,6 +3,7 @@ import angular from 'angular';
 import RestServiceProvider from './dataservice/restServiceProvider';
 import DataService from './dataservice/dataService';
 import UserService from './user/user.svc';
+import { NotificationService } from './notification/notification.svc';
 import './routerdebug/routerdebug.svc';
 import 'gsklee/ngStorage';
 
@@ -11,6 +12,7 @@ export default angular.module('app.common', [
 ]).provider('restService', RestServiceProvider)
     .factory('dataService', DataService.factory)
     .factory('userService', UserService.factory)
+    .factory('notificationService', NotificationService.factory)
     .directive('capitalize', function() {
         // allows the ability to force fields to capitalize through a single directive name call
         //requires ng-model to work.

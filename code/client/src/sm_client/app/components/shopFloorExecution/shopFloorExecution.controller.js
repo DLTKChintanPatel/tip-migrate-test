@@ -1,22 +1,27 @@
 // LINT_TAG 2884D1318C48D17B3DDF28DEC481E1D7C54199AE49AE2BB8B9C0265DA7A17AC
 'use strict';
-import $log from 'hlog';
-import ComponentController from '../components.controller';
-import GridController from '../grid/grid.controller';
-import lodash from 'lodash';
-import { getGridInstance, getToolBarConfig, initGridStateStoring, gridGetSelectedRowsDataAll, gridRefresh } from '../grid/grid.controller';
-import { checkItemMasterControl } from '../common/itemMasterControlForm/itemMasterControlForm.controller';
-import { openWorkOrderFindForm } from '../common/workOrderFindForm/workOrderFindForm.controller';
-import { openPartNumberFindForm } from '../common/partNumberFindForm/partNumberFindForm.controller';
-import { openOperationFindForm } from '../common/operationFindForm/operationFindForm.controller';
-import { openZoomMemoForm } from '../common/zoomMemoForm/zoomMemoForm.controller';
-import { runClockOn, runClockOff } from '../common/sfeClock/sfeClock.controller';
-import { hideFirstPane, showFirstPane } from '../splitter/splitter'
-import { openAssetNumberFindForm } from '../common/assetNumberFindForm/assetNumberFindForm.controller';
-import { openStandaloneSpcPastResultsDetails } from '../statisticalProcessControl/spcProcess/spcPastResults/spcPastResultsDetails/spcPastResultsDetailsStandalone.controller';
+import $log                                  from 'hlog';
+import ComponentController                   from '../components.controller';
+import GridController, {
+    getGridInstance,
+    getToolBarConfig,
+    gridGetSelectedRowsDataAll,
+    gridRefresh,
+    initGridStateStoring
+}                                            from '../grid/grid.controller';
+import lodash                                from 'lodash';
+import {checkItemMasterControl}              from '../common/itemMasterControlForm/itemMasterControlForm.controller';
+import {openWorkOrderFindForm}               from '../common/workOrderFindForm/workOrderFindForm.controller';
+import {openPartNumberFindForm}              from '../common/partNumberFindForm/partNumberFindForm.controller';
+import {openOperationFindForm}               from '../common/operationFindForm/operationFindForm.controller';
+import {openZoomMemoForm}                    from '../common/zoomMemoForm/zoomMemoForm.controller';
+import {runClockOff, runClockOn}             from '../common/sfeClock/sfeClock.controller';
+import {hideFirstPane, showFirstPane}        from '../splitter/splitter'
+import {openAssetNumberFindForm}             from '../common/assetNumberFindForm/assetNumberFindForm.controller';
+import {openStandaloneSpcPastResultsDetails} from '../statisticalProcessControl/spcProcess/spcPastResults/spcPastResultsDetails/spcPastResultsDetailsStandalone.controller';
 
 class ShopFloorExecutionController extends ComponentController {
-    constructor(name, dataService, shopfloorexecutiondomain, shopfloorexecutionservice, $state, $stateParams, $q, $scope, $timeout, tcDetailService) {
+    constructor(name, dataService, shopfloorexecutiondomain, shopfloorexecutionservice, $state, $stateParams, $q, $scope, $timeout, tcDetailService, notificationService) {
         super(name, dataService, $state, $q, $scope);
         $log.info("shopFloorExecution");
         this.domain = shopfloorexecutiondomain;
@@ -232,6 +237,13 @@ class ShopFloorExecutionController extends ComponentController {
             }
         });
 */
+
+
+        if (-1 === this.domain.subscriptionId) {
+            this.domain.subscriptionId = notificationService.subscribe(this.userData.businessUnit, (data) => {
+                notificationService.prompt();
+            });
+        }
     }
 
     afterSplitterDrag() {
@@ -4368,6 +4380,14 @@ class ShopFloorExecutionController extends ComponentController {
         angular.element('#assetNumberQuery').modal('hide');
         //this.domain.queryData = rowData[0];
         this.toolNumEntry.toolNum = rowData[0].toolNum;
+    }
+
+    reload(){
+        this.$state.reload();
+    }
+
+    dismissPushUpdate(){
+        angular.element('#sfeModal').modal('hide');
     }
 }
 
