@@ -1,3 +1,4 @@
+// LINT_TAG 274BCC24AD59D23D1E42F2CAF25ED2A1352DBD16FFFDC31A407C0128EA236AA6
 package com.tiptech.tipqaweb.controller;
 
 import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
@@ -122,7 +123,7 @@ public class SupplierCommunicationControllerTest {
     /**
      * Test of saveLetterSetup method, of class SupplierCommunicationController.
      */
-    //@Ignore
+    @Ignore
     @Test
     public void testSaveLetterSetup_EmptyRequest() {
         try {
@@ -170,7 +171,7 @@ public class SupplierCommunicationControllerTest {
      * Test of deleteLetterSetup method, of class
      * SupplierCommunicationController.
      */
-    //@Ignore
+    @Ignore
     @Test
     public void testDeleteLetterSetup_EmptyRequest() {
         try {

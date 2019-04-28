@@ -9836,3 +9836,5 @@ INTERFACE_PROFILES = Interface Profiles
 STORED_ID = Stored ID
 CONCATENATED_ID = Concatenated ID
 CHANGE_BU_TO_DELETE = Please change to this records business unit to delete it.
+ACTIVATE_OUTBOUND_WO_COMP = Create Outbound Work Order Completion Records 
+AUDIT_TYPE_LIST = Audit Type List
