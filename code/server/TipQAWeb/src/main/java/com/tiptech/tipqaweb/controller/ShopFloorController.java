@@ -1,4 +1,4 @@
-// LINT_TAG F622F433A614F8E56D3262239789C471E728DDF984AD8B8DA377581243297174
+// LINT_TAG 2DBF974D9D8D18B131FF4327FFF6C0BD4772D9EA9CFF3E69BDE5F66FDB48FBA9
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -375,7 +375,6 @@ public class ShopFloorController {
             response.setMessage("Service failed due to unexpected exception." + e.getMessage());
         }
 
-
         return response;
     }
 
@@ -421,7 +420,6 @@ public class ShopFloorController {
             response = new SFEOperationNotesResponseDTO();
             response.setMessage("Service failed due to unexpected exception." + e.getMessage());
         }
-
 
         return response;
     }
@@ -481,7 +479,6 @@ public class ShopFloorController {
             response = new SFEToolUsageResponseDTO();
             response.setMessage("Service failed due to unexpected exception." + e.getMessage());
         }
-
 
         return response;
     }
@@ -782,7 +779,7 @@ public class ShopFloorController {
                 for (GWorkOrders r : req.getWorkOrderList()) {
                     final String businessUnit = r.getBusinessUnit();
                     WorkOrderUpdate payload = new WorkOrderUpdate();
-                    payload.setWorkOrderInfo(r);
+                    payload.setWorkOrderInfo(r, true);
                     payload.setAuthorInfo(userInfo);
                     pushNotificationService.publish(businessUnit, payload);
                 }
@@ -819,22 +816,30 @@ public class ShopFloorController {
 @AllArgsConstructor
 @NoArgsConstructor
 class WorkOrderUpdate {
+
     private String workOrder;
     private long routingRev;
     private String businessUnit;
     private String loginId;
     private String firstName;
     private String lastName;
+    private String operationStep;
+    private boolean isForWOInst;
 
-    public void setWorkOrderInfo(GWorkOrders workOrder) {
+    public void setWorkOrderInfo(GWorkOrders workOrder, boolean isForWOInst) {
         setWorkOrder(workOrder.getWorkOrder());
         setRoutingRev(workOrder.getRouteRev());
         setBusinessUnit(workOrder.getBusinessUnit());
+        setIsForWOInst(isForWOInst);
     }
 
     public void setAuthorInfo(UserInfo userInfo) {
         setLoginId(userInfo.getLoginId());
         setFirstName(userInfo.getFirstName());
         setLastName(userInfo.getLastName());
+    }
+
+    private void setIsForWOInst(boolean forWOInst) {
+        this.isForWOInst = forWOInst;
     }
 }
