@@ -4083,7 +4083,10 @@ class DataService {
     getRouteCodeRemplateAndOpenWOWaitingOperationRouting(params) {
         return this.doPut('sf/getRouteCodeRemplateAndOpenWOWaitingOperationRouting', params);
     }
-
+    
+    getManufacturingPlanRouteCode(params) {
+        return this.doPut('gd/getRouteCodeByManufacturingPlan', params);
+    }
     updateRouteCodeTemplateList(params) {
         return this.doPut('sf/updateRouteCodeTemplateList', params);
     }
