@@ -1,4 +1,4 @@
-// LINT_TAG A0754505691392AE426E46183946752B42F1140A1DDBF2201130984270F1F9A
+// LINT_TAG 6CC4C3BB34592F6FDC0E2210C667A2422EB3678E69F71AF8927230D8B81CCCA2
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
@@ -49,6 +49,8 @@ public class GRouteOperationSteps  extends DomainBase {
      private String opControlManufacturing;
      private String opControlOsp;
      private long opcodeRevision;
+     private Long planNumber;
+     private Long planRevision;
 
     public GRouteOperationSteps() {
         super();
@@ -270,6 +272,22 @@ public class GRouteOperationSteps  extends DomainBase {
     
     public void setOpcodeRevision(long opcodeRevision) {
         this.opcodeRevision = opcodeRevision;
+    }
+
+    public Long getPlanNumber() {
+        return planNumber;
+    }
+
+    public void setPlanNumber(Long planNumber) {
+        this.planNumber = planNumber;
+    }
+
+    public Long getPlanRevision() {
+        return planRevision;
+    }
+
+    public void setPlanRevision(Long planRevision) {
+        this.planRevision = planRevision;
     }
 
     @Override

@@ -131,5 +131,11 @@
     <property name="opcodeRevision" type="long">
       <column name="OPCODE_REVISION" not-null="true" precision="10" scale="0"/>
     </property>
+    <property name="planNumber" type="java.lang.Long">
+      <column name="PLAN_NUMBER" precision="10" scale="0"/>
+    </property>
+    <property name="planRevision" type="java.lang.Long">
+      <column name="PLAN_REVISION" precision="10" scale="0"/>
+    </property>
   </class>
 </hibernate-mapping>

@@ -1,4 +1,4 @@
-// LINT_TAG 4D6CD591FEB92677F9525E5D3C32381CDB77CC211B73D23217026E3C30975FDA
+// LINT_TAG 1ACFC5B9908A7F71BFD42D43D8C0F571E52DFF5FF895A38B9038EDB3D03CEE8C
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -19,7 +19,8 @@ public class GOperationExt extends DomainBase{
     private Long planRevision;
     private String planApprovalStatus;
     private String commonOperation;
-
+    private long GOperationPk;
+    
     public GOperationExt() {
         super();
     }
@@ -93,6 +94,14 @@ public class GOperationExt extends DomainBase{
 
     public void setPlanRevision(Long planRevision) {
         this.planRevision = planRevision;
+    }
+
+    public long getGOperationPk() {
+        return GOperationPk;
+    }
+
+    public void setGOperationPk(long GOperationPk) {
+        this.GOperationPk = GOperationPk;
     }
     
     

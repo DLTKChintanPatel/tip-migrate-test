@@ -1,4 +1,4 @@
-// LINT_TAG 9E4523AD2E07C06B4944DE2D840A265B212535AFE788FF24159C28572A4CE36E
+// LINT_TAG C335021841E5D9F2C009CEA52A3483DC9D3DA58980F7E6644FE7AA19A0373EA4
 package com.tiptech.tipqaweb.controller;
 
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
@@ -20,6 +20,8 @@ import com.tiptech.tipqaservices.dto.GetContractListRequestDTO;
 import com.tiptech.tipqaservices.dto.GetRouteCodeByPlanRequestDTO;
 import com.tiptech.tipqaservices.dto.RoutingStepRelationResponseDTO;
 import com.tiptech.tipqaservices.dto.ManufacturingPlanQueryListResponseDTO;
+import com.tiptech.tipqaservices.dto.MfgPlanApplyRoutingStepsRequestDTO;
+import com.tiptech.tipqaservices.dto.RoutingUpdateResponseDTO;
 import com.tiptech.tipqaservices.dto.SaveUpdateGdProgramToLoginRequestDTO;
 import com.tiptech.tipqaservices.dto.SaveUpdateGdProjectToLoginRequestDTO;
 import com.tiptech.tipqaservices.dto.SaveUpdateManufacturingPlanRequestDTO;
@@ -207,6 +209,70 @@ public class ManufacturingPlanController {
             }
         } catch (Exception e) {
             response = new OperationCodeQueryResponseDTO();
+            response.setMessage(e.getMessage());
+            logger.error(e.getMessage(), e);
+        }
+        
+        return response;
+    }
+    
+    @RequestMapping(value = "gd/applyRoutingOperationSteps", method = RequestMethod.PUT)
+    public RoutingUpdateResponseDTO applyRoutingOperationSteps(@RequestBody MfgPlanApplyRoutingStepsRequestDTO request) {
+        RoutingUpdateResponseDTO response = null;
+        try {
+            if(request != null && request.validate()) {
+                response = manufacturingPlanService.applyRoutingOperationSteps(request);
+            }
+        } catch (Exception e) {
+            response = new RoutingUpdateResponseDTO();
+            response.setMessage(e.getMessage());
+            logger.error(e.getMessage(), e);
+        }
+        
+        return response;
+    }
+    
+    @RequestMapping(value = "gd/addRouteToPlan", method = RequestMethod.PUT)
+    public RoutingUpdateResponseDTO addRouteToPlan(@RequestBody MfgPlanApplyRoutingStepsRequestDTO request) {
+        RoutingUpdateResponseDTO response = null;
+        try {
+            if(request != null && request.validate()) {
+                response = manufacturingPlanService.addRouteToPlan(request);
+            }
+        } catch (Exception e) {
+            response = new RoutingUpdateResponseDTO();
+            response.setMessage(e.getMessage());
+            logger.error(e.getMessage(), e);
+        }
+        
+        return response;
+    }
+    
+    @RequestMapping(value = "gd/copyPlanRouteSteps", method = RequestMethod.PUT)
+    public RoutingUpdateResponseDTO copyPlanRouteSteps(@RequestBody MfgPlanApplyRoutingStepsRequestDTO request) {
+        RoutingUpdateResponseDTO response = null;
+        try {
+            if(request != null && request.validate()) {
+                response = manufacturingPlanService.copyPlanRouteSteps(request);
+            }
+        } catch (Exception e) {
+            response = new RoutingUpdateResponseDTO();
+            response.setMessage(e.getMessage());
+            logger.error(e.getMessage(), e);
+        }
+        
+        return response;
+    }
+    
+    @RequestMapping(value = "gd/removeRoutingFromPlan", method = RequestMethod.PUT)
+    public BaseDTO removeRoutingFromPlan(@RequestBody MfgPlanApplyRoutingStepsRequestDTO request) {
+        BaseDTO response = null;
+        try {
+            if(request != null && request.validate()) {
+                response = manufacturingPlanService.removeRoutingFromPlan(request);
+            }
+        } catch (Exception e) {
+            response = new BaseDTO();
             response.setMessage(e.getMessage());
             logger.error(e.getMessage(), e);
         }

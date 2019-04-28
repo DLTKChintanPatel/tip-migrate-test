@@ -20,6 +20,9 @@
               <comment>Revision: Numerical revision of the operation.</comment>
             </column>
           </key-property>
+          <key-property name="GOperationPk" type="long">
+            <column name="G_OPERATION_PK" precision="10" scale="0"/>
+          </key-property>
         </composite-id>
         <property name="reqSfeWitness" type="string">
           <column length="1" name="REQ_SFE_WITNESS" not-null="true">

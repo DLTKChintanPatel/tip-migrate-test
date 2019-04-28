@@ -1,4 +1,4 @@
-// LINT_TAG 8B935F42A709B3C65F8D5CC51478AB772F2398886FF24A386D9303E0E4A1483
+// LINT_TAG FBF1B97D8EE092F0DC2EF87B1076292E08908792D79DB2109F46066DFDF44CA3
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -565,23 +565,37 @@ public class GRouteCodeDAO extends BaseDAO{
         conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));
         conditions.add(new QueryCondition(ConditionType.EQ, "planNumber", planNumber));
         conditions.add(new QueryCondition(ConditionType.EQ, "planRevision", planRevision));
+        conditions.add(new QueryCondition(ConditionType.EQ, "RStatus", "A"));
         return querySingle(GRouteCode.class, conditions);
     }
     
-    public List<SnSpecInstructions> getSnSpecInstructionsForOperationCode(String operationCode, List<String> businessUnitList) {
+    public List<SnSpecInstructions> getSnSpecInstructionsForOperationCode(String operationCode, String partNumber, String partRevision, List<String> businessUnitList) {
         List<QueryCondition> conditions = new ArrayList<>();
         conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));
         conditions.add(new QueryCondition(ConditionType.EQ, "operationCode", operationCode));
         conditions.add(new QueryCondition(ConditionType.EQ, "workOrder", "N/A"));
+        if(StringHelper.isNullorEmpty(partNumber)) {
+            conditions.add(new QueryCondition(ConditionType.EQ, "partNumber", "N/A"));
+        } else {
+            conditions.add(new QueryCondition(ConditionType.EQ, "partNumber", partNumber));
+        }
+        if(StringHelper.isNullorEmpty(partRevision)) {
+            conditions.add(new QueryCondition(ConditionType.EQ, "partRevision", "N/A"));
+        } else {
+            conditions.add(new QueryCondition(ConditionType.EQ, "partRevision", partRevision));
+        }
         return queryList(SnSpecInstructions.class, conditions);
     }
     
-    public SnSpecInstructions getSnSpecInstructionBySnAndRev(Long specInstSn, Long specInstRev, List<String> businessUnitList) {
+    public SnSpecInstructions getSnSpecInstructionBySnAndRev(Session session, Long specInstSn, Long specInstRev, List<String> businessUnitList) {
+        if(session == null) {
+            session = sessionFactory.getCurrentSession();
+        }
         List<QueryCondition> conditions = new ArrayList<>();
         conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));
         conditions.add(new QueryCondition(ConditionType.EQ, "specInstSn", specInstSn));
         conditions.add(new QueryCondition(ConditionType.EQ, "specInstRev", specInstRev));
-        return querySingle(SnSpecInstructions.class, conditions);
+        return querySingle(SnSpecInstructions.class, conditions, session);
     }
     
     public List<SnSpecInstructions> getSnSpecInstructionByPlan(List<String> businessUnitList, Long planNumber, Long planRevision){

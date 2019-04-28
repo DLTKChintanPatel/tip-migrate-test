@@ -1,4 +1,4 @@
-// LINT_TAG 4293D0D9D427E074DD9EF0C25D77C22771EB97E858B79403CD779C9603BC504D
+// LINT_TAG E7018B9BE64B82D6070811298075D169FF3D2B6F179E757A1ACBE859D73FAAEC
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.util.NextIdGenerator;
@@ -158,7 +158,7 @@ public class BaseDAO {
     }
 
     public enum ConditionType {
-        EQ, IN, LIKE, NE //, GE, GT, LE, LT, NOT,
+        NULL, EQ, IN, LIKE, NE //, GE, GT, LE, LT, NOT,
     }
 
     public static class QueryCondition {
@@ -183,6 +183,8 @@ public class BaseDAO {
                 return builder.in(root.get(queryCondition.fieldName)).value(queryCondition.fieldValue);
             case LIKE:
                 return builder.like(root.get(queryCondition.fieldName), queryCondition.fieldValue.toString());
+            case NULL:
+                return builder.isNull(root.get(queryCondition.fieldName));
             default:
                 return null;
         }
@@ -197,7 +199,11 @@ public class BaseDAO {
         Session session = sessionFactory.getCurrentSession();
         return createQuery(domain, conditions, session).uniqueResult();
     }
-
+    
+    public <T> T querySingle(Class<T> domain, List<QueryCondition> conditions, Session session) {
+        return createQuery(domain, conditions, session).uniqueResult();
+    }
+    
     private <T> org.hibernate.query.Query<T> createQuery(Class<T> domain, List<QueryCondition> conditions, Session session) {
         CriteriaBuilder builder = session.getCriteriaBuilder();
         CriteriaQuery<T> criteria = builder.createQuery(domain);
