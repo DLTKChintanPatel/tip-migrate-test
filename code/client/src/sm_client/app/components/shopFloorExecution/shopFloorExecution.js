@@ -32,6 +32,7 @@ import assetNumberFindFormModule  from '../common/assetNumberFindForm/assetNumbe
 import spcPastResultDetailsStandalone from '../statisticalProcessControl/spcProcess/spcPastResults/spcPastResultsDetails/spcPastResultsDetails.standalone';
 import 'angular-ui-sortable';
 import tipqaUi from '../common/tipqaui/tipqaUi';
+import { NotificationService } from './../../common/notification/notification.svc';
 
 let shopFloorExecution = angular.module( 'app.shopfloorexecution', [
     'ui.router',
@@ -70,5 +71,6 @@ let shopFloorExecution = angular.module( 'app.shopfloorexecution', [
     } )
     .directive( 'shopfloorexecution', shopFloorExecutionComponent )
     .factory( 'shopfloorexecutiondomain', shopFloorExecutionDomain.factory )
-    .factory( 'shopfloorexecutionservice', shopFloorExecutionService.factory );
+    .factory( 'shopfloorexecutionservice', shopFloorExecutionService.factory )
+    .factory('notificationService', NotificationService.factory);
 export default shopFloorExecution;

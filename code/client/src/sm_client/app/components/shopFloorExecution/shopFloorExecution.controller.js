@@ -237,12 +237,38 @@ class ShopFloorExecutionController extends ComponentController {
             }
         });
 */
+        if (-1 === this.domain.subscriptionId && notificationService) {
+            this.domain.subscriptionId =
+                notificationService.subscribe(this.userData.businessUnit, (data) => {
+                    this.onNotificationArrived(data);
+                });
+        }
 
+    }
 
-        if (-1 === this.domain.subscriptionId) {
-            this.domain.subscriptionId = notificationService.subscribe(this.userData.businessUnit, (data) => {
-                notificationService.prompt();
-            });
+    onNotificationArrived(data) {
+        if (this.woIsActive) {
+            if (this.domain.selectedWorkOrderData.workOrder == data.workOrder
+                && this.domain.selectedWorkOrderData.businessUnit == data.businessUnit
+                && this.userData.loginId != data.loginId) {
+
+                let message = this.vari[0].WO_STEPS_CHANGED_NOTIFICATION_MESSAGE;
+
+                if (data.isForWOInst) {
+                    message = this.vari[0].WO_INSTRUCTION_CHANGED_NOTIFICATION_MESSAGE;
+                    message.replace('%steps%', data.operationStep);
+                }
+                message.replace('%wo%', data.workOrder);
+                message.replace('%loginid%', data.loginId);
+                message.replace('%fname%', data.firstName);
+                message.replace('%lname%', data.lastName);
+
+                this.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
+                    if (!this.woIsEditable(this)) {
+                        reload();
+                    }
+                });
+            }
         }
     }
 
