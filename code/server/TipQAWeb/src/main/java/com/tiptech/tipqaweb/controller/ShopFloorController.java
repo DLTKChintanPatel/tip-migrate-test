@@ -1,4 +1,4 @@
-// LINT_TAG 68CE5B2CA421C568798805CE44255E7A26B383720B46EC6CE24A131569913D45
+// LINT_TAG F622F433A614F8E56D3262239789C471E728DDF984AD8B8DA377581243297174
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -70,6 +70,7 @@ import com.tiptech.tipqaservices.dto.GetWorkOrderOperationStepsForMassUpdateResp
 import com.tiptech.tipqaservices.dto.MassUpdateRoutingWorkOrderRequestDTO;
 import com.tiptech.tipqaservices.dto.MassUpdateWorkInstructionRouteCodeRequestDTO;
 import com.tiptech.tipqaservices.dto.MassUpdateWorkInstructionWorkOrderRequestDTO;
+import lombok.NoArgsConstructor;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -83,8 +84,8 @@ import com.tiptech.tipqaweb.service.PushNotificationService;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.Setter;
+
 /**
- *
  * @author Paul
  */
 @RestController(value = "ShopFloorController")
@@ -143,8 +144,9 @@ public class ShopFloorController {
         return response;
     }
 
-    @RequestMapping( value = "sf/getAssignedSerialNumbersForWO", method = RequestMethod.PUT )
-    public @ResponseBody AssignedSerialNumberForWorkOrderResponseDTO getAssignedSerialNumbersForWorkOrder ( @RequestBody WorkOrderRequestDTO req ) {
+    @RequestMapping(value = "sf/getAssignedSerialNumbersForWO", method = RequestMethod.PUT)
+    public @ResponseBody
+    AssignedSerialNumberForWorkOrderResponseDTO getAssignedSerialNumbersForWorkOrder(@RequestBody WorkOrderRequestDTO req) {
         AssignedSerialNumberForWorkOrderResponseDTO response = null;
         try {
             response = shopFloorService.getAssignedSerialNumberForWO(req);
@@ -156,9 +158,10 @@ public class ShopFloorController {
         }
         return response;
     }
-    
-    @RequestMapping( value = "sf/assignSerialNumbersToWO", method = RequestMethod.PUT )
-    public @ResponseBody AssignedSerialNumberForWorkOrderResponseDTO assignSerialNumbersToWO ( @RequestBody SerialAssignRequestDTO request ) {
+
+    @RequestMapping(value = "sf/assignSerialNumbersToWO", method = RequestMethod.PUT)
+    public @ResponseBody
+    AssignedSerialNumberForWorkOrderResponseDTO assignSerialNumbersToWO(@RequestBody SerialAssignRequestDTO request) {
         AssignedSerialNumberForWorkOrderResponseDTO response = new AssignedSerialNumberForWorkOrderResponseDTO();
         try {
             if (request != null && request.validate()) {
@@ -173,8 +176,9 @@ public class ShopFloorController {
         return response;
     }
 
-    @RequestMapping( value = "sf/autoGenerateSerialNumbers", method = RequestMethod.PUT )
-    public @ResponseBody SerialAssignResponseDTO autoGenerateSerialNumbers ( @RequestBody SerialAssignRequestDTO request ) {
+    @RequestMapping(value = "sf/autoGenerateSerialNumbers", method = RequestMethod.PUT)
+    public @ResponseBody
+    SerialAssignResponseDTO autoGenerateSerialNumbers(@RequestBody SerialAssignRequestDTO request) {
         SerialAssignResponseDTO response = new SerialAssignResponseDTO();
         try {
             if (request != null && request.validate()) {
@@ -189,8 +193,9 @@ public class ShopFloorController {
         return response;
     }
 
-    @RequestMapping( value = "sf/reassignSerialNumbersToWO", method = RequestMethod.PUT )
-    public @ResponseBody AssignedSerialNumberForWorkOrderResponseDTO reassignSerialNumbersToWO ( @RequestBody SerialAssignRequestDTO request ) {
+    @RequestMapping(value = "sf/reassignSerialNumbersToWO", method = RequestMethod.PUT)
+    public @ResponseBody
+    AssignedSerialNumberForWorkOrderResponseDTO reassignSerialNumbersToWO(@RequestBody SerialAssignRequestDTO request) {
         AssignedSerialNumberForWorkOrderResponseDTO response = new AssignedSerialNumberForWorkOrderResponseDTO();
         try {
             if (request != null && request.validate()) {
@@ -238,7 +243,8 @@ public class ShopFloorController {
     }
 
     @RequestMapping(value = "sf/getClockedTime", method = RequestMethod.PUT)
-    public @ResponseBody SFEClockResponseDTO getViewTimeList(@RequestBody SFEClockRequestDTO req){
+    public @ResponseBody
+    SFEClockResponseDTO getViewTimeList(@RequestBody SFEClockRequestDTO req) {
         SFEClockResponseDTO response = null;
         try {
             response = shopFloorService.getViewTime(req);
@@ -252,7 +258,8 @@ public class ShopFloorController {
 
     // TODO this will eventually have to deal with multiple clocked on records
     @RequestMapping(value = "sf/getClockState", method = RequestMethod.PUT)
-    public @ResponseBody SFEClockDTO getClockState(@RequestBody SFEClockRequestDTO req) {
+    public @ResponseBody
+    SFEClockDTO getClockState(@RequestBody SFEClockRequestDTO req) {
         SFEClockDTO response = null;
         try {
             response = shopFloorService.getClockState(req);
@@ -265,7 +272,8 @@ public class ShopFloorController {
     }
 
     @RequestMapping(value = "sf/saveClockOnClockOffRecord", method = RequestMethod.PUT)
-    public @ResponseBody SfeClockOnOffResponseDTO saveClockOnClockOffRecord(@RequestBody SaveDataClockOnClockOffRequestDTO req){
+    public @ResponseBody
+    SfeClockOnOffResponseDTO saveClockOnClockOffRecord(@RequestBody SaveDataClockOnClockOffRequestDTO req) {
         SfeClockOnOffResponseDTO response = null;
         try {
             if (req.validate()) {
@@ -280,7 +288,8 @@ public class ShopFloorController {
     }
 
     @RequestMapping(value = "sf/startWorkOrderOperation", method = RequestMethod.PUT)
-    public @ResponseBody BaseDTO startWorkOrderOperation(@RequestBody UpdateWorkOrderOperationStepsRequestDTO req){
+    public @ResponseBody
+    BaseDTO startWorkOrderOperation(@RequestBody UpdateWorkOrderOperationStepsRequestDTO req) {
         BaseDTO response = null;
         try {
             shopFloorService.startWorkOrderOperation(req);
@@ -291,6 +300,7 @@ public class ShopFloorController {
         }
         return response;
     }
+
     @Loggable
     @RequestMapping(value = "sf/pwAdmin", method = RequestMethod.PUT)
     public sfePwAdminResponseDTO getPwAdmin(@RequestBody pwAdminRequestDTO req) {
@@ -383,9 +393,9 @@ public class ShopFloorController {
         }
         return response;
     }
-    
-    @RequestMapping( value = "sf/getNoncompleteSnOperations")
-    public WorkOrderSnOperationsListResponseDTO getNoncompleteSnOperations( @RequestBody WorkOrderSnOperationsListRequestDTO req){
+
+    @RequestMapping(value = "sf/getNoncompleteSnOperations")
+    public WorkOrderSnOperationsListResponseDTO getNoncompleteSnOperations(@RequestBody WorkOrderSnOperationsListRequestDTO req) {
         WorkOrderSnOperationsListResponseDTO response = new WorkOrderSnOperationsListResponseDTO();
         try {
             response = shopFloorService.getOpenSnOperations(req);
@@ -625,10 +635,10 @@ public class ShopFloorController {
     }
 
     @RequestMapping(value = "sf/OperationNotWitnessedSNList", method = RequestMethod.PUT)
-    public SerialListResponseDTO getNotWitnessedSNForOperation(@RequestBody SFEWitnessTransRequestDTO req){
+    public SerialListResponseDTO getNotWitnessedSNForOperation(@RequestBody SFEWitnessTransRequestDTO req) {
         SerialListResponseDTO response = new SerialListResponseDTO();
         try {
-               response = shopFloorService.getNotWitnessedSNForOperation(req);
+            response = shopFloorService.getNotWitnessedSNForOperation(req);
         } catch (Throwable th) {
             logger.error(th.getMessage(), th);
             response = new SerialListResponseDTO();
@@ -637,6 +647,7 @@ public class ShopFloorController {
         }
         return response;
     }
+
     @RequestMapping(value = "sf/saveWitnessTrans", method = RequestMethod.PUT)
     public SuccessDTO saveSfeWitnessTrans(@RequestBody SFEWitnessTransSaveRequestDTO req) {
         SuccessDTO response = new SuccessDTO();
@@ -769,14 +780,11 @@ public class ShopFloorController {
                 response = shopFloorService.massUpdateWorkInstructionForWorkOrder(req);
 
                 for (GWorkOrders r : req.getWorkOrderList()) {
-                    pushNotificationService.publish(req.getBusinessUnit(), new WorkOrderUpdate(
-                            r.getWorkOrder(),
-                            r.getRouteRev(),
-                            r.getBusinessUnit(),
-                            userInfo.getLoginId(),
-                            userInfo.getFirstName(),
-                            userInfo.getLastName()
-                    ));
+                    final String businessUnit = r.getBusinessUnit();
+                    WorkOrderUpdate payload = new WorkOrderUpdate();
+                    payload.setWorkOrderInfo(r);
+                    payload.setAuthorInfo(userInfo);
+                    pushNotificationService.publish(businessUnit, payload);
                 }
             }
         } catch (Exception e) {
@@ -809,6 +817,7 @@ public class ShopFloorController {
 @Getter
 @Setter
 @AllArgsConstructor
+@NoArgsConstructor
 class WorkOrderUpdate {
     private String workOrder;
     private long routingRev;
@@ -816,4 +825,16 @@ class WorkOrderUpdate {
     private String loginId;
     private String firstName;
     private String lastName;
+
+    public void setWorkOrderInfo(GWorkOrders workOrder) {
+        setWorkOrder(workOrder.getWorkOrder());
+        setRoutingRev(workOrder.getRouteRev());
+        setBusinessUnit(workOrder.getBusinessUnit());
+    }
+
+    public void setAuthorInfo(UserInfo userInfo) {
+        setLoginId(userInfo.getLoginId());
+        setFirstName(userInfo.getFirstName());
+        setLastName(userInfo.getLastName());
+    }
 }

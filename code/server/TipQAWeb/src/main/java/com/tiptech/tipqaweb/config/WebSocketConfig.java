@@ -1,4 +1,4 @@
-// LINT_TAG 7327ED9708B6104328477B7E676A9149FEC81407B215A7332CDBE3D088E7FE15
+// LINT_TAG C1FE340B84363A6EB44D91F91488F21B09A271C70F56F3C6FD3F0E395BF44915
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -6,10 +6,6 @@
  */
 package com.tiptech.tipqaweb.config;
 
-/**
- *
- * @author arifin
- */
 import org.springframework.context.annotation.Configuration;
 import org.springframework.messaging.simp.config.MessageBrokerRegistry;
 import org.springframework.web.socket.config.annotation.EnableWebSocket;
