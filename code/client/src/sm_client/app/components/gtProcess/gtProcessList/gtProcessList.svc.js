@@ -1,4 +1,4 @@
-// LINT_TAG 62E3BC1F8EB60DF07CB2F4256CE23CFAB724B6263F0DD9CECBCF38705BE48136
+// LINT_TAG ACBBDFE8822A2C822745038E05C32B2D97A0D34F1585B1950F6D271FC0A8F0E1
 'use strict';
 import $log from 'hlog';
 
@@ -16,7 +16,6 @@ class gtProcessListService {
        
         return [
             {
-                "id": "gtsn",
                 "alignment": "center",
                 "dataField": 'gtsn',
                 "caption":   lang.SEQUENCE_NUMBER
@@ -42,13 +41,11 @@ class gtProcessListService {
                 "caption":   lang.STOCK_ROOM_LOCATION
             },
             {
-                "id": "pmType",
                 "alignment": "center",
                 "dataField": 'pmType',
                 "caption":   lang.PM_TYPE
             },
             {
-                "id": "crCommRefNum",
                 "alignment": "center",
                 "dataField": 'crCommRefNum',
                 "caption":   lang.PROCEDURE_CODE
@@ -65,28 +62,24 @@ class gtProcessListService {
                 "caption":   lang.STARTED_BY
             },
             {
-                "id": "pmDueDate",
                 "alignment": "center",
                 "dataField": 'pmDueDate',
                 "dataType":  'date',
                 "caption":   lang.DATE_CURRENT_PM_DUE
             },
             {
-                "id": "nextPmDate",
                 "alignment": "center",
                 "dataField": 'nextPmDate',
                 "dataType":  'date',
                 "caption":   lang.DATE_NEXT_PM_DUE
             },
             {
-                "id": "crCalDueDate",
                 "alignment": "center",
                 "dataField": 'crCalDueDate',
                 "dataType":  'date',
                 "caption":   lang.DATE_DUE
             },
             {
-                "id": "nextCalDate",
                 "alignment": "center",
                 "dataField": 'nextCalDate',
                 "dataType":  'date',
@@ -124,7 +117,6 @@ class gtProcessListService {
                 "caption":   lang.SUPPLIER_NAME
             },
             {
-                "id": "crSiteCode",
                 "alignment": "center",
                 "dataField": 'crSiteCode',
                 "caption":   lang.SITE_CODE
@@ -135,7 +127,6 @@ class gtProcessListService {
                 "caption":   lang.LOCATION_CODE
             },
             {
-                "id": "calAdjReq",
                 "alignment": "center",
                 "dataField": 'calAdjReq',
                 "caption":   lang.CALIBRATE_W_ADJUST
@@ -151,25 +142,21 @@ class gtProcessListService {
                 "caption":   lang.ASSET_TYPE
             },
             {
-                "id": "toolFamily",
                 "alignment": "center",
                 "dataField": 'toolFamily',
                 "caption":   lang.ASSET_FAMILY
             },
             {
-                "id": "gtPmSn",
                 "alignment": "center",
                 "dataField": 'gtPmSn',
                 "caption":   lang.GT_PM_SN
             },
             {
-                "id": "modelNum",
                 "alignment": "center",
                 "dataField": 'modelNum',
                 "caption":   lang.MODEL_NUMBER
             },
             {
-                "id": "owningDepartment",
                 "alignment": "center",
                 "dataField": 'owningDepartment',
                 "caption":   lang.OWNING_DEPARTMENT
