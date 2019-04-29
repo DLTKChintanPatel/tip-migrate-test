@@ -24,6 +24,26 @@
                     <input type="text"  ng-model="vm.domain.headerData.partDesc" class="form-control" readonly>
                 </div>
             </div>      
+            <div class="row margin-btn-rows">
+                <div class="col-md-3 col-sm-3">
+                    <label >{{vm.vari[0].MANUFACTURING_PLAN_REQUIRED}}</label>
+                </div>
+                <div class="col-md-4 col-sm-4">
+                    <select ng-model="vm.domain.headerData.manufacturingPlanRequired" style="text-transform: capitalize" class="form-control">
+                        <option value="yes">{{vm.vari[0].YES}}</option>
+                        <option value="no">{{vm.vari[0].NO}}</option>
+                    </select>
+                </div>
+            </div>
+            <div class="row margin-btn-rows">
+                <div class="col-md-3 col-sm-3">
+                    <label >{{vm.vari[0].PLANNING_APPROVAL_TYPE}}</label>
+                </div>
+                <div class="col-md-4 col-sm-4">
+                    <select ng-model="vm.domain.headerData.planningApprovalType" style="text-transform: capitalize" ng-disabled="vm.domain.headerData.manufacturingPlanRequired == 'no'" class="form-control" id="im-planning-approval-type" ng-options="approvalType for approvalType in vm.domain.headerData.planningApprovalTypeList">
+                    </select>
+                </div>
+            </div>
         </div>
         <div class="col-md-5 col-sm-6">
             <div id="navBar">
