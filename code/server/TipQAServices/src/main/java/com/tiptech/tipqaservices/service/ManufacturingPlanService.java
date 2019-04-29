@@ -1,4 +1,4 @@
-// LINT_TAG 2939AB61E4256A1622B3B1906C943F391190D551C8DB814C4CBEF0E620040BC6
+// LINT_TAG 76BC11CE5F513365798E816E193B04044C28D3C12CD074296F48A15A86242F59
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
@@ -624,7 +624,7 @@ public class ManufacturingPlanService {
         
         //WR-2019-MFG-PLAN-0008.01
         //Requirement says to check duplication only for initial save
-        if(isNullorEmpty(errorMessage) && manufacturingPlan.getgManufacturingPlanPk() != 0) {
+        if(isNullorEmpty(errorMessage) && manufacturingPlan.getgManufacturingPlanPk() == 0) {
             //WR-2019-MFG-PLAN-0004.32
             //We are using alternate = null. Because requirement doesn't say that user can edit alternate.
             //As initial saving time there have no routing with Manufacturing plan so it should be null

@@ -1,4 +1,4 @@
-// LINT_TAG 15E8A08E67F8B2A105A83ED1D8636012CCEF6195B031FEA1F33489BAD4738D49
+// LINT_TAG 6FBF624D0BE7896A481650A1E9D70CC464CB62E01E3C2AEA9CF403F54F170782
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GManufacturingPlan;
@@ -8,6 +8,7 @@ import com.tiptech.tipqadatamodel.dto.ManufacturingPlanDTO;
 import com.tiptech.tipqadatamodel.dto.QueryOptionsDTO;
 import com.tiptech.tipqadatamodel.dto.SelectDTO;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
+import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
 import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
@@ -115,7 +116,9 @@ public class ManufacturingPlanDAO extends BaseDAO{
         sql.append("        WHERE G_MANUFACTURING_PLAN.BUSINESS_UNIT = :businessUnit");
         sql.append("        AND G_MANUFACTURING_PLAN.PART_NUMBER = :partNumber");
         sql.append("        AND G_MANUFACTURING_PLAN.PART_REVISION = :partRevision");
-        sql.append("        AND G_ROUTE_CODE.ALTERNATE = :alternate");
+        if(!isNullorEmpty(alternate)) {
+            sql.append("        AND G_ROUTE_CODE.ALTERNATE = :alternate");
+        }
         
         Session session = sessionFactory.getCurrentSession();
         NativeQuery query = session.createNativeQuery(sql.toString());
@@ -123,7 +126,9 @@ public class ManufacturingPlanDAO extends BaseDAO{
         query.setParameter("businessUnit", businessUnit);
         query.setParameter("partNumber", partNumber);
         query.setParameter("partRevision", partRevision);
-        query.setParameter("alternate", alternate);
+        if(!isNullorEmpty(alternate)) {
+            query.setParameter("alternate", alternate);
+        }
         query.setParameterList("businessUnitList", businessUnitList);
         
         List<Object[]> queryResponse = query.list();
