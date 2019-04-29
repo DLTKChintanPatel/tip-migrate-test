@@ -17,6 +17,7 @@ import { openProjectFindForm } from '../../common/projectFindForm/projectFindFor
 import { openFactoryFindForm } from '../../common/factoryFindForm/factoryFindForm.controller';
 import { openLocationFindForm } from '../../common/locationFindForm/locationFindForm.controller';
 import { openZoomMemoForm } from '../../common/zoomMemoForm/zoomMemoForm.controller';
+import { openCustomerFindForm } from "../../common/customerFindForm/customerFindForm.controller";
 
 class AuditIdentificationController extends AuditProcessController {
     constructor(auditIdentificationService, dataService, $state, auditprocessdomain, $stateParams, $q, $scope, $compile, $timeout, amTypeDomain, messageDialogBoxService) {
@@ -945,13 +946,14 @@ class AuditIdentificationController extends AuditProcessController {
             },
             {
                 id: 20,
-                elementType: "input",
+                elementType: "searchableinput",
                 displayLabelID: "CUSTOMER",
                 isVisible: true,
                 isReadOnly: this.setFieldReadOnlyStatus(),
                 dataSourceName: "auditIdentificationData.amRecord",
                 ngChangeEventName: "dataUpdated",
                 bindValue: "customerNumber",
+                ngClickEventName: "openCustomerFindForm",
                 isLockIconVisible:       false,
                 isRequiredIconVisible:   true,
                 isLookupIconVisible:     true,
@@ -1652,6 +1654,16 @@ class AuditIdentificationController extends AuditProcessController {
         }
     }
 
+    openCustomerFindForm() {
+        angular.element('#customerQuery').modal('show');
+        openCustomerFindForm(this, 'AM');
+    }
+
+    customerFindFormGridClickOK(selectedRow) {
+        angular.element('#customerQuery').modal('hide');
+        this.auditIdentificationData.amRecord.customerNumber = selectedRow[0].customer;
+    }
+    
     // Part Number tab
 
     insertPartNumber(){

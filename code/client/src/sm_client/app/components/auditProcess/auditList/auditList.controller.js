@@ -2,7 +2,7 @@
 'use strict';
 import $log from 'hlog';
 import AuditProcessController from '../auditProcess.controller';
-import GridController from '../../grid/grid.controller';
+import GridController, {gridDoubleClick} from '../../grid/grid.controller';
 import { gridGetSelectedRowKeys, getGridInstance, getToolBarConfig, initGridStateStoring, activatePivotGrid, updatePivotGridConfig } from '../../grid/grid.controller';
 import PivotGridController from '../../pivotGrid/pivotGrid.controller';
 import { bindChart } from '../../pivotGrid/pivotGrid.controller';
@@ -197,9 +197,12 @@ class AuditListController extends AuditProcessController {
         this.gridConfig.height = 500
         this.gridConfig.onRowClick = (e) => {
             $log.info('onRowClick');
+            
             self.domain.currentAuditRecordIndex = self.domain.currentGridResults.indexOf(e.data);
             self.domain.setSelectedListRow(self.domain.currentAuditRecordIndex)
-            this.navigateBasedOnStatus(e.data, this.fromState);
+            if (gridDoubleClick(e)) {
+                this.navigateBasedOnStatus(e.data, this.fromState);
+            }
         }
         /*this.gridConfig['onInitialized'] = (e) =>{
             if(self.domain.getAuditListState() != ""){
