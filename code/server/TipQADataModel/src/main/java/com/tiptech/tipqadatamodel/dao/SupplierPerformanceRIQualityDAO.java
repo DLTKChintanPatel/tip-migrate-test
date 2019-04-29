@@ -1,4 +1,4 @@
-// LINT_TAG 65B953FA70B0D3711DB2B39904FC8E61C7AD8F7E172335636147BE2575C4A69D
+// LINT_TAG 930DB1E40E4BB2C8BF77A50E24D435A312313CE4E98B10ECB93FB03C5D32A387
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -67,7 +67,7 @@ public class SupplierPerformanceRIQualityDAO {
         sql.append("       AND (N.MOD_LINK_SN = R.RISN) ");
         sql.append("       AND (N.BUSINESS_UNIT = R.BUSINESS_UNIT)");
         sql.append("       AND (N.MOD_LINK_FROM = 'RI')");
-        sql.append("     GROUP BY N.NCSN) as DEFECT_QTY ");
+        sql.append("     ) as DEFECT_QTY ");
         sql.append("FROM RI_RECORD R, G_ITEM_MASTER I ");
         sql.append("WHERE (I.PART_NUMBER = R.PART_NUMBER) AND (I.BUSINESS_UNIT = R.BUSINESS_UNIT) ");
         sql.append("  AND (R.R_STATUS = 'A') ");

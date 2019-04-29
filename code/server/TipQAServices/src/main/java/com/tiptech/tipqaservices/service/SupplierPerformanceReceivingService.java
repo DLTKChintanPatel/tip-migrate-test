@@ -1,3 +1,4 @@
+// LINT_TAG 143BD5CF64F0C9A2A87EB7E7A967DFF78083FE98A6D554E9D224D0CAE019DA74
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -25,7 +26,6 @@ import java.util.Date;
 import java.util.EnumSet;
 import java.util.List;
 import java.util.Map;
-import java.util.Objects;
 import static java.util.Objects.isNull;
 import java.util.Set;
 import java.util.function.BiConsumer;
@@ -181,7 +181,7 @@ public class SupplierPerformanceReceivingService {
         
         if (deliveryLots.getQtyTotal().compareTo(BigDecimal.ZERO) > 0) {
             riDeliveryRating.setWeightPieces(new BigDecimal(srSetup.getRiDelivPieces()));
-            riDeliveryRating.setWeightLots(new BigDecimal(srSetup.getRiDelivLots()));
+            riDeliveryRating.setWeightLots( srSetup.getRiDelivLots() != null ? new BigDecimal(srSetup.getRiDelivLots()) : BigDecimal.ZERO);
             riDeliveryRating.calculate(deliveryPieces.getResultOnTime(), deliveryLots.getResultOnTime());
         }
         
@@ -206,7 +206,7 @@ public class SupplierPerformanceReceivingService {
         resultList.sort(Comparator.comparing(SupplierRIDelivery::toString));
         
         String prevReceiverNum = "";
-        if (!Objects.isNull(resultList) && !resultList.isEmpty()) {
+        if (!isNull(resultList) && !resultList.isEmpty()) {
                 
                 for (SupplierRIDelivery dto : resultList) {
                     SrDelivery delivery = new SrDelivery();
@@ -235,7 +235,7 @@ public class SupplierPerformanceReceivingService {
                         dateDeadline = dto.getScheduleDate();
                     }
 
-                    if (Objects.isNull(dateDeadline) && srSetup.getNullDateOntime().equals("T")) {  //treat null date on-time
+                    if (isNull(dateDeadline) && srSetup.getNullDateOntime().equals("T")) {  //treat null date on-time
                         dateDeadline = dto.getDateRec();
                     }
 
