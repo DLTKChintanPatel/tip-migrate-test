@@ -1,4 +1,4 @@
-// LINT_TAG D982F8533709CDD7856092C8AA5EDFC5DB5238895BB68AE34E97ECEEA8B91640
+// LINT_TAG C2DBA919C231AE93E5DB13B9D691117E6655863312BE94F7A615FABADB605B23
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.util.ConnectionStats;
@@ -44,6 +44,7 @@ import javax.persistence.criteria.Root;
 import org.apache.commons.lang.StringUtils;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
+import org.apache.logging.log4j.util.Strings;
 import org.hibernate.Criteria;
 import org.hibernate.SQLQuery;
 import org.hibernate.Session;
@@ -1074,9 +1075,9 @@ public class WorkOrderDAO extends BaseDAO {
         sb.append("G_ITEM_MASTER.COUNTRY_CODE, \n ");
         sb.append("G_ITEM_MASTER.PART_DESC, \n ");
         sb.append("SFE_PRIORITY.PRIORITY, \n ");
-        sb.append("G_WORK_ORDERS.G_WORK_ORDERS_PK \n ");
-        sb.append("G_WORK_ORDERS.PLAN_NUMBER \n ");
-        sb.append("G_WORK_ORDERS.PLAN_REVISION \n ");
+        sb.append("G_WORK_ORDERS.G_WORK_ORDERS_PK, \n ");
+        sb.append("G_WORK_ORDERS.PLAN_NUMBER, \n ");
+        sb.append("G_WORK_ORDERS.PLAN_REVISION, \n ");
         sb.append("G_WORK_ORDERS.ALTERNATE \n ");
         sb.append("FROM G_WORK_ORDERS \n ");
         sb.append("LEFT JOIN G_ITEM_MASTER ON (G_WORK_ORDERS.PART_NUMBER = G_ITEM_MASTER.PART_NUMBER) \n ");
@@ -1135,6 +1136,20 @@ public class WorkOrderDAO extends BaseDAO {
            // sb.append( ( req.getSchCompleteDate().contains("%") || req.getPartRevision().contains("_") ) ? "LIKE" : "=" );
             sb.append(" :completedDate \n ");
         }
+
+        if (0L != req.getPlanNumber()) {
+            sb.append("AND G_WORK_ORDERS.PLAN_NUMBER = :planNumber \n");
+        }
+
+        if (0L != req.getPlanRevision()) {
+            sb.append("AND G_WORK_ORDERS.PLAN_REVISION = :planRevision \n ");
+        }
+
+
+        if (Strings.isNotBlank(req.getAlternate())) {
+            sb.append("AND G_WORK_ORDERS.ALTERNATE = :alternate \n ");
+        }
+
         if(ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.ORACLE)){
             sb.append("AND ROWNUM <= 1000 \n ");
         }
@@ -1180,6 +1195,19 @@ public class WorkOrderDAO extends BaseDAO {
         if (!isNull(req.getSchCompleteDate())) {
             query.setParameter("completedDate", req.getSchCompleteDate());
         }
+
+        if (0L != req.getPlanNumber()) {
+            query.setParameter("planNumber", req.getPlanNumber());
+        }
+
+        if (0L != req.getPlanRevision()) {
+            query.setParameter("planRevision", req.getPlanRevision());
+        }
+
+        if (Strings.isNotBlank(req.getAlternate())) {
+            query.setParameter("alternate", req.getAlternate());
+        }
+
         //Execute query and get response:
         List<Object[]> queryResponseList = query.list();
         List<WorkOrderQueryResult> response = new ArrayList<>();
@@ -1241,8 +1269,8 @@ public class WorkOrderDAO extends BaseDAO {
             record.setPartDesc((String) element[52]);
             record.setPriority((String) element[53]);
             record.setGWorkOrdersPk((element[54] != null) ? ((BigDecimal) element[54]).longValue() : 0);
-            record.setPlanNumber(Long.parseLong((String)element[55]));
-            record.setPlanRevision(Long.parseLong((String)element[56]));
+            record.setPlanNumber(((BigDecimal)element[55]).longValue());
+            record.setPlanRevision(((BigDecimal)element[56]).longValue());
             record.setAlternate((String)element[57]);
 
             response.add(record);

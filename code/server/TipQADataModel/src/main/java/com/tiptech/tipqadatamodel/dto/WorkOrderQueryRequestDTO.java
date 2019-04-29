@@ -1,4 +1,4 @@
-// LINT_TAG 6850CB9AC61467C7035369EE099ABFDB3B4B4AE134B78010BA6129D2E5CD8466
+// LINT_TAG 898520067B3D933489CB272628AB05347ACA57CB91E466B1881ADF460CFADAB7
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -7,6 +7,9 @@
 package com.tiptech.tipqadatamodel.dto;
 
 import com.fasterxml.jackson.annotation.JsonProperty;
+import lombok.Getter;
+import lombok.Setter;
+
 import java.math.BigDecimal;
 import java.util.Date;
 import java.util.List;
@@ -64,7 +67,15 @@ public class WorkOrderQueryRequestDTO extends BaseDTO{
     private String serialNmber;
     private String workCenter;
     private Date jobDate;
-    
+    @Getter
+    @Setter
+    private long planNumber;
+    @Getter
+    @Setter
+    private long planRevision;
+    @Getter
+    @Setter
+    private String alternate;
     public String getBusinessUnit() {
         return businessUnit;
     }
