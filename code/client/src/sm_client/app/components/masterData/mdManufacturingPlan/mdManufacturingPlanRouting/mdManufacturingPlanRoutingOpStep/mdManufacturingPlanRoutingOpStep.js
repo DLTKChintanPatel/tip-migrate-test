@@ -1,4 +1,4 @@
-// LINT_TAG 91261B92AC70D8B0805B4710D0AEA699926066B2C7D8AB006028A9DDC6E3F952
+// LINT_TAG 4A99C8417D932296173A746FEB9AED944CA16EDC1DFCDED050D2EF8FEF71060B
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -9,7 +9,7 @@ import * as jQuery from 'jquery';
 import * as Globalize from 'jquery/globalize';
 import * as dx from 'DevExpress';
 import mdManufacturingPlanRoutingOpStepService from './mdManufacturingPlanRoutingOpStep.svc';
-import massUpdateWorkOrder from './massUpdateWorkOrder/massUpdateWorkOrder';
+import massUpdateWorkOrder from './../../../mdRouting/mdRoutingOpStep/massUpdateWorkOrder/massUpdateWorkOrder';
 
 import 'angular-ui-sortable';
 
