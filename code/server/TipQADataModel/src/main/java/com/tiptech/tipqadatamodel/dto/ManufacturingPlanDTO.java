@@ -1,4 +1,4 @@
-// LINT_TAG 860B1BD0FF452D174EC21CEB9329D9FD04BB12938D6820E6CCA23FE2EFEC949
+// LINT_TAG AC0D330E98540D30A0660A618B04D4FA8FAB0FBAAF2E205A86F5951B4B846EFB
 package com.tiptech.tipqadatamodel.dto;
 
 import com.fasterxml.jackson.annotation.JsonProperty;
@@ -33,6 +33,7 @@ public class ManufacturingPlanDTO {
     @JsonSerialize(using=JsonDateSerializer.class)
     @JsonDeserialize(using=JsonDateDeserializer.class)
     private Date dateModified;
+    private long latestPlanRevision;
     
     //G_ITEM_MASTER
     private String partDesc;
@@ -80,6 +81,8 @@ public class ManufacturingPlanDTO {
         this.planningType = (String)element[i++];
         this.whoModified = (String)element[i++];
         this.dateModified = (Date)element[i++];
+        this.latestPlanRevision =  element[i] == null ? 0 : ((BigDecimal)element[i]).longValue();
+        i++;
         this.partDesc = (String)element[i++];
         this.partPlanner = (String)element[i++];
         this.partGroup = (String)element[i++];
@@ -149,6 +152,10 @@ public class ManufacturingPlanDTO {
         this.planApprovalStatus = planApprovalStatus;
     }
 
+    public void setPlanningApprovalType(String planningApprovalType) {
+        this.planningApprovalType = planningApprovalType;
+    }
+
     public void setPlanningType(String planningType) {
         this.planningType = planningType;
     }
@@ -159,6 +166,10 @@ public class ManufacturingPlanDTO {
 
     public void setDateModified(Date dateModified) {
         this.dateModified = dateModified;
+    }
+
+    public void setLatestPlanRevision(long latestPlanRevision) {
+        this.latestPlanRevision = latestPlanRevision;
     }
 
     public void setPartDesc(String partDesc) {
@@ -187,10 +198,6 @@ public class ManufacturingPlanDTO {
 
     public void setMsdsNumber(String msdsNumber) {
         this.msdsNumber = msdsNumber;
-    }
-
-    public void setPlanningApprovalType(String planningApprovalType) {
-        this.planningApprovalType = planningApprovalType;
     }
 
     public void setRouteCode(String routeCode) {
@@ -261,6 +268,10 @@ public class ManufacturingPlanDTO {
         return planApprovalStatus;
     }
 
+    public String getPlanningApprovalType() {
+        return planningApprovalType;
+    }
+
     public String getPlanningType() {
         return planningType;
     }
@@ -271,6 +282,10 @@ public class ManufacturingPlanDTO {
 
     public Date getDateModified() {
         return dateModified;
+    }
+
+    public long getLatestPlanRevision() {
+        return latestPlanRevision;
     }
 
     public String getPartDesc() {
@@ -299,10 +314,6 @@ public class ManufacturingPlanDTO {
 
     public String getMsdsNumber() {
         return msdsNumber;
-    }
-
-    public String getPlanningApprovalType() {
-        return planningApprovalType;
     }
 
     public String getRouteCode() {

@@ -1,4 +1,4 @@
-// LINT_TAG EDA40FBAD9C162FE680B8A48157A9CA0C4A74C1EA03FEA93E14A8478C35C4E0B
+// LINT_TAG 1ACDD6BA35C18A9660E300E1DA69972A24F0F72D07478E58AB3AE8C5272EDCB1
 package com.tiptech.tipqaservices.dto;
 
 import com.tiptech.tipqadatamodel.domain.GManufacturingPlan;
@@ -13,6 +13,7 @@ public class SaveUpdateManufacturingPlanRequestDTO extends BaseRequestDTO{
     private String planCommentsText;
     private boolean setManufacturingPlanRequired;
     private String planningApprovalType;
+    private boolean activateOrInactivate;
 
     public void setManufacturingPlan(GManufacturingPlan manufacturingPlan) {
         this.manufacturingPlan = manufacturingPlan;
@@ -42,6 +43,10 @@ public class SaveUpdateManufacturingPlanRequestDTO extends BaseRequestDTO{
         this.planningApprovalType = planningApprovalType;
     }
 
+    public void setActivateOrInactivate(boolean activateOrInactivate) {
+        this.activateOrInactivate = activateOrInactivate;
+    }
+
     public GManufacturingPlan getManufacturingPlan() {
         return manufacturingPlan;
     }
@@ -68,5 +73,9 @@ public class SaveUpdateManufacturingPlanRequestDTO extends BaseRequestDTO{
 
     public String getPlanningApprovalType() {
         return planningApprovalType;
+    }
+
+    public boolean isActivateOrInactivate() {
+        return activateOrInactivate;
     }
 }

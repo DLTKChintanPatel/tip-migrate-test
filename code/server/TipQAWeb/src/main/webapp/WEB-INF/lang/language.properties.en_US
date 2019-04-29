@@ -9755,3 +9755,4 @@ MANUFACTURING_PLAN_REQUIRED = The Part Number entered will be marked as "Manufac
 FIND_ROUTING = Find Routing
 COPY_PLAN = Copy Plan
 REMOVE_ROUTING = Remove Routing
+DUPLICATE_MANUFACTURING_PLAN = A duplicate Manufacturing Plan record exists matching the header values

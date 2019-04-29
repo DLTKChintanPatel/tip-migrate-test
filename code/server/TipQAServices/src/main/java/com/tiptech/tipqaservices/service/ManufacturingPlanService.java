@@ -1,4 +1,4 @@
-// LINT_TAG F6CE4B0EBC1CFE418908FF6E801CBA9C93CA48DC515710817FCC9494D438E184
+// LINT_TAG 2939AB61E4256A1622B3B1906C943F391190D551C8DB814C4CBEF0E620040BC6
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
@@ -542,7 +542,7 @@ public class ManufacturingPlanService {
         GManufacturingPlan manufacturinPlan = request.getManufacturingPlan();
         List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(userInfo.getBusinessUnit());
         if(manufacturinPlan != null) {
-            String errorMessage = manufacturingPlanValidationCheck(request, businessUnitList);
+            String errorMessage = request.isActivateOrInactivate() ? null : manufacturingPlanValidationCheck(request, businessUnitList);
             if(isNullorEmpty(errorMessage)) {
                 List<Object> additionalObjectsToSave = new ArrayList();
                 if(manufacturinPlan.getgManufacturingPlanPk() == 0) {
@@ -604,7 +604,6 @@ public class ManufacturingPlanService {
                 manufacturinPlan.setWhoModified(userInfo.getLoginId());
                 manufacturinPlan.setDateModified(dateUtils.getCurrentDBDate());
 
-                //TODO: Need to save AUDIT. Then need to add new save method for Manufacturing Plan
                 manufacturingPlanDAO.saveOrUpdateManufacturingPlan(manufacturinPlan, additionalObjectsToSave);
                 response.setManufacturingPlan(manufacturingPlanDAO.getLatestManufacturingPlan(manufacturinPlan.getPlanNumber(), manufacturinPlan.getBusinessUnit(), businessUnitList));
             } else {
@@ -621,6 +620,18 @@ public class ManufacturingPlanService {
         GItemMaster validPartNumber = itemDAO.getItemMaster(manufacturingPlan.getPartNumber(), businessUnitList);
         if(validPartNumber == null) {
             errorMessage = "ENTER_VALID_PART_NUMBER";
+        }
+        
+        //WR-2019-MFG-PLAN-0008.01
+        //Requirement says to check duplication only for initial save
+        if(isNullorEmpty(errorMessage) && manufacturingPlan.getgManufacturingPlanPk() != 0) {
+            //WR-2019-MFG-PLAN-0004.32
+            //We are using alternate = null. Because requirement doesn't say that user can edit alternate.
+            //As initial saving time there have no routing with Manufacturing plan so it should be null
+            List<ManufacturingPlanDTO> manufacturingPlanList = manufacturingPlanDAO.getManufacturingPlans(manufacturingPlan.getPartNumber(), manufacturingPlan.getPartRevision(), null, manufacturingPlan.getBusinessUnit(), businessUnitList);
+            if(manufacturingPlanList != null && manufacturingPlanList.size() > 0) {
+                errorMessage = "DUPLICATE_MANUFACTURING_PLAN";
+            }
         }
         
         if(isNullorEmpty(errorMessage) && !request.isSetManufacturingPlanRequired()) {
