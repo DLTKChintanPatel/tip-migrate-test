@@ -1,4 +1,4 @@
-// LINT_TAG C6F4031378B197FA4563B55A4A2A343075A3A8D0FE18836BA2300B2D8A70B256
+// LINT_TAG 73D590B8C710E1ADCFB3C9DE52C75DD4C22A3651046294C3D0171C98CF8F4938
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -22,6 +22,10 @@ import org.hibernate.SessionFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
+import com.tiptech.tipqadatamodel.dto.BaseDTO;
+import com.tiptech.tipqadatamodel.dto.CriteriaStatusDeleteOrReactivateRequestDTO;
+import com.tiptech.tipqadatamodel.util.EnumTypes.MESSAGE_TYPE;
+import static java.util.Objects.isNull;
 
 /**
  *
@@ -68,7 +72,7 @@ public class GOperationStatusDAO extends BaseDAO {
         List<Predicate> predicates = new ArrayList<>(3);
         predicates.add(builder.in(root.get("businessUnit")).value(buList));
         predicates.add(builder.equal(root.get("rStatus"), "A"));
-        switch(applyToModule) {
+        switch (applyToModule) {
             case "IP":
                 predicates.add(builder.equal(root.get("appliesToIp"), "T"));
                 break;
@@ -195,7 +199,30 @@ public class GOperationStatusDAO extends BaseDAO {
 
         return response;
     }
-    
+
+    public BaseDTO deleteOrReactivateCriteriaStatus(
+            CriteriaStatusDeleteOrReactivateRequestDTO request,
+            List<String> businessUnitList) {
+        BaseDTO response = new BaseDTO();
+        Session session = sessionFactory.getCurrentSession();
+
+        GOperationStatus record = getCriteriaStatus(
+                request.getCriteriaStatus().getStatusCode(), businessUnitList);
+
+        if (!isNull(record)) {
+            if ("A".equals(record.getRStatus())) {
+                record.setRStatus("I");
+            } else {
+                record.setRStatus("A");
+            }
+            session.update(record);
+        } else {
+            response.setMessage("CRITERIA_STATUS_NOT_FOUND");
+            response.setMessageType(MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+
     @Transactional
     public GOperationStatus getCriteriaStatus(String criteriaStatus, List<String> businessUnitList) {
         Session session = sessionFactory.getCurrentSession();
