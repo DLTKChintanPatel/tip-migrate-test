@@ -208,10 +208,21 @@ class woListService {
                 dataField: 'businessUnit',
                 caption: lang.BUSINESS_UNIT
             },
-
-
-        
-        
+            {
+                alignment: 'center',
+                dataField: 'planNumber',
+                caption: lang.PLAN_NUMBER
+            },
+            {
+                alignment: 'center',
+                dataField: 'planRevision',
+                caption: lang.PLAN_REVISION
+            },
+            {
+                alignment: 'center',
+                dataField: 'alternate',
+                caption: lang.ALTERNATE
+            },
        ];
        return columns;
    }

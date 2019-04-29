@@ -253,6 +253,37 @@
             </div>
 
             <div class="row">
+                <!--planNumber-->
+                <div class="col-sm-12 col-md-4 col-lg-4">
+                    <label for="planNumber">{{vm.vari[0].PLAN_NUMBER}}</label>
+                    <input id="planNumber"
+                           class="form-control input-sm"
+                           ng-model="vm.dataObject.planNumber"
+                           capitalize="true">
+                </div>
+                <!--planRevision-->
+                <div class="col-sm-12 col-md-4 col-lg-4">
+                    <label for="planRevision">{{vm.vari[0].PLAN_REVISION}}</label>
+                    <input id="planRevision"
+                           class="form-control input-sm"
+                           ng-model="vm.dataObject.planRevision"
+                           capitalize="true">
+                </div>
+            </div>
+
+
+            <!--alternate-->
+            <div class="row">
+                <div class="col-sm-12 col-md-4 col-lg-4">
+                    <label for="alternate">{{vm.vari[0].ALTERNATE}}</label>
+                    <input id="alternate" class="form-control input-sm" ng-model="vm.dataObject.alternate"
+                           capitalize="true">
+                </div>
+                <div class="col-sm-12 col-md-4 col-lg-4">
+                </div>
+            </div>
+
+            <div class="row">
                 <div class="col-sm-12 col-md-4 col-lg-4">
                     <label>{{vm.vari[0].ROUTING_TYPE}}</label>
                 </div>

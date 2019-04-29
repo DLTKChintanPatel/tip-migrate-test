@@ -287,6 +287,9 @@ class WOQueryController extends MasterDataController {
             "woRoutingTemplate": this.dataObject.mdWOTemplateUsed ? this.dataObject.mdWOTemplateUsed : null,
             "woRoutingTemplateRev": this.dataObject.mdWOTemplateRev ? this.dataObject.mdWOTemplateRev : null,
             "routeType": this.dataObject.mdRoutingType ? this.dataObject.mdRoutingType : null,
+            'planNumber'  : this.dataObject.planNumber,
+            'planRevision': this.dataObject.planRevision,
+            'alternate'   : this.dataObject.alternate
         }
     }
 

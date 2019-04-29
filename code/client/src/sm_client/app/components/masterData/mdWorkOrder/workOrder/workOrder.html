@@ -250,7 +250,31 @@
                     <input class="form-control   input-sm" ng-change="vm.dataChanged()" ng-disabled="true" ng-model="vm.workOrderData.woRoutingTemplateRev" capitalize="true">
                     <!--<input class="form-control   input-sm" ng-change="vm.dataChanged()" ng-disabled="vm.viewOnlyState || vm.domain.newRecord" ng-model="vm.workOrderData.woRoutingTemplateRev" capitalize="true">-->
                 </div>
+                <!--planNumber-->
                 <div class="col-sm-12 col-md-4 col-lg-4">
+                    <label for="planNumber">{{vm.vari[0].PLAN_NUMBER}}</label>
+                    <input id="planNumber"
+                           class="form-control input-sm"
+                           ng-model="vm.workOrderData.planNumber"
+                           capitalize="true">
+                </div>
+                <!--planRevision-->
+                <div class="col-sm-12 col-md-4 col-lg-4">
+                    <label for="planRevision">{{vm.vari[0].PLAN_REVISION}}</label>
+                    <input id="planRevision"
+                           class="form-control input-sm"
+                           ng-model="vm.workOrderData.planRevision"
+                           capitalize="true">
+                </div>
+                <!--alternate-->
+                <div class="row">
+                    <div class="col-sm-12 col-md-4 col-lg-4">
+                        <label for="alternate">{{vm.vari[0].ALTERNATE}}</label>
+                        <input id="alternate" class="form-control input-sm" ng-model="vm.workOrderData.alternate"
+                               capitalize="true">
+                    </div>
+                    <div class="col-sm-12 col-md-4 col-lg-4">
+                    </div>
                 </div>
             </div>
 
