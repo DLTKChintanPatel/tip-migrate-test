@@ -1,5 +1,5 @@
 'use strict';
-// LINT_TAG 4ED111C83F138AFC90907BEE254B5209E284F020255D91F498913D21A3FDFF20
+// LINT_TAG 4D199B10D2823FA168B8088D9A38ED063A2626595FAB09482EB79BD9B72F7426
 'use strict';
 import $log from 'hlog';
 import GridController from './../../../grid/grid.controller';
@@ -33,7 +33,7 @@ class MdManufacturingPlanListController extends MdManufacturingPlanController {
             "addCol": this.domain.addCol,
             "hideQueryBuilder": true,
             "hideSavedQueries": true
-            //TO DO update domail.addCol
+            //TO DO update domain.addCol
         };
 
         $scope.$on('SEND_QB_PREP', function () {
