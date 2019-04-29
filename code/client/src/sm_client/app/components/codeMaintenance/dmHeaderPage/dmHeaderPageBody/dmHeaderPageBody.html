@@ -6,10 +6,10 @@
                 <fieldset>
                     <legend>{{vm.vari[0].BODY}}</legend>
                     <div class="row">
-                        <div class="col-md-4 col-lg-4">
+                        <div class="col-md-6 col-lg-4">
 
                             <div class="row">
-                                <div class="col-lg-6 col-md-10 col-sm-12">
+                                <div class="col-sm-12">
                                     <div class="pull-right">
                                         <label>{{vm.vari[0].SHOW_DOCUMENT_TITLE}}</label>
                                         <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}"
@@ -19,7 +19,7 @@
                                 </div>
                             </div>
                             <div class="row">
-                                <div class="col-lg-6 col-md-10 col-sm-12">
+                                <div class="col-sm-12">
                                     <div class="pull-right">
                                         <label>{{vm.vari[0].SHOW_DOCUMENT_TYPE}}</label>
                                         <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}"
@@ -29,7 +29,7 @@
                                 </div>
                             </div>
                             <div class="row">
-                                <div class="col-lg-6 col-md-10 col-sm-12">
+                                <div class="col-sm-12">
                                     <div class="pull-right">
                                         <label>{{vm.vari[0].SHOW_DOCUMENT_REVISION}}</label>
                                         <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}"
@@ -39,7 +39,7 @@
                                 </div>
                             </div>
                             <div class="row">
-                                <div class="col-lg-6 col-md-10 col-sm-12">
+                                <div class="col-sm-12">
                                     <div class="pull-right">
                                         <label>{{vm.vari[0].SHOW_DOCUMENT_CATEGORY}}</label>
                                         <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}"
@@ -49,7 +49,7 @@
                                 </div>
                             </div>
                             <div class="row">
-                                <div class="col-lg-6 col-md-10 col-sm-12">
+                                <div class="col-sm-12">
                                     <div class="pull-right">
                                         <label>{{vm.vari[0].SHOW_DOCUMENT_DEPARTMENT}}</label>
                                         <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}"
@@ -59,7 +59,7 @@
                                 </div>
                             </div>
                             <div class="row">
-                                <div class="col-lg-6 col-md-10 col-sm-12">
+                                <div class="col-sm-12">
                                     <div class="pull-right">
                                         <label>{{vm.vari[0].SHOW_CHECK_OUTIN_DETAILS}}</label>
                                         <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}"
@@ -73,7 +73,7 @@
 
                         <div class="col-md-4 col-lg-4">
                             <div class="row">
-                                <div class="col-lg-6 col-md-10 col-sm-12">
+                                <div class="col-sm-12">
                                     <div class="pull-right">
                                         <label>{{vm.vari[0].SHOW_DOCUMENT_AUTHOR}}</label>
                                         <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}"
@@ -83,7 +83,7 @@
                                 </div>
                             </div>
                             <div class="row">
-                                <div class="col-lg-6 col-md-10 col-sm-12">
+                                <div class="col-sm-12">
                                     <div class="pull-right">
                                         <label>{{vm.vari[0].SHOW_DOCUMENT_OWNER}}</label>
                                         <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}"
@@ -93,7 +93,7 @@
                                 </div>
                             </div>
                             <div class="row">
-                                <div class="col-lg-6 col-md-10 col-sm-12">
+                                <div class="col-sm-12">
                                     <div class="pull-right">
                                         <label>{{vm.vari[0].SHOW_DOCUMENT_PROJECT}}</label>
                                         <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}"
@@ -103,7 +103,7 @@
                                 </div>
                             </div>
                             <div class="row">
-                                <div class="col-lg-6 col-md-10 col-sm-12">
+                                <div class="col-sm-12">
                                     <div class="pull-right">
                                         <label>{{vm.vari[0].SHOW_DATE_RELEASED}}</label>
                                         <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}"
@@ -113,7 +113,7 @@
                                 </div>
                             </div>
                             <div class="row">
-                                <div class="col-lg-6 col-md-10 col-sm-12">
+                                <div class="col-sm-12">
                                     <div class="pull-right">
                                         <label>{{vm.vari[0].SHOW_DM_REVISION}}</label>
                                         <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}"
@@ -127,12 +127,12 @@
 
                 </fieldset>
             </div>
-            <div class="col-md-4 col-lg-4">
+            <div class="col-md-12 col-lg-12">
                 <fieldset>
                     <legend>{{vm.vari[0].SIGNATURE}}</legend>
                     <div class="row">
                         <div class="col-lg-6 col-md-10 col-sm-12">
-                            <div class="pull-right">
+                            <div>
                                 <label>{{vm.vari[0].SHOW_DOCUMENT_APPROVALS}}</label>
                                 <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}"
                                      ng-change="vm.dataModified()"
@@ -140,7 +140,7 @@
                             </div>
                         </div>
                     </div>
-                    <div class="col-sm-3">
+                    <div class="col-sm-6">
                         <fieldset class="scheduler-border">
                             <div class="row">
                                 <div class="col-sm-12">

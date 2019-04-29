@@ -1,4 +1,4 @@
-// LINT_TAG 95758098E333EA74A24265FC727334970933C61446884D969A4859C982DBE7C4
+// LINT_TAG D58476F71EF61EBC2DFE89E5AFAF57C5EAA71F3189B64F670A653C38EDA453AE
 'use strict';
 import $log from 'hlog';
 import gtTypeController from '../gtType.controller';
@@ -99,7 +99,7 @@ class gtTypeListController extends gtTypeController {
                 $log.info('filter', filter);
                 let sortOptions = dataGrid.getDataSource() ? dataGrid.getDataSource().sort() : null;
                 //this.domain.currentSelectedRecord = (this.domain.gttypelistGridData && self.domain.gttypelistGridData.length > 0) ? self.domain.gttypelistGridData[0] : {};
-                let lastSelectedRow = this.domain.currentSelectedRecord;
+                let lastSelectedRow = this.domain.gtType;
                 let keys = dataGrid.getSelectedRowKeys();
                 if (keys.length == 0 && (lastSelectedRow == null || angular.equals(lastSelectedRow, {}))) {
                     e.component.selectRowsByIndexes(0);
@@ -156,6 +156,7 @@ class gtTypeListController extends gtTypeController {
             }
             self.domain.obsoleteDis = (e.data.dmStatus == 'OBS' ? true : false || e.data.dmStatus == 'VD' ? true : false);
             this.lastRowCLickedId = e.rowIndex;
+            this.isGTTypeModuleViewOnly();
         };
         gridConfig.stateStoring = initGridStateStoring(self, self.gttypelistGridContainer, self.gttypelistGenericName);
         gridConfig.onToolbarPreparing = (e) => {

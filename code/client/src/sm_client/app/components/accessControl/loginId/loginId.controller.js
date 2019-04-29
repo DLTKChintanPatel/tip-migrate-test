@@ -326,7 +326,7 @@ class LoginIdController extends ComponentController {
             })
         }
 
-        if(!this.domain.currentSelectedLoginIdDetail.loginid) {
+        if(!this.domain.currentSelectedLoginIdRecord.loginid) {
             this.messageDialogBoxService.show(this.vari[0].PLEASE_ENTER_A_LOGIN_ID_BEFORE_CONTINUING, this.enums.MESSAGE_DIALOG_BOX.OK);
         } else if(emailAbsent) {
             this.messageDialogBoxService.show(this.vari[0].EMAIL_ABSENT_FOR_RECEIVE_EMAIL_MESSAGE, this.enums.MESSAGE_DIALOG_BOX.OK);

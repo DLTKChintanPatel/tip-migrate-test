@@ -1,4 +1,4 @@
-// LINT_TAG 74E85EC1C9DC0189EA129EB4E03355EA4D231BF5BC90D3DF22B602F62ECE4C68
+// LINT_TAG 5FBA6789CE3C827C695C8F1CE1C345DCC6073D6B39B17A1C901377AE155450D5
 'use strict';
 import $log from 'hlog';
 import CodeMaintenanceController from '../codeMaintenance.controller';
@@ -171,7 +171,7 @@ class ProcedureCodeController extends CodeMaintenanceController {
         this.deleteProcedureCode( params )
             .then( data => {
                 $log.info( 'deleteProcedureCode: ', data );
-                if ( data.data.message ) {
+                if ( data.message ) {
                     this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
                     angular.element('#warningMessprocedureCodeFormView').modal('show');
                 } else {
