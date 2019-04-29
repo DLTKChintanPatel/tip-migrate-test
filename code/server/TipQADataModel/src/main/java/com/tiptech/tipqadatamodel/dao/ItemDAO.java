@@ -1,4 +1,4 @@
-// LINT_TAG 57EA37CD0A522AA88AF10BD57656B6C60CB9E223062270D7C75CF87485D6DFC0
+// LINT_TAG F289E4E14CBA2AC2F53B22A4BD7AA16D66F45AC417F7D5750B745268469FCFF4
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GAltItem;
@@ -1466,7 +1466,9 @@ public class ItemDAO extends BaseDAO {
                     + "G_ITEM_MASTER_EXT.SHELF_LIFE_DAYS_WIP,"
                     + "G_ITEM_MASTER_EXT.SHELF_LIFE_WARNING_DAYS,"
                     + "G_ITEM_MASTER_EXT.TEMPERATURE_CONTROLLED_ITEM,"
-                    + "CAST ('xxx' AS NVARCHAR(9)) AS MODEL_LOGINID \n" +
+                    + "CAST ('xxx' AS NVARCHAR(9)) AS MODEL_LOGINID,"
+                    + "G_ITEM_MASTER_EXT.MANUFACTURING_PLAN_REQUIRED,"
+                    + "G_ITEM_MASTER_EXT.PLANNING_APPROVAL_TYPE \n" +
                                 " FROM G_ITEM_MASTER LEFT JOIN G_ITEM_MASTER_EXT ON G_ITEM_MASTER_EXT.BUSINESS_UNIT = G_ITEM_MASTER.BUSINESS_UNIT AND G_ITEM_MASTER_EXT.PART_NUMBER = G_ITEM_MASTER.PART_NUMBER\n"
                     + " WHERE \n");
         } else {
@@ -1480,7 +1482,9 @@ public class ItemDAO extends BaseDAO {
                     + "G_ITEM_MASTER_EXT.SHELF_LIFE_DAYS_WIP,"
                     + "G_ITEM_MASTER_EXT.SHELF_LIFE_WARNING_DAYS,"
                     + "G_ITEM_MASTER_EXT.TEMPERATURE_CONTROLLED_ITEM,"
-                    + "CAST ('xxx' AS VARCHAR2(9)) AS MODEL_LOGINID \n" +
+                    + "CAST ('xxx' AS VARCHAR2(9)) AS MODEL_LOGINID,"
+                    + "G_ITEM_MASTER_EXT.MANUFACTURING_PLAN_REQUIRED,"
+                    + "G_ITEM_MASTER_EXT.PLANNING_APPROVAL_TYPE \n" +
                                 " FROM G_ITEM_MASTER LEFT JOIN G_ITEM_MASTER_EXT ON G_ITEM_MASTER_EXT.BUSINESS_UNIT = G_ITEM_MASTER.BUSINESS_UNIT AND G_ITEM_MASTER_EXT.PART_NUMBER = G_ITEM_MASTER.PART_NUMBER\n"
                     + " WHERE \n");
         }

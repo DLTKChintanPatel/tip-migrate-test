@@ -1,4 +1,4 @@
-// LINT_TAG 4B3C69526AA674953590906B4C91BD60F868A47CF2E1C85E51A7C6392D936ED4
+// LINT_TAG 4738FAF54B87646904A75746CF7951662B936F8AFABC12A90B2C09CC7FB204D7
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -130,6 +130,8 @@ public class GetItemMasterQueryResponseObject {
      private Long shelfLifeDaysWip;
      private Long shelfLifeWarningDays;
      private String temperatureControlledItem;
+     private String manufacturingPlanRequired;
+     private String planningApprovalType;
 
     public String getModelLoginId() {
         return modelLoginId;
@@ -240,6 +242,8 @@ public class GetItemMasterQueryResponseObject {
         this.shelfLifeWarningDays = (queryResult[95] != null) ? ((BigDecimal)queryResult[95]).longValue() : null;
         this.temperatureControlledItem = (String)queryResult[96];
         this.modelLoginId = (String)queryResult[97];
+        this.manufacturingPlanRequired = (String) queryResult[98];
+        this.planningApprovalType = (String) queryResult[99];
     }
      
      
@@ -1064,5 +1068,21 @@ public class GetItemMasterQueryResponseObject {
 
     public void setTemperatureControlledItem(String temperatureControlledItem) {
         this.temperatureControlledItem = temperatureControlledItem;
+    }
+    
+    public String getManufacturingPlanRequired() {
+        return manufacturingPlanRequired;
+    }
+
+    public void setManufacturingPlanRequired(String manufacturingPlanRequired) {
+        this.manufacturingPlanRequired = manufacturingPlanRequired;
+    }
+
+    public String getPlanningApprovalType() {
+        return planningApprovalType;
+    }
+
+    public void setPlanningApprovalType(String planningApprovalType) {
+        this.planningApprovalType = planningApprovalType;
     }
 }

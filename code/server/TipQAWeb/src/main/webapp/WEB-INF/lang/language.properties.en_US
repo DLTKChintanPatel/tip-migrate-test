@@ -9759,3 +9759,7 @@ DUPLICATE_MANUFACTURING_PLAN = A duplicate Manufacturing Plan record exists matc
 INVALID_PLAN_NUMBER = Invalid Plan Number
 OLD_PLAN_NUMBER = Old Plan Number
 NEW_PLAN_NUMBER = New Plan Number
+
+MANUFACTURING_PLAN_REQUIRED = Manufacturing Plan Required
+PLANNING_APPROVAL_TYPE = Planning Approval Type
+PLEASE_SELECT_A_PLANNING_APPROVAL_TYPE_TO_BE_USED_AS_THE_DEFAULT_FOR_THE_MANUFACTURING_PLAN = Please select a Planning Approval Type to be used as the default for the Manufacturing Plan
