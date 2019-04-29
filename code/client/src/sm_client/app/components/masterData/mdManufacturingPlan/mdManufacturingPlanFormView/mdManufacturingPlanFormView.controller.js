@@ -5,8 +5,8 @@ import GridController from '../../../grid/grid.controller';
 import { getGridInstance, gridDoubleClick } from '../../../grid/grid.controller';
 
 class MdManufacturingPlanFormViewController extends MdManufacturingPlanController {
-    constructor(dataService, mdManufacturingPlanDomain, mdManufacturingPlanFormViewService, $state, $stateParams, $q, $scope, $timeout) {
-        super('mdManufacturingPlanFormView', dataService, mdManufacturingPlanDomain, mdManufacturingPlanFormViewService, $state, $stateParams, $q, $scope, $timeout);
+    constructor(dataService, mdManufacturingPlanDomain, mdManufacturingPlanFormViewService, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService) {
+        super('mdManufacturingPlanFormView', dataService, mdManufacturingPlanDomain, mdManufacturingPlanFormViewService, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService);
         this.scope = $scope;
         this.dataService = dataService;
         this.domain = mdManufacturingPlanDomain;
@@ -14,6 +14,8 @@ class MdManufacturingPlanFormViewController extends MdManufacturingPlanControlle
         $scope.name = 'mdManufacturingPlanFromView';
         this.userData = this.dataService.getUser().getUserData();
         this.vari = this.dataService.returnLanguage();
+
+        let self = this;
 
         this.manufacturingPlanListGridData = [];
         this.gridListContainer = 'gridListContainer';
@@ -24,6 +26,95 @@ class MdManufacturingPlanFormViewController extends MdManufacturingPlanControlle
         }
 
         this.loadData();
+
+
+        this.loading = false;
+        let editableChangeComments = document.getElementById('changeComments');
+        editableChangeComments.addEventListener('input', () => { this.updatememoText('#changeComments'); });
+
+        let editablePlanComments = document.getElementById('planComments');
+        editablePlanComments.addEventListener('input', () => { this.updatememoText('#planComments'); });
+
+        this.scope.$on('CHANGE_COMMENTS_RECORD_CHANGED', (event, arg) => {
+            this.initializeAttachmentBar();
+            this.loadManufacturingPlanComments('#changeComments');
+        });
+
+        this.scope.$on('CHANGE_COMMENTS_SHOW_HISTORY_CHANGED', (event, arg) => {
+            this.initializeAttachmentBar();
+            this.loadManufacturingPlanComments('#changeComments');
+        });
+
+        this.scope.$on('CANCEL_CHANGE_COMMENTS_CHANGES', (event, arg) => {
+            this.initializeAttachmentBar();
+            this.loadManufacturingPlanComments('#changeComments');
+        });
+
+        this.initializeAttachmentBar();
+        this.loadManufacturingPlanComments('#changeComments');
+        this.loadManufacturingPlanComments('#planComments');
+
+        this.scope.$on('MANUFACTURING_PLAN_RECORD_CREATE', (event, arg) => {
+            this.saveData();
+        });
+    }
+
+    initializeAttachmentBar() {
+        this.manufacturingPlanAttachmentSettings = {
+            "isViewOnly":          this.domain.isScreenReadOnly,
+            "moduleType":          "G",
+            "canInsertAttachment": true,
+            "maxAttachmentSize":   0,
+            "allowProprietary":    false,
+            "canShowProprietary":  false,
+            "businessUnit":        "",
+            "attachmentGrp":       this.domain.currentSelectedRecord.attachmentGrp,
+            "viewingDoc":          false
+        };
+        this.setupAttachBars(this.manufacturingPlanAttachmentSettings);
+    }
+
+    saveManufacturingPlanChangeCommentsAttachment(attachmentGrp) {
+        this.dataModified();
+        this.domain.currentSelectedRecord.attachmentGrp = attachmentGrp;
+    }
+
+    updatememoText(commentsId) {
+        if(!this.loading && $(commentsId).html() != this.domain.currentSelectedRecord.memoText) {
+            commentsId == '#changeComments' ? this.domain.changeCommentsTextEdited = true : this.domain.planCommentsTextEdited = true;
+            this.domain.currentSelectedRecord.memoText = $(commentsId).html();
+            setTimeout(() => { this.dataModified(); }, 0);
+        }
+    }
+
+    loadManufacturingPlanComments(commentsId) {
+        $(commentsId).attr('contenteditable', !this.domain.isScreenReadOnly);
+        if (this.domain.currentSelectedRecord && (commentsId == '#changeComments' ? !this.domain.changeCommentsTextEdited : !this.domain.planCommentsTextEdited)) {
+            let ManufacturingPlanCommentsRequestDto = {
+                "moduleType":   "G",
+                "rStatus":      "A",
+                "mtsn":         commentsId == '#changeComments' ? this.domain.currentSelectedRecord.changeCommentsMtsn : this.domain.currentSelectedRecord.planCommentsMtsn,
+                "businessUnit": this.domain.currentSelectedRecord.businessUnit
+            };
+            if (ManufacturingPlanCommentsRequestDto.mtsn != null && ManufacturingPlanCommentsRequestDto.mtsn != 0) {
+                this.service.getMemoText( ManufacturingPlanCommentsRequestDto ).then( data => {
+                    if(data.message) {
+                        let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
+                        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                    } else {
+                        this.loading = true;
+                        commentsId == '#changeComments' ? this.domain.changeCommentsTextEdited = false : this.domain.planCommentsTextEdited = false;
+                        this.domain.currentSelectedRecord.memoText = data.memoHtml;
+                        $(commentsId).html(data.memoHtml);
+                        setTimeout(() => { this.loading = false; }, 300);
+                    }
+                });
+            } else {
+                commentsId == '#changeComments' ? this.domain.changeCommentsTextEdited = false : this.domain.planCommentsTextEdited = false;
+                this.domain.currentSelectedRecord.memoText = '';
+                $(commentsId).html('');
+            }
+        }
     }
 
     loadData() {
@@ -47,7 +138,7 @@ class MdManufacturingPlanFormViewController extends MdManufacturingPlanControlle
             "mode": 'row'
         };
         gridConfig.onContentReady = (e) => {
-            //As we don't need to select any row initially
+            // todo
         };
         return gridConfig;
     }
@@ -82,6 +173,42 @@ class MdManufacturingPlanFormViewController extends MdManufacturingPlanControlle
        ];
        return columns;
    }
+
+
+   saveData() {
+       this.domain.currentSelectedRecord.priorPlanOnHold = this.domain.currentSelectedRecord.priorPlanOnHoldValue == true ? 'T' : 'F';
+        let params = {
+            manufacturingPlan: this.domain.currentSelectedRecord,
+            businessUnit: this.domain.currentSelectedRecord.businessUnit
+        };
+
+        this.service.saveUpdateManufacturingPlan(params).then(data => {
+            if(data.message) {
+                let message = data.message;
+                if (message == 'ENTER_VALID_PART_NUMBER') {
+                    $("#partNumber").focus();
+                }
+                this.showWarningMessage(message, this.enums.MESSAGE_DIALOG_BOX.OK)
+            } else if (data.manufacturingPlan) {
+                data.manufacturingPlan.priorPlanOnHoldValue = data.manufacturingPlan.priorPlanOnHold == 'T' ? true : false;
+                this.domain.currentSelectedRecord = data.manufacturingPlan;
+                let index = this.domain.manufacturingPlanListGridData.findIndex(item => item.gManufacturingPlanPk == this.domain.currentSelectedRecord.gManufacturingPlanPk);
+                if(index != -1) {
+                    this.domain.manufacturingPlanListGridData[index] = this.domain.currentSelectedRecord;
+                } else {
+                    this.domain.manufacturingPlanListGridData.push(this.domain.currentSelectedRecord);
+                }
+
+                index = this.domain.manufacturingPlanListGridDataResult.findIndex(item => item.gManufacturingPlanPk == this.domain.currentSelectedRecord.gManufacturingPlanPk);
+                if(index != -1) {
+                    this.domain.manufacturingPlanListGridDataResult[index] = this.domain.currentSelectedRecord;
+                } else {
+                    this.domain.manufacturingPlanListGridDataResult.push(this.domain.currentSelectedRecord);
+                }
+                this.domain.clearFlags();
+            }
+        });
+    }
 }
 
 export default MdManufacturingPlanFormViewController;

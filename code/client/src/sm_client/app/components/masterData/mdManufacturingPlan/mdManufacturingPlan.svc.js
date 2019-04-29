@@ -5,6 +5,10 @@ class MdManufacturingPlanService {
         this.dataService = dataService;
     }
 
+    saveUpdateManufacturingPlan(params) {
+        return this.dataService.saveUpdateManufacturingPlan(params).then(result => result.data);
+    }
+
     static factory(dataService) {
         return new MdManufacturingPlanService(dataService);
     }

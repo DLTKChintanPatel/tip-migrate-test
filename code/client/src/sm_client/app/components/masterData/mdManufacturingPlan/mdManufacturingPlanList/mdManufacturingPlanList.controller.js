@@ -65,7 +65,11 @@ class MdManufacturingPlanListController extends MdManufacturingPlanController {
                 let warningMessage = this.getVariMessage(data.message);
                 this.showWarningMessage(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
-                this.domain.manufacturingPlanListGridData = data.manufacturingPlanList;
+                let tempData = data.manufacturingPlanList.map(item => {
+                    item.priorPlanOnHoldValue = item.priorPlanOnHold == 'T' ? true : false;
+                    return item;
+                })
+                this.domain.manufacturingPlanListGridData = tempData;
                 this.domain.currentRecordIndex = 0;
                 this.domain.currentSelectedRecord = {};
             }

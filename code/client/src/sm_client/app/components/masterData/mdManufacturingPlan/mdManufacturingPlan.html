@@ -17,21 +17,22 @@
                 <button class="btn" ng-attr-title="{{vm.vari[0].END}}" ng-disabled="!vm.allowNext()" ng-click="vm.lastRecord()">
                     <i class="glyphicon glyphicon-step-forward noMargin"></i>
                 </button>
-                <button class="btn" ng-attr-title="{{vm.vari[0].NEW}}" ng-disabled="vm.domain.isScreenReadOnly" ng-click="" >
+                <button class="btn" ng-attr-title="{{vm.vari[0].NEW}}" ng-disabled="vm.domain.recordEdited || !(vm.userData.menuAccessMap.MDfrmPartCriticalityCode953 && vm.userData.menuAccessMap.MDfrmPartCriticalityCode953.accessType == 'E')" ng-hide="vm.domain.currentSelectedRecord.rStatus == 'I'" ng-click="vm.addNewRecord()" >
                     <i class="glyphicon glyphicon-plus noMargin"></i>
                 </button>
-                <button class="btn" ng-attr-title="{{vm.vari[0].DELETE}}" ng-disabled="vm.domain.isScreenReadOnly" ng-click="">
+                <button class="btn" ng-attr-title="{{vm.vari[0].DELETE}}" ng-disabled="vm.domain.recordEdited || vm.domain.isScreenReadOnly" ng-hide="vm.domain.currentSelectedRecord.rStatus == 'I'" ng-click="vm.openDeleteConfirmModal()">
                     <i class="glyphicon glyphicon-minus noMargin"></i>
                 </button>
-                <button class="btn" ng-attr-title="{{vm.vari[0].SAVE}}" ng-disabled="vm.domain.isScreenReadOnly" ng-click="">
+                <button class="btn" ng-attr-title="{{vm.vari[0].SAVE}}" ng-disabled="!vm.domain.recordEdited || vm.domain.isScreenReadOnly" ng-hide="vm.domain.currentSelectedRecord.rStatus == 'I'" ng-click="vm.saveChanges()">
                     <i class="glyphicon glyphicon-ok noMargin"></i>
                 </button>
-                <button class="btn" ng-attr-title="{{vm.vari[0].CANCEL}}" ng-disabled="vm.domain.isScreenReadOnly" ng-click="">
+                <button class="btn" ng-attr-title="{{vm.vari[0].CANCEL}}" ng-disabled="!vm.domain.recordEdited || vm.domain.isScreenReadOnly" ng-hide="vm.domain.currentSelectedRecord.rStatus == 'I'" ng-click="vm.cancelChanges()">
                     <i class="glyphicon glyphicon-remove noMargin"></i>
                 </button>
-                <button class="btn" ng-attr-title="{{vm.vari[0].AUDIT_HISTORY}}" ng-disabled="vm.domain.isScreenReadOnly" ng-click="">
+                <button class="btn" ng-attr-title="{{vm.vari[0].AUDIT_HISTORY}}" ng-disabled="!vm.domain.recordEdited || vm.domain.isScreenReadOnly" ng-hide="vm.domain.currentSelectedRecord.rStatus == 'I'" ng-click="">
                     <i class="glyphicon glyphicon-repeat noMargin"></i>
                 </button>
+                <button class="btn btn-primary" title="{{vm.vari[0].REACTIVATE}}" ng-disabled="!(vm.userData.menuAccessMap.MDfrmPartCriticalityCode953 && vm.userData.menuAccessMap.MDfrmPartCriticalityCode953.accessType == 'E') || vm.domain.currentSelectedRecord.businessUnit != vm.userData.businessUnit" ng-hide="!vm.domain.currentSelectedRecord.RStatus || vm.domain.currentSelectedRecord.RStatus != 'I'" ng-click="vm.deleteOrReactivateManufacturingPlan('A')">{{ vm.vari[0].REACTIVATE }}</i></button>
             </div>
         </div>
     </div>
@@ -42,7 +43,7 @@
             <button class="btn btn-primary" ng-attr-title="{{vm.vari[0].APPLY_PRIOR_RELEASED_PLAN}}">{{vm.vari[0].APPLY_PRIOR_RELEASED_PLAN}}</button>
         </div>
         <div class="col-md-6" style="padding-top: 20px">
-            <div dx-check-box='{value: undefined}' ng-model="vm.dataModel"></div>
+            <div dx-check-box="{bindingOptions: {disabled: 'vm.disabledPriorReleasedPlan()'}}" ng-model="vm.domain.currentSelectedRecord.priorPlanOnHoldValue"></div>
             <label> Place prior released plan on hold pending approval of new revision </label>
         </div>
     </div>

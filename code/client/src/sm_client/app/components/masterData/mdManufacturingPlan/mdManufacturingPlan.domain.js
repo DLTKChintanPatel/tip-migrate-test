@@ -42,6 +42,11 @@ class MdManufacturingPlanDomain {
 
     }
 
+    clearFlags() {
+        this.recordEdited = false;
+        this.newRecord = false;
+    }
+
     static factory() {
         return new MdManufacturingPlanDomain();
     }

@@ -1602,6 +1602,10 @@ class DataService {
         return this.doPut('find/manufacturer', params);
     }
 
+    saveUpdateManufacturingPlan(params) {
+        return this.doPut('gd/saveUpdateManufacturingPlan', params);
+    }
+
     // setAmData(result){
     //     this.AmData = result;
     // }
