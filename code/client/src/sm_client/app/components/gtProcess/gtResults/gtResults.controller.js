@@ -118,7 +118,7 @@ class GtResultsController extends GtProcessController {
                 "businessUnit": businessUnit,
                 "supplier": supplier
             };
-            this.dataService.validateSupplier(params).then(data => {
+            this.dataService.getSupplierName(params).then(data => {
                 if(data.data.message && data.data.message != "Supplier Name"){
                     this.warningMessage = data.data.message;
                     angular.element("#gtCalibResultsWarningModal").modal("show");

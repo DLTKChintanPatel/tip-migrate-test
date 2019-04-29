@@ -583,7 +583,7 @@ class GtProcessCaliResultsController extends GtResultController {
     }
 
     checkSupplier(){
-        if(this.currentCalibRec && this.currentCalibRec.gtsn > 0 && this.domain.gtSelectRow && this.domain.gtSelectRow.gtsn > 0 && this.domain.gtSelectRow.businessUnit && this.currentCalibRec.supplier && gtMasterRec.calIntOrExt == "E"){
+        if(this.currentCalibRec && this.currentCalibRec.gtsn > 0 && this.domain.gtSelectRow && this.domain.gtSelectRow.gtsn > 0 && this.domain.gtSelectRow.businessUnit && this.currentCalibRec.supplier && this.currentCalibRec.gtMasterRec && this.currentCalibRec.gtMasterRec.calIntOrExt == "E"){
             this.commonValidateSupplierAndGetSiteCodes(this.currentCalibRec, this.currentCalibRec.supplier, this.domain.gtSelectRow.businessUnit);
         }
     }
@@ -600,6 +600,7 @@ class GtProcessCaliResultsController extends GtResultController {
         angular.element( '#supplierQuery' ).modal( 'hide' );
         if(selectedRow && selectedRow.supplierNumber){
             this.currentCalibRec.supplier = selectedRow.supplierNumber;
+            this.screenDataModified();
         }
     }
 
@@ -619,6 +620,7 @@ class GtProcessCaliResultsController extends GtResultController {
         angular.element( '#locationQuery' ).modal( 'hide' );
         if(row && row[0].locateCode){
             this.currentCalibRec.locationCode = row[0].locateCode;
+            this.screenDataModified();
         }
     }
 

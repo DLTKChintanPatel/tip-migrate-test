@@ -605,7 +605,7 @@ class GtProcessPmResultsController extends GtResultController {
     }
 
     checkSupplier() {
-        if (this.currentPrevMaintRec && this.currentPrevMaintRec.gtsn > 0 && this.currentPrevMaintRec.businessUnit && this.currentPrevMaintRec.supplier && gtMasterRec.calIntOrExt == "E") {
+        if (this.currentPrevMaintRec && this.currentPrevMaintRec.gtsn > 0 && this.currentPrevMaintRec.businessUnit && this.currentPrevMaintRec.supplier && this.currentPrevMaintRec.gtMasterRec && this.currentPrevMaintRec.gtMasterRec.calIntOrExt == "E") {
             this.commonValidateSupplierAndGetSiteCodes(this.currentPrevMaintRec, this.currentPrevMaintRec.supplier, this.currentPrevMaintRec.businessUnit);
         }
     }
@@ -622,6 +622,7 @@ class GtProcessPmResultsController extends GtResultController {
         angular.element('#supplierQuery').modal('hide');
         if (selectedRow && selectedRow.supplierNumber) {
             this.currentPrevMaintRec.supplier = selectedRow.supplierNumber;
+            this.screenDataModified();
         }
     }
 
@@ -641,6 +642,7 @@ class GtProcessPmResultsController extends GtResultController {
         angular.element('#locationQuery').modal('hide');
         if (row && row[0].locateCode) {
             this.currentPrevMaintRec.locationCode = row[0].locateCode;
+            this.screenDataModified();
         }
     }
 
