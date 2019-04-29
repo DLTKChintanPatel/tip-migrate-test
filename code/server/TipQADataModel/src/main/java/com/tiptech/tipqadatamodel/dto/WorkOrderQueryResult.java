@@ -1,3 +1,4 @@
+// LINT_TAG CB5A5BAD545DA9144542CBE3F773FF58478350B8BBF9F806EAD03830A135FC85
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -9,6 +10,9 @@ import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
 import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
 import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
+import lombok.Getter;
+import lombok.Setter;
+
 import java.math.BigDecimal;
 import java.util.Date;
 
@@ -82,8 +86,18 @@ public class WorkOrderQueryResult extends BaseDTO{
     private String factoryCode;
     private Long templateRoutingSeqIdUsed;
     private String warehouse;
-    
-    
+
+    @Getter
+    @Setter
+    private long planNumber;
+    @Getter
+    @Setter
+    private long planRevision;
+    @Getter
+    @Setter
+    private String alternate;
+
+
     //GItemMaster
     private String proprietary;
     private String countryCode;
@@ -532,6 +546,6 @@ public class WorkOrderQueryResult extends BaseDTO{
     public void setPriority(String priority) {
         this.priority = priority;
     }
-    
+
     
 }

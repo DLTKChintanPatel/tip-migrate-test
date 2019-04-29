@@ -1,4 +1,4 @@
-// LINT_TAG A311807D740D801E27395CB52747A83143BB6935F0EF32C839873AC37914D672
+// LINT_TAG D982F8533709CDD7856092C8AA5EDFC5DB5238895BB68AE34E97ECEEA8B91640
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.util.ConnectionStats;
@@ -1075,6 +1075,9 @@ public class WorkOrderDAO extends BaseDAO {
         sb.append("G_ITEM_MASTER.PART_DESC, \n ");
         sb.append("SFE_PRIORITY.PRIORITY, \n ");
         sb.append("G_WORK_ORDERS.G_WORK_ORDERS_PK \n ");
+        sb.append("G_WORK_ORDERS.PLAN_NUMBER \n ");
+        sb.append("G_WORK_ORDERS.PLAN_REVISION \n ");
+        sb.append("G_WORK_ORDERS.ALTERNATE \n ");
         sb.append("FROM G_WORK_ORDERS \n ");
         sb.append("LEFT JOIN G_ITEM_MASTER ON (G_WORK_ORDERS.PART_NUMBER = G_ITEM_MASTER.PART_NUMBER) \n ");
         sb.append("      AND G_ITEM_MASTER.BUSINESS_UNIT IN ( :businessUnitList ) \n ");
@@ -1238,6 +1241,10 @@ public class WorkOrderDAO extends BaseDAO {
             record.setPartDesc((String) element[52]);
             record.setPriority((String) element[53]);
             record.setGWorkOrdersPk((element[54] != null) ? ((BigDecimal) element[54]).longValue() : 0);
+            record.setPlanNumber(Long.parseLong((String)element[55]));
+            record.setPlanRevision(Long.parseLong((String)element[56]));
+            record.setAlternate((String)element[57]);
+
             response.add(record);
 
         }
