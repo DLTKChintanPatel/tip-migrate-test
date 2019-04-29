@@ -237,8 +237,9 @@ class ShopFloorExecutionController extends ComponentController {
             }
         });
 */
-        this.notificationService = notificationService;
-        if (this.notificationService) {
+       
+        if (notificationService) {
+            this.notificationService = notificationService;
             this.notificationService.subscribe(this.userData.businessUnit, this);
         }
     }
@@ -246,8 +247,7 @@ class ShopFloorExecutionController extends ComponentController {
     onNotificationArrived(data) {
         if (this.woIsActive) {
             if (this.domain.selectedWorkOrderData.workOrder == data.workOrder
-                && this.domain.selectedWorkOrderData.businessUnit == data.businessUnit
-                && this.userData.loginId != data.loginId) {
+                && this.domain.selectedWorkOrderData.businessUnit == data.businessUnit) {
 
                 let message = this.vari[0].WO_STEPS_CHANGED_NOTIFICATION_MESSAGE;
 
