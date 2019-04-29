@@ -155,6 +155,12 @@ class ShopFloorExecutionService {
             },
             {
                 alignment: 'center',
+                dataField: 'businessUnit',
+                caption: lang.BUSINESS_UNIT,
+                visible:false,
+            },
+            {
+                alignment: 'center',
                 dataField: 'preventIfPriorInComplete',
                 caption: lang.PREVENT_PROCESSING_IF_PRIOR_OPERATIONS_ARE_INCOMPLETE,
                 allowEditing: false,
