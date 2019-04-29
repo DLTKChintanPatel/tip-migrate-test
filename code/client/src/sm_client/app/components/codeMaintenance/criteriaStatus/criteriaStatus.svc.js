@@ -1,4 +1,4 @@
-// LINT_TAG 762BAE7203A4D923D5C4995C4CD62C12D41B6D078223FA14827F42C9F816BFA6
+// LINT_TAG 52AFECA4FF63B4D6900C94625427B049C90D4B378E4B9FECAD34502E0645E63A
 'use strict';
 
 class CriteriaStatusService {
@@ -115,6 +115,10 @@ class CriteriaStatusService {
 
     updateSaveCriteriaStatus(params) {
         return this.dataService.updateSaveCriteriaStatus(params).then(result => result.data);
+    }
+
+    deleteOrReactivateCriteriaStatus(params) {
+        return this.dataService.deleteOrReactivateCriteriaStatus(params).then(result => result.data);
     }
     
     static factory ( dataService ) {

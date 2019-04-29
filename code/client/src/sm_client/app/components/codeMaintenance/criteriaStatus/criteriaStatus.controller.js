@@ -1,4 +1,4 @@
-// LINT_TAG 5A7605DA2D17191B7A738759DF1CC624C1EC064D4F2C267F7D28074EA11E2AFE
+// LINT_TAG 14576FFEBD6CDA290C96DB92D03C83D47269B5745186DE6CB43812F3D2D369A8
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -100,13 +100,14 @@ class CriteriaStatusController extends ComponentController {
     deleteOrReactivateSelectedRecord(rStatus) {
         let params = {
             criteriaStatus: {
-                ...this.domain.currentSelectedRecord,
-                rstatus: rStatus
+                ...this.domain.currentSelectedRecord
             },
-            isNew: false
+            businessUnit: this.domain.currentSelectedRecord.businessUnit
         };
 
-        this.criteriaStatusService.deleteOrReactivateCriteriaStatusRecord(params).then(data => {
+        delete params.criteriaStatus.dateModified;
+
+        this.criteriaStatusService.deleteOrReactivateCriteriaStatus(params).then(data => {
             if (data.message) {
                 let warningMessage = data.message;
                 this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);

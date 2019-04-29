@@ -1,4 +1,4 @@
-// LINT_TAG 8FE4F91161BC37C80A0D64DDE8462476668C6509D3C49B10363EC7B63A810522
+// LINT_TAG F2C57E89D464CAF6E5E7ED49090EF8BD462D7002912E5BD9A340065536ABD992
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -4569,6 +4569,10 @@ class DataService {
 
     updateSaveCriteriaStatus(params) {
         return this.doPut('cm/updateSaveCriteriaStatus', params);
+    }
+
+    deleteOrReactivateCriteriaStatus(params) {
+        return this.doPut('cm/deleteOrReactivateCriteriaStatus', params);
     }
 
     getCriteriaStatusHist(params) {
