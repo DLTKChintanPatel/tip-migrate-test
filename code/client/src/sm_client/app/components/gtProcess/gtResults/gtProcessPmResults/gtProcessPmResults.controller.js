@@ -1,4 +1,4 @@
-// LINT_TAG 7C78B30ABC70B48D622EB15C8EC3B70C9AF277799AE232811ABEA1D294106609
+// LINT_TAG 9A1AFAEDAC7AE2432E346A10D0464FE28334A19FE35C9B69444BFC5AF4ED4164
 'use strict';
 import $log from 'hlog';
 import GtResultController from '../gtResults.controller'
@@ -555,7 +555,7 @@ class GtProcessPmResultsController extends GtResultController {
         {
             "id": "dateModifiedString",
             "elementType": "input",
-            "displayLabelID": "DATE_MODIFIED",
+            "displayLabelID": "DATE_REVISED",
             "isVisible": true,
             "isReadOnly": true,
             "dataSourceName": "currentPrevMaintRec",
@@ -1133,7 +1133,7 @@ class GtProcessPmResultsController extends GtResultController {
             gtCalStdUsedPk: 0,
             gtsn: this.domain.gtSelectRow.gtsn,
             toolNum: record ? record.toolNum : "",
-            businessUnit: record ? record.businessUnit : "",
+            businessUnit: record ? record.businessUnit : this.userData.businessUnit,
             dateUsed: null,
             autoLoad: 'F',
             appliesToInspection: 'F',
