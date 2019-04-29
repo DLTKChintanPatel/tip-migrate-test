@@ -1,4 +1,4 @@
-// LINT_TAG A0A1817004A3805CF5F9C84BC60175B0A5C7AC2F43B40825E083B9F3285B6124
+// LINT_TAG EA12C12B92BC8607353F0102B73F622F2E3FB92803834668948A0F0A49BB1466
 'use strict';
 import IndustrialSecurityClassificationController from '../industrialSecurityClassification.controller'
 
@@ -36,7 +36,7 @@ class IndustrialSecurityClassificationFormViewController extends IndustrialSecur
                 self.saveData(self.record);
             }else{
                 self.warningMessage = self.vari[0].ENTER_INDUSTRIAL_SEC_CODE;
-                this.warningMessOkClickAction = () => {
+                self.warningMessOkClickAction = () => {
                     setTimeout(() => { $('#industrialSecClass').focus(); }, 500);
                 }
                 angular.element('#warningMessIndustrialSecurityClassificationFormView').modal('show');

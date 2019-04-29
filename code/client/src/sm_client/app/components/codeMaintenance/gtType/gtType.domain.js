@@ -1,4 +1,4 @@
-// LINT_TAG 6485C5EDE1575B45DE801F6BF7A260CB0680B8F8A8EA49ED5C1697122824CC69
+// LINT_TAG F7B924CCEBE0CCC81501E6A2CA1713D149F8ECF438C6FDB0695F70741964C4C9
 'use strict';
 import $log from 'hlog';
 import Enums from '../../common/enums';
@@ -34,6 +34,7 @@ class gtTypeDomain{
             "typeDesc": "",
             "typeOrder": null,
             "typeAdmin": null,
+            "maintScreen": 0,
             "typePrePopup": 0,
             "typeDisPopup": 0,
             "typePurchPopup": 0,

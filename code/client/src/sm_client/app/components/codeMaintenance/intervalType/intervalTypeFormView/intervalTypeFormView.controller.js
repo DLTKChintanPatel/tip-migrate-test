@@ -1,4 +1,4 @@
-// LINT_TAG 6ABDB8136902AB6E224A050F0A0E9F2654452270F8FC6D48C6AA94EAA923C82B
+// LINT_TAG 1E5E2887A84FF0F3315D049AC337C31A1928E23ED38F1A51CB876F905DBA49C3
 'use strict';
 import IntervalTypeController from '../intervalType.controller'
 
@@ -40,7 +40,7 @@ class IntervalTypeFormViewController extends IntervalTypeController {
                 self.saveData(self.record);
             }else{
                 self.warningMessage = self.vari[0].ENTER_INT_TYPE;
-                this.warningMessOkClickAction = () => {
+                self.warningMessOkClickAction = () => {
                     setTimeout(() => { $('#intervalType').focus(); }, 500);
                 }
                 angular.element('#warningMessIntervalTypeFormView').modal('show');

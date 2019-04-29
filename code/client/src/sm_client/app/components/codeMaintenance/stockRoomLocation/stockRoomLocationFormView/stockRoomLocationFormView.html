@@ -12,7 +12,7 @@
             <div class="col-md-6 col-sm-12">
                 <div class="equal-margin has-feedback form-group">
                     <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DESCRIPTION}}">{{vm.vari[0].DESCRIPTION}}</label>
-                    <input type="text" maxlength="20" class="form-control" ng-model="vm.record.locationDesc" ng-change="vm.domain.recordIsEdited()" id="locationDesc">
+                    <input type="text" maxlength="20" class="form-control" ng-model="vm.record.locationDesc" ng-change="vm.domain.recordIsEdited()" id="locationDesc" ng-disabled="vm.domain.viewOnly">
                 </div>
             </div>
         </div>
@@ -32,7 +32,7 @@
             <div class="row no-gutters col-sm-12 col-md-12">
                 <div class="col-xs-2 col-sm-3 col-lg-2 col-md-2">
                     <select class="form-control" ng-model="vm.record.stockRoom" ng-options="option.stockRoom as option.stockRoom for option in vm.gtStockRoomList"
-                    ng-change="vm.stockTypeModified(vm.record.stockRoom)" ng-disabled="vm.domain.screenIsViewOnly"></select>
+                    ng-change="vm.stockTypeModified(vm.record.stockRoom)" ng-disabled="vm.domain.viewOnly"></select>
                 </div>
                 <div class="col-xs-7 col-sm-6 col-lg-4 col-md-4">
                     <input type="text" class="form-control" ng-model="vm.queryData.typeDesc" readonly />
@@ -54,7 +54,7 @@
             <div class="row no-gutters col-sm-12 col-md-12">
                 <div class="col-xs-2 col-sm-3 col-lg-2 col-md-2">
                     <select class="form-control" ng-model="vm.record.gtype" ng-options="option.stockRoom as option.stockRoom for option in vm.gtStockRoomList"
-                        ng-change="vm.NcTypeModified(vm.queryData.gtype)" ng-disabled="vm.domain.screenIsViewOnly"></select>
+                        ng-change="vm.NcTypeModified(vm.queryData.gtype)" ng-disabled="vm.domain.viewOnly"></select>
                 </div>
                 <div class="col-xs-7 col-sm-6 col-lg-4 col-md-4">
                     <input type="text" class="form-control" ng-model="vm.queryData.typeDesc" readonly />
@@ -70,7 +70,7 @@
                                 <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].PRIMARY_CONTACT}}">{{vm.vari[0].PRIMARY_CONTACT}}</label>
                     
                                 <input type="text" class="form-control" list="partNumberMRUList" ng-model="vm.record.primaryGtLocationContact"
-                                    capitalize="true"><span ng-click="vm.openLoginIdFindForm('primary')" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px"
+                                    capitalize="true" ng-disabled="vm.domain.viewOnly"><span ng-click="vm.openLoginIdFindForm('primary')" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px"
                                     class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                     
                                 <datalist id="partNumberMRUList">
@@ -83,7 +83,7 @@
                                 <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].SECONDARY_CONTACT}}">{{vm.vari[0].SECONDARY_CONTACT}}</label>
                     
                                 <input type="text" class="form-control" list="partNumberMRUList" ng-model="vm.record.secondaryGtLocationContact"
-                                    capitalize="true" id="secondaryGtLocationContact"><span ng-click="vm.openLoginIdFindForm('second')" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px"
+                                    capitalize="true" id="secondaryGtLocationContact" ng-disabled="vm.domain.viewOnly"><span ng-click="vm.openLoginIdFindForm('second')" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px"
                                     class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                     
                                 <datalist id="partNumberMRUList">
@@ -97,7 +97,7 @@
                                 <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].ALTERNATE_CONTACT}}">{{vm.vari[0].ALTERNATE_CONTACT}}</label>
                     
                                 <input type="text" class="form-control" list="partNumberMRUList" ng-model="vm.record.alternateGtLocationContact"
-                                    capitalize="true" id="alternateGtLocationContact"><span ng-click="vm.openLoginIdFindForm('alternate')" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px"
+                                    capitalize="true" ng-disabled="vm.domain.viewOnly" id="alternateGtLocationContact"><span ng-click="vm.openLoginIdFindForm('alternate')" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px"
                                     class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                     
                                 <datalist id="partNumberMRUList">

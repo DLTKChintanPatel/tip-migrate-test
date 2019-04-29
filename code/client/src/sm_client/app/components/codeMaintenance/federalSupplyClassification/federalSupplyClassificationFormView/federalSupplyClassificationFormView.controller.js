@@ -1,4 +1,4 @@
-// LINT_TAG 9F151C10DCFA3009C83E87F76EA98C80474E884A6B14522B844EEA05B6AE5807
+// LINT_TAG 8D8484CB1EAC94D774A3701A11FFB2AFB3A84772CDF3990B9CD858941E810594
 'use strict';
 import FederalSupplyClassificationController from '../federalSupplyClassification.controller'
 
@@ -35,8 +35,8 @@ class FederalSupplyClassificationFormViewController extends FederalSupplyClassif
             if(self.record.fedSupplyClass && self.record.fedSupplyClass != ""){
                 self.saveData(self.record);
             }else{
-                self.warningMessage = self.vari[0].FEDERAL_SUPPLY_CLASSIFICATION;
-                this.warningMessOkClickAction = () => {
+                self.warningMessage = self.vari[0].ENTER_FEDERAL_SUPPLY_CLASSIFICATION;
+                self.warningMessOkClickAction = () => {
                     setTimeout(() => { $('#fedSupplyClass').focus(); }, 500);
                 }
                 angular.element('#warningMessFederalSupplyClassificationFormView').modal('show');

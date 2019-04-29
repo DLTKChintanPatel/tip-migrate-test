@@ -253,12 +253,12 @@
                         <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].SCRN_LAYOUT_PREF}}">{{vm.vari[0].SCRN_LAYOUT_PREF}}</legend>
                         <div class="col-xs-2 col-sm-2 col-md-2 col-lg-2">
                             <label class="radio-inline">
-                                    <input type="radio" name="optradio" ng-attr-title="{{vm.vari[0].SCREEN_LAYOUT_PREFERANCE}} checked">{{vm.vari[0].DEFAULT}}
+                                    <input type="radio" value="0" ng-model="vm.domain.gtType.maintScreen" id="maintScreen0" ng-change="vm.domain.setRecordEdited()">{{vm.vari[0].DEFAULT}}
                             </label>
                         </div>
                         <div class="col-xs-6 col-sm-6 col-md-6 col-lg-6">
                             <label class="radio-inline">
-                                    <input type="radio" name="optradio">{{vm.vari[0].GOVT_PROPERTY_CTRL}}
+                                    <input type="radio" value="5" ng-model="vm.domain.gtType.maintScreen" id="maintScreen5" ng-change="vm.domain.setRecordEdited()">{{vm.vari[0].GOVT_PROPERTY_CTRL}}
                             </label>
                         </div>
                             <!-- <div class="col-xs-6 col-sm-6 col-md-6 col-lg-6">
