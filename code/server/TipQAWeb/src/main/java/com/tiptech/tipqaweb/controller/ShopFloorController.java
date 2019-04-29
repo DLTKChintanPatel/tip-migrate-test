@@ -1,4 +1,4 @@
-// LINT_TAG 1DA7D6EF948AB7FE263CF16EDA0876764BE309504C98841A8DE873B3BF417A44
+// LINT_TAG CF6ED4247C60FE2974AD44F94D64D48B96D06A2CCEC70919AF13C060ED0D14FF
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -70,7 +70,7 @@ import com.tiptech.tipqaservices.dto.GetWorkOrderOperationStepsForMassUpdateResp
 import com.tiptech.tipqaservices.dto.MassUpdateRoutingWorkOrderRequestDTO;
 import com.tiptech.tipqaservices.dto.MassUpdateWorkInstructionRouteCodeRequestDTO;
 import com.tiptech.tipqaservices.dto.MassUpdateWorkInstructionWorkOrderRequestDTO;
-import lombok.NoArgsConstructor;
+import com.tiptech.tipqaservices.dto.WorkOrderUpdateNotificationDTO;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -81,9 +81,6 @@ import org.springframework.web.bind.annotation.ResponseBody;
 import org.springframework.web.bind.annotation.RestController;
 import com.tiptech.tipqaservices.service.UserInfo;
 import com.tiptech.tipqaweb.service.PushNotificationService;
-import lombok.AllArgsConstructor;
-import lombok.Getter;
-import lombok.Setter;
 
 /**
  *
@@ -294,11 +291,6 @@ public class ShopFloorController {
         BaseDTO response = null;
         try {
             shopFloorService.startWorkOrderOperation(req);
-            final String businessUnit = req.getBusinessUnit();
-            WorkOrderUpdate payload = new WorkOrderUpdate();
-            payload.setWorkOrderInfo(req);
-            payload.setAuthorInfo(userInfo);
-            pushNotificationService.publish(businessUnit, payload);
         } catch (Exception e) {
             response = new BaseDTO();
             logger.error(e.getMessage(), e);
@@ -784,9 +776,12 @@ public class ShopFloorController {
                 String step = req.getSpecificInstruction().getStepOrder().toString();
                 for (GWorkOrders r : req.getWorkOrderList()) {
                     final String businessUnit = r.getBusinessUnit();
-                    WorkOrderUpdate payload = new WorkOrderUpdate();
+                    WorkOrderUpdateNotificationDTO payload = 
+                            new WorkOrderUpdateNotificationDTO();
                     payload.setWorkOrderInfo(r);
+                    payload.setForWOInst(true);
                     payload.setAuthorInfo(userInfo);
+                    payload.setOperationStep(step);
                     pushNotificationService.publish(businessUnit, payload);
                 }
             }
@@ -815,50 +810,4 @@ public class ShopFloorController {
         return response;
     }
 
-}
-
-@Getter
-@Setter
-@AllArgsConstructor
-@NoArgsConstructor
-class WorkOrderUpdate {
-
-    private String workOrder;
-    private long routingRev;
-    private String businessUnit;
-    private String loginId;
-    private String firstName;
-    private String lastName;
-    private String operationStep;
-    private boolean isForWOInst;
-
-    void setWorkOrderInfo(GWorkOrders workOrder) {
-        setWorkOrder(workOrder.getWorkOrder());
-        setRoutingRev(workOrder.getRouteRev());
-        setBusinessUnit(workOrder.getBusinessUnit());
-    }
-
-    void setWorkOrderInfo(UpdateWorkOrderOperationStepsRequestDTO workOrder) {
-        setWorkOrder(workOrder.getWorkOrder());
-        setRoutingRev(workOrder.getRouteRev());
-        setBusinessUnit(workOrder.getBusinessUnit());
-    }
-
-    void setAuthorInfo(UserInfo userInfo) {
-        setLoginId(userInfo.getLoginId());
-        setFirstName(userInfo.getFirstName());
-        setLastName(userInfo.getLastName());
-    }
-
-
-    public void setWorkOrderInfo(GWorkOrders workOrder, boolean isForWOInst) {
-        setWorkOrder(workOrder.getWorkOrder());
-        setRoutingRev(workOrder.getRouteRev());
-        setBusinessUnit(workOrder.getBusinessUnit());
-        setIsForWOInst(isForWOInst);
-    }
-
-    private void setIsForWOInst(boolean forWOInst) {
-        this.isForWOInst = forWOInst;
-    }
 }
