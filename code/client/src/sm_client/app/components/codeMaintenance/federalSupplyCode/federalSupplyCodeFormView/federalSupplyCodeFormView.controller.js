@@ -1,4 +1,4 @@
-// LINT_TAG A76223237072D81EAD4B411EB596BB3C8E7DB08CEF610D1F5769B7A451EE1AFF
+// LINT_TAG 92691A574BB3C9ACFF181FDEEA8877321013F34A7312A8CE1DF6582AC097C570
 'use strict';
 import FederalSupplyCodeController from '../federalSupplyCode.controller'
 
@@ -35,8 +35,8 @@ class FederalSupplyCodeFormViewController extends FederalSupplyCodeController {
             if(self.record.fedSupplyCode && self.record.fedSupplyCode != ""){
                 self.saveData(self.record);
             }else{
-                self.warningMessage = self.vari[0].ENTER_FACTORY_CODE;
-                this.warningMessOkClickAction = () => {
+                self.warningMessage = self.vari[0].ENTER_FEDERAL_SUPPLY_CODE;
+                self.warningMessOkClickAction = () => {
                     setTimeout(() => { $('#fedSupplyCode').focus(); }, 500);
                 }
                 angular.element('#warningMessFederalSupplyCodeFormView').modal('show');

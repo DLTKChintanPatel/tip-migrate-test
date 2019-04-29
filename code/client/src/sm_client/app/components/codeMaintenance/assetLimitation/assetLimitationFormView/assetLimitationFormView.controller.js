@@ -1,4 +1,4 @@
-// LINT_TAG DA873EDB231F8FA46DD107AB91676B9190E58F5D9DC27FBB90959AAF2D8B731F
+// LINT_TAG 8D6DAE7CFA1F54BC1573CDCF0AB1F321E336EA3907200134E3923BA282E41177
 'use strict';
 import AssetLimitationController from '../assetLimitation.controller'
 
@@ -35,8 +35,8 @@ class AssetLimitationFormViewController extends AssetLimitationController {
             if(self.record.toolLimitationCode && self.record.toolLimitationCode != ""){
                 self.saveData(self.record);
             }else{
-                self.warningMessage = self.vari[0].ENTER_CATEGORY_CODE;
-                this.warningMessOkClickAction = () => {
+                self.warningMessage = self.vari[0].ENTER_ASSET_LIMITATION_CODE;
+                self.warningMessOkClickAction = () => {
                     setTimeout(() => { $('#toolLimitationCode').focus(); }, 500);
                 }
                 angular.element('#warningMessAssetLimitationFormView').modal('show');
