@@ -1,5 +1,5 @@
 'use strict';
-// LINT_TAG EF1018ED12780729BAB24275FD936D54742AA3C91FD04691B544F2EFDDDA59DF
+// LINT_TAG 4ED111C83F138AFC90907BEE254B5209E284F020255D91F498913D21A3FDFF20
 'use strict';
 import $log from 'hlog';
 import GridController from './../../../grid/grid.controller';
@@ -102,9 +102,15 @@ class MdManufacturingPlanListController extends MdManufacturingPlanController {
         };
 
         gridConfig.onRowClick = ( e ) => {
-            self.domain.currentSelectedRecordOriginalData = e.data;
-            self.domain.currentSelectedRecord = angular.copy(self.domain.currentSelectedRecordOriginalData);
-            self.domain.currentRecordIndex = self.domain.manufacturingPlanListGridDataResult.indexOf(e.data);
+            if (gridDoubleClick(e)) {
+                //this.clearDomainFlags();
+                this.$state.go('app.masterdata.mdmanufacturingplan.mdmanufacturingplanformview');
+            } else {
+                self.domain.currentSelectedRecordOriginalData = e.data;
+                self.domain.currentSelectedRecord = angular.copy(self.domain.currentSelectedRecordOriginalData);
+                self.domain.currentRecordIndex = self.domain.manufacturingPlanListGridDataResult.indexOf(e.data);
+            }
+
         };
 
         gridConfig.stateStoring = initGridStateStoring(self, self.gridListContainer, self.gridListGenericName);
