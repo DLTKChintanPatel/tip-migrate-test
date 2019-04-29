@@ -1,4 +1,4 @@
-// LINT_TAG 217642BEA996BE2A9D274E4255C5118CCB2B4FA292AC0D749A1A158646C2DBE
+// LINT_TAG 71505BCF90D727443117E9CEAAB7E5124CB9A2BEB2D323C87539E5EAD41D0B53
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GOperation;
@@ -99,6 +99,27 @@ public class OperationDAO extends BaseDAO {
             }
             gOp.setReqSfeWitness(ext != null ? ext.getReqSfeWitness() : "N" );
         }
+        return gOp;
+    }
+    
+    public GOperation getGOperationByPlanNumber(Session session, String operationCode, Long planNumber, Long planRevision, String businessUnit){
+        if(session == null){
+            session = sessionFactory.getCurrentSession();
+        }
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnit));
+        conditions.add(new QueryCondition(ConditionType.EQ, "operationCode", operationCode));
+        if(planNumber == null) {
+            conditions.add(new QueryCondition(ConditionType.NULL, "planNumber", planNumber));
+        } else {
+            conditions.add(new QueryCondition(ConditionType.EQ, "planNumber", planNumber));
+        }
+        if(planRevision == null) {
+            conditions.add(new QueryCondition(ConditionType.NULL, "planRevision", planRevision));
+        } else {
+            conditions.add(new QueryCondition(ConditionType.EQ, "planRevision", planRevision));
+        }
+        GOperation gOp = querySingle(GOperation.class, conditions, session);
         return gOp;
     }
     
@@ -336,9 +357,13 @@ public class OperationDAO extends BaseDAO {
         for(GOperation gOp : operations){
             for(GOperationExt ext : extensions){
                 if(ext.getOperationCode().equals(gOp.getOperationCode())
-                   && ext.getBusinessUnit().equals(gOp.getBusinessUnit())){
+                   && ext.getBusinessUnit().equals(gOp.getBusinessUnit())
+                   && ext.getPlanNumber().equals(gOp.getPlanNumber())
+                   && ext.getPlanRevision().equals(gOp.getPlanRevision())){
                    //set extension parameters
                    gOp.setReqSfeWitness(ext.getReqSfeWitness());
+                   gOp.setPlanApprovalStatus(ext.getPlanApprovalStatus());
+                   gOp.setCommonOperation(ext.getCommonOperation());
                    break;
                 }
             }
@@ -347,6 +372,30 @@ public class OperationDAO extends BaseDAO {
                 gOp.setReqSfeWitness("N");
             }
         }
+        
+        if(request.getPlanNumber() != null){
+            operations = operations.stream()
+                .filter(item -> {
+                    if(item.getPlanNumber() == null){
+                        return false;
+                    } else {
+                        return item.getPlanNumber().equals(request.getPlanNumber());
+                    }
+                })
+                .collect(Collectors.toList());
+        }
+        if(request.getCommonOperation() != null){
+            operations = operations.stream()
+                .filter(item -> {
+                    if(item.getCommonOperation() == null){
+                        return false;
+                    } else {
+                        return item.getCommonOperation().equals(request.getCommonOperation());
+                    }
+                })
+                .collect(Collectors.toList());
+        }
+        
         List<Long> operationPkList = operations.stream().map(GOperation::getGOperationPk).collect(Collectors.toList());
         List<GUiCustomRecords> customRecords = new ArrayList<>();
         if(!operationPkList.isEmpty()){
@@ -570,8 +619,9 @@ public class OperationDAO extends BaseDAO {
         try { 
             GOperationHist gOperationHist = new GOperationHist();
             BeanUtils.copyProperties(operationRecord, gOperationHist);
+            GOperationExt extensionProperties = new GOperationExt();
             
-            GOperationExt extensionProperties = new GOperationExt(operationRecord.getOperationCode(), operationRecord.getBusinessUnit(), operationRecord.getRevision(), operationRecord.getReqSfeWitness());
+            BeanUtils.copyProperties(operationRecord, extensionProperties);
             
             tx = session.beginTransaction(); 
             tx.setTimeout(1000); 
@@ -581,6 +631,14 @@ public class OperationDAO extends BaseDAO {
             else{
                 session.update(operationRecord);
             }
+            
+            GOperation newGOperation = getGOperationByPlanNumber(session,
+                    operationRecord.getOperationCode(),
+                    operationRecord.getPlanNumber(),
+                    operationRecord.getPlanRevision(),
+                    operationRecord.getBusinessUnit());
+            
+            extensionProperties.setGOperationPk(newGOperation.getGOperationPk());
             session.saveOrUpdate(extensionProperties);//changed to saveOrUpdate to handle sql exception where operation is not updating in revision
             session.save(gOperationHist);
             tx.commit(); 

@@ -1,8 +1,9 @@
-// LINT_TAG 4C800056C2714686ECC4B40DA2DB601F27D8C17361C7419C63D7C77905E59466
+// LINT_TAG 1D8A178092652A61650E327F7EA6B0F580497A5974A071619098873C460911B
 //Matthew P. Menze, Saturn Systems - 2016
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.CriteriaDAO;
+import com.tiptech.tipqadatamodel.dao.ManufacturingPlanDAO;
 import com.tiptech.tipqadatamodel.dao.OperationDAO;
 import com.tiptech.tipqadatamodel.domain.GOperation;
 import com.tiptech.tipqadatamodel.domain.GOperationHist;
@@ -11,6 +12,7 @@ import com.tiptech.tipqadatamodel.domain.GOperationToSnDefect;
 import com.tiptech.tipqadatamodel.domain.IpOperationToCrit;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import com.tiptech.tipqadatamodel.dto.CopyOperationCodeRequestDTO;
+import com.tiptech.tipqadatamodel.dto.ManufacturingPlanDTO;
 import com.tiptech.tipqadatamodel.dto.OperationCodeQueryRequestDTO;
 import com.tiptech.tipqadatamodel.dto.OperationCodeQueryResponseDTO;
 import com.tiptech.tipqadatamodel.dto.OperationCodeRequestDTO;
@@ -64,6 +66,9 @@ public class OperationCodeService {
     @Autowired
     private CustomDataCaptureService customDataCaptureService;
     
+    @Autowired
+    private ManufacturingPlanDAO manufacturingPlanDAO;
+    
     public OperationCodeResponseDTO getOperationCode(String operationCode, String businessUnit){
         List<String> businessUnits = businessUnitService.getBusinessUnitList(businessUnit);
         
@@ -112,42 +117,60 @@ public class OperationCodeService {
         if(!isNull(request)){
             List<String> businessUnits = businessUnitService.getBusinessUnitList(request.getOperationRecord().getBusinessUnit());
             if(request.isIsOperationCodeDetailUpdated()){
-                if(!isNull(request.getOperationRecord().getGOperationPk()) && request.getOperationRecord().getGOperationPk() != 0){
-                    OperationCodeQueryRequestDTO requestForOpeartionCodeExistInDb =  new OperationCodeQueryRequestDTO();
-                    requestForOpeartionCodeExistInDb.setOperationCode(request.getOperationRecord().getOperationCode());
-                    GOperation fetchedOperationRecord = operationDAO.getOperationCodeQueryResult(requestForOpeartionCodeExistInDb, businessUnits).getOperationCodeList().get(0);
-                    String[] excludedProperties = {"isAttachmentGrpTemplateRevised","attachmentGrpTemplate","dateModified"};
-                    boolean canSave =  false; 
-                    canSave = (PropertyHelper.isModified(fetchedOperationRecord, request.getOperationRecord(), false, excludedProperties) 
-                            || ("T".equalsIgnoreCase(request.getOperationRecord().getIsAttachmentGrpTemplateRevised())));
-                    if(canSave){
-                        request.getOperationRecord().setRevision(request.getOperationRecord().getRevision() + 1);
-                        request.getOperationRecord().setDateModified(dateUtils.getCurrentDBDate());
-                        request.getOperationRecord().setWhoModified(userInfo.getLoginId());
-                        operationDAO.saveOrUpdateOperationCode(request.getOperationRecord(), false);
-                        response.setOperationRecord(request.getOperationRecord());
+                ManufacturingPlanDTO existingManufacturingPlanDto = new ManufacturingPlanDTO();
+                if(!isNull(request.getOperationRecord().getPlanNumber())){
+                    existingManufacturingPlanDto = manufacturingPlanDAO.getLatestManufacturingPlan(request.getOperationRecord().getPlanNumber(), request.getOperationRecord().getBusinessUnit(), businessUnits);
+                }
+                if(isNull(existingManufacturingPlanDto)){
+                    response.setMessage("INVALID_PLAN_NUMBER");
+                }else {
+                    GOperation fetchedOperationRecord = operationDAO.getOperation(request.getOperationRecord().getOperationCode(), 
+                                request.getOperationRecord().getPlanNumber(), 
+                                request.getOperationRecord().getPlanRevision(), 
+                                businessUnits);
+                    if(!isNull(request.getOperationRecord().getGOperationPk()) && request.getOperationRecord().getGOperationPk() != 0 ){
+                        OperationCodeQueryRequestDTO requestForOpeartionCodeExistInDb =  new OperationCodeQueryRequestDTO();
+                        requestForOpeartionCodeExistInDb.setOperationCode(request.getOperationRecord().getOperationCode());
+                        
+                        String[] excludedProperties = {"isAttachmentGrpTemplateRevised","attachmentGrpTemplate","dateModified"};
+                        boolean canSave =  false; 
+                        canSave = (PropertyHelper.isModified(fetchedOperationRecord, request.getOperationRecord(), false, excludedProperties) 
+                                || ("T".equalsIgnoreCase(request.getOperationRecord().getIsAttachmentGrpTemplateRevised())));
+                        if(canSave){
+                            request.getOperationRecord().setRevision(request.getOperationRecord().getRevision() + 1);
+                            request.getOperationRecord().setDateModified(dateUtils.getCurrentDBDate());
+                            request.getOperationRecord().setWhoModified(userInfo.getLoginId());
+                            request.getOperationRecord().setPlanNumber(request.getOperationRecord().getPlanNumber());
+                            if(isNull(request.getOperationRecord().getPlanRevision())){
+                                request.getOperationRecord().setPlanRevision(existingManufacturingPlanDto.getPlanRevision());
+                            }
+                            operationDAO.saveOrUpdateOperationCode(request.getOperationRecord(), false);
+                            response.setOperationRecord(request.getOperationRecord());
+                        }
+                        else{
+                            response.setMessage("NO_DATA_CHANGES");
+                        }
                     }
                     else{
-                        response.setMessage("NO_DATA_CHANGES");
+                        //refactored check for existing operation code to doesOperationCodeExist
+                        boolean operationCodeExist = !isNull(fetchedOperationRecord);
+                        if(!operationCodeExist){
+                            request.getOperationRecord().setRevision(request.getOperationRecord().getRevision() + 1);
+                            request.getOperationRecord().setDateModified(dateUtils.getCurrentDBDate());
+                            request.getOperationRecord().setWhoModified(userInfo.getLoginId());
+                            request.getOperationRecord().setPlanNumber(request.getOperationRecord().getPlanNumber());
+                            if(isNull(request.getOperationRecord().getPlanRevision())){
+                                request.getOperationRecord().setPlanRevision(existingManufacturingPlanDto.getPlanRevision());
+                            }
+                            operationDAO.saveOrUpdateOperationCode(request.getOperationRecord(), true);
+                            response.setOperationRecord(request.getOperationRecord());
+                        }
+                        else{
+                            response.setMessage("DUPLICATE_OPERATION_CODE");
+                        }
                     }
                 }
-                else{
-                    //refactored check for existing operation code to doesOperationCodeExist
-                    boolean operationCodeExist = doesOperationCodeExist(request.getOperationRecord().getOperationCode(), businessUnits);
-                    if(!operationCodeExist){
-                        request.getOperationRecord().setRevision(request.getOperationRecord().getRevision() + 1);
-                        request.getOperationRecord().setDateModified(dateUtils.getCurrentDBDate());
-                        request.getOperationRecord().setWhoModified(userInfo.getLoginId());
-                        operationDAO.saveOrUpdateOperationCode(request.getOperationRecord(), true);
-                        response.setOperationRecord(request.getOperationRecord());
-                    }
-                    else{
-                        response.setMessage("DUPLICATE_OPERATION_CODE");
-                    }
-
-                    
-                }
-            }
+            }   
             if(request.isIsOpCodeToSkillLevelRelUpdated() && !isNull(request.getOpeartionCodeToSkillLevelList())){
                 saveOpCodeToSkillLevelRel(request, businessUnits);
                 OperationSkillRelationListResponseDTO skillRelationList = null;
@@ -299,16 +322,14 @@ public class OperationCodeService {
         SaveOperationCodeResponseDTO response = new SaveOperationCodeResponseDTO();
         List<String> businessUnitList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
         
-        OperationCodeQueryRequestDTO existingOperationRecordRequest = new OperationCodeQueryRequestDTO();
-        existingOperationRecordRequest.setOperationCode(request.getNewOperationCode());
-        OperationCodeQueryResponseDTO existingOpCodeRecordList = operationDAO.getOperationCodeQueryResult(existingOperationRecordRequest, businessUnitList);
-        if(!isNull(existingOpCodeRecordList.getOperationCodeList()) && !existingOpCodeRecordList.getOperationCodeList().isEmpty()){
+        GOperation existingOpCodeRecord = operationDAO.getOperation(request.getNewOperationCode(), null, null, businessUnitList); //According to requirement WR-2019-PLAN-MISC-0003.13 New Plan Number is Read Only with a default of blank 
+        if(!isNull(existingOpCodeRecord)){
             response.setMessage("DUPLICATE_OPERATION_CODE");
         }
         else{
             OperationCodeQueryRequestDTO oldOperationRecordRequest = new OperationCodeQueryRequestDTO();
             oldOperationRecordRequest.setOperationCode(request.getOldOperationCode());
-            GOperation oldOperationRecord = operationDAO.getOperationCodeQueryResult(oldOperationRecordRequest, businessUnitList).getOperationCodeList().get(0);
+            GOperation oldOperationRecord = operationDAO.getOperation(request.getOldOperationCode(), request.getOldPlanNumber(), request.getOldPlanRevision(), businessUnitList);
             GOperation newOperationRecord = new GOperation();
             BeanUtils.copyProperties(oldOperationRecord, newOperationRecord);
             newOperationRecord.setGOperationPk(0);
@@ -322,6 +343,8 @@ public class OperationCodeService {
             newOperationRecord.setBusinessUnit(userInfo.getBusinessUnit());
             newOperationRecord.setRStatus("A");
             newOperationRecord.setRevision(1);
+            newOperationRecord.setPlanNumber(null);
+            newOperationRecord.setPlanRevision(null);
             operationDAO.saveOrUpdateOperationCode(newOperationRecord, true);
 
             SaveOperationCodeDataRequestDTO operationRelationDataRequest = new SaveOperationCodeDataRequestDTO();
@@ -360,7 +383,7 @@ public class OperationCodeService {
             customDataCaptureService.copyElementsToNewRecord(customElementsForOldOperation.getElements(), newOperationRecord.getGOperationPk(), newOperationRecord.getRevision(), customElementsForOldOperation.getCustomRecordDetail().getModuleName(), userInfo.getLoginId(), customElementsForOldOperation.getCustomRecordDetail().getEnableCustomDataCapture());
             response.setOperationRecord(newOperationRecord);
         }
-     
+        
         return response;
     }
     public OperationCodeToCommonCriteriaResponseDTO getOperationCodeToCommonCriteria(OperationToCommonCriteriaRequestDTO request){

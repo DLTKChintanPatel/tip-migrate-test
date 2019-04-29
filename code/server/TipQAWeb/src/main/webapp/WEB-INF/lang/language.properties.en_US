@@ -9756,3 +9756,6 @@ FIND_ROUTING = Find Routing
 COPY_PLAN = Copy Plan
 REMOVE_ROUTING = Remove Routing
 DUPLICATE_MANUFACTURING_PLAN = A duplicate Manufacturing Plan record exists matching the header values
+INVALID_PLAN_NUMBER = Invalid Plan Number
+OLD_PLAN_NUMBER = Old Plan Number
+NEW_PLAN_NUMBER = New Plan Number

@@ -1,4 +1,4 @@
-// LINT_TAG 6CFE3EABD39B3AEF6C88CC033BBCECB5658401F6FF501993244E4A5E9086A1AB
+// LINT_TAG CA7DF0281CA8520A9800025A2492A85F5E81A8962C832E3AB398531A1BFD651A
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -42,6 +42,8 @@ public class OperationCodeQueryRequestDTO {
     private String customDataCaptureEnabled;
     private String segmentType;
     private String segmentName;
+    private Long planNumber;
+    private String commonOperation;
     //list of operations
     private List<String> opCodeList = new ArrayList<>();
     private String filterOpcodeFindForm;
@@ -274,5 +276,21 @@ public class OperationCodeQueryRequestDTO {
     public void setFilterOpcodeFindForm(String filterOpcodeFindForm) {
         this.filterOpcodeFindForm = filterOpcodeFindForm;
     }
- 
+
+    public Long getPlanNumber() {
+        return planNumber;
+    }
+
+    public void setPlanNumber(Long planNumber) {
+        this.planNumber = planNumber;
+    }
+
+    public String getCommonOperation() {
+        return commonOperation;
+    }
+
+    public void setCommonOperation(String commonOperation) {
+        this.commonOperation = commonOperation;
+    }
+    
 }
