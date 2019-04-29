@@ -1,4 +1,4 @@
-// LINT_TAG 538563F62FD9B8D106D89DEEC431C383CBC4A9200E913EBF238DB6182FF1B32E
+// LINT_TAG CCE1EC597DF3DF80F9F6BBD83141A9934CA12B59261339BF85CB5E22D1BA420C
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
@@ -280,6 +280,14 @@ public class GOperationStatus extends DomainBase {
 
     public void setRevision(long revision) {
         this.revision = revision;
+    }
+    
+    public String getRStatus() {
+        return this.rStatus;
+    }
+    
+    public void setRStatus(String rStatus) {
+        this.rStatus = rStatus;
     }
 
     @Override

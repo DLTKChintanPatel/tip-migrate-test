@@ -1,4 +1,4 @@
-// LINT_TAG C01BED45106EDFBC3D89E5C2CC574A480170505CB2885E05D8814353F8995F46
+// LINT_TAG 87D5471489010F474B5DA9F2B8FA8386524616B5FCE193B6BADC238299E46CB1
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -225,6 +225,7 @@ import com.tiptech.tipqadatamodel.dto.ClassCodeListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.ClassCodeUpdateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.ClassCodeUpdateResponseDTO;
 import com.tiptech.tipqadatamodel.dto.ClauseCodeDeleteOrReactivateRequestDTO;
+import com.tiptech.tipqadatamodel.dto.CriteriaStatusDeleteOrReactivateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.ClauseCodeListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.ClauseCodeListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.CloneDataRequestDTO;
@@ -1358,6 +1359,7 @@ public class CommonCodeMaintService {
     public BaseDTO deleteOrReactivateClauseCode(ClauseCodeDeleteOrReactivateRequestDTO request) {
         return gClauseCodeDAO.deleteOrReactivateClauseCode(request);
     }
+   
 
     public ActionCodeListResponseDTO listActionCodes(ActionCodeListRequestDTO req) {
         ActionCodeListResponseDTO response = new ActionCodeListResponseDTO();
@@ -4461,7 +4463,7 @@ public class CommonCodeMaintService {
             if(request.isIsNew()) {
                 request.getCriteriaStatus().setRevision(1L);
             } else {
-                request.getCriteriaStatus().setRevision(request.getCriteriaStatus().getRevision() + 1L);
+                request.getCriteriaStatus().setRevision(operationStatus.getRevision() + 1L);
                 GOperationStatusHist statusHist = new GOperationStatusHist();
                 PropertyHelper.copyProperties(operationStatus, statusHist);
                 gOperationStatusDAO.saveOrUpdate(statusHist);
@@ -4478,6 +4480,11 @@ public class CommonCodeMaintService {
         List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit());
         response.setCriteriaStatusHist(gOperationStatusDAO.getCriteriaStatusHist(req.getStatusCode(), businessUnits));
         return response;
+    }
+    
+    public BaseDTO deleteOrReactivateCriteriaStatus(CriteriaStatusDeleteOrReactivateRequestDTO request) {
+        List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
+        return gOperationStatusDAO.deleteOrReactivateCriteriaStatus(request, businessUnits);
     }
 
     public ClassCodeListResponseDTO getClassCodeList(ClassCodeListRequestDTO request) throws Exception {
