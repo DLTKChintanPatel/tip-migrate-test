@@ -136,6 +136,14 @@
                         <input type="text" class="form-control" readonly ng-model="vm.domain.currentSelectedOperationRecord.operationDesc">
                     </div>
                 </div>
+                <div class="row margin-btn-rows">
+                    <div class="col-md-offset-1 col-sm-3">
+                        <label>{{ vm.vari[0].OLD_PLAN_NUMBER }}</label>
+                    </div>
+                    <div class="col-sm-7">
+                        <input type="number" class="form-control" readonly ng-model="vm.domain.currentSelectedOperationRecord.planNumber">
+                    </div>
+                </div>
                 <div class="margin-btn-rows">
                     <label>{{ vm.vari[0].COPY_TO }}</label>
                 </div>
@@ -144,7 +152,7 @@
                         <label>{{ vm.vari[0].NEW_OPERATION }}</label>
                     </div>
                     <div class="col-sm-7">
-                        <input type="text" class="form-control uppercase"   ng-model="vm.newOperationCode" capitalize="true">
+                        <input type="text" class="form-control uppercase" readonly ng-model="vm.newOperationCode" capitalize="true">
                     </div>
                 </div>
                 <div class="row margin-btn-rows">
@@ -153,6 +161,14 @@
                     </div>
                     <div class="col-sm-7">
                         <input type="text" class="form-control"  ng-model="vm.newOperationCodeDesc">
+                    </div>
+                </div>
+                <div class="row margin-btn-rows">
+                    <div class="col-md-offset-1 col-sm-3">
+                        <label>{{ vm.vari[0].NEW_PLAN_NUMBER }}</label>
+                    </div>
+                    <div class="col-sm-7">
+                        <input type="number" class="form-control" ng-model="vm.newPlanNumber">
                     </div>
                 </div>
             </div>

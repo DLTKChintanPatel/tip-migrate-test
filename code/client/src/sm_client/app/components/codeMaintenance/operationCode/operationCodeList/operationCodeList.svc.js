@@ -1,3 +1,4 @@
+// LINT_TAG 96B880FCCC5044473783DAB7E09BD0F26C687524586B4ADF162A5F75C552829A
 'use strict';
 import $log from 'hlog';
 
@@ -228,7 +229,22 @@ class OperationCodeListService
                     let cellvalue = (data.reqSfeWitness ? data.reqSfeWitness : 'N');
                     return cellvalue;
                 },
-            }
+            },
+            {            
+                alignment: 'center',
+                dataField: 'planNumber',
+                caption: lang.PLAN_NUMBER
+            },
+            {            
+                alignment: 'center',
+                dataField: 'commonOperation',
+                caption: lang.COMMON_OPERATION,
+                dataType: 'boolean',
+                calculateCellValue: function (data) {
+                    let cellvalue = (data.commonOperation == 'T' || data.commonOperation == true)? true: false;
+                    return cellvalue;
+                },
+            },
         ];
         return columns;
     }

@@ -1,4 +1,4 @@
-// LINT_TAG C29D716C2BCFA50A307BEF5A9325FE2CC0CB59C48E275F1CCBD05771A05AA219
+// LINT_TAG B15C49E4FB4BD558DF7F67AD5E35798874FB93738FF661224F0F5B0CBC1E989
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -175,7 +175,10 @@ class OperationCodeController extends ComponentController{
                 businessUnit: this.domain.currentSelectedOperationRecord.businessUnit,
                 oldOperationCode: this.domain.currentSelectedOperationRecord.operationCode,
                 newOperationCode: this.newOperationCode? this.newOperationCode.toUpperCase(): "",
-                newOperationCodeDesc: this.newOperationCodeDesc
+                newOperationCodeDesc: this.newOperationCodeDesc,
+                newPlanNumber: this.newPlanNumber,
+                oldPlanNumber: this.domain.currentSelectedOperationRecord.planNumber,
+                oldPlanRevision: this.domain.currentSelectedOperationRecord.planRevision
             }
             this.dataService.copyOperationCode(params).then(data =>{
                 if(data.data.message == "DUPLICATE_OPERATION_CODE"){

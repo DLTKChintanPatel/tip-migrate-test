@@ -84,6 +84,13 @@
                 <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].SEGMENT_NAME}}">{{vm.vari[0].SEGMENT_NAME}}</label>
                 <input type="text" class="form-control" ng-model="vm.segmentName">
             </div>
+            <div class="equal-margin">
+                <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].PLAN_NUMBER}}">{{vm.vari[0].PLAN_NUMBER}}</label>
+                <input type="number" class="form-control" ng-model="vm.planNumber">
+            </div>
+            <div>
+                <div id="commonOperationChkBox" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.commonOperation" ></div><label>{{vm.vari[0].COMMON_OPERATION}}</label>
+            </div>
         </div>
         <div class="col-md-4 col-sm-4">
             <div class="pull-right">

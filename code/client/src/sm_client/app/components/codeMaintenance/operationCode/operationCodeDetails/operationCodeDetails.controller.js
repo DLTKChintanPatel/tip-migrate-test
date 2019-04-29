@@ -1,4 +1,4 @@
-// LINT_TAG 8964FB1AA83EFC1C9CA0C70DCFFDE12417F1A82C031AFE06067ADF0BB3837CD7
+// LINT_TAG B862AF27C47E4D01BD155C577ADA81095544D405FE97AC11F1C5024E195F80B8
 'use strict';
 import $log from 'hlog';
 import OperationCodeController from '../operationCode.controller';
@@ -133,6 +133,8 @@ class OperationCodeDetailsController extends OperationCodeController {
         this.operationRecord.isAttachmentGrpTemplateRevised = "F";
         this.operationRecord.useForFaiProcessing = "T";
         this.operationRecord.reqSfeWitness = "N";
+        this.operationRecord.planApprovalStatus = "APPROVED";
+        this.operationRecord.commonOperation = false;
 
         this.dateModified = "";
 
@@ -243,6 +245,7 @@ class OperationCodeDetailsController extends OperationCodeController {
                 angular.element( "#operationCodeDetailsWarningModal" ).modal( "show" );
             } else {
                 if ( this.isDataModified ) {
+                    this.operationRecord.commonOperation = this.operationRecord.commonOperation == false ? "F" : "T";
                     this.operationRecord.reqSfeWitness = this.operationRecord.reqSfeWitness ? this.operationRecord.reqSfeWitness : "N";
                     this.operationRecord.operationCode = this.operationRecord.operationCode.toUpperCase();
                     let params = {

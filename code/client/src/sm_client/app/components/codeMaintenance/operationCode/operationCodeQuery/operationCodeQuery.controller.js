@@ -1,4 +1,4 @@
-// LINT_TAG BD4245DC4B840BB641CBA775ECEF54B577E74A49A1934EF8D3EFE129731D8D5E
+// LINT_TAG D11E1635604A98F65547836E07E17138D6491B63B280BF6DF9316BD02482C0FB
 'use strict';
 import $log from 'hlog';
 import OperationCodeController from '../operationCode.controller';
@@ -87,7 +87,9 @@ class OperationCodeQueryController extends OperationCodeController {
             opControlOsp: this.opControlOsp == true ? 'T' : (this.opControlOsp == false ? 'F' : this.opControlOsp),
             reworkStep: this.reworkStep == true ? 'T' : (this.reworkStep == false ? 'F' : this.reworkStep),
             useForFaiProcessing: this.useForFaiProcessing == true ? 'T' : (this.useForFaiProcessing == false ? 'F' : this.useForFaiProcessing),
-            reqSfeWitness: this.reqSfeWitness
+            reqSfeWitness: this.reqSfeWitness,
+            planNumber: this.planNumber,
+            commonOperation: this.commonOperation === true ? 'T' : (this.commonOperation === false ? 'F' : this.commonOperation)
         };
         this.operationCodeQueryService.getOperationCodeQueryResult(params).then(data =>{
             if(data.message){
