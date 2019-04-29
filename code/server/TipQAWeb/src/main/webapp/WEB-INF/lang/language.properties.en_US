@@ -9838,3 +9838,4 @@ CONCATENATED_ID = Concatenated ID
 CHANGE_BU_TO_DELETE = Please change to this records business unit to delete it.
 ACTIVATE_OUTBOUND_WO_COMP = Create Outbound Work Order Completion Records 
 AUDIT_TYPE_LIST = Audit Type List
+STATUS_CODE_FROM_GTMASTER = Status Code From GT Master
