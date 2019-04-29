@@ -27,8 +27,10 @@
                     <div class="col-sm-12 input-group add-on has-feedback">
                         <input type="text" class="form-control" ng-model="vm.record.lastEscLoginid" maxlength="8"
                             ng-change="vm.valueChanged()" ng-disabled="vm.fieldReadOnly()">
-                        <span class="form-control-feedback" style="pointer-events: auto;cursor:pointer;" ng-click="vm.drilldownEscalationId()"><i
-                                class="glyphicon glyphicon-info-sign"></i></span>
+                        <span class="form-control-feedback" style="pointer-events: auto;cursor:pointer;left: calc(100% - 76px)" ng-click="vm.drilldownEscalationId()">
+                            <i class="glyphicon glyphicon-info-sign"></i></span>
+                        <span class="form-control-feedback" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" ng-click="vm.findEscalationId()">
+                            <i class="fa fa-ellipsis-v"></i></span>
                     </div>
                 </div>
             </div>
@@ -55,3 +57,5 @@
 </div>
 
 <tipinfodrilldownform lang='vm.vari[0]' pagescope='vm'></tipinfodrilldownform>
+<tipreassigneefindform lang="vm.vari[0]" pagescope="vm"></tipreassigneefindform>
+
