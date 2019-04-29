@@ -1,4 +1,4 @@
-// LINT_TAG 2DBF974D9D8D18B131FF4327FFF6C0BD4772D9EA9CFF3E69BDE5F66FDB48FBA9
+// LINT_TAG CA435DF96C6D1BB466D3F70462D05C0E2B0029BCA54BAA9E53BE3CB5D21CE132
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -775,12 +775,13 @@ public class ShopFloorController {
         try {
             if (req != null && req.validate()) {
                 response = shopFloorService.massUpdateWorkInstructionForWorkOrder(req);
-
+                String step = req.getSpecificInstruction().getStepOrder().toString();
                 for (GWorkOrders r : req.getWorkOrderList()) {
                     final String businessUnit = r.getBusinessUnit();
                     WorkOrderUpdate payload = new WorkOrderUpdate();
                     payload.setWorkOrderInfo(r, true);
                     payload.setAuthorInfo(userInfo);
+                    payload.setOperationStep(step);
                     pushNotificationService.publish(businessUnit, payload);
                 }
             }

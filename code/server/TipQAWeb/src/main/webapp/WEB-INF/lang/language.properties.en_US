@@ -9706,5 +9706,5 @@ ROOM_TEMP_EXPIRATION_DATE = Room Temp. Expiration Date
 PRE_RELEASE_NUM = Pre Release #
 REJECT = Reject
 MATERIAL_EXPIRATION_DATE = Material Expiration Date
-WO_INSTRUCTION_CHANGED_NOTIFICATION_MESSAGE = The Operation Step (%step%) Instructions of this work order (%wo%) have changed. Changed by Login-ID:%loginid%\nFirst Name:%fname%\n Last Name:%lname%
-WO_STEPS_CHANGED_NOTIFICATION_MESSAGE = Work Order Operation Steps for the current Work Order (%wo%) have been updated.  Updated by Login-ID:%loginid%\nFirst Name:%fname%\n Last Name:%lname%  
+WO_INSTRUCTION_CHANGED_NOTIFICATION_MESSAGE = The Work Instruction for Operation Step (%step%) of this Work Order (%wo%) have been changed.\nChanged by:\nLogin-ID:%loginid%\nFirst Name:%fname%\nLast Name:%lname%
+WO_STEPS_CHANGED_NOTIFICATION_MESSAGE = Work Order Operation Steps for this current Work Order (%wo%) have been updated.\nUpdated by\nLogin-ID:%loginid%\nFirst Name:%fname%\nLast Name:%lname%  
