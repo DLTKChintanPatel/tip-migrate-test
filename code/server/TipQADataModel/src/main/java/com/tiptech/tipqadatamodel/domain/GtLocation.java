@@ -1,4 +1,4 @@
-// LINT_TAG 9A3AC963A485D745BAE9751BE27B4BD1BCD7141913710AAEF40C111DE260A71C
+// LINT_TAG EFDBD0D176658A9013683E054A60A1A9D04ED1CA2DAEE30084BE2A6862442562
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
@@ -33,7 +33,7 @@ public class GtLocation  extends DomainBase {
         this.businessUnit = businessUnit;
         this.RStatus = RStatus;
     }
-    public GtLocation(long gtLocationPk, String location, String locationDesc, String stockRoom, String gtype, String businessUnit, String RStatus) {
+    public GtLocation(long gtLocationPk, String location, String locationDesc, String stockRoom, String gtype, String businessUnit, String RStatus, String primaryGtLocationContact, String secondaryGtLocationContact, String alternateGtLocationContact) {
        this.gtLocationPk = gtLocationPk;
        this.location = location;
        this.locationDesc = locationDesc;
@@ -41,6 +41,9 @@ public class GtLocation  extends DomainBase {
        this.gtype = gtype;
        this.businessUnit = businessUnit;
        this.RStatus = RStatus;
+       this.primaryGtLocationContact = primaryGtLocationContact;
+       this.secondaryGtLocationContact = secondaryGtLocationContact;
+       this.alternateGtLocationContact = alternateGtLocationContact;
     }
    
     public long getGtLocationPk() {
