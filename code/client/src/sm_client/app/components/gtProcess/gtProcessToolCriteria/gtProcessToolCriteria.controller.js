@@ -1,4 +1,4 @@
-// LINT_TAG F3971C8FF5D773C8A7D2260818B33AFB294D52311B9EACE43C3D7B79B6DDC3A3
+// LINT_TAG 4FC9924D7537A770A88C6D5AF820F9ECD277B3ED50186119040BDDE7EAF0156A
 'use strict';
 import $log from 'hlog';
 import moment from 'moment';
@@ -7,6 +7,7 @@ import GridController from '../../grid/grid.controller';
 import { getGridInstance, getToolBarConfig, initGridStateStoring } from '../../grid/grid.controller';
 import { openMemoTextFindForm } from '../../common/memoTextFindForm/memoTextFindForm.controller';
 import { openCommonCriteriaFindForm } from '../../common/commonCriteriaFindForm/commonCriteriaFindForm.controller';
+import { openAssetNumberFindForm } from '../../common/assetNumberFindForm/assetNumberFindForm.controller';
 
 class GtProcessToolCriteriaController extends GtProcessController {
     constructor ( gtProcessToolCriteriaService, dataService, $state, gtprocessdomain, $stateParams, $q, $scope, $location, $timeout, messageDialogBoxService) {
@@ -396,7 +397,7 @@ class GtProcessToolCriteriaController extends GtProcessController {
         angular.element( "#memoTextQuery" ).modal( "hide" );
 
         if ( this.gtToolCriteriaGridData[this.selectedRowIndex].resultText ) {
-            this.gtToolCriteriaGridData[this.selectedRowIndex].resultText = data + this.gtToolCriteriaGridData[this.selectedRowIndex].resultText;
+            this.gtToolCriteriaGridData[this.selectedRowIndex].resultText = data + "\n" + this.gtToolCriteriaGridData[this.selectedRowIndex].resultText;
         } else {
             this.gtToolCriteriaGridData[this.selectedRowIndex].resultText = data;
         }
@@ -446,8 +447,8 @@ class GtProcessToolCriteriaController extends GtProcessController {
         // if the text in this.resultRemarks does not have a line break
         // at the end, put one there.
         let remarks = this.gtToolCriteriaGridData[this.selectedRowIndex].resultText;
-        if ( remarks && remarks.indexOf( '\n' ) < remarks.length - 1 ) {
-            remarks = remarks + '\n';
+        if ( remarks && remarks.indexOf( "\n" ) < remarks.length - 1 ) {
+            remarks = remarks + "\n";
             if ( pos != 0 ) {
                 pos++; // add 1 to the cursor position for the line break
             }
@@ -1135,6 +1136,45 @@ class GtProcessToolCriteriaController extends GtProcessController {
                 break;
         }
         return doLogout;
+    }
+
+    openAssetNumberFindFormModal() {
+
+        
+        angular.element('#assetNumberQuery').modal('show');
+        let gtData = {
+            gtype: this.userData.gtData.gtype,
+            stockRoom: this.userData.gtData.stockRoom,
+            calStandard: true,
+            readOnly: false
+        };
+        openAssetNumberFindForm(this, false, gtData, null);
+    }
+
+    assetNumberFindFormGridClickOK(dataList, multiSelect){
+        angular.element('#assetNumberQuery').modal('hide');
+        if(multiSelect && dataList && dataList.length > 0){
+            for(let i =0;i<dataList.length;i++){
+                let existingTools = this.criteriaToolUsageData ? this.criteriaToolUsageData.map(row => row.toolNum) : [];
+                if(existingTools.includes(dataList[i].toolNum)){
+                    this.warningMessage = this.vari[0].DUPLICATE_TOOL_NUMBER_EXIST;
+                    this.warningMessage = this.warningMessage.replace("%1%",dataList[i].toolNum);
+                    angular.element("#gToolCriteriatWarn").modal("show");
+                    break
+                }
+            }
+        } 
+        else if(!multiSelect && dataList){
+            let existingTools = this.criteriaToolUsageData ? this.criteriaToolUsageData.map(row => row.toolNum) : [];
+            if(existingTools.includes(dataList[0].toolNum)){
+                this.warningMessage = this.vari[0].DUPLICATE_TOOL_NUMBER_EXIST;
+                this.warningMessage = this.warningMessage.replace("%1%",dataList[0].toolNum);
+                angular.element("#gToolCriteriatWarn").modal("show");
+                return;
+            }
+            //this.gridKey.toolNum = dataList[0].toolNum;
+            this.toolNumEntry.toolNum = dataList[0].toolNum;
+        }
     }
 
 }

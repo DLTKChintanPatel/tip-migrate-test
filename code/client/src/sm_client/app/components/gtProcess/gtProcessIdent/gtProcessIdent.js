@@ -1,4 +1,4 @@
-// LINT_TAG 43B2CA788B3F67FBAB04D5B61614030D99DAB7935BD1FC363ADC2B4C1402A4D7
+// LINT_TAG AA30B87F4C4ADB4769227D233307FED9969164859D5E193964AED14569AA0BC9
 'use strict';
 import angular from 'angular';
 import 'angular-ui-router';
@@ -9,9 +9,10 @@ import * as dx from 'DevExpress';
 import Grid from '../../grid/grid';
 import gtProcessIdentComponent from './gtProcessIdent.component';
 import gtProcessIdentService from './gtProcessIdent.svc';
+import ZoomMemoForm from '../../common/zoomMemoForm/zoomMemoForm';  
 
 let gtProcessIdent = angular.module('gtprocessident', [
-	'ui.router','dx','ngSanitize','app.common', 'grid'
+	'ui.router','dx','ngSanitize','app.common', 'grid', ZoomMemoForm.name,
 ])
     .config(($stateProvider, $urlRouterProvider)=>{
         $urlRouterProvider.otherwise('/');

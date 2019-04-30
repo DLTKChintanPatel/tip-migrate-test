@@ -1,4 +1,4 @@
-// LINT_TAG BC699844B0F8920A8D806EE47A054B507374701BC35C017E5759CF080BF25981
+// LINT_TAG 885C94D2990E405865CA61908DE7DEA350B742AFF00E3E2D68BE7A1B7A14FC2C
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -381,7 +381,7 @@ class GtProcessController extends ComponentController {
             this.gtPreviewCritGridConfig = this.getGtPreviewCritGridConfig(this);
             this.getPreviewCrit();
         }else{
-            this.warningMessage = this.vari[0].ONLY_WAITING_INSP_PREVIEW_WARRING;
+            this.ipInspectMessage = this.vari[0].ONLY_WAITING_INSP_PREVIEW_WARRING;
             angular.element('#inspectionWarning').modal('show');
         }
     }

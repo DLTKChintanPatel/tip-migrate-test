@@ -1,9 +1,10 @@
-// LINT_TAG 8E67D8C50763AD98866E9BFC93F83A683E10F74600284FD486364DEA8B17B628
+// LINT_TAG DA145BBE95C472674867FDEF61A5778C78EDF263189BF291209BA96228136A5F
 'use strict';
 import $log from 'hlog';
 import GtProcessController from '../gtProcess.controller';
 import GridController from '../../grid/grid.controller';
 import { getGridInstance, getToolBarConfig, initGridStateStoring } from '../../grid/grid.controller';
+import { openZoomMemoForm } from '../../common/zoomMemoForm/zoomMemoForm.controller';
 
 class GtProcessIdentController extends GtProcessController {
     constructor ( gtProcessIdentService, dataService, $state, gtprocessdomain, $stateParams, $q, $scope, $location, $timeout) {
@@ -58,7 +59,7 @@ class GtProcessIdentController extends GtProcessController {
 
     initAttachmentBars () {
         this.commentAttachSettings = {
-            "isViewOnly":          false,
+            "isViewOnly":          true,
             "moduleType":          "GT",
             "canInsertAttachment": true,
             "maxAttachmentSize":   0,
@@ -394,6 +395,12 @@ class GtProcessIdentController extends GtProcessController {
                 "isValidationIconVisible": false
             }
         ];
+    }
+
+    openZoomMemoForm(element) {
+        this.zoomElement = element;
+        angular.element("#zoomMemo").modal("show")
+        openZoomMemoForm(this);
     }
 
     

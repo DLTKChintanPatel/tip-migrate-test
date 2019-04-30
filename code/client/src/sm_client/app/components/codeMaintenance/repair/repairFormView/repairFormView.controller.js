@@ -1,4 +1,4 @@
-// LINT_TAG 7F42A3AB3802346D386E38625B3153C4B87F96BF5B76F915A28406AE8EB13AA0
+// LINT_TAG 43ECE93043074DDBF9238BF84E880960C030F2594EF4301493EF23BCE45DF489
 'use strict';
 import RepairController from '../repair.controller'
 
@@ -36,8 +36,8 @@ class RepairFormViewController extends RepairController {
             if(self.record.repairCode && self.record.repairCode != ""){
                 self.saveData(self.record);
             }else{
-                self.warningMessage = self.vari[0].ENTER_FACTORY_CODE;
-                this.warningMessOkClickAction = () => {
+                self.warningMessage = self.vari[0].ENTER_REPAIR_CODE;
+                self.warningMessOkClickAction = () => {
                     setTimeout(() => { $('#repairCode').focus(); }, 500);
                 }
                 angular.element('#warningMessRepairFormView').modal('show');

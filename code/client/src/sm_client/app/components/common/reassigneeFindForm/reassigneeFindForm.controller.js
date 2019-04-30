@@ -1,4 +1,4 @@
-// LINT_TAG CD6E970A0257C87077E526EEA9843116F6D21EF4B8DB96DF85F17504FA7863E5
+// LINT_TAG CD6C1410AD57523CBD80F770E0063011D3E4DCD30DCD900A50931FBE83D0064E
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -560,7 +560,7 @@ class ReassigneeFindFormController {
                     parentScope.approvalGroupFindFormGridClickOK(this.newWhoResp);
                 } else if (fromModuleScreen == 'DM') {
                     parentScope.approvalGroupFindFormGridClickOK(this.newWhoResp);
-                } else if (fromModuleScreen == "MASS_DOC_REASSIGNMENT"){
+                } else if (fromModuleScreen == "MASS_DOC_REASSIGNMENT" || fromModuleScreen == "DM_ESC"){
                     let assignedToValue = "";
                     if(assigneeRowData){
                         if(this.searchBy == "person"){

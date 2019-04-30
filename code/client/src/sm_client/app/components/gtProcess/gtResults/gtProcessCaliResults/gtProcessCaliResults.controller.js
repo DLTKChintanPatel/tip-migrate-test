@@ -1,4 +1,4 @@
-// LINT_TAG 1BA9207F0E87351BC6870780D1CD55687D9F61ED58EE0F6BCE3535E9E19F3976
+// LINT_TAG 750A3E309956E6DE79F02967F74344627E6FD1F73DC0BA9E1F65DAB548002F23
 'use strict';
 import $log from 'hlog';
 import GtResultController from '../gtResults.controller'
@@ -533,7 +533,7 @@ class GtProcessCaliResultsController extends GtResultController {
             {
                 "id": "dateModifiedString",
                 "elementType": "input",
-                "displayLabelID": "DATE_MODIFIED",
+                "displayLabelID": "DATE_REVISED",
                 "isVisible": true,
                 "isReadOnly": true,
                 "dataSourceName": "currentCalibRec",
@@ -1106,7 +1106,7 @@ class GtProcessCaliResultsController extends GtResultController {
             gtCalStdUsedPk:0,
             gtsn : this.domain.gtSelectRow.gtsn,
             toolNum: record ? record.toolNum : "",
-            businessUnit: record ? record.businessUnit : "",
+            businessUnit: record ? record.businessUnit : this.userData.businessUnit,
             dateUsed: null,
             autoLoad: 'F',
             appliesToInspection: 'F',

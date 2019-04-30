@@ -1,4 +1,5 @@
 <div class="white-bk" style="padding:20px">
+    <fieldset ng-disabled="vm.domain.viewOnly">>
         <div class="row">
             <!-- Left col-->
             <div class="col-md-6">
@@ -161,8 +162,8 @@
                             <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].SUPPLIER}}">{{vm.vari[0].SUPPLIER}}</label>
                             <input type="text" class="form-control" ng-model="vm.record.toolNum" capitalize="true"
                                 id="toolNum">
-                            <input type="text" class="form-control" ng-model="vm.record.toolNum" capitalize="true"
-                                id="toolNum">
+                            <!-- <input type="text" class="form-control" ng-model="vm.record.toolNum" capitalize="true"
+                                id="toolNum"> -->
                         </div>
                     </div>
                     <div class="col-md-6">
@@ -261,8 +262,8 @@
                 </fieldset>
             </div>
         </div>
-    </div>
-    </div>
+    </fieldSet>
+</div>
     <div class="modal" id="warningMessAssetTransactionQuery" tabindex="-1" role="dialog" data-backdrop="static">
         <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
             <div class="modal-content">

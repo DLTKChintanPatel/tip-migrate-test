@@ -1,6 +1,8 @@
-// LINT_TAG BCF03C0787DE3BAC62F652236017DB8E4BB20689254A0698D68086369BC4E249
+// LINT_TAG 70B4E52625B8A26DCA0FB59BDD58111E36F788D2C8C689A3E22DDAB9007082B7
 'use strict';
+import $log from 'hlog';
 import dmEscalationController from '../dmEscalation.controller';
+import { openPersonApprovalGroupModal } from '../../../common/reassigneeFindForm/reassigneeFindForm.controller'
 
 class dmEscalationResultController extends dmEscalationController {
     constructor(dmEscalationResultService, dataService, $state, dmescalationdomain, $stateParams, $q, $scope, $location, $timeout, dmescalationservice, messageDialogBoxService) {
@@ -60,7 +62,17 @@ class dmEscalationResultController extends dmEscalationController {
     }
 
     drilldownEscalationId() {
+        $log.info("drilldownEscalationId");
         this.viewInfoDrilldown(this.domain.currentSelectedRecord.lastEscLoginid, this.vari[0].LAST_ESC_ID, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
+    }
+
+    findEscalationId() {
+        openPersonApprovalGroupModal(this, "DM_ESC", false, false);
+    }
+
+    approvalGroupFindFormGridClickOK(newApprover) {
+        this.record.lastEscLoginid = newApprover;
+        this.valueChanged();
     }
 }
 
