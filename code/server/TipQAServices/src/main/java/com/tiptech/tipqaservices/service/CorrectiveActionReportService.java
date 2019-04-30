@@ -188,7 +188,7 @@ public class CorrectiveActionReportService {
         parameters.put("initiatedBy", caRecord.getCaInspector());
 //        parameters.put("initiatedByName", "Niraj Patel");
         parameters.put("status", caRecord.getCaStatus());
-        parameters.put("businessUnit", "ORA");
+        parameters.put("businessUnit", caRecord.getBusinessUnit());
         parameters.put("caQty", caRecord.getCaLotQty());
 
         parameters.put("headerDataSource", headerDataSource);
