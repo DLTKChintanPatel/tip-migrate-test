@@ -46,7 +46,7 @@ public class TC003_04_LoginID extends ApplicationKeywords{
 		String password2 = retrieve("Password2");
 		String countryCode = retrieve("CountryCode");
 		String incorrectPassword = retrieve("IncorrectPassword");
-		clickOnSideTab("Access Control");
+/*		clickOnSideTab("Access Control");
 		clickOnAccessControlTab("Login ID");	
 		administration.clickOnTabs("Logins");
 
@@ -54,7 +54,7 @@ public class TC003_04_LoginID extends ApplicationKeywords{
 		testStepInfo("WR-V-35484-0004.18");
 		administration.verifyButtonisDisplayed("Modify Password");
 		waitTime(5);
-		accessControl.buttonIsDisabled("Modify Password");
+		accessControl.buttonIsDisabled("Modify Password");*/
 		
 		clickOnSideTab("Access Control");
 		clickOnAccessControlTab("Login ID");	
@@ -84,7 +84,7 @@ public class TC003_04_LoginID extends ApplicationKeywords{
 		administration.verifyInputFieldisDisplayed("Middle Initial");
 		administration.validateInputFieldContains("Middle Initial", middleInitial);
 		//WR-V-35484-0004.06
-		testStepInfo("WR-V-35484-0004.06");
+		/*	testStepInfo("WR-V-35484-0004.06");
 		administration.verifyInputFieldisDisplayed("Office Phone Number");
 		administration.validateInputFieldContains("Office Phone Number", officePhoneNumber);
 		//WR-V-35484-0004.07
@@ -142,7 +142,7 @@ public class TC003_04_LoginID extends ApplicationKeywords{
 		administration.enterDatainLoginsInputBox("First Name", "test");
 		administration.verifyHeaderButtoninEditMode("Save");
 		administration.verifyHeaderButtoninEditMode("Cancel");
-		clickOnConfigurationButton("Cancel", "pageContent");
+		clickOnConfigurationButton("Cancel", "pageContent");*/
 		
 		//TODO: WR-V-35484-0004.22
 		//WR-V-35484-0004.23 - Out of Scope: Requirement is only checking something visual.
