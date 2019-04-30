@@ -29,7 +29,7 @@ class gtTransactionOutByEmployeeController extends gtTransactionController {
             let params={
                 toolNum:this.domain.currentSelectedRecord.toolNum,
                 //businessUnit:this.userData.businessUnit
-                businessUnit:"ORA"
+                businessUnit: this.userData.businessUnit
             };
             this.getgtTransEmployeeData(params)
             .then(data=>{

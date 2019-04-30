@@ -449,8 +449,8 @@ class programToNotificationRelationFormViewController extends programToNotificat
                    // asmntOrder: 0,
                    loginid:data[i].loginId,
                    //businessUnit: this.userData.businessUnit,
-                   businessUnit: "ORA",
-                   origBusinessUnit:"PRD",
+                   businessUnit: this.userData.businessUnit,
+                   origBusinessUnit: data[i].businessUnit,
                    isNew:true
                     //deptNumber: this.domain.selectedProgram.deptNumber,
                     //notification: "T",

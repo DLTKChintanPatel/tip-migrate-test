@@ -34,7 +34,7 @@ class gtInTransactionInToCustomerController extends gtInTransactionController {
             let params={
                 toolNum:this.domain.TranactionIncurrentSelectedRecord.toolNum,
                 //businessUnit:this.userData.businessUnit
-                businessUnit:"ORA"
+                businessUnit: this.userData.businessUnit
             };
             this.getgtTransSupplierData(params)
             .then(data=>{

@@ -88,7 +88,7 @@ class AssetTransactionQueryController extends AssetTransactionController {
             //categoryDesc: this.domain.queryData.categoryDesc,
             //status: this.domain.active == true ? "A" : "I",
             //businessUnit: this.userData.businessUnit,
-            businessUnit: "ORA",
+            businessUnit: this.userData.businessUnit,
         };
         this.listAssetTransaction( params )
             .then( data => {

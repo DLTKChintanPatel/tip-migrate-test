@@ -26,7 +26,7 @@ class gtInTransactionTransferInController extends gtInTransactionController {
 
         this.routingListGridData = []
         let params={
-            businessUnit:"ORA"
+            businessUnit: this.userData.businessUnit
         };
         this.TransactionInListData(params)
         .then(data=>{

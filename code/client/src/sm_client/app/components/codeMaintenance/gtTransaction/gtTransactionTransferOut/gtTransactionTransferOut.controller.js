@@ -27,7 +27,7 @@ class gtTransactionTransferOutController extends gtTransactionController {
         this.routingListGridData = [];
 
         let params={
-            businessUnit: "ORA"
+            businessUnit: this.userData.businessUnit
         };
         this.listTransactionOut( params )
         .then( data => {

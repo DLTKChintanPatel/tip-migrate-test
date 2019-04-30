@@ -173,7 +173,7 @@ class DefaultCalibrationListController extends DefaultCalibrationController {
         let self = this;
         let params={
             critCode:"DFLT",
-            businessUnit:"ORA"
+            businessUnit: this.userData.businessUnit
         };
         this.defaultCalibrationDetailService.getDefaultCalibrationList(params).then(data=>{
             if(data.message)

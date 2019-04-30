@@ -47,7 +47,7 @@ class gtEscalationResultController extends gtEscalationController {
             let params={
                 // toolNum:this.domain.selectedEscalation.toolNum,
                  toolNum:"",
-                businessUnit:"ORA"
+                businessUnit: this.userData.businessUnit
             };
             this.dataService.getGtEscalationResultList2(params)
             .then(data => {
@@ -166,7 +166,7 @@ class gtEscalationResultController extends gtEscalationController {
         // this.domain.selectedEscalation.nextEscDate =  this.dateToFrmtDate(this.nextEscDate);
             let params = {
 
-                businessUnit: "ORA",
+                businessUnit: this.userData.businessUnit,
 certificateNum: this.record.certificateNum,
 commRefNum: this.record.commRefNum,
 completeDate: this.record.completeDate,
@@ -201,7 +201,7 @@ whoModified: this.record.whoModified,
                 
             // toolNum : "YOURS",
             // pmType : "LOVING",
-            // businessUnit : "ORA",
+            // businessUnit : this.userData.businessUnit,
             // commRefNum : null,
             // maintainedIntOrExt : null,
             // lastPmDate : null,

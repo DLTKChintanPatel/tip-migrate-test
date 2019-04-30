@@ -76,7 +76,7 @@ class gtEscalationQueryController extends gtEscalationController {
                 //businessUnit: this.userData.businessUnit,
                 //dmStatusList: this.queryData.dmStatusList,
                 //dmTypeList:[]
-                businessUnit: "ORA",
+                businessUnit: this.userData.businessUnit,
                 
             }
             // this.dataService.getGtEscalationResultList(params)

@@ -30,7 +30,7 @@ class AssetInventoryQueryController extends AssetInventoryController {
             //toolClassDesc: this.domain.queryData.toolClassDesc,
             //status: this.domain.active == true ? "A" : "I",
             //businessUnit: this.userData.businessUnit,
-            businessUnit: "ORA",
+            businessUnit: this.userData.businessUnit,
         };
         this.dataService.listAssetInventory( params )
             .then( data => {
