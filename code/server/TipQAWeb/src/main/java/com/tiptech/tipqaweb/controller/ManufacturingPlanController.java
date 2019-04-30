@@ -1,4 +1,4 @@
-// LINT_TAG DFF3E767716806A8217F595B132736E819A620918D2458EBA10A70F6B078B637
+// LINT_TAG B406990C5887CD5B4F8C4CCD172971D2BA36505C019439DBE2496F24D828C370
 package com.tiptech.tipqaweb.controller;
 
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
@@ -274,6 +274,22 @@ public class ManufacturingPlanController {
             }
         } catch (Exception e) {
             response = new RoutingUpdateResponseDTO();
+            response.setMessage(e.getMessage());
+            logger.error(e.getMessage(), e);
+        }
+        
+        return response;
+    }
+    
+    @RequestMapping(value = "gd/updateManufacturingPlan", method = RequestMethod.PUT)
+    public SaveUpdateManufacturingPlanResponseDTO updateManufacturingPlan(@RequestBody MfgPlanApplyRoutingStepsRequestDTO request){
+        SaveUpdateManufacturingPlanResponseDTO response = null;
+        try {
+            if(request != null && request.validate()) {
+                response = manufacturingPlanService.updateManufacturingPlan(request);
+            }
+        } catch (Exception e) {
+            response = new SaveUpdateManufacturingPlanResponseDTO();
             response.setMessage(e.getMessage());
             logger.error(e.getMessage(), e);
         }

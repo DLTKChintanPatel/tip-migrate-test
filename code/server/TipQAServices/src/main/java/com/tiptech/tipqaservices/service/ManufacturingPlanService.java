@@ -1,4 +1,4 @@
-// LINT_TAG B242F64D9BBCF51F82E1DD91405C53E7BF4B400596D0D5743666FB77ECD6C808
+// LINT_TAG 8C13B605BC357ABEF77EB689B7FEB87BFF823723DF5194B8FC5B19A6BFD35937
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
@@ -504,7 +504,7 @@ public class ManufacturingPlanService {
                         instruction.setSpecInstRev(1);
                         instruction.setPlanNumber(req.getPlanNumber());
                         instruction.setPlanRevision(req.getPlanRevision());
-                        instruction.setPlanApprovalStatus("APPROVED");
+                        instruction.setPlanApprovalStatus("NEW");
                         instruction.setWhoModified(userInfo.getLoginId());
                         instruction.setDateModified(dateUtils.getCurrentDBDate());
                         instructionList.add(instruction);
@@ -521,7 +521,7 @@ public class ManufacturingPlanService {
                     operationList.add(gOp);
                     captureList.add(customRecords);
                 } else {
-                    step.setGRouteOperationStepsPk(0);
+                    step.setGRouteOperationStepsPk(0); // not necessary
                     steps.add(step);
                 }
             }
@@ -605,9 +605,16 @@ public class ManufacturingPlanService {
             latestPlan.setDateModified(dateUtils.getCurrentDBDate());
             latestPlan.setWhoModified(userInfo.getLoginId());
             latestPlan.setgManufacturingPlanPk(0);
+            
+            GManufacturingPlanAudit audit = new GManufacturingPlanAudit();
             saveObjectList.add(latestPlan);
-            // TODO: Create Audit
+            BeanUtils.copyProperties(latestPlan, audit);
+            saveObjectList.add(audit);
+            
             GRouteCode routeCode = gRouteCodeDAO.getRouteCodeByManufacturingPlan(req.getPlanNumber(), req.getPlanRevision(), businessUnitList);
+            routeCode.setPlanNumber(latestPlan.getPlanNumber());
+            routeCode.setPlanRevision(latestPlan.getPlanRevision());
+            routeCode.setPlanApprovalStatus("NEW");
             req.setRouteCode(routeCode);
             req.setPlanRevision(latestPlan.getPlanRevision());
             copyPlanRouteSteps(req, saveObjectList, true);
