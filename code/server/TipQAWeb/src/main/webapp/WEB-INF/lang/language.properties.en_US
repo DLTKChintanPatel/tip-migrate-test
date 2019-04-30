@@ -9054,6 +9054,7 @@ CLIENT_ENABLED_MODULES = Client Enabled Modules
 TM_PERSONNEL_GROUP = - TM Personnel -
 INSTRUCTOR_GROUP = - Instructor -
 PLEASE_ENTER_A_KEYWORD_BEFORE_CONTINUING =  Please enter a Keyword before continuing
+ENTER_STOCK_ROOM_LOCATION = Please enter a Stock Room Location before continuing.
 INVALID_TASK_CODE = Please enter a valid Task Code before continuing.
 REPLACE = Replace
 APPEND = Append
