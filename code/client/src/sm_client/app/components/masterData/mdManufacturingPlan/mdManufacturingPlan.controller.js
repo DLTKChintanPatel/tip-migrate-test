@@ -1,4 +1,4 @@
-// LINT_TAG 5964CC9A616AEEFC89B2F5321883C6DB3B8F499E3545372B9089226DF3F72F88
+// LINT_TAG 84373F92FBEC8B9F386B15B5BCC536DFCA882F0A853068C8578E0EB892D14850
 'use strict';
 
 import GridController from '../../grid/grid.controller';
@@ -26,7 +26,8 @@ class MdManufacturingPlanController extends masterDataController {
 
     getMdSetup() {
         let params = {
-            moduleType: "MD"
+            moduleType: "MD",
+            businessUnit: this.userData.businessUnit
         };
         return this.dataService.getModuleSetupData(params)
             .then(result => result.data)
@@ -176,6 +177,45 @@ class MdManufacturingPlanController extends masterDataController {
 
     disabledPriorReleasedPlan() {
         return this.domain.currentSelectedRecord.planRevision < 2;
+    }
+
+    canUpdatePlan() {
+        // TODO: check for latest plan revision
+        return (!this.objectIsEmpty(this.domain.mdSetup)
+            && this.domain.mdSetup.alwEditMfgPlan == 'T'
+            && (!this.objectIsEmpty(this.domain.currentSelectedRecord))
+            && this.domain.currentSelectedRecord.planApprovalStatus == "APPROVED"
+        );
+    }
+
+    updatePlanClick() {
+        this.messageDialogBoxService.show(
+            this.getVariMessage("YOU_ARE_ABOUT_TO_INCREMENT_THE_PLAN_REVISION_AND_CHANGE_THE_PLAN_APPROVAL_STATUS_TO_NEW_DO_YOU_WISH_TO_CONTINUE"),
+            this.enums.MESSAGE_DIALOG_BOX.YESNO
+            ).then(res => {
+                if(res == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                    this.updatePlanRevision();
+                }
+            });
+    }
+
+    updatePlanRevision() {
+        let params = {
+            planNumber: this.domain.currentSelectedRecord.planNumber,
+            planRevision: this.domain.currentSelectedRecord.planRevision,
+            businessUnit: this.userData.businessUnit
+        };
+        this.dataService.updateManufacturingPlanForMfg(params)
+            .then(result => result.data)
+            .then(data => {
+                if(data.message) {
+                    this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
+                } else {
+                    this.domain.currentSelectedRecord = data.manufacturingPlan;
+                    this.domain.manufacturingPlanListGridData.push(this.domain.currentSelectedRecord);
+                    this.scope.$broadcast('MANUFACTURING_PLAN_RECORD_CHANGED');
+                }
+            });
     }
 }
 

@@ -1,4 +1,4 @@
-// LINT_TAG D87705953105BCA1D1FFA2C075F4BB1A588D6A450DDC4D1ADD1F6AF4DE56E804
+// LINT_TAG 6F2913D46A06AA0AF5B1CA71F192813DD5A1573FF70E9CEC9CB365188EDFC0BF
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -7248,6 +7248,10 @@ class DataService {
 
     copyPlanRouteStepsForMfg(params) {
         return this.doPut("gd/copyPlanRouteSteps", params);
+    }
+
+    updateManufacturingPlanForMfg(params) {
+        return this.doPut("gd/updateManufacturingPlan", params);
     }
 
     static factory($q, $http, restService) {
