@@ -1,4 +1,4 @@
-// LINT_TAG 54DDE4FE19C57FA2AC53224619C48FEA2FB625491290EF64804742A629C64F42
+// LINT_TAG 63C063242B5830C17ECC0283EE4C74C0C5EDDC89225A8FC5EBC84D628B78DE26
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.AcIdSecgrpRel;
@@ -20,6 +20,10 @@ import java.util.HashSet;
 import java.util.List;
 import static java.util.Objects.isNull;
 import java.util.Set;
+import javax.persistence.criteria.CriteriaBuilder;
+import javax.persistence.criteria.CriteriaQuery;
+import javax.persistence.criteria.Predicate;
+import javax.persistence.criteria.Root;
 import org.hibernate.Criteria;
 import org.hibernate.SQLQuery;
 import org.hibernate.Session;
@@ -153,11 +157,24 @@ public class BusinessUnitDAO extends BaseDAO {
     @Transactional
     public List<GBusinessUnit> getGBusinessUnitChildren(String parentUnit) {
         Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(GBusinessUnit.class);
-        cr.add(Restrictions.eq("parentBu", parentUnit));
-        cr.add(Restrictions.eq("RStatus", "A"));
-        List<GBusinessUnit> children = cr.list();
-        return children;
+        return getGBusinessUnitChildren(session, parentUnit);
+    }
+        
+    public List<GBusinessUnit> getGBusinessUnitChildren(Session session, String parentUnit) {
+        CriteriaBuilder builder = session.getCriteriaBuilder();
+        CriteriaQuery<GBusinessUnit> criteria = builder.createQuery(GBusinessUnit.class);
+        Root<GBusinessUnit> root = criteria.from(GBusinessUnit.class);
+
+        final List<Predicate> predicates = new ArrayList<>(2);
+
+        predicates.add(builder.equal(root.get("parentBu"), parentUnit));
+        predicates.add(builder.equal(root.get("RStatus"), "A"));
+        
+        criteria.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
+
+        List<GBusinessUnit> response = session.createQuery(criteria).getResultList();
+
+        return response;
     }
     
     @Transactional
