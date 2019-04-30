@@ -1,3 +1,4 @@
+// LINT_TAG 8DBBB0DBBCF89917C5135C1BA6355CEA5ABEBDC4376A91F508EA027DD130C91F
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -5,17 +6,27 @@
  */
 package com.tiptech.tipqaservices.service;
 
+import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
 import com.tiptech.tipqadatamodel.dao.FracasIdentifierDAO;
+import com.tiptech.tipqadatamodel.domain.GBusinessUnit;
 import com.tiptech.tipqadatamodel.domain.GFracasIdentifier;
 import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
+import com.tiptech.tipqaservices.dto.FracasIdentifierListRequestDTO;
 import com.tiptech.tipqaservices.dto.FracasIdentifierListResponseDTO;
+import com.tiptech.tipqaservices.dto.FracasIdentifierRequestDTO;
+import com.tiptech.tipqaservices.dto.FracasIdentifierResponseDTO;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.stream.Collectors;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
+import org.codehaus.plexus.util.StringUtils;
+import org.hibernate.Session;
+import org.hibernate.SessionFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Scope;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 /**
  *
@@ -27,28 +38,95 @@ public class FracasIdentifierService {
     final static Logger logger = LogManager.getLogger(FracasIdentifierService.class);
     
     @Autowired
-    private FracasIdentifierDAO fracasIdentifierDAO;
+    private BusinessUnitDAO businessUnitDao;
     
     @Autowired
     private BusinessUnitService businessUnitService;
     
-    public FracasIdentifierListResponseDTO getActiveorDeactiveFracasIdentifiersList(BaseRequestDTO req) {
+    @Autowired
+    private FracasIdentifierDAO fracasIdentifierDAO;
+    
+    @Autowired
+    private SessionFactory sessionFactory;
+    
+    
+    public FracasIdentifierListResponseDTO getFracasIdentifierList(FracasIdentifierListRequestDTO req) {
+        String rstatus = req.getrStatus();
+        if(StringUtils.isEmpty(rstatus)) {
+            rstatus = "A";
+        }
         FracasIdentifierListResponseDTO response = new FracasIdentifierListResponseDTO();
         List<String> businessUnits = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
-        List<GFracasIdentifier> fracasIdentifierList = fracasIdentifierDAO.getAcitveOrDeactiveFracasIdentifier(businessUnits, req.getrStatus());
-        List<String> fracasIdentfierList = getListOfFracasIdentifierInString(fracasIdentifierList);
+        List<GFracasIdentifier> fracasList = fracasIdentifierDAO.getAcitveOrDeactiveFracasIdentifier(businessUnits, rstatus);
+        response.setgFracasIdentifierList(fracasList);
+        return response;
+    }
+    
+    public FracasIdentifierListResponseDTO getActiveorDeactiveFracasIdentifiersList(BaseRequestDTO req) {
+        FracasIdentifierListResponseDTO response = new FracasIdentifierListResponseDTO();
+        String rstatus = req.getrStatus();
+        if(StringUtils.isEmpty(rstatus)) {
+            rstatus = "A";
+        }
+        List<String> businessUnits = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
+        List<GFracasIdentifier> gFracasList = fracasIdentifierDAO.getAcitveOrDeactiveFracasIdentifier(businessUnits, rstatus);
+        List<String> fracasIdentfierList = gFracasList.stream().map(s -> s.getFracasIdentifier()).collect(Collectors.toList());
         fracasIdentfierList.add("");
         response.setFracasIdentifierStringList(fracasIdentfierList);
         return response;
     }
     
-    private List<String> getListOfFracasIdentifierInString(List<GFracasIdentifier> gFracasIdentifier){
-        List<String> fracasIdentifierString = new ArrayList<>();
-        if(gFracasIdentifier != null && !gFracasIdentifier.isEmpty()){
-            for(GFracasIdentifier factoryCode: gFracasIdentifier){
-                fracasIdentifierString.add(factoryCode.getFracasIdentifier());
+    @Transactional
+    public FracasIdentifierResponseDTO saveFracasIdentifier(FracasIdentifierRequestDTO req) {
+        FracasIdentifierResponseDTO response = new FracasIdentifierResponseDTO();
+        
+        Session session = sessionFactory.getCurrentSession();
+        
+        GFracasIdentifier ident = null;
+        if(req.getgFracasIdentifierPk() == null || req.getgFracasIdentifierPk() == 0) {
+            // check if already exists
+            List<String> buList = new ArrayList<>();
+            GBusinessUnit gBusinessUnit = businessUnitDao.getGBusinessUnitWithSession(req.getBusinessUnit(), session);
+            if(StringUtils.isNotEmpty(gBusinessUnit.getParentBu())) {
+                String pbu = gBusinessUnit.getParentBu();
+               
+                if(pbu.equals(gBusinessUnit.getBusinessUnit())) {
+                    // master
+                    buList.add(pbu);
+                    List<GBusinessUnit> list = businessUnitDao.getGBusinessUnitChildren(session, pbu);
+                    for(GBusinessUnit item : list) {
+                        buList.add(item.getBusinessUnit());
+                    }
+                    
+                } else {
+                    buList.add(req.getBusinessUnit());
+                    buList.add(pbu);
+                }
+            } else {
+                buList.add(gBusinessUnit.getBusinessUnit());
             }
+            GFracasIdentifier existing =  fracasIdentifierDAO.getFracasIdentifier(session, req.getFracasIdentifier(), buList);
+            if(existing != null) {
+                response.setMessage("DUPLICATE_FRACAS_IDENTIFIER");
+                return response;
+            }
+            ident = new GFracasIdentifier();
+            ident.setGFracasIdentifierPk(0);
+            ident.setFracasIdentifier(req.getFracasIdentifier());
+            ident.setBusinessUnit(req.getBusinessUnit());
+            ident.setDescription(req.getDescription());
+            ident.setRStatus("A");
+        } else {
+            ident = fracasIdentifierDAO.getFracasIdentifier(session, req.getgFracasIdentifierPk());
+            ident.setDescription(req.getDescription());
+            ident.setRStatus(req.getrStatus());
         }
-        return fracasIdentifierString;
+        
+        session.saveOrUpdate(ident);
+        
+        response.setgFracasIdentier(ident);
+        
+        return response;
     }
+    
 }

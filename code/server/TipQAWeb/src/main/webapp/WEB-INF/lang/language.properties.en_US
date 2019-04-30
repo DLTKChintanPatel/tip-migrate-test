@@ -6032,7 +6032,7 @@ ENTER_FEDERAL_SUPPLY_CODE =  Please enter a Federal Supply Code before continuin
 ENTER_INT_TYPE = Please enter a Interval Type before continuing.
 ENTER_PROCEDURE_CODE = Please enter a Procedure Code before continuing.
 ENTER_REPAIR_CODE = Please enter a Repair Code before continuing.
-ENTER_ASSET_LIMITATION_CODE = = Please enter a Asset Limitation Code before continuing.
+ENTER_ASSET_LIMITATION_CODE = Please enter a Asset Limitation Code before continuing.
 FEDERAL_SUPPLY_CODE =  Federal Supply Code
 INDUSTRIAL_SECURITY_CLASSIFICATION = Industrial Security Classification
 INTERVAL_TYPE = Interval Type
@@ -9054,6 +9054,7 @@ CLIENT_ENABLED_MODULES = Client Enabled Modules
 TM_PERSONNEL_GROUP = - TM Personnel -
 INSTRUCTOR_GROUP = - Instructor -
 PLEASE_ENTER_A_KEYWORD_BEFORE_CONTINUING =  Please enter a Keyword before continuing
+ENTER_STOCK_ROOM_LOCATION = Please enter a Stock Room Location before continuing.
 INVALID_TASK_CODE = Please enter a valid Task Code before continuing.
 REPLACE = Replace
 APPEND = Append
@@ -9837,6 +9838,7 @@ IF_NO_ACTIVITY_IN_PERIOD = If No Activity in Period(Activity=N)
 IF_NO_RECEIPTS_IN_PERIOD = If No Receipts in Period(Activity=N)
 CARRY_OVER_PREVIOUS_MONTH = Carry Over Previous Month
 RATING_APPLIED = Rating Applied
+COMMON_CALIBRATION_PM_CRITERIA_RELATION = Common Calibration / PM Criteria Relation
 DO_YOU_WISH_TO_UPDATE_TM_SETUP = Do you wish to implement these changes to the Training Management Setup Parameters?
 INTERFACE_PROFILES = Interface Profiles
 STORED_ID = Stored ID
@@ -9846,3 +9848,12 @@ ACTIVATE_OUTBOUND_WO_COMP = Create Outbound Work Order Completion Records
 AUDIT_TYPE_LIST = Audit Type List
 STATUS_CODE_FROM_GTMASTER = Status Code From GT Master
 DUPLICATE_FRACAS_IDENTIFIER = A duplicate FRACAS Identifier already exists.
+DATE_REPAIR_STARTED = Date Repair Started
+REPAIR_HOURS = Repair Hours
+DATE_REPAIR_COMPLETED = Date Repair Completed
+REPAIR_COST = Repair Cost
+REPAIR_CODE = Repair Code
+REPAIRED_BY = Repaired By
+REPLACED_BY_TOOL_NUMBER = Replaced By Tool Number
+NONCONFORMANCE_REQ = Nonconformance Required
+NON_CONFERENCE_REQUIRED = Non Conference Required
