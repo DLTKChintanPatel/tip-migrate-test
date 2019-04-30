@@ -1,4 +1,4 @@
-// LINT_TAG 9530A07FAD7354A566C6F82CCB84E3CF05CF93713E514B5D627CB0F3F328286E
+// LINT_TAG 8F05B7DFF5E57C55E6DF53A508619357553BA05A5992DC82DEB152DEB30A6A02
 'use strict';
 import $log from 'hlog';
 import TraceableConfigurationController from '../traceableConfiguration.controller';
@@ -155,30 +155,32 @@ class TcDetailController extends TraceableConfigurationController {
         } );
 
         this.nextId = 0;
-        this.getTcLowerLevelList();
-        this.initAttachmentBars();
-        this.applyMenuItemAccess();
-        this.getSnSetUp();
-        this.getSnPwadmin();
-        //this.loadUpperLevelCommentAttachments( this.domain.tcSelectedRow );
+        this.massDataEntry = this.$state.current.name.includes("traceconfigmassdataentry");
+        this.getTcLowerLevelList().then(() => {
+            this.initAttachmentBars();
+            this.applyMenuItemAccess();
+            this.getSnSetUp();
+            this.getSnPwadmin();
+            //this.loadUpperLevelCommentAttachments( this.domain.tcSelectedRow );
 
-        this.loadUpperLevelCommentAttachments( this.tcdomain.tcSelectedRow );
-        this.filterChange();
-        this.activate();
+            this.loadUpperLevelCommentAttachments(this.tcdomain.tcSelectedRow);
+            this.filterChange();
+            this.activate();
 
-        this.upperLevelAuditComments = "";
-        this.lowerLevelAuditComments = "";
-        this.initAuditAttachmentBars();
+            this.upperLevelAuditComments = "";
+            this.lowerLevelAuditComments = "";
+            this.initAuditAttachmentBars();
 
-        if(this.$state.current.name.includes("traceconfigmassdataentry")){
-            setTimeout(function(){ 
-                self.tcdomain.accessType = self.stateParams.accessType;
-                self.tcLowerLevelGridConfig = self.getLowerLevelGridConfig( self.vari[0]);
-                self.selectMassDataEntry(); 
-                // self.getTcLowerLevelList();
-            },2000);
+            if (this.$state.current.name.includes("traceconfigmassdataentry")) {
+                this.$timeout(function () {
+                    self.tcdomain.accessType = self.stateParams.accessType;
+                    self.tcLowerLevelGridConfig = self.getLowerLevelGridConfig(self.vari[0]);
+                    this.$timeout(() => { self.selectMassDataEntry(); }, 0);
+                    // self.getTcLowerLevelList();
+                }, 2000);
 
-        }
+            }
+        });
     }
 
     initAuditAttachmentBars () {
@@ -590,7 +592,7 @@ class TcDetailController extends TraceableConfigurationController {
             ];
         }
         if ( self.partNumFilter ) {
-            partFilter = [ "llPartNumber", self.partNumFilter ];
+            partFilter = [ "llPartNumber", "startswith", self.partNumFilter ];
         }
 
         if ( opFilter || tiOnlyFilter || tiMissingFilter || partFilter ) {
@@ -1331,8 +1333,10 @@ class TcDetailController extends TraceableConfigurationController {
     toggleMassUpdateGridConfig ( activateMassUpdate ) {
         let gridInstance = getGridInstance( this.tcLowerLevelGridContainer );
         let selectionMode = activateMassUpdate ? "multiple" : "single";
+        let checkBoxesMode = activateMassUpdate ? 'always' : 'never';
         gridInstance.beginUpdate();
         gridInstance.option( 'selection.mode', selectionMode );
+        gridInstance.option( 'selection.showCheckBoxesMode', checkBoxesMode );
         gridInstance.columnOption( "ulSerialNumber", "visible", activateMassUpdate );
         gridInstance.columnOption( "partDesc", "visible", !activateMassUpdate );
         gridInstance.columnOption( "partCriticality", "visible", !activateMassUpdate );
@@ -2332,12 +2336,14 @@ class TcDetailController extends TraceableConfigurationController {
                     this.tcdomain.partNumberList = [];
                     this.tcdomain.partList = [];
                     this.tcdomain.tcSelectedRow = data.snUpperLevelList[0];
+                    this.tcdomain.tcList = this.tcdomain.tcList ? this.tcdomain.tcList : [];
                     this.tcdomain.tcList.push(this.tcdomain.tcSelectedRow);
                     this.tcdomain.currentRecordIndex = this.tcdomain.tcList.length-1;
                     this.tcdomain.partNumberList.push( data.snUpperLevelList[0].ulPartNumber );
                     this.tcdomain.partList.push({ partNo: data.snUpperLevelList[0].ulPartNumber, ulsn: data.snUpperLevelList[0].ulsn });
-                    this.$state.go( "app.traceableconfiguration.tcdetail", {},  { "reload": 'app.traceableconfiguration.tcdetail' } );
+                    this.$timeout(() => { this.$state.go( "app.traceableconfiguration.tcdetail", {},  { "reload": 'app.traceableconfiguration.tcdetail' } ); }, 0)
                 }
+                angular.element('#tcCreateModal').modal('hide');
             }
         })
     }

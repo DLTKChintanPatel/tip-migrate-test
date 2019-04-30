@@ -1,4 +1,4 @@
-// LINT_TAG 3CA0A69D8245E67FFDF3ED7F98AD9D849BD7271E00BA4CD00EF1A72D311D16D3
+// LINT_TAG 912543C8E6A3FB45B3706DD3FC56B58DA223A6A3CA5125B64716D2FE995A8AD6
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -19,7 +19,10 @@ let traceableBOMQueryModule = angular.module('app.traceablebom.traceablebomquery
         $stateProvider
             .state('app.traceablebom.traceablebomquery', {
                 url: '/traceablebomquery',
-                template: '<traceablebomquery></traceablebomquery>'
+                template: '<traceablebomquery></traceablebomquery>',
+                params: {
+                    accessType : null, 
+                }
             });
     })
     .directive('traceablebomquery', traceableBOMQueryComponent)

@@ -1,4 +1,4 @@
-// LINT_TAG E5ACB6C2ACB78EB81C01CAAB28B171A214FB3A6118A005340D63FF42E6FC8593
+// LINT_TAG 90D16F78B47C3D6E60BCD7BFDFC702BD475332F5147F5F38D84256F96400FB9E
 'use strict';
 import $log from 'hlog';
 import TraceableBOMController from '../traceableBOM.controller';
@@ -106,14 +106,14 @@ class TraceableBOMLowerRelController extends TraceableBOMController {
         };
         gridConfig.editing = {
             mode: "cell",
-            allowUpdating: true
         }
         gridConfig.scrolling = {
             mode: 'infinite'
         };
         gridConfig.height = 500;
         gridConfig.bindingOptions = {
-            dataSource: 'vm.results'
+            dataSource: 'vm.results',
+            'editing.allowUpdating': 'vm.gridcanedit'
         };
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
@@ -283,7 +283,7 @@ class TraceableBOMLowerRelController extends TraceableBOMController {
 
 	initAttachmentBars () {
         this.commentsAttachSettings = {
-            "isViewOnly":          false,
+            "isViewOnly":          this.domain.isScreenReadOnly,
             "moduleType":          "SN",
             "canInsertAttachment": false,
             "maxAttachmentSize":   0,
