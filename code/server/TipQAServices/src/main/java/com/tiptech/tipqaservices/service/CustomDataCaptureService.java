@@ -1,4 +1,4 @@
-// LINT_TAG 1B05C62BFF108AD4DF782ABFF0F1F04E8A024D808FEF7EA54BDF4C57EB27AB8B
+// LINT_TAG 36FBCA2383361538D23CFF7BAB78C5FE7FA76C56BB6DD242662A293BB71976F5
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -984,6 +984,9 @@ public class CustomDataCaptureService {
         uiElement.setAppliesToIP(request.getAppliesToIP());
         uiElement.setAppliesToCH(request.getAppliesToCH());
         uiElement.setAppliesToCA(request.getAppliesToCA());
+        uiElement.setAppliesToAM(request.getAppliesToAM());
+        uiElement.setAppliesToDM(request.getAppliesToDM());
+        uiElement.setAppliesToGT(request.getAppliesToGT());
     }
     
     private boolean processFormatCriteria(QueryCriteria crit, List<CustomElementDataDTO> elementDataList, String workCenter, String operationCode, String operationStatus, String partNumber, List<QueryCriteria> timeCrit) {

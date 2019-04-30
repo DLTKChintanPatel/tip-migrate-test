@@ -1,4 +1,4 @@
-// LINT_TAG 87D5471489010F474B5DA9F2B8FA8386524616B5FCE193B6BADC238299E46CB1
+// LINT_TAG 19077889EC1738D2A2CB4B20B44F93F3165F854A6F47DDDEC2625DBFD5637E73
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2024,6 +2024,7 @@ public class CommonCodeMaintService {
             assetStatusResponseDTO.setRecalcCalDueChkOutEmp(as.getRecalcCalDueChkOutEmp());
             assetStatusResponseDTO.setRecalcCalDueChkOutSup(as.getRecalcCalDueChkOutSup());
             assetStatusResponseDTO.setRecalcCalDueTransOut(as.getRecalcCalDueTransOut());
+            assetStatusResponseDTO.setPreventToolsFromReport(as.getPreventToolsFromReport());
             assetStatusResponseDTO.setStatus(as.getRStatus());
             assetStatusResponseDTO.setBusinessUnit(as.getBusinessUnit());
 
@@ -2393,21 +2394,18 @@ public class CommonCodeMaintService {
             response.setMessage("DUPLICATE_STOCK_ROOM_LOCATION_CODE");
         } else {
             if(req.isIsNew()) {
-                gtLocation = new GtLocation(0, req.getLocation(), req.getLocationDesc(),
-                        req.getStockRoom(), req.getGtype(),
-                        req.getBusinessUnit(), req.getStatus());
+                gtLocation = new GtLocation();
+                copyProperties(req, gtLocation);
+                gtLocation.setRStatus(req.getStatus());
                 gtLocationDAO.saveOrUpdateStockRoomLocation(gtLocation, req.isIsNew());
             } else {
-                gtLocation.setLocationDesc(req.getLocationDesc());
+                String[] ignoreProps = {"gtLocationPk"};
+                copyProperties(req, gtLocation, ignoreProps);
+                gtLocation.setRStatus(req.getStatus());
                 gtLocationDAO.saveOrUpdateStockRoomLocation(gtLocation, req.isIsNew());
             }
-            response.setLocation(gtLocation.getLocation());
-            response.setLocationDesc(gtLocation.getLocationDesc());
-            response.setStockRoom(gtLocation.getStockRoom());
-            response.setGtype(gtLocation.getGtype());
-            response.setPrimaryGtLocationContact(gtLocation.getPrimaryGtLocationContact());
-            response.setSecondaryGtLocationContact(gtLocation.getSecondaryGtLocationContact());
-            response.setAlternateGtLocationContact(gtLocation.getAlternateGtLocationContact());
+            copyProperties(gtLocation, response);
+            response.setStatus(gtLocation.getRStatus());
         }
         return response;
     }
