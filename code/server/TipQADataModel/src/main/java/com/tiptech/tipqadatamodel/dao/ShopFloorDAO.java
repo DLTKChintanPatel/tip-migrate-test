@@ -1,4 +1,4 @@
-// LINT_TAG FC87B12B0FD66E07E8D7937DEBF7F98905A5214CC5B79DDB21D15EDE3392A48F
+// LINT_TAG F846C0EB780BFA8C54A9F2321DDB7C301AB0E3AA435ADB9751E431D2117B7154
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -658,7 +658,7 @@ public class ShopFloorDAO extends BaseDAO {
         }
         
         Session session = sessionFactory.getCurrentSession();
-        NativeQuery query = session.createNativeQuery(sql.toString());
+        NativeQuery query = session.createNativeQuery(sql.toString(), SnSpecInstructions.class);
         query.setParameter("planNumber", planNumber);
         query.setParameter("planRevision", planRevision);
         query.setParameter("businessUnitList", businessUnitList);

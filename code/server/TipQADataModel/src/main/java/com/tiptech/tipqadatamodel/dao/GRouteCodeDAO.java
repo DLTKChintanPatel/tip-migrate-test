@@ -1,4 +1,4 @@
-// LINT_TAG 635AFDFC8F7A15E83ECC4498D23DDAB6D037E9C112F7DBF2AC417EC722CB134E
+// LINT_TAG EE66B6D0B0CCA9BBB97D13376809885E512EFFEF0163C153CBBA661BB8DFCA01
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -592,13 +592,13 @@ public class GRouteCodeDAO extends BaseDAO{
     public GRouteCode getLatestRouteCodeByManufacturingPlan(Long planNumber, Long planRevision, List<String> businessUnitList) {
         StringBuilder sql = new StringBuilder(1024);
         sql.append("SELECT TOP 1 * FROM G_ROUTE_CODE");
-        sql.append("        WHERE PLAN_NUMBER = :partNumber");
-        sql.append("        AND PLAN_REVISION = :partRevision");
+        sql.append("        WHERE PLAN_NUMBER = :planNumber");
+        sql.append("        AND PLAN_REVISION = :planRevision");
         sql.append("        AND BUSINESS_UNIT IN ( :businessUnitList )");
         sql.append("        ORDER BY ROUTE_REV DESC");
         
         Session session = sessionFactory.getCurrentSession();
-        NativeQuery query = session.createNativeQuery(sql.toString());
+        NativeQuery query = session.createNativeQuery(sql.toString(), GRouteCode.class);
         
         query.setParameter("planNumber", planNumber);
         query.setParameter("planRevision", planRevision);

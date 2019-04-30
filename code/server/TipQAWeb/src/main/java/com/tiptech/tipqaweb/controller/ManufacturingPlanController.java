@@ -1,10 +1,12 @@
-// LINT_TAG B406990C5887CD5B4F8C4CCD172971D2BA36505C019439DBE2496F24D828C370
+// LINT_TAG 213C2E3ED3675C0CF9D83F1D4BD661C3C2528A148C81484FF48B5641054AF093
 package com.tiptech.tipqaweb.controller;
 
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import com.tiptech.tipqadatamodel.dto.GetContractRequestDTO;
 import com.tiptech.tipqadatamodel.dto.OperationCodeQueryResponseDTO;
 import com.tiptech.tipqadatamodel.dto.QueryRequestDTO;
+import com.tiptech.tipqaservices.dto.ApplyPriorManufacturingPlanRequestDTO;
+import com.tiptech.tipqaservices.dto.ApplyPriorManufacturingPlanResponseDTO;
 import com.tiptech.tipqaservices.dto.CancelManufacturingaPlanRequestDTO;
 import com.tiptech.tipqaservices.dto.CancelManufacturingaPlanResponseDTO;
 import com.tiptech.tipqaservices.dto.DeleteGdProgramToLoginRequestDTO;
@@ -336,6 +338,21 @@ public class ManufacturingPlanController {
             }
         } catch(Exception e) {
             response = new CancelManufacturingaPlanResponseDTO();
+            response.setMessage(e.getMessage());
+            logger.error(e.getMessage(), e);
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "gd/applyPriorReleasedManufacturingPlan", method = RequestMethod.PUT)
+    public ApplyPriorManufacturingPlanResponseDTO applyPriorReleasedManufacturingPlan(@RequestBody ApplyPriorManufacturingPlanRequestDTO request) throws Throwable {
+        ApplyPriorManufacturingPlanResponseDTO response = null;
+        try{
+            if(request != null && request.validate()) {
+                response = manufacturingPlanService.applyPriorReleasedManufacturingPlan(request);
+            }
+        } catch(Exception e) {
+            response = new ApplyPriorManufacturingPlanResponseDTO();
             response.setMessage(e.getMessage());
             logger.error(e.getMessage(), e);
         }

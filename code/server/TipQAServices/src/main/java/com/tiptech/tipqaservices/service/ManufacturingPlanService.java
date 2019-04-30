@@ -1,4 +1,4 @@
-// LINT_TAG 1C1754528CA9A70BCA734033054C4BD2E1AB507515FE99A08EAACCAA6EE356E5
+// LINT_TAG 2230E0F53961077678A35FFEC6154D85677DAD574BED7FFA11151D2C0036D9BC
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
@@ -11,6 +11,8 @@ import com.tiptech.tipqadatamodel.dao.ItemDAO;
 import com.tiptech.tipqadatamodel.dao.ManufacturingPlanDAO;
 import com.tiptech.tipqadatamodel.dao.OperationDAO;
 import com.tiptech.tipqadatamodel.dao.ShopFloorDAO;
+import com.tiptech.tipqadatamodel.dao.WorkOrderDAO;
+import com.tiptech.tipqadatamodel.dao.WorkOrderOperationStepsDAO;
 import com.tiptech.tipqadatamodel.domain.AcIds;
 import com.tiptech.tipqadatamodel.domain.GItemMaster;
 import com.tiptech.tipqadatamodel.domain.GItemMasterExt;
@@ -22,6 +24,8 @@ import com.tiptech.tipqadatamodel.domain.GPlanningType;
 import com.tiptech.tipqadatamodel.domain.GRouteCode;
 import com.tiptech.tipqadatamodel.domain.GRouteOperationSteps;
 import com.tiptech.tipqadatamodel.domain.GUiCustomRecords;
+import com.tiptech.tipqadatamodel.domain.GWorkOrderOperationSteps;
+import com.tiptech.tipqadatamodel.domain.GWorkOrders;
 import com.tiptech.tipqadatamodel.domain.GdProgramToLogin;
 import com.tiptech.tipqadatamodel.domain.GdProjectToLogin;
 import com.tiptech.tipqadatamodel.domain.SnSpecInstructions;
@@ -35,6 +39,8 @@ import com.tiptech.tipqadatamodel.dto.OperationCodeQueryResponseDTO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
 import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
+import com.tiptech.tipqaservices.dto.ApplyPriorManufacturingPlanRequestDTO;
+import com.tiptech.tipqaservices.dto.ApplyPriorManufacturingPlanResponseDTO;
 import com.tiptech.tipqaservices.dto.CancelManufacturingaPlanRequestDTO;
 import com.tiptech.tipqaservices.dto.CancelManufacturingaPlanResponseDTO;
 import com.tiptech.tipqaservices.dto.DeleteGdProgramToLoginRequestDTO;
@@ -121,6 +127,12 @@ public class ManufacturingPlanService {
     
     @Autowired
     private ShopFloorDAO shopFloorDAO;
+    
+    @Autowired
+    private WorkOrderDAO workOrderDAO;
+    
+    @Autowired
+    private WorkOrderOperationStepsDAO workOrderOperationStepsDAO;
     
     public GdProgramToLoginListResponseDTO getGdProgramToLoginList(GdProgramToLoginListRequestDTO request) {
         GdProgramToLoginListResponseDTO response = new GdProgramToLoginListResponseDTO();
@@ -789,7 +801,7 @@ public class ManufacturingPlanService {
                     manufacturingPlanToCancel.getBusinessUnit());
 
             objectsToDelete.add(manufacturingPlanToCancel);
-            objectsToDelete.add(manufacturingPlanAuditList);
+            objectsToDelete.addAll(manufacturingPlanAuditList);
             
             GManufacturingPlan previousApprovedManufacturingPlan = manufacturingPlanDAO.getPreviousApprovedManufacturingPlan(
                     manufacturingPlanToCancel.getPlanNumber(),
@@ -835,7 +847,7 @@ public class ManufacturingPlanService {
                         }
                     }
                     //Check Duplication
-                    objectsToDelete.add(stepsToInactive);
+                    objectsToDelete.addAll(stepsToInactive);
                 }
 
                 List<GRouteCode> routeCodeToDelete = gRouteCodeDAO.getRouteCodeListByManufacturingPlan(
@@ -845,7 +857,7 @@ public class ManufacturingPlanService {
                         businessUnitList);
                 
                 if(routeCodeToDelete != null) {
-                    objectsToDelete.add(routeCodeToDelete);
+                    objectsToDelete.addAll(routeCodeToDelete);
                 }
             }
             
@@ -874,7 +886,7 @@ public class ManufacturingPlanService {
                             return item;
                         })
                         .collect(Collectors.toList());
-                objectsToSaveOrUpdate.add(specificInstructionToInactive);
+                objectsToSaveOrUpdate.addAll(specificInstructionToInactive);
             }
             
             //Specific Instruction
@@ -884,31 +896,95 @@ public class ManufacturingPlanService {
                     businessUnitList,
                     "I");
             
-            specificInstructionToActivate = specificInstructionToActivate.stream()
-                    .map(item -> {
-                        item.setRStatus("A");
-                        return item;
-                    })
-                    .collect(Collectors.toList());
-            
-            List<SnSpecInstructions> specificInstructionToInactivate = gRouteCodeDAO.getSnSpecInstructionByPlan(
-                    businessUnitList,
-                    manufacturingPlanToCancel.getPlanNumber(),
-                    manufacturingPlanToCancel.getPlanRevision());
-            
-            specificInstructionToInactivate = specificInstructionToInactivate.stream()
-                    .map(item -> {
-                        item.setRStatus("I");
-                        return item;
-                    })
-                    .collect(Collectors.toList());
-            
-            
-            objectsToSaveOrUpdate.add(specificInstructionToActivate);
-            objectsToSaveOrUpdate.add(specificInstructionToInactivate);
+            if(specificInstructionToActivate != null && specificInstructionToActivate.size() > 0) {
+                specificInstructionToActivate = specificInstructionToActivate.stream()
+                        .map(item -> {
+                            item.setRStatus("A");
+                            return item;
+                        })
+                        .collect(Collectors.toList());
+
+
+                objectsToSaveOrUpdate.addAll(specificInstructionToActivate);
+            }
             
             manufacturingPlanDAO.cancelManufacturingPlanRevision(objectsToSaveOrUpdate, objectsToDelete, operationToInactive);
             response.setManufacturingPlan(manufacturingPlanDAO.getLatestManufacturingPlan(manufacturingPlanToCancel.getPlanNumber(), manufacturingPlanToCancel.getBusinessUnit(), businessUnitList));
+        }
+        
+        return response;
+    }
+    
+    public ApplyPriorManufacturingPlanResponseDTO applyPriorReleasedManufacturingPlan(ApplyPriorManufacturingPlanRequestDTO request) throws SQLException {
+        ApplyPriorManufacturingPlanResponseDTO response = new ApplyPriorManufacturingPlanResponseDTO();
+        List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
+        GManufacturingPlan currentPlan = request.getManufacturingPlan();
+        GManufacturingPlan priorPlan = manufacturingPlanDAO.getManufacturingPlan(currentPlan.getPlanNumber(),
+                currentPlan.getPlanRevision() - 1,
+                request.getBusinessUnit(),
+                "Approved");
+        if(priorPlan != null) {
+            List<GWorkOrders> workOrders = workOrderDAO.getWorkOrders(request.getWorkOrders(), "A", businessUnitList);
+            
+            GRouteCode priorPlanRouteCode = gRouteCodeDAO.getRouteCodeByManufacturingPlan(
+                    priorPlan.getPlanNumber(),
+                    priorPlan.getPlanRevision(),
+                    businessUnitList);
+            
+            if(workOrders != null && workOrders.size() > 0 && priorPlanRouteCode != null) {
+                List<Object> objectsToSaveOrUpdate = new ArrayList();
+                List<GRouteOperationSteps> priorRouteSteps = gRouteCodeDAO.getRouteOperationDetail(
+                        priorPlanRouteCode.getRouteCode(),
+                        priorPlanRouteCode.getRouteRev(),
+                        priorPlanRouteCode.getRoutingSequenceId(),
+                        businessUnitList,
+                        priorPlanRouteCode.getRouteNumber());
+                
+                for(GWorkOrders workOrder : workOrders) {
+                    workOrder.setTemplateRouteCodeUsed(priorPlanRouteCode.getRouteCode());
+                    workOrder.setTemplateRouteRevUsed(priorPlanRouteCode.getRouteRev());
+                    workOrder.setTemplateRouteNumberUsed(priorPlanRouteCode.getRouteNumber());
+                    
+                    //WR-2019-MFG-PLAN-0022.32
+                    //TODO: Need to get confirmation from badri for From Host
+                    workOrder.setHostLastImportDate(priorPlanRouteCode.getHostLastImportDate());
+                    workOrder.setHostMrpType(priorPlanRouteCode.getHostMrpType());
+                    workOrder.setHostOrganization(priorPlanRouteCode.getHostOrganization());
+                    //TODO:From Host
+                    
+                    workOrder.setMrpRouteRev(priorPlanRouteCode.getMrpRouteRev());
+                    workOrder.setRouteReleased(priorPlanRouteCode.getRouteReleased());
+                    workOrder.setRouteType(priorPlanRouteCode.getRouteType());
+                    workOrder.setWhoModifiedRouting(priorPlanRouteCode.getWhoModified());
+                    workOrder.setDateModifiedRouting(priorPlanRouteCode.getDateModified());
+                    
+                    objectsToSaveOrUpdate.add(workOrder);
+                    
+                    for(GRouteOperationSteps operationStep : priorRouteSteps) {
+                        GWorkOrderOperationSteps workOrderOperationSteps = new GWorkOrderOperationSteps();
+                        BeanUtils.copyProperties(operationStep, workOrderOperationSteps);
+                        workOrderOperationSteps.setWhoModifiedStep(userInfo.getLoginId());
+                        workOrderOperationSteps.setDateModifiedStep(dateUtils.getCurrentDBDate());
+
+                        // Not Nullable fields
+                        ZNextId zNextIdStepSN = workOrderOperationStepsDAO.getNext("G_WORK_ORDER_OPERATION_STEPS", workOrderOperationSteps.getBusinessUnit(), "STEP_SN");
+                        workOrderOperationSteps.setStepSn(zNextIdStepSN.getNextId());
+
+                        ZNextId zNextIdGroupId = workOrderOperationStepsDAO.getNext("G_WORK_ORDER_OPERATION_STEPS", workOrderOperationSteps.getBusinessUnit(), "GROUP_ID");
+                        workOrderOperationSteps.setGroupId(zNextIdGroupId.getNextId());
+
+                        workOrderOperationSteps.setWorkOrder(workOrder.getWorkOrder());
+                        workOrderOperationSteps.setRStatus("A");
+                        workOrderOperationSteps.setGWorkOrderOperStepsPk(0);
+                        workOrderOperationSteps.setStepOrderMtsn(0);
+                        workOrderOperationSteps.setStepOrderAttachmentGrp(0);
+                        workOrderOperationSteps.setOperationStatus("W");
+                        objectsToSaveOrUpdate.add(workOrderOperationSteps);
+                    }
+                }
+                
+                manufacturingPlanDAO.saveOrUpdateObjects(objectsToSaveOrUpdate);
+            }
         }
         
         return response;

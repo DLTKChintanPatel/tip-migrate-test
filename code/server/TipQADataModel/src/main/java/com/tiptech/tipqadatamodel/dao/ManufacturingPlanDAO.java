@@ -1,4 +1,4 @@
-// LINT_TAG 424B08A8C0F800395024015BF352FB75D51F47A546C51FBD6573B55D3AF636E5
+// LINT_TAG 1AA46B08D314F12D84A10A6F8B5521412CE73B1BBD31DE57B85D8DD51C4EDC74
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GManufacturingPlan;
@@ -264,12 +264,24 @@ public class ManufacturingPlanDAO extends BaseDAO{
         sql.append("        ORDER BY PLAN_REVISION DESC");
         
         Session session = sessionFactory.getCurrentSession();
-        NativeQuery query = session.createNativeQuery(sql.toString());
+        NativeQuery query = session.createNativeQuery(sql.toString(), GManufacturingPlan.class);
         query.setParameter("planNumber", planNumber);
         query.setParameter("planRevision", planRevision);
         query.setParameter("businessUnit", businessUnit);
         GManufacturingPlan manufacturingPlan = (GManufacturingPlan) query.uniqueResult();
         return manufacturingPlan;
+    }
+    
+    public GManufacturingPlan getManufacturingPlan(long planNumber, long planRevision, String businessUnit, String planApprovalStatus) {
+        List<QueryCondition> conditions = new ArrayList();
+        conditions.add(new QueryCondition(ConditionType.EQ, "planNumber", planNumber));
+        conditions.add(new QueryCondition(ConditionType.EQ, "planRevision", planRevision));
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnit));
+        if(!isNullorEmpty(planApprovalStatus)) {
+            conditions.add(new QueryCondition(ConditionType.EQ, "planApprovalStatus", planApprovalStatus));
+        }
+        
+        return querySingle(GManufacturingPlan.class, conditions);
     }
     
     public boolean cancelManufacturingPlanRevision(List<Object> objectToSaveOrUpdate, List<Object> objectToDelete, List<GOperation> operationCodes) {
