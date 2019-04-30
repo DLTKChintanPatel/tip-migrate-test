@@ -274,7 +274,7 @@
                     <label for="user_title">{{vm.vari[0].PART_NUMBER_FILTER}}</label>
                 </div>
                 <div>
-                    <input class="form-control" ng-model="vm.partNumFilter" type="text" ng-change="vm.filterChange()" ng-disabled="vm.tcdomain.externalDomain == null && vm.tcdomain.accessType != 'E'"/>
+                    <input class="form-control" ng-model="vm.partNumFilter" type="text" ng-change="vm.filterChange()" ng-disabled="vm.tcdomain.externalDomain == null && vm.tcdomain.accessType != 'E'" capitalize="true"/>
                 </div>
             </div>
             <div class="col-sm-8" style="position: absolute;bottom: 0;right: 0;">

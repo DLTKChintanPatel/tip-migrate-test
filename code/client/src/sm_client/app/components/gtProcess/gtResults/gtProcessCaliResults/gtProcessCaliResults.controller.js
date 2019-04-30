@@ -1,4 +1,4 @@
-// LINT_TAG 750A3E309956E6DE79F02967F74344627E6FD1F73DC0BA9E1F65DAB548002F23
+// LINT_TAG FC6465199A5E1E605CBE81AFA8778F2732811F6F0A569B45543ED5F5A4716B7C
 'use strict';
 import $log from 'hlog';
 import GtResultController from '../gtResults.controller'
@@ -65,6 +65,10 @@ class GtProcessCaliResultsController extends GtResultController {
 
         $scope.$on( 'CANCEL_DATA', function () {
             self.initializeData();
+        } );
+
+        $scope.$on( 'GT_PROCESS_CHANGED', function () {
+           self.$state.go(self.$state.current, {}, {reload: true}); 
         } );
     }
 

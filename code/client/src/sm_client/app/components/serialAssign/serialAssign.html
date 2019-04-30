@@ -75,8 +75,8 @@
                     <input id="reassignCnt" type="text" ng-disabled="true" ng-model="vm.reassignCount" style="text-align: right;">
                 </span>
                 <span class="pull-right">
-                        <button type="button" class="btn btn-sm btn-primary" ng-disabled="!vm.reassignModified || vm.viewOnly" ng-click="vm.reassignCancelClick()" data-dismiss="modal" ng-attr-title="{{vm.vari[0].CANCEL}}">{{vm.vari[0].CANCEL }}</button>
-                        <button type="button" class="btn btn-sm btn-primary" ng-disabled="!vm.reassignModified || vm.viewOnly" ng-click="vm.reassignApplyClick()" ng-attr-title="{{vm.vari[0].APPLY}}">{{vm.vari[0].APPLY }}</button>
+                        <button type="button" class="btn btn-sm btn-primary" ng-disabled="!vm.reassignModified || vm.viewOnly || !vm.userCanEdit" ng-click="vm.reassignCancelClick()" data-dismiss="modal" ng-attr-title="{{vm.vari[0].CANCEL}}">{{vm.vari[0].CANCEL }}</button>
+                        <button type="button" class="btn btn-sm btn-primary" ng-disabled="!vm.reassignModified || vm.viewOnly || !vm.userCanEdit" ng-click="vm.reassignApplyClick()" ng-attr-title="{{vm.vari[0].APPLY}}">{{vm.vari[0].APPLY }}</button>
                         <!-- ToDo: rjw 6/21/18 requirements missing for the functionality of this button.  Discuss w/Badri & Jim, deferred. Unsure if we even need this any longer -->
                         <!-- <button type="button" class="btn btn-sm btn-primary" ng-attr-title="{{vm.vari[0].SERIALRANGE}}" ng-click="vm.openSerialRangeReassign()" >{{vm.vari[0].SERIALRANGE }}</button> -->
                 </span>

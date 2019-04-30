@@ -1,4 +1,4 @@
-// LINT_TAG 885C94D2990E405865CA61908DE7DEA350B742AFF00E3E2D68BE7A1B7A14FC2C
+// LINT_TAG 59CD0A4761649D0839F2518303F7E19066B319594F7FF9432D815315C410ADF4
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -385,5 +385,82 @@ class GtProcessController extends ComponentController {
             angular.element('#inspectionWarning').modal('show');
         }
     }
+
+    allowPrevGT() {
+        if(this.domain.recordEdited) {
+            return false;
+        }
+        let result = (this.domain.currentGtRecordIndex > 0 ? true : false);
+        return result;
+    }
+
+    allowNextGT() {
+        if(this.domain.recordEdited) {
+            return false;
+        }
+        let result = false;
+        if ( this.domain.gtProcessListGridData ) {
+            result = (this.domain.currentGtRecordIndex < (this.domain.gtProcessListGridData.length - 1) ? true : false);
+        } 
+        return result;
+    }
+
+    //navigation
+    prevGT() {
+        if (this.domain.gtProcessListGridData && this.domain.gtProcessListGridData.length > 1 && this.domain.currentGtRecordIndex > 0) {
+            this.domain.currentGtRecordIndex--;
+            this.changeRecord();
+        }
+    }
+
+    nextGT() {
+        if (this.domain.gtProcessListGridData && this.domain.gtProcessListGridData.length > 1 && this.domain.currentGtRecordIndex < this.domain.gtProcessListGridData.length - 1) {
+            this.domain.currentGtRecordIndex++;
+            this.changeRecord();
+        }
+    }
+
+    firstGT() {
+        if (this.domain.gtProcessListGridData && this.domain.gtProcessListGridData.length > 1) {
+            this.domain.currentGtRecordIndex = 0;
+            this.changeRecord();
+        }
+    }
+
+    lastGT() {
+        if (this.domain.gtProcessListGridData && this.domain.gtProcessListGridData.length > 1) {
+            this.domain.currentGtRecordIndex = this.domain.gtProcessListGridData.length - 1;
+            this.changeRecord();
+        }
+    }
+
+    changeRecord() {
+        self = this;
+        this.domain.gtSelectRow = this.domain.gtProcessListGridData[this.domain.currentGtRecordIndex];
+
+        let request = {
+            "businessUnit": self.userData.businessUnit,
+            "gtsn": this.domain.gtSelectRow.gtsn,
+            "gtype": this.domain.gtSelectRow.gtype,
+            "status": self.domain.calStatus,
+            "stockRoom": this.domain.gtSelectRow.stockRoom
+        };
+        this.dataService.getgtProcessData(request)
+            .then(data => {
+                if ( data.data.message ) {
+                    self.ipInspectMessage = self.getVariMessage(data.data.message);
+                    angular.element( '#inspectionWarning' ).modal( 'show' );
+                } else {
+                    self.domain.selectedGtProcessData = data.data;
+                    self.domain.gtCalRecord = data.data.gtCalRecord;
+                    
+                    //self.domain.toolCriteria = data.data.toolCriteria;
+                    self.domain.setToolCriteria(data.data.toolCriteria);
+                    // super.setHeaderInfo(data.data.ncRecord, this.parentScope);
+                    self.scope.$broadcast('GT_PROCESS_CHANGED');
+                }
+            });
+    }
+
 }
 export default GtProcessController;

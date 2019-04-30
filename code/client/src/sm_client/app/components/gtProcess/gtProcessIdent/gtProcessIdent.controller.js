@@ -1,4 +1,4 @@
-// LINT_TAG DA145BBE95C472674867FDEF61A5778C78EDF263189BF291209BA96228136A5F
+// LINT_TAG FFD6B0CF253755083826F8BD959E04D8D2AFB70AFAD85F5A6D3B5F366DCFDC49
 'use strict';
 import $log from 'hlog';
 import GtProcessController from '../gtProcess.controller';
@@ -25,6 +25,8 @@ class GtProcessIdentController extends GtProcessController {
             }
         } );
 
+        this.$state = $state;
+
         let self = this;
         self.initAttachmentBars();
         $scope.$on( 'CANCEL_DATA', function ( ) {
@@ -34,6 +36,10 @@ class GtProcessIdentController extends GtProcessController {
 
         $scope.$on( 'SAVE_DATA', function ( ) {
             self.saveData(self.domain.gtProcessIdent);
+        } );
+
+        $scope.$on( 'GT_PROCESS_CHANGED', function () {
+           self.$state.go(self.$state.current, {}, {reload: true}); 
         } );
 
         self.defaultUiFields();

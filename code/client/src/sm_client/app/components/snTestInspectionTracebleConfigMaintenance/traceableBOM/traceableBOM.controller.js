@@ -1,4 +1,4 @@
-// LINT_TAG FB002345F24F0EBFC113CA252DC9243756D5DBEFF93F6FF6BDFE48CBEA9EA6F0
+// LINT_TAG EFAB70FFF123122F91DD82CD66BBA079F612AFE9710A13AE962F4BEE211B181F
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -34,7 +34,7 @@ class TraceableBOMController extends ComponentController {
         this.userData = this.dataService.getUser().getUserData();
         this.vari = this.dataService.returnLanguage();
 
-        this.domain.isScreenReadOnly = $stateParams && $stateParams.accessType && $stateParams.accessType == "E";
+        // this.domain.isScreenReadOnly = false;
         this.domain.isUpperListState = $state.is('app.traceablebom.traceablebomupperlist');
         this.domain.isLowerRelState = $state.is('app.traceablebom.traceablebomlowerrel');
 
@@ -125,7 +125,7 @@ class TraceableBOMController extends ComponentController {
 
 	initAttachmentBars () {
         this.commentsAttachSettings = {
-            "isViewOnly":          false,
+            "isViewOnly":          this.domain.isScreenReadOnly,
             "moduleType":          "SN",
             "canInsertAttachment": false,
             "maxAttachmentSize":   0,

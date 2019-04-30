@@ -1,4 +1,4 @@
-// LINT_TAG 240B4C4AC488AE02ABD9E600D923F20FDD5D85FCBA075D24FE1C27FA9AAF9350
+// LINT_TAG 5230E8B7ED592A27AF4FB99F6BE1E94D234198D1C24EE169D8FA8D79758D8F39
 'use strict';
 import $log from 'hlog';
 import InternalCustSerialNumRel from '../internalCustSerialNumRel.controller';
@@ -17,6 +17,7 @@ class InternalCustSerialNumRelFormViewController extends InternalCustSerialNumRe
         this.location =  $location;
         this.fromState = $stateParams.fromState;
         this.$state = $state;
+        this.timeout = $timeout;
         this.domain = internalcustserialnumreldomain;
         this.internalCustSerialNumRelFormViewService = internalCustSerialNumRelFormViewService;
         this.parentScope = $scope.$parent.$parent.vm;
@@ -78,14 +79,16 @@ class InternalCustSerialNumRelFormViewController extends InternalCustSerialNumRe
         if(this.domain.selectedListRow){
             this.domain.selectedListRow.dateModifiedString = this.domain.selectedListRow ? this.frmtDateToDate(this.domain.selectedListRow.dateModified) : "";
         }
-        $('#snComments').attr('contenteditable',true);
+        $('#snComments').attr('contenteditable',false);
         this.loadCommentsTextData();
     }
 
     loadCommentsTextData(){
         this.snAttachmentSettings.attachmentGrp = 0;
         if(this.domain.selectedListRow){
-            $('#snComments').attr('contenteditable',!this.isInternalCustSerialNumRelViewOnly());
+            this.timeout(() => {
+                $('#snComments').attr('contenteditable',!this.isInternalCustSerialNumRelViewOnly());
+            }, 0);
             this.snAttachmentSettings.attachmentGrp = this.domain.selectedListRow.custSnAttachmentGrp;
             this.snAttachmentSettings.isViewOnly = this.isInternalCustSerialNumRelViewOnly();
             let memoTextReqDto = {
