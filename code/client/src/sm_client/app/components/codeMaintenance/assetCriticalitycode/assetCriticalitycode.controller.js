@@ -1,4 +1,4 @@
-// LINT_TAG 54FECB395E293F4919A6D027723B74CDD100E6230190AAB4FAD87F9F3923093C
+// LINT_TAG 7CAAEBF14051711418D3DA6F9E4D0677DD799C56E2626146A813743CAB0C6CF2
 'use strict';
 import $log from 'hlog';
 import CodeMaintenanceController from '../codeMaintenance.controller';
@@ -70,6 +70,7 @@ class AssetCriticalitycodeController extends CodeMaintenanceController {
                     } else {
                         this.domain.originalGridData[this.domain.currentRecordIndex].toolCriticalityDesc = data.toolCriticalityDesc;
                     }
+                    this.domain.currentSelectedRecord = this.domain.currentSelectedRecord? this.domain.currentSelectedRecord : {};
                     this.domain.currentSelectedRecord.toolCriticalityCode = data.toolCriticalityCode;
                     this.domain.currentSelectedRecord.toolCriticalityDesc = data.toolCriticalityDesc;
 

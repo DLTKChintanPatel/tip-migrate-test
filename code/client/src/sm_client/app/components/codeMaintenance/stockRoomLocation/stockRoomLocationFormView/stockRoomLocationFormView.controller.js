@@ -1,4 +1,4 @@
-// LINT_TAG A8B609D95A1490D9401B86D109A5EEFE27CD1D0C681A67112E7EDB233CA167F7
+// LINT_TAG 3CB486500F2A951C853ABD6D01F98E13ADA3E4EA25A9CF312FB49F9ABE3121C2
 'use strict';
 import StockRoomLocationController from '../stockRoomLocation.controller'
 import { openLoginIdFindForm } from '../../../common/loginIdFindForm/loginIdFindForm.controller';
@@ -42,8 +42,8 @@ class StockRoomLocationFormViewController extends StockRoomLocationController {
             if(self.record.location && self.record.location != ""){
                 self.saveData(self.record);
             }else{
-                self.warningMessage = self.vari[0].ENTER_FACTORY_CODE;
-                this.warningMessOkClickAction = () => {
+                self.warningMessage = self.vari[0].ENTER_STOCK_ROOM_LOCATION;
+                self.warningMessOkClickAction = () => {
                     setTimeout(() => { $('#stockRoomLocation').focus(); }, 500);
                 }
                 angular.element('#warningMessStockRoomLocationFormView').modal('show');
@@ -76,6 +76,7 @@ class StockRoomLocationFormViewController extends StockRoomLocationController {
 
     activate() {
         this.getStockRoomList();
+        this.getGtTypeList();
     }
 
     getStockRoomList() {
@@ -88,19 +89,34 @@ class StockRoomLocationFormViewController extends StockRoomLocationController {
                     this.$state.go('error', { "data": data.message });
                 } else {
                     this.gtStockRoomList = data.data.gtStockRoomList;
+                    this.stockRoomModified();
                 }
             });
     }
 
-    // stockTypeModified(room) {
-    //        let index  = this.gtStockRoomList.indexOf(room);
-    //        console.log(index);
-    // }
+    getGtTypeList() {
+        let request = {
+            "businessUnit": this.userData.businessUnit
+        };
+        return this.dataService.getGTTypeList(request)
+            .then(data => {
+                data = data.data;
+                if (data.message) {
+                    this.$state.go('error', { "data": data.message });
+                } else {
+                    this.toolTypeList = data.gtTypeList;
+                    this.toolTypeModified();
+                }
+            });
+    }
 
-    // StockRoomModified(ncType) {
-    //     this.selectedNcType = this.gtStockRoomList.find(t => t.stockRoom === stockRoom);
-    //     this.queryData.typeDesc = this.selectedNcType.typeDesc;
-    // }
+    stockRoomModified() {
+        this.stockRoomObj = this.gtStockRoomList.find(t => t.stockRoom == this.record.stockRoom);
+    }
+
+    toolTypeModified() {
+        this.toolTypeObj = this.toolTypeList.find(t => t.gtype == this.record.gtype);
+    }
 
     warningMessOkClick() {
         let action = this.warningMessOkClickAction;
@@ -118,6 +134,7 @@ class StockRoomLocationFormViewController extends StockRoomLocationController {
 
     loginIdFindFormGridClickOK(rowData) {
         angular.element('#loginIdQuery').modal('hide');
+        this.domain.recordIsEdited();
         if (this.flag === "primary") {
             this.record.primaryGtLocationContact = rowData[0].loginId;
         } else if (this.flag === "second") {

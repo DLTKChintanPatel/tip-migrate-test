@@ -1,4 +1,4 @@
-// LINT_TAG 5190959A433B6E609C96413FEAE62C5861ACD3C0DF4B0EF12A4D8AEB0CE364D8
+// LINT_TAG 108C342D9770F0C3CDFE76312A98C59BB5E7AB143BC821C234D7ED0ED85E32E5
 'use strict';
 import angular from 'angular';
 import 'angular-ui-router';
@@ -6,7 +6,7 @@ import 'angular-sanitize';
 import inspectionLevelListComponent from './inspectionLevelList.component';
 import inspectionLevelListService from './inspectionLevelList.svc';
 
-let inspectionLevelList = angular.module('inspectionLevelList', [
+let inspectionLevelList = angular.module('riinspectionLevelList', [
         'ui.router', 'dx', 'ngSanitize', 'app.common', 'grid'
     ])
     .config(($stateProvider, $urlRouterProvider) => {
@@ -15,10 +15,10 @@ let inspectionLevelList = angular.module('inspectionLevelList', [
         $stateProvider
             .state('app.inspectionleveltolotqty.inspectionlevellist', {
                 url: '/inspectionlevellist',
-                template: '<inspectionlevellist></inspectionlevellist>'
+                template: '<riinspectionlevellist></riinspectionlevellist>'
             });
     })
-    .directive('inspectionlevellist', inspectionLevelListComponent)
-    .factory('inspectionLevelListService', inspectionLevelListService.factory);
+    .directive('riinspectionlevellist', inspectionLevelListComponent)
+    .factory('riinspectionLevelListService', inspectionLevelListService.factory);
 
 export default inspectionLevelList;

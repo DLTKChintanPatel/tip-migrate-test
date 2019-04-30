@@ -1,4 +1,4 @@
-// LINT_TAG 13660B3C99F139CFE0FCFAE1C24DCDA76DDA79CB0A9D94B9E939CF8582D7837D
+// LINT_TAG EEFB323CE40236E1C5E19292A71B0E04597EC2A27A9977ED47B8B3FC694B1D5A
 // import '../../styles/devExTheme.css!';
 import angular from 'angular';
 import './nonconformance/nonconformance';
@@ -163,7 +163,7 @@ import './configurationInterface/configurationInterface';
 //import approvalGroup from './codeMaintenance/approvalGroup/approvalGroup';
 import recordToolUsage from './gageAndTool/process/transactions/recordToolUsage/recordToolUsage';
 import './gageAndTool/process/gageRR/gageRR';
-//import issuedToUpdate from './gageAndTool/process/transactions/issuedToUpdate/issuedToUpdate';
+import issuedToUpdate from './gageAndTool/process/transactions/issuedToUpdate/issuedToUpdate';
 import './fracas/fracas';
 
 export default angular.module('app.components', [
@@ -316,7 +316,7 @@ export default angular.module('app.components', [
     'app.traceelementstatus',
     'app.internalcustserialnumrel',
     recordToolUsage.name,
-    //issuedToUpdate.name
+    issuedToUpdate.name,
     "app.serialnumassignments",
     "app.traceconfigmassdataentry",
     "app.gagerr",

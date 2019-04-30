@@ -1,4 +1,4 @@
-// LINT_TAG 8F05B7DFF5E57C55E6DF53A508619357553BA05A5992DC82DEB152DEB30A6A02
+// LINT_TAG 80A5A4FEA0DA81F40CC547F5CF030E21A25A28A66C18DC0CC114C26513F70338
 'use strict';
 import $log from 'hlog';
 import TraceableConfigurationController from '../traceableConfiguration.controller';
@@ -164,21 +164,25 @@ class TcDetailController extends TraceableConfigurationController {
             //this.loadUpperLevelCommentAttachments( this.domain.tcSelectedRow );
 
             this.loadUpperLevelCommentAttachments(this.tcdomain.tcSelectedRow);
-            this.filterChange();
             this.activate();
 
             this.upperLevelAuditComments = "";
             this.lowerLevelAuditComments = "";
             this.initAuditAttachmentBars();
+            
 
             if (this.$state.current.name.includes("traceconfigmassdataentry")) {
-                this.$timeout(function () {
-                    self.tcdomain.accessType = self.stateParams.accessType;
-                    self.tcLowerLevelGridConfig = self.getLowerLevelGridConfig(self.vari[0]);
-                    this.$timeout(() => { self.selectMassDataEntry(); }, 0);
-                    // self.getTcLowerLevelList();
+                this.$timeout(() => {
+                    this.tcdomain.accessType = this.stateParams.accessType;
+                    this.tcLowerLevelGridConfig = this.getLowerLevelGridConfig(this.vari[0]);
+                    this.$timeout(() => {
+                        this.selectMassDataEntry();
+                        this.filterChange();
+                    }, 0);
+                    // this.getTcLowerLevelList();
                 }, 2000);
-
+            } else {
+                this.filterChange();
             }
         });
     }
@@ -1323,7 +1327,7 @@ class TcDetailController extends TraceableConfigurationController {
     }
 
     selectMassDataEntry () {
-        this.tcLowerLevelList = [];
+        // this.tcLowerLevelList = [];
         this.toggleMassUpdateGridConfig( true );
         $( "#shopView" ).removeClass( "btn-info" );
         $( "#fullView" ).removeClass( "btn-info" );
@@ -1333,10 +1337,10 @@ class TcDetailController extends TraceableConfigurationController {
     toggleMassUpdateGridConfig ( activateMassUpdate ) {
         let gridInstance = getGridInstance( this.tcLowerLevelGridContainer );
         let selectionMode = activateMassUpdate ? "multiple" : "single";
-        let checkBoxesMode = activateMassUpdate ? 'always' : 'never';
+        // let checkBoxesMode = activateMassUpdate ? 'always' : 'never';
         gridInstance.beginUpdate();
         gridInstance.option( 'selection.mode', selectionMode );
-        gridInstance.option( 'selection.showCheckBoxesMode', checkBoxesMode );
+        // gridInstance.option( 'selection.showCheckBoxesMode', checkBoxesMode );
         gridInstance.columnOption( "ulSerialNumber", "visible", activateMassUpdate );
         gridInstance.columnOption( "partDesc", "visible", !activateMassUpdate );
         gridInstance.columnOption( "partCriticality", "visible", !activateMassUpdate );
