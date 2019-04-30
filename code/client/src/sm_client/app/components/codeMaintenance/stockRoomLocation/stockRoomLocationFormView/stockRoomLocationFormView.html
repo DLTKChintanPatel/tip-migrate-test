@@ -32,10 +32,10 @@
             <div class="row no-gutters col-sm-12 col-md-12">
                 <div class="col-xs-2 col-sm-3 col-lg-2 col-md-2">
                     <select class="form-control" ng-model="vm.record.stockRoom" ng-options="option.stockRoom as option.stockRoom for option in vm.gtStockRoomList"
-                    ng-change="vm.stockTypeModified(vm.record.stockRoom)" ng-disabled="vm.domain.viewOnly"></select>
+                    ng-change="vm.domain.recordIsEdited(); vm.stockRoomModified()" ng-disabled="vm.domain.viewOnly"></select>
                 </div>
                 <div class="col-xs-7 col-sm-6 col-lg-4 col-md-4">
-                    <input type="text" class="form-control" ng-model="vm.queryData.typeDesc" readonly />
+                    <input type="text" class="form-control" ng-model="vm.stockRoomObj.stockRoomDesc" readonly />
                 </div>
             </div>
         </div>
@@ -53,11 +53,11 @@
             </div>
             <div class="row no-gutters col-sm-12 col-md-12">
                 <div class="col-xs-2 col-sm-3 col-lg-2 col-md-2">
-                    <select class="form-control" ng-model="vm.record.gtype" ng-options="option.stockRoom as option.stockRoom for option in vm.gtStockRoomList"
-                        ng-change="vm.NcTypeModified(vm.queryData.gtype)" ng-disabled="vm.domain.viewOnly"></select>
+                    <select class="form-control" ng-model="vm.record.gtype" ng-options="option.gtype as option.gtype for option in vm.toolTypeList"
+                        ng-change="vm.domain.recordIsEdited(); vm.toolTypeModified()" ng-disabled="vm.domain.viewOnly"></select>
                 </div>
                 <div class="col-xs-7 col-sm-6 col-lg-4 col-md-4">
-                    <input type="text" class="form-control" ng-model="vm.queryData.typeDesc" readonly />
+                    <input type="text" class="form-control" ng-model="vm.toolTypeObj.gtypeDesc" readonly />
                 </div>
             </div>
         </div>
