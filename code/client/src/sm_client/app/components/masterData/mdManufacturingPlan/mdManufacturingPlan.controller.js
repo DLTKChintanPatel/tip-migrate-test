@@ -1,4 +1,4 @@
-// LINT_TAG BC9EAF6B030F0C7558DDF44B95255D9995BA77CCB3CA4DCFA5720FDC4D11CDEB
+// LINT_TAG F74E01D4CE6F6765FF1CFB570651DEF273BC7A0182A3619B41359B16B9A7B296
 'use strict';
 
 import masterDataController from '../masterData.controller';
@@ -219,6 +219,37 @@ class MdManufacturingPlanController extends masterDataController {
                     this.scope.$broadcast('MANUFACTURING_PLAN_RECORD_CHANGED');
                 }
             });
+    }
+
+    cancelPlanRevision() {
+        let params = {
+            manufacturingPlan: this.domain.currentSelectedRecord,
+            businessUnit: this.userData.businessUnit
+        }
+
+        this.service.cancelManufacturingPlanRevision(params).then(data => {
+            if(data.message) {
+                this.showWarningMessage(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
+            } else {
+                alert("OK");
+            }
+        })
+
+    }
+
+    applyPriorReleasedPlan() {
+        let params = {
+            manufacturingPlan: this.domain.currentSelectedRecord,
+            businessUnit: this.userData.businessUnit
+        }
+
+        this.service.applyPriorReleasedManufacturingPlan(params).then(data => {
+            if(data.message) {
+                this.showWarningMessage(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
+            } else {
+                alert("OK");
+            }
+        })
     }
 }
 

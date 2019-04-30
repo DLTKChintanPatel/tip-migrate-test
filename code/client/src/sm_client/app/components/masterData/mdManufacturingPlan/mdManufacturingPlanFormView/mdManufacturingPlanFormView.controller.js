@@ -1,4 +1,4 @@
-// LINT_TAG 4274F01D9DA0B2E3950FD9033FD3C321D4C06985AC85A2447B0E8B4584C921DB
+// LINT_TAG 7B267E35887279874FA8F04C742F8B0C60B1F45A2A3B6845127F3D577ADFA673
 'use strict';
 
 import MdManufacturingPlanController from '../mdManufacturingPlan.controller';
@@ -12,7 +12,7 @@ class MdManufacturingPlanFormViewController extends MdManufacturingPlanControlle
         this.scope = $scope;
         this.dataService = dataService;
         this.domain = mdManufacturingPlanDomain;
-        this.service = mdManufacturingPlanFormViewService;
+        this.mdManufacturingPlanFormViewService = mdManufacturingPlanFormViewService;
         $scope.name = 'mdManufacturingPlanFromView';
         this.userData = this.dataService.getUser().getUserData();
         this.vari = this.dataService.returnLanguage();
@@ -73,7 +73,7 @@ class MdManufacturingPlanFormViewController extends MdManufacturingPlanControlle
             "businessUnit": this.userData.businessUnit,
             "rStatus": 'A'
         };
-        this.service.getGPlanningTypeList(params).then(data => {
+        this.mdManufacturingPlanFormViewService.getGPlanningTypeList(params).then(data => {
             if (data.message) {
                 this.warningMessage = this.getVariMessage(data.message);
             } else {
@@ -95,7 +95,7 @@ class MdManufacturingPlanFormViewController extends MdManufacturingPlanControlle
             "businessUnit": this.userData.businessUnit,
             "rStatus": 'A'
         };
-        this.service.getGPlanningApprovalTypeList(params).then(data => {
+        this.mdManufacturingPlanFormViewService.getGPlanningApprovalTypeList(params).then(data => {
             if (data.message) {
                 this.warningMessage = this.getVariMessage(data.message);
             } else {
@@ -146,7 +146,7 @@ class MdManufacturingPlanFormViewController extends MdManufacturingPlanControlle
                 "businessUnit": this.domain.currentSelectedRecord.businessUnit
             };
             if (ManufacturingPlanCommentsRequestDto.mtsn != null && ManufacturingPlanCommentsRequestDto.mtsn != 0) {
-                this.service.getMemoText( ManufacturingPlanCommentsRequestDto ).then( data => {
+                this.mdManufacturingPlanFormViewService.getMemoText( ManufacturingPlanCommentsRequestDto ).then( data => {
                     if(data.message) {
                         let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
                         this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
@@ -249,7 +249,7 @@ class MdManufacturingPlanFormViewController extends MdManufacturingPlanControlle
             businessUnit: this.domain.currentSelectedRecord.businessUnit
         };
 
-        this.service.saveUpdateManufacturingPlan(params).then(data => {
+        this.mdManufacturingPlanFormViewService.saveUpdateManufacturingPlan(params).then(data => {
             if(data.message) {
                 let message = data.message;
                 if (message == 'ENTER_VALID_PART_NUMBER') {

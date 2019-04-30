@@ -1,4 +1,4 @@
-// LINT_TAG 7EC199134045C4ACF993A4FD084AFC8C372C3C283843FF7F09F1E9CAB7DEBC22
+// LINT_TAG E0755577207DA164376DA05EE4359D5509EACB6931BF9D68C89163D2403B5741
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -7232,6 +7232,14 @@ class DataService {
 
     getManufacturingPlanQueryList(params) {
         return this.doPut("gd/getManufacturingPlanQueryList", params);
+    }
+
+    cancelManufacturingPlanRevision(params) {
+        return this.doPut("gd/cancelManufacturingPlanRevision", params);
+    }
+
+    applyPriorReleasedManufacturingPlan(params) {
+        return this.doPut("gd/applyPriorReleasedManufacturingPlan", params);
     }
 
     getOperationCodeDetailsListForMfg(params) {
