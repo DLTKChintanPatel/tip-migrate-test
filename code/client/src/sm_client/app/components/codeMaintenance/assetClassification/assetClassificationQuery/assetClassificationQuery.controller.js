@@ -1,4 +1,4 @@
-// LINT_TAG AC48B1F1B6DC1DA48BD4787D21798F06D2AA628A55D2F9B8294A176305E02446
+// LINT_TAG E024135BBD9BE56A75EE7AD476876361285FBF78B06D560869B9D303C6FDCEE7
 'use strict';
 import $log from 'hlog';
 import AssetClassificationController from '../assetClassification.controller'
@@ -34,6 +34,7 @@ class AssetClassificationQueryController extends AssetClassificationController {
         this.dataService.listAssetClassification( params )
             .then( data => {
                 $log.info( 'listAssetClassification: ', data );
+                data = data.data;
                 if ( data.message ) {
                     this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
                     angular.element('#warningMesslistAssetClassificationQuery').modal('show');

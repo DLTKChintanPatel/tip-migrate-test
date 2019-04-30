@@ -1,4 +1,4 @@
-// LINT_TAG 3EC3889ADA380B927A47CE59C0AE884C0B9620DC380C27E41F74764D147F26BE
+// LINT_TAG 5F8E9127C877C752C33F3438E27B2A26DD18E43EC2BB68B2C66A72081F0BB36A
 'use strict';
 import AssetClassificationController from '../assetClassification.controller';
 
@@ -36,7 +36,7 @@ class assetClassificationFormViewController extends AssetClassificationControlle
                 self.saveData(self.record);
             }else{
                 self.warningMessage = self.vari[0].ENTER_CLASSIFICATION;
-                this.warningMessOkClickAction = () => {
+                self.warningMessOkClickAction = () => {
                     setTimeout(() => { $('#toolClass').focus(); }, 500);
                 }
                 angular.element('#warningMessassetClassificationFormView').modal('show');

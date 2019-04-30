@@ -1,4 +1,4 @@
-// LINT_TAG D9904CD8C737B6F0B3DBAC3A7D161B05341BD077BCB7039439FDA667FDF71BAE
+// LINT_TAG 33AB792997D9F0C0883622D5C377368B98A9E3A5CF76207975ECC62E27AB381E
 'use strict';
 import AssetCriticalitycodeController from '../assetCriticalitycode.controller'
 
@@ -44,7 +44,7 @@ class AssetCriticalitycodeFormViewController extends AssetCriticalitycodeControl
                 self.saveData(self.record);
             } else {
                 self.warningMessage = self.vari[0].ENTER_ASSET_CRITICALITY_CODE;
-                this.warningMessOkClickAction = () => {
+                self.warningMessOkClickAction = () => {
                     setTimeout(() => { $('#assetCriticalitycode').focus(); }, 500);
                 }
                 angular.element('#warningMessAssetCriticalityFormView').modal('show');
@@ -52,6 +52,7 @@ class AssetCriticalitycodeFormViewController extends AssetCriticalitycodeControl
         });
         $scope.$on('CANCEL_DATA', function () {
             self.record = angular.copy(self.domain.currentSelectedRecord);
+            self.record.priority = (self.domain.currentSelectedRecord.priority).toString();
         });
         $scope.$on('CREATE_DATA', function () {
             self.record = [];

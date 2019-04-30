@@ -1,4 +1,4 @@
-// LINT_TAG F2C57E89D464CAF6E5E7ED49090EF8BD462D7002912E5BD9A340065536ABD992
+// LINT_TAG EEEAAAE8517ABA1FF171386E3A0379E961CDB4CA7E5299E5BE9270E06CD58EA
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -5596,6 +5596,10 @@ class DataService {
         return this.doPut('cm/saveOrUpdateAssetStatusQueryScreen', params);
     }
 
+    deleteAssetStatus(params) {
+        return this.doPut("cm/deleteAssetStatusQueryScreen", params)
+    }
+
     listAssetStatus(params) {
         return this.doPut("cm/assetStatusQueryScreen", params);
     }
@@ -5631,7 +5635,7 @@ class DataService {
     //     return this.doPut("cm/saveOrUpdateAssetCriticality", params);
     // }
     saveUpdateAssetCriticality(params) {
-        return this.doPut("cm/saveOrUpdateAssetCriticality", params);
+        return this.doPut("cm/saveOrUpdateAssetCriticalityCodes", params);
     }
 
     deleteAssetCriticality(params) {

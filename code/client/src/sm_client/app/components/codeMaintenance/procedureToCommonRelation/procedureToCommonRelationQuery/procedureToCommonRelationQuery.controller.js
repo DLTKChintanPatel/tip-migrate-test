@@ -1,4 +1,4 @@
-// LINT_TAG B2D36E9E7448B14994838B2988C05F5C3AFC401450884B6C2C32B4CDA75520E1
+// LINT_TAG 80BA58E1170AE69DAD88FC1B6800EBF92484086B55AB92CE5824110B386F0625
 'use strict';
 import $log from 'hlog';
 import procedureToCommonRelationController from '../procedureToCommonRelation.controller';
@@ -37,7 +37,7 @@ class procedureToCommonRelationQueryController extends procedureToCommonRelation
             let params = {
                 // deptNumber: this.queryData.programCode,
                 // businessUnit: "ERP"
-                businessUnit: "ORA",
+                businessUnit: this.userData.businessUnit,
                 status: "A"
             };
                 this.dataService.listProcedureCode(params)
