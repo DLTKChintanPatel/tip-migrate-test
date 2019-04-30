@@ -1,4 +1,4 @@
-// LINT_TAG EEFB323CE40236E1C5E19292A71B0E04597EC2A27A9977ED47B8B3FC694B1D5A
+// LINT_TAG F094248425ADBBB41884F08BBAF32AD76228FD8FB288F7A7956AA230E2F151EA
 // import '../../styles/devExTheme.css!';
 import angular from 'angular';
 import './nonconformance/nonconformance';
@@ -164,7 +164,6 @@ import './configurationInterface/configurationInterface';
 import recordToolUsage from './gageAndTool/process/transactions/recordToolUsage/recordToolUsage';
 import './gageAndTool/process/gageRR/gageRR';
 import issuedToUpdate from './gageAndTool/process/transactions/issuedToUpdate/issuedToUpdate';
-import './fracas/fracas';
 
 export default angular.module('app.components', [
     'app.nonconformance',
@@ -320,7 +319,6 @@ export default angular.module('app.components', [
     "app.serialnumassignments",
     "app.traceconfigmassdataentry",
     "app.gagerr",
-    riSkipLotGeneral.name,
-    "app.fracas"
+    riSkipLotGeneral.name
 ])
     .controller('ComponentController', ComponentController);
