@@ -163,7 +163,7 @@ import './configurationInterface/configurationInterface';
 //import approvalGroup from './codeMaintenance/approvalGroup/approvalGroup';
 import recordToolUsage from './gageAndTool/process/transactions/recordToolUsage/recordToolUsage';
 import './gageAndTool/process/gageRR/gageRR';
-//import issuedToUpdate from './gageAndTool/process/transactions/issuedToUpdate/issuedToUpdate';
+import issuedToUpdate from './gageAndTool/process/transactions/issuedToUpdate/issuedToUpdate';
 
 export default angular.module('app.components', [
     'app.nonconformance',
@@ -315,7 +315,7 @@ export default angular.module('app.components', [
     'app.traceelementstatus',
     'app.internalcustserialnumrel',
     recordToolUsage.name,
-    //issuedToUpdate.name
+    issuedToUpdate.name,
     "app.serialnumassignments",
     "app.traceconfigmassdataentry",
     "app.gagerr",
