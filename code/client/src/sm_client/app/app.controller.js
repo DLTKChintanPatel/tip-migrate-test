@@ -1,4 +1,4 @@
-// LINT_TAG FF8BB48779C646FD801A423E41BF286D4B1567F1FF6BB072067C09BCB1B55C98
+// LINT_TAG 70D5F140C11AA56E39204419EBDA1959BAE4B3A963DC53B7B467BFA0CB6BF7F4
 'use strict';
 import $log from 'hlog';
 import ComponentController from './components/components.controller';
@@ -3855,6 +3855,12 @@ class AppController extends ComponentController {
                                         "url": "app.codemaintenance.findingcode.findingcodequery",
                                         "accessType": this.userData.menuAccessMap.MDfrmFinding953 ? this.userData.menuAccessMap.MDfrmFinding953.accessType : "N"
                                     },
+                                    // {
+                                    //     "isVisible": this.userCanViewPage('MDfrmFracasIdentifier953'),
+                                    //     "name": lang.FRACAS_IDENTIFIER,
+                                    //     "url": "app.fracas.fracaslist",
+                                    //     "accessType": this.userData.menuAccessMap.MDfrmFinding953 ? this.userData.menuAccessMap.MDfrmFinding953.accessType : "N"
+                                    // },
                                     {
                                         "name": lang.LOCATION_CODE,
                                         "url": "app.codemaintenance.locationcode.locationcodequery",

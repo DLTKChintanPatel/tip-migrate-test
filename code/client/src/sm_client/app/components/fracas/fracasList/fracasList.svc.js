@@ -1,4 +1,4 @@
-// LINT_TAG 7EA5FCD0D8984D87A3A33072F14A06541A08F79CBC8D75115AEA2828E49C4FC4
+// LINT_TAG B7DFF7C2E8915FDEB2DB57958B0B0666D06FB2DCEFB65CEA9E85F6966E2DDD8F
 'use strict';
 import $log from 'hlog';
 
@@ -7,6 +7,32 @@ class fracasListService {
         $log.info("fracasListService");
         this.dataService = dataService;
     }
+
+    getFracasIdentifierList(params) {
+        return dataService.getgFracasIdentifierList(params).then(result => result.data);
+    }
+
+    getFracasListColumns(lang) {
+       
+        return [
+            {
+                "alignment": "center",
+                "dataField": 'fracasIdentifier',
+                "caption":   lang.FRACAS_IDENTIFIER
+            },
+            {
+                "alignment": "center",
+                "dataField": 'description',
+                "caption":   lang.DESCRIPTION
+            },
+            {
+                "alignment": "center",
+                "dataField": 'businessUnit',
+                "caption":   lang.BUSINESS_UNIT
+            }
+        ];
+    }
+ 
 
     static factory(dataService) {
         return new fracasListService(dataService);

@@ -1,9 +1,9 @@
-// LINT_TAG 8441C11911927DB243FF804A6427BF6D6F5A06A62B528644AA65D4930437DE60
+// LINT_TAG 61AE5FE07260514254F00762DE8A085B3D7C02BAD003E0D037B915442463BC7C
 'use strict';
 import $log from 'hlog';
 import FracasController from '../fracas.controller';
 import GridController from '../../grid/grid.controller';
-import { getGridInstance, getToolBarConfig, initGridStateStoring } from '../../grid/grid.controller';
+import { gridDoubleClick, getGridInstance, getToolBarConfig, initGridStateStoring } from '../../grid/grid.controller';
 
 //This controller is used by the shopFloorExecution directive.  It just passes the name to shopFloorExecutionController
 //Place any required functionality for shopFloorExecution state in shopFloorExecutionController, not here.
@@ -12,8 +12,126 @@ class FracasListController extends FracasController {
         super( 'fracasList', dataService, fracasDomain, fracasListService, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService );
         
         this.fracasListService = fracasListService;
+
+        this.fracasGridContainer = enums.FRACAS_LIST_GRID_CONTAINER;
+        this.fracasGenericName = enums.FRACAS_LIST_GRID_GENERIC_NAME;
+        this.fracasGridConfig = this.getGridConfig(this);
+
+
+    }
+
+    clearQuery() {
+        this.domain.queryFracas = "";
+        this.domain.queryDesc = "";
+    }
+
+    runQuery() {
+        let params = {};
+        params.businessUnit = this.userData.businessUnit;
+        params.rStatus = this.domain.active ? 'A' : 'I';
+        params.fracasIdentifier = this.domain.queryFracas;
+        params.description = this.domain.queryDesc;
+        let self = this;
+        this.fracasListService.getFracasIdentifierList(params).then( data => {
+            $log.info("runQuery results: ", data);
+            if(data.message) {
+                let warningMessage = self.getVariMessage(data.message);
+                self.messageDialogBoxService.show(warningMessage, self.enums.MESSAGE_DIALOG_BOX.OK);
+            } else {
+                self.domain.fracasListGridData = data.gFracasIdentifierList;
+            }
+        });
     }
     
+    getGridConfig(self) {
+        $log.info("getGridConfig")
+        let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
+        gridConfig.columns = self.fracasListService.getFracasListColumns( self.vari[0] );
+        gridConfig.columnAutoWidth = true;
+        gridConfig.editing = {
+            "mode": 'row'
+        };
+        gridConfig.bindingOptions = {
+            "dataSource":            'vm.results',
+            'editing.allowUpdating': false,
+            'editing.allowDeleting': false,
+            'editing.allowAdding':   false,
+        };
+        gridConfig.paginate = false;
+        gridConfig.scrolling = {
+            "mode": 'virtual'
+        };
+        let superOnContentReady = gridConfig.onContentReady;
+        gridConfig.onContentReady = ( e ) => {
+            $log.info( 'onContentReady', e );
+            superOnContentReady( e );
+            var dataGrid = getGridInstance( this.gtProcessGridContainer );
+            
+            let filter = dataGrid.getCombinedFilter();
+            $log.info( 'filter', filter );
+            let sortOptions = dataGrid.getDataSource() ? dataGrid.getDataSource().sort() : null;
+
+            var lastSelectedRow = self.domain.selectedRow;
+            var keys = dataGrid.getSelectedRowKeys();
+            if ( keys.length == 0 && lastSelectedRow == null ) {
+                e.component.selectRowsByIndexes( 0 );
+                if ( e.component.getSelectedRowsData( 0 )[0] ) {
+                    e.component.selectRowsByIndexes( 0 );
+                    //self.setHeaderInfo(e.component.getSelectedRowsData(0)[0], this.parentScope);
+                    self.domain.selectedRow = e.component.getSelectedRowsData( 0 )[0];
+                    self.domain.currentRecordIndex = 0;
+                }
+            } else if ( lastSelectedRow ) {
+                e.component.selectRowsByIndexes( e.component.getRowIndexByKey( lastSelectedRow ) );
+                //self.setHeaderInfo(lastSelectedRow, this.parentScope);
+            }
+
+            this.domain.mapSource.filter( filter ? filter : null );
+            this.domain.mapSource.sort( sortOptions ? sortOptions : null );
+
+            this.domain.currentGridResults = this.domain.mapSource.store()._array;
+
+            if ( filter || sortOptions ) {
+                this.domain.gtMapSource.load()
+                    .done( function ( items ) {
+                        $log.info( 'My filtered datasource', items );
+                        self.domain.currentGridResults = items;
+                        if ( !self.firstLoad ) {
+                            self.domain.currentRecordIndex = 0;
+                            self.domain.selectedRow = self.domain.currentGridResults[self.domain.currentRecordIndex];
+                            self.changeSelectedRow();
+                        } else {
+                            self.firstLoad = false;
+                        }
+                    } );
+            }
+            
+        };
+        gridConfig.onSelectionChanged = ( e ) => {
+            $log.info( 'onSelectionChanged', e );
+        };
+        gridConfig.onRowClick = ( e ) => {
+            $log.info( 'onRowClick', e );
+            if ( e.key ) {
+                self.domain.selectedRow = e.data;
+                self.domain.origRow = angular.copy(self.domain.selectedRow);
+            }
+            if (gridDoubleClick(e)) {
+                this.$state.go("app.fracas.fracasdetail");
+            }
+        };
+        gridConfig.stateStoring = initGridStateStoring( this, this.gtProcessGridContainer, this.gtProcessGenericName );
+        gridConfig.onToolbarPreparing = ( e ) => getToolBarConfig( e, this, this.gtProcessGridContainer, this.gtProcessGenericName, this.gridConfigList, this.vari[0] );
+
+        return gridConfig;
+    }
+    
+
+    changeSelectedRow () {
+        let dataGrid = getGridInstance( this.fracasGridContainer );
+        dataGrid.selectRows( [ this.domain.selectedRow ], false );
+    }
+
     
 }
 

@@ -1,4 +1,4 @@
-// LINT_TAG 64C9BBFFC5E6A539211E1C40296142904F8AD5868788313E04B23800279DB8BA
+// LINT_TAG 76E11302244CF039457B8B758D7A076F7B6814ED6112CC033597ADD4B4E2E550
 'use strict';
 
 class Enums {
@@ -993,6 +993,10 @@ class Enums {
         // DM module setup
         this.DM_HEADER_PAGE_LIST_GRID_CONTAINER = "dmHeaderPageListGridContainer";
         this.DM_HEADER_PAGE_LIST_GRID_GENERIC_NAME = "dmHeaderPageListGridGenericName";
+
+        // FRACAS Identifier
+        this.FRACAS_LIST_GRID_CONTAINER = "fracasListGridContainer";
+        this.FRACAS_LIST_GRID_GENERIC_NAME = "fracasListGridGenericName";
 
         // Maintenance Details
         this.PREVENT_DEFAULT_GRID_CONTAINER = 'preventDefaultGridContainer';

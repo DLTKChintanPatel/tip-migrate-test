@@ -1,4 +1,4 @@
-// LINT_TAG 1BC1D6DB9C1118283B45017CA1B304AB8671BBC8C8027F355572BEBE83AC30D7
+// LINT_TAG 82F0D38949F93AE964B8DD7FFBD7C80E2701E864C1ACE34E51AF8CBB51CB7B61
 'use strict';
 import angular from 'angular';
 import 'angular-ui-router';
@@ -6,8 +6,11 @@ import 'angular-sanitize';
 import * as jQuery from 'jquery';
 import * as Globalize from 'jquery/globalize';
 import * as dx from 'DevExpress';
+import fracasDetailComponent from './fracasDetail.component';
+import fracasDetailService from './fracasDetail.svc';
 
-let fracasDetail = angular.module('fracasdetail', [
+
+let fracasDetail = angular.module('fracasDetail', [
 	'ui.router','dx','ngSanitize','app.common'
 ])
     .config(($stateProvider, $urlRouterProvider)=>{

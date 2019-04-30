@@ -1,4 +1,4 @@
-// LINT_TAG F2C57E89D464CAF6E5E7ED49090EF8BD462D7002912E5BD9A340065536ABD992
+// LINT_TAG 43F4856B7B6A75E98F17925351C1E1D3418758ED27DFFBC39FD58E0A47113846
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -1601,6 +1601,14 @@ class DataService {
 
     getFracasIdentifierList(params) {
         return this.doPut('find/getActiveorDeactiveFracasIdentifierList', params);
+    }
+
+    getgFracasIdentifierList(params) {
+        return this.doPut('fracas/getFracasIdentifierList', params);
+    }
+
+    saveFracasIdentifier(params) {
+        return this.doPut('fracas/saveFracasIdentifier', params);
     }
 
     getCustomerTypeList(params) {
