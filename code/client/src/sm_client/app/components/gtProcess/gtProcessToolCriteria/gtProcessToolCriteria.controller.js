@@ -1,4 +1,4 @@
-// LINT_TAG 4FC9924D7537A770A88C6D5AF820F9ECD277B3ED50186119040BDDE7EAF0156A
+// LINT_TAG 358C68646B99FEF981BC14684A87C2CD649261C758E53721A31410CC439E1A0
 'use strict';
 import $log from 'hlog';
 import moment from 'moment';
@@ -26,6 +26,7 @@ class GtProcessToolCriteriaController extends GtProcessController {
         this.gtCriteriaGridContainer = 'gtCriteriaGridContainer';
         this.toolNumEntry = { "toolNum": "", "toolNumDesc": "", "toolBeingValidated": false }; //Tool entered on record tools dialog
         this.criteriaToolUsageData = []; //Dataset used by the record tools grid.
+        this.$state = $state;
 
         $scope.$on( 'tip:logout', ( event ) => {
             $log.info( "processToolCriteria tip:logout", event );
@@ -49,6 +50,10 @@ class GtProcessToolCriteriaController extends GtProcessController {
             self.domain.resetToolCriteria();
             self.gtToolCriteriaGridData = self.domain.toolCriteria ? self.domain.toolCriteria : [];
             self.loadInspectionData();
+        } );
+
+        $scope.$on( 'GT_PROCESS_CHANGED', function () {
+           self.$state.go(self.$state.current, {}, {reload: true}); 
         } );
 
         $scope.$on('tip:logout', () => {
