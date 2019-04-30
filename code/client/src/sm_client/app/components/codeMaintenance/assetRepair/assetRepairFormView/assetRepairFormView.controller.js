@@ -1,9 +1,11 @@
-// LINT_TAG 25226B12D8C4A73165DD675979570D345250BF181B3ED4D7E9A9255CE533CF2A
+// LINT_TAG F1906B8BC88E11341FF1003800717E834AA3E6BDE1B2E275161198D0DA5E6384
 'use strict';
 import AssetRepairController from '../assetRepair.controller';
 import { openLoginIdFindForm } from '../../../common/loginIdFindForm/loginIdFindForm.controller';
 import {openWorkOrderFindForm} from '../../../common/workOrderFindForm/workOrderFindForm.controller';
 import { openCaCategoryFindForm} from '../../../common/caCategoryFindForm/caCategoryFindForm.controller';
+import { openPoNumberFindForm } from '../../../common/poNumberFindForm/poNumberFindForm.controller';
+import { openAssetNumberFindForm } from '../../../common/assetNumberFindForm/assetNumberFindForm.controller';
 
 class assetRepairFormViewController extends AssetRepairController {
     constructor(assetRepairFormViewService, dataService, $state, assetrepairdomain, $stateParams, $q, $scope, $location, $timeout, assetrepairservice) {
@@ -29,16 +31,32 @@ class assetRepairFormViewController extends AssetRepairController {
            
         }
 
+        $( "#commentsText" ).prop('contenteditable', !this.domain.viewOnly );
+
         if(this.domain.recordEdited){
             this.record = {
                 businessUnit: this.userData.businessUnit
              }
         }
 
+        this.commentAttachmentSetting = {
+            "isViewOnly":          false,
+            "moduleType":          "GT",
+            "canInsertAttachment": true,
+            "maxAttachmentSize":   0,
+            "allowProprietary":    false,
+            "canShowProprietary":  false,
+            "businessUnit":        "",
+            "attachmentGrp":       0,
+            "viewingDoc":          false
+        };
+        this.setupAttachBars( this.commentAttachmentSetting );
+
         let self = this;
 
         $scope.$on( 'RECORD_CHANGED', function ( ) {
             self.record = angular.copy(self.domain.currentSelectedRecord);
+            self.commentAttachmentSetting.attachmentGrp = self.record.attachmentGrp;
         } );
         $scope.$on( 'SAVE_DATA', function ( ) {
             if(self.record.toolNum && self.record.toolNum != ""){
@@ -53,6 +71,7 @@ class assetRepairFormViewController extends AssetRepairController {
         } );
         $scope.$on( 'CANCEL_DATA', function ( ) {
             self.record = angular.copy(self.domain.currentSelectedRecord);
+            self.commentAttachmentSetting.attachmentGrp = self.record.attachmentGrp;
         } );
         $scope.$on( 'CREATE_DATA', function ( ) {
             self.record = [];
@@ -82,6 +101,7 @@ class assetRepairFormViewController extends AssetRepairController {
     loginIdFindFormGridClickOK(rowData){
         angular.element('#loginIdQuery').modal('hide');
        this.record.loginid=rowData[0].loginId;
+       this.recordEdited();
         
     }
     openWorkOrderFindForm(){
@@ -90,7 +110,8 @@ class assetRepairFormViewController extends AssetRepairController {
     }
     selectWorkOrderFind(rowData){
         angular.element('#WorkOrderFind').modal('hide');
-        this.record.workOrder=rowData.workOrder;
+        this.record.workOrder = rowData.workOrder;
+        this.recordEdited();
     }
     openCaCategoryFindForm(){
         angular.element('#caCategoryQuery').modal('show');
@@ -99,6 +120,33 @@ class assetRepairFormViewController extends AssetRepairController {
     caCategoryFindFormGridClickOK(rowData){
         angular.element('#caCategoryQuery').modal('hide');
         this.record.categoryCode=rowData.caCategory;
+        this.recordEdited();
+    }
+    openPoNumberFindForm(){
+        angular.element('#poNumberQuery').modal('show');
+        openPoNumberFindForm(this);
+    }
+
+    poNumberFindFormGridClickOK(rows){
+        angular.element('#poNumberQuery').modal('hide');
+        this.record.poNumber = rows[0].poNumber;
+        this.recordEdited();
+    }
+
+    openToolNumberFindForm(){
+        angular.element('#assetNumberQuery').modal('show');
+        openAssetNumberFindForm(this);
+    }
+
+    assetNumberFindFormGridClickOK(rows, multi){
+        angular.element('#assetNumberQuery').modal('hide');
+        this.record.toolNum = rows[0].toolNum;
+        this.recordEdited();
+    }
+
+    commentAttachmentSaveEvent(attachment){
+        this.recordEdited();
+        this.record.attachmentGrp = attachment;
     }
     warningMessOkClick() {
         let action = this.warningMessOkClickAction;
@@ -106,6 +154,11 @@ class assetRepairFormViewController extends AssetRepairController {
         if(action) {
             action();
         }
+    }
+
+    recordEdited(){
+         this.domain.saveDataDisable = false;
+         this.domain.recordEdited = true;
     }
 }
 
