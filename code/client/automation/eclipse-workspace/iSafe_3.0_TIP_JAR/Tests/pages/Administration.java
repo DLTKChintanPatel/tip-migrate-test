@@ -20,7 +20,6 @@ import baseClass.BaseClass;
 import iSAFE.ApplicationKeywords;
 
 public class Administration extends ApplicationKeywords {
-
 	private static final String table = "Table Rows#xpath=//div[@id='acSecurityGroupGridContainer']";
 	private static final String table_containerID = "Table Rows#xpath=//tipgrid";
 	private static final String table_Approvalgroup = "Table Rows#xpath=//div[@id='findLoginIdQueryResult']";
@@ -6982,16 +6981,22 @@ public void validateInputFieldDisplayedI2(String fieldName) {
 
 }
 
+public void verifyFailedLoginCountisZero(String fieldValue) {
+	try {
+		String inputBox = "" + fieldValue + " input box #xpath=//label[text()='" + fieldValue
+				+ "']/parent::div/following-sibling::div//input[@type = 'number']";
+		String inputvalue = findWebElement(inputBox).getAttribute("value");
+		int failureCount = Integer.parseInt(inputvalue);
+		if (isElementDisplayed(inputBox) && failureCount == 0) {
+			testStepPassed("Number of failed login count is:" + failureCount + ".");
+		} else {
+			testStepFailed(
+					"Number of failed login count is not: 0");
 
+		}
+	} catch (Exception e) {
+		testStepFailed(e.getMessage());
+	}
 }
 
-
-
-
-
-	
-	
-	
-	
-	
-
+}

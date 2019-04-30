@@ -144,15 +144,6 @@ public class TC003_04_LoginID extends ApplicationKeywords{
 		administration.verifyHeaderButtoninEditMode("Cancel");
 		clickOnConfigurationButton("Cancel", "pageContent");
 		
-		//WR-V-35484-0004.21
-		testStepInfo("WR-V-35484-0004.21");
-/*		if(Integer.parseInt(administration.getFieldValue("Failed Login Count")) > 0) {
-			clickOnButton("Clear Failed Login Count");
-			administration.clickonPopupButton("Clear Failed Login Count?", "Yes");
-		}
-		administration.verifyButtonDisabled("Clear Failed Login Count");
-		*/
-		
 		//TODO: WR-V-35484-0004.22
 		//WR-V-35484-0004.23 - Out of Scope: Requirement is only checking something visual.
 		//TODO: WR-V-35484-0004.24
@@ -407,6 +398,7 @@ public class TC003_04_LoginID extends ApplicationKeywords{
 		
 		testStepInfo("WR-V-35484-0004.20");		
 		logout();
+		login("Admin", "admn");
 		login("Admin", "admin");
 		accessControl.enterQueryDetails(loginIdFieldName, "admin");
 		clickOnButton("Ok");
@@ -415,7 +407,35 @@ public class TC003_04_LoginID extends ApplicationKeywords{
 		administration.verifyFailedLoginCount("Failed Login Count");
 		accessControl.buttonIsEnabled("reporting", "Clear Failed Login Count");
 		administration.verifyFailedLoginCount("Failed Login Count");
+		//accessControl.verifyFailedLoginCount("Failed Login Count");
+			
+		//WR-V-35484-0004.21
+		testStepInfo("WR-V-35484-0004.21");
+		if(Integer.parseInt(administration.getFieldValue("Failed Login Count")) > 0) {
+			clickOnButton("Clear Failed Login Count");
+			administration.clickonPopupButton("Clear Failed Login Count?", "Yes");
+		}
+		administration.verifyButtonDisabled("Clear Failed Login Count");
 		
+		
+		testStepInfo("WR-V-35484-0004.22");		
+		logout();
+		login("Admin", "admn");
+		login("Admin", "admin");
+		accessControl.enterQueryDetails(loginIdFieldName, "admin");
+		clickOnButton("Ok");
+		administration.clickOnExistingRow("Login ID", "admin", loginListResultsGridId);
+		administration.clickOnTabs("Logins");
+		administration.verifyFailedLoginCount("Failed Login Count");
+		accessControl.verifyButtonisNotDisabled("Clear Failed Login Count", "pageContent");
+		
+		testStepInfo("WR-V-35484-0004.24");
+		clickOnButton("Clear Failed Login Count");
+		accessControl.verifypopupisDisplayed("Clear Failed Login Count?");
+		
+		testStepInfo("WR-V-35484-0004.25");
+		accessControl.clickonPopupButton("Clear Failed Login Count?", "Yes");
+		administration.verifyFailedLoginCountisZero("Failed Login Count");
 		
 		if(accessControl.testFailure || administration.testFailure) {
 			this.testFailure = true;

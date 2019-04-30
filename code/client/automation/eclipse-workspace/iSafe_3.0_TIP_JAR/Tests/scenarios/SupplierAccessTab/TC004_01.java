@@ -109,6 +109,12 @@ accessControl.verifyConfigurationButtonisPresent("Audit Trail");
 testStepInfo("WR-V-35484-0006.20");
 accessControl.verifyConfigurationButtonisPresent("All Business Units");
 
+/*testStepInfo("WR-V-35484-0006.21");
+clickOnButton("All Business Units");
+administration.verifyTableContains("Supplier",suppilerFieldValue1 , AllBussinessUnitGridId);
+administration.verifyTableContains("Site Code",sitecode1 , AllBussinessUnitGridId);
+administration.verifyTableContains("Site Code",sitecode1 , AllBussinessUnitGridId);
+administration.verifyTableContains("Bussiness Unit",bussinessUnit , AllBussinessUnitGridId);*/
 
 testStepInfo("Delete existing table row");
 /*accessControl.deleteSuppilerExistingGridRow("reporting", "Delete");

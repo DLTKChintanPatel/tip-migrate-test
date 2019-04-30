@@ -123,7 +123,13 @@ accessControl.verifyConfigurationButtonisPresent("Audit Trail");
 testStepInfo("WR-V-35484-0007.21");
 accessControl.verifyConfigurationButtonisPresent("All Business Units");
 
-
+/*//WR-V-35484-0007.22
+testStepInfo("WR-V-35484-0007.22");
+clickOnButton("All Business Units");
+adminstration.verifyTableContains("Project", projectFieldValue ,AllBussinessUnitGridId );
+adminstration.verifyTableContains("Project Access",projectAccess , AllBussinessUnitGridId);
+adminstration.verifyTableContains("Bussiness Unit",bussinessUnit , AllBussinessUnitGridId);*/
+		
 if(accessControl.testFailure || adminstration.testFailure) {
 this.testFailure = true;
 }

@@ -243,7 +243,7 @@ public class TC_019_01_CountryCode extends ApplicationKeywords{
 		
 
 		//WR-IV-AC/NC-0007.03
-		testStepInfo("WR-IV-AC/NC-0007.03");
+		testStepInfo("WR-IV-AC/NC-0007.03new");
 		clickOnAccessControlTab("Menu Item Access");
 		accessControl.clickOnExistingGridColumn("Security Group", "SUPERUSER", "tab_identification");
 		accessControl.selectDropdownMenuItemAccessValue("AC");

@@ -2314,9 +2314,45 @@ public void validateInputFieldContainsNegativeValues(String type, String fieldNa
 	} catch (Exception e) {
 	testStepFailed(e.getMessage());
 	}
+}
+	public void verifychangesaborted() {
+		try
+		{
+		
+		String title = "Title#xpath=//legend[@title='General']";
+		  
+			if (isElementDisplayed(title)) {
+
+				testStepPassed("On clicking cancel button changes aborted successfully ");
+			} else {
+				testStepFailed("On clicking cancel button changes not aborted ");
+			}
+		}
+	catch (Exception e) {
+		testStepFailed("Failed to cancel changes"+e.getMessage());
+		}
+	}
+	public void verifychangesSaved(String model, String bussinessUnit) {
+		try
+		{
+		
+		String inputBox = "lastLoggedIn Value#xpath=//input[@ng-model='" + model + "']";
+		String inputBoxValue = findWebElement(inputBox).getAttribute("value");
+		testStepPassed(inputBoxValue + "is displayed");
+		if (inputBoxValue.equals(bussinessUnit)) { 
+
+				testStepPassed("On clicking Ok button changes saved successfully ");
+			} else {
+				testStepFailed("On clicking save button changes not saved ");
+			}
+		}
+		
+		catch (Exception e) {
+			testStepFailed("Failed to save changes"+e.getMessage());
+			}
+		}
 
 	}
 
 
 	
-}

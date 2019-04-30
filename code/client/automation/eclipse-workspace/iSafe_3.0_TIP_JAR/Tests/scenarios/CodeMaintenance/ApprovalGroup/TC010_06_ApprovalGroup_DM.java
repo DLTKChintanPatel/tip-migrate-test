@@ -99,10 +99,10 @@ public class TC010_06_ApprovalGroup_DM extends ApplicationKeywords{
 			clickOnConfigurationButton("New","tab_secGrpToNcType");
 			administration.verifyGridContainingNewCheckboxDefaultValue("Primary DM Email Recipient", "false");
 			clickOnConfigurationButton("Cancel","tab_secGrpToNcType");
-/*			//WR-V-35484-0360.14
+			//WR-V-35484-0360.14
 			testStepInfo("WR-V-35484-0360.14");
 			administration.clickOnExistingRow("Revised By", loginId, "tab_secGrpToNcType");
-			administration.verifyUserMaytoChangeGridCheckboxValue("Primary DM Email Recipient");*/
+			administration.verifyUserMaytoChangeGridCheckboxValue("Primary DM Email Recipient");
 			//WR-V-35484-0360.13
 			testStepInfo("WR-V-35484-0360.13");
 			administration.verifyUserMaytoChangeGridCheckboxValue("Primary DM Email Recipient");
@@ -114,14 +114,14 @@ public class TC010_06_ApprovalGroup_DM extends ApplicationKeywords{
 			clickOnConfigurationButton("New","tab_secGrpToNcType");
 			administration.verifyGridContainingNewCheckboxDefaultValue("Use for DM Escalation", "false");
 			clickOnConfigurationButton("Cancel","tab_secGrpToNcType");
-/*			//WR-V-35484-0360.17
+			//WR-V-35484-0360.17
 			testStepInfo("WR-V-35484-0360.17");
 			administration.clickOnExistingRow("Revised By", loginId, "tab_secGrpToNcType");
 			administration.verifyUserMaytoChangeGridCheckboxValue("Use for DM Escalation");
 			//WR-V-35484-0360.15
 			testStepInfo("WR-V-35484-0360.15");
 			administration.verifyUserMaytoChangeGridCheckboxValue("Use for DM Escalation");
-			clickOnConfigurationButton("Save","tab_secGrpToNcType");*/
+			clickOnConfigurationButton("Save","tab_secGrpToNcType");
 
 			//WR-V-35484-0360.11
 			testStepInfo("WR-V-35484-0360.11");
@@ -133,7 +133,7 @@ public class TC010_06_ApprovalGroup_DM extends ApplicationKeywords{
 			clickOnConfigurationButton("Save","tab_secGrpToNcType");
 			administration.verifyUserCanEditExistingRow("Login ID","indium1", "tab_secGrpToNcType");
 			
-			/*//WR-V-35484-0360.16
+			//WR-V-35484-0360.16
 			testStepInfo("WR-V-35484-0360.16");
 			clickOnConfigurationButton("New","tab_secGrpToNcType");
 			administration.clickonRightScopeIcon("Login ID");
@@ -144,14 +144,14 @@ public class TC010_06_ApprovalGroup_DM extends ApplicationKeywords{
 			clickOnConfigurationButton("Save","tab_secGrpToNcType");
 			administration.verifyGridContainingApprovalCheckboxisDefaultValue(loginId3,"Use for DM Escalation", "false");
 			
-*/
+
 			//WR-V-35484-0360.10
 			testStepInfo("WR-V-35484-0360.10");
 			administration.clickOnExistingColumn("gridListContainer","Login ID","indium1");
 			clickOnConfigurationButton("Delete","tab_secGrpToNcType");
 			administration.clickonDeletePopupButton("Delete Record","Yes");
 			
-/*			//To delete all existing Rows	
+			//To delete all existing Rows	
 			waitTime(2);
 			administration.deleteApprovalGroupExistingGridRow("Login ID","tab_secGrpToNcType", "Delete","Delete Record","Yes");
 
@@ -214,7 +214,7 @@ public class TC010_06_ApprovalGroup_DM extends ApplicationKeywords{
 			clickOnButton("Query");
 			administration.verifyFindFormDataNotPresent();
 			accessControl.clickOnOkButtonForFindProject("loginIdQuery","Cancel");
-			clickOnConfigurationButton("Cancel","tab_secGrpToNcType");*/
+			clickOnConfigurationButton("Cancel","tab_secGrpToNcType");
 			
 			//Out of Scope WR-V-35484-0360.18
 					

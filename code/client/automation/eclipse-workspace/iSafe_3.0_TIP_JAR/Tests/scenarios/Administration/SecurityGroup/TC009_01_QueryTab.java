@@ -228,12 +228,17 @@ public class TC009_01_QueryTab extends ApplicationKeywords{
 		testStepInfo("WR-V-35484-0100.39");
 		administration.verifyCheckboxisIntermediate("Allow User to modify Alternate Operation checkbox on the Routing", "mixed");
 
+		//WR-V-35484-0100.40
+		testStepInfo("WR-V-35484-0100.40");
+		administration.verifyActiveCheckboxisActive(" Active");
+		
 		//WR-V-35484-0100.111
 		testStepInfo("WR-V-35484-0100.111");
 		administration.verifyActiveCheckboxisActive(" Active");
 		administration.enterDatainInputBox("Security Group","");
 		clickOnButton("Ok");
 		administration.verifyListRecords("Active","acSecurityGroupGridContainer");
+	
 
 		//WR-V-35484-0100.08
 		testStepInfo("WR-V-35484-0100.08");

@@ -191,7 +191,7 @@ public class TC013_01_ActivationTab extends ApplicationKeywords {
 	}
 
 	public void logout() {
-		try {
+		try { 
 			login_logout = new Login_Logout(obj);
 			login_logout.logout();
 			if (login_logout.testFailure) {

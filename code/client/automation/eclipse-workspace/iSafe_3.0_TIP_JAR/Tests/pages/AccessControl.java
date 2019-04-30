@@ -79,12 +79,16 @@ public class AccessControl extends ApplicationKeywords {
 	}
 
 	public void verifyButtonisNotDisabled(String fieldLabel, String id) {
-		WebElement button = driver
-				.findElement(By.xpath("//div[@id='" + id + "']//button[text()='" + fieldLabel + "']"));
-		if (button.isEnabled()) {
-			testStepPassed(fieldLabel + " button is enable in edit mode");
-		} else {
-			testStepFailed(fieldLabel + " button is not enable in edit mode");
+		try {
+			WebElement button = driver
+					.findElement(By.xpath("//div[@id='" + id + "']//button[text()='" + fieldLabel + "']"));
+			if (button.isEnabled()) {
+				testStepPassed(fieldLabel + " button is enable in edit mode");
+			} else {
+				testStepFailed(fieldLabel + " button is not enable in edit mode");
+			}			
+		} catch (Exception e) {
+			testStepFailed(e.getMessage());
 		}
 	}
 
@@ -4502,6 +4506,38 @@ public class AccessControl extends ApplicationKeywords {
 		}
 		
 
+	}
+	
+	/*public void verifyFailedLoginCount(String fieldValue) {
+		try {
+			String inputField = ""+fieldValue+" input field//label[text()='"+fieldValue+"']/parent::div/following-sibling::div/input";
+			String inputFieldValue = getAttributeValue(inputField, "value");
+			int fieldValues = Integer.parseInt(inputFieldValue);
+			if(fieldValues > 0) {
+				testStepPassed(""+fieldValue+" value is "+fieldValues+"");
+			}
+			else {
+				testStepFailed(""+fieldValue+" value is 0");
+			}
+		} catch (Exception e) {
+			testStepFailed(fieldValue+" input field is not present");
+		}
+	}*/
+	
+	
+	public void verifypopupisDisplayed(String fieldLabel) {
+		try {
+			String popup =fieldLabel+" popup#xpath=//div[normalize-space(text())='"+fieldLabel+"']";
+			if (isElementDisplayed(popup)) {
+				testStepPassed(fieldLabel + " popup is displayed");
+			} else {
+				testStepFailed(fieldLabel + " popup is not displayed");
+			}
+			
+		} catch (Exception e) {
+			testStepFailed(fieldLabel + " popup is not present");
+		}
+		
 	}
 
 }
