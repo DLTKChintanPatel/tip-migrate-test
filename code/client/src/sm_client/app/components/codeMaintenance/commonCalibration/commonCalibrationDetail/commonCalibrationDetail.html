@@ -411,14 +411,14 @@
                                     </div>
                                     <div class="row margin-btn-rows">
                                         <div class="col-sm-6">
-                                            <label class="wrap-lablel" style="width:160px;" ng-attr-title="{{vm.vari[0].GD_AND_T}}">{{vm.vari[0].GD_AND_T
-                                                }}</label>
-                                                <select class="form-control" style="font-family: verisurfgdt;" ng-model="vm.critRecord.gdtPrimary" ng-change="vm.dataChanged()" ng-disabled="vm.isScreenReadOnly || vm.mesureMentClicks"></select> <option ng-repeat="select in vm.gdtPrimaryList" value="{{select}}">{{select}}</option> </select>
+                                            <label class="wrap-lablel" style="width:160px;" ng-attr-title="{{vm.vari[0].GD_AND_T}}">{{vm.vari[0].GD_AND_T}}</label>
+                                            <select class="form-control" style="font-family: verisurfgdt;" ng-model="vm.critRecord.gdtPrimary" ng-change="vm.dataChanged()" ng-disabled="vm.isScreenReadOnly || vm.mesureMentClicks">
+                                                <option ng-repeat="select in vm.gdtPrimaryList" value="{{select}}">{{select}}</option> 
+                                            </select>
                                         </div>
                                         <div class="col-sm-6">
-                                            <label class="wrap-lablel" style="width:160px;" ng-attr-title="{{vm.vari[0].DESCRIPTION}}">{{vm.vari[0].DESCRIPTION
-                                                }}</label>
-                                            <input type="text" ng-model="vm.critRecord.gdtDescription" ng-disabled="vm.isScreenReadOnly" class="form-control"
+                                            <label class="wrap-lablel" style="width:160px;" ng-attr-title="{{vm.vari[0].DESCRIPTION}}">{{vm.vari[0].DESCRIPTION}}</label>
+                                            <input type="text" ng-model="vm.critRecord.gdtDescription" style="font-family: verisurfgdt;" ng-disabled="vm.isScreenReadOnly" class="form-control"
                                                 ng-class="{'required-field': vm.drawRedBorder}" />
                                         </div>
                                     </div>
