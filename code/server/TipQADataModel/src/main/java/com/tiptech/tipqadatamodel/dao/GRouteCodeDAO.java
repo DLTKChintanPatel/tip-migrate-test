@@ -1,4 +1,4 @@
-// LINT_TAG 4595828F94A3BA11E897FB5D9852A8D654108564EDF8059FAE20EC8D53B6CCCC
+// LINT_TAG 635AFDFC8F7A15E83ECC4498D23DDAB6D037E9C112F7DBF2AC417EC722CB134E
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -473,7 +473,9 @@ public class GRouteCodeDAO extends BaseDAO{
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(GRouteCode.class);
         cr.add(Restrictions.in("businessUnit", businessUnitList));
-        cr.add(Restrictions.eq("RStatus", rStatus));
+        if(!StringHelper.isNullorEmpty(rStatus)){
+            cr.add(Restrictions.eq("RStatus", rStatus));
+        }
         cr.add(Restrictions.eq("routeCode", routeCode));
         cr.add(Restrictions.eq("routeRev", routeRev));
         cr.add(Restrictions.eq("routingSequenceId", routingSequenceId)); 
@@ -610,6 +612,7 @@ public class GRouteCodeDAO extends BaseDAO{
         conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));
         conditions.add(new QueryCondition(ConditionType.EQ, "operationCode", operationCode));
         conditions.add(new QueryCondition(ConditionType.EQ, "workOrder", "N/A"));
+        conditions.add(new QueryCondition(ConditionType.EQ, "RStatus", "A"));
         if(StringHelper.isNullorEmpty(partNumber)) {
             conditions.add(new QueryCondition(ConditionType.EQ, "partNumber", "N/A"));
         } else {

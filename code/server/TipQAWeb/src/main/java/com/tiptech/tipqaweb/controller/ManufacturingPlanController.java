@@ -1,8 +1,7 @@
-// LINT_TAG 50F9563C249973C25C0731BEFD53085B87C66EFC75FE1FD294FBEAF4E17C380E
+// LINT_TAG DFF3E767716806A8217F595B132736E819A620918D2458EBA10A70F6B078B637
 package com.tiptech.tipqaweb.controller;
 
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
-import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GetContractRequestDTO;
 import com.tiptech.tipqadatamodel.dto.OperationCodeQueryResponseDTO;
 import com.tiptech.tipqadatamodel.dto.QueryRequestDTO;
@@ -203,7 +202,7 @@ public class ManufacturingPlanController {
     }
     
     @RequestMapping(value = "gd/getOperationCodeDetailsList", method = RequestMethod.PUT)
-    public OperationCodeQueryResponseDTO getOperationCodeDetailsList(@RequestBody BaseRequestDTO request) {
+    public OperationCodeQueryResponseDTO getOperationCodeDetailsList(@RequestBody MfgPlanApplyRoutingStepsRequestDTO request) {
         OperationCodeQueryResponseDTO response = null;
         try {
             if(request != null && request.validate()) {
@@ -267,14 +266,14 @@ public class ManufacturingPlanController {
     }
     
     @RequestMapping(value = "gd/removeRoutingFromPlan", method = RequestMethod.PUT)
-    public BaseDTO removeRoutingFromPlan(@RequestBody MfgPlanApplyRoutingStepsRequestDTO request) {
-        BaseDTO response = null;
+    public RoutingUpdateResponseDTO removeRoutingFromPlan(@RequestBody MfgPlanApplyRoutingStepsRequestDTO request) {
+        RoutingUpdateResponseDTO response = null;
         try {
             if(request != null && request.validate()) {
                 response = manufacturingPlanService.removeRoutingFromPlan(request);
             }
         } catch (Exception e) {
-            response = new BaseDTO();
+            response = new RoutingUpdateResponseDTO();
             response.setMessage(e.getMessage());
             logger.error(e.getMessage(), e);
         }

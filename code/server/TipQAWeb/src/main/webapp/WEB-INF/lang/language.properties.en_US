@@ -9763,3 +9763,7 @@ NEW_PLAN_NUMBER = New Plan Number
 MANUFACTURING_PLAN_REQUIRED = Manufacturing Plan Required
 PLANNING_APPROVAL_TYPE = Planning Approval Type
 PLEASE_SELECT_A_PLANNING_APPROVAL_TYPE_TO_BE_USED_AS_THE_DEFAULT_FOR_THE_MANUFACTURING_PLAN = Please select a Planning Approval Type to be used as the default for the Manufacturing Plan
+WOULD_YOU_LIKE_TO_APPLY_THIS_ROUTING_TO_THE_CURRENTLY_SELECTED_MANUFACTURING_PLAN = Would you like to apply this Routing to the currently selected Manufacturing Plan?
+WARNING_THE_ROUTING_RECORD_CURRENTLY_ASSOCIATED_WITH_THIS_MANUFACTURING_PLAN_WILL_NO_LONGER_BE_ASSOCIATED_AND_ALL_PLAN_NUMBER_SPECIFIC_OPERATION_CODE_AND_SPECIFIC_INSTRUCTIONS_WILL_BE_PERMANENTLY_DELETED = WARNING: The Routing Record currently associated with this Manufacturing Plan will no longer be associated and all Plan Number specific Operation Code and Specific Instructions will be permanently deleted
+SELECT_ROUTING_STEPS = Select Routing Steps
+WOULD_YOU_LIKE_TO_COPY_MATCHING_NONHOST_OPERATION_STEP_RELATION_RECORDS_ONTO_THE_CURRENT_ROUTING = Would you like to copy matching non-host Operation Step Relation Records onto the current Routing?
