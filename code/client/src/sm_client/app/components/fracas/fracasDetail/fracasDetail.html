@@ -1,0 +1,28 @@
+<div role="tabpanel" class="tab-pane active" id="tab_detail" style="margin-bottom: 100px">
+    <div id="FracasDetailParentId" class="white-bk">
+        <div class="row">
+            <div class="col-md-4 col-sm-6" align="right">
+                <label>{{vm.vari[0].FRACAS_IDENTIFIER</label>
+            </div>
+            <div class="col-md-8 col-sm-6">
+                <input type='text' class="form-control" ng-model="vm.domain.selectedRow.fracasIdentifier" readonly></input>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-md-4 col-sm-6" align="right">
+                <label>{{vm.vari[0].DESCRIPTION</label>
+            </div>
+            <div class="col-md-8 col-sm-6">
+                <input type='text' class="form-control" maxlength="30" ng-model="vm.domain.selectedRow.description" ng-disabled="vm.isViewOnly()" ng-change="vm.changed()"></input>
+            </div>
+        </div>
+        <div class="row">
+                <div class="col-md-4 col-sm-6" align="right">
+                    <label>{{vm.vari[0].BUSINESS_UNIT</label>
+                </div>
+                <div class="col-md-8 col-sm-6">
+                    <input type='text' class="form-control" ng-model="vm.domain.selectedRow.businessUnit" readonly></input>
+                </div>
+            </div>
+    </div>
+</div>
