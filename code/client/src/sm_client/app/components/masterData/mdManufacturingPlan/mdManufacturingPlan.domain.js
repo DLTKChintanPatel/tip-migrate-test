@@ -1,4 +1,4 @@
-// LINT_TAG 49AE908F2962ECF8FEAAD2E8182E2238777278DCE28A41A537B489AC4BD3D47
+// LINT_TAG D81AF5F6BD287A36B447134556660AAEE1136C5A75A3FA8FEC1704FA7EEDBC28
 'use strict';
 const AP = new WeakMap();
 class MdManufacturingPlanDomain {
@@ -19,6 +19,10 @@ class MdManufacturingPlanDomain {
         this.manufacturingPlanListGridData = [];
         this.manufacturingPlanListGridDataResult = [];
         this.mdSetup = {};
+        this.defaultPlanningType = null;
+        this.planningTypeList = [];
+        this.planningApprovalTypeList =  ["ABC", "ABCD", "JAKIR", "FFFFFFF", "NEW", "XYZ", "CURRENT", "MONIR"];
+
         this.planApprovalGridData = [
             {
                 planItem: 'Item1',

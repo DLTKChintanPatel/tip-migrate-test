@@ -1,4 +1,4 @@
-// LINT_TAG 6F2913D46A06AA0AF5B1CA71F192813DD5A1573FF70E9CEC9CB365188EDFC0BF
+// LINT_TAG 7EC199134045C4ACF993A4FD084AFC8C372C3C283843FF7F09F1E9CAB7DEBC22
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -1604,6 +1604,10 @@ class DataService {
 
     saveUpdateManufacturingPlan(params) {
         return this.doPut('gd/saveUpdateManufacturingPlan', params);
+    }
+
+    getGPlanningTypeList(params) {
+        return this.doPut('gd/getGPlanningTypeList', params);
     }
 
     // setAmData(result){

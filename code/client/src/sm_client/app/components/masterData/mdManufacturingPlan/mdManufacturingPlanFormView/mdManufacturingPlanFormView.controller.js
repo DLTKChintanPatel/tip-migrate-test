@@ -1,4 +1,4 @@
-// LINT_TAG 6CB848E849BD67A7C02E0710AD3FD08D32B5EC5DD0112D21CE12CEB62F8745DD
+// LINT_TAG 4274F01D9DA0B2E3950FD9033FD3C321D4C06985AC85A2447B0E8B4584C921DB
 'use strict';
 
 import MdManufacturingPlanController from '../mdManufacturingPlan.controller';
@@ -29,6 +29,13 @@ class MdManufacturingPlanFormViewController extends MdManufacturingPlanControlle
 
         this.loadData();
 
+        if (this.domain.planningTypeList.length == 0) {
+            this.loadPlanningTypeList();
+        }
+
+        if (this.domain.planningApprovalTypeList.length == 0) {
+            this.loadPlanningApprovalTypeList();
+        }
 
         this.loading = false;
         let editableChangeComments = document.getElementById('changeComments');
@@ -58,6 +65,46 @@ class MdManufacturingPlanFormViewController extends MdManufacturingPlanControlle
 
         this.scope.$on('MANUFACTURING_PLAN_RECORD_CREATE', (event, arg) => {
             this.saveData();
+        });
+    }
+
+    loadPlanningTypeList() {
+        let params = {
+            "businessUnit": this.userData.businessUnit,
+            "rStatus": 'A'
+        };
+        this.service.getGPlanningTypeList(params).then(data => {
+            if (data.message) {
+                this.warningMessage = this.getVariMessage(data.message);
+            } else {
+                if (data.gplanningTypeList) {
+                    for (let i = 0; i < data.gplanningTypeList.length; i++) {
+                        this.domain.planningTypeList.push(data.gplanningTypeList[i].planningType);
+                        if (data.gplanningTypeList[i].isDefault == 'T') {
+                            this.domain.defaultPlanningType = data.gplanningTypeList[i].planningType;
+                        }
+                    }
+                }
+            }
+        });
+    }
+
+    //TODO: Need to refactor
+    loadPlanningApprovalTypeList() {
+        let params = {
+            "businessUnit": this.userData.businessUnit,
+            "rStatus": 'A'
+        };
+        this.service.getGPlanningApprovalTypeList(params).then(data => {
+            if (data.message) {
+                this.warningMessage = this.getVariMessage(data.message);
+            } else {
+                if (data.gplanningApprovalTypeList) {
+                    for (let i = 0; i < data.gplanningApprovalTypeList.length; i++) {
+                        this.domain.planningApprovalTypeList.push(data.gplanningApprovalTypeList[i].planningApprovalType);
+                    }
+                }
+            }
         });
     }
 

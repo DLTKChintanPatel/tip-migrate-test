@@ -1,7 +1,6 @@
-// LINT_TAG 84373F92FBEC8B9F386B15B5BCC536DFCA882F0A853068C8578E0EB892D14850
+// LINT_TAG BC9EAF6B030F0C7558DDF44B95255D9995BA77CCB3CA4DCFA5720FDC4D11CDEB
 'use strict';
 
-import GridController from '../../grid/grid.controller';
 import masterDataController from '../masterData.controller';
 
 class MdManufacturingPlanController extends masterDataController {
@@ -14,6 +13,10 @@ class MdManufacturingPlanController extends masterDataController {
         this.userData = this.dataService.getUser().getUserData();
         this.service = mdManufacturingPlanService;
         this.vari = this.dataService.returnLanguage();
+        
+        if(!this.$state.previousState.name.includes("app.masterdata.mdmanufacturingplan")){
+            this.domain.clear();
+        }
 
         if (!this.vari) {
             this.initLanguage($timeout);
@@ -113,10 +116,10 @@ class MdManufacturingPlanController extends masterDataController {
         this.domain.currentSelectedRecord = {
             businessUnit: this.userData.businessUnit,
             rStatus: 'A',
-            planningType: 'ABC',
             planApprovalStatus: 'NEW',
             priorPlanOnHold: 'T',
-            priorPlanOnHoldValue: true
+            priorPlanOnHoldValue: true,
+            planningType: this.domain.defaultPlanningType
         }
     }
 
