@@ -1,8 +1,10 @@
+// LINT_TAG 6CB848E849BD67A7C02E0710AD3FD08D32B5EC5DD0112D21CE12CEB62F8745DD
 'use strict';
 
 import MdManufacturingPlanController from '../mdManufacturingPlan.controller';
 import GridController from '../../../grid/grid.controller';
 import { getGridInstance, gridDoubleClick } from '../../../grid/grid.controller';
+import { openPartNumberFindForm } from '../../../common/partNumberFindForm/partNumberFindForm.controller';
 
 class MdManufacturingPlanFormViewController extends MdManufacturingPlanController {
     constructor(dataService, mdManufacturingPlanDomain, mdManufacturingPlanFormViewService, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService) {
@@ -174,6 +176,24 @@ class MdManufacturingPlanFormViewController extends MdManufacturingPlanControlle
        return columns;
    }
 
+    partNumberFindFormGridClickOK(selectedRows) {
+        angular.element('#partNumberQuery').modal('hide');
+        if (selectedRows != null && selectedRows.length > 0) {
+            this.domain.currentSelectedRecord.partNumber = selectedRows[0].partNumber;
+            this.domain.currentSelectedRecord.partDesc = selectedRows[0].partDesc;
+            this.domain.currentSelectedRecord.partRevision = selectedRows[0].partRevision;
+            this.domain.currentSelectedRecord.partPlanner = selectedRows[0].partPlanner;
+            this.domain.currentSelectedRecord.partGroup = selectedRows[0].partGroup;
+            this.domain.currentSelectedRecord.prodGroup = selectedRows[0].prodGroup;
+            this.domain.currentSelectedRecord.modelNumber = selectedRows[0].modelNumber;
+            this.domain.currentSelectedRecord.commRefNum = selectedRows[0].commRefNum;
+            this.domain.currentSelectedRecord.msdsNumber = selectedRows[0].msdsNumber;
+        }
+    }
+
+    insertPartNumber() {
+        openPartNumberFindForm(this, true);
+    }
 
    saveData() {
        this.domain.currentSelectedRecord.priorPlanOnHold = this.domain.currentSelectedRecord.priorPlanOnHoldValue == true ? 'T' : 'F';
@@ -187,8 +207,17 @@ class MdManufacturingPlanFormViewController extends MdManufacturingPlanControlle
                 let message = data.message;
                 if (message == 'ENTER_VALID_PART_NUMBER') {
                     $("#partNumber").focus();
+                    this.showWarningMessage(message, this.enums.MESSAGE_DIALOG_BOX.OK);
+                } else if(message == 'MANUFACTURING_PLAN_REQUIRED') {
+                    this.showWarningMessage(message, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
+                        if(response == "YES") {
+
+                        } else if(response == "NO") {
+
+                        }
+                    })
                 }
-                this.showWarningMessage(message, this.enums.MESSAGE_DIALOG_BOX.OK)
+                
             } else if (data.manufacturingPlan) {
                 data.manufacturingPlan.priorPlanOnHoldValue = data.manufacturingPlan.priorPlanOnHold == 'T' ? true : false;
                 this.domain.currentSelectedRecord = data.manufacturingPlan;

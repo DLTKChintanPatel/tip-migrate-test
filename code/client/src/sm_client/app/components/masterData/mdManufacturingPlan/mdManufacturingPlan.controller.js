@@ -1,4 +1,4 @@
-// LINT_TAG E17A89800BB3A303DB4232DA82EAEE7546AC7ECB6B3F16FD3F202205807E5CCA
+// LINT_TAG 31FC156F08546CBDBB66502F4CD57C0C16541217775F39F0948D2038A6656875
 'use strict';
 
 import GridController from '../../grid/grid.controller';
@@ -105,12 +105,58 @@ class MdManufacturingPlanController extends masterDataController {
     }
 
     saveChanges() {
-        this.scope.$broadcast('MANUFACTURING_PLAN_RECORD_CREATE');
+        if (!this.domain.currentSelectedRecord.partNumber) {
+            this.showWarningMessage('PARTNUM_REQUIRED', this.enums.MESSAGE_DIALOG_BOX.OK);
+        } else if (!this.domain.currentSelectedRecord.partRevision) {
+            this.showWarningMessage('PARTREV_REQUIRED', this.enums.MESSAGE_DIALOG_BOX.OK);
+        } else {
+            this.scope.$broadcast('MANUFACTURING_PLAN_RECORD_CREATE');
+        }
     }
 
-    setRecord(record) {
-        this.domain.currentSelectedRecord = record;
-        this.scope.$broadcast('MANUFACTURING_PLAN_RECORD_CHANGED');
+    openDeleteConfirmModal() {
+        let warningMessage = this.vari[0].DELETE_REC_YES_NO;
+        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
+            if(response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                this.deleteOrReactivateManufacturingPlan('I');
+            }
+        });
+    }
+
+    deleteOrReactivateManufacturingPlan(rStatus) {
+        let params = {
+            manufacturingPlan: {
+                ...this.domain.currentSelectedRecord,
+                rStatus: rStatus
+            },
+            activateOrInactivate: true,
+            businessUnit: this.domain.currentSelectedRecord.businessUnit
+        };
+        this.service.saveUpdateManufacturingPlan(params).then(data => {
+            if (data.message) {
+                this.showWarningMessage(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
+            } else {
+                this.removeFromGrid();
+            }
+        });
+    }
+
+    removeFromGrid() {
+        let index = this.domain.manufacturingPlanListGridData.findIndex(item => item.gManufacturingPlanPk == this.domain.currentSelectedRecord.gManufacturingPlanPk);
+        if (index != -1) {
+            this.domain.manufacturingPlanListGridData.splice(index, 1);
+        }
+
+        index = this.domain.manufacturingPlanListGridDataResult.findIndex(item => item.gManufacturingPlanPk == this.domain.currentSelectedRecord.gManufacturingPlanPk);
+        if (index != -1) {
+            this.domain.manufacturingPlanListGridDataResult.splice(index, 1);
+            if (index == this.domain.manufacturingPlanListGridDataResult.length) {
+                index = this.domain.manufacturingPlanListGridDataResult.length == 0 ? -1 : 0;
+            }
+        }
+
+        this.domain.currentRecordIndex = index;
+        this.setRecord();
     }
 
     disabledPriorReleasedPlan() {
