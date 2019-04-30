@@ -1,4 +1,4 @@
-// LINT_TAG 237A5B833A4E2266EFDFD77A11AAD6F51BECCC5DD6954CF2C28A61DBE4BE7198
+// LINT_TAG F931E4A2588C2E26DCBCBB4EB7477C265898B8AA0A17C46A68B42682FCA02751
 'use strict';
 import $log from 'hlog';
 import GTMasterController from '../gtMaster.controller'
@@ -506,8 +506,8 @@ class GTMasterPreventiveMaintenanceController extends GTMasterController {
                     params.pmType =  data.pmType;
                     params.commRefNum =  data.commRefNum;
                     params.maintainedIntOrExt =  data.maintainedIntOrExt;
-                    params.lastPmDate =  data.lastPmDate;
-                    params.pmDueDate =  data.pmDueDate;
+                    params.lastPmDate =  data.lastPmDate? this.dateToFrmtDate(data.lastPmDate) : data.lastPmDate;
+                    params.pmDueDate =  data.pmDueDate? this.dateToFrmtDate(data.pmDueDate) : data.pmDueDate;
                     params.certificateNum =  data.certificateNum;
                     params.escPmDate =  data.escPmDate;
                     params.escPmLoginid =  data.escPmLoginid;

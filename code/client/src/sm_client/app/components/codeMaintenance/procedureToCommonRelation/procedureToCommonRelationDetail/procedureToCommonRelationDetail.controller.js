@@ -1,4 +1,4 @@
-// LINT_TAG E1334F208A78F1F3E660EF52BE64D2A3FF34AA3B44B6DE277232E2C413B10842
+// LINT_TAG 59864DC65493E90DB0C1C90F90AB81C981A739CA36D80B84C2D549CFA18440B0
 'use strict';
 import $log from 'hlog';
 import ProcedureToCommonRelationController from '../procedureToCommonRelation.controller';
@@ -7,8 +7,8 @@ import GridController from '../../../grid/grid.controller';
 import { getGridInstance, getToolBarConfig, initGridStateStoring, activatePivotGrid, updatePivotGridConfig } from '../../../grid/grid.controller';
 
 class ProcedureToCommonRelationListController extends ProcedureToCommonRelationController {
-    constructor ( procedureToCommonRelationDetailService, dataService, proceduretocommonrelationdomain, procedureToCommonRelationService, $state, $stateParams, $q, $scope, $location, $timeout ) {
-        super( 'procedureToCommonRelationDetail', dataService, proceduretocommonrelationdomain, procedureToCommonRelationService, $state, $stateParams, $q, $scope, $location, $timeout );
+    constructor ( procedureToCommonRelationDetailService, dataService, proceduretocommonrelationdomain, $state, $stateParams, $q, $scope, $location, $timeout ) {
+        super( 'procedureToCommonRelationDetail', dataService, proceduretocommonrelationdomain, procedureToCommonRelationDetailService, $state, $stateParams, $q, $scope, $location, $timeout );
         this.scope = $scope;
         this.location = $location;
         this.fromState = $stateParams.fromState;

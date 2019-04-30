@@ -1,4 +1,4 @@
-// LINT_TAG A37547BF94EE8D05006EA9EE3D1BC67C5FA566C658E2FEF0E569E3AC5C371C03
+// LINT_TAG 7FAE2A5A413548576C510D027532901E707F6FE620E5D85340EEF0EA6253094F
 'use strict';
 import $log from 'hlog';
 import CodeMaintenanceController from '../codeMaintenance.controller';
@@ -105,7 +105,7 @@ class AssetStatusController extends CodeMaintenanceController {
             }
         }else{
             this.domain.saveCancel();
-            // this.segmentScope.$broadcast('CANCEL_DATA');
+            this.segmentScope.$broadcast('CANCEL_DATA');
         }
         
     }
@@ -268,6 +268,10 @@ class AssetStatusController extends CodeMaintenanceController {
 
     saveUpdateAssetStatus(params) {
         return this.dataService.saveUpdateAssetStatus(params).then(result => result.data);
+    }
+
+    deleteAssetStatusQueryScreen(params) {
+        return this.dataService.deleteAssetStatus(params).then(result => result.data);
     }
 }
 

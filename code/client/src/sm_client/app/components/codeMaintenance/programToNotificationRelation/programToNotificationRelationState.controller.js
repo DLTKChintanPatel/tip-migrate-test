@@ -1,11 +1,11 @@
-// LINT_TAG 490E96D3427368D7DC46585343DF3B4171C65855D6134AD34ACB68BBF7752D56
+// LINT_TAG 58742C212A7DA7B698FD1FC08D949E04598FC0324E3997F4E70AFAE433A1F972
 'use strict';
 import $log from 'hlog';
 import ProgramToNotificationRelationController from './programToNotificationRelation.controller';
 
 class ProgramToNotificationRelationStateController extends ProgramToNotificationRelationController{
-      constructor(dataService, dmdepartmenttoapprovalrelationdomain,dmdepartmenttoapprovalrelationservice, $state, $stateParams, $q, $scope, $timeout){
-        super('programToNotificationRelation', dataService, dmdepartmenttoapprovalrelationdomain,dmdepartmenttoapprovalrelationservice, $state, $stateParams, $q, $scope, $timeout);
+      constructor(dataService, programtonotificationrelationdomain, programtonotificationrelationservice, $state, $stateParams, $q, $scope, $timeout){
+        super('programToNotificationRelation', dataService, programtonotificationrelationdomain, programtonotificationrelationservice, $state, $stateParams, $q, $scope, $timeout);
         this.scope = $scope;
         this.activate();
     }   

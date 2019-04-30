@@ -5,11 +5,11 @@
 
                 <div class="col-md-5">
                     <label>{{vm.vari[0].PROCEDURE_TO_COMMON_RELATION}}</label>
-                    <input type="text" class="form-control" ng-model="vm.domain.selectedProgram.deptNumber" readonly>
+                    <input type="text" class="form-control" ng-model="vm.domain.selectedProgram.commRefNum" readonly>
                 </div>
                 <div class="col-md-5">
                     <label style="display:block">&nbsp;</label>
-                    <input type="text" class="form-control" ng-model="vm.domain.selectedProgram.departcode" readonly>
+                    <input type="text" class="form-control" ng-model="vm.domain.selectedProgram.commDesc" readonly>
                 </div>
             </div>
         </div>
@@ -48,10 +48,10 @@
                     </a>
                 </li>
                 <li id="locationCoderel" role="presentation" ui-sref-active="active" style="max-width:18em">
-                    <a id="tab_2" ng-attr-title="{{vm.vari[0].Approval_Notification}}" class="inner_tab wrap-lablel"
+                    <a id="tab_2" ng-attr-title="{{vm.vari[0].COMMON_CALIBRATION_PM_CRITERIA_RELATION}}" class="inner_tab wrap-lablel"
                         ui-sref="app.proceduretocommonrelation.proceduretocommonrelationformview"
                         aria-controls="" role="tab">
-                        {{vm.vari[0].APPROVAL_NOTIFICATION}}
+                        {{vm.vari[0].COMMON_CALIBRATION_PM_CRITERIA_RELATION}}
                     </a>
                 </li>
             </ul>

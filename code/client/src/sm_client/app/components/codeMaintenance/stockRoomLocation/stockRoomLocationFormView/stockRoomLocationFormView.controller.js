@@ -1,4 +1,4 @@
-// LINT_TAG 514E44BEF52CD21F7D17874BC62FF101DB2F54E47C89C3EB06C9D90A4692F829
+// LINT_TAG 77CE84DF84566EB68A26789768422456D283C2AD10EA902639C945107DE82170
 'use strict';
 import StockRoomLocationController from '../stockRoomLocation.controller'
 import { openLoginIdFindForm } from '../../../common/loginIdFindForm/loginIdFindForm.controller';
@@ -134,6 +134,7 @@ class StockRoomLocationFormViewController extends StockRoomLocationController {
 
     loginIdFindFormGridClickOK(rowData) {
         angular.element('#loginIdQuery').modal('hide');
+        this.domain.recordIsEdited();
         if (this.flag === "primary") {
             this.record.primaryGtLocationContact = rowData[0].loginId;
         } else if (this.flag === "second") {

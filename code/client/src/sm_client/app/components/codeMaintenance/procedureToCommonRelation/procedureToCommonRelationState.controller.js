@@ -1,11 +1,11 @@
-// LINT_TAG 490E96D3427368D7DC46585343DF3B4171C65855D6134AD34ACB68BBF7752D56
+// LINT_TAG E0A437E8AC2C6B1CC1D71D45B67CC742D85A790A550777470946F4D5DAECA7ED
 'use strict';
 import $log from 'hlog';
 import ProcedureToCommonRelationController from './procedureToCommonRelation.controller';
 
 class ProcedureToCommonRelationStateController extends ProcedureToCommonRelationController{
-      constructor(dataService, dmdepartmenttoapprovalrelationdomain,dmdepartmenttoapprovalrelationservice, $state, $stateParams, $q, $scope, $timeout){
-        super('procedureToCommonRelation', dataService, dmdepartmenttoapprovalrelationdomain,dmdepartmenttoapprovalrelationservice, $state, $stateParams, $q, $scope, $timeout);
+      constructor(dataService, proceduretocommonrelationdomain, proceduretocommonrelationservice, $state, $stateParams, $q, $scope, $timeout){
+        super('procedureToCommonRelation', dataService, proceduretocommonrelationdomain, proceduretocommonrelationservice, $state, $stateParams, $q, $scope, $timeout);
         this.scope = $scope;
         this.activate();
     }   

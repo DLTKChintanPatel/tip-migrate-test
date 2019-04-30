@@ -1,4 +1,4 @@
-// LINT_TAG 9E2269281D758E7877D0ED1DB774CAE5A437AE50D808CA90811CBE738AC7035E
+// LINT_TAG 330A51C76A376BD33A4E45198B75DEDCFFDCC342C21536808F8A3D95A9479E38
 'use strict';
 import $log from 'hlog';
 import GTMasterController from '../gtMaster.controller'
@@ -29,6 +29,7 @@ class GTMasterCalibrationController extends GTMasterController {
         }
 
         let self = this;
+        this.siteCodeList = [];
         this.calibrateCateogory = ['I', 'E'];
         this.passFailList = ['P', 'F'];
         this.freqTypeList = ['Days', 'Weeks', 'Months', 'Uses'];
