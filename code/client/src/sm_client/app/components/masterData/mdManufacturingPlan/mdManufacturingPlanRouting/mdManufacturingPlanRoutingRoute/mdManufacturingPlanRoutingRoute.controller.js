@@ -1,12 +1,12 @@
-// LINT_TAG A1AFD4B40A6130D744612DD9390B318719B7466FA2727B699367B1CB8B1C6DAB
+// LINT_TAG 8E8BD672CF2839A728BA42AC7900DF0315910E0AB0CD6A69D55DE6D013D345AE
 'use strict';
-import MdMnaufacturingPlanRoutingController from '../mdManufacturingPlanRouting.controller';
+import MdManufacturingPlanRoutingController from '../mdManufacturingPlanRouting.controller';
 import $log from 'hlog';
 
-class MdMnaufacturingPlanRoutingRouteController extends MdMnaufacturingPlanRoutingController {
-    constructor ( dataService, mdManufacturingPlanRoutingDomain,  mdManufacturingPlanRoutingRouteService, $state, $stateParams, $q, $scope, $timeout ) {
-        super( dataService, mdManufacturingPlanRoutingDomain, mdManufacturingPlanRoutingRouteService, $state, $stateParams, $q, $scope, $timeout );
-        this.domain = mdManufacturingPlanRoutingDomain;
+class MdManufacturingPlanRoutingRouteController extends MdManufacturingPlanRoutingController {
+    constructor ( dataService, mdManufacturingPlanDomain,  mdManufacturingPlanRoutingRouteService, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService ) {
+        super("MdManufacturingPlanRoutingRoute", dataService, mdManufacturingPlanDomain, mdManufacturingPlanRoutingRouteService, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService);
+        this.domain = mdManufacturingPlanDomain;
         this.Scope = $scope.vm;
         // this.$stateParams = $stateParams;
         this.dataService = dataService;
@@ -24,49 +24,37 @@ class MdMnaufacturingPlanRoutingRouteController extends MdMnaufacturingPlanRouti
         if ( !this.vari ) {
             this.initLanguage( $timeout );
         }
+        if(this.domain.newRouteRecord) {
+            this.domain.routeRecordEdited = true;
+        }
 
         var self = this;
-        $scope.$on( 'ROUTING_CHANGED', function ( event, arg ) {
-            self.gRouteCode = self.domain.routingData.gRouteCode;
-            
-        } );
 
         $scope.$on( 'ROUTING_CREATE', function ( event, arg ) {
             self.gRouteCode = self.domain.routingData.gRouteCode;
-        } );
+            self.domain.routeRecordEdited = true;
+        });
+
+        $scope.$on('ROUTING_CHANGED', function (event, arg) {
+            self.gRouteCode = self.domain.routingData.gRouteCode;
+        });
 
         $scope.$on( 'ROUTING_SAVE', function ( event, arg ) {
             self.validateRecord();
         } );
 
         $scope.$on( '$stateChangeStart', function ( event, toState, toParams, fromState, fromParams ) {
-            if ( self.domain.recordEdited ) {
+            if ( self.domain.routeRecordEdited ) {
                 event.preventDefault();
                 self.warningMessage = self.vari[0].SAVE_DATA_WARNING;
                 angular.element( '#generalRoutingRouteWarningModal' ).modal( 'show' );
             }
-            // transitionTo() promise will be rejected with
-            // a 'transition prevented' error
         } );
 
-        this.appyMenuAccess()
-    }
-
-    appyMenuAccess(){
-        // if ( this.userData.menuAccessMap.SFEtsWORouting834.accessType == "V" || !this.userData.menuAccessMap.SFEtsWORouting834.accessType ) {
-        //     this.domain.screenIsViewOnly = true;
-        //     // this.domain.deleteDisable = true;
-        //     if ( !this.userData.menuAccessMap.SFEtsWORouting834 ) {
-        //         this.warningMessage = this.vari[0].NOT_AUTHORIZED_ROUTING;
-        //         this.$state.go( 'error', { "data": this.warningMessage } );
-        //     } else if ( this.userData.menuAccessMap.SFEtsWORouting834.accessType == "V" ) {
-        //         // this.domain.createNewDisable = true;
-        //     }
-        // }
     }
 
     startedEditing () {
-        this.domain.recordEdited = true;
+        this.domain.routeRecordEdited = true;
         this.domain.isNew = false;
     }
 
@@ -106,10 +94,11 @@ class MdMnaufacturingPlanRoutingRouteController extends MdMnaufacturingPlanRouti
     saveRecord () {
         let params = {
             "businessUnit":   this.userData.businessUnit,
-            "isNew":          this.domain.newRecord,
+            "isNew":          this.domain.newRouteRecord,
             "routeCode":      this.gRouteCode,
             "operationSteps": this.domain.routingData.operationSteps,
         };
+        this.domain.oldRouteCode = angular.copy(this.domain.routingData.gRouteCode);
         this.dataService.saveUpdateRouting( params )
             .then( data => {
                 $log.info( 'routingList: ', data );
@@ -128,18 +117,16 @@ class MdMnaufacturingPlanRoutingRouteController extends MdMnaufacturingPlanRouti
                         angular.element( '#generalRoutingRouteWarningModal' ).modal( 'show' );
                     }
                 } else {
-                    if ( this.domain.newRecord == true ) {
-                        this.domain.routingList.push( data.data.gRouteCode );
-                        this.domain.selectedRouting = data.data.gRouteCode;
-                        this.domain.selectedRoutingIndex = ( this.domain.routingList.length - 1 );
-                    } else {
-                        this.domain.routingList[this.domain.selectedRoutingIndex] = data.data.gRouteCode;
-                        this.domain.selectedRouting = data.data.gRouteCode;
+                    this.domain.routingData.gRouteCode = data.data.routeCode;
+                    this.domain.routingData.operationSteps = data.data.operationSteps;
+                    this.domain.clonedRoutingData = angular.copy(this.domain.routingData);
+                    this.gRouteCode = data.data.routeCode;
+                    if(!this.domain.newRouteRecord) {
+                        this.domain.currentScreenName = this.name;
+                        this.scope.$broadcast('MASS_UPDATE_WORK_ORDER');
                     }
-                    this.domain.routingData = data.data;
-                    this.gRouteCode = data.data.gRouteCode;
-                    this.domain.newRecord = false;
-                    this.domain.recordEdited = false;
+                    this.domain.newRouteRecord = false;
+                    this.domain.routeRecordEdited = false;
                 }
             } );
     }
@@ -164,11 +151,11 @@ class MdMnaufacturingPlanRoutingRouteController extends MdMnaufacturingPlanRouti
 
                     this.domain.routingData = data.data;
                     this.gRouteCode = data.data.gRouteCode;
-                    this.domain.newRecord = false;
-                    this.domain.recordEdited = false;
+                    this.domain.newRouteRecord = false;
+                    this.domain.routeRecordEdited = false;
                 }
             } );
     }
 }
 
-export default MdMnaufacturingPlanRoutingRouteController;
+export default MdManufacturingPlanRoutingRouteController;

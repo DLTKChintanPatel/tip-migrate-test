@@ -6,34 +6,40 @@
                     <div class="row">
                         <div class="col-md-12">
                             <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].ROUTE_CODE}}">{{vm.vari[0].ROUTE_CODE}}</label>
-                            <input id="routeCode" capitalize="true" type="text" class="form-control" maxlength="32" ng-disabled="vm.domain.active == false || vm.domain.screenIsViewOnly || !vm.domain.newRecord" ng-change="vm.startedEditing()" ng-model="vm.gRouteCode.routeCode">
+                            <input id="routeCode" capitalize="true" type="text" class="form-control" maxlength="32" ng-disabled="vm.domain.routeScreenReadOnly || !vm.domain.newRouteRecord" ng-change="vm.startedEditing()" ng-model="vm.gRouteCode.routeCode">
                         </div>
                     </div>
                     <div class="row">
                         <div class="col-md-12">
                             <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DESCRIPTION}}">{{vm.vari[0].DESCRIPTION}}</label>
-                            <input type="text" class="form-control"  ng-disabled="vm.domain.active == false || vm.domain.screenIsViewOnly" maxlength="60" ng-change="vm.startedEditing()" ng-model="vm.gRouteCode.routeDesc" >
+                            <input type="text" class="form-control"  ng-disabled="!vm.allowUpdatingRoute()" maxlength="60" ng-change="vm.startedEditing()" ng-model="vm.gRouteCode.routeDesc" >
                         </div>
                     </div>
                     <div class="row">
-                        <div class="col-md-12">
+                        <div class="col-md-6">
                             <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].PLAN_NUMBER}}">{{vm.vari[0].PLAN_NUMBER}}</label>
-                            <input type="number" class="form-control"  ng-disabled="vm.domain.active == false || vm.domain.screenIsViewOnly" ng-change="vm.startedEditing()" ng-model="vm.gRouteCode.planNumber" >
+                            <input type="number" class="form-control"  ng-disabled="true" ng-model="vm.gRouteCode.planNumber" >
+                        </div>
+                        <div class="col-md-6">
+                            <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].PLAN_REVISION}}">{{vm.vari[0].PLAN_REVISION}}</label>
+                            <input type="number" class="form-control"  ng-disabled="true" ng-model="vm.gRouteCode.planRevision" >
                         </div>
                     </div>
                     <div class="row">
                         <div class="col-md-6">
                             <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].ROUTING_NUMBER}}">{{vm.vari[0].ROUTING_NUMBER}}</label>
-                            <input id="routeNumber" type="number" class="form-control" ng-disabled="vm.domain.active == false || vm.domain.screenIsViewOnly || !vm.domain.newRecord" max="9999999999" ng-change="vm.startedEditing()" ng-model="vm.gRouteCode.routeNumber">
+                            <input id="routeNumber" type="number" class="form-control" ng-disabled="vm.domain.routeScreenReadOnly || !vm.domain.newRouteRecord" max="9999999999" ng-change="vm.startedEditing()" ng-model="vm.gRouteCode.routeNumber">
                         </div>
                         <div class="col-md-6" style="padding-top: 20px">
-                            <input type="checkbox" ng-change="vm.startedEditing()" ng-disabled="vm.domain.active == false || vm.domain.screenIsViewOnly" ng-model="vm.gRouteCode.routeReleased" ng-true-value="'T'" ng-false-value="'F'" ><label> {{vm.vari[0].ROUTING_RELEASED}}</label>
+                            <label> <input type="checkbox" ng-change="vm.startedEditing()"
+                                    ng-disabled="!vm.allowUpdatingRoute()" ng-model="vm.gRouteCode.routeReleased"
+                                    ng-true-value="'T'" ng-false-value="'F'">{{vm.vari[0].ROUTING_RELEASED}}</label>
                         </div>
                     </div>
                     <div class="row">
                         <div class="col-md-6">
                             <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].NC_NUMBER}}">{{vm.vari[0].NC_NUMBER}}</label>
-                            <input type="text" class="form-control"  ng-disabled="vm.domain.active == false || vm.domain.screenIsViewOnly || !vm.domain.newRecord" maxlength="10" ng-change="vm.startedEditing()" ng-model="vm.gRouteCode.ncnumber">
+                            <input type="text" class="form-control"  ng-disabled="vm.domain.routeScreenReadOnly || !vm.domain.newRouteRecord" maxlength="10" ng-change="vm.startedEditing()" ng-model="vm.gRouteCode.ncnumber">
                         </div>
                         <div class="col-md-6">
                             <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].BUSINESS_UNIT}}">{{vm.vari[0].BUSINESS_UNIT}}</label>
@@ -43,18 +49,18 @@
                     <label class="sr-cat-header-fontsize wrap-lablel" style="width:160px" ng-attr-title="{{vm.vari[0].ROUTING_TYPE}}">{{vm.vari[0].ROUTING_TYPE}}</label>
                     <div class="row">
                         <div class="col-md-6">
-                            <input type="radio" ng-change="vm.startedEditing()" ng-disabled="vm.domain.active == false || vm.domain.screenIsViewOnly" ng-model="vm.gRouteCode.routeType" value="P"><label> {{vm.vari[0].PRIMARY}}</label>
+                            <label> <input type="radio" ng-change="vm.startedEditing()" ng-disabled="!vm.allowUpdatingRoute()" ng-model="vm.gRouteCode.routeType" value="P">{{vm.vari[0].PRIMARY}}</label>
                         </div>
                         <div class="col-md-6">
-                            <input type="radio" ng-change="vm.startedEditing()" ng-disabled="vm.domain.active == false || vm.domain.screenIsViewOnly" ng-model="vm.gRouteCode.routeType" value="S"><label> {{vm.vari[0].STANDARD}}</label>
+                            <label> <input type="radio" ng-change="vm.startedEditing()" ng-disabled="!vm.allowUpdatingRoute()" ng-model="vm.gRouteCode.routeType" value="S">{{vm.vari[0].STANDARD}}</label>
                         </div>
                     </div>
                     <div class="row">
                         <div class="col-md-6">
-                            <input type="radio" ng-change="vm.startedEditing()" ng-disabled="vm.domain.active == false || vm.domain.screenIsViewOnly" ng-model="vm.gRouteCode.routeType" value="R"><label> {{vm.vari[0].REWORK}}</label>
+                            <label> <input type="radio" ng-change="vm.startedEditing()" ng-disabled="!vm.allowUpdatingRoute()" ng-model="vm.gRouteCode.routeType" value="R">{{vm.vari[0].REWORK}}</label>
                         </div>
                         <div class="col-md-6">
-                            <input type="radio" ng-change="vm.startedEditing()" ng-disabled="vm.domain.active == false || vm.domain.screenIsViewOnly" ng-model="vm.gRouteCode.routeType" value="O"><label> {{vm.vari[0].OTHER}}</label>
+                            <label> <input type="radio" ng-change="vm.startedEditing()" ng-disabled="!vm.allowUpdatingRoute()" ng-model="vm.gRouteCode.routeType" value="O">{{vm.vari[0].OTHER}}</label>
                         </div>
                     </div>
                     <div class="row">
@@ -74,7 +80,7 @@
                         </div>
                         <div class="col-md-6">
                             <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].APPROVAL_STATUS}}">{{vm.vari[0].APPROVAL_STATUS}}</label>
-                            <input type="text" class="form-control" ng-disabled="vm.domain.active == false || vm.domain.screenIsViewOnly" ng-change="vm.startedEditing()" ng-model="vm.gRouteCode.planApprovalStatus">
+                            <input type="text" class="form-control" ng-disabled="true" ng-change="vm.startedEditing()" ng-model="vm.gRouteCode.planApprovalStatus">
                         </div>
                     </div>
                 </div>
@@ -85,29 +91,29 @@
 
 <!-- General routing Warning -->
 <div class="modal" id="generalRoutingRouteWarningModal" tabindex="-1" role="dialog" data-backdrop="static">
-<div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
-    <div class="modal-content">
-        <div class="modal-body">
-            {{vm.warningMessage}}
-        </div>
-        <div class="modal-footer">
-            <button type="button" class="btn-sm btn-primary" ng-click="vm.genRouteWarnOK()">{{vm.vari[0].OK}}</button>
+    <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
+        <div class="modal-content">
+            <div class="modal-body">
+                {{vm.warningMessage}}
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn-sm btn-primary" ng-click="vm.genRouteWarnOK()">{{vm.vari[0].OK}}</button>
+            </div>
         </div>
     </div>
-</div>
 </div>
 
 <!-- Duplicate routing Warning -->
 <div class="modal" id="duplicateRoutingRouteWarningModal" tabindex="-1" role="dialog" data-backdrop="static">
-<div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
-    <div class="modal-content">
-        <div class="modal-body">
-            {{vm.warningMessage}}
-        </div>
-        <div class="modal-footer">
-            <button type="button" class="btn-sm btn-primary" data-dismiss="modal" ng-click="vm.routeWarnNo()">{{vm.vari[0].NO}}</button>
-            <button type="button" class="btn-sm btn-primary" data-dismiss="modal" ng-click="vm.usehistory()">{{vm.vari[0].YES}}</button>
+    <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
+        <div class="modal-content">
+            <div class="modal-body">
+                {{vm.warningMessage}}
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn-sm btn-primary" data-dismiss="modal" ng-click="vm.routeWarnNo()">{{vm.vari[0].NO}}</button>
+                <button type="button" class="btn-sm btn-primary" data-dismiss="modal" ng-click="vm.usehistory()">{{vm.vari[0].YES}}</button>
+            </div>
         </div>
     </div>
-</div>
 </div>

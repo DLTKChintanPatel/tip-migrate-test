@@ -1,4 +1,4 @@
-// LINT_TAG 59E56F653756BAF8FBB70454050FB48B4D19E6FB9AE0C4B0E91BACD530960C9A
+// LINT_TAG 49AE908F2962ECF8FEAAD2E8182E2238777278DCE28A41A537B489AC4BD3D47
 'use strict';
 const AP = new WeakMap();
 class MdManufacturingPlanDomain {
@@ -18,7 +18,7 @@ class MdManufacturingPlanDomain {
         this.addCol = {showLine: {'val': true, 'display': 'ACTIVE'}};
         this.manufacturingPlanListGridData = [];
         this.manufacturingPlanListGridDataResult = [];
-
+        this.mdSetup = {};
         this.planApprovalGridData = [
             {
                 planItem: 'Item1',
@@ -39,6 +39,7 @@ class MdManufacturingPlanDomain {
                 approvalStatus: 'status2'
             }
         ];
+        this.routingData = {};
 
     }
 

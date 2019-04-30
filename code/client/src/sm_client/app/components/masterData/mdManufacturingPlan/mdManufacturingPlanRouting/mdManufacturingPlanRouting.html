@@ -4,87 +4,85 @@
             <label class="sr-cat-header-fontsize wrap-lablel" style="width:160px" ng-attr-title="{{vm.vari[0].ROUTING}}">{{vm.vari[0].ROUTING}}</label>
         </div>
         <div class="col-md-6">
-            <button class="btn btn-md btn-primary" ng-attr-title="{{vm.vari[0].FIND_ROUTING}}" ng-disabled="vm.domain.isScreenReadOnly">
+            <button class="btn btn-md btn-primary" ng-attr-title="{{vm.vari[0].FIND_ROUTING}}" ng-disabled="!vm.canFindRouting()" ng-click="vm.findRouting()">
                 {{vm.vari[0].FIND_ROUTING}}
             </button>
-            <button class="btn btn-md btn-primary" ng-attr-title="{{vm.vari[0].ADD_TO_PLAN}}" ng-disabled="vm.domain.isScreenReadOnly">
+            <button class="btn btn-md btn-primary" ng-attr-title="{{vm.vari[0].ADD_TO_PLAN}}" ng-disabled="!vm.canAddToPlan()" ng-click="vm.addToPlanClick()">
                 {{vm.vari[0].ADD_TO_PLAN}}
             </button>
-            <button class="btn btn-md btn-primary" ng-attr-title="{{vm.vari[0].COPY_PLAN}}" ng-disabled="vm.domain.isScreenReadOnly">
+            <button class="btn btn-md btn-primary" ng-attr-title="{{vm.vari[0].COPY_PLAN}}" ng-disabled="!vm.canCopyPlan()" ng-click="vm.copyPlanClick()">
                 {{vm.vari[0].COPY_PLAN}}
             </button>
-            <button class="btn btn-md btn-primary" ng-attr-title="{{vm.vari[0].REMOVE_ROUTING}}" ng-disabled="vm.domain.isScreenReadOnly">
+            <button class="btn btn-md btn-primary" ng-attr-title="{{vm.vari[0].REMOVE_ROUTING}}" ng-disabled="!vm.canRemoveRouting()" ng-click="vm.removeRoutingClick()">
                 {{vm.vari[0].REMOVE_ROUTING}}
             </button>
         </div>
         <div class="col-md-3">
             <div class="pull-right">
-                <button class="btn" ng-attr-title="{{vm.vari[0].NEW}}" ng-disabled="" ng-click="vm.createRouting()" >
+                <button class="btn" ng-attr-title="{{vm.vari[0].NEW}}" ng-disabled="!vm.allowCreate()" ng-click="vm.createRouting()" >
                     <i class="glyphicon glyphicon-plus noMargin"></i>
                 </button>
-                <button class="btn" ng-attr-title="{{vm.vari[0].DELETE}}" ng-disabled="" ng-click="vm.requestDelete()">
-                    <i class="glyphicon glyphicon-minus noMargin"></i>
-                </button>
-                <button class="btn" ng-attr-title="{{vm.vari[0].SAVE}}" ng-disabled="" ng-click="vm.requestSave()">
+                <button class="btn" ng-attr-title="{{vm.vari[0].SAVE}}" ng-disabled="!vm.canSaveOrCancel()" ng-click="vm.requestSave()">
                     <i class="glyphicon glyphicon-ok noMargin"></i>
                 </button>
-                <button class="btn" ng-attr-title="{{vm.vari[0].CANCEL}}" ng-disabled="" ng-click="vm.cancelRouting()">
+                <button class="btn" ng-attr-title="{{vm.vari[0].CANCEL}}" ng-disabled="!vm.canSaveOrCancel()" ng-click="vm.cancelRouting()">
                     <i class="glyphicon glyphicon-remove noMargin"></i>
                 </button>
-                <button class="btn" ng-attr-title="{{vm.vari[0].REPEAT}}" ng-disabled="" ng-click="">
-                    <i class="glyphicon glyphicon-repeat noMargin"></i>
+                <button class="btn" ng-attr-title="{{vm.vari[0].AUDIT_TRAIL}}" ng-disabled="!vm.canAudit()" ng-click="vm.openAuditHistory()">
+                    <i class="fa fa-history noMargin"></i>
                 </button>
             </div>
         </div>
     </div>
-    <div class="row">
-        <div class="col-md-3">
+    <div class="row margin-btn-rows">
+        <div class="col-md-4">
             <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].ROUTE_CODE}}">{{vm.vari[0].ROUTE_CODE}}</label>
             <input type="text" class="form-control" ng-model="vm.domain.routingData.gRouteCode.routeCode" readonly>
         </div>
-        <div class="col-md-3">
-            <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].ROUTING_NUMBER}}">{{vm.vari[0].ROUTING_NUMBER}}</label>
+        <div class="col-md-4">
+            <label class="wrap-lablel"
+                ng-attr-title="{{vm.vari[0].ROUTING_NUMBER}}">{{vm.vari[0].ROUTING_NUMBER}}</label>
             <input type="text" class="form-control" ng-model="vm.domain.routingData.gRouteCode.routeNumber" readonly>
         </div>
-        <div class="col-md-3">
+        <div class="col-md-4">
             <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].MRP_REVISION}}">{{vm.vari[0].MRP_REVISION}}</label>
-            <input type="text" class="form-control" ng-model="vm.domain.routingData.routeCode.mrpRouteRev" readonly>
+            <input type="text" class="form-control" ng-model="vm.domain.routingData.gRouteCode.mrpRouteRev" readonly>
         </div>
     </div>
-    <div class="row">
-        <div class="col-md-3">
+    <div class="row margin-btn-rows">
+        <div class="col-md-4">
             <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DESCRIPTION}}">{{vm.vari[0].DESCRIPTION}}</label>
             <input type="text" class="form-control" ng-model="vm.domain.routingData.gRouteCode.routeDesc" readonly>
         </div>
-        <div class="col-md-3">
+        <div class="col-md-4">
             <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].ALTERNATE}}">{{vm.vari[0].ALTERNATE}}</label>
             <input type="text" class="form-control" ng-model="vm.domain.routingData.gRouteCode.alternate" readonly>
         </div>
-        <div class="col-md-3">
-            <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].HOST_ORGANIZATION}}">{{vm.vari[0].HOST_ORGANIZATION}}</label>
-            <input type="text" class="form-control" ng-model="vm.domain.routingData.gRouteCode.hostOrganization" readonly>
-        </div>
-        <div class="col-md-3">
-            <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].ROUTE_REVISION}}">{{vm.vari[0].ROUTE_REVISION}}</label>
-            <input type="text" class="form-control" ng-model="" readonly>
+        <div class="col-md-4">
+            <label class="wrap-lablel"
+                ng-attr-title="{{vm.vari[0].HOST_ORGANIZATION}}">{{vm.vari[0].HOST_ORGANIZATION}}</label>
+            <input type="text" class="form-control" ng-model="vm.domain.routingData.gRouteCode.hostOrganization"
+                readonly>
         </div>
     </div>
-    <div class="row">
-        <div class="col-md-3">
-            <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].APPROVAL_STATUS}}">{{vm.vari[0].APPROVAL_STATUS}}</label>
-            <input type="text" class="form-control" ng-model="vm.domain.currentSelectedRecord.approvalStatus" readonly>
-        </div>
+    <div class="row margin-btn-rows">
         <div class="col-md-3">
             <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].PLAN_NUMBER}}">{{vm.vari[0].PLAN_NUMBER}}</label>
-            <input type="text" class="form-control" ng-model="vm.domain.currentSelectedRecord.planNumber" readonly>
-        </div>
-        <div class="col-md-3">
-            <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].APPROVAL_TYPE}}">{{vm.vari[0].APPROVAL_TYPE}}</label>
-            <input type="text" class="form-control" ng-model="" readonly>
+            <input type="text" class="form-control" ng-model="vm.domain.routingData.gRouteCode.planNumber" readonly>
         </div>
         <div class="col-md-3">
             <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].PLAN_REVISION}}">{{vm.vari[0].PLAN_REVISION}}</label>
-            <input type="text" class="form-control" ng-model="vm.domain.currentSelectedRecord.planRevision" readonly>
+            <input type="text" class="form-control" ng-model="vm.domain.routingData.gRouteCode.planRevision" readonly>
+        </div>
+        <div class="col-md-3">
+            <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].APPROVAL_TYPE}}">{{vm.vari[0].APPROVAL_TYPE}}</label>
+            <input type="text" class="form-control" ng-model="vm.domain.currentSelectedRecord.planningApprovalType"
+                readonly>
+        </div>
+        <div class="col-md-3">
+            <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].APPROVAL_STATUS}}">{{vm.vari[0].APPROVAL_STATUS}}</label>
+            <input type="text" class="form-control" ng-model="vm.domain.routingData.gRouteCode.planApprovalStatus"
+                readonly>
         </div>
     </div>
 </div>
@@ -141,7 +139,7 @@
 </div>
 
 <!-- AUDIT History -->
-<div class="modal" id="auditModal" tabindex="-1" role="dialog" data-backdrop="static">
+<div class="modal" id="mfgRouteAuditModal" tabindex="-1" role="dialog" data-backdrop="static">
     <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
         <div class="modal-content">
             <div class="modal-header">
@@ -195,73 +193,28 @@
     </div>
 </div>
 
-<!-- Copy Route Code Modal -->
-<div class="modal fade" id="copyRouteCodeModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
-    <div class="modal-dialog mode-lg" role="document" style="margin-top: 160px;">
+<!-- Route step select modal -->
+<div class="modal" id="selectRouteStepsGrid" tabindex="-1" role="dialog" data-backdrop="static">
+    <div class="modal-dialog" role="document">
         <div class="modal-content">
             <div class="modal-header">
-                <h5 class="modal-title">{{vm.vari[0].COPY_ROUTE_CODE}}</h5>
+                <h5 class="modal-title text-center">{{vm.vari[0].SELECT_ROUTING_STEPS}}</h5>
             </div>
             <div class="modal-body">
-                <div class="margin-btn-rows">
-                    <label>{{ vm.vari[0].COPY_FROM }}</label>
-                </div>
-                <div class="row margin-btn-rows">
-                    <div class="col-md-offset-1 col-sm-3">
-                        <label>{{ vm.vari[0].OLD_ROUTE_CODE }}</label>
-                    </div>
-                    <div class="col-sm-7">
-                        <input type="text" class="form-control" readonly ng-model="vm.domain.routingData.gRouteCode.routeCode">
-                    </div>
-                </div>
-                <div class="row margin-btn-rows">
-                    <div class="col-md-offset-1 col-sm-3">
-                        <label>{{ vm.vari[0].OLD_DESCRIPTION }}</label>
-                    </div>
-                    <div class="col-sm-7">
-                        <input type="text" class="form-control" readonly ng-model="vm.domain.routingData.gRouteCode.routeDesc">
-                    </div>
-                </div>
-                <div class="row margin-btn-rows">
-                    <div class="col-md-offset-1 col-sm-3">
-                        <label>{{ vm.vari[0].OLD_ROUTING_NUMBER }}</label>
-                    </div>
-                    <div class="col-sm-7">
-                        <input type="text" class="form-control" readonly ng-model="vm.domain.routingData.gRouteCode.routeNumber">
-                    </div>
-                </div>
-                <div class="margin-btn-rows">
-                    <label>{{ vm.vari[0].COPY_TO }}</label>
-                </div>
-                <div class="row margin-btn-rows">
-                    <div class="col-md-offset-1 col-sm-3">
-                        <label>{{ vm.vari[0].NEW_ROUTE_CODE }}</label>
-                    </div>
-                    <div class="col-sm-7">
-                        <input type="text" class="form-control uppercase"   ng-model="vm.newRouteCode" capitalize="true">
-                    </div>
-                </div>
-                <div class="row margin-btn-rows">
-                    <div class="col-md-offset-1 col-sm-3">
-                        <label>{{ vm.vari[0].NEW_DESCRIPTION }}</label>
-                    </div>
-                    <div class="col-sm-7">
-                        <input type="text" class="form-control"  ng-model="vm.newRouteCodeDesc">
-                    </div>
-                </div>
-                <div class="row margin-btn-rows">
-                    <div class="col-md-offset-1 col-sm-3">
-                        <label>{{ vm.vari[0].NEW_ROUTING_NUMBER }}</label>
-                    </div>
-                    <div class="col-sm-7">
-                        <input type="text" class="form-control"  ng-model="vm.newRouteCodeNumber">
-                    </div>
-                </div>
+                <tipgrid
+                    gridcontainer="vm.selectRouteStepsGridContainer"
+                    gridconfig="vm.selectRouteStepsGridConfig"
+                    results="vm.selectRouteStepsGridData"
+                    gridcanedit="false">
+                </tipgrid>
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-default" ng-click="vm.cancelRouting()" data-dismiss="modal" ng-attr-title="{{vm.vari[0].CANCEL}}"><div class="fixed-length" style="width: 50px;">{{vm.vari[0].CANCEL}}</div></button>
-                <button type="button" class="btn btn-primary" ng-attr-title="{{vm.vari[0].OK}}" ng-click="vm.copyRouting()"><div class="fixed-length" style="width: 30px;">{{vm.vari[0].OK}}</div></button>
+                <button type="button" class="btn btn-primary" data-dismiss="modal">{{vm.vari[0].CANCEL}}</button>
+                <button type="button" class="btn btn-primary" data-dismiss="modal" ng-click="vm.continueCopyRoute()">{{vm.vari[0].OK}}</button>
             </div>
         </div>
     </div>
 </div>
+
+<tiproutecodefindform lang='vm.vari[0]' pagescope='vm'></tiproutecodefindform>
+<sferoutingmassupdateworkorder lang="vm.vari[0]" pagescope="vm"></sferoutingmassupdateworkorder>

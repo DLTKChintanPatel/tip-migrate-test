@@ -1,4 +1,4 @@
-// LINT_TAG CB3CE64C6F0648BBF1840EA8FBF0FB1EBE013FE9E2564D4406E070BB96F08A42
+// LINT_TAG D87705953105BCA1D1FFA2C075F4BB1A588D6A450DDC4D1ADD1F6AF4DE56E804
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -7228,6 +7228,26 @@ class DataService {
 
     getManufacturingPlanQueryList(params) {
         return this.doPut("gd/getManufacturingPlanQueryList", params);
+    }
+
+    getOperationCodeDetailsListForMfg(params) {
+        return this.doPut("gd/getOperationCodeDetailsList", params);
+    }
+
+    addRouteToPlanForMfg(params) {
+        return this.doPut("gd/addRouteToPlan", params);
+    }
+
+    removeRoutingFromPlanForMfg(params) {
+        return this.doPut("gd/removeRoutingFromPlan", params);
+    }
+
+    applyRoutingOperationStepsForMfg(params) {
+        return this.doPut("gd/applyRoutingOperationSteps", params);
+    }
+
+    copyPlanRouteStepsForMfg(params) {
+        return this.doPut("gd/copyPlanRouteSteps", params);
     }
 
     static factory($q, $http, restService) {

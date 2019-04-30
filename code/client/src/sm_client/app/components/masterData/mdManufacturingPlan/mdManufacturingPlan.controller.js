@@ -1,4 +1,4 @@
-// LINT_TAG 31FC156F08546CBDBB66502F4CD57C0C16541217775F39F0948D2038A6656875
+// LINT_TAG 5964CC9A616AEEFC89B2F5321883C6DB3B8F499E3545372B9089226DF3F72F88
 'use strict';
 
 import GridController from '../../grid/grid.controller';
@@ -18,6 +18,21 @@ class MdManufacturingPlanController extends masterDataController {
         if (!this.vari) {
             this.initLanguage($timeout);
         }
+
+        if (this.objectIsEmpty(this.domain.mdSetup)) {
+            this.getMdSetup();
+        }
+    }
+
+    getMdSetup() {
+        let params = {
+            moduleType: "MD"
+        };
+        return this.dataService.getModuleSetupData(params)
+            .then(result => result.data)
+            .then(data => {
+                this.domain.mdSetup = data.mdPwadmin;
+            });
     }
 
     showWarningMessage(msg, decision) {
