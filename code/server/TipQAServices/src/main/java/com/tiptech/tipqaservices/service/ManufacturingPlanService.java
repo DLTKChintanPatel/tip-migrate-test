@@ -1,4 +1,4 @@
-// LINT_TAG 76BC11CE5F513365798E816E193B04044C28D3C12CD074296F48A15A86242F59
+// LINT_TAG B476D3010316BBF839A37A830E52DE03D9D2345666E1AE442EDDE9491A74F407
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
@@ -10,11 +10,13 @@ import com.tiptech.tipqadatamodel.dao.GdProjectToLoginDAO;
 import com.tiptech.tipqadatamodel.dao.ItemDAO;
 import com.tiptech.tipqadatamodel.dao.ManufacturingPlanDAO;
 import com.tiptech.tipqadatamodel.dao.OperationDAO;
+import com.tiptech.tipqadatamodel.dao.ShopFloorDAO;
 import com.tiptech.tipqadatamodel.domain.AcIds;
 import com.tiptech.tipqadatamodel.domain.GItemMaster;
 import com.tiptech.tipqadatamodel.domain.GItemMasterExt;
 import com.tiptech.tipqadatamodel.domain.GManufacturingChangeRecord;
 import com.tiptech.tipqadatamodel.domain.GManufacturingPlan;
+import com.tiptech.tipqadatamodel.domain.GManufacturingPlanAudit;
 import com.tiptech.tipqadatamodel.domain.GOperation;
 import com.tiptech.tipqadatamodel.domain.GPlanningType;
 import com.tiptech.tipqadatamodel.domain.GRouteCode;
@@ -34,6 +36,8 @@ import com.tiptech.tipqadatamodel.dto.OperationCodeQueryResponseDTO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
 import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
+import com.tiptech.tipqaservices.dto.CancelManufacturingaPlanRequestDTO;
+import com.tiptech.tipqaservices.dto.CancelManufacturingaPlanResponseDTO;
 import com.tiptech.tipqaservices.dto.DeleteGdProgramToLoginRequestDTO;
 import com.tiptech.tipqaservices.dto.DeleteGdProjectToLoginRequestDTO;
 import com.tiptech.tipqaservices.dto.GPlanningTypeRequestDTO;
@@ -114,6 +118,9 @@ public class ManufacturingPlanService {
     
     @Autowired
     private ItemDAO itemDAO;
+    
+    @Autowired
+    private ShopFloorDAO shopFloorDAO;
     
     public GdProgramToLoginListResponseDTO getGdProgramToLoginList(GdProgramToLoginListRequestDTO request) {
         GdProgramToLoginListResponseDTO response = new GdProgramToLoginListResponseDTO();
@@ -652,6 +659,147 @@ public class ManufacturingPlanService {
         QueryOptionsDTO qOptions = queryService.processQuery(request.getQueryType(), request.getConditions());
         List<ManufacturingPlanDTO> manufacturinPlanList = manufacturingPlanDAO.getManufacturingPlanQueryList(qOptions, request.getrStatus(), userInfo.getBusinessUnit(), businessUnitList);
         response.setManufacturingPlanList(manufacturinPlanList);
+        return response;
+    }
+    
+    public CancelManufacturingaPlanResponseDTO cancelManufacturingPlanRevision(CancelManufacturingaPlanRequestDTO request) throws SQLException {
+        CancelManufacturingaPlanResponseDTO response = new CancelManufacturingaPlanResponseDTO();
+        GManufacturingPlan manufacturingPlanToCancel = request.getManufacturingPlan();
+        List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
+        if(manufacturingPlanToCancel != null) {
+            
+            List<Object> objectsToDelete = new ArrayList();
+            List<Object> objectsToSaveOrUpdate = new ArrayList();
+            List<GOperation> operationToInactive = new ArrayList();
+            
+            List<GManufacturingPlanAudit> manufacturingPlanAuditList = manufacturingPlanDAO.getManufacturingPlanAuditList(
+                    manufacturingPlanToCancel.getPlanNumber(),
+                    manufacturingPlanToCancel.getPlanRevision(),
+                    manufacturingPlanToCancel.getBusinessUnit());
+
+            objectsToDelete.add(manufacturingPlanToCancel);
+            objectsToDelete.add(manufacturingPlanAuditList);
+            
+            GManufacturingPlan previousApprovedManufacturingPlan = manufacturingPlanDAO.getPreviousApprovedManufacturingPlan(
+                    manufacturingPlanToCancel.getPlanNumber(),
+                    manufacturingPlanToCancel.getPlanRevision(),
+                    manufacturingPlanToCancel.getBusinessUnit());
+            
+            //RouteCode
+            GRouteCode routeCodeToInactive = gRouteCodeDAO.getRouteCodeByManufacturingPlan(
+                    manufacturingPlanToCancel.getPlanNumber(),
+                    manufacturingPlanToCancel.getPlanRevision(),
+                    businessUnitList);
+            
+            if(routeCodeToInactive != null) {
+                List<GRouteOperationSteps> stepsToInactive = gRouteCodeDAO.getRouteOperationDetail(
+                        routeCodeToInactive.getRouteCode(),
+                        routeCodeToInactive.getRouteRev(),
+                        routeCodeToInactive.getRoutingSequenceId(),
+                        businessUnitList,
+                        routeCodeToInactive.getRouteNumber());
+                
+                if(stepsToInactive != null) {
+                    for(GRouteOperationSteps step: stepsToInactive) {
+                        if(operationToInactive.stream()
+                                .filter(item -> Objects.equals(item.getPlanNumber(), step.getPlanNumber())
+                                && Objects.equals(item.getPlanRevision(), step.getPlanRevision())
+                                && Objects.equals(item.getPlanNumber(), step.getPlanNumber())
+                                && Objects.equals(item.getOperationCode(), step.getOperationCode()))
+                                .collect(Collectors.toList()).size() > 0) {
+                            continue;
+                        }
+                        GOperation gOp = operationDAO.getOperation(step.getOperationCode(), step.getPlanNumber(), step.getPlanRevision(), businessUnitList);
+                        if (!"T".equals(gOp.getCommonOperation())
+                                && !Objects.equals(gOp.getPlanNumber(), manufacturingPlanToCancel.getPlanNumber())
+                                && !Objects.equals(gOp.getPlanRevision(), manufacturingPlanToCancel.getPlanRevision())) {
+                            gOp.setRevision(gOp.getRevision() + 1);
+                            gOp.setRStatus("I");
+                            gOp.setPlanNumber(null);
+                            gOp.setPlanRevision(null);
+                            gOp.setPlanApprovalStatus(null);
+                            gOp.setWhoModified(userInfo.getLoginId());
+                            gOp.setDateModified(dateUtils.getCurrentDBDate());
+                            operationToInactive.add(gOp);
+                        }
+                    }
+                    //Check Duplication
+                    objectsToDelete.add(stepsToInactive);
+                }
+
+                List<GRouteCode> routeCodeToDelete = gRouteCodeDAO.getRouteCodeListByManufacturingPlan(
+                        routeCodeToInactive.getRouteCode(),
+                        manufacturingPlanToCancel.getPlanNumber(),
+                        manufacturingPlanToCancel.getPlanRevision(),
+                        businessUnitList);
+                
+                if(routeCodeToDelete != null) {
+                    objectsToDelete.add(routeCodeToDelete);
+                }
+            }
+            
+            GRouteCode routeCodeToActive = gRouteCodeDAO.getLatestRouteCodeByManufacturingPlan(
+                    previousApprovedManufacturingPlan.getPlanNumber(),
+                    previousApprovedManufacturingPlan.getPlanRevision(),
+                    businessUnitList);
+            
+            if(routeCodeToActive != null) {
+                routeCodeToActive.setRStatus("A");
+                objectsToSaveOrUpdate.add(routeCodeToActive);
+            }
+            //RouteCode
+            
+            //Specific Instruction
+            
+            List<SnSpecInstructions> specificInstructionToInactive = gRouteCodeDAO.getSnSpecInstructionByPlan(
+                    businessUnitList,
+                    manufacturingPlanToCancel.getPlanNumber(),
+                    manufacturingPlanToCancel.getPlanRevision());
+            
+            if(specificInstructionToInactive != null && specificInstructionToInactive.size() > 0) {
+                specificInstructionToInactive = specificInstructionToInactive.stream()
+                        .map(item -> {
+                            item.setRStatus("I");
+                            return item;
+                        })
+                        .collect(Collectors.toList());
+                objectsToSaveOrUpdate.add(specificInstructionToInactive);
+            }
+            
+            //Specific Instruction
+            List<SnSpecInstructions> specificInstructionToActivate = shopFloorDAO.getSpecificInstructionsByPlan(
+                    previousApprovedManufacturingPlan.getPlanNumber(),
+                    previousApprovedManufacturingPlan.getPlanRevision(),
+                    businessUnitList,
+                    "I");
+            
+            specificInstructionToActivate = specificInstructionToActivate.stream()
+                    .map(item -> {
+                        item.setRStatus("A");
+                        return item;
+                    })
+                    .collect(Collectors.toList());
+            
+            List<SnSpecInstructions> specificInstructionToInactivate = gRouteCodeDAO.getSnSpecInstructionByPlan(
+                    businessUnitList,
+                    manufacturingPlanToCancel.getPlanNumber(),
+                    manufacturingPlanToCancel.getPlanRevision());
+            
+            specificInstructionToInactivate = specificInstructionToInactivate.stream()
+                    .map(item -> {
+                        item.setRStatus("I");
+                        return item;
+                    })
+                    .collect(Collectors.toList());
+            
+            
+            objectsToSaveOrUpdate.add(specificInstructionToActivate);
+            objectsToSaveOrUpdate.add(specificInstructionToInactivate);
+            
+            manufacturingPlanDAO.cancelManufacturingPlanRevision(objectsToSaveOrUpdate, objectsToDelete, operationToInactive);
+            response.setManufacturingPlan(manufacturingPlanDAO.getLatestManufacturingPlan(manufacturingPlanToCancel.getPlanNumber(), manufacturingPlanToCancel.getBusinessUnit(), businessUnitList));
+        }
+        
         return response;
     }
 }

@@ -1,4 +1,4 @@
-// LINT_TAG C335021841E5D9F2C009CEA52A3483DC9D3DA58980F7E6644FE7AA19A0373EA4
+// LINT_TAG 50F9563C249973C25C0731BEFD53085B87C66EFC75FE1FD294FBEAF4E17C380E
 package com.tiptech.tipqaweb.controller;
 
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
@@ -6,6 +6,8 @@ import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GetContractRequestDTO;
 import com.tiptech.tipqadatamodel.dto.OperationCodeQueryResponseDTO;
 import com.tiptech.tipqadatamodel.dto.QueryRequestDTO;
+import com.tiptech.tipqaservices.dto.CancelManufacturingaPlanRequestDTO;
+import com.tiptech.tipqaservices.dto.CancelManufacturingaPlanResponseDTO;
 import com.tiptech.tipqaservices.dto.DeleteGdProgramToLoginRequestDTO;
 import com.tiptech.tipqaservices.dto.DeleteGdProjectToLoginRequestDTO;
 import com.tiptech.tipqaservices.dto.GPlanningTypeRequestDTO;
@@ -304,6 +306,21 @@ public class ManufacturingPlanController {
             }
         } catch(Exception e) {
             response = new ManufacturingPlanQueryListResponseDTO();
+            response.setMessage(e.getMessage());
+            logger.error(e.getMessage(), e);
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "gd/cancelManufacturingPlanRevision", method = RequestMethod.PUT)
+    public CancelManufacturingaPlanResponseDTO cancelManufacturingPlanRevision(@RequestBody CancelManufacturingaPlanRequestDTO request) throws Throwable {
+        CancelManufacturingaPlanResponseDTO response = null;
+        try{
+            if(request != null && request.validate()) {
+                response = manufacturingPlanService.cancelManufacturingPlanRevision(request);
+            }
+        } catch(Exception e) {
+            response = new CancelManufacturingaPlanResponseDTO();
             response.setMessage(e.getMessage());
             logger.error(e.getMessage(), e);
         }

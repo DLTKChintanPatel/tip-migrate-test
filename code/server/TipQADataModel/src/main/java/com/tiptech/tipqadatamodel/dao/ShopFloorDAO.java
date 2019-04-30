@@ -1,4 +1,4 @@
-// LINT_TAG A86549E617FF4D600224F2FD2A3AC18F36C14B3652200F04CB129608A8B6474E
+// LINT_TAG FC87B12B0FD66E07E8D7937DEBF7F98905A5214CC5B79DDB21D15EDE3392A48F
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -635,6 +635,40 @@ public class ShopFloorDAO extends BaseDAO {
         cr.add( Restrictions.eq( "stepOrderSub", req.getSubStepOrder() ) );
         List<SnSpecInstructions> response = cr.list();
         return response;
+    }
+    
+    public List<SnSpecInstructions> getSpecificInstructionsByPlan(long planNumber, long planRevision, List<String> businessUnitList, String rStatus) {
+        StringBuilder sql = new StringBuilder(1024);
+        sql.append("SELECT A.* FROM SN_SPEC_INSTRUCTIONS A");
+        sql.append("        INNER JOIN ( SELECT SPEC_INST_SN, BUSINESS_UNIT, MAX(SPEC_INST_REV) AS SPEC_INST_REV");
+        sql.append("        FROM SN_SPEC_INSTRUCTIONS GROUP BY SPEC_INST_SN, BUSINESS_UNIT) B");
+        sql.append("        ON A.SPEC_INST_SN = B.SPEC_INST_SN");
+        sql.append("        AND A.SPEC_INST_REV = B.SPEC_INST_REV");
+        sql.append("        AND A.BUSINESS_UNIT = B.BUSINESS_UNIT");
+        sql.append("        LEFT JOIN SN_SPEC_INSTRUCTIONS_EXT EXT");
+        sql.append("        ON A.SPEC_INST_SN = EXT.SPEC_INST_SN");
+        sql.append("        AND A.SPEC_INST_REV = EXT.SPEC_INST_REV");
+        sql.append("        AND A.BUSINESS_UNIT = EXT.BUSINESS_UNIT");
+        sql.append("        WHERE A.BUSINESS_UNIT IN ( :businessUnitList )");
+        sql.append("        AND EXT.PLAN_NUMBER = :planNumber");
+        sql.append("        AND EXT.PLAN_REVISION = :planRevision");
+        
+        if(!isNullorEmpty(rStatus)) {
+            sql.append("        AND A.R_STATUS = :rStatus");
+        }
+        
+        Session session = sessionFactory.getCurrentSession();
+        NativeQuery query = session.createNativeQuery(sql.toString());
+        query.setParameter("planNumber", planNumber);
+        query.setParameter("planRevision", planRevision);
+        query.setParameter("businessUnitList", businessUnitList);
+        if(!isNullorEmpty(rStatus)) {
+            query.setParameter("rStatus", rStatus);
+        }
+        
+        List<SnSpecInstructions> specificInstructions = query.list();
+        
+        return specificInstructions;
     }
 
     public boolean saveSnTransSpecInst ( SnTransSpecInstRel snTransSpecInstRel ) throws Exception {

@@ -1,4 +1,4 @@
-// LINT_TAG C335242399594E7DFCBC04A99D00B42587001C0FE43B79141E7A96E83185F84B
+// LINT_TAG 4595828F94A3BA11E897FB5D9852A8D654108564EDF8059FAE20EC8D53B6CCCC
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -578,6 +578,33 @@ public class GRouteCodeDAO extends BaseDAO{
         return querySingle(GRouteCode.class, conditions);
     }
     
+    public List<GRouteCode> getRouteCodeListByManufacturingPlan(String routeCode, Long planNumber, Long planRevision, List<String> businessUnitList) {
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));
+        conditions.add(new QueryCondition(ConditionType.EQ, "planNumber", planNumber));
+        conditions.add(new QueryCondition(ConditionType.EQ, "planRevision", planRevision));
+        conditions.add(new QueryCondition(ConditionType.EQ, "routeCode", routeCode));
+        return queryList(GRouteCode.class, conditions);
+    }
+    
+    public GRouteCode getLatestRouteCodeByManufacturingPlan(Long planNumber, Long planRevision, List<String> businessUnitList) {
+        StringBuilder sql = new StringBuilder(1024);
+        sql.append("SELECT TOP 1 * FROM G_ROUTE_CODE");
+        sql.append("        WHERE PLAN_NUMBER = :partNumber");
+        sql.append("        AND PLAN_REVISION = :partRevision");
+        sql.append("        AND BUSINESS_UNIT IN ( :businessUnitList )");
+        sql.append("        ORDER BY ROUTE_REV DESC");
+        
+        Session session = sessionFactory.getCurrentSession();
+        NativeQuery query = session.createNativeQuery(sql.toString());
+        
+        query.setParameter("planNumber", planNumber);
+        query.setParameter("planRevision", planRevision);
+        query.setParameter("businessUnitList", businessUnitList);
+        
+        return (GRouteCode) query.uniqueResult();
+    }
+    
     public List<SnSpecInstructions> getSnSpecInstructionsForOperationCode(String operationCode, String partNumber, String partRevision, List<String> businessUnitList) {
         List<QueryCondition> conditions = new ArrayList<>();
         conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));
@@ -617,6 +644,7 @@ public class GRouteCodeDAO extends BaseDAO{
                 + " ON A.SN_SPEC_INSTRUCTIONS_PK = C.SN_SPEC_INSTRUCTIONS_PK ");
         
         sb.append(" WHERE C.PLAN_NUMBER = :planNumber ");
+        sb.append(" AND A.R_STATUS = 'A' ");
         sb.append(" AND C.PLAN_REVISION = :planRevision ");
         sb.append(" AND A.BUSINESS_UNIT IN (:businessUnitList) ");
         SQLQuery query = session.createSQLQuery(sb.toString()).addEntity(SnSpecInstructions.class);

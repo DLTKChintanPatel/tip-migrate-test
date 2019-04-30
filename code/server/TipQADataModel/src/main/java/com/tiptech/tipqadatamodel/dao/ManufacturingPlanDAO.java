@@ -1,8 +1,11 @@
-// LINT_TAG 6FBF624D0BE7896A481650A1E9D70CC464CB62E01E3C2AEA9CF403F54F170782
+// LINT_TAG 424B08A8C0F800395024015BF352FB75D51F47A546C51FBD6573B55D3AF636E5
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GManufacturingPlan;
 import com.tiptech.tipqadatamodel.domain.GManufacturingPlanAudit;
+import com.tiptech.tipqadatamodel.domain.GOperation;
+import com.tiptech.tipqadatamodel.domain.GOperationExt;
+import com.tiptech.tipqadatamodel.domain.GOperationHist;
 import com.tiptech.tipqadatamodel.domain.ZNextId;
 import com.tiptech.tipqadatamodel.dto.ManufacturingPlanDTO;
 import com.tiptech.tipqadatamodel.dto.QueryOptionsDTO;
@@ -18,6 +21,7 @@ import org.hibernate.Session;
 import org.hibernate.SessionFactory;
 import org.hibernate.Transaction;
 import org.hibernate.query.NativeQuery;
+import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
@@ -181,6 +185,7 @@ public class ManufacturingPlanDAO extends BaseDAO{
         sql.append("        LEFT JOIN G_ROUTE_CODE");
         sql.append("        ON G_ROUTE_CODE.PLAN_NUMBER = G_MANUFACTURING_PLAN.PLAN_NUMBER");
         sql.append("        AND G_ROUTE_CODE.PLAN_REVISION = G_MANUFACTURING_PLAN.PLAN_REVISION");
+        sql.append("        AND G_ROUTE_CODE.R_STATUS = 'A'");
         sql.append("        AND G_ROUTE_CODE.BUSINESS_UNIT IN ( :businessUnitList )");
     }
     
@@ -238,5 +243,96 @@ public class ManufacturingPlanDAO extends BaseDAO{
         }
         
         return isSuccess;
+    }
+    
+    public List<GManufacturingPlanAudit> getManufacturingPlanAuditList(long planNumber, long planRevision, String businessUnit) {
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "planNumber", planNumber));
+        conditions.add(new QueryCondition(ConditionType.EQ, "planRevision", planRevision));
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        List<GManufacturingPlanAudit> manufacturingPlanAudits = queryList(GManufacturingPlanAudit.class, conditions);
+        return manufacturingPlanAudits;
+    }
+    
+    public GManufacturingPlan getPreviousApprovedManufacturingPlan(long planNumber, long planRevision, String businessUnit) {
+        StringBuilder sql = new StringBuilder(1024);
+        sql.append("SELECT TOP 1 * FROM G_MANUFACTURING_PLAN");
+        sql.append("        WHERE PLAN_NUMBER = :planNumber");
+        sql.append("        AND PLAN_REVISION < :planRevision");
+        sql.append("        AND BUSINESS_UNIT = :businessUnit");
+        sql.append("        AND PLAN_APPROVAL_STATUS = 'APPROVED'");
+        sql.append("        ORDER BY PLAN_REVISION DESC");
+        
+        Session session = sessionFactory.getCurrentSession();
+        NativeQuery query = session.createNativeQuery(sql.toString());
+        query.setParameter("planNumber", planNumber);
+        query.setParameter("planRevision", planRevision);
+        query.setParameter("businessUnit", businessUnit);
+        GManufacturingPlan manufacturingPlan = (GManufacturingPlan) query.uniqueResult();
+        return manufacturingPlan;
+    }
+    
+    public boolean cancelManufacturingPlanRevision(List<Object> objectToSaveOrUpdate, List<Object> objectToDelete, List<GOperation> operationCodes) {
+        boolean isSuccess = false;
+        Transaction tx = null;
+        Session session = sessionFactory.openSession();
+        try {
+            tx = session.beginTransaction();
+            tx.setTimeout(1000);
+            
+            if(objectToSaveOrUpdate != null) {
+                objectToSaveOrUpdate.forEach(item -> {
+                    session.saveOrUpdate(item);
+                });
+            }
+            
+            if(objectToDelete != null) {
+                objectToDelete.forEach(item -> {
+                    session.delete(item);
+                });
+            }
+            
+            for(GOperation operation : operationCodes) {
+                session.saveOrUpdate(operation);
+                GOperationExt ext = new GOperationExt();
+                BeanUtils.copyProperties(operation, ext);
+                
+                operation = getOperationByPlanNumber(session, operation.getOperationCode(), operation.getPlanNumber(), operation.getPlanRevision(), operation.getBusinessUnit());
+                
+                ext.setGOperationPk(operation.getGOperationPk());
+                ext.setPlanNumber(operation.getPlanNumber());
+                ext.setPlanRevision(operation.getPlanRevision());
+                ext.setRevision(operation.getRevision());
+                
+                GOperationHist hist = new GOperationHist();
+                BeanUtils.copyProperties(operation, hist);
+                
+                session.save(ext);
+                session.save(hist);
+            }
+            
+            tx.commit();
+        } catch(Exception e) {
+            if(tx != null) {
+                tx.rollback();
+            }
+            throw e;
+        } finally {
+            session.close();
+        }
+        
+        return isSuccess;
+    }
+    
+    public GOperation getOperationByPlanNumber(Session session, String operationCode, Long planNumber, Long planRevision, String businessUnit) {
+        if(session == null) {
+            session = sessionFactory.getCurrentSession();
+        }
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        conditions.add(new QueryCondition(ConditionType.EQ, "operationCode", operationCode));
+        conditions.add(new QueryCondition(ConditionType.EQ, "planNumber", planNumber));
+        conditions.add(new QueryCondition(ConditionType.EQ, "planRevision", planRevision));
+        return querySingle(GOperation.class, conditions, session);
     }
 }
