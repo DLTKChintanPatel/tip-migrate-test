@@ -1,4 +1,4 @@
-// LINT_TAG 8C13B605BC357ABEF77EB689B7FEB87BFF823723DF5194B8FC5B19A6BFD35937
+// LINT_TAG 1C1754528CA9A70BCA734033054C4BD2E1AB507515FE99A08EAACCAA6EE356E5
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
@@ -611,13 +611,45 @@ public class ManufacturingPlanService {
             BeanUtils.copyProperties(latestPlan, audit);
             saveObjectList.add(audit);
             
+            GManufacturingChangeRecord manufacturingChangeRecord = new GManufacturingChangeRecord();
+            manufacturingChangeRecord.setApprovalStatus(latestPlan.getPlanApprovalStatus());
+            manufacturingChangeRecord.setBusinessUnit(latestPlan.getBusinessUnit());
+            manufacturingChangeRecord.setChanged("F");
+            manufacturingChangeRecord.setDateModified(dateUtils.getCurrentDBDate());
+            manufacturingChangeRecord.setPlanRevision(latestPlan.getPlanRevision());
+            manufacturingChangeRecord.setPlanNumber(latestPlan.getPlanNumber());
+            manufacturingChangeRecord.setWhoModified(userInfo.getLoginId());
+
+            GManufacturingChangeRecord manufacturingChangeRecordToSave = new GManufacturingChangeRecord();
+
+            //For Routing
+            PropertyHelper.copyProperties(manufacturingChangeRecord, manufacturingChangeRecordToSave);
+            manufacturingChangeRecordToSave.setChangeEvent("R");
+            saveObjectList.add(manufacturingChangeRecordToSave);
+
+            //For Specific Instruction
+            manufacturingChangeRecordToSave = new GManufacturingChangeRecord();
+            PropertyHelper.copyProperties(manufacturingChangeRecord, manufacturingChangeRecordToSave);
+            manufacturingChangeRecordToSave.setChangeEvent("S");
+            saveObjectList.add(manufacturingChangeRecordToSave);
+
+            //For Operation Code
+            manufacturingChangeRecordToSave = new GManufacturingChangeRecord();
+            PropertyHelper.copyProperties(manufacturingChangeRecord, manufacturingChangeRecordToSave);
+            manufacturingChangeRecordToSave.setChangeEvent("O");
+            saveObjectList.add(manufacturingChangeRecordToSave);
+            
             GRouteCode routeCode = gRouteCodeDAO.getRouteCodeByManufacturingPlan(req.getPlanNumber(), req.getPlanRevision(), businessUnitList);
-            routeCode.setPlanNumber(latestPlan.getPlanNumber());
-            routeCode.setPlanRevision(latestPlan.getPlanRevision());
-            routeCode.setPlanApprovalStatus("NEW");
-            req.setRouteCode(routeCode);
-            req.setPlanRevision(latestPlan.getPlanRevision());
-            copyPlanRouteSteps(req, saveObjectList, true);
+            if(routeCode != null) {
+                routeCode.setPlanNumber(latestPlan.getPlanNumber());
+                routeCode.setPlanRevision(latestPlan.getPlanRevision());
+                routeCode.setPlanApprovalStatus("NEW");
+                req.setRouteCode(routeCode);
+                req.setPlanRevision(latestPlan.getPlanRevision());
+                copyPlanRouteSteps(req, saveObjectList, true);
+            } else {
+                gRouteCodeDAO.saveOrUpdateObjects(saveObjectList);
+            }
         }
         response.setManufacturingPlan(manufacturingPlanDAO.getLatestManufacturingPlan(req.getPlanNumber(), req.getBusinessUnit(), businessUnitList));
         return response;
