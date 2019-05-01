@@ -1,5 +1,5 @@
 <div class="white-bk" style="padding:20px">
-    <fieldset ng-disabled="vm.domain.viewOnly">>
+    <fieldset ng-disabled="vm.domain.viewOnly">
         <div class="row">
             <!-- Left col-->
             <div class="col-md-6">
@@ -21,13 +21,13 @@
                 <div class="col-md-6">
                     <div class="equal-margin has-feedback form-group">
                         <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].TRANSACTION_STATUS}}">{{vm.vari[0].TRANSACTION_STATUS}}</label>
-                        <input type="text" maxlength="" class="form-control" ng-model="vm.record.toolNum"
-                            capitalize="true" id="toolNum">
+                        <input type="text" maxlength="" class="form-control" ng-model="vm.record.toolNumStatus"
+                            capitalize="true" id="transactionStatus">
                     </div>
                     <div class="equal-margin has-feedback form-group">
                         <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].STATUS_CODE_FROM_GTMASTER}}">{{vm.vari[0].STATUS_CODE_FROM_GTMASTER}}</label>
-                        <input type="text" maxlength="" class="form-control" ng-model="vm.record.toolNumStatus"
-                            capitalize="true" id="toolNumStatus">
+                        <input type="text" maxlength="" class="form-control" ng-model="vm.record.gtStatusCode"
+                            capitalize="true" id="gtStatusCode">
                     </div>
                 </div>
                 <div class="col-md-6">
@@ -40,15 +40,15 @@
                 <div class="col-md-6">
                     <div class="equal-margin has-feedback form-group">
                         <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].OUT_EMP}}">{{vm.vari[0].OUT_EMP}}</label>
-                        <input type="text" maxlength="" class="form-control" ng-model="vm.record.findLocationQueryResult"
-                            capitalize="true" id="findLocationQueryResult">
+                        <input type="text" maxlength="" class="form-control" ng-model="vm.record.outEmployee"
+                            capitalize="true" id="outEmployee">
                     </div>
                 </div>
                 <div class="col-md-6">
                     <div class="equal-margin has-feedback form-group">
                         <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].OUT_EMP_SUPERVISOR}}">{{vm.vari[0].OUT_EMP_SUPERVISOR}}</label>
-                        <input type="text" maxlength="" class="form-control" ng-model="vm.record.toolNum"
-                            capitalize="true" id="toolNum">
+                        <input type="text" maxlength="" class="form-control" ng-model="vm.record.outEmployeeSupervisor"
+                            capitalize="true" id="outEmpSupervisor">
                     </div>
                 </div>
     
@@ -66,43 +66,43 @@
                         <div class="col-md-6">
                             <div class="equal-margin has-feedback form-group">
                                 <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DATE_OF_EXPECTED_RETURN}}">{{vm.vari[0].DATE_OF_EXPECTED_RETURN}}</label>
-                                <input type="Date" maxlength="20" class="form-control" ng-model="vm.record.findLocationQueryResult"
-                                    id="findLocationQueryResult">
+                                <input type="Date" maxlength="20" class="form-control" ng-model="vm.record.dueDate"
+                                    id="dateOfExpectedReturn">
                             </div>
                         </div>
                         <div class="col-md-6">
                             <div class="equal-margin has-feedback form-group">
                                 <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].WORK_ORDER}}">{{vm.vari[0].WORK_ORDER}}</label>
-                                <input type="text" maxlength="" class="form-control" ng-model="vm.record.toolNum"
-                                    capitalize="true" id="toolNum">
+                                <input type="text" maxlength="" class="form-control" ng-model="vm.record.workOrder"
+                                    capitalize="true" id="workOrder">
                             </div>
                         </div>
                         <div class="col-md-6">
                             <div class="equal-margin has-feedback form-group">
                                 <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].PROJECT}}">{{vm.vari[0].PROJECT}}</label>
-                                <input type="text" maxlength="" class="form-control" ng-model="vm.record.toolNum"
-                                    capitalize="true" id="toolNum">
+                                <input type="text" maxlength="" class="form-control" ng-model="vm.record.project"
+                                    capitalize="true" id="project">
                             </div>
                         </div>
                         <div class="col-md-6">
                             <div class="equal-margin has-feedback form-group">
                                 <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].CONTRACT}}">{{vm.vari[0].CONTRACT}}</label>
-                                <input type="text" maxlength="" class="form-control" ng-model="vm.record.toolNum"
-                                    capitalize="true" id="toolNum">
+                                <input type="text" maxlength="" class="form-control" ng-model="vm.record.contract"
+                                    capitalize="true" id="contract">
                             </div>
                         </div>
                         <div class="col-md-6">
                             <div class="equal-margin has-feedback form-group">
                                 <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].FACTORY_CODE}}">{{vm.vari[0].FACTORY_CODE}}</label>
-                                <input type="text" maxlength="" class="form-control" ng-model="vm.record.toolNum"
-                                    capitalize="true" id="toolNum">
+                                <input type="text" maxlength="" class="form-control" ng-model="vm.record.factoryCode"
+                                    capitalize="true" id="factoryCode">
                             </div>
                         </div>
                         <div class="col-md-6">
                             <div class="equal-margin has-feedback form-group">
                                 <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].WORK_CENTER}}">{{vm.vari[0].WORK_CENTER}}</label>
-                                <input type="text" maxlength="" class="form-control" ng-model="vm.record.toolNum"
-                                    capitalize="true" id="toolNum">
+                                <input type="text" maxlength="" class="form-control" ng-model="vm.record.workCenter"
+                                    capitalize="true" id="workCenter">
                             </div>
                         </div>
                         <div class="col-md-6">
@@ -122,8 +122,8 @@
                         <div class="col-md-6">
                             <div class="equal-margin has-feedback form-group">
                                 <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].PARENT_TOOL_NUMBER}}">{{vm.vari[0].PARENT_TOOL_NUMBER}}</label>
-                                <input type="text" maxlength="20" class="form-control" ng-model="vm.record.useAsTstStation"
-                                    id="useAsTstStation">
+                                <input type="text" maxlength="20" class="form-control" ng-model="vm.record.parentToolNum"
+                                    id="parentToolNum">
                             </div>
                         </div>
                 </div>
@@ -134,7 +134,7 @@
                 <div class="col-md-6">
                     <div class="equal-margin has-feedback form-group">
                         <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DATE_CHECKED_OUT}}">{{vm.vari[0].DATE_CHECKED_OUT}}</label>
-                        <input type="text" class="form-control" ng-model="vm.record.dueDate" capitalize="true" id="dueDate">
+                        <input type="text" class="form-control" ng-model="vm.record.outDate" capitalize="true" id="outDate">
                     </div>
                 </div>
                 <div class="col-md-6">
@@ -146,13 +146,13 @@
                 <div class="col-md-6">
                     <div class="equal-margin has-feedback form-group">
                         <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].CHECK_OUT_STOCK_ROOM_LOCATION}}">{{vm.vari[0].CHECK_OUT_STOCK_ROOM_LOCATION}}</label>
-                        <input type="text" class="form-control" ng-model="vm.record.outStockRoom" capitalize="true" id="outStockRoom">
+                        <input type="text" class="form-control" ng-model="vm.record.outLocation" capitalize="true" id="outLocation">
                     </div>
                 </div>
                 <div class="col-md-6">
                     <div class="equal-margin has-feedback form-group">
                         <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].CHECK_IN_STOCK_ROOM_LOCATION}}">{{vm.vari[0].CHECK_IN_STOCK_ROOM_LOCATION}}</label>
-                        <input type="text" class="form-control" ng-model="vm.record.inStockRoom" capitalize="true" id="inStockRoom">
+                        <input type="text" class="form-control" ng-model="vm.record.inLocation" capitalize="true" id="inLocation">
                     </div>
                 </div>
                 <fieldset class="scheduler-border form-group">
@@ -160,8 +160,8 @@
                     <div class="col-md-6">
                         <div class="equal-margin has-feedback form-group">
                             <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].SUPPLIER}}">{{vm.vari[0].SUPPLIER}}</label>
-                            <input type="text" class="form-control" ng-model="vm.record.toolNum" capitalize="true"
-                                id="toolNum">
+                            <input type="text" class="form-control" ng-model="vm.record.vNumber" capitalize="true"
+                                id="supplier">
                             <!-- <input type="text" class="form-control" ng-model="vm.record.toolNum" capitalize="true"
                                 id="toolNum"> -->
                         </div>
@@ -184,16 +184,16 @@
                     <div class="col-md-6">
                         <div class="equal-margin has-feedback form-group">
                             <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].IN_TOOL_TYPE}}">{{vm.vari[0].IN_TOOL_TYPE}}</label>
-                            <input type="text" maxlength="20" class="form-control" ng-model="vm.record.useAsTstStation"
-                                id="useAsTstStation">
+                            <input type="text" maxlength="20" class="form-control" ng-model="vm.record.inToolType"
+                                id="inToolType">
     
                         </div>
                     </div>
                     <div class="col-md-6">
                         <div class="equal-margin has-feedback form-group">
                             <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].OUT_TOOL_TYPE}}">{{vm.vari[0].OUT_TOOL_TYPE}}</label>
-                            <input type="text" maxlength="20" class="form-control" ng-model="vm.record.useAsTstStation"
-                                id="useAsTstStation">
+                            <input type="text" maxlength="20" class="form-control" ng-model="vm.record.outToolType"
+                                id="outToolType">
     
                         </div>
                     </div>
@@ -208,7 +208,7 @@
                     <div class="col-md-6">
                         <div class="equal-margin has-feedback form-group">
                             <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].CUSTOMER}}">{{vm.vari[0].CUSTOMER}}</label>
-                            <input type="text" class="form-control  has-feedback" ng-model="vm.record.alternateGtLocationContact"
+                            <input type="text" class="form-control  has-feedback" ng-model="vm.record.customerName"
                                 ng-disabled="vm.domain.screenIsViewOnly"><span ng-click="vm.openLoginIdFindForm2()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);"
                                 class="form-control-feedback">
                                 <i class="fa fa-ellipsis-v"></i>
@@ -225,8 +225,8 @@
                     <div class="col-md-6">
                         <div class="equal-margin has-feedback form-group">
                             <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].RECEIVING_DOCUMENT}}">{{vm.vari[0].RECEIVING_DOCUMENT}}</label>
-                            <input type="text" maxlength="20" class="form-control" ng-model="vm.record.useAsTstStation"
-                                id="useAsTstStation">
+                            <input type="text" maxlength="20" class="form-control" ng-model="vm.record.receivingDocument"
+                                id="receivingDocument">
     
                         </div>
                     </div>
@@ -240,8 +240,8 @@
                     <div class="col-md-6">
                         <div class="equal-margin has-feedback form-group">
                             <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].UID_HEADER_SERIAL_NO}}">{{vm.vari[0].UID_HEADER_SERIAL_NO}}</label>
-                            <input type="text" maxlength="20" class="form-control" ng-model="vm.record.useAsTstStation"
-                                id="useAsTstStation">
+                            <input type="text" maxlength="20" class="form-control" ng-model="vm.record.uidHeaderSerialNum"
+                                id="uidHeaderSerialNum">
                         </div>
                     </div>
                     <div class="col-md-6">
@@ -255,8 +255,8 @@
                     <div class="col-md-6">
                         <div class="equal-margin has-feedback form-group">
                             <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DATE_CONTRACT_POSTED}}">{{vm.vari[0].DATE_CONTRACT_POSTED}}</label>
-                            <input type="date" maxlength="20" class="form-control" ng-model="vm.record.useAsTstStation"
-                                id="useAsTstStation">
+                            <input type="date" maxlength="20" class="form-control" ng-model="vm.record.contractDate"
+                                id="dateContractPosted">
                         </div>
                     </div>
                 </fieldset>
