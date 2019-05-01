@@ -77,15 +77,6 @@ class CommonCalibrationListController extends CommonCalibrationController {
         this.commoncalibrationdomain.deleteDisable = false;
         this.updateButtons();
 
-        $('#instructionsMemo').on("DOMSubtreeModified", function () {
-            console.log("DOMSubtreeModified: instructionsMemo");
-            if (!self.dataLoading) {
-                self.critRecord.isInstTextRevised = 'T';
-                self.critRecord.instText = $("#instructionsMemo").html();
-                self.dataChanged();
-            }
-        });
-
         // $( '#frequency' ).on( 'input', function () {
         //     var value = $( this ).val();
         //     if ( ( value !== '' ) && ( value.indexOf( '.' ) === -1 ) ) {
@@ -114,7 +105,7 @@ class CommonCalibrationListController extends CommonCalibrationController {
     initAttachmentBars() {
         this.dmTemplateAttachmentSettings = {
             "isViewOnly": false,
-            "moduleType": "IP",
+            "moduleType": "GT",
             "canInsertAttachment": true,
             "maxAttachmentSize": 0,
             "allowProprietary": false,
@@ -127,7 +118,7 @@ class CommonCalibrationListController extends CommonCalibrationController {
 
         this.visibleAttachmentSettings = {
             "isViewOnly": false,
-            "moduleType": "IP",
+            "moduleType": "GT",
             "canInsertAttachment": false,
             "maxAttachmentSize": 0,
             "allowProprietary": false,
@@ -141,7 +132,7 @@ class CommonCalibrationListController extends CommonCalibrationController {
 
         this.instructionAttachSettings = {
             "isViewOnly": false,
-            "moduleType": "IP",
+            "moduleType": "GT",
             "canInsertAttachment": false,
             "maxAttachmentSize": 0,
             "allowProprietary": false,
@@ -193,6 +184,13 @@ class CommonCalibrationListController extends CommonCalibrationController {
         setTimeout(function () {
             self.dataLoading = false;
         }, 300);
+    }
+
+    instTextEdited() {
+        if (!this.dataLoading) {
+            this.critRecord.isInstTextRevised = 'T';
+            this.dataChanged();
+        }
     }
 
     manageScreenAccess() {
@@ -513,7 +511,7 @@ class CommonCalibrationListController extends CommonCalibrationController {
         var deferred = this.$q.defer();
         // crit instruction
         let memoTextReqDto = {
-            "moduleType": "IP",
+            "moduleType": "GT",
             "rStatus": "A",
             "mtsn": this.critRecord.instMtsn,
             "businessUnit": this.critRecord.businessUnit
@@ -663,7 +661,8 @@ class CommonCalibrationListController extends CommonCalibrationController {
         this.critRecord.appliesToPmIntervals = "F";
         this.critRecord.toolNumbersRequired = "F";
         this.critRecord.appliesToPmUses = "F";
-        this.critRecord.appliesToPmIntervals = "F";
+        this.critRecord.newArticle = "F";
+        this.critRecord.calArticle = "F";
         this.critRecord.passFailRequired = "F";
         this.critRecord.critSn = 0;
         this.critRecord.measurementReq = "F";

@@ -3,7 +3,7 @@
         <div class="col-md-6 col-sm-12">
             <div class="equal-margin has-feedback form-group">
                 <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].ASSET_CLASSIFICATION}}">{{vm.vari[0].ASSET_CLASSIFICATION}}</label>
-                <input type="text" maxlength="5" id="toolClass" ng-disabled="vm.domain.viewOnly || vm.domain.currentSelectedRecord.status == 'I' || vm.domain.newRecord != true"
+                <input type="text" maxlength="10" id="toolClass" ng-disabled="vm.domain.viewOnly || vm.domain.currentSelectedRecord.status == 'I' || vm.domain.newRecord != true"
                     class="form-control" ng-model="vm.record.toolClass" ng-change="vm.domain.recordIsEdited()"
                     capitalize="true">
             </div>
@@ -14,7 +14,7 @@
             <div class="col-md-6 col-sm-12">
                 <div class="equal-margin has-feedback form-group">
                     <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DESCRIPTION}}">{{vm.vari[0].DESCRIPTION}}</label>
-                    <input type="text" maxlength="20" class="form-control" ng-model="vm.record.toolClassDesc" ng-change="vm.domain.recordIsEdited()"
+                    <input type="text" maxlength="40" class="form-control" ng-model="vm.record.toolClassDesc" ng-change="vm.domain.recordIsEdited()"
                         id="toolClassDesc">
                 </div>
             </div>
