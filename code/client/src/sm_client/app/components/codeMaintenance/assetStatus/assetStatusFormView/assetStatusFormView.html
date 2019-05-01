@@ -3,11 +3,11 @@
         <div class="col-md-6 col-sm-12">
             <div class="equal-margin has-feedback form-group">
                 <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].ASSET_STATUS}}">{{vm.vari[0].ASSET_STATUS}}</label>
-                <input type="text" maxlength="5" id="gtStatusCode" ng-disabled="vm.domain.viewOnly || vm.domain.currentSelectedRecord.status == 'I' || vm.domain.newRecord != true" class="form-control" ng-model="vm.record.gtStatusCode;" ng-change="vm.domain.recordIsEdited()" capitalize="true">
+                <input type="text" maxlength="5" id="gtStatusCode" ng-disabled="vm.domain.viewOnly || vm.domain.currentSelectedRecord.status == 'I' || vm.domain.currentSelectedRecord.businessUnit != vm.userData.businessUnit || vm.domain.newRecord != true" class="form-control" ng-model="vm.record.gtStatusCode;" ng-change="vm.domain.recordIsEdited()" capitalize="true">
             </div>
         </div>
     </div>
-    <fieldset ng-disabled="vm.domain.currentSelectedRecord.status == 'I'">
+    <fieldset ng-disabled="vm.domain.viewOnly || vm.domain.currentSelectedRecord.status == 'I' || vm.domain.currentSelectedRecord.businessUnit != vm.userData.businessUnit">
         <div class="row">
             <div class="col-md-6 col-sm-12">
                 <div class="equal-margin has-feedback form-group">
@@ -80,7 +80,7 @@
                 </div>
             </div>
         </div>
-            </fieldset>
+    </fieldset>
 </div>
 
 <div class="modal" id="warningMessassetStatusFormView" tabindex="-1" role="dialog" data-backdrop="static">
