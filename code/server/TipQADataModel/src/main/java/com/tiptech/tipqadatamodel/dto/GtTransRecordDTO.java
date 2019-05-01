@@ -1,6 +1,10 @@
-// LINT_TAG C3DCD74D744487F390262ECDB641506EEA1E45B16FFD34AA570D6B00ED336600
+// LINT_TAG 79892F7D3C74576E4AE51D85C4ADEF93DD11809B7F4CE6FCF638EBFC99AFFE37
 package com.tiptech.tipqadatamodel.dto;
 
+import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
+import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
+import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
 import java.util.Date;
 
 /**
@@ -17,8 +21,6 @@ public class GtTransRecordDTO {
     private String inToolType;
     private String outToolType;
     private String toolNumStatus;
-    private Date outDate;
-    private Date inDate;
     private String custodian;
     private String inEmployee;
     private String inEmployeeWorkShift;
@@ -30,7 +32,6 @@ public class GtTransRecordDTO {
     private String inStockRoom;
     private String outLocation;
     private String inLocation;
-    private Date dueDate;
     private String manufacturer;
     private String workOrder;
     private String project;
@@ -60,8 +61,6 @@ public class GtTransRecordDTO {
     private String customerName;
     private String owningContract;
     private String contractAuthDoc;
-    private Date contractAuthDate;
-    private Date contractDate;
     private String receivingDocument;
     private Long uidHdrsn;
     private Long inMtsn;
@@ -70,6 +69,23 @@ public class GtTransRecordDTO {
     private Long gtToolUsePk;
     private Long gtTransUsePk;
     private Long gtVendUsePk;
+    
+    @JsonSerialize(using = JsonDateSerializer.class)
+    @JsonDeserialize(using = JsonDateDeserializer.class)
+    private Date outDate;
+    @JsonSerialize(using = JsonDateSerializer.class)
+    @JsonDeserialize(using = JsonDateDeserializer.class)
+    private Date inDate;
+    @JsonSerialize(using = JsonDateSerializer.class)
+    @JsonDeserialize(using = JsonDateDeserializer.class)
+    private Date dueDate;
+    @JsonSerialize(using = JsonDateSerializer.class)
+    @JsonDeserialize(using = JsonDateDeserializer.class)
+    private Date contractAuthDate;
+    @JsonSerialize(using = JsonDateSerializer.class)
+    @JsonDeserialize(using = JsonDateDeserializer.class)
+    private Date contractDate;
+    
 
     public GtTransRecordDTO() {
     }
