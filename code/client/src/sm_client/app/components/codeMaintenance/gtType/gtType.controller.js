@@ -1,4 +1,4 @@
-// LINT_TAG BBAFC56ADA8F616AB0A43EEB4DCA0B4D07C1E4C0013674F5BB2B87914F11D28D
+// LINT_TAG 31F353D369F3CF25D220B9BFA6AE97110C3319B2DF78492255BE4B2DFE7AC142
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -17,7 +17,7 @@ class GTTypeController extends ComponentController {
         this.vari = this.dataService.returnLanguage();
         this.useHistory = false;
         this.messageDialogBoxService = messageDialogBoxService;
-        
+
         if ( !this.vari ) {
             this.initLanguage( $timeout );
         }
@@ -142,11 +142,13 @@ class GTTypeController extends ComponentController {
                     this.domain.saveDataDisable = true;
                 }
             }
+            this.dmscope.$broadcast('SAVE_DATA');
         })
     }
     
     cancelData(){
         this.domain.resetGTType();
+        this.dmscope.$broadcast('CANCEL_DATA');
     }
 
     createNewGTType(){

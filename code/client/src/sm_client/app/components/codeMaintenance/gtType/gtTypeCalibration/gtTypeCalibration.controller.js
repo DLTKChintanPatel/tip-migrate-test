@@ -1,4 +1,4 @@
-// LINT_TAG E878AEE24AE55D76B20A2101A9ECAF2AFE843A44B5222E2394340D25E1B5717A
+// LINT_TAG E59827BE1D688AAE000709F42C7A743B4C11FA751337B5F61BF413AE96419E0C
 'use strict';
 import $log from 'hlog';
 import gtTypeController from '../gtType.controller';
@@ -19,6 +19,7 @@ class gtTypeCalibrationController extends gtTypeController {
         this.userData = this.dataService.getUser().getUserData();
         this.vari = this.dataService.returnLanguage();
         this.manageScreenAccess();
+        this.loadCommentData();
         
         let self = this;
         if (this.domain.currentSelectedRecord){
@@ -30,14 +31,17 @@ class gtTypeCalibrationController extends gtTypeController {
 
         $scope.$on( 'RECORD_CHANGED', function ( event, arg ) {
             self.manageScreenAccess();
+            self.loadCommentData();
         } );
 
         $scope.$on( 'CANCEL_DATA', function ( event, arg ) {
             self.manageScreenAccess();
+            self.loadCommentData();
         } );
 
         $scope.$on( 'SAVE_DATA', function ( event, arg ) {
             self.manageScreenAccess();
+            self.loadCommentData();
         } );
     }
 
@@ -46,6 +50,40 @@ class gtTypeCalibrationController extends gtTypeController {
         if(this.isGTTypeModuleViewOnly()){
             this.screenIsViewOnly = true;
         }
+    }
+
+    loadCommentData () {
+        $('#certRepMemo').attr('contenteditable',!this.screenIsViewOnly);
+        let gtType = this.domain.gtType;
+        if(gtType && gtType.certReportMtsn > 0){
+            let memoRequestDto = {
+                "moduleType":   "GT",
+                "rStatus":      "A",
+                "mtsn":         gtType.certReportMtsn,
+                "businessUnit": gtType.businessUnit
+            };
+            if ( memoRequestDto.mtsn != null && memoRequestDto.mtsn != 0 ) {
+                this.dataService.getMemo( memoRequestDto )
+                    .then( data => {
+                        gtType.certReportText = data.data.text;
+                        gtType.certReportTextEdited = false;
+                    } );
+            } else {
+                gtType.certReportText = "";
+                gtType.certReportTextEdited = false;
+            }
+        }
+        else{
+            gtType.certReportText = "";
+            gtType.certReportTextEdited = false;
+        }
+    }
+
+    commentTextUpdated() {
+        $log.info("commentTextUpdated");
+        //certReportText
+        this.domain.gtType.certReportTextEdited = true;
+        this.domain.setRecordEdited();
     }
 
     cleanup ( eventType, event ) {
