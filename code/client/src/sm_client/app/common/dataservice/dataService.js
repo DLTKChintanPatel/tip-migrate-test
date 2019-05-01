@@ -1,4 +1,4 @@
-// LINT_TAG F2C57E89D464CAF6E5E7ED49090EF8BD462D7002912E5BD9A340065536ABD992
+// LINT_TAG 9DB0B27DD6990732C6DA45D650FF4DA56C205363BDB9BE3723603F39DD05DBF2
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -1601,6 +1601,14 @@ class DataService {
 
     getFracasIdentifierList(params) {
         return this.doPut('find/getActiveorDeactiveFracasIdentifierList', params);
+    }
+
+    getgFracasIdentifierList(params) {
+        return this.doPut('fracas/getFracasIdentifierList', params);
+    }
+
+    saveFracasIdentifier(params) {
+        return this.doPut('fracas/saveFracasIdentifier', params);
     }
 
     getCustomerTypeList(params) {
@@ -5596,6 +5604,10 @@ class DataService {
         return this.doPut('cm/saveOrUpdateAssetStatusQueryScreen', params);
     }
 
+    deleteAssetStatus(params) {
+        return this.doPut("cm/deleteAssetStatusQueryScreen", params)
+    }
+
     listAssetStatus(params) {
         return this.doPut("cm/assetStatusQueryScreen", params);
     }
@@ -5631,7 +5643,7 @@ class DataService {
     //     return this.doPut("cm/saveOrUpdateAssetCriticality", params);
     // }
     saveUpdateAssetCriticality(params) {
-        return this.doPut("cm/saveOrUpdateAssetCriticality", params);
+        return this.doPut("cm/saveOrUpdateAssetCriticalityCodes", params);
     }
 
     deleteAssetCriticality(params) {
@@ -5645,6 +5657,22 @@ class DataService {
         return this.doPut("cm/saveOrUpdateAssetLimitation", params);
     }
 
+    saveUpdateAssetTransaction(params) {
+        //return this.doPut("cm/saveOrUpdateAssetTransaction", params);
+        let d = $.Deferred();
+        d.resolve([]);
+     
+        return d.promise(); 
+    }
+
+    deleteAssetTransaction(params) {
+        //return this.doPut("cm/deleteAssetTransaction", params);
+        let d = $.Deferred();
+        d.resolve([]);
+     
+        return d.promise(); 
+    }
+    
     deleteAssetLimitation(params) {
         return this.doPut("cm/deleteAssetLimitation", params);
     }

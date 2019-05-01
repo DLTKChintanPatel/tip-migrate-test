@@ -1,4 +1,4 @@
-// LINT_TAG FBD9570C8FC2824A953F9EA8EAFB38B0AA148D92BFB28EAD1AFF1C0E0EA61D4B
+// LINT_TAG 8BEB54CD123D08511677C3730E0C8266C950E04E99F9E51FA59C6234DE31445
 'use strict';
 import $log from 'hlog';
 import AssetTransactionController from '../assetTransaction.controller'
@@ -88,7 +88,7 @@ class AssetTransactionQueryController extends AssetTransactionController {
             //categoryDesc: this.domain.queryData.categoryDesc,
             //status: this.domain.active == true ? "A" : "I",
             //businessUnit: this.userData.businessUnit,
-            businessUnit: "ORA",
+            businessUnit: this.userData.businessUnit,
         };
         this.listAssetTransaction( params )
             .then( data => {

@@ -1,4 +1,4 @@
-// LINT_TAG 31A47E8C6F0C26941DEDF5978C4C51A5C649DFCB666BCDD39ED7B80B38A7E75C
+// LINT_TAG 80FA0336A658B5E4B37BE42FB326EFB8909EF826EAC7B27298D307CDF06CAD29
 'use strict';
 import $log from 'hlog';
 import programToNotificationRelationController from '../programToNotificationRelation.controller';
@@ -34,7 +34,9 @@ class programToNotificationRelationQueryController extends programToNotification
     queryProgram() {
         let params = {
             //deptNumber: this.queryData.programCode,
-            businessUnit: "ORA"
+            programCode: this.queryData.programCode,
+            programDesc: this.queryData.description,
+            businessUnit: this.userData.businessUnit
         };
             //this.dataService.getGDepartmentsQueryList(params)
             this.dataService.getProgramCodeList(params)
