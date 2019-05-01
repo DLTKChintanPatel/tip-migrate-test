@@ -3743,34 +3743,39 @@ public class CommonCodeMaintService {
         GtRepairResponseDTO response = new GtRepairResponseDTO();
         GtRepair gtRepair = null;
         List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit());
-        gtRepair = gtRepairDAO.getToolRepair(req.getToolNum(), businessUnits);
+        gtRepair = gtRepairDAO.getToolRepair(req.getRepairSn(), businessUnits);
         GtRepair newgtRepair = new GtRepair();
-        if(req.isIsNew()) {
-            if(!isNull(gtRepair)) {
-                response.setMessage("DUPLICATE_COMM_CRIT_CODE");
-                return response;
-            }
-        } else if(!isNull(gtRepair)) {
-            copyProperties(gtRepair, newgtRepair);
-        } else {
+        if(gtRepair == null && !req.isIsNew()) {
             response.setMessage("TOOL_NUM_NOT_FOUND");
             return response;
         }
-        String[] excluded = {"gtRepairPk", "businessUnit", "RStatus"};
+        String[] excluded = {"gtRepairPk", "businessUnit"};
         PropertyHelper.copyProperties(req, newgtRepair, excluded);
         if(req.isIsNew()) {
             newgtRepair.setBusinessUnit(req.getBusinessUnit());
         }
         //newgtRepair.setTypeRev(newgtRepair.getTypeRev()+ 1);
+        if(isNullorEmpty(newgtRepair.getNcRequired())){
+            newgtRepair.setNcRequired("F");
+        }
+        if(isNullorEmpty(newgtRepair.getReplaceAction())){
+            newgtRepair.setReplaceAction("F");
+        }
+        if(isNullorEmpty(newgtRepair.getRStatus())){
         newgtRepair.setRStatus("A");
+        }
+        if(!req.isIsNew() && gtRepair != null){
+            newgtRepair.setGtRepairPk(gtRepair.getGtRepairPk());
+            newgtRepair.setBusinessUnit(gtRepair.getBusinessUnit());
+        }
         //newgtCalCriteria.setCritDate(UtilDAO.getDBCurrentDate());
         //newgtRepair.setWhoModified(userInfo.getLoginId());
         /* if(req.isCaTypeCommentsUpdated()) {
          * gtCalCriteria.setCommentsMtsn(memoService.saveMemo("CA",
          * newCaTypeRecord.getBusinessUnit(), req.getCaTypeCommentsText(),
          * newCaTypeRecord.getCommentsMtsn())); } */
-        gtRepairDAO.saveOrUpdateToolRepair(newgtRepair, req.isIsNew());
-        gtRepair = gtRepairDAO.getToolRepair(req.getToolNum(), businessUnits);
+        long sn = gtRepairDAO.saveOrUpdateToolRepair(newgtRepair, req.isIsNew());
+        gtRepair = gtRepairDAO.getToolRepair(sn, businessUnits);
         response.setGtrepair(gtRepair);
         return response;
     }
