@@ -1,4 +1,4 @@
-// LINT_TAG 17911F73194D83614BDFEACB57CAAF7852D5AC2F36C7248D31A140350FF5F36D
+// LINT_TAG CD0831663DD77F4C65FA751FF967F7E0704FF4A19478C5D7D21E2D94596091B4
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -194,6 +194,17 @@ public class GtPreventMaintenanceDAO {
         List <GtPreventMaintenance> list = cr.list();
         return list;
     }
+    
+    public GtPreventMaintenance getGtPreventMaintenance(String businessUnit, String toolNum, String pmType, long gtPmSn) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(GtPreventMaintenance.class);
+        cr.add(Restrictions.eq("businessUnit", businessUnit));
+        cr.add(Restrictions.eq("toolNum", toolNum));
+        cr.add(Restrictions.eq("pmType", pmType));
+        cr.add(Restrictions.eq("gtPmSn", gtPmSn));
+
+        GtPreventMaintenance gtPrevMaintRec = (GtPreventMaintenance)cr.uniqueResult();
+        return gtPrevMaintRec;
+    }
 
 }
-  
