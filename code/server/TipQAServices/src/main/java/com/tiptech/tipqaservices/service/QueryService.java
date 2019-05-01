@@ -1,4 +1,4 @@
-// LINT_TAG E4798B1D14D3123FE54533F9D42E4BC46B9D67944FF9C3FBAA148CADE0FBAF57
+// LINT_TAG 4CC36953833401C4E6CCB36FA672506476CF4320CC36A65354C3F045B20BB38
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1242,7 +1242,7 @@ public class QueryService {
     public void textSpecial(List<String> columns, StringBuilder sql, QuerySpecificDTO curr, Map<String, List> variables, String key) {
         String template = curr.getOp().getTemplate();
         List vals = curr.getValues();
-        String temp = vals.get(0).toString();
+        String temp = ((vals!=null && !vals.isEmpty()) ? vals.get(0).toString(): "");
         boolean isFirst = true;
         if("listtext".equals(curr.getOp().getValueType())) {
             temp = ":" + key;

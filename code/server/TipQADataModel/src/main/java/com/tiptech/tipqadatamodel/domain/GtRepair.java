@@ -1,8 +1,12 @@
-// LINT_TAG ABB8DE86A3D7D7B2F327FBF7B00973FFF4D26691DE78E95EEBED48B13CEDA6AC
+// LINT_TAG 7998E7E4FB99A443E910FDB3A7271A13548DD480F76EC3FE28370CC60A138502
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
 
+import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
+import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
+import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
 import java.math.BigDecimal;
 import java.util.Date;
 
@@ -14,9 +18,7 @@ public class GtRepair  extends DomainBase {
 
      private long gtRepairPk;
      private String toolNum;
-     private Date repairStartDate;
      private String repairHrs;
-     private Date repairEndDate;
      private BigDecimal repairCost;
      private String repairCode;
      private String loginid;
@@ -33,6 +35,14 @@ public class GtRepair  extends DomainBase {
      private String ncRequired;
      private String replaceAction;
      private String RStatus;
+    
+    @JsonSerialize(using=JsonDateSerializer.class)
+    @JsonDeserialize(using=JsonDateDeserializer.class)
+     private Date repairStartDate;
+    @JsonSerialize(using=JsonDateSerializer.class)
+    @JsonDeserialize(using=JsonDateDeserializer.class)
+     private Date repairEndDate;
+     
 
     public GtRepair() {
     }
