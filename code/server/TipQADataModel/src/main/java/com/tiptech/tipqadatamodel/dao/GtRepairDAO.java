@@ -1,3 +1,4 @@
+// LINT_TAG AFE04AB58D19C388538B358695E981F49DD88AD1F585F065CCA3C1F836C73B95
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -6,9 +7,8 @@
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GtRepair;
-import com.tiptech.tipqadatamodel.domain.GtToolCriticality;
+import com.tiptech.tipqadatamodel.domain.ZNextId;
 import com.tiptech.tipqadatamodel.dto.GtRepairRequestDTO;
-import com.tiptech.tipqadatamodel.dto.GtToolCriticalityRequestDTO;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import java.util.List;
 import org.hibernate.Criteria;
@@ -107,6 +107,10 @@ public class GtRepairDAO extends BaseDAO{
                 cr.add(Restrictions.eq("ncRequired", req.getNcRequired()));
             }
         }
+            
+        if (!StringHelper.isNullorEmpty(req.getRStatus())) {
+            cr.add(Restrictions.eq("RStatus", req.getRStatus()));
+        }
         
            
         
@@ -124,6 +128,15 @@ public class GtRepairDAO extends BaseDAO{
         return response;
     }
     
+    public GtRepair getToolRepair(long repairSn, List<String> businessUnits) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(GtRepair.class);
+        cr.add(Restrictions.eq("repairSn", repairSn));
+        cr.add(Restrictions.in("businessUnit", businessUnits));
+        GtRepair response = (GtRepair) cr.uniqueResult();
+        return response;
+    }
+    
     /*public GtRepair duplicateToolRepair(String toolCriticalityCode, List<String> businessUnits) {
         
         Session session = sessionFactory.getCurrentSession();
@@ -134,9 +147,14 @@ public class GtRepairDAO extends BaseDAO{
         return response;
     }*/
 
-    public void saveOrUpdateToolRepair(GtRepair gtRepair, Boolean isIsNew) throws Exception {
+    public long saveOrUpdateToolRepair(GtRepair gtRepair, Boolean isIsNew) throws Exception {
         Transaction tx = null;
         Session session = sessionFactory.openSession();
+        ZNextId zNextIdNonconform = null;
+        if(gtRepair.getRepairSn()== 0 && isIsNew){
+            zNextIdNonconform = getNext("GT_REPAIR", gtRepair.getBusinessUnit(), "REPAIR_SN");
+            gtRepair.setRepairSn(zNextIdNonconform.getNextId());
+        }
         try {
             tx = session.beginTransaction();
             tx.setTimeout(1000);
@@ -155,6 +173,7 @@ public class GtRepairDAO extends BaseDAO{
             session.close();
             throw e;
         }
+        return gtRepair.getRepairSn();
     }
 
     public void deleteAssetCriticalityCode(GtRepair repair) {
