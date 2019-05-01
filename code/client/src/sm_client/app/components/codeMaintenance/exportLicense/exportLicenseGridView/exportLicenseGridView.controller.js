@@ -1,4 +1,4 @@
-// LINT_TAG DBACCB434384555F06EC22E03741D3B8FA383E7D03E3043F0B842A2A7B9B076D
+// LINT_TAG B1810C9ED4718557C7CCB620797D4C63A1EAD58263F3D7E3BED243159BDB5296
 'use strict';
 import $log from 'hlog';
 import ExportLicenseController from './../exportLicense.controller';
@@ -77,7 +77,7 @@ class ExportLicenseGridViewController extends ExportLicenseController {
                 }
                 self.updateGridRow();
                 self.domain.copycurrentSelectedRecord = angular.copy(self.domain.currentSelectedRecord);
-                //self.loadExportLicenseData(false);
+                self.loadExportLicenseData(false);
             }
         };
         gridConfig.onSelectionChanged = ( e ) => {
@@ -86,7 +86,7 @@ class ExportLicenseGridViewController extends ExportLicenseController {
             self.domain.currentRecordIndex = self.domain.exportLicenseListGridData.indexOf(e.selectedRowsData[0]);
             self.domain.currentSelectedRecord = self.domain.exportLicenseListGridData[self.domain.exportLicenseListGridData.indexOf(e.selectedRowsData[0])];
             self.domain.copycurrentSelectedRecord = angular.copy(self.domain.currentSelectedRecord);
-            //self.loadExportLicenseData(false);           
+            self.loadExportLicenseData(false);           
             }
         };
         gridConfig.onRowClick = ( e ) => {
@@ -99,7 +99,7 @@ class ExportLicenseGridViewController extends ExportLicenseController {
                 self.loadExportLicenseData(true);
             }
             else{
-                //self.loadExportLicenseData(false);
+                self.loadExportLicenseData(false);
                 self.updateGridRow();
             }
         };
