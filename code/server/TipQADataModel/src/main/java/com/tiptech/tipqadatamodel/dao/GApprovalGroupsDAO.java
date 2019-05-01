@@ -1,4 +1,4 @@
-// LINT_TAG 38D2621993B32989FC0D1EE93DA80867B0CF44CFFEBFC40D41F330A1B37280E
+// LINT_TAG 2B0B36D19FD59A96E83D4F8B274DF3D572A1424216CA00C08B8350FE424E4DE9
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -10,7 +10,6 @@ import com.tiptech.tipqadatamodel.domain.GApprGroups;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import java.util.ArrayList;
 import java.util.List;
-import static java.util.Objects.isNull;
 import javax.persistence.criteria.CriteriaBuilder;
 import javax.persistence.criteria.CriteriaQuery;
 import javax.persistence.criteria.Predicate;
@@ -59,9 +58,19 @@ public class GApprovalGroupsDAO extends BaseDAO{
             cr.add(Restrictions.eq("RStatus", rstatus));
         }
         cr.add(Restrictions.eq("approvalGroup", approvalGroup));
-        GApprGroups gApprGroupRecord = (GApprGroups) cr.uniqueResult();
-        if(isNull(gApprGroupRecord)){
+        List<GApprGroups> glist = cr.list();
+        if(glist == null || glist.isEmpty()) {
             return null;
+        }
+        GApprGroups gApprGroupRecord = null;
+        for(GApprGroups gag : glist) {
+            if (businessUnitList.get(0).equals(gag.getBusinessUnit())) {
+                gApprGroupRecord = gag;
+                break;
+            }
+        }
+        if(gApprGroupRecord == null) {
+            gApprGroupRecord = glist.get(0);
         }
         return gApprGroupRecord;
     }
