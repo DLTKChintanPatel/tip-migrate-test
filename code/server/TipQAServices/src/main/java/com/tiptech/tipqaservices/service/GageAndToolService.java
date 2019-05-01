@@ -1,4 +1,4 @@
-// LINT_TAG 51E4BE415EBA07B22D6A9FD248872EF741707394328B12B849EDA0C12AFBB4EA
+// LINT_TAG 37AD4280F76FFA4E8CEF2B6C759ABD8FE57BDBF6C819625D9AC03F6AAE0E6155
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -22,6 +22,7 @@ import com.tiptech.tipqadatamodel.dao.GtResultToolUsageDAO;
 import com.tiptech.tipqadatamodel.dao.GtRrHeaderDAO;
 import com.tiptech.tipqadatamodel.dao.GtStatusDAO;
 import com.tiptech.tipqadatamodel.dao.GtStockRoomDAO;
+import com.tiptech.tipqadatamodel.dao.GtToolFamilyDAO;
 import com.tiptech.tipqadatamodel.dao.GtToolUseDAO;
 import com.tiptech.tipqadatamodel.dao.GtTransUseDAO;
 import com.tiptech.tipqadatamodel.dao.GtTransactionsDAO;
@@ -55,6 +56,7 @@ import com.tiptech.tipqadatamodel.domain.GtRrDetail;
 import com.tiptech.tipqadatamodel.domain.GtRrHeader;
 import com.tiptech.tipqadatamodel.domain.GtRrResults;
 import com.tiptech.tipqadatamodel.domain.GtStatus;
+import com.tiptech.tipqadatamodel.domain.GtToolFamily;
 import com.tiptech.tipqadatamodel.domain.GtToolUse;
 import com.tiptech.tipqadatamodel.domain.GtTransUse;
 import com.tiptech.tipqadatamodel.domain.GtType;
@@ -81,6 +83,7 @@ import com.tiptech.tipqadatamodel.dto.GtProcessResponseDTO;
 import com.tiptech.tipqadatamodel.dto.GtResultToolUsageRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GtResultToolUsageResponseDTO;
 import com.tiptech.tipqadatamodel.dto.GtRrDetailsResultsDTO;
+import com.tiptech.tipqadatamodel.dto.GtToolFamilyRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GtToolUsageDTO;
 import com.tiptech.tipqadatamodel.dto.GtToolUsageSaveResponseDTO;
 import com.tiptech.tipqadatamodel.dto.GtToolUseRequestDTO;
@@ -127,6 +130,7 @@ import com.tiptech.tipqaservices.dto.GtPrevMaintSchedulingResponseDTO;
 import com.tiptech.tipqaservices.dto.GtProcCalibPmResultsRequestDTO;
 import com.tiptech.tipqaservices.dto.GtRRValuesDTO;
 import com.tiptech.tipqaservices.dto.GtStockRoomListResponse;
+import com.tiptech.tipqaservices.dto.GtToolFamilyListResponseDTO;
 import com.tiptech.tipqaservices.dto.GtTransactionInByEmployeeResponseDTO;
 import com.tiptech.tipqaservices.dto.GtTypeGetRequestDTO;
 import com.tiptech.tipqaservices.dto.GtTypeRespDTO;
@@ -153,6 +157,7 @@ import java.math.MathContext;
 import java.math.RoundingMode;
 import java.sql.SQLException;
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.Date;
 import java.util.HashMap;
 import java.util.HashSet;
@@ -162,6 +167,7 @@ import java.util.Map;
 import java.util.Objects;
 import static java.util.Objects.isNull;
 import java.util.Set;
+import java.util.stream.Collectors;
 import org.apache.commons.lang3.SerializationUtils;
 import org.apache.commons.lang3.StringUtils;
 import org.apache.commons.lang3.time.DateUtils;
@@ -239,6 +245,9 @@ public class GageAndToolService {
     
     @Autowired
     private UserService userService;
+    
+    @Autowired
+    private GtToolFamilyDAO gtToolFamilyDAO;
     
 //    @Autowired
 //    private GtLocationDAO gtLocationDAO;
@@ -3453,6 +3462,23 @@ public class GageAndToolService {
         }
         resp.setGtPreviewCriteria(criteriaList);
         return resp;
+    }
+    
+    public GtToolFamilyListResponseDTO getToolFamilyList(GtToolFamilyRequestDTO req){
+        GtToolFamilyListResponseDTO response = new GtToolFamilyListResponseDTO();
+        
+        List<String> buList = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
+        
+        List<GtToolFamily> flist = gtToolFamilyDAO.getGtToolFamily(buList, req);
+        
+        Set<String> sset = flist.stream().map(s -> s.getToolFamily()).collect(Collectors.toSet());
+        
+        List<String> slist = new ArrayList<>(sset);
+        Collections.sort(slist);
+        
+        response.setToolFamilyList(slist);
+        
+        return response;
     }
     
 }

@@ -1,4 +1,4 @@
-// LINT_TAG 381B881C47451A8DCA99B7C9ACCCF41EADD05BE81824E8912A4E49675C36FD2C
+// LINT_TAG 6E8AE6D47C01BDFE0B00677B7686CA6E308791CA1060F72309FD4677425CFE5E
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -48,6 +48,7 @@ import com.tiptech.tipqadatamodel.dto.GtProcCalibResultsResponseDTO;
 import com.tiptech.tipqadatamodel.dto.GtProcessResponseDTO;
 import com.tiptech.tipqadatamodel.dto.GtResultToolUsageRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GtResultToolUsageResponseDTO;
+import com.tiptech.tipqadatamodel.dto.GtToolFamilyRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GtToolUsageDTO;
 import com.tiptech.tipqadatamodel.dto.GtToolUsageSaveResponseDTO;
 import com.tiptech.tipqaservices.dto.GageRRAnalysisQueryRequestDTO;
@@ -64,6 +65,7 @@ import com.tiptech.tipqaservices.dto.GtCalibStdToolSaveUpdateRequestDTO;
 import com.tiptech.tipqaservices.dto.GtPrevMaintSchedulingResponseDTO;
 import com.tiptech.tipqaservices.dto.GtProcCalibPmResultsRequestDTO;
 import com.tiptech.tipqaservices.dto.GtRRValuesDTO;
+import com.tiptech.tipqaservices.dto.GtToolFamilyListResponseDTO;
 import com.tiptech.tipqaservices.dto.GtUpdateCaliResultsRequestDTO;
 import com.tiptech.tipqaservices.dto.SaveGtIssuedToUpdateRequestDTO;
 import com.tiptech.tipqaservices.dto.SaveGtIssuedToUpdateResponseDTO;
@@ -657,4 +659,20 @@ public class GageAndToolController {
         return response;
     }
 
+    @RequestMapping(value = "gt/getToolFamilyList", method = RequestMethod.PUT)
+    public GtToolFamilyListResponseDTO getToolFamilyList(@RequestBody GtToolFamilyRequestDTO request){
+        GtToolFamilyListResponseDTO response = null;
+        try {
+            if (request != null && request.validate()) {
+                response = gageAndToolService.getToolFamilyList(request);
+            }
+
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new GtToolFamilyListResponseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
 }

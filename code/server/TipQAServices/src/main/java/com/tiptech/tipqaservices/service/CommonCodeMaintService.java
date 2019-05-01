@@ -1,4 +1,4 @@
-// LINT_TAG A795D6358C17D1386719F8CF2B7B205A18824CD45F0111443CC479EF66BF13BC
+// LINT_TAG 1F60A7269135B66CD9A4884D6AE1196026CE4CA1FBC113A55D4EB94C318970CE
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2645,7 +2645,12 @@ public class CommonCodeMaintService {
                 gtInterval = new GtInterval(0, req.getIntervalType(), req.getIntervalDesc(),
                         req.getAlwInterQtyCheckInUpdate(), req.getAlwInterQtyPmUpdate(),
                         req.getBusinessUnit(), req.getStatus());
-                ;
+                if(isNullorEmpty(gtInterval.getAlwInterQtyPmUpdate())){
+                    gtInterval.setAlwInterQtyCheckInUpdate("F");
+                }
+                if(isNullorEmpty(gtInterval.getAlwInterQtyPmUpdate())){
+                    gtInterval.setAlwInterQtyPmUpdate("F");
+                }
                 gtIntervalDAO.saveOrUpdateIntervalType(gtInterval, req.isIsNew());
             } else {
                 gtInterval.setIntervalDesc(req.getIntervalDesc());
@@ -2957,10 +2962,11 @@ public class CommonCodeMaintService {
         newgtCalCriteria.setCritRev(newgtCalCriteria.getCritRev() + 1);
         //newgtCalCriteria.setCritDate(UtilDAO.getDBCurrentDate());
         newgtCalCriteria.setWhoModified(userInfo.getLoginId());
-        /* if(req.isCaTypeCommentsUpdated()) {
-         * gtCalCriteria.setCommentsMtsn(memoService.saveMemo("CA",
-         * newCaTypeRecord.getBusinessUnit(), req.getCaTypeCommentsText(),
-         * newCaTypeRecord.getCommentsMtsn())); } */
+        if("T".equals(req.getIsInstTextRevised())) {
+            newgtCalCriteria.setInstMtsn(memoService.saveMemo("GT",
+            req.getBusinessUnit(), req.getInstText(),
+            newgtCalCriteria.getInstMtsn())); 
+        }
         gtCalCriteriaSpecificDAO.saveOrUpdate(newgtCalCriteria, req.isIsNew());
         gtCalCriteria = gtCalCriteriaSpecificDAO.getSpecificCalibration(businessUnits, req.getCritCode());
         response.setGtCalCriteria(gtCalCriteria);
@@ -3899,36 +3905,33 @@ public class CommonCodeMaintService {
 
     public GtPreventMaintenanceResponseListDTO saveOrUpdateGtPreventMaintenance(GtPreventMaintenanceRequestDTO req) {
         GtPreventMaintenanceResponseListDTO response = new GtPreventMaintenanceResponseListDTO();
-        GtPreventMaintenance gtPreventMaintenance = null;
-        GtPreventMaintenance newgtPreventMaintenance = new GtPreventMaintenance();
-        GtMaster gtMaster = null;
-        gtMaster = gtMasterDAO.getGtMaster(req.getBusinessUnit(), req.getToolNum());
+        GtPreventMaintenance newgtPreventMaintenance = gtPreventMaintenanceDAO.getGtPreventMaintenance(req.getBusinessUnit(),req.getToolNum(), req.getPmType(), req.getGtPmSn()); //new GtPreventMaintenance();
+        if (newgtPreventMaintenance == null) {
+            newgtPreventMaintenance = new GtPreventMaintenance();
+        }
+        GtMaster gtMaster = gtMasterDAO.getGtMaster(req.getBusinessUnit(), req.getToolNum());
+        if (req.isIsDeleted()) {
+            gtPreventMaintenanceDAO.deleteGtPreventMaintenance(req.getBusinessUnit(), req.getToolNum(), req.getPmType());
+        } else { //Means new or Update to existing record
             PropertyHelper.copyProperties(req, newgtPreventMaintenance);
-            if(req.isIsNew()) {
-                gtPreventMaintenanceDAO.saveOrUpdateGtPreventMaint(newgtPreventMaintenance, req.isIsNew());
-            }else if(req.isIsDeleted()){
-                gtPreventMaintenanceDAO.deleteGtPreventMaintenance(req.getBusinessUnit(), req.getToolNum(), req.getPmType());
-            }else {
-                //  newGtMaster.setToolNumRev(gtMaster.getToolNumRev() + 1);
-                PropertyHelper.copyProperties(req, gtPreventMaintenance);
-                gtPreventMaintenanceDAO.saveOrUpdateGtPreventMaint(gtPreventMaintenance, req.isIsNew());
+            gtPreventMaintenanceDAO.saveOrUpdateGtPreventMaint(newgtPreventMaintenance, req.isIsNew());
+        }
 
-            }
-            gtMaster.setCommRefNum(req.getCommRefNum());
-            gtMaster.setPmStatus(req.getPmStatus());
-            gtMaster.setFrequency(req.getPmFrequency());
-            gtMaster.setCalUses(req.getPmCalUses());
-            gtMaster.setTotalNumUses(req.getPmTotalNumUses());
-            gtMaster.setToolNumRev(gtMaster.getToolNumRev() + 1);
+        gtMaster.setCommRefNum(req.getCommRefNum());
+        gtMaster.setPmStatus(req.getPmStatus());
+        gtMaster.setFrequency(req.getPmFrequency());
+        gtMaster.setCalUses(req.getPmCalUses());
+        gtMaster.setTotalNumUses(req.getPmTotalNumUses());
+        gtMaster.setToolNumRev(gtMaster.getToolNumRev() + 1);
 
-            gtMasterDAO.saveOrUpdateGtMaster(gtMaster, false);
+        gtMasterDAO.saveOrUpdateGtMaster(gtMaster, false);
 
-            //PropertyHelper.copyProperties(req, response);
-            GtPreventMaintenanceRequestDTO request = new GtPreventMaintenanceRequestDTO();
-            request.setToolNum(req.getToolNum());
-            request.setBusinessUnit(req.getBusinessUnit());
-            GtPreventMaintenanceResponseListDTO gtPreventMaintenanceList = getGtPreventMaintenance(request);
-            response.setGtPreventMaintenanceList(gtPreventMaintenanceList.getGtPreventMaintenanceList());
+        //PropertyHelper.copyProperties(req, response);
+        GtPreventMaintenanceRequestDTO request = new GtPreventMaintenanceRequestDTO();
+        request.setToolNum(req.getToolNum());
+        request.setBusinessUnit(req.getBusinessUnit());
+        GtPreventMaintenanceResponseListDTO gtPreventMaintenanceList = getGtPreventMaintenance(request);
+        response.setGtPreventMaintenanceList(gtPreventMaintenanceList.getGtPreventMaintenanceList());
 
         return response;
     }
@@ -4391,7 +4394,7 @@ public class CommonCodeMaintService {
         PropertyHelper.copyProperties(req, response);
         return response;
     }
-    
+
     public GtCalCriteriaSpecificCalibrationResponseDTO deleteGtSpecificCriteria(GtCalCriteriaSpecificCalibrationRequestDTO req) {
         GtCalCriteriaSpecificCalibrationResponseDTO response = new GtCalCriteriaSpecificCalibrationResponseDTO();
         List<String> businessUnit = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
