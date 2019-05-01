@@ -1,4 +1,4 @@
-// LINT_TAG 24A2C157274232A4552997D713AE94D361D99B3FC3C1F0B8552E732493BF9C7D
+// LINT_TAG 814C2EC9DD66224DCFC49B2DE18314B9A8202B6613F35EB0B4D93570DAB756DD
 'use strict';
 import AssetRepairController from '../assetRepair.controller';
 import { openLoginIdFindForm } from '../../../common/loginIdFindForm/loginIdFindForm.controller';
@@ -28,7 +28,7 @@ class assetRepairFormViewController extends AssetRepairController {
             this.domain.newRecord=true;
             this.DisToolNum=true;
             this.record = angular.copy(this.domain.currentSelectedRecord);
-           
+            this.updateDateFormatsToJSFormat(this);
         }
 
         $( "#commentsText" ).prop('contenteditable', !this.domain.viewOnly );
@@ -56,6 +56,7 @@ class assetRepairFormViewController extends AssetRepairController {
 
         $scope.$on( 'RECORD_CHANGED', function ( ) {
             self.record = angular.copy(self.domain.currentSelectedRecord);
+            self.updateDateFormatsToJSFormat(self);
             self.commentAttachmentSetting.attachmentGrp = self.record.attachmentGrp;
         } );
         $scope.$on( 'SAVE_DATA', function ( ) {
@@ -71,6 +72,7 @@ class assetRepairFormViewController extends AssetRepairController {
         } );
         $scope.$on( 'CANCEL_DATA', function ( ) {
             self.record = angular.copy(self.domain.currentSelectedRecord);
+            self.updateDateFormatsToJSFormat(self);
             self.commentAttachmentSetting.attachmentGrp = self.record.attachmentGrp;
         } );
         $scope.$on( 'CREATE_DATA', function ( ) {
@@ -81,6 +83,7 @@ class assetRepairFormViewController extends AssetRepairController {
         } );
         $scope.$on( 'DELETE_DATA', function ( ) {
             self.record = angular.copy(self.domain.currentSelectedRecord);
+            self.updateDateFormatsToJSFormat(self);
         } );
         
         $scope.$on( '$stateChangeStart', function ( event ) {
@@ -159,6 +162,11 @@ class assetRepairFormViewController extends AssetRepairController {
     recordEdited(){
          this.domain.saveDataDisable = false;
          this.domain.recordEdited = true;
+    }
+
+    updateDateFormatsToJSFormat(selfRef) {
+        selfRef.record.repairStartDate = selfRef.frmtDateToDate(selfRef.record.repairStartDate);
+        selfRef.record.repairEndDate = selfRef.frmtDateToDate(selfRef.record.repairEndDate);
     }
 }
 
