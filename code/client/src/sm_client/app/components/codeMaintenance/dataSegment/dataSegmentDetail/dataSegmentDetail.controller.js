@@ -1,4 +1,4 @@
-// LINT_TAG 92EBD0094F6903B2BD85D0C919C0DD56B7904450045254B33A640814184B5FFF
+// LINT_TAG E80AC7CF3226EAA8AA130D91232E139830AB4FB03452A6AB26418FE1226410DC
 'use strict';
 import $log from 'hlog';
 import DataSegmentController from './../dataSegment.controller';
@@ -25,10 +25,9 @@ class DataSegmentDetailController extends DataSegmentController {
         super.activate();
         this.segmentTypeList = this.dataSegmentService.getSegmentTypeList(this.vari[0]);
         this.loadData();
-        this.setUserAccess();
         this.redirectToState = $stateParams.redirectToState;
         let self = this;
-        this.newRecord = true;
+        this.newRecord = false;
         $scope.$on('LANGUAGE_READY', function (event, arg) {
             self.vari = self.dataService.returnLanguage();
             self.segmentTypeList = self.dataSegmentService.getSegmentTypeList(self.vari[0]);
@@ -77,12 +76,10 @@ class DataSegmentDetailController extends DataSegmentController {
     }
 
     setUserAccess() {
-        this.screenIsViewOnly = false;
+        this.screenIsViewOnly = true;
         if (this.segmentRecord && !angular.equals(this.segmentRecord, {})) {
             this.screenIsViewOnly = (this.userData.businessUnit != this.segmentRecord.businessUnit);
-        } else {
-            this.screenIsViewOnly = true;
-        }
+        } 
         this.domain.createNewDisable = false;
         this.domain.deleteDisable = this.screenIsViewOnly ? true : false;
         this.domain.saveDataDisable = true;
@@ -118,6 +115,7 @@ class DataSegmentDetailController extends DataSegmentController {
             this.segmentRecord = {};
         }
         this.newRecord = false;
+        this.setUserAccess();
     }
 
     updatePreviewElement() {
@@ -203,6 +201,17 @@ class DataSegmentDetailController extends DataSegmentController {
         }
     }
 
+    updateDataSegmentGridListData(updatedSegmentRecord) {
+        if (updatedSegmentRecord && this.domain.dataSegmentGridData && this.domain.dataSegmentGridData.length > 0) {
+            for (var i = 0; i < this.domain.dataSegmentGridData.length; i++) {
+                if (this.domain.dataSegmentGridData[i] && this.domain.dataSegmentGridData[i].guiElementsPk === updatedSegmentRecord.guiElementsPk) {
+                    this.domain.dataSegmentGridData[i] = updatedSegmentRecord;
+                    break;
+                }
+            }
+        }
+    }
+
     addCustomElement() {
         if (this.selectedElementType.id == 'spcDataEntry') {
             let newElement = {};
@@ -268,6 +277,7 @@ class DataSegmentDetailController extends DataSegmentController {
                         this.segmentRecord.revision = data.element.revision;
                         this.segmentRecord.spcCritSn = data.element.spcCritSn;
                         this.domain.currentSelectedDataSegment = angular.copy(this.segmentRecord);
+                        this.updateDataSegmentGridListData(this.domain.currentSelectedDataSegment);
                         this.newRecord = false;
                     }
                     this.domain.saveDataDisable = true;
@@ -351,6 +361,7 @@ class DataSegmentDetailController extends DataSegmentController {
                     this.segmentRecord.whoModified = data.element.whoModified;
                     this.segmentRecord.revision = data.element.revision;
                     this.domain.currentSelectedDataSegment = angular.copy(this.segmentRecord);
+                    this.updateDataSegmentGridListData(this.domain.currentSelectedDataSegment);
                     this.newRecord = false;
                 }
                 this.domain.saveDataDisable = true;
