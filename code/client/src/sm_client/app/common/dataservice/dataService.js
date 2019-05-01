@@ -5854,6 +5854,13 @@ class DataService {
         return this.doPut("cm/saveOrUpdateCommonCalibration", params);
     }
 
+    deleteCommonCalibration(params) {
+        return this.doPut("cm/deleteGtCommCrit", params);
+    }
+
+    deleteSpecificCalibration(params) {
+        return this.doPut("cm/deleteGtSpecificCrit", params);
+    }
 
     getDmTypeDocumentList(params) {
         return this.doPut("dm/getDmTypeDocumentList", params);
