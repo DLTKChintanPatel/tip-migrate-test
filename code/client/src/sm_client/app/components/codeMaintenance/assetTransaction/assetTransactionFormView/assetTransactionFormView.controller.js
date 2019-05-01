@@ -1,4 +1,4 @@
-// LINT_TAG FCF6EFB9D8AF3ADAF8CF5C1B4743E2E3F7AC1CE41C72D5B52818E9850C92FDF7
+// LINT_TAG 41A2F25550C40E525AC02D9A116D67D4821A75A34A6C9D46B2FBACD3610DCE4D
 'use strict';
 import AssetTransactionController from '../assetTransaction.controller'
 
@@ -18,6 +18,8 @@ class AssetTransactionFormViewController extends AssetTransactionController {
         this.record = {};
         if(this.domain.currentSelectedRecord && this.domain.recordEdited == false){
             this.record = angular.copy(this.domain.currentSelectedRecord);
+            this.updateDateFormatsToJSFormat(this);
+            
         }
 
         if(this.domain.recordEdited){
@@ -30,6 +32,7 @@ class AssetTransactionFormViewController extends AssetTransactionController {
 
         $scope.$on( 'RECORD_CHANGED', function ( ) {
             self.record = angular.copy(self.domain.currentSelectedRecord);
+            self.updateDateFormatsToJSFormat(self);
         } );
         $scope.$on( 'SAVE_DATA', function ( ) {
             if(self.record.category && self.record.category != ""){
@@ -44,6 +47,7 @@ class AssetTransactionFormViewController extends AssetTransactionController {
         } );
         $scope.$on( 'CANCEL_DATA', function ( ) {
             self.record = angular.copy(self.domain.currentSelectedRecord);
+            self.updateDateFormatsToJSFormat(self);
         });
         $scope.$on( 'CREATE_DATA', function ( ) {
             self.record = [];
@@ -53,6 +57,7 @@ class AssetTransactionFormViewController extends AssetTransactionController {
         } );
         $scope.$on( 'DELETE_DATA', function ( ) {
             self.record = angular.copy(self.domain.currentSelectedRecord);
+            self.updateDateFormatsToJSFormat(self);
         } );
         
         $scope.$on( '$stateChangeStart', function ( event ) {
@@ -72,6 +77,13 @@ class AssetTransactionFormViewController extends AssetTransactionController {
         if(action) {
             action();
         }
+    }
+
+    updateDateFormatsToJSFormat(selfRef) {
+
+        selfRef.record.contractAuthDate = selfRef.frmtDateToDate(selfRef.record.contractAuthDate);
+        selfRef.record.contractDate = selfRef.frmtDateToDate(selfRef.record.contractDate);
+        selfRef.record.dueDate = selfRef.frmtDateToDate(selfRef.record.dueDate);
     }
 }
 

@@ -1,4 +1,4 @@
-// LINT_TAG D6ECCFA3506C25B9A34A2C581701CDAA55E68B08FD612F2AB767CAC2B88BA028
+// LINT_TAG 5EC0796E73CF5A4E0ACBB61E2A96CEDFF18DE4FD699496DB59F7558E755CD8C4
 'use strict';
 import $log from 'hlog';
 import CommonCalibrationController from '../commonCalibration.controller';
@@ -59,6 +59,19 @@ class CommonCalibrationQueryController extends CommonCalibrationController {
         let params = {
             "businessUnit": this.userData.businessUnit,
             "critCode": this.commoncalibrationdomain.query.critCode,
+            "skillLevel": this.commoncalibrationdomain.query.skillLevel,
+            "critDesc": this.commoncalibrationdomain.query.critDesc,
+            "classification": this.commoncalibrationdomain.query.classification,
+            "newArticle": this.commoncalibrationdomain.query.newArticle == true ? 'T' : (this.commoncalibrationdomain.query.newArticle == false ? 'F' : this.commoncalibrationdomain.query.newArticle),
+            "calArticle": this.commoncalibrationdomain.query.calArticle == true ? 'T' : (this.commoncalibrationdomain.query.calArticle == false ? 'F' : this.commoncalibrationdomain.query.calArticle),
+            "appliesToPmNewArticle": this.commoncalibrationdomain.query.appliesToPmNewArticle == true ? 'T' : (this.commoncalibrationdomain.query.appliesToPmNewArticle == false ? 'F' : this.commoncalibrationdomain.query.appliesToPmNewArticle),
+            "appliesToPmQuarterly": this.commoncalibrationdomain.query.appliesToPmQuarterly == true ? 'T' : (this.commoncalibrationdomain.query.appliesToPmQuarterly == false ? 'F' : this.commoncalibrationdomain.query.appliesToPmQuarterly),
+            "appliesToPmUses": this.commoncalibrationdomain.query.appliesToPmUses == true ? 'T' : (this.commoncalibrationdomain.query.appliesToPmUses == false ? 'F' : this.commoncalibrationdomain.query.appliesToPmUses),
+            "appliesToPmWeekly": this.commoncalibrationdomain.query.appliesToPmWeekly == true ? 'T' : (this.commoncalibrationdomain.query.appliesToPmWeekly == false ? 'F' : this.commoncalibrationdomain.query.appliesToPmWeekly),
+            "appliesToPmSemiAnnual": this.commoncalibrationdomain.query.appliesToPmSemiAnnual == true ? 'T' : (this.commoncalibrationdomain.query.appliesToPmSemiAnnual == false ? 'F' : this.commoncalibrationdomain.query.appliesToPmSemiAnnual),
+            "appliesToPmIntervals": this.commoncalibrationdomain.query.appliesToPmIntervals == true ? 'T' : (this.commoncalibrationdomain.query.appliesToPmIntervals == false ? 'F' : this.commoncalibrationdomain.query.appliesToPmIntervals),
+            "appliesToPmMonthly": this.commoncalibrationdomain.query.appliesToPmMonthly == true ? 'T' : (this.commoncalibrationdomain.query.appliesToPmMonthly == false ? 'F' : this.commoncalibrationdomain.query.appliesToPmMonthly),
+            "appliesToPmAnnual": this.commoncalibrationdomain.query.appliesToPmAnnual == true ? 'T' : (this.commoncalibrationdomain.query.appliesToPmAnnual == false ? 'F' : this.commoncalibrationdomain.query.appliesToPmAnnual),
         };
         this.dataService.getCommonCalibration(params).then(data => {
             if (data.message) {
