@@ -1,4 +1,4 @@
-// LINT_TAG DD43E09278E2027BCA5A635ACE7CB32CF5E1C1A5AB424709D9FF81D41F0D6B44
+// LINT_TAG 3245889BF8067E0A4812EA9B869C69524AB88D61555D63C9FAA8EEAAD9BEB259
 'use strict';
 import $log from 'hlog';
 import GTMasterController from '../gtMaster.controller'
@@ -137,23 +137,25 @@ class GTMasterGridViewController extends GTMasterController {
 
     loadGTMasterData(params) {
         let self = this;
-        params.stockRoom = this.userData.gtData.stockRoom;
-        params.toolType = this.userData.gtData.gtype;
-        this.queryGtMaster(params).then( data => {
-            $log.info("loadGTMasterData results: ", data);
-            if ( data.message ) {
-                self.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
-                angular.element('#warningMessGTMasterQuery').modal('show');
-            } else {
-                this.loadGTAssetTransData(params);
-                self.domain.originalGridData = data.gtMasterResponseList;
-                self.domain.currentRecordIndex = null;
-                self.domain.currentSelectedRecord = null;
-                self.routingListGridData = this.domain.originalGridData;
-                let dataGrid = getGridInstance(self.gridListContainer);
-                dataGrid.refresh();
-            }
-        });
+        if (params && this.userData && this.userData.gtData) {
+            params.stockRoom = this.userData.gtData.stockRoom;
+            params.toolType = this.userData.gtData.gtype;
+            this.queryGtMaster(params).then(data => {
+                $log.info("loadGTMasterData results: ", data);
+                if (data.message) {
+                    self.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
+                    angular.element('#warningMessGTMasterQuery').modal('show');
+                } else {
+                    this.loadGTAssetTransData(params);
+                    self.domain.originalGridData = data.gtMasterResponseList;
+                    self.domain.currentRecordIndex = null;
+                    self.domain.currentSelectedRecord = null;
+                    self.routingListGridData = this.domain.originalGridData;
+                    let dataGrid = getGridInstance(self.gridListContainer);
+                    dataGrid.refresh();
+                }
+            });
+        }
     }
 
 

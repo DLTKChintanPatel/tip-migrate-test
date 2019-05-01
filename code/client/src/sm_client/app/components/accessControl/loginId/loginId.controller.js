@@ -1,4 +1,4 @@
-// LINT_TAG 4D1E4D61BEBC6A4747EAB885FE7483F257374A3D03089024AC975D70EC199FF0
+// LINT_TAG 80E7C5887ABEF6E1545689283DAAE8E2CCC1DF8557209962F94DE3660786417
 'use strict';
 import $log from 'hlog';
 import ComponentController from './../../components.controller';
@@ -326,7 +326,7 @@ class LoginIdController extends ComponentController {
             })
         }
 
-        if(!this.domain.currentSelectedLoginIdRecord.loginid) {
+        if(!this.domain.currentSelectedLoginIdDetail.loginid) {
             this.messageDialogBoxService.show(this.vari[0].PLEASE_ENTER_A_LOGIN_ID_BEFORE_CONTINUING, this.enums.MESSAGE_DIALOG_BOX.OK);
         } else if(emailAbsent) {
             this.messageDialogBoxService.show(this.vari[0].EMAIL_ABSENT_FOR_RECEIVE_EMAIL_MESSAGE, this.enums.MESSAGE_DIALOG_BOX.OK);

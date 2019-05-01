@@ -28,11 +28,8 @@
             <div class="col-md-6">
                 <div class="equal-margin has-feedback form-group">
                     <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].STOCK_ROOM_LOCATION}}">{{vm.vari[0].STOCK_ROOM_LOCATION}}</label>
-                    <input type="text" class="form-control  has-feedback" ng-model="vm.domain.queryData.alternateGtLocationContact"
-                        ng-disabled="vm.domain.screenIsViewOnly"><span ng-click="vm.openLoginIdFindForm2()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);"
-                        class="form-control-feedback">
-                        <i class="fa fa-ellipsis-v"></i>
-                    </span>
+                    <input type="text" maxlength="20" class="form-control" ng-model="vm.domain.queryData.location"
+                        id="stockRoomLocation">
                 </div>
             </div>
             <div class="col-md-6">
@@ -68,11 +65,8 @@
             <div class="col-md-6">
                 <div class="equal-margin has-feedback form-group">
                     <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].CATEGORY_CODE}}">{{vm.vari[0].CATEGORY_CODE}}</label>
-                    <input type="text" class="form-control  has-feedback" ng-model="vm.domain.queryData.category" id="category"
-                        ng-disabled="vm.domain.screenIsViewOnly"><span ng-click="vm.openLoginIdFindForm2()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);"
-                        class="form-control-feedback">
-                        <i class="fa fa-ellipsis-v"></i>
-                    </span>
+                    <input type="text" maxlength="20" class="form-control" ng-model="vm.domain.queryData.category"
+                        id="category">
                 </div>
             </div>
             <div class="col-md-6">
@@ -176,8 +170,8 @@
             <div class="col-md-6">
                 <div class="equal-margin has-feedback form-group">
                     <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].TEST_STATION_NO}}">{{vm.vari[0].TEST_STATION_NO}}</label>
-                    <input type="text" maxlength="20" class="form-control" ng-model="vm.domain.queryData.useAsTstStation"
-                        id="useAsTstStation">
+                    <input type="text" maxlength="20" class="form-control" ng-model="vm.domain.queryData.testStationNum"
+                        id="testStationNum">
                 </div>
             </div>
             <div class="col-md-6">
@@ -194,8 +188,8 @@
             <div class="col-md-6">
                 <div class="equal-margin has-feedback form-group">
                     <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].N_STOCK_NUMBER}}">{{vm.vari[0].N_STOCK_NUMBER}}</label>
-                    <input type="text" maxlength="20" class="form-control" ng-model="vm.domain.queryData.categoryDesc"
-                        id="categoryDesc">
+                    <input type="text" maxlength="20" class="form-control" ng-model="vm.domain.queryData.natoStockroomNumber"
+                        id="natoStockroomNumber">
                 </div>
             </div>
             <div class="col-md-6">
@@ -253,20 +247,20 @@
                 <div class="col-md-6">
                     <div class="equal-margin has-feedback form-group">
                         <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DATE_OF_INVENTORY}}">{{vm.vari[0].DATE_OF_INVENTORY}}</label>
-                        <input type="date" class="form-control" ng-model="vm.domain.queryData.categoryDesc" id="categoryDesc">
+                        <input type="date" class="form-control" ng-model="vm.domain.queryData.invDate" id="invDate">
                     </div>
                 </div>
                 <div class="col-md-6">
                     <div class="equal-margin has-feedback form-group">
                         <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].AUTHORIZING_DOCUMENT_NO}}">{{vm.vari[0].AUTHORIZING_DOCUMENT_NO}}</label>
-                        <input type="text" maxlength="20" class="form-control" ng-model="vm.domain.queryData.categoryDesc"
-                            id="categoryDesc">
+                        <input type="text" maxlength="20" class="form-control" ng-model="vm.domain.queryData.invRefDoc"
+                            id="invRefDoc">
                     </div>
                 </div>
                 <div class="col-md-6">
                     <div class="equal-margin has-feedback form-group">
                         <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DATE_OF_AUTHORIZING_DOCUMENT}}">{{vm.vari[0].DATE_OF_AUTHORIZING_DOCUMENT}}</label>
-                        <input type="date" class="form-control" ng-model="vm.domain.queryData.contractAuthDate" id="contractAuthDate">
+                        <input type="date" class="form-control" ng-model="vm.domain.queryData.invRefDocDate" id="invRefDocDate">
                     </div>
                 </div>
             </fieldset>
@@ -276,8 +270,8 @@
                 <div class="col-md-6">
                     <div class="equal-margin has-feedback form-group">
                         <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].RECALCULATED_CALIBRATION_STATUS_DATE}}">{{vm.vari[0].RECALCULATED_CALIBRATION_STATUS_DATE}}</label>
-                        <input type="date" maxlength="20" class="form-control" ng-model="vm.domain.queryData.calDueDate"
-                            id="calDueDate">
+                        <input type="date" maxlength="20" class="form-control" ng-model="vm.domain.queryData.recalcCalStatusDate"
+                            id="recalcCalStatusDate">
                     </div>
                 </div>
                 <div class="col-md-12">
@@ -312,13 +306,13 @@
             <div class="col-md-6">
                 <div class="equal-margin has-feedback form-group">
                     <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DATE_OF_EXPECTED_RETURN}}">{{vm.vari[0].DATE_OF_EXPECTED_RETURN}}</label>
-                    <input type="date" class="form-control" ng-model="vm.domain.queryData.toolNum" capitalize="true" id="toolNum">
+                    <input type="date" class="form-control" ng-model="vm.domain.queryData.dueDate" capitalize="true" id="dateOfExpetedReturn">
                 </div>
             </div>
             <div class="col-md-6">
                 <div class="equal-margin has-feedback form-group">
                     <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].PASS_OR_FAIL}}">{{vm.vari[0].PASS_OR_FAIL}}</label>
-                    <select class="form-control" ng-model="vm.domain.queryData.passorfail" ng-change="vm.domain.recordIsEdited()"
+                    <select class="form-control" ng-model="vm.domain.queryData.passFail" ng-change="vm.domain.recordIsEdited()"
                         ng-options="item for item in vm.validationTypes">
                         <option value="{{item}}">{{item}}</option>
                     </select>
@@ -327,15 +321,15 @@
             <div class="col-md-6">
                 <div class="equal-margin has-feedback form-group">
                     <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].CERTIFICATION_NUMBER}}">{{vm.vari[0].CERTIFICATION_NUMBER}}</label>
-                    <input type="text" maxlength="" class="form-control" ng-model="vm.domain.queryData.toolNum"
-                        capitalize="true" id="toolNum">
+                    <input type="text" maxlength="" class="form-control" ng-model="vm.domain.queryData.certificateNum"
+                        capitalize="true" id="certNumber">
                 </div>
             </div>
 
             <div class="col-md-6">
                 <div class="equal-margin has-feedback form-group">
                     <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].LOCATION_CODE}}">{{vm.vari[0].LOCATION_CODE}}</label>
-                    <input type="text" class="form-control  has-feedback" ng-model="vm.domain.queryData.alternateGtLocationContact"
+                    <input type="text" class="form-control  has-feedback" ng-model="vm.domain.queryData.location"
                         ng-disabled="vm.domain.location"><span ng-click="vm.openLoginIdFindForm2()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);"
                         class="form-control-feedback" length="25">
                         <i class="fa fa-ellipsis-v"></i>
@@ -393,20 +387,20 @@
             <div class="col-md-6">
                 <div class="equal-margin has-feedback form-group">
                     <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].PLACED_IN_SERVICE}}">{{vm.vari[0].PLACED_IN_SERVICE}}</label>
-                    <input type="date" class="form-control" ng-model="vm.domain.queryData.toolNum" capitalize="true" id="toolNum">
+                    <input type="date" class="form-control" ng-model="vm.domain.queryData.dateService" capitalize="true" id="placedInService">
                 </div>
             </div>
             <div class="col-md-6">
                 <div class="equal-margin has-feedback form-group">
                     <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].CALIBRATION_SUPPLIER}}">{{vm.vari[0].CALIBRATION_SUPPLIER}}</label>
-                    <input type="text" maxlength="" class="form-control" ng-model="vm.domain.queryData.toolNum"
-                        capitalize="true" id="toolNum">
+                    <input type="text" maxlength="" class="form-control" ng-model="vm.domain.queryData.vnumber"
+                        capitalize="true" id="calibrationSupplier">
                 </div>
             </div>
             <div class="col-md-6">
                 <div class="equal-margin has-feedback form-group">
                     <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].SITE_CODE}}">{{vm.vari[0].SITE_CODE}}</label>
-                    <select class="form-control" ng-model="vm.domain.queryData.sitecode" ng-change="vm.domain.recordIsEdited()"
+                    <select class="form-control" ng-model="vm.domain.queryData.siteCode" ng-change="vm.domain.recordIsEdited()"
                         ng-options="item for item in vm.validationTypes" id="sitecode">
                         <option value="{{item}}">{{item}}</option>
                     </select>
@@ -429,8 +423,8 @@
             <div class="col-md-6">
                 <div class="equal-margin has-feedback form-group">
                     <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].CALIBRATION_COST}}">{{vm.vari[0].CALIBRATION_COST}}</label>
-                    <input type="text" maxlength="" class="form-control" ng-model="vm.domain.queryData.toolNum"
-                        capitalize="true" id="toolNum">
+                    <input type="text" maxlength="" class="form-control" ng-model="vm.domain.queryData.calibrationCost"
+                        capitalize="true" id="calibrationCost">
                 </div>
             </div>
         </div>
