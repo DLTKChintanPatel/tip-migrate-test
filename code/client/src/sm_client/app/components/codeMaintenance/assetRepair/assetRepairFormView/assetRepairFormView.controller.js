@@ -1,5 +1,6 @@
-// LINT_TAG 814C2EC9DD66224DCFC49B2DE18314B9A8202B6613F35EB0B4D93570DAB756DD
+// LINT_TAG 2ACC61C8CC4A071A7B01953FFD6C97C4982322471F6ADDD21551053A66415919
 'use strict';
+import $log from 'hlog';
 import AssetRepairController from '../assetRepair.controller';
 import { openLoginIdFindForm } from '../../../common/loginIdFindForm/loginIdFindForm.controller';
 import {openWorkOrderFindForm} from '../../../common/workOrderFindForm/workOrderFindForm.controller';
@@ -23,9 +24,9 @@ class assetRepairFormViewController extends AssetRepairController {
         this.GenerateNc=true;
         this.record = {};
         if(this.domain.currentSelectedRecord && this.domain.recordEdited == false){
-            this.domain.saveDataDisable=false;
-            this.domain.viewOnly=false;
-            this.domain.newRecord=true;
+           // this.domain.saveDataDisable=false;
+            //this.domain.viewOnly=false;
+            //this.domain.newRecord=true;
             this.DisToolNum=true;
             this.record = angular.copy(this.domain.currentSelectedRecord);
             this.updateDateFormatsToJSFormat(this);
@@ -61,7 +62,7 @@ class assetRepairFormViewController extends AssetRepairController {
         } );
         $scope.$on( 'SAVE_DATA', function ( ) {
             if(self.record.toolNum && self.record.toolNum != ""){
-                self.saveData(self.record);
+                self.saveDataAsset(self.record);
             }else{
                 self.warningMessage = self.vari[0].ENTER_CLASSIFICATION;
                 this.warningMessOkClickAction = () => {
@@ -167,6 +168,60 @@ class assetRepairFormViewController extends AssetRepairController {
     updateDateFormatsToJSFormat(selfRef) {
         selfRef.record.repairStartDate = selfRef.frmtDateToDate(selfRef.record.repairStartDate);
         selfRef.record.repairEndDate = selfRef.frmtDateToDate(selfRef.record.repairEndDate);
+    }
+
+    saveDataAsset(record){
+        let params = {
+            isNew: this.domain.newRecord,
+            //isNew: false,
+            businessUnit: this.userData.businessUnit,
+            toolNum: this.record.toolNum,
+            repairStartDate: this.record.repairStartDate,
+            repairHrs: this.record.repairHrs,
+            repairEndDate: this.record.repairEndDate,
+            repairCost:this.record.repairCost,
+            repairCode:this.record.repairCode,
+            loginid:this.record.loginid,
+            repairMtsn:this.record.repairMtsn,
+            ncsn:this.record.ncsn,
+            repairedBy:this.record.repairedBy,
+            repairSn:this.record.repairSn,
+            workOrder: this.record.workOrder,
+            attachmentGrp:this.record.attachmentGrp,
+            gtype:this.record.gtype,
+            replaceByToolNum: this.record.replaceByToolNum,
+            purchaseOrder:this.record.purchaseOrder,
+            ncRequired:this.record.ncRequired,
+            replaceAction:this.record.replaceAction,
+
+        }
+        
+            this.saveUpdateAssetRepair(params)
+            .then(data => {
+                $log.info('saveUpdateAssetRepair: ', data);
+                if (data.message) {
+                    this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
+                    angular.element('#warningMessassetRepairFormView').modal('show');
+                } else {
+                    if (this.domain.newRecord == true) {
+                        this.domain.originalGridData.push(data.gtrepair);
+                        this.domain.currentRecordIndex = (this.domain.originalGridData.length - 1);
+                    } else {
+                        this.domain.originalGridData[this.domain.currentRecordIndex] = data.gtrepair;
+
+                    }
+                    this.domain.currentSelectedRecord = data.gtrepair;
+                    this.domain.saveCancel();
+                    this.segmentScope.$broadcast('RECORD_CHANGED');
+                }
+
+            });
+
+                 
+    }
+
+    saveUpdateAssetRepair(params) {
+        return this.dataService.saveUpdateAssetRepair(params).then(result => result.data);
     }
 }
 

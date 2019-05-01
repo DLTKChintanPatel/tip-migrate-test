@@ -3,7 +3,7 @@
             <div class="col-md-6 col-sm-12">
                 <div class="equal-margin has-feedback form-group">
                     <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].TOOL_NUMBER}}">{{vm.vari[0].TOOL_NUMBER}}</label>
-                    <input type="text" ng-change="vm.recordEdited()" maxlength="5" class="form-control" ng-model="vm.record.toolNum" ng-disabled="vm.DisToolNum" capitalize="true"><span ng-click="vm.openToolNumberFindForm()" ng-disabled="vm.DisToolNum" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); top: 20px" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                    <input type="text" ng-change="vm.recordEdited()" maxlength="32" class="form-control" ng-model="vm.record.toolNum" ng-disabled="vm.domain.newRecord != true" capitalize="true"><span ng-click="vm.openToolNumberFindForm()" ng-disabled="vm.DisToolNum" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); top: 20px" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                 </div>
             </div>
             <div class="col-md-6 col-sm-12">
@@ -103,7 +103,7 @@
                    </div>
             </div>
             <div class="col-md-6 col-sm-12">
-                    <button class="btn btn-md btn-primary" ng-disabled="vm.GenerateNc" ng-click="vm.queryData()">{{vm.vari[0].GENERATE_NC}}</button>
+                    <button class="btn btn-md btn-primary" ng-disabled="!vm.GenerateNc || vm.domain.viewOnly || vm.domain.currentSelectedRecord.status == 'I' || vm.domain.newRecord != true" ng-click="vm.queryData()">{{vm.vari[0].GENERATE_NC}}</button>
             </div>
         </div>
     </div>
