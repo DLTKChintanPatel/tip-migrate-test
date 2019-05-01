@@ -1,4 +1,4 @@
-// LINT_TAG E84CC7FBFBDF30ED4C70159A2423DF83EAC2893D758AB4733A3EE5F439DB2D9C
+// LINT_TAG BBAFC56ADA8F616AB0A43EEB4DCA0B4D07C1E4C0013674F5BB2B87914F11D28D
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -22,6 +22,10 @@ class GTTypeController extends ComponentController {
             this.initLanguage( $timeout );
         }
 
+        if(!this.domain.toolFamilyList || this.domain.toolFamilyList.length == 0) {
+            this.getToolFamilyList();
+        }
+
         $scope.$on( 'tip:logout', () => {
             $log.info( "ncCauseCorrective tip:logout" );
             this.removeOrAddListeners( false );
@@ -37,6 +41,23 @@ class GTTypeController extends ComponentController {
         } );
         
         this.getNcProcessReportTypeList();
+    }
+
+    getToolFamilyList() {
+        let self = this;
+        let params = {
+            "businessUnit": this.userData.businessUnit
+        }
+        this.dataService.getToolFamilyList(params).then( result => {
+            $log.info("getToolFamilyList result: ", result);
+            let data = result.data;
+            if(data.message) {
+                let warningMessage = self.getVariMessage(data.message);
+                self.messageDialogBoxService.show(warningMessage, self.enums.MESSAGE_DIALOG_BOX.OK);
+            } else {
+                self.domain.toolFamilyList = data.toolFamilyList;
+            }
+        });
     }
 
     // save data

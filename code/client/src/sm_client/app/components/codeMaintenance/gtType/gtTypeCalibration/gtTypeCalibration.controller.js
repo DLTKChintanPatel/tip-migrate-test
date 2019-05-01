@@ -1,4 +1,4 @@
-// LINT_TAG 9F75E257F8EA75E39051432C8C56DEFA8F3CC9315D345444DF523D02FC9EE40B
+// LINT_TAG E878AEE24AE55D76B20A2101A9ECAF2AFE843A44B5222E2394340D25E1B5717A
 'use strict';
 import $log from 'hlog';
 import gtTypeController from '../gtType.controller';
@@ -19,7 +19,7 @@ class gtTypeCalibrationController extends gtTypeController {
         this.userData = this.dataService.getUser().getUserData();
         this.vari = this.dataService.returnLanguage();
         this.manageScreenAccess();
-
+        
         let self = this;
         if (this.domain.currentSelectedRecord){
             this.record = angular.copy(this.domain.currentSelectedRecord);
