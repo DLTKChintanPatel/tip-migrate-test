@@ -1,4 +1,4 @@
-// LINT_TAG 12D89D0A5EDB5D18560B4DD4A5266DAB680C46AB1CF6D409C502FAEDC3663174
+// LINT_TAG E9CEC40EB713CD01E8D3794418730577FE6BC41E0378AFEEAD977166EE99DA6F
 'use strict';
 import $log from 'hlog';
 import ExportLicenseController from '../exportLicense.controller';
@@ -444,8 +444,9 @@ class ExportLicensePartNumberRelController extends ExportLicenseController {
     updateDomainRelationRecords(){
         if(this.domain.exportLicenseRelations){
             for(let i=0;i<this.partNumberRelationList.length;i++){
-                if(this.partNumberRelationList[i].acExportLicenseDetailPk == 0 && this.partNumberRelationList[i].partNumber){
+                if(this.partNumberRelationList[i].acExportLicenseDetailPk == 0 && this.partNumberRelationList[i].partNumber && !this.partNumberRelationList[i].alreadyAdded){
                     this.domain.exportLicenseRelations.push(this.partNumberRelationList[i]);
+                    this.partNumberRelationList[i].alreadyAdded = true;
                 }
                 else if(this.partNumberRelationList[i].acExportLicenseDetailPk > 0){
                     this.domain.exportLicenseRelations[this.getDomainRelationRecordIndexByGivenField("acExportLicenseDetailPk",this.partNumberRelationList[i].acExportLicenseDetailPk,"U")] = this.partNumberRelationList[i];
@@ -544,17 +545,30 @@ class ExportLicensePartNumberRelController extends ExportLicenseController {
 
     convertToLowerLevelGridObject(lowerPartList){
         if(lowerPartList){
+            let singleLowerPartList = [];
+            for(let item of lowerPartList) {
+                let found = false;
+                for(let item1 of singleLowerPartList) {
+                    if(item.partNumber == item1.partNumber) {
+                        found = true;
+                        break;
+                    }
+                }
+                if(!found) {
+                    singleLowerPartList.push(item);
+                }
+            }
             let duplicatePnArray = []
-            for(let i = 0;i<lowerPartList.length;i++){
-                if(!this.checkIfSameRecordExist(this.lowerPartNumberRelationList,lowerPartList[i].partNumber)){
+            for(let i = 0;i<singleLowerPartList.length;i++){
+                if(!this.checkIfSameRecordExist(this.lowerPartNumberRelationList,singleLowerPartList[i].partNumber)){
                     let row ={            
                         "acExportLicenseDetailPk": 0,
                         "detailElsn": 0,
                         "elsn": this.domain.currentSelectedRecord.elsn,
                         "revision": 0,
                         "recordType": "P",
-                        "partNumber":  lowerPartList[i].partNumber,
-                        "partDesc": lowerPartList[i].partDesc,
+                        "partNumber": singleLowerPartList[i].partNumber,
+                        "partDesc": singleLowerPartList[i].partDesc,
                         "partType": null,
                         "loginid": "",
                         "permission": "T",
@@ -569,14 +583,14 @@ class ExportLicensePartNumberRelController extends ExportLicenseController {
                     this.lowerPartNumberRelationList.push(row);
                 }
                 else{
-                    duplicatePnArray.push(lowerPartList[i].partNumber)
+                    duplicatePnArray.push(singleLowerPartList[i].partNumber)
                 }
             }
 
             if(duplicatePnArray.length > 0){
                 this.pnElRelWarningClickOk = null;
                 this.warningMessage = this.vari[0].PART_NUMBER_RECORD_EXPORT_REL_EXIST
-                this.warningMessage = this.warningMessage.replace("%1%", duplicatePnArray.join());
+                this.warningMessage = this.warningMessage.replace("%1%", duplicatePnArray.join(', '));
                 angular.element("#partNumberRelWarningMess").modal("show");
                 if(this.selectMultiple){
                     this.pnElRelWarningClickOk = this.checkForUpperPartRevForEachPn;
@@ -729,8 +743,7 @@ class ExportLicensePartNumberRelController extends ExportLicenseController {
                 e.cancel = true;
             }
         }
-        gridConfig['onRowInserted'] = (e) => {
-            $log.info('onRowInserted', e);
+        gridConfig['onRowInserted'] = (e) => {0
             this.updateDomainRelationRecordsForLower();
         }
         gridConfig.onRowUpdating = ( e ) => {
@@ -789,7 +802,7 @@ class ExportLicensePartNumberRelController extends ExportLicenseController {
         let selectedRows = dataGrid.getSelectedRowsData();
         if ( selectedRows && selectedRows[0]) {
             this.warningYesNoMessage = this.vari[0].DELETE_RECORD_QUESTION
-            this.clickYesSoftWarning = this.deleteRow;
+            this.clickYesSoftWarning = this.deleteLowerRow;
             this.clickNoSoftWarning = null;
             angular.element("#partNumberRelWarningYesNoMess").modal("show");
         }

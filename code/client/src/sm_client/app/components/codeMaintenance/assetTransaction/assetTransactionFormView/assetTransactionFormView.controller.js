@@ -1,4 +1,4 @@
-// LINT_TAG 41A2F25550C40E525AC02D9A116D67D4821A75A34A6C9D46B2FBACD3610DCE4D
+// LINT_TAG 6861C0B54E037AAA6829F3FF4ADADB3317A3410E0449BE014A7802D3FFF40468
 'use strict';
 import AssetTransactionController from '../assetTransaction.controller'
 
@@ -35,12 +35,12 @@ class AssetTransactionFormViewController extends AssetTransactionController {
             self.updateDateFormatsToJSFormat(self);
         } );
         $scope.$on( 'SAVE_DATA', function ( ) {
-            if(self.record.category && self.record.category != ""){
+            if(self.record.toolNum && self.record.toolNum != ""){
                 self.saveData(self.record);
             }else{
-                self.warningMessage = self.vari[0].ENTER_CATEGORY_CODE;
-                this.warningMessOkClickAction = () => {
-                    setTimeout(() => { $('#category').focus(); }, 500);
+                self.warningMessage = self.vari[0].PLEASE_ENTER_TOOL_NUM_BEFORE_CONTI; //ENTER_CATEGORY_CODE;
+                self.warningMessOkClickAction = () => {
+                    setTimeout(() => { $('#toolNum').focus(); }, 500);
                 }
                 angular.element('#warningMessAssetTransactionFormView').modal('show');
             }
