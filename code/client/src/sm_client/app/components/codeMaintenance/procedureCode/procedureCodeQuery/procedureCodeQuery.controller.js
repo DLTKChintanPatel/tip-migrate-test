@@ -1,4 +1,4 @@
-// LINT_TAG D0222877FCEBFD77615AB8F4B187F8FA49FDC436FB438A50EEE4B7B52AD87401
+// LINT_TAG F6A3FA1D1A5970BB79CC32F2CD27BB884B6A2E83F11167D7527796D446F88D8D
 'use strict';
 import $log from 'hlog';
 import ProcedureCodeController from '../procedureCode.controller';
@@ -31,8 +31,8 @@ class ProcedureCodeQueryController extends ProcedureCodeController {
             commDesc: this.domain.queryData.commDesc,
             status: this.domain.active == true ? "A" : "I",
             businessUnit: this.userData.businessUnit,
-            appliesToCalibration : this.domain.queryData.appliesToCalibration,
-            appliesToPm : this.domain.queryData.appliesToPm,
+            appliesToCalibration: this.domain.queryData.appliesToCalibration ? this.domain.queryData.appliesToCalibration == true ? "T" : "F" : this.domain.queryData.appliesToCalibration == false ? "F" : null,
+            appliesToPm: this.domain.queryData.appliesToPm ? this.domain.queryData.appliesToPm == true ? "T" : "F" : this.domain.queryData.appliesToPm == false ? "F" : null,
         };
         this.listProcedureCode( params )
             .then( data => {

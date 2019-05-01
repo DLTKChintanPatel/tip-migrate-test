@@ -1,4 +1,4 @@
-// LINT_TAG E1334F208A78F1F3E660EF52BE64D2A3FF34AA3B44B6DE277232E2C413B10842
+// LINT_TAG E1AB0A838907FA2789CF57F75E890300660EB077C8ED53DB2F4568A6AA81A0DD
 'use strict';
 import $log from 'hlog';
 import CommonCalibrationController from '../commonCalibration.controller';
@@ -220,19 +220,35 @@ class CommonCalibrationListController extends CommonCalibrationController {
     }
 
     getAssetClasification() {
+        // let params = {
+        //     businessUnit: this.userData.businessUnit,
+        // };
+        // this.dataService.listAssetClassification(params)
+        //     .then(data => {
+        //         data = data.data
+        //         $log.info('listAssetClassification: ', data);
+        //         if (data.message) {
+        //             this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
+        //             angular.element('#warningMesslistAssetClassificationQuery').modal('show');
+        //         } else {
+        //             this.assetClasificationRecords = data.gtToolClassList;
+        //         }
+        //     });
         let params = {
+            rStatus: "A",
             businessUnit: this.userData.businessUnit,
         };
-        this.dataService.listAssetClassification(params)
-            .then(data => {
-                $log.info('listAssetClassification: ', data);
-                if (data.message) {
+        this.dataService.getClassCodeList(params)
+            .then( data => {
+                data = data.data
+                $log.info( 'criteriaClassificationList: ', data );
+                if ( data.message ) {
                     this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
                     angular.element('#warningMesslistAssetClassificationQuery').modal('show');
                 } else {
-                    this.assetClasificationRecords = data.gtToolClassList;
+                    this.assetClasificationRecords = data.classCodeList;
                 }
-            });
+            } );
     }
 
     convertStringToBoolean(property) {
@@ -628,8 +644,8 @@ class CommonCalibrationListController extends CommonCalibrationController {
         this.commoncalibrationdomain.deleteDisable = true;
         this.commoncalibrationdomain.createNewDisable = true;
         this.critRecord = {};
-        this.critRecord.measurementType = "T";
-        this.critRecord.preloadQtyType = "";
+        this.critRecord.measurementType = "A";
+        this.critRecord.preloadQtyType = "1";
         this.critRecord.attachmentGrpViewable = 0;
         this.critRecord.attachmentGrp = 0;
         this.critRecord.attachmentGrpTemplate = 0;
@@ -651,6 +667,8 @@ class CommonCalibrationListController extends CommonCalibrationController {
         this.critRecord.passFailRequired = "F";
         this.critRecord.critSn = 0;
         this.critRecord.measurementReq = "F";
+        this.critRecord.newArticle = "F";
+        this.critRecord.calArticle = "F";
         this.critRecord.businessUnit = this.userData.businessUnit;
         //this.critRecord.periodType = "N";
         // this.critRecord.accountability = "C";

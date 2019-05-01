@@ -1,4 +1,4 @@
-// LINT_TAG F7B924CCEBE0CCC81501E6A2CA1713D149F8ECF438C6FDB0695F70741964C4C9
+// LINT_TAG 61490A3F18487ADBB576C3B71A7F12B7A2C70329F06B251F833065DE8129A3CC
 'use strict';
 import $log from 'hlog';
 import Enums from '../../common/enums';
@@ -47,10 +47,10 @@ class gtTypeDomain{
             "typeSrClass": "P",
             "dfltApprGrpWpd": null,
             "activatePre": "F",
-            "activateNca": "F",
+            "activateNca": "T",
             "activateDis": "F",
-            "activateApp": "F",
-            "activateCls": "F",
+            "activateApp": "T",
+            "activateCls": "T",
             "activateSpr": "F",
             "dfltApprGrpWcl": null,
             "typeSrRate": "F",
@@ -393,7 +393,7 @@ class gtTypeDomain{
             "isCommentRevised": "F",
             "isAttachmentModified":"F",
             "commentText":"",
-            "usingNcTrace": "F",
+            "usingNcTrace": "T",
             "ccPrimaryLocationContact": "F",
             "ccSecondaryLocationContact": "F",
             "ccAlternateLocationContact": "F",
@@ -443,8 +443,8 @@ class gtTypeDomain{
             "pmDueBfCkOut": "F",
             "pmDueOnCkIn": "F",
             "procedureValidate": "O",
-            "reqNcCalComplete": "F",
-            "reqNcClsCalComplete": "F",
+            "reqNcCalComplete": "T",
+            "reqNcClsCalComplete": "T",
             "reqPassFail": "F",
             "sendWarnDirectToEscid": "F",
             "sendProgramNotification": "F",
