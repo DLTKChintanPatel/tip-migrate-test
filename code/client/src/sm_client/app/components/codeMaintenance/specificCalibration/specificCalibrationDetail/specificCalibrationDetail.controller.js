@@ -1,4 +1,4 @@
-// LINT_TAG C4031512CDE99962E9BAED181901F7DA67E3A271FA13162EAE27FE6EAC75A40F
+// LINT_TAG 175647D5D9B568B13D6C86C43A7515E4562398C65DE4A422A61739E94B126ECB
 'use strict';
 import $log from 'hlog';
 import SpecificCalibrationController from '../specificCalibration.controller';
@@ -551,6 +551,7 @@ class SpecificCalibrationListController extends SpecificCalibrationController {
     instAttachmentSaveEvent ( attachmentGrp ) {
         this.critRecord.attachmentGrp = attachmentGrp;
         this.critRecord.isInstAttachmentRevised = "T";
+        this.dataChanged();
     }
 
     updateDomainCritObjectOnTabChange () {
@@ -623,10 +624,22 @@ class SpecificCalibrationListController extends SpecificCalibrationController {
         this.critRecord.minimumNumberToolsRequired = 0;
         this.critRecord.allowAttributeSpecs = "F";
         this.critRecord.requireRevision = "F";
+        this.critRecord.alwNumValues = "F";
+        this.critRecord.newArticle = "F";
+        this.critRecord.calArticle = "F";
         this.critRecord.isReviewTextRevised = "F";
         this.critRecord.prvntIfPriorCritIncmp = "F";
+        this.critRecord.passFailRequired = "F";
         this.critRecord.ipCriteriaPk = 0;
         this.critRecord.critSn = 0;
+        this.critRecord.appliesToPmNewArticle = "F";
+        this.critRecord.appliesToPmQuarterly = "F";
+        this.critRecord.appliesToPmWeekly = "F";
+        this.critRecord.appliesToPmSemiAnnual = "F";
+        this.critRecord.appliesToPmMonthly = "F";
+        this.critRecord.appliesToPmAnnual = "F";
+        this.critRecord.appliesToPmIntervals = "F";
+        this.critRecord.appliesToPmUses = "F";
         this.critRecord.measurementReq = "F";
         this.critRecord.businessUnit = this.userData.businessUnit;
         //this.critRecord.periodType = "N";
@@ -788,7 +801,7 @@ class SpecificCalibrationListController extends SpecificCalibrationController {
                 "critCode":     this.critRecord.critCode,
                 "businessUnit": this.critRecord.businessUnit
             };
-            this.specificCalibrationDetailService.getIpCommonCriteriaHistory( params ).then( data =>{
+            this.specificCalibrationDetailService.getSpecificCalibrationHist( params ).then( data =>{
                 if ( data.message ) {
                     this.warningMessage = data.message;
                     angular.element( "#specificCalibrationDetailWarningModal" ).modal( "show" );
@@ -796,8 +809,8 @@ class SpecificCalibrationListController extends SpecificCalibrationController {
                     angular.element( "#specificCalibrationAuditTrailModal" ).modal( "show" );
                     this.specificCalibrationHistoryListGridConfig = this.listGetGridConfig( this );
                     this.specificCalibrationHistoryList = [];
-                    if ( data.specificCalibrationHistList ) {
-                        this.specificCalibrationHistoryList = data.specificCalibrationHistList;
+                    if ( data.gtCalCriteriahst ) {
+                        this.specificCalibrationHistoryList = data.gtCalCriteriahst;
                     }
                 }
             } );

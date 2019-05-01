@@ -18,7 +18,7 @@
             <div class="row no-gutters">
                 <div class="col-xs-5 col-sm-5 col-lg-5 col-md-5">
                     <select ng-model="vm.critRecord.classification" ng-disabled="vm.isScreenReadOnly" ng-change="vm.classCodeChanged()"
-                        class="form-control" ng-class="{'required-field': vm.element.drawRedBorder}" ng-options="option.toolClass as option.toolClass for option in vm.assetClasificationRecords">
+                        class="form-control" ng-class="{'required-field': vm.element.drawRedBorder}" ng-options="option.classification as option.classification for option in vm.assetClasificationRecords">
                     </select>
                 </div>
                 <div class="col-xs-7 col-sm-7 col-lg-7 col-md-7">

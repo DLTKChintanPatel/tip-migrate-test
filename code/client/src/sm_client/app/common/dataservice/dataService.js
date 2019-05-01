@@ -1,4 +1,4 @@
-// LINT_TAG 9DB0B27DD6990732C6DA45D650FF4DA56C205363BDB9BE3723603F39DD05DBF2
+// LINT_TAG D498C191FB385B4D2A8BC1EF890612BE2859667AAA67664C6787270EB837D510
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -5870,6 +5870,10 @@ class DataService {
         return this.doPut("cm/getCommonCalibrationHist", params);
     }
 
+    getSpecificCalibrationHist(params) {
+        return this.doPut("cm/getSpecificCalibrationHist", params);
+    }
+
 
     saveOrUpdateDmTypeToApprovals(params) {
         return this.doPut("dm/saveOrUpdateDmTypeToApprovals", params);
@@ -6011,6 +6015,9 @@ class DataService {
     getAssetFamilyList(params) {
         return this.doPut('cm/getToolFamilyList', params);
     }
+    getToolFamilyList(params) {
+        return this.doPut('gt/getToolFamilyList', params);
+    }
     getAssetNumberList(params) {
         return this.doPut('gt/getGtMaster', params);
     }
@@ -6099,12 +6106,6 @@ class DataService {
     }
     getAssoCustList(params){
         return this.doPut("dm/getGDmCustomerRelList",params);
-    }
-    getAssetFamilyList(params) {
-        return this.doPut('cm/getToolFamilyList', params);
-    }
-    getAssetNumberList(params) {
-        return this.doPut('gt/getGtMaster', params);
     }
     deleteAssociateSuplRecord(params){
         return this.doPut('dm/deleteGDmVendorRel',params);

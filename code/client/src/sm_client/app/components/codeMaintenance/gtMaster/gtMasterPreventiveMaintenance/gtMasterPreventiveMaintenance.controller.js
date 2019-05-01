@@ -1,4 +1,4 @@
-// LINT_TAG 6EB2B31D088C46C5A53C007724E312532BF121E89F7D6B0917F9AEF3EB8116ED
+// LINT_TAG 87D98EF6E25B9EDE75F8CCE81896EEDA75321A95D9F3C15B580489E949EC49A2
 'use strict';
 import $log from 'hlog';
 import GTMasterController from '../gtMaster.controller'
@@ -493,14 +493,16 @@ class GTMasterPreventiveMaintenanceController extends GTMasterController {
             let data = this.currentSelectedRecord;
             if(data.pmType){
                 var exists = false;
-                for (var j = 0; j < this.gridDataCopyBeforeInserting.length; j++) {
-                    exists = false;
-    
-                    if (this.gridDataCopyBeforeInserting[j].pmType && (this.gridDataCopyBeforeInserting[j].pmType == data.pmType)) {
-                        exists = true;
-                        break;
+                if (this.gridDataCopyBeforeInserting) {
+                    for (var j = 0; j < this.gridDataCopyBeforeInserting.length; j++) {
+                        exists = false;
+
+                        if (this.gridDataCopyBeforeInserting[j].pmType && (this.gridDataCopyBeforeInserting[j].pmType == data.pmType)) {
+                            exists = true;
+                            break;
+                        }
+
                     }
-    
                 }
                 if (!exists) {
                     params.pmType =  data.pmType;
@@ -569,6 +571,7 @@ class GTMasterPreventiveMaintenanceController extends GTMasterController {
     supplierFindFormGridClickOK ( selectedRow ) {
         angular.element( '#supplierQuery' ).modal( 'hide' );
         this.currentSelectedRecord.VNumber = selectedRow.supplierNumber;
+        this.preventiveMaintenanceDataEdited = true;
     }
 
     validateSupplierAndGetSiteCodes(){
@@ -587,6 +590,7 @@ class GTMasterPreventiveMaintenanceController extends GTMasterController {
     procedureCodeFindFormGridClickOK(selectedRow){
         angular.element('#ProcedureCodeQuery').modal('hide');
         this.currentSelectedRecord.commRefNum=selectedRow[0].commRefNum;
+        this.preventiveMaintenanceDataEdited = true;
     }
 
     getCurrentDate() {

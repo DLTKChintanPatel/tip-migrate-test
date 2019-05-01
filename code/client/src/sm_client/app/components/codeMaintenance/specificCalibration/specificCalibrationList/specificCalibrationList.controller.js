@@ -1,4 +1,4 @@
-// LINT_TAG 21E52733BF6A8A3C2974881E1C2379B56D698ECAED51D2BAD4E0419E6F56670E
+// LINT_TAG 6380E5FAB792389931763FB1056844A2E3F77D73760F0DC9468322AA05B63814
 'use strict';
 import $log from 'hlog';
 import SpecificCalibrationController from '../specificCalibration.controller';
@@ -213,8 +213,13 @@ class SpecificCalibrationListController extends SpecificCalibrationController {
         let columns = [
             {
                 "alignment": 'center',
+                "dataField": 'toolNum',
+                "caption":   lang.ASSET_NUMBER
+            },
+            {
+                "alignment": 'center',
                 "dataField": 'critCode',
-                "caption":   lang.COMMON_CRITERIA_CODE
+                "caption":   lang.SPECIFIC_CRIT_CODE
             },
             {
                 "alignment": 'center',
@@ -223,53 +228,18 @@ class SpecificCalibrationListController extends SpecificCalibrationController {
             },
             {
                 "alignment": 'center',
-                "dataField": 'skillLevel',
-                "caption":   lang.SKILL_LEVEL
-            },
-            {
-                "alignment": 'center',
-                "dataField": 'classification',
-                "caption":   lang.CLASSIFICATION_CODE
-            },
-            {
-                "alignment": 'center',
-                "dataField": 'firstarticle',
-                "caption":   lang.FIRST_ARTICLE
-            },
-            {
-                "alignment": 'center',
-                "dataField": 'lotByLot',
-                "caption":   lang.STANDARD_LOT
-            },
-            {
-                "alignment": 'center',
-                "dataField": 'engineering',
-                "caption":   lang.ENGINEERING
-            },
-            {
-                "alignment": 'center',
-                "dataField": 'rework',
-                "caption":   lang.REWORK
-            },
-            {
-                "alignment": 'center',
-                "dataField": 'aql',
-                "caption":   lang.AQL
-            },
-            {
-                "alignment": 'center',
-                "dataField": 'quantity',
-                "caption":   lang.QUANTITY_OR_PERCENT
-            },
-            {
-                "alignment": 'center',
-                "dataField": 'inspectionLevel',
-                "caption":   lang.INSPECTION_LEVEL
-            },
-            {
-                "alignment": 'center',
                 "dataField": 'critRev',
                 "caption":   lang.REVISION
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'critCodeOrder',
+                "caption":   lang.DISPLAY_ORDER
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'measurementReq',
+                "caption":   lang.MEASUREMENT_REQURED
             },
             {
                 "alignment": 'center',
@@ -282,11 +252,7 @@ class SpecificCalibrationListController extends SpecificCalibrationController {
                 "dataField": 'whoModified',
                 "caption":   lang.REVISED_BY
             },
-            {
-                "alignment": 'center',
-                "dataField": 'measurementReq',
-                "caption":   lang.MEASUREMENT_REQURED
-            },
+
             {
                 "alignment": 'center',
                 "dataField": 'minimumDecimalPrecision',
@@ -323,9 +289,29 @@ class SpecificCalibrationListController extends SpecificCalibrationController {
                 "caption":   lang.POSITIVE_TOLERANCE
             },
             {
-               "alignment": 'center',
-               "dataField": 'measurementType',
-               "caption": lang.ATTRIBUTE_VARIABLE
+                "alignment": 'center',
+                "dataField": 'measurementType',
+                "caption": lang.ATTRIBUTE_VARIABLE
+             },
+             {
+                "alignment": 'center',
+                "dataField": 'units2',
+                "caption":   lang.UNIT_OF_MEASURE
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'classification',
+                "caption":   lang.CLASSIFICATION_CODE
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'passFailRequired',
+                "caption":   lang.PASS_OR_FAIL_REQUIRED
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'skillLevel',
+                "caption":   lang.SKILL_LEVEL
             },
             {
                 "alignment": 'center',
@@ -334,15 +320,25 @@ class SpecificCalibrationListController extends SpecificCalibrationController {
             },
             {
                 "alignment": 'center',
-                "dataField": 'measurementType',
-                "caption":   lang.METHOD
-            },
-            {
+                "dataField": 'preloadQtyType',
+                "caption": lang.PRELOAD_DATA_CAPTURE_GRID
+             },
+             {
+                 "alignment": 'center',
+                 "dataField": 'toolNumbersRequired',
+                 "caption":   lang.REQUIRE_TOOL_NUMBER_ENTRY
+             },
+             {
+                 "alignment": 'center',
+                 "dataField": 'minimumNumberToolsRequired',
+                 "caption":   lang.MINIMUM_NUM_OF_TOOL_REQUIRED
+             },
+             {
                 "alignment": 'center',
-                "dataField": 'units2',
-                "caption":   lang.UNIT_OF_MEASURE
-            },
-            {
+                "dataField": 'showMeasurementLimits',
+                "caption": lang.SHOW_MEASUREMENT_LIMITS
+             },
+             {
                 "alignment": 'center',
                 "dataField": 'gdtPrimary',
                 "caption":   lang.GDT
@@ -351,98 +347,6 @@ class SpecificCalibrationListController extends SpecificCalibrationController {
                 "alignment": 'center',
                 "dataField": 'gdtDescription',
                 "caption":   lang.GDT_DESC
-            },
-            {
-                "alignment": 'center',
-                "dataField": 'spcCritSn',
-                "caption":   lang.SPC_CRITERIA_SN
-            },
-            {
-                "alignment": 'center',
-                "dataField": 'defectLocation',
-                "caption":   lang.DEFECT_LOCATION
-            },
-            {
-                "alignment": 'center',
-                "dataField": 'referenceLocation',
-                "caption":   lang.REFERENCE_LOCATION
-            },
-            {
-                "alignment": 'center',
-                "dataField": 'accountability',
-                "caption":   lang.ACCOUNTABILITY_TYPE
-            },
-            {
-                "alignment": 'center',
-                "dataField": 'critStatus',
-                "caption":   lang.CRITERIA_STATUS
-            },
-            {
-                "alignment": 'center',
-                "dataField": 'approvedBy',
-                "caption":   lang.APPROVED_BY
-            },
-            {
-                "alignment": 'center',
-                "dataField": 'dateApproved',
-                "dataType":  "date",
-                "caption":   lang.DATE_APPROVED
-            },
-            {
-                "alignment": 'center',
-                "dataField": 'completedBy',
-                "caption":   lang.COMPLETED_BY
-            },
-            {
-                "alignment": 'center',
-                "dataField": 'dateCompleted',
-                "dataType":  "date",
-                "caption":   lang.DATE_COMPLETED
-            },
-            {
-               "alignment": 'center',
-               "dataField": 'preloadQtyType',
-               "caption": lang.PRELOAD_DATA_CAPTURE_GRID
-            },
-            {
-                "alignment": 'center',
-                "dataField": 'numberRowsPerPiece',
-                "caption":   lang.NUMBER_OF_ROWS_PER_PIECE
-            },
-            {
-                "alignment": 'center',
-                "dataField": 'toolNumbersRequired',
-                "caption":   lang.REQUIRE_TOOL_NUMBER_ENTRY
-            },
-            {
-                "alignment": 'center',
-                "dataField": 'minimumNumberToolsRequired',
-                "caption":   lang.MINIMUM_NUM_OF_TOOL_REQUIRED
-            },
-            {
-               "alignment": 'center',
-               "dataField": 'showMeasurementLimits',
-               "caption": lang.SHOW_MEASUREMENT_LIMITS
-            },
-            {
-                "alignment": 'center',
-                "dataField": 'requireRevision',
-                "caption":   lang.REVISION_REQUIRED
-            },
-            {
-                "alignment": 'center',
-                "dataField": 'isReviewTextRevised',
-                "caption":   lang.REVISION_APPR_COMMENT_REVISED
-            },
-            {
-                "alignment": 'center',
-                "dataField": 'prvntIfPriorCritIncmp',
-                "caption":   lang.PREVENT_PROCESSING_PRIOR_CRIT_CODE_INCOMP
-            },
-            {
-                "alignment": 'center',
-                "dataField": 'businessUnit',
-                "caption":   lang.BUSINESS_UNIT
             }
         ];
         return columns;
