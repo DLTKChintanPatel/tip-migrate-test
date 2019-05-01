@@ -1,4 +1,4 @@
-// LINT_TAG A7ACF733532EB4A92EC1BF25E4E59EFBD80AB2B4F751E844F5B93C765E48794E
+// LINT_TAG AD0E9ADAD220EC7EDA5660031AFD648E9F0AB2F06664EA285449B43574F2715B
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2930,8 +2930,20 @@ public class CommonCodeMaintController {
 
     }
     
-
-
+    @RequestMapping(value = "/cm/deleteGtSpecificCrit", method = RequestMethod.PUT)
+    public GtCalCriteriaSpecificCalibrationResponseDTO deleteGtSpecificCrit(@RequestBody GtCalCriteriaSpecificCalibrationRequestDTO req) {
+         GtCalCriteriaSpecificCalibrationResponseDTO response = null;
+        try {
+            response = commonCodeMaintService.deleteGtSpecificCriteria(req);
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new  GtCalCriteriaSpecificCalibrationResponseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+    
      @RequestMapping(value = "/cm/getVendUse", method = RequestMethod.PUT)
     public GtVendUseResponseListDTO getVendUse(@RequestBody GtVendUseRequestDTO req) {
         GtVendUseResponseListDTO response = null;
