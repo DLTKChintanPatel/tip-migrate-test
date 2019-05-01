@@ -1,4 +1,4 @@
-// LINT_TAG 6F14B6A7733A0F35B963935B4644A4B5C28525F57E5444A5DECA40C627F850CD
+// LINT_TAG 966743610C350B30F1179706BCE679B452669DD0E278B78572C32FE3AB94DDE
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -3905,7 +3905,9 @@ public class CommonCodeMaintService {
     public GtPreventMaintenanceResponseListDTO saveOrUpdateGtPreventMaintenance(GtPreventMaintenanceRequestDTO req) {
         GtPreventMaintenanceResponseListDTO response = new GtPreventMaintenanceResponseListDTO();
         GtPreventMaintenance newgtPreventMaintenance = gtPreventMaintenanceDAO.getGtPreventMaintenance(req.getBusinessUnit(),req.getToolNum(), req.getPmType(), req.getGtPmSn()); //new GtPreventMaintenance();
-        
+        if (newgtPreventMaintenance == null) {
+            newgtPreventMaintenance = new GtPreventMaintenance();
+        }
         GtMaster gtMaster = gtMasterDAO.getGtMaster(req.getBusinessUnit(), req.getToolNum());
         if (req.isIsDeleted()) {
             gtPreventMaintenanceDAO.deleteGtPreventMaintenance(req.getBusinessUnit(), req.getToolNum(), req.getPmType());
