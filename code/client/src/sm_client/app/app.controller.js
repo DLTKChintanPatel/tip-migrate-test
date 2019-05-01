@@ -1,4 +1,4 @@
-// LINT_TAG C403A17EE83D0FB56B7CEAFE2D348709EA2B0B69056DDDFC7216C08CB724F49C
+// LINT_TAG BF12F77ACF936E81C276E217DC58FF95011B18E96246C40F8D3DB08C6378315D
 'use strict';
 import $log from 'hlog';
 import ComponentController from './components/components.controller';
@@ -3038,12 +3038,12 @@ class AppController extends ComponentController {
                                         "url": "app.gtprocess.gtprocesslist",// app.gageandtool.gtprocess
                                         "accessType": this.userData.gtData.gtAccessMap.GTfrmGTCalibration231 ? this.userData.gtData.gtAccessMap.GTfrmGTCalibration231.accessType : "N"
                                     },
-                                    {
+                                    /*{
                                         "isVisible": this.userCanViewPageForGt('GTfrmGtMassInventoryUpdate233'),
                                         "name": lang.ASSET_INVENTORY,
                                         "url": "app.assetinventory.assetinventoryquery",// app.gageandtool.gtprocess
                                         "accessType": this.userData.gtData.gtAccessMap.GTfrmGtMassInventoryUpdate233 ? this.userData.gtData.gtAccessMap.GTfrmGtMassInventoryUpdate233.accessType : "N"
-                                    },
+                                    },*/
                                     {
                                         "isVisible": this.userCanViewPageForGt('GTfrmGtRepair233'),
                                         "name": lang.ASSET_REPAIR,
