@@ -1,4 +1,4 @@
-// LINT_TAG 38A973C5851CF14B089D94E9E7B7019B5BE4FFBA6CE596E9C65FCE5E236A7A59
+// LINT_TAG ED92E972177E1F850402B9CB119F4D861CFC4C757EF81B2FE2DB672586D992C
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GtCalCriteria;
@@ -151,7 +151,8 @@ public class GtCalCriteriaSpecificCalibrationDAO extends BaseDAO {
                 cr.add(Restrictions.eq("businessUnit", req.getBusinessUnit()));
             }
         }*/
-               cr.add(Restrictions.in("businessUnit", businessUnits));
+        cr.add(Restrictions.ne("critCode", "DFLT"));
+        cr.add(Restrictions.in("businessUnit", businessUnits));
 
         List<GtCalCriteria> list = cr.list();
         return list;
@@ -223,6 +224,26 @@ public class GtCalCriteriaSpecificCalibrationDAO extends BaseDAO {
             if (transaction != null) {
                 transaction.rollback();
             }
+            session.close();
+            throw e;
+        }
+    }
+    
+    public void deleteGtSpecCriteria(GtCalCriteria gtSpecCrit) {
+        Session session = sessionFactory.openSession();
+        Transaction tx = session.beginTransaction();
+        tx.setTimeout(10000);
+        try {
+            session.delete(gtSpecCrit);
+            String[] excluded = {"gtCalCriteriaPk",};
+            GtCalCriteriahst gtSpecCritHist = new GtCalCriteriahst();
+            BeanUtils.copyProperties(gtSpecCrit, gtSpecCritHist, excluded);
+            gtSpecCritHist.setCritRev(gtSpecCrit.getCritRev() + 1);
+            session.save(gtSpecCritHist);
+            tx.commit();
+            session.close();
+        } catch (Exception e) {
+            tx.rollback();
             session.close();
             throw e;
         }
