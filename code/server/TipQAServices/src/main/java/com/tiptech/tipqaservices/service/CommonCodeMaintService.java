@@ -1,4 +1,4 @@
-// LINT_TAG F88F06066B1D5C7A165B939712E3466483EE8FF495FB2AAD2B07267B5017874A
+// LINT_TAG D439CBAA947500136184F710F894E638E083C38C271547202C629F09B012D4A8
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2645,7 +2645,12 @@ public class CommonCodeMaintService {
                 gtInterval = new GtInterval(0, req.getIntervalType(), req.getIntervalDesc(),
                         req.getAlwInterQtyCheckInUpdate(), req.getAlwInterQtyPmUpdate(),
                         req.getBusinessUnit(), req.getStatus());
-                ;
+                if(isNullorEmpty(gtInterval.getAlwInterQtyPmUpdate())){
+                    gtInterval.setAlwInterQtyCheckInUpdate("F");
+                }
+                if(isNullorEmpty(gtInterval.getAlwInterQtyPmUpdate())){
+                    gtInterval.setAlwInterQtyPmUpdate("F");
+                }
                 gtIntervalDAO.saveOrUpdateIntervalType(gtInterval, req.isIsNew());
             } else {
                 gtInterval.setIntervalDesc(req.getIntervalDesc());
