@@ -1,4 +1,4 @@
-// LINT_TAG 609BE840E983742A3310F1B2D98EE7D253276E140955E298E06EFFD3F40BD64C
+// LINT_TAG 77BD71A1700CE15A16CFBF58E86331581629EC0E050561823C2FC0AC44AAA54
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -224,8 +224,13 @@ class SpecificCalibrationController extends ComponentController {
             this.domain.modifiedCritRecord.reviewText = this.removeHeadAndBodyTagsFromHTML( this.domain.modifiedCritRecord.reviewText );
             if ( this.domain.recordCreationInProcess ) {
                 this.mergeHeaderInfoToDataToBeSaved( this.domain.headerData, this.domain.modifiedCritRecord );
-                if ( !this.domain.modifiedCritRecord.critCode || this.domain.modifiedCritRecord.critCode.trim() == '' ) {
+                if ( !this.domain.modifiedCritRecord.critCode || this.domain.modifiedCritRecord.critCode.trim() == '') {
                     this.warningMessage = this.vari[0].ENTER_CRIT_CODE_BEFORE_CONTINUING;
+                    angular.element( "#specificCalibrationParentWarningModal" ).modal( "show" );
+                    return;
+                } 
+                if (!this.domain.modifiedCritRecord.toolNum || this.domain.modifiedCritRecord.toolNum.trim() == '' ) {
+                    this.warningMessage = this.vari[0].TOOL_NUM_REQUIRED;
                     angular.element( "#specificCalibrationParentWarningModal" ).modal( "show" );
                     return;
                 } 

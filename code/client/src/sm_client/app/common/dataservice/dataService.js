@@ -1,4 +1,4 @@
-// LINT_TAG 9DB0B27DD6990732C6DA45D650FF4DA56C205363BDB9BE3723603F39DD05DBF2
+// LINT_TAG D498C191FB385B4D2A8BC1EF890612BE2859667AAA67664C6787270EB837D510
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -5868,6 +5868,10 @@ class DataService {
 
     getCommonCalibrationHist(params) {
         return this.doPut("cm/getCommonCalibrationHist", params);
+    }
+
+    getSpecificCalibrationHist(params) {
+        return this.doPut("cm/getSpecificCalibrationHist", params);
     }
 
 
