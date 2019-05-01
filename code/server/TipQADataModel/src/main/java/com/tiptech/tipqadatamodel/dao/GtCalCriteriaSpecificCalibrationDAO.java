@@ -1,4 +1,4 @@
-// LINT_TAG 6DF3B05B0C9F43D0FF099F2BC540528549B8B05E95D89D85B9410A4208CD4FD
+// LINT_TAG 1A49565D8BCF59874F4E759E66211142E620F3C06F685D01555B1C674F78EA5C
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GtCalCriteria;
@@ -9,7 +9,6 @@ import com.tiptech.tipqadatamodel.dto.GtCalCriteriaSpecificCalibrationRequestDTO
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import java.util.ArrayList;
 import java.util.List;
-import static java.util.Objects.isNull;
 import org.hibernate.Criteria;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
