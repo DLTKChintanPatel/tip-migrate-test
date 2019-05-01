@@ -1,4 +1,4 @@
-// LINT_TAG A795D6358C17D1386719F8CF2B7B205A18824CD45F0111443CC479EF66BF13BC
+// LINT_TAG 5D4159B728D172410760B62411552145F02A3EA2E2360E24D0BE6CCCB97456D2
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -3248,7 +3248,7 @@ public class CommonCodeMaintService {
                 newgtType.getCommentsMtsn())); 
         }
         if(req.isCertReportTextEdited() && !req.isUseHistory()) {
-            newgtType.setCommentsMtsn(memoService.saveMemo("GT",
+            newgtType.setCertReportMtsn(memoService.saveMemo("GT",
                 newgtType.getBusinessUnit(), req.getCertReportText(),
                 newgtType.getCertReportMtsn())); 
         }
