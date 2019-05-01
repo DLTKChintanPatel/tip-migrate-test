@@ -1,4 +1,4 @@
-// LINT_TAG A3020907224C90705EC87E7F1CBEDA2A6E3C5859AC03EABE2536DD0A9E7540BB
+// LINT_TAG 2D1CBB74539865531FABFB97EC2697C45B1236C710104B134A98C1D9479CEA88
 'use strict';
 import $log from 'hlog';
 import AssetRepairController from '../assetRepair.controller'
@@ -101,7 +101,7 @@ class AssetRepairQueryController extends AssetRepairController {
             //purchaseOrder: this.record.,
             //ncRequired: this.record.,
             //replaceAction: this.record.,
-            //RStatus: ,
+            RStatus: this.domain.active == true ? "A" : "I",
             //toolClassDesc: ,
             //categoryCode: ,
             //poNumber: 

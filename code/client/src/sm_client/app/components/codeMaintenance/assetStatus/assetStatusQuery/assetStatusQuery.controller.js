@@ -1,13 +1,12 @@
-// LINT_TAG 7AEFFFFC69E3C243261B4C9DE4FEB85226BA1F63A87AA7A640D5524F61B1EEC3
+// LINT_TAG EB07D2D14BBB70DDCAC3C0167F7614DC8A620370432341A08FA789BC6FEBD551
 'use strict';
 import $log from 'hlog';
 import AssetStatusController from '../assetStatus.controller'
 /*import { timingSafeEqual } from 'crypto';*/
 
 class AssetStatusQueryController extends AssetStatusController {
-    constructor(assetStatusQueryService, dataService, $state, assetstatusdomain, $stateParams, $q, $scope, $location, $timeout, assetstatusservice) {
-        super(assetStatusQueryService, dataService, $state, assetstatusdomain, $stateParams, $q, $scope);
-        this.scope = $scope;
+    constructor(assetStatusQueryService, dataService, $state, assetstatusdomain, $stateParams, $q, $scope, $location, $timeout, assetstatusservice, messageDialogBoxService) {
+        super(assetStatusQueryService, dataService, $state, assetstatusdomain, $stateParams, $q, $scope, messageDialogBoxService);
         this.location = $location;
         this.$state = $state;
         this.fromState = $stateParams.fromState;
@@ -44,8 +43,8 @@ class AssetStatusQueryController extends AssetStatusController {
             .then( data => {
                 $log.info( 'listAssetStatus: ', data );
                 if ( data.message ) {
-                    this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
-                    angular.element('#warningMesslistAssetStatusQuery').modal('show');
+                    let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
+                    this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
                     this.domain.originalGridData = data.gtAssetStatusQueryScreen;
                     this.domain.currentRecordIndex = null;
