@@ -26,7 +26,7 @@
                                     <label ng-attr-title="{{vm.vari[0].CALCULATE_CALIBRATION_MONTH_FREQUENCY}}">
                                         <input type="checkbox" id="activateSpr" class="ng-pristine ng-untouched ng-valid ng-empty"
                                             ng-true-value="'T'" ng-false-value="'F'" ng-model="vm.domain.gtType.calcCalibFreqEndOfMonth"
-                                            ng-change="vm.activateSprEdit(vm.domain.gttype.activateSpr);" />
+                                            ng-change="vm.domain.recordIsEdited()" />
                                         {{vm.vari[0].CALCULATE_CALIBRATION_MONTH_FREQUENCY}}</label>
                                 </div>
                         </div>
@@ -35,7 +35,7 @@
                                 <label ng-attr-title="{{vm.vari[0].ALLOW_EDIT_OF_CALIBRATION_PM_COMPLETED}}">
                                     <input type="checkbox" id="activateSpr" class="ng-pristine ng-untouched ng-valid ng-empty"
                                         ng-true-value="'T'" ng-false-value="'F'" ng-model="vm.domain.gtType.editCalEmployee"
-                                        ng-change="vm.activateSprEdit(vm.domain.gttype.activateSpr);" />
+                                        ng-change="vm.domain.recordIsEdited()" />
                                     {{vm.vari[0].ALLOW_EDIT_OF_CALIBRATION_PM_COMPLETED}}</label>
                             </div>
                         </div>
@@ -44,7 +44,7 @@
                                 <label ng-attr-title="{{vm.vari[0].DISLPAY_ADVISORY_MESSAGE_IF_CALIBRATION}}">
                                     <input type="checkbox" id="activateSpr" class="ng-pristine ng-untouched ng-valid ng-empty"
                                         ng-true-value="'T'" ng-false-value="'F'" ng-model="vm.domain.gtType.calDueOnCkIn"
-                                        ng-change="vm.activateSprEdit(vm.domain.gttype.activateSpr);" />
+                                        ng-change="vm.domain.recordIsEdited()" />
                                     {{vm.vari[0].DISLPAY_ADVISORY_MESSAGE_IF_CALIBRATION}}</label>
                             </div>
                         </div>
@@ -53,7 +53,7 @@
                                 <label ng-attr-title="{{vm.vari[0].DISLPAY_ADVISORY_MESSAGE_IF_PREVENTIVE}}">
                                     <input type="checkbox" id="activateSpr" class="ng-pristine ng-untouched ng-valid ng-empty"
                                         ng-true-value="'T'" ng-false-value="'F'" ng-model="vm.domain.gtType.pmDueOnCkIn"
-                                        ng-change="vm.activateSprEdit(vm.domain.gttype.activateSpr);" />
+                                        ng-change="vm.domain.recordIsEdited()" />
                                     {{vm.vari[0].DISLPAY_ADVISORY_MESSAGE_IF_PREVENTIVE}}</label>
                             </div>
                         </div>
@@ -63,7 +63,7 @@
                                 <label ng-attr-title="{{vm.vari[0].REQUIRE_CRITERIA_STATUS_FIELD_TO_BE_FILLED}}">
                                     <input type="checkbox" id="activateSpr" class="ng-pristine ng-untouched ng-valid ng-empty"
                                         ng-true-value="'T'" ng-false-value="'F'" ng-model="vm.domain.gtType.statusRequired"
-                                        ng-change="vm.activateSprEdit(vm.domain.gttype.activateSpr);" />
+                                        ng-change="vm.domain.recordIsEdited()" />
                                     {{vm.vari[0].REQUIRE_CRITERIA_STATUS_FIELD_TO_BE_FILLED}}</label>
                             </div>
                         </div>
@@ -71,9 +71,8 @@
                             <div class="col-sm-9 col-md-9 col-lg-9 pull-left">
                                 <label ng-attr-title="{{vm.vari[0].GT_PROCESS_SCREEN_DESCRIPTION}}">{{vm.vari[0].GT_PROCESS_SCREEN_DESCRIPTION}}</label></label></div>
                             <div class="col-sm-2 col-md-2 col-lg-2">
-                                <input type="text" id="activateSpr" class="ng-pristine ng-untouched ng-valid ng-empty"
-                                    ng-true-value="'T'" ng-false-value="'F'" ng-model="vm.domain.gtType.calScreenDesc"
-                                    ng-change="vm.activateSprEdit(vm.domain.gttype.activateSpr);" />
+                                <input type="text" maxlength="16" id="activateSpr" class="form-control" 
+                                    ng-model="vm.domain.gtType.calScreenDesc" ng-change="vm.domain.recordIsEdited()" />
                             </div>
                             
                         </div>
@@ -83,8 +82,8 @@
                                 </label></label></div>
                             <div class="col-sm-2 col-md-2 col-lg-2">
                                 <!-- toolFamily -->
-                                <select class="form-control" ng-model="vm.domain.gtType.asetFamily" ng-change="vm.domain.recordIsEdited()"
-                                    ng-options="item for item in vm.validationTypes">
+                                <select class="form-control" ng-model="vm.domain.gtType.toolFamily" ng-change="vm.domain.recordIsEdited()"
+                                    ng-options="item for item in vm.domain.toolFamilyList">
                                     <option value="{{item}}">{{item}}</option>
                                 </select>
                             </div>
@@ -107,7 +106,7 @@
                                 <label ng-attr-title="{{vm.vari[0].ALLOW_RECORD_TOOL_USE_IF_A_FAILED}}">
                                     <input type="checkbox" id="activateSpr" class="ng-pristine ng-untouched ng-valid ng-empty"
                                         ng-true-value="'T'" ng-false-value="'F'" ng-model="vm.domain.gtType.alwRecToolIfCalFail"
-                                        ng-change="vm.activateSprEdit(vm.domain.gttype.activateSpr);" />
+                                        ng-change="vm.domain.recordIsEdited()" />
                                     {{vm.vari[0].ALLOW_RECORD_TOOL_USE_IF_A_FAILED}}</label>
                             </div>
                         </div>
@@ -117,7 +116,7 @@
                         <div class="col-xs-3 col-sm-3 col-md-3 col-lg-3">
                             <input type="checkbox" id="activateSpr" class="ng-pristine ng-untouched ng-valid ng-empty"
                                 ng-true-value="'T'" ng-false-value="'F'" ng-model="vm.domain.gtType.alwRecToolIfCalFail"
-                                ng-change="vm.activateSprEdit(vm.domain.gttype.activateSpr);" />
+                                ng-change="vm.domain.recordIsEdited()" />
                         </div>
                         <div class="col-sm-9 col-md-9 col-lg-9">
                             <label ng-attr-title="{{vm.vari[0].ALLOW_RECORD_TOOL_USE_IF_A_FAILED}}">{{vm.vari[0].ALLOW_RECORD_TOOL_USE_IF_A}}</label>
@@ -147,18 +146,18 @@
                             <div class="col-sm-3 col-md-3 col-lg-3">
                                 <center>
                                     <div class="col-md-12"><label ng-attr-title="{{vm.vari[0].CALIBRATION_FAILED}}">{{vm.vari[0].CALIBRATION_FAILED}}</label></div>
-                                    <div class="col-md-12"> <input type="checkbox" id="calibrationFailed" class="ng-pristine ng-untouched ng-valid ng-empty"
+                                    <div class="col-md-12"> <input type="checkbox" id="chkOutIfCalFail" class="ng-pristine ng-untouched ng-valid ng-empty"
                                             ng-true-value="'T'" ng-false-value="'F'" ng-model="vm.domain.gtType.chkOutIfCalFail"
-                                            ng-change="vm.activateSprEdit(vm.domain.gttype.activateSpr);" /></div>
-                                    <div class="col-md-12"><input type="checkbox" id="activateSpr" class="ng-pristine ng-untouched ng-valid ng-empty"
+                                            ng-change="vm.domain.recordIsEdited()" /></div>
+                                    <div class="col-md-12"><input type="checkbox" id="chkOutVIfCalFail" class="ng-pristine ng-untouched ng-valid ng-empty"
                                             ng-true-value="'T'" ng-false-value="'F'" ng-model="vm.domain.gtType.chkOutVIfCalFail"
-                                            ng-change="vm.activateSprEdit(vm.domain.gttype.activateSpr);" /></div>
-                                    <div class="col-md-12"><input type="checkbox" id="calibrationFailed3" class="ng-pristine ng-untouched ng-valid ng-empty"
-                                            ng-true-value="'T'" ng-false-value="'F'" ng-model="vm.domain.gtType.transOutPmdue"
-                                            ng-change="vm.activateSprEdit(vm.domain.gttype.activateSpr);" /></div>
-                                    <div class="col-md-12"><input type="checkbox" id="calibrationFailed4" class="ng-pristine ng-untouched ng-valid ng-empty"
-                                            ng-true-value="'T'" ng-false-value="'F'" ng-model="vm.domain.gttype.calibrationFailed4"
-                                            ng-change="vm.activateSprEdit(vm.domain.gttype.activateSpr);" /></div>
+                                            ng-change="vm.domain.recordIsEdited()" /></div>
+                                    <div class="col-md-12"><input type="checkbox" id="transOutIfCalFail" class="ng-pristine ng-untouched ng-valid ng-empty"
+                                            ng-true-value="'T'" ng-false-value="'F'" ng-model="vm.domain.gtType.transOutIfCalFail"
+                                            ng-change="vm.domain.recordIsEdited()" /></div>
+                                    <div class="col-md-12"><input type="checkbox" id="chkOutCustIfCalFail" class="ng-pristine ng-untouched ng-valid ng-empty"
+                                            ng-true-value="'T'" ng-false-value="'F'" ng-model="vm.domain.gtType.chkOutCustIfCalFail"
+                                            ng-change="vm.domain.recordIsEdited()" /></div>
                                 </center>
                             </div>
     
@@ -176,7 +175,7 @@
                                         ng-change="vm.domain.recordIsEdited()" ng-options="item for item in vm.nmpOptions">
                                         <option value="{{item}}">{{item}}</option>
                                     </select></div>
-                                <div class="col-md-12"><select class="form-control" ng-model="vm.domain.gtType.calibrationISDue4"
+                                <div class="col-md-12"><select class="form-control" ng-model="vm.domain.gtType.chkOutCustomerCalDue"
                                         ng-change="vm.domain.recordIsEdited()" ng-options="item for item in vm.nmpOptions">
                                         <option value="{{item}}">{{item}}</option>
                                     </select></div>
@@ -197,7 +196,7 @@
                                         ng-options="item for item in vm.nmpOptions">
                                         <option value="{{item}}">{{item}}</option>
                                     </select></div>
-                                <div class="col-md-12"><select class="form-control" ng-model="vm.domain.gtType.pmDueOnCkIn" ng-change="vm.domain.recordIsEdited()"
+                                <div class="col-md-12"><select class="form-control" ng-model="vm.domain.gtType.chkOutCustomerPmDue" ng-change="vm.domain.recordIsEdited()"
                                         ng-options="item for item in vm.nmpOptions">
                                         <option value="{{item}}">{{item}}</option>
                                     </select></div>
@@ -206,8 +205,8 @@
                         <div class="row">
                             <label ng-attr-title="{{vm.vari[0].DISPLAY_ADVISORY_MESSAGE_IF_CALIBRATION_DUE_DATE_IS_RECALCULATED}}">
                                 <input type="checkbox" id="activateSpr" class="ng-pristine ng-untouched ng-valid ng-empty"
-                                    ng-true-value="'T'" ng-false-value="'F'" ng-model="vm.domain.gttype.reCalculated"
-                                    ng-change="vm.activateSprEdit(vm.domain.gttype.activateSpr);" />
+                                    ng-true-value="'T'" ng-false-value="'F'" ng-model="vm.domain.gtType.calDueOnRecalcStatus"
+                                    ng-change="vm.domain.recordIsEdited()" />
                                 {{vm.vari[0].DISPLAY_ADVISORY_MESSAGE_IF_CALIBRATION_DUE_DATE_IS_RECALCULATED}}</label>
     
                         </div>

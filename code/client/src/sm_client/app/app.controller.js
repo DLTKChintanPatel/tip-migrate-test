@@ -1,4 +1,4 @@
-// LINT_TAG 70D5F140C11AA56E39204419EBDA1959BAE4B3A963DC53B7B467BFA0CB6BF7F4
+// LINT_TAG 2BA6CC8471A5BF5888BF60BA56F3CA38107590F9967976E05962A48410B275E1
 'use strict';
 import $log from 'hlog';
 import ComponentController from './components/components.controller';
@@ -3038,12 +3038,12 @@ class AppController extends ComponentController {
                                         "url": "app.gtprocess.gtprocesslist",// app.gageandtool.gtprocess
                                         "accessType": this.userData.gtData.gtAccessMap.GTfrmGTCalibration231 ? this.userData.gtData.gtAccessMap.GTfrmGTCalibration231.accessType : "N"
                                     },
-                                    {
+                                    /*{
                                         "isVisible": this.userCanViewPageForGt('GTfrmGtMassInventoryUpdate233'),
                                         "name": lang.ASSET_INVENTORY,
                                         "url": "app.assetinventory.assetinventoryquery",// app.gageandtool.gtprocess
                                         "accessType": this.userData.gtData.gtAccessMap.GTfrmGtMassInventoryUpdate233 ? this.userData.gtData.gtAccessMap.GTfrmGtMassInventoryUpdate233.accessType : "N"
-                                    },
+                                    },*/
                                     {
                                         "isVisible": this.userCanViewPageForGt('GTfrmGtRepair233'),
                                         "name": lang.ASSET_REPAIR,
@@ -3062,18 +3062,12 @@ class AppController extends ComponentController {
                                         "url": "app.recordtoolusage",// app.gageandtool.gtprocess
                                         "accessType": this.userData.gtData.gtAccessMap.GTfrmGtRecordToolUsage233 ? this.userData.gtData.gtAccessMap.GTfrmGtRecordToolUsage233.accessType : "N"
                                     },
-                                    {
+                                   /* {
                                         "isVisible": this.userCanViewPageForGt('GTfrmTransferOutEmp233'),
                                         "name": lang.TRANSACTION_OUT,
                                         "url": "app.gttransaction.gttransactiontransferout",// app.gageandtool.gtprocess app.gageandtool.gtprocess
                                         "accessType": this.userData.gtData.gtAccessMap.GTfrmTransferOutEmp233 ? this.userData.gtData.gtAccessMap.GTfrmTransferOutEmp233.accessType : "N"
                                     },
-                                    // {
-                                    //     "isVisible": true,
-                                    //     "name": lang.TRANSACTION_IN,
-                                    //     "url": "app.gtintransaction.gtintransactiontransferin",// app.gageandtool.gtprocess app.gageandtool.gtprocess
-                                    //     // "accessType": this.userData.gtData.gtAccessMap.GTfrmTransferOutEmp233 ? this.userData.gtData.gtAccessMap.GTfrmTransferOutEmp233.accessType : "N"
-                                    // },
                                     {
                                         "isVisible": this.userCanEditPageForGt('GTfrmCheckInCustomer233')
                                                 || this.userCanEditPageForGt('GTfrmCheckInEmp233')
@@ -3082,6 +3076,7 @@ class AppController extends ComponentController {
                                         "name": lang.TRANSACTION_IN,
                                         "url": "app.gtcheckintransaction",
                                     },
+                                    */
                                     {
                                         "isVisible": this.userCanViewPageForGt('GTfrmViewToolGTTransactions233'),
                                         "name": lang.ASSET_TRANSACTION,
@@ -3173,12 +3168,12 @@ class AppController extends ComponentController {
                                     {
                                         "name": lang.SETUP,
                             "li": [
-                                            {
-                                                "isVisible": this.userCanViewPageForGt('GTfrmGtToolFamily475'),
-                                                "name": lang.GT_SETUP_ASSET_FAMILY,
-                                                "url": "app.programtonotificationrelation.programtonotificationrelationquery", //???
-                                                "accessType": this.userData.gtData.gtAccessMap.GTfrmGtToolFamily475 ? this.userData.gtData.gtAccessMap.GTfrmGtToolFamily475.accessType : "N"
-                                            },
+                                            // {
+                                            //     "isVisible": this.userCanViewPageForGt('GTfrmGtToolFamily475'),
+                                            //     "name": lang.GT_SETUP_ASSET_FAMILY,
+                                            //     "url": "app.programtonotificationrelation.programtonotificationrelationquery", //???
+                                            //     "accessType": this.userData.gtData.gtAccessMap.GTfrmGtToolFamily475 ? this.userData.gtData.gtAccessMap.GTfrmGtToolFamily475.accessType : "N"
+                                            // },
                                             {
                                                 "isVisible": this.userCanViewPageForGt('GTfrmGtType475'),
                                                 "name": lang.GT_TYPE,

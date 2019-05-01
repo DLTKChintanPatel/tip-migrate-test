@@ -1,4 +1,4 @@
-// LINT_TAG 77D6BDAD29C70C8F1FDEF0BB3E255DB63C52BFB2BE6ADFDEAA39FEDA4D9069CB
+// LINT_TAG 361390242320CE2510B98A1752AD4E80D208D754794E07D47896D9E157A87EA
 'use strict';
 import $log from 'hlog';
 import gtTypeSetupController from '../gtType.controller';
@@ -23,7 +23,7 @@ class gtTypeSetupHistoryController extends gtTypeSetupController {
         let self = this;
         this.gtTypeHistoryList = [];
         
-        //this.gtTypeHistoryListGridConfig = this.getHistoryGridConfig();
+        this.gtTypeHistoryListGridConfig = this.getHistoryGridConfig();
         this.initAttachmentBars();
         this.loadGtTypeHistory();
         
@@ -50,7 +50,7 @@ class gtTypeSetupHistoryController extends gtTypeSetupController {
         this.gttypelistGridConfig = this.getHistoryGridConfig();
         let params = {
             businessUnit: this.domain.gtType.businessUnit,
-            typeCode:     this.domain.gtType.gtype
+            gtype:     this.domain.gtType.gtype
         }
         this.gtTypeHistoryService.gtTypeHistoryList(params).then(data =>{
             if(data.message){

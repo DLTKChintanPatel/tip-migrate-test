@@ -6015,6 +6015,9 @@ class DataService {
     getAssetFamilyList(params) {
         return this.doPut('cm/getToolFamilyList', params);
     }
+    getToolFamilyList(params) {
+        return this.doPut('gt/getToolFamilyList', params);
+    }
     getAssetNumberList(params) {
         return this.doPut('gt/getGtMaster', params);
     }
@@ -6103,12 +6106,6 @@ class DataService {
     }
     getAssoCustList(params){
         return this.doPut("dm/getGDmCustomerRelList",params);
-    }
-    getAssetFamilyList(params) {
-        return this.doPut('cm/getToolFamilyList', params);
-    }
-    getAssetNumberList(params) {
-        return this.doPut('gt/getGtMaster', params);
     }
     deleteAssociateSuplRecord(params){
         return this.doPut('dm/deleteGDmVendorRel',params);
