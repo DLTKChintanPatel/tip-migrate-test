@@ -3156,24 +3156,25 @@ class AppController extends ComponentController {
                                         "url": "app.programtonotificationrelation.programtonotificationrelationquery",
                                         "accessType": this.userData.gtData.gtAccessMap.GTfrmGtProgramToLogin476 ? this.userData.gtData.gtAccessMap.GTfrmGtProgramToLogin476.accessType : "N"
                                     },
-                                    {
-                                        "isVisible": this.userCanViewPageForGt('GTfrmGtEscalation476'),
-                                        "name": lang.ESCALATION,
-                                        "url": "app.gtescalation.gtescalationquery",
-                                        "accessType": this.userData.gtData.gtAccessMap.GTfrmGtEscalation476 ? this.userData.gtData.gtAccessMap.GTfrmGtEscalation476.accessType : "N"
-                                    },
+                                    // Backend code is not ready. -tab
+                                    // {
+                                    //     "isVisible": this.userCanViewPageForGt('GTfrmGtEscalation476'),
+                                    //     "name": lang.ESCALATION,
+                                    //     "url": "app.gtescalation.gtescalationquery",
+                                    //     "accessType": this.userData.gtData.gtAccessMap.GTfrmGtEscalation476 ? this.userData.gtData.gtAccessMap.GTfrmGtEscalation476.accessType : "N"
+                                    // },
                                 ]
                             },
 
                                     {
                                         "name": lang.SETUP,
                             "li": [
-                                            {
-                                                "isVisible": this.userCanViewPageForGt('GTfrmGtToolFamily475'),
-                                                "name": lang.GT_SETUP_ASSET_FAMILY,
-                                                "url": "app.programtonotificationrelation.programtonotificationrelationquery", //???
-                                                "accessType": this.userData.gtData.gtAccessMap.GTfrmGtToolFamily475 ? this.userData.gtData.gtAccessMap.GTfrmGtToolFamily475.accessType : "N"
-                                            },
+                                            // {
+                                            //     "isVisible": this.userCanViewPageForGt('GTfrmGtToolFamily475'),
+                                            //     "name": lang.GT_SETUP_ASSET_FAMILY,
+                                            //     "url": "app.programtonotificationrelation.programtonotificationrelationquery", //???
+                                            //     "accessType": this.userData.gtData.gtAccessMap.GTfrmGtToolFamily475 ? this.userData.gtData.gtAccessMap.GTfrmGtToolFamily475.accessType : "N"
+                                            // },
                                             {
                                                 "isVisible": this.userCanViewPageForGt('GTfrmGtType475'),
                                                 "name": lang.GT_TYPE,

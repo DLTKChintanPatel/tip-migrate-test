@@ -1,4 +1,4 @@
-// LINT_TAG E36BF6C50DE36AA9D14E88037BBE1B58F3E33A2763D4D48C5B3B9DA69DDD752C
+// LINT_TAG 3868AEB5D50A726CF534ECA75E4658CFEEDE44D678CB0C603FA3B262616ACEAF
 'use strict';
 import $log from 'hlog';
 import gtTypeController from '../gtType.controller';
@@ -12,6 +12,7 @@ class gtTypeValidationController extends gtTypeController {
         this.domain = gttypedomain;
         this.gtTypeValidationService = gtTypeValidationService;
         this.validationTypes = ['O','L','V', 'N', 'D'];
+        this.validationTypes2 = ['O', 'L', 'V', 'N'];
         this.nmpOptions = ['N','M','P'];
         this.cdbOptions = ['C','D','B'];
         this.userData = this.dataService.getUser().getUserData();
@@ -19,9 +20,9 @@ class gtTypeValidationController extends gtTypeController {
         this.manageScreenAccess();
 
         let self = this;
-        if (this.domain.currentSelectedRecord){
-            this.record = angular.copy(this.domain.currentSelectedRecord);
-        }
+        // if (this.domain.currentSelectedRecord){
+        //     this.record = angular.copy(this.domain.currentSelectedRecord);
+        // }
         $scope.$on( 'LANGUAGE_READY', function () {
             self.vari = self.dataService.returnLanguage();
         } );
