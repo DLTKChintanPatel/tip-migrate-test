@@ -1,4 +1,4 @@
-// LINT_TAG F7B924CCEBE0CCC81501E6A2CA1713D149F8ECF438C6FDB0695F70741964C4C9
+// LINT_TAG 18C3EE9A28F546102F73C296CB36156B3F857921726D6FCFC7FC6A678041A360
 'use strict';
 import $log from 'hlog';
 import Enums from '../../common/enums';
@@ -62,7 +62,7 @@ class gtTypeDomain{
             "priorityValidate": "O",
             "snValidate": "O",
             "wcValidate": "O",
-            "woValidate": "V",
+            "woValidate": "O",
             "lockProjectFld": "F",
             "lockContractFld": "F",
             "lockPriorityFld": "F",
@@ -415,6 +415,7 @@ class gtTypeDomain{
             "warnIfToolKitCustomer": "F",
             "allowModDtTaken": "F",
             "reqResultText": "F",
+            "categoryValidate": "O",
             "chkOutVCaldue": "F",
             "chkOutVPmdue": "F",
             "chkOutIfCalFail": "F",
@@ -428,9 +429,11 @@ class gtTypeDomain{
             "clearTransEscDue": "F",
             "completedByValidate": "O",
             "contractValidate": "O",
+            "defaultStockRoom": "O",
             "editCompleteDate": "F",
             "editProject": "F",
             "editContract": "F",
+            "employeeValidate": "O",
             "employeeValidateTrans": "O",
             "excludeManufacturerSn": "F",
             "fedSupplyCodeValidate": "O",
@@ -440,6 +443,7 @@ class gtTypeDomain{
             "lockInDateCompleted": "F",
             "lockCalDueInSup": "F",
             "manufacturerValidate": "O",
+            "poValidate": "O",
             "pmDueBfCkOut": "F",
             "pmDueOnCkIn": "F",
             "procedureValidate": "O",
@@ -461,7 +465,7 @@ class gtTypeDomain{
             "calDueReq": "F",
             "toolClassValidate": "O",
             "allowNullDateOfReturn": "F",
-            "alwPartialTstStationTrans": "F",
+            "alwPartialTstStationTrans": "P",
             "alwRecToolIfCalFail": "F",
             "alwChkoutLtZero": "F",
             "autoSequenceToolnumbers": "F",

@@ -1,4 +1,4 @@
-// LINT_TAG 70D5F140C11AA56E39204419EBDA1959BAE4B3A963DC53B7B467BFA0CB6BF7F4
+// LINT_TAG B4E208588B843D1444D3052C2F07FB0BD33856E6D37853F8F4A9850E2438BAAD
 'use strict';
 import $log from 'hlog';
 import ComponentController from './components/components.controller';
@@ -3161,12 +3161,13 @@ class AppController extends ComponentController {
                                         "url": "app.programtonotificationrelation.programtonotificationrelationquery",
                                         "accessType": this.userData.gtData.gtAccessMap.GTfrmGtProgramToLogin476 ? this.userData.gtData.gtAccessMap.GTfrmGtProgramToLogin476.accessType : "N"
                                     },
-                                    {
-                                        "isVisible": this.userCanViewPageForGt('GTfrmGtEscalation476'),
-                                        "name": lang.ESCALATION,
-                                        "url": "app.gtescalation.gtescalationquery",
-                                        "accessType": this.userData.gtData.gtAccessMap.GTfrmGtEscalation476 ? this.userData.gtData.gtAccessMap.GTfrmGtEscalation476.accessType : "N"
-                                    },
+                                    // Backend code is not ready. -tab
+                                    // {
+                                    //     "isVisible": this.userCanViewPageForGt('GTfrmGtEscalation476'),
+                                    //     "name": lang.ESCALATION,
+                                    //     "url": "app.gtescalation.gtescalationquery",
+                                    //     "accessType": this.userData.gtData.gtAccessMap.GTfrmGtEscalation476 ? this.userData.gtData.gtAccessMap.GTfrmGtEscalation476.accessType : "N"
+                                    // },
                                 ]
                             },
 
