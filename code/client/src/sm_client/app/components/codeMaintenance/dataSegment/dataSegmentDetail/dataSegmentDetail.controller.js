@@ -1,4 +1,4 @@
-// LINT_TAG B6BE75A91F93B6F0C9FF0464C60BE6AF72A2BC78FAF4B2873D335E675BBF4267
+// LINT_TAG E80AC7CF3226EAA8AA130D91232E139830AB4FB03452A6AB26418FE1226410DC
 'use strict';
 import $log from 'hlog';
 import DataSegmentController from './../dataSegment.controller';
@@ -27,7 +27,7 @@ class DataSegmentDetailController extends DataSegmentController {
         this.loadData();
         this.redirectToState = $stateParams.redirectToState;
         let self = this;
-        this.newRecord = true;
+        this.newRecord = false;
         $scope.$on('LANGUAGE_READY', function (event, arg) {
             self.vari = self.dataService.returnLanguage();
             self.segmentTypeList = self.dataSegmentService.getSegmentTypeList(self.vari[0]);
