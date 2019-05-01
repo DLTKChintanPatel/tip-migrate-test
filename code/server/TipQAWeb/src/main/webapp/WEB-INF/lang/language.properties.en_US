@@ -7573,3 +7573,6 @@ SUPPLIER_MASTER=Supplier Master
 ENTER_PART_GROUP=Please enter a Part Group before continuing
 PASSWORD_REQUIREMENTS=Password Requirements
 COUNTRY_CODE_REL=Country Code Relation
+WARN_IF_TOOL_BEING_DELETED_IS_CHECKED_OUT_TRANSFERRED_OUT=Warn if Tool Being Deleted is Checked Out/Transferred Out
+PROMPT_PASSWORD_IF_THE_REQUESTING_EMPLOYEE_IS_DIFFERENT_THAN_THE_CURRENTLY_LOGGED_IN_USER = Prompt Password if the Requesting Employee is Different than the Currently Logged in User
+VALIDATE_NUMBER_OF_TOOL_ENTERED=Validate Number of Tool Entered
