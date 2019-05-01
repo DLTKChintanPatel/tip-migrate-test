@@ -8,6 +8,7 @@ package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GtCommCrit;
 import com.tiptech.tipqadatamodel.domain.GtCommCritHist;
+import com.tiptech.tipqadatamodel.domain.ZNextId;
 import com.tiptech.tipqadatamodel.dto.GtCommCritRequestDTO;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import java.util.ArrayList;
@@ -347,6 +348,11 @@ public class GtCommCritDAO extends BaseDAO {
     public void saveOrUpdateCommonCalibration(GtCommCrit gtCommCrit, boolean isNewRecord) throws Exception {
         Transaction tx = null;
         Session session = sessionFactory.openSession();
+        ZNextId zNextId = null;
+        if (gtCommCrit.getCritSn()== 0) {
+            zNextId = getNext("GT_CRITERIA", gtCommCrit.getBusinessUnit(), "CRIT_SN");
+            gtCommCrit.setCritSn(zNextId.getNextId());
+        }   
         try {
             tx = session.beginTransaction();
             tx.setTimeout(1000);
@@ -357,10 +363,6 @@ public class GtCommCritDAO extends BaseDAO {
             }
             List<String> businessUnits = new ArrayList<>();
             businessUnits.add(gtCommCrit.getBusinessUnit());
-            GtCommCrit gtCommCritnew = getCommonCalibration(gtCommCrit.getCritCode(), businessUnits);
-            if (isNull(gtCommCritnew)) {
-                gtCommCritnew = new GtCommCrit();
-            }
             String[] excluded = {"gtCommCritPk"};
             GtCommCritHist gtCommCritHist = new GtCommCritHist();
             copyProperties(gtCommCrit, gtCommCritHist, excluded);

@@ -1,4 +1,4 @@
-// LINT_TAG 6E71DF5EDFA461F83033445A68CF3FF3CFC0A8AA7C17496AD4745A0298CF7582
+// LINT_TAG 79922E1DF7C8002043D0B6C6F0B63BFB18AB181B22010517C118A3462252859D
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.AcIdSupplierRel;
@@ -956,9 +956,10 @@ public class AccessControlDAO extends BaseDAO {
         Session session = sessionFactory.openSession();
         Transaction transaction = null;
         try {
-            transaction = session.beginTransaction();
+
             List<AcIdsBum> selectedLogins = request.getSelectedLoginids();
             for (AcIdsBum login : selectedLogins) {
+                transaction = session.beginTransaction();
                 AcIdsBum acIdsBum = getAcIdsBumByLoginIdAndBusinessUnit(login.getLoginid(), login.getBusinessUnit());
                 acIdsBum.setDeptNum(request.getDepartmentNumber());
                 acIdsBum.setSupervisor(request.getSupervisor());
@@ -978,9 +979,10 @@ public class AccessControlDAO extends BaseDAO {
                     saveOrUpdateAcIdsBumExtTable(session, acIdsBum);
                     saveAcIdsBumAuditExtTable(session, acIdsBumAudit);
                 }
+                transaction.commit();
+                transaction = null;
             }
-
-            transaction.commit();
+            
             session.close();
             isSuccess = true;
         } catch (Exception e) {
