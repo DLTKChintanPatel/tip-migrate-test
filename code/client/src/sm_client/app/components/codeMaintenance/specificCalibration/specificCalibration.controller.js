@@ -1,4 +1,4 @@
-// LINT_TAG 609BE840E983742A3310F1B2D98EE7D253276E140955E298E06EFFD3F40BD64C
+// LINT_TAG 1E11C98D22D462E8B9D62E960B738D0DBC470B0D920693D3CC224353A024D0D8
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -248,15 +248,14 @@ class SpecificCalibrationController extends ComponentController {
 
     saveDataToDb () {
         $log.info( "saveDataToDb" );
-        let params = {
-            "critRecord":           this.domain.modifiedCritRecord,
-            "businessUnit":         this.userData.businessUnit,
-            "isCreating":           ( this.domain.modifiedCritRecord.ipCommCritPk != 0 && this.domain.modifiedCritRecord.ipCommCritPk > 0 ) ? false : true,
-            "isUpdating":           this.domain.modifiedCritRecord.ipCommCritPk > 0 ? true : false,
-            "userAcceptedWarnings": this.domain.userAcceptedWarnings
-        };
+        let params = angular.copy(this.domain.modifiedCritRecord);
+        if (params.critSn == 0) {
+            params.isNew = true;
+        } else {
+            params.isNew = false;
+        }
         //this.specificCalibrationService.SaveOrUpdateSpecificCalibration( params ).then( data =>{
-        this.specificCalibrationService.SaveOrUpdateSpecificCalibration( this.domain.modifiedCritRecord ).then( data =>{
+        this.specificCalibrationService.SaveOrUpdateSpecificCalibration( params ).then( data =>{
             $log.info( "saveDataToDb result: ", data );
             if ( data.message ) {
                 if ( data.message == "DUPLICATE_CRITERIA_RECORD" ) {
@@ -271,18 +270,18 @@ class SpecificCalibrationController extends ComponentController {
                 }
             } else {
                 // this.domain.modifiedCritRecord = null;
-                if ( params.isUpdating ) {
+                if ( !params.isNew ) {
                     let index = this.domain.criteriaGridData.indexOf( this.domain.selectedListRow );
                     if ( index != -1 ) {
-                        this.domain.criteriaGridData[index] = data.critRecord;
+                        this.domain.criteriaGridData[index] = data.gtCalCriteria;
                     }
-                    this.domain.currentGridResults[this.domain.currentCritRecordIndex] = data.critRecord;
+                    this.domain.currentGridResults[this.domain.currentCritRecordIndex] = data.gtCalCriteria;
                 } else {
                     // this.domain.criteriaGridData.push( data.critRecord );
-                    this.domain.currentGridResults.push( data.critRecord );
+                    this.domain.currentGridResults.push( data.gtCalCriteria );
                     this.domain.currentCritRecordIndex = this.domain.currentGridResults.length - 1;
                 }
-                this.setRecord( data.critRecord, this.Scope );
+                this.setRecord( data.gtCalCriteria, this.Scope );
             }
         } );
     }

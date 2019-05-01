@@ -4,7 +4,7 @@
         <div class="row margin-btn-rows">
             <div class="col-md-4">
                 <label class="wrap-lablel" style="width:160px;" ng-attr-title="{{vm.vari[0].SPECIFIC_CRIT_CODE}}">{{vm.vari[0].SPECIFIC_CRITERIA_CODE}}</label>
-                <input type="text" id="critCode" ng-disabled="" ng-model="vm.critRecord.critCode" class="form-control"
+                <input type="text" id="critCode" ng-disabled="vm.critRecord.critSn != 0" ng-model="vm.critRecord.critCode" class="form-control"
                     ng-change="vm.dataChanged()" capitalize="true" ng-class="{'required-field': vm.element.drawRedBorder}" />
             </div>
             <div class="col-md-3">
@@ -43,7 +43,7 @@
             <div class="col-md-4">
                 <label class="wrap-lablel" style="width:160px;" ng-attr-title="{{vm.vari[0].DISPLAY_ORDER}}">{{vm.vari[0].DISPLAY_ORDER
                     }}</label>
-                <input type="text" id="" ng-disabled="" ng-model="vm.critRecord.critCode" class="form-control"
+                <input type="text" ng-disabled="vm.isScreenReadOnly" ng-model="vm.critRecord.critCodeOrder" class="form-control"
                     ng-change="vm.dataChanged()" capitalize="true" ng-class="{'required-field': vm.element.drawRedBorder}" />
             </div>
         </div>
@@ -174,7 +174,7 @@
                             <div class="col-sm-4">
                                 <label class="wrap-lablel" style="width:160px;display: block;">&nbsp;</label>
                                 <button class="btn btn-primary ng-binding" ng-click="vm.openIpCommonCriteriaHistory()">{{
-                                    vm.vari[0].VIEW_HISTORY }}</button>
+                                    vm.vari[0].AUDIT_TRAIL }}</button>
                             </div>
                         </div>
                     </div>
@@ -370,7 +370,7 @@
                             <label class="wrap-lablel" style="width:160px;" ng-attr-title="{{vm.vari[0].TARGET}}">{{vm.vari[0].TARGET}}</label>
                             <input type="text" ng-change="vm.dataChanged()" ng-blur="vm.calculateToleranceFieldValues()"
                                 ng-disabled="vm.targetDisable"
-                                ng-model="" class="form-control" ng-class="{'required-field': vm.drawRedBorder}" />
+                                ng-model="vm.critRecord.target" class="form-control" ng-class="{'required-field': vm.drawRedBorder}" />
                         </div>
                         <div class="col-md-6 col-sm-6 col-xs-12">
                             <label class="wrap-lablel" style="width:160px;" ng-attr-title="{{vm.vari[0].BILETERAL_TOLERANCE}}">{{vm.vari[0].BILETERAL_TOLERANCE}}</label>
@@ -469,7 +469,7 @@
                     <label>{{ vm.vari[0].CRITERIA_INSTRUCTION }}</label>
                     <span ng-show="vm.element.isRequired" class="required">*</span>
                     <!-- <textarea id="" name="" maxlength="{{vm.element.maxlength}}" ng-model="vm.criteriaInsreuctionText" class="form-control" ng-class="{'required-field': vm.drawRedBorder}" style="height:83px"  ng-disabled="vm.isReadOnly" ></textarea> -->
-                    <div id="instructionsMemo" contenteditable="true" class="form-control input-md" style="overflow:auto;resize:both;height:150px"></div>
+                    <div id="instructionsMemo" contenteditable="true" ng-model="vm.critRecord.instText" ng-change="vm.instTextEdited()" class="form-control input-md" style="overflow:auto;resize:both;height:150px"></div>
                 </div>
             </div>
             <!-- <div class="row">

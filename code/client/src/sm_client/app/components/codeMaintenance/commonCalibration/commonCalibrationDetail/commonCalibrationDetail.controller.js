@@ -1,4 +1,4 @@
-// LINT_TAG E1334F208A78F1F3E660EF52BE64D2A3FF34AA3B44B6DE277232E2C413B10842
+// LINT_TAG E5BD7AD8724528E863E5502200E451E85CA3E7D9A41B62163FDC70AFC587ED7F
 'use strict';
 import $log from 'hlog';
 import CommonCalibrationController from '../commonCalibration.controller';
@@ -77,15 +77,6 @@ class CommonCalibrationListController extends CommonCalibrationController {
         this.commoncalibrationdomain.deleteDisable = false;
         this.updateButtons();
 
-        $('#instructionsMemo').on("DOMSubtreeModified", function () {
-            console.log("DOMSubtreeModified: instructionsMemo");
-            if (!self.dataLoading) {
-                self.critRecord.isInstTextRevised = 'T';
-                self.critRecord.instText = $("#instructionsMemo").html();
-                self.dataChanged();
-            }
-        });
-
         // $( '#frequency' ).on( 'input', function () {
         //     var value = $( this ).val();
         //     if ( ( value !== '' ) && ( value.indexOf( '.' ) === -1 ) ) {
@@ -114,7 +105,7 @@ class CommonCalibrationListController extends CommonCalibrationController {
     initAttachmentBars() {
         this.dmTemplateAttachmentSettings = {
             "isViewOnly": false,
-            "moduleType": "IP",
+            "moduleType": "GT",
             "canInsertAttachment": true,
             "maxAttachmentSize": 0,
             "allowProprietary": false,
@@ -127,7 +118,7 @@ class CommonCalibrationListController extends CommonCalibrationController {
 
         this.visibleAttachmentSettings = {
             "isViewOnly": false,
-            "moduleType": "IP",
+            "moduleType": "GT",
             "canInsertAttachment": false,
             "maxAttachmentSize": 0,
             "allowProprietary": false,
@@ -141,7 +132,7 @@ class CommonCalibrationListController extends CommonCalibrationController {
 
         this.instructionAttachSettings = {
             "isViewOnly": false,
-            "moduleType": "IP",
+            "moduleType": "GT",
             "canInsertAttachment": false,
             "maxAttachmentSize": 0,
             "allowProprietary": false,
@@ -195,6 +186,13 @@ class CommonCalibrationListController extends CommonCalibrationController {
         }, 300);
     }
 
+    instTextEdited() {
+        if (!this.dataLoading) {
+            this.critRecord.isInstTextRevised = 'T';
+            this.dataChanged();
+        }
+    }
+
     manageScreenAccess() {
         this.isToolNumberDisable = false;
         this.isScreenReadOnly = false;
@@ -220,19 +218,35 @@ class CommonCalibrationListController extends CommonCalibrationController {
     }
 
     getAssetClasification() {
+        // let params = {
+        //     businessUnit: this.userData.businessUnit,
+        // };
+        // this.dataService.listAssetClassification(params)
+        //     .then(data => {
+        //         data = data.data
+        //         $log.info('listAssetClassification: ', data);
+        //         if (data.message) {
+        //             this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
+        //             angular.element('#warningMesslistAssetClassificationQuery').modal('show');
+        //         } else {
+        //             this.assetClasificationRecords = data.gtToolClassList;
+        //         }
+        //     });
         let params = {
+            rStatus: "A",
             businessUnit: this.userData.businessUnit,
         };
-        this.dataService.listAssetClassification(params)
-            .then(data => {
-                $log.info('listAssetClassification: ', data);
-                if (data.message) {
+        this.dataService.getClassCodeList(params)
+            .then( data => {
+                data = data.data
+                $log.info( 'criteriaClassificationList: ', data );
+                if ( data.message ) {
                     this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
                     angular.element('#warningMesslistAssetClassificationQuery').modal('show');
                 } else {
-                    this.assetClasificationRecords = data.gtToolClassList;
+                    this.assetClasificationRecords = data.classCodeList;
                 }
-            });
+            } );
     }
 
     convertStringToBoolean(property) {
@@ -497,7 +511,7 @@ class CommonCalibrationListController extends CommonCalibrationController {
         var deferred = this.$q.defer();
         // crit instruction
         let memoTextReqDto = {
-            "moduleType": "IP",
+            "moduleType": "GT",
             "rStatus": "A",
             "mtsn": this.critRecord.instMtsn,
             "businessUnit": this.critRecord.businessUnit
@@ -628,8 +642,8 @@ class CommonCalibrationListController extends CommonCalibrationController {
         this.commoncalibrationdomain.deleteDisable = true;
         this.commoncalibrationdomain.createNewDisable = true;
         this.critRecord = {};
-        this.critRecord.measurementType = "T";
-        this.critRecord.preloadQtyType = "";
+        this.critRecord.measurementType = "A";
+        this.critRecord.preloadQtyType = "1";
         this.critRecord.attachmentGrpViewable = 0;
         this.critRecord.attachmentGrp = 0;
         this.critRecord.attachmentGrpTemplate = 0;
@@ -647,10 +661,13 @@ class CommonCalibrationListController extends CommonCalibrationController {
         this.critRecord.appliesToPmIntervals = "F";
         this.critRecord.toolNumbersRequired = "F";
         this.critRecord.appliesToPmUses = "F";
-        this.critRecord.appliesToPmIntervals = "F";
+        this.critRecord.newArticle = "F";
+        this.critRecord.calArticle = "F";
         this.critRecord.passFailRequired = "F";
         this.critRecord.critSn = 0;
         this.critRecord.measurementReq = "F";
+        this.critRecord.newArticle = "F";
+        this.critRecord.calArticle = "F";
         this.critRecord.businessUnit = this.userData.businessUnit;
         //this.critRecord.periodType = "N";
         // this.critRecord.accountability = "C";

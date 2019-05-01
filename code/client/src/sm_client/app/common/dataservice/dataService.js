@@ -1,4 +1,4 @@
-// LINT_TAG A3841DDBA3F933D481D85CFE43244386B21929C6F9B95D391F919999CFC929E2
+// LINT_TAG EF36A2276CA8526BE3DCE6CE273C9CEF4783EA8A386FA7FAF2ACAD9AB42FE3DD
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -5854,6 +5854,13 @@ class DataService {
         return this.doPut("cm/saveOrUpdateCommonCalibration", params);
     }
 
+    deleteCommonCalibration(params) {
+        return this.doPut("cm/deleteGtCommCrit", params);
+    }
+
+    deleteSpecificCalibration(params) {
+        return this.doPut("cm/deleteGtSpecificCrit", params);
+    }
 
     getDmTypeDocumentList(params) {
         return this.doPut("dm/getDmTypeDocumentList", params);

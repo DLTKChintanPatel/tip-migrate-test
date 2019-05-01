@@ -1,4 +1,4 @@
-// LINT_TAG C4031512CDE99962E9BAED181901F7DA67E3A271FA13162EAE27FE6EAC75A40F
+// LINT_TAG 5CF79D721EB55B26955F7E1B56933D0A4F15D12928190B8260E0065FDD644821
 'use strict';
 import $log from 'hlog';
 import SpecificCalibrationController from '../specificCalibration.controller';
@@ -79,15 +79,6 @@ class SpecificCalibrationListController extends SpecificCalibrationController {
         this.specificcalibrationdomain.deleteDisable = false;
         this.updateButtons();
 
-        $( '#instructionsMemo' ).on( "DOMSubtreeModified", function () {
-            console.log( "DOMSubtreeModified: instructionsMemo" );
-            if ( !self.dataLoading ) {
-                self.critRecord.isInstTextRevised = 'T';
-                self.critRecord.instText = $( "#instructionsMemo" ).html();
-                self.dataChanged();
-            }
-        } );
-
         // $( '#frequency' ).on( 'input', function () {
         //     var value = $( this ).val();
         //     if ( ( value !== '' ) && ( value.indexOf( '.' ) === -1 ) ) {
@@ -113,10 +104,17 @@ class SpecificCalibrationListController extends SpecificCalibrationController {
         } );
     }
 
+    instTextEdited() {
+        if ( !this.dataLoading ) {
+            this.critRecord.isInstTextRevised = 'T';
+            this.dataChanged();
+        }
+    }
+
     initAttachmentBars () {
         this.dmTemplateAttachmentSettings = {
             "isViewOnly":          false,
-            "moduleType":          "IP",
+            "moduleType":          "GT",
             "canInsertAttachment": true,
             "maxAttachmentSize":   0,
             "allowProprietary":    false,
@@ -129,7 +127,7 @@ class SpecificCalibrationListController extends SpecificCalibrationController {
 
         this.visibleAttachmentSettings = {
             "isViewOnly":             false,
-            "moduleType":             "IP",
+            "moduleType":             "GT",
             "canInsertAttachment":    false,
             "maxAttachmentSize":      0,
             "allowProprietary":       false,
@@ -143,7 +141,7 @@ class SpecificCalibrationListController extends SpecificCalibrationController {
 
         this.instructionAttachSettings = {
             "isViewOnly":          false,
-            "moduleType":          "IP",
+            "moduleType":          "GT",
             "canInsertAttachment": false,
             "maxAttachmentSize":   0,
             "allowProprietary":    false,
@@ -456,7 +454,7 @@ class SpecificCalibrationListController extends SpecificCalibrationController {
         var deferred = this.$q.defer();
         // crit instruction
         let memoTextReqDto = {
-            "moduleType":   "IP",
+            "moduleType":   "GT",
             "rStatus":      "A",
             "mtsn":         this.critRecord.instMtsn,
             "businessUnit": this.critRecord.businessUnit

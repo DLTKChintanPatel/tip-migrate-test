@@ -1,4 +1,4 @@
-// LINT_TAG AE049B1DDEDBC394CC93402BB9692CE6EC8935883BF86CD0D8FACC5ABFAA09B3
+// LINT_TAG 83732EE3A331AF54FCAFFF46485B42C835253575648794A2176D12EF7520B228
 'use strict';
 import $log from 'hlog';
 import Enums from '../../common/enums';
@@ -28,8 +28,8 @@ class gtTypeDomain{
     /**Call on new DM Type creation */
     setDefaults(userData){
         this.gtType = {
-            "activateApp": "F",
-            "activateCls": "F",
+            "activateApp": "T",
+            "activateCls": "T",
             "activateDis": "F",
             "activateDispositionManager": "F",
             "activateGtFieldSection": "F",

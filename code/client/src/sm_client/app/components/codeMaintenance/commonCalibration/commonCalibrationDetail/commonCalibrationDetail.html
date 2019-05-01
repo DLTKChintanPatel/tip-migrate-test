@@ -3,7 +3,7 @@
         <div class="col-md-3">
             <label class="wrap-lablel" style="width:160px;" ng-attr-title="{{vm.vari[0].SPECIFIC_CRIT_CODE}}">{{vm.vari[0].COMMON_CALIBRATION_CODE
                 }}</label>
-            <input type="text" id="critCode" ng-disabled="vm.isScreenReadOnly"
+            <input type="text" id="critCode" ng-disabled="vm.isScreenReadOnly || vm.critRecord.critSn != 0"
                 ng-model="vm.critRecord.critCode" class="form-control" ng-change="vm.dataChanged()" capitalize="true"
                 ng-class="{'required-field': vm.element.drawRedBorder}" />
         </div>
@@ -18,7 +18,7 @@
             <div class="row no-gutters">
                 <div class="col-xs-5 col-sm-5 col-lg-5 col-md-5">
                     <select ng-model="vm.critRecord.classification" ng-disabled="vm.isScreenReadOnly" ng-change="vm.classCodeChanged()"
-                        class="form-control" ng-class="{'required-field': vm.element.drawRedBorder}" ng-options="option.toolClass as option.toolClass for option in vm.assetClasificationRecords">
+                        class="form-control" ng-class="{'required-field': vm.element.drawRedBorder}" ng-options="option.classification as option.classification for option in vm.assetClasificationRecords">
                     </select>
                 </div>
                 <div class="col-xs-7 col-sm-7 col-lg-7 col-md-7">
@@ -156,7 +156,7 @@
                         <div class="col-sm-4">
                             <label class="wrap-lablel" style="width:160px;display: block;">&nbsp;</label>
                             <button class="btn btn-primary ng-binding" ng-click="vm.openGTCommonCriteriaHistory()">{{
-                                vm.vari[0].VIEW_HISTORY }}</button>
+                                vm.vari[0].AUDIT_TRAIL }}</button>
                         </div>
                     </div>
                 </div>
@@ -467,7 +467,7 @@
             <div class="col-sm-12">
                 <label>{{ vm.vari[0].CRITERIA_INSTRUCTION }}</label>
                 <span ng-show="vm.element.isRequired" class="required">*</span>
-                <div id="instructionsMemo" class="form-control input-md" style="overflow:auto;resize:both;height:150px"></div>
+                <div id="instructionsMemo" ng-model="vm.critRecord.instText" ng-change="vm.instTextEdited()" contenteditable="true" class="form-control input-md" style="overflow:auto;resize:both;height:150px"></div>
             </div>
         </div>
         <div class="row">
