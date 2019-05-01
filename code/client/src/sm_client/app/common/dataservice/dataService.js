@@ -1,4 +1,4 @@
-// LINT_TAG 9DB0B27DD6990732C6DA45D650FF4DA56C205363BDB9BE3723603F39DD05DBF2
+// LINT_TAG A3841DDBA3F933D481D85CFE43244386B21929C6F9B95D391F919999CFC929E2
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -6004,6 +6004,9 @@ class DataService {
     getAssetFamilyList(params) {
         return this.doPut('cm/getToolFamilyList', params);
     }
+    getToolFamilyList(params) {
+        return this.doPut('gt/getToolFamilyList', params);
+    }
     getAssetNumberList(params) {
         return this.doPut('gt/getGtMaster', params);
     }
@@ -6092,12 +6095,6 @@ class DataService {
     }
     getAssoCustList(params){
         return this.doPut("dm/getGDmCustomerRelList",params);
-    }
-    getAssetFamilyList(params) {
-        return this.doPut('cm/getToolFamilyList', params);
-    }
-    getAssetNumberList(params) {
-        return this.doPut('gt/getGtMaster', params);
     }
     deleteAssociateSuplRecord(params){
         return this.doPut('dm/deleteGDmVendorRel',params);
