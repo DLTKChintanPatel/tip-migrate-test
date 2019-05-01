@@ -1,4 +1,4 @@
-// LINT_TAG 77DDBB96AA98BA67B653F9C47B2253627CC075C8A83C634ACDD0A4B23A0F9BB2
+// LINT_TAG E115DF195ED857E40EFA76CF6E121DE740F4A8FA9CFCE89D98FE7769037ABB6F
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -6,6 +6,7 @@
  */
 package com.tiptech.tipqadatamodel.dto;
 
+import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
 import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
@@ -49,6 +50,7 @@ public class GtPreventMaintenanceRequestDTO extends BaseDTO{
     @JsonSerialize(using = JsonDateSerializer.class)
     @JsonDeserialize(using = JsonDateDeserializer.class)
     private Date nextPmDate;
+    @JsonProperty("VNumber")
     private String VNumber;
     private Long pmFrequency;
     private Long pmTotalNumUses;
