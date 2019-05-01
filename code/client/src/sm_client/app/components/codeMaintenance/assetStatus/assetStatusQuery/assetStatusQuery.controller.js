@@ -1,4 +1,4 @@
-// LINT_TAG 664F907021CDF4E50AF686B18414590F6D0F1FC195DEBCBD0D817688D70024DC
+// LINT_TAG 7AEFFFFC69E3C243261B4C9DE4FEB85226BA1F63A87AA7A640D5524F61B1EEC3
 'use strict';
 import $log from 'hlog';
 import AssetStatusController from '../assetStatus.controller'
@@ -28,7 +28,7 @@ class AssetStatusQueryController extends AssetStatusController {
         $log.info( 'queryData' );
         let params = {
             gtStatusCode: this.domain.queryData.gtStatusCode,
-            statusDesc: this.domain.queryData.assetDesc,
+            statusDesc: this.domain.queryData.statusDesc,
             preventModUsage : this.convertCheckbox(this.domain.queryData.preventModUsage),
             businessUnit: this.userData.businessUnit,
             preventTransChkOut : this.convertCheckbox(this.domain.queryData.preventTransChkOut),
