@@ -1,3 +1,4 @@
+// LINT_TAG 6999ED4A3142560A7952FD339ADF9FCA869FB452C791B6C614658DCC82EED35D
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -5,6 +6,7 @@
  */
 package com.tiptech.tipqadatamodel.dto;
 
+import com.fasterxml.jackson.annotation.JsonProperty;
 import java.math.BigDecimal;
 import java.util.Date;
 
@@ -34,6 +36,7 @@ public class GtRepairRequestDTO extends BaseRequestDTO{
      private String purchaseOrder;
      private String ncRequired;
      private String replaceAction;
+     @JsonProperty("RStatus")
      private String RStatus;
      private boolean isNew;
 
