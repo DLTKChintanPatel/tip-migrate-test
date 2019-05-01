@@ -1,4 +1,4 @@
-// LINT_TAG 466B34C81153EEE40D74D669A9B7296A5DF661CE31CC50523270B77D9FD18A20
+// LINT_TAG 6ED46BD0F6E25E00EDF9D007C8C1FFC770A8DFFB604ED83036DB8E953702D97C
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
@@ -32,6 +32,7 @@ public class GHostSerialAssignments  extends DomainBase {
      private String transtat;
      private String transType;
      private String errorMsg;
+     private String hostOrganization;
 
     public GHostSerialAssignments() {
     }
@@ -45,7 +46,7 @@ public class GHostSerialAssignments  extends DomainBase {
         this.businessUnit = businessUnit;
         this.revision = revision;
     }
-    public GHostSerialAssignments(long GHostSerialAssignmentsPk, long transId, String serialnum, String partNumber, String workOrder, String operator, Date opdatetime, String lastOperation, String custSerialNumber, String salesOrderNum, String businessUnit, long revision, String whoModified, Date dateModified, String storedUid, String rawUid, String concatenatedUid, String prevWorkOrder, String transtat, String transType, String errorMsg) {
+    public GHostSerialAssignments(long GHostSerialAssignmentsPk, long transId, String serialnum, String partNumber, String workOrder, String operator, Date opdatetime, String lastOperation, String custSerialNumber, String salesOrderNum, String businessUnit, long revision, String whoModified, Date dateModified, String storedUid, String rawUid, String concatenatedUid, String prevWorkOrder, String transtat, String transType, String errorMsg, String hostOrganization) {
        this.GHostSerialAssignmentsPk = GHostSerialAssignmentsPk;
        this.transId = transId;
        this.serialnum = serialnum;
@@ -67,6 +68,7 @@ public class GHostSerialAssignments  extends DomainBase {
        this.transtat = transtat;
        this.transType = transType;
        this.errorMsg = errorMsg;
+       this.hostOrganization = hostOrganization;
     }
    
     public long getGHostSerialAssignmentsPk() {
@@ -217,8 +219,13 @@ public class GHostSerialAssignments  extends DomainBase {
         this.errorMsg = errorMsg;
     }
 
+    public String getHostOrganization() {
+        return hostOrganization;
+    }
 
-
+    public void setHostOrganization(String hostOrganization) {
+        this.hostOrganization = hostOrganization;
+    }
 
 }
 

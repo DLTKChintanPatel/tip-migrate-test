@@ -108,5 +108,10 @@
         <comment>Error Message to be passed back to the host ERP/MRP system.</comment>
       </column>
     </property>
+    <property name="hostOrganization" type="string">
+      <column length="10" name="HOST_ORGANIZATION">
+        <comment>Organization Code in the host system</comment>
+      </column>
+    </property>
   </class>
 </hibernate-mapping>
