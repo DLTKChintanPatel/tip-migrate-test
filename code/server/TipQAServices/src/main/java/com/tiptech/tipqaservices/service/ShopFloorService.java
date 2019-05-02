@@ -1,4 +1,4 @@
-// LINT_TAG CA32207BF8491D30C5EF576DE6C7C08860995CF13AF6941FD7B4D921C9777A85
+// LINT_TAG 17ABDC7D5E3D8E9D914F70B1A8D4BE9AF7688D64764CAA7D3327A145F3668D51
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -33,6 +33,7 @@ import com.tiptech.tipqadatamodel.domain.AcIds;
 import com.tiptech.tipqadatamodel.domain.AcSecurityGroup;
 import com.tiptech.tipqadatamodel.domain.GBusinessUnit;
 import com.tiptech.tipqadatamodel.domain.GCustomer;
+import com.tiptech.tipqadatamodel.domain.GHostSerialAssignments;
 import com.tiptech.tipqadatamodel.domain.GHostTrans;
 import com.tiptech.tipqadatamodel.domain.GItemMaster;
 import com.tiptech.tipqadatamodel.domain.GOperation;
@@ -955,6 +956,16 @@ public class ShopFloorService {
         return gSerialAssign;
     }
     
+    private GHostSerialAssignments getHostSerialAssignFromSerialAssign ( GSerialAssign asn ) {
+        GHostSerialAssignments hostSerialAssign = new GHostSerialAssignments();
+        
+        BeanUtils.copyProperties( asn, hostSerialAssign, PropertyHelper.getNullPropertyNames( asn ) );
+                
+//        gSerialAssign.setIsCustSnAttachmentRevised( isNull( serialAssignDTO.getIsCustSnAttachmentRevised() ) ? "F" : serialAssignDTO.getIsCustSnAttachmentRevised() );
+//        gSerialAssign.setAssetNumber( isNull( serialAssignDTO.getAssetNumber() ) ? 0 : serialAssignDTO.getAssetNumber() );
+        return hostSerialAssign;
+    }
+    
     private AssignedSerialNumberForWorkOrderResponseDTO assignSerialNumbersToWO ( SnSetup snSetup, SerialAssignRequestDTO request, Session session ) throws Exception {
         
         List<String> buList = businessUnitService.getBusinessUnitList( request.getBusinessUnit() );
@@ -1056,6 +1067,17 @@ public class ShopFloorService {
             snTransHist.setRetestInsp( transCurr.getReworkStep() );
             snTransHist.setDefectPopupSn(0L);
             snProcDAO.saveSnTransHist( snTransHist, session );
+            
+            GBusinessUnit busUnit = businessUnitDAO.getGBusinessUnit( asn.getBusinessUnit(), session );
+            if ( "T".equals( busUnit.getActivateOutSnAssignments()) ) {
+                GHostSerialAssignments hostSerialAssign = getHostSerialAssignFromSerialAssign(asn);
+                hostSerialAssign.setPrevWorkOrder(transCurr.getPrevWorkOrder());
+                hostSerialAssign.setHostOrganization(wo.getHostOrganization());
+                hostSerialAssign.setTranstat("R");
+                hostSerialAssign.setTransType("A");
+                snProcDAO.saveGHostSerialAssignment( hostSerialAssign, session );
+            }    
+            
             session.flush();
         }
 

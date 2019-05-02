@@ -1,3 +1,4 @@
+// LINT_TAG 3A08D6238B7807CC0C5CD06993A60AE33CFFED91E5B3065A357891E4C63F0CA4
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -61,8 +62,8 @@ public class GtCalCriteriaSpecificCalibrationRequestDTO extends BaseDTO{
      private String appliesToPmUses;
      private String appliesToPmIntervals;
      private boolean isNew;
-
-
+     private String instText;
+     private String isInstTextRevised;
 
 
     /**
@@ -719,6 +720,22 @@ public class GtCalCriteriaSpecificCalibrationRequestDTO extends BaseDTO{
 
     public void setIsNew(boolean isNew) {
         this.isNew = isNew;
+    }
+
+    public String getInstText() {
+        return instText;
+    }
+
+    public void setInstText(String instText) {
+        this.instText = instText;
+    }
+
+    public String getIsInstTextRevised() {
+        return isInstTextRevised;
+    }
+
+    public void setIsInstTextRevised(String isInstTextRevised) {
+        this.isInstTextRevised = isInstTextRevised;
     }
  
     

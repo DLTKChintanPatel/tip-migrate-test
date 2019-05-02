@@ -1,7 +1,7 @@
 <project>
     <shortName>TIPWEB</shortName>
     <fullName>TIPWEB</fullName>
-    <version>10.0.0-TIPWEB.01</version>
+    <version>10.0.0-TIPWEB.01.D</version>
     <splashImage>sm_installation_root/tiplogomain.png</splashImage>
     <componentList>
         <component>

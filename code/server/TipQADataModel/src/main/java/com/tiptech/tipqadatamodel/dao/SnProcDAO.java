@@ -1,4 +1,4 @@
-// LINT_TAG 2339AB38D507AAFC935FC43C9080B0B91B0B0AF8A1EF01EC8A4D2D2A3B8AAB60
+// LINT_TAG 82D9AA6D1F8BC5DFD91E42DF427736A0252F11FCCC9B2691441AA3CED9A1C46C
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -7,6 +7,7 @@
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GBusinessUnit;
+import com.tiptech.tipqadatamodel.domain.GHostSerialAssignments;
 import com.tiptech.tipqadatamodel.domain.GOperation;
 import com.tiptech.tipqadatamodel.domain.GSerialAssign;
 import com.tiptech.tipqadatamodel.domain.GSerialAssignAudit;
@@ -1634,4 +1635,13 @@ public class SnProcDAO extends BaseDAO {
         return records;
     }
     
+    public Long saveGHostSerialAssignment ( GHostSerialAssignments hostSerialAssign, Session session ) throws Exception {
+        Long response = new Long( 0 );
+        ZNextId zNextId = getNext( "G_HOST_SERIAL_ASSIGNMENTS", hostSerialAssign.getBusinessUnit(), "TRANS_ID" );
+        hostSerialAssign.setTransId(zNextId.getNextId() );
+        session.save( hostSerialAssign );
+        response = hostSerialAssign.getTransId();
+        return response;
+    }
+
 }
