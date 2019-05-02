@@ -218,7 +218,7 @@
                                                     <span class="left-menu-icon">
                                                             <img src="images/icons/access_control.png" title="Access Control">
                                                         </span>
-                                                        <span class="title">{{vm.vari[0].MODULES}}</span>
+                                                        <span class="title">{{vm.vari[0].MODULES}}&nbsp;</span>
                                                 
                                               </a>
                                             </h4>
@@ -261,7 +261,7 @@
                             <span class="title">{{vm.vari[0].CA}}</span>
                         </a>
                     </li>
-                    <li class="nav-item side_Menu" ng-if="(vm.vari[0].ENVIRONMENT != 'PROD') && (vm.userData.moduleId != vm.enums.MODULE_NAME.SFE) && vm.hasModuleAccess('CH') && vm.userData.licenseInfo.ch && vm.userData.clientModuleList[3].enabled">
+                    <li class="nav-item side_Menu" ng-if="(vm.userData.moduleId != vm.enums.MODULE_NAME.SFE) && vm.hasModuleAccess('CH') && vm.userData.licenseInfo.ch && vm.userData.clientModuleList[3].enabled">
                         <a ng-click="vm.megaMenu('CH', 'images/icons/complaint_handling.png')">
                             <span class="left-menu-icon">
                                 <img src="images/icons/complaint_handling.png" title="Complaint Handling">
@@ -269,7 +269,7 @@
                             <span class="title">{{vm.vari[0].COMPLAINT_HANDLING}}</span>
                         </a>
                     </li>
-                    <li class="nav-item side_Menu" ng-if="vm.vari[0].ENVIRONMENT != 'PROD' && vm.hasModuleAccess('DM') && vm.userData.licenseInfo.dm && vm.userData.clientModuleList[4].enabled">
+                    <li class="nav-item side_Menu" ng-if="vm.hasModuleAccess('DM') && vm.userData.licenseInfo.dm && vm.userData.clientModuleList[4].enabled">
                         <a ng-click="vm.megaMenu('DM', 'images/icons/document_management.png')">
                             <span class="left-menu-icon">
                                 <img src="images/icons/document_management.png" title="Document Management">
@@ -277,7 +277,7 @@
                             <span class="title">{{vm.vari[0].DOCUMENT_MANAGEMENT}}</span>
                         </a>
                     </li>
-                    <li class="nav-item side_Menu" ng-if="vm.vari[0].ENVIRONMENT != 'PROD' && vm.userData.licenseInfo.gt && vm.userData.clientModuleList[5].enabled">
+                    <li class="nav-item side_Menu" ng-class="{'ng-hide': vm.userData.restrictSupplier}" ng-if="vm.userData.licenseInfo.gt && vm.userData.clientModuleList[5].enabled">
                         <a ng-click="vm.megaMenu('GT', 'images/icons/gage_tool.png')">
                             <span class="left-menu-icon">
                                 <img src="images/icons/gage_tool.png" title="Gage Tool">
@@ -285,7 +285,7 @@
                             <span class="title">{{vm.vari[0].GAGE_AND_TOOL_MANAGEMENT}}</span>
                         </a>
                     </li>
-                    <li class="nav-item side_Menu" ng-if="vm.vari[0].ENVIRONMENT != 'PROD' && vm.hasModuleAccess('IP') && vm.userData.licenseInfo.ip && vm.userData.clientModuleList[6].enabled">
+                    <li class="nav-item side_Menu" ng-if="vm.hasModuleAccess('IP') && vm.userData.licenseInfo.ip && vm.userData.clientModuleList[6].enabled">
                         <a ng-click="vm.megaMenu('IP', 'images/icons/ip_inspection.png')">
                             <span class="left-menu-icon">
                                 <img src="images/icons/ip_inspection.png" title="In-Process Inspection">
@@ -321,7 +321,7 @@
                             <span class="title">{{vm.vari[0].RECEIVING_INSPECTION}}</span>
                         </a>
                     </li>
-                    <li class="nav-item side_Menu" ng-if="vm.vari[0].ENVIRONMENT != 'PROD'  && vm.hasModuleAccess('SN') && vm.userData.licenseInfo.sn && vm.userData.clientModuleList[9].enabled">
+                    <li class="nav-item side_Menu" ng-if="vm.hasModuleAccess('SN') && vm.userData.licenseInfo.sn && vm.userData.clientModuleList[9].enabled">
                         <a ng-click="vm.megaMenu('SN', 'images/icons/serialized_inspection.png')">
                             <span class="left-menu-icon">
                                 <img src="images/icons/serialized_inspection.png" title="Serialized Inspection">
@@ -329,7 +329,7 @@
                             <span class="title">{{vm.vari[0].SERIALIZED_TEST_AND_INSPECTION}}</span>
                         </a>
                     </li>
-                    <li class="nav-item side_Menu" ng-if="vm.vari[0].ENVIRONMENT != 'PROD' && vm.hasModuleAccess('SPC') && vm.userData.licenseInfo.spc && vm.userData.clientModuleList[10].enabled">
+                    <li class="nav-item side_Menu" ng-if="vm.hasModuleAccess('SPC') && vm.userData.licenseInfo.spc && vm.userData.clientModuleList[10].enabled">
                         <a ng-click="vm.megaMenu('SPC', 'images/icons/statistical_process_control.png')">
                             <span class="left-menu-icon">
                                 <img src="images/icons/statistical_process_control.png" title="Statistical Process Control">
@@ -346,7 +346,7 @@
                             <span class="title">{{vm.vari[0].SUPPLIER_MANAGEMENT}}</span>
                         </a>
                     </li>
-                    <li class="nav-item side_Menu" ng-if="vm.vari[0].ENVIRONMENT != 'PROD' && vm.hasModuleAccess('TM') && vm.userData.licenseInfo.tm && vm.userData.clientModuleList[13].enabled">
+                    <li class="nav-item side_Menu" ng-if="vm.hasModuleAccess('TM') && vm.userData.licenseInfo.tm && vm.userData.clientModuleList[13].enabled">
                         <a ng-click="vm.megaMenu('TM', 'images/icons/training_management.png')">
                             <span class="left-menu-icon">
                                 <img src="images/icons/training_management.png" title="Training Management">

@@ -1,4 +1,4 @@
-// LINT_TAG EF72513701075143E6CC08BB6ECAD67C54131011CE0C7E0BF3C36B8C7B641BC3
+// LINT_TAG 410FBF32F805A6A12B2C444E90CD465F25C8472DFFC535EE8977B22A6F6F37CC
 'use strict';
 
 class viewDpmResultsListService {
@@ -27,8 +27,7 @@ class viewDpmResultsListService {
             {            
                 alignment: 'center',
                 dataField: 'calcDate',
-                caption: lang.CALCULATION_DATE,
-                dataType: 'date'
+                caption: lang.DATE_CALCULATED,
             },
             {            
                 alignment: 'center',
@@ -64,16 +63,16 @@ class viewDpmResultsListService {
                 dataField: 'businessUnit',
                 caption: lang.BUSINESS_UNIT
             },
-            {            
-                alignment: 'center',
-                dataField: 'proprietary',
-                caption: lang.PROPRIETARY
-            },
-            {            
-                alignment: 'center',
-                dataField: 'countryCode',
-                caption: lang.COUNTRY_CODE
-            }
+            // {            
+            //     alignment: 'center',
+            //     dataField: 'proprietary',
+            //     caption: lang.PROPRIETARY
+            // },
+            // {            
+            //     alignment: 'center',
+            //     dataField: 'countryCode',
+            //     caption: lang.COUNTRY_CODE
+            // }
         ];
         return columns;
     }

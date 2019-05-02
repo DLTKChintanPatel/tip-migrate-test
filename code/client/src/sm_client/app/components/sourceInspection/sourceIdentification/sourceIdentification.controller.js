@@ -1,4 +1,4 @@
-// LINT_TAG E60EB3D7DB5290916EC5F7818CCD6369591E21F3E84A8A01CD9145414A68827A
+// LINT_TAG CE283099AFFE87D76AA09E0866A3B8CD799897979DCFF0BBEC9B693BB0DCE068
 'use strict';
 import $log from 'hlog';
 import SourceInspectionController from '../sourceInspection.controller';
@@ -335,7 +335,7 @@ class SourceIdentificationController extends SourceInspectionController {
             "serials":  this.serialsList
         };
 
-        this.siResultData = this.sourceIdentificationService.getInitiatedCritData( params )
+        this.sourceIdentificationService.getInitiatedCritData( params )
             .then( data => {
                 $log.info( 'Received Selected Row Data: ', data );
                 if ( data.message ) {
@@ -354,7 +354,7 @@ class SourceIdentificationController extends SourceInspectionController {
     applyMenuItemAccess () {
         /*Based on menu item access set following flag
           For accessType == "E" default permissions will apply*/
-        if ( ( this.userData.restrictSupplier && this.userData.menuAccessMap.PSfrmRIInspect2.accessType == "V" ) || ( this.siIdentificationData.riRecord && this.siIdentificationData.riRecord.whoResp != this.userData.loginId ) ) {
+        if ( (this.userData.menuAccessMap.RIfrmRIInspect2.accessType == "V" ) || ( this.siIdentificationData.riRecord && this.siIdentificationData.riRecord.whoResp != this.userData.loginId ) ) {
             this.setScreenViewOnly();
         }
     }

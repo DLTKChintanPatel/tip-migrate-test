@@ -1,4 +1,4 @@
-// LINT_TAG 69AD74C5CF763C4D7D5BC8FC3CE52AE2046DEF59D518FD5BF32295BA372F785
+// LINT_TAG CD145F2CB7A594E0A8E822A861B97FA51005F476E9FCA7196570D748AF759016
 'use strict';
 import $log from 'hlog';
 import ReceivingInspectionController from '../../receivingInspection.controller';
@@ -95,7 +95,9 @@ class RiNcHistoryController extends ReceivingInspectionController {
 
 export function openRiNcHistoryModal() {
     angular.element('#riNcHistoryModal').modal('show');
-    childScope.loadRiNcHistory();
+    if (childScope.domain.riSetup.dispRiNcBthHst != 'N'){
+        childScope.loadRiNcHistory();
+    }
 }
 
 export default RiNcHistoryController;

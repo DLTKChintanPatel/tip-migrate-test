@@ -665,11 +665,10 @@ attachmentBarModule.controller( 'AttachmentBarCtrl', function ( $rootScope, $sco
         }
     };
 
-    this.getFiles = function ( settings ) {
+    this.getFiles = function ( settings ) { //  && (settings.attachmentGrp || settings.attachmentGrpList)
         if( settings &&
             settings.moduleType &&
-            settings.businessUnit &&
-            settings.attachmentGrp) {
+            settings.businessUnit) {
                 
             var request = {};
 

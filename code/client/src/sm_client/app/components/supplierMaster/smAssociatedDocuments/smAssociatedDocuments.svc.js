@@ -1,3 +1,4 @@
+// LINT_TAG E0C5BA514733725859F7A727ED994E732D4C88C4804D722BD1BB79057513F10D
 'use strict';
 import $log from 'hlog';
 
@@ -37,7 +38,7 @@ class smAssociatedDocumentsService {
         return this.dataService.getDmType(request).then(result => result.data);
     }
 
-    getListGridColumns(lang) {
+    getListGridColumns(lang, $compile, $scope) {
         let columns = [
             {
                 alignment: 'center',
@@ -48,7 +49,13 @@ class smAssociatedDocumentsService {
                 alignment: 'center',
                 dataField: 'filename',
                 allowEditing: false,
-                caption: lang.DOCUMENT
+                caption: lang.DOCUMENT,
+                cellTemplate: (container, options) => {
+                    if(options.data.filename && options.data.dmStatus == 'REL') {
+                        container.append(`${options.data.filename} `);
+                        container.append($compile(`<i class="glyphicon glyphicon-download-alt show-pointer" ng-click="vm.showDocumentByRowIndex(${options.rowIndex})"></i>`)($scope));
+                    }
+                }
             },
             {
                 alignment: 'center',

@@ -1,4 +1,4 @@
-// LINT_TAG 3ED692F70E140453A955ADCB8B653329BD964E0CA832B2D5BEEB8FAF1522EEA0
+// LINT_TAG 6F54AF6694CD106A1A162D9233F5196F264F2DE45D2C3A6168ECDFE2E30A8B43
 'use strict';
 import $log from 'hlog';
 import moment from 'moment';
@@ -1051,8 +1051,8 @@ class SourceResultsController extends SourceInspectionController {
                     angular.merge(rowData, result.riCrit[result.riCrit.length - 1])
                 }
                 angular.merge(rowData, saveChecks); //Reset criteria save state.
+                rowData.isSuppressedCriteriaClearing = false;
             }
-            rowData.isSuppressedCriteriaClearing = false;
 
             //Empty SI criteria array only if is saved successfully in database
             this.saveInspectionRowRequestDTO.riCrit = []; //DO we need the array?  
@@ -2359,7 +2359,7 @@ class SourceResultsController extends SourceInspectionController {
     applyMenuItemAccess() {
         /*Based on menu item access set following flag
           For accessType == "E" default permissions will apply*/
-        if((this.userData.restrictSupplier && this.userData.menuAccessMap.PSfrmRIInspect2.accessType == "V") || (this.siResultsData.riRecord && this.siResultsData.riRecord.whoResp != this.userData.loginId) || (this.userData.restrictSupplier && this.siResultsData.inspStatus == "C") ){
+        if((this.userData.menuAccessMap.RIfrmRIInspect2.accessType == "V") || (this.siResultsData.riRecord && this.siResultsData.riRecord.whoResp != this.userData.loginId) || (this.userData.restrictSupplier && this.siResultsData.inspStatus == "C") ){
             this.setScreenViewOnly();
         }
     }
@@ -2414,7 +2414,7 @@ class SourceResultsController extends SourceInspectionController {
         let selected = this.domain.getResultData();
         let params = {
             "supplier": selected.supplier,
-            "siteCode": selected.riRecord.siteCode,
+            "siteCode": selected.riRecord ? selected.riRecord.siteCode : null,
             "businessUnit": selected.businessUnit
         }
         this.dataService.getSupplierDefaultContacts(params).then(data =>{

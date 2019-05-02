@@ -55,7 +55,7 @@ class caReportsParetoController extends caReportsController {
                     this.$state.go( 'error', { "data": data.message } );
                 } else {
                     this.caTypes = data.caTypeList;
-                    this.record.caType = angular.copy(data.caTypeList);
+                    // this.record.caType = angular.copy(data.caTypeList);
                 }
             } );
     }
@@ -156,7 +156,11 @@ class caReportsParetoController extends caReportsController {
         for(var i = 0; i < this.record.caType.length; i++){
             type.push(this.record.caType[i].type);
         }
-
+        if(type.length == 0){
+            this.warningMessage = this.vari[0].PLEASE_SELECT_ATLEAST_ONE_CA_TYPE
+            angular.element("#warningMessCaPareto").modal("show");
+            return;
+        }
         let params = {
             caType: type,
             dateCreatedFrom: this.record.dateCreatedFrom,
@@ -243,7 +247,7 @@ class caReportsParetoController extends caReportsController {
         openLocationFindForm(this, findFormParams, false);
     }
 
-    locationFindFormGridClickOK(data) {
+    locationFindFormGridClickOK(selectedRow) {
         angular.element('#locationQuery').modal('hide');
         if(selectedRow && selectedRow[0] && selectedRow[0].locateCode) {
             this.record.caLocation = selectedRow[0].locateCode;
@@ -328,8 +332,8 @@ class caReportsParetoController extends caReportsController {
 
     receiverFindFormGridClickOK ( selectedRow ) {
         angular.element( '#receiverQuery' ).modal( 'hide' );
-        if(selectedRow && selectedRow[0] && selectedRow[0].receiverNum) {
-            this.record.caRecNum = selectedRow[0].receiverNum;
+        if(selectedRow && selectedRow.receiverNum) {
+            this.record.caRecNum = selectedRow.receiverNum;
         }
     }
 

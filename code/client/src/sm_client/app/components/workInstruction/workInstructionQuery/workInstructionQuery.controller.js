@@ -1,4 +1,4 @@
-// LINT_TAG 383A1458F0685870C23A418B5C0EDBB4C2C098A1C9EE72F918CBE9DDE5295947
+// LINT_TAG 6C6215097419F3369CFC51B9F92A15D9F6C59247E06A6DC2EFECBE79629ABBDF
 'use strict';
 import WorkInstructionController from '../workInstruction.controller';
 import $log from 'hlog';
@@ -85,7 +85,8 @@ class WorkInstructionQueryController extends WorkInstructionController {
             hostOrganization: this.domain.queryData.hostOrganization ,
             orgRouteCode: this.domain.queryData.orgRouteCode ,
             ncNumber: this.domain.queryData.ncNumber ,
-            dateRevised: this.domain.queryData.dateRevised ,
+            dateRevisedFrom: this.domain.queryData.dateRevisedFrom? this.dateToFrmtDate(this.domain.queryData.dateRevisedFrom) : null ,
+            dateRevisedTo: this.domain.queryData.dateRevisedTo? this.dateToFrmtDate(this.domain.queryData.dateRevisedTo) : null ,
             whoModified: this.domain.queryData.whoModifiedwhoModified ,
             routingType: this.domain.queryData.routingType , //routeType
             operationCode: this.domain.queryData.operationCode ,
@@ -170,12 +171,14 @@ class WorkInstructionQueryController extends WorkInstructionController {
         this.domain.dataObject.mdPartNumber = "";
         this.domain.dataObject.mdPartRevision = "";
         this.domain.dataObject.mdSNPatternFormat = "";
-        this.domain.dataObject.mdDateAddedToSystem = "";
+        this.domain.dataObject.mdDateAddedToSystemFrom = "";
+        this.domain.dataObject.mdDateAddedToSystemTo = "";
         this.domain.dataObject.mdSubJobNumber = "";
         this.domain.dataObject.mdCustomerNumber = "";
         this.domain.dataObject.mdOrderQty = "";
         // date released
-        this.domain.dataObject.mdDateCompletionScheduled = "";
+        this.domain.dataObject.mdDateCompletionScheduledFrom = "";
+        this.domain.dataObject.mdDateCompletionScheduledTo = "";
         this.domain.dataObject.mdContract = "";
         this.domain.dataObject.mdWOPriority = "";
         this.domain.dataObject.mdWOOffset = "";
@@ -202,7 +205,8 @@ class WorkInstructionQueryController extends WorkInstructionController {
         this.domain.dataObject.mdWOTemplateRev = "";
         this.domain.dataObject.mdRoutingType = "";
 
-        this.domain.dataObject.mdDateReleased = null;
+        this.domain.dataObject.mdDateReleasedFrom = null;
+        this.domain.dataObject.mdDateReleasedTo = null;
         this.domain.dataObject.mdSerialNumber = "";
         this.domain.dataObject.mdCurrentSNAssignment = undefined;
         this.domain.dataObject.routingReleased = undefined;
@@ -239,12 +243,16 @@ class WorkInstructionQueryController extends WorkInstructionController {
             "partNumber": this.domain.dataObject.mdPartNumber ? this.domain.dataObject.mdPartNumber : null,
             "partRevision": this.domain.dataObject.mdPartRevision ? this.domain.dataObject.mdPartRevision : null,
             "snPattern": this.domain.dataObject.mdSNPatternFormat ? this.domain.dataObject.mdSNPatternFormat : null,
-            "adddate": this.domain.dataObject.mdDateAddedToSystem ? this.domain.dataObject.mdDateAddedToSystem : null,
+            "adddateFrom": this.domain.dataObject.mdDateAddedToSystemFrom ? this.dateToFrmtDate(this.domain.dataObject.mdDateAddedToSystemFrom) : null,
+            "adddateTo": this.domain.dataObject.mdDateAddedToSystemTo ? this.dateToFrmtDate(this.domain.dataObject.mdDateAddedToSystemTo) : null,
             "subjobNum": this.domain.dataObject.mdSubJobNumber ? this.domain.dataObject.mdSubJobNumber : null,
             "customerId": this.domain.dataObject.mdCustomerNumber ? this.domain.dataObject.mdCustomerNumber : null,
             "orderQty": this.domain.dataObject.mdOrderQty ? this.domain.dataObject.mdOrderQty : null,
             // date released
-            "schCompleteDate": this.domain.dataObject.mdDateCompletionScheduled ? this.domain.dataObject.mdDateCompletionScheduled : null,
+            "dateReleasedFrom": this.domain.dataObject.mdDateReleasedFrom ? this.dateToFrmtDate(this.domain.dataObject.mdDateReleasedFrom) : null,
+            "dateReleasedTo": this.domain.dataObject.mdDateReleasedTo ? this.dateToFrmtDate(this.domain.dataObject.mdDateReleasedTo) : null,
+            "schCompleteDateFrom": this.domain.dataObject.mdDateCompletionScheduledFrom ? this.dateToFrmtDate(this.domain.dataObject.mdDateCompletionScheduledFrom) : null,
+            "schCompleteDateTo": this.domain.dataObject.mdDateCompletionScheduledTo ? this.dateToFrmtDate(this.domain.dataObject.mdDateCompletionScheduledTo) : null,
             "contract": this.domain.dataObject.mdContract ? this.domain.dataObject.mdContract : null,
             "woPriority": this.domain.dataObject.mdWOPriority ? this.domain.dataObject.mdWOPriority : null,
             "woOffset": this.domain.dataObject.mdWOOffset ? this.domain.dataObject.mdWOOffset : null,
@@ -258,8 +266,8 @@ class WorkInstructionQueryController extends WorkInstructionController {
             "workSupervisor": this.domain.dataObject.mdWorkSupervisor ? this.domain.dataObject.mdWorkSupervisor : null,
             "fracasIdentifier": this.domain.dataObject.mdFracasIdentifier ? this.domain.dataObject.mdFracasIdentifier : null,
             "warehouse": this.domain.dataObject.mdWareHouse ? this.domain.dataObject.mdWareHouse : null,
-            //Serial Number
-            //Current SN Assigment only
+            "serialNmber": this.domain.dataObject.mdSerialNumber ? this.domain.dataObject.mdSerialNumber : null,
+            "mdCurrentSNAssignment": this.domain.dataObject.mdCurrentSNAssignment == true ? 'T' : (this.domain.dataObject.mdCurrentSNAssignment == false ? 'F' : this.domain.dataObject.mdCurrentSNAssignment),
             "partStdCost": this.domain.dataObject.mdPartStandardCost ? this.domain.dataObject.mdPartStandardCost : null,
             "actualCost": this.domain.dataObject.mdActualCost ? this.domain.dataObject.mdActualCost : null,
             "totalIncurredCost": this.domain.dataObject.mdTotalIncurCost ? this.domain.dataObject.mdTotalIncurCost : null,
@@ -267,8 +275,8 @@ class WorkInstructionQueryController extends WorkInstructionController {
             "templateRouteRevUsed": this.domain.dataObject.mdRoutingTemplateRev ? this.domain.dataObject.mdRoutingTemplateRev : null,
             "templateRouteNumberUsed": this.domain.dataObject.mdRoutingNum ? this.domain.dataObject.mdRoutingNum : null,
             "mrpRouteRev": this.domain.dataObject.mdMRPRev ? this.domain.dataObject.mdMRPRev : null,
-            "routeReleased": this.domain.dataObject.routingReleased ? this.domain.dataObject.routingReleased : null,
-            "routingFromHost": this.domain.dataObject.fromHost ? this.domain.dataObject.fromHost : null,
+            "routeReleased": this.domain.dataObject.routingReleased == true ? 'T' : (this.domain.dataObject.routingReleased == false ? 'F' : this.domain.dataObject.routingReleased),
+            "routingFromHost": this.domain.dataObject.fromHost == true ? 'T' : (this.domain.dataObject.fromHost == false ? 'F' : this.domain.dataObject.fromHost),
             "woRoutingTemplate": this.domain.dataObject.mdWOTemplateUsed ? this.domain.dataObject.mdWOTemplateUsed : null,
             "woRoutingTemplateRev": this.domain.dataObject.mdWOTemplateRev ? this.domain.dataObject.mdWOTemplateRev : null,
             "routeType": this.domain.dataObject.mdRoutingType ? this.domain.dataObject.mdRoutingType : null,

@@ -1,4 +1,4 @@
-// LINT_TAG 8938C0D7499FD228CE6C07BF12999E240D197EFB0948F7C184AD161A4FF2CAFD
+// LINT_TAG 277694EE1FB11F2FE93B7965E7CC89493E413DD08C8C8B751DCD34C73235E1A8
 'use strict';
 import $log from 'hlog';
 import TraceableConfigurationController from '../traceableConfiguration.controller';
@@ -29,11 +29,11 @@ class TcManageIndentureController extends TraceableConfigurationController {
 
         this.treeListOptions = this.getTreeListGridConfig();
          this.nodeView = new NodeViewController();
+         this.showNc = "show";
         if(this.tcIndenturedNodeList){
-            this.removeNcNode(this.tcIndenturedNodeList);
+            this.ncNodeView(this.showNc);
         }
-        this.showNc = "hide";
-
+        
         $scope.$on( 'tip:logout', () => {
             $log.info( "tcManageIndenture tip:logout" );
             self.removeOrAddListeners( false );
@@ -53,25 +53,37 @@ class TcManageIndentureController extends TraceableConfigurationController {
         if(value == "show"){
             
             this.nodeView.nodeViewConfig(this.tcIndenturedNodeList, this.state, true);
-            $(".hasNc").css("background-color", "#ff3333");
+            //$(".hasNc").css("background-color", "#ff3333");
+            $(".isNcButOpen").css("background-color", "#ff3333");
+            $(".isNcButClosed").css("background-color", "#33ff33");
             $(".isNc").addClass("ncOrgchart");
         }else{
             if(this.tcIndenturedNodeList){
                 this.removeNcNode(this.tcIndenturedNodeList);
             }
-            $(".hasNc").css("background-color", "steelblue");
+            //$(".hasNc").css("background-color", "steelblue");
 
         }
     }
 
     removeNcNode(listData){
-        let tcIndenturedNodeListWithoutNc = [];
-        tcIndenturedNodeListWithoutNc = angular.copy(listData);
-        var filtered = tcIndenturedNodeListWithoutNc.children.filter(function(value, index, arr){
-            return value.ncnumber == null;
-        });
-        tcIndenturedNodeListWithoutNc.children = angular.copy(filtered);
-        this.nodeView.nodeViewConfig(tcIndenturedNodeListWithoutNc, this.state, true);
+        let temp = angular.copy(listData);
+        let tcIndenturedNodeListWithoutNc = this.removeNcFromChild(temp);
+        this.nodeView.nodeViewConfig(temp, this.state, true);
+    }
+
+    removeNcFromChild(nodes) {
+        if(nodes.children) {
+            var filtered = nodes.children.filter(function(value, index, arr){
+                return value.ncnumber == null;
+            });
+            nodes.children = filtered;
+            if(nodes.children) {
+                for(let i=0; i< nodes.children.length; i++) {
+                    this.removeNcFromChild(nodes.children[i]);
+                }
+            }
+        } 
     }
 
     getTreeListGridConfig(){

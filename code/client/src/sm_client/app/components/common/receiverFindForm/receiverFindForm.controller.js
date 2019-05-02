@@ -168,11 +168,13 @@ class ReceiverFindFormController {
             {
                 "alignment": 'center',
                 "dataField": 'dateRec',
+                "dataType": 'date',
                 "caption":   lang.DATE_RECEIVED,
             },
             {
                 "alignment": 'center',
                 "dataField": 'dateInsp',
+                "dataType": 'date',
                 "caption":   lang.ROUTING_DATE_INSPECTION_STARTED,
             },
             {
@@ -189,6 +191,7 @@ class ReceiverFindFormController {
             {
                 "alignment": 'center',
                 "dataField": 'dueDate',
+                "dataType": 'date',
                 "caption":   lang.DATE_DUE,
             },
             {
@@ -199,6 +202,7 @@ class ReceiverFindFormController {
             {
                 "alignment": 'center',
                 "dataField": 'dateCompleted',
+                "dataType": 'date',
                 "caption":   lang.DATE_INSPECTION_COMPLETED,
             },
             {
@@ -209,6 +213,7 @@ class ReceiverFindFormController {
             {
                 "alignment": 'center',
                 "dataField": 'dateModified',
+                "dataType": 'date',
                 "caption":   lang.DATE_MODIFIED,
             },
             {

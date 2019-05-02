@@ -1,4 +1,4 @@
-// LINT_TAG E86461E0ABA6BD4E514A25538A735809C9BA4C9811C52E939A68FA500074F11C
+// LINT_TAG 13772D4B9B2443F93E50586E0A2C555F16387E2AA7C0814DB4D20BEB28C1EE72
 'use strict';
 import $log from 'hlog';
 import gtEscalationController from '../gtEscalation.controller';
@@ -47,7 +47,7 @@ class gtEscalationResultController extends gtEscalationController {
             let params={
                 // toolNum:this.domain.selectedEscalation.toolNum,
                  toolNum:"",
-                businessUnit:"ORA"
+                businessUnit: this.userData.businessUnit
             };
             this.dataService.getGtEscalationResultList2(params)
             .then(data => {
@@ -166,7 +166,7 @@ class gtEscalationResultController extends gtEscalationController {
         // this.domain.selectedEscalation.nextEscDate =  this.dateToFrmtDate(this.nextEscDate);
             let params = {
 
-                businessUnit: "ORA",
+                businessUnit: this.userData.businessUnit,
 certificateNum: this.record.certificateNum,
 commRefNum: this.record.commRefNum,
 completeDate: this.record.completeDate,
@@ -201,7 +201,7 @@ whoModified: this.record.whoModified,
                 
             // toolNum : "YOURS",
             // pmType : "LOVING",
-            // businessUnit : "ORA",
+            // businessUnit : this.userData.businessUnit,
             // commRefNum : null,
             // maintainedIntOrExt : null,
             // lastPmDate : null,
@@ -368,9 +368,10 @@ whoModified: this.record.whoModified,
             {
                 "alignment":    'center',
                 "dataField":    'nextEscDate',
-                "dataType":     'escPmDate',
+                //"dataType":     'escPmDate',
                 "caption":      lang.DATE_NEXT_PM_ESCALATION_DUE,
-                "cssClass":     'readonly'
+                "cssClass":     'readonly',
+                "dataType" : 'date'
             },
             {
                 "alignment":    'center',

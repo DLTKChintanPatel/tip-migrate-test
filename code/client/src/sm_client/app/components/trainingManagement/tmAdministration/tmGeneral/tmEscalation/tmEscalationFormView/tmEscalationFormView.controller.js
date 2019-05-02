@@ -30,7 +30,7 @@ class TmEscalationFormViewController extends TmEscalationController {
     }
 
     saveData(){
-        this.record.nextEscDate = this.record.nextEscDateObject;
+        this.record.nextEscDate = this.dateToFrmtDate(this.record.nextEscDateObject);
         let params = {
             escalation: {
                 ...this.record
@@ -44,6 +44,8 @@ class TmEscalationFormViewController extends TmEscalationController {
                 this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
                 this.record.nextEscDateValue = this.dateToFrmtDateDetailed(this.record.nextEscDate);
+                this.record.nextEscDateObject = this.frmtDateToDate(this.record.nextEscDate);
+
                 this.domain.currentSelectedRecord = this.record;
                 let index = this.domain.originalGridData.findIndex(item => item.chsn == this.domain.currentSelectedRecord.chsn);
                 if(index != -1) {

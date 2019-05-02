@@ -1,24 +1,25 @@
-// LINT_TAG CF95C81273C03EB30EA7FA4F4AF3E222B4C12AE3A2C3F87AE99B370EFD875E7
+// LINT_TAG 6D1B8F3D1D26961D114DB17A664BCC034BAC4E016C246ECD9178100391136849
 'use strict';
-import $log from 'hlog';
 import BusinessUnitSetupController from '../../businessUnitSetup.controller';
-import GridController from '../../../../grid/grid.controller';
-import { getGridInstance, initGridStateStoring, getToolBarConfig } from '../../../../grid/grid.controller';
+import { openSecurityGroupFindForm } from '../../../../common/securityGroupFindForm/securityGroupFindForm.controller';
 
 class businessUnitGeneralInterfaceController extends BusinessUnitSetupController {
     constructor(dataService, businessUnitSetupDomain, businessUnitGeneralInterfaceService, $state, $stateParams, $q, $scope, $timeout) {
         super('businessUnitGeneralInterface', dataService, businessUnitSetupDomain, businessUnitGeneralInterfaceService, $state, $stateParams, $q, $scope, $timeout);
-        this.transactionType = ["", "Internal", "Supplier"];
-        this.interfaceDBType = ["", "Oracle", "MSSQL"];
+        this.interfaceDBType = ["Oracle", "MSSQL"];
         this.queryData = {};
         this.userData = this.dataService.getUser().getUserData();
         this.interfaceProfiles = [];
+        this.srCategoryList = [];
+        this.ipTypeCodeList = [];
         this.activate();
     }
 
     activate() {
         this.getInterfaceProfile();
         this.getMrpTypes();
+        this.getSrCategoryList();
+        this.getIpTypeCodeList();
     }
 
     getInterfaceProfile() {
@@ -29,7 +30,7 @@ class businessUnitGeneralInterfaceController extends BusinessUnitSetupController
         this.dataService.getInterFaceProfile(params).then(data => {
             if (data.data.message) {
                 this.warningMessage = data.data.message;
-                angular.element("#menuItemBuWarningModal").modal("show")
+                angular.element("#interfaceProfileWarningModal").modal("show")
             }
             else {
                 this.interfaceProfiles = data.data.interfaceProfileToBuDTO;
@@ -58,38 +59,38 @@ class businessUnitGeneralInterfaceController extends BusinessUnitSetupController
             }
             else {
                 this.mrpVersions = data.data.mrpVersions;
-                // angular.element("#menuItemBuWarningYesNoModal").modal("hide");
-                // angular.element("#menuItemBuWarningYesNoModal").modal("show");
+                // angular.element("#interfaceProfileModal").modal("hide");
+                // angular.element("#interfaceProfileModal").modal("show");
             }
         })
     }
 
     addInterfaceProfile() {
         this.queryData = {};
-        angular.element("#menuItemBuWarningYesNoModal").modal("show");
+        angular.element("#interfaceProfileModal").modal("show");
     }
 
     softWarningMessageClickYes() {
         let params = angular.copy(this.queryData);
         if (params.profileName) {
             params.deleteProfile = false;
-            params.dbConnUrl = 'string';
+            //params.dbConnUrl = 'string';
             params.revisedBy = this.userData.loginId;
             params.dateRevised = new Date();
             params.businessUnit = this.userData.businessUnit;
             this.dataService.saveInterFaceProfile(params).then(data => {
                 if (data.data.message) {
                     this.warningMessage = data.data.message;
-                    angular.element("#menuItemBuWarningModal").modal("show");
+                    angular.element("#interfaceProfileWarningModal").modal("show");
                 }
                 else {
-                    angular.element("#menuItemBuWarningYesNoModal").modal("hide");
+                    angular.element("#interfaceProfileModal").modal("hide");
                     this.getInterfaceProfile();
                 }
             })
         } else {
             this.warningMessage = this.vari[0].PROFILE_NAME;
-            angular.element("#menuItemBuWarningModal").modal("show");
+            angular.element("#interfaceProfileWarningModal").modal("show");
         }
     }
 
@@ -102,10 +103,10 @@ class businessUnitGeneralInterfaceController extends BusinessUnitSetupController
         this.dataService.deleteInterFaceProfile(params).then(data => {
             if (data.data.message) {
                 this.warningMessage = data.data.message;
-                angular.element("#menuItemBuWarningModal").modal("show")
+                angular.element("#interfaceProfileWarningModal").modal("show")
             }
             else {
-                angular.element("#menuItemBuWarningYesNoModal").modal("hide");
+                angular.element("#interfaceProfileModal").modal("hide");
                 this.getInterfaceProfile();
             }
         })
@@ -113,30 +114,83 @@ class businessUnitGeneralInterfaceController extends BusinessUnitSetupController
 
     editProfile(query) {
         this.queryData = query;
-        angular.element("#menuItemBuWarningYesNoModal").modal("show");
+        this.geMrpVersions();
+        angular.element("#interfaceProfileModal").modal("show");
     }
 
     testConnection() {
+        // const params = {
+        //     "dbConnUrl": "jdbc:oracle:thin:@ora12c:1521:ORA12C",
+        //     "schemaName": "dev_710",
+        //     "schemaPassword": "dev_710"
+        // };
+
         const params = {
-            "dbConnUrl": "jdbc:oracle:thin:@ora12c:1521:ORA12C",
-            "schemaName": "dev_710",
-            "schemaPassword": "dev_710"
+            "dbConnUrl": this.queryData.dbConnUrl,
+            "schemaName": this.queryData.schemaName,
+            "schemaPassword": this.queryData.schemaPassword
         };
 
         this.dataService.testDbConnection(params).then(data => {
             if (data.data.message) {
                 this.warningMessage = data.data.message;
-                angular.element("#menuItemBuWarningModal").modal("show")
-            } else {
-                angular.element("#menuItemBuWarningYesNoModal").modal("hide");
+                angular.element("#interfaceProfileWarningModal").modal("show");
+            } 
+            else {
+                angular.element("#interfaceProfileModal").modal("hide");
                 this.getInterfaceProfile();
             }
-        })
+            
+        });
+    }
+
+    openSecurityGroupFindForm() {
+        angular.element('#securityGroupQuery').modal('show');
+        openSecurityGroupFindForm(this);
+    }
+
+    securityGroupFindFormGridClickOK(selectedRows) {
+        if(selectedRows != null && selectedRows[0] != null) {
+            this.domain.currentBuRecord.securityGroupDefault = selectedRows[0].securityGroup;
+        }
+        angular.element('#securityGroupQuery').modal('hide');
+    }
+
+    getSrCategoryList() {
+        let params = {
+            "loginId": this.userData.loginId,
+            "businessUnit": this.userData.businessUnit
+        }
+        this.dataService.getSupplierList(params).then(data => {
+            if (data.data.srCategoryList) {
+                this.srCategoryResults = [];
+                this.srCategoryResults = data.data.srCategoryList;
+                for(var i=0; i < this.srCategoryResults.length; i++){
+                    this.srCategoryList.push(this.srCategoryResults[i].srCategory);
+                }
+            } else {
+                this.srCategoryList = [];
+            }    
+        });
+    }
+
+    getIpTypeCodeList() {
+        this.dataService.getIPTypeList().then(data => {
+            if (data.data.types) {
+                this.ipTypeCodeResults = [];
+                this.ipTypeCodeResults = data.data.types;
+                for(var i=0; i < this.ipTypeCodeResults.length; i++){
+                    this.ipTypeCodeList.push(this.ipTypeCodeResults[i].typeCode);
+                }
+            } else {
+                this.ipTypeCodeList = [];
+            }    
+        });
     }
 
     redirectTo(to, query) {
         let params = query;
-        this.$state.go('app.configurationinterface.log', {'listData': params, 'agentData': null});
+        this.$state.go('app.configurationinterface.agentlog', {'listData': params, 'agentData': null});
     }
 
 }

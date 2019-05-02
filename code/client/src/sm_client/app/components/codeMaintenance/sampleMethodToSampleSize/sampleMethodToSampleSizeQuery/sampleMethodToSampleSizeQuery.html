@@ -1,0 +1,56 @@
+<div role="tabpanel" class="tab-pane active" id="tab_identification">
+    <div class="white-bk">
+        <div class="col-md-12">
+            <div class="row">
+                <div class="col-sm-9 col-xs-6"></div>
+                <div class="col-sm-3 col-xs-6">
+                    <div class="row">
+                        <button class="btn btn-primary" type="button" ng-click="vm.queryClear()" ng-attr-title="{{vm.vari[0].CLEAR}}">{{vm.vari[0].CLEAR}}</button>
+                        <button class="btn btn-primary" type="button" ng-click="vm.queryOk()" ng-attr-title="{{vm.vari[0].OK}}">{{vm.vari[0].OK}}</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-sm-7">
+                <div class="row">
+                    <div class="col-sm-6 form-group has-feedback">
+                        <label>{{vm.vari[0].SAMPLE_METHOD}}</label>
+                        <input type="text" class="form-control  has-feedback" ng-model="vm.domain.query.planCode" capitalize="true">
+                    </div>
+                    <div class="col-sm-6 form-group has-feedback">
+                        <label>{{vm.vari[0].DESCRIPTION}}</label>
+                        <input type="text" class="form-control  has-feedback" ng-model="vm.domain.query.planName">
+                    </div>
+                    <div class="col-sm-6 form-group has-feedback">
+                        <div id="appliesToRi" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.domain.query.appliesToRi"></div><label>
+                            {{vm.vari[0].APPLIES_TO_RI}}</label>
+                    </div>
+                    <div class="col-sm-6 form-group has-feedback">
+                        <div id="appliesToIp" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.domain.query.appliesToIp"></div><label>
+                            {{vm.vari[0].APPLIES_TO_IP}}</label>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<tipskilllevelfindform lang='vm.vari[0]' pagescope='vm'></tipskilllevelfindform>
+<tiptooltypefindform lang="vm.vari[0]" pagescope="vm"></tiptooltypefindform>
+<!-- General warning model -->
+<div class="modal" id="sampleMethodToSampleSizeQueryWarningMess" tabindex="-1" role="dialog" data-backdrop="static"
+    aria-labelledby="myModalLabel">
+    <div class="modal-dialog" role="document" style="margin-top: 160px;">
+        <div class="modal-content">
+            <div class="modal-body" style="white-space:pre-line;">
+                {{vm.sampleMethodToSampleSizeQueryWarningMessage}}
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-primary" data-dismiss="modal" ng-attr-title="{{vm.vari[0].OK}}">
+                    <div class="fixed-length" style="width: 30px;" ng-click="vm.clickWarningOk()">{{vm.vari[0].OK }}</div>
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+

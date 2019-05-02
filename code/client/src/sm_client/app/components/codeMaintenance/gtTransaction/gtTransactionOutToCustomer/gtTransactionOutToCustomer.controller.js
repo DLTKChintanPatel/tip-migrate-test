@@ -1,4 +1,4 @@
-// LINT_TAG 6938F2745A97E6EE2FB258DCE2FFFB4C1E16480BE0CB320F0AD9BDD0D55306B4
+// LINT_TAG 7514CA114CEB5F395C8D4DFADA003532A1E328356BB55E295A42425D755B896C
 'use strict';
 import $log from 'hlog';
 import gtTransactionController from '../gttransaction.controller'
@@ -33,7 +33,7 @@ class gtTransactionOutToCustomerController extends gtTransactionController {
             let params={
                 toolNum:this.domain.currentSelectedRecord.toolNum,
                 //businessUnit:this.userData.businessUnit
-                businessUnit:"ORA"
+                businessUnit: this.userData.businessUnit
             };
             this.getgtTransCustomerData(params)
             .then(data=>{
@@ -147,6 +147,7 @@ class gtTransactionOutToCustomerController extends gtTransactionController {
             {
                 alignment: 'center',
                 dataField: 'category',
+                dataType: 'date',
                 caption: lang.DATE_REVISED
             },
             {
@@ -177,6 +178,7 @@ class gtTransactionOutToCustomerController extends gtTransactionController {
             {
                 alignment: 'center',
                 dataField: 'lastActivityDate',
+                dataType: 'date',
                 caption: lang.DATE_LAST_ACTIVE
             },
             {
@@ -212,6 +214,7 @@ class gtTransactionOutToCustomerController extends gtTransactionController {
             {
                 alignment: 'center',
                 dataField: 'category',
+                dataType: 'date',
                 caption: lang.DATE_LAST_CALIBRATION
             },
             {

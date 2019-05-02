@@ -1,4 +1,4 @@
-// LINT_TAG 366C80DF3DBBE978201A99268A16F3C0BED4EA406EE41C5E88F2BA813BBA007E
+// LINT_TAG 2BA6CC8471A5BF5888BF60BA56F3CA38107590F9967976E05962A48410B275E1
 'use strict';
 import $log from 'hlog';
 import ComponentController from './components/components.controller';
@@ -51,7 +51,7 @@ class AppController extends ComponentController {
                 } case 'DM': {
                     self.dmTreeGridList = self.favorite.dmMenu;
                     break;
-                } 
+                }
                 // case 'GT': {
                 //     self.dmTreeGridList = self.favorite.gtMenu;
                 //     break;
@@ -231,15 +231,7 @@ class AppController extends ComponentController {
         $scope.$on('BUSINESS_UNIT_CHANGED', function (event, arg) {
             self.userData = self.dataService.getUser().getUserData();
         });
-        // TODO - Enable this code
-        // this.fetchAllDashboardQueries();
-
-        // this.waitForUserData = () =>{
-        //     if((!this.userData.menuAccessMap.PSfrmNcProcess65 && this.userData.restrictSupplier) ||  (!this.userData.menuAccessMap.NCfrmNcProcess65 && (this.userData.isWebAdmin || !this.userData.restrictSupplier))){
-
-        //     }
-        // }
-        // this.isSFS = false;
+        
         Layout.init();
         this.dropdownSettings = {
             "scrollableHeight": '300px',
@@ -388,7 +380,7 @@ class AppController extends ComponentController {
                     document.getElementById("submitBU").disabled = true;
                     this.openItemsArray = [];
                     this.$state.go("app.dashboard");
-                    
+
                 }
             });
             $('#txtWorkOrderHeader,#txtPartNumberHeader,#txtOrderQtyHeader,#txtOperationHeader,#txtStepHeader,#txtSubStepHeader,#txtworkOrder').val("");
@@ -407,7 +399,7 @@ class AppController extends ComponentController {
                     }
                 },
                 "columnAutoWidth": false,
-                "height": 200,
+                "height": 450,
                 "headerFilter": { "visible": false },
                 "wordWrapEnabled": false,
                 "onRowClick": (info) => {
@@ -1053,6 +1045,8 @@ class AppController extends ComponentController {
         this.setToSelectedFavoriteMenu(this.favorite.dmMenu);
         // this.setToSelectedFavoriteMenu(this.favorite.gtMenu);
         this.setToSelectedFavoriteMenu(this.favorite.ipMenu);
+        this.setToSelectedFavoriteMenu(this.favorite.riMenu);
+        this.setToSelectedFavoriteMenu(this.favorite.mdMenu);
         this.setToSelectedFavoriteMenu(this.favorite.ncMenu);
         this.setToSelectedFavoriteMenu(this.favorite.smMenu);
         this.setToSelectedFavoriteMenu(this.favorite.snMenu);
@@ -1179,6 +1173,8 @@ class AppController extends ComponentController {
                 this.setSelectedFavoriteMenu(ldata.dmMenu, this.favorite.dmMenu);
                 // this.setSelectedFavoriteMenu(ldata.gtMenu, this.favorite.gtMenu);
                 this.setSelectedFavoriteMenu(ldata.ipMenu, this.favorite.ipMenu);
+                this.setSelectedFavoriteMenu(ldata.riMenu, this.favorite.riMenu);
+                this.setSelectedFavoriteMenu(ldata.mdMenu, this.favorite.mdMenu);
                 this.setSelectedFavoriteMenu(ldata.ncMenu, this.favorite.ncMenu);
                 this.setSelectedFavoriteMenu(ldata.smMenu, this.favorite.smMenu);
                 this.setSelectedFavoriteMenu(ldata.snMenu, this.favorite.snMenu);
@@ -1518,7 +1514,7 @@ class AppController extends ComponentController {
                         }
                     }
                 }
-            } 
+            }
         }
         return acFavs;
     }
@@ -1606,14 +1602,17 @@ class AppController extends ComponentController {
                 break;
             }
             case 'GT': {
-                this.megaMenuItem = {
+                this.e = {
                     "megaMenu": {
                         "heading": this.vari[0].GAGE_AND_TOOL_MANAGEMENT,
                         "menuItem" : []
                     }
-                }
+                };
                 this.isGtMenu = true;
                 this.getStockRoomLocation();
+
+                this.megaMenuItem = {};
+
                 if(this.selectedStockRoom) {
                     this.megaMenuItem = this.getGageTool(this.vari[0]);
                 }
@@ -1717,6 +1716,12 @@ class AppController extends ComponentController {
                                         "name": lang.WORK_INSTRUCTION,
                                         "url": "app.workinstruction.workinstructionquery",
                                         "accessType": this.userData.menuAccessMap.SFEfrmSfeWorkInstructions822 ? this.userData.menuAccessMap.SFEfrmSfeWorkInstructions822.accessType : "N"
+                                    },
+                                    {
+                                        "isVisible": this.userCanViewPage('SNfrmSnConfiguration20'),
+                                        "name": lang.MASS_DATA_ENTRY,
+                                        "url": "app.traceconfigmassdataentry",
+                                        "accessType": this.userData.menuAccessMap.SNfrmSnConfiguration20 ? this.userData.menuAccessMap.SNfrmSnConfiguration20.accessType : "N",
                                     }
                                 ]
                             }
@@ -1827,7 +1832,7 @@ class AppController extends ComponentController {
                                 "name": lang.IP_GLOBAL_SETUP_PARAMS,
                                 "url": "app.ipglobalparams.ipglobalparamshistory",
                                 "accessType": this.userData.menuAccessMap.IPfrmIpSetup478 ? this.userData.menuAccessMap.IPfrmIpSetup478.accessType : "N"
-                            }, 
+                            },
                             {
                                 "isVisible": this.userCanViewPage('IPfrmIpType478') && this.userData.businessUnitObj.buIsMasterBu =='F',
                                 "name": lang.IP_TYPE_PARAMS,
@@ -1889,6 +1894,12 @@ class AppController extends ComponentController {
                                         "name": lang.INTERNAL_CUST_SERIAL_NUM_REL,
                                         "url": "app.internalcustserialnumrel.internalcustserialnumrelquery",
                                         "accessType": this.userData.menuAccessMap.SNfrmSNInternal5 ? this.userData.menuAccessMap.SNfrmSNInternal5.accessType : "N"
+                                    },
+                                    {
+                                        "isVisible": this.userCanViewPage('SNfrmSnConfiguration20'),
+                                        "name": lang.MASS_DATA_ENTRY,
+                                        "url": "app.traceconfigmassdataentry",
+                                        "accessType": this.userData.menuAccessMap.SNfrmSnConfiguration20 ? this.userData.menuAccessMap.SNfrmSnConfiguration20.accessType : "N",
                                     }
                                 ]
                             }
@@ -1915,6 +1926,12 @@ class AppController extends ComponentController {
                             {
                                 "name": lang.GENERAL,
                                 "li": [
+                                    {
+                                        "isVisible": this.userCanViewPage('SNfrmGSerialAssign214'),
+                                        "name": lang.SERIAL_NUMBER_ASSIGNMENTS, 
+                                        "url": "app.serialnumassignments.serialnumassignmentsquery",
+                                        "accessType": this.userData.menuAccessMap.SNfrmGSerialAssign214 ? this.userData.menuAccessMap.SNfrmGSerialAssign214.accessType : "N"
+                                    },
                                     {
                                         "isVisible": this.userCanViewPage('SNfrmSnItemStatus214'),
                                         "name": lang.TRACEABLE_ELEMENT_STATUS, 
@@ -1970,16 +1987,16 @@ class AppController extends ComponentController {
                             {
                                 "li": [
                                     {
-                                        "isVisible": this.userData.restrictSupplier?this.userCanViewPage('PSfrmRIInspect2') : this.userCanViewPage('RIfrmRIInspect2'),
+                                        "isVisible": this.userCanViewPage('RIfrmRIInspect2'),
                                         "name": lang.SOURCE_INSPECTION,
                                         "url": "app.sourceinspection.sourcelist",
-                                        "accessType": this.userData.restrictSupplier? (this.userData.menuAccessMap.PSfrmRIInspect2 ? this.userData.menuAccessMap.PSfrmRIInspect2.accessType : "N") : (this.userData.menuAccessMap.RIfrmRIInspect2 ? this.userData.menuAccessMap.RIfrmRIInspect2.accessType : "N")
+                                        "accessType": (this.userData.menuAccessMap.RIfrmRIInspect2 ? this.userData.menuAccessMap.RIfrmRIInspect2.accessType : "N")
                                     },
                                     {
-                                        "isVisible": this.userData.restrictSupplier? this.userCanViewPage('PSfrmRiPoLineItem3') : this.userCanViewPage('RIfrmRiPoLineItem2'),
+                                        "isVisible": this.userCanViewPage('RIfrmRiPoLineItem2'),
                                         "name":lang.PURCHASING_DETAIL,
                                         "url": "app.suppliermanagement.purchasingdetail.querybuild",
-                                        "accessType": this.userData.restrictSupplier? (this.userData.menuAccessMap.PSfrmRiPoLineItem3 ? this.userData.menuAccessMap.PSfrmRiPoLineItem3.accessType : "N") : (this.userData.menuAccessMap.RIfrmRiPoLineItem2 ? this.userData.menuAccessMap.RIfrmRiPoLineItem2.accessType : "N")
+                                        "accessType": (this.userData.menuAccessMap.RIfrmRiPoLineItem2 ? this.userData.menuAccessMap.RIfrmRiPoLineItem2.accessType : "N")
                                     }
                                 ]
                             }
@@ -2007,10 +2024,10 @@ class AppController extends ComponentController {
                                 "accessType": this.userData.menuAccessMap.RIfrmLocationField2 ? this.userData.menuAccessMap.RIfrmLocationField2.accessType : "N"
                             },
                             {
-                                "isVisible": this.userData.restrictSupplier? this.userCanViewPage('PSfrmRiPoLineItem3') : this.userCanViewPage('RIfrmRiPoLineItem2'),
+                                "isVisible": this.userCanViewPage('RIfrmRiPoLineItem2'),
                                 "name":lang.PURCHASING_DETAIL,
                                 "url": "app.suppliermanagement.purchasingdetail.querybuild",
-                                "accessType": this.userData.restrictSupplier? (this.userData.menuAccessMap.PSfrmRiPoLineItem3 ? this.userData.menuAccessMap.PSfrmRiPoLineItem3.accessType : "N") : (this.userData.menuAccessMap.RIfrmRiPoLineItem2 ? this.userData.menuAccessMap.RIfrmRiPoLineItem2.accessType : "N")
+                                "accessType": (this.userData.menuAccessMap.RIfrmRiPoLineItem2 ? this.userData.menuAccessMap.RIfrmRiPoLineItem2.accessType : "N")
                             }
                         ]
                     },
@@ -2043,7 +2060,7 @@ class AppController extends ComponentController {
                             }
                         ]
                     }
-                ]   
+                ]
                 }, {
                     "menuName": lang.ADMINISTRATION,
                     "ul": [{
@@ -2088,6 +2105,18 @@ class AppController extends ComponentController {
                                 "url": "app.inspectionleveltolotqty.inspectionlevellist",
                                 "accessType": this.userData.menuAccessMap.RIfrmGInspLevelToLot99 ? this.userData.menuAccessMap.RIfrmGInspLevelToLot99.accessType : "N"
                             },
+                            {
+                                "isVisible": this.userCanViewPage('NCfrmProjectToProgram199'),
+                                "name": lang.PROJECT_TO_PROGRAM_RELATION,
+                                "url": "app.projecttoprogramrelation.projecttoprogramrelationquery",
+                                "accessType": this.userData.menuAccessMap.NCfrmProjectToProgram199 ? this.userData.menuAccessMap.NCfrmProjectToProgram199.accessType : "N"
+                            },
+                            {
+                                "isVisible": this.userCanViewPage('RIfrmRISkipLotTmpl70'),
+                                "name": lang.SKIP_LOT,
+                                "url": "app.riskiplotgeneral.riskiplotgeneralquery",
+                                "accessType": this.userData.menuAccessMap.RIfrmRISkipLotTmpl70 ? this.userData.menuAccessMap.RIfrmRISkipLotTmpl70.accessType : "N"
+                            }
                         ]
                     },
                     {
@@ -2155,8 +2184,8 @@ class AppController extends ComponentController {
                                     "name": lang.INVENTORY_MASTER,
                                     "url": "app.inventorymaster.inventorymasterlist",
                                     "accessType": this.userData.menuAccessMap.TCMfrmInventoryMaster998 ? this.userData.menuAccessMap.TCMfrmInventoryMaster998.accessType : "N"
-                                },
-                                {
+                    },
+                    {
                                     "isVisible": this.userCanViewPage('TCMfrmViewTransactions998'),
                                     "name": lang.VIEW_TRANSACTIONS,
                                     "url": "app.viewtransactions.viewtransactionslist",
@@ -2208,14 +2237,14 @@ class AppController extends ComponentController {
                                     "name": lang.INVENTORY_STATUS,
                                     "url": "app.codemaintenance.inventorystatus.inventorystatuslist",
                                     "accessType":  this.userData.menuAccessMap.TCMfrmInventoryStatus1006?  this.userData.menuAccessMap.TCMfrmInventoryStatus1006.accessType : 'N'
-                                },
-				{
+                    },
+                    {
                                     "isVisible": this.userCanViewPage('TCMfrmAllocationStatus1006'),
                                     "name": lang.ALLOCATION_STATUS,
                                     "url": "app.codemaintenance.allocationstatus.allocationstatuslist",
                                     "accessType": this.getUserAccessTypeValue('TCMfrmAllocationStatus1006')
-				}   
-                            ]
+                    }
+                ]
                         }]
                     },
                     {
@@ -2228,7 +2257,7 @@ class AppController extends ComponentController {
                                 "accessType": this.getUserAccessTypeValue('TCMfrmIMSetup1010')
                             }]
                         }]
-                    }
+            }
                 ]
             }
         };
@@ -2253,7 +2282,7 @@ class AppController extends ComponentController {
                                 }
                             ]
                         }]
-                        
+
                     },
                     {
                         "menuName": lang.REPORTS
@@ -2402,7 +2431,7 @@ class AppController extends ComponentController {
                                     {
                                         "isVisible": this.userCanViewPage('DMfrmGKeyword649'),
                                         "name": lang.KEYWORD,
-                                        "url": "app.keyword.keywordquery", 
+                                        "url": "app.keyword.keywordquery",
                                         "accessType": this.userData.menuAccessMap.DMfrmGKeyword649 ? this.userData.menuAccessMap.DMfrmGKeyword649.accessType : "N"
                                     }
                                  ]
@@ -2480,7 +2509,7 @@ class AppController extends ComponentController {
                                 "li": [
                                     {
                                         "isVisible": this.userCanViewPage('SPCfrmSpcPastResults302') && this.userData.businessUnitObj.buIsMasterBu === 'F',
-                                        "name": "SPC Past Result",
+                                        "name": lang.SPC_PAST_RESULTS,
                                         "url": "app.statisticalprocesscontrol.spcpastresults.spcpastresultsquery",
                                         "accessType": this.userData.menuAccessMap.SPCfrmSpcPastResults302 ? (this.userData.businessUnitObj.buIsMasterBu === 'F' ? this.userData.menuAccessMap.SPCfrmSpcPastResults302.accessType : "N") : "N"
                                     }
@@ -2507,17 +2536,14 @@ class AppController extends ComponentController {
                                 "name": lang.MODULE_SETUP,
                                 "li": [
                                     {
-                                        "isVisible": this.userCanViewPage('SPCfrmSpcSetup481'),
+                                        "isVisible": this.userCanViewPage('SPCfrmSpcSetup481') && this.userData.businessUnitObj.buIsMasterBu === 'F',
                                         "name": lang.SPC_PARAMETERS,
                                         "url": "app.statisticalprocesscontrol.spcparameters.spcparametersrevisionhistory",
-                                        "accessType": this.userData.menuAccessMap.SPCfrmSpcSetup481 ? this.userData.menuAccessMap.SPCfrmSpcSetup481.accessType : "N"
+                                        "accessType": this.userData.menuAccessMap.SPCfrmSpcSetup481 ? (this.userData.businessUnitObj.buIsMasterBu === 'F' ? this.userData.menuAccessMap.SPCfrmSpcSetup481.accessType : "N") : "N"
                                     }
                                 ]
                             }
                         ]
-                    },
-                    {
-                        "menuName": lang.SET_UP
                     }
                 ]
             }
@@ -2805,10 +2831,10 @@ class AppController extends ComponentController {
                             {
                                 "li": [
                                     {
-                                        "isVisible": this.userData.restrictSupplier? this.userCanViewPage('PSfrmNcProcess65') : this.userCanViewPage('NCfrmNcProcess65'),
+                                        "isVisible": this.userCanViewPage('NCfrmNcProcess65'),
                                         "name": lang.NONCONFORMANCE,
                                         "url": "app.nonconformance.nclist",
-                                        "accessType": this.userData.restrictSupplier? (this.userData.menuAccessMap.PSfrmNcProcess65 ? this.userData.menuAccessMap.PSfrmNcProcess65.accessType : "N") : (this.userData.menuAccessMap.NCfrmNcProcess65 ? this.userData.menuAccessMap.NCfrmNcProcess65.accessType : "N")
+                                        "accessType": (this.userData.menuAccessMap.NCfrmNcProcess65 ? this.userData.menuAccessMap.NCfrmNcProcess65.accessType : "N")
                                     }
                                 ]
                             }
@@ -2948,10 +2974,10 @@ class AppController extends ComponentController {
                             {
                                 "li": [
                                     {
-                                        "isVisible": this.userData.restrictSupplier? this.userCanViewPage('PSfrmCaProcess1') : this.userCanViewPage('CAfrmCaProcess1'),
+                                        "isVisible": this.userCanViewPage('CAfrmCaProcess1'),
                                         "name": lang.CORRECTIVE_ACTION,
                                         "url": "app.correctiveaction.calist",
-                                        "accessType": this.userData.restrictSupplier? (this.userData.menuAccessMap.PSfrmCaProcess1 ? this.userData.menuAccessMap.PSfrmCaProcess1.accessType : "N") : (this.userData.menuAccessMap.CAfrmCaProcess1 ? this.userData.menuAccessMap.CAfrmCaProcess1.accessType : "N")
+                                        "accessType": (this.userData.menuAccessMap.CAfrmCaProcess1 ? this.userData.menuAccessMap.CAfrmCaProcess1.accessType : "N")
                                     }
                                 ]
                             }
@@ -2984,7 +3010,7 @@ class AppController extends ComponentController {
                             {
                                 "name": lang.CODE_MAINTENANCE,
                                 "li": [
-                                    {   
+                                    {
                                         "isVisible": this.userCanViewPage('CAfrmCaDiscrepCatCodes168'),
                                         "name": lang.CATEGORY,
                                         "url": "app.cacategory.cacategoryquery",
@@ -3057,9 +3083,6 @@ class AppController extends ComponentController {
                         ]
                             }
                         ]
-                    },
-                    {
-                        "menuName": lang.SET_UP
                     }
                 ]
             }
@@ -3091,12 +3114,12 @@ class AppController extends ComponentController {
                                         "url": "app.gtprocess.gtprocesslist",// app.gageandtool.gtprocess
                                         "accessType": this.userData.gtData.gtAccessMap.GTfrmGTCalibration231 ? this.userData.gtData.gtAccessMap.GTfrmGTCalibration231.accessType : "N"
                                     },
-                                    {
+                                    /*{
                                         "isVisible": this.userCanViewPageForGt('GTfrmGtMassInventoryUpdate233'),
                                         "name": lang.ASSET_INVENTORY,
                                         "url": "app.assetinventory.assetinventoryquery",// app.gageandtool.gtprocess
                                         "accessType": this.userData.gtData.gtAccessMap.GTfrmGtMassInventoryUpdate233 ? this.userData.gtData.gtAccessMap.GTfrmGtMassInventoryUpdate233.accessType : "N"
-                                    },
+                                    },*/
                                     {
                                         "isVisible": this.userCanViewPageForGt('GTfrmGtRepair233'),
                                         "name": lang.ASSET_REPAIR,
@@ -3105,8 +3128,8 @@ class AppController extends ComponentController {
                                     },
                                     {
                                         "isVisible": this.userCanViewPageForGt('GTfrmGtIssuedToUpdate233'),
-                                        "name": lang.ISSUE_TO_UPDATE,
-                                        "url": "app.codemaintenance.issuetoupdate",// app.gageandtool.gtprocess
+                                        "name": lang.ISSUED_TO_UPDATE,
+                                        "url": "app.issuedtoupdate",// app.gageandtool.gtprocess
                                         "accessType": this.userData.gtData.gtAccessMap.GTfrmGtIssuedToUpdate233 ? this.userData.gtData.gtAccessMap.GTfrmGtIssuedToUpdate233.accessType : "N"
                                     },
                                     {
@@ -3115,18 +3138,12 @@ class AppController extends ComponentController {
                                         "url": "app.recordtoolusage",// app.gageandtool.gtprocess
                                         "accessType": this.userData.gtData.gtAccessMap.GTfrmGtRecordToolUsage233 ? this.userData.gtData.gtAccessMap.GTfrmGtRecordToolUsage233.accessType : "N"
                                     },
-                                    {
+                                   /* {
                                         "isVisible": this.userCanViewPageForGt('GTfrmTransferOutEmp233'),
                                         "name": lang.TRANSACTION_OUT,
                                         "url": "app.gttransaction.gttransactiontransferout",// app.gageandtool.gtprocess app.gageandtool.gtprocess
                                         "accessType": this.userData.gtData.gtAccessMap.GTfrmTransferOutEmp233 ? this.userData.gtData.gtAccessMap.GTfrmTransferOutEmp233.accessType : "N"
                                     },
-                                    // {
-                                    //     "isVisible": true,
-                                    //     "name": lang.TRANSACTION_IN,
-                                    //     "url": "app.gtintransaction.gtintransactiontransferin",// app.gageandtool.gtprocess app.gageandtool.gtprocess
-                                    //     // "accessType": this.userData.gtData.gtAccessMap.GTfrmTransferOutEmp233 ? this.userData.gtData.gtAccessMap.GTfrmTransferOutEmp233.accessType : "N"
-                                    // },
                                     {
                                         "isVisible": this.userCanEditPageForGt('GTfrmCheckInCustomer233')
                                                 || this.userCanEditPageForGt('GTfrmCheckInEmp233')
@@ -3135,11 +3152,18 @@ class AppController extends ComponentController {
                                         "name": lang.TRANSACTION_IN,
                                         "url": "app.gtcheckintransaction",
                                     },
+                                    */
                                     {
                                         "isVisible": this.userCanViewPageForGt('GTfrmViewToolGTTransactions233'),
                                         "name": lang.ASSET_TRANSACTION,
                                         "url": "app.assettransaction.assettransactiongridview",// app.gageandtool.gtprocess app.gageandtool.gtprocess
                                         "accessType": this.userData.gtData.gtAccessMap.GTfrmViewToolGTTransactions233 ? this.userData.gtData.gtAccessMap.GTfrmViewToolGTTransactions233.accessType : "N"
+                                    },
+                                    {
+                                        "isVisible": this.userCanViewPageForGt('GTfrmGageRRAnalysis231'),
+                                        "name": lang.GAGE_R_R_ANALYSIS,
+                                        "url": "app.gagerr.gagerrquery",
+                                        "accessType": this.userData.gtData.gtAccessMap.GTfrmGageRRAnalysis231 ? this.userData.gtData.gtAccessMap.GTfrmGageRRAnalysis231.accessType : "N"
                                     }
                                 ]
                             }
@@ -3208,24 +3232,25 @@ class AppController extends ComponentController {
                                         "url": "app.programtonotificationrelation.programtonotificationrelationquery",
                                         "accessType": this.userData.gtData.gtAccessMap.GTfrmGtProgramToLogin476 ? this.userData.gtData.gtAccessMap.GTfrmGtProgramToLogin476.accessType : "N"
                                     },
-                                    {
-                                        "isVisible": this.userCanViewPageForGt('GTfrmGtEscalation476'),
-                                        "name": lang.ESCALATION,
-                                        "url": "app.gtescalation.gtescalationquery",
-                                        "accessType": this.userData.gtData.gtAccessMap.GTfrmGtEscalation476 ? this.userData.gtData.gtAccessMap.GTfrmGtEscalation476.accessType : "N"
-                                    },
+                                    // Backend code is not ready. -tab
+                                    // {
+                                    //     "isVisible": this.userCanViewPageForGt('GTfrmGtEscalation476'),
+                                    //     "name": lang.ESCALATION,
+                                    //     "url": "app.gtescalation.gtescalationquery",
+                                    //     "accessType": this.userData.gtData.gtAccessMap.GTfrmGtEscalation476 ? this.userData.gtData.gtAccessMap.GTfrmGtEscalation476.accessType : "N"
+                                    // },
                                 ]
                             },
 
                                     {
                                         "name": lang.SETUP,
                             "li": [
-                                            {
-                                                "isVisible": this.userCanViewPageForGt('GTfrmGtToolFamily475'),
-                                                "name": lang.GT_SETUP_ASSET_FAMILY,
-                                                "url": "app.programtonotificationrelation.programtonotificationrelationquery", //???
-                                                "accessType": this.userData.gtData.gtAccessMap.GTfrmGtToolFamily475 ? this.userData.gtData.gtAccessMap.GTfrmGtToolFamily475.accessType : "N"
-                                            },
+                                            // {
+                                            //     "isVisible": this.userCanViewPageForGt('GTfrmGtToolFamily475'),
+                                            //     "name": lang.GT_SETUP_ASSET_FAMILY,
+                                            //     "url": "app.programtonotificationrelation.programtonotificationrelationquery", //???
+                                            //     "accessType": this.userData.gtData.gtAccessMap.GTfrmGtToolFamily475 ? this.userData.gtData.gtAccessMap.GTfrmGtToolFamily475.accessType : "N"
+                                            // },
                                             {
                                                 "isVisible": this.userCanViewPageForGt('GTfrmGtType475'),
                                                 "name": lang.GT_TYPE,
@@ -3234,7 +3259,7 @@ class AppController extends ComponentController {
                                             }
                                         ]
                                     },
-                                
+
                                 {
                                         "name": lang.CODE_MAINTENANCE,
                                         "li": [
@@ -3246,82 +3271,82 @@ class AppController extends ComponentController {
                                             },
                                             {
                                     "isVisible": this.userCanViewPageForGt('GTfrmGtCategoryCodes262'),
-                                    "name": lang.ASSET_CATEGORY, 
+                                    "name": lang.ASSET_CATEGORY,
                                     "url": "app.codemaintenance.assetcategory.assetcategoryquery",
                                     "accessType": this.userData.gtData.gtAccessMap.GTfrmGtCategoryCodes262 ? this.userData.gtData.gtAccessMap.GTfrmGtCategoryCodes262.accessType : "N"
-                                } ,                                
+                                } ,
                                 {
                                     "isVisible": this.userCanViewPageForGt('GTfrmGtToolClass262'),
                                     "name": lang.ASSET_CLASSIFICATION,
                                     "url": "app.codemaintenance.assetclassification.assetclassificationquery",
                                     "accessType": this.userData.gtData.gtAccessMap.GTfrmGtToolClass262 ? this.userData.gtData.gtAccessMap.GTfrmGtToolClass262.accessType : "N"
-                                } ,                                
+                                } ,
                                 {
                                     "isVisible": this.userCanViewPageForGt('GTfrmGtToolCriticalityCode262'),
                                     "name": lang.ASSET_CRITICALITY_CODE,
                                     "url": "app.codemaintenance.assetcriticalitycode.assetcriticalitycodequery",
                                     "accessType": this.userData.gtData.gtAccessMap.GTfrmGtToolCriticalityCode262 ? this.userData.gtData.gtAccessMap.GTfrmGtToolCriticalityCode262.accessType : "N"
-                                } ,                                
+                                } ,
                                 {
                                     "isVisible": this.userCanViewPageForGt('GTfrmGtToolLimitationCode262'),
                                     "name": lang.ASSET_LIMITATION,
                                     "url": "app.codemaintenance.assetlimitation.assetlimitationquery",
                                     "accessType": this.userData.gtData.gtAccessMap.GTfrmGtToolLimitationCode262 ? this.userData.gtData.gtAccessMap.GTfrmGtToolLimitationCode262.accessType : "N"
-                                } ,                                
+                                } ,
                                 {
                                     "isVisible":this.userCanViewPageForGt('GTtsToolStatus262'),//???
                                     "name": lang.ASSET_STATUS,
                                     "url": "app.codemaintenance.assetstatus.assetstatusquery",//duplicate???
                                     "accessType": this.userData.gtData.gtAccessMap.GTtsToolStatus262 ? this.userData.gtData.gtAccessMap.GTtsToolStatus262.accessType : "N"
-                                } ,                                
+                                } ,
                                 {
                                     "isVisible": this.userCanViewPageForGt('GTfrmGtFedSupplyClass262'),
                                     "name": lang.FEDERAL_SUPPLY_CLASSIFICATION,
                                     "url": "app.codemaintenance.federalsupplyclassification.federalsupplyclassificationquery",
                                     "accessType": this.userData.gtData.gtAccessMap.GTfrmGtFedSupplyClass262 ? this.userData.gtData.gtAccessMap.GTfrmGtFedSupplyClass262.accessType : "N"
-                                } ,                                
+                                } ,
                                 {
                                     "isVisible": this.userCanViewPageForGt('GTfrmGtFedSupplyCode262'),
                                     "name": lang.FEDERAL_SUPPLY_CODE,
                                     "url": "app.codemaintenance.federalsupplycode.federalsupplycodequery",
                                     "accessType": this.userData.gtData.gtAccessMap.GTfrmGtFedSupplyCode262 ? this.userData.gtData.gtAccessMap.GTfrmGtFedSupplyCode262.accessType : "N"
-                                } ,                                
+                                } ,
                                 {
                                     "isVisible": this.userCanViewPageForGt('GTfrmIndustrialSecClassification262'),
                                     "name": lang.INDUSTRIAL_SECURITY_CLASSIFICATION,
                                     "url": "app.codemaintenance.industrialsecurityclassification.industrialsecurityclassificationquery",
                                     "accessType": this.userData.gtData.gtAccessMap.GTfrmIndustrialSecClassification262 ? this.userData.gtData.gtAccessMap.GTfrmIndustrialSecClassification262.accessType : "N"
-                                } ,                                
+                                } ,
                                 {
                                     "isVisible": this.userCanViewPageForGt('GTfrmGTIntervalType262'),
                                     "name": lang.INTERVAL_TYPE,
                                     "url": "app.codemaintenance.intervaltype.intervaltypequery",
                                     "accessType": this.userData.gtData.gtAccessMap.GTfrmGTIntervalType262 ? this.userData.gtData.gtAccessMap.GTfrmGTIntervalType262.accessType : "N"
-                                } ,                                
+                                } ,
                                 {
                                     "isVisible": this.userCanViewPageForGt('GTfrmGtCommCode262'),
                                     "name": lang.PROCEDURE_CODE,
                                                 "url": "app.codemaintenance.procedurecode.procedurecodequery",
                                     "accessType": this.userData.gtData.gtAccessMap.GTfrmGtCommCode262 ? this.userData.gtData.gtAccessMap.GTfrmGtCommCode262.accessType : "N"
-                                } ,                                
+                                } ,
                                 {
                                     "isVisible": this.userCanViewPageForGt('GTfrmGtRepairCodes262'),
                                     "name": lang.REPAIR,
                                     "url": "app.codemaintenance.repair.repairquery",
                                     "accessType": this.userData.gtData.gtAccessMap.GTfrmGtRepairCodes262 ? this.userData.gtData.gtAccessMap.GTfrmGtRepairCodes262.accessType : "N"
-                                } ,                                
+                                } ,
                                 {
                                     "isVisible": this.userCanViewPageForGt('GTfrmGtStockRooms262'),
                                     "name": lang.STOCK_ROOM,
                                     "url": "app.codemaintenance.stockroom.stockroomquery",
                                     "accessType": this.userData.gtData.gtAccessMap.GTfrmGtStockRooms262 ? this.userData.gtData.gtAccessMap.GTfrmGtStockRooms262.accessType : "N"
-                                } ,                                
+                                } ,
                                 {
                                     "isVisible": this.userCanViewPageForGt('GTfrmGtLocationCodes262'),
                                     "name": lang.STOCK_ROOM_LOCATION,
                                     "url": "app.codemaintenance.stockroomlocation.stockroomlocationquery",
                                     "accessType": this.userData.gtData.gtAccessMap.GTfrmGtLocationCodes262 ? this.userData.gtData.gtAccessMap.GTfrmGtLocationCodes262.accessType : "N"
-                                }                                
+                                }
                             ]
                         }]
                      }
@@ -3421,7 +3446,7 @@ class AppController extends ComponentController {
                                 "url": "app.massdocreassignment.massdocreassignmentquery",
                                 "isVisible": this.userCanViewPage('ACfrmMassDocReassign326'),
                                 "accessType": this.userData.menuAccessMap.ACfrmMassDocReassign326 ? this.userData.menuAccessMap.ACfrmMassDocReassign326.accessType : "N"
-                            }                            
+                            }
                             ]
                             },
                             {
@@ -3606,10 +3631,10 @@ class AppController extends ComponentController {
                                         "accessType": (this.userData.menuAccessMap.CHfrmChEscalation508 ? this.userData.menuAccessMap.CHfrmChEscalation508.accessType : "N")
                                     },
                                     {
-                                        "isVisible": this.userCanViewPage('CAfrmViewPersonOrApprGrp160'),
+                                        "isVisible": this.userCanViewPage('CHfrmViewPersonOrApprGrp508'),
                                         "name": lang.VIEW_PERSON_APPR_GRP,
                                         "url": "app.chpersonorapprovalgroup.chpersonorapprovalgroupquery",
-                                        "accessType": (this.userData.menuAccessMap.CAfrmViewPersonOrApprGrp160 ? this.userData.menuAccessMap.CAfrmViewPersonOrApprGrp160.accessType : "N")
+                                        "accessType": (this.userData.menuAccessMap.CHfrmViewPersonOrApprGrp508 ? this.userData.menuAccessMap.CHfrmViewPersonOrApprGrp508.accessType : "N")
                                     },
                                     {
                                         "isVisible": this.userCanViewPage('CHfrmChVoid508'),
@@ -3629,10 +3654,10 @@ class AppController extends ComponentController {
                                         "accessType": (this.userData.menuAccessMap.CHfrmChStandardLetter506 ? this.userData.menuAccessMap.CHfrmChStandardLetter506.accessType : "N")
                                     },
                                     {
-                                        "isVisible": this.userCanViewPage('CAfrmCaProcessReport416'),
+                                        "isVisible": this.userCanViewPage('CHfrmChProcessRptSetup506'),
                                         "name": lang.CH_PROCESS_REPORT_TYPE,
                                         "url": "app.chprocessreporttype.chprocessreporttypelist",
-                                        "accessType": this.userData.menuAccessMap.CAfrmCaProcessReport416 ? this.userData.menuAccessMap.CAfrmCaProcessReport416.accessType : "N"
+                                        "accessType": this.userData.menuAccessMap.CHfrmChProcessRptSetup506 ? this.userData.menuAccessMap.CHfrmChProcessRptSetup506.accessType : "N"
                                     },
                                     {
                                         "isVisible": this.userCanViewPage('CHfrmChType506'),
@@ -3667,7 +3692,13 @@ class AppController extends ComponentController {
                                         "isVisible": this.userCanViewPage('AMfrmAMAudit384'),
                                         "name": lang.AUDIT_MANAGEMENT,
                                         "url": "app.auditprocess.auditlist",
-                                        "accessType": this.userData.restrictSupplier? (this.userData.menuAccessMap.PSfrmAMAudit384 ? this.userData.menuAccessMap.PSfrmAMAudit384.accessType : "N") : (this.userData.menuAccessMap.AMfrmAMAudit384 ? this.userData.menuAccessMap.AMfrmAMAudit384.accessType : "N")
+                                        "accessType":  (this.userData.menuAccessMap.AMfrmAMAudit384 ? this.userData.menuAccessMap.AMfrmAMAudit384.accessType : "N")
+                                    }, 
+                                    {
+                                        "isVisible": this.userCanViewPage('AMfrmAmAuditMaint384'),
+                                        "name": lang.AUDIT_SCHEDULING,
+                                        "url": "app.auditscheduling.auditschedulinglist",
+                                        "accessType": (this.userData.menuAccessMap.AMfrmAmAuditMaint384 ? this.userData.menuAccessMap.AMfrmAmAuditMaint384.accessType : "N")
                                     }
                                 ]
                             }
@@ -3896,6 +3927,12 @@ class AppController extends ComponentController {
                                         "url": "app.codemaintenance.findingcode.findingcodequery",
                                         "accessType": this.userData.menuAccessMap.MDfrmFinding953 ? this.userData.menuAccessMap.MDfrmFinding953.accessType : "N"
                                     },
+                                    // {
+                                    //     "isVisible": this.userCanViewPage('MDfrmFracasIdentifier953'),
+                                    //     "name": lang.FRACAS_IDENTIFIER,
+                                    //     "url": "app.fracas.fracaslist",
+                                    //     "accessType": this.userData.menuAccessMap.MDfrmFinding953 ? this.userData.menuAccessMap.MDfrmFinding953.accessType : "N"
+                                    // },
                                     {
                                         "name": lang.LOCATION_CODE,
                                         "url": "app.codemaintenance.locationcode.locationcodequery",
@@ -4128,7 +4165,14 @@ class AppController extends ComponentController {
                                         "name": lang.SAMPLE_METHOD,
                                         "url": "app.codemaintenance.samplemethod.samplemethodlist",
                                         "accessType": this.userData.menuAccessMap.RIfrmGSamplePlans99 ? this.userData.menuAccessMap.RIfrmGSamplePlans99.accessType : "N"
+                                    },
+                                    {
+                                        "isVisible": this.userCanViewPage('RIfrmGSampleMthdToAql99'),
+                                        "name": lang.SAMPLE_METHOD_TO_SAMPLE_SIZE_RELATION,
+                                        "url": "app.codemaintenance.samplemethodtosamplesize.samplemethodtosamplesizequery",
+                                        "accessType": this.userData.menuAccessMap.RIfrmGSampleMthdToAql99 ? this.userData.menuAccessMap.RIfrmGSampleMthdToAql99.accessType : "N"
                                     }
+                                    
                                 ]
                             }
                         ]
@@ -4147,8 +4191,8 @@ class AppController extends ComponentController {
         };
         return this.dataService.getToolTypeToStockRoom(request)
             .then(data => {
-                if (data.message) {
-                    this.$state.go('error', { "data": data.message });
+                if (data.data.message) {
+                    this.$state.go('error', { "data": data.data.message });
                 } else {
                     this.gtStockRoomListWithDups = data.data.gtAccess;
                     this.stockRoomMap = {};
@@ -4167,6 +4211,11 @@ class AppController extends ComponentController {
                         gtStockRoomList[i].gtsnGroup = this.stockRoomMap[groupKey];
                     }
                     this.gtStockRoomList = gtStockRoomList;
+                    if(this.gtStockRoomList.length == 0) {
+                        angular.element('#megaMenu').modal('hide');
+                        this.warningMessage = this.vari[0].NO_ASSET_TYPES_FOR_SEC_GRPS;
+                        angular.element('#warningMessageAMIAccess').modal('show');
+                    }
                 }
             });
     }
@@ -4207,7 +4256,7 @@ class AppController extends ComponentController {
                 if (data.data.message) {
                     this.$state.go('error', { "data": data.data.message });
                 } else {
-                    this.gtMenuItemAccess = data.data.menuItemAccess; 
+                    this.gtMenuItemAccess = data.data.menuItemAccess;
                     this.userData.gtData.gtAccessMap = data.data.menuItemAccess;
                     this.megaMenuItem = this.getGageTool(this.vari[0]);
                     // Object.assign(this.userData.menuAccessMap, data.data.menuItemAccess); //Merge in current user data???

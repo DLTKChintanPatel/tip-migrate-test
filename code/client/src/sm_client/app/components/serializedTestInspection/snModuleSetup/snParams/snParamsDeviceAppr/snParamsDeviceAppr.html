@@ -1,0 +1,187 @@
+<div id="devAppr" class=" white-bk" style="padding:20px">
+    <div class="row margin-btn-rows">   
+        <div class="col-md-9 col-sm-12 col-xs-12">
+            <fieldset class="scheduler-border">
+                <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].DEVICE_APPROVAL}}">{{vm.vari[0].DEVICE_APPROVAL}}</legend>
+                <div class="row margin-btn-rows">
+                    <div class="col-md-10 col-sm-6 col-xs-6 ">
+                        <label style="float:right">{{ vm.vari[0].SKILL_LEVEL_NEEDED_TO_PERFORM_DEVICE_APPROVAL}}</label>
+                    </div>
+                    <div class="col-md-2 col-sm-6 col-xs-6 ">
+                        <!-- <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'"  ng-change="vm.dataChanged()" ng-disabled="!vm.domain.setScreenAccess()" ng-model="vm.domain.selectedListRow.deviceApprSkillLevel"/> -->
+                        <input type="text" class="form-control" ng-change="vm.dataChanged()" ng-disabled="!vm.domain.setScreenAccess()" ng-model="vm.domain.selectedListRow.deviceApprSkillLevel"><span ng-click="vm.domain.setScreenAccess() && vm.openSkillLevelFindFormModal()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                    </div>
+                </div>
+                <div class="row margin-btn-rows">
+                    <div class="col-md-10 col-sm-6 col-xs-6 ">
+                        <label style="float:right">{{ vm.vari[0].USE_LOWER_LEVEL_TRACEABILITY_CONTROL_IN_DEVICE_HISTORY_EXCEPTION_CHECKING}}</label>
+                    </div>
+                    <div class="col-md-2 col-sm-6 col-xs-6 ">
+                        <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'"  ng-change="vm.dataChanged()" ng-disabled="!vm.domain.setScreenAccess()" ng-model="vm.domain.selectedListRow.invokeTraceControlDevice"/>
+                    </div>
+                </div>
+                <div class="row margin-btn-rows">
+                    <div class="col-md-12">
+                        <fieldset class="scheduler-border">
+                            <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].NONCONFORMANCE_INTEGRATION}}">{{vm.vari[0].NONCONFORMANCE_INTEGRATION}}</legend>
+                            <div class="row margin-btn-rows">
+                                <div class="col-md-10 col-sm-6 col-xs-6 ">
+                                    <label style="float:right">{{ vm.vari[0].SHOW_ALL_NON_UNIQUE_TRACE_BY_NONCONFROMANCES_EXCEPTIONS_IN_VIEW_CONFIGURATION}}</label>
+                                </div>
+                                <div class="col-md-2 col-sm-6 col-xs-6 ">
+                                    <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'"  ng-change="vm.dataChanged()" ng-disabled="!vm.domain.setScreenAccess()" ng-model="vm.domain.selectedListRow.showAllNcViewConfig"/>
+                                </div>
+                            </div>
+                            <div class="row margin-btn-rows">
+                                <div class="col-md-10 col-sm-6 col-xs-6 ">
+                                    <label style="float:right">{{ vm.vari[0].ALLOW_DEVICE_APPROVAL_FOR_NON_UNIQUE_NCS}}</label>
+                                </div>
+                                <div class="col-md-2 col-sm-6 col-xs-6 ">
+                                    <select class="form-control" ng-model="vm.domain.selectedListRow.allowDevApprOpenNc" ng-disabled="!vm.domain.setScreenAccess()" ng-change="vm.dataChanged()">
+                                        <option ng-repeat="select in ['N','M','P']" value="{{select}}">{{select}}</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </fieldset>
+                    </div>
+                </div>
+                <div class="row margin-btn-rows">
+                    <div class="col-md-12">
+                        <fieldset class="scheduler-border">
+                            <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].RI_INTEGRATION}}">{{vm.vari[0].RI_INTEGRATION}}</legend>
+                            <div class="row margin-btn-rows">
+                                <div class="col-md-12 ">
+                                    <fieldset class="scheduler-border">
+                                        <div class="row margin-btn-rows">
+                                            <div class="col-md-10 col-sm-6 col-xs-6 ">
+                                                <label style="float:right">{{ vm.vari[0].PREVENT_DEVICE_APPROVAL_FOR_SERIAL_NUMBER_WITHOUT_ACCEPT_RI_DISPOSITION}}</label>
+                                            </div>
+                                            <div class="col-md-2 col-sm-6 col-xs-6 ">
+                                                <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'"  ng-change="vm.dataChanged()" ng-disabled="!vm.domain.setScreenAccess() " ng-model="vm.domain.selectedListRow.pvtDvaprSerialNoAcptRidis"/>
+                                            </div>
+                                        </div>
+                                        <div class="row margin-btn-rows" ng-if="vm.domain.selectedListRow.pvtDvaprSerialNoAcptRidis == 'T'">
+                                            <div class="col-md-10 col-sm-6 col-xs-6 ">
+                                                <label style="float:right">{{ vm.vari[0].ALLOW_DEVICE_APPROVAL_FOR_SERIAL_NUMBER_WITH_RTV_DISPOSITION_AND_SUBSEQUENCE_ACCEPT_RECEIPT}}</label>
+                                            </div>
+                                            <div class="col-md-2 col-sm-6 col-xs-6 ">
+                                                <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'"  ng-change="vm.dataChanged()" ng-disabled="!vm.domain.setScreenAccess() " ng-model="vm.domain.selectedListRow.alwDvaprSerialAccept"/>
+                                            </div>
+                                        </div>
+                                    </fieldset>   
+                                </div>
+                            </div>
+                            <div class="row margin-btn-rows">
+                                <div class="col-md-10 col-sm-6 col-xs-6 ">
+                                    <label style="float:right">{{ vm.vari[0].SHOW_ALL_NON_UNIQUE_RI_TRACE_BY_EXCEPTIONS_IN_DEVICE_APPROVAL}}</label>
+                                </div>
+                                <div class="col-md-2 col-sm-6 col-xs-6 ">
+                                    <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'"  ng-change="vm.dataChanged()" ng-disabled="!vm.domain.setScreenAccess() " ng-model="vm.domain.selectedListRow.showAllNonUniqTraceByRi"/>
+                                </div>
+                            </div>
+                        </fieldset>
+                    </div>
+                </div>
+                <div class="row margin-btn-rows">
+                    <div class="col-md-12">
+                        <fieldset class="scheduler-border">
+                            <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].IP_INSPECTION_INTEGRATION}}">{{vm.vari[0].IP_INSPECTION_INTEGRATION}}</legend>
+                            <div class="row margin-btn-rows">
+                                <div class="col-md-10 col-sm-6 col-xs-6 ">
+                                    <label style="float:right">{{ vm.vari[0].PREVENT_DEVICE_APPROVAL_FOR_SERIAL_NUMBER_WITHOUT_ACCEPT_IP_DISPOSITION}}</label>
+                                </div>
+                                <div class="col-md-2 col-sm-6 col-xs-6 ">
+                                    <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'"  ng-change="vm.dataChanged()" ng-disabled="!vm.domain.setScreenAccess() " ng-model="vm.domain.selectedListRow.pvtDvaprSerialNoAcptIpdis"/>
+                                </div>
+                            </div>
+                            <div class="row margin-btn-rows">
+                                <div class="col-md-10 col-sm-6 col-xs-6 ">
+                                    <label style="float:right">{{ vm.vari[0].SHOW_ALL_NON_UNIQUE_IP_TRACE_BY_EXCEPTIONS_IN_DEVICE_APPROVAL}}</label>
+                                </div>
+                                <div class="col-md-2 col-sm-6 col-xs-6 ">
+                                    <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'"  ng-change="vm.dataChanged()" ng-disabled="!vm.domain.setScreenAccess() " ng-model="vm.domain.selectedListRow.showAllNonUniqTraceByIp"/>
+                                </div>
+                            </div>
+                        </fieldset>
+                    </div>
+                </div>
+                <div class="row margin-btn-rows">
+                    <div class="col-md-12">
+                        <fieldset class="scheduler-border">
+                            <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].WORK_ORDER_WO_ROUTING_INTERATION}}">{{vm.vari[0].WORK_ORDER_WO_ROUTING_INTERATION}}</legend>
+                            <div class="row margin-btn-rows">
+                                <div class="col-md-12 ">
+                                    <fieldset class="scheduler-border">
+                                        <div class="row margin-btn-rows">
+                                            <div class="col-md-10 col-sm-6 col-xs-6 ">
+                                                <label style="float:right">{{ vm.vari[0].PREVENT_DEVICE_APPROVAL_FOR_INCOMPLETE_WO_ROUTING_INSPECTION_OPERATIONS}}</label>
+                                            </div>
+                                            <div class="col-md-2 col-sm-6 col-xs-6 ">
+                                                <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'"  ng-change="vm.dataChanged()" ng-disabled="!vm.domain.setScreenAccess()" ng-model="vm.domain.selectedListRow.prvntDevApprIncompWoRoute"/>
+                                            </div>
+                                        </div>
+                                        <div class="row margin-btn-rows" ng-if="vm.domain.selectedListRow.prvntDevApprIncompWoRoute == 'T'">
+                                            <div class="col-md-10 col-sm-6 col-xs-6 ">
+                                                <label style="float:right">{{ vm.vari[0].USE_ROUTING_ALTERNATE_OPERATION_INDICATOR_DURING_DEVICE_APPROVAL}}</label>
+                                            </div>
+                                            <div class="col-md-2 col-sm-6 col-xs-6 ">
+                                                <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'"  ng-change="vm.dataChanged()" ng-disabled="!vm.domain.setScreenAccess()" ng-model="vm.domain.selectedListRow.useAltOpDeviceApproval"/>
+                                            </div>
+                                        </div>
+                                    </fieldset>   
+                                </div>
+                            </div>
+                            <div class="row margin-btn-rows">
+                                <div class="col-md-10 col-sm-6 col-xs-6 ">
+                                    <label style="float:right">{{ vm.vari[0].EVALUATE_NON_ROUTING_SPECIFIC_INSPECTION_FAILURES_AS_EXCEPTION_IN_DEVICE_APPROVAL}}</label>
+                                </div>
+                                <div class="col-md-2 col-sm-6 col-xs-6 ">
+                                    <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'"  ng-change="vm.dataChanged()" ng-disabled="!vm.domain.setScreenAccess() " ng-model="vm.domain.selectedListRow.evlNonroutSpcFailAsExcept"/>
+                                </div>
+                            </div>
+                            <div class="row margin-btn-rows">
+                                <div class="col-md-10 col-sm-6 col-xs-6 ">
+                                    <label style="float:right">{{ vm.vari[0].EVALUATE_LOWER_LEVEL_LOT_CODE_AS_WORK_ORDER}}</label>
+                                </div>
+                                <div class="col-md-2 col-sm-6 col-xs-6 ">
+                                    <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'"  ng-change="vm.dataChanged()" ng-disabled="!vm.domain.setScreenAccess()" ng-model="vm.domain.selectedListRow.evalLlLotCodeAsWo"/>
+                                </div>
+                            </div>
+                        </fieldset>
+                    </div>
+                </div>
+                <div class="row margin-btn-rows">
+                    <div class="col-md-12">
+                        <fieldset class="scheduler-border">
+                            <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].SERIALIZED_TEST_INSPECTION_INTEGRATION}}">{{vm.vari[0].SERIALIZED_TEST_INSPECTION_INTEGRATION}}</legend>
+                            <div class="row margin-btn-rows">
+                                <div class="col-md-10 col-sm-6 col-xs-6 ">
+                                    <label style="float:right">{{ vm.vari[0].SHOW_ALL_SERIALIZED_SN_TEST_INSPECTION_FAILURES_AS_EXCEPTIONS_IN_DEVICE_APPROVAL}}</label>
+                                </div>
+                                <div class="col-md-2 col-sm-6 col-xs-6 ">
+                                    <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'"  ng-change="vm.dataChanged() " ng-disabled="!vm.domain.setScreenAccess() " ng-model="vm.domain.selectedListRow.showSerialSntestInspFail"/>
+                                </div>
+                            </div>
+                        </fieldset>
+                    </div>
+                </div>
+            </fieldset>
+        </div>
+    </div>
+</div>
+
+<tipskilllevelfindform lang='vm.vari[0]' pagescope='vm'></tipskilllevelfindform>
+    
+<!-- Warning Modal -->
+<div class="modal fade" id="snParamsDeviceApprWarningModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+    <div class="modal-dialog" role="document" style="margin-top: 160px;">
+        <div class="modal-content">
+            <div class="modal-body" style="white-space:pre-line;">
+                {{vm.warningMessage}}
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-primary" data-dismiss="modal" ng-attr-title="{{vm.vari[0].OK}}"><div class="fixed-length" style="width: 30px;">{{vm.vari[0].OK}}</div></button>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,4 +1,4 @@
-// LINT_TAG 6E1AED033009DE4D6BB689E3B362646444C80C3D2D1BFCBF1AF2B7263B551CDF
+// LINT_TAG 403A7CEAD8BF3D80CDA2FECAAABECE18678EDCEC3210B8FE896CC06F89F5193B
 'use strict';
 import $log from 'hlog';
 import { openCustomerFindForm } from '../../common/customerFindForm/customerFindForm.controller';
@@ -168,7 +168,7 @@ class ChIdentificationController extends ComplaintHandlingController {
                         this.chData = this.domain.getChData();
                         this.chType = this.chData.chTypeObject ? this.chData.chTypeObject : this.domain.getChType();
                         this.chRecord = this.chData.chRecord;
-                        //super.setHeaderInfo( this.chRecord, this.parentScope );
+                        this.setHeaderInfo( this.chRecord, this.parentScope );
                         // let row = {
                         //     "chSupplier":    this.chRecord.chSupplier,
                         //     "siteCode":      this.chRecord.siteCode,
@@ -191,7 +191,6 @@ class ChIdentificationController extends ComplaintHandlingController {
                         // this.domain.setSelectedListRow( row );
                         this.updateWithChRecord(self.chRecord); // TESTING THIS
                         this.setAccess();
-                        this.enableDisableFields();
                         this.initUISortingOptions();
                         this.loadChIdentificationData();
                     }
@@ -330,7 +329,7 @@ class ChIdentificationController extends ComplaintHandlingController {
             }
         };
 
-        if (!this.userData.isWebAdmin || !this.isFromChUIConfig) {
+        if (!this.userData.isWebAdmin || !this.isFromChUIConfig || this.userData.menuAccessMap.CHfrmChType506.accessType != 'E') {
             this.sortableOptionsCHDrawer = {
                 "disabled": true,
             };

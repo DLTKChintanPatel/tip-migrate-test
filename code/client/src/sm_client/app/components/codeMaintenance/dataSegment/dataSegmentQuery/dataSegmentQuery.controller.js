@@ -1,4 +1,4 @@
-// LINT_TAG E17AB4A33FB42BEFF4B7C2870411F61CB0EBA63C9A7BFAE369342D8843C109E8
+// LINT_TAG 17165A3B47CE3F559A542960579346BE0DED1880A1D451608107CFEED415E25A
 'use strict';
 import $log from 'hlog';
 import DataSegmentController from './../dataSegment.controller';
@@ -19,6 +19,7 @@ class DataSegmentQueryController extends DataSegmentController {
         this.domain.clear();
         this.warningMessage = ""
         this.initializeVariables();
+        this.setUserAccess();
         let self1= this;
         $scope.$on('LANGUAGE_READY', function (event, arg) {
             self1.vari = self.dataService.returnLanguage();
@@ -26,15 +27,31 @@ class DataSegmentQueryController extends DataSegmentController {
         });
     }
 
+    setUserAccess() {
+        this.screenIsViewOnly = false;
+        if (this.segmentRecord && !angular.equals(this.segmentRecord, {})) {
+            this.screenIsViewOnly = (this.userData.businessUnit != this.segmentRecord.businessUnit);
+        } else {
+            this.screenIsViewOnly = true;
+        }
+        this.domain.createNewDisable = false;
+        this.domain.deleteDisable = this.screenIsViewOnly ? true : false;
+        this.domain.saveDataDisable = true;
+    }
     initializeVariables(){
         this.segmentTypeList = this.dataSegmentService.getSegmentTypeList(this.vari[0]);
         this.segmentName = "";
         this.segmentType = "";
         this.appliesToOperation = undefined;
-        this.appliesToNc = undefined;
-        this.appliesToCh = undefined;
-        this.appliesToRi = undefined;
-        this.appliesToIp = undefined;
+        this.appliesToAM = undefined;
+        this.appliesToDM = undefined;
+        this.appliesToGT = undefined;
+        this.appliesToSN = undefined;
+        this.appliesToCA = undefined;
+        this.appliesToNC = undefined;
+        this.appliesToCH = undefined;
+        this.appliesToRI = undefined;
+        this.appliesToIP = undefined;
         this.domain.deleteDisable = true;
         this.domain.createNewDisable = true;
         this.domain.saveDataDisable = true;
@@ -46,10 +63,15 @@ class DataSegmentQueryController extends DataSegmentController {
             elementType: this.segmentType ? this.segmentType.id : "",
             businessUnit: this.userData.businessUnit,
             appliesToOperation: this.appliesToOperation == true ? "T" : (this.appliesToOperation == false ? 'F' : this.appliesToOperation),
-            appliesToNc: this.appliesToNc == true ? "T" : (this.appliesToNc == false ? 'F' : this.appliesToNc),
-            appliesToRi: this.appliesToRi == true ? "T" : (this.appliesToRi == false ? 'F' : this.appliesToRi),
-            appliesToIp: this.appliesToIp == true ? "T" : (this.appliesToIp == false ? 'F' : this.appliesToIp),
-            appliesToCh: this.appliesToCh == true ? "T" : (this.appliesToCh == false ? 'F' : this.appliesToCh),
+            appliesToAM: this.appliesToAM == true ? "T" : (this.appliesToAM == false ? 'F' : this.appliesToAM),
+            appliesToDM: this.appliesToDM == true ? "T" : (this.appliesToDM == false ? 'F' : this.appliesToDM),
+            appliesToGT: this.appliesToGT == true ? "T" : (this.appliesToGT == false ? 'F' : this.appliesToGT),
+            appliesToSN: this.appliesToSN == true ? "T" : (this.appliesToSN == false ? 'F' : this.appliesToSN),
+            appliesToCA: this.appliesToCA == true ? "T" : (this.appliesToCA == false ? 'F' : this.appliesToCA),
+            appliesToNC: this.appliesToNC == true ? "T" : (this.appliesToNC == false ? 'F' : this.appliesToNC),
+            appliesToRI: this.appliesToRI == true ? "T" : (this.appliesToRI == false ? 'F' : this.appliesToRI),
+            appliesToIP: this.appliesToIP == true ? "T" : (this.appliesToIP == false ? 'F' : this.appliesToIP),
+            appliesToCH: this.appliesToCH == true ? "T" : (this.appliesToCH == false ? 'F' : this.appliesToCH),
         };
         this.dataSegmentQueryService.findCustomElement(params).then(data =>{
             if(data.message){

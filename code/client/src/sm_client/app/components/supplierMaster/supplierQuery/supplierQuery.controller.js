@@ -1,4 +1,4 @@
-// LINT_TAG 4035C32790A8BC25A62FE32D333245B2555B71681E64B1184F3E9371E95F0AE6
+// LINT_TAG B5E9EB1B49670E26C55A4D0814A7417E18A3882EADEE71481E60131C4CA01422
 'use strict';
 import $log from 'hlog';
 import SupplierMasterController from '../supplierMaster.controller';
@@ -126,7 +126,7 @@ class SupplierQueryController extends SupplierMasterController {
                 }
             }     
             
-            if(!this.firstLoad && this.domain.currentRecordIndex != null){
+            if( this.domain.currentRecordIndex != null){
                 this.smRowData = this.smListGridData[this.domain.currentRecordIndex];
                     this.domain.setSmRecord(this.smRowData);
                     super.setHeaderInfo(this.smRowData);
@@ -142,7 +142,8 @@ class SupplierQueryController extends SupplierMasterController {
             }
         }
         gridConfig.onSelectionChanged = (e) => {    
-            $log.info('onSelectionChanged', e);  
+            $log.info('onSelectionChanged', e); 
+            this.domain.dataEdited = false; 
         }
         gridConfig.onRowClick = (e) => {
             $log.info('onRowClick', e);
@@ -421,7 +422,12 @@ class SupplierQueryController extends SupplierMasterController {
                 }
             }
         } else {
-            this.smListGridData = [];
+            if(this.domain.supplierList && this.domain.supplierList.length > 0){
+                this.smListGridData = this.domain.supplierList;
+            } else {
+                this.smListGridData = [];  
+            }
+            
             if(this.smListGridData){
                 for(var i=0; i < this.smListGridData.length; i++){
                     this.smListGridData[i].lastReceipt = this.dateToFrmtDate(this.smListGridData[i].lastReceipt);
@@ -443,6 +449,12 @@ class SupplierQueryController extends SupplierMasterController {
             }
             this.loadUILayout();
             $log.info('loadSupplierList RESULTS: ', this.smListGridData);
+            if(this.domain.currentSupplier){
+                let dataGrid = getGridInstance(this.smListGridContainer);
+                if ( dataGrid ) {
+                    dataGrid.selectRows(this.domain.currentSupplier, false);
+                }
+            }
         }
         
     }

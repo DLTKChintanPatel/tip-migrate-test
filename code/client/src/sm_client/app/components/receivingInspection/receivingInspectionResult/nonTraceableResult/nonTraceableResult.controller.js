@@ -1,8 +1,8 @@
-// LINT_TAG 2B153AAB19BEAFB92FA65DAC4E3AF2CF23123AFDF079C983D07B7745292EAB9E
+// LINT_TAG D2F6A5EA946AAFD06E339D6AD1B624B8DADBEED77E1861E3BC118E4ABF9514D9
 'use strict';
 import $log from 'hlog';
 import RIResultController from '../RIResult.controller'
-import GridController from '../../../grid/grid.controller';
+import GridController, { gridDoubleClick } from '../../../grid/grid.controller';
 import {
     getGridInstance,
     getToolBarConfig,
@@ -10,6 +10,7 @@ import {
     activatePivotGrid,
     updatePivotGridConfig
 } from '../../../grid/grid.controller';
+import { openRiAuditTrailModal } from '../../receivingInspectionModals/RiAuditTrail/RiAuditTrail.controller';
 
 class NonTraceableResultController extends RIResultController {
     constructor(nonTraceableResultService, dataService, $state, receivingInspectionDomain, $stateParams, $q, $scope, $location, $timeout, receivingInspectionService, messageDialogBoxService) {
@@ -27,16 +28,12 @@ class NonTraceableResultController extends RIResultController {
         let self = this;
 
         this.getAttachmentSettings();
-        this.quantities = {};
-        this.previousQuantity = {};
+        // this.quantities = {};
+        // this.previousQuantity = {};
         $scope.$on('RECEIVING_INSPECTION_RECORD_CHANGED', () => {
             if (this.isTraceControlled()) {
                 this.$state.go('app.receivinginspection.traceableresult');
             }
-        });
-        this.mapSource = new DevExpress.data.DataSource({
-            store: this.domain.RINonTraceableResultData.slice(),
-            paginate: false
         });
         this.loadGridData();
     }
@@ -46,7 +43,11 @@ class NonTraceableResultController extends RIResultController {
     }
 
     loadGridData() {
-        this.domain.RINonTraceableResultData = [];
+        this.domain.RINonTraceableResultData = this.domain.modifiedRiIdentRec ? (this.domain.modifiedRiIdentRec.linkedNcRecords ? this.domain.modifiedRiIdentRec.linkedNcRecords : []) : [];
+        this.mapSource = new DevExpress.data.DataSource({
+            store: this.domain.RINonTraceableResultData,
+            paginate: false
+        });
         this.RINonTraceableResultGridConfig = this.getListGridConfig(this);
     }
 
@@ -119,9 +120,17 @@ class NonTraceableResultController extends RIResultController {
             getToolBarConfig(e, self, self.RINonTraceableResultGridContainer, self.RINonTraceableResultGenericName, self.gridConfigList, self.vari[0]);
         };
         gridConfig.onRowClick = (e) => {
-            this.domain.currentRINonTraceableResultRecord = e.data
-            this.domain.currentRINonTraceableResultIndex = this.domain.RINonTraceableResultData.indexOf(e.data);
-            this.changeSelectedRow();
+            if(gridDoubleClick(e)) {
+                let rowData = e.data;
+                if(rowData && rowData.ncsn) {
+                    this.$state.go("app.nonconformance.ncidentification", {ncsn : rowData.ncsn});
+                }
+            } else {
+                this.domain.currentRINonTraceableResultRecord = e.data
+                this.domain.currentRINonTraceableResultIndex = this.domain.RINonTraceableResultData.indexOf(e.data);
+                this.changeSelectedRow();
+            }
+
         };
 
         return gridConfig;
@@ -132,6 +141,8 @@ class NonTraceableResultController extends RIResultController {
     }
 
     clearQuantities() {
+        this.loading = true;
+        
         this.domain.modifiedRiIdentRec.riRecord.qtyAccepted = this.domain.modifiedRiIdentRec.riRecord.qtyAccepted ? this.domain.modifiedRiIdentRec.riRecord.qtyAccepted : 0;
         this.domain.modifiedRiIdentRec.riRecord.qtyRejected = this.domain.modifiedRiIdentRec.riRecord.qtyRejected ? this.domain.modifiedRiIdentRec.riRecord.qtyRejected : 0;
         this.domain.modifiedRiIdentRec.riRecord.qtyMrb = this.domain.modifiedRiIdentRec.riRecord.qtyMrb ? this.domain.modifiedRiIdentRec.riRecord.qtyMrb : 0;
@@ -156,6 +167,8 @@ class NonTraceableResultController extends RIResultController {
         this.previousQuantity.qtyMrbChanged = 0;
         this.previousQuantity.qtyScrapChanged = 0;
         this.previousQuantity.qtyDestroyedChanged = 0;
+
+        this.loading = false;
     }
 
     defaultUiFields() {
@@ -442,6 +455,10 @@ class NonTraceableResultController extends RIResultController {
         this.updateNewQuantity('qtyDestroyed', 'qtyDestroyedChanged', 'qtyDestroyedNew');
     }
 
+    getMrbSerials () {
+        return [];
+    }
+
     updateNewQuantity(current, change, newQty) {
         if (this.warningModalOpened) {
             return;
@@ -484,7 +501,8 @@ class NonTraceableResultController extends RIResultController {
     }
 
     acceptAllOpenComplete() {
-        this.quantities.qtyAcceptedNew += this.domain.quantities.qtyOpenNew;
+        this.quantities.qtyAcceptedNew += this.quantities.qtyOpenNew;
+        this.quantities.qtyAcceptedChanged += this.quantities.qtyOpenNew;
         this.quantities.qtyOpenNew = 0;
         this.applyAndComplete();
     }
@@ -507,6 +525,17 @@ class NonTraceableResultController extends RIResultController {
             this.domain.modifiedRiIdentRec.riRecord.qtyDestroyed = this.quantities.qtyDestroyedNew;
         }
         this.inspectionComplete();
+    }
+
+    viewAuditTrail() {
+        if(this.domain.modifiedRiIdentRec.riRecord) {
+            let params = {
+                risn: this.domain.modifiedRiIdentRec.riRecord.risn,
+                receiverNum: this.domain.modifiedRiIdentRec.riRecord.receiverNum,
+                businessUnit: this.domain.modifiedRiIdentRec.riRecord.businessUnit
+            };
+            openRiAuditTrailModal(params);
+        }
     }
 }
 

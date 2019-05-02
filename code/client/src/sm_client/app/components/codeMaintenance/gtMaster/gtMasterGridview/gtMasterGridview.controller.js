@@ -1,9 +1,12 @@
-// LINT_TAG B4FBB3411DF25A848FBF21E3DDF526CFE71150DB41B5CECDD9E3D95EF06C4E22
+// LINT_TAG 3245889BF8067E0A4812EA9B869C69524AB88D61555D63C9FAA8EEAAD9BEB259
 'use strict';
 import $log from 'hlog';
 import GTMasterController from '../gtMaster.controller'
 import GridController from './../../../grid/grid.controller';
+import { openContractFindForm } from '../../../common/contractFindForm/contractFindForm.controller';
+import { openCustomerFindForm } from '../../../common/customerFindForm/customerFindForm.controller';
 import { getGridInstance, initGridStateStoring, getToolBarConfig, gridDoubleClick } from './../../../grid/grid.controller';
+import { openPartNumberFindForm } from '../../../common/partNumberFindForm/partNumberFindForm.controller'
 
 class GTMasterGridViewController extends GTMasterController {
     constructor(gtMasterGridViewService, dataService, $state, gtmasterdomain, $stateParams, $q, $scope, $location, $timeout, $compile, gtmasterservice) {
@@ -16,7 +19,7 @@ class GTMasterGridViewController extends GTMasterController {
         this.parentScope = $scope.$parent.$parent.vm;
         this.gtMasterService = gtmasterservice;
         this.domain = gtmasterdomain;
-
+        this.getGtType();
         this.gridListContainer = this.enums.GT_MASTER_LIST_GRID_CONTAINER;
         this.gridListGenericName = this.enums.GT_MASTER_LIST_GENERIC_NAME;
         this.gridListConfig = this.getListGridConfigs(this);
@@ -24,7 +27,7 @@ class GTMasterGridViewController extends GTMasterController {
         this.queryArg = {
             queryType: 'GT_MS',
             accessName: '',
-            useDefault: false,
+            useDefault: true,
             loadFunction: this.loadGTMasterData,
             autoLoad: true,
             ctx: this
@@ -68,6 +71,9 @@ class GTMasterGridViewController extends GTMasterController {
         gridConfig.editing = {
             "mode": 'row'
         };
+        gridConfig.selection = {
+            mode: 'multiple'
+        }
         gridConfig.onContentReady = (e) => {
             $log.info('onContentReady', e);
             var keys = e.component.getSelectedRowKeys();
@@ -87,12 +93,13 @@ class GTMasterGridViewController extends GTMasterController {
             $log.info('onSelectionChanged', e);
             self.domain.currentRecordIndex = self.domain.originalGridData.indexOf(e.selectedRowsData[0]);
             self.domain.currentSelectedRecord = self.domain.originalGridData[self.domain.originalGridData.indexOf(e.selectedRowsData[0])];
+            self.selectedGtMasters = e.selectedRowsData;
         };
         gridConfig.onRowClick = (e) => {
             $log.info('onRowClick', e);
             if (gridDoubleClick(e)) {
 
-                this.navToListTab();
+                self.navToListTab();
             } else {
                 // let params={
                 //     toolNum:e.data.toolNum,
@@ -111,8 +118,8 @@ class GTMasterGridViewController extends GTMasterController {
                 //         //this.navToListTab();
                 //     }
                 // })
-                this.domain.currentSelectedRecord = e.data;
-                this.domain.currentRecordIndex = this.domain.originalGridData.indexOf(e.data);
+                self.domain.currentSelectedRecord = e.data;
+                self.domain.currentRecordIndex = self.domain.originalGridData.indexOf(e.data);
             }
         };
         gridConfig.stateStoring = initGridStateStoring(self, self.gridListContainer, self.gridListGenericName);
@@ -127,25 +134,48 @@ class GTMasterGridViewController extends GTMasterController {
     navToListTab(){
         this.$state.go('app.gtmaster.gtmasteridentification'); 
     }
+
     loadGTMasterData(params) {
         let self = this;
-        params.stockRoom = this.userData.gtData.stockRoom;
-        params.toolType = this.userData.gtData.gtype;
-        this.queryGtMaster(params).then( data => {
-            $log.info("loadGTMasterData results: ", data);
-            if ( data.message ) {
-                self.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
-                angular.element('#warningMessGTMasterQuery').modal('show');
+        if (params && this.userData && this.userData.gtData) {
+            params.stockRoom = this.userData.gtData.stockRoom;
+            params.toolType = this.userData.gtData.gtype;
+            this.queryGtMaster(params).then(data => {
+                $log.info("loadGTMasterData results: ", data);
+                if (data.message) {
+                    self.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
+                    angular.element('#warningMessGTMasterQuery').modal('show');
+                } else {
+                    this.loadGTAssetTransData(params);
+                    self.domain.originalGridData = data.gtMasterResponseList;
+                    self.domain.currentRecordIndex = null;
+                    self.domain.currentSelectedRecord = null;
+                    self.routingListGridData = this.domain.originalGridData;
+                    let dataGrid = getGridInstance(self.gridListContainer);
+                    dataGrid.refresh();
+                }
+            });
+        }
+    }
+
+
+    loadGTAssetTransData(params) {
+        params.type = this.userData.gtData.gtype;
+        params.skippable = this.userData.gtData.stockRoom;
+        //this.gtMasterViewTransactionService.queryGtAssetTrans(params).then(data => {
+        this.dataService.queryGtAssetTrans(params).then( result => {
+            $log.info("queryGtAssetTrans result: ", result);
+            let data = result.data;
+            if(data.message) {
+                this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
+                    angular.element('#warningMessGTMasterQuery').modal('show');
             } else {
-                self.domain.originalGridData = data.gtMasterResponseList;
-                self.domain.currentRecordIndex = null;
-                self.domain.currentSelectedRecord = null;
-                self.routingListGridData = this.domain.originalGridData;
-                let dataGrid = getGridInstance(self.gridListContainer);
-                dataGrid.refresh();
+                this.domain.viewTransactionListGridData = data.records;
             }
         });
     }
+
+
     getListGridColumns(lang) {
         let columns = [
             {
@@ -176,7 +206,8 @@ class GTMasterGridViewController extends GTMasterController {
             {
                 alignment: 'center',
                 dataField: 'dateModified',
-                caption: lang.DATE_REVISED
+                caption: lang.DATE_REVISED,
+                dataType : 'date'
             },
             {
                 alignment: 'center',
@@ -206,7 +237,8 @@ class GTMasterGridViewController extends GTMasterController {
             {
                 alignment: 'center',
                 dataField: 'lastActivityDate',
-                caption: lang.DATE_LAST_ACTIVE
+                caption: lang.DATE_LAST_ACTIVE,
+                dataType : 'date'
             },
             {
                 alignment: 'center',
@@ -241,12 +273,14 @@ class GTMasterGridViewController extends GTMasterController {
             {
                 alignment: 'center',
                 dataField: 'lastCalDate',
-                caption: lang.DATE_LAST_CALIBRATION
+                caption: lang.DATE_LAST_CALIBRATION,
+                dataType : 'date'
             },
             {
                 alignment: 'center',
                 dataField: 'calDueDate',
-                caption: lang.DATE_NEXT_CALIBRATION_DUE
+                caption: lang.DATE_NEXT_CALIBRATION_DUE,
+                dataType : 'date'
             },
             {
                 alignment: 'center',
@@ -286,7 +320,8 @@ class GTMasterGridViewController extends GTMasterController {
             {
                 alignment: 'center',
                 dataField: 'statusCodeDate',
-                caption: lang.DATE_STATUS_REVISED
+                caption: lang.DATE_STATUS_REVISED,
+                dataType : 'date'
             },
             {
                 alignment: 'center',
@@ -321,12 +356,14 @@ class GTMasterGridViewController extends GTMasterController {
             {
                 alignment: 'center',
                 dataField: 'delinqNoticeDate',
-                caption: lang.DATE_DELINQUENCY_NOTICE_SENT
+                caption: lang.DATE_DELINQUENCY_NOTICE_SENT,
+                dataType : 'date'
             },
             {
                 alignment: 'center',
                 dataField: 'purchaseDate',
-                caption: lang.DATE_PURCHASED
+                caption: lang.DATE_PURCHASED,
+                dataType : 'date'
             },
             {
                 alignment: 'center',
@@ -406,17 +443,20 @@ class GTMasterGridViewController extends GTMasterController {
             {
                 alignment: 'center',
                 dataField: 'contractAuthDate',
-                caption: lang.CONTRACT_DATE_OF_AUTHORIZING_DOCUMENT
+                caption: lang.CONTRACT_DATE_OF_AUTHORIZING_DOCUMENT,
+                dataType : 'date'
             },
             {
                 alignment: 'center',
                 dataField: 'contractPostDate',
-                caption: lang.DATE_CONTRACT_POSTED
+                caption: lang.DATE_CONTRACT_POSTED,
+                dataType : 'date'
             },
             {
                 alignment: 'center',
                 dataField: 'invDate',
-                caption: lang.DATE_OF_INVENTORY
+                caption: lang.DATE_OF_INVENTORY,
+                dataType : 'date'
             },
             {
                 alignment: 'center',
@@ -426,12 +466,14 @@ class GTMasterGridViewController extends GTMasterController {
             {
                 alignment: 'center',
                 dataField: 'invRefDocDate',
-                caption: lang.INVENTORY_DATE_OF_AUTHORIZING_DOCUMENT
+                caption: lang.INVENTORY_DATE_OF_AUTHORIZING_DOCUMENT,
+                dataType : 'date'
             },
             {
                 alignment: 'center',
                 dataField: 'invPostDate',
-                caption: lang.DATE_INVENTORY_POSTED
+                caption: lang.DATE_INVENTORY_POSTED,
+                dataType : 'date'
             },
             {
                 alignment: 'center',
@@ -511,7 +553,8 @@ class GTMasterGridViewController extends GTMasterController {
             {
                 alignment: 'center',
                 dataField: 'dueDate',
-                caption: lang.DATE_OF_EXPECTED_RETURN
+                caption: lang.DATE_OF_EXPECTED_RETURN,
+                dataType : 'date'
             },
             {
                 alignment: 'center',
@@ -521,7 +564,8 @@ class GTMasterGridViewController extends GTMasterController {
             {
                 alignment: 'center',
                 dataField: 'freqChangeDate',
-                caption: lang.DATE_FREQUENCY_CHANGED
+                caption: lang.DATE_FREQUENCY_CHANGED,
+                dataType : 'date'
             },
             {
                 alignment: 'center',
@@ -536,7 +580,8 @@ class GTMasterGridViewController extends GTMasterController {
             {
                 alignment: 'center',
                 dataField: 'recalcCalDue',
-                caption: lang.RECALCULATED_CALIBRATION_DUE_DATE_ON_OUT_TRANSACT
+                caption: lang.RECALCULATED_CALIBRATION_DUE_DATE_ON_OUT_TRANSACT,
+                dataType : 'date'
             },
             {
                 alignment: 'center',
@@ -600,6 +645,110 @@ class GTMasterGridViewController extends GTMasterController {
             }
         ]
         return columns;
+    }
+
+    openGtMassUpdateModal(){
+        if (this.selectedGtMasters && this.selectedGtMasters.length) {
+            angular.element("#gtMasterMassUpdateModal").modal('show');
+        }
+    }
+
+    massUpdateClickOk() {
+        let params = {
+            selectedGtMasters: this.selectedGtMasters ? this.selectedGtMasters.map(gtMasters => {
+                return {
+                    toolNum: gtMasters.toolNum,
+                    businessUnit: gtMasters.businessUnit
+                }
+            }) : [],
+            owningContract: this.massUpdateOwningContract,
+            contractAuthDoc: this.massUpdateContractAuthDoc,
+            contractAuthDate: this.massUpdateContractAuthDate,
+            owningOrganization: this.massUpdateOwningOrganization,
+            location: this.massUpdateLocation,
+            partNumber: this.massUpdatePartNumber,
+            owningContractClean: this.owningContractClean ? true : false,
+            contractAuthDocClean: this.contractAuthDocClean ? true : false,
+            dateAuthDocClean: this.dateAuthDocClean ? true : false,
+            customerClean: this.customerClean ? true : false,
+            stockRoomLocationClean: this.stockRoomLocationClean ? true : false,
+            partNumClean: this.partNumClean ? true : false,
+
+        };
+
+        this.massUpdateGtMaster(params).then(data => {
+            let message = data.message;
+            if (message) {
+                this.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK);
+            } else {
+                let mapByGtMasterBU = {};
+                for (let gtMaster of this.routingListGridData) {
+                    mapByGtMasterBU[gtMaster.toolNum] = {};
+                    mapByGtMasterBU[gtMaster.toolNum][gtMaster.businessUnit] = gtMaster;
+                }
+                for (let gtMaster of this.selectedGtMasters) {
+                    if (mapByGtMasterBU[gtMaster.toolNum] && mapByGtMasterBU[gtMaster.toolNum][gtMaster.businessUnit]) {
+                        let updatedGtMasters = mapByGtMasterBU[gtMaster.toolNum][gtMaster.businessUnit];
+                        updatedGtMasters.owningContract = this.massUpdateOwningContract;
+                        updatedGtMasters.contractAuthDoc = this.massUpdateContractAuthDoc;
+                        updatedGtMasters.contractAuthDate = this.massUpdateContractAuthDate;
+                        updatedGtMasters.owningOrganization = this.massUpdateOwningOrganization;
+                        updatedGtMasters.location = this.massUpdateLocation;
+                    }
+                }
+                this.clearMassUpdate();
+            }
+        }).catch(err => {
+            this.clearMassUpdate();
+        })
+    }
+
+    massUpdateGtMaster(params) {
+        return this.dataService.massUpdateGtMaster(params).then(result => result.data);
+    }
+
+    clearMassUpdate(){
+        this.massUpdateOwningContract = null;
+        this.massUpdateContractAuthDoc = null;
+        this.massUpdateContractAuthDate = null;
+        this.massUpdateOwningOrganization = null;
+        this.massUpdateLocation = null;
+        this.massUpdatePartNumber = null;
+        this.owningContractClean = false;
+        this.contractAuthDocClean = false;
+        this.dateAuthDocClean = false;
+        this.customerClean = false;
+        this.stockRoomLocationClean = false;
+        this.partNumClean = false;
+    }
+
+    openContractFind () {
+        openContractFindForm( this, 'GT' );
+        angular.element( '#contractQuery' ).modal( 'show' );
+    }
+
+    contractFindFormGridClickOK ( rowData ) {
+        angular.element( '#contractQuery' ).modal( 'hide' );
+        this.massUpdateOwningContract = rowData[0].contract;
+    }
+
+    openCustomerFindForm () {
+        angular.element( '#customerQuery' ).modal( 'show' );
+        openCustomerFindForm( this );
+    }
+
+    customerFindFormGridClickOK ( selectedRow ) {
+        angular.element( '#customerQuery' ).modal( 'hide' );
+        this.massUpdateOwningOrganization = selectedRow[0].customer;
+    }
+
+    openPartNumberFindForm() {
+        openPartNumberFindForm(this, true);
+    }
+
+    partNumberFindFormGridClickOK(selectedRow) {
+        angular.element('#partNumberQuery').modal('hide');
+        this.massUpdatePartNumber = selectedRow[0].partNumber;
     }
 
 }

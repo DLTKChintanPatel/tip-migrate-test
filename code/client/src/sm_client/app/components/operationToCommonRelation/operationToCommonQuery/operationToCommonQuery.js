@@ -1,3 +1,4 @@
+// LINT_TAG AC1D7E2CE5D80D4E528357FA19353FD757D64918B8EB3CDF3C8F097EAC0294E
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -18,7 +19,7 @@ let operationToCommonQuery = angular.module( 'operationtocommonquery', [
     'ui.router',
     'dx', 'ngSanitize',
     'app.common', 'ui.sortable',
-    'operationfindform'
+    operationFindForm.name
     // 'adminuidrawer','tipqauicomponent'
 ] )
     .config( ( $stateProvider, $urlRouterProvider )=>{

@@ -1,4 +1,4 @@
-// LINT_TAG 42CB049B10119C2790CACEA66680A278A838727B9F60BD508EF9BC528C37A8A9
+// LINT_TAG FA21E288DD88343E0AEE4C98C4F516172B743333917717A852F90977A3F49E5E
 'use strict';
 import $log from 'hlog';
 import SpecificCriteriaController from '../riSpecificCriteria.controller';
@@ -577,7 +577,11 @@ class SpecificCriteriaDetailController extends SpecificCriteriaController {
                     deferred.reject();
                 } else {
                     this.aqlArrayList = [];
-                    this.aqlArrayList =  data.aqlSampleList;
+                    for(let item of data.aqlSampleList) {
+                        if(this.aqlArrayList.indexOf(item.aql) == -1) {
+                            this.aqlArrayList.push(item.aql);
+                        }
+                    }
                     deferred.resolve();
                 }
             } );
@@ -744,6 +748,7 @@ class SpecificCriteriaDetailController extends SpecificCriteriaController {
         if ( this.critRecord.classification ) {
             this.populateDescriptionField( "classificationCodeDesc", "description", "classification", this.classCodeList );
         }
+        this.manageScreenAccess();
         this.dataChanged();
     }
 
@@ -762,11 +767,11 @@ class SpecificCriteriaDetailController extends SpecificCriteriaController {
         if ( this.rispecificcriteriadomain.ipSetup.reqCritApproval == "F" ) {
             critStatus = "A";
         } else {
-            if ( this.rispecificcriteriadomain.ipSetup.reqNewCritReadyAppr == "F" ) {
+            // if ( this.rispecificcriteriadomain.ipSetup.reqNewCritReadyAppr == "F" ) {
                 critStatus = "W";
-            } else {
-                critStatus = "N";
-            }
+            // } else {
+            //     critStatus = "N";
+            // }
         }
 
         return critStatus;
@@ -884,6 +889,8 @@ class SpecificCriteriaDetailController extends SpecificCriteriaController {
                     this.riSpecificCriteriaHistoryList = [];
                     if(data.riCriteriaRecords){
                         this.riSpecificCriteriaHistoryList = data.riCriteriaRecords;
+                        getGridInstance(this.riSpecificCriteriaHistoryListGridContainer).refresh();
+                        getGridInstance(this.riSpecificCriteriaHistoryListGridContainer).repaint();
                     }
                 }
             })
@@ -896,18 +903,35 @@ class SpecificCriteriaDetailController extends SpecificCriteriaController {
         let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
         gridConfig.columns = this.riSpecificCriteriaDetailService.getListGridColumns( this.vari[0] );
         gridConfig.height = 300;
-        gridConfig.pageSize = 10;
+        gridConfig.width = "100%";
+        gridConfig.columnAutoWidth = true;
+        gridConfig.wordWrapEnabled = true;
+        gridConfig.allowColumnReordering = true;
+        gridConfig.export = {
+            enabled: false
+        };
+        gridConfig.grouping = {
+            "autoExpandAll": false
+        };
+        gridConfig.groupPanel = {
+            "visible": false
+        };
+        gridConfig.scrolling = {
+            mode: 'infinite'
+        }
         gridConfig.bindingOptions = {
             'dataSource':            'vm.results',
-            'editing.allowUpdating': 'vm.gridcanedit',
-            'editing.allowDeleting': 'vm.gridcanedit',
-            'editing.allowAdding':   'vm.gridcanedit',
         };
         let superOnContentReady = gridConfig.onContentReady;
-        gridConfig.onContentReady = ( e ) => {
-            $log.info( 'onContentReady', e );
-            superOnContentReady(e); 
-        };
+        gridConfig.onContentReady = (e) => {
+            $log.info('onContentReady');
+            superOnContentReady(e);
+            let dataGrid = getGridInstance(this.riSpecificCriteriaHistoryListGridContainer);
+            let selectedRows = dataGrid.getSelectedRowsData();
+            if(!selectedRows || selectedRows.length == 0) {
+                dataGrid.selectRows(this.riSpecificCriteriaHistoryList[0], false);
+            }
+        }
         gridConfig.stateStoring = initGridStateStoring( self, self.riSpecificCriteriaHistoryListGridContainer, self.riSpecificCriteriaHistoryListGenericName );
         gridConfig.onToolbarPreparing = ( e ) => {
             getToolBarConfig( e, self, self.riSpecificCriteriaHistoryListGridContainer, self.riSpecificCriteriaHistoryListGenericName, self.gridConfigList, self.vari[0], false );

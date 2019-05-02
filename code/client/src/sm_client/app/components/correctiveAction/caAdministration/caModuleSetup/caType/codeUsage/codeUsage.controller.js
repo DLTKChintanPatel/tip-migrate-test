@@ -26,13 +26,13 @@ class CodeUsageController extends CaTypeController {
                 useCaToProcess: 'F'
             }
 
-            this.codeUsageService.getCaProcessCodeListForCodeUsage(params).then(data =>{
-                if(data.message) {
-                    let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
+            this.dataService.getCaProcessCodeListForCodeUsage(params).then(data =>{
+                if(data.data.message) {
+                    let warningMessage = this.vari[0][data.data.message] ? this.vari[0][data.data.message] : data.data.message;
                     this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
-                    if(data.processCodeList != null && data.processCodeList.length > 0) {
-                        let processCode = data.processCodeList.find(item => item.processCode == this.domain.currentSelectedRecord.forceProcessDis);
+                    if(data.data.processCodeList != null && data.data.processCodeList.length > 0) {
+                        let processCode = data.data.processCodeList.find(item => item.processCode == this.domain.currentSelectedRecord.forceProcessDis);
                         if(processCode) {
                             this.domain.currentSelectedRecord.forceProcessDiscription = processCode.processDesc;
                         }

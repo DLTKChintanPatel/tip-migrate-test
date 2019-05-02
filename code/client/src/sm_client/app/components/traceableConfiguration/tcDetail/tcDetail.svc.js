@@ -1,4 +1,4 @@
-// LINT_TAG F48A1385BDA18A6416FD4CAF1835E46FAA8E91492533F551F0212FB769A4279E
+// LINT_TAG 524FE73D9CCDC94435251A48767B32594661BF764A16D817612C60AD5FE34E7D
 'use strict';
 import $log from 'hlog';
 import { getGridInstance } from '../../grid/grid.controller';
@@ -79,6 +79,14 @@ class tcDetailService {
         return this.dataService.validateLowerLevel( qryParms ).then( result => result.data );
     }
 
+    findSerialAssignList(request){
+        return this.dataService.findSerialAssignList( request ).then( result => result.data );
+    }
+
+    deleteTcRecord(request){
+        return this.dataService.deleteTcRecord( request ).then( result => result.data );
+    }
+
     getLowerLevelGridColumns ( lang, userCanEdit, domain, isMassDataEntry ) {
         $log.info( "getLowerLevelGridColumns: ", userCanEdit );
         let massDataEntryActivation = isMassDataEntry ? true : false;
@@ -103,7 +111,7 @@ class tcDetailService {
             {
                 "alignment":    'center',
                 "dataField":    'llPartNumber',
-                "allowEditing": userCanEdit && domain.snPwadmin.allowLowerConfigInsert == 'T',
+                "allowEditing": userCanEdit && domain.snPwadmin && domain.snPwadmin.allowLowerConfigInsert == 'T',
                 "caption":      lang.LOWER_LEVEL_PART_NUMBER
             },
             {
@@ -123,7 +131,7 @@ class tcDetailService {
             {
                 "alignment":    'center',
                 "dataField":    'llDesignRevision',
-                "allowEditing": userCanEdit && domain.snPwadmin.allowEditDesignRev == 'T',
+                "allowEditing": userCanEdit && domain.snPwadmin && domain.snPwadmin.allowEditDesignRev == 'T',
                 "caption":      lang.LOWER_LEVEL_DESIGN_REVISION
             },
             {
@@ -135,9 +143,9 @@ class tcDetailService {
             {
                 "alignment":          'center',
                 "dataField":          'allowRevDifference',
-                "allowEditing":       userCanEdit && domain.snPwadmin.allowEditRevDiffInConfig == 'T',
+                "allowEditing":       userCanEdit && domain.snPwadmin &&  domain.snPwadmin.allowEditRevDiffInConfig == 'T',
                 "caption":            lang.ALLOW_REVISION_DIFFERENCE,
-                "visible":            domain.snSetup.activateRevDeffCheck == 'T',
+                "visible":            domain.snSetup && domain.snSetup.activateRevDeffCheck == 'T',
                 "dataType":           'boolean',
                 "calculateCellValue": function ( data ) {
                     let cellvalue = ( data.allowRevDifference == 'T' || data.allowRevDifference == true ) ? true : false;
@@ -151,21 +159,21 @@ class tcDetailService {
             {
                 "alignment":    'center',
                 "dataField":    'drawingRev',
-                "allowEditing": userCanEdit && domain.snPwadmin.allowChangeNontraceFields == 'T',
+                "allowEditing": userCanEdit && domain.snPwadmin && domain.snPwadmin.allowChangeNontraceFields == 'T',
                 "visible":      !massDataEntryActivation,
                 "caption":      lang.LOWER_LEVEL_DRAWING_REVISION
             },
             {
                 "alignment":    'center',
                 "dataField":    'drawingNumber',
-                "allowEditing": userCanEdit && domain.snPwadmin.allowChangeNontraceFields == 'T',
+                "allowEditing": userCanEdit && domain.snPwadmin && domain.snPwadmin.allowChangeNontraceFields == 'T',
                 "visible":      !massDataEntryActivation,
                 "caption":      lang.LOWER_LEVEL_DRAWING_NUMBER
             },
             {
                 "alignment":    'center',
                 "dataField":    'llRefDesignator',
-                "allowEditing": userCanEdit && domain.snPwadmin.allowChangeNontraceFields == 'T',
+                "allowEditing": userCanEdit && domain.snPwadmin && domain.snPwadmin.allowChangeNontraceFields == 'T',
                 "caption":      lang.REFERENCE_DESIGNATOR
             },
             {
@@ -178,13 +186,13 @@ class tcDetailService {
             {
                 "alignment":    'center',
                 "dataField":    'llQuantity',
-                "allowEditing": userCanEdit && domain.snPwadmin.allowChangeNontraceFields == 'T',
+                "allowEditing": userCanEdit && domain.snPwadmin && domain.snPwadmin.allowChangeNontraceFields == 'T',
                 "caption":      lang.QUANTITY
             },
             {
                 "alignment":    'center',
                 "dataField":    'llQtyType',
-                "allowEditing": userCanEdit && domain.snPwadmin.allowChangeNontraceFields == 'T',
+                "allowEditing": userCanEdit && domain.snPwadmin && domain.snPwadmin.allowChangeNontraceFields == 'T',
                 "visible":      !massDataEntryActivation,
                 "caption":      lang.QUANTITY_TYPE
             },
@@ -246,7 +254,7 @@ class tcDetailService {
             {
                 "alignment":          'center',
                 "dataField":          'traceBySerialNumber',
-                "allowEditing":       userCanEdit && domain.snPwadmin.allowChangeTraceMethod == 'T',
+                "allowEditing":       userCanEdit && domain.snPwadmin && domain.snPwadmin.allowChangeTraceMethod == 'T',
                 "caption":            lang.TRACE_BY_SERIAL_NUMBER,
                 "dataType":           'boolean',
                 "calculateCellValue": function ( data ) {
@@ -262,7 +270,7 @@ class tcDetailService {
                 "alignment":          'center',
                 "dataField":          'traceByLotCode',
                 "dataType":           'boolean',
-                "allowEditing":       userCanEdit && domain.snPwadmin.allowChangeTraceMethod == 'T',
+                "allowEditing":       userCanEdit && domain.snPwadmin && domain.snPwadmin.allowChangeTraceMethod == 'T',
                 "caption":            lang.TRACE_BY_LOT_CODE,
                 "calculateCellValue": function ( data ) {
                     let cellvalue = ( data.traceByLotCode == 'T' || data.traceByLotCode == true ) ? true : false;
@@ -276,7 +284,7 @@ class tcDetailService {
             {
                 "alignment":          'center',
                 "dataField":          'traceByDateCode',
-                "allowEditing":       userCanEdit && domain.snPwadmin.allowChangeTraceMethod == 'T',
+                "allowEditing":       userCanEdit && domain.snPwadmin && domain.snPwadmin.allowChangeTraceMethod == 'T',
                 "caption":            lang.TRACE_BY_DATE_CODE,
                 "dataType":           'boolean',
                 "calculateCellValue": function ( data ) {
@@ -291,7 +299,7 @@ class tcDetailService {
             {
                 "alignment":          'center',
                 "dataField":          'traceByReceiverNumber',
-                "allowEditing":       userCanEdit && domain.snPwadmin.allowChangeTraceMethod == 'T',
+                "allowEditing":       userCanEdit && domain.snPwadmin && domain.snPwadmin.allowChangeTraceMethod == 'T',
                 "caption":            lang.TRACE_BY_RECEIVER_NUMBER,
                 "dataType":           'boolean',
                 "calculateCellValue": function ( data ) {
@@ -306,7 +314,7 @@ class tcDetailService {
             {
                 "alignment":          'center',
                 "dataField":          'traceByHeatCode',
-                "allowEditing":       userCanEdit && domain.snPwadmin.allowChangeTraceMethod == 'T',
+                "allowEditing":       userCanEdit && domain.snPwadmin && domain.snPwadmin.allowChangeTraceMethod == 'T',
                 "caption":            lang.TRACE_BY_HEAT_CODE,
                 "dataType":           'boolean',
                 "calculateCellValue": function ( data ) {
@@ -321,7 +329,7 @@ class tcDetailService {
             {
                 "alignment":          'center',
                 "dataField":          'traceByTraceCode',
-                "allowEditing":       userCanEdit && domain.snPwadmin.allowChangeTraceMethod == 'T',
+                "allowEditing":       userCanEdit && domain.snPwadmin && domain.snPwadmin.allowChangeTraceMethod == 'T',
                 "caption":            lang.TRACE_BY_TRACE_CODE,
                 "dataType":           'boolean',
                 "calculateCellValue": function ( data ) {
@@ -336,7 +344,7 @@ class tcDetailService {
             {
                 "alignment":          'center',
                 "dataField":          'traceByWorkOrder',
-                "allowEditing":       userCanEdit && domain.snPwadmin.allowChangeTraceMethod == 'T',
+                "allowEditing":       userCanEdit && domain.snPwadmin && domain.snPwadmin.allowChangeTraceMethod == 'T',
                 "caption":            lang.TRACE_BY_WORK_ORDER,
                 "dataType":           'boolean',
                 "calculateCellValue": function ( data ) {
@@ -351,7 +359,7 @@ class tcDetailService {
             {
                 "alignment":          'center',
                 "dataField":          'traceByUid',
-                "allowEditing":       userCanEdit && domain.snPwadmin.allowChangeTraceMethod == 'T',
+                "allowEditing":       userCanEdit && domain.snPwadmin && domain.snPwadmin.allowChangeTraceMethod == 'T',
                 "caption":            lang.TRACE_BY_UID,
                 "dataType":           'boolean',
                 "calculateCellValue": function ( data ) {
@@ -579,7 +587,7 @@ class tcDetailService {
             {
                 "alignment":    'center',
                 "dataField":    'llCustCode',
-                "allowEditing": userCanEdit && domain.snPwadmin.allowChangeNontraceFields == 'T',
+                "allowEditing": userCanEdit && domain.snPwadmin && domain.snPwadmin.allowChangeNontraceFields == 'T',
                 "visible":      !massDataEntryActivation,
                 "caption":      lang.CUSTOMER_CODE
             },
@@ -719,7 +727,7 @@ class tcDetailService {
             {
                 "alignment":    'center',
                 "dataField":    'ecpNumber',
-                "allowEditing": userCanEdit && domain.snPwadmin.allowChangeNontraceFields == 'T',
+                "allowEditing": userCanEdit && domain.snPwadmin && domain.snPwadmin.allowChangeNontraceFields == 'T',
                 "visible":      !massDataEntryActivation,
                 "caption":      lang.ECP_NUMBER
             },
@@ -953,6 +961,7 @@ class tcDetailService {
                 "alignment":    'center',
                 "dataField":    'dateModified',
                 "allowEditing": false,
+                "dataType" : 'date',
                 "caption":      lang.DATE_REVISED
             },
             {
@@ -1636,6 +1645,7 @@ class tcDetailService {
             'llcustText',
             'totalQuantity',
             'lowerLevelComments',
+            'stepOrder'
         ];
         let rowCopy = this.cloneFields( row, fields );
         rowCopy.isDeleted = isDeleted;
@@ -1995,6 +2005,11 @@ class tcDetailService {
                 e.oldData.isModified = true;
             }
         }
+        if ( e.newData.stepOrder || e.newData.stepOrder === "" && e.oldData.stepOrder !== "" ) {
+            if ( !e.oldData.isInserted ) {
+                e.oldData.isModified = true;
+            }
+        }
     }
 
     validateLowerLevelRowInputs ( e ) {
@@ -2211,6 +2226,7 @@ class tcDetailService {
                             let rowIndex = dataGrid.getRowIndexByKey( result.lowerLevelRowValidationResponseDTO.id );
                             let failedRow = thisScope.tcLowerLevelList[rowIndex];
                             this.handleErrorAndWarnings( errors, warning, inValidSnPnCombination, null, failedRow, thisScope );
+                            thisScope.isApplyClicked = false;
                         } else {
                             //TODO - get snsetup object
                             if ( result.llCheckRows ) {
@@ -2224,6 +2240,7 @@ class tcDetailService {
                             cont = false;
                             warningMessage = "Cannot Complete this Configuration: " + result.message;
                             angular.element( '#warningMessageTcDetail' ).modal( 'show' );
+                            thisScope.isApplyClicked = false;
                         }
 
                         deferred.resolve( cont );
@@ -2252,6 +2269,7 @@ class tcDetailService {
             //    this.successCheck = "F";
             getGridInstance( thisScope.tcLowerLevelGridContainer ).selectRows( itemFound.id, false );
             angular.element( '#warningMess' ).modal( 'show' );
+            thisScope.isApplyClicked = false;
         }
         return !found;
     }
@@ -2328,6 +2346,7 @@ class tcDetailService {
                 grid.refresh();
             }
             angular.element( '#warningMessageTcDetail' ).modal( 'show' );
+            thisScope.isApplyClicked = false;
 
             // thisScope.curEditRow = key;
             cont = false;
@@ -2375,6 +2394,40 @@ class tcDetailService {
 
     createIndependentTcRecord(params){
         return this.dataService.createIndependentTcRecord( params ).then( result => result.data );
+    }
+
+    getTcNewDataRowObjDefaults(ulsn, businessUnit, ulQuantity, loginId){
+      
+        // $log.info('getTcNewDataRowObjDefaults()', ulsn, businessUnit, ulQuantity, loginId);
+    /*  "llsn": 1461,
+        "ulRev": 1.004,
+  */
+        let rtn = {};
+        rtn.llUlsn = ulsn;
+        rtn.businessUnit = businessUnit;
+        rtn.llSerialNumber = '';
+        rtn.lotCode = '';
+        rtn.heatCode = '';
+        rtn.totalQuantity = 1*ulQuantity;
+        rtn.llQuantity = 1;
+        rtn.llPartNumber = '';
+        rtn.llPartDesc = null;
+        rtn.llRefDesignator = null;
+        rtn.llDesignRevision = null;
+        rtn.whoModified = loginId;
+        rtn.llCustMtsn = 0;
+        rtn.attachmentGrp = 0;
+        rtn.traceBySerialNumber = 'F';
+        rtn.traceByLotCode = 'F';
+        rtn.traceByHeatCode = 'F';  
+        rtn.llComponentBomConfigId = 0;
+        rtn.llcustText = "";
+        rtn.isTextRevised = false;
+        rtn.isInserted = true;
+        rtn.isDeleted = false;
+        rtn.isModified = false;
+        
+        return rtn;
     }
 
     static factory ( dataService ) {

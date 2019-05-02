@@ -238,7 +238,7 @@ class TmJobToSkillRelationController extends TmJobToSkillController {
     openSkillLevelFindForm(rowIndex) {
         if (!this.domain.recordEdited || this.domain.currentSelectedRelation == this.domain.currentTmJobToSkillRelationGridResults[rowIndex]) {
             angular.element("#skillLevelQuery").modal('show');
-            openSkillLevelFindForm(this);
+            openSkillLevelFindForm(this, 'TM', false);
             this.domain.currentSelectedRelation = this.domain.currentTmJobToSkillRelationGridResults[rowIndex];
             this.domain.originalRelationData[this.domain.currentSelectedRecord.jobCode].forEach(row => {
                 if (row.tmJobCodeToSkillsPk == this.domain.currentSelectedRelation.tmJobCodeToSkillsPk) {
@@ -249,7 +249,7 @@ class TmJobToSkillRelationController extends TmJobToSkillController {
         }
     }
 
-    skillLevelFindFormMultipleGridClickOK(skillLevelList) {
+    skillLevelFindFormGridMutipleClickOK(skillLevelList) {
         angular.element("#skillLevelQuery").modal('hide');
         skillLevelList = skillLevelList.map(row => {
             row.businessUnit = this.userData.businessUnit;

@@ -8,12 +8,12 @@
             </div>
         </div>
     </div>
-    <fieldset ng-disabled="vm.domain.currentSelectedRecord.status == 'I'">
+    <fieldset ng-disabled="vm.domain.viewOnly || vm.domain.currentSelectedRecord.status == 'I'">
         <div class="row">
             <div class="col-md-6 col-sm-12">
                 <div class="equal-margin has-feedback form-group">
                     <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DESCRIPTION}}">{{vm.vari[0].DESCRIPTION}}</label>
-                    <input type="text" maxlength="20" class="form-control" ng-model="vm.record.repairDesc" ng-change="vm.domain.recordIsEdited()">
+                    <input type="text" maxlength="20" class="form-control" ng-model="vm.record.repairDesc" ng-disabled="vm.domain.viewOnly" ng-change="vm.domain.recordIsEdited()">
                 </div>
             </div>
         </div>

@@ -1,4 +1,4 @@
-// LINT_TAG 97E12292AE10C66A120EB3CC0BCBA90F6814FC240A104CE721D3B6A4037C86EC
+// LINT_TAG 6A92DE4D0271E17D7A57D8E4DED10FF7E633FC9B0FBC7A87E13A58584FA2E176
 'use strict';
 import RiParametersController from './riParameters.controller';
 class RiParametersStateController extends RiParametersController {
@@ -7,6 +7,7 @@ class RiParametersStateController extends RiParametersController {
         this.scope = $scope;
         this.timeout = $timeout;
         this.messageDialogBoxService = messageDialogBoxService;
+        this.domain.stateController = this;
         this.activate();
     }
 
@@ -106,7 +107,7 @@ class RiParametersStateController extends RiParametersController {
         this.segmentScope.$broadcast('CANCEL_RI_PARAMETERS_CHANGES');
     }
 
-    saveChanges() {
+    saveChanges(suppressEvent = false) {
         let params = {
             riSetup: this.domain.currentSelectedRevision,
         };
@@ -126,16 +127,20 @@ class RiParametersStateController extends RiParametersController {
             params.pageFooterText = this.domain.currentSelectedRevision.pageFooterText;
             params.pageFooterChanged = true;
         }
-        this.riParametersService.createRevision(params).then(data => {
+        return this.riParametersService.createRevision(params).then(data => {
             if (data.message) {
                 let message = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
                 this.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK);
+                return false;
             } else {
                 this.domain.cancelChanges();
-                this.getRiSetup().then(() => {
+                return this.getRiSetup().then(() => {
                     this.domain.loadRevisionHistoryGrid();
                     this.domain.loadRevisions = false;
-                    this.segmentScope.$broadcast('RI_SETUP_LOADED');
+                    if(!suppressEvent) {
+                        this.segmentScope.$broadcast('RI_SETUP_LOADED');
+                    }
+                    return true;
                 });
             }
         });

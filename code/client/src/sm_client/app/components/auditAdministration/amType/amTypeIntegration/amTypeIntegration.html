@@ -9,11 +9,11 @@
                             <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].UPDATE_SUPPLIER_SURVEY_RESULTS}}">{{vm.vari[0].UPDATE_SUPPLIER_SURVEY_RESULTS}}</legend>
                             <div class="row">
                                 <div class="col-md-6">
-                                    <input type="radio" ng-model="vm.domain.currentSelectedRecord.VUpdateResults" ng-change="vm.dataChanged()" value="M"/>
+                                    <input type="radio" ng-model="vm.domain.currentSelectedRecord.vupdateResults" ng-change="vm.dataChanged()" value="M"/>
                                     <label>{{vm.vari[0].MANUAL}}</label>
                                 </div>
                                 <div class="col-md-6">
-                                    <input type="radio" ng-model="vm.domain.currentSelectedRecord.VUpdateResults" ng-change="vm.dataChanged()" value="A"/>
+                                    <input type="radio" ng-model="vm.domain.currentSelectedRecord.vupdateResults" ng-change="vm.dataChanged()" value="A"/>
                                     <label>{{vm.vari[0].AUTOMATIC}}</label>
                                 </div>
                             </div>
@@ -38,7 +38,7 @@
                                     ng-change="vm.dataChanged()"
                                     ng-disabled="vm.isScreenReadOnly"
                                 >
-                                <option ng-repeat="select in vm.statusCodeList"value="{{select}}">{{select}}</option>
+                                <option ng-repeat="select in vm.statusCodeList track by $index" value="{{select}}">{{select}}</option>
                                 </select>
                             </div>
                         </div> 
@@ -54,7 +54,7 @@
                                     ng-change="vm.dataChanged()"
                                     ng-disabled="vm.isScreenReadOnly"
                                 >
-                                <option ng-repeat="select in vm.statusCodeList"value="{{select}}">{{select}}</option>
+                                <option ng-repeat="select in vm.statusCodeList  track by $index" value="{{select}}">{{select}}</option>
                                 </select>
                             </div>
                         </div>

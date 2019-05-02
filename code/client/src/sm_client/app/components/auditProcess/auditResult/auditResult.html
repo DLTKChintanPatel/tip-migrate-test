@@ -2,6 +2,12 @@
     <div id="parentId">
 
         <div  class="white-bk">
+            <div class="row" style="margin-left: 0px;margin-right: 0px">
+                <div class="pull-right">
+                    <button class="btn btn-sm btn-primary" type="button" name="button" ng-hide="!vm.isFromAmUIConfig || vm.userData.menuAccessMap.AMfrmAmType472.accessType != 'E'"
+                        ng-click="vm.addDataSegment()">{{vm.vari[0].ADD_DATA_SEGMENT}}</button>
+                </div>
+            </div>
             <div ng-hide="vm.domain.isFromUIConfiguration" class="row">
                 <div class="col-sm-12">
                     <tipgrid
@@ -120,6 +126,18 @@
                                             </div>
                                         </div>
                                     </div>
+                                    <div class="col-sm-8 ">
+                                        <fieldset class="scheduler-border">
+                                            <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].REVIEW_APPROVAL}}">{{vm.vari[0].REVIEW_APPROVAL}}</legend>
+                                            <div class="row">
+                                                <button class="btn btn-primary btn-md" type="button"ng-if="vm.params.auditApproved != 'T'" ng-disabled="!vm.canMarkApproved();" ng-click="vm.markApproved()">{{vm.vari[0].MARK_AS_APPROVED}}</button>
+                                                <button class="btn btn-primary btn-md" type="button"ng-if="vm.params.auditApproved == 'T'" ng-disabled="!vm.canMarkUnapproved();" ng-click="vm.markUnapproved()">{{vm.vari[0].MARK_AS_UNAPPROVED}}</button>
+                                            </div>
+                                            <div class="row">{{vm.vari[0].AUDIT_APPROVED}}&nbsp;<input type="checkbox" ng-disabled="true" ng-true-value="'T'" ng-false-value="'F'" ng-model="vm.params.auditApproved"></div>
+                                            <div class="row">{{vm.vari[0].APPROVED_BY}}&nbsp;<input type="text" readonly ng-model="vm.params.whoApproved"></div>
+                                            <div class="row">{{vm.vari[0].DATE_APPROVED}}&nbsp;<input type="datetime" readonly ng-model="vm.params.dateApproved"></div>
+                                        </fieldset>
+                                    </div>
                                 </div>
                             </div>
                         </div>
@@ -143,26 +161,11 @@
                     </div>
                 </div>
             </div>
-            <div class="fixed-footer-button">
-                <div class="div-display-inline">
-                    <button class="btn btn-primary btn-md" type="button" name="button" ng-hide="vm.isAuditReadOnly || vm.domain.isFromUIConfiguration || !vm.auditCriteriaAndDetails" ng-click="vm.saveAudit()">{{vm.vari[0].SAVE}}</button>
-                </div>
-                <div class="div-display-inline" style="margin-left:15px" ng-hide="!vm.checkForCaRequired()">
-                    <button class="btn btn-primary btn-md" type="button" name="button"  ng-click="vm.generateCA()">{{vm.vari[0].GENERATE_CA}}</button>
-                </div>
+            <div class="fixed-footer-button" style="z-index: 1000">
                 <div class="div-display-inline" style="margin-left:15px" ng-show="vm.domain.isFromUIConfiguration">
                     <button class="btn btn-primary btn-md" type="button" name="button"  ng-click="vm.saveConfiguration()">{{vm.vari[0].SAVE_CONFIGURATION}}</button>
                 </div>
-                <div class="div-display-inline" style="margin-left:15px">
-                    <button class="btn btn-primary btn-md" type="button" name="button" ng-hide="vm.isAuditReadOnly || vm.domain.isFromUIConfiguration || !vm.auditCriteriaAndDetails" ng-click="vm.reassignAmPrompt()">{{vm.vari[0].REASSIGN}}</button>
-                </div>
-                <div  ng-hide="vm.domain.isFromUIConfiguration" class="div-display-inline" style="margin-left:15px">
-                    <a>
-                    <button id="offlineButton" ng-click="vm.offlineAudit()" class="btn btn-primary btn-md"  type="submit" name="button">
-                        <i class="fa fa-dashboard"></i>
-                    </button>
-                    </a>
-                </div>
+                
             </div>
             <div ng-include="'./app/common/html/global/validationTypeInfo.html'" ng-show="vm.domain.isFromUIConfiguration"></div>
         </div>
@@ -291,3 +294,5 @@
 <tipzoommemoform lang='vm.vari[0]' pagescope='vm'></tipzoommemoform>
 
 <tipinfodrilldownform lang='vm.vari[0]' pagescope='vm'></tipinfodrilldownform>
+<!-- Data segment find form -->
+<tipdatasegmentfindform lang='vm.vari[0]' pagescope='vm'></tipdatasegmentfindform>

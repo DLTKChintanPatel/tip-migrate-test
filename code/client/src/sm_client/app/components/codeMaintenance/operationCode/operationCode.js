@@ -20,6 +20,7 @@ import operationCodeDetails from './operationCodeDetails/operationCodeDetails';
 import operationCustomDataCapture from './operationCustomDataCapture/operationCustomDataCapture';
 import operationCodeSkillLevelRelation from './operationCodeSkillLevelRelation/operationCodeSkillLevelRelation';
 import operationCodeDefectRelation from './operationCodeDefectRelation/operationCodeDefectRelation';
+import dataSegment from './../../../components/codeMaintenance/dataSegment/dataSegment';
 
 let operationCode = angular.module('app.operationcode', [
     'ui.router',
@@ -31,6 +32,7 @@ let operationCode = angular.module('app.operationcode', [
     operationCustomDataCapture.name,
     operationCodeSkillLevelRelation.name,
     operationCodeDefectRelation.name
+    dataSegment.name
 ])
     .config(($stateProvider, $urlRouterProvider)=>{
         $urlRouterProvider.otherwise('/');

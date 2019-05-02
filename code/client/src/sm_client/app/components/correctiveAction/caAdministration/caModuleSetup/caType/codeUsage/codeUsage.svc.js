@@ -6,9 +6,9 @@ class CodeUsageService {
         this.dataService = dataService;
     }
 
-    getCaProcessCodeListForCodeUsage(params) {
-        return this.dataService.getCaProcessCodeListForCodeUsage(params).then(result => result.data);
-    }
+    // getCaProcessCodeListForCodeUsage(params) {
+    //     return this.dataService.getCaProcessCodeListForCodeUsage(params).then(result => result.data);
+    // }
 
     static factory(dataService) {
         return new CodeUsageService(dataService);

@@ -1,4 +1,4 @@
-// LINT_TAG 35EC9F067746EAAC3B1120F4CF0018B58EE556DE3DC863A283A52FA39A393927
+// LINT_TAG DE9B8FEB3A8BF393BC7ACB054995D8DAA1BA210573C05773BFA6B4A2B95F7C82
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -61,7 +61,7 @@ class IpDefaultCriteriaController extends ComponentController {
     }
 
     getIpSetup () {
-        if (  !this.domain.ipSetup ||  !this.domain.ipSetup.ipsetupSn ) {
+        if ( !this.domain.ipSetup || !this.domain.ipSetup.ipsetupSn ) {
             this.dataService.getIpSetup( {} ).then( data => {
                 if ( data.data.message ) {
                     this.warningMessage = data.data.message;
@@ -385,7 +385,11 @@ class IpDefaultCriteriaController extends ComponentController {
                     deferred.reject();
                 } else {
                     this.aqlArrayList = [];
-                    this.aqlArrayList = data.aqlSampleList;
+                    for(let item of data.aqlSampleList) {
+                        if(this.aqlArrayList.indexOf(item.aql) == -1) {
+                            this.aqlArrayList.push(item.aql);
+                        }
+                    }
                     deferred.resolve();
                 }
             });

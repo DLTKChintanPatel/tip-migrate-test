@@ -1,4 +1,4 @@
-// LINT_TAG 58E4D3717A8264DAE7948B480771E02B6E0E7778D9F0C47DC23C330AA99610F9
+// LINT_TAG 960CB182261EFA13F7D6E2B47480178C7820A9FE8166F2BB0A2859C38B0A3744
 'use strict';
 import angular from 'angular';
 import 'angular-ui-router';
@@ -13,12 +13,13 @@ import CommonCriteriaFindForm from '../../common/commonCriteriaFindForm/commonCr
 import MemoTextFindForm from '../../common/memoTextFindForm/memoTextFindForm';
 import infoDrilldownForm from '../../common/infoDrilldownForm/infoDrilldownForm';
 import skillValidation from "../../common/skillValidation/skillValidation";
+import assetNumberFindForm  from '../../common/assetNumberFindForm/assetNumberFindForm';
 // import SFEQueryPopup from '../../../common/sfeQueryPopup/sfeQueryPopup';  , 'sfequerypopup'
 // import WorkOrderFindForm from '../../../common/workOrderFindForm/workOrderFindForm';
 // import PartNumberFindForm from '../../../common/partNumberFindForm/partNumberFindForm';
 
 let ipInspectInspect = angular.module('ipinspectinspect', [
-	'ui.router','dx','ngSanitize','app.common', 'grid', 'commoncriteriafindform', 'memotextfindform', 'infodrilldownform', skillValidation.name
+	'ui.router','dx','ngSanitize','app.common', 'grid', 'commoncriteriafindform', 'memotextfindform', 'infodrilldownform', skillValidation.name, assetNumberFindForm.name
 ])
     .config(($stateProvider, $urlRouterProvider)=>{
         $urlRouterProvider.otherwise('/');

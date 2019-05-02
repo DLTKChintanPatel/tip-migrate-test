@@ -1,4 +1,4 @@
-// LINT_TAG F377BAD1FA11887AA0A66298E53F694870ED8A81BD1F934E8F7CF228E06C8D1D
+// LINT_TAG 5AF32FAB77768D8ABECA27D781CC9FE9F296DB909BB7535DF9F2901DB92ADA27
 'use strict';
 import $log from 'hlog';
 
@@ -33,7 +33,7 @@ class ProcessToCommonCriteriaService {
                 "alignment":    'center',
                 "dataField":    'criteriaCode',
                 "allowEditing": false,
-                "caption":      lang.SPECIFIC_CRIT_CODE,
+                "caption":      lang.COMMON_CRITERIA_CODE,
                 // "cellTemplate":   ( container, options ) => { // NOT WORKING, when you click edit you completely lose the button to open the findform
                 //     if ( options.data.criteriaCode ) {
                 //         container.append( `${options.data.criteriaCode} ` );
@@ -63,6 +63,7 @@ class ProcessToCommonCriteriaService {
             {
                 "alignment":    'center',
                 "dataField":    'dateRevised',
+                "dataType" : 'date',
                 "caption":      lang.DATE_REVISED,
                 "allowEditing": false,
                 "cssClass":     'readonly'

@@ -22,12 +22,6 @@ class TmPersonnelMasterController extends ComponentController {
         if ( !this.vari ) {
             this.initLanguage( $timeout );
         }
-
-        // if($stateParams && $stateParams.accessType && $stateParams.accessType == "E"){
-        //     this.domain.viewOnly = false;
-        // }else{
-        //     this.domain.viewOnly = true;
-        // }
         
         let self = this;
         $scope.$on('UPDATE_LANG', function ( ) {
@@ -105,9 +99,11 @@ class TmPersonnelMasterController extends ComponentController {
     }
 
     createNewSegment(){
+        // DDD 4/27/2019: Reverting back to Andand's orginal code. I do not have enought time to fix this as of now
         this.domain.createRecord();
         this.navToFormViewTab();
         this.segmentScope.$broadcast('CREATE_DATA');
+        // this.$state.go( "app.trainingmanagement.tmpersonnelmaster.personnelmaster", {},  { "reload": 'app.trainingmanagement.tmpersonnelmaster.personnelmaster' } );
     }
 
     triggerDelete(){
@@ -131,7 +127,7 @@ class TmPersonnelMasterController extends ComponentController {
                     this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
                     angular.element('#warningMessTmClassScheduling').modal('show');
                 } else {
-                    this.domain.originalGridData.splice(this.domain.currentRecordIndex,1);
+                    this.domain.originalGridData.splice(this.domain.currentRecordIndex, 1);
                     if(this.domain.originalGridData.length > 0){
                         if(this.domain.currentRecordIndex == 0){
                             this.domain.currentSelectedRecord = this.domain.originalGridData[this.domain.currentRecordIndex];
@@ -257,6 +253,14 @@ class TmPersonnelMasterController extends ComponentController {
 
     showPersonnelToSkillRelPrompt(oldRecord, newRecord){
         showPersonnelToSkillRelPromptModal(this, oldRecord, newRecord);
+    }
+
+    isScreenReadOnly(){
+        let isReadOnly = false; //|| !this.domain.currentSelectedRecord
+        if(this.domain.accessType != 'E'  || this.domain.currentSelectedRecord.rstatus != 'A' || this.domain.currentSelectedRecord.businessUnit != this.userData.businessUnit){
+            isReadOnly = true;
+        }
+        return isReadOnly;
     }
 }
 

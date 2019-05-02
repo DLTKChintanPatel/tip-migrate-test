@@ -1,4 +1,4 @@
-// LINT_TAG 39083638CFFB4F1290E7A1F8ACCADA5E022593AEF492D7A0E0CA3257A45EABFC
+// LINT_TAG 71A4546E8DE599E40EBFFBA1291CCA46638A432748CBDE220CBC65C538242870
 'use strict';
 import $log from 'hlog';
 
@@ -33,7 +33,7 @@ class OperationToCommonCriteriaService {
                 "alignment":    'center',
                 "dataField":    'critCode',
                 "allowEditing": false,
-                "caption":      lang.SPECIFIC_CRIT_CODE,
+                "caption":      lang.COMMON_CRITERIA_CODE,
                 "cssClass": "uppercase"
             },
             {
@@ -65,6 +65,7 @@ class OperationToCommonCriteriaService {
             {
                 "alignment":    'center',
                 "dataField":    'dateRevised',
+                "dataType" : 'date',
                 "caption":      lang.DATE_REVISED,
                 "allowEditing": false,
                 "cssClass":     'readonly'

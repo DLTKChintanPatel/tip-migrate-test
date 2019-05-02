@@ -1,4 +1,4 @@
-// LINT_TAG 98C8FB3D28E5983661F075F7AFAD497550902A515AB5EFEA48E8B0A974A0E571
+// LINT_TAG CE199018B90D0F29973CCD46C12F9D8E5BBC984EF0E7E9C9C8F3E8CD1B1E943A
 'use strict';
 import $log from 'hlog';
 import IpInspectController from '../ipInspect.controller';
@@ -7,7 +7,7 @@ import { getGridInstance, getToolBarConfig, initGridStateStoring } from '../../g
 import { checkItemMasterControl } from '../../common/itemMasterControlForm/itemMasterControlForm.controller';
 
 class IpInspectListController extends IpInspectController {
-    constructor ( ipInspectListService, dataService, $state, ipinspectdomain, $stateParams, $q, $scope, $location, $timeout, shopfloorexecutiondomain ) {
+    constructor ( ipInspectListService, dataService, $state, ipinspectdomain, $stateParams, $q, $scope, $location, $timeout, shopfloorexecutiondomain, messageDialogBoxService ) {
         super( 'ipInspectList', dataService, ipinspectdomain, ipInspectListService, $state, $stateParams, $q, $scope, $timeout );
 
         this.$stateParams = $stateParams;
@@ -15,6 +15,7 @@ class IpInspectListController extends IpInspectController {
 
         this.domain = ipinspectdomain;
         this.$scope = $scope;
+        this.messageDialogBoxService = messageDialogBoxService;
 
         this.domain.preventIPInspectionCreation = false;
         this.domain.preventIPInspectionCompletion = false;
@@ -24,6 +25,9 @@ class IpInspectListController extends IpInspectController {
             this.domain.externalDomain = shopfloorexecutiondomain;
             if ( this.domain.externalDomain ) {
                 this.domain.externalDomain.tab = 'IP';
+                if(this.domain.externalDomain.sfeViewOnly) {
+                    this.domain.IPAccess = 'V';
+                }
             }
             this.domain.locus = 'SFE';
             this.domain.sfePwAdmin = this.domain.externalDomain.sfePwAdmin;
@@ -275,24 +279,39 @@ class IpInspectListController extends IpInspectController {
     }
 
     loadIPListGrid(params) {
+        if(!params) {
+            params = {};
+        }
         this.domain.lastQuery = params;
+        params.waitingInspection = this.domain.queryCheckBoxData.waitingInspection;
+        params.startedInspection = this.domain.queryCheckBoxData.startedInspection;
+        params.completedInspection = this.domain.queryCheckBoxData.completedInspection;
         var self = this;
-        this.ipListService.queryIpList(params).then( data => {
-            if ( data.message ) {
-                self.warningMessage = self.getVariMessage(data.message);
-                angular.element( '#warningMess' ).modal( 'show' );
-            } else {
-                self.domain.ipInspectListGridData = data.records;
-                self.domain.ipMapSource = new DevExpress.data.DataSource( {
-                    "store":    self.domain.ipInspectListGridData,
-                    "paginate": false
-                } );
-                if ( self.domain.ipInspectListGridData.length > 0 ) {
-                    self.domain.ipSelectRow = null;
-                    self.domain.currentIpRecordIndex = 0;
+        if (params.queryType && params.conditions) {
+            this.ipListService.queryIpList(params).then(data => {
+                if (data.message) {
+                    self.messageDialogBoxService.show(self.getVariMessage(data.message), self.enums.MESSAGE_DIALOG_BOX.OK);
+                } else {
+                    self.domain.ipInspectListGridData = data.records;
+                    self.domain.ipMapSource = new DevExpress.data.DataSource({
+                        "store": self.domain.ipInspectListGridData,
+                        "paginate": false
+                    });
+                    if (self.domain.ipInspectListGridData.length > 0) {
+                        self.domain.ipSelectRow = null;
+                        self.domain.currentIpRecordIndex = 0;
+                    }
                 }
-            }
-        });
+            });
+        } else {
+            self.domain.ipInspectListGridData = [];
+            self.domain.ipMapSource = new DevExpress.data.DataSource({
+                "store": self.domain.ipInspectListGridData,
+                "paginate": false,
+            });
+            self.domain.ipSelectRow = null;
+            self.domain.currentIpRecordIndex = 0;
+        }
     }
 
     changeSelectedRow () {

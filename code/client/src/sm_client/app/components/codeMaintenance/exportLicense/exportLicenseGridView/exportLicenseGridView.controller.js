@@ -1,9 +1,9 @@
-// LINT_TAG 62DF3C318B55979720B6651BF5093210C7DD74DE3FADEBD2A2464515BC7B5E7
+// LINT_TAG B1810C9ED4718557C7CCB620797D4C63A1EAD58263F3D7E3BED243159BDB5296
 'use strict';
 import $log from 'hlog';
 import ExportLicenseController from './../exportLicense.controller';
 import GridController from './../../../grid/grid.controller';
-import { getGridInstance, getToolBarConfig, initGridStateStoring, activatePivotGrid, updatePivotGridConfig } from './../../../grid/grid.controller';
+import {gridDoubleClick, getGridInstance, getToolBarConfig, initGridStateStoring, activatePivotGrid, updatePivotGridConfig } from './../../../grid/grid.controller';
 
 class ExportLicenseGridViewController extends ExportLicenseController {
     constructor(exportLicenseGridViewService, dataService, $state, exportlicensedomain, $stateParams, $q, $scope, $location, $timeout, exportlicenseservice) {
@@ -67,14 +67,15 @@ class ExportLicenseGridViewController extends ExportLicenseController {
             var keys = e.component.getSelectedRowKeys();
             if(self.domain.exportLicenseListGridData.length > 0){
                 if ( keys.length == 0 &&  self.domain.currentSelectedRecord == null) {
-                    e.component.selectRowsByIndexes( 0 );
+                    //e.component.selectRowsByIndexes( 0 );
                     self.domain.currentRecordIndex = 0;
                     self.domain.currentSelectedRecord = (self.domain.exportLicenseListGridData && self.domain.exportLicenseListGridData.length > 0) ? self.domain.exportLicenseListGridData[0]: {};
                 }else{
-                    e.component.selectRowsByIndexes(self.domain.exportLicenseListGridData.indexOf(self.domain.currentSelectedRecord));
+                    //e.component.selectRowsByIndexes(self.domain.exportLicenseListGridData.indexOf(self.domain.currentSelectedRecord));
                     self.domain.currentRecordIndex = self.domain.exportLicenseListGridData.indexOf(self.domain.currentSelectedRecord);
                     self.domain.currentSelectedRecord = self.domain.exportLicenseListGridData[self.domain.exportLicenseListGridData.indexOf(self.domain.currentSelectedRecord)];
                 }
+                self.updateGridRow();
                 self.domain.copycurrentSelectedRecord = angular.copy(self.domain.currentSelectedRecord);
                 self.loadExportLicenseData(false);
             }
@@ -85,7 +86,7 @@ class ExportLicenseGridViewController extends ExportLicenseController {
             self.domain.currentRecordIndex = self.domain.exportLicenseListGridData.indexOf(e.selectedRowsData[0]);
             self.domain.currentSelectedRecord = self.domain.exportLicenseListGridData[self.domain.exportLicenseListGridData.indexOf(e.selectedRowsData[0])];
             self.domain.copycurrentSelectedRecord = angular.copy(self.domain.currentSelectedRecord);
-            //self.loadExportLicenseData(false);           
+            self.loadExportLicenseData(false);           
             }
         };
         gridConfig.onRowClick = ( e ) => {
@@ -93,7 +94,13 @@ class ExportLicenseGridViewController extends ExportLicenseController {
             if(e.data){
                 self.domain.currentSelectedRecord = e.data;
                 self.domain.copycurrentSelectedRecord = angular.copy(self.domain.currentSelectedRecord);
+            }
+            if (gridDoubleClick(e)) {
                 self.loadExportLicenseData(true);
+            }
+            else{
+                self.loadExportLicenseData(false);
+                self.updateGridRow();
             }
         };
         return gridConfig;
@@ -124,7 +131,8 @@ class ExportLicenseGridViewController extends ExportLicenseController {
             {            
                 alignment: 'center',
                 dataField: 'exportDatePrepared',
-                caption: lang.DATE_PREPARED
+                caption: lang.DATE_PREPARED,
+                dataType : 'date'
             },
             {            
                 alignment: 'center',
@@ -150,7 +158,7 @@ class ExportLicenseGridViewController extends ExportLicenseController {
                 alignment: 'center',
                 dataField: 'dateModified',
                 caption: lang.DATE_REVISED,
-                // dataType: 'date',
+                dataType: 'date',
                 // calculateCellValue: data => this.dataService.dateToFrmtDateDetailed(data.dateModified)
             },
             {            

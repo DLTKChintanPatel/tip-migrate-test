@@ -1,4 +1,4 @@
-// LINT_TAG AE7A8C06C71CAC0966A44289F2D2617E3B63117F4FC1E10E980888479B7DE16
+// LINT_TAG 10AAF02898A888CE5F7EB24D6ADA06D9B8F380C039F72CE4EB24B3532B1EF4FB
 'use strict';
 import $log from 'hlog';
 import programToNotificationRelationController from '../programToNotificationRelation.controller';
@@ -449,8 +449,8 @@ class programToNotificationRelationFormViewController extends programToNotificat
                    // asmntOrder: 0,
                    loginid:data[i].loginId,
                    //businessUnit: this.userData.businessUnit,
-                   businessUnit: "ORA",
-                   origBusinessUnit:"PRD",
+                   businessUnit: this.userData.businessUnit,
+                   origBusinessUnit: data[i].businessUnit,
                    isNew:true
                     //deptNumber: this.domain.selectedProgram.deptNumber,
                     //notification: "T",

@@ -2,25 +2,25 @@
     <div id="NCDispositionId" class="white-bk" ng-show="!vm.useDispositionManager">
         <div class="row">
             <div class="col-sm-4">
-                <button class="btn btn-default" ng-click="vm.clickFirst()">
+                <button class="btn btn-default" ng-click="vm.clickFirst()" ng-attr-title="{{vm.vari[0].FIRST_LETTER}}">
                     <span class="glyphicon glyphicon-step-backward "></span>
                 </button>
-                <button class="btn btn-default" ng-click="vm.clickPrevious()">
+                <button class="btn btn-default" ng-click="vm.clickPrevious()" ng-attr-title="{{vm.vari[0].PREVIOUS_LETTER}}">
                     <span class="glyphicon glyphicon-backward "></span>
                 </button>
-                <button class="btn btn-default" ng-click="vm.clickNext()">
+                <button class="btn btn-default" ng-click="vm.clickNext()" ng-attr-title="{{vm.vari[0].NEXT_LETTER}}">
                     <span class="glyphicon glyphicon-forward "></span>
                 </button>
-                <button class="btn btn-default" ng-click="vm.clickLast()">
+                <button class="btn btn-default" ng-click="vm.clickLast()" ng-attr-title="{{vm.vari[0].LAST_LETTER}}">
                     <span class="glyphicon glyphicon-step-forward "></span>
                 </button>
-                <button class="btn btn-default" ng-disabled="!vm.canEditThisStatus"  ng-click="vm.clickAdd()">
+                <button class="btn btn-default" ng-disabled="!vm.canEditThisStatus"  ng-click="vm.clickAdd()" ng-attr-title="{{vm.vari[0].ADD_LETTER}}">
                     <span class="glyphicon glyphicon-plus"></span>
                 </button>
-                <button class="btn btn-default" ng-disabled="vm.cannotDelete || !vm.canEditThisStatus || vm.hasDependency"  ng-click="vm.clickDelete()">
+                <button class="btn btn-default" ng-disabled="vm.cannotDelete || !vm.canEditThisStatus || vm.hasDependency"  ng-click="vm.clickDelete()" ng-attr-title="{{vm.vari[0].DELETE_LETTER}}">
                     <span class="glyphicon glyphicon-minus"></span>
                 </button>
-                <button class="btn btn-default" ng-disabled="vm.isStatusViewOnly || vm.hasDependency"  ng-click="vm.clickCancel()">
+                <button class="btn btn-default" ng-disabled="vm.isStatusViewOnly || vm.hasDependency"  ng-click="vm.clickCancel()" ng-attr-title="{{vm.vari[0].CANCEL}}">
                     <span class="glyphicon glyphicon-remove"></span>
                 </button>
             </div>
@@ -31,7 +31,7 @@
                         <button class="btn btn-sm btn-primary" type="button" name="button" ng-hide="!vm.isFromNcUIConfig" ng-click ="vm.addDataSegment()">{{vm.vari[0].ADD_DATA_SEGMENT}}</button>
                         <button class="btn btn-sm btn-primary" type="button" name="button" ng-click="vm.allocatedDeallocate()" id="allocatedDeallocate" ng-disabled="vm.isNcNonTraceable || !vm.canEditThisStatus">{{vm.vari[0].ALLOCATE_OR_DEALLOCATE}}</button>
                         <button class="btn btn-sm btn-primary" type="button" name="button" ng-click="vm.showStandardDispo()" ng-disabled="!vm.canEditThisStatus">{{vm.vari[0].STANDARD_DISPOSITION}}</button>
-                        <button class="btn btn-sm btn-primary" type="button" name="button" ng-click="vm.openTaskPlanning()"  ng-hide="vm.ncLineItem.detailTaskPlanReq == 'F'" ng-disabled="vm.isStatusViewOnly || !vm.taskPlanEnable">{{vm.vari[0].TASK_PLANNING}}</button>
+                        <button class="btn btn-sm btn-primary" type="button" name="button" ng-click="vm.openTaskPlanning()"  ng-hide="vm.ncLineItem.detailTaskPlanReq == 'F'" ng-disabled="!vm.taskPlanEnable">{{vm.vari[0].TASK_PLANNING}}</button>
                     </div>
                 </div>
             </div>
@@ -44,6 +44,24 @@
                 <tipqaui element="element" lang="vm.vari[0]"></tipqaui>
             </div>
             <div style="clear: both;"></div>
+        </div>
+        <div class="panel panel-default panel-border tipitem margin-betn-divs" id="panel1">
+            <div class="panel-heading">
+                <h4 class="panel-title">
+                    <a data-toggle="collapse" data-target="#subAssayCollapse" class="collapsed">{{vm.vari[0].SUBASSY_COMPONENT_PN_INFO}}</a>
+                </h4>
+            </div>
+            <div id="subAssayCollapse" class="panel-collapse collapse">
+                <div class="panel-body">
+                    <div ui-sortable="vm.sortableOptionsSubAssyView" ng-model="vm.subAssyView">
+                        <div ng-class="{'form-group  col-xs-12 col-sm-6 col-md-4 col-lg-3': element.isVisible}"
+                            ng-repeat="element in vm.subAssyView">
+                            <tipqaui element="element" lang="vm.vari[0]"></tipqaui>
+                        </div>
+                        <div style="clear: both;"></div>
+                    </div>
+                </div>
+            </div>
         </div>
         <div class="tipitem margin-betn-divs" ui-sortable="vm.sortableOptionsStandardView" ng-model="vm.standardView">
             <div class="form-group col-xs-12 col-sm-6 col-md-6" ng-hide="vm.isNcNonTraceable">
@@ -463,11 +481,11 @@
                         <div class="row">
                             <div class="col-sm-12">
                                 <tipgrid 
-                                    gridcontainer="vm.ncTypeListGridContainer" 
+                                    gridcontainer="vm.ncTypeListGridContainerFailChain" 
                                     gridconfig="vm.ncTypeListGridConfig" 
                                     results="vm.ncTypeListGridData"
                                     stategenericname="vm.ncTypeListGenericName"
-                                    selectedgridlayoutconfig="vm.selectedGridLayoutConfig[vm.ncTypeListGridContainer]"
+                                    selectedgridlayoutconfig="vm.selectedGridLayoutConfig[vm.ncTypeListGridContainerFailChain]"
                                     lang="vm.vari[0]"
                                     securitygroups= "vm.securityGroups"
                                     savestate="vm.saveGridConfigOkClick"

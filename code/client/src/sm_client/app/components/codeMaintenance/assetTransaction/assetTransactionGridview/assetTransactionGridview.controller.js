@@ -1,4 +1,4 @@
-// LINT_TAG 21F828030CD85E6A1165C601ABCA395E33384A051D5B8922C53A3E99FF52A722
+// LINT_TAG AAD0EAD034A7376727A677E091F118FF9FBD5C3D91C1ED9685CF08516872C0A9
 'use strict';
 import $log from 'hlog';
 import AssetTransactionController from '../assetTransaction.controller'
@@ -24,7 +24,7 @@ class AssetTransactionGridViewController extends AssetTransactionController {
         this.queryArg = {
             queryType: 'GT_AT',
             accessName: '',
-            useDefault: false,
+            useDefault: true,
             loadFunction: this.loadGTAssetTransData,
             autoLoad: true,
             ctx: this
@@ -100,22 +100,24 @@ class AssetTransactionGridViewController extends AssetTransactionController {
     }
 
     loadGTAssetTransData(params) {
-        params.type = this.userData.gtData.gtype;
-        params.skippable = this.userData.gtData.stockRoom;
-        //this.assetTransactionGridViewService.queryGtAssetTrans(params).then(data => {
-        this.dataService.queryGtAssetTrans(params).then( result => {
-            $log.info("queryGtAssetTrans result: ", result);
-            let data = result.data;
-            if(data.message) {
-                this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
+        if (params && this.userData && this.userData.gtData) {
+            params.type = this.userData.gtData.gtype;
+            params.skippable = this.userData.gtData.stockRoom;
+            //this.assetTransactionGridViewService.queryGtAssetTrans(params).then(data => {
+            this.dataService.queryGtAssetTrans(params).then(result => {
+                $log.info("queryGtAssetTrans result: ", result);
+                let data = result.data;
+                if (data.message) {
+                    this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
                     angular.element('#warningAssetTransList').modal('show');
-            } else {
-                this.domain.originalGridData = data.records;
-                this.domain.currentRecordIndex = null;
-                this.domain.currentSelectedRecord = null;
-                this.routingListGridData = this.domain.originalGridData;
-            }
-        });
+                } else {
+                    this.domain.originalGridData = data.records;
+                    this.domain.currentRecordIndex = null;
+                    this.domain.currentSelectedRecord = null;
+                    this.routingListGridData = this.domain.originalGridData;
+                }
+            });
+        }
     }
 
     getListGridColumns(lang) {

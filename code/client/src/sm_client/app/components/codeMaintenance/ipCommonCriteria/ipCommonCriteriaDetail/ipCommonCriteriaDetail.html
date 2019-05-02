@@ -67,13 +67,13 @@
         <div class="col-md-3">
             <div style="margin-top:14px">
                 <!-- <label><div dx-check-box="vm.checkBoxState" ng-model="vm.requireRevision"  ng-change="vm.dataChanged()"></div> {{vm.vari[0].REVISION_REQUIRED}}</label> -->
-                <label><input type="checkbox" ng-model="vm.critRecord.requireRevision" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.dataChanged()"> {{vm.vari[0].REVISION_REQUIRED}}</label>
+                <label><input type="checkbox" ng-disabled="vm.isScreenReadOnly" ng-model="vm.critRecord.requireRevision" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.dataChanged()"> {{vm.vari[0].REVISION_REQUIRED}}</label>
             </div>
         </div>
         <div class="col-md-3">
             <div style="margin-top:14px">
                 <!-- <label><div dx-check-box="vm.checkBoxState" ng-change="vm.dataChanged()"  ng-model="vm.prvntIfPriorCritIncmp" ></div> {{vm.vari[0].PREVENT_PROCESSING_PRIOR_CRIT_CODE_INCOMP}}</label> -->
-                <label><input type="checkbox" ng-model="vm.critRecord.prvntIfPriorCritIncmp" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.dataChanged()"> {{vm.vari[0].PREVENT_PROCESSING_PRIOR_CRIT_CODE_INCOMP}}</label>
+                <label><input type="checkbox" ng-disabled="vm.isScreenReadOnly" ng-model="vm.critRecord.prvntIfPriorCritIncmp" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.dataChanged()"> {{vm.vari[0].PREVENT_PROCESSING_PRIOR_CRIT_CODE_INCOMP}}</label>
             </div>
         </div>
     </div>
@@ -85,13 +85,13 @@
                     <div class="col-md-6 col-sm-6 col-xs-12">
                         <div>
                             <!-- <label><div dx-check-box="vm.checkBoxState" ng-change="vm.dataChanged()" ng-model="vm.firstarticle" ></div> {{vm.vari[0].FIRST_ARTICLE}}</label> -->
-                            <label><input type="checkbox" ng-model="vm.critRecord.firstarticle" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.dataChanged()"> {{vm.vari[0].FIRST_ARTICLE}}</label>
+                            <label><input type="checkbox" ng-disabled="vm.isScreenReadOnly" ng-model="vm.critRecord.firstarticle" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.dataChanged()"> {{vm.vari[0].FIRST_ARTICLE}}</label>
                         </div>
                     </div>
                     <div class="col-md-6 col-sm-6 col-xs-12">
                         <div>
                             <!-- <label><div dx-check-box="vm.checkBoxState" ng-change="vm.dataChanged()" ng-model="vm.lotByLot" ></div> {{vm.vari[0].STANDARD_LOT}}</label> -->
-                            <label><input type="checkbox" ng-model="vm.critRecord.lotByLot" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.dataChanged()"> {{vm.vari[0].STANDARD_LOT}}</label>
+                            <label><input type="checkbox" ng-disabled="vm.isScreenReadOnly" ng-model="vm.critRecord.lotByLot" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.dataChanged()"> {{vm.vari[0].STANDARD_LOT}}</label>
                         </div>
                     </div>
                 </div>
@@ -99,13 +99,13 @@
                     <div class="col-md-6 col-sm-6 col-xs-12">
                         <div>
                             <!-- <label><div dx-check-box="vm.checkBoxState" ng-change="vm.dataChanged()" ng-model="vm.rework" ></div> {{vm.vari[0].REWORK}}</label> -->
-                            <label><input type="checkbox" ng-model="vm.critRecord.rework" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.dataChanged()"> {{vm.vari[0].REWORK}}</label>
+                            <label><input type="checkbox" ng-disabled="vm.isScreenReadOnly" ng-model="vm.critRecord.rework" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.dataChanged()"> {{vm.vari[0].REWORK}}</label>
                         </div>
                     </div>
                     <div class="col-md-6 col-sm-6 col-xs-12">
                         <div>
                             <!-- <label><div dx-check-box="vm.checkBoxState" ng-change="vm.dataChanged()" ng-model="vm.engineering" ></div> {{vm.vari[0].ENGINEERING}}</label> -->
-                            <label><input type="checkbox" ng-model="vm.critRecord.engineering" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.dataChanged()"> {{vm.vari[0].ENGINEERING}}</label>
+                            <label><input type="checkbox" ng-disabled="vm.isScreenReadOnly" ng-model="vm.critRecord.engineering" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.dataChanged()"> {{vm.vari[0].ENGINEERING}}</label>
                         </div>
                     </div>
                 </div>          
@@ -193,7 +193,7 @@
                     <div class="col-sm-6" >
                         <div>
                             <!-- <label><div dx-check-box="vm.checkBoxState" ng-change="vm.dataChanged()" ng-model="vm.allowAttributeSpecs" ></div> {{vm.vari[0].SHOW_MEASUREMENT_LIMITS}}</label> -->
-                            <label><input type="checkbox" ng-disabled="vm.critRecord.measurementReq != 'T'" ng-model="vm.critRecord.allowAttributeSpecs" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.dataChanged()"> {{vm.vari[0].SHOW_MEASUREMENT_LIMITS}}</label>
+                            <label><input type="checkbox" ng-disabled="vm.isScreenReadOnly || vm.critRecord.measurementReq != 'T'" ng-model="vm.critRecord.allowAttributeSpecs" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.dataChanged()"> {{vm.vari[0].SHOW_MEASUREMENT_LIMITS}}</label>
                         </div>                 
                     </div>
                 </div>
@@ -235,7 +235,7 @@
                     <div class="col-sm-6">
                         <div>
                             <!-- <label><div dx-check-box="vm.checkBoxState" ng-change="vm.dataChanged()" ng-model="vm.toolNumbersRequired" ></div> {{vm.vari[0].REQUIRE_TOOL_NUMBER_ENTRY}}</label> -->
-                            <label><input type="checkbox" ng-model="vm.critRecord.toolNumbersRequired" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.requiredToolChanged()"> {{vm.vari[0].REQUIRE_TOOL_NUMBER_ENTRY}}</label>
+                            <label><input type="checkbox" ng-disabled="vm.isScreenReadOnly" ng-model="vm.critRecord.toolNumbersRequired" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.requiredToolChanged()"> {{vm.vari[0].REQUIRE_TOOL_NUMBER_ENTRY}}</label>
                         </div>                
                     </div>
                     <div class="col-sm-6" >
@@ -345,23 +345,20 @@
                     <div class="col-sm-12">
                         <div class="row margin-btn-rows">
                             <div class="col-sm-6">
-                                <label class="section-font-size-header">{{ vm.vari[0].GD_AND_T }}</label>
-                            </div>
-                            <div class="col-sm-6">
-                                <label class="wrap-lablel" style="width:160px;" ng-attr-title="{{vm.vari[0].POS_TOLERANCE}}">{{vm.vari[0].UNIT_OF_MEASURE }}</label>
-                                <input type="text" ng-change="vm.dataChanged()" ng-disabled="vm.isScreenReadOnly || vm.critRecord.measurementReq != 'T'" ng-model="vm.critRecord.units2" class="form-control" ng-class="{'required-field': vm.drawRedBorder}"/> 
-                            </div>
-                        </div>
-                        <div class="row margin-btn-rows">
-                            <div class="col-sm-6">
                                 <label class="wrap-lablel" style="width:160px;" ng-attr-title="{{vm.vari[0].GD_AND_T}}">{{vm.vari[0].GD_AND_T }}</label>
-                                <select class="form-control" ng-model="vm.critRecord.gdtPrimary" ng-disabled="vm.isScreenReadOnly || vm.critRecord.measurementReq != 'T'">
-                                    <option ng-repeat="select in vm.gdtPrimaryList" value="{{select}}">{{select}}</option>
+                                <select class="form-control" style="font-family: verisurfgdt;" ng-model="vm.critRecord.gdtPrimary" ng-change="vm.dataChanged()" ng-disabled="vm.isScreenReadOnly || vm.critRecord.measurementReq != 'T'">
+                                    <option ng-repeat="select in vm.gdtPrimaryList"value="{{select}}">{{select}}</option>
                                 </select>
                             </div>
                             <div class="col-sm-6">
                                 <label class="wrap-lablel" style="width:160px;" ng-attr-title="{{vm.vari[0].DESCRIPTION}}">{{vm.vari[0].DESCRIPTION }}</label>
-                                <input type="text" ng-model="vm.gdtDescription" ng-disabled="vm.isScreenReadOnly" class="form-control" ng-class="{'required-field': vm.drawRedBorder}" readonly/> 
+                                <input type="text" ng-model="vm.critRecord.gdtDescription" ng-change="vm.dataChanged()" style="font-family: verisurfgdt;" ng-disabled="vm.isScreenReadOnly || vm.critRecord.measurementReq != 'T'" class="form-control" ng-class="{'required-field': vm.drawRedBorder}"/> 
+                            </div>
+                        </div>
+                        <div class="row margin-btn-rows">
+                            <div class="col-sm-6">
+                                <label class="wrap-lablel" style="width:160px;" ng-attr-title="{{vm.vari[0].POS_TOLERANCE}}">{{vm.vari[0].UNIT_OF_MEASURE }}</label>
+                                <input type="text" ng-change="vm.dataChanged()" ng-disabled="vm.isScreenReadOnly || vm.critRecord.measurementReq != 'T'" ng-model="vm.critRecord.units2" class="form-control" ng-class="{'required-field': vm.drawRedBorder}"/> 
                             </div>
                         </div>
                     </div>

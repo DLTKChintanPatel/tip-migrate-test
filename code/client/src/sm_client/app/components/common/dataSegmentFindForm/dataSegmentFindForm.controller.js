@@ -1,4 +1,4 @@
-// LINT_TAG BA2D9703D1B0722F2BABC5FFC008F6387369D0DEC4C9D203ADC12150991EB455
+// LINT_TAG 5A78951EC5E4F48616EB98EC39AAEE4627FFBF109AF768244D9D63B22B110982
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -42,11 +42,15 @@ class DataSegmentFindFormController {
             label: self.segmentName,
             elementType: self.segmentType? self.segmentType.id : "",
             businessUnit: self.userData.businessUnit,
-            appliesToNc: lookupParams.appliesTo == 'NC' ? "T" : null,
-            appliesToCh: lookupParams.appliesTo == 'CH' ? "T" : null,
-            appliesToRi: lookupParams.appliesTo == 'RI' ? "T" : null,
+            appliesToNC: lookupParams.appliesTo == 'NC' ? "T" : null,
+            appliesToCH: lookupParams.appliesTo == 'CH' ? "T" : null,
+            appliesToAM: lookupParams.appliesTo == 'AM' ? "T" : null,
+            appliesToDM: lookupParams.appliesTo == 'DM' ? "T" : null,
+            appliesToGT: lookupParams.appliesTo == 'GT' ? "T" : null,
+            appliesToCA: lookupParams.appliesTo == 'CA' ? "T" : null,
+            appliesToRI: lookupParams.appliesTo == 'RI' ? "T" : null,
             appliesToOperation: lookupParams.appliesTo == 'OPERATION' ? 'T' : null,
-            appliesToIp: lookupParams.appliesTo == 'IP' ? 'T' : null
+            appliesToIP: lookupParams.appliesTo == 'IP' ? 'T' : null
         };
         self.dataService.findCustomElement(params).then(data =>{
             if(data.data.message){
@@ -63,7 +67,7 @@ class DataSegmentFindFormController {
     getDataSegmentListGridConfig(){
         let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
         gridConfig.columns = this.getDataSegmentListGridColumns(this.vari[0], );
-        gridConfig.height = 320
+        gridConfig.height = 320;
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {   
             $log.info('onContentReady');
@@ -126,37 +130,73 @@ class DataSegmentFindFormController {
             },
             {            
                 alignment: 'center',
-                dataField: 'appliesToNc',
+                dataField: 'appliesToNC',
                 caption: lang.APPLIES_TO_NC_NAME,
                 calculateCellValue: function (data) {
-                    let cellvalue = (data.appliesToNc == 'T' || data.appliesToNc == true)? true: false;
+                    let cellvalue = (data.appliesToNC == 'T' || data.appliesToNC == true)? true: false;
                     return cellvalue;
                 }
             },
             {            
                 alignment: 'center',
-                dataField: 'appliesToRi',
+                dataField: 'appliesToRI',
                 caption: lang.APPLIES_TO_RI,
                 calculateCellValue: function (data) {
-                    let cellvalue = (data.appliesToRi == 'T' || data.appliesToRi == true)? true: false;
+                    let cellvalue = (data.appliesToRI == 'T' || data.appliesToRI == true)? true: false;
                     return cellvalue;
                 }
             },
             {            
                 alignment: 'center',
-                dataField: 'appliesToIp',
+                dataField: 'appliesToIP',
                 caption: lang.APPLIES_TO_IP,
                 calculateCellValue: function (data) {
-                    let cellvalue = (data.appliesToIp == 'T' || data.appliesToIp == true)? true: false;
+                    let cellvalue = (data.appliesToIP == 'T' || data.appliesToIP == true)? true: false;
                     return cellvalue;
                 }
             },
             {            
                 alignment: 'center',
-                dataField: 'appliesToCh',
+                dataField: 'appliesToCH',
                 caption: lang.APPLIES_TO_CH,
                 calculateCellValue: function (data) {
-                    let cellvalue = (data.appliesToCh == 'T' || data.appliesToCh == true)? true: false;
+                    let cellvalue = (data.appliesToCH == 'T' || data.appliesToCH == true)? true: false;
+                    return cellvalue;
+                }
+            },
+            {            
+                alignment: 'center',
+                dataField: 'appliesToAM',
+                caption: lang.APPLIES_TO_AM,
+                calculateCellValue: function (data) {
+                    let cellvalue = (data.appliesToAM == 'T' || data.appliesToAM == true)? true: false;
+                    return cellvalue;
+                }
+            },
+            {            
+                alignment: 'center',
+                dataField: 'appliesToDM',
+                caption: lang.APPLIES_TO_DM,
+                calculateCellValue: function (data) {
+                    let cellvalue = (data.appliesToDM == 'T' || data.appliesToDM == true)? true: false;
+                    return cellvalue;
+                }
+            },
+            {            
+                alignment: 'center',
+                dataField: 'appliesToGT',
+                caption: lang.APPLIES_TO_GT,
+                calculateCellValue: function (data) {
+                    let cellvalue = (data.appliesToGT == 'T' || data.appliesToGT == true)? true: false;
+                    return cellvalue;
+                }
+            },
+            {            
+                alignment: 'center',
+                dataField: 'appliesToCA',
+                caption: lang.APPLIES_TO_CA,
+                calculateCellValue: function (data) {
+                    let cellvalue = (data.appliesToCA == 'T' || data.appliesToCA == true)? true: false;
                     return cellvalue;
                 }
             }

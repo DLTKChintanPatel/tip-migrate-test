@@ -11,6 +11,7 @@ class ShopFloorExecutionDomain {
         TIC.set( this, {} );
         AP.set( this, {} );
         $log.info( "shopFloorDomain" );
+        this.subscriptionId = -1;
         this.showSfeHeader = true;
         this.isOperationAccesible = true;
         this.fullScreenDisable = true;

@@ -1,4 +1,4 @@
-// LINT_TAG CBF228C3594A717643B30668DDAD76D64ED405D982DE7D235B5AF9251FC1260C
+// LINT_TAG F22912E5B3258392C454B59961BD09AD76A625496BA2EF1FA50F6420325A6EE
 'use strict';
 import $log from 'hlog';
 
@@ -155,13 +155,19 @@ class ShopFloorExecutionService {
             },
             {
                 alignment: 'center',
-                dataField: 'preventIfPriorInComplete',
+                dataField: 'businessUnit',
+                caption: lang.BUSINESS_UNIT,
+                visible:false,
+            },
+            {
+                alignment: 'center',
+                dataField: 'preventIfPriorIncomplete',
                 caption: lang.PREVENT_PROCESSING_IF_PRIOR_OPERATIONS_ARE_INCOMPLETE,
                 allowEditing: false,
                 dataType: 'boolean',
                 width: 190,
                 calculateCellValue: function (data) {
-                    let cellvalue = (data.preventIfPriorInComplete == 'T' || data.preventIfPriorInComplete == true) ? true : false;
+                    let cellvalue = (data.preventIfPriorIncomplete == 'T' || data.preventIfPriorIncomplete == true) ? true : false;
                     return cellvalue;
                 }
             },
@@ -428,6 +434,7 @@ class ShopFloorExecutionService {
                 "dataField": 'dateModified',
                 "allowEditing": false,
                 "visible": true,
+                "dataType" : 'date',
                 "caption": lang.DATE_REVISED,
                 "cssClass": 'readonly'
             },

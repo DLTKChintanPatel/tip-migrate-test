@@ -1,4 +1,4 @@
-// LINT_TAG 19458B6C1EB8C3D251D9DAAECB0E21D32C32948681C297FFB7ADFBB6A83E36AC
+// LINT_TAG 7A02FE3F2DE8DB76BE43B43DAF79AE30EF4AEBB2B6490F2237CA20B5E470F6A
 'use strict';
 import $log from 'hlog';
 
@@ -230,11 +230,6 @@ class ncDispositionService {
         let columns = [
             {
                 alignment: 'center',
-                dataField: 'factoryCode',
-                caption: lang.STANDARD_TEXT_CODE
-            },
-            {
-                alignment: 'center',
                 dataField: 'shortDesc',
                 caption: lang.STANDARD_TEXT_CODE
             },
@@ -283,6 +278,7 @@ class ncDispositionService {
             {
                 alignment: 'center',
                 dataField: 'dateModified',
+                dataType : 'date',
                 caption: lang.DATE_MODIFIED
             },
             {
@@ -521,6 +517,7 @@ class ncDispositionService {
             }, {
                 alignment: "center",
                 allowEditing: false,
+                dataType : 'date',
                 caption: lang.DATE_COMPLETED,
                 dataField: 'dateActionCompleted'
             }, {
@@ -531,6 +528,7 @@ class ncDispositionService {
             }, {
                 alignment: "center",
                 allowEditing: false,
+                dataType : 'date',
                 caption: lang.DATE_INSPECTED,
                 dataField: 'dateInspected'
             }            
@@ -576,6 +574,7 @@ class ncDispositionService {
             }, {
                 alignment: "center",
                 allowEditing: false,
+                dataType : 'date',
                 caption: lang.DATE_COMPLETED,
                 dataField: 'dateActionCompleted'
             }, {
@@ -586,6 +585,7 @@ class ncDispositionService {
             }, {
                 alignment: "center",
                 allowEditing: false,
+                dataType : 'date',
                 caption: lang.DATE_INSPECTED,
                 dataField: 'dateInspected'
             } , {
@@ -596,6 +596,7 @@ class ncDispositionService {
             } , {
                 alignment: "center",
                 allowEditing: false,
+                dataType : 'date',
                 caption: lang.DATE_MODIFIED,
                 dataField: 'dateModified'
             }               

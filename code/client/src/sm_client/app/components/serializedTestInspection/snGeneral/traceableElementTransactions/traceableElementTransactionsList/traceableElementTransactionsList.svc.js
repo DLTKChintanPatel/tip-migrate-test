@@ -1,4 +1,4 @@
-// LINT_TAG 9947AC6864F4AB5A3DDA842A299626304457E0E00F67EA960D094883F41E2E6C
+// LINT_TAG 396CF03279A03863D95226BD1B827BAE6C3289A0E1F0B70F0E21E87E713951CA
 'use strict';
 import $log from 'hlog';
 
@@ -57,12 +57,12 @@ class traceableElementTransactionsListService {
                  alignment: 'center',
                  dataField: 'operator',
                  caption: lang.OPERATOR,
-                 cellTemplate: (container, options) => {
-                     if(options.data.operator) {
-                         container.append(`${options.data.operator} `);
-                         container.append($compile(`<i class="glyphicon glyphicon-info-sign show-pointer" ng-click="vm.drilldownOperator(${options.rowIndex})"></i>`)($scope));
-                     }
-                 }
+                //  cellTemplate: (container, options) => {
+                //      if(options.data.operator) {
+                //          container.append(`${options.data.operator} `);
+                //          container.append($compile(`<i class="glyphicon glyphicon-info-sign show-pointer" ng-click="vm.drilldownOperator(${options.rowIndex})"></i>`)($scope));
+                //      }
+                //  }
              },
              {
                  alignment: 'center',
@@ -84,12 +84,12 @@ class traceableElementTransactionsListService {
                  alignment: 'center',
                  dataField: 'whoModified',
                  caption: lang.REVISED_BY,
-                 cellTemplate: (container, options) => {
-                     if(options.data.whoModified) {
-                         container.append(`${options.data.whoModified} `);
-                         container.append($compile(`<i class="glyphicon glyphicon-info-sign show-pointer" ng-click="vm.drilldownRevisedBy(${options.rowIndex})"></i>`)($scope));
-                     }
-                 }
+                //  cellTemplate: (container, options) => {
+                //      if(options.data.whoModified) {
+                //          container.append(`${options.data.whoModified} `);
+                //          container.append($compile(`<i class="glyphicon glyphicon-info-sign show-pointer" ng-click="vm.drilldownRevisedBy(${options.rowIndex})"></i>`)($scope));
+                //      }
+                //  }
              },
              {
                  alignment: 'center',
@@ -121,12 +121,12 @@ class traceableElementTransactionsListService {
                  alignment: 'center',
                  dataField: 'operresp',
                  caption: lang.OPERATOR_RESPONSIBLE,
-                 cellTemplate: (container, options) => {
-                     if(options.data.operresp) {
-                         container.append(`${options.data.operresp} `);
-                         container.append($compile(`<i class="glyphicon glyphicon-info-sign show-pointer" ng-click="vm.drilldownOperatorResponsible(${options.rowIndex})"></i>`)($scope));
-                     }
-                 }
+                //  cellTemplate: (container, options) => {
+                //      if(options.data.operresp) {
+                //          container.append(`${options.data.operresp} `);
+                //          container.append($compile(`<i class="glyphicon glyphicon-info-sign show-pointer" ng-click="vm.drilldownOperatorResponsible(${options.rowIndex})"></i>`)($scope));
+                //      }
+                //  }
              },
              {
                  alignment: 'center',
@@ -228,11 +228,11 @@ class traceableElementTransactionsListService {
                  dataField: 'dateCodeQuantity',
                  caption: lang.QUANTITY
              },
-             {
-                 alignment: 'center',
-                 dataField: 'itemType',
-                 caption: lang.ITEM_TYPE
-             },
+            //  {
+            //      alignment: 'center',
+            //      dataField: 'itemType',
+            //      caption: lang.ITEM_TYPE
+            //  },
              {
                  alignment: 'center',
                  dataField: 'project',
@@ -256,11 +256,13 @@ class traceableElementTransactionsListService {
              {
                  alignment: 'center',
                  dataField: 'jobDate',
+                 dataType : 'date',
                  caption: lang.WORK_ORDER_DATE_RELEASED
              },
              {
                  alignment: 'center',
                  dataField: 'schCompleteDate',
+                 dataType : 'date',
                  caption: lang.WORK_ORDER_DATE_COMPLETION_SCHEDULED
              },
              {

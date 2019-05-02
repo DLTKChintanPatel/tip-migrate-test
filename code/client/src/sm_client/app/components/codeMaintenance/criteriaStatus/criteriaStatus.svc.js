@@ -1,4 +1,4 @@
-// LINT_TAG FF8D103ECEC2F24E1F444161AD64F31FFC40D0838DB1D5F866424EBE1E360D5A
+// LINT_TAG 52AFECA4FF63B4D6900C94625427B049C90D4B378E4B9FECAD34502E0645E63A
 'use strict';
 
 class CriteriaStatusService {
@@ -96,7 +96,8 @@ class CriteriaStatusService {
             {
                 alignment: 'center',
                 dataField: 'dateModified',
-                caption: lang.DATE_REVISED
+                caption: lang.DATE_REVISED,
+                dataType : 'date'
             },
             {
                 alignment: 'center',
@@ -114,6 +115,10 @@ class CriteriaStatusService {
 
     updateSaveCriteriaStatus(params) {
         return this.dataService.updateSaveCriteriaStatus(params).then(result => result.data);
+    }
+
+    deleteOrReactivateCriteriaStatus(params) {
+        return this.dataService.deleteOrReactivateCriteriaStatus(params).then(result => result.data);
     }
     
     static factory ( dataService ) {

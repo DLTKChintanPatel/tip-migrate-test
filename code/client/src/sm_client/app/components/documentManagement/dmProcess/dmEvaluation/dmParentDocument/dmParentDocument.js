@@ -1,4 +1,4 @@
-// LINT_TAG D9F0B8F5AD5AE5EF7EE03A1CE58344916BB4288B74D2CE500CC2AEBEF621C7CE
+// LINT_TAG BB82D01B9812E45344F1D752F4AA0D36E1DA9F4E6DE46B30F2B5986E2BA33F1A
 'use strict';
 import angular from 'angular';
 import 'angular-ui-router';
@@ -19,18 +19,21 @@ import programfindform from '../../../../common/programFindForm/programFindForm'
 import FactoryFindForm from '../../../../common/factoryFindForm/factoryFindForm';
 import DepartmentFindForm from '../../../../common/departmentFindForm/departmentFindForm';
 import loginidfindform from '../../../../common/loginIdFindForm/loginIdFindForm';
-import opendmcategoryFindForm  from '../../../../common/dmCategoryFindForm/dmCategoryFindForm';
-import  ProductGroupFindForm  from '../../../../common/productGroupFindForm/productGroupFindForm';
-import  ProductSubGroupFindForm  from '../../../../common/productSubGroupFindForm/productSubGroupFindForm';
-import  openkeywordFindForm  from '../../../../common/keywordFindForm/keywordFindForm';
-import  LocationFindForm from '../../../../common/locationFindForm/locationFindForm';
-import  AuditFindForm from '../../../../common/auditFindForm/auditFindForm';
-import  ReceiverFindForm from '../../../../common/receiverFindForm/receiverFindForm';
-import  PoNumberFindForm from '../../../../common/poNumberFindForm/poNumberFindForm';
+import opendmcategoryFindForm from '../../../../common/dmCategoryFindForm/dmCategoryFindForm';
+import ProductGroupFindForm from '../../../../common/productGroupFindForm/productGroupFindForm';
+import ProductSubGroupFindForm from '../../../../common/productSubGroupFindForm/productSubGroupFindForm';
+import openkeywordFindForm from '../../../../common/keywordFindForm/keywordFindForm';
+import LocationFindForm from '../../../../common/locationFindForm/locationFindForm';
+import AuditFindForm from '../../../../common/auditFindForm/auditFindForm';
+import ReceiverFindForm from '../../../../common/receiverFindForm/receiverFindForm';
+import PoNumberFindForm from '../../../../common/poNumberFindForm/poNumberFindForm';
+import LinkedNcCreationPrompt from '../../../../common/linkedNcCreationPrompt/linkedNcCreationPrompt';
+import DataSegmentFindForm from '../../../../common/dataSegmentFindForm/dataSegmentFindForm';
+
 let dmParentDocument = angular.module('dmparentdocument', [
     'ui.router','dx','ngSanitize','app.common', 'grid','partnumberfindform', 'adminuidrawer', 'tipqauicomponent', 'customerfindform', 'supplierfindform', 'projectfindform', 'contractfindform', 'programfindform',
      ,FactoryFindForm.name, DepartmentFindForm.name, loginidfindform.name, opendmcategoryFindForm.name, openkeywordFindForm.name, ProductGroupFindForm.name, ProductSubGroupFindForm.name, LocationFindForm.name,
-     AuditFindForm.name, ReceiverFindForm.name, PoNumberFindForm.name,
+     AuditFindForm.name, ReceiverFindForm.name, PoNumberFindForm.name, DataSegmentFindForm.name, LinkedNcCreationPrompt.name,
 ])
     .config(($stateProvider, $urlRouterProvider)=>{
         $urlRouterProvider.otherwise('/');

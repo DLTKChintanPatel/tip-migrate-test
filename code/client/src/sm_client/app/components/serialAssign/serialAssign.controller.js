@@ -1,4 +1,4 @@
-// LINT_TAG ACC032F4175AAAC40513F1182C007170B41529AF23DEE90E94D72CD03FDB18FB
+// LINT_TAG 4E0F9FEFE8A9C53AC4FA7E8C3CFA9CD2D22E916CA73296964338D621E44A13C3
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -18,6 +18,9 @@ class SerialAssignController extends ComponentController {
         this.fromState = $stateParams.fromState;
         this.serialAssignService = serialAssignService;
         this.dataService = dataService;
+        if($stateParams && $stateParams.accessType){
+            this.accessType = $stateParams.accessType;
+        }
 
         this.vari = this.dataService.returnLanguage();
         this.userData = this.dataService.getUser().getUserData();
@@ -25,12 +28,12 @@ class SerialAssignController extends ComponentController {
             this.getPwadmin().then(() => {
                 this.choice = "B";
                 this.reassignCount = 0;
-                if (!this.userData.menuAccessMap.SFEfrmGSerialAssignments822) {
+                if (!this.accessType) {
                     this.warningMessage = "You are not authorized to access serial assignment";
                     this.$state.go('error', { data: this.warningMessage });
-                } else if (this.userData.menuAccessMap.SFEfrmGSerialAssignments822.accessType == "E") {
+                } else if (this.accessType == "E") {
                     this.viewOnly = false;
-                } else if (this.userData.menuAccessMap.SFEfrmGSerialAssignments822.accessType == "V") {
+                } else if (this.accessType == "V") {
                     this.viewOnly = true;
                 }
                 this.userCanEdit = !this.viewOnly;
@@ -232,6 +235,7 @@ class SerialAssignController extends ComponentController {
         gridConfig.height = 200;
         gridConfig.bindingOptions = {
             "dataSource": 'vm.results',
+            "editing.allowUpdating": 'vm.gridcanedit'
         };
         gridConfig.onSelectionChanged = ( selectedRows ) => {
             this.canCreateConfig = this.canCreateConfiguration( selectedRows.selectedRowsData );
@@ -268,12 +272,15 @@ class SerialAssignController extends ComponentController {
         gridConfig.height = 200;
         gridConfig.editing = {
             "mode": 'row',
-            "allowUpdating": true,
-            "allowDeleting": true,
-            "allowAdding": true
+            // "allowUpdating": true,
+            // "allowDeleting": true,
+            // "allowAdding": true
         };
         gridConfig.bindingOptions = {
-            "dataSource":            'vm.results'
+            "dataSource":            'vm.results',
+            "editing.allowUpdating": 'vm.gridcanedit',
+            "editing.allowDeleting": 'vm.gridcanedit',
+            "editing.allowAdding": 'vm.gridcanedit'
         };
 
         gridConfig.onSelectionChanged = ( e ) => {
@@ -864,11 +871,12 @@ class SerialAssignController extends ComponentController {
         this.lookUpUIElementById.partRevision.isReadOnly = this.snSetup.revFromBomRecv == "N" ? false : true;
         this.lookUpUIElementById.totPhantomAssign.isVisible = ( this.snSetup.allowPhantomSnAssign == 'T' );
 
-        this.canUnAssign = !this.rejectedItemMasterControl;
+        this.canUnAssign = this.canEditThisPage && !this.rejectedItemMasterControl;
         this.canAutoAssign = ( this.canEditThisPage && this.itemMaster.autoGenSerialNumber == "S" && this.workOrderType && this.workOrderType.autoAssignSerialNumbers == "T" && !this.rejectedItemMasterControl );
         this.canManualAssign = ( this.canEditThisPage && ( this.itemMaster.autoGenSerialNumber == "O" || this.snPwadmin.allowManualSnAssign == "T" ) && !this.rejectedItemMasterControl);
-        this.reassignGridCanEdit = !this.rejectedItemMasterControl;
-        this.viewOnly = this.rejectedItemMasterControl;
+        this.assignGridCanEdit = this.canEditThisPage && !this.rejectedItemMasterControl;
+        this.reassignGridCanEdit = this.canEditThisPage && !this.rejectedItemMasterControl;
+        this.viewOnly = !this.canEditThispage && this.rejectedItemMasterControl;
     }
 
     openWorkOrderFind () {
@@ -1580,9 +1588,9 @@ class SerialAssignController extends ComponentController {
                 self.assignGridData = data.assignedSerialNumberList ? data.assignedSerialNumberList : [];
                 self.updateHeaderQtys();
                 self.enableDisableFields();
-                //if(this.autoAssignmentInProgress) {
-                    this.autoOpenCreateConfig( this.assignGridData );
-                //}
+                if(self.assignGridData && self.assignGridData.length > 0) {
+                    self.autoOpenCreateConfig( self.assignGridData );
+                }
             }
         } );
         this.proceedNoUid = false;

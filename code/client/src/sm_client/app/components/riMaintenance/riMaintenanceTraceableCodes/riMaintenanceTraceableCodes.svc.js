@@ -1,4 +1,4 @@
-// LINT_TAG D2D4C5771A4AB4F081B44EEC0DA0EA51DCAFF40A63DC47F5923E7ADCDE77E2AD
+// LINT_TAG F63013ABCB9714BC5337651D36939BCD842DA18B996E3E8EB25306737FC2391F
 'use strict';
 class ReceivingInspectionTraceableCodesService {
     constructor(dataService) {
@@ -107,6 +107,7 @@ class ReceivingInspectionTraceableCodesService {
                 allowEditing: false,
                 alignment: 'center',
                 dataField: 'dateTransact',
+                dataType : 'date',
                 caption: lang.DATE_TRANSACTED
             },
             {

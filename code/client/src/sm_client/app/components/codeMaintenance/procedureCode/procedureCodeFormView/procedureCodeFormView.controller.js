@@ -1,4 +1,4 @@
-// LINT_TAG A1D37C52DB95CCF58242FCD7DC7EC4D47308F1D90849DF0354753A96B91C95DF
+// LINT_TAG 3F488C81F0977CB08F55F66268D0B4D419F97E687D2882B755C689F9D42430DA
 'use strict';
 import ProcedureCodeController from '../procedureCode.controller'
 
@@ -60,8 +60,8 @@ class ProcedureCodeFormViewController extends ProcedureCodeController {
             if(self.record.commRefNum && self.record.commRefNum != ""){
                 self.saveData(self.record);
             }else{
-                self.warningMessage = self.vari[0].PROCEDURE_CODE;
-                this.warningMessOkClickAction = () => {
+                self.warningMessage = self.vari[0].ENTER_PROCEDURE_CODE;
+                self.warningMessOkClickAction = () => {
                     setTimeout(() => { $('#commRefNum').focus(); }, 500);
                 }
                 angular.element('#warningMessProcedureCodeFormView').modal('show');

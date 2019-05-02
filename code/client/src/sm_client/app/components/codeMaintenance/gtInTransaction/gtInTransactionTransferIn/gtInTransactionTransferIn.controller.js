@@ -1,4 +1,4 @@
-// LINT_TAG 6938F2745A97E6EE2FB258DCE2FFFB4C1E16480BE0CB320F0AD9BDD0D55306B4
+// LINT_TAG 9E3D75457E305CFDB4B7B8BD4C12FD5F4C51992A1DCA9D94652DF712DC0C53E0
 'use strict';
 import $log from 'hlog';
 import gtInTransactionController from '../gtintransaction.controller'
@@ -26,7 +26,7 @@ class gtInTransactionTransferInController extends gtInTransactionController {
 
         this.routingListGridData = []
         let params={
-            businessUnit:"ORA"
+            businessUnit: this.userData.businessUnit
         };
         this.TransactionInListData(params)
         .then(data=>{
@@ -155,7 +155,8 @@ class gtInTransactionTransferInController extends gtInTransactionController {
             {
                 alignment: 'center',
                 dataField: 'shipperDate',
-                caption: lang.DATE_OF_SHIPPER_DOCUMENT
+                caption: lang.DATE_OF_SHIPPER_DOCUMENT,
+                dataType : 'date'
             },
             {
                 alignment: 'center',
@@ -175,7 +176,8 @@ class gtInTransactionTransferInController extends gtInTransactionController {
             {
                 alignment: 'center',
                 dataField: 'lastCalDate',
-                caption: lang.DATE_LAST_CALIBRATED
+                caption: lang.DATE_LAST_CALIBRATED,
+                dataType : 'date'
             },
             {
                 alignment: 'center',
@@ -190,12 +192,14 @@ class gtInTransactionTransferInController extends gtInTransactionController {
             {
                 alignment: 'center',
                 dataField: 'recalcCalDue',
-                caption: lang.DATE_OF_EXPECTED_RETURN
+                caption: lang.DATE_OF_EXPECTED_RETURN,
+                dataType : 'date'
             },
             {
                 alignment: 'center',
                 dataField: 'outDate',
-                caption: lang.DATE_SENT
+                caption: lang.DATE_SENT,
+                dataType : 'date'
             },
             {
                 alignment: 'center',
@@ -225,12 +229,14 @@ class gtInTransactionTransferInController extends gtInTransactionController {
             {
                 alignment: 'center',
                 dataField: 'calDueDate',
-                caption: lang.DATE_NEXT_CALIBRATION_DUE
+                caption: lang.DATE_NEXT_CALIBRATION_DUE,
+                dataType : 'date'
             },
             {
                 alignment: 'center',
                 dataField: 'shipperAuthDate',
-                caption: lang.DATE_OF_ATHORIZING_DOCUMENT
+                caption: lang.DATE_OF_ATHORIZING_DOCUMENT,
+                dataType : 'date'
             },
             {
                 alignment: 'center',
@@ -255,7 +261,8 @@ class gtInTransactionTransferInController extends gtInTransactionController {
             {
                 alignment: 'center',
                 dataField: 'calStatus',
-                caption: lang.DATE_CALIBRATION_COMPLETED
+                caption: lang.DATE_CALIBRATION_COMPLETED,
+                dataType : 'date'
             },
             {
                 alignment: 'center',

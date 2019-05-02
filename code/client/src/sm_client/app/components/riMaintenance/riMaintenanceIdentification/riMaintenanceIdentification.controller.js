@@ -1,4 +1,4 @@
-// LINT_TAG B770461F64327C9EFCB8445B1BCC8F223E84FA04919C68306D252F117221AFDC
+// LINT_TAG 46D614CC9A8A7D8A0EE3B51109F9A450FF71CBA443FFCB5E6A3A5B92A01DB4F6
 'use strict';
 import $log from 'hlog';
 import RiMaintenanceController from '../riMaintenance.controller'
@@ -27,9 +27,12 @@ import { openPartFamilyFindForm } from '../../common/partFamilyFindForm/partFami
 import { openCustomerFindForm } from '../../common/customerFindForm/customerFindForm.controller';
 import { openAlternatePartFindForm } from '../../common/alternatePartFindForm/alternatePartfindForm.controller';
 import { openPartGroupFindForm } from '../../common/partGroupFindForm/partGroupFindForm.controller';
+import { openManufacturerFindForm } from '../../common/manufacturerFindForm/manufacturerFindForm.controller';
+import { openZoomMemoForm } from '../../common/zoomMemoForm/zoomMemoForm.controller';
+import { openRISerialNumberModal } from '../../receivingInspection/receivingInspectionModals/RISerialNumber/RISerialNumber.controller';
+import { openRITraceabilityModal } from '../../receivingInspection/receivingInspectionModals/RITraceability/RITraceability.controller';
+import { openRiAuditTrailModal } from '../../receivingInspection/receivingInspectionModals/RiAuditTrail/RiAuditTrail.controller';
 
-import {openRISerialNumberModal} from '../../receivingInspection/receivingInspectionModals/RISerialNumber/RISerialNumber.controller';
-import {openRITraceabilityModal} from '../../receivingInspection/receivingInspectionModals/RITraceability/RITraceability.controller';
 class RiMaintenanceIdentificationController extends RiMaintenanceController {
     constructor(riMaintenanceIdentificationService, dataService, $state, riMaintenanceDomain, $stateParams, $q, $scope, $location, $timeout, riMaintenanceService, messageDialogBoxService, riParametersDomain) {
         super("riMaintenanceIdentification", riMaintenanceIdentificationService, dataService, $state, riMaintenanceDomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService);
@@ -469,6 +472,79 @@ class RiMaintenanceIdentificationController extends RiMaintenanceController {
         ];
         this.criticalView = [
             {
+                "id": "receiverNum",
+                "elementType": "input",
+                "displayLabelID": "RECEIVER_NUMBER",
+                "isVisible": true,
+                "isReadOnly": !this.domain.recordNew,
+                "isRequired": false,
+                "drawRedBorder": false,
+                "dataSourceName": "domain.modifiedRiIdentRec.riRecord",
+                "maxlength": 255,
+                "bindValue": "receiverNum",
+                "ngChangeEventName": "valueChanged",
+                "isLockIconVisible": false,
+                "isRequiredIconVisible": false,
+                "isLookupIconVisible": false,
+                "isNullIconVisible": false,
+                "isValidationIconVisible": false
+            },
+            {
+                "id": "risn",
+                "elementType": "input",
+                "displayLabelID": "SEQUENCE_NUMBER",
+                "isVisible": true,
+                "isReadOnly": true,
+                "isRequired": false,
+                "drawRedBorder": false,
+                "dataSourceName": "domain.modifiedRiIdentRec.riRecord",
+                "maxlength": 255,
+                "bindValue": "risn",
+                "ngChangeEventName": "valueChanged",
+                "isLockIconVisible": false,
+                "isRequiredIconVisible": false,
+                "isLookupIconVisible": false,
+                "isNullIconVisible": false,
+                "isValidationIconVisible": false
+            },
+            {
+                "id": "inspPriority",
+                "elementType": "input",
+                "displayLabelID": "PRIORITY",
+                "isVisible": true,
+                "isReadOnly": true,
+                "isRequired": false,
+                "drawRedBorder": false,
+                "dataSourceName": "domain.modifiedRiIdentRec.riRecord",
+                "maxlength": 255,
+                "bindValue": "inspPriority",
+                "ngChangeEventName": "valueChanged",
+                "isLockIconVisible": false,
+                "isRequiredIconVisible": false,
+                "isLookupIconVisible": false,
+                "isNullIconVisible": false,
+                "isValidationIconVisible": false
+            },
+            {
+                "id": "enterpriseIdentifier",
+                "elementType": "input",
+                "displayLabelID": "ENTERPRISE_IDENTIFIER",
+                "isVisible": true,
+                "isReadOnly": this.domain.isFieldsReadOnly,
+                "isRequired": false,
+                "drawRedBorder": false,
+                "dataSourceName": "domain.modifiedRiIdentRec.riRecord",
+                "maxlength": 255,
+                "bindValue": "enterpriseIdentifier",
+                "ngChangeEventName": "valueChanged",
+                "isLockIconVisible": false,
+                "isRequiredIconVisible": false,
+                "isLookupIconVisible": false,
+                "isNullIconVisible": false,
+                "isValidationIconVisible": false
+            },
+            
+            {
                 "id": "partNumber",
                 "elementType": "searchableinput",
                 "displayLabelID": "PART_NUMBER",
@@ -524,6 +600,25 @@ class RiMaintenanceIdentificationController extends RiMaintenanceController {
                 "isLookupIconVisible": false,
                 "isNullIconVisible": false,
                 "isValidationIconVisible": false
+            },
+            {
+                "id": "partCriticalityCode",
+                "elementType": "searchableinput",
+                "displayLabelID": "PART_CRITICALITY_CODE",
+                "isVisible": true,
+                "isReadOnly": this.domain.isFieldsReadOnly,
+                "isRequired": false,
+                "drawRedBorder": false,
+                "dataSourceName": "domain.modifiedRiIdentRec.riRecord",
+                "maxlength": 255,
+                "bindValue": "partCriticalityCode",
+                "ngChangeEventName": "handlePartCriticalityCodeUpdate",
+                "isLockIconVisible": false,
+                "isRequiredIconVisible": false,
+                "isLookupIconVisible": false,
+                "isNullIconVisible": false,
+                "isValidationIconVisible": false,
+                "ngClickEventName": "openPartCriticalityFindForm"
             },
             {
                 "id": "supplier",
@@ -584,16 +679,16 @@ class RiMaintenanceIdentificationController extends RiMaintenanceController {
                 "dropdownselection": 'siteCodeList',
             },
             {
-                "id": "inspPriority",
+                "id": "unitOfMeasure",
                 "elementType": "input",
-                "displayLabelID": "PRIORITY",
+                "displayLabelID": "UNIT_OF_MEASURE",
                 "isVisible": true,
-                "isReadOnly": true,
+                "isReadOnly": this.domain.isFieldsReadOnly,
                 "isRequired": false,
                 "drawRedBorder": false,
                 "dataSourceName": "domain.modifiedRiIdentRec.riRecord",
                 "maxlength": 255,
-                "bindValue": "inspPriority",
+                "bindValue": "unitOfMeasure",
                 "ngChangeEventName": "valueChanged",
                 "isLockIconVisible": false,
                 "isRequiredIconVisible": false,
@@ -601,25 +696,7 @@ class RiMaintenanceIdentificationController extends RiMaintenanceController {
                 "isNullIconVisible": false,
                 "isValidationIconVisible": false
             },
-            {
-                "id": "partCriticalityCode",
-                "elementType": "searchableinput",
-                "displayLabelID": "PART_CRITICALITY_CODE",
-                "isVisible": true,
-                "isReadOnly": this.domain.isFieldsReadOnly,
-                "isRequired": false,
-                "drawRedBorder": false,
-                "dataSourceName": "domain.modifiedRiIdentRec.riRecord",
-                "maxlength": 255,
-                "bindValue": "partCriticalityCode",
-                "ngChangeEventName": "handlePartCriticalityCodeUpdate",
-                "isLockIconVisible": false,
-                "isRequiredIconVisible": false,
-                "isLookupIconVisible": false,
-                "isNullIconVisible": false,
-                "isValidationIconVisible": false,
-                "ngClickEventName": "openPartCriticalityFindForm"
-            },
+            
             {
                 "id": "poNumber",
                 "elementType": "input",
@@ -637,42 +714,6 @@ class RiMaintenanceIdentificationController extends RiMaintenanceController {
                 "isLookupIconVisible": true,
                 "isNullIconVisible": true,
                 "isValidationIconVisible": true
-            },
-            {
-                "id": "releaseNum",
-                "elementType": "input",
-                "displayLabelID": "RELEASE_NUMBER",
-                "isVisible": true,
-                "isReadOnly": this.domain.isFieldsReadOnly, // || this.domain.riSetup.lockPoFld == 'T',
-                "isRequired": false, // this.domain.riSetup.poNumberValidate == 'V',
-                "drawRedBorder": false,
-                "dataSourceName": "domain.modifiedRiIdentRec.riRecord",
-                "maxlength": 255,
-                "bindValue": "releaseNum",
-                "ngChangeEventName": "valueChanged",
-                "isLockIconVisible": false,
-                "isRequiredIconVisible": false,
-                "isLookupIconVisible": false,
-                "isNullIconVisible": false,
-                "isValidationIconVisible": false
-            },
-            {
-                "id": "partCriticalityDesc",
-                "elementType": "input",
-                "displayLabelID": "PART_CRITICALITY_DESCRIPTION",
-                "isVisible": true,
-                "isReadOnly": true,
-                "isRequired": false,
-                "drawRedBorder": false,
-                "dataSourceName": "domain.modifiedRiIdentRec",
-                "maxlength": 255,
-                "bindValue": "partCriticalityDesc",
-                "ngChangeEventName": "valueChanged",
-                "isLockIconVisible": false,
-                "isRequiredIconVisible": false,
-                "isLookupIconVisible": false,
-                "isNullIconVisible": false,
-                "isValidationIconVisible": false
             },
             {
                 "id": "lineNumber",
@@ -693,52 +734,16 @@ class RiMaintenanceIdentificationController extends RiMaintenanceController {
                 "isValidationIconVisible": false
             },
             {
-                "id": "receiverNum",
+                "id": "releaseNum",
                 "elementType": "input",
-                "displayLabelID": "RECEIVER_NUMBER",
+                "displayLabelID": "RELEASE_NUMBER",
                 "isVisible": true,
-                "isReadOnly": !this.domain.recordNew,
-                "isRequired": false,
+                "isReadOnly": this.domain.isFieldsReadOnly, // || this.domain.riSetup.lockPoFld == 'T',
+                "isRequired": false, // this.domain.riSetup.poNumberValidate == 'V',
                 "drawRedBorder": false,
                 "dataSourceName": "domain.modifiedRiIdentRec.riRecord",
                 "maxlength": 255,
-                "bindValue": "receiverNum",
-                "ngChangeEventName": "valueChanged",
-                "isLockIconVisible": false,
-                "isRequiredIconVisible": false,
-                "isLookupIconVisible": false,
-                "isNullIconVisible": false,
-                "isValidationIconVisible": false
-            },
-            {
-                "id": "enterpriseIdentifier",
-                "elementType": "input",
-                "displayLabelID": "ENTERPRISE_IDENTIFIER",
-                "isVisible": true,
-                "isReadOnly": this.domain.isFieldsReadOnly,
-                "isRequired": false,
-                "drawRedBorder": false,
-                "dataSourceName": "domain.modifiedRiIdentRec.riRecord",
-                "maxlength": 255,
-                "bindValue": "enterpriseIdentifier",
-                "ngChangeEventName": "valueChanged",
-                "isLockIconVisible": false,
-                "isRequiredIconVisible": false,
-                "isLookupIconVisible": false,
-                "isNullIconVisible": false,
-                "isValidationIconVisible": false
-            },
-            {
-                "id": "risn",
-                "elementType": "input",
-                "displayLabelID": "SEQUENCE_NUMBER",
-                "isVisible": true,
-                "isReadOnly": true,
-                "isRequired": false,
-                "drawRedBorder": false,
-                "dataSourceName": "domain.modifiedRiIdentRec.riRecord",
-                "maxlength": 255,
-                "bindValue": "risn",
+                "bindValue": "releaseNum",
                 "ngChangeEventName": "valueChanged",
                 "isLockIconVisible": false,
                 "isRequiredIconVisible": false,
@@ -765,25 +770,6 @@ class RiMaintenanceIdentificationController extends RiMaintenanceController {
                 "isValidationIconVisible": false
             },
             {
-                "id": "workOrder",
-                "elementType": "searchableinput",
-                "displayLabelID": "WORK_ORDER",
-                "isVisible": true,
-                "isReadOnly": this.domain.isFieldsReadOnly,
-                "isRequired": false,
-                "drawRedBorder": false,
-                "dataSourceName": "domain.modifiedRiIdentRec.riRecord",
-                "maxlength": 255,
-                "bindValue": "workOrder",
-                "ngChangeEventName": "valueChanged",
-                "isLockIconVisible": false,
-                "isRequiredIconVisible": false,
-                "isLookupIconVisible": false,
-                "isNullIconVisible": false,
-                "isValidationIconVisible": false,
-                "ngClickEventName": "openWorkOrderFindForm"
-            },
-            {
                 "id": "lotQty",
                 "elementType": "number",
                 "displayLabelID": "LOT_QUANTITY",
@@ -802,6 +788,45 @@ class RiMaintenanceIdentificationController extends RiMaintenanceController {
                 "isNullIconVisible": false,
                 "isValidationIconVisible": false
             },
+            {
+                "id": "partCriticalityDesc",
+                "elementType": "input",
+                "displayLabelID": "PART_CRITICALITY_DESCRIPTION",
+                "isVisible": true,
+                "isReadOnly": true,
+                "isRequired": false,
+                "drawRedBorder": false,
+                "dataSourceName": "domain.modifiedRiIdentRec",
+                "maxlength": 255,
+                "bindValue": "partCriticalityDesc",
+                "ngChangeEventName": "valueChanged",
+                "isLockIconVisible": false,
+                "isRequiredIconVisible": false,
+                "isLookupIconVisible": false,
+                "isNullIconVisible": false,
+                "isValidationIconVisible": false
+            },
+            
+            {
+                "id": "workOrder",
+                "elementType": "searchableinput",
+                "displayLabelID": "WORK_ORDER",
+                "isVisible": true,
+                "isReadOnly": this.domain.isFieldsReadOnly,
+                "isRequired": false,
+                "drawRedBorder": false,
+                "dataSourceName": "domain.modifiedRiIdentRec.riRecord",
+                "maxlength": 255,
+                "bindValue": "workOrder",
+                "ngChangeEventName": "valueChanged",
+                "isLockIconVisible": false,
+                "isRequiredIconVisible": false,
+                "isLookupIconVisible": false,
+                "isNullIconVisible": false,
+                "isValidationIconVisible": false,
+                "ngClickEventName": "openWorkOrderFindForm"
+            },
+            
             {
                 "id": "qtyOpen",
                 "elementType": "number",
@@ -952,24 +977,7 @@ class RiMaintenanceIdentificationController extends RiMaintenanceController {
                 "isNullIconVisible": false,
                 "isValidationIconVisible": false
             },
-            {
-                "id": "unitOfMeasure",
-                "elementType": "input",
-                "displayLabelID": "UNIT_OF_MEASURE",
-                "isVisible": true,
-                "isReadOnly": this.domain.isFieldsReadOnly,
-                "isRequired": false,
-                "drawRedBorder": false,
-                "dataSourceName": "domain.modifiedRiIdentRec.riRecord",
-                "maxlength": 255,
-                "bindValue": "unitOfMeasure",
-                "ngChangeEventName": "valueChanged",
-                "isLockIconVisible": false,
-                "isRequiredIconVisible": false,
-                "isLookupIconVisible": false,
-                "isNullIconVisible": false,
-                "isValidationIconVisible": false
-            },
+            
             {
                 "id": "stepOrder",
                 "elementType": "input",
@@ -1707,7 +1715,7 @@ class RiMaintenanceIdentificationController extends RiMaintenanceController {
             },
             {
                 "id": "manufacturer",
-                "elementType": "input",
+                "elementType": "searchableinput",
                 "displayLabelID": "MANUFACTURER",
                 "isVisible": true,
                 "isReadOnly": this.domain.isFieldsReadOnly,
@@ -1723,6 +1731,7 @@ class RiMaintenanceIdentificationController extends RiMaintenanceController {
                 "isNullIconVisible": true,
                 "isValidationIconVisible": true,
                 "isDrilldown": true,
+                "ngClickEventName": 'openManufacturerFindForm',
                 "drilldownClickEventName": "manufacturerDrillDownOpen"
             },
             {
@@ -1800,7 +1809,7 @@ class RiMaintenanceIdentificationController extends RiMaintenanceController {
             },
             {
                 "id": "customerNumber",
-                "elementType": "input",
+                "elementType": "searchableinput",
                 "displayLabelID": "CUSTOMER",
                 "isVisible": true,
                 "isReadOnly": this.domain.isFieldsReadOnly,
@@ -1850,7 +1859,7 @@ class RiMaintenanceIdentificationController extends RiMaintenanceController {
                 "dataSourceName": "domain.modifiedRiIdentRec.riRecord",
                 "bindValue": "riComment",
                 "ngChangeEventName": "valueChanged",
-                //"zoomMemoEventName": "openZoomMemoForm",
+                "zoomMemoEventName": "openZoomMemoForm",
                 "isLockIconVisible": false,
                 "isRequiredIconVisible": false,
                 "isLookupIconVisible": false,
@@ -2146,6 +2155,20 @@ class RiMaintenanceIdentificationController extends RiMaintenanceController {
         }
     }
 
+    openManufacturerFindForm(data) {
+        angular.element('#manufacturerQuery').modal('show');
+        openManufacturerFindForm(this);
+    }
+
+
+    manufacturerFindFormGridClickOK(data) {
+        angular.element('#manufacturerQuery').modal('hide');
+        if(data && data.length > 0 && data[0].manufacturer) {
+            this.domain.modifiedRiIdentRec.riRecord.manufacturer = data[0].manufacturer;
+            this.valueChanged();
+        }
+    }
+
     // Info Drill Down / Spy Glass
 
     whoModifiedDrillDownOpen() {
@@ -2159,12 +2182,12 @@ class RiMaintenanceIdentificationController extends RiMaintenanceController {
 
     supplierDrillDownOpen() {
         // TODO: replace UNKNOWN with the correct value
-        this.showInfoDrilldownFrom(this.domain.modifiedRiIdentRec.riRecord.supplier, this.vari[0].SUPPLIER, this.enums.INFO_DRILLDOWN_TYPE.UNKNOWN);
+        this.showInfoDrilldownFrom(this.domain.modifiedRiIdentRec.riRecord.supplier, this.vari[0].SUPPLIER, this.enums.INFO_DRILLDOWN_TYPE.SUPPLIER);
     }
 
     commRefNumDrillDownOpen() {
         // TODO: replace UNKNOWN with the correct value
-        this.showInfoDrilldownFrom(this.domain.modifiedRiIdentRec.riRecord.commRefNum, this.vari[0].COMMODITY_CODE, this.enums.INFO_DRILLDOWN_TYPE.UNKNOWN);
+        this.showInfoDrilldownFrom(this.domain.modifiedRiIdentRec.riRecord.commRefNum, this.vari[0].COMMODITY_CODE, this.enums.INFO_DRILLDOWN_TYPE.COMMODITY);
     }
 
     startedByDrillDownOpen() {
@@ -2177,12 +2200,12 @@ class RiMaintenanceIdentificationController extends RiMaintenanceController {
 
     manufacturerDrillDownOpen() {
         // TODO: replace UNKNOWN with the correct value
-        this.showInfoDrilldownFrom(this.domain.modifiedRiIdentRec.riRecord.manufacturer, this.vari[0].MANUFACTURER, this.enums.INFO_DRILLDOWN_TYPE.UNKNOWN);
+        this.showInfoDrilldownFrom(this.domain.modifiedRiIdentRec.riRecord.manufacturer, this.vari[0].MANUFACTURER, this.enums.INFO_DRILLDOWN_TYPE.MANUFACTURER);
     }
 
     customerNumberDrillDownOpen() {
         // TODO: replace UNKNOWN with the correct value
-        this.showInfoDrilldownFrom(this.domain.modifiedRiIdentRec.riRecord.customerNumber, this.vari[0].CUSTOMER, this.enums.INFO_DRILLDOWN_TYPE.UNKNOWN);
+        this.showInfoDrilldownFrom(this.domain.modifiedRiIdentRec.riRecord.customerNumber, this.vari[0].CUSTOMER, this.enums.INFO_DRILLDOWN_TYPE.CUSTOMER);
     }
 
     showInfoDrilldownFrom(fieldData, caption, type) {
@@ -2202,6 +2225,13 @@ class RiMaintenanceIdentificationController extends RiMaintenanceController {
         openRISerialNumberModal();
         this.scope.$broadcast('INITIALIZE_SERIAL_MODAL');
     }
+
+    openZoomMemoForm(element) {
+        this.zoomElement = element;
+        angular.element("#zoomMemo").modal("show")
+        openZoomMemoForm(this);
+    }
+
 
     updateSerialList(data) {
         this.transactList = angular.copy(data);
@@ -2266,6 +2296,17 @@ class RiMaintenanceIdentificationController extends RiMaintenanceController {
                 $("#" + parentId).css("width", "100%").css("width", "-=240px");
             }
         })
+    }
+    
+    viewAuditTrail() {
+        if(this.domain.modifiedRiIdentRec.riRecord && !this.domain.recordNew) {
+            let params = {
+                risn: this.domain.modifiedRiIdentRec.riRecord.risn,
+                receiverNum: this.domain.modifiedRiIdentRec.riRecord.receiverNum,
+                businessUnit: this.domain.modifiedRiIdentRec.riRecord.businessUnit
+            };
+            openRiAuditTrailModal(params);
+        }
     }
 }
 

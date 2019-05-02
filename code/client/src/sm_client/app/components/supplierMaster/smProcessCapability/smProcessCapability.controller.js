@@ -1,4 +1,4 @@
-// LINT_TAG F5CA36BB78C4CCDCF80FFDDCE36A30024EFF85EE1BA08D777E0D0ECF41A7E78E
+// LINT_TAG EF782AACFA5141FC238D7133FCB0D7AFCFD1DB1C25AB7F97661D5DF2B288A086
 'use strict';
 import $log from 'hlog';
 import SupplierMasterController from '../supplierMaster.controller';
@@ -92,6 +92,14 @@ class SmProcessCapabilityController extends SupplierMasterController {
             }
             self.loadProcessCapabilities();    
         }); 
+
+        $scope.$on('SR_RECORD_SAVE', function () {
+            self.saveProcessCapability();
+        });
+
+        $scope.$on('SR_RECORD_CANCEL', function () {
+            self.cancelProcessCapability();
+        });
 
     }
 
@@ -276,10 +284,12 @@ class SmProcessCapabilityController extends SupplierMasterController {
                     angular.element('#warningMess').modal('show');
                     if (data.messageType == 'INFO' && data.success) { // Refresh grid datasource only if some thing changed
                         this.smProcessCapabilityGridData = data.supplierProcessCapabilities;
+                        this.domain.dataEdited = false;
                     }
                 } else {
                     if(data.success){ // Refresh grid datasource only if some thing changed
                         this.smProcessCapabilityGridData = data.supplierProcessCapabilities;
+                        this.domain.dataEdited = false;
                     }
                 }
             });

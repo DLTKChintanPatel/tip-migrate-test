@@ -1,4 +1,4 @@
-// LINT_TAG E99079E7E31C5E53A9C353C250EB8271F2A8CA0953AD22BF3A3964D41BFE2098
+// LINT_TAG 63D09160ECF7CC4F78396E7319B20E321F6885F11ED3C3E04869EE636F16EF32
 'use strict';
 import $log from 'hlog';
 import GtTypeController from '../gtType.controller';
@@ -13,8 +13,8 @@ class GtTypeIntegrationController extends GtTypeController {
     //     this.domain = gttypedomain;
     //     this.parentScope = $scope.$parent.$parent;
 		//this.gtTypeService = gtTypeService;
-    constructor(gtTypeIntegrationModuleService, dataService, $state, gttypedomain, $stateParams, $q, $scope, $timeout){
-        super('gtTypeIntegrationModule', dataService, gttypedomain, gtTypeIntegrationModuleService, $state, $stateParams, $q, $scope, $timeout);
+    constructor(gtTypeIntegrationModuleService, dataService, $state, gttypedomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService){
+        super('gtTypeIntegrationModule', dataService, gttypedomain, gtTypeIntegrationModuleService, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService);
         // super.activate();
         this.dataService = dataService;
         this.scope = $scope;
@@ -27,12 +27,12 @@ class GtTypeIntegrationController extends GtTypeController {
         //this.manageScreenAccess();
 
         let self = this;
-        if (this.domain.currentSelectedRecord){
-            this.record = angular.copy(this.domain.currentSelectedRecord);
-            this.record.usingNcTrace=this.domain.currentSelectedRecord.usingNcTrace;//="T"?true:false;
-            this.record.reqNcClsCalComplete=this.domain.currentSelectedRecord.reqNcClsCalComplete;//0="T"?true:false;
-            this.record.reqNcCalComplete=this.domain.currentSelectedRecord.reqNcCalComplete;//="T"?true:false;
-        }
+        // if (this.domain.currentSelectedRecord){
+        //     this.record = angular.copy(this.domain.currentSelectedRecord);
+        //     this.record.usingNcTrace=this.domain.currentSelectedRecord.usingNcTrace;//="T"?true:false;
+        //     this.record.reqNcClsCalComplete=this.domain.currentSelectedRecord.reqNcClsCalComplete;//0="T"?true:false;
+        //     this.record.reqNcCalComplete=this.domain.currentSelectedRecord.reqNcCalComplete;//="T"?true:false;
+        // }
         $scope.$on( 'LANGUAGE_READY', function () {
             self.vari = self.dataService.returnLanguage();
         } );
@@ -50,49 +50,11 @@ class GtTypeIntegrationController extends GtTypeController {
         } );
     }
 
-    // manageScreenAccess(){
-    //     this.screenIsViewOnly= false;
-    //     if(this.isNcTypeModuleViewOnly()){
-    //         this.screenIsViewOnly = true;
-    //     }
-    // }
-
-    useSerialFromSnEdit(val){
-        this.domain.setEditedNcType('useSerialFromSn', val);
-        if(val == 'F'){
-            this.domain.setNcTypeAndEditedType('forceSerialUse', 'F');
-        }
-    }
-    allowConfigUpdateRrEdit(val){
-        this.domain.setEditedNcType('allowConfigUpdateRr', this.domain.ncType.allowConfigUpdateRR);
-        if(val == 'F'){
-            this.domain.setNcTypeAndEditedType('allowConfigUpdateNew', 'F');
-            this.domain.setNcTypeAndEditedType('allowConfigUpdateWd', 'F');
-            this.domain.setNcTypeAndEditedType('allowConfigUpdateWcl','F');
-            this.domain.setNcTypeAndEditedType('allowConfigUpdateWo','F');
-        }
-    }
-
-    usingCaTraceEdit(val){
-        this.domain.setEditedNcType('usingCaTrace', val);
-        if(val == 'F'){
-            this.domain.setNcTypeAndEditedType('pventClsWOpnCa', 'F');
-            this.domain.setNcTypeAndEditedType('enablePartCostEvaluation','F');
-            this.enablePartCostEvaluationFalseExtend();
-        }
-    }
-
-    enablePartCostEvaluationEdit(val){
-        this.domain.setEditedNcType('enablePartCostEvaluation', val);
-        if(val == 'F'){
-            this.enablePartCostEvaluationFalseExtend();
-        }
-    }
-
-    enablePartCostEvaluationFalseExtend(){        
-        this.domain.setNcTypeAndEditedType('useTypeToCaTypeRel', 'F');
-        this.domain.setNcTypeAndEditedType('partCost', null);
-        this.domain.setNcTypeAndEditedType('pieceCostUsed', 'TP');
+    manageScreenAccess(){
+        // this.screenIsViewOnly= false;
+        // if(this.isNcTypeModuleViewOnly()){
+        //     this.screenIsViewOnly = true;
+        // }
     }
 
     cleanup ( eventType, event ) {

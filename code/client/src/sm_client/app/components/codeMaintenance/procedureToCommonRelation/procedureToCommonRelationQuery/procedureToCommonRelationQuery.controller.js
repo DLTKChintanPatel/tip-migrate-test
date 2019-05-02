@@ -1,4 +1,4 @@
-// LINT_TAG 31A47E8C6F0C26941DEDF5978C4C51A5C649DFCB666BCDD39ED7B80B38A7E75C
+// LINT_TAG D4E8EBFD24363A7897B294FB18709F8E3D6E7F53DE13E46E925D257EB3723FD7
 'use strict';
 import $log from 'hlog';
 import procedureToCommonRelationController from '../procedureToCommonRelation.controller';
@@ -37,7 +37,7 @@ class procedureToCommonRelationQueryController extends procedureToCommonRelation
             let params = {
                 // deptNumber: this.queryData.programCode,
                 // businessUnit: "ERP"
-                businessUnit: "ORA",
+                businessUnit: this.userData.businessUnit,
                 status: "A"
             };
                 this.dataService.listProcedureCode(params)
@@ -66,7 +66,6 @@ class procedureToCommonRelationQueryController extends procedureToCommonRelation
         openProcedureFindForm(this,true);
     }
     openProcedureCodeFindForm() {
-        debugger;
        angular.element('#ProcedureCodeQuery').modal('show');
         // angular.element('#ProcedureCodeQuery').modal('show');
         

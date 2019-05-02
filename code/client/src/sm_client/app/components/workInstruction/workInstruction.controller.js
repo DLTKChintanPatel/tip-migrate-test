@@ -1,4 +1,4 @@
-// LINT_TAG FB7169341026D669781AF0CBEFC86EB92B8304D511DB862676DDBD00CD13FCD2
+// LINT_TAG EF7819C69022EC8409AB33D095937180EFDCDA22971AE1F3AD9D371CF8A8A97B
 'use strict';
 import $log from 'hlog';
 import { openPartNumberFindForm } from '../common/partNumberFindForm/partNumberFindForm.controller';
@@ -143,7 +143,7 @@ class WorkInstructionController extends ComponentController {
         this.domain.workInstructions.specificInstructionsHeaderText = "";
     }
 
-    getSpecificInstructionList (selectedOpStep ) {
+    getSpecificInstructionList (selectedOpStep, navigate) {
         this.clearSpecificInstructionDomain();
         let selectedRecord = this.domain.workInstructions.header;
         let params = {
@@ -174,7 +174,9 @@ class WorkInstructionController extends ComponentController {
                                     .then(data2 => {
                                         this.domain.workInstructions.specificInstructionList =data2.specInstructionList;
                                         this.scope.$broadcast('OP_STEP_CHANGED');
-                                        this.navigateToSpecificInstructionTab();
+										if(navigate) {
+											this.navigateToSpecificInstructionTab();
+										}
                                     });
                             } else {
                                 params.workOrder = null;
@@ -184,12 +186,16 @@ class WorkInstructionController extends ComponentController {
                                     .then(data2 => {
                                         this.domain.workInstructions.specificInstructionList = data2.specInstructionList;
                                         this.scope.$broadcast('OP_STEP_CHANGED');
-                                        this.navigateToSpecificInstructionTab();
+                                        if(navigate) {
+											this.navigateToSpecificInstructionTab();
+										}
                                     });
                             }
                     } else {
                         this.scope.$broadcast( 'OP_STEP_CHANGED' );
-                        this.navigateToSpecificInstructionTab();
+                        if(navigate) {
+							this.navigateToSpecificInstructionTab();
+						}
                     }
                 }
             } );
@@ -310,7 +316,7 @@ class WorkInstructionController extends ComponentController {
         } else if (this.domain.workInstructions.queryType == 'routing') {
             openRouteCodeFindForm(this, true, true);
             angular.element('#routeCodeQuery').modal('show');
-        }
+}
     }
 
     routeCodeFindFormGridMultipleClickOK(data) {

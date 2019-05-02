@@ -190,6 +190,10 @@ class programToProjectRelationProjectCodeController extends programToProjectRela
         this.relationNewRecord = false;
     }
 
+    disableDelete() {
+        return (!this.domain.selectedProgram || this.relationDataEdited == true  || this.domain.screenIsViewOnly || this.disableDeleteButton);
+    }
+    
     getListGridConfigs() {
         var self = this;
         let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component

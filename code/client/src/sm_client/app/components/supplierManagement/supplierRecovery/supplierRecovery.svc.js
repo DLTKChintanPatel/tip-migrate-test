@@ -1,4 +1,4 @@
-// LINT_TAG 18D57F93E850BA150570B2095CB17DBFCACBC8389BBBAC9684F60D062625B22B
+// LINT_TAG BCF4C38DB304853A94AAD096BE934F68244509B3CFA268CA042036C85B936C42
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -14,7 +14,7 @@ class SupplierRecoveryService {
         return this.dataService.getSystemDelimiter();
     }
 
-    getGridColumns(lang) {
+    getGridColumns(lang, scope, thisCompile) {
         let columns = [
             {
                 alignment: 'center',
@@ -39,6 +39,7 @@ class SupplierRecoveryService {
             {
                 alignment: 'center',
                 dataField: 'dateAdded',
+                dataType : 'date',
                 caption: lang.DATE_ADDED,
             },
             {
@@ -53,7 +54,7 @@ class SupplierRecoveryService {
                 cellTemplate: (container, options) => {
                     if(options.data.enteredBy) {
                         container.append(`${options.data.enteredBy} `);
-                        container.append($compile(`<i class="glyphicon glyphicon-info-sign show-pointer" ng-click="vm.drilldownEnteredBy(${options.rowIndex})"></i>`)($scope));
+                        container.append(thisCompile(`<i class="glyphicon glyphicon-info-sign show-pointer" ng-click="vm.drilldownEnteredBy(${options.rowIndex})"></i>`)($scope));
                     }
                 }
             },
@@ -116,6 +117,7 @@ class SupplierRecoveryService {
             {
                 alignment: 'center',
                 dataField: 'dateProcessed',
+                dataType : 'date',
                 caption: lang.DATE_PROCESSED
             },
             {

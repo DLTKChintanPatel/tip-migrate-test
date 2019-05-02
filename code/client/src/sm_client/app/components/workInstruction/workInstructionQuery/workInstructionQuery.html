@@ -3,7 +3,7 @@
         <div class="col-md-2">
             <input type="radio" ng-change="vm.updateQueryData(vm.domain.workInstructions.queryType)" ng-model="vm.domain.workInstructions.queryType" value="routing"><label> {{vm.vari[0].MANAGE_BY_ROUTING}}</label>
         </div>
-        <div class="col-md-2">
+        <div class="col-md-3">
             <input type="radio" ng-change="vm.updateQueryData(vm.domain.workInstructions.queryType)" ng-model="vm.domain.workInstructions.queryType" value="workOrder"><label> {{vm.vari[0].MANAGE_BY_WORK_ORDER}}</label>
         </div>
     </div>
@@ -68,8 +68,19 @@
                         </div>
                         <div class="row">
                             <div class="col-md-6">
-                                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DATE_REVISED}}">{{vm.vari[0].DATE_REVISED}}</label>
-                                <input type="text" class="form-control" ng-model="vm.domain.queryData.dateRevised">
+                                <fieldset class="scheduler-border">
+                                    <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].DATE_REVISED}}">{{vm.vari[0].DATE_REVISED}}</legend>
+                                    <div class="row">
+                                        <div class="col-md-12">
+                                            <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].FROM}}">{{vm.vari[0].FROM}}</label>
+                                            <input type="date" class="form-control" ng-model="vm.domain.queryData.dateRevisedFrom">
+                                        </div>
+                                        <div class="col-md-12">
+                                            <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].TO}}">{{vm.vari[0].TO}}</label>
+                                            <input type="date" class="form-control" ng-model="vm.domain.queryData.dateRevisedTo">
+                                        </div>
+                                    </div>
+                                </fieldset>
                             </div>
                             <div class="col-md-6">
                                 <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].REVISED_BY}}">{{vm.vari[0].REVISED_BY}}</label>
@@ -79,18 +90,18 @@
                         <label class="sr-cat-header-fontsize wrap-lablel" style="width:160px" ng-attr-title="{{vm.vari[0].ROUTING_TYPE}}">{{vm.vari[0].ROUTING_TYPE}}</label>
                         <div class="row">
                             <div class="col-md-6">
-                                <div id="primary" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-change="vm.queryRouteTypeChange('primary')" ng-model="vm.queryRouteType.primary" ></div><label> {{vm.vari[0].PRIMARY}}</label>
+                                <div id="primary" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.queryRouteType.primary" ></div><label> {{vm.vari[0].PRIMARY}}</label>
                             </div>
                             <div class="col-md-6">
-                                <div id="standard" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-change="vm.queryRouteTypeChange('standard')" ng-model="vm.queryRouteType.standard" ></div><label> {{vm.vari[0].STANDARD}}</label>
+                                <div id="standard" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.queryRouteType.standard" ></div><label> {{vm.vari[0].STANDARD}}</label>
                             </div>
                         </div>
                         <div class="row">
                             <div class="col-md-6">
-                                <div id="rework" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-change="vm.queryRouteTypeChange('rework')" ng-model="vm.queryRouteType.rework" ></div><label> {{vm.vari[0].REWORK}}</label>
+                                <div id="rework" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.queryRouteType.rework" ></div><label> {{vm.vari[0].REWORK}}</label>
                             </div>
                             <div class="col-md-6">
-                                <div id="other" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-change="vm.queryRouteTypeChange('other')" ng-model="vm.queryRouteType.other" ></div><label> {{vm.vari[0].OTHER}}</label>
+                                <div id="other" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.queryRouteType.other" ></div><label> {{vm.vari[0].OTHER}}</label>
                             </div>
                         </div>
                         <label class="sr-cat-header-fontsize wrap-lablel" style="width:160px" ng-attr-title="{{vm.vari[0].OPERATION_STEP_RELATION}}">{{vm.vari[0].OPERATION_STEP_RELATION}}</label>
@@ -157,7 +168,7 @@
                     </div>
                     <div class="col-sm-12 col-md-4 col-lg-4">
                         <button class="btn btn-primary btn-md" type="button" name="button" ng-click="vm.clearAllFields()">{{vm.vari[0].CLEAR}}</button>
-                        <button class="btn btn-primary btn-md" type="button" name="button" ng-click="vm.queryApply()">{{vm.vari[0].APPLY}}</button>
+                        <button class="btn btn-primary btn-md" type="button" name="button" ng-click="vm.queryApply()">{{vm.vari[0].OK}}</button>
                     </div>
         
                 </div>
@@ -201,8 +212,8 @@
         
                 <div class="row">
                     <div class="col-sm-12 col-md-4 col-lg-4">
-                        <label for="mdDateAddedToSystem">{{vm.vari[0].DATE_ADDED_TO_SYSTEM}}</label>
-                        <input type="date" class="form-control input-sm" ng-model="vm.domain.dataObject.mdDateAddedToSystem">
+                        <label for="mdOrderQty">{{vm.vari[0].ORDER_QUANTITY}}</label>
+                        <input type="number" class="form-control   input-sm" ng-model="vm.domain.dataObject.mdOrderQty" >
                     </div>
                     <div class="col-sm-12 col-md-4 col-lg-4">
                         <label for="mdSubJobNumber">{{vm.vari[0].SUB_JOB_NUMBER}}</label>
@@ -212,24 +223,54 @@
                         <label for="mdCustomerNumber">{{vm.vari[0].CUSTOMER_NUM}}</label>
                         <input class="form-control   input-sm" ng-model="vm.domain.dataObject.mdCustomerNumber" capitalize="true">
                         <span ng-click="vm.openCustomerFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
-                        <!-- <span ng-click="vm.queryCustomer()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback">
-                            <i class="fa fa-ellipsis-v"></i>
-                        </span> -->
                     </div>
                 </div>
         
                 <div class="row">
                     <div class="col-sm-12 col-md-4 col-lg-4">
-                        <label for="mdOrderQty">{{vm.vari[0].ORDER_QUANTITY}}</label>
-                        <input type="number" class="form-control   input-sm" ng-model="vm.domain.dataObject.mdOrderQty" >
+                        <fieldset class="scheduler-border">
+                            <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].DATE_ADDED_TO_SYSTEM}}">{{vm.vari[0].DATE_ADDED_TO_SYSTEM}}</legend>
+                            <div class="row">
+                                <div class="col-md-12">
+                                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].FROM}}">{{vm.vari[0].FROM}}</label>
+                                    <input type="date" class="form-control" ng-model="vm.domain.dataObject.mdDateAddedToSystemFrom">
+                                </div>
+                                <div class="col-md-12">
+                                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].TO}}">{{vm.vari[0].TO}}</label>
+                                    <input type="date" class="form-control" ng-model="vm.domain.dataObject.mdDateAddedToSystemTo">
+                                </div>
+                            </div>
+                        </fieldset>
                     </div>
                     <div class="col-sm-12 col-md-4 col-lg-4">
-                        <label for="mdDateReleased">{{vm.vari[0].DATE_RELEASED}}</label>
-                        <input type="date" class="form-control input-sm" ng-model="vm.domain.dataObject.mdDateReleased">
+                        <fieldset class="scheduler-border">
+                            <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].DATE_RELEASED}}">{{vm.vari[0].DATE_RELEASED}}</legend>
+                            <div class="row">
+                                <div class="col-md-12">
+                                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].FROM}}">{{vm.vari[0].FROM}}</label>
+                                    <input type="date" class="form-control" ng-model="vm.domain.dataObject.mdDateReleasedFrom">
+                                </div>
+                                <div class="col-md-12">
+                                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].TO}}">{{vm.vari[0].TO}}</label>
+                                    <input type="date" class="form-control" ng-model="vm.domain.dataObject.mdDateReleasedTo">
+                                </div>
+                            </div>
+                        </fieldset>
                     </div>
                     <div class="col-sm-12 col-md-4 col-lg-4">
-                        <label for="mdDateCompletionScheduled">{{vm.vari[0].DATE_COMPLETION_SCHEDULED}}</label>
-                        <input type="date" class="form-control input-sm" ng-model="vm.domain.dataObject.mdDateCompletionScheduled">
+                        <fieldset class="scheduler-border">
+                            <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].DATE_COMPLETION_SCHEDULED}}">{{vm.vari[0].DATE_COMPLETION_SCHEDULED}}</legend>
+                            <div class="row">
+                                <div class="col-md-12">
+                                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].FROM}}">{{vm.vari[0].FROM}}</label>
+                                    <input type="date" class="form-control" ng-model="vm.domain.dataObject.mdDateCompletionScheduledFrom">
+                                </div>
+                                <div class="col-md-12">
+                                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].TO}}">{{vm.vari[0].TO}}</label>
+                                    <input type="date" class="form-control" ng-model="vm.domain.dataObject.mdDateCompletionScheduledTo">
+                                </div>
+                            </div>
+                        </fieldset>
                     </div>
                 </div>
         
@@ -368,7 +409,7 @@
         
                     <div class="row">
                         <div class="col-sm-12 col-md-4 col-lg-4">
-                            <div id="routingReleased" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.domain.dataObject.routingReleased"></div>
+                            <div id="routingReleased2" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.domain.dataObject.routingReleased"></div>
                             <label style="margin-left:5px;">{{vm.vari[0].ROUTING_RELEASED}}</label>
                         </div>
                         <div class="col-sm-12 col-md-4 col-lg-4">

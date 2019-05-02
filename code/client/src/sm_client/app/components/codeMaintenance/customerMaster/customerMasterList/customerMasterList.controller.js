@@ -1,4 +1,4 @@
-// LINT_TAG ED8DB2E0027936813209FC41BF9D51DC5D4722D94873696202EF98B7F65564BD
+// LINT_TAG A87041CEA425A64D43AAEC9AADFD36B1F50F6D0BD0A78390C40B1CC433FFD36F
 'use strict';
 import $log from 'hlog';
 import CustomerMasterController from '../customerMaster.controller'
@@ -134,7 +134,8 @@ class CustomerMasterListController extends CustomerMasterController {
             {            
                 alignment: 'center',
                 dataField: 'dateLastLogin',
-                caption: lang.LAST_CUSTOMER_LOGIN_DATE
+                caption: lang.LAST_CUSTOMER_LOGIN_DATE,
+                dataType : 'date'
             },
             {            
                 alignment: 'center',

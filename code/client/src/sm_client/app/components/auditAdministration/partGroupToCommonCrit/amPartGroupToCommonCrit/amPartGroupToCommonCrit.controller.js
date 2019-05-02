@@ -321,6 +321,8 @@ class AmPartGroupToCommonCritController extends PartGroupToCommonRelationControl
     }
 
     saveAMPartGroupToCommonCritData(){
+        this.currentSelectedRecord.whoModified = this.userData.loginId;
+        this.currentSelectedRecord.dateModified = new Date();
         this.saveAMPartGroupToCommonCritList([this.currentSelectedRecord]);
     }
 

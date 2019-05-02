@@ -1,4 +1,4 @@
-// LINT_TAG 45FD54F68F198F343CFF6F245C82C690E7BDF025B2620D98E316160E49833161
+// LINT_TAG 60E07E5DA9EBC04C17011A15621FECB88B5CDD323E0DFF69411DDEFA3085CE51
 'use strict';
 import $log from 'hlog';
 import IpCommonCriteriaController from '../ipCommonCriteria.controller';
@@ -19,7 +19,7 @@ class IpCommonCriteriaListController extends IpCommonCriteriaController {
         this.dataService = dataService;
         this.userData = this.dataService.getUser().getUserData();
         this.vari = this.dataService.returnLanguage();
-
+        this.gdtPrimaryList = ["~", "!", "#", "$", "%", "^", "&", "*", "_", "{", "}", "|", ":", "<", ">", "?", ";" ,"[", "]", "\\"];
         var self = this;
 
         $scope.$on( 'tip:logout', () => {
@@ -550,7 +550,11 @@ class IpCommonCriteriaListController extends IpCommonCriteriaController {
                     deferred.reject();
                 } else {
                     this.aqlArrayList = [];
-                    this.aqlArrayList =  data.aqlSampleList;
+                    for(let item of data.aqlSampleList) {
+                        if(this.aqlArrayList.indexOf(item.aql) == -1) {
+                            this.aqlArrayList.push(item.aql);
+                        }
+                    }
                     deferred.resolve();
                 }
             } );
@@ -605,6 +609,7 @@ class IpCommonCriteriaListController extends IpCommonCriteriaController {
     instAttachmentSaveEvent ( attachmentGrp ) {
         this.critRecord.attachmentGrp = attachmentGrp;
         this.critRecord.isInstAttachmentRevised = "T";
+        this.dataChanged();
     }
 
     updateDomainCritObjectOnTabChange () {
@@ -997,8 +1002,8 @@ class IpCommonCriteriaListController extends IpCommonCriteriaController {
     }
 
     instTextEdited(){
-        self.critRecord.isInstTextRevised = 'T';
-        self.dataChanged();
+        this.critRecord.isInstTextRevised = 'T';
+        this.dataChanged();
     }
 
     toggleSpcCriteria(){

@@ -1,4 +1,4 @@
-// LINT_TAG A17F9C309189BF17BC9A5B2AB2DC039C7DD7F8A3C3B9A4013786CBE9A412C56B
+// LINT_TAG C1FDA14CC673371633BDB3CB093B4D1165A0FB374904243DB4E0356774AEF9CB
 'use strict';
 import $log from 'hlog';
 import SpecificCriteriaController from '../specificCriteria.controller';
@@ -9,8 +9,8 @@ import { showInfoDrilldown } from '../../../common/infoDrilldownForm/infoDrilldo
 import { getGridInstance, getToolBarConfig, initGridStateStoring, activatePivotGrid, updatePivotGridConfig } from '../../../grid/grid.controller';
 
 class SpecificCriteriaDetailController extends SpecificCriteriaController {
-    constructor ( specificCriteriaDetailService, dataService, $state, specificcriteriadomain, $stateParams, $q, $scope, $location, $timeout, workinstructiondomain ) {
-        super( 'specificCriteriaDetail', dataService, specificcriteriadomain, specificCriteriaDetailService, $state, $stateParams, $q, $scope, $timeout, $location );
+    constructor ( specificCriteriaDetailService, dataService, $state, specificcriteriadomain, $stateParams, $q, $scope, $location, $timeout, workinstructiondomain, messageDialogBoxService ) {
+        super( 'specificCriteriaDetail', dataService, specificcriteriadomain, specificCriteriaDetailService, $state, $stateParams, $q, $scope, $timeout, $location, messageDialogBoxService );
         this.scope = $scope;
         this.location = $location;
         this.fromState = $stateParams.fromState;
@@ -130,6 +130,8 @@ class SpecificCriteriaDetailController extends SpecificCriteriaController {
         if(this.$state.current.name.includes("workinstruction")){
             $("#workInstructionIpSpecificCriteria").addClass("active");
         }
+
+        console.log(`this.specificcriteriadomain.accessType: ${this.specificcriteriadomain.accessType}`);
     }
 
     initAttachmentBars () {
@@ -573,7 +575,11 @@ class SpecificCriteriaDetailController extends SpecificCriteriaController {
                     deferred.reject();
                 } else {
                     this.aqlArrayList = [];
-                    this.aqlArrayList =  data.aqlSampleList;
+                    for(let item of data.aqlSampleList) {
+                        if(this.aqlArrayList.indexOf(item.aql) == -1) {
+                            this.aqlArrayList.push(item.aql);
+                        }
+                    }
                     deferred.resolve();
                 }
             } );
@@ -676,6 +682,14 @@ class SpecificCriteriaDetailController extends SpecificCriteriaController {
         this.specificcriteriadomain.deleteDisable = true;
         this.specificcriteriadomain.createNewDisable = true;
         this.critRecord = {};
+        if(this.workinstructiondomain && this.workinstructiondomain.workInstructions) {
+            let currentRecord = this.workinstructiondomain.workInstructions.queryType == "routing" ? this.workinstructiondomain.workInstructions.selectedRouting  : this.workinstructiondomain.workInstructions.selectedWo;
+            let selectedOperationStep = this.workinstructiondomain.workInstructions.selectedOperationStep;
+            this.critRecord.operationCode = selectedOperationStep ? selectedOperationStep.operationCode : null;
+            this.critRecord.stepOrderSub = selectedOperationStep ? selectedOperationStep.stepOrderSub : null;
+            this.critRecord.stepOrder = selectedOperationStep ? selectedOperationStep.stepOrder : null;
+            this.critRecord.partNumber = currentRecord ? currentRecord.partNumber : "";
+        }
         this.critRecord.measurementType = "A";
         this.critRecord.planCode = this.specificcriteriadomain.ipSetup.sampMthdDflt ? this.specificcriteriadomain.ipSetup.sampMthdDflt : "";
         this.critRecord.aql = this.specificcriteriadomain.ipSetup.aqlDflt ? this.specificcriteriadomain.ipSetup.aqlDflt : "";
@@ -704,13 +718,13 @@ class SpecificCriteriaDetailController extends SpecificCriteriaController {
         this.critRecord.ipCriteriaPk = 0;
         this.critRecord.critSn = 0;
         this.critRecord.measurementReq = "F";
-        this.critRecord.businessUnit = this.userData.businessUnit;
         this.critRecord.periodType = "N";
         this.critRecord.accountability = "C";
         this.critRecord.critStatus = this.getCritStatusBasedOnParams();
         this.critRecord.toleranceType = "T";
         this.critRecord.dateExpires = null;
         this.critRecord.spcCritSn = null;
+        this.critRecord.businessUnit = this.userData.businessUnit;
         this.dateExpires = null;
         this.critRecord.critDate = null;
         this.critDate = null;
@@ -739,6 +753,7 @@ class SpecificCriteriaDetailController extends SpecificCriteriaController {
             this.populateDescriptionField( "classificationCodeDesc", "description", "classification", this.classCodeList );
         }
         this.dataChanged();
+        this.manageScreenAccess();
     }
 
     copyHeaderFromCurrentRecord(){

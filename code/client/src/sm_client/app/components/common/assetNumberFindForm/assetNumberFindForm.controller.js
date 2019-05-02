@@ -1,5 +1,5 @@
 
-// LINT_TAG 5A485BA5045D9BE447BF2F5AE9F2D25509DCFEF860DE24E5C6F56EAB5B2F9F61
+// LINT_TAG F714AD53158FD8DF85480A8E0C86B109F424B155072B71043E35DA4BD6B759F5
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -262,11 +262,13 @@ class AssetNumberFindFormController {
             {
                 alignment: 'center',
                 dataField: 'lastCalDate',
+                dataType: 'date',
                 caption: lang.DATE_LAST_CALIBRATION
             },
             {
                 alignment: 'center',
                 dataField: 'calDueDate',
+                dataType: 'date',
                 caption: lang.DATE_NEXT_CALIBRATION_DUE
             }, {
                 alignment: 'center',
@@ -529,6 +531,7 @@ export function openAssetNumberFindForm(pageScope, selectionModeMultiple, gtData
     if(gtData) {
         clearObject.gtype = gtData.gtype;
         clearObject.stockRoom = gtData.stockRoom;
+        clearObject.calStandard = gtData.calStandard ? true : false;
         childScope.gtDataReadOnly = gtData.readOnly;
     }
     let fixedStatusList = [];

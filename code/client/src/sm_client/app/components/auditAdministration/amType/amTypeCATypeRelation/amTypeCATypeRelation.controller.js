@@ -165,7 +165,18 @@ class AmTypeCATypeRelationController extends AmTypeController {
             this.relationDataEdited = true;
             e.data.description = this.caTypeDataMap[e.data.caType].description;
             this.currentEditingRow = e.key;
-        }
+        };
+
+        gridConfig.onEditorPreparing = (e) => {
+            $log.info('onEditorPreparing', e);
+
+            if (e.dataField === "caType") {
+                e.editorOptions.onValueChanged = function (args) {
+                    e.row.data.caType = args.value;
+                    self.relationDataEdited = true;
+                };
+            }
+        };
 
         return gridConfig;
     }

@@ -192,6 +192,8 @@ class CaLetterController extends ComponentController {
     cancelChanges() {
         this.recordEdited = false;
         this.currentSelectedRecord = angular.copy(this.caLetterList[this.currentSelectedRecordIndex]);
+        this.loadCaLetterIndroductionText();
+        this.loadCaLetterCloseText();
     }
 
     setRecord() {

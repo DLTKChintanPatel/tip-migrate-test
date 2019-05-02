@@ -1,4 +1,4 @@
-// LINT_TAG 6DFB9A06249DFE825BF6D2E741738817640D2FF0DD4F502D385A7E2E67D7BB0D
+// LINT_TAG 1991928CEBBBE93949E2D2D7D8373FA302F226A0876546FB7C592D456BDBBCE5
 'use strict';
 
 class woOpStepRelService {
@@ -28,7 +28,7 @@ class woOpStepRelService {
                 caption: lang.SUB_STEP_ORDER
             },
             {            
-                alignment: 'center',  //can edit
+                alignment: 'center', //can edit
                 dataField: 'operationCode',
                 caption: lang.OPERATION_CODE,
                 cssClass: 'uppercase'
@@ -41,12 +41,12 @@ class woOpStepRelService {
                 cssClass:     'readonly'
              },
              {            
-                alignment: 'center',  //can edit
+                alignment: 'center', //can edit
                 dataField: 'operationStatus',
                 caption: lang.OPERATION_STATUS
             },
             {            
-                alignment: 'center',  //can edit
+                alignment: 'center', //can edit
                 dataField: 'launchExternalType',
                 caption: lang.OPERATION_METHOD
             },
@@ -91,18 +91,18 @@ class woOpStepRelService {
                 cssClass:     'readonly'
             },
             {            
-                alignment: 'center',   //can edit
+                alignment: 'center', //can edit
                 dataField: 'opControlOsp',
                 caption: lang.OSP
                // dataType: 'boolean',
             },
             {            
-                alignment: 'center',  //can edit
+                alignment: 'center', //can edit
                 dataField: 'deptCode',
                 caption: lang.DEPARTMENT_CODE
             },
             {            
-                alignment: 'center',  //can edit
+                alignment: 'center', //can edit
                 dataField: 'workCenter',
                 caption: lang.WORK_CENTER
             },
@@ -113,35 +113,35 @@ class woOpStepRelService {
                 //dataType: 'boolean',
             },
             {            
-                alignment: 'center',  //can edit
+                alignment: 'center', //can edit
                 dataField: 'reworkType',
                 caption: lang.REWORK_TYPE
             },
             {            
-                alignment: 'center',  //can edit
+                alignment: 'center', //can edit
                 dataField: 'operationHours',
                 caption: lang.OPERATION_HOURS
             },
             {            
-                alignment: 'center',  //can edit
+                alignment: 'center', //can edit
                 dataField: 'altOperation',
                 caption: lang.ALTERNATE_OPERATION
             },
             {            
-                alignment: 'center',  //can edit
+                alignment: 'center', //can edit
                 dataField: 'priorityOverrideType',
                 caption: lang.PRIORITY_OVERRIDE_TYPE
             },
             {            
                 alignment: 'center', 
-                dataField: 'preventIfPriorInComplete',
+                dataField: 'preventIfPriorIncomplete',
                 caption: lang.PREVENT_PROCESSING_IF_PRIOR_OPERATIONS_ARE_INCOMPLETE,
                 allowEditing: false,
                 cssClass:  'readonly',
                 dataType: 'boolean',
                 width: 190,
                 calculateCellValue: function (data) {
-                    let cellvalue = (data.preventIfPriorInComplete == 'T' || data.preventIfPriorInComplete == true) ? true : false;
+                    let cellvalue = (data != null && data != undefined && (data.preventIfPriorIncomplete == 'T' || data.preventIfPriorIncomplete == true)) ? true : false;
                     return cellvalue;
                 }
             },
@@ -176,6 +176,7 @@ class woOpStepRelService {
             {            
                 alignment: 'center',
                 dataField: 'hostLastImportDate',
+                dataType : 'date',
                 caption: lang.HOST_IMPORT_DATE,
                 allowEditing: false,
                 cssClass:     'readonly'
@@ -212,6 +213,7 @@ class woOpStepRelService {
                 alignment: 'center',
                 dataField: 'dateModifiedStep',
                 allowEditing: false,
+                dataType : 'date',
                 caption: lang.DATE_REVISED,
                 cssClass:     'readonly'
             },                       

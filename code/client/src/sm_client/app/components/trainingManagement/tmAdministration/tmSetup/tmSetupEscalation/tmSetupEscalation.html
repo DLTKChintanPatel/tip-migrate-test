@@ -1,5 +1,5 @@
 <div class="container-fluid white-bk">
-    <fieldset class="scheduler-border" ng-disabled="!vm.domain.isEditing">
+    <fieldset class="scheduler-border" ng-disabled="!vm.domain.setScreenAccess()">
         <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].SKILL_LEVEL}}">{{vm.vari[0].SKILL_LEVEL}}</legend>
         <div class="row">
             <div class="col-md-6">
@@ -9,10 +9,10 @@
                     </div>
                 </div>
                 <div class="row">
-                    <div class="col-md-12">
+                    <div class="col-md-4">
                         <div class="equal-margin has-feedback">
                             <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].WARN_USER_SUPERVISOR}}">{{vm.vari[0].WARN_USER_SUPERVISOR}}</label>
-                            <input type="number" ng-disabled="!vm.domain.isEditing" class="form-control" ng-model="vm.domain.currentSelectedRecord.escNotify" ng-change="">
+                            <input type="number" ng-disabled="!vm.domain.setScreenAccess()" class="form-control" ng-model="vm.domain.currentSelectedRecord.escNotify" ng-change="vm.dataChanged()">
                         </div>
                     </div>
                 </div>
@@ -22,32 +22,32 @@
                     </div>
                 </div>
                 <div class="row">
-                    <div class="col-md-12">
+                    <div class="col-md-4">
                         <div class="equal-margin has-feedback">
                             <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].ESCALATION}}">{{vm.vari[0].ESCALATION}}</label>
-                            <input type="number" ng-disabled="!vm.domain.isEditing" class="form-control" ng-model="vm.domain.currentSelectedRecord.escOverdue" ng-change="">
+                            <input type="number" ng-disabled="!vm.domain.setScreenAccess()" class="form-control" ng-model="vm.domain.currentSelectedRecord.escOverdue" ng-change="vm.dataChanged()">
                         </div>
                     </div>
                 </div>
             </div>
             <div class="col-md-6">
-                <fieldset class="scheduler-border" ng-disabled="!vm.domain.isEditing">
+                <fieldset class="scheduler-border" ng-disabled="!vm.domain.setScreenAccess()">
                     <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].SEND_EXPIRATION_NOTIFICATION_TO}}">{{vm.vari[0].SEND_EXPIRATION_NOTIFICATION_TO}}</legend>
                     <div class="row">
                         <div class="col-md-12">
-                            <input type="radio" ng-disabled="!vm.domain.isEditing" ng-model="vm.domain.currentSelectedRecord.escSentTo" value="U"/>
+                            <input type="radio" ng-disabled="!vm.domain.setScreenAccess()" ng-model="vm.domain.currentSelectedRecord.escSentTo" value="U" ng-change="vm.dataChanged()"/>
                             <label>{{vm.vari[0].USER}}</label>
                         </div>
                     </div>
                     <div class="row">
                         <div class="col-md-12">
-                            <input type="radio" ng-disabled="!vm.domain.isEditing" ng-model="vm.domain.currentSelectedRecord.escSentTo" value="S"/>
+                            <input type="radio" ng-disabled="!vm.domain.setScreenAccess()" ng-model="vm.domain.currentSelectedRecord.escSentTo" value="S" ng-change="vm.dataChanged()"/>
                             <label>{{vm.vari[0].SUPERVISOR }}</label>
                         </div>
                     </div>
                     <div class="row">
                         <div class="col-md-12">
-                            <input type="radio" ng-disabled="!vm.domain.isEditing" ng-model="vm.domain.currentSelectedRecord.escSentTo" value="B"/>
+                            <input type="radio" ng-disabled="!vm.domain.setScreenAccess()" ng-model="vm.domain.currentSelectedRecord.escSentTo" value="B" ng-change="vm.dataChanged()"/>
                             <label>{{vm.vari[0].BOTH }}</label>
                         </div>
                     </div>
@@ -55,13 +55,13 @@
             </div>
         </div>
     </fieldset>
-    <fieldset class="scheduler-border" ng-disabled="!vm.domain.isEditing">
+    <fieldset class="scheduler-border" ng-disabled="!vm.domain.setScreenAccess()">
         <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].CLASS_SCHEDULING}}">{{vm.vari[0].CLASS_SCHEDULING}}</legend>
         <div class="row">
-            <div class="col-md-12">
+            <div class="col-md-3">
                 <div class="equal-margin has-feedback">
                     <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].CLASS_REGISTRATION_NOTIFICATION_TO}}">{{vm.vari[0].CLASS_REGISTRATION_NOTIFICATION_TO}}</label>
-                    <input type="text" ng-disabled="!vm.domain.isEditing" class="form-control" ng-model="vm.domain.currentSelectedRecord.escNotify" ng-change="">
+                    <input type="text" ng-disabled="!vm.domain.setScreenAccess()" class="form-control" capitalize="true" ng-model="vm.domain.currentSelectedRecord.trainingCoordinatorId" ng-change="vm.dataChanged()">
                 </div>
             </div>
         </div>
@@ -71,19 +71,19 @@
                     <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].SEND_CLASS_ABSENCE_NOTIFICATIONS_TO}}">{{vm.vari[0].SEND_CLASS_ABSENCE_NOTIFICATIONS_TO}}</legend>
                     <div class="row">
                         <div class="col-md-12">
-                            <input type="radio" ng-disabled="!vm.domain.isEditing" ng-model="vm.domain.currentSelectedRecord.escSentTo" value="U"/>
+                            <input type="radio" ng-disabled="!vm.domain.setScreenAccess()" ng-model="vm.domain.currentSelectedRecord.absenceNotificationTo" value="U" ng-change="vm.dataChanged()"/>
                             <label>{{vm.vari[0].USER}}</label>
                         </div>
                     </div>
                     <div class="row">
                         <div class="col-md-12">
-                            <input type="radio" ng-disabled="!vm.domain.isEditing" ng-model="vm.domain.currentSelectedRecord.escSentTo" value="S"/>
+                            <input type="radio" ng-disabled="!vm.domain.setScreenAccess()" ng-model="vm.domain.currentSelectedRecord.absenceNotificationTo" value="S" ng-change="vm.dataChanged()"/>
                             <label>{{vm.vari[0].SUPERVISOR }}</label>
                         </div>
                     </div>
                     <div class="row">
                         <div class="col-md-12">
-                            <input type="radio" ng-disabled="!vm.domain.isEditing" ng-model="vm.domain.currentSelectedRecord.escSentTo" value="B"/>
+                            <input type="radio" ng-disabled="!vm.domain.setScreenAccess()" ng-model="vm.domain.currentSelectedRecord.absenceNotificationTo" value="B" ng-change="vm.dataChanged()"/>
                             <label>{{vm.vari[0].BOTH }}</label>
                         </div>
                     </div>
@@ -91,12 +91,26 @@
             </div>
         </div>
         <div class="row">
-            <div class="col-md-12">
-                <div class="equal-margin has-feedback">
+            <div class="col-md-3">
+                <div class="equal-margin">
                     <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DEFAULT_LOOK_AHEAD_PERIOD_IN_DAYS_FOR_ALL_EXPIRED_SKILLS_WHEN_SCHEDULING_A_CLASS}}">{{vm.vari[0].DEFAULT_LOOK_AHEAD_PERIOD_IN_DAYS_FOR_ALL_EXPIRED_SKILLS_WHEN_SCHEDULING_A_CLASS}}</label>
-                    <input type="text" ng-disabled="vm.domain.viewOnly" class="form-control" ng-model="vm.domain.currentSelectedRecord.escNotify" ng-change="">
+                    <input type="number" ng-disabled="vm.domain.viewOnly" class="form-control" ng-model="vm.domain.currentSelectedRecord.daysToSkillExpire" ng-change="vm.dataChanged()">
                 </div>
             </div>
         </div>
     </fieldset>
+</div>
+
+<!-- Warning Modal -->
+<div class="modal fade" id="tmParamsEscalationWarningModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+    <div class="modal-dialog" role="document" style="margin-top: 160px;">
+        <div class="modal-content">
+            <div class="modal-body" style="white-space:pre-line;">
+                {{vm.warningMessage}}
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-primary" data-dismiss="modal" ng-attr-title="{{vm.vari[0].OK}}"><div class="fixed-length" style="width: 30px;">{{vm.vari[0].OK}}</div></button>
+            </div>
+        </div>
+    </div>
 </div>

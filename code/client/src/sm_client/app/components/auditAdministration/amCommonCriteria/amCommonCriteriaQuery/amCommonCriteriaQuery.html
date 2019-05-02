@@ -5,18 +5,19 @@
                 <div class="row">
                     <div class="col-sm-6 form-group has-feedback">
                         <label>{{vm.vari[0].COMMON_CRITERIA_CODE}}</label>
-                        <input type="text" class="form-control input" ng-model="vm.amcommoncriteriadomain.query.critCode" capitalize="true"/>
+                        <input type="text" class="form-control input" ng-model="vm.domain.query.critCode" capitalize="true"/>
                     </div>
                     <div class="col-sm-6 form-group has-feedback">
                         <label>{{vm.vari[0].DESCRIPTION}}</label>
-                        <input type="text" class="form-control input" ng-model="vm.amcommoncriteriadomain.query.critDesc"/>
+                        <input type="text" class="form-control input" ng-model="vm.domain.query.critDesc"/>
                     </div>
                 </div>
             </div>
             <div class="col-sm-5">
                 <div class="row">
                     <div class="pull-right">
-                        <div dx-check-box='{value: true}' ng-model="vm.amcommoncriteriadomain.query.active"></div><label>{{vm.vari[0].ACTIVE}}</label>
+                        <span ng-if="vm.showChildBUCheckBox()"><input type="checkbox" ng-model="vm.domain.query.usingChildren"><label>{{vm.vari[0].INCLUDE_CHILD_BU}}</label></span>
+                        <span><input type="checkbox" ng-model="vm.domain.query.active"><label>{{vm.vari[0].ACTIVE}}</label></span>
                         <button class="btn btn-primary" type="button" ng-click="vm.queryClear()" ng-attr-title="{{vm.vari[0].CLEAR}}">{{vm.vari[0].CLEAR}}</button>
                         <button class="btn btn-primary" type="button" ng-click="vm.queryOk()" ng-attr-title="{{vm.vari[0].OK}}">{{vm.vari[0].OK}}</button>
                     </div>

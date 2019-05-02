@@ -40,6 +40,9 @@ class ViewDpmResultsFormViewController extends ViewDpmResultsController {
             }
         });
 
+        if(this.domain.selectedListRow){
+            this.domain.selectedListRow.calcDateString = this.domain.selectedListRow ? this.dateToFrmtDateDetailed(this.domain.selectedListRow.calcDate) : "";
+        }
     }
 
   

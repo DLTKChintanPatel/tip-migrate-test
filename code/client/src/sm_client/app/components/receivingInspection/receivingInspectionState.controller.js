@@ -1,4 +1,4 @@
-// LINT_TAG 58068B48461DFD13025A525170E0A76F31735486B62A90AB49E6075EDCBC7BFC
+// LINT_TAG EFF0E71FBE45E9E918DE89BFF2CDF1FCB42E809A665D5C8E237331C9B1ABDAB
 'use strict';
 import $log from 'hlog';
 import ReceivingInspectionController from './receivingInspection.controller'
@@ -29,6 +29,7 @@ import {
 import {
     openPartFamilyFindForm
 } from '../common/partFamilyFindForm/partFamilyFindForm.controller'; 
+import { openSourceCreateModal } from '../sourceInspection/sourceCreate/sourceCreate.controller';
 import GridController from '../grid/grid.controller';
 import {
     getGridInstance
@@ -161,13 +162,13 @@ class ReceivingInspectionStateController extends ReceivingInspectionController {
             Promises.push(promise);
         }
         Promise.all(Promises).then(results => {
-            if (!this.domain.checkEditStatusForAllTab()) {
+            if (this.domain.checkEditStatusForAllTab()) {
                 this.timeout(()=>{
                     this.domain.cancelChanges();
                 },0);
             }
+            this.segmentScope.$broadcast('SAVE_RECEIVING_INSPECTION_CHANGES');
         });
-        this.segmentScope.$broadcast('SAVE_RECEIVING_INSPECTION_CHANGES');
     }
 
     openSkipLotModal() {
@@ -845,7 +846,7 @@ class ReceivingInspectionStateController extends ReceivingInspectionController {
     // Purchasing Details
     
     canViewPurchasingDetails() {
-        return this.domain.currentSelectedRI && this.domain.currentSelectedRI.inspStatus && this.domain.currentSelectedRI.inspStatus != 'W' && this.domain.riSetup.activatePurchDetail != 'D';
+        return this.domain.currentSelectedRI && this.getInspStatus() && this.getInspStatus() != 'W' && this.domain.riSetup.activatePurchDetail != 'D';
     }
 
     openPurchasingDetail() {
@@ -865,6 +866,8 @@ class ReceivingInspectionStateController extends ReceivingInspectionController {
                 this.loadPoHeaderNotes();
                 if (this.clauseList[0]) {
                     this.loadClauseIdNotes(this.clauseList[0]);
+                } else {
+                    this.loadClauseIdNotes(null);
                 }
             }
         });
@@ -901,33 +904,94 @@ class ReceivingInspectionStateController extends ReceivingInspectionController {
     }
 
     loadClauseIdNotes(clause) {
-        this.getMemoText(clause.clauseMtsn).then(data => {
-            this.timeout(() => {
-                this.clauseIdNotesText = data
-            }, 0);
-        }).catch(err => {
-            this.messageDialogBoxService.show(this.getVariMessage(err), this.enums.MESSAGE_DIALOG_BOX.OK);
-        })
+        if (clause) {
+            this.getMemoText(clause.clauseMtsn).then(data => {
+                this.timeout(() => {
+                    this.clauseIdNotesText = data
+                }, 0);
+            }).catch(err => {
+                this.messageDialogBoxService.show(this.getVariMessage(err), this.enums.MESSAGE_DIALOG_BOX.OK);
+                this.clauseIdNotesText = '';
+            });
+            this.clauseAttachSettings = {
+                "isViewOnly": true,
+                "moduleType": "RI",
+                "canInsertAttachment": false,
+                "maxAttachmentSize": 0,
+                "allowProprietary": false,
+                "canShowProprietary": false,
+                "businessUnit": clause.businessUnit,
+                "attachmentGrp": clause.attachmentGrp,
+                "viewingDoc": false
+            };
+        } else {
+            this.clauseIdNotesText = '';
+            this.clauseAttachSettings = {
+                "isViewOnly": true,
+                "moduleType": "RI",
+                "canInsertAttachment": false,
+                "maxAttachmentSize": 0,
+                "allowProprietary": false,
+                "canShowProprietary": false,
+                "businessUnit": this.userData.businessUnit,
+                "attachmentGrp": 0,
+                "viewingDoc": false
+            };
+        }
+        this.setupAttachBars(this.clauseAttachSettings);
     }
 
     loadPoLineNotes() {
-        this.getMemoText(this.riPoLineItem.purchNotesMtsn).then(data => {
-            this.timeout(() => {
-                this.poLineText = data
-            }, 0);
-        }).catch(err => {
-            this.messageDialogBoxService.show(this.getVariMessage(err), this.enums.MESSAGE_DIALOG_BOX.OK);
-        })
+        if (this.riPoLineItem) {
+            this.getMemoText(this.riPoLineItem.purchNotesMtsn).then(data => {
+                this.timeout(() => {
+                    this.poLineText = data
+                }, 0);
+            }).catch(err => {
+                this.messageDialogBoxService.show(this.getVariMessage(err), this.enums.MESSAGE_DIALOG_BOX.OK);
+                this.poLineText = '';
+            })
+            this.poLineAttachSettings = {
+                "isViewOnly": true,
+                "moduleType": "RI",
+                "canInsertAttachment": false,
+                "maxAttachmentSize": 0,
+                "allowProprietary": false,
+                "canShowProprietary": false,
+                "businessUnit": this.riPoLineItem.businessUnit,
+                "attachmentGrp": this.riPoLineItem.attachmentGrp,
+                "viewingDoc": false
+            };
+        } else {
+            this.poLineText = '';
+            this.poLineAttachSettings = {
+                "isViewOnly": true,
+                "moduleType": "RI",
+                "canInsertAttachment": false,
+                "maxAttachmentSize": 0,
+                "allowProprietary": false,
+                "canShowProprietary": false,
+                "businessUnit": this.userData.businessUnit,
+                "attachmentGrp": 0,
+                "viewingDoc": false
+            };
+        }
+        this.setupAttachBars(this.poLineAttachSettings);
     }
 
     loadPoHeaderNotes() {
-        this.getMemoText(this.riPoLineItem.purchHeaderNotesMtsn).then(data => {
-            this.timeout(() => {
-                this.poLineHeaderText = data
-            }, 0);
-        }).catch(err => {
-            this.messageDialogBoxService.show(this.getVariMessage(err), this.enums.MESSAGE_DIALOG_BOX.OK);
-        })
+        if (this.riPoLineItem) {
+            this.getMemoText(this.riPoLineItem.purchHeaderNotesMtsn).then(data => {
+                this.timeout(() => {
+                    this.poLineHeaderText = data
+                }, 0);
+            }).catch(err => {
+                this.messageDialogBoxService.show(this.getVariMessage(err), this.enums.MESSAGE_DIALOG_BOX.OK);
+                this.poLineHeaderText = '';
+            })
+        } else {
+            this.poLineHeaderText = '';
+        }
     }
 
     getMemoText(mtsn) {
@@ -964,17 +1028,17 @@ class ReceivingInspectionStateController extends ReceivingInspectionController {
     // Reverse Function
 
     canReverse() {
-        return !this.domain.isScreenReadOnly && !this.domain.recordIsEdited && this.domain.riPwAdmin.alwInspReverse == 'T' && this.domain.currentSelectedRI && this.domain.currentSelectedRI.risn && this.domain.currentSelectedRI.inspStatus != 'W';
+        return !this.domain.isScreenReadOnly && !this.domain.recordIsEdited && this.domain.riPwAdmin.alwInspReverse == 'T' && this.domain.currentSelectedRI && this.domain.currentSelectedRI.risn && this.getInspStatus() != 'W';
     }
 
     clickReverseButton() {
-        if (this.domain.currentSelectedRI.inspStatus == 'C') {
+        if (this.getInspStatus() == 'C') {
             this.messageDialogBoxService.show(this.getVariMessage('REVERSE_STARTED_WARN'),this.enums.MESSAGE_DIALOG_BOX.YESNO).then(res => {
                 if(this.enums.MESSAGE_DIALOG_BOX.YES) {
                     this.reverseInspection();
                 }
             });
-        } else if (this.domain.currentSelectedRI.inspStatus == 'S') {
+        } else if (this.getInspStatus() == 'S') {
             if (this.domain.currentSelectedRI.qtyOpen != this.domain.currentSelectedRI.lotQty) {
                 this.messageDialogBoxService.show(this.getVariMessage('REVERSE_WAITING_ERR'), this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
@@ -1001,6 +1065,12 @@ class ReceivingInspectionStateController extends ReceivingInspectionController {
         });
     }
 
+    openSourceCreateModal() {
+        openSourceCreateModal(this);
+    }
+
+    siCreateCallback(siData) {
+    }
 }
 
 export default ReceivingInspectionStateController;

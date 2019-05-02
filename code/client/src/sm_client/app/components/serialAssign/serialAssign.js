@@ -25,7 +25,10 @@ let serialAssign = angular.module( 'serialAssign', [
         $stateProvider
             .state( 'serialassign', {
                 "url":      '/serialassign',
-                "template": '<serialassign></serialassign>'
+                "template": '<serialassign></serialassign>',
+                params: {
+                    accessType : null, 
+                },
             } );
     } )
     .directive( 'serialassign', serialAssignComponent )

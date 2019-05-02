@@ -1,6 +1,6 @@
 <div id="reporting" class=" white-bk" style="padding:20px">
     <div class="row">   
-        <div class="col-md-4 col-sm-4">
+        <div class="col-md-5 col-sm-5">
             <div class="equal-margin">
                 <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].DATE_REVISED}}">{{vm.vari[0].DATE_REVISED}}</label>
                 <input type="text" class="form-control" ng-model="vm.segmentRecord.dateModified" readonly>    
@@ -8,7 +8,7 @@
             <div>
                 <div class="equal-margin">
                     <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].SEGMENT_NAME}}">{{vm.vari[0].SEGMENT_NAME}}</label>
-                    <input type="text" id="label" class="form-control" ng-model="vm.segmentRecord.label" maxlength="40" ng-change="vm.dataModified(); vm.updatePreviewElement();" ng-readonly="vm.screenIsViewOnly || !vm.newRecord" capitalize="true">
+                    <input type="text" id="label" class="form-control" ng-model="vm.segmentRecord.label" maxlength="40" ng-change="vm.dataModified(); vm.updatePreviewElement();" ng-readonly="vm.screenIsViewOnly || !vm.newRecord" />
                 </div>
                 <div class="equal-margin">
                     <label>{{vm.vari[0].SEGMENT_TYPE }}</label>
@@ -36,7 +36,7 @@
                     <input type="text" class="form-control" ng-model="vm.segmentRecord.defaultSelectedOption" ng-change="vm.dataModified(); vm.updatePreviewElement();">    
                 </div>
                 <div class="equal-margin" ng-show="vm.selectedElementType.id == 'radiogroup'">
-                    <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].RADIO_GROUP_OPTIONS}}">{{vm.vari[0].RADIO_GROUP_OPTIONS}}</label><span class="required">*</span>
+                    <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].RADIO_GROUP_OPTIONS}}">{{vm.vari[0].RADIO_GROUP_OPTIONS}}({{vm.vari[0].COMMA_SEPARATED}})</label><span class="required">*</span>
                     <input type="text" class="form-control" ng-model="vm.segmentRecord.radioGroupOptions" ng-change="vm.dataModified(); vm.updatePreviewElement();">    
                 </div>
                 <div class="equal-margin" ng-show="vm.selectedElementType.id == 'dropdown'">
@@ -52,7 +52,6 @@
                     <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].DURATION}}">{{vm.vari[0].DURATION}}</label><span class="required">*</span>
                     <input type="number" class="form-control" ng-model="vm.segmentRecord.duration" ng-change="vm.dataModified(); vm.updatePreviewElement();">    
                 </div>
-
                 <div class="equal-margin" ng-show="vm.selectedElementType.id == 'timeControlled'">
                     <label>{{vm.vari[0].MINIMUM_DURATION}}</label>
                     <input type="number" class="form-control" ng-model="vm.segmentRecord.minDuration" ng-disabled="vm.screenIsViewOnly" ng-change="vm.dataModified(); vm.updatePreviewElement();">
@@ -69,25 +68,51 @@
                     <input type="checkbox" ng-model="vm.segmentRecord.ovenAutoclaveNeeded" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.dataModified(); vm.updatePreviewElement();"> 
                     <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].PROVIDE_OVEN_AUTOCLAVE_ELEMENT}}">{{vm.vari[0].PROVIDE_OVEN_AUTOCLAVE_ELEMENT}}</label>
                 </div>
-                <div class="equal-margin">
-                    <input type="checkbox" ng-model="vm.segmentRecord.appliesToOperation" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.dataModified();">    
-                    <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].APPLIES_TO_OPERATION}}">{{vm.vari[0].APPLIES_TO_OPERATION}}</label>
-                </div>
-                <div class="equal-margin">
-                    <input type="checkbox" ng-model="vm.segmentRecord.appliesToNc" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.dataModified();">    
-                    <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].APPLIES_TO_NC_NAME}}">{{vm.vari[0].APPLIES_TO_NC_NAME}}</label>
-                </div>
-                <div class="equal-margin">
-                    <input type="checkbox" ng-model="vm.segmentRecord.appliesToRi" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.dataModified();">    
-                    <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].APPLIES_TO_RI}}">{{vm.vari[0].APPLIES_TO_RI}}</label>
-                </div>
-                <div class="equal-margin">
-                    <input type="checkbox" ng-model="vm.segmentRecord.appliesToIp" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.dataModified();">    
-                    <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].APPLIES_TO_IP}}">{{vm.vari[0].APPLIES_TO_IP}}</label>
-                </div>
-                <div class="equal-margin">
-                    <input type="checkbox" ng-model="vm.segmentRecord.appliesToCh" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.dataModified();">    
-                    <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].APPLIES_TO_CH}}">{{vm.vari[0].APPLIES_TO_CH}}</label>
+                <div style="border: 1px solid #e2e0e1; padding: 10px;">
+                    <label class="wrap-lablel equal-margin">{{ vm.vari[0].APPLIES_TO }} :</label>
+                    <br>
+                    <div class="row">
+                        <div class="col-sm-4 col-md-4">
+                            <div id="appliesToAM" dx-check-box="{bindingOptions: {disabled: 'vm.isScreenReadOnly'}}" ng-change="vm.dataModified()" ng-model="vm.segmentRecord.appliesToAM"></div>
+                            <label>AM</label>
+                        </div>
+                        <div class="col-sm-4 col-md-4">
+                            <div id="appliesToCA" dx-check-box="{bindingOptions: {disabled: 'vm.isScreenReadOnly'}}" ng-change="vm.dataModified()" ng-model="vm.segmentRecord.appliesToCA"></div>
+                            <label>CA</label>
+                        </div>
+                        <div class="col-sm-4 col-md-4">
+                            <div id="appliesToCH" dx-check-box="{bindingOptions: {disabled: 'vm.isScreenReadOnly'}}" ng-change="vm.dataModified()" ng-model="vm.segmentRecord.appliesToCH"></div>
+                            <label>CH</label>
+                        </div>
+                        <div class="col-sm-4 col-md-4">
+                            <div id="appliesToDM" dx-check-box="{bindingOptions: {disabled: 'vm.isScreenReadOnly'}}" ng-change="vm.dataModified()" ng-model="vm.segmentRecord.appliesToDM"></div>
+                            <label>DM</label>
+                        </div>
+                        <div class="col-sm-4 col-md-4">
+                            <div id="appliesToGT" dx-check-box="{bindingOptions: {disabled: 'vm.isScreenReadOnly'}}" ng-change="vm.dataModified()" ng-model="vm.segmentRecord.appliesToGT"></div>
+                            <label>GT</label>
+                        </div>
+                        <div class="col-sm-4 col-md-4">
+                            <div id="appliesToIP" dx-check-box="{bindingOptions: {disabled: 'vm.isScreenReadOnly'}}" ng-change="vm.dataModified()" ng-model="vm.segmentRecord.appliesToIP"></div>
+                            <label>IP</label>
+                        </div>
+                        <div class="col-sm-4 col-md-4">
+                            <div id="appliesToNC" dx-check-box="{bindingOptions: {disabled: 'vm.isScreenReadOnly'}}" ng-change="vm.dataModified()" ng-model="vm.segmentRecord.appliesToNC"></div>
+                            <label>NC</label>
+                        </div>
+                        <div class="col-sm-4 col-md-4">
+                            <div id="appliesToOperation" dx-check-box="{bindingOptions: {disabled: 'vm.isScreenReadOnly'}}" ng-change="vm.dataModified()" ng-model="vm.segmentRecord.appliesToOperation"></div>
+                            <label>Operation</label>
+                        </div>
+                        <div class="col-sm-4 col-md-4">
+                            <div id="appliesToRI" dx-check-box="{bindingOptions: {disabled: 'vm.isScreenReadOnly'}}" ng-change="vm.dataModified()" ng-model="vm.segmentRecord.appliesToRI"></div>
+                            <label>RI</label>
+                        </div>
+                        <div class="col-sm-4 col-md-4">
+                            <div id="appliesToSN" dx-check-box="{bindingOptions: {disabled: 'true'}}" ng-change="vm.dataModified()" ng-model="vm.segmentRecord.appliesToSN"></div>
+                            <label>SN</label>
+                        </div>
+                    </div>
                 </div>
             </div>
         </div>
@@ -105,7 +130,7 @@
                         <input type="number" class="form-control" ng-model="vm.segmentRecord.revision" readonly>    
                     </div>
                     <div class="col-md-6" style="padding-top: 20px">
-                        <button class="btn btn-md btn-primary" ng-click="vm.openAuditTrailModal()">{{ vm.vari[0].AUDIT_TRAIL}}</button>
+                        <button class="btn btn-md btn-primary" ng-disabled="!vm.segmentRecord.guiElementsPk || vm.segmentRecord.guiElementsPk==0" ng-click="vm.openAuditTrailModal()">{{ vm.vari[0].AUDIT_TRAIL}}</button>
                     </div>
                 </div>
             </div>
@@ -125,15 +150,15 @@
                                     <div class="row" style="margin-bottom: 10px;" ng-if="vm.segmentRecord.minDuration">
                                         <div class="col-sm-6" style="padding-left: 0px">
                                             <input type="text" ng-model="vm.segmentRecord.minDuration" class="form-control col-md-6" readonly/>
-                                        </div>
+                            </div>
                                         <div class="col-sm-6">
                                             <label >{{vm.vari[0].MINIMUM_DURATION}}</label>	
-                                        </div>
-                                    </div>
+                        </div>
+                    </div>
                                     <div class="row" style="margin-bottom: 10px;" ng-if="vm.segmentRecord.maxDuration">
                                         <div class="col-sm-6" style="padding-left: 0px">
                                             <input type="text" ng-model="vm.segmentRecord.maxDuration" class="form-control col-md-6" readonly/>
-                                        </div>
+                </div>
                                         <div class="col-sm-6">
                                             <label >{{vm.vari[0].MAXIMUM_DURATION}}</label>	
                                         </div>

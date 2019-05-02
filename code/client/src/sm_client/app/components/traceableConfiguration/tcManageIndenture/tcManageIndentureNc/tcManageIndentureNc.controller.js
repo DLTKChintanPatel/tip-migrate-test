@@ -1,4 +1,4 @@
-// LINT_TAG D63D47E6F2ACF2D959979EC98030C5C8472FF00E0B700AABF99CCAA1CCD49DCB
+// LINT_TAG 641B3D1A3210EA4913893ECCF96E90BF15A0A9CD07335807BEAA0E1A415B78D7
 'use strict';
 import $log from 'hlog';
 import TcManageIndentureController from '../tcManageIndenture.controller';
@@ -12,6 +12,7 @@ class TcManageIndentureNcController extends TcManageIndentureController {
         this.tcManageIndentureNcService = tcManageIndentureNcService; 
         this.traceableconfigurationdomain = traceableconfigurationdomain;
         this.tcNcListGridContainer = "tcNcListGridContainer";
+        this.$state = $state;
         this.tcNcListGridConfig = this.getNcListGridConfig(this.vari);
         if(this.traceableconfigurationdomain.manageIndenturedListsData){
             this.traceableConfigNcList = this.traceableconfigurationdomain.manageIndenturedListsData.ncList;
@@ -47,7 +48,9 @@ class TcManageIndentureNcController extends TcManageIndentureController {
         let params = {
             "ncsn": data.ncsn
         }
-        state.go('app.nonconformance.ncidentification', params);
+        if(data.ncsn) {
+            this.$state.go('app.shopfloorexecution.sfenonconformance.sfencidentification', params);
+        }
     }
 
     getTcNcListGridColumns(lang){
@@ -64,7 +67,7 @@ class TcManageIndentureNcController extends TcManageIndentureController {
            },
            {
                alignment: 'center',
-               dataField: 'ncNumber',
+               dataField: 'ncnumber',
                caption: lang.NC_NUMBER
            },
            {            
@@ -84,7 +87,7 @@ class TcManageIndentureNcController extends TcManageIndentureController {
            },
            {
                alignment: 'center',
-               dataField: 'ncPartNumber',
+               dataField: 'ncPn',
                caption: lang.PART_NUMBER
            },
            {
@@ -128,6 +131,7 @@ class TcManageIndentureNcController extends TcManageIndentureController {
            {
                alignment: 'center',
                dataField: 'dateCheckedOut',
+               dataType : 'date',
                caption: lang.DATE_CHECKED_OUT,
                visible: false,
            },
@@ -140,6 +144,7 @@ class TcManageIndentureNcController extends TcManageIndentureController {
            {
                alignment: 'center',
                dataField: 'dateCheckedIn',
+               dataType : 'date',
                caption: lang.DATE_CHECKED_IN,
                visible: false,
            },
@@ -152,6 +157,7 @@ class TcManageIndentureNcController extends TcManageIndentureController {
            {
                alignment: 'center',
                dataField: 'dateReleased',
+               dataType : 'date',
                caption: lang.DATE_RELEASED,
                visible: false,
            },

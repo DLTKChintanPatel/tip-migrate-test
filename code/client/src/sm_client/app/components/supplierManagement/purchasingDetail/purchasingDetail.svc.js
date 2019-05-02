@@ -1,4 +1,4 @@
-// LINT_TAG 57DB632836D4D6CD58D365D6FDA470711EB260D6B96D9462A83B8D2A960F1C6F
+// LINT_TAG BEAD6DB9B065B2AAC7B83A4E5DEA669366DFE76E15B8554957CFC025627141BE
 'use strict';
 import $log from 'hlog';
 
@@ -184,7 +184,6 @@ class PurchasingDetailService {
                 }
                 angular.element('#warningMess').modal('show');
             } else {
-                this.scope.$broadcast('PO_RECORD_CHANGED');
                 this.currentPOLine = angular.extend(rowData, data.data);
                 
                 if (this.currentPOLine.shipments){
@@ -202,39 +201,23 @@ class PurchasingDetailService {
                     }
                 }
                 
+                let promises = [];
+
                 if (this.currentPOLine.purchaseNotesMtsn && this.currentPOLine.purchaseNotesMtsn != 0) {
-                    this.getSpecificRemarks(this.currentPOLine.purchaseNotesMtsn).then(dataRemarks => {
-                        if (message) {
-                            if (message.indexOf("exception") >= 0) {
-                                this.warningMessage = message;
-                            } else {
-                                this.warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
-                            }
-                            angular.element('#warningMess').modal('show');
-                        } else {   
-                            $log.info('current purchase notes data', dataRemarks);
-                            
-                            this.currentPOLine.poLineNotes = dataRemarks.text;
-                            this.origPoLineNotes = dataRemarks.text;
-                        }
-                    });
+                    promises.push(this.getSpecificRemarks(this.currentPOLine.purchaseNotesMtsn).then(dataRemarks => {
+                        $log.info('current purchase notes data', dataRemarks);
+                        this.currentPOLine.poLineNotes = dataRemarks.text;
+                        this.origPoLineNotes = dataRemarks.text;
+                    }));
                 }
                 if (this.currentPOLine.purchaseHeaderNotesMtsn && this.currentPOLine.purchaseHeaderNotesMtsn != 0){
-                    this.getSpecificRemarks(this.currentPOLine.purchaseHeaderNotesMtsn).then(dataRemarks => {
-                        if (message) {
-                            if (message.indexOf("exception") >= 0) {
-                                this.warningMessage = message;
-                            } else {
-                                this.warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
-                            }
-                            angular.element('#warningMess').modal('show');
-                        } else {   
-                            $log.info('current purchase header notes data', dataRemarks);
-                            
-                            this.currentPOLine.poHeaderNotes = dataRemarks.text
-                        }
-                    });
+                    promises.push(this.getSpecificRemarks(this.currentPOLine.purchaseHeaderNotesMtsn).then(dataRemarks => {
+                        $log.info('current purchase header notes data', dataRemarks);
+                        this.currentPOLine.poHeaderNotes = dataRemarks.text
+                    }));
                 }
+                this.currentPOLine.isAttachmentRevised = 'F';
+                Promise.all(promises).then(() => { this.scope.$broadcast('PO_RECORD_CHANGED'); });
             }
         });
     }
@@ -390,6 +373,7 @@ class PurchasingDetailService {
             {
                 alignment: 'center',
                 dataField: 'dateReceived',
+                dataType : 'date',
                 caption: lang.DATE_RECEIVED,
             },
             {
@@ -566,6 +550,7 @@ class PurchasingDetailService {
             {
                 alignment: 'center',
                 dataField: 'dateProcessed',
+                dataType : 'date',
                 caption: lang.DATE_PROCESSED,
             },
             {
@@ -586,6 +571,7 @@ class PurchasingDetailService {
             {
                 alignment: 'center',
                 dataField: 'dateModified',
+                dataType : 'date',
                 caption: lang.DATE_REVISED,
             },
             {
@@ -617,16 +603,19 @@ class PurchasingDetailService {
             {
                 alignment: 'center',
                 dataField: 'scheduleDate',
+                dataType : 'date',
                 caption: lang.DATE_SCHEDULED,
             },
             {
                 alignment: 'center',
                 dataField: 'dateMrpNeeded',
+                dataType : 'date',
                 caption: lang.DATE_MRP_NEEDED,
             },
             {
                 alignment: 'center',
                 dataField: 'dateOrigPromised',
+                dataType : 'date',
                 caption: lang.DATE_ORIGINALLY_PROMISED,
             },
             {
@@ -636,6 +625,41 @@ class PurchasingDetailService {
             }
         ];
         
+        return columns;
+    }
+
+    getPoAuditTrailListGridColumns(lang) {
+        let columns = [{
+                alignment: 'center',
+                dataField: 'routeCode',
+                caption: lang.ROUTE_CODE
+            },
+            {
+                alignment: 'center',
+                dataField: 'planningStatus',
+                caption: lang.PLANNING_STATUS
+            },
+            {
+                alignment: 'center',
+                dataField: 'inspRequired',
+                caption: lang.INSPECTION_REQUIRED
+            },
+            {
+                alignment: 'center',
+                dataField: 'revision',
+                caption: lang.REVISION
+            },
+            {
+                alignment: 'center',
+                dataField: 'revisedBy',
+                caption: lang.REVISED_BY
+            },
+            {
+                alignment: 'center',
+                dataField: 'dateRevised',
+                caption: lang.DATE_REVISED
+            },
+        ];
         return columns;
     }
     
@@ -720,8 +744,9 @@ class PurchasingDetailService {
                     this.warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
                 }
                 angular.element('#warningMess').modal('show');
+                return null;
             } else {
-                this.DeleteClauseData = data.data; 
+                return data.data; 
             }
         })
         return this.DeleteClauseData;
@@ -737,8 +762,9 @@ class PurchasingDetailService {
                     this.warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
                 }
                 angular.element('#warningMess').modal('show');
+                return null;
             } else {
-                this.CreateClauseData = data.data; 
+                return data.data; 
             }
         })
         return this.CreateClauseData;

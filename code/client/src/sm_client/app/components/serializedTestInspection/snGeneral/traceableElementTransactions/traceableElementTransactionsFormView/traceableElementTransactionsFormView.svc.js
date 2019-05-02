@@ -1,4 +1,4 @@
-// LINT_TAG 2DCF615BFE57CCEC965CBF1B7B9959363913D2B40DB314937ACCE567E807ADC9
+// LINT_TAG B6171656889A9EADE4C905E97723DD419AD185FE28569DE2E628FFABC1D09058
 'use strict';
 import $log from 'hlog';
 
@@ -21,6 +21,10 @@ class traceableElementTransactionsFormViewService {
 
     getSnSpecInstructionsForSnTransHist(request){
         return this.dataService.getSnSpecInstructionsForSnTransHist(request).then(result => result.data);
+    }
+
+    validateSupplier ( params ) {
+        return this.dataService.getSupplierName( params ).then( result => result.data );
     }
 
     getListGridColumns(lang){
@@ -201,9 +205,7 @@ class traceableElementTransactionsFormViewService {
             {
                 alignment: 'center',
                 dataField: 'dateCode',
-                caption: lang.DATE_CODE,
-                dataType : 'date'
-
+                caption: lang.DATE_CODE
             },
             {
                 alignment: 'center',
@@ -253,11 +255,13 @@ class traceableElementTransactionsFormViewService {
             {
                 alignment: 'center',
                 dataField: 'jobDate',
+                dataType : 'date',
                 caption: lang.WORK_ORDER_DATE_RELEASED
             },
             {
                 alignment: 'center',
                 dataField: 'schCompleteDate',
+                dataType : 'date',
                 caption: lang.WORK_ORDER_DATE_COMPLETION_SCHEDULED
             },
             {

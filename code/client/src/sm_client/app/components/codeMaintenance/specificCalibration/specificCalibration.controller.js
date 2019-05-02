@@ -1,4 +1,4 @@
-// LINT_TAG 609BE840E983742A3310F1B2D98EE7D253276E140955E298E06EFFD3F40BD64C
+// LINT_TAG 77BD71A1700CE15A16CFBF58E86331581629EC0E050561823C2FC0AC44AAA54
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -224,8 +224,13 @@ class SpecificCalibrationController extends ComponentController {
             this.domain.modifiedCritRecord.reviewText = this.removeHeadAndBodyTagsFromHTML( this.domain.modifiedCritRecord.reviewText );
             if ( this.domain.recordCreationInProcess ) {
                 this.mergeHeaderInfoToDataToBeSaved( this.domain.headerData, this.domain.modifiedCritRecord );
-                if ( !this.domain.modifiedCritRecord.critCode || this.domain.modifiedCritRecord.critCode.trim() == '' ) {
+                if ( !this.domain.modifiedCritRecord.critCode || this.domain.modifiedCritRecord.critCode.trim() == '') {
                     this.warningMessage = this.vari[0].ENTER_CRIT_CODE_BEFORE_CONTINUING;
+                    angular.element( "#specificCalibrationParentWarningModal" ).modal( "show" );
+                    return;
+                } 
+                if (!this.domain.modifiedCritRecord.toolNum || this.domain.modifiedCritRecord.toolNum.trim() == '' ) {
+                    this.warningMessage = this.vari[0].TOOL_NUM_REQUIRED;
                     angular.element( "#specificCalibrationParentWarningModal" ).modal( "show" );
                     return;
                 } 
@@ -248,15 +253,14 @@ class SpecificCalibrationController extends ComponentController {
 
     saveDataToDb () {
         $log.info( "saveDataToDb" );
-        let params = {
-            "critRecord":           this.domain.modifiedCritRecord,
-            "businessUnit":         this.userData.businessUnit,
-            "isCreating":           ( this.domain.modifiedCritRecord.ipCommCritPk != 0 && this.domain.modifiedCritRecord.ipCommCritPk > 0 ) ? false : true,
-            "isUpdating":           this.domain.modifiedCritRecord.ipCommCritPk > 0 ? true : false,
-            "userAcceptedWarnings": this.domain.userAcceptedWarnings
-        };
+        let params = angular.copy(this.domain.modifiedCritRecord);
+        if (params.critSn == 0) {
+            params.isNew = true;
+        } else {
+            params.isNew = false;
+        }
         //this.specificCalibrationService.SaveOrUpdateSpecificCalibration( params ).then( data =>{
-        this.specificCalibrationService.SaveOrUpdateSpecificCalibration( this.domain.modifiedCritRecord ).then( data =>{
+        this.specificCalibrationService.SaveOrUpdateSpecificCalibration( params ).then( data =>{
             $log.info( "saveDataToDb result: ", data );
             if ( data.message ) {
                 if ( data.message == "DUPLICATE_CRITERIA_RECORD" ) {
@@ -271,18 +275,18 @@ class SpecificCalibrationController extends ComponentController {
                 }
             } else {
                 // this.domain.modifiedCritRecord = null;
-                if ( params.isUpdating ) {
+                if ( !params.isNew ) {
                     let index = this.domain.criteriaGridData.indexOf( this.domain.selectedListRow );
                     if ( index != -1 ) {
-                        this.domain.criteriaGridData[index] = data.critRecord;
+                        this.domain.criteriaGridData[index] = data.gtCalCriteria;
                     }
-                    this.domain.currentGridResults[this.domain.currentCritRecordIndex] = data.critRecord;
+                    this.domain.currentGridResults[this.domain.currentCritRecordIndex] = data.gtCalCriteria;
                 } else {
                     // this.domain.criteriaGridData.push( data.critRecord );
-                    this.domain.currentGridResults.push( data.critRecord );
+                    this.domain.currentGridResults.push( data.gtCalCriteria );
                     this.domain.currentCritRecordIndex = this.domain.currentGridResults.length - 1;
                 }
-                this.setRecord( data.critRecord, this.Scope );
+                this.setRecord( data.gtCalCriteria, this.Scope );
             }
         } );
     }

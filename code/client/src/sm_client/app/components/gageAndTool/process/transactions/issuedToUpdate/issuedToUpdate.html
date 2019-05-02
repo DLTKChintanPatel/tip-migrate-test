@@ -1,0 +1,200 @@
+<div class="white-bk">
+    <div class="row">
+        <div class="col-md-12 col-lg-12">
+            <div class="">
+                <div class="col-md-12">
+                    <div class="row">
+                        <div class="col-md-3">
+                            <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].REQUEST_EMPLOYEEE}}">{{vm.vari[0].REQUESTING_EMPLOYEE}}</label>
+                            <span ng-show="vm.domain.gtSetup.employeeValidateTrans == 'T' || vm.domain.gtSetup.employeeValidate == 'V'" class="required">*</span>
+                            <input id="loginId" type="text" min="0" class="form-control"
+                                   ng-model="vm.domain.header.loginId"
+                                   ng-blur="vm.getRequestEmployee()"
+                                   ng-change="vm.requestEmployeeChanged()"><span
+                            ng-click="vm.openLoginIdFindForm()"
+                            style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 73px"
+                            class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                        </div>
+                        <div class="col-md-3"><label class="wrap-lablel">&nbsp;</label>
+                            <input type="text" class="form-control" ng-model="vm.domain.header.firstName"
+                                   disabled="disabled">
+                        </div>
+                        <div class="col-md-3">
+                            <label class="wrap-lablel">&nbsp;</label>
+                            <input type="text" class="form-control" ng-model="vm.domain.header.lastName"
+                                   disabled="disabled">
+                        </div>
+                        <div class="col-md-3">
+                            <label class="wrap-lablel">&nbsp;</label>
+                            <input type="text" class="form-control" ng-model="vm.domain.header.deptNum"
+                                   disabled="disabled">
+                        </div>
+                        <div class="col-md-3">
+                            <label class="wrap-lablel">&nbsp;</label>
+                            <input type="text" class="form-control" ng-model="vm.domain.header.workShift"
+                                   disabled="disabled">
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-4">
+                            <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].ASSET_NUMBER}}">{{vm.vari[0].ASSET_NUMBER}}</label>
+                            <div class="input-group">
+                                <div class="has-feedback">
+                                    <input type="text" class="form-control" capitalize="true" ng-model="vm.domain.queryData.toolNum">
+                                    <span 
+                                    ng-click="vm.openAssetNumberFindForm()" 
+                                    style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);" class="form-control-feedback">
+                                    <i class="fa fa-ellipsis-v"></i>
+                                    </span> 
+                                </div>
+                                 <span class="input-group-btn">
+                                <button class="btn btn-default" type="button" ng-disabled="!vm.allowCreate()" ng-click="vm.checkAssetNumberValidity()"><strong>+</strong></button>
+                              </span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-12">
+                            <fieldset class="scheduler-border">
+                                <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].ISSUED_TO}}">
+                                    {{vm.vari[0].ISSUED_TO}}
+                                </legend>
+                                <div class="col-md-4">
+                                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].LOCATION_CODE}}">{{vm.vari[0].LOCATION_CODE}}</label>
+                                    <span ng-show="vm.domain.gtSetup.issuedToValidate == 'V'" class="required">*</span>
+                                    <input id="locationCodeIssuedToUpdateId" type="text" class="form-control" capitalize="true"
+                                           ng-model="vm.domain.queryData.locationCode"
+                                           
+                                           ><span
+                                    ng-click="vm.openLocationFindForm()"
+                                    style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px"
+                                    class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                                </div>
+                                <div class="col-md-4">
+                                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].FACTORY_CODE}}">{{vm.vari[0].FACTORY_CODE}}</label>
+                                    <input type="text" class="form-control" capitalize="true"
+                                           ng-model="vm.domain.queryData.factoryCode"><span
+                                    ng-click="vm.openFactoryFindForm()"
+                                    style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px"
+                                    class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                                </div>
+                                <div class="col-md-4">
+                                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].WORK_CENTER}}">{{vm.vari[0].WORK_CENTER}}</label>
+                                    <span class="required">*</span>
+                                    <input id="workCenterIssuedToUpdateId" type="text" class="form-control" capitalize="true"
+                                           ng-model="vm.domain.queryData.workCenter"><span
+                                    ng-click="vm.openWorkCenterFindForm()"
+                                    style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px"
+                                    class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                                </div>
+                                <div class="col-md-4">
+                                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].WORK_ORDER}}">{{vm.vari[0].WORK_ORDER}}</label>
+                                    <span ng-show="vm.domain.gtSetup.woValidate == 'V'" class="required">*</span>
+                                    <input id="workOrderIssuedToUpdateId" type="text" class="form-control" capitalize="true"
+                                           ng-model="vm.domain.queryData.workOrder"><span
+                                    ng-click="vm.openWorkOrderFindForm()"
+                                    style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px"
+                                    class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                                </div>
+                                <div class="col-md-4">
+                                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].PROGRAM_CODE}}">{{vm.vari[0].PROGRAM_CODE}}</label>
+                                    <input type="text" class="form-control" capitalize="true"
+                                           ng-model="vm.domain.queryData.programCode"><span
+                                    ng-click="vm.openProgramCodeFindForm()"
+                                    style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px"
+                                    class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                                </div>
+                            </fieldset>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-4">
+                            <label class="wrap-lablel"
+                                   ng-attr-title="{{vm.vari[0].CUSTODIAN}}">{{vm.vari[0].CUSTODIAN}}</label>
+                            <input type="text" class="form-control" capitalize="true"
+                                   ng-model="vm.domain.queryData.custodian" readonly>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-sm-12">
+                            <label class="wrap-lablel"
+                                ng-attr-title="{{vm.vari[0].COMMENTS}}">{{vm.vari[0].COMMENTS}}</label>
+                            <div id="commentsText" ng-model="vm.domain.queryData.commentsOutText" contenteditable="true"
+                                class="form-control input-md" style="overflow:auto;resize:both;height:300px;">
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row margin-btn-rows">
+                        <div class="col-md-12">
+                            <div class="col-md-6">
+                                <button class="btn" ng-disabled="!vm.selectTool" ng-click="vm.saveData()"><i
+                                    class="glyphicon glyphicon-ok noMargin"></i> Update Issued To
+                                </button>
+                                <button class="btn" ng-disabled="!vm.selectTool" ng-click="vm.clearQuery()"><i
+                                    class="glyphicon glyphicon-remove noMargin"></i>
+                                    Cancel Issued To
+                                    Update
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Authentication Modal -->
+<div class="modal fade" id="authenticationModal" role="dialog" data-backdrop="static">
+    <div class="modal-dialog" role="document" style="margin-top: 165px;">
+        <div class="modal-content" style="height:220px;width:500px;">
+            <div class="modal-header">
+                <h5 class="modal-title " ng-attr-title="{{vm.vari[0].CHANGE_APPROVAL}}">
+                    <div class="fixed-length" style="width: 270px;">{{vm.vari[0].CHANGE_APPROVAL}}</div>
+                </h5>
+            </div>
+            <div class="modal-body">
+                <div id="repo" class="row">
+                    <div class="col-sm-12">
+                        <div class="row">
+                            <div class="col-sm-5" align="right">
+                                <label for="userId">{{vm.vari[0].USER_ID}}</label>
+                            </div>
+                            <div class="col-sm-7">
+                                <input type="text" id="userId" ng-model="vm.domain.requestingEmployee.loginId" readonly />
+                            </div>
+                        </div>
+                        <div class="row margin-btn-rows">
+                            <div class="col-sm-5" align="right">
+                                <label for="password">{{vm.vari[0].PASSWORD}}</label>
+                            </div>
+                            <div class="col-sm-7">
+                                <input type="password" id="password" ng-model="vm.domain.requestingEmployee.password" />
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <div style="margin-top:10px" align="center">
+                    <button class="btn btn-primary" type="button" ng-click="vm.validatePassword()" ng-attr-title="{{vm.vari[0].OK}}">
+                        <div class="fixed-length" style="width: 60px;">{{vm.vari[0].OK}} </div>
+                    </button>
+                    <button class="btn btn-default" type="button" ng-click="vm.closePasswordValidationModal()" ng-attr-title="{{vm.vari[0].CANCEL}}">
+                        <div class="fixed-length" style="width: 60px;">{{vm.vari[0].CANCEL}} </div>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Find Form -->
+<tiplocationfindform lang="vm.vari[0]" pagescope="vm"></tiplocationfindform>
+<tiploginidfindform lang="vm.vari[0]" pagescope="vm"></tiploginidfindform>
+<tipworkcenterfindform lang="vm.vari[0]" pagescope="vm"></tipworkcenterfindform>
+<tipworkorderfindform lang="vm.vari[0]" pagescope="vm"></tipworkorderfindform>
+<tipfactoryfindform lang="vm.vari[0]" pagescope="vm"></tipfactoryfindform>
+<tipassetnumberfindform lang="vm.vari[0]" pagescope="vm"></tipassetnumberfindform>
+<tipprogramfindform lang="vm.vari[0]" pagescope="vm"></tipprogramfindform>
+

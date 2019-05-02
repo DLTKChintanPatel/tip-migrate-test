@@ -3,7 +3,7 @@
     <div class="row">
         <div class="col-md-4 col-sm-6">
             <div class="equal-margin form-group">
-                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DM_CATEGORY_CODE}}">{{vm.vari[0].DM_CATEGORY_CODE}}</label>
+                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DM_CATEGORY_CODE}}">{{vm.vari[0].CA_CATEGORY_CODE}}</label>
                 <input type="text" class="form-control" ng-readonly="vm.screenIsViewOnly && !vm.isNew" ng-model="vm.segmentRecord.caCategory"
                     maxlength="5" capitalize="true" ng-change="vm.dataModified();">
             </div>
@@ -11,7 +11,7 @@
 
             <div class="equal-margin form-group">
                 <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DESCRIPTION}}">{{vm.vari[0].DESCRIPTION}}</label>
-                <input type="text" class="form-control" ng-model="vm.segmentRecord.caCategoryDesc" maxlength="40"
+                <input type="text" class="form-control" ng-model="vm.segmentRecord.caCategoryDesc" ng-readonly="vm.screenIsViewOnly" maxlength="40"
                     ng-change="vm.dataModified();">
             </div>
             <div class="equal-margin form-group"></div>

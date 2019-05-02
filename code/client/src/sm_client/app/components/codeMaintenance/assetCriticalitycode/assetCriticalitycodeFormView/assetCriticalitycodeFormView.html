@@ -3,18 +3,18 @@
         <div class="col-md-6 col-sm-12">
             <div class="equal-margin has-feedback form-group">
                 <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].ASSET_CRITICALITY_CODE}}">{{vm.vari[0].ASSET_CRITICALITY_CODE}}</label>
-                <input type="text" maxlength="5" id="assetCriticalitycode" ng-disabled="vm.domain.viewOnly || vm.domain.currentSelectedRecord.status == 'I' || vm.domain.newRecord != true"
+                <input type="text" maxlength="20" id="assetCriticalitycode" ng-disabled="vm.domain.viewOnly || vm.domain.currentSelectedRecord.status == 'I' || vm.domain.newRecord != true"
                     ng-model="vm.record.toolCriticalityCode" ng-change="vm.domain.recordIsEdited()" capitalize="true"
                     class="form-control">
             </div>
         </div>
     </div>
-    <fieldset ng-disabled="vm.domain.currentSelectedRecord.status == 'I'">
+    <fieldset ng-disabled="vm.domain.viewOnly || vm.domain.currentSelectedRecord.status == 'I'">
         <div class="row">
             <div class="col-md-6 col-sm-12">
                 <div class="equal-margin has-feedback form-group">
                     <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DESCRIPTION}}">{{vm.vari[0].DESCRIPTION}}</label>
-                    <input type="text" maxlength="20" class="form-control" ng-model="vm.record.toolCriticalityDesc"
+                    <input type="text" maxlength="40" class="form-control" ng-model="vm.record.toolCriticalityDesc"
                         ng-change="vm.domain.recordIsEdited()">
                 </div>
             </div>

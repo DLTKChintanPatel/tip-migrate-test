@@ -1,4 +1,4 @@
-// LINT_TAG C1D93A988FAF50E7A79D6FAF8365704CC5B716D8DDCCBC52F0FC16E6F5D4DEF5
+// LINT_TAG BE98C605F1D1AA0EB72C6851EC579056D627B739EC064F0EBA572E4E58DC4FB2
 'use strict';
 import $log from 'hlog';
 import DispositionCodeController from '../dispositionCode.controller'
@@ -124,6 +124,7 @@ class DispositionCodeListController extends DispositionCodeController {
                     let cellvalue = (data.promptForConfigUpdate == 'T' || data.promptForConfigUpdate == true)? true: false;
                     return cellvalue;
                 },
+                dataType : 'date'
             },
             {
                 alignment: 'center',

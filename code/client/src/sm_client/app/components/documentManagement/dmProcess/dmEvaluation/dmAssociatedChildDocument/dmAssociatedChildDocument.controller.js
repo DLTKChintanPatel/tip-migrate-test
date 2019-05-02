@@ -1,4 +1,4 @@
-// LINT_TAG E1799A261BF2A2EE64050B496B455F343B35E84D93750A11833F04A8C045F6AA
+// LINT_TAG A29565AF33013CD2BA66F6E11887B189D69D4C646B6E6486B482C03F46876EA9
 'use strict';
 
 import $log from 'hlog';
@@ -37,11 +37,11 @@ class DmAssociatedChildDocumentController extends dmEvaluationController {
         this.userData = this.dataService.getUser().getUserData();
         this.gridContainer = "dmAssociatedChildDocument";
         this.todayDate = new Date();
-        // if(this.userData.menuAccessMap.CAfrmCaApprovals160 && this.userData.menuAccessMap.CAfrmCaApprovals160.accessType == 'E') {
-        //     this.relationIsScreenReadOnly = false;
-        // } else {
-        //     this.relationIsScreenReadOnly = true;
-        // }
+        if(this.userData.menuAccessMap.DMtsEvaluation659 && this.userData.menuAccessMap.DMtsEvaluation659.accessType == 'E' && this.domain.dmData && this.domain.dmData.dmRecord && this.domain.dmData.dmRecord.dmStatus === "WE" && this.domain.screenViewOnly == false) {
+            this.relationIsScreenReadOnly = false;
+        } else {
+            this.relationIsScreenReadOnly = true;
+        }
         $scope.$on('DM_PROCESS_SAVE', () => {
             this.process();
         });
@@ -49,6 +49,20 @@ class DmAssociatedChildDocumentController extends dmEvaluationController {
             self.$state.go( self.stateName, {}, { "reload": self.stateName } );
         });
         this.loadGridData();
+
+        $scope.$on('tip:logout', () => {
+            $log.info("dmParentDocument tip:logout");
+            self.removeOrAddListeners(false);
+            var doLogout = self.cleanup("tip:logout");
+            if (angular.isUndefined(doLogout)) {
+                doLogout = true;
+            }
+            if (doLogout) {
+                self.logout(true);
+            } else {
+                self.springlogout();
+            }
+        });
     }
 
     // loadGridData() {
@@ -76,7 +90,7 @@ class DmAssociatedChildDocumentController extends dmEvaluationController {
 
     loadGridData() {
         this.gridConfig = this.getGridConfig();
-        if(this.domain.dmData.childDocs){
+        if(this.domain.dmData.childDocs && this.domain.dmData.childDocs.length > 0){
             this.gridData = this.domain.dmData.childDocs;
         }
     }
@@ -197,12 +211,6 @@ class DmAssociatedChildDocumentController extends dmEvaluationController {
                             container.append(self.$compile(`<i class="fa fa-ellipsis-v pull-right" ng-click="vm.openDepartmentFindForm(${options.rowIndex})"></i>`)(self.scope));
                         }
                     };
-                    col.validationRules = [
-                        {
-                            type: "required",
-                            message: self.vari[0].ENTER_VALID_LOGIN_ID
-                        },
-                    ];
                 }
             });
         };
@@ -499,6 +507,63 @@ class DmAssociatedChildDocumentController extends dmEvaluationController {
             }
         ]
         return columns;
+    }
+
+    cleanup(eventType, event) {
+        $log.info("cleanup eventType =" + eventType);
+        var doLogout = true;
+        switch(eventType) {
+            case "messageHandler":
+                super.cleanup();
+                doLogout = false;
+                break;
+            case "stateChange":
+                if(event){
+                    //Need to show warning when user wants to navigate to different screen without creating a DM
+                    if(!this.domain.isFromUIConfiguration && !this.domain.saveDataDisable && this.domain.dmData.dmRecord && this.domain.dmData.dmRecord.dmsn){
+                        this.goingToStateWithoutSaving = super.getGoingToState();
+                        event.preventDefault();
+                        doLogout = false;
+                        let warningMessage = this.vari[0].WARN_ON_NAVIGATION;
+                        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
+                            .then(response => {
+                                if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                                    if(this.goingToStateWithoutSaving){
+                                        this.domain.saveDataDisable = true;
+                                        this.domain.resetDmData();
+                                        this.$state.go(this.goingToStateWithoutSaving, {});
+                                    }
+                                }
+                            });
+                        break;
+                    }
+                }
+                super.cleanup();
+                $log.info("goingtostate=", super.getGoingToState());
+                if (!super.getGoingToState().includes("dmprocess")) {
+                    this.unlockDocument();
+                }
+                doLogout = false;
+                break;
+            case "unloadHandler":
+            case "tip:logout":
+                super.cleanup();
+                this.unlockDocument(true);
+                doLogout = false;
+                break;
+
+        }
+        return doLogout;
+    }
+
+    unlockDocument(cleanup) {
+        let params = {
+            "businessUnit": this.userData.businessUnit,
+            "loginId": this.userData.loginId,
+            "dmsn": this.domain.dmData.dmRecord.dmsn
+        };
+        $log.info('params: ' + params);
+        this.dataService.unlockDocument(params, cleanup);
     }
 }
 

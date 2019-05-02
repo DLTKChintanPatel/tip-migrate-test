@@ -1,4 +1,4 @@
-// LINT_TAG AC60FE6A5B559D834C5841B6035FA4DDCAD969BD8C3027311840A87486005EFA
+// LINT_TAG 5A16E83E0AAAA1C1314BC7C93F5DC83400DB7327CD1222ED777793DF2AB62C0C
 'use strict';
 import $log from 'hlog';
 import CodeMaintenanceController from '../codeMaintenance.controller';
@@ -48,59 +48,6 @@ class AssetRepairController extends CodeMaintenanceController {
         this.segmentScope.$broadcast('SAVE_DATA');
     }
 
-    saveData(record){
-        let params = {
-            //isNew: this.domain.newRecord,
-            isNew: false,
-            businessUnit: this.userData.businessUnit,
-            toolNum: this.record.toolNum,
-            repairStartDate: this.record.repairStartDate,
-            repairHrs: this.record.repairHrs,
-            repairEndDate: this.record.repairEndDate,
-            repairCost:this.record.repairCost,
-            repairCode:this.record.repairCode,
-            loginid:this.record.loginid,
-            repairMtsn:this.record.repairMtsn,
-            ncsn:this.record.ncsn,
-            repairedBy:this.record.repairedBy,
-            repairSn:this.record.repairSn,
-            businessUnit :this.record.businessUnit,
-            workOrder: this.record.workOrder,
-            attachmentGrp:this.record.attachmentGrp,
-            gtype:this.record.gtype,
-            replaceByToolNum: this.record.replaceByToolNum,
-            purchaseOrder:this.record.purchaseOrder,
-            ncRequired:this.record.ncRequired,
-            replaceAction:this.record.replaceAction,
-
-        }
-        
-            this.saveUpdateAssetRepair(params)
-            .then(data => {
-                $log.info('saveUpdateAssetRepair: ', data);
-                if (data.message) {
-                    this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
-                    angular.element('#warningMessassetRepairFormView').modal('show');
-                } else {
-                    if (this.domain.newRecord == true) {
-                        this.domain.originalGridData.push(data.classificationRecord);
-                        this.domain.currentRecordIndex = (this.domain.originalGridData.length - 1);
-                    } else {
-                        this.domain.originalGridData[this.domain.currentRecordIndex].toolClass   = data.toolClass;
-                        this.domain.originalGridData[this.domain.currentRecordIndex].toolClassDesc   = data.toolClassDesc;
-                    }
-                    this.domain.currentSelectedRecord.toolClass = data.toolClass;
-                    this.domain.currentSelectedRecord.toolClassDesc = data.toolClassDesc;
-                     //this.domain.viewOnly = true;
-                    this.domain.saveCancel();
-                    this.segmentScope.$broadcast('RECORD_CHANGED');
-                }
-
-            });
-
-                 
-    }
-
     cancelData(){
         if(this.domain.newRecord){
             if(this.domain.currentSelectedRecord){
@@ -133,11 +80,26 @@ class AssetRepairController extends CodeMaintenanceController {
         let params = {
             isNew: false,
             businessUnit: this.userData.businessUnit,
-            toolClass : this.domain.currentSelectedRecord.toolClass,
-            toolClassDesc : this.domain.currentSelectedRecord.toolClassDesc,
-            status : "I",
+            toolNum: this.domain.currentSelectedRecord.toolNum,
+            repairStartDate: this.domain.currentSelectedRecord.repairStartDate,
+            repairHrs: this.domain.currentSelectedRecord.repairHrs,
+            repairEndDate: this.domain.currentSelectedRecord.repairEndDate,
+            repairCost:this.domain.currentSelectedRecord.repairCost,
+            repairCode:this.domain.currentSelectedRecord.repairCode,
+            loginid:this.domain.currentSelectedRecord.loginid,
+            repairMtsn:this.domain.currentSelectedRecord.repairMtsn,
+            ncsn:this.domain.currentSelectedRecord.ncsn,
+            repairedBy:this.domain.currentSelectedRecord.repairedBy,
+            repairSn:this.domain.currentSelectedRecord.repairSn,
+            workOrder: this.domain.currentSelectedRecord.workOrder,
+            attachmentGrp:this.domain.currentSelectedRecord.attachmentGrp,
+            gtype:this.domain.currentSelectedRecord.gtype,
+            replaceByToolNum: this.domain.currentSelectedRecord.replaceByToolNum,
+            purchaseOrder:this.domain.currentSelectedRecord.purchaseOrder,
+            ncRequired:this.domain.currentSelectedRecord.ncRequired,
+            replaceAction:this.domain.currentSelectedRecord.replaceAction,
+            RStatus: "I",
         }
-      //  params.classificationRecord.RStatus = "I";
 
         this.deleteAssetRepair( params )
             .then( data => {
@@ -169,10 +131,26 @@ class AssetRepairController extends CodeMaintenanceController {
 
         let params = {
             isNew: false,
-            toolClass : this.domain.currentSelectedRecord.toolClass,
-            toolClassDesc : this.domain.currentSelectedRecord.toolClassDesc,
             businessUnit: this.userData.businessUnit,
-            status : "A",
+            toolNum: this.domain.currentSelectedRecord.toolNum,
+            repairStartDate: this.domain.currentSelectedRecord.repairStartDate,
+            repairHrs: this.domain.currentSelectedRecord.repairHrs,
+            repairEndDate: this.domain.currentSelectedRecord.repairEndDate,
+            repairCost:this.domain.currentSelectedRecord.repairCost,
+            repairCode:this.domain.currentSelectedRecord.repairCode,
+            loginid:this.domain.currentSelectedRecord.loginid,
+            repairMtsn:this.domain.currentSelectedRecord.repairMtsn,
+            ncsn:this.domain.currentSelectedRecord.ncsn,
+            repairedBy:this.domain.currentSelectedRecord.repairedBy,
+            repairSn:this.domain.currentSelectedRecord.repairSn,
+            workOrder: this.domain.currentSelectedRecord.workOrder,
+            attachmentGrp:this.domain.currentSelectedRecord.attachmentGrp,
+            gtype:this.domain.currentSelectedRecord.gtype,
+            replaceByToolNum: this.domain.currentSelectedRecord.replaceByToolNum,
+            purchaseOrder:this.domain.currentSelectedRecord.purchaseOrder,
+            ncRequired:this.domain.currentSelectedRecord.ncRequired,
+            replaceAction:this.domain.currentSelectedRecord.replaceAction,
+            RStatus: "A",
         }
 
         this.deleteAssetRepair( params )
@@ -264,12 +242,9 @@ class AssetRepairController extends CodeMaintenanceController {
         }
     }
 
-    saveUpdateAssetRepair(params) {
-        return this.dataService.saveUpdateAssetRepair(params).then(result => result.data);
-    }
 
     deleteAssetRepair(params) {
-        return this.dataService.deleteAssetRepair(params).then(result => result.data);
+        return this.dataService.saveUpdateAssetRepair(params).then(result => result.data);
     }
 }
 

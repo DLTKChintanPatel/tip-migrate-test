@@ -1,53 +1,55 @@
 <div class="white-bk">
-    <div class="row ">
-        <div class="col-md-8">
-            <div class="col-md-1">
-                <label>{{vm.vari[0].TRANSACTION_LOG}}</label>
-            </div>
-            <div class="col-md-4">
-                <input type="text" class="form-control" ng-model="vm.domain.currentSelectedRecord.securityGroup"
-                    readonly>
-            </div>
-            <div class="col-md-6">
-                <input type="text" class="form-control" ng-model="vm.domain.currentSelectedRecord.securityDesc"
-                    readonly>
-            </div>
-        </div>
-        <div class="col-md-4">
-
-        </div>
-    </div>
+    <!-- <fieldset class="scheduler-border"> -->
+        <!-- <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].AGENT}}">{{vm.vari[0].AGENT}}</legend> -->
     <div class="sidenav">
-        <ul ng-if="vm.domain.originalGridData">
-            <li ng-repeat="agents in vm.domain.originalGridData | limitTo : 3">
-                    <a ng-click="vm.redirectToSchedule(agents)">{{agents.agentType}}</a>
+        <ul style="list-style-type:none; padding-left: 0; padding-right:0;" ng-if="vm.domain.originalGridData">
+            <li ng-repeat="agents in vm.domain.originalGridData">
+                <div class="col-md-12">
+                    <div class="row">
+                        <div class="col-md-8">
+                            <a ng-click="vm.redirectToSchedule(agents)">{{agents.agentType}}</a>
+                        </div> 
+                        <div class="col-md-4" style="padding-top:10px">   
+                            <label class="switch">
+                                <input type="checkbox"/>
+                                <span class="slider round" style="color: #6A759B;"></span>
+                            </label>
+                        </div>   
+                    </div>     
+                </div>
             </li>
         </ul>
     </div>
-
+    <!-- </fieldset> -->
     <div class="main">
         <div class="Header-drawable-wrapper">
             <div class="row">
                 <div class="col-md-12">
                     <ul class="nav nav-tabs" role="tablist">
-                        <li id="query" role="presentation" ui-sref-active="active" style="max-width:18em">
-                            <a id="tab_0" ng-attr-title="{{vm.vari[0].LOG}}" class="inner_tab wrap-lablel" ui-sref="app.configurationinterface.log"
+                        <li id="agentlog" role="presentation" ui-sref-active="active" style="max-width:18em">
+                            <a id="tab_0" ng-attr-title="{{vm.vari[0].LOG}}" class="inner_tab wrap-lablel" ui-sref="app.configurationinterface.agentlog"
                                 aria-controls="" role="tab">
                                 {{vm.vari[0].LOG}}
                             </a>
                         </li>
-                        <li id="list" role="presentation" ui-sref-active="active" style="max-width:18em">
+                        <li id="options" role="presentation" ui-sref-active="active" style="max-width:18em">
+                            <a id="tab_1" ng-attr-title="{{vm.vari[0].OPTIONS}}" class="inner_tab wrap-lablel" ui-sref="app.configurationinterface.options"
+                                aria-controls="" role="tab">
+                                {{vm.vari[0].OPTIONS}}
+                            </a>
+                        </li>
+                        <li id="schedule" role="presentation" ui-sref-active="active" style="max-width:18em">
                             <a ng-attr-title="{{vm.vari[0].SCHEDULE}}" class="inner_tab wrap-lablel" ui-sref="app.configurationinterface.schedule"
                                 aria-controls="" role="tab">
                                 {{vm.vari[0].SCHEDULE}}
                             </a>
                         </li>
-                        <li id="list" role="presentation" ui-sref-active="active" style="max-width:18em">
-                                <a ng-attr-title="{{vm.vari[0].MAINTENANCE}}" class="inner_tab wrap-lablel" ui-sref="app.configurationinterface.maintainence"
-                                    aria-controls="" role="tab">
-                                    {{vm.vari[0].MAINTENANCE}}
-                                </a>
-                            </li>
+                        <li id="maintainence" role="presentation" ui-sref-active="active" style="max-width:18em">
+                            <a ng-attr-title="{{vm.vari[0].MAINTENANCE}}" class="inner_tab wrap-lablel" ui-sref="app.configurationinterface.maintainence"
+                                aria-controls="" role="tab">
+                                {{vm.vari[0].MAINTENANCE}}
+                            </a>
+                        </li>
                     </ul>
                 </div>
             </div>
@@ -57,12 +59,12 @@
 </div>
 <style>
     .sidenav {
-        width: 130px;
-        position: relative;
+        width: 200px;
+        position: fixed;
         z-index: 1000;
-        top: 20px;
-        left: 180px;
-        background: #eee;
+        top: 80px;
+        margin-left: 290;
+        background: white;
         overflow-x: hidden;
         padding: 8px 0;
     }
@@ -70,22 +72,29 @@
     .sidenav a {
         padding: 6px 8px 6px 16px;
         text-decoration: none;
-        font-size: 25px;
+        font-size: 15px;
         color: #2196F3;
         display: block;
     }
 
     .sidenav a:hover {
-        color: #064579;
+        color: black;
+        /* color: #064579; */
     }
 
-    @media screen and (max-height: 450px) {
+    .main {
+        margin-left: 200px;
+        font-size: 15px;
+        padding: 0px 10px;
+    }
+
+    @media screen and (max-height: 600px) {
         .sidenav {
             padding-top: 15px;
         }
 
         .sidenav a {
-            font-size: 18px;
+            font-size: 15px;
         }
     }
 </style>

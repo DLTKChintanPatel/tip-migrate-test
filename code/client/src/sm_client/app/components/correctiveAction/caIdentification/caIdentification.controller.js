@@ -1,4 +1,4 @@
-// LINT_TAG 72D907029680CF20BF5406EE50BF01D2187AE3C89256BFCDBEA318CBB2DAACBF
+// LINT_TAG B779FF26EF6F19266B1990F1C187544937AB8ECCA4FF01AF4242110DD0FDA5AC
 'use strict';
 import $log from 'hlog';
 import CorrectiveActionController from '../correctiveAction.controller';
@@ -33,7 +33,19 @@ class CaIdentificationController extends CorrectiveActionController {
         this.location = $location;
         this.caIdentificationService = caIdentificationService;
         this.messageDialogBoxService = messageDialogBoxService;
+
+        //if redirected from a ca-link
+        let url = new URL(window.location.href);
+        if (url.searchParams.get("casn"))  {
+            let casn = url.searchParams.get("casn");
+            if (casn) {
+                this.casn = casn;
+            }
+        } 
+        else {
         this.casn = $stateParams.casn;
+        } 
+
         this.domain.caReturnState = $stateParams.caReturnState;
         this.isFromCaUIConfig = false;
         this.continueWithoutSaving = false;
@@ -169,7 +181,7 @@ class CaIdentificationController extends CorrectiveActionController {
     }
 
     loadDataBasedOnPreviousState() {
-        if (this.state.previousState.name == "app.auditprocess.auditresult") {
+        if (this.state.previousState.name == "app.auditprocess.auditresult" && !this.stateParams.casn) {    //Do not go inside if we have casn already
             console.log("Generated Ca Info:", this.stateParams);
             super.updateDomainData(this.stateParams.caParams, this.parentScope);
             this.domain.isCAFromAM = true;
@@ -237,7 +249,7 @@ class CaIdentificationController extends CorrectiveActionController {
         };
 
         //Disable drag and drop when accessType is 'N' or 'V'
-        if (this.userData.isWebAdmin == false) {
+        if ( !this.userData.isWebAdmin  || !this.isFromCaUIConfig) {
             this.sortableOptionsAdminDrawer = {
                 "disabled": true
             };
@@ -458,7 +470,7 @@ class CaIdentificationController extends CorrectiveActionController {
             },
             {
                 "id": "workSupervisor",
-                "elementType": "input",
+                "elementType": "mixedcaseinput",
                 "displayLabelID": "WORK_SUPERVISOR",
                 "isVisible": true,
                 "isReadOnly": false,
@@ -1477,6 +1489,7 @@ class CaIdentificationController extends CorrectiveActionController {
         if (this.caRecord) {
             this.caRecordOrig = angular.copy(this.caRecord);
         }
+        this.loadCustomElementsData();
         this.assignViewDataSources(this.criticalView, this.quantityView, this.standardView, this.partView, this.adminDrawerView);
     }
 
@@ -1558,8 +1571,13 @@ class CaIdentificationController extends CorrectiveActionController {
                                         let CaList = this.domain.getCurrentGridResults();
                                         CaList.push(this.caRecord);
                                         this.domain.setCurrentGridResults(CaList);
-                                        this.domain.currentCaRecordIndex = (this.domain.getCurrentGridResults().length);
+                                        this.domain.currentCaRecordIndex = (this.domain.getCurrentGridResults().length - 1);
                                         this.domain.setCaRecord(this.caRecord);
+                                    }
+                                    this.saveCustomElementsData();
+
+                                    if (coRecordParams.isCaCreating) {
+                                        this.$state.go('app.correctiveaction.cadiscrepancy');
                                     }
                                     // this.drawRedBorders();
                                 }
@@ -1598,8 +1616,8 @@ class CaIdentificationController extends CorrectiveActionController {
     applyMenuItemAccess() {
         this.domain.userHasEditAccess = false;
         if (this.isFromCaUIConfig == false) {
-            if (super.getUserCanViewPage(this, this.userData.menuAccessMap.PStsDiscrepancy336, this.userData.menuAccessMap.CAtsDiscrepancy336)) {
-                if (super.getUserHasEditAccess(this, this.userData.menuAccessMap.PStsDiscrepancy336, this.userData.menuAccessMap.CAtsDiscrepancy336)) {
+            if (super.getUserCanViewPage(this, this.userData.menuAccessMap.CAtsDiscrepancy336)) {
+                if (super.getUserHasEditAccess(this, this.userData.menuAccessMap.CAtsDiscrepancy336)) {
                     this.setIsStatusViewOnly(false);
                     this.domain.userHasEditAccess = true;
                 } else {
@@ -1849,11 +1867,11 @@ class CaIdentificationController extends CorrectiveActionController {
                     // this.setScreenViewOnly();
                     this.setIsStatusViewOnly(true);
                     this.uiConfigSetup(); //Only for CaType maintenance
-                } else {
+                } else if (this.caRecord) {
                     // rjw: following NC pattern as we will be layering in other things like edit without reversing soon
                     let userCanEdit = (this.domain.userHasEditAccess && this.caRecord && this.caRecord.caStatus && (this.domain.getIsCaCreating() || !this.caData.recordAlreadyLocked));
-                    let canEditWithoutReverse = (this.caRecord.caStatus != 'CLS' && this.domain.getCaPwadmin().alwEditWoRev) ||
-                                                (this.caRecord.caStatus == 'CLS' && this.domain.getCaPwadmin().alwEditWoRevCls);
+                    let canEditWithoutReverse = (this.caRecord.caStatus != 'CLS' && this.domain.getCaPwadmin().alwEditWoRev == 'T') ||
+                                                (this.caRecord.caStatus == 'CLS' && this.domain.getCaPwadmin().alwEditWoRevCls == 'T');
                     this.canEditThisStatus = userCanEdit && (this.caRecord.caStatus == "NEW" || this.caRecord.caStatus == "NA" || canEditWithoutReverse);
                     if (!userCanEdit || (this.userData.restrictSupplier && !this.isSameLoginIdOrValidApprGrpMember(this.userData.loginId, this.caRecord.caWhoResp, this.enums.MODULE_NAME.CA))) {
                         this.setScreenViewOnly();
@@ -2565,8 +2583,8 @@ class CaIdentificationController extends CorrectiveActionController {
         if (this.isFromCaUIConfig) {
             return false;
         } else {
-        return !this.caLinkedDocumentModified && this.caRecord.caStatus == 'NEW' && !this.isStatusViewOnly;
-    }
+            return !this.caLinkedDocumentModified && this.caRecord.caStatus == 'NEW' && !this.isStatusViewOnly;
+        }
     }
 
     canDeleteCaLinkedDocument() {

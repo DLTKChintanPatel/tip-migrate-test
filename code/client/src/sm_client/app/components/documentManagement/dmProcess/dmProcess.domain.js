@@ -1,4 +1,4 @@
-// LINT_TAG 12F9AE8878AD17E843923A60A11DCFC9FC34ADDF85E283995C31394301C5DEAF
+// LINT_TAG C175AB106765C5D0239C8357A65B69371DD730DA2C5B2B8FA948E11E45205C85
 'use strict';
 import $log from 'hlog';
 
@@ -20,7 +20,7 @@ class DmProcessDomain {
         this.createNewDisable = false;
         this.saveDataDisable = true;
         this.filenameUpload = null;
-        this.screenViewOnly = true;
+        this.screenViewOnly = false;
 
         this.sessionVariables = null;
 
@@ -83,6 +83,9 @@ class DmProcessDomain {
             "dmTypeCode": dmType.type.dmTypeCode,
             "documentRevision": dmType.documentRevision,
             "whoResp": userData.loginId,
+            "factoryCode": dmType.factoryCode ? dmType.factoryCode : null,
+            "programCode": dmType.programCode ? dmType.programCode : null,
+            "location": dmType.location ? dmType.location : null,
             "dmDocumentToKeywordList": []
         }
         if(dmType.type.autoAssignDocAuthor === "T"){

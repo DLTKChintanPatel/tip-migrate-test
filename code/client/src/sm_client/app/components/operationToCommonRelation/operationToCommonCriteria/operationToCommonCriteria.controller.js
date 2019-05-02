@@ -1,4 +1,4 @@
-// LINT_TAG CD147E6743BAE96269AD506D0B5786A8756BA65DF0041E5311CD0B78F2156432
+// LINT_TAG FC70FCCFD72B3E66515A5CA2B75EEC7F02B579CF1CFBB9536B9AE04E2B41F3A7
 'use strict';
 import $log from 'hlog';
 import OperationToCommonRelationController from '../operationToCommonRelation.controller';
@@ -7,10 +7,11 @@ import { gridGetSelectedRowKeys, getGridInstance, gridDoubleClick, getQueryConfi
 import { openCommonCriteriaFindForm } from '../../common/commonCriteriaFindForm/commonCriteriaFindForm.controller';
 
 class OperationToCommonCriteriaController extends OperationToCommonRelationController {
-    constructor ( operationToCommonCriteriaService, dataService, $state, operationtocommonrelationdomain, $stateParams, $q, $scope, $location, $timeout ) {
+    constructor ( operationToCommonCriteriaService, dataService, $state, operationtocommonrelationdomain, $stateParams, $q, $scope, $location, $timeout, $compile ) {
         super( 'operationToCommonCriteria', dataService, operationtocommonrelationdomain, operationToCommonCriteriaService, $state, $stateParams, $q, $scope, $timeout, $location );
         super.activate();
         this.parentScope = $scope.$parent.$parent.vm;
+        this.$scope = $scope;
         this.operationToCommonCriteriaService = operationToCommonCriteriaService;
         this.domain = operationtocommonrelationdomain;
         this.queryButton = false;
@@ -18,6 +19,7 @@ class OperationToCommonCriteriaController extends OperationToCommonRelationContr
         this.operationToCommonCriteriaGenericName = this.enums.OPERATION_TO_COMMON_CRITERIA_GENERIC_NAME;
         this.operationToCommonCriteriaGridData = [];
         this.warningMessage = "";
+        this.$compile = $compile;
         this.domain.createNewDisable = true;
         // this.screenIsViewOnly = this.domain.accessType != 'E' && !(this.userData.businessUnit == this.domain.currentSelectedOperationRecord.businessUnit);
         if(this.domain.accessType != 'E'){
@@ -135,8 +137,8 @@ class OperationToCommonCriteriaController extends OperationToCommonRelationContr
             this.gridClean = false;
         };
         gridConfig.onRowUpdating = ( e ) => {
-            e.newData.criteriaCode = e.newData.criteriaCode ? e.newData.criteriaCode.toUpperCase() : null;
-            e.newData.warehouse = e.newData.warehouse ? e.newData.warehouse.toUpperCase() : null;
+            e.newData.criteriaCode = e.newData.criteriaCode ? e.newData.criteriaCode.toUpperCase() : e.oldData.criteriaCode ;
+            e.newData.warehouse = e.newData.warehouse ? e.newData.warehouse.toUpperCase() : e.oldData.warehouse;
         };
         gridConfig.onRowUpdated = ( e ) =>{
             let defer = $.Deferred();
@@ -160,9 +162,13 @@ class OperationToCommonCriteriaController extends OperationToCommonRelationContr
             if ( e.rowType != "data" || !e.row.isEditing ) {
                 return;
             }
-            if ( e.column.dataField === 'criteriaCode' && !e.row.inserted ) {
-                //e.component.columnOption( "criteriaCode", "cssClass", 'readonly' );
-                e.component.columnOption("criteriaCode", "allowEditing", false);
+            if ( e.column.dataField === 'criteriaCode') {
+                if(!e.row.inserted ) {
+                    //e.component.columnOption( "criteriaCode", "cssClass", 'readonly' );
+                    e.component.columnOption("criteriaCode", "allowEditing", false);
+                } else {
+                    e.cellElement.append(self.$compile(`<i class="fa fa-ellipsis-v pull-right cell-findform" ng-click="vm.openCommonCriteriaForm(true)"></i>`)(self.$scope));
+                }
             }
         };
         gridConfig.onRowInserting = ( e ) => {
@@ -173,6 +179,7 @@ class OperationToCommonCriteriaController extends OperationToCommonRelationContr
             let defer = $.Deferred();
             this.insertRow( e.data, defer, e );
             e.cancel = defer.promise();
+            
         };
         gridConfig.onRowInserted = ( e ) => {
             e.component.columnOption( "criteriaCode", "allowEditing", false );
@@ -322,47 +329,73 @@ class OperationToCommonCriteriaController extends OperationToCommonRelationContr
         this.gridClean = true;
     }
 
-    openCommonCriteriaForm () {
+    openCommonCriteriaForm (isNew) {
+        this.isNewRow = isNew;
         angular.element( '#commonCriteriaQuery' ).modal( 'show' );
-        openCommonCriteriaFindForm( this, "IP", true );
+        if(isNew) {
+            openCommonCriteriaFindForm( this, "IP", false );
+        } else {
+            openCommonCriteriaFindForm( this, "IP", true );
+        }
     }
 
     commonCriteriaFindFormGridClickOK ( data ) {
+        $log.info("commonCriteriaFindFormGridClickOK: ", data);
         angular.element( '#commonCriteriaQuery' ).modal( 'hide' );
         let params = {
             "opToCritList": []
         };
-        for ( var i = 0; i < data.length; i++ ) {
+        if(this.isNewRow) {
             let exists = false;
-            for ( var j = 0; j < this.operationToCommonCriteriaGridData.length; j++ ) {
-                exists = false;
-                if ( this.operationToCommonCriteriaGridData[j].criteriaCode == data[i].critCode ) {
+            for ( let j = 0; j < this.operationToCommonCriteriaGridData.length; j++ ) {
+                if ( this.operationToCommonCriteriaGridData[j].criteriaCode == data[0].critCode ) {
                     exists = true;
                     break;
                 }
             }
-            if ( !exists ) {
-                var opToCrit = {
-                    "operationCode": this.domain.currentSelectedOperationRecord.operationCode,
-                    "criteriaCode":  data[i].critCode,
-                    "businessUnit":  this.userData.businessUnit,
-                    "loginId":       this.userData.loginId
-                };
-                params.opToCritList.push( opToCrit );
-            }
-            else {
+            if(exists) {
                 this.warningMessage = this.vari[0].DUPLICATE_CRITERIA_EXISTS;
                 angular.element("#operationToCommonRelWarningModal").modal("show")
-            }
-        }
-        this.dataService.saveMultipleOperationToCommonCriteria( params ).then( data2 =>{
-            if ( data2.message ) {
-                this.warningMessage = data2.message;
             } else {
-                this.loadOpCommonCriteriaList();
-                getGridInstance( this.operationToCommonCriteriaGridContainer ).refresh();
+                // add to row
+                let gi = getGridInstance( this.operationToCommonCriteriaGridContainer );
+                gi.cellValue(0, 'criteriaCode', data[0].critCode);
+                gi.cellValue(0, 'description', data[0].critDesc);
             }
-        } );
+            
+        } else {
+            for ( let i = 0; i < data.length; i++ ) {
+                let exists = false;
+                for ( let j = 0; j < this.operationToCommonCriteriaGridData.length; j++ ) {
+                    exists = false;
+                    if ( this.operationToCommonCriteriaGridData[j].criteriaCode == data[i].critCode ) {
+                        exists = true;
+                        break;
+                    }
+                }
+                if ( !exists ) {
+                    let opToCrit = {
+                        "operationCode": this.domain.currentSelectedOperationRecord.operationCode,
+                        "criteriaCode":  data[i].critCode,
+                        "businessUnit":  this.userData.businessUnit,
+                        "loginId":       this.userData.loginId
+                    };
+                    params.opToCritList.push( opToCrit );
+                }
+                else {
+                    this.warningMessage = this.vari[0].DUPLICATE_CRITERIA_EXISTS;
+                    angular.element("#operationToCommonRelWarningModal").modal("show")
+                }
+            }
+            this.dataService.saveMultipleOperationToCommonCriteria( params ).then( data2 =>{
+                if ( data2.message ) {
+                    this.warningMessage = data2.message;
+                } else {
+                    this.loadOpCommonCriteriaList();
+                    getGridInstance( this.operationToCommonCriteriaGridContainer ).refresh();
+                }
+            } );
+        }
     }
 }
 

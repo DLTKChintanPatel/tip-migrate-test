@@ -1,4 +1,4 @@
-// LINT_TAG 6AFDCF3ECD30865B17C8B43B0D10A0037D67111D997DEE5934D8024C73684A89
+// LINT_TAG AA6507AE6F1B8E7670FF05AE1664DC4447931C5C6C15ED7ADEA424B0F23F0071
 'use strict';
 import $log from 'hlog';
 import CodeMaintenanceController from '../codeMaintenance.controller';
@@ -74,12 +74,12 @@ class StockRoomLocationController extends CodeMaintenanceController {
                     this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
                     angular.element('#warningMessStockRoomLocation').modal('show');
                 } else {
-                    // this.domain.currentSelectedRecord = data.assetRecord;
+                    this.domain.currentSelectedRecord = data;
                     if ( this.domain.newRecord == true ) {
                         this.domain.originalGridData.push(params);
                         this.domain.currentRecordIndex = ( this.domain.originalGridData.length - 1 );
                     } else {
-                        this.domain.originalGridData[this.domain.currentRecordIndex] = data.assetRecord;
+                        this.domain.originalGridData[this.domain.currentRecordIndex] = this.domain.currentSelectedRecord;
                     }
                     this.domain.saveCancel();
                     this.segmentScope.$broadcast('RECORD_CHANGED');

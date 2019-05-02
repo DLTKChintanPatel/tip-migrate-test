@@ -1,7 +1,7 @@
 <div role="tabpanel" class="tab-pane active white-bk" id="tab_identification">
     <div class="row ">
         <div class="col-xs-12">
-            <button class="btn btn-md btn-sm btn-primary ng-binding" ng-disabled="vm.screenIsViewOnly" ng-click="vm.openCommonCriteriaForm(false)">Insert Multiple</button>
+            <button class="btn btn-md btn-sm btn-primary ng-binding" ng-disabled="vm.screenIsViewOnly" ng-click="vm.openCommonCriteriaForm(false)">{{vm.vari[0].INSERT_MULTIPLE}}</button>
         </div>
     </div>
     <div class="row">   
@@ -26,6 +26,8 @@
 
 <!-- Common Crit Find Form -->
 <tipcommoncriteriafindform lang="vm.vari[0]" style="z-index: 1070;" pagescope="vm"></tipcommoncriteriafindform>
+<tipoperationfindform lang="vm.vari[0]" style="z-index: 1070;" pagescope="vm"></tipoperationfindform>
+
 
 <!-- Warning Modal -->
 <div class="modal fade" id="commodityToCommonRelWarningModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">

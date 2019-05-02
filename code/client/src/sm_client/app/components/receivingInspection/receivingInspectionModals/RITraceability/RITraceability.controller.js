@@ -1,12 +1,10 @@
-// LINT_TAG 94C608267D8718FEBA92E1B79ADD4573103F9225FAFED4D50FE0EE07F24C13F3
+// LINT_TAG 44D91DE4689A8D0CC8953D68AB0E9AEB2C0404A7560647AA53A672D9F6860156
 'use strict';
 import $log from 'hlog';
 import ReceivingInspectionController from '../../receivingInspection.controller';
 import GridController from '../../../grid/grid.controller';
 import {getGridInstance} from '../../../grid/grid.controller';
-import {
-    openManufacturerFindForm
-} from '../../../common/manufacturerFindForm/manufacturerFindForm.controller';
+import {openManufacturerFindForm} from '../../../common/manufacturerFindForm/manufacturerFindForm.controller';
 
 var ritc;
 
@@ -171,7 +169,7 @@ class RITraceabilityController extends ReceivingInspectionController {
 
     openManufacturerFindForm(data) {
         this.currentEditedRow = data;
-        openManufacturerFindForm();
+        openManufacturerFindForm(this);
         angular.element('#manufacturerQuery').modal('show');
     }
     manufacturerFindFormGridClickOK(data) {

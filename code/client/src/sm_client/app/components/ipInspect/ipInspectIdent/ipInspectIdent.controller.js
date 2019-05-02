@@ -1,4 +1,4 @@
-// LINT_TAG 9FC592F709564F6D393D96457432652E920CB02105214F87102B5AC1CFD20E85
+// LINT_TAG B9695E2DCB41AB45D7B0141EB58EB74664EE561300936E41A9A8A0B0737E04FB
 'use strict';
 import $log from 'hlog';
 import IpInspectController from '../ipInspect.controller';
@@ -15,7 +15,7 @@ import { openContractFindForm } from '../../common/contractFindForm/contractFind
 import { openWorkCenterFindForm } from '../../common/workCenterFind/workCenterFind.controller';
 import { openCustomerFindForm } from '../../common/customerFindForm/customerFindForm.controller';
 import GridController from '../../grid/grid.controller';
-import openDataSegmentFindForm from '../../common/dataSegmentFindForm/dataSegmentFindForm.controller';
+import { openDataSegmentFindForm } from '../../common/dataSegmentFindForm/dataSegmentFindForm.controller';
 
 import { gridGetSelectedRowKeys, getGridInstance, gridGetRowIndexByKey, gridDeleteRow } from '../../grid/grid.controller';
 
@@ -160,7 +160,7 @@ class IpInspectIdentController extends IpInspectController {
     setElementState(element, readOnlyValue, validateValue, forceRequired) {
         if (readOnlyValue == 'T') {
             this.lookUpUIElementById[element].isReadOnly = true;
-        } 
+        }
         this.lookUpUIElementById[element].validationType = validateValue;
         this.lookUpUIElementById[element].isLocked = readOnlyValue == 'T' ? true : false;
         this.lookUpUIElementById[element].forceRequired = forceRequired == 'T' ? true : false;
@@ -175,8 +175,8 @@ class IpInspectIdentController extends IpInspectController {
         self.iptypeparamsdomain.selectedListRow.editPn = self.lookUpUIElementById.partNumber.isLocked ? "T" :"F";
         self.iptypeparamsdomain.selectedListRow.commCodeValidate = self.lookUpUIElementById.commRefNum.validationType;
         self.iptypeparamsdomain.selectedListRow.partgroupValidate = self.lookUpUIElementById.partGroup.validationType;
-        // self.iptypeparamsdomain.selectedListRow.productGroupValidate = self.lookUpUIElementById.productGroup.validationType;
-        // self.iptypeparamsdomain.selectedListRow.customerNumberValidate = self.lookUpUIElementById.productSubGroup.validationType;
+        self.iptypeparamsdomain.selectedListRow.productGroupValidate = self.lookUpUIElementById.productGroup.validationType;
+        self.iptypeparamsdomain.selectedListRow.productSubgroupValidate = self.lookUpUIElementById.productSubgroup.validationType;
         self.iptypeparamsdomain.selectedListRow.locationValidate = self.lookUpUIElementById.location.validationType;
         self.iptypeparamsdomain.selectedListRow.factoryValidate = self.lookUpUIElementById.factoryCode.validationType;
         self.iptypeparamsdomain.selectedListRow.warehouseValidate = self.lookUpUIElementById.warehouse.validationType;
@@ -184,13 +184,17 @@ class IpInspectIdentController extends IpInspectController {
         self.iptypeparamsdomain.selectedListRow.operationValidate = self.lookUpUIElementById.operationCode.validationType;
         // self.iptypeparamsdomain.selectedListRow.customerNumberValidate = self.lookUpUIElementById.stepOrder.validationType;
         // self.iptypeparamsdomain.selectedListRow.customerNumberValidate = self.lookUpUIElementById.subStepOrder.validationType;
+        // self.iptypeparamsdomain.selectedListRow.customerNumberValidate = self.lookUpUIElementById.stepOrder.validationType;
         self.iptypeparamsdomain.selectedListRow.wcValidate = self.lookUpUIElementById.workCenter.validationType;
         self.iptypeparamsdomain.selectedListRow.workSupervisorValidate = self.lookUpUIElementById.workSupervisor.validationType;
         self.iptypeparamsdomain.selectedListRow.lockWorkSupervisorFld = self.lookUpUIElementById.workSupervisor.isLocked ? "T" :"F";
         self.iptypeparamsdomain.selectedListRow.programValidate = self.lookUpUIElementById.programCode.validationType;
         self.iptypeparamsdomain.selectedListRow.projectValidate = self.lookUpUIElementById.project.validationType;
+        self.iptypeparamsdomain.selectedListRow.alwDtEntOnLot = self.lookUpUIElementById.dateInsp.isLocked ? "T" : "F";
         self.iptypeparamsdomain.selectedListRow.editProject = self.lookUpUIElementById.partNumber.isLocked ? "T" :"F";
         self.iptypeparamsdomain.selectedListRow.editContract = self.lookUpUIElementById.contract.isLocked ? "T" :"F";
+        self.iptypeparamsdomain.selectedListRow.requireStepOrder = self.lookUpUIElementById.stepOrder.forceRequired ? "T" :"F";
+        self.iptypeparamsdomain.selectedListRow.requireStepOrderSub = self.lookUpUIElementById.stepOrderSub.forceRequired ? "T" :"F";
     }
 
     /**Set typeCodeSetup to true for each element so that user can value validationType icons such as lock, validate, lookup... */
@@ -557,6 +561,11 @@ class IpInspectIdentController extends IpInspectController {
                 "dataSourceName":    "domain.inspectDetails.ipRec",
                 "bindValue":         "stepOrder",
                 "ngChangeEventName": "valChanged",
+                "isLockIconVisible": false,
+                "isRequiredIconVisible": true,
+                "isLookupIconVisible": false,
+                "isNullIconVisible": false,
+                "isValidationIconVisible": false
             },
             {
                 "id":                "stepOrderSub",
@@ -569,6 +578,11 @@ class IpInspectIdentController extends IpInspectController {
                 "dataSourceName":    "domain.inspectDetails.ipRec",
                 "bindValue":         "stepOrderSub",
                 "ngChangeEventName": "valChanged",
+                "isLockIconVisible": false,
+                "isRequiredIconVisible": true,
+                "isLookupIconVisible": false,
+                "isNullIconVisible": false,
+                "isValidationIconVisible": false
             },
             {
                 "id":                "workCenter",
@@ -783,7 +797,12 @@ class IpInspectIdentController extends IpInspectController {
                 "drawRedBorder":     false,
                 "dataSourceName":    "domain.inspectDetails.ipRec",
                 "bindValue":         "dateInsp",
-                "ngChangeEventName": "valChanged"
+                "ngChangeEventName": "valChanged",
+                "isLockIconVisible": true,
+                "isRequiredIconVisible": false,
+                "isLookupIconVisible": false,
+                "isNullIconVisible": false,
+                "isValidationIconVisible": false
             },
             {
                 "id":                      "startedBy",
@@ -968,6 +987,7 @@ class IpInspectIdentController extends IpInspectController {
                 elem.isVisible = false;
             }
             this.addDisableElementToAdminDrawer(self.myType.supplierPartNumValidate, "supplierPartNumber" );
+            self.setElementState("supplierPartNumber", "F", self.myType.supplierPartNumValidate, "F");
 
             //manufacturing part number
             elem = self.lookUpUIElementById.mfgPartNumber;
@@ -977,6 +997,7 @@ class IpInspectIdentController extends IpInspectController {
                 elem.isVisible = false;
             }
             this.addDisableElementToAdminDrawer(self.myType.manPartNumValidate, "mfgPartNumber");
+            self.setElementState("mfgPartNumber", "F", self.myType.manPartNumValidate, "F");
 
             //fracas
             elem = self.lookUpUIElementById.fracasIdentifier;
@@ -986,6 +1007,7 @@ class IpInspectIdentController extends IpInspectController {
                 elem.isVisible = false;
             }
             this.addDisableElementToAdminDrawer(self.myType.fracasIdValidate, "fracasIdentifier");
+            self.setElementState("fracasIdentifier", "F", self.myType.fracasIdValidate, "F");
 
             //product group
             elem = self.lookUpUIElementById.productGroup;
@@ -995,15 +1017,17 @@ class IpInspectIdentController extends IpInspectController {
                 elem.isVisible = false;
             }
             this.addDisableElementToAdminDrawer(self.myType.productGroupValidate, "productGroup");
+            self.setElementState("productGroup", "F", self.myType.productGroupValidate, "F");
 
             //product sub group
             elem = self.lookUpUIElementById.productSubgroup;
             elem.isVisible = true;
             elem.isRequired = false;
-            if ( self.myType.productSubGroupValidate == 'D' ) {
+            if ( self.myType.productSubgroupValidate == 'D' ) {
                 elem.isVisible = false;
             }
-            this.addDisableElementToAdminDrawer(self.myType.productSubGroupValidate,"productSubgroup");
+            this.addDisableElementToAdminDrawer(self.myType.productSubgroupValidate,"productSubgroup");
+            self.setElementState("productSubgroup", "F", self.myType.productSubgroupValidate, "F");
 
             //sales order
             elem = self.lookUpUIElementById.salesOrderNumber;
@@ -1013,6 +1037,7 @@ class IpInspectIdentController extends IpInspectController {
                 elem.isVisible = false;
             }
             this.addDisableElementToAdminDrawer(self.myType.salesOrdNumValidate,"salesOrderNumber");
+            self.setElementState("salesOrderNumber", "F", self.myType.salesOrdNumValidate, "F");
 
             //sales order line
             elem = self.lookUpUIElementById.salesOrderLineNumber;
@@ -1022,6 +1047,7 @@ class IpInspectIdentController extends IpInspectController {
                 elem.isVisible = false;
             }
             this.addDisableElementToAdminDrawer(self.myType.salesOrdLineNumValidate,"salesOrderLineNumber");
+            self.setElementState("salesOrderLineNumber", "F", self.myType.salesOrdLineNumValidate, "F");
 
             //commodity code ref
             elem = self.lookUpUIElementById.commRefNum;
@@ -1044,7 +1070,14 @@ class IpInspectIdentController extends IpInspectController {
             self.setElementState("workSupervisor", self.myType.lockWorkSupervisorFld, self.myType.workSupervisorValidate, "F"); 
             self.setElementState("programCode", "F", self.myType.programValidate, "F"); 
             self.setElementState("project", self.myType.editProject, self.myType.projectValidate, "F");
-            this.lookUpUIElementById["contract"].isLocked = self.myType.editContract == "T"? true: false;
+            self.setElementState("contract", self.myType.editContract, "O", "F");
+            self.setElementState("dateInsp", self.myType.alwDtEntOnLot, "O", "F");
+            self.setElementState("stepOrder", "F", "O", self.myType.requireStepOrder);
+            self.setElementState("stepOrderSub", "F", "O", self.myType.requireStepOrderSub);
+            // r nmbr validate
+            // this.lookUpUIElementById["contract"].isLocked = self.myType.editContract == "T"? true: false;
+            // this.lookUpUIElementById["dateInsp"].isReadOnly = self.myType.alwDtEntOnLot == "T" ? true : false;
+            // this.lookUpUIElementById["dateInsp"].isLocked = self.myType.alwDtEntOnLot == "T" ? true : false;
             // r nmbr validate
 
             // sn validate
@@ -1133,7 +1166,7 @@ class IpInspectIdentController extends IpInspectController {
         };
 
         //Disable drag and drop when accessType is 'N' or 'V'
-        if ( this.userData.isWebAdmin == false ) {
+        if ( !this.userData.isWebAdmin || !this.isFromIpUiConfig ) {
             this.sortableOptionsAdminDrawer = {
                 "disabled": true
             };
@@ -1233,17 +1266,20 @@ class IpInspectIdentController extends IpInspectController {
 
     loginIdFindFormGridClickOK ( rowData ) {
         angular.element( '#loginIdQuery' ).modal( 'hide' );
-        switch ( this.idSwitch ) {
-            case 'planner':
-                this.domain.inspectDetails.ipRec.partPlanner = rowData[0].loginId;
-                break;
-            case 'super':
-                this.domain.inspectDetails.ipRec.workSupervisor = rowData[0].loginId;
-                break;
-            case 'started':
-                this.domain.inspectDetails.ipRec.startedBy = rowData[0].loginId;
-                break;
-            default:
+        if (rowData && rowData.length > 0) {
+            switch (this.idSwitch) {
+                case 'planner':
+                    this.domain.inspectDetails.ipRec.partPlanner = rowData[0].loginId;
+                    break;
+                case 'super':
+                    this.domain.inspectDetails.ipRec.workSupervisor = rowData[0].loginId;
+                    break;
+                case 'started':
+                    this.domain.inspectDetails.ipRec.startedBy = rowData[0].loginId;
+                    break;
+                default:
+            }
+            this.valChanged();
         }
     }
 
@@ -1253,9 +1289,12 @@ class IpInspectIdentController extends IpInspectController {
 
     partNumberFindFormGridClickOK ( rowData ) {
         angular.element( '#partNumberQuery' ).modal( 'hide' );
-        this.domain.inspectDetails.ipRec.partNumber = rowData[0].partNumber;
-        this.domain.inspectDetails.ipRec.partDesc = rowData[0].partDesc;
-        this.domain.inspectDetails.ipRec.partRevision = rowData[0].partRevision;
+        if (rowData && rowData.length > 0) {
+            this.domain.inspectDetails.ipRec.partNumber = rowData[0].partNumber;
+            this.domain.inspectDetails.ipRec.partDesc = rowData[0].partDesc;
+            this.domain.inspectDetails.ipRec.partRevision = rowData[0].partRevision;
+            this.valChanged();
+        }
     }
 
     openProgramFind () {
@@ -1273,7 +1312,10 @@ class IpInspectIdentController extends IpInspectController {
 
     programFindFormGridClickOK ( rowData ) {
         angular.element( '#programQuery' ).modal( 'hide' );
-        this.domain.inspectDetails.ipRec.programCode = rowData[0].programCode;
+        if (rowData && rowData.length > 0) {
+            this.domain.inspectDetails.ipRec.programCode = rowData[0].programCode;
+            this.valChanged();
+        }
         // angular.element("#ipCreateModal").modal("hide");
         // angular.element("#ipCreateModal").modal("show");
     }
@@ -1285,7 +1327,10 @@ class IpInspectIdentController extends IpInspectController {
 
     commodityFindFormGridClickOK ( rowData ) {
         angular.element( '#commodityQuery' ).modal( 'hide' );
-        this.domain.inspectDetails.ipRec.commRefNum = rowData[0].commRefNum;
+        if (rowData && rowData.length > 0) {
+            this.domain.inspectDetails.ipRec.commRefNum = rowData[0].commRefNum;
+            this.valChanged();
+        }
     }
 
     openPartGroupFind () {
@@ -1295,7 +1340,10 @@ class IpInspectIdentController extends IpInspectController {
 
     partGroupFindFormGridClickOK ( rowData ) {
         angular.element( '#partGroupQuery' ).modal( 'hide' );
-        this.domain.inspectDetails.ipRec.partGroup = rowData[0].partGroup;
+        if (rowData && rowData.length > 0) {
+            this.domain.inspectDetails.ipRec.partGroup = rowData[0].partGroup;
+            this.valChanged();
+        }
     }
 
     openProdGroupFind () {
@@ -1305,7 +1353,10 @@ class IpInspectIdentController extends IpInspectController {
 
     productGroupFindFormGridClickOK ( rowData ) {
         angular.element( '#productGroupQuery' ).modal( 'hide' );
-        this.domain.inspectDetails.ipRec.productGroup = rowData[0].productGroup;
+        if (rowData && rowData.length > 0) {
+            this.domain.inspectDetails.ipRec.productGroup = rowData[0].productGroup;
+            this.valChanged();
+        }
     }
 
     openProdSubGroupFind () {
@@ -1315,17 +1366,23 @@ class IpInspectIdentController extends IpInspectController {
 
     productSubGroupFindFormGridClickOK ( rowData ) {
         angular.element( '#productSubGroupQuery' ).modal( 'hide' );
-        this.domain.inspectDetails.ipRec.productSubgroup = rowData[0].productSubgroup;
+        if (rowData && rowData.length > 0) {
+            this.domain.inspectDetails.ipRec.productSubgroup = rowData[0].productSubgroup;
+            this.valChanged();
+        }
     }
 
     openWorkOrderFind () {
         openWorkOrderFindForm( this );
-        angular.element( '#workOrderQuery' ).modal( 'show' );
+        angular.element( '#WorkOrderFind' ).modal( 'show' );
     }
 
     selectWorkOrderFind ( rowData ) {
-        angular.element( '#workOrderQuery' ).modal( 'hide' );
-        this.domain.inspectDetails.ipRec.workOrder = rowData.workOrder;
+        angular.element( '#WorkOrderFind' ).modal( 'hide' );
+        if (rowData) {
+            this.domain.inspectDetails.ipRec.workOrder = rowData.workOrder;
+            this.valChanged();
+        }
     }
 
     openContractFind () {
@@ -1335,7 +1392,10 @@ class IpInspectIdentController extends IpInspectController {
 
     contractFindFormGridClickOK ( rowData ) {
         angular.element( '#contractQuery' ).modal( 'hide' );
-        this.domain.inspectDetails.ipRec.contract = rowData[0].contract;
+        if (rowData && rowData.length > 0) {
+            this.domain.inspectDetails.ipRec.contract = rowData[0].contract;
+            this.valChanged();
+        }
     }
 
     openProjectFind () {
@@ -1347,7 +1407,10 @@ class IpInspectIdentController extends IpInspectController {
 
     projectFindFormGridClickOK ( rowData ) {
         angular.element( '#projectQuery' ).modal( 'hide' );
-        this.domain.inspectDetails.ipRec.project = rowData[0].project;
+        if (rowData && rowData.length > 0) {
+            this.domain.inspectDetails.ipRec.project = rowData[0].project;
+            this.valChanged();
+        }
     }
 
     openWorkCenterFind () {
@@ -1357,7 +1420,10 @@ class IpInspectIdentController extends IpInspectController {
 
     workCenterFindFormGridClickOK ( rowData ) {
         angular.element( '#workCenterQuery' ).modal( 'hide' );
-        this.domain.inspectDetails.ipRec.workCenter = rowData[0].workCenter;
+        if (rowData && rowData.length > 0) {
+            this.domain.inspectDetails.ipRec.workCenter = rowData[0].workCenter;
+            this.valChanged();
+        }
     }
 
     openCustomerFind () {
@@ -1367,7 +1433,10 @@ class IpInspectIdentController extends IpInspectController {
 
     customerFindFormGridClickOK ( rowData ) {
         angular.element( '#customerQuery' ).modal( 'show' );
-        this.domain.inspectDetails.ipRec.customerNumber = rowData[0].customer;
+        if (rowData && rowData.length > 0) {
+            this.domain.inspectDetails.ipRec.customerNumber = rowData[0].customer;
+            this.valChanged();
+        }
     }
 
     saveIpIdent () {
@@ -1476,7 +1545,8 @@ class IpInspectIdentController extends IpInspectController {
             {
                 "alignment": "center",
                 "dataField": "dateModified",
-                "caption":   lang.DATE_REVISED,
+                "dataType" : 'date',
+                "caption":   lang.DATE_REVISED
             }
         ];
     }

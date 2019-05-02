@@ -1,3 +1,21 @@
-<div class="row">
-    <span>This is a placeholder.</span>
+<div role="tabpanel" class="tab-pane active" id="tab_identification" style="margin-bottom: 100px">
+    <div id="GtProcessIdentificationParentId" class="white-bk">
+        <div>
+            <div class="tipitem margin-betn-divs" ng-model="vm.criticalView">
+                <div class="form-group col-xs-12 col-sm-6 col-md-4 col-lg-3" ng-repeat="element in vm.criticalView">
+                    <tipqaui element="element" lang="vm.vari[0]"></tipqaui>
+                </div>
+                <div style="clear: both;"></div>
+            </div>
+            <div class="tipitem margin-betn-divs" ng-model="vm.commentsView">
+                <div class="form-group col-xs-12 col-sm-6 col-md-4 col-lg-3" ng-repeat="element in vm.commentsView">
+                    <tipqaui element="element" lang="vm.vari[0]"></tipqaui>
+                </div>
+                <div style="clear: both;"></div>
+            </div>
+
+        </div>
+    </div>
 </div>
+
+<tipzoommemoform lang='vm.vari[0]' pagescope='vm'></tipzoommemoform>

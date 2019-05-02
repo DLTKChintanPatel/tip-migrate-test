@@ -1,4 +1,4 @@
-// LINT_TAG 6938F2745A97E6EE2FB258DCE2FFFB4C1E16480BE0CB320F0AD9BDD0D55306B4
+// LINT_TAG 57AEE1092FA9613D9B4BB5A081F89FDE91FF3144C36CABB0566A87D49F7208BC
 'use strict';
 import $log from 'hlog';
 import gtTransactionController from '../gttransaction.controller'
@@ -29,7 +29,7 @@ class gtTransactionOutByEmployeeController extends gtTransactionController {
             let params={
                 toolNum:this.domain.currentSelectedRecord.toolNum,
                 //businessUnit:this.userData.businessUnit
-                businessUnit:"ORA"
+                businessUnit: this.userData.businessUnit
             };
             this.getgtTransEmployeeData(params)
             .then(data=>{

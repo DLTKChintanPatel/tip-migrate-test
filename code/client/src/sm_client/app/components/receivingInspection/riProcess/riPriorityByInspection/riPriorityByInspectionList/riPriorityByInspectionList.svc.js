@@ -1,4 +1,4 @@
-// LINT_TAG FE4692E80EC3EA6E90F86D0F80658E15EBA37BD00E7110B6502FED10DE062FBC
+// LINT_TAG 4B6B0A978CFCB1D83AAF945A21CA206E2C7681EA693D9E252B8B41806C1B736E
 'use strict';
 
 class riPriorityByInspectionListService {
@@ -60,11 +60,13 @@ class riPriorityByInspectionListService {
             {            
                 alignment: 'center',
                 dataField: 'dueDate',
+                dataType : 'date',
                 caption: lang.DATE_MRP_NEEDED
             },
             {            
                 alignment: 'center',
                 dataField: 'dateRec',
+                dataType : 'date',
                 caption: lang.DATE_RECEIVED
             },
             {            

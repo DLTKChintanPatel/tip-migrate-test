@@ -1,4 +1,4 @@
-// LINT_TAG 3DC4DA966C0735B44C4D22AD70CE7FC85C7BFCF369DF9404E2E66989F07F9E6C
+// LINT_TAG 22FB7BB3B75997356110E80184FD9A1E9371C6BB35AE3D0401903069ABBC911D
 'use strict';
 import $log from 'hlog';
 
@@ -24,7 +24,8 @@ class dmEscalationListService {
                 "alignment": 'center',
                 "dataField": 'nextEscDate',
                 "caption": lang.DATE_NEXT_ESC_DUE,
-                "cssClass": 'readonly'
+                "cssClass": 'readonly',
+                "dataType" : 'date'
             },
             {
                 "alignment": 'center',
@@ -42,7 +43,8 @@ class dmEscalationListService {
                 "alignment": 'center',
                 "dataField": 'dateModified',
                 "caption": lang.DATE_REVISED,
-                "cssClass": 'readonly'
+                "cssClass": 'readonly',
+                "dataType" : 'date'
             },
             {
                 "alignment": 'center',

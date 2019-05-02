@@ -1,3 +1,4 @@
+// LINT_TAG 9806D3987A11C2EDA788C6719CE09A7B67E9ABB2C2E6AB8ED8650205AA30F225
 'use strict';
 import $log from 'hlog';
 
@@ -65,6 +66,7 @@ class PartGroupToCommonCriteriaService {
             {
                 "alignment":    'center',
                 "dataField":    'dateRevised',
+                "dataType" : 'date',
                 "caption":      lang.DATE_REVISED,
                 "allowEditing": false,
                 "cssClass":     'readonly'

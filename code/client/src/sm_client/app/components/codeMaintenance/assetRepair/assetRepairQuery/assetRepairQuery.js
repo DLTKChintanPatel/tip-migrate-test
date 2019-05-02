@@ -1,4 +1,4 @@
-// LINT_TAG 3BCD9FDD768FB997262B3CB5472DC096E005BF0FBC5C735E9141ABC76C72DBB
+// LINT_TAG 3066CB5ED32728E455F79F2FC62FF555A2FD873E42730139A5D6CC799C9FA569
 'use strict';
 import angular from 'angular';
 import 'angular-ui-router';
@@ -8,9 +8,11 @@ import assetRepairQueryService from './assetRepairQuery.svc';
 import loginIdFindFormModule from '../../../common/loginIdFindForm/loginIdFindForm';
 import workOrderFindFormModule from '../../../common/workOrderFindForm/workOrderFindForm';
 import caCategoryFindFormModule from '../../../common/caCategoryFindForm/caCategoryFindForm';
+import poNumberFindFormModule from '../../../common/poNumberFindForm/poNumberFindForm';
+import assetNumberFindFormModule from '../../../common/assetNumberFindForm/assetNumberFindForm';
 let assetRepairQuery = angular.module('assetRepairQuery', [
     'ui.router','dx','ngSanitize','app.common', 'grid',
-    loginIdFindFormModule.name,workOrderFindFormModule.name,caCategoryFindFormModule.name
+    loginIdFindFormModule.name,workOrderFindFormModule.name,caCategoryFindFormModule.name, poNumberFindFormModule.name, assetNumberFindFormModule.name
 
 ])
     .config(($stateProvider, $urlRouterProvider)=>{

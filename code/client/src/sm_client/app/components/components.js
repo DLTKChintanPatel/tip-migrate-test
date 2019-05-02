@@ -22,6 +22,7 @@ import './correctiveAction/caAdministration/caGeneral/caEscalation/caEscalation'
 import './correctiveAction/caAdministration/caGeneral/caTaskPlanTemplate/caTaskPlanTemplate';
 import './serializedTestInspection/snGeneral/traceableelementtransactions/traceableelementtransactions';
 import './serializedTestInspection/snGeneral/traceelementstatus/traceelementstatus';
+import './serializedTestInspection/snGeneral/serialnumassignments/serialnumassignments';
 import './serializedTestInspection/snProcess/viewDpmResults/viewDpmResults';
 import './serializedTestInspection/snProcess/internalCustSerialNumRel/internalCustSerialNumRel';
 import './serializedTestInspection/snModuleSetup/snParams/snParams';
@@ -59,6 +60,7 @@ import './snTestInspectionTracebleConfigMaintenance/snTestInspTcMaintenance';
 import './documentViewer/documentViewer';
 import './traceableConfiguration/traceableConfiguration';
 import tcSessionVariables from './traceableConfiguration/tcSessionVariables/tcSessionVariables';
+import './traceableConfiguration/traceConfigMassDataEntry/traceConfigMassDataEntry';
 import './masterData/masterData';
 import './operationToCommonRelation/operationToCommonRelation';
 import './partGroupToCommonRelation/partGroupToCommonRelation';
@@ -111,6 +113,7 @@ import riPriorityByPartNumber from './receivingInspection/riProcess/riPriorityBy
 import riPriorityByPoLineNumber from './receivingInspection/riProcess/riPriorityByPoLineNumber/riPriorityByPoLineNumber';
 import riPriorityByProject from './receivingInspection/riProcess/riPriorityByProject/riPriorityByProject';
 import riClause from './riAdministration/riClause/riClause';
+import riSkipLotGeneral from './riAdministration/riSkipLotGeneral/riSkipLotGeneral';
 import './ipInspectAdministration/ipGlobalParams/ipGlobalParams';
 import './ipInspectAdministration/ipTypeParams/ipTypeParams';
 import './ipInspectAdministration/ipDefaultCriteria/ipDefaultCriteria';
@@ -146,7 +149,7 @@ import './codeMaintenance/gtInTransaction/gtInTransaction';
 import checkInTransaction from './gageAndTool/process/transactions/checkInTransaction/checkInTransaction';
 import './codeMaintenance/assetTransaction/assetTransaction';
 import './codeMaintenance/gtEscalation/gtEscalation';
-import './codeMaintenance/issuetoUpdate/issuetoUpdate';
+//import './codeMaintenance/issuetoUpdate/issuetoUpdate';
 import './correctiveAction/caAdministration/caCodeMaintenance/caCategory/caCategory';
 import './correctiveAction/caAdministration/caCodeMaintenance/caHumanFactoryCategory/caHumanFactoryCategory';
 import './correctiveAction/caAdministration/caCodeMaintenance/caRiskAssessmentLevel/caRiskAssessmentLevel';
@@ -160,6 +163,8 @@ import './workOrderTraveller/workOrderTraveller';
 import './configurationInterface/configurationInterface';
 //import approvalGroup from './codeMaintenance/approvalGroup/approvalGroup';
 import recordToolUsage from './gageAndTool/process/transactions/recordToolUsage/recordToolUsage';
+import './gageAndTool/process/gageRR/gageRR';
+import issuedToUpdate from './gageAndTool/process/transactions/issuedToUpdate/issuedToUpdate';
 
 //Module specific angular modules
 import temperatureControlledMaterial from './temperatureControlledMaterial/temperatureControllerMaterial';
@@ -288,7 +293,7 @@ export default angular.module('app.components', [
     checkInTransaction.name,
     'app.assettransaction',
     'app.gtescalation',
-    'app.issuetoupdate',
+    //'app.issuetoupdate',
     'app.rimasterrelation',
     'app.rimaintenance',
     'app.cacategory',
@@ -314,6 +319,12 @@ export default angular.module('app.components', [
     'app.traceelementstatus',
     'app.internalcustserialnumrel',
     recordToolUsage.name,
-    temperatureControlledMaterial.name
+    temperatureControlledMaterial.name,
+    recordToolUsage.name,
+    issuedToUpdate.name,
+    "app.serialnumassignments",
+    "app.traceconfigmassdataentry",
+    "app.gagerr",
+    riSkipLotGeneral.name
 ])
     .controller('ComponentController', ComponentController);

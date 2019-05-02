@@ -1,4 +1,4 @@
-// LINT_TAG EC14D1332777C008A05F14E4C4F5D9F50A70EF797B7CEEC742908F83F8551A13
+// LINT_TAG 48EB2D291C089205733390F1F0CE04DDFAAE1A6259325C6BEA8CAF872C60D295
 'use strict';
 import AssetCategoryController from '../assetCategory.controller'
 
@@ -36,7 +36,7 @@ class AssetCategoryFormViewController extends AssetCategoryController {
                 self.saveData(self.record);
             }else{
                 self.warningMessage = self.vari[0].ENTER_CATEGORY_CODE;
-                this.warningMessOkClickAction = () => {
+                self.warningMessOkClickAction = () => {
                     setTimeout(() => { $('#category').focus(); }, 500);
                 }
                 angular.element('#warningMessAssetCategoryFormView').modal('show');

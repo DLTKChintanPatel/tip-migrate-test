@@ -38,26 +38,15 @@ class SnParamsOperationRoutesController extends SnParamsController {
             self.vari = self.dataService.returnLanguage();
         } );
         
-        // this.messageTypeArray = ["M","N","P"];
-        // $scope.$on('CRIT_RECORD_CHANGED_OR_SAVED_OR_CANCELED', function(event,arg){
-        //     self.changeSelectedRow();
-        //  });
         
     }
 
-    openOperationFindFormModalForAssign(){
-        this.opCodeFfFrom = "A";
-        openOperationFindForm(this, {}, false);
-    }
-
-    openOperationFindFormModalForReassign(){
-        this.opCodeFfFrom = "R";
-        openOperationFindForm(this, {}, false);
-    }
-
-    openOperationFindFormModalForUnassign(){
-        this.opCodeFfFrom = "U";
-        openOperationFindForm(this, {}, false);
+    openOperationFindFormModal(opCodeFfFrom){
+        this.opCodeFfFrom = opCodeFfFrom;
+        let params ={
+            appliesTo:[]
+        }
+        openOperationFindForm(this, params, false);
     }
 
     selectOperationFind(selectedRows){
@@ -72,13 +61,40 @@ class SnParamsOperationRoutesController extends SnParamsController {
                 case "U":
                     this.domain.selectedListRow.dfltUnAsgnOpcde = selectedRows[0].operationCode
                     break;
+                default:
+                    break
             }
         }
     }
 
-    // cleanup ( eventType, event ) {
-    //    return this.cleanupHandlerEvent ( eventType, event ) ;
-    // }
+    cleanup ( eventType, event ) {
+        $log.info( "cleanup eventType =" + eventType );
+        var doLogout = true;
+        switch ( eventType ) {
+            case "stateChange":
+                super.cleanup();
+                $log.info( "goingtostate=", super.getGoingToState() );
+                if(this.domain.selectedListRow){
+                    if (this.domain.dataChanged && !super.getGoingToState().includes("snparams") ) {
+                        event.preventDefault();
+                        this.warningMessage = this.vari[0].SAVE_DATA_WARNING;
+                        angular.element( '#ipTypeParamsOpCodeWarningModal' ).modal( 'show' );
+                    }
+                }
+                doLogout = false;
+
+                break;
+            case "tip:download":
+                doLogout = false;
+                break;
+            case "unloadHandler":
+            case "tip:logout":
+                $log.info( "unloadHandler" );
+                doLogout = false;
+                break;
+        }
+        return doLogout;
+     }
   
 }
 

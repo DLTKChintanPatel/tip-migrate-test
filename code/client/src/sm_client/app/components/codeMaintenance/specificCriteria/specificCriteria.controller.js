@@ -1,4 +1,4 @@
-// LINT_TAG 11289EFB2E07D0FF7664DFBBDD04318E9E5F2D9BFCF401955EF339FA15838071
+// LINT_TAG CE36A4C2693BCD052CCD1CE8D857E92887B4C75A10A5DCE892D909307C3D4655
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -14,7 +14,7 @@ import { openCustomerFindForm } from '../../common/customerFindForm/customerFind
 // import { openReassignModal } from '../common/reassigneeFindForm/reassigneeFindForm.controller';
 
 class SpecificCriteriaController extends ComponentController {
-    constructor ( name, dataService, specificcriteriadomain, specificcriteriaservice, $state, $stateParams, $q, $scope, $timeout ) {
+    constructor ( name, dataService, specificcriteriadomain, specificcriteriaservice, $state, $stateParams, $q, $scope, $timeout, $location, messageDialogBoxService ) {
         super( name, dataService, $state, $q, $scope );
         this.domain = specificcriteriadomain;
         this.Scope = $scope.vm;
@@ -23,6 +23,7 @@ class SpecificCriteriaController extends ComponentController {
         this.dataService = dataService;
         this.userData = this.dataService.getUser().getUserData();
         this.specificCriteriaService = specificcriteriaservice;
+        this.messageDialogBoxService = messageDialogBoxService;
         this.vari = this.dataService.returnLanguage();
         // this.specificcriteriadomain = specificcriteriadomain
 
@@ -179,7 +180,7 @@ class SpecificCriteriaController extends ComponentController {
 
     customerFindFormGridClickOK ( selectedRow ) {
         angular.element( '#customerQuery' ).modal( 'hide' );
-        this.domain.headerData.customer = selectedRow[0].customer;
+        this.domain.headerData.customerNumber = selectedRow[0].customer;
     }
 
     saveRecord () {
@@ -253,35 +254,39 @@ class SpecificCriteriaController extends ComponentController {
     }
 
     deleteRecord () {
-        if ( this.domain.selectedListRow && this.domain.selectedListRow.critSn > 0 ) {
-            let params = {
-                "critSn":       this.domain.selectedListRow.critSn,
-                "businessUnit": this.domain.selectedListRow.businessUnit
-            };
-            this.dataService.deleteIpCriteria( params ).then( data =>{
-                if ( data.data.message ) {
-                    this.warningMessage = data.data.message;
-                    angular.element( "#specCriteriaParentWarningModal" ).modal( "show" );
-                } else {
-                    if ( this.domain.criteriaGridData && this.domain.criteriaGridData.length > 0 ) {
-                        let rowIndex = this.domain.criteriaGridData.indexOf( this.domain.selectedListRow );
-                        if ( rowIndex > -1 ) {
-                            this.domain.criteriaGridData.splice( rowIndex, 1 );
+        this.messageDialogBoxService.show(this.vari[0].ARE_YOU_SURE_YOU_WANT_TO_DELETE_THIS_RECORD, this.enums.MESSAGE_DIALOG_BOX.YESNO).then((result) => {
+            if (result == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                if (this.domain.selectedListRow && this.domain.selectedListRow.critSn > 0) {
+                    let params = {
+                        "critSn": this.domain.selectedListRow.critSn,
+                        "businessUnit": this.domain.selectedListRow.businessUnit
+                    };
+                    this.dataService.deleteIpCriteria(params).then(data => {
+                        if (data.data.message) {
+                            this.warningMessage = data.data.message;
+                            angular.element("#specCriteriaParentWarningModal").modal("show");
+                        } else {
+                            if (this.domain.criteriaGridData && this.domain.criteriaGridData.length > 0) {
+                                let rowIndex = this.domain.criteriaGridData.indexOf(this.domain.selectedListRow);
+                                if (rowIndex > -1) {
+                                    this.domain.criteriaGridData.splice(rowIndex, 1);
+                                }
+                            }
+                            if (this.domain.currentGridResults && this.domain.currentGridResults.length > 0) {
+                                let rowIndex = this.domain.currentGridResults.indexOf(this.domain.selectedListRow);
+                                if (rowIndex > -1) {
+                                    this.domain.currentGridResults.splice(rowIndex, 1);
+                                }
+                            }
+                            this.domain.selectedListRow = null;
+                            this.domain.modifiedCritRecord = null;
+                            this.updateHeaderInfo();
+                            this.$state.go("app.specificcriteria.specificcriterialist");
                         }
-                    }
-                    if ( this.domain.currentGridResults && this.domain.currentGridResults.length > 0 ) {
-                        let rowIndex = this.domain.currentGridResults.indexOf( this.domain.selectedListRow );
-                        if ( rowIndex > -1 ) {
-                            this.domain.currentGridResults.splice( rowIndex, 1 );
-                        }
-                    }
-                    this.domain.selectedListRow = null;
-                    this.domain.modifiedCritRecord = null;
-                    this.updateHeaderInfo();
-                    this.$state.go( "app.specificcriteria.specificcriterialist" );
+                    });
                 }
-            } );
-        }
+            }
+        });
     }
 
     saveDataToDb () {
@@ -894,6 +899,7 @@ class SpecificCriteriaController extends ComponentController {
            {
                alignment: 'center',
                dataField: 'critDate',
+               dataType: 'date',
                caption: lang.DATE_REVISED,
                visible: false,
            },

@@ -1,4 +1,4 @@
-// LINT_TAG 19F6214EEBF51843CC2433B780CB107FE3A193B3971C807D81C790464F572D7D
+// LINT_TAG 5ABD05E5E83D771A7E4DAFB8B9CC96B895AE7FB98D1E70EBAC716D2A56211E08
 'use strict';
 
 class ncIdentificationService {
@@ -101,21 +101,25 @@ class ncIdentificationService {
             {
                 "alignment": 'center',
                 "dataField": 'dateRec',
+                "dataType" : 'date',
                 "caption":   lang.DATE_RECEIVED,
             },
             {
                 "alignment": 'center',
                 "dataField": 'dateInsp',
+                "dataType" : 'date',
                 "caption":   lang.DATE_INSPECTED,
             },
             {
                 "alignment": 'center',
                 "dataField": 'dueDate',
+                "dataType" : 'date',
                 "caption":   lang.DUE_DATE,
             },
             {
                 "alignment": 'center',
                 "dataField": 'dateCompleted',
+                "dataType" : 'date',
                 "caption":   lang.DATE_COMPLETED,
             },
             {

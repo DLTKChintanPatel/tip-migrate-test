@@ -146,6 +146,20 @@ class Enums {
         this.GT_MASTER_STANDARD_GRID_CONTAINER = 'gtMasterStandardListGridContainer';
         this.GT_MASTER_STANDARD_GENERIC_NAME = 'gtMasterStandardList';
 
+        this.GT_PREVENTIVE_MAINTENANCE_GRID_CONTAINER = 'preventiveMaintenanceGridContainer';
+        this.GT_PREVENTIVE_MAINTENANCE_GENERIC_NAME = 'preventiveMaintenanceList';
+
+        this.GT_MASTER_REVISION_LIST_GRID_CONTAINER = 'gtMasterRevisionHistoryListGridContainer';
+        this.GT_MASTER_REVISION_LIST_GENERIC_NAME = 'gtMasterRevisionHistoryList';
+
+        this.GT_TOOL_CRITERIA_GRID_CONTAINER = 'gtToolCriteriaGridContainer';
+        
+        this.GT_STD_TOOL_NUM_CONTAINER = "stdToolNumGridContainer";
+        this.GT_STD_TOOL_NUM_GENERIC_NAME = "stdToolNumGenericName";
+        this.MAINT_SCHEDULING_CONTAINER = "maintSchedulingContainer";
+        this.MAINT_SCHEDULING_GENERIC_NAME = "maintSchedulingGenericName";
+        this.GT_PREVIEW_CRIT_GRID_CONTAINER = "gtPreviewCritGridContainer";
+
         //SN
         this.SN_RANGE_GRID_CONTAINER = 'snRangeGridContainer';
         this.SN_RANGE_GENERIC_NAME = 'snRangeGenericName';
@@ -157,16 +171,26 @@ class Enums {
         this.SN_SETUP_LIST_GRID_GENERIC_NAME = "snSetupListGridGenericName";
         this.SN_PROC_REPORT_TYPE_LIST_GRID_CONTAINER = "snProcReportTypeListGridContainer";
         this.SN_PROC_REPORT_TYPE_LIST_GENERIC_NAME = "snProcReportTypeListGenericName";
+        this.INTERNAL_CUST_SN_REL_LIST_GRID_CONTAINER = "internalCustSnRelListGridContainer";
+        this.INTERNAL_CUST_SN_REL_LIST_GENERIC_NAME = "internalCustSnRelListGenericName";
         this.INTERNAL_CUST_SN_REL_HISTORY_LIST_GRID_CONTAINER = "internalCustSnRelHistoryListGridContainer";
         this.INTERNAL_CUST_SN_REL_HISTORY_LIST_GENERIC_NAME = "internalCustSnRelHistoryListGenericName";
         this.TRACE_ELEMENT_STATUS_HISTORY_LIST_GRID_CONTAINER = "traceElementStatusHistoryListGridContainer";
         this.TRACE_ELEMENT_STATUS_HISTORY_LIST_GENERIC_NAME = "traceElementStatusHistoryListGenericName";
         this.TRACE_ELEMENT_TRANS_HISTORY_LIST_GRID_CONTAINER = "traceElementTransHistoryListGridContainer";
         this.TRACE_ELEMENT_TRANS_HISTORY_LIST_GENERIC_NAME = "traceElementTransHistoryListGenericName";
+        this.SN_SERIAL_ASSIGNS_LIST_GRID_CONTAINER = "serialNumberAssignmentsListGridContainer";
+        this.SN_SERIAL_ASSIGNS_LIST_GENERIC_NAME = "serialNumberAssignmentsListGenericName";
+        this.SN_SERIAL_ASSIGNS_HIST_LIST_GRID_CONTAINER = "serialNumberAssignmentsHistListGridContainer";
+        this.SN_SERIAL_ASSIGNS_HIST_LIST_GENERIC_NAME = "serialNumberAssignmentsHistListGenericName";
 
         this.GT_TOOL_USAGE_LIST_GRID_CONTAINER = 'gtToolUsageListGridContainer';
         this.GT_TOOL_USAGE_LIST_GENERIC_NAME = 'gtToolUsageList';
 
+        this.GT_CALIB_STD_TOOL_NUM_HISTORY_LIST_GRID_CONTAINER = "gtCalibStdToolNumHistGridContainer";
+        this.GT_CALIB_STD_TOOL_NUM_HISTORY_LIST_GENERIC_NAME = "gtCalibStdToolNumHistListGenericName";
+        this.GAGE_R_R_LIST_GRID_CONTAINER = "gageRRListGridContainer"
+        this.GAGE_R_R_LIST_GENERIC_NAME = "gageRRListGenericName";
         // MRU
         this.MRUWORKORDER = "workorder";
         this.MRUPARTNUMBER = "partnumber";
@@ -342,7 +366,11 @@ class Enums {
             "SUPERVISOR": 4,
             "PARTNUMBER": 5,
             "WORKORDER":  6,
-            "SPCCRITERIA": 7
+            "SPCCRITERIA": 7,
+            "SUPPLIER": 8,
+            "COMMODITY": 9,
+            "CUSTOMER": 10,
+            "MANUFACTURER": 11,
         };
 
         //MasterData > Data Segment
@@ -1032,6 +1060,45 @@ class Enums {
         //RI InventoryList
         this.RI_INVENTORY_LIST_GRID_CONTAINER = "riInventoryListGridContainer";
         this.INVALID_INVENTORY_LIST_GRID_CONTAINER = "invalidInventoryListGridContainer";
+        // FRACAS Identifier
+        this.FRACAS_LIST_GRID_CONTAINER = "fracasListGridContainer";
+        this.FRACAS_LIST_GRID_GENERIC_NAME = "fracasListGridGenericName";
+
+        // Maintenance Details
+        this.PREVENT_DEFAULT_GRID_CONTAINER = 'preventDefaultGridContainer';
+
+        // RI Criteria constants
+        this.FAILED_CRITERIA_LIST_GRID_CONTAINER = "failedCriteriaListGridContainer";
+        this.FAILED_CRITERIA_GENERIC_NAME = "failedCriteriaGenericName";
+
+        // RI Identification Delivery Date Detail
+        this.RI_IDENT_DELIVERY_DATE_DETAIL_GRID_CONTAINER = "RIIdentDeliveryDateDetailGridContainer";
+
+        // RI Identification Audit constants
+        this.RI_IDENT_AUDIT_GRID_CONTAINER = "riIdentAuditGridContainer";
+        this.RI_IDENT_AUDIT_GENERIC_NAME = "riIdentAuditGenericName";
+
+        // RI Transaction Audit constants
+        this.RI_TRANSACT_AUDIT_GRID_CONTAINER = "riTransactAuditGridContainer";
+        this.RI_TRANSACT_AUDIT_GENERIC_NAME = "riTransactAuditGenericName";
+
+        //Agent log
+        this.AGENT_LOG_GRID_CONTAINER = "agentLogGridContainer";
+        this.AGENT_LOG_GRID_GENERIC_NAME = "agentLogGridGenericName";
+
+        // Sample method for sample size relation constants
+        this.SAMPLE_METHOD_FOR_SAMPLE_SIZE_RELATION_LIST_GRID_CONTAINER = "sampleMethodForSampleSizeRelationListGridContainer";
+        this.SAMPLE_METHOD_FOR_SAMPLE_SIZE_RELATION_LIST_GENERIC_NAME = "sampleMethodForSampleSizeRelationListGenericName";
+        this.SAMPLE_METHOD_TO_SAMPLE_SIZE_RELATION_LIST_GRID_CONTAINER = "sampleMethodToSampleSizeRelationListGridContainer";
+        this.SAMPLE_METHOD_TO_SAMPLE_SIZE_RELATION_LIST_GENERIC_NAME = "sampleMethodToSampleSizeRelationListGenericName";
+
+        // PO Audit constants
+        this.PO_AUDIT_GRID_CONTAINER = "poAuditGridContainer";
+        this.PO_AUDIT_GENERIC_NAME = "poAuditGenericName";
+
+        // RI SKip Lot constants
+        this.RI_SKIP_LOT_GENERAL_LIST_GRID_CONTAINER = "riSkipLotGeneralListGridContainer";
+        this.RI_SKIP_LOT_GENERAL_LIST_GRID_GENERIC_NAME = "riSkipLotGeneralListGridGenericName";
 
         //PLANNING TYPE
         this.PLANNING_TYPE_GRID_CONTAINER = "planningTypeGridContainer";

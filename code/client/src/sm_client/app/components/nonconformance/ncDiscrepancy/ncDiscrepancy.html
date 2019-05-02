@@ -2,28 +2,28 @@
     <div id="NCDiscrepancyParentId" class="white-bk">
         <div class="row">
             <div class="col-sm-4">
-                <button class="btn btn-default" ng-click="vm.clickFirst()">
+                <button class="btn btn-default" ng-click="vm.clickFirst()" ng-attr-title="{{vm.vari[0].FIRST_LETTER}}">
                     <span class="glyphicon glyphicon-step-backward "></span>
                 </button>
-                <button class="btn btn-default" ng-click="vm.clickPrevious()">
+                <button class="btn btn-default" ng-click="vm.clickPrevious()" ng-attr-title="{{vm.vari[0].PREVIOUS_LETTER}}">
                     <span class="glyphicon glyphicon-backward "></span>
                 </button>
-                <button class="btn btn-default" ng-click="vm.clickNext()">
+                <button class="btn btn-default" ng-click="vm.clickNext()" ng-attr-title="{{vm.vari[0].NEXT_LETTER}}">
                     <span class="glyphicon glyphicon-forward "></span>
                 </button>
-                <button class="btn btn-default" ng-click="vm.clickLast()">
+                <button class="btn btn-default" ng-click="vm.clickLast()" ng-attr-title="{{vm.vari[0].LAST_LETTER}}">
                     <span class="glyphicon glyphicon-step-forward "></span>
                 </button>
                 <button class="btn btn-default" ng-disabled="!vm.canEditThisStatus" ng-hide="vm.ncRecord.ncStatus == 'WPD'"
-                    ng-click="vm.clickAdd()">
+                    ng-click="vm.clickAdd()" ng-attr-title="{{vm.vari[0].ADD_LETTER}}">
                     <span class="glyphicon glyphicon-plus"></span>
                 </button>
                 <button class="btn btn-default" ng-disabled="!vm.canDeleteLetter()" ng-hide="vm.ncRecord.ncStatus == 'WPD'"
-                    ng-click="vm.clickDelete()">
+                    ng-click="vm.clickDelete()" ng-attr-title="{{vm.vari[0].DELETE_LETTER}}">
                     <span class="glyphicon glyphicon-minus"></span>
                 </button>
                 <button class="btn btn-default" ng-disabled="vm.isStatusViewOnly || vm.hasDependency" ng-hide="vm.ncRecord.ncStatus == 'WPD'"
-                    ng-click="vm.clickCancel()">
+                    ng-click="vm.clickCancel()" ng-attr-title="{{vm.vari[0].CANCEL}}">
                     <span class="glyphicon glyphicon-remove"></span>
                 </button>
             </div>
@@ -145,11 +145,11 @@
                         <div class="row">
                             <div class="col-sm-12">
                                 <tipgrid 
-                                    gridcontainer="vm.ncTypeListGridContainer" 
+                                    gridcontainer="vm.ncTypeListGridContainerFailChain" 
                                     gridconfig="vm.ncTypeListGridConfig" 
                                     results="vm.ncTypeListGridData"
                                     stategenericname="vm.ncTypeListGenericName"
-                                    selectedgridlayoutconfig="vm.selectedGridLayoutConfig[vm.ncTypeListGridContainer]"
+                                    selectedgridlayoutconfig="vm.selectedGridLayoutConfig[vm.ncTypeListGridContainerFailChain]"
                                     lang="vm.vari[0]"
                                     securitygroups= "vm.securityGroups"
                                     savestate="vm.saveGridConfigOkClick"

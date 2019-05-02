@@ -1,4 +1,4 @@
-// LINT_TAG 2B20499A08C51FE3D6890EC79FD06BA2688C766857EBD0ADB513E44AC5AE3FF7
+// LINT_TAG 370AD73A17E7DB0AB1A9FDC15E94D4E8C8496CCE8B8770BBA0F9758AC41D7CDC
 'use strict';
 import $log from 'hlog';
 import CodeMaintenanceController from '../codeMaintenance.controller';
@@ -60,28 +60,28 @@ class AssetTransactionController extends CodeMaintenanceController {
             this.saveUpdateAssetTransaction(params)
             .then(data => {
                 $log.info('saveUpdateAssetTransaction: ', data);
-                if (data.message) {
-                    this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
-                    angular.element('#warningMessAssetTransactionFormView').modal('show');
-                } else {
-                    if (this.domain.newRecord == true) {
-                        //this.domain.originalGridData.push(data.assetRecord);
-                        this.domain.originalGridData.push(data.category);
-                        this.domain.originalGridData.push(data.categoryDesc);
-                        this.domain.currentRecordIndex = (this.domain.originalGridData.length - 1);
+                if (data) {
+                    if (data.message) {
+                        this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
+                        angular.element('#warningMessAssetTransactionFormView').modal('show');
                     } else {
-                        this.domain.originalGridData[this.domain.currentRecordIndex].category   = data.category;
-                        this.domain.originalGridData[this.domain.currentRecordIndex].categoryDesc   = data.categoryDesc;
+                        if (this.domain.newRecord == true) {
+                            //this.domain.originalGridData.push(data.assetRecord);
+                            this.domain.originalGridData.push(data.category);
+                            this.domain.originalGridData.push(data.categoryDesc);
+                            this.domain.currentRecordIndex = (this.domain.originalGridData.length - 1);
+                        } else {
+                            this.domain.originalGridData[this.domain.currentRecordIndex].category = data.category;
+                            this.domain.originalGridData[this.domain.currentRecordIndex].categoryDesc = data.categoryDesc;
+                        }
+                        this.domain.currentSelectedRecord.category = data.category;
+                        this.domain.currentSelectedRecord.categoryDesc = data.categoryDesc;
+                        //this.domain.viewOnly = true;
+                        this.domain.saveCancel();
+                        this.segmentScope.$broadcast('RECORD_CHANGED');
                     }
-                    this.domain.currentSelectedRecord.category = data.category;
-                    this.domain.currentSelectedRecord.categoryDesc = data.categoryDesc;
-                     //this.domain.viewOnly = true;
-                    this.domain.saveCancel();
-                    this.segmentScope.$broadcast('RECORD_CHANGED');
                 }
-
             });
-
     }
 
     cancelData() {
@@ -124,24 +124,26 @@ class AssetTransactionController extends CodeMaintenanceController {
         this.deleteAssetTransaction(params)
             .then(data => {
                 $log.info('deleteAssetTransaction: ', data);
-                if (data.message) {
-                    this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
-                    angular.element('#warningMessAssetTransactionFormView').modal('show');
-                } else {
-                    this.domain.originalGridData.splice(this.domain.currentRecordIndex, 1);
-                    if (this.domain.originalGridData.length > 0) {
-                        if (this.domain.currentRecordIndex == 0) {
-                            this.domain.currentSelectedRecord = this.domain.originalGridData[this.domain.currentRecordIndex];
-                        } else {
-                            this.domain.currentRecordIndex--;
-                            this.domain.currentSelectedRecord = this.domain.originalGridData[this.domain.currentRecordIndex];
-                        }
-                        this.domain.saveCancel();
-                        this.segmentScope.$broadcast('DELETE_DATA');
+                if (data) {
+                    if (data.message) {
+                        this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
+                        angular.element('#warningMessAssetTransactionFormView').modal('show');
                     } else {
-                        this.domain.currentSelectedRecord = null;
-                        this.domain.saveCancel();
-                        this.navToQueryTab();
+                        this.domain.originalGridData.splice(this.domain.currentRecordIndex, 1);
+                        if (this.domain.originalGridData.length > 0) {
+                            if (this.domain.currentRecordIndex == 0) {
+                                this.domain.currentSelectedRecord = this.domain.originalGridData[this.domain.currentRecordIndex];
+                            } else {
+                                this.domain.currentRecordIndex--;
+                                this.domain.currentSelectedRecord = this.domain.originalGridData[this.domain.currentRecordIndex];
+                            }
+                            this.domain.saveCancel();
+                            this.segmentScope.$broadcast('DELETE_DATA');
+                        } else {
+                            this.domain.currentSelectedRecord = null;
+                            this.domain.saveCancel();
+                            this.navToQueryTab();
+                        }
                     }
                 }
             });

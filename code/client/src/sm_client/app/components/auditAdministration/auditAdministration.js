@@ -14,7 +14,10 @@ import amToCaRelationReport from './amToCaRelationReport/amToCaRelationReport';
 import auditCompletionReport from './auditCompletionReport/auditCompletionReport';
 import auditScheduleReport from './auditScheduleReport/auditScheduleReport';
 import auditScheduleCalendarReport from './auditScheduleCalendarReport/auditScheduleCalendarReport';
+import auditObjectiveComments from './auditObjectiveComments/auditObjectiveComments';
 import amType from './amType/amType';
+import amEscalation from './amEscalation/amEscalation';
+import amPassFailCode from './amPassFailCode/amPassFailCode';
 import 'angular-ui-sortable';
 
 let auditadministration = angular.module('app.auditadministration', [
@@ -25,6 +28,9 @@ let auditadministration = angular.module('app.auditadministration', [
         auditScheduleReport.name,
         auditScheduleCalendarReport.name,
         amType.name,
+        auditObjectiveComments.name,
+        amEscalation.name,
+        amPassFailCode.name
 ])
     .config(($stateProvider, $urlRouterProvider) => {
         $urlRouterProvider.otherwise('/');

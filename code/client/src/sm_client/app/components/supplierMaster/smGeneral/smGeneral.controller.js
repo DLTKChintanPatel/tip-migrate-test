@@ -1,3 +1,4 @@
+// LINT_TAG E8C7FB2270E0153261167A847735F2E88AEA0349AC9C3EA2171FFB499D08A5C7
 'use strict';
 import $log from 'hlog';
 import SupplierMasterController from '../supplierMaster.controller';
@@ -6,7 +7,7 @@ import { gridGetSelectedRowKeys , getGridInstance } from '../../grid/grid.contro
 import { openZoomMemoForm } from '../../common/zoomMemoForm/zoomMemoForm.controller';
 
 class SmGeneralController extends SupplierMasterController {
-    constructor(smGeneralService, dataService, $state, suppliermasterdomain, $stateParams, $q, $scope, $location) {
+    constructor(smGeneralService, dataService, $state, suppliermasterdomain, $stateParams, $q, $scope, $location, messageDialogBoxService) {
         super('smGeneral', dataService, suppliermasterdomain, $state, $stateParams, $q, $scope, $location);
         
         //
@@ -28,22 +29,30 @@ class SmGeneralController extends SupplierMasterController {
         } else {
             this.userCanEdit = false;
         }
-        this.isSmGeneralViewOnly = (this.domain.getSupplierReadOnly() || !this.userCanEdit);
-        this.smLineItem = {};
 
-        this.activate();
-        this.loadGVendor();        
+        if(this.domain.supplierSelected){
+            this.isSmGeneralViewOnly = (this.domain.getSupplierReadOnly() || !this.userCanEdit);
+            this.loadGVendor(); 
+        }
+        this.smLineItem = {};
+        this.activate();     
         this.populateCodes();
         this.initUISortingOptions();
         this.loadUILayout();
         this.loadSMGeneralData();
         this.subtierTypeTransform();
-        this.onSupplierTypeChange(null,null);
-        this.onSrCategoryChange(null,null);
+        //this.onSupplierTypeChange(null,null);
+        //this.onSrCategoryChange(null,null);
         //this.initAttachmentBars();
         
         //this.smRecord.isSmUpdating = "T";
         //this.smRecord.isSmCreating = "F";
+
+        if(this.domain.isCreating) {
+            this.clickAdd();
+        }
+
+        this.messageDialogBoxService = messageDialogBoxService;
 
         let self = this;                
         $scope.$on('SUPPLIER_CHANGED',function(event,arg){
@@ -83,7 +92,32 @@ class SmGeneralController extends SupplierMasterController {
                     }
                 }
         }); 
-        
+
+        $scope.$on('tip:logout', () => {
+            $log.info("smGeneral tip:logout");
+            this.removeOrAddListeners(false);
+            var doLogout = this.cleanup("tip:logout");
+            if (angular.isUndefined(doLogout)) {
+                doLogout = true;
+            }
+            if (doLogout) {
+                this.logout(true);
+            } else {
+                this.springlogout();
+            }
+        });
+
+        $scope.$on('SR_RECORD_SAVE', function () {
+            self.saveData();
+        });
+
+        $scope.$on('SR_RECORD_CANCEL', function () {
+            self.cancelClick();
+        });
+
+        $scope.$on('SR_RECORD_CREATE', function () {
+            self.clickAdd();
+        });
     }
     
     populateCodes() {
@@ -214,7 +248,8 @@ class SmGeneralController extends SupplierMasterController {
                 isRequired: true,
                 drawRedBorder: false,
                 dataSourceName: "smRecord",
-                bindValue: "supplier"
+                bindValue: "supplier",
+                ngChangeEventName: "dataModified",
             },
             {
                 id: "parentSupplierID",
@@ -226,6 +261,7 @@ class SmGeneralController extends SupplierMasterController {
                 drawRedBorder: false,
                 dataSourceName: "smRecord",
                 bindValue: "parentSupplierID",
+                ngChangeEventName: "dataModified",
             },
             {
                 id: "poYearToDate",
@@ -236,7 +272,8 @@ class SmGeneralController extends SupplierMasterController {
                 isRequired: false,
                 drawRedBorder: false,
                 dataSourceName: "smRecord",
-                bindValue: "poYearToDate"
+                bindValue: "poYearToDate",
+                ngChangeEventName: "dataModified",
            },
             {
                 id: "supplierName",
@@ -247,7 +284,8 @@ class SmGeneralController extends SupplierMasterController {
                 isRequired: false,
                 drawRedBorder: false,
                 dataSourceName: "smRecord",
-                bindValue: "supplierName"
+                bindValue: "supplierName",
+                ngChangeEventName: "dataModified",
             },
             {
                 id: "subtierType",
@@ -272,6 +310,7 @@ class SmGeneralController extends SupplierMasterController {
                 drawRedBorder: false,
                 dataSourceName: "smRecord",
                 bindValue: "paymentYearToDate",
+                ngChangeEventName: "dataModified",
             },   
             {
                 id: "srCategory",
@@ -296,6 +335,7 @@ class SmGeneralController extends SupplierMasterController {
                 drawRedBorder: false,
                 dataSourceName: "smRecord",
                 bindValue: "appliesToFracas",
+                ngChangeEventName: "dataModified",
             },
             {
                 id: "previousYearPOTotal",
@@ -307,6 +347,7 @@ class SmGeneralController extends SupplierMasterController {
                 drawRedBorder: false,
                 dataSourceName: "smRecord",
                 bindValue: "previousYearPOTotal",
+                ngChangeEventName: "dataModified",
             },
             {
                 id: "supplierType",
@@ -331,6 +372,7 @@ class SmGeneralController extends SupplierMasterController {
                 drawRedBorder: false,
                 dataSourceName: "smRecord",
                 bindValue: "supplierLimitedToToolManufacturing",
+                ngChangeEventName: "dataModified",
             }
         ];
         this.quantityView = [
@@ -366,6 +408,7 @@ class SmGeneralController extends SupplierMasterController {
                 drawRedBorder: false,
                 dataSourceName: "smRecord",
                 bindValue: "lastReceipt",
+                ngChangeEventName: "dataModified",
             }, 
             {
                 id: "dateLastLogin",
@@ -376,7 +419,8 @@ class SmGeneralController extends SupplierMasterController {
                 isRequired: false,
                 drawRedBorder: false,
                 dataSourceName: "smRecord",
-                bindValue: "dateLastLogin"
+                bindValue: "dateLastLogin",
+                ngChangeEventName: "dataModified",
             },
             {
                 id: "comments",
@@ -397,6 +441,10 @@ class SmGeneralController extends SupplierMasterController {
         ];
     }
 
+    dataModified(){
+        this.domain.dataEdited = true;
+    }
+
     loadSMGeneralData() {   
         $log.info("loadSMGeneralData");
         this.bindDataToScreen();         
@@ -404,7 +452,7 @@ class SmGeneralController extends SupplierMasterController {
 
     processGeneral( path ) {
         this.location.path( path );
-    };
+    }
 
      /** bindDataToScreen binds the SM information to the UI: Fields, grids and the SM Objective attachment bar. */
     bindDataToScreen() {
@@ -453,8 +501,8 @@ class SmGeneralController extends SupplierMasterController {
                 subtierType: this.smRecord.subtierType,
                 appliesToFracas: this.smRecord.appliesToFracas,
                 toolMfgOnly: this.smRecord.toolMfgOnly,
-                isSmUpdating: this.smRecord.isSmUpdating,
-                isSmCreating: this.smRecord.isSmCreating,
+                isSmUpdating: this.domain.isCreating ? "F" : "T",
+                isSmCreating: this.domain.isCreating ? "T" : "F",
                 isCommentsRevised: this.smRecord.isCommentsRevised,
                 supplierMtsn: this.smRecord.supplierMtsn?this.smRecord.supplierMtsn:0,
                 attachmentGrp: this.smRecord.attachmentGrp?this.smRecord.attachmentGrp:0,
@@ -469,7 +517,7 @@ class SmGeneralController extends SupplierMasterController {
                 defaultSiteCode: this.userData.businessUnitObj.defaultSiteCode       
                }
             
-                if (this.smRecord.isSmCreating == 'T'){
+                if (this.domain.isCreating){
                     smRecordParms.vstatus = 'U';
                     smRecordParms.rstatus = 'A';
                     smRecordParms.businessUnit = this.userData.businessUnit;
@@ -500,6 +548,8 @@ class SmGeneralController extends SupplierMasterController {
                         this.eraseRedBorders();
                         this.assingViewDataSources(this.criticalView, this.quantityView, this.standardView, this.adminDrawerView);
                         this.setHeaderInfo(this.smRecord); 
+                        this.domain.dataEdited = false;
+                        this.domain.isCreating = false;
                     }                                            
                 });
             }
@@ -756,11 +806,13 @@ class SmGeneralController extends SupplierMasterController {
 
     
     onSupplierTypeChange(bindValue,id) {
-        this.smRecord.vtype = this.smLineItem.vtype;        
+        this.smRecord.vtype = this.smLineItem.vtype;   
+        this.dataModified();     
     }
         
     onSrCategoryChange(bindValue,id) {
-        this.smRecord.srCategory = this.smLineItem.srCategory ;        
+        this.smRecord.srCategory = this.smLineItem.srCategory ;
+        this.dataModified();        
     }
         
     onSubtierTypeChange(bindValue,id) {
@@ -774,6 +826,8 @@ class SmGeneralController extends SupplierMasterController {
         } else {
             this.smRecord.subtierType = '';                    
         }
+
+        this.dataModified();
     }
 
     updateViews(){
@@ -811,6 +865,7 @@ class SmGeneralController extends SupplierMasterController {
     updateCommentsText() {
         console.log("updateCommentsText");
         this.smRecord.isCommentsRevised = "T";
+        this.dataModified();
         
     }
 
@@ -950,7 +1005,7 @@ class SmGeneralController extends SupplierMasterController {
     emptySiteInfo(){
         
         this.smRecord.supplier = '';        
-        this.smRecord.srCategory = this.smLineItem.src[0];
+        this.smRecord.srCategory = this.smLineItem.src ? this.smLineItem.src[0] : null;
         this.smRecord.supplierName = '';
         this.smRecord.vstatus = 'U';
         this.smRecord.mrp_Status = '';
@@ -966,7 +1021,7 @@ class SmGeneralController extends SupplierMasterController {
         this.smRecord.isCommentsRevised = 'F';
         this.smRecord.supplierMtsn = 0;
         this.smRecord.attachmentGrp = 0;
-        this.smRecord.vtype = this.smLineItem.smSupplierType[0];
+        this.smRecord.vtype = this.smLineItem.smSupplierType ? this.smLineItem.smSupplierType[0] : null;
         this.smRecord.pymntYrToDateAmt = 0;
         this.smRecord.comments = ''; 
         this.smRecord.lastReceipt = null;      
@@ -1013,6 +1068,54 @@ class SmGeneralController extends SupplierMasterController {
         this.zoomElement = element;
         angular.element("#zoomMemo").modal("show")
         openZoomMemoForm(this);
+    }
+
+    cleanup(eventType, event) {
+        $log.info("cleanup eventType =" + eventType);
+        var doLogout = true;
+        switch(eventType) {
+            case "messageHandler":
+                super.cleanup();
+                doLogout = false;
+                break;
+            case "stateChange":
+                if(event){
+                    //Need to show warning when user wants to navigate to different screen without creating a DM
+                    if(this.domain.dataEdited){
+                        this.goingToStateWithoutSaving = super.getGoingToState();
+                        event.preventDefault();
+                        doLogout = false;
+                        let warningMessage = this.vari[0].WARN_ON_NAVIGATION;
+                        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
+                            .then(response => {
+                                if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                                    if(this.goingToStateWithoutSaving){
+                                        this.domain.dataEdited = false;
+                                        this.domain.isCreating = false;
+                                        this.cancelClick();
+                                        this.$state.go(this.goingToStateWithoutSaving, {});
+                                    }
+                                }
+                            });
+                        break;
+                    }
+                }
+                super.cleanup();
+                $log.info("goingtostate=", super.getGoingToState());
+                if (!super.getGoingToState().includes("dmprocess")) {
+                    this.unlockDocument();
+                }
+                doLogout = false;
+                break;
+            case "unloadHandler":
+            case "tip:logout":
+                super.cleanup();
+                this.unlockDocument(true);
+                doLogout = false;
+                break;
+
+        }
+        return doLogout;
     }
 
 }

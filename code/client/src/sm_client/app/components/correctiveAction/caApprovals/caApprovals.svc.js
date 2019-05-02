@@ -1,4 +1,4 @@
-// LINT_TAG 644889D76329607331C18AD00C986FEF2BE3D150AE266636CE72DFBE004B7B6F
+// LINT_TAG A4AB52A3542B93B39C73494902F607C094CC79F260FA336DEC266CD6EDE44D7C
 'use strict';
 import $log from 'hlog';
 
@@ -46,6 +46,7 @@ class caApprovalsService {
             {
                 alignment: 'center',
                 dataField: 'datetimeAppr',
+                dataType : 'date',
                 caption: lang.DATE_TIME_APPRO
             },
             {
@@ -61,15 +62,15 @@ class caApprovalsService {
             },
             {
                 alignment: 'center',
-                dataField: 'na',
+                dataField: 'approvalStatus',
                 caption: lang.N_A,
                 dataType: 'boolean',
                 calculateCellValue: function (data) {
-                    let cellvalue = (data.na == 'T') ? true : false;
+                    let cellvalue = (data.approvalStatus == 'N/A') ? true : false;
                     return cellvalue;
                 },
                 setCellValue: function (rowData, value) {
-                    var newValue = (value == true ? 'T' : 'F');
+                    var newValue = (value == true ? 'N/A' : null);
                     this.defaultSetCellValue(rowData, newValue);
                 },
                 width: '10%'

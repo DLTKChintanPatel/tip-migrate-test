@@ -1,4 +1,4 @@
-// LINT_TAG DB4446B77323272A30C16D1195D940695644F5C90654202036006977333FA1FE
+// LINT_TAG 32BBAA306F56BDEFA2B9B67B2495FBC69CF0A17388AD9C030468811D47D6156C
 'use strict';
 import $log from 'hlog';
 import CorrectiveActionController from '../correctiveAction.controller';
@@ -108,8 +108,8 @@ class CaListController extends CorrectiveActionController {
 
     applyMenuItemAccess () {
         this.domain.userHasEditAccess = false;
-        if ( super.getUserCanViewPage( this, this.userData.menuAccessMap.PSfrmCaProcess1, this.userData.menuAccessMap.CAfrmCaProcess1 ) ) {
-            if ( super.getUserHasEditAccess( this, this.userData.menuAccessMap.PSfrmCaProcess1, this.userData.menuAccessMap.CAfrmCaProcess1 ) ) {
+        if ( super.getUserCanViewPage( this, this.userData.menuAccessMap.CAfrmCaProcess1 ) ) {
+            if ( super.getUserHasEditAccess( this, this.userData.menuAccessMap.CAfrmCaProcess1 ) ) {
                 this.domain.userHasEditAccess = true;
             }
         } else {
@@ -150,9 +150,10 @@ class CaListController extends CorrectiveActionController {
             enabled: this.domain.getCaPwadmin().alwProcessGridExport == 'T',
             allowExportSelectedData: this.domain.getCaPwadmin().alwProcessGridExport == 'T'
         };
-        gridConfig.selection = {
-            mode: this.domain.getCaPwadmin().alwProcessRptPrint == 'T' ? 'multiple' : 'single'
-        };
+        // gridConfig.selection = {
+        //     //mode: this.domain.getCaPwadmin().alwProcessRptPrint == 'T' ? 'multiple' : 'single'
+        //     mode : 'multiple'
+        // };
         gridConfig.bindingOptions = {
             dataSource: 'vm.results'
         };
@@ -331,9 +332,20 @@ class CaListController extends CorrectiveActionController {
                         this.getDataAndGo(this.domain.getSelectedListRow());
                     }
                     this.updateColumns(params.showLine, this.vari);
+                    // this.setGridOptions();
                 }
             } );
     }
+
+    // setGridOptions() {
+    //     let datagrid = getGridInstance(this.caListGridContainer);
+    //     if (this.domain && this.domain.caPwadmin && this.domain.caPwadmin.alwProcessRptPrint == 'T') {
+    //         datagrid.option("selection.mode", "multiple");
+    //     } else {
+    //         datagrid.option("selection.mode", "single");
+    //     }
+    //     datagrid.repaint();
+    // }
 
     clearGridColumnsToBase(dataGrid) {
         if ( this.columns ) {

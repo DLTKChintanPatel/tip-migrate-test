@@ -1,4 +1,4 @@
-// LINT_TAG D257688945CAC0A49C54D216910C5334D38C37A9B7C4DB69BB338D22EE140E39
+// LINT_TAG 6352DAEC387CADE81D9BA7CBA9A06E6A0E92AAE55C280350B34896C9728784F7
 'use strict';
 import $log from 'hlog';
 import CorrectiveActionController from '../correctiveAction.controller';
@@ -211,7 +211,7 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
         };
 
         //Disable drag and drop when accessType is 'N' or 'V'
-        if ( this.userData.isWebAdmin == false ) {
+        if ( !this.userData.isWebAdmin  || !this.isFromCaUIConfig) {
             this.sortableOptionsAdminDrawerView = {
                 "disabled": true
             };
@@ -839,6 +839,7 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
     saveData ( cleanup ) {
         return new Promise((resolve, reject) => {
             if (this.validateRequiredFields()) {
+                this.saveCustomElementsData(this.caLineItem.caLetter);
                 let caLineList = angular.copy(this.caData.calineCaCo);
                 for (var i = 0; i < caLineList.length; i++) {
                     caLineList[i].actionDueDate = this.dateToFrmtDate(caLineList[i].actionDueDate);
@@ -938,6 +939,7 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
     updateViews () {
         $log.info( 'updateViews' );
         this.caLineItemOrig = jQuery.extend( true, {}, this.caLineItem );
+        this.loadCustomElementsData(this.caLineItem.caLetter);
         this.activateTaskPlanning();
         this.formatDate();
         this.populateCodes();
@@ -1129,8 +1131,8 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
     applyMenuItemAccess () {
         this.domain.userHasEditAccess = false;
         if ( this.isFromCaUIConfig == false ) {
-            if ( super.getUserCanViewPage( this, this.userData.menuAccessMap.PStsFollowup336, this.userData.menuAccessMap.CAtsFollowup336 ) ) {
-                if ( super.getUserHasEditAccess( this, this.userData.menuAccessMap.PStsFollowup336, this.userData.menuAccessMap.CAtsFollowup336 ) ) {
+            if ( super.getUserCanViewPage( this, this.userData.menuAccessMap.CAtsFollowup336 ) ) {
+                if ( super.getUserHasEditAccess( this, this.userData.menuAccessMap.CAtsFollowup336 ) ) {
                     this.setIsStatusViewOnly( false );
                     this.domain.userHasEditAccess = true;
                 } else {
@@ -1398,8 +1400,8 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
                 } else if (this.caRecord) {
                     // rjw: following NC pattern as we will be layering in other things like edit without reversing soon
                     let userCanEdit = (this.domain.userHasEditAccess && this.caRecord && this.caRecord.caStatus && !this.caData.recordAlreadyLocked);
-                    let canEditWithoutReverse = (this.caRecord.caStatus != 'CLS' && this.domain.getCaPwadmin().alwEditWoRev) ||
-                                                (this.caRecord.caStatus == 'CLS' && this.domain.getCaPwadmin().alwEditWoRevCls);
+                    let canEditWithoutReverse = (this.caRecord.caStatus != 'CLS' && this.domain.getCaPwadmin().alwEditWoRev  == 'T') ||
+                                                (this.caRecord.caStatus == 'CLS' && this.domain.getCaPwadmin().alwEditWoRevCls  == 'T');
                     this.canEditThisStatus = userCanEdit && (this.caRecord.caStatus == "WCA" || canEditWithoutReverse);
                     if (!userCanEdit || (this.userData.restrictSupplier && !this.isSameLoginIdOrValidApprGrpMember(this.userData.loginId, this.caRecord.caWhoResp, this.enums.MODULE_NAME.CA))) {
                         this.setScreenViewOnly();

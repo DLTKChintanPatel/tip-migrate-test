@@ -1,4 +1,4 @@
-// LINT_TAG 126FE5B291A189BEB81F301502F4EA851F547382870D43EDB4916AE5975A44B1
+// LINT_TAG A0CDF4FA921F50FBB0D222CA62CB8DAAFE90F34710E4E7B51705B12BFE7059F1
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -13,19 +13,21 @@ var multiSelect = false;
 class OperationFindFormController extends ComponentController {
     constructor ( $stateParams, $state, $q, $scope, dataService ) {
         super( 'OperationFindFormController', dataService, $state, $q, $scope );
-        this.name = 'operationFindForm';
+        // this.name = 'operationFindForm';
         this.dataService = dataService;
         this.scope = $scope;
         this.operationListGridContainer = 'operationListGridContainer';
         this.methodTypes = [];
         this.setupDone = false;
         this.isOKDisabled = true;
+        this.vari = this.dataService.returnLanguage();
         ffo = this;
+        
     }
 
     setup () {
         this.userData = this.dataService.getUser().getUserData();
-        this.vari = this.dataService.returnLanguage();
+        // this.vari = this.dataService.returnLanguage();
         this.findForm = {};
         this.operationListGridData = [];
         if ( !this.setupDone ) {
@@ -56,7 +58,10 @@ class OperationFindFormController extends ComponentController {
 
     findOperation () {
         $log.info( "findOperation" );
-        angular.element( '#ffoResultTab' ).trigger( 'click' );
+        try{
+            angular.element('#findOperationQueryResultTab').trigger('click');
+        }catch(e){console.log(e)}
+       
         this.operationListGridData = [];
 
         if ( this.findForm.operationCode ) {
@@ -234,8 +239,10 @@ export function openOperationFindForm ( pageScope, params,  selectionModeMultipl
     // ffo.lang = parentScope.vari[0];
     // ffo.setup();
     // ffo.appliesTo = applyModules;
-    angular.element( '#OperationFind' ).modal( 'show' );
-    angular.element( '#ffoQueryTab' ).trigger( 'click' );
+    // angular.element( '#OperationFind' ).modal( 'show' );
+    try{
+        angular.element('#findOperationQueryTab').trigger('click');
+    }catch(e){console.log(e)}
 }
 
 export default OperationFindFormController;

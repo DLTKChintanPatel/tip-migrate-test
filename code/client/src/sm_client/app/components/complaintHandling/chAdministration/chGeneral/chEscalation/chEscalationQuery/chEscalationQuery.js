@@ -1,4 +1,4 @@
-// LINT_TAG FDA66F29722DCBEEB9ED804DFB5A5D0A62160E722D61B270EB1BE4F8E3E59A17
+// LINT_TAG EBD2D04A03F6675BC72E3A627784721AE397B4458110AAC8D04DAEB857203A6
 'use strict';
 import angular from 'angular';
 import 'angular-ui-router';
@@ -8,9 +8,10 @@ import * as Globalize from 'jquery/globalize';
 import * as dx from 'DevExpress';
 import chEscalationQueryComponent from './chEscalationQuery.component';
 import chEscalationQueryService from './chEscalationQuery.svc';
+import complaintFindForm from '../../../../../common/complaintFindForm/complaintFindForm';
 
 let chEscalationQuery = angular.module('chEscalationQuery', [
-	'ui.router','dx','ngSanitize','app.common'
+	'ui.router','dx','ngSanitize','app.common', complaintFindForm.name
 ])
     .config(($stateProvider, $urlRouterProvider)=>{
         $urlRouterProvider.otherwise('/');

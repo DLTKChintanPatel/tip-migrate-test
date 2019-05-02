@@ -2,10 +2,106 @@
     <div class="row">
         <div class="col-md-8 col-sm-12">
             <fieldset class="scheduler-border">
-                <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].GENERAL}}">{{vm.vari[0].AUTOMATION}}</legend>
+                <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].RECEIPT_AUTOMATION}}">{{vm.vari[0].RECEIPT_AUTOMATION}}</legend>
                 <div class="row margin-btn-rows">
-                    <div class="col-md-3 col-sm-5  col-xs-3">
-                        <label style="float:right">{{vm.vari[0].AUTOMATION}}</label>
+                    <div class="col-sm-12">
+                        <label>
+                            <input type="checkbox" ng-disabled="vm.screenIsViewOnly" ng-change="vm.dataModified()" ng-model="vm.domain.currentBuRecord.autoProcessRiCertClose" ng-true-value="'T'" ng-false-value="'F'" >
+                            {{vm.vari[0].AUTO_PROCESS_RI_CERT_CLOSE}}
+                        </label>                                      
+                    </div>
+                </div>
+                <div class="row">    
+                    <div class="col-sm-12" style="padding-left:40px">
+                        <label>
+                            <input type="checkbox" ng-disabled="vm.screenIsViewOnly" ng-change="vm.dataModified()" ng-model="vm.domain.currentBuRecord.autoProcessRiCertNotPnF" ng-true-value="'T'" ng-false-value="'F'" >
+                            {{vm.vari[0].AUTO_PROCESS_RI_CERT_NOT_PN_F}}
+                        </label>
+                    </div>
+                </div>  
+                <div class="row">  
+                    <div class="col-sm-12" style="padding-left:40px">
+                        <label>
+                            <input type="checkbox" ng-disabled="vm.screenIsViewOnly" ng-change="vm.dataModified()" ng-model="vm.domain.currentBuRecord.autoProcessSupplierApproved" ng-true-value="'T'" ng-false-value="'F'" >
+                            {{vm.vari[0].AUTO_PROCESS_SUPPLIER_APPROVED}}
+                        </label>                                    
+                    </div>
+                </div>
+                <div class="row">    
+                    <div class="col-sm-12">
+                        <label>
+                            <input type="checkbox" ng-disabled="vm.screenIsViewOnly" ng-change="vm.dataModified()" ng-model="vm.domain.currentBuRecord.autoProcessRiSrcClose" ng-true-value="'T'" ng-false-value="'F'" >
+                            {{vm.vari[0].AUTO_PROCESS_RI_SRC_CLOSE}}
+                        </label>                                    
+                    </div>
+                </div>
+                <div class="row">   
+                    <div class="col-sm-12">
+                        <label>
+                            <input type="checkbox" ng-disabled="vm.screenIsViewOnly" ng-change="vm.dataModified()" ng-model="vm.domain.currentBuRecord.autoProcessRiSkipClose" ng-true-value="'T'" ng-false-value="'F'" > 
+                            {{vm.vari[0].AUTO_PROCESS_RI_SKIP_CLOSE}}
+                        </label>                                   
+                    </div>
+                </div>    
+                <div class="row">    
+                    <div class="col-sm-12">
+                        <label>
+                            <input type="checkbox" ng-disabled="vm.screenIsViewOnly" ng-change="vm.dataModified()" ng-model="vm.domain.currentBuRecord.autoProcessRiWarehouse" ng-true-value="'T'" ng-false-value="'F'" > 
+                            {{vm.vari[0].AUTO_PROCESS_RI_WAREHOUSE}} 
+                        </label>                                  
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-sm-12">
+                        <label>
+                            <input type="checkbox" ng-disabled="vm.screenIsViewOnly" ng-change="vm.dataModified()" ng-model="vm.domain.currentBuRecord.autoProcessCheckItemTrace" ng-true-value="'T'" ng-false-value="'F'" >
+                            {{vm.vari[0].AUTO_PROCESS_CHECK_ITEM_TRACE}}
+                        </label>                                    
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-sm-12">
+                        <label>
+                            <input type="checkbox" ng-disabled="vm.screenIsViewOnly" ng-change="vm.dataModified()" ng-model="vm.domain.currentBuRecord.combineReceivers" ng-true-value="'T'" ng-false-value="'F'" >
+                            {{vm.vari[0].COMBINE_RECEIVERS}}   
+                        </label>                                 
+                    </div>
+                </div>
+            </fieldset>
+        </div>
+        <div class="col-md-8 col-sm-12">
+            <fieldset class="scheduler-border">
+                <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].RECEIPT_AUTOMATION}}">{{vm.vari[0].CONFIGURATION_AUTOMATION}}</legend>
+                <div class="row margin-btn-rows">
+                    <div class="col-sm-12">
+                        <label>
+                            <input type="checkbox" ng-disabled="vm.screenIsViewOnly" ng-change="vm.dataModified()" ng-model="vm.domain.currentBuRecord.autoCreateConfiguration" ng-true-value="'T'" ng-false-value="'F'" > 
+                            {{vm.vari[0].AUTO_CREATE_CONFIGURATION}} 
+                        </label>                                  
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-sm-12">
+                        <label>
+                            <input type="checkbox" ng-disabled="vm.screenIsViewOnly" ng-change="vm.dataModified()" ng-model="vm.domain.currentBuRecord.autoCreateLotConfiguration" ng-true-value="'T'" ng-false-value="'F'" >
+                            {{vm.vari[0].AUTO_CREATE_LOT_CONFIGURATION}}
+                        </label>                                    
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-sm-12" style="padding-left:40px">
+                        <label>
+                            <input type="checkbox" ng-disabled="vm.screenIsViewOnly" ng-change="vm.dataModified()" ng-model="vm.domain.currentBuRecord.workOrderAsLotCode" ng-true-value="'T'" ng-false-value="'F'" >
+                            {{vm.vari[0].WORK_ORDER_AS_LOT_CODE}}
+                        </label>                                    
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-sm-12">
+                        <label>
+                            <input type="checkbox" ng-disabled="vm.screenIsViewOnly" ng-change="vm.dataModified()" ng-model="vm.domain.currentBuRecord.explodeBom" ng-true-value="'T'" ng-false-value="'F'" > 
+                            {{vm.vari[0].EXPLODE_BOM}}  
+                        </label>                                 
                     </div>
                 </div>
             </fieldset>

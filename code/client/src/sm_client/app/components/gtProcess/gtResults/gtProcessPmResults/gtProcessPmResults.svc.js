@@ -1,0 +1,47 @@
+// LINT_TAG 40985CD3C872056FECB3774DD16A3478B8A03D8A96DBAE55E060B0B4B1B4D6B
+'use strict';
+
+class GtProcessPmResultsService {
+    constructor(dataService) {
+        this.dataService = dataService;
+    }
+
+    getGtCalibrationRecord(request){
+        return this.dataService.getGtCalibrationRecord(request).then(result => result.data);
+    }
+
+    getGtStdToolsUsed(request){
+        return this.dataService.getGtStdToolsUsed(request).then(result => result.data);
+    }
+
+    getGtStdToolsUsedHistoryList(request){
+        return this.dataService.getGtStdToolsUsedHistoryList(request).then(result => result.data);
+    }
+
+    getMemoText(request) {
+        return this.dataService.getMemo(request).then(result => result.data);
+    }
+
+    saveUpdateDeleteCalibStdTools(request){
+        return this.dataService.saveUpdateDeleteCalibStdTools(request).then(result => result.data);
+    }
+
+    getGtPmSchedulingList(request){
+        return this.dataService.getGtPmSchedulingList(request).then(result => result.data);
+    }
+
+    getGtCalResultList(request) {
+        return this.dataService.getGtCalResultList(request).then(result => result.data);
+    }
+
+    updateGtCalibResultRecord(request){
+        return this.dataService.updateGtCalibResultRecord(request).then(result => result.data);
+    }
+
+    static factory(dataService) {
+        return new GtProcessPmResultsService(dataService);
+    }
+}
+
+GtProcessPmResultsService.factory.$inject = ['dataService'];
+export default GtProcessPmResultsService;

@@ -37,14 +37,18 @@
         <button class="btn btn-primary" type="button" ng-click="vm.clickReverseButton()" ng-attr-title="{{vm.vari[0].REVERSE}}" ng-disabled="!vm.canReverse()" style="width: 80px;">{{vm.vari[0].REVERSE}}</button>
     </div>
     <div id="previewCriteriaButtton">
-        <button class="btn btn-primary" type="button" ng-click="vm.openPreviewCriteriaModal()" ng-disabled="vm.domain.recordIsEdited || vm.domain.currentSelectedRI.inspStatus != 'W'" ng-attr-title="{{vm.vari[0].PREVIEW_CRITERIA}}" style="width: 140px;">{{vm.vari[0].PREVIEW_CRITERIA}}</button>
+        <button class="btn btn-primary" type="button" ng-click="vm.openPreviewCriteriaModal()" ng-disabled="vm.domain.recordIsEdited || vm.getInspStatus() != 'W'" ng-attr-title="{{vm.vari[0].PREVIEW_CRITERIA}}" style="width: 140px;">{{vm.vari[0].PREVIEW_CRITERIA}}</button>
     </div>
 
     <div class="pull-right">
         <button class="btn btn-primary" type="button" title="{{vm.vari[0].INITIATE }}" ng-attr-title="{{vm.vari[0].INITIATE }}"
-            ng-disabled= "vm.domain.isScreenReadOnly || vm.domain.isIdentificationTabEdited || vm.domain.riIdentRec.riRecord.inspStatus != 'W' || vm.domain.riIdentRec.riRecord.inspOrigin != 'R'"
+            ng-disabled= "vm.domain.isScreenReadOnly || vm.domain.isIdentificationTabEdited || vm.getInspStatus() != 'W' || vm.domain.riIdentRec.riRecord.inspOrigin != 'R'"
             ng-click="vm.openInitiationModal()">
             <div class="fixed-length" style="width: 100px;">{{vm.vari[0].INITIATE }}</div>
+        </button>
+        <button class="btn btn-primary" type="button" title="{{vm.vari[0].RECORD_SOURCE_INSPECTION }}" ng-attr-title="{{vm.vari[0].RECORD_SOURCE_INSPECTION }}"
+            ng-disabled= "vm.domain.isScreenReadOnly" ng-hide="!vm.canCreateSiModule || !vm.canCreateSiSetup" ng-click="vm.openSourceCreateModal()">
+            <div class="fixed-length">{{vm.vari[0].RECORD_SOURCE_INSPECTION }}</div>
         </button>
         <button class="btn" title="Beginning" ng-disabled="!vm.allowFirst()" ng-click="vm.firstRecord()"><i class="glyphicon glyphicon-step-backward noMargin"></i></button>
         <button class="btn" title="Back" ng-disabled="!vm.allowPrev()" ng-click="vm.prevRecord()"><i class="glyphicon glyphicon-backward noMargin"></i></button>
@@ -267,8 +271,134 @@
         </div>
     </div>
 </div>
-
-
+    
+<!-- <div class="modal" id="createSourceInspCriteria" tabindex="-1" role="dialog" data-backdrop="static" style="z-index: 1045">
+    <div class="modal-dialog" role="document" style="margin-top: 40px;">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title text-center">{{vm.vari[0].CREATE_SOURCE_INSP}}</h5>
+            </div>
+            <div class="modal-body">
+                <div class="row margin-betn-divs">
+                    <div class="col-md-6">
+                        <div class="row has-feedback">
+                            <div class="col-sm-12">
+                                <label>{{vm.vari[0].PART_NUMBER}}</label>
+                                <input type="text" maxlength="{{vm.element.maxlength}}" ng-model="vm.createSourceInspFields.partNumber"
+                                    class="form-control" /><span ng-click="vm.openPartNumberFindForm('createSourceInsp')" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)"
+                                    class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="row has-feedback">
+                            <div class="col-sm-12">
+                                <label>{{vm.vari[0].PART_REVISION}}</label>
+                                <input type="text" maxlength="{{vm.element.maxlength}}" ng-model="vm.createSourceInspFields.partRevision"
+                                    class="form-control" />
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="row has-feedback">
+                            <div class="col-sm-12">
+                                <label>{{vm.vari[0].SUPPLIER}}</label>
+                                <input type="text" maxlength="{{vm.element.maxlength}}" ng-model="vm.createSourceInspFields.supplier"
+                                    class="form-control" /><span ng-click="vm.openSupplierFindForm('createSourceInsp')" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)"
+                                    class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="row has-feedback">
+                            <div class="col-sm-12">
+                                <label>{{vm.vari[0].SITE_CODE}}</label>
+                                <input type="text" maxlength="{{vm.element.maxlength}}" ng-model="vm.createSourceInspFields.siteCode"
+                                    class="form-control" />
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="row has-feedback">
+                            <div class="col-sm-12">
+                                <label>{{vm.vari[0].PO_NUMBER}}</label>
+                                <input type="text" maxlength="{{vm.element.maxlength}}" ng-model="vm.createSourceInspFields.poNumber"
+                                    class="form-control" />
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="row has-feedback">
+                            <div class="col-sm-12">
+                                <label>{{vm.vari[0].PO_LINE_NUMBER}}</label>
+                                <input type="text" maxlength="{{vm.element.maxlength}}" ng-model="vm.createSourceInspFields.lineNumber"
+                                    class="form-control" />
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="row has-feedback">
+                            <div class="col-sm-12">
+                                <label>{{vm.vari[0].RELEASE_NUMBER}}</label>
+                                <input type="text" maxlength="{{vm.element.maxlength}}" ng-model="vm.createSourceInspFields.releaseNum"
+                                    class="form-control" />
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="row has-feedback">
+                            <div class="col-sm-12">
+                                <label>{{vm.vari[0].MANUFACTURER}}</label>
+                                <input type="text" maxlength="{{vm.element.maxlength}}" ng-model="vm.createSourceInspFields.manufacturer"
+                                    class="form-control" /><span ng-click="vm.openManufacturerFindForm('createSourceInsp')" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)"
+                                    class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="row has-feedback">
+                            <div class="col-sm-12">
+                                <label>{{vm.vari[0].LOT_QUANTITY}}</label>
+                                <input type="text" maxlength="{{vm.element.maxlength}}" ng-model="vm.createSourceInspFields.lotQty"
+                                    class="form-control" />
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="row has-feedback">
+                            <div class="col-sm-12">
+                                <label>{{vm.vari[0].SERIALIZED_RECEIPT}}</label>
+                                <input type="checkbox" ng-model="vm.createSourceInspFields.serializedReceipt"
+                                    ng-true-value="'T'" ng-false-value="'F'" class="form-control" />
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="row has-feedback">
+                            <div class="col-sm-12">
+                                <label>{{vm.vari[0].ASSIGNED_TO}}</label>
+                                <input type="text" maxlength="{{vm.element.maxlength}}" ng-model="vm.createSourceInspFields.assignedTo"
+                                    class="form-control" /><span ng-click="vm.openLoginIdFindForm('createSourceInsp')" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)"
+                                    class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                            </div>
+                        </div>
+                    </div>
+                    <div style="clear: both;"></div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-primary" data-dismiss="modal" ng-attr-title="{{vm.vari[0].PREVIEW }}" ng-click="vm.previewCriteria()">
+                    {{ vm.vari[0].PREVIEW }}
+                </button>
+                <button type="button" class="btn btn-primary" ng-attr-title="{{vm.vari[0].CLEAR }}" ng-click="vm.clearPreviewCriteriaFields()">
+                    {{ vm.vari[0].CLEAR }}
+                </button>
+                <button type="button" class="btn btn-primary" data-dismiss="modal" ng-attr-title="{{vm.vari[0].CANCEL }}">
+                    {{ vm.vari[0].CANCEL }}
+                </button>
+            </div>
+        </div>
+    </div>
+</div> -->
 
 <!-- Purchasing Details-->
 <div class="modal" id="purchasingDetails" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel"
@@ -299,7 +429,7 @@
                         </div>
                         <div class="row">
                             <div class="col-sm-12" style="height:24px;">
-                                <attachmentbar class="dropdown" settings="vm.disableAttachSettings"></attachmentbar>
+                                <attachmentbar class="dropdown" settings="vm.clauseAttachSettings"></attachmentbar>
                             </div>
                         </div>
                     </div>
@@ -315,7 +445,7 @@
                         </div>
                         <div class="row">
                             <div class="col-sm-12" style="height:24px;">
-                                <attachmentbar class="dropdown" settings="vm.disableAttachSettings"></attachmentbar>
+                                <attachmentbar class="dropdown" settings="vm.poLineAttachSettings"></attachmentbar>
                             </div>
                         </div>
                     </div>
@@ -452,6 +582,7 @@
 <tipmanufacturerfindform lang="vm.vari[0]" pagescope="vm"></tipmanufacturerfindform>
 <tipcustomerfindform lang="vm.vari[0]" pagescope="vm"></tipcustomerfindform>
 <tippartfamilyfindform lang="vm.vari[0]" pagescope="vm"></tippartfamilyfindform>
+<tipsourcecreate lang="vm.vari[0]" pagescope="vm"></tipsourcecreate>
 <!-- Initiation Modal -->
 <riinitiationmodal parentscope="vm" okfunction="RIInitiationClickOK"></riinitiationmodal>
 <riskiplotmodal parentscope="vm" lang="vm.vari[0]"></riskiplotmodal>

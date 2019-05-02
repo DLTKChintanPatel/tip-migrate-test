@@ -3,7 +3,7 @@
         <div class="col-md-6">
             <div style="max-width:500px">
                 <div class="col-sm-12">
-                    <label class="wrap-lablel ng-binding" ng-attr-title="{{vm.vari[0].OPERATION_CODE}}" title="Operation Code">Operation Code</label>
+                    <label class="wrap-lablel ng-binding" ng-attr-title="{{vm.vari[0].OPERATION_CODE}}" title="Operation Code">{{vm.vari[0].OPERATION_CODE}}</label>
                     <input type="text" class="form-control ng-pristine ng-valid ng-empty ng-valid-maxlength ng-touched" id="operationCode" style="text-transform:uppercase" ng-model="vm.operationCode" maxlength="15">
                     <span ng-click="vm.openOperationFind()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); margin-top: 20px" class="form-control-feedback">
                         <i class="fa fa-ellipsis-v"></i>
@@ -19,9 +19,13 @@
         </div>
         <div class="pull-right col-md-6">
             <div class="pull-right">
-                <button class="btn btn-md btn-primary ng-binding" ng-click="vm.clear()">Clear</button>
-                <button class="btn btn-md btn-primary ng-binding" ng-click="vm.performQuery()">Ok</button>
+                <button class="btn btn-md btn-primary ng-binding" ng-click="vm.clear()">{{vm.vari[0].CLEAR}}</button>
+                <button class="btn btn-md btn-primary ng-binding" ng-click="vm.performQuery()">{{vm.vari[0].OK}}</button>
             </div>
         </div>
     </div>
 </div>
+
+<tipoperationfindform lang="vm.vari[0]" style="z-index: 1070;" pagescope="vm"></tipoperationfindform>
+
+

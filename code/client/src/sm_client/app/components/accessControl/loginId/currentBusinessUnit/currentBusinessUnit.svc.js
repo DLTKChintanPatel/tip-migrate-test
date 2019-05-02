@@ -1,4 +1,4 @@
-// LINT_TAG 20B62461266DD424D57378D4A393DA47B8BA1C9D70F35DE2BD4296EE942F7450
+// LINT_TAG 987F22792E1BC3238C3C5890EF2FCA705A1A796F4F3AF16AF49A8D2D3B62D1
 'use strict';
 
 class currentBusinessUnitService {
@@ -160,9 +160,7 @@ class currentBusinessUnitService {
                 alignment: 'center',
                 dataField: 'dateRevised',
                 caption: lang.DATE_REVISED,
-                calculateCellValue: function (data) {
-                    return self.dateToFrmtDate(data.dateRevised);
-                }
+                dataType : 'date'
             },
             {            
                 alignment: 'center',

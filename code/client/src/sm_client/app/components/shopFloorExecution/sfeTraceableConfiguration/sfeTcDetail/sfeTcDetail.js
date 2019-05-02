@@ -1,3 +1,4 @@
+// LINT_TAG 47731819AC2AFD06F1DDA165160C6F04E52E30CFAC9E457044D579F47782A8D
 'use strict';
 import angular from 'angular';
 import 'angular-ui-router';
@@ -37,7 +38,8 @@ let tcDetail = angular.module( 'sfeTcDetail', [
                     "serialNum": null,
                     "partNumber":   null,
                     "snSetup":      null,
-                    "snPwadmin":    null
+                    "snPwadmin":    null,
+                    "ulsn": null
                 },
                 "template": '<sfetcdetail></sfetcdetail>'
             } );

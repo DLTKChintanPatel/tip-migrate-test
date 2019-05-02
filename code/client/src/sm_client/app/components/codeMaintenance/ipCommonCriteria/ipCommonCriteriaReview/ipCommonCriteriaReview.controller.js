@@ -1,4 +1,4 @@
-// LINT_TAG ADC42C52511B27B081531FA3A90DF4EC9D2850CB372AF713EAD04AFC184BB337
+// LINT_TAG 8B2037A97C17AA6590F9C87D720DD3B12B69005ED3A491A9FCEED7009F96F4CB
 'use strict';
 import $log from 'hlog';
 import IpCommonCriteriaController from '../ipCommonCriteria.controller';
@@ -38,15 +38,6 @@ class IpCommonCriteriaReviewController extends IpCommonCriteriaController {
 
         $scope.$on( 'LANGUAGE_READY', function () {
             self.vari = self.dataService.returnLanguage();
-        } );
-
-        $( '#reviewApprovalComments' ).on( "DOMSubtreeModified", function () {
-            console.log( "DOMSubtreeModified: reviewApprovalComments" );
-            if ( !self.dataLoading ) {
-                self.critRecord.isReviewTextRevised = 'T';
-                self.critRecord.reviewText = $( "#reviewApprovalComments" ).html();
-                self.dataChanged();
-            }
         } );
 
         $scope.$on( 'CRIT_RECORD_CHANGED_OR_SAVED_OR_CANCELED', function ( event, arg ) {
@@ -92,6 +83,11 @@ class IpCommonCriteriaReviewController extends IpCommonCriteriaController {
                 this.ipcommoncriteriadomain.createNewDisable = true;
             }
         }
+    }
+
+    reviewTextEdited() {
+        this.critRecord.isReviewTextRevised = 'T';
+        this.dataChanged();
     }
 
     dataChanged () {

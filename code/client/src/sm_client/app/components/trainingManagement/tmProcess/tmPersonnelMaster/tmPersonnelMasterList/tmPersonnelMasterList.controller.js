@@ -1,4 +1,4 @@
-// LINT_TAG 216861ADF9905B80CBF2903F2340FBEE5B9877790A9DB8E11D6575B541DB6178
+// LINT_TAG 96D468DECBFD1862588BCEB37BABB0242EDCBF68B334C9993E6F6A8DE3F7488B
 'use strict';
 import $log from 'hlog';
 import TmPersonnelMasterController from '../tmPersonnelMaster.controller'
@@ -16,10 +16,8 @@ class TmPersonnelMasterListController extends TmPersonnelMasterController {
         this.parentScope = $scope.$parent.$parent.vm;
         this.domain = tmpersonnelmasterdomain;
 
-        if($stateParams && $stateParams.accessType && $stateParams.accessType == "E"){
-            this.domain.viewOnly = false;
-        }else{
-            this.domain.viewOnly = true;
+        if($stateParams && $stateParams.accessType){
+            this.domain.accessType = $stateParams.accessType;
         }
 
         if($stateParams && $stateParams.module){
@@ -35,7 +33,7 @@ class TmPersonnelMasterListController extends TmPersonnelMasterController {
             "accessName": '',
             "useDefault": true,
             "loadFunction": this.queryData,
-            "autoLoad": this.autoLoad,
+            "autoLoad": true,
             "ctx": this
         };
 
@@ -89,16 +87,12 @@ class TmPersonnelMasterListController extends TmPersonnelMasterController {
                     self.domain.currentRecordIndex = self.domain.originalGridData.indexOf(self.domain.currentSelectedRecord);
                     self.domain.currentSelectedRecord = self.domain.originalGridData[self.domain.originalGridData.indexOf(self.domain.currentSelectedRecord)];
                 }
-                self.getClassPurpose(self.domain.currentSelectedRecord);
-                self.getInstructorComments(self.domain.currentSelectedRecord);
             }
         };
         gridConfig.onSelectionChanged = ( e ) => {
-            $log.info( 'onSelectionChanged', e );  
+            $log.info( 'onSelectionChanged', e );
             self.domain.currentRecordIndex = self.domain.originalGridData.indexOf(e.selectedRowsData[0]);
-            self.domain.currentSelectedRecord = self.domain.originalGridData[self.domain.originalGridData.indexOf(e.selectedRowsData[0])];
-            self.getClassPurpose(self.domain.currentSelectedRecord);
-            self.getInstructorComments(self.domain.currentSelectedRecord);           
+            self.domain.currentSelectedRecord = self.domain.originalGridData[self.domain.originalGridData.indexOf(e.selectedRowsData[0])];        
         };
         gridConfig.onRowClick = ( e ) => {
             $log.info( 'onRowClick', e );
@@ -142,54 +136,6 @@ class TmPersonnelMasterListController extends TmPersonnelMasterController {
                 this.tmPersonnelMasterListGridData = this.domain.originalGridData;
             }
         } );
-    }
-
-    getClassPurpose (ref) {
-        if ( ref.tcMtsn && ref.tcMtsn > 0 && !ref.classPurpose ) {
-            let params = {};
-            params.moduleType = "TM";
-            params.rStatus = "A";
-            params.mtsn = ref.tcMtsn;
-            params.businessUnit = ref.businessUnit;
-
-            let self = this;
-            self.tmPersonnelMasterListService.getMemoText( params ).then( data => {
-                if ( data.message ) {
-                    if ( self.vari[0][data.message] ) {
-                        self.warningMessage = self.vari[0][data.message];
-                    } else {
-                        self.warningMessage = data.message;
-                    }
-                    angular.element( '#warningMess' ).modal( 'show' );
-                } else {
-                    self.domain.currentSelectedRecord.classPurpose= data.text;
-                }
-            } );
-        }
-    }
-
-    getInstructorComments (ref) {
-        if ( ref.tiMtsn && ref.tiMtsn > 0 && !ref.instructorComments ) {
-            let params = {};
-            params.moduleType = "TM";
-            params.rStatus = "A";
-            params.mtsn = ref.tcMtsn;
-            params.businessUnit = ref.businessUnit;
-
-            let self = this;
-            self.tmPersonnelMasterListService.getMemoText( params ).then( data => {
-                if ( data.message ) {
-                    if ( self.vari[0][data.message] ) {
-                        self.warningMessage = self.vari[0][data.message];
-                    } else {
-                        self.warningMessage = data.message;
-                    }
-                    angular.element( '#warningMess' ).modal( 'show' );
-                } else {
-                    self.domain.currentSelectedRecord.instructorComments= data.text;
-                }
-            } );
-        }
     }
 
     getListGridColumns(lang){
@@ -279,6 +225,7 @@ class TmPersonnelMasterListController extends TmPersonnelMasterController {
             {
                 alignment: 'center',
                 dataField: 'nextAssessmentDate',
+                dataType : 'date',
                 caption: lang.DATE_NEXT_ASSESSMENT
             },
             {

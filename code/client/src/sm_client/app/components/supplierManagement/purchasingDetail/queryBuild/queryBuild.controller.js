@@ -1,4 +1,4 @@
-// LINT_TAG 90C668CDB5ED646BBFDB31D92E9290B0197318D52E178EF853ADE56A192A1414
+// LINT_TAG 6440BEE6BC5919908BA4C173204500A242E6F7A073F08EE6294E7A4941A8C1A4
 'use strict';
 import $log from 'hlog';
 import PurchasingDetailController from '../purchasingDetail.controller';
@@ -11,8 +11,8 @@ import { openPartGroupFindForm } from '../../../common/partGroupFindForm/partGro
 import { openPartCriticalityFindForm } from '../../../common/partCriticalityFindForm/partCriticalityFindForm.controller';
 
 class QueryBuildController extends PurchasingDetailController{
-    constructor(queryBuildService, dataService, suppliermanagementdomain, $state, $stateParams, $q, $scope, $timeout){
-        super(queryBuildService, dataService, suppliermanagementdomain, $state, $stateParams, $q, $scope, $timeout);
+    constructor(queryBuildService, dataService, suppliermanagementdomain, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService){
+        super(queryBuildService, dataService, suppliermanagementdomain, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService);
         this.domain = suppliermanagementdomain;        
         this.dataService = dataService;  
         this.queryBuildService = queryBuildService;   

@@ -1,14 +1,13 @@
-// LINT_TAG CFAFF64CD23ED6A2089FC91790001B11ADB85EB6CE656BE1F406C00AABB1469E
+// LINT_TAG FCB6CFD11ECC1F9D32E64D970D0EE04298A4004292DEB3C6E8068420AC363C91
 'use strict';
 import $log from 'hlog';
-import ComponentController from '../../components.controller';
-import GridController from '../../grid/grid.controller';
-import { getGridInstance, getToolBarConfig, initGridStateStoring, activatePivotGrid, updatePivotGridConfig } from '../../grid/grid.controller';
-
-import { openPartNumberFindForm } from '../../common/partNumberFindForm/partNumberFindForm.controller';
 import { openCustomerFindForm } from '../../common/customerFindForm/customerFindForm.controller';
-import { openSupplierFindForm } from '../../common/supplierFindForm/supplierFindForm.controller';
+import { openPartNumberFindForm } from '../../common/partNumberFindForm/partNumberFindForm.controller';
 import { openSkillLevelFindForm } from '../../common/skillLevelFindForm/skillLevelFindForm.controller';
+import { openSupplierFindForm } from '../../common/supplierFindForm/supplierFindForm.controller';
+import ComponentController from '../../components.controller';
+import GridController, { activatePivotGrid, getGridInstance, getToolBarConfig, initGridStateStoring } from '../../grid/grid.controller';
+
 
 class RiSpecificCriteriaController extends ComponentController {
     constructor ( name, dataService, rispecificcriteriadomain, $state, $stateParams, $q, $scope, $timeout ) {
@@ -240,6 +239,7 @@ class RiSpecificCriteriaController extends ComponentController {
         this.domain.headerData.customerNumber = critRecord ? critRecord.customerNumber : "";
         this.domain.headerData.critStatus = critRecord ? critRecord.critStatus : "";
         this.domain.headerData.partRevision = critRecord ? critRecord.partRevision : "";
+        this.domain.headerData.supplier = critRecord ? critRecord.supplier : "";
     }
 
     mergeHeaderInfoToDataToBeSaved ( objToBeMerged, objToBeMergedWith ) {
@@ -302,10 +302,10 @@ class RiSpecificCriteriaController extends ComponentController {
             $log.info( "saveDataToDb result: ", data );
             if ( data.data.message ) {
                 if ( data.data.message == "RI_CRIT_EXIST" ) {
-                    this.warningMessage = this.vari[0][data.data.message];
+                    this.warningMessage = this.vari[0][data.data.message] ? this.vari[0][data.data.message] : data.data.message;
                     angular.element( "#specCriteriaParentWarningModal" ).modal( "show" );
                 } else if ( data.data.message == "RI_CRIT_NOT_FOUND" ) {
-                    this.warningMessage = this.vari[0][data.data.message];
+                    this.warningMessage = this.vari[0][data.data.message] ? this.vari[0][data.data.message] : data.data.message;
                     angular.element( "#specCriteriaParentWarningModal" ).modal( "show" );
                 } else {
                     this.saveFunc = this.saveDataToDb;
@@ -427,7 +427,7 @@ class RiSpecificCriteriaController extends ComponentController {
                     ekey = errors[key][1];
                     str = self.vari[0][ekey];
                     dkey = self.lookupObj[key];
-                    errorMsg += ( str.replace( "%1%", self.vari[0][dkey] ) + '\n' );
+                    errorMsg += ( str.replace( "%1%", self.vari[0][dkey] ? self.vari[0][dkey] : dkey ) + '\n' );
                     if ( self.domain.focusId == "" ) {
                         self.domain.focusId = key;
                     }
@@ -867,6 +867,7 @@ class RiSpecificCriteriaController extends ComponentController {
             {
                 alignment: 'center',
                 dataField: 'critDate',
+                dataType : 'date',
                 caption: lang.DATE_REVISED,
                 visible: false,
             },

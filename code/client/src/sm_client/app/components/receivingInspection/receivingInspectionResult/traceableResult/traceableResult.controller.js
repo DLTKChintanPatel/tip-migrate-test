@@ -1,4 +1,4 @@
-// LINT_TAG BF2A85770364E40A6FA7FC4B8176628F9E7B1AF49DE3553C7006F33987BC6F46
+// LINT_TAG 56C84CDF96B8D99DB03B06E96ECC2F1E4F4410BF3B0E6020759CFF2AD83403A3
 'use strict';
 import $log from 'hlog';
 import RIResultController from '../RIResult.controller';
@@ -10,6 +10,8 @@ import {
     activatePivotGrid,
     updatePivotGridConfig
 } from '../../../grid/grid.controller';
+import { openRITraceabilityModal } from '../../receivingInspectionModals/RITraceability/RITraceability.controller';
+import { openRiAuditTrailModal } from '../../receivingInspectionModals/RiAuditTrail/RiAuditTrail.controller';
 
 class TraceableResultController extends RIResultController {
     constructor(traceableResultService, dataService, $state, receivingInspectionDomain, $stateParams, $q, $scope, $location, $timeout, receivingInspectionService, messageDialogBoxService) {
@@ -58,7 +60,14 @@ class TraceableResultController extends RIResultController {
             store: self.domain.RITraceableResultData,
             paginate: false
         });
-        self.setQtyColumn(self, 1);
+        // self.setQtyColumn(self, 1);
+        self.Timeout(() => {
+            getGridInstance(this.RITraceableResultGridContainer).refresh();
+            getGridInstance(this.RITraceableResultGridContainer).repaint();
+        }, 0);
+    }
+
+    clearQuantities() {
     }
 
     setQtyColumn(self, loop) {
@@ -75,7 +84,7 @@ class TraceableResultController extends RIResultController {
                     dataGrid.columnOption("qtySn", "visible", "true");
                     $log.info("qtySn visible to true");
                 }
-                dataGrid.repaint();
+                this.Timeout(() => { dataGrid.repaint(); }, 0);
             }
         }
     }
@@ -373,6 +382,16 @@ class TraceableResultController extends RIResultController {
         this.domain.setFlagChange(true);
     }
 
+    getMrbSerials () {
+        let serials = [];
+        for(let serial of this.domain.RITraceableResultData) {
+            if(serial.action == 'N' && !serial.riNcsn) {
+                serials.push(serial);
+            }
+        }
+        return serials;
+    }
+
     decrementQtyBasedOnAction(action, qty) {
         switch(action) {
             case 'A':
@@ -520,6 +539,37 @@ class TraceableResultController extends RIResultController {
         this.inspectionComplete();
     }
 
+    openRITraceabilityModal() {
+        openRITraceabilityModal();
+    }
+
+    updateTransactList(data) {
+        this.transactList = angular.copy(data);
+        this.saveRITransactList(false).then(res => {
+            this.domain.modifiedRiIdentRec.transactList = res.transactList;
+            this.domain.modifiedRiIdentRec.riRecord.isLotControlled = (data.length) ? 'T' : 'F';
+            angular.element('#riTraceabilityModal').modal('hide');
+            this.valueChanged();
+            this.loadGridData();
+        }).catch(err => {
+            if (err == this.enums.MESSAGE_DIALOG_BOX.NO) {
+                angular.element('#riTraceabilityModal').modal('hide');
+            } else if (err == this.enums.MESSAGE_DIALOG_BOX.OK) {
+                angular.element('#riTraceabilityModal').modal('hide');
+            }
+        });
+    }
+
+    viewAuditTrail() {
+        if(this.domain.modifiedRiIdentRec.riRecord) {
+            let params = {
+                risn: this.domain.modifiedRiIdentRec.riRecord.risn,
+                receiverNum: this.domain.modifiedRiIdentRec.riRecord.receiverNum,
+                businessUnit: this.domain.modifiedRiIdentRec.riRecord.businessUnit
+            };
+            openRiAuditTrailModal(params);
+        }
+    }
 }
 
 export default TraceableResultController;

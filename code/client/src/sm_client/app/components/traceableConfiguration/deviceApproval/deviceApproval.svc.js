@@ -1,3 +1,4 @@
+// LINT_TAG F6B0A94F401EF4EF84A24F4B758AC91E5F6CAA4CE1F575DD0A71AEA24CC13A33
 'use strict';
 import $log from 'hlog';
 
@@ -33,6 +34,7 @@ class deviceApprovalService {
             {
                 "alignment": 'center',
                 "dataField": 'dateModified',
+                "dataType" : 'date',
                 "caption":   lang.DATE_MODIFIED
             },
             {

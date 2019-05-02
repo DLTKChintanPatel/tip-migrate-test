@@ -179,19 +179,32 @@ class SfeTestInspectListController extends SfeTestInspectController {
         this.createTestInspect();
     }
 
+    checkMatchStep() {
+        // Are we already clocked into this?
+        return (this.domain.clockState.workOrder == this.domain.selectedWorkOrderData.workOrder
+            && this.domain.clockState.operationCode == this.domain.currentOperationInfo.woOperationStepRecord.operationCode
+            && this.domain.clockState.stepOrder == this.domain.currentOperationInfo.woOperationStepRecord.stepOrder
+            && this.domain.clockState.stepOrderSub == this.domain.currentOperationInfo.woOperationStepRecord.stepOrderSub);
+    }
+
     performClockOn () {
-        if ( this.domain.clockState && this.domain.clockState.transactType == "I" ) {
+        if ( this.domain.clockState && this.domain.clockState.transactType == "I" && !this.checkMatchStep() ) {
+            //Already clokcked on to other operation
             let warningMessage = this.vari[0].CLOCK_OFF_WARNING_MSG;
             this.warningMessage = warningMessage.replace( "%1%", this.domain.clockState.operationCode );
             angular.element( "#tiAlreadyClockedOnModal" ).modal( "show" );
+        } else if ( this.domain.clockState && this.domain.clockState.transactType == "I" && this.checkMatchStep() ) {
+            //Already clokcked on to current operation
+            this.createTestInspect();
         } else {
+            //Not clokcked on to any operation
             this.checkClockOn();
         }
     }
 
     tiAlreadyClockedOnYes () {
         angular.element( "#tiAlreadyClockedOnModal" ).modal( "hide" );
-        this.clockOnOrClockOff( false );
+        this.clockOnOrClockOff( false, true );
     }
 
     tiAlreadyClockedOnNo () {
@@ -235,29 +248,35 @@ class SfeTestInspectListController extends SfeTestInspectController {
 
     }
 
-    clockOnOrClockOff ( clockOn ) {
-        if ( this.domain.woInfo && this.domain.woInfo.workOrder && this.domain.step && this.domain.step.operationCode ) {
+    clockOnOrClockOff ( clockOn, clockOffPreviousBeforeClockOnCurrent ) {
+        let workOrder = clockOn? this.domain.woInfo.workOrder : this.domain.clockState.workOrder;
+        let stepOrder = clockOn? (this.domain.step? this.domain.step.stepOrder : 0) : this.domain.clockState.stepOrder;
+        let stepOrderSub = clockOn? (this.domain.step? this.domain.step.stepOrderSub : 0) : this.domain.clockState.stepOrderSub;
+        let workCenter = clockOn? (this.domain.step? this.domain.step.workCenter : 0) : this.domain.clockState.workCenter;
+        let deptNum = clockOn? (this.domain.step? this.domain.step.deptCode : null) : this.domain.clockState.deptNum;
+        let operationCode = clockOn? (this.domain.step? this.domain.step.operationCode : null) : this.domain.clockState.operationCode;
+        if ( this.domain.woInfo && workOrder && this.domain.step && operationCode ) {
             let sfeClock = {
                 "clockSn":        0,
                 "loginid":        this.userData.loginId,
-                "workOrder":      this.domain.woInfo.workOrder,
-                "operationCode":  this.domain.step.operationCode,
+                "workOrder":      workOrder,
+                "operationCode":  operationCode,
                 "transactType":   clockOn == true ? "I" : "O",
-                "stepOrder":      this.domain.step.stepOrder ? this.domain.step.stepOrder : 0,
-                "stepOrderSub":   this.domain.step.stepOrderSub ? this.domain.step.stepOrderSub : 0,
-                "workCenter":     this.domain.step.workCenter,
+                "stepOrder":      stepOrder,
+                "stepOrderSub":   stepOrderSub,
+                "workCenter":     workCenter,
                 "clockInOutTime": null,
                 "businessUnit":   this.userData.businessUnit,
                 "laborType":      this.laborType,
                 "rejectDocument": this.ncNumber,
-                "deptNum":        this.domain.step.deptCode
+                "deptNum":        deptNum
             };
             let gWorkOrderStep = {
-                "workOrder":       this.domain.woInfo.workOrder,
-                "operationStatus": this.domain.step.operationStatus,
+                "workOrder":       workOrder,
+                "operationStatus": operationCode,
                 "whoModifiedStep": this.userData.loginId,
-                "stepOrder":       this.domain.step.stepOrder ? this.domain.step.stepOrder : 0,
-                "stepOrderSub":    this.domain.step.stepOrderSub ? this.domain.step.stepOrderSub : 0,
+                "stepOrder":       stepOrder,
+                "stepOrderSub":    stepOrderSub,
                 "businessUnit":    this.userData.businessUnit,
                 "routeRev":        this.domain.step.routeRev ? this.domain.step.routeRev : 0,
                 "mfgQty":          null,
@@ -286,7 +305,11 @@ class SfeTestInspectListController extends SfeTestInspectController {
                     }
                     angular.element( "#tiClockOnModal" ).modal( "hide" );
                     this.getClockState();
-                    this.createTestInspect();
+                    if(clockOffPreviousBeforeClockOnCurrent) {
+                        this.clockOnOrClockOff(true);
+                    } else {
+                        this.createTestInspect();
+                    }
                     // this.scope.$broadcast('LOAD_OPERATIONS');
                 }
             } );

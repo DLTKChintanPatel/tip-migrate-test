@@ -1,4 +1,4 @@
-// LINT_TAG 6BF22B0A6D583A9AE4395D3E03DD7A3B6794E6A0D495C1A33DFD7FE3C649EC84
+// LINT_TAG 3ECB8965AE504CD16A343A6E2CAEF347A2BC3692C1235740044DA1C8C4D8FC43
 'use strict';
 import $log from 'hlog';
 import CorrectiveActionController from '../correctiveAction.controller';
@@ -161,7 +161,7 @@ class CaFollowUpController extends CorrectiveActionController {
         };
 
         //Disable drag and drop when accessType is 'N' or 'V'
-        if ( this.userData.isWebAdmin == false ) {
+        if ( !this.userData.isWebAdmin  || !this.isFromCaUIConfig ) {
             this.sortableOptionsAdminDrawer = {
                 "disabled": true
             };
@@ -645,6 +645,7 @@ class CaFollowUpController extends CorrectiveActionController {
     updateViews () {
         $log.info( 'updateViews' );
         this.caRecordOrig = jQuery.extend( true, {}, this.caRecord );
+        this.loadCustomElementsData();
         this.followupAttachSettings.attachmentGrp = this.caRecord.attachGrpFlw;
         this.effectivenessAttachSettings.attachmentGrp = this.caRecord.effectAttachmentGrp;
         this.formatDatesUX( this.caRecord );
@@ -723,6 +724,7 @@ class CaFollowUpController extends CorrectiveActionController {
 
     saveData ( cleanup ) {
         if ( this.validateRequiredFields() ) {
+            this.saveCustomElementsData();
             let coRecordParams = {};
             coRecordParams.correct = angular.copy( this.caRecord );
             this.formatDatesDB ( coRecordParams.correct );
@@ -789,8 +791,8 @@ class CaFollowUpController extends CorrectiveActionController {
     applyMenuItemAccess () {
         this.domain.userHasEditAccess = false;
         if ( this.isFromCaUIConfig == false ) {
-            if ( super.getUserCanViewPage( this, this.userData.menuAccessMap.PStsFollowup336, this.userData.menuAccessMap.CAtsFollowup336 ) ) {
-                if ( super.getUserHasEditAccess( this, this.userData.menuAccessMap.PStsFollowup336, this.userData.menuAccessMap.CAtsFollowup336 ) ) {
+            if ( super.getUserCanViewPage( this, this.userData.menuAccessMap.CAtsFollowup336 ) ) {
+                if ( super.getUserHasEditAccess( this, this.userData.menuAccessMap.CAtsFollowup336 ) ) {
                     this.setIsStatusViewOnly( false );
                     this.domain.userHasEditAccess = true;
                 } else {
@@ -871,8 +873,8 @@ class CaFollowUpController extends CorrectiveActionController {
                 } else if (this.caRecord) {
                     // rjw: following NC pattern as we will be layering in other things like edit without reversing soon
                     let userCanEdit = (this.domain.userHasEditAccess && this.caRecord && this.caRecord.caStatus && !this.caData.recordAlreadyLocked);
-                    let canEditWithoutReverse = (this.caRecord.caStatus != 'CLS' && this.domain.getCaPwadmin().alwEditWoRev) ||
-                                                (this.caRecord.caStatus == 'CLS' && this.domain.getCaPwadmin().alwEditWoRevCls);
+                    let canEditWithoutReverse = (this.caRecord.caStatus != 'CLS' && this.domain.getCaPwadmin().alwEditWoRev == 'T') ||
+                                                (this.caRecord.caStatus == 'CLS' && this.domain.getCaPwadmin().alwEditWoRevCls == 'T');
                     this.canEditThisStatus = userCanEdit && (this.caRecord.caStatus == "WFL" || canEditWithoutReverse);
                     if (!userCanEdit || (this.userData.restrictSupplier && !this.isSameLoginIdOrValidApprGrpMember(this.userData.loginId, this.caRecord.caWhoResp, this.enums.MODULE_NAME.CA))) {
                         this.setScreenViewOnly();

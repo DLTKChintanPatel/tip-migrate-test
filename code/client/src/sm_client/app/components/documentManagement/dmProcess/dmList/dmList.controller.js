@@ -1,4 +1,4 @@
-// LINT_TAG 5BD1CC89685A4AF2B214AA03B038050D71B5875511BDE4935354B536E35196CC
+// LINT_TAG E7F1DE71D057B4D9E9B1D216DA28442E18827B2581C36F487035EC57E0EF83B9
 'use strict';
 import $log from 'hlog';
 import dmProcessController from '../dmProcess.controller';
@@ -45,6 +45,20 @@ class dmListController extends dmProcessController {
 
         $scope.$on('SELECTED_ROW_CHANGED', function () {
             self.changeSelectedRow();
+        });
+
+        $scope.$on('tip:logout', () => {
+            $log.info("dmList tip:logout");
+            self.removeOrAddListeners(false);
+            var doLogout = self.cleanup("tip:logout");
+            if (angular.isUndefined(doLogout)) {
+                doLogout = true;
+            }
+            if (doLogout) {
+                self.logout(true);
+            } else {
+                self.springlogout();
+            }
         });
 
 
@@ -98,8 +112,8 @@ class dmListController extends dmProcessController {
                     self.dmRowData = e.component.getSelectedRowsData(0)[0];
                     self.domain.setSelectedListRow(self.dmRowData);
                     self.domain.currentDmRecordIndex = 0;
-                    //self.listGridSelect(self.dmRowData);
-                    self.scope.$emit("DM_Record_Selected", self.dmRowData, false);
+                    self.listGridSelect(self.dmRowData, false);
+                    //self.scope.$emit("DM_Record_Selected", self.dmRowData, false);
                     self.domain.obsoleteDis = (self.dmRowData.dmStatus == 'OBS' ? true : false || self.dmRowData.dmStatus == 'VD' ? true : false);
                     // if (self.chPwAdmin.allowViewWdPriorToWcl == 'F' && self.isLowerThanWCL(self.chRowData)) {
                     //     $('#chDisposition').hide();
@@ -108,8 +122,8 @@ class dmListController extends dmProcessController {
                     // }
                 } else if (lastSelectedRow) {
                     self.changeSelectedRow();
-                    //self.listGridSelect(lastSelectedRow);
-                    self.scope.$emit("DM_Record_Selected", lastSelectedRow, false);
+                    self.listGridSelect(lastSelectedRow, false);
+                    //self.scope.$emit("DM_Record_Selected", lastSelectedRow, false);
                 }
 
                 // self.mapSource.filter(filter ? filter : null);
@@ -158,12 +172,12 @@ class dmListController extends dmProcessController {
                 this.lastRowCLickedId = e.rowIndex;
                 // console.log('double');
                 self.listGridSelect(e.key, true);
-                self.scope.$emit("DM_Record_Selected", e.data, true);
+                //self.scope.$emit("DM_Record_Selected", e.data, true);
             } else {
                 this.clickTimer = setTimeout(function () {
                     // console.log('single');
                     self.listGridSelect(e.key, false);
-                    self.scope.$emit("DM_Record_Selected", e.data, false);
+                    //self.scope.$emit("DM_Record_Selected", e.data, false);
                 }, 350);
             }
             self.domain.obsoleteDis = (e.data.dmStatus == 'OBS' ? true : false || e.data.dmStatus == 'VD' ? true : false);
@@ -264,6 +278,63 @@ class dmListController extends dmProcessController {
                 dataGrid.pageIndex(pageIndex);
             }
         }
+    }
+
+    cleanup(eventType, event) {
+        $log.info("cleanup eventType =" + eventType);
+        var doLogout = true;
+        switch(eventType) {
+            case "messageHandler":
+                super.cleanup();
+                doLogout = false;
+                break;
+            case "stateChange":
+                if(event){
+                    //Need to show warning when user wants to navigate to different screen without creating a DM - unless no dmsn then bypass because its either creating or just naving tabs
+                    if(!this.domain.isFromUIConfiguration && !this.domain.saveDataDisable && this.domain.dmData.dmRecord && this.domain.dmData.dmRecord.dmsn){
+                        this.goingToStateWithoutSaving = super.getGoingToState();
+                        event.preventDefault();
+                        doLogout = false;
+                        let warningMessage = this.vari[0].WARN_ON_NAVIGATION;
+                        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
+                            .then(response => {
+                                if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                                    if(this.goingToStateWithoutSaving){
+                                        this.domain.saveDataDisable = true;
+                                        this.domain.resetDmData();
+                                        this.$state.go(this.goingToStateWithoutSaving, {});
+                                    }
+                                }
+                            });
+                        break;
+                    }
+                }
+                super.cleanup();
+                $log.info("goingtostate=", super.getGoingToState());
+                if (!super.getGoingToState().includes("dmprocess")) {
+                    this.unlockDocument();
+                }
+                doLogout = false;
+                break;
+            case "unloadHandler":
+            case "tip:logout":
+                super.cleanup();
+                this.unlockDocument(true);
+                doLogout = false;
+                break;
+
+        }
+        return doLogout;
+    }
+
+    unlockDocument(cleanup) {
+        let params = {
+            "businessUnit": this.userData.businessUnit,
+            "loginId": this.userData.loginId,
+            "dmsn": this.domain.dmData.dmRecord.dmsn
+        };
+        $log.info('params: ' + params);
+        this.dataService.unlockDocument(params, cleanup);
     }
    
 }

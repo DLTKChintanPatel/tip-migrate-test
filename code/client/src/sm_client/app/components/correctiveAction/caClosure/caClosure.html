@@ -2,19 +2,19 @@
     <div id="CAClosureParentId" class="white-bk">
         <div class="row">
             <div class="col-sm-4">
-                <button class="btn btn-default" ng-click="vm.clickFirst()">
+                <button class="btn btn-default" ng-click="vm.clickFirst()" ng-attr-title="{{vm.vari[0].FIRST_LETTER}}">
                     <span class="glyphicon glyphicon-step-backward "></span>
                 </button>
-                <button class="btn btn-default" ng-click="vm.clickPrevious()">
+                <button class="btn btn-default" ng-click="vm.clickPrevious()" ng-attr-title="{{vm.vari[0].PREVIOUS_LETTER}}">
                     <span class="glyphicon glyphicon-backward "></span>
                 </button>
-                <button class="btn btn-default" ng-click="vm.clickNext()">
+                <button class="btn btn-default" ng-click="vm.clickNext()" ng-attr-title="{{vm.vari[0].NEXT_LETTER}}">
                     <span class="glyphicon glyphicon-forward "></span>
                 </button>
-                <button class="btn btn-default" ng-click="vm.clickLast()">
+                <button class="btn btn-default" ng-click="vm.clickLast()" ng-attr-title="{{vm.vari[0].LAST_LETTER}}">
                     <span class="glyphicon glyphicon-step-forward "></span>
                 </button>
-                <button class="btn btn-default" ng-click="vm.clickCancel()" ng-disabled="vm.isCaViewOnly">
+                <button class="btn btn-default" ng-click="vm.clickCancel()" ng-disabled="vm.isCaViewOnly" ng-attr-title="{{vm.vari[0].CANCEL}}">
                     <span class="glyphicon glyphicon-remove"></span>
                 </button>
             </div>
@@ -41,11 +41,11 @@
             </div>
             <div style="clear: both;"></div>
         </div>
-        <div class="fixed-footer-button" ng-show="vm.isFromCaUIConfig">
+        <!-- <div class="fixed-footer-button" ng-show="vm.isFromCaUIConfig">
             <div class="div-display-inline">
                 <button class="btn btn-primary btn-md" type="button" name="button" ng-click="vm.saveConfiguration()" >{{vm.vari[0].SAVE_CONFIGURATION}}</button>
             </div>
-        </div>
+        </div> -->
         <div ng-include="'./app/common/html/global/validationTypeInfo.html'" ng-show="vm.isFromCaUIConfig"></div>
         <div class="fixed-footer-button" ng-show="vm.isFromCaUIConfig && vm.userData.isWebAdmin && vm.caTypeDomain && !vm.caTypeDomain.isScreenReadOnly">
             <div class="div-display-inline">

@@ -73,9 +73,9 @@
                 </div>
             </div>
             <div class="row">
-                <div class="col-md-6 col-sm-12">
+                <div class="col-md-6 col-sm-12 has-feedback">
                     <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].PART_NUMBER}}">{{vm.vari[0].PART_NUMBER}}</label>
-                    <input type="text"  class="form-control" ng-model="vm.record.partNumber" ng-disabled ="vm.isSfeReadOnly || vm.isTraceElemTransactionsViewOnly()" ng-change="vm.dataModified()">
+                    <input type="text"  class="form-control" ng-model="vm.record.partNumber" ng-disabled ="vm.isSfeReadOnly || vm.isTraceElemTransactionsViewOnly()" ng-change="vm.dataModified()"><span ng-click="(!vm.isSfeReadOnly && !vm.isTraceElemTransactionsViewOnly()) &&  vm.openPartNumberFindFormModal('PN')" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                 </div>
                 <div class="col-md-4 col-sm-12">
                     <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].INSPECTION_PART_REV}}">{{vm.vari[0].INSPECTION_PART_REV}}</label>
@@ -83,13 +83,13 @@
                 </div>
             </div>
             <div class="row">
-                <div class="col-md-6 col-sm-12">
+                <div class="col-md-6 col-sm-12 has-feedback">
                     <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].WORK_ORDER}}">{{vm.vari[0].WORK_ORDER}}</label>
-                    <input type="text"  class="form-control" ng-model="vm.record.workOrder" ng-disabled ="vm.isSfeReadOnly || vm.isTraceElemTransactionsViewOnly()" ng-change="vm.dataModified()">
+                    <input type="text"  class="form-control" ng-model="vm.record.workOrder" ng-disabled ="vm.isSfeReadOnly || vm.isTraceElemTransactionsViewOnly()" ng-change="vm.dataModified()"><span ng-click=" (!vm.isSfeReadOnly && !vm.isTraceElemTransactionsViewOnly()) &&  vm.openWorkOrderFindFormModal('WO')" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                 </div>
-                <div class="col-md-4 col-sm-12">
+                <div class="col-md-4 col-sm-12 has-feedback">
                     <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].OPERATION_CODE}}">{{vm.vari[0].OPERATION_CODE}}</label>
-                    <input type="text"  class="form-control" ng-model="vm.record.operation" ng-disabled ="vm.isSfeReadOnly || vm.isTraceElemTransactionsViewOnly()" ng-change="vm.dataModified()">
+                    <input type="text"  class="form-control" ng-model="vm.record.operation" ng-disabled ="vm.isSfeReadOnly || vm.isTraceElemTransactionsViewOnly()" ng-change="vm.dataModified()"><span ng-click=" (!vm.isSfeReadOnly && !vm.isTraceElemTransactionsViewOnly()) && vm.openOperationFindFormModal('OC')" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                 </div>
                 <div class="col-md-2 col-sm-12">
                     <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].OPERATION_CODE_REVISION }}">{{vm.vari[0].OPERATION_CODE_REVISION
@@ -98,9 +98,9 @@
                 </div>
             </div>
             <div class="row">
-                <div class="col-md-6 col-sm-12">
+                <div class="col-md-6 col-sm-12 has-feedback">
                     <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].PREV_WO}}">{{vm.vari[0].PREV_WO}}</label>
-                    <input type="text"  class="form-control" ng-model="vm.record.prevWorkOrder" ng-disabled ="vm.isSfeReadOnly || vm.isTraceElemTransactionsViewOnly()" ng-change="vm.dataModified()">
+                    <input type="text"  class="form-control" ng-model="vm.record.prevWorkOrder" ng-disabled ="vm.isSfeReadOnly || vm.isTraceElemTransactionsViewOnly()" ng-change="vm.dataModified()"><span ng-click=" (!vm.isSfeReadOnly && !vm.isTraceElemTransactionsViewOnly()) &&  vm.openWorkOrderFindFormModal('PWO')" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                 </div>
                 <div class="col-md-4 col-sm-12">
                     <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DATE_OF_OPERATION}}">{{vm.vari[0].DATE_OF_OPERATION}}</label>
@@ -112,15 +112,15 @@
                     <fieldset class="scheduler-border">
                         <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].ITEM_TYPE}}">{{vm.vari[0].ITEM_TYPE}}</legend>
                         <div class="col-md-4 col-md-12">
-                            <input type="radio" ng-model="vm.record.itemType" ng-disabled ="vm.isSfeReadOnly || vm.isTraceElemTransactionsViewOnly()" value="O" />
+                            <input type="radio" ng-model="vm.record.itemType" ng-disabled ="vm.isSfeReadOnly || vm.isTraceElemTransactionsViewOnly()" value="E" />
                             <label>{{vm.vari[0].ENGINEERING}}</label>
                         </div>
                         <div class="col-md-4 col-md-12">
-                            <input type="radio" ng-model="vm.record.itemType" ng-disabled ="vm.isSfeReadOnly || vm.isTraceElemTransactionsViewOnly()" value="C" />
+                            <input type="radio" ng-model="vm.record.itemType" ng-disabled ="vm.isSfeReadOnly || vm.isTraceElemTransactionsViewOnly()" value="M" />
                             <label>{{vm.vari[0].MANUFACTURING}}</label>
                         </div>
                         <div class="col-md-4 col-md-12">
-                            <input type="radio" ng-model="vm.record.itemType" ng-disabled ="vm.isSfeReadOnly || vm.isTraceElemTransactionsViewOnly()" value="A" />
+                            <input type="radio" ng-model="vm.record.itemType" ng-disabled ="vm.isSfeReadOnly || vm.isTraceElemTransactionsViewOnly()" value="P" />
                             <label>{{vm.vari[0].PHANTOM}}</label>
                         </div>
                     </fieldset>
@@ -136,9 +136,9 @@
                 </div>
             </div>
             <div class="row">
-                <div class="col-md-6 col-sm-12">
+                <div class="col-md-6 col-sm-12 has-feedback">
                     <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].WORK_CENTER}}">{{vm.vari[0].WORK_CENTER}}</label>
-                    <input type="text"  class="form-control" ng-model="vm.record.workCenter" ng-disabled ="vm.isSfeReadOnly || vm.isTraceElemTransactionsViewOnly()" ng-change="vm.dataModified()">
+                    <input type="text"  class="form-control" ng-model="vm.record.workCenter" ng-disabled ="vm.isSfeReadOnly || vm.isTraceElemTransactionsViewOnly()" ng-change="vm.dataModified()"><span ng-click="(!vm.isSfeReadOnly && !vm.isTraceElemTransactionsViewOnly()) &&  vm.openWorkCenterFindFormModal()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                 </div>
                 <div class="col-md-6 col-sm-12">
                     <fieldset class="scheduler-border">
@@ -162,9 +162,9 @@
                 </div>
             </div>
             <div class="row">
-                <div class="col-md-6 col-sm-12">
+                <div class="col-md-6 col-sm-12 has-feedback">
                     <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].FACTORY_CODE}}">{{vm.vari[0].FACTORY_CODE}}</label>
-                    <input type="text"  class="form-control" ng-model="vm.record.factoryCode" ng-disabled ="vm.isSfeReadOnly || vm.isTraceElemTransactionsViewOnly()" ng-change="vm.dataModified()">
+                    <input type="text"  class="form-control" ng-model="vm.record.factoryCode" ng-disabled ="vm.isSfeReadOnly || vm.isTraceElemTransactionsViewOnly()" ng-change="vm.dataModified()"><span ng-click=" (!vm.isSfeReadOnly && !vm.isTraceElemTransactionsViewOnly()) &&  vm.openFactoryFindFormModal()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                 </div>
                 <div class="col-md-6 col-sm-12">
                     <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].NEXT_OPERATION}}">{{vm.vari[0].NEXT_OPERATION}}</label>
@@ -172,9 +172,9 @@
                 </div>
             </div>
             <div class="row">
-                <div class="col-md-4 col-sm-12">
+                <div class="col-md-4 col-sm-12 has-feedback">
                     <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].LOCATION_CODE}}">{{vm.vari[0].LOCATION_CODE}}</label>
-                    <input type="text"  class="form-control" ng-model="vm.record.locateCode" ng-disabled ="vm.isSfeReadOnly || vm.isTraceElemTransactionsViewOnly()" ng-change="vm.dataModified()">
+                    <input type="text"  class="form-control" ng-model="vm.record.locateCode" ng-disabled ="vm.isSfeReadOnly || vm.isTraceElemTransactionsViewOnly()" ng-change="vm.dataModified()"><span ng-click=" (!vm.isSfeReadOnly && !vm.isTraceElemTransactionsViewOnly()) &&  vm.openLocationFindFormModal()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                 </div>
                 <div class="col-md-4 col-sm-12">
                     <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].NEXT_OPERATION_STEP_ORDER}}">{{vm.vari[0].NEXT_OPERATION_STEP_ORDER}}</label>
@@ -222,7 +222,7 @@
                     <div class="row">
                         <div class="col-sm-12">
                             <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].ACCEPTED}}">{{vm.vari[0].ACCEPTED}}</label>
-                            <div id="acceptedReqChkBox" dx-check-box="{value: undefined, onValueChanged: checkBoxToggled}" ng-disabled ="vm.isSfeReadOnly || vm.isTraceElemTransactionsViewOnly()"
+                            <div id="acceptedReqChkBox" dx-check-box="{value: undefined, onValueChanged: checkBoxToggled, disabled: vm.isSfeReadOnly || vm.isTraceElemTransactionsViewOnly()}"
                                 ng-model="vm.record.accepted" ng-change="vm.dataModified()"></div>
                         </div>
                     </div>
@@ -244,15 +244,15 @@
                     <div class="row">
                         <div class="col-md-12 col-sm-12">
                             <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].RETEST_INSPECTION}}">{{vm.vari[0].RETEST_INSPECTION}}</label>
-                            <div id="retestInspectionReqChkBox" dx-check-box="{value: undefined, onValueChanged: checkBoxToggled}" ng-disabled ="vm.isSfeReadOnly || vm.isTraceElemTransactionsViewOnly()"
+                            <div id="retestInspectionReqChkBox" dx-check-box="{value: undefined, onValueChanged: checkBoxToggled, disabled: vm.isSfeReadOnly || vm.isTraceElemTransactionsViewOnly()}"
                                 ng-model="vm.record.retestInsp"></div>
                         </div>
                     </div>
                     <div class="row">
-                        <div class="col-md-12 col-sm-12">
+                        <div class="col-md-12 col-sm-12 has-feedback">
                             <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DEFECT_CODE}}">{{vm.vari[0].DEFECT_CODE}}</label>
                             <input type="text"  class="form-control" ng-model="vm.record.defectnum" ng-disabled ="vm.isSfeReadOnly || vm.isTraceElemTransactionsViewOnly()"
-                                ng-change="vm.dataModified()">
+                                ng-change="vm.dataModified()"><span ng-click="vm.openDefectCodeFindFormModal()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                         </div>
                     </div>
                     <div class="row">
@@ -267,17 +267,17 @@
                         <fieldset class="scheduler-border">
                             <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].COMPONENT_DETAILS}}">{{vm.vari[0].COMPONENT_DETAILS}}</legend>
                             <div class="row">
-                                <div class="col-md-12 col-sm-12">
+                                <div class="col-md-12 col-sm-12 has-feedback">
                                     <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].PART_NUMBER}}">{{vm.vari[0].PART_NUMBER}}</label>
                                     <input type="text"  class="form-control" ng-model="vm.record.component" ng-disabled ="vm.isSfeReadOnly || vm.isTraceElemTransactionsViewOnly()"
-                                        ng-change="vm.dataModified()">
+                                        ng-change="vm.dataModified()"><span ng-click="(!vm.isSfeReadOnly && !vm.isTraceElemTransactionsViewOnly()) && vm.openPartNumberFindFormModal('COMP')" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                                 </div>
                             </div>
                             <div class="row">
-                                <div class="col-md-12 col-sm-12">
+                                <div class="col-md-12 col-sm-12 has-feedback">
                                     <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].SUPPLIER}}">{{vm.vari[0].SUPPLIER}}</label>
                                     <input type="text"  class="form-control" ng-model="vm.record.compvend" ng-disabled ="vm.isSfeReadOnly || vm.isTraceElemTransactionsViewOnly()"
-                                        ng-change="vm.dataModified()">
+                                        ng-change="vm.dataModified()"><span ng-click="(!vm.isSfeReadOnly && !vm.isTraceElemTransactionsViewOnly()) && vm.openSupplierFindFormModal()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                                 </div>
                             </div>
                             <div class="row">
@@ -459,3 +459,14 @@
         </div>
     </div>
 </div>
+
+
+<tippartnumberfindform lang='vm.vari[0]' pagescope='vm'></tippartnumberfindform>
+<tipoperationfindform lang='vm.vari[0]' pagescope='vm'></tipoperationfindform>
+<tipworkorderfindform lang='vm.vari[0]' pagescope='vm'></tipworkorderfindform>
+<tiplocationfindform lang='vm.vari[0]' pagescope='vm'></tiplocationfindform>
+<tipprojectfindform lang='vm.vari[0]' pagescope='vm'></tipprojectfindform>
+<tipfactoryfindform lang='vm.vari[0]' pagescope='vm'></tipfactoryfindform>
+<tipworkcenterfind lang='vm.vari[0]' pagescope='vm'></tipworkcenterfind>
+<tipsupplierfindform lang='vm.vari[0]' pagescope='vm'></tipsupplierfindform>
+<tipdefectcodefindform lang='vm.vari[0]' pagescope='vm'></tipdefectcodefindform>

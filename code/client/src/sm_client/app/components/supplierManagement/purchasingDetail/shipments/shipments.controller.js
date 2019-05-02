@@ -1,4 +1,4 @@
-// LINT_TAG B853B8D2CFD820B892BB1A86FB9674A9D1ECD3E7820B726E47894EC78E81160B
+// LINT_TAG 22850D173DE40E3202A35EE984263CDDA8C77AC0CCC6ED5046AB11044B46EDEA
 'use strict';
 import $log from 'hlog';
 import PurchasingDetailController from '../purchasingDetail.controller';
@@ -6,8 +6,8 @@ import GridController from '../../../grid/grid.controller';
 import { getToolBarConfig, initGridStateStoring } from '../../../grid/grid.controller';
 
 class ShipmentsController extends PurchasingDetailController{
-    constructor(shipmentsService, dataService, suppliermanagementdomain, $state, $stateParams, $q, $scope, $timeout){
-        super(shipmentsService, dataService, suppliermanagementdomain, $state, $stateParams, $q, $scope, $timeout);
+    constructor(shipmentsService, dataService, suppliermanagementdomain, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService){
+        super(shipmentsService, dataService, suppliermanagementdomain, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService);
         this.domain = suppliermanagementdomain;        
         this.dataService = dataService;  
         this.shipmentsService = shipmentsService;   

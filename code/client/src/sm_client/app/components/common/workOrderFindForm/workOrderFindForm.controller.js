@@ -168,6 +168,7 @@ class WorkOrderFindFormController extends ComponentController {
             {
                 "alignment": 'center',
                 "dataField": 'adddate',
+                "dataType": 'date',
                 "caption":   lang.DATE_ADDED_TO_SYSTEM
             },
             {
@@ -178,6 +179,7 @@ class WorkOrderFindFormController extends ComponentController {
             {
                 "alignment": 'center',
                 "dataField": 'jobdate',
+                "dataType": 'date',
                 "caption":   lang.DATE_RELEASED
             },
             {

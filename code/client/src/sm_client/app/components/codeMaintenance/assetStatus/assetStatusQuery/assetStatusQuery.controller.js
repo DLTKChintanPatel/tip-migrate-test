@@ -1,13 +1,12 @@
-// LINT_TAG 664F907021CDF4E50AF686B18414590F6D0F1FC195DEBCBD0D817688D70024DC
+// LINT_TAG EB07D2D14BBB70DDCAC3C0167F7614DC8A620370432341A08FA789BC6FEBD551
 'use strict';
 import $log from 'hlog';
 import AssetStatusController from '../assetStatus.controller'
 /*import { timingSafeEqual } from 'crypto';*/
 
 class AssetStatusQueryController extends AssetStatusController {
-    constructor(assetStatusQueryService, dataService, $state, assetstatusdomain, $stateParams, $q, $scope, $location, $timeout, assetstatusservice) {
-        super(assetStatusQueryService, dataService, $state, assetstatusdomain, $stateParams, $q, $scope);
-        this.scope = $scope;
+    constructor(assetStatusQueryService, dataService, $state, assetstatusdomain, $stateParams, $q, $scope, $location, $timeout, assetstatusservice, messageDialogBoxService) {
+        super(assetStatusQueryService, dataService, $state, assetstatusdomain, $stateParams, $q, $scope, messageDialogBoxService);
         this.location = $location;
         this.$state = $state;
         this.fromState = $stateParams.fromState;
@@ -28,7 +27,7 @@ class AssetStatusQueryController extends AssetStatusController {
         $log.info( 'queryData' );
         let params = {
             gtStatusCode: this.domain.queryData.gtStatusCode,
-            statusDesc: this.domain.queryData.assetDesc,
+            statusDesc: this.domain.queryData.statusDesc,
             preventModUsage : this.convertCheckbox(this.domain.queryData.preventModUsage),
             businessUnit: this.userData.businessUnit,
             preventTransChkOut : this.convertCheckbox(this.domain.queryData.preventTransChkOut),
@@ -44,8 +43,8 @@ class AssetStatusQueryController extends AssetStatusController {
             .then( data => {
                 $log.info( 'listAssetStatus: ', data );
                 if ( data.message ) {
-                    this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
-                    angular.element('#warningMesslistAssetStatusQuery').modal('show');
+                    let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
+                    this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
                     this.domain.originalGridData = data.gtAssetStatusQueryScreen;
                     this.domain.currentRecordIndex = null;

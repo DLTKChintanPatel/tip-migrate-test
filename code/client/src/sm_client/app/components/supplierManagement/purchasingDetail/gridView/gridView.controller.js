@@ -1,4 +1,4 @@
-// LINT_TAG 3D3E3A421C31733E23DF9546810893E180C4250505A3E8AE2499B41894D92499
+// LINT_TAG 2E1A7187A9C83320AC8AA4027DABBE838E2E624E716917F75D6DCC5F2D446867
 'use strict';
 import $log from 'hlog';
 import PurchasingDetailController from '../purchasingDetail.controller';
@@ -6,8 +6,8 @@ import GridController from '../../../grid/grid.controller';
 import { getGridInstance, getToolBarConfig, initGridStateStoring } from '../../../grid/grid.controller';
 
 class GridViewController extends PurchasingDetailController{
-    constructor(gridViewService, dataService, suppliermanagementdomain, $state, $stateParams, $q, $scope, $timeout){
-        super(gridViewService, dataService, suppliermanagementdomain, $state, $stateParams, $q, $scope, $timeout);
+    constructor(gridViewService, dataService, suppliermanagementdomain, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService){
+        super(gridViewService, dataService, suppliermanagementdomain, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService);
         this.domain = suppliermanagementdomain;        
         this.dataService = dataService;  
         this.gridViewService = gridViewService;   

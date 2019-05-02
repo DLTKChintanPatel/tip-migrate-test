@@ -1,4 +1,4 @@
-// LINT_TAG 4A4CA28D213894AE646BD887DB9121E9A3C6281B40DB5A02807C6DF92C6A0E8D
+// LINT_TAG BD0E4483400AFD3EC83C43429FD0FEA41CE7A7EC87E024436F69DEE12CC60562
 'use strict';
 import angular from 'angular';
 import 'angular-ui-router';
@@ -8,10 +8,12 @@ import assetRepairFormViewService from './assetRepairFormView.svc';
 import loginIdFindFormModule from '../../../common/loginIdFindForm/loginIdFindForm';
 import workOrderFindFormModule from '../../../common/workOrderFindForm/workOrderFindForm';
 import caCategoryFindFormModule from '../../../common/caCategoryFindForm/caCategoryFindForm';
+import poNumberFindFormModule from '../../../common/poNumberFindForm/poNumberFindForm';
+import assetNumberFindFormModule from '../../../common/assetNumberFindForm/assetNumberFindForm';
 
 let assetRepairFormView = angular.module('assetRepairFormView', [
     'ui.router','dx','ngSanitize','app.common', 'grid',
-    loginIdFindFormModule.name,workOrderFindFormModule.name,caCategoryFindFormModule.name
+    loginIdFindFormModule.name,workOrderFindFormModule.name,caCategoryFindFormModule.name, poNumberFindFormModule.name, assetNumberFindFormModule.name
 ])
     .config(($stateProvider, $urlRouterProvider)=>{
         $urlRouterProvider.otherwise('/');

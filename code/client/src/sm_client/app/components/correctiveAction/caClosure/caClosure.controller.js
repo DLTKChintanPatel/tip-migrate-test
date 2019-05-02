@@ -1,4 +1,4 @@
-// LINT_TAG 7D468498D1A36EC84E7C049E28547719F84CF943D8AAB16F6860582DA764AEBE
+// LINT_TAG 2DDFA66521AD1617F241808EAA9E5C108F4A98C9423EA9AC698D3662D1271ABF
 'use strict';
 import $log from 'hlog';
 import CorrectiveActionController from '../correctiveAction.controller';
@@ -122,7 +122,7 @@ class CaClosureController extends CorrectiveActionController {
             "disabled": true
         };
         //Disable drag and drop when accessType is 'N' or 'V'
-        if ( this.userData.isWebAdmin == false ) {
+        if (  !this.userData.isWebAdmin  || !this.isFromCaUIConfig) {
             this.sortableOptionsAdminDrawer = {
                 "disabled": true
             };
@@ -330,6 +330,7 @@ class CaClosureController extends CorrectiveActionController {
     }
 
     saveData ( cleanup ) {
+        this.saveCustomElementsData(this.caLineItem.caLetter);
         let caClosureList = angular.copy( this.caData.caClosure );
         for ( var i = 0; i < caClosureList.length; i++ ) {
             caClosureList[i].revisedDate = this.dateToFrmtDate( caClosureList[i].revisedDate );
@@ -429,6 +430,7 @@ class CaClosureController extends CorrectiveActionController {
     updateViews () {
         $log.info( 'updateViews' );
         this.caLineItemOrig = jQuery.extend( true, {}, this.caLineItem );
+        this.loadCustomElementsData(this.caLineItem.caLetter);
         this.closureAttachSettings.attachmentGrp = this.caLineItem.attachmentGrp;
         this.resetMemoTextFlags();
         this.loadMemoTextForLetter();
@@ -505,8 +507,8 @@ class CaClosureController extends CorrectiveActionController {
     applyMenuItemAccess () {
         this.domain.userHasEditAccess = false;
         if ( this.isFromCaUIConfig == false ) {
-            if ( super.getUserCanViewPage( this, this.userData.menuAccessMap.PStsClosure336, this.userData.menuAccessMap.CAtsClosure336 ) ) {
-                if ( super.getUserHasEditAccess( this, this.userData.menuAccessMap.PStsClosure336, this.userData.menuAccessMap.CAtsClosure336 ) ) {
+            if ( super.getUserCanViewPage( this, this.userData.menuAccessMap.CAtsClosure336 ) ) {
+                if ( super.getUserHasEditAccess( this, this.userData.menuAccessMap.CAtsClosure336 ) ) {
                     this.setIsStatusViewOnly( false );
                     this.domain.userHasEditAccess = true;
                 } else {

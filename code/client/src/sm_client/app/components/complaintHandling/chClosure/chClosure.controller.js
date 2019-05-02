@@ -1,4 +1,4 @@
-// LINT_TAG 9FDC730A0672D7682E298449A921BD6F86FD225B99D1199000A6AE6185A482FE
+// LINT_TAG ED96CC8BA38119E926DC8E17222D64501415CD8197EC4B9CE213C79D48EA0695
 'use strict';
 import $log from 'hlog';
 import ComplaintHandlingController from '../complainthandling.controller';
@@ -110,6 +110,11 @@ class chClosureController extends ComplaintHandlingController {
             //Called from UI config tab of CH Type Setup
             self.createCa(self.scope.currentNumber);
         } );
+
+        $scope.$on( 'CREATE_LINKED_NC', function () {
+            //Called from UI config tab of CH Type Setup
+            self.createNc(self.scope.currentNumber);
+        } );
     }
 
     loadData ( self ) {
@@ -155,7 +160,7 @@ class chClosureController extends ComplaintHandlingController {
             "helper": 'clone'
         };
 
-        if ( !this.userData.isWebAdmin || !this.isFromChUIConfig ) {
+        if ( !this.userData.isWebAdmin || !this.isFromChUIConfig || this.userData.menuAccessMap.CHfrmChType506.accessType != 'E') {
             this.sortableOptionsCHDrawer = {
                 "disabled": true
             };
@@ -237,6 +242,17 @@ class chClosureController extends ComplaintHandlingController {
                 "width":          'col-xs-6 col-sm-3 col-md-3',
                 "dataSourceName": "scope",
                 "bindValue":      "letterHighest",
+            },
+            {
+                "id":             "revision",
+                "elementType":    "number",
+                "displayLabelID": "REVISION",
+                "isVisible":      true,
+                "isReadOnly":     true,
+                "width":          'col-xs-6 col-sm-3 col-md-3',
+                "dataSourceName": "chLineItem",
+                "bindValue":      "revision",
+                "drawRedBorder":  false
             },
             {
                 "id":             "whoModified",
@@ -828,13 +844,6 @@ class chClosureController extends ComplaintHandlingController {
                     }
                 } else if ( this.userData.restrictSupplier ) {
                     if ( this.chRecord && this.chRecord.chStatus ) {
-                        //TODO: Need to remove after TUG
-                        // if(!this.userData.menuAccessMap.PStsClosure349 && this.userData.isWebAdmin != true){
-                        //     this.$state.go('error', { data: "User do not have access to the screen: Closure (CLS)" });
-                        // }
-                        // else if((this.userData.menuAccessMap.PStsClosure349.accessType == 'V' && this.userData.isWebAdmin != true) || this.chRecord.chStatus != 'WCL'){
-                        //     this.setScreenViewOnly();
-                        // }
                         if ( !this.domain.userHasEditAccess || this.chRecord.chStatus != 'WCL' || this.chData.recordAlreadyLocked == true || !this.isSameLoginIdOrValidApprGrpMember( this.userData.loginId, this.chRecord.chWhoResp, this.enums.MODULE_NAME.CH ) ) {
                             this.setScreenViewOnly();
                         }

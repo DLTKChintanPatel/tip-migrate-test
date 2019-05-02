@@ -1,4 +1,4 @@
-// LINT_TAG 2E811C08860C2834E54DC8967B9C0DF3AF49A4CE07946F2A996F3B0B238B062A
+// LINT_TAG D366777A66C69619DF1CAE02863D1DBCC6260E1AFB99EC84FAA08C4A5007BBA2
 'use strict';
 import $log from 'hlog';
 import CorrectiveActionController from '../correctiveAction.controller';
@@ -36,6 +36,20 @@ class CaActionHistoryController extends CorrectiveActionController {
                 self.$state.go( self.stateName, {}, { "reload": self.stateName } );
             } );
         }
+
+        $scope.$on('tip:logout', () => {
+            $log.info("caActionHistory tip:logout");
+            self.removeOrAddListeners(false);
+            var doLogout = self.cleanup("tip:logout");
+            if (angular.isUndefined(doLogout)) {
+                doLogout = true;
+            }
+            if (doLogout) {
+                self.logout(true);
+            } else {
+                self.springlogout();
+            }
+        });
     }
 
     loadData () {

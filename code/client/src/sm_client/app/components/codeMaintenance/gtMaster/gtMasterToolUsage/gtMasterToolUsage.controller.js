@@ -1,4 +1,4 @@
-// LINT_TAG 64709CB4C5231ED4714ACFBD33D67AC65145ABA4B2BAA6B21603E65F64063138
+// LINT_TAG 43A23327FF54A4C24724535DD4B61B6C59BD6756FCDEB623A5A711BAE42820CE
 'use strict';
 import $log from 'hlog';
 import GTMasterController from '../gtMaster.controller'
@@ -109,7 +109,6 @@ class GTMasterToolUsageController extends GTMasterController {
                 dataField: 'partNumber',
                 caption: lang.PART_NUMBER
             },
-           
             {
                 alignment: 'center',
                 dataField: 'workOrder',
@@ -118,6 +117,7 @@ class GTMasterToolUsageController extends GTMasterController {
             {
                 alignment: 'center',
                 dataField: 'dateUsed',
+                dataType: 'date',
                 caption: lang.DATE_TOOL_USED
             },
             {
@@ -139,11 +139,13 @@ class GTMasterToolUsageController extends GTMasterController {
                 alignment: 'center',
                 dataField: 'factoryCode',
                 caption: lang.FACTORY_CODE
-            }, {
+            }, 
+            {
                 alignment: 'center',
                 dataField: 'locateCode',
                 caption: lang.LOCATION_CODE
-            }, {
+            }, 
+            {
                 alignment: 'center',
                 dataField: 'workCenter',
                 caption: lang.WORK_CENTER
@@ -159,17 +161,15 @@ class GTMasterToolUsageController extends GTMasterController {
                 alignment: 'center',
                 dataField: 'programCode',
                 caption: lang.PROGRAM_CODE
-            },
-            , {
+            },{
                 alignment: 'center',
                 dataField: 'stepOrder',
                 caption: lang.STEP_ORDER
-            },
-            , {
+            },{
                 alignment: 'center',
                 dataField: 'stepOrderSub',
                 caption: lang.SUB_STEP_ORDER
-            },
+            }
         ]
         return columns;
     }

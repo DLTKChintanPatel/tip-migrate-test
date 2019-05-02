@@ -1,4 +1,4 @@
-// LINT_TAG 5468151025425FC517B2538219454F2681803FDAD5D9EEFE8CBD2FC5FBACCC44
+// LINT_TAG E4C5BA60A15B14EC2AFA861014F9CC5245CE9B1DB4F4BE14AD6B080607ADF140
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -10,8 +10,7 @@ class DMTypeController extends ComponentController {
         this.domain = dmtypedomain;
         this.dmtypeservice = dmtypeservice;
         this.dataService = dataService;
-        this.ncscope = $scope;
-        this.Scope = $scope.vm;
+        this.scope = $scope;
         this.userData = this.dataService.getUser().getUserData();
         this.vari = this.dataService.returnLanguage();
         this.dmTypeListGridContainer = this.enums.DM_TYPE_LIST_GRID_CONTAINER;
@@ -54,7 +53,7 @@ class DMTypeController extends ComponentController {
     saveData() {
         let dmTypeReq = {};
         this.setCommentTextInReqObj(dmTypeReq)
-        // this.ncscope.$broadcast('SAVE_DATA');
+        
         this.formateDateToFrmtDate();
         if (!this.domain.dmType.dmTypePk) {
             if (!this.domain.dmType.dmTypeCode || this.domain.dmType.dmTypeCode.length < 2) {
@@ -111,7 +110,7 @@ class DMTypeController extends ComponentController {
                     // this.domain.dmType.isCommentRevised = "F";
                     // this.domain.dmType.isAttachmentModified = "F";
                     // this.domain.dmType.commentText ="";
-                    this.domain.originalDMType = angular.copy(this.domain.dmType);
+                    this.domain.dmTypeOriginal = angular.copy(this.domain.dmType);
                     if (!this.newDMType) {
                         this.domain.dmTypeListGridData[this.domain.currentRecordIndex] = data.data.dmType;
                     } else {
@@ -128,8 +127,7 @@ class DMTypeController extends ComponentController {
 
     cancelData() {
         this.domain.resetDMType();
-        this.domain.dmType = this.domain.tempDmType;
-        this.ncscope.$broadcast('CANCEL_DATA');
+        this.scope.$broadcast('CANCEL_DATA');
     }
 
     createNewDMType() {
@@ -149,24 +147,16 @@ class DMTypeController extends ComponentController {
     }
 
     deleteDMType() {
-        // this.ncscope.$broadcast('DELETE_NC_TYPE');
-        let params =angular.copy(this.domain.dmType);
+        let params = {};
+        params.dmTypePk = this.domain.dmType.dmTypePk
         this.dataService.deleteDmType(params).then(data => {
             if (!data.data.success) {
-                if (data.data.message == "NC_TYPE_NOT_FOUND") {
-
-                    this.warningMessage = this.vari[0][data.data.message]
-                }
-                else if (data.data.message.includes("NC_TYPE:")) {
-                    this.warningMessage = this.vari[0].NC_TYPE_IS_CHILD_DOC_TYPE
-                    this.warningMessage = this.warningMessage.replace("%1%", data.data.message);
-                    this.warningMessage = this.warningMessage.replace("NC_TYPE:", "");
-                }
-                else {
-                    this.warningMessage = data.data.message;
+                if (data.data.message) {
+                    this.warningMessage = this.getVariMessage(data.data.message);
+                } else {
+                    this.warningMessage = this.vari[0].DELETE_FAILED;
                 }
                 angular.element("#parentWarningMess").modal("show");
-                this.preventWarningMessageClickOk = null
             }
             else {
                 if (this.domain.dmTypeListGridData && this.domain.dmTypeListGridData.length > 0) {
@@ -210,10 +200,8 @@ class DMTypeController extends ComponentController {
     }
 
     setRecord(record) {
-        this.domain.dmType = record;
-        this.domain.dmTypeOriginal = angular.copy(this.domain.dmType);
-        this.domain.originalDMType = angular.copy(this.domain.dmType);
-        this.ncscope.$broadcast('RECORD_CHANGED');
+        this.domain.setDMType(record);
+        this.scope.$broadcast('RECORD_CHANGED');
     }
 
     allowPrev() {

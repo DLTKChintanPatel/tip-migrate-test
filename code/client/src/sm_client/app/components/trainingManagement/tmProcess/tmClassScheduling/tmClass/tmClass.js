@@ -1,15 +1,18 @@
-// LINT_TAG 85E84E1C311B608F6BE7FFF5AA909D93443AB017069AD737652046072E198010
+// LINT_TAG BD1CED95894D2AB03A78E1DCDDF3EAAB3822664BE01986191115471B7F01A35E
 'use strict';
 import angular from 'angular';
 import 'angular-ui-router';
 import 'angular-sanitize';
 import tmClassSchedulingComponent from './tmClass.component';
 import tmClassService from './tmClass.svc';
-// import loginIdFindForm from '../../../../common/loginIdFindForm/loginIdFindForm';
+import skillLevelFindForm from '../../../../common/skillLevelFindForm/skillLevelFindForm';
+import courseTemplateFindForm from '../../../../common/courseTemplateFindForm/courseTemplateFindForm';
+import personnelIdFindForm from '../../../../common/personnelIdFindForm/personnelIdFindForm';
+
 
 let tmClass = angular.module('tmClass', [
     'ui.router','dx','ngSanitize','app.common', 'grid', 
-    // loginIdFindForm.name
+    'skilllevelfindform','coursetemplatefindform','personnelidfindform'
 ])
     .config(($stateProvider, $urlRouterProvider)=>{
         $urlRouterProvider.otherwise('/');

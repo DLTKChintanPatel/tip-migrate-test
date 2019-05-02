@@ -162,14 +162,14 @@ class TraceElementStatusListController extends TraceElementStatusController {
             // self.domain.clear();
         };
         gridConfig.onRowClick = ( e ) => {
-            if (gridDoubleClick(e)) {
-                this.navigateToDetailPage();
-            } else {
-                this.domain.currentTraceElementStatusRecordIndex = this.domain.currentGridResults.indexOf( e.data );
-                this.domain.selectedListRow = this.domain.currentGridResults[this.domain.currentTraceElementStatusRecordIndex];
-                this.domain.originalRecord = angular.copy(this.domain.selectedListRow);
-                this.changeSelectedRow()
-            }
+                if (gridDoubleClick(e)) {
+                    this.navigateToDetailPage();
+                } else {
+                    this.domain.currentTraceElementStatusRecordIndex = this.domain.currentGridResults.indexOf( e.data );
+                    this.domain.selectedListRow = this.domain.currentGridResults[this.domain.currentTraceElementStatusRecordIndex];
+                    this.domain.originalRecord = angular.copy(this.domain.selectedListRow);
+                    this.changeSelectedRow()
+                }
 
         };
         gridConfig.onRowRemoving = ( e ) => {
@@ -215,7 +215,7 @@ class TraceElementStatusListController extends TraceElementStatusController {
             case "stateChange":
                 super.cleanup();
                 $log.info( "goingtostate=", super.getGoingToState() );
-                if (this.domain.dataChanged && !super.getGoingToState().includes("traceelementstatus") ) {
+                if (this.domain.dataChanged ) {
                     event.preventDefault();
                     this.warningMessage = this.vari[0].SAVE_DATA_WARNING;
                     angular.element( '#traceElementStatusListWarningModal' ).modal( 'show' );

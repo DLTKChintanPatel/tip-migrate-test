@@ -1,4 +1,4 @@
-// LINT_TAG 86F6C6134D390378A34BFA835EF236437664AFA8CD560019DB88B1308646EB3B
+// LINT_TAG 110144D2F2098DE81BB1AECA625E5107006B6393A7AFC41FFC2922EAD392253
 'use strict';
 import $log from 'hlog';
 import IpInspectController from '../ipInspect.controller';
@@ -8,13 +8,15 @@ import GridController from '../../grid/grid.controller';
 import { getGridInstance, gridDeleteRow, gridGetRowIndexByKey, gridGetSelectedRowsDataAll, gridSaveEditData, gridRefresh } from '../../grid/grid.controller';
 import { openCommonCriteriaFindForm } from '../../common/commonCriteriaFindForm/commonCriteriaFindForm.controller';
 import { openMemoTextFindForm } from '../../common/memoTextFindForm/memoTextFindForm.controller';
+import { openAssetNumberFindForm } from '../../common/assetNumberFindForm/assetNumberFindForm.controller';
 import { checkSkillValidation } from '../../common/skillValidation/skillValidation.controller';
 
 class IpInspectInspectController extends IpInspectController {
-    constructor ( ipInspectInspectService, dataService, $state, ipinspectdomain, $stateParams, $q, $scope, $compile, $location, $timeout ) {
+    constructor ( ipInspectInspectService, dataService, $state, ipinspectdomain, $stateParams, $q, $scope, $compile, $location, $timeout, messageDialogBoxService ) {
         super( 'ipInspectInspect', dataService, ipinspectdomain, ipInspectInspectService, $state, $stateParams, $q, $scope, $timeout );
         this.$scope = $scope;
         this.$compile = $compile;
+        this.messageDialogBoxService = messageDialogBoxService;
 
         this.state = $state;
         this.ipInspectService = ipInspectInspectService;
@@ -32,7 +34,7 @@ class IpInspectInspectController extends IpInspectController {
         this.domain.setFlagChange( false );
         this.sfeRO = ( this.domain.locus === 'SFE' ? true : false );
 
-        this.ipInspectInspectiongridCanEdit = true;
+        this.ipInspectInspectiongridCanEdit = this.canEditIP();
 
         // this.isRecordToolsHidden = true;
         this.ipToolUsageData = [];
@@ -73,14 +75,16 @@ class IpInspectInspectController extends IpInspectController {
                     rows.push(self.ipInspectInspectionGridData[i]);
                 }
             }
-            self.defer = $.Deferred();
-            self.validateCriteria(rows);
-            self.defer.done( data => {
-                if ( data == true ) {
-                    var saveDefer = self.saveMultiRow( rows );
-                    saveDefer.then( () => {
-                        self.loadInspectionData();
-                    });
+            self.validateCriteria(rows).then( data => {
+                $log.info("data: ", data);
+                var saveDefer = self.saveMultiRow( rows );
+                saveDefer.then( () => {
+                    self.loadInspectionData();
+                });
+            }, reason => {
+                $log.info("validateCriteria reason: ", reason);
+                if(reason) {
+                    self.messageDialogBoxService.show(reason, self.enums.MESSAGE_DIALOG_BOX.OK);
                 }
             });
 
@@ -102,7 +106,7 @@ class IpInspectInspectController extends IpInspectController {
         } );
 
         this.ipInspectInspectionGridData = this.inspectionData.specificCriteriaDTOList;
-        $('#resultRemarks').attr('contenteditable',!(this.domain.inspectDetails.ipRec.inspStatus == 'C')); 
+        $('#resultRemarks').attr('contenteditable', this.canEditIP() && !(this.domain.inspectDetails.ipRec.inspStatus == 'C')); 
         this.ipFaiDetailGridData = [];
         //this.selectedRowIndex = 0;
         this.ipType = this.inspectionData.ipTypeObj;
@@ -125,8 +129,12 @@ class IpInspectInspectController extends IpInspectController {
                         this.goingToStateWithoutSaving = super.getGoingToState();
                         event.preventDefault();
                         doLogout = false;
-                        this.warningMessage = this.vari[0].WARN_ON_NAVIGATION;
-                        angular.element( '#warnOnUnSavedData' ).modal( 'show' );
+                        let warningMessage = this.vari[0].WARN_ON_NAVIGATION;
+                        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
+                            if(response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                                this.changeState();
+                            }
+                        });
                         break;
                     }
                 }
@@ -159,17 +167,9 @@ class IpInspectInspectController extends IpInspectController {
 
     changeState () {
         this.domain.setFlagChange( false );
-        angular.element( '#warnOnUnSavedData' ).modal( 'hide' );
         if ( this.goingToStateWithoutSaving ) {
             this.$state.go( this.goingToStateWithoutSaving, {} );
         }
-    }
-
-    modalContinueClickYes () {
-        angular.element( '#warningMessYesNo' ).modal( 'hide' );
-        this.modalYesEvent();
-        this.modalYesEvent = null;
-        this.doFocus();
     }
 
     doFocus () {
@@ -177,13 +177,6 @@ class IpInspectInspectController extends IpInspectController {
             $( '#' + this.focusId ).focus();
             this.focusId = "";
         }
-    }
-
-    clickHideWarningYesNo () {
-        angular.element( '#warningMessYesNo' ).modal( 'hide' );
-        this.toolNumEntry.toolNum = "";
-        this.toolNumEntry.toolNumDesc = "";
-        this.doFocus();
     }
 
     getData () {
@@ -204,7 +197,7 @@ class IpInspectInspectController extends IpInspectController {
         gridConfig.columnAutoWidth = true;
         gridConfig.editing = {
             "mode":          'cell',
-            "allowUpdating": self.inspectionData.ipRec.inspStatus != 'C',
+            "allowUpdating": this.canEditIP() && self.inspectionData.ipRec.inspStatus != 'C',
         };
         gridConfig.paging = {
             "pageSize": 10
@@ -250,6 +243,18 @@ class IpInspectInspectController extends IpInspectController {
                         "displayExpr": 'value'
                     };
                 }
+                if ( col.dataField === 'operationStatus' ) {
+                    col.lookup = {
+                        "dataSource": function (options) {
+                            var dataSourceConfiguration = {
+                                store: self.inspectionData.gOperationStatusList
+                            };
+                            return dataSourceConfiguration;
+                        },
+                        "valueExpr":   'statusCode',
+                        "displayExpr": 'statusCode'
+                    };
+                }
             } );
         };
         gridConfig.onRowPrepared = ( e ) => {
@@ -265,85 +270,87 @@ class IpInspectInspectController extends IpInspectController {
         gridConfig.onContentReady = ( e ) => {
             $log.info( 'onContentReady', e );
             superOnContentReady( e );
-            this.gridInstance = getGridInstance( this.ipInspectInspectionGridContainer );
-            var keys = this.gridInstance.getSelectedRowKeys();
-            if ( keys.length == 0 ) {
-                this.selectedCriteria = this.ipInspectInspectionGridData[0];
+            self.gridInstance = getGridInstance( self.ipInspectInspectionGridContainer );
+            var keys = self.gridInstance.getSelectedRowKeys();
+            if ( keys.length == 0 && !self.selectedCriteria) {
+                self.selectedCriteria = self.ipInspectInspectionGridData[0];
                 e.component.selectRowsByIndexes( 0 );
-                this.selectedRowIndex = 0;
+                self.selectedRowIndex = 0;
             } else {
-                // let currentRow = this.ipInspectInspectionGridData.indexOf( keys[0] );
-                this.selectedCriteria = this.ipInspectInspectionGridData[this.selectedRowIndex];
-                e.component.selectRowsByIndexes( this.selectedRowIndex );
+                // let currentRow = self.ipInspectInspectionGridData.indexOf( keys[0] );
+                self.selectedCriteria = self.ipInspectInspectionGridData[self.selectedRowIndex];
+                e.component.selectRowsByIndexes( self.selectedRowIndex );
             }
-            //$( "#instructionsMemo" ).html( this.selectedCriteria.instructions );
+            //$( "#instructionsMemo" ).html( self.selectedCriteria.instructions );
         };
         gridConfig.onSelectionChanged = ( e ) => {
             $log.info( 'onSelectionChanged', e );
-            if ( this.reqSerialMeasurement() && this.domain.getFlagChange() == false && e.selectedRowsData.length > 0 ) {
-                let currentRow = this.ipInspectInspectionGridData.indexOf( e.selectedRowsData[0] );
-                this.selectedCriteria = this.ipInspectInspectionGridData[currentRow];
-                //$( "#instructionsMemo" ).html( this.selectedCriteria.instructions );
+            if ( self.reqSerialMeasurement() && self.domain.getFlagChange() == false && e.selectedRowsData.length > 0 ) {
+                let currentRow = self.ipInspectInspectionGridData.indexOf( e.selectedRowsData[0] );
+                self.selectedCriteria = self.ipInspectInspectionGridData[currentRow];
+                //$( "#instructionsMemo" ).html( self.selectedCriteria.instructions );
                 
-                this.loadInspectionData();
-                if(currentRow != this.selectedRowIndex){
-                    this.validatedCriteria = false;
+                self.loadInspectionData();
+                if(currentRow != self.selectedRowIndex){
+                    self.validatedCriteria = false;
                     let params = {
                         value: e.selectedRowsData[0].critCode,
                         valueSn: e.selectedRowsData[0].pk,
                         valueType: "ipCriteria"
                     }
-                    if (this.inspectionData.ipRec.inspStatus != 'C') {
+                    if (self.inspectionData.ipRec.inspStatus != 'C') {
                         checkSkillValidation(self, params);
                     }
                 }
-                this.selectedRowIndex = currentRow;
+                self.selectedRowIndex = currentRow;
             } else if ( e.selectedRowsData.length > 0 ) {
-                e.component.selectRowsByIndexes( this.selectedRowIndex );
-                let futureRowIndex = this.ipInspectInspectionGridData.indexOf( e.selectedRowsData[0] );
-                if ( futureRowIndex != this.selectedRowIndex ) {
-                    if(this.selectedCriteria.critCode != this.ipInspectInspectionGridData[futureRowIndex].critCode){
+                e.component.selectRowsByIndexes( self.selectedRowIndex );
+                let futureRowIndex = self.ipInspectInspectionGridData.indexOf( e.selectedRowsData[0] );
+                if ( futureRowIndex != self.selectedRowIndex ) {
+                    if(self.selectedCriteria.critCode != self.ipInspectInspectionGridData[futureRowIndex].critCode){
                         let rows = [];
-                        for(var i=0; i < this.ipInspectInspectionGridData.length; i++){
-                            if(this.ipInspectInspectionGridData[i].critCode == this.selectedCriteria.critCode){
-                                rows.push(this.ipInspectInspectionGridData[i]);
+                        for(var i=0; i < self.ipInspectInspectionGridData.length; i++){
+                            if(self.ipInspectInspectionGridData[i].critCode == self.selectedCriteria.critCode){
+                                rows.push(self.ipInspectInspectionGridData[i]);
                             }
                         }
-                        this.defer = $.Deferred();
-                        this.validateCriteria(rows);
-                        this.defer.done( data => {
-                            if ( data == true ) {
-                                var saveDefer = this.saveMultiRow( rows );
-                                saveDefer.then( () => {
-                                    let currentRow = this.ipInspectInspectionGridData.indexOf( e.selectedRowsData[0] );
-                                    this.selectedCriteria = this.ipInspectInspectionGridData[currentRow];
-                                    //$( "#instructionsMemo" ).html( this.selectedCriteria.instructions );
-                                    this.selectedRowIndex = currentRow;
-                                    e.component.selectRowsByIndexes( this.selectedRowIndex );
-                                    this.loadInspectionData();
-                                    this.validatedCriteria = false;
-                                });
+                        self.validateCriteria(rows).then( data => {
+                            $log.info("data: ", data);
+                            self.saveMultiRow( rows ).then( () => {
+                                let currentRow = self.ipInspectInspectionGridData.indexOf( e.selectedRowsData[0] );
+                                self.selectedCriteria = self.ipInspectInspectionGridData[currentRow];
+                                //$( "#instructionsMemo" ).html( self.selectedCriteria.instructions );
+                                self.selectedRowIndex = currentRow;
+                                e.component.selectRowsByIndexes( self.selectedRowIndex );
+                                self.loadInspectionData();
+                                self.validatedCriteria = false;
+                            });
+                        }, reason => {
+                            $log.info("validateCriteria reason: ", reason);
+                            if(reason) {
+                                self.messageDialogBoxService.show(reason, self.enums.MESSAGE_DIALOG_BOX.OK);
                             }
                         });
-                        
                     }
                     else{
-                        this.defer = $.Deferred();
-                        this.validateSingleRow(this.selectedCriteria);
-                        this.defer.done( data => {
-                            if ( data == true ) {
-                                let currentRow = this.ipInspectInspectionGridData.indexOf( e.selectedRowsData[0] );
-                                this.selectedCriteria = this.ipInspectInspectionGridData[currentRow];
-                                this.selectedRowIndex = currentRow;
-                                e.component.selectRowsByIndexes( this.selectedRowIndex );
-                                this.validatedCriteria = false;
+                        self.validateSingleRow(self.selectedCriteria).then(data => {
+                            $log.info("data: ", data);
+                            let currentRow = self.ipInspectInspectionGridData.indexOf( e.selectedRowsData[0] );
+                            self.selectedCriteria = self.ipInspectInspectionGridData[currentRow];
+                            self.selectedRowIndex = currentRow;
+                            e.component.selectRowsByIndexes( self.selectedRowIndex );
+                            self.validatedCriteria = false;
+                        }, reason => {
+                            $log.info("validateSingleRow reason: ", reason);
+                            if(reason) {
+                                self.messageDialogBoxService.show(reason, self.enums.MESSAGE_DIALOG_BOX.OK);
                             }
-                        });    
+                        });
                     }
                 }
             }
             if(e.selectedRowsData && e.selectedRowsData.length > 0 && e.selectedRowsData[0]) {
-                self.calculatePassFailQty(e.selectedRowsData[0]);
+                //self.calculatePassFailQty(e.selectedRowsData[0]);
             }
         };
         gridConfig.onRowClick = ( e ) => {
@@ -358,6 +365,7 @@ class IpInspectInspectController extends IpInspectController {
                         e.row.data.serialNumber = args.value;
                         self.setHasChanged();
                         self.domain.setFlagChange( true );
+                        self.checkPieceSerialCombo(e.row.data);
                     }
 
                     if ( e.dataField == "piece" ) {
@@ -365,6 +373,7 @@ class IpInspectInspectController extends IpInspectController {
                         e.row.data.piece = args.value;
                         self.setHasChanged();
                         self.domain.setFlagChange( true );
+                        self.checkPieceSerialCombo(e.row.data);
                     }
 
                     if ( e.dataField == "measure" ) {
@@ -372,13 +381,6 @@ class IpInspectInspectController extends IpInspectController {
                         if ( e.row.data.measurementType === 'A' ) {
                             e.cancel = true;
                         }
-                        // if( e.row.data.measure < e.row.data.specMin || e.row.data.measure > e.row.data.specMax ){
-                        //     e.row.data.failQty = 1;
-                        //     e.row.data.passQty = 0;
-                        // }else{
-                        //     e.row.data.passQty = 1;
-                        //     e.row.data.failQty = 0;
-                        // }
                         e.row.data.measure = args.value;
                         self.setHasChanged();
                         self.domain.setFlagChange( true );
@@ -395,13 +397,6 @@ class IpInspectInspectController extends IpInspectController {
                             self.setHasChanged();
                             self.domain.setFlagChange( true );
                         }
-                        // if ( args.value == "PASS") {
-                        //     e.row.data.passQty = 1;
-                        //     e.row.data.failQty = 0;
-                        // }else {
-                        //     e.row.data.failQty = 1;
-                        //     e.row.data.passQty = 0;
-                        // }
                         self.calculatePassFailQty(e.row.data);
                     }
 
@@ -445,7 +440,7 @@ class IpInspectInspectController extends IpInspectController {
                         }
                     }
                     //had issues with focus after grid was updating
-                    e.component.selectRowsByIndexes( this.selectedRowIndex );
+                    e.component.selectRowsByIndexes( self.selectedRowIndex );
                     self.criteriaStatusUpdate( e );
                 } else {
                     let params = {
@@ -453,7 +448,7 @@ class IpInspectInspectController extends IpInspectController {
                         valueSn: e.row.data.pk,
                         valueType: "ipCriteria"
                     }
-                    if (this.inspectionData.ipRec.inspStatus != 'C') {
+                    if (self.inspectionData.ipRec.inspStatus != 'C') {
                         checkSkillValidation(self, params);
                     }
                 } 
@@ -472,21 +467,42 @@ class IpInspectInspectController extends IpInspectController {
                     e.cancel = true;
                 }
             }
-            let currentRow = this.ipInspectInspectionGridData.indexOf( e.data );
-            e.component.selectRowsByIndexes( currentRow );
+        };
+        gridConfig.onCellClick = ( e ) => {
+            $log.info( 'onCellClick', e );
+            e.component.selectRowsByIndexes( e.rowIndex );
+        };
+        gridConfig.onRowUpdating = (e) => {
+            $log.info( 'onRowUpdated', e );
+        };
+        gridConfig.onRowUpdated = ( e ) => {
+            $log.info( 'onRowUpdated', e );
+            self.domain.setFlagChange( true );
         };
         return gridConfig;
+    }
+
+    checkPieceSerialCombo(rowData){
+        if(this.inspectionData.ipRec.isSerialized === "T") {
+            for(var i=0; i < this.ipInspectInspectionGridData.length; i++) {
+                if(this.ipInspectInspectionGridData[i].piece == rowData.piece && this.ipInspectInspectionGridData[i].critCode == rowData.critCode && this.ipInspectInspectionGridData[i].serialNumber == rowData.serialNumber && this.ipInspectInspectionGridData[i].serialNumber != "" && this.selectedRowIndex != i){
+                    this.ipInspectInspectionGridData[i].serialNumber = "";
+                    let message = this.vari[0].DUPLICATE_SN_PIECE_COMBO;
+                    this.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK);
+                }
+            }
+        }         
     }
 
     skillValidationDone(validation, overrideComments, attachmentGrp, whoApproved){
         this.validatedCriteria = validation;
         if(validation){
-            this.selectedCriteria.hasBeenOverridden = this.selectedCriteria.skillLevel? true : false;   //Set to true only if criteria require skill level
+            this.selectedCriteria.hasBeenOverridden = this.selectedCriteria.skillLevel? true : false; //Set to true only if criteria require skill level
             if(this.selectedCriteria.hasBeenOverridden){
                 this.selectedCriteria.hasBeenOverridden = true;
                 this.selectedCriteria.overrideComments = overrideComments;
                 this.selectedCriteria.overrideAttachmentGrp = attachmentGrp;
-                this.selectedCriteria.whoApprovedOverride =  whoApproved;
+                this.selectedCriteria.whoApprovedOverride = whoApproved;
             }
         }
         
@@ -498,8 +514,6 @@ class IpInspectInspectController extends IpInspectController {
         } else if ( rowData.row.data.failQty < 1 && rowData.row.data.passQty > 0 ) {
             rowData.row.data.operationStatus = this.ipType.dfltCritStatusOnPass;
         } else if ( rowData.row.data.failQty == 0 && rowData.row.data.passQty == 0 ) {
-            //rowData.row.data.operationStatus = this.ipType.dfltCritStatus;
-
             //The Application shall remove the "Default Criteria Status for Pass Quantity" Criteria Status from the criteria rows  if the Pass qty is edited and the after value = '0'
             rowData.row.data.operationStatus = "";
         }
@@ -511,8 +525,8 @@ class IpInspectInspectController extends IpInspectController {
             if ( this.selectedCriteria.serialNumber === 'undefined' || this.selectedCriteria.serialNumber == null ) {
                 if ( this.selectedCriteria.measure ) {
                     canContinue = false;
-                    this.ipInspectInspectMessage = this.vari[0].ENTER_SERIAL_FOR_VARIABLE_CRITERIA;
-                    angular.element( '#ipInspectInspectWarn' ).modal( 'show' );
+                    let message = this.vari[0].ENTER_SERIAL_FOR_VARIABLE_CRITERIA;
+                    this.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK);
                 }
             }
         }
@@ -522,67 +536,28 @@ class IpInspectInspectController extends IpInspectController {
 
     //on rowChange with same criteria
     validateSingleRow (rows) {
-        var self = this;
-        this.singleRowValadations(rows).then( e => {
-            self.defer.resolve( true );
-        },reason => {
-            self.warningMessage = reason;
-        });
-        
-    }
-
-    singleRowValadations (rows) {
-        var self = this;
-        return new Promise( ( resolve, reject ) => {
-            
-            self.measurementsValidation( self, rows ).then( d => {
-                self.duplicateSnCheckValidation( self ).then( e => {
-                    resolve( true );
-                }, reason => {
-                    reject( reason );
-                });
-            }, reason => {
-                reject( reason );
-            });
-        });        
+        let plist = [];
+        let p = this.measurementsValidation( this, rows )
+        plist.push(p);
+        p = this.duplicateSnCheckValidation( this );
+        plist.push(p);
+        return Promise.all(plist);
     }
 
     //save on change criteria. Validates all rows for criteria
     validateCriteria (rows) {
-        var self = this;
-        this.completeValadations(rows).then( e => {
-            self.defer.resolve( true );
-        },reason => {
-            self.warningMessage = reason;
-        });
-        
-    }
-
-    completeValadations (rows) {
-        var self = this;
-        return new Promise( ( resolve, reject ) => {
-            self.forceDefectValidation( self, rows ).then( a => {
-                self.requireTextValidation( self, rows ).then( b => {
-                    self.requirePassFailValidation( self, rows ).then( c => {
-                        self.measurementsValidation( self, rows ).then( d => {
-                            self.duplicateSnCheckValidation( self ).then( e => {
-                                resolve( true );
-                            }, reason => {
-                                reject( reason );
-                            });
-                        }, reason => {
-                            reject( reason );
-                        });
-                    }, reason => {
-                        reject( reason );
-                    });
-                }, reason => {
-                    reject( reason );
-                });
-            }, reason => {
-                reject( reason );
-            } );
-        } );
+        let plist = [];
+        let p = this.forceDefectValidation( this, rows )
+        plist.push(p);
+        p = this.requireTextValidation( this, rows );
+        plist.push(p);
+        p = this.requirePassFailValidation( this, rows );
+        plist.push(p);
+        p = this.measurementsValidation( this, rows )
+        plist.push(p);
+        p = this.duplicateSnCheckValidation( this );
+        plist.push(p);
+        return Promise.all(plist);
     }
 
     
@@ -600,16 +575,17 @@ class IpInspectInspectController extends IpInspectController {
                 }
 
                 if ( self.ipInspectInspectWarningData.length > 0 && self.ipType.frcDefectCodeFailCrit == "M" ) {
-                    self.ipInspectInspectMessage = self.vari[0].ENTER_DEFECT_ON_FAILED_CRITERIA.replace( "%1%", self.ipInspectInspectWarningData );
-                    angular.element( '#ipInspectInspectOk' ).modal( 'show' );
-                    self.validationDefer = $.Deferred();
-                    self.validationDefer.done( e => {
-                        resolve( true );
+                    let message = self.vari[0].ENTER_DEFECT_ON_FAILED_CRITERIA.replace( "%1%", self.ipInspectInspectWarningData );
+                    self.messageDialogBoxService.show(message, self.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
+                        if(response == self.enums.MESSAGE_DIALOG_BOX.YES) {
+                            resolve( true );
+                        } else {
+                            reject( "" );
+                        }
                     });
                 } else if ( self.ipInspectInspectWarningData.length > 0 && self.ipType.frcDefectCodeFailCrit == "P" ) {
-                    self.ipInspectInspectMessage = self.vari[0].DEFECT_CODE_HAS_NOT_BEEN_ENTERED_ON_THE_FAILED_CRITERIA.replace( "%1%", self.ipInspectInspectWarningData );
-                    angular.element( '#ipInspectInspectWarn' ).modal( 'show' );
-                    reject( self.ipInspectInspectMessage );
+                    let message = self.vari[0].DEFECT_CODE_HAS_NOT_BEEN_ENTERED_ON_THE_FAILED_CRITERIA.replace( "%1%", self.ipInspectInspectWarningData );
+                    reject( message );
                 } else {
                     resolve( true );
                 }
@@ -631,16 +607,17 @@ class IpInspectInspectController extends IpInspectController {
             }
 
             if ( self.ipType.reqResultText == "M" && self.ipInspectInspectWarningData.length > 0 ) {
-                self.ipInspectInspectMessage = self.vari[0].RESULT_TEXT_NOT_ENTERED_ON_CRITERIA.replace( "%1%", self.ipInspectInspectWarningData );
-                angular.element( '#ipInspectInspectOk' ).modal( 'show' );
-                self.validationDefer = $.Deferred();
-                self.validationDefer.done( e => {
-                    resolve( true );
+                let message = self.vari[0].RESULT_TEXT_NOT_ENTERED_ON_CRITERIA.replace( "%1%", self.ipInspectInspectWarningData );
+                self.messageDialogBoxService.show(message, self.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
+                    if(response == self.enums.MESSAGE_DIALOG_BOX.YES) {
+                        resolve( true );
+                    } else {
+                        reject( "" );
+                    }
                 });
             } else if ( self.ipType.reqResultText == "P" && self.ipInspectInspectWarningData > 0 ) {
-                self.ipInspectInspectMessage = self.vari[0].ENTER_RESULT_TEXT_FOR_CRITERIA.replace( "%1%", self.ipInspectInspectWarningData );
-                angular.element( '#ipInspectInspectWarn' ).modal( 'show' );
-                reject( self.ipInspectInspectMessage );
+                let message = self.vari[0].ENTER_RESULT_TEXT_FOR_CRITERIA.replace( "%1%", self.ipInspectInspectWarningData );
+                reject( message );
             } else {
                 resolve( true );
             }
@@ -660,16 +637,17 @@ class IpInspectInspectController extends IpInspectController {
                 }
 
                 if ( self.ipInspectInspectWarningData.length > 0 && self.ipType.reqPassFail == "M" ) {
-                    self.ipInspectInspectMessage = self.vari[0].PASS_FAIL_QTY_LESS_THEN_SAMPLE_SIZE_CONTINUE.replace( "%1%", self.ipInspectInspectWarningData );
-                    angular.element( '#ipInspectInspectOk' ).modal( 'show' );
-                    self.validationDefer = $.Deferred();
-                    self.validationDefer.done( e => {
-                        resolve( true );
+                    let message = self.vari[0].PASS_FAIL_QTY_LESS_THEN_SAMPLE_SIZE_CONTINUE.replace( "%1%", self.ipInspectInspectWarningData );
+                    self.messageDialogBoxService.show(message, self.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
+                        if(response == self.enums.MESSAGE_DIALOG_BOX.YES) {
+                            resolve( true );
+                        } else {
+                            reject("");
+                        }
                     });
                 } else if ( self.ipInspectInspectWarningData.length > 0 && self.ipType.reqPassFail == "P" ) {
-                    self.ipInspectInspectMessage = self.vari[0].PASS_FAIL_QTY_LESS_THEN_SAMPLE_SIZE.replace( "%1%", self.ipInspectInspectWarningData );
-                    angular.element( '#ipInspectInspectWarn' ).modal( 'show' );
-                    reject( self.ipInspectInspectMessage );
+                    let message = self.vari[0].PASS_FAIL_QTY_LESS_THEN_SAMPLE_SIZE.replace( "%1%", self.ipInspectInspectWarningData );
+                    reject( message );
                 } else {
                     resolve( true );
                 }
@@ -693,9 +671,8 @@ class IpInspectInspectController extends IpInspectController {
             }
 
             if ( self.ipInspectInspectWarningData.length > 0 ) {
-                self.ipInspectInspectMessage = self.vari[0].MEASUREMENT_REQUIRED.replace( "%1%", self.ipInspectInspectWarningData );
-                angular.element( '#ipInspectInspectWarn' ).modal( 'show' );
-                reject( self.ipInspectInspectMessage );
+                let message = self.vari[0].MEASUREMENT_REQUIRED.replace( "%1%", self.ipInspectInspectWarningData );
+                reject( message );
             } else {
                 resolve( true );
             }
@@ -727,43 +704,12 @@ class IpInspectInspectController extends IpInspectController {
             } );
             self.ipInspectInspectWarningData = warningmess;
             if ( self.ipInspectInspectWarningData.length > 0 ) {
-                self.ipInspectInspectMessage = self.vari[0].SERIAL_NUMBER_RECORDED_ON_CRITERIA_WITH_DIFFERENT_PIECE_NUMBER.replace( "%1%", self.ipInspectInspectWarningData );
-                angular.element( '#ipInspectInspectWarn' ).modal( 'show' );
-                reject( self.ipInspectInspectMessage );
+                let message = self.vari[0].SERIAL_NUMBER_RECORDED_ON_CRITERIA_WITH_DIFFERENT_PIECE_NUMBER.replace( "%1%", self.ipInspectInspectWarningData );
+                reject( message );
             } else {
                 resolve( true );
             }
         });
-    }
-
-    modalContinue () {
-        if ( this.ipInspectInspectMessage == this.vari[0].ENTER_DEFECT_ON_FAILED_CRITERIA.replace( "%1%", this.ipInspectInspectWarningData ) ) {
-            angular.element( '#ipInspectInspectOk' ).modal( 'hide' );
-            this.validationDefer.resolve( true );
-        }
-        if ( this.ipInspectInspectMessage == this.vari[0].RESULT_TEXT_NOT_ENTERED_ON_CRITERIA.replace( "%1%", this.ipInspectInspectWarningData ) ) {
-            angular.element( '#ipInspectInspectOk' ).modal( 'hide' );
-            this.validationDefer.resolve( true );
-        }
-        if ( this.ipInspectInspectMessage == this.vari[0].PASS_FAIL_QTY_LESS_THEN_SAMPLE_SIZE_CONTINUE.replace( "%1%", this.ipInspectInspectWarningData ) ) {
-            angular.element( '#ipInspectInspectOk' ).modal( 'hide' );
-            this.validationDefer.resolve( true );
-        }
-    }
-
-    modalClickNo () {
-        if ( this.ipInspectInspectMessage == this.vari[0].ENTER_DEFECT_ON_FAILED_CRITERIA.replace( "%1%", this.ipInspectInspectWarningData ) ) {
-            angular.element( '#ipInspectInspectOk' ).modal( 'hide' );
-            //focus
-        }
-        if ( this.ipInspectInspectMessage == this.vari[0].RESULT_TEXT_NOT_ENTERED_ON_CRITERIA.replace( "%1%", this.ipInspectInspectWarningData ) ) {
-            angular.element( '#ipInspectInspectOk' ).modal( 'hide' );
-            //focus
-        }
-        if ( this.ipInspectInspectMessage == this.vari[0].PASS_FAIL_QTY_LESS_THEN_SAMPLE_SIZE_CONTINUE.replace( "%1%", this.ipInspectInspectWarningData ) ) {
-            angular.element( '#ipInspectInspectOk' ).modal( 'hide' );
-            //focus
-        }
     }
 
     faiDetailOpen () {
@@ -776,13 +722,13 @@ class IpInspectInspectController extends IpInspectController {
             "ipsn":         this.inspectionData.ipRec.ipsn,
             "businessUnit": this.userData.businessUnit
         };
-
+        let self = this;
         this.ipInspectService.getIpFaiDetailList( params ).then( data =>{
             if ( data.message ) {
-                this.warningMessage = data.message;
-                angular.element( "#ipInspectWarn" ).modal( "show" );
+                let warningMessage = self.getVariMessage(data.message);
+                self.messageDialogBoxService.show(warningMessage, self.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
-                this.ipFaiDetailGridData = data.faiDetailList;
+                self.ipFaiDetailGridData = data.faiDetailList;
                 angular.element( '#ipFaiDetail' ).modal( 'show' );
             }
         } );
@@ -800,8 +746,8 @@ class IpInspectInspectController extends IpInspectController {
 
         this.ipInspectService.getIpMemoText( params ).then( data =>{
             if ( data.message ) {
-                this.warningMessage = data.message;
-                angular.element( "#ipInspectWarn" ).modal( "show" );
+                let warningMessage = self.getVariMessage(data.message);
+                self.messageDialogBoxService.show(warningMessage, self.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
                 this.faiTextArea = data.text;
             }
@@ -850,7 +796,7 @@ class IpInspectInspectController extends IpInspectController {
             "viewingDoc":          false
         };
         this.resultRemarksAttachSettings = {
-            "isViewOnly":          false,
+            "isViewOnly":          !this.canEditIP(),
             "moduleType":          "IP",
             "canInsertAttachment": true,
             "maxAttachmentSize":   0,
@@ -861,7 +807,7 @@ class IpInspectInspectController extends IpInspectController {
             "viewingDoc":          false
         };
         this.instructionEditAttachSettings = {
-            "isViewOnly":          false,
+            "isViewOnly":          !this.canEditIP(),
             "moduleType":          "IP",
             "canInsertAttachment": true,
             "maxAttachmentSize":   0,
@@ -924,10 +870,11 @@ class IpInspectInspectController extends IpInspectController {
                 "businessUnit": this.userData.businessUnit,
             };
             let newCrit = [];
+            let self = this;
             this.ipInspectService.findCommonCriteriaIpList( params ).then( data =>{
                 if ( data.message ) {
-                    this.domain.ipInspectMessage = data.message;
-                    angular.element( "#ipInspectWarn" ).modal( "show" );
+                    let warningMessage = self.getVariMessage(data.message);
+                    self.messageDialogBoxService.show(warningMessage, self.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
                     if ( data.commonCriteriaList.length == 1 ) {
                         let qry = {
@@ -939,8 +886,8 @@ class IpInspectInspectController extends IpInspectController {
                         newCrit = data.commonCriteriaList[0];
                         this.ipInspectService.getSingleCommonCriteriaLookup( qry ).then( data1 =>{
                             if ( data1.message ) {
-                                this.domain.ipInspectMessage = data1.message;
-                                angular.element( "#ipInspectWarn" ).modal( "show" );
+                                let warningMessage = self.getVariMessage(data1.message);
+                                 self.messageDialogBoxService.show(warningMessage, self.enums.MESSAGE_DIALOG_BOX.OK);
                             } else {
                                 angular.merge( newCrit, data1 );
                                 newCrit.critType = "I";
@@ -953,8 +900,8 @@ class IpInspectInspectController extends IpInspectController {
                                 };
                                 this.ipInspectService.setInsertCommonCriteria( insert ).then( data2 =>{
                                     if ( data2.message ) {
-                                        this.domain.ipInspectMessage = data2.message;
-                                        angular.element( "#ipInspectWarn" ).modal( "show" );
+                                        let warningMessage = self.getVariMessage(data2.message);
+                                        self.messageDialogBoxService.show(warningMessage, self.enums.MESSAGE_DIALOG_BOX.OK);
                                     } else {
                                         data2.ipCrit.forEach( row =>{
                                             row.passQty = 0;
@@ -1027,11 +974,11 @@ class IpInspectInspectController extends IpInspectController {
             "critSn":         this.selectedCriteria.critSN,
             "critType":       this.selectedCriteria.critType,
         };
-
+        let self = this;
         this.ipInspectService.ipDeleteCriteria( params ).then( data =>{
             if ( data.message ) {
-                this.warningMessage = data.message;
-                angular.element( "#ipInspectWarn" ).modal( "show" );
+                let warningMessage = self.getVariMessage(data.message);
+                self.messageDialogBoxService.show(warningMessage, self.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
                 this.ipInspectInspectionGridData.splice( this.selectedRowIndex, 1 );
                 this.inspectionData.specificCriteriaDTOList.splice( this.selectedRowIndex, 1 );
@@ -1214,23 +1161,22 @@ class IpInspectInspectController extends IpInspectController {
     validateAndSaveToolNumberEntry () {
         //Check for duplicate entry for this criteria.
         this.toolNumEntry.toolBeingValidated = true;
-        // let rows = angular.element('#gridContainer').dxDataGrid('instance').getSelectedRowsData();
-        // this.currentCriteriaRow = rows[0];
-        this.ipInspectService.validateToolNumber( this.toolNumEntry.toolNum, this.selectedCriteria, this.ipToolUsageData, this.inspectionData.gSkillsToEmpList, this.inspectionData.ipTypeObj.gageValidate ).then( validation => {
+        this.ipInspectService.validateToolNumber( this.toolNumEntry.toolNum, this.selectedCriteria, this.ipToolUsageData, this.inspectionData.gSkillsToEmpList, this.inspectionData.ipTypeObj.gageValidate, this.vari[0] ).then( validation => {
             this.toolNumEntry.toolNumDesc = validation.toolNumDesc;
             $( '#txtToolNumber' ).focus();
             this.focusId = "txtToolNumber";
             if ( !validation.validated ) {
                 this.toolNumEntry.toolBeingValidated = false;
-                this.warningMessage = validation.message;
+                let warningMessage = validation.message;
                 if ( validation.askToContinue ) {
-                    this.modalYesEvent = this.saveToolNumEntered;
-                    if ( validation.message == "YES_NO_VARIABLE" ) {
-                        this.warningMessage = this.vari[0].ENTER_VALID_TOOL_SOFT_WARN;
-                    }
-                    angular.element( '#warningMessYesNo' ).modal( 'show' );
+                    this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
+                        if(response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                            this.saveToolNumEntered();
+                        }
+                        this.doFocus();
+                    });
                 } else {
-                    angular.element( '#ipInspectInspectWarn' ).modal( 'show' );
+                    this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                     this.toolNumEntry.toolNum = "";
                     this.toolNumEntry.toolNumDesc = "";
                 }
@@ -1368,8 +1314,8 @@ class IpInspectInspectController extends IpInspectController {
             gridRefresh( this.ipInspectInspectionGridContainer ); //dataGrid.refresh();
             gridSelectRowsByIndexes( this.ipInspectInspectionGridContainer, indexes ); //dataGrid.selectRowsByIndexes(indexes);
         } else {
-            this.ipInspectInspectMessage = this.vari[0].ROW_CAN_NOT_BE_DELETED;
-            angular.element( '#ipInspectInspectWarn' ).modal( 'show' );
+            let warningMessage = this.vari[0].ROW_CAN_NOT_BE_DELETED;
+            this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
         }
     }
 
@@ -1567,7 +1513,6 @@ class IpInspectInspectController extends IpInspectController {
 
     processResultsRemarks ( rowData ) {
         rowData.isTextRevised = true;
-        //rowData.result = this.resultRemarks;
         //set text to all other criteria lines?  Work around for master/detail issue.
         var critList = this.ipInspectInspectionGridData.filter( c =>{
             return ( c.critCode === rowData.critCode ) && ( c.critSN === rowData.critSN ) && ( c.critType === rowData.critType );
@@ -1595,16 +1540,10 @@ class IpInspectInspectController extends IpInspectController {
     }
 
     saveRecordRow () {
-        //this.defer = $.Deferred();
-        //this.validateCriteria();
-       // this.defer.done( data => {
-         //   if ( data == true ) {
-                var saveDefer = this.saveRow( this.selectedCriteria );
-                saveDefer.then( () => {
-                    this.setFlagChange( false );
-                } );
-            //}
-        //} );
+        var saveDefer = this.saveRow( this.selectedCriteria );
+        saveDefer.then( () => {
+            this.setFlagChange( false );
+        } );
     }
 
     drilldownRevisedBy ( index ) {
@@ -1641,7 +1580,7 @@ class IpInspectInspectController extends IpInspectController {
         //Variable Actual
         if(data.measurementType == "V"){
             let dupRows = [];
-            for(var i=0; i<this.ipInspectInspectionGridData.length;i++){
+            for(let i=0; i<this.ipInspectInspectionGridData.length;i++){
                 if(this.ipInspectInspectionGridData[i].critCode == data.critCode){
                     dupRows.push(this.ipInspectInspectionGridData[i]);
                 }
@@ -1651,7 +1590,7 @@ class IpInspectInspectController extends IpInspectController {
                  if(dupRows.length == data.sampleSize){
                     let multiComplete = 0;
                     let multiFailed = 0;
-                    for (var i=0;i<dupRows.length;i++){
+                    for (let i=0;i<dupRows.length;i++){
                         if(dupRows[i].measure != null && this.isMeasurementPass(dupRows[i].measure, dupRows[i].specMin, dupRows[i].specMax, dupRows[i].toleranceType) ){
                             multiComplete++;
                             data.isMesurementFailed = false;
@@ -1667,7 +1606,7 @@ class IpInspectInspectController extends IpInspectController {
                  //multiple rows per piece
                  else{
                     let totalDone = 0;
-                    for(var i=0;i<dupRows.length;i++){
+                    for(let i =0;i<dupRows.length;i++){
                         if(dupRows[i].serialNumber == data.serialNumber && dupRows[i].piece == data.piece && dupRows[i].measure != null){
                             totalDone++;
                         }
@@ -1702,7 +1641,7 @@ class IpInspectInspectController extends IpInspectController {
         //Pass/Fail
         if(data.measurementType == "A"){
             let dupRows = [];
-            for(var i=0; i<this.ipInspectInspectionGridData.length;i++){
+            for(let i=0; i<this.ipInspectInspectionGridData.length;i++){
                 if(this.ipInspectInspectionGridData[i].critCode == data.critCode){
                     dupRows.push(this.ipInspectInspectionGridData[i]);
                 }
@@ -1712,7 +1651,7 @@ class IpInspectInspectController extends IpInspectController {
                 if(dupRows.length == data.sampleSize){
                     let multiComplete = 0;
                     let multiFailed = 0;
-                    for (var i=0;i<dupRows.length;i++){
+                    for (let i=0;i<dupRows.length;i++){
                         if(dupRows[i].attribute == "PASS"){
                             multiComplete++;
                         }
@@ -1726,7 +1665,7 @@ class IpInspectInspectController extends IpInspectController {
                 //multiple rows per piece
                 else{
                     let totalDone = 0;
-                    for(var i=0;i<dupRows.length;i++){
+                    for(let i=0;i<dupRows.length;i++){
                         if(dupRows[i].serialNumber == data.serialNumber && dupRows[i].piece == data.piece && dupRows[i].attribute != null){
                             totalDone++;
                         }
@@ -1767,17 +1706,19 @@ class IpInspectInspectController extends IpInspectController {
 
     isMeasurementPass(measure, specMin, specMax, toleranceType) {
         let measurementPass = true;
-        if (toleranceType == null) toleranceType = "T";  //JPC - Inserted blank criteria have no tolernace type and the client receives blank instead of null. In web we will treat it as "T".
+        if (toleranceType == null) {
+            toleranceType = "T"; //JPC - Inserted blank criteria have no tolernace type and the client receives blank instead of null. In web we will treat it as "T".
+        }
         switch (toleranceType.toUpperCase()) {
             case "B":
             case "U":
             case "M": // Strict
                 measurementPass = ((specMin <= measure) && (measure <= specMax));
                 break;
-            case "N":  //Min only
+            case "N": //Min only
                 measurementPass = (measure >= specMin);
                 break;
-            case "X":  //Max only
+            case "X": //Max only
                 measurementPass = (measure <= specMax);
                 break;
             case "T":
@@ -1806,6 +1747,20 @@ class IpInspectInspectController extends IpInspectController {
     shrinkIPInspectGrid() {
         this.showInspectionText = true;
         getGridInstance(this.ipInspectInspectionGridContainer).option('height', 500);
+    }
+
+    openAssetNumberFindForm() {
+        if(!this.toolNumEntry.toolBeingValidated) {
+            angular.element('#assetNumberQuery').modal('show');
+            openAssetNumberFindForm(this, false, null, null);
+        }
+    }
+
+    assetNumberFindFormGridClickOK(dataList, multiple) {
+        if(dataList && dataList.length > 0) {
+            this.toolNumEntry.toolNum = dataList[0].toolNum;
+        }
+        angular.element('#assetNumberQuery').modal('hide');
     }
 }
 

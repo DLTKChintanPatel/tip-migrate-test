@@ -1,4 +1,4 @@
-// LINT_TAG D14F1FD510C496D6FC55E2E4367AF085050F32F9A8EE13A77368BDB17521E2C9
+// LINT_TAG 8649A9AB15EF712EA51CD292EA205F4A9054BC0900A517C2DEB0315C1BE16715
 'use strict';
 import $log from 'hlog';
 
@@ -88,6 +88,7 @@ class ipMaintenanceListService {
             {
                 "alignment":    "center",
                 "dataField":    'orderDate',
+                "dataType" : 'date',
                 "caption":      lang.DATE_RELEASED,
                 "cellTemplate": function ( container, options ) {
                     container[0].innerText = options.data.orderDate;
@@ -99,6 +100,7 @@ class ipMaintenanceListService {
             {
                 "alignment":    "center",
                 "dataField":    'dueDate',
+                "dataType" : 'date',
                 "caption":      lang.DATE_COMPLETE_SCHED,
                 "cellTemplate": function ( container, options ) {
                     container[0].innerText = options.data.dueDate;
@@ -165,6 +167,7 @@ class ipMaintenanceListService {
             {
                 "alignment": "center",
                 "dataField": 'dateCompleted',
+                "dataType" : 'date',
                 "caption":   lang.DATE_INSP_COMPLETE
             },
             {

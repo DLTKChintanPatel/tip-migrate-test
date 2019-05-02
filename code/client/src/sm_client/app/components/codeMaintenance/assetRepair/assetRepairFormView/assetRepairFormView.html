@@ -3,13 +3,13 @@
             <div class="col-md-6 col-sm-12">
                 <div class="equal-margin has-feedback form-group">
                     <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].TOOL_NUMBER}}">{{vm.vari[0].TOOL_NUMBER}}</label>
-                    <input type="text" maxlength="5" class="form-control" ng-model="vm.record.toolNum" ng-disabled="vm.DisToolNum" capitalize="true"><span ng-click="vm.openSupplierFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); top: 20px" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                    <input type="text" ng-change="vm.recordEdited()" maxlength="32" class="form-control" ng-model="vm.record.toolNum" ng-disabled="vm.domain.newRecord != true" capitalize="true"><span ng-click="vm.openToolNumberFindForm()" ng-disabled="vm.DisToolNum" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); top: 20px" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                 </div>
             </div>
             <div class="col-md-6 col-sm-12">
                     <div class="equal-margin has-feedback form-group">
                         <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].TOOL_TYPE}}">{{vm.vari[0].TOOL_TYPE}}</label>
-                        <input type="text" maxlength="5" ng-disabled="vm.domain.viewOnly || vm.domain.currentSelectedRecord.status == 'I' || vm.domain.newRecord != true" class="form-control" ng-model="vm.record.gtype" capitalize="true">
+                        <input type="text" ng-change="vm.recordEdited()" maxlength="5" ng-disabled="vm.domain.viewOnly || vm.domain.currentSelectedRecord.status == 'I' || vm.domain.newRecord != true" class="form-control" ng-model="vm.record.gtype" capitalize="true">
                     </div>
                 </div>
         </div>
@@ -17,7 +17,8 @@
             <div class="col-md-6 col-sm-12">
                 <div class="equal-margin has-feedback form-group">
                     <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].WORK_ORDER}}">{{vm.vari[0].WORK_ORDER}}</label>
-                    <select class="form-control" ng-model="vm.record.workOrder" capitalize="true"><option></option></select><span ng-click="vm.openWorkOrderFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); top: 20px" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                    <input type="text" ng-change="vm.recordEdited()" class="form-control" ng-model="vm.record.workOrder" capitalize="true"><span ng-click="vm.openWorkOrderFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); top: 20px" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                    <!-- <select class="form-control" ng-model="vm.record.workOrder" capitalize="true"><option></option></select><span ng-click="vm.openWorkOrderFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); top: 20px" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span> -->
                 </div>
             </div>
         </div>
@@ -25,7 +26,7 @@
                 <div class="col-md-6 col-sm-12">
                     <div class="equal-margin has-feedback form-group">
                         <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].PO_LINE_NUMBER}}">{{vm.vari[0].PO_LINE_NUMBER}}</label>
-                        <input type="text" class="form-control" ng-model="vm.record.purchaseOrder" capitalize="true"><span ng-click="vm.openSupplierFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); top: 20px" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                        <input type="text" ng-change="vm.recordEdited()" class="form-control" ng-model="vm.record.purchaseOrder" capitalize="true"><span ng-click="vm.openPoNumberFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); top: 20px" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                     </div>
                 </div>
             </div>
@@ -33,7 +34,7 @@
             <div class="col-md-6 col-sm-12">
                 <div class="equal-margin has-feedback form-group">
                     <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DATE_REPAIR_STARTED}}">{{vm.vari[0].DATE_REPAIR_STARTED}}</label>
-                    <input type="date" class="form-control" ng-model="vm.record.repairStartDate" capitalize="true">
+                    <input type="date" ng-change="vm.recordEdited()" class="form-control" ng-model="vm.record.repairStartDate" capitalize="true">
                 </div>
             </div>
         </div>
@@ -41,7 +42,7 @@
             <div class="col-md-6 col-sm-12">
                 <div class="equal-margin has-feedback form-group">
                     <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].REPAIR_HOURS}}">{{vm.vari[0].REPAIR_HOURS}}</label>
-                    <input type="number"  maxlength="4" class="form-control" ng-model="vm.record.repairHrs" id="repairHrs">
+                    <input type="text" ng-change="vm.recordEdited()"  maxlength="4" class="form-control" ng-model="vm.record.repairHrs" id="repairHrs">
                 </div>
             </div>
         </div>
@@ -49,7 +50,7 @@
             <div class="col-md-6 col-sm-12">
                 <div class="equal-margin has-feedback form-group">
                     <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DATE_REPAIR_COMPLETED}}">{{vm.vari[0].DATE_REPAIR_COMPLETED}}</label>
-                    <input type="date" class="form-control" ng-model="vm.record.repairEndDate" capitalize="true">
+                    <input type="date" ng-change="vm.recordEdited()" class="form-control" ng-model="vm.record.repairEndDate" capitalize="true">
                 </div>
             </div>
         </div>
@@ -57,7 +58,7 @@
             <div class="col-md-6 col-sm-12">
                 <div class="equal-margin has-feedback form-group">
                     <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].REPAIR_COST}}">{{vm.vari[0].REPAIR_COST}}</label>
-                    <input type="number" class="form-control" ng-model="vm.record.repairCost" id="repairCost">
+                    <input type="number" ng-change="vm.recordEdited()" class="form-control" ng-model="vm.record.repairCost" id="repairCost">
                 </div>
             </div>
         </div>
@@ -65,13 +66,13 @@
             <div class="col-md-6 col-sm-12">
                 <div class="equal-margin has-feedback form-group">
                     <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].REPAIR_CODE}}">{{vm.vari[0].REPAIR_CODE}}</label>
-                    <input type="text" class="form-control" ng-model="vm.record.repairCode" id="repairCode">
+                    <input type="text" ng-change="vm.recordEdited()" class="form-control" ng-model="vm.record.repairCode" id="repairCode">
                 </div>
             </div>
             <div class="col-md-6 col-sm-12">
                     <div class="equal-margin has-feedback form-group">
                         <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].REPLACED_BY_TOOLNUM}}">{{vm.vari[0].REPLACED_BY_TOOL_NUMBER}}</label>
-                        <input type="text" class="form-control" ng-model="vm.record.replaceByToolNum" capitalize="true">
+                        <input type="text" ng-change="vm.recordEdited()" class="form-control" ng-model="vm.record.replaceByToolNum" capitalize="true">
                     </div>
                 </div>
         </div>
@@ -79,7 +80,7 @@
             <div class="col-md-6 col-sm-12">
                 <div class="equal-margin has-feedback form-group">
                     <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].LOGIN_ID}}">{{vm.vari[0].LOGIN_ID}}</label>
-                    <input type="text" class="form-control" ng-model="vm.record.loginid" capitalize="true"><span ng-click="vm.openLoginIdFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); top: 20px" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                    <input type="text" ng-change="vm.recordEdited()" class="form-control" ng-model="vm.record.loginid" capitalize="true"><span ng-click="vm.openLoginIdFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); top: 20px" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                 </div>
             </div>
         </div>
@@ -87,7 +88,7 @@
             <div class="col-md-6 col-sm-12">
                 <div class="equal-margin has-feedback form-group">
                     <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].REPAIRED_BY}}">{{vm.vari[0].REPAIRED_BY}}</label>
-                    <input type="text" class="form-control" ng-model="vm.record.repairedBy" id="repairedBy">
+                    <input type="text" ng-change="vm.recordEdited()" class="form-control" ng-model="vm.record.repairedBy" id="repairedBy">
                 </div>
             </div>
         </div>
@@ -98,11 +99,11 @@
                             <div class="col-md-6 col-sm-12">
                 <div class="equal-margin has-feedback form-group">
                     
-                    <input type="number" ng-disabled="vm.domain.viewOnly || vm.domain.currentSelectedRecord.status == 'I' || vm.domain.newRecord != true" class="form-control" ng-model="vm.record.ncsn" id="ncsn"><span ng-click="vm.openSupplierFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="glyphicon glyphicon-info-sign"></i></span>
+                    <input type="text" ng-change="vm.recordEdited()" ng-disabled="vm.domain.viewOnly || vm.domain.currentSelectedRecord.status == 'I' || vm.domain.newRecord != true" class="form-control" ng-model="vm.record.ncsn" id="ncsn">
                    </div>
             </div>
             <div class="col-md-6 col-sm-12">
-                    <button class="btn btn-md btn-primary" ng-disabled="vm.GenerateNc" ng-click="vm.queryData()">{{vm.vari[0].GENERATE_NC}}</button>
+                    <button class="btn btn-md btn-primary" ng-disabled="!vm.GenerateNc || vm.domain.viewOnly || vm.domain.currentSelectedRecord.status == 'I' || vm.domain.newRecord != true" ng-click="vm.queryData()">{{vm.vari[0].GENERATE_NC}}</button>
             </div>
         </div>
     </div>
@@ -111,7 +112,7 @@
             <div class="col-md-6 col-sm-12">
                 <div class="equal-margin has-feedback form-group">
                     <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].NC_STATUS}}">{{vm.vari[0].NC_STATUS}}</label>
-                    <input type="text" ng-disabled="vm.domain.viewOnly || vm.domain.currentSelectedRecord.status == 'I' || vm.domain.newRecord != true" class="form-control" ng-model="vm.record.ncRequired" id="ncRequired">
+                    <input type="text" ng-change="vm.recordEdited()" ng-disabled="vm.domain.viewOnly || vm.domain.currentSelectedRecord.status == 'I' || vm.domain.newRecord != true" class="form-control" ng-model="vm.record.ncStatus">
                 </div>
             </div>
         </div>
@@ -119,7 +120,7 @@
                 <div class="col-md-6 col-sm-12">
                     <div class="equal-margin has-feedback form-group">
                         <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].CATEGORY_CODE}}">{{vm.vari[0].CATEGORY_CODE}}</label>
-                        <input type="text" ng-disabled="vm.domain.viewOnly || vm.domain.currentSelectedRecord.status == 'I' || vm.domain.newRecord != true" class="form-control" ng-model="vm.record.toolClass" capitalize="true"><span ng-click="vm.openCaCategoryFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); top: 20px" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                        <input type="text" ng-change="vm.recordEdited()" ng-disabled="vm.domain.viewOnly || vm.domain.currentSelectedRecord.status == 'I' || vm.domain.newRecord != true" class="form-control" ng-model="vm.record.categoryCode" capitalize="true"><span ng-click="vm.openCaCategoryFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); top: 20px" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                     </div>
                 </div>
             </div>
@@ -130,7 +131,7 @@
                         <div class="col-md-12">
                             <input type="checkbox" id="editCompleteDate" class="ng-pristine ng-untouched ng-valid ng-empty"
                             ng-disabled="" ng-true-value="'T'" ng-false-value="'F'" ng-model="vm.record.ncRequired"
-                            ng-change="vm.activateSprEdit(vm.domain.gttype.activateSpr);" />
+                            ng-change="vm.recordEdited()" />
                         <!-- <input type="checkbox" ng-model="vm.record.waitingAudit"/> -->
                         <label>{{vm.vari[0].NON_CONFERENCE_REQUIRED}}</label>
                     </div>
@@ -139,8 +140,8 @@
                         <div class="col-md-12">
                             <input type="checkbox" id="editCompleteDate" class="ng-pristine ng-untouched ng-valid ng-empty"
                             ng-disabled="" ng-true-value="'T'" ng-false-value="'F'" ng-model="vm.record.replaceAction"
-                            ng-change="vm.activateSprEdit(vm.domain.gttype.activateSpr);" />
-                        <input type="checkbox" ng-model="vm.record.waitingAudit"/>
+                            ng-change="vm.recordEdited()" />
+                        <!-- <input type="checkbox" ng-model="vm.record.waitingAudit"/> -->
                         <label>{{vm.vari[0].REPLACEMENT_ACTION}}</label>
                     </div>
                 </div>
@@ -149,20 +150,22 @@
         </div>
         <div class="row">
                 <fieldset class="scheduler-border">
-                        <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].COMMENTS}}">{{vm.vari[0].COMMENTS}}</legend>
-                            <div id="commentsText" contenteditable="false" ng-model="vm.commentsForType" ng-change="vm.commentChanged()" class="form-control input-md input-sm" style="overflow:auto;resize:both;height:500px"></div>
-                            <div class="row">
-                                <div class="col-sm-12">
-                                    <attachmentbar class="dropdown" settings="vm.commentAttachmentSetting" save-parent="vm.commentAttachmentSaveEvent(attachmentGrp)"></attachmentbar>
-                                </div>
-                            </div> 
-                    </fieldset>
+                    <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].COMMENTS}}">{{vm.vari[0].COMMENTS}}</legend>
+                    <div id="commentsText" contenteditable="true" ng-model="vm.commentsForType" ng-change="vm.commentChanged()" class="form-control input-md input-sm" style="overflow:auto;resize:both;height:500px"></div>
+                    <div class="row">
+                        <div class="col-sm-12">
+                            <attachmentbar class="dropdown" settings="vm.commentAttachmentSetting" save-parent="vm.commentAttachmentSaveEvent(attachmentGrp)"></attachmentbar>
+                        </div>
+                    </div> 
+                </fieldset>
 </div>
 
 <!-- Find loginform -->
 <tiploginidfindform lang="vm.vari[0]" pagescope="vm"></tiploginidfindform>
 <tipworkorderfindform lang="vm.vari[0]" pagescope="vm"></tipworkorderfindform>
 <tipcacategoryfindform lang="vm.vari[0]" pagescope="vm"></tipcacategoryfindform>
+<tipponumberfindform lang="vm.vari[0]" pagescope="vm"></tipponumberfindform>
+<tipassetnumberfindform lang="vm.vari[0]" pagescope="vm"></tipassetnumberfindform>
 
 <div class="modal" id="warningMessassetClassificationFormView" tabindex="-1" role="dialog" data-backdrop="static">
     <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">

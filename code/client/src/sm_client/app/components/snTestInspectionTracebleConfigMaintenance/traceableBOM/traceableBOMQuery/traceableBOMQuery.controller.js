@@ -1,4 +1,4 @@
-// LINT_TAG 80C42F4964884D4F53F132D5693F662DCAC9DFD4E47A8DDF9170D1CB090D001D
+// LINT_TAG E569DA6E6A5CB51E18A08D639535EF7F4FA9F5B492A373042B57EB22B14971A5
 'use strict';
 import $log from 'hlog';
 import TraceableBOMController from '../traceableBOM.controller';
@@ -21,8 +21,12 @@ class TraceableBOMQueryController extends TraceableBOMController {
         this.userData = this.dataService.getUser().getUserData();
         this.softwareTypes = {};
         this.itemTypes = {};
+        if($stateParams && $stateParams.accessType){
+            this.domain.accessType = $stateParams.accessType;
+        }
+        this.domain.isScreenReadOnly = this.domain.accessType != 'E';
         
-        $('#ulCommentsMemo').attr('contenteditable', this.domain.newRecord);
+        // $('#ulCommentsMemo').attr('contenteditable', this.domain.newRecord);
 
         $scope.$on( 'tip:logout', () => {
             $log.info( "traceableBOMQuery tip:logout" );
@@ -40,7 +44,7 @@ class TraceableBOMQueryController extends TraceableBOMController {
     }
 
     performQuery() {
-        const params = {
+        let params = {
             ...this.domain.query,
             businessUnit: this.userData.businessUnit
         }
@@ -155,6 +159,8 @@ class TraceableBOMQueryController extends TraceableBOMController {
     clear() {
         this.domain.query = {};
         this.domain.query.active = true;
+        this.softwareTypes = {};
+        this.itemTypes = {};
     }
 }
 

@@ -1,4 +1,4 @@
-// LINT_TAG 82CD935F4E3409C9C390D8EC009F2EDCA0BBE2234085940BD80184EA65A484E8
+// LINT_TAG E4F504988368D0F3A0DA2A1BD52876A7E933F3E3A29313337E41ED4113A569DD
 'use strict';
 import $log from 'hlog';
 import AssetRepairController from '../AssetRepair.controller'
@@ -102,7 +102,8 @@ class AssetRepairListController extends AssetRepairController {
            {            
                 alignment: 'center',
                 dataField: 'repairStartDate',
-                caption: lang.DATE_REPAIR_STARTED
+                caption: lang.DATE_REPAIR_STARTED,
+                dataType : 'date'
            },
            {            
                 alignment: 'center',

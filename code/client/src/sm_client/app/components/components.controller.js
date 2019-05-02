@@ -1,4 +1,4 @@
-// LINT_TAG 1B2A2C1CB1BE02259C8D52754367836CDC816F4B04FAC8B06CCD81F251D416B2
+// LINT_TAG 947815FB36FDF9D67072E4A93786767200E4A3E2AFFA41D879CA6B33FFD8DBD8
 /**
  * Base controller class
  */
@@ -329,7 +329,7 @@ class ComponentController {
         if(!settings.businessUnit){
             settings.businessUnit = userData.businessUnit;
         }
-        
+
     }
     /**
      * Simple getter method for the USER instance
@@ -448,11 +448,11 @@ class ComponentController {
                     updateType(self);
                 }
                 if(i.forceRequired) {
-                    i.forceRequired = false;  
+                    i.forceRequired = false;
                     updateType(self);
                 }
                 if(i.isLocked) {
-                    i.isLocked = false;  
+                    i.isLocked = false;
                     updateType(self);
                 }
             })
@@ -529,7 +529,7 @@ class ComponentController {
         //Linter may say dataSource & attachmentSettings & the rest are unused variables.  That is ok here as we are deleting the keys in a way.
         //rjw 5/25/2018 : need to disable lint, it gives error  Parsing error: Unexpected token on "...elementWithoutDataSources but this is necessary
         /* eslint-disable */
-        const { dataSource, attachmentSettings, attachmentSaveEvent, ngChangeEvent, ngBlurEvent, ngClickEvent, startStampClickEvent, stopStampClickEvent, startStampClickEventName, stopStampClickEventName, zoomMemoEvent, drilldownClickEvent, searchClickEvent, startSessionEvent, submitDataEvent, ngEnterEvent, currentSessionSn, measure, elementType, displayLabelID, isVisible, isImportant, isReadOnly, isRequired, drawRedBorder, width, maxlength, dataSourceName, bindValue, ngBlurEventName, ngChangeEventName, zoomMemoEventName, ngClickEventName, dropdownselection, attachmentSettingsName, attachmentSaveEventName, displayButtonID, guiCustomRecordsFk, guiElementsPk, elementId, deleteClickEvent, mruCapable, moduleName, moduleFk, moduleRev, loginId, label, canDelete, numMaxValue, numMinValue, defaultSelectedOption, radioGroupOptions, attributes, groupName, message, messageType, revision, whoModified, dateModified, businessUnit, $$hashKey, duration, isLockIconVisible, isRequiredIconVisible, isLookupIconVisible, isNullIconVisible, isValidationIconVisible, validationType, isLocked, forceRequired, typeCodeSetup, isDrilldown, drilldownClickEventName, inputBindValue, ngClickEvent2Name, isAddButtonEnable, cssClass, minimum, ngEnterEventName, showSearch, ...elementWithoutDataSources } = element;
+        const { dataSource, attachmentSettings, attachmentSaveEvent, ngChangeEvent, ngBlurEvent, ngClickEvent, startStampClickEvent, stopStampClickEvent, startStampClickEventName, stopStampClickEventName, zoomMemoEvent, drilldownClickEvent, searchClickEvent, startSessionEvent, submitDataEvent, ngEnterEvent, currentSessionSn, measure, elementType, displayLabelID, isVisible, isImportant, isReadOnly, isRequired, drawRedBorder, width, maxlength, dataSourceName, bindValue, ngBlurEventName, ngChangeEventName, ngDownloadEventName, zoomMemoEventName, ngClickEventName, dropdownselection, attachmentSettingsName, attachmentSaveEventName, displayButtonID, guiCustomRecordsFk, guiElementsPk, elementId, deleteClickEvent, mruCapable, moduleName, moduleFk, moduleRev, loginId, label, canDelete, numMaxValue, numMinValue, defaultSelectedOption, radioGroupOptions, attributes, groupName, message, messageType, revision, whoModified, dateModified, businessUnit, $$hashKey, duration, isLockIconVisible, isRequiredIconVisible, isLookupIconVisible, isNullIconVisible, isValidationIconVisible, validationType, isLocked, forceRequired, typeCodeSetup, isDrilldown, drilldownClickEventName, inputBindValue, ngClickEvent2Name, isAddButtonEnable, cssClass, minimum, ngEnterEventName, showSearch, ...elementWithoutDataSources } = element;
         /* eslint-enable */
         return elementWithoutDataSources;
     }
@@ -562,6 +562,11 @@ class ComponentController {
                 if (element.ngChangeEventName) {
                     element.ngChangeEvent = (bindValue, id) => {
                         this[element.ngChangeEventName](bindValue, id);
+                    };
+                }
+                if (element.ngDownloadEventName) {
+                    element.ngDownloadEvent = (bindValue, id) => {
+                        this[element.ngDownloadEventName](bindValue, id);
                     };
                 }
                 if (element.ngBlurEventName) {
@@ -1236,8 +1241,8 @@ class ComponentController {
             valueType: 'html',
             toolbar: {
                 items: [
-                    "undo", 
-                    "redo", 
+                    "undo",
+                    "redo",
                     "separator",
                     {
                         formatName: "size",
@@ -1246,33 +1251,33 @@ class ComponentController {
                         formatName: "font",
                         formatValues: ["Arial", "Courier New", "Georgia", "Impact", "Lucida Console", "Tahoma", "Times New Roman", "Verdana"]
                     },
-                    "separator", 
-                    "bold", 
-                    "italic", 
-                    // "strike", 
-                    // "underline", 
                     "separator",
-                    "alignLeft", 
-                    "alignCenter", 
-                    "alignRight", 
-                    "alignJustify", 
+                    "bold",
+                    "italic",
+                    // "strike",
+                    // "underline",
+                    "separator",
+                    "alignLeft",
+                    "alignCenter",
+                    "alignRight",
+                    "alignJustify",
                     "separator",
                     {
                         formatName: "header",
                         formatValues: [1, 2, 3, 4, 5, false]
-                    }, 
+                    },
                     "separator",
-                    // "orderedList", 
-                    // "bulletList", 
+                    // "orderedList",
+                    // "bulletList",
                     "separator",
-                    "color", 
-                    // "background", 
+                    "color",
+                    // "background",
                     "separator",
-                    // "link", 
-                    // "image", 
+                    // "link",
+                    // "image",
                     "separator",
-                    "clear", 
-                    // "codeBlock", 
+                    "clear",
+                    // "codeBlock",
                     // "blockquote"
                 ]
             }
@@ -1307,13 +1312,13 @@ class ComponentController {
     }
 
     getVariMessage(keyFori18nTranslation) {
-        /** Trim the key first and then 
+        /** Trim the key first and then
          * if it exists in property file return value  else return key
          **/
         let translatedi18nPropertyValue = keyFori18nTranslation.trim();
         if (this.vari[0][translatedi18nPropertyValue]) {
             translatedi18nPropertyValue = this.vari[0][translatedi18nPropertyValue];
-        } 
+        }
         return translatedi18nPropertyValue;
     }
 
@@ -1378,6 +1383,15 @@ class ComponentController {
         }
         secondLetter = String.fromCharCode( ( currentNumber % 26 ) + 65 );
         return firstLetter + secondLetter;
+    }
+
+    checkStockRoom(userData) {
+        if(!userData) {
+            userData = this.dataService.getUser().getUserData();
+        }
+        if(userData.gtData && !userData.gtData.gtAccessMap) {
+            this.$state.go('app.dashboard');
+        }
     }
 }
 //ComponentController.controller.$inject = [$timeout];

@@ -8,7 +8,7 @@
                         </div>
                     </div> -->
             <div class="pull-right">
-            <!-- <div dx-check-box='{value: true}' ng-model="vm.domain.active"></div><label> {{vm.vari[0].ACTIVE}}</label> -->
+            <div dx-check-box='{value: true}' ng-model="vm.domain.active"></div><label> {{vm.vari[0].ACTIVE}}</label>
                 <button class="btn btn-md btn-primary" ng-click="vm.clearQuery()">{{vm.vari[0].CLEAR}}</button>
                 <button class="btn btn-md btn-primary" ng-click="vm.queryData()">{{vm.vari[0].OK}}</button>
             </div>
@@ -18,7 +18,7 @@
         <div class="col-md-6 col-sm-12">
             <div class="equal-margin has-feedback form-group">
                 <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].TOOL_NUMBER}}">{{vm.vari[0].TOOL_NUMBER}}</label>
-                <input type="number" maxlength="5" class="form-control" ng-model="vm.record.toolNum" capitalize="true"><span ng-click="vm.openSupplierFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); top: 20px" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                <input type="text"  class="form-control" ng-model="vm.record.toolNum" capitalize="true"><span ng-click="vm.openToolNumberFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); top: 20px" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
             </div>
         </div>
     </div>
@@ -26,7 +26,7 @@
         <div class="col-md-6 col-sm-12">
             <div class="equal-margin has-feedback form-group">
                 <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].WORK_ORDER}}">{{vm.vari[0].WORK_ORDER}}</label>
-                <input type="text" maxlength="5" class="form-control" ng-model="vm.record.workOrder" capitalize="true"><span ng-click="vm.openWorkOrderFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); top: 20px" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                <input type="text" class="form-control" ng-model="vm.record.workOrder" capitalize="true"><span ng-click="vm.openWorkOrderFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); top: 20px" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                 <!-- <select class="form-control" ng-model="vm.record.workOrder" capitalize="true"><option></option></select><span ng-click="vm.openWorkOrderFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); top: 20px" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span> -->
             </div>
         </div>
@@ -52,7 +52,7 @@
         <div class="col-md-6 col-sm-12">
             <div class="equal-margin has-feedback form-group">
                 <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DATE_REPAIR_COMPLETED}}">{{vm.vari[0].DATE_REPAIR_COMPLETED}}</label>
-                <input type="date" class="form-control" ng-model="vm.record.toolClass" capitalize="true">
+                <input type="date" class="form-control" ng-model="vm.record.repairEndDate" capitalize="true">
             </div>
         </div>
     </div>
@@ -76,7 +76,7 @@
         <div class="col-md-6 col-sm-12">
             <div class="equal-margin has-feedback form-group">
                 <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].LOGIN_ID}}">{{vm.vari[0].LOGIN_ID}}</label>
-                <input type="text" class="form-control" ng-model="vm.record.loginid" capitalize="true"><span ng-click="vm.openLoginIdFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); top: 20px" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                <input type="text" class="form-control" ng-model="vm.record.loginid"><span ng-click="vm.openLoginIdFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); top: 20px" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
             </div>
         </div>
     </div>
@@ -84,7 +84,7 @@
         <div class="col-md-6 col-sm-12">
             <div class="equal-margin has-feedback form-group">
                 <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].REPAIRED_BY}}">{{vm.vari[0].REPAIRED_BY}}</label>
-                <input type="text" class="form-control" ng-model="vm.record.toolClassDesc" id="toolClassDesc">
+                <input type="text" class="form-control" ng-model="vm.record.repairedBy" id="toolClassDesc">
             </div>
         </div>
     </div>
@@ -92,7 +92,7 @@
         <div class="col-md-6 col-sm-12">
             <div class="equal-margin has-feedback form-group">
                 <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].NC_NUMBER}}">{{vm.vari[0].NC_NUMBER}}</label>
-                <input type="number" class="form-control" ng-model="vm.record.repairedBy" id="repairedBy">
+                <input type="number" class="form-control" ng-model="vm.record.ncsn" >
             </div>
         </div>
     </div>
@@ -108,7 +108,7 @@
         <div class="col-md-6 col-sm-12">
             <div class="equal-margin has-feedback form-group">
                 <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].PO_NUMBER}}">{{vm.vari[0].PO_NUMBER}}</label>
-                <input type="text" class="form-control" ng-model="vm.record.poNumber" id="poNumber">
+                <input type="text" class="form-control" ng-model="vm.record.poNumber" id="poNumber"><span ng-click="vm.openPoNumberFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); top: 20px" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
             </div>
         </div>
     </div>
@@ -143,6 +143,8 @@
  <tiploginidfindform lang="vm.vari[0]" pagescope="vm"></tiploginidfindform>
  <tipworkorderfindform lang="vm.vari[0]" pagescope="vm"></tipworkorderfindform>
  <tipcacategoryfindform lang="vm.vari[0]" pagescope="vm"></tipcacategoryfindform>
+ <tipponumberfindform lang="vm.vari[0]" pagescope="vm"></tipponumberfindform>
+ <tipassetnumberfindform lang="vm.vari[0]" pagescope="vm"></tipassetnumberfindform>
  
 <div class="modal" id="warningMesslistAssetRepairQuery" tabindex="-1" role="dialog" data-backdrop="static">
     <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">

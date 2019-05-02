@@ -1,4 +1,4 @@
-// LINT_TAG 9C83801C2D853223FE9D97B6B77E748604F58E095DDE7C59A46FD17745598A66
+// LINT_TAG 361390242320CE2510B98A1752AD4E80D208D754794E07D47896D9E157A87EA
 'use strict';
 import $log from 'hlog';
 import gtTypeSetupController from '../gtType.controller';
@@ -7,8 +7,8 @@ import GridController from '../../../grid/grid.controller';
 import { getGridInstance, getToolBarConfig, initGridStateStoring } from '../../../grid/grid.controller';
 
 class gtTypeSetupHistoryController extends gtTypeSetupController {
-    constructor(gtTypeHistoryService, dataService, $state, gttypedomain, $stateParams, $q, $scope, $timeout){
-        super('gtTypeSetupHistory', dataService, gttypedomain, gtTypeHistoryService, $state, $stateParams, $q, $scope, $timeout);
+    constructor(gtTypeHistoryService, dataService, $state, gttypedomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService){
+        super('gtTypeSetupHistory', dataService, gttypedomain, gtTypeHistoryService, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService);
         // super.activate();
         this.dataService = dataService;
         this.scope = $scope;
@@ -23,7 +23,7 @@ class gtTypeSetupHistoryController extends gtTypeSetupController {
         let self = this;
         this.gtTypeHistoryList = [];
         
-        //this.gtTypeHistoryListGridConfig = this.getHistoryGridConfig();
+        this.gtTypeHistoryListGridConfig = this.getHistoryGridConfig();
         this.initAttachmentBars();
         this.loadGtTypeHistory();
         
@@ -50,7 +50,7 @@ class gtTypeSetupHistoryController extends gtTypeSetupController {
         this.gttypelistGridConfig = this.getHistoryGridConfig();
         let params = {
             businessUnit: this.domain.gtType.businessUnit,
-            typeCode:     this.domain.gtType.gtype
+            gtype:     this.domain.gtType.gtype
         }
         this.gtTypeHistoryService.gtTypeHistoryList(params).then(data =>{
             if(data.message){

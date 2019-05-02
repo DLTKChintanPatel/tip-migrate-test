@@ -1,3 +1,4 @@
+// LINT_TAG 2E3FDC5637F466CB920BC3903A523C2C89B0C8427B5011E0546A06F7E0163986
 'use strict';
 import $log from 'hlog';
 
@@ -12,8 +13,11 @@ class AuditProcessDomain {
         this.fracasIdentifierList = [];
         this.factoryCodes =[];
         this.currentAuditRecordIndex = 0;
-        this.amPwadmin = "";
+        this.amPwadmin = null;
         this.query = "";
+        this.caRequired = false;
+        this.auditCriteriaAndDetails = null;
+        this.recordChanged = false;
     }
 
     dumpToLog(){
@@ -36,7 +40,8 @@ class AuditProcessDomain {
         this.amType = [];
         this.isFromUIConfiguration = false;
         this.mapSource = [];
-
+        this.isAuditReadOnly = true;
+        this.auditCriteriaAndDetails = null;
     }
 
     setCurrentGridResults(results){

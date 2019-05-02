@@ -20,7 +20,7 @@
         <button class="btn" ng-disabled="!vm.pdService.canDelete || vm.pdService.canSave" ng-show="vm.pdService.currentlyActive" title="Delete" ng-click="vm.deletePO()"><i class="glyphicon glyphicon-minus noMargin"></i></button>
         <button class="btn" ng-disabled="!vm.pdService.canSave" title="Save" ng-click="vm.savePO()"><i class="glyphicon glyphicon-ok noMargin"></i></button>
         <button class="btn" ng-disabled="!vm.pdService.canSave" title="Save" ng-click="vm.cancelPO()"><i class="glyphicon glyphicon-remove noMargin"></i></button>   </button>  
-        <!-- <button class="btn" ng-attr-title="{{vm.vari[0].AUDIT_TRAIL}}" ng-click="vm.displayAuditTrail()"><i class="fa fa-history"></i></button> -->
+        <button class="btn" ng-disabled="!vm.pdService.currentPOLine" ng-attr-title="{{vm.vari[0].AUDIT_TRAIL}}" ng-click="vm.displayAuditTrail()"><i class="fa fa-history"></i></button>
         <button class="btn" title="Download" ng-click="vm.downloadReport()"><i class="glyphicon glyphicon-download-alt noMargin"></i></button>                    
         <button class="btn btn-primary btn-xs" type="button" name="button" ng-hide="!vm.viewReactivateButton()" ng-click="vm.reactivatePO()">{{vm.vari[0].REACTIVATE}}</button>
     </div>
@@ -64,9 +64,9 @@
                 </a>
             </li>
             <li id="commHeader" role="presentation" ui-sref-active="active" style="max-width:10em">
-                <a id="tabGridView" ng-attr-title="{{vm.vari[0].GRID_VIEW}}" class="inner_tab wrap-lablel" ui-sref="app.suppliermanagement.purchasingdetail.gridview"
+                <a id="tabGridView" ng-attr-title="{{vm.vari[0].LIST}}" class="inner_tab wrap-lablel" ui-sref="app.suppliermanagement.purchasingdetail.gridview"
                     aria-controls="tab_disposition" role="tab">
-                    {{vm.vari[0].GRID_VIEW}}
+                    {{vm.vari[0].LIST}}
                 </a>
             </li>
             <li id="commBody" role="presentation" ui-sref-active="active" style="max-width:10em">
@@ -92,6 +92,33 @@
     </div>
 </div>
 </div>
+
+<div class="modal" id="poAuditTrailModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+    <div class="modal-dialog" role="document" style="margin-top: 40px; width: 80%; height: 700px;">
+        <div class="modal-content">
+            <div class="modal-header text-center">
+                <div class="center-text">
+                    <h5 class="modal-title " ng-attr-title="{{vm.vari[0].AUDIT_TRAIL}}">
+                        {{vm.vari[0].AUDIT_TRAIL}}
+                    </h5>
+                </div>
+                <div class="pull-right">
+                    <button type="button" class="btn btn-primary" data-dismiss="modal" ng-attr-title="{{vm.vari[0].OK }}">
+                        {{ vm.vari[0].OK }}
+                    </button>
+                </div>
+            </div>
+            <div class="modal-body">
+                <div class="row">
+                    <div class="col-md-12">
+                        <tipgrid gridcontainer="vm.poAuditGridContainer" gridconfig="vm.poAuditGridConfig" results="vm.poAuditGridData" lang="vm.vari[0]" pagescope="vm"></tipgrid>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
 
 <!-- Documents warning model -->
 <div class="modal" id="warningMess" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">

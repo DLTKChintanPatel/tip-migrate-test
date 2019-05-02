@@ -1,8 +1,8 @@
-// LINT_TAG BA2D9703D1B0722F2BABC5FFC008F6387369D0DEC4C9D203ADC12150991EB455
+// LINT_TAG E6CBBD0B4FCB88CC07A2F600C55223374EFBCB5DD4FC2E80EEF5A8FA28CB2CBD
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
-import { gridGetSelectedRowKeys, getGridInstance, gridGetRowIndexByKey, gridGetSelectedRowsDataAll } from '../../grid/grid.controller';
+import { gridGetSelectedRowKeys, getGridInstance, gridGetRowIndexByKey, gridGetSelectedRowsDataAll, gridDoubleClick } from '../../grid/grid.controller';
 var parentScope = {};
 var componentScope;
 
@@ -29,6 +29,7 @@ class LinkedCaCreationPromptController {
         this.propertyMap = params.propertyMap;
         this.allowLetterSelect = params.allowLetterSelect;
         this.defaultLine = params.defaultLine;
+        this.caDataField = params.caDataField;
     }
 
     isNullOrEmpty(field){
@@ -44,7 +45,7 @@ class LinkedCaCreationPromptController {
             if (this.parentLines && this.parentLines.length > 0) {
                 this.letterDataGridConfig = this.getLetterDataGridConfig();
                 for (let i = 0; i < this.parentLines.length; i++) {
-                    if (!this.parentLines[i].canumber) {    //TODO
+                    if (!this.parentLines[i][this.caDataField]) {    //TODO
                         this.lettersForCreateCAListData.push(this.parentLines[i]);
                     }
                 }
@@ -100,7 +101,7 @@ class LinkedCaCreationPromptController {
                 if (this.caTypeListGridData.length > 1) {
                     angular.element('#caTypeModal').modal('show');
                 } else if (this.caTypeListGridData.length == 1) {
-                    this.createCaWithCaType(this.caTypeListGridData[0].type)
+                    this.createCaWithCaType(this.caTypeListGridData[0])
                 } else {
                     this.warningMessage = this.vari[0].NO_TYPES_AVAILABLE;
                     angular.element('#warningMessLinedCaCreate').modal('show');
@@ -266,6 +267,9 @@ class LinkedCaCreationPromptController {
         gridConfig.onRowClick = (e) => {
             $log.info('onRowClick', e);
             e.component.selectRows(e.key, false);
+            if (gridDoubleClick(e)) {
+                this.selectedCaType();
+            }
         };
         return gridConfig;
     }

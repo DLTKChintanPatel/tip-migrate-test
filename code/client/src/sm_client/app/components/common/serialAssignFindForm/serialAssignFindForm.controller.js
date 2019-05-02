@@ -112,6 +112,7 @@ class SerialAssignFindFormController {
             {
                 "alignment": 'center',
                 "dataField": 'opdatetime',
+                "dataType": 'date',
                 "caption":   lang.DATE_OF_OPERATION,
             },
             {

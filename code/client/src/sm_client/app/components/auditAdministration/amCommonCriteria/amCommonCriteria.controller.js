@@ -1,4 +1,4 @@
-// LINT_TAG C455DED3216EE88BBAE9FA2D92284642F359D6229F0CCE577120A886FD2BD47C
+// LINT_TAG 187ADEEB9FE1502E8F97ECFC71B7AB2D107E3DBC0C38D5EE89AC818CB403F416
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -16,7 +16,7 @@ class AmCommonCriteriaController extends ComponentController {
             this.domain.accessType = $stateParams.accessType
         }
 
-        this.domain.isScreenReadOnly = this.domain.accessType !== "E";
+        this.domain.isScreenReadOnly = this.domain.accessType !== "E" || (this.domain.selectedListRow && this.domain.selectedListRow.businessUnit != this.userData.businessUnit);
 
         this.vari = this.dataService.returnLanguage();
 
@@ -29,16 +29,24 @@ class AmCommonCriteriaController extends ComponentController {
         return this.domain.ipSetup && this.domain.ipSetup.reqCritApproval === 'T';
     }
 
+    markRecordChanged() {
+        this.domain.recordChanged = true;
+    }
+
+    clearRecordChanged() {
+        this.domain.recordChanged = false;
+    }
+
     setRecord ( record, scope ) {
         this.domain.modifiedCritRecord = null;
         this.domain.selectedListRow = record;
+        this.clearRecordChanged();
         this.domain.recordCreationInProcess = false;
-        this.domain.deleteDisable = false;
-        this.domain.createNewDisable = false;
         //this.domain.createNewDisable = false;
-        this.updateButtons();
+        //this.updateButtons();
         this.updateHeaderInfo( record );
         this.updateTextRevision();
+        this.domain.isScreenReadOnly = this.domain.accessType !== "E" || (this.domain.selectedListRow && this.domain.selectedListRow.businessUnit != this.userData.businessUnit);
         this.critCodeScope.$broadcast( 'CRIT_RECORD_CHANGED_OR_SAVED_OR_CANCELED' );
     }
 
@@ -53,7 +61,7 @@ class AmCommonCriteriaController extends ComponentController {
         this.domain.saveDataDisable = false;
         this.domain.createNewDisable = true;
         this.domain.deleteDisable = true;
-        this.updateButtons();
+        //this.updateButtons();
     }
 
     removeHeadAndBodyTagsFromHTML ( memoText ) {
@@ -84,6 +92,26 @@ class AmCommonCriteriaController extends ComponentController {
     }
 
     // Navigation
+    allowPrev() {
+        if(this.domain.recordChanged) {
+            return false;
+        }
+        if(this.domain.currentGridResults && this.domain.currentCritRecordIndex > 0) {
+            return true;
+        }
+        return false;
+    }
+
+    allowNext() {
+        if(this.domain.recordChanged) {
+            return false;
+        }
+        if(this.domain.currentGridResults && this.domain.currentCritRecordIndex < (this.domain.currentGridResults.length - 1) ) {
+            return true;
+        } 
+        return false;
+    }
+
     prevRecord () {
         $log.info( 'prevRecord' );
         if ( !this.checkIfUnsavedDataAvailable() ) {
@@ -181,7 +209,7 @@ class AmCommonCriteriaController extends ComponentController {
         this.domain.createNewDisable = false;
         this.domain.deleteDisable = false;
         this.domain.recordCreationInProcess = false;
-        this.updateButtons();
+        //this.updateButtons();
         this.updateTextRevision();
         this.critCodeScope.$broadcast( 'CRIT_RECORD_CHANGED_OR_SAVED_OR_CANCELED' );
     }
@@ -491,12 +519,12 @@ class AmCommonCriteriaController extends ComponentController {
         }
     }
 
-    updateButtons () {
-        $( '#createNewCritButton' ).prop( 'disabled', this.domain.createNewDisable );
-        $( '#deleteRecordButton' ).prop( 'disabled', this.domain.deleteDisable );
-        $( '#saveRecordButton' ).prop( 'disabled', this.domain.saveDataDisable );
-        $( '#cancelRecordChangesButton' ).prop( 'disabled', this.domain.saveDataDisable );
-    }
+    // updateButtons () {
+    //     $( '#createNewCritButton' ).prop( 'disabled', this.domain.createNewDisable );
+    //     $( '#deleteRecordButton' ).prop( 'disabled', this.domain.deleteDisable );
+    //     $( '#saveRecordButton' ).prop( 'disabled', this.domain.saveDataDisable );
+    //     $( '#cancelRecordChangesButton' ).prop( 'disabled', this.domain.saveDataDisable );
+    // }
 
     checkGoingToStateToSaveModifiedData () {
         let goingToState = super.getGoingToState();

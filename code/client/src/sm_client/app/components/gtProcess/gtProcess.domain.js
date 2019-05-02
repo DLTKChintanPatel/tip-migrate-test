@@ -1,4 +1,4 @@
-// LINT_TAG 917F4399D78D988E8131478B8BA6D82BAF7CD6C79F9A7A792CD1819DAAA65BB6
+// LINT_TAG 96C0AD50EFED16B3FCB4D6DCA8EE0158A0817E05666B251730B7030D2E45A381
 'use strict';
 import $log from 'hlog';
 
@@ -12,7 +12,34 @@ class GtProcessDomain {
         this.gtProcessListGridData = [];
         this.flagChange = false;
         this.gtMapSource = null;
+        this.gtSelectRow = [];
+        this.recordEdited = false;
+        this.newRecord = false;
+        this.selectedGtProcessData = [];
+        this.toolCriteria = [];
     }
+
+    createRecord(){
+        this.recordEdited = true;
+        this.newRecord = true;
+    }
+    
+    saveCancel(){
+        this.recordEdited = false;
+        this.newRecord = false;
+        this.commentUpdated = false;
+        this.attachmentUpdated = false;
+    }
+
+    setToolCriteria(data){
+        this.toolCriteria = angular.copy(data);
+        this.toolCriteriaOrg = angular.copy(data);
+    }
+
+    resetToolCriteria(){
+        this.toolCriteria = angular.copy(this.toolCriteriaOrg);
+    }
+
 
     static factory () {
         return new GtProcessDomain();

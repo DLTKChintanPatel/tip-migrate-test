@@ -1,4 +1,4 @@
-// LINT_TAG 84B879EABA4FB0912D2B54983FAEB8DD42C9088F4293760EB84979B36E9E69B6
+// LINT_TAG 3FDD77DED1D55B2FA4BB0B898249906490DF4C65F604980E46E04E0843E35C9B
 'use strict';
 import $log from 'hlog';
 import ncReportsController from '../ncReports.controller';
@@ -25,9 +25,23 @@ class ncDailyActivityLogController extends ncReportsController {
         this.record.dateFrom = fromDate;
 
         this.activate();
+        let self = this;
+        $scope.$on('tip:logout', () => {
+            self.removeOrAddListeners(false);
+            var doLogout = self.cleanup("tip:logout");
+            if (angular.isUndefined(doLogout)) {
+                doLogout = true;
+            }
+            if (doLogout) {
+                self.logout(true);
+            } else {
+                self.springlogout();
+            }
+        });
     }
 
     activate(){
+        super.activate();
         this.ncTypes = [];
         this.ncDailyActivityLogService.getNcTypeList( "", "" )
             .then( data => {

@@ -23,9 +23,8 @@ class CACategoryController extends ComponentController {
         this.domain.createNewDisable = true;
         this.domain.deleteDisable = true;
         this.domain.saveDataDisable = true;
-        this.domain.saveDataDisable = true;
-        if (this.userData.menuAccessMap.ACfrmGApprGroups330) {
-            if (this.userData.menuAccessMap.ACfrmGApprGroups330.accessType == "E") {
+        if (this.userData.menuAccessMap.CAfrmCaDiscrepCatCodes168) {
+            if (this.userData.menuAccessMap.CAfrmCaDiscrepCatCodes168.accessType == "E") {
                 this.domain.viewOnly = false;
                 this.domain.createNewDisable = false;
             }

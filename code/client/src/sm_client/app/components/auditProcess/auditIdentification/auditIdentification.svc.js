@@ -1,4 +1,4 @@
-// LINT_TAG B95C549FD035A900B4C0C15FFBD73AACCC2BC10C3689D49CD967F76222DDFD1A
+// LINT_TAG 6BBB47B9B8913CA4C9083FA7B52B7C4278C37F23CD3035AD0401C9157476FECF
 'use strict';
 import $log from 'hlog';
 
@@ -56,6 +56,22 @@ class AuditIdentificationService
         return this.dataService.auditInitiate(request).then(result => result.data);
     }
 
+    getSavedCustomElementDataForAm ( request ) {
+        return this.dataService.getSavedCustomElementDataForAm( request ).then( result => result.data );
+    }
+
+    saveCustomElementDataForAm ( request ) {
+        return this.dataService.saveCustomElementDataForAm( request ).then( result => result.data );
+    }
+    
+    getAllCustomElements ( params ) {
+        return this.dataService.getAllCustomElements( params ).then( result => result.data );
+    }
+    
+    updateRecordsToElementsRelation ( params ) {
+        return this.dataService.updateRecordsToElementsRelation( params ).then( result => result.data );
+    }
+
     getProcessCodeListGridColumns(lang, $scope, $compile) {
         let columns = [
             {
@@ -79,7 +95,8 @@ class AuditIdentificationService
             }, {
                 alignment: 'center',
                 dataField: 'dateModified',
-                caption: lang.DATE_REVISED
+                caption: lang.DATE_REVISED,
+                dataType : 'date'
             }, {
                 alignment: 'center',
                 dataField: 'businessUnit',
@@ -116,7 +133,8 @@ class AuditIdentificationService
             }, {
                 alignment: 'center',
                 dataField: 'dateModified',
-                caption: lang.DATE_REVISED
+                caption: lang.DATE_REVISED,
+                dataType : 'date'
             }, {
                 alignment: 'center',
                 dataField: 'businessUnit',
@@ -153,7 +171,8 @@ class AuditIdentificationService
             }, {
                 alignment: 'center',
                 dataField: 'dateModified',
-                caption: lang.DATE_REVISED
+                caption: lang.DATE_REVISED,
+                dataType : 'date'
             }, {
                 alignment: 'center',
                 dataField: 'businessUnit',
@@ -190,7 +209,8 @@ class AuditIdentificationService
             }, {
                 alignment: 'center',
                 dataField: 'dateModified',
-                caption: lang.DATE_REVISED
+                caption: lang.DATE_REVISED,
+                dataType : 'date'
             }, {
                 alignment: 'center',
                 dataField: 'businessUnit',

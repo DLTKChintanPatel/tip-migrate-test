@@ -34,13 +34,13 @@
         <div class="row">
             <div class="col-sm-12">
                 <textarea class="form-control" rows="6" ng-change="vm.updateCommentsText()" ng-model="vm.commentText" ng-disabled="vm.isSmPartCertiViewOnly"></textarea>
-                <attachmentbar class="dropup" settings="vm.commentAttachSettings" save-parent="vm.saveCommentAttachments(attachmentGrp)" </attachmentbar>
+                <attachmentbar class="dropup" settings="vm.commentAttachSettings" save-parent="vm.saveCommentAttachments(attachmentGrp)"> </attachmentbar>
             </div>
         </div>
         <div class="fixed-footer-button" ng-if="vm.gridCanEdit">
-            <div class="div-display-inline">
+            <!-- <div class="div-display-inline">
                 <button class="btn btn-primary btn-md" type="button" name="button" ng-click="vm.savePartCertification()" ng-attr-title="{{vm.vari[0].SAVE}}">{{vm.vari[0].SAVE}}</button>
-            </div>
+            </div> -->
         </div>
     </div>
 </div>

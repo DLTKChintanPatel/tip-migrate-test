@@ -1,4 +1,4 @@
-// LINT_TAG 59BA0A8496ACC2B8C07952299D46F9E9F564C443C70469584DB2DFC35F8DEE5F
+// LINT_TAG 5B12365BE2245B048050AA9923519ECA6022603CADECD24FCB9DA6AB90B405CB
 'use strict';
 
 class AmTypeListService {
@@ -31,7 +31,8 @@ class AmTypeListService {
                 alignment: 'center',
                 dataField: 'revDate',
                 caption: lang.DATE_REVISED,
-                calculateCellValue: data => this.dataService.dateToFrmtDateDetailed(data.dateModified)
+                calculateCellValue: data => this.dataService.dateToFrmtDateDetailed(data.revDate),
+                dataType : 'date'
             },
             {
                 alignment: 'center',

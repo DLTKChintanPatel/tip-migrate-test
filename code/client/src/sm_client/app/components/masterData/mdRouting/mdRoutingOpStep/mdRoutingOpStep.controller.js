@@ -1,13 +1,13 @@
-// LINT_TAG FC9A30212711971C79F021F63BAD919E37F683224D1315A5E8C8B354281D23AE
+// LINT_TAG 802660631900EA481C1E2418498F719ECEDD70A79AABC7B1EF378ACFB8B4E6E9
 'use strict';
 import mdRoutingController from '../mdRouting.controller';
 import GridController from '../../../grid/grid.controller';
-import {gridAddRow, getGridInstance } from '../../../grid/grid.controller';
+import {gridAddRow, getGridInstance, getToolBarConfig, initGridStateStoring } from '../../../grid/grid.controller';
 import {openMassUpdateWorkOrder} from './massUpdateWorkOrder/massUpdateWorkOrder.controller';
 import $log from 'hlog';
 
 class mdRoutingOpStepController extends mdRoutingController {
-    constructor(dataService, mdroutingdomain, mdroutingOpStepservice, $state, $stateParams, $q, $scope, $timeout) {
+    constructor ( dataService, mdroutingdomain, mdroutingOpStepservice, $state, $stateParams, $q, $scope, $timeout ) {
         super( dataService, mdroutingdomain, mdroutingOpStepservice, $state,$stateParams, $q, $scope, $timeout );
         this.domain = mdroutingdomain;
         this.Scope = $scope;
@@ -21,7 +21,8 @@ class mdRoutingOpStepController extends mdRoutingController {
         this.getOperationCodes();
 
         this.opStepListGridData = [];
-        this.gridListContainer = 'gridListContainer';
+        this.gridListContainer = 'routingOpStepGridListContainer';
+        this.opStepListGenericName = "routingOpStepListGenericName";
        
 
         if(this.domain.routingData && this.domain.routingData.operationSteps){
@@ -531,6 +532,10 @@ class mdRoutingOpStepController extends mdRoutingController {
                 e.data.routingSequenceId = e.data.routingSequenceId ? e.data.routingSequenceId.toUpperCase() : null;
             }
         };
+        gridConfig.stateStoring = initGridStateStoring(self, self.gridListContainer, self.opStepListGenericName);
+        gridConfig.onToolbarPreparing = (e) => {
+            getToolBarConfig(e, self, self.gridListContainer, self.opStepListGenericName, self.gridConfigList, self.vari[0], null);
+        };
 
         return gridConfig;
     }
@@ -577,13 +582,11 @@ class mdRoutingOpStepController extends mdRoutingController {
                 dataField: 'operationCode',
                 caption: lang.OPERATION_CODE
             },
-            // {            
-            //     alignment: 'center',
-            //     dataField: '',
-            //     caption: lang.DESCRIPTION,
-            //     allowEditing: false,
-            //     cssClass:     'readonly',
-            //  },
+            {            
+                 alignment: 'center',
+                 dataField: 'operationDesc',
+                 caption: lang.DESCRIPTION,
+            },
             {            
                 alignment: 'center',  
                 dataField: 'launchExternalType',
@@ -695,6 +698,7 @@ class mdRoutingOpStepController extends mdRoutingController {
             {            
                 alignment: 'center',
                 dataField: 'hostLastImportDate',
+                dataType : 'date',
                 caption: lang.HOST_IMPORT_DATE,
                 allowEditing: false,
                 cssClass:     'readonly'
@@ -717,7 +721,7 @@ class mdRoutingOpStepController extends mdRoutingController {
 
    openMassUpdate() {
         openMassUpdateWorkOrder(this, this.oldRouteCode, this.domain.routingData.routeCode.routeRev);
-   }
+}
 
 }
 

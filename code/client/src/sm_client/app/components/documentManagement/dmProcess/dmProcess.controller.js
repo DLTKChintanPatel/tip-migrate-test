@@ -1,4 +1,4 @@
-// LINT_TAG 10CA8A106A8971E876E7CD9770B723E97E017F6C43E42A519D9E44C1C95789D5
+// LINT_TAG ADC8CC2C5DF8CBB0C679D7E7A64CC5A2D92707AB1B3D2BC7A6EBC855AA8A0710
 'use strict';
 import $log from 'hlog';
 //import documentManagementController from '../documentManagement.controller';
@@ -9,7 +9,7 @@ import { openReassignModal } from '../../common/reassigneeFindForm/reassigneeFin
 import { openLoginIdFindForm } from '../../common/loginIdFindForm/loginIdFindForm.controller';
 import { openAuditFindForm } from '../../common/auditFindForm/auditFindForm.controller';
 import { openReceiverFindForm } from '../../common/receiverFindForm/receiverFindForm.controller';
-import { openPoNumberFindForm } from '../../common/poNumberFindForm/poNumberFindForm.controller'
+import { openPoNumberFindForm } from '../../common/poNumberFindForm/poNumberFindForm.controller';
 
 class dmProcessController extends ComponentController {
     constructor(name, dmProcessService, dataService, $state, dmprocessdomain, $stateParams, $q, $scope, $compile, $location, $timeout, messageDialogBoxService, $http) {
@@ -34,8 +34,9 @@ class dmProcessController extends ComponentController {
         this.dmTypeListGridConfig = this.getDmTypeListGridConfig();
         this.dmTypeListGridData = [];
         this.inputElem = null;
+        this.messageDialogBoxService = messageDialogBoxService;
 
-        this.domain.setScreenViewOnly( this.userData.menuAccessMap.DMfrmDmProcess646.accessType === "E" ? false : true );
+        //this.domain.setScreenViewOnly( this.userData.menuAccessMap.DMfrmDmProcess646.accessType === "E" ? false : true );
         if( !this.domain.getPwadmin() ) {
             this.getPwadmin();
         } else {
@@ -236,6 +237,9 @@ class dmProcessController extends ComponentController {
     auditFindFormGridClickOK(rows){
         angular.element('#auditQuery').modal('hide');
         this.createDm.docLinkSn = rows[0].amsn;
+        this.createDm.programCode = rows[0].programCode ? rows[0].programCode : null;
+        this.createDm.factoryCode = rows[0].factoryCode ? rows[0].factoryCode : null;
+        this.createDm.location = rows[0].location ? rows[0].location : null;
         this.createDocRevision();
     }
 
@@ -247,6 +251,9 @@ class dmProcessController extends ComponentController {
     receiverFindFormGridClickOK(row){
         angular.element('#receiverQuery').modal('hide');
         this.createDm.docLinkSn = row.risn;
+        this.createDm.programCode = rows.programCode ? rows.programCode : null;
+        this.createDm.factoryCode = rows.factoryCode ? rows.factoryCode : null;
+        this.createDm.location = rows.location ? rows.location : null;
         this.createDocRevision();
     }
 
@@ -259,6 +266,10 @@ class dmProcessController extends ComponentController {
         angular.element('#poNumberQuery').modal('hide');
         this.createDm.poNumber = rows[0].poNumber;
         this.createDm.poLine = rows[0].poLine;
+        this.createDm.releaseNum = rows[0].releaseNum;
+        this.createDm.programCode = rows[0].programCode ? rows[0].programCode : null;
+        this.createDm.factoryCode = rows[0].factoryCode ? rows[0].factoryCode : null;
+        this.createDm.location = rows[0].location ? rows[0].location : null;
         this.createDocRevision();
     }
 
@@ -290,7 +301,7 @@ class dmProcessController extends ComponentController {
     allowCreate(){
         let disable = true
         if( this.pwAdmin ) {
-            if(this.pwAdmin.allowDocumentCreation === "T" && !this.domain.getScreenViewOnly() && this.domain.saveDataDisable){
+            if(this.pwAdmin.allowDocumentCreation === "T" && this.userData.menuAccessMap.DMfrmDmProcess646.accessType === "E" && this.domain.saveDataDisable){
                 disable = false;
             }
         }
@@ -471,19 +482,41 @@ class dmProcessController extends ComponentController {
             attachmentList: this.attachedDocuments,
             dmType: this.createDm.dmTypeCode,
             docRev: this.createDm.docRev,
-            documentRevision: this.createDm.documentRevision
+            documentRevision: this.createDm.documentRevision,
+            businessUnit: this.userData.businessUnit,
         }
         this.dataService.saveMultipleDmDocuments(params).then(data => {
             if (data.data.message) {
                 this.warningMessage = data.data.message;
                 angular.element("#warningMessDm").modal("show");
             } else {
+                if(data.data.documentList.length > 0){
+                    for(var i=0; i<data.data.documentList.length; i++){
+                        this.domain.dmResults.push(data.data.documentList[i]);
 
+                    }
+                    this.domain.currentDmRecordIndex = this.domain.dmResults.length-1; 
+                    this.domain.selectedListRow = this.domain.dmResults[this.domain.currentDmRecordIndex];
+                    this.domain.dmData.dmRecord = this.domain.selectedListRow;
+                    this.domain.dmData.keyword = [];
+                    this.domain.createNewDisable = false;
+                    this.domain.deleteDisable = false;
+                    this.domain.saveDataDisable = true;
+                    this.domain.makeDmCopy();
+                    if(this.$state.current.name.includes("dmparentdocument")){
+                        //this.Scope.$broadcast("SELECTED_ROW_CHANGED");
+                        this.listGridSelect(this.domain.selectedListRow, false, true);
+                    } else {
+                        this.listGridSelect(this.domain.selectedListRow, true, true);
+                        //this.$state.go( 'app.documentmanagement.dmprocess.dmevaluation.dmparentdocument', {} );
+                    }
+                }
             }
         });
     }
 
     createDmDocument(){
+        this.unlockDm();
         $log.info("createDmDocument: ", this.documentNames[0]);
         this.domain.setDefaults(this.userData, this.createDm, this.documentNames[0]);
         this.domain.saveDataDisable = false;
@@ -495,19 +528,28 @@ class dmProcessController extends ComponentController {
             }
             this.dataService.saveOrUpdateDmDocument(params).then(data => {
                 $log.info("saveOrUpdateDmDocument response: ", data);
-                if (data.data.message) {
+                if (data.data.message && data.data.message != "AUTO_PROCESS") {
                     this.warningMessage = data.data.message;
                     angular.element("#warningMessDm").modal("show");
                 } else if(data.data.dmDocument) {
+                    if(!this.domain.dmData.dmRecord.dmsn){
+                        this.domain.dmResults.push(data.data.dmDocument);
+                        this.domain.currentDmRecordIndex = this.domain.dmResults.length-1; 
+                        this.domain.selectedListRow = data.data.dmDocument;
+                    }
                     this.domain.dmData.dmRecord = data.data.dmDocument;
                     this.domain.dmData.keyword = data.data.dmDocumentToKeywordList ;
                     this.domain.createNewDisable = false;
                     this.domain.deleteDisable = false;
                     this.domain.saveDataDisable = true;
+                    this.domain.makeDmCopy();
                     if(this.$state.current.name.includes("dmparentdocument")){
                         this.Scope.$broadcast("SELECTED_ROW_CHANGED");
                     } else {
                         this.$state.go( 'app.documentmanagement.dmprocess.dmevaluation.dmparentdocument', {} );
+                    }
+                    if (data.data.message && data.data.message === "AUTO_PROCESS") {
+                        this.processDm();
                     }
                     
                 }
@@ -703,34 +745,38 @@ class dmProcessController extends ComponentController {
             } else {
                 this.dmProcessValid = {};
                 //set approvals if processing to WA
-                if(params.dmStatus == "WE"){
+                if(data.data.dmApprGroup && data.data.dmApprGroup.length > 0){
                     this.domain.dmData.approvals = data.data.dmApprGroup;
                 }
                 //set new dmRecord
                 this.domain.dmData.dmRecord = angular.copy(data.data.dmDocument);
+                if(this.domain.dmData.dmRecord) {
+                    //reset domain copy
+                    this.domain.makeDmCopy();
 
-                //reset domain copy
-                this.domain.makeDmCopy();
-
-                //show the failed children processed
-                if(data.data.childDocsFailures != null && data.data.childDocsFailures.length > 0){
-                    let childDocsFailureList = [];
-                    for(var i = 0;i < data.data.childDocsFailures.length; i++){
-                        childDocsFailureList.push(data.data.childDocsFailures[i].dmsn);
+                    //show the failed children processed
+                    if(data.data.childDocsFailures != null && data.data.childDocsFailures.length > 0){
+                        let childDocsFailureList = [];
+                        for(var i = 0;i < data.data.childDocsFailures.length; i++){
+                            childDocsFailureList.push(data.data.childDocsFailures[i].dmsn);
+                        }
+                        this.warningMessage = this.vari[0].FAILED_TO_PROCESS_CHILD_DOCS;
+                        this.warningMessage = this.warningMessage.replace("%1%", childDocsFailureList.toString());
+                        angular.element("#warningMessDm").modal("show");
                     }
-                    this.warningMessage = this.vari[0].FAILED_TO_PROCESS_CHILD_DOCS;
-                    this.warningMessage = this.warningMessage.replace("%1%", childDocsFailureList.toString());
-                    angular.element("#warningMessDm").modal("show");
-                }
 
-                if(params.dmStatus == "WE") {
-                    this.$state.go( 'app.documentmanagement.dmprocess.dmapprovals', {} );
-                } else if (params.dmStatus == "WA"){
-                    this.$state.go( 'app.documentmanagement.dmprocess.dmrelease', {} );
-                } else if (params.dmStatus == "WR"){
-                    this.$state.go( 'app.documentmanagement.dmprocess.dmreleaseddocument', {} );
-                }else if (params.dmStatus == "REL"){
-                    this.$state.go( 'app.documentmanagement.dmprocess.dmevaluation.dmparentdocument', {} );
+                    if(this.domain.dmData.dmRecord.dmStatus == "WE") {
+                        this.$state.go( 'app.documentmanagement.dmprocess.dmevaluation.dmparentdocument', {} );
+                    } else if (this.domain.dmData.dmRecord.dmStatus == "WA"){
+                        this.$state.go( 'app.documentmanagement.dmprocess.dmapprovals', {} );
+                    } else if (this.domain.dmData.dmRecord.dmStatus == "WR"){
+                        this.$state.go( 'app.documentmanagement.dmprocess.dmrelease', {} );
+                    }else if (this.domain.dmData.dmRecord.dmStatus == "REL"){
+                        this.$state.go( 'app.documentmanagement.dmprocess.dmreleaseddocument', {} );
+                    }
+                } else {
+                    this.warningMessage = this.vari[0].UNABLE_TO_PROCESS_DM_DUE_TO_UNKNOWN_ERROR;
+                    angular.element("#warningMessDm").modal("show");
                 }
             }
         });
@@ -827,10 +873,10 @@ class dmProcessController extends ComponentController {
         this.listGridSelect(this.domain.dmResults[this.domain.currentDmRecordIndex], false);
     }
 
-    listGridSelect(rowData, nav) {
+    listGridSelect(rowData, nav, override) {
         $log.info('listGridSelect', rowData);
-        if (rowData) {
-
+        if (rowData && (this.domain.dmData.dmRecord == null || rowData.dmsn != this.domain.dmData.dmRecord.dmsn || override)) {
+            this.unlockDm();
             self = this;
             this.domain.currentDmRecordIndex = this.domain.dmResults.indexOf(rowData);
             this.domain.selectedListRow = this.domain.dmResults[this.domain.currentDmRecordIndex];
@@ -841,10 +887,22 @@ class dmProcessController extends ComponentController {
                 "dmsn": rowData.dmsn,
                 "rowBu": rowData.businessUnit,
                 "businessUnit": self.userData.businessUnit,
+                "loginId": self.userData.loginId,
+                "lockRecord": self.userData.menuAccessMap.DMfrmDmProcess646.accessType === "E" ? true : false
             };
             this.dataService.getDmRecord(request)
                 .then(data => {
-                    if (!data.message || data.messageType === 'INFO') {
+                    if (!data.data.message || data.data.messageType === 'INFO') {
+                        if(data.data.messageType === 'INFO'){
+                            this.domain.screenViewOnly = true;
+                            // this.okAction = () => { angular.element('#warningMessDm').modal('hide'); };
+                            // this.warningMessage = data.data.message;
+                            // angular.element('#warningMessDm').modal('show');
+                            let warningMessage = data.data.message;
+                            this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                        } else {
+                            this.domain.screenViewOnly = false;
+                        }
                         self.domain.setDmData(data.data);
                         if(nav){
                             if(data.data.dmRecord.dmStatus == "WE") {
@@ -862,12 +920,42 @@ class dmProcessController extends ComponentController {
                         this.Scope.$broadcast("SELECTED_ROW_CHANGED");
                     }
                 });
+        } else if (rowData && nav && this.domain.dmData.dmRecord) {
+            if(this.domain.dmData.dmRecord.dmStatus == "WE") {
+                this.$state.go( 'app.documentmanagement.dmprocess.dmevaluation.dmparentdocument', {} );
+            } else if (this.domain.dmData.dmRecord.dmStatus == "WA"){
+                this.$state.go( 'app.documentmanagement.dmprocess.dmapprovals', {} );
+            } else if (this.domain.dmData.dmRecord.dmStatus == "WR"){
+                this.$state.go( 'app.documentmanagement.dmprocess.dmrelease', {} );
+            } else if (this.domain.dmData.dmRecord.dmStatus == "REL"){
+                this.$state.go( 'app.documentmanagement.dmprocess.dmreleaseddocument', {} );
+            } else {
+                this.$state.go( 'app.documentmanagement.dmprocess.dmevaluation.dmparentdocument', {} );
+            }
+        }
+    }
+
+    unlockDm(){
+        //use copy data to ensure that the old record gets unlocked when creating new
+        if(this.domain.copyDmData && this.domain.copyDmData.dmRecord && this.domain.copyDmData.dmRecord.dmsn && !this.domain.screenViewOnly){
+            let request = {
+                "businessUnit": this.userData.businessUnit,
+                "loginId": this.userData.loginId,
+                "dmsn": this.domain.copyDmData.dmRecord.dmsn
+            };
+            this.dataService.unlockDocument(request)
+                .then(data => {
+                    if (data.data.message && data.data.message != 'Lock has been removed'){
+                        let warningMessage = data.data.message;
+                        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                    }
+                });
         }
     }
 
     allowReverse(){
         //defaults no record or record edited
-        if(!this.domain.dmData.dmRecord || !this.domain.saveDataDisable || !this.pwAdmin){
+        if(!this.domain.dmData.dmRecord || !this.domain.saveDataDisable || !this.pwAdmin || this.domain.screenViewOnly){
             return true;
         }
         if(!this.domain.dmData.dmType){
@@ -1011,7 +1099,7 @@ class dmProcessController extends ComponentController {
 
     allowReassign(){
         //defaults no record or record edited
-        if(!this.domain.dmData.dmRecord || !this.domain.saveDataDisable || !this.pwAdmin){
+        if(!this.domain.dmData.dmRecord || !this.domain.saveDataDisable || !this.pwAdmin || this.domain.screenViewOnly){
             return true;
         }
         if(!this.domain.dmData.dmType){
@@ -1100,7 +1188,7 @@ class dmProcessController extends ComponentController {
 
     subscribeDisable(){
         //defaults no record or record edited
-        if(!this.domain.dmData.dmRecord || !this.domain.saveDataDisable || !this.pwAdmin){
+        if(!this.domain.dmData.dmRecord || !this.domain.saveDataDisable || !this.pwAdmin || this.domain.screenViewOnly){
             return true;
         }
         if(this.pwAdmin.allowSubscribeOwnLogin === "T" || this.pwAdmin.allowSubscribeAllLogin === "T"){
@@ -1303,6 +1391,7 @@ class dmProcessController extends ComponentController {
             {
                 alignment: 'center',
                 dataField: 'dateModified',
+                dataType : 'date',
                 caption: lang.DATE_REVISED,
                 allowEditing: false,
                 cssClass: 'readonly'

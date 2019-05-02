@@ -1,4 +1,4 @@
-// LINT_TAG F427CFFF63987D6A14D22A7977A8ED7B00264BBE5CB4016BF0995812BEF37081
+// LINT_TAG C7526E846041A63262B38FA6C84EE2251FE1E47A77F027B8485B366C8D21A438
 'use strict';
 import $log from 'hlog';
 import DocumentViewerController from '../documentViewer.controller';
@@ -8,7 +8,7 @@ import NodeViewController from '../../nodeView/nodeView.controller';
 import { getGridInstance, getToolBarConfig, initGridStateStoring, activatePivotGrid, updatePivotGridConfig } from '../../grid/grid.controller';
 
 class DocumentViewerListController extends DocumentViewerController {
-    constructor(documentViewerListService, dataService, $state, documentviewerdomain, $stateParams, $q, $scope, $location, $timeout, restService) {
+    constructor(documentViewerListService, dataService, $state, documentviewerdomain, $stateParams, $q, $scope, $location, $timeout, restService, $http) {
         super('documentViewerList', dataService, documentviewerdomain,documentViewerListService, $state, $stateParams, $q, $scope, $timeout, $location);
         this.scope = $scope;
         this.state = $state;
@@ -24,6 +24,7 @@ class DocumentViewerListController extends DocumentViewerController {
         this.treeViewListGridContainer = 'treeViewListGridContainer';
         this.rowClickCount = 0;
         var self = this;
+        this.$http = $http;
 
         //dynamic setting of column width
         this.chartWidth = "col-md-12";
@@ -172,49 +173,106 @@ class DocumentViewerListController extends DocumentViewerController {
         this.downloadFile(data);
     }
 
+    // downloadFile(data) {
+
+    //     this.API_BASE_URL = this.restService.getUrl();
+    //     var url = this.API_BASE_URL + 'downloadDMDocument';
+    //     var form = document.createElement("form");
+    //     form.method = "POST";
+    //     form.action = url;
+    //     form.encoding = "application/x-www-form-urlencoded";
+
+    //     var hiddenField = document.createElement("input");
+    //     hiddenField.setAttribute("type", "hidden");
+    //     hiddenField.setAttribute("name", "dmsn");
+    //     hiddenField.setAttribute("value", data.dmsn);
+    //     form.appendChild(hiddenField);
+
+    //     hiddenField = document.createElement("input");
+    //     hiddenField.setAttribute("type", "hidden");
+    //     hiddenField.setAttribute("name", "docRev");
+    //     hiddenField.setAttribute("value", data.docRev);
+    //     form.appendChild(hiddenField);
+
+    //     hiddenField = document.createElement("input");
+    //     hiddenField.setAttribute("type", "hidden");
+    //     hiddenField.setAttribute("name", "fileName");
+    //     hiddenField.setAttribute("value", data.fileName);
+    //     form.appendChild(hiddenField);
+
+    //     hiddenField = document.createElement("input");
+    //     hiddenField.setAttribute("type", "hidden");
+    //     hiddenField.setAttribute("name", "businessUnit");
+    //     hiddenField.setAttribute("value", data.businessUnit);
+    //     form.appendChild(hiddenField);
+
+    //     hiddenField = document.createElement("input");
+    //     hiddenField.setAttribute("type", "hidden");
+    //     hiddenField.setAttribute("name", "_csrf");
+    //     hiddenField.setAttribute("value", this.xsrf);
+    //     form.appendChild(hiddenField);
+
+    //     document.body.appendChild(form);
+    //     form.submit();
+    //     document.body.removeChild(form);
+    //     return form.data;
+    // }
+
     downloadFile(data) {
-
-        this.API_BASE_URL = this.restService.getUrl();
+        let self = this;
+        this.API_BASE_URL = this.dataService.API_BASE_URL;
         var url = this.API_BASE_URL + 'downloadDMDocument';
-        var form = document.createElement("form");
-        form.method = "POST";
-        form.action = url;
-        form.encoding = "application/x-www-form-urlencoded";
+        let downloadFileParams = {}
+        downloadFileParams.dmsn = data.dmsn;
+        downloadFileParams.docRev = data.docRev;
+        downloadFileParams.fileName = data.fileName;
+        downloadFileParams.businessUnit = data.businessUnit;
+        downloadFileParams.useDmDocument = true;
+        downloadFileParams._csrf = this.xsrf;
+        this.dataService.updateRequests(false); //Show load panel
+        return this.$http({
+            method: 'POST',
+            url: url,
+            data: 'dmsn=' + data.dmsn + '&docRev=' + data.docRev + '&fileName=' + data.fileName + '&businessUnit=' + data.businessUnit + '&useDmDocument=' + true + '&_csrf=' + data._csrf,
+            headers: {
+                'Content-Type': 'application/x-www-form-urlencoded; charset=UTF-8',
+                'Accept': 'text/html, */*'
+            },
+            responseType: 'arraybuffer'
+        }).then(function (resp, status) {
+            self.dataService.updateReponses(false); //Hide load panel
+            let respData = resp.data;
+            console.log('success');
+            let headers = new Headers();
 
-        var hiddenField = document.createElement("input");
-        hiddenField.setAttribute("type", "hidden");
-        hiddenField.setAttribute("name", "dmsn");
-        hiddenField.setAttribute("value", data.dmsn);
-        form.appendChild(hiddenField);
+            var filename = headers['x-filename'];
+            var contentType = headers['content-type'];
 
-        hiddenField = document.createElement("input");
-        hiddenField.setAttribute("type", "hidden");
-        hiddenField.setAttribute("name", "docRev");
-        hiddenField.setAttribute("value", data.docRev);
-        form.appendChild(hiddenField);
+            var linkElement = document.createElement('a');
+            try {
+                var blob = new Blob([respData], { type: contentType });
+                var downloadUrl = window.URL.createObjectURL(blob);
 
-        hiddenField = document.createElement("input");
-        hiddenField.setAttribute("type", "hidden");
-        hiddenField.setAttribute("name", "fileName");
-        hiddenField.setAttribute("value", data.fileName);
-        form.appendChild(hiddenField);
+                linkElement.setAttribute('href', downloadUrl);
+                linkElement.setAttribute("download", data.fileName);
 
-        hiddenField = document.createElement("input");
-        hiddenField.setAttribute("type", "hidden");
-        hiddenField.setAttribute("name", "businessUnit");
-        hiddenField.setAttribute("value", data.businessUnit);
-        form.appendChild(hiddenField);
-
-        hiddenField = document.createElement("input");
-        hiddenField.setAttribute("type", "hidden");
-        hiddenField.setAttribute("name", "_csrf");
-        hiddenField.setAttribute("value", this.xsrf);
-        form.appendChild(hiddenField);
-
-        document.body.appendChild(form);
-        form.submit();
-        document.body.removeChild(form);
-        return form.data;
+                var clickEvent = new MouseEvent("click", {
+                    "view": window,
+                    "bubbles": true,
+                    "cancelable": false
+                });
+                linkElement.dispatchEvent(clickEvent);
+            } catch (ex) {
+                console.log(ex);
+            }
+            return true;
+        },
+            function (response) {
+                self.dataService.updateReponses(false);
+                console.log('error');
+                return false;
+            }
+        );
     }
     
 

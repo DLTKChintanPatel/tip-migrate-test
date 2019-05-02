@@ -1,4 +1,4 @@
-// LINT_TAG 50C525586409F2A8E99AD4CACF0D70BCC44F39291C58EA39490C0984634EBC24
+// LINT_TAG CC3FFB98604C985B52F2057F4ADB9FAE93C7EF82585BD942CACFE110328A7BDA
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -15,6 +15,7 @@ class SupplierMasterController extends ComponentController{
         if (!this.vari){
             this.initLanguage($timeout);
         }  
+        this.$state = $state;
         this.userData = this.dataService.getUser().getUserData();
         this.activateBySiteCode = this.userData.businessUnitObj.activateSupplierBySiteCode == 'T'? true : false;
         this.buildAccessMap();
@@ -151,12 +152,7 @@ class SupplierMasterController extends ComponentController{
     }
 
     checkUserPermission(module) {
-        let permName;
-        if ( this.userData.restrictSupplier ) {
-            permName = "PS" + module;
-        } else {
-            permName = "SR" + module;
-        }
+        let permName = "SR" + module;
         if ( !this.userData.menuAccessMap[permName] ) {
             return "";
         } else if ( this.userData.menuAccessMap[permName].accessType == "V" ) {
@@ -336,6 +332,32 @@ class SupplierMasterController extends ComponentController{
                     this.dmPwadmin = data.data.dmPwadmin;
                 }
             } );
+    }
+
+    createSupplier(){
+        this.domain.isCreating = true;
+        if(this.$state.current.name.includes('smgeneral')){
+            this.domain.dataEdited = true;
+            this.scope.$broadcast('SR_RECORD_CREATE');
+        } else {
+            this.domain.dataEdited = true;
+            this.$state.go("app.suppliermaster.smgeneral");
+        }
+    }
+
+    saveChanges(){
+        this.scope.$broadcast('SR_RECORD_SAVE');
+    }
+
+    cancelChanges(){
+        this.domain.dataEdited = false;
+        this.domain.isCreating = false;
+        if(this.domain.supplierSelected){
+            this.scope.$broadcast('SR_RECORD_CANCEL');
+        } else {
+            this.$state.go("app.suppliermaster.supplierquery");
+        }
+        
     }
 
 }

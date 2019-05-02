@@ -1,4 +1,4 @@
-// LINT_TAG 2ADE9A3AB0B5F57262296DFEEF781582ADB1C46F162E41C95F199811F993857A
+// LINT_TAG 6155F1A17362A1F9D1233BAFB20EB548FE5D55DAD68C2A9C20410C6263C68B99
 'use strict';
 import angular from 'angular';
 import 'angular-ui-router';
@@ -22,6 +22,8 @@ import partFamilyFindForm from '../../common/partFamilyFindForm/partFamilyFindFo
 import customerFindForm from '../../common/customerFindForm/customerFindForm';
 import alternatePartFindForm from '../../common/alternatePartFindForm/alternatePartfindForm';
 import partGroupFindForm from '../../common/partGroupFindForm/partGroupFindForm';
+import manufacturerFindForm from '../../common/manufacturerFindForm/manufacturerFindForm';
+import ZoomMemoForm from '../../common/zoomMemoForm/zoomMemoForm';
 
 let riMaintenanceIdentification = angular.module('riMaintenanceIdentification', [
     'ui.router','dx','ngSanitize','app.common', 'grid', 'supplierfindform',
@@ -40,7 +42,9 @@ let riMaintenanceIdentification = angular.module('riMaintenanceIdentification', 
     partFamilyFindForm.name,
     customerFindForm.name,
     alternatePartFindForm.name,
-    partGroupFindForm.name
+    partGroupFindForm.name,
+    manufacturerFindForm.name,
+    ZoomMemoForm.name
 ])
     .config(($stateProvider, $urlRouterProvider)=>{
         $urlRouterProvider.otherwise('/');

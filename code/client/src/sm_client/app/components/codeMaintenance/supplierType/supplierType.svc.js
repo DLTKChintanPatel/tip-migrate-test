@@ -51,6 +51,7 @@ class SupplierTypeService
                 allowEditing: false,
                 alignment: 'center',
                 dataField: 'dateRevised',
+                dataType: 'date',
                 caption: lang.DATE_REVISED
             }, 
             {

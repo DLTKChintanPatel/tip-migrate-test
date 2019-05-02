@@ -1,4 +1,4 @@
-// LINT_TAG 20E7052A0A234E0E709ADC65B7EDC56E707427F0687F3F70241CA86014E5755D
+// LINT_TAG 2CCE7181285FABC9E0182128D2D188C2F52208483AC0231CDF2D54343D9F07E4
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -26,7 +26,7 @@ class NonconformanceController extends ComponentController {
         this.name = name;
         this.vari = this.dataService.returnLanguage();
         this.userData = this.dataService.getUser().getUserData();
-        if (this.$state.previousState.url == "/sfetcmanageindenturenc" || this.$state.previousState.url == "/sfetcmanageindentureconfig") {
+        if (this.$state.previousState.url == "/sfetcmanageindenturenc" || this.$state.previousState.url == "/sfetcmanageindentureconfig" || this.$state.previousState.url == "/nontraceableresult" || this.$state.previousState.url == "/ipinspectresult") {
             this.savePreviousState();
         }
 
@@ -82,11 +82,7 @@ class NonconformanceController extends ComponentController {
     }
 
     getUserHasEditAccess(thisScope) {
-        if (this.userData.restrictSupplier) {
-            return (!thisScope.objectIsEmpty(thisScope.userData.menuAccessMap.PSfrmNcProcess65) && thisScope.userData.menuAccessMap.PSfrmNcProcess65.accessType == 'E');
-        } else {
             return (!thisScope.objectIsEmpty(thisScope.userData.menuAccessMap.NCfrmNcProcess65) && thisScope.userData.menuAccessMap.NCfrmNcProcess65.accessType == 'E');
-        }
     }
 
     savePreviousState() {
@@ -773,7 +769,7 @@ class NonconformanceController extends ComponentController {
             let ncList = this.domain.getNcList();
             ncList.push(row);
             this.domain.setNcList(ncList);
-            this.domain.currentGridResults.push(row);
+            // this.domain.currentGridResults.push(row);
             this.domain.currentNcRecordIndex = this.domain.currentGridResults.length - 1;
             this.domain.setSelectedListRow(row);
         }
@@ -1315,7 +1311,7 @@ class NonconformanceController extends ComponentController {
     }
 
     canClickDone() {
-        if ((this.domain.getNcData() && this.domain.getNcData().ncRecord && this.domain.getNcData().ncRecord.modLinkSn && this.domain.getNcData().ncRecord.modLinkFrom == 'NC') || (this.domain.previousState && ((this.domain.previousState.url == "/sfetcmanageindentureconfig") || (this.domain.previousState.url == "/sfetcmanageindenturenc")))) {
+        if ((this.domain.getNcData() && this.domain.getNcData().ncRecord && this.domain.getNcData().ncRecord.modLinkSn && (this.domain.getNcData().ncRecord.modLinkFrom == 'NC' || this.domain.getNcData().ncRecord.modLinkFrom == 'CH' || this.domain.getNcData().ncRecord.modLinkFrom == 'RI' || this.domain.getNcData().ncRecord.modLinkFrom == 'IP')) || (this.domain.previousState && ((this.domain.previousState.url == "/sfetcmanageindentureconfig") || (this.domain.previousState.url == "/sfetcmanageindenturenc") || (this.domain.previousState.url == "/nontraceableresult") || (this.domain.previousState.url == "/ipinspectresult")))) {
             return true;
         } else {
             return false;
@@ -1328,9 +1324,15 @@ class NonconformanceController extends ComponentController {
             let stateToGo = this.domain.previousState.name;
             this.$state.go(stateToGo, params);
         } else {
-            let params = { 'ncsn': this.domain.getNcData().ncRecord.modLinkSn };
-            let stateToGo = 'app.nonconformance.ncidentification';
-            this.$state.go(stateToGo, params);
+            if(this.domain.getNcData().ncRecord.modLinkFrom == "NC") {
+                let params = { 'ncsn': this.domain.getNcData().ncRecord.modLinkSn };
+                let stateToGo = 'app.nonconformance.ncidentification';
+                this.$state.go(stateToGo, params);
+            } else if(this.domain.getNcData().ncRecord.modLinkFrom == "CH") {
+                let params = { 'chsn': this.domain.getNcData().ncRecord.modLinkSn };
+                let stateToGo = 'app.complainthandling.chidentification';
+                this.$state.go(stateToGo, params);
+            }
         }
     }
 
@@ -2025,6 +2027,8 @@ class NonconformanceController extends ComponentController {
                 "ncLine": ncLine,
                 "businessUnit": this.ncRecord.businessUnit
             };
+            /** Clear the custom data element values before loading them from DB and setting them. */
+            this.clearCustomDataElementValues(elementIdList);
             return this.nonconformanceservice.getSavedCustomElementDataForNc(params).then(data => {
                 let message = data.message;
                 if (message) {
@@ -2038,7 +2042,43 @@ class NonconformanceController extends ComponentController {
             });
         }
     }
+    /** Clears the values for custom data elements */
+    clearCustomDataElementValues(elementIdList) {
+        for (let i = 0; i < elementIdList.length; i++) {
+            for (let key in this.lookUpUIElementById) {
+                if (elementIdList[i] == this.lookUpUIElementById[key].elementId) {
+                    switch (this.lookUpUIElementById[key].elementType) {
+                        case 'input':
+                        case 'checkbox':
+                        case 'dropdown':
+                        case 'radiogroup':
+                            this.customElementData[elementIdList[i]] = '';
+                            break;
+                        case 'textarea':
+                        case 'attachmentbarWithTextarea':
 
+                            this.customElementData[elementIdList[i]] = "";
+                            this.lookUpUIElementById[key].attachmentSettings.attachmentGrp = '';
+                            break;
+                        case 'number':
+                            this.customElementData[elementIdList[i]] = "";
+                            break;
+                        case 'date':
+                        case 'datetime':
+                            this.customElementData[elementIdList[i]] = "";
+                            break;
+                        case 'timeControlled':
+                            this.customElementData[elementIdList[i]] = "";
+                            this.customElementData[elementIdList[i].elementId + 'ev2'] = "";
+                            this.customElementData[elementIdList[i].elementId + 'ev3'] = "";
+                            break;
+                        default:
+                            break;
+                    }
+                }
+            }
+        }
+    }
     /**Assign database data to element to display on screen */
     assignCustomDataToElement(dataFromDb) {
         if (dataFromDb && dataFromDb.length > 0) {
@@ -2310,7 +2350,8 @@ class NonconformanceController extends ComponentController {
             currentModule : 'NC',           //Module in which you are currently in
             letterFieldName : 'ncLetter',    //Filed name of letter eg: ncLetter, chLetter
             allowLetterSelect: true,     //If you want to create CA using multiple letter then true, else false
-            defaultLine: null     //allowLetterSelect is false than set the current line as default line
+            defaultLine: null,     //allowLetterSelect is false than set the current line as default line
+            caDataField: 'canumber'       //casn or canumber in defaultLine/parentLines
         }
         openLinkedCaCreationPrompt( this, params);
     }

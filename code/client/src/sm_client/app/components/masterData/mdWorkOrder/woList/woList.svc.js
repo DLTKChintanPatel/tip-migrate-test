@@ -1,3 +1,4 @@
+// LINT_TAG FD14B879AF163DED7B1069AEE9ADE3353406FD79C3D339995ADC36F73FA14AE8
 'use strict';
 
 class woListService {
@@ -41,16 +42,19 @@ class woListService {
             {
                 alignment: 'center',
                 dataField: 'adddate',
+                dataType : 'date',
                 caption: lang.DATE_ADDED_TO_SYSTEM
             },
             {
                 alignment: 'center',
                 dataField: 'jobdate',
+                dataType : 'date',
                 caption: lang.DATE_RELEASED
             },
             {
                 alignment: 'center',
                 dataField: 'schCompleteDate',
+                dataType : 'date',
                 caption: lang.DATE_COMPLETE_SCHED
             },
             {

@@ -126,11 +126,11 @@
                     <label for="routeCode" style="float:right">{{vm.vari[0].ROUTE_CODE}}</label>
                 </div>
                 <div class="col-sm-7">
-                    <div ng-if="vm.poLineService.userCanEdit">
+                    <div ng-show="vm.poLineService.userCanEdit">
                         <select ng-disabled="!vm.poLineService.currentPoActiveStatus" class="form-control input-sm" id="routeCode" ng-change="vm.needUpdate()" ng-model="vm.poLineService.newRouteCode" ng-options="x for x in vm.poLineService.routeCodeList"></select>
                     </div>
-                    <div ng-if="!vm.poLineService.userCanEdit">
-                        <input type="text" ng-disabled="!vm.poLineService.currentPoActiveStatus" readonly class="form-control input-sm" id="routeCode" ng-model="vm.poLineService.newRouteCode">
+                    <div ng-show="!vm.poLineService.userCanEdit">
+                        <input type="text" ng-disabled="!vm.poLineService.currentPoActiveStatus" readonly class="form-control input-sm" id="routeCodeUserCannotEdit" ng-model="vm.poLineService.newRouteCode">
                     </div>
                 </div>
                 <div class="col-sm-5">
@@ -149,7 +149,7 @@
                             ng-disabled="!vm.poLineService.userCanEdit || !vm.poLineService.currentPoActiveStatus || vm.poLineService.riSetupData.poInspRequiredValidate=='P' || vm.poLineService.riSetupData.lockInspectionRequired=='T' " 
                             ng-change="vm.needUpdate()" 
                             ng-click="vm.inspReqClick()" 
-                            ng-model="vm.newInspRequired"
+                            ng-model="vm.poLineService.newInspRequired"
                         >
                     </label>
                 </div>

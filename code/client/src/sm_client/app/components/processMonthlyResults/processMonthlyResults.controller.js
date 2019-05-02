@@ -1,4 +1,4 @@
-// LINT_TAG C5263BA4ACD45EACC1172E67C55FC21A606F31A93C70F05D60D65B359DFD9042
+// LINT_TAG 715E388E08BE63C1CF7704EE5AAA51A8AC5A2A088C4505238BC596BE0F848C91
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -304,21 +304,11 @@ class ProcessMonthlyResultsController extends ComponentController {
     applyMenuItemAccess(childScope) {
         /*Based on menu item access set following flag
           For accessType == "E" default permissions will apply*/
-        if(this.userData.restrictSupplier){
-            if( !this.userData.menuAccessMap.PSfrmCalcRating3){
-                this.warningMessage = "Not authorized";
-                this.$state.go('error', { data: this.warningMessage });
-            } else if(this.userData.restrictSupplier && this.userData.menuAccessMap.PSfrmCalcRating3.accessType == "V"){
-                childScope.isRecordViewOnly = true;
-            }
-        }
-        else if(!this.userData.restrictSupplier){
-            if( !this.userData.menuAccessMap.SRfrmCalcRating3){
-                this.warningMessage = "Not authorized";
-                this.$state.go('error', { data: this.warningMessage });
-            } else if(this.userData.menuAccessMap.SRfrmCalcRating3.accessType == "V"){
-                childScope.isRecordViewOnly = true;
-            }
+        if (!this.userData.menuAccessMap.SRfrmCalcRating3) {
+            this.warningMessage = "Not authorized";
+            this.$state.go('error', { data: this.warningMessage });
+        } else if (this.userData.menuAccessMap.SRfrmCalcRating3.accessType == "V") {
+            childScope.isRecordViewOnly = true;
         }
     }
 }

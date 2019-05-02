@@ -1,4 +1,4 @@
-// LINT_TAG 9F35BF85D8D8252E97D5076EC49065A8ACC0C3D5BBD262EDE3E855E582DB388D
+// LINT_TAG D80D27D130EEF900040400764B2CB81CFBCA0F66CBBCFBCA9755B729F2CB1184
 'use strict';
 import $log from 'hlog';
 import ComplaintHandlingController from '../complainthandling.controller';
@@ -93,6 +93,11 @@ class chCauseCorrectiveActionController extends ComplaintHandlingController {
             self.createCa(self.scope.currentNumber);
         } );
 
+        $scope.$on( 'CREATE_LINKED_NC', function () {
+            //Called from UI config tab of CH Type Setup
+            self.createNc(self.scope.currentNumber);
+        } );
+
         var displayAdminPane = false;
         this.handleAdminUIPaneOpenClose("CHCauseParentId",displayAdminPane);
     }
@@ -140,7 +145,7 @@ class chCauseCorrectiveActionController extends ComplaintHandlingController {
             "helper": 'clone'
         };
 
-        if ( !this.userData.isWebAdmin || !this.isFromChUIConfig ) {
+        if ( !this.userData.isWebAdmin || !this.isFromChUIConfig || this.userData.menuAccessMap.CHfrmChType506.accessType != 'E') {
             this.sortableOptionsAdminDrawerView = {
                 "disabled": true
             };

@@ -6,10 +6,25 @@ import 'angular-ui-router';
 import 'angular-sanitize';
 import traceableElementTransactionsQueryComponent from './traceableElementTransactionsQuery.component';
 import traceableElementTransactionsQueryService from './traceableElementTransactionsQuery.svc';
+import partNumberFindForm from '../../../../common/partNumberFindForm/partNumberFindForm';
+import workOrderFindForm from '../../../../common/workOrderFindForm/workOrderFindForm';
+import operationFindForm from '../../../../common/operationFindForm/operationFindForm';
+import factoryFindForm from '../../../../common/factoryFindForm/factoryFindForm';
+import locationFindForm from '../../../../common/locationFindForm/locationFindForm';
+import workCenterFind from '../../../../common/workCenterFind/workCenterFind';
+import reassigneeFindForm from '../../../../common/reassigneeFindForm/reassigneeFindForm';
+import routeCodeFindForm from '../../../../common/routeCodeFindForm/routeCodeFindForm';
+import supplierFindForm from '../../../../common/supplierFindForm/supplierFindForm';
+import defectCodeFindForm from '../../../../common/defectCodeFindForm/defectCodeFindForm';
+import nonconformanceFindForm from '../../../../common/nonconformanceFindForm/nonconformanceFindForm';
+
 
 let traceableelementtransactionsquery = angular.module( 'traceableelementtransactionsquery', [
     'ui.router',
-    'ui.bootstrap'
+    'ui.bootstrap',
+    'partnumberfindform', 'operationfindform','workorderfindform',
+    'factoryfindform','workcenterfind','locationfindform','reassigneefindform',
+    'routecodefindform','supplierfindform','defectcodefindform','nonconformancefindform'
 ] )
     .config( ( $stateProvider, $urlRouterProvider )=>{
         $urlRouterProvider.otherwise( '/' );

@@ -1,4 +1,4 @@
-// LINT_TAG E2C2EB5CED3B6AB04774C66AD242B7C0857F1BD32DAFEF9F3D3B74811C73B96A
+// LINT_TAG 4BD1F9DA52737517A6F023FBBBE5ED82418C3291AD712356F7925B7ACA699519
 'use strict';
 import $log from 'hlog';
 import ncTaskPlanTemplateController from '../ncTaskPlanTemplate.controller';
@@ -340,12 +340,16 @@ class ncTaskPlanTemplateResultController extends ncTaskPlanTemplateController {
     saveTaskCodeData() {
         let data = [];
         let param = {
-            "ncTaskPlanTemplateLowPk": 0,
+            "ncTaskPlanTemplateLowPk": this.oldRecord.ncTaskPlanTemplateLowPk? 0 : this.selectedTaskCode.ncTaskPlanTemplateLowPk,
             "taskCode": this.selectedTaskCode.taskCode ? this.selectedTaskCode.taskCode.toUpperCase() : null,
             "businessUnit": this.selectedTaskCode.businessUnit,
             "taskSequence": this.selectedTaskCode.taskSequence ? this.selectedTaskCode.taskSequence : null,
             "taskDesc": this.selectedTaskCode.taskDesc ? this.selectedTaskCode.taskDesc : null,
-            "assignTo": this.selectedTaskCode.assignTo ? this.selectedTaskCode.assignTo : null
+            "assignTo": this.selectedTaskCode.assignTo ? this.selectedTaskCode.assignTo : null,
+            "preventPriorTaskEditSeq": this.selectedTaskCode.preventPriorTaskEditSeq,
+            "taskPlanType": this.selectedTaskCode.taskPlanType,
+            "attachGrpTaskPlan": this.selectedTaskCode.attachGrpTaskPlan,
+            "memoText": this.selectedTaskCode.memoText
         };
         data.push(param);
         if (!this.multiSelectTaskCodeFindForm) {
@@ -565,20 +569,20 @@ class ncTaskPlanTemplateResultController extends ncTaskPlanTemplateController {
             // }
             // if (!exists) {
             var taskPlanTaskCodeTemplateLower = {
-                "ncTaskPlanTemplateLowPk": 0,
+                "ncTaskPlanTemplateLowPk": data[i].ncTaskPlanTemplateLowPk? data[i].ncTaskPlanTemplateLowPk : 0,
                 "templateName": this.domain.selectedTemplateName.templateName,
                 "templateUlsn": this.domain.selectedTemplateName.templateUlsn,
                 "taskCode": data[i].taskCode,
                 "taskDesc": data[i].taskDesc,
                 "taskSequence": data[i].taskSequence ? data[i].taskSequence : 1,
-                "preventPriorTaskEditSeq": "N",
-                "taskPlanType": "B",
+                "preventPriorTaskEditSeq": data[i].preventPriorTaskEditSeq,
+                "taskPlanType": data[i].taskPlanType,
                 "whoModified": this.userData.loginId,
                 "dateModified": this.getCurrentDate(),
                 "businessUnit": data[i].businessUnit,
                 "assignTo": data[i].assignTo,
-                "attachGrpTaskPlan": this.selectedTaskCode.attachGrpTaskPlan,
-                "memoText": this.taskCodeNotes
+                "attachGrpTaskPlan": data[i].attachGrpTaskPlan,
+                "memoText": data[i].memoText
             };
             params.taskPlanTemplateLowerData.push(taskPlanTaskCodeTemplateLower);
             if (this.oldRecord) {

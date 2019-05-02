@@ -1,26 +1,26 @@
 <!-- assetNumber Find Form -->
 <div class="modal" id="assetNumberQuery" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
-    <div class="modal-dialog modal-lg"" role="document" style="margin-top: 90px !important;">
+    <div class="modal-dialog modal-lg" role="document" style="margin-top: 90px !important;">
         <div class="modal-content">
             <div class="modal-header">
                 <h5 class="modal-title text-center">{{vm.vari[0].FIND_ASSET_NUMBER}}</h5>
             </div>
             <div class="modal-body">
                 <ul class="nav nav-tabs" role="tablist">
-                    <li id="findAssetNumberQueryTab" role="presentation" class="tablinks active" onclick="openTab(event, 'findAssetNumberQuery')">
+                    <li id="findAssetNumberQueryTab" role="presentation" class="tablinks active" onclick="openTab(event, 'findAssetNumberQuery', 'toolcontent')">
                         <a id="findAssetQuery" ng-attr-title="{{vm.vari[0].QUERY}}" class="inner_tab wrap-lablel "
                             aria-controls="">
                             {{vm.vari[0].QUERY}}
                         </a>
                     </li>
-                    <li id="findAssetNumberQueryResultTab" role="presentation" class="tablinks" onclick="openTab(event, 'findAssetNumberQueryResult')">
+                    <li id="findAssetNumberQueryResultTab" role="presentation" class="tablinks" onclick="openTab(event, 'findAssetNumberQueryResult', 'toolcontent')">
                         <a id="findAssetResult" ng-attr-title="{{vm.vari[0].GENERAL}}" class="inner_tab wrap-lablel "
                             aria-controls="">
                             {{vm.vari[0].LIST}}
                         </a>
                     </li>
                 </ul>
-                <div id="findAssetNumberQuery" class="tabcontent white-bk" style="display: block; min-height: 500px;">
+                <div id="findAssetNumberQuery" class="toolcontent white-bk" style="display: block; min-height: 500px;">
                     <div class="row margin-btn-rows">
                         <div class="pull-right">
                             <button type="button" class="btn btn-default" ng-attr-title="{{vm.vari[0].CLEAR}}" ng-click="vm.clearFields()">{{vm.vari[0].CLEAR
@@ -184,7 +184,7 @@
                     </div>
 
                 </div>
-                <div id="findAssetNumberQueryResult" class="tabcontent white-bk">
+                <div id="findAssetNumberQueryResult" class="toolcontent white-bk">
                     <div class="row margin-btn-rows">
                         <div class="col-sm-offset-8 col-sm-4">
                             <button class="btn btn-default " type="button" data-dismiss="modal" ng-click="vm.assetNumberGridClickCancel()"

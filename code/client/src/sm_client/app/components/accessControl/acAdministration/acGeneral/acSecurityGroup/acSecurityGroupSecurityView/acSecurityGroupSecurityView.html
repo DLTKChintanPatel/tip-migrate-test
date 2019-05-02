@@ -208,5 +208,18 @@
                 </fieldset>
             </div>
         </div>
+        <div class="row">
+            <div class="col-lg-8 col-md-12">
+                <fieldset class="scheduler-border">
+                    <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].SKILL_LEVEL_OVERRIDE}}">{{vm.vari[0].SKILL_LEVEL_OVERRIDE}}</legend>
+                    <div class="row">
+                        <div class="col-md-12">
+                            <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'"  ng-change="vm.domain.recordIsEdited()" ng-model="vm.domain.currentSelectedRecord.performSkillOverride"/>
+                            <label>{{vm.vari[0].ALLOW_GROUP_TO_SKILL_LEVEL_OVERRIDE }}</label>
+                        </div>
+                    </div>
+                </fieldset>
+            </div>
+        </div>
     </fieldset>
 </div>

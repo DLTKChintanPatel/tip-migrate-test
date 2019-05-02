@@ -1,4 +1,4 @@
-// LINT_TAG D25D537B26FD0141B270C3230AF74C056B2C2ED7F1933B8597C51F501EF0FA84
+// LINT_TAG 9A7B0DDA24EBEA3FEE9629C375F2F0B2B4E23CBD6BED609E1DC5D23EF1CF183
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -138,30 +138,19 @@ class NcApprovalsController extends NonconformanceController {
         this.setupAttachBars( this.updatecommentsAttachSettings );
     }
 
-    allowAccess () {
+    allowAccess() {
         /*Based on menu item access set following flag
         For accessType == "E" default permissions will apply*/
-        if ( this.userData.restrictSupplier ) {
-            if ( !this.userData.menuAccessMap.PStsApprovals349 ) {
-                this.warningMessage = this.vari[0].NOT_AUTHORIZED_NC_WA;
-                this.$state.go( 'error', { "data": this.warningMessage } );
-            } else if ( this.userData.menuAccessMap.PStsApprovals349.accessType == "E" ) {
-                this.setIsStatusViewOnly( false );
-            } else if ( this.userData.menuAccessMap.PStsApprovals349.accessType == "V" ) {
-                this.setIsStatusViewOnly( true );
-            }
-        } else if ( !this.userData.restrictSupplier ) {
-            if ( !this.userData.menuAccessMap.NCtsApprovals349 ) {
-                this.warningMessage = this.vari[0].NOT_AUTHORIZED_NC_WA;
-                this.$state.go( 'error', { "data": this.warningMessage } );
-            } else if ( this.userData.menuAccessMap.NCtsApprovals349.accessType == "E" ) {
-                this.setIsStatusViewOnly( false );
-            } else if ( this.userData.menuAccessMap.NCtsApprovals349.accessType == "V" ) {
-                this.setIsStatusViewOnly( true );
-            }
+        if (!this.userData.menuAccessMap.NCtsApprovals349) {
+            this.warningMessage = this.vari[0].NOT_AUTHORIZED_NC_WA;
+            this.$state.go('error', { "data": this.warningMessage });
+        } else if (this.userData.menuAccessMap.NCtsApprovals349.accessType == "E") {
+            this.setIsStatusViewOnly(false);
+        } else if (this.userData.menuAccessMap.NCtsApprovals349.accessType == "V") {
+            this.setIsStatusViewOnly(true);
         }
-        if ( ( this.ncRecord.ncStatus != "WA" ) || ( this.ncData.recordAlreadyLocked ) ) {
-            this.setIsStatusViewOnly( true );
+        if ((this.ncRecord.ncStatus != "WA") || (this.ncData.recordAlreadyLocked)) {
+            this.setIsStatusViewOnly(true);
         }
     }
 
@@ -316,7 +305,9 @@ class NcApprovalsController extends NonconformanceController {
     process () {
         let approvedList = [];
         for ( let i = 0; i < this.ncApprovalsGridData.length; i++ ) {
-            approvedList.push( this.ncApprovalsGridData[i].datetimeAppr );
+            if(this.ncApprovalsGridData[i].revision == this.ncRecord.ncRev) {
+                approvedList.push( this.ncApprovalsGridData[i].datetimeAppr );
+            }
         }
         let count = 0;
         for ( let j = 0; j < approvedList.length; j++ ) {
@@ -374,6 +365,52 @@ class NcApprovalsController extends NonconformanceController {
         } );
     }
 
+    getLoginIdGridConfig () {
+        let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
+        gridConfig.columns = this.ncApprovalsService.getLoginIdGridColumns( this.vari[0] );
+        gridConfig.columnAutoWidth = true;
+        gridConfig.wordWrapEnabled = true;
+        let superOnContentReady = gridConfig.onContentReady;
+        gridConfig.onContentReady = ( e ) => {
+            $log.info( 'onContentReady', e );
+            superOnContentReady(e); 
+            let dataGrid = getGridInstance( this.loginIdContainer );
+            let keys = dataGrid.getSelectedRowKeys();
+            if ( keys.length == 0 ) {
+                e.component.selectRowsByIndexes( 0 );
+                this.setData( e.component.getSelectedRowsData( 0 )[0] );
+            } else {
+                this.setData( e.component.getSelectedRowsData( 0 ) );
+            }
+        };
+        gridConfig.paging = {
+            "pageSize": 10
+        };
+        gridConfig.onRowClick = ( e ) => {
+            $log.info( 'onRowClick getLoginIdGridConfig', e );
+            this.setData( e.data );
+        };
+        gridConfig.onSelectionChanged = ( e ) => {
+            $log.info( 'onSelectionChanged', e );
+        };
+        gridConfig.export = {
+            "enabled": false
+        };
+        return gridConfig;
+    }
+
+    setData ( data ) {
+        if ( data ) {
+            this.assignToTemp = data.loginid;
+        }
+    }
+
+    loginIdModalClickOk () {
+        this.ncRecord.ncWhoResp = this.assignToTemp;
+        angular.element( '#loginIdModal' ).modal( 'hide' );
+        this.processToNextStatus();
+    }
+    
     processToNextStatus () {
         let params = {
             "ncsn":         this.ncRecord.ncsn,

@@ -11,34 +11,55 @@
 </div>
 
 <h4 class="header-contents" style="margin: 0px;">
-    <div class="hidden-xs" style="display: inline-block;">
-        <span class="left-menu-icon">
-            <img src="images/icons/black_icons/audit_management_black.png" title="Audit">
-        </span>
+    <div class="row">
+        <div class="hidden-xs" style="display: inline-block;">
+            <span class="left-menu-icon">
+                <img src="images/icons/black_icons/audit_management_black.png" title="Audit">
+            </span>
+        </div>
+        <div class="hidden-xs" style="display: inline-block;" ng-attr-title="{{vm.vari[0].SEQUENCE}}">{{vm.vari[0].SEQUENCE}} : &nbsp;</div>
+        <div class="blue-text" style="max-width: 8em; display: inline-block;" ng-attr-title="{{vm.sequenceNumber}}">{{vm.sequenceNumber}}</div>
+        <div class="header-contents fixed-length" style="display: inline-block;">&ensp;|&ensp;</div>
+        <div class="hidden-xs" style="display: inline-block;" ng-attr-title="{{vm.vari[0].AUDIT_STATUS}}">{{vm.vari[0].AUDIT_STATUS}} : &nbsp;</div>
+        <div class="blue-text" style="max-width: 1em; display: inline-block;" ng-attr-title="{{vm.vari[0][vm.auditStatus]}}">{{vm.auditStatus}}</div>
+        <div class="header-contents fixed-length" style="display: inline-block;">&ensp;|&ensp;</div>
+        <div class="hidden-xs" style="display: inline-block;" ng-attr-title="{{vm.vari[0].ASSIGNED_TO}}">{{vm.vari[0].ASSIGNED_TO}} : &nbsp;</div>
+        <div class="blue-text" style="max-width: 8em; display: inline-block;" ng-attr-title="{{vm.assignedTo}}">{{vm.assignedTo}} <i class="glyphicon glyphicon-info-sign" ng-click="vm.drilldownAssignedTo()"></i></div>
+        <div class="hidden-xs" style="display: inline-block;">
+            <a class="open-detail" data-toggle="collapse" data-target=".header-menu"><i class="glyphicon glyphicon-th-list"></i></a>
+        </div>
+        <div class="pull-right">
+            <button class="btn" ng-attr-title="{{vm.vari[0].BEGINNING}}" ng-disabled="!vm.allowPrev()" ng-click="vm.firstRecord()"><i class="glyphicon glyphicon-step-backward noMargin"></i></button>
+            <button class="btn" ng-attr-title="{{vm.vari[0].BACK}}" ng-disabled="!vm.allowPrev()" ng-click="vm.prevRecord()"><i class="glyphicon glyphicon-backward noMargin"></i></button>
+            <button class="btn" ng-attr-title="{{vm.vari[0].FORWARD}}" ng-disabled="!vm.allowNext()" ng-click="vm.nextRecord()"><i class="glyphicon glyphicon-forward noMargin"></i></button>
+            <button class="btn" ng-attr-title="{{vm.vari[0].END}}" ng-disabled="!vm.allowNext()" ng-click="vm.lastRecord()"><i class="glyphicon glyphicon-step-forward noMargin"></i></button>
+            <button class="btn" ng-attr-title="{{vm.vari[0].NEW}}" ng-disabled="!vm.canEditAudits()" ng-hide="vm.domain.getQuery().rStatus == 'I'" ng-click="vm.scheduleAudit()"><i class="glyphicon glyphicon-plus noMargin"></i></button>
+            <button class="btn" ng-attr-title="{{vm.vari[0].DELETE}}" ng-disabled="vm.canDeleteAudit()" ng-hide="vm.domain.getQuery().rStatus == 'I'" ng-click="vm.deleteWarning()"><i class="glyphicon glyphicon-minus noMargin"></i></button>
+            <button class="btn" ng-attr-title="{{vm.vari[0].SAVE}}" ng-disabled="!vm.canSaveOrCancelAudits()" ng-hide="vm.domain.getQuery().rStatus == 'I'" ng-click="vm.saveChanges()"><i class="glyphicon glyphicon-ok noMargin"></i></button>
+            <button class="btn" ng-attr-title="{{vm.vari[0].CANCEL}}" ng-disabled="!vm.canSaveOrCancelAudits()" ng-hide="vm.domain.getQuery().rStatus == 'I'" ng-click="vm.cancelChanges()"><i class="glyphicon glyphicon-remove noMargin"></i></button>
+            <button class="btn" ng-attr-title="{{vm.vari[0].AUDIT_TRAIL}}" ng-disabled="!vm.canSaveOrCancelAudits()" ng-hide="vm.domain.getQuery().rStatus == 'I'" ng-click="vm.showAuditTrail('AM', vm.sequenceNumber)"><i class="fa fa-history"></i></button>
+            <button class="btn btn-primary btn-md" ng-attr-title="{{vm.vari[0].REACTIVATE}}" type="button" name="button" ng-hide="!vm.viewReactivateButton()"  ng-click="vm.reactivateAudit()">{{vm.vari[0].REACTIVATE}}</button>
+            <button class="btn" ng-attr-title="{{vm.vari[0].DOWNLOAD_REPORT}}" ng-click="vm.downloadReport()"><i class="glyphicon glyphicon-download-alt noMargin"></i></button>        
+        </div>
     </div>
-    <div class="hidden-xs" style="display: inline-block;" ng-attr-title="{{vm.vari[0].SEQUENCE}}">{{vm.vari[0].SEQUENCE}} : &nbsp;</div>
-    <div class="blue-text" style="max-width: 8em; display: inline-block;" ng-attr-title="{{vm.sequenceNumber}}">{{vm.sequenceNumber}}</div>
-    <div class="header-contents fixed-length" style="display: inline-block;">&ensp;|&ensp;</div>
-    <div class="hidden-xs" style="display: inline-block;" ng-attr-title="{{vm.vari[0].AUDIT_STATUS}}">{{vm.vari[0].AUDIT_STATUS}} : &nbsp;</div>
-    <div class="blue-text" style="max-width: 1em; display: inline-block;" ng-attr-title="{{vm.vari[0][vm.auditStatus]}}">{{vm.auditStatus}}</div>
-    <div class="header-contents fixed-length" style="display: inline-block;">&ensp;|&ensp;</div>
-    <div class="hidden-xs" style="display: inline-block;" ng-attr-title="{{vm.vari[0].ASSIGNED_TO}}">{{vm.vari[0].ASSIGNED_TO}} : &nbsp;</div>
-    <div class="blue-text" style="max-width: 8em; display: inline-block;" ng-attr-title="{{vm.assignedTo}}">{{vm.assignedTo}} <i class="glyphicon glyphicon-info-sign" ng-click="vm.drilldownAssignedTo()"></i></div>
-    <div class="hidden-xs" style="display: inline-block;">
-        <a class="open-detail" data-toggle="collapse" data-target=".header-menu"><i class="glyphicon glyphicon-th-list"></i></a>
-    </div>
-    <div class="pull-right">
-        <button class="btn" ng-attr-title="{{vm.vari[0].BEGINNING}}" ng-disabled="!vm.allowFirst()" ng-click="vm.firstRecord()"><i class="glyphicon glyphicon-step-backward noMargin"></i></button>
-        <button class="btn" ng-attr-title="{{vm.vari[0].BACK}}" ng-disabled="!vm.allowPrev()" ng-click="vm.prevRecord()"><i class="glyphicon glyphicon-backward noMargin"></i></button>
-        <button class="btn" ng-attr-title="{{vm.vari[0].FORWARD}}" ng-disabled="!vm.allowNext()" ng-click="vm.nextRecord()"><i class="glyphicon glyphicon-forward noMargin"></i></button>
-        <button class="btn" ng-attr-title="{{vm.vari[0].END}}" ng-disabled="!vm.allowLast()" ng-click="vm.lastRecord()"><i class="glyphicon glyphicon-step-forward noMargin"></i></button>
-        <button class="btn" ng-attr-title="{{vm.vari[0].NEW}}" ng-disabled="!vm.canEditAudits()" ng-hide="vm.domain.getQuery().rStatus == 'I'" ng-click="vm.scheduleAudit()"><i class="glyphicon glyphicon-plus noMargin"></i></button>
-        <button class="btn" ng-attr-title="{{vm.vari[0].DELETE}}" ng-disabled="vm.canDeleteAudit()" ng-hide="vm.domain.getQuery().rStatus == 'I'" ng-click="vm.deleteWarning()"><i class="glyphicon glyphicon-minus noMargin"></i></button>
-        <button class="btn" ng-attr-title="{{vm.vari[0].SAVE}}" ng-disabled="!vm.canSaveOrCancelAudits()" ng-hide="vm.domain.getQuery().rStatus == 'I'" ng-click="vm.saveChanges()"><i class="glyphicon glyphicon-ok noMargin"></i></button>
-        <button class="btn" ng-attr-title="{{vm.vari[0].CANCEL}}" ng-disabled="!vm.canSaveOrCancelAudits()" ng-hide="vm.domain.getQuery().rStatus == 'I'" ng-click="vm.cancelChanges()"><i class="glyphicon glyphicon-remove noMargin"></i></button>
-        <button class="btn" ng-attr-title="{{vm.vari[0].AUDIT_TRAIL}}" ng-disabled="!vm.canSaveOrCancelAudits()" ng-hide="vm.domain.getQuery().rStatus == 'I'" ng-click="vm.showAuditTrail('AM', vm.sequenceNumber)"><i class="fa fa-history"></i></button>
-        <button class="btn btn-primary btn-md" ng-attr-title="{{vm.vari[0].REACTIVATE}}" type="button" name="button" ng-hide="!vm.viewReactivateButton()"  ng-click="vm.reactivateAudit()">{{vm.vari[0].REACTIVATE}}</button>
-        <button class="btn" ng-attr-title="{{vm.vari[0].DOWNLOAD_REPORT}}" ng-click="vm.downloadReport()"><i class="glyphicon glyphicon-download-alt noMargin"></i></button>        
+    <div class="row pull-right">
+        <div class="div-display-inline" ng-show="vm.viewInitializeButton()">
+            <button class="btn btn-primary btn-md" type="button" name="button" ng-click="vm.clickInitiate()">{{vm.vari[0].INITIATE}}</button>
+        </div>
+        <div class="div-display-inline" ng-show="vm.viewReassignButton()">
+            <button class="btn btn-primary btn-md" type="button" name="button" ng-click="vm.clickReassign()">{{vm.vari[0].REASSIGN}}</button>
+        </div>
+        <div class="div-display-inline" ng-show="vm.viewReverseButton()">
+                <button class="btn btn-primary btn-md" type="button" name="button" ng-click="vm.clickReverse()">{{vm.vari[0].REVERSE}}</button>
+        </div>
+        <div class="div-display-inline" ng-show="vm.viewGenerateCAButton()">
+            <button class="btn btn-primary btn-md" type="button" name="button"  ng-click="vm.clickGenerateCA()">{{vm.vari[0].GENERATE_CA}}</button>
+        </div>
+        <div class="div-display-inline" ng-show="vm.viewOfflineButton()">
+            <button id="offlineButton" ng-click="vm.clickOfflineAudit()" class="btn btn-primary btn-md"  type="submit" name="button">
+                <i class="fa fa-dashboard"></i>
+            </button>
+        </div>
     </div>
 </h4>
 <div style="clear:both;">

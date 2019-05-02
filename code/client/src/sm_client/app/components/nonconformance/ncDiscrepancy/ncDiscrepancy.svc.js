@@ -1,4 +1,4 @@
-// LINT_TAG 517D28B02FC1F685B816937FB8C4C15AD299ED5DE4AEFB9A72F4A76DF9D70797
+// LINT_TAG E0AF334D57179A970AEDBE7B383ED654FDEFBB44E7E45CC8B5CCB5FE29400C1D
 'use strict';
 import $log from 'hlog';
 
@@ -197,11 +197,6 @@ class ncDiscrepancyService {
         let columns = [
             {
                 alignment: 'center',
-                dataField: 'factoryCode',
-                caption: lang.STANDARD_TEXT_CODE
-            },
-            {
-                alignment: 'center',
                 dataField: 'shortDesc',
                 caption: lang.STANDARD_TEXT_CODE
             },
@@ -250,6 +245,7 @@ class ncDiscrepancyService {
             {
                 alignment: 'center',
                 dataField: 'dateModified',
+                dataType : 'date',
                 caption: lang.DATE_MODIFIED
             },
             {

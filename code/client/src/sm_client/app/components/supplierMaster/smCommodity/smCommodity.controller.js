@@ -1,4 +1,4 @@
-// LINT_TAG 92E69C480AF6D22957EDD8AC4C6E677084851DAAF99031AB682F9C6CAF1DA766
+// LINT_TAG F8596D142BD76DF3257D9BCB7BA4D1A4770282B4CE587AA760FBF611AB93A13F
 'use strict';
 import $log from 'hlog';
 import SupplierMasterController from '../supplierMaster.controller';
@@ -7,7 +7,7 @@ import { gridGetSelectedRowKeys , getGridInstance, getToolBarConfig, initGridSta
 import ComponentController from '../../components.controller';
 
 class SmCommodityController extends SupplierMasterController {
-    constructor(smCommodityService, dataService, $state, suppliermasterdomain, $stateParams, $q, $scope, $compile, $location, $timeout) {
+    constructor(smCommodityService, dataService, $state, suppliermasterdomain, $stateParams, $q, $scope, $compile, $location, $timeout, messageDialogBoxService) {
         super('smCommodity', dataService, suppliermasterdomain, $state, $stateParams, $q, $scope, $location, $timeout);
         
         this.location =  $location;
@@ -19,6 +19,7 @@ class SmCommodityController extends SupplierMasterController {
         this.scope = {};
         this.smLineItem = {};
         this.currentIndex = 0;
+        this.messageDialogBoxService = messageDialogBoxService;
         this.smDomainData =  {};
         this.smDomainData.smLine =  {};
         this.$scope = $scope;
@@ -89,6 +90,14 @@ class SmCommodityController extends SupplierMasterController {
             }
             self.loadSMCommodityGrid();    
                 //self.domain.currentSupplierNumber = self.smCommodityGridData[0].supplierNumber;           
+        });
+
+        $scope.$on('SR_RECORD_SAVE', function () {
+            self.processMassUpdate();
+        });
+
+        $scope.$on('SR_RECORD_CANCEL', function () {
+            //self.activate();
         }); 
 
         this.checkPrerequisites();
@@ -471,11 +480,27 @@ activate() {
         let rowKeys = this.gridInstance.getSelectedRowKeys();
 
         let self = this;
-        angular.forEach(rowKeys, (row, key) => {
-            $log.info('clickDelete row', row);
-            let rIndex = gridGetRowIndexByKey(self.smCommodityGridContainer, row);
-            gridDeleteRow(self.smCommodityGridContainer, rIndex);
-        });
+        // angular.forEach(rowKeys, (row, key) => {
+        //     $log.info('clickDelete row', row);
+        //     let rIndex = gridGetRowIndexByKey(self.smCommodityGridContainer, row);
+        //     gridDeleteRow(self.smCommodityGridContainer, rIndex);
+        // });
+
+        if(rowKeys.length > 0){
+            let warningMessage = this.vari[0].DELETE_REC_YES_NO;
+            this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
+                .then(response => {
+                    if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {                
+                        angular.forEach(rowKeys, (row, key) => {
+                            $log.info('clickDelete row', row); 
+                            let index = self.smCommodityGridData.indexOf(row);
+                            self.smCommodityGridData.splice(index, 1);     
+                            self.deleteGridRows(row);
+                        });  
+                    }
+                    
+                });
+        }
         
     }
 
@@ -533,6 +558,7 @@ activate() {
                 }
                 this.dataService.processCommodityStatusMassUpdate(params).then(result => {
                     this.loadSMCommodityGrid();
+                    this.domain.dataEdited = false;
                 })
             }
             angular.element('#massUpdate').modal('hide');   

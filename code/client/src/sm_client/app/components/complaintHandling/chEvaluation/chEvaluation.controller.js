@@ -1,4 +1,4 @@
-// LINT_TAG C23CC4177C9348645FDDA749BD7580EA3941AC7E271F77949BBF3E33C4363C9F
+// LINT_TAG EABA53F7041315CFDE1DB7CB75D03B3381C84C84BEFC1DB0D3721CF0B841CC7E
 'use strict';
 import $log from 'hlog';
 import ComplaintHandlingController from '../complaintHandling.controller';
@@ -148,6 +148,11 @@ class ChEvaluationController extends ComplaintHandlingController {
             self.createCa(self.scope.currentNumber);
         } );
 
+        $scope.$on( 'CREATE_LINKED_NC', function () {
+            //Called from UI config tab of CH Type Setup
+            self.createNc(self.scope.currentNumber);
+        } );
+
         $scope.$on('$stateChangeStart', function (event, toState, toParams, fromState, fromParams) {
             if (self.domain.isChUpdating) {
                 event.preventDefault();
@@ -272,7 +277,7 @@ class ChEvaluationController extends ComplaintHandlingController {
                 }
             }
         };
-        if ( !this.userData.isWebAdmin || !this.isFromChUIConfig ) {
+        if ( !this.userData.isWebAdmin || !this.isFromChUIConfig || this.userData.menuAccessMap.CHfrmChType506.accessType != 'E') {
             this.sortableOptionsCHDrawer = {
                 "disabled": true
             };
@@ -528,7 +533,7 @@ class ChEvaluationController extends ComplaintHandlingController {
                 "isVisible":         true,
                 "isReadOnly":        true,
                 "dataSourceName":    "chEvaluation",
-                "bindValue":         "caStatus"
+                "bindValue":         "ncStatus"
             }
         ];
 
@@ -635,8 +640,8 @@ class ChEvaluationController extends ComplaintHandlingController {
             if( this.chRecord ) {
                 this.isChNonTraceable = this.chRecord.chSerials == 'F';
                 let ncFieldsVisible = this.isChNonTraceable? "O" : "D";
-                this.setElementState("ncsn", "F", ncFieldsVisible, "F");
-                this.setElementState("ncStatus", "F", ncFieldsVisible, "F");
+                this.setElementState("ncsn", "T", ncFieldsVisible, "F");
+                this.setElementState("ncStatus", "T", ncFieldsVisible, "F");
            }
         } else {
             setTimeout(() => this.enableDisableFields());
@@ -1021,7 +1026,7 @@ class ChEvaluationController extends ComplaintHandlingController {
         };
         this.chEvaluationService.getNextStatusAssignTo( params ).then( data => {
             if ( data.message ) {
-                self.warningMessage = data.message;
+                self.warningMessage = self.getVariMessage(data.message);
                 angular.element( '#warningMessChDiscrep' ).modal( 'show' );
             } else {
                 if ( data.approvalGroup && data.approvalGroup.length > 0 ) {
@@ -1353,6 +1358,9 @@ class ChEvaluationController extends ComplaintHandlingController {
         this.formatDate();
         this.populateCodes();
         this.commentAttachSettings.attachmentGrp = this.chEvaluation.attachmentGrp;
+        if(!this.isNullOrEmpty(this.chEvaluation)) {
+            this.getCaDetails();
+        }
         let promise1 = this.loadMemosForLine( this.scope.currentNumber );
         promise1.then( () => {
             this.assignViewDataSources( this.generalView, this.standardView, this.commentView, this.CHDrawerView );
@@ -1909,6 +1917,23 @@ class ChEvaluationController extends ComplaintHandlingController {
     defectCodeFindFormGridClickOK ( selectedRow ) {
         angular.element( '#defectCodeFindForm' ).modal( 'hide' );
         this.chEvaluation.defectCode = selectedRow[0].defectCode;
+    }
+
+    getCaDetails() {
+        let chProductComplaint = this.getChProductComplaint(this.scope.currentNumber); 
+        this.chEvaluation.casn = chProductComplaint.product.casn;
+        if(this.chEvaluation.casn) {
+            let params = {
+                casn: this.chEvaluation.casn,
+                businessUnit: this.userData.businessUnit
+            };
+            this.dataService.getCorrectRecord(params, true).then(data =>{
+                if(data.data.casn) {
+                    this.chEvaluation.caStatus = data.data.caStatus;
+                }
+            });
+        }
+
     }
 
 }

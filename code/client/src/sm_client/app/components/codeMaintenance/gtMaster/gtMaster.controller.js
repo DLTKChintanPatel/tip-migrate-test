@@ -1,4 +1,4 @@
-// LINT_TAG D1E0980329B835FBCE12EBC8638DBCB96D71A4901F9684C34CC98891D022F1DB
+// LINT_TAG 41C4F92C50B6D6020BF9238EAE122872EC3CF36E6DDAEE2863B5B027E91DADFC
 'use strict';
 import $log from 'hlog';
 import CodeMaintenanceController from '../codeMaintenance.controller';
@@ -116,17 +116,19 @@ class GTMasterController extends CodeMaintenanceController {
             gtType: this.userData.gtData.gtype,
             businessUnit: this.userData.businessUnit
         }
+        var self = this;
         return this.dataService.getGtType(params)
             .then(data => {
-                data = angular.copy(data.data);
-                if (data.message) {
-                    this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
+                $log.info("getGtType result: ", data);
+                if (data.data.message) {
+                    self.warningMessage = self.getVariMessage(data.data.message);
                     angular.element('#warningMessGTMasterFormView').modal('show');
                 } else {
-                    this.userData.gtData.gtTypeObj = data.gtType;
-                    this.gtType = this.userData.gtData.gtTypeObj;
+                    self.userData.gtData.gtTypeObj = data.data.gtType;
+                    self.gtType = self.userData.gtData.gtTypeObj;
+                    self.domain.gtType = self.gtType;
                 }
-            })
+            });
     }
 
     getAssetClassificationList() {
@@ -148,6 +150,28 @@ class GTMasterController extends CodeMaintenanceController {
                 } );
         } else {
             this.domain.gtMaster.assetClassificationList = this.domain.assetClassificationList;
+        }
+    }
+
+    getAssetStatusList() {
+        if(!this.domain.assetStatusList) {
+            let params = {
+                status: "A",
+                businessUnit: this.userData.businessUnit
+            };
+            this.dataService.getAssetStatusList( params )
+                .then( data => {
+                    data = data.data;
+                    if ( data.message ) {
+                        this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
+                        angular.element('#warningMessGTMasterIdentification').modal('show');
+                    } else {
+                        this.domain.assetStatusList = data.statusList;
+                        this.domain.gtMaster.assetStatusList = data.statusList
+                    }
+                } );
+        } else {
+            this.domain.gtMaster.assetStatusList = this.domain.assetStatusList;
         }
     }
 
@@ -443,7 +467,21 @@ class GTMasterController extends CodeMaintenanceController {
         }
     }
 
+    gtStatusCodeUpdated() {
+        this.domain.gtMaster.gtStatusCodeUpdated = true;
+        this.dataModified();
+    }
+
     saveGtMasterDataToDb(cleanup) {
+        if( this.domain.gtMaster && this.domain.gtMaster.gtStatusCode && this.domain.gtMaster.gtStatusCodeUpdated ) {
+            let notAllowdedTransaction = ['OC', 'OE', 'OS', 'TO', 'IC', 'IE', 'IS', 'TI'];
+            if(notAllowdedTransaction.indexOf(this.domain.gtMaster.gtStatusCode) >= 0) {
+                this.warningMessage = this.vari[0].ASSET_TRANSACTION_IS_NOT_ALLOWED_IN_THIS_SCREEN;
+                this.focusId = 'gtStatusCode';
+                angular.element('#warningMessGTMasterIdentification').modal('show');
+                return;
+            }
+        }
         if (this.domain.newRecord || this.domain.recordEdited || cleanup) {
             let gtMasterParams = {};
             gtMasterParams = angular.copy(this.domain.gtMaster);
@@ -458,6 +496,7 @@ class GTMasterController extends CodeMaintenanceController {
             gtMasterParams.escTransDate = this.dateToFrmtDate(gtMasterParams.escTransDate);
             gtMasterParams.contractAuthDate = this.dateToFrmtDate(gtMasterParams.contractAuthDate);
             gtMasterParams.contractPostDate = this.dateToFrmtDate(gtMasterParams.contractPostDate);
+            gtMasterParams.dueDate = this.dateToFrmtDate(gtMasterParams.dueDate);
             gtMasterParams.invDate = this.frmtDateDetailedToDate(gtMasterParams.invDate, true);
             gtMasterParams.invRefDocDate = this.dateToFrmtDate(gtMasterParams.invRefDocDate, true);
             gtMasterParams.invPostDate = this.frmtDateDetailedToDate(gtMasterParams.invPostDate, true);

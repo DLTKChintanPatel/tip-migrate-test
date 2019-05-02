@@ -1,4 +1,4 @@
-// LINT_TAG 538DC6C5C030F304C07C6299181AB4A1849E8FDE4CCDA3ED77FC2465D3993FE1
+// LINT_TAG 126009512BF0423A52CE64C7029668AE6B89F1525E31248599ADD0B376244E00
 'use strict';
 import $log from 'hlog';
 
@@ -6,6 +6,10 @@ class AuditResultService
 {
   constructor (dataService) {
       this.dataService = dataService;
+  }
+
+  setAuditApproval(request) {
+    return this.dataService.setAuditApproval(request).then(result => result.data);
   }
 
   getCriteria(request) {
@@ -48,7 +52,23 @@ class AuditResultService
     return this.dataService.getCaTypesListForCaGeneration(request).then(result => result.data);
   }
 
-  
+    getSavedCustomElementDataForAm(request) {
+        return this.dataService.getSavedCustomElementDataForAm(request).then(result => result.data);
+    }
+
+    saveCustomElementDataForAm(request) {
+        return this.dataService.saveCustomElementDataForAm(request).then(result => result.data);
+    }
+
+    
+    getAllCustomElements ( params ) {
+        return this.dataService.getAllCustomElements( params ).then( result => result.data );
+    }
+
+    updateRecordsToElementsRelation ( params ) {
+        return this.dataService.updateRecordsToElementsRelation( params ).then( result => result.data );
+    }
+    
     getAuditResultGridColumns(lang, $scope, $compile) {
         let columns = [
             {
@@ -198,7 +218,8 @@ class AuditResultService
                 alignment: 'center',
                 dataField: 'amResult.revisionDate',
                 caption: lang.DATE_REVISED,
-                visible: false
+                visible: false,
+                dataType : 'date'
             },
             {
                 allowEditing: false,

@@ -8,23 +8,31 @@
                         <div class="col-md-3">
                             <label class="wrap-lablel" style="width:160px;" ng-attr-title="{{vm.vari[0].DM_TYPE_CODE}}">{{vm.vari[0].DM_TYPE_CODE
                                 }}</label>
-                            <input type="text" id="dmTypeCode" capitalize="true" ng-disabled="(vm.domain.dmType.dmTypePk > 0)" class="form-control" ng-class="{'required-field': vm.element.drawRedBorder}"
-                                ng-model="vm.domain.dmType.dmTypeCode"  />
+                            <input type="text" id="dmTypeCode" capitalize="true"
+                                ng-disabled="(vm.domain.dmType.dmTypePk > 0)" class="form-control"
+                                ng-class="{'required-field': vm.element.drawRedBorder}"
+                                ng-model="vm.domain.dmType.dmTypeCode" />
                         </div>
                         <div class="col-md-3">
                             <label class="wrap-lablel" style="width:160px;" ng-attr-title="{{vm.vari[0].DESCRIPTION}}">{{vm.vari[0].DESCRIPTION
                                 }}</label>
-                            <input type="text" class="form-control" ng-model="vm.domain.dmType.typeDesc" ng-change="vm.domain.setEditedDMType('typeDesc', vm.domain.dmType.typeDesc);" ng-disabled="vm.isScreenReadOnly"
-                                 ng-class="{'required-field': vm.element.drawRedBorder}" />
+                            <input type="text" class="form-control" ng-model="vm.domain.dmType.typeDesc"
+                                ng-change="vm.domain.setEditedDMType('typeDesc', vm.domain.dmType.typeDesc);"
+                                ng-disabled="vm.isScreenReadOnly"
+                                ng-class="{'required-field': vm.element.drawRedBorder}" />
                         </div>
                         <div class="col-md-3">
-                            <label class="wrap-lablel" style="width:160px;" ng-attr-title="{{vm.vari[0].BUSINESS_UNIT}}">{{vm.vari[0].BUSINESS_UNIT
+                            <label class="wrap-lablel" style="width:160px;"
+                                ng-attr-title="{{vm.vari[0].BUSINESS_UNIT}}">{{vm.vari[0].BUSINESS_UNIT
                                 }}</label>
-                            <input type="text" class="form-control" ng-model="vm.domain.dmType.businessUnit" ng-disabled="vm.isScreenReadOnly"  ng-class="{'required-field': vm.drawRedBorder}" />
+                            <input type="text" class="form-control" ng-model="vm.domain.dmType.businessUnit"
+                                ng-disabled="vm.isScreenReadOnly" ng-class="{'required-field': vm.drawRedBorder}" />
                         </div>
                         <div class="col-md-3">
-                            <label class="wrap-lablel" style="width:160px;" ng-attr-title="{{vm.vari[0].DOCUMENT_HEADER_PAGE}}">{{vm.vari[0].DOCUMENT_HEADER_PAGE}}</label>
-                            <input type="text" class="form-control" ng-model="vm.domain.dmType.rptHeader" ng-disabled="vm.isScreenReadOnly"  ng-class="{'required-field': vm.drawRedBorder}" />
+                            <label class="wrap-lablel" style="width:160px;"
+                                ng-attr-title="{{vm.vari[0].DOCUMENT_HEADER_PAGE}}">{{vm.vari[0].DOCUMENT_HEADER_PAGE}}</label>
+                            <input type="text" class="form-control" ng-model="vm.domain.dmType.rptHeader"
+                                ng-disabled="vm.isScreenReadOnly" ng-class="{'required-field': vm.drawRedBorder}" />
                             <!-- <select class="form-control"  ng-disabled="vm.isScreenReadOnly" ng-model="vm.domain.dmType.rptHeader">
                                 <option ng-repeat="select in vm.domain.dmType.rptHeader" value="{{select}}">{{select}}</option>
                             </select> -->
@@ -38,22 +46,25 @@
     <div class="row margin-btn-rows">
         <div class="col-md-6">
             <fieldset class="scheduler-border">
-                <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].SECURITY}}">{{vm.vari[0].SECURITY}}</legend>
+                <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].SECURITY}}">{{vm.vari[0].SECURITY}}
+                </legend>
                 <div class="tipitem">
                     <div class="row margin-btn-rows">
                         <div class="col-sm-12">
                             <label>
-                                <input type="radio" class="ng-pristine ng-untouched ng-valid ng-empty" ng-disabled="vm.screenIsViewOnly"
-                                    ng-true-value="'T'" ng-false-value="'F'"  ng-change="vm.domain.setEditedDMType('typeRestricted', vm.domain.dmType.typeRestricted);" ng-model="vm.domain.dmType.typeRestricted"
-                                    value="R" />
+                                <input type="radio" class="ng-pristine ng-untouched ng-valid ng-empty"
+                                    ng-disabled="vm.screenIsViewOnly" ng-true-value="'T'" ng-false-value="'F'"
+                                    ng-change="vm.domain.setEditedDMType('typeRestricted', vm.domain.dmType.typeRestricted);"
+                                    ng-model="vm.domain.dmType.typeRestricted" value="R" />
                                 {{vm.vari[0].RESTRICTED}}
                             </label>
                         </div>
                         <div class="col-sm-12">
                             <label>
-                                <input type="radio" class="ng-pristine ng-untouched ng-valid ng-empty" ng-disabled="vm.screenIsViewOnly"
-                                    ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.domain.setEditedDMType('typeRestricted', vm.domain.dmType.typeRestricted);" ng-model="vm.domain.dmType.typeRestricted"
-                                    value="U" />
+                                <input type="radio" class="ng-pristine ng-untouched ng-valid ng-empty"
+                                    ng-disabled="vm.screenIsViewOnly" ng-true-value="'T'" ng-false-value="'F'"
+                                    ng-change="vm.domain.setEditedDMType('typeRestricted', vm.domain.dmType.typeRestricted);"
+                                    ng-model="vm.domain.dmType.typeRestricted" value="U" />
                                 {{vm.vari[0].UNRESTRICTED}}
                             </label>
                         </div>
@@ -62,22 +73,25 @@
             </fieldset>
         </div>
         <fieldset class="scheduler-border">
-            <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].SECURITY}}">{{vm.vari[0].At_Status_REL}}</legend>
+            <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].SECURITY}}">{{vm.vari[0].At_Status_REL}}
+            </legend>
             <div class="tipitem">
                 <div class="row margin-btn-rows">
                     <div class="col-sm-12">
                         <label>
-                            <input type="radio" class="ng-pristine ng-untouched ng-valid ng-empty" ng-disabled="vm.screenIsViewOnly"
-                                ng-true-value="'T'" ng-change="vm.domain.setEditedDMType('assignAuthOwner', vm.domain.dmType.assignAuthOwner);" ng-false-value="'F'" ng-model="vm.domain.dmType.assignAuthOwner"
-                                value="A" />
+                            <input type="radio" class="ng-pristine ng-untouched ng-valid ng-empty"
+                                ng-disabled="vm.screenIsViewOnly" ng-true-value="'T'"
+                                ng-change="vm.domain.setEditedDMType('assignAuthOwner', vm.domain.dmType.assignAuthOwner);"
+                                ng-false-value="'F'" ng-model="vm.domain.dmType.assignAuthOwner" value="A" />
                             {{vm.vari[0].ASSIGN_TO_AUTHOR}}
                         </label>
                     </div>
                     <div class="col-sm-12">
                         <label>
-                            <input type="radio" class="ng-pristine ng-untouched ng-valid ng-empty" ng-disabled="vm.screenIsViewOnly"
-                                ng-true-value="'T'" ng-change="vm.domain.setEditedDMType('assignAuthOwner', vm.domain.dmType.assignAuthOwner);" ng-false-value="'F'" ng-model="vm.domain.dmType.assignAuthOwner"
-                                value="O" />
+                            <input type="radio" class="ng-pristine ng-untouched ng-valid ng-empty"
+                                ng-disabled="vm.screenIsViewOnly" ng-true-value="'T'"
+                                ng-change="vm.domain.setEditedDMType('assignAuthOwner', vm.domain.dmType.assignAuthOwner);"
+                                ng-false-value="'F'" ng-model="vm.domain.dmType.assignAuthOwner" value="O" />
                             {{vm.vari[0].ASSIGN_TO_OWNER}}
                         </label>
                     </div>
@@ -87,36 +101,43 @@
     </div>
     <div class="col-md-6">
         <fieldset class="scheduler-border">
-            <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].DOCUMENT_REVIEW}}}">{{vm.vari[0].DOCUMENT_REVIEW}}</legend>
+            <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].DOCUMENT_REVIEW}}}">
+                {{vm.vari[0].DOCUMENT_REVIEW}}</legend>
             <div class="tipitem">
                 <div class="row margin-btn-rows">
                     <div class="col-sm-12">
                         <label>
-                            <input type="checkbox" class="ng-pristine ng-untouched ng-valid ng-empty" ng-disabled="vm.screenIsViewOnly"
-                                ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.domain.setEditedDMType('reqReviewScheduled', vm.domain.dmType.reqReviewScheduled);"  ng-model="vm.domain.dmType.reqReviewScheduled" />
+                            <input type="checkbox" class="ng-pristine ng-untouched ng-valid ng-empty"
+                                ng-disabled="vm.screenIsViewOnly" ng-true-value="'T'" ng-false-value="'F'"
+                                ng-change="vm.domain.setEditedDMType('reqReviewScheduled', vm.domain.dmType.reqReviewScheduled);"
+                                ng-model="vm.domain.dmType.reqReviewScheduled" />
                             {{vm.vari[0].REQUIRED_PERIODIC_DOCUMENT_REVIEW}}
                         </label>
                     </div>
                     <div class="col-sm-12">
                         <label class="wrap-lablel" style="width:160px;" ng-attr-title="{{vm.vari[0].FREQUENCY_TYPE}}">{{vm.vari[0].FREQUENCY_TYPE
                             }}</label>
-                        <select class="form-control" style="width:100px;" ng-change="frequencyNumberDisable()" ng-model="vm.domain.dmType.frequencyType"
-                             ng-disabled="vm.isScreenReadOnly"  >
+                        <select class="form-control" style="width:100px;" ng-change="frequencyNumberDisable()"
+                            ng-model="vm.domain.dmType.frequencyType" ng-disabled="vm.isScreenReadOnly">
                             <option ng-repeat="select in vm.frequencyTypeList" value="{{select}}">{{select}}</option>
                         </select>
                     </div>
                     <div class="col-md-12">
                         <label class="wrap-lablel" style="width:160px;" ng-attr-title="{{vm.vari[0].FREQUENCY}}">{{vm.vari[0].FREQUENCY
                             }}</label>
-                        <input type="text" style="width:100px;" id="frequencyNumber" capitalize="true" class="form-control"
-                            ng-class="{'required-field': vm.element.drawRedBorder}" ng-change="vm.domain.setEditedDMType('frequencyNumber', vm.domain.dmType.frequencyNumber);" ng-disabled="vm.isScreenReadOnly || !vm.domain.dmType.frequencyType"
-                            ng-model="vm.domain.dmType.frequencyNumber"  />
+                        <input type="text" style="width:100px;" id="frequencyNumber" capitalize="true"
+                            class="form-control" ng-class="{'required-field': vm.element.drawRedBorder}"
+                            ng-change="vm.domain.setEditedDMType('frequencyNumber', vm.domain.dmType.frequencyNumber);"
+                            ng-disabled="vm.isScreenReadOnly || !vm.domain.dmType.frequencyType"
+                            ng-model="vm.domain.dmType.frequencyNumber" />
                     </div>
                     <div class="col-sm-12">
-                        <label class="wrap-lablel" style="width:160px;" ng-attr-title="{{vm.vari[0].ALLOW_EDIT_OF_THE_DATE_PERIODIC_REVIEW_DUE_FIELD}}">{{vm.vari[0].ALLOW_EDIT_OF_THE_DATE_PERIODIC_REVIEW_DUE_FIELD
+                        <label class="wrap-lablel" style="width:160px;"
+                            ng-attr-title="{{vm.vari[0].ALLOW_EDIT_OF_THE_DATE_PERIODIC_REVIEW_DUE_FIELD}}">{{vm.vari[0].ALLOW_EDIT_OF_THE_DATE_PERIODIC_REVIEW_DUE_FIELD
                             }}</label>
-                        <select class="form-control" style="width:100px;" ng-model="vm.domain.dmType.alwEditPeriodicReview"
-                             ng-disabled="vm.isScreenReadOnly" ng-change="vm.domain.setEditedDMType('alwEditPeriodicReview', vm.domain.dmType.alwEditPeriodicReview);">
+                        <select class="form-control" style="width:100px;"
+                            ng-model="vm.domain.dmType.alwEditPeriodicReview" ng-disabled="vm.isScreenReadOnly"
+                            ng-change="vm.domain.setEditedDMType('alwEditPeriodicReview', vm.domain.dmType.alwEditPeriodicReview);">
                             <option ng-repeat="select in vm.allowTypeList" value="{{select}}">{{select}}</option>
                         </select>
                     </div>
@@ -124,218 +145,254 @@
             </div>
         </fieldset>
     </div>
-<div class="row margin-btn-rows">
-    <div class="col-md-12">
-        <div class="tipitem margin-betn-divs">
-            <label class="section-font-size-header">{{ vm.vari[0].REVISION }}</label>
-            <div class="row margin-btn-rows">
-                <div class="col-sm-3">
-                    <label class="wrap-lablel" style="width:160px;" ng-attr-title="{{vm.vari[0].DATE_REVISED}}">{{vm.vari[0].DATE_REVISED
+    <div class="row margin-btn-rows">
+        <div class="col-md-12">
+            <div class="tipitem margin-betn-divs">
+                <label class="section-font-size-header">{{ vm.vari[0].REVISION }}</label>
+                <div class="row margin-btn-rows">
+                    <div class="col-sm-3">
+                        <label class="wrap-lablel" style="width:160px;" ng-attr-title="{{vm.vari[0].DATE_REVISED}}">{{vm.vari[0].DATE_REVISED
                         }}</label>
-                    <input type="date" class="form-control" ng-model="vm.revisionDate" ng-disabled="vm.isScreenReadOnly"
-                        ng-class="{'required-field': vm.drawRedBorder}" readonly />
-                </div>
-                <div class="col-sm-3">
-                    <label class="wrap-lablel" style="width:160px;" ng-attr-title="{{vm.vari[0].REVISED_BY}}">{{vm.vari[0].REVISED_BY
+                        <input type="date" class="form-control" ng-model="vm.revisionDate"
+                            ng-disabled="vm.isScreenReadOnly" ng-class="{'required-field': vm.drawRedBorder}"
+                            readonly />
+                    </div>
+                    <div class="col-sm-3">
+                        <label class="wrap-lablel" style="width:160px;" ng-attr-title="{{vm.vari[0].REVISED_BY}}">{{vm.vari[0].REVISED_BY
                         }}</label>
-                    <input type="text" class="form-control" ng-model="vm.domain.dmType.revisedBy" ng-disabled="vm.isScreenReadOnly"
-                        ng-class="{'required-field': vm.drawRedBorder}" readonly />
-                </div>
-                <div class="col-sm-3">
-                    <label class="wrap-lablel" style="width:160px;" ng-attr-title="{{vm.vari[0].REVISION}}">{{vm.vari[0].REVISION
+                        <input type="text" class="form-control" ng-model="vm.domain.dmType.revisedBy"
+                            ng-disabled="vm.isScreenReadOnly" ng-class="{'required-field': vm.drawRedBorder}"
+                            readonly />
+                    </div>
+                    <div class="col-sm-3">
+                        <label class="wrap-lablel" style="width:160px;" ng-attr-title="{{vm.vari[0].REVISION}}">{{vm.vari[0].REVISION
                         }}</label>
-                    <input type="text" class="form-control" ng-model="vm.domain.dmType.revision" ng-disabled="vm.isScreenReadOnly"
-                        ng-class="{'required-field': vm.drawRedBorder}" readonly />
+                        <input type="text" class="form-control" ng-model="vm.domain.dmType.revision"
+                            ng-disabled="vm.isScreenReadOnly" ng-class="{'required-field': vm.drawRedBorder}"
+                            readonly />
+                    </div>
                 </div>
             </div>
         </div>
     </div>
-</div>
 
-<div class="row margin-btn-rows">
-    <div class="col-md-12">
-        <div class="tipitem margin-betn-divs">
-            <div class="row margin-btn-rows">
-                <div class="col-sm-12">
-                    <label class="wrap-lablel" style="width:160px;" ng-attr-title="{{vm.vari[0].ALLOW_DM_VIEWER_TO_DISPLAY_OBSOLETE_DOCUMENTS}}">{{vm.vari[0].ALLOW_DM_VIEWER_TO_DISPLAY_OBSOLETE_DOCUMENTS}}</label>
-                    <select class="form-control" style="width:100px;" ng-model="vm.domain.dmType.alwViewObsDoc" 
-                        ng-disabled="vm.isScreenReadOnly" ng-change="vm.domain.setEditedDMType('alwViewObsDoc', vm.domain.dmType.alwViewObsDoc);">
-                        <option ng-repeat="select in vm.allowTypeList" value="{{select}}">{{select}}</option>
-                    </select>
-                </div>
-                <div class="col-sm-12">
-                    <label class="wrap-lablel" style="width:160px;" ng-attr-title="{{vm.vari[0].ALLOW_DM_VIEWER_TO_DISPLAY_DOCUMENTS_WITH_A_PAST_DUE_PERIODIC_REVIEW_DATE}}">{{vm.vari[0].ALLOW_DM_VIEWER_TO_DISPLAY_DOCUMENTS_WITH_A_PAST_DUE_PERIODIC_REVIEW_DATE}}</label>
-                    <select class="form-control" style="width:100px;" ng-model="vm.domain.dmType.alwViewExpReviewDateDoc" ng-change="vm.domain.setEditedDMType('alwViewExpReviewDateDoc', vm.domain.dmType.alwViewExpReviewDateDoc);"
-                         ng-disabled="vm.isScreenReadOnly">
-                         <option ng-repeat="select in vm.allowTypeList" value="{{select}}">{{select}}</option>
-                    </select>
-                </div>
-                <div class="col-sm-12">
-                    <label class="wrap-lablel" style="width:160px;" ng-attr-title="{{vm.vari[0].ALLOW_DM_VIEWER_TO_DISPLAY_SUPERSEDED_DOCUMENTS}}">{{vm.vari[0].ALLOW_DM_VIEWER_TO_DISPLAY_SUPERSEDED_DOCUMENTS}}</label>
-                    <select class="form-control" style="width:100px;" ng-model="vm.domain.dmType.alwViewSupersededDoc" ng-change="vm.domain.setEditedDMType('alwViewSupersededDoc', vm.domain.dmType.alwViewSupersededDoc);"
-                         ng-disabled="vm.isScreenReadOnly">
-                         <option ng-repeat="select in vm.allowTypeList" value="{{select}}">{{select}}</option>
-                    </select>
-                </div>
-                <div class="col-sm-12">
-                    <label>
-                        <input type="checkbox" class="ng-pristine ng-untouched ng-valid ng-empty" ng-disabled="vm.screenIsViewOnly"
-                            ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.domain.setEditedDMType('promptForCommentsStatus', vm.domain.dmType.promptForCommentsStatus);" ng-model="vm.domain.dmType.promptForCommentsStatus" />
-                        {{vm.vari[0].WHEN_MODIFYING_DOCUMENT_FILE_STATUS_PROMPT_USER_FOR_COMMENT_INPUT}}
-                    </label>
+    <div class="row margin-btn-rows">
+        <div class="col-md-12">
+            <div class="tipitem margin-betn-divs">
+                <div class="row margin-btn-rows">
+                    <div class="col-sm-12">
+                        <label class="wrap-lablel" style="width:160px;"
+                            ng-attr-title="{{vm.vari[0].ALLOW_DM_VIEWER_TO_DISPLAY_OBSOLETE_DOCUMENTS}}">{{vm.vari[0].ALLOW_DM_VIEWER_TO_DISPLAY_OBSOLETE_DOCUMENTS}}</label>
+                        <select class="form-control" style="width:100px;" ng-model="vm.domain.dmType.alwViewObsDoc"
+                            ng-disabled="vm.isScreenReadOnly"
+                            ng-change="vm.domain.setEditedDMType('alwViewObsDoc', vm.domain.dmType.alwViewObsDoc);">
+                            <option ng-repeat="select in vm.allowTypeList" value="{{select}}">{{select}}</option>
+                        </select>
+                    </div>
+                    <div class="col-sm-12">
+                        <label class="wrap-lablel" style="width:160px;"
+                            ng-attr-title="{{vm.vari[0].ALLOW_DM_VIEWER_TO_DISPLAY_DOCUMENTS_WITH_A_PAST_DUE_PERIODIC_REVIEW_DATE}}">{{vm.vari[0].ALLOW_DM_VIEWER_TO_DISPLAY_DOCUMENTS_WITH_A_PAST_DUE_PERIODIC_REVIEW_DATE}}</label>
+                        <select class="form-control" style="width:100px;"
+                            ng-model="vm.domain.dmType.alwViewExpReviewDateDoc"
+                            ng-change="vm.domain.setEditedDMType('alwViewExpReviewDateDoc', vm.domain.dmType.alwViewExpReviewDateDoc);"
+                            ng-disabled="vm.isScreenReadOnly">
+                            <option ng-repeat="select in vm.allowTypeList" value="{{select}}">{{select}}</option>
+                        </select>
+                    </div>
+                    <div class="col-sm-12">
+                        <label class="wrap-lablel" style="width:160px;"
+                            ng-attr-title="{{vm.vari[0].ALLOW_DM_VIEWER_TO_DISPLAY_SUPERSEDED_DOCUMENTS}}">{{vm.vari[0].ALLOW_DM_VIEWER_TO_DISPLAY_SUPERSEDED_DOCUMENTS}}</label>
+                        <select class="form-control" style="width:100px;"
+                            ng-model="vm.domain.dmType.alwViewSupersededDoc"
+                            ng-change="vm.domain.setEditedDMType('alwViewSupersededDoc', vm.domain.dmType.alwViewSupersededDoc);"
+                            ng-disabled="vm.isScreenReadOnly">
+                            <option ng-repeat="select in vm.allowTypeList" value="{{select}}">{{select}}</option>
+                        </select>
+                    </div>
+                    <div class="col-sm-12">
+                        <label>
+                            <input type="checkbox" class="ng-pristine ng-untouched ng-valid ng-empty"
+                                ng-disabled="vm.screenIsViewOnly" ng-true-value="'T'" ng-false-value="'F'"
+                                ng-change="vm.domain.setEditedDMType('promptForCommentsStatus', vm.domain.dmType.promptForCommentsStatus);"
+                                ng-model="vm.domain.dmType.promptForCommentsStatus" />
+                            {{vm.vari[0].WHEN_MODIFYING_DOCUMENT_FILE_STATUS_PROMPT_USER_FOR_COMMENT_INPUT}}
+                        </label>
+                    </div>
                 </div>
             </div>
         </div>
     </div>
-</div>
-<div class="row margin-btn-rows">
-    <div class="col-md-12">
-        <fieldset class="scheduler-border">
-            <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].AUTO_DOCUMENT_PROCESS}}}">{{vm.vari[0].AUTO_DOCUMENT_PROCESS}}</legend>
-            <div class="row margin-btn-rows">
-                <div class="col-md-6">
-                    <div class="tipitem">
+    <div class="row margin-btn-rows">
+        <div class="col-md-12">
+            <fieldset class="scheduler-border">
+                <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].AUTO_DOCUMENT_PROCESS}}}">
+                    {{vm.vari[0].AUTO_DOCUMENT_PROCESS}}</legend>
+                <div class="row margin-btn-rows">
+                    <div class="col-md-6">
+                        <div class="tipitem">
 
-                        <div class="row margin-btn-rows">
-                            <div class="col-sm-12">
-                                <label>
-                                    <input type="checkbox" class="ng-pristine ng-untouched ng-valid ng-empty"
-                                        ng-disabled="vm.screenIsViewOnly" ng-true-value="'T'" ng-false-value="'F'"
-                                        ng-model="vm.domain.dmType.autoAssignDocAuthor" ng-change="vm.domain.setEditedDMType('autoAssignDocAuthor', vm.domain.dmType.autoAssignDocAuthor);" />
-                                    {{vm.vari[0].AUTO_FILL_AUTHOR}}
-                                </label>
+                            <div class="row margin-btn-rows">
+                                <div class="col-sm-12">
+                                    <label>
+                                        <input type="checkbox" class="ng-pristine ng-untouched ng-valid ng-empty"
+                                            ng-disabled="vm.screenIsViewOnly" ng-true-value="'T'" ng-false-value="'F'"
+                                            ng-model="vm.domain.dmType.autoAssignDocAuthor"
+                                            ng-change="vm.domain.setEditedDMType('autoAssignDocAuthor', vm.domain.dmType.autoAssignDocAuthor);" />
+                                        {{vm.vari[0].AUTO_FILL_AUTHOR}}
+                                    </label>
+                                </div>
+                                <div class="col-sm-12">
+                                    <label class="wrap-lablel" style="width:160px;"
+                                        ng-attr-title="{{vm.vari[0].AUTO_FILL_OWNER}}">{{vm.vari[0].AUTO_FILL_OWNER}}</label>
+                                    <input type="text" class="form-control  has-feedback"
+                                        ng-model="vm.domain.dmType.autoAssignDocOwner"
+                                        ng-disabled="vm.domain.screenIsViewOnly"
+                                        ng-change="vm.domain.setEditedDMType('autoAssignDocOwner', vm.domain.dmType.autoAssignDocOwner);"><span
+                                        ng-click="vm.lookupAssignedTo()"
+                                        style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); margin-top: 20px"
+                                        class="form-control-feedback">
+                                        <i class="fa fa-ellipsis-v"></i>
+                                    </span>
+                                </div>
+                                <div class="col-sm-12">
+                                    <label>
+                                        <input type="checkbox" class="ng-pristine ng-untouched ng-valid ng-empty"
+                                            ng-disabled="vm.screenIsViewOnly" ng-true-value="'T'" ng-false-value="'F'"
+                                            ng-model="vm.domain.dmType.autoFillTitle"
+                                            ng-change="vm.domain.setEditedDMType('autoFillTitle', vm.domain.dmType.autoFillTitle);" />
+                                        {{vm.vari[0].AUTO_FILL_THE_TITLE_WITH_DOCUMENT_NAME}}
+                                    </label>
+                                </div>
                             </div>
-                            <div class="col-sm-12">
-                                <label class="wrap-lablel" style="width:160px;" ng-attr-title="{{vm.vari[0].AUTO_FILL_OWNER}}">{{vm.vari[0].AUTO_FILL_OWNER}}</label>
-                                <input type="text" class="form-control  has-feedback" ng-model="vm.domain.dmType.autoAssignDocOwner"
-                                    ng-disabled="vm.domain.screenIsViewOnly" ng-change="vm.domain.setEditedDMType('autoAssignDocOwner', vm.domain.dmType.autoAssignDocOwner);"><span ng-click="vm.lookupAssignedTo()"
-                                    style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); margin-top: 20px"
-                                    class="form-control-feedback">
-                                    <i class="fa fa-ellipsis-v"></i>
-                                </span>
-                            </div>
-                            <div class="col-sm-12">
-                                <label>
-                                    <input type="checkbox" class="ng-pristine ng-untouched ng-valid ng-empty"
-                                        ng-disabled="vm.screenIsViewOnly" ng-true-value="'T'" ng-false-value="'F'"
-                                        ng-model="vm.domain.dmType.autoFillTitle" ng-change="vm.domain.setEditedDMType('autoFillTitle', vm.domain.dmType.autoFillTitle);" />
-                                    {{vm.vari[0].AUTO_FILL_THE_TITLE_WITH_DOCUMENT_NAME}}
-                                </label>
+                        </div>
+                    </div>
+
+                    <div class="col-md-6">
+                        <div class="tipitem">
+                            <div class="row margin-btn-rows">
+                                <div class="col-sm-12">
+                                    <label>
+                                        <input type="checkbox" class="ng-pristine ng-untouched ng-valid ng-empty"
+                                            ng-disabled="vm.screenIsViewOnly" ng-true-value="'T'" ng-false-value="'F'"
+                                            ng-model="vm.domain.dmType.autoSaveDoc"
+                                            ng-change="vm.domain.setEditedDMType('autoSaveDoc', vm.domain.dmType.autoSaveDoc);" />
+                                        {{vm.vari[0].AUTO_SAVE_THE_EVALUATION_TAB_AFTER_SELECTING_DOCUMENT_TO_INSERT}}
+                                    </label>
+                                </div>
+                                <div class="col-sm-12">
+                                    <label>
+                                        <input type="checkbox" class="ng-pristine ng-untouched ng-valid ng-empty"
+                                            ng-disabled="vm.screenIsViewOnly" ng-true-value="'T'" ng-false-value="'F'"
+                                            ng-model="vm.domain.dmType.autoProcessFromWe"
+                                            ng-change="vm.domain.setEditedDMType('autoProcessFromWe', vm.domain.dmType.autoProcessFromWe);" />
+                                        {{vm.vari[0].AUTO_PROCESS_FROM_WAITING_EVALUATION_WE_WHEN_CREATING_A_NEW_DOCUMENT}}
+                                    </label>
+                                </div>
+                                <div class="col-sm-12">
+                                    <label>
+                                        <input type="checkbox" class="ng-pristine ng-untouched ng-valid ng-empty"
+                                            ng-disabled="vm.screenIsViewOnly" ng-true-value="'T'" ng-false-value="'F'"
+                                            ng-model="vm.domain.dmType.autoReleaseDoc"
+                                            ng-change="vm.domain.setEditedDMType('autoReleaseDoc', vm.domain.dmType.autoReleaseDoc);" />
+                                        {{vm.vari[0].AUTO_RELEASE_DOCUMENTS}}
+                                    </label>
+                                </div>
                             </div>
                         </div>
                     </div>
                 </div>
-
-                <div class="col-md-6">
-                    <div class="tipitem">
-                        <div class="row margin-btn-rows">
-                            <div class="col-sm-12">
-                                <label>
-                                    <input type="checkbox" class="ng-pristine ng-untouched ng-valid ng-empty"
-                                        ng-disabled="vm.screenIsViewOnly" ng-true-value="'T'" ng-false-value="'F'"
-                                        ng-model="vm.domain.dmType.autoSaveDoc" ng-change="vm.domain.setEditedDMType('autoSaveDoc', vm.domain.dmType.autoSaveDoc);" />
-                                    {{vm.vari[0].AUTO_SAVE_THE_EVALUATION_TAB_AFTER_SELECTING_DOCUMENT_TO_INSERT}}
-                                </label>
-                            </div>
-                            <div class="col-sm-12">
-                                <label>
-                                    <input type="checkbox" class="ng-pristine ng-untouched ng-valid ng-empty"
-                                        ng-disabled="vm.screenIsViewOnly" ng-true-value="'T'" ng-false-value="'F'"
-                                        ng-model="vm.domain.dmType.autoProcessFromWe" ng-change="vm.domain.setEditedDMType('autoProcessFromWe', vm.domain.dmType.autoProcessFromWe);" />
-                                    {{vm.vari[0].AUTO_PROCESS_FROM_WAITING_EVALUATION_WE_WHEN_CREATING_A_NEW_DOCUMENT}}
-                                </label>
-                            </div>
-                            <div class="col-sm-12">
-                                <label>
-                                    <input type="checkbox" class="ng-pristine ng-untouched ng-valid ng-empty"
-                                        ng-disabled="vm.screenIsViewOnly" ng-true-value="'T'" ng-false-value="'F'"
-                                        ng-model="vm.domain.dmType.autoReleaseDoc" ng-change="vm.domain.setEditedDMType('autoReleaseDoc', vm.domain.dmType.autoReleaseDoc);" />
-                                    {{vm.vari[0].AUTO_RELEASE_DOCUMENTS}}
-                                </label>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </fieldset>
+            </fieldset>
+        </div>
     </div>
-</div>
-<div class="row margin-btn-rows">
-    <div class="col-md-12">
-        <div class="tipitem margin-betn-divs">
-            <label class="section-font-size-header">{{ vm.vari[0].SECONDARY_DOCUMENT_RELEASE_MANAGEMENT}}</label>
+    <div class="row margin-btn-rows">
+        <div class="col-md-12">
+            <div class="tipitem margin-betn-divs">
+                <label class="section-font-size-header">{{ vm.vari[0].SECONDARY_DOCUMENT_RELEASE_MANAGEMENT}}</label>
 
-            <div class="row margin-btn-rows">
-                <div class="col-sm-12">
-                    <label>
-                        <input type="checkbox" class="ng-pristine ng-untouched ng-valid ng-empty" ng-disabled="vm.screenIsViewOnly"
-                            ng-true-value="'T'" ng-false-value="'F'" ng-model="vm.domain.dmType.activateSecdDocManagement" ng-change="vm.domain.setEditedDMType('activateSecdDocManagement', vm.domain.dmType.activateSecdDocManagement);" />
-                        {{vm.vari[0].ACTIVATE_SECONDARY_DOCUMENT_RELESE_MANAGEMENT}}
-                    </label>
-                </div>
-                <div class="col-sm-12">
-                    <label class="wrap-lablel" style="width:160px;" ng-attr-title="{{vm.vari[0].ALLOW_A_DOCUMENT_TO_BE_PROCESSED_WITHOUT_A_SECONDARY_FILE}}">{{vm.vari[0].ALLOW_A_DOCUMENT_TO_BE_PROCESSED_WITHOUT_A_SECONDARY_FILE}}</label>
-                    <select class="form-control" style="width:100px;" ng-model="vm.domain.dmType.alwProcessPrimaryOnly" ng-change="vm.domain.setEditedDMType('alwProcessPrimaryOnly', vm.domain.dmType.alwProcessPrimaryOnly);"
-                         ng-disabled="vm.isScreenReadOnly">
-                         <option ng-repeat="select in vm.allowTypeList" value="{{select}}">{{select}}</option>
-                    </select>
-                </div>
-                <div class="col-sm-12">
-                    <label>
-                        <input type="checkbox" class="ng-pristine ng-untouched ng-valid ng-empty" ng-change="vm.domain.setEditedDMType('lockReleaseSecdOnly', vm.domain.dmType.lockReleaseSecdOnly);" ng-disabled="vm.screenIsViewOnly"
-                            ng-true-value="'T'" ng-false-value="'F'" ng-model="vm.domain.dmType.lockReleaseSecdOnly" />
-                        {{vm.vari[0].LOCK_THE_RELEASE_THE_SECONDARY_DOCUMENT_INSTEAD_OF_THEPRIMARY_IF_IT_EXISTS_CHECK_BOX}}
-                    </label>
-                </div>
-                <div class="col-sm-12">
-                    <label>
-                        <input type="checkbox" class="ng-pristine ng-untouched ng-valid ng-empty" ng-change="vm.domain.setEditedDMType('alwReleaseSecdOnly', vm.domain.dmType.alwReleaseSecdOnly);" ng-disabled="vm.screenIsViewOnly"
-                            ng-true-value="'T'" ng-false-value="'F'" ng-model="vm.domain.dmType.alwReleaseSecdOnly" />
-                        {{vm.vari[0].RELEASE_THE_SECONDARY_INSTEAD_OF_THE_PRIMARY_IF_THE_SECONDARY_EXISTS}}
-                    </label>
+                <div class="row margin-btn-rows">
+                    <div class="col-sm-12">
+                        <label>
+                            <input type="checkbox" class="ng-pristine ng-untouched ng-valid ng-empty"
+                                ng-disabled="vm.screenIsViewOnly" ng-true-value="'T'" ng-false-value="'F'"
+                                ng-model="vm.domain.dmType.activateSecdDocManagement"
+                                ng-change="vm.domain.setEditedDMType('activateSecdDocManagement', vm.domain.dmType.activateSecdDocManagement);" />
+                            {{vm.vari[0].ACTIVATE_SECONDARY_DOCUMENT_RELESE_MANAGEMENT}}
+                        </label>
+                    </div>
+                    <div class="col-sm-12">
+                        <label class="wrap-lablel" style="width:160px;"
+                            ng-attr-title="{{vm.vari[0].ALLOW_A_DOCUMENT_TO_BE_PROCESSED_WITHOUT_A_SECONDARY_FILE}}">{{vm.vari[0].ALLOW_A_DOCUMENT_TO_BE_PROCESSED_WITHOUT_A_SECONDARY_FILE}}</label>
+                        <select class="form-control" style="width:100px;"
+                            ng-model="vm.domain.dmType.alwProcessPrimaryOnly"
+                            ng-change="vm.domain.setEditedDMType('alwProcessPrimaryOnly', vm.domain.dmType.alwProcessPrimaryOnly);"
+                            ng-disabled="vm.isScreenReadOnly">
+                            <option ng-repeat="select in vm.allowTypeList" value="{{select}}">{{select}}</option>
+                        </select>
+                    </div>
+                    <div class="col-sm-12">
+                        <label>
+                            <input type="checkbox" class="ng-pristine ng-untouched ng-valid ng-empty"
+                                ng-change="vm.domain.setEditedDMType('lockReleaseSecdOnly', vm.domain.dmType.lockReleaseSecdOnly);"
+                                ng-disabled="vm.screenIsViewOnly" ng-true-value="'T'" ng-false-value="'F'"
+                                ng-model="vm.domain.dmType.lockReleaseSecdOnly" />
+                            {{vm.vari[0].LOCK_THE_RELEASE_THE_SECONDARY_DOCUMENT_INSTEAD_OF_THEPRIMARY_IF_IT_EXISTS_CHECK_BOX}}
+                        </label>
+                    </div>
+                    <div class="col-sm-12">
+                        <label>
+                            <input type="checkbox" class="ng-pristine ng-untouched ng-valid ng-empty"
+                                ng-change="vm.domain.setEditedDMType('alwReleaseSecdOnly', vm.domain.dmType.alwReleaseSecdOnly);"
+                                ng-disabled="vm.screenIsViewOnly" ng-true-value="'T'" ng-false-value="'F'"
+                                ng-model="vm.domain.dmType.alwReleaseSecdOnly" />
+                            {{vm.vari[0].RELEASE_THE_SECONDARY_INSTEAD_OF_THE_PRIMARY_IF_THE_SECONDARY_EXISTS}}
+                        </label>
+                    </div>
                 </div>
             </div>
         </div>
     </div>
-</div>
 
-<!-- <div class="row margin-btn-rows">
-    <div class="col-md-6">
-        <fieldset class="scheduler-border">
-            <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].DDOCUMENT_REVIEW}}}">{{vm.vari[0].DOCUMENT_REVIEW}}</legend>
-            <div class="tipitem">
-                <div class="row margin-btn-rows">
-                    <div class="col-sm-12">
-                        <label>
-                            <input type="checkbox" class="ng-pristine ng-untouched ng-valid ng-empty" ng-disabled="vm.screenIsViewOnly"
-                                ng-true-value="'T'" ng-false-value="'F'" ng-model="vm.domain.dmType.clearSupplier" />
-                            {{vm.vari[0].ACTIVATE_PARALLEL_EMAIL_APPROVAL_NOTIFICATION}}
-                        </label>
+    <div class="row margin-btn-rows">
+        <div class="col-md-6">
+            <fieldset class="scheduler-border">
+                <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].DDOCUMENT_REVIEW}}}">
+                    {{vm.vari[0].DOCUMENT_REVIEW}}</legend>
+                <div class="tipitem">
+                    <div class="row margin-btn-rows">
+                        <div class="col-sm-12">
+                            <label>
+                                <input type="checkbox" class="ng-pristine ng-untouched ng-valid ng-empty"
+                                    ng-disabled="vm.screenIsViewOnly" ng-true-value="'T'" ng-false-value="'F'"
+                                    ng-model="vm.domain.dmType.activateParallelEmails" />
+                                {{vm.vari[0].ACTIVATE_PARALLEL_EMAIL_APPROVAL_NOTIFICATION}}
+                            </label>
+                        </div>
+
                     </div>
-
                 </div>
-            </div>
 
-        </fieldset>
-    </div>
-    <div class="col-md-6">
-        <fieldset class="scheduler-border">
-            <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].NOTIFICATION_REVIEW}}}">{{vm.vari[0].NOTIFICATION_REVIEW}}</legend>
-            <div class="tipitem">
-                <div class="row margin-btn-rows">
-                    <div class="col-sm-12">
-                        <label>
-                            <input type="checkbox" class="ng-pristine ng-untouched ng-valid ng-empty" ng-disabled="vm.screenIsViewOnly"
-                                ng-true-value="'T'" ng-false-value="'F'" ng-model="vm.domain.dmType.clearSupplier" />
-                            {{vm.vari[0].ACTIVATE_VIEW_VISIBILITY_FOR_RELEASE_NOTIFICATION_LIST}}
-                        </label>
+            </fieldset>
+        </div>
+        <div class="col-md-6">
+            <fieldset class="scheduler-border">
+                <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].NOTIFICATION_REVIEW}}}">
+                    {{vm.vari[0].NOTIFICATION_REVIEW}}</legend>
+                <div class="tipitem">
+                    <div class="row margin-btn-rows">
+                        <div class="col-sm-12">
+                            <label>
+                                <input type="checkbox" class="ng-pristine ng-untouched ng-valid ng-empty"
+                                    ng-disabled="vm.screenIsViewOnly" ng-true-value="'T'" ng-false-value="'F'"
+                                    ng-model="vm.domain.dmType.activateViewReleasedNoti" />
+                                {{vm.vari[0].ACTIVATE_VIEW_VISIBILITY_FOR_RELEASE_NOTIFICATION_LIST}}
+                            </label>
+                        </div>
+
                     </div>
-
                 </div>
-            </div>
 
-        </fieldset>
+            </fieldset>
+        </div>
     </div>
-</div> -->
 </div>
 <tiploginidfindform lang="vm.vari[0]" pagescope="vm"></tiploginidfindform>

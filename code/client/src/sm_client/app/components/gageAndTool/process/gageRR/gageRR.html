@@ -1,0 +1,157 @@
+
+<div class="white-bk">
+    <div class="row margin-btn-rows">
+        <div class="col-md-8 col-sm-12">
+            <div class="row margin-btn-rows">
+                <div class="col-md-2 col-sm-6">
+                    <label style="float:right">{{ vm.vari[0].CUSTOMER}}</label>
+                </div>
+                <div class="col-md-4 col-sm-6 has-feedback" ng-disabled="vm.domain.viewOnly">
+                    <input type="text" ng-disabled='vm.userData.gtData.gtAccessMap.GTfrmGageRRAnalysis231.accessType != "E"' ng-model="vm.domain.selectedListRow.customerName" class="form-control" capitalize="true" ng-change="vm.markChanged()"><span ng-click="vm.openCustomerFindFormModal()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                </div>
+                <div class="col-md-2 col-sm-6">
+                    <label style="float:right">{{ vm.vari[0].GAGE_NUMBER}}</label>
+                </div>
+                <div class="col-md-4 col-sm-6 has-feedback" ng-disabled="vm.domain.viewOnly">
+                    <input type="text" ng-disabled='vm.userData.gtData.gtAccessMap.GTfrmGageRRAnalysis231.accessType != "E"' ng-model="vm.domain.selectedListRow.toolNum" class="form-control" capitalize="true" ng-change="vm.markChanged()"><span ng-click="vm.openAssetNumberFindFormModal()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                </div>
+            </div>
+            <div class="row margin-btn-rows">
+                <div class="col-md-2 col-sm-6">
+                    <label style="float:right">{{ vm.vari[0].PART_NUMBER}}</label>
+                </div>
+                <div class="col-md-4 col-sm-6 has-feedback" ng-disabled="vm.domain.viewOnly">
+                    <input type="text" ng-disabled='vm.userData.gtData.gtAccessMap.GTfrmGageRRAnalysis231.accessType != "E"' ng-model="vm.domain.selectedListRow.partNumber" class="form-control" capitalize="true" ng-change="vm.markChanged()"><span ng-click="vm.openPartNumberFindFormModal()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                </div>
+                <div class="col-md-2 col-sm-6">
+                    <label style="float:right">{{ vm.vari[0].GAGE_NAME}}</label>
+                </div>
+                <div class="col-md-4 col-sm-6">
+                    <input type="text" ng-disabled='vm.userData.gtData.gtAccessMap.GTfrmGageRRAnalysis231.accessType != "E"' ng-model="vm.domain.selectedListRow.toolDesc" class="form-control" readonly>
+                </div>
+            </div>
+            <div class="row margin-btn-rows">
+                <div class="col-md-2 col-sm-6">
+                    <label style="float:right">{{ vm.vari[0].TOOL_FAMILY}}</label>
+                </div>
+                <div class="col-md-4 col-sm-6 has-feedback" ng-disabled="vm.domain.viewOnly">
+                    <input type="text" ng-disabled='vm.userData.gtData.gtAccessMap.GTfrmGageRRAnalysis231.accessType != "E"' ng-model="vm.domain.selectedListRow.toolFamily" class="form-control" capitalize="true" ng-change="vm.markChanged()"><span ng-click="vm.openAssetFamilyFindFormModal()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                </div>
+                <div class="col-md-2 col-sm-6">
+                    <label style="float:right">{{ vm.vari[0].CHARECTERISTIC}}</label>
+                </div>
+                <div class="col-md-4 col-sm-6" ng-disabled="vm.domain.viewOnly">
+                    <input type="text" ng-disabled='vm.userData.gtData.gtAccessMap.GTfrmGageRRAnalysis231.accessType != "E"' ng-model="vm.domain.selectedListRow.characteristic" class="form-control" ng-change="vm.markChanged()">
+                </div>
+            </div>
+            <div class="row margin-btn-rows">
+                <div class="col-md-2 col-sm-6">
+                    <label style="float:right">{{ vm.vari[0].GAGE_TYPE}}</label>
+                </div>
+                <div class="col-md-4 col-sm-6 has-feedback">
+                    <input type="text" ng-disabled='vm.userData.gtData.gtAccessMap.GTfrmGageRRAnalysis231.accessType != "E"' ng-model="vm.domain.selectedListRow.toolType" class="form-control" readonly>
+                </div>
+                <div class="col-md-2 col-sm-6">
+                    <label style="float:right">{{ vm.vari[0].NOMINAL}}</label>
+                </div>
+                <div class="col-md-4 col-sm-6" ng-disabled="vm.domain.viewOnly">
+                    <input type="number" ng-disabled='vm.userData.gtData.gtAccessMap.GTfrmGageRRAnalysis231.accessType != "E"' ng-model="vm.domain.selectedListRow.nominal" class="form-control" ng-change="vm.markChanged()">
+                </div>
+            </div>
+            <div class="row margin-btn-rows">
+                <div class="col-md-2 col-sm-6">
+                    <label style="float:right">{{ vm.vari[0].TOL_PLUS}}</label>
+                </div>
+                <div class="col-md-4 col-sm-6 has-feedback" ng-disabled="vm.domain.viewOnly">
+                    <input type="number" ng-disabled='vm.userData.gtData.gtAccessMap.GTfrmGageRRAnalysis231.accessType != "E"' ng-model="vm.domain.selectedListRow.tolerancePlus" class="form-control" ng-change="vm.markChanged()">
+                </div>
+                <div class="col-md-2 col-sm-6">
+                    <label style="float:right">{{ vm.vari[0].TOL_MINUS}}</label>
+                </div>
+                <div class="col-md-4 col-sm-6" ng-disabled="vm.domain.viewOnly">
+                    <input type="number" ng-disabled='vm.userData.gtData.gtAccessMap.GTfrmGageRRAnalysis231.accessType != "E"' ng-model="vm.domain.selectedListRow.toleranceMinus" class="form-control" ng-change="vm.markChanged()">
+                </div>
+            </div>
+        </div>
+        <div class=" col-md-4 col-sm-12">
+            <div class="row margin-btn-rows">
+                <div class="col-md-12 col-sm-12">
+                    <div id="navBar">
+                        <button class="btn" title="Beginning" ng-click="vm.firstRecord()"><i class="glyphicon glyphicon-step-backward noMargin"></i></button>
+                        <button class="btn" title="Back" ng-click="vm.prevRecord()"><i class="glyphicon glyphicon-backward noMargin"></i></button>
+                        <button class="btn" title="Forward" ng-click="vm.nextRecord()"><i class="glyphicon glyphicon-forward noMargin"></i></button>
+                        <button class="btn" title="End"  ng-click="vm.lastRecord()"><i class="glyphicon glyphicon-step-forward noMargin"></i></button>
+                        <button class="btn" title="New" ng-click="vm.createNewRecord()" ng-disabled='vm.domain.dataChanged  || vm.domain.viewOnly || vm.userData.gtData.gtAccessMap.GTfrmGageRRAnalysis231.accessType != "E"' ><i class="glyphicon glyphicon-plus noMargin"></i></button>
+                        <button class="btn" title="Delete" ng-click="vm.deleteWarning()"  ng-disabled='vm.domain.dataChanged  || vm.domain.viewOnly || !vm.domain.selectedListRow || vm.domain.selectedListRow.gtRrHeaderPk == 0 || vm.userData.gtData.gtAccessMap.GTfrmGageRRAnalysis231.accessType != "E"' ><i class="glyphicon glyphicon-minus noMargin"></i></button>
+                        <button class="btn" title="Save" ng-click="vm.saveDataToDb(false)" ng-disabled="!vm.domain.dataChanged || vm.domain.viewOnly" ><i class="glyphicon glyphicon-ok noMargin"></i></button>
+                        <button class="btn" title="Cancel" ng-click="vm.cancelEdit()" ng-disabled="!vm.domain.dataChanged || vm.domain.viewOnly" ><i class="glyphicon glyphicon-remove noMargin"></i></button>                      
+                    </div>
+                </div>
+            </div>
+            <div class="row margin-btn-rows">
+                <div class="col-md-6 col-sm-6">
+                    <label style="float:right">{{ vm.vari[0].DATE}}</label>
+                </div>
+                <div class="col-md-6 col-sm-6">
+                    <input type="text" ng-model="vm.domain.selectedListRow.dateModifiedString" class="form-control" readonly>
+                </div>
+            </div>
+            <div class="row margin-btn-rows">
+                <div class="col-md-6 col-sm-6">
+                    <label style="float:right">{{ vm.vari[0].PERFORMED_BY}}</label>
+                </div>
+                <div class="col-md-6 col-sm-6">
+                    <input type="text" ng-model="vm.domain.selectedListRow.whoModified" class="form-control" readonly>
+                </div>
+            </div>
+            <div class="row margin-btn-rows">
+                <div class="col-md-6 col-sm-6">
+                    <label style="float:right">{{ vm.vari[0].GAGE_R_R_SEQ}}</label>
+                </div>
+                <div class="col-md-6 col-sm-6">
+                    <input type="text" ng-model="vm.domain.selectedListRow.gtrrsn" class="form-control" readonly>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="Header-drawable-wrapper">
+    <ul class="nav nav-tabs" role="tablist">
+        <li id="gageRRValidation" role="presentation" ui-sref-active="active" style="max-width:10em">
+            <a id="tab_0" ng-attr-title="{{vm.vari[0].QUERY}}" class="inner_tab wrap-lablel" ui-sref="app.gagerr.gagerrquery" aria-controls="tab_disposition"
+                role="tab">
+                {{vm.vari[0].QUERY}}
+            </a>
+        </li>
+        <li id="gageRRList" role="presentation" ui-sref-active="active" style="max-width:10em">
+            <a id="tab_1" ng-attr-title="{{vm.vari[0].LIST}}" class="inner_tab wrap-lablel" ui-sref="app.gagerr.gagerrlist" aria-controls="tab_disposition"
+                role="tab">
+                {{vm.vari[0].LIST}}
+            </a>
+        </li>
+        <li id="gageRRAnalysis" role="presentation" ui-sref-active="active" style="max-width:10em">
+            <a id="tab_2" ng-attr-title="{{vm.vari[0].ANALYSIS}}" class="inner_tab wrap-lablel" ui-sref="app.gagerr.gagerranalysis.gagerrappraiser" aria-controls="tab_disposition"
+                role="tab">
+                {{vm.vari[0].ANALYSIS}}
+            </a>
+        </li>
+
+       <!-- <li id="gageRRCodeUsage" role="presentation" ui-sref-active="active" style="max-width:18em">
+            <a id="tab_3" ng-attr-title="{{vm.vari[0].BODY_AND_CLOSING}}" class="inner_tab wrap-lablel" ui-sref="app.snprocreporttype.snprocreporttypebody" aria-controls="tab_disposition"
+                role="tab">
+                {{vm.vari[0].BODY_AND_CLOSING}}
+            </a>
+        </li> -->
+    </ul>
+    <ui-view></ui-view>
+</div>
+
+<tippartnumberfindform lang='vm.vari[0]' pagescope='vm'></tippartnumberfindform>
+<tipcustomerfindform lang='vm.vari[0]' pagescope='vm'></tipcustomerfindform>
+<tipassetnumberfindform lang='vm.vari[0]' pagescope='vm'></tipassetnumberfindform>
+<tipassetfamilyfindform lang='vm.vari[0]' pagescope='vm'></tipassetfamilyfindform>
+
+
+
+

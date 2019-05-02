@@ -1,4 +1,4 @@
-// LINT_TAG 9A4594B593E3B9750CACBB1EFA0DD1744BCDE0352F899501D7C8CF78EC820A77
+// LINT_TAG 280949A57E40E6265CD98A75A5BCCB745682BCE38F12531837C80A9B432F56B8
 'use strict';
 
 class ReceivingInspectionIdentificationService {
@@ -24,11 +24,13 @@ class ReceivingInspectionIdentificationService {
             {
                 alignment: 'center',
                 dataField: 'scheduleDate',
+                dataType : 'date',
                 caption: lang.DATE_SCHEDULED
             },
             {
                 alignment: 'center',
                 dataField: 'dateOrgPromised',
+                dataType : 'date',
                 caption: lang.DATE_ORIGINALLY_PROMISED
             },
             {

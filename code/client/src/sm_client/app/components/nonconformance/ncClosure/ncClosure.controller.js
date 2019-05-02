@@ -1,4 +1,4 @@
-// LINT_TAG BE34731CDF3F90F7950180B038BBB099B8A3707D88BBF90D21CFE4ADE87A3F47
+// LINT_TAG 72C65FA4AFA9FDB90F03C0145278FBEE97647DCD29BBDAFD49AEA9EDC13DC84E
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -829,13 +829,6 @@ class ncClosureController extends NonconformanceController {
                     }
                 } else if ( this.userData.restrictSupplier ) {
                     if ( this.ncRecord && this.ncRecord.ncStatus ) {
-                        //TODO: Need to remove after TUG
-                        // if(!this.userData.menuAccessMap.PStsClosure349 && this.userData.isWebAdmin != true){
-                        //     this.$state.go('error', { data: "User do not have access to the screen: Closure (CLS)" });
-                        // }
-                        // else if((this.userData.menuAccessMap.PStsClosure349.accessType == 'V' && this.userData.isWebAdmin != true) || this.ncRecord.ncStatus != 'WCL'){
-                        //     this.setScreenViewOnly();
-                        // }
                         if ( !this.domain.userHasEditAccess || this.ncRecord.ncStatus != 'WCL' || this.ncData.recordAlreadyLocked == true || !this.isSameLoginIdOrValidApprGrpMember( this.userData.loginId, this.ncRecord.ncWhoResp, this.enums.MODULE_NAME.NC ) ) {
                             this.setScreenViewOnly();
                         }

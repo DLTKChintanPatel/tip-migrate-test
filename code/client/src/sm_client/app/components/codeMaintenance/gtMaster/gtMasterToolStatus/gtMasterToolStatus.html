@@ -1,167 +1,50 @@
-<div class="white-bk" style="padding:20px">
-    
-    <div class="row">
-        <!-- Left col-->
-        <div class="col-md-6">
-            <div class="col-md-12">
-                <div class="equal-margin has-feedback form-group">
-                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].TOOL_STATUS}}">{{vm.vari[0].TOOL_STATUS}}</label>
-                    <select class="form-control" ng-model="vm.record.gtStatusCode" ng-change="vm.domain.recordIsEdited()"
-                    ng-options="item for item in vm.validationTypes">
-                    <option value="{{item}}">{{item}}</option>
-                </select>
+<div role="tabpanel" class="tab-pane active" id="tab_identification">
+    <div id="GTMasterIdentificationParentId" class="white-bk">
+        <tipadminuidrawer ng-show="vm.isFromGtMasterUIConfig && vm.userData.isWebAdmin" sortable-obptions="vm.sortableOptionsGTDrawer"
+            elements-array="vm.GTDrawerView" lang="vm.vari[0]" is-visible="true"></tipadminuidrawer>
+        <div>
+            <div class="tipitem margin-betn-divs" ui-sortable="vm.sortableOptionsCriticalView" ng-model="vm.criticalView">
+                <div ng-class="{'form-group col-xs-12 col-sm-6 col-md-4 col-lg-3': element.width == null && element.isVisible,'form-group {{element.width}}': element.width != null && element.isVisible}"  ng-repeat="element in vm.criticalView">
+                    <tipqaui element="element" lang="vm.vari[0]"></tipqaui>
                 </div>
+                <div style="clear: both;"></div>
             </div>
-
-            <div class="col-md-12">
-                    <div class="equal-margin has-feedback form-group">
-                        
-                            <input type="text" maxlength="20" class="form-control" ng-model="vm.record.statusCodeLogin"
-                            id="statusCodeLogin">
-                    </div>
+            <div class="tipitem margin-betn-divs" ui-sortable="vm.sortableOptionsCalibrationDueView" ng-model="vm.calibrationDueView">
+                <div ng-class="{'form-group col-xs-12 col-sm-6 col-md-4 col-lg-3': element.width == null && element.isVisible,'form-group {{element.width}}': element.width != null && element.isVisible}"  ng-repeat="element in vm.calibrationDueView">
+                    <tipqaui element="element" lang="vm.vari[0]"></tipqaui>
                 </div>
-
-
-            <div class="col-md-12">
-                <div class="equal-margin has-feedback form-group  ">
-                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].STATUS_REVISED_BY }}">{{vm.vari[0].STATUS_REVISED_BY }}</label>
-                    <input type="text" maxlength="20" class="form-control  " ng-model="vm.record.statusCodeLogin"
-                        id="statusCodeLogin">
-                        <span  class="form-control-feedback"><i class="fa fa-search fa-3x  fa-flip-horizontal " style="transform: scaleX(-1);
-                            font-size: 21px;"></i></span>
-                </div>
+                <div style="clear: both;"></div>
             </div>
-            <div class="col-md-12">
-                <div class="equal-margin has-feedback form-group">
-                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DATE_OF_EXPECTED_RETURN }}">{{vm.vari[0].DATE_OF_EXPECTED_RETURN }}</label>
-                    <input type="date" maxlength="20" class="form-control" ng-model="vm.record.dueDate"
-                        id="dueDate">
+            <div class="tipitem margin-betn-divs" ui-sortable="vm.sortableOptionsCommentView" ng-model="vm.commentView">
+                <div ng-class="{'form-group col-xs-12 col-sm-6 col-md-4 col-lg-3': element.width == null && element.isVisible,'form-group {{element.width}}': element.width != null && element.isVisible}"  ng-repeat="element in vm.commentView">
+                    <tipqaui element="element" lang="vm.vari[0]"></tipqaui>
                 </div>
+                <div style="clear: both;"></div>
             </div>
-            <div class="col-md-12">
-                <div class="equal-margin has-feedback form-group">
-                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DATE_STATUS_REVISED}}">{{vm.vari[0].DATE_STATUS_REVISED}}</label>
-                    <input type="text" maxlength="20" class="form-control" ng-model="vm.record.statusCodeDate"
-                        id="statusCodeDate">
-                </div>
-            </div>
-            <div class="col-md-12">
-                <div class="equal-margin has-feedback form-group">
-                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].TOOL_CRITICALITY_CODE }}">{{vm.vari[0].TOOL_CRITICALITY_CODE }}</label>
-                    <input type="text" class="form-control has-feedback" ng-model="vm.record.toolCriticalityCode"
-                    ng-disabled="vm.domain.screenIsViewOnly"><span ng-click="vm.openCriticalityCodeFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);"
-                    class="form-control-feedback">
-                    <i class="fa fa-ellipsis-v"></i>
-                    </span>
-                </div>
-            </div>
-
-            <div class="col-md-12">
-                <div class="equal-margin has-feedback form-group">
-                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].PRIORITY}}">{{vm.vari[0].PRIORITY}}</label>
-                    <select class="form-control" ng-model="vm.record.priority" ng-change="vm.domain.recordIsEdited()"
-                    ng-options="item for item in vm.validationTypes">
-                    <option value="{{item}}">{{item}}</option>
-                </select>
-                </div>
-            </div>
-
-            <div class="col-md-12">
-                <div class="equal-margin has-feedback form-group">
-                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].TOOL_LIMITATION_CODE }}">{{vm.vari[0].TOOL_LIMITATION_CODE }}</label>
-                    <input type="text" class="form-control has-feedback" ng-model="vm.record.toolLimitationCode"
-                    ng-disabled="vm.domain.screenIsViewOnly"><span ng-click="vm.assetLimitaionQuery()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);"
-                    class="form-control-feedback">
-                    <i class="fa fa-ellipsis-v"></i>
-                    </span>
-                </div>
-            </div>
-
-            <div class="col-md-12">
-                <div class="equal-margin has-feedback form-group">
-                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].LOCATION_CODE }}">{{vm.vari[0].LOCATION_CODE }}</label>
-                    <input type="text" class="form-control has-feedback" ng-model="vm.record.location"
-                    ng-disabled="vm.domain.screenIsViewOnly"><span ng-click="vm.openLocationFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);"
-                    class="form-control-feedback">
-                    <i class="fa fa-ellipsis-v"></i>
-                    </span>
-                </div>
-            </div>
-
-            
         </div>
-        <!-- Right col-->
-        <div class="col-md-6">
-            <!-- TOOL_TYPE -->
-            <div class="row">
-                <fieldset class="scheduler-border">
-                <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].CALIBRATION_DUE_DATE_STATUS }}">{{vm.vari[0].CALIBRATION_DUE_DATE_STATUS }}</legend>
-               
-                <div class="col-md-12">
-                    <div class="equal-margin has-feedback form-group">
-                        <input type="checkbox" id="recalcCalDue" class="ng-pristine ng-untouched ng-valid ng-empty"   ng-true-value="'T'" ng-false-value="'F'"
-                        ng-model="vm.record.recalcCalDue" ng-change="vm.activateSprEdit(vm.domain.gttype.activateSpr);"/>
-                         <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].RECALCULATED_CALIBRATION_DUE_DATE_OUT_TRANSACTIONS}}">{{vm.vari[0].RECALCULATED_CALIBRATION_DUE_DATE_OUT_TRANSACTIONS}}</label>
-                      
-                    </div>
-                </div>
-                <div class="col-md-12">
-                    <div class="equal-margin has-feedback form-group">
-                        <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].RECALCULATE_CALIBRATION_STATUS_DATE}}">{{vm.vari[0].RECALCULATE_CALIBRATION_STATUS_DATE}}</label>
-                        <input type="date" maxlength="20" class="form-control" ng-model="vm.record.recalcCalStatusDate"
-                            id="recalcCalStatusDate">
-                    </div>
-                </div>
-
-             </fieldset>
-            
-             
+        <div ng-include="'./app/common/html/global/validationTypeInfo.html'" ng-show="vm.isFromGtMasterUIConfig && vm.userData.isWebAdmin"></div>
+        <div class="fixed-footer-button" ng-show="vm.isFromGtMasterUIConfig && vm.userData.isWebAdmin">
+            <div class="div-display-inline">
+                <button class="btn btn-primary btn-md" type="button" name="button" ng-click="vm.saveConfiguration()">{{vm.vari[0].SAVE_CONFIGURATION}}</button>
+            </div>
         </div>
     </div>
-    </div>
-
-         
-    <div class="row">
-        <div class="col-md-12 col-sm-12">
-                
-                        <div class='row'>
-                        <fieldset class="scheduler-border">
-                                <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].DISPLAY_THE_FOLLOWING_MESSAGE_ON_CHECK_TRANSFER_OUT}}">{{vm.vari[0].DISPLAY_THE_FOLLOWING_MESSAGE_ON_CHECK_TRANSFER_OUT}}</legend>
-                              
-                         
-
-
-                        <textarea rows="4" name="comment" form="usrform class form-control" ng-model="vm.record.categoryValidate"  style="width: 100%" > </textarea>
-                            </fieldset>
-                </div>
-            </div>
-    </div>
-
-    <div class="row">
-            <div class="col-md-12 col-sm-12">
-                    
-                            <div class='row'>
-                            <fieldset class="scheduler-border">
-                                    <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].TOOL_LIMITATION_COMMENTS}}">{{vm.vari[0].TOOL_LIMITATION_COMMENTS}}</legend>
-                            <textarea rows="4" name="comment" form="usrform class form-control" ng-model="vm.record.categoryValidate"  style="width: 100%" > </textarea>
-                                </fieldset>
-                    </div>
-                </div>
-        </div>
 </div>
-
-<tipcriticalitycodefindform lang="vm.vari[0]" pagescope="vm"></tipcriticalitycodefindform>
-<tiplocationfindform lang="vm.vari[0]" pagescope="vm"></tiplocationfindform>
-<tipassetlimitaionfindform lang="vm.vari[0]" pagescope="vm"></tipassetlimitaionfindform>
-<div class="modal" id="warningMessGTMasterQuery" tabindex="-1" role="dialog" data-backdrop="static">
+<div class="modal" id="warningMessGTMasterIdentification" tabindex="-1" role="dialog" data-backdrop="static">
     <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
         <div class="modal-content">
             <div class="modal-body">
                 {{vm.warningMessage}}
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn-sm btn-primary" data-dismiss="modal">{{vm.vari[0].OK}}</button>
+                <button type="button" class="btn btn-primary" data-dismiss="modal" ng-attr-title="{{vm.vari[0].OK }}"
+                    ng-click="vm.warningClickOk()">
+                    <div class="fixed-length" style="width: 30px;">{{ vm.vari[0].OK }}</div>
+                </button>
             </div>
         </div>
     </div>
 </div>
+<tipcriticalitycodefindform lang="vm.vari[0]" pagescope="vm"></tipcriticalitycodefindform>
+<tiplocationfindform lang="vm.vari[0]" pagescope="vm"></tiplocationfindform>
+<tipassetlimitaionfindform lang="vm.vari[0]" pagescope="vm"></tipassetlimitaionfindform>

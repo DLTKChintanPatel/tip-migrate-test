@@ -186,6 +186,8 @@ class SnProcReportTypeController extends ComponentController {
         this.domain.saveDataDisable = this.domain.recordCreationInProcess ? false : true;
         this.domain.createNewDisable = true
         this.domain.deleteDisable = true
+        this.domain.dataChanged = true;
+
 
         this.domain.selectedListRow = {};
         this.domain.selectedListRow.snDevHistRptPk = 0;

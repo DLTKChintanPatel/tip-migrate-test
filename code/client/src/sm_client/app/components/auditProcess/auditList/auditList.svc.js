@@ -1,3 +1,4 @@
+// LINT_TAG B746C0948991F238F08B975FF281EB7CF2A46EDD76AFD69EC42C61109CAD12BB
 'use strict';
 import $log from 'hlog';
 
@@ -210,6 +211,7 @@ class AuditListService {
                 alignment: 'center',
                 dataField: 'dateApproved',
                 caption: lang.DATE_APPROVED,
+                dataType : 'date'
 
             },
             {
@@ -293,7 +295,7 @@ class AuditListService {
                 alignment: 'center',
                 dataField: 'dateModified',
                 dataType: "date",
-                caption: lang.DATE_REVISED,
+                caption: lang.DATE_REVISED
 
             }
         ];

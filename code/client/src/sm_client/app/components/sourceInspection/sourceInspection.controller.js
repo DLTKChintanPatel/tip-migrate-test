@@ -1,4 +1,4 @@
-// LINT_TAG 62B1286F8E9B8186B173DF023B0A19C10E8A65664B69B869DD3570018D251028
+// LINT_TAG 757DEE8EF7288D232FC6749A005FD1C5BF5DB58C85589BDDDF0254A14D9BA88E
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -184,7 +184,7 @@ class SourceInspectionController extends ComponentController{
             this.siPoLock = false;
         }
         if (this.siConfigData.reqPoLineNumSi == 'T') {
-            this.reqPoLineSi = true;
+            this.reqPoLineSI = true;
         } else {
             this.reqPoLineSI = false;
         }
@@ -649,6 +649,7 @@ class SourceInspectionController extends ComponentController{
         this.poNumber = selectedRow[0].poNumber;
         this.poLineNumber = selectedRow[0].poLine;
         this.releaseNum = selectedRow[0].releaseNum;
+        this.populateFields();
     }
 
     

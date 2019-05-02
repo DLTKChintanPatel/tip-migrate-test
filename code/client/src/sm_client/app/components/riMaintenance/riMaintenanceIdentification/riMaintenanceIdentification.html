@@ -7,7 +7,7 @@
                     <legend class="scheduler-border"> {{vm.vari[0].REVISION}} </legend>
                     <div class="row">
                         <div class="col-md-12 text-right">
-                            <button class="btn btn-primary">{{vm.vari[0].AUDIT_TRAIL}}</button>
+                            <button class="btn btn-primary" ng-disabled="vm.domain.recordNew" ng-click="vm.viewAuditTrail()">{{vm.vari[0].AUDIT_TRAIL}}</button>
                         </div>
                     </div>
                     <div class="tipitem margin-betn-divs" ui-sortable="vm.sortableOptionsRevisionView" ng-model="vm.revisionView">
@@ -21,9 +21,9 @@
             </div>
             <div class="tipitem margin-betn-divs">
                 <div class=" col-md-12">
-                <button type="button" class="btn" ng-disabled="vm.domain.modifiedRiIdentRec.riRecord.isSerialized != 'T'"
+                <button type="button" class="btn btn-primary" ng-disabled="vm.domain.modifiedRiIdentRec.riRecord.isSerialized != 'T'"
                     ng-click="vm.openAddOrRemoveSerialModal()">{{vm.vari[0].ADDREMOVE_SN}}</button>
-                <button type="button" class="btn" ng-disabled="!vm.canAddOrRemoveTraceability()" ng-click="vm.openRITraceabilityModal()">{{vm.vari[0].ADDREMOVE_TRACEABILITY}}</button>
+                <button type="button" class="btn btn-primary" ng-disabled="!vm.canAddOrRemoveTraceability()" ng-click="vm.openRITraceabilityModal()">{{vm.vari[0].ADDREMOVE_TRACEABILITY}}</button>
                 </div>
             </div>
         </div>
@@ -71,6 +71,7 @@
 <riserialnumbermodal parentscope="vm" saveevent="updateSerialList" confirmModalYesEvent="reinspectRecord"
     confirmModalNoEvent="" warningModalOkEvent="reinspectRecord"></riserialnumbermodal>
 <ritraceabilitymodal parentscope="vm" saveevent="updateTransactList" ></ritraceabilitymodal>
+<riaudittrailmodal lang="vm.vari[0]" parentscope="vm"></riaudittrailmodal>
 <tipsupplierfindform lang="vm.vari[0]" pagescope="vm"></tipsupplierfindform>
 <tipworkorderfindform lang="vm.vari[0]" pagescope="vm"></tipworkorderfindform>
 <tipcommodityfindform lang='vm.vari[0]' pagescope="vm"></tipcommodityfindform>
@@ -78,3 +79,5 @@
 <tipcustomerfindform lang="vm.vari[0]" pagescope="vm"></tipcustomerfindform>
 <tipalternatepartfindform lang="vm.vari[0]" pagescope="vm"></tipalternatepartfindform>
 <tippartgroupfindform lang="vm.vari[0]" pagescope="vm"></tippartgroupfindform>
+<tipmanufacturerfindform lang="vm.vari[0]" pagescope="vm"></tipmanufacturerfindform>
+<tipzoommemoform lang="vm.vari[0]" pagescope='vm'></tipzoommemoform>

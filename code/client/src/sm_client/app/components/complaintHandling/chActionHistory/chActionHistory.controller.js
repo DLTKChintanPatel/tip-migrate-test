@@ -1,4 +1,4 @@
-// LINT_TAG 832085AE3EE644E00AFDB75755342C4F427F8824221E65EC99DF967CE6EAAA5A
+// LINT_TAG DA96F1AA83D7031399FEA5905D7FDB7642573AC136816075A489D3663B2F8E88
 'use strict';
 import $log from 'hlog';
 import ComplaintHandlingController from '../complainthandling.controller';
@@ -42,6 +42,20 @@ class ChActionHistoryController extends ComplaintHandlingController {
                 self.$state.go( self.stateName, {}, { "reload": self.stateName } );
             } );
         }
+
+        $scope.$on('tip:logout', () => {
+            $log.info("chActionHistory tip:logout");
+            self.removeOrAddListeners(false);
+            var doLogout = self.cleanup("tip:logout");
+            if (angular.isUndefined(doLogout)) {
+                doLogout = true;
+            }
+            if (doLogout) {
+                self.logout(true);
+            } else {
+                self.springlogout();
+            }
+        });
     }
 
     loadData () {

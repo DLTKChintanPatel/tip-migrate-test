@@ -209,21 +209,13 @@ class contractToLocationRelationLocationCodeController extends contractToLocatio
             }
             let dataGrid = getGridInstance(self.gridListContainer);
             dataGrid.selectRows(self.selectedRelation, false);
-            if ((self.selectedRelation.businessUnit != self.userData.businessUnit)) {
-                self.disableDeleteButton = true;
-            } else {
-                self.disableDeleteButton = false;
-            }
+            self.disableDeleteButton = false;
         };
 
         gridConfig.onCellClick = (e) => {
-            if (e.data && e.data.businessUnit != self.userData.businessUnit) {
-                self.disableDeleteButton = true;
-                e.component.columnOption("locateCode", "allowEditing", false);
-            } else {
-                self.disableDeleteButton = false;
-                e.component.columnOption("locateCode", "allowEditing", true);
-            }
+            self.disableDeleteButton = false;
+            e.component.columnOption("locateCode", "allowEditing", true);
+            
             if (self.relationDataEdited == false) {
                 self.selectedRelationCopy = angular.copy(e.data);
             } else {

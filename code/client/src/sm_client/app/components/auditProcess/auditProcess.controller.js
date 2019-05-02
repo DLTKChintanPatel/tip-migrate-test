@@ -1,20 +1,25 @@
+// LINT_TAG 5EF1DEECDD609206E071C54EA5C4EABAB58DD5B2424D89D0108843AFD1EC2DC6
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
 import GridController from '../grid/grid.controller';
+import { openDataSegmentFindForm } from './../common/dataSegmentFindForm/dataSegmentFindForm.controller';
 import { gridGetSelectedRowKeys, getGridInstance, getToolBarConfig, initGridStateStoring, gridDoubleClick } from '../grid/grid.controller';
 
 
 class AuditProcessController extends ComponentController {
-    constructor(name, dataService, auditprocessdomain, auditprocessservice, $state, $stateParams, $q, $scope, $timeout) {
+    constructor(name, dataService, auditprocessdomain, auditprocessservice, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService) {
         super(name, dataService, $state, $q, $scope);
         this.domain = auditprocessdomain;
         this.auditProcessService = auditprocessservice;
         this.amTypeListGridContainer = 'amTypeListGridContainer';
+        this.messageDialogBoxService = messageDialogBoxService;
         this.dataService = dataService;
         this.Scope = $scope.vm;
+        this.timeout = $timeout;
         this.userData = this.dataService.getUser().getUserData();
         this.vari = this.dataService.returnLanguage();
+        
         if (!this.vari) {
             this.initLanguage($timeout);
         }
@@ -25,6 +30,14 @@ class AuditProcessController extends ComponentController {
         });
         $log.info("this.vari", this.vari);
 
+        $scope.$on('$stateChangeStart', function (event, toState, toParams, fromState, fromParams) {
+            if (self.domain.recordChanged) {
+                event.preventDefault();
+                self.warningMessage = self.vari[0].SAVE_DATA_WARNING;
+                self.messageDialogBoxService.show(self.warningMessage, self.enums.MESSAGE_DIALOG_BOX.OK);
+            }
+        });
+
         this.isAmSchedulingDisabled = true
         if (this.userData.menuAccessMap.AMfrmAmAuditMaint384) {
             if (this.userData.menuAccessMap.AMfrmAmAuditMaint384.accessType == "E") {
@@ -33,7 +46,10 @@ class AuditProcessController extends ComponentController {
         }
         this.loadAndPopulateCodesInDomain();
         this.setPwadmin(self);
+
+        $log.info("this.$state: ", this.$state);
     }
+    
 
     drilldownAssignedTo() {
         this.viewInfoDrilldown(this.assignedTo, this.vari[0].ASSIGNED_TO, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
@@ -68,16 +84,16 @@ class AuditProcessController extends ComponentController {
     }
 
     setPwadmin(self) {
-        this.dataService.getAMPwadmin()
-            .then(data => {
-                $log.info('get AMPWADMMIN: ', data);
-                if (data.message) {
-                    this.$state.go('error', { data: data.message });
+        if(!self.domain.amPwadmin) {
+            this.dataService.getAMPwadmin().then(data => {
+                $log.info('get AMPWADMIN: ', data);
+                if (data.data.message) {
+                    self.$state.go('error', { data: data.data.message });
                 } else {
-                    this.domain.setAmPwadmin(data.data);
+                    self.domain.setAmPwadmin(data.data.pwadmin);
                 }
-
             });
+        }
     }
 
 
@@ -89,7 +105,7 @@ class AuditProcessController extends ComponentController {
             if (selectedRow && selectedRow.businessUnit == this.userData.businessUnit) {
                 if (!this.isAmSchedulingDisabled && this.domain.getSelectedListRow()) {
                     if (params.alwDelStatWa == "T" && selectedRow.auditStatus == "W") {
-                        disableDelete = false;
+                        disableDelete = true;
                     }
                     if (params.alwDelStatAll == "T") {
                         disableDelete = false;
@@ -131,13 +147,32 @@ class AuditProcessController extends ComponentController {
     }
 
     canSaveOrCancelAudits() {
-        let allowScheduling = false;
+        let res = false;
+        if(!this.domain.recordChanged) {
+            return false;
+        }
         if (this.userData.menuAccessMap.AMfrmAmAuditMaint384 && this.userData.menuAccessMap.AMfrmAmAuditMaint384.accessType == "E") {
-            if(this.domain.getAuditIdentificationParams() && this.domain.getAuditIdentificationParams().isAuditViewOnly == false){
-                allowScheduling = true;
+            if(this.domain.getAuditIdentificationParams() && !this.domain.isAuditReadOnly){
+                if (this.$state.current.name == 'app.auditprocess.auditresult') {
+                    if(this.domain.auditCriteriaAndDetails) {
+                        res = true;
+                    } else {
+                        res = false;
+                    }
+                } else {
+                    res = true;
+                }
             }
         }
-        return allowScheduling;
+        return res;
+    }
+
+    markRecordChanged() {
+        this.domain.recordChanged = true;
+    }
+
+    clearRecordChanged() {
+        this.domain.recordChanged = false;
     }
 
     canEditAudits() {
@@ -148,28 +183,21 @@ class AuditProcessController extends ComponentController {
         return allowScheduling;
     }
 
-    allowFirst() {
-        let result = (this.domain.currentAuditRecordIndex > 0 ? true : false);
-        return result;
-    }
-
     allowPrev() {
+        if(this.domain.recordChanged) {
+            return false;
+        }
         let result = (this.domain.currentAuditRecordIndex > 0 ? true : false);
         return result;
     }
 
     allowNext() {
+        if(this.domain.recordChanged) {
+            return false;
+        }
         let result = false;
         if ( this.domain.currentGridResults ) {
-            result =  (this.domain.currentAuditRecordIndex < (this.domain.currentGridResults.length - 1) ? true : false);
-        } 
-        return result;
-    }
-
-    allowLast() {
-        let result = false;
-        if ( this.domain.currentGridResults ) {
-            result =  (this.domain.currentAuditRecordIndex < (this.domain.currentGridResults.length - 1) ? true : false);
+            result = (this.domain.currentAuditRecordIndex < (this.domain.currentGridResults.length - 1) ? true : false);
         } 
         return result;
     }
@@ -246,15 +274,15 @@ class AuditProcessController extends ComponentController {
     }
 
     getAmTypeListGridConfigs() {
-        let gridConfig = new GridController().getGridDefaultConfig();   //Load default config from Grid Component
-        gridConfig['columns'] = this.auditProcessService.getAmTypeListGridColumns(this.vari[0]);
-        gridConfig['columnAutoWidth'] = true;
-        gridConfig['wordWrapEnabled'] = true;
-        gridConfig['editing'] = {
+        let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
+        gridConfig.columns = this.auditProcessService.getAmTypeListGridColumns(this.vari[0]);
+        gridConfig.columnAutoWidth = true;
+        gridConfig.wordWrapEnabled = true;
+        gridConfig.editing = {
             mode: 'row'
         }
-        let superOnContentReady = gridConfig['onContentReady'];
-        gridConfig['onContentReady'] = (e) => {   
+        let superOnContentReady = gridConfig.onContentReady;
+        gridConfig.onContentReady = (e) => {   
             $log.info('onContentReady');
             superOnContentReady(e); 
             var dataGrid = getGridInstance(this.amTypeListGridContainer);
@@ -263,15 +291,15 @@ class AuditProcessController extends ComponentController {
                 e.component.selectRowsByIndexes(0);
             }
         }
-        gridConfig['onSelectionChanged'] = (e) => {
+        gridConfig.onSelectionChanged = (e) => {
             $log.info('onSelectionChanged', e);
         }
-        gridConfig['onRowClick'] = (e) => {
+        gridConfig.onRowClick = (e) => {
             if (gridDoubleClick(e)) {
                 this.amTypeSelectOkClick();
             }
         }
-        gridConfig['onKeyDown'] = (e) => {
+        gridConfig.onKeyDown = (e) => {
             $log.info('onKeyDown', e.jQueryEvent.key);
             switch (e.jQueryEvent.key) {
                 case "Enter":
@@ -361,7 +389,7 @@ class AuditProcessController extends ComponentController {
     //unlockAudit
     unlockAudit() {
         let params = {
-            amSn: this.domain.getSelectedListRow().amsn,
+            amSn: this.domain.selectedListRow.amsn,
             businessUnit: this.domain.getSelectedListRow().businessUnit,
             loginId: this.userData.loginId
         }
@@ -393,7 +421,7 @@ class AuditProcessController extends ComponentController {
             this.unlockAudit();
             this.domain.currentAuditRecordIndex = 0;
             this.setRecord(this.domain.currentGridResults[this.domain.currentAuditRecordIndex], this.Scope);
-            this.scope.$broadcast('AM_RECORD_CHANGED');;
+            this.scope.$broadcast('AM_RECORD_CHANGED');
         }
 
     }
@@ -477,25 +505,93 @@ class AuditProcessController extends ComponentController {
     }
 
 
+    viewInitializeButton() {
+        let canView = false;
+        if(this.$state.current.name != 'app.auditprocess.auditidentification') {
+            return canView;
+        }
+        if(!this.userData.restrictSupplier && this.domain.amRecord.auditStatus == 'W' && this.domain.amRecord.amsn && this.domain.amRecord.amsn > 0 && !this.domain.auditIdentificationTabParams.isAuditViewOnly) {
+            canView = true;
+        }
+        return canView;
+    }
+
+    clickInitiate() {
+        this.scope.$broadcast('AM_INITIATE');
+    }
+
+    viewReassignButton() {
+        let canView = false;
+        if(this.$state.current.name == 'app.auditprocess.auditlist') {
+           //
+        }
+        if(this.$state.current.name == 'app.auditprocess.auditidentification') {
+            if(!this.userData.restrictSupplier && this.domain.amRecord && !this.domain.isAuditReadOnly) {
+                canView = true;
+            } else {
+                canView = false;
+            }
+        }
+        if(this.$state.current.name == 'app.auditprocess.auditresult') {
+            //
+        }
+        return canView;
+    }
+
+    clickReassign() {
+        this.scope.$broadcast('AM_REASSIGN');
+    }
+
+    setCaRequired(val) {
+        this.domain.caRequired = val;
+    }
+
+    viewGenerateCAButton() {
+        let canView = false;
+        if (this.$state.current.name == 'app.auditprocess.auditresult' && this.domain.caRequired) {
+            canView = true;
+        }
+        return canView;
+    }
+
+    clickGenerateCA() {
+        this.scope.$broadcast('AM_GENERATE_CA');
+    }
+
+    viewOfflineButton() {
+        let canView = false;
+        if (this.$state.current.name == 'app.auditprocess.auditresult' && !this.domain.isFromUIConfiguration) {
+            canView = true;
+        }
+        return canView;
+    }
+
+    clickOfflineAudit() {
+        this.scope.$broadcast('AM_OFFLINE_AUDIT');
+    }
+
     //reverse Function
 
     viewReverseButton() {
-        let canReverse = false;
+        let canView = false;
+        if(this.$state.current.name == 'app.auditprocess.auditresult') {
+            return canView;
+        }
         if (this.domain.getSelectedListRow() && this.domain.getSelectedListRow().businessUnit == this.userData.businessUnit) {
             if (this.domain.getAuditList().length > 0 && this.domain.getSelectedListRow() != null) {
                 if (this.domain.getAmPwadmin().alwRvrsRvsCls == "T" && this.domain.getSelectedListRow().isAuditViewOnly == false) {
                     if (this.domain.getSelectedListRow().auditStatus == "C" || this.domain.getSelectedListRow().auditStatus == "S") {
-                        canReverse = true;
+                        canView = true;
                     }
                 }
                 if (this.domain.getAmPwadmin().alwRvrsRvsOther == "T" && this.domain.getSelectedListRow().isAuditViewOnly == false) {
                     if (this.domain.getSelectedListRow().auditStatus == "S") {
-                        canReverse = true;
+                        canView = true;
                     }
                 }
             }
         }
-        return canReverse;
+        return canView;
     }
 
     clickReverse() {
@@ -544,7 +640,9 @@ class AuditProcessController extends ComponentController {
         if (this.domain.getCurrentGridResults() && this.domain.getCurrentGridResults().length > 0) {
             this.setRecord(this.domain.currentGridResults[this.domain.currentAuditRecordIndex], this.Scope);
             this.scope.$broadcast('AM_RECORD_CHANGED');
+            this.clearRecordChanged();
         } else {
+            this.clearRecordChanged();
             this.$state.go('app.auditprocess.auditlist');
         }
 
@@ -622,6 +720,333 @@ class AuditProcessController extends ComponentController {
         params.amsn = this.sequenceNumber;
         params.businessUnit = this.businessUnit;
         return params;
+    }
+
+    /**Called when user click on Add Data segment from AM Type setup */
+    addDataSegment() {
+        let findFormParams = {
+            appliesTo: "AM"
+        }
+        openDataSegmentFindForm(this, false, findFormParams, this.timeout);
+    }
+
+    /**Called when user click on Ok button in data segment find form*/
+    dataSegmentFindFormGridClickOK(selectedRow) {
+        let selectedElements = selectedRow.length > 0 ? selectedRow : null;
+        if (selectedElements) {
+            for (let i = 0; i < selectedElements.length; i++) {
+                let duplicateElement = this.lookUpUIElementById[selectedElements[i].elementId];
+                if (duplicateElement) {
+                    this.warningMessage = this.vari[0].DUPLICATE_DATA_SEGMENT_IN_TAB;
+                    this.displayErrorMessage(this.warningMessage);
+                } else {
+                    let newElementToAdd = angular.copy(selectedElements[i]);
+                    // newElementToAdd.isRequired = 'T';
+                    this.prepareElementToDisplay(newElementToAdd);
+                    this.adminDrawerView.push(newElementToAdd);
+                    this.lookUpUIElementById[newElementToAdd.id] = newElementToAdd;
+                    this.hasCustomElement = true;
+                    this.isCustomElementUpdated = true;
+                }
+            }
+        }
+    }
+
+    /**Load custom element in screen */
+    loadCustomElements() {
+        let auditType = this.domain.getAmType();
+        let params = {
+            "moduleFk": auditType.amTypePk,
+            "moduleRev": auditType.typeRev,
+            "moduleSn": this.domain.amRecord ? this.domain.amRecord.amsn : "",
+            "businessUnit": this.domain.amRecord ? this.domain.amRecord.businessUnit : "",
+            "moduleName": "AM",
+            "screenName": this.name
+        };
+        // this.customDataCaptureView = [];
+        this.customElementData = {};
+        if (params.moduleFk && params.moduleFk != 0 && params.moduleRev && params.moduleRev != 0) {
+            return this.auditProcessService.getAllCustomElements(params).then(data => {
+                let message = data.message;
+                if (message) {
+                    this.warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
+                    this.displayErrorMessage(this.warningMessage);
+                } else {
+                    if (data.elements && data.elements.length > 0) {
+                        this.hasCustomElement = true;
+                        this.isCustomElementUpdated = false;
+                        for (let i = 0; i < data.elements.length; i++) {
+                            data.elements[i].isCustomElement = true;
+                            this.prepareElementToDisplay(data.elements[i]);
+                            this.adminDrawerView.push(data.elements[i]);
+                        }
+                    }
+                }
+            });
+        }
+    }
+
+    /**Call this function for each custom element */
+    prepareElementToDisplay(elementToView) {
+        elementToView.id = elementToView.elementId;
+        elementToView.isRequired = elementToView.isRequired === "T" ? true : false;
+        elementToView.mruCapable = elementToView.mruCapable === "T" ? true : false;
+        elementToView.isReadOnly = false;
+        elementToView.isVisible = true;
+        elementToView.isCustomElement = true;
+        elementToView.canDelete = false;
+        if (elementToView.elementType === 'timeControlled') {
+            elementToView.width = "col-xs-12 col-sm-8 col-md-8"; //default is 'col-xs-12 col-sm-6 col-md-4'
+        }
+        //Convert String to JSON object
+        if (elementToView.attributes) {
+            let lData = JSON.parse(elementToView.attributes);
+            for (var key in lData) {
+                elementToView[key] = lData[key];
+            }
+        }
+        elementToView.dataSourceName = 'customElementData';
+        elementToView.ngChangeEventName = "dataModified";
+        elementToView.bindValue = elementToView.elementId;
+        elementToView.bindValue2 = elementToView.elementId + 'ev2';
+        elementToView.bindValue3 = elementToView.elementId + 'ev3';
+        if (elementToView.defaultSelectedOption) {
+            this.customElementData[elementToView.bindValue] = elementToView.defaultSelectedOption;
+        }
+        if (elementToView.maxLimitTc) {
+            elementToView.minLimitTc = elementToView.minLimitTc ? elementToView.minLimitTc : 0;
+            //this.customElementData[elementToView.bindValue4] = elementToView.maxLimitTc;
+        }
+        if (elementToView.elementType === 'attachmentbarWithTextarea') {
+            elementToView.attachmentSettings = this.getAttachmentSettings();
+            elementToView.attachmentSaveEvent = () => {
+                this[elementToView.ngChangeEventName]();
+            };
+        }
+    }
+
+    getAttachmentSettings() {
+        let attachmentSetting = {
+            "isViewOnly":          false,
+            "moduleType":          "AM",
+            "canInsertAttachment": true,
+            "maxAttachmentSize":   0,
+            "allowProprietary":    false,
+            "canShowProprietary":  false,
+            "businessUnit":        "",
+            "attachmentGrp":       0,
+            "viewingDoc":          false
+        };
+        this.setupAttachBars(attachmentSetting);
+        return attachmentSetting
+    }
+
+    /**Get custom element data from DB */
+    loadCustomElementsData() {
+        let elementIdList = [];
+        if (this.lookUpUIElementById) {
+            for (var key in this.lookUpUIElementById) {
+                if (this.lookUpUIElementById[key] && this.lookUpUIElementById[key].isCustomElement) {
+                    elementIdList.push(this.lookUpUIElementById[key].elementId);
+                }
+            }
+        }
+
+        if (this.domain.amRecord && this.domain.amRecord.amsn && elementIdList.length > 0) {
+            let params = {
+                "elementId": elementIdList,
+                "amsn": this.domain.amRecord.amsn,
+                "screenName": this.name,
+                "businessUnit": this.domain.amRecord.businessUnit
+            };
+            return this.auditProcessService.getSavedCustomElementDataForAm(params).then(data => {
+                let message = data.message;
+                if (message) {
+                    this.warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
+                    this.displayErrorMessage(this.warningMessage);
+                } else {
+                    if (data.customElementsData) {
+                        this.assignCustomDataToElement(data.customElementsData);
+                    }
+                }
+            });
+        }
+    }
+
+    /**Assign database data to element to display on screen */
+    assignCustomDataToElement ( dataFromDb ) {
+        if ( dataFromDb && dataFromDb.length > 0 ) {
+            for ( let i = 0; i < dataFromDb.length; i++ ) {
+                for ( let key in this.lookUpUIElementById ) {
+                    if ( dataFromDb[i].elementId == this.lookUpUIElementById[key].elementId ) {
+                        switch( this.lookUpUIElementById[key].elementType ) {
+                            case 'input':
+                            case 'checkbox':
+                            case 'dropdown':
+                            case 'radiogroup':
+                                this.customElementData[ dataFromDb[i].elementId ] = dataFromDb[i].textValue;
+                                break;
+                            case 'textarea':
+                            case 'attachmentbarWithTextarea':
+                                if( dataFromDb[i].textMtsn ) {
+                                    this.getMemoTextByMtsn( dataFromDb[i].textMtsn ).then( data => {
+                                        this.customElementData[ dataFromDb[i].elementId ] = data.text;
+                                        this.lookUpUIElementById[key].memoTextOriginal = angular.copy(this.customElementData[ dataFromDb[i].elementId ]);
+                                    });
+                                } else {
+                                    this.customElementData[ dataFromDb[i].elementId ] = "";
+                                }
+                                if( dataFromDb[i].attachmentGrp ) {
+                                    this.lookUpUIElementById[key].attachmentSettings.attachmentGrp = dataFromDb[i].attachmentGrp;
+                                }
+                                break;
+                            case 'number':
+                                this.customElementData[ dataFromDb[i].elementId ] = dataFromDb[i].numberValue;
+                                break;
+                            case 'date':
+                            case 'datetime':
+                                this.customElementData[ dataFromDb[i].elementId ] = this.frmtDateToDate( dataFromDb[i].dateValue );
+                                break;
+                            case 'timeControlled':
+                                this.customElementData[ dataFromDb[i].elementId] = dataFromDb[i].elapsedTime;
+                                this.customElementData[ dataFromDb[i].elementId + 'ev2'] = this.frmtDateToDate( dataFromDb[i].startTime, true );
+                                this.customElementData[ dataFromDb[i].elementId + 'ev3'] = this.frmtDateToDate( dataFromDb[i].endTime, true );
+                                break;
+                            default:
+                                break;
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    /**Return memotext for mtsn*/
+    getMemoTextByMtsn(mtsn) {
+        let chParams = {
+            "businessUnit": this.userData.businessUnit,
+            "moduleType": 'AM',
+            "rStatus": 'A',
+            "mtsn": mtsn
+        };
+        return this.dataService.getMemoText(chParams).then(data => {
+            if (data.data) {
+                return data.data;
+            }
+        });
+    }
+
+    /**Save custom element data in DB*/
+    saveCustomElementsData() {
+        let dataToSave = this.createCustomElemenetDataDto();
+        if (this.domain.amRecord.amsn) {
+            let params = {
+                "customElementsData": dataToSave,
+                "loginId": this.userData.loginId,
+                "businessUnit": this.userData.businessUnit,
+                "amsn": this.domain.amRecord.amsn,
+                "screenName": this.name,
+            };
+            this.auditProcessService.saveCustomElementDataForAm(params).then(data => {
+                let message = data.message;
+                if (message) {
+                    this.warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
+                    this.displayErrorMessage(this.warningMessage);
+                }
+            });
+        }
+    }
+
+    /**Creat custom element data dto for save request*/
+    createCustomElemenetDataDto() {
+        let customElementDataDTO = [];
+        if (this.customElementData) {
+            //TODO: Time duration element for AM
+            for (var key in this.customElementData) {
+                if (key.includes('ev2') && !this.customElementData[key.replace('ev2', '')]) {
+                    let newKey = key.replace('ev2', '');
+                    this.customElementData[newKey] = "";
+                }
+                if (key.includes('ev3') && !this.customElementData[key.replace('ev3', '')]) {
+                    let newKey = key.replace('ev3', '');
+                    this.customElementData[newKey] = "";
+                }
+            }
+            for (var key in this.customElementData) {
+                if (!key.includes('ev2') && !key.includes('ev3')) {
+                    let data = {};
+                    data.elementId = key;
+                    data.guiElementsFk = this.lookUpUIElementById[key].guiElementsPk;
+                    switch (this.lookUpUIElementById[key].elementType) {
+                        case 'input':
+                        case 'checkbox':
+                        case 'dropdown':
+                        case 'radiogroup':
+                            data.textValue = this.customElementData[key];
+                            break;
+                        case 'textarea':
+                        case 'attachmentbarWithTextarea':
+                            data.memoText = this.customElementData[key];
+                            if (data.memoText != this.lookUpUIElementById[key].memoTextOriginal) {
+                                data.isMemoTextChanged = true;
+                            }
+                            if (this.lookUpUIElementById[key].attachmentSettings && this.lookUpUIElementById[key].attachmentSettings.attachmentGrp) {
+                                data.attachmentGrp = this.lookUpUIElementById[key].attachmentSettings.attachmentGrp
+                            }
+                            break;
+                        case 'number':
+                            data.numberValue = Number(this.customElementData[key]);
+                            break;
+                        case 'date':
+                        case 'datetime':
+                            data.dateValue = this.customElementData[key] ? this.frmtDateDetailedToDate(this.customElementData[key], true) : null;
+                            break;
+                        case 'timeControlled'://TODO
+                            // data.startTime = this.customElementData[key + 'ev2']? this.frmtDateDetailedToDate( this.customElementData[key + 'ev2'], true ) : null;
+                            // data.endTime = this.customElementData[key + 'ev3']? this.frmtDateDetailedToDate( this.customElementData[key + 'ev3'], true ) : null;
+                            // data.elapsedTime = this.customElementData[key]? this.frmtDateDetailedToDate( this.customElementData[key], true ) : null;
+                            break;
+                        default:
+                            break;
+                    }
+                    customElementDataDTO.push(data);
+                }
+            }
+        }
+        return customElementDataDTO;
+    }
+
+    /**Save screen to custom elements relation in database */
+    updateRecordsToElementsRelation() {
+        let elementIds = {};
+        for (let element in this.lookUpUIElementById) {
+            if (this.lookUpUIElementById[element].isCustomElement) {
+                elementIds[this.lookUpUIElementById[element].elementId] = this.lookUpUIElementById[element].isRequired ? "T" : "F";
+            }
+        }
+        if (this.hasCustomElement && this.isCustomElementUpdated) {
+            let auditType = this.domain.getAmType();
+            let params = {
+                "enableDataCapture": true,
+                "moduleFk": auditType.amTypePk,
+                "moduleRev": auditType.typeRev,
+                "moduleName": "AM",
+                "loginId": this.userData.loginId,
+                "elementIds": elementIds,
+                "screenName": this.name,
+                "businessUnit": this.userData.businessUnit
+            };
+            this.auditProcessService.updateRecordsToElementsRelation(params).then(data => {
+                let message = data.message;
+                if (message) {
+                    this.warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
+                    this.displayErrorMessage(this.warningMessage);
+                } else {
+                    //
+                    this.isCustomElementUpdated = false;
+                }
+            });
+        }
     }
 }
 

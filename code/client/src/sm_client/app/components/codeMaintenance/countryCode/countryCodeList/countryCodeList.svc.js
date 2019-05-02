@@ -1,4 +1,4 @@
-// LINT_TAG C89D9E7B8637E21801ADF90B4AD9632400BB0EA2F688D81287C749AB55AEE0F7
+// LINT_TAG FCD26C4277EA46429F9F9905DCDBE8FE149DE3BF11695ECB677AD5CD2F4DA240
 'use strict';
 
 class CountryCodeListService {
@@ -26,7 +26,8 @@ class CountryCodeListService {
             {
                 alignment: 'center',
                 dataField: 'dateModifiedValue',
-                caption: lang.DATE_REVISED
+                caption: lang.DATE_REVISED,
+                dataType : 'date'
             }
         ]
         return columns;

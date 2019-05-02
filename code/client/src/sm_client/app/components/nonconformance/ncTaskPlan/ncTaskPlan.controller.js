@@ -1,4 +1,4 @@
-// LINT_TAG 28F82540E29EF0EF2BE96FA053D5C572A918B0A138057F0A72A33F00C6FBA069
+// LINT_TAG 33D413951AE98640FA17CDFF59F087195C05F0D043A9E06878332EA415C48F43
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -93,7 +93,7 @@ class NcTaskPlanController extends NonconformanceController {
         if ( !this.gridCanEdit || this.ncRecord.ncStatus == 'WCL' || this.ncRecord.ncStatus == 'CLS' || this.ncPwadmin.allowTaskPlanSequence == "F" ) {
             this.addDeleteDisable = true;
         }
-        if ( this.ncPwadmin.allowTaskPlanSequence == "F" ) {
+        if ( this.ncPwadmin.allowTaskPlanSequence == "F" || this.recordIsViewOnly) {
             this.reSeqDisable = true;
         }
         this.letterList = [];
@@ -240,7 +240,7 @@ class NcTaskPlanController extends NonconformanceController {
             }
             // e.component.selectRowsByIndexes(0);
             this.updateViews();
-            if ( this.ncPwadmin.allowTaskPlanSequence == "T" ) {
+            if ( this.ncPwadmin.allowTaskPlanSequence == "T" && !this.recordIsViewOnly) {
                 this.initDragging( e.element, this );
             }
         };
@@ -592,10 +592,13 @@ class NcTaskPlanController extends NonconformanceController {
             "mtsn":         rowData.taskPlanMtsn,
             "businessUnit": this.userData.businessUnit
         };
+        this.taskPlanMtsnInProgress = rowData.taskPlanMtsn;
         if ( taskPlanTextReqDto.mtsn != null && taskPlanTextReqDto.mtsn != 0 ) {
             this.ncTaskPlanService.getMemoText( taskPlanTextReqDto )
                 .then( data => {
-                    this.taskPlanText = data.text;
+                    if(this.taskPlanMtsnInProgress == rowData.taskPlanMtsn) {//Update only if that was last requested
+                        this.taskPlanText = data.text;
+                    }
                 } );
         } else {
             this.taskPlanText = '';
@@ -607,10 +610,13 @@ class NcTaskPlanController extends NonconformanceController {
             "mtsn":         rowData.resultMtsn,
             "businessUnit": this.userData.businessUnit
         };
+        this.resultMtsnInProgress = rowData.resultMtsn;
         if ( resultTextReqDto.mtsn != null && resultTextReqDto.mtsn != 0 ) {
             this.ncTaskPlanService.getMemoText( resultTextReqDto )
                 .then( data => {
-                    this.resultsText = data.text;
+                    if(this.resultMtsnInProgress == rowData.resultMtsn) {//Update only if that was last requested
+                        this.resultsText = data.text;
+                    }
                 } );
         } else {
             this.resultsText = '';
@@ -1290,10 +1296,11 @@ class NcTaskPlanController extends NonconformanceController {
         }
     }
 
-    disableTextArea(){
-        let isDisabled = false;
-        this.dispoTaskInsAttachSettings.isViewOnly = false;
-        this.resultsAttachSettings.isViewOnly = false;
+    disableTextArea(isInstruction){
+        let canEditInstruction = !this.recordIsViewOnly && ( this.ncRecord.ncStatus != 'WCL' || ( this.ncPwadmin.allowEditKeyTaskData == 'T' && this.ncRecord.ncStatus == 'WCL' ));
+        let isDisabled = ((isInstruction && !canEditInstruction) || this.recordIsViewOnly);
+        this.dispoTaskInsAttachSettings.isViewOnly = !canEditInstruction;
+        this.resultsAttachSettings.isViewOnly = this.recordIsViewOnly;
         let datagrid = getGridInstance( this.ncTaskPlanGridContainer );
         if(datagrid){
             let keys = datagrid.getSelectedRowKeys();
@@ -1306,6 +1313,11 @@ class NcTaskPlanController extends NonconformanceController {
                 isDisabled = true;
                 this.dispoTaskInsAttachSettings.isViewOnly = true;
                 this.resultsAttachSettings.isViewOnly = true;
+            }
+            else if(keys.length == 1) {
+                isDisabled = keys[0].taskComplete == "T"? true : isDisabled;
+                this.dispoTaskInsAttachSettings.isViewOnly = isDisabled;
+                this.resultsAttachSettings.isViewOnly = isDisabled;
             }
         } else {
             isDisabled = true;

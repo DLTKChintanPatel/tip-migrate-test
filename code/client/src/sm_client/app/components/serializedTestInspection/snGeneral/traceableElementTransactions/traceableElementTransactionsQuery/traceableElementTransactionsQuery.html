@@ -29,8 +29,8 @@
                 <div class="col-md-4 col-sm-6">
                     <label class="wrap-lablel" style="width:170px;float: right" ng-attr-title="{{vm.vari[0].DATE_CODE}}">{{vm.vari[0].DATE_CODE}}</label>
                 </div>
-                <div class="col-md-6 col-sm-6 has-feedback">
-                    <input type="text" class="form-control"  ng-model="vm.domain.queryObject.dateCode" capitalize="true"><span ng-click="vm.openSerialAssignFindFormModal()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                <div class="col-md-6 col-sm-6">
+                    <input type="text" class="form-control"  ng-model="vm.domain.queryObject.dateCode" capitalize="true">
                 </div>
             </div>
             <div class="row margin-btn-rows">
@@ -61,48 +61,48 @@
                 <div class="col-md-4 col-sm-6">
                     <label class="wrap-lablel" style="width:170px;float: right" ng-attr-title="{{vm.vari[0].PART_NUMBER}}">{{vm.vari[0].PART_NUMBER}}</label>
                 </div>
-                <div class="col-md-3 col-sm-6">
-                    <input type="text" class="form-control"  ng-model="vm.domain.queryObject.partNumber" capitalize="true"><span ng-click="vm.openWorkOrderFindFormModal()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                <div class="col-md-6 col-sm-6 has-feedback">
+                    <input type="text" class="form-control"  ng-model="vm.domain.queryObject.partNumber" capitalize="true"><span ng-click="vm.openPartNumberFindFormModal('PN')" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                 </div>
             </div>
             <div class="row margin-btn-rows">
                 <div class="col-md-4 col-sm-6">
                     <label class="wrap-lablel" style="width:170px;float: right" ng-attr-title="{{vm.vari[0].WORK_ORDER}}">{{vm.vari[0].WORK_ORDER}}</label>
                 </div>
-                <div class="col-md-3 col-sm-6">
-                    <input type="text" class="form-control"  ng-model="vm.domain.queryObject.workOrder" capitalize="true">
+                <div class="col-md-6 col-sm-6 has-feedback">
+                    <input type="text" class="form-control"  ng-model="vm.domain.queryObject.workOrder" capitalize="true"><span ng-click="vm.openWorkOrderFindFormModal('WO')" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                 </div>
             </div>
             <div class="row margin-btn-rows">
                 <div class="col-md-4 col-sm-6">
                     <label class="wrap-lablel" style="width:170px;float: right" ng-attr-title="{{vm.vari[0].PREVIOUS_WORK_ORDER}}">{{vm.vari[0].PREVIOUS_WORK_ORDER}}</label>
                 </div>
-                <div class="col-md-6 col-sm-6">
-                    <input type="text" class="form-control"  ng-model="vm.domain.queryObject.prevWorkOrder" capitalize="true">
+                <div class="col-md-6 col-sm-6 has-feedback">
+                    <input type="text" class="form-control"  ng-model="vm.domain.queryObject.prevWorkOrder" capitalize="true"><span ng-click="vm.openWorkOrderFindFormModal('PWO')" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                 </div>
             </div>
             <div class="row margin-btn-rows">
                 <div class="col-md-4 col-sm-6">
                     <label class="wrap-lablel" style="width:170px;float: right" ng-attr-title="{{vm.vari[0].WORK_CENTER}}">{{vm.vari[0].WORK_CENTER}}</label>
                 </div>
-                <div class="col-md-6 col-sm-6 ">
-                    <input type="text" class="form-control"  ng-model="vm.domain.queryObject.workCenter" capitalize="true">
+                <div class="col-md-6 col-sm-6 has-feedback">
+                    <input type="text" class="form-control"  ng-model="vm.domain.queryObject.workCenter" capitalize="true"><span ng-click="vm.openWorkCenterFindFormModal()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                 </div>
             </div>
             <div class="row margin-btn-rows">
                 <div class="col-md-4 col-sm-6">
                     <label class="wrap-lablel" style="width:170px;float: right" ng-attr-title="{{vm.vari[0].FACTORY_CODE}}">{{vm.vari[0].FACTORY_CODE}}</label>
                 </div>
-                <div class="col-md-6 col-sm-6">
-                    <input type="text" class="form-control"  ng-model="vm.domain.queryObject.factoryCode" capitalize="true">
+                <div class="col-md-6 col-sm-6 has-feedback">
+                    <input type="text" class="form-control"  ng-model="vm.domain.queryObject.factoryCode" capitalize="true"><span ng-click="vm.openFactoryFindFormModal()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                 </div>
             </div>
             <div class="row margin-btn-rows">
                 <div class="col-md-4 col-sm-6">
                     <label class="wrap-lablel" style="width:170px;float: right" ng-attr-title="{{vm.vari[0].LOCATION_CODE}}">{{vm.vari[0].LOCATION_CODE}}</label>
                 </div>
-                <div class="col-md-3 col-sm-6">
-                    <input type="text" class="form-control"  ng-model="vm.domain.queryObject.locationCode" capitalize="true">
+                <div class="col-md-3 col-sm-6 has-feedback">
+                    <input type="text" class="form-control"  ng-model="vm.domain.queryObject.locationCode" capitalize="true"><span ng-click="vm.openLocationFindFormModal()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                 </div>
             </div>
             <div class="row margin-btn-rows">
@@ -113,70 +113,14 @@
                     <input type="text" class="form-control"  ng-model="vm.domain.queryObject.toolNumber" capitalize="true">
                 </div>
             </div>
-            <!-- <div class="row margin-btn-rows" ng-if="vm.domain.snPwadmin && vm.domain.snPwadmin.allowSecControlData == 'T'">
-                <div class="col-md-12">
-                    <fieldset class="scheduler-border">
-                        <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].SECURITY_CONTROLLED_DATA}}">{{vm.vari[0].SECURITY_CONTROLLED_DATA}}</legend>
-                        <div class="row margin-btn-rows">
-                            <div class="col-md-4 col-sm-6">
-                                <label class="wrap-lablel" style="width:170px;float: right" ng-attr-title="{{vm.vari[0].PROJECT}}">{{vm.vari[0].PROJECT}}</label>
-                            </div>
-                            <div class="col-md-6 col-sm-6 has-feedback">
-                                <input type="text" class="form-control"  ng-model="vm.domain.queryObject.project" capitalize="true"><span ng-click="vm.openProjectFindFormModal()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
-                            </div>
-                        </div>
-                        <div class="row margin-btn-rows">
-                            <div class="col-md-4 col-sm-6">
-                                <label class="wrap-lablel" style="width:170px;float: right" ng-attr-title="{{vm.vari[0].CONTRACT}}">{{vm.vari[0].CONTRACT}}</label>
-                            </div>
-                            <div class="col-md-6 col-sm-6 has-feedback">
-                                <input type="text" class="form-control"  ng-model="vm.domain.queryObject.contract" capitalize="true"><span ng-click="vm.openContractFindFormModal()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
-                            </div>
-                        </div>
-                        <div class="row margin-btn-rows">
-                            <div class="col-md-4 col-sm-6">
-                                <label class="wrap-lablel" style="width:170px;float: right" ng-attr-title="{{vm.vari[0].CONTRACT_LINE}}">{{vm.vari[0].CONTRACT_LINE}}</label>
-                            </div>
-                            <div class="col-md-6 col-sm-6">
-                                <input type="number" class="form-control"  ng-model="vm.domain.queryObject.contractLine">
-                            </div>
-                        </div>
-                        <div class="row margin-btn-rows">
-                            <div class="col-md-4 col-sm-6">
-                                <label class="wrap-lablel" style="width:170px;float: right" ng-attr-title="{{vm.vari[0].CUSTOMER}}">{{vm.vari[0].CUSTOMER}}</label>
-                            </div>
-                            <div class="col-md-6 col-sm-6 has-feedback">
-                                <input type="text" class="form-control"  ng-model="vm.domain.queryObject.customer" capitalize="true"><span ng-click="vm.openCustomerFindFormModal()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
-                            </div>
-                        </div>
-                        <div class="row margin-btn-rows">
-                            <div class="col-md-4 col-sm-6">
-                                <label class="wrap-lablel" style="width:170px;float: right" ng-attr-title="{{vm.vari[0].LAST_OPERATION}}">{{vm.vari[0].LAST_OPERATION}}</label>
-                            </div>
-                            <div class="col-md-6 col-sm-6">
-                                <input type="text" class="form-control"  ng-model="vm.domain.queryObject.lastOperation" capitalize="true"><span ng-click="vm.openOperationFindFormModal()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
-                            </div>
-                        </div>
-                        <div class="row margin-btn-rows">
-                            <div class="col-md-4 col-sm-6">
-                                <label class="wrap-lablel" style="width:170px;float: right" ng-attr-title="{{vm.vari[0].LOCATION_CODE}}">{{vm.vari[0].LOCATION_CODE}}</label>
-                            </div>
-                            <div class="col-md-6 col-sm-6 has-feedback">
-                                <input type="text" class="form-control"  ng-model="vm.domain.queryObject.locationCode" capitalize="true"><span ng-click="vm.openLocationFindFormModal()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
-
-                            </div>
-                        </div>
-                    </fieldset>
-                </div>
-            </div> -->
         </div>
         <div class="col-md-6 col-sm-12">
             <div class="row margin-btn-rows">
                 <div class="col-md-5 col-sm-6">
                     <label class="wrap-lablel" style="width:170px;float: right" ng-attr-title="{{vm.vari[0].OPERATOR}}">{{vm.vari[0].OPERATOR}}</label>
                 </div>
-                <div class="col-md-4 col-sm-6">
-                    <input type="text" class="form-control"  ng-model="vm.domain.queryObject.operator" >
+                <div class="col-md-4 col-sm-6 has-feedback">
+                    <input type="text" class="form-control"  ng-model="vm.domain.queryObject.operator" ><span ng-click="vm.openPersonApprovalGroupModalScreen()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                 </div>
             </div>
             <div class="row margin-btn-rows">
@@ -207,8 +151,8 @@
                 <div class="col-md-5 col-sm-6">
                     <label class="wrap-lablel" style="width:170px;float: right" ng-attr-title="{{vm.vari[0].OPERATION_CODE}}">{{vm.vari[0].OPERATION_CODE}}</label>
                 </div>
-                <div class="col-md-6 col-sm-6">
-                    <input type="text" class="form-control"  ng-model="vm.domain.queryObject.operationCode" capitalize="true">
+                <div class="col-md-6 col-sm-6 has-feedback">
+                    <input type="text" class="form-control"  ng-model="vm.domain.queryObject.operationCode" capitalize="true"><span ng-click="vm.openOperationFindFormModal('OC')" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                 </div>
             </div>
             <div class="row margin-btn-rows">
@@ -249,8 +193,8 @@
                 <div class="col-md-5 col-sm-6">
                     <label class="wrap-lablel" style="width:170px;float: right" ng-attr-title="{{vm.vari[0].NEXT_OPERATION_CODE}}">{{vm.vari[0].NEXT_OPERATION_CODE}}</label>
                 </div>
-                <div class="col-md-6 col-sm-6">
-                    <input type="text" class="form-control"  ng-model="vm.domain.queryObject.nextOperationCode" capitalize="true">
+                <div class="col-md-6 col-sm-6 has-feedback">
+                    <input type="text" class="form-control"  ng-model="vm.domain.queryObject.nextOperationCode" capitalize="true"><span ng-click="vm.openOperationFindFormModal('NOC')" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                 </div>
             </div>
             <div class="row margin-btn-rows">
@@ -296,8 +240,8 @@
                     <div class="col-md-4 col-sm-6">
                         <label class="wrap-lablel" style="width:170px;float: right" ng-attr-title="{{vm.vari[0].NC_NUMBER}}">{{vm.vari[0].NC_NUMBER}}</label>
                     </div>
-                    <div class="col-md-3 col-sm-6">
-                        <input type="text" class="form-control"  ng-model="vm.domain.queryObject.ncNumber">
+                    <div class="col-md-3 col-sm-6 has-feedback">
+                        <input type="text" class="form-control"  ng-model="vm.domain.queryObject.ncNumber"><span ng-click="vm.openNonconformanceFindFormModal()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                     </div>
                 </div>
                 <div class="row margin-btn-rows"> 
@@ -340,16 +284,16 @@
                                 <div class="col-md-4 col-sm-6">
                                     <label class="wrap-lablel" style="width:170px;float: right" ng-attr-title="{{vm.vari[0].PART_NUMBER}}">{{vm.vari[0].PART_NUMBER}}</label>
                                 </div>
-                                <div class="col-md-6 col-sm-6">
-                                    <input type="text" class="form-control"  ng-model="vm.domain.queryObject.component" capitalize="true">
+                                <div class="col-md-6 col-sm-6 has-feedback">
+                                    <input type="text" class="form-control"  ng-model="vm.domain.queryObject.component" capitalize="true"><span ng-click="vm.openPartNumberFindFormModal('COMP')" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                                 </div>
                             </div>
                             <div class="row margin-btn-rows"> 
                                 <div class="col-md-4 col-sm-6">
                                     <label class="wrap-lablel" style="width:170px;float: right" ng-attr-title="{{vm.vari[0].SUPPLIER}}">{{vm.vari[0].SUPPLIER}}</label>
                                 </div>
-                                <div class="col-md-6 col-sm-6">
-                                    <input type="text" class="form-control"  ng-model="vm.domain.queryObject.supplier" capitalize="true">
+                                <div class="col-md-6 col-sm-6 has-feedback">
+                                    <input type="text" class="form-control"  ng-model="vm.domain.queryObject.supplier" capitalize="true" ng-blur="vm.validateSupplierAndGetSiteCodes()"><span ng-click="vm.openSupplierFindFormModal()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                                 </div>
                             </div>
                             <div class="row margin-btn-rows"> 
@@ -357,7 +301,10 @@
                                     <label class="wrap-lablel" style="width:170px;float: right" ng-attr-title="{{vm.vari[0].SITE_CODE}}">{{vm.vari[0].SITE_CODE}}</label>
                                 </div>
                                 <div class="col-md-4 col-sm-6">
-                                    <input type="text" class="form-control"  ng-model="vm.domain.queryObject.siteCode" capitalize="true">
+                                    <!-- <input type="text" class="form-control"  ng-model="vm.domain.queryObject.siteCode" capitalize="true"> -->
+                                    <select class="form-control" ng-model="vm.domain.queryObject.siteCode">
+                                        <option ng-repeat='select in vm.domain.siteCodeList' value="{{select}}">{{select}}</option>
+                                    </select>
                                 </div>
                             </div>
                         </fieldset>
@@ -372,16 +319,16 @@
                     <div class="col-md-5 col-sm-6">
                         <label class="wrap-lablel" style="width:170px;float: right" ng-attr-title="{{vm.vari[0].PROJECT}}">{{vm.vari[0].PROJECT}}</label>
                     </div>
-                    <div class="col-md-3 col-sm-6">
-                        <input type="text" class="form-control"  ng-model="vm.domain.queryObject.project" capitalize="true">
+                    <div class="col-md-3 col-sm-6 has-feedback">
+                        <input type="text" class="form-control"  ng-model="vm.domain.queryObject.project" capitalize="true"><span ng-click="vm.openProjectFindFormModal()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                     </div>
                 </div>
                 <div class="row margin-btn-rows"> 
                     <div class="col-md-5 col-sm-6">
                         <label class="wrap-lablel" style="width:170px;float: right" ng-attr-title="{{vm.vari[0].ROUTING_TEMPLATE_USED}}">{{vm.vari[0].ROUTING_TEMPLATE_USED}}</label>
                     </div>
-                    <div class="col-md-3 col-sm-6">
-                        <input type="text" class="form-control"  ng-model="vm.domain.queryObject.routingTempUsed" capitalize="true">
+                    <div class="col-md-3 col-sm-6 has-feedback">
+                        <input type="text" class="form-control"  ng-model="vm.domain.queryObject.routingTempUsed" capitalize="true"><span ng-click="vm.openRouteCodeFindFormModal()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                     </div>
                 </div>
                 <div class="row margin-btn-rows"> 
@@ -461,12 +408,14 @@
 <tipoperationfindform lang='vm.vari[0]' pagescope='vm'></tipoperationfindform>
 <tipworkorderfindform lang='vm.vari[0]' pagescope='vm'></tipworkorderfindform>
 <tiplocationfindform lang='vm.vari[0]' pagescope='vm'></tiplocationfindform>
-<tipmodelnumberfindform lang='vm.vari[0]' pagescope='vm'></tipmodelnumberfindform>
-<tipserialassignfindform lang='vm.vari[0]' pagescope='vm'></tipserialassignfindform>
 <tipprojectfindform lang='vm.vari[0]' pagescope='vm'></tipprojectfindform>
-<tipcontractfindform lang='vm.vari[0]' pagescope='vm'></tipcontractfindform>
-<tipcustomerfindform lang='vm.vari[0]' pagescope='vm'></tipcustomerfindform>
-
+<tipfactoryfindform lang='vm.vari[0]' pagescope='vm'></tipfactoryfindform>
+<tipworkcenterfind lang='vm.vari[0]' pagescope='vm'></tipworkcenterfind>
+<tipreassigneefindform lang='vm.vari[0]' pagescope='vm'></tipreassigneefindform>
+<tiproutecodefindform lang='vm.vari[0]' pagescope='vm'></tiproutecodefindform>
+<tipsupplierfindform lang='vm.vari[0]' pagescope='vm'></tipsupplierfindform>
+<tipdefectcodefindform lang='vm.vari[0]' pagescope='vm'></tipdefectcodefindform>
+<tipnonconformancefindform lang='vm.vari[0]' pagescope='vm'></tipnonconformancefindform>
 
 <!-- Warning Modal -->
 <div class="modal fade" id="warningMessTraceEleTransactQueryModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">

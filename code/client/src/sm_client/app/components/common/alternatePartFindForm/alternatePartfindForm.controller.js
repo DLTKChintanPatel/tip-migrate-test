@@ -194,8 +194,8 @@ class AlternatePartFindFormController{
             {
                 alignment: 'center',
                 dataField: 'dateModified',
-                caption: lang.DATE_REVISED,
-                customizeText: cellInfo => this.dateToFrmtDate(cellInfo.value)
+                dataType: 'date',
+                caption: lang.DATE_REVISED
             },
             {
                 alignment: 'center',

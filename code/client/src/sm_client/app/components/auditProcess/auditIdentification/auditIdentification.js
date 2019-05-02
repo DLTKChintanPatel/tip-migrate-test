@@ -1,3 +1,4 @@
+// LINT_TAG 480546551B27AAB846F31DC872E68E1B858399C2C365F665985660B7B6456C3E
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -22,13 +23,17 @@ import ProgramFindForm from '../../common/programFindForm/programFindForm';
 import ProjectFindForm from '../../common/projectFindForm/projectFindForm';
 import FactoryFindForm from '../../common/factoryFindForm/factoryFindForm';
 import LocationFindForm from '../../common/locationFindForm/locationFindForm';
-import ZoomMemoForm from '../../common/zoomMemoForm/zoomMemoForm';
+import ZoomMemoForm from '../../common/zoomMemoForm/zoomMemoForm';  
 import infoDrilldownForm from '../../common/infoDrilldownForm/infoDrilldownForm';
+import operationFindForm from '../../common/operationFindForm/operationFindForm';
+import DataSegmentFindForm from './../../common/dataSegmentFindForm/dataSegmentFindForm';
+import CustomerFindForm from './../../common/customerFindForm/customerFindForm';
 
 let auditIdentification = angular.module('auditIdentification', [
     'ui.router', 'ui.bootstrap','grid','adminuidrawer','tipqauicomponent','commodityfindform',
     'partnumberfindform','processcodefindform','partgroupfindform','memotextfindform','reassigneefindform', 'supplierfindform',
-    'programfindform', 'projectfindform','zoommemoform', 'factoryfindform', 'locationfindform', 'infodrilldownform'
+    'programfindform', 'projectfindform','zoommemoform', 'factoryfindform', 'locationfindform', 'datasegmentfindform', 'infodrilldownform', 'operationfindform',
+    CustomerFindForm.name
 ])
     .config(($stateProvider, $urlRouterProvider)=>{
         $urlRouterProvider.otherwise('/');

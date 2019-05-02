@@ -121,8 +121,24 @@
                     </div>
                 </div>
                 <div class="row margin-btn-rows">
-                    <div class="col-md-10">
-                        <label>{{vm.vari[0].DATE_REVISED }} </label> <span><input type="date" class="form-control" ng-model="vm.itemmasterdomain.queryObj.dateModified"></span>
+                    <div class="col-md-12">
+                        <fieldset class="scheduler-border">
+                            <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].DATE_CREATED}}">{{vm.vari[0].DATE_REVISED}}</legend>
+                            <div class="row">
+                                <!-- <div class="col-md-12">
+                                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DATE}}">{{vm.vari[0].DATE}}</label>
+                                    <input id="date-created" type="text" class="form-control">
+                                </div> -->
+                                <div class="col-md-12">
+                                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].FROM}}">{{vm.vari[0].FROM}}</label>
+                                    <input type="date" class="form-control" ng-model="vm.itemmasterdomain.queryObj.dateModifiedFrom">
+                                </div>
+                                <div class="col-md-12">
+                                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].TO}}">{{vm.vari[0].TO}}</label>
+                                    <input type="date" class="form-control" ng-model="vm.itemmasterdomain.queryObj.dateModifiedTo">
+                                </div>
+                            </div>
+                        </fieldset>
                     </div>
                 </div>
             </div>
@@ -156,8 +172,9 @@
                     <div class="col-md-6 col-sm-6">
                         <label>{{vm.vari[0].SHELF_LIFE}} <div id="traceByShelfLife" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}'  ng-model="vm.itemmasterdomain.queryObj.traceByShelfLife"></div></label>
                     </div>
-                    <div class="col-md-6 col-sm-6">
-                        <label>{{vm.vari[0].SHELF_LIFE_DAYS}} </label><span><input type="number" class="form-control"  ng-model="vm.itemmasterdomain.queryObj.shelfLife"></span>
+                    <div class="col-md-12 col-sm-12">
+                        <label style="padding-right:10px;">{{vm.vari[0].SHELF_LIFE_DAYS}} </label>
+                        <span class="col-md-6 col-sm-6"><input type="number" class="form-control"  ng-model="vm.itemmasterdomain.queryObj.shelfLife"></span>
                     </div>
                 </div>
             </div>

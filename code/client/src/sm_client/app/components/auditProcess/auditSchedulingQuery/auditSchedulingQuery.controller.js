@@ -1,4 +1,4 @@
-// LINT_TAG 8106C6CBEC43DC5F7A774B0B55C903F19D7AE4F033F88CAB66EFE0A3CAF09810
+// LINT_TAG AF9BC64D9565D78113993BB6C1ED8F85B6482FCBACF9C0DF12866C395B8387A9
 'use strict';
 import $log from 'hlog';
 import AuditProcessController from '../auditProcess.controller';
@@ -6,8 +6,8 @@ import { openPersonApprovalGroupModal } from '../../common/reassigneeFindForm/re
 import { openSupplierFindForm } from '../../common/supplierFindForm/supplierFindForm.controller' 
 
 class AuditSchedulingQueryController extends AuditProcessController {
-    constructor(auditSchedulingQueryService, dataService, $state, auditprocessdomain, $stateParams, $q, $scope, $location, $timeout) {
-        super('auditSchedulingQuery', dataService, auditprocessdomain, auditSchedulingQueryService, $state, $stateParams, $q, $scope, $timeout, $location);
+    constructor(auditSchedulingQueryService, dataService, $state, auditprocessdomain, $stateParams, $q, $scope, $location, $timeout, messageDialogBoxService) {
+        super('auditSchedulingQuery', dataService, auditprocessdomain, auditSchedulingQueryService, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService);
         this.name = 'auditSchedulingQuery';
         this.stateParams = $stateParams;
         this.location =  $location;
@@ -52,7 +52,7 @@ class AuditSchedulingQueryController extends AuditProcessController {
             }
         }
 
-        if(this.userData.isWebAdmin == false){
+        if (!this.userData.isWebAdmin){
             this.sortableOptionsAmSchedulingQueryDrawer = {
                 disabled : true
             }

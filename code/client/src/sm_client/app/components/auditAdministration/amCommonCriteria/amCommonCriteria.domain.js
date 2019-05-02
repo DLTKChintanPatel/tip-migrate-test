@@ -1,4 +1,4 @@
-// LINT_TAG 5ECA91E0FB132EBE7325396F4376FC57EB31D419DBA16D511DCD7264F5E23187
+// LINT_TAG 18B91264D45361E8F8FCFE24733272CB416A0FD2D380E7286C8ADC99B81F0E86
 'use strict';
 import $log from 'hlog';
 
@@ -14,6 +14,7 @@ class AmCommonCriteriaDomain {
         this.recordCreationInProcess = false;
 
         this.doCreateNew = false;
+        this.recordChanged = false;
 
         this.mapSource = [];
         this.criteriaGridData = [];
@@ -37,7 +38,8 @@ class AmCommonCriteriaDomain {
             "whoModified":       null,
             "critStatus":        null,
             "revisionRequired":  undefined,
-            "active":            true
+            "active":            true,
+            "usingChildren":     false
         };
 
         this.locus = 'IP';

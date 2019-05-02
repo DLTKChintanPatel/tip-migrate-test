@@ -1,4 +1,4 @@
-// LINT_TAG 816036DD584C5FD7069E2CAD64508217AC88834D9458185B0B8B8ECEDF55C2ED
+// LINT_TAG 4980978355DF48F0459727819B2888DDD4CEF7242DDB5664703C0A8C281F0C03
 'use strict';
 
 class LoginIdDetailsService {
@@ -54,9 +54,7 @@ class LoginIdDetailsService {
                 alignment: 'center',
                 dataField: 'dateModified',
                 caption: lang.DATE_REVISED,
-                calculateCellValue: function (data) {
-                    return self.dateToFrmtDate(data.dateModified);
-                }
+                dataType : 'date'
             },
             {            
                 alignment: 'center',
@@ -184,9 +182,7 @@ class LoginIdDetailsService {
                 alignment: 'center',
                 dataField: 'dateModified',
                 caption: lang.DATE_REVISED,
-                calculateCellValue: function (data) {
-                    return self.dateToFrmtDate(data.dateModified);
-                }
+                dataType : 'date'
             },
             {            
                 alignment: 'center',

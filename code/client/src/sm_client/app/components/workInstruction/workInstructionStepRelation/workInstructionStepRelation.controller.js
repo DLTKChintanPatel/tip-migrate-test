@@ -1,7 +1,7 @@
-// LINT_TAG 4513505E22393815F9E08398576EDA5B2C67EDD76FBACADD3A2BF8ACC74075E1
+// LINT_TAG CEC24D5165FBEFBB832BEEF02FA148BFEB8B189D210D3799AB4B6C2C5ED193A0
 'use strict';
 import WorkInstructionController from '../workInstruction.controller';
-import GridController from '../../grid/grid.controller';
+import GridController, { gridDoubleClick } from '../../grid/grid.controller';
 import { getGridInstance, initGridStateStoring } from '../../grid/grid.controller';
 import $log from 'hlog';
 
@@ -78,7 +78,11 @@ class WorkInstructionStepRelationController extends WorkInstructionController {
         };
         gridConfig.onRowClick = ( e ) => {
             $log.info( 'onRowClick', e );
-            this.getSpecificInstructionList(self.domain.workInstructions.selectedOperationStep);
+            if (gridDoubleClick(e)) {
+                this.getSpecificInstructionList(self.domain.workInstructions.selectedOperationStep, true);
+            } else {
+                this.getSpecificInstructionList(self.domain.workInstructions.selectedOperationStep);
+            }
         };
         return gridConfig;
     }
@@ -220,6 +224,7 @@ class WorkInstructionStepRelationController extends WorkInstructionController {
                 alignment: 'center',
                 dataField: 'hostLastImportDate',
                 caption: lang.HOST_IMPORT_DATE,
+                dataType : 'date',
                 allowEditing: false,
             },
             {            

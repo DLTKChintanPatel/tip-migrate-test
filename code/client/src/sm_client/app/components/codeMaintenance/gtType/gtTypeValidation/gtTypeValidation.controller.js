@@ -1,17 +1,18 @@
-// LINT_TAG E74446612E82195B8E8FB604D31D39F48D955F2D79883BCB6CA68C572E30B34
+// LINT_TAG 3868AEB5D50A726CF534ECA75E4658CFEEDE44D678CB0C603FA3B262616ACEAF
 'use strict';
 import $log from 'hlog';
 import gtTypeController from '../gtType.controller';
 
 class gtTypeValidationController extends gtTypeController {
-    constructor(gtTypeValidationService, dataService, $state, gttypedomain, $stateParams, $q, $scope, $timeout){
-        super('gtTypeValidation', dataService, gttypedomain, gtTypeValidationService, $state, $stateParams, $q, $scope, $timeout);
+    constructor(gtTypeValidationService, dataService, $state, gttypedomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService){
+        super('gtTypeValidation', dataService, gttypedomain, gtTypeValidationService, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService);
         // super.activate();
         this.dataService = dataService;
         this.scope = $scope;
         this.domain = gttypedomain;
         this.gtTypeValidationService = gtTypeValidationService;
         this.validationTypes = ['O','L','V', 'N', 'D'];
+        this.validationTypes2 = ['O', 'L', 'V', 'N'];
         this.nmpOptions = ['N','M','P'];
         this.cdbOptions = ['C','D','B'];
         this.userData = this.dataService.getUser().getUserData();
@@ -19,9 +20,9 @@ class gtTypeValidationController extends gtTypeController {
         this.manageScreenAccess();
 
         let self = this;
-        if (this.domain.currentSelectedRecord){
-            this.record = angular.copy(this.domain.currentSelectedRecord);
-        }
+        // if (this.domain.currentSelectedRecord){
+        //     this.record = angular.copy(this.domain.currentSelectedRecord);
+        // }
         $scope.$on( 'LANGUAGE_READY', function () {
             self.vari = self.dataService.returnLanguage();
         } );

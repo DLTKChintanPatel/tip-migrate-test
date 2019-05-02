@@ -30,11 +30,53 @@
             <button class="btn" ng-attr-title="{{vm.vari[0].CANCEL}}" ng-disabled="vm.noSaveCancel()" ng-click="vm.cancelIpChanges()">
                 <i class="glyphicon glyphicon-remove noMargin"></i>
             </button>
-            <button class="btn" ng-attr-title="{{vm.vari[0].REVERSE}}" ng-disabled="!vm.domain.inspectDetails || !vm.domain.inspectDetails.ipPwadmin || !vm.domain.inspectDetails.ipRec || vm.domain.inspectDetails.ipRec.inspStatus == 'W' || vm.domain.inspectDetails.ipPwadmin.allowInspectReverse != 'T' " ng-click="vm.reverseIP()">
+            <button class="btn" ng-attr-title="{{vm.vari[0].REVERSE}}" ng-disabled="!vm.canEditIP || !vm.domain.inspectDetails || !vm.domain.inspectDetails.ipPwadmin || !vm.domain.inspectDetails.ipRec || vm.domain.inspectDetails.ipRec.inspStatus == 'W' || vm.domain.inspectDetails.ipPwadmin.allowInspectReverse != 'T' " ng-click="vm.reverseIP()">
                 {{ vm.vari[0].REVERSE }}
             </button>
         </div>
     </h4>
+</div>
+
+<div class="row">
+    <div class="col-sm-2 text-right">
+        <label>{{vm.vari[0].WORK_ORDER}} :</label>
+    </div>
+    <div class="col-sm-2">
+        <label>{{vm.domain.ipSelectRow.workOrder}}</label>
+    </div>
+    <div class="col-sm-2 text-right">
+        <label>{{vm.vari[0].INSPQTY}} :</label>
+    </div>
+    <div class="col-sm-2">
+        <label>{{vm.domain.ipSelectRow.lotQty}}</label>
+    </div>
+    <div class="col-sm-2 text-right">
+        <label>{{vm.vari[0].PART_NUMBER}} :</label>
+    </div>
+    <div class="col-sm-2">
+        <label>{{vm.domain.ipSelectRow.partNumber}}</label>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-sm-2 text-right">
+        <label>{{vm.vari[0].OPERATION_CODE}} :</label>
+    </div>
+    <div class="col-sm-2">
+        <label>{{vm.domain.ipSelectRow.operationCode}}</label>
+    </div>
+    <div class="col-sm-2 text-right">
+        <label>{{vm.vari[0].STEP_ORDER}} :</label>
+    </div>
+    <div class="col-sm-2">
+        <label>{{vm.domain.ipSelectRow.stepOrder}}</label>
+    </div>
+    <div class="col-sm-2 text-right">
+        <label>{{vm.vari[0].SUB_STEP_ORDER}} :</label>
+    </div>
+    <div class="col-sm-2">
+        <label>{{vm.domain.ipSelectRow.stepOrderSub}}</label>
+    </div>
 </div>
 
 <div>
@@ -254,27 +296,27 @@
     </div>
 </div>
 
-<tippartnumberfindform lang="vm.vari[0]" pagescope="vm" style="z-index: 1070;"></tippartnumberfindform>
+<tippartnumberfindform lang="vm.vari[0]" pagescope="vm" style="z-index: 1090;"></tippartnumberfindform>
 
-<tipfactoryfindform lang="vm.vari[0]" pagescope="vm" style="z-index: 1070;"></tipfactoryfindform>
+<tipfactoryfindform lang="vm.vari[0]" pagescope="vm" style="z-index: 1090;"></tipfactoryfindform>
 
-<tiplocationfindform lang="vm.vari[0]" pagescope="vm" style="z-index: 1070;"></tiplocationfindform>
+<tiplocationfindform lang="vm.vari[0]" pagescope="vm" style="z-index: 1090;"></tiplocationfindform>
 
-<tipprojectfindform lang="vm.vari[0]" pagescope="vm" style="z-index: 1070;"></tipprojectfindform>
+<tipprojectfindform lang="vm.vari[0]" pagescope="vm" style="z-index: 1090;"></tipprojectfindform>
 
-<tipworkorderfindform lang="vm.vari[0]" pagescope="vm" style="z-index: 1070;"></tipworkorderfindform>
+<tipworkorderfindform lang="vm.vari[0]" pagescope="vm" style="z-index: 1090;"></tipworkorderfindform>
 
-<tipoperationfindform lang="vm.vari[0]" pagescope="vm" style="z-index: 1070;"></tipoperationfindform>
+<tipoperationfindform lang="vm.vari[0]" pagescope="vm" style="z-index: 1090;"></tipoperationfindform>
 
-<tipworkcenterfindform lang="vm.vari[0]" pagescope="vm" style="z-index: 1070;"></tipworkcenterfindform>
+<tipworkcenterfind lang="vm.vari[0]" pagescope="vm" style="z-index: 1090;"></tipworkcenterfind>
 
-<tipprogramfindform lang="vm.vari[0]" pagescope="vm" style="z-index: 1070;"></tipprogramfindform>
+<tipprogramfindform lang="vm.vari[0]" pagescope="vm" style="z-index: 1090;"></tipprogramfindform>
 
-<tipcontractfindform lang="vm.vari[0]" pagescope="vm" style="z-index: 1070;"></tipcontractfindform>
+<tipcontractfindform lang="vm.vari[0]" pagescope="vm" style="z-index: 1090;"></tipcontractfindform>
 
-<tipwarehousefindform lang="vm.vari[0]" pagescope="vm"></tipwarehousefindform>
+<tipwarehousefindform lang="vm.vari[0]" pagescope="vm" style="z-index: 1090;"></tipwarehousefindform>
 
-<tiptwopaneform lang="vm.vari[0]" pagescope="vm" style="z-index: 1070;"></tiptwopaneform>
+<tiptwopaneform lang="vm.vari[0]" pagescope="vm" style="z-index: 1090;"></tiptwopaneform>
 
 <!-- Process Code find Form -->
 <tipprocesscodefindform lang="vm.vari[0]" pagescope="vm"></tipprocesscodefindform>

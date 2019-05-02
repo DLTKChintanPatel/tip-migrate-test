@@ -1,15 +1,15 @@
-// LINT_TAG 845CA7E9C0B2B75453395E31A29F93BAA9D4600BD61D98A76D452B41E954A8FD
+// LINT_TAG 7C2BDA9F68417B65D2BED1DB3F95B595310B374BB6770789C813C95ABEC7C88E
 'use strict';
 import $log from 'hlog';
 import AuditProcessController from '../auditProcess.controller';
-import GridController from '../../grid/grid.controller';
+import GridController, {gridDoubleClick} from '../../grid/grid.controller';
 import { gridGetSelectedRowKeys, getGridInstance, getToolBarConfig, initGridStateStoring, activatePivotGrid, updatePivotGridConfig } from '../../grid/grid.controller';
 import PivotGridController from '../../pivotGrid/pivotGrid.controller';
 import { bindChart } from '../../pivotGrid/pivotGrid.controller';
 
 class AuditListController extends AuditProcessController {
-    constructor(auditListService, dataService, $state, auditprocessdomain, $stateParams, $q, $scope, $compile, $timeout) {
-        super('auditList', dataService, auditprocessdomain,auditListService, $state, $stateParams, $q, $scope, $timeout);
+    constructor(auditListService, dataService, $state, auditprocessdomain, $stateParams, $q, $scope, $compile, $timeout, messageDialogBoxService) {
+        super('auditList', dataService, auditprocessdomain,auditListService, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService);
 
         this.gridContainer = this.enums.AUDIT_LIST_GRID_CONTAINER;
         this.auditListGenericName = this.enums.AUDIT_LIST_GRID_GENERIC_NAME;
@@ -197,9 +197,12 @@ class AuditListController extends AuditProcessController {
         this.gridConfig.height = 500
         this.gridConfig.onRowClick = (e) => {
             $log.info('onRowClick');
+            
             self.domain.currentAuditRecordIndex = self.domain.currentGridResults.indexOf(e.data);
             self.domain.setSelectedListRow(self.domain.currentAuditRecordIndex)
-            this.navigateBasedOnStatus(e.data, this.fromState);
+            if (gridDoubleClick(e)) {
+                this.navigateBasedOnStatus(e.data, this.fromState);
+            }
         }
         /*this.gridConfig['onInitialized'] = (e) =>{
             if(self.domain.getAuditListState() != ""){

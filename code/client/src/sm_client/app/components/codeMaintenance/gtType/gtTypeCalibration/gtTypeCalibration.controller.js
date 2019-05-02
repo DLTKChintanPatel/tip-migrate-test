@@ -1,11 +1,11 @@
-// LINT_TAG E74446612E82195B8E8FB604D31D39F48D955F2D79883BCB6CA68C572E30B34
+// LINT_TAG E59827BE1D688AAE000709F42C7A743B4C11FA751337B5F61BF413AE96419E0C
 'use strict';
 import $log from 'hlog';
 import gtTypeController from '../gtType.controller';
 
 class gtTypeCalibrationController extends gtTypeController {
-    constructor(gtTypeCalibrationService, dataService, $state, gttypedomain, $stateParams, $q, $scope, $timeout){
-        super('gtTypeCalibration', dataService, gttypedomain, gtTypeCalibrationService, $state, $stateParams, $q, $scope, $timeout);
+    constructor(gtTypeCalibrationService, dataService, $state, gttypedomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService){
+        super('gtTypeCalibration', dataService, gttypedomain, gtTypeCalibrationService, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService);
         // super.activate();
         this.dataService = dataService;
         this.scope = $scope;
@@ -19,7 +19,8 @@ class gtTypeCalibrationController extends gtTypeController {
         this.userData = this.dataService.getUser().getUserData();
         this.vari = this.dataService.returnLanguage();
         this.manageScreenAccess();
-
+        this.loadCommentData();
+        
         let self = this;
         if (this.domain.currentSelectedRecord){
             this.record = angular.copy(this.domain.currentSelectedRecord);
@@ -30,14 +31,17 @@ class gtTypeCalibrationController extends gtTypeController {
 
         $scope.$on( 'RECORD_CHANGED', function ( event, arg ) {
             self.manageScreenAccess();
+            self.loadCommentData();
         } );
 
         $scope.$on( 'CANCEL_DATA', function ( event, arg ) {
             self.manageScreenAccess();
+            self.loadCommentData();
         } );
 
         $scope.$on( 'SAVE_DATA', function ( event, arg ) {
             self.manageScreenAccess();
+            self.loadCommentData();
         } );
     }
 
@@ -46,6 +50,40 @@ class gtTypeCalibrationController extends gtTypeController {
         if(this.isGTTypeModuleViewOnly()){
             this.screenIsViewOnly = true;
         }
+    }
+
+    loadCommentData () {
+        $('#certRepMemo').attr('contenteditable',!this.screenIsViewOnly);
+        let gtType = this.domain.gtType;
+        if(gtType && gtType.certReportMtsn > 0){
+            let memoRequestDto = {
+                "moduleType":   "GT",
+                "rStatus":      "A",
+                "mtsn":         gtType.certReportMtsn,
+                "businessUnit": gtType.businessUnit
+            };
+            if ( memoRequestDto.mtsn != null && memoRequestDto.mtsn != 0 ) {
+                this.dataService.getMemo( memoRequestDto )
+                    .then( data => {
+                        gtType.certReportText = data.data.text;
+                        gtType.certReportTextEdited = false;
+                    } );
+            } else {
+                gtType.certReportText = "";
+                gtType.certReportTextEdited = false;
+            }
+        }
+        else{
+            gtType.certReportText = "";
+            gtType.certReportTextEdited = false;
+        }
+    }
+
+    commentTextUpdated() {
+        $log.info("commentTextUpdated");
+        //certReportText
+        this.domain.gtType.certReportTextEdited = true;
+        this.domain.setRecordEdited();
     }
 
     cleanup ( eventType, event ) {

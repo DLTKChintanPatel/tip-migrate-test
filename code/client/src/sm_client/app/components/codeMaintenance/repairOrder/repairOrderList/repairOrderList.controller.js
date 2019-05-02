@@ -126,11 +126,13 @@ class RepairOrderListController extends RepairOrderController {
             {            
                 alignment: 'center',
                 dataField: 'dateCreated',
+                dataType: 'date',
                 caption: lang.DATE_CREATED
             },
             {            
                 alignment: 'center',
                 dataField: 'dateClosed',
+                dataType: 'date',
                 caption: lang.DATE_CLOSED
             },
             {            
@@ -171,6 +173,7 @@ class RepairOrderListController extends RepairOrderController {
             {            
                 alignment: 'center',
                 dataField: 'dateModified',
+                dataType: 'date',
                 caption: lang.DATE_MODIFIED
             },
             {            
