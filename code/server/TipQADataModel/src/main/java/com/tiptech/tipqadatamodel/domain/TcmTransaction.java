@@ -1,0 +1,292 @@
+// LINT_TAG C23BCB06C9A32C2E9B5DD5821CE8BC6B7826281E31BB0CD16ABBE199DB3159E8
+package com.tiptech.tipqadatamodel.domain;
+
+import com.fasterxml.jackson.annotation.JsonProperty;
+import java.util.Date;
+
+public class TcmTransaction extends DomainBase {
+
+    private String lotCode;
+    private String container;
+    private String inventoryStatus;
+    private String toolNum;
+    private String poNumber;
+    private Long poReleaseNum;
+    private Long poLine;
+    private Date dateOfInventory;
+    private String receivedBy;
+    private Date shelfLifeExpirationDate;
+    private Long requalificationPerformed;
+    private Long remainingRoomMinutes;
+    private String receiverNumber;
+    private Date dateReceiverCompleted;
+    private String inspectedBy;
+    private String receiverDisposition;
+    private String certificateNumber;
+    private String preReleaseNumber;
+    private String revisedBy;
+    private Date dateRevised;
+    private String allocationStatus;
+    private Date roomTemperatureExpirationDate;
+    private String statusType;
+    private String inventoryItemNumber;
+    private String businessUnit;
+    private long tcmTransactionPk;
+    private Date inDate;
+    private Date outDate;
+    private String locationCode;
+    @JsonProperty("RStatus")
+    private String RStatus;
+    private long transactionSn;
+
+    public TcmTransaction() {
+    }
+
+    public String getLotCode() {
+        return lotCode;
+    }
+
+    public void setLotCode(String lotCode) {
+        this.lotCode = lotCode;
+    }
+
+    public String getContainer() {
+        return container;
+    }
+
+    public void setContainer(String container) {
+        this.container = container;
+    }
+
+    public String getInventoryStatus() {
+        return inventoryStatus;
+    }
+
+    public void setInventoryStatus(String inventoryStatus) {
+        this.inventoryStatus = inventoryStatus;
+    }
+
+    public String getToolNum() {
+        return toolNum;
+    }
+
+    public void setToolNum(String toolNum) {
+        this.toolNum = toolNum;
+    }
+
+    public String getPoNumber() {
+        return poNumber;
+    }
+
+    public void setPoNumber(String poNumber) {
+        this.poNumber = poNumber;
+    }
+
+    public Long getPoReleaseNum() {
+        return poReleaseNum;
+    }
+
+    public void setPoReleaseNum(Long poReleaseNum) {
+        this.poReleaseNum = poReleaseNum;
+    }
+
+    public Long getPoLine() {
+        return poLine;
+    }
+
+    public void setPoLine(Long poLine) {
+        this.poLine = poLine;
+    }
+
+    public Date getDateOfInventory() {
+        return dateOfInventory;
+    }
+
+    public void setDateOfInventory(Date dateOfInventory) {
+        this.dateOfInventory = dateOfInventory;
+    }
+
+    public String getReceivedBy() {
+        return receivedBy;
+    }
+
+    public void setReceivedBy(String receivedBy) {
+        this.receivedBy = receivedBy;
+    }
+
+    public Date getShelfLifeExpirationDate() {
+        return shelfLifeExpirationDate;
+    }
+
+    public void setShelfLifeExpirationDate(Date shelfLifeExpirationDate) {
+        this.shelfLifeExpirationDate = shelfLifeExpirationDate;
+    }
+
+    public Long getRequalificationPerformed() {
+        return requalificationPerformed;
+    }
+
+    public void setRequalificationPerformed(Long requalificationPerformed) {
+        this.requalificationPerformed = requalificationPerformed;
+    }
+
+    public Long getRemainingRoomMinutes() {
+        return remainingRoomMinutes;
+    }
+
+    public void setRemainingRoomMinutes(Long remainingRoomMinutes) {
+        this.remainingRoomMinutes = remainingRoomMinutes;
+    }
+
+    public String getReceiverNumber() {
+        return receiverNumber;
+    }
+
+    public void setReceiverNumber(String receiverNumber) {
+        this.receiverNumber = receiverNumber;
+    }
+
+    public Date getDateReceiverCompleted() {
+        return dateReceiverCompleted;
+    }
+
+    public void setDateReceiverCompleted(Date dateReceiverCompleted) {
+        this.dateReceiverCompleted = dateReceiverCompleted;
+    }
+
+    public String getInspectedBy() {
+        return inspectedBy;
+    }
+
+    public void setInspectedBy(String inspectedBy) {
+        this.inspectedBy = inspectedBy;
+    }
+
+    public String getReceiverDisposition() {
+        return receiverDisposition;
+    }
+
+    public void setReceiverDisposition(String receiverDisposition) {
+        this.receiverDisposition = receiverDisposition;
+    }
+
+    public String getCertificateNumber() {
+        return certificateNumber;
+    }
+
+    public void setCertificateNumber(String certificateNumber) {
+        this.certificateNumber = certificateNumber;
+    }
+
+    public String getPreReleaseNumber() {
+        return preReleaseNumber;
+    }
+
+    public void setPreReleaseNumber(String preReleaseNumber) {
+        this.preReleaseNumber = preReleaseNumber;
+    }
+
+    public String getRevisedBy() {
+        return revisedBy;
+    }
+
+    public void setRevisedBy(String revisedBy) {
+        this.revisedBy = revisedBy;
+    }
+
+    public Date getDateRevised() {
+        return dateRevised;
+    }
+
+    public void setDateRevised(Date dateRevised) {
+        this.dateRevised = dateRevised;
+    }
+
+    public String getAllocationStatus() {
+        return allocationStatus;
+    }
+
+    public void setAllocationStatus(String allocationStatus) {
+        this.allocationStatus = allocationStatus;
+    }
+
+    public Date getRoomTemperatureExpirationDate() {
+        return roomTemperatureExpirationDate;
+    }
+
+    public void setRoomTemperatureExpirationDate(Date roomTemperatureExpirationDate) {
+        this.roomTemperatureExpirationDate = roomTemperatureExpirationDate;
+    }
+
+    public String getStatusType() {
+        return statusType;
+    }
+
+    public void setStatusType(String statusType) {
+        this.statusType = statusType;
+    }
+
+    public String getInventoryItemNumber() {
+        return inventoryItemNumber;
+    }
+
+    public void setInventoryItemNumber(String inventoryItemNumber) {
+        this.inventoryItemNumber = inventoryItemNumber;
+    }
+
+    public String getBusinessUnit() {
+        return businessUnit;
+    }
+
+    public void setBusinessUnit(String businessUnit) {
+        this.businessUnit = businessUnit;
+    }
+
+    public long getTcmTransactionPk() {
+        return tcmTransactionPk;
+    }
+
+    public void setTcmTransactionPk(long tcmTransactionPk) {
+        this.tcmTransactionPk = tcmTransactionPk;
+    }
+
+    public Date getInDate() {
+        return inDate;
+    }
+
+    public void setInDate(Date inDate) {
+        this.inDate = inDate;
+    }
+
+    public Date getOutDate() {
+        return outDate;
+    }
+
+    public void setOutDate(Date outDate) {
+        this.outDate = outDate;
+    }
+
+    public String getLocationCode() {
+        return locationCode;
+    }
+
+    public void setLocationCode(String locationCode) {
+        this.locationCode = locationCode;
+    }
+
+    public String getRStatus() {
+        return RStatus;
+    }
+
+    public void setRStatus(String RStatus) {
+        this.RStatus = RStatus;
+    }
+
+    public long getTransactionSn() {
+        return transactionSn;
+    }
+
+    public void setTransactionSn(long transactionSn) {
+        this.transactionSn = transactionSn;
+    }
+}

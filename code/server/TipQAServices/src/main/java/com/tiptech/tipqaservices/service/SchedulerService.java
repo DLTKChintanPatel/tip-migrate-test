@@ -1,9 +1,4 @@
- // LINT_TAG 7681238115C73506CED739FB5BAB3273800458983AEE13A53397BCDB139F92D8
-/*
- * To change this license header, choose License Headers in Project Properties.
- * To change this template file, choose Tools | Templates
- * and open the template in the editor.
- */
+// LINT_TAG FAA4C3C5C18EF36CD5311514C38F19A47EC6F67F7F80C35743B889BCD49D20C7
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.core.JsonProcessingException;
@@ -28,6 +23,7 @@ import static java.util.Objects.isNull;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.context.ApplicationContext;
 import org.springframework.context.annotation.Scope;
 import org.springframework.scheduling.annotation.EnableScheduling;
@@ -43,6 +39,7 @@ import org.springframework.stereotype.Service;
 @Scope("singleton")
 @EnableScheduling
 public class SchedulerService {
+
     final static Logger LOGGER = LogManager.getLogger(SchedulerService.class);
 
     @Autowired
@@ -63,6 +60,7 @@ public class SchedulerService {
     @Autowired
     GDashboardUserWebDAO gDashboardUserWebDAO;
 
+    @Qualifier(value = "SpringScheduler")
     @Autowired
     ThreadPoolTaskScheduler taskScheduler;
 
@@ -83,15 +81,15 @@ public class SchedulerService {
         LOGGER.debug("Database Connection Properties: " + connectionStats.getConnectionStats());
         if (ConnectionStats.USED_DATABASE != null) {
             scheduleOverdueJobs();
-           LOGGER.debug("scheduleDashboard run Server.DateTime: " + new Date(Calendar.getInstance().getTimeInMillis()));
+            LOGGER.debug("scheduleDashboard run Server.DateTime: " + new Date(Calendar.getInstance().getTimeInMillis()));
         }
     }
 
 //    @PostConstruct
-    public void scheduleOverdueJobs() {
+private void scheduleOverdueJobs() {
         List<GDashboardConfigWeb> jobs = gDashboardConfigWebDAO.getScheduledJobs();
 
-        LOGGER.info (jobs.size() + " jobs found ===================================");
+        LOGGER.info(jobs.size() + " jobs found ===================================");
 
         jobs.forEach(job -> {
             taskScheduler.schedule(
@@ -113,7 +111,7 @@ public class SchedulerService {
         try {
             request.setrStatus("P"); // mark as in process so no other App server tries to run it while it's being worked on
             response = gDashboardConfigWebDAO.saveOrUpdate(request);
-            request.setrStatus("A"); // now mark as Active so update outside try/catch will reset even if it errors
+            request.setrStatus("A"); // now mark as Active so updateRelation outside try/catch will reset even if it errors
 
             executeQuery(request.getgDashboardConfigWebPk());
             eMsg = "processJob: saveOrUpdate ItemId " + request.getItemId();
@@ -128,12 +126,12 @@ public class SchedulerService {
         return response;
     }
 
-    public void executeQuery(long getDashboardConfigWebPk){
+    public void executeQuery(long getDashboardConfigWebPk) {
 //         LOGGER.info("Executing query with configwebPK id: " + getDashboardConfigWebPk);
         GDashboardConfigWeb request = gDashboardConfigWebDAO.getDashboardWebQuery(getDashboardConfigWebPk);
         String queryClob = null;
         try {
-            queryClob = request.getQuery().getSubString(1, (int)request.getQuery().length());
+            queryClob = request.getQuery().getSubString(1, (int) request.getQuery().length());
         } catch (Exception e) {
             //TODOs Need to decide appropriate action in this case
             LOGGER.error("Error reading query clob for scheduled execution.", e);
@@ -154,7 +152,7 @@ public class SchedulerService {
 
                     query = formatQuery(q);
                     LOGGER.debug("Query formed :: \n" + query);
-                     List<Object[]> response = gDashboardConfigWebDAO.executeQuery(query);
+                    List<Object[]> response = gDashboardConfigWebDAO.executeQuery(query);
 
                     gDashboardConfigWebDAO.saveDashboardValue(request.getItemId(), q.getAggregate(), q.getColumnList(), response, value);
                 }
@@ -196,7 +194,7 @@ public class SchedulerService {
             column = dbField.split("[.]")[1];
 
             switch (q.getAggregateFunction()) {
-                case "sum" :
+                case "sum":
                     aggregate = " sum(" + column + ") ";
                     break;
                 case "avg":
@@ -210,19 +208,19 @@ public class SchedulerService {
             q.setAggregate(aggregate);
 
             query.append(aggregate)
-                 .append(" FROM ")
-                 .append(tableName)
-                 .append(" WHERE 1=1 ");
+                    .append(" FROM ")
+                    .append(tableName)
+                    .append(" WHERE 1=1 ");
 
-            for ( String crit : queryOptions.getCriteria() ) {
+            for (String crit : queryOptions.getCriteria()) {
                 crit = crit.replace(tableName, "");
                 crit = crit.replace(".", "");
                 query.append(crit)
-                     .append("\n");
+                        .append("\n");
             }
             //check for businessUnit
-             query.append(" and BUSINESS_UNIT = '").append(q.getExecuteBusinessUnit()).append("'")
-                     .append("\n");
+            query.append(" and BUSINESS_UNIT = '").append(q.getExecuteBusinessUnit()).append("'")
+                    .append("\n");
         }
         return query.toString();
     }
@@ -245,16 +243,16 @@ public class SchedulerService {
             column = dbField.split("[.]")[1];
 
             query.append(delim)
-                 .append("qb.")
-                 .append(column);
+                    .append("qb.")
+                    .append(column);
             delim = ", ";
         }
 
         query.append(" FROM ")
-             .append(tableName)
-             .append(" qb WHERE 1=1 ");
+                .append(tableName)
+                .append(" qb WHERE 1=1 ");
 
-        for ( String crit : queryOptions.getCriteria() ) {
+        for (String crit : queryOptions.getCriteria()) {
             query.append(crit.replace(tableName, "qb"));
             query.append("\n");
         }
@@ -264,7 +262,7 @@ public class SchedulerService {
         return query.toString();
     }
 
-    public long calculateDelay(GDashboardConfigWeb request) {
+    private long calculateDelay(GDashboardConfigWeb request) {
         long delay = 0;
         if (!isNull(request.getScheduleType())) {
             switch (request.getScheduleType()) {

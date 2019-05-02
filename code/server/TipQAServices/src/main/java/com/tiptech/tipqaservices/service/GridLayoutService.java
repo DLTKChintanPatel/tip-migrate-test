@@ -1,3 +1,4 @@
+// LINT_TAG 144C138B05D0C264F82190E9850397F94E9AC7F016CA93D017500C3A9C8BEA00
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqaservices.service;
 
@@ -14,7 +15,6 @@ import com.tiptech.tipqaservices.dto.GridConfigUpdateResponseDTO;
 import com.tiptech.tipqaservices.dto.GridLayoutDTO;
 import com.tiptech.tipqaservices.dto.SetGridLayoutResponseDTO;
 import java.util.ArrayList;
-import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.logging.Level;
@@ -36,7 +36,7 @@ public class GridLayoutService {
     
     public GridLayoutDTO getGridLayout(GetGridLayoutRequestDTO getGridLayoutRequestDTO) throws Exception{
         String loginId = getGridLayoutRequestDTO.getLoginId();
-        String moduleId = getGridLayoutRequestDTO.getModuleId();
+//        String moduleId = getGridLayoutRequestDTO.getModuleId();
         String screenName = getGridLayoutRequestDTO.getScreenName();
         String configName = getGridLayoutRequestDTO.getConfigName();
         GUserSettings gUserSettings = gridLayoutDAO.getGUserSettings(loginId, screenName, configName);
@@ -99,11 +99,11 @@ public class GridLayoutService {
         String configName = request.getConfigName();
         String ldata = request.getLdata();
         List<String> securityGroups = request.getSecurityGroups();
-        //If private grid then just update G_USER_SETTINGS
+        //If private grid then just updateRelation G_USER_SETTINGS
         boolean success = gridLayoutDAO.updateGUserSettings(loginId, screenName, configName, ldata, request.getIsPublic());
         GridConfigUpdateResponseDTO response = new GridConfigUpdateResponseDTO();
         
-        //If public grid then update G_USER_SETTINGS_TO_SECURITY
+        //If public grid then updateRelation G_USER_SETTINGS_TO_SECURITY
         if(success){
             GUserSettings gUserSettings = gridLayoutDAO.getGUserSettings(loginId, screenName, configName);
                         
@@ -122,7 +122,7 @@ public class GridLayoutService {
                     gridLayoutDAO.deleteGridConfigRel(gUserSettings.getGUserSettingsPk(), null);
                 }else{
                     //Delete relation if security group not found in request but exist in database
-                    HashMap<Long, String> gridConfigSecGroupsFromDb = gridLayoutDAO.getUserSettingsToSecGrpRelMap(gUserSettings.getGUserSettingsPk());
+                    Map<Long, String> gridConfigSecGroupsFromDb = gridLayoutDAO.getUserSettingsToSecGrpRelMap(gUserSettings.getGUserSettingsPk());
                     if(gridConfigSecGroupsFromDb.size() > 0){
                         for(Map.Entry<Long, String> entry : gridConfigSecGroupsFromDb.entrySet()) {
                             Long secGroupPkFromDb = entry.getKey();

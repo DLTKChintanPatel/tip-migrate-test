@@ -1,3 +1,4 @@
+// LINT_TAG AC7C041887F9D6F1BED33C793E4E72E323ABC95342DDE75D3CFF0681E5DC49F7
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -6,7 +7,6 @@
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.BaseVendorRate;
-import com.tiptech.tipqadatamodel.domain.SpQualitative;
 import com.tiptech.tipqadatamodel.domain.SpRatingResult;
 import com.tiptech.tipqadatamodel.domain.SpSupplierSearch;
 import com.tiptech.tipqadatamodel.domain.SprIdentification;
@@ -319,7 +319,7 @@ public class SupplierPerformanceDAO {
 
         StringBuilder sql = new StringBuilder(2048);
 
-        sql.append(String.format("update %s ", tableName));
+        sql.append(String.format("updateRelation %s ", tableName));
         sql.append("set ");
         sql.append("  QTY_ACC = :qtyAcc,");
         sql.append("  QTY_REJ = :qtyRej,");
@@ -419,7 +419,7 @@ public class SupplierPerformanceDAO {
             
         StringBuilder sql = new StringBuilder(2048);
 
-        sql.append("update SR_VENDOR_RATE_ACTIVITY ");
+        sql.append("updateRelation SR_VENDOR_RATE_ACTIVITY ");
         sql.append("set ");
         sql.append("  RI_ACTIVITY = :riActivity,");
         sql.append("  PO_ACTIVITY = :poActivity,");
@@ -467,7 +467,7 @@ public class SupplierPerformanceDAO {
             
         StringBuilder sql = new StringBuilder(2048);
 
-        sql.append("update SR_VENDOR_RATE_QM ");
+        sql.append("updateRelation SR_VENDOR_RATE_QM ");
         sql.append("set ");
         sql.append("  PO_QTY_RECEIVED = :poQtyReceived,");
         sql.append("  PO_QTY_ORDERED = :poQtyOrdered,");
@@ -613,6 +613,8 @@ public class SupplierPerformanceDAO {
             case COMMODITY:
                 cr.add(Restrictions.eq("commRef", commodity));
                 break;
+            default:
+                break;
         }
 
         long sYear = Long.valueOf(startYear); 
@@ -710,7 +712,7 @@ public class SupplierPerformanceDAO {
 //            
 //        StringBuilder sql = new StringBuilder(2048);
 //
-//        sql.append("update SR_VENDOR_RATE_QIC ");
+//        sql.append("updateRelation SR_VENDOR_RATE_QIC ");
 //        sql.append("set ");
 //        sql.append("  QIC_WEIGHT = :qicWeight,");
 //        sql.append("  QIC_RANK = :qicRank,");

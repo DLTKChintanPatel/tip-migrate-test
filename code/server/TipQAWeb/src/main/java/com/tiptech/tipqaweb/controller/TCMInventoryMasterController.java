@@ -1,0 +1,315 @@
+// LINT_TAG 936A11C83054DDEF9EB05C0A082171912114D6E9770237660928D00F7A9223F
+/*
+ * To change this license header, choose License Headers in Project Properties.
+ * To change this template file, choose Tools | Templates
+ * and open the template in the editor.
+ */
+package com.tiptech.tipqaweb.controller;
+
+import com.tiptech.tipqadatamodel.dto.BaseDTO;
+import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
+import com.tiptech.tipqadatamodel.dto.ImSetupResponseDTO;
+import com.tiptech.tipqadatamodel.dto.QueryRequestDTO;
+import com.tiptech.tipqadatamodel.dto.TCMInventoryDeleteOrReactivateRequestDTO;
+import com.tiptech.tipqadatamodel.dto.TCMInventoryGetMaxContainerDTO;
+import com.tiptech.tipqadatamodel.dto.TCMInventoryListResponseDTO;
+import com.tiptech.tipqadatamodel.dto.TCMInventoryPartDataDTO;
+import com.tiptech.tipqadatamodel.dto.TCMInventoryPartResponseDTO;
+import com.tiptech.tipqadatamodel.dto.TCMInventoryPoValidationDTO;
+import com.tiptech.tipqadatamodel.dto.TCMInventorySaveOrUpdateRequestDTO;
+import com.tiptech.tipqadatamodel.dto.TCMInventorySaveOrUpdateResponseDTO;
+import com.tiptech.tipqadatamodel.dto.TCMInventoryValidatePoResponseDTO;
+import com.tiptech.tipqadatamodel.dto.TcmRequalificationRequestDTO;
+import com.tiptech.tipqadatamodel.dto.ToolNumLookUpRequestDTO;
+import com.tiptech.tipqadatamodel.dto.ValidateResponseDTO;
+import com.tiptech.tipqadatamodel.util.EnumTypes;
+import com.tiptech.tipqaservices.dto.AddMaterialAllocationToGridRequestDTO;
+import com.tiptech.tipqaservices.dto.AddMaterialAllocationToGridResponseDTO;
+import com.tiptech.tipqaservices.dto.CureMaterialAllocationRecordRequestDTO;
+import com.tiptech.tipqaservices.dto.DeleteMaterialAllocationRequestDTO;
+import com.tiptech.tipqaservices.dto.GetMaterialAllocationListRequestDTO;
+import com.tiptech.tipqaservices.dto.GetMaterialAllocationListResponseDTO;
+import com.tiptech.tipqaservices.dto.SaveMaterialAllocationRequestDTO;
+import com.tiptech.tipqaservices.dto.ViewAllocationQueryResponseDTO;
+import com.tiptech.tipqaservices.dto.ViewTransactionQueryResponseDTO;
+import com.tiptech.tipqaservices.service.TCMInventoryMasterService;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestMethod;
+import org.springframework.web.bind.annotation.RestController;
+
+/**
+ *
+ * @author rafiul
+ */
+@RestController(value = "TCMInventoryMasterController")
+public class TCMInventoryMasterController {
+    
+    final static Logger logger = LogManager.getLogger(TCMInventoryMasterController.class);
+    
+    @Autowired
+    private TCMInventoryMasterService tcmInventoryMasterService;
+    
+    @RequestMapping(value = "tcm/queryTcmInventoryList", method = RequestMethod.PUT)
+    public TCMInventoryListResponseDTO queryTcmInventoryList(@RequestBody QueryRequestDTO req) {
+        TCMInventoryListResponseDTO response = null;
+        try {
+            if(req != null && req.validate()) {
+                response = tcmInventoryMasterService.queryTcmInventoryList(req);
+            }
+        } catch (Throwable e) {
+            response = new TCMInventoryListResponseDTO();
+            logger.error(e.getMessage(), e);
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "tcm/saveOrUpdateInventory", method = RequestMethod.PUT)
+    public TCMInventorySaveOrUpdateResponseDTO saveOrUpdateInventory(@RequestBody TCMInventorySaveOrUpdateRequestDTO req) {
+        TCMInventorySaveOrUpdateResponseDTO response = null;
+        try {
+            if(req != null && req.validate()) {
+                response = tcmInventoryMasterService.saveOrUpdateInventory(req);
+            }
+        } catch (Throwable e) {
+            response = new TCMInventorySaveOrUpdateResponseDTO();
+            logger.error(e.getMessage(), e);
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "tcm/getMaxContainerVal", method = RequestMethod.PUT)
+    public TCMInventoryGetMaxContainerDTO getMaxContainerVal() {
+        TCMInventoryGetMaxContainerDTO response = new TCMInventoryGetMaxContainerDTO();
+        try {
+            response.setMaxContainerValue(tcmInventoryMasterService.getMaxContainerVal());
+        } catch (Throwable e) {
+            response = new TCMInventoryGetMaxContainerDTO();
+            logger.error(e.getMessage(), e);
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "tcm/deleteOrReactivateInventory", method = RequestMethod.PUT)
+    public BaseDTO deleteOrReactivateInventory(@RequestBody TCMInventoryDeleteOrReactivateRequestDTO req) {
+        BaseDTO response = null;
+        try {
+            if (req != null && req.validate()) {
+                response = tcmInventoryMasterService.deleteOrReactivateInventory(req);
+            }
+        } catch (Exception e) {
+            response = new BaseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "tcm/validatePoData", method = RequestMethod.PUT)
+    public TCMInventoryValidatePoResponseDTO validatePoData(@RequestBody TCMInventoryPoValidationDTO req) {
+        TCMInventoryValidatePoResponseDTO response = new TCMInventoryValidatePoResponseDTO();
+        response.setValidData(false);
+        try {
+            response.setValidData(tcmInventoryMasterService.validatePoData(req));
+        } catch (Throwable e) {
+            response = new TCMInventoryValidatePoResponseDTO();
+            logger.error(e.getMessage(), e);
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "tcm/getAdditionalPartData", method = RequestMethod.PUT)
+    public TCMInventoryPartResponseDTO getAdditionalPartData(@RequestBody TCMInventoryPartDataDTO req) {
+        TCMInventoryPartResponseDTO response = new TCMInventoryPartResponseDTO();
+        try {
+            response = tcmInventoryMasterService.getAdditionalPartData(req);
+        } catch (Throwable e) {
+            response = new TCMInventoryPartResponseDTO();
+            logger.error(e.getMessage(), e);
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "im/addMaterialAllocationToGrid", method = RequestMethod.PUT)
+    public AddMaterialAllocationToGridResponseDTO addMaterialAllocationToGrid(@RequestBody AddMaterialAllocationToGridRequestDTO request) {
+        AddMaterialAllocationToGridResponseDTO response = null;
+        try {
+            if(request != null && request.validate()) {
+                response = tcmInventoryMasterService.addMaterialAllocationToGrid(request);
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new AddMaterialAllocationToGridResponseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        
+        return response;
+    }
+    
+    @RequestMapping(value = "im/getMaterialAllocationList", method = RequestMethod.PUT)
+    public GetMaterialAllocationListResponseDTO getMaterialAllocationList(@RequestBody GetMaterialAllocationListRequestDTO request) {
+        GetMaterialAllocationListResponseDTO response = null;
+        try {
+            if(request != null && request.validate()) {
+                response = tcmInventoryMasterService.getMaterialAllocationList(request);
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new GetMaterialAllocationListResponseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        
+        return response;
+    }
+    
+    @RequestMapping(value = "im/getMaterialAllocationListWithBlankDataSegment", method = RequestMethod.PUT)
+    public GetMaterialAllocationListResponseDTO getMaterialAllocationListWithBlankDataSegment(@RequestBody GetMaterialAllocationListRequestDTO request) {
+        GetMaterialAllocationListResponseDTO response = null;
+        try {
+            if(request != null && request.validate()) {
+                response = tcmInventoryMasterService.getMaterialAllocationListWithBlankDataSegment(request);
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new GetMaterialAllocationListResponseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        
+        return response;
+    }
+    
+    @RequestMapping(value = "im/sfeCureMaterialAllocationRecord", method = RequestMethod.PUT)
+    public BaseDTO sfeCureMaterialAllocationRecord(@RequestBody CureMaterialAllocationRecordRequestDTO request) {
+        BaseDTO response = null;
+        try {
+            if(request != null && request.validate()) {
+                response = tcmInventoryMasterService.sfeCureMaterialAllocationRecord(request);
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new BaseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        
+        return response;
+    }
+    
+    @RequestMapping(value = "im/saveMaterialAllocations", method = RequestMethod.PUT)
+    public BaseDTO saveMaterialAllocations(@RequestBody SaveMaterialAllocationRequestDTO request) {
+        BaseDTO response = new BaseDTO();
+        try {
+            if(request != null && request.validate()) {
+                tcmInventoryMasterService.saveMaterialAllocations(request);
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        
+        return response;
+    }
+    
+    @RequestMapping(value = "im/deleteMaterialAllocation", method = RequestMethod.PUT)
+    public BaseDTO deleteMaterialAllocation(@RequestBody DeleteMaterialAllocationRequestDTO request) {
+        BaseDTO response = new BaseDTO();
+        try {
+            if(request != null && request.validate()) {
+                tcmInventoryMasterService.deleteMaterialAllocation(request);
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        
+        return response;
+    }
+    
+    @RequestMapping(value = "tcm/requalification", method = RequestMethod.PUT)
+    public BaseDTO requalifyInventory(@RequestBody TcmRequalificationRequestDTO request) throws Throwable {
+        BaseDTO response = new BaseDTO();
+        try {
+            if(request != null && request.validate()) {
+                tcmInventoryMasterService.requalifyInventory(request);
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "tcm/getImSetup", method = RequestMethod.PUT)
+    public ImSetupResponseDTO getImSetup(@RequestBody BaseRequestDTO request) throws Throwable {
+        ImSetupResponseDTO response = new ImSetupResponseDTO();
+        try {
+            if(request != null && request.validate()) {
+                response.setImSetup(tcmInventoryMasterService.getImSetup(request));
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "tcm/validateToolNum", method = RequestMethod.PUT)
+    public ValidateResponseDTO toolNumLookUp(@RequestBody ToolNumLookUpRequestDTO request) throws Throwable {
+        ValidateResponseDTO response = new ValidateResponseDTO();
+        try {
+            if(request != null && request.validate()) {
+                response.setValid(tcmInventoryMasterService.validateToolNum(request));
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "tcm/getViewTransactionQueryList", method = RequestMethod.PUT)
+    public ViewTransactionQueryResponseDTO getViewTransactionQueryList(@RequestBody QueryRequestDTO request) throws Throwable {
+        ViewTransactionQueryResponseDTO response = new ViewTransactionQueryResponseDTO();
+        try {
+            if(request != null && request.validate()) {
+                response = tcmInventoryMasterService.getViewTransactionQueryList(request);
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "im/getViewAllocationQueryList", method = RequestMethod.PUT)
+    public ViewAllocationQueryResponseDTO getViewAllocationQueryList(@RequestBody QueryRequestDTO request) throws Throwable {
+        ViewAllocationQueryResponseDTO response = new ViewAllocationQueryResponseDTO();
+        try {
+            if(request != null && request.validate()) {
+                response = tcmInventoryMasterService.getViewAllocationQueryList(request);
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+}

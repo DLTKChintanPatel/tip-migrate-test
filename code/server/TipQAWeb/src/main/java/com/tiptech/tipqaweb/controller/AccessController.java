@@ -1,4 +1,4 @@
-// LINT_TAG 9675BBFAB14A3F605F33E4D0393BF2E668C8539680D5855C5DA105710226374A
+// LINT_TAG 5AA634CEE5ED1451BDA76DE65585458BCBF73C18E97C45D33B4AB05A1D198F71
 package com.tiptech.tipqaweb.controller;
 
 import com.tiptech.tipqadatamodel.dto.AcMenuItemListResponseDTO;
@@ -48,6 +48,7 @@ import com.tiptech.tipqaservices.dto.SaveSnPwAdminRequestDTO;
 import com.tiptech.tipqaservices.dto.SnPwAdminResponseDTO;
 import com.tiptech.tipqaservices.dto.SpcPwAdminResponseDTO;
 import com.tiptech.tipqaservices.dto.SfePwAdminResponseDTO;
+import com.tiptech.tipqaservices.dto.TcmPwAdminResponseDTO;
 import com.tiptech.tipqaservices.service.AccessControlService;
 import com.tiptech.tipqaservices.service.AccessService;
 import com.tiptech.tipqaservices.service.UserService;
@@ -189,7 +190,9 @@ public class AccessController {
                 case "SFE":
                     response = accessService.getShopFloorExecutionModuleData(request);
                     break;
-
+                case "TCM":
+                    response = accessService.getTemperatureControlledInventoryModuleData(request);
+                    break;
                 default:
                     break;
             }
@@ -407,6 +410,20 @@ public class AccessController {
         } catch(Exception e){
             logger.error(e.getMessage(), e);
             response = new SfePwAdminResponseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "/savetemperaturecontrolledinventorymoduledata", method = RequestMethod.PUT)
+    public BaseDTO saveOrUpdateTemperatureControlledInventoryModule(@RequestBody TcmPwAdminResponseDTO request){
+        BaseDTO response = null;
+        try {
+            response = accessService.saveOrUpdateTemperatureControlledInventoryModule(request);
+        } catch(Exception e){
+            logger.error(e.getMessage(), e);
+            response = new BaseDTO();
             response.setMessage(e.getMessage());
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }

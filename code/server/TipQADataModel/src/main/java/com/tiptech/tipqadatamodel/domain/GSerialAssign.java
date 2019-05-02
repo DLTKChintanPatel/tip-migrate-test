@@ -1,14 +1,12 @@
-// LINT_TAG 3029690EF3AB0F03D10DFFA6A53F5605416E7E4BE2DA0A1EF3914458AEA8D93D
+// LINT_TAG 7921C98924220C48DD36427F37DCF1437EB8273A3CBC0FB1F23009E83A652217
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
 
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
-import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
 import com.tiptech.tipqadatamodel.util.JsonDateDetailedDeserializer;
 import com.tiptech.tipqadatamodel.util.JsonDateDetailedSerializer;
-import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
 import java.util.Date;
 
 /**
@@ -48,6 +46,11 @@ public class GSerialAssign  extends DomainBase {
      protected String isCustSnAttachmentRevised;
      protected String isCustSnTextRevised;
      protected String project;
+     protected String fromHost;
+     protected String hostMrpType;
+     protected String hostOrganization;
+     protected Date hostLastImportDate;
+     
      //Non Db Fields
      protected String commentsText;
      protected String modelNumber;
@@ -69,7 +72,8 @@ public class GSerialAssign  extends DomainBase {
         this.isCustSnAttachmentRevised = isCustSnAttachmentRevised;
         this.isCustSnTextRevised = isCustSnTextRevised;
     }
-    public GSerialAssign(long GSerialAssignPk, String serialnum, String partNumber, String workOrder, String operator, Date opdatetime, String assignRevision, String lastOperation, String custSerialNumber, String salesOrderNum, String businessUnit, long revision, String whoModified, Date dateModified, String storedUid, String rawUid, String concatenatedUid, String labelPrinted, String contract, Long contractLine, String assetId, String customerNumber, Long assetNumber, String locateCode, long custSnMtsn, long custSnAttachmentGrp, String isCustSnAttachmentRevised, String isCustSnTextRevised, String project) {
+    
+    public GSerialAssign(long GSerialAssignPk, String serialnum, String partNumber, String workOrder, String operator, Date opdatetime, String assignRevision, String lastOperation, String custSerialNumber, String salesOrderNum, String businessUnit, long revision, String whoModified, Date dateModified, String storedUid, String rawUid, String concatenatedUid, String labelPrinted, String contract, Long contractLine, String assetId, String customerNumber, Long assetNumber, String locateCode, long custSnMtsn, long custSnAttachmentGrp, String isCustSnAttachmentRevised, String isCustSnTextRevised, String project, String fromHost, String hostMrpType, String hostOrganization, Date hostLastImportDate) {
        this.GSerialAssignPk = GSerialAssignPk;
        this.serialnum = serialnum;
        this.partNumber = partNumber;
@@ -99,6 +103,10 @@ public class GSerialAssign  extends DomainBase {
        this.isCustSnAttachmentRevised = isCustSnAttachmentRevised;
        this.isCustSnTextRevised = isCustSnTextRevised;
        this.project = project;
+       this.fromHost = fromHost;
+       this.hostMrpType = hostMrpType;
+       this.hostOrganization = hostOrganization;
+       this.hostLastImportDate = hostLastImportDate;
     }
    
     public long getGSerialAssignPk() {
@@ -329,8 +337,37 @@ public class GSerialAssign  extends DomainBase {
         this.itemType = itemType;
     }
 
+    public String getFromHost() {
+        return fromHost;
+    }
 
+    public void setFromHost(String fromHost) {
+        this.fromHost = fromHost;
+    }
 
+    public String getHostMrpType() {
+        return hostMrpType;
+    }
+
+    public void setHostMrpType(String hostMrpType) {
+        this.hostMrpType = hostMrpType;
+    }
+
+    public String getHostOrganization() {
+        return hostOrganization;
+    }
+
+    public void setHostOrganization(String hostOrganization) {
+        this.hostOrganization = hostOrganization;
+    }
+
+    public Date getHostLastImportDate() {
+        return hostLastImportDate;
+    }
+
+    public void setHostLastImportDate(Date hostLastImportDate) {
+        this.hostLastImportDate = hostLastImportDate;
+    }
 
 }
 

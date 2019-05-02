@@ -1,4 +1,4 @@
-// LINT_TAG C1AC11AEA5184EB4718FD73A92CDFDF503FA06A13629E875BC2CEC4406EEFA80
+// LINT_TAG C92CB8A59D4370A59943CBB2AD3BB54329E330EAA79B74FF9F0873E52A913456
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -40,7 +40,7 @@ public class KeywordDAO extends BaseDAO{
 //            if(isNew) {
 //                session.persist(gKeyword);
 //            } else {
-//                session.update(gKeyword);
+//                session.updateRelation(gKeyword);
 //            }
 //            tx.commit();
 //        } catch (Throwable e) {

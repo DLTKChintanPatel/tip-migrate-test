@@ -1,15 +1,12 @@
+// LINT_TAG CEC64B7828436F7FE45AA0CD4DFD22819DE47B1BA1D94E49B05FC1D502CC5583
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GUserSettings;
-import com.tiptech.tipqadatamodel.dto.MRUResponseDTO;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import java.sql.Clob;
-import java.sql.SQLException;
-import java.util.ArrayList;
 import java.util.List;
 import org.hibernate.Criteria;
 import org.hibernate.SQLQuery;
-import org.hibernate.ScrollMode;
 import org.hibernate.Session;
 import org.hibernate.criterion.Restrictions;
 
@@ -55,7 +52,7 @@ public class GUserSettingsDAO extends BaseDAO{
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(GUserSettings.class);
         //No need to query by login id for Global settings
-        if(!settingType.equals("7")){
+        if(!"7".equals(settingType)){
             cr.add(Restrictions.eq("loginid", loginId));
         }
         cr.add(Restrictions.eq("module", MODULE));
@@ -81,10 +78,10 @@ public class GUserSettingsDAO extends BaseDAO{
             session.save(gUserSettings);
             return true;
         } else {
-            // rjw: not sure why, but during update the version is being updated from 3 to 4, 
-            // so used executeUpdate instead to just update the 1 field
+            // rjw: not sure why, but during updateRelation the version is being updated from 3 to 4,
+            // so used executeUpdate instead to just updateRelation the 1 field
             //   gUserSettings.setLData(lData);
-            //   session.update(gUserSettings);
+            //   session.updateRelation(gUserSettings);
 
             StringBuilder sql = new StringBuilder(2048);
             sql.append("UPDATE G_USER_SETTINGS ");
@@ -92,7 +89,7 @@ public class GUserSettingsDAO extends BaseDAO{
             sql.append("WHERE G_USER_SETTINGS_PK = :gUserSettingsPK ");
             SQLQuery query = session.createSQLQuery(sql.toString());
             query.setParameter("gUserSettingsPK", gUserSettings.getGUserSettingsPk());
-            // rjw: doing update via execute, needed to treat as string or 
+            // rjw: doing updateRelation via execute, needed to treat as string or
             //  the L_DATA was getting corrupted.
             query.setParameter("ldata", ldata);
             int result = query.executeUpdate();
@@ -172,10 +169,10 @@ public class GUserSettingsDAO extends BaseDAO{
                 session.save(gUserSettings);
                 return true;
             } else {
-                // rjw: not sure why, but during update the version is being updated from 3 to 4, 
-                // so used executeUpdate instead to just update the 1 field
+                // rjw: not sure why, but during updateRelation the version is being updated from 3 to 4,
+                // so used executeUpdate instead to just updateRelation the 1 field
                 //   gUserSettings.setLData(lData);
-                //   session.update(gUserSettings);
+                //   session.updateRelation(gUserSettings);
         
                 StringBuilder sql = new StringBuilder(2048);
                 sql.append("UPDATE G_USER_SETTINGS ");
@@ -183,7 +180,7 @@ public class GUserSettingsDAO extends BaseDAO{
                 sql.append("WHERE G_USER_SETTINGS_PK = :gUserSettingsPK ");
                 SQLQuery query = session.createSQLQuery(sql.toString());
                 query.setParameter("gUserSettingsPK", gUserSettings.getGUserSettingsPk());
-                // rjw: doing update via execute, needed to treat as string or 
+                // rjw: doing updateRelation via execute, needed to treat as string or
                 //  the L_DATA was getting corrupted.
                 query.setParameter("ldata", ldata);
                 int result = query.executeUpdate();

@@ -1,4 +1,4 @@
-// LINT_TAG 3A7525486ACEEB8FFBE4227173E8D4C5F32513BA8FD54BB3FC57195AB87F8F6
+// LINT_TAG 1662BC52172D22630D12EA39047419BA5AAFCD46F7FC9753B6C1F33E6FA6AE3E
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -96,7 +96,7 @@ public class SupplierCategoryController {
     }
 
     /**
-     * This will be used to create as well as update Supplier Category.
+     * This will be used to create as well as updateRelation Supplier Category.
      *
      */
     @RequestMapping(value = "/configuration/suppliercategory/update", method = RequestMethod.PUT)

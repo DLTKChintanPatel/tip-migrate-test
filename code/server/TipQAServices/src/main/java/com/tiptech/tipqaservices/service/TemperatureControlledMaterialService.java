@@ -1,0 +1,451 @@
+// LINT_TAG EC9FCB6589E41051DBD9D2302AA6BD1C1A51899D06DE92B3888383A81B76C126
+package com.tiptech.tipqaservices.service;
+
+import com.tiptech.tipqadatamodel.dao.SecurityDAO;
+import com.tiptech.tipqadatamodel.dao.TCMInventoryStatusDAO;
+import com.tiptech.tipqadatamodel.dao.TcmInventoryDAO;
+import com.tiptech.tipqadatamodel.dao.TemperatureControlledMaterialDAO;
+import com.tiptech.tipqadatamodel.dao.WorkOrderDAO;
+import com.tiptech.tipqadatamodel.domain.GWorkOrders;
+import com.tiptech.tipqadatamodel.domain.ImSetup;
+import com.tiptech.tipqadatamodel.domain.TCMInventoryStatus;
+import com.tiptech.tipqadatamodel.domain.TcmInventory;
+import com.tiptech.tipqadatamodel.domain.TcmInventoryHist;
+import com.tiptech.tipqadatamodel.domain.TcmPwadmin;
+import com.tiptech.tipqadatamodel.domain.TcmTransaction;
+import com.tiptech.tipqadatamodel.domain.ZNextId;
+import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
+import com.tiptech.tipqadatamodel.dto.IMInventoryTransactionRecordDTO;
+import com.tiptech.tipqadatamodel.dto.InvAndInStatusResponseDTO;
+import com.tiptech.tipqadatamodel.dto.TCMInventoryListResponseDTO;
+import com.tiptech.tipqadatamodel.dto.TCMInventoryRecordDTO;
+import com.tiptech.tipqadatamodel.dto.TcmBondingMaterialLabelDTO;
+import com.tiptech.tipqadatamodel.util.DateUtils;
+import com.tiptech.tipqadatamodel.util.StringHelper;
+import com.tiptech.tipqaservices.dto.GetInventoryRecordForTransactionOutRequestDTO;
+import com.tiptech.tipqaservices.dto.GetInventoryRecordForTransactionOutResponseDTO;
+import com.tiptech.tipqaservices.dto.ImSetupListResponseDTO;
+import com.tiptech.tipqaservices.dto.SaveImSetupRequestDTO;
+import com.tiptech.tipqaservices.dto.SplitInventoryItemTransactionInRequestDTO;
+import com.tiptech.tipqaservices.dto.TcmBondingMaterialLabelInformationRequestDTO;
+import com.tiptech.tipqaservices.dto.TcmInventoryStatusByStatusTypeRequestDTO;
+import com.tiptech.tipqaservices.dto.TcmInventoryStatusByStatusTypeResponseDTO;
+import com.tiptech.tipqaservices.dto.TcmTransactionSnListResponseDTO;
+import java.io.IOException;
+import java.security.InvalidParameterException;
+import java.sql.SQLException;
+import java.util.ArrayList;
+import java.util.Calendar;
+import java.util.List;
+import java.util.concurrent.TimeUnit;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
+import org.springframework.beans.BeanUtils;
+import org.springframework.context.annotation.Scope;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
+
+@Service(value = "TemperatureControlledMaterialService")
+@Scope("singleton")
+public class TemperatureControlledMaterialService {
+
+    final static Logger logger = LogManager.getLogger(TemperatureControlledMaterialService.class);
+
+    @Autowired
+    BusinessUnitService businessUnitService;
+
+    @Autowired
+    private DateUtils dateUtils;
+
+    @Autowired
+    private MemoService memoService;
+
+    @Autowired
+    private UserInfo userInfo;
+    
+    @Autowired
+    private SecurityDAO securityDAO;
+    
+    @Autowired
+    private TcmInventoryDAO tcmInventoryDAO;
+
+    @Autowired
+    private TemperatureControlledMaterialDAO temperatureControlledMaterialDAO;
+
+    @Autowired
+    private TCMInventoryStatusDAO tcmInventoryStatusDAO;
+
+    @Autowired
+    private WorkOrderDAO workOrderDAO;
+
+    public ImSetupListResponseDTO getImSetupRevisionList(BaseRequestDTO req) {
+        ImSetupListResponseDTO response = new ImSetupListResponseDTO();
+        List<String> buList = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
+        response.setImSetupList(temperatureControlledMaterialDAO.getImSetupRevisionList(buList));
+        return response;
+    }
+
+    public SaveImSetupRequestDTO saveImSetup(SaveImSetupRequestDTO req) throws SQLException, InvalidParameterException, IOException {
+        SaveImSetupRequestDTO response = new SaveImSetupRequestDTO();
+        List<String> buList = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
+        ImSetup imSetup = req.getImSetup();
+        imSetup.setRevision(temperatureControlledMaterialDAO.getMaxImSetupRevision(req.getBusinessUnit()) + 1);
+        imSetup.setImSetupPk(0L);
+        imSetup.setBusinessUnit(req.getBusinessUnit());
+        imSetup.setRevisedBy(userInfo.getLoginId());
+        imSetup.setRevisionDate(dateUtils.getCurrentDBDate());
+        if(!StringHelper.isNullorEmpty(req.getCommentText())) {
+            imSetup.setCommentsMtsn(memoService.saveMemoHtml("TCM", req.getBusinessUnit(), req.getCommentText(), null));
+        }
+        temperatureControlledMaterialDAO.saveObject(imSetup);
+        response.setImSetup(temperatureControlledMaterialDAO.getImSetupByRevision(imSetup.getRevision(), buList));
+        return response;
+    }
+    
+    // TODO: WIP; work order integration remain
+    public GetInventoryRecordForTransactionOutResponseDTO getInventoryRecordForTransactionOut(GetInventoryRecordForTransactionOutRequestDTO req) throws Exception {
+        List<String> buList = new ArrayList<>();
+        buList.add(req.getBusinessUnit());
+        List<String> withParentBuList = businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit());
+        List<IMInventoryTransactionRecordDTO> inventoryRecordList = new ArrayList<>();
+        GetInventoryRecordForTransactionOutResponseDTO response = new GetInventoryRecordForTransactionOutResponseDTO();
+        boolean success = true;
+        TcmPwadmin pwadmin = securityDAO.getPwadmin(userInfo.getSecurityGroups(), req.getBusinessUnit(), TcmPwadmin.class);
+        GWorkOrders workOrder = null;
+        if("WorkOrder".equals(req.getTransactionType())) {
+            workOrder = workOrderDAO.getGWorkOrder(req.getWorkOrder(), withParentBuList);
+            if(workOrder!= null) {
+                inventoryRecordList = temperatureControlledMaterialDAO.getInventoryRecordForTransactionOutWorkOrder(req.getWorkOrder(), 
+                        buList, withParentBuList, pwadmin, "IN");
+            }
+        } else {
+            inventoryRecordList = temperatureControlledMaterialDAO.getInventoryRecordForTransactionOut(
+                    req.getInventoryItemNumber(), buList, withParentBuList);
+        }
+        if (inventoryRecordList.isEmpty()) {
+            success = false;
+            if("WorkOrder".equals(req.getTransactionType())) {
+                response.setMessage("PLEASE_ENTER_A_VALID_WORK_ORDER_NUMBER");
+            } else {
+                response.setMessage("PLEASE_ENTER_A_VALID_INVENTORY_ITEM_NUMBER");
+            }
+        } else {
+            for (IMInventoryTransactionRecordDTO record : inventoryRecordList) { // only one record
+                TCMInventoryStatus invStatus = temperatureControlledMaterialDAO.getInventoryStatus(record.getInventoryStatus(), withParentBuList);
+                if ("T".equals(invStatus.getPreventCheckOut())) {
+                    success = false;
+                    response.setMessage("THE_INVENTORY_ITEMS_INVENTORY_STATUS_1_IS_SET_TO_PREVENT_CHECKOUT");
+                    response.setErrorValue(invStatus.getTitle());
+                    break;
+                }
+                if ("T".equals(invStatus.getPreReleaseState()) && StringHelper.isNullorEmpty(record.getPreReleaseNumber())) {
+                    success = false;
+                    response.setMessage("THE_INVENTORY_ITEMS_INVENTORY_STATUS_1_IS_SET_TO_A_PRERELEASE_STATE_AND_NO_PRERELEASE_NUMBER_IS_RECORDED");
+                    response.setErrorValue(invStatus.getTitle());
+                    break;
+                }
+                if ("T".equals(invStatus.getPreReleaseState()) && "F".equals(pwadmin.getAllowPreReleaseCheckOut())) {
+                    success = false;
+                    response.setMessage("THE_INVENTORY_ITEMS_INVENTORY_STATUS_1_IS_SET_TO_A_PRERELEASE_STATE_AND_YOU_DO_NOT_HAVE_PERMISSION_TO_CHECK_OUT_PRERELEASE_MATERIAL");
+                    response.setErrorValue(invStatus.getTitle());
+                    break;
+                }
+                if ("T".equals(invStatus.getInActive()) || "F".equals(invStatus.getActive()) || !"IN".equals(invStatus.getStatus())) {
+                    success = false;
+                    response.setMessage("THE_INVENTORY_ITEMS_INVENTORY_STATUS_1_IS_SET_TO_INACTIVE_AND_CANNOT_BE_CHECKEDOUT");
+                    response.setErrorValue(invStatus.getTitle());
+                    break;
+                }
+                Calendar compareDate = Calendar.getInstance();
+                compareDate.setTime(dateUtils.getCurrentDBDate());
+                compareDate.add(Calendar.DATE, record.getShelfLifeWarningDays() == null ? 0 : record.getShelfLifeWarningDays().intValue());
+                if (record.getShelfLifeExpirationDate().compareTo(compareDate.getTime()) == -1) {
+                    response.setTakeConfirmation(true);
+                    response.setMessage("THE_INVENTORY_ITEM_NUMBER_SHELF_LIFE_EXPIRATION_DATE_HAS_EXPIRED_OR_IS_NEAR_EXPIRATION");
+                }
+            }
+        }
+        if (success == true) {
+            response.setInventoryList(inventoryRecordList);
+        }
+        return response;
+    }
+    
+    public TcmTransactionSnListResponseDTO saveTcmTransactionOutRecord(GetInventoryRecordForTransactionOutResponseDTO req) throws SQLException {
+        List<String> buList = new ArrayList<>();
+        buList.add(req.getBusinessUnit());
+        List<IMInventoryTransactionRecordDTO> records = req.getInventoryList();
+        List<String> completedInventoryRecords = new ArrayList<>();
+        List<Long> transactionSnList = new ArrayList<>();
+        for(IMInventoryTransactionRecordDTO record : records) {
+            if(completedInventoryRecords.contains(record.getInventoryItemNumber()) == false) {
+                TCMInventoryStatus invStatus = temperatureControlledMaterialDAO.getInventoryStatus(req.getInventoryStatus(), buList);
+                TcmInventory inventoryRecord = tcmInventoryDAO.getTCMInventoryRecord(buList, record.getInventoryItemNumber(), "A");
+                TcmTransaction transactionRecord = new TcmTransaction();
+                inventoryRecord.setInventoryStatus(req.getInventoryStatus());
+                inventoryRecord.setRevisedBy(userInfo.getLoginId());
+                inventoryRecord.setDateRevised(dateUtils.getCurrentDBDate());
+                inventoryRecord.setRevision(inventoryRecord.getRevision() + 1);
+                BeanUtils.copyProperties(inventoryRecord, transactionRecord, "transactionSn");
+                Calendar roomTemperatureExpirationDate = Calendar.getInstance();
+                roomTemperatureExpirationDate.setTime(dateUtils.getCurrentDBDate());
+                roomTemperatureExpirationDate.add(Calendar.MINUTE, inventoryRecord.getRemainingRoomMinutes().intValue());
+                transactionRecord.setRoomTemperatureExpirationDate(roomTemperatureExpirationDate.getTime());
+                transactionRecord.setStatusType(invStatus.getStatus());
+                transactionRecord.setTcmTransactionPk(0L);
+                transactionRecord.setAllocationStatus(req.getAllocationStatus()); // Default null for inventory
+                transactionRecord.setOutDate(dateUtils.getCurrentDBDate());
+                transactionRecord.setLocationCode(req.getLocationCode());
+                transactionRecord.setRStatus("A");
+
+                ZNextId zNextIdTransactionSn = temperatureControlledMaterialDAO.getNext("TCM_TRANSACTION", req.getBusinessUnit(), "TRANSACTION_SN");
+                transactionRecord.setTransactionSn(zNextIdTransactionSn.getNextId());
+                inventoryRecord.setTransactionSn(zNextIdTransactionSn.getNextId());
+                transactionSnList.add(zNextIdTransactionSn.getNextId());
+
+                TcmInventoryHist inventoryHist = new TcmInventoryHist();
+                BeanUtils.copyProperties(inventoryRecord, inventoryHist);
+                List<Object> saveObjectList = new ArrayList<>();
+                saveObjectList.add(inventoryRecord);
+                saveObjectList.add(inventoryHist);
+                saveObjectList.add(transactionRecord);
+                temperatureControlledMaterialDAO.saveOrUpdateObjects(saveObjectList);
+                completedInventoryRecords.add(inventoryRecord.getInventoryItemNumber());
+            }
+        }
+        return new TcmTransactionSnListResponseDTO(transactionSnList);
+    }
+    
+    public TcmInventoryStatusByStatusTypeResponseDTO getInventoryStatusByStatusType(TcmInventoryStatusByStatusTypeRequestDTO request) {
+        List<String> withParentBuList = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
+        TcmInventoryStatusByStatusTypeResponseDTO response = new TcmInventoryStatusByStatusTypeResponseDTO();
+        response.setInventoryStatusList(tcmInventoryStatusDAO.getInventoryStatusByStatusType(request.getStatusType(), withParentBuList));
+        return response;
+    }
+    
+    // TODO: WIP; work order integration remain
+    public GetInventoryRecordForTransactionOutResponseDTO getInventoryRecordForTransactionIn(GetInventoryRecordForTransactionOutRequestDTO req) throws Exception {
+        List<String> buList = new ArrayList<>();
+        buList.add(req.getBusinessUnit());
+        List<String> withParentBuList = businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit());
+        List<IMInventoryTransactionRecordDTO> inventoryRecordList = new ArrayList<>();
+        GetInventoryRecordForTransactionOutResponseDTO response = new GetInventoryRecordForTransactionOutResponseDTO();
+        boolean success = true;
+        TcmPwadmin pwadmin = securityDAO.getPwadmin(userInfo.getSecurityGroups(), req.getBusinessUnit(), TcmPwadmin.class);
+        GWorkOrders workOrder = null;
+        if("WorkOrder".equals(req.getTransactionType())) {
+            workOrder = workOrderDAO.getGWorkOrder(req.getWorkOrder(), withParentBuList);
+            if(workOrder!= null) {
+                inventoryRecordList = temperatureControlledMaterialDAO.getInventoryRecordForTransactionOutWorkOrder(req.getWorkOrder(), 
+                        buList, withParentBuList, pwadmin, "OUT");
+            }
+        } else {
+            inventoryRecordList = temperatureControlledMaterialDAO.getInventoryRecordForTransactionOut(
+                    req.getInventoryItemNumber(), buList, withParentBuList);
+        }
+        if (inventoryRecordList.isEmpty()) {
+            success = false;
+            if("WorkOrder".equals(req.getTransactionType())) {
+                response.setMessage("PLEASE_ENTER_A_VALID_WORK_ORDER_NUMBER");
+            } else {
+                response.setMessage("PLEASE_ENTER_A_VALID_INVENTORY_ITEM_NUMBER");
+            }
+        } else {
+            for (IMInventoryTransactionRecordDTO record : inventoryRecordList) { // only one record
+                TCMInventoryStatus invStatus = temperatureControlledMaterialDAO.getInventoryStatus(record.getInventoryStatus(), withParentBuList);
+                if ("T".equals(invStatus.getPreventCheckIn())) {
+                    success = false;
+                    response.setMessage("THE_INVENTORY_ITEMS_INVENTORY_STATUS_1_IS_SET_TO_PREVENT_CHECKIN");
+                    response.setErrorValue(invStatus.getTitle());
+                    break;
+                }
+                if ("T".equals(invStatus.getPreReleaseState()) && StringHelper.isNullorEmpty(record.getPreReleaseNumber())) {
+                    success = false;
+                    response.setMessage("THE_INVENTORY_ITEMS_INVENTORY_STATUS_1_IS_SET_TO_A_PRERELEASE_STATE_AND_NO_PRERELEASE_NUMBER_IS_RECORDED");
+                    response.setErrorValue(invStatus.getTitle());
+                    break;
+                }
+                if ("T".equals(invStatus.getPreReleaseState()) && "F".equals(pwadmin.getAllowPreReleaseCheckOut())) {
+                    success = false;
+                    response.setMessage("THE_INVENTORY_ITEMS_INVENTORY_STATUS_1_IS_SET_TO_A_PRERELEASE_STATE_AND_YOU_DO_NOT_HAVE_PERMISSION_TO_CHECK_OUT_PRERELEASE_MATERIAL");
+                    response.setErrorValue(invStatus.getTitle());
+                    break;
+                }
+                if ("T".equals(invStatus.getInActive()) || "F".equals(invStatus.getActive()) || !"OUT".equals(invStatus.getStatus())) {
+                    success = false;
+                    response.setMessage("THE_INVENTORY_ITEMS_INVENTORY_STATUS_1_IS_SET_TO_INACTIVE_AND_CANNOT_BE_CHECKEDOUT");
+                    response.setErrorValue(invStatus.getTitle());
+                    break;
+                }
+                Calendar compareDate = Calendar.getInstance();
+                compareDate.setTime(dateUtils.getCurrentDBDate());
+                compareDate.add(Calendar.DATE, record.getShelfLifeWarningDays() == null ? 0 : record.getShelfLifeWarningDays().intValue());
+                if (record.getShelfLifeExpirationDate().compareTo(compareDate.getTime()) == -1) {
+                    response.setTakeConfirmation(true);
+                    response.setMessage("THE_INVENTORY_ITEM_NUMBER_SHELF_LIFE_EXPIRATION_DATE_HAS_EXPIRED_OR_IS_NEAR_EXPIRATION");
+                }
+            }
+        }
+        if (success == true) {
+            response.setInventoryList(inventoryRecordList);
+        }
+        return response;
+    }
+    
+    public TcmTransactionSnListResponseDTO saveTcmTransactionInRecord(GetInventoryRecordForTransactionOutResponseDTO req) throws SQLException {
+        List<String> buList = new ArrayList<>();
+        buList.add(req.getBusinessUnit());
+        List<IMInventoryTransactionRecordDTO> records = req.getInventoryList();
+        List<String> completedInventoryRecords = new ArrayList<>();
+        List<Long> transactionSnList = new ArrayList<>();
+        for(IMInventoryTransactionRecordDTO record : records) {
+            if(completedInventoryRecords.contains(record.getInventoryItemNumber()) == false) {
+                
+                TCMInventoryStatus invStatus = temperatureControlledMaterialDAO.getInventoryStatus(req.getInventoryStatus(), buList);
+                
+                TcmInventory inventoryRecord = tcmInventoryDAO.getTCMInventoryRecord(buList, record.getInventoryItemNumber(), "A");
+                
+                inventoryRecord.setInventoryStatus(req.getInventoryStatus());
+                inventoryRecord.setRevisedBy(userInfo.getLoginId());
+                inventoryRecord.setDateRevised(dateUtils.getCurrentDBDate());
+                inventoryRecord.setRevision(inventoryRecord.getRevision() + 1);
+
+                TcmTransaction transactionOutRecord = temperatureControlledMaterialDAO.getTcmTransactionRecordByTransactionSn(inventoryRecord.getTransactionSn(), buList);
+                if(transactionOutRecord == null) {
+                    continue;
+                }
+                transactionOutRecord.setRStatus("I");
+                transactionOutRecord.setRoomTemperatureExpirationDate(null);
+
+                TcmTransaction transactionRecord = new TcmTransaction();
+                BeanUtils.copyProperties(inventoryRecord, transactionRecord, "transactionSn");
+                transactionRecord.setRoomTemperatureExpirationDate(null);
+                transactionRecord.setStatusType(invStatus.getStatus());
+                transactionRecord.setTcmTransactionPk(0L);
+                transactionRecord.setAllocationStatus(req.getAllocationStatus()); // Default null for inventory
+                transactionRecord.setInDate(dateUtils.getCurrentDBDate());
+                transactionRecord.setOutDate(transactionOutRecord.getOutDate());
+                transactionRecord.setToolNum(req.getToolNum());
+                transactionRecord.setRStatus("I");
+
+                ZNextId zNextIdTransactionSn = temperatureControlledMaterialDAO.getNext("TCM_TRANSACTION", req.getBusinessUnit(), "TRANSACTION_SN");
+                transactionRecord.setTransactionSn(zNextIdTransactionSn.getNextId());
+                inventoryRecord.setTransactionSn(zNextIdTransactionSn.getNextId());
+                transactionSnList.add(zNextIdTransactionSn.getNextId());
+                
+                Long outTime = TimeUnit.MILLISECONDS.toMinutes(transactionRecord.getInDate().getTime() - transactionOutRecord.getOutDate().getTime());
+                Long remainingRoomMinutes = inventoryRecord.getRemainingRoomMinutes() == null ? 0: inventoryRecord.getRemainingRoomMinutes();
+                remainingRoomMinutes = remainingRoomMinutes - outTime;
+                inventoryRecord.setRemainingRoomMinutes(remainingRoomMinutes);
+                transactionRecord.setRemainingRoomMinutes(remainingRoomMinutes);
+                TcmInventoryHist inventoryHist = new TcmInventoryHist();
+                BeanUtils.copyProperties(inventoryRecord, inventoryHist);
+
+                List<Object> saveObjectList = new ArrayList<>();
+                saveObjectList.add(inventoryRecord);
+                saveObjectList.add(inventoryHist);
+                saveObjectList.add(transactionRecord);
+                saveObjectList.add(transactionOutRecord);
+                temperatureControlledMaterialDAO.saveOrUpdateObjects(saveObjectList);
+                completedInventoryRecords.add(inventoryRecord.getInventoryItemNumber());
+            }
+        }
+        return new TcmTransactionSnListResponseDTO(transactionSnList);
+    }
+    
+    private String getContainerAppendAlphaFromNumber(long num) {
+        String result = "";
+        while(num>0) {
+            long rem = num % 26;
+            num/=26;
+            rem--;
+            if(rem<0) {
+                rem+=26;
+            }
+            result = ("" + (char)('A'+ rem)) + result;
+            if(rem == 25) {
+                num--;
+            }
+        } 
+        return result;
+    }
+    
+    public GetInventoryRecordForTransactionOutResponseDTO splitInventoryItemTransactionIn(SplitInventoryItemTransactionInRequestDTO req) throws SQLException {
+        GetInventoryRecordForTransactionOutResponseDTO response = new GetInventoryRecordForTransactionOutResponseDTO();
+        List<String> buList = new ArrayList<>();
+        buList.add(req.getBusinessUnit());
+        List<Object> saveObjectList = new ArrayList<>();
+        List<String> inventoryItemNumberList = new ArrayList<>();
+        List<String> withParentBuList = businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit());
+        TcmInventory inventoryRecord = tcmInventoryDAO.getTCMInventoryRecord(buList, req.getInventoryItemNumber(), "A");
+        if(req.getSplitNumber() > 1) {
+            for(long i=2;i<=req.getSplitNumber();i++) {
+                TcmInventory newInventoryRecord = new TcmInventory();
+                BeanUtils.copyProperties(inventoryRecord, newInventoryRecord);
+                newInventoryRecord.setTcmInventoryPk(0L);
+                newInventoryRecord.setDateRevised(dateUtils.getCurrentDBDate());
+                newInventoryRecord.setRevisedBy(userInfo.getLoginId());
+                newInventoryRecord.setContainer(newInventoryRecord.getContainer() + getContainerAppendAlphaFromNumber(i));
+                newInventoryRecord.setInventoryItemNumber(newInventoryRecord.getLotCode()+"/"+ newInventoryRecord.getContainer());
+                inventoryItemNumberList.add(newInventoryRecord.getInventoryItemNumber());
+                saveObjectList.add(newInventoryRecord);
+                
+                TcmInventoryHist inventoryHist = new TcmInventoryHist();
+                BeanUtils.copyProperties(newInventoryRecord, inventoryHist);
+                saveObjectList.add(inventoryHist);
+            }
+            inventoryRecord.setContainer(inventoryRecord.getContainer()+"A");
+            inventoryRecord.setDateRevised(dateUtils.getCurrentDBDate());
+            inventoryRecord.setRevisedBy(userInfo.getLoginId());
+            saveObjectList.add(inventoryRecord);
+            inventoryItemNumberList.add(inventoryRecord.getInventoryItemNumber());
+            
+            TcmInventoryHist inventoryHist = new TcmInventoryHist();
+            BeanUtils.copyProperties(inventoryRecord, inventoryHist);
+            saveObjectList.add(inventoryHist);
+            temperatureControlledMaterialDAO.saveOrUpdateObjects(saveObjectList);
+            List<IMInventoryTransactionRecordDTO> inventoryRecordList = new ArrayList<>();
+            inventoryItemNumberList.forEach(inventoryItemNumber -> {
+                inventoryRecordList.add(
+                    temperatureControlledMaterialDAO.getInventoryRecordForTransactionOut(
+                        inventoryItemNumber, buList, withParentBuList).get(0)
+                );
+            });
+            response.setInventoryList(inventoryRecordList);
+        }
+        return response;
+    }
+
+   public TCMInventoryListResponseDTO getInventoryItemNumberRecords(GetInventoryRecordForTransactionOutRequestDTO req) throws Exception {
+        List<String> buList = new ArrayList<>();
+        buList.add(req.getBusinessUnit());
+        List<String> withParentBuList = businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit());
+        List<TCMInventoryRecordDTO> inventoryRecordList = new ArrayList<>();
+        TCMInventoryListResponseDTO response = new TCMInventoryListResponseDTO();
+        boolean success = true;
+        
+        inventoryRecordList = temperatureControlledMaterialDAO.getInventoryItemNumberRecords(
+                req.getInventoryItemNumber(), buList, withParentBuList);
+
+        if (inventoryRecordList.isEmpty()) {
+            success = false;
+            response.setMessage("PLEASE_ENTER_A_VALID_INVENTORY_ITEM_NUMBER");
+        }
+        if (success == true) {
+            response.setInventoryRecords(inventoryRecordList);
+        }
+        return response;
+    }
+
+    public InvAndInStatusResponseDTO getInvAndInInventoryStatuses(BaseRequestDTO request) {
+        List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
+        return temperatureControlledMaterialDAO.getInvAndInInventoryStatuses(businessUnitList);
+    }
+    
+    public TcmBondingMaterialLabelDTO getBondingMaterialInformation(TcmBondingMaterialLabelInformationRequestDTO req) throws SQLException {
+        List<String> buList = new ArrayList<>();
+        buList.add(req.getBusinessUnit());
+        List<String> withParentBuList = businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit());
+        return temperatureControlledMaterialDAO.getBondingMaterialInformation(req.getTransactionSn(), buList, withParentBuList);
+    }
+}

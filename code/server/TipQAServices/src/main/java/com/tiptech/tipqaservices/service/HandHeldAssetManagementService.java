@@ -1,4 +1,4 @@
-// LINT_TAG 3A1DF730F2AFC08181DF1FF4D2D8C65E23548EBCE5AC1D4B7AE67B6D5C4649C8
+// LINT_TAG 4FF58DED11424A7BD89C871CF2FC43FBEE9FFE3B80559E9FB9B1DC5BD21617D8
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -296,7 +296,7 @@ public class HandHeldAssetManagementService {
         HandHeldToolUsageUpdateWOResponseDTO toolUsageUpdateWO = new HandHeldToolUsageUpdateWOResponseDTO();
         List<RecordToolUsageRequestDTO> toolUsageInfoReqObj = new ArrayList<>();
         AssetUsageSaveRequestListDTO assetUsageSaveRequestList = new AssetUsageSaveRequestListDTO();
-        logger.debug("Request received to update Usage WO is : "+req);
+        logger.debug("Request received to updateRelation Usage WO is : "+req);
         
         UserLoginRequestDTO loginRequestObj = new UserLoginRequestDTO();
         loginRequestObj.setLoginId(req.getLoginId());
@@ -363,7 +363,7 @@ public class HandHeldAssetManagementService {
         AssetSaveResponseDTO assetSaveResponseObj = new AssetSaveResponseDTO();
         List<RecordToolUsageRequestDTO> toolUsageInfoReqObj = new ArrayList<>();
         AssetUsageSaveRequestListDTO assetUsageSaveRequestList = new AssetUsageSaveRequestListDTO();
-        logger.debug("Request received to update Usage IP is : "+req);
+        logger.debug("Request received to updateRelation Usage IP is : "+req);
         
         UserLoginRequestDTO loginRequestObj = new UserLoginRequestDTO();
         loginRequestObj.setLoginId(req.getLoginId());

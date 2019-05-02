@@ -1,4 +1,4 @@
-// LINT_TAG 1F60A7269135B66CD9A4884D6AE1196026CE4CA1FBC113A55D4EB94C318970CE
+// LINT_TAG D042363DBCE025B34C72CAFD85F01FB3C45F5FD7E4112D437FA8554CB97B5694
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1952,7 +1952,7 @@ public class CommonCodeMaintService {
     public LocationCodeListResponseDTO getLocationCodeList(LocationCodeListRequestDTO req) {
         LocationCodeListResponseDTO response = new LocationCodeListResponseDTO();
         List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit());
-        response.setLocCodeList(gLocationCodeDAO.getLocationList(req.getLocateCode(), req.getLocateCodeDesc(), req.getPrimaryLocationContact(), req.getSecondaryLocationContact(), req.getAlternateLocationContact(), req.getrStatus(), businessUnits));
+        response.setLocCodeList(gLocationCodeDAO.getLocationList(req.getLocateCode(), req.getLocateCodeDesc(), req.getPrimaryLocationContact(), req.getSecondaryLocationContact(), req.getAlternateLocationContact(), req.getrStatus(), businessUnits, req.getAppliesToIm()));
         return response;
     }
 
@@ -3249,7 +3249,7 @@ public class CommonCodeMaintService {
                 newgtType.getCommentsMtsn())); 
         }
         if(req.isCertReportTextEdited() && !req.isUseHistory()) {
-            newgtType.setCommentsMtsn(memoService.saveMemo("GT",
+            newgtType.setCertReportMtsn(memoService.saveMemo("GT",
                 newgtType.getBusinessUnit(), req.getCertReportText(),
                 newgtType.getCertReportMtsn())); 
         }

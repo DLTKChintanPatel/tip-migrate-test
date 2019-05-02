@@ -1,4 +1,4 @@
-// LINT_TAG DBC4DFEF83BECCA5DD3AC13B3CB26C73D41DE7817EA9CB96B6C6413E63DB1146
+// LINT_TAG 8791483A187CDABC3149B9F700DCB6B50AB2C139535C6DF2BA20D1914313F8D0
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -823,7 +823,7 @@ public class SourceInspectionService {
         List<GSkillsToEmp> gSkillsToEmpList = userService.getGSkillsToEmpList(request.getWhoModified(), request.getBusinessUnit());
         response.setgSkillsToEmpList(gSkillsToEmpList);
 
-        //TODO need to update
+        //TODO need to updateRelation
         List<GDefectCodes> gDefectCodeList = inspectionDAO.getSiDefectCodeList(businessUnits);
 
         List<DefectCodeDTO> defectCodeDTOList = new ArrayList();
@@ -971,7 +971,7 @@ public class SourceInspectionService {
                 riTransact.setRiTransactSn(0L);
                 riTransact.setUsedInReceipt("F");
                 riTransact.setUidConfirmed("F");
-                //riTransact.setLotCode(lotCode); TODO need to update
+                //riTransact.setLotCode(lotCode); TODO need to updateRelation
                 riTransact.setHostTransQty(BigDecimal.ZERO);
                 riTransact.setRevision(siInitiateResponseDTO.getRiRecord().getRevision());
                 //riTransact.setHostSerialLotSubKey((0));
@@ -1144,7 +1144,7 @@ public class SourceInspectionService {
                         }
                     siInitiateResponseDTO.getSerialList().get(i-1).setaTraceCode(aTraceCode);
                 }
-                // update RISETUP LastShortValueUsed with the latest last traceCode.
+                // updateRelation RISETUP LastShortValueUsed with the latest last traceCode.
                 riSetup.setLastShortValueUsed(aTraceCode);
                 riSetupDAO.updateRiSetup(riSetup);
             }

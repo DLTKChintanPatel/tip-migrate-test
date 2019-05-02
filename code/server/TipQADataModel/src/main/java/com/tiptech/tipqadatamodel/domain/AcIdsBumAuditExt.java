@@ -1,4 +1,4 @@
-// LINT_TAG B9851E4B4B981C24E6606F4A44BD894787683BB34167211FBAA51B759DF610BC
+// LINT_TAG 28F6988D1886C72AE50C113F6301DFAC30C852EA139F388F048B814520402E8
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -16,10 +16,12 @@ public class AcIdsBumAuditExt extends DomainBase {
     private String businessUnit;
     private long revision;
     private String mdAccess;
+    private String tcmAccess;
 
     public AcIdsBumAuditExt() {
         super();
         this.mdAccess = "F";
+        this.tcmAccess = "F";
     }
 
 //    public long getAcIdsBumAuditExtPk() {
@@ -62,9 +64,17 @@ public class AcIdsBumAuditExt extends DomainBase {
         return mdAccess;
     }
 
+    public String getTcmAccess() {
+        return tcmAccess;
+    }
+
+    public void setTcmAccess(String tcmAccess) {
+        this.tcmAccess = tcmAccess;
+    }
+
     @Override
     public String toString() {
-        return "AcIdsBumAuditExt{" + /*"acIdsBumAuditExtPk=" + acIdsBumAuditExtPk +*/ ", loginid=" + loginid + ", businessUnit=" + businessUnit + ", revision=" + revision + ", mdAccess=" + mdAccess + '}';
+        return "AcIdsBumAuditExt{" + /*"acIdsBumAuditExtPk=" + acIdsBumAuditExtPk +*/ ", loginid=" + loginid + ", businessUnit=" + businessUnit + ", revision=" + revision + ", mdAccess=" + mdAccess + ", tcmAccess=" + tcmAccess + '}';
     }
 
     @Override
@@ -74,6 +84,7 @@ public class AcIdsBumAuditExt extends DomainBase {
         hash = 53 * hash + Objects.hashCode(this.businessUnit);
         hash = 53 * hash + (int) (this.revision ^ (this.revision >>> 32));
         hash = 53 * hash + Objects.hashCode(this.mdAccess);
+        hash = 53 * hash + Objects.hashCode(this.tcmAccess);
         return hash;
     }
 
@@ -99,6 +110,9 @@ public class AcIdsBumAuditExt extends DomainBase {
             return false;
         }
         if (!Objects.equals(this.mdAccess, other.mdAccess)) {
+            return false;
+        }
+        if (!Objects.equals(this.tcmAccess, other.tcmAccess)) {
             return false;
         }
         return true;

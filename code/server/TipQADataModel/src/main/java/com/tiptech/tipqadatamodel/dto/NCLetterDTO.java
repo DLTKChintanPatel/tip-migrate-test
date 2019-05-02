@@ -1,3 +1,4 @@
+// LINT_TAG C7DE188B351177782B4757521134C23E6D5E7A19A776ED86FA33EE31481BC469
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqadatamodel.dto;
 
@@ -32,18 +33,20 @@ public class NCLetterDTO {
     private Long ncLineClsPk;
     private Long lineNumber;
     private List<String> serialNumbers;
-    private Long nclineMtsn;//Added NCLetter query update.
-    private Long nclineAttachmentGrp;//Added NCLetter query update.
-    private Long nclinedAttachmentGroup;//Added NCLetter query update.
-    private String childStatus;//Added NCLetter query update.
+    private Long nclineMtsn;//Added NCLetter query updateRelation.
+    private Long nclineAttachmentGrp;//Added NCLetter query updateRelation.
+    private Long nclinedAttachmentGroup;//Added NCLetter query updateRelation.
+    private String childStatus;//Added NCLetter query updateRelation.
     private Long revision;  //JPC 4/6/16 nc letter revision. 
 
     public NCLetterDTO(Object[] queryResult){
         this.ncLetter = (String)queryResult[0];
-        if (queryResult[1] != null)
+        if (queryResult[1] != null) {
             this.lineQty = ((BigDecimal)queryResult[1]).longValue();
-        if (queryResult[2] != null)
+        }
+        if (queryResult[2] != null) {
             this.defectQty = ((BigDecimal)queryResult[2]).longValue();
+        }
         this.defectCode = (String)queryResult[3];
         this.defLongDesc = (String)queryResult[4];
         this.processCode = (String)queryResult[5];
@@ -52,39 +55,52 @@ public class NCLetterDTO {
         this.dispPn = (String)queryResult[8];
         this.dispPnSn = (String)queryResult[9];
         this.referenceDesignator = (String)queryResult[10];
-        if (queryResult[11] != null)
+        if (queryResult[11] != null) {
             this.childDocNcsn = ((BigDecimal)queryResult[11]).longValue();
-        if (queryResult[12] != null)
+        }
+        if (queryResult[12] != null) {
             this.dispQty = ((BigDecimal)queryResult[12]).longValue();
-        if (queryResult[13] != null)
+        }
+        if (queryResult[13] != null) {
             this.costOfQuality = (BigDecimal)queryResult[13];
+        }
         this.disposition = (String)queryResult[14];
         this.disLongDesc = (String)queryResult[15];
         this.causeCode = (String)queryResult[16];
         this.causeLongDesc = (String)queryResult[17];
         this.detailTaskPlanReq = (String)queryResult[18];
-        if (queryResult[19] != null)
+        if (queryResult[19] != null) {
             this.physicalQty = ((BigDecimal)queryResult[19]).longValue();
-        if (queryResult[20] != null)
+        }
+        if (queryResult[20] != null) {
             this.dispMtsn = ((BigDecimal)queryResult[20]).longValue();
-        if (queryResult[21] != null)
+        }
+        if (queryResult[21] != null) {
             this.closeMtsn = ((BigDecimal)queryResult[21]).longValue();
-        if (queryResult[22] != null)
+        }
+        if (queryResult[22] != null) {
             this.attachmentGrp = ((BigDecimal)queryResult[22]).longValue();
-        if (queryResult[23] != null)
+        }
+        if (queryResult[23] != null) {
             this.ncLineClsPk = ((BigDecimal)queryResult[23]).longValue();
-        if (queryResult[24] != null)
+        }
+        if (queryResult[24] != null) {
             this.lineNumber = ((BigDecimal)queryResult[24]).longValue();
+        }
         this.serialNumbers = null;//Is filled in later.
-        if (queryResult[25] != null)
-            this.nclineMtsn = ((BigDecimal)queryResult[25]).longValue();//Added NCLetter query update.
-        if (queryResult[26] != null)
-            this.nclineAttachmentGrp = ((BigDecimal)queryResult[26]).longValue();//Added NCLetter query update.
-        if (queryResult[27] != null)
-            this.nclinedAttachmentGroup = ((BigDecimal)queryResult[27]).longValue();//Added NCLetter query update.
-        this.childStatus = (String)queryResult[28];//Added NCLetter query update.
-        if (queryResult[29] != null)
+        if (queryResult[25] != null) {
+            this.nclineMtsn = ((BigDecimal)queryResult[25]).longValue();//Added NCLetter query updateRelation.
+        }
+        if (queryResult[26] != null) {
+            this.nclineAttachmentGrp = ((BigDecimal)queryResult[26]).longValue();//Added NCLetter query updateRelation.
+        }
+        if (queryResult[27] != null) {
+            this.nclinedAttachmentGroup = ((BigDecimal)queryResult[27]).longValue();//Added NCLetter query updateRelation.
+        }
+        this.childStatus = (String)queryResult[28];//Added NCLetter query updateRelation.
+        if (queryResult[29] != null) {
             this.revision = ((BigDecimal)queryResult[29]).longValue();   //JPC 4/6/16 
+        }
     }
     
     public String getNcLetter() {

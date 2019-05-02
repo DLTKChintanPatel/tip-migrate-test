@@ -1,3 +1,4 @@
+// LINT_TAG F2A49B7427FB81015120200AF220D8D6C55E0669CB94516709CDC57C3AB05F5
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -425,7 +426,7 @@ public class SupplierCategoryService {
          
         
         if(response.getMessage() == null && request.getUseInSkipLot().equals("T") && (request.getSkipLotRequiredRating() == null || request.getSkipLotRequiredRating() < 0 || request.getSkipLotRequiredRating() > 100 || request.getSkipLotUseRating() == null || request.getSkipFrequency() == 0 || request.getSkipFrequency() < 0)){
-            //Do not prevent supplier category update if skip lot parameters are incomplete
+            //Do not prevent supplier category updateRelation if skip lot parameters are incomplete
             response.setMessage("INVALID_SKIP_LOT_PARAMS");
             response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO); 
         }

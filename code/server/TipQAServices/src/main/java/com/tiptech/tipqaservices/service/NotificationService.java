@@ -1,4 +1,4 @@
-// LINT_TAG 59E1E17183B812DA51074A31AEC0D5A53385AEB8FFE8A2F821466DE56443524E
+// LINT_TAG 6E5D419C955EBEB520649E94DC6FD77F1E6169E15C0F6D3FE371861076CF50BF
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -90,7 +90,7 @@ public class NotificationService {
     public GNotificationCreateUpdateResponseDTO createOrUpdateNotification( GNotificationCreateUpdateRequestDTO request ) throws SQLException, Exception {
         GNotificationCreateUpdateResponseDTO response = new GNotificationCreateUpdateResponseDTO();
         
-        //Create update G_NOTIFICATION table
+        //Create updateRelation G_NOTIFICATION table
         GNotification gNotification = null;
         if( request.isIsCreating() ) {
             gNotification = new GNotification();

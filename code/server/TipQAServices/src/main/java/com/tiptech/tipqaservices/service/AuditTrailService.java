@@ -1,4 +1,4 @@
-// LINT_TAG 575678600BAFAC1F096E7ABA0BC70D59E026922FC4936C85BC33A16D7CFD1842
+// LINT_TAG A37569A23F446EB4FEB7D1BB088DA1E81A8C69D211C5E22FA3B4A2808220619F
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AuditTrailDAO;
@@ -39,6 +39,7 @@ import com.tiptech.tipqadatamodel.domain.RiRecordAudit;
 import com.tiptech.tipqadatamodel.domain.RiResultAudit;
 import com.tiptech.tipqadatamodel.domain.RiSrcResultAudit;
 import com.tiptech.tipqadatamodel.domain.RiTransactHist;
+import com.tiptech.tipqadatamodel.domain.TcmInventoryHist;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import com.tiptech.tipqaservices.dto.AuditTrailColumnDTO;
@@ -182,6 +183,11 @@ public class AuditTrailService {
         Map gtToolCritHistTables = new LinkedHashMap();
         gtToolCritHistTables.put( GtCalResultHist.class, "gtCalResultPk" );
         auditTrailTableByModule.put("GT_CAL_RESULT", gtToolCritHistTables);
+        
+        //TCM audit trail config
+        Map tcmInventoryHistTables = new LinkedHashMap();
+        tcmInventoryHistTables.put(TcmInventoryHist.class, "tcmInventoryPk");
+        auditTrailTableByModule.put(EnumTypes.MODULE_NAME.TCM.toString(), tcmInventoryHistTables);
     }
 
     public AuditTrailResponseDTO getAuditTrailRecords(String moduleParam, String moduleName, String businessUnit) throws Exception{

@@ -1,4 +1,4 @@
-// LINT_TAG 93D7834193D31D59C4B30405868FE12E1826A11B04EF988C4520FA35494F836
+// LINT_TAG 10264BADA681BA419BA7BA0294A5DD4020AC0BB85F650909BC85DBC0C35CFA6D
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -36,7 +36,8 @@ public class QueryRequestDTO extends RequestDTO {
     private List<String> strList;
     private String stockRoom;
     private String toolType;
-
+    private String businessUnit;
+        
     public QueryRequestDTO() {
         this.ignoreSupplierRestriction = false;
     }
@@ -116,6 +117,14 @@ public class QueryRequestDTO extends RequestDTO {
 
     public void setWaitingInspection(Boolean waitingInspection) {
         this.waitingInspection = waitingInspection;
+    }
+
+    public String getBusinessUnit() {
+        return businessUnit;
+    }
+
+    public void setBusinessUnit(String businessUnit) {
+        this.businessUnit = businessUnit;
     }
 
     public Boolean getStartedInspection() {

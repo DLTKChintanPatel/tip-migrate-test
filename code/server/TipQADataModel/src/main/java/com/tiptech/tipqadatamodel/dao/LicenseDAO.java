@@ -1,3 +1,4 @@
+// LINT_TAG 6A00B7DC4067A094ECF8643F4D0D96DB89CF4E67C8182F2062E11CD20B745FF5
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -18,9 +19,6 @@ import com.fasterxml.jackson.databind.PropertyNamingStrategy;
 import com.fasterxml.jackson.databind.cfg.MapperConfig;
 import com.fasterxml.jackson.databind.introspect.AnnotatedMethod;
 import com.tiptech.tipqadatamodel.domain.GAudit;
-import java.io.File;
-import java.io.File;
-import java.math.BigDecimal;
 import java.net.InetAddress;
 import org.hibernate.Criteria;
 import org.hibernate.criterion.Restrictions;
@@ -49,8 +47,8 @@ public class LicenseDAO extends BaseDAO {
     
     final static Logger logger = LogManager.getLogger(LicenseDAO.class);
     
-    @Autowired
-    private BusinessUnitDAO businessUnitDAO;
+//    @Autowired
+//    private BusinessUnitDAO businessUnitDAO;
     
     @Autowired
     private GSetupDAO gSetupDAO;
@@ -259,9 +257,9 @@ public class LicenseDAO extends BaseDAO {
                         session.delete(ga);
                     });
                 }
-                else {  //update
+                else {  //updateRelation
                     //this.updateAudit(client, moduleId, loginId, businessUnit);
-                    //updating just the PingTime doesn't actually update the GAudit for some reason, couldn't figure out why, may be a bug in hibernate.
+                    //updating just the PingTime doesn't actually updateRelation the GAudit for some reason, couldn't figure out why, may be a bug in hibernate.
                     //Updating PingTime along with another field (eg Comments) updates just fine.  So wrote a separate function updateAudit and called instead.
                     gAudit.setLastPingTime(dateUtils.getCurrentDBDate());
                     gAudit.setComments(dateUtils.getCurrentDBDate().toString());
@@ -279,8 +277,9 @@ public class LicenseDAO extends BaseDAO {
             return true;
         } 
         catch (Exception e) {
-            if (tx != null) 
+            if (tx != null) {
                 tx.rollback();
+            }
             session.close();
             logger.error("syncAudit: "+e.getMessage(), e);
             return true;  //Error here should not prevent login/logout.

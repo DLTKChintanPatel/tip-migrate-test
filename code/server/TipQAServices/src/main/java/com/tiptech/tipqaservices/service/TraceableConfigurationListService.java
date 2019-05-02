@@ -1,4 +1,4 @@
-// LINT_TAG AC82BAA56FBFBB66DD73DA8C2B434F5F97ECE472F34909BC113F565F646E6AC1
+// LINT_TAG 22EC778AEC47893B6F09E4C8EDB963DA3E7FED9D37F2DBE5A35C77E68E4FA813
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqaservices.service;
 
@@ -2005,7 +2005,7 @@ public class TraceableConfigurationListService {
         GItemMaster item = itemDAO.getItemMaster(req.getUpper().getUlPartNumber(), buList);
         if("F".equals(item.getConfigurationRequired()) && req.getLowerList() != null && req.getLowerList().size() > 0){
             if(!isNullorEmpty(req.getItemConfigRequired()) && "T".equals(req.getItemConfigRequired())){
-                //update item master
+                //updateRelation item master
                 item.setConfigurationRequired("T");
                 itemDAO.saveOrUpdateItemMaster(item, false); 
             } else if(!isNullorEmpty(req.getItemConfigRequired()) && "F".equals(req.getItemConfigRequired())) {
@@ -2023,7 +2023,7 @@ public class TraceableConfigurationListService {
         bomUpperLevel.setBomRevision(bomUpperLevel.getBomRevision()+1);
         bomUpperLevel.setDateModified(dateUtils.getCurrentDBDate());
         bomUpperLevel.setWhoModified(userInfo.getLoginId());
-        //insert memo text update statement
+        //insert memo text updateRelation statement
         if(modifyKeyData){
             bomUpperLevel.setUlRev((bomUpperLevel.getUlRev().add(BigDecimal.ONE)).setScale(0, RoundingMode.FLOOR));
         } else {

@@ -1,4 +1,4 @@
-// LINT_TAG 935BCBC7B41EC79D2A535CAD6F446CD86C732B4036D9A060FA0D01F81BD671CE
+// LINT_TAG 514F6B637477203EE317FBA0FBA7D30072C28B0E666B3AABC0CED75B6FC2AC46
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -209,7 +209,7 @@ public class AssetManagementService {
     }
 
     /**
-     * this method will update all the assets into
+     * this method will updateRelation all the assets into
      * GT_TOOL_USE/GT_MASTER/GT_MASTER_HIST.
      *
      * @param req assetSaveRequests
@@ -450,7 +450,7 @@ public class AssetManagementService {
     }
 
     /**
-     * get the asset from the DAO set the new properties, update locations and
+     * get the asset from the DAO set the new properties, updateRelation locations and
      * check-in by employee are the same If the current gtStatusCode is 'OE' or
      * '', then change to 'IE', otherwise leave increment revision save the
      * asset (saveGtMaster) which will handle history as well. save

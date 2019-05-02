@@ -97,7 +97,7 @@
             <version>4.0.5.RELEASE</version>
             <scope>test</scope>
         </dependency>
-    </dependencies>   
+    </dependencies>
     <modules>
         <module>TipQAWeb</module>
         <module>TipQADataModel</module>

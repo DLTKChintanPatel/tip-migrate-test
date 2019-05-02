@@ -1,4 +1,4 @@
-// LINT_TAG 174C88F1273B8AD784EE6DA0DB8CC8F58199BBCEF4B1BE1580EC938A4187CE7
+// LINT_TAG 87A2CAEA59BBA59CC66F17DEA131E1BF8F3992B3649C381F75C36FB8FF0C7807
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -618,7 +618,12 @@ public class LookupService {
 
     public FindFormRouteCodeResponseDTO getRouteCodeList(FindFormRouteCodeRequestDTO req) {
         FindFormRouteCodeResponseDTO response = new FindFormRouteCodeResponseDTO();
-        List<String> businessUnits = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
+        List<String> businessUnits = new ArrayList<>();
+        if(req.isCurrentBusinessUnitOnly() == true) {            
+            businessUnits = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
+        } else {
+            businessUnits.add(req.getBusinessUnit());
+        }
         List<GRouteCode> routeCodeList = routeCodeDAO.getRouteCodeFindForm(req, businessUnits);
         response.setRouteCodeList(routeCodeList);
         return response;

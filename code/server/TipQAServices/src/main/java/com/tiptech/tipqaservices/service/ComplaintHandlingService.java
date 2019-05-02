@@ -1,4 +1,4 @@
-// LINT_TAG 452F25A3A499BAD3F10EFEFF6B430C94B08C6E692531119D021C8F674195781C
+// LINT_TAG C2FB6EA1F9895752EEFBDBA7E6B8C55FAE54DCAFD5F66C6A9763D3E7370217
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2525,7 +2525,7 @@ public class ComplaintHandlingService {
         String previousResp = fetched.getChWhoResp();
         String previousStatus = fetched.getChStatus();
         String[] ignorePropertiesArr = PropertyHelper.getNullPropertyNames(updates);
-        //mob 4/5/16 #32246: Exclude ncDateCreat during update; it doesn't need to be updated and causes data loss.
+        //mob 4/5/16 #32246: Exclude ncDateCreat during updateRelation; it doesn't need to be updated and causes data loss.
         if (fetched.getRevision() > 0) {
             ignorePropertiesArr = (String[])ArrayUtils.addAll(PropertyHelper.getNullPropertyNames(updates), new String[]{"chDateCreat", "chDateAware", "chDateNew","chDateWc","chDateWe","chDateWa", "chDateWca", "chDateWcl"});
         }

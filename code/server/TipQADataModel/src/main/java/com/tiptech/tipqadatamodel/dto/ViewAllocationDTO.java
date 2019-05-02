@@ -1,0 +1,124 @@
+// LINT_TAG E09FFE4B4BCFBE6C611E6DAC9BA4E4AE9AB60EEC1B11130A16A93357432B4C41
+package com.tiptech.tipqadatamodel.dto;
+
+import java.math.BigDecimal;
+import java.util.Date;
+import lombok.Getter;
+import lombok.Setter;
+
+
+@Getter
+@Setter
+public class ViewAllocationDTO {
+    //IM_MATERIAL_ALLOCATION
+    private long imMaterialAllocationPk;
+    private String workOrder;
+    
+    //TCM_INVENTORY
+    private String lotCode;
+    private String container;
+    private String inventoryStatus;
+    private String toolNum;
+    private String poNumber;
+    private long poReleaseNum;
+    private long poLine;
+    private Date dateOfInventory;
+    private String receivedBy;
+    private Date shelfLifeExpirationDate;
+    private long requalificationPerformed;
+    private Long remainingRoomMinutes;
+    private String receiverNumber;
+    private Date dateReceiverCompleted;
+    private String inspectedBy;
+    private String receiverDisposition;
+    private String certificateNumber;
+    private String preReleaseNumber;
+    
+    //RI_PO_LINE_ITEM
+    private String supplier;
+    private String siteCode;
+    private String partNumber;
+    
+    //G_VENDOR
+    //Supplier Name
+    private String vName;
+    
+    //G_WORK_ORDER_OPERATION_STEPS
+    private String operationCode;
+    private long stepOrder;
+    private long stepOrderSub;
+    
+    //G_ITEM_MASTER
+    private String partDesc;
+    private String partPlanner;
+    private String partBuyer;
+    private String mslLevel;
+    private String msdsNumber;
+    private Long shelfLife;
+    
+    
+    //G_ITEM_MASTER_EXT
+    private String cureType;
+    private Long roomLifeMinutes;
+    private Long requalificationLimit;
+    
+    //Additional fields
+    private boolean requalificationsAllowed;
+    
+    public ViewAllocationDTO() {
+        
+    }
+    
+    public ViewAllocationDTO(Object[] element) {
+        int i= 0;
+        this.imMaterialAllocationPk = ((BigDecimal)element[i]).longValue();
+        this.workOrder = (String)element[i++];
+        this.lotCode = (String)element[i++];
+        this.container = (String)element[i++];
+        this.inventoryStatus = (String)element[i++];
+        this.toolNum = (String)element[i++];
+        this.poNumber = (String)element[i++];
+        this.poReleaseNum = element[i] != null ? ((BigDecimal)element[i]).longValue() : 0;
+        i++;
+        this.poLine = element[i] != null ? ((BigDecimal)element[i]).longValue() : 0;
+        i++;
+        this.dateOfInventory = (Date)element[i++];
+        this.receivedBy = (String)element[i++];
+        this.shelfLifeExpirationDate = (Date)element[i++];
+        this.requalificationPerformed = element[i] != null ? ((BigDecimal)element[i]).longValue() : 0;
+        i++;
+        this.remainingRoomMinutes = element[i] != null ? ((BigDecimal)element[i]).longValue() : null;
+        i++;
+        this.receiverNumber = (String)element[i++];
+        this.dateReceiverCompleted = (Date)element[i++];
+        this.inspectedBy = (String)element[i++];
+        this.receiverDisposition = (String)element[i++];
+        this.certificateNumber = (String)element[i++];
+        this.preReleaseNumber = (String)element[i++];
+        this.supplier = (String)element[i++];
+        this.siteCode = (String)element[i++];
+        this.partNumber = (String)element[i++];
+        this.vName = (String)element[i++];
+        this.operationCode = (String)element[i++];
+        this.stepOrder = element[i] != null ? ((BigDecimal)element[i]).longValue() : 0;
+        i++;
+        this.stepOrderSub = element[i] != null ? ((BigDecimal)element[i]).longValue() : 0;
+        i++;
+        this.partDesc = (String)element[i++];
+        this.partPlanner = (String)element[i++];
+        this.partBuyer = (String)element[i++];
+        this.mslLevel = (String)element[i++];
+        this.msdsNumber = (String)element[i++];
+        this.shelfLife = element[i] != null ? ((BigDecimal)element[i]).longValue() : null;
+        i++;
+        this.cureType = (String)element[i++];
+        this.roomLifeMinutes = element[i] != null ? ((BigDecimal)element[i]).longValue() : null;
+        i++;
+        this.requalificationLimit = element[i] != null ? ((BigDecimal)element[i]).longValue() : null;
+        i++;
+        
+        if(this.requalificationLimit != null) {
+            this.requalificationsAllowed = (this.requalificationLimit - this.requalificationPerformed) > 0;
+        }
+    }
+}

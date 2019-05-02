@@ -1,4 +1,4 @@
-// LINT_TAG 78CA9FB7ABDC26FAE39E7C73630EF46EBDECF1969B1C7C96D3D0E5DB873599D8
+// LINT_TAG DF94D7EEDDDE5F53CC811831921EBBA3DD30E8E391B85D8629FFD682D936BDD7
 package com.tiptech.tipqadatamodel.dao;
 
 import com.opencsv.CSVReader;
@@ -233,7 +233,7 @@ public class TablesNameDAO {
             }
             //We want to skip some table for now.  For G_DASHBOARD_VALUE_TO_DRILLDOWN, the linking tables do not have business unit,
             //so we are not currenlty pulling the linked data.  G_AGENT_STATUS_V is a view, so does not need to be udpated.
-            //The G_UI tables do not need to be inserted for now.  When we do decide to add these, we need to figure out how to update
+            //The G_UI tables do not need to be inserted for now.  When we do decide to add these, we need to figure out how to updateRelation
             //the ELEMENT_ID or we need to change the index on the G_UI_ELEMENTS table.
             //G_AGENTS does not need to be inserted.  We are not currently exporting enough data to recreate the agents.
             //We process G_SKILL_LEVEL_OVERRIDE after all the other tables which is why we are checking the okToProcess flag for that one.

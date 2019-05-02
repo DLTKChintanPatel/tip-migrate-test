@@ -1,4 +1,4 @@
-// LINT_TAG B883B2DE45DFA2C484C01CEBB497066ED3862F50402565E5B6739A24C8156DBA
+// LINT_TAG 69A6961A34E38381D779EA34D051D10F5AA16147E9FA0B3E101D23C462CCCD86
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -478,7 +478,7 @@ public class QueryDAO {
             session.save( newq );
             return newq;
         } else {
-            // update existing query
+            // updateRelation existing query
             //Criteria cr = session.createCriteria( QSavedQuery.class );
             //cr.add( Restrictions.eq( "id", id ) );
             //cr.add( Restrictions.eq( "ownerId", login ) );

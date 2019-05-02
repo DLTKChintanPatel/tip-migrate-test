@@ -1,4 +1,4 @@
-// LINT_TAG B54ED09CCD5B0E852DA89B5E3E016C74863AB82007D690E9A7061CD6C6AD3123
+// LINT_TAG D3A38A320D329B9F3494E62D6E711D220593400B81D44201423FD8FCBB9A2DDC
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -824,7 +824,7 @@ public class NonconformanceService {
         
         if(isNew) {
             nonconformanceDAO.saveNonconformance(nonconformance);
-            // update  with ncsn
+            // updateRelation  with ncsn
             long ncsn = nonconformance.getNcsn();
             aRequest.setNcsn(ncsn);
             aRequest.setNcnumber(nonconformance.getNcnumber());
@@ -976,7 +976,7 @@ public class NonconformanceService {
             String previousResp = fetched.getNcWhoResp();
             String previousStatus = fetched.getNcStatus();
             String[] ignorePropertiesArr = getNullPropertyNames(updates);
-            //mob 4/5/16 #32246: Exclude ncDateCreat during update; it doesn't need to be updated and causes data loss.
+            //mob 4/5/16 #32246: Exclude ncDateCreat during updateRelation; it doesn't need to be updated and causes data loss.
             if (fetched.getRevision() > 0) {
                 ignorePropertiesArr = (String[])ArrayUtils.addAll(getNullPropertyNames(updates), new String[]{"ncDateCreat"});
             }
@@ -1147,7 +1147,7 @@ public class NonconformanceService {
             }
             BeanUtils.copyProperties(nonconformance, responseDTO);
         } else {
-            responseDTO.setMessage("Could not update to next status.");
+            responseDTO.setMessage("Could not updateRelation to next status.");
         }
 
         return responseDTO;
@@ -2090,7 +2090,7 @@ public class NonconformanceService {
     public boolean reverseNonconformance(NonconformanceGetRequestDTO params) throws Exception {
         String businessUnit = params.getBusinessUnit();
         String ncNumber = params.getncnumber();
-        //mwi 6/6/2016 #31965 - get the current nonconformance and update the values to for moving it back to status NEW
+        //mwi 6/6/2016 #31965 - get the current nonconformance and updateRelation the values to for moving it back to status NEW
         Nonconform fetched = nonconformanceDAO.getNonconformance(ncNumber, businessUnit);
 
         String previousStatus = fetched.getNcStatus();
@@ -2116,13 +2116,13 @@ public class NonconformanceService {
         nonconformanceDAO.updateNonconformance(fetched);
         //mwi 6/6/2016 #31965 - write out the G_HOST_TRANS records
         doMrbUploadHold(fetched);
-        //mwi 6/6/2016 #31965 - update the NC Aging data
+        //mwi 6/6/2016 #31965 - updateRelation the NC Aging data
         agingService.saveAgingInfo("NC", fetched.getNcsn(), previousStatus, fetched.getNcStatus(),
                                 fetched.getNcWhoResp(), fetched.getNcDeptResp(), fetched.getNcRev(),
                                 null, userInfo.getLoginId(), fetched.getBusinessUnit());
 
         NcTypeHist ncType = ncTypeDAO.getNcTypeHist(fetched.getNcType(), fetched.getNcTypeRev(), fetched.getBusinessUnit());
-        //mwi 6/6/2016 #31965 - update the NC Escalation data
+        //mwi 6/6/2016 #31965 - updateRelation the NC Escalation data
         setNCEscalationInfo(null, ncType, fetched);
 
         return true;
@@ -2142,14 +2142,14 @@ public class NonconformanceService {
         saveNcLines(ncResponse.getNcline(), fetched.getNcsn(), userInfo.getLoginId(), businessUnit);
 
         if("T".equals(fetched.getNcSerials())){
-            //mwi 6/6/2016 #31965 - save new serial numbers and update the NC Qty for serialized records
+            //mwi 6/6/2016 #31965 - save new serial numbers and updateRelation the NC Qty for serialized records
             saveTraceableElements(params.getTraceableElements(), fetched.getNcsn());
             BigDecimal ncQty = new BigDecimal(nonconformanceDAO.getNcSerialMasterCount(fetched.getNcsn(), businessUnit));
             fetched.setNcQtyNc(ncQty);
             nonconformanceDAO.updateNonconformance(fetched);
         }
 
-        //mwi 6/6/2016 #31965 - update the IP Transact and IP Result data - for serialized records
+        //mwi 6/6/2016 #31965 - updateRelation the IP Transact and IP Result data - for serialized records
         ncResponse.setNcsn(fetched.getNcsn());
         updateIpForNewNc(ncResponse, params);
 
@@ -2308,7 +2308,7 @@ public class NonconformanceService {
                 
                 //For Changed NC Type
                 if(req.isIsNcTypeModified() && req.getNonconformance().getNcStatus() != null){
-                    //Check Nc Status and update it
+                    //Check Nc Status and updateRelation it
                     if("SPR".equals(req.getNonconformance().getNcStatus()) && "F".equals(ncType.getActivateSpr())){
                         req.getNonconformance().setNcStatus("NEW");
                     }
@@ -2531,13 +2531,13 @@ public class NonconformanceService {
         nonconformanceDAO.updateNonconformance(fetched);
         //mwi 6/6/2016 #31965 - write out the G_HOST_TRANS records
         doMrbUploadHold(fetched);
-        //mwi 6/6/2016 #31965 - update the NC Aging data
+        //mwi 6/6/2016 #31965 - updateRelation the NC Aging data
         agingService.saveAgingInfo("NC", fetched.getNcsn(), previousStatus, fetched.getNcStatus(),
                                 fetched.getNcWhoResp(), fetched.getNcDeptResp(), fetched.getNcRev(),
                                 req.getComments(), userInfo.getLoginId(), fetched.getBusinessUnit());
 
         NcTypeHist ncType = ncTypeDAO.getNcTypeHist(fetched.getNcType(), fetched.getNcTypeRev(), fetched.getBusinessUnit());
-        //mwi 6/6/2016 #31965 - update the NC Escalation data
+        //mwi 6/6/2016 #31965 - updateRelation the NC Escalation data
         setNCEscalationInfo(null, ncType, fetched);
 
         return response;
@@ -3425,7 +3425,7 @@ public class NonconformanceService {
         String previousResp = fetched.getNcWhoResp();
         String previousStatus = fetched.getNcStatus();
         String[] ignorePropertiesArr = getNullPropertyNames(updates);
-        //mob 4/5/16 #32246: Exclude ncDateCreat during update; it doesn't need to be updated and causes data loss.
+        //mob 4/5/16 #32246: Exclude ncDateCreat during updateRelation; it doesn't need to be updated and causes data loss.
         if (fetched.getRevision() > 0) {
             ignorePropertiesArr = (String[])ArrayUtils.addAll(getNullPropertyNames(updates), new String[]{"ncDateCreat","ncDateCca","ncDateAppr","ncDateCls","ncDateDis"});
         }
@@ -5235,8 +5235,8 @@ public class NonconformanceService {
         BigDecimal deleteWoQty = BigDecimal.ZERO;
 
         // rjw: Original design was to batch the insert/delete's and perform all
-        //  at once. Complexity comes in from the serial # update/deletes. So
-        //  to make it work the same as the multiple RI it now does each update
+        //  at once. Complexity comes in from the serial # updateRelation/deletes. So
+        //  to make it work the same as the multiple RI it now does each updateRelation
         //  or delete when user performs the action on client. Left the framework
         //  in place to handle batching as we'll likely want to do that in the
         //  future with both WO & RI.

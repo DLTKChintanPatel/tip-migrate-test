@@ -1,4 +1,4 @@
-// LINT_TAG 63C063242B5830C17ECC0283EE4C74C0C5EDDC89225A8FC5EBC84D628B78DE26
+// LINT_TAG 789BBA1B1C9B779F915463333DDD531CC652BF4161C0A1082291DC728100BA12
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.AcIdSecgrpRel;
@@ -245,7 +245,7 @@ public class BusinessUnitDAO extends BaseDAO {
 //        Session session = sessionFactory.getCurrentSession();
 //        StringBuilder sb = new StringBuilder(200);
 //
-//        sb.append("update AcIds");
+//        sb.append("updateRelation AcIds");
 //        sb.append(" set lastLoggedInDate=:lastLoggedInDate, failedLogins=:failedLogins ");
 //        sb.append(" where loginid=:loginid");
 //

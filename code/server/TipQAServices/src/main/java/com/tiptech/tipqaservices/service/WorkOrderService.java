@@ -1,4 +1,4 @@
-// LINT_TAG 7D34090E4012C642C53A87B95A57D0F86DC8AF6511B34BD77EDEAB91489A94BB
+// LINT_TAG FCCA9D281FA8DEFFC8C40A2B2B31D52EFF70C81B38DF927BB18643BC6E294A3D
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -65,6 +65,8 @@ import com.tiptech.tipqadatamodel.dto.WorkOrderTravelerDetailReportDTO;
 import com.tiptech.tipqadatamodel.dto.validatePartNumAndPopulateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.validatePartNumAndPopulateResponseDTO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
+import com.tiptech.tipqaservices.dto.ActiveWorkOrderRequestDTO;
+import com.tiptech.tipqaservices.dto.ActiveWorkOrderResponseDTO;
 import com.tiptech.tipqaservices.dto.MemoRequestDTO;
 import com.tiptech.tipqaservices.dto.ReportResponseDTO;
 import com.tiptech.tipqaservices.dto.RoutingListResponseDTO;
@@ -737,6 +739,14 @@ public class WorkOrderService {
         }
         return response;
     }
+    
+    public ActiveWorkOrderResponseDTO getActiveWorkOrder(ActiveWorkOrderRequestDTO request) {
+        ActiveWorkOrderResponseDTO response = new ActiveWorkOrderResponseDTO();
+        List<String> businessUnitList = new ArrayList<>();
+        businessUnitList.add(request.getBusinessUnit());
+        response.setWorkOrder(workOrderDAO.getMaterialAllocationWorkOrder(request.getWorkOrder(), businessUnitList));
+        return response;
+    }
    
     public WorkOrderCompleteResponse calculateWorkOrderComplete(WorkOrderCompleteRequest workOrderCompleteRequest) {
         if(isNull(workOrderCompleteRequest)){
@@ -782,7 +792,7 @@ public class WorkOrderService {
             if(isNull(openNcCount)){
                 throw new IllegalArgumentException(objToString(openNcCount, BigDecimal.class));
             }
-            if (openNcCount.compareTo(new BigDecimal(0)) == 1) {
+            if (openNcCount.compareTo(BigDecimal.ZERO) == 1) {
                 workOrderCompleteResponse.setCanClose("N");
                 workOrderCompleteResponse.getResults().add("There are " + openNcCount.toPlainString() + " Open Nonconformance(s)");
             }
@@ -809,7 +819,7 @@ public class WorkOrderService {
                 if(isNull(scrapCount)){
                     throw new IllegalArgumentException(objToString(scrapCount, BigDecimal.class));
                 }        
-                if (0 == scrapCount.compareTo(new BigDecimal(0))) {
+                if (0 == scrapCount.compareTo(BigDecimal.ZERO)) {
                     workOrderCompleteResponse.setCanClose("N");
                     workOrderCompleteResponse.getResults().add("The Part Number associated to the Work Order requires a Traceable Configuration and none is on file");
                 }
@@ -905,17 +915,15 @@ public class WorkOrderService {
                     orderQtyIPScrap = orderQtyIPScrap.add(ipRecord.getQtyScrap());
                 }
                 String tempLaunchtType = gWorkOrderOperationSteps.getLaunchExternalType();
-                if ( !tempLaunchtType.equals("N")) {              
-                    if ((orderQtySN.longValue() + orderQtySNScrapped.longValue() + orderQtyIP.longValue() + orderQtyIPAccept.longValue() + orderQtyIPScrap.longValue()) < orderQty.longValue()) {
-                        workOrderCompleteResponse.setCanClose("N");
-                        workOrderCompleteResponse.getResults().add("The Work Order's Total Order Quantity " + orderQty.longValue() + " has not been completed for one or more Operation Steps on the Routing");
-                        break;
-                    }
+                if ( !"N".equals(tempLaunchtType) && (orderQtySN.longValue() + orderQtySNScrapped.longValue() + orderQtyIP.longValue() + orderQtyIPAccept.longValue() + orderQtyIPScrap.longValue()) < orderQty.longValue()) {
+                    workOrderCompleteResponse.setCanClose("N");
+                    workOrderCompleteResponse.getResults().add("The Work Order's Total Order Quantity " + orderQty.longValue() + " has not been completed for one or more Operation Steps on the Routing");
+                    break;
                 }
             }
         }
 
-        if (workOrderCompleteResponse.getCanClose().equals("N")) {
+        if ("N".equals(workOrderCompleteResponse.getCanClose())) {
             workOrderCompleteResponse.getResults().add(0, "Cannot Close This Work Order due to the following reasons:");
         }
         logger.debug("WorkOrderCompleteResponse : " + workOrderCompleteResponse);

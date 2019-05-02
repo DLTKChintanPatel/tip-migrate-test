@@ -1,4 +1,4 @@
-// LINT_TAG 930DB1E40E4BB2C8BF77A50E24D435A312313CE4E98B10ECB93FB03C5D32A387
+// LINT_TAG D95E14957D92E3B91490FB378740924E5D66DB21B354525C9581E3543A7E3996
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -31,7 +31,7 @@ import org.springframework.transaction.annotation.Transactional;
 @Repository(value = "SupplierPerformanceRIQualityDAO")
 @Transactional
 public class SupplierPerformanceRIQualityDAO {
-    
+
     final static Logger logger = LogManager.getLogger(SupplierPerformanceRIQualityDAO.class);
 
     @Autowired

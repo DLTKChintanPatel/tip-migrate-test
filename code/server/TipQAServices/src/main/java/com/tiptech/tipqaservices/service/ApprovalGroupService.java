@@ -1,4 +1,4 @@
-// LINT_TAG 1AA03D0976CD155F38CFFFB4BE8936E167CCE6A6F8AC38A18EE4BB28F5E5F3DD
+// LINT_TAG E9D0B393461AC80FF162ADA9679B1E30D915D2EFE62A54E2BF9C5B494CB4369A
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -132,7 +132,7 @@ public class ApprovalGroupService {
             response.setIsValid( false );
             return response;
         }
-        businessUnitDAO.setLoginSuccess( req.getLoginid(), true ); // need to update table on successful login
+        businessUnitDAO.setLoginSuccess( req.getLoginid(), true ); // need to updateRelation table on successful login
         response.setIsValid( true );
         return response;
     }

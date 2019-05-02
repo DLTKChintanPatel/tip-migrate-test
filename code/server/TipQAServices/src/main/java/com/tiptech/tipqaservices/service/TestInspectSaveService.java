@@ -1,4 +1,4 @@
-// LINT_TAG F1B9989BCE53186E75D253F432A3BC38F6B90C169EC5757C2604C86A28C71C74
+// LINT_TAG CAF0F589ABF9964618C5F10E9A9A6E83FDDA82A1829D97B5E587559B5E94CBB0
 //Matthew P. Menze, Saturn Systems - 2016
 package com.tiptech.tipqaservices.service;
 
@@ -190,7 +190,7 @@ public class TestInspectSaveService {
         
         //if not a re-inspection or
         // a re-inspection and not an NC linked sn-test inpection exists (any record with ncn > 0 in sn_trans_hist)
-        // NC will be the owner and will update the qty in WO Operation
+        // NC will be the owner and will updateRelation the qty in WO Operation
         requestDTO.setRetestInsp(snProcDTO.getReinspect());
         boolean updateQty = (requestDTO.isIsPass() && !requestDTO.getRetestInsp())
                 || (!requestDTO.isIsPass() && requestDTO.getRetestInsp())

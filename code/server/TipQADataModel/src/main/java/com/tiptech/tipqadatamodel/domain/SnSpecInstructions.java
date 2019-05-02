@@ -1,4 +1,4 @@
-// LINT_TAG D22AC57881521AA092E2006F2CA8387FA8A919078BF773A0571C1AB6EFE4D0F5
+// LINT_TAG 6A964ACE376CC3532381C7C2D7DDDE1912826ED7849380A67F0A55DBEEDFAF18
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
@@ -37,6 +37,7 @@ public class SnSpecInstructions  extends DomainBase {
      private long attachmentGrpViewable;
      private Long stepOrderSub;
      private String partRevision;
+     private Long routeNumber;
 
     public SnSpecInstructions() {
     }
@@ -205,7 +206,13 @@ public class SnSpecInstructions  extends DomainBase {
         this.partRevision = partRevision;
     }
 
+    public Long getRouteNumber() {
+        return routeNumber;
+    }
 
+    public void setRouteNumber(Long routeNumber) {
+        this.routeNumber = routeNumber;
+    }
 
 
 }

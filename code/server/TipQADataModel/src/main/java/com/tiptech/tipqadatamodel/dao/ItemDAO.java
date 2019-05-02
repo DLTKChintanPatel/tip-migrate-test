@@ -1,9 +1,10 @@
-// LINT_TAG 10FEC2DC016BE19DE2FC5CB8A94E967B1D4F2325943FA2AE8B977407B6CFFFE1
+// LINT_TAG E713FBDBE5B9C29E7FFB0EBACBBE937D1153FB4C429110553CF4C68C40CD15D3
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GAltItem;
 import com.tiptech.tipqadatamodel.domain.GFracasIdentifier;
 import com.tiptech.tipqadatamodel.domain.GItemMaster;
+import com.tiptech.tipqadatamodel.domain.GItemMasterExt;
 import com.tiptech.tipqadatamodel.domain.GPnToOperation;
 import com.tiptech.tipqadatamodel.domain.GWarehouse;
 import com.tiptech.tipqadatamodel.domain.GWorkOrdersPickList;
@@ -446,6 +447,21 @@ public class ItemDAO extends BaseDAO {
 
         GItemMaster gItemMaster = (GItemMaster) cr.uniqueResult();
         return gItemMaster;
+    }
+    
+    @Transactional
+    public GItemMasterExt getItemMasterExt(String partNumber, List<String> businessUnits) {
+        Session session = sessionFactory.getCurrentSession();
+        return getItemMasterExt( partNumber, businessUnits, session);
+    }
+
+    public GItemMasterExt getItemMasterExt(String partNumber, List<String> businessUnits, Session session) {
+        
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnits));
+        conditions.add(new QueryCondition(ConditionType.EQ, "partNumber", partNumber));
+        GItemMasterExt gItemMasterExt = (GItemMasterExt) querySingle(GItemMasterExt.class, conditions);
+        return gItemMasterExt;
     }
     
     @Transactional
@@ -1461,22 +1477,42 @@ public class ItemDAO extends BaseDAO {
         
         if ( ConnectionStats.USED_DATABASE.equals( ConnectionStats.SUPPORTED_DATABASES.MSSQL ) ) {
             sql.append("SELECT TOP(1000) \n"); 
-            sql.append(" G_ITEM_MASTER.*, CAST ('xxx' AS NVARCHAR(9)) AS MODEL_LOGINID \n" +
-                                " FROM G_ITEM_MASTER WHERE \n");
+            sql.append(" G_ITEM_MASTER.*,"
+                    + "G_ITEM_MASTER_EXT.CURE_TYPE,"
+                    + "G_ITEM_MASTER_EXT.MINIMUM_WARMUP_DAYS,"
+                    + "G_ITEM_MASTER_EXT.REQUALIFICATION_LIMIT, "
+                    + "G_ITEM_MASTER_EXT.ROOM_LIFE_MINUTES, "
+                    + "G_ITEM_MASTER_EXT.ROOM_LIFE_WARNING_MINUTES, "
+                    + "G_ITEM_MASTER_EXT.SHELF_LIFE_DAYS_WIP,"
+                    + "G_ITEM_MASTER_EXT.SHELF_LIFE_WARNING_DAYS,"
+                    + "G_ITEM_MASTER_EXT.TEMPERATURE_CONTROLLED_ITEM,"
+                    + "CAST ('xxx' AS NVARCHAR(9)) AS MODEL_LOGINID \n" +
+                                " FROM G_ITEM_MASTER LEFT JOIN G_ITEM_MASTER_EXT ON G_ITEM_MASTER_EXT.BUSINESS_UNIT = G_ITEM_MASTER.BUSINESS_UNIT AND G_ITEM_MASTER_EXT.PART_NUMBER = G_ITEM_MASTER.PART_NUMBER\n"
+                    + " WHERE \n");
         } else {
             sql.append(" SELECT * FROM (SELECT \n"); 
-            sql.append(" G_ITEM_MASTER.*, CAST ('xxx' AS VARCHAR2(9)) AS MODEL_LOGINID \n" +
-                                " FROM G_ITEM_MASTER WHERE \n");
+            sql.append(" G_ITEM_MASTER.*,"
+                    + "G_ITEM_MASTER_EXT.CURE_TYPE,"
+                    + "G_ITEM_MASTER_EXT.MINIMUM_WARMUP_DAYS,"
+                    + "G_ITEM_MASTER_EXT.REQUALIFICATION_LIMIT, "
+                    + "G_ITEM_MASTER_EXT.ROOM_LIFE_MINUTES, "
+                    + "G_ITEM_MASTER_EXT.ROOM_LIFE_WARNING_MINUTES, "
+                    + "G_ITEM_MASTER_EXT.SHELF_LIFE_DAYS_WIP,"
+                    + "G_ITEM_MASTER_EXT.SHELF_LIFE_WARNING_DAYS,"
+                    + "G_ITEM_MASTER_EXT.TEMPERATURE_CONTROLLED_ITEM,"
+                    + "CAST ('xxx' AS VARCHAR2(9)) AS MODEL_LOGINID \n" +
+                                " FROM G_ITEM_MASTER LEFT JOIN G_ITEM_MASTER_EXT ON G_ITEM_MASTER_EXT.BUSINESS_UNIT = G_ITEM_MASTER.BUSINESS_UNIT AND G_ITEM_MASTER_EXT.PART_NUMBER = G_ITEM_MASTER.PART_NUMBER\n"
+                    + " WHERE \n");
         }
 
-        sql.append(" (BUSINESS_UNIT IN (:businessUnitList))");
+        sql.append(" (G_ITEM_MASTER.BUSINESS_UNIT IN (:businessUnitList))");
         sql.append(" AND (R_STATUS = :RStatus) ");
         if(!isNullorEmpty(request.getPartNumber())){
             if(request.getPartNumber().contains("_") || request.getPartNumber().contains("%")){
-                sql.append(" AND (PART_NUMBER like :partNumber) ");
+                sql.append(" AND (G_ITEM_MASTER.PART_NUMBER like :partNumber) ");
             }
             else{
-                sql.append(" AND (PART_NUMBER = :partNumber) ");
+                sql.append(" AND (G_ITEM_MASTER.PART_NUMBER = :partNumber) ");
             }
         }
         
@@ -1967,10 +2003,10 @@ public class ItemDAO extends BaseDAO {
         }
         
         if(!isNullorEmpty(request.getSupplierPartNumber()) || !isNullorEmpty(request.getMfgPartNumber())){
-            sql.append(" AND PART_NUMBER IN\n" +
+            sql.append(" AND G_ITEM_MASTER.PART_NUMBER IN\n" +
                             "  (SELECT PART_NUMBER\n" +
                             "   FROM G_ALT_ITEM\n" +
-                            "      WHERE      AND (BUSINESS_UNIT IN (:businessUnitList))\n" +
+                            "      WHERE (BUSINESS_UNIT IN (:businessUnitList))\n" +
                             "        AND (R_STATUS = 'A') \n ");
                     if(!isNullorEmpty(request.getSupplierPartNumber())){
                         if(request.getSupplierPartNumber().contains("%") || request.getSupplierPartNumber().contains("_")){
@@ -1989,6 +2025,7 @@ public class ItemDAO extends BaseDAO {
                             sql.append(" AND (MFG_PART_NUMBER = :mfgPartNumber)\n");
                         }
                     }
+                    sql.append(")\n");
         }
         
         if(!isNullorEmpty(request.getEndUsePartModelNumberLoginId()) || !isNullorEmpty(request.getEmailReceipt())){
@@ -2009,7 +2046,7 @@ public class ItemDAO extends BaseDAO {
                 sql.append(" ) ");
         }
         
-        sql.append(" ORDER BY PART_NUMBER \n ");
+        sql.append(" ORDER BY G_ITEM_MASTER.PART_NUMBER \n ");
         
         if ( ConnectionStats.USED_DATABASE.equals( ConnectionStats.SUPPORTED_DATABASES.ORACLE ) ) {
             sql.append( " ) WHERE ROWNUM <= 1000 ");

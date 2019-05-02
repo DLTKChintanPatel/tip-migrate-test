@@ -1,4 +1,4 @@
-// LINT_TAG 955B7BF3EEBC8C173B0160D4EF05890CA2413A25A7A908BE967FF45788B79B3F
+// LINT_TAG 5EBF391A38B61D00A4608C081F003A2F97BCE00A683E2DCD98E34C4841F86817
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -6,33 +6,33 @@
  */
 package com.tiptech.tipqaweb.controller.codemaintenance;
 
-import com.tiptech.tipqadatamodel.dto.BaseDTO;
-import com.tiptech.tipqadatamodel.dto.SpcMachineDeleteOrReactivateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SpcMachineListRequestDTO;
-import com.tiptech.tipqadatamodel.dto.SpcPointListRequestDTO;
-import com.tiptech.tipqaservices.dto.SpcMachineListResponseDTO;
+import com.tiptech.tipqadatamodel.dto.SpcMachineDeleteOrReactivateRequestDTO;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
-import com.tiptech.tipqaservices.dto.SpcCriteriaListRequestDTO;
-import com.tiptech.tipqaservices.dto.SpcCriteriaListResponseDTO;
-import com.tiptech.tipqaservices.dto.SpcCriteriaUpdateRequestDTO;
-import com.tiptech.tipqaservices.dto.SpcCriteriaUpdateResponseDTO;
-import com.tiptech.tipqaservices.dto.SpcMachineUpdateRequestDTO;
-import com.tiptech.tipqaservices.dto.SpcMachineUpdateResponseDTO;
-import com.tiptech.tipqaservices.dto.SpcNumResultListRequestDTO;
-import com.tiptech.tipqaservices.dto.SpcNumResultListResponseDTO;
-import com.tiptech.tipqaservices.dto.SpcNumResultRegisterRequestDTO;
-import com.tiptech.tipqaservices.dto.SpcNumResultRegisterResponseDTO;
-import com.tiptech.tipqaservices.dto.SpcSessionListRequestDTO;
-import com.tiptech.tipqaservices.dto.SpcSessionListResponseDTO;
-import com.tiptech.tipqaservices.dto.SpcSessionUpdateRequestDTO;
-import com.tiptech.tipqaservices.dto.SpcSessionUpdateResponseDTO;
+import com.tiptech.tipqadatamodel.dto.BaseDTO;
+import com.tiptech.tipqadatamodel.dto.SpcSubgroupListRequestDTO;
+import com.tiptech.tipqadatamodel.dto.SpcPointListRequestDTO;
 import com.tiptech.tipqaservices.dto.SpcSetupListRequestDTO;
 import com.tiptech.tipqaservices.dto.SpcSetupListResponseDTO;
 import com.tiptech.tipqaservices.dto.SpcSetupSaveRequestDTO;
 import com.tiptech.tipqaservices.dto.SpcSetupSaveResponseDTO;
-import com.tiptech.tipqadatamodel.dto.SpcSubgroupListRequestDTO;
-import com.tiptech.tipqaservices.dto.SpcPointListResponseDTO;
+import com.tiptech.tipqaservices.dto.SpcMachineListResponseDTO;
+import com.tiptech.tipqaservices.dto.SpcMachineUpdateRequestDTO;
+import com.tiptech.tipqaservices.dto.SpcMachineUpdateResponseDTO;
 import com.tiptech.tipqaservices.dto.SpcSubgroupListResponseDTO;
+import com.tiptech.tipqaservices.dto.SpcPointListResponseDTO;
+import com.tiptech.tipqaservices.dto.SpcCriteriaListRequestDTO;
+import com.tiptech.tipqaservices.dto.SpcCriteriaListResponseDTO;
+import com.tiptech.tipqaservices.dto.SpcCriteriaUpdateRequestDTO;
+import com.tiptech.tipqaservices.dto.SpcCriteriaUpdateResponseDTO;
+import com.tiptech.tipqaservices.dto.SpcSessionListRequestDTO;
+import com.tiptech.tipqaservices.dto.SpcSessionListResponseDTO;
+import com.tiptech.tipqaservices.dto.SpcNumResultListRequestDTO;
+import com.tiptech.tipqaservices.dto.SpcNumResultListResponseDTO;
+import com.tiptech.tipqaservices.dto.SpcNumResultRegisterRequestDTO;
+import com.tiptech.tipqaservices.dto.SpcNumResultRegisterResponseDTO;
+import com.tiptech.tipqaservices.dto.SpcSessionUpdateRequestDTO;
+import com.tiptech.tipqaservices.dto.SpcSessionUpdateResponseDTO;
 import com.tiptech.tipqaservices.service.SpcService;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -51,8 +51,12 @@ public class SpcController {
 
     final static Logger logger = LogManager.getLogger(SpcController.class);
 
+    private final SpcService spcService;
+
     @Autowired
-    private SpcService spcService;
+    public SpcController(SpcService spcService) {
+        this.spcService = spcService;
+    }
 
     @RequestMapping(value = "/spc/listSpcSetups", method = RequestMethod.PUT)
     public SpcSetupListResponseDTO listSpcSetups(@RequestBody SpcSetupListRequestDTO request) {

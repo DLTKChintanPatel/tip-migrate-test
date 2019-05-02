@@ -1,4 +1,4 @@
-// LINT_TAG E64ABFDFE28FDDFA8986399C536AA72CF57016FB6E68F91FEE4377AECA3A78F3
+// LINT_TAG 775B12FF7A9CE9C192AA5B0E462103242221DEF875E6266B5EA55EE47047C700
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -57,7 +57,7 @@ public class InspectionUtilService {
                 || StringHelper.isNullorEmpty(operationCode)
                 || stepOrder == 0
                 || subStepOrder == 0) {
-            logger.debug("Unable to update WO And WOOperationStep records due to insufficient inputs.");
+            logger.debug("Unable to updateRelation WO And WOOperationStep records due to insufficient inputs.");
             return;
         }
 
@@ -140,7 +140,7 @@ public class InspectionUtilService {
                 || StringHelper.isNullorEmpty(operationCode)
                 || stepOrder == 0
                 || subStepOrder == 0) {
-            logger.debug("Unable to update WO And WOOperationStep records due to insufficient inputs.");
+            logger.debug("Unable to updateRelation WO And WOOperationStep records due to insufficient inputs.");
             return;
         }
 

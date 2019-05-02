@@ -1,4 +1,4 @@
-// LINT_TAG 48484B548D3C0FD140F53C6EBB83C337188EB270C4DFDDA15FF082DB3A4BC31A
+// LINT_TAG E7126124EC77CE01D3A7199FEFECFAE57426C89FC64D5463F396795BEE3268AD
 package com.tiptech.tipqaweb.controller;
 
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
@@ -77,6 +77,9 @@ import com.tiptech.tipqaservices.dto.RiRecordAuditListRequestDTO;
 import com.tiptech.tipqaservices.dto.RiSkipLotTmplUpdateRequestDTO;
 import com.tiptech.tipqaservices.dto.RiSkipLotTmplUpdateResponseDTO;
 import com.tiptech.tipqaservices.dto.RiTransactHistListRequestDTO;
+import com.tiptech.tipqadatamodel.dto.AssociatedInventoryRequestDTO;
+import com.tiptech.tipqadatamodel.dto.AssociatedInventoryResponseDTO;
+import com.tiptech.tipqadatamodel.dto.UpdateAssociatedInventoriesRequestDTO;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -941,4 +944,34 @@ public class ReceivingInspectionController {
         return response;
     }
     
+    
+    @RequestMapping(value = "ri/getAssociatedInventories", method = RequestMethod.PUT)
+    public AssociatedInventoryResponseDTO getAssociatedInventories(@RequestBody AssociatedInventoryRequestDTO req) {
+        AssociatedInventoryResponseDTO response = null;
+        try {
+            if(req != null && req.validate()) {
+                response = receivingInspectionService.getAssociatedInventories(req);
+            }
+        } catch (Throwable e) {
+            response = new AssociatedInventoryResponseDTO();
+            logger.error(e.getMessage(), e);
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "ri/updateAssociatedInventories", method = RequestMethod.PUT)
+    public BaseDTO updateAssociatedInventories(@RequestBody UpdateAssociatedInventoriesRequestDTO req) {
+        BaseDTO response = null;
+        try {
+            if(req != null && req.validate()) {
+                receivingInspectionService.updateInventoryAndTraceable(req);
+            }
+        } catch (Throwable e) {
+            response = new BaseDTO();
+            logger.error(e.getMessage(), e);
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
 }

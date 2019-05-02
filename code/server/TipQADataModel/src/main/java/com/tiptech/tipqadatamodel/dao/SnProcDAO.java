@@ -1,4 +1,4 @@
-// LINT_TAG 2339AB38D507AAFC935FC43C9080B0B91B0B0AF8A1EF01EC8A4D2D2A3B8AAB60
+// LINT_TAG FD91283C9E6094E4A93539A9E486EBC21B8A20661AFE1613A715FEEAEF664EDF
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -7,6 +7,7 @@
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GBusinessUnit;
+import com.tiptech.tipqadatamodel.domain.GHostSerialAssignments;
 import com.tiptech.tipqadatamodel.domain.GOperation;
 import com.tiptech.tipqadatamodel.domain.GSerialAssign;
 import com.tiptech.tipqadatamodel.domain.GSerialAssignAudit;
@@ -980,8 +981,8 @@ public class SnProcDAO extends BaseDAO {
             SnProcRequestDTO snProcRequest = new SnProcRequestDTO();
             snProcRequest.setBusinessUnit( businessUnit );
             // Passed in partNumber may not be the same as serialAssign part number
-            //  When updating gSerialAssign, we want to get the old record & update it with new part number
-            //  For snTransCurr, we want to find using the new part number. If record exists then update, else write a new one
+            //  When updating gSerialAssign, we want to get the old record & updateRelation it with new part number
+            //  For snTransCurr, we want to find using the new part number. If record exists then updateRelation, else write a new one
             snProcRequest.setPartNumber( partNumber );
 
             for ( GSerialAssign gSerialAssign : request ) {
@@ -1634,4 +1635,13 @@ public class SnProcDAO extends BaseDAO {
         return records;
     }
     
+    public Long saveGHostSerialAssignment ( GHostSerialAssignments hostSerialAssign, Session session ) throws Exception {
+        Long response = new Long( 0 );
+        ZNextId zNextId = getNext( "G_HOST_SERIAL_ASSIGNMENTS", hostSerialAssign.getBusinessUnit(), "TRANS_ID" );
+        hostSerialAssign.setTransId(zNextId.getNextId() );
+        session.save( hostSerialAssign );
+        response = hostSerialAssign.getTransId();
+        return response;
+    }
+
 }

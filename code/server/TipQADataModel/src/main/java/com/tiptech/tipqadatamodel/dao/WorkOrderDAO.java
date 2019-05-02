@@ -1,6 +1,10 @@
-// LINT_TAG 92853EC413BBCA2313946001D7B09E29CDB4358327E16EFE10C5FF1F8E1C8EA6
+// LINT_TAG A360CBF90DAB0DC8D5EC5F3B44464CD546B851646019D8A8A7272D9AF2978F28
 package com.tiptech.tipqadatamodel.dao;
 
+import com.tiptech.tipqadatamodel.util.ConnectionStats;
+import com.tiptech.tipqadatamodel.util.EnumTypes;
+import com.tiptech.tipqadatamodel.util.ProjectAccess;
+import com.tiptech.tipqadatamodel.util.StringHelper;
 import com.tiptech.tipqadatamodel.domain.GWorkOrderOperationSteps;
 import com.tiptech.tipqadatamodel.domain.GWorkOrderType;
 import com.tiptech.tipqadatamodel.domain.GWorkOrders;
@@ -8,6 +12,7 @@ import com.tiptech.tipqadatamodel.domain.GWorkOrdersPickList;
 import com.tiptech.tipqadatamodel.domain.SnBomLower;
 import com.tiptech.tipqadatamodel.domain.SnTransCurr;
 import com.tiptech.tipqadatamodel.domain.ZNextId;
+import com.tiptech.tipqadatamodel.dto.MaterialAllocationWorkOrderDTO;
 import com.tiptech.tipqadatamodel.dto.UpdateWorkOrderOperationStepsRequestDTO;
 import com.tiptech.tipqadatamodel.dto.WoOpStepResultDTO;
 import com.tiptech.tipqadatamodel.dto.WorkListResults;
@@ -20,10 +25,7 @@ import com.tiptech.tipqadatamodel.dto.WorkOrderQueryResult;
 import com.tiptech.tipqadatamodel.dto.WorkOrderTravelerDetailReportDTO;
 import com.tiptech.tipqadatamodel.dto.WorkOrderTravelerInProcessInspectionDTO;
 import com.tiptech.tipqadatamodel.dto.WorkOrderTravelerTransactionSequencesDTO;
-import com.tiptech.tipqadatamodel.util.ConnectionStats;
-import com.tiptech.tipqadatamodel.util.EnumTypes;
-import com.tiptech.tipqadatamodel.util.ProjectAccess;
-import com.tiptech.tipqadatamodel.util.StringHelper;
+
 import java.math.BigDecimal;
 import java.sql.SQLException;
 import java.text.DateFormat;
@@ -33,7 +35,12 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.Date;
 import java.util.List;
+
 import static java.util.Objects.isNull;
+import javax.persistence.criteria.CriteriaBuilder;
+import javax.persistence.criteria.CriteriaQuery;
+import javax.persistence.criteria.Predicate;
+import javax.persistence.criteria.Root;
 import org.apache.commons.lang.StringUtils;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -1779,5 +1786,163 @@ public class WorkOrderDAO extends BaseDAO {
             responseList.add(record);
         }
         return responseList;
+    }
+    
+    public List<GWorkOrders> getOpenWorkOrders(String operationCode, String stepOrder,
+            String stepOrderSub, List<String> businessUnitList, String businessUnit) {
+
+        StringBuilder sb = new StringBuilder(2048);
+        sb.append(" SELECT * FROM G_WORK_ORDERS ");
+        sb.append(" WHERE G_WORK_ORDERS.BUSINESS_UNIT = :businessUnit ");
+        sb.append(" AND G_WORK_ORDERS.R_STATUS = 'A' ");
+        sb.append(" AND G_WORK_ORDERS.WORK_ORDER_STATUS <> 'CLS' ");
+        sb.append(" AND (SELECT COUNT(G_WORK_ORDER_OPERATION_STEPS.G_WORK_ORDER_OPER_STEPS_PK) \n");
+        sb.append(" FROM G_WORK_ORDER_OPERATION_STEPS \n ");
+        sb.append(" LEFT JOIN G_OPERATION_HIST \n ");
+        sb.append(" ON     (G_WORK_ORDER_OPERATION_STEPS.OPERATION_CODE = \n ");
+        sb.append(" G_OPERATION_HIST.OPERATION_CODE) \n ");
+        sb.append(" AND (G_WORK_ORDER_OPERATION_STEPS.OPCODE_REVISION = \n ");
+        sb.append(" G_OPERATION_HIST.REVISION) \n ");
+        sb.append(" AND (G_OPERATION_HIST.BUSINESS_UNIT IN (:businessUnitList)) \n ");
+        sb.append(" WHERE G_WORK_ORDER_OPERATION_STEPS.STEP_SN IN \n ");
+        sb.append(" (  SELECT MAX (STEP_SN) \n ");
+        sb.append(" FROM G_WORK_ORDER_OPERATION_STEPS \n ");
+        sb.append(" WHERE     WORK_ORDER = G_WORK_ORDERS.WORK_ORDER \n ");
+        sb.append(" AND BUSINESS_UNIT = :businessUnit \n ");
+        sb.append(" AND ROUTE_REV <= G_WORK_ORDERS.ROUTE_REV \n ");
+        sb.append(" GROUP BY GROUP_ID) \n ");
+        sb.append(" AND (G_WORK_ORDER_OPERATION_STEPS.STEP_ORDER = :stepOrder) \n ");
+        sb.append(" AND (G_WORK_ORDER_OPERATION_STEPS.OPERATION_CODE = :operationCode) \n ");
+        sb.append(" AND (G_WORK_ORDER_OPERATION_STEPS.STEP_ORDER_SUB = :stepOrderSub) \n ");
+        sb.append(" AND (G_WORK_ORDER_OPERATION_STEPS.OPERATION_STATUS IN ('W','S')) \n ");
+        sb.append(" AND (G_WORK_ORDER_OPERATION_STEPS.BUSINESS_UNIT = :businessUnit) \n ");
+        sb.append(" AND (G_WORK_ORDER_OPERATION_STEPS.R_STATUS = 'A') ) > 0 \n ");
+
+        String sql = sb.toString();
+
+        Session session = sessionFactory.getCurrentSession();
+        NativeQuery query = session.createNativeQuery(sql, GWorkOrders.class);
+        query.setParameterList("businessUnitList", businessUnitList);
+        query.setParameter("businessUnit", businessUnit);
+        query.setParameter("stepOrder", stepOrder);
+        query.setParameter("operationCode", operationCode);
+        query.setParameter("stepOrderSub", stepOrderSub);
+
+        List<GWorkOrders> resultList = query.list();
+        return resultList;
+}
+    
+    public List<GWorkOrders> getOpenWorkOrders(String routeCode, Long routeNumber, Long routeRev, List<String> businessUnitList) {
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));
+        conditions.add(new QueryCondition(ConditionType.NE, "workOrderStatus", "CLS"));
+        conditions.add(new QueryCondition(ConditionType.EQ, "RStatus", "A"));
+        conditions.add(new QueryCondition(ConditionType.EQ, "templateRouteCodeUsed", routeCode));
+        conditions.add(new QueryCondition(ConditionType.EQ, "templateRouteNumberUsed", routeNumber));
+        conditions.add(new QueryCondition(ConditionType.EQ, "templateRouteRevUsed", routeRev));
+        return queryList(GWorkOrders.class, conditions);
+    }
+    
+    public List<WoOpStepResultDTO> getWoOpStepRelForMassUpdate(String workOrder, String operationCode, String stepOrder,
+            String stepOrderSub, long routeRev, List<String> businessUnitList, String businessUnit, boolean fromRoutingScreen) {
+
+        StringBuilder sb = new StringBuilder(2048);
+
+        sb.append(" SELECT G_WORK_ORDER_OPERATION_STEPS.*, G_OPERATION_HIST.OPERATION_DESC, G_OPERATION_HIST.PREVENT_IF_PRIOR_INCOMPLETE \n");
+        sb.append(" FROM G_WORK_ORDER_OPERATION_STEPS \n ");
+        sb.append(" LEFT JOIN G_OPERATION_HIST \n ");
+        sb.append(" ON     (G_WORK_ORDER_OPERATION_STEPS.OPERATION_CODE = \n ");
+        sb.append(" G_OPERATION_HIST.OPERATION_CODE) \n ");
+        sb.append(" AND (G_WORK_ORDER_OPERATION_STEPS.OPCODE_REVISION = \n ");
+        sb.append(" G_OPERATION_HIST.REVISION) \n ");
+        sb.append(" AND (G_OPERATION_HIST.BUSINESS_UNIT IN (:businessUnitList)) \n ");
+        sb.append(" WHERE G_WORK_ORDER_OPERATION_STEPS.STEP_SN IN \n ");
+        sb.append(" (  SELECT MAX (STEP_SN) \n ");
+        sb.append(" FROM G_WORK_ORDER_OPERATION_STEPS \n ");
+        sb.append(" WHERE     WORK_ORDER = :workOrder \n ");
+        if (fromRoutingScreen == true) {
+            sb.append(" AND BUSINESS_UNIT IN (:businessUnitList) \n ");
+        } else {
+            sb.append(" AND BUSINESS_UNIT = :businessUnit \n ");
+        }
+        sb.append(" AND ROUTE_REV <= :routeRev \n ");
+        sb.append(" GROUP BY GROUP_ID) \n ");
+        if (fromRoutingScreen == true) {
+            sb.append(" AND (G_WORK_ORDER_OPERATION_STEPS.OPERATION_STATUS IN ('W')) \n ");
+            sb.append(" AND (G_WORK_ORDER_OPERATION_STEPS.BUSINESS_UNIT IN (:businessUnitList) ) \n ");
+        } else {
+            sb.append(" AND (G_WORK_ORDER_OPERATION_STEPS.STEP_ORDER = :stepOrder) \n ");
+            sb.append(" AND (G_WORK_ORDER_OPERATION_STEPS.OPERATION_CODE = :operationCode) \n ");
+            sb.append(" AND (G_WORK_ORDER_OPERATION_STEPS.STEP_ORDER_SUB = :stepOrderSub) \n ");
+            sb.append(" AND (G_WORK_ORDER_OPERATION_STEPS.OPERATION_STATUS IN ('W','S')) \n ");
+            sb.append(" AND (G_WORK_ORDER_OPERATION_STEPS.BUSINESS_UNIT = :businessUnit) \n ");
+        }
+        sb.append(" AND (G_WORK_ORDER_OPERATION_STEPS.R_STATUS = 'A') \n ");
+        sb.append(" ORDER BY STEP_ORDER, STEP_ORDER_SUB ");
+
+        String sql = sb.toString();
+
+        Session session = sessionFactory.getCurrentSession();
+        NativeQuery query = session.createNativeQuery(sql);
+        query.setParameterList("businessUnitList", businessUnitList);
+        query.setParameter("workOrder", workOrder);
+        query.setParameter("routeRev", routeRev);
+        if (fromRoutingScreen == false) {
+            query.setParameter("businessUnit", businessUnit);
+            query.setParameter("stepOrder", stepOrder);
+            query.setParameter("operationCode", operationCode);
+            query.setParameter("stepOrderSub", stepOrderSub);
+        }
+        List<Object[]> queryResult = query.list();
+
+        List<WoOpStepResultDTO> resultList = new ArrayList<>();
+        for (Object[] element : queryResult) {
+            WoOpStepResultDTO record = new WoOpStepResultDTO(element);
+            resultList.add(record);
+        }
+        return resultList;
+    }
+
+    public GWorkOrders getActiveWorkOrder(String workOrder, List<String> businessUnitList) {
+        Session session = sessionFactory.getCurrentSession();
+        CriteriaBuilder builder = session.getCriteriaBuilder();
+        CriteriaQuery<GWorkOrders> criteria = builder.createQuery(GWorkOrders.class);
+        Root<GWorkOrders> root = criteria.from(GWorkOrders.class);
+        List<Predicate> predicates = new ArrayList<>(3);
+        predicates.add(builder.in(root.get("workOrder")).value(workOrder));
+        predicates.add(builder.in(root.get("businessUnit")).value(businessUnitList));
+        predicates.add(builder.in(root.get("RStatus")).value("A"));
+        criteria.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
+        GWorkOrders response = session.createQuery(criteria).uniqueResult();
+        return response;
+    }
+    
+    public MaterialAllocationWorkOrderDTO getMaterialAllocationWorkOrder(String workOrder, List<String> businessUnitList) {
+        StringBuilder sql = new StringBuilder(1024);
+        sql.append("SELECT G_WORK_ORDERS.G_WORK_ORDERS_PK,");
+        sql.append("        G_WORK_ORDERS.WORK_ORDER,");
+        sql.append("        G_WORK_ORDERS.PART_NUMBER,");
+        sql.append("        G_WORK_ORDERS.ORDER_QTY,");
+        sql.append("        G_WORK_ORDERS.JOBDATE,");
+        sql.append("        G_ITEM_MASTER.PART_DESC");
+        sql.append("        FROM G_WORK_ORDERS");
+        sql.append("        LEFT JOIN G_ITEM_MASTER");
+        sql.append("        ON G_WORK_ORDERS.PART_NUMBER = G_ITEM_MASTER.PART_NUMBER");
+        sql.append("        AND G_WORK_ORDERS.BUSINESS_UNIT = G_ITEM_MASTER.BUSINESS_UNIT");
+        sql.append("        WHERE WORK_ORDER = :workOrder");
+        sql.append("        AND G_WORK_ORDERS.BUSINESS_UNIT IN ( :businessUnitList )");
+        sql.append("        AND G_WORK_ORDERS.R_STATUS = 'A'");
+        Session session = sessionFactory.getCurrentSession();
+        NativeQuery query = session.createNativeQuery(sql.toString());
+        query.setParameter("workOrder", workOrder);
+        query.setParameter("businessUnitList", businessUnitList);
+        List<Object[]> queryResult = query.list();
+        MaterialAllocationWorkOrderDTO response;
+        if(queryResult.size() > 0) {
+            response = new MaterialAllocationWorkOrderDTO(queryResult.get(0));
+        } else {
+            response = null;
+        }
+        return response;
     }
 }
