@@ -1,7 +1,8 @@
-// LINT_TAG F74E01D4CE6F6765FF1CFB570651DEF273BC7A0182A3619B41359B16B9A7B296
+// LINT_TAG ACF7388F6BB2C3A799222B744010237725D160580C881157D959F7BF04A3B293
 'use strict';
 
 import masterDataController from '../masterData.controller';
+import {openWorkOrderFindForm} from './../../common/workOrderFindForm/workOrderFindForm.controller';
 
 class MdManufacturingPlanController extends masterDataController {
     constructor(name, dataService, mdManufacturingPlanDomain, mdManufacturingPlanService, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService) {
@@ -179,7 +180,9 @@ class MdManufacturingPlanController extends masterDataController {
     }
 
     disabledPriorReleasedPlan() {
-        return this.domain.currentSelectedRecord.planRevision < 2;
+        return this.objectIsEmpty(this.domain.currentSelectedRecord) || this.domain.currentSelectedRecord.planApprovalStatus == 'APPROVED' || this.domain.currentSelectedRecord.planRevision < 2
+        || this.domain.mdSetup.alwPriorRlsPlan == 'F' || this.domain.currentSelectedRecord.priorPlanOnHoldValue == 'T'
+        || this.domain.currentSelectedRecord.planRevision != this.domain.currentSelectedRecord.latestPlanRevision;
     }
 
     canUpdatePlan() {
@@ -238,9 +241,24 @@ class MdManufacturingPlanController extends masterDataController {
     }
 
     applyPriorReleasedPlan() {
+        this.showWarningMessage("APPLY_PRIOR_RELEASED_PLAN_WARNING_MESSAGE", this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
+            if(response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                this.openWorkOrderFindForm();
+            }
+        });
+    }
+
+    selectWorkOrderFind(selectedRows) {
+        angular.element('WorkOrderFind').modal('hide');
+        let workOrders = [];
+        if(selectedRows != null && selectedRows.length > 0) {
+            workOrders = selectedRows.map(item => item.workOrder);
+        }
+
         let params = {
             manufacturingPlan: this.domain.currentSelectedRecord,
-            businessUnit: this.userData.businessUnit
+            businessUnit: this.userData.businessUnit,
+            workOrders: workOrders
         }
 
         this.service.applyPriorReleasedManufacturingPlan(params).then(data => {
@@ -249,7 +267,20 @@ class MdManufacturingPlanController extends masterDataController {
             } else {
                 alert("OK");
             }
-        })
+        });
+    }
+
+    openWorkOrderFindForm() {
+        let findForm = {
+            partNumber: this.domain.currentSelectedRecord.partNumber,
+            disablePartNumber: true,
+            partRevision: this.domain.currentSelectedRecord.partRevision,
+            disablePartRevision: true,
+            alternate: this.domain.currentSelectedRecord.alternate,
+            alternate: true
+        }
+        openWorkOrderFindForm(this, null, null, null, true, findForm, true);
+        angular.element('WorkOrderFind').modal('show');
     }
 }
 

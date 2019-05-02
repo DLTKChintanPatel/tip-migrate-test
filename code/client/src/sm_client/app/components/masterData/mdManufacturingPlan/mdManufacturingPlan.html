@@ -40,7 +40,7 @@
         <div class="col-md-6">
             <button class="btn btn-primary" ng-attr-title="{{vm.vari[0].UPDATE_PLAN}}" ng-disabled="!vm.canUpdatePlan()" ng-click="vm.updatePlanClick()">{{vm.vari[0].UPDATE_PLAN}}</button>
             <button class="btn btn-primary" ng-attr-title="{{vm.vari[0].CANCEL_PLAN_REVISION}}" ng-click="vm.cancelPlanRevision()">{{vm.vari[0].CANCEL_PLAN_REVISION}}</button>
-            <button class="btn btn-primary" ng-attr-title="{{vm.vari[0].APPLY_PRIOR_RELEASED_PLAN}}">{{vm.vari[0].APPLY_PRIOR_RELEASED_PLAN}}</button>
+            <button class="btn btn-primary" ng-attr-title="{{vm.vari[0].APPLY_PRIOR_RELEASED_PLAN}}" ng-click="vm.applyPriorReleasedPlan()" ng-disabled="vm.disabledPriorReleasedPlan()">{{vm.vari[0].APPLY_PRIOR_RELEASED_PLAN}}</button>
         </div>
         <div class="col-md-6" style="padding-top: 20px">
             <div dx-check-box="{bindingOptions: {disabled: 'vm.disabledPriorReleasedPlan()'}}" ng-model="vm.domain.currentSelectedRecord.priorPlanOnHoldValue"></div>
@@ -110,3 +110,6 @@
     </div>
     <ui-view></ui-view>
 </div>
+
+
+<tipworkorderfindform lang="vm.vari[0]" pagescope="vm"></tipworkorderfindform>
