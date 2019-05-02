@@ -40,7 +40,7 @@ class PlanningTypeFormViewController extends PlanningTypeController {
         this.timeout(() => {
             this.record = angular.copy(record);
             this.isDefault = this.record.isDefault == "T" ? true : false;
-            if(this.userData.menuAccessMap.MDfrmPartCriticalityCode953 && this.userData.menuAccessMap.MDfrmPartCriticalityCode953.accessType == 'E' && this.userData.businessUnit == this.record.businessUnit && this.record.rStatus != "I") {
+            if(this.userData.menuAccessMap.MDfrmPlanningType953 && this.userData.menuAccessMap.MDfrmPlanningType953.accessType == 'E' && this.userData.businessUnit == this.record.businessUnit && this.record.rStatus != "I") {
                 this.domain.isScreenReadOnly = false;
             } else {
                 this.domain.isScreenReadOnly = true;

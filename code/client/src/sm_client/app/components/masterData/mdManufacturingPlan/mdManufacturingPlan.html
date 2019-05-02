@@ -17,7 +17,7 @@
                 <button class="btn" ng-attr-title="{{vm.vari[0].END}}" ng-disabled="!vm.allowNext()" ng-click="vm.lastRecord()">
                     <i class="glyphicon glyphicon-step-forward noMargin"></i>
                 </button>
-                <button class="btn" ng-attr-title="{{vm.vari[0].NEW}}" ng-disabled="vm.domain.recordEdited || !(vm.userData.menuAccessMap.MDfrmPartCriticalityCode953 && vm.userData.menuAccessMap.MDfrmPartCriticalityCode953.accessType == 'E')" ng-hide="vm.domain.currentSelectedRecord.rStatus == 'I'" ng-click="vm.addNewRecord()" >
+                <button class="btn" ng-attr-title="{{vm.vari[0].NEW}}" ng-disabled="vm.domain.recordEdited || !(vm.userData.menuAccessMap.MDfrmManufacturingPlan953 && vm.userData.menuAccessMap.MDfrmManufacturingPlan953.accessType == 'E')" ng-hide="vm.domain.currentSelectedRecord.rStatus == 'I'" ng-click="vm.addNewRecord()" >
                     <i class="glyphicon glyphicon-plus noMargin"></i>
                 </button>
                 <button class="btn" ng-attr-title="{{vm.vari[0].DELETE}}" ng-disabled="vm.domain.recordEdited || vm.domain.isScreenReadOnly" ng-hide="vm.domain.currentSelectedRecord.rStatus == 'I'" ng-click="vm.openDeleteConfirmModal()">
@@ -32,7 +32,7 @@
                 <button class="btn" ng-attr-title="{{vm.vari[0].AUDIT_HISTORY}}" ng-disabled="!vm.domain.recordEdited || vm.domain.isScreenReadOnly" ng-hide="vm.domain.currentSelectedRecord.rStatus == 'I'" ng-click="">
                     <i class="fa fa-history noMargin"></i>
                 </button>
-                <button class="btn btn-primary" title="{{vm.vari[0].REACTIVATE}}" ng-disabled="!(vm.userData.menuAccessMap.MDfrmPartCriticalityCode953 && vm.userData.menuAccessMap.MDfrmPartCriticalityCode953.accessType == 'E') || vm.domain.currentSelectedRecord.businessUnit != vm.userData.businessUnit" ng-hide="!vm.domain.currentSelectedRecord.rStatus || vm.domain.currentSelectedRecord.rStatus != 'I'" ng-click="vm.deleteOrReactivateManufacturingPlan('A')">{{ vm.vari[0].REACTIVATE }}</i></button>
+                <button class="btn btn-primary" title="{{vm.vari[0].REACTIVATE}}" ng-disabled="!(vm.userData.menuAccessMap.MDfrmManufacturingPlan953 && vm.userData.menuAccessMap.MDfrmManufacturingPlan953.accessType == 'E') || vm.domain.currentSelectedRecord.businessUnit != vm.userData.businessUnit" ng-hide="!vm.domain.currentSelectedRecord.rStatus || vm.domain.currentSelectedRecord.rStatus != 'I'" ng-click="vm.deleteOrReactivateManufacturingPlan('A')">{{ vm.vari[0].REACTIVATE }}</i></button>
             </div>
         </div>
     </div>

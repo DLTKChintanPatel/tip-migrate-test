@@ -17,7 +17,7 @@ class ProgramToPlanApprovalRelationController extends ComponentController {
         this.userData = this.dataService.getUser().getUserData();
         this.vari = this.dataService.returnLanguage();
 
-        if ( this.userData.menuAccessMap.NCfrmProjectToProgram199.accessType == "V" || !this.userData.menuAccessMap.NCfrmProjectToProgram199.accessType ) {
+        if ( this.userData.menuAccessMap.MDfrmProgramToPlanAprovalRelation953.accessType == "V" || !this.userData.menuAccessMap.MDfrmProgramToPlanAprovalRelation953.accessType ) {
             this.domain.screenIsViewOnly = true;
         }
     }

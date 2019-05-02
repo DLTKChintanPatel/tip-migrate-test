@@ -1,4 +1,4 @@
-// LINT_TAG D9FC6B20D30B87B3DD01384D42B83F2799CB450D7C5BB2D3FEA1DF6C07AA52EA
+// LINT_TAG 366C80DF3DBBE978201A99268A16F3C0BED4EA406EE41C5E88F2BA813BBA007E
 'use strict';
 import $log from 'hlog';
 import ComponentController from './components/components.controller';
@@ -3982,10 +3982,10 @@ class AppController extends ComponentController {
                                     },
                                     {
                                         //TODO: Add proper menu item access key
-                                        "isVisible": true,
+                                        "isVisible": this.userCanViewPage('MDfrmPlanningType953'),
                                         "name": lang.PLANNING_TYPE,
                                         "url": "app.masterdata.planningtype.planningtypequery",
-                                        "accessType": this.userData.menuAccessMap.MDfrmPartCriticalityCode953 ? this.userData.menuAccessMap.MDfrmPartCriticalityCode953.accessType : "N"
+                                        "accessType": this.getUserAccessTypeValue('MDfrmPlanningType953')
                                     }
                                 ]
                             }
@@ -4057,24 +4057,22 @@ class AppController extends ComponentController {
                                         "accessType": this.userData.menuAccessMap.NCfrmProjectToProgram199 ? this.userData.menuAccessMap.NCfrmProjectToProgram199.accessType : "N"
                                     },
                                     {
-                                        //TODO:
-                                        "isVisible": true,
+                                        "isVisible": this.userCanViewPage('MDfrmProgramToPlanAprovalRelation953'),
                                         "name": lang.PROGRAM_TO_PLAN_APPROVAL_RELATION,
                                         "url": "app.programtoplanapprovalrelation.programtoplanapprovalrelationquery",
-                                        "accessType": 'E'
+                                        "accessType": this.getUserAccessTypeValue('MDfrmProgramToPlanAprovalRelation953')
                                     },
                                     {
-                                        //TODO:
-                                        "isVisible": true,
+                                        "isVisible": this.userCanViewPage('MDfrmPlanningApprovalType953'),
                                         "name": lang.PLANNING_APPROVAL_TYPE,
                                         "url": "app.planningapprovaltype.planningapprovaltypequery",
-                                        "accessType": 'E'
+                                        "accessType": this.getUserAccessTypeValue('MDfrmPlanningApprovalType953')
                                     },
                                     {
-                                        "isVisible": true,
+                                        "isVisible": this.userCanViewPage('MDfrmProjectToPlanApprovalRelation953'),
                                         "name": lang.PROJECT_TO_PLAN_APPROVAL_RELATION,
                                         "url": "app.masterdata.projecttoplanapprovalrelation.projecttoplanapprovalrelationquery",
-                                        "accessType": 'E'
+                                        "accessType": this.getUserAccessTypeValue('MDfrmProjectToPlanApprovalRelation953')
                                     }
                                 ]
                             }
@@ -4098,11 +4096,10 @@ class AppController extends ComponentController {
                                         "accessType": this.userData.menuAccessMap.MDfrmRouting953 ? this.userData.menuAccessMap.MDfrmRouting953.accessType : "N"
                                     },
                                     {
-                                        //TODO: Need to add proper Menu Item Access key
-                                        "isVisible": this.userCanViewPage('MDfrmRouting953'),
+                                        "isVisible": this.userCanViewPage('MDfrmManufacturingPlan953'),
                                         "name": lang.MANUFACTURING_PLAN,
-                                        "url": "app.masterdata.mdmanufacturingplan.mdmanufacturingplanlist",
-                                        "accessType": this.userData.menuAccessMap.MDfrmRouting953 ? this.userData.menuAccessMap.MDfrmRouting953.accessType : "N"
+                                        "url": "app.masterdata.mdmanufacturingplan",
+                                        "accessType": this.getUserAccessTypeValue('MDfrmManufacturingPlan953')
                                     },
                                     {
                                         "isVisible": this.userCanViewPage('SFEtsWOPriority834'),//TODO: need to update
