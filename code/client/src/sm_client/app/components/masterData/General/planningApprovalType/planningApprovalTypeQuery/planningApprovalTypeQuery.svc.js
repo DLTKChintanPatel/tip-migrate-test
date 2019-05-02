@@ -1,4 +1,4 @@
-// LINT_TAG 1210ACE17262DF680A1BAEBFCCF79D7A6D9921F032EA1A6D806E6CC6931EC97D
+// LINT_TAG 82A07327231E3BC25DFECB3F755087DA5F3D1705136AD5A967E8DEC91ADF817F
 'use strict';
 
 class PlanningApprovalTypeQueryService {
@@ -8,7 +8,7 @@ class PlanningApprovalTypeQueryService {
 
     getPlanningApprovalTypeList(params) {
         //TODO
-        return this.dataService.getProgramCodeList(params).then(result => result.data);
+        return this.dataService.getDmCategoryList(params).then(result => result.data);
     }
 
     static factory ( dataService ) {

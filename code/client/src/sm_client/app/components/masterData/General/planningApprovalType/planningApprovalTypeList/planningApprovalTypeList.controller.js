@@ -1,4 +1,4 @@
-// LINT_TAG 7B6549AFC1FEA861B98B68347FA1AF406C52C5CCE71C01AB36CBBA0FB4EFB490
+// LINT_TAG B095421D1A9EEAE73D7D3EA8202C80340FF7DF9255F8B590413A7780B0D15249
 'use strict';
 import $log from 'hlog';
 import PlanningApprovalTypeController from '../planningApprovalType.controller';
@@ -18,64 +18,122 @@ class PlanningApprovalTypeListController extends PlanningApprovalTypeController
         this.location = $location;
         this.planningApprovalTypeListService = planningApprovalTypeListService;
         this.parentScope = $scope.$parent;
+        this.domain = planningApprovalTypeDomain;
 
-        this.planningApprovalTypeGridContainer = this.enums.PLANNING_APPROVAL_TYPE_GRID_CONTAINER;
-        this.planningApprovalTypeGridGenericName = this.enums.PLANNING_APPROVAL_TYPE_GRID_GENERIC_NAME;
+        this.gridParameters = {
+            containerName: this.enums.PLANNING_APPROVAL_TYPE_GRID_CONTAINER,
+            stateGenericName: this.enums.PLANNING_APPROVAL_TYPE_GRID_GENERIC_NAME,
+            lang: this.vari[0],
+            securityGroups: this.securityGroups,
+            savestate: this.saveGridConfigOkClick,
+            deletestate: this.onGridConfigDeleteClick,
+            selectedgridlayoutconfig:
+                this.selectedGridLayoutConfig[
+                this.enums.PLANNING_APPROVAL_TYPE_GRID_CONTAINER]
+        }
         let self = this;
 
-        $scope.$on('APPROVAL_TYPE_RECORD_CHANGES', function (event, arg) {
-            self.changeSelectedRow();
+        this.gridParameters.gridConfig = this.getListGridConfig(this);
+
+        $scope.$on('LANGUAGE_READY', function () {
+            self.vari = self.dataService.returnLanguage();
         });
-        
-        this.loadData();
+
+        //Record Navigated
+        $scope.$on('APPROVAL_TYPE_RECORD_CHANGED', function (event, arg) {
+            let dataGrid = getGridInstance(self.gridParameters.containerName);
+            dataGrid.selectRows(self.domain.currentSelectedRecord, false);
+        });
+
+        //Record Deleted
+        $scope.$on('APPROVAL_TYPE_DELETED', function (event, arg) {
+            self.updateFocusedRow(self.domain.currentSelectedRecord);
+        });
     }
 
-    loadData() {
-        this.planningApprovalTypeGridConfig = this.getPlanningApprovalTypetListGridConfig(this);
+    updateFocusedRow(row) {
+        this.domain.currentSelectedRecord = row;
+        this.domain.currentRecordIndex = this.domain.visibleItems.indexOf(row);
+        let dataGrid = getGridInstance(this.gridParameters.containerName);
+        dataGrid.selectRows(row, false);
+        this.domain.setBrowseModeBtnState();
+        this.domain.formMode = this.enums.FROM_MODE_BROWSE;
     }
 
-    changeSelectedRow() {
-        let dataGrid = getGridInstance(this.planningApprovalTypeGridContainer);
-        dataGrid.selectRows(this.domain.currentSelectedApprovalTypeRecord);
-    }
-
-    getPlanningApprovalTypetListGridConfig(self){
+    getListGridConfig(self) {
         let gridConfig = new GridController().getGridDefaultConfig();
         gridConfig.columns = self.planningApprovalTypeListService.getPlanningApprovalTypeListGridColumns(this.vari[0]);
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
-
+        gridConfig.export = {
+            enabled: true
+        };
         gridConfig.scrolling = {
             mode: 'infinite'
         };
+        gridConfig.height = 450;
+
         gridConfig.bindingOptions = {
             dataSource: 'vm.results'
         };
 
-        gridConfig.onContentReady = (e) => {
-            $log.info('onContentReady');
-            self.domain.originalApprovalTypeGridData = e.component.getVisibleRows().map(row => row.data);
-            if(self.domain.originalApprovalTypeGridData.length > 0){
-                var keys = e.component.getSelectedRowKeys();
-                let lastSelectedRow = self.domain.currentSelectedApprovalTypeRecord;
-                if(keys.length == 0 && (lastSelectedRow == null || angular.equals(lastSelectedRow, {}))){
-                    e.component.selectRowsByIndexes(0);
-                    self.domain.currentSelectedApprovalTypeRecord = e.component.getSelectedRowsData()[0];
-                } else{
-                    e.component.selectRows(self.domain.currentSelectedApprovalTypeRecord, false);
-                }
-            }
-        };
+        gridConfig.stateStoring = initGridStateStoring(self,
+            self.gridParameters.containerName,
+            self.gridParameters.stateGenericName);
 
-        gridConfig.onSelectionChanged = (e) => {
-            $log.info('onSelectionChanged', e);
-            self.domain.currentSelectedApprovalTypeRecord = e.component.getSelectedRowsData()[0];
+
+        gridConfig.onToolbarPreparing = (e) => {
+            getToolBarConfig(e, self,
+                self.gridParameters.containerName,
+                self.gridParameters.stateGenericName,
+                self.gridConfigList,
+                self.vari[0])
         };
 
         gridConfig.onRowClick = (e) => {
-            self.domain.currentSelectedApprovalTypeRecord = e.data;
-            self.navigateToApprovalTypeTab();
+
+            self.updateFocusedRow(e.data);
+
+            if (gridDoubleClick(e)) {
+                this.$state.go('app.planningapprovaltype.planningapprovaltypeformview');
+            }
+        }
+
+        //Focus row in the grid, when visiting the tab
+        let superOnContentReady = gridConfig.onContentReady;
+        gridConfig.onContentReady = (e) => {
+            superOnContentReady(e);
+
+            let grid = getGridInstance(self.gridParameters.containerName);
+            let visibleItems = grid.getDataSource().items();
+            self.domain.visibleItems = visibleItems;
+
+            if (visibleItems.length > 0) {
+                if (self.domain.currentRecordIndex == -1) {
+                    self.updateFocusedRow(grid.getKeyByRowIndex(0));
+                }
+                else {
+                    //There is already some data
+                    let row = self.domain.currentSelectedRecord;
+
+                    if (visibleItems.indexOf(row) == -1) {
+                        //Selected row not in visible list
+                        self.updateFocusedRow(grid.getKeyByRowIndex(0));
+                    }
+                    else {
+                        //Found the selected row
+                        self.updateFocusedRow(row);
+                    }
+                }
+            }
+            else {
+                self.domain.currentSelectedRecord = {};
+                self.domain.currentRecordIndex = -1;
+            }
+
+            self.domain.setBrowseModeBtnState();
         };
+
         return gridConfig;
     }
 }

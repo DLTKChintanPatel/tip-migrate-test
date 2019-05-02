@@ -1,4 +1,4 @@
-// LINT_TAG 5D339AB35C243753D5B4AE6C3E7B1CB1D2A244A9B5684BC1E4A5FBBDB592B649
+// LINT_TAG D46FA56EB8F618D06587366C141CDB22617CCE5F92EB4790A91FE7BD6C12CEC4
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -17,96 +17,92 @@ class PlanningApprovalTypeController extends ComponentController {
         this.userData = this.dataService.getUser().getUserData();
         this.vari = this.dataService.returnLanguage();
 
+        this.domain.setUserData(this.userData);
+        
+        if (!this.vari) {
+            this.initLanguage($timeout);
+        }
+
+        let self = this;
+
+        $scope.$on('UPDATE_LANG', function (event, arg) {
+            self.vari = self.dataService.returnLanguage();
+        });
+
+
         if ( this.userData.menuAccessMap.MDfrmPlanningApprovalType953.accessType == "V" || !this.userData.menuAccessMap.MDfrmPlanningApprovalType953.accessType ) {
             this.domain.screenIsViewOnly = true;
         }
     }
 
-    showWarningMessage(msg, decision) {
-        return this.messageDialogBoxService.show(this.getVariMessage(msg), decision);
+    firstRecord() {
+        this.domain.currentRecordIndex = 0;
+        this.domain.currentSelectedRecord = this.domain.visibleItems[0];
+        this.updateBtnStateAndSendBroadCast();
     }
 
-    navigateToListTab() {
-        this.$state.go('app.planningapprovaltype.planningapprovaltypelist');
-    }
-
-    navigateToApprovalTypeTab() {
-        this.$state.go('app.planningapprovaltype.planningapprovaltypeformview');
-    }
-    
-    //navigation
     prevRecord() {
-        if (this.domain.originalApprovalTypeGridData && this.domain.originalApprovalTypeGridData.length > 1) {
-            let currentRecordIndex = this.domain.originalApprovalTypeGridData.indexOf(this.domain.currentSelectedApprovalTypeRecord);
-            if(currentRecordIndex>0)
-            {
-                currentRecordIndex--;
-                this.domain.currentApprovalTypeRecordIndex = currentRecordIndex;
-                this.setRecord();
-            }
-            
-        }
+        let index = this.domain.currentRecordIndex - 1;
+        this.domain.currentRecordIndex = index;
+        this.domain.currentSelectedRecord = this.domain.visibleItems[index];
+        this.updateBtnStateAndSendBroadCast();
     }
 
     nextRecord() {
-        if (this.domain.originalApprovalTypeGridData && this.domain.originalApprovalTypeGridData.length > 1) {
-            let currentRecordIndex = this.domain.originalApprovalTypeGridData.indexOf(this.domain.currentSelectedApprovalTypeRecord);
-            if(currentRecordIndex < this.domain.originalApprovalTypeGridData.length - 1)
-            {
-                currentRecordIndex++;
-                this.domain.currentApprovalTypeRecordIndex = currentRecordIndex;
-                this.setRecord();
-            }
-        }
-    }
-
-    firstRecord() {
-        if (this.domain.originalApprovalTypeGridData && this.domain.originalApprovalTypeGridData.length > 1) {
-            let currentRecordIndex = 0;
-            this.domain.currentApprovalTypeRecordIndex = currentRecordIndex;
-            this.setRecord();
-        }
+        let index = this.domain.currentRecordIndex + 1;
+        this.domain.currentRecordIndex = index;
+        this.domain.currentSelectedRecord = this.domain.visibleItems[index];
+        this.updateBtnStateAndSendBroadCast();
     }
 
     lastRecord() {
-        if (this.domain.originalApprovalTypeGridData && this.domain.originalApprovalTypeGridData.length > 1) {
-            let currentRecordIndex = this.domain.originalApprovalTypeGridData.length - 1;
-            this.domain.currentApprovalTypeRecordIndex = currentRecordIndex;
-            this.setRecord();
-        }
-    }
-    
-    setRecord() {
-        this.domain.currentSelectedApprovalTypeRecord = this.domain.originalApprovalTypeGridData[this.domain.currentApprovalTypeRecordIndex];
-        this.Scope.$broadcast('APPROVAL_TYPE_RECORD_CHANGES');
+        let index = this.domain.visibleItems.length - 1;
+        this.domain.currentRecordIndex = index;
+        this.domain.currentSelectedRecord = this.domain.visibleItems[index];
+        this.updateBtnStateAndSendBroadCast();
     }
 
-    allowNext() {
-        let currentRecordIndex = this.domain.originalApprovalTypeGridData.indexOf(this.domain.currentSelectedApprovalTypeRecord);
-        return !this.domain.relationDataEdited && this.domain.originalApprovalTypeGridData.length && currentRecordIndex != -1 && currentRecordIndex != this.domain.originalApprovalTypeGridData.length - 1;
-    }
-
-    allowPrev() {
-        let currentRecordIndex = this.domain.originalApprovalTypeGridData.indexOf(this.domain.currentSelectedApprovalTypeRecord);
-        return !this.domain.relationDataEdited && this.domain.originalApprovalTypeGridData.length && currentRecordIndex != -1 && currentRecordIndex;
-    }
-
-    clearFlags() {
-        this.domain.recordEdited = false;
-        this.domain.newRecord = false;
-    }
-
-    saveChanges() {
-        this.Scope.$broadcast('SAVE_APPROVAL_TYPE_RECORD_CHANGES');
-    }
-    
-    createNewPlanningApprovalType() {
-        this.domain.recordEdited = true;
-        this.domain.newRecord = true;
-        console.log(this.domain.newRecord);
-        this.Scope.$broadcast('APPROVAL_TYPE_RECORD_CHANGES');
+    newRecord() {
+        this.domain.setEditModeBtnState();
+        this.domain.formMode = this.enums.FROM_MODE_NEW;
+        this.scope.$broadcast('APPROVAL_TYPE_ADD');
         this.$state.go('app.planningapprovaltype.planningapprovaltypeformview');
     }
+
+    deleteOrReactiveRecord(btnName) {
+        let warningMessage = btnName == 'Delete' ?
+            this.vari[0].DELETE_REC_YES_NO : this.vari[0].REACTIVATE_CONFIRM;
+        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
+            .then(response => {
+                if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                    let record = this.domain.currentSelectedRecord;
+                    this.planningApprovalTypeService
+                        .deleteOrReactivateApprovalType(record).then(response2 => {
+                            if (response2.message) {
+                                this.messageDialogBoxService.show(response2.message,
+                                    this.enums.MESSAGE_DIALOG_BOX.OK)
+                            }
+                            else {
+                                this.domain.recordDeleted();
+                                this.scope.$broadcast('DM_CATEGORY_DELETED');
+                            }
+                        })
+                }
+            });
+    }
+
+    acceptChange() {
+        this.scope.$broadcast('APPROVAL_TYPE_ACCEPT');
+    }
+    cancelChange() {
+        this.scope.$broadcast('APPROVAL_TYPE_CANCEL');
+    }
+
+    updateBtnStateAndSendBroadCast() {
+        this.domain.setBrowseModeBtnState();
+        this.scope.$broadcast('APPROVAL_TYPE_RECORD_CHANGED');
+    }
+
 
 
 }

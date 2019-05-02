@@ -1,4 +1,4 @@
-// LINT_TAG 42EC5E6ED80E04795CBF0516F19AABC7F3E55B76304C1C34B25FDDF6D0581E71
+// LINT_TAG 73A541295A8AFBDDA764DC887CC7014F09997F7C777A86EF74358E11D316F91A
 'use strict';
 import $log from 'hlog';
 
@@ -9,39 +9,39 @@ class PlanningApprovalTypeFormViewService {
 
     getApprovalGroupRelationList(params) {
         //TODO
-        return this.dataService.getGdProgramToLoginList(params).then(result => result.data);
+        return this.dataService.getDMCatToApprovalList(params).then(result => result.data);
     }
 
     saveUpdateApprovalGroup(params) {
         //TODO
-        return this.dataService.saveUpdateGdProgramToLogin(params).then(result => result.data);
+        return this.dataService.updateDMCatToApproval(params).then(result => result.data);
     }
 
     deleteApprovalGroup(params) {
         //TODO
-        return this.dataService.deleteGdProgramToLogin(params).then(result => result.data);
+        return this.dataService.deleteDMCatToApprovalRecord(params).then(result => result.data);
     }
 
     saveUpdatePlanningApprovalType(params)
     {
         //TODO
-        return this.dataService.saveUpdateProgramCode(params).then(result => result.data);
+        return this.dataService.saveDmCategoryData(params).then(result => result.data);
     }
 
     getGridColumns(lang){
         let columns = [
             {
                 "alignment":    'center',
-                "dataField":    'loginid',
+                "dataField":    'asmntOrder',
                 "caption":      lang.ASSIGN_ORDER,
                 "allowEditing": true
             },
             {
                 "alignment":    'center',
-                "dataField":    'firstname',
+                "dataField":    'approvalGroup',
                 "caption":      lang.APPROVAL_GROUP,
-                "allowEditing": false,
-                "cssClass":     'readonly'
+                "allowEditing": true,
+                
             },
             {
                 "alignment":    'center',

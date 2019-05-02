@@ -1,4 +1,4 @@
-// LINT_TAG C2DBC8E7E903E5DA967A5F2713281F66F6BD25A39CEFE9E30B838BECE0C2BF8
+// LINT_TAG A1DE79776E17F44FF9A7A27BA36A0F0BCCC257F8E7B1990E4D22329526D3D7D0
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -6,12 +6,12 @@ import 'angular-ui-router';
 import 'angular-sanitize';
 import planningApprovalTypeFormViewComponent from './planningApprovalTypeFormView.component';
 import planningApprovalTypeFormViewService from './planningApprovalTypeFormView.svc';
-import loginIdFindFormModule from '../../../../common/loginIdFindForm/loginIdFindForm';
+import reassigneeFindForm from '../../../../common/reassigneeFindForm/reassigneeFindForm';
 
 let planningApprovalTypeFormView = angular.module( 'planningApprovalTypeFormView', [
     'ui.router',
     'ui.bootstrap',
-    loginIdFindFormModule.name
+     reassigneeFindForm.name
     
 ] )
 .config( ( $stateProvider, $urlRouterProvider )=>{

@@ -1,4 +1,4 @@
-// LINT_TAG 7DDAC64A23200729E8AD34FEFB96C66DCA5C9CA5FEECA6ECEB4C51F95D2C494A
+// LINT_TAG 6290D716D0298EF62CE3E448968D51E14D8355C0F35BD7C560BEC503BDE2AF09
 'use strict';
 import $log from 'hlog';
 import PlanningApprovalTypeController from './planningApprovalType.controller';
@@ -8,10 +8,12 @@ class PlanningApprovalTypeStateController extends PlanningApprovalTypeController
         super('planningApprovalType', planningApprovalTypeService, dataService, $state, planningApprovalTypeDomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService);
         this.scope = $scope;
         this.activate();
+        this.domain = planningApprovalTypeDomain;
+        this.domain.resetDomain();
     }   
     activate() {
         super.activate();        
-    }    
+    }
 }
 
 export default PlanningApprovalTypeStateController;
