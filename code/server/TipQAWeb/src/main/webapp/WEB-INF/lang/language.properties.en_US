@@ -7576,3 +7576,7 @@ WARN_IF_TOOL_BEING_DELETED_IS_CHECKED_OUT_TRANSFERRED_OUT=Warn if Tool Being Del
 PROMPT_PASSWORD_IF_THE_REQUESTING_EMPLOYEE_IS_DIFFERENT_THAN_THE_CURRENTLY_LOGGED_IN_USER = Prompt Password if the Requesting Employee is Different than the Currently Logged in User
 VALIDATE_NUMBER_OF_TOOL_ENTERED=Validate Number of Tool Entered
 ALLOW_RECORD_TOOL_USE_IF_A_FAILED = Allow Record Tool Use If A Failed Calibration has occurred
+DUPLICATE_PRODUCT_GROUP = Product Group is a duplicate of an existing Product Group
+REACTIVATE_PRODUCT_GROUP = There is a preexisting inactive Product Group by this name
+DUPLICATE_PRODUCT_SUBGROUP = Product Subgroup is a duplicate of an existing Product Group
+REACTIVATE_PRODUCT_SUBGROUP = There is a preexisting inactive Product Subgroup by this name
