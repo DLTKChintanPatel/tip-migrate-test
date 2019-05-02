@@ -1,4 +1,4 @@
-// LINT_TAG D81AF5F6BD287A36B447134556660AAEE1136C5A75A3FA8FEC1704FA7EEDBC28
+// LINT_TAG ECBECF081BCA31B0443C684892ED2E72CFF961D92F1AF3644D5CBB7A9ED2F868
 'use strict';
 const AP = new WeakMap();
 class MdManufacturingPlanDomain {
@@ -45,6 +45,35 @@ class MdManufacturingPlanDomain {
         ];
         this.routingData = {};
 
+        this.changeEventList = [
+            {
+                manufacturingChangeRecordPk: 1,
+                changeEvent: "R",
+                changed: "T",
+                whoModified: "admin",
+                dateModified: null,
+                businessUnit: "DEM",
+                approvalStatus: "APPROVED"
+            },
+            {
+                manufacturingChangeRecordPk: 2,
+                changeEvent: "S",
+                changed: "F",
+                whoModified: "admin",
+                dateModified: null,
+                businessUnit: "DEM",
+                approvalStatus: "APPROVED"
+            },
+            {
+                manufacturingChangeRecordPk: 1,
+                changeEvent: "O",
+                changed: "T",
+                whoModified: "admin",
+                dateModified: null,
+                businessUnit: "DEM",
+                approvalStatus: "APPROVED"
+            }
+        ]
     }
 
     clearFlags() {

@@ -1,4 +1,4 @@
-// LINT_TAG 7B267E35887279874FA8F04C742F8B0C60B1F45A2A3B6845127F3D577ADFA673
+// LINT_TAG 744829649A291B7D5043E94F7F20B9EBD508340DCD1742C0AFA47B608085B932
 'use strict';
 
 import MdManufacturingPlanController from '../mdManufacturingPlan.controller';
@@ -7,9 +7,10 @@ import { getGridInstance, gridDoubleClick } from '../../../grid/grid.controller'
 import { openPartNumberFindForm } from '../../../common/partNumberFindForm/partNumberFindForm.controller';
 
 class MdManufacturingPlanFormViewController extends MdManufacturingPlanController {
-    constructor(dataService, mdManufacturingPlanDomain, mdManufacturingPlanFormViewService, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService) {
+    constructor(dataService, mdManufacturingPlanDomain, mdManufacturingPlanFormViewService, $state, $stateParams, $q, $scope, $timeout, $compile, messageDialogBoxService) {
         super('mdManufacturingPlanFormView', dataService, mdManufacturingPlanDomain, mdManufacturingPlanFormViewService, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService);
         this.scope = $scope;
+        this.$compile = $compile;
         this.dataService = dataService;
         this.domain = mdManufacturingPlanDomain;
         this.mdManufacturingPlanFormViewService = mdManufacturingPlanFormViewService;
@@ -186,9 +187,33 @@ class MdManufacturingPlanFormViewController extends MdManufacturingPlanControlle
         gridConfig.editing = {
             "mode": 'row'
         };
-        gridConfig.onContentReady = (e) => {
-            // todo
+        gridConfig.height = 250;
+        let superCustomizeColumns = gridConfig.customizeColumns;
+        gridConfig.customizeColumns = (columns, refreshColumnOnly) => {
+            superCustomizeColumns(columns);
+            if (refreshColumnOnly) {
+                return;
+            }
+            $.each(columns, function (index, col) {
+                if (col.dataField === 'changeEvent') {
+                    col.cellTemplate = (container, options) => {
+                        self.checkBoxVal = (options.data.changed == 'T')? true : false;
+                        if(options.data.changeEvent == "R") {
+                            self.changeEventLevel = self.vari[0].ROUTING;
+                        } else if(options.data.changeEvent == "S") {
+                            self.changeEventLevel = self.vari[0].SPECIFIC_INSTRUCTIONS;
+                        } else {
+                            self.changeEventLevel = self.vari[0].OPERATION_CODE;
+                        }
+                        let templtet = `<div align="left"><label ><div dx-check-box = "{value: vm.checkBoxVal, text: vm.changeEventLevel, readOnly: true}"`;
+                        templtet += `class = "dx-check-box-font-fix"></div></label>`;
+                        templtet += `</div>`;
+                        container.append(self.$compile(templtet)(self.scope));
+                    };
+                }
+            });
         };
+
         return gridConfig;
     }
 
@@ -207,6 +232,7 @@ class MdManufacturingPlanFormViewController extends MdManufacturingPlanControlle
            {
                alignment: 'center',
                dataField: 'dateModified',
+               dataType: 'date',
                caption: lang.DATE_REVISED
            },
            {
