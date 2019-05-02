@@ -1,4 +1,4 @@
-// LINT_TAG C0759B6DB1D78D3C359CABF8351E0FB565EF71A047319F117306CD8E9DCAA744
+// LINT_TAG BC97F7BBDD136011E34FE0710EB5BB42F93E10D0B5EF7D2807614EC4B1408358
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1659,6 +1659,11 @@ public class ShopFloorService {
         if ("S".equals(req.getTraceMethod())) {
             str = "EXISTS (SELECT DISTINCT WORK_ORDER FROM G_SERIAL_ASSIGN WHERE WORK_ORDER = G_WORK_ORDERS.WORK_ORDER AND BUSINESS_UNIT = " + StringHelper.stringToSQLString(bu) + " )";
             criteria.add( str );
+        }
+        
+        if(req.isExcludeWorkOrderOpSteps()) {
+            joins.add(" LEFT JOIN G_WORK_ORDER_OPERATION_STEPS GWOOS ON G_WORK_ORDERS.WORK_ORDER = GWOOS.WORK_ORDER AND G_WORK_ORDERS.BUSINESS_UNIT = GWOOS.BUSINESS_UNIT ");
+            criteria.add(" GWOOS.WORK_ORDER IS NULL ");
         }
 
         List<SFEWorkOrderDTO> temp = shopFloorDAO.findWorkOrderList( bu, customer, criteria, joins, dates );

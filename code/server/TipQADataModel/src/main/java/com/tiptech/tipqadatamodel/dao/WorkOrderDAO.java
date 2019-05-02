@@ -1,4 +1,4 @@
-// LINT_TAG E3987B4474AA58AD1B754FEF08B269DCF1EA510D58035A53EAFB7E82BAA27EE5
+// LINT_TAG E3DDF6AE625E188DDCC09CBA3BCA232170CF0004710C962777EB1BEF1A1CF530
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.util.ConnectionStats;
@@ -1790,10 +1790,10 @@ public class WorkOrderDAO extends BaseDAO {
     
     public List<GWorkOrders> getWorkOrders(List<String> workOrders, String rStatus, List<String> businessUnitList) {
         List<QueryCondition> conditions = new ArrayList();
-        conditions.add(new QueryCondition(ConditionType.IN, "workOrders", workOrders));
-        conditions.add(new QueryCondition(ConditionType.IN, "businessUnitList", businessUnitList));
+        conditions.add(new QueryCondition(ConditionType.IN, "workOrder", workOrders));
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));
         if(!StringHelper.isNullorEmpty(rStatus)) {
-            conditions.add(new QueryCondition(ConditionType.EQ, "rStatus", rStatus));    
+            conditions.add(new QueryCondition(ConditionType.EQ, "RStatus", rStatus));    
         }
         
         return queryList(GWorkOrders.class, conditions);

@@ -1,4 +1,4 @@
-// LINT_TAG 2230E0F53961077678A35FFEC6154D85677DAD574BED7FFA11151D2C0036D9BC
+// LINT_TAG 36DC6B6C3CD5BFE43DDA1B6A4ADCEF5844217074CE773CDAE4A65CE52784D158
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
@@ -926,7 +926,7 @@ public class ManufacturingPlanService {
         if(priorPlan != null) {
             List<GWorkOrders> workOrders = workOrderDAO.getWorkOrders(request.getWorkOrders(), "A", businessUnitList);
             
-            GRouteCode priorPlanRouteCode = gRouteCodeDAO.getRouteCodeByManufacturingPlan(
+            GRouteCode priorPlanRouteCode = gRouteCodeDAO.getLatestRouteCodeByManufacturingPlan(
                     priorPlan.getPlanNumber(),
                     priorPlan.getPlanRevision(),
                     businessUnitList);
@@ -974,6 +974,7 @@ public class ManufacturingPlanService {
                         workOrderOperationSteps.setGroupId(zNextIdGroupId.getNextId());
 
                         workOrderOperationSteps.setWorkOrder(workOrder.getWorkOrder());
+                        workOrderOperationSteps.setBusinessUnit(workOrder.getBusinessUnit());
                         workOrderOperationSteps.setRStatus("A");
                         workOrderOperationSteps.setGWorkOrderOperStepsPk(0);
                         workOrderOperationSteps.setStepOrderMtsn(0);

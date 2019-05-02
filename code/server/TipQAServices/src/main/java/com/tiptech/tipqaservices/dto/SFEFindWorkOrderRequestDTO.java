@@ -40,8 +40,17 @@ public class SFEFindWorkOrderRequestDTO {
     private Long templateRouteRevUsed;
     private String routeType;
     private String traceMethod;
+    private boolean excludeWorkOrderOpSteps;
 
     public SFEFindWorkOrderRequestDTO () {
+    }
+
+    public void setExcludeWorkOrderOpSteps(boolean excludeWorkOrderOpSteps) {
+        this.excludeWorkOrderOpSteps = excludeWorkOrderOpSteps;
+    }
+
+    public boolean isExcludeWorkOrderOpSteps() {
+        return excludeWorkOrderOpSteps;
     }
 
     public String getWorkOrder () {
