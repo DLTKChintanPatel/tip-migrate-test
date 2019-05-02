@@ -3156,12 +3156,13 @@ class AppController extends ComponentController {
                                         "url": "app.programtonotificationrelation.programtonotificationrelationquery",
                                         "accessType": this.userData.gtData.gtAccessMap.GTfrmGtProgramToLogin476 ? this.userData.gtData.gtAccessMap.GTfrmGtProgramToLogin476.accessType : "N"
                                     },
-                                    {
-                                        "isVisible": this.userCanViewPageForGt('GTfrmGtEscalation476'),
-                                        "name": lang.ESCALATION,
-                                        "url": "app.gtescalation.gtescalationquery",
-                                        "accessType": this.userData.gtData.gtAccessMap.GTfrmGtEscalation476 ? this.userData.gtData.gtAccessMap.GTfrmGtEscalation476.accessType : "N"
-                                    },
+                                    // Backend code is not ready. -tab
+                                    // {
+                                    //     "isVisible": this.userCanViewPageForGt('GTfrmGtEscalation476'),
+                                    //     "name": lang.ESCALATION,
+                                    //     "url": "app.gtescalation.gtescalationquery",
+                                    //     "accessType": this.userData.gtData.gtAccessMap.GTfrmGtEscalation476 ? this.userData.gtData.gtAccessMap.GTfrmGtEscalation476.accessType : "N"
+                                    // },
                                 ]
                             },
 

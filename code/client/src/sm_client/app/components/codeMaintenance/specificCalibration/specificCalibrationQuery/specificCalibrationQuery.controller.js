@@ -1,4 +1,4 @@
-// LINT_TAG 44EF78EC29A2B62D39E0260AD7CEC8EC943B442ED3EC767B93CC728F07A0895F
+// LINT_TAG 18D37835D9C7FEF270334853DA9B7AF3A710340655EBC795913E43605AC499FF
 'use strict';
 import $log from 'hlog';
 import SpecificCalibrationController from '../specificCalibration.controller';
@@ -55,22 +55,23 @@ class SpecificCalibrationQueryController extends SpecificCalibrationController {
         if (this.specificcalibrationdomain.query.defectLocation) {
             this.dataService.addMRUEntry("defectLocationMRU", this.specificcalibrationdomain.query.defectLocation);
         }*/ 
+        this.domain.queryData = this.domain.queryData? this.domain.queryData : {};
         let params = {
             "businessUnit" : this.userData.businessUnit,
-            "toolNum": this.userData.toolNum,
-            "skillLevel": this.userData.skillLevel,
-            "classification": this.userData.classification,
-            "critCode": this.userData.critCode,
-            "critDesc": this.userData.critDesc,
-            "newArticle": this.userData.newArticle,
-            "calArticle": this.userData.calArticle,
-            "appliesToPmNewArticle": this.userData.appliesToPmNewArticle,
-            "appliesToPmQuarterly": this.userData.appliesToPmQuarterly,
-            "appliesToPmUses": this.userData.appliesToPmUses,
-            "appliesToPmWeekly": this.userData.appliesToPmWeekly,
-            "appliesToPmSemiAnnual": this.userData.appliesToPmSemiAnnual,
-            "appliesToPmMonthly": this.userData.appliesToPmMonthly,
-            "appliesToPmAnnual": this.userData.appliesToPmAnnual
+            "toolNum": this.domain.queryData.toolNum,
+            "skillLevel": this.domain.queryData.skillLevel,
+            "classification": this.domain.queryData.classification,
+            "critCode": this.domain.queryData.critCode,
+            "critDesc": this.domain.queryData.critDesc,
+            "newArticle": this.domain.queryData.newArticle,
+            "calArticle": this.domain.queryData.calArticle,
+            "appliesToPmNewArticle": this.domain.queryData.appliesToPmNewArticle == true ? 'T' : (this.domain.queryData.appliesToPmNewArticle == false ? 'F' : this.domain.queryData.appliesToPmNewArticle),
+            "appliesToPmQuarterly": this.domain.queryData.appliesToPmQuarterly == true ? 'T' : (this.domain.queryData.appliesToPmQuarterly == false ? 'F' : this.domain.queryData.appliesToPmQuarterly),
+            "appliesToPmUses": this.domain.queryData.appliesToPmUses == true ? 'T' : (this.domain.queryData.appliesToPmUses == false ? 'F' : this.domain.queryData.appliesToPmUses),
+            "appliesToPmWeekly": this.domain.queryData.appliesToPmWeekly == true ? 'T' : (this.domain.queryData.appliesToPmWeekly == false ? 'F' : this.domain.queryData.appliesToPmWeekly),
+            "appliesToPmSemiAnnual": this.domain.queryData.appliesToPmSemiAnnual == true ? 'T' : (this.domain.queryData.appliesToPmSemiAnnual == false ? 'F' : this.domain.queryData.appliesToPmSemiAnnual),
+            "appliesToPmMonthly": this.domain.queryData.appliesToPmMonthly == true ? 'T' : (this.domain.queryData.appliesToPmMonthly == false ? 'F' : this.domain.queryData.appliesToPmMonthly),
+            "appliesToPmAnnual": this.domain.queryData.appliesToPmAnnual == true ? 'T' : (this.domain.queryData.appliesToPmAnnual == false ? 'F' : this.domain.queryData.appliesToPmAnnual)
         };
         this.specificCalibrationService.getSpecificCalibrationList(params).then(data => {
             if (data.message) {
