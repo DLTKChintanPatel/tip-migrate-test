@@ -1,4 +1,4 @@
-// LINT_TAG F3D2F0C8D460BEC60C607E4A2D1D53EAC92C7F8A2A03A5728A8F10E70DC9DE88
+// LINT_TAG D229195248C22790FB1A63A3DAE908C452E2614A223FAC3104FC15A05C56FB2E
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -91,7 +91,7 @@ public class SupplierPerformanceRIQualityService {
         
         if ((qualityPieces.getResult().compareTo(BigDecimal.ZERO) > 0) || (qualityLots.getResult().compareTo(BigDecimal.ZERO) > 0)) {
             riQualityRating.setWeightPieces(new BigDecimal(srSetup.getRiWeightPieces()));
-            riQualityRating.setWeightLots(new BigDecimal(srSetup.getRiWeightLots()));
+            riQualityRating.setWeightLots( srSetup.getRiWeightLots() != null ? new BigDecimal(srSetup.getRiWeightLots()) : BigDecimal.ZERO);
             riQualityRating.calculate(qualityPieces.getResult(), qualityLots.getResult());
         }
         /***********************************************************************/

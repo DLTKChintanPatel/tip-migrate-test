@@ -1,4 +1,4 @@
-// LINT_TAG 11ED1D45F65004E2F550AE9821A7B1071F8EC3A69E43B6B15BEA8DE12F2C79D6
+// LINT_TAG 150D035D57B187148E807FD179705CA3A5BF04F736446440BE74B26ABFB0E242
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GInspSkillLevel;
@@ -10,8 +10,10 @@ import com.tiptech.tipqadatamodel.domain.TmCourseTemplates;
 import com.tiptech.tipqadatamodel.domain.TmTrainingClass;
 import com.tiptech.tipqadatamodel.domain.TmJobCode;
 import com.tiptech.tipqadatamodel.domain.TmJobCodeToSkills;
+import com.tiptech.tipqadatamodel.domain.TmPersonnelBum;
 import com.tiptech.tipqadatamodel.dto.QueryOptionsDTO;
 import com.tiptech.tipqadatamodel.domain.TmTrainingClassHist;
+import com.tiptech.tipqadatamodel.domain.ZNextId;
 import com.tiptech.tipqadatamodel.dto.CustomDataDTO;
 import com.tiptech.tipqadatamodel.dto.SelectDTO;
 import com.tiptech.tipqadatamodel.dto.TmClassListRequestDTO;
@@ -22,6 +24,7 @@ import com.tiptech.tipqadatamodel.dto.TmPersonnelMasterQueryListRequestDTO;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import com.tiptech.tipqadatamodel.dto.TmSchedulingDTO;
 import com.tiptech.tipqadatamodel.dto.TmpersonnelJobDTO;
+import com.tiptech.tipqadatamodel.util.ConnectionStats;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
 import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
 import java.math.BigDecimal;
@@ -594,6 +597,13 @@ public class TrainingManagementDAO extends BaseDAO {
          
     public void updateSaveTrainingClass(TmTrainingClass tmTrainingClass, Boolean isNewRecord) throws Exception{
         Transaction tx = null;
+        if(isNewRecord){
+            ZNextId zNextIdNonconform = null;
+            if(tmTrainingClass.getTrainingClassSn() == 0){
+                zNextIdNonconform = getNext("TM_TRAINING_CLASS", tmTrainingClass.getBusinessUnit(), "TRAINING_CLASS_SN");
+                tmTrainingClass.setTrainingClassSn(zNextIdNonconform.getNextId());
+            }
+        }
         Session session = sessionFactory.openSession();
         try {
             tx = session.beginTransaction();
@@ -614,7 +624,7 @@ public class TrainingManagementDAO extends BaseDAO {
             throw e;
         }
     }
-    
+        
     public void updateSaveTmClassSchedule(TmClassSchedule tmClassSchedule, Boolean isNewRecord) throws Exception{
         Transaction tx = null;
         Session session = sessionFactory.openSession();
@@ -928,6 +938,7 @@ public class TrainingManagementDAO extends BaseDAO {
             sql.append("\n");
         }
         
+        sql.append(" AND TM_PERSONNEL_BUM.BUSINESS_UNIT in (:buList) ");
         String qStr = sql.toString();
         logger.debug(qStr);
                 
@@ -1068,7 +1079,32 @@ public class TrainingManagementDAO extends BaseDAO {
     
     public List<TmPersonnelDTO> getPersonnelMasterQueryResult(TmPersonnelMasterQueryListRequestDTO req, long personnelAccess, String businessUnit, String loginId, String personnelId, String deptNum) {
         StringBuilder sb = new StringBuilder(1024);
-        sb.append(" SELECT TM_PERSONNEL.*,"+ 
+        sb.append(" SELECT TM_PERSONNEL.PISN,"+ 
+            "TM_PERSONNEL.PERSONNEL_ID,\n" +
+            "TM_PERSONNEL.LOGINID,\n" +
+            "TM_PERSONNEL.R_STATUS,\n" +
+            "TM_PERSONNEL.FIRSTNAME,\n" +
+            "TM_PERSONNEL.FIRST_INITIAL,\n" +
+            "TM_PERSONNEL.LASTNAME,\n" +
+            "TM_PERSONNEL.PHONE,\n" +
+            "TM_PERSONNEL.PHONE_EXTENSION,\n" +
+            "TM_PERSONNEL.EMAIL,\n" +
+            "TM_PERSONNEL.PERSONNEL_TYPE,\n" +
+            "TM_PERSONNEL.PERSONNEL_CLASS,\n" +
+            "TM_PERSONNEL.DATE_HIRED,\n" +
+            "TM_PERSONNEL.DATE_ASSIGNED,\n" +
+            "TM_PERSONNEL.VALID_DL,\n" +
+            "TM_PERSONNEL.DEV_PLAN_CREATED,\n" +
+            "TM_PERSONNEL.INSP_STAMP_ID,\n" +
+            "TM_PERSONNEL.WORK_CENTER,\n" +
+            "TM_PERSONNEL.ASSESSED_BY,\n" +
+            "TM_PERSONNEL.DATE_ASSESSED,\n" +
+            "TM_PERSONNEL.NEXT_ASSESSMENT_DATE,\n" +
+            "TM_PERSONNEL.REVISION,\n" +
+            "TM_PERSONNEL.WHO_MODIFIED,\n" +
+            "TM_PERSONNEL.DATE_MODIFIED,\n" +
+            "TM_PERSONNEL.COMMENTS_TEXT,\n" +
+            "TM_PERSONNEL.TM_PERSONNEL_PK,\n" +
             "TM_PERSONNEL_BUM.BUSINESS_UNIT,\n" +
             "TM_PERSONNEL_BUM.ALLOW_BU_ACCESS,\n" +
             "TM_PERSONNEL_BUM.SUPERVISOR,\n" +
@@ -1078,8 +1114,12 @@ public class TrainingManagementDAO extends BaseDAO {
             "TM_PERSONNEL_BUM.WORK_SHIFT,\n" +
             "TM_PERSONNEL_BUM.INSTRUCTOR,\n" +
             "TM_PERSONNEL_BUM.INSTRUCTOR_TYPE,\n" +
-            "TM_PERSONNEL_BUM.SUPPLIER,"+ 
-            "AC_IDS1.FIRSTNAME || '  ' || AC_IDS1.LASTNAME AS SUPERVISOR_FULLNAME ");
+            "TM_PERSONNEL_BUM.SUPPLIER,");
+        if (ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.ORACLE)) {
+            sb.append(" AC_IDS1.FIRSTNAME || '  ' || AC_IDS1.LASTNAME AS SUPERVISOR_FULLNAME ");
+        } else {
+            sb.append(" AC_IDS1.FIRSTNAME + ' ' + AC_IDS1.LASTNAME AS SUPERVISOR_FULLNAME ");
+        }
         sb.append("  FROM TM_PERSONNEL TM_PERSONNEL\n"
                 + " LEFT JOIN TM_PERSONNEL_BUM  TM_PERSONNEL_BUM \n"
                 + "  ON TM_PERSONNEL.PISN = TM_PERSONNEL_BUM.PISN \n"
@@ -1208,6 +1248,16 @@ public class TrainingManagementDAO extends BaseDAO {
         return response;
     }
     
+    public Long getNextPisn(){
+        StringBuilder sb = new StringBuilder(1024);
+        sb.append("select max(PISN) from TM_PERSONNEL");
+        Session session = sessionFactory.getCurrentSession();
+        NativeQuery query = session.createNativeQuery(sb.toString());
+        Number result = (Number) query.uniqueResult();
+        result = (result == null) ? 0 : result;
+        return result.longValue() + 1;
+    }
+    
     public TmJobCode getTmJobCode (String jobCode, String businessUnit){
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(TmJobCode.class);
@@ -1216,6 +1266,15 @@ public class TrainingManagementDAO extends BaseDAO {
 
         TmJobCode tmJobCode = (TmJobCode) cr.uniqueResult();   
         return tmJobCode;        
+    }
+    
+    public TmPersonnelBum getTmPersonalBum (long pisn, String businessUnit){
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(TmPersonnelBum.class);
+        cr.add(Restrictions.eq("pisn", pisn));
+        cr.add(Restrictions.eq("businessUnit", businessUnit));
+        TmPersonnelBum tmPersonalBum = (TmPersonnelBum) cr.uniqueResult();   
+        return tmPersonalBum;        
     }
     
     

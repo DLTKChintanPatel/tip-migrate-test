@@ -1,4 +1,4 @@
-// LINT_TAG 1CAF0907D11AD330529748702C01A481DAB5AD78EB8BA2766B818DCD81EF40BA
+// LINT_TAG 2F80DD14AE925926E2AC988F7FD971AEDFC656A9EED37DE9F36602B16D189524
 package com.tiptech.tipqadatamodel.dto;
 
 import java.math.BigDecimal;
@@ -47,6 +47,15 @@ public class GtTransactionInFromSupplierDTO {
     private long usesCount;
     private String businessUnit;
     private String commentInText;
+    private Date inDate;
+
+    public void setInDate(Date inDate) {
+        this.inDate = inDate;
+    }
+
+    public Date getInDate() {
+        return inDate;
+    }
 
     public GtTransactionInFromSupplierDTO() {
     }

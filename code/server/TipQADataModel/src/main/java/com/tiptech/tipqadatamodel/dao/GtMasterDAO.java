@@ -1,4 +1,4 @@
-// LINT_TAG D0694EFDA942871B573CCEC22CBE620E500638DD262C6EC98E564505491F917A
+// LINT_TAG E0F0BD92CC2BB84AE85936BEEA603964A7B8CD72B1EDB745E0ADCBCF023E5B31
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -8,10 +8,15 @@ package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GtMaster;
 import com.tiptech.tipqadatamodel.domain.GtMasterHist;
+import com.tiptech.tipqadatamodel.domain.GtMasterUsage;
+import com.tiptech.tipqadatamodel.domain.ZNextId;
 import com.tiptech.tipqadatamodel.dto.CustomDataDTO;
 import com.tiptech.tipqadatamodel.dto.FindFormAssetNumberRequestDTO;
+import com.tiptech.tipqadatamodel.dto.GTMasterMassUpdateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GtMasterDTO;
 import com.tiptech.tipqadatamodel.dto.GtMasterRequestDTO;
+import com.tiptech.tipqadatamodel.dto.GtProcessResponseDTO;
+import com.tiptech.tipqadatamodel.dto.GtProcCalibResultsResponseDTO;
 import com.tiptech.tipqadatamodel.dto.GtTransactionInByEmployeeRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GtTransactionInFromCustomerDTO;
 import com.tiptech.tipqadatamodel.dto.GtTransactionInFromSupplierDTO;
@@ -33,6 +38,7 @@ import org.hibernate.Session;
 import org.hibernate.Transaction;
 import org.hibernate.criterion.Restrictions;
 import org.hibernate.query.NativeQuery;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -43,6 +49,9 @@ import org.springframework.transaction.annotation.Transactional;
 @Repository("GtMasterDAO")
 @Transactional
 public class GtMasterDAO extends BaseDAO {
+    
+    @Autowired
+    private GtMasterDAO gtMasterDAO;
     
     final static Logger logger = LogManager.getLogger(GtMasterDAO.class);
    
@@ -300,6 +309,74 @@ public class GtMasterDAO extends BaseDAO {
         Session session = sessionFactory.getCurrentSession();
         saveOrUpdateGtMaster(session, gtMaster, isNewRecord);
     }
+    
+    public boolean massUpdateGtMaster(GTMasterMassUpdateRequestDTO request, String revisedBy) throws Exception {
+        boolean isSuccess = false;
+        Session session = sessionFactory.openSession();
+        Transaction transaction = null;
+        try {
+            transaction = session.beginTransaction();
+            List<GtMaster> selectedGtMasters = request.getSelectedGtMasters();
+            for (GtMaster gtMaster : selectedGtMasters) {
+                GtMaster gtMasterData = gtMaster = gtMasterDAO.getGtMaster(gtMaster.getBusinessUnit(), gtMaster.getToolNum());
+                
+                if(request.isOwningContractClean()){
+                    gtMasterData.setOwningContract("");
+                }else if(!StringHelper.isNullorEmpty(request.getOwningContract())) {
+                    gtMasterData.setOwningContract(request.getOwningContract());
+                }
+                if(request.isContractAuthDocClean()){
+                    gtMasterData.setContractAuthDoc("");
+                }else if(!StringHelper.isNullorEmpty(request.getContractAuthDoc())) {
+                    gtMasterData.setContractAuthDoc(request.getContractAuthDoc());
+                }
+                if(request.isDateAuthDocClean()){
+                    gtMasterData.setContractAuthDate(null);
+                }else if(request.getContractAuthDate() != null) {
+                    gtMasterData.setContractAuthDate(request.getContractAuthDate());
+                }
+                if(request.isCustomerClean()){
+                    gtMasterData.setOwningOrganization("");
+                }else if(!StringHelper.isNullorEmpty(request.getOwningOrganization())){
+                    gtMasterData.setOwningOrganization(request.getOwningOrganization());
+                }
+                if(request.isStockRoomLocationClean()){
+                    gtMasterData.setLocation("");
+                }else if(!StringHelper.isNullorEmpty(request.getLocation())) {
+                    gtMasterData.setLocation(request.getLocation());
+                }
+                if(request.isPartNumClean()){
+                    gtMasterData.setPartNumber("");
+                }else if(!StringHelper.isNullorEmpty(request.getPartNumber())){
+                    gtMasterData.setPartNumber(request.getPartNumber());
+                }
+                
+
+                gtMasterData.setDateModified(dateUtils.getCurrentDBDate());
+                gtMasterData.setWhoModified(revisedBy);
+                gtMasterData.setToolNumRev(gtMasterData.getToolNumRev() + 1);
+                GtMasterHist gtMasterHist = new GtMasterHist();
+                PropertyHelper.copyProperties(gtMasterData, gtMasterHist, PropertyHelper.getNullPropertyNames(gtMasterData));
+                gtMasterHist.setGtMasterHistPk(0);
+
+                session.update(gtMasterData);
+                session.save(gtMasterHist);
+            }
+
+            transaction.commit();
+            session.close();
+            isSuccess = true;
+        } catch (Exception e) {
+            if (transaction != null) {
+                transaction.rollback();
+            }
+            session.close();
+            isSuccess = false;
+            throw e;
+        }
+
+        return isSuccess;
+    }
 
     public void saveOrUpdateGtMaster(Session session, GtMaster gtMaster, boolean isNewRecord) {
         if(session == null) {
@@ -314,6 +391,30 @@ public class GtMasterDAO extends BaseDAO {
         GtMasterHist gtMasterHist = new GtMasterHist();
         PropertyHelper.copyProperties(gtMaster, gtMasterHist, excluded);
         session.save(gtMasterHist);
+    }
+    
+    public void saveOrUpdateGtMasterUsage(GtMasterUsage gtMasterUsage) {
+        Transaction tx = null;
+        Session session = sessionFactory.getCurrentSession();
+        ZNextId zNextId = null;
+        if(gtMasterUsage.getGtUsageSn() == 0){
+            zNextId = getNext("GT_MASTER_USAGE", gtMasterUsage.getBusinessUnit(), "GT_USAGE_SN");
+            gtMasterUsage.setGtUsageSn(zNextId.getNextId());
+        }
+        try {
+            tx = session.beginTransaction();
+            tx.setTimeout(2000);
+            session.save(gtMasterUsage);
+            tx.commit();
+            session.close();
+        } catch (Exception e) {
+            if (tx != null) {
+                tx.rollback();
+            }
+            session.close();
+            throw e;
+        }
+    
     }
     
     public void gtMasterSelect(StringBuilder sql) {
@@ -771,8 +872,8 @@ public class GtMasterDAO extends BaseDAO {
         }
         
         return records;
-    }
-    
+    } 
+
     public GtMaster getGtMasterByPk(long gtMasterPk) {
         Session session = sessionFactory.getCurrentSession();
         return session.get(GtMaster.class, gtMasterPk);
@@ -1015,7 +1116,7 @@ public class GtMasterDAO extends BaseDAO {
             sql.append(" GT_MASTER.RECALC_CAL_STATUS_DATE, GT_MASTER.BUSINESS_UNIT, \n");
             sql.append(" GT_TRANS_USE.GT_TRANS_USE_PK, GT_TRANS_USE.OUT_TOOL_TYPE, GT_TRANS_USE.OUT_STOCK_ROOM, \n");
             sql.append(" GT_TRANS_USE.OUT_LOCATION, GT_TRANS_USE.OUT_QTY, GT_TRANS_USE.IN_TOOL_TYPE, GT_TRANS_USE.IN_STOCK_ROOM, \n");
-            sql.append(" GT_TRANS_USE.IN_LOCATION, GT_TRANS_USE.IN_QTY, GT_TRANS_USE.OUT_EMPLOYEE, GT_TRANS_USE.OUT_DATE, \n");
+            sql.append(" GT_TRANS_USE.IN_LOCATION, GT_TRANS_USE.IN_QTY, GT_TRANS_USE.OUT_EMPLOYEE, GT_TRANS_USE.OUT_DATE, GT_TRANS_USE.TRANS_USE_OUT_MTSN, \n");
             sql.append(" AC_IDS.FIRSTNAME, AC_IDS.LASTNAME, \n");
             sql.append(" AC_IDS_BUM.DEPT_NUM, AC_IDS_BUM.WORK_SHIFT, \n");
             sql.append(" G_ITEM_MASTER.PART_DESC, \n");
@@ -1108,6 +1209,7 @@ public class GtMasterDAO extends BaseDAO {
           sql.append("        GT_TOOL_USE.IN_LOCATION, ");
           sql.append("        GT_TOOL_USE.OUT_QTY, ");
           sql.append("        GT_TOOL_USE.ISSUED_TO_LOCATION, ");
+          sql.append("        GT_TOOL_USE.TOOL_USE_OUT_MTSN, ");
           sql.append("        GT_MASTER.LOCATION_CODE, ");
           sql.append("        G_ITEM_MASTER.PART_DESC, ");
           sql.append("        GT_MASTER.GT_MASTER_PK, ");
@@ -1193,6 +1295,7 @@ public class GtMasterDAO extends BaseDAO {
           sql.append("        GT_MASTER.STORED_UID, ");
           sql.append("        GT_MASTER.CONCATENATED_UID, ");
           sql.append("        GT_CUST_TRANS.CUSTOMER_NUMBER, ");
+          sql.append("        GT_CUST_TRANS.CUST_USE_OUT_MTSN, ");
           sql.append("        GT_MASTER.OWNING_CONTRACT, ");
           sql.append("        GT_CUST_TRANS.PROGRAM_CODE, ");
           sql.append("        GT_CUST_TRANS.RECEIVING_DOCUMENT, ");
@@ -1261,5 +1364,52 @@ public class GtMasterDAO extends BaseDAO {
         
         return response;
         
+    }
+    
+     public GtProcCalibResultsResponseDTO getGtCalibrationRecord(String businessUnit, long gtsn, String toolNum ){
+        StringBuilder sql = new StringBuilder(256);
+        sql.append("SELECT GT_MASTER.FREQUENCY, \n" +
+                "       GT_MASTER.FREQUENCY_TYPE,\n" +
+                "       GT_MASTER.GT_STATUS_CODE,\n" +
+                "       GT_MASTER.LOCATION_CODE,\n" +
+                "       GT_CAL_RECORD.GTSN,\n" +
+                "       GT_CAL_RECORD.START_DATE,\n" +
+                "       GT_CAL_RECORD.COMPLETE_DATE,\n" +
+                "       GT_CAL_RECORD.CAL_DUE_DATE     AS CR_CAL_DUE_DATE,\n" +
+                "       GT_CAL_RECORD.NEXT_CAL_DATE,\n" +
+                "       GT_CAL_RECORD.END_LOGINID,\n" +
+                "       GT_CAL_RECORD.V_NUMBER         AS CR_V_NUMBER,\n" +
+                "       GT_CAL_RECORD.SITE_CODE        AS CR_SITE_CODE,\n" +
+                "       GT_CAL_RECORD.CAL_COMPLETE,\n" +
+                "       GT_CAL_RECORD.PM_COMPLETE      AS CR_PM_COMPLETE,\n" +
+                "       GT_CAL_RECORD.CERTIFICATE_NUM  AS CR_CERTIFICATE_NUM,\n" +
+                "       GT_CAL_RECORD.CALIBRATION_COST AS CR_CALIBRATION_COST,\n" +
+                "       GT_CAL_RECORD.CAL_ADJ_REQ,\n" +
+                "       GT_CAL_RECORD.NCSN,\n" +
+                "       GT_CAL_RECORD.CAL_PASS_FAIL,\n" +
+                "       GT_CAL_RECORD.CAL_RECORD_MTSN,\n" +
+                "       GT_CAL_RECORD.ATTACHMENT_GRP   AS REMARK_GRP,\n" +
+                "       GT_CAL_RECORD.STARTED_BY       AS CAL_AUTHOR,\n" +
+                "       GT_CAL_RECORD.WHO_MODIFIED     AS CAL_WHO_MODIFIED,\n" +
+                "       GT_CAL_RECORD.DATE_MODIFIED    AS CAL_DATE_MODIFIED,\n" +
+                "       GT_MASTER.CAL_STATUS           AS PM_STATUS, \n" +
+                "       GT_MASTER.TOOL_NUM           AS TOOL_NUM \n" +
+                "  FROM GT_MASTER \n" +
+                "       LEFT JOIN GT_CAL_RECORD\n" +
+                "           ON     (GT_MASTER.TOOL_NUM = GT_CAL_RECORD.TOOL_NUM)\n" +
+                "              AND (GT_MASTER.BUSINESS_UNIT = GT_CAL_RECORD.BUSINESS_UNIT) \n"+
+                "   WHERE     (GT_CAL_RECORD.GTSN = :gtsn)\n" +
+                    "       AND (GT_MASTER.TOOL_NUM = :toolNum)\n" +
+                    "       AND (GT_MASTER.BUSINESS_UNIT = :businessUnit)");
+
+        Session session = sessionFactory.getCurrentSession();
+        NativeQuery query = session.createNativeQuery(sql.toString());
+        query.setParameter("businessUnit", businessUnit);
+        query.setParameter("gtsn", gtsn);
+        query.setParameter("toolNum", toolNum);
+
+        Object[] queryResponse = (Object[]) query.uniqueResult();
+        GtProcCalibResultsResponseDTO response = new GtProcCalibResultsResponseDTO(queryResponse);
+        return response;
     }
 }

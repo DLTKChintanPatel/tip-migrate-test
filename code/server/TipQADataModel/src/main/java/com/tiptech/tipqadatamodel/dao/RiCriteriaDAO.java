@@ -1,4 +1,4 @@
-// LINT_TAG 6A4DFEF3E7A49476E9DC0EE1F05CFEA374A0F7B8B0BB0F824979E618D23D1815
+// LINT_TAG E60B5714C3FBB82DD693FEDBC28AFA0775BE79A06BCD6BE3775572905254AADF
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.RiCriteria;
@@ -213,7 +213,7 @@ public class RiCriteriaDAO extends BaseDAO{
 
     }
     
-    public List<RiCriteria> getRiSpecificCriteriaHistory(long critSn, String businessUnit){
+    public List<RiCriteria> getRiSpecificCriteriaHistory(Long critSn, String critCode, String businessUnit){
         List<RiCriteria> responseList = null;
         try {
             Session session = sessionFactory.getCurrentSession();
@@ -221,7 +221,12 @@ public class RiCriteriaDAO extends BaseDAO{
             CriteriaQuery<RiCriteria> criteria = builder.createQuery(RiCriteria.class);
             Root<RiCriteria> root = criteria.from(RiCriteria.class);
             final List<Predicate> predicates = new ArrayList<>();
-            predicates.add(builder.equal(root.get("critSn"), critSn));
+            if(!isNull(critSn)) {
+                predicates.add(builder.equal(root.get("critSn"), critSn));
+            }
+            if(!isNullorEmpty(critCode)) {
+                predicates.add(builder.equal(root.get("critCode"), critCode));
+            }
             predicates.add(builder.equal(root.get("businessUnit"), businessUnit));
             criteria.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
             List<Order> orderList = new ArrayList<>();
@@ -551,6 +556,7 @@ public class RiCriteriaDAO extends BaseDAO{
             "LEFT JOIN G_SKILLS_TO_EMP \n" +
             "ON RI_RESULT.SKILL_LEVEL    = G_SKILLS_TO_EMP.SKILL_LEVEL \n" +
             "AND RI_RESULT.BUSINESS_UNIT = G_SKILLS_TO_EMP.BUSINESS_UNIT \n" +
+            "AND G_SKILLS_TO_EMP.R_STATUS  = 'A' "+
             "AND G_SKILLS_TO_EMP.LOGINID            = :loginId \n" +
             "LEFT JOIN G_INSP_SKILL_LEVEL \n" +
             "ON RI_RESULT.SKILL_LEVEL      = G_INSP_SKILL_LEVEL.SKILL_LEVEL \n" +
@@ -558,6 +564,7 @@ public class RiCriteriaDAO extends BaseDAO{
             "WHERE RI_RESULT.BUSINESS_UNIT IN (:businessUnit) \n" +
             "AND RI_RESULT.RI_RESULT_PK = :risn \n" +
             "AND RI_RESULT.SKILL_LEVEL IS NOT NULL \n " +
+            "AND RI_RESULT.SKILL_LEVEL <> '' \n " +
             "AND RI_RESULT.CRIT_CODE  = :critCode ");
         Session session = sessionFactory.getCurrentSession();
         SQLQuery query = session.createSQLQuery(sql.toString());

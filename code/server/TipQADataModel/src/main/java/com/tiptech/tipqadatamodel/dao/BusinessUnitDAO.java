@@ -1,4 +1,4 @@
-// LINT_TAG 124FE25442748A18D23134364533164514D7EF81390570348F49353E0B1885DC
+// LINT_TAG 63C063242B5830C17ECC0283EE4C74C0C5EDDC89225A8FC5EBC84D628B78DE26
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.AcIdSecgrpRel;
@@ -20,6 +20,10 @@ import java.util.HashSet;
 import java.util.List;
 import static java.util.Objects.isNull;
 import java.util.Set;
+import javax.persistence.criteria.CriteriaBuilder;
+import javax.persistence.criteria.CriteriaQuery;
+import javax.persistence.criteria.Predicate;
+import javax.persistence.criteria.Root;
 import org.hibernate.Criteria;
 import org.hibernate.SQLQuery;
 import org.hibernate.Session;
@@ -153,11 +157,24 @@ public class BusinessUnitDAO extends BaseDAO {
     @Transactional
     public List<GBusinessUnit> getGBusinessUnitChildren(String parentUnit) {
         Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(GBusinessUnit.class);
-        cr.add(Restrictions.eq("parentBu", parentUnit));
-        cr.add(Restrictions.eq("RStatus", "A"));
-        List<GBusinessUnit> children = cr.list();
-        return children;
+        return getGBusinessUnitChildren(session, parentUnit);
+    }
+        
+    public List<GBusinessUnit> getGBusinessUnitChildren(Session session, String parentUnit) {
+        CriteriaBuilder builder = session.getCriteriaBuilder();
+        CriteriaQuery<GBusinessUnit> criteria = builder.createQuery(GBusinessUnit.class);
+        Root<GBusinessUnit> root = criteria.from(GBusinessUnit.class);
+
+        final List<Predicate> predicates = new ArrayList<>(2);
+
+        predicates.add(builder.equal(root.get("parentBu"), parentUnit));
+        predicates.add(builder.equal(root.get("RStatus"), "A"));
+        
+        criteria.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
+
+        List<GBusinessUnit> response = session.createQuery(criteria).getResultList();
+
+        return response;
     }
     
     @Transactional
@@ -263,40 +280,17 @@ public class BusinessUnitDAO extends BaseDAO {
         List<MasterBUDTO> response = new ArrayList();
         Session session = sessionFactory.getCurrentSession();
         StringBuilder sql = new StringBuilder(2048);
-        
-//        sql.append("SELECT A.BUSINESS_UNIT, B.BU_IS_MASTER_BU, B.PARENT_BU, B.BUSINESS_UNIT_DESC \n" +
-//                    "FROM  AC_IDS_BUM A, G_BUSINESS_UNIT B  \n" +
-//                    "WHERE  (A.BUSINESS_UNIT=B.BUSINESS_UNIT (+))  \n" +
-//                    "AND B.BUSINESS_UNIT_REV IN \n" +
-//                    "(SELECT MAX(BUSINESS_UNIT_REV) \n" +
-//                    "FROM  G_BUSINESS_UNIT \n" +
-//                    "WHERE BUSINESS_UNIT = B.BUSINESS_UNIT) \n" +
-//                    "AND  A.LOGINID = :loginId \n" +
-//                    "and B.R_STATUS = 'A'");
-//        
-        sql.append("SELECT A.BUSINESS_UNIT, B.BU_IS_MASTER_BU, B.PARENT_BU, B.BUSINESS_UNIT_DESC \n" +
-                    "FROM AC_IDS_BUM A \n" +
-                    "LEFT JOIN G_BUSINESS_UNIT B ON \n" +
-                    "  A.BUSINESS_UNIT   =B.BUSINESS_UNIT AND \n" +
-                    "  B.BUSINESS_UNIT_REV IN \n" +
-                    "  (SELECT MAX(BUSINESS_UNIT_REV) \n" +
-                    "    FROM G_BUSINESS_UNIT \n" +
-                    "    WHERE BUSINESS_UNIT = B.BUSINESS_UNIT \n" +
-                    "  ) \n" +
-                    "WHERE A.LOGINID  = :loginId \n" +
-                    "AND B.R_STATUS = 'A'");
-        
+
+        sql.append(" SELECT A.BUSINESS_UNIT, B.BU_IS_MASTER_BU, B.PARENT_BU, B.BUSINESS_UNIT_DESC  \n"
+                + "  FROM AC_IDS_BUM A \n"
+                + "   INNER JOIN G_BUSINESS_UNIT B \n"
+                + "       ON A.BUSINESS_UNIT   = B.BUSINESS_UNIT \n"
+                + "       AND B.R_STATUS = 'A' \n"
+                + "  WHERE A.LOGINID  = :loginId");
+
         SQLQuery query = session.createSQLQuery(sql.toString());
         query.setParameter("loginId", loginId);
         List<Object[]> queryResult = query.list();
-        
-//        Set<String> mbuList = new HashSet<>();
-//        
-//        for(Object[] record : queryResult){
-//            if(!isNullorEmpty((String)record[2])  && ((String)record[0]).equals((String)record[2])){
-//                mbuList.add((String)record[0]);
-//            }
-//        }
         
         HashMap<String, MasterBUDTO> masterBuHashMap = new HashMap<>();
         MasterBUDTO mstrBUDTO = null;
@@ -330,7 +324,21 @@ public class BusinessUnitDAO extends BaseDAO {
                 mstrBUDTO = masterBuHashMap.get(parentBU);
                 if (mstrBUDTO != null && mstrBUDTO.getChildBU() != null) {
                     mstrBUDTO.getChildBU().add(childBUDTO);
+                } else if (mstrBUDTO == null) {
+                    mstrBUDTO = new MasterBUDTO();
+                    mstrBUDTO.setBusinessUnit((String)record[0]);
+                    if(isNullorEmpty((String)record[2])){
+                        mstrBUDTO.setParentBu("");
                 }
+                    else{
+                        mstrBUDTO.setParentBu((String)record[2]);
+            }
+                    mstrBUDTO.setBusinessUnitDesc((String)record[3]);
+                    mstrBUDTO.setBuIsMasterBu((String)record[1]);
+                    List<ChildBUDTO> childBUList = new ArrayList<ChildBUDTO>();
+                    mstrBUDTO.setChildBU(childBUList);
+                    masterBuHashMap.put((String)record[0], mstrBUDTO);
+        }
             }
         }
         

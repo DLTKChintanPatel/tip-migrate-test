@@ -1,4 +1,4 @@
-// LINT_TAG EAB3C2C9A7DA215230BDE723E6A2C72BDD8FCD68D4F6EB5A8F31A8AB8FE9CB81
+// LINT_TAG ACB28473F4E165E40963AF4667A7FCBB01B4A5A343A288F682717D02465FD93C
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
@@ -11,16 +11,16 @@ import java.util.Date;
 public class GtCalStdUsedHist  extends DomainBase {
 
 
-     private long gtCalStdUsedHistPk;
-     private long gtsn;
-     private String toolNum;
-     private String businessUnit;
-     private Date dateUsed;
-     private String autoLoad;
-     private String appliesToInspection;
-     private String whoModified;
-     private Date dateModified;
-     private Long gtCalStdUsedPk;
+     protected long gtCalStdUsedHistPk;
+     protected long gtsn;
+     protected String toolNum;
+     protected String businessUnit;
+     protected Date dateUsed;
+     protected String autoLoad;
+     protected String appliesToInspection;
+     protected String whoModified;
+     protected Date dateModified;
+     protected Long gtCalStdUsedPk;
 
     public GtCalStdUsedHist() {
     }

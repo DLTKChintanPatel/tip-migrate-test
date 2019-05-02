@@ -7,6 +7,10 @@
 package com.tiptech.tipqadatamodel.dto;
 
 import com.fasterxml.jackson.annotation.JsonProperty;
+import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
+import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
+import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
 import lombok.Getter;
 import lombok.Setter;
 
@@ -29,12 +33,28 @@ public class WorkOrderQueryRequestDTO extends BaseDTO{
     private String partNumber;
     private String partRevision;
     private String snPattern;
-    private Date adddate;
+    @JsonSerialize(using=JsonDateSerializer.class)
+    @JsonDeserialize(using=JsonDateDeserializer.class)
+    private Date adddateFrom;
+    @JsonSerialize(using=JsonDateSerializer.class)
+    @JsonDeserialize(using=JsonDateDeserializer.class)
+    private Date adddateTo;
     private String subjobNum;
     private String customerId;
     private BigDecimal orderQty;
     // date released
-    private Date schCompleteDate;
+    @JsonSerialize(using=JsonDateSerializer.class)
+    @JsonDeserialize(using=JsonDateDeserializer.class)
+    private Date dateReleasedFrom;
+    @JsonSerialize(using=JsonDateSerializer.class)
+    @JsonDeserialize(using=JsonDateDeserializer.class)
+    private Date dateReleasedTo;
+    @JsonSerialize(using=JsonDateSerializer.class)
+    @JsonDeserialize(using=JsonDateDeserializer.class)
+    private Date schCompleteDateFrom;
+    @JsonSerialize(using=JsonDateSerializer.class)
+    @JsonDeserialize(using=JsonDateDeserializer.class)
+    private Date schCompleteDateTo;
     private String contract;
     private Long woPriority;
     private BigDecimal woOffset;
@@ -66,6 +86,8 @@ public class WorkOrderQueryRequestDTO extends BaseDTO{
      // Work Order related variables for report 
     private String serialNmber;
     private String workCenter;
+    @JsonSerialize(using=JsonDateSerializer.class)
+    @JsonDeserialize(using=JsonDateDeserializer.class)
     private Date jobDate;
     @Getter
     @Setter
@@ -141,14 +163,6 @@ public class WorkOrderQueryRequestDTO extends BaseDTO{
         this.snPattern = snPattern;
     }
 
-    public Date getAdddate() {
-        return adddate;
-    }
-
-    public void setAdddate(Date adddate) {
-        this.adddate = adddate;
-    }
-
     public String getSubjobNum() {
         return subjobNum;
     }
@@ -173,12 +187,52 @@ public class WorkOrderQueryRequestDTO extends BaseDTO{
         this.orderQty = orderQty;
     }
 
-    public Date getSchCompleteDate() {
-        return schCompleteDate;
+    public Date getAdddateFrom() {
+        return adddateFrom;
     }
 
-    public void setSchCompleteDate(Date schCompleteDate) {
-        this.schCompleteDate = schCompleteDate;
+    public void setAdddateFrom(Date adddateFrom) {
+        this.adddateFrom = adddateFrom;
+    }
+
+    public Date getAdddateTo() {
+        return adddateTo;
+    }
+
+    public void setAdddateTo(Date adddateTo) {
+        this.adddateTo = adddateTo;
+    }
+
+    public Date getDateReleasedFrom() {
+        return dateReleasedFrom;
+    }
+
+    public void setDateReleasedFrom(Date dateReleasedFrom) {
+        this.dateReleasedFrom = dateReleasedFrom;
+    }
+
+    public Date getDateReleasedTo() {
+        return dateReleasedTo;
+    }
+
+    public void setDateReleasedTo(Date dateReleasedTo) {
+        this.dateReleasedTo = dateReleasedTo;
+    }
+
+    public Date getSchCompleteDateFrom() {
+        return schCompleteDateFrom;
+    }
+
+    public void setSchCompleteDateFrom(Date schCompleteDateFrom) {
+        this.schCompleteDateFrom = schCompleteDateFrom;
+    }
+
+    public Date getSchCompleteDateTo() {
+        return schCompleteDateTo;
+    }
+
+    public void setSchCompleteDateTo(Date schCompleteDateTo) {
+        this.schCompleteDateTo = schCompleteDateTo;
     }
 
     public String getContract() {

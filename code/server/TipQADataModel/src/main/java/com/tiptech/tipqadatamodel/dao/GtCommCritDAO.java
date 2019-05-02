@@ -1,4 +1,4 @@
-// LINT_TAG 1E9E288F9B57D947F42E13D755EC0CF9D6D51AAD57B22EFBCCE01C845F3C4AF6
+// LINT_TAG 6B8B1A7AF7F3F07571AB1A6DE89F8B49FFAE9C4649DD3E609238727B75DE34E
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -6,10 +6,9 @@
  */
 package com.tiptech.tipqadatamodel.dao;
 
-import com.tiptech.tipqadatamodel.domain.CaType;
-import com.tiptech.tipqadatamodel.domain.CaTypeHist;
 import com.tiptech.tipqadatamodel.domain.GtCommCrit;
 import com.tiptech.tipqadatamodel.domain.GtCommCritHist;
+import com.tiptech.tipqadatamodel.domain.ZNextId;
 import com.tiptech.tipqadatamodel.dto.GtCommCritRequestDTO;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import java.util.ArrayList;
@@ -349,6 +348,11 @@ public class GtCommCritDAO extends BaseDAO {
     public void saveOrUpdateCommonCalibration(GtCommCrit gtCommCrit, boolean isNewRecord) throws Exception {
         Transaction tx = null;
         Session session = sessionFactory.openSession();
+        ZNextId zNextId = null;
+        if (gtCommCrit.getCritSn()== 0) {
+            zNextId = getNext("GT_CRITERIA", gtCommCrit.getBusinessUnit(), "CRIT_SN");
+            gtCommCrit.setCritSn(zNextId.getNextId());
+        }   
         try {
             tx = session.beginTransaction();
             tx.setTimeout(1000);
@@ -359,10 +363,6 @@ public class GtCommCritDAO extends BaseDAO {
             }
             List<String> businessUnits = new ArrayList<>();
             businessUnits.add(gtCommCrit.getBusinessUnit());
-            GtCommCrit gtCommCritnew = getCommonCalibration(gtCommCrit.getCritCode(), businessUnits);
-            if (isNull(gtCommCritnew)) {
-                gtCommCritnew = new GtCommCrit();
-            }
             String[] excluded = {"gtCommCritPk"};
             GtCommCritHist gtCommCritHist = new GtCommCritHist();
             copyProperties(gtCommCrit, gtCommCritHist, excluded);
@@ -396,6 +396,16 @@ public class GtCommCritDAO extends BaseDAO {
             session.close();
             throw e;
         }
+    }
+        
+    public GtCommCritHist getCommonCriteriaHist(List<String> businessUnitList, long critRev, long critSn) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(GtCommCritHist.class);
+        cr.add(Restrictions.in("businessUnit", businessUnitList));
+        cr.add(Restrictions.eq("critRev", critRev));
+        cr.add(Restrictions.eq("critSn", critSn));
+        GtCommCritHist calCrit = (GtCommCritHist) cr.uniqueResult();
+        return calCrit;
     }
 
 }

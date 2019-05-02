@@ -1,4 +1,4 @@
-// LINT_TAG F919EBA99B2DAE4C07D5667BF9F2C4FC95E98DACB2AD582C9511EB6FDD25C574
+// LINT_TAG 97D5AA5108D81F320E098AE52DFF6377E56486FFF317F4A9CDDFA1B954E6A81E
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -44,6 +44,7 @@ import com.tiptech.tipqadatamodel.dto.SkillsTestResultsResponseDTO;
 import com.tiptech.tipqadatamodel.domain.TmJobCodeToSkills;
 import com.tiptech.tipqadatamodel.domain.TmPersonnel;
 import com.tiptech.tipqadatamodel.domain.TmPersonnelBum;
+import com.tiptech.tipqadatamodel.domain.TmPersonnelBumAudit;
 import com.tiptech.tipqadatamodel.domain.TmPersonnelBumJob;
 import com.tiptech.tipqadatamodel.dto.PersonnelToSkillRelationObject;
 import com.tiptech.tipqadatamodel.dto.QuerySpecificDTO;
@@ -213,7 +214,7 @@ public class TrainingManagementService {
             // TODO: Validate the data based on requirements
 
 
-            if ( (request.isIsCreating()  || request.isIsUpdating()) && !this.validateSkillClassificationAndTrainingType(businessUnitList, requestData.getTrainingType(), requestData.getSkillClass(), request)) {
+            if ( (request.isIsCreating()  || request.isIsUpdating()) && !request.isIsReactivating() && !this.validateSkillClassificationAndTrainingType(businessUnitList, requestData.getTrainingType(), requestData.getSkillClass(), request)) {
                 return request;
             }
 
@@ -228,7 +229,7 @@ public class TrainingManagementService {
             String[] excluded = {"gInspSkillLevelPk", "dateModified"};
             if(request.isIsReactivating()){
 //                org.springframework.beans.BeanUtils.copyProperties(requestData, skillLevelRec, excluded);
-                inspSkillLevelDAO.saveUpdateDeleteInspSkillLevelRecord(skillLevelRec, false);
+                inspSkillLevelDAO.saveUpdateDeleteInspSkillLevelRecord(requestData, false);
             }
             else if(request.isIsCreating()){         
                 if(!isNull(request.getIsAppicableProcModified()) && request.getIsAppicableProcModified()){
@@ -536,7 +537,7 @@ public class TrainingManagementService {
         if(req.isIsClassUpdated()){
             //Save Training Class Data
             TmTrainingClass  tmTrainingClass = new TmTrainingClass();
-        PropertyHelper.copyProperties(tmClassScheduleDTO, tmTrainingClass, getNullPropertyNames(tmClassScheduleDTO));
+            PropertyHelper.copyProperties(tmClassScheduleDTO, tmTrainingClass, getNullPropertyNames(tmClassScheduleDTO));
             tmTrainingClass.setWhoModified(userInfo.getLoginId());
             tmTrainingClass.setDateModified(dateUtils.getCurrentDBDate());
             if(req.isIsNew()){
@@ -544,6 +545,14 @@ public class TrainingManagementService {
                 tmTrainingClass.setRStatus("A");
             }else{
                 tmTrainingClass.setRevision(tmClassScheduleDTO.getRevision() + 1);
+            }
+            if(!isNullorEmpty(req.getIsClassPurposeRevised()) && "T".equals(req.getIsClassPurposeRevised())){
+                long instMtsn = memoService.saveMemoHtml("TM", req.getBusinessUnit(), tmClassScheduleDTO.getClassPurpose(), tmTrainingClass.getTcMtsn());
+                tmTrainingClass.setTcMtsn(instMtsn);
+            }
+            if(!isNullorEmpty(req.getIsInstCommentsRevised()) && "T".equals(req.getIsInstCommentsRevised())){
+                long instMtsn = memoService.saveMemoHtml("TM", req.getBusinessUnit(), tmClassScheduleDTO.getInstructorComments(), tmTrainingClass.getTiMtsn());
+                tmTrainingClass.setTiMtsn(instMtsn);
             }
             trainingManagementDAO.updateSaveTrainingClass(tmTrainingClass, req.isIsNew());
         }else{
@@ -559,8 +568,8 @@ public class TrainingManagementService {
                 }else{
                     tmClassSchedule.setRevision(tmClassScheduleDTO.getRevision() + 1);
                 }     
-                    tmClassSchedule.setWhoModified(userInfo.getLoginId());
-                    tmClassSchedule.setDateModified(dateUtils.getCurrentDBDate());
+                tmClassSchedule.setWhoModified(userInfo.getLoginId());
+                tmClassSchedule.setDateModified(dateUtils.getCurrentDBDate());
                 trainingManagementDAO.updateSaveTmClassSchedule(tmClassSchedule, req.isIsNew());
                 
             }
@@ -692,7 +701,7 @@ public class TrainingManagementService {
     public PersonnelToSkillRelationQueryResponseDTO queryPersonnelToSkillRel(QueryRequestDTO req) throws Throwable {
         PersonnelToSkillRelationQueryResponseDTO response = new PersonnelToSkillRelationQueryResponseDTO();
         
-        List<String> buList = businessUnitService.getListOfCBUAndMBU();
+//        List<String> buList = businessUnitService.getChildrenOrParentBusinessUnits(userInfo.getBusinessUnit());
         
         QueryOptionsDTO qOptions = queryService.processQuery(req.getQueryType(), req.getConditions());
         
@@ -705,7 +714,7 @@ public class TrainingManagementService {
         
         //String active = StringUtils.isNotEmpty(req.getrStatus()) ? req.getrStatus() : "A";
         
-        List<PersonnelToSkillRelationObject> list = tmPersonnelDAO.queryPersonnelToSkillRel(buList, qOptions, additionalCriteria);
+        List<PersonnelToSkillRelationObject> list = tmPersonnelDAO.queryPersonnelToSkillRel(userInfo.getBusinessUnit(), qOptions, additionalCriteria);
         
         response.setPersonnelToSkillRelList(list);
         
@@ -976,7 +985,7 @@ public class TrainingManagementService {
             throw new Exception("THE_SKILL_LEVEL_ENTERED_IS_NOT_VALID");
         }
 
-        if (request.isMemoTextEdited()) {
+        if (!isNull(request.isMemoTextEdited()) && request.isMemoTextEdited()) {
             tmCourseTemplate.setCtMtsn(memoService.saveMemoHtml("TM", request.getBusinessUnit(), request.getMemoText(), tmCourseTemplate.getCtMtsn()));
         }
 
@@ -1022,6 +1031,9 @@ public class TrainingManagementService {
         tmPersonnelDTO.setBusinessUnit(request.getBusinessUnit());
         tmPersonnelDTO.setWhoModified(userInfo.getLoginId());
         tmPersonnelDTO.setDateModified(dateUtils.getCurrentDBDate());
+        if(isNullorEmpty(tmPersonnelDTO.getRStatus())){
+            tmPersonnelDTO.setRStatus("A");
+        }
         if(!isNull(tmPersonnelDTO.getRevision())){
             tmPersonnelDTO.setRevision(tmPersonnelDTO.getRevision() + 1);
         }else{
@@ -1063,11 +1075,26 @@ public class TrainingManagementService {
         
         TmPersonnel tmPersonnel = new TmPersonnel();
         BeanUtils.copyProperties(tmPersonnelDTO , tmPersonnel);
+        if(tmPersonnel.getPisn() == 0) {
+            long pisn = trainingManagementDAO.getNextPisn();
+            tmPersonnel.setPisn(pisn);
+        }
         trainingManagementDAO.saveUpdateObject(tmPersonnel);
         
-        TmPersonnelBum tmPersonnelBum = new TmPersonnelBum();
-        BeanUtils.copyProperties(tmPersonnelDTO , tmPersonnelBum);
+        TmPersonnelBum tmPersonnelBum = trainingManagementDAO.getTmPersonalBum(tmPersonnel.getPisn(), request.getBusinessUnit());
+        if(tmPersonnelBum == null) {
+            tmPersonnelBum = new TmPersonnelBum();
+            tmPersonnelBum.setAllowBuAccess("T");
+            tmPersonnelBum.setInstructor("F"); 
+        }
+        BeanUtils.copyProperties(tmPersonnel , tmPersonnelDTO);
+        String[] ignorProps = {"allowBuAccess", "instructor", "tmPersonnelBumPk"};
+        BeanUtils.copyProperties(tmPersonnelDTO , tmPersonnelBum, ignorProps);
+        TmPersonnelBumAudit tmPersonnelBumAudit =  new TmPersonnelBumAudit();
         trainingManagementDAO.saveUpdateObject(tmPersonnelBum);
+        BeanUtils.copyProperties(tmPersonnelBum , tmPersonnelBumAudit);
+        trainingManagementDAO.saveUpdateObject(tmPersonnelBumAudit);
+        
         TmPersonnelMasterQueryListRequestDTO tmPersonnelMasterQueryListRequestDTO = new TmPersonnelMasterQueryListRequestDTO();
         BeanUtils.copyProperties(tmPersonnelDTO , tmPersonnelMasterQueryListRequestDTO);
 //        TmPwadmin tmPwadmin = securityDAO.getPwadmin(userInfo.getSecurityGroups(), request.getBusinessUnit(), TmPwadmin.class);

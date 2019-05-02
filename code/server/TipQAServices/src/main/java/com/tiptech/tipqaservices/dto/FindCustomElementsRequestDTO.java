@@ -1,4 +1,4 @@
-// LINT_TAG 746223EA86BC4CA32F8F401A3D6876B24DEA13620E247FB99A6F89F276B441EF
+// LINT_TAG F203600FEA6F8CA1B5606DF6B8BD08D0D0056F6DEDE5E57DA1291D418AEA83AC
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -16,10 +16,14 @@ public class FindCustomElementsRequestDTO {
     private String elementType;
     private String businessUnit;
     private String appliesToOperation;
-    private String appliesToNc;
-    private String appliesToRi;
-    private String appliesToIp;
-    private String appliesToCh;
+    private String appliesToNC;
+    private String appliesToRI;
+    private String appliesToIP;
+    private String appliesToCH;
+    private String appliesToCA;
+    private String appliesToAM;
+    private String appliesToDM;
+    private String appliesToGT;
 
     public String getLabel() {
         return label;
@@ -53,38 +57,71 @@ public class FindCustomElementsRequestDTO {
         this.appliesToOperation = appliesToOperation;
     }
 
-    public String getAppliesToNc() {
-        return appliesToNc;
+    public String getAppliesToNC() {
+        return appliesToNC;
     }
 
-    public void setAppliesToNc(String appliesToNc) {
-        this.appliesToNc = appliesToNc;
+    public void setAppliesToNC(String appliesToNC) {
+        this.appliesToNC = appliesToNC;
     }
 
-    public String getAppliesToRi() {
-        return appliesToRi;
+    public String getAppliesToRI() {
+        return appliesToRI;
     }
 
-    public void setAppliesToRi(String appliesToRi) {
-        this.appliesToRi = appliesToRi;
+    public void setAppliesToRI(String appliesToRI) {
+        this.appliesToRI = appliesToRI;
     }
 
-    public String getAppliesToIp() {
-        return appliesToIp;
+    public String getAppliesToIP() {
+        return appliesToIP;
     }
 
-    public void setAppliesToIp(String appliesToIp) {
-        this.appliesToIp = appliesToIp;
+    public void setAppliesToIP(String appliesToIP) {
+        this.appliesToIP = appliesToIP;
     }
 
-    public String getAppliesToCh() {
-        return appliesToCh;
+    public String getAppliesToCH() {
+        return appliesToCH;
     }
 
-    public void setAppliesToCh(String appliesToCh) {
-        this.appliesToCh = appliesToCh;
+    public void setAppliesToCH(String appliesToCH) {
+        this.appliesToCH = appliesToCH;
+    }
+
+    public String getAppliesToCA() {
+        return appliesToCA;
+    }
+
+    public void setAppliesToCA(String appliesToCA) {
+        this.appliesToCA = appliesToCA;
+    }
+
+    public String getAppliesToAM() {
+        return appliesToAM;
+    }
+
+    public void setAppliesToAM(String appliesToAM) {
+        this.appliesToAM = appliesToAM;
+    }
+
+    public String getAppliesToDM() {
+        return appliesToDM;
+    }
+
+    public void setAppliesToDM(String appliesToDM) {
+        this.appliesToDM = appliesToDM;
+    }
+
+    public String getAppliesToGT() {
+        return appliesToGT;
+    }
+
+    public void setAppliesToGT(String appliesToGT) {
+        this.appliesToGT = appliesToGT;
     }
     
+
     public boolean validate() throws Exception {
         boolean result;
         if (StringHelper.isNullorEmpty(getBusinessUnit())) {

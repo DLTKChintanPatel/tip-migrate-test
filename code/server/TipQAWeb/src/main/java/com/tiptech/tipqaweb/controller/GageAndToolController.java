@@ -1,4 +1,4 @@
-// LINT_TAG 980B2FE2D0676C4CDB50BF39F61BA197696FF34A804C9269C290DB104E6B5A5F
+// LINT_TAG C248AFD984BA512D0EAD64EF2043F9C76DCFD8565413D210EC9A12F7C88D3F6E
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -9,6 +9,7 @@ package com.tiptech.tipqaweb.controller;
 
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
+import com.tiptech.tipqadatamodel.dto.GtIntervalResultRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GtMasterRequestDTO;
 import com.tiptech.tipqadatamodel.dto.QueryRequestDTO;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
@@ -22,11 +23,13 @@ import com.tiptech.tipqaservices.dto.GetTransactionInFromSupplierListResponseDTO
 import com.tiptech.tipqaservices.dto.GetTransactionInFromTransferListRequestDTO;
 import com.tiptech.tipqaservices.dto.GetTransactionInFromTransferListResponseDTO;
 import com.tiptech.tipqaservices.dto.GtAssetTransactionsResponseDTO;
+import com.tiptech.tipqaservices.dto.GtIntervalResultResponseListDTO;
 import com.tiptech.tipqaservices.dto.GtMasterResponseDTO;
 import com.tiptech.tipqaservices.dto.GtStockRoomListResponse;
 import com.tiptech.tipqaservices.dto.GtTransactionInByEmployeeResponseDTO;
 import com.tiptech.tipqaservices.dto.GtTypeGetRequestDTO;
 import com.tiptech.tipqaservices.dto.GtTypeRespDTO;
+import com.tiptech.tipqaservices.dto.SaveGtIntervalResultRequestDTO;
 import com.tiptech.tipqaservices.dto.SaveGtTransactionInByEmployeeRequestDTO;
 import com.tiptech.tipqaservices.dto.SaveGtTransactionInFromCustomerRequestDTO;
 import com.tiptech.tipqaservices.dto.SaveGtTransactionInFromCustomerResponseDTO;
@@ -37,6 +40,36 @@ import com.tiptech.tipqaservices.dto.SaveUpdateRecordToolUsagesRequestDTO;
 import com.tiptech.tipqaservices.service.GageAndToolService;
 import com.tiptech.tipqaservices.service.SaveGtTransactionInTransferInRequestDTO;
 import com.tiptech.tipqadatamodel.aspect.Loggable;
+import com.tiptech.tipqadatamodel.dto.DeleteGtProcessRowRequestDTO;
+import com.tiptech.tipqadatamodel.dto.GageRRAnalysisQueryResonseDTO;
+import com.tiptech.tipqadatamodel.dto.GtPreviewCritRequestDTO;
+import com.tiptech.tipqadatamodel.dto.GtPreviewCritResponseDTO;
+import com.tiptech.tipqadatamodel.dto.GtProcCalibResultsResponseDTO;
+import com.tiptech.tipqadatamodel.dto.GtProcessResponseDTO;
+import com.tiptech.tipqadatamodel.dto.GtResultToolUsageRequestDTO;
+import com.tiptech.tipqadatamodel.dto.GtResultToolUsageResponseDTO;
+import com.tiptech.tipqadatamodel.dto.GtToolFamilyRequestDTO;
+import com.tiptech.tipqadatamodel.dto.GtToolUsageDTO;
+import com.tiptech.tipqadatamodel.dto.GtToolUsageSaveResponseDTO;
+import com.tiptech.tipqaservices.dto.GageRRAnalysisQueryRequestDTO;
+import com.tiptech.tipqadatamodel.dto.GtToolUseRequestDTO;
+import com.tiptech.tipqadatamodel.dto.StandardToolUsedHistoryResponseDTO;
+import com.tiptech.tipqadatamodel.dto.StandardToolUsedResponseList;
+import com.tiptech.tipqadatamodel.dto.SaveUpdateGtProcessRequestDTO;
+import com.tiptech.tipqaservices.dto.GageRRDetailsRequestDTO;
+import com.tiptech.tipqaservices.dto.GageRRDetailsResponseDTO;
+import com.tiptech.tipqaservices.dto.GetGtToolUseResponseDTO;
+import com.tiptech.tipqaservices.dto.GtCalResultRequestDTO;
+import com.tiptech.tipqaservices.dto.GtCalResultResponseDTO;
+import com.tiptech.tipqaservices.dto.GtCalibStdToolSaveUpdateRequestDTO;
+import com.tiptech.tipqaservices.dto.GtPrevMaintSchedulingResponseDTO;
+import com.tiptech.tipqaservices.dto.GtProcCalibPmResultsRequestDTO;
+import com.tiptech.tipqaservices.dto.GtRRValuesDTO;
+import com.tiptech.tipqaservices.dto.GtToolFamilyListResponseDTO;
+import com.tiptech.tipqaservices.dto.GtUpdateCaliResultsRequestDTO;
+import com.tiptech.tipqaservices.dto.SaveGtIssuedToUpdateRequestDTO;
+import com.tiptech.tipqaservices.dto.SaveGtIssuedToUpdateResponseDTO;
+import com.tiptech.tipqaservices.dto.SuccessDTO;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -132,6 +165,35 @@ public class GageAndToolController {
         }
         return response;
     }
+    
+    @RequestMapping(value = "/gt/getMaintenanceDetails", method = RequestMethod.PUT)
+    public GtIntervalResultResponseListDTO getGtIntervalResult(@RequestBody GtIntervalResultRequestDTO request){
+        GtIntervalResultResponseListDTO response = null;
+        try{
+            response = gageAndToolService.getGtIntervalResult(request);
+        } catch(Exception e){
+            logger.error(e.getMessage(), e);
+            response = new GtIntervalResultResponseListDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "/gt/saveOrUpdateMaintenanceDetails", method = RequestMethod.PUT)
+    public SuccessDTO saveOrUpdateGtIntervalResult(@RequestBody SaveGtIntervalResultRequestDTO request){
+        SuccessDTO response = null;
+        try{
+            response = gageAndToolService.saveOrUpdateGtIntervalResult(request);
+        } catch(Exception e){
+            logger.error(e.getMessage(), e);
+            response = new SuccessDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+
     
     @RequestMapping(value = "/gt/saveGtTransactionInFromSupplier", method = RequestMethod.PUT)
     public SaveGtTransactionInFromSupplierResponseDTO saveGtTransactionInFromSupplier(@RequestBody SaveGtTransactionInFromSupplierRequestDTO request) {
@@ -287,6 +349,327 @@ public class GageAndToolController {
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
             response = new GetTransactionInFromCustomerListResponseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "/gt/getGageRrAnalysisQueryResult", method = RequestMethod.PUT)
+    public GageRRAnalysisQueryResonseDTO getGageRRAnalysisQueryResult(@RequestBody GageRRAnalysisQueryRequestDTO request){
+        GageRRAnalysisQueryResonseDTO response = null;
+        try {
+            if (request != null && request.validate()) {
+                response = gageAndToolService.getGageRRAnalysisQueryResult(request);
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new GageRRAnalysisQueryResonseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "gt/getGageRrDetailsResults", method = RequestMethod.PUT)
+    public GageRRDetailsResponseDTO getGageRrDetailsResults(@RequestBody GageRRDetailsRequestDTO request){
+        GageRRDetailsResponseDTO response = null;
+        try {
+            if (request != null && request.validate()) {
+                response = gageAndToolService.getGageRrDetailsResults(request);
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new GageRRDetailsResponseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "/gt/getGtToolUse", method = RequestMethod.PUT)
+    public GetGtToolUseResponseDTO getGtToolUse(@RequestBody GtToolUseRequestDTO request){
+        GetGtToolUseResponseDTO response = null;
+        try{
+            if (request != null && request.validate()) {
+                response = gageAndToolService.getGtToolUse(request);
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new GetGtToolUseResponseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "gt/saveGtIssuedToUpdate", method = RequestMethod.PUT)
+    public SaveGtIssuedToUpdateResponseDTO saveGtIssuedToUpdate(@RequestBody SaveGtIssuedToUpdateRequestDTO request){
+        SaveGtIssuedToUpdateResponseDTO response = null;
+        try {
+            if (request != null && request.validate()) {
+                response = gageAndToolService.saveGtIssuedToUpdate(request);
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new SaveGtIssuedToUpdateResponseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "gt/getGtCalibrationRecord", method = RequestMethod.PUT)
+    public GtProcCalibResultsResponseDTO getGtCalibrationRecord(@RequestBody GtProcCalibPmResultsRequestDTO request){
+        GtProcCalibResultsResponseDTO response = null;
+        try {
+            if (request != null && request.validate()) {
+                response = gageAndToolService.getGtCalibrationRecord(request);
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new GtProcCalibResultsResponseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "gt/getGtStdToolsUsed", method = RequestMethod.PUT)
+    public StandardToolUsedResponseList getGtStdToolsUsed(@RequestBody GtProcCalibPmResultsRequestDTO request){
+        StandardToolUsedResponseList response = null;
+        try {
+            if (request != null && request.validate()) {
+                response = gageAndToolService.getGtStdToolsUsed(request);
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new StandardToolUsedResponseList();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "gt/getGtStdToolsUsedHistoryList", method = RequestMethod.PUT)
+    public StandardToolUsedHistoryResponseDTO getGtStdToolsUsedHistoryList(@RequestBody GtProcCalibPmResultsRequestDTO request){
+        StandardToolUsedHistoryResponseDTO response = null;
+        try {
+            if (request != null && request.validate()) {
+                response = gageAndToolService.getGtStdToolsUsedHistoryList(request);
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new StandardToolUsedHistoryResponseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "gt/saveUpdateDeleteCalibStdTools", method = RequestMethod.PUT)
+    public GtCalibStdToolSaveUpdateRequestDTO getGtStdToolsUsedHistoryList(@RequestBody GtCalibStdToolSaveUpdateRequestDTO request){
+        GtCalibStdToolSaveUpdateRequestDTO response = null;
+        try {
+            if (request != null && request.validate()) {
+                response = gageAndToolService.saveUpdateDeleteCalibStdTools(request);
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new GtCalibStdToolSaveUpdateRequestDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "gt/updateGtCalibResultRecord", method = RequestMethod.PUT)
+    public GtProcCalibResultsResponseDTO updateGtCalibResultRecord(@RequestBody GtUpdateCaliResultsRequestDTO request){
+        GtProcCalibResultsResponseDTO response = null;
+        try {
+            if (request != null && request.validate()) {
+                response = gageAndToolService.updateGtCalibResultRecord(request);
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new GtProcCalibResultsResponseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "gt/saveUpdateGtProcess", method = RequestMethod.PUT)
+    public GtProcessResponseDTO saveUpdateGtProcess(@RequestBody SaveUpdateGtProcessRequestDTO request){
+        GtProcessResponseDTO response = null;
+        try {
+            if (request != null && request.validate()) {
+                response = gageAndToolService.saveUpdateGtProcess(request);
+            }
+
+
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new GtProcessResponseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "gt/gtProcessDeleteCritRow", method = RequestMethod.PUT)
+    public GtProcessResponseDTO gtProcessDeleteCritRow(@RequestBody DeleteGtProcessRowRequestDTO req) {
+        GtProcessResponseDTO response = null;
+        try {
+            if (req != null && req.validate()) {
+                response = gageAndToolService.gtProcessDeleteCritRow(req);
+            }
+        } catch (Throwable e) {
+            logger.error(e.getMessage(), e);
+            response = new GtProcessResponseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "gt/getGtPmSchedulingList", method = RequestMethod.PUT)
+    public GtPrevMaintSchedulingResponseDTO getGtPmSchedulingList(@RequestBody GtProcCalibPmResultsRequestDTO request){
+        GtPrevMaintSchedulingResponseDTO response = null;
+        try {
+            if (request != null && request.validate()) {
+                response = gageAndToolService.getGtPmSchedulingList(request);
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new GtPrevMaintSchedulingResponseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "gt/saveGtRRValues", method = RequestMethod.PUT)
+    public GtRRValuesDTO saveGtRRValues(@RequestBody GtRRValuesDTO request) {
+        GtRRValuesDTO response = null;
+        try {
+            if (request != null && request.validate()) {
+                response = gageAndToolService.saveGtRRValues(request);
+}
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new GtRRValuesDTO();
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "gt/deleteGtRrRecord", method = RequestMethod.PUT)
+    public SuccessDTO deleteGtRrRecord(@RequestBody GageRRDetailsRequestDTO request) {
+        SuccessDTO response = null;
+        try {
+            if (request != null && request.validate()) {
+                response = gageAndToolService.deleteGtRrRecord(request);
+            }
+        } catch (Throwable e) {
+            logger.error(e.getMessage(), e);
+            response = new SuccessDTO();
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "gt/getGtMasterRecord", method = RequestMethod.PUT)
+    public GtMasterResponseDTO getGtMasterRecord(@RequestBody GtMasterRequestDTO request) {
+        GtMasterResponseDTO response = null;
+        try {
+            if (request != null && request.validate()) {
+                response = gageAndToolService.getGtMasterRecord(request);
+            }
+        } catch (Throwable e) {
+            logger.error(e.getMessage(), e);
+            response = new GtMasterResponseDTO();
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "gt/getGtCalResultList", method = RequestMethod.PUT)
+    public GtCalResultResponseDTO getGtCalResultList(@RequestBody GtCalResultRequestDTO request) {
+        GtCalResultResponseDTO response = null;
+        try {
+            if (request != null && request.validate()) {
+                response = gageAndToolService.getGtCalResultList(request);
+            }
+        } catch (Throwable e) {
+            logger.error(e.getMessage(), e);
+            response = new GtCalResultResponseDTO();
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "gt/getGtResultToolUsage", method = RequestMethod.PUT)
+    public GtResultToolUsageResponseDTO getGtResultToolUsage(@RequestBody GtResultToolUsageRequestDTO request){
+        GtResultToolUsageResponseDTO response = null;
+        try {
+            if (request != null && request.validate()) {
+                response = gageAndToolService.getGtResultToolUsage(request);
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new GtResultToolUsageResponseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "/GTInspection/saveTool", method = RequestMethod.PUT)
+    public GtToolUsageSaveResponseDTO ipSaveTool(@RequestBody GtToolUsageDTO req) {
+        GtToolUsageSaveResponseDTO resp = null;
+        try {
+            if (req != null && req.validate()) {
+                resp = gageAndToolService.saveTool(req);
+            }
+        } catch (Throwable th) {
+            logger.error(th.getMessage(), th);
+            resp = new GtToolUsageSaveResponseDTO();
+            resp.setMessage(th.getMessage());
+            resp.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return resp;
+    }
+    
+    
+    @RequestMapping(value = "gt/getGtPreviewCrit", method = RequestMethod.PUT)
+    public GtPreviewCritResponseDTO getGtPreviewCrit(@RequestBody GtPreviewCritRequestDTO request){
+        GtPreviewCritResponseDTO response = null;
+        try {
+            if (request != null && request.validate()) {
+                response = gageAndToolService.getGtPreviewCrit(request);
+            }
+
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new GtPreviewCritResponseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "gt/getToolFamilyList", method = RequestMethod.PUT)
+    public GtToolFamilyListResponseDTO getToolFamilyList(@RequestBody GtToolFamilyRequestDTO request){
+        GtToolFamilyListResponseDTO response = null;
+        try {
+            if (request != null && request.validate()) {
+                response = gageAndToolService.getToolFamilyList(request);
+            }
+
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new GtToolFamilyListResponseDTO();
             response.setMessage(e.getMessage());
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }

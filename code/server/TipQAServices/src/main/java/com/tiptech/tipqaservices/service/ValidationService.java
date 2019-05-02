@@ -1,4 +1,4 @@
-// LINT_TAG 8352ADF8F3A33329976B5E39A2CDC3F6FC226FC420581FCB85365187DE01AFFB
+// LINT_TAG 22BCBA2226CEA4FE210B7774A380E3782808FB1AB3991DFF081AD9B4EC6DC751
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -16,6 +16,7 @@ import com.tiptech.tipqadatamodel.dao.DefectCodesDAO;
 import com.tiptech.tipqadatamodel.dao.FactoryDAO;
 import com.tiptech.tipqadatamodel.dao.FracasIdentifierDAO;
 import com.tiptech.tipqadatamodel.dao.GBinLocationCodesDAO;
+import com.tiptech.tipqadatamodel.dao.GLocationCodeDAO;
 import com.tiptech.tipqadatamodel.dao.GManufacturerDAO;
 import com.tiptech.tipqadatamodel.dao.GPartGroupDAO;
 import com.tiptech.tipqadatamodel.dao.GProcessCodesDAO;
@@ -270,6 +271,9 @@ public class ValidationService {
     @Autowired
     private GtLocationDAO gtLocationDao;
     
+    @Autowired
+    private GLocationCodeDAO gLocationCodeDAO;
+    
     public ValidationType convertNMPtoValidationType(String in) {
         ValidationType validationType;
         switch(in) {
@@ -360,9 +364,9 @@ public class ValidationService {
             if ( isNull(aRecord) ) {
                 resultPair.setIsSuccessful( false );
                 if(aValidationType == ValidationType.Lookup) {
-                    resultPair.setMessage( "YES_NO_VARIABLE" );
+                    resultPair.setMessage( "NO_CURRENT_PART_REVISION_IS_AVAILABLE_CONTINUE" );
                 } else {
-                    resultPair.setMessage( "VARIABLE_IS_NOT_VALID" );
+                    resultPair.setMessage( "NO_CURRENT_PART_REVISION_IS_AVAILABLE" );
                 }
             } else if ( StringUtils.equals( aPartRev, aRecord.getPartRevision() ) ) {
                 resultPair.setIsSuccessful( true );
@@ -371,9 +375,9 @@ public class ValidationService {
             } else {
                 resultPair.setIsSuccessful( false );
                 if(aValidationType == ValidationType.Lookup) {
-                    resultPair.setMessage( "YES_NO_VARIABLE" );
+                    resultPair.setMessage( "PART_REVISION_DOES_NOT_MATCH_CURRENT_REVISION_CONTINUE" );
                 } else {
-                    resultPair.setMessage( "VARIABLE_IS_NOT_VALID" );
+                    resultPair.setMessage( "PART_REVISION_DOES_NOT_MATCH_CURRENT_REVISION" );
                 }
             }
         
@@ -836,7 +840,7 @@ public class ValidationService {
                     boolean done = false;
                     if (toolRecord.getCalDueDate() != null && toolRecord.getCalDueDate().before(currentDBDate)) {
                         if (gageValidate.equals(ValidationType.Lookup)) {
-                            message.append("The Tool Number entered is due for Calibration and/or Preventive Maintenance. Do you wish to continue and record the Tool Usage?");
+                            message.append("The Tool Number entered is due for Calibration and/or Preventive Maintenance. ");
                             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
                             response.setAskToContinue(true);
                         } else if (gageValidate.equals(ValidationType.Validation) || gageValidate.equals(ValidationType.NullAllow)) {
@@ -1542,7 +1546,8 @@ public class ValidationService {
                     }
                 }
 
-                if (resultPair.isSuccessful && "T".equals(gtType.getPromptPasswd()) && (!requesting.equalsIgnoreCase(providedLoginid))) {
+                //if (resultPair.isSuccessful && "T".equals(gtType.getPromptPasswd()) && (!requesting.equalsIgnoreCase(providedLoginid))) {
+                if (resultPair.isSuccessful && "T".equals(!requesting.equalsIgnoreCase(providedLoginid))) {
                     String providedPassword = asset.getRequestingPassword();
                     if (isNullorEmpty(providedPassword)) {
                         resultPair.isSuccessful = false;
@@ -2415,4 +2420,18 @@ public class ValidationService {
         return resultPair;
     }
     
+    public ResultAndMessage validateGLocationCode(String locateCode, String abusinessUnit, ValidationType aValidationType){
+        ResultAndMessage resultPair = new ResultAndMessage();
+        List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(abusinessUnit);
+        if(commonValidate(locateCode, aValidationType)){
+            resultPair.isSuccessful = true;
+        } else{
+            GLocationCodes aRecord = gLocationCodeDAO.getLocationCode(locateCode, businessUnitList);
+            resultPair.isSuccessful = (!isNull(aRecord) && locateCode.equals(aRecord.getLocateCode()) && "A".equals(aRecord.getRStatus()));
+            if(!resultPair.isSuccessful){
+                resultPair.message = constructFailMessage(aValidationType, "Location Code", locateCode);
+            }
+        }
+        return resultPair;
+    }
 }

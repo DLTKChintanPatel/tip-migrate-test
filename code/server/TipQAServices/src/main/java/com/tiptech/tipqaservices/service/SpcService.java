@@ -1,4 +1,4 @@
-// LINT_TAG 3B0B073794E5EEB21F794EBDD4D9C4391FE818CFDF0E9449B04938F434491336
+// LINT_TAG 2A00B6E216102D9EF846EA4F5653CF9DB019A3D4DA351A92B4558AC5B114E2E
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -113,7 +113,7 @@ public class SpcService {
         copyProperties(request.getSpcSetup(), dto);
         dto.setRevisedBy(userInfo.getLoginId());
         if (dto.isCommentsUpdated()) {
-            dto.setCommentsMtsn(memoService.saveMemo("SPC", dto.getBusinessUnit(), dto.getCommentsText(), dto.getCommentsMtsn()));
+            dto.setCommentsMtsn(memoService.saveMemo("SPC", dto.getBusinessUnit(), dto.getCommentsText(), 0L));
         }
         response.setSpcSetup(spcSetupDAO.saveSpcSetup(dto));
         return response;
@@ -295,16 +295,18 @@ public class SpcService {
             for (SpcSession aSession : allSessions) {
                 if ("T".equals(setup.getSkipObviousOut()) && !isNull(setup.getMaxMinFactor()) && sessionSn == aSession.getSessionSn()) {
                     List<SpcNumResult> numResults = spcDAO.listNumResults(businessUnit, aSession.getSessionSn(), critSn, null);
-                    if (numResults.size() > 0) {
-                        BigDecimal minMax = criterion.getSpecMax().subtract(criterion.getSpecMin()).multiply(new BigDecimal(setup.getMaxMinFactor()));
-                        SpcNumResult lastResult = numResults.get(numResults.size() - 1);
-                        if (lastResult.getMeasure().compareTo(minMax.add(criterion.getTarget())) > 0
-                                || lastResult.getMeasure().compareTo(criterion.getTarget().subtract(minMax)) < 0) {
-                            numResults.remove(numResults.size() - 1);
+                    List<SpcNumResult> filteredNumResults = new ArrayList<>();
+                    for(SpcNumResult numResult : numResults) {
+                        if (!isNull(numResult.getMeasure())) {
+                            BigDecimal minMax = criterion.getSpecMax().subtract(criterion.getSpecMin()).multiply(new BigDecimal(setup.getMaxMinFactor()));
+                            if (numResult.getMeasure().compareTo(minMax.add(criterion.getTarget())) <= 0
+                                    && numResult.getMeasure().compareTo(criterion.getTarget().subtract(minMax)) >= 0) {
+                                filteredNumResults.add(numResult);
+                            }
                         }
                     }
-                    if (numResults.size() > 0) {
-                        numResultSubgroups.add(numResults);
+                    if (filteredNumResults.size() > 0) {
+                        numResultSubgroups.add(filteredNumResults);
                     }
                 } else {
                     numResultSubgroups.add(spcDAO.listNumResults(businessUnit, aSession.getSessionSn(), critSn, null));
@@ -322,7 +324,9 @@ public class SpcService {
                 if (!numResultSubgroup.isEmpty()) {
                     List<BigDecimal> subgroup = new ArrayList<>(numResultSubgroup.size());
                     for (SpcNumResult numResult : numResultSubgroup) {
-                        subgroup.add(numResult.getMeasure());
+                        if(!isNull(numResult.getMeasure())) {
+                            subgroup.add(numResult.getMeasure());
+                        }
                     }
                     subgroups.add(subgroup);
                 }

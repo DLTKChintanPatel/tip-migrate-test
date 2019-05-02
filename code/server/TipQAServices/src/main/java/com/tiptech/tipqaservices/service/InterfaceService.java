@@ -1,4 +1,4 @@
-// LINT_TAG A23BACF5CFA82E47E796D25BD416F016D537BCCB0F6EC0D1FCF77D65B00DA947
+// LINT_TAG B432C6F6CECFFC5007BD919014FAB0C9887E950BA4E44867634B0B12C20673DA
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -17,6 +17,8 @@ import com.tiptech.tipqadatamodel.domain.GInterfaceProfileBu;
 //import com.tiptech.tipqadatamodel.domain.AgentConfig;
 import com.tiptech.tipqadatamodel.dto.AgentInfoDTO;
 import com.tiptech.tipqadatamodel.dto.AgentInfoListResponseDTO;
+import com.tiptech.tipqadatamodel.dto.AgentLogDTO;
+import com.tiptech.tipqadatamodel.dto.AgentLogListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.AgentServersResponseDTO;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import com.tiptech.tipqadatamodel.dto.DbConnectionRequestDTO;
@@ -25,7 +27,7 @@ import com.tiptech.tipqadatamodel.dto.InterfaceProfileRequestDTO;
 import com.tiptech.tipqadatamodel.dto.InterfaceProfileToBuDTO;
 import com.tiptech.tipqadatamodel.dto.MrpTypesResponseDTO;
 import com.tiptech.tipqadatamodel.dto.MrpVersionsResponseDTO;
-//import com.tiptech.tipqadatamodel.util.StringHelper;
+import com.tiptech.tipqadatamodel.util.EnumTypes;
 import java.io.IOException;
 import java.sql.Connection;
 import java.sql.DriverManager;
@@ -133,7 +135,8 @@ public class InterfaceService {
         try {
             connection = getDbConnection(request);
             if (connection.isValid(0)) {
-                response.setMessage("Connection test passed!");
+                response.setMessage("Connection Success!");
+                response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
             }
         }
         catch (Exception e) {
@@ -145,40 +148,20 @@ public class InterfaceService {
         return response;
     }    
     
-    public AgentInfoListResponseDTO getAgentsInfo(String agentServer, String businessUnit, String mrpType) throws SQLException, IOException {
+    public AgentInfoListResponseDTO getAgentsInfo(String businessUnit, String serviceType) throws SQLException, IOException {
         AgentInfoListResponseDTO response = new AgentInfoListResponseDTO();
         
-        List<AgentInfoDTO> agentsInfo = interfaceDAO.getAgentsInfo(agentServer, businessUnit, mrpType);
+        List<AgentInfoDTO> agentsInfo = interfaceDAO.getAgentsInfo(businessUnit, serviceType);
         response.setAgentInfoList(agentsInfo);
         
-//        String dat = "{\"TInterfaceAgentOptions.Data\":{\"OverwriteSettings\":[{\"Key\":{\"KeyField\":\"PART_NUMBER\",\"KeyValue\":\"<ALL>\",\"OverwriteField\":\"ALLOW_DUP_LL_FOR_A_QTY\"},\"Value\":\"atAllowOverwriteExceptNulls\"},{\"Key\":{\"KeyField\":\"PART_NUMBER\",\"KeyValue\":\"<ALL>\",\"OverwriteField\":\"ALLOW_QTY_GREATER_THAN_ONE\"},\"Value\":\"atDoNotOverwrite\"}],\"ScheduleInterval\":\"6:01:00:00PM\",\"ScheduleType\":\"Weekly\",\"LogFileSize\":1,\"AdminLoginId\":\"mob\",\"ErrorLoggingName\":\"All Msgs\"}}";
-//        String dat = "{\"TInterfaceAgentOptions.Data\":{\"OverwriteSettings\":\"test\",\"ScheduleInterval\":\"6:01:00:00PM\",\"ScheduleType\":\"Weekly\",\"LogFileSize\":1,\"AdminLoginId\":\"mob\",\"ErrorLoggingName\":\"All Msgs\"}}";
+        return response;
+    }
+    
+    public AgentLogListResponseDTO getAgentLog(String businessUnit, String serviceType, String processType, String agentType) throws SQLException, IOException {
+        AgentLogListResponseDTO response = new AgentLogListResponseDTO();
         
-//        for (AgentInfoDTO agentInfo : agentsInfo) {
-//            InterfaceAgentOptions interfaceAgentOptions;
-//            if (!StringHelper.isNullorEmpty(agentInfo.getAgentOptions())) {  //
-//                ObjectMapper mapper = new ObjectMapper();
-//                mapper.setPropertyNamingStrategy(new PropertyNamingStrategy.PascalCaseStrategy() {
-//                    @Override
-//                    public String nameForGetterMethod(final MapperConfig<?> config, final AnnotatedMethod method, final String defaultName) {
-//                        final JsonProperty annotation = method.getAnnotation(JsonProperty.class);
-//                        if (annotation != null) {
-//                            return annotation.value();
-//                        }
-//                        return super.nameForGetterMethod(config, method, defaultName);
-//                    }
-//                });
-//                interfaceAgentOptions = mapper.readValue(agentInfo.getAgentOptions(), InterfaceAgentOptions.class);            
-//                logger.debug("OverwriteSettings=" + interfaceAgentOptions.agentConfig.overwriteSettings);
-//                logger.debug("scheduleType=" + interfaceAgentOptions.agentConfig.scheduleType);
-//                logger.debug("scheduleInterval=" + interfaceAgentOptions.agentConfig.scheduleInterval);
-//                logger.debug("logFileSize=" + interfaceAgentOptions.agentConfig.logFileSize);
-//                logger.debug("adminLoginId=" + interfaceAgentOptions.agentConfig.adminLoginId);
-//                logger.debug("errorLoggingName=" + interfaceAgentOptions.agentConfig.errorLoggingName);
-//                logger.debug("agentConfig.toString()=" + interfaceAgentOptions.agentConfig.toString());
-//            }
-//        }
- 
+        List<AgentLogDTO> agentLogs = interfaceDAO.getAgentLog(businessUnit, serviceType, processType, agentType);
+        response.setAgentLogList(agentLogs);
         
         return response;
     }

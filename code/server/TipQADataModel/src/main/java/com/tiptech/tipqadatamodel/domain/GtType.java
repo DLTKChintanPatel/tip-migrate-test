@@ -1,8 +1,12 @@
-// LINT_TAG 34FE2347E209BD356D0A1A3F57F26957A115B5AFEA978F64B58E7DF99A15A628
+// LINT_TAG C040DEAB7C88547C60154292BBD910B26ACF46A2C2C41438E64FC16261047704
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
 
+import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
+import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import com.tiptech.tipqadatamodel.util.JsonDateDetailedDeserializer;
+import com.tiptech.tipqadatamodel.util.JsonDateDetailedSerializer;
 import java.util.Date;
 
 /**
@@ -34,6 +38,8 @@ public class GtType  extends DomainBase {
      private String alwChkoutLtZero;
      private String defaultStockRoom;
      private long typeRev;
+    @JsonSerialize(using=JsonDateDetailedSerializer.class)
+     @JsonDeserialize(using=JsonDateDetailedDeserializer.class)
      private Date revDate;
      private String whoModified;
      private String allowModDtTaken;
@@ -74,7 +80,7 @@ public class GtType  extends DomainBase {
      private long attachmentGrp;
      private String manufacturerValidate;
      private String employeeValidateTrans;
-     private String promptPasswd;
+    private String promptPasswd;
      private String reqNcCalComplete;
      private String reqNcClsCalComplete;
      private Integer escNotifyPm;
@@ -760,9 +766,9 @@ public class GtType  extends DomainBase {
         this.employeeValidateTrans = employeeValidateTrans;
     }
     public String getPromptPasswd() {
-        return this.promptPasswd;
+        return promptPasswd;
     }
-    
+
     public void setPromptPasswd(String promptPasswd) {
         this.promptPasswd = promptPasswd;
     }

@@ -211,7 +211,7 @@ public class ContractDAO extends BaseDAO {
             }
         }
         
-        if(!isNullorEmpty(req.getDescription())){            
+        if(!isNullorEmpty(req.getContractType())){            
             if(req.getDescription().contains("%") || req.getDescription().contains("_")){
                 cr.add(Restrictions.like("contractType", req.getContractType()));
             }else{
@@ -222,7 +222,13 @@ public class ContractDAO extends BaseDAO {
         if ("T".equals(req.getUseProgramToProject())) {
             DetachedCriteria detachedCr = DetachedCriteria.forClass(GProgramProjectRel.class);
             detachedCr.add(Restrictions.in("businessUnit", businessUnitList));
+            if(!isNullorEmpty(req.getProgramCode())) {
+                if(req.getProgramCode().contains("%") || req.getProgramCode().contains("_")) {
+                    detachedCr.add(Restrictions.like("programCode", req.getProgramCode()));
+                } else {
             detachedCr.add(Restrictions.eq("programCode", req.getProgramCode()));
+                }
+            }
             detachedCr.setProjection(Projections.projectionList().add(Projections.groupProperty("project")));
             cr.add(Subqueries.propertyIn("project", detachedCr));            
         }        

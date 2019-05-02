@@ -15,6 +15,9 @@ import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
 public class InternalCustSerialNumRelUpdateRequestDTO extends BaseRequestDTO{
     private GSerialAssign gSerialAssignRecord;
     private boolean isUpdating;
+    private boolean isCreating;
+    private boolean isDeleting;
+    private String fromScreen;
 
     public GSerialAssign getgSerialAssignRecord() {
         return gSerialAssignRecord;
@@ -31,5 +34,31 @@ public class InternalCustSerialNumRelUpdateRequestDTO extends BaseRequestDTO{
     public void setIsUpdating(boolean isUpdating) {
         this.isUpdating = isUpdating;
     }
+
+    public boolean isIsCreating() {
+        return isCreating;
+    }
+
+    public void setIsCreating(boolean isCreating) {
+        this.isCreating = isCreating;
+    }
+
+    public boolean isIsDeleting() {
+        return isDeleting;
+    }
+
+    public void setIsDeleting(boolean isDeleting) {
+        this.isDeleting = isDeleting;
+    }
+
+    public String getFromScreen() {
+        return fromScreen;
+    }
+
+    public void setFromScreen(String fromScreen) {
+        this.fromScreen = fromScreen;
+    }
+    
+    
     
 }

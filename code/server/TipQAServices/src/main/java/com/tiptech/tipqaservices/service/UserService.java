@@ -1,4 +1,4 @@
-// LINT_TAG 32912CF738A10891925E985B9844407EEE4DF6FDD11FBDEBDE3CF479F39F039F
+// LINT_TAG 283619F387775EB4F2844058FA6437E59134BB2AF3A4AACCEC7EED493945DAF3
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -52,6 +52,8 @@ import com.tiptech.tipqaservices.enums.AccessPrivilege;
 import com.tiptech.tipqadatamodel.util.EnumTypes.APPLICATION_ID;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.aspect.Loggable;
+import com.tiptech.tipqadatamodel.dao.ShopFloorDAO;
+import com.tiptech.tipqadatamodel.domain.GSkillLevelOverride;
 import com.tiptech.tipqadatamodel.util.UserPref;
 import com.tiptech.tipqaservices.dto.GtMenuItemAccessRequestDTO;
 import com.tiptech.tipqaservices.dto.MenuItemAccessMapRespDTO;
@@ -143,6 +145,9 @@ public class UserService {
     
     @Autowired
     private GlobalProductSetupService globalProductSetupService;
+    
+    @Autowired
+    private ShopFloorDAO  shopFloorDao;
     
     private final AtomicLong loginSession = new AtomicLong(0);
     
@@ -268,7 +273,7 @@ public class UserService {
         } else {
             if (!(applicationId.equals(EnumTypes.APPLICATION_ID.SFE_AUTHENTICATED) || applicationId.equals(EnumTypes.APPLICATION_ID.SQM_AUTHENTICATED)) //will be called only when SFS Tip Authentication used
                     && (applicationId.equals(EnumTypes.APPLICATION_ID.SFE) || applicationId.equals(EnumTypes.APPLICATION_ID.SQM))) {               //will not evaluate password during iframe login
-                if (!validate(loginId, password, acIds)) {
+                if (!"A".equals(acIds.getRStatus()) || !validate(loginId, password, acIds)) {
                     System.out.println("Validating password");
                     userLoginResponseDTO.setLoginId(loginId);
                     userLoginResponseDTO.setMessage("Invalid login id or password");
@@ -1064,8 +1069,12 @@ public class UserService {
         hasSkill = testInspectListService.doesUserHaveSkillLevel(req);
         clockOn = sfeClockDao.getClockOnOrOffStateForOperation(req.getWorkOrder(), req.getOperationCode(), req.getStepOrder(), req.getStepOrderSub(), req.getBusinessUnit(), req.getLoginid());
         if(!hasSkill){
-            List<UserSkillLevelAccessInfo> userSkillLevelAccessInfoList = userDAO.getRequiredSkillLevelList(req.getOperationCode(), req.getBusinessUnit(), req.getLoginid());
-            response.setUserRequiredSkillLevelAccessInfo(userSkillLevelAccessInfoList);
+            List<GSkillLevelOverride> skillOverrides = shopFloorDao.getOverriddedSkill(req.getBusinessUnit(), "SN", req.getStepSn(), req.getLoginid());
+            hasSkill = !skillOverrides.isEmpty();
+            if(!hasSkill) {
+                List<UserSkillLevelAccessInfo> userSkillLevelAccessInfoList = userDAO.getRequiredSkillLevelList(req.getOperationCode(), req.getBusinessUnit(), req.getLoginid());
+                response.setUserRequiredSkillLevelAccessInfo(userSkillLevelAccessInfoList);
+            }
         }
         GOperation operationRecord = operationDAO.getOperation(req.getOperationCode(), businessUnitList);
         response.setOperationRecord(operationRecord);

@@ -38,13 +38,16 @@ import com.tiptech.tipqaservices.service.TestInspectSaveService;
 import com.tiptech.tipqaservices.service.TestInspectService;
 import com.tiptech.tipqadatamodel.aspect.Loggable;
 import com.tiptech.tipqadatamodel.dto.InternalCustSerialNumRelQueryResultListResponseDTO;
+import com.tiptech.tipqadatamodel.dto.SerialNumberAssignmentsQueryResultListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.TraceElemTransactionsQueryResponseDTO;
 import com.tiptech.tipqaservices.dto.GetTraceStatusInternCustSnRelHistRequestDTO;
 import com.tiptech.tipqaservices.dto.GetTraceStatusInternCustSnRelHistResponseDTO;
 import com.tiptech.tipqaservices.dto.InternalCustSerialNumRelQueryRequestDTO;
 import com.tiptech.tipqaservices.dto.InternalCustSerialNumRelUpdateRequestDTO;
+import com.tiptech.tipqaservices.dto.ModifyKeyDataSnAssignmentsRequestDTO;
 import com.tiptech.tipqaservices.dto.SnSpecInstructionsRequestDTO;
 import com.tiptech.tipqaservices.dto.SnSpecInstructionsResponseDTO;
+import com.tiptech.tipqaservices.dto.SnTransHistListRequestDTO;
 import com.tiptech.tipqaservices.dto.SnTransHistUpdateDelRequestDTO;
 import com.tiptech.tipqaservices.dto.TraceElemTransactionsQueryRequestDTO;
 import org.apache.logging.log4j.LogManager;
@@ -281,7 +284,7 @@ public class TestInspectController {
     
     @RequestMapping(value = "sn/updateSnSetup", method = RequestMethod.PUT)
     public @ResponseBody
-    UpdateSnSetupRequestDTO getViewDpmResultsQueryResult(@RequestBody UpdateSnSetupRequestDTO request) {
+    UpdateSnSetupRequestDTO updateSnSetupParams(@RequestBody UpdateSnSetupRequestDTO request) {
         UpdateSnSetupRequestDTO response = null;
         try {
             response = testInspectService.updateSnSetup(request);
@@ -475,6 +478,54 @@ public class TestInspectController {
             }
         } catch (Exception e) {
             response = new SnSpecInstructionsResponseDTO();
+            logger.error(e.getMessage(), e);
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "sn/getSerialNumberAssignmentsQueryResult", method = RequestMethod.PUT)
+    public @ResponseBody
+    SerialNumberAssignmentsQueryResultListResponseDTO getSerialNumberAssignmentsQueryResult(@RequestBody InternalCustSerialNumRelQueryRequestDTO request) {
+        SerialNumberAssignmentsQueryResultListResponseDTO response = null;
+        try {
+            if (request != null && request.validate()) {
+                response = testInspectService.getSerialNumberAssignmentsQueryResult(request);
+            }
+        } catch (Exception e) {
+            response = new SerialNumberAssignmentsQueryResultListResponseDTO();
+            logger.error(e.getMessage(), e);
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "sn/modifyKeyDataSnAssignment", method = RequestMethod.PUT)
+    public @ResponseBody
+    ModifyKeyDataSnAssignmentsRequestDTO snAssignmentsModiyKeyData(@RequestBody ModifyKeyDataSnAssignmentsRequestDTO request) {
+        ModifyKeyDataSnAssignmentsRequestDTO response = null;
+        try {
+            if (request != null && request.validate()) {
+                response = testInspectService.snAssignmentsModiyKeyData(request);
+            }
+        } catch (Exception e) {
+            response = new ModifyKeyDataSnAssignmentsRequestDTO();
+            logger.error(e.getMessage(), e);
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "sn/getSnTransactionsList", method = RequestMethod.PUT)
+    public @ResponseBody
+    SnTransHistListRequestDTO snAssignmentsModiyKeyData(@RequestBody SnTransHistListRequestDTO request) {
+        SnTransHistListRequestDTO response = null;
+        try {
+            if (request != null && request.validate()) {
+                response = testInspectService.getsnTransHistList(request);
+            }
+        } catch (Exception e) {
+            response = new SnTransHistListRequestDTO();
             logger.error(e.getMessage(), e);
             response.setMessage(e.getMessage());
         }

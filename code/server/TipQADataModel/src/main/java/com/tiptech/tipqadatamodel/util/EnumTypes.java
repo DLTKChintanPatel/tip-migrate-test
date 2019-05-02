@@ -1,4 +1,4 @@
-// LINT_TAG A75D1CB6787F21EE0B303044B2A6A41B248A34F36DC9294402907718ADBAEECC
+// LINT_TAG 20DEA4F851DC75206C4A2ACE6ED7AB2C62F88C93EDCA00A861BA946B4CB27D92
 package com.tiptech.tipqadatamodel.util;
 
 public final class EnumTypes {
@@ -46,12 +46,17 @@ public final class EnumTypes {
         TOOL_USAGE_WO
     };
     
+    public static enum GT_RECORD_TYPE {
+        CALIBRATION,
+        PREVENTIVE_MAINTENANCE,
+    };
+    
     public enum EMAIL_TYPE {
         WARN_USER, ASSIGN, APPROVALS, ESCALATION
     };
 
     public enum MODULE_NAME {
-        AM, CA, NC, RI, SI, CH, DM, SPR, TM, IP, SR, SFE, FAI, RI_FAI, GT_MASTER, TCM
+        AM, CA, NC, RI, SI, CH, DM, SPR, TM, IP, SR, SFE, FAI, RI_FAI, GT_MASTER, GT, TCM
     };
     
     public static enum SUPPLIER_PERFORMANCE_BY_CALC_TYPE {
@@ -201,7 +206,11 @@ public final class EnumTypes {
         SUPERVISOR(4),
         PARTNUMBER(5),
         WORKORDER(6),
-        SPCCRITERIA(7);
+        SPCCRITERIA(7),
+        SUPPLIER(8),
+        COMMODITY(9),
+        CUSTOMER(10),
+        MANUFACTURER(11);
         
         private final int value;
         private INFO_DRILLDOWN_TYPE(int value) {
@@ -244,5 +253,7 @@ public final class EnumTypes {
             return value;
         }
         
-    }
+    
+    
+}
 }

@@ -1,4 +1,4 @@
-// LINT_TAG 7948BE253BA606F76D1BAFF86F80AC0229F2A07BBB9FA0E4532F7F66E454FB75
+// LINT_TAG BA4E1AD1EFEC1CB01D38C107627F2D62B090A71FF2D886510942CC2C114D28C
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -16,6 +16,7 @@ import com.tiptech.tipqadatamodel.dao.CalineClsDAO;
 import com.tiptech.tipqadatamodel.dao.CalineDDAO;
 import com.tiptech.tipqadatamodel.dao.ComplaintHandlingDAO;
 import com.tiptech.tipqadatamodel.dao.CorrectiveActionDAO;
+import com.tiptech.tipqadatamodel.dao.CustomElementDAO;
 import com.tiptech.tipqadatamodel.dao.DefectLocationDAO;
 import com.tiptech.tipqadatamodel.dao.FactoryDAO;
 import com.tiptech.tipqadatamodel.dao.FracasIdentifierDAO;
@@ -62,6 +63,7 @@ import com.tiptech.tipqadatamodel.domain.GItemMaster;
 import com.tiptech.tipqadatamodel.domain.GPartCriticality;
 import com.tiptech.tipqadatamodel.domain.GProcessCodes;
 import com.tiptech.tipqadatamodel.domain.GRiskAssessmentLevel;
+import com.tiptech.tipqadatamodel.domain.GUiElementsRevisions;
 import com.tiptech.tipqadatamodel.domain.GVendor;
 import com.tiptech.tipqadatamodel.domain.GWorkOrders;
 import com.tiptech.tipqadatamodel.domain.Ncline;
@@ -159,6 +161,8 @@ import com.tiptech.tipqaservices.dto.CaTaskPlanTemplateListRequestDTO;
 import com.tiptech.tipqaservices.dto.CaTemplateNameListRequestDTO;
 import com.tiptech.tipqaservices.dto.CaVoidDataRequestDTO;
 import com.tiptech.tipqaservices.dto.CaVoidDataResponseDTO;
+import com.tiptech.tipqaservices.dto.CustomElementGetRequestDTO;
+import com.tiptech.tipqaservices.dto.CustomElementGetResponseDTO;
 import com.tiptech.tipqaservices.dto.MemoRequestDTO;
 import com.tiptech.tipqaservices.dto.MemoResponseDTO;
 import com.tiptech.tipqaservices.dto.ProcessCodeListResponseDTO;
@@ -326,6 +330,12 @@ public class CorrectiveActionService extends BaseDAO {
 
     @Autowired
     private SessionFactory sessionFactory;
+    
+    @Autowired
+    private CustomDataCaptureService customDataCaptureService;
+    
+    @Autowired
+    private CustomElementDAO customElementDao;
 
     public List<PortalCorrectiveActionResponseDTO> getPortalCorrectiveActionRecords(PortalRequestDTO dto) throws Exception {
 //        String businessUnit = null, custNum = null, supplier = null, supplierSite = null, caWhoResp = null;
@@ -602,7 +612,9 @@ public class CorrectiveActionService extends BaseDAO {
         for (CAListResultDTO caRecord : caRecordsWithCauseCode) {
             boolean hasSite = utilService.hasSupplierSiteCodeAccess(caRecord.getCaSupplier(), caRecord.getSiteCode());
             CaTypeHist caTypes = caTypeDAO.getCaType(businessUnitList, caRecord.getTypeRev(), caRecord.getCaType());
-            if (("T".equalsIgnoreCase(caTypes.getAllowPortalViewWoCause()) || userInfo.getLoginId().equals(caRecord.getCaWhoResp())) && 
+            if(isNullorEmpty(userInfo.getRestrictSupplier())) {
+                caRecords.add(caRecord);    //If internal user
+            } else if (("T".equalsIgnoreCase(caTypes.getAllowPortalViewWoCause()) || userInfo.getLoginId().equals(caRecord.getCaWhoResp())) && 
                     !isNullorEmpty(userInfo.getRestrictSupplier())) {
                 if (hasSite) {
                     caRecords.add(caRecord);
@@ -1023,7 +1035,12 @@ public class CorrectiveActionService extends BaseDAO {
                 }
                 List<String> businessUnitList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
 
-                CaTypeHist caType = caTypeDAO.getCaType(businessUnitList, requestCaRecord.getTypeRev(), requestCaRecord.getCaType());
+                CaType caType = null;
+                if (request.isIsCaCreating()) {
+                    caType = caTypeDAO.getCaType(requestCaRecord.getCaType(), 0, businessUnitList);
+                } else {
+                    caType = caTypeDAO.getCaType(requestCaRecord.getCaType(), requestCaRecord.getTypeRev(), businessUnitList);
+                }
                 String resp = validateCorrectiveActionData(caRecord, caType, request.getUserAcceptedAllWarnings());
                 if (!isNullorEmpty(resp)) {
                     response.setMessage(resp);
@@ -1045,7 +1062,8 @@ public class CorrectiveActionService extends BaseDAO {
                 }
                 if (isSuccess) {
                     this.updateActionHistory(caRecord, request.getBusinessUnit(), request.getLoginId(), "NEW", "-", "");
-                    CorrectiveActionRequestDTO params = new CorrectiveActionRequestDTO(caRecord.getBusinessUnit(), caRecord.getCasn(), caRecord.getTypeRev(), caRecord.getCaType(), caRecord.getCaSupplier(), caRecord.getSiteCode(), false, request.getLoginId());
+                    CorrectiveActionRequestDTO params = new CorrectiveActionRequestDTO(
+                            caRecord.getBusinessUnit(), caRecord.getCasn(), caRecord.getTypeRev(), caRecord.getCaType(), caRecord.getCaSupplier(), caRecord.getSiteCode(), false, request.getLoginId());
                     CorrectiveActionResponseDTO caData = getCorrectiveAction(params);
                     response.setCaCauseCodes(caData.getCaCauseCodes());
                     response.setRiskAssessmentLevels(caData.getRiskAssessmentLevels());
@@ -1056,6 +1074,22 @@ public class CorrectiveActionService extends BaseDAO {
                     response.setSubtierSuppliers(caData.getSubtierSuppliers());
                     response.getCaRecord().setPartDescription(caData.getCaResults().getPartDescription());
                     response.getCaRecord().setMslLevel(caData.getCaResults().getPartDescription());
+                    
+                    if(request.isIsCaCreating()) {
+                        //Lock custom element revisions
+                        CustomElementGetRequestDTO customElementRequest = new CustomElementGetRequestDTO();
+                        customElementRequest.setModuleFk(caType.getCaTypePk());
+                        customElementRequest.setModuleRev(caType.getTypeRev());
+                        customElementRequest.setModuleName("CA");
+                        //Get all elements regardless of screen name
+                        CustomElementGetResponseDTO customElementsForForOtherScreen = customDataCaptureService.getElementsByCustomRecord(customElementRequest);
+                        if (!customElementsForForOtherScreen.getElements().isEmpty()) {
+                            for (int i = 0; i < customElementsForForOtherScreen.getElements().size(); i++) {
+                                GUiElementsRevisions elementRev = new GUiElementsRevisions("CA", response.getCaRecord().getCasn(), customElementsForForOtherScreen.getElements().get(i).getElementId(), customElementsForForOtherScreen.getElements().get(i).getGUiElementsPk(), customElementsForForOtherScreen.getElements().get(i).getRevision(), response.getCaRecord().getBusinessUnit());
+                                customElementDao.saveOrUpdateElementRevision(elementRev);
+                            }
+                        }
+                    }
                 }
             }
         } else {
@@ -2185,7 +2219,7 @@ public class CorrectiveActionService extends BaseDAO {
         return fail;
     }
 
-    private String validateCorrectiveActionData(Correct aCorrect, CaTypeHist aType, boolean userAcceptedWarnings) throws Exception {
+    private String validateCorrectiveActionData(Correct aCorrect, CaType aType, boolean userAcceptedWarnings) throws Exception {
 
         ResultAndMessage resultPair;
         Map<String, String> fails = new HashMap();
@@ -2416,9 +2450,8 @@ public class CorrectiveActionService extends BaseDAO {
                 caTypeList.add(caType.getCaTypes().get(i).getType());
             }
         }
-//DDD: commented cause it was throwing an error that method not found
-//        List<Correct> getCaListForEsca = correctiveActionDAO.getCaEscList(request, caTypeList); 
-//        response.setCaList(getCaListForEsca);
+        List<Correct> getCaListForEsca = correctiveActionDAO.getCaEscList(request, caTypeList); 
+        response.setCaList(getCaListForEsca);
 
         return response;
     }
@@ -2538,7 +2571,7 @@ public class CorrectiveActionService extends BaseDAO {
         CaTaskPlanTemplateNameResponseDTO response = new CaTaskPlanTemplateNameResponseDTO();
         List<CaTaskPlanTemplateLowerDTO> res = new ArrayList();
 
-        List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(userInfo.getBusinessUnit());
+        List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
         List<CaTaskPlanTemplateLower> caTaskPlanTemplateLowerData = correctiveActionDAO.getCaTaskPlanTemplateLowerData(request.getTemplateUlsn(), businessUnits);
 
         for (int i = 0; i < caTaskPlanTemplateLowerData.size(); i++) {
@@ -2567,9 +2600,15 @@ public class CorrectiveActionService extends BaseDAO {
         for (int i = 0; i < request.getTaskPlanTemplateLowerData().size(); i++) {
             GCaCode caCodeData = correctiveActionDAO.getCaCodeData(request.getTaskPlanTemplateLowerData().get(i).getCorrectCode(), request.getTaskPlanTemplateLowerData().get(i).getBusinessUnit());
             if (!isNull(caCodeData)) {
-                if (request.getOldRecordKey() != 0) {
-                    correctiveActionDAO.deleteCaCodeTemplateData(request.getOldRecordKey());
+                List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(request.getTaskPlanTemplateLowerData().get(i).getBusinessUnit());
+                List<CaTaskPlanTemplateLower> existingRecs = correctiveActionDAO.getCaTaskPlanTemplateLowerData(request.getTaskPlanTemplateLowerData().get(i).getTemplateUlsn(), businessUnits, request.getTaskPlanTemplateLowerData().get(i).getCorrectCode());
+                if(existingRecs.size() > 0){
+                    response.setMessage("DUPLICATE_CORRECTIVE_ACTION_CODE_EXIST");
+                    return response;
                 }
+//                if (request.getOldRecordKey() != 0) {
+//                    correctiveActionDAO.deleteCaCodeTemplateData(request.getOldRecordKey());
+//                }
                 CaTaskPlanTemplateLower caTaskPlanTemplateLower = new CaTaskPlanTemplateLower();
                 PropertyHelper.copyProperties(request.getTaskPlanTemplateLowerData().get(i), caTaskPlanTemplateLower);
 //                if(memo Text updateRelation){
@@ -2952,5 +2991,10 @@ public class CorrectiveActionService extends BaseDAO {
             correctiveActionDAO.deleteCaLinkedDocument(linkedDocuments.get(0));
         }
         return response;
+    }
+    
+    public Correct getCaRecord(CorrectiveActionRequestDTO request) throws Exception {
+        Correct caRecord = correctiveActionDAO.getCaRecords(request.getBusinessUnit(), request.getCasn());
+        return caRecord;
     }
 }

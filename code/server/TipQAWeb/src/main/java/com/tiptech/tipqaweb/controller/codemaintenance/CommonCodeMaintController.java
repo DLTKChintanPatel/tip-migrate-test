@@ -1,4 +1,4 @@
-// LINT_TAG 8A46FB88D5880ACFF13BF0862ECB73375DC4B668FD278F1A03719B8E12B5E192
+// LINT_TAG 7130025F0F161B9103A66B10117DC70DBBF702B464BA4328A09D7380456ACF8E
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -287,7 +287,6 @@ import com.tiptech.tipqaservices.dto.GtMasterPropertyRecordResponseDTO;
 import com.tiptech.tipqaservices.dto.GtMasterResponseListDTO;
 import com.tiptech.tipqaservices.dto.GtMasterUsageResponseDTO;
 import com.tiptech.tipqaservices.dto.GtMasterUsageResponseListDTO;
-import com.tiptech.tipqaservices.dto.GtPreventMaintenanceResponseDTO;
 import com.tiptech.tipqaservices.dto.GtPreventMaintenanceResponseListDTO;
 import com.tiptech.tipqaservices.dto.GtProcessAllowedListDTO;
 import com.tiptech.tipqaservices.dto.GtProcessResponseListDTO;
@@ -335,6 +334,10 @@ import com.tiptech.tipqaservices.dto.ValudateIpTypeResponseDTO;
 import com.tiptech.tipqaservices.service.CommonCodeMaintService;
 import com.tiptech.tipqaservices.service.FactoryService;
 import com.tiptech.tipqadatamodel.aspect.Loggable;
+import com.tiptech.tipqadatamodel.dto.CriteriaStatusDeleteOrReactivateRequestDTO;
+import com.tiptech.tipqadatamodel.dto.GTMasterMassUpdateRequestDTO;
+import com.tiptech.tipqadatamodel.dto.GtProcessRequestDTO;
+import com.tiptech.tipqadatamodel.dto.GtProcessResponseDTO;
 import java.util.ArrayList;
 import java.util.List;
 import org.apache.logging.log4j.LogManager;
@@ -2516,6 +2519,23 @@ public class CommonCodeMaintController {
         return response;
     }
     
+    @RequestMapping(value = "/gt/gtProcessData", method = RequestMethod.PUT)
+    public GtProcessResponseDTO gtProcessData(@RequestBody GtProcessRequestDTO req) {
+        GtProcessResponseDTO response = null;
+        try {
+            if (req != null) {
+                response = commonCodeMaintService.gtProcessData(req);
+            }
+        } catch (Throwable e) {
+            logger.error("Exception Occured : " + e.getMessage(), e);
+            response = new GtProcessResponseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+        
+    }
+    
     @RequestMapping(value = "/gt/queryGtProcess", method = RequestMethod.PUT)
     public GtProcessResponseListDTO queryGtProcess(@RequestBody QueryRequestDTO req) {
         GtProcessResponseListDTO response = null;
@@ -2672,13 +2692,13 @@ public class CommonCodeMaintController {
     }
 
     @RequestMapping(value = "/gt/saveOrUpdateGtPreventMaintenance", method = RequestMethod.PUT)
-    public GtPreventMaintenanceResponseDTO saveOrupdateGtPreventMaintenance(@RequestBody GtPreventMaintenanceRequestDTO request) {
-        GtPreventMaintenanceResponseDTO response = null;
+    public GtPreventMaintenanceResponseListDTO saveOrupdateGtPreventMaintenance(@RequestBody GtPreventMaintenanceRequestDTO request) {
+        GtPreventMaintenanceResponseListDTO response = null;
         try {
             response = commonCodeMaintService.saveOrUpdateGtPreventMaintenance(request);
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
-            response = new GtPreventMaintenanceResponseDTO();
+            response = new GtPreventMaintenanceResponseListDTO();
             response.setMessage(e.getMessage());
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }
@@ -2712,6 +2732,21 @@ public class CommonCodeMaintController {
             response.setMessage(e.getMessage());
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }
+        return response;
+    }
+    
+    @RequestMapping(value = "/massUpdateGtMaster", method = RequestMethod.PUT)
+    BaseDTO massUpdateAcIdsBum(@RequestBody GTMasterMassUpdateRequestDTO request) {
+        BaseDTO response = null;
+        try {
+            commonCodeMaintService.massUpdateGtMaster(request);
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new BaseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+
         return response;
     }
 
@@ -2895,8 +2930,20 @@ public class CommonCodeMaintController {
 
     }
     
-
-
+    @RequestMapping(value = "/cm/deleteGtSpecificCrit", method = RequestMethod.PUT)
+    public GtCalCriteriaSpecificCalibrationResponseDTO deleteGtSpecificCrit(@RequestBody GtCalCriteriaSpecificCalibrationRequestDTO req) {
+         GtCalCriteriaSpecificCalibrationResponseDTO response = null;
+        try {
+            response = commonCodeMaintService.deleteGtSpecificCriteria(req);
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new  GtCalCriteriaSpecificCalibrationResponseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+    
      @RequestMapping(value = "/cm/getVendUse", method = RequestMethod.PUT)
     public GtVendUseResponseListDTO getVendUse(@RequestBody GtVendUseRequestDTO req) {
         GtVendUseResponseListDTO response = null;
@@ -3010,6 +3057,22 @@ public class CommonCodeMaintController {
             response = new CriteriaStatusUpdateResponseDTO();
             response.setMessage(e.getMessage());
             return response;
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "/cm/deleteOrReactivateCriteriaStatus", method = RequestMethod.PUT)
+    public BaseDTO deleteOrReactivateCriteriaStatus(@RequestBody CriteriaStatusDeleteOrReactivateRequestDTO req) {
+        BaseDTO response = null;
+        try {
+            if (req != null && req.validate()) {
+                response = commonCodeMaintService.deleteOrReactivateCriteriaStatus(req);
+            }
+        } catch (Exception e) {
+            logger.error("Exception Occured : " + e.getMessage(), e);
+            response = new BaseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }
         return response;
     }

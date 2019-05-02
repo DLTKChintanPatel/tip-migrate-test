@@ -1,4 +1,4 @@
-// LINT_TAG 9F4130D11A246F9D49572DCFE8A5FD14449CB9E25B356573B3131C9063049E77
+// LINT_TAG 1972AA2D1E487F38FF6D51583125D85714509768D9BB0310EC78D4E881CA69D2
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -6,10 +6,16 @@
  */
 package com.tiptech.tipqadatamodel.dao;
 
+import com.tiptech.tipqadatamodel.domain.GtCalResult;
+import com.tiptech.tipqadatamodel.domain.GtCalResultHist;
+import com.tiptech.tipqadatamodel.domain.GtCommToCrit;
+import com.tiptech.tipqadatamodel.domain.GtNumResult;
+import com.tiptech.tipqadatamodel.domain.ZNextId;
 import com.tiptech.tipqadatamodel.dto.CustomDataDTO;
 import com.tiptech.tipqadatamodel.dto.GtProcessItemDTO;
 import com.tiptech.tipqadatamodel.dto.QueryOptionsDTO;
 import com.tiptech.tipqadatamodel.dto.SelectDTO;
+import com.tiptech.tipqadatamodel.util.PropertyHelper;
 import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.Date;
@@ -18,7 +24,10 @@ import java.util.Map;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.codehaus.plexus.util.StringUtils;
+import org.hibernate.Criteria;
 import org.hibernate.Session;
+import org.hibernate.Transaction;
+import org.hibernate.criterion.Restrictions;
 import org.hibernate.query.NativeQuery;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
@@ -37,7 +46,7 @@ public class GtProcessDAO extends BaseDAO {
     @Autowired
     private GtMasterDAO gtMasterDAO;
     
-    public List<GtProcessItemDTO> queryGtProcessList(List<String> buList, QueryOptionsDTO qOptions, String statusOptions) {
+    public List<GtProcessItemDTO> queryGtProcessList(List<String> buList, QueryOptionsDTO qOptions, String statusOptions, String inspStatus, String inspType) {
         Session session = sessionFactory.getCurrentSession();
         
         List<GtProcessItemDTO> records = new ArrayList<>();
@@ -72,17 +81,31 @@ public class GtProcessDAO extends BaseDAO {
         sql.append("GT_CAL_RECORD.HUMIDITY, \n");
         sql.append("GT_CAL_RECORD.COMM_REF_NUM AS CAL_COMM_REF_NUM, \n");
         sql.append("G_VENDOR.V_NAME, \n");
-        sql.append("GT_PREVENT_MAINTENANCE.PM_TYPE, \n");
-        sql.append("GT_PREVENT_MAINTENANCE.LAST_PM_DATE, \n");
-        sql.append("GT_PREVENT_MAINTENANCE.NEXT_PM_DATE, \n");
-        sql.append("GT_PREVENT_MAINTENANCE.PM_DUE_DATE, \n");
-        sql.append("GT_PREVENT_MAINTENANCE.PM_STATUS AS PM_PM_STATUS, \n");
-        sql.append("GT_PREVENT_MAINTENANCE.PM_COMPLETE, \n");
-        sql.append("GT_PREVENT_MAINTENANCE.INTERVAL_TYPE, \n");
-        sql.append("GT_PREVENT_MAINTENANCE.PM_INTERVAL_FREQUENCY, \n");
-        sql.append("GT_PREVENT_MAINTENANCE.MAINTAINED_INT_OR_EXT, \n");
-        sql.append("GT_PREVENT_MAINTENANCE.COMM_REF_NUM AS CR_COMM_REF_NUM, \n");
-        sql.append("GT_PREVENT_MAINTENANCE.GT_PM_SN");
+        if(("P".equals(inspType) && ("W".equals(inspStatus) || "S".equals(inspStatus))) || "C".equals(inspType)) {	//Load from GT_PREVENT_MAINTENANCE if status is W or S else GT_PREVENT_MAINTENANCE_HIST
+            sql.append("GT_PREVENT_MAINTENANCE.PM_TYPE, \n");
+            sql.append("GT_PREVENT_MAINTENANCE.LAST_PM_DATE, \n");
+            sql.append("GT_PREVENT_MAINTENANCE.NEXT_PM_DATE, \n");
+            sql.append("GT_PREVENT_MAINTENANCE.PM_DUE_DATE, \n");
+            sql.append("GT_PREVENT_MAINTENANCE.PM_STATUS AS PM_PM_STATUS, \n");
+            sql.append("GT_PREVENT_MAINTENANCE.PM_COMPLETE, \n");
+            sql.append("GT_PREVENT_MAINTENANCE.INTERVAL_TYPE, \n");
+            sql.append("GT_PREVENT_MAINTENANCE.PM_INTERVAL_FREQUENCY, \n");
+            sql.append("GT_PREVENT_MAINTENANCE.MAINTAINED_INT_OR_EXT, \n");
+            sql.append("GT_PREVENT_MAINTENANCE.COMM_REF_NUM AS CR_COMM_REF_NUM, \n");
+            sql.append("GT_PREVENT_MAINTENANCE.GT_PM_SN");   
+        } else {
+            sql.append("GT_PREVENT_MAINTENANCE_HIST.PM_TYPE, \n");
+            sql.append("GT_PREVENT_MAINTENANCE_HIST.LAST_PM_DATE, \n");
+            sql.append("GT_PREVENT_MAINTENANCE_HIST.NEXT_PM_DATE, \n");
+            sql.append("GT_PREVENT_MAINTENANCE_HIST.PM_DUE_DATE, \n");
+            sql.append("GT_PREVENT_MAINTENANCE_HIST.PM_STATUS AS PM_PM_STATUS, \n");
+            sql.append("GT_PREVENT_MAINTENANCE_HIST.PM_COMPLETE, \n");
+            sql.append("GT_PREVENT_MAINTENANCE_HIST.INTERVAL_TYPE, \n");
+            sql.append("GT_PREVENT_MAINTENANCE_HIST.PM_INTERVAL_FREQUENCY, \n");
+            sql.append("GT_PREVENT_MAINTENANCE_HIST.MAINTAINED_INT_OR_EXT, \n");
+            sql.append("GT_PREVENT_MAINTENANCE_HIST.COMM_REF_NUM AS CR_COMM_REF_NUM, \n");
+            sql.append("GT_PREVENT_MAINTENANCE_HIST.GT_PM_SN");   
+        }
         
         // handle selection additions here
         for(SelectDTO s : selects) {
@@ -96,8 +119,14 @@ public class GtProcessDAO extends BaseDAO {
         sql.append( "FROM GT_MASTER \n" );
         sql.append( "LEFT JOIN GT_CAL_RECORD ON (GT_MASTER.TOOL_NUM = GT_CAL_RECORD.TOOL_NUM) ");
         sql.append( "AND (GT_MASTER.BUSINESS_UNIT = GT_CAL_RECORD.BUSINESS_UNIT) \n");
+        if( "W".equals(inspStatus) ) {
+            sql.append( "AND (GT_CAL_RECORD.GTSN = 0) \n"); //Our intention is to not join with this table if status is W
+        }
         sql.append( "LEFT JOIN GT_PREVENT_MAINTENANCE ON (GT_MASTER.TOOL_NUM = GT_PREVENT_MAINTENANCE.TOOL_NUM) ");
         sql.append( "AND (GT_MASTER.BUSINESS_UNIT = GT_PREVENT_MAINTENANCE.BUSINESS_UNIT) \n");
+        if("C".equals(inspType)) {  
+            sql.append( "AND (1 = 2) \n"); //Don't worry about join if it's calibration
+        }
         sql.append("LEFT JOIN G_VENDOR ON (GT_CAL_RECORD.V_NUMBER = G_VENDOR.V_NUMBER) ");
         sql.append("AND (G_VENDOR.BUSINESS_UNIT IN ( :buList )) \n");
         
@@ -227,6 +256,121 @@ public class GtProcessDAO extends BaseDAO {
         }
 
         return records;
+    }
+    
+    public long saveGtNumResult ( GtNumResult gtNumResult ) throws Exception {
+        Transaction tx = null;
+        ZNextId gtNumResultNext = null;
+        boolean newGtNumResult = gtNumResult.getNumResultSn() == 0;
+        if ( gtNumResult.getNumResultSn() == 0 ) {
+            gtNumResultNext = getNext( "GT_NUM_RESULT", gtNumResult.getBusinessUnit(), "NUM_RESULT_SN" );
+            gtNumResult.setNumResultSn( gtNumResultNext.getNextId() );
+            logger.info( "NEXT ID=" + gtNumResultNext.getNextId() + " PEICE=" + gtNumResult.getPiece() );
+        }
+        Session session = sessionFactory.openSession();
+        try {
+            tx = session.beginTransaction();
+            tx.setTimeout( 1000 );
+            if ( newGtNumResult ) {
+                session.save( gtNumResult );
+            } else {
+                session.update( gtNumResult );
+            }
+            tx.commit();
+            session.close();
+        } catch ( Exception iae ) {
+            tx.rollback();
+            session.close();
+            Exception exception = new Exception( iae );
+            throw exception;
+
+        }
+        return gtNumResult.getNumResultSn();
+    }
+    
+    public List<GtNumResult> getGtNumResultList ( String businessUnit, long gtsn, String critCode, String critType ) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria( GtNumResult.class );
+        cr.add( Restrictions.eq( "gtsn", gtsn ) );
+        cr.add( Restrictions.eq( "critCode", critCode ) );
+        cr.add( Restrictions.eq( "critType", critType ) );
+        cr.add( Restrictions.eq( "businessUnit", businessUnit ) );
+        List<GtNumResult> numList = cr.list();
+        return numList;
+    }
+    
+    public GtNumResult getGtNumResult ( String businessUnit, long numResultSn ) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria( GtNumResult.class );
+        cr.add( Restrictions.eq( "numResultSn", numResultSn ) );
+        cr.add( Restrictions.eq( "businessUnit", businessUnit ) );
+        GtNumResult num = (GtNumResult) cr.uniqueResult();
+        return num;
+    }
+    
+    public void saveGtCalResult ( GtCalResult gtResult ) throws Exception {
+        Transaction tx = null;
+        Session session = sessionFactory.openSession();
+        try {
+            tx = session.beginTransaction();
+            tx.setTimeout( 1000 );
+
+            GtCalResultHist gtCalResultHist = new GtCalResultHist();
+            PropertyHelper.copyProperties( gtResult, gtCalResultHist, PropertyHelper.getNullPropertyNames( gtResult ) );
+            session.saveOrUpdate( gtResult );
+            session.save( gtCalResultHist );
+            tx.commit();
+            session.close();
+
+        } catch ( Exception e ) {
+            if ( tx != null ) {
+                tx.rollback();
+            }
+            session.close();
+            throw e;
+        }
+    }
+    
+    public List<GtCalResult> getGtCalResultList ( String businessUnit, long gtsn ) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria( GtCalResult.class );
+        cr.add( Restrictions.eq( "gtsn", gtsn ) );
+        cr.add( Restrictions.eq( "businessUnit", businessUnit ) );
+        List<GtCalResult> inspections = cr.list();
+        return inspections;
+    }
+    
+    public GtCalResult getGtCalResult ( String businessUnit, long gtsn, String critCode ) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria( GtCalResult.class );
+        cr.add( Restrictions.eq( "gtsn", gtsn ) );
+        cr.add( Restrictions.eq( "critCode", critCode ) );
+        cr.add( Restrictions.eq( "businessUnit", businessUnit ) );
+        GtCalResult inspection = (GtCalResult) cr.uniqueResult();
+        return inspection;
+    }
+        
+    public GtCalResult getGtCalResult ( String businessUnit, long gtsn, String critCode, String critType) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria( GtCalResult.class );
+        cr.add( Restrictions.eq( "gtsn", gtsn ) );
+        cr.add( Restrictions.eq( "critCode", critCode ) );
+        cr.add( Restrictions.eq( "critType", critType ) );
+        cr.add( Restrictions.eq( "businessUnit", businessUnit ) );
+        GtCalResult inspection = (GtCalResult) cr.uniqueResult();
+        return inspection;
+    }
+    
+    public List<GtCommToCrit> getGtComToCritList ( String businessUnit, String commRefNum ) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria( GtCommToCrit.class );
+
+        cr.add( Restrictions.eq( "commRefNum", commRefNum ) );
+        cr.add( Restrictions.eq( "businessUnit", businessUnit ) );
+
+        List<GtCommToCrit> inspections = cr.list();
+
+        return inspections;
     }
     
 }

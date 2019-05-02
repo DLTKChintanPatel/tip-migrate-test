@@ -1,25 +1,37 @@
-// LINT_TAG 5B65E71309B44F225BCA85185FBB5ADE9E15EA52DB4DDA0F985FD7C82408DD63
+// LINT_TAG 2792AB2B9144942E0400BA46F09D2AD840750865FE32EDF472143C0F817FFF8E
 package com.tiptech.tipqaservices.service;
+import com.tiptech.tipqadatamodel.dao.CustomerDAO;
 import com.tiptech.tipqaservices.dto.InfoDrilldownRequestDTO;
 import com.tiptech.tipqaservices.dto.InforDrilldownResponseDTO;
 import com.tiptech.tipqadatamodel.dao.FindPersonOrApprGrpDAO;
 import com.tiptech.tipqadatamodel.dao.GApprovalGroupsDAO;
+import com.tiptech.tipqadatamodel.dao.GCommCodeDAO;
+import com.tiptech.tipqadatamodel.dao.GManufacturerDAO;
 import com.tiptech.tipqadatamodel.dao.ItemDAO;
 import com.tiptech.tipqadatamodel.dao.SpcDAO;
+import com.tiptech.tipqadatamodel.dao.SupplierDAO;
 import com.tiptech.tipqadatamodel.dao.WorkOrderDAO;
 import com.tiptech.tipqadatamodel.domain.GApprGroups;
+import com.tiptech.tipqadatamodel.domain.GCommCode;
+import com.tiptech.tipqadatamodel.domain.GCustomer;
 import com.tiptech.tipqadatamodel.domain.GItemMaster;
+import com.tiptech.tipqadatamodel.domain.GManufacturer;
+import com.tiptech.tipqadatamodel.domain.GVendor;
 import com.tiptech.tipqadatamodel.domain.GWorkOrders;
 import com.tiptech.tipqadatamodel.domain.SpcCommCrit;
 import com.tiptech.tipqadatamodel.domain.SpcCriteria;
 import com.tiptech.tipqadatamodel.dto.ApprovalGroupToLoginDTO;
+import com.tiptech.tipqadatamodel.dto.CustomerMasterQueryRequestDTO;
 import com.tiptech.tipqadatamodel.dto.FindAssigneeRequestDTO;
+import com.tiptech.tipqadatamodel.dto.FindFormManufacturerRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SpcCriteriaDTO;
 import com.tiptech.tipqadatamodel.util.EnumTypes.APPROVAL_GROUP_LOGIN_REL;
+import java.util.ArrayList;
 import java.util.LinkedHashMap;
 import java.util.Map;
 import java.util.List;
 import java.util.Objects;
+import static java.util.Objects.isNull;
 import java.util.Set;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -47,6 +59,18 @@ public class InfoDrilldownService {
     
     @Autowired
     private ItemDAO itemDAO;
+    
+    @Autowired
+    private SupplierDAO supplierDAO;
+    
+    @Autowired
+    private GCommCodeDAO gCommCodeDAO;
+    
+    @Autowired
+    private CustomerDAO customerDAO;
+    
+    @Autowired
+    private GManufacturerDAO gManufacturerDAO;
     
     @Autowired
     private WorkOrderDAO workOrderDAO;
@@ -83,6 +107,18 @@ public class InfoDrilldownService {
                 break;
             case SPCCRITERIA:
                 response.setItems(getSpcCriteriaInfo(request));
+                break;
+            case SUPPLIER:
+                response.setItems(getSupplierInfo(request));
+                break;
+            case COMMODITY:
+                response.setItems(getCommodityInfo(request));
+                break;
+            case CUSTOMER:
+                response.setItems(getCustomerInfo(request));
+                break;
+            case MANUFACTURER:
+                response.setItems(getManufacturerInfo(request));
                 break;
             default:  
                 String err = "Unsupported Drilldown Type was passed into getInfoDrilldown() : Type = " + request.getDrilldownType().toString();
@@ -316,6 +352,108 @@ public class InfoDrilldownService {
             response.put("ATTACHMENT", criteria.getAttachmentGrp() == 0 ? "" : String.valueOf(criteria.getAttachmentGrp()));
             response.put("MODULE_LINK", criteria.getModLinkFrom());
             response.put("BUSINESS_UNIT", criteria.getBusinessUnit());
+        }
+        return response;
+    }
+    
+    private Map<String, String> getSupplierInfo(InfoDrilldownRequestDTO request) {
+        Map<String,String> response = new LinkedHashMap();
+        GVendor supplier = supplierDAO.getSupplier(request.getDrilldownValue(), request.getBusinessUnit(), null);
+        if (supplier == null) {
+            response.put("RECORD_NOT_FOUND", "");
+        } else {
+            response.put("SUPPLIER_NUMBER", supplier.getVNumber());
+            response.put("SUPPLIER_NAME", supplier.getVName());
+            response.put("APPLIES_TO_FRACAS", supplier.getAppliesToFracas());
+            response.put("PARENT_SUPPLIER_NUMBER", supplier.getParentVNumber());
+            response.put("ISSUING_AGENCY_CODE", supplier.getIssuingAgencyCode());
+            response.put("ENTERPRISE_IDENTIFIER", supplier.getEnterpriseIdentifier());
+            response.put("FROM_HOST", supplier.getFromHost());
+            response.put("HOST_MRP_TYPE", supplier.getHostMrpType());
+            response.put("HOST_ORGANIZATION", supplier.getHostOrganization());
+            response.put("TOOL_MANUFACTURER_ONLY", supplier.getToolMfgOnly());
+            response.put("SUBTIER_TYPE", supplier.getSubtierType());
+            response.put("BUSINESS_UNIT", supplier.getBusinessUnit());
+        }
+        return response;
+    }
+
+    private Map<String, String> getCommodityInfo(InfoDrilldownRequestDTO request) {
+        Map<String,String> response = new LinkedHashMap();
+        List<String> buList = new ArrayList<>();
+        buList.add(request.getBusinessUnit());
+        List<GCommCode> commodityCodeList = gCommCodeDAO.getCommodityCodeList(request.getDrilldownValue(), null, buList);
+        if(commodityCodeList.size() == 0) {
+            response.put("RECORD_NOT_FOUND", "");
+        } else {
+            GCommCode commodityCode = commodityCodeList.get(0);
+            response.put("COMMODITY_CODE", commodityCode.getCommRefNum());
+            response.put("DESCRIPTION", commodityCode.getCommDesc());
+            response.put("OPPORTUNITY_COUNT", new Long(commodityCode.getOpportunityCount()).toString());
+            response.put("BUSINESS_UNIT", commodityCode.getBusinessUnit());
+        }
+        return response;
+    }
+    
+    private Map<String, String> getCustomerInfo(InfoDrilldownRequestDTO request) {
+        Map<String,String> response = new LinkedHashMap();
+        List<String> buList = new ArrayList<>();
+        buList.add(request.getBusinessUnit());
+        CustomerMasterQueryRequestDTO req = new CustomerMasterQueryRequestDTO();
+        req.setCustomerNumber(request.getDrilldownValue());
+        req.setRStatus("A");
+        List<GCustomer> customerList = customerDAO.getCustomerInfo(req, buList);
+        if(customerList.size() == 0) {
+            response.put("RECORD_NOT_FOUND", "");
+        } else {
+            GCustomer customer = customerList.get(0);
+            response.put("CUSTOMER_NUMBER", customer.getCustomerNumber());
+            response.put("CUSTOMER_NAME", customer.getCustomerName());
+            response.put("HOST_CUSTOMER_ID", customer.getHostCustomerId());
+            response.put("APPLIES_TO_FRACAS", customer.getAppliesToFracas());
+            response.put("DATE_LAST_LOGIN", !isNull(customer.getDateLastLogin()) ? customer.getDateLastLogin().toString() : "");
+            response.put("ISSUING_AGENCY_CODE", customer.getIssuingAgencyCode());
+            response.put("ENTERPRISE_IDENTIFIER", customer.getEnterpriseIdentifier());
+            response.put("HOST_MRP_TYPE", customer.getHostMrpType());
+            response.put("HOST_ORGANIZATION", customer.getHostOrganization());
+            response.put("HOST_LAST_IMPORT_DATE", !isNull(customer.getHostLastImportDate()) ? customer.getHostLastImportDate().toString() : "");
+            response.put("BUSINESS_UNIT", customer.getBusinessUnit());
+        }
+        return response;
+    }
+
+    private Map<String, String> getManufacturerInfo(InfoDrilldownRequestDTO request) {
+        Map<String,String> response = new LinkedHashMap();
+        List<String> buList = new ArrayList<>();
+        buList.add(request.getBusinessUnit());
+        FindFormManufacturerRequestDTO req = new FindFormManufacturerRequestDTO();
+        req.setManufacturer(request.getDrilldownValue());
+        req.setrStatus("A");
+        List<GManufacturer> manufacturerList = gManufacturerDAO.getManufacturerList(buList, req);
+        if(manufacturerList.size() == 0) {
+            response.put("RECORD_NOT_FOUND", "");
+        } else {
+            GManufacturer manufacturer = manufacturerList.get(0);
+            response.put("MANUFACTURER", manufacturer.getManufacturer());
+            response.put("DESCRIPTION", manufacturer.getManufacturerDesc());
+            response.put("ADDRESS_1", manufacturer.getAdd1());
+            response.put("ADDRESS_2", manufacturer.getAdd2());
+            response.put("ADDRESS_3", manufacturer.getAdd3());
+            response.put("ADDRESS_4", manufacturer.getAdd4());
+            response.put("ADDRESS_5", manufacturer.getAdd5());
+            response.put("ADDRESS_6", manufacturer.getAdd6());
+            response.put("CITY", manufacturer.getCity());
+            response.put("STATE", manufacturer.getState());
+            response.put("ZIP_CODE", manufacturer.getZip());
+            response.put("PROVINCE", manufacturer.getProvince());
+            response.put("COUNTY", manufacturer.getCounty());
+            response.put("COUNTRY", manufacturer.getCountry());
+            response.put("PHONE_NUMBER", manufacturer.getPhone());
+            response.put("FAX_NUMBER", manufacturer.getFax());
+            response.put("WWW", manufacturer.getWww());
+            response.put("ISSUING_AGENCY_CODE", manufacturer.getIssuingAgencyCode());
+            response.put("ENTERPRISE_IDENTIFIER", manufacturer.getEnterpriseIdentifier());
+            response.put("BUSINESS_UNIT", manufacturer.getBusinessUnit());
         }
         return response;
     }

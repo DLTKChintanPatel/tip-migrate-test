@@ -1,4 +1,4 @@
-// LINT_TAG BCB83A97B8F863823C4EE5EBB649C08915D97575AE47B59AEED47D06B9D8957
+// LINT_TAG 48877129A064FD3692CE3887DAA014C1B2205EA362F59DC79D07D97782AD8953
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -12,10 +12,13 @@ import com.tiptech.tipqadatamodel.dao.CaTypeDAO;
 import com.tiptech.tipqadatamodel.dao.ChTypeDAO;
 import com.tiptech.tipqadatamodel.dao.DMTypeDAO;
 import com.tiptech.tipqadatamodel.dao.GApprovalGroupsDAO;
+import com.tiptech.tipqadatamodel.dao.GtStockRoomDAO;
+import com.tiptech.tipqadatamodel.dao.GtTypeDOA;
 import com.tiptech.tipqadatamodel.dao.NcTypeDAO;
 import com.tiptech.tipqadatamodel.dao.NonconformanceGeneralDAO;
 import com.tiptech.tipqadatamodel.dao.SecurityDAO;
 import com.tiptech.tipqadatamodel.dao.SprTypeDAO;
+import com.tiptech.tipqadatamodel.domain.AcGtAccess;
 import com.tiptech.tipqadatamodel.domain.AcPwadmin;
 import com.tiptech.tipqadatamodel.domain.AcSecurityGroup;
 import com.tiptech.tipqadatamodel.domain.AmPwadmin;
@@ -36,6 +39,8 @@ import com.tiptech.tipqadatamodel.domain.GSecToDisCdRel;
 import com.tiptech.tipqadatamodel.domain.GSecToDmType;
 import com.tiptech.tipqadatamodel.domain.GSecToNcType;
 import com.tiptech.tipqadatamodel.domain.GSecToSprType;
+import com.tiptech.tipqadatamodel.domain.GtStockRoom;
+import com.tiptech.tipqadatamodel.domain.GtType;
 import com.tiptech.tipqadatamodel.domain.IpPwadmin;
 import com.tiptech.tipqadatamodel.domain.NcPwadmin;
 import com.tiptech.tipqadatamodel.domain.NcType;
@@ -75,6 +80,8 @@ import com.tiptech.tipqaservices.dto.SecGrpToApprDTO;
 import com.tiptech.tipqaservices.dto.SecGrpRelListRequestDTO;
 import com.tiptech.tipqaservices.dto.SecGrpToApprRelListResponseDTO;
 import com.tiptech.tipqaservices.dto.SecGrpToApprRelSaveRequestDTO;
+import com.tiptech.tipqaservices.dto.SecGrpToGtTypeRelResponseDTO;
+import com.tiptech.tipqaservices.dto.SecGrpToGtTypeRelSaveRequestDTO;
 import com.tiptech.tipqaservices.dto.SecGrpToNcTypeRelDTO;
 import com.tiptech.tipqaservices.dto.SecGrpToNcTypeRelResponseDTO;
 import com.tiptech.tipqaservices.dto.SecGrpToNcTypeRelSaveRequestDTO;
@@ -112,6 +119,12 @@ public class SecurityGroupService {
     
     @Autowired
     private AuditDAO auditDAO;
+    
+    @Autowired
+    private GtTypeDOA gtTypeDao;
+    
+    @Autowired
+    private GtStockRoomDAO gtStockRoomDao;
     
     @Autowired
     private CaTypeDAO caTypeDAO;
@@ -320,6 +333,52 @@ public class SecurityGroupService {
                 listRequest.setSecurityGroup(request.getSecurityGroup());
                 listRequest.setBusinessUnit(request.getBusinessUnit());
                 response = this.getSecToNcTypeRelList(listRequest);
+            }
+        }
+        return response;
+    }
+    
+    public SecGrpToGtTypeRelResponseDTO getSecToGtTypeRelList(SecGrpRelListRequestDTO request) {
+        SecGrpToGtTypeRelResponseDTO response = new SecGrpToGtTypeRelResponseDTO();
+        List<String> businessUnits = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
+        List<AcGtAccess> secGrpToGtTypes = securityDao.getSecGrpRelList(request.getSecurityGroup(), request.getBusinessUnit(), AcGtAccess.class);
+        for(Iterator<AcGtAccess> iterator = secGrpToGtTypes.iterator(); iterator.hasNext(); ){
+            AcGtAccess currentRelation = iterator.next();
+            GtType gtType = gtTypeDao.getGtType(currentRelation.getGtype(), businessUnits);
+            GtStockRoom stockRoom = gtStockRoomDao.getStockRoom(currentRelation.getStockRoom(),"A", businessUnits);
+            if( gtType == null || stockRoom == null ) {
+               iterator.remove(); 
+            }
+        }
+        response.setSecurityGrpToGtTypeRelList(secGrpToGtTypes);
+        return response;
+    }
+    
+    public SecGrpToGtTypeRelResponseDTO saveUpdateSecToGtTypeRel(SecGrpToGtTypeRelSaveRequestDTO request) throws Exception {
+        SecGrpToGtTypeRelResponseDTO response = new SecGrpToGtTypeRelResponseDTO();
+        List<String> businessUnits = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
+        for (int i = 0; i < request.getSecGrpToGtTypeRelList().size(); i++) {
+            if(!request.isIsDeleting()) {
+                GtType gtType = gtTypeDao.getGtType(request.getSecGrpToGtTypeRelList().get(i).getGtype(), businessUnits);
+                GtStockRoom stockRoom = gtStockRoomDao.getStockRoom(request.getSecGrpToGtTypeRelList().get(i).getStockRoom(),"A", businessUnits);
+                if (!isNull(gtType) && !isNull(stockRoom)) {
+                    request.getSecGrpToGtTypeRelList().get(i).setDateModified(dateUtils.getCurrentDBDate());
+                    gtTypeDao.saveOrUpdateAcGtAccess(request.getSecGrpToGtTypeRelList().get(i));
+                } else {
+                    if(isNull(gtType)) {
+                        response.setMessage("WARN_ENTER_VALID_GT_TYPE");
+                    } else {
+                        response.setMessage("WARN_ENTER_VALID_STOCK_ROOM");
+                    }
+                }
+            } else {
+                securityDao.deleteObject(request.getSecGrpToGtTypeRelList().get(i));
+            }  
+            if(StringHelper.isNullorEmpty(response.getMessage())) {
+                SecGrpRelListRequestDTO listRequest = new SecGrpRelListRequestDTO();
+                listRequest.setSecurityGroup(request.getSecurityGroup());
+                listRequest.setBusinessUnit(request.getBusinessUnit());
+                response = this.getSecToGtTypeRelList(listRequest);
             }
         }
         return response;

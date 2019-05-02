@@ -1,4 +1,4 @@
-// LINT_TAG 56C650827C6B4CCD347DFA5D916A7F5392B08E151001DDC7725BE6322F2E7F2A
+// LINT_TAG B883B2DE45DFA2C484C01CEBB497066ED3862F50402565E5B6739A24C8156DBA
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -16,6 +16,7 @@ import com.tiptech.tipqadatamodel.domain.QTypeFields;
 import com.tiptech.tipqadatamodel.dto.QFieldDTO;
 import com.tiptech.tipqadatamodel.dto.QueryChoiceDTO;
 import com.tiptech.tipqadatamodel.dto.QueryOperationDTO;
+import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
 import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.List;
@@ -318,7 +319,7 @@ public class QueryDAO {
             
             String sql = grp.getQuery();
             List<QueryChoiceDTO> choices = null;
-            if ( sql != null ) {
+            if ( !isNullorEmpty(sql)) {
                 NativeQuery query = session.createNativeQuery( sql )
                         .addScalar( "VAL", StandardBasicTypes.STRING );
                 if ( sql.contains( ":businessUnit" ) ) {

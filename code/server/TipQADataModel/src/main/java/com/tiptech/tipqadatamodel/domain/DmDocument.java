@@ -1,4 +1,4 @@
-// LINT_TAG 846A8826EEA0E7376D419B92E1403DE14B39081C84D771D11A371CA81515B592
+// LINT_TAG CBE367A60EFE10195792EAEF4D3B07951135506658896A8BA810A07A81E598E8
  // LINT_TAG 2D93DF2BD653E2F465DC229309B1C9FE19FA87F9412DFC53C84738D9ED2DA6B4
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
@@ -118,6 +118,15 @@ public class DmDocument extends DomainBase {
     private String taskPlanReadyToExecute;
     private List<DmDocumentToKeyword> dmDocumentToKeywordList;
     
+    private String ncnumber;
+    @JsonSerialize(using=JsonDateSerializer.class)
+    @JsonDeserialize(using=JsonDateDeserializer.class)
+    private Date ncDateCreat;
+    private String ncStatus;
+    @JsonSerialize(using=JsonDateSerializer.class)
+    @JsonDeserialize(using=JsonDateDeserializer.class)     
+    private Date ncDateCls;
+    
     public DmDocument () {
     }
     
@@ -223,7 +232,7 @@ public class DmDocument extends DomainBase {
         this.statusChkoutinundo = statusChkoutinundo;
     }
     
-    public DmDocument ( String allowViewFromPortal, String alwEditPeriodicReviewC, String alwReleaseSecdOnly, Long attachGrpAppr, Long attachGrpEval, Long attachGrpRel, String businessUnit, String detailTaskPlanReq, Long dmrsn, Long dmrsnSecondary, Long dmsn, Long dmDocumentPk, String docLinkActive, String docRev, String docSuperseded, String isApprovalAttachmentRevised, String isApprovalTextRevised, String isFillInTemplate, String isVerified, String parentDocument, Long revision, String revSupersedesPreRev, String statusSecondary, String taskPlanReadyToExecute, String dmStatus, String dmTypeCode, String documentRevision, String whoModified, String owner ){
+    public DmDocument ( String allowViewFromPortal, String alwEditPeriodicReviewC, String alwReleaseSecdOnly, Long attachGrpAppr, Long attachGrpEval, Long attachGrpRel, String businessUnit, String detailTaskPlanReq, Long dmrsn, Long dmrsnSecondary, Long dmsn, Long dmDocumentPk, String docLinkActive, String docRev, String docSuperseded, String isApprovalAttachmentRevised, String isApprovalTextRevised, String isFillInTemplate, String isVerified, String parentDocument, Long revision, String revSupersedesPreRev, String statusSecondary, String taskPlanReadyToExecute, String dmStatus, String dmTypeCode, String documentRevision, String whoModified, String owner, String docAuthor, String whoResp ){
         this.allowViewFromPortal = allowViewFromPortal;
         this.alwEditPeriodicReviewC = alwEditPeriodicReviewC;
         this.alwReleaseSecdOnly = alwReleaseSecdOnly;
@@ -253,6 +262,40 @@ public class DmDocument extends DomainBase {
         this.documentRevision = documentRevision;
         this.whoModified = whoModified;
         this.owner = owner;
+        this.docAuthor = docAuthor;
+        this.whoResp = whoResp;
+    }
+
+    public String getNcnumber() {
+        return ncnumber;
+    }
+
+    public void setNcnumber(String ncnumber) {
+        this.ncnumber = ncnumber;
+    }
+
+    public Date getNcDateCreat() {
+        return ncDateCreat;
+    }
+
+    public void setNcDateCreat(Date ncDateCreat) {
+        this.ncDateCreat = ncDateCreat;
+    }
+
+    public String getNcStatus() {
+        return ncStatus;
+    }
+
+    public void setNcStatus(String ncStatus) {
+        this.ncStatus = ncStatus;
+    }
+
+    public Date getNcDateCls() {
+        return ncDateCls;
+    }
+
+    public void setNcDateCls(Date ncDateCls) {
+        this.ncDateCls = ncDateCls;
     }
     
     public long getDmDocumentPk () {

@@ -1,4 +1,4 @@
-// LINT_TAG B04B1FFF21469198E426CC6C227942A48481ADB31DE43E8885E9D8B933E7D1AD
+// LINT_TAG 3F290BA8566CEEF309FCA57460767D63BE8A82DBB2E3B30BF5FDED92ECDB39AC
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -117,6 +117,7 @@ import com.tiptech.tipqaservices.service.CorrectiveActionService;
 import com.tiptech.tipqaservices.service.RecordLockingService;
 import com.tiptech.tipqaservices.service.UserService;
 import com.tiptech.tipqadatamodel.aspect.Loggable;
+import com.tiptech.tipqadatamodel.domain.Correct;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.RestController;
 import java.util.List;
@@ -1123,7 +1124,7 @@ public class CorrectiveActionController {
         return response;
     }
     
-    @RequestMapping(value = "/ncGeneral/saveCaEscalationData", method = RequestMethod.PUT)
+    @RequestMapping(value = "/caGeneral/saveCaEscalationData", method = RequestMethod.PUT)
     public @ResponseBody
     CorrectListResponseDTO saveCaEscalationData(@RequestBody SaveCaEscalationDataRequestDTO req) {
         CorrectListResponseDTO response = null;
@@ -1425,6 +1426,22 @@ public class CorrectiveActionController {
             response = new BaseDTO();
             logger.error(e.getMessage(), e);
             response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "/getCaRecord", method = RequestMethod.PUT)
+    public @ResponseBody
+    Correct getCaRecord(@RequestBody CorrectiveActionRequestDTO req) {
+        Correct response = null;
+        try {
+            if (req != null && req.validate()) {
+                response = correctiveActionService.getCaRecord(req);
+            }
+        } catch (Exception e) {
+            response = new Correct();
+            //System.out.println(req.toString());
+            logger.error(e.getMessage(), e);
         }
         return response;
     }

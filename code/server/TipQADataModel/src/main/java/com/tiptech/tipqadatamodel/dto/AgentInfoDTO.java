@@ -1,4 +1,4 @@
-// LINT_TAG 45389E914A67BBE72F859664E43CE7C95602EA334D6A7404E605A2AFFBD4D3F8
+// LINT_TAG 63184174CA79B262A9CDCFB6D2E0DF5154A95AC188C91B451F66198E189BA145
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -6,8 +6,11 @@
  */
 package com.tiptech.tipqadatamodel.dto;
 
+import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import com.tiptech.tipqadatamodel.domain.AgentOptions;
+import com.tiptech.tipqadatamodel.domain.InterfaceOptions;
 import com.tiptech.tipqadatamodel.util.JsonDateDetailedDeserializer;
 import com.tiptech.tipqadatamodel.util.JsonDateDetailedSerializer;
 import java.io.BufferedReader;
@@ -40,13 +43,43 @@ public class AgentInfoDTO {
     @JsonDeserialize(using=JsonDateDetailedDeserializer.class)
     private Date lastRunTime;
     private long interfaceOptionsPk;
-    private String interfaceOptions;
+    private InterfaceOptions interfaceOptions;
     private long agentOprionsPk;
-    private String agentOptions;
+    private AgentOptions agentOptions;
     private String revisedBy;
     @JsonSerialize(using=JsonDateDetailedSerializer.class)
     @JsonDeserialize(using=JsonDateDetailedDeserializer.class)
     private Date dateRevised;
+
+    public AgentInfoDTO(Object[] queryResult) throws SQLException, IOException {
+        this.agentStatusPk = ((BigDecimal)queryResult[0]).longValue();
+        this.agentServersPk = ((BigDecimal)queryResult[1]).longValue();
+        this.agentServer = (String)queryResult[2];
+        this.agentPk = ((BigDecimal)queryResult[3]).longValue();
+        this.businessUnit = (String)queryResult[4];
+        this.mrpType = (String)queryResult[5];
+        this.interfaceType = (String)queryResult[6];
+        this.agentType = (String)queryResult[7];
+        this.agentStatus = (String)queryResult[8];
+        this.nextStartTime = (Date)queryResult[9];
+        this.lastRunTime = (Date)queryResult[10];
+        this.interfaceOptionsPk = ((BigDecimal)queryResult[11]).longValue();
+        this.interfaceOptions = jsonToTypeOptions(InterfaceOptions.class, queryResult[12]);
+        this.agentOprionsPk = ((BigDecimal)queryResult[13]).longValue();
+        this.agentOptions = jsonToTypeOptions(AgentOptions.class, queryResult[14]);
+        this.revisedBy = (String)queryResult[15];
+        this.dateRevised = (Date)queryResult[16];
+    }
+
+    private <T> T jsonToTypeOptions(Class<T> classType, Object obj) throws IOException, SQLException {
+        T response = null;
+        if (!isNull(obj)) {
+            System.out.println(clobToString(obj));
+            ObjectMapper mapper = new ObjectMapper();
+            response = mapper.readValue(clobToString(obj), classType);
+        }
+        return response;
+    }
 
     private String clobToString(Object obj) throws SQLException, IOException {
         String result = null;
@@ -63,26 +96,6 @@ public class AgentInfoDTO {
             result = sb.toString();
         }
         return result;
-    }
-
-    public AgentInfoDTO(Object[] queryResult) throws SQLException, IOException {
-        this.agentStatusPk = ((BigDecimal)queryResult[0]).longValue();
-        this.agentServersPk = ((BigDecimal)queryResult[1]).longValue();
-        this.agentServer = (String)queryResult[2];
-        this.agentPk = ((BigDecimal)queryResult[3]).longValue();
-        this.businessUnit = (String)queryResult[4];
-        this.mrpType = (String)queryResult[5];
-        this.interfaceType = (String)queryResult[6];
-        this.agentType = (String)queryResult[7];
-        this.agentStatus = (String)queryResult[8];
-        this.nextStartTime = (Date)queryResult[9];
-        this.lastRunTime = (Date)queryResult[10];
-        this.interfaceOptionsPk = ((BigDecimal)queryResult[11]).longValue();
-        this.interfaceOptions = clobToString(queryResult[12]);
-        this.agentOprionsPk = ((BigDecimal)queryResult[13]).longValue();
-        this.agentOptions = clobToString(queryResult[14]);
-        this.revisedBy = (String)queryResult[15];
-        this.dateRevised = (Date)queryResult[16];
     }
 
     public long getAgentStatusPk() {
@@ -181,11 +194,11 @@ public class AgentInfoDTO {
         this.interfaceOptionsPk = interfaceOptionsPk;
     }
 
-    public String getInterfaceOptions() {
+    public InterfaceOptions getInterfaceOptions() {
         return interfaceOptions;
     }
 
-    public void setInterfaceOptions(String interfaceOptions) {
+    public void setInterfaceOptions(InterfaceOptions interfaceOptions) {
         this.interfaceOptions = interfaceOptions;
     }
 
@@ -197,11 +210,11 @@ public class AgentInfoDTO {
         this.agentOprionsPk = agentOptionsPk;
     }
 
-    public String getAgentOptions() {
+    public AgentOptions getAgentOptions() {
         return agentOptions;
     }
 
-    public void setAgentOptions(String agentOptions) {
+    public void setAgentOptions(AgentOptions agentOptions) {
         this.agentOptions = agentOptions;
     }
 

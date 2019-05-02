@@ -1,4 +1,4 @@
-// LINT_TAG 4C4406931FA26FC0BC47DAB62BC72BD7A7EED004EA5FE62334C45B768D112FEC
+// LINT_TAG 3CB95532FEB4D759404BD463FFEB77BDD40EF3BC5615F523BF02CA09B87CE3B5
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -111,6 +111,30 @@ public class ExportLicenseService {
         return response;
     }
     
+    public Boolean exportRestricted(GItemMaster gItemMaster, String countryCode, Boolean checkRestriction) {
+        Boolean response;
+        String partNumber = gItemMaster.getPartNumber();
+        
+        partNumber = StringUtils.trimToEmpty(partNumber); // remove control characters, whitespace & convert null to ""
+        // If ActivateExportControl is off and user has ProprietarySecurity, show part
+        if(!checkRestriction){
+            return false;
+        }
+        if (("".equals(partNumber)) || ((!exportLicense.getActivateExportControl()) && exportLicense.getAllowProprietary())) {
+            return false;
+        }
+        
+        Map hm = exportLicense.getPartNumberMap();
+        // if we've already found this part, don't bother checking again
+        if (hm.containsKey(partNumber)) {
+            response = (Boolean) hm.get(partNumber);
+        } else {
+            response = checkRestricted(gItemMaster, countryCode);
+            hm.put(partNumber, response);
+        }
+        return response;
+    }
+
 //    public void checkAllRestricted() {
 //        List<String> businessUnits = businessUnitService.getBusinessUnitList(userInfo.getBusinessUnit());        
 //        Map<String, ExportLicensePartInfo> entries = exportLicenseDAO.getAllPartProperties(businessUnits);
@@ -121,7 +145,7 @@ public class ExportLicenseService {
 
     private Boolean checkRestricted(String partNumber, String countryCode) {
         List<String> businessUnits = businessUnitService.getBusinessUnitList(userInfo.getBusinessUnit());        
-        GItemMaster gItemMaster = exportLicenseDAO.getPartProperties(partNumber, businessUnits);
+         GItemMaster gItemMaster = exportLicenseDAO.getPartProperties(partNumber, businessUnits);
         
         Boolean restricted = false;
         Map hm = exportLicense.getPartNumberMap();
@@ -200,6 +224,87 @@ public class ExportLicenseService {
         return restricted;
     }
     
+    private Boolean checkRestricted(GItemMaster gItemMaster, String countryCode) {
+        String partNumber = StringUtils.trimToEmpty(gItemMaster.getPartNumber());
+        gItemMaster = exportLicenseDAO.getPartProperties(gItemMaster);
+        
+        Boolean restricted = false;
+        Map hm = exportLicense.getPartNumberMap();
+        if (isNull(exportLicense.getCountryCodeMap()) || isNull(exportLicense.getLoginId())) {
+            throw new IllegalArgumentException(exportLicense.toString());
+        }
+        
+        // If ActivateExportControl is off, we already know user doesn't have Proprietary
+        //  security so just check the Part Proprietary flag.
+        //  If Part isn't proprietary then show part, othewise it's restricted.
+        if (!exportLicense.getActivateExportControl()) {
+            restricted = "T".equals(gItemMaster.getProprietary());
+            hm.put(partNumber, restricted);
+            return restricted;
+        }    
+        
+        // At this point we know that ActivateExportControl is On, so all futher
+        //  checks are done on that knowledge.
+
+        // If Part CC is blank or it's in the users list of Country codes, we only
+        //  allow acces if Part isn't proprietary, otherwise we have to check export
+        //  license(s).
+        if ("".equals(countryCode)) {
+            countryCode = gItemMaster.getCountryCode();
+        }
+        
+        countryCode = StringUtils.trimToEmpty(countryCode); // remove control characters, whitespace & convert null to ""
+        
+        if (exportLicense.getCountryCodeMap().containsKey(countryCode)) {
+            if ("F".equals(gItemMaster.getProprietary())) {//NOPMD
+                restricted = false;
+                hm.put(partNumber, restricted);
+                return restricted;
+            }
+        }
+        
+        // We've now checked for any condition that would allow us to skip the
+        //  Export License Relation check.
+        
+        List<AcExportLicenseDetail> licenses = exportLicense.getLicenseDetails();
+        for (AcExportLicenseDetail licenseDetail : licenses) {
+            if (elsn != licenseDetail.getElsn()) {
+                Boolean result = doLicenseCheck(licenseDetail.getElsn());
+                if (!result) {
+                    return result;
+                }
+            }
+            
+            String recordType = licenseDetail.getRecordType();
+            if ("C".equals(recordType)) {
+                if (countryCode.equals(licenseDetail.getCountryCode())) {
+                    foundPartCountry = true;
+                }
+                
+                if (exportLicense.getCountryCodeMap().containsKey(countryCode)) {
+                    foundUserCountry = true;
+                }
+            }
+            
+            if ("L".equals(recordType)) {
+                if (exportLicense.getLoginId().equals(licenseDetail.getLoginid())) {//NOPMD
+                    foundLogin = true;
+                    if ("T".equals(licenseDetail.getPermission())) {
+                        denyLogin = false;
+                    }
+                }
+            }
+            
+            if ("P".equals(recordType) || "U".equals(recordType)) {
+                hasParts = true;
+                if (partNumber.equals(licenseDetail.getPartNumber())) {
+                    foundPart = true;
+                }
+            }
+        }
+        return restricted;
+    }
+
     private Boolean doLicenseCheck(long newElsn) {
         Boolean response = true;
       

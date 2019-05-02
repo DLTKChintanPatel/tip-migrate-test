@@ -14,6 +14,7 @@ import com.tiptech.tipqadatamodel.dto.FindFormRouteCodeRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GRouteOperationStepsDetailsDTO;
 import com.tiptech.tipqadatamodel.dto.RoutingListDTO;
 import com.tiptech.tipqadatamodel.dto.RoutingListRequestDTO;
+import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import java.util.ArrayList;
 import java.util.List;
@@ -41,6 +42,9 @@ public class GRouteCodeDAO extends BaseDAO{
     
     @Autowired
     private SessionFactory sessionFactory;
+    
+    @Autowired
+    private DateUtils dateUtils;
     
     public List<Object> getRouteCodeList (List<String> businessUnitList){
         Session session = sessionFactory.getCurrentSession();
@@ -305,8 +309,11 @@ public class GRouteCodeDAO extends BaseDAO{
             sql.append(" AND rc.ROUTE_TYPE = :routingType "); 
         }
         
-        if(req.getDateRevised() != null){
-            sql.append(" AND rc.DATE_MODIFIED = :dateRevised "); 
+        if(req.getDateRevisedFrom() != null){
+            sql.append(" AND rc.DATE_MODIFIED >= :dateRevisedFrom "); 
+        }
+        if(req.getDateRevisedTo() != null){
+            sql.append(" AND rc.DATE_MODIFIED <= :dateRevisedTo "); 
         }
         
         if(!StringHelper.isNullorEmpty(req.getWhoModified())){
@@ -453,9 +460,12 @@ public class GRouteCodeDAO extends BaseDAO{
         if(req.getPlanNumber()!= null){
             query.setParameter("planNumber", req.getPlanNumber()); 
         }
-        
-        if(req.getDateRevised() != null){
-           query.setParameter("dateRevised", req.getDateRevised()); 
+        if(req.getDateRevisedFrom() != null){
+           query.setParameter("dateRevisedFrom", req.getDateRevisedFrom()); 
+        }
+                
+        if(req.getDateRevisedTo() != null){
+           query.setParameter("dateRevisedTo", dateUtils.addDay(req.getDateRevisedTo(), 1)); 
         }
                 
         List<Object[]> queryResult = query.list();
@@ -467,6 +477,19 @@ public class GRouteCodeDAO extends BaseDAO{
          }
          
          return response;
+    }
+    
+    public GRouteCode getRouteCodeDetail (String routeCode,Long routeRev, Long routingSequenceId, List<String> businessUnitList, String rStatus, long routeNumber){
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(GRouteCode.class);
+        cr.add(Restrictions.in("businessUnit", businessUnitList));
+        cr.add(Restrictions.eq("RStatus", rStatus));
+        cr.add(Restrictions.eq("routeCode", routeCode));
+        cr.add(Restrictions.eq("routeRev", routeRev));
+        cr.add(Restrictions.eq("routingSequenceId", routingSequenceId)); 
+        cr.add(Restrictions.eq("routeNumber", routeNumber)); 
+        GRouteCode response = (GRouteCode) cr.uniqueResult();   
+        return response;
     }
     
     public GRouteCode getRouteCodeDetail (String routeCode,Long routeRev, Long routingSequenceId, List<String> businessUnitList, String rStatus){

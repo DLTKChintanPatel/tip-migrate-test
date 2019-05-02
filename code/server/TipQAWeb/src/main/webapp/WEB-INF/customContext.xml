@@ -212,7 +212,9 @@
     </bean>
 
     <!-- SAML 2.0 WebSSO Assertion Consumer -->
-    <bean id="webSSOprofileConsumer" class="org.springframework.security.saml.websso.WebSSOProfileConsumerImpl"/>
+    <bean id="webSSOprofileConsumer" class="org.springframework.security.saml.websso.WebSSOProfileConsumerImpl">
+        <property name="responseSkew" value="60000"/><!-- 100 hours -->
+    </bean>
 
     <!-- SAML 2.0 Holder-of-Key WebSSO Assertion Consumer -->
     <bean id="hokWebSSOprofileConsumer" class="org.springframework.security.saml.websso.WebSSOProfileConsumerHoKImpl"/>
@@ -324,7 +326,8 @@
     <security:http security="none" pattern="/authorize"/>
     <security:http security="none" pattern="/views/home.html"/>
     <security:http security="none" pattern="/api/generateToken"/>
-        
+    <security:http security="none" pattern="/connect/"/>
+
     <security:http pattern="/api/**" entry-point-ref="restServicesEntryPoint" create-session="stateless">
         <security:csrf disabled="true"/>
         <security:custom-filter before="FORM_LOGIN_FILTER" ref="jwtAuthenticationFilter"/>
@@ -350,7 +353,7 @@
         <security:intercept-url pattern="/sm/login" access="permitAll"/>
         <security:intercept-url pattern="/sfs/login" access="permitAll"/>
         <security:intercept-url pattern="/sfs/callback" access="permitAll"/>
-        <security:intercept-url pattern="/views/callback" access="permitAll"/>
+        <security:intercept-url pattern="/sqm/callback" access="permitAll"/>
         <security:intercept-url pattern="/handheldasset/**" access="permitAll"/>
         <security:intercept-url pattern="/HandHeldAssetManagement/**" access="permitAll"/>
         <security:intercept-url pattern="/AssetManagement/**" access="permitAll"/>

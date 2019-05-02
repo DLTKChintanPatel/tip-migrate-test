@@ -1,3 +1,4 @@
+// LINT_TAG 3C82DAF4F3B93A8D20C60D640D3AB39E85EAE4868774B9ECBFEA9FC96A53CF3E
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -167,7 +168,7 @@ public class GtCalCriteriahstDAO extends BaseDAO{
         GtCalCriteriahst gtCalCriteriahst = (GtCalCriteriahst) cr.uniqueResult();
         return gtCalCriteriahst;
     }
-
+    
     public void saveOrUpdate(GtCalCriteriahst gtCalCriteriahst, boolean isNewRecord) {
         Transaction transaction = null;
         Session session = sessionFactory.openSession();

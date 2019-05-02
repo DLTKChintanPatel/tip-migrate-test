@@ -1,4 +1,4 @@
-// LINT_TAG 1F96793D10EDA383D15846DA5B6BB8AFEF41EB463593DD49B6FC3A8D0D5D6E76
+// LINT_TAG 1EF74790AB6DBF5793508150F2AF4F85736E0A000C9C21E7C4EB9BD4AD723D8A
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqadatamodel.dao;
 
@@ -862,8 +862,8 @@ public class CriteriaDAO extends BaseDAO{
             record.setBusinessUnit((String)element[3]);
             record.setOrigBusinessUnit((String)element[4]);
             record.setAmPgrpToCritPk(((BigDecimal)element[5]).longValue());
-//            record.setWhoModified((String)element[6]);
-//            record.setDateModified((Date)element[7]);
+            record.setWhoModified((String)element[7]);
+            record.setDateModified(element[8] != null ? (Date)element[8] : null);
 //            record.setrStatus((String)element[8]);
 //            record.setCritDesc((String)element[9]);
             response.add(record);
@@ -1088,7 +1088,8 @@ public class CriteriaDAO extends BaseDAO{
            }
         }
         if(critDate != null){
-           cr.add(Restrictions.eq("critDate", critDate));
+           cr.add(Restrictions.ge("critDate", critDate));
+           cr.add(Restrictions.lt("critDate", dateUtils.addDay(critDate, 1)));
         }
         if(!isNullorEmpty(whoModified)){
            if(whoModified.contains("%") || whoModified.contains("_")){
@@ -1599,7 +1600,7 @@ public class CriteriaDAO extends BaseDAO{
             commCodeComCrit.setWarehouse((String) item[7] );
             commCodeComCrit.setOperationCode((String) item[8] );
             commCodeComCrit.setIpCommToCritPk(item[9] != null ? ((BigDecimal) item[9]).longValue() : null);
-                        
+            commCodeComCrit.setCommRefNum(commRefNum);
             criteriaList.add(commCodeComCrit);
         }
         response.setIpCommodityToCommonCriteriaList(criteriaList);
@@ -2016,6 +2017,7 @@ public class CriteriaDAO extends BaseDAO{
                         " LEFT JOIN G_SKILLS_TO_EMP \n" +
                         " ON IP_RESULT.SKILL_LEVEL    = G_SKILLS_TO_EMP.SKILL_LEVEL \n" +
                         " AND IP_RESULT.BUSINESS_UNIT = G_SKILLS_TO_EMP.BUSINESS_UNIT \n" +
+                        " AND G_SKILLS_TO_EMP.R_STATUS  = 'A' "+
                         " AND G_SKILLS_TO_EMP.LOGINID            = :loginId \n" +
                         " LEFT JOIN G_INSP_SKILL_LEVEL \n" +
                         " ON IP_RESULT.SKILL_LEVEL      = G_INSP_SKILL_LEVEL.SKILL_LEVEL \n" +

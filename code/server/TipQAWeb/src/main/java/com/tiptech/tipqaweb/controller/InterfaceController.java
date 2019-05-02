@@ -1,4 +1,4 @@
-// LINT_TAG C35824B7872041F0426CFFDFF4890B89D132CA05F40D3D0015BA6E418A9F2CF
+// LINT_TAG F0E9145B1259D7F01CA0F8644B894D300F97C4EF05D5D754561152BA72FAF0DC
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -8,6 +8,7 @@ package com.tiptech.tipqaweb.controller;
 
 import com.tiptech.tipqadatamodel.domain.GInterfaceProfileBu;
 import com.tiptech.tipqadatamodel.dto.AgentInfoListResponseDTO;
+import com.tiptech.tipqadatamodel.dto.AgentLogListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.AgentServersResponseDTO;
 import com.tiptech.tipqadatamodel.dto.AgentsInfoRequestDTO;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
@@ -172,7 +173,7 @@ public class InterfaceController {
         AgentInfoListResponseDTO response = null;
         try {
             if (request != null && request.validate()) {
-                response = interfaceService.getAgentsInfo(request.getAgentServer(), request.getBusinessUnit(), request.getMrpType());
+                response = interfaceService.getAgentsInfo(request.getBusinessUnit(), request.getServiceType());
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
@@ -181,6 +182,23 @@ public class InterfaceController {
         }
         return response;
     }
+
+    @RequestMapping(value = "/interface/getAgentLog", method = RequestMethod.PUT)
+    public @ResponseBody
+    AgentLogListResponseDTO getAgentLog(@RequestBody AgentsInfoRequestDTO request) {
+        AgentLogListResponseDTO response = null;
+        try {
+            if (request != null && request.validate()) {
+                response = interfaceService.getAgentLog(request.getBusinessUnit(), request.getServiceType(), request.getProcessType(), request.getAgentType());
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new AgentLogListResponseDTO();
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+
 
     //for debugging
     @RequestMapping(value = "/interface/getProfileBu", method = RequestMethod.PUT)

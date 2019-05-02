@@ -31,8 +31,10 @@ import com.tiptech.tipqadatamodel.dao.WorkOrderDAO;
 import com.tiptech.tipqadatamodel.dao.WorkOrderOperationStepsDAO;
 import com.tiptech.tipqadatamodel.domain.SfePwadmin;
 import com.tiptech.tipqadatamodel.domain.AcIds;
+import com.tiptech.tipqadatamodel.domain.AcSecurityGroup;
 import com.tiptech.tipqadatamodel.domain.GBusinessUnit;
 import com.tiptech.tipqadatamodel.domain.GCustomer;
+import com.tiptech.tipqadatamodel.domain.GHostSerialAssignments;
 import com.tiptech.tipqadatamodel.domain.GHostTrans;
 import com.tiptech.tipqadatamodel.domain.GItemMaster;
 import com.tiptech.tipqadatamodel.domain.GOperation;
@@ -819,12 +821,17 @@ public class ShopFloorService {
             return;
         }
 
-        //        List<AcSecurityGroup> securityGroups = securityDAO.getSecurityGroups(req.getLoginId(), userInfo.getBusinessUnit());
-        //        AcSecurityGroup consolidatedSecurityGroup = PropertyHelper.consolidateSecurityProperties(securityGroups, AcSecurityGroup.class);
-        // Check here "Allow user to perform Supervisor Override" parameter (this paramter needs to be added in later web scrum: 3/12/2018)
-        businessUnitDAO.setLoginSuccess( acIds.getLoginid(), true ); // need to updateRelation table on successful login
-        response.setLoginId(acIds.getLoginid());//added for when an alias is set. we need the true loginID for record keeping
+        businessUnitDAO.setLoginSuccess( acIds.getLoginid(), true ); // need to update table on successful login
 
+        List<AcSecurityGroup> securityGroups = securityDAO.getSecurityGroups(req.getLoginId(), userInfo.getBusinessUnit());
+        AcSecurityGroup consolidatedSecurityGroup = PropertyHelper.consolidateSecurityProperties(securityGroups, AcSecurityGroup.class);
+        
+        // Check here "Allow user to perform Supervisor Override" parameter (this paramter needs to be added in later web scrum: 3/12/2018)
+        if("T".equals(consolidatedSecurityGroup.getPerformSkillOverride())) {
+        response.setLoginId(acIds.getLoginid());//added for when an alias is set. we need the true loginID for record keeping
+        } else {
+            response.setMessage("USER_NOT_AUTH_TO_SKILL_LEVEL_OVERRIDE");
+        }
         return;
     }
 
@@ -1013,6 +1020,16 @@ public class ShopFloorService {
         return gSerialAssign;
     }
     
+    private GHostSerialAssignments getHostSerialAssignFromSerialAssign ( GSerialAssign asn ) {
+        GHostSerialAssignments hostSerialAssign = new GHostSerialAssignments();
+        
+        BeanUtils.copyProperties( asn, hostSerialAssign, PropertyHelper.getNullPropertyNames( asn ) );
+                
+//        gSerialAssign.setIsCustSnAttachmentRevised( isNull( serialAssignDTO.getIsCustSnAttachmentRevised() ) ? "F" : serialAssignDTO.getIsCustSnAttachmentRevised() );
+//        gSerialAssign.setAssetNumber( isNull( serialAssignDTO.getAssetNumber() ) ? 0 : serialAssignDTO.getAssetNumber() );
+        return hostSerialAssign;
+    }
+    
     private AssignedSerialNumberForWorkOrderResponseDTO assignSerialNumbersToWO ( SnSetup snSetup, SerialAssignRequestDTO request, Session session ) throws Exception {
         
         List<String> buList = businessUnitService.getBusinessUnitList( request.getBusinessUnit() );
@@ -1114,6 +1131,17 @@ public class ShopFloorService {
             snTransHist.setRetestInsp( transCurr.getReworkStep() );
             snTransHist.setDefectPopupSn(0L);
             snProcDAO.saveSnTransHist( snTransHist, session );
+            
+            GBusinessUnit busUnit = businessUnitDAO.getGBusinessUnit( asn.getBusinessUnit(), session );
+            if ( "T".equals( busUnit.getActivateOutSnAssignments()) ) {
+                GHostSerialAssignments hostSerialAssign = getHostSerialAssignFromSerialAssign(asn);
+                hostSerialAssign.setPrevWorkOrder(transCurr.getPrevWorkOrder());
+                hostSerialAssign.setHostOrganization(wo.getHostOrganization());
+                hostSerialAssign.setTranstat("R");
+                hostSerialAssign.setTransType("A");
+                snProcDAO.saveGHostSerialAssignment( hostSerialAssign, session );
+            }    
+            
             session.flush();
         }
 
@@ -1788,6 +1816,10 @@ public class ShopFloorService {
                 }
             }
         }
+        if(success && "N".equals(request.getCurrentWoOperationStep().getLaunchExternalType()) && ((request.isSerializedWorkOrder() && !request.getSerialNumbers().isEmpty()) || !request.isSerializedWorkOrder())) {
+            //Do this only for manufacturing operation
+            this.doMrbUploadCreate(request.getWorkOrderOperationStep(), request.getSerialNumbers());
+        }
         if(allOperationsComplete){
 //            GBusinessUnit businessUnitObj = businessUnitDAO.getGBusinessUnit(request.getWorkOrderOperationStep().getBusinessUnit());
 //            if(businessUnitObj.getActivateOutboundMfg().equals("T")){
@@ -1843,6 +1875,28 @@ public class ShopFloorService {
             woStatusDAO.updateWorkOrderStatusRecord( record );
         }
         return response;
+    }
+
+    public void doMrbUploadCreate( UpdateWorkOrderOperationStepsRequestDTO request, List<String> serialNums ) throws Exception {
+        if (isNull(request)) {
+            return;
+        }
+//        if ("T".equals(ncTypeHist.getActivateOutboundWorkflow())) {
+            doMrbUpload(request, serialNums);
+//        }
+    }
+    
+    public void doMrbUpload(UpdateWorkOrderOperationStepsRequestDTO request, List<String> serialNums) throws Exception {
+        GBusinessUnit gBusinessUnit = businessUnitDAO.getGBusinessUnit(request.getBusinessUnit());
+
+        if (isNull(gBusinessUnit)) {
+            return;
+        }
+        String masterBusinessUnit = gBusinessUnit.getParentBu();
+        boolean outboundActivated = (gBusinessUnit.getActivateOutboundMfg().equals("T") && !StringHelper.isNullorEmpty(request.getWorkOrder()));
+        if (outboundActivated) {
+            shopFloorDAO.mrbUpload(request, masterBusinessUnit, serialNums);
+        }
     }
 
     private void saveSnTransHistRecordForWo(SnTransHist snTransHistRecord, WoOperationStepCompletionQtyUpdateRequestDTO request, String serialNumber) throws Exception{
@@ -2294,10 +2348,8 @@ public class ShopFloorService {
     }
     
     public SerialListResponseDTO getNotWitnessedSNForOperation(SFEWitnessTransRequestDTO req){
-        List<String> businessUnit = new ArrayList<String>();
         SerialListResponseDTO response = new SerialListResponseDTO();
-        businessUnit.add(req.getBusinessUnit());
-        List<GSerialAssign> workOrderAssignedList = gSerialAssignDAO.getGSerialAssignRecords(req.getWorkOrder(), businessUnit);
+        List<GSerialAssign> workOrderAssignedList = gSerialAssignDAO.getGSerialAssignRecords(req.getWorkOrder(), req.getBusinessUnit());
         List<String> snList = shopFloorDAO.getWitnessedSNForOperation(req.getWorkOrder(), req.getBusinessUnit(), req.getOperationCode(), req.getStepOrder(), req.getStepOrderSub());
         List<String> notWitnessedList = new ArrayList<String>();
         for(GSerialAssign item : workOrderAssignedList){

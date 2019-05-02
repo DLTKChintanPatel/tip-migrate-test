@@ -1,4 +1,4 @@
-// LINT_TAG 6F1186213FBD8C4F887D1BC017FBC01D61BED45446F2392AF727F41AB4D1209A
+// LINT_TAG 1816B82B71799B9EB444AB324483279450A7F2BFB49AE3115EA6A0E0D6757A82
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -43,7 +43,7 @@ public class TmPersonnelDAO {
     @Autowired
     private SessionFactory sessionFactory;
     
-    public List<PersonnelToSkillRelationObject> queryPersonnelToSkillRel(List<String> buList, QueryOptionsDTO qOptions, List<String> addCrit) {
+    public List<PersonnelToSkillRelationObject> queryPersonnelToSkillRel(String businessUnit, QueryOptionsDTO qOptions, List<String> addCrit) {
         StringBuilder sql = new StringBuilder( 1024 );
         
         List<SelectDTO> selects = qOptions.getSelects();
@@ -84,14 +84,15 @@ public class TmPersonnelDAO {
             sql.append("\n");
         }
         
+        sql.append(" AND TM_PERSONNEL_BUM.BUSINESS_UNIT = :businessUnit ");
         String qStr = sql.toString();
         logger.debug(qStr);
         
         Session session = sessionFactory.getCurrentSession();
         NativeQuery query = session.createNativeQuery(qStr);
         
-        if(qStr.contains("buList")) {
-            query.setParameterList("buList", buList);
+        if(qStr.contains("businessUnit")) {
+            query.setParameter("businessUnit", businessUnit);
         }
         
         Map<String, List> vars = qOptions.getLists();

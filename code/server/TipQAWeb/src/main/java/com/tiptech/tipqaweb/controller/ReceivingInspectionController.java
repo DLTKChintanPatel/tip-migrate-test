@@ -69,6 +69,14 @@ import com.tiptech.tipqaservices.dto.SuccessDTO;
 import com.tiptech.tipqaservices.service.ReceivingInspectionService;
 import com.tiptech.tipqaservices.service.RiToolUsageService;
 import com.tiptech.tipqadatamodel.aspect.Loggable;
+import com.tiptech.tipqadatamodel.dto.RiRecordAuditListResponseDTO;
+import com.tiptech.tipqadatamodel.dto.RiSkipLotTmplListRequestDTO;
+import com.tiptech.tipqadatamodel.dto.RiSkipLotTmplListResponseDTO;
+import com.tiptech.tipqadatamodel.dto.RiTransactHistListResponseDTO;
+import com.tiptech.tipqaservices.dto.RiRecordAuditListRequestDTO;
+import com.tiptech.tipqaservices.dto.RiSkipLotTmplUpdateRequestDTO;
+import com.tiptech.tipqaservices.dto.RiSkipLotTmplUpdateResponseDTO;
+import com.tiptech.tipqaservices.dto.RiTransactHistListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.AssociatedInventoryRequestDTO;
 import com.tiptech.tipqadatamodel.dto.AssociatedInventoryResponseDTO;
 import com.tiptech.tipqadatamodel.dto.UpdateAssociatedInventoriesRequestDTO;
@@ -96,6 +104,36 @@ public class ReceivingInspectionController {
             }
         } catch (Throwable e) {
             response = new RIListResponseDTO();
+            logger.error(e.getMessage(), e);
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "ri/getRiRecordAuditList", method = RequestMethod.PUT)
+    public RiRecordAuditListResponseDTO getRiRecordAuditList(@RequestBody RiRecordAuditListRequestDTO req) {
+        RiRecordAuditListResponseDTO response = null;
+        try {
+            if(true || (req != null && req.validate())) {
+                response = receivingInspectionService.getRiRecordAuditList(req);
+            }
+        } catch (Throwable e) {
+            response = new RiRecordAuditListResponseDTO();
+            logger.error(e.getMessage(), e);
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "ri/getRiTransactHistList", method = RequestMethod.PUT)
+    public RiTransactHistListResponseDTO getRiTransactHistList(@RequestBody RiTransactHistListRequestDTO req) {
+        RiTransactHistListResponseDTO response = null;
+        try {
+            if(true || (req != null && req.validate())) {
+                response = receivingInspectionService.getRiTransactHistList(req);
+            }
+        } catch (Throwable e) {
+            response = new RiTransactHistListResponseDTO();
             logger.error(e.getMessage(), e);
             response.setMessage(e.getMessage());
         }
@@ -869,6 +907,43 @@ public class ReceivingInspectionController {
         }
         return response;
     }
+    
+    @RequestMapping(value = "ri/getRiSkipLotTmplList", method = RequestMethod.PUT)
+    public RiSkipLotTmplListResponseDTO getRiSkipLotTmplList(@RequestBody RiSkipLotTmplListRequestDTO req) {
+        RiSkipLotTmplListResponseDTO response = null;
+        try {
+            if(req != null && req.validate()) {
+                response = receivingInspectionService.getRiSkipLotTmplList(req);
+            } else if(req == null) {
+                response = new RiSkipLotTmplListResponseDTO();
+                response.setMessage("REQUEST_PARAMS_MISSING");
+            }
+        } catch (Throwable e) {
+            response = new RiSkipLotTmplListResponseDTO();
+            logger.error(e.getMessage(), e);
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "ri/updateSaveRiSkipLotTmpl", method = RequestMethod.PUT)
+    public RiSkipLotTmplUpdateResponseDTO updateSaveRiSkipLotTmpl(@RequestBody RiSkipLotTmplUpdateRequestDTO req) {
+        RiSkipLotTmplUpdateResponseDTO response = null;
+        try {
+            if(req != null && req.validate()) {
+                response = receivingInspectionService.updateSaveRiSkipLotTmpl(req);
+            } else if(req == null) {
+                response = new RiSkipLotTmplUpdateResponseDTO();
+                response.setMessage("REQUEST_PARAMS_MISSING");
+            }
+        } catch (Throwable e) {
+            response = new RiSkipLotTmplUpdateResponseDTO();
+            logger.error(e.getMessage(), e);
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+    
     
     @RequestMapping(value = "ri/getAssociatedInventories", method = RequestMethod.PUT)
     public AssociatedInventoryResponseDTO getAssociatedInventories(@RequestBody AssociatedInventoryRequestDTO req) {

@@ -1,4 +1,4 @@
-// LINT_TAG D0F480A8F200E94D43E79EC6A51E554A911723F1CA66450462FFB295A04D75D8
+// LINT_TAG 4EAC0E6F2B2CE5FAD595B1DE23DC5C114426A042BE3D9A37A6D8DC89F775B6A5
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -47,7 +47,7 @@ public class GSamplePlanDAO extends BaseDAO{
     }
     
     @Transactional
-    public List<GSamplePlans> getSamplePlanList(String businessUnit, String planCode, String planName, Long planOrder ) {
+    public List<GSamplePlans> getSamplePlanList(String businessUnit, String planCode, String planName, Long planOrder, String appliesToRi, String appliesToIp) {
         Session session = sessionFactory.getCurrentSession();
         Criteria ca = session.createCriteria(GSamplePlans.class);
         ca.add(Restrictions.eq("businessUnit", businessUnit));
@@ -69,6 +69,12 @@ public class GSamplePlanDAO extends BaseDAO{
             else{
                 ca.add(Restrictions.eq("planName", planName));
             }
+        }
+        if(!isNullorEmpty(appliesToRi)){
+            ca.add(Restrictions.eq("samplForRiTrace", appliesToRi));
+        }
+        if(!isNullorEmpty(appliesToIp)){
+            ca.add(Restrictions.eq("samplForIpTrace", appliesToIp));
         }
         List<GSamplePlans> repsonse = ca.list();
         return repsonse;

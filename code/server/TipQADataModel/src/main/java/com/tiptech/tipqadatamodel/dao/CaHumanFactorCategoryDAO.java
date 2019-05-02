@@ -1,3 +1,4 @@
+// LINT_TAG 3D8F7C728BE9EF567D1227B0F99B39B7C7356464850194EBC76678F22113F377
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -14,7 +15,6 @@ import org.hibernate.Session;
 import org.hibernate.SessionFactory;
 import org.hibernate.Transaction;
 import org.hibernate.criterion.Restrictions;
-import org.hibernate.query.NativeQuery;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
@@ -54,10 +54,10 @@ public class CaHumanFactorCategoryDAO {
         Criteria cr = session.createCriteria(CaHumanFactorCategory.class);
         cr.add(Restrictions.in("businessUnit", businessUnitList));
         if (!isNullorEmpty(req.getHumanFactorCategory())) {
-            cr.add(Restrictions.eq("humanFactorCategory", req.getHumanFactorCategory()));
+            cr.add(Restrictions.like("humanFactorCategory", req.getHumanFactorCategory()));
         }
         if (!isNullorEmpty(req.getHumanFactorCategoryDesc())) {
-            cr.add(Restrictions.eq("humanFactorCategoryDesc", req.getHumanFactorCategoryDesc()));
+            cr.add(Restrictions.like("humanFactorCategoryDesc", req.getHumanFactorCategoryDesc()));
         }
         if ("I".equals(req.getRStatus())) {
             cr.add(Restrictions.eq("RStatus", "I"));
@@ -72,7 +72,7 @@ public class CaHumanFactorCategoryDAO {
         Transaction tx = null;
 
         Session session = sessionFactory.openSession();
-        Boolean isSuccess = false;
+        boolean isSuccess;
         try {
             tx = session.beginTransaction();
             tx.setTimeout(1000);

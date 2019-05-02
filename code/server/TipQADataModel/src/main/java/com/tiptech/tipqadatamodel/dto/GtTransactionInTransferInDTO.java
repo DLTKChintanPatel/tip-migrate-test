@@ -1,4 +1,4 @@
-// LINT_TAG CF324C5270E18C15496F7B9AFFDFF8EBA6ECAC715B17186D06C7C40612AE78C3
+// LINT_TAG 8BC6B22AD97F1E20C4FA1117025E1907DFF4FE9EC88BE684AAE9DF38C3CB79EB
 
 package com.tiptech.tipqadatamodel.dto;
 
@@ -21,6 +21,15 @@ public class GtTransactionInTransferInDTO {
     private Date calDueDate;
     private long inQty;
     private String commentInText;
+    private Date inDate;
+
+    public void setInDate(Date inDate) {
+        this.inDate = inDate;
+    }
+
+    public Date getInDate() {
+        return inDate;
+    }
 
     public GtTransactionInTransferInDTO() {
     }

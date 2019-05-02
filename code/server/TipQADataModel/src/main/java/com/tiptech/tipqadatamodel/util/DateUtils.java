@@ -1,4 +1,4 @@
-// LINT_TAG 48B7E6841711DCA7F12180D6AF3F16669ADFDA3BF67CB947866C71124A64AF55
+// LINT_TAG F72875350ABAA5E3FF8D37762744740BDBA4635E38C010F10D089932B4F8B97E
 package com.tiptech.tipqadatamodel.util;
 
 import com.tiptech.tipqadatamodel.dao.GWorkDaysDAO;
@@ -352,6 +352,22 @@ public class DateUtils {
         cal.add(Calendar.MONTH, months);
         Date result = cal.getTime();
         return result;        
+    }
+    
+    //Add or subtract months to a Date. Add (+)months, Subtract (-)months
+    public static Date addOrSubtractWeeks(Date date, int weeks) {
+        Calendar cal = Calendar.getInstance();
+        cal.setTime(date);
+        cal.add(Calendar.WEEK_OF_YEAR, weeks);
+        Date result = cal.getTime();
+        return result;        
+    }
+    
+    public static Date getLastDateOfMonth(Date date){
+        Calendar cal = Calendar.getInstance();
+        cal.setTime(date);
+        cal.set(Calendar.DAY_OF_MONTH, cal.getActualMaximum(Calendar.DAY_OF_MONTH));
+        return cal.getTime();
     }
     
         //Add or subtract business days to a Date. Add (+)days, Subtract (-)days

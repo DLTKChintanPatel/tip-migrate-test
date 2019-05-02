@@ -1,4 +1,4 @@
-// LINT_TAG B30A22F1E344B97EC7DE3EA5B1E22F405B42D0563FADE825031C2499352FED99
+// LINT_TAG C9BBEC29B7FC98659D86D87C393554B01260CE03B209AC570A142C2960D0BEE
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -48,6 +48,7 @@ import com.tiptech.tipqadatamodel.domain.ZNextId;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import com.tiptech.tipqadatamodel.dto.FindFormNCRequestDTO;
 import com.tiptech.tipqadatamodel.dto.FindFormTaskCodeListRequestDTO;
+import com.tiptech.tipqadatamodel.dto.LinkedNcDTO;
 import com.tiptech.tipqadatamodel.dto.NCDailyActivityLogRequestDTO;
 import com.tiptech.tipqadatamodel.dto.NcApprovalResultDTO;
 import com.tiptech.tipqadatamodel.dto.NcApprovalResultListDTO;
@@ -1677,6 +1678,7 @@ public class NonconformanceDAO extends BaseDAO {
         Criteria cr = session.createCriteria(NcAppr.class);
         cr.add(Restrictions.eq("businessUnit", businessUnits));
         cr.add(Restrictions.eq("ncsn", ncsn));
+        cr.addOrder(Order.desc("revision"));
         cr.addOrder(Order.asc("asmntOrder"));
         List<NcAppr> ncApprovals = (List<NcAppr>)cr.list();
         return ncApprovals;
@@ -3340,6 +3342,39 @@ public class NonconformanceDAO extends BaseDAO {
         }
 
         response = query.list();
+        return response;
+    }
+ 
+ public List<LinkedNcDTO> getLinkedNcRecords(String businessUnit, String moduleLinkFrom, Long moduleLinkSN) {
+        Session session = sessionFactory.openSession();
+        List<LinkedNcDTO> response = new ArrayList<>();
+        SQLQuery query = null;
+        StringBuilder sql = new StringBuilder(2048);
+        sql.append("SELECT \n"
+                + " NCSN, NCNUMBER, NC_STATUS, NC_QTY_NC, MOD_LINK_FROM, MOD_LINK_SN \n"
+                + " FROM NONCONFORM\n"
+                + " WHERE NONCONFORM.BUSINESS_UNIT = :businessUnit \n"
+                + " AND NONCONFORM.MOD_LINK_SN = :moduleLinkSN \n"
+                + " AND NONCONFORM.MOD_LINK_FROM = :moduleLinkFrom \n"
+                + " AND NONCONFORM.NC_STATUS <> 'VD' ");
+
+        query = session.createSQLQuery(sql.toString());
+        query.setParameter("moduleLinkSN", moduleLinkSN);
+        query.setParameter("moduleLinkFrom", moduleLinkFrom);
+        query.setParameter("businessUnit", businessUnit);
+
+        List<Object[]> queryResponse = query.list();
+        
+        for(Object[] queryObj : queryResponse) {
+            LinkedNcDTO record = new LinkedNcDTO();
+            record.setNcsn(((Number) queryObj[0]).longValue());
+            record.setNcnumber(((String) queryObj[1]));
+            record.setNcStatus(((String) queryObj[2]));
+            record.setNcQtyNc((queryObj[3] != null)?((BigDecimal)queryObj[3]).longValueExact() : 0);
+            record.setModLinkFrom(((String) queryObj[4]));
+            record.setModLinkSn((queryObj[5] != null)?((BigDecimal)queryObj[5]).longValueExact() : 0);
+            response.add(record);
+        }
         return response;
     }
 

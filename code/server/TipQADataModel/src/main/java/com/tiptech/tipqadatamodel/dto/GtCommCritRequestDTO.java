@@ -1,4 +1,4 @@
-// LINT_TAG 6A300A632335A9C28A869FC6FFB9B32B329799333922902A3A194313B0A76CFC
+// LINT_TAG DAF465771A31CEA2CF77EFB6C5CFC5EDB509E693F1347312BFF80F6D549C0D5
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -58,6 +58,8 @@ public class GtCommCritRequestDTO extends BaseRequestDTO{
      private String appliesToPmUses;
      private String appliesToPmIntervals;
      private boolean isNew;
+     private String instText;
+     private String isInstTextRevised;
 
     public long getCritSn() {
         return critSn;
@@ -402,8 +404,21 @@ public class GtCommCritRequestDTO extends BaseRequestDTO{
     public void setIsNew(boolean isNew) {
         this.isNew = isNew;
     }
-     
-     
 
-    
+    public String getInstText() {
+        return instText;
+    }
+
+    public void setInstText(String instText) {
+        this.instText = instText;
+    }
+
+    public String getIsInstTextRevised() {
+        return isInstTextRevised;
+    }
+
+    public void setIsInstTextRevised(String isInstTextRevised) {
+        this.isInstTextRevised = isInstTextRevised;
+    }
+
 }

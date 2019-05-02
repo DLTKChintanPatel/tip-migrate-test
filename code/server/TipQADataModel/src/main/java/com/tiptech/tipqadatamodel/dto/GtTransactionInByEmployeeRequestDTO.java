@@ -1,4 +1,4 @@
-// LINT_TAG 29501BCFF3C55D7023912A119A867898B13CCAACE7780BED82B8D2BF90603D7F
+// LINT_TAG 906489726F09E86F93224B55413B54DE0BB1FE3D858A049432D33AFD93EF3187
 
 package com.tiptech.tipqadatamodel.dto;
 
@@ -49,6 +49,17 @@ public class GtTransactionInByEmployeeRequestDTO {
     private long intervalCount;
     private String toolUseInText;
     private boolean toolUseInUpdated;
+    private long outMtsn;
+    private String commentInText;
+    private Date inDate;
+
+    public void setInDate(Date inDate) {
+        this.inDate = inDate;
+    }
+
+    public Date getInDate() {
+        return inDate;
+    }
 
     public GtTransactionInByEmployeeRequestDTO() {
     }
@@ -82,6 +93,7 @@ public class GtTransactionInByEmployeeRequestDTO {
         this.inLocation = (String) element[i++];
         this.outQty = element[i] == null ? null : ((Number) element[i]).longValue(); i++;
         this.issuedToLocation = (String) element[i++];
+        this.outMtsn = element[i] == null ? null : ((Number) element[i++]).longValue();
         
         this.locationCode = (String) element[i++];
         this.partDesc = (String) element[i++];
@@ -93,6 +105,22 @@ public class GtTransactionInByEmployeeRequestDTO {
         this.deptNum = (String) element[i++]; 
         this.intervalCount = element[i] == null ? null : ((Number) element[i]).longValue(); i++;
         this.businessUnit = (String) element[i++];
+    }
+
+    public void setOutMtsn(long outMtsn) {
+        this.outMtsn = outMtsn;
+    }
+
+    public long getOutMtsn() {
+        return outMtsn;
+    }
+
+    public void setCommentInText(String commentInText) {
+        this.commentInText = commentInText;
+    }
+
+    public String getCommentInText() {
+        return commentInText;
     }
 
     public String getToolNum() {

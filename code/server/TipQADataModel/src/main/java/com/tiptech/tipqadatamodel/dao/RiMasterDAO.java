@@ -1,4 +1,4 @@
-// LINT_TAG D185DC935F816AE19384F2232A6F248FC1414898D188524348617B99331013BD
+// LINT_TAG B369C247F1BC8922E43D34ED59A6BD087D27AE48309042F70F6221A599118801
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -533,7 +533,7 @@ public class RiMasterDAO extends BaseDAO {
                     "               AND G_AUTO_LEVEL.AUTO_LEVEL = RI_SAMP_LEVEL.CURR_LEVEL)\n" +
                     "           AS RI_SAMPLE_TYPE\n" +
                     "  FROM RI_SAMP_LEVEL\n" +
-                    " WHERE RI_MASTER_PK = :riMasterPk AND BUSINESS_UNIT = :businessUnit");
+                    " WHERE RI_MASTER_PK = :riMasterPk AND BUSINESS_UNIT = :businessUnit AND RI_SAMP_LEVEL.R_STATUS = 'A'");
         
 
         Session session = sessionFactory.getCurrentSession();
@@ -731,7 +731,31 @@ public class RiMasterDAO extends BaseDAO {
         try{
             transaction = session.beginTransaction();
             transaction.setTimeout(1000);
+            List<RiSampLevel> newRiSampLevelList = new ArrayList<>();
             for(RiSampLevel riSampLevel: riSampLevelList){
+                RiSampLevel existRiSampLevel = getRiSampLevelRecord(riSampLevel.getPlanCode(), riMasterPk, riSampLevel.getBusinessUnit());
+                if(!isNull(existRiSampLevel)) {
+                    if(riSampLevel.getRiMasterPk() == 0) {
+                        if("I".equals(existRiSampLevel.getrStatus())) {
+                            Long currLvlRev = existRiSampLevel.getCurrLvlRev();
+                            org.springframework.beans.BeanUtils.copyProperties(riSampLevel, existRiSampLevel);
+                            riSampLevel = existRiSampLevel;
+                            riSampLevel.setRiMasterPk(riMasterPk);
+                            riSampLevel.setCurrLvlRev(currLvlRev);
+                        } else {
+                            return false;
+                        }
+                    } else {
+                        Long currLvlRev = existRiSampLevel.getCurrLvlRev();
+                        org.springframework.beans.BeanUtils.copyProperties(riSampLevel, existRiSampLevel);
+                        riSampLevel = existRiSampLevel;
+                        riSampLevel.setRiMasterPk(riMasterPk);
+                        riSampLevel.setCurrLvlRev(currLvlRev);
+                    }
+                }
+                newRiSampLevelList.add(riSampLevel);
+            }
+            for(RiSampLevel riSampLevel: newRiSampLevelList){
                 RiSampLevelHist riSampleLevelHist =  new RiSampLevelHist();
                 if(riSampLevel.getRiMasterPk() == 0){
                     riSampLevel.setRiMasterPk(riMasterPk);

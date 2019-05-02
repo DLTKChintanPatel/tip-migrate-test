@@ -965,9 +965,10 @@ public class AccessControlDAO extends BaseDAO {
         Session session = sessionFactory.openSession();
         Transaction transaction = null;
         try {
-            transaction = session.beginTransaction();
+
             List<AcIdsBum> selectedLogins = request.getSelectedLoginids();
             for (AcIdsBum login : selectedLogins) {
+                transaction = session.beginTransaction();
                 AcIdsBum acIdsBum = getAcIdsBumByLoginIdAndBusinessUnit(login.getLoginid(), login.getBusinessUnit());
                 acIdsBum.setDeptNum(request.getDepartmentNumber());
                 acIdsBum.setSupervisor(request.getSupervisor());
@@ -987,9 +988,10 @@ public class AccessControlDAO extends BaseDAO {
                     saveOrUpdateAcIdsBumExtTable(session, acIdsBum);
                     saveAcIdsBumAuditExtTable(session, acIdsBumAudit);
                 }
+                transaction.commit();
+                transaction = null;
             }
 
-            transaction.commit();
             session.close();
             isSuccess = true;
         } catch (Exception e) {

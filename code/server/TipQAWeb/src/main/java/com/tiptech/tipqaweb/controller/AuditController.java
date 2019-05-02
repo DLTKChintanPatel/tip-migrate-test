@@ -1,4 +1,4 @@
-// LINT_TAG E6DCD2B67661BF2D278FFC8111A76DCD6C9C59168BB331966927771026811475
+// LINT_TAG 4F61C291A1445B83AC18D4708E1FB45334CD32EA9C672849D9B3518B6A5D4F1A
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -6,7 +6,6 @@
  */
 package com.tiptech.tipqaweb.controller;
 
-import com.tiptech.tipqadatamodel.domain.AmPwadmin;
 import com.tiptech.tipqadatamodel.domain.AmType;
 import com.tiptech.tipqadatamodel.dto.AmCommonCriteriaHistRequestDTO;
 import com.tiptech.tipqadatamodel.dto.AmSpecificCriteriaHistRequestDTO;
@@ -102,6 +101,8 @@ import com.tiptech.tipqaservices.service.ProcessCodeService;
 import com.tiptech.tipqaservices.service.RecordLockingService;
 import com.tiptech.tipqaservices.service.UserService;
 import com.tiptech.tipqadatamodel.aspect.Loggable;
+import com.tiptech.tipqaservices.dto.AmApprovalRequestDTO;
+import com.tiptech.tipqaservices.dto.AmApprovalResponseDTO;
 import com.tiptech.tipqaservices.dto.AmEscalationListRequestDTO;
 import com.tiptech.tipqaservices.dto.AmEscalationListResponseDTO;
 import com.tiptech.tipqaservices.dto.AmEscalationRequestDTO;
@@ -109,6 +110,7 @@ import com.tiptech.tipqaservices.dto.AmPassFailCodeSaveRequestDTO;
 import com.tiptech.tipqaservices.dto.AmPassFailCodeSaveResponseDTO;
 import com.tiptech.tipqaservices.dto.AmPassFailCodesRequestDTO;
 import com.tiptech.tipqaservices.dto.AmPassFailCodesResponseDTO;
+import com.tiptech.tipqaservices.dto.AmPwadminDTO;
 import com.tiptech.tipqaservices.dto.SuccessDTO;
 import java.util.List;
 import javax.servlet.ServletContext;
@@ -1106,13 +1108,14 @@ public class AuditController {
     }
 //    @Loggable
     @RequestMapping(value = "/audit/getAmPwadmin", method = RequestMethod.PUT)
-    public @ResponseBody AmPwadmin getAmPwadmin() {
-        AmPwadmin response = null;
+    public @ResponseBody AmPwadminDTO getAmPwadmin() {
+        AmPwadminDTO response = null;
         try {
             response = auditService.getAmPwadmin();
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
-            response = new AmPwadmin();
+            response = new AmPwadminDTO();
+            response.setMessage(e.getMessage());
         }   
         return response;
     }
@@ -1449,6 +1452,23 @@ public class AuditController {
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
             response = new SuccessDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+            return response;
+        }   
+        return response;
+    }
+    
+    @RequestMapping(value = "audit/setApproval", method = RequestMethod.PUT)
+    public @ResponseBody AmApprovalResponseDTO setAuditApproval(@RequestBody AmApprovalRequestDTO request) {
+        AmApprovalResponseDTO response = null;
+        try {
+            if (request != null && request.validate()) {
+                response = auditService.setAuditApproval(request);
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new AmApprovalResponseDTO();
             response.setMessage(e.getMessage());
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
             return response;

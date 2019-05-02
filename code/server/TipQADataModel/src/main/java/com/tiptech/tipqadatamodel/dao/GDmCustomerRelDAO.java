@@ -1,4 +1,4 @@
-// LINT_TAG B4CC83E010A1E033D86C78EEF66ECB867AB8D72666EDD1E03AD3A4ED2B5C2869
+// LINT_TAG 481F7FB07DD25AC9FCA717080A28541CDBFD725F2369A5B51F840E57C4E9193F
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -32,11 +32,16 @@ public class GDmCustomerRelDAO {
      @Autowired
     private SessionFactory sessionFactory;
 
-    public GDmCustomerRel getGDmCustomerRel(long dmDocumentPk, long siteId, String businessUnit) {
+    public GDmCustomerRel getGDmCustomerRel(long dmDocumentPk, long siteId, long gCustomerPk, String businessUnit) {
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(GDmCustomerRel.class);
         cr.add(Restrictions.eq("dmDocumentPk", dmDocumentPk));
-        cr.add(Restrictions.eq("siteId", siteId));
+        if(siteId > 0){
+            cr.add(Restrictions.eq("siteId", siteId));
+        }
+        if(gCustomerPk > 0){
+            cr.add(Restrictions.eq("gCustomerPk", gCustomerPk));
+        }
        // cr.add(Restrictions.eq("businessUnit", businessUnit));
         GDmCustomerRel gDmCustomerRel = (GDmCustomerRel) cr.uniqueResult();
 
@@ -65,14 +70,18 @@ public class GDmCustomerRelDAO {
         return isSuccess;
     }
 
-    public Boolean saveGDmCustomerRel(GDmCustomerRel gDmCustomerRel) throws Exception {
+    public Boolean saveGDmCustomerRel(GDmCustomerRel gDmCustomerRel, boolean isNew) throws Exception {
         Transaction tx = null;
         Session session = sessionFactory.openSession();
         Boolean isSuccess = false;
         try {
             tx = session.beginTransaction();
             tx.setTimeout(1000);
-            session.saveOrUpdate(gDmCustomerRel);
+            if(isNew){
+                session.save(gDmCustomerRel);
+            } else {
+                session.update(gDmCustomerRel);
+            }
             tx.commit();
             session.close();
             isSuccess = true;
@@ -113,9 +122,10 @@ public class GDmCustomerRelDAO {
 
         StringBuilder sb = new StringBuilder(2000);
         sb.append("DELETE FROM G_DM_CUSTOMER_REL \n"
-                + "WHERE SITE_ID = :SITE_ID AND BUSINESS_UNIT = :BUSINESS_UNIT  AND DM_DOCUMENT_PK = :DM_DOCUMENT_PK ");
+                + "WHERE SITE_ID = :SITE_ID AND BUSINESS_UNIT = :BUSINESS_UNIT  AND DM_DOCUMENT_PK = :DM_DOCUMENT_PK AND G_CUSTOMER_PK = :gCutomerPk");
         SQLQuery query = session.createSQLQuery(sb.toString());
         query.setParameter("SITE_ID", req.getSiteId());
+        query.setParameter("gCutomerPk", req.getgCustomerPk());
         query.setParameter("BUSINESS_UNIT", req.getBusinessUnit());
         query.setParameter("DM_DOCUMENT_PK", req.getDmDocumentPk());
         query.executeUpdate();

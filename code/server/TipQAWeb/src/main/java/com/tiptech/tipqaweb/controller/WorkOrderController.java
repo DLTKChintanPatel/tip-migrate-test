@@ -1,4 +1,4 @@
-// LINT_TAG 25CCB54A8DEDC2EACF80229FC165C60EE1BEC81C60B9FDD0FF9BAD9EE2652BBE
+// LINT_TAG 4EEB96CCC41104D006E41DAFB5FA717523A61A88BD823DBE4393FFFF44F6593A
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -40,8 +40,16 @@ import com.tiptech.tipqaservices.dto.WorkOrderSerialsResponseDTO;
 import com.tiptech.tipqaservices.service.ItemMasterService;
 import com.tiptech.tipqaservices.service.WorkOrderService;
 import com.tiptech.tipqadatamodel.aspect.Loggable;
+import com.tiptech.tipqadatamodel.domain.GWorkOrders;
 import com.tiptech.tipqaservices.dto.ActiveWorkOrderRequestDTO;
 import com.tiptech.tipqaservices.dto.ActiveWorkOrderResponseDTO;
+import com.tiptech.tipqaservices.dto.WorkOrderUpdateNotificationDTO;
+import com.tiptech.tipqaservices.service.UserInfo;
+import com.tiptech.tipqaweb.service.PushNotificationService;
+import com.tiptech.tipqadatamodel.dto.WorkOrderCompleteRequest;
+import com.tiptech.tipqadatamodel.dto.WorkOrderCompleteResponse;
+import java.util.ArrayList;
+import java.util.List;
 import javax.servlet.http.HttpServletRequest;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -54,6 +62,7 @@ import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestMethod;
+import org.springframework.web.bind.annotation.ResponseBody;
 import org.springframework.web.bind.annotation.RestController;
 
 @RestController(value = "WorkOrderControllerSN")
@@ -66,6 +75,12 @@ public class WorkOrderController {
 
     @Autowired
     ItemMasterService itemMasterService;
+
+    @Autowired
+    private UserInfo userInfo;
+    
+    @Autowired
+    private PushNotificationService pushNotificationService;
 
     @RequestMapping(value = "/workorder/getserials", method = RequestMethod.PUT)
     public WorkOrderSerialsResponseDTO getWorkOrderSerials(@RequestBody WorkOrderRequestDTO woSerialsReqDTO, HttpServletRequest request) {
@@ -211,6 +226,17 @@ public class WorkOrderController {
         try {
             if ( request != null && request.validate() ) {
                 response = workOrderService.saveOrUpdateWorkOrderData(request);
+
+                if(response.getWoOperationStepsList().size()>0){
+                    GWorkOrders r = response.getWorkOrder();
+                    final String businessUnit = r.getBusinessUnit();
+                    WorkOrderUpdateNotificationDTO payload
+                            = new WorkOrderUpdateNotificationDTO();
+                    payload.setWorkOrderInfo(r);
+                    payload.setAuthorInfo(userInfo);
+                    pushNotificationService.publish(businessUnit, payload);
+                }
+                
             } else {
                 response = new SaveWorkOrderResponseDTO();
                 response.setMessage("REQUEST_PARAMS_INVALID");
@@ -383,6 +409,29 @@ public class WorkOrderController {
 
         }
         return response;
+    }
+    
+    @RequestMapping(value = "/wo/integration/WOComplete", method = RequestMethod.PUT)
+    public @ResponseBody WorkOrderCompleteResponse workOrder(@RequestBody WorkOrderCompleteRequest req) {
+        WorkOrderCompleteResponse resp = new WorkOrderCompleteResponse(); 
+        try {
+            resp = workOrderService.calculateWorkOrderComplete(req);
+        } catch (Exception e) {
+            logger.error("Exception occured during WO Complete verification", e);
+            
+            StringBuilder sb = new StringBuilder(128);
+            sb.append("Error with Work Order Complete check.  Please check the server logs. Error message: ");
+            sb.append(e.getMessage() == null ? "Null Pointer Error" : e.getMessage());
+            sb.append(".  businessUnit=");
+            sb.append(req.getBusinessUnit());
+            sb.append(", orderNum=");
+            sb.append(req.getOrderNum());
+            List<String> resultList = new ArrayList();
+            resultList.add(sb.toString());
+            resp.setResults(resultList);
+            resp.setCanClose("N");
+        }
+        return resp;
     }
     
     @RequestMapping(value = "wo/getActiveWorkOrder", method = RequestMethod.PUT)

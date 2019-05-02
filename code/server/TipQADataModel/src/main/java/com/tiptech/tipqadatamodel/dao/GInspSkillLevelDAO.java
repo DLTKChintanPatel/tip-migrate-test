@@ -135,23 +135,23 @@ public class GInspSkillLevelDAO {
             sb.append( " INNER JOIN TM_SKILL_TO_PREREQ_SKILL PS \n" +
                     "  ON  PS.SKILL_LEVEL = SL.SKILL_LEVEL \n" +
                     "  AND SL.BUSINESS_UNIT = PS.BUSINESS_UNIT \n" +
-                    "  AND PS.PREREQ_SKILL = :preSkillLevel \n" );
+                    "  AND PS.PREREQ_SKILL like :preSkillLevel \n" );
         }
         sb.append(" WHERE 1=1 ");
         if(!isNullorEmpty(skillLevel)){
             if(skillLevel.contains("%") || skillLevel.contains("_")){
-                sb.append(" AND (SL.SKILL_LEVEL = :skillLevel) \n" );
+                sb.append(" AND (SL.SKILL_LEVEL like :skillLevel) \n" );
             }
             else{
-                sb.append(" AND (SL.SKILL_LEVEL like :skillLevel) \n" );
+                sb.append(" AND (SL.SKILL_LEVEL = :skillLevel) \n" );
             }
         }
         if(!isNullorEmpty(skillDesc)){
             if(skillDesc.contains("%") || skillDesc.contains("_")){
-                sb.append(" AND (SL.SKILL_DESC = :skillDesc) \n" );
+                sb.append(" AND (SL.SKILL_DESC like :skillDesc) \n" );
             }
             else{
-                sb.append(" AND (SL.SKILL_DESC like :skillDesc) \n" );
+                sb.append(" AND (SL.SKILL_DESC = :skillDesc) \n" );
             }
         }
         if(!isNullorEmpty(appliesToAm)){

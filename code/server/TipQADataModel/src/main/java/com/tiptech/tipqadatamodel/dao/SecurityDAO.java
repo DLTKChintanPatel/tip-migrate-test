@@ -1,4 +1,4 @@
-// LINT_TAG 22F38CAE7587EA5E8F8DFC2D14FD49D574B81D4542B65430DA2AA0AD72F47C3
+// LINT_TAG ACCE3E3B43D5A189487547DC412B98CB8152408225B0D001B470BB73C1C5DA5A
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.AcGtAccess;
@@ -44,8 +44,10 @@ import java.util.stream.Collectors;
 import javax.persistence.NoResultException;
 import javax.persistence.criteria.CriteriaBuilder;
 import javax.persistence.criteria.CriteriaQuery;
+import javax.persistence.criteria.Join;
 import javax.persistence.criteria.Predicate;
 import javax.persistence.criteria.Root;
+import javax.persistence.criteria.JoinType;
 import org.hibernate.Criteria;
 import org.hibernate.SQLQuery;
 import org.hibernate.Session;
@@ -173,10 +175,11 @@ public class SecurityDAO extends BaseDAO {
         sb.append("asg.ALLOW_DENY_SPR_TYPE,asg.ALLOW_ENTERPRISE_ID_CHANGE,asg.ALLOW_TO_REPRINT_SERIALNUM,asg.ENABLE_PART_CONTROL,");
         sb.append("asg.ALLOW_PART_HOLD_RELEASE,asg.ALLOW_COMB_ACCESS_TO_TOOLTYPES,asg.R_STATUS,asg.ALLOW_WO_CLOSE_VERIFICATION,");
         sb.append("asg.ALLOW_AM_USE_CRITERIA_STATUS,asg.ALLOW_GT_USE_CRITERIA_STATUS,asg.ALLOW_IP_USE_CRITERIA_STATUS,asg.ALLOW_RI_USE_CRITERIA_STATUS,");
-        sb.append("asg.ALLOW_VIEW_ARCHIVE,asg.ALLOW_QUERY_LBU_CODE_MAINT,asg.ALLOW_MODIFY_ALT_OPERATION,asg.LIMIT_USER_TO_CURR_OP ");
+        sb.append("asg.ALLOW_VIEW_ARCHIVE,asg.ALLOW_QUERY_LBU_CODE_MAINT,asg.ALLOW_MODIFY_ALT_OPERATION,asg.LIMIT_USER_TO_CURR_OP,asge.PERFORM_SKILL_OVERRIDE ");
         sb.append(" from AC_ID_SECGRP_REL aisr ");
         sb.append(" join AC_SECURITY_GROUP asg on aisr.BUSINESS_UNIT = asg.BUSINESS_UNIT");
         sb.append("   and (aisr.SECURITY_GROUP = asg.SECURITY_GROUP) ");
+        sb.append(" left join AC_SECURITY_GROUP_EXT asge ON asge.ac_security_group_pk = asg.ac_security_group_pk");
         sb.append(" where (aisr.loginid = :LOGINID) ");
         sb.append("   and (aisr.business_unit = :BUSINESS_UNIT) ");
         sb.append("   and (asg.R_STATUS = 'A')");
@@ -187,33 +190,47 @@ public class SecurityDAO extends BaseDAO {
         query.setParameter("LOGINID", loginId);
         query.setParameter("BUSINESS_UNIT", businessUnit);
         List securityGroups = query.list();
+
+//        CriteriaBuilder builder = session.getCriteriaBuilder();
+//        CriteriaQuery<AcSecurityGroup> criteria = builder.createQuery(AcSecurityGroup.class);
+//
+//        Root<AcSecurityGroup> root = criteria.from(AcSecurityGroup.class);
+//
+//        Join<AcSecurityGroup, AcIdSecgrpRel> tjoin = root.join("tjoin", JoinType.INNER);
+//        tjoin.on(
+//            builder.and(
+//                builder.equal(tjoin.get("SECURITY_GROUP"), root.get("SECURITY_GROUP")),
+//                builder.equal(tjoin.get("BUSINESS_UNIT"), root.get("BUSINESS_UNIT"))
+//            )
+//        );
+//
+//        final List<Predicate> predicates = new ArrayList<>();
+//
+//        predicates.add(builder.equal(root.get("businessUnit"), businessUnit));
+//        predicates.add(builder.equal(root.get("RStatus"), "A"));
+//        predicates.add(builder.equal(tjoin.get("loginid"), loginId));
+//
+//        criteria.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
+//        
+//        List<AcSecurityGroup> securityGroups = session.createQuery(criteria).getResultList();
+
         return securityGroups;
     }
 
     public List<AcSecurityGroup> getSecurityGroups(String businessUnit) {
-        StringBuilder sb = new StringBuilder(2000);
-        sb.append(" select asg.AC_SECURITY_GROUP_PK,asg.SECURITY_GROUP,asg.BUSINESS_UNIT,asg.SECURITY_DESC,asg.ITAR_ALLOW_FIND_PART_FORM,");
-        sb.append("asg.ITAR_ALLOW_FIND_PROCESS_FORM,asg.ALLOW_DASHBOARD_CONFIG,asg.ALLOW_PROPRIETARY_ATTACHMENTS,asg.ALLOW_DENY_CA_TYPE,");
-        sb.append("asg.ALLOW_DENY_CH_TYPE,asg.ALLOW_DENY_DM_TYPE,asg.ALLOW_DENY_NC_TYPE,asg.ALLOW_DENY_AM_TYPE,");
-        sb.append("asg.ALLOW_DENY_SPR_TYPE,asg.ALLOW_ENTERPRISE_ID_CHANGE,asg.ALLOW_TO_REPRINT_SERIALNUM,asg.ENABLE_PART_CONTROL,");
-        sb.append("asg.ALLOW_PART_HOLD_RELEASE,asg.ALLOW_COMB_ACCESS_TO_TOOLTYPES,asg.R_STATUS,asg.ALLOW_WO_CLOSE_VERIFICATION,");
-        sb.append("asg.ALLOW_AM_USE_CRITERIA_STATUS,asg.ALLOW_GT_USE_CRITERIA_STATUS,asg.ALLOW_IP_USE_CRITERIA_STATUS,asg.ALLOW_RI_USE_CRITERIA_STATUS,");
-        sb.append("asg.ALLOW_VIEW_ARCHIVE,asg.ALLOW_QUERY_LBU_CODE_MAINT,asg.ALLOW_MODIFY_ALT_OPERATION,asg.LIMIT_USER_TO_CURR_OP ");
-        sb.append(" from AC_SECURITY_GROUP asg ");
-        sb.append(" where (asg.BUSINESS_UNIT = :BUSINESS_UNIT) AND (asg.R_STATUS = 'A' )");
-
         Session session = sessionFactory.getCurrentSession();
-        SQLQuery query = session.createSQLQuery(sb.toString());
-        query.addEntity(AcSecurityGroup.class);
-        query.setParameter("BUSINESS_UNIT", businessUnit);
-        List<AcSecurityGroup> securityGroups = (List<AcSecurityGroup>) query.list();
-//        String secGroupDesc = null;
-//        for(AcSecurityGroup securityGroup: securityGroups){
-//            secGroupDesc = securityGroup.getSecurityDesc();
-//            if(secGroupDesc != null) {
-//                securityGroup.setSecurityDesc(StringHelper.removeSymbolsAndReplaceSpaceWithUnderScore(secGroupDesc));
-//            }
-//        }
+        CriteriaBuilder builder = session.getCriteriaBuilder();
+        CriteriaQuery<AcSecurityGroup> criteria = builder.createQuery(AcSecurityGroup.class);
+        Root<AcSecurityGroup> root = criteria.from(AcSecurityGroup.class);
+
+        final List<Predicate> predicates = new ArrayList<>(2);
+
+        predicates.add(builder.equal(root.get("businessUnit"), businessUnit));
+        predicates.add(builder.equal(root.get("RStatus"), "A"));
+        criteria.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
+        
+        List<AcSecurityGroup> securityGroups = session.createQuery(criteria).getResultList();
+        
         return securityGroups;
     }
 

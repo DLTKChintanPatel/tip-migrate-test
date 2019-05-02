@@ -1,4 +1,4 @@
-// LINT_TAG DB25FEB8D55D12A7A91FBCCA993FE687590994A15B6A95C1FF09DE0EFA8E2FD8
+// LINT_TAG DBC4DFEF83BECCA5DD3AC13B3CB26C73D41DE7817EA9CB96B6C6413E63DB1146
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -115,6 +115,7 @@ import com.tiptech.tipqaservices.dto.SiStdLinesResponseDTO;
 import java.lang.reflect.InvocationTargetException;
 import java.util.Iterator;
 import java.util.Objects;
+import static java.util.Objects.isNull;
 import org.apache.logging.log4j.Level;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -586,7 +587,7 @@ public class SourceInspectionService {
             sourceInspectionCriteriaDTO.setAttachmentGrp(riResult.getInstAttachmentGrp());
 
             // get Memo Text
-            if (!Objects.isNull(sourceInspectionCriteriaDTO.getResultMtsn()) && sourceInspectionCriteriaDTO.getResultMtsn() != 0) {
+            if (!isNull(sourceInspectionCriteriaDTO.getResultMtsn()) && sourceInspectionCriteriaDTO.getResultMtsn() != 0) {
                 MemoRequestDTO memoRequestDTO = new MemoRequestDTO();
                 memoRequestDTO.setModuleType("RI");
                 memoRequestDTO.setrStatus("A");
@@ -811,7 +812,7 @@ public class SourceInspectionService {
         SrPnCert srPnCert = srPnCertDAO.getRecordByPN(request.getBusinessUnit(), request.getPartNumber(), request.getSupplier(), request.getSiteCode());
         GVendorSurvey supplierRecord = gVendorSurveyDAO.getSupplierRecord(request.getBusinessUnit(), request.getSupplier(), request.getSiteCode());
 
-        if ("F".equals(siConfig.getIgnoreCritCert()) && !Objects.isNull(srPnCert)) {
+        if ("F".equals(siConfig.getIgnoreCritCert()) && !isNull(srPnCert)) {
             this.checkSuppPNCert(siConfig, srPnCert, supplierRecord, request);
         }
 
@@ -1284,12 +1285,12 @@ public class SourceInspectionService {
             siInitiateResponseDTO.setPartDesc(gItemMaster.getPartDesc());
 
             //Added missing assignment; for FactoryCode, fallback is ItemMaster
-            if (Objects.isNull(siInitiateResponseDTO.getFactoryCode()) && Objects.nonNull(gItemMaster.getFactoryCode())) {
+            if (isNull(siInitiateResponseDTO.getFactoryCode()) && Objects.nonNull(gItemMaster.getFactoryCode())) {
                 siInitiateResponseDTO.setFactoryCode(gItemMaster.getFactoryCode());
             }
         }
 
-        if ("P".equals(riSetup.getInvokeTraceControl()) && "T".equals(gItemMaster.getTraceBySerialNumber()) && siInitiateRequestDTO.getSerials().length <= 0) {
+        if ("P".equals(riSetup.getInvokeTraceControl()) && (!isNull(gItemMaster) && "T".equals(gItemMaster.getTraceBySerialNumber())) && siInitiateRequestDTO.getSerials().length <= 0) {
             logger.error("The Traceability method for the associated Part Number requires serial numbers to be used. If you continue without selecting one or more serial numbers, you will not be allowed to create a source inspection");
             siInitiateResponseDTO.setMessage("The Traceability method for the associated Part Number requires serial numbers to be used. If you continue without selecting one or more serial numbers, you will not be allowed to create an source inspection");
             siInitiateResponseDTO.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
@@ -1336,7 +1337,7 @@ public class SourceInspectionService {
             siInitiateResponseDTO.setDateInsp(dateUtils.getCurrentDBDate());
 
             List<RiCriteria> ipCriteriaList = criteriaDAO.getSpecificCritForSourceInspection(businessUnits, siInitiateRequestDTO.getSupplier(), siInitiateRequestDTO.getSiteCode(),
-                    siInitiateRequestDTO.getPartNumber(), siInitiateRequestDTO.getPoLine(),
+                    siInitiateRequestDTO.getPartNumber(), !isNull(siInitiateRequestDTO.getPoLine()) ? siInitiateRequestDTO.getPoLine() : 0,
                     siInitiateRequestDTO.getPoNumber(), siInitiateRequestDTO.getPartRevision(),
                     riSetup.getIgnorePartRev(), siInitiateRequestDTO.getIsCriteriaCert());
 
@@ -1346,8 +1347,13 @@ public class SourceInspectionService {
             List<RiCommCrit> criteriaFroClause = new ArrayList();
             List<RiCommCrit> criteriaFroCommodity = new ArrayList();
 
-            List<RiCommCrit> siComnPgrpCrit = criteriaDAO.getCriteriaByPGForReceivingInspection(siItem.getPartGroup(), businessUnits, siInitiateRequestDTO.getIsCriteriaCert());
-            List<RiPoLineItemClause> clauseCodes = riPoLineItemClauseDAO.getClauseCodes(siInitiateRequestDTO.getBusinessUnit(), siInitiateRequestDTO.getPoNumber(), siInitiateRequestDTO.getPoLine(), siInitiateRequestDTO.getReleaseNum());
+            List<RiCommCrit> siComnPgrpCrit;
+            if(!isNull(siItem)) {
+                siComnPgrpCrit = criteriaDAO.getCriteriaByPGForReceivingInspection(siItem.getPartGroup(), businessUnits, siInitiateRequestDTO.getIsCriteriaCert());
+            } else {
+                siComnPgrpCrit = new ArrayList<>();
+            }
+            List<RiPoLineItemClause> clauseCodes = riPoLineItemClauseDAO.getClauseCodes(siInitiateRequestDTO.getBusinessUnit(), siInitiateRequestDTO.getPoNumber(), !isNull(siInitiateRequestDTO.getPoLine()) ? siInitiateRequestDTO.getPoLine() : 0, siInitiateRequestDTO.getReleaseNum());
             List clauseCodesList = new ArrayList();
             for (int i = 0; i < clauseCodes.size(); i++) {
                 clauseCodesList.add(clauseCodes.get(i).getClauseCode());
@@ -1362,8 +1368,13 @@ public class SourceInspectionService {
                 riReceiverClauseDAO.saveClauseCode(riReClause);
             }
             List<RiCommCrit> siComnClauseCrit = criteriaDAO.getCriteriaByClause(clauseCodesList, businessUnits, siInitiateRequestDTO.getIsCriteriaCert());
-            List<RiCommCrit> siComnCommCrit = criteriaDAO.getCriteriaByComm(siItem.getCommRefNum(), businessUnits, siInitiateRequestDTO.getIsCriteriaCert());
-
+            List<RiCommCrit> siComnCommCrit;
+            if(!isNull(siItem)) {
+                siComnCommCrit = criteriaDAO.getCriteriaByComm(siItem.getCommRefNum(), businessUnits, siInitiateRequestDTO.getIsCriteriaCert());
+            } else {
+                siComnCommCrit = new ArrayList<>();
+            }
+            
             criteriaFroPgrp.addAll(siComnPgrpCrit);
             String criteriaType = "P";
             siCriteriaDTOList.addAll(loadCommonCriteria(criteriaFroPgrp, siInitiateRequestDTO.getLotQty(), criteriaType, riSetup, siInitiateRequestDTO.getBusinessUnit()));
@@ -1489,10 +1500,10 @@ public class SourceInspectionService {
             }
 
             Date currentDBDate = dateUtils.getCurrentDBDate();
-            if (("S".equals(siCriteria.getPeriodType()) && (!Objects.isNull(siCriteria.getDateNextLoad()) && siCriteria.getDateNextLoad().after(currentDBDate)))) {
+            if (("S".equals(siCriteria.getPeriodType()) && (!isNull(siCriteria.getDateNextLoad()) && siCriteria.getDateNextLoad().after(currentDBDate)))) {
                 loadThisCrit = false;
             }
-            if (("E".equals(siCriteria.getPeriodType()) && (Objects.isNull(siCriteria.getDateExpires()) || (!Objects.isNull(siCriteria.getDateExpires()) && siCriteria.getDateExpires().before(currentDBDate))))) {
+            if (("E".equals(siCriteria.getPeriodType()) && (isNull(siCriteria.getDateExpires()) || (!isNull(siCriteria.getDateExpires()) && siCriteria.getDateExpires().before(currentDBDate))))) {
                 loadThisCrit = false;
             }
             if (("E".equals(siCriteria.getPeriodType()) && (qtyCompare == 1) && ("P".equals(siCriteria.getQuantityType())) && (totalQtyCompare == 1))) {
@@ -1634,10 +1645,10 @@ public class SourceInspectionService {
     }
 
     private Long deriveCritGroupOrder(String criteriaType, RiSetup riSetup) {
-        if (Objects.isNull(criteriaType)) {
+        if (isNull(criteriaType)) {
             throw new IllegalArgumentException(DebugUtility.objToString(criteriaType, String.class));
         }
-        if (Objects.isNull(riSetup)) {
+        if (isNull(riSetup)) {
             throw new IllegalArgumentException(DebugUtility.objToString(riSetup, RiSetup.class));
         }
         Long result = null;
@@ -1685,7 +1696,7 @@ public class SourceInspectionService {
 
     public SaveSourceInspectionRowResponseDTO saveInspectionRow(SaveSourceInspectionRowRequestDTO saveInspectionRowRequestDTO) throws IllegalAccessException, InvocationTargetException, Exception {
         SaveSourceInspectionRowResponseDTO response = new SaveSourceInspectionRowResponseDTO();
-        if (Objects.isNull(saveInspectionRowRequestDTO)) {
+        if (isNull(saveInspectionRowRequestDTO)) {
             throw new IllegalArgumentException(DebugUtility.objToString(saveInspectionRowRequestDTO, SaveSourceInspectionRowRequestDTO.class));
         }
 
@@ -1791,12 +1802,12 @@ public class SourceInspectionService {
                 businessUnits.add(saveInspectionRowRequestDTO.getBusinessUnit());
                 businessUnits.add(saveInspectionRowRequestDTO.getMasterBusinessUnit());
                 GContract contract = contractDAO.getContractByProject(siRecord.getWdsProject(), businessUnits);
-                if (!Objects.isNull(contract)) {
+                if (!isNull(contract)) {
                     req.setContract(contract.getContract());
                 }
 
                 AcIdsBum acIdsBum = businessUnitDAO.getAcIdsBum(saveInspectionRowRequestDTO.getLoginId(), saveInspectionRowRequestDTO.getBusinessUnit());
-                if (!Objects.isNull(acIdsBum)) {
+                if (!isNull(acIdsBum)) {
                     req.setDeptNumber(acIdsBum.getDeptNum());
                 }
 
@@ -1971,10 +1982,10 @@ public class SourceInspectionService {
 
     // TODO: rjh - this should be refactored to reuse the other 'saveGhostTrans'. 
     public void saveGHostTrans(SaveSourceInspectionRowRequestDTO saveInspectionRowRequestDTO, RiRecord siRecord) throws IllegalAccessException, InvocationTargetException, Exception {
-        if (Objects.isNull(saveInspectionRowRequestDTO)) {
+        if (isNull(saveInspectionRowRequestDTO)) {
             throw new IllegalArgumentException(DebugUtility.objToString(saveInspectionRowRequestDTO, SaveSourceInspectionRowRequestDTO.class));
         }
-        if (Objects.isNull(siRecord)) {
+        if (isNull(siRecord)) {
             throw new IllegalArgumentException(DebugUtility.objToString(siRecord, RiRecord.class));
         }
 

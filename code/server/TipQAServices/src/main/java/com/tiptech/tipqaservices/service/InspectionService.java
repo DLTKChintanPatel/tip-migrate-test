@@ -1,4 +1,4 @@
-// LINT_TAG 3886F141436E9A31D89D82AEA7D7B2E9FA959CF7F7E5E237DE8F548AAD34F55B
+// LINT_TAG FBE6549628C752B7B4ABEB51BE3EA7266A17480366C5A37F393B990F7976A2E
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -128,6 +128,7 @@ import com.tiptech.tipqadatamodel.dto.GetIpCriteriaHistAuditTrailResponseDTO;
 import com.tiptech.tipqadatamodel.dto.IpGetDefaultCritResponseDTO;
 import com.tiptech.tipqadatamodel.dto.IpRecordToProcDTO;
 import com.tiptech.tipqadatamodel.dto.IpUpdateDefaultCritRequestDTO;
+import com.tiptech.tipqadatamodel.dto.LinkedNcDTO;
 import com.tiptech.tipqadatamodel.dto.WorkOrderOperationStepDTO;
 import static com.tiptech.tipqadatamodel.util.PropertyHelper.copyProperties;
 import com.tiptech.tipqaservices.dto.CriteriaDetailDropDownInfoResponseDTO;
@@ -148,6 +149,8 @@ import com.tiptech.tipqaservices.dto.IpFaiDetaillistResponseDTO;
 import com.tiptech.tipqaservices.dto.IpNcHistoryResponseDTO;
 import com.tiptech.tipqaservices.dto.IpPwAdminResponseDTO;
 import com.tiptech.tipqaservices.dto.IPFaiRecordRequestDTO;
+import com.tiptech.tipqaservices.dto.IPInspectionTraceHistListResponseDTO;
+import com.tiptech.tipqaservices.dto.IPInspectionTraceHistRequestDTO;
 import com.tiptech.tipqaservices.dto.IPSetupRequestDTO;
 import com.tiptech.tipqaservices.dto.IPSetupResponseDTO;
 import com.tiptech.tipqaservices.dto.IpCommCritWithText;
@@ -158,6 +161,8 @@ import com.tiptech.tipqaservices.dto.IpRecordsByDpmSnRequestDTO;
 import com.tiptech.tipqaservices.dto.IpReverseRequestDTO;
 import com.tiptech.tipqaservices.dto.IpSetupDTO;
 import com.tiptech.tipqaservices.dto.IpSpecificCriteriaResponseDTO;
+import com.tiptech.tipqaservices.dto.IpTraceableConfigurationSetupRequestDTO;
+import com.tiptech.tipqaservices.dto.IpTraceableConfigurationSetupResponseDTO;
 import com.tiptech.tipqaservices.dto.RecordToolUsageRequestDTO;
 import com.tiptech.tipqaservices.dto.SaveIpCommonCriteriaRequestDTO;
 import com.tiptech.tipqaservices.dto.SaveIpCriteriaRequestDTO;
@@ -181,6 +186,7 @@ import org.apache.maven.shared.utils.StringUtils;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
 import org.hibernate.Transaction;
+import org.springframework.transaction.annotation.Transactional;
 
 @Service( value = "InspectionService" )
 @Scope( "singleton" )
@@ -427,6 +433,11 @@ public class InspectionService {
         }
         response.setSerialList( serialDTOList );
 
+        if(serialDTOList.isEmpty()) { //If non serialed
+            List<LinkedNcDTO> linkedNcRecords = nonconformanceDAO.getLinkedNcRecords(ipRec.getBusinessUnit(), "IP", ipRec.getIpsn());
+            response.setLinkedNcRecords(linkedNcRecords);
+        }
+        
         // load existing ip criteria
         List<IpResult> ipResultList = inspectionDAO.getIpResultList( ipRec.getBusinessUnit(), ipRec.getIpsn() );
         response.setSpecificCriteriaDTOList( transformIpResults( ipResultList, ipTypeDBObj, ipRec.getLotQty().longValue(), ipSetup, serialDTOList, ipRec.getIpsn() ) );
@@ -446,7 +457,9 @@ public class InspectionService {
         for(IpRecordToProc procRec : recordToProcess){
             GProcessCodes tempProcCode = gProcessCodesDAO.getProcessCode(procRec.getProcessCode(), businessUnits, EnumTypes.MODULE_NAME.IP, false);
             IpRecordToProcDTO tempProcessToProc = new IpRecordToProcDTO();
-            BeanUtils.copyProperties(tempProcessToProc, tempProcCode);
+            if(!isNull(tempProcCode)) {
+                BeanUtils.copyProperties(tempProcessToProc, tempProcCode);
+            }
             tempProcessToProc.setIpRecordToProcPk(procRec.getIpRecordToProcPk());
             tempProcessToProc.setDateModified(procRec.getDateModified());
             tempProcessToProc.setWhoModified(procRec.getWhoModified());
@@ -2807,7 +2820,7 @@ public class InspectionService {
                 
                 if(inspectionSaveCritDTO.isHasBeenOverridden()) {
                     long overrideMtsn = memosDAO.updateMemo("IP", inspectionSaveCritDTO.getOverrideComments(), req.getBusinessUnit(), 0);
-                    GSkillLevelOverride skillOverride = new GSkillLevelOverride("IP_RESULT", ipResult.getIpResultPk(), ipResult.getRevision(), overrideMtsn, inspectionSaveCritDTO.getOverrideAttachmentGrp(), inspectionSaveCritDTO.getWhoApprovedOverride(), currentDBDate, ipResult.getBusinessUnit());
+                    GSkillLevelOverride skillOverride = new GSkillLevelOverride("IP_RESULT", ipResult.getIpResultPk(), ipResult.getRevision(), overrideMtsn, inspectionSaveCritDTO.getOverrideAttachmentGrp(), inspectionSaveCritDTO.getWhoApprovedOverride(), req.getWhoModified(), currentDBDate, ipResult.getBusinessUnit());
                     inspectionDAO.saveObject(skillOverride);
                 }
                 
@@ -4186,31 +4199,38 @@ public class InspectionService {
         return response;
     }
     
+    @Transactional
     public IpGetDefaultCritResponseDTO updateDefaultCriteria(IpUpdateDefaultCritRequestDTO req) throws InvalidParameterException, IOException, SQLException, Exception{
         IpGetDefaultCritResponseDTO response = new IpGetDefaultCritResponseDTO();
+        
+        Session session = sessionFactory.getCurrentSession();
+        
         IpCriteria ipCriteria = req.getCritRecord();
         
         if("".equals(req.getParentBu())){
             req.setParentBu(req.getBusinessUnit());
         }
-        IpCriteria oldCriteria = inspectionDAO.getIpCriteria(ipCriteria.getCritSn(), req.getParentBu());
-        IpCriteriaHist histRecord = new IpCriteriaHist();
-        BeanUtils.copyProperties( oldCriteria, histRecord );
-        inspectionDAO.saveOrUpdate(histRecord);
+        IpCriteria criteria = inspectionDAO.getIpCriteria(session, ipCriteria.getCritSn(), req.getParentBu());
+        copyProperties( ipCriteria, criteria );
         
-                     
         if(!isNull(ipCriteria.getIsInstTextRevised()) && ipCriteria.getIsInstTextRevised().equals("T")){
-            long instMtsn = memoService.saveMemoHtml("IP", ipCriteria.getBusinessUnit(), ipCriteria.getInstText(), ipCriteria.getInstMtsn());
-            ipCriteria.setInstMtsn(instMtsn);
+            long instMtsn = memosDAO.updateMemo(session, "IP", ipCriteria.getInstText(), ipCriteria.getBusinessUnit(), ipCriteria.getInstMtsn());
+            criteria.setInstMtsn(instMtsn);
         }
         
-        ipCriteria.setCritDate(dateUtils.getCurrentDBDate());
-        ipCriteria.setWhoModified(userInfo.getLoginId());
-        ipCriteria.setCritRev(ipCriteria.getCritRev() + 1);
+        criteria.setCritDate(utilDAO.getDBCurrentDate(session));
+        criteria.setWhoModified(userInfo.getLoginId());
+        criteria.setCritRev(criteria.getCritRev() + 1);
        
-        inspectionDAO.saveIpCriteria(ipCriteria);
+        inspectionDAO.saveIpCriteria(session, criteria);
         
-        ipCriteria.setIsInstTextRevised("F");      
+        IpCriteriaHist histRecord = new IpCriteriaHist();
+        copyProperties( criteria, histRecord );
+        session.save(histRecord);
+        
+        criteria.setIsInstTextRevised("F");    
+        
+        response.setCriteria(criteria);
         
         return response;
     }
@@ -4542,4 +4562,18 @@ public class InspectionService {
         return response;
     }
     
+    public IpTraceableConfigurationSetupResponseDTO getIpTraceableConfigurationSetup(IpTraceableConfigurationSetupRequestDTO request) {
+        IpTraceableConfigurationSetupResponseDTO response = new IpTraceableConfigurationSetupResponseDTO();
+        response.setSnSetup(inspectionDAO.getIpSnSetup(request.getBusinessUnit()));
+        response.setIpModuleSetup(securityDAO.getInProcessInspectionModuleData(request.getSecurityGroup(), request.getBusinessUnit()));
+        return response;
+    }
+
+    public IPInspectionTraceHistListResponseDTO getTraceHistoryList(IPInspectionTraceHistRequestDTO request){
+        IPInspectionTraceHistListResponseDTO response = new IPInspectionTraceHistListResponseDTO();
+        List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
+        response.setIpTraceHistsList(inspectionDAO.getIpTraceableHistoryList(request.getWorkOrder(), request.getSerialNumber(), request.getPartNumber(), businessUnitList));
+        
+        return response;
+    }
 }

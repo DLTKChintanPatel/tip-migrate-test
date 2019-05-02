@@ -1,4 +1,4 @@
-// LINT_TAG AF329E813FC6722D8853CD6A63377FF1E7416566AC257F4D1898FAB8A8D82B2B
+// LINT_TAG 575678600BAFAC1F096E7ABA0BC70D59E026922FC4936C85BC33A16D7CFD1842
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AuditTrailDAO;
@@ -20,6 +20,7 @@ import com.tiptech.tipqadatamodel.domain.ChProductAudit;
 import com.tiptech.tipqadatamodel.domain.ChProductStdAudit;
 import com.tiptech.tipqadatamodel.domain.CorrectHist;
 import com.tiptech.tipqadatamodel.domain.DmChildDocsHist;
+import com.tiptech.tipqadatamodel.domain.GtCalResultHist;
 import com.tiptech.tipqadatamodel.domain.GtMasterHist;
 import com.tiptech.tipqadatamodel.domain.GtStdUsedHist;
 import com.tiptech.tipqadatamodel.domain.GtTstStationHst;
@@ -177,6 +178,11 @@ public class AuditTrailService {
         gtTstStationHistTables.put( GtStdUsedHist.class, "toolNum" );
         gtTstStationHistTables.put( GtMasterHist.class, "toolNum" );
         auditTrailTableByModule.put(EnumTypes.MODULE_NAME.GT_MASTER.toString(), gtTstStationHistTables);
+        
+        // GT Audit Trail
+        Map gtToolCritHistTables = new LinkedHashMap();
+        gtToolCritHistTables.put( GtCalResultHist.class, "gtCalResultPk" );
+        auditTrailTableByModule.put("GT_CAL_RESULT", gtToolCritHistTables);
         
         //TCM audit trail config
         Map tcmInventoryHistTables = new LinkedHashMap();

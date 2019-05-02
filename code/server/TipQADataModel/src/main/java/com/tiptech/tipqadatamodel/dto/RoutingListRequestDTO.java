@@ -29,7 +29,10 @@ public class RoutingListRequestDTO extends BaseRequestDTO{
     private String ncNumber;
     @JsonSerialize(using=JsonDateSerializer.class)
     @JsonDeserialize(using=JsonDateDeserializer.class)
-    private Date dateRevised;
+    private Date dateRevisedFrom;
+    @JsonSerialize(using=JsonDateSerializer.class)
+    @JsonDeserialize(using=JsonDateDeserializer.class)
+    private Date dateRevisedTo;
     private String whoModified;
     private String routingType;
     private String operationCode;
@@ -40,6 +43,38 @@ public class RoutingListRequestDTO extends BaseRequestDTO{
     private String skillLevel;
     private long routingSequenceId;
     private Long planNumber;
+
+    public long getRoutingSequenceId() {
+        return routingSequenceId;
+    }
+
+    public void setRoutingSequenceId(long routingSequenceId) {
+        this.routingSequenceId = routingSequenceId;
+    }
+
+    public Date getDateRevisedFrom() {
+        return dateRevisedFrom;
+    }
+
+    public void setDateRevisedFrom(Date dateRevisedFrom) {
+        this.dateRevisedFrom = dateRevisedFrom;
+    }
+
+    public Date getDateRevisedTo() {
+        return dateRevisedTo;
+    }
+
+    public void setDateRevisedTo(Date dateRevisedTo) {
+        this.dateRevisedTo = dateRevisedTo;
+    }
+
+    public String getWhoModified() {
+        return whoModified;
+    }
+
+    public void setWhoModified(String whoModified) {
+        this.whoModified = whoModified;
+    }
 
     public String getRouteCode() {
         return routeCode;

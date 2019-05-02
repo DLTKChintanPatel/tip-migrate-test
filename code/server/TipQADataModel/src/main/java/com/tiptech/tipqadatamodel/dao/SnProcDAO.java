@@ -1,4 +1,4 @@
-// LINT_TAG 8FF812EAE7905753C4D0A7CDB7D9D4D80D28164C7C1AC2C7178FC646E6CAE1F
+// LINT_TAG 82D9AA6D1F8BC5DFD91E42DF427736A0252F11FCCC9B2691441AA3CED9A1C46C
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -7,6 +7,7 @@
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GBusinessUnit;
+import com.tiptech.tipqadatamodel.domain.GHostSerialAssignments;
 import com.tiptech.tipqadatamodel.domain.GOperation;
 import com.tiptech.tipqadatamodel.domain.GSerialAssign;
 import com.tiptech.tipqadatamodel.domain.GSerialAssignAudit;
@@ -25,6 +26,7 @@ import com.tiptech.tipqadatamodel.dto.SnTransSnDTO;
 import com.tiptech.tipqadatamodel.dto.TraceElementQueryResponseObj;
 import com.tiptech.tipqadatamodel.dto.TraceElementStatusQueryResponseDTO;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
+import com.tiptech.tipqadatamodel.util.ProjectAccess;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
 import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
 import java.math.BigDecimal;
@@ -41,9 +43,12 @@ import org.hibernate.Criteria;
 import org.hibernate.SQLQuery;
 import org.hibernate.Session;
 import org.hibernate.Transaction;
+import org.hibernate.criterion.DetachedCriteria;
 import org.hibernate.criterion.Order;
+import org.hibernate.criterion.Projection;
 import org.hibernate.criterion.Projections;
 import org.hibernate.criterion.Restrictions;
+import org.hibernate.criterion.Subqueries;
 import org.hibernate.query.NativeQuery;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.BeanUtils;
@@ -67,23 +72,39 @@ public class SnProcDAO extends BaseDAO {
     @Autowired
     private SnUpperLevelDAO snUpperLevelDAO;
     
+    @Autowired
+    private ProjectAccess projectAccess;
+    
     final static Logger logger = LogManager.getLogger( SnProcDAO.class );
 
     public SnSetup getSnSetup ( String businessUnit ) {
-        Session session = sessionFactory.getCurrentSession();
-        StringBuilder sb = new StringBuilder( 200 );
-        sb.append( "SELECT * " );
-        sb.append( "from SN_SETUP  " );
-        sb.append( "where (BUSINESS_UNIT = :BUSINESS_UNIT)  " );
-        sb.append( "and SNSETUP_SN = (select Max(SNSETUP_SN)  " );
-        sb.append( "        	      from SN_SETUP  " );
-        sb.append( "		     where BUSINESS_UNIT = :BUSINESS_UNIT) " );
+//        Session session = sessionFactory.getCurrentSession();
+//        StringBuilder sb = new StringBuilder( 200 );
+//        sb.append( "SELECT * " );
+//        sb.append( "from SN_SETUP  " );
+//        sb.append( "where (BUSINESS_UNIT = :BUSINESS_UNIT)  " );
+//        sb.append( "and SNSETUP_SN = (select Max(SNSETUP_SN)  " );
+//        sb.append( "        	      from SN_SETUP  " );
+//        sb.append( "		     where BUSINESS_UNIT = :BUSINESS_UNIT) " );
+//
+//        SQLQuery query = session.createSQLQuery( sb.toString() );
+//        query.addEntity( SnSetup.class );
+//        query.setParameter( "BUSINESS_UNIT", businessUnit );
+//        SnSetup snSetup = (SnSetup) query.uniqueResult();
+//        return snSetup;
 
-        SQLQuery query = session.createSQLQuery( sb.toString() );
-        query.addEntity( SnSetup.class );
-        query.setParameter( "BUSINESS_UNIT", businessUnit );
-        SnSetup snSetup = (SnSetup) query.uniqueResult();
-        return snSetup;
+        // DDD: added hibernate query to get SN_SETUP_EXT data in the POJO class object. If this fails talk to DDD
+        Session session = sessionFactory.getCurrentSession();
+        DetachedCriteria maxRevisionQuery = DetachedCriteria.forClass(SnSetup.class);
+        Projection proj = Projections.max("snsetupSn");
+        maxRevisionQuery.add(Restrictions.eq("businessUnit", businessUnit));
+        maxRevisionQuery.setProjection(proj);
+
+        Criteria cr = session.createCriteria(SnSetup.class);
+        cr.add(Restrictions.eq("businessUnit", businessUnit));
+        cr.add(Subqueries.propertyEq("snsetupSn", maxRevisionQuery));
+        SnSetup result = (SnSetup) cr.uniqueResult();
+        return result;
     }
 
     public SnTransCurr getSnTransCurr ( SnProcRequestDTO aRequest, String dfltReAsgnOpcde, String serialnum ) {
@@ -154,8 +175,6 @@ public class SnProcDAO extends BaseDAO {
         }
         snTransCurr.setDateModified( dateUtils.getCurrentDBDate() );
         snTransCurr.setOpdatetime( snTransCurr.getDateModified() );
-
-        return;
     }
     
     public SnTransCurr saveSnTransCurr ( SnTransCurr snTransCurr, Session session, String user ) throws Exception {
@@ -812,7 +831,7 @@ public class SnProcDAO extends BaseDAO {
         GSerialAssign gSerialAssign = new GSerialAssign();
         // handle NotNull fields
         BeanUtils.copyProperties( serialAssignDTO, gSerialAssign, PropertyHelper.getNullPropertyNames( serialAssignDTO ) );
-        gSerialAssign.setRevision( isNull( serialAssignDTO.getRevision() ) ? 1 : serialAssignDTO.getRevision() );
+        gSerialAssign.setRevision( (serialAssignDTO != null && serialAssignDTO.getRevision() != null ) ? serialAssignDTO.getRevision() : 1L );
         gSerialAssign.setLabelPrinted( isNull( serialAssignDTO.getLabelPrinted() ) ? "F" : serialAssignDTO.getLabelPrinted() );
         gSerialAssign.setCustSnMtsn( isNull( serialAssignDTO.getCustSnMtsn() ) ? 0 : serialAssignDTO.getCustSnMtsn() );
         gSerialAssign.setIsCustSnTextRevised( isNull( serialAssignDTO.getIsCustSnTextRevised() ) ? "F" : serialAssignDTO.getIsCustSnTextRevised() );
@@ -835,7 +854,7 @@ public class SnProcDAO extends BaseDAO {
                 continue;
             }
 
-            if (!" ".equals(serialAssignment.getCustSerialNumber()) && custSerialExists( serialAssignment.getCustSerialNumber(), serialAssignment.getPartNumber(), serialAssignment.getBusinessUnit(), snSetup.getCsnUniqOrSnPn() ) ) {
+            if (!isNullorEmpty(serialAssignment.getCustSerialNumber()) && custSerialExists( serialAssignment.getCustSerialNumber(), serialAssignment.getPartNumber(), serialAssignment.getBusinessUnit(), snSetup.getCsnUniqOrSnPn() ) ) {
                 response.setMessageType( EnumTypes.MESSAGE_TYPE.WARNING );
                 response.setMessage( serialAssignment.getCustSerialNumber() );
                 break;
@@ -1041,7 +1060,7 @@ public class SnProcDAO extends BaseDAO {
             tx = session.beginTransaction();
             tx.setTimeout( 1000 );
 
-            result = transactionsExistForWo( snSetup, businessUnit, workOrder, partNumber, request );
+            result = transactionsExistForWo(businessUnit, workOrder, partNumber, request );
             if ( result.getMessageType() == EnumTypes.MESSAGE_TYPE.ERROR ) {
                 return result;
             }
@@ -1085,7 +1104,7 @@ public class SnProcDAO extends BaseDAO {
         return ( ipResults.isEmpty() );
     }
 
-    private BaseDTO transactionsExistForWo ( SnSetup snSetup, String businessUnit, String workOrder, String partNumber, List<GSerialAssignDTO> request ) throws Exception {
+    private BaseDTO transactionsExistForWo (String businessUnit, String workOrder, String partNumber, List<GSerialAssignDTO> request ) throws Exception {
         BaseDTO response = new BaseDTO();
         response.setMessageType( EnumTypes.MESSAGE_TYPE.INFO );
 
@@ -1139,16 +1158,17 @@ public class SnProcDAO extends BaseDAO {
             result = checkTableForTrans( sql.toString(), businessUnit, workOrder, partNumber );
         }
 
-        if ( result ) {
-            sql.setLength( 0 );
-
-            sql.append( "SELECT SERIALNUM FROM SN_TRANS_HIST " );
-            sql.append( " WHERE (SERIALNUM in (" ).append( serialStr ).append( "))" );
-            sql.append( " and (BUSINESS_UNIT = :businessUnit) and (R_STATUS = 'A')" );
-            sql.append( " and (PART_NUMBER = :partNumber) and (WORK_ORDER = :workOrder)" );
-            sql.append( " and (operation not in ('" ).append( snSetup.getDfltLabelOpCode() ).append( "','" ).append( snSetup.getDfltReAsgnOpcde() ).append( "','" ).append( snSetup.getDfltUnAsgnOpcde() ).append( "'))" );
-            result = checkTableForTrans( sql.toString(), businessUnit, workOrder, partNumber );
-        }
+//        DDD 4/16/2019: Commented following code as per MK we should not be checking into SN_TRANS_HIST. Also this was reported as failure
+//        if ( result ) {
+//            sql.setLength( 0 );
+//
+//            sql.append( "SELECT SERIALNUM FROM SN_TRANS_HIST " );
+//            sql.append( " WHERE (SERIALNUM in (" ).append( serialStr ).append( "))" );
+//            sql.append( " and (BUSINESS_UNIT = :businessUnit) and (R_STATUS = 'A')" );
+//            sql.append( " and (PART_NUMBER = :partNumber) and (WORK_ORDER = :workOrder)" );
+//            sql.append( " and (operation not in ('" ).append( snSetup.getDfltLabelOpCode() ).append( "','" ).append( snSetup.getDfltReAsgnOpcde() ).append( "','" ).append( snSetup.getDfltUnAsgnOpcde() ).append( "'))" );
+//            result = checkTableForTrans( sql.toString(), businessUnit, workOrder, partNumber );
+//        }
 
         if ( !result ) {
             response.setMessageType( EnumTypes.MESSAGE_TYPE.ERROR );
@@ -1163,18 +1183,18 @@ public class SnProcDAO extends BaseDAO {
     public TraceElementStatusQueryResponseDTO getTraceElementStatusQueryResult (String serialnum, String heatCode, String dateCode, String lotCode, String traceCode, String partNumber, String partRevision, String workOrder, String lastOp, Long stepOrder, Long stepOrderSub, 
                                                                            String opControlInsp, String opControlManuf, String opControlOsp, Long nextOpStepOrder, Long nextOpStepOrderSub, String passFail, String nextOp, String factoryCode, String locationCode, String operator,
                                                                            String workCenter, Date dateOfOperationFrom, Date dateofOperationTo, String itemTypeE, String itemTypeM, String itemTypeP, String priority, String woStatus, String project, String routeTempUsed, Long routeTempRev,
-                                                                           String planner, Date dateReleasedFrom, Date dateReleasedTo, Date schedCompDatefrom, Date schedCompDateTo, String businessUnit, List<String> businessUnitList) throws Exception {
+                                                                           String planner, Date dateReleasedFrom, Date dateReleasedTo, Date schedCompDatefrom, Date schedCompDateTo, String businessUnit, List<String> businessUnitList, String checkProjectAccess, String loginId) throws Exception {
         Session session = sessionFactory.getCurrentSession();
-        List<String> itemTypeList = new ArrayList<>();
-        if(!isNullorEmpty(itemTypeE) && "T".equals(itemTypeE)){
-            itemTypeList.add("E");
-        }
-        if(!isNullorEmpty(itemTypeM) && "T".equals(itemTypeM)){
-            itemTypeList.add("M");
-        }
-        if(!isNullorEmpty(itemTypeP) && "T".equals(itemTypeP)){
-            itemTypeList.add("P");
-        }
+//        List<String> itemTypeList = new ArrayList<>();
+//        if(!isNullorEmpty(itemTypeE) && "T".equals(itemTypeE)){
+//            itemTypeList.add("E");
+//        }
+//        if(!isNullorEmpty(itemTypeM) && "T".equals(itemTypeM)){
+//            itemTypeList.add("M");
+//        }
+//        if(!isNullorEmpty(itemTypeP) && "T".equals(itemTypeP)){
+//            itemTypeList.add("P");
+//        }
         StringBuilder sql = new StringBuilder( 2048 );
         sql.append( "SELECT SN_TRANS_CURR.*,\n" +
                     "       G_ITEM_MASTER.ITEM_TYPE,\n" +
@@ -1292,7 +1312,12 @@ public class SnProcDAO extends BaseDAO {
             sql.append(" AND (SN_TRANS_CURR.NEXT_OPERATION_STEP_ORDER_SUB = :nextOpStepOrderSub) \n");
         }
         if(!isNullorEmpty(passFail)){
-            sql.append(" AND (SN_TRANS_CURR.PASS_FAIL = :passFail) \n");
+            if(passFail.contains("%") || passFail.contains("_")){
+                 sql.append(" AND (SN_TRANS_CURR.PASS_FAIL like :passFail) \n");
+            }
+            else{
+                 sql.append(" AND (SN_TRANS_CURR.PASS_FAIL = :passFail) \n");
+            }
         }
         if(!isNullorEmpty(nextOp)){
             if(nextOp.contains("%") || nextOp.contains("_")){
@@ -1385,11 +1410,14 @@ public class SnProcDAO extends BaseDAO {
         if(!isNull(schedCompDateTo)){
             sql.append(" AND (G_WORK_ORDERS.SCH_COMPLETE_DATE <= :schedCompDateTo) \n");
         }
-        if(!isNull(itemTypeList) && !itemTypeList.isEmpty()){
-            sql.append(" AND (G_ITEM_MASTER.ITEM_TYPE IN (:itemTypeList)) \n");
-        }
+//        if(!isNull(itemTypeList) && !itemTypeList.isEmpty()){
+//            sql.append(" AND (G_ITEM_MASTER.ITEM_TYPE IN (:itemTypeList)) \n");
+//        }
         
-
+        if("T".equals(checkProjectAccess)){
+            sql.append(projectAccess.createProjectSQL("G_WORK_ORDERS.PROJECT", loginId, businessUnit, true));
+        } 
+        
         sql.append(" AND (SN_TRANS_CURR.BUSINESS_UNIT = :businessUnit) \n");
         
         NativeQuery query = session.createNativeQuery(sql.toString());
@@ -1497,9 +1525,9 @@ public class SnProcDAO extends BaseDAO {
         if(!isNull(schedCompDateTo)){
             query.setParameter("schedCompDateTo", schedCompDateTo);
         }
-        if(!isNull(itemTypeList) && !itemTypeList.isEmpty()){
-            query.setParameterList("itemTypeList", itemTypeList);
-        }
+//        if(!isNull(itemTypeList) && !itemTypeList.isEmpty()){
+//            query.setParameterList("itemTypeList", itemTypeList);
+//        }
         
         List<Object[]> qlist = query.list();
         TraceElementStatusQueryResponseDTO response = new TraceElementStatusQueryResponseDTO();
@@ -1597,4 +1625,23 @@ public class SnProcDAO extends BaseDAO {
         return records;
     }
     
+    public List<SnTransHist> getSnTransHistList(String serialnum, String partNumber, String businessUnit){
+        Session session = sessionFactory.getCurrentSession();
+        Criteria ca = session.createCriteria(SnTransHist.class);
+        ca.add(Restrictions.eq("businessUnit", businessUnit));
+        ca.add(Restrictions.eq("serialnum", serialnum));
+        ca.add(Restrictions.eq("partNumber", partNumber));
+        List<SnTransHist> records = ca.list();
+        return records;
+    }
+    
+    public Long saveGHostSerialAssignment ( GHostSerialAssignments hostSerialAssign, Session session ) throws Exception {
+        Long response = new Long( 0 );
+        ZNextId zNextId = getNext( "G_HOST_SERIAL_ASSIGNMENTS", hostSerialAssign.getBusinessUnit(), "TRANS_ID" );
+        hostSerialAssign.setTransId(zNextId.getNextId() );
+        session.save( hostSerialAssign );
+        response = hostSerialAssign.getTransId();
+        return response;
+    }
+
 }

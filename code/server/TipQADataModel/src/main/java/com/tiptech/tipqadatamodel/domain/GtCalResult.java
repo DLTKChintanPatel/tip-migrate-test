@@ -1,4 +1,4 @@
-// LINT_TAG 28DB5BECF26F30B444D5C6CAB1E60E09CA231B770643B5A27E2993C2262D5A45
+// LINT_TAG 78905F40D54E4DD3B3165250E43D620EC211D1D0234093ABB7440A9F3BDD10DF
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
@@ -33,6 +33,12 @@ public class GtCalResult  extends DomainBase {
      private long insertedCriteriaSn;
      private long resultAttachmentGrp;
      private long instAttachmentGrp;
+     private String critDesc;
+     private Long blankInstMtsn;
+     
+     private String resultText;
+     
+     private String instructionText;
 
     public GtCalResult() {
     }
@@ -72,6 +78,38 @@ public class GtCalResult  extends DomainBase {
        this.insertedCriteriaSn = insertedCriteriaSn;
        this.resultAttachmentGrp = resultAttachmentGrp;
        this.instAttachmentGrp = instAttachmentGrp;
+    }
+
+    public String getInstructionText() {
+        return instructionText;
+    }
+
+    public void setInstructionText(String instructionText) {
+        this.instructionText = instructionText;
+    }
+
+    public Long getBlankInstMtsn() {
+        return blankInstMtsn;
+    }
+
+    public void setBlankInstMtsn(Long blankInstMtsn) {
+        this.blankInstMtsn = blankInstMtsn;
+    }
+
+    public String getCritDesc() {
+        return critDesc;
+    }
+
+    public void setCritDesc(String critDesc) {
+        this.critDesc = critDesc;
+    }
+
+    public String getResultText() {
+        return resultText;
+    }
+
+    public void setResultText(String resultText) {
+        this.resultText = resultText;
     }
    
     public long getGtCalResultPk() {

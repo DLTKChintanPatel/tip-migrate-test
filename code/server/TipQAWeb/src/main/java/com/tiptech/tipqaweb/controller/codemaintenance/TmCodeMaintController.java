@@ -40,6 +40,7 @@ import com.tiptech.tipqadatamodel.dto.TrainingTypeListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.TrainingTypeListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.TrainingTypeUpdateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.TrainingTypeUpdateResponseDTO;
+import com.tiptech.tipqaservices.dto.TmSetupUpdateRequestDTO;
 import com.tiptech.tipqaservices.service.TmCodeMaintService;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -327,6 +328,22 @@ public class TmCodeMaintController {
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
             response = new TmParametersListResponseDTO();
+            response.setMessage(e.getMessage());
+            return response;
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "/cm/updateTmSetup", method = RequestMethod.PUT)
+    public TmSetupUpdateRequestDTO updateTmSetupParams(@RequestBody TmSetupUpdateRequestDTO request) {
+        TmSetupUpdateRequestDTO response = null;
+        try {
+            if (request != null) {
+                response = tmCodeMaintService.updateTmSetup(request);
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new TmSetupUpdateRequestDTO();
             response.setMessage(e.getMessage());
             return response;
         }

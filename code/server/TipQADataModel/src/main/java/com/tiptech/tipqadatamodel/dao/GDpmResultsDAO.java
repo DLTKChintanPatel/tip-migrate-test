@@ -7,6 +7,7 @@ package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.dto.ViewDpmResultsQueryResponseDTO;
 import com.tiptech.tipqadatamodel.dto.ViewDpmResultsResponse;
+import com.tiptech.tipqadatamodel.util.ProjectAccess;
 import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
 import java.util.ArrayList;
 import java.util.Date;
@@ -14,6 +15,7 @@ import java.util.List;
 import static java.util.Objects.isNull;
 import org.hibernate.Session;
 import org.hibernate.query.NativeQuery;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -25,7 +27,7 @@ import org.springframework.transaction.annotation.Transactional;
 @Transactional
 public class GDpmResultsDAO extends BaseDAO{
 
-     public ViewDpmResultsQueryResponseDTO getDpmResultList(List<String> businessUnitList, String partNumber, String partGroup, String operationCode, Long opportunities, Long defectsm, Long onePointDpm, Long threePointDpm, Date dateCalculatedFrom, Date dateCalculatedTo, String appliesToAll, String appliesToIp, String appliesToSn){
+     public ViewDpmResultsQueryResponseDTO getDpmResultList(List<String> businessUnitList, String partNumber, String partGroup, String operationCode, Long opportunities, Long defectsm, Long onePointDpm, Long threePointDpm, Date dateCalculatedFrom, Date dateCalculatedTo, String appliesToAll, String appliesToIp, String appliesToSn, String activateProjAccs, String loginId, String businessUnit){
         ViewDpmResultsQueryResponseDTO response = new ViewDpmResultsQueryResponseDTO();
         List<String> appliesTo = new ArrayList<>();
         Session session = sessionFactory.getCurrentSession();
@@ -87,10 +89,7 @@ public class GDpmResultsDAO extends BaseDAO{
         if(!isNull(dateCalculatedTo)){
             sql.append(" AND (G_DPM_RESULTS.CALC_DATE <= :dateCalculatedTo) \n");
         }
-        if(!isNullorEmpty(appliesToAll) || !isNullorEmpty(appliesToIp) || !isNullorEmpty(appliesToSn)){
-            if("T".equals(appliesToAll)){
-                appliesTo.add("B");
-            }
+        if(!isNullorEmpty(appliesToIp) || !isNullorEmpty(appliesToSn)){
             if("T".equals(appliesToIp)){
                 appliesTo.add("I");
             }
@@ -101,6 +100,11 @@ public class GDpmResultsDAO extends BaseDAO{
                 sql.append(" AND (G_DPM_RESULTS.APPLIES_TO IN (:appliesToList)) \n");
             }
         }
+        
+//        if("T".equals(activateProjAccs)){
+//            sql.append(projectAccess.createProjectSQL("G_SERIAL_ASSIGN.PROJECT", loginId, businessUnit, true));
+//        }
+        
         NativeQuery query = session.createNativeQuery( sql.toString() );
         query.setParameterList("businessUnitList", businessUnitList);
         if(!isNullorEmpty(partNumber)){

@@ -1,4 +1,4 @@
-// LINT_TAG 82AD2B9900C506041FDC7E734C39DEB2F656E5CD37D9ABBA57B08A8D2846D1E0
+// LINT_TAG 467CD8B7827C1E35E1F59B65816825FD2A6C7BC35860983B27F86BB0A0105A6
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -346,7 +346,7 @@ public class SupplierPerformanceBlendService {
             riDelLot.calculateLate();
             riDelLot.calculateOnTime();
             riDel.setWeightPieces(new BigDecimal(srSetup.getRiDelivPieces()));
-            riDel.setWeightLots(new BigDecimal(srSetup.getRiDelivLots()));
+            riDel.setWeightLots(srSetup.getRiDelivLots() != null ? new BigDecimal(srSetup.getRiDelivLots()) : BigDecimal.ZERO);
             riDel.calculate(riDelPc.getResultOnTime(), riDelLot.getResultOnTime());
         }
     }
@@ -360,7 +360,7 @@ public class SupplierPerformanceBlendService {
         if ((riQualPc.getResult().compareTo(BigDecimal.ZERO) > 0) 
                 || (riQualLot.getResult().compareTo(BigDecimal.ZERO) > 0)) {
             riQual.setWeightPieces(new BigDecimal(srSetup.getRiWeightPieces()));
-            riQual.setWeightLots(new BigDecimal(srSetup.getRiWeightLots()));
+            riQual.setWeightLots(srSetup.getRiDelivLots() != null ? new BigDecimal(srSetup.getRiWeightLots()) : BigDecimal.ZERO);
             riQual.calculate(riQualPc.getResult(), riQualLot.getResult());
         }
     }

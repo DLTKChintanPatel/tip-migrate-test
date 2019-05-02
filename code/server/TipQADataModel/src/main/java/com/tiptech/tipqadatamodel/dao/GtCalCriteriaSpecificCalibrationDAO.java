@@ -1,18 +1,14 @@
+// LINT_TAG 1A49565D8BCF59874F4E759E66211142E620F3C06F685D01555B1C674F78EA5C
 package com.tiptech.tipqadatamodel.dao;
 
-import com.tiptech.tipqadatamodel.domain.CaTypeHist;
 import com.tiptech.tipqadatamodel.domain.GtCalCriteria;
 import com.tiptech.tipqadatamodel.domain.GtCalCriteriahst;
-import com.tiptech.tipqadatamodel.domain.GtCommCrit;
-import com.tiptech.tipqadatamodel.domain.GtCommCritHist;
+import com.tiptech.tipqadatamodel.domain.ZNextId;
 import com.tiptech.tipqadatamodel.dto.GtCalCriteriaSpecificCalibrationRequestDTO;
 
 import com.tiptech.tipqadatamodel.util.StringHelper;
-import java.math.BigDecimal;
 import java.util.ArrayList;
-import java.util.Date;
 import java.util.List;
-import static java.util.Objects.isNull;
 import org.hibernate.Criteria;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
@@ -155,7 +151,8 @@ public class GtCalCriteriaSpecificCalibrationDAO extends BaseDAO {
                 cr.add(Restrictions.eq("businessUnit", req.getBusinessUnit()));
             }
         }*/
-               cr.add(Restrictions.in("businessUnit", businessUnits));
+        cr.add(Restrictions.ne("critCode", "DFLT"));
+        cr.add(Restrictions.in("businessUnit", businessUnits));
 
         List<GtCalCriteria> list = cr.list();
         return list;
@@ -188,10 +185,25 @@ public class GtCalCriteriaSpecificCalibrationDAO extends BaseDAO {
         GtCalCriteria gtCalCriteria = (GtCalCriteria) cr.uniqueResult();
         return gtCalCriteria;
     }
+    
+    public GtCalCriteria getGtCalCriteriaDefault(String businessUnits) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(GtCalCriteria.class);
+        cr.add(Restrictions.like("businessUnit", businessUnits));
+        cr.add(Restrictions.like("toolNum", "DFLT"));
+        cr.add(Restrictions.like("critCode", "DFLT"));
+        GtCalCriteria gtCalCriteria = (GtCalCriteria) cr.uniqueResult();
+        return gtCalCriteria;
+    }
 
     public void saveOrUpdate(GtCalCriteria gtCalCriteria, boolean isNewRecord) {
         Transaction transaction = null;
         Session session = sessionFactory.openSession();
+        ZNextId zNextId = null;
+        if (gtCalCriteria.getCritSn()== 0) {
+            zNextId = getNext("GT_CRITERIA", gtCalCriteria.getBusinessUnit(), "CRIT_SN");
+            gtCalCriteria.setCritSn(zNextId.getNextId());
+        } 
         try {
             transaction = session.beginTransaction();
             transaction.setTimeout(1000);
@@ -203,10 +215,6 @@ public class GtCalCriteriaSpecificCalibrationDAO extends BaseDAO {
             }
              List<String> businessUnits = new ArrayList<>();
             businessUnits.add(gtCalCriteria.getBusinessUnit());
-            GtCalCriteria gtCalCriterianew = getSpecificCalibration(businessUnits, gtCalCriteria.getCritCode());
-            if (isNull(gtCalCriterianew)) {
-                gtCalCriterianew = new GtCalCriteria();
-            }
             String[] excluded = {"gtCommCritPk"};
             GtCalCriteriahst gtCommCritHist = new GtCalCriteriahst();
             BeanUtils.copyProperties(gtCalCriteria, gtCommCritHist, excluded);
@@ -217,6 +225,26 @@ public class GtCalCriteriaSpecificCalibrationDAO extends BaseDAO {
             if (transaction != null) {
                 transaction.rollback();
             }
+            session.close();
+            throw e;
+        }
+    }
+    
+    public void deleteGtSpecCriteria(GtCalCriteria gtSpecCrit) {
+        Session session = sessionFactory.openSession();
+        Transaction tx = session.beginTransaction();
+        tx.setTimeout(10000);
+        try {
+            session.delete(gtSpecCrit);
+            String[] excluded = {"gtCalCriteriaPk",};
+            GtCalCriteriahst gtSpecCritHist = new GtCalCriteriahst();
+            BeanUtils.copyProperties(gtSpecCrit, gtSpecCritHist, excluded);
+            gtSpecCritHist.setCritRev(gtSpecCrit.getCritRev() + 1);
+            session.save(gtSpecCritHist);
+            tx.commit();
+            session.close();
+        } catch (Exception e) {
+            tx.rollback();
             session.close();
             throw e;
         }

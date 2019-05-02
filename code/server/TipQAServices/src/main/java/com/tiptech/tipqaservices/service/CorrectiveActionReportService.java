@@ -1,4 +1,4 @@
-// LINT_TAG FB74CA2281DBDADADD7C66F919014B85AD16321F4E360390557EF9D218F915F8
+// LINT_TAG 80A69EC7B4D0C208F48331CB8AE73B1AE6B33D0AEF141C02BF5B78815941E672
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -188,7 +188,7 @@ public class CorrectiveActionReportService {
         parameters.put("initiatedBy", caRecord.getCaInspector());
 //        parameters.put("initiatedByName", "Niraj Patel");
         parameters.put("status", caRecord.getCaStatus());
-        parameters.put("businessUnit", "ORA");
+        parameters.put("businessUnit", caRecord.getBusinessUnit());
         parameters.put("caQty", caRecord.getCaLotQty());
 
         parameters.put("headerDataSource", headerDataSource);
@@ -693,7 +693,7 @@ public class CorrectiveActionReportService {
                 map.put("columnHeader2", "Cause Code");
                 map.put("columnHeader3", "Description");
                 break;
-            case "caCode": 
+            case "correctCode": 
                 map.put("joinCa", "lncaco.CORRECT_CODE");
                 map.put("groupTable", "G_CA_CODE");
                 map.put("joinGroup", "CORRECT_CODE");
@@ -789,10 +789,11 @@ public class CorrectiveActionReportService {
             return response;
         }
         
-        businessUnits = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
+//        businessUnits = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
         
-        List<Correct> correctData = correctiveActionDAO.getCaLateLetter(request, businessUnits);
-        JRBeanCollectionDataSource caLateLetterDataSource = new JRBeanCollectionDataSource(correctData);
+        List<Correct> correctData = correctiveActionDAO.getCaLateLetter(request, request.getBusinessUnit());
+        List<Correct> correctFilteredList = filterCaRecordsListByReportType(request.isActionLetter() ? "LTACTION" : "LTRESPONSE", correctData);
+        JRBeanCollectionDataSource caLateLetterDataSource = new JRBeanCollectionDataSource(correctFilteredList);
  
         Map parameters = new HashMap();
         byte dearr[] = userInfo.getReportHeaderImage();
@@ -830,6 +831,26 @@ public class CorrectiveActionReportService {
         reportService.exportToPdf(jasperPrint, response, "CA Late Letter.pdf");
         
         return response;
+    }
+    
+    private List<Correct> filterCaRecordsListByReportType(String reportType, List<Correct> allCaList) throws SQLException{
+        List<Correct> filteredList = new ArrayList<>();
+        Date today = dateUtils.getCurrentDBDate();
+        if("LTACTION".equals(reportType)){
+            for(Correct record: allCaList){
+                if("WFL".equals(record.getCaStatus()) && !isNull(record.getCaFlwActionDue()) && record.getCaFlwActionDue().before(today)){
+                    filteredList.add(record);
+                }
+            }
+        }
+        else{
+            for(Correct record: allCaList){
+                if("WCA".equals(record.getCaStatus()) && !isNull(record.getCaDateReq()) && ((!isNull(record.getCaExtension()) && record.getCaDateReq().before(today) && record.getCaExtension().before(today)) || (isNull(record.getCaExtension()) && record.getCaDateReq().before(today))) ){
+                    filteredList.add(record);
+                }
+            }
+        }
+        return filteredList;
     }
     
     public ReportResponseDTO generateAgingReport(CaAgingReportRequestDTO request) throws JRException, IOException, Exception {

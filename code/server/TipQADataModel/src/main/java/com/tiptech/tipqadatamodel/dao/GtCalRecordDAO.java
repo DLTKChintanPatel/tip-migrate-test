@@ -1,0 +1,97 @@
+// LINT_TAG D2ADB3B0438E800CE2691841719CB6FE99E657331B8F6C8B8B6B76B54C4924C5
+/*
+ * To change this license header, choose License Headers in Project Properties.
+ * To change this template file, choose Tools | Templates
+ * and open the template in the editor.
+ */
+package com.tiptech.tipqadatamodel.dao;
+
+import com.tiptech.tipqadatamodel.domain.GtCalRecord;
+import com.tiptech.tipqadatamodel.domain.ZNextId;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
+import org.hibernate.Criteria;
+import org.hibernate.Session;
+import org.hibernate.Transaction;
+import org.hibernate.criterion.Restrictions;
+import org.springframework.stereotype.Repository;
+import org.springframework.transaction.annotation.Transactional;
+
+/**
+ *
+ * @author Dhaivat
+ */
+@Repository("GtCalRecordDAO")
+@Transactional
+public class GtCalRecordDAO extends BaseDAO{
+    
+    final static Logger logger = LogManager.getLogger(GtCalRecordDAO.class);
+    
+    public GtCalRecord getGtCalRecord(String businessUnit, long gtsn) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(GtCalRecord.class);
+        cr.add(Restrictions.eq("businessUnit", businessUnit));
+        cr.add(Restrictions.eq("gtsn", gtsn));
+
+        GtCalRecord gtMaster = (GtCalRecord) cr.uniqueResult();
+        return gtMaster;
+    }
+    
+    public GtCalRecord getGtCalRecordPmNotCompleted(String businessUnit, String toolNum ) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(GtCalRecord.class);
+        cr.add(Restrictions.eq("businessUnit", businessUnit));
+        cr.add(Restrictions.eq("toolNum", toolNum));
+        cr.add(Restrictions.eq("calType", "P"));
+        cr.add(Restrictions.isNull("completeDate"));
+        GtCalRecord gtMaster = (GtCalRecord) cr.uniqueResult();
+        return gtMaster;
+    }
+    
+    public void updateGtCalRecord(GtCalRecord gtCalRecord) {
+        Transaction tx = null;
+        Session session = sessionFactory.openSession();
+        try {
+            tx = session.beginTransaction();
+            tx.setTimeout(2000);
+            session.update(gtCalRecord);
+            tx.commit();
+            session.close();
+        } catch (Exception e) {
+            if (tx != null) {
+                tx.rollback();
+            }
+            session.close();
+            throw e;
+        }
+    }
+    
+    public long saveUpdateGtCalRecord(GtCalRecord gtCalRecord) {
+        Transaction tx = null;
+        ZNextId gtSnNext = null;
+        boolean newGtCal = gtCalRecord.getGtsn() == 0;
+        if ( gtCalRecord.getGtsn()== 0 ) {
+            gtSnNext = getNext( "GT_CAL_RECORD", gtCalRecord.getBusinessUnit(), "GTSN" );
+            gtCalRecord.setGtsn( gtSnNext.getNextId() );
+        }
+        Session session = sessionFactory.openSession();
+        try {
+            tx = session.beginTransaction();
+            tx.setTimeout(2000);
+            if(newGtCal) {
+                session.save(gtCalRecord);
+            } else {
+                session.update(gtCalRecord);
+            }
+            tx.commit();
+            session.close();
+        } catch (Exception e) {
+            if (tx != null) {
+                tx.rollback();
+            }
+            session.close();
+            throw e;
+        }
+        return gtCalRecord.getGtsn();
+    }
+}

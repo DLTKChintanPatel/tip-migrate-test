@@ -1,4 +1,4 @@
-// LINT_TAG 8B0C6D5010CBFCC9E323A7375F3E7092D9932DBE5A0F97F13CFB363F974CA86B
+// LINT_TAG C1336152933746392CBD354EB22CEA0E0BD897F3BA445E516B9F4036FC3D6C4D
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -41,16 +41,38 @@ public class FracasIdentifierDAO {
         return fracasIdentifierList;     
     }
     
-    public GFracasIdentifier getFracasIdentifier(String fracas, List<String> businessUnits) {
+    public GFracasIdentifier getFracasIdentifier(String fracas, List<String> buList) {
         Session session = sessionFactory.getCurrentSession();
+        return getFracasIdentifier(session, fracas, buList);
+    }
+    
+    public GFracasIdentifier getFracasIdentifier(Session session, String fracas, List<String> buList) {
         CriteriaBuilder builder = session.getCriteriaBuilder();
         CriteriaQuery<GFracasIdentifier> criteria = builder.createQuery(GFracasIdentifier.class);
         Root<GFracasIdentifier> root = criteria.from(GFracasIdentifier.class);
         criteria.select(root).where(
             builder.equal(root.get("fracasIdentifier"), fracas),
-            builder.in(root.get("businessUnit")).value(businessUnits)
+            builder.in(root.get("businessUnit")).value(buList)
         );
-        GFracasIdentifier fracasIdentifier = session.createQuery(criteria).uniqueResult();
-        return fracasIdentifier;
-    }    
+        List<GFracasIdentifier> fracasList = session.createQuery(criteria).getResultList();
+        if(fracasList.isEmpty()) {
+            return null;
+        }
+        return fracasList.get(0);
+    }
+    
+    public GFracasIdentifier getFracasIdentifier(Session session, long pk) {
+        CriteriaBuilder builder = session.getCriteriaBuilder();
+        CriteriaQuery<GFracasIdentifier> criteria = builder.createQuery(GFracasIdentifier.class);
+        Root<GFracasIdentifier> root = criteria.from(GFracasIdentifier.class);
+        criteria.select(root).where(
+            builder.equal(root.get("GFracasIdentifierPk"), pk)
+        );
+        List<GFracasIdentifier> fracasList = session.createQuery(criteria).getResultList();
+        if(fracasList.isEmpty()) {
+            return null;
+        }
+        return fracasList.get(0);
+    }
+    
 }

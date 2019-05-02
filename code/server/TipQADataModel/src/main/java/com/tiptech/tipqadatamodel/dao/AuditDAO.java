@@ -1,4 +1,4 @@
-// LINT_TAG 20E78EB9144C1F138A484D8F13AAF35ACDBE8BBA5C38E2B2A454F51D5A555C13
+// LINT_TAG 274BCC24AD59D23D0E42F2CAF25ED2A1352DBD16FFFDC31A407C0128EA236AA6
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -291,7 +291,11 @@ public class AuditDAO extends BaseDAO{
             cr.add(Restrictions.in("businessUnit", buList));
             cr.add(Restrictions.in("auditTypeCode", auditTypesToView));
             if(!StringHelper.isNullorEmpty(auditTypeCode)){
-                cr.add(Restrictions.in("auditTypeCode", auditTypeCode));
+                if(auditTypeCode.contains("%") || auditTypeCode.contains("_")){
+                    cr.add(Restrictions.like("auditTypeCode", auditTypeCode));   
+                } else {
+                    cr.add(Restrictions.in("auditTypeCode", auditTypeCode));   
+                }
             }
             if(!StringHelper.isNullorEmpty(typeDesc)){
                 cr.add(Restrictions.in("typeDesc", typeDesc));
@@ -312,13 +316,13 @@ public class AuditDAO extends BaseDAO{
         return amTypeRecord;
     }
         
-    public List<AmType> getAmTypeForEditing(String businessUnit, List<String> auditTypesToEdit) throws Exception {
+    public List<AmType> getAmTypeForEditing(List<String> businessUnitList, List<String> auditTypesToEdit) throws Exception {
         List<AmType> amTypeRecord = null;
         try {
             Session session = sessionFactory.getCurrentSession();
             Criteria cr = session.createCriteria(AmType.class);
             cr.add(Restrictions.eq("RStatus", "A"));
-            cr.add(Restrictions.eq("businessUnit", businessUnit));
+            cr.add(Restrictions.in("businessUnit", businessUnitList));
             cr.add(Restrictions.in("auditTypeCode", auditTypesToEdit));
 
             amTypeRecord = cr.list();
@@ -329,7 +333,7 @@ public class AuditDAO extends BaseDAO{
                     .append("Audit Type Codes :")
                     .append(auditTypesToEdit.toString())
                     .append(" and Business Unit :")
-                    .append(businessUnit);
+                    .append(businessUnitList);
             logger.log(Level.ERROR, strBuild.toString(), ex);
             throw new Exception("There are no AM types configured for editing. Please verify user setup.");//BADRI : TODO from Lang
         }
@@ -2043,15 +2047,19 @@ public class AuditDAO extends BaseDAO{
     }
     
     public long maxEscsn(long amsn,String businessUnit){
+        Session session = sessionFactory.getCurrentSession();
+        
+        return maxEscsn(session, amsn, businessUnit);
+    }
+    
+    public long maxEscsn(Session session, long amsn,String businessUnit){
         StringBuilder sql = new StringBuilder(512);
         sql.append("SELECT MAX (ESCSN) AS NextESCSN \n");
         sql.append("FROM AM_RECORD_HIST \n");
         sql.append("WHERE AMSN = :amsn \n");
         sql.append("AND BUSINESS_UNIT = :businessUnit \n");
         
-        Session session = sessionFactory.getCurrentSession();
-        
-        SQLQuery query = session.createSQLQuery(sql.toString());
+        NativeQuery query = session.createNativeQuery(sql.toString());
         query.setParameter("amsn", amsn);
         query.setParameter("businessUnit", businessUnit);
         //(BigDecimal)temp[3]).longValueExact() : 0
@@ -2065,47 +2073,61 @@ public class AuditDAO extends BaseDAO{
     }
     
     public void deleteAmResultHistory(long amsn, String businessUnit){
+        Session session = sessionFactory.getCurrentSession();
+        deleteAmResultHistory(session, amsn, businessUnit);
+    }
+    
+    public void deleteAmResultHistory(Session session, long amsn, String businessUnit){
         
-         StringBuilder sql = new StringBuilder(512);
-         sql.append("DELETE FROM AM_RESULT_HIST \n");
-         sql.append("WHERE AMSN = :amsn \n");
-         sql.append("AND BUSINESS_UNIT = :businessUnit \n");
-         
-         Session session = sessionFactory.getCurrentSession();
-         SQLQuery query = session.createSQLQuery(sql.toString());
-         query.setParameter("amsn", amsn);
-         query.setParameter("businessUnit", businessUnit);
-         query.executeUpdate();
+        StringBuilder sql = new StringBuilder(512);
+        sql.append("DELETE FROM AM_RESULT_HIST \n");
+        sql.append("WHERE AMSN = :amsn \n");
+        sql.append("AND BUSINESS_UNIT = :businessUnit \n");
+
+        NativeQuery query = session.createNativeQuery(sql.toString());
+        query.setParameter("amsn", amsn);
+        query.setParameter("businessUnit", businessUnit);
+        query.executeUpdate();
 
     }
     
     public void deleteAmRecordHistory(long amsn, String businessUnit){
+        Session session = sessionFactory.getCurrentSession();
         
-         StringBuilder sql = new StringBuilder(512);
-         sql.append("DELETE FROM AM_RECORD_HIST \n");
-         sql.append("WHERE AMSN = :amsn \n");
-         sql.append("AND BUSINESS_UNIT = :businessUnit \n");
-         
-         Session session = sessionFactory.getCurrentSession();
-         SQLQuery query = session.createSQLQuery(sql.toString());
-         query.setParameter("amsn", amsn);
-         query.setParameter("businessUnit", businessUnit);
-         query.executeUpdate();
+        deleteAmRecordHistory(session, amsn, businessUnit);
+    }
+    
+    public void deleteAmRecordHistory(Session session, long amsn, String businessUnit){
+        
+        StringBuilder sql = new StringBuilder(512);
+        sql.append("DELETE FROM AM_RECORD_HIST \n");
+        sql.append("WHERE AMSN = :amsn \n");
+        sql.append("AND BUSINESS_UNIT = :businessUnit \n");
+
+        NativeQuery query = session.createNativeQuery(sql.toString());
+        query.setParameter("amsn", amsn);
+        query.setParameter("businessUnit", businessUnit);
+        query.executeUpdate();
 
     } 
     
     public void deleteAmResult(long amsn, String businessUnit){
+        Session session = sessionFactory.getCurrentSession();
         
-         StringBuilder sql = new StringBuilder(512);
-         sql.append("DELETE FROM AM_RESULT \n");
-         sql.append("WHERE AMSN = :amsn \n");
-         sql.append("AND BUSINESS_UNIT = :businessUnit \n");
-         
-         Session session = sessionFactory.getCurrentSession();
-         SQLQuery query = session.createSQLQuery(sql.toString());
-         query.setParameter("amsn", amsn);
-         query.setParameter("businessUnit", businessUnit);
-         query.executeUpdate();
+        deleteAmResult(session, amsn, businessUnit);         
+    }
+    
+    public void deleteAmResult(Session session, long amsn, String businessUnit){
+        
+        StringBuilder sql = new StringBuilder(512);
+        sql.append("DELETE FROM AM_RESULT \n");
+        sql.append("WHERE AMSN = :amsn \n");
+        sql.append("AND BUSINESS_UNIT = :businessUnit \n");
+
+        NativeQuery query = session.createNativeQuery(sql.toString());
+        query.setParameter("amsn", amsn);
+        query.setParameter("businessUnit", businessUnit);
+        query.executeUpdate();
 
     } 
     

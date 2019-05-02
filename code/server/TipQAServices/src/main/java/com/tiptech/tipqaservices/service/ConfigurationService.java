@@ -1,3 +1,4 @@
+// LINT_TAG 7824F1BD81E986B1E8CD191F95233D65DAF066453ED3E85B541F94018447F5E
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -6,7 +7,7 @@
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AuditDAO;
-import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
+//import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
 import com.tiptech.tipqadatamodel.dao.ReceivingCommodityDAO;
 import com.tiptech.tipqadatamodel.dao.SupplierPartDAO;
 import com.tiptech.tipqadatamodel.dao.GApprovalClassDAO;
@@ -17,13 +18,13 @@ import com.tiptech.tipqadatamodel.dao.SupplierProcessCapabilityDAO;
 import com.tiptech.tipqadatamodel.dao.SupplierStatusCodesDAO;
 import com.tiptech.tipqadatamodel.dao.SupplierTypeDAO;
 import com.tiptech.tipqadatamodel.domain.GAppClass;
-import com.tiptech.tipqadatamodel.domain.GBusinessUnit;
 import com.tiptech.tipqadatamodel.domain.SrPCodeStatus;
 import com.tiptech.tipqadatamodel.domain.SrQICCodes;
 import com.tiptech.tipqadatamodel.domain.SrValidStatus;
 import com.tiptech.tipqadatamodel.domain.SrVendorType;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
+import com.tiptech.tipqadatamodel.util.StringHelper;
 import com.tiptech.tipqaservices.dto.CapabilityCodesListResponseDTO;
 import com.tiptech.tipqaservices.dto.CodeCreateRequestDTO;
 import com.tiptech.tipqaservices.dto.CodeRequestDTO;
@@ -35,7 +36,7 @@ import com.tiptech.tipqaservices.dto.SupplierStatusCreateRequestDTO;
 import com.tiptech.tipqaservices.dto.SrQICCodeListingResponseDTO;
 import com.tiptech.tipqaservices.dto.SupplierTypeListingResponseDTO;
 import com.tiptech.tipqaservices.dto.SurveyApprovalListingResponseDTO;
-import com.tiptech.tipqaservices.service.BusinessUnitService;
+//import com.tiptech.tipqaservices.service.BusinessUnitService;
 import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.Date;
@@ -51,8 +52,8 @@ public class ConfigurationService {
     @Autowired
     private BusinessUnitService businessUnitService;
     
-    @Autowired
-    private BusinessUnitDAO businessUnitDAO;
+//    @Autowired
+//    private BusinessUnitDAO businessUnitDAO;
 
     @Autowired
     private SupplierProcessCapabilityDAO processCapabilityDAO;
@@ -637,9 +638,9 @@ public class ConfigurationService {
             supplierStatusCode.setRevisedBy(userInfo.getLoginId());
             Date currentDBDate = dateUtils.getCurrentDBDate();
             supplierStatusCode.setDateRevised(currentDBDate);
-            supplierStatusCode.setAppliesToSupplier(request.getAppliesToSupplier());
-            supplierStatusCode.setAppliesToPart(request.getAppliesToPart());
-            supplierStatusCode.setAppliesToCommodity(request.getAppliesToCommodity());
+            supplierStatusCode.setAppliesToSupplier(StringHelper.isNullorEmpty(request.getAppliesToSupplier()) ? "F" : request.getAppliesToSupplier());
+            supplierStatusCode.setAppliesToPart(StringHelper.isNullorEmpty(request.getAppliesToPart()) ? "F" : request.getAppliesToPart());
+            supplierStatusCode.setAppliesToCommodity(StringHelper.isNullorEmpty(request.getAppliesToCommodity()) ? "F" : request.getAppliesToCommodity());
             supplierStatusCode.setBusinessUnit(request.getBusinessUnit());
         } else {
             boolean isSrStatusUsed = false;
@@ -676,9 +677,9 @@ public class ConfigurationService {
                 supplierStatusCode.setRevisedBy(userInfo.getLoginId());
                 Date currentDBDate = dateUtils.getCurrentDBDate();
                 supplierStatusCode.setDateRevised(currentDBDate);
-                supplierStatusCode.setAppliesToSupplier(request.getAppliesToSupplier());
-                supplierStatusCode.setAppliesToPart(request.getAppliesToPart());
-                supplierStatusCode.setAppliesToCommodity(request.getAppliesToCommodity());
+                supplierStatusCode.setAppliesToSupplier(StringHelper.isNullorEmpty(request.getAppliesToSupplier()) ? "F" : request.getAppliesToSupplier());
+                supplierStatusCode.setAppliesToPart(StringHelper.isNullorEmpty(request.getAppliesToPart()) ? "F" : request.getAppliesToPart());
+                supplierStatusCode.setAppliesToCommodity(StringHelper.isNullorEmpty(request.getAppliesToCommodity()) ? "F" : request.getAppliesToCommodity());
                 supplierStatusCode.setBusinessUnit(request.getBusinessUnit());
             }
         }

@@ -104,6 +104,7 @@ public class LowerConfigurationDTO {
     private boolean validateSerialNumber;
     private boolean validateReceiverNumber;
     private int id;
+    private Long stepOrder;
 
     public String getLlCustCode() {
         return llCustCode;
@@ -777,6 +778,16 @@ public class LowerConfigurationDTO {
     public void setDateQaConfirmed(Date dateQaConfirmed) {
         this.dateQaConfirmed = dateQaConfirmed;
     }
+
+    public Long getStepOrder() {
+        return stepOrder;
+    }
+
+    public void setStepOrder(Long stepOrder) {
+        this.stepOrder = stepOrder;
+    }
+    
+    
     
     @Override
     public String toString() {

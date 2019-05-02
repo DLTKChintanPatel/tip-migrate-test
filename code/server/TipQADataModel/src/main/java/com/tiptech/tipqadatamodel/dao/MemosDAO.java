@@ -1,4 +1,4 @@
-// LINT_TAG 9060E9715354A8C43CD5B621DAA086C0AAC307BFB409A065E8B6830A79C10D24
+// LINT_TAG 9B0B2CE84F52208B3375121216C4AB1D54260B8628031E206C9734B2DC751F2C
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.AcMemoHist;
@@ -12,6 +12,8 @@ import com.tiptech.tipqadatamodel.domain.DmMemoHist;
 import com.tiptech.tipqadatamodel.domain.DmMemoText;
 import com.tiptech.tipqadatamodel.domain.GMemoHist;
 import com.tiptech.tipqadatamodel.domain.GMemoText;
+import com.tiptech.tipqadatamodel.domain.GtMemoHist;
+import com.tiptech.tipqadatamodel.domain.GtMemoText;
 import com.tiptech.tipqadatamodel.domain.IpMemoHist;
 import com.tiptech.tipqadatamodel.domain.IpMemoText;
 import com.tiptech.tipqadatamodel.domain.NcMemoHist;
@@ -20,7 +22,11 @@ import com.tiptech.tipqadatamodel.domain.RiMemoHist;
 import com.tiptech.tipqadatamodel.domain.RiMemoText;
 import com.tiptech.tipqadatamodel.domain.SnMemoHist;
 import com.tiptech.tipqadatamodel.domain.SnMemoText;
+import com.tiptech.tipqadatamodel.domain.SpcMemoHist;
+import com.tiptech.tipqadatamodel.domain.SpcMemoText;
 import com.tiptech.tipqadatamodel.domain.SrMemoText;
+import com.tiptech.tipqadatamodel.domain.TmMemoHist;
+import com.tiptech.tipqadatamodel.domain.TmMemoText;
 import com.tiptech.tipqadatamodel.domain.TcmMemoHist;
 import com.tiptech.tipqadatamodel.domain.TcmMemoText;
 import com.tiptech.tipqadatamodel.domain.ZNextId;
@@ -70,6 +76,12 @@ public class MemosDAO extends BaseDAO {
         memoTextTableMap.put("RI_MEMO_HIST", RiMemoHist.class);
         memoTextTableMap.put("AC_MEMO_TEXT", AcMemoText.class);
         memoTextTableMap.put("AC_MEMO_HIST", AcMemoHist.class);
+        memoTextTableMap.put("GT_MEMO_TEXT", GtMemoText.class);
+        memoTextTableMap.put("GT_MEMO_HIST", GtMemoHist.class);
+        memoTextTableMap.put("TM_MEMO_TEXT", TmMemoText.class);
+        memoTextTableMap.put("TM_MEMO_HIST", TmMemoHist.class);
+        memoTextTableMap.put("SPC_MEMO_TEXT", SpcMemoText.class);
+        memoTextTableMap.put("SPC_MEMO_HIST", SpcMemoHist.class);
         memoTextTableMap.put("TCM_MEMO_TEXT", TcmMemoText.class);
         memoTextTableMap.put("TCM_MEMO_HIST", TcmMemoHist.class);
     }

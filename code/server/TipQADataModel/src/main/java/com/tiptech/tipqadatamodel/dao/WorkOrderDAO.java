@@ -1084,6 +1084,11 @@ public class WorkOrderDAO extends BaseDAO {
         sb.append("      AND G_ITEM_MASTER.BUSINESS_UNIT IN ( :businessUnitList ) \n ");
         sb.append("LEFT JOIN SFE_PRIORITY SFE_PRIORITY ON (G_WORK_ORDERS.WORK_ORDER = SFE_PRIORITY.WORK_ORDER) \n ");
         sb.append("      AND SFE_PRIORITY.BUSINESS_UNIT IN ( :businessUnitList ) \n ");
+        if(!StringHelper.isNullorEmpty(req.getSerialNmber())) {
+            sb.append("INNER JOIN G_SERIAL_ASSIGN GSN ON (G_WORK_ORDERS.WORK_ORDER = GSN.WORK_ORDER) \n ");
+            sb.append("      AND GSN.BUSINESS_UNIT IN ( :businessUnitList ) \n ");
+            sb.append("      AND GSN.SERIALNUM = :serialNumber \n ");
+        }
         sb.append("WHERE G_WORK_ORDERS.BUSINESS_UNIT IN ( :businessUnitList ) \n ");
         
         if(req.getWorkOrderStatus() != null && req.getWorkOrderStatus().size() > 0 ){
@@ -1124,17 +1129,15 @@ public class WorkOrderDAO extends BaseDAO {
         if ( !StringHelper.isNullorEmpty( req.getWoRoutingTemplate() ) ) {
             sb.append("AND G_WORK_ORDERS.WO_ROUTING_TEMPLATE ");
             sb.append( ( req.getWoRoutingTemplate().contains("%") || req.getWoRoutingTemplate().contains("_") ) ? "LIKE" : "=" );
-            sb.append(" :routingTemplateUsed \n ");
+            sb.append(" :woRoutingTemplate \n ");
         }
-        if (req.getJobDate()!= null) {
-            sb.append("AND G_WORK_ORDERS.JOBDATE ");
-            //sb.append( ( req.getPartRevision().contains("%") || req.getPartRevision().contains("_") ) ? "LIKE" : "=" );
-            sb.append(" :jobDate \n ");
+        if ( req.getWoRoutingTemplateRev() != null ) {
+            sb.append("AND G_WORK_ORDERS.WO_ROUTING_TEMPLATE_REV = :woRoutingTemplateRev ");
         }
-        if (req.getSchCompleteDate()!= null) {
-            sb.append("AND G_WORK_ORDERS.SCH_COMPLETE_DATE ");
-           // sb.append( ( req.getSchCompleteDate().contains("%") || req.getPartRevision().contains("_") ) ? "LIKE" : "=" );
-            sb.append(" :completedDate \n ");
+        if ( !StringHelper.isNullorEmpty( req.getTemplateRouteCodeUsed() ) ) {
+            sb.append("AND G_WORK_ORDERS.TEMPLATE_ROUTE_CODE_USED ");
+            sb.append( ( req.getTemplateRouteCodeUsed().contains("%") || req.getTemplateRouteCodeUsed().contains("_") ) ? "LIKE" : "=" );
+            sb.append(" :templateRouteCodeUsed \n ");
         }
 
         if (0L != req.getPlanNumber()) {
@@ -1149,7 +1152,115 @@ public class WorkOrderDAO extends BaseDAO {
         if (Strings.isNotBlank(req.getAlternate())) {
             sb.append("AND G_WORK_ORDERS.ALTERNATE = :alternate \n ");
         }
-
+        if ( !StringHelper.isNullorEmpty( req.getWorkOrderType() ) ) {
+            sb.append("AND G_WORK_ORDERS.WORK_ORDER_TYPE ");
+            sb.append( ( req.getWorkOrderType().contains("%") || req.getWorkOrderType().contains("_") ) ? "LIKE" : "=" );
+            sb.append(" :workOrderType \n ");
+        }
+        if ( !StringHelper.isNullorEmpty( req.getMrpRouteRev()) ) {
+            sb.append("AND G_WORK_ORDERS.MRP_ROUTE_REV ");
+            sb.append( ( req.getMrpRouteRev().contains("%") || req.getMrpRouteRev().contains("_") ) ? "LIKE" : "=" );
+            sb.append(" :mrpRouteRev \n ");
+        }
+        if ( !StringHelper.isNullorEmpty( req.getAcctClassCode()) ) {
+            sb.append("AND G_WORK_ORDERS.ACCT_CLASS_CODE ");
+            sb.append( ( req.getAcctClassCode().contains("%") || req.getAcctClassCode().contains("_") ) ? "LIKE" : "=" );
+            sb.append(" :acctClassCode \n ");
+        }
+        if ( !StringHelper.isNullorEmpty( req.getFracasIdentifier()) ) {
+            sb.append("AND G_WORK_ORDERS.FRACAS_IDENTIFIER ");
+            sb.append( ( req.getFracasIdentifier().contains("%") || req.getFracasIdentifier().contains("_") ) ? "LIKE" : "=" );
+            sb.append(" :fracasIdentifier \n ");
+        }
+        if ( !StringHelper.isNullorEmpty( req.getContract()) ) {
+            sb.append("AND G_WORK_ORDERS.CONTRACT ");
+            sb.append( ( req.getContract().contains("%") || req.getContract().contains("_") ) ? "LIKE" : "=" );
+            sb.append(" :contract \n ");
+        }
+        if ( !StringHelper.isNullorEmpty( req.getPlanner()) ) {
+            sb.append("AND G_WORK_ORDERS.PLANNER ");
+            sb.append( ( req.getPlanner().contains("%") || req.getPlanner().contains("_") ) ? "LIKE" : "=" );
+            sb.append(" :planner \n ");
+        }
+        if ( !StringHelper.isNullorEmpty( req.getWarehouse()) ) {
+            sb.append("AND G_WORK_ORDERS.WAREHOUSE ");
+            sb.append( ( req.getWarehouse().contains("%") || req.getWarehouse().contains("_") ) ? "LIKE" : "=" );
+            sb.append(" :warehouse \n ");
+        }
+        if ( !StringHelper.isNullorEmpty( req.getSubjobNum()) ) {
+            sb.append("AND G_WORK_ORDERS.SUBJOB_NUM ");
+            sb.append( ( req.getSubjobNum().contains("%") || req.getSubjobNum().contains("_") ) ? "LIKE" : "=" );
+            sb.append(" :subjobNum \n ");
+        }
+        if ( !StringHelper.isNullorEmpty( req.getProductSubgroup()) ) {
+            sb.append("AND G_WORK_ORDERS.PRODUCT_SUBGROUP ");
+            sb.append( ( req.getProductSubgroup().contains("%") || req.getProductSubgroup().contains("_") ) ? "LIKE" : "=" );
+            sb.append(" :productSubgroup \n ");
+        }
+        if ( !StringHelper.isNullorEmpty( req.getWorkSupervisor()) ) {
+            sb.append("AND G_WORK_ORDERS.WORK_SUPERVISOR ");
+            sb.append( ( req.getWorkSupervisor().contains("%") || req.getWorkSupervisor().contains("_") ) ? "LIKE" : "=" );
+            sb.append(" :workSupervisor \n ");
+        }
+        if ( !StringHelper.isNullorEmpty( req.getSnPattern()) ) {
+            sb.append("AND G_WORK_ORDERS.SN_PATTERN ");
+            sb.append( ( req.getSnPattern().contains("%") || req.getSnPattern().contains("_") ) ? "LIKE" : "=" );
+            sb.append(" :snPattern \n ");
+        }
+        if ( !StringHelper.isNullorEmpty( req.getRouteType()) ) {
+            sb.append("AND G_WORK_ORDERS.ROUTE_TYPE ");
+            sb.append( ( req.getRouteType().contains("%") || req.getRouteType().contains("_") ) ? "LIKE" : "=" );
+            sb.append(" :routeType \n ");
+        }
+        if ( req.getWoOffset() != null ) {
+            sb.append("AND G_WORK_ORDERS.WO_OFFSET = :woOffset ");
+        }
+        if ( !StringHelper.isNullorEmpty( req.getBomConfigId()) ) {
+            sb.append("AND G_WORK_ORDERS.BOM_CONFIG_ID ");
+            sb.append( ( req.getBomConfigId().contains("%") || req.getBomConfigId().contains("_") ) ? "LIKE" : "=" );
+            sb.append(" :bomConfigId \n ");
+        }
+        if ( req.getTotalIncurredCost() != null ) {
+            sb.append("AND G_WORK_ORDERS.TOTAL_INCURRED_COST = :totalIncurredCost ");
+        }
+        if ( req.getOrderQty()!= null ) {
+            sb.append("AND G_WORK_ORDERS.ORDER_QTY = :orderQty ");
+        }
+        if ( !StringHelper.isNullorEmpty( req.getRoutingFromHost()) ) {
+            if("T".equals(req.getRoutingFromHost())) {
+                sb.append("AND G_WORK_ORDERS.ROUTING_FROM_HOST = :routingFromHost ");
+            } else if("F".equals(req.getRoutingFromHost())){
+                sb.append("AND G_WORK_ORDERS.ROUTING_FROM_HOST = :routingFromHost ");
+            }
+        }
+        if ( !StringHelper.isNullorEmpty( req.getRouteReleased()) ) {
+            if("T".equals(req.getRouteReleased())) {
+                sb.append("AND G_WORK_ORDERS.ROUTE_RELEASED = :routeReleased ");
+            } else if("F".equals(req.getRouteReleased())){
+                sb.append("AND G_WORK_ORDERS.ROUTE_RELEASED = :routeReleased ");
+            }
+        }
+        if ( req.getWoPriority() != null ) {
+            sb.append("AND G_WORK_ORDERS.WO_PRIORITY = :woPriority ");
+        }
+        if (req.getSchCompleteDateFrom()!= null) {
+            sb.append(" AND G_WORK_ORDERS.SCH_COMPLETE_DATE >= :dateModifiedFrom \n");
+        }
+        if (req.getSchCompleteDateTo()!= null) {
+            sb.append(" AND G_WORK_ORDERS.SCH_COMPLETE_DATE <= :dateModifiedTo \n");
+        }
+        if (req.getAdddateFrom()!= null) {
+            sb.append(" AND G_WORK_ORDERS.ADDDATE >= :adddateFrom \n");
+        }
+        if (req.getAdddateTo()!= null) {
+            sb.append(" AND G_WORK_ORDERS.ADDDATE <= :adddateTo \n");
+        }
+        if (req.getDateReleasedFrom()!= null) {
+            sb.append(" AND G_WORK_ORDERS.JOBDATE >= :dateReleasedFrom \n");
+        }
+        if (req.getDateReleasedTo()!= null) {
+            sb.append(" AND G_WORK_ORDERS.JOBDATE <= :dateReleasedTo \n");
+        }
         if(ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.ORACLE)){
             sb.append("AND ROWNUM <= 1000 \n ");
         }
@@ -1187,13 +1298,13 @@ public class WorkOrderDAO extends BaseDAO {
             query.setParameter("project", req.getProject());
         }
         if (!StringHelper.isNullorEmpty(req.getWoRoutingTemplate())) {
-            query.setParameter("routingTemplateUsed", req.getWoRoutingTemplate());
+            query.setParameter("woRoutingTemplate", req.getWoRoutingTemplate());
         }
         if (req.getJobDate()!= null) {
             query.setParameter("jobDate", req.getJobDate());
         }
-        if (!isNull(req.getSchCompleteDate())) {
-            query.setParameter("completedDate", req.getSchCompleteDate());
+        if (!isNull(req.getSchCompleteDateFrom())) {
+            query.setParameter("schCompleteDateFrom", req.getSchCompleteDateFrom());
         }
 
         if (0L != req.getPlanNumber()) {
@@ -1207,7 +1318,87 @@ public class WorkOrderDAO extends BaseDAO {
         if (Strings.isNotBlank(req.getAlternate())) {
             query.setParameter("alternate", req.getAlternate());
         }
-
+        if (!isNull(req.getSchCompleteDateTo())) {
+            query.setParameter("schCompleteDateTo", dateUtils.addDay(req.getSchCompleteDateTo(), 1));
+        }
+        if (!isNull(req.getAdddateFrom())) {
+            query.setParameter("adddateFrom", req.getAdddateFrom());
+        }
+        if (!isNull(req.getAdddateTo())) {
+            query.setParameter("adddateTo", dateUtils.addDay(req.getAdddateTo(), 1));
+        }
+        if (!isNull(req.getDateReleasedFrom())) {
+            query.setParameter("dateReleasedFrom", req.getDateReleasedFrom());
+        }
+        if (!isNull(req.getDateReleasedTo())) {
+            query.setParameter("dateReleasedTo", dateUtils.addDay(req.getDateReleasedTo(), 1));
+        }
+        if ( !StringHelper.isNullorEmpty( req.getWoRoutingTemplate() ) ) {
+            query.setParameter("woRoutingTemplate", req.getWoRoutingTemplate());
+        }
+        if ( req.getWoRoutingTemplateRev() != null ) {
+            query.setParameter("woRoutingTemplateRev", req.getWoRoutingTemplateRev());
+        }
+        if ( !StringHelper.isNullorEmpty( req.getTemplateRouteCodeUsed() ) ) {
+            query.setParameter("templateRouteCodeUsed", req.getTemplateRouteCodeUsed());
+        }
+        if ( !StringHelper.isNullorEmpty( req.getMrpRouteRev()) ) {
+            query.setParameter("mrpRouteRev", req.getMrpRouteRev());
+        }
+        if ( !StringHelper.isNullorEmpty( req.getAcctClassCode()) ) {
+            query.setParameter("acctClassCode", req.getAcctClassCode());
+        }
+        if ( !StringHelper.isNullorEmpty( req.getFracasIdentifier()) ) {
+            query.setParameter("fracasIdentifier", req.getFracasIdentifier());
+        }
+        if ( !StringHelper.isNullorEmpty( req.getContract()) ) {
+            query.setParameter("contract", req.getContract());
+        }
+        if ( !StringHelper.isNullorEmpty( req.getPlanner()) ) {
+            query.setParameter("planner", req.getPlanner());
+        }
+        if ( !StringHelper.isNullorEmpty( req.getWarehouse()) ) {
+            query.setParameter("warehouse", req.getWarehouse());
+        }
+        if ( !StringHelper.isNullorEmpty( req.getSubjobNum()) ) {
+            query.setParameter("subjobNum", req.getSubjobNum());
+        }
+        if ( !StringHelper.isNullorEmpty( req.getProductSubgroup()) ) {
+            query.setParameter("productSubgroup", req.getProductSubgroup());
+        }
+        if ( !StringHelper.isNullorEmpty( req.getWorkSupervisor()) ) {
+            query.setParameter("workSupervisor", req.getWorkSupervisor());
+        }
+        if ( !StringHelper.isNullorEmpty( req.getSnPattern()) ) {
+            query.setParameter("snPattern", req.getSnPattern());
+        }
+        if ( req.getWoOffset() != null ) {
+            query.setParameter("woOffset", req.getWoOffset());
+        }
+        if ( !StringHelper.isNullorEmpty( req.getBomConfigId()) ) {
+            query.setParameter("bomConfigId", req.getBomConfigId());
+        }
+        if ( req.getTotalIncurredCost() != null ) {
+            query.setParameter("totalIncurredCost", req.getTotalIncurredCost());
+        }
+        if ( req.getOrderQty()!= null ) {
+            query.setParameter("orderQty", req.getOrderQty());
+        }
+        if ( !StringHelper.isNullorEmpty( req.getRoutingFromHost())&& ("T".equals(req.getRoutingFromHost()) || "F".equals(req.getRoutingFromHost()))) {
+            query.setParameter("routingFromHost", req.getRoutingFromHost());
+        }
+        if ( !StringHelper.isNullorEmpty( req.getRouteReleased()) && ("T".equals(req.getRouteReleased()) || "F".equals(req.getRouteReleased()))) {
+            query.setParameter("routeReleased", req.getRouteReleased());
+        }
+        if ( req.getWoPriority() != null ) {
+            query.setParameter("woPriority", req.getWoPriority());
+        }
+        if ( !StringHelper.isNullorEmpty( req.getRouteType()) ) {
+            query.setParameter("routeType", req.getRouteType());
+        }
+        if(!StringHelper.isNullorEmpty(req.getSerialNmber())) {
+            query.setParameter("serialNumber", req.getSerialNmber());
+        }
         //Execute query and get response:
         List<Object[]> queryResponseList = query.list();
         List<WorkOrderQueryResult> response = new ArrayList<>();
@@ -1343,7 +1534,7 @@ public class WorkOrderDAO extends BaseDAO {
         sb.append(" FROM SN_BOM_UPPER \n ");
         sb.append("   WHERE     (WORK_ORDER = :workOrder) \n ");
         sb.append("  AND (UL_PART_NUMBER = :partNumber) \n ");
-        sb.append("  AND (UL_PART_REV = 'A') \n ");
+        //sb.append("  AND (UL_PART_REV = 'A') \n ");
         sb.append("  AND (BUSINESS_UNIT = :businessUnit) \n ");
         sb.append("  AND (R_STATUS = 'A')) \n ");
         sb.append("  AND UL_REV IN \n ");
@@ -1351,7 +1542,7 @@ public class WorkOrderDAO extends BaseDAO {
         sb.append("  FROM SN_BOM_UPPER \n ");
         sb.append("  WHERE     (WORK_ORDER = :workOrder) \n ");
         sb.append("  AND (UL_PART_NUMBER = :partNumber) \n ");
-        sb.append("  AND (UL_PART_REV = 'A') \n ");
+        //sb.append("  AND (UL_PART_REV = 'A') \n ");
         sb.append("  AND (BUSINESS_UNIT = :businessUnit) \n ");
         sb.append("  AND (R_STATUS = 'A')) \n ");
         sb.append("  ORDER BY LL_ORDER \n ");
@@ -1426,12 +1617,12 @@ public class WorkOrderDAO extends BaseDAO {
         query.executeUpdate();
     }
     
-    public GWorkOrderType getWorkOrderType(String workOrderType, List<String> businessUnits) {
+    public GWorkOrderType getWorkOrderType(String workOrderType, String businessUnits) {
         Session session = sessionFactory.getCurrentSession();
         
         Criteria cr = session.createCriteria(GWorkOrderType.class);
         cr.add(Restrictions.eq("workOrderType", workOrderType));
-        cr.add(Restrictions.in("businessUnit", businessUnits));
+        cr.add(Restrictions.eq("businessUnit", businessUnits));
         
         return (GWorkOrderType) cr.uniqueResult();
     }

@@ -1,4 +1,4 @@
-// LINT_TAG E3E8C061290711E6899868D645CFF890637BA48B3ABD0E38DB0AF983F1FB0DE5
+// LINT_TAG 57C9CF9E4D8CD29E36B86B9E3B2D59BFFD3FBC2E1A7D60B08F208D1B593F8AF1
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -34,6 +34,24 @@ import com.tiptech.tipqaservices.dto.NcCustomDataGetResponseDTO;
 import com.tiptech.tipqaservices.dto.NcCustomDataSaveRequestDTO;
 import com.tiptech.tipqaservices.service.CustomDataCaptureService;
 import com.tiptech.tipqadatamodel.aspect.Loggable;
+import com.tiptech.tipqadatamodel.dto.AmCustomDataGetRequestDTO;
+import com.tiptech.tipqadatamodel.dto.AmCustomDataGetResponseDTO;
+import com.tiptech.tipqadatamodel.dto.DmCustomDataGetRequestDTO;
+import com.tiptech.tipqadatamodel.dto.DmCustomDataGetResponseDTO;
+import com.tiptech.tipqadatamodel.dto.GtCustomDataGetRequestDTO;
+import com.tiptech.tipqadatamodel.dto.GtCustomDataGetResponseDTO;
+import com.tiptech.tipqadatamodel.dto.IpCustomDataGetRequestDTO;
+import com.tiptech.tipqadatamodel.dto.IpCustomDataGetResponseDTO;
+import com.tiptech.tipqadatamodel.dto.RiCustomDataGetRequestDTO;
+import com.tiptech.tipqadatamodel.dto.RiCustomDataGetResponseDTO;
+import com.tiptech.tipqaservices.dto.AmCustomDataSaveRequestDTO;
+import com.tiptech.tipqaservices.dto.CaCustomDataGetRequestDTO;
+import com.tiptech.tipqaservices.dto.CaCustomDataGetResponseDTO;
+import com.tiptech.tipqaservices.dto.CaCustomDataSaveRequestDTO;
+import com.tiptech.tipqaservices.dto.DmCustomDataSaveRequestDTO;
+import com.tiptech.tipqaservices.dto.GtCustomDataSaveRequestDTO;
+import com.tiptech.tipqaservices.dto.IpCustomDataSaveRequestDTO;
+import com.tiptech.tipqaservices.dto.RiCustomDataSaveRequestDTO;
 import com.tiptech.tipqaservices.dto.SfeSpcDataEntryUpdateRequestDTO;
 import com.tiptech.tipqaservices.dto.SfeSpcDataEntryUpdateResponseDTO;
 import org.apache.logging.log4j.LogManager;
@@ -188,6 +206,156 @@ public class CustomDataCaptureController {
         return response;
     }
     
+    @RequestMapping(value = "am/dataCapture/getSavedData", method = RequestMethod.PUT)
+    public @ResponseBody AmCustomDataGetResponseDTO getSavedCustomElementDataForAm(@RequestBody AmCustomDataGetRequestDTO request) {
+        AmCustomDataGetResponseDTO response = null;
+        try {
+            if(request != null && request.validate()){
+                response = customDataCaptureService.getAmCustomElementsData(request);
+            }
+        } catch (Exception e) {
+            response = new AmCustomDataGetResponseDTO();
+            logger.error(e.getMessage(), e);
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "am/dataCapture/saveData", method = RequestMethod.PUT)
+    public @ResponseBody CustomElementSaveResponseDTO saveCustomElementDataForCh(@RequestBody AmCustomDataSaveRequestDTO request) {
+        CustomElementSaveResponseDTO response = null;
+        try {
+            if(request != null && request.validate()){
+                response = customDataCaptureService.saveAmCustomData(request);
+            }
+        } catch (Throwable e) {
+            response = new CustomElementSaveResponseDTO();
+            logger.error(e.getMessage(), e);
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "dm/dataCapture/getSavedData", method = RequestMethod.PUT)
+    public @ResponseBody DmCustomDataGetResponseDTO getSavedCustomElementDataForDm(@RequestBody DmCustomDataGetRequestDTO request) {
+        DmCustomDataGetResponseDTO response = null;
+        try {
+            if(request != null && request.validate()){
+                response = customDataCaptureService.getDmCustomElementsData(request);
+            }
+        } catch (Exception e) {
+            response = new DmCustomDataGetResponseDTO();
+            logger.error(e.getMessage(), e);
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "dm/dataCapture/saveData", method = RequestMethod.PUT)
+    public @ResponseBody CustomElementSaveResponseDTO saveCustomElementDataForCh(@RequestBody DmCustomDataSaveRequestDTO request) {
+        CustomElementSaveResponseDTO response = null;
+        try {
+            if(request != null && request.validate()){
+                response = customDataCaptureService.saveDmCustomData(request);
+            }
+        } catch (Throwable e) {
+            response = new CustomElementSaveResponseDTO();
+            logger.error(e.getMessage(), e);
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "gt/dataCapture/getSavedData", method = RequestMethod.PUT)
+    public @ResponseBody GtCustomDataGetResponseDTO getSavedCustomElementDataForGt(@RequestBody GtCustomDataGetRequestDTO request) {
+        GtCustomDataGetResponseDTO response = null;
+        try {
+            if(request != null && request.validate()){
+                response = customDataCaptureService.getGtCustomElementsData(request);
+            }
+        } catch (Exception e) {
+            response = new GtCustomDataGetResponseDTO();
+            logger.error(e.getMessage(), e);
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "gt/dataCapture/saveData", method = RequestMethod.PUT)
+    public @ResponseBody CustomElementSaveResponseDTO saveCustomElementDataForGt(@RequestBody GtCustomDataSaveRequestDTO request) {
+        CustomElementSaveResponseDTO response = null;
+        try {
+            if(request != null && request.validate()){
+                response = customDataCaptureService.saveGtCustomData(request);
+            }
+        } catch (Throwable e) {
+            response = new CustomElementSaveResponseDTO();
+            logger.error(e.getMessage(), e);
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "ip/dataCapture/getSavedData", method = RequestMethod.PUT)
+    public @ResponseBody IpCustomDataGetResponseDTO getSavedCustomElementDataForIp(@RequestBody IpCustomDataGetRequestDTO request) {
+        IpCustomDataGetResponseDTO response = null;
+        try {
+            if(request != null && request.validate()){
+                response = customDataCaptureService.getIpCustomElementsData(request);
+            }
+        } catch (Exception e) {
+            response = new IpCustomDataGetResponseDTO();
+            logger.error(e.getMessage(), e);
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "ip/dataCapture/saveData", method = RequestMethod.PUT)
+    public @ResponseBody CustomElementSaveResponseDTO saveCustomElementDataForIp(@RequestBody IpCustomDataSaveRequestDTO request) {
+        CustomElementSaveResponseDTO response = null;
+        try {
+            if(request != null && request.validate()){
+                response = customDataCaptureService.saveIpCustomData(request);
+            }
+        } catch (Throwable e) {
+            response = new CustomElementSaveResponseDTO();
+            logger.error(e.getMessage(), e);
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "ri/dataCapture/getSavedData", method = RequestMethod.PUT)
+    public @ResponseBody RiCustomDataGetResponseDTO getSavedCustomElementDataForRi(@RequestBody RiCustomDataGetRequestDTO request) {
+        RiCustomDataGetResponseDTO response = null;
+        try {
+            if(request != null && request.validate()){
+                response = customDataCaptureService.getRiCustomElementsData(request);
+            }
+        } catch (Exception e) {
+            response = new RiCustomDataGetResponseDTO();
+            logger.error(e.getMessage(), e);
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "ri/dataCapture/saveData", method = RequestMethod.PUT)
+    public @ResponseBody CustomElementSaveResponseDTO saveCustomElementDataForRi(@RequestBody RiCustomDataSaveRequestDTO request) {
+        CustomElementSaveResponseDTO response = null;
+        try {
+            if(request != null && request.validate()){
+                response = customDataCaptureService.saveRiCustomData(request);
+            }
+        } catch (Throwable e) {
+            response = new CustomElementSaveResponseDTO();
+            logger.error(e.getMessage(), e);
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+    
     @RequestMapping(value = "/dataCapture/findElements", method = RequestMethod.PUT)
     public @ResponseBody FindCustomElementsResponseDTO findElements(@RequestBody FindCustomElementsRequestDTO request){
         FindCustomElementsResponseDTO response = new FindCustomElementsResponseDTO();
@@ -272,6 +440,36 @@ public class CustomDataCaptureController {
             }
         } catch (Exception e) {
             response = new DataSegmentAuditTrailDTO();
+            logger.error(e.getMessage(), e);
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "ca/dataCapture/getSavedData", method = RequestMethod.PUT)
+    public @ResponseBody CaCustomDataGetResponseDTO getSavedCustomElementDataForCa(@RequestBody CaCustomDataGetRequestDTO request) {
+        CaCustomDataGetResponseDTO response = null;
+        try {
+            if(request != null && request.validate()){
+                response = customDataCaptureService.getCaCustomElementsData(request);
+            }
+        } catch (Exception e) {
+            response = new CaCustomDataGetResponseDTO();
+            logger.error(e.getMessage(), e);
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "ca/dataCapture/saveData", method = RequestMethod.PUT)
+    public @ResponseBody CustomElementSaveResponseDTO saveCustomElementDataForCa(@RequestBody CaCustomDataSaveRequestDTO request) {
+        CustomElementSaveResponseDTO response = null;
+        try {
+            if(request != null && request.validate()){
+                response = customDataCaptureService.saveCaCustomData(request);
+            }
+        } catch (Throwable e) {
+            response = new CustomElementSaveResponseDTO();
             logger.error(e.getMessage(), e);
             response.setMessage(e.getMessage());
         }

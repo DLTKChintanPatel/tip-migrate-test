@@ -546,6 +546,20 @@ public class ReceivingDAO extends BaseDAO {
         return riRecord;
     }
 
+    public RiRecord getRiRecord(String businessUnit, Long releaseNum, String poNumber, Long lineNumber) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(RiRecord.class);
+
+        cr.add(Restrictions.eq("releaseNum", releaseNum));
+        cr.add(Restrictions.eq("poNumber", poNumber));
+        cr.add(Restrictions.eq("lineNumber", lineNumber));
+
+
+        cr.add(Restrictions.eq("businessUnit", businessUnit));
+        RiRecord riRecord = (RiRecord)cr.uniqueResult();
+        return riRecord;
+    }
+
     @Transactional
     public String[] getRiRecordCertInfo(List<String> buList, String supplier, String siteCode, String partNum, String mfgPart, String hostOrg) {
         Session session = sessionFactory.getCurrentSession();
@@ -721,6 +735,26 @@ public class ReceivingDAO extends BaseDAO {
         criteria.orderBy(builder.desc(root.get("revision")));
 
         List<RiRecordAudit> response = session.createQuery(criteria).getResultList();
+
+        return response;
+    }
+    
+    public List<RiTransactHist> getRiTransactHistList(Session session, String businessUnit, String receiverNum) {
+        CriteriaBuilder builder = session.getCriteriaBuilder();
+        CriteriaQuery<RiTransactHist> criteria = builder.createQuery(RiTransactHist.class);
+        Root<RiTransactHist> root = criteria.from(RiTransactHist.class);
+
+        final List<Predicate> predicates = new ArrayList<>(2);
+
+        predicates.add(builder.equal(root.get("businessUnit"),businessUnit));
+        
+        predicates.add(builder.equal(root.get("receiverNum"), receiverNum));
+
+        criteria.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
+
+        criteria.orderBy(builder.desc(root.get("revision")));
+
+        List<RiTransactHist> response = session.createQuery(criteria).getResultList();
 
         return response;
     }
@@ -973,7 +1007,7 @@ public class ReceivingDAO extends BaseDAO {
             if(item[72] != null) {
                 dto.setResultAttachmentGrp(((BigDecimal)item[72]).longValue());
             }
-            dto.setNumResultSn(Long.valueOf(((Number)item[75]).toString()));
+            dto.setNumResultSn(!isNull(item[75]) ? Long.valueOf(((Number)item[75]).toString()) : 0);
 
             if(item[22] != null) {
                 // RI_CRITERIA
@@ -982,7 +1016,7 @@ public class ReceivingDAO extends BaseDAO {
                 dto.setAttachmentGrpViewable(((BigDecimal)item[24]).longValue());
                 dto.setComponentPartNumber((String)item[25]);
                 dto.setComponentPartDesc((String)item[26]);
-                dto.setInstMtsn(((BigDecimal)item[28]).longValue());
+                dto.setInstMtsn(!isNull(item[28]) ? ((BigDecimal)item[28]).longValue() : 0);
                 dto.setMeasurementReq((String)item[29]);
 
                 if(item[41] != null) {
@@ -1010,7 +1044,7 @@ public class ReceivingDAO extends BaseDAO {
                 dto.setAttachmentGrp(((BigDecimal)item[31]).longValue());
                 dto.setAttachmentGrpTemplate(((BigDecimal)item[32]).longValue());
                 dto.setAttachmentGrpViewable(((BigDecimal)item[33]).longValue());
-                dto.setInstMtsn(((BigDecimal)item[35]).longValue());
+                dto.setInstMtsn(!isNull(item[35]) ? ((BigDecimal)item[35]).longValue() : 0);
                 dto.setMeasurementReq((String)item[36]);
 
                 if(item[42] != null) {

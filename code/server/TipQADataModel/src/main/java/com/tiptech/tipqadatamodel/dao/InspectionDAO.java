@@ -1,4 +1,4 @@
-// LINT_TAG D18645685B71E76C6DB3375ECCC1CA0ADB3B73C4FEE711E72F0C093D2B596426
+// LINT_TAG 4BABD937D8C55E9EB75E20683D4A91F21167F6F821CF043C67AC0AA136AA20AA
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GDefectCodes;
@@ -26,6 +26,7 @@ import com.tiptech.tipqadatamodel.domain.RiCommCrit;
 import com.tiptech.tipqadatamodel.domain.RiCommCritHist;
 import com.tiptech.tipqadatamodel.domain.RiCriteria;
 import com.tiptech.tipqadatamodel.domain.RiNumResult;
+import com.tiptech.tipqadatamodel.domain.SnSetup;
 import com.tiptech.tipqadatamodel.domain.ZNextId;
 import com.tiptech.tipqadatamodel.domain.facade.IpCommCritIntfc;
 import com.tiptech.tipqadatamodel.domain.facade.IpCriteriaIntfc;
@@ -37,6 +38,7 @@ import com.tiptech.tipqadatamodel.dto.FaiDTO;
 import com.tiptech.tipqadatamodel.dto.GetIpCriteriaHistAuditTrailResponseDTO;
 import com.tiptech.tipqadatamodel.dto.IPInspectRecord;
 import com.tiptech.tipqadatamodel.dto.IpSpecificCriteriaRequestDTO;
+import com.tiptech.tipqadatamodel.dto.IpTraceableHistoryResponseDTO;
 import com.tiptech.tipqadatamodel.dto.QueryOptionsDTO;
 import com.tiptech.tipqadatamodel.dto.SelectDTO;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
@@ -327,6 +329,10 @@ public class InspectionDAO extends BaseDAO {
 
         List<IpResultAudit> ipResultAuditList = cr.list();
         return ipResultAuditList;
+    }
+    
+    public void saveIpCriteria ( Session session, IpCriteria ipCriteria ) throws Exception {
+        session.saveOrUpdate( ipCriteria );
     }
 
     // This method saves the Ip Criteria when using criteria in the inspection
@@ -2430,7 +2436,7 @@ public class InspectionDAO extends BaseDAO {
         sql.append( "FROM IP_FIRST_RECEIPT \n" );
         sql.append( "LEFT JOIN IP_RECORD ON IP_RECORD.BUSINESS_UNIT = IP_FIRST_RECEIPT.BUSINESS_UNIT \n" );
         sql.append( "      AND IP_RECORD.IPSN = IP_FIRST_RECEIPT.IPSN \n" );
-        sql.append( "WHERE IP_FIRST_RECEIPT.BUSINESS_UNIT in ( :bus ) \n " );
+        sql.append( "WHERE IP_FIRST_RECEIPT.BUSINESS_UNIT IN ( :bus ) \n " );
         
         for ( String item : criteria ) {
             sql.append( "AND " );
@@ -2642,7 +2648,10 @@ public class InspectionDAO extends BaseDAO {
     
     public IpCriteria getIpCriteria(long critSn, String busUnit) {
         Session session = sessionFactory.getCurrentSession();
-
+        return getIpCriteria(session, critSn, busUnit);
+    }
+    
+    public IpCriteria getIpCriteria(Session session, long critSn, String busUnit) {
         CriteriaBuilder builder = session.getCriteriaBuilder();
         CriteriaQuery<IpCriteria> criteria = builder.createQuery(IpCriteria.class);
         Root<IpCriteria> root = criteria.from(IpCriteria.class);
@@ -2768,5 +2777,94 @@ public class InspectionDAO extends BaseDAO {
         return responseList;
     }
     
+    public SnSetup getIpSnSetup(String businessUnit) {
+        StringBuilder sb = new StringBuilder(1024);
+        sb.append("SELECT * FROM SN_SETUP WHERE SNSETUP_SN = ");
+        sb.append(" (SELECT MAX(SNSETUP_SN) FROM SN_SETUP WHERE (BUSINESS_UNIT = :businessUnit )) AND (BUSINESS_UNIT =  :businessUnit )");
+        Session session = sessionFactory.getCurrentSession();
+        SQLQuery query = session.createSQLQuery(sb.toString());
+        query.addEntity(SnSetup.class);
+        query.setParameter("businessUnit", businessUnit);
+        SnSetup response = (SnSetup) query.uniqueResult();
+        return response;
+    }
     
+    public List<IpTraceableHistoryResponseDTO> getIpTraceableHistoryList(String workOrder, String serialNumber, String partNumber, List<String> businessUnitList){
+        List<IpTraceableHistoryResponseDTO> response = new ArrayList<>();
+        StringBuilder sql = new StringBuilder(3000);
+        sql.append( "SELECT ");
+        sql.append( "SN_TRANS_HIST.CONCATENATED_UID, ");
+        sql.append( "SN_TRANS_HIST.DATE_CODE, ");
+        sql.append( "SN_TRANS_HIST.HEAT_CODE, ");
+        sql.append( "SN_TRANS_HIST.LOT_CODE, ");
+        sql.append( "SN_TRANS_HIST.OPERATOR, ");
+        sql.append( "SN_TRANS_HIST.PART_NUMBER, ");
+        sql.append( "SN_TRANS_HIST.REVISION, ");
+        sql.append( "SN_TRANS_HIST.STEP_ORDER, ");
+        sql.append( "SN_TRANS_HIST.STORED_UID, ");
+        sql.append( "SN_TRANS_HIST.WORK_CENTER, ");
+        sql.append( "SN_TRANS_HIST.WORK_ORDER, ");
+        sql.append( "SN_TRANS_HIST.NCNUMBER, ");
+        sql.append( "SN_TRANS_HIST.OPERATION, ");
+        sql.append( "SN_TRANS_HIST.PART_REV, ");
+        sql.append( "SN_TRANS_HIST.DEFECTNUM, ");
+        sql.append( "SN_TRANS_HIST.STEP_ORDER_SUB, ");
+        sql.append( "SN_TRANS_HIST.WHO_MODIFIED, ");
+        sql.append( "SN_TRANS_HIST.DATE_MODIFIED, ");
+        sql.append( "SN_TRANS_HIST.OPDATETIME, ");
+        sql.append( "SN_TRANS_HIST.COMPONENT, ");
+        sql.append( "SN_TRANS_HIST.COMPVEND, ");
+        sql.append( "SN_TRANS_HIST.DEFECT_QTY, ");
+        sql.append( "SN_TRANS_HIST.SERIALNUM, ");
+        sql.append( "SN_TRANS_HIST.IS_TEXT_REVISED, ");
+        sql.append( "SN_TRANS_HIST.RETEST_INSP, ");
+        sql.append( "SN_TRANS_HIST.PREV_WORK_ORDER, ");
+        sql.append( "SN_TRANS_HIST.OPERRESP, ");
+        sql.append( "SN_TRANS_HIST.IS_ATTACHMENT_REVISED, ");
+        sql.append( "SN_TRANS_HIST.SN_TRANS_HIST_PK, ");
+        sql.append( "SN_TRANS_HIST.TRANS_HIST_MTSN, ");
+        sql.append( "SN_TRANS_HIST.ATTACHMENT_GRP, ");
+        sql.append( "SN_TRANS_HIST.NCSN, ");
+        sql.append( "SN_TRANS_HIST.BUSINESS_UNIT, ");
+        sql.append( "IP_RECORD.IPSN, ");
+        sql.append( "NCLINE_D.REFERENCE_DESIGNATOR, ");
+        sql.append( "IP_TIME.DURATION ");
+        sql.append( "FROM SN_TRANS_HIST ");
+        sql.append( "LEFT JOIN IP_RECORD ");
+        sql.append( "ON (IP_RECORD.WORK_ORDER = SN_TRANS_HIST.WORK_ORDER AND IP_RECORD.PART_NUMBER = SN_TRANS_HIST.PART_NUMBER AND IP_RECORD.BUSINESS_UNIT IN (:businessUnitList)) ");
+        sql.append( "LEFT JOIN NCLINE_D ");
+        sql.append( "ON (NCLINE_D.NCSN = SN_TRANS_HIST.NCSN AND NCLINE_D.BUSINESS_UNIT IN (:businessUnitList)) ");
+        sql.append( "LEFT JOIN IP_TIME ");
+        sql.append( "ON (IP_TIME.IPSN = IP_RECORD.IPSN AND IP_TIME.BUSINESS_UNIT IN (:businessUnitList)) ");
+        sql.append( "WHERE  ");
+        sql.append( "SN_TRANS_HIST.R_STATUS = 'A' ");
+        if(!isNullorEmpty(workOrder)) {
+            sql.append( "AND SN_TRANS_HIST.WORK_ORDER = :workOrder  ");
+        }
+        if(!isNullorEmpty(serialNumber)) {
+            sql.append( "AND SN_TRANS_HIST.SERIALNUM = :serialNumber  ");
+        }
+        if(!isNullorEmpty(partNumber)) {
+            sql.append( "AND SN_TRANS_HIST.PART_NUMBER = :partNumber ");
+        }
+        sql.append( "AND SN_TRANS_HIST.BUSINESS_UNIT IN (:businessUnitList) ");
+        
+        Session session = sessionFactory.getCurrentSession();
+        NativeQuery query = session.createNativeQuery(sql.toString());
+        if ( !isNullorEmpty( workOrder ) ) {
+            query.setParameter( "workOrder", workOrder );
+        }
+        if ( !isNullorEmpty( serialNumber ) ) {
+            query.setParameter( "serialNumber", serialNumber );
+        }
+        if ( !isNullorEmpty( partNumber ) ) {
+            query.setParameter( "partNumber", partNumber );
+        }
+        query.setParameterList("businessUnitList", businessUnitList);
+        List<Object[]> records = query.list();
+        for(Object[] record : records){
+            response.add(new IpTraceableHistoryResponseDTO(record));
+        }
+        return response;
+    }
 }

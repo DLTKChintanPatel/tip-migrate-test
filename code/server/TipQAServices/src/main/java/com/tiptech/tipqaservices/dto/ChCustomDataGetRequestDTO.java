@@ -62,7 +62,7 @@ public class ChCustomDataGetRequestDTO {
     public boolean validate() throws Exception {
         boolean result;
         if (this.getChsn()== 0 && StringHelper.isNullorEmpty(this.getScreenName()) && StringHelper.isNullorEmpty(this.getBusinessUnit())) {
-            String message = "Nc custom element get saved data request expects a value for the following : \nReceived the values :"
+            String message = "CH custom element get saved data request expects a value for the following : \nReceived the values :"
                     +"\nCHSN : " + this.getChsn()
                     +"\nbusinessUnit : " + this.getBusinessUnit()
                     +"\nscreenName : " + this.getScreenName();
