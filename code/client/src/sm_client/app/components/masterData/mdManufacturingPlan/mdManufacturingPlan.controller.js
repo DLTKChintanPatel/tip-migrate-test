@@ -1,4 +1,4 @@
-// LINT_TAG ACF7388F6BB2C3A799222B744010237725D160580C881157D959F7BF04A3B293
+// LINT_TAG B35BE7EF267405CCC14062AB8F23271A75DB5D7C78DE360B19AFE2C4FC6FD5A9
 'use strict';
 
 import masterDataController from '../masterData.controller';
@@ -179,10 +179,17 @@ class MdManufacturingPlanController extends masterDataController {
         this.setRecord();
     }
 
+    disabledCancelPlanRivision() {
+        return this.objectIsEmpty(this.domain.currentSelectedRecord) || this.domain.currentSelectedRecord.planApprovalStatus == 'APPROVED'
+        || this.domain.currentSelectedRecord.planRevision != this.domain.currentSelectedRecord.latestPlanRevision
+        || this.objectIsEmpty(this.domain.mdSetup) || this.domain.mdSetup.alwEditMfgPlan == 'F';
+    }
+
     disabledPriorReleasedPlan() {
-        return this.objectIsEmpty(this.domain.currentSelectedRecord) || this.domain.currentSelectedRecord.planApprovalStatus == 'APPROVED' || this.domain.currentSelectedRecord.planRevision < 2
-        || this.domain.mdSetup.alwPriorRlsPlan == 'F' || this.domain.currentSelectedRecord.priorPlanOnHoldValue == 'T'
-        || this.domain.currentSelectedRecord.planRevision != this.domain.currentSelectedRecord.latestPlanRevision;
+        return this.objectIsEmpty(this.domain.currentSelectedRecord) || this.domain.currentSelectedRecord.planApprovalStatus == 'APPROVED'
+        || this.domain.currentSelectedRecord.planRevision < 2 || this.domain.currentSelectedRecord.priorPlanOnHoldValue == 'T'
+        || this.domain.currentSelectedRecord.planRevision != this.domain.currentSelectedRecord.latestPlanRevision
+        || this.objectIsEmpty(this.domain.mdSetup) || this.domain.mdSetup.alwPriorRlsPlan == 'F';
     }
 
     canUpdatePlan() {
@@ -225,19 +232,22 @@ class MdManufacturingPlanController extends masterDataController {
     }
 
     cancelPlanRevision() {
-        let params = {
-            manufacturingPlan: this.domain.currentSelectedRecord,
-            businessUnit: this.userData.businessUnit
-        }
-
-        this.service.cancelManufacturingPlanRevision(params).then(data => {
-            if(data.message) {
-                this.showWarningMessage(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
-            } else {
-                alert("OK");
+        this.showWarningMessage('CANCEL_PLAN_REVISION_WARNING_MESSAGE', this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
+            if(response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                let params = {
+                    manufacturingPlan: this.domain.currentSelectedRecord,
+                    businessUnit: this.userData.businessUnit
+                }
+        
+                this.service.cancelManufacturingPlanRevision(params).then(data => {
+                    if(data.message) {
+                        this.showWarningMessage(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
+                    } else {
+                        this.removeFromGrid();
+                    }
+                })
             }
-        })
-
+        });
     }
 
     applyPriorReleasedPlan() {
@@ -264,8 +274,6 @@ class MdManufacturingPlanController extends masterDataController {
         this.service.applyPriorReleasedManufacturingPlan(params).then(data => {
             if(data.message) {
                 this.showWarningMessage(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
-            } else {
-                alert("OK");
             }
         });
     }
@@ -277,7 +285,7 @@ class MdManufacturingPlanController extends masterDataController {
             partRevision: this.domain.currentSelectedRecord.partRevision,
             disablePartRevision: true,
             alternate: this.domain.currentSelectedRecord.alternate,
-            alternate: true
+            disableAlternate: true
         }
         openWorkOrderFindForm(this, null, null, null, true, findForm, true);
         angular.element('WorkOrderFind').modal('show');
