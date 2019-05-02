@@ -1,4 +1,4 @@
-// LINT_TAG 36DC6B6C3CD5BFE43DDA1B6A4ADCEF5844217074CE773CDAE4A65CE52784D158
+// LINT_TAG 6D2007EC041050BE264D9CA2F4DAEB63CD3F4CE9601E43CCB30CD7EF3979A1A1
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
@@ -824,6 +824,7 @@ public class ManufacturingPlanService {
                 
                 if(stepsToInactive != null) {
                     for(GRouteOperationSteps step: stepsToInactive) {
+                        //Check Duplication
                         if(operationToInactive.stream()
                                 .filter(item -> Objects.equals(item.getPlanNumber(), step.getPlanNumber())
                                 && Objects.equals(item.getPlanRevision(), step.getPlanRevision())
@@ -846,7 +847,6 @@ public class ManufacturingPlanService {
                             operationToInactive.add(gOp);
                         }
                     }
-                    //Check Duplication
                     objectsToDelete.addAll(stepsToInactive);
                 }
 
@@ -861,19 +861,20 @@ public class ManufacturingPlanService {
                 }
             }
             
-            GRouteCode routeCodeToActive = gRouteCodeDAO.getLatestRouteCodeByManufacturingPlan(
-                    previousApprovedManufacturingPlan.getPlanNumber(),
-                    previousApprovedManufacturingPlan.getPlanRevision(),
-                    businessUnitList);
-            
-            if(routeCodeToActive != null) {
-                routeCodeToActive.setRStatus("A");
-                objectsToSaveOrUpdate.add(routeCodeToActive);
+            if(previousApprovedManufacturingPlan != null) {
+                GRouteCode routeCodeToActive = gRouteCodeDAO.getLatestRouteCodeByManufacturingPlan(
+                        previousApprovedManufacturingPlan.getPlanNumber(),
+                        previousApprovedManufacturingPlan.getPlanRevision(),
+                        businessUnitList);
+
+                if(routeCodeToActive != null) {
+                    routeCodeToActive.setRStatus("A");
+                    objectsToSaveOrUpdate.add(routeCodeToActive);
+                }
             }
             //RouteCode
             
             //Specific Instruction
-            
             List<SnSpecInstructions> specificInstructionToInactive = gRouteCodeDAO.getSnSpecInstructionByPlan(
                     businessUnitList,
                     manufacturingPlanToCancel.getPlanNumber(),
@@ -889,24 +890,27 @@ public class ManufacturingPlanService {
                 objectsToSaveOrUpdate.addAll(specificInstructionToInactive);
             }
             
-            //Specific Instruction
-            List<SnSpecInstructions> specificInstructionToActivate = shopFloorDAO.getSpecificInstructionsByPlan(
-                    previousApprovedManufacturingPlan.getPlanNumber(),
-                    previousApprovedManufacturingPlan.getPlanRevision(),
-                    businessUnitList,
-                    "I");
             
-            if(specificInstructionToActivate != null && specificInstructionToActivate.size() > 0) {
-                specificInstructionToActivate = specificInstructionToActivate.stream()
-                        .map(item -> {
-                            item.setRStatus("A");
-                            return item;
-                        })
-                        .collect(Collectors.toList());
+            if(previousApprovedManufacturingPlan != null) {
+                List<SnSpecInstructions> specificInstructionToActivate = shopFloorDAO.getSpecificInstructionsByPlan(
+                        previousApprovedManufacturingPlan.getPlanNumber(),
+                        previousApprovedManufacturingPlan.getPlanRevision(),
+                        businessUnitList,
+                        "I");
+
+                if(specificInstructionToActivate != null && specificInstructionToActivate.size() > 0) {
+                    specificInstructionToActivate = specificInstructionToActivate.stream()
+                            .map(item -> {
+                                item.setRStatus("A");
+                                return item;
+                            })
+                            .collect(Collectors.toList());
 
 
-                objectsToSaveOrUpdate.addAll(specificInstructionToActivate);
+                    objectsToSaveOrUpdate.addAll(specificInstructionToActivate);
+                }
             }
+            //Specific Instruction
             
             manufacturingPlanDAO.cancelManufacturingPlanRevision(objectsToSaveOrUpdate, objectsToDelete, operationToInactive);
             response.setManufacturingPlan(manufacturingPlanDAO.getLatestManufacturingPlan(manufacturingPlanToCancel.getPlanNumber(), manufacturingPlanToCancel.getBusinessUnit(), businessUnitList));

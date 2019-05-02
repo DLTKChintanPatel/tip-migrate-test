@@ -9769,3 +9769,4 @@ SELECT_ROUTING_STEPS = Select Routing Steps
 WOULD_YOU_LIKE_TO_COPY_MATCHING_NONHOST_OPERATION_STEP_RELATION_RECORDS_ONTO_THE_CURRENT_ROUTING = Would you like to copy matching non-host Operation Step Relation Records onto the current Routing?
 YOU_ARE_ABOUT_TO_INCREMENT_THE_PLAN_REVISION_AND_CHANGE_THE_PLAN_APPROVAL_STATUS_TO_NEW_DO_YOU_WISH_TO_CONTINUE = You are about to increment the Plan Revision and change the Plan Approval Status to NEW. Do you wish to continue?
 APPLY_PRIOR_RELEASED_PLAN_WARNING_MESSAGE = You are about to apply a prior released plan to matching Work Orders that have no Operation Step Relations. Do you wish to continue?
+CANCEL_PLAN_REVISION_WARNING_MESSAGE = You are about to cancel the unapproved Plan Revision. Do you wish to continue?
