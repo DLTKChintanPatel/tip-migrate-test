@@ -91,6 +91,47 @@ class dataSegmentDetailService {
         return columns;
     }
 
+    getInvItemNumberGridColumns(lang){
+        let columns = [
+            {
+                alignment: 'center',
+                dataField: 'inventoryItemNumber',
+                caption: lang.INVENTORY_ITEM_NUMBER
+            },
+            {
+                alignment: 'center',
+                dataField: 'partNumber',
+                caption: lang.PART_NUMBER
+            },
+            {
+                alignment: 'center',
+                dataField: 'partDesc',
+                caption: lang.DESCRIPTION
+            },
+            {
+                alignment: 'center',
+                dataField: 'shelfLifeExpirationDate',
+                dataType: 'date',
+                caption: lang.EXPIRATION_DATE
+            },
+            {
+                alignment: 'center',
+                dataField: 'revisedBy',
+                caption: lang.REVISED_BY
+            },
+            {
+                alignment: 'center',
+                dataField: 'dateRevised',
+                caption: lang.DATE_REVISED
+            }
+        ];
+        return columns;
+    }
+
+    getInventoryItemNumberRecords(params){
+        return this.dataService.getInventoryItemNumberRecords(params).then(result => result.data);
+    }
+    
     static factory ( dataService ) {
         return new dataSegmentDetailService( dataService );
     }

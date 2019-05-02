@@ -1,0 +1,495 @@
+// LINT_TAG E48A60D95EE8053AC6D60308BF120E81C8631069DC1AB417706E813FCF253F0
+'use strict';
+import ComponentController from './../../components.controller';
+import {openLoginIdFindForm} from './../../common/loginIdFindForm/loginIdFindForm.controller';
+import moment from 'moment';
+class InventoryMasterController extends ComponentController {
+    constructor(name, dataService, $state, $q, $scope, inventoryMasterDomain, inventoryMasterService, $stateParams, $compile, $timeout, messageDialogBoxService) {
+        super(name, dataService, $state, $q, $scope);
+        this.domain = inventoryMasterDomain;
+        this.inventoryMasterService = inventoryMasterService;
+        this.messageDialogBoxService = messageDialogBoxService;
+        this.dataService = dataService;
+        this.$compile = $compile;
+        this.$scope = $scope;
+        this.Scope = $scope.vm;
+        this.timeout = $timeout;
+        this.name = name;
+        this.vari = this.dataService.returnLanguage();
+        this.userData = this.dataService.getUser().getUserData();
+        this.domain.isImUpdating = false;
+        this.domain.isImCreating = false;
+        if (!this.vari) {
+            this.initLanguage(this.timeout);
+        }
+
+        $scope.$on('UPDATE_LANG', function (event, arg) {
+            self.vari = self.dataService.returnLanguage();
+        });
+
+        $scope.$on('tip:logout', (event) => {
+            this.removeOrAddListeners(false);
+            let doLogout = this.cleanup('tip:logout');
+            if (angular.isUndefined(doLogout)) {
+                doLogout = true;
+            }
+            if (doLogout) {
+                this.logout(true);
+            } else {
+                this.springlogout();
+            }
+        });
+
+        this.getPwAdmin();
+        this.getImSetup();
+        this.activate();
+        this.setRequalificationAttachmentConfig();
+        this.setChangeStatusAttachmentConfig();
+        this.setAccess();
+        this.getActiveStatuses();
+    }
+
+    disableChangeStatus() {
+        return !this.domain.currentSelectedIM.inventoryItemNumber || !this.domain.activeStatuses.includes(this.domain.currentSelectedIM.inventoryStatus);
+    }
+
+    getActiveStatuses() {
+        const self = this;
+        this.dataService.getInvAndInInventoryStatuses({businessUnit: self.userData.businessUnit})
+            .then(data => {
+                self.domain.activeStatuses = data.data.statuses.sort();
+            });
+    }
+
+    getImSetup() {
+        const self = this;
+        let params = {
+            businessUnit: this.userData.businessUnit
+        };
+
+        this.dataService.getTcmImSetup(params)
+            .then(data => {
+                if (data.data.message) {
+                    this.messageDialogBoxService.show(data.data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
+                } else {
+                    self.domain.imSetup = data.data.imSetup;
+                }
+            });
+    }
+
+    getPwAdmin() {
+        const self = this;
+        let params = {
+            businessUnit: this.userData.businessUnit,
+            moduleType: 'TCM'
+        };
+
+        this.dataService.getModuleSetupData(params)
+            .then(data => {
+                if (data.data.message) {
+                    this.messageDialogBoxService.show(data.data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
+                } else {
+                    self.domain.pwAdmin = data.data.tcmPwadmin;
+                }
+            });
+    }
+
+    setAccess() {
+        if (this.userData.menuAccessMap.TCMfrmInventoryMaster998 && this.userData.menuAccessMap.TCMfrmInventoryMaster998.accessType == 'E') {
+            this.domain.isScreenReadOnly = false;
+        } else {
+            this.domain.isScreenReadOnly = true;
+        }
+    }
+
+    setRequalificationAttachmentConfig() {
+        this.requalificationAttachSettings = {
+            'isViewOnly': this.domain.isScreenReadOnly,
+            'moduleType': 'TCM',
+            'canInsertAttachment': true,
+            'maxAttachmentSize': 2,
+            'allowProprietary': false,
+            'canShowProprietary': true,
+            'businessUnit': '',
+            'attachmentGrp': 0,
+            'viewingDoc': false
+        };
+        this.requalificationAttachSettings.attachmentGrp = this.domain.requalificationAttachmentGrp;
+        this.setupAttachBars(this.requalificationAttachSettings);
+    }
+
+    saveRequalificationAttachments(attachmentGrp) {
+        this.domain.requalificationAttachmentGrp = attachmentGrp;
+    }
+
+    setChangeStatusAttachmentConfig() {
+        this.changeStatusAttachmentSettings = {
+            'isViewOnly': this.domain.isScreenReadOnly,
+            'moduleType': 'TCM',
+            'canInsertAttachment': true,
+            'maxAttachmentSize': 2,
+            'allowProprietary': false,
+            'canShowProprietary': true,
+            'businessUnit': '',
+            'attachmentGrp': 0,
+            'viewingDoc': false
+        };
+        this.changeStatusAttachmentSettings.attachmentGrp = this.domain.currentSelectedIM.changeStatusAttachmentGrp;
+        this.setupAttachBars(this.changeStatusAttachmentSettings);
+    }
+
+    saveChangeStatusAttachment(attachmentGrp) {
+        this.domain.currentSelectedIM.changeStatusAttachmentGrp = attachmentGrp;
+    }
+
+    openChangeStatusPrompt() {
+        const self = this;
+        self.getMemoText();
+        self.domain.statusChangedBy = this.userData.loginId;
+        self.domain.inventoryStatus = this.domain.currentSelectedIM.inventoryStatus;
+        angular.element('#changeStatus').modal('show');
+    }
+
+    changeStatusClickOk() {
+        const self = this;
+        angular.element('#changeStatus').modal('hide');
+        self.changeStatus();
+    }
+
+    changeStatus() {
+        const self = this;
+        const params = {
+            inventory: {},
+            businessUnit: self.userData.businessUnit,
+            commentUpdated: true,
+            commentText: self.domain.changeStatusComment,
+            isNew: false
+        };
+
+        Object.assign(params.inventory, self.domain.currentSelectedIM);
+        params.inventory.dateRevised = self.dateToFrmtDate(new Date());
+        params.inventory.revision = self.domain.currentSelectedIM.revision + 1;
+        params.inventory.revisedBy = self.domain.statusChangedBy;
+        params.inventory.inventoryStatus = self.domain.inventoryStatus;
+
+        self.formateBeforeSaving(params);
+
+        self.dataService.saveOrUpdateInventory(params)
+            .then(() => {
+                Object.assign(self.domain.currentSelectedIM, params.inventory);
+                self.domain.currentInventoryMasterListGridResults[self.domain.currentIMIndex] = self.domain.currentSelectedIM;
+                self.domain.inventoryMasterListGridData[self.domain.currentIMIndex] = self.domain.currentSelectedIM;
+            })
+    }
+
+    formateBeforeSaving(params) {
+        const self = this;
+        if (!params.inventory.dateRevised) {
+            params.inventory.dateRevised = self.dateToFrmtDate(new Date());
+        }
+
+        if (self.domain.recordEdited && !self.domain.newRecord) {
+            params.inventory.revision++;
+            params.inventory.revisedBy = self.userData.loginId;
+        }
+
+        if (self.domain.newRecord) {
+            params.inventory.dateOfInventory = self.dateToFrmtDate(new Date());
+            params.inventory.shelfLifeExpirationDate = self.dateToFrmtDate(new Date(moment().add(self.record.shelfLife, 'd')));
+        }
+
+        if (typeof params.inventory.dateOfInventory === 'object') {
+            params.inventory.dateOfInventory = self.dateToFrmtDate(params.inventory.dateOfInventory);
+        }
+
+        if (typeof params.inventory.dateRevised === 'object') {
+            params.inventory.dateRevised = self.dateToFrmtDate(params.inventory.dateRevised);
+        }
+
+        if (typeof params.inventory.shelfLifeExpirationDate === 'object') {
+            params.inventory.shelfLifeExpirationDate = self.dateToFrmtDate(params.inventory.shelfLifeExpirationDate);
+        }
+
+        if (typeof params.inventory.dateReceiverCompleted === 'object') {
+            params.inventory.dateReceiverCompleted = self.dateToFrmtDate(params.inventory.dateReceiverCompleted);
+        }
+    }
+
+    getMemoText() {
+        if (this.domain.currentSelectedIM.commentMtsn && this.domain.currentSelectedIM.commentMtsn > 0) {
+            let params = {
+                rStatus: 'A',
+                mtsn: this.domain.currentSelectedIM.commentMtsn,
+                moduleType: 'TCM',
+                businessUnit: this.userData.businessUnit
+            };
+            this.dataService.getMemo(params)
+                .then(data => {
+                    if (data.data.message) {
+                        this.scope.$emit('SET_WARNING_MESS', data.data.message);
+                        angular.element('#warningMess').modal('show');
+                    } else {
+                        this.domain.changeStatusComment = data.data.memoHtml;
+                    }
+                });
+        }
+        else {
+            this.memoText = '';
+        }
+    }
+
+    activate() {
+        super.activate();
+    }
+
+    prevRecord() {
+        if (this.domain.currentInventoryMasterListGridResults && this.domain.currentInventoryMasterListGridResults.length > 1 && this.domain.currentIMIndex > 0) {
+            this.domain.currentIMIndex--;
+            this.setRecord(this.domain.currentInventoryMasterListGridResults[this.domain.currentIMIndex]);
+        }
+    }
+
+    nextRecord() {
+        if (this.domain.currentInventoryMasterListGridResults && this.domain.currentInventoryMasterListGridResults.length > 1 && this.domain.currentIMIndex < this.domain.currentInventoryMasterListGridResults.length - 1) {
+            this.domain.currentIMIndex++;
+            this.setRecord(this.domain.currentInventoryMasterListGridResults[this.domain.currentIMIndex]);
+        }
+    }
+
+    firstRecord() {
+        if (this.domain.currentInventoryMasterListGridResults && this.domain.currentInventoryMasterListGridResults.length > 1) {
+            this.domain.currentIMIndex = 0;
+            this.setRecord(this.domain.currentInventoryMasterListGridResults[this.domain.currentIMIndex]);
+        }
+    }
+
+    lastRecord() {
+        if (this.domain.currentInventoryMasterListGridResults && this.domain.currentInventoryMasterListGridResults.length > 1) {
+            this.domain.currentIMIndex = this.domain.currentInventoryMasterListGridResults.length - 1;
+            this.setRecord(this.domain.currentInventoryMasterListGridResults[this.domain.currentIMIndex]);
+        }
+    }
+
+    setRecord(record) {
+        this.domain.currentSelectedIM = record;
+        this.$scope.$broadcast('INVENTORY_MASTER_RECORD_CHANGED');
+    }
+
+    allowFirst() {
+        return !this.domain.recordEdited && this.domain.currentIMIndex != 0 && this.domain.currentInventoryMasterListGridResults.length;
+    }
+
+    allowPrev() {
+        return !this.domain.recordEdited && this.domain.currentIMIndex != 0 && this.domain.currentInventoryMasterListGridResults.length;
+    }
+
+    allowNext() {
+        return !this.domain.recordEdited && this.domain.currentIMIndex != this.domain.currentInventoryMasterListGridResults.length - 1 && this.domain.currentInventoryMasterListGridResults.length;
+    }
+
+    allowLast() {
+        return !this.domain.recordEdited && this.domain.currentIMIndex != this.domain.currentInventoryMasterListGridResults.length - 1 && this.domain.currentInventoryMasterListGridResults.length;
+    }
+
+    allowRequalification() {
+        return this.domain.pwAdmin.allowInventoryRequalification === 'T' && this.domain.currentSelectedIM.requalificationLimit > 0 && this.domain.currentSelectedIM.requalificationPerformed < this.domain.currentSelectedIM.requalificationLimit;
+    }
+
+    canSave() {
+        return !this.domain.isScreenReadOnly && !this.domain.recordEdited;
+    }
+
+    canCancel() {
+        return !this.domain.isScreenReadOnly && !this.domain.recordEdited;
+    }
+
+    canCreate() {
+        return !this.domain.isScreenReadOnly && this.domain.recordEdited;
+    }
+
+    canDelete() {
+        return !this.domain.isScreenReadOnly && this.domain.recordEdited;
+    }
+
+    saveChanges() {
+        this.$scope.$broadcast('SAVE_CHANGES');
+    }
+
+    cancelChanges() {
+        this.clearFlags();
+        this.$scope.$broadcast('INVENTORY_MASTER_RECORD_CHANGED');
+    }
+
+    clearFlags() {
+        this.domain.recordEdited = false;
+        this.domain.newRecord = false;
+    }
+
+    createIm() {
+        this.domain.recordEdited = true;
+        this.domain.newRecord = true;
+        this.$scope.$broadcast('INVENTORY_MASTER_RECORD_CHANGED');
+        this.$state.go('app.inventorymaster.inventory');
+    }
+
+    openRequalificationPrompt() {
+        const self = this;
+        self.domain.requalifiedBy = this.userData.loginId;
+        angular.element('#requalification').modal('show');
+    }
+
+    openLoginIdFindForm() {
+        angular.element('#loginIdQuery').modal('show');
+        openLoginIdFindForm(this);
+        angular.element('#loginIdQuery').on('hide.bs.modal', () => {
+            angular.element('#loginIdQuery').on('hide.bs.modal', () => {
+            });
+        });
+    }
+
+    loginIdFindFormGridClickOK(selectedRowsData) {
+        angular.element('#loginIdQuery').modal('hide');
+        if (selectedRowsData && selectedRowsData.length > 0) {
+            this.domain.requalifiedBy = selectedRowsData[0].loginId;
+        }
+    }
+
+    saveRequalification() {
+        const self = this;
+        const params = {
+            requalificationRecord: {
+                inventoryItemNumber: self.domain.currentSelectedIM.inventoryItemNumber,
+                requalifiedBy: self.domain.requalifiedBy,
+                dateOfRequalification: self.dateToFrmtDate(new Date()),
+                authorizingDocument: self.domain.authorizingDocument,
+                currentShelfLifeExpirationDate: self.domain.currentSelectedIM.shelfLifeExpirationDate,
+                currrentRemainingRoomMinutes: self.domain.currentSelectedIM.remaininingRoomMinutes,
+                newShelfLifeExpirationDate: self.domain.newShelfLifeExpirationDate,
+                newRemainingRoomMinutes: self.domain.newRemainingRoomMinutes,
+                commentsMtsn: 0,
+                rStatus: 'A',
+                businessUnit: self.userData.businessUnit
+            },
+            commentText: self.domain.requalificationCommentText,
+            commentUpdated: self.domain.requalificationCommentUpdated,
+            businessUnit: self.userData.businessUnit,
+            rStatus: 'A'
+        };
+
+        self.formatRequalificationRecord(params.requalificationRecord);
+
+        self.validateRequalificationData(params.requalificationRecord)
+            .then(validationData => {
+                if (validationData.data === true) {
+                    self.dataService.requalifyInventory(params)
+                        .then(data => {
+                            if (data.message === 'INVALID_LOGIN_ID') {
+                                let warningMessage = self.vari[0].ENTER_VALID_LOGIN_ID;
+                                self.messageDialogBoxService.show(warningMessage, self.enums.MESSAGE_DIALOG_BOX.OK);
+                                angular.element('#requalifiedByInput').focus();
+                            } else {
+                                angular.element('#requalification').modal('hide');
+                                const newRequalificationPerformed = self.domain.currentSelectedIM.requalificationPerformed + 1;
+                                self.updateCurrentImAfterRequalification('requalificationPerformed', newRequalificationPerformed);
+                                self.updateCurrentImAfterRequalification('shelfLifeExpirationDate', self.domain.newShelfLifeExpirationDate);
+                                self.updateCurrentImAfterRequalification('remainingRoomMinutes', self.domain.newRemainingRoomMinutes);
+                                self.updateCurrentImAfterRequalification('dateRevised', new Date());
+                                self.domain.clearRequalificationData();
+                                self.$scope.$broadcast('INVENTORY_MASTER_RECORD_CHANGED');
+                            }
+                        });
+                } else {
+                    let warningMessage = validationData.warningMessage;
+                    self.messageDialogBoxService.show(warningMessage, self.enums.MESSAGE_DIALOG_BOX.OK);
+                    angular.element(validationData.focusElement).focus();
+                }
+            })
+    }
+
+    updateCurrentImAfterRequalification(key, value) {
+        const self = this;
+        self.domain.currentSelectedIM[key] = value;
+        self.domain.inventoryMasterListGridData[self.domain.currentIMIndex][key] = value;
+        self.domain.currentInventoryMasterListGridResults[self.domain.currentIMIndex][key] = value;
+    }
+
+    formatRequalificationRecord(record) {
+        const self = this;
+        if (typeof record.currentShelfLifeExpirationDate === 'object') {
+            record.currentShelfLifeExpirationDate = self.dateToFrmtDate(record.currentShelfLifeExpirationDate);
+        }
+
+        if (typeof record.newShelfLifeExpirationDate === 'object') {
+            record.newShelfLifeExpirationDate = self.dateToFrmtDate(record.newShelfLifeExpirationDate);
+        }
+    }
+
+    validateRequalificationData(record) {
+        const self = this;
+        const validationPromise = new Promise((resolve, reject) => {
+            if (!record.requalifiedBy) {
+                let warningMessage = self.vari[0].ENTER_VALID_LOGIN_ID;
+                resolve({data: false, warningMessage, focusElement: '#requalifiedByInput'});
+            } else if (!record.newShelfLifeExpirationDate) {
+                let warningMessage = self.vari[0].INVALID_NEW_SHELF_LIFE_EXPIRATION_DATE;
+                resolve({data: false, warningMessage, focusElement: '#newShelfLife'});
+            } else if (!record.newRemainingRoomMinutes) {
+                let warningMessage = self.vari[0].INVALID_NEW_REMAINING_ROOM_MINUTES;
+                resolve({data: false, warningMessage, focusElement: '#newRoomMinutes'});
+            } else {
+                resolve({data: true});
+            }
+        });
+
+        return validationPromise;
+    }
+
+    requalificationMemoEdit() {
+        this.domain.requalificationCommentUpdated = true;
+    }
+
+    deleteWarning() {
+        let warningMessage = this.vari[0].DELETE_REC_YES_NO;
+        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
+            .then(response => {
+                if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                    this.deleteOrReactivateSelectedRecord();
+                }
+            });
+    }
+
+    deleteOrReactivateSelectedRecord() {
+        const self = this;
+        let params = {
+            tcmInventoryPk: this.domain.currentSelectedIM.tcmInventoryPk,
+            businessUnit: this.userData.businessUnit,
+        };
+
+        this.dataService.deleteOrReactivateInventory(params).then(data => {
+            if (data.data.message) {
+                let warningMessage = data.data.message;
+                this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+            } else {
+                self.removeFromGrid();
+            }
+        });
+    }
+
+    removeFromGrid() {
+        this.domain.currentInventoryMasterListGridResults.splice(this.domain.currentIMIndex, 1);
+        this.domain.inventoryMasterListGridData = this.domain.inventoryMasterListGridData.filter(item => !angular.equals(item, this.domain.currentSelectedIM));
+        if (this.domain.currentInventoryMasterListGridResults.length == 0) {
+            this.domain.currentIMIndex = 0;
+            this.domain.currentSelectedIM = {};
+        } else if (this.domain.currentIMIndex == this.domain.currentInventoryMasterListGridResults.length) {
+            this.domain.currentIMIndex--;
+            this.setRecord(this.domain.currentInventoryMasterListGridResults[this.domain.currentIMIndex]);
+        } else {
+            this.setRecord(this.domain.currentInventoryMasterListGridResults[this.domain.currentIMIndex]);
+        }
+        this.domain.createMapSource();
+        this.$scope.$broadcast('INVENTORY_MASTER_RECORD_CHANGED');
+    }
+}
+
+export default InventoryMasterController;

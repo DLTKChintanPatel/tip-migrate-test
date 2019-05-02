@@ -26,6 +26,7 @@ import { openInProcessInspectionModule } from '../../../common/moduleSetup/inPro
 import { openStatisticalProcessControlModule } from '../../../common/moduleSetup/statisticalProcessControlModule/statisticalProcessControlModule.controller';
 import { openGageAndToolModule } from '../../../common/moduleSetup/gageAndToolModule/gageAndToolModule.controller';
 import { openShopFloorExecutionModule } from '../../../common/moduleSetup/shopFloorExecutionModule/shopFloorExecutionModule.controller';
+import { openTemperatureControlledInventoryModule } from '../../../common/moduleSetup/temperatureControlledInventoryModule/temperatureControlledInventoryModule.controller';
 
 class MenuItemAccessDetailsController extends MenuItemAccessController {
     constructor(dataService, menuItemAccessDomain, menuItemAccessDetailsService, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService) {
@@ -437,6 +438,9 @@ class MenuItemAccessDetailsController extends MenuItemAccessController {
                 break;
             case "SFE":
                 openShopFloorExecutionModule(this);
+                break;
+            case "TCM":
+                openTemperatureControlledInventoryModule(this);
                 break;
             default:
                 break;

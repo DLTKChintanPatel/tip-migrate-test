@@ -38,6 +38,8 @@ import customerFindForm from '../common/customerFindForm/customerFindForm';
 import warehouseFindForm from '../common/warehouseFindForm/warehouseFindForm';
 import partFamilyFindForm from '../common/partFamilyFindForm/partFamilyFindForm';
 import DataSegmentFindForm from './../common/dataSegmentFindForm/dataSegmentFindForm';
+import RIInventoryMaster from './receivingInspectionModals/RIInventoryMaster/RIInventoryMaster';
+import queryBuilder from './../common/queryBuilder/queryBuilder';
 
 import 'angular-ui-sortable';
 let receivingInspection = angular.module('app.receivinginspection', [
@@ -68,7 +70,9 @@ let receivingInspection = angular.module('app.receivinginspection', [
     RiAuditTrail.name,
     SourceCreate.name,
     InspectionLevelToLotQty.name,
-    DataSegmentFindForm.name
+    DataSegmentFindForm.name,
+    RIInventoryMaster.name,
+    queryBuilder.name
 ])
     .config(($stateProvider, $urlRouterProvider)=>{
         $urlRouterProvider.otherwise('/');

@@ -50,6 +50,37 @@
                             <button type="button" class="btn-sm"  ng-click="vm.saveCF()">{{vm.lang.OK}}</button>
                         </div>
                     </div>
+                    <div class="col-sm-12 col-md-6">
+                    
+                        <input type="checkbox"  ng-model="vm.sendEmailRecipient" /><label>{{vm.lang.SEND_EMAIL_TO_RECIPIENTS}}</label>
+                    
+                    </div>
+                    <div class="col-sm-12 col-md-6" ng-hide="!vm.sendEmailRecipient">
+                        <div class="row">
+                            <div class="pull-right">
+                                <button class="btn btn-md btn-sm btn-primary ng-binding" ng-click="vm.openLoginFindForm(true)">{{vm.vari[0].INSERT_MULTIPLE}}</button>
+                                <button class="btn" title="New" 
+                                     ng-click="vm.openLoginFindForm(false)"><i
+                                        class="glyphicon glyphicon-plus noMargin"></i></button>
+                                <button class="btn" title="Delete" ng-disabled="vm.deleteDisable"
+                                    ng-click="vm.openDeleteConfirmModal()"><i
+                                        class="glyphicon glyphicon-minus noMargin"></i></button>
+                                <button class="btn" title="Cancel" ng-disabled="vm.cancelDisable"
+                                     ng-click="vm.cancelChangeLoginIdList()"><i
+                                        class="glyphicon glyphicon-remove noMargin"></i></button>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-sm-12"><h4>{{ vm.vari[0].EMAIL_RECIPIENTS }}</h4></div>
+                        </div>
+                        <div class="row">
+                            <tipgrid gridcontainer="vm.gridParameters.containerName" gridconfig="vm.gridConfig"
+                                stategenericname="vm.gridParameters.stateGenericName"
+                                selectedgridlayoutconfig="vm.gridParameters.selectedgridlayoutconfig" lang="vm.gridParameters.lang"
+                                securitygroups="vm.gridParameters.securityGroups" savestate="vm.gridParameters.savestate"
+                                deletestate="vm.gridParameters.deletestate" pagescope="vm" , results="vm.emailRecipientList">
+                        </div>
+                    </div>
                     <div class="col-sm-12" ng-hide="vm.showMessage">
                         <h4>{{vm.lang.CONDITIONS}}</h4>
                         <div class="form-group" ng-class="{'col-xs-12': row.width == null}" ng-repeat="row in vm.rows">
@@ -155,3 +186,4 @@
         </div>
     </div>
 </div>
+<tiploginidfindform lang="vm.vari[0]" pagescope="vm"></tiploginidfindform>

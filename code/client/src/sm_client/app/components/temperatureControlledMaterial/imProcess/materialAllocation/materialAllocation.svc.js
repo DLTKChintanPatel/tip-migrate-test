@@ -1,0 +1,134 @@
+// LINT_TAG 2D695C916D419F89685816EB4B41793C15DD4E222F019C0B135D7F45420A49EA
+'use strict';
+
+class MaterialAllocationService {
+    constructor(dataService) {
+        this.dataService = dataService;
+    }
+
+    getUpperGridColumns(lang) {
+        let columns = [
+            {
+                alignment: 'center',
+                dataField: 'workOrder',
+                caption: lang.WORK_ORDER,
+            },
+            {
+                alignment: 'center',
+                dataField: 'partNumber',
+                caption: lang.PART_NUMBER,
+            },
+            {
+                alignment: 'center',
+                dataField: 'partDesc',
+                caption: lang.DESCRIPTION,
+            },
+            {
+                alignment: 'center',
+                dataField: 'orderQty',
+                caption: lang.ORDER_QUANTITY,
+            },
+            {
+                alignment: 'center',
+                dataField: 'jobdate',
+                caption: lang.DATE_RELEASED,
+                dataType: 'date'
+            }
+        ];
+        return columns;
+    }
+
+    getLowerGridColumns(lang){
+        let columns = [
+            {
+                alignment: 'center',
+                dataField: 'workOrder',
+                caption: lang.WORK_ORDER 
+            },
+            {
+                alignment: 'center',
+                dataField: 'inventoryItemNumber',
+                caption: lang.INVENTORY_ITEM_NUMBER
+            },
+            {
+                alignment: 'center',
+                dataField: 'inventoryStatus',
+                caption: lang.INVENTORY_STATUS
+            },
+            {
+                alignment: 'center',
+                dataField: 'partNumber',
+                caption: lang.PART_NUMBER
+            },
+            {
+                alignment: 'center',
+                dataField: 'partDesc',
+                caption: lang.DESCRIPTION
+            },
+            {
+                alignment: 'center',
+                dataField: 'lotCode',
+                caption: lang.LOT_CODE
+            },
+            {
+                alignment: 'center',
+                dataField: 'container',
+                caption: lang.CONTAINER
+            },
+            {
+                alignment: 'center',
+                dataField: 'shelfLifeExpirationDate',
+                dataType: 'date',
+                caption: lang.SHELF_LIFE_EXPIRATION_DATE
+            },
+            {
+                alignment: 'center',
+                dataField: 'remainingRoomMinutes',
+                caption: lang.REMAINING_ROOM_MINUTES
+            },
+            {
+                alignment: 'center',
+                dataField: 'roomTemperatureExpirationDate',
+                dataType: 'date',
+                caption: lang.ROOM_TEMP_EXPIRATION
+            },
+            {
+                alignment: 'center',
+                dataField: 'preReleaseNumber',
+                caption: lang.PRE_RELEASE_NUMBER
+            }
+        ];
+        return columns;
+    }
+
+    getAllocationStatusList(params){
+        return this.dataService.getAllocationStatusList(params).then(result => result.data);
+    }
+
+    getUpperGridDataList(params){
+        return this.dataService.getActiveWorkOrder(params).then(result => result.data);
+    }
+
+    getLowerGridDataList(params){
+        return this.dataService.getMaterialAllocationList(params).then(result => result.data);
+    }
+
+    getLowerGridDataListByInvItemNumber(params){
+        return this.dataService.getMaterialAllocationListByInvItemNumber(params).then(result => result.data);
+    }
+
+    deleteInventoryList(params){
+        return this.dataService.deleteInventoryList(params).then(result => result.data);
+    }
+
+    saveData(params){
+        return this.dataService.saveMaterialAllocations(params).then(result => result.data);
+    }
+
+    static factory(dataService) {
+        return new MaterialAllocationService(dataService);
+    }
+}
+
+MaterialAllocationService.factory.$inject = ['dataService'];
+export default MaterialAllocationService;

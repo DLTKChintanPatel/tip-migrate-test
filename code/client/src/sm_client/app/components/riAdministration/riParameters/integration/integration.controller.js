@@ -30,6 +30,7 @@ class IntegrationController extends RiParametersController {
             'unknown',
             'reqArdOrNc',
             'ardNumAtTrace',
+            'promptToAssociateInventory'
         ];
     }
 

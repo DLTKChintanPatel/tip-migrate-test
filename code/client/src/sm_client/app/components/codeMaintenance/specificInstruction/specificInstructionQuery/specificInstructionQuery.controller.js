@@ -1,4 +1,4 @@
-// LINT_TAG 6857617524BAC9FBE0A559F2D58ABE26A4AC4F00F7BDF1F96827E8DCFD9BC13F
+// LINT_TAG 6CA8C516CF1A344C77D29ABD1A78EC16C186F6EFF4E1A1679307C9D8A4B4ADA8
 'use strict';
 import $log from 'hlog';
 import SpecificInstructionController from '../specificInstruction.controller';
@@ -71,6 +71,8 @@ class SpecificInstructionQueryController extends SpecificInstructionController {
 	        partNumber: this.specificInstructionQuery.partNumber,
 	        partRevision: this.specificInstructionQuery.partRevision,
 	        workOrder: this.specificInstructionQuery.workOrder,
+	        routeCode: this.specificInstructionQuery.routeCode,
+	        routeNumber: this.specificInstructionQuery.routeNumber,
 	        rStatus: this.specificInstructionQuery.activeRecords == true ? "A" : (this.specificInstructionQuery.activeRecords == false ? "I" : this.specificInstructionQuery.activeRecords),
 	        businessUnit: this.userData.businessUnit
         }

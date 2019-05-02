@@ -1,10 +1,12 @@
 // LINT_TAG EF7819C69022EC8409AB33D095937180EFDCDA22971AE1F3AD9D371CF8A8A97B
 'use strict';
 import $log from 'hlog';
-import ComponentController from '../components.controller';
-import { openWorkOrderFindForm } from '../common/workOrderFindForm/workOrderFindForm.controller';
-import { openRouteCodeFindForm } from '../common/routeCodeFindForm/routeCodeFindForm.controller';
 import { openPartNumberFindForm } from '../common/partNumberFindForm/partNumberFindForm.controller';
+import { openRouteCodeFindForm } from '../common/routeCodeFindForm/routeCodeFindForm.controller';
+import { openWorkOrderFindForm } from '../common/workOrderFindForm/workOrderFindForm.controller';
+import ComponentController from '../components.controller';
+import { openMassUpdateRoute } from './workInstructionModals/massUpdateRoute/massUpdateRoute.controller';
+import { openMassUpdateWorkOrder } from './workInstructionModals/massUpdateWorkOrder/massUpdateWorkOrder.controller';
 
 class WorkInstructionController extends ComponentController {
     constructor ( dataService, workinstructiondomain, workInstructionService, $state, $stateParams, $q, $scope, $timeout, tcDetailService ) {
@@ -152,6 +154,8 @@ class WorkInstructionController extends ComponentController {
             "workOrder":     selectedRecord ? selectedRecord.workOrder : null,
             "stepOrder":     selectedOpStep.stepOrder,
             "stepOrderSub":  selectedOpStep.stepOrderSub,
+            "routeCode": selectedRecord.routeCode,
+            "routeNumber": selectedRecord.routeNumber,
         };
         this.dataService.getWorkInstructionList( params )
             .then( data => {
@@ -161,9 +165,37 @@ class WorkInstructionController extends ComponentController {
                     angular.element( '#generalWorkInstructionWarningModal' ).modal( 'show' );
                 } else {
                     this.domain.workInstructions.specificInstructionList = data.data.specInstructionList;
-                    this.scope.$broadcast( 'OP_STEP_CHANGED' );
-                    if(navigate) {
-                        this.navigateToSpecificInstructionTab();
+                    if (this.objectIsEmpty(this.domain.workInstructions.specificInstructionList) 
+                        || this.domain.workInstructions.specificInstructionList.length == 0) {
+                            if (this.domain.workInstructions.queryType == 'routing') {
+                                params.routeCode = null;
+                                params.routeNumber = null;
+                                this.dataService.getWorkInstructionList(params).then(result => result.data)
+                                    .then(data2 => {
+                                        this.domain.workInstructions.specificInstructionList =data2.specInstructionList;
+                                        this.scope.$broadcast('OP_STEP_CHANGED');
+										if(navigate) {
+											this.navigateToSpecificInstructionTab();
+										}
+                                    });
+                            } else {
+                                params.workOrder = null;
+                                params.routeCode = selectedRecord.templateRouteCodeUsed;
+                                params.routeNumber = selectedRecord.templateRouteNumberUsed;
+                                this.dataService.getWorkInstructionList(params).then(result => result.data)
+                                    .then(data2 => {
+                                        this.domain.workInstructions.specificInstructionList = data2.specInstructionList;
+                                        this.scope.$broadcast('OP_STEP_CHANGED');
+                                        if(navigate) {
+											this.navigateToSpecificInstructionTab();
+										}
+                                    });
+                            }
+                    } else {
+                        this.scope.$broadcast( 'OP_STEP_CHANGED' );
+                        if(navigate) {
+							this.navigateToSpecificInstructionTab();
+						}
                     }
                 }
             } );
@@ -275,6 +307,48 @@ class WorkInstructionController extends ComponentController {
         //             // this.navigateToSpecificInstructionTab();
         //         }
         //     } );
+    }
+
+    // Mass Update 
+    massUpdate() {
+        if (this.domain.workInstructions.queryType == 'workOrder') {
+            openMassUpdateWorkOrder(this, this.domain.workInstructions.specificInstructionsHeader);
+        } else if (this.domain.workInstructions.queryType == 'routing') {
+            openRouteCodeFindForm(this, true, true);
+            angular.element('#routeCodeQuery').modal('show');
+}
+    }
+
+    routeCodeFindFormGridMultipleClickOK(data) {
+        angular.element('#routeCodeQuery').modal('hide');
+        openMassUpdateRoute(this, this.domain.workInstructions.specificInstructionsHeader, data);
+    }
+
+    isBlankField(field) {
+        return this.isNullOrEmpty(field) || field == undefined || field == 'N/A';
+    }
+
+    massUpdateAllowed() {
+        let flag = false;
+        if (this.$state.current.name.includes('app.workinstruction.workinstructionspecificinstructions')) {
+            if (!this.objectIsEmpty(this.domain.workInstructions.specificInstructionsHeader) &&
+                !this.domain.workInstructions.recordEdited &&
+                this.domain.accessType == 'E'
+            ) {
+                if (this.domain.workInstructions.queryType == 'workOrder' &&
+                    !this.isBlankField(this.domain.workInstructions.specificInstructionsHeader.workOrder)) {
+
+                    flag = true;
+
+                } else if (this.domain.workInstructions.queryType == 'routing' &&
+                    !this.isBlankField(this.domain.workInstructions.specificInstructionsHeader.routeCode)) {
+
+                    flag = true;
+
+                }
+            }
+        }
+        return flag;
     }
 }
 

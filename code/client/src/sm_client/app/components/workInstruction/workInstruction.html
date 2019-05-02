@@ -63,6 +63,11 @@
                         <i class="glyphicon glyphicon-tasks "></i>
                     </button> -->
                 </div>
+                <div class="row" style="margin-left: 5px;">
+                    <button class="btn btn-primary" type="button" ng-disabled="!vm.massUpdateAllowed()" title="{{vm.vari[0].MASS_UPDATE}}" ng-click="vm.massUpdate()">
+                        {{vm.vari[0].MASS_UPDATE}}
+                    </button>
+                </div>
             </div>
         </div>
     </div>
@@ -127,3 +132,5 @@
 <tipworkorderfindform lang="vm.vari[0]" pageScope="vm"></tipworkorderfindform>
 <tiproutecodefindform lang="vm.vari[0]" pageScope="vm"></tiproutecodefindform>
 <tippartnumberfindform lang="vm.vari[0]" pagescope="vm"></tippartnumberfindform>
+<sfeworkinstructionmassupdateworkorder lang="vm.vari[0]" pagescope="vm"></sfeworkinstructionmassupdateworkorder>
+<sfeworkinstructionmassupdateroutecode lang="vm.vari[0]" pagescope="vm"></sfeworkinstructionmassupdateroutecode>

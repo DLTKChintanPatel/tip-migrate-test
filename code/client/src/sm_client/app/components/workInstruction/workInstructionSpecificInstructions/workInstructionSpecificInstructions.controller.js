@@ -1,4 +1,4 @@
-// LINT_TAG FC5CF75DA02BAEC7AB36E3C27D20B7F927F9EA3F9A46F31645A8CB774EB04E29
+// LINT_TAG DC0F4CBFFF839EC0069473ACDEB9B3C86EB6A29B87E7823E30DC18EC0FB9060A
 'use strict';
 import WorkInstructionController from '../workInstruction.controller';
 import $log from 'hlog';
@@ -8,6 +8,7 @@ class WorkInstructionSpecificInstructionsController extends WorkInstructionContr
         super( dataService, workinstructiondomain, workInstructionSpecificInstructionsservice, $state,$stateParams, $q, $scope, $timeout );
         this.domain = workinstructiondomain;
         this.scope = $scope;
+        this.$timeout = $timeout;
 
         if ( !this.vari ) {
             this.initLanguage( $timeout );
@@ -152,12 +153,65 @@ class WorkInstructionSpecificInstructionsController extends WorkInstructionContr
             snSpecInstructionsPk: 0,
             RStatus: "A"
         }
-        this.domain.workInstructions.specificInstructionsHeader = params;
         this.domain.workInstructions.specificInstructionsHeaderText = this.domain.workInstructions.specificInstructionsHeaderText ? this.domain.workInstructions.specificInstructionsHeaderText :"";
+        if (this.domain.workInstructions.queryType == 'routing') {
+            params = {
+                ...params,
+                routeCode: this.domain.workInstructions.header.routeCode ? this.domain.workInstructions.header.routeCode : null,
+                routeNumber: this.domain.workInstructions.header.routingNumber ? this.domain.workInstructions.header.routingNumber : null
+            };
+            this.concatenateAllSpecificInstructions();
+        }
+        this.domain.workInstructions.specificInstructionsHeader = params;
         this.domain.workInstructions.recordEdited = true;
 
         this.scope.$broadcast('SPECIFIC_INSTRUCTION_CHANGED');
         this.navToSpecificInstructions();
+    }
+
+    canEditOrDeleteSpecificInstruction() {
+        let record = this.domain.workInstructions.specificInstructionsHeader;
+        let header = this.domain.workInstructions.header;
+        return !this.objectIsEmpty(record) && (record.snSpecInstructionsPk == 0
+        || (this.domain.workInstructions.queryType != 'routing')
+        || (record.routeCode == header.routeCode && record.routeNumber == header.routeNumber)
+        );
+    }
+
+    concatenateAllSpecificInstructions() {
+        let promiseList = [];
+        if (this.domain.workInstructions.specificInstructionList) {
+            this.domain.workInstructions.specificInstructionList.forEach(instruction => {
+                if (instruction.specInstMtsn && instruction.specInstMtsn != 0 ) {
+                    let memoTextReqDto = {
+                        "moduleType": "SN",
+                        "rStatus": "A",
+                        "mtsn": instruction.specInstMtsn,
+                        "businessUnit": instruction.businessUnit
+                    };
+                    let  newPromise = this.dataService.getMemo(memoTextReqDto).then(result => result.data)
+                        .then(data => {
+                            if(data.memoHtml) {
+                                return data.memoHtml;
+                            } else {
+                                return "";
+                            }
+                        });
+                    promiseList.push(newPromise);
+                }
+            });
+        }
+        if(promiseList.length) {
+            Promise.all(promiseList).then(data => {
+                this.$timeout(()=>{
+                    this.domain.workInstructions.specificInstructionsHeaderText = data.join('\n\n');
+                },0);
+            });
+        } else {
+            this.$timeout(() => {
+                this.domain.workInstructions.specificInstructionsHeaderText = "";
+            }, 0);
+        }
     }
 
     copyHeaderSpecificInstruction(){
@@ -209,12 +263,7 @@ class WorkInstructionSpecificInstructionsController extends WorkInstructionContr
              .then(data => {
                  $log.info('workInstructionSave: ', data);
                  if (data.data.message) {
-                     if(data.data.message.includes("_")){
-                        this.warningMessage = this.vari[0][data.data.message];
-                     }
-                     else{
-                        this.warningMessage = data.data.message;
-                     }
+                    this.warningMessage = this.getVariMessage(data.data.message);
                      angular.element('#generalWorkSpecInstructionWarningModal').modal('show'); 
                  } else {
                     if (this.domain.workInstructions.specificInstructionsHeader.snSpecInstructionsPk == 0){
@@ -239,6 +288,14 @@ class WorkInstructionSpecificInstructionsController extends WorkInstructionContr
                     this.domain.workInstructions.textEdited = false;
                  }
              });
+    }
+
+    generalWorkSpecInstructionWarningModalClickOK() {
+        if (this.warningMessage == this.vari[0].PLEASE_ENTER_A_VALID_ROUTE_CODE_ROUTING_NUMBER_COMBINATION_BEFORE_CONTINUING) {
+            this.$timeout(()=> {
+                angular.element('#workInstructionSpecificInstructionRouteCode').focus();
+            },200);
+        }
     }
 
     deleteSpecificInstruction(){

@@ -101,12 +101,133 @@
                         <span style="padding:0 !important">{{vm.vari[0].DURATION_ONLY}}</span>
                         <div class="row margin-btn-rows">
                             <div class="col-md-12 col-md-12">
-                                <label>{{vm.vari[0].TIME_CONTROLLED_ITEM}}</label> <span> <input type="checkbox" ng-disabled="vm.isScreenReadOnly" ng-change="vm.dataChanged()" ng-model="vm.itemMasterRecord.timeControlledItem" ng-true-value="'T'" ng-false-value="'F'" ></span>
+                                <label>{{vm.vari[0].TIME_CONTROLLED_ITEM}}</label>
+                                <span>
+                                    <input type="checkbox"
+                                           ng-disabled="vm.isScreenReadOnly"
+                                           ng-change="vm.dataChanged()"
+                                           ng-model="vm.itemMasterRecord.timeControlledItem"
+                                           ng-true-value="'T'" 
+                                           ng-false-value="'F'">
+                                </span>
                             </div>
                         </div>
                         <div class="row margin-btn-rows">
                             <div class="col-md-10">
-                                <label>{{vm.vari[0].LIFE_CYCLE_DURATION }} </label> <span><input type="number" ng-disabled="vm.isScreenReadOnly" ng-change="vm.dataChanged()" class="form-control" ng-model="vm.itemMasterRecord.lifeCycleDuration"></span>
+                                <label>{{vm.vari[0].LIFE_CYCLE_DURATION }} </label><br>
+                                <input type="number"
+                                       ng-disabled="vm.isScreenReadOnly"
+                                       ng-change="vm.dataChanged()"
+                                       class="form-control"
+                                       ng-model="vm.itemMasterRecord.lifeCycleDuration">
+                            </div>
+                        </div>
+                        <div class="row margin-btn-rows">
+                            <div class="col-md-6 col-sm-6">
+                                <label>{{vm.vari[0].SHELF_LIFE_DAYS}} </label><br>
+                                <input type="number" class="form-control"
+                                       ng-disabled="vm.isScreenReadOnly"
+                                       ng-change="vm.dataChanged()"
+                                       ng-model="vm.itemMasterRecord.shelfLife">
+                            </div>
+                            <div class="col-md-6 col-sm-6">
+                                <label>{{vm.vari[0].SHELF_LIFE_WARNING_DAYS}} </label><br>
+                                <input type="number"
+                                       class="form-control"
+                                       ng-disabled="vm.isScreenReadOnly"
+                                       ng-change="vm.dataChanged()"
+                                       ng-model="vm.itemMasterRecord.shelfLifeWarningDays">
+                            </div>
+                        </div>
+                        <div class="row margin-btn-rows">
+                            <div class="col-md-6 col-sm-6">
+                                <label>{{vm.vari[0].SHELF_LIFE_DAYS_WIP}} </label><br>
+                                <input type="number"
+                                       class="form-control"
+                                       ng-disabled="vm.isScreenReadOnly"
+                                       ng-change="vm.dataChanged()"
+                                       ng-model="vm.itemMasterRecord.shelfLifeDaysWip">
+                            </div>
+                        </div>
+                        <div class="row margin-btn-rows">
+                            <div class="col-md-12 col-md-12">
+                                <label>{{vm.vari[0].TEMPERATURE_CONTROLLED_ITEM}}</label>
+                                <span>
+                                    <input type="checkbox"
+                                           ng-disabled="vm.isScreenReadOnly"
+                                           ng-change="vm.dataChanged()"
+                                           ng-model="vm.itemMasterRecord.temperatureControlledItem"
+                                           ng-true-value="'T'"
+                                           ng-false-value="'F'">
+                                </span>
+                            </div>
+                        </div>
+                        <div class="row margin-btn-rows">
+                            <div class="col-md-6 col-sm-6">
+                                <label>{{vm.vari[0].ROOM_LIFE_MINUTES}} </label><br>
+                                <input type="number"
+                                       class="form-control"
+                                       ng-disabled="vm.isScreenReadOnly"
+                                       ng-change="vm.dataChanged()"
+                                       ng-model="vm.itemMasterRecord.roomLifeMinutes">
+                            </div>
+                            <div class="col-md-6 col-sm-6">
+                                <label>{{vm.vari[0].ROOM_LIFE_WARNING_MINUTES}} </label><br>
+                                <input type="number"
+                                       class="form-control"
+                                       ng-disabled="vm.isScreenReadOnly"
+                                       ng-change="vm.dataChanged()"
+                                       ng-model="vm.itemMasterRecord.roomLifeWarningMinutes">
+                            </div>
+                        </div>
+                        <div class="row margin-btn-rows">
+                            <div class="col-md-6 col-sm-6">
+                                <label>{{vm.vari[0].MINIMUM_WARMUP_DAYS}}</label><br>
+                                <input type="number" class="form-control"
+                                       ng-disabled="vm.isScreenReadOnly"
+                                       ng-change="vm.dataChanged()"
+                                       ng-model="vm.itemMasterRecord.minimumWarmupDays">
+                            </div>
+                        </div>
+                        <div class="row margin-btn-rows">
+                            <div class="col-md-6 col-sm-6">
+                                <label>{{vm.vari[0].REQUALIFICATION_LIMIT}} </label><br>
+                                <input type="number"
+                                       class="form-control"
+                                       ng-disabled="vm.isScreenReadOnly"
+                                       ng-change="vm.dataChanged()"
+                                       ng-model="vm.itemMasterRecord.requalificationLimit">
+                            </div>
+                        </div>
+                        <div class="row margin-btn-rows">
+                            <div class="col-md-12 col-sm-12">
+                                <label class="ng-binding">{{ vm.vari[0].CURE_TYPE }}</label>
+                                <div class="col-md-12" style="border:1px solid #dddddd;">
+                                    <div class="col-md-3">
+                                        <label class="radio-inline">
+                                            <input type="radio" ng-model="vm.itemMasterRecord.cureType" value="N/A"
+                                                   ng-change="vm.dataChanged()"
+                                                   ng-disabled="vm.isScreenReadOnly"/>
+                                            {{vm.vari[0].N_A }}
+                                        </label>
+                                    </div>
+                                    <div class="col-md-3">
+                                        <label class="radio-inline">
+                                            <input type="radio" ng-model="vm.itemMasterRecord.cureType" value="Single Cure"
+                                                   ng-change="vm.dataChanged()"
+                                                   ng-disabled="vm.isScreenReadOnly"/>
+                                            {{ vm.vari[0].SINGLE_CURE }}
+                                        </label>
+                                    </div>
+                                    <div class="col-md-3">
+                                        <label class="radio-inline">
+                                            <input type="radio" ng-model="vm.itemMasterRecord.cureType" value="Multiple Cure"
+                                                   ng-change="vm.dataChanged()"
+                                                   ng-disabled="vm.isScreenReadOnly"/>
+                                            {{ vm.vari[0].MULTIPLE_CURE }}
+                                        </label>
+                                    </div>
+                                </div>
                             </div>
                         </div>
                     </div>
@@ -153,17 +274,14 @@
                     <div class="col-md-6 col-sm-6">
                         <label>{{vm.vari[0].WORK_ORDER}} </label><span><input type="checkbox" ng-disabled="vm.isScreenReadOnly" ng-change="vm.dataChanged()" ng-model="vm.itemMasterRecord.traceByWorkOrder" ng-true-value="'T'" ng-false-value="'F'" ></span>
                     </div>
-                    <div class="col-md-6 col-sm-6">
+                    <div class="col-md-8 col-sm-8">
                         <label>{{vm.vari[0].RECEIVER_NUMBER}} </label><span><input type="checkbox" ng-disabled="vm.isScreenReadOnly" ng-change="vm.dataChanged()" ng-model="vm.itemMasterRecord.traceByReceiverNumber" ng-true-value="'T'" ng-false-value="'F'" ></span>
                     </div>
-                    <div class="col-md-6 col-sm-6">
+                    <div class="col-md-4 col-sm-4">
                         <label>{{vm.vari[0].UID}} </label><span><input type="checkbox" ng-disabled="vm.isScreenReadOnly" ng-change="vm.dataChanged()" ng-model="vm.itemMasterRecord.traceByUid" ng-true-value="'T'" ng-false-value="'F'" ></span>
                     </div>
                     <div class="col-md-6 col-sm-6">
                         <label>{{vm.vari[0].SHELF_LIFE}} </label><span><input type="checkbox" ng-disabled="vm.isScreenReadOnly" ng-change="vm.dataChanged()" ng-model="vm.itemMasterRecord.traceByShelfLife" ng-true-value="'T'" ng-false-value="'F'" ></span>
-                    </div>
-                    <div class="col-md-6 col-sm-6">
-                        <label>{{vm.vari[0].SHELF_LIFE_DAYS}} </label><span><input type="number" class="form-control"  ng-disabled="vm.isScreenReadOnly" ng-change="vm.dataChanged()" ng-model="vm.itemMasterRecord.shelfLife"></span>
                     </div>
                 </div>
             </div>

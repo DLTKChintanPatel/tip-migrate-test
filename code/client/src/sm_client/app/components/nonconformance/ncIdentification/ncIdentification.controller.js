@@ -1766,6 +1766,13 @@ class NcIdentificationController extends NonconformanceController {
                         setTimeout(() => { this.dataLoading = false; }, 600);
                         this.loadPartNumberDetails(workOrder.partNumber);
 						this.dataModified();
+                        this.dataService.changeWorkOrderStatusToWIPIfRel(params).then(response => {
+                            if(!response.message){
+                                if (this.workOrder.workOrderStatus == 'REL') {
+                                    this.workOrder.workOrderStatus = 'WIP';
+                                }
+                            }
+                        });
                     }
                 });
             }

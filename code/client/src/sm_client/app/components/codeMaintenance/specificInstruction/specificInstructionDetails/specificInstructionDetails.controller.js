@@ -1,4 +1,4 @@
-// LINT_TAG 474EF9B0FEDBF4ED493FACAA47C008E150F5E9E5CE3269CFE48585D8A0ADE675
+// LINT_TAG 699483E81C203AF47D9CC3D0A2012BFD56C7D59D9521A78D4C62DB53B17BDF9C
 'use strict';
 import $log from 'hlog';
 import SpecificInstructionController from '../specificInstruction.controller';
@@ -104,10 +104,14 @@ class SpecificInstructionDetailsController extends SpecificInstructionController
         this.specificInstructionRecord.partRevision = isForCopyHeader ? this.originalSpecificInstruction.partRevision : ((initialValues && initialValues.partRevision)? initialValues.partRevision : "");
         this.specificInstructionRecord.specInstRev = 1;
         this.specificInstructionRecord.whoModified = this.userData.loginId;
+        this.specificInstructionRecord.routeCode = null;
+        this.specificInstructionRecord.routeNumber = null;
         this.dateModified = "";
         if ( isForCopyHeader ) {
             this.specificInstructionRecord.stepOrder = this.originalSpecificInstruction.stepOrder;
             this.specificInstructionRecord.stepOrderSub = this.originalSpecificInstruction.stepOrderSub;
+            this.specificInstructionRecord.routeCode = this.originalSpecificInstruction.routeCode;
+            this.specificInstructionRecord.routeNumber = this.originalSpecificInstruction.routeNumber;
         } else {
             this.specificInstructionRecord.stepOrder = (initialValues && initialValues.stepOrder)? initialValues.stepOrder : null;
             this.specificInstructionRecord.stepOrderSub = (initialValues && initialValues.stepOrderSub)? initialValues.stepOrderSub : null;
@@ -420,7 +424,7 @@ class SpecificInstructionDetailsController extends SpecificInstructionController
                         this.domain.saveDataDisable = true;
                         console.log( "NO DATA CHANGES" );
                     } else if ( data.message ) {
-                        this.warningMessage = data.message;
+                        this.warningMessage = this.getVariMessage(data.message);
                         angular.element( "#specificInstructionDetailsWarningModal" ).modal( "show" );
                     } else {
                         this.domain.isCreatingNewSpecificInstruction = false;
@@ -502,6 +506,11 @@ class SpecificInstructionDetailsController extends SpecificInstructionController
             setTimeout( function () {
                 $( "#operationCodeField" ).focus();
             }, 250 );
+        }
+        if (this.domain.isCreatingNewSpecificInstruction && this.vari[0].PLEASE_ENTER_A_VALID_ROUTE_CODE_ROUTING_NUMBER_COMBINATION_BEFORE_CONTINUING == this.warningMessage) {
+            setTimeout(function () {
+                $("#specificInstructionRouteCodeTextField").focus();
+            }, 250);
         }
     }
 

@@ -3,6 +3,7 @@
 import mdRoutingController from '../mdRouting.controller';
 import GridController from '../../../grid/grid.controller';
 import {gridAddRow, getGridInstance, getToolBarConfig, initGridStateStoring } from '../../../grid/grid.controller';
+import {openMassUpdateWorkOrder} from './massUpdateWorkOrder/massUpdateWorkOrder.controller';
 import $log from 'hlog';
 
 class mdRoutingOpStepController extends mdRoutingController {
@@ -234,6 +235,7 @@ class mdRoutingOpStepController extends mdRoutingController {
                 routeCode: this.domain.routingData.routeCode,
                 operationSteps: this.opStepListGridData
             }
+            this.oldRouteCode = angular.copy(this.domain.routingData.routeCode);
             this.dataService.saveUpdateRouting(params)
             .then(data => {
                 $log.info('routingList: ', data);
@@ -264,6 +266,9 @@ class mdRoutingOpStepController extends mdRoutingController {
 
                     this.selectedStep = this.opStepListGridData[this.selectedStepIndex];
                     this.newRec = this.selectedStepIndex;
+                    this.warningMessage = this.vari[0].DO_YOU_WANT_TO_SEARCH_FOR_AND_UPDATE_ANY_RELATED_OPEN_WORK_ORDERS_TO_INCORPORATE_THIS_CHANGE;
+                    this.continueModel = this.openMassUpdate;
+                    angular.element('#yesRoutingOpWarningModal').modal('show');
                 }
             });
         }
@@ -713,6 +718,10 @@ class mdRoutingOpStepController extends mdRoutingController {
        ];
        return columns;
    }
+
+   openMassUpdate() {
+        openMassUpdateWorkOrder(this, this.oldRouteCode, this.domain.routingData.routeCode.routeRev);
+}
 
 }
 

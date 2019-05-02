@@ -1,4 +1,4 @@
-// LINT_TAG 8ACE30ABBBF073C1EC24FDCCBC6CDEB129827443ED95C8D29DFA70A5B0BA6BE4
+// LINT_TAG F941D42283AB02FDC2DFA740765D5CFDB46820D4F43F78FB1E27B06007C9E642
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -31,6 +31,8 @@ import sfeClock from '../common/sfeClock/sfeClock';
 import assetNumberFindFormModule  from '../common/assetNumberFindForm/assetNumberFindForm';
 import spcPastResultDetailsStandalone from '../statisticalProcessControl/spcProcess/spcPastResults/spcPastResultsDetails/spcPastResultsDetails.standalone';
 import 'angular-ui-sortable';
+import tipqaUi from '../common/tipqaui/tipqaUi';
+import { NotificationService } from './../../common/notification/notification.svc';
 
 let shopFloorExecution = angular.module( 'app.shopfloorexecution', [
     'ui.router',
@@ -54,7 +56,8 @@ let shopFloorExecution = angular.module( 'app.shopfloorexecution', [
     'twopaneform',
     'zoommemoform',
     'sfeclock',
-    spcPastResultDetailsStandalone.name
+    spcPastResultDetailsStandalone.name,
+    tipqaUi.name
 ] )
     .config( ( $stateProvider, $urlRouterProvider )=>{
         $urlRouterProvider.otherwise( '/' );
@@ -68,5 +71,6 @@ let shopFloorExecution = angular.module( 'app.shopfloorexecution', [
     } )
     .directive( 'shopfloorexecution', shopFloorExecutionComponent )
     .factory( 'shopfloorexecutiondomain', shopFloorExecutionDomain.factory )
-    .factory( 'shopfloorexecutionservice', shopFloorExecutionService.factory );
+    .factory( 'shopfloorexecutionservice', shopFloorExecutionService.factory )
+    .factory('notificationService', NotificationService.factory);
 export default shopFloorExecution;

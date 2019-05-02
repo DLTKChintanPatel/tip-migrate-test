@@ -42,7 +42,7 @@ class RITraceabilityService {
             },
             {
                 "alignment": "center",
-                "dataField": "quantity",
+                "dataField": "qtySn",
                 "caption": lang.QUANTITY,
                 "allowEditing": true
             }
@@ -98,7 +98,7 @@ class RITraceabilityService {
             },
             {
                 "alignment": "center",
-                "dataField": "quantity",
+                "dataField": "qtySn",
                 "caption": lang.QUANTITY,
                 "allowEditing": true
             },

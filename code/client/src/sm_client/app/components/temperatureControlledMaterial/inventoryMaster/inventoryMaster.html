@@ -1,0 +1,305 @@
+<div id="tcmInventoryMasterContainer" class="white-bk">
+    <div>
+        <h4 class="header-contents" style="margin: 0px;">
+            <div class="hidden-xs" style="display: inline-block;" ng-attr-title="{{vm.vari[0].INVENTORY_MASTER}}">
+                <strong>{{vm.vari[0].INVENTORY_MASTER}}</strong>
+            </div>
+
+            <div class="pull-right">
+                <button ng-disabled="!vm.allowRequalification()" class="btn btn-md bg-primary" type="button"
+                        ng-click="vm.openRequalificationPrompt()">
+                    {{vm.vari[0].REQUALIFICATION}}
+                </button>
+                <button class="btn btn-md bg-primary" type="button" ng-disabled="vm.disableChangeStatus()"
+                        ng-click="vm.openChangeStatusPrompt()">
+                    {{vm.vari[0].CHANGE_STATUS}}
+                </button>
+                <button class="btn btn-md bg-primary" type="button">
+                    {{vm.vari[0].PRINT_LABEL}}
+                </button>
+                <button class="btn" title="Beginning" ng-disabled="!vm.allowFirst()" ng-click="vm.firstRecord()"><i
+                    class="glyphicon glyphicon-step-backward noMargin"></i></button>
+                <button class="btn" title="Back" ng-disabled="!vm.allowPrev()" ng-click="vm.prevRecord()"><i
+                    class="glyphicon glyphicon-backward noMargin"></i></button>
+                <button class="btn" title="Forward" ng-disabled="!vm.allowNext()" ng-click="vm.nextRecord()"><i
+                    class="glyphicon glyphicon-forward noMargin"></i></button>
+                <button class="btn" title="End" ng-disabled="!vm.allowLast()" ng-click="vm.lastRecord()"><i
+                    class="glyphicon glyphicon-step-forward noMargin"></i></button>
+                <button class="btn" title="New" ng-disabled="vm.canCreate()" ng-click="vm.createIm()"><i
+                    class="glyphicon glyphicon-plus noMargin"></i></button>
+                <button class="btn" ng-if="vm.domain.currentSelectedIM.rStatus === 'A'" title="End"
+                        ng-disabled="vm.canDelete()" ng-click="vm.deleteWarning()"><i
+                    class="glyphicon glyphicon-minus noMargin"></i></button>
+                <button class="btn" title="Save" ng-disabled="vm.canSave()" ng-click="vm.saveChanges()"><i
+                    class="glyphicon glyphicon-ok noMargin"></i></button>
+                <button class="btn" title="Cancel" ng-disabled="vm.canCancel()" ng-click="vm.cancelChanges()"><i
+                    class="glyphicon glyphicon-remove noMargin"></i></button>
+                <button class="btn" ng-attr-title="{{vm.vari[0].AUDIT_TRAIL}}"
+                        ng-click="vm.showAuditTrail('TCM', vm.domain.currentSelectedIM.tcmInventoryPk, vm.userData.businessUnit)">
+                    <i class="fa fa-history"></i></button>
+                <button class="btn btn-primary"
+                        ng-if="vm.domain.currentSelectedIM.rStatus === 'I'"
+                        ng-click="vm.deleteOrReactivateSelectedRecord('A')">{{ vm.vari[0].REACTIVATE }}</i></button>
+            </div>
+        </h4>
+    </div>
+
+    <div class="row" style="padding-top:20px">
+        <div class="form-group name2 col-md-6">
+            <label class="formText">{{vm.vari[0].INVENTORY_ITEM_NUMBER}}</label>
+            <input ng-disabled="true"
+                   ng-model="!vm.domain.newRecord ? vm.domain.currentSelectedIM.inventoryItemNumber : ''" type="text"
+                   class="form-control" style="width:80%">
+        </div>
+        <div class="form-group name1 col-md-6">
+            <label class="formText">{{vm.vari[0].INVENTORY_STATUS}}</label>
+            <input ng-disabled="true" ng-model="!vm.domain.newRecord ? vm.domain.currentSelectedIM.inventoryStatus : ''"
+                   type="text" class="form-control" style="width:80%">
+        </div>
+    </div>
+
+    <div class="Header-drawable-wrapper">
+        <ul class="nav nav-tabs" role="tablist">
+            <li role="presentation" ui-sref-active="active" style="max-width:6em">
+                <a id="tab_1" ng-attr-title="{{vm.vari[0].LIST}}" class="inner_tab wrap-lablel"
+                   ui-sref="app.inventorymaster.inventorymasterlist"
+                   aria-controls="tab_disposition" role="tab">
+                    {{vm.vari[0].LIST}}
+                </a>
+            </li>
+            <li role="presentation" ui-sref-active="active" style="max-width:12em">
+                <a id="tab_2" ng-attr-title="{{vm.vari[0].INVENTORY_MASTER}}" class="inner_tab wrap-lablel"
+                   ui-sref="app.inventorymaster.inventory"
+                   aria-controls="tab_disposition" role="tab">
+                    {{vm.vari[0].INVENTORY_MASTER}}
+                </a>
+            </li>
+        </ul>
+        <ui-view></ui-view>
+    </div>
+
+    <!--Requalification Modal-->
+    <div class="modal" id="requalification" tabindex="-1" role="dialog" data-backdrop="static">
+        <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <div class="pull-left">
+                        <strong>Requalification</strong>
+                    </div>
+                    <div class="pull-right">
+                        <button type="button" class="btn-sm bg-primary" data-dismiss="modal">{{vm.vari[0].CANCEL}}
+                        </button>
+                        <button type="button" ng-click="vm.saveRequalification()" class="btn-sm bg-primary">
+                            {{vm.vari[0].OK}}
+                        </button>
+                    </div>
+                </div>
+                <div class="modal-body">
+                    <div class="row" style="padding-top:15px">
+                        <div class="form-group name2 col-md-6">
+                            <label class="formText">{{vm.vari[0].ITEM_NUMBER}}</label>
+                            <input type="text" ng-disabled="true"
+                                   ng-model="vm.domain.currentSelectedIM.inventoryItemNumber" class="form-control"
+                                   style="width:80%">
+                        </div>
+                        <div class="form-group name1 col-md-6">
+                            <label class="formText">{{vm.vari[0].REQUALIFIED_BY}}</label>
+                            <span class="required">*</span>
+                            <input id="requalifiedByInput" type="text" ng-model="vm.domain.requalifiedBy"
+                                   class="form-control"
+                                   style="width:80%">
+                            <span
+                                ng-click="vm.openLoginIdFindForm()"
+                                style="pointer-events: auto;cursor:pointer;left: calc(100% - 110px); line-height: 85px"
+                                class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="form-group name2 col-md-6">
+                            <label class="formText">{{vm.vari[0].DATE_OF_REQUALIFICATION}}</label>
+                            <span class="required">*</span>
+                            <input type="date" ng-model="vm.domain.dateOfRequalification" class="form-control"
+                                   style="width:80%">
+                        </div>
+                        <div class="form-group name1 col-md-6">
+                            <label class="formText">{{vm.vari[0].AUTHORIZING_DOCUMENT}}</label>
+                            <input type="text" capitalize="true" class="form-control"
+                                   ng-model="vm.domain.authorizingDocument" style="width:80%">
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="form-group name2 col-md-6">
+                            <label class="formText">{{vm.vari[0].CURRENT_SHELF_LIFE_EXPIRATION_DATE}}</label>
+                            <input type="date" ng-disabled="true"
+                                   ng-model="vm.domain.currentSelectedIM.shelfLifeExpirationDate" class="form-control"
+                                   style="width:80%">
+                        </div>
+                        <div class="form-group name1 col-md-6">
+                            <label class="formText">{{vm.vari[0].CURRENT_REMAINING_ROOM_MINUTES}}</label>
+                            <input type="number" ng-model="vm.domain.currentSelectedIM.remainingRoomMinutes"
+                                   ng-disabled="true" class="form-control" style="width:80%">
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="form-group name2 col-md-6">
+                            <label class="formText">{{vm.vari[0].NEW_SHELF_LIFE_EXPIRATION_DATE}}</label>
+                            <span class="required">*</span>
+                            <input id="newShelfLife" type="date" class="form-control"
+                                   ng-model="vm.domain.newShelfLifeExpirationDate"
+                                   style="width:80%">
+                        </div>
+                        <div class="form-group name1 col-md-6">
+                            <label class="formText">{{vm.vari[0].NEW_REMAINING_ROOM_MINUTES}}</label>
+                            <span class="required">*</span>
+                            <input id="newRoomMinutes" type="number" class="form-control"
+                                   ng-model="vm.domain.newRemainingRoomMinutes"
+                                   style="width:80%">
+                        </div>
+                    </div>
+                    <div class="row">
+                        <fieldset>
+                            <div class="row mt50">
+                                <div class="col-md-12">
+                                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].COMMENTS}}">{{vm.vari[0].REQUALIFICATION_COMMENTS}}</label>
+                                    <div id="inventoryMasterMemo" ng-model="vm.domain.requalificationCommentText"
+                                         ng-change="vm.requalificationMemoEdit()"
+                                         contenteditable="true"
+                                         class="form-control input-md"
+                                         style="overflow:auto;resize:both;height:300px;"></div>
+                                    <attachmentbar class="dropup" settings="vm.requalificationAttachSettings"
+                                                   save-parent="vm.saveRequalificationAttachments(attachmentGrp)"></attachmentbar>
+                                </div>
+                            </div>
+                        </fieldset>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!--Change Status Modal-->
+    <div class="modal" id="changeStatus" tabindex="-1" role="dialog" data-backdrop="static">
+        <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <div class="pull-left">
+                        <strong>Change Status</strong>
+                    </div>
+                    <div class="pull-right">
+                        <button type="button" class="btn-sm bg-primary" data-dismiss="modal">{{vm.vari[0].CANCEL}}
+                        </button>
+                        <button type="button" class="btn-sm bg-primary" ng-click="vm.changeStatusClickOk()">
+                            {{vm.vari[0].OK}}
+                        </button>
+                    </div>
+                </div>
+                <div class="modal-body">
+                    <div class="row" style="padding-top:15px">
+                        <div class="col-md-12">
+                            <label class="formText">{{vm.vari[0].ITEM_NUMBER}}</label>
+                            <input type="text" ng-disabled="true"
+                                   ng-model="vm.domain.currentSelectedIM.inventoryItemNumber" class="form-control"
+                                   style="width:80%">
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-12">
+                            <label class="formText">{{vm.vari[0].STATUS_CHANGED_BY}}</label>
+                            <input type="text" ng-disabled="true"
+                                   ng-model="vm.domain.statusChangedBy" class="form-control"
+                                   style="width:80%">
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-12">
+                            <label class="formText">{{vm.vari[0].INVENTORY_STATUS}}</label>
+                            <input type="text" capitalize="true"
+                                   ng-model="vm.domain.inventoryStatus" class="form-control"
+                                   style="width:80%" list="activeStatusList">
+                            <datalist id="activeStatusList">
+                                <option ng-repeat="status in vm.domain.activeStatuses" value="{{status}}"></option>
+                            </datalist>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-12">
+                            <fieldset>
+                                <div class="row mt50">
+                                    <div class="col-md-12">
+                                        <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].COMMENTS}}">{{vm.vari[0].COMMENTS}}</label>
+                                        <div ng-model="vm.domain.changeStatusComment"
+                                             contenteditable="true"
+                                             class="form-control input-md"
+                                             style="overflow:auto;resize:both;height:300px;"></div>
+                                        <attachmentbar class="dropup" settings="vm.changeStatusAttachmentSettings"
+                                                       save-parent="vm.saveChangeStatusAttachment(attachmentGrp)"></attachmentbar>
+                                    </div>
+                                </div>
+                            </fieldset>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Audit trail grid model -->
+<div class="modal" id="auditTrailGrid" tabindex="-1" role="dialog" data-backdrop="static"
+     aria-labelledby="myModalLabel">
+    <div class="modal-dialog" role="document" style="margin-top: 160px; width:70%;">
+        <div class="modal-content">
+            <div class="modal-header">
+                <button type="button" class="close" data-dismiss="modal">&times;</button>
+                <h4 class="modal-title">{{vm.vari[0].AUDIT_TRAIL}}</h4>
+            </div>
+            <div class="modal-body">
+                {{vm.auditTrailWarningMessage}}
+                <div class="row">
+                    <div class="col-md-12" ng-repeat="item in vm.allAuditTrails">
+                        <div class="panel panel-default panel-border" id="panel1">
+                            <div class="panel-heading">
+                                <h4 class="panel-title">
+                                    <a data-toggle="collapse" data-target="#auditTrailCollapse{{$index}}"
+                                       class="collapsed">{{vm.vari[0][vm.auditTrailGridHeaders[$index]]}}</a>
+                                </h4>
+                            </div>
+                            <div id="auditTrailCollapse{{$index}}" class="panel-collapse collapse">
+                                <div class="panel-body">
+                                    <tipgrid
+                                        gridcontainer="vm.auditTrailGridContainers[$index]"
+                                        gridconfig="vm.auditTrailGridConfigs[$index]"
+                                        results="vm.auditTrailGridData[$index]"
+                                        gridcanedit="false">
+                                    </tipgrid>
+                                    <!-- rjw 5/24/18 : implement Memo & Attachment history -->
+                                    <div class="col-md-12" ng-repeat="memo in vm.auditTrailMemoAttach[$index]">
+                                        <div class="slimAttachmentBar">
+                                            <div class="row">
+                                                <div class="col-sm-12">
+                                                    <label>{{vm.vari[0][memo.caption]}}</label>
+                                                    <!-- <span ng-click="vm.element.zoomMemoEvent(vm.element)" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback glyphicon glyphicon-fullscreen"></span> -->
+                                                    <textarea id="{{memo.fieldName}}" name="{{memo.fieldName}}"
+                                                              ng-model="memo.memoText" class="form-control"
+                                                              style="height:83px" ng-readonly="true"></textarea>
+                                                </div>
+                                            </div>
+                                            <div class="row">
+                                                <div class="col-sm-12" style="height:24px;">
+                                                    <attachmentbar class="dropdown"
+                                                                   settings="memo.attachmentSettings"></attachmentbar>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    </br>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<tiploginidfindform lang="vm.vari[0]" pagescope="vm"></tiploginidfindform>

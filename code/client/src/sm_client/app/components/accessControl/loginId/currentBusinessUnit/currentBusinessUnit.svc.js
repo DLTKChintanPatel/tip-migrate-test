@@ -113,6 +113,11 @@ class currentBusinessUnitService {
             },
             {            
                 alignment: 'center',
+                dataField: 'tcmAccess',
+                caption: lang.SECURITY_ACCESS_TO_TCM
+            },
+            {            
+                alignment: 'center',
                 dataField: 'supervisor',
                 caption: lang.SUPERVISOR
             },

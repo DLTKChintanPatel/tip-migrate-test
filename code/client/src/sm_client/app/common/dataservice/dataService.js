@@ -3725,6 +3725,14 @@ class DataService {
         return this.doPut('sf/woOperationStepCompletionQtyUpdate', params);
     }
 
+    completeWorkOrderAfterCompeteAllWoSteps(params) {
+        return this.doPut('sf/completeWorkOrderAfterCompeteAllWoSteps', params);
+    }
+
+    changeWorkOrderStatusToWIPIfRel(params) {
+        return this.doPut('sf/changeWorkOrderStatusToWIPIfRel', params);
+    }
+
     getTransactionsHistory(params) {
         return this.doPut('sf/getTransactionsHistory', params);
     }
@@ -7204,6 +7212,245 @@ class DataService {
     
     updateSaveRiSkipLotTmpl(params) {
         return this.doPut("ri/updateSaveRiSkipLotTmpl", params);
+    }
+
+    getOpenWorkOrdersForWorkInstructionMassUpdate(params) {
+        return this.doPut('getOpenWorkOrdersForWorkInstructionMassUpdate', params);
+    }
+
+    getWoOpStepRelForWorkInstrcutionMassUpdate(params) {
+        return this.doPut('getWoOpStepRelForWorkInstrcutionMassUpdate', params);
+    }
+
+    getRouteOpStepRelForWorkInstrcutionMassUpdate(params) {
+        return this.doPut('getRouteOpStepRelForWorkInstrcutionMassUpdate', params);
+    }
+
+    getOpenWorkOrdersForRoutingScreenMassUpdate(params) {
+        return this.doPut('getOpenWorkOrdersForRoutingScreenMassUpdate', params);
+    }
+    
+    massUpdateWorkInstructionForRouteCode(params) {
+        return this.doPut('massUpdateWorkInstructionForRouteCode', params);
+    }
+
+    massUpdateRoutingForWorkOrder(params) {
+        return this.doPut('massUpdateRoutingForWorkOrder', params);
+    }
+
+    //Material Allocation
+    getAllocationStatusList(params){
+        return this.doPut('tcm/cm/allocationStatus/getStatusList', params);
+    }
+
+    getActiveWorkOrder(params){
+        return this.doPut('wo/getActiveWorkOrder', params);
+    }
+
+    getMaterialAllocationList(params){
+        return this.doPut('im/getMaterialAllocationList', params);
+    }
+
+    getMaterialAllocationListWithBlankDataSegment(params){
+        return this.doPut('im/getMaterialAllocationListWithBlankDataSegment', params);
+    }
+
+    sfeCureMaterialAllocationRecord(params){
+        return this.doPut('im/sfeCureMaterialAllocationRecord', params);
+    }
+
+    getMaterialAllocationListByInvItemNumber(params){
+        return this.doPut('im/addMaterialAllocationToGrid', params);
+    }
+
+    deleteInventoryList(params){
+        return this.doPut('im/deleteMaterialAllocation', params);
+    }
+
+    saveMaterialAllocations(params){
+        return this.doPut('im/saveMaterialAllocations', params);
+    }
+
+    massUpdateWorkInstructionForWorkOrder(params) {
+        return this.doPut('massUpdateWorkInstructionForWorkOrder', params);
+    }
+
+    getImSetupRevisionList(params) {
+        return this.doPut('tcm/getImSetupRevisionList', params);
+    }
+
+    saveImSetup(params) {
+        return this.doPut('tcm/saveImSetup', params);
+    }
+
+    saveOrUpdateTemperatureControlledInventoryModule(params) {
+        return this.doPut('savetemperaturecontrolledinventorymoduledata', params);
+    }
+    
+    // tcm work order relation 
+    getTcmWorkOrderRelationList(params) {
+        return this.doPut('tcm/proc/woRelation/getRelationsList', params);
+    }
+    validateTcmWorkOrderRelationData(params) {
+        return this.doPut('tcm/proc/woRelation/validateRelation', params);
+    }
+    patchTcmWorkOrderRelationList(params) {
+        return this.doPut('tcm/proc/woRelation/patchRelations', params);
+    }
+	
+    getTcmInventoryList(params) {
+        return this.doPut('tcm/queryTcmInventoryList', params);
+    }
+    
+    getViewTransactionQueryList(params) {
+        return this.doPut('tcm/getViewTransactionQueryList', params);
+    }
+
+    getViewAllocationQueryList(params) {
+        return this.doPut('im/getViewAllocationQueryList', params);
+    }
+    
+    saveOrUpdateInventory(params) {
+        return this.doPut('tcm/saveOrUpdateInventory', params);
+    }
+    
+    getMaxContainerVal() {
+        return this.doPut('tcm/getMaxContainerVal');
+    }
+    
+    deleteOrReactivateInventory(params) {
+        return this.doPut('tcm/deleteOrReactivateInventory', params);
+    }
+    
+    validatePoData(params) {
+        return this.doPut('tcm/validatePoData', params);
+    }
+    
+    getAdditionalPartData(params) {
+        return this.doPut('tcm/getAdditionalPartData', params);
+    }
+
+    submitTransactionOutItems(params){
+        return this.doPut('tcm/submitTransactionOutItems', params);
+    }
+
+    getTransactionInInventoryStatus(params) {
+        return this.doPut('tcm/getTransactionInInventoryStatus', params);
+    }
+
+    validateInventoryNumber(params){
+
+        //return a promise with data
+        
+
+        return this.doPut('tcm/validateInventoryNumber', params);
+    }
+
+    
+    getAllInventoryStatusData() {
+        return this.doPut('tcm/cm/inventoryStatus/getStatusList',{
+            "rStatus": "A"
+        });
+ 
+    }
+
+    createInventoryStatus(param) {
+        return this.doPut('tcm/cm/inventoryStatus/createInventoryStatus', param);
+    }
+
+    updateInventoryStatus(param) {
+        return this.doPut('tcm/cm/inventoryStatus/updateInventoryStatus/' + param.id, param);
+    }
+
+    deactivateInventoryStatus(param) {
+        return this.doPut('tcm/cm/inventoryStatus/deactivateStatus/' + param.id);
+    }
+
+    requalifyInventory(params) {
+        return this.doPut('tcm/requalification', params);
+    }   
+
+    getTcmImSetup(params) {
+        return this.doPut('tcm/getImSetup', params);
+    }
+    
+    toolNumLookUp(params) {
+        return this.doPut('tcm/validateToolNum', params);
+    }
+
+   //Allocation status
+    getAllocationStatusList(params) {
+        return this.doPut("/tcm/cm/allocationStatus/getStatusList", params);
+    }
+
+    saveOrUpdateAllocationStatus(params) {
+        if(params.id)
+            return this.doPut("tcm/cm/allocationStatus/updateAllocationStatus/"+params.id, params);
+        else
+            return this.doPut("tcm/cm/allocationStatus/createAllocationStatus",params);
+    }
+
+    deactivateOrActivateAllocationStatus(params) {
+        if(params.updatedStatus == 'deactivate')
+            return this.doPut("tcm/cm/allocationStatus/deactivateStatus/"+params.id);
+        else
+            return this.doPut("tcm/cm/allocationStatus/activateStatus/"+params.id);
+
+    } 
+
+    getInventoryStatusByStatusType(params) {
+        return this.doPut("tcm/getInventoryStatusByStatusType", params);
+    }
+
+    getInventoryRecordForTransactionOut(params) {
+        return this.doPut("tcm/getInventoryRecordForTransactionOut", params);
+    }
+
+    saveTcmTransactionOutRecord(params) {
+        return this.doPut("tcm/saveTcmTransactionOutRecord", params);
+    } 
+
+    getInventoryItemNumberRecords(params){
+        return this.doPut('tcm/getInventoryItemNumberRecords', params);
+    }
+
+    getInventoryRecordForTransactionIn(params) {
+        return this.doPut("tcm/getInventoryRecordForTransactionIn", params);
+    }
+
+    saveTcmTransactionInRecord(params) {
+        return this.doPut("tcm/saveTcmTransactionInRecord", params);
+    } 
+
+    splitInventoryItemTransactionIn(params) {
+        return this.doPut("tcm/splitInventoryItemTransactionIn", params);
+    }
+
+    getInvAndInInventoryStatuses(params) {
+        return this.doPut("tcm/getInvAndInInventoryStatuses", params);
+    }
+    
+    getAssociatedInventories(params) {
+        return this.doPut("ri/getAssociatedInventories", params);
+    }
+
+    updateAssociatedInventories(params) {
+        return this.doPut("ri/updateAssociatedInventories", params);
+    }
+
+    // Yellow Sheet
+    getWOYellowSheetMaterialInfo(params) {
+        return this.doPut('label/getWOMaterialInfo', params);
+    }    
+
+    // view transactions list //
+
+    getMaterialInfo(params) {
+        return this.doPut("label/getMaterialInfo", params);
+    }
+
+    getTcmBondingMaterialInfo(params) {
+        return this.doPut("label/getTcmBondingMaterialInfo", params);
     }
 
     static factory($q, $http, restService) {

@@ -1,0 +1,288 @@
+// LINT_TAG B36E6697973F418C7F63375EF803FBB1DFE32B595BC5777368E6EC7994DD9787
+'use strict';
+import $log from 'hlog';
+import ViewAllocationsController from '../viewAllocations.controller'
+import GridController from './../../../grid/grid.controller';
+import { getGridInstance, initGridStateStoring, getToolBarConfig, gridDoubleClick } from './../../../grid/grid.controller';
+
+class ViewAllocationsListController extends ViewAllocationsController {
+    constructor ( viewAllocationsListService, dataService, $state, viewAllocationsDomain, $stateParams, $q, $scope, $compile, $location, $timeout) {
+        super( 'viewAllocationsList', dataService, viewAllocationsDomain, viewAllocationsListService, $state, $stateParams, $q, $scope, $timeout, $location );
+        this.scope = $scope;
+        this.location = $location;
+        this.$state = $state;
+        this.fromState = $stateParams.fromState;
+        this.viewAllocationsListService = viewAllocationsListService;
+        this.domain = viewAllocationsDomain;
+        let self = this;
+        this.domain.clear();
+        this.gridListContainer = this.enums.VIEW_ALLOCATIONS_GRID_LIST_CONTAINER;
+        this.gridListGenericName = this.enums.VIEW_ALLOCATIONS_GRID_LIST_GENERIC_NAME;
+        this.gridListConfig = this.getListGridConfigs(this);
+
+        this.queryArg = {
+            "queryType": 'IM_VIEW_ALLOC',
+            "accessName": '',
+            "useDefault": true,
+            "loadFunction": this.queryData,
+            "autoLoad": false,
+            "ctx": this,
+            "addCol": this.domain.addCol,
+        };
+
+
+        $scope.$on('SEND_QB_PREP', function () {
+            $log.info("Broadcast for prep_querybuilder");
+            $scope.$broadcast("PREP_QUERYBUILDER", self.queryArg);
+        });
+
+        $scope.$on('RECORD_CHANGED', function ( ) {
+            self.updateGridRow();
+        } );
+    }
+
+    updateGridRow(){
+        let dataGrid = getGridInstance(this.gridListContainer);
+        dataGrid.selectRows(this.domain.currentSelectedRecord, false);
+    }
+
+    getListGridConfigs (self) {
+        let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
+        gridConfig.columns = this.getListGridColumns( this.vari[0] );
+        gridConfig.columnAutoWidth = true;
+        gridConfig.wordWrapEnabled = true;
+        gridConfig.editing = {
+            "mode": 'row'
+        };
+        gridConfig.onContentReady = ( e ) => {
+            $log.info( 'onContentReady', e );
+            var keys = e.component.getSelectedRowKeys();
+            if(self.domain.viewAllocationsListGridData.length > 0){
+                if (keys.length == 0 && angular.equals(self.domain.currentSelectedRecord, {})) {
+                    e.component.selectRowsByIndexes( 0 );
+                    self.domain.currentRecordIndex = 0;
+                }
+                self.domain.currentSelectedRecord = e.component.getSelectedRowsData()[0];
+                self.domain.viewAllocationsListGridDataResult = e.component.getDataSource().items();
+                self.domain.currentRecordIndex = self.domain.viewAllocationsListGridDataResult.indexOf(self.domain.currentSelectedRecord);
+            }
+        };
+
+        gridConfig.onRowClick = ( e ) => {
+            self.domain.currentSelectedRecord = e.data;
+            self.domain.currentRecordIndex = self.domain.viewAllocationsListGridDataResult.indexOf(e.data);
+        };
+
+        gridConfig.stateStoring = initGridStateStoring(self, self.gridListContainer, self.gridListGenericName);
+        gridConfig.onToolbarPreparing = (e) => {
+            getToolBarConfig(e, self, self.gridListContainer, self.gridListGenericName, self.gridConfigList, self.vari[0]);
+        };
+
+        return gridConfig;
+    }
+
+    queryData(params){
+        params.rStatus = this.domain.active == true ? "A" : "I";
+        $log.info('queryData: ', params);
+        this.domain.lastQuery = angular.copy(params);
+        this.viewAllocationsListService.getViewAllocationQueryList(params).then(data => {
+            $log.info('getViewAllocationQueryList: ', data);
+            if ( data.message ) {
+                this.warningMessage = this.getVariMessage(data.message);
+                angular.element('#warningMessViewAllocationsList').modal('show');
+            } else {
+                this.domain.viewAllocationsListGridData = data.viewAllocationList;
+                this.domain.currentRecordIndex = 0;
+                this.domain.currentSelectedRecord = {};
+            }
+        } );
+    }
+
+    getListGridColumns(lang){
+        let columns = [
+            {
+                alignment: 'center',
+                dataField: 'lotCode',
+                caption: lang.LOT_CODE
+            },
+            {
+                alignment: 'center',
+                dataField: 'container',
+                caption: lang.CONTAINER
+            },
+            {
+                alignment: 'center',
+                dataField: 'inventoryStatus',
+                caption: lang.INVENTORY_STATUS
+            },
+            {
+                alignment: 'center',
+                dataField: 'toolNum',
+                caption: lang.STORAGE_LOCATION
+            },
+            {
+                alignment: 'center',
+                dataField: 'poNumber',
+                caption: lang.PO_NUMBER
+            },
+            {
+                alignment: 'center',
+                dataField: 'poReleaseNum',
+                caption: lang.PO_RELEASE_NUMBER
+            },
+            {
+                alignment: 'center',
+                dataField: 'poLine',
+                caption: lang.PO_LINE_NUMBER
+            },
+            {
+                alignment: 'center',
+                dataField: 'supplier',
+                caption: lang.SUPPLIER
+            },
+            {
+                alignment: 'center',
+                dataField: 'vname',
+                caption: lang.SUPPLIER_NAME
+            },
+            {
+                alignment: 'center',
+                dataField: 'siteCode',
+                caption: lang.SITE_CODE
+            },
+            {
+                alignment: 'center',
+                dataField: 'dateOfInventory',
+                dataType: 'date',
+                caption: lang.DATE_OF_INVENTORY
+            },
+            {
+                alignment: 'center',
+                dataField: 'receivedBy',
+                caption: lang.RECEIVED_BY
+            },
+            {
+                alignment: 'center',
+                dataField: 'partNumber',
+                caption: lang.PART_NUMBER
+            },
+            {
+                alignment: 'center',
+                dataField: 'partDesc',
+                caption: lang.DESCRIPTION
+            },
+            {
+                alignment: 'center',
+                dataField: 'partPlanner',
+                caption: lang.PLANNER
+            },
+            {
+                alignment: 'center',
+                dataField: 'partBuyer',
+                caption: lang.BUYER
+            },
+            {
+                alignment: 'center',
+                dataField: 'mslLevel',
+                caption: lang.MOISTURE_SENSITIVITY_LEVEL
+            },
+            {
+                alignment: 'center',
+                dataField: 'cureType',
+                caption: lang.CURE_TYPE
+            },
+            {
+                alignment: 'center',
+                dataField: 'msdsNumber',
+                caption: lang.MSDS_NUMBER
+            },
+            {
+                alignment: 'center',
+                dataField: 'shelfLife',
+                caption: lang.SHELF_LIFE_DAYS
+            },
+            {
+                alignment: 'center',
+                dataField: 'roomLifeMinutes',
+                caption: lang.ROOM_LIFE_MINUTES
+            },
+            {
+                alignment: 'center',
+                dataField: 'shelfLifeExpirationDate',
+                dataType: 'date',
+                caption: lang.SHELF_LIFE_EXPIRATION_DATE
+            },
+            {
+                alignment: 'center',
+                dataField: 'requalificationPerformed',
+                dataType: 'number',
+                caption: lang.REQUALIFICATIONS_PERFORMED
+            },
+            {
+                alignment: 'center',
+                dataField: 'requalificationsAllowed',
+                dataType: 'boolean',
+                caption: lang.REQUALIFICATIONS_ALLOWED
+            },
+            {
+                alignment: 'center',
+                dataField: 'remainingRoomMinutes',
+                caption: lang.REMAINING_ROOM_MINUTES
+            },
+            {
+                alignment: 'center',
+                dataField: 'receiverNumber',
+                caption: lang.RECEIVER_NUMBER
+            },
+            {
+                alignment: 'center',
+                dataField: 'dateReceiverCompleted',
+                dataType: 'date',
+                caption: lang.DATE_RECEIVER_COMPLETED
+            },
+            {
+                alignment: 'center',
+                dataField: 'inspectedBy',
+                caption: lang.INSPECTED_BY
+            },
+            {
+                alignment: 'center',
+                dataField: 'receiverDisposition',
+                caption: lang.RECEIVER_DISPOSITION
+            },
+            {
+                alignment: 'center',
+                dataField: 'certificateNumber',
+                caption: lang.CERTIFICATE_NUMBER
+            },
+            {
+                alignment: 'center',
+                dataField: 'preReleaseNumber',
+                caption: lang.PRE_RELEASE_NUMBER
+            },
+            {
+                alignment: 'center',
+                dataField: 'workOrder',
+                caption: lang.WORK_ORDER
+            },
+            {
+                alignment: 'center',
+                dataField: 'operationCode',
+                caption: lang.OPERATION_CODE
+            },
+            {
+                alignment: 'center',
+                dataField: 'stepOrder',
+                caption: lang.STEP_ORDER
+            },
+            {
+                alignment: 'center',
+                dataField: 'stepOrderSub',
+                caption: lang.SUB_STEP_ORDER
+            }
+        ]
+        return columns;
+    }
+}
+
+export default ViewAllocationsListController;

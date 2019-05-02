@@ -155,6 +155,12 @@ class ShopFloorExecutionService {
             },
             {
                 alignment: 'center',
+                dataField: 'businessUnit',
+                caption: lang.BUSINESS_UNIT,
+                visible:false,
+            },
+            {
+                alignment: 'center',
                 dataField: 'preventIfPriorIncomplete',
                 caption: lang.PREVENT_PROCESSING_IF_PRIOR_OPERATIONS_ARE_INCOMPLETE,
                 allowEditing: false,
@@ -432,6 +438,43 @@ class ShopFloorExecutionService {
                 "caption": lang.DATE_REVISED,
                 "cssClass": 'readonly'
             },
+        ];
+        return columns;
+    }
+
+    getInvItemNumberGridColumns(lang) {
+        let columns = [{
+                alignment: 'center',
+                dataField: 'inventoryItemNumber',
+                caption: lang.INVENTORY_ITEM_NUMBER
+            },
+            {
+                alignment: 'center',
+                dataField: 'partNumber',
+                caption: lang.PART_NUMBER
+            },
+            {
+                alignment: 'center',
+                dataField: 'partDesc',
+                caption: lang.DESCRIPTION
+            },
+            {
+                alignment: 'center',
+                dataField: 'shelfLifeExpirationDate',
+                dataType: 'date',
+                caption: lang.EXPIRATION_DATE
+            },
+            {
+                alignment: 'center',
+                dataField: 'whoModified',
+                caption: lang.REVISED_BY
+            },
+            {
+                alignment: 'center',
+                dataField: 'dateModified',
+                dataType: 'date',
+                caption: lang.DATE_REVISED
+            }
         ];
         return columns;
     }

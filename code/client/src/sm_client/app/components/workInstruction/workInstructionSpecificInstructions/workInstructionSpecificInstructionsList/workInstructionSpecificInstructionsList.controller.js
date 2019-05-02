@@ -149,6 +149,16 @@ class WorkInstructionSpecificInstructionsListController extends WorkInstructionS
                 dataField: 'businessUnit',
                 caption: lang.BUSINESS_UNIT
             },
+            {            
+                alignment: 'center',
+                dataField: 'routeCode',
+                caption: lang.ROUTE_CODE
+            },
+            {            
+                alignment: 'center',
+                dataField: 'routeNumber',
+                caption: lang.ROUTING_NUMBER
+            },
         ]
         return columns;
     }

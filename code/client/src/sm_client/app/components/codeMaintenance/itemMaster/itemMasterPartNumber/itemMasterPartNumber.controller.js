@@ -244,6 +244,8 @@ class ItemMasterPartNumber extends ItemMasterController {
         this.itemMasterRecord.whoModified = this.userData.loginId;
         this.itemMasterRecord.businessUnit = this.userData.businessUnit
         this.itemMasterRecord.gitemMasterPk = 0;
+        this.itemMasterRecord.cureType = 'N/A';
+        this.itemMasterRecord.requalificationLimit = 0;
         this.setSerialNumberUniquess();
         this.updateHeaderInfo(this.itemMasterRecord);
         this.dataChanged();

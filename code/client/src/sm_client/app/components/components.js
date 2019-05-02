@@ -1,6 +1,7 @@
 // LINT_TAG F094248425ADBBB41884F08BBAF32AD76228FD8FB288F7A7956AA230E2F151EA
 // import '../../styles/devExTheme.css!';
 import angular from 'angular';
+
 import './nonconformance/nonconformance';
 import './nonconformance/ncadministration/ncGeneral/contractToLocationRelation/contractToLocationRelation';
 import './nonconformance/ncadministration/ncGeneral/contractToProgramRelation/contractToProgramRelation';
@@ -165,6 +166,9 @@ import recordToolUsage from './gageAndTool/process/transactions/recordToolUsage/
 import './gageAndTool/process/gageRR/gageRR';
 import issuedToUpdate from './gageAndTool/process/transactions/issuedToUpdate/issuedToUpdate';
 
+//Module specific angular modules
+import temperatureControlledMaterial from './temperatureControlledMaterial/temperatureControllerMaterial';
+
 export default angular.module('app.components', [
     'app.nonconformance',
     'app.complainthandling',
@@ -314,6 +318,8 @@ export default angular.module('app.components', [
     'app.snprocreporttype',
     'app.traceelementstatus',
     'app.internalcustserialnumrel',
+    recordToolUsage.name,
+    temperatureControlledMaterial.name,
     recordToolUsage.name,
     issuedToUpdate.name,
     "app.serialnumassignments",

@@ -978,12 +978,23 @@ class Enums {
         this.GT_IN_FROM_SUPPLIER_TREE_LIST_CONTAINER = "gtInFromSupplierTreeListContainer";
         this.GT_IN_TRANSFER_IN_TREE_LIST_CONTAINER = "gtInTransferInTreeListContainer";
         this.GT_IN_BY_EMPLOYEE_TREE_LIST_CONTAINER = "gtInByEmployeeTreeListContainer";
+        this.MASS_UPDATE_WO_WORK_INSTRUCTION_GRID_CONTAINER = "massUpdateWoWorkInstructionGridContainer";
+        this.MASS_UPDATE_WO_OPERATION_STEPS_WORK_INSTRUCTION_GRID_CONTAINER = "massUpdateWoOperationStepsWorkInstructionGridContainer";
+        this.MASS_UPDATE_ROUTE_WORK_INSTRUCTION_GRID_CONTAINER = "massUpdateRouteWorkInstructionGridContainer";
+        this.MASS_UPDATE_ROUTE_OPERATION_STEPS_WORK_INSTRUCTION_GRID_CONTAINER = "massUpdateRouteOperationStepsWorkInstructionGridContainer";
+        this.IM_SETUP_REVISION_HISTORY_GRID_CONTAINER = "imSetupRevisionHistoryGridContainer";
+        this.IM_SETUP_REVISION_HISTORY_GENERIC_NAME = "imSetupRevisionHistoryGenericName";
         this.VALIDATION_TYPE = {
             'OFF': 'O',
             'LOOKUP': 'L',
             'VALIDATION': 'V',
             'NULL_ALLOW': 'N',
             'DISABLED': 'D'
+        };
+        this.INVENTORY_STATUS_TYPES = {
+            'OUT': 'OUT',
+            'IN': 'IN',
+            'INV': 'INV'
         };
 
         // SPC Data Entry constants
@@ -994,6 +1005,44 @@ class Enums {
         this.DM_HEADER_PAGE_LIST_GRID_CONTAINER = "dmHeaderPageListGridContainer";
         this.DM_HEADER_PAGE_LIST_GRID_GENERIC_NAME = "dmHeaderPageListGridGenericName";
 
+	//Allocation Status
+        this.ALLOCATION_STATUS_GRID_CONTAINER = "allocationStatusGridContainer";
+        this.ALLOCATION_STATUS_GRID_GENERIC_NAME = "allocationStatusGridGenericName";
+
+
+        
+        //Inventory Master
+        this.INVENTORY_MASTER_LIST_GRID_CONTAINER = 'inventoryMasterListGridContainer';
+        this.INVENTORY_MASTER_LIST_GRID_GENERIC_NAME = 'inventoryMasterListGenericName';
+
+        //TCM Transaction OUT
+        this.TCM_TRANSACTION_OUT_GRID_CONTAINER = 'tcmTransactionOutGridContainer';
+        this.TCM_TRANSACTION_OUT_GRID_GENERIC_NAME = 'tcmTransactionOutGenericName';
+        //TCM Transaction IN
+        this.TCM_TRANSACTION_IN_GRID_CONTAINER = 'tcmTransactionInGridContainer';
+        this.TCM_TRANSACTION_IN_GRID_GENERIC_NAME = 'tcmTransactionInGenericName';
+        
+        this.DATA_SEGMENT_INVENTORY_GRID_CONTAINER = 'dataSegmentInvItemNumberGridContainer';
+        this.DATA_SEGMENT_INVENTORY_GRID_GENERIC_NAME = 'dataSegmentTcmTransactionInGenericName';
+        this.SFE_DATA_SEGMENT_INVENTORY_GRID_CONTAINER = 'sfeDataSegmentInvItemNumberGridContainer';
+        this.SFE_DATA_SEGMENT_INVENTORY_GRID_GENERIC_NAME = 'sfeDataSegmentTcmTransactionInGenericName';
+        this.SFE_PROMPT_DATA_SEGMENT_INVENTORY_GRID_CONTAINER = 'sfePromptDataSegmentInvItemNumberGridContainer';
+        this.SFE_PROMPT_DATA_SEGMENT_INVENTORY_GRID_GENERIC_NAME = 'sfePromptDataSegmentTcmTransactionInGenericName';
+        // Work Order Relation
+        this.WORK_ORDER_RELATION_GRID_CONTAINER = "tcmWorkOrderGridContainer";
+        this.WORK_ORDER_RELATION_GRID_GENERIC_NAME = "tcmWorkOrderGridListGenericName";
+
+        //View Transactions
+        this.VIEW_TRANSACTIONS_GRID_LIST_CONTAINER = "viewTransactionsGridListContainer";
+        this.VIEW_TRANSACTIONS_GRID_LIST_GENERIC_NAME = "viewTransactionsGridListGenericName";
+
+        //View Allocations
+        this.VIEW_ALLOCATIONS_GRID_LIST_CONTAINER = "viewAllocationssGridListContainer";
+        this.VIEW_ALLOCATIONS_GRID_LIST_GENERIC_NAME = "viewAllocationsGridListGenericName";
+        
+        //RI InventoryList
+        this.RI_INVENTORY_LIST_GRID_CONTAINER = "riInventoryListGridContainer";
+        this.INVALID_INVENTORY_LIST_GRID_CONTAINER = "invalidInventoryListGridContainer";
         // FRACAS Identifier
         this.FRACAS_LIST_GRID_CONTAINER = "fracasListGridContainer";
         this.FRACAS_LIST_GRID_GENERIC_NAME = "fracasListGridGenericName";

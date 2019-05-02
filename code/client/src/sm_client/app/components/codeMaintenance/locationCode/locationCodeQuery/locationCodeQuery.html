@@ -63,6 +63,12 @@
             </div>
         </div>
     </div>
+    <div class="row">
+        <div class="equal-margin form-group-checkbox pl128 active-box">
+            <div id="appliesToDmViewer" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.domain.queryData.appliesToIm"></div>&nbsp;<label
+            ng-attr-title="{{vm.vari[0].APPLIES_TO_IM}}">{{vm.vari[0].APPLIES_TO_IM}}</label>
+        </div>
+    </div>
 </div>
 
 <div class="modal" id="warningMessLocationCodeQuery" tabindex="-1" role="dialog" data-backdrop="static">

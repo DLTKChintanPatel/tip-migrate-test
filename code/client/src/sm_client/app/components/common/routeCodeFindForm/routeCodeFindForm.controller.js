@@ -1,9 +1,10 @@
-// LINT_TAG E3875EBDA35BE3C591C0A30A188D81F72B4C4050AA1DE4BD9EC631DF8A0BF441
+// LINT_TAG 4F3727B258C18EDB2179F756F21BC536E3F33CE074B5BF45DA5722AD25F744C1
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
 import { gridGetSelectedRowKeys, getGridInstance, gridGetRowIndexByKey } from '../../grid/grid.controller';
 var parentScope = {};
+var currentScope = {};
 
 class RouteCodeFindFormController{
 	constructor($stateParams, $state, $q, $scope, dataService){
@@ -12,6 +13,7 @@ class RouteCodeFindFormController{
         this.routeCodeListGridContainer = 'routeCodeListGridContainer'
         this.userData = this.dataService.getUser().getUserData();
         this.vari = this.dataService.returnLanguage();
+        currentScope = this;
         this.initialize();
     }
     
@@ -45,6 +47,10 @@ class RouteCodeFindFormController{
             routingType: this.findForm.routingType,
             routingReleased: this.findForm.routingReleased == true ? 'T': (this.findForm.routingReleased == false ? 'F': this.findForm.routingReleased),
             businessUnit: this.userData.businessUnit
+        };
+
+        if(this.currentBusinessUnitOnly) {
+            params.currentBusinessUnitOnly = true;
         }
 
         this.dataService.findRouteCodeList(params).then(data =>{
@@ -71,6 +77,11 @@ class RouteCodeFindFormController{
         gridConfig['onContentReady'] = (e) => {   
             $log.info('onContentReady');
             superOnContentReady(e); 
+            if (this.multipleSelect) {
+                getGridInstance(this.routeCodeListGridContainer).option('selection.mode', 'multiple');
+            } else {
+                getGridInstance(this.routeCodeListGridContainer).option('selection.mode', 'single');
+            }
             var dataGrid = getGridInstance(this.routeCodeListGridContainer);
             var keys = dataGrid.getSelectedRowKeys();
             if (keys.length == 0) {
@@ -149,7 +160,12 @@ class RouteCodeFindFormController{
     }
 
     routeCodeGridClickOK(){
-        parentScope.routeCodeFindFormGridClickOK(this.routeCodeRowData);
+        if(!this.multipleSelect) {
+            parentScope.routeCodeFindFormGridClickOK(this.routeCodeRowData);
+        } else {
+            let dataGrid = getGridInstance(this.routeCodeListGridContainer);
+            parentScope.routeCodeFindFormGridMultipleClickOK(dataGrid.getSelectedRowsData());
+        }
     }
 
     routeCodeGridClickCancel(){
@@ -162,8 +178,10 @@ class RouteCodeFindFormController{
     }
 }
 
-export function openRouteCodeFindForm(pageScope){
+export function openRouteCodeFindForm(pageScope, multipleSelect, currentBusinessUnitOnly){
     angular.element('#routeCodeQueryTab').trigger('click');
+    currentScope.multipleSelect = multipleSelect;
+    currentScope.currentBusinessUnitOnly = currentBusinessUnitOnly;
     parentScope = pageScope;
 }
 

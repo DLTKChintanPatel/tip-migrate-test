@@ -120,7 +120,8 @@ class WorkInstructionSpecificInstructionsDataController extends WorkInstructionS
             });
         }
         editorConfig.bindingOptions = {
-            value: 'vm.domain.workInstructions.specificInstructionsHeaderText'
+            value: 'vm.domain.workInstructions.specificInstructionsHeaderText',
+            disabled: '!vm.canEditOrDeleteSpecificInstruction()'
         }
         return editorConfig;
     }

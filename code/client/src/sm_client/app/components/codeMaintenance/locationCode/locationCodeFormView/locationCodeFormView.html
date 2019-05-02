@@ -103,6 +103,12 @@
                                 <label>{{vm.vari[0].TM_}}</label>
                             </div>
                         </div>
+                        <div class="col-md-6">
+                            <div style="text-align:center">
+                                <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.domain.recordIsEdited()" ng-model="vm.record.appliesToIm"/>
+                                <label>{{vm.vari[0].IM_}}</label>
+                            </div>
+                        </div>
                     </div>
                 </fieldset>
             </div>

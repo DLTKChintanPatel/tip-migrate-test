@@ -1,4 +1,4 @@
-// LINT_TAG A19CAFF96AA636E144D27D7BDC2334A24920AAE75B7E03E510E3AFA5B83562EB
+// LINT_TAG EF2C75D22D05C6DE43EDE03CFEC5FEDEFE82F640F018879A222BDC406419CDE7
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -14,6 +14,7 @@ import dataSegmentList from './dataSegmentList/dataSegmentList';
 import dataSegmentDetail from './dataSegmentDetail/dataSegmentDetail';
 /// import auditResult from './auditResult/auditResult';
 import dataSegmentDomain from './dataSegment.domain';
+import tipqaUi from '../../common/tipqaui/tipqaUi';
 
 import 'angular-ui-sortable';
 
@@ -22,7 +23,8 @@ let dataSegment = angular.module('app.datasegment', [
     'ui.bootstrap',
     dataSegmentQuery.name,
     dataSegmentList.name,
-    dataSegmentDetail.name
+    dataSegmentDetail.name,
+    tipqaUi.name
 ])
     .config(($stateProvider, $urlRouterProvider)=>{
         $urlRouterProvider.otherwise('/');

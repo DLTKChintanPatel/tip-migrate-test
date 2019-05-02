@@ -19,6 +19,12 @@ class DataSegmentDetailController extends DataSegmentController {
         this.domain = datasegmentdomain;
         this.dataSegmentHistoryGridContainer = this.enums.DATA_SEGMENT_HISTORY_GRID_CONTAINER;
         this.dataSegmentHistoryGenericName = this.enums.DATA_SEGMENT_HISTORY_GENERIC_NAME;
+        this.invItemNumberGridContainer = this.enums.DATA_SEGMENT_INVENTORY_GRID_CONTAINER;
+        this.invItemNumberGridGenericName = this.enums.DATA_SEGMENT_INVENTORY_GRID_GENERIC_NAME; 
+        this.invItemNumberGridData = [];
+        this.currentInvItemNumberSelectedRecord = {};
+        this.submitData = {};
+        this.invItemNumberGridConfig = this.getListInvItemNumberGridConfig(this);
         this.methods = ['%', 'F'];
         this.methodDescs = { '%': this.vari[0].PERCENTAGE, 'F': this.vari[0].FIXED_SIZE }
         this.methodDesc = '';
@@ -52,6 +58,73 @@ class DataSegmentDetailController extends DataSegmentController {
             "connectWith": '#CAIdentificationParentId .tipitem',
             'ui-floating': true
         };
+    }
+
+    getListInvItemNumberGridConfig(self){
+        let gridConfig = new GridController().getGridDefaultConfig();
+        gridConfig.columns = self.dataSegmentDetailService.getInvItemNumberGridColumns(this.vari[0]);
+        gridConfig.columnAutoWidth = true;
+        gridConfig.wordWrapEnabled = true;
+       
+        gridConfig.scrolling = {
+            mode: 'infinite'
+        };
+        gridConfig.height = 200;
+        gridConfig.bindingOptions = {
+            dataSource: 'vm.results'
+        };
+        
+        gridConfig.onContentReady = (e) => {
+            $log.info('onContentReady');
+            this.invItemNumberGridData = e.component.getVisibleRows().map(row => row.data);
+            if(self.invItemNumberGridData.length > 0){
+                var keys = e.component.getSelectedRowKeys();
+                let lastSelectedRow = self.currentInvItemNumberSelectedRecord;
+                if(keys.length == 0 && (lastSelectedRow == null || angular.equals(lastSelectedRow, {}))){
+                    e.component.selectRowsByIndexes(0);
+                    self.currentInvItemNumberSelectedRecord = e.component.getSelectedRowsData()[0];
+                } else{
+                    e.component.selectRows(this.currentInvItemNumberSelectedRecord, false);
+                }
+            }
+        };
+
+        gridConfig.onSelectionChanged = (e) => {
+            $log.info('onSelectionChanged', e);
+            this.currentInvItemNumberSelectedRecord = e.component.getSelectedRowsData()[0];
+        };
+
+        gridConfig.onRowClick = (e) => {
+        };
+        return gridConfig;
+    }
+
+    getInvItemNumberGridDataList(){
+        let params = {
+            inventoryItemNumber: this.submitData.invItemNumber,
+            businessUnit: this.userData.businessUnit
+        };
+        this.dataSegmentDetailService.getInventoryItemNumberRecords(params).then(result => {
+            if(result.message){
+                let msg = result.message;
+                let warningMessage = this.vari[0].msg ? this.vari[0].msg : msg;
+                this.showWarningMessage(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+            } else if(this.objectIsEmpty(result.inventoryRecords)){
+                this.showWarningMessage(this.vari[0].PLEASE_ENTER_A_VALID_INVENTORY_ITEM_NUMBER, this.enums.MESSAGE_DIALOG_BOX.OK);
+            } else{
+                this.invItemNumberGridData = result.inventoryRecords;
+            }
+            this.clearInventoryItemNumber();
+        });
+        
+    }
+
+    showWarningMessage(msg, decision) {
+        return this.messageDialogBoxService.show(this.getVariMessage(msg), decision);
+    }
+
+    clearInventoryItemNumber(){
+        this.submitData.invItemNumber = '';
     }
 
     methodChanged() {
@@ -344,6 +417,18 @@ class DataSegmentDetailController extends DataSegmentController {
         if (this.segmentRecord.duration || this.segmentRecord.duration == 0) {
             customAttributes.duration = this.segmentRecord.duration;
         }
+        // Time controlled new data elements
+        if ( this.segmentRecord.minDuration || this.segmentRecord.minDuration == 0) {
+            customAttributes.minDuration = this.segmentRecord.minDuration;
+        }
+        if ( this.segmentRecord.maxDuration || this.segmentRecord.maxDuration == 0) {
+            customAttributes.maxDuration = this.segmentRecord.maxDuration;
+        }
+        if (this.selectedElementType.id == 'timeControlled') {
+            customAttributes.requireInventoryItems = this.segmentRecord.requireInventoryItems ? this.segmentRecord.requireInventoryItems : 'F';
+            customAttributes.ovenAutoclaveNeeded = this.segmentRecord.ovenAutoclaveNeeded ? this.segmentRecord.ovenAutoclaveNeeded : 'F';
+        }
+
         params.attributes = JSON.stringify(customAttributes);
         //create clob---End
         params.businessUnit = this.userData.businessUnit;
