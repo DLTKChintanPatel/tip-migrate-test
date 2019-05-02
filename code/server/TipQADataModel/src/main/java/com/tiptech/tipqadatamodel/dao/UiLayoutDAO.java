@@ -79,10 +79,10 @@ public class UiLayoutDAO extends BaseDAO{
             session.save(gUILayout);
             return true;
         } else {
-            // rjw: not sure why, but during update the version is being updated from 3 to 4, 
-            // so used executeUpdate instead to just update the 1 field
+            // rjw: not sure why, but during updateRelation the version is being updated from 3 to 4,
+            // so used executeUpdate instead to just updateRelation the 1 field
             //   gUserSettings.setLData(lData);
-            //   session.update(gUserSettings);
+            //   session.updateRelation(gUserSettings);
 
             StringBuilder sql = new StringBuilder(2048);
             sql.append("UPDATE G_UI_LAYOUT ");
@@ -93,7 +93,7 @@ public class UiLayoutDAO extends BaseDAO{
             query.setParameter("typeCode", gUILayout.getTypeCode());
             query.setParameter("typeRev", gUILayout.getTypeRev());
             query.setParameter("businessUnit", gUILayout.getBusinessUnit());
-            // rjw: doing update via execute, needed to treat as string or 
+            // rjw: doing updateRelation via execute, needed to treat as string or
             //  the L_DATA was getting corrupted.
             query.setParameter("layoutObject", layoutObject);
             int result = query.executeUpdate();

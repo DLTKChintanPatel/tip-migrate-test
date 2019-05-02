@@ -530,7 +530,7 @@ public class NonconformanceDAO extends BaseDAO {
 //                session.save(anNclineC);
 //            }
 //            else{
-//                session.update(anNclineC);
+//                session.updateRelation(anNclineC);
 //            }
             session.save(ncLineCHist);
             tx.commit();
@@ -612,7 +612,7 @@ public class NonconformanceDAO extends BaseDAO {
 //                session.save(anNclineD);
 //            }
 //            else{
-//                session.update(anNclineD);
+//                session.updateRelation(anNclineD);
 //            }
             session.save(ncLineDHist);
             tx.commit();
@@ -726,7 +726,7 @@ public class NonconformanceDAO extends BaseDAO {
 //                session.save(anNclineCls);
 //            }
 //            else{
-//                session.update(anNclineCls);
+//                session.updateRelation(anNclineCls);
 //            }
             session.save(ncLineClsHist);
             tx.commit();

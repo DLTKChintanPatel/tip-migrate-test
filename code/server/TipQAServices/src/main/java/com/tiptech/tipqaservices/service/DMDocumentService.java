@@ -1138,7 +1138,7 @@ public class DMDocumentService {
             dmAppr.setDatetimeAppr(dateUtils.getCurrentDBDate());
         }
 
-        //update approval 
+        //updateRelation approval
         dmApprDAO.saveOrUpdate(dmAppr);
                 break;
             case "REJ":
@@ -1148,7 +1148,7 @@ public class DMDocumentService {
                     dmApprRej.setDatetimeAppr(dateUtils.getCurrentDBDate());
                 }
 
-                //update approval 
+                //updateRelation approval
                 dmApprDAO.saveOrUpdate(dmApprRej);
 
                 
@@ -1271,7 +1271,7 @@ public class DMDocumentService {
                     //AutoLink
                     linkDmDocument(dmDocument);
                 } else {
-                    //update approvals
+                    //updateRelation approvals
                     List<DmAppr> approvalList = getDmWaApprovalList(dmDocument.getDmTypeCode(), dmDocument.getDmsn(), dmDocument.getDocRev(), req.getBusinessUnit(), dmDocument.getDeptNumber());
                     for(DmAppr tempGrp : approvalList){
                         dmApprDAO.saveOrUpdate(tempGrp);   
@@ -1343,7 +1343,7 @@ public class DMDocumentService {
                 response.setDmDocument(dmDocument);
                 break;
             case "REL":
-                //update function
+                //updateRelation function
                 
                 //validate Update
                 String validateRel = dmValidateRel(req, dmDocument);
@@ -1904,7 +1904,7 @@ public class DMDocumentService {
                 dmDocument.setNextEscDate(setDmEscDate("WE",dmDocument.getDmTypeCode(),req.getBusinessUnit()));
                 break;
             case "WR":
-                //update approvals
+                //updateRelation approvals
                 List<DmAppr> approvalList = getDmWaApprovalList(dmDocument.getDmTypeCode(), dmDocument.getDmsn(), dmDocument.getDocRev(), req.getBusinessUnit(), dmDocument.getDeptNumber());
                 for(DmAppr tempGrp : approvalList){
                     dmApprDAO.saveOrUpdate(tempGrp);   
@@ -1938,7 +1938,7 @@ public class DMDocumentService {
             dmDocument.getWhoResp(), " ", dmDocument.getDocRev(),
             req.getComments(), userInfo.getLoginId(), dmDocument.getBusinessUnit());
         
-        //update children
+        //updateRelation children
         if(req.isUpdateChildren()){
             List<DmChildDocs> dmChildDocumentList = dmDocumentDAO.getDmChildDocumentList(dmDocument.getDmsn(), businessUnits);
             for(DmChildDocs child : dmChildDocumentList){

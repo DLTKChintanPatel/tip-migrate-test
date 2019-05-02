@@ -66,7 +66,7 @@ public class GSetupDTO extends BaseDTO {
     private List<GSetupModule> clientModuleList;
     private LicenseResponseDTO licenseInfo;
 
-    //For update only
+    //For updateRelation only
     private String loginId;
     private boolean isClientEnabledModuleUpdating;
     private boolean isCommentsUpdating;

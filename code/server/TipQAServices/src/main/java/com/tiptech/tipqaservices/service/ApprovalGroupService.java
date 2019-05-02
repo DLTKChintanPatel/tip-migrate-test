@@ -132,7 +132,7 @@ public class ApprovalGroupService {
             response.setIsValid( false );
             return response;
         }
-        businessUnitDAO.setLoginSuccess( req.getLoginid(), true ); // need to update table on successful login
+        businessUnitDAO.setLoginSuccess( req.getLoginid(), true ); // need to updateRelation table on successful login
         response.setIsValid( true );
         return response;
     }

@@ -164,7 +164,7 @@ public class SupplierPartCertificationsService {
                 canSave = (PropertyHelper.isModified(originalSrPnCert, srPnCert, false, excludedProperties) || 
                         (partCertification.isCommentTextChanged())); 
                 if(!originalSrPnCert.getSkipLotApproved().equals(srPnCert.getSkipLotApproved())){
-                    //update RI_MASTER on skip lot value change
+                    //updateRelation RI_MASTER on skip lot value change
                     updateRiMaster = true;
                 }
             }
@@ -218,7 +218,7 @@ public class SupplierPartCertificationsService {
     private void updateGHostVendorProcess(SupplierPartCertificationDTO srPnCert, SupplierPartCertificationListDTO request) throws SQLException{                        
         //get record from G_HOST_VENDOR_PNCERT for associated supplier, siteCode, part Number, BU and Host organization
             //create new record in G_HOST_VENDOR_PNCERT if doesn't exist
-	    //If record already exist than update TRANSTAT = 'R', R_STATUS = 'A', CHANGE_DATE and CERTIFICATION_FLAG.  
+	    //If record already exist than updateRelation TRANSTAT = 'R', R_STATUS = 'A', CHANGE_DATE and CERTIFICATION_FLAG.
             
         GHostVendorPncert gHostVendorPnCert = partCertificationsDAO.getGHostVendorPnCert(srPnCert.getSupplierNumber(), srPnCert.getPartNumber(), srPnCert.getBusinessUnit(), srPnCert.getSiteCode(), srPnCert.getHostOrganization());
         if(gHostVendorPnCert == null){

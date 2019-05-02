@@ -810,7 +810,7 @@ public class ReceivingDAO extends BaseDAO {
     @Transactional
     public void updatePoDetailViewed(String businessUnit, Long risn) {
         StringBuilder sb = new StringBuilder(200);
-        sb.append("update RI_RECORD SET PURCH_DETAIL_VIEWED = 'T' ");
+        sb.append("updateRelation RI_RECORD SET PURCH_DETAIL_VIEWED = 'T' ");
         sb.append("where (BUSINESS_UNIT = :BUSINESS_UNIT) and (RISN = :risn)");
         Session session = sessionFactory.getCurrentSession();
         SQLQuery query = session.createSQLQuery(sb.toString());
@@ -1294,7 +1294,9 @@ public class ReceivingDAO extends BaseDAO {
         sql.append("  RI_PO_LINE_ITEM.CONTRACT_HEADER, \n");
         sql.append("  RI_PO_LINE_ITEM.CONTRACT_LINE_ITEM, \n");      // 85
         sql.append("  RI_PO_LINE_ITEM.PRIORITY_RATING, \n");
-        sql.append("  G_VENDOR.V_NAME");    // 87
+        sql.append("  G_VENDOR.V_NAME, \n");    // 87
+        sql.append("  RI_RECORD.SHELF_LIFE_EXPIRE, \n");
+        sql.append("  RI_RECORD_EXT.CERT_NUM");
         // handle selection additions here
         for(SelectDTO s : selects) {
             sql.append(", \n");
@@ -1329,6 +1331,8 @@ public class ReceivingDAO extends BaseDAO {
         sql.append("    AND (RI_SKIP_LOT_TMPL.BUSINESS_UNIT = RI_RECORD.BUSINESS_UNIT OR RI_SKIP_LOT_TMPL.BUSINESS_UNIT = 'NULL') \n");
         sql.append("    AND (RI_SKIP_LOT_TMPL.R_STATUS = 'A') \n");
         sql.append("    AND (RI_SKIP_LOT_TMPL.SKIP_FREQUENCY > 0) \n");
+        sql.append("LEFT JOIN RI_RECORD_EXT ON (RI_RECORD_EXT.RI_RECORD_PK = RI_RECORD.RI_RECORD_PK) \n");
+        sql.append("    AND (RI_RECORD_EXT.BUSINESS_UNIT = RI_RECORD.BUSINESS_UNIT) \n");
 
         for(String join : qOptions.getJoins()) {
             sql.append(join);
@@ -1537,10 +1541,14 @@ public class ReceivingDAO extends BaseDAO {
             }
             dto.setPriorityRating((String)item[86]);
             dto.setVname((String)item[87]);
+            if(item[88] != null) {
+                dto.setShelfLifeExpire((Date)item[88]);
+            }
+            dto.setCertNum((String)item[89]);
             // additional fields?
             List<CustomDataDTO> addFields = new ArrayList<>();
             if(selects.size() > 0) {
-                int i = 87;
+                int i = 89;
                 for(SelectDTO s : selects) {
                     i++;
                     CustomDataDTO data = new CustomDataDTO();

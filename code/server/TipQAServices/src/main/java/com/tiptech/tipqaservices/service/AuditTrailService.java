@@ -39,6 +39,7 @@ import com.tiptech.tipqadatamodel.domain.RiRecordAudit;
 import com.tiptech.tipqadatamodel.domain.RiResultAudit;
 import com.tiptech.tipqadatamodel.domain.RiSrcResultAudit;
 import com.tiptech.tipqadatamodel.domain.RiTransactHist;
+import com.tiptech.tipqadatamodel.domain.TcmInventoryHist;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import com.tiptech.tipqaservices.dto.AuditTrailColumnDTO;
@@ -182,6 +183,11 @@ public class AuditTrailService {
         Map gtToolCritHistTables = new LinkedHashMap();
         gtToolCritHistTables.put( GtCalResultHist.class, "gtCalResultPk" );
         auditTrailTableByModule.put("GT_CAL_RESULT", gtToolCritHistTables);
+        
+        //TCM audit trail config
+        Map tcmInventoryHistTables = new LinkedHashMap();
+        tcmInventoryHistTables.put(TcmInventoryHist.class, "tcmInventoryPk");
+        auditTrailTableByModule.put(EnumTypes.MODULE_NAME.TCM.toString(), tcmInventoryHistTables);
     }
 
     public AuditTrailResponseDTO getAuditTrailRecords(String moduleParam, String moduleName, String businessUnit) throws Exception{

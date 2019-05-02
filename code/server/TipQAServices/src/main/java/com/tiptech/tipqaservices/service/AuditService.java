@@ -1153,7 +1153,7 @@ public class AuditService {
     
     public AuditSaveResponseDTO saveAudit(SaveAuditRequestDTO request, String remoteHost) throws Exception{
         AmRecord amRecord = auditDAO.getAmRecord(request.getAmSn(), request.getBusinessUnit());
-        //Todo : Check for update in memotext? and other fields. 
+        //Todo : Check for updateRelation in memotext? and other fields.
         long inspMtsn = 0;
         boolean isSuccess = false;
         if(request.isMemoChanged()) {
@@ -1220,7 +1220,7 @@ public class AuditService {
         
         String fullName = null;
         if ( foundAssignTo ) {
-            // update audit record
+            // updateRelation audit record
             amRecord.setRevision(amRecord.getRevision() + 1);        
             amRecord.setWhoModified(userInfo.getLoginId());
             Date currentDBDate = dateUtils.getCurrentDBDate();

@@ -40,7 +40,7 @@ public class KeywordDAO extends BaseDAO{
 //            if(isNew) {
 //                session.persist(gKeyword);
 //            } else {
-//                session.update(gKeyword);
+//                session.updateRelation(gKeyword);
 //            }
 //            tx.commit();
 //        } catch (Throwable e) {

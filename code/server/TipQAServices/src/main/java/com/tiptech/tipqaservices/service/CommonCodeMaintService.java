@@ -1952,7 +1952,7 @@ public class CommonCodeMaintService {
     public LocationCodeListResponseDTO getLocationCodeList(LocationCodeListRequestDTO req) {
         LocationCodeListResponseDTO response = new LocationCodeListResponseDTO();
         List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit());
-        response.setLocCodeList(gLocationCodeDAO.getLocationList(req.getLocateCode(), req.getLocateCodeDesc(), req.getPrimaryLocationContact(), req.getSecondaryLocationContact(), req.getAlternateLocationContact(), req.getrStatus(), businessUnits));
+        response.setLocCodeList(gLocationCodeDAO.getLocationList(req.getLocateCode(), req.getLocateCodeDesc(), req.getPrimaryLocationContact(), req.getSecondaryLocationContact(), req.getAlternateLocationContact(), req.getrStatus(), businessUnits, req.getAppliesToIm()));
         return response;
     }
 

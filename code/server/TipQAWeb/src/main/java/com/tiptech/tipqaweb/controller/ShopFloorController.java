@@ -1,4 +1,4 @@
-// LINT_TAG 9817E53E23F450EDC8F0729DDD684789E083B5DAE8CB3DD2204AE1774C016295
+// LINT_TAG CF6ED4247C60FE2974AD44F94D64D48B96D06A2CCEC70919AF13C060ED0D14FF
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -6,6 +6,7 @@
  */
 package com.tiptech.tipqaweb.controller;
 
+import com.tiptech.tipqadatamodel.domain.GWorkOrders;
 import com.tiptech.tipqadatamodel.dto.AssignedSerialNumberForWorkOrderResponseDTO;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import com.tiptech.tipqadatamodel.dto.OpenWOWaitingOperationRoutingRecordAndRouteCodeTemplateRequestDTO;
@@ -61,6 +62,15 @@ import com.tiptech.tipqaservices.dto.WorkOrderSnOperationsListRequestDTO;
 import com.tiptech.tipqaservices.dto.WorkOrderSnOperationsListResponseDTO;
 import com.tiptech.tipqaservices.service.ShopFloorService;
 import com.tiptech.tipqadatamodel.aspect.Loggable;
+import com.tiptech.tipqaservices.dto.GetOpenWorkOrdersResponseDTO;
+import com.tiptech.tipqaservices.dto.GetRouteOperationStepsForMassUpdateRequestDTO;
+import com.tiptech.tipqaservices.dto.GetRouteOperationStepsForMassUpdateResponseDTO;
+import com.tiptech.tipqaservices.dto.GetWorkOrderOperationStepsForMassUpdateRequestDTO;
+import com.tiptech.tipqaservices.dto.GetWorkOrderOperationStepsForMassUpdateResponseDTO;
+import com.tiptech.tipqaservices.dto.MassUpdateRoutingWorkOrderRequestDTO;
+import com.tiptech.tipqaservices.dto.MassUpdateWorkInstructionRouteCodeRequestDTO;
+import com.tiptech.tipqaservices.dto.MassUpdateWorkInstructionWorkOrderRequestDTO;
+import com.tiptech.tipqaservices.dto.WorkOrderUpdateNotificationDTO;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -69,199 +79,215 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestMethod;
 import org.springframework.web.bind.annotation.ResponseBody;
 import org.springframework.web.bind.annotation.RestController;
+import com.tiptech.tipqaservices.service.UserInfo;
+import com.tiptech.tipqaweb.service.PushNotificationService;
 
 /**
  *
  * @author Paul
  */
-@RestController( value = "ShopFloorController" )
+@RestController(value = "ShopFloorController")
 public class ShopFloorController {
 
-    final static Logger logger = LogManager.getLogger( ShopFloorController.class );
+    final static Logger logger = LogManager.getLogger(ShopFloorController.class);
 
     @Autowired
     private ShopFloorService shopFloorService;
 
-    @RequestMapping( value = "sf/getWorkOrderList", method = RequestMethod.PUT )
-    public SFEWorkOrderListResponseDTO getWorkOrderList ( @RequestBody QueryRequestDTO req ) {
+    @Autowired
+    private PushNotificationService pushNotificationService;
+
+    @Autowired
+    private UserInfo userInfo;
+
+    @RequestMapping(value = "sf/getWorkOrderList", method = RequestMethod.PUT)
+    public SFEWorkOrderListResponseDTO getWorkOrderList(@RequestBody QueryRequestDTO req) {
         SFEWorkOrderListResponseDTO response;
         try {
-            response = shopFloorService.getWorkOrderList( req );
-        } catch ( Throwable e ) {
-            System.out.println( req.toString() );
-            logger.error( e.getMessage(), e );
+            response = shopFloorService.getWorkOrderList(req);
+        } catch (Throwable e) {
+            System.out.println(req.toString());
+            logger.error(e.getMessage(), e);
             response = new SFEWorkOrderListResponseDTO();
-            response.setMessage( "Service failed due to unexpected exception." + e.getMessage() );
+            response.setMessage("Service failed due to unexpected exception." + e.getMessage());
         }
         return response;
     }
 
-    @RequestMapping( value = "sf/getTraceableItemList", method = RequestMethod.PUT )
-    public SFETraceableItemListResponseDTO getTraceableItemList ( @RequestBody QueryRequestDTO req ) {
+    @RequestMapping(value = "sf/getTraceableItemList", method = RequestMethod.PUT)
+    public SFETraceableItemListResponseDTO getTraceableItemList(@RequestBody QueryRequestDTO req) {
         SFETraceableItemListResponseDTO response;
         try {
-            response = shopFloorService.getTraceableItemList( req );
-        } catch ( Throwable e ) {
-            System.out.println( req.toString() );
-            logger.error( e.getMessage(), e );
+            response = shopFloorService.getTraceableItemList(req);
+        } catch (Throwable e) {
+            System.out.println(req.toString());
+            logger.error(e.getMessage(), e);
             response = new SFETraceableItemListResponseDTO();
-            response.setMessage( "Service failed due to unexpected exception." + e.getMessage() );
+            response.setMessage("Service failed due to unexpected exception." + e.getMessage());
         }
         return response;
     }
 
-    @RequestMapping( value = "sf/supervisorValidate", method = RequestMethod.PUT )
-    public SupervisorAuthenticateResponseDTO supervisorValidation ( @RequestBody SupervisorAuthenticateRequestDTO req ) {
+    @RequestMapping(value = "sf/supervisorValidate", method = RequestMethod.PUT)
+    public SupervisorAuthenticateResponseDTO supervisorValidation(@RequestBody SupervisorAuthenticateRequestDTO req) {
         SupervisorAuthenticateResponseDTO response = null;
         try {
-            response = shopFloorService.validateSupervisor( req );
-        } catch ( Exception e ) {
-            System.out.println( req.toString() );
-            logger.error( e.getMessage(), e );
+            response = shopFloorService.validateSupervisor(req);
+        } catch (Exception e) {
+            System.out.println(req.toString());
+            logger.error(e.getMessage(), e);
             response = new SupervisorAuthenticateResponseDTO();
-            response.setMessage( "Service failed due to unexpected exception." + e.getMessage() );
+            response.setMessage("Service failed due to unexpected exception." + e.getMessage());
         }
         return response;
     }
 
-    @RequestMapping( value = "sf/getAssignedSerialNumbersForWO", method = RequestMethod.PUT )
-    public @ResponseBody AssignedSerialNumberForWorkOrderResponseDTO getAssignedSerialNumbersForWorkOrder ( @RequestBody WorkOrderRequestDTO req ) {
+    @RequestMapping(value = "sf/getAssignedSerialNumbersForWO", method = RequestMethod.PUT)
+    public @ResponseBody
+    AssignedSerialNumberForWorkOrderResponseDTO getAssignedSerialNumbersForWorkOrder(@RequestBody WorkOrderRequestDTO req) {
         AssignedSerialNumberForWorkOrderResponseDTO response = null;
         try {
-            response = shopFloorService.getAssignedSerialNumberForWO( req );
-        } catch ( Exception e ) {
-            System.out.println( req.toString() );
-            logger.error( e.getMessage(), e );
+            response = shopFloorService.getAssignedSerialNumberForWO(req);
+        } catch (Exception e) {
+            System.out.println(req.toString());
+            logger.error(e.getMessage(), e);
             response = new AssignedSerialNumberForWorkOrderResponseDTO();
-            response.setMessage( "Service failed due to unexpected exception." + e.getMessage() );
+            response.setMessage("Service failed due to unexpected exception." + e.getMessage());
         }
         return response;
     }
-    
-    @RequestMapping( value = "sf/assignSerialNumbersToWO", method = RequestMethod.PUT )
-    public @ResponseBody AssignedSerialNumberForWorkOrderResponseDTO assignSerialNumbersToWO ( @RequestBody SerialAssignRequestDTO request ) {
+
+    @RequestMapping(value = "sf/assignSerialNumbersToWO", method = RequestMethod.PUT)
+    public @ResponseBody
+    AssignedSerialNumberForWorkOrderResponseDTO assignSerialNumbersToWO(@RequestBody SerialAssignRequestDTO request) {
         AssignedSerialNumberForWorkOrderResponseDTO response = new AssignedSerialNumberForWorkOrderResponseDTO();
         try {
             if (request != null && request.validate()) {
-                response = shopFloorService.assignSerialNumbersToWO( request );
+                response = shopFloorService.assignSerialNumbersToWO(request);
             }
-        } catch ( Exception e ) {
-            System.out.println( request.toString() );
-            logger.error( e.getMessage(), e );
+        } catch (Exception e) {
+            System.out.println(request.toString());
+            logger.error(e.getMessage(), e);
             response = new AssignedSerialNumberForWorkOrderResponseDTO();
-            response.setMessage( "Service failed due to unexpected exception." + e.getMessage() );
+            response.setMessage("Service failed due to unexpected exception." + e.getMessage());
         }
-        return response;        
+        return response;
     }
 
-    @RequestMapping( value = "sf/autoGenerateSerialNumbers", method = RequestMethod.PUT )
-    public @ResponseBody SerialAssignResponseDTO autoGenerateSerialNumbers ( @RequestBody SerialAssignRequestDTO request ) {
+    @RequestMapping(value = "sf/autoGenerateSerialNumbers", method = RequestMethod.PUT)
+    public @ResponseBody
+    SerialAssignResponseDTO autoGenerateSerialNumbers(@RequestBody SerialAssignRequestDTO request) {
         SerialAssignResponseDTO response = new SerialAssignResponseDTO();
         try {
             if (request != null && request.validate()) {
-                response = shopFloorService.autoGenerateSerialNumbers( request );
+                response = shopFloorService.autoGenerateSerialNumbers(request);
             }
-        } catch ( Exception e ) {
-            System.out.println( request.toString() );
-            logger.error( e.getMessage(), e );
+        } catch (Exception e) {
+            System.out.println(request.toString());
+            logger.error(e.getMessage(), e);
             response = new SerialAssignResponseDTO();
-            response.setMessage( "Service failed due to unexpected exception." + e.getMessage() );
+            response.setMessage("Service failed due to unexpected exception." + e.getMessage());
         }
-        return response;        
+        return response;
     }
 
-    @RequestMapping( value = "sf/reassignSerialNumbersToWO", method = RequestMethod.PUT )
-    public @ResponseBody AssignedSerialNumberForWorkOrderResponseDTO reassignSerialNumbersToWO ( @RequestBody SerialAssignRequestDTO request ) {
+    @RequestMapping(value = "sf/reassignSerialNumbersToWO", method = RequestMethod.PUT)
+    public @ResponseBody
+    AssignedSerialNumberForWorkOrderResponseDTO reassignSerialNumbersToWO(@RequestBody SerialAssignRequestDTO request) {
         AssignedSerialNumberForWorkOrderResponseDTO response = new AssignedSerialNumberForWorkOrderResponseDTO();
         try {
             if (request != null && request.validate()) {
-                response = shopFloorService.reassignSerialNumbersToWO( request );
+                response = shopFloorService.reassignSerialNumbersToWO(request);
             }
-        } catch ( Exception e ) {
-            System.out.println( request.toString() );
-            logger.error( e.getMessage(), e );
+        } catch (Exception e) {
+            System.out.println(request.toString());
+            logger.error(e.getMessage(), e);
             response = new AssignedSerialNumberForWorkOrderResponseDTO();
-            response.setMessage( "Service failed due to unexpected exception." + e.getMessage() );
+            response.setMessage("Service failed due to unexpected exception." + e.getMessage());
         }
-        return response;        
+        return response;
     }
-    
-    @RequestMapping( value = "sf/unassignSerialNumbersFromWO", method = RequestMethod.PUT )
-    public AssignedSerialNumberForWorkOrderResponseDTO unassignSerialNumbersFromWO ( @RequestBody SerialAssignRequestDTO request ) {
+
+    @RequestMapping(value = "sf/unassignSerialNumbersFromWO", method = RequestMethod.PUT)
+    public AssignedSerialNumberForWorkOrderResponseDTO unassignSerialNumbersFromWO(@RequestBody SerialAssignRequestDTO request) {
         AssignedSerialNumberForWorkOrderResponseDTO response = new AssignedSerialNumberForWorkOrderResponseDTO();
         try {
             if (request != null && request.validate()) {
-                response = shopFloorService.unassignSerialNumbersFromWO( request );
+                response = shopFloorService.unassignSerialNumbersFromWO(request);
             }
-        } catch ( Exception e ) {
-            System.out.println( request.toString() );
-            logger.error( e.getMessage(), e );
+        } catch (Exception e) {
+            System.out.println(request.toString());
+            logger.error(e.getMessage(), e);
             response = new AssignedSerialNumberForWorkOrderResponseDTO();
-            response.setMessage( "Service failed due to unexpected exception." + e.getMessage() );
+            response.setMessage("Service failed due to unexpected exception." + e.getMessage());
         }
-        return response;        
-    }    
-    
-    @RequestMapping( value = "sf/getGSerialAssignRecord", method = RequestMethod.PUT )
-    public SerialAssignGetResponseDTO getGSerialAssignRecord ( @RequestBody SerialAssignGetRequestDTO request ) {
+        return response;
+    }
+
+    @RequestMapping(value = "sf/getGSerialAssignRecord", method = RequestMethod.PUT)
+    public SerialAssignGetResponseDTO getGSerialAssignRecord(@RequestBody SerialAssignGetRequestDTO request) {
         SerialAssignGetResponseDTO response = new SerialAssignGetResponseDTO();
         try {
             if (request != null && request.validate()) {
-                response = shopFloorService.getGSerialAssignRecord( request );
+                response = shopFloorService.getGSerialAssignRecord(request);
             }
-        } catch ( Exception e ) {
-            System.out.println( request.toString() );
-            logger.error( e.getMessage(), e );
+        } catch (Exception e) {
+            System.out.println(request.toString());
+            logger.error(e.getMessage(), e);
             response = new SerialAssignGetResponseDTO();
-            response.setMessage( "Service failed due to unexpected exception." + e.getMessage() );
+            response.setMessage("Service failed due to unexpected exception." + e.getMessage());
         }
-        return response;        
-    }    
-    
+        return response;
+    }
+
     @RequestMapping(value = "sf/getClockedTime", method = RequestMethod.PUT)
-    public @ResponseBody SFEClockResponseDTO getViewTimeList(@RequestBody SFEClockRequestDTO req){
+    public @ResponseBody
+    SFEClockResponseDTO getViewTimeList(@RequestBody SFEClockRequestDTO req) {
         SFEClockResponseDTO response = null;
         try {
             response = shopFloorService.getViewTime(req);
         } catch (Exception e) {
             response = new SFEClockResponseDTO();
-            logger.error( e.getMessage(), e );
-            response.setMessage( "Service failed due to unexpected exception." );
+            logger.error(e.getMessage(), e);
+            response.setMessage("Service failed due to unexpected exception.");
         }
         return response;
     }
-    
+
     // TODO this will eventually have to deal with multiple clocked on records
     @RequestMapping(value = "sf/getClockState", method = RequestMethod.PUT)
-    public @ResponseBody SFEClockDTO getClockState(@RequestBody SFEClockRequestDTO req) {
+    public @ResponseBody
+    SFEClockDTO getClockState(@RequestBody SFEClockRequestDTO req) {
         SFEClockDTO response = null;
         try {
-                response = shopFloorService.getClockState( req );
+            response = shopFloorService.getClockState(req);
         } catch (Exception e) {
             response = new SFEClockDTO();
-            logger.error( e.getMessage(), e );
-            response.setMessage( "Service failed due to unexpected exception." );
+            logger.error(e.getMessage(), e);
+            response.setMessage("Service failed due to unexpected exception.");
         }
         return response;
     }
 
     @RequestMapping(value = "sf/saveClockOnClockOffRecord", method = RequestMethod.PUT)
-    public @ResponseBody SfeClockOnOffResponseDTO saveClockOnClockOffRecord(@RequestBody SaveDataClockOnClockOffRequestDTO req){
+    public @ResponseBody
+    SfeClockOnOffResponseDTO saveClockOnClockOffRecord(@RequestBody SaveDataClockOnClockOffRequestDTO req) {
         SfeClockOnOffResponseDTO response = null;
         try {
-            if ( req.validate() ) {
+            if (req.validate()) {
                 response = shopFloorService.saveDataWhenClockOnClockOffRecord(req);
             }
         } catch (Exception e) {
             response = new SfeClockOnOffResponseDTO();
             logger.error(e.getMessage(), e);
-            response.setMessage( "Unexpected exception: " + e.getMessage() );
+            response.setMessage("Unexpected exception: " + e.getMessage());
         }
         return response;
     }
-    
+
     @RequestMapping(value = "sf/startWorkOrderOperation", method = RequestMethod.PUT)
-    public @ResponseBody BaseDTO startWorkOrderOperation(@RequestBody UpdateWorkOrderOperationStepsRequestDTO req){
+    public @ResponseBody
+    BaseDTO startWorkOrderOperation(@RequestBody UpdateWorkOrderOperationStepsRequestDTO req) {
         BaseDTO response = null;
         try {
             shopFloorService.startWorkOrderOperation(req);
@@ -272,162 +298,189 @@ public class ShopFloorController {
         }
         return response;
     }
+
     @Loggable
     @RequestMapping(value = "sf/pwAdmin", method = RequestMethod.PUT)
-    public sfePwAdminResponseDTO getPwAdmin(@RequestBody pwAdminRequestDTO req){
+    public sfePwAdminResponseDTO getPwAdmin(@RequestBody pwAdminRequestDTO req) {
         sfePwAdminResponseDTO response = null;
         try {
-            response = shopFloorService.getPwAdmin( req );
-        } catch ( Exception e ) {
+            response = shopFloorService.getPwAdmin(req);
+        } catch (Exception e) {
             response = new sfePwAdminResponseDTO();
-            logger.error( e.getMessage(), e );
-            response.setMessage( "Service failed due to unexpected exception." );
+            logger.error(e.getMessage(), e);
+            response.setMessage("Service failed due to unexpected exception.");
         }
         return response;
     }
-    
+
     @RequestMapping(value = "sf/snSetup", method = RequestMethod.PUT)
-    public snSetupResponseDTO getSnSetup(){
+    public snSetupResponseDTO getSnSetup() {
         snSetupResponseDTO response = null;
         try {
             response = shopFloorService.getSnSetup();
-        } catch ( Exception e ) {
+        } catch (Exception e) {
             response = new snSetupResponseDTO();
-            logger.error( e.getMessage(), e );
-            response.setMessage( "Service failed due to unexpected exception." );
+            logger.error(e.getMessage(), e);
+            response.setMessage("Service failed due to unexpected exception.");
         }
         return response;
     }
 
-    @RequestMapping( value = "sf/getInstructionData", method = RequestMethod.PUT )
-    public SFEInstructionDataResponseDTO getInstructionData ( @RequestBody SFEInstructionDataRequestDTO req ) {
+    @RequestMapping(value = "sf/getInstructionData", method = RequestMethod.PUT)
+    public SFEInstructionDataResponseDTO getInstructionData(@RequestBody SFEInstructionDataRequestDTO req) {
         SFEInstructionDataResponseDTO response = new SFEInstructionDataResponseDTO();
         try {
             if (req != null && req.validate()) {
-                response = shopFloorService.getInstructionData( req );
+                response = shopFloorService.getInstructionData(req);
             }
-        } catch ( Exception e ) {
-            System.out.println( req.toString() );
-            logger.error( e.getMessage(), e );
+        } catch (Exception e) {
+            System.out.println(req.toString());
+            logger.error(e.getMessage(), e);
             response = new SFEInstructionDataResponseDTO();
-            response.setMessage( "Service failed due to unexpected exception." + e.getMessage() );
+            response.setMessage("Service failed due to unexpected exception." + e.getMessage());
         }
 
         return response;
     }
 
-    @RequestMapping( value = "sf/findWorkOrderList", method = RequestMethod.PUT )
-    public SFEWorkOrderListResponseDTO findWorkOrderList ( @RequestBody SFEFindWorkOrderRequestDTO req ) {
+    @RequestMapping(value = "sf/findWorkOrderList", method = RequestMethod.PUT)
+    public SFEWorkOrderListResponseDTO findWorkOrderList(@RequestBody SFEFindWorkOrderRequestDTO req) {
         SFEWorkOrderListResponseDTO response;
-        
-         try {
-            response = shopFloorService.findWorkOrderList( req );
-        } catch ( Exception e ) {
-            System.out.println( req.toString() );
-            logger.error( e.getMessage(), e );
+
+        try {
+            response = shopFloorService.findWorkOrderList(req);
+        } catch (Exception e) {
+            System.out.println(req.toString());
+            logger.error(e.getMessage(), e);
             response = new SFEWorkOrderListResponseDTO();
-            response.setMessage( "Service failed due to unexpected exception." + e.getMessage() );
+            response.setMessage("Service failed due to unexpected exception." + e.getMessage());
         }
 
         return response;
     }
-    
-    @RequestMapping( value = "sf/getOperationNotes", method = RequestMethod.PUT )
-    public SFEOperationNotesResponseDTO getOperationNotes ( @RequestBody SFEOperationNotesRequestDTO req ) {
+
+    @RequestMapping(value = "sf/getOperationNotes", method = RequestMethod.PUT)
+    public SFEOperationNotesResponseDTO getOperationNotes(@RequestBody SFEOperationNotesRequestDTO req) {
         SFEOperationNotesResponseDTO response = new SFEOperationNotesResponseDTO();
         try {
             if (req != null && req.validate()) {
-                response = shopFloorService.getOperationNotes( req );
+                response = shopFloorService.getOperationNotes(req);
             }
-        } catch ( Exception e ) {
-            System.out.println( req.toString() );
-            logger.error( e.getMessage(), e );
+        } catch (Exception e) {
+            System.out.println(req.toString());
+            logger.error(e.getMessage(), e);
             response = new SFEOperationNotesResponseDTO();
-            response.setMessage( "Service failed due to unexpected exception." + e.getMessage() );
+            response.setMessage("Service failed due to unexpected exception." + e.getMessage());
         }
-
 
         return response;
     }
-    
-    @RequestMapping( value = "sf/getMinStepSn", method = RequestMethod.PUT )
-    public MinStepSnResponseDTO getMinStepSn ( @RequestBody MinStepSnRequestDTO req ) {
+
+    @RequestMapping(value = "sf/getMinStepSn", method = RequestMethod.PUT)
+    public MinStepSnResponseDTO getMinStepSn(@RequestBody MinStepSnRequestDTO req) {
         MinStepSnResponseDTO response = new MinStepSnResponseDTO();
         try {
             if (req != null && req.validate()) {
-                response = shopFloorService.getMinStepSn( req );
+                response = shopFloorService.getMinStepSn(req);
             }
-        } catch ( Exception e ) {
-            logger.error( e.getMessage(), e );
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
             response = new MinStepSnResponseDTO();
-            response.setMessage( "Service failed due to unexpected exception." + e.getMessage() );
+            response.setMessage("Service failed due to unexpected exception." + e.getMessage());
         }
         return response;
     }
-    
-    @RequestMapping( value = "sf/getNoncompleteSnOperations")
-    public WorkOrderSnOperationsListResponseDTO getNoncompleteSnOperations( @RequestBody WorkOrderSnOperationsListRequestDTO req){
+
+    @RequestMapping(value = "sf/getNoncompleteSnOperations")
+    public WorkOrderSnOperationsListResponseDTO getNoncompleteSnOperations(@RequestBody WorkOrderSnOperationsListRequestDTO req) {
         WorkOrderSnOperationsListResponseDTO response = new WorkOrderSnOperationsListResponseDTO();
-        try{
+        try {
             response = shopFloorService.getOpenSnOperations(req);
-        }catch ( Exception e ) {
-            System.out.println( req.toString() );
-            logger.error( e.getMessage(), e );
+        } catch (Exception e) {
+            System.out.println(req.toString());
+            logger.error(e.getMessage(), e);
             response = new WorkOrderSnOperationsListResponseDTO();
-            response.setMessage( "Service failed due to unexpected exception." + e.getMessage() );
+            response.setMessage("Service failed due to unexpected exception." + e.getMessage());
         }
         return response;
     }
-    @RequestMapping( value = "sf/updateOperationNotes", method = RequestMethod.PUT )
-    public SFEOperationNotesResponseDTO updateOperationNotes ( @RequestBody SFEUpdateOperationNotesRequestDTO req ) {
+
+    @RequestMapping(value = "sf/updateOperationNotes", method = RequestMethod.PUT)
+    public SFEOperationNotesResponseDTO updateOperationNotes(@RequestBody SFEUpdateOperationNotesRequestDTO req) {
         SFEOperationNotesResponseDTO response = new SFEOperationNotesResponseDTO();
         try {
             if (req != null && req.validate()) {
-                response = shopFloorService.updateOperationNotes( req );
+                response = shopFloorService.updateOperationNotes(req);
             }
-        } catch ( Exception e ) {
-            System.out.println( req.toString() );
-            logger.error( e.getMessage(), e );
+        } catch (Exception e) {
+            System.out.println(req.toString());
+            logger.error(e.getMessage(), e);
             response = new SFEOperationNotesResponseDTO();
-            response.setMessage( "Service failed due to unexpected exception." + e.getMessage() );
+            response.setMessage("Service failed due to unexpected exception." + e.getMessage());
         }
-
 
         return response;
     }
-    
-    @RequestMapping( value = "sf/woOperationStepCompletionQtyUpdate", method = RequestMethod.PUT )
-    public WoOperationStepCompletionQtyUpdateResponseDTO updateWoOperationStepBasedOnCompletionQty ( @RequestBody WoOperationStepCompletionQtyUpdateRequestDTO req ) {
+
+    @RequestMapping(value = "sf/woOperationStepCompletionQtyUpdate", method = RequestMethod.PUT)
+    public WoOperationStepCompletionQtyUpdateResponseDTO updateWoOperationStepBasedOnCompletionQty(@RequestBody WoOperationStepCompletionQtyUpdateRequestDTO req) {
         WoOperationStepCompletionQtyUpdateResponseDTO response = new WoOperationStepCompletionQtyUpdateResponseDTO();
         try {
-            response = shopFloorService.updateWoOperationStepBasedOnCompletionQty( req );
-        } catch ( Exception e ) {
-            System.out.println( req.toString() );
-            logger.error( e.getMessage(), e );
+            response = shopFloorService.updateWoOperationStepBasedOnCompletionQty(req);
+        } catch (Exception e) {
+            System.out.println(req.toString());
+            logger.error(e.getMessage(), e);
             response = new WoOperationStepCompletionQtyUpdateResponseDTO();
-            response.setMessage( "Service failed due to unexpected exception." + e.getMessage() );
+            response.setMessage("Service failed due to unexpected exception." + e.getMessage());
         }
         return response;
     }
-    
-    @RequestMapping( value = "sf/shopRecordTools", method = RequestMethod.PUT )
-    public SFEToolUsageResponseDTO getShopRecordTools ( @RequestBody SFEToolUsageRequestDTO req ) {
+
+    @RequestMapping(value = "sf/completeWorkOrderAfterCompeteAllWoSteps", method = RequestMethod.PUT)
+    public WoOperationStepCompletionQtyUpdateResponseDTO completeWorkOrderAfterCompeteAllWoSteps(@RequestBody WoOperationStepCompletionQtyUpdateRequestDTO req) {
+        WoOperationStepCompletionQtyUpdateResponseDTO response = new WoOperationStepCompletionQtyUpdateResponseDTO();
+        try {
+            response = shopFloorService.performCompletionWorkOrderUpdates(req);
+        } catch (Exception e) {
+            System.out.println(req.toString());
+            logger.error(e.getMessage(), e);
+            response = new WoOperationStepCompletionQtyUpdateResponseDTO();
+            response.setMessage("Service failed due to unexpected exception." + e.getMessage());
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "sf/changeWorkOrderStatusToWIPIfRel", method = RequestMethod.PUT)
+    public BaseDTO changeWorkOrderStatusToWIPIfRel(@RequestBody GetWorkOrderOperationStepsForMassUpdateRequestDTO req) {
+        BaseDTO response = new BaseDTO();
+        try {
+            response = shopFloorService.changeWorkOrderStatusToWIPIfRel(req);
+        } catch (Exception e) {
+            System.out.println(req.toString());
+            logger.error(e.getMessage(), e);
+            response = new BaseDTO();
+            response.setMessage("Service failed due to unexpected exception." + e.getMessage());
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "sf/shopRecordTools", method = RequestMethod.PUT)
+    public SFEToolUsageResponseDTO getShopRecordTools(@RequestBody SFEToolUsageRequestDTO req) {
         SFEToolUsageResponseDTO response = new SFEToolUsageResponseDTO();
         try {
             if (req != null) {
-                response = shopFloorService.getSFEToolUsage( req );
+                response = shopFloorService.getSFEToolUsage(req);
             }
-        } catch ( Exception e ) {
-            System.out.println( req.toString() );
-            logger.error( e.getMessage(), e );
+        } catch (Exception e) {
+            System.out.println(req.toString());
+            logger.error(e.getMessage(), e);
             response = new SFEToolUsageResponseDTO();
-            response.setMessage( "Service failed due to unexpected exception." + e.getMessage() );
+            response.setMessage("Service failed due to unexpected exception." + e.getMessage());
         }
-
 
         return response;
     }
-    
+
     @RequestMapping(value = "sf/saveTool", method = RequestMethod.PUT)
     public SFEToolUsageSaveResponseDTO sfeSaveTool(@RequestBody SFEToolUsageDTO req) {
         SFEToolUsageSaveResponseDTO resp = null;
@@ -443,7 +496,7 @@ public class ShopFloorController {
         }
         return resp;
     }
-    
+
     @RequestMapping(value = "sf/deleteTool", method = RequestMethod.PUT)
     public BaseDTO sfeDeleteTool(@RequestBody SFEToolUsageDTO req) {
         BaseDTO resp = null;
@@ -459,12 +512,12 @@ public class ShopFloorController {
         }
         return resp;
     }
-    
+
     @RequestMapping(value = "sf/getRouteCodeRemplateAndOpenWOWaitingOperationRouting", method = RequestMethod.PUT)
     public RouteCodeTemplateAndOpenWOWaitingOperationRoutingRecordListResponseDTO getRouteCodeAndOpenWOWithWaitingRoutingRecords(@RequestBody OpenWOWaitingOperationRoutingRecordAndRouteCodeTemplateRequestDTO req) {
         RouteCodeTemplateAndOpenWOWaitingOperationRoutingRecordListResponseDTO resp = null;
         try {
-                resp = shopFloorService.getRouteCodeAndOpenWOWithWaitingRoutingRecords(req);
+            resp = shopFloorService.getRouteCodeAndOpenWOWithWaitingRoutingRecords(req);
         } catch (Throwable th) {
             logger.error(th.getMessage(), th);
             resp = new RouteCodeTemplateAndOpenWOWaitingOperationRoutingRecordListResponseDTO();
@@ -473,12 +526,12 @@ public class ShopFloorController {
         }
         return resp;
     }
-    
+
     @RequestMapping(value = "sf/updateRouteCodeTemplateList", method = RequestMethod.PUT)
     public RouteCodeTemplateListUpdateDTO updateRouteCodeTemplateList(@RequestBody RouteCodeTemplateListUpdateDTO req) {
         RouteCodeTemplateListUpdateDTO resp = null;
         try {
-                resp = shopFloorService.updateRouteCodeTemplateList(req);
+            resp = shopFloorService.updateRouteCodeTemplateList(req);
         } catch (Throwable th) {
             logger.error(th.getMessage(), th);
             resp = new RouteCodeTemplateListUpdateDTO();
@@ -487,12 +540,12 @@ public class ShopFloorController {
         }
         return resp;
     }
-    
+
     @RequestMapping(value = "sf/updateOpenWOWithOperationRoutingRecords", method = RequestMethod.PUT)
     public OpenWOWithWaitingOperationRoutingRecordsUpdateDTO updateOpenWOWithOperationRoutingRecords(@RequestBody OpenWOWithWaitingOperationRoutingRecordsUpdateDTO req) {
         OpenWOWithWaitingOperationRoutingRecordsUpdateDTO resp = null;
         try {
-                resp = shopFloorService.updateOpenWOWithWaitingOperationRoutingRecords(req);
+            resp = shopFloorService.updateOpenWOWithWaitingOperationRoutingRecords(req);
         } catch (Throwable th) {
             logger.error(th.getMessage(), th);
             resp = new OpenWOWithWaitingOperationRoutingRecordsUpdateDTO();
@@ -501,13 +554,13 @@ public class ShopFloorController {
         }
         return resp;
     }
-    
+
     @RequestMapping(value = "sf/getTransactionsHistory", method = RequestMethod.PUT)
     public SnTransactionsResponseDTO getTransactionsHistory(@RequestBody SnTransactionsRequestDTO req) {
         SnTransactionsResponseDTO resp = null;
         try {
             if (req.validate()) {
-               resp = shopFloorService.getTransactionsHistory(req);
+                resp = shopFloorService.getTransactionsHistory(req);
             }
         } catch (Throwable th) {
             logger.error(th.getMessage(), th);
@@ -517,13 +570,13 @@ public class ShopFloorController {
         }
         return resp;
     }
-    
+
     @RequestMapping(value = "sf/clockOnValidation", method = RequestMethod.PUT)
     public SFEClockOnValidationsResponseDTO clockOnValidation(@RequestBody SFEClockOnValidationsRequestDTO req) {
         SFEClockOnValidationsResponseDTO resp = null;
         try {
             if (req.validate()) {
-               resp = shopFloorService.clockOnValidation(req);
+                resp = shopFloorService.clockOnValidation(req);
             }
         } catch (Throwable th) {
             logger.error(th.getMessage(), th);
@@ -533,12 +586,12 @@ public class ShopFloorController {
         }
         return resp;
     }
-    
+
     @RequestMapping(value = "sf/witnessTransList", method = RequestMethod.PUT)
-    public SFEWitnessTransResponseDTO getWitnessSerialNumberTransList(@RequestBody SFEWitnessTransRequestDTO req){
+    public SFEWitnessTransResponseDTO getWitnessSerialNumberTransList(@RequestBody SFEWitnessTransRequestDTO req) {
         SFEWitnessTransResponseDTO response = null;
         try {
-               response = shopFloorService.getWitnessOpTransListForWitness(req);
+            response = shopFloorService.getWitnessOpTransListForWitness(req);
         } catch (Throwable th) {
             logger.error(th.getMessage(), th);
             response = new SFEWitnessTransResponseDTO();
@@ -547,11 +600,12 @@ public class ShopFloorController {
         }
         return response;
     }
+
     @RequestMapping(value = "sf/getOpWitnessTransList", method = RequestMethod.PUT)
-    public SFEWitnessTransResponseDTO getActiveWitnessTransList(@RequestBody SFEWitnessTransRequestDTO req){
+    public SFEWitnessTransResponseDTO getActiveWitnessTransList(@RequestBody SFEWitnessTransRequestDTO req) {
         SFEWitnessTransResponseDTO response = null;
         try {
-               response = shopFloorService.getActiveSfeOpWitnessTrans(req);
+            response = shopFloorService.getActiveSfeOpWitnessTrans(req);
         } catch (Throwable th) {
             logger.error(th.getMessage(), th);
             response = new SFEWitnessTransResponseDTO();
@@ -560,64 +614,65 @@ public class ShopFloorController {
         }
         return response;
     }
-    
+
     @RequestMapping(value = "sf/OperationNotWitnessedAssignedSNList", method = RequestMethod.PUT)//
-    public SerialListResponseDTO getNotWitnessedAssignedSNForOperation(@RequestBody SFEWitnessTransRequestDTO req){
+    public SerialListResponseDTO getNotWitnessedAssignedSNForOperation(@RequestBody SFEWitnessTransRequestDTO req) {
         SerialListResponseDTO response = new SerialListResponseDTO();
         try {
-               response = shopFloorService.getNotWitnessedAssignedSNForOperation(req);
+            response = shopFloorService.getNotWitnessedAssignedSNForOperation(req);
         } catch (Throwable th) {
             logger.error(th.getMessage(), th);
-            response = new SerialListResponseDTO();            
+            response = new SerialListResponseDTO();
             response.setMessage("Service failed due to unexpected exception." + th.getMessage());
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }
         return response;
     }
-    
+
     @RequestMapping(value = "sf/OperationNotWitnessedSNList", method = RequestMethod.PUT)
-    public SerialListResponseDTO getNotWitnessedSNForOperation(@RequestBody SFEWitnessTransRequestDTO req){
+    public SerialListResponseDTO getNotWitnessedSNForOperation(@RequestBody SFEWitnessTransRequestDTO req) {
         SerialListResponseDTO response = new SerialListResponseDTO();
         try {
-               response = shopFloorService.getNotWitnessedSNForOperation(req);
+            response = shopFloorService.getNotWitnessedSNForOperation(req);
         } catch (Throwable th) {
             logger.error(th.getMessage(), th);
-            response = new SerialListResponseDTO();            
+            response = new SerialListResponseDTO();
             response.setMessage("Service failed due to unexpected exception." + th.getMessage());
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }
         return response;
     }
+
     @RequestMapping(value = "sf/saveWitnessTrans", method = RequestMethod.PUT)
-    public SuccessDTO saveSfeWitnessTrans(@RequestBody SFEWitnessTransSaveRequestDTO req){
+    public SuccessDTO saveSfeWitnessTrans(@RequestBody SFEWitnessTransSaveRequestDTO req) {
         SuccessDTO response = new SuccessDTO();
         try {
-               response = shopFloorService.saveSfeWitnessTrans(req);
+            response = shopFloorService.saveSfeWitnessTrans(req);
         } catch (Throwable th) {
             logger.error(th.getMessage(), th);
-            response = new SuccessDTO();            
+            response = new SuccessDTO();
             response.setMessage("Service failed due to unexpected exception." + th.getMessage());
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }
         return response;
     }
-    
+
     @RequestMapping(value = "sf/checkOpWitnessedComplete", method = RequestMethod.PUT)
-    public SuccessDTO checkWitnessQuantityComplete(@RequestBody SFEWitnessTransRequestDTO req){
+    public SuccessDTO checkWitnessQuantityComplete(@RequestBody SFEWitnessTransRequestDTO req) {
         SuccessDTO response = new SuccessDTO();
         try {
-               response = shopFloorService.checkOpWitnessedComplete(req);
+            response = shopFloorService.checkOpWitnessedComplete(req);
         } catch (Throwable th) {
             logger.error(th.getMessage(), th);
-            response = new SuccessDTO();            
+            response = new SuccessDTO();
             response.setMessage("Service failed due to unexpected exception." + th.getMessage());
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }
         return response;
     }
-    
+
     @RequestMapping(value = "/getWorkInstructionList", method = RequestMethod.PUT)
-    public WorkInstructionListResponseDTO getWorkInstructionList(@RequestBody WorkInstructionListRequestDTO req){
+    public WorkInstructionListResponseDTO getWorkInstructionList(@RequestBody WorkInstructionListRequestDTO req) {
         WorkInstructionListResponseDTO response = null;
         try {
             if (req != null && req.validate()) {
@@ -631,5 +686,128 @@ public class ShopFloorController {
         }
         return response;
     }
-    
+
+    @RequestMapping(value = "/getOpenWorkOrdersForWorkInstructionMassUpdate", method = RequestMethod.PUT)
+    public GetOpenWorkOrdersResponseDTO getOpenWorkOrdersForWorkInstructionMassUpdate(@RequestBody GetWorkOrderOperationStepsForMassUpdateRequestDTO req) {
+        GetOpenWorkOrdersResponseDTO response = null;
+        try {
+            if (req != null && req.validate()) {
+                response = shopFloorService.getOpenWorkOrdersForWorkInstructionMassUpdate(req);
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new GetOpenWorkOrdersResponseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "/getOpenWorkOrdersForRoutingScreenMassUpdate", method = RequestMethod.PUT)
+    public GetOpenWorkOrdersResponseDTO getOpenWorkOrdersForRoutingScreenMassUpdate(@RequestBody GetRouteOperationStepsForMassUpdateRequestDTO req) {
+        GetOpenWorkOrdersResponseDTO response = null;
+        try {
+            if (req != null && req.validate()) {
+                response = shopFloorService.getOpenWorkOrdersForRoutingScreenMassUpdate(req);
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new GetOpenWorkOrdersResponseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "/getWoOpStepRelForWorkInstrcutionMassUpdate", method = RequestMethod.PUT)
+    public GetWorkOrderOperationStepsForMassUpdateResponseDTO getWoOpStepRelForWorkInstrcutionMassUpdate(@RequestBody GetWorkOrderOperationStepsForMassUpdateRequestDTO req) {
+        GetWorkOrderOperationStepsForMassUpdateResponseDTO response = null;
+        try {
+            if (req != null && req.validate()) {
+                response = shopFloorService.getWoOpStepRelForWorkInstrcutionMassUpdate(req);
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new GetWorkOrderOperationStepsForMassUpdateResponseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "/getRouteOpStepRelForWorkInstrcutionMassUpdate", method = RequestMethod.PUT)
+    public GetRouteOperationStepsForMassUpdateResponseDTO getRouteOpStepRelForWorkInstrcutionMassUpdate(@RequestBody GetRouteOperationStepsForMassUpdateRequestDTO req) {
+        GetRouteOperationStepsForMassUpdateResponseDTO response = null;
+        try {
+            if (req != null && req.validate()) {
+                response = shopFloorService.getRouteOpStepRelForWorkInstrcutionMassUpdate(req);
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new GetRouteOperationStepsForMassUpdateResponseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "/massUpdateWorkInstructionForRouteCode", method = RequestMethod.PUT)
+    public BaseDTO massUpdateWorkInstructionForRouteCode(@RequestBody MassUpdateWorkInstructionRouteCodeRequestDTO req) {
+        BaseDTO response = null;
+        try {
+            if (req != null && req.validate()) {
+                response = shopFloorService.massUpdateWorkInstructionForRouteCode(req);
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new BaseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "/massUpdateWorkInstructionForWorkOrder", method = RequestMethod.PUT)
+    public BaseDTO massUpdateWorkInstructionForWorkOrder(@RequestBody MassUpdateWorkInstructionWorkOrderRequestDTO req) {
+        BaseDTO response = null;
+        try {
+            if (req != null && req.validate()) {
+                response = shopFloorService.massUpdateWorkInstructionForWorkOrder(req);
+                String step = req.getSpecificInstruction().getStepOrder().toString();
+                for (GWorkOrders r : req.getWorkOrderList()) {
+                    final String businessUnit = r.getBusinessUnit();
+                    WorkOrderUpdateNotificationDTO payload = 
+                            new WorkOrderUpdateNotificationDTO();
+                    payload.setWorkOrderInfo(r);
+                    payload.setForWOInst(true);
+                    payload.setAuthorInfo(userInfo);
+                    payload.setOperationStep(step);
+                    pushNotificationService.publish(businessUnit, payload);
+                }
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new BaseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "/massUpdateRoutingForWorkOrder", method = RequestMethod.PUT)
+    public BaseDTO massUpdateRoutingForWorkOrder(@RequestBody MassUpdateRoutingWorkOrderRequestDTO req) {
+        BaseDTO response = null;
+        try {
+            if (req != null && req.validate()) {
+                response = shopFloorService.massUpdateRoutingForWorkOrder(req);
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new BaseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+
 }

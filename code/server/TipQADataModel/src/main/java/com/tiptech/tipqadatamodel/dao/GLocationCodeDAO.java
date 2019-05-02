@@ -1,4 +1,4 @@
-// LINT_TAG 71D38F167DF2D79E49D62D4EA74D783C767030E704E3A6108E951B768AB276BD
+// LINT_TAG BC9D371697DDFEAEDCB2CA80DB1A971135558F967015D22DF62DF1CF0D8BF381
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -30,7 +30,7 @@ public class GLocationCodeDAO extends BaseDAO{
     @Autowired
     private SessionFactory sessionFactory;
 
-    public List<GLocationCodes> getLocationList(String locateCode, String locateCodeDesc, String primaryLocationContact, String secondaryLocationContact, String alternateLocationContact, String RStatus, List<String> businessUnits){
+    public List<GLocationCodes> getLocationList(String locateCode, String locateCodeDesc, String primaryLocationContact, String secondaryLocationContact, String alternateLocationContact, String RStatus, List<String> businessUnits, String appliesToIm){
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(GLocationCodes.class);
         if(!StringHelper.isNullorEmpty(locateCode)){
@@ -68,7 +68,9 @@ public class GLocationCodeDAO extends BaseDAO{
                 cr.add(Restrictions.eq("alternateLocationContact", alternateLocationContact));
             }
         }
-        
+        if(!StringHelper.isNullorEmpty(appliesToIm)) {
+            cr.add(Restrictions.eq("appliesToIm", appliesToIm));
+        }
         cr.add(Restrictions.eq("RStatus", RStatus));
         cr.add(Restrictions.in("businessUnit", businessUnits));
         List<GLocationCodes> response = cr.list();

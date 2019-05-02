@@ -823,7 +823,7 @@ public class SourceInspectionService {
         List<GSkillsToEmp> gSkillsToEmpList = userService.getGSkillsToEmpList(request.getWhoModified(), request.getBusinessUnit());
         response.setgSkillsToEmpList(gSkillsToEmpList);
 
-        //TODO need to update
+        //TODO need to updateRelation
         List<GDefectCodes> gDefectCodeList = inspectionDAO.getSiDefectCodeList(businessUnits);
 
         List<DefectCodeDTO> defectCodeDTOList = new ArrayList();
@@ -971,7 +971,7 @@ public class SourceInspectionService {
                 riTransact.setRiTransactSn(0L);
                 riTransact.setUsedInReceipt("F");
                 riTransact.setUidConfirmed("F");
-                //riTransact.setLotCode(lotCode); TODO need to update
+                //riTransact.setLotCode(lotCode); TODO need to updateRelation
                 riTransact.setHostTransQty(BigDecimal.ZERO);
                 riTransact.setRevision(siInitiateResponseDTO.getRiRecord().getRevision());
                 //riTransact.setHostSerialLotSubKey((0));
@@ -1144,7 +1144,7 @@ public class SourceInspectionService {
                         }
                     siInitiateResponseDTO.getSerialList().get(i-1).setaTraceCode(aTraceCode);
                 }
-                // update RISETUP LastShortValueUsed with the latest last traceCode.
+                // updateRelation RISETUP LastShortValueUsed with the latest last traceCode.
                 riSetup.setLastShortValueUsed(aTraceCode);
                 riSetupDAO.updateRiSetup(riSetup);
             }

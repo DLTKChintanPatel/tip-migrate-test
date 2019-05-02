@@ -269,7 +269,7 @@ public class UserService {
                 userLoginResponseDTO.setMessage("'You have attempted to use an invalid password too many times and have been locked out of the system.  Please contact your System Administrator");
                 return userLoginResponseDTO;
             } 
-            businessUnitDAO.setLoginSuccess(loginId, true); // need to update table on successful login
+            businessUnitDAO.setLoginSuccess(loginId, true); // need to updateRelation table on successful login
         } else {
             if (!(applicationId.equals(EnumTypes.APPLICATION_ID.SFE_AUTHENTICATED) || applicationId.equals(EnumTypes.APPLICATION_ID.SQM_AUTHENTICATED)) //will be called only when SFS Tip Authentication used
                     && (applicationId.equals(EnumTypes.APPLICATION_ID.SFE) || applicationId.equals(EnumTypes.APPLICATION_ID.SQM))) {               //will not evaluate password during iframe login
@@ -312,7 +312,7 @@ public class UserService {
 
         GBusinessUnit gBusinessUnit = businessUnitDAO.getGBusinessUnit(businessUnitName);
                 
-        //mob: Added license verification and update GAudit
+        //mob: Added license verification and updateRelation GAudit
         LicenseRequestDTO licenseRequestDTO = new LicenseRequestDTO();
         licenseRequestDTO.setClient(client);  //host name/ip from client
         licenseRequestDTO.setLoginId(loginId);
@@ -602,7 +602,7 @@ public class UserService {
         //Log the logout including the session id. 
         logger.info(String.format("Log Out: User = %s, Business Unit = %s, Machine = %s, Session = %s.", loginId, businessUnitName, client, userLoginRequestDTO.getLoginSessionID()));       
 
-        //mob: Added license verification and update GAudit
+        //mob: Added license verification and updateRelation GAudit
         LicenseRequestDTO licenseRequestDTO = new LicenseRequestDTO();
         licenseRequestDTO.setClient(client);
         licenseRequestDTO.setLoginId(loginId);

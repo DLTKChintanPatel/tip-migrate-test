@@ -1,4 +1,4 @@
-// LINT_TAG 28B4889C52DDBF5B919EA7AD454F0442AD483DA1D566F27FA00842337E5B5FD4
+// LINT_TAG 386680E5D02E0EB9ABC95F8A205EB3C8360FD803DFA2D336FE2F050248875B02
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -300,6 +300,12 @@ public class WorkOrderOperationStepsDAO extends BaseDAO{
         isSuccess = true;
         
         return isSuccess;
+    }
+    
+    public GWorkOrderOperationSteps getWorkOrderOperationStepsByPk(long GWorkOrderOperStepsPk) {
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "GWorkOrderOperStepsPk", GWorkOrderOperStepsPk));
+        return querySingle(GWorkOrderOperationSteps.class, conditions);
     }
     
 }

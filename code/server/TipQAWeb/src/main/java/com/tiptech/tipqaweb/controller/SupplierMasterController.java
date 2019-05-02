@@ -510,7 +510,7 @@ public class SupplierMasterController {
     }
 
     /*
-    @RequestMapping(value = "/supplierMaster/supplierProcessCapability/update", method = RequestMethod.PUT)
+    @RequestMapping(value = "/supplierMaster/supplierProcessCapability/updateRelation", method = RequestMethod.PUT)
     public @ResponseBody ProcessCapabilityUpdateResponseDTO supplierProcessCapabilityList(@RequestBody ProcessCapabilityUpdateRequestDTO req){
         ProcessCapabilityUpdateResponseDTO response = new ProcessCapabilityUpdateResponseDTO();
         try {

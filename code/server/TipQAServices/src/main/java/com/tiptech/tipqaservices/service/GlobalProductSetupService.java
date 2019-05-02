@@ -128,7 +128,7 @@ public class GlobalProductSetupService {
 
     @Transactional
     public GSetupDTO updateGSetup(GSetupDTO request, String client) throws Exception {
-        // there is no 'update', we always create a new record
+        // there is no 'updateRelation', we always create a new record
         Session session = sessionFactory.getCurrentSession();
 
         GSetupDTO response = new GSetupDTO();

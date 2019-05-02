@@ -182,7 +182,7 @@ public class PurchasingDetailService {
         }
 
         response.setMessage(failedRecordMessage);
-        //only update records if there is something to update
+        //only updateRelation records if there is something to updateRelation
         if ( updateRouteCode || updateInspRequired || updateRStatus || updatePlanningStatus || mtsn > -1 || "T".equals(isAttachmentRevised)) {
             RiPoLineItem poResponse = purchasingDetailDao.updatePoLineRecord(poRecord, loginId, newRouteCode,
                     newInspRequired,  poRecord.getrStatus(), newPlanningStatus, updateInspRequired, updateRouteCode, updateRStatus, updatePlanningStatus, mtsn, attachmentGrp);

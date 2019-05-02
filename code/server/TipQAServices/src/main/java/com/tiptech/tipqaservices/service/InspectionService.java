@@ -138,6 +138,7 @@ import com.tiptech.tipqaservices.dto.GetAQLListResponseDTO;
 import com.tiptech.tipqaservices.dto.IpCriteriaBaseRequestDTO;
 //import com.tiptech.tipqaservices.dto.GetIpCriteriaAuditTrailResponseDTO;
 import com.tiptech.tipqaservices.dto.GetProcessCodesResponseDTO;
+import com.tiptech.tipqaservices.dto.GetWorkOrderOperationStepsForMassUpdateRequestDTO;
 import com.tiptech.tipqaservices.dto.IPInspectDetailRequestDTO;
 import com.tiptech.tipqaservices.dto.IPInspectionResponseDTO;
 import com.tiptech.tipqaservices.dto.IPWorkOrderSerialListRequestDTO;
@@ -307,6 +308,9 @@ public class InspectionService {
     
     @Autowired
     private ReceivingInspectionService receivingInspectionService;
+    
+    @Autowired
+    private ShopFloorService shopFloorService;
     
     final static Logger logger = LogManager.getLogger( InspectionService.class );
     long displayNum = 1;
@@ -932,6 +936,14 @@ public class InspectionService {
             
             inspectionDAO.saveIpRecord( ipRecord );
             inspectionDAO.saveIpRecordToProc( ipRecord, req.getProcessCodeList() );
+            if("S".equals(ipRecord.getInspStatus()) && (
+                    !isNullorEmpty(ipRecord.getWorkOrder())
+                )){
+                GetWorkOrderOperationStepsForMassUpdateRequestDTO workOrderUpdateDto = new GetWorkOrderOperationStepsForMassUpdateRequestDTO();
+                workOrderUpdateDto.setWorkOrder(ipRecord.getWorkOrder());
+                workOrderUpdateDto.setBusinessUnit(ipRecord.getBusinessUnit());
+                shopFloorService.changeWorkOrderStatusToWIPIfRel(workOrderUpdateDto);
+            }
 
             //TODO do actual save additional items
             List<SerialDTO> list = req.getSerialList();
@@ -2851,7 +2863,7 @@ public class InspectionService {
                     long numResultSn = inspectionDAO.saveIpNumResult( ipNumResult );
                     inspectionSaveCritDTO.setNumResultSn( numResultSn );
                 }
-                //update current operation
+                //updateRelation current operation
                 if ( !isNull(req.isIsUpdatingOperation() ) || req.isIsUpdatingOperation() == true ) {
                     ipRecord.setCurrentOperation( inspectionSaveCritDTO.getCritCode() );
                     ipRecord.setCurrentOperDesc( inspectionSaveCritDTO.getCritDesc() );
@@ -4287,7 +4299,7 @@ public class InspectionService {
         //save ip history
         inspectionDAO.saveOrUpdate(ipRecAudit);
         
-        //update process codes 
+        //updateRelation process codes
         for(IpRecordToProcDTO recToProcDTO : req.getProcessCodeRel()){
             IpRecordToProc recToProc = new IpRecordToProc();
             //new or updated row 

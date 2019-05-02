@@ -1048,7 +1048,7 @@ public class CorrectiveActionService extends BaseDAO {
                     return response;
                 }
 
-                // Insert/update record into CORRECT/history table.
+                // Insert/updateRelation record into CORRECT/history table.
                 if (canSave) {
                     isSuccess = correctiveActionDAO.updateCaRecord(caRecord);
                     if (isSuccess) {
@@ -1732,7 +1732,7 @@ public class CorrectiveActionService extends BaseDAO {
                 } else if (!isNullorEmpty(caTypeObj.getFlwAssignmnt())) {
                     assignedTo = caTypeObj.getFlwAssignmnt();
                 } else {
-                    //keep assigned to same user, just update the escalation dates
+                    //keep assigned to same user, just updateRelation the escalation dates
                     assignedTo = correctObj.getCaWhoResp();
                 }
                 reassignCa(correctObj, req.getBusinessUnit(), caTypeObj, assignedTo, true);
@@ -1871,7 +1871,7 @@ public class CorrectiveActionService extends BaseDAO {
         String previousResp = fetched.getCaWhoResp();
         String previousStatus = fetched.getCaStatus();
         String[] ignorePropertiesArr = PropertyHelper.getNullPropertyNames(updates);
-        //mob 4/5/16 #32246: Exclude ncDateCreat during update; it doesn't need to be updated and causes data loss.
+        //mob 4/5/16 #32246: Exclude ncDateCreat during updateRelation; it doesn't need to be updated and causes data loss.
         if (fetched.getRevision() > 0) {
             ignorePropertiesArr = (String[]) ArrayUtils.addAll(PropertyHelper.getNullPropertyNames(updates), new String[]{"caDateCreat", "caDateReq", "caDateEff", "caDAnswer", "caFlwActionDue", "caActionBy", "caEffectivity", "caFlwDate", "caExtension", "flwDateModified", "processDateDis", "processDateCca", "processDateAppr", "processDateFlw", "processDateCls", "dateIdentified", "dateResponseReceived", "datePcaVerified", "dateEffectVerified", "customerDueDate", "dateSubmitToCust", "firstPassApprovalDate"});
         }
@@ -2611,7 +2611,7 @@ public class CorrectiveActionService extends BaseDAO {
 //                }
                 CaTaskPlanTemplateLower caTaskPlanTemplateLower = new CaTaskPlanTemplateLower();
                 PropertyHelper.copyProperties(request.getTaskPlanTemplateLowerData().get(i), caTaskPlanTemplateLower);
-//                if(memo Text update){
+//                if(memo Text updateRelation){
                 caTaskPlanTemplateLower.setTaskPlanMtsn(memoService.saveMemo("CA", request.getTaskPlanTemplateLowerData().get(i).getBusinessUnit(), request.getTaskPlanTemplateLowerData().get(i).getMemoText(), caTaskPlanTemplateLower.getTaskPlanMtsn()));
 //                }
 
@@ -2859,13 +2859,13 @@ public class CorrectiveActionService extends BaseDAO {
         correctiveActionDAO.updateCaRecord(fetched);
         //mwi 6/6/2016 #31965 - write out the G_HOST_TRANS records
         //doMrbUploadHold(fetched);
-        //mwi 6/6/2016 #31965 - update the NC Aging data
+        //mwi 6/6/2016 #31965 - updateRelation the NC Aging data
         agingService.saveAgingInfo("CA", fetched.getCasn(), previousStatus, fetched.getCaStatus(),
                 fetched.getCaWhoResp(), fetched.getCaDeptResp(), fetched.getCaRev(),
                 req.getComments(), userInfo.getLoginId(), fetched.getBusinessUnit());
 
         CaTypeHist caType = caTypeDAO.getCaTypeHist(fetched.getCaType(), fetched.getTypeRev(), businessUnitList);
-        //mwi 6/6/2016 #31965 - update the NC Escalation data
+        //mwi 6/6/2016 #31965 - updateRelation the NC Escalation data
         setCaEscalationInfo(caType, fetched);
 
         return response;

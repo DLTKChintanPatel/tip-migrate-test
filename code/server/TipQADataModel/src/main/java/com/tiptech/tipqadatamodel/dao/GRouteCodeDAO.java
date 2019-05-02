@@ -10,6 +10,7 @@ import com.tiptech.tipqadatamodel.domain.GRouteCode;
 import com.tiptech.tipqadatamodel.domain.GRouteOperationSteps;
 import com.tiptech.tipqadatamodel.domain.GWorkOrderOperationSteps;
 import com.tiptech.tipqadatamodel.dto.FindFormRouteCodeRequestDTO;
+import com.tiptech.tipqadatamodel.dto.GRouteOperationStepsDetailsDTO;
 import com.tiptech.tipqadatamodel.dto.RoutingListDTO;
 import com.tiptech.tipqadatamodel.dto.RoutingListRequestDTO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
@@ -25,6 +26,7 @@ import org.hibernate.Transaction;
 import org.hibernate.criterion.Order;
 import org.hibernate.criterion.Projections;
 import org.hibernate.criterion.Restrictions;
+import org.hibernate.query.NativeQuery;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
@@ -534,4 +536,42 @@ public class GRouteCodeDAO {
         List<GWorkOrderOperationSteps> opCodes = cr.list();   
         return opCodes;
     }       
+    
+    public List<GRouteOperationStepsDetailsDTO> getRouteOperationStepList(String routeCode, Long routeRev, Long routeNumber, 
+            Long routingSequenceId, String businessUnit, List<String> businessUnitList) {
+        StringBuilder sql = new StringBuilder(2048);
+        sql.append(" SELECT G_ROUTE_OPERATION_STEPS.STEP_ORDER, ");
+        sql.append(" G_ROUTE_OPERATION_STEPS.STEP_ORDER_DESC, ");
+        sql.append(" G_ROUTE_OPERATION_STEPS.STEP_ORDER_SUB, ");
+        sql.append(" G_ROUTE_OPERATION_STEPS.OPERATION_CODE, ");
+        sql.append(" G_OPERATION.OPERATION_DESC, ");
+        sql.append(" G_ROUTE_OPERATION_STEPS.LAUNCH_EXTERNAL_TYPE, ");
+        sql.append(" G_ROUTE_OPERATION_STEPS.OP_CONTROL_INSPECTION, ");
+        sql.append(" G_ROUTE_OPERATION_STEPS.OP_CONTROL_MANUFACTURING, ");
+        sql.append(" G_ROUTE_OPERATION_STEPS.OP_CONTROL_OSP, ");
+        sql.append(" G_ROUTE_OPERATION_STEPS.OPCODE_REVISION, ");
+        sql.append(" G_ROUTE_OPERATION_STEPS.REWORK_STEP ");
+        sql.append(" FROM G_ROUTE_OPERATION_STEPS  ");
+        sql.append(" LEFT JOIN G_OPERATION ON (G_OPERATION.OPERATION_CODE = G_ROUTE_OPERATION_STEPS.OPERATION_CODE AND G_OPERATION.BUSINESS_UNIT IN (:businessUnitList) ) ");
+        sql.append(" WHERE     ( G_ROUTE_OPERATION_STEPS.ROUTE_CODE = :routeCode )  ");
+        sql.append(" AND       ( G_ROUTE_OPERATION_STEPS.ROUTE_REV = :routeRev )  ");
+        sql.append(" AND       ( G_ROUTE_OPERATION_STEPS.ROUTE_NUMBER = :routeNumber )  ");
+        sql.append(" AND       ( G_ROUTE_OPERATION_STEPS.BUSINESS_UNIT = :businessUnit )  ");
+        sql.append(" AND       ( G_ROUTE_OPERATION_STEPS.ROUTING_SEQUENCE_ID = :routingSequenceId )  ");
+        Session session = sessionFactory.getCurrentSession();
+        NativeQuery query = session.createNativeQuery(sql.toString());
+        
+        query.setParameterList("businessUnitList", businessUnitList);
+        query.setParameter("routeCode", routeCode);
+        query.setParameter("routeRev", routeRev);
+        query.setParameter("routeNumber", routeNumber);
+        query.setParameter("routingSequenceId", routingSequenceId);
+        query.setParameter("businessUnit", businessUnit);
+        List<Object[]> result = query.list();
+        List<GRouteOperationStepsDetailsDTO> response = new ArrayList<>();
+        result.forEach(element -> {
+            response.add(new GRouteOperationStepsDetailsDTO(element));
+        });
+        return response;
+    }
 }

@@ -209,7 +209,7 @@ public class AssetManagementService {
     }
 
     /**
-     * this method will update all the assets into
+     * this method will updateRelation all the assets into
      * GT_TOOL_USE/GT_MASTER/GT_MASTER_HIST.
      *
      * @param req assetSaveRequests
@@ -450,7 +450,7 @@ public class AssetManagementService {
     }
 
     /**
-     * get the asset from the DAO set the new properties, update locations and
+     * get the asset from the DAO set the new properties, updateRelation locations and
      * check-in by employee are the same If the current gtStatusCode is 'OE' or
      * '', then change to 'IE', otherwise leave increment revision save the
      * asset (saveGtMaster) which will handle history as well. save

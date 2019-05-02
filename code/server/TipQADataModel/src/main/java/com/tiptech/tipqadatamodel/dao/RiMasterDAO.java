@@ -821,7 +821,7 @@ public class RiMasterDAO extends BaseDAO {
        cr.add(Restrictions.eq("siteCode", siteCode)); 
        cr.add(Subqueries.propertyEq("revision", maxRevisionQuery));
        RiFirstRcptHist riFirstReceiptHist = (RiFirstRcptHist) cr.uniqueResult();
-       session.evict(riFirstReceiptHist);   //Detach object from hibernate so further update will not persist in database
+       session.evict(riFirstReceiptHist);   //Detach object from hibernate so further updateRelation will not persist in database
        return riFirstReceiptHist;
     }
     
@@ -849,7 +849,7 @@ public class RiMasterDAO extends BaseDAO {
        cr.add(Subqueries.propertyEq("revision", maxRevisionQuery));
        RiSkipLotHist riSkipLotHist = (RiSkipLotHist) cr.uniqueResult();
        if(!isNull(riSkipLotHist)) {
-           session.evict(riSkipLotHist); //Detach object from hibernate so further update will not persist in database
+           session.evict(riSkipLotHist); //Detach object from hibernate so further updateRelation will not persist in database
        }
        return riSkipLotHist;
     }

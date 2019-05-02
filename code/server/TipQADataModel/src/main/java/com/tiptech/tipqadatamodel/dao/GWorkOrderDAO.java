@@ -1,0 +1,67 @@
+package com.tiptech.tipqadatamodel.dao;
+
+import com.tiptech.tipqadatamodel.domain.GWorkOrders;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
+import org.hibernate.Session;
+import org.hibernate.SessionFactory;
+import org.hibernate.query.Query;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Repository;
+import org.springframework.transaction.annotation.Transactional;
+
+import javax.persistence.criteria.CriteriaBuilder;
+import javax.persistence.criteria.CriteriaQuery;
+import javax.persistence.criteria.Root;
+import java.util.List;
+
+@Repository
+@Transactional
+public class GWorkOrderDAO {
+    private static final Logger logger = LogManager.getLogger(TCMWORelationDAO.class);
+    private final SessionFactory factory;
+
+    @Autowired
+    public GWorkOrderDAO(SessionFactory factory) {
+        this.factory = factory;
+    }
+
+    public Session getSession() {
+        return factory.getCurrentSession();
+    }
+
+    public CriteriaBuilder getCriteriaBuilder() {
+        return factory.getCriteriaBuilder();
+    }
+
+    public GWorkOrders getByWorkOrder(String workOrder, boolean active, List<String> businessUnits) throws IllegalArgumentException {
+        if (businessUnits.isEmpty()) {
+            throw new IllegalArgumentException("Business Unit can't be empty");
+        }
+
+        CriteriaBuilder b = getCriteriaBuilder();
+        CriteriaQuery<GWorkOrders> c = b.createQuery(GWorkOrders.class);
+        Root<GWorkOrders> r = c.from(GWorkOrders.class);
+
+        Query<GWorkOrders> q = getSession().createQuery(
+                c.select(r).where(
+                        b.equal(r.get("workOrder"), workOrder),
+                        b.equal(r.get("RStatus"), active ? "A" : "I"),
+                        r.get("businessUnit").in(businessUnits)
+                )
+        );
+
+        logger.debug("sending query to store");
+        logger.debug(q.getQueryString());
+
+        return getSingleOrNull(q);
+    }
+
+    <T> T getSingleOrNull(Query<T> query) {
+        try {
+            return query.getSingleResult();
+        } catch (Exception e) {
+            return null;
+        }
+    }
+}

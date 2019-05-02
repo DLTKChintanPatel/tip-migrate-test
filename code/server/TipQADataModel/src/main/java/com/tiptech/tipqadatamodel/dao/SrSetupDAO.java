@@ -431,7 +431,7 @@ public class SrSetupDAO extends BaseDAO{
         setVendor.executeUpdate();
         //There is no audit trail on G_VENDOR_SURVEY.
 
-        //Next, update PN Certs set Use In Skip Lot to True. To do this start by getting all Vendors that are set for skip lot in the category.
+        //Next, updateRelation PN Certs set Use In Skip Lot to True. To do this start by getting all Vendors that are set for skip lot in the category.
         NativeQuery getAllSkipLotVendors = session.createNativeQuery(getAllSkipLotVendorsSQL);
         getAllSkipLotVendors.setParameter("SR_CAT", srCategory);
         getAllSkipLotVendors.setParameter("BU", businessUnit);
@@ -448,7 +448,7 @@ public class SrSetupDAO extends BaseDAO{
             getPNCertRows.setParameter("BU", businessUnit);
             List<Object> pnCertRows = getPNCertRows.list();
 
-            //Using the list of SN_PN_CERT_PKs from above, for each PK update the Part Number certification Record.
+            //Using the list of SN_PN_CERT_PKs from above, for each PK updateRelation the Part Number certification Record.
             for (Object pnCert : pnCertRows) {
                 long pnCertPK = ((BigDecimal)pnCert).longValue();
 
@@ -469,7 +469,7 @@ public class SrSetupDAO extends BaseDAO{
         getRIMasters.setParameter("BU", businessUnit);
         List<Object> riMasters = getRIMasters.list();
 
-        //Using the RI Master relationship list generated from the previous query, update each RI Master Relationship found.
+        //Using the RI Master relationship list generated from the previous query, updateRelation each RI Master Relationship found.
         for (Object pkRecord : riMasters) {
             long riMasterPk = ((BigDecimal)pkRecord).longValue();
 
@@ -557,11 +557,11 @@ public class SrSetupDAO extends BaseDAO{
         getRIMasters.setParameter("BU", businessUnit);
         List<Object> riMasters = getRIMasters.list();
 
-        //Using the RI Master relationship list generated from the previous query, update each RI Master Relationship found.
+        //Using the RI Master relationship list generated from the previous query, updateRelation each RI Master Relationship found.
         for (Object record : riMasters) {
             long riMasterPk = ((BigDecimal)record).longValue();
 
-            //For each RI Master found update USE_AS_SKIP_LOT.
+            //For each RI Master found updateRelation USE_AS_SKIP_LOT.
             NativeQuery updateRIMaster = session.createNativeQuery(updateRIMasterSQL);
             updateRIMaster.setParameter("PK", riMasterPk);
             updateRIMaster.setParameter("DATE", date);

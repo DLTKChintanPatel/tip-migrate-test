@@ -1,4 +1,4 @@
-// LINT_TAG 19A3A7DC50403DCCE154DC4E69513B333C53187502C11E63BD65B589BE1A29E8
+// LINT_TAG 4EEB96CCC41104D006E41DAFB5FA717523A61A88BD823DBE4393FFFF44F6593A
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -40,6 +40,12 @@ import com.tiptech.tipqaservices.dto.WorkOrderSerialsResponseDTO;
 import com.tiptech.tipqaservices.service.ItemMasterService;
 import com.tiptech.tipqaservices.service.WorkOrderService;
 import com.tiptech.tipqadatamodel.aspect.Loggable;
+import com.tiptech.tipqadatamodel.domain.GWorkOrders;
+import com.tiptech.tipqaservices.dto.ActiveWorkOrderRequestDTO;
+import com.tiptech.tipqaservices.dto.ActiveWorkOrderResponseDTO;
+import com.tiptech.tipqaservices.dto.WorkOrderUpdateNotificationDTO;
+import com.tiptech.tipqaservices.service.UserInfo;
+import com.tiptech.tipqaweb.service.PushNotificationService;
 import com.tiptech.tipqadatamodel.dto.WorkOrderCompleteRequest;
 import com.tiptech.tipqadatamodel.dto.WorkOrderCompleteResponse;
 import java.util.ArrayList;
@@ -69,6 +75,12 @@ public class WorkOrderController {
 
     @Autowired
     ItemMasterService itemMasterService;
+
+    @Autowired
+    private UserInfo userInfo;
+    
+    @Autowired
+    private PushNotificationService pushNotificationService;
 
     @RequestMapping(value = "/workorder/getserials", method = RequestMethod.PUT)
     public WorkOrderSerialsResponseDTO getWorkOrderSerials(@RequestBody WorkOrderRequestDTO woSerialsReqDTO, HttpServletRequest request) {
@@ -214,6 +226,17 @@ public class WorkOrderController {
         try {
             if ( request != null && request.validate() ) {
                 response = workOrderService.saveOrUpdateWorkOrderData(request);
+
+                if(response.getWoOperationStepsList().size()>0){
+                    GWorkOrders r = response.getWorkOrder();
+                    final String businessUnit = r.getBusinessUnit();
+                    WorkOrderUpdateNotificationDTO payload
+                            = new WorkOrderUpdateNotificationDTO();
+                    payload.setWorkOrderInfo(r);
+                    payload.setAuthorInfo(userInfo);
+                    pushNotificationService.publish(businessUnit, payload);
+                }
+                
             } else {
                 response = new SaveWorkOrderResponseDTO();
                 response.setMessage("REQUEST_PARAMS_INVALID");
@@ -409,5 +432,21 @@ public class WorkOrderController {
             resp.setCanClose("N");
         }
         return resp;
+    }
+    
+    @RequestMapping(value = "wo/getActiveWorkOrder", method = RequestMethod.PUT)
+    public ActiveWorkOrderResponseDTO getActiveWorkOrder(@RequestBody ActiveWorkOrderRequestDTO request) {
+        ActiveWorkOrderResponseDTO response = null;
+        try{
+            if(request != null && request.validate()) {
+                response = workOrderService.getActiveWorkOrder(request);
+            }
+        } catch(Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new ActiveWorkOrderResponseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
     }
 }

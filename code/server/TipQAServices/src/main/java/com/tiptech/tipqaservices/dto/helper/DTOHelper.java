@@ -72,7 +72,7 @@ public class DTOHelper {
         riResult.setRevisionDate(riCriteria.getRevisionDate());
         riResult.setSampleSize(new BigDecimal(riCriteria.getSampleSize()));
         riResult.setSkillLevel(riCriteria.getSkillLevel());
-        riResult.setCritType(riCriteria.getCritType());//TODO need to update temorary 
+        riResult.setCritType(riCriteria.getCritType());//TODO need to updateRelation temorary
         return riResult;
     }
 

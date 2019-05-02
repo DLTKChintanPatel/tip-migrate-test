@@ -319,7 +319,7 @@ public class SupplierPerformanceDAO {
 
         StringBuilder sql = new StringBuilder(2048);
 
-        sql.append(String.format("update %s ", tableName));
+        sql.append(String.format("updateRelation %s ", tableName));
         sql.append("set ");
         sql.append("  QTY_ACC = :qtyAcc,");
         sql.append("  QTY_REJ = :qtyRej,");
@@ -419,7 +419,7 @@ public class SupplierPerformanceDAO {
             
         StringBuilder sql = new StringBuilder(2048);
 
-        sql.append("update SR_VENDOR_RATE_ACTIVITY ");
+        sql.append("updateRelation SR_VENDOR_RATE_ACTIVITY ");
         sql.append("set ");
         sql.append("  RI_ACTIVITY = :riActivity,");
         sql.append("  PO_ACTIVITY = :poActivity,");
@@ -467,7 +467,7 @@ public class SupplierPerformanceDAO {
             
         StringBuilder sql = new StringBuilder(2048);
 
-        sql.append("update SR_VENDOR_RATE_QM ");
+        sql.append("updateRelation SR_VENDOR_RATE_QM ");
         sql.append("set ");
         sql.append("  PO_QTY_RECEIVED = :poQtyReceived,");
         sql.append("  PO_QTY_ORDERED = :poQtyOrdered,");
@@ -710,7 +710,7 @@ public class SupplierPerformanceDAO {
 //            
 //        StringBuilder sql = new StringBuilder(2048);
 //
-//        sql.append("update SR_VENDOR_RATE_QIC ");
+//        sql.append("updateRelation SR_VENDOR_RATE_QIC ");
 //        sql.append("set ");
 //        sql.append("  QIC_WEIGHT = :qicWeight,");
 //        sql.append("  QIC_RANK = :qicRank,");

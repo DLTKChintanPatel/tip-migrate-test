@@ -495,7 +495,7 @@ public class CustomDataCaptureService {
                 newRev = (customRecord.getRevision() + 1);
             }
             
-            //Do not update existing record. Always create new record with updated revision
+            //Do not updateRelation existing record. Always create new record with updated revision
             String[] propertiesToIgnore = {"GUiCustomRecordsPk", "revision"};
             PropertyHelper.copyProperties(originalCustomRecord, customRecordToSave, propertiesToIgnore);
             customRecordToSave.setRevision(newRev);
@@ -529,7 +529,7 @@ public class CustomDataCaptureService {
                     customRecordToSave.getModuleRev() + ":" + customRecordToSave.getRevision());
             boolean success = customElementDao.createOrUpdateCustomRecord(session, customRecordToSave);
             session.flush();
-            //update the relation table
+            //updateRelation the relation table
             if(success) {
                 response.setCustomRecordDetail(customRecordToSave);
             
@@ -1322,7 +1322,7 @@ public class CustomDataCaptureService {
                             if(!isDeletedExisting) {
                                 gNotificationCreateUpdateRequestDTOForEmail.setIsDeleting(true);
                                 gNotificationCreateUpdateRequestDTOForEmail.setRStatus("I");
-                                gNotificationCreateUpdateRequestDTOForEmail.setComments("Cancel task because of update start time.");
+                                gNotificationCreateUpdateRequestDTOForEmail.setComments("Cancel task because of updateRelation start time.");
                                 notificationService.deleteNotification(gNotificationCreateUpdateRequestDTOForEmail);
                                 isDeletedExisting = true;
                                 gNotificationCreateUpdateRequestDTOForEmail.setIsDeleting(false);
@@ -1768,7 +1768,7 @@ public class CustomDataCaptureService {
         if(uiElement == null){
             response.setMessage("ELEMENT_NOT_FOUND");
         }else{
-            //Don't update existing record. Insert new row with incremented revision instead
+            //Don't updateRelation existing record. Insert new row with incremented revision instead
             GUiElements newUiElement = new GUiElements();
             String[] propertiesToIgnore = { "GUiElementsPk" };
             PropertyHelper.copyProperties(uiElement, newUiElement, propertiesToIgnore);

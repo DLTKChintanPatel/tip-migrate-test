@@ -30,6 +30,8 @@ import com.tiptech.tipqadatamodel.domain.SrCritAttach;
 import com.tiptech.tipqadatamodel.domain.SrGrpToAttach;
 import com.tiptech.tipqadatamodel.domain.TmCritAttach;
 import com.tiptech.tipqadatamodel.domain.TmGrpToAttach;
+import com.tiptech.tipqadatamodel.domain.TcmCritAttach;
+import com.tiptech.tipqadatamodel.domain.TcmGrpToAttach;
 import com.tiptech.tipqadatamodel.domain.ZNextId;
 import com.tiptech.tipqadatamodel.dto.AttachmentRequestDTO;
 import com.tiptech.tipqadatamodel.dto.AttachmentUpdateRequestDTO;
@@ -67,7 +69,6 @@ import org.apache.logging.log4j.Logger;
 import org.hibernate.Query;
 import org.hibernate.StatelessSession;
 import org.hibernate.query.NativeQuery;
-import static org.javacc.parser.JavaCCGlobals.fileName;
 
 /**
  *
@@ -118,6 +119,8 @@ public class AttachmentsDAO extends BaseDAO {
         attachTableMap.put("SR_CRIT_ATTACH", SrCritAttach.class);
         attachTableMap.put("TM_GRP_TO_ATTACH", TmGrpToAttach.class);
         attachTableMap.put("TM_CRIT_ATTACH", TmCritAttach.class);
+        attachTableMap.put("TCM_GRP_TO_ATTACH", TcmGrpToAttach.class);
+        attachTableMap.put("TCM_CRIT_ATTACH", TcmCritAttach.class);
         
     }
     private boolean isSupportedAttachmentModuleType(String moduleType) {
@@ -563,7 +566,7 @@ public class AttachmentsDAO extends BaseDAO {
                     responseDTO = modifyAttachment(aRequest, critTableName, attachGrp);
                     if (responseDTO.getAtSn() != 0) {
                         sql.setLength(0);
-                        sql.append("update ");
+                        sql.append("updateRelation ");
                         sql.append(relTableName);
                         sql.append(" set AT_REV =:NEWREV where (AT_SN = :AT_SN) ");
                         sql.append(" and (AT_REV = :AT_REV) and (ATTACHMENT_GRP = :ATTACHMENT_GRP)");

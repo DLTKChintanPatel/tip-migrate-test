@@ -222,7 +222,7 @@ public class NonconformanceClosureService {
         Date dateRevised = dateUtils.getCurrentDBDate();  //JPC 4/6/16
         boolean result = nonconformanceClosureDAO.updateNCLineCls(ncLineClsPk, closeMtsn, isTextRevised, revision, loginId, attachmentGrp, dateRevised);
         if (!result){
-            response.setMessage("Memo failed to update.");
+            response.setMessage("Memo failed to updateRelation.");
         }
 
         Nonconform nonconformToUpdate = nonconformanceClosureDAO.getNonconformToUpdate(businessUnit, ncsn);
@@ -265,7 +265,7 @@ public class NonconformanceClosureService {
             response.setErrorMessage("TaskPlan is not complete");
             return response;
         }
-        //Future functionality for email update:
+        //Future functionality for email updateRelation:
         if ("T".equals(notifyAuthorWhenCls)){
             tipquaNotificationsDAO.recordSubscriptionEmailInfo();//Stub for future implementation.
         }
@@ -275,7 +275,7 @@ public class NonconformanceClosureService {
             response.setErrorMessage("ncWhoResp is blank.");
             return response;
         }
-        //Get and update nonconform table row:
+        //Get and updateRelation nonconform table row:
         Nonconform nonconformToUpdate = nonconformanceClosureDAO.getNonconformToUpdate(businessUnit, ncsn);
         String originalStatus = nonconformToUpdate.getNcStatus();
         nonconformToUpdate.setNcStatus("CLS");
@@ -512,7 +512,7 @@ public class NonconformanceClosureService {
             ipInspection.setInspBy(loginId);
             ipInspection.setDateModified(utilDAO.getDBCurrentDate());
         }else{
-            //mwi 5/1/2016 #32450 - we need to update the inspected by and related
+            //mwi 5/1/2016 #32450 - we need to updateRelation the inspected by and related
             //record modification fields for linked non-serialized inspections.
             ipInspection.setRevision(ipInspection.getRevision()+1);//Increment revision.
             ipInspection.setWhoModified(loginId);

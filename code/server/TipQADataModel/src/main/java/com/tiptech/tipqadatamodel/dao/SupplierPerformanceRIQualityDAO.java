@@ -31,7 +31,7 @@ import org.springframework.transaction.annotation.Transactional;
 @Repository(value = "SupplierPerformanceRIQualityDAO")
 @Transactional
 public class SupplierPerformanceRIQualityDAO {
-    
+
     final static Logger logger = LogManager.getLogger(SupplierPerformanceRIQualityDAO.class);
 
     @Autowired

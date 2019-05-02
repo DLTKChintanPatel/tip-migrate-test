@@ -87,5 +87,8 @@
     <property name="partRevision" type="string">
       <column length="10" name="PART_REVISION" not-null="true"/>
     </property>
+    <property name="routeNumber" type="java.lang.Long">
+      <column name="ROUTE_NUMBER" precision="10" scale="0"/>
+    </property>
   </class>
 </hibernate-mapping>

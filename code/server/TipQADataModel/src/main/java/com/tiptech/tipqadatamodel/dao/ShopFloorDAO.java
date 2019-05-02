@@ -1241,8 +1241,11 @@ public class ShopFloorDAO extends BaseDAO {
         return isSuccess;
 
     }
-
     public List<SnSpecInstructions> getWorkinstructionList ( String operationCode, String partNumber, String partRevision, String workOrder, Long stepOrder, Long stepOrderSub, List<String> businessUnitList, String routeCode ) {
+        return getWorkinstructionList(operationCode, partNumber, partRevision, workOrder, stepOrder, stepOrderSub, businessUnitList, routeCode, null);
+    }
+
+    public List<SnSpecInstructions> getWorkinstructionList ( String operationCode, String partNumber, String partRevision, String workOrder, Long stepOrder, Long stepOrderSub, List<String> businessUnitList, String routeCode, Long routeNumber) {
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria( SnSpecInstructions.class );
         List<String> partRevList = new ArrayList<>();
@@ -1250,7 +1253,9 @@ public class ShopFloorDAO extends BaseDAO {
             partRevList.add("N/A");
         List<String> woList = new ArrayList<>();
             woList.add(!isNullorEmpty(workOrder) ? workOrder : "NULL");
+            if(isNullorEmpty(workOrder)) {
             woList.add("N/A");
+            }
         List<String> pnList = new ArrayList<>();
             pnList.add(!isNullorEmpty(partNumber) ? partNumber : "NULL");
             pnList.add("N/A");
@@ -1262,6 +1267,12 @@ public class ShopFloorDAO extends BaseDAO {
         cr.add( Restrictions.in( "workOrder", woList ) );
         cr.add( Restrictions.eq( "stepOrder", stepOrder ) );
         cr.add( Restrictions.eq( "stepOrderSub", stepOrderSub ) );
+        if(!isNullorEmpty(routeCode)) {
+            cr.add( Restrictions.eq( "routeCode", routeCode ) );
+        }
+        if(routeNumber != null) {
+            cr.add( Restrictions.eq( "routeNumber", routeNumber ) );
+        }
         List<SnSpecInstructions> RouteCodeList = cr.list();
         return RouteCodeList;
     }
@@ -1308,6 +1319,14 @@ public class ShopFloorDAO extends BaseDAO {
             }
         }
 
+        if (!isNullorEmpty(request.getRouteCode())) {
+            if (request.getRouteCode().contains("%")) {
+                predicates.add(builder.like(root.<String>get("routeCode"), request.getRouteCode()));
+            } else {
+                predicates.add(builder.equal(root.get("routeCode"), request.getRouteCode()));
+            }
+        }
+
         if (request.getStepOrder() != null && request.getStepOrder() != 0L) {
              predicates.add(builder.equal(root.get("stepOrder"), request.getStepOrder()));
         }
@@ -1326,6 +1345,10 @@ public class ShopFloorDAO extends BaseDAO {
         
         if (request.getSpecInstRev() != null && request.getSpecInstRev() != 0L) {
              predicates.add(builder.equal(root.get("specInstRev"), request.getSpecInstRev()));
+        }
+        
+        if (request.getRouteNumber()!= null) {
+             predicates.add(builder.equal(root.get("routeNumber"), request.getRouteNumber()));
         }
         
         return predicates;

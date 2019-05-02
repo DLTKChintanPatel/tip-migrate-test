@@ -1,4 +1,4 @@
-// LINT_TAG 7D34090E4012C642C53A87B95A57D0F86DC8AF6511B34BD77EDEAB91489A94BB
+// LINT_TAG 42E2FC52065BC15F5CEE320A87A21587FA578048BD65C0EE21471EFEAE9901AD
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -65,6 +65,8 @@ import com.tiptech.tipqadatamodel.dto.WorkOrderTravelerDetailReportDTO;
 import com.tiptech.tipqadatamodel.dto.validatePartNumAndPopulateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.validatePartNumAndPopulateResponseDTO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
+import com.tiptech.tipqaservices.dto.ActiveWorkOrderRequestDTO;
+import com.tiptech.tipqaservices.dto.ActiveWorkOrderResponseDTO;
 import com.tiptech.tipqaservices.dto.MemoRequestDTO;
 import com.tiptech.tipqaservices.dto.ReportResponseDTO;
 import com.tiptech.tipqaservices.dto.RoutingListResponseDTO;
@@ -735,6 +737,14 @@ public class WorkOrderService {
         System.out.println("Report filling time : "+ (System.currentTimeMillis() - start));
         reportService.exportToPdf(reportList, response, "Work Order Traveler Report.pdf");
         }
+        return response;
+    }
+    
+    public ActiveWorkOrderResponseDTO getActiveWorkOrder(ActiveWorkOrderRequestDTO request) {
+        ActiveWorkOrderResponseDTO response = new ActiveWorkOrderResponseDTO();
+        List<String> businessUnitList = new ArrayList<>();
+        businessUnitList.add(request.getBusinessUnit());
+        response.setWorkOrder(workOrderDAO.getMaterialAllocationWorkOrder(request.getWorkOrder(), businessUnitList));
         return response;
     }
    

@@ -87,6 +87,12 @@
                 SN module.</comment>
       </column>
     </property>
+    <property name="appliesToIm" type="string">
+      <column length="1" name="APPLIES_TO_IM">
+        <comment>Applies To IM : When the field is true it denotes that this setup parameter, code, type, etc., can be used in the IM module. When false it is not used in
+                IM module.</comment>
+      </column>
+    </property>
     <property name="fromHost" type="string">
       <column length="1" name="FROM_HOST" not-null="true">
         <comment>From Host</comment>

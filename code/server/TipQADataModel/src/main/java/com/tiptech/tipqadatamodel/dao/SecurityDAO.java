@@ -257,7 +257,9 @@ public class SecurityDAO extends BaseDAO {
      */
     public MenuAccessDataDTO getMenuAccess(List securityGroupList, String businessUnit, List<String> modules, List<Long> gtsnGroup) {
         if (modules == null || modules.isEmpty()) {
-            modules = new ArrayList<>(Arrays.asList("GT", "CH", "DM", "SR", "PS", "AM", "IP", "CA", "NC", "RI", "SFE", "SN", "MD", "AC", "SPC", "TM"));
+            modules = new ArrayList<>(Arrays.asList("GT", "CH", "DM", "SR", "PS", "AM", "IP", "CA", 
+                    "NC", "RI", "SFE", "SN", "MD", 
+                    "AC", "SPC", "TM","TCM"));
         }
         StringBuilder sb = new StringBuilder(2000);
         sb.append("SELECT MA.ACCESS_TYPE, MNU.MENU_ITEM, MA.MODULE_TYPE, MNU.PARENT_MENU_ID ");
@@ -1178,6 +1180,7 @@ public class SecurityDAO extends BaseDAO {
         modulePropertyMap.put("srTrace", "SR");
         modulePropertyMap.put("tmTrace", "TM");
         modulePropertyMap.put("mdAccess", "MD");
+        modulePropertyMap.put("tcmAccess", "TCM");
 
         return modulePropertyMap;
     }

@@ -1,4 +1,4 @@
-// LINT_TAG 814CB5D74869F851BA5EB471F3906CBB60204641E0DE458E74582044E7711141
+// LINT_TAG 7D0631B4B1692CE6E5878237B8A81E22EE6508E614132E1B1AA12BA76FE82DAA
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
@@ -28,6 +28,7 @@ public class GLocationCodes  extends DomainBase {
      private String appliesToTm;
      private String appliesToDm;
      private String appliesToSn;
+     private String appliesToIm;
      private String fromHost;
      private String hostMrpType;
      private String hostOrganization;
@@ -270,6 +271,14 @@ public class GLocationCodes  extends DomainBase {
 
     public void setUseLocToBinLocRel(String useLocToBinLocRel) {
         this.useLocToBinLocRel = useLocToBinLocRel;
+    }
+
+    public String getAppliesToIm() {
+        return appliesToIm;
+    }
+
+    public void setAppliesToIm(String appliesToIm) {
+        this.appliesToIm = appliesToIm;
     }
 
     @Override

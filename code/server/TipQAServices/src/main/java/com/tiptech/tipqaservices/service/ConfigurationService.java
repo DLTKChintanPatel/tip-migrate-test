@@ -569,7 +569,7 @@ public class ConfigurationService {
         SrQICCodes srQICCode = srQICCodesDAO.getSrQICCode(request.getCode(), request.getBusinessUnit());
         if ( srQICCode == null ) {
             response.setIsSuccess(false);
-            response.setMessage("QIC code not found for update.");
+            response.setMessage("QIC code not found for updateRelation.");
             return response;
         }
         /* If current BU is Master BU check code usage in MBU as well as CBU, else just check in CBU*/

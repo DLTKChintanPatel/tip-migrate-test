@@ -259,9 +259,9 @@ public class LicenseDAO extends BaseDAO {
                         session.delete(ga);
                     });
                 }
-                else {  //update
+                else {  //updateRelation
                     //this.updateAudit(client, moduleId, loginId, businessUnit);
-                    //updating just the PingTime doesn't actually update the GAudit for some reason, couldn't figure out why, may be a bug in hibernate.
+                    //updating just the PingTime doesn't actually updateRelation the GAudit for some reason, couldn't figure out why, may be a bug in hibernate.
                     //Updating PingTime along with another field (eg Comments) updates just fine.  So wrote a separate function updateAudit and called instead.
                     gAudit.setLastPingTime(dateUtils.getCurrentDBDate());
                     gAudit.setComments(dateUtils.getCurrentDBDate().toString());
