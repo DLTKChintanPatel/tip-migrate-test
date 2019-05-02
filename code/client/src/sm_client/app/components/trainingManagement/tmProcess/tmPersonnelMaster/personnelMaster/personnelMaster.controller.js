@@ -1,4 +1,4 @@
-// LINT_TAG B978E4DA7555AFADC30A18E67C6F1D19897C2B8CB64A6A9E757171B53ADE2B44
+// LINT_TAG A6A70204AB25087C476543E6456744B8C8E5DFBCEEAED7C6C4899CA3FFDC556
 'use strict';
 import TmPersonnelMasterController from '../tmPersonnelMaster.controller';
 import GridController from './../../../../grid/grid.controller';
@@ -29,6 +29,15 @@ class PersonnelMasterController extends TmPersonnelMasterController {
             }
         }
 
+        if(this.domain.newRecord){
+            this.record = {
+                "businessUnit": this.userData.businessUnit,
+                "RStatus": "A",
+                "validDl": "F",
+                "devPlanCreated": "F", 
+            }
+        }
+
         let self = this;
 
         $scope.$on( 'RECORD_CHANGED', function ( ) {
@@ -48,7 +57,10 @@ class PersonnelMasterController extends TmPersonnelMasterController {
         $scope.$on( 'CREATE_DATA', function ( ) {
             self.record = [];
             self.record = {
-                businessUnit: self.userData.businessUnit
+                "businessUnit": self.userData.businessUnit,
+                "RStatus": "A",
+                "validDl": "F",
+                "devPlanCreated": "F", 
             }
         } );
         $scope.$on( 'DELETE_DATA', function ( ) {
