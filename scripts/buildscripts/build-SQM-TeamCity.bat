@@ -22,6 +22,6 @@ copy /B TipQAWeb\target\TipQAWeb.war ..\product\TipQAWeb.war
 copy /B TipQAWeb\target\TipQAWeb_obf.war ..\sqm_installer\sm_installation_root\TipQAWeb.war
 cd ..
 cd sqm_installer
-call builder-cli build TIPQA.xml --setvars project.outputDirectory=../product/ project.version="10.0.0-TIPWEB.01.A"
+call builder-cli build TIPQA.xml --setvars project.outputDirectory=../product/ project.version="10.0.0-TIPWEB.01.D"
 cd ..
 cd TipQABase
