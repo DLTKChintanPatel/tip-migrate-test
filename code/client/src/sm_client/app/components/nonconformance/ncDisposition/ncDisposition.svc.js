@@ -1,4 +1,4 @@
-// LINT_TAG 7A02FE3F2DE8DB76BE43B43DAF79AE30EF4AEBB2B6490F2237CA20B5E470F6A
+// LINT_TAG 959340FD587238DE65D74E22CAB34F949BC1D5E2B134AC279C7B6B12E832BC31
 'use strict';
 import $log from 'hlog';
 
@@ -11,11 +11,11 @@ class ncDispositionService {
         return this.dataService.getMemo(request).then(result => result.data);
     }
 
-    saveNcDisposition(request){
+    saveNcDisposition(request) {
         return this.dataService.saveNcDisposition(request).then(result => result.data);
     }
 
-    reassignNc(request){
+    reassignNc(request) {
         return this.dataService.reassignNc(request).then(result => result.data);
     }
 
@@ -23,15 +23,15 @@ class ncDispositionService {
     //     return this.dataService.getNcSerialMaster(request).then(result => result.data);
     // }
 
-    getAllocatedBasedOnLetter(request){
+    getAllocatedBasedOnLetter(request) {
         return this.dataService.getAllocatedBasedOnLetterForDisp(request).then(result => result.data);
     }
 
-    saveNcSerialDispPerLetterPerTracebility(request){
+    saveNcSerialDispPerLetterPerTracebility(request) {
         return this.dataService.saveNcSerialDispPerLetterPerTracebility(request).then(result => result.data);
     }
 
-    deleteNcSerialDisp(request){
+    deleteNcSerialDisp(request) {
         return this.dataService.deleteNcSerialDisp(request).then(result => result.data);
     }
 
@@ -43,7 +43,7 @@ class ncDispositionService {
     //     return this.dataService.validateSerialAllotment(request).then(result => result.data);
     // }
 
-    processToNextNcStatus(request){
+    processToNextNcStatus(request) {
         return this.dataService.processToNextNcStatus(request).then(result => result.data);
     }
 
@@ -51,15 +51,15 @@ class ncDispositionService {
         return this.dataService.getNcRecord(request).then(result => result.data);
     }
 
-    getApprovalData(request){
+    getApprovalData(request) {
         return this.dataService.getApprovalData(request).then(result => result.data);
     }
 
-    getNextStatusAssignTo(request){
+    getNextStatusAssignTo(request) {
         return this.dataService.getNextStatusAssignTo(request).then(result => result.data);
     }
 
-    getNcMutipleReceivers(params){
+    getNcMutipleReceivers(params) {
         return this.dataService.getNcMutipleReceivers(params).then(result => result.data);
     }
 
@@ -67,86 +67,86 @@ class ncDispositionService {
         return this.dataService.checkModifyNclineD(request).then(result => result.data);
     }
 
-    getSerialAssignGridColumns(lang){
+    getSerialAssignGridColumns(lang) {
         let columns = [
-          {
-                alignment: 'center',
-                dataField: 'quantity',
-                caption: lang.QUANTITY
+            {
+                "alignment": 'center',
+                "dataField": 'quantity',
+                "caption":   lang.QUANTITY
             },
             {
-                alignment: 'center',
-                dataField: 'serialNumber',
-                caption: lang.SERIAL_NUMBER
+                "alignment": 'center',
+                "dataField": 'serialNumber',
+                "caption":   lang.SERIAL_NUMBER
             },
             {
-                alignment: 'center',
-                dataField: 'lotCode',
-                caption: lang.LOT_CODE
+                "alignment": 'center',
+                "dataField": 'lotCode',
+                "caption":   lang.LOT_CODE
             },
             {
-                alignment: 'center',
-                dataField: 'heatCode',
-                caption: lang.HEAT_CODE
+                "alignment": 'center',
+                "dataField": 'heatCode',
+                "caption":   lang.HEAT_CODE
             },
             {
-                alignment: 'center',
-                dataField: 'dateCode',
-                caption: lang.DATE_CODE
+                "alignment": 'center',
+                "dataField": 'dateCode',
+                "caption":   lang.DATE_CODE
             },
             {
-                alignment: 'center',
-                dataField: 'ncTransactSn',
-                caption: '',
-                visible: false
+                "alignment": 'center',
+                "dataField": 'ncTransactSn',
+                "caption":   '',
+                "visible":   false
             },
-             {
-                alignment: 'center',
-                dataField: 'ncsn',
-                caption: '',
-                visible: false
+            {
+                "alignment": 'center',
+                "dataField": 'ncsn',
+                "caption":   '',
+                "visible":   false
             },
-             {
-                alignment: 'center',
-                dataField: 'ncLetter',
-                caption: '',
-                visible: false
+            {
+                "alignment": 'center',
+                "dataField": 'ncLetter',
+                "caption":   '',
+                "visible":   false
             }
         ];
         return columns;
     }
 
-    getTraceGridColumns(lang){
+    getTraceGridColumns(lang) {
         let columns = [
             {
-                alignment: 'center',
-                dataField: 'quantity',
-                caption: lang.QUANTITY,
-                width: 80
+                "alignment": 'center',
+                "dataField": 'quantity',
+                "caption":   lang.QUANTITY,
+                "width":     80
             },
             {
-                alignment: 'center',
-                dataField: 'serialNumber',
-                caption: lang.SERIAL_NUMBER,
-                width: 110
+                "alignment": 'center',
+                "dataField": 'serialNumber',
+                "caption":   lang.SERIAL_NUMBER,
+                "width":     110
             },
             {
-                alignment: 'center',
-                dataField: 'lotCode',
-                caption: lang.LOT_CODE,
-                width: 110
+                "alignment": 'center',
+                "dataField": 'lotCode',
+                "caption":   lang.LOT_CODE,
+                "width":     110
             },
             {
-                alignment: 'center',
-                dataField: 'heatCode',
-                caption: lang.HEAT_CODE,
-                width: 110
+                "alignment": 'center',
+                "dataField": 'heatCode',
+                "caption":   lang.HEAT_CODE,
+                "width":     110
             },
             {
-                alignment: 'center',
-                dataField: 'dateCode',
-                caption: lang.DATE_CODE,
-                width: 110
+                "alignment": 'center',
+                "dataField": 'dateCode',
+                "caption":   lang.DATE_CODE,
+                "width":     110
             }
             // ,
             // {
@@ -171,37 +171,37 @@ class ncDispositionService {
         return columns;
     }
 
-    getAssignGridColumns(lang){
+    getAssignGridColumns(lang) {
         let columns = [
             {
-                alignment: 'center',
-                dataField: 'quantity',
-                caption: lang.QUANTITY,
-                width: 80
+                "alignment": 'center',
+                "dataField": 'quantity',
+                "caption":   lang.QUANTITY,
+                "width":     80
             },
             {
-                alignment: 'center',
-                dataField: 'serialNumber',
-                caption: lang.SERIAL_NUMBER,
-                width: 110
+                "alignment": 'center',
+                "dataField": 'serialNumber',
+                "caption":   lang.SERIAL_NUMBER,
+                "width":     110
             },
             {
-                alignment: 'center',
-                dataField: 'lotCode',
-                caption: lang.LOT_CODE,
-                width: 110
+                "alignment": 'center',
+                "dataField": 'lotCode',
+                "caption":   lang.LOT_CODE,
+                "width":     110
             },
             {
-                alignment: 'center',
-                dataField: 'heatCode',
-                caption: lang.HEAT_CODE,
-                width: 110
+                "alignment": 'center',
+                "dataField": 'heatCode',
+                "caption":   lang.HEAT_CODE,
+                "width":     110
             },
             {
-                alignment: 'center',
-                dataField: 'dateCode',
-                caption: lang.DATE_CODE,
-                width: 110
+                "alignment": 'center',
+                "dataField": 'dateCode',
+                "caption":   lang.DATE_CODE,
+                "width":     110
             }
             // ,
             // {
@@ -226,72 +226,82 @@ class ncDispositionService {
         return columns;
     }
 
-     getStandardDispoGridColumns(lang) {
+    getStandardDispoGridColumns(lang) {
         let columns = [
             {
-                alignment: 'center',
-                dataField: 'shortDesc',
-                caption: lang.STANDARD_TEXT_CODE
+                "alignment": 'center',
+                "dataField": 'shortDesc',
+                "caption":   lang.STANDARD_TEXT_CODE
             },
             {
-                alignment: 'center',
-                dataField: 'businessUnit',
-                caption: lang.BUSINESS_UNIT
+                "alignment": 'center',
+                "dataField": 'businessUnit',
+                "caption":   lang.BUSINESS_UNIT
             },
             {
-                alignment: 'center',
-                dataField: 'standardDispMtsn',
-                visible: false
+                "alignment": 'center',
+                "dataField": 'standardDispMtsn',
+                "visible":   false
             },
             {
-                alignment: 'center',
-                dataField: 'attachmentGrp',
-                visible: false
+                "alignment": 'center',
+                "dataField": 'attachmentGrp',
+                "visible":   false
             },
             {
-                alignment: 'center',
-                dataField: 'standardDispMtsn',
-                visible: false
+                "alignment": 'center',
+                "dataField": 'standardDispMtsn',
+                "visible":   false
             }
 
         ];
         return columns;
     }
 
-    getLoginIdGridColumns(lang){
+    getLoginIdGridColumns(lang) {
         let columns = [
             {
-                alignment: 'center',
-                dataField: 'approvalGroup',
-                caption: lang.APPROVAL_GROUP
+                "alignment": 'center',
+                "dataField": 'approvalGroup',
+                "caption":   lang.APPROVAL_GROUP
             },
             {
-                alignment: 'center',
-                dataField: 'loginid',
-                caption: lang.LOGIN_ID
+                "alignment": 'center',
+                "dataField": 'loginid',
+                "caption":   lang.LOGIN_ID
             },
             {
-                alignment: 'center',
-                dataField: 'businessUnit',
-                caption: lang.BUSINESS_UNIT
+                "alignment": 'center',
+                "dataField": 'firstName',
+                "caption":   lang.FIRST_NAME
             },
             {
-                alignment: 'center',
-                dataField: 'dateModified',
-                dataType : 'date',
-                caption: lang.DATE_MODIFIED
+                "alignment": 'center',
+                "dataField": 'lastName',
+                "caption":   lang.LAST_NAME
             },
             {
-                alignment: 'center',
-                dataField: 'whoModified',
-                caption: lang.WHO_MODIFIED
+                "alignment": 'center',
+                "dataField": 'businessUnit',
+                "caption":   lang.BUSINESS_UNIT
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'dateModified',
+                "dataType":  'date',
+                "caption":   lang.DATE_MODIFIED
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'whoModified',
+                "caption":   lang.WHO_MODIFIED
             }
 
         ];
         return columns;
     }
 
-    getStandardText(request){
+    getStandardText(request) {
         return this.dataService.getStandardText(request).then(result => result.data);
     }
 
@@ -328,13 +338,13 @@ class ncDispositionService {
     }
 
     // BEGIN FROM DISPOSITION MANAGER
-    getDefectCodes(data) {     
+    getDefectCodes(data) {
         return this.dataService.nonconformanceDefectCodes(data).then(result => result.data);
         // const url = REST.get(this).getUrl() + '/Nonconformances/DefectCodes';
         // return HTTP.get(this).put(url, data).then(result => result.data);
     }
 
-    getDispositionCodes(data) {     
+    getDispositionCodes(data) {
         return this.dataService.nonconformanceDispositionCodes(data).then(result => result.data);
         // const url = REST.get(this).getUrl() + '/Nonconformances/DispositionCodes';
         // return HTTP.get(this).put(url, data).then(result => result.data);
@@ -353,8 +363,8 @@ class ncDispositionService {
                 dispositionManager.inspectionCompleteOriginal = dispositionManager.inspectionComplete;
                 dispositionManager.updateDateInspected = false;
             }
-            return result.data
-        });        
+            return result.data;
+        });
     }
 
     getDispositionManagerAuditData(data) {
@@ -366,49 +376,49 @@ class ncDispositionService {
                 dispositionManager.inspectionCompleteBool = (dispositionManager.inspectionComplete === 'T' ? true : false);
                 dispositionManager.inspectionCompleteIsEditable = this.isInspectionCompleteEditable(dispositionManager.taskCode);
             }
-            return result.data
+            return result.data;
         });
     }
-    
+
     isActionCompleteEditable(taskCode) {
         if (taskCode != null) {
             switch (taskCode.toLowerCase()) {
-            case 'a':
-                return true;
-            case 'i':
-                return false;
-            case 'b':
-                return true;
-            default:
-                $log.error('isActionCompleteEditable - invalid case: ', taskCode);
-                return false;
-            }
-        } else {
-            return false;
-        } 
-    }
-    isInspectionCompleteEditable(taskCode) {
-        if (taskCode != null) {
-            switch (taskCode.toLowerCase()) {
-            case 'a':
-                return false;
-            case 'i':
-                return true;
-            case 'b':
-                return true;
-            default:
-                $log.error('isInspectionCompleteEditable - invalid case: ', taskCode);
-                 return false;
+                case 'a':
+                    return true;
+                case 'i':
+                    return false;
+                case 'b':
+                    return true;
+                default:
+                    $log.error('isActionCompleteEditable - invalid case: ', taskCode);
+                    return false;
             }
         } else {
             return false;
         }
     }
-    
+    isInspectionCompleteEditable(taskCode) {
+        if (taskCode != null) {
+            switch (taskCode.toLowerCase()) {
+                case 'a':
+                    return false;
+                case 'i':
+                    return true;
+                case 'b':
+                    return true;
+                default:
+                    $log.error('isInspectionCompleteEditable - invalid case: ', taskCode);
+                    return false;
+            }
+        } else {
+            return false;
+        }
+    }
+
     insertDispositionManagerData(data) {
         $log.info('insertDispositionManagerData: data', data);
         return this.dataService.insertDispositionManagerData(data)
-          .then(result => {
+            .then(result => {
                 for (let i = 0; i < result.data.length; i++) {
                     const dispositionManager = result.data[i];
                     dispositionManager.actionCompleteBool = (dispositionManager.actionComplete === 'T' ? true : false);
@@ -420,9 +430,10 @@ class ncDispositionService {
                     dispositionManager.inspectionCompleteOriginal = dispositionManager.inspectionComplete;
                     dispositionManager.updateDateInspected = false;
                 }
-                return result.data});     
+                return result.data;
+            });
     }
-    
+
     saveDispositionManager(data, cleanup) {
         $log.info('saveDispositionManagerData: data', data);
         if (cleanup) {
@@ -440,11 +451,11 @@ class ncDispositionService {
                     dispositionManager.inspectionCompleteOriginal = dispositionManager.inspectionComplete;
                     dispositionManager.updateDateInspected = false;
                 }
-                return result.data
+                return result.data;
             });
-        }    
+        }
     }
-    
+
     saveExistingNonConformance(data, cleanup) {
         if ( cleanup ) {
             return this.dataService.nonconformanceUpdate(data, cleanup);
@@ -454,12 +465,12 @@ class ncDispositionService {
         // return HTTP.get(this).put(url, data).then(result => result.data);
         }
     }
-    
+
     insertDisposition(data) {
         $log.info('insertDisposition: data', data);
         return this.dataService.insertDisposition(data).then(result => result.data);
     }
-    
+
     updateDispositionLine(data) {
         $log.info('updateDispositionLine: data', data);
         return this.dataService.updateDispositionLine(data).then(result => {
@@ -474,7 +485,7 @@ class ncDispositionService {
                 dispositionManager.inspectionCompleteOriginal = dispositionManager.inspectionComplete;
                 dispositionManager.updateDateInspected = false;
             }
-            return result.data
+            return result.data;
         });
     }
 
@@ -487,119 +498,119 @@ class ncDispositionService {
         };
         return this.dataService.getNcTypeList( request ).then( result => result.data );
     }
-    
+
     getNcDispositionManagerColumns (lang) {
         return [
             {
-                alignment: "center",
-                allowEditing: false,
-                caption: lang.LETTER_LINE,
-                dataField: 'ncLine'
+                "alignment":    "center",
+                "allowEditing": false,
+                "caption":      lang.LETTER_LINE,
+                "dataField":    'ncLine'
             }, {
-                alignment: 'center',
-                dataField: 'actionCompleteBool',
-                caption: lang.ACTION_COMPLETE,
-                allowEditing: true,
-                width: 65,           
-                dataType: 'boolean'
+                "alignment":    'center',
+                "dataField":    'actionCompleteBool',
+                "caption":      lang.ACTION_COMPLETE,
+                "allowEditing": true,
+                "width":        65,
+                "dataType":     'boolean'
             }, {
-                alignment: 'center',
-                dataField: 'inspectionCompleteBool',
-                caption: lang.INSPECTION_COMPLETE,
-                allowEditing: true,
-                width: 65,           
-                dataType: 'boolean'
+                "alignment":    'center',
+                "dataField":    'inspectionCompleteBool',
+                "caption":      lang.INSPECTION_COMPLETE,
+                "allowEditing": true,
+                "width":        65,
+                "dataType":     'boolean'
             }, {
-                alignment: "center",
-                allowEditing: false,
-                caption: lang.COMPLETED_BY,
-                dataField: 'actionCompletedBy'
+                "alignment":    "center",
+                "allowEditing": false,
+                "caption":      lang.COMPLETED_BY,
+                "dataField":    'actionCompletedBy'
             }, {
-                alignment: "center",
-                allowEditing: false,
-                dataType : 'date',
-                caption: lang.DATE_COMPLETED,
-                dataField: 'dateActionCompleted'
+                "alignment":    "center",
+                "allowEditing": false,
+                "dataType":     'date',
+                "caption":      lang.DATE_COMPLETED,
+                "dataField":    'dateActionCompleted'
             }, {
-                alignment: "center",
-                allowEditing: false,
-                caption: lang.INSPECTED_BY,
-                dataField: 'inspectedBy'
+                "alignment":    "center",
+                "allowEditing": false,
+                "caption":      lang.INSPECTED_BY,
+                "dataField":    'inspectedBy'
             }, {
-                alignment: "center",
-                allowEditing: false,
-                dataType : 'date',
-                caption: lang.DATE_INSPECTED,
-                dataField: 'dateInspected'
-            }            
+                "alignment":    "center",
+                "allowEditing": false,
+                "dataType":     'date',
+                "caption":      lang.DATE_INSPECTED,
+                "dataField":    'dateInspected'
+            }
         ];
     }
-    
+
     getNcDispositionManagerAuditColumns (lang) {
         return [
             {
-                alignment: "center",
-                allowEditing: false,
-                caption: lang.REVISION,
-                dataField: 'revision'
+                "alignment":    "center",
+                "allowEditing": false,
+                "caption":      lang.REVISION,
+                "dataField":    'revision'
             }, {
-                alignment: "center",
-                allowEditing: false,
-                caption: lang.DISPOSITION_CODE,
-                dataField: 'disposition'
+                "alignment":    "center",
+                "allowEditing": false,
+                "caption":      lang.DISPOSITION_CODE,
+                "dataField":    'disposition'
             }, {
-                alignment: "center",
-                allowEditing: false,
-                caption: lang.LETTER_LINE,
-                dataField: 'ncLine'
+                "alignment":    "center",
+                "allowEditing": false,
+                "caption":      lang.LETTER_LINE,
+                "dataField":    'ncLine'
             }, {
-                alignment: 'center',
-                dataField: 'actionCompleteBool',
-                caption: lang.ACTION_COMPLETE,
-                allowEditing: false,
-                width: 65,           
-                dataType: 'boolean'
+                "alignment":    'center',
+                "dataField":    'actionCompleteBool',
+                "caption":      lang.ACTION_COMPLETE,
+                "allowEditing": false,
+                "width":        65,
+                "dataType":     'boolean'
             }, {
-                alignment: 'center',
-                dataField: 'inspectionCompleteBool',
-                caption: lang.INSPECTION_COMPLETE,
-                allowEditing: false,
-                width: 65,           
-                dataType: 'boolean'
+                "alignment":    'center',
+                "dataField":    'inspectionCompleteBool',
+                "caption":      lang.INSPECTION_COMPLETE,
+                "allowEditing": false,
+                "width":        65,
+                "dataType":     'boolean'
             }, {
-                alignment: "center",
-                allowEditing: false,
-                caption: lang.COMPLETED_BY,
-                dataField: 'actionCompletedBy'
+                "alignment":    "center",
+                "allowEditing": false,
+                "caption":      lang.COMPLETED_BY,
+                "dataField":    'actionCompletedBy'
             }, {
-                alignment: "center",
-                allowEditing: false,
-                dataType : 'date',
-                caption: lang.DATE_COMPLETED,
-                dataField: 'dateActionCompleted'
+                "alignment":    "center",
+                "allowEditing": false,
+                "dataType":     'date',
+                "caption":      lang.DATE_COMPLETED,
+                "dataField":    'dateActionCompleted'
             }, {
-                alignment: "center",
-                allowEditing: false,
-                caption: lang.INSPECTED_BY,
-                dataField: 'inspectedBy'
+                "alignment":    "center",
+                "allowEditing": false,
+                "caption":      lang.INSPECTED_BY,
+                "dataField":    'inspectedBy'
             }, {
-                alignment: "center",
-                allowEditing: false,
-                dataType : 'date',
-                caption: lang.DATE_INSPECTED,
-                dataField: 'dateInspected'
-            } , {
-                alignment: "center",
-                allowEditing: false,
-                caption: lang.WHO_MODIFIED,
-                dataField: 'whoModified'
-            } , {
-                alignment: "center",
-                allowEditing: false,
-                dataType : 'date',
-                caption: lang.DATE_MODIFIED,
-                dataField: 'dateModified'
-            }               
+                "alignment":    "center",
+                "allowEditing": false,
+                "dataType":     'date',
+                "caption":      lang.DATE_INSPECTED,
+                "dataField":    'dateInspected'
+            }, {
+                "alignment":    "center",
+                "allowEditing": false,
+                "caption":      lang.WHO_MODIFIED,
+                "dataField":    'whoModified'
+            }, {
+                "alignment":    "center",
+                "allowEditing": false,
+                "dataType":     'date',
+                "caption":      lang.DATE_MODIFIED,
+                "dataField":    'dateModified'
+            }
         ];
     }
 
@@ -610,5 +621,5 @@ class ncDispositionService {
     }
 }
 
-ncDispositionService.factory.$inject = ['dataService'];
+ncDispositionService.factory.$inject = [ 'dataService' ];
 export default ncDispositionService;

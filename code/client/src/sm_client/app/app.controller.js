@@ -1,4 +1,4 @@
-// LINT_TAG D7920B6CF30F5F589DA772882A7D33BAFABD41A7092DF1631A0DE845A352E714
+// LINT_TAG 3EE42FDD3FF61525C3E2117A28F147B28359A8F6296977CC8405F1275203D764
 'use strict';
 import $log from 'hlog';
 import ComponentController from './components/components.controller';
@@ -1429,7 +1429,11 @@ class AppController extends ComponentController {
     //         "markedFavorite":  false,
     //         "parentID":        4,
     //         "checkBoxVisible": false
+<<<<<<< HEAD
     //     }, ];
+=======
+    //     },  ];
+>>>>>>> 07ac5ad05b12758ce704db36e4676f37301c8b48
     // }
     getNCMenu() {
         let menu = this.getNonconformance(this.vari[0]).megaMenu.menuItem;
@@ -1469,7 +1473,11 @@ class AppController extends ComponentController {
     buildFavoritesMenu(acMenu) {
         let acFavs = [];
         let keyId = 1;
+<<<<<<< HEAD
         for (let i = 0; i < acMenu.length; i++) {
+=======
+        for ( let i = 0; i < acMenu.length; i++ ) {
+>>>>>>> 07ac5ad05b12758ce704db36e4676f37301c8b48
             let parentId = 0;
             if (acMenu[i].menuName) {
                 parentId = keyId;
@@ -1480,8 +1488,13 @@ class AppController extends ComponentController {
                     "parentId":        0,
                     "checkBoxVisible": false
                 };
+<<<<<<< HEAD
                 acFavs.push(heading);
                 if (acMenu[i].ul && acMenu[i].ul.length > 0) {
+=======
+                acFavs.push( heading );
+                if ( acMenu[i].ul && acMenu[i].ul.length > 0 ) {
+>>>>>>> 07ac5ad05b12758ce704db36e4676f37301c8b48
                     for (let k = 0; k < acMenu[i].ul.length; k++) {
                         let menuItem = acMenu[i].ul[k];
                         if (menuItem.name) {
@@ -1493,10 +1506,17 @@ class AppController extends ComponentController {
                                 "parentId":        parentId,
                                 "checkBoxVisible": false
                             };
+<<<<<<< HEAD
                             acFavs.push(subHeading);
                         }
                         if (menuItem.li) {
                             for (let j = 0; j < menuItem.li.length; j++) {
+=======
+                            acFavs.push( subHeading );
+                        }
+                        if (menuItem.li) {
+                            for ( let j = 0; j < menuItem.li.length; j++ ) {
+>>>>>>> 07ac5ad05b12758ce704db36e4676f37301c8b48
                                 let rowItem = {
                                     "keyId":           keyId++,
                                     "name":            menuItem.li[j].name,
@@ -1506,7 +1526,11 @@ class AppController extends ComponentController {
                                     "parentID":        parentId,
                                     "checkBoxVisible": true
                                 };
+<<<<<<< HEAD
                                 acFavs.push(rowItem);
+=======
+                                acFavs.push( rowItem );
+>>>>>>> 07ac5ad05b12758ce704db36e4676f37301c8b48
                             }
                         }
                     }
@@ -1541,7 +1565,11 @@ class AppController extends ComponentController {
     }
 
     navigateTo(stateUri, accessType) {
+<<<<<<< HEAD
         this.$state.go(stateUri, { "accessType": accessType });
+=======
+        this.$state.go( stateUri, { "accessType": accessType } );
+>>>>>>> 07ac5ad05b12758ce704db36e4676f37301c8b48
     }
 
     updateOpenItems(clickedItem) {
@@ -1553,8 +1581,13 @@ class AppController extends ComponentController {
             "imageUri":   angular.copy(this.clickedItemIconUri),
             "accessType": clickedItem.accessType
         };
+<<<<<<< HEAD
         let isAlreadyExist = this.openItemsArray.find(x => x.id === clickedItem.url);
         if (!isAlreadyExist) {
+=======
+        let isAlreadyExist = this.openItemsArray.find( x => x.id === clickedItem.url );
+        if ( !isAlreadyExist ) {
+>>>>>>> 07ac5ad05b12758ce704db36e4676f37301c8b48
             this.openItemsArray.unshift(recentlyUsed);
             if (this.openItemsArray.length > 5) {
                 this.openItemsArray.pop();
@@ -1831,7 +1864,11 @@ class AppController extends ComponentController {
                                 "name":       lang.IP_TYPE_PARAMS,
                                 "url":        "app.iptypeparams.iptypeparamslist",
                                 "accessType": this.userData.menuAccessMap.IPfrmIpType478 ? this.userData.menuAccessMap.IPfrmIpType478.accessType : "N"
+<<<<<<< HEAD
                             }, ]
+=======
+                            },  ]
+>>>>>>> 07ac5ad05b12758ce704db36e4676f37301c8b48
                         } ]
                     }
                 ]
@@ -2226,7 +2263,11 @@ class AppController extends ComponentController {
                                     "isVisible":  this.userCanViewPage('TCMfrmInventoryStatus1006'),
                                     "name":       lang.INVENTORY_STATUS,
                                     "url":        "app.codemaintenance.inventorystatus.inventorystatuslist",
+<<<<<<< HEAD
                                     "accessType": this.userData.menuAccessMap.TCMfrmInventoryStatus1006 ? this.userData.menuAccessMap.TCMfrmInventoryStatus1006.accessType : 'N'
+=======
+                                    "accessType": this.userData.menuAccessMap.TCMfrmInventoryStatus1006 ?  this.userData.menuAccessMap.TCMfrmInventoryStatus1006.accessType : 'N'
+>>>>>>> 07ac5ad05b12758ce704db36e4676f37301c8b48
                                 },
                                 {
                                     "isVisible":  this.userCanViewPage('TCMfrmAllocationStatus1006'),
@@ -2362,7 +2403,11 @@ class AppController extends ComponentController {
                                 "name":       lang.IP_TYPE_PARAMS,
                                 "url":        "app.iptypeparams.iptypeparamslist",
                                 "accessType": this.userData.menuAccessMap.IPfrmIpType478 ? this.userData.menuAccessMap.IPfrmIpType478.accessType : "N"
+<<<<<<< HEAD
                             }, ]
+=======
+                            },  ]
+>>>>>>> 07ac5ad05b12758ce704db36e4676f37301c8b48
                         } ]
                     }
                 ]
@@ -3913,14 +3958,17 @@ class AppController extends ComponentController {
                                         "isVisible":  this.userCanViewPage('MDfrmFinding953'),
                                         "name":       lang.FINDING_CODE,
                                         "url":        "app.codemaintenance.findingcode.findingcodequery",
+<<<<<<< HEAD
+=======
                                         "accessType": this.userData.menuAccessMap.MDfrmFinding953 ? this.userData.menuAccessMap.MDfrmFinding953.accessType : "N"
                                     },
-                                    // {
-                                    //     "isVisible": this.userCanViewPage('MDfrmFracasIdentifier953'),
-                                    //     "name": lang.FRACAS_IDENTIFIER,
-                                    //     "url": "app.fracas.fracaslist",
-                                    //     "accessType": this.userData.menuAccessMap.MDfrmFinding953 ? this.userData.menuAccessMap.MDfrmFinding953.accessType : "N"
-                                    // },
+                                    {
+                                        "isVisible":  this.userCanViewPage('MDfrmFracasIdentifier953'),
+                                        "name":       lang.FRACAS_IDENTIFIER,
+                                        "url":        "app.fracas.fracaslist",
+>>>>>>> 07ac5ad05b12758ce704db36e4676f37301c8b48
+                                        "accessType": this.userData.menuAccessMap.MDfrmFinding953 ? this.userData.menuAccessMap.MDfrmFinding953.accessType : "N"
+                                    },
                                     {
                                         "name":       lang.LOCATION_CODE,
                                         "url":        "app.codemaintenance.locationcode.locationcodequery",
