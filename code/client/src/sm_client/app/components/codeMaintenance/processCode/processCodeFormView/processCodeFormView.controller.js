@@ -1,10 +1,10 @@
-// LINT_TAG 76E848ECA19FA67E68E35ABA6BFD0807AE1E242C660082956F396F593CD6DEB6
+// LINT_TAG 4C5C076E98DC03DA641B5B5F72AEF368982688487CF521552BB26EA690B0359E
 'use strict';
-import ProcessCodeController from '../processCode.controller'
+import ProcessCodeController from '../processCode.controller';
 
 class ProcessCodeFormViewController extends ProcessCodeController {
     constructor(processCodeFormViewService, dataService, $state, processcodedomain, $stateParams, $q, $scope, $location, $timeout, processcodeservice) {
-        super(processCodeFormViewService, dataService, $state, processcodedomain, $stateParams, $q, $scope)
+        super(processCodeFormViewService, dataService, $state, processcodedomain, $stateParams, $q, $scope);
         this.scope = $scope;
         this.location = $location;
         this.$state = $state;
@@ -15,20 +15,21 @@ class ProcessCodeFormViewController extends ProcessCodeController {
         this.domain = processcodedomain;
 
         this.record = {};
-        if(this.domain.currentSelectedRecord && this.domain.recordEdited == false){
+        if (this.domain.currentSelectedRecord && this.domain.recordEdited == false) {
             this.record = angular.copy(this.domain.currentSelectedRecord);
         }
 
         if (this.domain.recordEdited) {
             this.record = {
-                businessUnit: this.userData.businessUnit,
-                appliesToAm: "F",
-                appliesToCa: "F",
-                appliesToIp: "F",
-                appliesToNcCreate: "F",
-                appliesToNcIdent: "F",
-                appliesToSr: "F"
-            }
+                "businessUnit":      this.userData.businessUnit,
+                "appliesToAm":       "F",
+                "appliesToCa":       "F",
+                "appliesToIp":       "F",
+                "appliesToNcCreate": "F",
+                "appliesToNcIdent":  "F",
+                "appliesToSr":       "F",
+                "customerApproval":  "N/A",
+            };
         }
 
         let self = this;
@@ -37,10 +38,10 @@ class ProcessCodeFormViewController extends ProcessCodeController {
             self.record = angular.copy(self.domain.currentSelectedRecord);
         } );
         $scope.$on( 'SAVE_DATA', function ( ) {
-            if(self.record.processCode && self.record.processCode != ""){
+            if (self.record.processCode && self.record.processCode != "") {
                 self.saveData(self.record);
-            }else{
-                self.scope.$emit("SET_WARNING_MESS",self.vari[0].ENTER_PROCESS_CODE);
+            } else {
+                self.scope.$emit("SET_WARNING_MESS", self.vari[0].ENTER_PROCESS_CODE);
                 angular.element('#warningMess').modal('show');
             }
         } );
@@ -50,29 +51,30 @@ class ProcessCodeFormViewController extends ProcessCodeController {
         $scope.$on( 'CREATE_DATA', function ( ) {
             self.record = [];
             self.record = {
-                businessUnit: self.userData.businessUnit,
-                appliesToAm: "F",
-                appliesToCa: "F",
-                appliesToIp: "F",
-                appliesToNcCreate: "F",
-                appliesToNcIdent: "F",
-                appliesToSr: "F"
-            }
+                "businessUnit":      self.userData.businessUnit,
+                "appliesToAm":       "F",
+                "appliesToCa":       "F",
+                "appliesToIp":       "F",
+                "appliesToNcCreate": "F",
+                "appliesToNcIdent":  "F",
+                "appliesToSr":       "F",
+                "customerApproval":  "N/A",
+            };
         } );
         $scope.$on( 'DELETE_DATA', function ( ) {
             self.record = angular.copy(self.domain.currentSelectedRecord);
         } );
-        
+
         $scope.$on( '$stateChangeStart', function ( event ) {
             if ( self.domain.recordEdited ) {
                 event.preventDefault();
-                self.scope.$emit("SET_WARNING_MESS",self.vari[0].SAVE_DATA_WARNING);
+                self.scope.$emit("SET_WARNING_MESS", self.vari[0].SAVE_DATA_WARNING);
                 angular.element('#warningMess').modal('show');
             }
             // transitionTo() promise will be rejected with
             // a 'transition prevented' error
         } );
-    }   
+    }
 }
 
 export default ProcessCodeFormViewController;
