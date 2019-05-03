@@ -1,4 +1,4 @@
-// LINT_TAG B2E87791608C88365CC2099F03C57671AB9258E4F1582CFD3FAA265332BCFB86
+// LINT_TAG 217AEE1C46DF75B5A6AE9D07B8DB28BA89740499F19C2973A34D13B79251CDBB
 'use strict';
 import $log from 'hlog';
 import ProductGroupController from '../productGroup.controller';
@@ -6,8 +6,8 @@ import GridController from '../../../grid/grid.controller';
 import { getGridInstance, getToolBarConfig, initGridStateStoring, activatePivotGrid, updatePivotGridConfig, gridDoubleClick } from '../../../grid/grid.controller';
 
 class ProductGroupListController extends ProductGroupController {
-    constructor(productGroupListService, dataService, $state, productgroupdomain, $stateParams, $q, $scope, $location, $timeout, productgroupservice) {
-        super(productGroupListService, dataService, $state, productgroupdomain, $stateParams, $q, $scope, messageDialogBoxService);
+    constructor(productGroupListService, dataService, $state, productgroupdomain, $stateParams, $q, $scope, $location, $timeout, productgroupservice, messageDialogBoxService) {
+        super('productGroupList', productgroupservice, dataService, $state, productgroupdomain, $stateParams, $q, $scope, messageDialogBoxService);
         this.scope = $scope;
         this.location = $location;
         this.$state = $state;

@@ -1,7 +1,7 @@
-// LINT_TAG 787AE4C0066E447D9713728C42B3398BA1C2BD8B1240BD7DD57E401E04C1C750
+// LINT_TAG A7F90D1EB6F3F10E0C37EFD56267E5260BAD9B5D0313B4F58638BFA02BE605FD
 'use strict';
 import template from './productGroup.html!text';
-import controller from './productGroup.controller';
+import controller from './productGroupState.controller';
 
 let productGroupComponent = function() {
     return {

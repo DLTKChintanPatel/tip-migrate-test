@@ -1,11 +1,11 @@
-// LINT_TAG 8F6A6E23BD1EB44385B060E47296CD82D5EA9AC2B6A495FDE1AEFF4422DC9781
+// LINT_TAG 57E6661F6DF1716A327CF6E751F625AFD804CE50D3A7016DC1F99B7989B2D8CD
 'use strict';
 import $log from 'hlog';
 import ProductGroupController from '../productGroup.controller';
 
 class ProductGroupQueryController extends ProductGroupController {
     constructor(productGroupQueryService, dataService, $state, productgroupdomain, $stateParams, $q, $scope, $location, $timeout, productgroupservice, messageDialogBoxService) {
-        super(productGroupQueryService, dataService, $state, productgroupdomain, $stateParams, $q, $scope, messageDialogBoxService);
+        super('productGroupQuery', productgroupservice, dataService, $state, productgroupdomain, $stateParams, $q, $scope, messageDialogBoxService);
         this.scope = $scope;
         this.location = $location;
         this.$state = $state;
@@ -33,7 +33,7 @@ class ProductGroupQueryController extends ProductGroupController {
         let params = {
             "productGroup":     this.domain.queryData.productGroup,
             "productGroupDesc": this.domain.queryData.productGroupDesc,
-            "rStatus":          this.domain.active == true ? "A" : "I",
+            "rstatus":          this.domain.active == true ? "A" : "I",
             "businessUnit":     this.userData.businessUnit
         };
         this.dataService.getProductGroupList( params )
