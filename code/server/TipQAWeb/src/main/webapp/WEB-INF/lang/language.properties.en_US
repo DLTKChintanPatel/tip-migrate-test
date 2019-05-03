@@ -7576,7 +7576,7 @@ WARN_IF_TOOL_BEING_DELETED_IS_CHECKED_OUT_TRANSFERRED_OUT=Warn if Tool Being Del
 
 
 
-##############################################################changes after TIPWEB.01.D goes below################################################################################################################## 
+##############################################################changes after TIPWEB.01.D goes below##################################################################################################################
 PROMPT_PASSWORD_IF_THE_REQUESTING_EMPLOYEE_IS_DIFFERENT_THAN_THE_CURRENTLY_LOGGED_IN_USER = Prompt Password if the Requesting Employee is Different than the Currently Logged in User
 VALIDATE_NUMBER_OF_TOOL_ENTERED=Validate Number of Tool Entered
 ALLOW_RECORD_TOOL_USE_IF_A_FAILED = Allow Record Tool Use If A Failed Calibration has occurred
@@ -7775,3 +7775,4 @@ DISMISS = Dismiss
 RELOAD = Reload current page
 WO_INSTRUCTION_CHANGED_NOTIFICATION_MESSAGE = The Work Instruction for Operation Step (%step%) of this Work Order (%wo%) have been changed.\nChanged by:\nLogin-ID:%loginid%\nFirst Name:%fname%\nLast Name:%lname%
 WO_STEPS_CHANGED_NOTIFICATION_MESSAGE = Work Order Operation Steps for this current Work Order (%wo%) have been updated.\nUpdated by\nLogin-ID:%loginid%\nFirst Name:%fname%\nLast Name:%lname%
+DUPLICATE_FRACAS_IDENTIFIER = FRACAS Identifier already in use.
