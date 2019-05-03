@@ -1,4 +1,4 @@
-// LINT_TAG 29CFC3920E3DC910B541BAF9D18C5A7C8E76B544FCDBC57CA5EFDB4D790DFA2B
+// LINT_TAG D3E18EAA7079025401F7896CE5C4A3D939FC8119DD06D270B3ACFD30432B6AA7
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -290,10 +290,9 @@ class ShopFloorExecutionController extends ComponentController {
                 super.cleanup();
                 break;
             }
-            default: {
+            default:
                 super.cleanup();
                 break;
-            }
         }
     }
 

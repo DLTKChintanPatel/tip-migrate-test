@@ -1,4 +1,4 @@
-// LINT_TAG 61AE5FE07260514254F00762DE8A085B3D7C02BAD003E0D037B915442463BC7C
+// LINT_TAG BEEEBED844FAA7F31F558CAA327B00A3B46CF995562DAC9A4D91CBF64DC088F7
 'use strict';
 import $log from 'hlog';
 import FracasController from '../fracas.controller';
@@ -10,14 +10,17 @@ import { gridDoubleClick, getGridInstance, getToolBarConfig, initGridStateStorin
 class FracasListController extends FracasController {
     constructor ( dataService, fracasDomain, fracasListService, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService ) {
         super( 'fracasList', dataService, fracasDomain, fracasListService, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService );
-        
+
         this.fracasListService = fracasListService;
 
-        this.fracasGridContainer = enums.FRACAS_LIST_GRID_CONTAINER;
-        this.fracasGenericName = enums.FRACAS_LIST_GRID_GENERIC_NAME;
+        this.fracasGridContainer = this.enums.FRACAS_LIST_GRID_CONTAINER;
+        this.fracasGenericName = this.enums.FRACAS_LIST_GRID_GENERIC_NAME;
         this.fracasGridConfig = this.getGridConfig(this);
 
-
+        this.domain.mapSource = new DevExpress.data.DataSource( {
+            "store":    this.domain.fracasListGridData,
+            "paginate": false
+        } );
     }
 
     clearQuery() {
@@ -34,7 +37,7 @@ class FracasListController extends FracasController {
         let self = this;
         this.fracasListService.getFracasIdentifierList(params).then( data => {
             $log.info("runQuery results: ", data);
-            if(data.message) {
+            if (data.message) {
                 let warningMessage = self.getVariMessage(data.message);
                 self.messageDialogBoxService.show(warningMessage, self.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
@@ -42,9 +45,9 @@ class FracasListController extends FracasController {
             }
         });
     }
-    
+
     getGridConfig(self) {
-        $log.info("getGridConfig")
+        $log.info("getGridConfig");
         let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
         gridConfig.columns = self.fracasListService.getFracasListColumns( self.vari[0] );
         gridConfig.columnAutoWidth = true;
@@ -65,8 +68,8 @@ class FracasListController extends FracasController {
         gridConfig.onContentReady = ( e ) => {
             $log.info( 'onContentReady', e );
             superOnContentReady( e );
-            var dataGrid = getGridInstance( this.gtProcessGridContainer );
-            
+            var dataGrid = getGridInstance( this.fracasGridContainer );
+
             let filter = dataGrid.getCombinedFilter();
             $log.info( 'filter', filter );
             let sortOptions = dataGrid.getDataSource() ? dataGrid.getDataSource().sort() : null;
@@ -92,7 +95,7 @@ class FracasListController extends FracasController {
             this.domain.currentGridResults = this.domain.mapSource.store()._array;
 
             if ( filter || sortOptions ) {
-                this.domain.gtMapSource.load()
+                this.domain.mapSource.load()
                     .done( function ( items ) {
                         $log.info( 'My filtered datasource', items );
                         self.domain.currentGridResults = items;
@@ -105,7 +108,6 @@ class FracasListController extends FracasController {
                         }
                     } );
             }
-            
         };
         gridConfig.onSelectionChanged = ( e ) => {
             $log.info( 'onSelectionChanged', e );
@@ -115,24 +117,22 @@ class FracasListController extends FracasController {
             if ( e.key ) {
                 self.domain.selectedRow = e.data;
                 self.domain.origRow = angular.copy(self.domain.selectedRow);
+                self.domain.currentRecordIndex = e.rowIndex;
             }
             if (gridDoubleClick(e)) {
                 this.$state.go("app.fracas.fracasdetail");
             }
         };
-        gridConfig.stateStoring = initGridStateStoring( this, this.gtProcessGridContainer, this.gtProcessGenericName );
-        gridConfig.onToolbarPreparing = ( e ) => getToolBarConfig( e, this, this.gtProcessGridContainer, this.gtProcessGenericName, this.gridConfigList, this.vari[0] );
+        gridConfig.stateStoring = initGridStateStoring( this, this.fracasGridContainer, this.fracasGenericName );
+        gridConfig.onToolbarPreparing = ( e ) => getToolBarConfig( e, this, this.fracasGridContainer, this.fracasGenericName, this.fracasGridConfig, this.vari[0] );
 
         return gridConfig;
     }
-    
 
     changeSelectedRow () {
         let dataGrid = getGridInstance( this.fracasGridContainer );
         dataGrid.selectRows( [ this.domain.selectedRow ], false );
     }
-
-    
 }
 
 export default FracasListController;

@@ -1,4 +1,4 @@
-// LINT_TAG 8B5185FD1D8016EC044E9CF3BC89F04B14C035E999B88FC3A2CA3DA22CB59A70
+// LINT_TAG DCA131BFDE8BEA2C2A76E5D0624F345AEE795D172271848BB46FC73B6707FB60
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -23,6 +23,20 @@ class FracasController extends ComponentController {
         } else {
             this.domain.accessType = 'V';
         }
+
+        $scope.$on( 'tip:logout', ( event ) => {
+            $log.info( "auditident tip:logout", event );
+            this.removeOrAddListeners( false );
+            var doLogout = this.cleanup( "tip:logout" );
+            if ( angular.isUndefined( doLogout ) ) {
+                doLogout = true;
+            }
+            if ( doLogout ) {
+                this.logout( true );
+            } else {
+                this.springlogout();
+            }
+        } );
     }
 
     isViewOnly() {
@@ -37,13 +51,13 @@ class FracasController extends ComponentController {
 
     saveFracasData(status) {
         let params = {};
-        params.gFracasIdentifierPk = this.domain.selectedRow.GFracasIdentifierPk;
+        params.gFracasIdentifierPk = this.domain.selectedRow.gfracasIdentifierPk;
         params.fracasIdentifier = this.domain.selectedRow.fracasIdentifier;
         params.businessUnit = this.domain.selectedRow.businessUnit ? this.domain.selectedRow.businessUnit : this.userData.businessUnit;
-        params.rStatus = status ? status : this.domain.selectedRow.RStatus;
+        params.rStatus = status ? status : this.domain.selectedRow.rstatus;
         params.description = this.domain.selectedRow.description;
         let self = this;
-        let isNew = (!this.domain.selectedRow.GFracasIdentifierPk);
+        let isNew = (!this.domain.selectedRow.gfracasIdentifierPk);
         return this.dataService.saveFracasIdentifier(params).then(result => {
             $log.info("saveFracasData result: ", result);
             let data = result.data;
@@ -51,14 +65,15 @@ class FracasController extends ComponentController {
                 let warningMessage = self.getVariMessage(data.message);
                 self.messageDialogBoxService.show(warningMessage, self.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
-                self.domain.selectedRow.GFracasIdentifierPk = data.gFracasIdentier.GFracasIdentifierPk;
-                self.domain.selectedRow.RStatus = data.gFracasIdentier.RStatus;
-
                 this.domain.recordEdited = false;
 
                 if (isNew) {
                     this.domain.fracasListGridData.push(data.gFracasIdentier);
                     this.domain.currentRecordIndex = this.domain.fracasListGridData.length - 1;
+                    this.changeRecord();
+                } else {
+                    self.domain.selectedRow.gfracasIdentifierPk = data.gFracasIdentier.gfracasIdentifierPk;
+                    self.domain.selectedRow.rstatus = data.gFracasIdentier.rstatus;
                     this.domain.origRow = angular.copy(this.domain.selectedRow);
                 }
             }
@@ -96,15 +111,17 @@ class FracasController extends ComponentController {
         this.saveFracasData(status).then(() => {
             this.domain.fracasListGridData.splice(this.domain.currentRecordIndex, 1);
             if (this.domain.fracasListGridData.length > this.domain.currentRecordIndex) {
-                this.domain.selectedRow = this.domain.fracasListGridData[this.domain.currentRecordIndex];
+                // nop
+                this.changeRecord();
             } else if (this.domain.fracasListGridData.length > 0) {
                 this.domain.currentRecordIndex = this.domain.fracasListGridData.length - 1;
-                this.domain.selectedRow = this.domain.fracasListGridData[this.domain.currentRecordIndex];
+                this.changeRecord();
             } else {
                 this.domain.currentRecordIndex = -1;
                 this.domain.selectedRow = {};
+                this.domain.origRow = angular.copy(this.domain.selectedRow);
+                this.scope.$broadcast('FRACAS_CHANGED');
             }
-            this.domain.origRow = angular.copy(this.domain.selectedRow);
         });
     }
 

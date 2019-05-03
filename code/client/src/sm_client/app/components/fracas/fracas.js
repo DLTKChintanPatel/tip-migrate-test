@@ -1,4 +1,4 @@
-// LINT_TAG F04C93E3669BF60486BC4CD564DB7360018E08D9DA331A900AFF35B222786F0B
+// LINT_TAG FC7D17BD73BA6271AF8F94376BC98421306A31461F460A9712F064583740F51C
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -19,7 +19,7 @@ import fracasDetail from './fracasDetail/fracasDetail';
 let fracasModule = angular.module( 'app.fracas', [
     'dx', 'ngSanitize', 'app.common',
     'ui.router',
-    'ui.bootstrap',
+    'ui.bootstrap', 'dx',
     messageDialogBox.name,
     fracasList.name,
     fracasDetail.name

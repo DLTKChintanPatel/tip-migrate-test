@@ -1,4 +1,4 @@
-// LINT_TAG 3EE42FDD3FF61525C3E2117A28F147B28359A8F6296977CC8405F1275203D764
+// LINT_TAG CDA6C309C4B5A529754282A097ADFC541519AB5327BACA7FAA2A191DE232A897
 'use strict';
 import $log from 'hlog';
 import ComponentController from './components/components.controller';
@@ -36,65 +36,54 @@ class AppController extends ComponentController {
         this.getFavoriteTreeView = function (selectedModule) {
             console.log("selectedModule", selectedModule);
             switch (selectedModule) {
-                case 'AC': {
+                case 'AC':
                     self.dmTreeGridList = self.favorite.acMenu;
                     break;
-                } case 'AM': {
+                case 'AM':
                     self.dmTreeGridList = self.favorite.amMenu;
                     break;
-                } case 'CA': {
+                case 'CA':
                     self.dmTreeGridList = self.favorite.caMenu;
                     break;
-                } case 'CH': {
+                case 'CH':
                     self.dmTreeGridList = self.favorite.chMenu;
                     break;
-                } case 'DM': {
+                case 'DM':
                     self.dmTreeGridList = self.favorite.dmMenu;
                     break;
-                }
-                // case 'GT': {
+                // case 'GT':
                 //     self.dmTreeGridList = self.favorite.gtMenu;
                 //     break;
-                // }
-                case 'IP': {
+                case 'IP':
                     self.dmTreeGridList = self.favorite.ipMenu;
                     break;
-                }
-                case 'NC': {
+                case 'NC':
                     self.dmTreeGridList = self.favorite.ncMenu;
                     break;
-                }
-                case 'RI': {
+                case 'RI':
                     self.dmTreeGridList = self.favorite.riMenu;
                     break;
-                }
-                case 'SN': {
+                case 'SN':
                     self.dmTreeGridList = self.favorite.snMenu;
                     break;
-                }
-                case 'SPC': {
+                case 'SPC':
                     self.dmTreeGridList = self.favorite.spcMenu;
                     break;
-                }
-                case 'SM': {
+                case 'SM':
                     self.dmTreeGridList = self.favorite.smMenu;
                     break;
-                }
-                case 'TM': {
+                case 'TM':
                     self.dmTreeGridList = self.favorite.tmMenu;
                     break;
-                }
-                case 'MD': {
+                case 'MD':
                     self.dmTreeGridList = self.favorite.mdMenu;
                     break;
-                }
-                case 'TCM': {
+                case 'TCM':
                     self.dmTreeGridList = self.favorite.tcmMenu;
                     break;
-                }
-                default: {
+                default:
                     self.dmTreeGridList = [];
-                }
+                    break;
             }
             self.userCanEditFavorites = true;
             self.treeListOptions = self.getTreeListGridConfig();
@@ -1201,70 +1190,54 @@ class AppController extends ComponentController {
         if (this.vari) {
             let availableMenuItems = [];
             switch (moduleName) {
-                case 'MD': {
+                case 'MD':
                     availableMenuItems = this.getMDMenu();
                     break;
-                }
-                case 'AM': {
+                case 'AM':
                     availableMenuItems = this.getAMMenu();
                     break;
-                }
-                case 'CA': {
+                case 'CA':
                     availableMenuItems = this.getCAMenu();
                     break;
-                }
-                case 'NC': {
+                case 'NC':
                     availableMenuItems = this.getNCMenu();
                     break;
-                }
-                case 'SM': {
+                case 'SM':
                     availableMenuItems = this.getSMMenu();
                     break;
-                }
-                case 'AC': {
+                case 'AC':
                     availableMenuItems = this.getACMenu();
                     break;
-                }
-                case 'CH': {
+                case 'CH':
                     availableMenuItems = this.getCHMenu();
                     break;
-                }
-                // case 'GT': {
+                // case 'GT':
                 //     availableMenuItems = this.getGTMenu();
                 //     break;
-                // }
-                case 'TM': {
+                case 'TM':
                     availableMenuItems = this.getTMMenu();
                     break;
-                }
-                case 'SPC': {
+                case 'SPC':
                     availableMenuItems = this.getSPCMenu();
                     break;
-                }
-                case 'DM': {
+                case 'DM':
                     availableMenuItems = this.getDMMenu();
                     break;
-                }
-                case 'IP': {
+                case 'IP':
                     availableMenuItems = this.getIPMenu();
                     break;
-                }
-                case 'RI': {
+                case 'RI':
                     availableMenuItems = this.getRIMenu();
                     break;
-                }
-                case 'SN': {
+                case 'SN':
                     availableMenuItems = this.getSNMenu();
                     break;
-                }
-                case 'SFE': {
+                case 'SFE':
                     availableMenuItems = this.getSFEMenu();
                     break;
-                }
-                case 'TCM': {
+                case 'TCM':
                     availableMenuItems = this.getTCMMenu();
                     break;
-                }
                 default:
                     availableMenuItems = [];
                     break;
