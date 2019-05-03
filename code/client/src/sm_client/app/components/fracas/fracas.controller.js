@@ -1,10 +1,10 @@
-// LINT_TAG 65F97C89C7F652D6AE6F8BEB0DB7CC213048B9B020FFEAB1DD439E3D912BFEE
+// LINT_TAG 8B5185FD1D8016EC044E9CF3BC89F04B14C035E999B88FC3A2CA3DA22CB59A70
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
 
 class FracasController extends ComponentController {
-    constructor(name, dataService, fracasDomain, fracasservice, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService) {
+    constructor(name, dataService, fracasDomain, fracasService, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService) {
         super(name, dataService, $state, $q, $scope);
 
         this.dataService = dataService;
@@ -62,7 +62,6 @@ class FracasController extends ComponentController {
                     this.domain.origRow = angular.copy(this.domain.selectedRow);
                 }
             }
-
         });
     }
 
@@ -106,7 +105,6 @@ class FracasController extends ComponentController {
                 this.domain.selectedRow = {};
             }
             this.domain.origRow = angular.copy(this.domain.selectedRow);
-
         });
     }
 
@@ -168,7 +166,6 @@ class FracasController extends ComponentController {
         this.domain.origRow = angular.copy(this.domain.selectedRow);
         this.scope.$broadcast('FRACAS_CHANGED');
     }
-
 }
 
 export default FracasController;
