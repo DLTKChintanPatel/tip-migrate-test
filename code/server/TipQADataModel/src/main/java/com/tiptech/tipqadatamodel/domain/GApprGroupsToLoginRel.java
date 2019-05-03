@@ -1,4 +1,4 @@
-// LINT_TAG B12AB3C8BB6F230A9095A373A65299A3F5C31CC6B94A56E7B6C25D51714652E2
+// LINT_TAG 645D29F2189E5E31C58F0DCB242D495A1D3BB7540791FDCF925E9DD93E6F372
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
@@ -27,6 +27,10 @@ public class GApprGroupsToLoginRel  extends DomainBase {
      private Date dateModified;
      private String whoModified;
      private String appliesToApprovals;
+     
+     //nonDb fields
+     private String firstName;
+     private String lastName;
 
     public GApprGroupsToLoginRel() {
     }
@@ -53,6 +57,22 @@ public class GApprGroupsToLoginRel  extends DomainBase {
        this.dateModified = dateModified;
        this.whoModified = whoModified;
        this.appliesToApprovals = appliesToApprovals;
+    }
+
+    public String getFirstName() {
+        return firstName;
+    }
+
+    public void setFirstName(String firstName) {
+        this.firstName = firstName;
+    }
+
+    public String getLastName() {
+        return lastName;
+    }
+
+    public void setLastName(String lastName) {
+        this.lastName = lastName;
     }
    
     public long getGApprGroupsToLoginRelPk() {
