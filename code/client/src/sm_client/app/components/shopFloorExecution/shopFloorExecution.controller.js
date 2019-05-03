@@ -1,4 +1,4 @@
-// LINT_TAG D3E18EAA7079025401F7896CE5C4A3D939FC8119DD06D270B3ACFD30432B6AA7
+// LINT_TAG A56FEA8909DA64AB37D1A515DFDCEB29603F0C4AAC6BA774BD33C447D812A30B
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -1730,7 +1730,7 @@ class ShopFloorExecutionController extends ComponentController {
             this.loadShopRecordToolsData(true);
         } else {
             angular.element("#shopDataModal").modal("show");
-            angular.element("#operationNotesTab").trigger('click');
+            angular.element("#mtffopnote").trigger('click');
             this.shopToolsGridData = [];
             this.shopToolsGridConfig = this.getShopToolsGridConfig();
         }
@@ -1780,7 +1780,7 @@ class ShopFloorExecutionController extends ComponentController {
                 } else {
                     if (openShopDataModal) {
                         angular.element("#shopDataModal").modal("show");
-                        angular.element("#operationNotesTab").trigger('click');
+                        angular.element("#mtffopnote").trigger('click');
                     }
                     if (data.data.sfeToolUsage) {
                         this.shopToolsGridData = data.data.sfeToolUsage;
@@ -3661,7 +3661,11 @@ class ShopFloorExecutionController extends ComponentController {
     }
 
     canAddDataSegmentInvRecord(element) {
-        return element.dataSource[element.bindValue2] && this.partNumberRecordWithExtention.cureType == 'Multiple Cure';
+        if (element.dataSource) {
+            return element.dataSource[element.bindValue2] && this.partNumberRecordWithExtention.cureType == 'Multiple Cure';
+        } else {
+            return false;
+        }
     }
 
     canDeleteDataSegmentInvRecord(element) {

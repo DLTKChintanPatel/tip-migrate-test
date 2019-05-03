@@ -1,4 +1,4 @@
-// LINT_TAG CBDFE1EF90CFEDCF3C627F5F7547A9F557C83F6DC4A2925B2694B12214173873
+// LINT_TAG 4F09FAE4415C182D8C9CF655A65357ADD0E21A64D52F9EFDC17B9A7F41C83245
 'use strict';
 import $log from 'hlog';
 
@@ -19,19 +19,19 @@ class ncApprovalsService {
         return this.dataService.updateNCApprovalComment(request).then(result => result.data);
     }
 
-    sortApprovals(request){
+    sortApprovals(request) {
         return this.dataService.sortNcApprovals(request).then(result => result.data);
     }
 
-    createOrUpdateNcApproval(param){
+    createOrUpdateNcApproval(param) {
         return this.dataService.createOrUpdateNcApproval(param).then(result => result.data);
     }
 
-    validateApprovedGrp(param){
+    validateApprovedGrp(param) {
         return this.dataService.validateApprovedGrp(param).then(result => result.data);
     }
 
-	processToNextNcStatus(request){
+    processToNextNcStatus(request) {
         return this.dataService.processToNextNcStatus(request).then(result => result.data);
     }
 
@@ -39,51 +39,51 @@ class ncApprovalsService {
         return this.dataService.getNcRecord(request).then(result => result.data);
     }
 
-    getApprovalData(request){
+    getApprovalData(request) {
         return this.dataService.getApprovalData(request).then(result => result.data);
     }
 
-    getNextStatusAssignTo(request){
+    getNextStatusAssignTo(request) {
         return this.dataService.getNextStatusAssignTo(request).then(result => result.data);
     }
 
     getApprovalsGridColumns(lang, $scope, $compile) {
         let columns = [
             {
-                alignment: 'center',
-                dataField: 'revision',
-                caption: lang.REVISION
+                "alignment": 'center',
+                "dataField": 'revision',
+                "caption":   lang.REVISION
             },
             {
-                alignment: 'center',
-                dataField: 'presp',
-                caption: lang.RESP_FOR_APPROVAL
+                "alignment": 'center',
+                "dataField": 'presp',
+                "caption":   lang.RESP_FOR_APPROVAL
             },
             {
-                alignment: 'center',
-                dataField: 'datetimeAppr',
-                caption: lang.TRANSACTION_COMPLETED
+                "alignment": 'center',
+                "dataField": 'datetimeAppr',
+                "caption":   lang.TRANSACTION_COMPLETED
             },
             {
-                alignment: 'center',
-                dataField: 'approvedby',
-                caption: lang.TRANSACTED_BY,
+                "alignment": 'center',
+                "dataField": 'approvedby',
+                "caption":   lang.TRANSACTED_BY,
             },
             {
-                alignment: 'center',
-                dataField: 'approvalStatus',
-                caption: lang.APPROVAL_STATUS,
+                "alignment": 'center',
+                "dataField": 'approvalStatus',
+                "caption":   lang.APPROVAL_STATUS,
             },
             {
-                alignment: 'center',
-                dataField: 'markNoNaAppr',
-                caption: lang.N_A_NOT_ALLOWED,
-                dataType: 'boolean',
-                calculateCellValue: function (data) {
+                "alignment":          'center',
+                "dataField":          'markNoNaAppr',
+                "caption":            lang.N_A_NOT_ALLOWED,
+                "dataType":           'boolean',
+                "calculateCellValue": function (data) {
                     let cellvalue = (data.markNoNaAppr == 'T') ? true : false;
                     return cellvalue;
                 },
-                setCellValue: function (rowData, value) {
+                "setCellValue": function (rowData, value) {
                     var newValue = (value == true ? 'T' : 'F');
                     this.defaultSetCellValue(rowData, newValue);
                 }
@@ -92,43 +92,53 @@ class ncApprovalsService {
         return columns;
     }
 
-    getLoginIdGridColumns(lang){
+    getLoginIdGridColumns(lang) {
         let columns = [
-            {            
-                alignment: 'center',
-                dataField: 'approvalGroup',
-                caption: lang.APPROVAL_GROUP
-            }, 
-            {            
-                alignment: 'center',
-                dataField: 'loginid',
-                caption: lang.LOGIN_ID
-            }, 
             {
-                alignment: 'center',
-                dataField: 'businessUnit',
-                caption: lang.BUSINESS_UNIT
-            }, 
-            {
-                alignment: 'center',
-                dataField: 'dateModified',
-                dataType : 'date',
-                caption: lang.DATE_MODIFIED
+                "alignment": 'center',
+                "dataField": 'approvalGroup',
+                "caption":   lang.APPROVAL_GROUP
             },
             {
-                alignment: 'center',
-                dataField: 'whoModified',
-                caption: lang.WHO_MODIFIED
+                "alignment": 'center',
+                "dataField": 'loginid',
+                "caption":   lang.LOGIN_ID
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'firstName',
+                "caption":   lang.FIRST_NAME
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'lastName',
+                "caption":   lang.LAST_NAME
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'businessUnit',
+                "caption":   lang.BUSINESS_UNIT
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'dateModified',
+                "dataType":  'date',
+                "caption":   lang.DATE_MODIFIED
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'whoModified',
+                "caption":   lang.WHO_MODIFIED
             }
 
         ];
         return columns;
     }
-    
+
     static factory(dataService) {
         return new ncApprovalsService(dataService);
     }
 }
 
-ncApprovalsService.factory.$inject = ['dataService'];
+ncApprovalsService.factory.$inject = [ 'dataService' ];
 export default ncApprovalsService;

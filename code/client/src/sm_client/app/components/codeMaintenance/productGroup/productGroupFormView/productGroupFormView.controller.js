@@ -1,11 +1,11 @@
-// LINT_TAG 2D85D706C709D740D50BFABFAE6903684FC962EE7BED9F43CA32C160242848A2
+// LINT_TAG A04D2AEFB565886C2443C648AE6FE49867241BE6281D66904AA472C3D998E749
 'use strict';
 import $log from 'hlog';
 import ProductGroupController from '../productGroup.controller';
 
 class ProductGroupFormViewController extends ProductGroupController {
     constructor(productGroupFormViewService, dataService, $state, productgroupdomain, $stateParams, $q, $scope, $location, $timeout, productgroupservice, messageDialogBoxService) {
-        super(productGroupFormViewService, dataService, $state, productgroupdomain, $stateParams, $q, $scope, messageDialogBoxService);
+        super('productGroupFormView', productgroupservice, dataService, $state, productgroupdomain, $stateParams, $q, $scope, messageDialogBoxService);
         this.scope = $scope;
         this.location = $location;
         this.$state = $state;
@@ -16,53 +16,51 @@ class ProductGroupFormViewController extends ProductGroupController {
         this.domain = productgroupdomain;
         this.messageDialogBoxService = messageDialogBoxService;
 
-        this.record = {};
         if (this.domain.currentSelectedRecord && this.domain.recordEdited == false) {
             this.record = angular.copy(this.domain.currentSelectedRecord);
-        }
-
-        if (this.domain.recordEdited) {
-            this.record.businessUnit = this.userData.businessUnit;
+        } else if (this.domain.newRecord && !this.record) {
+            this.initRecord();
+        } else if (!this.record) {
+            this.record = {};
         }
 
         let self = this;
 
         $scope.$on( 'RECORD_CHANGED', function ( event, arg ) {
             self.record = angular.copy(self.domain.currentSelectedRecord);
-            this.scope.$apply();
         } );
         $scope.$on( 'SAVE_DATA', function ( event, arg ) {
             if (self.record.productGroup && self.record.productGroup != "") {
                 self.saveData(self.record);
             } else {
-                this.messageDialogBoxService.show(self.vari[0].ENTER_PRODUCT_GROUP, this.enums.MESSAGE_DIALOG_BOX.OK);
+                self.messageDialogBoxService.show(self.vari[0].ENTER_PRODUCT_GROUP, self.enums.MESSAGE_DIALOG_BOX.OK);
             }
-            this.scope.$apply();
         } );
         $scope.$on( 'CANCEL_DATA', function ( event, arg ) {
             self.record = angular.copy(self.domain.currentSelectedRecord);
-            this.scope.$apply();
         } );
         $scope.$on( 'CREATE_DATA', function ( event, arg ) {
-            self.record = {
-                "businessUnit": self.userData.businessUnit,
-            };
-            this.scope.$apply();
+            self.initRecord();
         } );
         $scope.$on( 'DELETE_DATA', function ( event, arg ) {
             self.record = angular.copy(self.domain.currentSelectedRecord);
-            this.scope.$apply();
         } );
 
         $scope.$on( '$stateChangeStart', function ( event, toState, toParams, fromState, fromParams ) {
             if ( self.domain.recordEdited ) {
                 event.preventDefault();
-                this.messageDialogBoxService.show(self.vari[0].SAVE_DATA_WARNING, this.enums.MESSAGE_DIALOG_BOX.OK);
+                self.messageDialogBoxService.show(self.vari[0].SAVE_DATA_WARNING, self.enums.MESSAGE_DIALOG_BOX.OK);
             }
             // transitionTo() promise will be rejected with
             // a 'transition prevented' error
-            this.scope.$apply();
         } );
+    }
+
+    initRecord () {
+        this.record = {
+            "businessUnit": this.userData.businessUnit,
+            "rstatus":      'A'
+        };
     }
 }
 

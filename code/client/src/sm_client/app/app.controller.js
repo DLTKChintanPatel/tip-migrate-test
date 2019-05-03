@@ -1,4 +1,4 @@
-// LINT_TAG CDA6C309C4B5A529754282A097ADFC541519AB5327BACA7FAA2A191DE232A897
+// LINT_TAG 13A228FF83D7718DC98BF57BC3919001EAFD88FC645EB88152F5FAC5D20BB5B6
 'use strict';
 import $log from 'hlog';
 import ComponentController from './components/components.controller';
@@ -1243,11 +1243,11 @@ class AppController extends ComponentController {
                     break;
             }
             let menuItemCount = 0;
-            for ( let i = 0; i < availableMenuItems.length; i++ ) {
-                if ( availableMenuItems[i].isAMIAccess ) {
+            for (let i = 0; i < availableMenuItems.length; i++) {
+                if (availableMenuItems[i].isAMIAccess) {
                     menuItemCount++;
                 }
-                if ( menuItemCount > 0 ) {
+                if (menuItemCount > 0) {
                     break;
                 }
             }
@@ -1259,8 +1259,8 @@ class AppController extends ComponentController {
 
     getDefaultFavoriteMenu() {
         this.favorite.acMenu = this.favorite.amMenu = this.favorite.caMenu = this.favorite.chMenu = this.favorite.dmMenu =
-        this.favorite.ipMenu = this.favorite.ncMenu = this.favorite.riMenu = this.favorite.smMenu = this.favorite.snMenu =
-        this.favorite.spcMenu = this.favorite.tmMenu = this.favorite.tcmMenu = this.favorite.mdMenu = [];
+            this.favorite.ipMenu = this.favorite.ncMenu = this.favorite.riMenu = this.favorite.smMenu = this.favorite.snMenu =
+            this.favorite.spcMenu = this.favorite.tmMenu = this.favorite.tcmMenu = this.favorite.mdMenu = [];
         if (this.vari) {
             this.favorite.acMenu = this.getACMenu();
             this.favorite.amMenu = this.getAMMenu();
@@ -1402,7 +1402,7 @@ class AppController extends ComponentController {
     //         "markedFavorite":  false,
     //         "parentID":        4,
     //         "checkBoxVisible": false
-    //     },  ];
+    //     }, ];
     // }
     getNCMenu() {
         let menu = this.getNonconformance(this.vari[0]).megaMenu.menuItem;
@@ -1439,7 +1439,7 @@ class AppController extends ComponentController {
         return this.buildFavoritesMenu(menu);
     }
 
-    buildFavoritesMenu( acMenu ) {
+    buildFavoritesMenu(acMenu) {
         let acFavs = [];
         let keyId = 1;
         for ( let i = 0; i < acMenu.length; i++ ) {
@@ -3978,6 +3978,18 @@ class AppController extends ComponentController {
                                         "url":        "app.codemaintenance.workordertype.workordertypequery",
                                         "accessType": this.userData.menuAccessMap.NCfrmGWorkOrderType188 ? this.userData.menuAccessMap.NCfrmGWorkOrderType188.accessType : "N"
                                     },
+                                    {
+                                        "isVisible":  this.userCanViewPage('CHfrmGProductGroup509'),
+                                        "name":       lang.PRODUCT_GROUP,
+                                        "url":        "app.codemaintenance.productgroup.productgroupquery",
+                                        "accessType": this.userData.menuAccessMap.CHfrmGProductGroup509 ? this.userData.menuAccessMap.CHfrmGProductGroup509.accessType : "N"
+                                    },
+                                    {
+                                        "isVisible":  this.userCanViewPage('CHfrmGProductSubGroup509'),
+                                        "name":       lang.PRODUCT_SUBGROUP,
+                                        "url":        "app.codemaintenance.productsubgroup.productsubgroupquery",
+                                        "accessType": this.userData.menuAccessMap.CHfrmGProductSubGroup509 ? this.userData.menuAccessMap.CHfrmGProductSubGroup509.accessType : "N"
+                                    }
                                 ]
                             }
                         ]
@@ -4156,7 +4168,7 @@ class AppController extends ComponentController {
             this.userData.gtData.gtype = this.selectedStockRoom.gtype,
             this.userData.gtData.stockRoom = this.selectedStockRoom.stockRoom,
             // this.userData.gtData.gtPwadmin = null;
-            this.updateMenuAccessMapForGt( this.selectedStockRoom );
+            this.updateMenuAccessMapForGt(this.selectedStockRoom);
             this.updatePwAdminForGt();
         }
     }
@@ -4176,7 +4188,7 @@ class AppController extends ComponentController {
         });
     }
 
-    updateMenuAccessMapForGt( selectedStockRoom ) {
+    updateMenuAccessMapForGt(selectedStockRoom) {
         let request = {
             "businessUnit": this.userData.businessUnit,
             "gtsnGroup":    selectedStockRoom.gtsnGroup

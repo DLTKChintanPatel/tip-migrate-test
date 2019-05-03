@@ -1,11 +1,11 @@
-// LINT_TAG 54098E4CC4CE2587B0244938357AB7927B17694E97890496C7A8BE2CFBB1E3C6
+// LINT_TAG 2ADFA7467A3F1DD2EDA7F9970E5BD6806E8FE139E5FF16C9F4B9DE5CE445498C
 'use strict';
 import $log from 'hlog';
 import CodeMaintenanceController from '../codeMaintenance.controller';
 
 class ProductGroupController extends CodeMaintenanceController {
-    constructor(productgroupservice, dataService, $state, productgroupdomain, $stateParams, $q, $scope, messageDialogBoxService) {
-        super('productGroup', dataService, productgroupdomain, $state, $stateParams, $q, $scope);
+    constructor(name, productgroupservice, dataService, $state, productgroupdomain, $stateParams, $q, $scope, messageDialogBoxService) {
+        super(name, dataService, productgroupdomain, $state, $stateParams, $q, $scope);
         this.domain = productgroupdomain;
         this.Scope = $scope.vm;
         this.segmentScope = $scope;
@@ -109,7 +109,7 @@ class ProductGroupController extends CodeMaintenanceController {
             "productGroupRecord": this.domain.currentSelectedRecord,
             "businessUnit":       this.userData.businessUnit
         };
-        params.productGroupRecord.rStatus = "I";
+        params.productGroupRecord.rstatus = "I";
 
         this.dataService.saveUpdateProductGroup( params )
             .then( data => {
@@ -142,7 +142,7 @@ class ProductGroupController extends CodeMaintenanceController {
             "productGroupRecord": this.domain.currentSelectedRecord,
             "businessUnit":       this.userData.businessUnit
         };
-        params.binRecord.rStatus = "A";
+        params.productGroupRecord.rstatus = "A";
 
         this.dataService.saveUpdateProductGroup( params )
             .then( data => {

@@ -1,4 +1,4 @@
-// LINT_TAG 386AF7FA3BAB1B03D9AA15694A0B5E2A19760D804B82E1EF1BFF58A890A9B034
+// LINT_TAG E02EE755415ECE941530A4137050BE169BF56EF427B9073A615905632130A8DD
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -629,9 +629,6 @@ class DataService {
     }
     getIpInspectionDetailsMemo(qryParms) {
         return this.doPut('IPInspection/memotext', qryParms, true);
-    }
-    getOperation(qryParms) {
-        return this.doPut('getOperationCode', qryParms);
     }
     getSupplierFromReceiver(params) {
         return this.doPut('/testInspect/getSupplierFromReceiver', params, false);
@@ -3478,7 +3475,7 @@ class DataService {
         return this.doPut('find/getLoginIdList', params);
     }
 
-    getProductGroupList(params) {
+    findProductGroupList(params) {
         return this.doPut('find/getProductGroupList', params);
     }
 
@@ -3698,9 +3695,6 @@ class DataService {
         return this.doPut('sf/saveClockOnClockOffRecord', params);
     }
 
-    getSfeClock(params) {
-        return this.doPut('sf/getClockedTime', params);
-    }
     saveSFEWitnessData(params) {
         return this.doPut('sf/saveWitnessTrans', params);
     }
@@ -4404,9 +4398,9 @@ class DataService {
         return this.doPut('ri/queryRiFai', params);
     }
 
-    getIpSetup() {
-        return this.doPut('ip/ipSetup');
-    }
+    // getIpSetup() {
+    //     return this.doPut('ip/ipSetup');
+    // }
 
     saveFirstReceipt(params) {
         return this.doPut('fai/saveFirstReceipt', params);
@@ -5131,15 +5125,6 @@ class DataService {
     }
 
     // RI Group
-    getRiSetup(params) {
-        return this.doPut("ri/getRiSetup", params);
-    }
-    getRiSetupVersion(params) {
-        return this.doPut("ri/getRiSetupVersion", params);
-    }
-    saveRiSetup(params) {
-        return this.doPut("ri/saveRiSetup", params);
-    }
 
     queryRIList(params) {
         return this.doPut("ri/queryRIList", params);
@@ -5803,10 +5788,6 @@ class DataService {
 
     updateDmVoidDocument(params) {
         return this.doPut("dm/updateDmVoidDocument", params);
-    }
-
-    getDmTypeDocumentList(params) {
-        return this.doPut("dm/getDmTypeDocumentList", params);
     }
 
     getCommonCalibration(params) {
@@ -7374,6 +7355,22 @@ class DataService {
 
     getTcmBondingMaterialInfo(params) {
         return this.doPut("label/getTcmBondingMaterialInfo", params);
+    }
+
+    getProductGroupList(params) {
+        return this.doPut("ch/getProductGroupList", params);
+    }
+
+    saveUpdateProductGroup(params) {
+        return this.doPut("ch/saveUpdateProductGroup", params);
+    }
+
+    getProductSubgroupList(params) {
+        return this.doPut("ch/getProductSubgroupList", params);
+    }
+
+    saveUpdateProductSubgroup(params) {
+        return this.doPut("ch/saveUpdateProductSubgroup", params);
     }
 
     static factory($q, $http, restService) {
