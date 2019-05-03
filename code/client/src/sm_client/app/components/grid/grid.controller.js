@@ -1,4 +1,4 @@
-// LINT_TAG 4130001512193CBB9C7D40A65A59D97DC7FA7E34CF9B10F662095F55095E2578
+// LINT_TAG 146EB73BCA6ECE46BC4D5A01848FD12CA37F10AEE60460316275477CB5D4C98D
 'use strict';
 import $log from 'hlog';
 import PivotGridController from '../pivotGrid/pivotGrid.controller';
@@ -49,16 +49,16 @@ export function updatePivotGridConfig ( listGridData ) {
 
 export function getQueryConfig ( thisGrid, pageScope, lang ) {
     thisGrid.toolbarOptions.items.unshift({
-            "location": "after",
-            "widget":   "dxButton",
-            "options":  {
-                "hint":    lang.QUERY_GRID_CONFIG,
-                "icon":    "preferences",
-                "onClick": function ( e ) {
-                    pageScope.$state.go( 'app.suppliermaster.supplierquery' );
-                }
+        "location": "after",
+        "widget":   "dxButton",
+        "options":  {
+            "hint":    lang.QUERY_GRID_CONFIG,
+            "icon":    "preferences",
+            "onClick": function ( e ) {
+                pageScope.$state.go( 'app.suppliermaster.supplierquery' );
             }
-        });
+        }
+    });
 }
 
 export function gridOption ( containerName, gridProperty, gridPropertyValue ) {
@@ -150,7 +150,7 @@ export function gridScrollToRow ( containerName, rowIndex ) {
         let dataGrid = getGridInstance(containerName);
         let scrollable = dataGrid.getScrollable();
         let selectedRowElements = dataGrid.getCellElement(rowIndex, 0);
-        if(selectedRowElements) {
+        if (selectedRowElements) {
             setTimeout(() => {
                 scrollable.scrollToElement(selectedRowElements.parent());
             }, 0);
@@ -202,8 +202,8 @@ export function gridDoubleClick ( e ) {
         /* Set a timer to clear the click info if no second click occurs within the interval...
             should be just longer than your double click interval test */
         setTimeout( function () {
- component.clickTime = 0; component.clickCount = 0;
-}, 350 );
+            component.clickTime = 0; component.clickCount = 0;
+        }, 350 );
     } else if ( component.clickCount == 2 ) {
         // Check your click interval.
         if ( ( ( new Date() ) - component.clickTime ) < 300 ) {
@@ -231,8 +231,9 @@ function initDragging ( gridInstance ) {
                 $clonedRow = ui.helper;
             var $originalRowCells = $originalRow.children(),
                 $clonedRowCells = $clonedRow.children();
-            for ( var i = 0; i < $originalRowCells.length; i++ )
-                {$($clonedRowCells.get(i)).width($($originalRowCells.get(i)).width());}
+            for ( var i = 0; i < $originalRowCells.length; i++ ) {
+                $($clonedRowCells.get(i)).width($($originalRowCells.get(i)).width());
+            }
             $clonedRow
                 .width( $originalRow.width() )
                 .addClass( 'drag-helper' );
@@ -279,7 +280,6 @@ function initDragging ( gridInstance ) {
     } );
 }
 
-
 class GridController {
     constructor ( $stateParams, $state, $q, $scope ) {
         this.name = 'grid';
@@ -315,6 +315,9 @@ class GridController {
             "groupPanel": {
                 "visible": true
             },
+            "filterRow": {
+                "visible": true
+            },
             "headerFilter": {
                 "visible":     true,
                 "allowSearch": true
@@ -330,11 +333,11 @@ class GridController {
                 "enabled": false
             },
             "scrolling": {
-                "mode": "virtual",
-                "showScrollbar": "always",
-                "useNative": false,
+                "mode":            "virtual",
+                "showScrollbar":   "always",
+                "useNative":       false,
                 "scrollByContent": true,
-                "scrollByThumb": true
+                "scrollByThumb":   true
             },
             "height":          500,
             "wordWrapEnabled": true,
@@ -541,22 +544,22 @@ export function getToolBarConfig ( thisGrid, pageScope, gridContainer, genericCo
     ];
     if ( qyeryButton ) {
         toolbar.push({
-                "location": "after",
-                "widget":   "dxButton",
-                "options":  {
-                    "hint":    lang.QUERY_SUPPLIER_MASTER,
-                    "icon":    "search",
-                    "onClick": function ( e ) {
-                        pageScope.$state.go( 'app.suppliermaster.supplierquery' );
-                    }
+            "location": "after",
+            "widget":   "dxButton",
+            "options":  {
+                "hint":    lang.QUERY_SUPPLIER_MASTER,
+                "icon":    "search",
+                "onClick": function ( e ) {
+                    pageScope.$state.go( 'app.suppliermaster.supplierquery' );
                 }
-            });
+            }
+        });
         for ( var i = 0; i < toolbar.length; i++ ) {
             thisGrid.toolbarOptions.items.unshift( toolbar[i] );
         }
     } else {
-        for ( var i = 0; i < toolbar.length; i++ ) {
-            thisGrid.toolbarOptions.items.unshift( toolbar[i] );
+        for ( var z = 0; z < toolbar.length; z++ ) {
+            thisGrid.toolbarOptions.items.unshift( toolbar[z] );
         }
     }
 }
