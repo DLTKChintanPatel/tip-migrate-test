@@ -431,6 +431,16 @@ class sfeListService {
                 alignment: 'center',
                 dataField: 'routeReleased',
                 caption: lang.ROUTE_RELEASED
+            },
+            {
+                alignment: 'center',
+                dataField: 'planNumber',
+                caption: lang.PLAN_NUMBER
+            },
+            {
+                alignment: 'center',
+                dataField: 'planRevision',
+                caption: lang.PLAN_REVESION
             }
         ];
         return columns;
