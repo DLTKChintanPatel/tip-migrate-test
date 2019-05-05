@@ -1,4 +1,4 @@
-// LINT_TAG F846C0EB780BFA8C54A9F2321DDB7C301AB0E3AA435ADB9751E431D2117B7154
+// LINT_TAG 6BF71D5F5A52C6CE94508CD5774995D29ABCE999EF1DA9F164D36A2BAB197D02
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -474,9 +474,13 @@ public class ShopFloorDAO extends BaseDAO {
         criteria.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
         List<SnSpecInstructions> snSpecInstructionsList = session.createQuery(criteria).getResultList();
         
+        builder = session.getCriteriaBuilder();
         CriteriaQuery<SnSpecInstructionsExt> criteriaExt = builder.createQuery(SnSpecInstructionsExt.class);
         Root<SnSpecInstructionsExt> rootExt = criteriaExt.from(SnSpecInstructionsExt.class);
-        List<Predicate> predicatesExt= buildPredicatesForSpecInstQuery(builder, rootExt, request, businessUnits);
+        List<Predicate> predicatesExt= new ArrayList<>();
+        if (businessUnits != null && !businessUnits.isEmpty()) {
+            predicatesExt.add(builder.in(root.get("businessUnit")).value(businessUnits));
+        }
         criteriaExt.select(rootExt).where(builder.and(predicatesExt.toArray(new Predicate[predicatesExt.size()])));
         List<SnSpecInstructionsExt> snSpecInstructionsExtList = session.createQuery(criteriaExt).getResultList();
         
