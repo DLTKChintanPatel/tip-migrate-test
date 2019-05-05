@@ -4135,7 +4135,7 @@ class AppController extends ComponentController {
                                     {
                                         "isVisible": this.userCanViewPage('MDfrmManufacturingPlan953'),
                                         "name": lang.MANUFACTURING_PLAN,
-                                        "url": "app.masterdata.mdmanufacturingplan",
+                                        "url": "app.masterdata.mdmanufacturingplan.mdmanufacturingplanlist",
                                         "accessType": this.getUserAccessTypeValue('MDfrmManufacturingPlan953')
                                     },
                                     {
