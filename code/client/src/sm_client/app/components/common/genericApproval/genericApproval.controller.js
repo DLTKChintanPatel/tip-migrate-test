@@ -1,42 +1,42 @@
-// LINT_TAG 28385DE83CE46679F11E9B2977FC02014D87532C587C92D69CE0F0DDC131D0A5
+// LINT_TAG 5572045CFB3B2F92344D08139D60C8441C515745FEFFCE1B84EB09A4C1278912
 'use strict';
 import $log from 'hlog';
-import GridController from '../../grid/grid.controller';
-import { getGridInstance } from '../../grid/grid.controller';
+import GridController from '../../../components/grid/grid.controller';
+import { getGridInstance } from '../../../components/grid/grid.controller';
 import { openPersonApprovalGroupModal } from '../../common/reassigneeFindForm/reassigneeFindForm.controller';
-import ComponentController from '../../components.controller';
+import ComponentController from '../../../components/components.controller';
 // import { openReassignModal } from '../../common/reassigneeFindForm/reassigneeFindForm.controller';
 
 class GaApprovalsController extends ComponentController {
-    constructor ( gaApprovalsService, dataService, $state, $stateParams, $q, $scope, $compile, $location) {
+    constructor (dataService, gaApprovalsService, $state, $stateParams, $q, $scope, $compile, $location) {
         super( 'gaApprovals', dataService, $state, $q, $scope);
-        this.scope = $scope;
+        this.vari = this.dataService.returnLanguage();
         this.dataService = dataService;
+        this.parentVm = $scope.$parent.vm;
         this.stateName = $state.current.name;
         this.location = $location;
         this.fromState = $stateParams.fromState;
-        this.gaApprovalsService = gaApprovalsService;
         this.$scope = $scope;
         this.$compile = $compile;
+        this.gaApprovalsService = gaApprovalsService;
         this.gaApprovalsGridContainer = 'gaApprovalsGridContainer';
-        this.domain.setProcessEnabled( false );
-        this.setIsStatusViewOnly( true );
+        this.userData = this.dataService.getUser().getUserData();
+        // this.parentVm.domain.setProcessEnabled(false);
+        // this.setIsStatusViewOnly(false);
 
-        this.parentScope = $scope.$parent.$parent.vm;//WHAT TO DO
-        this.internalUser = ( this.userData.restrictSupplier == null ? true : false );
-        this.defaultContacts = [];
-        if ( this.userData.restrictSupplier ) {
-            this.getDefaultContacts();
-        }
+        // this.defaultContacts = [];
         this.gaApprovalsgridCanEdit = false;
 
-        if ( this.vari ) {
-            this.gaApprovalsGridConfig = this.getApprovalsGridConfig( this.vari );
+        if ( this.parentVm.vari[0] ) {
+            this.gaApprovalsGridConfig = this.getApprovalsGridConfig( this.parentVm.vari[0] );
+            this.vari[0] = this.parentVm.vari[0];
         } else {
             let self = this;
+            this.parentVm.vari = this.dataService.returnLanguage();
+            this.vari = this.parentVm.vari;
             $scope.$on( 'LANGUAGE_READY', function () {
                 self.vari = self.dataService.returnLanguage();
-                self.gaApprovalsGridConfig = self.getApprovalsGridConfig( self.vari );
+                self.gaApprovalsGridConfig = self.getApprovalsGridConfig( self.vari[0] );
             } );
         }
 
@@ -97,7 +97,7 @@ class GaApprovalsController extends ComponentController {
             }
         };
 
-        //JPC 8/11/16 ID#33210 We need to listen to beforeunload and unload events for Proficy.
+        // //JPC 8/11/16 ID#33210 We need to listen to beforeunload and unload events for Proficy.
         this.unloadHandler = () => {
             $log.info("CAPTURED unload via unload event.");
             if (this.cleanup("unloadHandler")) { //JPC 5/27/16 ID#32765 Don't logout in some cases of this event. Let decendent decide.
@@ -115,83 +115,85 @@ class GaApprovalsController extends ComponentController {
 
     activate () {
         this.activateSuper();
-        this.gaData = this.domain.getGaData();
-        this.gaPwadmin = this.domain.getGaPwadmin();
-        this.gaRecord = this.gaData.gaResults;
-        this.gaData.descriptionText = "";
-        this.curruntRevision = "";
-        this.gaType = this.gaData.gaTypes ? this.gaData.gaTypes : this.domain.getGaType();
+        this.caData = this.parentVm.domain.getCaData();
 
-        if ( this.gaRecord ) {
+        //getMdPwadmin()
+        this.caPwadmin = this.parentVm.domain.getCaPwadmin();
+        this.caRecord = this.caData.caResults;
+        this.caData.descriptionText = "";
+        this.curruntRevision = "";
+        // this.caType = this.caData.caTypes ? this.caData.caTypes : this.parentVm.domain.getCaType();
+        if ( this.caRecord ) {
+            // alert('LOAD_GA_APPROVALS_GRID');
             this.loadGAApprovalsGrid();
-            this.commentsAttachSettings.attachmentGrp = this.gaRecord.attachGrpAppr;
+            //this.commentsAttachSettings.attachmentGrp = this.caRecord.attachGrpAppr;
         }
         this.addApprovalGrp = false;
-        if ( this.gaRecord && this.gaRecord.casn > 0 ) {
-            this.applyMenuItemAccess();
+        if ( this.caRecord && this.caRecord.casn > 0 ) {
+            // this.applyMenuItemAccess();
             this.loadCommentMemoText();
-            this.lockCa( this.gaRecord.casn );
+            // this.lockCa( this.caRecord.casn );
         }
     }
 
-    lockCa ( casn ) {
-        let params = {
-            "businessUnit": this.userData.businessUnit,
-            "loginId":      this.userData.loginId,
-            "lockSN":       casn,
-        };
+    // lockCa ( casn ) {
+    //     let params = {
+    //         "businessUnit": this.userData.businessUnit,
+    //         "loginId":      this.userData.loginId,
+    //         "lockSN":       casn,
+    //     };
 
-        this.dataService.lockGa( params ).then ( () => {
-            this.domain.setSelectedViewOnlyStatus( false );
-            this.setReassignButton();
-        } );
-    }
+    //     this.dataService.lockCa( params ).then ( () => {
+    //         this.parentVm.domain.setSelectedViewOnlyStatus( false );
+    //         this.setReassignButton();
+    //     } );
+    // }
 
-    setReassignButton () {
-        this.domain.setReassignEnabled( 
-            this.domain.userHasEditAccess && 
-            this.Scope.name.indexOf( 'calist' ) == -1 && 
-            this.domain.getGaRecord() && 
-            (!this.domain.getGaRecord().isGaViewOnly || this.domain.getGaRecord().isGaViewOnly == false ) && 
-            this.domain.getGaRecord().caStatus != 'CLS' );
-    }
+    // setReassignButton () {
+    //     this.parentVm.domain.setReassignEnabled(
+    //         this.parentVm.domain.userHasEditAccess &&
+    //         this.Scope.name.indexOf( 'calist' ) == -1 &&
+    //         this.parentVm.domain.getCaRecord() &&
+    //         (!this.parentVm.domain.getCaRecord().isCaViewOnly || this.parentVm.domain.getCaRecord().isCaViewOnly == false ) &&
+    //         this.parentVm.domain.getCaRecord().caStatus != 'CLS' );
+    // }
 
-    applyMenuItemAccess () {
-        this.domain.userHasEditAccess = false;
-        if ( this.getUserCanViewPage( this, this.userData.menuAccessMap.PStsApprovals336, this.userData.menuAccessMap.CAtsApprovals336 ) ) {
-            if ( this.getUserHasEditAccess( this, this.userData.menuAccessMap.PStsApprovals336, this.userData.menuAccessMap.CAtsApprovals336 ) ) {
-                this.setIsStatusViewOnly( false );
-                this.domain.userHasEditAccess = true;
-            } else {
-                this.setIsStatusViewOnly( true );
-            }
-        } else {
-            this.setIsStatusViewOnly( true );
-            this.warningMessage = this.vari[0].NOT_AUTHORIZED_GA_WA;
-            this.$state.go( 'error', { "data": this.warningMessage } );
-        }
-    }
+    // applyMenuItemAccess () {
+    //     this.parentVm.domain.userHasEditAccess = false;
+    //     if ( this.getUserCanViewPage( this, this.userData.menuAccessMap.PStsApprovals336, this.userData.menuAccessMap.CAtsApprovals336 ) ) {
+    //         if ( this.getUserHasEditAccess( this, this.userData.menuAccessMap.PStsApprovals336, this.userData.menuAccessMap.CAtsApprovals336 ) ) {
+    //             this.setIsStatusViewOnly( false );
+    //             this.parentVm.domain.userHasEditAccess = true;
+    //         } else {
+    //             this.setIsStatusViewOnly( true );
+    //         }
+    //     } else {
+    //         this.setIsStatusViewOnly( true );
+    //         this.warningMessage = this.vari[0].NOT_AUTHORIZED_GA_WA;
+    //         this.$state.go( 'error', { "data": this.warningMessage } );
+    //     }
+    // }
 
-    getUserCanViewPage ( thisScope, portalTab, normalTab ) {
-        if ( thisScope.userData.restrictSupplier ) {
-            return ( !thisScope.objectIsEmpty( portalTab ) && portalTab.accessType != 'N' );
-        } else {
-            return ( !thisScope.objectIsEmpty( normalTab ) && normalTab.accessType != 'N' );
-        }
-    }
+    // getUserCanViewPage ( thisScope, portalTab, normalTab ) {
+    //     if ( thisScope.userData.restrictSupplier ) {
+    //         return ( !thisScope.objectIsEmpty( portalTab ) && portalTab.accessType != 'N' );
+    //     } else {
+    //         return ( !thisScope.objectIsEmpty( normalTab ) && normalTab.accessType != 'N' );
+    //     }
+    // }
 
-    getUserHasEditAccess ( thisScope, portalTab, normalTab ) {
-        if ( thisScope.userData.restrictSupplier ) {
-            return ( !thisScope.objectIsEmpty( portalTab ) && portalTab.accessType == 'E' );
-        } else {
-            return ( !thisScope.objectIsEmpty( normalTab ) && normalTab.accessType == 'E' );
-        }
-    }
+    // getUserHasEditAccess ( thisScope, portalTab, normalTab ) {
+    //     if ( thisScope.userData.restrictSupplier ) {
+    //         return ( !thisScope.objectIsEmpty( portalTab ) && portalTab.accessType == 'E' );
+    //     } else {
+    //         return ( !thisScope.objectIsEmpty( normalTab ) && normalTab.accessType == 'E' );
+    //     }
+    // }
 
     loadGAApprovalsGrid () {
         let param = {
-            "casn":         this.gaData.gaResults.casn,
-            "businessUnit": this.userData.businessUnit,
+            "casn":         1, //this.caData.caResults.casn,
+            "businessUnit": "DEM"//this.userData.businessUnit,
         };
         this.gaApprovalsGridData = this.gaApprovalsService.getGAApprovalsData( param )
             .then( data => {
@@ -200,19 +202,8 @@ class GaApprovalsController extends ComponentController {
                     this.$state.go( 'error', { "data": data.message } );
                 } else {
                     this.gaApprovalsGridData = data.approvalsResponseDTO;
-                    this.getCurruntRevision( this.gaApprovalsGridData );
                 }
             } );
-    }
-
-    getCurruntRevision ( data ) {
-        let revisions = [];
-        for ( let i = 0; i < data.length; i++ ) {
-            revisions.push( data[i].revision );
-        }
-        revisions.sort();
-        let result = revisions[revisions.length - 1];
-        this.curruntRevision = result;
     }
 
     activateSuper() {
@@ -247,13 +238,13 @@ class GaApprovalsController extends ComponentController {
         }
     }
 
-    setIsStatusViewOnly ( disabled ) {
-        this.isStatusViewOnly = disabled;
-    }
+    // setIsStatusViewOnly ( disabled ) {
+    //     this.isStatusViewOnly = disabled;
+    // }
 
     getApprovalsGridConfig ( vari ) {
         let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
-        gridConfig.columns = this.gaApprovalsService.getApprovalsGridColumns( vari[0], this.$scope, this.$compile );
+        gridConfig.columns = this.getApprovalsGridColumns( vari, this.$scope, this.$compile );
         gridConfig.columnAutoWidth = true;
         gridConfig.editing = {
             "mode": 'row'
@@ -281,14 +272,15 @@ class GaApprovalsController extends ComponentController {
                 if ( keys.length == 0 ) {
                     e.component.selectRowsByIndexes( 0 );
                     this.gaRowData = e.component.getSelectedRowsData( 0 )[0];
-            	    this.selectedRowData = this.gaRowData;
+                    this.selectedRowData = this.gaRowData;
                 }
             }
-            if ( ( this.gaPwadmin.alwApprGroupAdd == "T" ) && ( !this.gaData.recordAlreadyLocked ) ) {
-                this.initDragging( e.element, this );
-            }
+            //// UNCOMMENT THIS
+            // if ( ( this.gaPwadmin.alwApprGroupAdd == "T" ) && ( !this.caData.recordAlreadyLocked ) ) {
+            //     this.initDragging( e.element, this );
+            // }
             if ( this.gaApprovalsGridData ) {
-                if ( this.gaApprovalsGridData.length > 0 && this.gaRecord.caStatus == "WA" ) {
+                if ( this.gaApprovalsGridData.length > 0 /*&& this.caRecord.caStatus == "WA"*/ ) {
                     this.process();
                 }
             }
@@ -302,158 +294,44 @@ class GaApprovalsController extends ComponentController {
             e.rowElement.addClass( 'myRow' ).data( 'keyValue', e.key );
         };
         gridConfig.hoverStateEnabled = true;
-        //gridConfig['stateStoring'] = initGridStateStoring(this, this.caListGridContainer, this.caListConfigGenericName);
-        // gridConfig['onToolbarPreparing'] = (e) => getToolBarConfig(e, this, this.caListGridContainer, this.caListConfigGenericName, this.gridConfigList, this.vari[0], this.qyeryButton);
         return gridConfig;
     }
 
-    loadGAApprovalsGrid () {
-        let param = {
-            "casn":         this.gaData.gaResults.casn,
-            "businessUnit": this.userData.businessUnit,
-        };
-        this.gaApprovalsGridData = this.gaApprovalsService.getCAApprovalsData( param )
-            .then( data => {
-                $log.info( 'Received: ', data );
-                if ( data.message ) {
-                    this.$state.go( 'error', { "data": data.message } );
-                } else {
-                    this.gaApprovalsGridData = data.approvalsResponseDTO;
-                    this.getCurruntRevision( this.gaApprovalsGridData );
-                }
-            } );
-    }
+    getApprovalsGridColumns(lang, $scope, $compile) {
+        let columns = [
+            {
+                "alignment": 'center',
+                "dataField": 'revision',
+                "caption":   lang.REVISION
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'presp',
+                "caption":   lang.RESPONSIBLE_APPRO
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'datetimeAppr',
+                "caption":   lang.TRANSACT_COMPLETE
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'approvedBy',
+                "caption":   lang.TRANSACTED_BY
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'approvalStatus',
+                "caption":   lang.APPROVAL_STATUS
+            }
 
-    getCurruntRevision ( data ) {
-        let revisions = [];
-        for ( let i = 0; i < data.length; i++ ) {
-            revisions.push( data[i].revision );
-        }
-        revisions.sort();
-        let result = revisions[revisions.length - 1];
-        this.curruntRevision = result;
-    }
-
-    getDefaultContacts () {
-        if ( this.gaRecord ) {
-            let params = {
-                "supplier":     this.gaRecord.gaSupplier,
-                "siteCode":     this.gaRecord.siteCode,
-                "businessUnit": this.gaRecord.businessUnit
-            };
-            this.dataService.getSupplierDefaultContacts( params ).then( data =>{
-                if ( data.data.message ) {
-                    this.warningMessage = this.vari[0].VIEW_PERSON_APPR_GRP;
-                    angular.element( '#warningMessCaAppr' ).modal( 'show' );
-                } else {
-                    if ( data.data.contactList.length > 0 ) {
-                        this.defaultContacts[0] = data.data.contactList[0];
-                        if ( data.data.contactList[1] ) {
-                            this.defaultContacts[1] = data.data.contactList[1];
-                        }
-                    }
-                }
-            } );
-        }
+        ];
+        return columns;
     }
 
     addRequirement () {
         this.addApprovalGrp = true;
-        openPersonApprovalGroupModal( this, "GA_APPROVALS" );
-    }
-
-    createCAApprovalGroup ( newWhoResp ) {
-        this.incrementOrd();
-        let params = {
-
-            "casn":                       this.gaRecord.casn,
-            "gaType":                     this.gaType.type,
-            "enableApprovalByLocateCode": this.gaType.enableApprovalRelation == 'T' ? true : false,
-            "locateCode":                 this.gaRecord.caLocation,
-            "businessUnit":               this.userData.businessUnit,
-            "loginId":                    this.userData.loginId,
-            "groupId":                    newWhoResp,
-            "asmntOrder":                 this.nextOrder,
-            "isInternalUser":             this.isInternalUser,
-            "isInsert":                   true
-
-        };
-        this.createApproval( params ).then( data => {
-            let message = data.message;
-            if ( message ) {
-                if ( message.indexOf( "exception" ) >= 0 ) {
-                    this.warningMessage = message;
-                } else {
-                    this.warningMessage = this.vari[0][message];
-                }
-                angular.element( '#warningMessCaAppr' ).modal( 'show' );
-            } else {
-                angular.element( '#findAssigneeModel' ).modal( 'hide' );
-                this.gaData.gaResults = data.gaRecord;
-                this.setHeaderInfo( this.gaData.gaResults, this.parentScope );
-                this.$state.go( 'app.gaapprovals', {}, { "reload": 'app.gaapprovals' } );
-            }
-        } );
-    }
-
-    setCurrentRecord ( record, scope ) {
-        // this.setHeaderInfo( record, scope );
-        this.domain.setSelectedListRow( record );
-        this.domain.setCaRecord( {} );
-        this.domain.setCaType( {} );
-        
-        // WHAT TO DO
-        this.correctiveactionservice.getGaData( record ) 
-            .then( data => {
-                if ( !data.message || data.messageType === 'INFO' ) {
-                    this.updateDomainData( data, scope );
-                    this.lockCa( data.gaResults.casn );
-                    this.scope.$broadcast( 'GA_RECORD_CHANGED' );
-                }
-            } );
-    }
-
-    updateDomainData ( gaData, scope ) {
-        this.formatDatesUX( gaData.gaResults );
-        // this.domain.setDomainData( data, scope );
-        this.domain.setCaData( gaData );
-        this.setHeaderInfo( gaData.gaResults, scope );
-    }
-
-    formatDatesUX ( gaRecord ) {
-        if ( gaRecord ) {
-            gaRecord.gaActionBy = gaRecord.gaActionBy ? this.frmtDateToDate( gaRecord.gaActionBy ) : null;
-            gaRecord.gaDateCreat = gaRecord.gaDateCreat ? this.frmtDateToDate( gaRecord.gaDateCreat ) : null;
-            gaRecord.gaDateEff = gaRecord.gaDateEff ? this.frmtDateToDate( gaRecord.gaDateEff ) : null;
-            gaRecord.gaDateReq = gaRecord.gaDateReq ? this.frmtDateToDate( gaRecord.gaDateReq ) : null;
-            gaRecord.gaDAnswer = gaRecord.gaDAnswer ? this.frmtDateToDate( gaRecord.gaDAnswer ) : null;
-            gaRecord.gaEffectivity = gaRecord.gaEffectivity ? this.frmtDateToDate( gaRecord.gaEffectivity ) : null;
-            gaRecord.gaExtension = gaRecord.gaExtension ? this.frmtDateToDate( gaRecord.gaExtension ) : null;
-            gaRecord.gaFlwActionDue = gaRecord.gaFlwActionDue ? this.frmtDateToDate( gaRecord.gaFlwActionDue ) : null;
-            gaRecord.gaFlwDate = gaRecord.gaFlwDate ? this.frmtDateToDate ( gaRecord.gaFlwDate ) : null;
-            gaRecord.customerDueDate = gaRecord.customerDueDate ? this.frmtDateToDate( gaRecord.customerDueDate ) : null;
-            gaRecord.dateEffectVerified = gaRecord.dateEffectVerified ? this.frmtDateToDate( gaRecord.dateEffectVerified ) : null;
-            gaRecord.dateIdentified = gaRecord.dateIdentified ? this.frmtDateToDate( gaRecord.dateIdentified ) : null;
-            gaRecord.dateModified = gaRecord.dateModified ? this.frmtDateToDate( gaRecord.dateModified ) : null;
-            gaRecord.datePcaVerified = gaRecord.datePcaVerified ? this.frmtDateToDate( gaRecord.datePcaVerified ) : null;
-            gaRecord.dateResponseReceived = gaRecord.dateResponseReceived ? this.frmtDateToDate( gaRecord.dateResponseReceived ) : null;
-            gaRecord.dateSubmitToCust = gaRecord.dateSubmitToCust ? this.frmtDateToDate( gaRecord.dateSubmitToCust ) : null;
-            gaRecord.flwDateModified = gaRecord.flwDateModified ? this.frmtDateToDate( gaRecord.flwDateModified ) : null;
-        }
-    }
-
-    incrementOrd () {
-        let orders = [];
-        for ( var i = 0; i < this.gaApprovalsGridData.length; i++ ) {
-            orders.push( this.gaApprovalsGridData[i].asmntOrder );
-        }
-        orders.sort();
-        let lastOrder = orders.slice( -1 ).pop();
-        this.nextOrder = lastOrder + 1;
-    }
-
-    createApproval ( params ) {
-        return this.dataService.createOrUpdateCaApproval( params ).then( result => result.data );
+        openPersonApprovalGroupModal( this, "CA_APPROVALS" );
     }
 
     initDragging ( $gridElement, self ) {
@@ -516,16 +394,16 @@ class GaApprovalsController extends ComponentController {
     yesMarkNotAppli () {
         let params = {
 
-            "casn":             this.gaRecord.casn,
-            "gaType":           this.gaType.type,
-            "businessUnit":     this.userData.businessUnit,
-            "groupId":          this.selectedRowData.presp,
-            "caWhoResp":        this.userData.loginId,
-            "approvalStatus":   "N/A",
-            "caApprPk":         this.selectedRowData.caApprPk,
-            "asmntOrder":       this.selectedRowData.asmntOrder,
-            "revision":         this.selectedRowData.revision,
-            "isInsert":         false
+            "casn":           this.caRecord.casn,
+            "caType":         this.caType.type,
+            "businessUnit":   this.userData.businessUnit,
+            "groupId":        this.selectedRowData.presp,
+            "caWhoResp":      this.userData.loginId,
+            "approvalStatus": "N/A",
+            "caApprPk":       this.selectedRowData.caApprPk,
+            "asmntOrder":     this.selectedRowData.asmntOrder,
+            "revision":       this.selectedRowData.revision,
+            "isInsert":       false
         };
         this.markNotApplicable = this.gaApprovalsService.markNotApplicable( params )
             .then( data => {
@@ -534,29 +412,29 @@ class GaApprovalsController extends ComponentController {
                     this.warningMessage = data.message;
                     angular.element( '#warningMessCaAppr' ).modal( 'show' );
                 } else {
-                    this.gaData.gaResults = data.gaRecord;
-                    this.setHeaderInfo( this.gaData.gaResults, this.parentScope );
-                    this.$state.go( 'app.gaapprovals', {}, { "reload": 'app.gaapprovals' } );
+                    this.caData.caResults = data.caRecord;
+                    this.setHeaderInfo( this.caData.caResults, this.parentScope );
+                    // this.$state.go( 'app.gaapprovals', {}, { "reload": 'app.gaapprovals' } );
                 }
             } );
     }
 
-    setHeaderInfo ( rowData, thisScope ) {
-        if ( rowData ) {
-            thisScope.revision = rowData.revision;
-            thisScope.caStatus = rowData.caStatus;
-            thisScope.whoModified = rowData.whoModified;
-            thisScope.dateModified = rowData.dateModified;
-            thisScope.caWhoResp = rowData.caWhoResp;
-            thisScope.caSupplier = rowData.caSupplier;
-            thisScope.siteCode = rowData.siteCode;
-            thisScope.businessUnit = rowData.businessUnit;
-            thisScope.modLinkFrom = rowData.modLinkFrom ? rowData.modLinkFrom + ' ' + this.getPaddedSn( rowData.modLinkSn ) : "";
-            thisScope.canumber = rowData.canumber;
-            thisScope.casn = rowData.casn;
-            thisScope.caSubscriptionCasn = rowData.casn;
-        }
-    }
+    // setHeaderInfo ( rowData, thisScope ) {
+    //     if ( rowData ) {
+    //         thisScope.revision = rowData.revision;
+    //         thisScope.gaStatus = rowData.gaStatus;
+    //         thisScope.whoModified = rowData.whoModified;
+    //         thisScope.dateModified = rowData.dateModified;
+    //         thisScope.gaWhoResp = rowData.gaWhoResp;
+    //         thisScope.caSupplier = rowData.caSupplier;
+    //         thisScope.siteCode = rowData.siteCode;
+    //         thisScope.businessUnit = rowData.businessUnit;
+    //         thisScope.modLinkFrom = rowData.modLinkFrom ? rowData.modLinkFrom + ' ' + this.getPaddedSn( rowData.modLinkSn ) : "";
+    //         thisScope.canumber = rowData.canumber;
+    //         thisScope.casn = rowData.casn;
+    //         thisScope.caSubscriptionCasn = rowData.casn;
+    //     }
+    // }
 
     getPaddedSn ( casn ) {
         if ( casn != null ) {
@@ -589,6 +467,38 @@ class GaApprovalsController extends ComponentController {
                         if ( data.isValid == true ) {
                             this.markAsApprovalMsg = "Do you want to mark as 'Approved' the line assigned to " + this.selectedRowData.presp + " ?";
                             angular.element( '#markAsApproval' ).modal( 'show' );
+                        } else {
+                            angular.element( '#changeApprovalModel' ).modal( 'show' );
+                        }
+                    }
+                } );
+        }
+    }
+
+    //TO DO: EDIT THE FUNCTION TO WORK PROPERLY
+    markAsReject () {
+        if ( this.selectedRowData.datetimeAppr || this.selectedRowData.approvedby ) {
+            this.warningMessage = "This approval has already been marked.";
+            angular.element( '#warningMessCaAppr' ).modal( 'show' );
+        } else {
+            console.log(this.userData.loginid);
+            console.log(this.userData.loginId);
+            let params = {
+                "loginid":            this.userData.loginId,
+                "businessUnit":       this.userData.businessUnit,
+                "responsibleForAppr": this.selectedRowData.presp,
+                "moduleName":         "CA"
+            };
+            this.validateApprovedGrp = this.gaApprovalsService.validateApprovedGrp( params )
+                .then( data => {
+                    $log.info( 'Received: ', data );
+                    if ( data.message ) {
+                        this.warningMessage = data.message;
+                        angular.element( '#warningMessCaAppr' ).modal( 'show' );
+                    } else {
+                        if ( data.isValid == true ) {
+                            this.markAsRejectedMsg = "Do you want to mark as 'Reject' the line assigned to " + this.selectedRowData.presp + " ?";
+                            angular.element( '#markAsReject' ).modal( 'show' );
                         } else {
                             angular.element( '#changeApprovalModel' ).modal( 'show' );
                         }
@@ -642,16 +552,16 @@ class GaApprovalsController extends ComponentController {
         var dataGrid = getGridInstance( this.gaApprovalsGridContainer );
         let selectedRowData = dataGrid.getSelectedRowsData()[0];
         let params = {
-            "casn":             this.gaRecord.casn,
-            "gaType":           this.gaType.type,
-            "businessUnit":     this.userData.businessUnit,
-            "groupId":          selectedRowData.presp,
-            "caWhoResp":        this.ApprUserName ? this.ApprUserName : this.userData.loginId,
-            "approvalStatus":   "ACC",
-            "caApprPk":         selectedRowData.caApprPk,
-            "asmntOrder":       selectedRowData.asmntOrder,
-            "revision":         selectedRowData.revision,
-            "isInsert":         false
+            "casn":           this.caRecord.casn,
+            "caType":         this.caType.type,
+            "businessUnit":   this.userData.businessUnit,
+            "groupId":        selectedRowData.presp,
+            "caWhoResp":      this.ApprUserName ? this.ApprUserName : this.userData.loginId,
+            "approvalStatus": "ACC",
+            "caApprPk":       selectedRowData.caApprPk,
+            "asmntOrder":     selectedRowData.asmntOrder,
+            "revision":       selectedRowData.revision,
+            "isInsert":       false
         };
         this.markNotApplicable = this.gaApprovalsService.markNotApplicable( params )
             .then( data => {
@@ -660,9 +570,39 @@ class GaApprovalsController extends ComponentController {
                     this.warningMessage = data.message;
                     angular.element( '#warningMessCaAppr' ).modal( 'show' );
                 } else {
-                    this.gaData.gaResults = data.gaRecord;
+                    this.caData.caResults = data.caRecord;
                     this.apprModelClear();
-                    this.setHeaderInfo( this.gaData.gaResults, this.parentScope );
+                    this.setHeaderInfo( this.caData.caResults, this.parentScope );
+                    this.$state.go( 'app.gaapprovals', {}, { "reload": 'app.gaapprovals' } );
+                }
+            } );
+    }
+
+    yesMarkAsRejected () {
+        var dataGrid = getGridInstance( this.gaApprovalsGridContainer );
+        let selectedRowData = dataGrid.getSelectedRowsData()[0];
+        let params = {
+            "casn":           this.caRecord.casn,
+            "caType":         this.caType.type,
+            "businessUnit":   this.userData.businessUnit,
+            "groupId":        selectedRowData.presp,
+            "caWhoResp":      this.ApprUserName ? this.ApprUserName : this.userData.loginId,
+            "approvalStatus": "ACC",
+            "caApprPk":       selectedRowData.caApprPk,
+            "asmntOrder":     selectedRowData.asmntOrder,
+            "revision":       selectedRowData.revision,
+            "isInsert":       false
+        };
+        this.markNotApplicable = this.gaApprovalsService.markNotApplicable( params )
+            .then( data => {
+                $log.info( 'Received: ', data );
+                if ( data.message ) {
+                    this.warningMessage = data.message;
+                    angular.element( '#warningMessCaAppr' ).modal( 'show' );
+                } else {
+                    this.caData.caResults = data.caRecord;
+                    this.apprModelClear();
+                    this.setHeaderInfo( this.caData.caResults, this.parentScope );
                     this.$state.go( 'app.gaapprovals', {}, { "reload": 'app.gaapprovals' } );
                 }
             } );
@@ -672,60 +612,58 @@ class GaApprovalsController extends ComponentController {
         let descriptionMemoReqDto = {
             "moduleType":   "CA",
             "rStatus":      "A",
-            "mtsn":         this.gaRecord.approvalMtsn ? this.gaRecord.approvalMtsn : 0,
+            "mtsn":         this.caRecord.approvalMtsn ? this.caRecord.approvalMtsn : 0,
             "businessUnit": this.userData.businessUnit
         };
         this.gaApprovalsService.getMemoText( descriptionMemoReqDto )
             .then( data => {
-                this.gaData.descriptionText = data.text;
+                this.caData.descriptionText = data.text;
             } );
     }
 
     addMemoText () {
-        this.updatecommentsAttachSettings.attachmentGrp = this.gaRecord.attachGrpAppr;
+        // this.updatecommentsAttachSettings.attachmentGrp = this.caRecord.attachGrpAppr;
         angular.element( '#approvalCommentsModel' ).modal( 'show' );
     }
 
     saveComments () {
-        let coRecordParams = angular.copy( this.gaRecord );
+        let coRecordParams = angular.copy( this.caRecord );
         this.formatDatesDB ( coRecordParams );
-        // coRecordParams.caDateReq = coRecordParams.caDateReq ? this.dateToFrmtDate( coRecordParams.caDateReq ) : null;
-        // coRecordParams.dateResponseReceived = coRecordParams.dateResponseReceived ? this.dateToFrmtDate( coRecordParams.dateResponseReceived ) : null;
-        // coRecordParams.caExtension = coRecordParams.caExtension ? this.dateToFrmtDate( coRecordParams.caExtension ) : null;
+
         let descriptionMemoReqDto = {
-            "casn":                this.gaRecord.casn,
-            "approvalDescription": this.gaData.descriptionText,
-            "approvalMtsn":        this.gaRecord.approvalMtsn,
+            "casn":                1, //this.caRecord.casn,
+            "approvalDescription": this.caData.descriptionText,
+            "approvalMtsn":        this.caRecord.approvalMtsn,
             "businessUnit":        this.userData.businessUnit,
-            "gaRecord":            coRecordParams
+            "caRecord":            coRecordParams
         };
         this.gaApprovalsService.updateApprovalComment( descriptionMemoReqDto )
             .then( data => {
-                this.domain.setCaRecord( data.gaRecord );
+                this.domain.setCaRecord( data.caRecord );
                 angular.element( '#approvalCommentsModel' ).modal( 'hide' );
             } );
     }
 
-    formatDatesDB ( gaRecord ) {
-        if ( gaRecord ) {
-            gaRecord.caActionBy = gaRecord.caActionBy ? this.dateToFrmtDate( gaRecord.caActionBy ) : null;
-            gaRecord.caDateCreat = gaRecord.caDateCreat ? this.dateToFrmtDate( gaRecord.caDateCreat ) : null;
-            gaRecord.caDateEff = gaRecord.caDateEff ? this.dateToFrmtDate( gaRecord.caDateEff ) : null;
-            gaRecord.caDateReq = gaRecord.caDateReq ? this.dateToFrmtDate( gaRecord.caDateReq ) : null;
-            gaRecord.caDAnswer = gaRecord.caDAnswer ? this.dateToFrmtDate( gaRecord.caDAnswer ) : null;
-            gaRecord.caEffectivity = gaRecord.caEffectivity ? this.dateToFrmtDate( gaRecord.caEffectivity ) : null;
-            gaRecord.caExtension = gaRecord.caExtension ? this.dateToFrmtDate( gaRecord.caExtension ) : null;
-            gaRecord.caFlwActionDue = gaRecord.caFlwActionDue ? this.dateToFrmtDate( gaRecord.caFlwActionDue ) : null;
-            gaRecord.caFlwDate = gaRecord.caFlwDate ? this.dateToFrmtDate ( gaRecord.caFlwDate ) : null;
-            gaRecord.customerDueDate = gaRecord.customerDueDate ? this.dateToFrmtDate( gaRecord.customerDueDate ) : null;
-            gaRecord.dateEffectVerified = gaRecord.dateEffectVerified ? this.dateToFrmtDate( gaRecord.dateEffectVerified ) : null;
-            gaRecord.dateIdentified = gaRecord.dateIdentified ? this.dateToFrmtDate( gaRecord.dateIdentified ) : null;
-            gaRecord.dateModified = gaRecord.dateModified ? this.dateToFrmtDate( gaRecord.dateModified ) : null;
-            gaRecord.dateModified = gaRecord.dateModified ? this.dateToFrmtDate( gaRecord.dateModified ) : null;
-            gaRecord.datePcaVerified = gaRecord.datePcaVerified ? this.dateToFrmtDate( gaRecord.datePcaVerified ) : null;
-            gaRecord.dateResponseReceived = gaRecord.dateResponseReceived ? this.dateToFrmtDate( gaRecord.dateResponseReceived ) : null;
-            gaRecord.dateSubmitToCust = gaRecord.dateSubmitToCust ? this.dateToFrmtDate( gaRecord.dateSubmitToCust ) : null;
-            gaRecord.flwDateModified = gaRecord.flwDateModified ? this.dateToFrmtDate( gaRecord.flwDateModified ) : null;
+    formatDatesDB ( caRecord ) {
+        if ( caRecord ) {
+            caRecord.caActionBy = caRecord.caActionBy ? this.dateToFrmtDate( caRecord.caActionBy ) : null;
+            caRecord.caDateCreat = caRecord.caDateCreat ? this.dateToFrmtDate( caRecord.caDateCreat ) : null;
+            caRecord.caDateEff = caRecord.caDateEff ? this.dateToFrmtDate( caRecord.caDateEff ) : null;
+            caRecord.caDateReq = caRecord.caDateReq ? this.dateToFrmtDate( caRecord.caDateReq ) : null;
+            caRecord.caDAnswer = caRecord.caDAnswer ? this.dateToFrmtDate( caRecord.caDAnswer ) : null;
+            caRecord.caEffectivity = caRecord.caEffectivity ? this.dateToFrmtDate( caRecord.caEffectivity ) : null;
+            caRecord.caExtension = caRecord.caExtension ? this.dateToFrmtDate( caRecord.caExtension ) : null;
+            caRecord.caFlwActionDue = caRecord.caFlwActionDue ? this.dateToFrmtDate( caRecord.caFlwActionDue ) : null;
+            caRecord.caFlwDate = caRecord.caFlwDate ? this.dateToFrmtDate ( caRecord.caFlwDate ) : null;
+            caRecord.customerDueDate = caRecord.customerDueDate ? this.dateToFrmtDate( caRecord.customerDueDate ) : null;
+            caRecord.dateEffectVerified = caRecord.dateEffectVerified ? this.dateToFrmtDate( caRecord.dateEffectVerified ) : null;
+            caRecord.dateIdentified = caRecord.dateIdentified ? this.dateToFrmtDate( caRecord.dateIdentified ) : null;
+            caRecord.dateModified = caRecord.dateModified ? this.dateToFrmtDate( caRecord.dateModified ) : null;
+            caRecord.dateModified = caRecord.dateModified ? this.dateToFrmtDate( caRecord.dateModified ) : null;
+            caRecord.datePcaVerified = caRecord.datePcaVerified ? this.dateToFrmtDate( caRecord.datePcaVerified ) : null;
+            caRecord.dateResponseReceived = caRecord.dateResponseReceived ? this.dateToFrmtDate( caRecord.dateResponseReceived ) : null;
+            caRecord.dateSubmitToCust = caRecord.dateSubmitToCust ? this.dateToFrmtDate( caRecord.dateSubmitToCust ) : null;
+            caRecord.flwDateModified = caRecord.flwDateModified ? this.dateToFrmtDate( caRecord.flwDateModified ) : null;
         }
     }
 
@@ -748,11 +686,11 @@ class GaApprovalsController extends ComponentController {
     processToWFL () {
         let params = {
             "nextState":                  'WFL',
-            "currentState":               this.gaRecord.caStatus,
-            "casn":                       this.gaRecord.casn,
-            "gaType":                     this.gaType.type,
-            "enableApprovalByLocateCode": this.gaType.enableApprovalRelation == 'T' ? true : false,
-            "locateCode":                 this.gaRecord.caLocation,
+            "currentState":               this.caRecord.gaStatus,
+            "casn":                       this.caRecord.casn,
+            "caType":                     this.caType.type,
+            "enableApprovalByLocateCode": this.caType.enableApprovalRelation == 'T' ? true : false,
+            "locateCode":                 this.caRecord.caLocation,
             "businessUnit":               this.userData.businessUnit,
             "loginId":                    this.userData.loginId,
             "isCreateApprovalGroup":      false,
@@ -768,12 +706,12 @@ class GaApprovalsController extends ComponentController {
                 }
                 angular.element( '#warningMessCaAppr' ).modal( 'show' );
             } else {
-                this.gaData.gaResults = data.gaRecord;
+                this.caData.caResults = data.caRecord;
 
-                if(parentScope.movetofollowuo){
+                if (parentScope.movetofollowuo) {
                     //this.$state.go( 'app.correctiveaction.cafollowup', params );
                 }
-                this.setHeaderInfo( this.gaData.gaResults, this.parentScope );
+                this.setHeaderInfo( this.caData.caResults, this.parentScope );
             }
         } );
     }
@@ -782,19 +720,15 @@ class GaApprovalsController extends ComponentController {
         return this.dataService.processCa( params ).then( result => result.data );
     }
 
-    processNc ( params ) {
-        return this.dataService.processNc( params ).then( result => result.data );
-    }
-
     saveCommentAttachments ( attachmentGrp ) {
         this.commentsAttachSettings.attachmentGrp = attachmentGrp;
-        this.gaRecord.attachGrpAppr = attachmentGrp;
+        this.caRecord.attachGrpAppr = attachmentGrp;
     }
 
     sortApprovals () {
         let self = this;
         let sortApprovalsReqDto = {
-            "casn":         this.gaRecord.casn,
+            "casn":         this.caRecord.casn,
             "businessUnit": this.userData.businessUnit,
             "caApprList":   this.gaApprovalsGridData
         };
@@ -812,8 +746,8 @@ class GaApprovalsController extends ComponentController {
                 super.cleanup();
                 $log.info( "goingtostate=", super.getGoingToState() );
                 // this.saveData();
-                if ( ( !super.getGoingToState().includes( "app.correctiveaction" ) || super.getGoingToState().includes( "app.correctiveaction.calist" ) ) && this.gaRecord && this.gaRecord.casn > 0 ) {
-                    this.unlockGa( this.gaRecord.casn );
+                if ( ( !super.getGoingToState().includes( "app.correctiveaction" ) || super.getGoingToState().includes( "app.correctiveaction.calist" ) ) && this.caRecord && this.caRecord.casn > 0 ) {
+                    this.unlockCa( this.caRecord.casn );
                     this.domain.setCaReturnState(null);
                 }
                 doLogout = false;
@@ -828,8 +762,8 @@ class GaApprovalsController extends ComponentController {
             case "unloadHandler":
             case "tip:logout":
                 super.cleanup();
-                if ( this.gaRecord && this.gaRecord.casn > 0 ) {
-                    this.unlockGa( this.gaRecord.casn );
+                if ( this.caRecord && this.caRecord.casn > 0 ) {
+                    this.unlockGa( this.caRecord.casn );
                 }
 
                 doLogout = false;
@@ -838,33 +772,18 @@ class GaApprovalsController extends ComponentController {
         return doLogout;
     }
 
-    unlockGa ( casn, cleanup, hideLoadPanel ) {
-        let params = {
-            "businessUnit": this.userData.businessUnit,
-            "loginId":      this.userData.loginId,
-            "lockSN":       casn,
-            "moduleCode":   "CA"
-        };
+    // unlockCa ( casn, cleanup, hideLoadPanel ) {
+    //     let params = {
+    //         "businessUnit": this.userData.businessUnit,
+    //         "loginId":      this.userData.loginId,
+    //         "lockSN":       casn,
+    //         "moduleCode":   "CA"
+    //     };
 
-        this.dataService.unlockCa( params, cleanup, hideLoadPanel );
-        this.domain.setSelectedViewOnlyStatus( true );
-        this.setReassignButton();
-    }
-
-    drilldownApprovedBy(index) {
-        let datagrid = getGridInstance(this.gaApprovalsGridContainer);
-        let key = datagrid.getKeyByRowIndex(index);
-        if (key) {
-            datagrid.byKey(key).then(data => {
-                this.viewInfoDrilldown(data.approvedby, this.vari[0].APPROVED_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
-            });
-        }
-    }
-
-    displayErrorMessage ( message ) {
-        this.warningMessage = message;
-        angular.element( '#warningMessCaAppr' ).modal( 'show' );
-    }
+    //     this.dataService.unlockCa( params, cleanup, hideLoadPanel );
+    //     this.domain.setSelectedViewOnlyStatus( true );
+    //     this.setReassignButton();
+    // }
 }
 
 export default GaApprovalsController;

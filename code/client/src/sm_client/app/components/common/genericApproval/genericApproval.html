@@ -1,10 +1,32 @@
 <div role="tabpanel" class="tab-pane active" id="tab_approvals" style="margin-bottom: 100px">
     <div id="" class="white-bk">
+        <div class="row">
+            <div class="col-md-3"></div>
+            <div class="col-md-3">
+                <label for="{{vm.vari[0].DATE_COMPLETED}}">{{vm.vari[0].DATE_COMPLETED}}</label>
+            </div>
+            <div class="col-md-3">
+                <label for="{{vm.vari[0].COMPLETED_BY}}">{{vm.vari[0].COMPLETED_BY}}</label>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-md-3">
+                <button class="btn btn-md btn-primary ng-binding" ng-attr-title="{{vm.vari[0].READY_FOR_APPROVAL}}">{{vm.vari[0].READY_FOR_APPROVAL}}</button>
+            </div>
+            <div class="col-md-3">
+                <input type="date" class="form-control" ng-model="vm.dataModel" ng-disable="vm.parentVm.domain.isScreenReadOnly" readonly>
+            </div>
+            <div class="col-md-3">
+                <input type="text" class="form-control" ng-model="vm.dataModel" ng-disable="vm.parentVm.domain.isScreenReadOnly" readonly>
+            </div>
+        </div>
+
         <div class="row margin-btn-rows" style="margin-left: 0px;margin-right: 0px">
             <div class="pull-right">
                 <button class="btn btn-primary btn-sm" type="button" name="button" ng-disabled="vm.isStatusViewOnly || vm.caPwadmin.alwApprGroupAdd =='F'" ng-click="vm.addRequirement()">{{vm.vari[0].ADD_REQUIREMENT}}</button>
                 <button class="btn btn-primary btn-sm" type="button" name="button" ng-disabled="vm.isStatusViewOnly || vm.caPwadmin.apprOverride == 'F'" ng-click="vm.markNotAppli()">{{vm.vari[0].MARK_NOT_APPLICABLE}}</button>
                 <button class="btn btn-primary btn-sm" type="button" name="button" ng-disabled="vm.isStatusViewOnly" ng-click="vm.markAsApprove()">{{vm.vari[0].MARK_AS_APPROVED}}</button>
+                <button class="btn btn-primary btn-sm" type="button" name="button" ng-disabled="vm.isStatusViewOnly" ng-click="vm.markAsReject()">{{vm.vari[0].MARK_AS_REJECT}}</button>
                 <button class="btn btn-primary btn-sm" type="button" name="button" ng-disabled="vm.isStatusViewOnly" ng-click="vm.addMemoText()">{{vm.vari[0].COMMENTS}}</button>
             </div>
         </div>
@@ -18,7 +40,7 @@
                 gridcanedit= "vm.gaApprovalsgridCanEdit"
                 stategenericname= "vm.gaListConfigGenericName"
                 selectedgridlayoutconfig= "vm.selectedGridLayoutConfig[vm.gaListGridContainer]"
-                lang= "vm.vari[0]"
+                lang= "vm.lang"
                 securitygroups= "vm.securityGroups"
                 savestate= "vm.saveGridConfigOkClick"
                 deletestate= "vm.onGridConfigDeleteClick"
@@ -103,6 +125,21 @@
                 </div>
                 <div class="modal-footer">
                     <button type="button" class="btn btn-primary" data-dismiss="modal" ng-attr-title="{{vm.vari[0].YES }}"><div class="fixed-length"  ng-click="vm.yesMarkAsApproved()" style="width: 30px;">Yes</div></button>
+                    <button type="button" class="btn btn-primary" data-dismiss="modal" ng-attr-title="{{vm.vari[0].NO }}"><div class="fixed-length" style="width: 30px;">No</div></button>
+                </div>
+            </div>
+        </div>
+</div>
+<!-- Reject model -->
+<div class="modal" id="markAsReject" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+        <div class="modal-dialog" role="document" style="margin-top: 160px;">
+            <div class="modal-content">
+                <div class="modal-body" style="white-space:pre-line;">
+                        {{vm.markAsRejectedMsg}}
+                   <label></label>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-primary" data-dismiss="modal" ng-attr-title="{{vm.vari[0].YES }}"><div class="fixed-length"  ng-click="vm.yesMarkAsRejected()" style="width: 30px;">Yes</div></button>
                     <button type="button" class="btn btn-primary" data-dismiss="modal" ng-attr-title="{{vm.vari[0].NO }}"><div class="fixed-length" style="width: 30px;">No</div></button>
                 </div>
             </div>

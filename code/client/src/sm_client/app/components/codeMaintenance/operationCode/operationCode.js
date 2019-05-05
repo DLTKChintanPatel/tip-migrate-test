@@ -1,4 +1,4 @@
-// LINT_TAG 98E39626A6602AE67BB076713539DAFACB691FD228163991B38897B85BE02814
+// LINT_TAG C46D9D6759A14550DAF87692E6413D2B647337DEAC5C01A9636963F9ABEB4D6A
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -21,6 +21,7 @@ import operationCustomDataCapture from './operationCustomDataCapture/operationCu
 import operationCodeSkillLevelRelation from './operationCodeSkillLevelRelation/operationCodeSkillLevelRelation';
 import operationCodeDefectRelation from './operationCodeDefectRelation/operationCodeDefectRelation';
 import dataSegment from '../dataSegment/dataSegment';
+import operationCodeApprovals from './operationCodeApprovals/operationCodeApprovals';
 
 let operationCode = angular.module('app.operationcode', [
     'ui.router',
@@ -32,6 +33,7 @@ let operationCode = angular.module('app.operationcode', [
     operationCustomDataCapture.name,
     operationCodeSkillLevelRelation.name,
     operationCodeDefectRelation.name,
+    operationCodeApprovals.name,
     dataSegment.name
 ])
     .config(($stateProvider, $urlRouterProvider) => {

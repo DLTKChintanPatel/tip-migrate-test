@@ -1,17 +1,17 @@
-// LINT_TAG DB3EDB7C1F689F59052078FDA54CA0D075D8C3F9F7B2E913017D6F0F7A5AF7FC
+// LINT_TAG 27AD5F2BD2F0DE182608192C89AEF6AE0BBC92AD4E9A9C6C2A9A7ACDDA9EEAAA
 'use strict';
-import template from './gaApprovals.html!text';
-import controller from './gaApprovals.controller';
+import template from './genericApproval.html!text';
+import controller from './genericApproval.controller';
 
-let gaApprovalsComponent = function(){
-	return {
-		template,
-		controller,
-		restrict: 'E',
-		controllerAs: 'vm',
-		scope: {},
-		bindToController: true
-	};
+let gaApprovalsComponent = function() {
+    return {
+        template,
+        controller,
+        "restrict":         'E',
+        "controllerAs":     'vm',
+        "scope":            true,
+        "bindToController": true
+    };
 };
 
 export default gaApprovalsComponent;

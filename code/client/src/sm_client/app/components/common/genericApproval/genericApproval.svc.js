@@ -1,4 +1,4 @@
-// LINT_TAG 2ADACD31E60CA73EF229CC53471E62D4552239501F6AED292EC0ACE125B011BD
+// LINT_TAG C3B6FB083A68A388DF8B06D46A3AD231C47EAA067BAB38A9BAA91A991DC3749
 'use strict';
 import $log from 'hlog';
 
@@ -8,14 +8,14 @@ class gaApprovalsService {
     }
 
     getGAApprovalsData(param) {
-        return this.dataService.getGAApprovals(param).then(result => result.data);
+        return this.dataService.getCAApprovals(param).then(result => result.data);
     }
 
-    markNotApplicable(param){
+    markNotApplicable(param) {
         return this.dataService.createOrUpdateCaApproval(param).then(result => result.data);
     }
 
-    validateApprovedGrp(param){
+    validateApprovedGrp(param) {
         return this.dataService.validateApprovedGrp(param).then(result => result.data);
     }
 
@@ -27,69 +27,46 @@ class gaApprovalsService {
         return this.dataService.updateCAApprovalComment(request).then(result => result.data);
     }
 
-    sortApprovals(request){
+    sortApprovals(request) {
         return this.dataService.sortCaApprovals(request).then(result => result.data);
     }
 
     getApprovalsGridColumns(lang, $scope, $compile) {
         let columns = [
             {
-                alignment: 'center',
-                dataField: 'revision',
-                caption: lang.REVISION
+                "alignment": 'center',
+                "dataField": 'revision',
+                "caption":   lang.REVISION
             },
             {
-                alignment: 'center',
-                dataField: 'presp',
-                caption: lang.RESPONSIBLE_APPRO
+                "alignment": 'center',
+                "dataField": 'presp',
+                "caption":   lang.RESPONSIBLE_APPRO
             },
             {
-                alignment: 'center',
-                dataField: 'transactComplete',
-                caption: lang.TRANSACT_COMPLETE
+                "alignment": 'center',
+                "dataField": 'transactComplete',
+                "caption":   lang.TRANSACT_COMPLETE
             },
             {
-                alignment: 'center',
-                dataField: 'approvedBy',
-                caption: lang.TRANSACTED_BY,
-                // cellTemplate: (container, options) => {
-                //     if (options.data.approvedby) {
-                //         container.append(`${options.data.approvedby} `);
-                //         container.append($compile(`<i class="glyphicon glyphicon-info-sign show-pointer" ng-click="vm.drilldownApprovedBy(${options.rowIndex})"></i>`)($scope));
-                //     }
-                // }
+                "alignment": 'center',
+                "dataField": 'approvedBy',
+                "caption":   lang.TRANSACTED_BY
             },
             {
-                alignment: 'center',
-                dataField: 'approvalStatus',
-                caption: lang.APPROVAL_STATUS,
-                // dataType: 'boolean',
-                // calculateCellValue: function (data) {
-                //     let cellvalue = (data.na == 'T') ? true : false;
-                //     return cellvalue;
-                // },
-                // setCellValue: function (rowData, value) {
-                //     var newValue = (value == true ? 'T' : 'F');
-                //     this.defaultSetCellValue(rowData, newValue);
-                // },
-                // width: '10%'
-            },
-            // {
-            //     alignment: 'center',
-            //     dataField: 'asmntOrder',
-            //     caption: lang.TASK_SEQUENCE,
-            //     sortOrder: 'asc',
-            //     visible: false
-            // },
+                "alignment": 'center',
+                "dataField": 'approvalStatus',
+                "caption":   lang.APPROVAL_STATUS
+            }
 
         ];
         return columns;
     }
 
-      static factory(dataService) {
-        return new caApprovalsService(dataService);
+    static factory(dataService) {
+        return new gaApprovalsService(dataService);
     }
 }
 
-gaApprovalsService.factory.$inject = ['dataService'];
+gaApprovalsService.factory.$inject = [ 'dataService' ];
 export default gaApprovalsService;

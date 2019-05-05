@@ -92,6 +92,12 @@
                     {{vm.vari[0].DEFECT_CODE_RELATION}}
                 </a>
         </li>
+        <li id="approval" role="presentation" ui-sref-active="active"  style="max-width:19em">
+            <a id="tab_5" ng-attr-title="{{vm.vari[0].APPROVALS}}" class="inner_tab wrap-lablel" ui-sref="app.operationcode.operationcodeapprovals"
+                aria-controls="" role="tab">
+                    {{vm.vari[0].APPROVALS}}
+                </a>
+        </li>
     </ul>
     <ui-view></ui-view>
 </div>
