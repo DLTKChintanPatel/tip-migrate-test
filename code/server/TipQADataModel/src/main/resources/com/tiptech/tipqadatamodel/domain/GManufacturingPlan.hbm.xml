@@ -59,5 +59,8 @@
         <property name="whoModified" type="string">
             <column length="8" name="WHO_MODIFIED"/>
         </property>
+        <property name="alternate" type="string">
+            <column length="10" name="ALTERNATE"/>
+        </property>
     </class>
 </hibernate-mapping>

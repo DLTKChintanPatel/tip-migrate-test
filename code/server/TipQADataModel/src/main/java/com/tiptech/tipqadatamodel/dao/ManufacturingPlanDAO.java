@@ -1,4 +1,4 @@
-// LINT_TAG 1AA46B08D314F12D84A10A6F8B5521412CE73B1BBD31DE57B85D8DD51C4EDC74
+// LINT_TAG 2C2D21E856034072855D0C6FD1ED004CB873F0F0E63E8AD3FFD5C4B250D4EEB3
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GManufacturingPlan;
@@ -121,7 +121,9 @@ public class ManufacturingPlanDAO extends BaseDAO{
         sql.append("        AND G_MANUFACTURING_PLAN.PART_NUMBER = :partNumber");
         sql.append("        AND G_MANUFACTURING_PLAN.PART_REVISION = :partRevision");
         if(!isNullorEmpty(alternate)) {
-            sql.append("        AND G_ROUTE_CODE.ALTERNATE = :alternate");
+            sql.append("        AND G_MANUFACTURING_PLAN.ALTERNATE = :alternate ");
+        } else {
+            sql.append("        AND G_MANUFACTURING_PLAN.ALTERNATE IS NULL ");
         }
         
         Session session = sessionFactory.getCurrentSession();
@@ -272,7 +274,7 @@ public class ManufacturingPlanDAO extends BaseDAO{
         return manufacturingPlan;
     }
     
-    public GManufacturingPlan getManufacturingPlan(long planNumber, long planRevision, String businessUnit, String planApprovalStatus) {
+    public GManufacturingPlan getManufacturingPlan(long planNumber, long planRevision, List<String> businessUnit, String planApprovalStatus) {
         List<QueryCondition> conditions = new ArrayList();
         conditions.add(new QueryCondition(ConditionType.EQ, "planNumber", planNumber));
         conditions.add(new QueryCondition(ConditionType.EQ, "planRevision", planRevision));

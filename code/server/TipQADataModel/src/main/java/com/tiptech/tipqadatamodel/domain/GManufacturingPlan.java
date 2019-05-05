@@ -1,4 +1,4 @@
-// LINT_TAG D4CA6A83E63798839DC540AC21B14EF5CE4D2DE921F5E95833C4B173CFA3316F
+// LINT_TAG BE36311D17BB4C6BBF432C131D20BFBFF597CC59F91F619C759B3CE27B99B966
 package com.tiptech.tipqadatamodel.domain;
 
 import com.fasterxml.jackson.annotation.JsonProperty;
@@ -28,6 +28,7 @@ public class GManufacturingPlan extends DomainBase{
     private String planningApprovalType;
     private String planningType;
     private String whoModified;
+    private String alternate;
     @JsonSerialize(using=JsonDateSerializer.class)
     @JsonDeserialize(using=JsonDateDeserializer.class)
     private Date dateModified;
@@ -174,5 +175,13 @@ public class GManufacturingPlan extends DomainBase{
 
     public Date getDateModified() {
         return dateModified;
+    }
+
+    public String getAlternate() {
+        return alternate;
+    }
+
+    public void setAlternate(String alternate) {
+        this.alternate = alternate;
     }
 }

@@ -1,4 +1,4 @@
-// LINT_TAG 6D2007EC041050BE264D9CA2F4DAEB63CD3F4CE9601E43CCB30CD7EF3979A1A1
+// LINT_TAG 7F26A6D82DE40C2A3BAFFBED303E2B0B87CB39DEA95A329679746857A3292C5D
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
@@ -369,6 +369,17 @@ public class ManufacturingPlanService {
             response.setMessage("A_PLAN_EXISTS_FOR_THIS_ROUTE");
             return response;
         }
+        
+        GManufacturingPlan plan = manufacturingPlanDAO.getManufacturingPlan(req.getPlanNumber(), req.getPlanRevision(), businessUnitList, null);
+        SaveUpdateManufacturingPlanRequestDTO savePlanReq = new SaveUpdateManufacturingPlanRequestDTO();
+        plan.setAlternate(routeCode.getAlternate());
+        savePlanReq.setManufacturingPlan(plan);
+        String errMessage = manufacturingPlanValidationCheck(savePlanReq, businessUnitList);
+        if (!isNullorEmpty(errMessage)) {
+            response.setMessage(errMessage);
+            return response;
+        }
+
         List<GOperation> oldOperationList = new ArrayList<>();
         List<GOperation> operationList = new ArrayList<>();
         List<GRouteOperationSteps> steps = gRouteCodeDAO.getRouteOperationDetail(
@@ -437,6 +448,11 @@ public class ManufacturingPlanService {
         applyReqDto.setBusinessUnit(req.getBusinessUnit());
         
         GRouteCode routeNew = routingCodeService.getSaveObjectListForApplyRouteUpdates(applyReqDto, saveObjectList);
+        
+        saveObjectList.add(plan);
+        GManufacturingPlanAudit planHist = new GManufacturingPlanAudit();
+        BeanUtils.copyProperties(plan, planHist);
+        saveObjectList.add(planHist);
         
         operationDAO.saveObjectListOfOperationWithCapture(saveObjectList, operationList, null);
         
@@ -754,13 +770,21 @@ public class ManufacturingPlanService {
         
         //WR-2019-MFG-PLAN-0008.01
         //Requirement says to check duplication only for initial save
-        if(isNullorEmpty(errorMessage) && manufacturingPlan.getgManufacturingPlanPk() == 0) {
+        if(isNullorEmpty(errorMessage)) {
             //WR-2019-MFG-PLAN-0004.32
             //We are using alternate = null. Because requirement doesn't say that user can edit alternate.
             //As initial saving time there have no routing with Manufacturing plan so it should be null
-            List<ManufacturingPlanDTO> manufacturingPlanList = manufacturingPlanDAO.getManufacturingPlans(manufacturingPlan.getPartNumber(), manufacturingPlan.getPartRevision(), null, manufacturingPlan.getBusinessUnit(), businessUnitList);
-            if(manufacturingPlanList != null && manufacturingPlanList.size() > 0) {
-                errorMessage = "DUPLICATE_MANUFACTURING_PLAN";
+            List<ManufacturingPlanDTO> manufacturingPlanList = manufacturingPlanDAO.getManufacturingPlans(
+                    manufacturingPlan.getPartNumber(),
+                    manufacturingPlan.getPartRevision(),
+                    manufacturingPlan.getAlternate(),
+                    manufacturingPlan.getBusinessUnit(),
+                    businessUnitList);
+            if (manufacturingPlanList != null && manufacturingPlanList.size() > 0) {
+                ManufacturingPlanDTO responseMfgPlan = manufacturingPlanList.get(0);
+                if (manufacturingPlan.getgManufacturingPlanPk() == 0 || responseMfgPlan.getPlanNumber() != manufacturingPlan.getPlanNumber()) {
+                    errorMessage = "DUPLICATE_MANUFACTURING_PLAN";
+                }
             }
         }
         
@@ -925,8 +949,8 @@ public class ManufacturingPlanService {
         GManufacturingPlan currentPlan = request.getManufacturingPlan();
         GManufacturingPlan priorPlan = manufacturingPlanDAO.getManufacturingPlan(currentPlan.getPlanNumber(),
                 currentPlan.getPlanRevision() - 1,
-                request.getBusinessUnit(),
-                "Approved");
+                businessUnitList,
+                "APPROVED");
         if(priorPlan != null) {
             List<GWorkOrders> workOrders = workOrderDAO.getWorkOrders(request.getWorkOrders(), "A", businessUnitList);
             

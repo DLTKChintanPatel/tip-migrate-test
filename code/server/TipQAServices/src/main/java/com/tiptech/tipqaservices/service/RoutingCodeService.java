@@ -1,4 +1,4 @@
-// LINT_TAG 1962D6F97AEEFE4A4628F3E25323A87700EE3AC1840EEFF217A3E2D9CB47CB4C
+// LINT_TAG 27BFB240A3A93582FD9BD75C238561E64772AA22B10C6A876CD24B436BD2712C
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -7,7 +7,9 @@
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.GRouteCodeDAO;
+import com.tiptech.tipqadatamodel.dao.ManufacturingPlanDAO;
 import com.tiptech.tipqadatamodel.dao.OperationDAO;
+import com.tiptech.tipqadatamodel.domain.GManufacturingPlan;
 import com.tiptech.tipqadatamodel.domain.GOperation;
 import com.tiptech.tipqadatamodel.domain.GOperationExt;
 import com.tiptech.tipqadatamodel.domain.GRouteCode;
@@ -26,6 +28,10 @@ import com.tiptech.tipqaservices.dto.RoutingOpResponseDTO;
 import com.tiptech.tipqaservices.dto.RoutingStepRelationResponseDTO;
 import com.tiptech.tipqaservices.dto.RoutingUpdateRequestDTO;
 import com.tiptech.tipqaservices.dto.RoutingUpdateResponseDTO;
+import com.tiptech.tipqaservices.dto.SaveUpdateManufacturingPlanRequestDTO;
+import com.tiptech.tipqaservices.dto.SaveUpdateManufacturingPlanResponseDTO;
+import java.io.IOException;
+import java.security.InvalidParameterException;
 import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.Date;
@@ -58,6 +64,12 @@ public class RoutingCodeService {
     @Autowired
     private UserInfo userInfo;
     
+    @Autowired
+    private ManufacturingPlanDAO manufacturingPlanDAO;
+    
+    @Autowired
+    private ManufacturingPlanService manufacturingPlanService;
+    
    public RoutingListResponseDTO getRoutingList(RoutingListRequestDTO req){
        RoutingListResponseDTO response = new RoutingListResponseDTO();
        List<String> businessUnitList = businessUnitService.getBusinessUnitList( req.getBusinessUnit() );
@@ -80,7 +92,7 @@ public class RoutingCodeService {
        return response;
    }
    
-   public RoutingUpdateResponseDTO createSaveRoutingData(RoutingUpdateRequestDTO req) throws SQLException{
+   public RoutingUpdateResponseDTO createSaveRoutingData(RoutingUpdateRequestDTO req) throws SQLException, InvalidParameterException, IOException{
        RoutingUpdateResponseDTO response = new RoutingUpdateResponseDTO();
        
        Date now = dateUtils.getCurrentDBDate();
@@ -111,7 +123,17 @@ public class RoutingCodeService {
                 
                 
             }else{
-     
+                if(routeNew.getPlanNumber() != null) {
+                    GManufacturingPlan plan = manufacturingPlanDAO.getManufacturingPlan(routeNew.getPlanNumber(), routeNew.getPlanRevision(), businessUnitList, null);
+                    SaveUpdateManufacturingPlanRequestDTO savePlanReq = new SaveUpdateManufacturingPlanRequestDTO();
+                    plan.setAlternate(routeNew.getAlternate());
+                    savePlanReq.setManufacturingPlan(plan);
+                    savePlanReq.setActivateOrInactivate(false);
+                    SaveUpdateManufacturingPlanResponseDTO savePlanResp = manufacturingPlanService.saveUpdateManufacturingPlan(savePlanReq);
+                    if(savePlanResp.getMessage() != null && !savePlanResp.getMessage().isEmpty()) {
+                        response.setMessage(savePlanResp.getMessage());
+                    }
+                }
                 routeNew.setDateModified(now);
                 routeNew.setWhoModified(userInfo.getLoginId());
                 routeNew.setRStatus("A");
@@ -134,7 +156,20 @@ public class RoutingCodeService {
             }
             
        }else{
-           GRouteCode routeOld = routeCodeDAO.getRouteCodeDetail(req.getRouteCode().getRouteCode(), req.getRouteCode().getRouteRev(), req.getRouteCode().getRoutingSequenceId(), businessUnitList, "A", req.getRouteCode().getRouteNumber());
+            GRouteCode routeOld = routeCodeDAO.getRouteCodeDetail(req.getRouteCode().getRouteCode(), req.getRouteCode().getRouteRev(), req.getRouteCode().getRoutingSequenceId(), businessUnitList, "A", req.getRouteCode().getRouteNumber());
+           
+            if (routeOld.getPlanNumber() != null) {
+               GManufacturingPlan plan = manufacturingPlanDAO.getManufacturingPlan(routeOld.getPlanNumber(), routeOld.getPlanRevision(), businessUnitList, null);
+               SaveUpdateManufacturingPlanRequestDTO savePlanReq = new SaveUpdateManufacturingPlanRequestDTO();
+               plan.setAlternate(routeOld.getAlternate());
+               savePlanReq.setManufacturingPlan(plan);
+               savePlanReq.setActivateOrInactivate(false);
+               SaveUpdateManufacturingPlanResponseDTO savePlanResp = manufacturingPlanService.saveUpdateManufacturingPlan(savePlanReq);
+               if (savePlanResp.getMessage() != null && !savePlanResp.getMessage().isEmpty()) {
+                   response.setMessage(savePlanResp.getMessage());
+               }
+           }
+           
            routeOld.setRStatus("I");
            routeCodeDAO.saveOrUpdateRouteCode(routeOld, false);
            

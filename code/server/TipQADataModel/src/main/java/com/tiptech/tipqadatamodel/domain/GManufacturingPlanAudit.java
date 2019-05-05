@@ -1,4 +1,4 @@
-// LINT_TAG 17620A667C57037E0E019C597898685D62D7022A885EE725A2489FBD8B059DC7
+// LINT_TAG 32D8C288DA51B9A957C7A71C6947D1EDC811E34616C4C33470849EA543F564BA
 
 package com.tiptech.tipqadatamodel.domain;
 
@@ -31,6 +31,7 @@ public class GManufacturingPlanAudit extends DomainBase {
     private String planningApprovalType;
     private String planningType;
     private String whoModified;
+    private String alternate;
     @JsonSerialize(using=JsonDateSerializer.class)
     @JsonDeserialize(using=JsonDateDeserializer.class)
     private Date dateModified;
@@ -185,5 +186,13 @@ public class GManufacturingPlanAudit extends DomainBase {
 
     public Date getDateModified() {
         return dateModified;
+    }
+
+    public String getAlternate() {
+        return alternate;
+    }
+
+    public void setAlternate(String alternate) {
+        this.alternate = alternate;
     }
 }
