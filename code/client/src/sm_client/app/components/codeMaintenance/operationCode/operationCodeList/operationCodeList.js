@@ -1,3 +1,4 @@
+// LINT_TAG D39D0C47597D8EA0ED10A931148DEF2D3E2F0D64E5C3E195DEE98A801954689F
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -12,18 +13,18 @@ import 'angular-ui-sortable';
 import Grid from '../../../grid/grid';
 
 let operationCodeList = angular.module('operationcodelist', [
-    'ui.router','dx','ngSanitize','app.common','ui.sortable'
+    'ui.router', 'dx', 'ngSanitize', 'app.common', 'ui.sortable'
 ])
-    .config(($stateProvider, $urlRouterProvider)=>{
+    .config(($stateProvider, $urlRouterProvider) => {
         $urlRouterProvider.otherwise('/');
 
         $stateProvider
             .state('app.operationcode.operationcodelist', {
-                url: '/operationcodelist',
-                template: '<operationcodelist></operationcodelist>'
+                "url":      '/operationcodelist',
+                "template": '<operationcodelist></operationcodelist>'
             });
     })
-.directive('operationcodelist', operationCodeListComponent)
-.factory('operationCodeListService', operationCodeListService.factory);
+    .directive('operationcodelist', operationCodeListComponent)
+    .factory('operationCodeListService', operationCodeListService.factory);
 
 export default operationCodeList;

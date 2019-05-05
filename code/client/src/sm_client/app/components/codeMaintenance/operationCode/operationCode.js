@@ -1,4 +1,4 @@
-// LINT_TAG FF2D761515D33DC2E9537FACCAC5BE6A00FBFFFFE8062B28B1AE5BAA12068598
+// LINT_TAG 818C8430E1F3F53FDA44DC8005A8902601097E2D594BE0C253D7C736E57ACE35
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -31,21 +31,21 @@ let operationCode = angular.module('app.operationcode', [
     operationCodeDetails.name,
     operationCustomDataCapture.name,
     operationCodeSkillLevelRelation.name,
-    operationCodeDefectRelation.name
+    operationCodeDefectRelation.name,
     dataSegment.name
 ])
-    .config(($stateProvider, $urlRouterProvider)=>{
+    .config(($stateProvider, $urlRouterProvider) => {
         $urlRouterProvider.otherwise('/');
 
         $stateProvider
             .state('app.operationcode', {
-                url: '/operationcode',
-                abstract: true,
-                template: '<operationcode></operationcode>'
+                "url":      '/operationcode',
+                "abstract": true,
+                "template": '<operationcode></operationcode>'
             });
     })
-.directive('operationcode', operationCodeComponent)
-.factory('operationcodeservice', operationCodeService.factory)
-.factory('operationcodedomain', operationCodeDomain.factory);
+    .directive('operationcode', operationCodeComponent)
+    .factory('operationcodeservice', operationCodeService.factory)
+    .factory('operationcodedomain', operationCodeDomain.factory);
 
 export default operationCode;

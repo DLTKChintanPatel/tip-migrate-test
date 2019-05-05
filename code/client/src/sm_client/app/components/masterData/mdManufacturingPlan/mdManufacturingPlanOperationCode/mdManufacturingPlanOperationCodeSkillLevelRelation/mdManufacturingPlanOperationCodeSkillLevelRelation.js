@@ -1,3 +1,4 @@
+// LINT_TAG 6536861809A36782458F5D402056A40390A62305BBB8A8C68AB141F77F16536C
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -10,9 +11,10 @@ import 'angular-ui-sortable';
 import grid from '../../../../grid/grid';
 import inspectionSkillLevelFindForm from '../../../../common/inspectionSkillLevelFindForm/inspectionSkillLevelFindForm';
 import operationCodeSkillLevelRelationComponent from '../../../../codeMaintenance/operationCode/operationCodeSkillLevelRelation/operationCodeSkillLevelRelation.component';
+import operationCodeSkillLevelRelationService from '../../../../codeMaintenance/operationCode/operationCodeSkillLevelRelation/operationCodeSkillLevelRelation.svc';
 
 let mdManufacturignPlanOperationCodeSkillLevelRelation = angular.module('mdManufacturignPlanOperationCodeSkillLevelRelation', [
-    'ui.router','dx','ngSanitize','app.common','ui.sortable',
+    'ui.router', 'dx', 'ngSanitize', 'app.common', 'ui.sortable',
     inspectionSkillLevelFindForm.name,
     grid.name
 ])
@@ -21,10 +23,11 @@ let mdManufacturignPlanOperationCodeSkillLevelRelation = angular.module('mdManuf
 
         $stateProvider
             .state('app.masterdata.mdmanufacturingplan.mdmanufacturingplanoperationcode.mdmanufacturingplanoperationcodeskilllevelrelation', {
-                url: '/mdmanufacturingplanoperationcodeskilllevelrelation',
-                template: '<mdmanufacturingplanoperationcodeskilllevelrelation></mdmanufacturingplanoperationcodeskilllevelrelation>'
+                "url":      '/mdmanufacturingplanoperationcodeskilllevelrelation',
+                "template": '<mdmanufacturingplanoperationcodeskilllevelrelation></mdmanufacturingplanoperationcodeskilllevelrelation>'
             });
     })
-.directive('mdmanufacturingplanoperationcodeskilllevelrelation', operationCodeSkillLevelRelationComponent);
+    .directive('mdmanufacturingplanoperationcodeskilllevelrelation', operationCodeSkillLevelRelationComponent)
+    .factory('operationCodeSkillLevelRelationService', operationCodeSkillLevelRelationService.factory);
 
 export default mdManufacturignPlanOperationCodeSkillLevelRelation;

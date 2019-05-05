@@ -1,9 +1,10 @@
-// LINT_TAG C334048C180061A48A2B755B31A0F5E6EE33030F3423A2B72239F5C6E9ED0710
+// LINT_TAG 8E2130CBBEDB3DC67CACC8B57E3EA24AE64F1B8855F9AD5880A9B741186C5C4D
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
 import 'angular-ui-router';
 import operationCodeDetailsComponent from '../../../../codeMaintenance/operationCode/operationCodeDetails/operationCodeDetails.component';
+import operationCodeDetailsService from '../../../../codeMaintenance/operationCode/operationCodeDetails/operationCodeDetails.svc';
 import 'angular-sanitize';
 import * as jQuery from 'jquery';
 import * as Globalize from 'jquery/globalize';
@@ -13,7 +14,7 @@ import routeCodeFindForm from '../../../../common/routeCodeFindForm/routeCodeFin
 import operationUpdateForm from '../../../../common/operationUpdateForm/operationUpdateForm';
 
 let mdManufacturingPlanOperationCodeDetails = angular.module('mdManufacturingPlanOperationCodeDetails', [
-    'ui.router','dx','ngSanitize','app.common','ui.sortable',
+    'ui.router', 'dx', 'ngSanitize', 'app.common', 'ui.sortable',
     routeCodeFindForm.name,
     operationUpdateForm.name
 ])
@@ -22,10 +23,11 @@ let mdManufacturingPlanOperationCodeDetails = angular.module('mdManufacturingPla
 
         $stateProvider
             .state('app.masterdata.mdmanufacturingplan.mdmanufacturingplanoperationcode.mdmanufacturingplanoperationcodedetails', {
-                url: '/mdmanufacturingplanoperationcodedetails',
-                template: '<mdmanufacturingplanoperationcodedetails></mdmanufacturingplanoperationcodedetails>'
+                "url":      '/mdmanufacturingplanoperationcodedetails',
+                "template": '<mdmanufacturingplanoperationcodedetails></mdmanufacturingplanoperationcodedetails>'
             });
     })
-.directive('mdmanufacturingplanoperationcodedetails', operationCodeDetailsComponent);
+    .directive('mdmanufacturingplanoperationcodedetails', operationCodeDetailsComponent)
+    .factory('operationCodeDetailsService', operationCodeDetailsService.factory);
 
 export default mdManufacturingPlanOperationCodeDetails;

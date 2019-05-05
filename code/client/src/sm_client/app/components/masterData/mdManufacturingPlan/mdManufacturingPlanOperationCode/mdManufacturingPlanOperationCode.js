@@ -1,3 +1,4 @@
+// LINT_TAG 7D96598485A924F67CB912B895329A39B1A3177698522D17757E8A04176CEC8A
 'use strict';
 
 import angular from 'angular';
@@ -14,8 +15,10 @@ import mdManufacturingPlanOperationCodeQuery from './mdManufacturingPlanOperatio
 import mdManufacturingPlanOperationCodeDataCapture from './mdManufacturingPlanOperationCodeDataCapture/mdManufacturingPlanOperationCodeDataCapture';
 import mdManufacturingPlanOperationCodeDefectCodeRelation from './mdManufacturingPlanOperationCodeDefectCodeRelation/mdManufacturingPlanOperationCodeDefectCodeRelation';
 import mdManufacturingPlanOperationCodeDetails from './mdManufacturingPlanOperationCodeDetails/mdManufaturingPlanOperationCodeDetails';
-import mdManufacturingPlanOperationCodeSkillLevelRelation from './mdManufacturingPlanOperationCodeSkillLevelRelation/mdManufacturingPlanOperationCodeSkillLevelRelation'
+import mdManufacturingPlanOperationCodeSkillLevelRelation from './mdManufacturingPlanOperationCodeSkillLevelRelation/mdManufacturingPlanOperationCodeSkillLevelRelation';
 import operationCodeComponent from './../../../codeMaintenance/operationCode/operationCode.component';
+import operationCodeDomain from './../../../codeMaintenance/operationCode/operationCode.domain';
+import operationCodeService from './../../../codeMaintenance/operationCode/operationCode.svc';
 
 let mdManufacturingPlanOperationCode = angular.module('mdManufacturingPlanOperationCode', [
     'ui.router',
@@ -27,14 +30,15 @@ let mdManufacturingPlanOperationCode = angular.module('mdManufacturingPlanOperat
     mdManufacturingPlanOperationCodeQuery.name,
     mdManufacturingPlanOperationCodeSkillLevelRelation.name
 ])
-.config(($stateProvider, $urlRouterProvider)=> {
-    $urlRouterProvider.otherwise('/');
-    $stateProvider.state('app.masterdata.mdmanufacturingplan.mdmanufacturingplanoperationcode', {
-        abstract: true,
-        url: '/mdmanufacturingplanoperationcode',
-        template: '<mdmanufacturingplanoperationcode></mdmanufacturingplanoperationcode>'
-    });
-})
-.directive('mdmanufacturingplanoperationcode', operationCodeComponent);
-
+    .config(($stateProvider, $urlRouterProvider)=> {
+        $urlRouterProvider.otherwise('/');
+        $stateProvider.state('app.masterdata.mdmanufacturingplan.mdmanufacturingplanoperationcode', {
+            "abstract": true,
+            "url":      '/mdmanufacturingplanoperationcode',
+            "template": '<mdmanufacturingplanoperationcode></mdmanufacturingplanoperationcode>'
+        });
+    })
+    .directive('mdmanufacturingplanoperationcode', operationCodeComponent)
+    .factory('operationcodeservice', operationCodeService.factory)
+    .factory('opearationcodedomain', operationCodeDomain.factory);
 export default mdManufacturingPlanOperationCode;
