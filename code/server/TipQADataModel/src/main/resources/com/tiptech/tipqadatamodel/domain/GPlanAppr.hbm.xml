@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE hibernate-mapping PUBLIC "-//Hibernate/Hibernate Mapping DTD 3.0//EN" "http://www.hibernate.org/dtd/hibernate-mapping-3.0.dtd">
+<!-- Generated May 05, 2019-->
+<hibernate-mapping>
+    <class name="com.tiptech.tipqadatamodel.domain.GPlanAppr" optimistic-lock="version" table="G_PLAN_APPR">
+        <comment>G Plan Appr.</comment>
+        <id name="gPlanApprPk" type="long">
+            <column name="G_PLAN_APPR_PK" precision="10" scale="0"/>
+            <generator class="identity" />
+        </id>
+        <property name="revision" type="string">
+            <column length="2" name="REVISION" not-null="true"/>
+        </property>
+        <property name="approvedBy" type="string">
+            <column length="8" name="APPROVEDBY"/>
+        </property>
+        <property name="asmntOrder" type="java.lang.Long">
+          <column name="ASMNT_ORDER" precision="10" scale="0">
+          </column>
+        </property>
+        <property name="planApprovalStatus" type="string">
+            <column length="8" name="PLAN_APPROVAL_STATUS" not-null="true"/>
+        </property>
+        <property name="businessUnit" type="string">
+            <column length="3" name="BUSINESS_UNIT" not-null="true"/>
+        </property>
+        <property name="transactedBy" type="string">
+            <column length="8" name="TRANSACTED_BY"/>
+        </property>
+        <property name="transactionCompleted" type="timestamp">
+            <column length="23" name="TRANSACTION_COMPLETED"/>
+        </property>
+        <property name="planItem" type="string">
+            <column length="20" name="PLAN_ITEM" not-null="true"/>
+        </property>
+        <property name="itemValue" type="string">
+            <column length="32" name="ITEM_VALUE" not-null="true"/>
+        </property>
+        <property name="planNumber" type="long">
+            <column name="PLAN_NUMBER" precision="10" scale="0" not-null="true"/>
+        </property>
+        <property name="planRevision" type="long">
+            <column name="PLAN_REVISION" precision="10" scale="0" not-null="true"/>
+        </property>
+        
+    </class>
+</hibernate-mapping>

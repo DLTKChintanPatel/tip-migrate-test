@@ -165,3 +165,22 @@ BEGIN
     COMMIT TRANSACTION
 END
 
+IF OBJECT_ID('G_PLAN_APPR') IS NULL
+BEGIN
+    CREATE TABLE [dbo].[G_PLAN_APPR](
+    	[G_PLAN_APPR_PK] [numeric](10, 0) IDENTITY(1,1) NOT NULL,
+    	[REVISION] [nvarchar](2) NULL,
+    	[APPROVEDBY] [nvarchar](8) NULL,
+    	[ASMNT_ORDER] [numeric](10) NULL,
+    	[PLAN_APPROVAL_STATUS] [nvarchar](8) NULL,
+        [BUSINESS_UNIT] [nvarchar](3) NOT NULL,
+        [TRANSACTED_BY] [nvarchar](8) NULL,
+        [TRANSACTION_COMPLETED] [datetime] NULL,
+        [PLAN_ITEM] [nvarchar](20) NOT NULL,
+        [ITEM_VALUE] [nvarchar](32) NOT NULL,
+        [PLAN_NUMBER] numeric(10,0) NOT NULL,
+        [PLAN_REVISION] numeric(10,0) NOT NULL,
+        CONSTRAINT [G_PLAN_APPR_PK] PRIMARY KEY ([G_PLAN_APPR_PK])
+    )
+END 
+
