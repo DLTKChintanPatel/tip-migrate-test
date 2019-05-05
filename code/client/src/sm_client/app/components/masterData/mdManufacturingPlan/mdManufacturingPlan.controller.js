@@ -1,8 +1,8 @@
-// LINT_TAG B35BE7EF267405CCC14062AB8F23271A75DB5D7C78DE360B19AFE2C4FC6FD5A9
+// LINT_TAG F5972DC94E3644856A73833D29B43433F5888BDA5D63E2287E26447E1B1F5E2D
 'use strict';
 
 import masterDataController from '../masterData.controller';
-import {openWorkOrderFindForm} from './../../common/workOrderFindForm/workOrderFindForm.controller';
+import { openWorkOrderFindForm } from './../../common/workOrderFindForm/workOrderFindForm.controller';
 
 class MdManufacturingPlanController extends masterDataController {
     constructor(name, dataService, mdManufacturingPlanDomain, mdManufacturingPlanService, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService) {
@@ -14,8 +14,8 @@ class MdManufacturingPlanController extends masterDataController {
         this.userData = this.dataService.getUser().getUserData();
         this.service = mdManufacturingPlanService;
         this.vari = this.dataService.returnLanguage();
-        
-        if(!this.$state.previousState.name.includes("app.masterdata.mdmanufacturingplan")){
+
+        if (!this.$state.previousState.name.includes("app.masterdata.mdmanufacturingplan")) {
             this.domain.clear();
         }
 
@@ -30,8 +30,8 @@ class MdManufacturingPlanController extends masterDataController {
 
     getMdSetup() {
         let params = {
-            moduleType: "MD",
-            businessUnit: this.userData.businessUnit
+            "moduleType":   "MD",
+            "businessUnit": this.userData.businessUnit
         };
         return this.dataService.getModuleSetupData(params)
             .then(result => result.data)
@@ -44,12 +44,11 @@ class MdManufacturingPlanController extends masterDataController {
         return this.messageDialogBoxService.show(this.getVariMessage(msg), decision);
     }
 
-     //navigation
-     prevRecord() {
+    //navigation
+    prevRecord() {
         if (this.domain.manufacturingPlanListGridDataResult && this.domain.manufacturingPlanListGridDataResult.length > 1) {
             let currentRecordIndex = this.domain.manufacturingPlanListGridDataResult.findIndex(item => item.gManufacturingPlanPk == this.domain.currentSelectedRecord.gManufacturingPlanPk);
-            if(currentRecordIndex > 0)
-            {
+            if (currentRecordIndex > 0) {
                 currentRecordIndex--;
                 this.domain.currentRecordIndex = currentRecordIndex;
                 this.setRecord();
@@ -60,8 +59,7 @@ class MdManufacturingPlanController extends masterDataController {
     nextRecord() {
         if (this.domain.manufacturingPlanListGridDataResult && this.domain.manufacturingPlanListGridDataResult.length > 1) {
             let currentRecordIndex = this.domain.manufacturingPlanListGridDataResult.findIndex(item => item.gManufacturingPlanPk == this.domain.currentSelectedRecord.gManufacturingPlanPk);
-            if(currentRecordIndex < this.domain.manufacturingPlanListGridDataResult.length - 1)
-            {
+            if (currentRecordIndex < this.domain.manufacturingPlanListGridDataResult.length - 1) {
                 currentRecordIndex++;
                 this.domain.currentRecordIndex = currentRecordIndex;
                 this.setRecord();
@@ -95,7 +93,7 @@ class MdManufacturingPlanController extends masterDataController {
         let currentRecordIndex = this.domain.manufacturingPlanListGridDataResult.findIndex(item => item.gManufacturingPlanPk == this.domain.currentSelectedRecord.gManufacturingPlanPk);
         return !this.domain.recordEdited && this.domain.manufacturingPlanListGridDataResult.length && currentRecordIndex != -1 && currentRecordIndex;
     }
-    
+
     allowNext() {
         let currentRecordIndex = this.domain.manufacturingPlanListGridDataResult.findIndex(item => item.gManufacturingPlanPk == this.domain.currentSelectedRecord.gManufacturingPlanPk);
         return !this.domain.recordEdited && this.domain.manufacturingPlanListGridDataResult.length && currentRecordIndex != -1 && currentRecordIndex != this.domain.manufacturingPlanListGridDataResult.length - 1;
@@ -115,13 +113,13 @@ class MdManufacturingPlanController extends masterDataController {
 
     getNewManufacturingPlanRecord() {
         this.domain.currentSelectedRecord = {
-            businessUnit: this.userData.businessUnit,
-            rStatus: 'A',
-            planApprovalStatus: 'NEW',
-            priorPlanOnHold: 'T',
-            priorPlanOnHoldValue: true,
-            planningType: this.domain.defaultPlanningType
-        }
+            "businessUnit":         this.userData.businessUnit,
+            "rStatus":              'A',
+            "planApprovalStatus":   'NEW',
+            "priorPlanOnHold":      'T',
+            "priorPlanOnHoldValue": true,
+            "planningType":         this.domain.defaultPlanningType
+        };
     }
 
     saveChanges() {
@@ -137,7 +135,7 @@ class MdManufacturingPlanController extends masterDataController {
     openDeleteConfirmModal() {
         let warningMessage = this.vari[0].DELETE_REC_YES_NO;
         this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
-            if(response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+            if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                 this.deleteOrReactivateManufacturingPlan('I');
             }
         });
@@ -145,12 +143,12 @@ class MdManufacturingPlanController extends masterDataController {
 
     deleteOrReactivateManufacturingPlan(rStatus) {
         let params = {
-            manufacturingPlan: {
+            "manufacturingPlan": {
                 ...this.domain.currentSelectedRecord,
-                rStatus: rStatus
+                "rStatus": rStatus
             },
-            activateOrInactivate: true,
-            businessUnit: this.domain.currentSelectedRecord.businessUnit
+            "activateOrInactivate": true,
+            "businessUnit":         this.domain.currentSelectedRecord.businessUnit
         };
         this.service.saveUpdateManufacturingPlan(params).then(data => {
             if (data.message) {
@@ -193,35 +191,33 @@ class MdManufacturingPlanController extends masterDataController {
     }
 
     canUpdatePlan() {
-        // TODO: check for latest plan revision
         return (!this.objectIsEmpty(this.domain.mdSetup)
             && this.domain.mdSetup.alwEditMfgPlan == 'T'
             && (!this.objectIsEmpty(this.domain.currentSelectedRecord))
+            && this.domain.currentSelectedRecord.planRevision == this.domain.currentSelectedRecord.latestPlanRevision
             && this.domain.currentSelectedRecord.planApprovalStatus == "APPROVED"
         );
     }
 
     updatePlanClick() {
-        this.messageDialogBoxService.show(
-            this.getVariMessage("YOU_ARE_ABOUT_TO_INCREMENT_THE_PLAN_REVISION_AND_CHANGE_THE_PLAN_APPROVAL_STATUS_TO_NEW_DO_YOU_WISH_TO_CONTINUE"),
-            this.enums.MESSAGE_DIALOG_BOX.YESNO
-            ).then(res => {
-                if(res == this.enums.MESSAGE_DIALOG_BOX.YES) {
-                    this.updatePlanRevision();
-                }
-            });
+        this.messageDialogBoxService.show(this.getVariMessage("YOU_ARE_ABOUT_TO_INCREMENT_THE_PLAN_REVISION_AND_CHANGE_THE_PLAN_APPROVAL_STATUS_TO_NEW_DO_YOU_WISH_TO_CONTINUE"),
+            this.enums.MESSAGE_DIALOG_BOX.YESNO).then(res => {
+            if (res == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                this.updatePlanRevision();
+            }
+        });
     }
 
     updatePlanRevision() {
         let params = {
-            planNumber: this.domain.currentSelectedRecord.planNumber,
-            planRevision: this.domain.currentSelectedRecord.planRevision,
-            businessUnit: this.userData.businessUnit
+            "planNumber":   this.domain.currentSelectedRecord.planNumber,
+            "planRevision": this.domain.currentSelectedRecord.planRevision,
+            "businessUnit": this.userData.businessUnit
         };
         this.dataService.updateManufacturingPlanForMfg(params)
             .then(result => result.data)
             .then(data => {
-                if(data.message) {
+                if (data.message) {
                     this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
                     this.domain.currentSelectedRecord = data.manufacturingPlan;
@@ -233,26 +229,26 @@ class MdManufacturingPlanController extends masterDataController {
 
     cancelPlanRevision() {
         this.showWarningMessage('CANCEL_PLAN_REVISION_WARNING_MESSAGE', this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
-            if(response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+            if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                 let params = {
-                    manufacturingPlan: this.domain.currentSelectedRecord,
-                    businessUnit: this.userData.businessUnit
-                }
-        
+                    "manufacturingPlan": this.domain.currentSelectedRecord,
+                    "businessUnit":      this.userData.businessUnit
+                };
+
                 this.service.cancelManufacturingPlanRevision(params).then(data => {
-                    if(data.message) {
+                    if (data.message) {
                         this.showWarningMessage(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
                     } else {
                         this.removeFromGrid();
                     }
-                })
+                });
             }
         });
     }
 
     applyPriorReleasedPlan() {
         this.showWarningMessage("APPLY_PRIOR_RELEASED_PLAN_WARNING_MESSAGE", this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
-            if(response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+            if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                 this.openWorkOrderFindForm();
             }
         });
@@ -261,18 +257,18 @@ class MdManufacturingPlanController extends masterDataController {
     selectWorkOrderFind(selectedRows) {
         angular.element('WorkOrderFind').modal('hide');
         let workOrders = [];
-        if(selectedRows != null && selectedRows.length > 0) {
+        if (selectedRows != null && selectedRows.length > 0) {
             workOrders = selectedRows.map(item => item.workOrder);
         }
 
         let params = {
-            manufacturingPlan: this.domain.currentSelectedRecord,
-            businessUnit: this.userData.businessUnit,
-            workOrders: workOrders
-        }
+            "manufacturingPlan": this.domain.currentSelectedRecord,
+            "businessUnit":      this.userData.businessUnit,
+            "workOrders":        workOrders
+        };
 
         this.service.applyPriorReleasedManufacturingPlan(params).then(data => {
-            if(data.message) {
+            if (data.message) {
                 this.showWarningMessage(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
             }
         });
@@ -280,13 +276,13 @@ class MdManufacturingPlanController extends masterDataController {
 
     openWorkOrderFindForm() {
         let findForm = {
-            partNumber: this.domain.currentSelectedRecord.partNumber,
-            disablePartNumber: true,
-            partRevision: this.domain.currentSelectedRecord.partRevision,
-            disablePartRevision: true,
-            alternate: this.domain.currentSelectedRecord.alternate,
-            disableAlternate: true
-        }
+            "partNumber":          this.domain.currentSelectedRecord.partNumber,
+            "disablePartNumber":   true,
+            "partRevision":        this.domain.currentSelectedRecord.partRevision,
+            "disablePartRevision": true,
+            "alternate":           this.domain.currentSelectedRecord.alternate,
+            "disableAlternate":    true
+        };
         openWorkOrderFindForm(this, null, null, null, true, findForm, true);
         angular.element('WorkOrderFind').modal('show');
     }
