@@ -1,4 +1,4 @@
-// LINT_TAG FC71C7B3A57411983FCE3794764194C577B3AB58D9F69715061FBC13F60FCF3C
+// LINT_TAG 966C2E29351895EB756F811A27F7E8938388D84E52A510C80F5D20EFE2204BDC
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -10,6 +10,9 @@ import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
 import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
 import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
+import lombok.Getter;
+import lombok.Setter;
+
 import java.math.BigDecimal;
 import java.util.Date;
 
@@ -90,6 +93,12 @@ public class SFEWorkOrderDTO extends WorkOrderOperationsResponseDTO{
     private String partBuyer;
     private String partFamily;
     private String priorityRating;
+    @Getter
+    @Setter
+    private long planNumber;
+    @Getter
+    @Setter
+    private long planRevision;
     private long attachmentGrp;
 
     public SFEWorkOrderDTO () {

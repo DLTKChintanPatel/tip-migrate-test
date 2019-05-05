@@ -1,4 +1,4 @@
-// LINT_TAG 6BF71D5F5A52C6CE94508CD5774995D29ABCE999EF1DA9F164D36A2BAB197D02
+// LINT_TAG DE583027BEF8A322E234124163F33094D1B16C9D5C3F4B29F9C9F1ACEFE10B26
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -78,16 +78,16 @@ public class ShopFloorDAO extends BaseDAO {
 
     @Autowired
     private WorkOrderDAO workOrderDao;
-    
+
     @Autowired
     private WorkOrderOperationStepsDAO workOrderOperationStepsDao;
 
     @Autowired
     private GSerialAssignDAO gSerialAssignDao;
-    
+
     @Autowired
     private InspectionDAO inspectionDao;
-    
+
     public List<SFEWorkOrderDTO> getWorkOrderList ( String loginId, List<String> businessUnitList, String customer, QueryOptionsDTO qOptions, String rStatus ) {
         List<SFEWorkOrderDTO> response = new ArrayList<>();
 
@@ -149,6 +149,8 @@ public class ShopFloorDAO extends BaseDAO {
         sb.append( ") WO_SERIAL_COUNT, \n" );
         sb.append( "G_WORK_ORDERS.WAREHOUSE, \n" );
         sb.append( "G_ITEM_MASTER.FACTORY_CODE, \n" );
+        sb.append( "G_WORK_ORDERS.PLAN_NUMBER, \n" );
+        sb.append( "G_WORK_ORDERS.PLAN_REVISION, \n" );
         sb.append( "G_WORK_ORDERS.ATTACHMENT_GRP \n" );
         sb.append( "FROM G_WORK_ORDERS \n" );
 
@@ -269,7 +271,9 @@ public class ShopFloorDAO extends BaseDAO {
             }
             dto.setWarehouse( (String) item[48] );
             dto.setFactoryCode( (String) item[49] );
-            dto.setAttachmentGrp(( (BigDecimal) item[50] ).longValue());
+            dto.setPlanNumber(Objects.isNull(item[50]) ? 0L : ((BigDecimal) item[50]).longValue());
+            dto.setPlanRevision(Objects.isNull(item[51]) ? 0L : ((BigDecimal) item[51]).longValue());
+            dto.setAttachmentGrp(( (BigDecimal) item[52] ).longValue());
             response.add( dto );
         }
         return response;
@@ -662,7 +666,7 @@ public class ShopFloorDAO extends BaseDAO {
         List<SnSpecInstructions> response = cr.list();
         return response;
     }
-    
+
     public List<SnSpecInstructions> getSpecificInstructionsByPlan(long planNumber, long planRevision, List<String> businessUnitList, String rStatus) {
         StringBuilder sql = new StringBuilder(1024);
         sql.append("SELECT A.* FROM SN_SPEC_INSTRUCTIONS A");
@@ -678,11 +682,11 @@ public class ShopFloorDAO extends BaseDAO {
         sql.append("        WHERE A.BUSINESS_UNIT IN ( :businessUnitList )");
         sql.append("        AND EXT.PLAN_NUMBER = :planNumber");
         sql.append("        AND EXT.PLAN_REVISION = :planRevision");
-        
+
         if(!isNullorEmpty(rStatus)) {
             sql.append("        AND A.R_STATUS = :rStatus");
         }
-        
+
         Session session = sessionFactory.getCurrentSession();
         NativeQuery query = session.createNativeQuery(sql.toString(), SnSpecInstructions.class);
         query.setParameter("planNumber", planNumber);
@@ -691,9 +695,9 @@ public class ShopFloorDAO extends BaseDAO {
         if(!isNullorEmpty(rStatus)) {
             query.setParameter("rStatus", rStatus);
         }
-        
+
         List<SnSpecInstructions> specificInstructions = query.list();
-        
+
         return specificInstructions;
     }
 
@@ -850,8 +854,8 @@ public class ShopFloorDAO extends BaseDAO {
         sb.append( "G_ITEM_MASTER.COMM_REF_NUM,  \n" );
         sb.append( "G_ITEM_MASTER.PART_BUYER,  \n" );
         sb.append( "G_ITEM_MASTER.PART_FAMILY,  \n" );
-        sb.append( "G_CONTRACT.PRIORITY_RATING, \n" ); 
-        sb.append( "G_WORK_ORDERS.ATTACHMENT_GRP \n" ); 
+        sb.append( "G_CONTRACT.PRIORITY_RATING, \n" );
+        sb.append( "G_WORK_ORDERS.ATTACHMENT_GRP \n" );
         sb.append( "FROM G_WORK_ORDERS \n" );
         for ( String join : joins ) {
             sb.append( join );
@@ -1430,7 +1434,7 @@ public class ShopFloorDAO extends BaseDAO {
         this.updateGHostTrans(operationStep, serialNums);
 //        updateGHostTransDisp(aNonconformance, transId, masterBusinessUnit);
     }
-    
+
     private void updateGHostTrans(UpdateWorkOrderOperationStepsRequestDTO operationStepsReq, List<String> serialNums) throws SQLException, Exception {
         GWorkOrders workOrder = workOrderDao.getGWorkOrder(operationStepsReq.getWorkOrder(), operationStepsReq.getBusinessUnit());
         GWorkOrderOperationSteps steps = workOrderOperationStepsDao.getWOOperationStepsRecord(operationStepsReq.getWorkOrder(), operationStepsReq.getRouteRev(), operationStepsReq.getOperationCode(), operationStepsReq.getStepOrder(), operationStepsReq.getStepOrderSub(), operationStepsReq.getBusinessUnit());
@@ -1441,7 +1445,7 @@ public class ShopFloorDAO extends BaseDAO {
         gHostTrans.setDateCompleted(dateUtils.getCurrentDBDate());
         gHostTrans.setInspBy(""); //TODO
         gHostTrans.setBusinessUnit(operationStepsReq.getBusinessUnit());
-        
+
         String hostOrg = "";
         String opControlInspection = "F";
         String opControlManufacturing = "F";
@@ -1451,11 +1455,11 @@ public class ShopFloorDAO extends BaseDAO {
             if(!isNullorEmpty(workOrder.getHostOrganization())) {
                 hostOrg = workOrder.getHostOrganization();
             }
-            //If operation work order doesn't have host organization then get it from step 
+            //If operation work order doesn't have host organization then get it from step
             if(isNullorEmpty(hostOrg) && !isNullorEmpty(steps.getHostOrganization())) {
                 hostOrg = steps.getHostOrganization();
             }
-                        
+
             if(!isNullorEmpty(steps.getOpControlInspection())) {
                 opControlInspection = steps.getOpControlInspection();
             }
@@ -1482,7 +1486,7 @@ public class ShopFloorDAO extends BaseDAO {
         gHostTrans.setQtyScrap(BigDecimal.ZERO);
         gHostTrans.setQtyDestroyed(BigDecimal.ZERO);
         gHostTrans.setQtyMrb(BigDecimal.ZERO);
-        
+
         long gHostTransPk = inspectionDao.saveGHostTrans(gHostTrans);
         if(gHostTransPk != 0) {
             List<GSerialAssign> woSerials = gSerialAssignDao.getGSerialAssignRecords(operationStepsReq.getWorkOrder(), operationStepsReq.getBusinessUnit(), serialNums);
@@ -1499,7 +1503,7 @@ public class ShopFloorDAO extends BaseDAO {
                 gHostTransDisp.setgHostTransPk(gHostTransPk);
                 logger.log(Level.DEBUG, "save gHostTransDisp data");
                 inspectionDao.saveGHostTransDisp(gHostTransDisp);
-            }   
+            }
         }
     }
 
