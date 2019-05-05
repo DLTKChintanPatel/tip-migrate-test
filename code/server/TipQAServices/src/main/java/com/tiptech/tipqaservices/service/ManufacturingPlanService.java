@@ -1,4 +1,4 @@
-// LINT_TAG 87F4B967BCE54B4F9C58B98CF8A2525C09D4255B2462813FDE4F99CA158B6A3E
+// LINT_TAG 46F6A90E45A8C4D45C8EEF4A676577820831F0B98D58034CE23A4626710C1A21
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
@@ -455,7 +455,9 @@ public class ManufacturingPlanService {
         GManufacturingPlanAudit planHist = new GManufacturingPlanAudit();
         BeanUtils.copyProperties(plan, planHist);
         saveObjectList.add(planHist);
-        
+        if (!operationList.isEmpty()) {
+            saveObjectList.add(updateChangeEventForAll(req.getPlanNumber(), req.getPlanRevision(), businessUnitList, "O", "NEW"));
+        }
         operationDAO.saveObjectListOfOperationWithCapture(saveObjectList, operationList, null);
         
         response.setRouteCode(gRouteCodeDAO.getRouteCodeDetail(routeNew.getRouteCode(), routeNew.getRouteRev(), routeNew.getRoutingSequenceId(), businessUnitList, "A"));
@@ -563,6 +565,13 @@ public class ManufacturingPlanService {
         applyReqDto.setRouteCode(req.getRouteCode());
         applyReqDto.setBusinessUnit(req.getBusinessUnit());
         GRouteCode routeNew = routingCodeService.getSaveObjectListForApplyRouteUpdates(applyReqDto, saveObjectList);
+        
+        if (!operationList.isEmpty()) {
+            saveObjectList.add(updateChangeEventForAll(req.getPlanNumber(), req.getPlanRevision(), businessUnitList, "O", "NEW"));
+        }
+        if (!instructionList.isEmpty()) {
+            saveObjectList.add(updateChangeEventForAll(req.getPlanNumber(), req.getPlanRevision(), businessUnitList, "S", "NEW"));
+        }
         
         operationDAO.saveObjectListOfOperationWithCapture(saveObjectList, operationList, captureList, instructionList);
         
@@ -683,6 +692,24 @@ public class ManufacturingPlanService {
         }
         response.setManufacturingPlan(manufacturingPlanDAO.getLatestManufacturingPlan(req.getPlanNumber(), req.getBusinessUnit(), businessUnitList));
         return response;
+    }
+    
+    public GManufacturingChangeRecord updateChangeEventForRouting(GRouteCode routeCode, Long planNumber, Long planRevision, List<String> businessUnitList) throws SQLException {
+        return updateChangeEventForAll(planNumber, planRevision, businessUnitList, "R", routeCode.getPlanApprovalStatus());
+    }
+    
+    public GManufacturingChangeRecord updateChangeEventForAll(Long planNumber, Long planRevision, List<String> businessUnitList, String changeType, String status) throws SQLException {
+        List<GManufacturingChangeRecord> changeRecordList = manufacturingPlanDAO.getSummaryChangeEventRecord(
+                planNumber, 
+                planRevision, 
+                businessUnitList, 
+                changeType);
+        GManufacturingChangeRecord changeRecord = changeRecordList.get(0);
+        changeRecord.setApprovalStatus(status);
+        changeRecord.setDateModified(dateUtils.getCurrentDBDate());
+        changeRecord.setWhoModified(userInfo.getLoginId());
+        changeRecord.setChanged("T");
+        return changeRecord;
     }
     
     public SaveUpdateManufacturingPlanResponseDTO saveUpdateManufacturingPlan(SaveUpdateManufacturingPlanRequestDTO request) throws SQLException, InvalidParameterException, IOException {

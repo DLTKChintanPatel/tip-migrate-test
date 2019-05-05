@@ -1,6 +1,7 @@
-// LINT_TAG 9223E6FDD3CCECDCA8E8B29C1C38C2732CF17BD82518D68318E72A0528A0396
+// LINT_TAG DDECE068D907618650074A475A8B9337F4C7A42A8496C33E85CF37483BC81783
 package com.tiptech.tipqadatamodel.dao;
 
+import com.tiptech.tipqadatamodel.domain.GManufacturingChangeRecord;
 import com.tiptech.tipqadatamodel.domain.GManufacturingPlan;
 import com.tiptech.tipqadatamodel.domain.GManufacturingPlanAudit;
 import com.tiptech.tipqadatamodel.domain.GOperation;
@@ -391,5 +392,16 @@ public class ManufacturingPlanDAO extends BaseDAO{
         }
         
         return specificInstructions;
+    }
+    
+    public List<GManufacturingChangeRecord> getSummaryChangeEventRecord(Long planNumber, Long planRevision, List<String> businessUnitList, String changeEvent) {
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));
+        if(!isNullorEmpty(changeEvent)) {
+            conditions.add(new QueryCondition(ConditionType.EQ, "changeEvent", changeEvent));
+        }
+        conditions.add(new QueryCondition(ConditionType.EQ, "planNumber", planNumber));
+        conditions.add(new QueryCondition(ConditionType.EQ, "planRevision", planRevision));
+        return queryList(GManufacturingChangeRecord.class, conditions);
     }
 }
