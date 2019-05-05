@@ -1,4 +1,4 @@
-// LINT_TAG 37A5C41D01664D882AA48890CC1B8A25C9B7E51357DE11D47386FF45B75AC0C5
+// LINT_TAG 949523E34F1F093E2E90C044F196A2452EBAA42DF70CD28EA48A2C0E7D818A1B
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -695,8 +695,19 @@ public class ShopFloorService {
                 snSpecInstructionsExt.setPlanRevision(existingManufacturingPlanDto.getPlanRevision());  
             }
             shopFloorDAO.saveOrUpdate(snSpecInstructionsExt);
-            
-            response.setSnSpecificInstruction(specificInstructionToSave);
+            SFEInstructionDataRequestDTO sfeInstDataRequestDto = new SFEInstructionDataRequestDTO(specificInstructionToSave.getBusinessUnit(), 
+                                                                                                      specificInstructionToSave.getSpecInstSn(), 
+                                                                                                      specificInstructionToSave.getSpecInstRev());
+            List<SnSpecInstructions> specificInstructions = shopFloorDAO.getSpecificInstructions(sfeInstDataRequestDto, businessUnits, false);
+            if(specificInstructions != null && specificInstructions.size() > 0) {
+                specificInstructionToSave = specificInstructions.get(0);
+                specificInstructionToSave.setPlanNumber(snSpecInstructionsExt.getPlanNumber());
+                specificInstructionToSave.setPlanRevision(snSpecInstructionsExt.getPlanRevision());
+                specificInstructionToSave.setPlanApprovalStatus(snSpecInstructionsExt.getPlanApprovalStatus());
+                response.setSnSpecificInstruction(specificInstructionToSave);
+            } else {
+                response.setMessage("RECORD_NOT_FOUND");
+            }
         }
 
         return response;
