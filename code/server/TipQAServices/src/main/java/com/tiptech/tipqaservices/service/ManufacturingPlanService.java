@@ -1,4 +1,4 @@
-// LINT_TAG 7F26A6D82DE40C2A3BAFFBED303E2B0B87CB39DEA95A329679746857A3292C5D
+// LINT_TAG 87F4B967BCE54B4F9C58B98CF8A2525C09D4255B2462813FDE4F99CA158B6A3E
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
@@ -56,6 +56,8 @@ import com.tiptech.tipqaservices.dto.GdProjectToLoginListResponseDTO;
 import com.tiptech.tipqaservices.dto.GetContractListRequestDTO;
 import com.tiptech.tipqaservices.dto.ManufacturingPlanQueryListResponseDTO;
 import com.tiptech.tipqaservices.dto.GetRouteCodeByPlanRequestDTO;
+import com.tiptech.tipqaservices.dto.GetSpecificInstructiosForPlanRequestDTO;
+import com.tiptech.tipqaservices.dto.GetSpecificInstructiosForPlanResponseDTO;
 import com.tiptech.tipqaservices.dto.MfgPlanApplyRoutingStepsRequestDTO;
 import com.tiptech.tipqaservices.dto.RoutingStepRelationResponseDTO;
 import com.tiptech.tipqaservices.dto.RoutingUpdateRequestDTO;
@@ -1016,6 +1018,13 @@ public class ManufacturingPlanService {
             }
         }
         
+        return response;
+    }
+    
+    public GetSpecificInstructiosForPlanResponseDTO getSpecificInstructiosForPlan(GetSpecificInstructiosForPlanRequestDTO request) {
+        GetSpecificInstructiosForPlanResponseDTO response = new GetSpecificInstructiosForPlanResponseDTO();
+        List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
+        response.setSpecificInstructionList(manufacturingPlanDAO.getSpecificInstructiosForPlan(request.getPlanNumber(), request.getPlanRevision(), businessUnitList));
         return response;
     }
 }

@@ -1,4 +1,4 @@
-// LINT_TAG 213C2E3ED3675C0CF9D83F1D4BD661C3C2528A148C81484FF48B5641054AF093
+// LINT_TAG 9CE36E0747ECAA4676BA1B3BC2417BF188FD8306B83C041036553030D38C32D7
 package com.tiptech.tipqaweb.controller;
 
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
@@ -21,6 +21,8 @@ import com.tiptech.tipqaservices.dto.GdProjectToLoginListRequestDTO;
 import com.tiptech.tipqaservices.dto.GdProjectToLoginListResponseDTO;
 import com.tiptech.tipqaservices.dto.GetContractListRequestDTO;
 import com.tiptech.tipqaservices.dto.GetRouteCodeByPlanRequestDTO;
+import com.tiptech.tipqaservices.dto.GetSpecificInstructiosForPlanRequestDTO;
+import com.tiptech.tipqaservices.dto.GetSpecificInstructiosForPlanResponseDTO;
 import com.tiptech.tipqaservices.dto.RoutingStepRelationResponseDTO;
 import com.tiptech.tipqaservices.dto.ManufacturingPlanQueryListResponseDTO;
 import com.tiptech.tipqaservices.dto.MfgPlanApplyRoutingStepsRequestDTO;
@@ -353,6 +355,21 @@ public class ManufacturingPlanController {
             }
         } catch(Exception e) {
             response = new ApplyPriorManufacturingPlanResponseDTO();
+            response.setMessage(e.getMessage());
+            logger.error(e.getMessage(), e);
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "gd/getSpecificInstructiosForPlan", method = RequestMethod.PUT)
+    public GetSpecificInstructiosForPlanResponseDTO getSpecificInstructiosForPlan(@RequestBody GetSpecificInstructiosForPlanRequestDTO request) {
+        GetSpecificInstructiosForPlanResponseDTO response = null;
+        try{
+            if(request != null && request.validate()) {
+                response = manufacturingPlanService.getSpecificInstructiosForPlan(request);
+            }
+        } catch(Exception e) {
+            response = new GetSpecificInstructiosForPlanResponseDTO();
             response.setMessage(e.getMessage());
             logger.error(e.getMessage(), e);
         }

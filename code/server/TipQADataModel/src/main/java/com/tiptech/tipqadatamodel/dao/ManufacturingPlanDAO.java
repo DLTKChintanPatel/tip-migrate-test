@@ -1,4 +1,4 @@
-// LINT_TAG 2C2D21E856034072855D0C6FD1ED004CB873F0F0E63E8AD3FFD5C4B250D4EEB3
+// LINT_TAG 9223E6FDD3CCECDCA8E8B29C1C38C2732CF17BD82518D68318E72A0528A0396
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GManufacturingPlan;
@@ -6,6 +6,7 @@ import com.tiptech.tipqadatamodel.domain.GManufacturingPlanAudit;
 import com.tiptech.tipqadatamodel.domain.GOperation;
 import com.tiptech.tipqadatamodel.domain.GOperationExt;
 import com.tiptech.tipqadatamodel.domain.GOperationHist;
+import com.tiptech.tipqadatamodel.domain.SnSpecInstructions;
 import com.tiptech.tipqadatamodel.domain.ZNextId;
 import com.tiptech.tipqadatamodel.dto.ManufacturingPlanDTO;
 import com.tiptech.tipqadatamodel.dto.QueryOptionsDTO;
@@ -17,6 +18,7 @@ import java.util.Date;
 import java.util.List;
 import java.util.Map;
 import java.util.Objects;
+import java.util.stream.Collectors;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
 import org.hibernate.Transaction;
@@ -274,11 +276,11 @@ public class ManufacturingPlanDAO extends BaseDAO{
         return manufacturingPlan;
     }
     
-    public GManufacturingPlan getManufacturingPlan(long planNumber, long planRevision, List<String> businessUnit, String planApprovalStatus) {
+    public GManufacturingPlan getManufacturingPlan(long planNumber, long planRevision, List<String> businessUnitlist, String planApprovalStatus) {
         List<QueryCondition> conditions = new ArrayList();
         conditions.add(new QueryCondition(ConditionType.EQ, "planNumber", planNumber));
         conditions.add(new QueryCondition(ConditionType.EQ, "planRevision", planRevision));
-        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnit));
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitlist));
         if(!isNullorEmpty(planApprovalStatus)) {
             conditions.add(new QueryCondition(ConditionType.EQ, "planApprovalStatus", planApprovalStatus));
         }
@@ -348,5 +350,46 @@ public class ManufacturingPlanDAO extends BaseDAO{
         conditions.add(new QueryCondition(ConditionType.EQ, "planNumber", planNumber));
         conditions.add(new QueryCondition(ConditionType.EQ, "planRevision", planRevision));
         return querySingle(GOperation.class, conditions, session);
+    }
+    
+    public List<SnSpecInstructions> getSpecificInstructiosForPlan(long planNumber, long planRevision, List<String> businessUnitList) {
+        StringBuilder sql = new StringBuilder(1024);
+        sql.append("SELECT A.* FROM SN_SPEC_INSTRUCTIONS A");
+        sql.append("        LEFT JOIN SN_SPEC_INSTRUCTIONS_EXT EXT");
+        sql.append("        ON A.SPEC_INST_SN = EXT.SPEC_INST_SN");
+        sql.append("        AND A.BUSINESS_UNIT = EXT.BUSINESS_UNIT");
+        sql.append("        AND A.SPEC_INST_REV = EXT.SPEC_INST_REV");
+        sql.append("        INNER JOIN (SELECT SPEC_INST_SN, BUSINESS_UNIT, MAX(SPEC_INST_REV)SPEC_INST_REV");
+        sql.append("        FROM SN_SPEC_INSTRUCTIONS GROUP BY SPEC_INST_SN, BUSINESS_UNIT) B ");
+        sql.append("        ON A.SPEC_INST_SN = B.SPEC_INST_SN");
+        sql.append("        AND A.SPEC_INST_REV = B.SPEC_INST_REV");
+        sql.append("        AND A.BUSINESS_UNIT = B.BUSINESS_UNIT");
+        sql.append("        WHERE A.R_STATUS = 'A'");
+        sql.append("        AND A.BUSINESS_UNIT IN ( :businessUnitList )");
+        sql.append("        AND EXT.PLAN_NUMBER = :planNumber");
+        sql.append("        AND EXT.PLAN_REVISION = :planRevision");
+        
+        Session session = sessionFactory.getCurrentSession();
+        NativeQuery query = session.createNativeQuery(sql.toString(), SnSpecInstructions.class);
+        query.setParameter("businessUnitList", businessUnitList);
+        query.setParameter("planNumber", planNumber);
+        query.setParameter("planRevision", planRevision);
+        
+        List<SnSpecInstructions> specificInstructions = query.list();
+        
+        GManufacturingPlan manufacturingPlan = getManufacturingPlan(planNumber, planRevision, businessUnitList, null);
+        
+        if(manufacturingPlan != null && specificInstructions != null) {
+            specificInstructions = specificInstructions.stream()
+                    .map(item -> {
+                        item.setPlanNumber(manufacturingPlan.getPlanNumber());
+                        item.setPlanRevision(manufacturingPlan.getPlanRevision());
+                        item.setPlanApprovalStatus(manufacturingPlan.getPlanApprovalStatus());
+                        return item;
+                    })
+                    .collect(Collectors.toList());
+        }
+        
+        return specificInstructions;
     }
 }

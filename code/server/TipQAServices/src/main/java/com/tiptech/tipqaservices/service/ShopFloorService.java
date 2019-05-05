@@ -1,4 +1,4 @@
-// LINT_TAG BC97F7BBDD136011E34FE0710EB5BB42F93E10D0B5EF7D2807614EC4B1408358
+// LINT_TAG 37A5C41D01664D882AA48890CC1B8A25C9B7E51357DE11D47386FF45B75AC0C5
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -594,13 +594,13 @@ public class ShopFloorService {
                                                                                                       specificInstructionToSave.getSpecInstSn(), 
                                                                                                       specificInstructionToSave.getSpecInstRev());
                 
-                if(!isNull(specificInstructionToSave.getPlanNumber())){
+                if(!isNull(specificInstructionToSave.getPlanNumber()) && isNull(specificInstructionToSave.getPlanRevision())){
                     existingManufacturingPlanDto = manufacturingPlanDAO.getLatestManufacturingPlan(specificInstructionToSave.getPlanNumber(), specificInstructionToSave.getBusinessUnit(), businessUnits);
+                    if(isNull(existingManufacturingPlanDto)){
+                        response.setMessage("INVALID_PLAN_NUMBER");
+                        return response;
+                    }
                 }
-                if(isNull(existingManufacturingPlanDto)){
-                    response.setMessage("INVALID_PLAN_NUMBER");
-                    return response; 
-                } 
                 
                 List<SnSpecInstructions> existingInstructions = shopFloorDAO.getSpecificInstructions(sfeInstDataRequestDto, businessUnits, false);
                 if(existingInstructions.size() > 0) {
@@ -688,21 +688,15 @@ public class ShopFloorService {
             specificInstructionToSave.setDateModified(dateUtils.getCurrentDBDate());
             specificInstructionToSave.setWhoModified(userInfo.getLoginId());
             shopFloorDAO.saveOrUpdateSpecificInstruction(specificInstructionToSave, true);
-            response.setSnSpecificInstruction(specificInstructionToSave);
             
             SnSpecInstructionsExt snSpecInstructionsExt = new SnSpecInstructionsExt();
-            snSpecInstructionsExt.setSpecInstSn(specificInstructionToSave.getSpecInstSn());
-            snSpecInstructionsExt.setSpecInstRev(specificInstructionToSave.getSpecInstRev());
-            snSpecInstructionsExt.setBusinessUnit(specificInstructionToSave.getBusinessUnit());
-            snSpecInstructionsExt.setSnSpecInstructionsPk(specificInstructionToSave.getSnSpecInstructionsPk());
-            snSpecInstructionsExt.setPlanNumber(specificInstructionToSave.getPlanNumber());
-            if(!isNull(specificInstructionToSave.getPlanRevision())){
-                snSpecInstructionsExt.setPlanRevision(specificInstructionToSave.getPlanRevision());
-            } else {
-                snSpecInstructionsExt.setPlanRevision(existingManufacturingPlanDto.getPlanRevision());
+            PropertyHelper.copyProperties(specificInstructionToSave, snSpecInstructionsExt);
+            if(!isNull(existingManufacturingPlanDto)){
+                snSpecInstructionsExt.setPlanRevision(existingManufacturingPlanDto.getPlanRevision());  
             }
-            snSpecInstructionsExt.setPlanApprovalStatus(specificInstructionToSave.getPlanApprovalStatus());
             shopFloorDAO.saveOrUpdate(snSpecInstructionsExt);
+            
+            response.setSnSpecificInstruction(specificInstructionToSave);
         }
 
         return response;
