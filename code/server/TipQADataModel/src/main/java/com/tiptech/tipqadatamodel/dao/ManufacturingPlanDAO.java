@@ -1,4 +1,4 @@
-// LINT_TAG DDECE068D907618650074A475A8B9337F4C7A42A8496C33E85CF37483BC81783
+// LINT_TAG 15F680C42674D3C7CE3BC66F84D7D7E67BA4EA8E0D036A0250C84DA611CA1D0B
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GManufacturingChangeRecord;
@@ -365,8 +365,7 @@ public class ManufacturingPlanDAO extends BaseDAO{
         sql.append("        ON A.SPEC_INST_SN = B.SPEC_INST_SN");
         sql.append("        AND A.SPEC_INST_REV = B.SPEC_INST_REV");
         sql.append("        AND A.BUSINESS_UNIT = B.BUSINESS_UNIT");
-        sql.append("        WHERE A.R_STATUS = 'A'");
-        sql.append("        AND A.BUSINESS_UNIT IN ( :businessUnitList )");
+        sql.append("        WHERE A.BUSINESS_UNIT IN ( :businessUnitList )");
         sql.append("        AND EXT.PLAN_NUMBER = :planNumber");
         sql.append("        AND EXT.PLAN_REVISION = :planRevision");
         

@@ -1,4 +1,4 @@
-// LINT_TAG 46F6A90E45A8C4D45C8EEF4A676577820831F0B98D58034CE23A4626710C1A21
+// LINT_TAG A7724009F91343E95CF3ADA07A2912B291575B0503B52F0FD669022F6E4A6ABA
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
@@ -39,6 +39,8 @@ import com.tiptech.tipqadatamodel.dto.OperationCodeQueryResponseDTO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
 import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
+import com.tiptech.tipqaservices.dto.AddOperationCodeToPlanRequestDTO;
+import com.tiptech.tipqaservices.dto.AddOperationCodeToPlanResponseDTO;
 import com.tiptech.tipqaservices.dto.ApplyPriorManufacturingPlanRequestDTO;
 import com.tiptech.tipqaservices.dto.ApplyPriorManufacturingPlanResponseDTO;
 import com.tiptech.tipqaservices.dto.CancelManufacturingaPlanRequestDTO;
@@ -1052,6 +1054,15 @@ public class ManufacturingPlanService {
         GetSpecificInstructiosForPlanResponseDTO response = new GetSpecificInstructiosForPlanResponseDTO();
         List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
         response.setSpecificInstructionList(manufacturingPlanDAO.getSpecificInstructiosForPlan(request.getPlanNumber(), request.getPlanRevision(), businessUnitList));
+        return response;
+    }
+    
+    public AddOperationCodeToPlanResponseDTO addOperationCodeToPlan(AddOperationCodeToPlanRequestDTO request) {
+        AddOperationCodeToPlanResponseDTO response = new AddOperationCodeToPlanResponseDTO();
+        List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
+        GOperation operation = request.getOperation();
+        operationDAO.saveOrUpdateOperationCode(request.getOperation(), false);
+        response.setOperation(operationDAO.getOperation(operation.getOperationCode(), operation.getPlanNumber(), operation.getPlanRevision(), businessUnitList));
         return response;
     }
 }

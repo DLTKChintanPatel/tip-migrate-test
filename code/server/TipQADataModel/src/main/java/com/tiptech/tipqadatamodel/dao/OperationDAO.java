@@ -1,4 +1,4 @@
-// LINT_TAG 8F7C0273A0F1923A6539B8701126370BF5CCBEB2041185F42C748D0FBC820C4A
+// LINT_TAG AD583B9F724370EA542C95E4BC42154CC6DB96C0B478256708404C9F056965C6
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GOperation;
@@ -265,6 +265,10 @@ public class OperationDAO extends BaseDAO {
             cr.add(Restrictions.eq("useForFaiProcessing", request.getUseForFaiProcessing()));
         }
         
+        if(request.getPlanNumber() != null) {
+            cr.add(Restrictions.eq("planRevision", request.getPlanRevision()));
+        }
+        
         Disjunction appliesToOr = Restrictions.disjunction();
         int cnt = 0;
           
@@ -417,7 +421,7 @@ public class OperationDAO extends BaseDAO {
         List<GOperationExt> extensions = getOperationCodeExtensionList(session, businessUnitList, null);
         for(GOperation gOp : operations){
             for(GOperationExt ext : extensions){
-                if(ext.getOperationCode().equals(gOp.getOperationCode())
+                if(ext != null && ext.getOperationCode().equals(gOp.getOperationCode())
                    && ext.getBusinessUnit().equals(gOp.getBusinessUnit())
                    && ext.getPlanNumber().equals(gOp.getPlanNumber())
                    && ext.getPlanRevision().equals(gOp.getPlanRevision())){

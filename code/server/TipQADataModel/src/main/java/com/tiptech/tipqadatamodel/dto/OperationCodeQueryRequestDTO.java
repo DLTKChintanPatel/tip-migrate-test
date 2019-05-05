@@ -1,4 +1,4 @@
-// LINT_TAG CA7DF0281CA8520A9800025A2492A85F5E81A8962C832E3AB398531A1BFD651A
+// LINT_TAG 3508F84AAA9506EBFDEFCA2F87E9C4FAAF6CE1286898A7094666062BF30EB605
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -43,6 +43,7 @@ public class OperationCodeQueryRequestDTO {
     private String segmentType;
     private String segmentName;
     private Long planNumber;
+    private Long planRevision;
     private String commonOperation;
     //list of operations
     private List<String> opCodeList = new ArrayList<>();
@@ -292,5 +293,12 @@ public class OperationCodeQueryRequestDTO {
     public void setCommonOperation(String commonOperation) {
         this.commonOperation = commonOperation;
     }
-    
+
+    public void setPlanRevision(Long planRevision) {
+        this.planRevision = planRevision;
+    }
+
+    public Long getPlanRevision() {
+        return planRevision;
+    }
 }

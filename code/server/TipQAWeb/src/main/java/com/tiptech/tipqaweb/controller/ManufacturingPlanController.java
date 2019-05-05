@@ -1,10 +1,12 @@
-// LINT_TAG 9CE36E0747ECAA4676BA1B3BC2417BF188FD8306B83C041036553030D38C32D7
+// LINT_TAG FEB21F73AF35668AD682D135EA52984D9F6806911958243DF6DF472A623599E9
 package com.tiptech.tipqaweb.controller;
 
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import com.tiptech.tipqadatamodel.dto.GetContractRequestDTO;
 import com.tiptech.tipqadatamodel.dto.OperationCodeQueryResponseDTO;
 import com.tiptech.tipqadatamodel.dto.QueryRequestDTO;
+import com.tiptech.tipqaservices.dto.AddOperationCodeToPlanRequestDTO;
+import com.tiptech.tipqaservices.dto.AddOperationCodeToPlanResponseDTO;
 import com.tiptech.tipqaservices.dto.ApplyPriorManufacturingPlanRequestDTO;
 import com.tiptech.tipqaservices.dto.ApplyPriorManufacturingPlanResponseDTO;
 import com.tiptech.tipqaservices.dto.CancelManufacturingaPlanRequestDTO;
@@ -370,6 +372,21 @@ public class ManufacturingPlanController {
             }
         } catch(Exception e) {
             response = new GetSpecificInstructiosForPlanResponseDTO();
+            response.setMessage(e.getMessage());
+            logger.error(e.getMessage(), e);
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "gd/addOperationCodeToPlan", method = RequestMethod.PUT)
+    public AddOperationCodeToPlanResponseDTO addOperationCodeToPlan(AddOperationCodeToPlanRequestDTO request) {
+        AddOperationCodeToPlanResponseDTO response = null;
+        try{
+            if(request != null && request.validate()) {
+                response = manufacturingPlanService.addOperationCodeToPlan(request);
+            }
+        } catch(Exception e) {
+            response = new AddOperationCodeToPlanResponseDTO();
             response.setMessage(e.getMessage());
             logger.error(e.getMessage(), e);
         }
