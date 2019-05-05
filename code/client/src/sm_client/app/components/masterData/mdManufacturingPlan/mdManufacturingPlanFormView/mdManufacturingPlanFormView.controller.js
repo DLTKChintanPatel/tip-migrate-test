@@ -1,10 +1,15 @@
-// LINT_TAG 744829649A291B7D5043E94F7F20B9EBD508340DCD1742C0AFA47B608085B932
+// LINT_TAG 38DBA0FB67C147926118C0D54D9E0529C6B6B62B73939222BB23D54B498B5763
 'use strict';
 
 import MdManufacturingPlanController from '../mdManufacturingPlan.controller';
 import GridController from '../../../grid/grid.controller';
-import { getGridInstance, gridDoubleClick } from '../../../grid/grid.controller';
-import { openPartNumberFindForm } from '../../../common/partNumberFindForm/partNumberFindForm.controller';
+import {
+    getGridInstance,
+    gridDoubleClick
+} from '../../../grid/grid.controller';
+import {
+    openPartNumberFindForm
+} from '../../../common/partNumberFindForm/partNumberFindForm.controller';
 
 class MdManufacturingPlanFormViewController extends MdManufacturingPlanController {
     constructor(dataService, mdManufacturingPlanDomain, mdManufacturingPlanFormViewService, $state, $stateParams, $q, $scope, $timeout, $compile, messageDialogBoxService) {
@@ -40,10 +45,14 @@ class MdManufacturingPlanFormViewController extends MdManufacturingPlanControlle
 
         this.loading = false;
         let editableChangeComments = document.getElementById('changeComments');
-        editableChangeComments.addEventListener('input', () => { this.updatememoText('#changeComments'); });
+        editableChangeComments.addEventListener('input', () => {
+            this.updatememoText('#changeComments');
+        });
 
         let editablePlanComments = document.getElementById('planComments');
-        editablePlanComments.addEventListener('input', () => { this.updatememoText('#planComments'); });
+        editablePlanComments.addEventListener('input', () => {
+            this.updatememoText('#planComments');
+        });
 
         this.scope.$on('CHANGE_COMMENTS_RECORD_CHANGED', (event, arg) => {
             this.initializeAttachmentBar();
@@ -72,7 +81,7 @@ class MdManufacturingPlanFormViewController extends MdManufacturingPlanControlle
     loadPlanningTypeList() {
         let params = {
             "businessUnit": this.userData.businessUnit,
-            "rStatus": 'A'
+            "rStatus":      'A'
         };
         this.mdManufacturingPlanFormViewService.getGPlanningTypeList(params).then(data => {
             if (data.message) {
@@ -94,7 +103,7 @@ class MdManufacturingPlanFormViewController extends MdManufacturingPlanControlle
     loadPlanningApprovalTypeList() {
         let params = {
             "businessUnit": this.userData.businessUnit,
-            "rStatus": 'A'
+            "rStatus":      'A'
         };
         this.mdManufacturingPlanFormViewService.getGPlanningApprovalTypeList(params).then(data => {
             if (data.message) {
@@ -130,10 +139,12 @@ class MdManufacturingPlanFormViewController extends MdManufacturingPlanControlle
     }
 
     updatememoText(commentsId) {
-        if(!this.loading && $(commentsId).html() != this.domain.currentSelectedRecord.memoText) {
+        if (!this.loading && $(commentsId).html() != this.domain.currentSelectedRecord.memoText) {
             commentsId == '#changeComments' ? this.domain.changeCommentsTextEdited = true : this.domain.planCommentsTextEdited = true;
             this.domain.currentSelectedRecord.memoText = $(commentsId).html();
-            setTimeout(() => { this.dataModified(); }, 0);
+            setTimeout(() => {
+                this.dataModified();
+            }, 0);
         }
     }
 
@@ -147,8 +158,8 @@ class MdManufacturingPlanFormViewController extends MdManufacturingPlanControlle
                 "businessUnit": this.domain.currentSelectedRecord.businessUnit
             };
             if (ManufacturingPlanCommentsRequestDto.mtsn != null && ManufacturingPlanCommentsRequestDto.mtsn != 0) {
-                this.mdManufacturingPlanFormViewService.getMemoText( ManufacturingPlanCommentsRequestDto ).then( data => {
-                    if(data.message) {
+                this.mdManufacturingPlanFormViewService.getMemoText(ManufacturingPlanCommentsRequestDto).then(data => {
+                    if (data.message) {
                         let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
                         this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                     } else {
@@ -156,7 +167,9 @@ class MdManufacturingPlanFormViewController extends MdManufacturingPlanControlle
                         commentsId == '#changeComments' ? this.domain.changeCommentsTextEdited = false : this.domain.planCommentsTextEdited = false;
                         this.domain.currentSelectedRecord.memoText = data.memoHtml;
                         $(commentsId).html(data.memoHtml);
-                        setTimeout(() => { this.loading = false; }, 300);
+                        setTimeout(() => {
+                            this.loading = false;
+                        }, 300);
                     }
                 });
             } else {
@@ -168,8 +181,8 @@ class MdManufacturingPlanFormViewController extends MdManufacturingPlanControlle
     }
 
     loadData() {
-        if(this.domain.manufacturingPlanList) {
-            this.manufacturingPlanListGridData = this.domain.manufacturingPlanList;  
+        if (this.domain.manufacturingPlanList) {
+            this.manufacturingPlanListGridData = this.domain.manufacturingPlanList;
         }
     }
 
@@ -197,10 +210,10 @@ class MdManufacturingPlanFormViewController extends MdManufacturingPlanControlle
             $.each(columns, function (index, col) {
                 if (col.dataField === 'changeEvent') {
                     col.cellTemplate = (container, options) => {
-                        self.checkBoxVal = (options.data.changed == 'T')? true : false;
-                        if(options.data.changeEvent == "R") {
+                        self.checkBoxVal = (options.data.changed == 'T') ? true : false;
+                        if (options.data.changeEvent == "R") {
                             self.changeEventLevel = self.vari[0].ROUTING;
-                        } else if(options.data.changeEvent == "S") {
+                        } else if (options.data.changeEvent == "S") {
                             self.changeEventLevel = self.vari[0].SPECIFIC_INSTRUCTIONS;
                         } else {
                             self.changeEventLevel = self.vari[0].OPERATION_CODE;
@@ -217,37 +230,36 @@ class MdManufacturingPlanFormViewController extends MdManufacturingPlanControlle
         return gridConfig;
     }
 
-    getListGridColumns(lang){
-        let columns = [
-           {            
-               alignment: 'center',
-               dataField: 'changeEvent',
-               caption: lang.CHANGE_EVENT
-           },
-           {
-               alignment: 'center',
-               dataField: 'whoModified',
-               caption: lang.REVISED_BY
-           },
-           {
-               alignment: 'center',
-               dataField: 'dateModified',
-               dataType: 'date',
-               caption: lang.DATE_REVISED
-           },
-           {
-               alignment: 'center',
-               dataField: 'businessUnit',
-               caption: lang.BUSINESS_UNIT
-           },
-           {
-               alignment: 'center',
-               dataField: 'approvalStatus',
-               caption: lang.APPROVAL_STATUS
-           }
-       ];
-       return columns;
-   }
+    getListGridColumns(lang) {
+        let columns = [ {
+            "alignment": 'center',
+            "dataField": 'changeEvent',
+            "caption":   lang.CHANGE_EVENT
+        },
+        {
+            "alignment": 'center',
+            "dataField": 'whoModified',
+            "caption":   lang.REVISED_BY
+        },
+        {
+            "alignment": 'center',
+            "dataField": 'dateModified',
+            "dataType":  'date',
+            "caption":   lang.DATE_REVISED
+        },
+        {
+            "alignment": 'center',
+            "dataField": 'businessUnit',
+            "caption":   lang.BUSINESS_UNIT
+        },
+        {
+            "alignment": 'center',
+            "dataField": 'approvalStatus',
+            "caption":   lang.APPROVAL_STATUS
+        }
+        ];
+        return columns;
+    }
 
     partNumberFindFormGridClickOK(selectedRows) {
         angular.element('#partNumberQuery').modal('hide');
@@ -268,41 +280,46 @@ class MdManufacturingPlanFormViewController extends MdManufacturingPlanControlle
         openPartNumberFindForm(this, true);
     }
 
-   saveData() {
-       this.domain.currentSelectedRecord.priorPlanOnHold = this.domain.currentSelectedRecord.priorPlanOnHoldValue == true ? 'T' : 'F';
+    saveData() {
+        this.domain.currentSelectedRecord.priorPlanOnHold = this.domain.currentSelectedRecord.priorPlanOnHoldValue == true ? 'T' : 'F';
         let params = {
-            manufacturingPlan: this.domain.currentSelectedRecord,
-            businessUnit: this.domain.currentSelectedRecord.businessUnit
+            "manufacturingPlan": this.domain.currentSelectedRecord,
+            "businessUnit":      this.domain.currentSelectedRecord.businessUnit
         };
 
         this.mdManufacturingPlanFormViewService.saveUpdateManufacturingPlan(params).then(data => {
-            if(data.message) {
+            if (data.message) {
                 let message = data.message;
                 if (message == 'ENTER_VALID_PART_NUMBER') {
                     $("#partNumber").focus();
                     this.showWarningMessage(message, this.enums.MESSAGE_DIALOG_BOX.OK);
-                } else if(message == 'MANUFACTURING_PLAN_REQUIRED') {
+                } else if (message == 'MANUFACTURING_PLAN_REQUIRED') {
                     this.showWarningMessage(message, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
-                        if(response == "YES") {
-
-                        } else if(response == "NO") {
-
+                        if (response == "YES") {
+                            1 == 1; //TODO:
+                        } else if (response == "NO") {
+                            1 == 1; //TODO:
                         }
-                    })
+                    });
+                } else if (message == "DUPLICATE_MANUFACTURING_PLAN") {
+                    this.showWarningMessage(message, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
+                        $("#partRevisionMfg").focus();
+                    });
+                } else {
+                    this.showWarningMessage(message, this.enums.MESSAGE_DIALOG_BOX.OK);
                 }
-                
             } else if (data.manufacturingPlan) {
                 data.manufacturingPlan.priorPlanOnHoldValue = data.manufacturingPlan.priorPlanOnHold == 'T' ? true : false;
                 this.domain.currentSelectedRecord = data.manufacturingPlan;
                 let index = this.domain.manufacturingPlanListGridData.findIndex(item => item.gManufacturingPlanPk == this.domain.currentSelectedRecord.gManufacturingPlanPk);
-                if(index != -1) {
+                if (index != -1) {
                     this.domain.manufacturingPlanListGridData[index] = this.domain.currentSelectedRecord;
                 } else {
                     this.domain.manufacturingPlanListGridData.push(this.domain.currentSelectedRecord);
                 }
 
                 index = this.domain.manufacturingPlanListGridDataResult.findIndex(item => item.gManufacturingPlanPk == this.domain.currentSelectedRecord.gManufacturingPlanPk);
-                if(index != -1) {
+                if (index != -1) {
                     this.domain.manufacturingPlanListGridDataResult[index] = this.domain.currentSelectedRecord;
                 } else {
                     this.domain.manufacturingPlanListGridDataResult.push(this.domain.currentSelectedRecord);

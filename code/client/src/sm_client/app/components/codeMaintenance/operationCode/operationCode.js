@@ -1,4 +1,4 @@
-// LINT_TAG 818C8430E1F3F53FDA44DC8005A8902601097E2D594BE0C253D7C736E57ACE35
+// LINT_TAG 98E39626A6602AE67BB076713539DAFACB691FD228163991B38897B85BE02814
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -20,7 +20,7 @@ import operationCodeDetails from './operationCodeDetails/operationCodeDetails';
 import operationCustomDataCapture from './operationCustomDataCapture/operationCustomDataCapture';
 import operationCodeSkillLevelRelation from './operationCodeSkillLevelRelation/operationCodeSkillLevelRelation';
 import operationCodeDefectRelation from './operationCodeDefectRelation/operationCodeDefectRelation';
-import dataSegment from './../../../components/codeMaintenance/dataSegment/dataSegment';
+import dataSegment from '../dataSegment/dataSegment';
 
 let operationCode = angular.module('app.operationcode', [
     'ui.router',

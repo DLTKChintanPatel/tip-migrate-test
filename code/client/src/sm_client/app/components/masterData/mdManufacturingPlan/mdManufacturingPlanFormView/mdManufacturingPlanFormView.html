@@ -17,7 +17,7 @@
                     </div>
                     <div class="col-md-4">
                         <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].PART_REVISION}}">{{vm.vari[0].PART_REVISION}}</label><span class="required">*</span>
-                        <input type="text" class="form-control input-sm" ng-model="vm.domain.currentSelectedRecord.partRevision" ng-disabled="vm.domain.isScreenReadOnly || vm.domain.currentSelectedRecord.planApprovalStatus != 'NEW'">
+                        <input id="partRevisionMfg" type="text" class="form-control input-sm" ng-model="vm.domain.currentSelectedRecord.partRevision" ng-disabled="vm.domain.isScreenReadOnly || vm.domain.currentSelectedRecord.planApprovalStatus != 'NEW'">
                     </div>
                 </div>
                 <div class="row">
