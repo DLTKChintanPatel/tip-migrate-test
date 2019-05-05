@@ -40,14 +40,14 @@
                             </div>
                             <div class="col-sm-4">
                                 <label>{{vm.vari[0].PART_NUMBER}}</label>
-                                <input type="text" class="form-control" ng-disabled="vm.forcedPartNumber != ''" ng-model="vm.findForm.partNumber" list="pnList" />
+                                <input type="text" class="form-control" ng-disabled="vm.forcedPartNumber != '' || vm.findForm.disablePartNumber" ng-model="vm.findForm.partNumber" list="pnList" />
                                 <datalist id="pnList">
                                     <option ng-repeat="pnData in vm.pnMRU" value="{{pnData}}"></option>
                                 </datalist>
                             </div>
                             <div class="col-sm-4">
                                 <label>{{vm.vari[0].PART_REVISION}}</label>
-                                <input type="text" class="form-control" ng-model="vm.findForm.partRevision" />
+                                <input type="text" class="form-control" ng-model="vm.findForm.partRevision" ng-disabled = "vm.findForm.disablePartRevision"/>
                             </div>
                         </div>
                         <div class="row margin-btn-rows">
@@ -128,6 +128,20 @@
                                         <i class="glyphicon glyphicon-info-sign" />
                                     </span>
                                 </div>
+                            </div>
+                        </div>
+                        <div class="row margin-btn-rows">
+                            <div class="col-sm-4">
+                                <label>{{vm.vari[0].PLAN_NUMBER}}</label>
+                                <input type="text" class="form-control" ng-model="vm.findForm.planNumber" />
+                            </div>
+                            <div class="col-sm-4">
+                                <label>{{vm.vari[0].PLAN_REVISION}}</label>
+                                <input type="text" class="form-control" ng-model="vm.findForm.planRevision" />
+                            </div>
+                            <div class="col-sm-4">
+                                <label>{{vm.vari[0].ALTERNATE}}</label>
+                                <input type="text" class="form-control" ng-model="vm.findForm.alternate" ng-disabled = "vm.findForm.alternate"/>
                             </div>
                         </div>
                         <div class="row margin-btn-rows">
