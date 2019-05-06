@@ -10,12 +10,12 @@ class PlanningApprovalTypeListService {
         let columns = [
             {
                 alignment: 'center',
-                dataField: 'programCode',
-                caption: lang.PROGRAM,
+                dataField: 'planningApprovalType',
+                caption: lang.APPROVAL_TYPE,
             },
             {
                 alignment: 'center',
-                dataField: 'programDesc',
+                dataField: 'planningApprovalDesc',
                 caption: lang.DESCRIPTION,
             },
             {
@@ -27,6 +27,7 @@ class PlanningApprovalTypeListService {
                 alignment: 'center',
                 dataField: 'dateModified',
                 caption: lang.DATE_REVISED,
+                dataType: 'date'
             },
             {
                 alignment: 'center',

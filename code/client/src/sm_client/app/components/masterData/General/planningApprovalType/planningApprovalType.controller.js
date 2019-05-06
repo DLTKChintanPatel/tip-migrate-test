@@ -29,6 +29,19 @@ class PlanningApprovalTypeController extends ComponentController {
             self.vari = self.dataService.returnLanguage();
         });
 
+        $scope.$on('tip:logout', (event) => {
+            this.removeOrAddListeners(false);
+            var doLogout = this.cleanup("tip:logout");
+            if (angular.isUndefined(doLogout)) {
+                doLogout = true;
+            }
+            if (doLogout) {
+                this.logout(true);
+            } else {
+                this.springlogout();
+            }
+        });
+        
 
         if ( this.userData.menuAccessMap.MDfrmPlanningApprovalType953.accessType == "V" || !this.userData.menuAccessMap.MDfrmPlanningApprovalType953.accessType ) {
             this.domain.screenIsViewOnly = true;
@@ -75,16 +88,20 @@ class PlanningApprovalTypeController extends ComponentController {
         this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
             .then(response => {
                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
-                    let record = this.domain.currentSelectedRecord;
+                    const params = {
+                        businessUnit: this.userData.businessUnit,
+                        plannApprTypePk: this.domain.currentSelectedRecord.gPlanningApprovalTypePk 
+                    };
+                    
                     this.planningApprovalTypeService
-                        .deleteOrReactivateApprovalType(record).then(response2 => {
+                        .deleteOrReactivateApprovalType(params).then(response2 => {
                             if (response2.message) {
                                 this.messageDialogBoxService.show(response2.message,
                                     this.enums.MESSAGE_DIALOG_BOX.OK)
                             }
                             else {
                                 this.domain.recordDeleted();
-                                this.scope.$broadcast('DM_CATEGORY_DELETED');
+                                this.scope.$broadcast('APPROVAL_TYPE_DELETED');
                             }
                         })
                 }
@@ -102,8 +119,5 @@ class PlanningApprovalTypeController extends ComponentController {
         this.domain.setBrowseModeBtnState();
         this.scope.$broadcast('APPROVAL_TYPE_RECORD_CHANGED');
     }
-
-
-
 }
 export default PlanningApprovalTypeController;

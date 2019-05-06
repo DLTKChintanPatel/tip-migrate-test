@@ -7,7 +7,7 @@ class PlanningApprovalTypeService {
     }
 
     deleteOrReactivateApprovalType(params){
-        return this.dataService.deleteOrReactivateDmCategory(params).then(result => result.data);
+        return this.dataService.deleteOrReactivateGPlanningApprovalType(params).then(result => result.data);
     }
 
 	

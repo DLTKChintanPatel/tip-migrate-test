@@ -8,24 +8,20 @@ class PlanningApprovalTypeFormViewService {
     }
 
     getApprovalGroupRelationList(params) {
-        //TODO
-        return this.dataService.getDMCatToApprovalList(params).then(result => result.data);
+        return this.dataService.getGPlanApprovalGroupList(params).then(result => result.data);
     }
 
     saveUpdateApprovalGroup(params) {
-        //TODO
-        return this.dataService.updateDMCatToApproval(params).then(result => result.data);
+        return this.dataService.saveUpdateGPlanApprovalGroup(params).then(result => result.data);
     }
 
     deleteApprovalGroup(params) {
-        //TODO
-        return this.dataService.deleteDMCatToApprovalRecord(params).then(result => result.data);
+        return this.dataService.deleteGPlanApprovalGroup(params).then(result => result.data);
     }
 
     saveUpdatePlanningApprovalType(params)
     {
-        //TODO
-        return this.dataService.saveDmCategoryData(params).then(result => result.data);
+        return this.dataService.saveUpdateGPlanningApprovalType(params).then(result => result.data);
     }
 
     getGridColumns(lang){

@@ -13,19 +13,16 @@ class PlanningApprovalTypeDomain{
         AP.set( this, {} );
         this.recordEdited = false;
         this.newRecord = false;
-        this.originalApprovalTypeGridData = [];
-        this.currentApprovalTypeRecordIndex = 0;
-        this.currentSelectedApprovalTypeRecord = {};
+        this.gridData = [];
+        this.currentRecordIndex = 0;
+        this.currentSelectedRecord = {};
         this.screenIsViewOnly = false;
         this.relationDataEdited = false;
-        this.queryData = {
+        this.queryModel = {
             active: true
         };
     }
-
-    dumpToLog () {
-        $log.info( 'planningApprovalTypeDomain ', AP.get( this ) );
-    }
+    
     setUserData(data){
         this.userData = data;
     }
@@ -150,10 +147,10 @@ class PlanningApprovalTypeDomain{
     resetQueryModel() {
         this.queryModel = {
             active: true,
-            approvalType: '',
-            approvalDesc: '',
+            planningApprovalType: '',
+            planningApprovalDesc: '',
             approvalGroup: ''
-        }
+        };
     }
 
     recordUpdated(row) {

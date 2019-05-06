@@ -7544,6 +7544,30 @@ class DataService {
     getSummaryChangesForPlan(params) {
         return this.doPut("gd/getSummaryChangesForPlan", params);
     }
+    
+    getPlanningApprovalTypeList(params) {
+        return this.doPut("cm/getPlanningApprovalTypeList", params);
+    }
+
+    deleteOrReactivateGPlanningApprovalType(params) {
+        return this.doPut("cm/deleteOrReactivateGPlanningApprovalType", params);
+    }
+
+    saveUpdateGPlanningApprovalType(params) {
+        return this.doPut("cm/saveUpdateGPlanningApprovalType", params);
+    }
+
+    deleteGPlanApprovalGroup(params) {
+        return this.doPut("cm/deleteGPlanApprovalGroup", params);
+    }
+
+    saveUpdateGPlanApprovalGroup(params) {
+        return this.doPut("cm/saveUpdateGPlanApprovalGroup", params);
+    }
+
+    getGPlanApprovalGroupList(params) {
+        return this.doPut("cm/getGPlanApprovalGroupList", params);
+    }
 
     getPlanningApprovalTypeList(params) {
         return this.doPut("cm/getPlanningApprovalTypeList", params);

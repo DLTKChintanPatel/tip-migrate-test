@@ -4023,7 +4023,13 @@ class AppController extends ComponentController {
                                         "name": lang.PLANNING_TYPE,
                                         "url": "app.masterdata.planningtype.planningtypequery",
                                         "accessType": this.getUserAccessTypeValue('MDfrmPlanningType953')
-                                    }
+                                    },
+                                    {
+                                        "isVisible": this.userCanViewPage('MDfrmPlanningApprovalType953'),
+                                        "name": lang.PLANNING_APPROVAL_TYPE,
+                                        "url": "app.planningapprovaltype.planningapprovaltypequery",
+                                        "accessType": this.getUserAccessTypeValue('MDfrmPlanningApprovalType953')
+                                    },
                                 ]
                             }
                         ]
@@ -4098,12 +4104,6 @@ class AppController extends ComponentController {
                                         "name": lang.PROGRAM_TO_PLAN_APPROVAL_RELATION,
                                         "url": "app.programtoplanapprovalrelation.programtoplanapprovalrelationquery",
                                         "accessType": this.getUserAccessTypeValue('MDfrmProgramToPlanAprovalRelation953')
-                                    },
-                                    {
-                                        "isVisible": this.userCanViewPage('MDfrmPlanningApprovalType953'),
-                                        "name": lang.PLANNING_APPROVAL_TYPE,
-                                        "url": "app.planningapprovaltype.planningapprovaltypequery",
-                                        "accessType": this.getUserAccessTypeValue('MDfrmPlanningApprovalType953')
                                     },
                                     {
                                         "isVisible": this.userCanViewPage('MDfrmProjectToPlanApprovalRelation953'),

@@ -28,9 +28,10 @@ class PlanningApprovalTypeQueryController extends PlanningApprovalTypeController
     queryData() {
 
         let params = {
-            dmCategory: this.domain.queryModel.approvalType,
-            dmCategoryDesc: this.domain.queryModel.approvalDesc,
-            rstatus: this.domain.queryModel.active == true ? "A" : "I",
+            approvalType: this.domain.queryModel.approvalType,
+            description: this.domain.queryModel.approvalDesc,
+            approvalGroup: this.domain.queryModel.approvalGroup,
+            active: this.domain.queryModel.active,
             businessUnit: this.userData.businessUnit,
         };
 
@@ -50,8 +51,8 @@ class PlanningApprovalTypeQueryController extends PlanningApprovalTypeController
                     this.domain.currentSelectedRecord = null;
 
                     //Assign domain data
-                    if (data.dmCategoryList != null) {
-                        this.domain.gridData = data.dmCategoryList;
+                    if (data.approvalList != null) {
+                        this.domain.gridData = data.approvalList;
 
                         //Initial, this will get changes when grid rendered
                         this.domain.currentRecordIndex = -1;

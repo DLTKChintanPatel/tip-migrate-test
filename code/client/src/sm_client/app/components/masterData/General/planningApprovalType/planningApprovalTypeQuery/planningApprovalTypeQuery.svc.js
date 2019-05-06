@@ -7,8 +7,7 @@ class PlanningApprovalTypeQueryService {
     }
 
     getPlanningApprovalTypeList(params) {
-        //TODO
-        return this.dataService.getDmCategoryList(params).then(result => result.data);
+        return this.dataService.getPlanningApprovalTypeList(params).then(result => result.data);
     }
 
     static factory ( dataService ) {

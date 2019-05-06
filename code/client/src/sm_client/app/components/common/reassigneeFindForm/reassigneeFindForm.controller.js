@@ -615,6 +615,9 @@ class ReassigneeFindFormController {
             case "DM_CATEGORY_APPROVALS_NOTIFICATION":
                 parentScope.reassignPersonGroup(this.newWhoResp, this.reassignComntText);
                 break;
+            case "PLANNING_APPROVAL_TYPE":
+                parentScope.reassignPersonGroup(this.newWhoResp, this.reassignComntText);
+                break;
         }
     }
 

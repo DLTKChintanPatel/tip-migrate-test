@@ -36,17 +36,16 @@ class PlanningApprovalTypeFormViewController extends PlanningApprovalTypeControl
             self.vari = self.dataService.returnLanguage();
         });
 
-        //TODO Change parameters
         this.record = {
-            dmCategory: '',
-            dmCategoryDesc: '',
+            planningApprovalType: '',
+            planningApprovalDesc: '',
             businessUnit: '',
             appliesToDmViewer: false
         }
 
         this.disabledState = {
-            approvalType: true,
-            approvalDesc: true,
+            planningApprovalType: true,
+            planningApprovalDesc: true,
             businessUnit: true,
             revisedBy: true,
             dateRevised: true
@@ -60,7 +59,6 @@ class PlanningApprovalTypeFormViewController extends PlanningApprovalTypeControl
         $scope.$on('APPROVAL_TYPE_RECORD_CHANGED', function (event, arg) {
             self.setFormBrowseMode();
         });
-
 
         //EDIT MODE/NEW MODE
         $scope.$on('APPROVAL_TYPE_ACCEPT', function (event, arg) {
@@ -79,30 +77,12 @@ class PlanningApprovalTypeFormViewController extends PlanningApprovalTypeControl
             self.setFormNewMode();
         });
 
-
         //DELETE MODE
         $scope.$on('APPROVAL_TYPE_DELETED', function (event, arg) {
             self.setFormBrowseMode();
         });
 
         this.setupApprovalGrid();
-    }
-
-    cleanup(eventType, event) {
-        switch (eventType) {
-            case "stateChange":
-                if (this.domain.formMode == this.enums.FROM_MODE_EDIT ||
-                    this.domain.formMode == this.enums.FROM_MODE_NEW) {
-                    event.preventDefault();
-                }
-                else{
-                    super.cleanup();
-                }
-                break;
-            default:
-                super.cleanup();
-                break;
-        }
     }
     
     valueChanged() {
@@ -161,16 +141,13 @@ class PlanningApprovalTypeFormViewController extends PlanningApprovalTypeControl
         this.disabledState.businessUnit = true;
         this.disabledState.revisedBy = true,
         this.disabledState.dateModified = true,
-
-
-        //TODO Change parameters
+            
         this.timeout(() => {
             this.record = {
-                dmCategory: '',
-                dmCategoryDesc: '',
-                businessUnit: this.userData.businessUnit,
-                appliesToDmViewer: false
-            }
+                planningApprovalType: '',
+                planningApprovalDesc: '',
+                businessUnit: this.userData.businessUnit
+            };
 
             //Disable/Clear the grid.
             this.resetApprovalsDomain(true);
@@ -182,11 +159,8 @@ class PlanningApprovalTypeFormViewController extends PlanningApprovalTypeControl
     }
 
     saveChanges() {
-
-        //TODO Change parameters
         let saveParam = {
-            dmCategory: this.record,
-            rStatus: this.record.rstatus,
+            approvalType: this.record,
             businessUnit: this.userData.businessUnit,
             isNew: this.domain.formMode == this.enums.FROM_MODE_NEW
         }
@@ -207,20 +181,16 @@ class PlanningApprovalTypeFormViewController extends PlanningApprovalTypeControl
                 if (data.message) {
                     let warningMessage = data.message;
                     this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK)
-                        .then(response => {
-                            //@TODO Set Focus on code 
-                        });
                 }
                 else {
 
                     if (this.domain.formMode == this.enums.FROM_MODE_NEW) {
 
-                        this.domain.recordInserted(data.dmCategory);
+                        this.domain.recordInserted(data.gPlanningApprovalType);
                     }
                     else {
-                        this.domain.recordUpdated(data.dmCategory);
+                        this.domain.recordUpdated(data.gPlanningApprovalType);
                     }
-
                     //Browse State
                     this.domain.formMode == this.enums.FROM_MODE_BROWSE
                     this.domain.setBrowseModeBtnState();
@@ -236,8 +206,8 @@ class PlanningApprovalTypeFormViewController extends PlanningApprovalTypeControl
 
     validateNewRecord() {
 
-        if (!this.record.dmCategory) {
-            let warningMessage = this.vari[0].PLEASE_ENTER_A_DM_CATEGORY_CODE_BEFORE_CONTINUING;
+        if (!this.record.planningApprovalType) {
+            let warningMessage = this.vari[0].ENTER_VALID_APPROVAL_TYPE;
             this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK)
                 .then(response => {
                     //@TODO Set focus on code
@@ -523,25 +493,22 @@ class PlanningApprovalTypeFormViewController extends PlanningApprovalTypeControl
         var d = $.Deferred();
 
         let saveParam = {
-            isNew: this.formMode == this.enums.FROM_MODE_NEW,
-            businessUnit: this.userData.businessUnit
-        }
+            businessUnit: this.userData.businessUnit,
+            planApprTypeApprGrpList: []
+        };
 
         if (this.formMode == this.enums.FROM_MODE_NEW) {
-            saveParam.dmCatToAprovals = data;
-            saveParam.dmCatToAprovals.dmCategory = this.record.dmCategory;
-            saveParam.dmCatToAprovals.businessUnit = this.userData.businessUnit;
+            let apprGrp = data;
+            apprGrp.planningApprovalType = this.record.planningApprovalType;
+            apprGrp.businessUnit = this.userData.businessUnit;
+            apprGrp.approvalGroup = this.customEditField.approvalGroup;
+            saveParam.planApprTypeApprGrpList.push(apprGrp);
         }
         else {
-            saveParam.dmCatToAprovals = this.visibleItems[this.currentRecordIndex];
+            saveParam.planApprTypeApprGrpList = [ this.visibleItems[this.currentRecordIndex] ];
         }
 
-        saveParam.dmCatToAprovals.approvalGroup = this.customEditField.approvalGroup
-
-        saveParam.dmCatToAprovals.approvals =
-            saveParam.dmCatToAprovals.approvals ? 'T' : 'F';
-        saveParam.dmCatToAprovals.notification =
-            saveParam.dmCatToAprovals.notification ? 'T' : 'F';
+        saveParam.planApprTypeApprGrpList.approvalGroup = this.customEditField.approvalGroup;
 
         if (this.formMode == this.enums.FROM_MODE_EDIT
             && !this.validateApprovalEditedRecord()) {
@@ -573,7 +540,7 @@ class PlanningApprovalTypeFormViewController extends PlanningApprovalTypeControl
 
     loadApprovalsList() {
         let params = {
-            dmCategory: this.record.dmCategory,
+            planningApprovalType: this.record.planningApprovalType,
             businessUnit: this.userData.businessUnit,
         };
 
@@ -590,8 +557,8 @@ class PlanningApprovalTypeFormViewController extends PlanningApprovalTypeControl
                     this.currentRecordIndex = -1;
                     this.currentSelectedRecord = null;
 
-                    if (data.dmCatToAprovalsList != null) {
-                        this.gridData = data.dmCatToAprovalsList;
+                    if (data.gplanApprTypeApprGrpList != null) {
+                        this.gridData = data.gplanApprTypeApprGrpList;
 
                         this.currentRecordIndex = -1;
                         this.currentSelectedRecord = {};
@@ -601,12 +568,9 @@ class PlanningApprovalTypeFormViewController extends PlanningApprovalTypeControl
     }
 
     validateApprovalEditedRecord() {
-        if (!this.record.dmCategory) {
+        if (!this.record.planningApprovalType) {
             let warningMessage = this.vari[0].PLEASE_ENTER_VALID_APPROVAL_GROUP;
             this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK)
-                .then(response => {
-                    //@TODO Set focus on code
-                });
 
             return false;
         }
@@ -614,12 +578,9 @@ class PlanningApprovalTypeFormViewController extends PlanningApprovalTypeControl
     }
 
     validateApprovalNewRecord() {
-        if (!this.record.dmCategory) {
+        if (!this.record.planningApprovalType) {
             let warningMessage = this.vari[0].PLEASE_ENTER_VALID_APPROVAL_GROUP;
             this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK)
-                .then(response => {
-                    //@TODO Set focus on code
-                });
 
             return false;
         }
@@ -628,8 +589,6 @@ class PlanningApprovalTypeFormViewController extends PlanningApprovalTypeControl
 
 
     resetApprovalsDomain(isInNewMode) {
-
-        this.resetBtnState(isInNewMode);
         this.gridData = [];
         this.currentRecordIndex = -1;
         this.currentSelectedRecord = null;
@@ -735,11 +694,8 @@ class PlanningApprovalTypeFormViewController extends PlanningApprovalTypeControl
         }, 0)
     }
 
-   
-    //TODO
-
     openFindForm(index) {
-        openPersonApprovalGroupModal(this, "DM_CATEGORY_APPROVALS_NOTIFICATION");
+        openPersonApprovalGroupModal(this, "PLANNING_APPROVAL_TYPE");
     }
 
     reassignPersonGroup(data) {
@@ -747,7 +703,32 @@ class PlanningApprovalTypeFormViewController extends PlanningApprovalTypeControl
         this.gridValueChanged('approvalGroup', data)
     }
 
-    /*End Approval Grid */
+    cleanup ( eventType, event ) {
+        $log.info( "cleanup eventType =" + eventType );
+        var doLogout = true;
+        switch ( eventType ) {
+            case "stateChange":
+                super.cleanup();
+                $log.info( "goingtostate=", super.getGoingToState() );
+                if (this.domain.recordEdited) {
+                    event.preventDefault();
+                    let warningMessage = this.vari[0].SAVE_DATA_WARNING;
+                    this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                }
+                doLogout = false;
+
+                break;
+            case "tip:download":
+                doLogout = false;
+                break;
+            case "unloadHandler":
+            case "tip:logout":
+                $log.info( "unloadHandler" );
+                doLogout = false;
+                break;
+        }
+        return doLogout;
+    }
 }
 
 export default PlanningApprovalTypeFormViewController;
