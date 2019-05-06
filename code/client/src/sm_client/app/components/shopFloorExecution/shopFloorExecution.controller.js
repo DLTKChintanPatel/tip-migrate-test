@@ -510,6 +510,26 @@ class ShopFloorExecutionController extends ComponentController {
                         this.saveSessionVars();
                     }
                     break;
+                case 'PLN':
+                    params.queryType = 'SFE_WO';
+                    tempCondition.columnValue = '811';
+                    tempCondition.operationValue = op;
+                    tempCondition.criteriaValue = [this.QEValue];
+                    if ('SFE_WO' !== curType) {
+                        this.domain.setQueryType('SFE_WO');
+                        this.saveSessionVars();
+                    }break;
+
+                case 'PLR':
+                    params.queryType = 'SFE_WO';
+                    tempCondition.columnValue = '812';
+                    tempCondition.operationValue = op;
+                    tempCondition.criteriaValue = [this.QEValue];
+                    if ('SFE_WO' !== curType) {
+                        this.domain.setQueryType('SFE_WO');
+                        this.saveSessionVars();
+                    }
+                    break;
                 default:
                     return;
             }
@@ -565,6 +585,12 @@ class ShopFloorExecutionController extends ComponentController {
             case "WO":
                 this.mruValues = this.dataService.getMRUList("workOrderMRU");
                 break;
+            case 'PLN':
+                this.mruValues = this.dataService.getMRUList("planNumberMRU");
+                break;
+            case 'PLR':
+                this.mruValues = this.dataService.getMRUList("planRevisionMRU");
+                break;
             default:
                 // should never get here.
                 this.mruValues = [];
@@ -589,6 +615,12 @@ class ShopFloorExecutionController extends ComponentController {
                     break;
                 case "WO":
                     this.dataService.addMRUEntry("workOrderMRU", entry);
+                    break;
+                case 'PLN':
+                    this.dataService.addMRUEntry("planNumberMRU", entry);
+                    break;
+                case 'PLR':
+                    this.dataService.addMRUEntry("planRevisionMRU", entry);
                     break;
                 default:
                     break;

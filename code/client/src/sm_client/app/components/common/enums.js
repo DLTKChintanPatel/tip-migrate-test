@@ -237,6 +237,12 @@ class Enums {
             {
                 "key":     "NO",
                 "display": "NEXT_OP_CODE"
+            }, {
+                "key"    : "PLN",
+                "display": "PLAN_NUMBER"
+            }, {
+                "key"    : "PLR",
+                "display": "PLAN_REVISION"
             }
         ];
 
