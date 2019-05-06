@@ -1,4 +1,4 @@
-// LINT_TAG 2F4D29FF9614C7F53F525FA0376D3458A60670F84F2F00B269F6D84CC45BEA84
+// LINT_TAG A9E1741D12D3083185336C2485EF7D4B5A06455B3BF52E497C761F00C06F71F1
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -26,6 +26,7 @@ import com.tiptech.tipqadatamodel.dto.SnTransactionsDTO;
 import com.tiptech.tipqadatamodel.dto.SFEWitnessTransSaveRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SpecificInstructionQueryResponseDTO;
 import com.tiptech.tipqadatamodel.dto.UpdateWorkOrderOperationStepsRequestDTO;
+import com.tiptech.tipqadatamodel.util.ConnectionStats;
 import com.tiptech.tipqadatamodel.util.ProjectAccess;
 import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
 import java.math.BigDecimal;
@@ -739,11 +740,18 @@ public class ShopFloorDAO extends BaseDAO {
         List<SFEWorkOrderDTO> response = new ArrayList<>();
 
         StringBuilder sb = new StringBuilder( 4092 );
+        
         if ( joins.isEmpty() ) {
-            sb.append( "SELECT G_WORK_ORDERS.WORK_ORDER, \n" );
+            sb.append( "SELECT " );
         } else {
-            sb.append( "SELECT DISTINCT G_WORK_ORDERS.WORK_ORDER, \n" );
+            sb.append( "SELECT DISTINCT " );
         }
+        
+        if(ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.MSSQL)){
+            sb.append( " TOP 1000 " );
+        }
+
+        sb.append( "G_WORK_ORDERS.WORK_ORDER, \n" );
         sb.append( "G_WORK_ORDERS.PART_NUMBER, \n" );
         sb.append( "G_WORK_ORDERS.ADDDATE, \n" );
         sb.append( "G_WORK_ORDERS.SUBJOB_NUM, \n" );
@@ -799,6 +807,9 @@ public class ShopFloorDAO extends BaseDAO {
         
         sb.append( "WHERE G_WORK_ORDERS.R_STATUS = 'A' \n" );
         sb.append( "AND G_WORK_ORDERS.BUSINESS_UNIT = :businessUnit \n" );
+        if(ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.ORACLE)){
+            sb.append( " AND ROWNUM <= 1 " );
+        }
         if ( StringUtils.isNotEmpty( customer ) ) {
             sb.append( "AND G_WORK_ORDERS.CUSTOMER_ID = :customerId \n" );
         }
