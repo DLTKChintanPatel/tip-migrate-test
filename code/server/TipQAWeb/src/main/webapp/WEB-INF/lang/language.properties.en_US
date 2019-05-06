@@ -7779,3 +7779,5 @@ PRODUCT_SUBGROUP = Product Subgroup
 ENTER_PRODUCT_GROUP=Please enter a Product Group
 ENTER_PRODUCT_SUBGROUP=Please enter a Product Subgroup
 DUPLICATE_FRACAS_IDENTIFIER = FRACAS Identifier already in use.
+DISPOSITION_PREVENT_CLOSURE_ON_WCL = Warning! One or more of the Disposition Codes used are flagged as Prevent Closure. Processing of this document to status closed (CLS) is not allowed. Please review the disposition codes on all line items and take the appropriate action.
+DISPOSITION_PREVENT_CLOSURE_ON_WD = Warning! One or more of the disposition codes used are flagged as Prevent Closure. Proceeding will prevent the NC from closing.A reversal and change to a final disposition code(s) will be required. Do you wish to continue?

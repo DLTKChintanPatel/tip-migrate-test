@@ -1,4 +1,4 @@
-// LINT_TAG B0DFC2286F8DB14D11DB30DA0ED798CC325E3772CCED6CF78ABFE08C311C033A
+// LINT_TAG 1EB3CACDCE699CDC9816862F79BB1B6486A3DFA7660256625B4E1E191197F93B
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1757,6 +1757,20 @@ public class NonconformanceController {
             response.setMessage(e.getMessage());
         }
         return response;        
-    }   
+    }  
+            
+    @RequestMapping(value = "nc/getNcValidateDispositionCodes", method = RequestMethod.PUT)
+    public @ResponseBody BaseDTO getNcValidateDispositionCodes(@RequestBody NonconformanceGetRequestDTO req) {
+        BaseDTO response = null;
+        try {
+            response = nonconformanceService.getNcValidateDispositionCodes(req.getNcsn(),req.getBusinessUnit());
+        } catch (Exception e) {
+            response = new BaseDTO();
+            logger.error(e.getMessage(), e);
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+            response.setMessage(e.getMessage());
+        }
+        return response;        
+    }
     
 }
