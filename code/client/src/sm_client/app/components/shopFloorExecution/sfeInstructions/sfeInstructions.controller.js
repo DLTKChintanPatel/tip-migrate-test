@@ -1,6 +1,6 @@
 // LINT_TAG EA8FC7A0F3958B59CA248D9B870814CF5702B687C9AE14F962509425A17E9671
 'use strict';
-import $log from 'hlog';
+import $log                         from 'hlog';
 import ShopFloorExecutionController from '../shopFloorExecution.controller';
 
 class SfeInstructionsController extends ShopFloorExecutionController {
@@ -87,14 +87,16 @@ class SfeInstructionsController extends ShopFloorExecutionController {
         if ( this.domain.currentOperationInfo && this.domain.currentOperationInfo.woOperationStepRecord ) {
             let request = {
                 "operationCode": this.domain.currentOperationInfo.woOperationStepRecord.operationCode,
-                "partNumber":    this.domain.selectedWorkOrderData.partNumber,
-                "partRevision":  this.domain.selectedWorkOrderData.partRevision,
-                "workOrder":     this.domain.currentOperationInfo.woOperationStepRecord.workOrder,
-                "stepOrder":     this.domain.currentOperationInfo.woOperationStepRecord.stepOrder,
-                "subStepOrder":  this.domain.currentOperationInfo.woOperationStepRecord.stepOrderSub,
-                "routeCode": this.domain.selectedWorkOrderData.templateRouteCodeUsed,
-                "routeNumber": this.domain.selectedWorkOrderData.templateRouteNumberUsed,
-                "businessUnit":  this.userData.businessUnit
+                "partNumber"   : this.domain.selectedWorkOrderData.partNumber,
+                "partRevision" : this.domain.selectedWorkOrderData.partRevision,
+                "workOrder"    : this.domain.currentOperationInfo.woOperationStepRecord.workOrder,
+                "stepOrder"    : this.domain.currentOperationInfo.woOperationStepRecord.stepOrder,
+                "subStepOrder" : this.domain.currentOperationInfo.woOperationStepRecord.stepOrderSub,
+                "routeCode"    : this.domain.selectedWorkOrderData.templateRouteCodeUsed,
+                "routeNumber"  : this.domain.selectedWorkOrderData.templateRouteNumberUsed,
+                "businessUnit" : this.userData.businessUnit,
+                'planNumber'  : this.domain.currentOperationInfo.woOperationStepRecord.planNumber,
+                'planRevision': this.domain.currentOperationInfo.woOperationStepRecord.planRevision
             };
 
             this.instructionService.getSFEInstructionData( request )
