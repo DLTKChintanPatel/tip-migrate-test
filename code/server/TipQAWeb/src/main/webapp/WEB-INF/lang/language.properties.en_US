@@ -7834,3 +7834,4 @@ DISMISS = Dismiss
 RELOAD = Reload current page
 WO_INSTRUCTION_CHANGED_NOTIFICATION_MESSAGE = The Work Instruction for Operation Step (%step%) of this Work Order (%wo%) have been changed.\nChanged by:\nLogin-ID:%loginid%\nFirst Name:%fname%\nLast Name:%lname%
 WO_STEPS_CHANGED_NOTIFICATION_MESSAGE = Work Order Operation Steps for this current Work Order (%wo%) have been updated.\nUpdated by\nLogin-ID:%loginid%\nFirst Name:%fname%\nLast Name:%lname%
+ENTER_VALID_APPROVAL_TYPE = Please enter a Planning Approval Type value before continuing

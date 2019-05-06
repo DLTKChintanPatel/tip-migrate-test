@@ -1,4 +1,4 @@
-// LINT_TAG 7CD4B3D60729430DE18F1FC55BFA26548994F2FEA43A6F922ECE8C79B040824
+// LINT_TAG 3EEC6C67E28285ABFBCE133F85641D02766AA3B56506D1D1F22760DED1859825
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -38,6 +38,8 @@ import com.tiptech.tipqadatamodel.dao.GPartGroupDAO;
 import com.tiptech.tipqadatamodel.dao.GLocationCodeDAO;
 import com.tiptech.tipqadatamodel.dao.GManufacturerDAO;
 //import com.tiptech.tipqadatamodel.dao.GProjectProgramRelDAO;
+import com.tiptech.tipqadatamodel.dao.GPlanApprTypeApprGrpDAO;
+import com.tiptech.tipqadatamodel.dao.GPlanningApprovalTypeDAO;
 import com.tiptech.tipqadatamodel.dao.GtCalCriteriaSpecificCalibrationDAO;
 import com.tiptech.tipqadatamodel.dao.GtCalCriteriahstDAO;
 import com.tiptech.tipqadatamodel.dao.GOperationStatusDAO;
@@ -59,7 +61,6 @@ import com.tiptech.tipqadatamodel.dao.GtCustTransDAO;
 import com.tiptech.tipqadatamodel.dao.GtFedSupplyClassDAO;
 import com.tiptech.tipqadatamodel.dao.GtFedSupplyCodeDAO;
 import com.tiptech.tipqadatamodel.dao.GtIndustrialSecClassDAO;
-
 import com.tiptech.tipqadatamodel.dao.GtIntervalDAO;
 import com.tiptech.tipqadatamodel.dao.GtInventoryDAO;
 import com.tiptech.tipqadatamodel.dao.GtLocationDAO;
@@ -147,6 +148,8 @@ import com.tiptech.tipqadatamodel.domain.GManufacturerExt;
 import com.tiptech.tipqadatamodel.domain.GOperationStatus;
 import com.tiptech.tipqadatamodel.domain.GOperationStatusHist;
 import com.tiptech.tipqadatamodel.domain.GPartCriticality;
+import com.tiptech.tipqadatamodel.domain.GPlanApprTypeApprGrp;
+import com.tiptech.tipqadatamodel.domain.GPlanningApprovalType;
 import com.tiptech.tipqadatamodel.domain.GProcessCodes;
 import com.tiptech.tipqadatamodel.domain.GProgramCode;
 import com.tiptech.tipqadatamodel.domain.GRepairOrders;
@@ -256,6 +259,12 @@ import com.tiptech.tipqadatamodel.dto.CustomerMasterDeleteAddressRequestDTO;
 import com.tiptech.tipqadatamodel.dto.CustomerMasterDeleteContactRequestDTO;
 import com.tiptech.tipqadatamodel.dto.CustomerMasterDeletePartNumberRelRequestDTO;
 import com.tiptech.tipqadatamodel.dto.CustomerMasterInactivateCustomerRequestDTO;
+import com.tiptech.tipqadatamodel.dto.DeleteGPlanApprTypeApprGrpRequestDTO;
+import com.tiptech.tipqadatamodel.dto.DeleteOrReactivatePlannApprTypeRequestDTO;
+import com.tiptech.tipqadatamodel.dto.GPlanApprTypeApprGrpListRequestDTO;
+import com.tiptech.tipqadatamodel.dto.GPlanApprTypeApprGrpListResponseDTO;
+import com.tiptech.tipqadatamodel.dto.GPlanningApprovalTypeListRequestDTO;
+import com.tiptech.tipqadatamodel.dto.GPlanningApprovalTypeListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.InactiveOrActiveCustomerResponseDTO;
 import com.tiptech.tipqadatamodel.dto.CustomerMasterQueryRequestDTO;
 import com.tiptech.tipqadatamodel.dto.CustomerMasterQueryResponseDTO;
@@ -278,6 +287,9 @@ import com.tiptech.tipqadatamodel.dto.DefectLocationUpdateResponseDTO;
 import com.tiptech.tipqadatamodel.dto.DesignAuthorityUpdateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.DispositionCodeUpdateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.DispositionCodeUpdateResponseDTO;
+import com.tiptech.tipqadatamodel.dto.SaveUpdateGPlanApprTypeApprGrpRequestDTO;
+import com.tiptech.tipqadatamodel.dto.SaveUpdateGPlanningApprovalTypeRequestDTO;
+import com.tiptech.tipqadatamodel.dto.SaveUpdateGPlanningApprovalTypeResponseDTO;
 import com.tiptech.tipqaservices.dto.EventLocationListRequestDTO;
 import com.tiptech.tipqaservices.dto.EventLocationListResponseDTO;
 import com.tiptech.tipqaservices.dto.EventLocationUpdateRequestDTO;
@@ -883,7 +895,13 @@ public class CommonCodeMaintService {
     private GtCalRecordDAO gtCalRecordDAO;
     
     @Autowired AttachmentsService attachmentService;
-    
+
+    @Autowired
+    private GPlanningApprovalTypeDAO planningApprovalTypeDAO;
+
+    @Autowired
+    private GPlanApprTypeApprGrpDAO approvalGroupDAO;
+
     @Transactional
     public GtPwadminResponseDTO getGtPwadmin(GtPwadminRequestDTO req) throws Exception {
         GtPwadminResponseDTO response = new GtPwadminResponseDTO();
@@ -5282,5 +5300,78 @@ public class CommonCodeMaintService {
         } 
         response.getResults().add(0, "Repair Order Close Verification results: ");
         return response;
+    }
+
+    public GPlanningApprovalTypeListResponseDTO getPlanningApprovalTypeList(GPlanningApprovalTypeListRequestDTO req) {
+        GPlanningApprovalTypeListResponseDTO response = new GPlanningApprovalTypeListResponseDTO();
+        List<String> businessUnitList = businessUnitService.getListOfCBUAndMBU();
+        List<GPlanningApprovalType> planningApprovalTypes = planningApprovalTypeDAO.getPlanningApprovalTypeList(req, businessUnitList);
+        response.setApprovalList(planningApprovalTypes);
+        return response;
+    }
+
+    public SaveUpdateGPlanningApprovalTypeResponseDTO saveUpdateGPlanningApprovalType(SaveUpdateGPlanningApprovalTypeRequestDTO request) throws SQLException {
+        SaveUpdateGPlanningApprovalTypeResponseDTO response = new SaveUpdateGPlanningApprovalTypeResponseDTO();
+        GPlanningApprovalType gPlanningApprovalType = planningApprovalTypeDAO.getGPlanningApprovalType(request.getApprovalType().getPlanningApprovalType(), request.getBusinessUnit());
+        if(gPlanningApprovalType != null && request.isIsNew()){
+            response.setMessage("DUPLICATE_RECORD");
+        } else {
+            request.getApprovalType().setDateModified(dateUtils.getCurrentDBDate());
+            request.getApprovalType().setWhoModified(userInfo.getLoginId());
+            planningApprovalTypeDAO.saveOrUpdate(request.getApprovalType());
+            response.setGPlanningApprovalType(planningApprovalTypeDAO.getGPlanningApprovalType(request.getApprovalType().getPlanningApprovalType(), request.getBusinessUnit()));
+        }
+        return response;
+    }
+
+    public GPlanApprTypeApprGrpListResponseDTO getGPlanApprovalGroupList(GPlanApprTypeApprGrpListRequestDTO request){
+        GPlanApprTypeApprGrpListResponseDTO response = new GPlanApprTypeApprGrpListResponseDTO();
+        List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
+        response.setGPlanApprTypeApprGrpList(approvalGroupDAO.getGPlanApprTypeApprGrpListByPlanningApprType(request.getPlanningApprovalType(), businessUnitList));
+        return response;
+    }
+
+    public BaseDTO saveUpdateGPlanApprTypeApprGrp(SaveUpdateGPlanApprTypeApprGrpRequestDTO request) throws SQLException{
+        BaseDTO response = null;
+        List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
+        List<GPlanApprTypeApprGrp> gPlanApprTypeApprGrpList = request.getPlanApprTypeApprGrpList();
+        if(gPlanApprTypeApprGrpList != null && gPlanApprTypeApprGrpList.size() > 0) {
+            boolean isExist = false;
+            for(GPlanApprTypeApprGrp gPlanApprTypeApprGrp : gPlanApprTypeApprGrpList) {
+                GPlanApprTypeApprGrp existingGPlanApprTypeApprGrp = approvalGroupDAO
+                        .getGPlanApprTypeApprGrp(gPlanApprTypeApprGrp.getPlanningApprovalType(),
+                            gPlanApprTypeApprGrp.getApprovalGroup(),
+                            businessUnitList);
+                if(existingGPlanApprTypeApprGrp != null) {
+                    isExist = true;
+                    break;
+                }
+            }
+
+            if(isExist) {
+                response.setMessage("DUPLICATE_RECORD");
+            } else {
+                List<GPlanApprTypeApprGrp> saveObjectList = new ArrayList<>();
+                Date currentDate = dateUtils.getCurrentDBDate();
+                String loginId = userInfo.getLoginId();
+                for(GPlanApprTypeApprGrp gPlanApprTypeApprGrp : gPlanApprTypeApprGrpList) {
+                    gPlanApprTypeApprGrp.setWhoModified(loginId);
+                    gPlanApprTypeApprGrp.setDateModified(currentDate);
+                    saveObjectList.add(gPlanApprTypeApprGrp);
+                }
+                approvalGroupDAO.saveOrUpdateObjects(saveObjectList);
+            }
+        }
+        return response;
+    }
+
+    public BaseDTO deleteGPlanApprTypeApprGrp(DeleteGPlanApprTypeApprGrpRequestDTO request){
+        BaseDTO response = new BaseDTO();
+        approvalGroupDAO.deleteObject(request.getPlanApprTypeApprGrp());
+        return response;
+    }
+
+    public BaseDTO deleteOrReactivatePlannApprType(DeleteOrReactivatePlannApprTypeRequestDTO req) {
+        return planningApprovalTypeDAO.deleteOrReactivatePlannApprType(req.getPlannApprTypePk());
     }
 }

@@ -1,4 +1,4 @@
-// LINT_TAG 7130025F0F161B9103A66B10117DC70DBBF702B464BA4328A09D7380456ACF8E
+// LINT_TAG E02A2959109491B8471D959F2FA3C3880250CB699AFB8CB02046E3009AC7716D
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -78,6 +78,8 @@ import com.tiptech.tipqadatamodel.dto.DefectLocationListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.DefectLocationListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.DefectLocationUpdateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.DefectLocationUpdateResponseDTO;
+import com.tiptech.tipqadatamodel.dto.DeleteGPlanApprTypeApprGrpRequestDTO;
+import com.tiptech.tipqadatamodel.dto.DeleteOrReactivatePlannApprTypeRequestDTO;
 import com.tiptech.tipqadatamodel.dto.DesignAuthorityUpdateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.DispositionCodeUpdateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.DispositionCodeUpdateResponseDTO;
@@ -87,6 +89,10 @@ import com.tiptech.tipqadatamodel.dto.FindFormManufacturerRequestDTO;
 import com.tiptech.tipqadatamodel.dto.FindingCodeDeleteOrReactivateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.FindingCodeListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.FindingCodeListResponseDTO;
+import com.tiptech.tipqadatamodel.dto.GPlanApprTypeApprGrpListRequestDTO;
+import com.tiptech.tipqadatamodel.dto.GPlanApprTypeApprGrpListResponseDTO;
+import com.tiptech.tipqadatamodel.dto.GPlanningApprovalTypeListRequestDTO;
+import com.tiptech.tipqadatamodel.dto.GPlanningApprovalTypeListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.GTransactLogRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GetInspToLotQtyListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GetInspToLotQtyListResponseDTO;
@@ -163,6 +169,9 @@ import com.tiptech.tipqadatamodel.dto.ProgramCodeListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.ProgramCodeUpdateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.ProgramCodeUpdateResponseDTO;
 import com.tiptech.tipqadatamodel.dto.ProcessCodeListRequestDTO;
+import com.tiptech.tipqadatamodel.dto.SaveUpdateGPlanApprTypeApprGrpRequestDTO;
+import com.tiptech.tipqadatamodel.dto.SaveUpdateGPlanningApprovalTypeRequestDTO;
+import com.tiptech.tipqadatamodel.dto.SaveUpdateGPlanningApprovalTypeResponseDTO;
 import com.tiptech.tipqaservices.dto.ProcessCodeListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.ProcessCodeUpdateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.ProcessCodeUpdateResponseDTO;
@@ -3608,6 +3617,99 @@ public class CommonCodeMaintController {
             response.setMessage(e.getMessage());
             return response;
 
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "/cm/getPlanningApprovalTypeList", method = RequestMethod.PUT)
+    public GPlanningApprovalTypeListResponseDTO getGTransactLog(@RequestBody GPlanningApprovalTypeListRequestDTO req) {
+        GPlanningApprovalTypeListResponseDTO response = null;
+        try {
+            if (req != null && req.validate()) {
+                response = commonCodeMaintService.getPlanningApprovalTypeList(req);
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            e.printStackTrace();
+            response = new GPlanningApprovalTypeListResponseDTO();
+            response.setMessage(e.getMessage());
+            return response;
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "cm/saveUpdateGPlanningApprovalType", method = RequestMethod.PUT)
+    public SaveUpdateGPlanningApprovalTypeResponseDTO saveUpdateGPlanningApprovalType(@RequestBody SaveUpdateGPlanningApprovalTypeRequestDTO request){
+        SaveUpdateGPlanningApprovalTypeResponseDTO response = null;
+        try{
+            if(request != null && request.validate()){
+                response = commonCodeMaintService.saveUpdateGPlanningApprovalType(request);
+            }
+        } catch(Exception e){
+            response = new SaveUpdateGPlanningApprovalTypeResponseDTO();
+            response.setMessage(e.getMessage());
+            logger.error(e.getMessage(), e);
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "cm/deleteOrReactivateGPlanningApprovalType", method = RequestMethod.PUT)
+    public BaseDTO deleteOrReactivatePlannApprType(@RequestBody DeleteOrReactivatePlannApprTypeRequestDTO request){
+        BaseDTO response = null;
+        try{
+            if(request != null && request.validate()){
+                response = commonCodeMaintService.deleteOrReactivatePlannApprType(request);
+            }
+        } catch(Exception e){
+            response = new SaveUpdateGPlanningApprovalTypeResponseDTO();
+            response.setMessage(e.getMessage());
+            logger.error(e.getMessage(), e);
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "cm/getGPlanApprovalGroupList", method = RequestMethod.PUT)
+    public GPlanApprTypeApprGrpListResponseDTO getGPlanApprovalGroupList(@RequestBody GPlanApprTypeApprGrpListRequestDTO request){
+        GPlanApprTypeApprGrpListResponseDTO response = null;
+        try{
+            if(request != null && request.validate()){
+                response = commonCodeMaintService.getGPlanApprovalGroupList(request);
+            }
+        } catch(Exception e){
+            response = new GPlanApprTypeApprGrpListResponseDTO();
+            response.setMessage(e.getMessage());
+            logger.error(e.getMessage(), e);
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "cm/saveUpdateGPlanApprovalGroup", method = RequestMethod.PUT)
+    public BaseDTO saveUpdateGPlanApprTypeApprGrp(@RequestBody SaveUpdateGPlanApprTypeApprGrpRequestDTO request) {
+        BaseDTO response = null;
+        try {
+            if(request != null && request.validate()) {
+                response = commonCodeMaintService.saveUpdateGPlanApprTypeApprGrp(request);
+            }
+        } catch (Exception e) {
+            response = new BaseDTO();
+            response.setMessage(e.getMessage());
+            logger.error(e.getMessage(), e);
+        }
+
+        return response;
+    }
+
+    @RequestMapping(value = "cm/deleteGPlanApprovalGroup", method = RequestMethod.PUT)
+    public BaseDTO deleteGPlanApprTypeApprGrp(@RequestBody DeleteGPlanApprTypeApprGrpRequestDTO request) {
+        BaseDTO response = null;
+        try {
+            if(request != null && request.validate()) {
+                response = commonCodeMaintService.deleteGPlanApprTypeApprGrp(request);
+            }
+        } catch (Exception e) {
+            response = new BaseDTO();
+            response.setMessage(e.getMessage());
+            logger.error(e.getMessage(), e);
         }
         return response;
     }
