@@ -1,4 +1,4 @@
-// LINT_TAG A2721E4E4358EC22A7E81D5D5F85B85991956F06C5A5656034554ED00B9DE428
+// LINT_TAG BB0CB399336C48B3C8D3AFB6ABF808B018906AEE38AF791CBAD25CDFF718BE8
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
@@ -20,6 +20,7 @@ import com.tiptech.tipqadatamodel.domain.GManufacturingChangeRecord;
 import com.tiptech.tipqadatamodel.domain.GManufacturingPlan;
 import com.tiptech.tipqadatamodel.domain.GManufacturingPlanAudit;
 import com.tiptech.tipqadatamodel.domain.GOperation;
+import com.tiptech.tipqadatamodel.domain.GPlanAppr;
 import com.tiptech.tipqadatamodel.domain.GPlanningType;
 import com.tiptech.tipqadatamodel.domain.GRouteCode;
 import com.tiptech.tipqadatamodel.domain.GRouteOperationSteps;
@@ -45,6 +46,7 @@ import com.tiptech.tipqaservices.dto.ApplyPriorManufacturingPlanRequestDTO;
 import com.tiptech.tipqaservices.dto.ApplyPriorManufacturingPlanResponseDTO;
 import com.tiptech.tipqaservices.dto.CancelManufacturingaPlanRequestDTO;
 import com.tiptech.tipqaservices.dto.CancelManufacturingaPlanResponseDTO;
+import com.tiptech.tipqaservices.dto.CreateUpdatePlanApprovalRequestDTO;
 import com.tiptech.tipqaservices.dto.DeleteGdProgramToLoginRequestDTO;
 import com.tiptech.tipqaservices.dto.DeleteGdProjectToLoginRequestDTO;
 import com.tiptech.tipqaservices.dto.GPlanApprListRequestDTO;
@@ -457,6 +459,7 @@ public class ManufacturingPlanService {
         
         GRouteCode routeNew = routingCodeService.getSaveObjectListForApplyRouteUpdates(applyReqDto, saveObjectList);
         
+        plan.setAuditRevision(plan.getAuditRevision() + 1);
         saveObjectList.add(plan);
         GManufacturingPlanAudit planHist = new GManufacturingPlanAudit();
         BeanUtils.copyProperties(plan, planHist);
@@ -1081,6 +1084,89 @@ public class ManufacturingPlanService {
         GetSummeryChagesForPlanResponseDTO response = new GetSummeryChagesForPlanResponseDTO();
         List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
         response.setSummeryChanges(manufacturingPlanDAO.getSummaryChangeEventRecord(request.getPlanNumber(), request.getPlanRevision(), businessUnitList, null));
+        return response;
+    }
+    
+    public CreateUpdatePlanApprovalRequestDTO createUpdatePlanApprovals(CreateUpdatePlanApprovalRequestDTO req) throws SQLException {
+        CreateUpdatePlanApprovalRequestDTO response = new CreateUpdatePlanApprovalRequestDTO();
+        List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit());
+        List<GPlanAppr> approvalList = req.getApprovalList();
+        List<Object> saveObjectList = new ArrayList<>();
+        List<GPlanAppr> items = new ArrayList<>();
+        for (GPlanAppr approval : approvalList) {
+            approval.setPlanNumber(req.getPlanNumber());
+            approval.setPlanRevision(req.getPlanRevision());
+            switch (req.getPlanApprovalStatus()) {
+                case "ACC":
+                case "N/A":
+                    approval.setTransactedBy(userInfo.getLoginId());
+                    approval.setTransactionCompleted(dateUtils.getCurrentDBDate());
+                    approval.setPlanApprovalStatus(req.getPlanApprovalStatus());
+                    saveObjectList.add(approval);
+                    break;
+                case "REJ":
+                    GPlanAppr newApproval = new GPlanAppr();
+                    BeanUtils.copyProperties(req, newApproval, "gPlanApprPk","transactionCompleted","transactedBy");
+                    approval.setTransactedBy(userInfo.getLoginId());
+                    approval.setTransactionCompleted(dateUtils.getCurrentDBDate());
+                    approval.setPlanApprovalStatus(req.getPlanApprovalStatus());
+                    saveObjectList.add(approval);
+                    newApproval.setgPlanApprPk(0);
+                    newApproval.setPlanApprovalStatus(null);
+                    saveObjectList.add(newApproval);
+                    break;
+                default:
+                    List<GPlanAppr> existedList = manufacturingPlanDAO.getGPlanApprovalList(
+                            approval.getPlanItem(),
+                            approval.getPlanNumber(),
+                            approval.getPlanRevision(),
+                            businessUnitList,
+                            false,
+                            approval.getItemValue(),
+                            approval.getSpecInstSn());
+                    boolean isDuplicate = false;
+                    for (GPlanAppr existedApp : existedList) {
+                        if (existedApp.getApprovedBy().equals(approval.getApprovedBy())) {
+                            isDuplicate = true;
+                            break;
+                        }
+                    }
+                    if (!isDuplicate) {
+                        approval.setgPlanApprPk(0);
+                        approval.setAsmntOrder(1L);
+                        saveObjectList.add(approval);
+                    } else {
+                        response.setMessage("DUPLICATE_LOGINID_APPROVAL_GRP");
+                    }
+                    break;
+            }
+            boolean exist = false;
+            for (GPlanAppr item : items) {
+                if (item.getPlanItem().equals(approval.getPlanItem())
+                        && item.getItemValue().equals(approval.getItemValue())
+                        && Objects.equals(item.getSpecInstSn(), approval.getSpecInstSn())) {
+                    exist = true;
+                }
+            }
+            if (!exist) {
+                items.add(approval);
+            }
+        }
+        if (isNullorEmpty(response.getMessage())) {
+            manufacturingPlanDAO.saveUpdatePlanApprovals(saveObjectList, items, businessUnitList, dateUtils.getCurrentDBDate(), userInfo.getLoginId());
+            List<GPlanAppr> responseApprovals = new ArrayList<>();
+            for (GPlanAppr approval : approvalList) {
+                responseApprovals.add(manufacturingPlanDAO.getGPlanApproval(
+                        approval.getPlanItem(), 
+                        approval.getPlanNumber(), 
+                        approval.getPlanRevision(), 
+                        businessUnitList, approval.getItemValue(), 
+                        approval.getSpecInstSn(), 
+                        approval.getApprovedBy()
+                ));
+            }
+            response.setApprovalList(responseApprovals);
+        }
         return response;
     }
 }

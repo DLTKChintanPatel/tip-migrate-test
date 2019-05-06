@@ -1,4 +1,4 @@
-// LINT_TAG EE66B6D0B0CCA9BBB97D13376809885E512EFFEF0163C153CBBA661BB8DFCA01
+// LINT_TAG 14A4B84C49B39E053FAFEC1D73714A3C649B72299583B56A625BF0FA2C1AAD86
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -595,12 +595,16 @@ public class GRouteCodeDAO extends BaseDAO{
     }
     
     public GRouteCode getRouteCodeByManufacturingPlan(Long planNumber, Long planRevision, List<String> businessUnitList) {
+        Session session = sessionFactory.getCurrentSession();
+        return getRouteCodeByManufacturingPlan(planNumber, planRevision, businessUnitList, session);
+    }
+    public GRouteCode getRouteCodeByManufacturingPlan(Long planNumber, Long planRevision, List<String> businessUnitList, Session session) {
         List<QueryCondition> conditions = new ArrayList<>();
         conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));
         conditions.add(new QueryCondition(ConditionType.EQ, "planNumber", planNumber));
         conditions.add(new QueryCondition(ConditionType.EQ, "planRevision", planRevision));
         conditions.add(new QueryCondition(ConditionType.EQ, "RStatus", "A"));
-        return querySingle(GRouteCode.class, conditions);
+        return querySingle(GRouteCode.class, conditions, session);
     }
     
     public List<GRouteCode> getRouteCodeListByManufacturingPlan(String routeCode, Long planNumber, Long planRevision, List<String> businessUnitList) {

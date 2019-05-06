@@ -1,4 +1,4 @@
-// LINT_TAG 99D2034CD4FEB24656F5FC5B9A47779F823052FDE30E9810BB87D54C134C2DF2
+// LINT_TAG A7510D9EDF3B87D3CAD07D58C27BA7A087EC96BB1F2C4F5755C8A2A09647B191
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GManufacturingChangeRecord;
@@ -8,7 +8,9 @@ import com.tiptech.tipqadatamodel.domain.GOperation;
 import com.tiptech.tipqadatamodel.domain.GOperationExt;
 import com.tiptech.tipqadatamodel.domain.GOperationHist;
 import com.tiptech.tipqadatamodel.domain.GPlanAppr;
+import com.tiptech.tipqadatamodel.domain.GRouteCode;
 import com.tiptech.tipqadatamodel.domain.SnSpecInstructions;
+import com.tiptech.tipqadatamodel.domain.SnSpecInstructionsExt;
 import com.tiptech.tipqadatamodel.domain.ZNextId;
 import com.tiptech.tipqadatamodel.dto.ManufacturingPlanDTO;
 import com.tiptech.tipqadatamodel.dto.QueryOptionsDTO;
@@ -36,6 +38,15 @@ import org.springframework.transaction.annotation.Transactional;
 public class ManufacturingPlanDAO extends BaseDAO{
     @Autowired
     private SessionFactory sessionFactory;
+    
+    @Autowired
+    private OperationDAO operationDAO;
+    
+    @Autowired
+    private SnSpecInstDAO snSpecInstDAO;
+    
+    @Autowired
+    private GRouteCodeDAO routeCodeDAO;
     
     public List<ManufacturingPlanDTO> getManufacturingPlanQueryList(QueryOptionsDTO qOptions, String rStatus, String businessUnit, List<String> businessUnitList) {
         StringBuilder sql = new StringBuilder(4096);
@@ -279,6 +290,11 @@ public class ManufacturingPlanDAO extends BaseDAO{
     }
     
     public GManufacturingPlan getManufacturingPlan(long planNumber, long planRevision, List<String> businessUnitlist, String planApprovalStatus) {
+        Session session = sessionFactory.getCurrentSession();
+        return getManufacturingPlan(planNumber, planRevision, businessUnitlist, planApprovalStatus, session);
+    }
+    
+    public GManufacturingPlan getManufacturingPlan(long planNumber, long planRevision, List<String> businessUnitlist, String planApprovalStatus, Session session) {
         List<QueryCondition> conditions = new ArrayList();
         conditions.add(new QueryCondition(ConditionType.EQ, "planNumber", planNumber));
         conditions.add(new QueryCondition(ConditionType.EQ, "planRevision", planRevision));
@@ -287,7 +303,7 @@ public class ManufacturingPlanDAO extends BaseDAO{
             conditions.add(new QueryCondition(ConditionType.EQ, "planApprovalStatus", planApprovalStatus));
         }
         
-        return querySingle(GManufacturingPlan.class, conditions);
+        return querySingle(GManufacturingPlan.class, conditions, session);
     }
     
     public boolean cancelManufacturingPlanRevision(List<Object> objectToSaveOrUpdate, List<Object> objectToDelete, List<GOperation> operationCodes) {
@@ -427,6 +443,18 @@ public class ManufacturingPlanDAO extends BaseDAO{
             boolean statusExist, 
             String itemValue, 
             Long specInstSn){
+        Session session = sessionFactory.getCurrentSession();
+        return getGPlanApprovalList(planItem, planNumber, planRevision, businessUnitList, statusExist, itemValue, specInstSn, session);
+    }
+    
+    public List<GPlanAppr> getGPlanApprovalList(String planItem, 
+            long planNumber, 
+            long planRevision, 
+            List<String> businessUnitList, 
+            boolean statusExist, 
+            String itemValue, 
+            Long specInstSn,
+            Session session){
         
         List<QueryCondition> conditions = new ArrayList<>();
         conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));
@@ -444,7 +472,154 @@ public class ManufacturingPlanDAO extends BaseDAO{
         if(specInstSn != null){
             conditions.add(new QueryCondition(ConditionType.EQ, "specInstSn", specInstSn));
         }
-        List<GPlanAppr> responseList = queryList(GPlanAppr.class, conditions);
+        List<GPlanAppr> responseList = queryList(GPlanAppr.class, conditions, session);
         return responseList;
     }
+    
+    public GPlanAppr getGPlanApproval(String planItem, 
+            long planNumber, 
+            long planRevision, 
+            List<String> businessUnitList,
+            String itemValue, 
+            Long specInstSn,
+            String approvedBy){
+        
+        Session session = sessionFactory.getCurrentSession();
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));
+        if(!isNullorEmpty(planItem)){
+            conditions.add(new QueryCondition(ConditionType.EQ, "planItem", planItem));
+        }
+        conditions.add(new QueryCondition(ConditionType.EQ, "planNumber", planNumber));
+        conditions.add(new QueryCondition(ConditionType.EQ, "planRevision", planRevision));
+        if(!isNullorEmpty(itemValue)){
+            conditions.add(new QueryCondition(ConditionType.EQ, "itemValue", itemValue));
+        }
+        if(specInstSn != null){
+            conditions.add(new QueryCondition(ConditionType.EQ, "specInstSn", specInstSn));
+        }
+        conditions.add(new QueryCondition(ConditionType.EQ, "approvedBy", approvedBy));
+        GPlanAppr response = querySingle(GPlanAppr.class, conditions, session);
+        return response;
+    }
+    
+    public Boolean saveUpdatePlanApprovals(List<Object> objectList, List<GPlanAppr> itemList, List<String> businessUnitList, Date now, String whoModified){
+        Transaction tx = null;
+        Boolean isSuccess = false;
+        Session session = sessionFactory.openSession();
+        try {
+            tx = session.beginTransaction();
+            tx.setTimeout(5000);
+            for (Object object: objectList) {
+                session.saveOrUpdate(object);
+            }
+            for(GPlanAppr item: itemList) {
+                List<GPlanAppr> count1 = getGPlanApprovalList(item.getPlanItem(),
+                        item.getPlanNumber(),
+                        item.getPlanRevision(),
+                        businessUnitList,
+                        false,
+                        item.getItemValue(),
+                        item.getSpecInstSn(),
+                        session);
+                List<GPlanAppr> count2 = getGPlanApprovalList(item.getPlanItem(),
+                        item.getPlanNumber(),
+                        item.getPlanRevision(),
+                        businessUnitList,
+                        true,
+                        item.getItemValue(),
+                        item.getSpecInstSn(),
+                        session);
+                if(count1 != null && count2 != null && count1.size() == count2.size()) {
+                    processToApproved(item, session, now, whoModified);
+                }
+            }
+            tx.commit();
+            isSuccess = true;
+        } catch (Exception e) {
+            if (tx != null) {
+                tx.rollback();
+            }
+            isSuccess = false;
+            throw e;
+        } finally {
+            session.close();
+        }
+        return isSuccess;
+    }
+    
+    public void processToApproved(GPlanAppr item, Session session, Date now, String whoModified) {
+        if(session == null) {
+            session = sessionFactory.getCurrentSession();
+        }
+        if("OPERATION CODE".equals(item.getPlanItem())) {
+            GOperation operation = operationDAO.getGOperationByPlanNumber(
+                    session,
+                    item.getItemValue(),
+                    item.getPlanNumber(),
+                    item.getPlanRevision(),
+                    item.getBusinessUnit()
+            );
+            BeanUtils.copyProperties(operationDAO.getOperationCodeExtensionForPlanNumber(operation,session), operation, "GOperationPk");
+            operation.setPlanApprovalStatus("APPROVED");
+            GOperationExt ext = new GOperationExt();
+            GOperationHist hist = new GOperationHist();
+            
+            operation.setRevision(operation.getRevision() + 1);
+            operation.setWhoModified(whoModified);
+            operation.setDateModified(now);
+            
+            BeanUtils.copyProperties(operation, ext);
+            BeanUtils.copyProperties(operation, hist);
+            
+            session.saveOrUpdate(operation);
+            session.save(ext);
+            session.save(hist);
+            
+        } else if ("INSTRUCTIONS".equals(item.getPlanItem())) {
+            SnSpecInstructions instruction = snSpecInstDAO.getSpecificInstructionDetails(
+                    item.getSpecInstSn(),
+                    item.getBusinessUnit(),
+                    session
+            );
+            SnSpecInstructions newInstruction = new SnSpecInstructions();
+            BeanUtils.copyProperties(instruction, newInstruction);
+            instruction.setRStatus("I");
+            session.update(instruction);
+            newInstruction.setSnSpecInstructionsPk(0L);
+            newInstruction.setPlanApprovalStatus("APPROVED");
+            newInstruction.setWhoModified(whoModified);
+            newInstruction.setDateModified(now);
+            newInstruction.setRStatus("A");
+            newInstruction.setSpecInstRev(newInstruction.getSpecInstRev() + 1);
+            
+            SnSpecInstructionsExt ext = new SnSpecInstructionsExt();
+            BeanUtils.copyProperties(newInstruction, ext);
+            session.save(newInstruction);
+            session.save(ext);
+        } else if ("ROUTING".equals(item.getPlanItem())) {
+            List<String> businessUnitList = new ArrayList<>();
+            businessUnitList.add(item.getBusinessUnit());
+            GRouteCode routeCode = routeCodeDAO.getRouteCodeByManufacturingPlan(item.getPlanNumber(), item.getPlanRevision(), businessUnitList, session);
+            routeCode.setPlanApprovalStatus("APPROVED");
+            routeCode.setWhoModified(whoModified);
+            routeCode.setDateModified(now);
+            session.update(routeCode);
+        } else if ("PLAN HEADER".equals(item.getPlanItem())) {
+            List<String> businessUnitList = new ArrayList<>();
+            businessUnitList.add(item.getBusinessUnit());
+            GManufacturingPlan plan = getManufacturingPlan(item.getPlanNumber(), item.getPlanRevision(), businessUnitList, null, session);
+            
+            plan.setPlanApprovalStatus("APPROVED");
+            plan.setWhoModified(whoModified);
+            plan.setDateModified(now);
+            plan.setAuditRevision(plan.getAuditRevision() + 1);
+            
+            GManufacturingPlanAudit hist = new GManufacturingPlanAudit();
+            BeanUtils.copyProperties(plan, hist);
+            session.update(plan);
+            session.save(hist);
+        }
+    }
+    
 }

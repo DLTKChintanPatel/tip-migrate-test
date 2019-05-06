@@ -1,4 +1,4 @@
-// LINT_TAG AD583B9F724370EA542C95E4BC42154CC6DB96C0B478256708404C9F056965C6
+// LINT_TAG 8630C3CD3863FD65D8A63E29DC7FC7A559AD0BCE10615D31942981D7A4BF0C07
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GOperation;
@@ -325,8 +325,13 @@ public class OperationDAO extends BaseDAO {
         return result;
     }
     
-    private GOperationExt getOperationCodeExtensionForPlanNumber(GOperation operation){
-        Session session = sessionFactory.getCurrentSession();
+    public GOperationExt getOperationCodeExtensionForPlanNumber(GOperation operation){
+        return getOperationCodeExtensionForPlanNumber(operation, null);
+    }
+    public GOperationExt getOperationCodeExtensionForPlanNumber(GOperation operation, Session session){
+        if(session == null) {
+            session = sessionFactory.getCurrentSession();
+        }
         Criteria cr = session.createCriteria(GOperationExt.class); // since it uses composite key, we cannot use criteria builder here
         
         DetachedCriteria maxRevisionQuery = DetachedCriteria.forClass(GOperationExt.class);

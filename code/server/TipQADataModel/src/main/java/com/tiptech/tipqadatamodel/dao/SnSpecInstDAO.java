@@ -1,6 +1,9 @@
+// LINT_TAG D27BB5776A3385D243BAE000489828E92EAB018CDC3024FC02F4651A14055ED4
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.SnSpecInstructions;
+import com.tiptech.tipqadatamodel.domain.SnSpecInstructionsExt;
+import java.util.ArrayList;
 import java.util.List;
 import org.hibernate.Criteria;
 import org.hibernate.Session;
@@ -8,6 +11,7 @@ import org.hibernate.SessionFactory;
 import org.hibernate.criterion.Restrictions;
 import org.hibernate.criterion.Order;
 import org.hibernate.query.NativeQuery;
+import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
@@ -58,5 +62,33 @@ public class SnSpecInstDAO extends BaseDAO{
         query.setParameter("snsn", snsn);
         List<SnSpecInstructions> qlist = query.list();
         return qlist;
+    }
+    
+    public SnSpecInstructionsExt getSpecificInstructionExt(long specInstSn, long specInstRev, String businessUnit, Session session) {
+        if(session == null) {
+            session = sessionFactory.getCurrentSession();
+        }
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        conditions.add(new QueryCondition(ConditionType.EQ, "specInstSn", specInstSn));
+        conditions.add(new QueryCondition(ConditionType.EQ, "specInstRev", specInstRev));
+        return querySingle(SnSpecInstructionsExt.class, conditions, session);
+    }
+    public SnSpecInstructions getSpecificInstructionDetails(long specInstSn, String businessUnit, Session session) {
+        if(session == null) {
+            session = sessionFactory.getCurrentSession();
+        }
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        conditions.add(new QueryCondition(ConditionType.EQ, "specInstSn", specInstSn));
+        conditions.add(new QueryCondition(ConditionType.EQ, "RStatus", "A"));
+        SnSpecInstructions response = querySingle(SnSpecInstructions.class, conditions, session);
+        if(response != null) {
+            SnSpecInstructionsExt ext = getSpecificInstructionExt(response.getSpecInstSn(), response.getSpecInstRev(), response.getBusinessUnit(), session);
+            if(ext != null) {
+                BeanUtils.copyProperties(ext, response);
+            }
+        }
+        return response;
     }
 }

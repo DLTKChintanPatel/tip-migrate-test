@@ -1,4 +1,4 @@
-// LINT_TAG 4A4145E71DFD9C24ED19190A3CF2FBF01F702886A98ED4F8F0063B9AEEAFF568
+// LINT_TAG 4E5E33BFF742FDC366FF63517230E703A0D66C1D3F2168986706196041D549C9
 package com.tiptech.tipqaweb.controller;
 
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
@@ -11,6 +11,7 @@ import com.tiptech.tipqaservices.dto.ApplyPriorManufacturingPlanRequestDTO;
 import com.tiptech.tipqaservices.dto.ApplyPriorManufacturingPlanResponseDTO;
 import com.tiptech.tipqaservices.dto.CancelManufacturingaPlanRequestDTO;
 import com.tiptech.tipqaservices.dto.CancelManufacturingaPlanResponseDTO;
+import com.tiptech.tipqaservices.dto.CreateUpdatePlanApprovalRequestDTO;
 import com.tiptech.tipqaservices.dto.DeleteGdProgramToLoginRequestDTO;
 import com.tiptech.tipqaservices.dto.DeleteGdProjectToLoginRequestDTO;
 import com.tiptech.tipqaservices.dto.GPlanApprListRequestDTO;
@@ -421,6 +422,21 @@ public class ManufacturingPlanController {
             }
         } catch(Exception e) {
             response = new GetSummeryChagesForPlanResponseDTO();
+            response.setMessage(e.getMessage());
+            logger.error(e.getMessage(), e);
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "gd/createUpdatePlanApprovals", method = RequestMethod.PUT)
+    public CreateUpdatePlanApprovalRequestDTO createUpdatePlanApprovals(@RequestBody CreateUpdatePlanApprovalRequestDTO request){
+        CreateUpdatePlanApprovalRequestDTO response = null;
+        try{
+            if(request != null && request.validate()){
+                response = manufacturingPlanService.createUpdatePlanApprovals(request);
+            }
+        } catch(Exception e){
+            response = new CreateUpdatePlanApprovalRequestDTO();
             response.setMessage(e.getMessage());
             logger.error(e.getMessage(), e);
         }

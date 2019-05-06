@@ -1,4 +1,4 @@
-// LINT_TAG B271B59B32D19A822322FA38C9D528A69A133E64AF723ACE1EC2ECCE01A2068C
+// LINT_TAG C4B7BEC91A03BBAE369C3B4FAD1CD7AD6EF1049E2E294C022248F287E0BFF2A9
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.util.NextIdGenerator;
@@ -196,6 +196,10 @@ public class BaseDAO {
 
     public <T> List<T> queryList(Class<T> domain, List<QueryCondition> conditions) {
         Session session = sessionFactory.getCurrentSession();
+        return createQuery(domain, conditions, session).getResultList();
+    }
+
+    public <T> List<T> queryList(Class<T> domain, List<QueryCondition> conditions, Session session) {
         return createQuery(domain, conditions, session).getResultList();
     }
 
