@@ -1,4 +1,4 @@
-// LINT_TAG 13CA11B83844431BCE056CC8788C3F6BB2D51D2A34F44A6DDCB2B4E62DA3AC1
+// LINT_TAG 4EA02D637230C0E0F80492D08D5ECF3CD96164567D1E73E5450F08FDB29C103B
 'use strict';
 
 import MdManufacturingPlanController from '../mdManufacturingPlan.controller';
@@ -12,8 +12,8 @@ import {
 } from '../../../common/partNumberFindForm/partNumberFindForm.controller';
 
 class MdManufacturingPlanFormViewController extends MdManufacturingPlanController {
-    constructor(dataService, mdManufacturingPlanDomain, mdManufacturingPlanFormViewService, $state, $stateParams, $q, $scope, $timeout, $compile, messageDialogBoxService) {
-        super('mdManufacturingPlanFormView', dataService, mdManufacturingPlanDomain, mdManufacturingPlanFormViewService, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService);
+    constructor(dataService, mdManufacturingPlanDomain, mdManufacturingPlanFormViewService, mdManufacturingPlanService, $state, $stateParams, $q, $scope, $timeout, $compile, messageDialogBoxService) {
+        super('mdManufacturingPlanFormView', dataService, mdManufacturingPlanDomain, mdManufacturingPlanService, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService);
         this.scope = $scope;
         this.$compile = $compile;
         this.dataService = dataService;
@@ -288,14 +288,14 @@ class MdManufacturingPlanFormViewController extends MdManufacturingPlanControlle
     saveData(setManufacturingPlanRequired) {
         this.domain.currentSelectedRecord.priorPlanOnHold = this.domain.currentSelectedRecord.priorPlanOnHoldValue == true ? 'T' : 'F';
         let params = {
-            "manufacturingPlan":     this.domain.currentSelectedRecord,
-            "businessUnit":          this.domain.currentSelectedRecord.businessUnit,
-            "changeCommentsText":    this.domain.currentSelectedRecord.changeCommentsMemoText,
-            "changeCommentsUpdated": this.domain.changeCommentsTextEdited,
-            "planCommentsText":      this.domain.currentSelectedRecord.planCommentsMemoText,
-            "planCommentsUpdated":   this.domain.planCommentsTextEdited,
+            "manufacturingPlan":            this.domain.currentSelectedRecord,
+            "businessUnit":                 this.domain.currentSelectedRecord.businessUnit,
+            "changeCommentsText":           this.domain.currentSelectedRecord.changeCommentsMemoText,
+            "changeCommentsUpdated":        this.domain.changeCommentsTextEdited,
+            "planCommentsText":             this.domain.currentSelectedRecord.planCommentsMemoText,
+            "planCommentsUpdated":          this.domain.planCommentsTextEdited,
             "setManufacturingPlanRequired": setManufacturingPlanRequired,
-            "planningApprovalType": setManufacturingPlanRequired ? this.selectedPlanningApprovalType : null
+            "planningApprovalType":         setManufacturingPlanRequired ? this.selectedPlanningApprovalType : null
 
         };
 
@@ -341,7 +341,7 @@ class MdManufacturingPlanFormViewController extends MdManufacturingPlanControlle
     }
 
     planningApprovalTypeSelected() {
-        if(this.selectedPlanningApprovalType) {
+        if (this.selectedPlanningApprovalType) {
             this.domain.currentSelectedRecord.planningApprovalType = this.selectedPlanningApprovalType;
             this.saveData(true);
         }
