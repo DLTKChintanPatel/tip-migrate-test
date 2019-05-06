@@ -1,4 +1,4 @@
-// LINT_TAG A7724009F91343E95CF3ADA07A2912B291575B0503B52F0FD669022F6E4A6ABA
+// LINT_TAG 4174056A756CBD02F235F1E4C7C8F615F6AE1BF2F023F739B9CA41309C5EF566
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
@@ -47,6 +47,8 @@ import com.tiptech.tipqaservices.dto.CancelManufacturingaPlanRequestDTO;
 import com.tiptech.tipqaservices.dto.CancelManufacturingaPlanResponseDTO;
 import com.tiptech.tipqaservices.dto.DeleteGdProgramToLoginRequestDTO;
 import com.tiptech.tipqaservices.dto.DeleteGdProjectToLoginRequestDTO;
+import com.tiptech.tipqaservices.dto.GPlanApprListRequestDTO;
+import com.tiptech.tipqaservices.dto.GPlanApprListResponseDTO;
 import com.tiptech.tipqaservices.dto.GPlanningTypeRequestDTO;
 import com.tiptech.tipqaservices.dto.GPlanningTypeResponseDTO;
 import com.tiptech.tipqaservices.dto.GPlanningTypeResponseListDTO;
@@ -1063,6 +1065,13 @@ public class ManufacturingPlanService {
         GOperation operation = request.getOperation();
         operationDAO.saveOrUpdateOperationCode(request.getOperation(), false);
         response.setOperation(operationDAO.getOperation(operation.getOperationCode(), operation.getPlanNumber(), operation.getPlanRevision(), businessUnitList));
+        return response;
+    }
+    
+    public GPlanApprListResponseDTO getGPlanApprovalList(GPlanApprListRequestDTO request){
+        GPlanApprListResponseDTO response = new GPlanApprListResponseDTO();
+        List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
+        response.setGPlanApprList(manufacturingPlanDAO.getGPlanApprovalList(request.getPlanItem(), request.getPlanNumber(), request.getPlanRevision(), businessUnitList, false));
         return response;
     }
 }

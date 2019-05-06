@@ -1,4 +1,4 @@
-// LINT_TAG 828FFCAC3798EEA0522DD06BE94F91E532B16D2DACC29B0113C3A5D8ADC8C9C9
+// LINT_TAG B271B59B32D19A822322FA38C9D528A69A133E64AF723ACE1EC2ECCE01A2068C
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.util.NextIdGenerator;
@@ -158,7 +158,7 @@ public class BaseDAO {
     }
 
     public enum ConditionType {
-        NULL, EQ, IN, LIKE, NE, NOT_IN //, GE, GT, LE, LT, NOT,
+        NULL, EQ, IN, LIKE, NE, NOT_IN, NOT_NULL //, GE, GT, LE, LT, NOT,
     }
 
     public static class QueryCondition {
@@ -187,6 +187,8 @@ public class BaseDAO {
                 return builder.isNull(root.get(queryCondition.fieldName));
             case NOT_IN:
                return builder.not(root.get(queryCondition.fieldName).in(queryCondition.fieldValue));
+            case NOT_NULL:
+                return builder.isNotNull(root.get(queryCondition.fieldName));
             default:
                 return null;
         }

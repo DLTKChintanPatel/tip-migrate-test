@@ -1,4 +1,4 @@
-// LINT_TAG FEB21F73AF35668AD682D135EA52984D9F6806911958243DF6DF472A623599E9
+// LINT_TAG 3331645A3BA3E6D33448F1C70274D7BC79D1B66997A87BFA36643FA728890696
 package com.tiptech.tipqaweb.controller;
 
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
@@ -13,6 +13,8 @@ import com.tiptech.tipqaservices.dto.CancelManufacturingaPlanRequestDTO;
 import com.tiptech.tipqaservices.dto.CancelManufacturingaPlanResponseDTO;
 import com.tiptech.tipqaservices.dto.DeleteGdProgramToLoginRequestDTO;
 import com.tiptech.tipqaservices.dto.DeleteGdProjectToLoginRequestDTO;
+import com.tiptech.tipqaservices.dto.GPlanApprListRequestDTO;
+import com.tiptech.tipqaservices.dto.GPlanApprListResponseDTO;
 import com.tiptech.tipqaservices.dto.GPlanningTypeRequestDTO;
 import com.tiptech.tipqaservices.dto.GPlanningTypeResponseDTO;
 import com.tiptech.tipqaservices.dto.GPlanningTypeResponseListDTO;
@@ -387,6 +389,21 @@ public class ManufacturingPlanController {
             }
         } catch(Exception e) {
             response = new AddOperationCodeToPlanResponseDTO();
+            response.setMessage(e.getMessage());
+            logger.error(e.getMessage(), e);
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "gd/getGPlanApprovalList", method = RequestMethod.PUT)
+    public GPlanApprListResponseDTO getGPlanAprrovalList (@RequestBody GPlanApprListRequestDTO request){
+        GPlanApprListResponseDTO response = null;
+        try{
+            if(request != null && request.validate()){
+                response = manufacturingPlanService.getGPlanApprovalList(request);
+            }
+        } catch(Exception e){
+            response = new GPlanApprListResponseDTO();
             response.setMessage(e.getMessage());
             logger.error(e.getMessage(), e);
         }
