@@ -1,4 +1,4 @@
-// LINT_TAG 8630C3CD3863FD65D8A63E29DC7FC7A559AD0BCE10615D31942981D7A4BF0C07
+// LINT_TAG 49ADB3BE48F1308D32AA5F36C2DC286D8C686395EC0FE61504D7F0D30BD8020
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GOperation;
@@ -426,10 +426,11 @@ public class OperationDAO extends BaseDAO {
         List<GOperationExt> extensions = getOperationCodeExtensionList(session, businessUnitList, null);
         for(GOperation gOp : operations){
             for(GOperationExt ext : extensions){
-                if(ext != null && ext.getOperationCode().equals(gOp.getOperationCode())
-                   && ext.getBusinessUnit().equals(gOp.getBusinessUnit())
-                   && ext.getPlanNumber().equals(gOp.getPlanNumber())
-                   && ext.getPlanRevision().equals(gOp.getPlanRevision())){
+                if(ext != null
+                        && ext.getOperationCode().equals(gOp.getOperationCode())
+                        && ext.getBusinessUnit().equals(gOp.getBusinessUnit())
+                        && ext.getPlanNumber() != null && ext.getPlanNumber().equals(gOp.getPlanNumber())
+                        && ext.getPlanRevision()!= null && ext.getPlanRevision().equals(gOp.getPlanRevision())){
                    //set extension parameters
                    gOp.setReqSfeWitness(ext.getReqSfeWitness());
                    gOp.setPlanApprovalStatus(ext.getPlanApprovalStatus());
