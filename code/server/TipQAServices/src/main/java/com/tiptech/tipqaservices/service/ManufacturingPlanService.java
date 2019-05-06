@@ -1,4 +1,4 @@
-// LINT_TAG BB0CB399336C48B3C8D3AFB6ABF808B018906AEE38AF791CBAD25CDFF718BE8
+// LINT_TAG B8941CD142F0D35FBA93C2F215120981732ABA045A92D0A8EA11A61CAB814FE3
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
@@ -736,13 +736,17 @@ public class ManufacturingPlanService {
                     manufacturinPlan.setPlanApprovalStatus("NEW");
                     
                     GItemMasterExt itemMasterExt = itemDAO.getItemMasterExt(manufacturinPlan.getPartNumber(), businessUnitList);
+                    if(itemMasterExt == null) {
+                        itemMasterExt = new GItemMasterExt();
+                        GItemMaster itemMaster = itemDAO.getItemMaster(manufacturinPlan.getPartNumber(), businessUnitList);
+                        if(itemMaster != null) {
+                            PropertyHelper.copyProperties(itemMaster, itemMasterExt);
+                        }
+                    }
                     if(request.isSetManufacturingPlanRequired()) {
                         itemMasterExt.setManufacturingPlanRequired("T");
                         itemMasterExt.setPlanningApprovalType(request.getPlanningApprovalType());
                         additionalObjectsToSave.add(itemMasterExt);
-                    }
-                    
-                    if(itemMasterExt != null) {
                         manufacturinPlan.setPlanningApprovalType(itemMasterExt.getPlanningApprovalType());
                     }
                     
@@ -806,8 +810,6 @@ public class ManufacturingPlanService {
             errorMessage = "ENTER_VALID_PART_NUMBER";
         }
         
-        //WR-2019-MFG-PLAN-0008.01
-        //Requirement says to check duplication only for initial save
         if(isNullorEmpty(errorMessage)) {
             //WR-2019-MFG-PLAN-0004.32
             //We are using alternate = null. Because requirement doesn't say that user can edit alternate.
@@ -829,8 +831,10 @@ public class ManufacturingPlanService {
         if(isNullorEmpty(errorMessage) && !request.isSetManufacturingPlanRequired()) {
             GItemMasterExt itemMasterExt = itemDAO.getItemMasterExt(manufacturingPlan.getPartNumber(), businessUnitList);
             
-            //TODO: Need a clarification. When extension table is null then what is our action
-            if(itemMasterExt != null && (isNullorEmpty(itemMasterExt.getManufacturingPlanRequired()) || itemMasterExt.getManufacturingPlanRequired().equals("F"))) {
+            //TQ-9:Question - 02
+            //If there are no records in _EXT table for a Item Master Record or when the "Manufacturing Plan Required" 
+            //field is NULL in database, the software will use the default value for  "Manufacturing Plan Required" which is "F". 
+            if(itemMasterExt == null || isNullorEmpty(itemMasterExt.getManufacturingPlanRequired()) || itemMasterExt.getManufacturingPlanRequired().equals("F")) {
                 errorMessage = "MANUFACTURING_PLAN_REQUIRED";
             }
         }
