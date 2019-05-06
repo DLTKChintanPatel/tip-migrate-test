@@ -1,4 +1,4 @@
-// LINT_TAG 89FCBEB134100C8AF13D06CB5CB33A7DCD649C39CF4F9D499B469BBDDD9E6C2B
+// LINT_TAG CA9E9A8939C6E502BDBAC410EFC6326749D8D5313F084C0DA39F7029DB2E5A8
 'use strict';
 const AP = new WeakMap();
 class MdManufacturingPlanDomain {
@@ -47,35 +47,7 @@ class MdManufacturingPlanDomain {
         ];
         this.routingData = {};
 
-        this.changeEventList = [
-            {
-                "manufacturingChangeRecordPk": 1,
-                "changeEvent":                 "R",
-                "changed":                     "T",
-                "whoModified":                 "admin",
-                "dateModified":                null,
-                "businessUnit":                "DEM",
-                "approvalStatus":              "APPROVED"
-            },
-            {
-                "manufacturingChangeRecordPk": 2,
-                "changeEvent":                 "S",
-                "changed":                     "F",
-                "whoModified":                 "admin",
-                "dateModified":                null,
-                "businessUnit":                "DEM",
-                "approvalStatus":              "APPROVED"
-            },
-            {
-                "manufacturingChangeRecordPk": 1,
-                "changeEvent":                 "O",
-                "changed":                     "T",
-                "whoModified":                 "admin",
-                "dateModified":                null,
-                "businessUnit":                "DEM",
-                "approvalStatus":              "APPROVED"
-            }
-        ];
+        this.summeryChanges = [];
     }
 
     clearFlags() {

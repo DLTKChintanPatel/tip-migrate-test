@@ -1,4 +1,4 @@
-// LINT_TAG DB509852736B53F1F581CC5498EA3724213068E7831F22B6E2A73A8489F1C22E
+// LINT_TAG 4D1392895D01F4741FD7D800F9BF0E612DF6700BD68DC1F039294B3409BC43CD
 'use strict';
 
 class MdManufacturingPlanFormViewService {
@@ -16,6 +16,10 @@ class MdManufacturingPlanFormViewService {
 
     getGPlanningTypeList(params) {
         return this.dataService.getGPlanningTypeList(params).then(result => result.data);
+    }
+
+    getSummaryChangesForPlan(params) {
+        return this.dataService.getSummaryChangesForPlan(params).then(result => result.data);
     }
 
     static factory (dataService) {

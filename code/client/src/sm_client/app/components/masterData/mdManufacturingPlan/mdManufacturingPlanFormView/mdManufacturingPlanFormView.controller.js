@@ -1,4 +1,4 @@
-// LINT_TAG C5E7750BD649678D9C252259E79D09E7E7BA343C733F960E878D7BF25324E110
+// LINT_TAG 13CA11B83844431BCE056CC8788C3F6BB2D51D2A34F44A6DDCB2B4E62DA3AC1
 'use strict';
 
 import MdManufacturingPlanController from '../mdManufacturingPlan.controller';
@@ -53,6 +53,7 @@ class MdManufacturingPlanFormViewController extends MdManufacturingPlanControlle
         });
 
         this.initCommentsAndAttachmentBar();
+        this.loadSummeryChanges();
 
         this.scope.$on('SAVE_MANUFACTURING_PLAN_RECORD_CHANGES', (event, arg) => {
             this.saveData();
@@ -60,11 +61,33 @@ class MdManufacturingPlanFormViewController extends MdManufacturingPlanControlle
 
         this.scope.$on('CANCEL_MANUFACTURING_PLAN_RECORD_CHANGES', (event, arg) => {
             this.initCommentsAndAttachmentBar();
+            this.loadSummeryChanges();
         });
 
         this.scope.$on('MANUFACTURING_PLAN_RECORD_CHANGED', (event, arg) => {
             this.initCommentsAndAttachmentBar();
+            this.loadSummeryChanges();
         });
+    }
+
+    loadSummeryChanges() {
+        if (this.domain.currentSelectedRecord.planNumber
+            && (!this.domain.summeryChanges || this.domain.summeryChanges.length == 0
+                || this.domain.summeryChanges[0].planNumber != this.domain.currentSelectedRecord.planNumber
+                || this.domain.summeryChanges[0].planRevision != this.domain.currentSelectedRecord.planRevision)) {
+            let params = {
+                "planNumber":   this.domain.currentSelectedRecord.planNumber,
+                "planRevision": this.domain.currentSelectedRecord.planRevision,
+                "businessUnit": this.domain.currentSelectedRecord.businessUnit
+            };
+            this.mdManufacturingPlanFormViewService.getSummaryChangesForPlan(params).then(data => {
+                if (data.message) {
+                    this.showWarningMessage(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
+                } else {
+                    this.domain.summeryChanges = data.summeryChanges;
+                }
+            });
+        }
     }
 
     initCommentsAndAttachmentBar() {
@@ -259,32 +282,33 @@ class MdManufacturingPlanFormViewController extends MdManufacturingPlanControlle
     }
 
     getListGridColumns(lang) {
-        let columns = [ {
-            "alignment": 'center',
-            "dataField": 'changeEvent',
-            "caption":   lang.CHANGE_EVENT
-        },
-        {
-            "alignment": 'center',
-            "dataField": 'whoModified',
-            "caption":   lang.REVISED_BY
-        },
-        {
-            "alignment": 'center',
-            "dataField": 'dateModified',
-            "dataType":  'date',
-            "caption":   lang.DATE_REVISED
-        },
-        {
-            "alignment": 'center',
-            "dataField": 'businessUnit',
-            "caption":   lang.BUSINESS_UNIT
-        },
-        {
-            "alignment": 'center',
-            "dataField": 'approvalStatus',
-            "caption":   lang.APPROVAL_STATUS
-        }
+        let columns = [
+            {
+                "alignment": 'center',
+                "dataField": 'changeEvent',
+                "caption":   lang.CHANGE_EVENT
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'whoModified',
+                "caption":   lang.REVISED_BY
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'dateModified',
+                "dataType":  'date',
+                "caption":   lang.DATE_REVISED
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'businessUnit',
+                "caption":   lang.BUSINESS_UNIT
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'approvalStatus',
+                "caption":   lang.APPROVAL_STATUS
+            }
         ];
         return columns;
     }

@@ -1,4 +1,4 @@
-// LINT_TAG C73316373BEF2E53BFE28F397D24C5D4C5F81F0FCAD40D131A5761D0E47E6131
+// LINT_TAG 89A046E236EA40DB56B096DF06BA072344E3C4DC80716A5687E7C48AFAB1D444
 'use strict';
 
 import masterDataController from '../masterData.controller';
@@ -108,6 +108,7 @@ class MdManufacturingPlanController extends masterDataController {
     addNewRecord() {
         this.domain.recordEdited = true;
         this.domain.newRecord = true;
+        this.domain.summeryChanges = [];
         this.getNewManufacturingPlanRecord();
         this.scope.$broadcast('MANUFACTURING_PLAN_RECORD_CHANGED');
         this.$state.go('app.masterdata.mdmanufacturingplan.mdmanufacturingplanformview');
