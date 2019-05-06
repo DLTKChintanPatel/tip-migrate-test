@@ -1,4 +1,4 @@
-// LINT_TAG B40351C45E5D68D064D2017865B1E36D89DBD02F78620E96C7DAA1DDA2A3340C
+// LINT_TAG A25C79DB0A92319E2EAC0A12695727AD502FB956B9EE926AEF62D4355E3E8377
 'use strict';
 import $log from 'hlog';
 
@@ -45,6 +45,10 @@ class ncDispositionService {
 
     processToNextNcStatus(request) {
         return this.dataService.processToNextNcStatus(request).then(result => result.data);
+    }
+
+    getNcValidateDispositionCodes(request) {
+        return this.dataService.getNcValidateDispositionCodes(request).then(result => result.data);
     }
 
     getNcRecord(request) {
