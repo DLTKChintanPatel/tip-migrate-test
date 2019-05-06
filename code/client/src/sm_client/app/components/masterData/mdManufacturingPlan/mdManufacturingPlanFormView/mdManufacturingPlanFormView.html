@@ -6,7 +6,7 @@
                 <div class="row">
                     <div class="col-md-4 has-feedback">
                         <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].PART_NUMBER}}">{{vm.vari[0].PART_NUMBER}}</label><span class="required">*</span>
-                        <input id="partNumber" type="text" class="form-control input-sm" ng-model="vm.domain.currentSelectedRecord.partNumber" ng-disabled="vm.domain.isScreenReadOnly || !vm.domain.newRecord">
+                        <input id="partNumber" type="text" class="form-control input-sm" ng-model="vm.domain.currentSelectedRecord.partNumber" ng-disabled="vm.domain.isScreenReadOnly || !vm.domain.newRecord" capitalize="true" maxlength="50">
                         <span style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback" ng-click="vm.insertPartNumber()" ng-hide="vm.domain.isScreenReadOnly || !vm.domain.newRecord">
                             <i class="fa fa-ellipsis-v"></i>
                         </span>
@@ -17,7 +17,7 @@
                     </div>
                     <div class="col-md-4">
                         <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].PART_REVISION}}">{{vm.vari[0].PART_REVISION}}</label><span class="required">*</span>
-                        <input id="partRevisionMfg" type="text" class="form-control input-sm" ng-model="vm.domain.currentSelectedRecord.partRevision" ng-disabled="vm.domain.isScreenReadOnly || vm.domain.currentSelectedRecord.planApprovalStatus != 'NEW'">
+                        <input id="partRevisionMfg" type="text" class="form-control input-sm" ng-model="vm.domain.currentSelectedRecord.partRevision" ng-disabled="vm.domain.isScreenReadOnly || vm.domain.currentSelectedRecord.planApprovalStatus != 'NEW'" ng-change="vm.recordChanged()" capitalize="true" maxlength="10">
                     </div>
                 </div>
                 <div class="row">
@@ -27,11 +27,11 @@
                     </div>
                     <div class="col-md-4">
                         <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].PLANNING_TYPE}}">{{vm.vari[0].PLANNING_TYPE}}</label>
-                        <select ng-model="vm.domain.currentSelectedRecord.planningType" class="form-control input-sm" ng-disabled="vm.domain.isScreenReadOnly || vm.domain.currentSelectedRecord.planApprovalStatus != 'NEW'" ng-options="planningType for planningType in vm.domain.planningTypeList"></select>
+                        <select ng-model="vm.domain.currentSelectedRecord.planningType" class="form-control input-sm" ng-disabled="vm.domain.isScreenReadOnly || vm.domain.currentSelectedRecord.planApprovalStatus != 'NEW'" ng-options="planningType for planningType in vm.domain.planningTypeList" ng-change="vm.recordChanged()"></select>
                     </div>
                     <div class="col-md-4">
                         <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].PLANNING_APPROVAL_TYPE}}">{{vm.vari[0].PLANNING_APPROVAL_TYPE}}</label>
-                        <select ng-model="vm.domain.currentSelectedRecord.planningApprovalType" class="form-control input-sm" ng-disabled="vm.domain.isScreenReadOnly || vm.domain.currentSelectedRecord.planApprovalStatus != 'NEW'" ng-options="planningApprovalType for planningApprovalType in vm.domain.planningApprovalTypeList"></select>
+                        <select ng-model="vm.domain.currentSelectedRecord.planningApprovalType" class="form-control input-sm" ng-disabled="vm.domain.isScreenReadOnly || vm.domain.currentSelectedRecord.planApprovalStatus != 'NEW'" ng-options="planningApprovalType for planningApprovalType in vm.domain.planningApprovalTypeList" ng-change="vm.recordChanged()"></select>
                     </div>
                 </div>
                 <div class="row">

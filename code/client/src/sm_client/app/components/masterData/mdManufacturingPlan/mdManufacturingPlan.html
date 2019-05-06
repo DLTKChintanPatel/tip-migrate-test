@@ -43,7 +43,7 @@
             <button class="btn btn-primary" ng-attr-title="{{vm.vari[0].APPLY_PRIOR_RELEASED_PLAN}}" ng-click="vm.applyPriorReleasedPlan()" ng-disabled="vm.disabledPriorReleasedPlan()">{{vm.vari[0].APPLY_PRIOR_RELEASED_PLAN}}</button>
         </div>
         <div class="col-md-6" style="padding-top: 20px">
-            <div dx-check-box="{bindingOptions: {disabled: 'vm.disabledPriorReleasedPlan()'}}" ng-model="vm.domain.currentSelectedRecord.priorPlanOnHoldValue"></div>
+            <div dx-check-box="{bindingOptions: {disabled: 'vm.disabledPriorReleasedPlanCheckbox()'}}" ng-model="vm.domain.currentSelectedRecord.priorPlanOnHoldValue"></div>
             <label> Place prior released plan on hold pending approval of new revision </label>
         </div>
     </div>

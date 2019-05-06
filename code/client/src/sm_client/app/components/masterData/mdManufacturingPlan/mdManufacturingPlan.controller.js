@@ -1,4 +1,4 @@
-// LINT_TAG 89A046E236EA40DB56B096DF06BA072344E3C4DC80716A5687E7C48AFAB1D444
+// LINT_TAG 2D8B016086425AC81EE4903C0EA3F080B5A3FC36EE635740CFD579495FA1A75
 'use strict';
 
 import masterDataController from '../masterData.controller';
@@ -50,7 +50,7 @@ class MdManufacturingPlanController extends masterDataController {
                         if (item.isDefault == 'T') {
                             this.domain.defaultPlanningType = item.planningType;
                         }
-                        return item.planningType
+                        return item.planningType;
                     });
                 }
             }
@@ -60,7 +60,7 @@ class MdManufacturingPlanController extends masterDataController {
     loadPlanningApprovalTypeList() {
         let params = {
             "businessUnit": this.userData.businessUnit,
-            "active":      true
+            "active":       true
         };
 
         this.mdManufacturingPlanService.getPlanningApprovalTypeList(params).then(data => {
@@ -164,6 +164,7 @@ class MdManufacturingPlanController extends masterDataController {
         this.domain.currentSelectedRecord = {
             "businessUnit":         this.userData.businessUnit,
             "rStatus":              'A',
+            "planRevision":         '1',
             "planApprovalStatus":   'NEW',
             "priorPlanOnHold":      'T',
             "priorPlanOnHoldValue": true,
@@ -237,6 +238,12 @@ class MdManufacturingPlanController extends masterDataController {
         || this.domain.currentSelectedRecord.planRevision < 2 || this.domain.currentSelectedRecord.priorPlanOnHoldValue == 'T'
         || this.domain.currentSelectedRecord.planRevision != this.domain.currentSelectedRecord.latestPlanRevision
         || this.objectIsEmpty(this.domain.mdSetup) || this.domain.mdSetup.alwPriorRlsPlan == 'F';
+    }
+
+    disabledPriorReleasedPlanCheckbox() {
+        return this.objectIsEmpty(this.domain.currentSelectedRecord)
+            || this.domain.currentSelectedRecord.planRevision < 2 || this.domain.currentSelectedRecord.planApprovalStatus == 'APPROVED'
+            || this.objectIsEmpty(this.domain.mdSetup) || this.domain.mdSetup.alwRmvHold == 'F';
     }
 
     canUpdatePlan() {
@@ -334,6 +341,10 @@ class MdManufacturingPlanController extends masterDataController {
         };
         openWorkOrderFindForm(this, null, null, null, true, findForm, true);
         angular.element('WorkOrderFind').modal('show');
+    }
+
+    recordChanged() {
+        this.domain.recordEdited = true;
     }
 }
 
