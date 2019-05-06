@@ -1,4 +1,4 @@
-// LINT_TAG 799BF8D7110651C2023B5D5B3B7301688719F89481D1EB09EFF49E3DECCBE3F9
+// LINT_TAG 37E2551E9E22FB067B178EEBF4AAA8A81EC7DA3D160386E1362E9B7BA4F05446
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -71,6 +71,7 @@ import com.tiptech.tipqadatamodel.domain.GDepartments;
 import com.tiptech.tipqadatamodel.domain.GDispCodes;
 import com.tiptech.tipqadatamodel.domain.GInspSkillLevel;
 import com.tiptech.tipqadatamodel.domain.GItemMaster;
+import com.tiptech.tipqadatamodel.domain.GItemMasterExt;
 import com.tiptech.tipqadatamodel.domain.GManufacturer;
 import com.tiptech.tipqadatamodel.domain.GModelNumber;
 import com.tiptech.tipqadatamodel.domain.GOperation;
@@ -423,6 +424,7 @@ public class LookupService {
         FindPartNumberResponseDTO response = new FindPartNumberResponseDTO();
         List<String> buList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
         List<GItemMaster> gItemMasterList = itemDao.findPartNumberList(buList, request);
+        List<GItemMasterExt> itemMasterExt = itemDao.getItemMasterExtList(request.getPartNumber(), buList);
         List<GItemMaster> filteredItemMaster = new ArrayList<>();
         for (GItemMaster item : gItemMasterList) {
             if (!exportLicenseSvc.exportRestricted(item, "", true)) {
@@ -434,6 +436,13 @@ public class LookupService {
                 //Item Type besides "E" needs to display
                 if (item.getItemType().equals("E")) {
                     item.setItemTypeFullName("Engineering");
+                }
+                
+                for(GItemMasterExt itemExt : itemMasterExt) {
+                    if(item.getPartNumber().equals(itemExt.getPartNumber()) && item.getBusinessUnit().equals(itemExt.getBusinessUnit())) {
+                        item.setPlanningApprovalType(itemExt.getPlanningApprovalType());
+                        break;
+                    }
                 }
                 filteredItemMaster.add(item);
             }

@@ -1,4 +1,4 @@
-// LINT_TAG 4285770671B6FF7B6BBB27DDA369A93B71B898ADD83D401ABE7BCA1000A3C583
+// LINT_TAG A2870DCD2A008111E54A76290AA58225FC4F5C32795939D2EAAA646FD2A01758
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
@@ -116,9 +116,18 @@ public class GItemMaster  extends DomainBase {
      private boolean inspRequiredBoolean;
      private boolean riPlanningRequiredBoolean;
      private String itemTypeFullName;
+    private String planningApprovalType;
 
     public GItemMaster() {
         super();
+    }
+
+    public String getPlanningApprovalType() {
+        return planningApprovalType;
+    }
+
+    public void setPlanningApprovalType(String planningApprovalType) {
+        this.planningApprovalType = planningApprovalType;
     }
    
     public long getGItemMasterPk() {

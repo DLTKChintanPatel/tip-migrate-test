@@ -1,4 +1,4 @@
-// LINT_TAG F289E4E14CBA2AC2F53B22A4BD7AA16D66F45AC417F7D5750B745268469FCFF4
+// LINT_TAG F365E47B7BE9160C0B412EF53D75A1FEEF71758B11860B5A15AD33B4D1206E1E
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GAltItem;
@@ -2342,6 +2342,16 @@ public class ItemDAO extends BaseDAO {
         cr.add(Restrictions.eq("partNumber", partNumber));
         
         return (List<GItemMaster>)  cr.list();
+    }
+    
+    @Transactional
+    public List<GItemMasterExt> getItemMasterExtList(String partNumber, List<String> businessUnitList) {
+        List<QueryCondition> conditions = new ArrayList();
+        if(!isNullorEmpty(partNumber)) {
+            conditions.add(new QueryCondition(ConditionType.EQ, "partNumber", partNumber));
+        }
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));
+        return queryList(GItemMasterExt.class, conditions);
     }
     
     @Transactional
