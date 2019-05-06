@@ -1,16 +1,16 @@
 <div class="white-bk">
     <div class="row">
-        <div class="col-sm-8 col-md-8">
-            <div class="row" style="padding:2px">
-                <div class="col-md-3" style="text-align:center">
+        <div class="col-sm-7 col-md-7">
+            <div class="row margin-btn-rows">
+                <div class="col-md-2" style="text-align:right; padding-top:8px">
                     <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].AGENT}}">{{vm.vari[0].AGENT}}</label>
                 </div>
                 <div class="col-md-3">
-                    <label class="wrap-lablel" ng-attr-title="{{vm.queryData.agentType}}">{{vm.queryData.agentType}}</label>
+                    <input class="form-control" ng-disabled="true" ng-model="vm.queryData.agentType"/>
                 </div>
             </div>
-            <div class="row" style="padding:2px">
-                <div class="col-md-3" style="text-align:center">
+            <div class="row margin-btn-rows">
+                <div class="col-md-2" style="text-align:right; padding-top:8px">
                     <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].AGENT_SERVER}}">{{vm.vari[0].AGENT_SERVER}}</label>
                 </div>
                 <div class="col-md-3">
@@ -19,8 +19,8 @@
                     </select>
                 </div>
             </div>
-            <div class="row" style="padding:2px">
-                <div class="col-md-3" style="text-align:center">
+            <div class="row margin-btn-rows">
+                <div class="col-md-2" style="text-align:right; padding-top:8px">
                     <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].ADMINISTRATOR}}">{{vm.vari[0].ADMINISTRATOR}}</label>
                 </div>
                 <div class="col-md-3">
@@ -31,8 +31,8 @@
                     </span>
                 </div>
             </div>
-            <div class="row" style="padding:2px">
-                <div class="col-md-3" style="text-align:center">
+            <div class="row margin-btn-rows">
+                <div class="col-md-2" style="text-align:right; padding-top:8px">
                     <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].SCHEDULE_TYPE}}">{{vm.vari[0].SCHEDULE_TYPE}}</label>
                 </div>
                 <div class="col-md-3">
@@ -41,40 +41,36 @@
                         <option ng-repeat="select in vm.scheduledTypes" value="{{select}}">{{select}}</option>
                     </select>
                 </div>
-                <div class="col-md-3">
-                    <div ng-if="vm.interfaceAgentOptionsData.ScheduleType == 'Weekly'">
-                        {{vm.interfaceAgentOptionsData.ScheduledType== 'Weekly'}}
+                <div class="col-md-1" style="text-align:right; padding-top:8px">
+                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].SCHEDULE_INTERVAL}}">{{vm.vari[0].SCHEDULE_INTERVAL}}</label>
+                </div>
+                <div ng-if="vm.interfaceAgentOptionsData.ScheduleType == 'Weekly'">
+                    <div class="col-md-2" style="padding-left: 0;">
                         <select class="form-control">
                             <option ng-repeat="select in vm.daysList" value="{{select}}">{{select}}</option>
                         </select>
                     </div>
-                    <div ng-if="vm.interfaceAgentOptionsData.ScheduleType == 'Monthly'">
+                </div> 
+                <div ng-if="vm.interfaceAgentOptionsData.ScheduleType == 'Monthly'">
+                    <div class="col-md-2"  style="padding-left: 0;">   
                         <select class="form-control">
                             <option ng-repeat="select in vm.monthList" value="{{select}}">{{select}}</option>
                         </select>
                     </div>
-                    <div ng-if="vm.interfaceAgentOptionsData.ScheduleType == 'Minutes' || vm.interfaceAgentOptionsData.ScheduleType == 'Hours'">
-                        <input type="text" value="" style="color: rgb(153, 153, 153);">
+                </div>    
+                <div ng-if="vm.interfaceAgentOptionsData.ScheduleType == 'Minutes' || vm.interfaceAgentOptionsData.ScheduleType == 'Hours'">
+                    <div class="col-md-2" style="padding-left: 0;">
+                        <input type="number" class="form-control" onkeypress="return event.charCode >= 48 && event.charCode <= 57" value="" style="color: rgb(153, 153, 153);">
                     </div>
-                    <div ng-if="vm.interfaceAgentOptionsData.ScheduleType == 'Daily' || vm.interfaceAgentOptionsData.ScheduleType == 'Weekly' || vm.interfaceAgentOptionsData.ScheduledType == 'Monthly'">
-                        <input type="time" value="" style="color: rgb(153, 153, 153);">
+                </div>  
+                <div ng-if="vm.interfaceAgentOptionsData.ScheduleType == 'Daily' || vm.interfaceAgentOptionsData.ScheduleType == 'Weekly' || vm.interfaceAgentOptionsData.ScheduleType == 'Monthly'">
+                    <div class="col-md-2" style="padding-left: 0;">
+                        <input type="time" class="form-control" value="" style="color: rgb(153, 153, 153);">
                     </div>
                 </div>
             </div>
-            <div class="row" style="padding:2px">
-                <div class="col-md-3" style="text-align:center">
-                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].PURGE_SUCCESSFUL_RECORDS_OLDER_THAN}}">{{vm.vari[0].PURGE_SUCCESSFUL_RECORDS_OLDER_THAN}}</label> 
-                </div>
-                <div class="col-md-3">
-                    <input type="text" class="form-control" ng-model="vm.interfaceAgentOptionsData.noOfDays">
-                    {{vm.vari[0].DAYS}}
-                </div>
-                <div class="col-md-3">
-                    {{vm.vari[0].PURGE_IMMEDIATELY}}
-                </div>
-            </div>
-            <div class="row" style="padding:2px">
-                <div class="col-md-3" style="text-align:center">
+            <div class="row margin-btn-rows">
+                <div class="col-md-2" style="text-align:right; padding-top:8px">
                     <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].LOGGING_LEVEL}}">{{vm.vari[0].LOGGING_LEVEL}}</label>
                 </div>
                 <div class="col-md-3">
@@ -83,49 +79,80 @@
                     </select>
                 </div>
             </div>
-            <div class="row" style="padding:2px">
-                <div class="col-md-3" style="text-align:center">
-                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].PURGE_LOG_ENTRIES_OLDER_THAN}}">{{vm.vari[0].PURGE_LOG_ENTRIES_OLDER_THAN}}</label>
+            <div class="row margin-btn-rows">
+                <div class="col-sm-6 col-md-6" style="text-align:right; padding-top:8px">
+                    <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].PURGE_LOG_ENTRIES_OLDER_THAN}}">{{vm.vari[0].PURGE_LOG_ENTRIES_OLDER_THAN}}</label>
                 </div>
-                <div class="col-md-3">
-                    <input type="text" value="" >
+                <div class="col-sm-2 col-md-2" style="padding-left: 0;">
+                    <input type="number" class="form-control" onkeypress="return event.charCode >= 48 && event.charCode <= 57">
+                </div>
+                <div class="col-sm-3 col-md-3" style="padding-left: 0; padding-top:8px">
+                    <label class="wrap-lablel" style="width:170px;">{{vm.vari[0].DAYS}}</label>
                 </div>
             </div>
-        </div>
+            <div class="row margin-btn-rows">
+                <div class="col-sm-6 col-md-6" style="text-align:right; padding-top:8px">
+                    <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].PURGE_SUCCESSFUL_RECORDS_OLDER_THAN}}">{{vm.vari[0].PURGE_SUCCESSFUL_RECORDS_OLDER_THAN}}</label>
+                </div>
+                <div class="col-sm-2 col-md-2" style="padding-left: 0;">
+                    <input type="number" class="form-control" onkeypress="return event.charCode >= 48 && event.charCode <= 57" ng-model="vm.interfaceAgentOptionsData.noOfDays">
+                </div>
+                <div class="col-sm-3 col-md-3" style="padding-left: 0; padding-top:8px">
+                    <label class="wrap-lablel" style="width:170px;">{{vm.vari[0].DAYS}}</label>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-md-8" style="text-align:right;">
+                    {{vm.vari[0].PURGE_IMMEDIATELY}}
+                </div>
+            </div>
+        </div>    
         <div class="col-sm-4 col-md-4">
-            <div class="row" style="padding:2px">
-                <div class="col-md-3" style="text-align:center">
+            <div class="row margin-btn-rows">
+                <div class="col-md-5" style="text-align:right; padding-top:8px">
                     <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].AGENT_STATUS}}">{{vm.vari[0].AGENT_STATUS}}</label>
                 </div>
-                <div class="col-md-3">
-                    {{vm.queryData.agentStatus}}
+                <div class="col-md-5">
+                    <input class="form-control" ng-disabled="true" ng-model="vm.queryData.agentStatus"/>    
+                </div>
+                <div class="col-md-2">
+                    <button style="width:30px" class="btn btn-md btn-sm btn-default"><i class="fa fa-refresh"></i></button>
                 </div>
             </div>
-            <div class="row" style="padding:2px">
-                <div class="col-md-3" style="text-align:center">
+            <div class="row margin-btn-rows">
+                <div class="col-md-5" style="text-align:right; padding-top:8px">
                     <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].LAST_COMPLETE_TIME}}">{{vm.vari[0].LAST_COMPLETE_TIME}}</label>
                 </div>
-                <div class="col-md-3">
-                    {{vm.queryData.lastRunTime}}
+                <div class="col-md-7">
+                    <input class="form-control" ng-disabled="true" ng-model="vm.queryData.lastRunTime"/>
                 </div>
             </div>
-            <div class="row" style="padding:2px">
-                <div class="col-md-3" style="text-align:center">
+            <div class="row margin-btn-rows">
+                <div class="col-md-5" style="text-align:right; padding-top:8px">
                     <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].NEXT_START_TIME}}">{{vm.vari[0].NEXT_START_TIME}}</label>
                 </div>
-                <div class="col-md-3">
-                    {{vm.queryData.nextStartTime}}
+                <div class="col-md-7">
+                    <input class="form-control" ng-disabled="true" ng-model="vm.queryData.nextStartTime"/>
                 </div>
             </div>
-            <div class="row" style="padding:2px">
-                <div class="col-md-3" style="text-align:center">
+            <div class="row margin-btn-rows">
+                <div class="col-md-5" style="text-align:right; padding-top:8px">
                     <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].LAST_RECORD_DATE}}">{{vm.vari[0].LAST_RECORD_DATE}}</label>
                 </div>
-                <div class="col-md-3">
-                    {{vm.queryData.dateRevised}}
+                <div class="col-md-7">
+                    <input type="datetime-local" class="form-control" ng-model="vm.queryData.dateRevised"/>
                 </div>
             </div>
         </div>
     </div>
 </div>
 <tiploginidfindform lang="vm.vari[0]" pagescope="vm"></tiploginidfindform>
+<style>
+    input[type=number]::-webkit-inner-spin-button, 
+    input[type=number]::-webkit-outer-spin-button { 
+        -webkit-appearance: none;
+        -moz-appearance: none;
+        appearance: none;
+        margin: 0; 
+    }
+</style>

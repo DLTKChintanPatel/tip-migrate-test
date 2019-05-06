@@ -1,7 +1,7 @@
-// LINT_TAG 31EAE8CA65EE4582F09176E55510B5EAE719FB83CCECEE6F38ED318189C1DA7E
+// LINT_TAG 6F3475387A6E1799EF319E6A9F3C34D17FA009DBB8B2EF886149BB867F1AA9FC
 'use strict';
 import $log from 'hlog';
-import TmClassSchedulingController from '../tmClassScheduling.controller'
+import TmClassSchedulingController from '../tmClassScheduling.controller';
 import GridController from './../../../../grid/grid.controller';
 import { getGridInstance, initGridStateStoring, getToolBarConfig, gridDoubleClick } from './../../../../grid/grid.controller';
 
@@ -16,8 +16,8 @@ class ClassSchedulingListController extends TmClassSchedulingController {
         this.parentScope = $scope.$parent.$parent.vm;
         this.domain = tmclassschedulingdomain;
 
-        if($stateParams && $stateParams.accessType){
-            this.domain.accessType = $stateParams.accessType
+        if ($stateParams && $stateParams.accessType) {
+            this.domain.accessType = $stateParams.accessType;
         }
 
         this.gridListContainer = 'gridListContainer';
@@ -25,21 +25,19 @@ class ClassSchedulingListController extends TmClassSchedulingController {
         this.gridListConfig = this.getListGridConfigs(this);
 
         this.queryArg = {
-            "queryType": 'TM_CLS',
-            "accessName": '',
-            "useDefault": true,
+            "queryType":    'TM_CLS',
+            "accessName":   '',
+            "useDefault":   true,
             "loadFunction": this.queryData,
-            "autoLoad": this.autoLoad,
-            "ctx": this
+            "autoLoad":     true,
+            "ctx":          this
         };
 
-
-        
-        this.classSchedulingListGridData = []
-        if(this.domain.originalGridData) {
+        this.classSchedulingListGridData = [];
+        if (this.domain.originalGridData) {
             this.classSchedulingListGridData = this.domain.originalGridData;
             this.queryArg.autoLoad = false;
-        } else if(this.domain.lastQuery) {
+        } else if (this.domain.lastQuery) {
             this.queryData(this.domain.lastQuery);
         }
 
@@ -55,10 +53,9 @@ class ClassSchedulingListController extends TmClassSchedulingController {
         $scope.$on( 'DELETE_DATA', function ( ) {
             self.updateGridRow();
         } );
+    }
 
-    } 
-
-    updateGridRow(){
+    updateGridRow() {
         let dataGrid = getGridInstance( this.gridListContainer );
         dataGrid.selectRows(this.domain.currentSelectedRecord, false );
     }
@@ -72,14 +69,14 @@ class ClassSchedulingListController extends TmClassSchedulingController {
             "mode": 'row'
         };
         gridConfig.onContentReady = ( e ) => {
-            $log.info( 'onContentReady', e ); 
+            $log.info( 'onContentReady', e );
             var keys = e.component.getSelectedRowKeys();
-            if(self.domain.originalGridData.length > 0){
+            if (self.domain.originalGridData.length > 0) {
                 if ( keys.length == 0 && self.domain.currentSelectedRecord == null) {
                     e.component.selectRowsByIndexes( 0 );
                     self.domain.currentRecordIndex = 0;
-                    self.domain.currentSelectedRecord = (self.domain.originalGridData && self.domain.originalGridData.length > 0) ? self.domain.originalGridData[0]: {};
-                }else{
+                    self.domain.currentSelectedRecord = (self.domain.originalGridData && self.domain.originalGridData.length > 0) ? self.domain.originalGridData[0] : {};
+                } else {
                     e.component.selectRowsByIndexes(self.domain.originalGridData.indexOf(self.domain.currentSelectedRecord));
                     self.domain.currentRecordIndex = self.domain.originalGridData.indexOf(self.domain.currentSelectedRecord);
                     self.domain.currentSelectedRecord = self.domain.originalGridData[self.domain.originalGridData.indexOf(self.domain.currentSelectedRecord)];
@@ -90,24 +87,22 @@ class ClassSchedulingListController extends TmClassSchedulingController {
             }
         };
         gridConfig.onSelectionChanged = ( e ) => {
-            $log.info( 'onSelectionChanged', e );  
+            $log.info( 'onSelectionChanged', e );
             self.domain.currentRecordIndex = self.domain.originalGridData.indexOf(e.selectedRowsData[0]);
             self.domain.currentSelectedRecord = self.domain.originalGridData[self.domain.originalGridData.indexOf(e.selectedRowsData[0])];
-            if( self.domain.currentRecordIndex > -1){
+            if ( self.domain.currentRecordIndex > -1) {
                 this.domain.originalRecord = angular.copy(this.domain.currentSelectedRecord);
                 this.getClassPurpose(this.domain.currentSelectedRecord);
-                this.getInstructorComments(this.domain.currentSelectedRecord);   
+                this.getInstructorComments(this.domain.currentSelectedRecord);
+            } else {
+                this.domain.currentSelectedRecord = {};
+                this.domain.originalRecord = {};
             }
-            else{
-                this.domain.currentSelectedRecord ={}
-                this.domain.originalRecord = {}
-            }
-        
         };
         gridConfig.onRowClick = ( e ) => {
             $log.info( 'onRowClick', e );
             if (gridDoubleClick(e)) {
-                self.navToFormViewTab(); 
+                self.navToFormViewTab();
             } else {
                 this.domain.currentSelectedRecord = e.data;
                 this.domain.currentRecordIndex = this.domain.originalGridData.indexOf(e.data);
@@ -121,7 +116,7 @@ class ClassSchedulingListController extends TmClassSchedulingController {
         return gridConfig;
     }
 
-    queryData(params){
+    queryData(params) {
         params.rStatus =  this.domain.active == true ? "A" : "I";
         $log.info( 'queryData: ', params );
         //let params = angular.copy(this.domain.queryData);
@@ -133,8 +128,8 @@ class ClassSchedulingListController extends TmClassSchedulingController {
                 angular.element('#warningMessClassScheduleList').modal('show');
             } else {
                 this.domain.originalGridData = data.tmClassScheduleDTO;
-                if(this.domain.originalGridData){
-                    for(var i = 0; i < this.domain.originalGridData.size; i++){
+                if (this.domain.originalGridData) {
+                    for (var i = 0; i < this.domain.originalGridData.size; i++) {
                         this.domain.originalGridData[i].plannedStartDate = this.frmtDateToDate( this.domain.originalGridData[i].plannedStartDate );
                         this.domain.originalGridData[i].plannedEndDate = this.frmtDateToDate( this.domain.originalGridData[i].plannedEndDate );
                         this.domain.originalGridData[i].dateModified = this.frmtDateToDate( this.domain.originalGridData[i].dateModified );
@@ -189,171 +184,170 @@ class ClassSchedulingListController extends TmClassSchedulingController {
                     }
                     angular.element( '#warningMessClassScheduleList' ).modal( 'show' );
                 } else {
-                    self.domain.currentSelectedRecord.instructorComments= data.memoHtml;
+                    self.domain.currentSelectedRecord.instructorComments = data.memoHtml;
                 }
             } );
         }
     }
 
-    getListGridColumns(lang){
+    getListGridColumns(lang) {
         let columns = [
             {
-                alignment: 'center',
-                dataField: 'trainingClassSn',
-                caption: lang.CLASS_ID 
+                "alignment": 'center',
+                "dataField": 'trainingClassSn',
+                "caption":   lang.CLASS_ID
             },
             {
-                alignment: 'center',
-                dataField: 'trainingClassDesc',
-                caption: lang.CLASS_DESC
+                "alignment": 'center',
+                "dataField": 'trainingClassDesc',
+                "caption":   lang.CLASS_DESC
             },
             {
-                alignment: 'center',
-                dataField: 'courseId',
-                caption: lang.COURSE_ID
+                "alignment": 'center',
+                "dataField": 'courseId',
+                "caption":   lang.COURSE_ID
             },
             {
-                alignment: 'center',
-                dataField: 'skillLevel',
-                caption: lang.SKILL_LEVEL
+                "alignment": 'center',
+                "dataField": 'skillLevel',
+                "caption":   lang.SKILL_LEVEL
             },
             {
-                alignment: 'center',
-                dataField: 'courseDurationType',
-                caption: lang.DURATION_TYPE
+                "alignment": 'center',
+                "dataField": 'courseDurationType',
+                "caption":   lang.DURATION_TYPE
             },
             {
-                alignment: 'center',
-                dataField: 'courseDuration',
-                caption: lang.DURATION_ONLY
+                "alignment": 'center',
+                "dataField": 'courseDuration',
+                "caption":   lang.DURATION_ONLY
             },
             {
-                alignment: 'center',
-                dataField: 'trainingMethod',
-                caption: lang.TRAINING_METHOD
+                "alignment": 'center',
+                "dataField": 'trainingMethod',
+                "caption":   lang.TRAINING_METHOD
             },
             {
-                alignment: 'center',
-                dataField: 'roomSetup',
-                caption: lang.ROOM_SETUP
+                "alignment": 'center',
+                "dataField": 'roomSetup',
+                "caption":   lang.ROOM_SETUP
             },
             {
-                alignment: 'center',
-                dataField: 'trainingLocation',
-                caption: lang.TRAINING_LOCATION
+                "alignment": 'center',
+                "dataField": 'trainingLocation',
+                "caption":   lang.TRAINING_LOCATION
             },
             {
-                alignment: 'center',
-                dataField: 'instructorId',
-                caption: lang.INSTRUCTOR_ID
+                "alignment": 'center',
+                "dataField": 'instructorId',
+                "caption":   lang.INSTRUCTOR_ID
             },
             {
-                alignment: 'center',
-                dataField: 'plannedStartDate',
-                dataType: 'date',
-                caption: lang.PLANNED_START_DATE
+                "alignment": 'center',
+                "dataField": 'plannedStartDate',
+                "dataType":  'date',
+                "caption":   lang.PLANNED_START_DATE
             },
             {
-                alignment: 'center',
-                dataField: 'plannedEndDate',
-                dataType: 'date',
-                caption: lang.PLANNED_END_DATE
+                "alignment": 'center',
+                "dataField": 'plannedEndDate',
+                "dataType":  'date',
+                "caption":   lang.PLANNED_END_DATE
             },
             {
-                alignment: 'center',
-                dataField: 'startTime',
-                caption: lang.START_TIME
+                "alignment": 'center',
+                "dataField": 'startTime',
+                "caption":   lang.START_TIME
             },
             {
-                alignment: 'center',
-                dataField: 'endTime',
-                caption: lang.END_TIME
+                "alignment": 'center',
+                "dataField": 'endTime',
+                "caption":   lang.END_TIME
             },
             {
-                alignment: 'center',
-                dataField: 'minAttendees',
-                caption: lang.MIN_ATTENDEES 
+                "alignment": 'center',
+                "dataField": 'minAttendees',
+                "caption":   lang.MIN_ATTENDEES
             },
             {
-                alignment: 'center',
-                dataField: 'maxAttendees',
-                caption: lang.MAX_ATTENDEES
+                "alignment": 'center',
+                "dataField": 'maxAttendees',
+                "caption":   lang.MAX_ATTENDEES
             },
             {
-                alignment: 'center',
-                dataField: 'businessUnit',
-                caption: lang.BUSINESS_UNIT
+                "alignment": 'center',
+                "dataField": 'businessUnit',
+                "caption":   lang.BUSINESS_UNIT
             },
             {
-                alignment: 'center',
-                dataField: 'RStatus',
-                caption: lang.RECORD_STATUS
+                "alignment": 'center',
+                "dataField": 'RStatus',
+                "caption":   lang.RECORD_STATUS
             },
             {
-                alignment: 'center',
-                dataField: 'revision',
-                caption: lang.REVISION
+                "alignment": 'center',
+                "dataField": 'revision',
+                "caption":   lang.REVISION
             },
             {
-                alignment: 'center',
-                dataField: 'whoModified',
-                caption: lang.REVISED_BY
+                "alignment": 'center',
+                "dataField": 'whoModified',
+                "caption":   lang.REVISED_BY
             },
             {
-                alignment: 'center',
-                dataField: 'dateModified',
-                dataType: 'date',
-                caption: lang.DATE_REVISED
+                "alignment": 'center',
+                "dataField": 'dateModified',
+                "dataType":  'date',
+                "caption":   lang.DATE_REVISED
             },
             {
-                alignment: 'center',
-                dataField: 'testingReq',
-                dataType: 'boolean',
-                calculateCellValue: function (data) {
-                    let cellvalue = (data.testingReq == 'T' || data.testingReq == true)? true: false;
+                "alignment":          'center',
+                "dataField":          'testingReq',
+                "dataType":           'boolean',
+                "calculateCellValue": function (data) {
+                    let cellvalue = (data.testingReq == 'T' || data.testingReq == true) ? true : false;
                     return cellvalue;
                 },
-                caption: lang.TESTING_REQUIRED
+                "caption": lang.TESTING_REQUIRED
             },
             {
-                alignment: 'center',
-                dataField: 'certificateReq',
-                dataType: 'boolean',
-                calculateCellValue: function (data) {
-                    let cellvalue = (data.certificateReq == 'T' || data.certificateReq == true)? true: false;
+                "alignment":          'center',
+                "dataField":          'certificateReq',
+                "dataType":           'boolean',
+                "calculateCellValue": function (data) {
+                    let cellvalue = (data.certificateReq == 'T' || data.certificateReq == true) ? true : false;
                     return cellvalue;
                 },
-                caption: lang.CERTIFICATE_REQUIRED
+                "caption": lang.CERTIFICATE_REQUIRED
             },
             {
-                alignment: 'center',
-                dataField: 'gradeReq',
-                dataType: 'boolean',
-                calculateCellValue: function (data) {
-                    let cellvalue = (data.gradeReq == 'T' || data.gradeReq == true)? true: false;
+                "alignment":          'center',
+                "dataField":          'gradeReq',
+                "dataType":           'boolean',
+                "calculateCellValue": function (data) {
+                    let cellvalue = (data.gradeReq == 'T' || data.gradeReq == true) ? true : false;
                     return cellvalue;
                 },
-                caption: lang.GRADE_REQUIRED
+                "caption": lang.GRADE_REQUIRED
             },
             {
-                alignment: 'center',
-                dataField: 'gradeParams',
-                caption: lang.GRADE_PARAMETERS
+                "alignment": 'center',
+                "dataField": 'gradeParams',
+                "caption":   lang.GRADE_PARAMETERS
             },
             {
-                alignment: 'center',
-                dataField: 'refresherCourseOnly',
-                dataType: 'boolean',
-                calculateCellValue: function (data) {
-                    let cellvalue = (data.refresherCourseOnly == 'T' || data.refresherCourseOnly == true)? true: false;
+                "alignment":          'center',
+                "dataField":          'refresherCourseOnly',
+                "dataType":           'boolean',
+                "calculateCellValue": function (data) {
+                    let cellvalue = (data.refresherCourseOnly == 'T' || data.refresherCourseOnly == true) ? true : false;
                     return cellvalue;
                 },
-                caption: lang.REFRESHER_COURSE_ONLY
+                "caption": lang.REFRESHER_COURSE_ONLY
             }
-        ]
+        ];
         return columns;
     }
-  
 }
 
 export default ClassSchedulingListController;

@@ -1,7 +1,7 @@
-// LINT_TAG 96D468DECBFD1862588BCEB37BABB0242EDCBF68B334C9993E6F6A8DE3F7488B
+// LINT_TAG B39EE578BABAD5013E7D1C9A6B30A83BE1D2BB41F0C2ECAA6EF6DA9C5FB778F3
 'use strict';
 import $log from 'hlog';
-import TmPersonnelMasterController from '../tmPersonnelMaster.controller'
+import TmPersonnelMasterController from '../tmPersonnelMaster.controller';
 import GridController from './../../../../grid/grid.controller';
 import { getGridInstance, initGridStateStoring, getToolBarConfig, gridDoubleClick } from './../../../../grid/grid.controller';
 
@@ -16,11 +16,11 @@ class TmPersonnelMasterListController extends TmPersonnelMasterController {
         this.parentScope = $scope.$parent.$parent.vm;
         this.domain = tmpersonnelmasterdomain;
 
-        if($stateParams && $stateParams.accessType){
+        if ($stateParams && $stateParams.accessType) {
             this.domain.accessType = $stateParams.accessType;
         }
 
-        if($stateParams && $stateParams.module){
+        if ($stateParams && $stateParams.module) {
             this.domain.module = $stateParams.module;
         }
 
@@ -29,19 +29,19 @@ class TmPersonnelMasterListController extends TmPersonnelMasterController {
         this.gridListConfig = this.getListGridConfigs(this);
 
         this.queryArg = {
-            "queryType": 'TM_PM',
-            "accessName": '',
-            "useDefault": true,
+            "queryType":    'TM_PM',
+            "accessName":   '',
+            "useDefault":   true,
             "loadFunction": this.queryData,
-            "autoLoad": true,
-            "ctx": this
+            "autoLoad":     true,
+            "ctx":          this
         };
 
-        this.tmPersonnelMasterListGridData = []
-        if(this.domain.originalGridData){
+        this.tmPersonnelMasterListGridData = [];
+        if (this.domain.originalGridData) {
             this.tmPersonnelMasterListGridData = this.domain.originalGridData;
             this.queryArg.autoLoad = false;
-        } else if(this.domain.lastQuery) {
+        } else if (this.domain.lastQuery) {
             this.queryData(this.domain.lastQuery);
         }
 
@@ -58,10 +58,9 @@ class TmPersonnelMasterListController extends TmPersonnelMasterController {
         $scope.$on( 'DELETE_DATA', function ( ) {
             self.updateGridRow();
         } );
+    }
 
-    } 
-
-    updateGridRow(){
+    updateGridRow() {
         let dataGrid = getGridInstance( this.gridListContainer );
         dataGrid.selectRows(this.domain.currentSelectedRecord, false );
     }
@@ -75,14 +74,14 @@ class TmPersonnelMasterListController extends TmPersonnelMasterController {
             "mode": 'row'
         };
         gridConfig.onContentReady = ( e ) => {
-            $log.info( 'onContentReady', e ); 
+            $log.info( 'onContentReady', e );
             var keys = e.component.getSelectedRowKeys();
-            if(self.domain.originalGridData.length > 0){
+            if (self.domain.originalGridData.length > 0) {
                 if ( keys.length == 0 && self.domain.currentSelectedRecord == null) {
                     e.component.selectRowsByIndexes( 0 );
                     self.domain.currentRecordIndex = 0;
-                    self.domain.currentSelectedRecord = (self.domain.originalGridData && self.domain.originalGridData.length > 0) ? self.domain.originalGridData[0]: {};
-                }else{
+                    self.domain.currentSelectedRecord = (self.domain.originalGridData && self.domain.originalGridData.length > 0) ? self.domain.originalGridData[0] : {};
+                } else {
                     e.component.selectRowsByIndexes(self.domain.originalGridData.indexOf(self.domain.currentSelectedRecord));
                     self.domain.currentRecordIndex = self.domain.originalGridData.indexOf(self.domain.currentSelectedRecord);
                     self.domain.currentSelectedRecord = self.domain.originalGridData[self.domain.originalGridData.indexOf(self.domain.currentSelectedRecord)];
@@ -92,12 +91,12 @@ class TmPersonnelMasterListController extends TmPersonnelMasterController {
         gridConfig.onSelectionChanged = ( e ) => {
             $log.info( 'onSelectionChanged', e );
             self.domain.currentRecordIndex = self.domain.originalGridData.indexOf(e.selectedRowsData[0]);
-            self.domain.currentSelectedRecord = self.domain.originalGridData[self.domain.originalGridData.indexOf(e.selectedRowsData[0])];        
+            self.domain.currentSelectedRecord = self.domain.originalGridData[self.domain.originalGridData.indexOf(e.selectedRowsData[0])];
         };
         gridConfig.onRowClick = ( e ) => {
             $log.info( 'onRowClick', e );
             if (gridDoubleClick(e)) {
-                self.navToFormViewTab(); 
+                self.navToFormViewTab();
             } else {
                 this.domain.currentSelectedRecord = e.data;
                 this.domain.currentRecordIndex = this.domain.originalGridData.indexOf(e.data);
@@ -110,7 +109,7 @@ class TmPersonnelMasterListController extends TmPersonnelMasterController {
         return gridConfig;
     }
 
-    queryData(params){
+    queryData(params) {
         $log.info( 'queryData' );
         //let params = angular.copy(this.domain.queryData);
         params.rStatus =  this.domain.active == true ? "A" : "I";
@@ -122,8 +121,8 @@ class TmPersonnelMasterListController extends TmPersonnelMasterController {
                 angular.element('#warningMessPersonnelMasterQuery').modal('show');
             } else {
                 this.domain.originalGridData = data.tmPersonnelDTO;
-                if(this.domain.originalGridData){
-                    for(var i = 0; i < this.domain.originalGridData.size; i++){
+                if (this.domain.originalGridData) {
+                    for (var i = 0; i < this.domain.originalGridData.size; i++) {
                         this.domain.originalGridData[i].dateHired = this.frmtDateToDate( this.domain.originalGridData[i].dateHired );
                         this.domain.originalGridData[i].plannedEndDate = this.frmtDateToDate( this.domain.originalGridData[i].plannedEndDate );
                         this.domain.originalGridData[i].dateAssessed = this.frmtDateToDate( this.domain.originalGridData[i].dateAssessed );
@@ -138,170 +137,169 @@ class TmPersonnelMasterListController extends TmPersonnelMasterController {
         } );
     }
 
-    getListGridColumns(lang){
+    getListGridColumns(lang) {
         let columns = [
             {
-                alignment: 'center',
-                dataField: 'pisn',
-                caption: lang.PERSONNEL_NUMBER 
+                "alignment": 'center',
+                "dataField": 'pisn',
+                "caption":   lang.PERSONNEL_NUMBER
             },
             {
-                alignment: 'center',
-                dataField: 'personnelId',
-                caption: lang.PERSONNEL_ID
+                "alignment": 'center',
+                "dataField": 'personnelId',
+                "caption":   lang.PERSONNEL_ID
             },
             {
-                alignment: 'center',
-                dataField: 'businessUnit',
-                caption: lang.BUSINESS_UNIT
+                "alignment": 'center',
+                "dataField": 'businessUnit',
+                "caption":   lang.BUSINESS_UNIT
             },
             {
-                alignment: 'center',
-                dataField: 'firstname',
-                caption: lang.FIRST_NAME
+                "alignment": 'center',
+                "dataField": 'firstname',
+                "caption":   lang.FIRST_NAME
             },
             {
-                alignment: 'center',
-                dataField: 'firstInitial',
-                caption: lang.MIDDLE_INITIAL
+                "alignment": 'center',
+                "dataField": 'firstInitial',
+                "caption":   lang.MIDDLE_INITIAL
             },
             {
-                alignment: 'center',
-                dataField: 'lastname',
-                caption: lang.LAST_NAME
+                "alignment": 'center',
+                "dataField": 'lastname',
+                "caption":   lang.LAST_NAME
             },
             {
-                alignment: 'center',
-                dataField: 'loginid',
-                caption: lang.LOGIN_ID
+                "alignment": 'center',
+                "dataField": 'loginid',
+                "caption":   lang.LOGIN_ID
             },
             {
-                alignment: 'center',
-                dataField: 'phone',
-                caption: lang.PHONE_NUMBER
+                "alignment": 'center',
+                "dataField": 'phone',
+                "caption":   lang.PHONE_NUMBER
             },
             {
-                alignment: 'center',
-                dataField: 'phoneExtension',
-                caption: lang.PHONE_EXTENSION
+                "alignment": 'center',
+                "dataField": 'phoneExtension',
+                "caption":   lang.PHONE_EXTENSION
             },
             {
-                alignment: 'center',
-                dataField: 'email',
-                caption: lang.EMAIL
+                "alignment": 'center',
+                "dataField": 'email',
+                "caption":   lang.EMAIL
             },
             {
-                alignment: 'center',
-                dataField: 'deptNum',
-                caption: lang.DEPARTMENT_NUMBER
+                "alignment": 'center',
+                "dataField": 'deptNum',
+                "caption":   lang.DEPARTMENT_NUMBER
             },
             {
-                alignment: 'center',
-                dataField: 'inspStampId',
-                caption: lang.INSPECTION_STAMP
+                "alignment": 'center',
+                "dataField": 'inspStampId',
+                "caption":   lang.INSPECTION_STAMP
             },
             {
-                alignment: 'center',
-                dataField: 'supervisor',
-                caption: lang.SUPERVISOR
+                "alignment": 'center',
+                "dataField": 'supervisor',
+                "caption":   lang.SUPERVISOR
             },
             {
-                alignment: 'center',
-                dataField: 'supervisor',
-                caption: lang.SUPERVISOR_NAME
+                "alignment": 'center',
+                "dataField": 'supervisor',
+                "caption":   lang.SUPERVISOR_NAME
             },
             {
-                alignment: 'center',
-                dataField: 'dateHired',
-                dataType: 'date',
-                caption: lang.DATE_HIRED 
+                "alignment": 'center',
+                "dataField": 'dateHired',
+                "dataType":  'date',
+                "caption":   lang.DATE_HIRED
             },
             {
-                alignment: 'center',
-                dataField: 'dateAssigned',
-                dataType: 'date',
-                caption: lang.DATE_ASSIGNED
+                "alignment": 'center',
+                "dataField": 'dateAssigned',
+                "dataType":  'date',
+                "caption":   lang.DATE_ASSIGNED
             },
             {
-                alignment: 'center',
-                dataField: 'nextAssessmentDate',
-                dataType : 'date',
-                caption: lang.DATE_NEXT_ASSESSMENT
+                "alignment": 'center',
+                "dataField": 'nextAssessmentDate',
+                "dataType":  'date',
+                "caption":   lang.DATE_NEXT_ASSESSMENT
             },
             {
-                alignment: 'center',
-                dataField: 'jobCode',
-                caption: lang.JOB_CODE
+                "alignment": 'center',
+                "dataField": 'jobCode',
+                "caption":   lang.JOB_CODE
             },
             {
-                alignment: 'center',
-                dataField: 'locationCode',
-                caption: lang.LOCATION_CODE
+                "alignment": 'center',
+                "dataField": 'locationCode',
+                "caption":   lang.LOCATION_CODE
             },
             {
-                alignment: 'center',
-                dataField: 'personnelClass',
-                caption: lang.PERSONNEL_CLASS
+                "alignment": 'center',
+                "dataField": 'personnelClass',
+                "caption":   lang.PERSONNEL_CLASS
             },
             {
-                alignment: 'center',
-                dataField: 'personnelType',
-                caption: lang.PERSONNEL_TYPE
+                "alignment": 'center',
+                "dataField": 'personnelType',
+                "caption":   lang.PERSONNEL_TYPE
             },
             {
-                alignment: 'center',
-                dataField: 'devPlanCreated',
-                dataType: 'boolean',
-                calculateCellValue: function (data) {
-                    let cellvalue = (data.devPlanCreated == 'T' || data.devPlanCreated == true)? true: false;
+                "alignment":          'center',
+                "dataField":          'devPlanCreated',
+                "dataType":           'boolean',
+                "calculateCellValue": function (data) {
+                    let cellvalue = (data.devPlanCreated == 'T' || data.devPlanCreated == true) ? true : false;
                     return cellvalue;
                 },
-                caption: lang.DEVELOPMENT_PLAN_CREATED
+                "caption": lang.DEVELOPMENT_PLAN_CREATED
             },
             {
-                alignment: 'center',
-                dataField: 'validDl',
-                dataType: 'boolean',
-                calculateCellValue: function (data) {
-                    let cellvalue = (data.validDl == 'T' || data.validDl == true)? true: false;
+                "alignment":          'center',
+                "dataField":          'validDl',
+                "dataType":           'boolean',
+                "calculateCellValue": function (data) {
+                    let cellvalue = (data.validDl == 'T' || data.validDl == true) ? true : false;
                     return cellvalue;
                 },
-                caption: lang.VALID_DRIVER_LICENSE
+                "caption": lang.VALID_DRIVER_LICENSE
             },
             {
-                alignment: 'center',
-                dataField: 'workCenter',
-                caption: lang.WORK_CENTER
+                "alignment": 'center',
+                "dataField": 'workCenter',
+                "caption":   lang.WORK_CENTER
             },
             {
-                alignment: 'center',
-                dataField: 'workShift',
-                caption: lang.WORK_SHIFT
+                "alignment": 'center',
+                "dataField": 'workShift',
+                "caption":   lang.WORK_SHIFT
             },
             {
-                alignment: 'center',
-                dataField: 'instructor',
-                dataType: 'boolean',
-                calculateCellValue: function (data) {
-                    let cellvalue = (data.instructor == 'T' || data.instructor == true)? true: false;
+                "alignment":          'center',
+                "dataField":          'instructor',
+                "dataType":           'boolean',
+                "calculateCellValue": function (data) {
+                    let cellvalue = (data.instructor == 'T' || data.instructor == true) ? true : false;
                     return cellvalue;
                 },
-                caption: lang.INSTRUCTOR
+                "caption": lang.INSTRUCTOR
             },
             {
-                alignment: 'center',
-                dataField: 'instructorType',
-                caption: lang.INSTRUCTOR_TYPE
+                "alignment": 'center',
+                "dataField": 'instructorType',
+                "caption":   lang.INSTRUCTOR_TYPE
             },
             {
-                alignment: 'center',
-                dataField: 'supplier',
-                caption: lang.Supplier
+                "alignment": 'center',
+                "dataField": 'supplier',
+                "caption":   lang.Supplier
             },
-        ]
+        ];
         return columns;
     }
-  
 }
 
 export default TmPersonnelMasterListController;
