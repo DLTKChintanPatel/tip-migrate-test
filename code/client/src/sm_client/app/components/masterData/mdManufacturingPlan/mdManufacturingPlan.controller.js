@@ -26,6 +26,52 @@ class MdManufacturingPlanController extends masterDataController {
         if (this.objectIsEmpty(this.domain.mdSetup)) {
             this.getMdSetup();
         }
+
+        if (this.domain.planningTypeList.length == 0) {
+            this.loadPlanningTypeList();
+        }
+
+        if (this.domain.planningApprovalTypeList.length == 0) {
+            this.loadPlanningApprovalTypeList();
+        }
+    }
+
+    loadPlanningTypeList() {
+        let params = {
+            "businessUnit": this.userData.businessUnit,
+            "rStatus":      'A'
+        };
+        this.mdManufacturingPlanService.getGPlanningTypeList(params).then(data => {
+            if (data.message) {
+                this.warningMessage = this.getVariMessage(data.message);
+            } else {
+                if (data.gplanningTypeList) {
+                    this.domain.planningTypeList = data.gplanningTypeList.map(item => {
+                        if (item.isDefault == 'T') {
+                            this.domain.defaultPlanningType = item.planningType;
+                        }
+                        return item.planningType
+                    });
+                }
+            }
+        });
+    }
+
+    loadPlanningApprovalTypeList() {
+        let params = {
+            "businessUnit": this.userData.businessUnit,
+            "active":      true
+        };
+
+        this.mdManufacturingPlanService.getPlanningApprovalTypeList(params).then(data => {
+            if (data.message) {
+                this.warningMessage = this.getVariMessage(data.message);
+            } else {
+                if (data.approvalList) {
+                    this.domain.planningApprovalTypeList = data.approvalList.map(item => item.planningApprovalType);
+                }
+            }
+        });
     }
 
     getMdSetup() {

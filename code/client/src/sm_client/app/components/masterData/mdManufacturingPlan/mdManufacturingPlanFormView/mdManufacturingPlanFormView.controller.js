@@ -33,14 +33,6 @@ class MdManufacturingPlanFormViewController extends MdManufacturingPlanControlle
             this.initLanguage($timeout);
         }
 
-        if (this.domain.planningTypeList.length == 0) {
-            this.loadPlanningTypeList();
-        }
-
-        if (this.domain.planningApprovalTypeList.length == 0) {
-            this.loadPlanningApprovalTypeList();
-        }
-
         this.loading = false;
         let editableChangeComments = document.getElementById('changeComments');
         editableChangeComments.addEventListener('input', () => {
@@ -95,46 +87,6 @@ class MdManufacturingPlanFormViewController extends MdManufacturingPlanControlle
         this.initializeChangeCommentsAttachmentBar();
         this.loadManufacturingPlanComments('#planComments');
         this.initializePlanCommentsAttachmentBar();
-    }
-
-    loadPlanningTypeList() {
-        let params = {
-            "businessUnit": this.userData.businessUnit,
-            "rStatus":      'A'
-        };
-        this.mdManufacturingPlanFormViewService.getGPlanningTypeList(params).then(data => {
-            if (data.message) {
-                this.warningMessage = this.getVariMessage(data.message);
-            } else {
-                if (data.gplanningTypeList) {
-                    for (let i = 0; i < data.gplanningTypeList.length; i++) {
-                        this.domain.planningTypeList.push(data.gplanningTypeList[i].planningType);
-                        if (data.gplanningTypeList[i].isDefault == 'T') {
-                            this.domain.defaultPlanningType = data.gplanningTypeList[i].planningType;
-                        }
-                    }
-                }
-            }
-        });
-    }
-
-    //TODO: Need to refactor
-    loadPlanningApprovalTypeList() {
-        let params = {
-            "businessUnit": this.userData.businessUnit,
-            "rStatus":      'A'
-        };
-        this.mdManufacturingPlanFormViewService.getGPlanningApprovalTypeList(params).then(data => {
-            if (data.message) {
-                this.warningMessage = this.getVariMessage(data.message);
-            } else {
-                if (data.gplanningApprovalTypeList) {
-                    for (let i = 0; i < data.gplanningApprovalTypeList.length; i++) {
-                        this.domain.planningApprovalTypeList.push(data.gplanningApprovalTypeList[i].planningApprovalType);
-                    }
-                }
-            }
-        });
     }
 
     initializeChangeCommentsAttachmentBar() {
@@ -325,6 +277,7 @@ class MdManufacturingPlanFormViewController extends MdManufacturingPlanControlle
             this.domain.currentSelectedRecord.modelNumber = selectedRows[0].modelNumber;
             this.domain.currentSelectedRecord.commRefNum = selectedRows[0].commRefNum;
             this.domain.currentSelectedRecord.msdsNumber = selectedRows[0].msdsNumber;
+            this.domain.currentSelectedRecord.planningApprovalType = selectedRows[0].planningApprovalType;
         }
     }
 
@@ -332,7 +285,7 @@ class MdManufacturingPlanFormViewController extends MdManufacturingPlanControlle
         openPartNumberFindForm(this, true);
     }
 
-    saveData() {
+    saveData(setManufacturingPlanRequired) {
         this.domain.currentSelectedRecord.priorPlanOnHold = this.domain.currentSelectedRecord.priorPlanOnHoldValue == true ? 'T' : 'F';
         let params = {
             "manufacturingPlan":     this.domain.currentSelectedRecord,
@@ -340,7 +293,10 @@ class MdManufacturingPlanFormViewController extends MdManufacturingPlanControlle
             "changeCommentsText":    this.domain.currentSelectedRecord.changeCommentsMemoText,
             "changeCommentsUpdated": this.domain.changeCommentsTextEdited,
             "planCommentsText":      this.domain.currentSelectedRecord.planCommentsMemoText,
-            "planCommentsUpdated":   this.domain.planCommentsTextEdited
+            "planCommentsUpdated":   this.domain.planCommentsTextEdited,
+            "setManufacturingPlanRequired": setManufacturingPlanRequired,
+            "planningApprovalType": setManufacturingPlanRequired ? this.selectedPlanningApprovalType : null
+
         };
 
         this.mdManufacturingPlanFormViewService.saveUpdateManufacturingPlan(params).then(data => {
@@ -351,10 +307,9 @@ class MdManufacturingPlanFormViewController extends MdManufacturingPlanControlle
                     this.showWarningMessage(message, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else if (message == 'MANUFACTURING_PLAN_REQUIRED') {
                     this.showWarningMessage(message, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
-                        if (response == "YES") {
-                            1 == 1; //TODO:
-                        } else if (response == "NO") {
-                            1 == 1; //TODO:
+                        if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                            this.selectedPlanningApprovalType = "";
+                            angular.element("#planningApprovalTypeModal").modal("show");
                         }
                     });
                 } else if (message == "DUPLICATE_MANUFACTURING_PLAN") {
@@ -383,6 +338,13 @@ class MdManufacturingPlanFormViewController extends MdManufacturingPlanControlle
                 this.domain.clearFlags();
             }
         });
+    }
+
+    planningApprovalTypeSelected() {
+        if(this.selectedPlanningApprovalType) {
+            this.domain.currentSelectedRecord.planningApprovalType = this.selectedPlanningApprovalType;
+            this.saveData(true);
+        }
     }
 }
 

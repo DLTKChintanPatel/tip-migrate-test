@@ -151,3 +151,21 @@
 </div>
 
 <tippartnumberfindform lang="vm.vari[0]" pagescope="vm"></tippartnumberfindform>
+
+<!-- Modal to select Planning Approval Type -->
+<div class="modal2 fade" id="planningApprovalTypeModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+    <div class="modal-dialog" role="document" style="margin-top: 160px; width: 300px">
+        <div class="modal-content">
+            <div class="modal-body" style="white-space:pre-line;">
+                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].PLANNING_APPROVAL_TYPE}}">{{vm.vari[0].PLANNING_APPROVAL_TYPE}}</label>
+                <select ng-model="vm.selectedPlanningApprovalType" class="form-control input-sm" ng-options="planningApprovalType for planningApprovalType in vm.domain.planningApprovalTypeList"></select>
+            </div>
+            <div class="modal-footer">
+                <div class="text-center">
+                    <button type="button" class="btn btn-default" data-dismiss="modal" ng-attr-title="{{vm.vari[0].CANCEL}}" style="width:70px;">{{vm.vari[0].CANCEL}}</button>
+                    <button type="button" class="btn btn-primary" data-dismiss="modal" ng-attr-title="{{vm.vari[0].OK}}" ng-click="vm.planningApprovalTypeSelected()" style="width:70px;">{{vm.vari[0].OK}}</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

@@ -18,6 +18,14 @@ class MdManufacturingPlanService {
         return this.dataService.applyPriorReleasedManufacturingPlan(params).then(result => result.data);
     }
 
+    getGPlanningTypeList(params) {
+        return this.dataService.getGPlanningTypeList(params).then(result => result.data);
+    }
+
+    getPlanningApprovalTypeList(params) {
+        return this.dataService.getPlanningApprovalTypeList(params).then(result => result.data);
+    }
+
     static factory(dataService) {
         return new MdManufacturingPlanService(dataService);
     }

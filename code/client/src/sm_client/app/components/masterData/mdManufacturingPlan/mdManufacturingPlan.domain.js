@@ -23,7 +23,7 @@ class MdManufacturingPlanDomain {
         this.planningTypeList = [];
         this.planCommentsTextEdited = false;
         this.changeCommentsTextEdited = false;
-        this.planningApprovalTypeList =  [ "ABC", "ABCD", "JAKIR", "FFFFFFF", "NEW", "XYZ", "CURRENT", "MONIR" ];
+        this.planningApprovalTypeList = [];
 
         this.planApprovalGridData = [
             {

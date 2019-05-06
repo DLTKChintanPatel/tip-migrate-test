@@ -14,10 +14,6 @@ class MdManufacturingPlanFormViewService {
         return this.dataService.saveUpdateManufacturingPlan(params).then(result => result.data);
     }
 
-    getGPlanningTypeList(params) {
-        return this.dataService.getGPlanningTypeList(params).then(result => result.data);
-    }
-
     getSummaryChangesForPlan(params) {
         return this.dataService.getSummaryChangesForPlan(params).then(result => result.data);
     }

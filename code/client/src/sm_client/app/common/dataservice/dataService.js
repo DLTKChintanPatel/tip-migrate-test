@@ -7545,6 +7545,10 @@ class DataService {
         return this.doPut("gd/getSummaryChangesForPlan", params);
     }
 
+    getPlanningApprovalTypeList(params) {
+        return this.doPut("cm/getPlanningApprovalTypeList", params);
+    }
+
     static factory($q, $http, restService) {
         // http://www.sitepoint.com/writing-angularjs-apps-using-es6/
         return new DataService($q, $http, restService);
