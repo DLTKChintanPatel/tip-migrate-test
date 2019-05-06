@@ -995,5 +995,16 @@ public class ApplicationKeywords extends APIKeywords {
 
 	return NewLogin_ID;
 	}
+public void waitforElement(String objectLocator) {
+	try {
+		WebDriverWait wait = new WebDriverWait(driver, 20);
+		
+		WebElement element = wait.until(ExpectedConditions.presenceOfElementLocated(By.xpath(""+objectLocator+"")));
+		
+		
+	} catch (Exception e) {
+		// TODO: handle exception
+	}
+}
 	
 }

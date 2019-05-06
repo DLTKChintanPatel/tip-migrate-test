@@ -84,7 +84,7 @@ public class TC009_06_ApprovalGroupRelation extends ApplicationKeywords{
 		administration.clickonFindFormIcon("Approval Group");
 		administration.verifyFindFormPresent("findAssigneeModel");
 		administration.clickOnApprovalGroupFindFormRadioButton("Approval Group");		
-		clickOnConfigurationButton("QUERY","findAssigneeModel");
+		clickOnConfigurationButton("Query","findAssigneeModel");
 		administration.verifyFindFormData("findAssigneeModel","Appr Grp",approvalGroup);
 
 		//Below two lines check for master and child business unit; this will change based on the current BU + database combination the user is logged into
@@ -103,8 +103,8 @@ public class TC009_06_ApprovalGroupRelation extends ApplicationKeywords{
 		clickOnConfigurationButton("tab_secGrpToApproval", "New");
 		administration.clickonFindFormIcon("Approval Group");
 		administration.clickOnApprovalGroupFindFormRadioButton("Approval Group");
-		clickOnButton("QUERY");
-		//accessControl.clickonConfigurationButton("findAssigneeModel", "QUERY");
+		clickOnButton("Query");
+		//accessControl.clickonConfigurationButton("findAssigneeModel", "Query");
 
 		administration.clickOnRow("Appr Grp", approvalGroup);
 		clickOnConfigurationButton("Ok","findAssigneeModel");
@@ -140,7 +140,7 @@ public class TC009_06_ApprovalGroupRelation extends ApplicationKeywords{
 		clickOnConfigurationButton("New","tab_secGrpToApproval");
 		administration.clickonFindFormIcon("Approval Group");
 		administration.clickOnApprovalGroupFindFormRadioButton("Approval Group");
-		clickOnButton("QUERY");
+		clickOnButton("Query");
 		administration.verifyFindFormDataNotPresent();
 		clickOnConfigurationButton("Cancel","findAssigneeQueryResult");
 		clickOnConfigurationButton( "Cancel","tab_secGrpToDispCd");

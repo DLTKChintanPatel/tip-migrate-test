@@ -310,8 +310,16 @@ public class Administration extends ApplicationKeywords {
 	
 	public void enterDatainLoginsInputBox(String fieldName, String inputValues) {
 		try {
-			String fieldLabel = "Text Box#xpath=(//div[@id='modifyPassword']//label[text()='"+fieldName+"']/../following-sibling::div/input)[1] | (//div[@id='reporting']//label[text()='"+fieldName+"']/../following-sibling::div/input)[1]";
-			typeIn(fieldLabel, inputValues);
+			String fieldLabel = fieldName+" Text Box#xpath=(//div[@id='modifyPassword']//label[text()='"+fieldName+"']/../following-sibling::div/input)[1] | (//div[@id='reporting']//label[text()='"+fieldName+"']/../following-sibling::div/input)[1]";
+			if(isElementPresent(fieldLabel)) {
+				waitForElement(fieldLabel);
+				//waitTime(2);
+				typeIn(fieldLabel, inputValues);
+			}
+			
+			else {
+				testStepFailed("No any "+fieldName+" field is present");
+			}
 		} catch (Exception e) {
 			e.printStackTrace();
 		}
@@ -443,15 +451,22 @@ public class Administration extends ApplicationKeywords {
 
 	public void verifyListRecords(String fieldName, String id) {
 
-		String gridRow = "grid data is present#xpath=//div[@id='" + id
-				+ "']//div[@class='dx-scrollable-content']//tr[@role='row']";
-		if (isElementDisplayed(gridRow)) {
-			testStepPassed(fieldName + " allow user to query records");
+		//String gridRow = "grid data is present#xpath=//div[@id='" + id+ "']//div[@class='dx-scrollable-content']//tr[@role='row']";
+		try {
+			List<WebElement> tableRows = getTableRows(table_List, tableRow);
+			if (!tableRows.isEmpty()) {
+	
+				testStepPassed(fieldName + " allow user to query records");
 
-		} else {
+			} else {
+				testStepFailed("No any "+fieldName+" record is present in grid");
+
+			}
+			
+		} catch (Exception e) {
 			testStepFailed(fieldName + " shall not allow user to query records");
-
 		}
+		
 	}
 
 	public void verifySecurityGroupListColumnHeader(String headerName) {
@@ -1483,14 +1498,14 @@ public class Administration extends ApplicationKeywords {
 			String fieldPath = "Input field#xpath=//label[text()='" + fieldName + "']/..//input| (//label[text()='" + fieldName + "']/parent::div/following-sibling::div//input)[1]";
 
 			if (isElementDisplayed(fieldPath)) {
-				testStepPassed("" + fieldName + " is enabled");
+				testStepPassed("" + fieldName + " input field is enabled");
 				moveToElement(fieldPath);
 			} else {
-				testStepFailed("" + fieldName + " is not enabled");
+				testStepFailed("" + fieldName + " input field is not enabled");
 			}
 		} catch (Exception e) {
 
-			testStepFailed("" + fieldName + " is not enabled");
+			testStepFailed("" + fieldName + "input field is not enabled"+e.getMessage());
 		}
 	}
 
@@ -2092,11 +2107,13 @@ public class Administration extends ApplicationKeywords {
 	public void enterDateinInputBox(String fieldName, String inputValues, String id, String dateID) {
 
 		String[] date = inputValues.split("/");
-
+		String inputField = "input Field#xpath=//div[@id='"+ id +"']//label[text()='" + fieldName +"']/..//following-sibling::div//input[@id='" + dateID +"']";
+		
 		for (int index = 0; index < date.length; index++) {
 			// typeIn(fieldLabel, date[index]);
 			WebElement dateField = driver.findElement(By.xpath("//div[@id='" + id + "']//label[text()='" + fieldName
 					+ "']/..//following-sibling::div//input[@id='" + dateID + "']"));
+			moveToElement(inputField);
 			dateField.sendKeys(date[index]);
 			dateField.sendKeys(Keys.ENTER);
 		}
@@ -3362,6 +3379,7 @@ public class Administration extends ApplicationKeywords {
 		try {
 			if (isElementDisplayed(inputField)) {
 				testStepPassed(fieldName + " input field is displayed.");
+				moveToElement(inputField);
 			} else {
 				testStepFailed(fieldName + " input field is not displayed.");
 			}
@@ -3377,6 +3395,7 @@ public class Administration extends ApplicationKeywords {
 			String label = "Input field#xpath=//label[normalize-space(text()) ='" + labelName + "']";
 
 			if (isElementDisplayed(label)) {
+				moveToElement(label);
 				testStepPassed(labelName + "  is displayed.");
 			} else {
 				testStepFailed(labelName + " is not displayed.");
@@ -3393,6 +3412,7 @@ public class Administration extends ApplicationKeywords {
 					+ "']/../parent::div | //div[@id='reporting']//label[text()='"+fieldName+"']/../parent::div";
 
 			if (isElementDisplayed(checkBox)) {
+				moveToElement(checkBox);
 				testStepPassed(fieldName + " is displayed.");
 			} else {
 				testStepFailed(fieldName + " is not displayed.");
@@ -3411,10 +3431,10 @@ public class Administration extends ApplicationKeywords {
 		try {
 			String popupMessage = "Popup Message#xpath=//div[normalize-space()='"+popupMessages+"']";
 			if(isElementPresent(popupMessage)) {
-				testStepPassed(" Login ID Set Password form shall require the user to enter their password in the '"+inputField+"' field");
+				testStepPassed(" Login ID "+"Set Password"+" form shall require the user to enter their password in the '"+inputField+"' field");
 			}
 			else {
-				testStepFailed(" Login ID Set Password form shall not require the user to enter their password in the '"+inputField+"' field");
+				testStepFailed(" Login ID "+"Set Password"+" form shall not require the user to enter their password in the '"+inputField+"' field");
 			}
 			
 		} catch (Exception e) {
@@ -3424,8 +3444,9 @@ public class Administration extends ApplicationKeywords {
 	
 	public void clickOnFailedLoginOkButton(String popUpMessage) {
 		try {
-			String okButton = "Ok Button#xpath=//div[@id='pwChangeFailed']//div[normalize-space()='"+popUpMessage+"']/..//div[text()='Ok']";
+			String okButton = "Ok Button#xpath=//div[@id='pwChangeFailed']//div[normalize-space()='"+popUpMessage+"']/..//div[text()='Ok'] | //div[@id='forceChangeFailed']//div[normalize-space()='"+popUpMessage+"']/..//div[text()='Ok']";
 			if(isElementPresent(okButton)) {
+				testStepPassed(popUpMessage+" is Displayed");
 				clickOnSpecialElement(okButton);
 			}
 			else {
@@ -3551,6 +3572,21 @@ public class Administration extends ApplicationKeywords {
 		}
 	}
 
+	public void verifyReceivingDocumentCheckboxState(String fieldName, String checkedState) {
+		try {
+			String checkboxStatus = "CheckBox Status#xpath=//label[text()='"+fieldName+"']/parent::div/div[@aria-checked='"+checkedState+"']";
+
+			if (isElementDisplayed(checkboxStatus)) {
+				testStepPassed(fieldName + " checkbox status is " + checkedState + " as expected.");
+			} else {
+				testStepFailed(fieldName + " checkbox status was expected to be " + checkedState + " but is not.");
+			}
+		} catch (Exception e) {
+			testStepFailed(fieldName + " checkbox status was expected to be " + checkedState + " but is not.");
+			e.printStackTrace();
+		}
+	}
+	
 	public void verifyDivCheckboxState1(String fieldName) {
 		String checkboxStatus = "CheckBox Value Status#xpath=//span[@class='dx-checkbox-text'][text()='" + fieldName
 				+ "']/../parent::div";
@@ -3606,6 +3642,20 @@ public class Administration extends ApplicationKeywords {
 		String checkBox = "Checkbox#xpath=//span[@class='dx-checkbox-text'][text()='" + fieldName
 				+ "']/preceding-sibling::span[contains(@class,checkbox)]";
 		clickOn(checkBox);
+	}
+	
+	public void clickOnForceChangeNextLoginCheckbox(String fieldName, String checkboxStatus) {
+		try {
+			String checkbox = fieldName+" checkbox #xpath=//label[text()='User Access Control']/parent::div//label[text()='"+fieldName+"']/parent::div/div[@aria-checked='"+checkboxStatus+"']";
+			if(isElementDisplayed(checkbox)) {
+				clickOnSpecialElement(checkbox);
+			}
+			else {
+				testStepFailed(fieldName+" Checkbox is not displayed");
+			}
+		} catch (Exception e) {
+			testStepFailed(e.getMessage());
+		}
 	}
 
 	public void clickOnExistingRow(String headerName, String expectedResult, String id) {
@@ -4582,7 +4632,7 @@ public class Administration extends ApplicationKeywords {
 	}
 
 	public void verifyModelBox(String modelName) {
-		String PasswordChangeRequiredModelBox = "Password Change Model#xpath=//h5[contains(@title'" + modelName + "')]";
+		String PasswordChangeRequiredModelBox = "Password Change Model#xpath=//h5[contains(@title,'" + modelName + "')]";
 
 		if (isElementPresent(PasswordChangeRequiredModelBox)) {
 			testStepPassed("Password Change Required Model Box is displayed");
@@ -6999,4 +7049,19 @@ public void verifyFailedLoginCountisZero(String fieldValue) {
 	}
 }
 
+public void enterDatainPasswordChangeInputBox(String fieldName, String inputValues) {
+	try {
+		String fieldLabel = fieldName+" Text Box#xpath=(//div[@id='forcePassword']//label[text()='"+fieldName+"']/../following-sibling::div/input)[1]";
+		if(isElementPresent(fieldLabel)) {
+			waitforElement(fieldLabel);
+			typeIn(fieldLabel, inputValues);
+		}
+		
+		else {
+			testStepFailed("No any "+fieldName+" field is present");
+		}
+	} catch (Exception e) {
+		e.printStackTrace();
+	}
+}
 }

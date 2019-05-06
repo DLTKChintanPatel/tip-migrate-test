@@ -95,7 +95,7 @@ public class AccessControl extends ApplicationKeywords {
 	public void verifyTabisNotPresent(String tabName) {
 		String btn_tabName = "" + tabName + " Tab name#xpath=//div[@id='pageContent']//a[@title='" + tabName + "']";
 		try {
-			if (!isElementPresent(btn_tabName)) {
+			if (!isElementDisplayed(btn_tabName)) {
 				testStepPassed(tabName + " tab is not displayed");
 			} else {
 				testStepFailed(tabName + " tab is displayed");

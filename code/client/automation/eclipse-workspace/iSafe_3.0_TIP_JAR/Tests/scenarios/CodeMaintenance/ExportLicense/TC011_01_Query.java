@@ -162,7 +162,7 @@ public class TC011_01_Query extends ApplicationKeywords{
 		administration.verifyGridDataMayPresent("Lesser than", "Date Prepared");
 
 		administration.clickOnExportLicenseTabs("Query");
-		administration.enterDateinInputBox("Date Prepared",datePreparedGreaterThan,"reporting","preparesFromDate");
+		administration.enterDateinInputBox("Date Prepared",datePreparedGreaterThan,"reporting","preparesToDate");
 		clickOnButton("Ok");
 		administration.verifyGridDataMayPresent("greater than", "Date Prepared");	
 
@@ -175,18 +175,18 @@ public class TC011_01_Query extends ApplicationKeywords{
 		//WR-V-35484-0400.14
 		testStepInfo("WR-V-35484-0400.14");
 		administration.clickOnExportLicenseTabs("Query");
-		administration.enterDateinInputBox("License Valid Until",licenseValidLesserThan,"reporting","preparesFromDate");
+		administration.enterDateinInputBox("License Valid Until",licenseValidLesserThan,"reporting","validFromDate");
 		clickOnButton("Ok");
 		administration.verifyGridDataMayPresent("Lesser than", "Date Prepared");
 
 		administration.clickOnExportLicenseTabs("Query");
-		administration.enterDateinInputBox("License Valid Until",licenseValidGreaterThan,"reporting","preparesFromDate");
+		administration.enterDateinInputBox("License Valid Until",licenseValidGreaterThan,"reporting","validToDate");
 		clickOnButton("Ok");
 		administration.verifyGridDataMayPresent("greater than", "Date Prepared");	
 
 		administration.clickOnExportLicenseTabs("Query");
-		administration.enterDateinInputBox("License Valid Until",licenseValidLesserThan,"reporting","preparesFromDate");
-		administration.enterDateinInputBox("License Valid Until",licenseValidGreaterThan,"reporting","preparesToDate");
+		administration.enterDateinInputBox("License Valid Until",licenseValidLesserThan,"reporting","validFromDate");
+		administration.enterDateinInputBox("License Valid Until",licenseValidGreaterThan,"reporting","validToDate");
 		clickOnButton("Ok");
 		administration.verifyGridDataMayPresent("Between", "Date Prepared");
 
