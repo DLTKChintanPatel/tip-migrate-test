@@ -1,4 +1,4 @@
-// LINT_TAG F5972DC94E3644856A73833D29B43433F5888BDA5D63E2287E26447E1B1F5E2D
+// LINT_TAG C73316373BEF2E53BFE28F397D24C5D4C5F81F0FCAD40D131A5761D0E47E6131
 'use strict';
 
 import masterDataController from '../masterData.controller';
@@ -12,7 +12,7 @@ class MdManufacturingPlanController extends masterDataController {
         this.scope = $scope;
         this.dataService = dataService;
         this.userData = this.dataService.getUser().getUserData();
-        this.service = mdManufacturingPlanService;
+        this.mdManufacturingPlanService = mdManufacturingPlanService;
         this.vari = this.dataService.returnLanguage();
 
         if (!this.$state.previousState.name.includes("app.masterdata.mdmanufacturingplan")) {
@@ -102,12 +102,14 @@ class MdManufacturingPlanController extends masterDataController {
     cancelChanges() {
         this.domain.clearFlags();
         this.domain.currentSelectedRecord = angular.copy(this.domain.currentSelectedRecordOriginalData);
+        this.scope.$broadcast('CANCEL_MANUFACTURING_PLAN_RECORD_CHANGES');
     }
 
     addNewRecord() {
         this.domain.recordEdited = true;
         this.domain.newRecord = true;
         this.getNewManufacturingPlanRecord();
+        this.scope.$broadcast('MANUFACTURING_PLAN_RECORD_CHANGED');
         this.$state.go('app.masterdata.mdmanufacturingplan.mdmanufacturingplanformview');
     }
 
@@ -128,7 +130,7 @@ class MdManufacturingPlanController extends masterDataController {
         } else if (!this.domain.currentSelectedRecord.partRevision) {
             this.showWarningMessage('PARTREV_REQUIRED', this.enums.MESSAGE_DIALOG_BOX.OK);
         } else {
-            this.scope.$broadcast('MANUFACTURING_PLAN_RECORD_CREATE');
+            this.scope.$broadcast('SAVE_MANUFACTURING_PLAN_RECORD_CHANGES');
         }
     }
 
@@ -150,7 +152,7 @@ class MdManufacturingPlanController extends masterDataController {
             "activateOrInactivate": true,
             "businessUnit":         this.domain.currentSelectedRecord.businessUnit
         };
-        this.service.saveUpdateManufacturingPlan(params).then(data => {
+        this.mdManufacturingPlanService.saveUpdateManufacturingPlan(params).then(data => {
             if (data.message) {
                 this.showWarningMessage(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
@@ -235,7 +237,7 @@ class MdManufacturingPlanController extends masterDataController {
                     "businessUnit":      this.userData.businessUnit
                 };
 
-                this.service.cancelManufacturingPlanRevision(params).then(data => {
+                this.mdManufacturingPlanService.cancelManufacturingPlanRevision(params).then(data => {
                     if (data.message) {
                         this.showWarningMessage(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
                     } else {
@@ -267,7 +269,7 @@ class MdManufacturingPlanController extends masterDataController {
             "workOrders":        workOrders
         };
 
-        this.service.applyPriorReleasedManufacturingPlan(params).then(data => {
+        this.mdManufacturingPlanService.applyPriorReleasedManufacturingPlan(params).then(data => {
             if (data.message) {
                 this.showWarningMessage(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
             }

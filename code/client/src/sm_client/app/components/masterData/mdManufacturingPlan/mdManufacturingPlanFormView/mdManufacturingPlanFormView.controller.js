@@ -1,4 +1,4 @@
-// LINT_TAG 38DBA0FB67C147926118C0D54D9E0529C6B6B62B73939222BB23D54B498B5763
+// LINT_TAG C5E7750BD649678D9C252259E79D09E7E7BA343C733F960E878D7BF25324E110
 'use strict';
 
 import MdManufacturingPlanController from '../mdManufacturingPlan.controller';
@@ -33,8 +33,6 @@ class MdManufacturingPlanFormViewController extends MdManufacturingPlanControlle
             this.initLanguage($timeout);
         }
 
-        this.loadData();
-
         if (this.domain.planningTypeList.length == 0) {
             this.loadPlanningTypeList();
         }
@@ -54,28 +52,26 @@ class MdManufacturingPlanFormViewController extends MdManufacturingPlanControlle
             this.updatememoText('#planComments');
         });
 
-        this.scope.$on('CHANGE_COMMENTS_RECORD_CHANGED', (event, arg) => {
-            this.initializeAttachmentBar();
-            this.loadManufacturingPlanComments('#changeComments');
-        });
+        this.initCommentsAndAttachmentBar();
 
-        this.scope.$on('CHANGE_COMMENTS_SHOW_HISTORY_CHANGED', (event, arg) => {
-            this.initializeAttachmentBar();
-            this.loadManufacturingPlanComments('#changeComments');
-        });
-
-        this.scope.$on('CANCEL_CHANGE_COMMENTS_CHANGES', (event, arg) => {
-            this.initializeAttachmentBar();
-            this.loadManufacturingPlanComments('#changeComments');
-        });
-
-        this.initializeAttachmentBar();
-        this.loadManufacturingPlanComments('#changeComments');
-        this.loadManufacturingPlanComments('#planComments');
-
-        this.scope.$on('MANUFACTURING_PLAN_RECORD_CREATE', (event, arg) => {
+        this.scope.$on('SAVE_MANUFACTURING_PLAN_RECORD_CHANGES', (event, arg) => {
             this.saveData();
         });
+
+        this.scope.$on('CANCEL_MANUFACTURING_PLAN_RECORD_CHANGES', (event, arg) => {
+            this.initCommentsAndAttachmentBar();
+        });
+
+        this.scope.$on('MANUFACTURING_PLAN_RECORD_CHANGED', (event, arg) => {
+            this.initCommentsAndAttachmentBar();
+        });
+    }
+
+    initCommentsAndAttachmentBar() {
+        this.loadManufacturingPlanComments('#changeComments');
+        this.initializeChangeCommentsAttachmentBar();
+        this.loadManufacturingPlanComments('#planComments');
+        this.initializePlanCommentsAttachmentBar();
     }
 
     loadPlanningTypeList() {
@@ -118,38 +114,60 @@ class MdManufacturingPlanFormViewController extends MdManufacturingPlanControlle
         });
     }
 
-    initializeAttachmentBar() {
-        this.manufacturingPlanAttachmentSettings = {
-            "isViewOnly":          this.domain.isScreenReadOnly,
+    initializeChangeCommentsAttachmentBar() {
+        this.changeCommentsAttachmentSettings = {
+            "isViewOnly":          this.domain.isScreenReadOnly || this.domain.currentSelectedRecord.planApprovalStatus == 'APPROVED',
             "moduleType":          "G",
             "canInsertAttachment": true,
             "maxAttachmentSize":   0,
             "allowProprietary":    false,
             "canShowProprietary":  false,
             "businessUnit":        "",
-            "attachmentGrp":       this.domain.currentSelectedRecord.attachmentGrp,
+            "attachmentGrp":       this.domain.currentSelectedRecord.changeCommentsAttachmentGrp,
             "viewingDoc":          false
         };
-        this.setupAttachBars(this.manufacturingPlanAttachmentSettings);
+        this.setupAttachBars(this.changeCommentsAttachmentSettings);
     }
 
-    saveManufacturingPlanChangeCommentsAttachment(attachmentGrp) {
-        this.dataModified();
-        this.domain.currentSelectedRecord.attachmentGrp = attachmentGrp;
+    initializePlanCommentsAttachmentBar() {
+        this.planCommentsAttachmentSettings = {
+            "isViewOnly":          this.domain.isScreenReadOnly || this.domain.currentSelectedRecord.planApprovalStatus == 'APPROVED',
+            "moduleType":          "G",
+            "canInsertAttachment": true,
+            "maxAttachmentSize":   0,
+            "allowProprietary":    false,
+            "canShowProprietary":  false,
+            "businessUnit":        "",
+            "attachmentGrp":       this.domain.currentSelectedRecord.planCommentsAttachmentGrp,
+            "viewingDoc":          false
+        };
+        this.setupAttachBars(this.planCommentsAttachmentSettings);
+    }
+
+    saveChangeCommentsAttachment(attachmentGrp) {
+        this.domain.recordEdited = true;
+        this.domain.currentSelectedRecord.changeCommentsAttachmentGrp = attachmentGrp;
+    }
+
+    savePlanCommentsAttachment(attachmentGrp) {
+        this.domain.recordEdited = true;
+        this.domain.currentSelectedRecord.planCommentsAttachmentGrp = attachmentGrp;
     }
 
     updatememoText(commentsId) {
-        if (!this.loading && $(commentsId).html() != this.domain.currentSelectedRecord.memoText) {
-            commentsId == '#changeComments' ? this.domain.changeCommentsTextEdited = true : this.domain.planCommentsTextEdited = true;
-            this.domain.currentSelectedRecord.memoText = $(commentsId).html();
-            setTimeout(() => {
-                this.dataModified();
-            }, 0);
+        if (commentsId == '#changeComments' && !this.loading && $(commentsId).html() != this.domain.currentSelectedRecord.changeCommentsMemoText) {
+            this.domain.changeCommentsTextEdited = true;
+            this.domain.currentSelectedRecord.changeCommentsMemoText = $(commentsId).html();
+            this.domain.recordEdited = true;
+        } else if (commentsId == '#planComments' && !this.loading && $(commentsId).html() != this.domain.currentSelectedRecord.planCommentsMemoText) {
+            this.domain.planCommentsTextEdited = true;
+            this.domain.currentSelectedRecord.planCommentsMemoText = $(commentsId).html();
+            this.domain.recordEdited = true;
         }
     }
 
     loadManufacturingPlanComments(commentsId) {
-        $(commentsId).attr('contenteditable', !this.domain.isScreenReadOnly);
+        $(commentsId).attr('contenteditable', !(this.domain.isScreenReadOnly || this.domain.currentSelectedRecord.planApprovalStatus == 'APPROVED'));
         if (this.domain.currentSelectedRecord && (commentsId == '#changeComments' ? !this.domain.changeCommentsTextEdited : !this.domain.planCommentsTextEdited)) {
             let ManufacturingPlanCommentsRequestDto = {
                 "moduleType":   "G",
@@ -164,8 +182,13 @@ class MdManufacturingPlanFormViewController extends MdManufacturingPlanControlle
                         this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                     } else {
                         this.loading = true;
-                        commentsId == '#changeComments' ? this.domain.changeCommentsTextEdited = false : this.domain.planCommentsTextEdited = false;
-                        this.domain.currentSelectedRecord.memoText = data.memoHtml;
+                        if (commentsId == '#changeComments') {
+                            this.domain.changeCommentsTextEdited = false;
+                            this.domain.currentSelectedRecord.changeCommentsMemoText = data.memoHtml;
+                        } else {
+                            this.domain.planCommentsTextEdited = false;
+                            this.domain.currentSelectedRecord.planCommentsMemoText = data.memoHtml;
+                        }
                         $(commentsId).html(data.memoHtml);
                         setTimeout(() => {
                             this.loading = false;
@@ -173,8 +196,13 @@ class MdManufacturingPlanFormViewController extends MdManufacturingPlanControlle
                     }
                 });
             } else {
-                commentsId == '#changeComments' ? this.domain.changeCommentsTextEdited = false : this.domain.planCommentsTextEdited = false;
-                this.domain.currentSelectedRecord.memoText = '';
+                if (commentsId == '#changeComments') {
+                    this.domain.changeCommentsTextEdited = false;
+                    this.domain.currentSelectedRecord.changeCommentsMemoText = '';
+                } else {
+                    this.domain.planCommentsTextEdited = false;
+                    this.domain.currentSelectedRecord.planCommentsMemoText = '';
+                }
                 $(commentsId).html('');
             }
         }
@@ -283,8 +311,12 @@ class MdManufacturingPlanFormViewController extends MdManufacturingPlanControlle
     saveData() {
         this.domain.currentSelectedRecord.priorPlanOnHold = this.domain.currentSelectedRecord.priorPlanOnHoldValue == true ? 'T' : 'F';
         let params = {
-            "manufacturingPlan": this.domain.currentSelectedRecord,
-            "businessUnit":      this.domain.currentSelectedRecord.businessUnit
+            "manufacturingPlan":     this.domain.currentSelectedRecord,
+            "businessUnit":          this.domain.currentSelectedRecord.businessUnit,
+            "changeCommentsText":    this.domain.currentSelectedRecord.changeCommentsMemoText,
+            "changeCommentsUpdated": this.domain.changeCommentsTextEdited,
+            "planCommentsText":      this.domain.currentSelectedRecord.planCommentsMemoText,
+            "planCommentsUpdated":   this.domain.planCommentsTextEdited
         };
 
         this.mdManufacturingPlanFormViewService.saveUpdateManufacturingPlan(params).then(data => {

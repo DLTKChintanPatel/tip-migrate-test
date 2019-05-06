@@ -99,13 +99,13 @@
             </div>
             <div class="row">
                 <div class="col-sm-12">
-                    <div id="changeComments" contenteditable="true" class="form-control input-md" style="overflow:auto;resize:both;height:150px" ng-model="vm.demoModel"></div>
+                    <div id="changeComments" contenteditable="true" class="form-control input-md" style="overflow:auto;resize:both;height:150px" ng-model="vm.demoModel1"></div>
                 </div>
             </div>
             <div class="row">
                 <div class="col-sm-12 col-md-12 col-lg-12">
                     <div class="well well-sm">
-                        <attachmentbar settings="" save-parent=""></attachmentbar>
+                        <attachmentbar settings="vm.changeCommentsAttachmentSettings" save-parent="vm.saveChangeCommentsAttachment(attachmentGrp)"></attachmentbar>
                     </div>
                 </div>
             </div>
@@ -119,13 +119,13 @@
             </div>
             <div class="row">
                 <div class="col-sm-12">
-                    <div id="planComments" contenteditable="true" class="form-control input-md" style="overflow:auto;resize:both;height:150px" ng-model="vm.demoModel"></div>
+                    <div id="planComments" contenteditable="true" class="form-control input-md" style="overflow:auto;resize:both;height:150px" ng-model="vm.demoModel2"></div>
                 </div>
             </div>
             <div class="row">
                 <div class="col-sm-12 col-md-12 col-lg-12">
                     <div class="well well-sm">
-                        <attachmentbar settings="" save-parent=""></attachmentbar>
+                        <attachmentbar settings="vm.planCommentsAttachmentSettings" save-parent="vm.savePlanCommentsAttachment(attachmentGrp)"></attachmentbar>
                     </div>
                 </div>
             </div>
