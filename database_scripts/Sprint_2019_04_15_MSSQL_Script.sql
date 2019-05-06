@@ -982,7 +982,6 @@ IF @rowCount <> (SELECT COUNT(*)
       VALUES ('SFE_WO', 811, 10, 'SFE_WO_GROUP', 'number', 'planNumberMRU', null);
       INSERT INTO dbo.Q_TYPE_FIELDS (Q_TYPE, Q_FIELD_ID, Q_ORDER, GROUPING_KEY, Q_OP_GROUP_NAME, MRU_NAME, MODAL_NAME)
       VALUES ('SFE_WO', 812, 10, 'SFE_WO_GROUP', 'number', 'planRevisionMRU', null);
-
     COMMIT TRANSACTION
   END
 GO

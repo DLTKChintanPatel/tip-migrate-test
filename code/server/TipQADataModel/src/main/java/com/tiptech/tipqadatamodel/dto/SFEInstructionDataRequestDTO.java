@@ -1,10 +1,13 @@
-// LINT_TAG 8C0BDF767F6575694F0331BA1A00E0EDCA8726A698DD1B578085181E6460056
+// LINT_TAG 802D225B33182B1152F93900915BB28E90155ED6C5D46ECE29DF3451D4FA0F9A
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
  * and open the template in the editor.
  */
 package com.tiptech.tipqadatamodel.dto;
+
+import lombok.Getter;
+import lombok.Setter;
 
 /**
  *
@@ -24,7 +27,10 @@ public class SFEInstructionDataRequestDTO extends BaseRequestDTO{
     private Long specInstRev;
     private String routeCode;
     private Long routeNumber;
+    @Getter @Setter
     private Long planNumber;
+    @Getter @Setter
+    private Long planRevision;
     
     public SFEInstructionDataRequestDTO() {
         super();
@@ -151,14 +157,6 @@ public class SFEInstructionDataRequestDTO extends BaseRequestDTO{
         this.routeNumber = routeNumber;
     }
 
-    public Long getPlanNumber() {
-        return planNumber;
-    }
-
-    public void setPlanNumber(Long planNumber) {
-        this.planNumber = planNumber;
-    }
-    
     public boolean validate() throws Exception {
         boolean result;
         if (this.getOperationCode() == null && this.getBusinessUnit() == null && this.getPartNumber() == null && this.getPartRevision() == null && this.getStepOrder() == null && this.getSubStepOrder() == null && this.getWorkOrder() == null) {

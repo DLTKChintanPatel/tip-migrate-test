@@ -1,4 +1,4 @@
-// LINT_TAG DE583027BEF8A322E234124163F33094D1B16C9D5C3F4B29F9C9F1ACEFE10B26
+// LINT_TAG 36E1806D423F399C4A14A20ADC06208D941221AFCB47DB699D400DE4B4A34F33
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -568,6 +568,21 @@ public class ShopFloorDAO extends BaseDAO {
                     .add(Restrictions.eq("workOrder", "N/A"))
             );
         }
+
+        if (!Long.valueOf(0L).equals(req.getPlanNumber())) {
+            cr.add(Restrictions.disjunction()
+                    .add(Restrictions.eq("planNumber", req.getPlanNumber()))
+                    .add(Restrictions.eq("planNumber", "N/A"))
+            );
+        }
+
+        if (!Long.valueOf(0L).equals(req.getPlanRevision())) {
+            cr.add(Restrictions.disjunction()
+                    .add(Restrictions.eq("planRevision", req.getPlanRevision()))
+                    .add(Restrictions.eq("planRevision", "N/A"))
+            );
+        }
+
         if (activeOnly) {
             cr.add(Restrictions.eq("RStatus", "A"));
         }
