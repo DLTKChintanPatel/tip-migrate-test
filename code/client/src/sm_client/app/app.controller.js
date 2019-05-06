@@ -1,4 +1,4 @@
-// LINT_TAG 13A228FF83D7718DC98BF57BC3919001EAFD88FC645EB88152F5FAC5D20BB5B6
+// LINT_TAG 1736B9BCED9B6472D65BCEE1960F359BF22DE5912F13DBD471B6CAF59B9ADE95
 'use strict';
 import $log from 'hlog';
 import ComponentController from './components/components.controller';
@@ -2480,21 +2480,21 @@ class AppController extends ComponentController {
                             }
                         ]
                     },
-                    {
-                        "menuName": lang.REPORTS
-                    },
+                    // {
+                    //     "menuName": lang.REPORTS
+                    // },
                     {
                         "menuName": lang.ADMINISTRATION,
                         "ul":       [
-                            {
-                                "name": lang.CODE_MAINTENANCE,
-                                "li":   [
+                            // {
+                            //     "name": lang.CODE_MAINTENANCE,
+                            //     "li":   [
 
-                                ]
-                            },
-                            {
-                                "name": lang.GENERAL
-                            },
+                            //     ]
+                            // },
+                            // {
+                            //     "name": lang.GENERAL
+                            // },
                             {
                                 "name": lang.MODULE_SETUP,
                                 "li":   [

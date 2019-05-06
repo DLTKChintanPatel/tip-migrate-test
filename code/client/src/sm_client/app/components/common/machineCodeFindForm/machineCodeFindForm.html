@@ -1,0 +1,61 @@
+<!-- machine Find Form -->
+<div class="modal3" id="machineQuery" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+    <div class="modal-dialog" role="document" style="margin-top: 90px;">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title text-center">{{vm.vari[0].FIND_MACHINE_CODE}}</h5>
+            </div>
+            <div class="modal-body">
+                <ul class="nav nav-tabs" role="tablist">
+                    <li id="findMachineQueryTab" role="presentation" class="tablinks active" onclick="openTab(event, 'findMachineQuery')">
+                        <a id="fmQueryTab" ng-attr-title="{{vm.vari[0].QUERY}}" class="inner_tab wrap-lablel " aria-controls="">
+                            {{vm.vari[0].QUERY}}
+                        </a>
+                    </li>
+                    <li id="findMachineQueryResultTab" role="presentation" class="tablinks" onclick="openTab(event, 'findMachineQueryResult')">
+                        <a id="fmResultTab" ng-attr-title="{{vm.vari[0].LIST}}" class="inner_tab wrap-lablel " aria-controls="">
+                            {{vm.vari[0].LIST}}
+                        </a>
+                    </li>
+                </ul>
+                <div id="findMachineQuery" class="tabcontent white-bk" style="display: block;">
+                    <div class="row">
+                        <div class="pull-right">
+                            <button type="button" class="btn btn-default" ng-attr-title="{{vm.vari[0].CLEAR}}" ng-click="vm.clearFields()" >{{vm.vari[0].CLEAR }}</button>
+                            <button type="button" class="btn btn-default" data-dismiss="modal" ng-attr-title="{{vm.vari[0].CANCEL}}">{{vm.vari[0].CANCEL }}</button>
+                            <button type="button" class="btn btn-primary" ng-click="vm.findMachineCodes()" ng-attr-title="{{vm.vari[0].QUERY}}">{{vm.vari[0].QUERY }}</button>
+                        </div>
+                    </div>
+                    <br/>
+                    <div class="col-sm-6">
+                        <div class="row equal-margin">
+                            <div class="col-ms-6 col-sm-12">
+                                <label>{{vm.vari[0].MACHINE}}</label>
+                                <input type="text" maxlength="6" class="form-control" ng-model="vm.findForm.machine" capitalize="true" />
+                            </div>
+                        </div>
+                        <div class="row equal-margin">
+                            <div class="col-ms-6 col-sm-12">
+                                <label>{{vm.vari[0].DESCRIPTION}}</label>
+                                <input type="text" class="form-control" ng-model="vm.findForm.machineDesc" />
+                            </div>
+                        </div>
+                    </div>  
+                </div>
+                <div id="findMachineQueryResult" class="tabcontent white-bk">
+                    <div class="row margin-btn-rows">
+                        <div class="pull-right">
+                            <button class="btn btn-default " type="button" data-dismiss="modal" ng-click="vm.machineGridClickCancel()" ng-attr-title="{{vm.vari[0].CANCEL }}"><div class="fixed-length" style="width: 60px;">{{vm.vari[0].CANCEL }} </div></button>                
+                            <button type="button" class="btn btn-primary"  ng-click="vm.clickMachineOkFunction()" ng-disabled="vm.isOKDisabled" ng-attr-title="{{vm.vari[0].OK }}"><div class="fixed-length" style="width: 30px;">{{vm.vari[0].OK }}</div></button>                            
+                        </div>
+                    </div>
+                    <div class="row margin-btn-rows">
+                        <div class="col-sm-12">
+                            <tipgrid gridcontainer="vm.findMachineListGridContainer" stategenericname="vm.findMachineListGenericName" gridconfig="vm.findMachineListGridConfig" results="vm.findMachineListGridData"></tipgrid>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
