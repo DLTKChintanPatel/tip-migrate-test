@@ -42,6 +42,9 @@
         <property name="planRevision" type="long">
             <column name="PLAN_REVISION" precision="10" scale="0" not-null="true"/>
         </property>
+        <property name="specInstSn" type="long">
+            <column name="SPEC_INST_SN" precision="10" scale="0"/>
+        </property>
         
     </class>
 </hibernate-mapping>
