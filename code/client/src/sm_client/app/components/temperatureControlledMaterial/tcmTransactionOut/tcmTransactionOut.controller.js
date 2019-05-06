@@ -3,6 +3,8 @@
 import $log from 'hlog';
 import ComponentController from './../../../components/components.controller';
 import GridController from './../../grid/grid.controller';
+import JsBarcode from 'jsbarcode';
+
 import {
     getGridInstance
 } from './../../grid/grid.controller';
