@@ -1,4 +1,4 @@
-// LINT_TAG 3331645A3BA3E6D33448F1C70274D7BC79D1B66997A87BFA36643FA728890696
+// LINT_TAG 4A4145E71DFD9C24ED19190A3CF2FBF01F702886A98ED4F8F0063B9AEEAFF568
 package com.tiptech.tipqaweb.controller;
 
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
@@ -27,6 +27,8 @@ import com.tiptech.tipqaservices.dto.GetContractListRequestDTO;
 import com.tiptech.tipqaservices.dto.GetRouteCodeByPlanRequestDTO;
 import com.tiptech.tipqaservices.dto.GetSpecificInstructiosForPlanRequestDTO;
 import com.tiptech.tipqaservices.dto.GetSpecificInstructiosForPlanResponseDTO;
+import com.tiptech.tipqaservices.dto.GetSummeryChagesForPlanRequestDTO;
+import com.tiptech.tipqaservices.dto.GetSummeryChagesForPlanResponseDTO;
 import com.tiptech.tipqaservices.dto.RoutingStepRelationResponseDTO;
 import com.tiptech.tipqaservices.dto.ManufacturingPlanQueryListResponseDTO;
 import com.tiptech.tipqaservices.dto.MfgPlanApplyRoutingStepsRequestDTO;
@@ -381,7 +383,7 @@ public class ManufacturingPlanController {
     }
     
     @RequestMapping(value = "gd/addOperationCodeToPlan", method = RequestMethod.PUT)
-    public AddOperationCodeToPlanResponseDTO addOperationCodeToPlan(AddOperationCodeToPlanRequestDTO request) {
+    public AddOperationCodeToPlanResponseDTO addOperationCodeToPlan(@RequestBody AddOperationCodeToPlanRequestDTO request) {
         AddOperationCodeToPlanResponseDTO response = null;
         try{
             if(request != null && request.validate()) {
@@ -404,6 +406,21 @@ public class ManufacturingPlanController {
             }
         } catch(Exception e){
             response = new GPlanApprListResponseDTO();
+            response.setMessage(e.getMessage());
+            logger.error(e.getMessage(), e);
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "gd/getSummaryChangesForPlan", method = RequestMethod.PUT)
+    public GetSummeryChagesForPlanResponseDTO getSummaryChangesForPlan(@RequestBody GetSummeryChagesForPlanRequestDTO request) {
+        GetSummeryChagesForPlanResponseDTO response = null;
+        try{
+            if(request != null && request.validate()) {
+                response = manufacturingPlanService.getSummaryChangesForPlan(request);
+            }
+        } catch(Exception e) {
+            response = new GetSummeryChagesForPlanResponseDTO();
             response.setMessage(e.getMessage());
             logger.error(e.getMessage(), e);
         }

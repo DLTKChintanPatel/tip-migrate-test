@@ -1,4 +1,4 @@
-// LINT_TAG 4174056A756CBD02F235F1E4C7C8F615F6AE1BF2F023F739B9CA41309C5EF566
+// LINT_TAG A2721E4E4358EC22A7E81D5D5F85B85991956F06C5A5656034554ED00B9DE428
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
@@ -62,6 +62,8 @@ import com.tiptech.tipqaservices.dto.ManufacturingPlanQueryListResponseDTO;
 import com.tiptech.tipqaservices.dto.GetRouteCodeByPlanRequestDTO;
 import com.tiptech.tipqaservices.dto.GetSpecificInstructiosForPlanRequestDTO;
 import com.tiptech.tipqaservices.dto.GetSpecificInstructiosForPlanResponseDTO;
+import com.tiptech.tipqaservices.dto.GetSummeryChagesForPlanRequestDTO;
+import com.tiptech.tipqaservices.dto.GetSummeryChagesForPlanResponseDTO;
 import com.tiptech.tipqaservices.dto.MfgPlanApplyRoutingStepsRequestDTO;
 import com.tiptech.tipqaservices.dto.RoutingStepRelationResponseDTO;
 import com.tiptech.tipqaservices.dto.RoutingUpdateRequestDTO;
@@ -1072,6 +1074,13 @@ public class ManufacturingPlanService {
         GPlanApprListResponseDTO response = new GPlanApprListResponseDTO();
         List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
         response.setGPlanApprList(manufacturingPlanDAO.getGPlanApprovalList(request.getPlanItem(), request.getPlanNumber(), request.getPlanRevision(), businessUnitList, false));
+        return response;
+    }
+    
+    public GetSummeryChagesForPlanResponseDTO getSummaryChangesForPlan(GetSummeryChagesForPlanRequestDTO request) {
+        GetSummeryChagesForPlanResponseDTO response = new GetSummeryChagesForPlanResponseDTO();
+        List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
+        response.setSummeryChanges(manufacturingPlanDAO.getSummaryChangeEventRecord(request.getPlanNumber(), request.getPlanRevision(), businessUnitList, null));
         return response;
     }
 }
