@@ -84,56 +84,6 @@ public class TC002_02 extends ApplicationKeywords {
 			clickOnButton("Ok");
 			accessControl.verifyListofDetaisDisplayed();
 			
-			/*accessControl.clickOnFormIcon(fieldName);
-			
-			switch (fieldName) {
-			
-			//WR-V-35484-0002.22
-			case "Department Number":
-				accessControl.fillAndValidateQueryForm("Department Number", dataRowNo);
-				accessControl.clickOnButtonInFormList("Department Number", "Cancel");
-				break;
-				
-			//WR-V-35484-0002.28
-			case "Supplier":
-				accessControl.fillAndValidateQueryForm("Supplier", dataRowNo);
-				accessControl.clickOnButtonInFormList("Supplier", "Cancel");
-				break;
-			
-			//WR-V-35484-0002.23
-			case "Security Group":
-				accessControl.fillAndValidateQueryForm("Security Group", dataRowNo);
-				accessControl.clickOnButtonInFormList("Security Group", "Cancel");
-				break;
-		
-			//WR-V-35484-0002.24
-			case "Country Code":
-				accessControl.fillAndValidateQueryForm("Country Code", dataRowNo);
-				accessControl.clickOnButtonInFormList("Country Code", "Cancel");
-				break;
-			
-			
-			case "Restrict Access To Customer":
-				accessControl.fillAndValidateQueryForm("Restrict Access To Customer", dataRowNo);
-				accessControl.clickOnButtonInFormList("Restrict Access To Customer", "Cancel");
-				break;
-			
-			//WR-V-35484-0002.30
-			case "Project":
-				accessControl.fillAndValidateQueryForm("Project", dataRowNo);
-				accessControl.clickOnButtonInFormList("Project", "Cancel");
-				break;
-				
-			//WR-V-35484-0002.29
-			case "Customer":
-				accessControl.fillAndValidateQueryForm("Customer", dataRowNo);
-				accessControl.clickOnButtonInFormList("Customer", "Cancel");
-				break;
-				
-			
-			default:
-				break;
-			}*/
 		
 			
 

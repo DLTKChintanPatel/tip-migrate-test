@@ -84,7 +84,7 @@ public class TC003_04_LoginID extends ApplicationKeywords{
 		administration.verifyInputFieldisDisplayed("Middle Initial");
 		administration.validateInputFieldContains("Middle Initial", middleInitial);
 		//WR-V-35484-0004.06
-		testStepInfo("WR-V-35484-0004.06");
+		/*	testStepInfo("WR-V-35484-0004.06");
 		administration.verifyInputFieldisDisplayed("Office Phone Number");
 		administration.validateInputFieldContains("Office Phone Number", officePhoneNumber);
 		//WR-V-35484-0004.07
@@ -142,7 +142,7 @@ public class TC003_04_LoginID extends ApplicationKeywords{
 		administration.enterDatainLoginsInputBox("First Name", "test");
 		administration.verifyHeaderButtoninEditMode("Save");
 		administration.verifyHeaderButtoninEditMode("Cancel");
-		clickOnConfigurationButton("Cancel", "pageContent");
+		clickOnConfigurationButton("Cancel", "pageContent");*/
 		
 		//TODO: WR-V-35484-0004.22
 		//WR-V-35484-0004.23 - Out of Scope: Requirement is only checking something visual.
@@ -213,7 +213,7 @@ public class TC003_04_LoginID extends ApplicationKeywords{
 		administration.verifyFailedToChangePasswordPopupisAppear("New Password", "Failed to change Password. The Passwords do not match. Please re-enter.");
 		waitTime(2);
 		administration.clickOnFailedLoginOkButton("Failed to change Password. The Passwords do not match. Please re-enter.");
-		waitTime(3);*/
+		waitTime(3);
 
 		//WR-V-35484-0004.36
 		/*testStepInfo("WR-V-35484-0004.36");
