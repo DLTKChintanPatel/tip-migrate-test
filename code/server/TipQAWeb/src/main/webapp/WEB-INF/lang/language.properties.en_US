@@ -7731,7 +7731,8 @@ CONDITIONAL_FORMATTING_GENERIC_NAME = conditionalFormattingGenericName
 EMAIL_RECIPIENTS = Email Recipients
 INVENTORY_STATUS_GRID_CONTAINER = inventoryStatusGridContainer
 INVENTORY_STATUS_GENERIC_NAME = inventoryStatusGenericName
-
+OPERATION_LEVEL_DATA = Operation Level Data
+PIECE_LEVEL_DATA = Piece Level Data
 MATERIAL_INFORMATION_YELLOW_SHEET = Material Information - Yellow Sheet
 PRINTED_ON = Printed On
 PART = Part#:
