@@ -1,4 +1,4 @@
-// LINT_TAG E713FBDBE5B9C29E7FFB0EBACBBE937D1153FB4C429110553CF4C68C40CD15D3
+// LINT_TAG 37E53CEEE5431932455CC6AB7AB0F971BC78973C91BDB20D9711EA5C5AC810A5
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GAltItem;
@@ -1045,6 +1045,7 @@ public class ItemDAO extends BaseDAO {
             cr.add( Restrictions.eq( "serialNumberUniqueness", request.getSerialNumberUniqueness()));
         }
         cr.add(Restrictions.eq("RStatus", "A"));
+        cr.setMaxResults(1000);
 
         List<GItemMaster> gItemMasters = cr.list();
         return gItemMasters;
