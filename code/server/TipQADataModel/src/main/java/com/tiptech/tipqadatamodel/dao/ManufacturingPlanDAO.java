@@ -1,4 +1,4 @@
-// LINT_TAG 99CDAF7C5830792A1F6AE8F68A5F58BF447E962AC64831C7C42E75F08E9E2F1B
+// LINT_TAG 5D8F964DCA35DD3E8D0B23948521253955B61D2C09836B2569F79A6C32086CD5
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GManufacturingChangeRecord;
@@ -584,7 +584,10 @@ public class ManufacturingPlanDAO extends BaseDAO{
                     item.getPlanRevision(),
                     item.getBusinessUnit()
             );
-            BeanUtils.copyProperties(operationDAO.getOperationCodeExtensionForPlanNumber(operation,session), operation, "GOperationPk");
+            GOperationExt oldExt = operationDAO.getOperationCodeExtensionForPlanNumber(operation,session);
+            if(oldExt != null) {
+                BeanUtils.copyProperties(oldExt, operation, "GOperationPk");
+            }
             operation.setPlanApprovalStatus("APPROVED");
             GOperationExt ext = new GOperationExt();
             GOperationHist hist = new GOperationHist();
