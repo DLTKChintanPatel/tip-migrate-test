@@ -1,4 +1,4 @@
-// LINT_TAG 4A1F438BF37E84BAD550C28138840784E0C195F029BB2390F39744D023D809C0
+// LINT_TAG 449FE0A91005E514BACE74D6279213A5E8B46DAE75C4CE3A6C11A170385965FE
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -2888,6 +2888,10 @@ class DataService {
 
     getSIConfig(params) {
         return this.doPut('Si/createBegin', params);
+    }
+
+    getRiSetup(params) {
+        return this.getSIConfig(params); // This is re-added because code relied upon this function but this got removed, rather than track down every place it is used.
     }
 
     getSiIdentiData(params) {

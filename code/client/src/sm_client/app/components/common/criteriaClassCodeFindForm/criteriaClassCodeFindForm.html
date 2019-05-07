@@ -1,0 +1,67 @@
+<!-- criteriaClass Find Form -->
+<div class="modal3" id="criteriaClassQuery" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+    <div class="modal-dialog" role="document" style="margin-top: 90px;">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title text-center">{{vm.vari[0].FIND_CRITERIA_CLASS_CODE}}</h5>
+            </div>
+            <div class="modal-body">
+                <ul class="nav nav-tabs" role="tablist">
+                    <li id="findCriteriaClassQueryTab" role="presentation" class="tablinks active" onclick="openTab(event, 'findCriteriaClassQuery')">
+                        <a id="fccQueryTab" ng-attr-title="{{vm.vari[0].QUERY}}" class="inner_tab wrap-lablel " aria-controls="">
+                            {{vm.vari[0].QUERY}}
+                        </a>
+                    </li>
+                    <li id="findCriteriaClassQueryResultTab" role="presentation" class="tablinks" onclick="openTab(event, 'findCriteriaClassQueryResult')">
+                        <a id="fccResultTab" ng-attr-title="{{vm.vari[0].LIST}}" class="inner_tab wrap-lablel " aria-controls="">
+                            {{vm.vari[0].LIST}}
+                        </a>
+                    </li>
+                </ul>
+                <div id="findCriteriaClassQuery" class="tabcontent white-bk" style="display: block;">
+                    <div class="row">
+                        <div class="pull-right">
+                            <button type="button" class="btn btn-default" ng-attr-title="{{vm.vari[0].CLEAR}}" ng-click="vm.clearFields()" >{{vm.vari[0].CLEAR }}</button>
+                            <button type="button" class="btn btn-default" data-dismiss="modal" ng-attr-title="{{vm.vari[0].CANCEL}}">{{vm.vari[0].CANCEL }}</button>
+                            <button type="button" class="btn btn-primary" ng-click="vm.findCriteriaClassCodes()" ng-attr-title="{{vm.vari[0].QUERY}}">{{vm.vari[0].QUERY }}</button>
+                        </div>
+                    </div>
+                    <br/>
+                    <div class="col-sm-6">
+                        <div class="row equal-margin">
+                            <div class="col-sm-12">
+                                <label>{{vm.vari[0].CLASSIFICATION_CODE}}</label>
+                                <input type="text" maxlength="8" class="form-control" ng-model="vm.findForm.classification" capitalize="true" />
+                            </div>
+                        </div>
+                        <div class="row equal-margin">
+                            <div class="col-sm-12">
+                                <label>{{vm.vari[0].DESCRIPTION}}</label>
+                                <input type="text" class="form-control" ng-model="vm.findForm.description" />
+                            </div>
+                        </div>
+                        <div class="row equal-margin">
+                            <div class="col-sm-12">
+                                <label>{{vm.vari[0].CRITICALITY_CODE}}</label>
+                                <select class="form-control" ng-model="vm.findForm.classCriticalityCode" ng-options="x for x in ['', 'Minor', 'Major', 'Critical']"></select>
+                            </div>
+                        </div>
+                    </div>  
+                </div>
+                <div id="findCriteriaClassQueryResult" class="tabcontent white-bk">
+                    <div class="row margin-btn-rows">
+                        <div class="pull-right">
+                            <button class="btn btn-default " type="button" data-dismiss="modal" ng-click="vm.criteriaClassGridClickCancel()" ng-attr-title="{{vm.vari[0].CANCEL }}"><div class="fixed-length" style="width: 60px;">{{vm.vari[0].CANCEL }} </div></button>                
+                            <button type="button" class="btn btn-primary"  ng-click="vm.clickCriteriaClassOkFunction()" ng-disabled="vm.isOKDisabled" ng-attr-title="{{vm.vari[0].OK }}"><div class="fixed-length" style="width: 30px;">{{vm.vari[0].OK }}</div></button>                            
+                        </div>
+                    </div>
+                    <div class="row margin-btn-rows">
+                        <div class="col-sm-12">
+                            <tipgrid gridcontainer="vm.findCriteriaClassListGridContainer" stategenericname="vm.findCriteriaClassListGenericName" gridconfig="vm.findCriteriaClassListGridConfig" results="vm.findCriteriaClassListGridData"></tipgrid>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

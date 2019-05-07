@@ -34,7 +34,7 @@
                     <label class="wrap-lablel" style="float: right;" ng-attr-title="{{vm.vari[0].CLASSIFICATION_CODE}}">{{vm.vari[0].CLASSIFICATION_CODE}}</label>
                 </div>
                 <div class="col-md-7 col-sm-6">
-                    <input type="text" class="form-control" ng-model="vm.domain.queryObject.classification" maxlength="8" capitalize="true">
+                    <input type="text" class="form-control" ng-model="vm.domain.queryObject.classification" maxlength="8" capitalize="true"><span ng-click="vm.openCriteriaClassCodeFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                 </div>
             </div>
             <div class="row margin-btn-rows">
@@ -87,6 +87,7 @@
 
 <tiploginidfindform lang="vm.vari[0]" pagescope="vm" style="z-index: 1070;"></tiploginidfindform>
 <tipskilllevelfindform lang="vm.vari[0]" pagescope="vm" style="z-index: 1070;"></tipskilllevelfindform>
+<tipcriteriaclasscodefindform lang="vm.vari[0]" pagescope="vm" style="z-index: 1070;"></tipcriteriaclasscodefindform>
 <!-- <tiploginidfindform lang="vm.vari[0]" pagescope="vm" style="z-index: 1070;"></tiploginidfindform> -->
 
 

@@ -1,4 +1,4 @@
-// LINT_TAG 45BB10178C5C91FA170DE5AF038674E931D727247F79F9A4770A1F7EC9184F9F
+// LINT_TAG F50A846175E455A3B5F2B01F4FAA7A10784AE502509FFA85567E4CD199C6B96A
 'use strict';
 
 class Enums {
@@ -1080,6 +1080,10 @@ class Enums {
         // Machine code find form constants
         this.FIND_MACHINE_LIST_GRID_CONTAINER = 'findMachineListGridContainer';
         this.FIND_MACHINE_LIST_GENERIC_NAME = 'findMachineListGridContainer';
+
+        // Criteria classification code find form constants
+        this.FIND_CRITERIA_CLASS_LIST_GRID_CONTAINER = 'findCriteriaClassListGridContainer';
+        this.FIND_CRITERIA_CLASS_LIST_GENERIC_NAME = 'findCriteriaClassListGenericName';
     }
 }
 
