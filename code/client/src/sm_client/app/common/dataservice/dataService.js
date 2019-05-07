@@ -3384,6 +3384,10 @@ class DataService {
         return this.doPut("query/getQuerySetup", params);
     }
 
+    getSpecificInstructiosForPlan(params) {
+        return this.doPut("gd/getSpecificInstructiosForPlan", params);
+    }
+
     getChartsData(params) {
         return this.doPut("dashboard/getCharts", params);
     }

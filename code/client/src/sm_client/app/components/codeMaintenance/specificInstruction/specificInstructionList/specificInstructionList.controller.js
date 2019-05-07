@@ -1,4 +1,4 @@
-// LINT_TAG 62957D1997D4C6D6C1F9249A4ADDEF1B6108D85D2228C0CD0637D7A3D6D69236
+// LINT_TAG E3080AA71FB09A741A7C73BE4B438E91CD87586275A6D449E001B661313E7012
 'use strict';
 import $log from 'hlog';
 import SpecificInstructionController from '../specificInstruction.controller';
@@ -6,8 +6,8 @@ import GridController from '../../../grid/grid.controller';
 import { gridGetSelectedRowKeys, getGridInstance, gridDoubleClick, getQueryConfig, getToolBarConfig, initGridStateStoring } from '../../../grid/grid.controller';
 
 class SpecificInstructionListController extends SpecificInstructionController {
-    constructor(specificInstructionListService, dataService, $state, specificInstructionDomain, $stateParams, $q, $scope, $location, $timeout) {
-        super('specificinstructionlist', dataService, specificInstructionDomain, specificInstructionListService, $state, $stateParams, $q, $scope);
+    constructor(specificInstructionListService, dataService, $state, specificInstructionDomain, $stateParams, $q, $scope, $location, $timeout, mdManufacturingPlanDomain, messageDialogBoxService) {
+        super('specificinstructionlist', dataService, specificInstructionDomain, specificInstructionListService, $state, $stateParams, $q, $scope, mdManufacturingPlanDomain, messageDialogBoxService);
         super.activate();
         this.specificInstructionListService = specificInstructionListService;
         this.dataService = dataService;
@@ -21,9 +21,8 @@ class SpecificInstructionListController extends SpecificInstructionController {
         this.specificInstructionListGridContainer = this.enums.SPECIFIC_INSTRUCTION_LIST_GRID_CONTAINER;
         this.specificInstructionListGridCanEdit = false;
         this.specificInstructionListGenericName = this.enums.SPECIFIC_INSTRUCTION_LIST_GENERIC_NAME;
-        this.loadData();
         this.domain.isCreatingNewSpecificInstruction = false;
-        let self1 = this
+        let self1 = this;
 
         $scope.$on( 'tip:logout', () => {
             $log.info( "specificInstructionList tip:logout" );
@@ -47,23 +46,65 @@ class SpecificInstructionListController extends SpecificInstructionController {
             this.domain.clearDomain();
         }
 
-        $scope.$on('SPECIFIC_INSTRUCTION_RECORD_CHANGED', function(event,arg){
+        this.loadData();
+
+        $scope.$on('SPECIFIC_INSTRUCTION_RECORD_CHANGED', function(event, arg) {
             self1.changeSelectedRow();
-         });
+        });
+
+        $scope.$on('SPECIFIC_INSTRUCTION_RECORD_UPDATED', function(event, arg) {
+            self1.loadData();
+        });
+        $scope.$on('MANUFACTURING_PLAN_RECORD_CHANGED', function(event, arg) {
+            self1.domain.clearDomain();
+            self1.loadData();
+        });
 
         this.mapSource = new DevExpress.data.DataSource({
-            store: this.domain.specificInstructionGridData.slice(),
-            paginate: false
-        })
+            "store":    this.domain.specificInstructionGridData.slice(),
+            "paginate": false
+        });
     }
 
     loadData() {
-        if(this.domain.specificInstructionGridData) {
+        if (this.isInMfgPlanSpecificInstruction()) {
+            if (this.domain.specificInstructionGridData && this.domain.specificInstructionGridData.length < 1) {
+                this.getSpecificInstructionForPlan();
+            } else {
+                this.specificInstructionGridData = this.domain.specificInstructionGridData;
+            }
+        } else if (this.domain.specificInstructionGridData) {
             this.specificInstructionGridData = this.domain.specificInstructionGridData;
         } else {
             this.specificInstructionGridData = [];
         }
         this.specificInstrucionListGridConfig = this.listGetGridConfig(this);
+    }
+
+    getSpecificInstructionForPlan() {
+        let params = {
+            "planNumber":   this.mdManufacturingPlanDomain.currentSelectedRecord.planNumber,
+            "planRevision": this.mdManufacturingPlanDomain.currentSelectedRecord.planRevision,
+            "businessUnit": this.mdManufacturingPlanDomain.currentSelectedRecord.businessUnit
+        };
+        this.specificInstructionListService.getSpecificInstructiosForPlan(params).then(data => {
+            if (data.message) {
+                this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
+            } else {
+                if (data.specificInstructionList) {
+                    this.domain.specificInstructionGridData = data.specificInstructionList;
+                } else {
+                    this.domain.specificInstructionGridData = [];
+                }
+                this.mapSource = new DevExpress.data.DataSource({
+                    "store":    this.domain.specificInstructionGridData.slice(),
+                    "paginate": false
+                });
+                this.specificInstructionGridData = this.domain.specificInstructionGridData;
+                this.domain.firstLoad = true;
+                this.domain.currentSelectedSpecificInstructionRecord = {};
+            }
+        });
     }
 
     listGetGridConfig(self) {
@@ -73,64 +114,63 @@ class SpecificInstructionListController extends SpecificInstructionController {
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.export = {
-            enabled: true
-        }
+            "enabled": true
+        };
         gridConfig.scrolling = {
-            mode: 'infinite'
-        }
-        gridConfig.height = 500
+            "mode": 'infinite'
+        };
+        gridConfig.height = 500;
         gridConfig.bindingOptions = {
-            dataSource: 'vm.results',
-        }
+            "dataSource": 'vm.results',
+        };
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
             $log.info('onContentReady');
-            superOnContentReady(e); 
+            superOnContentReady(e);
             let dataGrid = getGridInstance(self.specificInstructionListGridContainer);
 
-            if(this.domain.specificInstructionGridData.length > 0){
+            if (this.domain.specificInstructionGridData.length > 0) {
                 let filter = dataGrid.getCombinedFilter();
                 $log.info('filter', filter);
                 let sortOptions = dataGrid.getDataSource() ? dataGrid.getDataSource().sort() : null;
 
                 let lastSelectedRow = self.domain.currentSelectedSpecificInstructionRecord;
                 let keys = dataGrid.getSelectedRowKeys();
-                if ( keys.length == 0 && (lastSelectedRow == null || angular.equals(lastSelectedRow,{})) ) {
+                if ( keys.length == 0 && (lastSelectedRow == null || angular.equals(lastSelectedRow, {})) ) {
                     e.component.selectRowsByIndexes(0);
                     self.specificInstructionRowData = e.component.getSelectedRowsData(0)[0];
-                    if(self.specificInstructionRowData){
-                        this.domain.currentSelectedSpecificInstructionRecord = self.specificInstructionRowData
+                    if (self.specificInstructionRowData) {
+                        this.domain.currentSelectedSpecificInstructionRecord = self.specificInstructionRowData;
                     }
-                } else if ( lastSelectedRow ){
+                } else if ( lastSelectedRow ) {
                     this.changeSelectedRow();
                 }
 
-                self.mapSource.filter(filter ? filter: null);
-                self.mapSource.sort(sortOptions ? sortOptions:null);
+                self.mapSource.filter(filter ? filter : null);
+                self.mapSource.sort(sortOptions ? sortOptions : null);
 
                 self.domain.currentSpecificInstructionGridResults = self.mapSource.store()._array;
 
-                if (filter || sortOptions){
+                if (filter || sortOptions) {
                     self.mapSource.load()
-                    .done(function (items) {
-                        $log.info('My filtered datasource', items);
-                        self.domain.currentSpecificInstructionGridResults = items;
-                        if(!self.domain.firstLoad){
-                            self.domain.currentRecordIndex = 0;
-                            self.setRecord(( self.domain.currentSpecificInstructionGridResults[self.domain.currentRecordIndex]));
-                            self.changeSelectedRow();
-                        }
-                        else{
-                            self.domain.firstLoad = false;
-                        }
-                    });
+                        .done(function (items) {
+                            $log.info('My filtered datasource', items);
+                            self.domain.currentSpecificInstructionGridResults = items;
+                            if (!self.domain.firstLoad) {
+                                self.domain.currentRecordIndex = 0;
+                                self.setRecord(( self.domain.currentSpecificInstructionGridResults[self.domain.currentRecordIndex]));
+                                self.changeSelectedRow();
+                            } else {
+                                self.domain.firstLoad = false;
+                            }
+                        });
                 }
             }
-        }
+        };
 
         gridConfig.onSelectionChanged = (e) => {
             $log.info('onSelectionChanged', e);
-            if(this.domain.currentSelectedSpecificInstructionRecord.planNumber != null){
+            if (this.domain.currentSelectedSpecificInstructionRecord.planNumber != null) {
                 this.domain.createNewDisable = true;
                 this.domain.deleteDisable = true;
                 this.domain.isCopyHeaderDisable = true;
@@ -143,8 +183,7 @@ class SpecificInstructionListController extends SpecificInstructionController {
                 this.domain.auditTrailDisable = false;
                 this.specificInstructionListGridCanEdit = true;
             }
-
-        }
+        };
 
         gridConfig.onRowClick = (e) => {
             $log.info('onRowClick', e);
@@ -155,20 +194,20 @@ class SpecificInstructionListController extends SpecificInstructionController {
                     this.state.go('app.masterdata.mdmanufacturingplan.mdmanufacturingplanspecificinstructions.mfgspecificinstructiondetails');
                 }
             } else {
-                this.domain.currentSelectedSpecificInstructionRecord = e.data
+                this.domain.currentSelectedSpecificInstructionRecord = e.data;
                 this.domain.currentRecordIndex = this.domain.currentSpecificInstructionGridResults.indexOf(e.data);
             }
-        }
+        };
 
         gridConfig.stateStoring = initGridStateStoring(self, self.specificInstructionListGridContainer, self.specificInstructionListGenericName);
         gridConfig.onToolbarPreparing = (e) => {
             getToolBarConfig(e, self, self.specificInstructionListGridContainer, self.specificInstructionListGenericName, self.gridConfigList, self.vari[0], self.qyeryButton);
-        }
+        };
 
         return gridConfig;
     }
 
-    changeSelectedRow(){
+    changeSelectedRow() {
         let dataGrid = getGridInstance(this.specificInstructionListGridContainer);
         dataGrid.selectRows(this.domain.currentSelectedSpecificInstructionRecord, false);
     }

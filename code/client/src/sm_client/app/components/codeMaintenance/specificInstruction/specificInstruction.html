@@ -5,6 +5,7 @@
             <h4>{{ vm.vari[0].SPECIFIC_INSTRUCTIONS}}</h4>
         </div>
         <div class="col-md-4 col-sm-4">
+            <button class="btn btn-md btn-primary" ng-disabled = "vm.disableAddToPlan()"  ng-click="vm.addSpecificInstructionToPlan()" ng-hide = "vm.hideAddToPlan">{{vm.vari[0].ADD_TO_PLAN}}</button>
             <button class="btn btn-md btn-primary" ng-disabled="vm.domain.isCopyHeaderDisable" ng-click="vm.copyHeader()">{{vm.vari[0].COPY_HEADER}}</button>
             <button class="btn btn-md btn-primary" ng-hide="vm.domain.reactivateDisable || !vm.domain.currentSelectedSpecificInstructionRecord || vm.domain.currentSelectedSpecificInstructionRecord.RStatus != 'I'" ng-click="vm.reactivateSpecificInstruction()">{{vm.vari[0].REACTIVATE}}</button>
             <button class="btn btn-md btn-primary" ng-click="vm.openOperationCodeDetails()">{{vm.vari[0].OPERATION_CODE}}</button>

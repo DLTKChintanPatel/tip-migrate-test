@@ -1,26 +1,30 @@
-// LINT_TAG A89BD5E7AD6A4EC70F3A180414E043BC12D457071949E66B4FC7C807243C6D0C
+// LINT_TAG C16EB264D40A14453E3A520953E72EF1CE6CF27AB867A6D92600DD3B05CFCFF8
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
-import { openPartNumberFindForm } from '../../common/partNumberFindForm/partNumberFindForm.controller'
+import { openPartNumberFindForm } from '../../common/partNumberFindForm/partNumberFindForm.controller';
 import { openOperationFindForm } from '../../common/operationFindForm/operationFindForm.controller';
 import { openWorkOrderFindForm } from '../../common/workOrderFindForm/workOrderFindForm.controller';
 
-class SpecificInstructionController extends ComponentController{
-    constructor(name, dataService, specificInstructionDomain, specificInstructionService, $state, $stateParams, $q, $scope) {
+class SpecificInstructionController extends ComponentController {
+    constructor(name, dataService, specificInstructionDomain, specificInstructionService, $state, $stateParams, $q, $scope, mdManufacturingPlanDomain, messageDialogBoxService) {
         super(name, dataService, $state, $q, $scope);
         this.state = $state;
+        this.mdManufacturingPlanDomain = mdManufacturingPlanDomain;
+        this.messageDialogBoxService = messageDialogBoxService;
         this.dataService = dataService;
         this.specificInstructionScope = $scope;
         this.domain = specificInstructionDomain;
         this.specificInstructionService = specificInstructionService;
         this.userData = this.dataService.getUser().getUserData();
         this.vari = this.dataService.returnLanguage();
-        if(!this.userData.menuAccessMap.SNfrmSnSpecInstruct218){
+        if (!this.userData.menuAccessMap.SNfrmSnSpecInstruct218) {
             this.warningMessage = this.vari[0].NOT_AUTHORIZED_SPECIFIC_INSTRUCTIONS;
-            this.$state.go('error', {data: this.warningMessage });
+            this.$state.go('error', { "data": this.warningMessage });
         }
-        
+
+        this.hideAddToPlan = !this.isInMfgPlanSpecificInstruction();
+
         this.initStateForManufacturingPlan();
     }
 
@@ -32,12 +36,12 @@ class SpecificInstructionController extends ComponentController{
     initStateForManufacturingPlan() {
         if (this.isInMfgPlanSpecificInstruction()) {
             this.domain.hideField = {
-                routeCode: true,
-                routingNumber: true,
-                planNumber: false,
-                approvalStatus: false,
-                approvalType: false,
-                planRevision: false
+                "routeCode":      true,
+                "routingNumber":  true,
+                "planNumber":     false,
+                "approvalStatus": false,
+                "approvalType":   false,
+                "planRevision":   false
             };
 
             this.urlNavigateToQuery = "app.masterdata.mdmanufacturingplan.mdmanufacturingplanspecificinstructions.mfgspecificinstructionquery";
@@ -45,12 +49,12 @@ class SpecificInstructionController extends ComponentController{
             this.urlNavigateToDetails = "app.masterdata.mdmanufacturingplan.mdmanufacturingplanspecificinstructions.mfgspecificinstructiondetails";
         } else {
             this.domain.hideField = {
-                routeCode: false,
-                routingNumber: false,
-                planNumber: true,
-                approvalStatus: true,
-                approvalType: true,
-                planRevision: true
+                "routeCode":      false,
+                "routingNumber":  false,
+                "planNumber":     true,
+                "approvalStatus": true,
+                "approvalType":   true,
+                "planRevision":   true
             };
 
             this.urlNavigateToQuery = "app.codemaintenance.specificinstruction.specificinstructionquery";
@@ -59,7 +63,7 @@ class SpecificInstructionController extends ComponentController{
         }
     }
 
-    setRecord(record){
+    setRecord(record) {
         this.domain.currentSelectedSpecificInstructionRecord = record;
         this.specificInstructionScope.$broadcast('SPECIFIC_INSTRUCTION_RECORD_CHANGED');
     }
@@ -85,7 +89,6 @@ class SpecificInstructionController extends ComponentController{
             this.domain.currentRecordIndex++;
             this.setRecord(this.domain.currentSpecificInstructionGridResults[this.domain.currentRecordIndex], this.Scope);
         }
-
     }
 
     firstRecord() {
@@ -93,7 +96,6 @@ class SpecificInstructionController extends ComponentController{
             this.domain.currentRecordIndex = 0;
             this.setRecord(this.domain.currentSpecificInstructionGridResults[this.domain.currentRecordIndex], this.Scope);
         }
-
     }
 
     lastRecord() {
@@ -129,7 +131,7 @@ class SpecificInstructionController extends ComponentController{
 
     partNumberFindFormGridClickOK(partNumberSelectedRows) {
         angular.element("#partNumberQuery").modal("hide");
-        if(partNumberSelectedRows.length > 0) {
+        if (partNumberSelectedRows.length > 0) {
             this.domain.currentSelectedSpecificInstructionRecord.partNumber = partNumberSelectedRows[0].partNumber;
         }
     }
@@ -146,7 +148,7 @@ class SpecificInstructionController extends ComponentController{
         angular.element("#OperationFind").modal("hide");
         this.domain.currentSelectedSpecificInstructionRecord.operationCode = selectRow[0].operationCode;
     }
-    
+
     openWorkOrderFindForm () {
         angular.element("#WorkOrderFind").modal("show");
         openWorkOrderFindForm(this);
@@ -180,10 +182,48 @@ class SpecificInstructionController extends ComponentController{
     }
 
     openOperationCodeDetails() {
-        this.$state.go("app.operationcode.operationcodequery", 
-        {operationCode : (this.domain.currentSelectedSpecificInstructionRecord ? this.domain.currentSelectedSpecificInstructionRecord.operationCode : null)});
+        this.$state.go("app.operationcode.operationcodequery",
+            { "operationCode": (this.domain.currentSelectedSpecificInstructionRecord ? this.domain.currentSelectedSpecificInstructionRecord.operationCode : null) });
     }
 
+    addSpecificInstructionToPlan() {
+        let params =  {
+            "snSpecificInstruction": {
+                ...this.domain.currentSelectedSpecificInstructionRecord,
+                "planNumber":         this.mdManufacturingPlanDomain.currentSelectedRecord.planNumber,
+                "planRevision":       this.mdManufacturingPlanDomain.currentSelectedRecord.planRevision,
+                "planApprovalStatus": this.mdManufacturingPlanDomain.currentSelectedRecord.planApprovalStatus
+            },
+            "isSpecificInstructionDetailUpdated": true,
+            "businessUnit":                       this.userData.businessUnit
+        };
+
+        this.specificInstructionService.saveOrUpdateSpecificInstructionData(params).then(data => {
+            if (data.message ) {
+                let warningMessage = data.message;
+                this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK)
+                    .then(response => {
+                        //@TODO Set Focus on code
+                    });
+            } else {
+                let currentSpecificInstruction = this.domain.currentSelectedSpecificInstructionRecord;
+                let index = this.domain.specificInstructionGridData.indexOf(currentSpecificInstruction);
+                if (index != -1) {
+                    this.domain.specificInstructionGridData[index] = data.snSpecificInstruction;
+                    this.domain.currentSelectedSpecificInstructionRecord = this.domain.specificInstructionGridData[index];
+                    this.specificInstructionScope.$broadcast('SPECIFIC_INSTRUCTION_RECORD_UPDATED');
+                }
+            }
+        });
+    }
+
+    disableAddToPlan () {
+        return angular.equals(this.domain.currentSelectedSpecificInstructionRecord, {})
+        || this.domain.currentSelectedSpecificInstructionRecord.planNumber != null
+        || this.objectIsEmpty(this.mdManufacturingPlanDomain)
+        || this.objectIsEmpty(this.mdManufacturingPlanDomain.currentSelectedRecord)
+        || this.mdManufacturingPlanDomain.currentSelectedRecord.planApprovalStatus != "NEW";
+    }
 }
 
 export default SpecificInstructionController;

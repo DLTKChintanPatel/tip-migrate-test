@@ -1,16 +1,16 @@
-// LINT_TAG BAD3C83715D6B961F13F141FFC4D96884DD738D1820713C3664040DCC727C005
+// LINT_TAG 29EA9F355A48CA7811D88F9CC594FE5B7A541660784AC4481E9DB8EACD56D599
 'use strict';
 import $log from 'hlog';
 import SpecificInstructionController from '../specificInstruction.controller';
 import GridController from '../../../grid/grid.controller';
-import { gridGetSelectedRowKeys , getGridInstance } from '../../../grid/grid.controller';
-import { openPartNumberFindForm } from '../../../common/partNumberFindForm/partNumberFindForm.controller'
+import { gridGetSelectedRowKeys, getGridInstance } from '../../../grid/grid.controller';
+import { openPartNumberFindForm } from '../../../common/partNumberFindForm/partNumberFindForm.controller';
 import { openOperationFindForm } from '../../../common/operationFindForm/operationFindForm.controller';
 import { openWorkOrderFindForm } from '../../../common/workOrderFindForm/workOrderFindForm.controller';
 
 class SpecificInstructionQueryController extends SpecificInstructionController {
-    constructor(specificInstructionQueryService, dataService, $state, specificInstructionDomain, $stateParams, $q, $scope, $location, $timeout) {
-        super('specificinstructionquery', dataService, specificInstructionDomain, specificInstructionQueryService, $state, $stateParams, $q, $scope, $timeout, $location);
+    constructor(specificInstructionQueryService, dataService, $state, specificInstructionDomain, $stateParams, $q, $scope, $location, $timeout, mdManufacturingPlanDomain, messageDialogBoxService) {
+        super('specificinstructionquery', dataService, specificInstructionDomain, specificInstructionQueryService, $state, $stateParams, $q, $scope, mdManufacturingPlanDomain, messageDialogBoxService);
         super.activate();
         this.specificInstructionQueryService = specificInstructionQueryService;
         this.dataService = dataService;
@@ -24,7 +24,7 @@ class SpecificInstructionQueryController extends SpecificInstructionController {
         this.domain.isCreatingNewSpecificInstruction = false;
         this.vari = this.dataService.returnLanguage();
         let self = this;
-        
+
         $scope.$on( 'tip:logout', () => {
             $log.info( "specificInstructionList tip:logout" );
             self.removeOrAddListeners( false );
@@ -56,7 +56,7 @@ class SpecificInstructionQueryController extends SpecificInstructionController {
 
     initializeVariables() {
         this.specificInstructionQuery = {
-            activeRecords: true
+            "activeRecords": true
         };
     }
 
@@ -70,31 +70,31 @@ class SpecificInstructionQueryController extends SpecificInstructionController {
 
     performQuery(fromOperationScreen) {
         let params = {
-            operationCode: this.specificInstructionQuery.operationCode,
-	        stepOrder: this.specificInstructionQuery.stepOrder,
-	        subStepOrder: this.specificInstructionQuery.subStepOrder,
-	        partNumber: this.specificInstructionQuery.partNumber,
-	        partRevision: this.specificInstructionQuery.partRevision,
-	        workOrder: this.specificInstructionQuery.workOrder,
-	        routeCode: this.specificInstructionQuery.routeCode,
-	        routeNumber: this.specificInstructionQuery.routeNumber,
-	        rStatus: this.specificInstructionQuery.activeRecords == true ? "A" : (this.specificInstructionQuery.activeRecords == false ? "I" : this.specificInstructionQuery.activeRecords),
-            businessUnit: this.userData.businessUnit,
-            planNumber: this.specificInstructionQuery.planNumber
-        }
+            "operationCode": this.specificInstructionQuery.operationCode,
+            "stepOrder":     this.specificInstructionQuery.stepOrder,
+            "subStepOrder":  this.specificInstructionQuery.subStepOrder,
+            "partNumber":    this.specificInstructionQuery.partNumber,
+            "partRevision":  this.specificInstructionQuery.partRevision,
+            "workOrder":     this.specificInstructionQuery.workOrder,
+            "routeCode":     this.specificInstructionQuery.routeCode,
+            "routeNumber":   this.specificInstructionQuery.routeNumber,
+            "rStatus":       this.specificInstructionQuery.activeRecords == true ? "A" : (this.specificInstructionQuery.activeRecords == false ? "I" : this.specificInstructionQuery.activeRecords),
+            "businessUnit":  this.userData.businessUnit,
+            "planNumber":    this.specificInstructionQuery.planNumber
+        };
 
         this.specificInstructionQueryService.getSpecificInstructionQueryResult(params).then(data => {
-            if(data.message) {
-                this.warningMessage = data.message
+            if (data.message) {
+                this.warningMessage = data.message;
                 angular.element("#specificInstructionQueryWarningModal").modal("show");
             } else {
-                if(data.specificInstructionList) {
+                if (data.specificInstructionList) {
                     this.domain.specificInstructionGridData = data.specificInstructionList;
                 } else {
                     this.domain.specificInstructionGridData = [];
                 }
                 this.domain.firstLoad = true;
-                if(this.domain.specificInstructionGridData.length == 1) {
+                if (this.domain.specificInstructionGridData.length == 1) {
                     this.domain.currentSelectedSpecificInstructionRecord = this.domain.specificInstructionGridData[0];
                     if (this.isInMfgPlanSpecificInstruction()) {
                         this.state.go('app.masterdata.mdmanufacturingplan.mdmanufacturingplanspecificinstructions.mfgspecificinstructiondetails');
@@ -108,13 +108,13 @@ class SpecificInstructionQueryController extends SpecificInstructionController {
                     } else {
                         this.state.go('app.codemaintenance.specificinstruction.specificinstructionlist');
                     }
-                } else if(this.domain.specificInstructionGridData.length == 0 && fromOperationScreen) {
+                } else if (this.domain.specificInstructionGridData.length == 0 && fromOperationScreen) {
                     let stateParams = {
-                        invokeCreateNew: true,
-                        initialValues: {
-                            operationCode: this.specificInstructionQuery.operationCode
+                        "invokeCreateNew": true,
+                        "initialValues":   {
+                            "operationCode": this.specificInstructionQuery.operationCode
                         }
-                    }
+                    };
                     if (this.isInMfgPlanSpecificInstruction()) {
                         this.state.go('app.masterdata.mdmanufacturingplan.mdmanufacturingplanspecificinstructions.mfgspecificinstructiondetails');
                     } else {
@@ -122,16 +122,16 @@ class SpecificInstructionQueryController extends SpecificInstructionController {
                     }
                 }
             }
-        })
+        });
     }
-    
+
     openPartNumber() {
         openPartNumberFindForm(this);
     }
 
     partNumberFindFormGridClickOK(partNumberSelectedRows) {
         angular.element("#partNumberQuery").modal("hide");
-        if(partNumberSelectedRows.length > 0) {
+        if (partNumberSelectedRows.length > 0) {
             this.specificInstructionQuery.partNumber = partNumberSelectedRows[0].partNumber;
         }
     }
@@ -148,7 +148,7 @@ class SpecificInstructionQueryController extends SpecificInstructionController {
         angular.element("#OperationFind").modal("hide");
         this.specificInstructionQuery.operationCode = selectRow[0].operationCode;
     }
-    
+
     openWorkOrderFindForm () {
         angular.element("#WorkOrderFind").modal("show");
         openWorkOrderFindForm(this);
@@ -159,4 +159,4 @@ class SpecificInstructionQueryController extends SpecificInstructionController {
         this.specificInstructionQuery.workOrder = selectedRow.workOrder;
     }
 }
-export default SpecificInstructionQueryController
+export default SpecificInstructionQueryController;
