@@ -51,7 +51,8 @@ class PlanningApprovalTypeFormViewService {
                 "dataField":    'dateModified',
                 "caption":      lang.DATE_REVISED,
                 "allowEditing": false,
-                "cssClass":     'readonly'
+                "cssClass":     'readonly',
+                'dataType':     'date'
             },
            
         ];

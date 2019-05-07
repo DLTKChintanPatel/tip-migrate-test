@@ -44,8 +44,8 @@ class PlanningApprovalTypeFormViewController extends PlanningApprovalTypeControl
         }
 
         this.disabledState = {
-            planningApprovalType: true,
-            planningApprovalDesc: true,
+            approvalType: true,
+            approvalDesc: true,
             businessUnit: true,
             revisedBy: true,
             dateRevised: true
@@ -163,9 +163,7 @@ class PlanningApprovalTypeFormViewController extends PlanningApprovalTypeControl
             approvalType: this.record,
             businessUnit: this.userData.businessUnit,
             isNew: this.domain.formMode == this.enums.FROM_MODE_NEW
-        }
-        saveParam.dmCategory.appliesToDmViewer =
-            saveParam.dmCategory.appliesToDmViewer == true ? 'T' : 'F';
+        };
 
         if (this.domain.formMode == this.enums.FROM_MODE_EDIT
             && !this.validateEditedRecord()) {
@@ -178,18 +176,20 @@ class PlanningApprovalTypeFormViewController extends PlanningApprovalTypeControl
 
         this.planningApprovalTypeFormViewService.saveUpdatePlanningApprovalType(saveParam)
             .then(data => {
-                if (data.message) {
+                if (data.message == 'DUPLICATE_RECORD') {
+                    let warningMessage = this.vari[0].DUPLICATE_RECORD_EXIST;
+                    this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                } else if (data.message) {
                     let warningMessage = data.message;
-                    this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK)
-                }
-                else {
+                    this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                } else {
 
                     if (this.domain.formMode == this.enums.FROM_MODE_NEW) {
 
-                        this.domain.recordInserted(data.gPlanningApprovalType);
+                        this.domain.recordInserted(data.gplanningApprovalType);
                     }
                     else {
-                        this.domain.recordUpdated(data.gPlanningApprovalType);
+                        this.domain.recordUpdated(data.gplanningApprovalType);
                     }
                     //Browse State
                     this.domain.formMode == this.enums.FROM_MODE_BROWSE
@@ -492,6 +492,12 @@ class PlanningApprovalTypeFormViewController extends PlanningApprovalTypeControl
 
         var d = $.Deferred();
 
+        if(!this.customEditField.approvalGroup) {
+            let warningMessage = this.vari[0].PLEASE_ENTER_VALID_APPROVAL_GROUP;
+            this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK)
+            return d.promise();
+        }
+        
         let saveParam = {
             businessUnit: this.userData.businessUnit,
             planApprTypeApprGrpList: []
@@ -502,13 +508,11 @@ class PlanningApprovalTypeFormViewController extends PlanningApprovalTypeControl
             apprGrp.planningApprovalType = this.record.planningApprovalType;
             apprGrp.businessUnit = this.userData.businessUnit;
             apprGrp.approvalGroup = this.customEditField.approvalGroup;
+            apprGrp.origBusinessUnit = this.userData.businessUnit;
             saveParam.planApprTypeApprGrpList.push(apprGrp);
-        }
-        else {
+        } else {
             saveParam.planApprTypeApprGrpList = [ this.visibleItems[this.currentRecordIndex] ];
         }
-
-        saveParam.planApprTypeApprGrpList.approvalGroup = this.customEditField.approvalGroup;
 
         if (this.formMode == this.enums.FROM_MODE_EDIT
             && !this.validateApprovalEditedRecord()) {

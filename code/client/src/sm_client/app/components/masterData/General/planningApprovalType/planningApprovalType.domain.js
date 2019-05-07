@@ -95,13 +95,13 @@ class PlanningApprovalTypeDomain{
 
                 Delete: (this.visibleItems.length == 0)
                     || (this.currentRecordIndex == -1)
-                    || (this.currentSelectedRecord.rstatus == 'I')
+                    || (this.currentSelectedRecord.rStatus == 'I')
                     || (this.currentSelectedRecord.businessUnit != this.userData.businessUnit),
 
                 Accept: true,
                 Cancel: true,
                 Reactive: (this.currentRecordIndex == -1)
-                    || (this.currentSelectedRecord.rstatus == 'A')
+                    || (this.currentSelectedRecord.rStatus == 'A')
                     || (this.currentSelectedRecord.businessUnit != this.userData.businessUnit)
             }
         }
@@ -117,13 +117,13 @@ class PlanningApprovalTypeDomain{
 
                 Delete: (this.visibleItems.length == 0)
                     || (this.currentRecordIndex == -1)
-                    || (this.currentSelectedRecord.rstatus == 'I')
+                    || (this.currentSelectedRecord.rStatus == 'I')
                     || (this.currentSelectedRecord.businessUnit != this.userData.businessUnit),
                 Accept: true,
                 Cancel: true,
                 Reactive: (this.visibleItems.length == 0)
                     || (this.currentRecordIndex == -1)
-                    || (this.currentSelectedRecord.rstatus == 'A')
+                    || (this.currentSelectedRecord.rStatus == 'A')
                     || (this.currentSelectedRecord.businessUnit != this.userData.businessUnit)
             }
         }
