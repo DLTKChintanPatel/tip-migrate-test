@@ -7831,3 +7831,6 @@ SPLIT_TO_NCNUMBER = Split to NC Number
 UPDATED_RECORD = Updated Record
 AM_TYPE_LIST = AM Type List
 FIND_MACHINE_CODE = FInd Machine Code
+COUNTRY_OF_ORIGIN = Country of Origin
+COUNTRY_OF_MELT = Country of Melt
+SKIP_COUNTRY_OF_MELT_FIELD = Skip Country of Melt Field

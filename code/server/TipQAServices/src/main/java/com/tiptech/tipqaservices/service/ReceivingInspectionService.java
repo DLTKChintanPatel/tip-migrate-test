@@ -1,4 +1,4 @@
-// LINT_TAG CB43446CB526EFB595A43828CB44DC3991E9FBA5D1B1C84518E9EF5EFFE95381
+// LINT_TAG 1DB6F96AACDA9E213F796989A331E6DAA2C936B023CD94319C04B02C7960810
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -2216,9 +2216,9 @@ public class ReceivingInspectionService {
                 if(first == null) {
                     break;
                 }
-                
+
                 String message = "";
-                
+
                 if(!"X".equals(first.getCritType())) {
                     processed.add(first.getCritCode() + ":" + first.getCritSn());
                     message = validateCriteriaList(critData, buList, riSetup, riRecord, req.getUserAcceptedWarnings());
