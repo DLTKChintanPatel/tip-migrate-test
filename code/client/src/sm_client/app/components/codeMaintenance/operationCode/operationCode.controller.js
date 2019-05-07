@@ -46,6 +46,13 @@ class OperationCodeController extends ComponentController {
             }
         });
         this.operationCodeService = operationcodeservice;
+        this.isFromMfgPlan = this.$state.current.name
+            .includes('app.masterdata.mdmanufacturingplan.mdmanufacturingplanoperationcode');
+
+        this.approvalStateUrl = "app.masterdata.mdmanufacturingplan.mdmanufacturingplanoperationcode.mdmanufacturingplanoperationcodeapprovals";
+        if (!this.isFromMfgPlan) {
+            this.approvalStateUrl = "app.operationcode.operationcodeapprovals";
+        }
         this.initializeStateVariables();
     }
 

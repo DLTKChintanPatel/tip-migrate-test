@@ -23,6 +23,14 @@ class SpecificInstructionController extends ComponentController {
             this.$state.go('error', { "data": this.warningMessage });
         }
 
+        this.isFromMfgPlan = this.$state.current.name
+            .includes('app.masterdata.mdmanufacturingplan.mdmanufacturingplanspecificinstructions');
+
+        this.approvalStateUrl = "app.masterdata.mdmanufacturingplan.mdmanufacturingplanspecificinstructions.mfgspecificinstructionapprovals";
+        if (!this.isFromMfgPlan) {
+            this.approvalStateUrl = "app.codemaintenance.specificinstructionapprovals";
+        }
+
         this.hideAddToPlan = !this.isInMfgPlanSpecificInstruction();
 
         this.initStateForManufacturingPlan();
