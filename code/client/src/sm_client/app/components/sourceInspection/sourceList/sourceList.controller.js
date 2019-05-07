@@ -1,9 +1,9 @@
-// LINT_TAG E621BA883D3E891AAB871179940D0CDA3110517E2BA3FBD5EEB38DB4CB8A793F
+// LINT_TAG D12E64546C1B88C2960738355A871D80D7F6F2EBCE3AC11D2505EC5E7B820C57
 'use strict';
 import $log from 'hlog';
 import SourceInspectionController from '../sourceInspection.controller';
 import GridController from '../../grid/grid.controller';
-import { gridGetSelectedRowKeys, getGridInstance, getToolBarConfig, initGridStateStoring, getQueryConfig, activatePivotGrid, updatePivotGridConfig} from '../../grid/grid.controller';
+import { gridGetSelectedRowKeys, getGridInstance, getToolBarConfig, initGridStateStoring, getQueryConfig, activatePivotGrid, updatePivotGridConfig } from '../../grid/grid.controller';
 import { openSupplierFindForm } from '../../common/supplierFindForm/supplierFindForm.controller';
 import { openPoNumberFindForm } from '../../common/poNumberFindForm/poNumberFindForm.controller';
 
@@ -23,8 +23,8 @@ class SourceListController extends SourceInspectionController {
         this.sourceListGenericName = this.enums.SOURCE_INSPECTION_LIST_GENERIC_NAME;
         this.parentScope = $scope.$parent.$parent.vm;
         this.mapSource = new DevExpress.data.DataSource({
-            store: this.siListGridData,
-            paginate: false
+            "store":    this.siListGridData,
+            "paginate": false
         });
         if (this.vari) {
             //    $log.info("this.vari", this.vari );
@@ -49,18 +49,13 @@ class SourceListController extends SourceInspectionController {
         }
 
         this.queryArg = {
-            queryType: 'SI',
-            accessName: '',
-            useDefault: true,
-            loadFunction: this.loadSIListGrid,
-            autoLoad: true,
-            ctx: this
+            "queryType":    'SI',
+            "accessName":   '',
+            "useDefault":   true,
+            "loadFunction": this.loadSIListGrid,
+            "autoLoad":     true,
+            "ctx":          this
         };
-
-        if (this.internalUser && this.userData.suppliers.length == 0) {
-            this.queryArg.autoLoad = false;
-        }
-
 
         var self = this;
         //this.loadSIListGrid();
@@ -80,23 +75,23 @@ class SourceListController extends SourceInspectionController {
         gridConfig.columns = this.sourceListService.getListGridColumns(this.vari[0]);
         this.baseColumnCount = gridConfig.columns.length;
         gridConfig.editing = {
-            mode: 'row'
-        }
+            "mode": 'row'
+        };
         gridConfig.paging = {
-            pageSize: 10,
-            pageIndex: 0
-        }
+            "pageSize":  10,
+            "pageIndex": 0
+        };
         gridConfig.bindingOptions = {
-            dataSource: 'vm.results',
+            "dataSource":            'vm.results',
             'editing.allowUpdating': false,
             'editing.allowDeleting': 'vm.gridcanedit',
-            'editing.allowAdding': 'vm.gridcanedit',
-        }
+            'editing.allowAdding':   'vm.gridcanedit',
+        };
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.onSelectionChanged = (e) => {
             $log.info('onSelectionChanged', e);
-        }
+        };
         gridConfig.onRowClick = (e) => {
             $log.info('onRowClick', e);
 
@@ -114,17 +109,17 @@ class SourceListController extends SourceInspectionController {
                     this.navigateBasedOnStatus(e.data, this.fromState);
                 }
             });
-        }
+        };
         gridConfig.onRowRemoving = (e) => {
             $log.info('onRowRemoving', e);
-        }
+        };
         gridConfig.onInitNewRow = (e) => {
             $log.info('onInitNewRow', e);
-        }
+        };
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {
             $log.info( 'onContentReady', e );
-            superOnContentReady(e); 
+            superOnContentReady(e);
             var dataGrid = getGridInstance(self.sourceListGridContainer);
             let filter = dataGrid.getCombinedFilter();
             $log.info('filter', filter);
@@ -153,7 +148,6 @@ class SourceListController extends SourceInspectionController {
                 e.component.selectRowsByIndexes(idx);
                 self.domain.enablePurchaseDetail = lastSelectedRow.inspStatus === "W" ? false : true;  //W-waiting
                 super.setHeaderInfo(lastSelectedRow, self.parentScope);
-
             }
 
             self.mapSource.filter(filter ? filter : null);
@@ -174,18 +168,18 @@ class SourceListController extends SourceInspectionController {
                         }
                     });
             }
-        }
+        };
 
         gridConfig.stateStoring = initGridStateStoring(this, this.sourceListGridContainer, this.sourceListGenericName);
         gridConfig.onToolbarPreparing = (e) => {
             getToolBarConfig(e, this, this.sourceListGridContainer, this.sourceListGenericName, this.gridConfigList, this.vari[0], this.queryButton);
             let mr = {
-                location: "after",
-                widget: "dxButton",
-                options: {
-                    hint: self.vari[0].REFRESH,
-                    icon: "refresh",
-                    onClick: function () {
+                "location": "after",
+                "widget":   "dxButton",
+                "options":  {
+                    "hint":    self.vari[0].REFRESH,
+                    "icon":    "refresh",
+                    "onClick": function () {
                         self.refreshData();
                     }
                 }
@@ -193,7 +187,7 @@ class SourceListController extends SourceInspectionController {
             e.toolbarOptions.items.push(mr);
             //Add pivot grid button
             activatePivotGrid(e, self.vari[0], self.pivotGridConfig, self.ncListGridData);
-        }
+        };
         // if(this.internalUser){
         //     gridConfig['onToolbarPreparing'] = (e) => getQueryConfig(e, this, this.vari[0]);
         // }
@@ -202,16 +196,16 @@ class SourceListController extends SourceInspectionController {
 
     clearGridColumnsToBase(dataGrid) {
         if ( this.sourceListGridConfig && this.sourceListGridConfig.columns ) {
-            for ( let i = (this.sourceListGridConfig.columns.length -1) ; i >= this.baseColumnCount ; i-- ) {
+            for ( let i = (this.sourceListGridConfig.columns.length - 1) ; i >= this.baseColumnCount ; i-- ) {
                 dataGrid.deleteColumn(i);
             }
         }
     }
-    
+
     buildAdditionalGridColumns(self) {
         let dataGrid = getGridInstance( self.sourceListGridContainer );
         self.clearGridColumnsToBase(dataGrid);
-    
+
         let addon = [];
         if ( self.siListGridData && self.siListGridData[0] && self.siListGridData[0].additionalFields ) {
             addon = self.siListGridData[0].additionalFields;
@@ -235,9 +229,9 @@ class SourceListController extends SourceInspectionController {
                 $log.info('Received: ', data);
                 if (data.data.message) {
                     this.warningMessage = this.getVariMessage(data.data.message);
-                    angular.element("#warnMess").modal('show'); 
+                    angular.element("#warnMess").modal('show');
                     //this.$state.go('error', { data: data.data.message });
-                }else{
+                } else {
                     this.siListGridData = data.data.siRecords;
                     this.buildAdditionalGridColumns(this);
                     this.pivotGridConfig = updatePivotGridConfig(this.siListGridData);
@@ -251,13 +245,12 @@ class SourceListController extends SourceInspectionController {
                     }
                     this.siUserAuth = this.domain.getSIAuth();
                     this.mapSource = new DevExpress.data.DataSource({
-                        store: this.siListGridData,
-                        paginate: false
+                        "store":    this.siListGridData,
+                        "paginate": false
                     });
                     this.firstLoad = true;
                     $log.info('RESULTS: ', this.siListGridData, this.riPwadmin);
-
-                    }
+                }
             });
     }
 
@@ -297,7 +290,7 @@ class SourceListController extends SourceInspectionController {
     }
 
     navigateToIdentificationTab(rowData) {
-        var params = { auditDTO: rowData, fromState: this.fromState };
+        var params = { "auditDTO": rowData, "fromState": this.fromState };
         $log.info('navigateToAuditIdentification', params);
         super.setHeaderInfo(rowData, this.parentScope);
         this.navigateToIdentification(params);
@@ -312,7 +305,6 @@ class SourceListController extends SourceInspectionController {
     insertPoNumber() {
         angular.element('#poNumberQuery').modal('show');
         openPoNumberFindForm(this);
-
     }
 
     poNumberFindFormGridClickOK(selectedRow) {
