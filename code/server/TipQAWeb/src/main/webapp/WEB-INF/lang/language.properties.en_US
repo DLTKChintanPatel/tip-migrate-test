@@ -7784,3 +7784,4 @@ DISPOSITION_PREVENT_CLOSURE_ON_WD = Warning! One or more of the disposition code
 INBOUND_AGENTS=Inbound
 OUTBOUND_AGENTS=Outbound
 SCHEDULE_INTERVAL=Interval
+FIND_MACHINE_CODE = FInd Machine Code
