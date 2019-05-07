@@ -1,4 +1,4 @@
-// LINT_TAG 17165A3B47CE3F559A542960579346BE0DED1880A1D451608107CFEED415E25A
+// LINT_TAG 2149C20E40905B039E6682D796500854C3863CA2A52BA493FBE75DAB43066F3F
 'use strict';
 import $log from 'hlog';
 import DataSegmentController from './../dataSegment.controller';
@@ -17,10 +17,10 @@ class DataSegmentQueryController extends DataSegmentController {
         super.activate();
         this.domain = datasegmentdomain;
         this.domain.clear();
-        this.warningMessage = ""
+        this.warningMessage = "";
         this.initializeVariables();
         this.setUserAccess();
-        let self1= this;
+        let self1 = this;
         $scope.$on('LANGUAGE_READY', function (event, arg) {
             self1.vari = self.dataService.returnLanguage();
             self1.segmentTypeList = this.dataSegmentService.getSegmentTypeList(self1.vari[0]);
@@ -38,7 +38,7 @@ class DataSegmentQueryController extends DataSegmentController {
         this.domain.deleteDisable = this.screenIsViewOnly ? true : false;
         this.domain.saveDataDisable = true;
     }
-    initializeVariables(){
+    initializeVariables() {
         this.segmentTypeList = this.dataSegmentService.getSegmentTypeList(this.vari[0]);
         this.segmentName = "";
         this.segmentType = "";
@@ -52,50 +52,49 @@ class DataSegmentQueryController extends DataSegmentController {
         this.appliesToCH = undefined;
         this.appliesToRI = undefined;
         this.appliesToIP = undefined;
+        this.dataCaptureLevel = "";
         this.domain.deleteDisable = true;
         this.domain.createNewDisable = true;
         this.domain.saveDataDisable = true;
     }
 
-    performQuery(){
-        let params ={
-            label: this.segmentName,
-            elementType: this.segmentType ? this.segmentType.id : "",
-            businessUnit: this.userData.businessUnit,
-            appliesToOperation: this.appliesToOperation == true ? "T" : (this.appliesToOperation == false ? 'F' : this.appliesToOperation),
-            appliesToAM: this.appliesToAM == true ? "T" : (this.appliesToAM == false ? 'F' : this.appliesToAM),
-            appliesToDM: this.appliesToDM == true ? "T" : (this.appliesToDM == false ? 'F' : this.appliesToDM),
-            appliesToGT: this.appliesToGT == true ? "T" : (this.appliesToGT == false ? 'F' : this.appliesToGT),
-            appliesToSN: this.appliesToSN == true ? "T" : (this.appliesToSN == false ? 'F' : this.appliesToSN),
-            appliesToCA: this.appliesToCA == true ? "T" : (this.appliesToCA == false ? 'F' : this.appliesToCA),
-            appliesToNC: this.appliesToNC == true ? "T" : (this.appliesToNC == false ? 'F' : this.appliesToNC),
-            appliesToRI: this.appliesToRI == true ? "T" : (this.appliesToRI == false ? 'F' : this.appliesToRI),
-            appliesToIP: this.appliesToIP == true ? "T" : (this.appliesToIP == false ? 'F' : this.appliesToIP),
-            appliesToCH: this.appliesToCH == true ? "T" : (this.appliesToCH == false ? 'F' : this.appliesToCH),
+    performQuery() {
+        let params = {
+            "label":              this.segmentName,
+            "elementType":        this.segmentType ? this.segmentType.id : "",
+            "businessUnit":       this.userData.businessUnit,
+            "appliesToOperation": this.appliesToOperation == true ? "T" : (this.appliesToOperation == false ? 'F' : this.appliesToOperation),
+            "appliesToAM":        this.appliesToAM == true ? "T" : (this.appliesToAM == false ? 'F' : this.appliesToAM),
+            "appliesToDM":        this.appliesToDM == true ? "T" : (this.appliesToDM == false ? 'F' : this.appliesToDM),
+            "appliesToGT":        this.appliesToGT == true ? "T" : (this.appliesToGT == false ? 'F' : this.appliesToGT),
+            "appliesToSN":        this.appliesToSN == true ? "T" : (this.appliesToSN == false ? 'F' : this.appliesToSN),
+            "appliesToCA":        this.appliesToCA == true ? "T" : (this.appliesToCA == false ? 'F' : this.appliesToCA),
+            "appliesToNC":        this.appliesToNC == true ? "T" : (this.appliesToNC == false ? 'F' : this.appliesToNC),
+            "appliesToRI":        this.appliesToRI == true ? "T" : (this.appliesToRI == false ? 'F' : this.appliesToRI),
+            "appliesToIP":        this.appliesToIP == true ? "T" : (this.appliesToIP == false ? 'F' : this.appliesToIP),
+            "appliesToCH":        this.appliesToCH == true ? "T" : (this.appliesToCH == false ? 'F' : this.appliesToCH),
+            "dataCaptureLevel":   this.dataCaptureLevel
         };
         this.dataSegmentQueryService.findCustomElement(params).then(data =>{
-            if(data.message){
-                this.warningMessage = data.message
+            if (data.message) {
+                this.warningMessage = data.message;
                 angular.element("#warningModal").modal("show");
-            }
-            else{
-                if(data.customElements){
-                    this.domain.dataSegmentGridData = data.customElements
-                }
-                else{
-                    this.domain.dataSegmentGridData = []
+            } else {
+                if (data.customElements) {
+                    this.domain.dataSegmentGridData = data.customElements;
+                } else {
+                    this.domain.dataSegmentGridData = [];
                 }
                 this.domain.firstLoad = true;
                 this.domain.currentSelectedDataSegment = {};
                 this.$state.go("app.datasegment.datasegmentlist");
             }
-        })
+        });
     }
 
-    clear(){
+    clear() {
         this.initializeVariables();
     }
-  
 }
 
 export default DataSegmentQueryController;
