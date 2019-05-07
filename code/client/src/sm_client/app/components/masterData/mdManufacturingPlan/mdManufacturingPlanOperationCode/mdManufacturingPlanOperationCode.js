@@ -1,4 +1,4 @@
-// LINT_TAG CC2A830DD4939109C63EEC19E761C91051CA0B2EECE972ED9C3F471EF62E3A3F
+// LINT_TAG BDC34E1AE61DA54DC9E1283E8378BBC84D3F30644C3C68DA1B25E1C08096D025
 'use strict';
 
 import angular from 'angular';
@@ -19,7 +19,7 @@ import mdManufacturingPlanOperationCodeSkillLevelRelation from './mdManufacturin
 import operationCodeComponent from './../../../codeMaintenance/operationCode/operationCode.component';
 import operationCodeDomain from './../../../codeMaintenance/operationCode/operationCode.domain';
 import operationCodeService from './../../../codeMaintenance/operationCode/operationCode.svc';
-import mdManufacturingPlanOperationCodeApprovals from './mdManufacturingPlanOperationCodeApprovals/mdManufacturingPlanOperationCodeApprovals';
+// import mdManufacturingPlanOperationCodeApprovals from './mdManufacturingPlanOperationCodeApprovals/mdManufacturingPlanOperationCodeApprovals';
 
 let mdManufacturingPlanOperationCode = angular.module('mdManufacturingPlanOperationCode', [
     'ui.router',
@@ -30,7 +30,7 @@ let mdManufacturingPlanOperationCode = angular.module('mdManufacturingPlanOperat
     mdManufacturingPlanOperationCodeDetails.name,
     mdManufacturingPlanOperationCodeQuery.name,
     mdManufacturingPlanOperationCodeSkillLevelRelation.name,
-    mdManufacturingPlanOperationCodeApprovals.name
+    // mdManufacturingPlanOperationCodeApprovals.name
 ])
     .config(($stateProvider, $urlRouterProvider)=> {
         $urlRouterProvider.otherwise('/');

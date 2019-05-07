@@ -1,4 +1,4 @@
-// LINT_TAG EC8E6F725665ECC69F39ADC12F6CAC55DA1ECB119DCEEAF8784DC0458DAE89A6
+// LINT_TAG F86B88937BA796DB0A47026270366FF4DE7DFECCB72924EFB0DAE4DF1B2E5B40
 'use strict';
 import angular from 'angular';
 import 'angular-ui-router';
@@ -12,9 +12,11 @@ import gaApprovalsComponent from './genericApproval.component';
 import ReassigneeFindForm from '../../common/reassigneeFindForm/reassigneeFindForm';
 import infoDrilldownForm from '../../common/infoDrilldownForm/infoDrilldownForm';
 import gaApprovalsService from './genericApproval.svc';
+import messageDialogBox from "../../messageDialogBox/messageDialogBox";
 
 let gaApprovals = angular.module('gaApprovals', [
-    'ui.router', 'dx', 'ngSanitize', 'app.common', 'grid', 'reassigneefindform', 'infodrilldownform'
+    'ui.router', 'dx', 'ngSanitize', 'app.common', 'grid', 'reassigneefindform', 'infodrilldownform',
+    messageDialogBox.name
 ])
     // .config(($stateProvider, $urlRouterProvider)=>{
     //     $urlRouterProvider.otherwise('/');

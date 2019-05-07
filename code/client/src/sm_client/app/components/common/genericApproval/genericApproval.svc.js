@@ -1,4 +1,4 @@
-// LINT_TAG C5D7A0BF758250D2CC17FA1315659F89DCE18A312B40E529124356A118E0FFCB
+// LINT_TAG B6F9F825130B9394CB7BF92480F0CE6F28D2602948C70085CDCD4198751635B9
 'use strict';
 import $log from 'hlog';
 
@@ -34,29 +34,34 @@ class gaApprovalsService {
     getApprovalsGridColumns(lang, $scope, $compile) {
         let columns = [
             {
-                "alignment": 'center',
-                "dataField": 'revision',
-                "caption":   lang.REVISION
+                "alignment":    'center',
+                "dataField":    'revision',
+                "caption":      lang.REVISION,
+                "allowSorting": false
             },
             {
-                "alignment": 'center',
-                "dataField": 'approvedBy',
-                "caption":   lang.RESPONSIBLE_APPRO
+                "alignment":    'center',
+                "dataField":    'approvedBy',
+                "caption":      lang.RESPONSIBLE_APPRO,
+                "allowSorting": false
             },
             {
-                "alignment": 'center',
-                "dataField": 'transactionCompleted',
-                "caption":   lang.TRANSACT_COMPLETE
+                "alignment":    'center',
+                "dataField":    'transactionCompleted',
+                "caption":      lang.TRANSACT_COMPLETE,
+                "allowSorting": false
             },
             {
-                "alignment": 'center',
-                "dataField": 'transactedBy',
-                "caption":   lang.TRANSACTED_BY
+                "alignment":    'center',
+                "dataField":    'transactedBy',
+                "caption":      lang.TRANSACTED_BY,
+                "allowSorting": false
             },
             {
-                "alignment": 'center',
-                "dataField": 'planApprovalStatus',
-                "caption":   lang.APPROVAL_STATUS
+                "alignment":    'center',
+                "dataField":    'planApprovalStatus',
+                "caption":      lang.APPROVAL_STATUS,
+                "allowSorting": false
             }
 
         ];
