@@ -11,13 +11,13 @@
         </div>
         <div class="row">
             <div class="col-md-3">
-                <button class="btn btn-md btn-primary ng-binding" ng-attr-title="{{vm.vari[0].READY_FOR_APPROVAL}}">{{vm.vari[0].READY_FOR_APPROVAL}}</button>
+                <button class="btn btn-md btn-primary ng-binding" ng-disabled="vm.disableReadyForApproval" ng-attr-title="{{vm.vari[0].READY_FOR_APPROVAL}}">{{vm.vari[0].READY_FOR_APPROVAL}}</button>
             </div>
             <div class="col-md-3">
-                <input type="date" class="form-control" ng-model="vm.dataModel" ng-disable="vm.parentVm.domain.isScreenReadOnly" readonly>
+                <input type="date" class="form-control" ng-model="vm.dataModel" ng-disabled="vm.parentVm.domain.isScreenReadOnly" readonly>
             </div>
             <div class="col-md-3">
-                <input type="text" class="form-control" ng-model="vm.dataModel" ng-disable="vm.parentVm.domain.isScreenReadOnly" readonly>
+                <input type="text" class="form-control" ng-model="vm.dataModel" ng-disabled="vm.parentVm.domain.isScreenReadOnly" readonly>
             </div>
         </div>
 

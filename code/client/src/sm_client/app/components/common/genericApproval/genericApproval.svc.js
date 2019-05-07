@@ -1,4 +1,4 @@
-// LINT_TAG C3B6FB083A68A388DF8B06D46A3AD231C47EAA067BAB38A9BAA91A991DC3749
+// LINT_TAG C5D7A0BF758250D2CC17FA1315659F89DCE18A312B40E529124356A118E0FFCB
 'use strict';
 import $log from 'hlog';
 
@@ -8,7 +8,7 @@ class gaApprovalsService {
     }
 
     getGAApprovalsData(param) {
-        return this.dataService.getCAApprovals(param).then(result => result.data);
+        return this.dataService.getGAApprovals(param).then(result => result.data);
     }
 
     markNotApplicable(param) {
@@ -40,22 +40,22 @@ class gaApprovalsService {
             },
             {
                 "alignment": 'center',
-                "dataField": 'presp',
+                "dataField": 'approvedBy',
                 "caption":   lang.RESPONSIBLE_APPRO
             },
             {
                 "alignment": 'center',
-                "dataField": 'transactComplete',
+                "dataField": 'transactionCompleted',
                 "caption":   lang.TRANSACT_COMPLETE
             },
             {
                 "alignment": 'center',
-                "dataField": 'approvedBy',
+                "dataField": 'transactedBy',
                 "caption":   lang.TRANSACTED_BY
             },
             {
                 "alignment": 'center',
-                "dataField": 'approvalStatus',
+                "dataField": 'planApprovalStatus',
                 "caption":   lang.APPROVAL_STATUS
             }
 

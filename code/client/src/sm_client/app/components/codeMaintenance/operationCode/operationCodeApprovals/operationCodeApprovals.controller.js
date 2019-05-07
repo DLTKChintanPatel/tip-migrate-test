@@ -1,4 +1,4 @@
-// LINT_TAG 4F8782039D0961975278BB60B7A4CB78EFD2147104A6F2CA59FBB0380AF6A4C9
+// LINT_TAG 2C362A1D582DCE14316398022158A6BC8ACEAB5997B1DEB533EB01DEB6C323D
 'use strict';
 import $log from 'hlog';
 import OperationCodeController from '../operationCode.controller';
@@ -9,7 +9,6 @@ class OperationCodeApprovalsController extends OperationCodeController {
     constructor(operationCodeApprovalsService, dataService, $state, operationcodedomain, $stateParams, $q, $scope, $location, $timeout) {
         super('operationCodeApprovals', dataService, operationcodedomain, operationCodeApprovalsService, $state, $stateParams, $q, $scope, $timeout, $location);
         super.activate();
-        this.moduleType = "OC";
         this.parentScope = $scope.$parent.$parent.vm;
         this.operationCodeApprovalsService = operationCodeApprovalsService;
         this.domain = operationcodedomain;
@@ -21,131 +20,178 @@ class OperationCodeApprovalsController extends OperationCodeController {
         this.warningMessage = "";
         this.domain.createNewDisable = true;
         this.vari = this.dataService.returnLanguage();
-        // this.loadData();
         let self1 = this;
         $scope.$on('LANGUAGE_READY', function (event, arg) {
             self1.vari = self.dataService.returnLanguage();
         });
-        $scope.$on('OPERATION_RECORD_CHANGED', function(event, arg) {
-            // self1.changeSelectedRow();
-        });
 
-        // this.mapSource = new DevExpress.data.DataSource({
-        //     store: this.domain.operationCodeGridData,
-        //     paginate: false
-        // });
+        this.moduleInfo = {
+            "planItem":     'OPERATION CODE',
+            "planNumber":   this.domain.currentSelectedOperationRecord.planNumber,
+            "planRevision": this.domain.currentSelectedOperationRecord.revision,
+            "businessUnit": this.domain.currentSelectedOperationRecord.businessUnit,
+            "url":          'app.operationcode.operationcodeapprovals',
+            "parentUrl":    'app.operationcode',
+            "listUrl":      'app.operationcode.operationcodelist'
+        };
+
+        //DATA FOR GENERIC APPROVAL TAB
+        this.caData = {};
+        this.caPwadmin = {};
+        this.isStateFromCaUIConfig = false;
+        this.selectedListRow = null;
+        this.currentCaRecordIndex = 0;
+        this.currentGridResults = [];
+        this.caList = [];
+        this.isCAFromAM = false;
+        this.processEnabled = false;
+        this.reassignEnabled = false;
+        this.readyToUpdateHeader = false;
+        this.caReturnState = null;
+        this.showDetailed = false;
+        this.userHasEditAccess = true;
     }
 
-    // loadData(){
-    //     if(this.domain.operationCodeGridData){
-    //         this.operationCodeListGridData = this.domain.operationCodeGridData
-    //     }
-    //     else{
-    //         this.operationCodeListGridData = []
-    //     }
-    //     this.operationCodeListGridConfig = this.listGetGridConfig(this)
+    clearData() {
+        //DATA FOR GENERIC APPROVAL TAB
+        this.caData = {};
+        this.caPwadmin = {};
+        this.isStateFromCaUIConfig = false;
+        this.selectedListRow = null;
+        this.currentCaRecordIndex = 0;
+        this.currentGridResults = [];
+        this.caList = [];
+        this.isCAFromAM = false;
+        this.processEnabled = false;
+        this.reassignEnabled = false;
+        this.readyToUpdateHeader = false;
+        this.caReturnState = null;
+        this.showDetailed = false;
+        this.userHasEditAccess = true;
+    }
 
-    // }
+    // FUNCTIONS FOR GENERIC APPROVAL TAB
+    setCaData ( result ) {
+        this.caData = result;
+    }
 
-    // listGetGridConfig(self) {
-    //     let gridConfig = new GridController().getGridDefaultConfig();   //Load default config from Grid Component
-    //     gridConfig['columns'] = this.operationCodeListService.getListGridColumns(this.vari[0]);
-    //     gridConfig['columnAutoWidth'] = true;
-    //     gridConfig['wordWrapEnabled'] = true;
-    //     gridConfig['export'] = {
-    //         enabled: true
-    //     }
-    //     gridConfig['scrolling'] = {
-    //         mode: 'virtual'
-    //     }
-    //     gridConfig['height'] = 500
-    //     gridConfig['bindingOptions'] = {
-    //         dataSource: 'vm.results',
-    //     }
-    //     let superOnContentReady = gridConfig['onContentReady'];
-    //     gridConfig['onContentReady'] = (e) => {
-    //         $log.info('onContentReady');
-    //         superOnContentReady(e);
-    //         let dataGrid = getGridInstance(self.operationCodeListGridContainer);
+    getCaData () {
+        return this.caData;
+    }
 
-    //         if(this.domain.operationCodeGridData.length > 0){
-    //             let filter =  dataGrid.getCombinedFilter();
-    //             $log.info('filter', filter);
-    //             let sortOptions =  dataGrid.getDataSource() ? dataGrid.getDataSource().sort() : null;
+    setCaRecord ( caRecord ) {
+        this.caData.caResults = caRecord;
+    }
 
-    //             let lastSelectedRow = self.domain.currentSelectedOperationRecord;
-    //             let keys = dataGrid.getSelectedRowKeys();
-    //             if ( keys.length == 0 && (lastSelectedRow == null ||  angular.equals(lastSelectedRow,{})) ) {
-    //                 e.component.selectRowsByIndexes(0);
-    //                 self.operationCodeRowData = e.component.getSelectedRowsData(0)[0];
-    //                 if(self.operationCodeRowData){
-    //                     this.domain.currentSelectedOperationRecord = self.operationCodeRowData
-    //                 }
-    //             } else if ( lastSelectedRow ){
-    //                 this.changeSelectedRow();
-    //             }
+    getCaRecord () {
+        return this.caData.caResults;
+    }
 
-    //             self.mapSource.filter(filter ? filter: null);
-    //             self.mapSource.sort(sortOptions ? sortOptions:null);
+    // Object that holds the current selected grid row data
+    getSelectedListRow () {
+        return this.selectedListRow;
+    }
 
-    //             self.domain.currentOperationCodeGridResults = self.mapSource.store()._array;
+    setSelectedListRow ( selectedListRow ) {
+        this.selectedListRow = selectedListRow;
+    }
 
-    //             let self_ = this;
-    //             if (filter || sortOptions){
-    //                 self_.mapSource.load()
-    //                 .done(function (items) {
-    //                     $log.info('My filtered datasource', items);
-    //                     self_.domain.currentOperationCodeGridResults = items;
-    //                     if(!self_.domain.firstLoad){
-    //                         self_.domain.currentRecordIndex = 0;
-    //                         self_.setRecord(( self.domain.currentOperationCodeGridResults[self_.domain.currentRecordIndex]), self.parentScope);
-    //                         self_.changeSelectedRow();
-    //                     }
-    //                     else{
-    //                         self_.domain.firstLoad = false;
-    //                     }
-    //                 });
-    //             }
-    //         }
-    //     }
-    //     gridConfig['onSelectionChanged'] = (e) => {
-    //         $log.info('onSelectionChanged', e);
-    //         if(this.domain.currentSelectedOperationRecord.planNumber != null){
-    //             this.domain.createNewDisable = true;
-    //             this.domain.deleteDisable = true;
-    //         } else {
-    //             this.domain.createNewDisable = false;
-    //             this.domain.deleteDisable = false;
-    //         }
+    // Object that holds the current list grid data
+    setCurrentGridResults ( results ) {
+        this.currentGridResults = results;
+    }
 
-    //     }
-    //     gridConfig['onRowClick'] = (e) => {
-    //         $log.info('onRowClick', e);
-    //         if (gridDoubleClick(e)) {
-    //             if(this.$state.current.name.includes("app.masterdata.mdmanufacturingplan.mdmanufacturingplanoperationcode"))
-    //             {
-    //                 this.$state.go("app.masterdata.mdmanufacturingplan.mdmanufacturingplanoperationcode.mdmanufacturingplanoperationcodedetails");
-    //             }
-    //             else
-    //             {
-    //                 this.$state.go( "app.operationcode.operationcodedetails" );
-    //             }
-    //         } else {
-    //             this.domain.currentSelectedOperationRecord = e.data
-    //             this.domain.currentRecordIndex = this.domain.currentOperationCodeGridResults.indexOf(e.data);
-    //         }
-    //     }
-    //     gridConfig['stateStoring'] = initGridStateStoring(self, self.operationCodeListGridContainer, self.operationCodeListGenericName);
-    //     gridConfig['onToolbarPreparing'] = (e) => {
-    //         getToolBarConfig(e, self, self.operationCodeListGridContainer, self.operationCodeListGenericName, self.gridConfigList, self.vari[0], self.qyeryButton);
-    //     }
-    //     return gridConfig;
-    // }
+    getCurrentGridResults () {
+        return this.currentGridResults;
+    }
 
-    // changeSelectedRow(){
-    //     let dataGrid = getGridInstance(this.operationCodeListGridContainer);
-    //     dataGrid.selectRows(this.domain.currentSelectedOperationRecord, false);
-    // }
+    // users PwAdmin security priv information
+    setCaPwadmin ( caPwadmin ) {
+        this.caPwadmin = caPwadmin;
+    }
+
+    getCaPwadmin () {
+        return this.caPwadmin;
+    }
+
+    // accessors to CaType object
+    setCaType ( caType ) {
+        this.caData.caTypes = caType;
+    }
+
+    getCaType () {
+        return this.caData.caTypes;
+    }
+
+    setIsCaCreating ( value ) {
+        this.caData.isCaCreating = value;
+    }
+
+    getIsCaCreating () {
+        return ( this.caData.isCaCreating ? this.caData.isCaCreating : false );
+    }
+
+    setIsCaUpdating ( value ) {
+        this.caData.isCaUpdating = value;
+    }
+
+    getIsCaUpdating () {
+        return ( this.caData.isCaUpdating ? this.caData.isCaUpdating : false );
+    }
+
+    setIsStateFromCaUIConfig ( value ) {
+        this.isStateFromNcUIConfig = value;
+    }
+
+    getIsStateFromCaUIConfig () {
+        return this.isStateFromNcUIConfig;
+    }
+
+    getMemoText ( keyString ) {
+        if ( this.memoMap.has( keyString ) ) {
+            return this.memoMap.get( keyString );
+        } else {
+            return null;
+        }
+    }
+
+    setMemoText ( keyString, keyValue ) {
+        this.memoMap.set( keyString, keyValue );
+    }
+
+    clearMemoText () {
+        this.memoMap.clear();
+    }
+
+    setSelectedViewOnlyStatus ( isViewOnly ) {
+        this.caData.isCaViewOnly = isViewOnly;
+    }
+
+    getProcessEnabled () {
+        return this.processEnabled;
+    }
+
+    setProcessEnabled ( processEnabled ) {
+        this.processEnabled = processEnabled;
+    }
+
+    getReassignEnabled () {
+        return this.reassignEnabled;
+    }
+
+    setReassignEnabled ( reassignEnabled ) {
+        this.reassignEnabled = reassignEnabled;
+    }
+
+    getCaReturnState() {
+        return this.caReturnState;
+    }
+
+    setCaReturnState(caReturnState) {
+        console.log(`SETTING RETURN STATE: ${caReturnState}`);
+        this.caReturnState = caReturnState;
+    }
+    //
 }
 
 export default OperationCodeApprovalsController;
