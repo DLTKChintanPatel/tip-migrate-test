@@ -1,4 +1,4 @@
-// LINT_TAG 6121043AA0FAD4AC7DE71D6C4EF65EAE442CB6AA2241B398672398CD904B502A
+// LINT_TAG E0F27E0C58E656DF699CBEB07D8F4A7504CF172B4254C84068C546C360293206
 'use strict';
 import $log from 'hlog';
 import { openAlternatePartFindForm } from '../../common/alternatePartFindForm/alternatePartFindForm.controller';
@@ -34,7 +34,7 @@ class NcIdentificationController extends NonconformanceController {
         $log.info(this.$state.includes.params);
         this.stateParams = $stateParams;
         this.location = $location;
-        
+
         //if redirected from an nc-link
         let url = new URL(window.location.href);
         if (url.searchParams.get("ncsn"))  {
@@ -43,15 +43,14 @@ class NcIdentificationController extends NonconformanceController {
                 this.ncsn = ncsn;
                 //need to clear the ncsn from URL
             }
-        } 
-        else {
+        } else {
             this.ncsn = $stateParams.ncsn;
-        } 
-        
+        }
+
         this.userData = this.dataService.getUser().getUserData();
         this.ncPwAdmin = this.domain.getPwadmin();
         this.ncIdentificationService = ncIdentificationService;
-        this.ncTypeUpdateListGridContainer = "ncTypeUpdateListGridContainer"
+        this.ncTypeUpdateListGridContainer = "ncTypeUpdateListGridContainer";
         this.traceGridContainer = "traceGridContainer";
         this.assignGridContainer = "assignGridContainer";
         this.traceByLotGridContainer = 'traceByLotGridContainer';
@@ -153,9 +152,9 @@ class NcIdentificationController extends NonconformanceController {
             $('#' + self.focusId).focus();
         });
 
-        var displayAdminPane = false
-        this.handleAdminUIPaneOpenClose("NCIdentificationParentId", displayAdminPane)
-        // this.clicked = false, 
+        var displayAdminPane = false;
+        this.handleAdminUIPaneOpenClose("NCIdentificationParentId", displayAdminPane);
+        // this.clicked = false,
         // this.clickY;
         // $("#ncPageContainer").on({
         //     'mousemove': function(e) {
@@ -170,7 +169,6 @@ class NcIdentificationController extends NonconformanceController {
         //         // $('html').css('cursor', 'auto');
         //     }
         // });
-
     }
 
     // updateScrollPos(e) {
@@ -201,13 +199,13 @@ class NcIdentificationController extends NonconformanceController {
 
         if (this.ncsn) {
             setTimeout(function () {
-                $("#sfeNonconformance").addClass("active")
+                $("#sfeNonconformance").addClass("active");
             }, 20);
             let request = {
-                "loginId": this.userData.loginId,
-                "businessUnit": this.userData.businessUnit,
-                "ncsn": this.ncsn,
-                "isNcViewOnly": true,
+                "loginId":        this.userData.loginId,
+                "businessUnit":   this.userData.businessUnit,
+                "ncsn":           this.ncsn,
+                "isNcViewOnly":   true,
                 "securityGroups": this.userData.securityGroups,
             };
             this.ncIdentificationService.getNcRecord(request)
@@ -280,20 +278,23 @@ class NcIdentificationController extends NonconformanceController {
                 if (this.isSfeLinkedSerializedNc()) {
                     this.handleLinkedSerializedAssignment(true);
                 }
-            } else if(this.dataService.childNcCreating){
+            } else if (this.dataService.childNcCreating) {
                 // Creating new Child NC from Disposition and Discrepancy
                 this.ncRecord.modLinkFrom = 'NC';
                 this.ncRecord.modLinkTransactSn = 0;
                 this.ncRecord.modLinkSn = this.dataService.tempNcData.ncRecord.ncsn;
                 /**
-                 * Clearing this value is necessary or 
+                 * Clearing this value is necessary or
                  * else we will be saving the child NC with the parent's NCSN and corrupt the data.
                  */
-                this.ncRecord.ncsn = 0; 
-                if(this.ncRecord.ncPn) {
+                this.ncRecord.ncsn = 0;
+                if (this.ncRecord.ncPn) {
                     this.loadPartNumberDetails(this.ncRecord.ncPn);
                 }
-                if(this.dataService.tempNcData.ncRecord.ncLineDCompSerialNum) {
+                super.setHeaderInfo(this.ncRecord, this.parentScope);
+                //this.domain.isNcUpdating = true;
+                this.domain.isNcCreating = true;
+                if (this.dataService.tempNcData.ncRecord.ncLineDCompSerialNum) {
                     this.isTraceBySerial = true;
                     this.createAndUpdateNcSerialMasterList(this.dataService.tempNcData.ncRecord.ncLineDCompSerialNum, null, null, null, null, 0);
                     this.serialsAlreadyAssigned = true;
@@ -311,7 +312,7 @@ class NcIdentificationController extends NonconformanceController {
             }
             this.ncHoldRel.whoModified = "";
             this.ncHoldRel.dateModified = null;
-            this.ncHoldRel.isOnHold == 'F'
+            this.ncHoldRel.isOnHold == 'F';
             this.ncIsOnHold = false;
         } else {
             this.ncIsOnHold = true;
@@ -322,9 +323,9 @@ class NcIdentificationController extends NonconformanceController {
     getWorkOrder() {
         if (this.ncRecord.workOrder) {
             let params = {
-                workOrder: this.ncRecord.workOrder,
-                businessUnit: this.userData.businessUnit
-            }
+                "workOrder":    this.ncRecord.workOrder,
+                "businessUnit": this.userData.businessUnit
+            };
             this.ncIdentificationService.getWorkOrder(params).then(data => {
                 if (data.message) {
                     this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
@@ -354,8 +355,8 @@ class NcIdentificationController extends NonconformanceController {
         this.sortableOptionsNCDrawer = {
             "connectWith": '#NCIdentificationParentId .tipitem',
             'ui-floating': true,
-            "helper": 'clone',
-            "receive": () => {
+            "helper":      'clone',
+            "receive":     () => {
                 this.receiving = true;
             },
             "update": () => {
@@ -366,8 +367,8 @@ class NcIdentificationController extends NonconformanceController {
         this.sortableOptionsCriticalView = {
             "connectWith": '#NCIdentificationParentId .tipitem',
             'ui-floating': true,
-            "helper": 'clone',
-            "receive": () => {
+            "helper":      'clone',
+            "receive":     () => {
                 this.receiving = true;
             },
             "update": () => {
@@ -378,7 +379,7 @@ class NcIdentificationController extends NonconformanceController {
                             self.updateNcType(self);
                         }
                         return i.id;
-                    })
+                    });
                     this.receiving = false;
                 }
             }
@@ -386,8 +387,8 @@ class NcIdentificationController extends NonconformanceController {
         this.sortableOptionsQuantityView = {
             "connectWith": '#NCIdentificationParentId .tipitem',
             'ui-floating': true,
-            "helper": 'clone',
-            "receive": () => {
+            "helper":      'clone',
+            "receive":     () => {
                 this.receiving = true;
             },
             "update": () => {
@@ -398,7 +399,7 @@ class NcIdentificationController extends NonconformanceController {
                             self.updateNcType(self);
                         }
                         return i.id;
-                    })
+                    });
                     this.receiving = false;
                 }
             }
@@ -406,8 +407,8 @@ class NcIdentificationController extends NonconformanceController {
         this.sortableOptionsStandardView = {
             "connectWith": '#NCIdentificationParentId .tipitem',
             'ui-floating': true,
-            "helper": 'clone',
-            "receive": () => {
+            "helper":      'clone',
+            "receive":     () => {
                 this.receiving = true;
             },
             "update": () => {
@@ -418,7 +419,7 @@ class NcIdentificationController extends NonconformanceController {
                             self.updateNcType(self);
                         }
                         return i.id;
-                    })
+                    });
                     this.receiving = false;
                 }
             }
@@ -426,8 +427,8 @@ class NcIdentificationController extends NonconformanceController {
         this.sortableOptionsPartView = {
             "connectWith": '#NCIdentificationParentId .tipitem',
             'ui-floating': true,
-            "helper": 'clone',
-            "receive": () => {
+            "helper":      'clone',
+            "receive":     () => {
                 this.receiving = true;
             },
             "update": () => {
@@ -438,7 +439,7 @@ class NcIdentificationController extends NonconformanceController {
                             self.updateNcType(self);
                         }
                         return i.id;
-                    })
+                    });
                     this.receiving = false;
                 }
             }
@@ -467,7 +468,7 @@ class NcIdentificationController extends NonconformanceController {
         if (this.validateRequiredFields()) {
             // rjw: this was merged from SQM, not sure why we're doing this on save
             let params = {
-                "partNumber": this.ncRecord.ncPn,
+                "partNumber":   this.ncRecord.ncPn,
                 "businessUnit": this.userData.businessUnit
             };
             this.ncIdentificationService.getPartDetail(params).then(data => {
@@ -617,7 +618,7 @@ class NcIdentificationController extends NonconformanceController {
             ncRecordParams.businessUnit = this.userData.businessUnit;
             ncRecordParams.isNcCreating = this.domain.isNcCreating;
             ncRecordParams.isNcUpdating = this.domain.isNcUpdating;
-            ncRecordParams.isNcHoldOrRelUpdating = this.domain.isNcHoldOrRelUpdating
+            ncRecordParams.isNcHoldOrRelUpdating = this.domain.isNcHoldOrRelUpdating;
             ncRecordParams.isNcTypeModified = this.domain.ncTypeModified;
             ncRecordParams.paDateCheckedStatus = this.paDateCheckedStatus;
             ncRecordParams.isPaCommentsUpdating = this.isPaCommentsUpdating;
@@ -637,15 +638,19 @@ class NcIdentificationController extends NonconformanceController {
             }
             ncRecordParams.userAcceptedAllWarnings = this.userAcceptedAllWarnings;
             ncRecordParams.serialMaster = this.serialMasterList;
-            if(this.dataService.childNcCreating){
-                if(this.dataService.priviousState == "app.nonconformance.ncdisposition"){
+            if (this.dataService.childNcCreating) {
+                if (this.dataService.priviousState == "app.nonconformance.ncdisposition") {
                     ncRecordParams.createFromDisposition = true;
-                }else if(this.dataService.priviousState == "app.nonconformance.ncdiscrepancy"){
+                } else if (this.dataService.priviousState == "app.nonconformance.ncdiscrepancy") {
                     ncRecordParams.createFromDiscrepancy = true;
                 }
                 ncRecordParams.parentNcsn = this.dataService.tempNcData.ncRecord.ncsn;
                 ncRecordParams.parentNcLetter = this.dataService.tempNcData.ncLetter;
                 ncRecordParams.parentLineNumber = this.dataService.tempNcData.lineNumber;
+                ncRecordParams.nonconformance.ncReferenceDoc = this.dataService.tempNcData.ncRecord.ncnumber;
+                ncRecordParams.nonconformance.ncFailChain = this.dataService.tempNcData.ncRecord.ncFailChain;
+                //if sends null set this and parent on server side
+                ncRecordParams.nonconformance.ncFailChainLvl = this.dataService.tempNcData.ncRecord.ncFailChainLvl ? this.dataService.tempNcData.ncRecord.ncFailChainLvl + 1 : null;
             }
             if (cleanup) {
                 if (!ncRecordParams.isNcCreating) {
@@ -676,11 +681,11 @@ class NcIdentificationController extends NonconformanceController {
 
     getNcRecordInfo(data) {
         let reqParams = {
-            "ncnumber": data && data.nonconformance ? data.nonconformance.ncnumber : this.ncRecord.ncnumber,
-            "loginId": this.userData.loginId,
-            "businessUnit": this.userData.businessUnit,
-            "ncsn": data && data.nonconformance ? data.nonconformance.ncsn : this.ncRecord.ncsn,
-            "siteCode": this.ncRecord.siteCode,
+            "ncnumber":       data && data.nonconformance ? data.nonconformance.ncnumber : this.ncRecord.ncnumber,
+            "loginId":        this.userData.loginId,
+            "businessUnit":   this.userData.businessUnit,
+            "ncsn":           data && data.nonconformance ? data.nonconformance.ncsn : this.ncRecord.ncsn,
+            "siteCode":       this.ncRecord.siteCode,
             "supplierNumber": this.ncRecord.ncSupplier,
             "securityGroups": this.userData.securityGroups
         };
@@ -699,7 +704,7 @@ class NcIdentificationController extends NonconformanceController {
                         this.ncData = this.domain.getNcData();
                         this.ncRecord = ncData.ncRecord;
                         this.setHoldRelData();
-                        
+
                         this.updateWithNcRecord(this.ncRecord);
                         this.formatDate();
                     } else {
@@ -750,8 +755,8 @@ class NcIdentificationController extends NonconformanceController {
 
     getDefaultContacts() {
         let params = {
-            "supplier": this.ncRecord.ncSupplier,
-            "siteCode": this.isNullOrEmpty(this.ncRecord.siteCode) ? 'N/A' : this.ncRecord.siteCode,
+            "supplier":     this.ncRecord.ncSupplier,
+            "siteCode":     this.isNullOrEmpty(this.ncRecord.siteCode) ? 'N/A' : this.ncRecord.siteCode,
             "businessUnit": this.ncRecord.businessUnit
         };
 
@@ -773,7 +778,7 @@ class NcIdentificationController extends NonconformanceController {
     /**Set screen in view only mode */
     setScreenViewOnly() {
         this.setIsStatusViewOnly(true);
-        let combinedArrayOfAllSection = [this.criticalView, this.quantityView, this.standardView, this.partView, this.NCDrawerView];
+        let combinedArrayOfAllSection = [ this.criticalView, this.quantityView, this.standardView, this.partView, this.NCDrawerView ];
         super.setScreenViewOnly(combinedArrayOfAllSection);
         if (this.ncData.message) {
             this.warningMessage = this.ncData.message;
@@ -817,7 +822,6 @@ class NcIdentificationController extends NonconformanceController {
                         ((element.minimum == null || element.minimum == undefined) && (this.ncRecord[element.bindValue] == undefined || this.ncRecord[element.bindValue] <= 0)) ||
                         (typeof element.minimum === 'number' && this.ncRecord[element.bindValue] < element.minimum)
                     )))) {
-
             this.lookUpUIElementById[element.id].drawRedBorder = true;
             this.validData = false;
             if (this.focusId == "") {
@@ -887,8 +891,8 @@ class NcIdentificationController extends NonconformanceController {
         if (this.ncRecord.workOrder && !this.clickTracebilityModal) {
             let foundSerial = false;
             let params = {
-                workOrder: this.ncRecord.workOrder,
-                businessUnit: this.userData.businessUnit
+                "workOrder":    this.ncRecord.workOrder,
+                "businessUnit": this.userData.businessUnit
             };
             this.workOrderSerials = [];
             let self = this;
@@ -918,9 +922,9 @@ class NcIdentificationController extends NonconformanceController {
                     } else if (self.ncRecord.ncPn) {
                         // check trace by on item master
                         let p1 = {
-                            "partNumber": self.ncRecord.ncPn,
+                            "partNumber":   self.ncRecord.ncPn,
                             "businessUnit": self.userData.businessUnit
-                        }
+                        };
                         self.ncIdentificationService.getItemMaster(p1).then(data1 => {
                             $log.info("getItemMaster: ", data1);
                             if (data1.message) {
@@ -967,10 +971,9 @@ class NcIdentificationController extends NonconformanceController {
                             self.clickOkOnTraceModal();
                         }
                     }
-
                 }
             });
-        }else if(this.clickTracebilityModal){
+        } else if (this.clickTracebilityModal) {
             angular.element('#traceByLot').modal('show');
             this.loadTraceByLotGrid();
         } else {
@@ -990,7 +993,6 @@ class NcIdentificationController extends NonconformanceController {
                 this.clickOkOnTraceModal();
             }
         }
-
     }
 
     assignSerial() {
@@ -1024,37 +1026,37 @@ class NcIdentificationController extends NonconformanceController {
         let minLeft = 0;
         let minRight = this.ncRecord.ncQtyNc;
         let lrparams = {
-            "title": this.vari[0].Allocated_SN_FROM_WO,
+            "title":        this.vari[0].Allocated_SN_FROM_WO,
             "itemOneTitle": this.vari[0].PART_NUMBER,
-            "itemOne": this.ncRecord.ncPn,
+            "itemOne":      this.ncRecord.ncPn,
             "itemTwoTitle": this.vari[0].WORK_ORDER,
-            "itemTwo": this.ncRecord.workOrder,
-            "leftTitle": this.vari[0].UNASSIGNED,
-            "leftItems": this.unassigned,
-            "rightTitle": this.vari[0].ASSIGNED,
-            "rightItems": this.assigned,
-            "minLeft": minLeft,
-            "minRight": minRight
+            "itemTwo":      this.ncRecord.workOrder,
+            "leftTitle":    this.vari[0].UNASSIGNED,
+            "leftItems":    this.unassigned,
+            "rightTitle":   this.vari[0].ASSIGNED,
+            "rightItems":   this.assigned,
+            "minLeft":      minLeft,
+            "minRight":     minRight
         };
         openTwoPaneForm(this, lrparams);
         angular.element("#twoPaneForm").modal("show");
     }
 
-    tracebilityModal(){
+    tracebilityModal() {
         this.isTracebilityUpdating = true;
         this.getSerialCreate();
     }
 
-    updateSerial(){
+    updateSerial() {
         this.isSerialUpdating = true;
-        this.getSerialWo();       
+        this.getSerialWo();
     }
 
-    getSerialWo(){
+    getSerialWo() {
         if (this.ncRecord.workOrder) {
             let params = {
-                workOrder: this.ncRecord.workOrder,
-                businessUnit: this.userData.businessUnit
+                "workOrder":    this.ncRecord.workOrder,
+                "businessUnit": this.userData.businessUnit
             };
             this.workOrderSerials = [];
             let self = this;
@@ -1071,12 +1073,11 @@ class NcIdentificationController extends NonconformanceController {
                         self.workOrderSerials.push(serialNumObj);
                     }
                     self.getSerialCreate();
-                }  
+                }
             });
-        }else {
+        } else {
             this.getSerialCreate();
         }
-    
     }
 
     createSerial() {
@@ -1089,7 +1090,7 @@ class NcIdentificationController extends NonconformanceController {
 
     getSerialCreate() {
         let params = {
-            "ncsn": this.ncRecord.ncsn,
+            "ncsn":         this.ncRecord.ncsn,
             "businessUnit": this.ncRecord.businessUnit,
         };
 
@@ -1110,7 +1111,6 @@ class NcIdentificationController extends NonconformanceController {
                         this.loadTraceBySerialGridData();
                         this.loadTraceByLotGrid();
                     }
-
                 } else if (this.isSerialUpdating) {
                     if (!this.disSerial && this.ncSerialCreateList && this.ncSerialCreateList.length > 0) {
                         this.warningMessage = this.vari[0].TRACEABILITY_ALLOCATED_LETTER;
@@ -1122,7 +1122,7 @@ class NcIdentificationController extends NonconformanceController {
                     }
                 }
                 this.isTracebilityUpdating = false;
-                this.isSerialUpdating = false
+                this.isSerialUpdating = false;
             }
         });
     }
@@ -1166,7 +1166,7 @@ class NcIdentificationController extends NonconformanceController {
             if (self.validateTraceByLot()) {
                 if (self.traceByLotGridData && self.traceByLotGridData.length > 0) {
                     angular.element('#traceByLot').modal('hide');
-                    if(!self.disTraceability){
+                    if (!self.disTraceability) {
                         self.domain.isNcUpdating = true;
                         self.isNcUpdating = true;
                     }
@@ -1179,7 +1179,7 @@ class NcIdentificationController extends NonconformanceController {
 
     traceBySerialOk() {
         // validation
-        if(!this.disSerial){
+        if (!this.disSerial) {
             this.domain.isNcUpdating = true;
             this.isNcUpdating = true;
         }
@@ -1200,10 +1200,10 @@ class NcIdentificationController extends NonconformanceController {
             for (let i = 0; i < this.assigned.length; i++) {
                 let obj = {
                     "serialNumber": this.assigned[i]
-                }
+                };
                 this.traceBySerialGridData.push(obj);
             }
-            if(!this.disSerial){
+            if (!this.disSerial) {
                 this.domain.isNcUpdating = true;
                 this.isNcUpdating = true;
             }
@@ -1245,10 +1245,10 @@ class NcIdentificationController extends NonconformanceController {
     generateSerialNums() {
         let serialsList = this.traceBySerialGridData;
         let params = {
-            "serialPattern": this.serialPattern,
+            "serialPattern":  this.serialPattern,
             "startingSerial": this.startSerialNum,
-            "endingSerial": this.endSerialNum,
-            "quantity": this.ncRecord.ncLotQty
+            "endingSerial":   this.endSerialNum,
+            "quantity":       this.ncRecord.ncLotQty
         };
 
         this.dataService.getSerialNumberRange(params).then(data => {
@@ -1258,10 +1258,11 @@ class NcIdentificationController extends NonconformanceController {
             if (data.data.message) {
                 this.invalidSerialRange = true;
                 switch (data.data.messageCode) {
-                    case 1:
+                    case 1: {
                         let msg = this.vari[0].SN_END_MATCH_EXPECTED;
                         this.invalidSerialRangeMessage = msg.replace("%1%", data.data.messageText);
                         break;
+                    }
                     case 2:
                         this.invalidSerialRangeMessage = this.vari[0].SN_START_MATCH_PATTERN;
                         break;
@@ -1296,16 +1297,16 @@ class NcIdentificationController extends NonconformanceController {
 
     removeSerialNum() {
         if (this.traceBySerialGridSelectedData) {
-            for (var i = 0; i< this.traceBySerialGridData.length; i++) {
+            for (var i = 0; i < this.traceBySerialGridData.length; i++) {
                 if (this.traceBySerialGridData[i].serialNumber === this.traceBySerialGridSelectedData) {
                     this.traceBySerialGridData.splice(i, 1);
                 }
             }
-            if(this.traceBySerialGridData.length == 0){
+            if (this.traceBySerialGridData.length == 0) {
                 this.disOkRemoveSerialBtn = true;
-            }else{
+            } else {
                 this.disOkRemoveSerialBtn = false;
-            }   
+            }
             getGridInstance(this.traceBySerialGridContainer).refresh();
         } else {
             this.warningMessage = this.vari[0].PLEASE_SELECT_THE_SERIAL_NUMBER;
@@ -1406,12 +1407,12 @@ class NcIdentificationController extends NonconformanceController {
         //let self = this;
         this.defaultUiFields();
         let loadCustomElementPromise = this.loadCustomElements();
-        Promise.all([loadCustomElementPromise]).then(() => {
+        Promise.all([ loadCustomElementPromise ]).then(() => {
             let params = {
-                "loginId": this.userData.loginId,
-                "screenName": this.name,
-                "typeCode": this.ncType.typeCode,
-                "typeRev": this.ncType.typeRev,
+                "loginId":      this.userData.loginId,
+                "screenName":   this.name,
+                "typeCode":     this.ncType.typeCode,
+                "typeRev":      this.ncType.typeRev,
                 "businessUnit": this.userData.businessUnit
             };
             super.loadUILayout(params).then(result => {
@@ -1419,8 +1420,8 @@ class NcIdentificationController extends NonconformanceController {
                     let uiLayoutObj = angular.fromJson(result.layoutObject);
                     if (uiLayoutObj) {
                         $log.info("Loading custom layout from server");
-                        let allSavedElements = super.createAndLoadLookUpMap([uiLayoutObj.criticalView, uiLayoutObj.quantityView, uiLayoutObj.standardView, uiLayoutObj.partView, uiLayoutObj.adminDrawerView]);
-                        let allDefaultElements = super.createAndLoadLookUpMap([this.criticalView, this.quantityView, this.standardView, this.partView, this.NCDrawerView]);
+                        let allSavedElements = super.createAndLoadLookUpMap([ uiLayoutObj.criticalView, uiLayoutObj.quantityView, uiLayoutObj.standardView, uiLayoutObj.partView, uiLayoutObj.adminDrawerView ]);
+                        let allDefaultElements = super.createAndLoadLookUpMap([ this.criticalView, this.quantityView, this.standardView, this.partView, this.NCDrawerView ]);
                         if (uiLayoutObj.criticalView) {
                             this.criticalView = this.mergeUiLayout(uiLayoutObj.criticalView, this.criticalView, allSavedElements, allDefaultElements);
                         }
@@ -1444,7 +1445,7 @@ class NcIdentificationController extends NonconformanceController {
                     }
                 }
                 this.assignViewDataSources(this.criticalView, this.quantityView, this.standardView, this.partView, this.NCDrawerView);
-                let combinedArrayOfAllSection = [this.criticalView, this.quantityView, this.standardView, this.partView, this.NCDrawerView];
+                let combinedArrayOfAllSection = [ this.criticalView, this.quantityView, this.standardView, this.partView, this.NCDrawerView ];
                 this.lookUpUIElementById = super.createAndLoadLookUpMap(combinedArrayOfAllSection);
                 this.setAccess();
                 this.enableDisableFields();
@@ -1519,10 +1520,18 @@ class NcIdentificationController extends NonconformanceController {
                 let elmentToMove = angular.copy(this.lookUpUIElementById[element]);
                 delete this.lookUpUIElementById[element];
                 elmentToMove.isVisible = true;
-                this.criticalView = this.criticalView.filter(function (el) { return el.id != element; });
-                this.quantityView = this.quantityView.filter(function (el) { return el.id != element; });
-                this.standardView = this.standardView.filter(function (el) { return el.id != element; });
-                this.partView = this.partView.filter(function (el) { return el.id != element; });
+                this.criticalView = this.criticalView.filter(function (el) {
+                    return el.id != element;
+                });
+                this.quantityView = this.quantityView.filter(function (el) {
+                    return el.id != element;
+                });
+                this.standardView = this.standardView.filter(function (el) {
+                    return el.id != element;
+                });
+                this.partView = this.partView.filter(function (el) {
+                    return el.id != element;
+                });
                 this.NCDrawerView.push(elmentToMove);
                 this.lookUpUIElementById[elmentToMove.id] = elmentToMove;
             }
@@ -1704,16 +1713,15 @@ class NcIdentificationController extends NonconformanceController {
 
     /**Set typeCodeSetup to true for each element so that user can value validationType icons such as lock, validate, lookup... */
     activateTypeCodeSetup() {
-        let combinedArrayOfAllSection = [this.criticalView, this.quantityView, this.standardView, this.partView, this.NCDrawerView];
+        let combinedArrayOfAllSection = [ this.criticalView, this.quantityView, this.standardView, this.partView, this.NCDrawerView ];
         super.activateTypeCodeSetup(combinedArrayOfAllSection);
     }
 
     /**Assign typeCodeChange event so the when user click on validation icons, we can update the ncType in domain. Somehow two way binding doesn't work*/
     assignTypeCodeChangeEvent() {
-        let combinedArrayOfAllSection = [this.criticalView, this.quantityView, this.standardView, this.partView, this.NCDrawerView];
+        let combinedArrayOfAllSection = [ this.criticalView, this.quantityView, this.standardView, this.partView, this.NCDrawerView ];
         super.assignTypeCodeChangeEvent(combinedArrayOfAllSection, this.updateNcType);
     }
-
 
     assignViewDataSources(criticalView, quantityView, standardView, partView, NCDrawerView) {
         this.assignUILayoutDataSources(criticalView);
@@ -1730,26 +1738,25 @@ class NcIdentificationController extends NonconformanceController {
             this.domain.ncTypeModified = true;
         }
         if (this.ncRecord.ncLotQty && this.ncRecord.ncLotQty == 1) {
-                this.ncRecord.ncQtyNc = this.ncRecord.ncLotQty;
+            this.ncRecord.ncQtyNc = this.ncRecord.ncLotQty;
         } else if (this.ncRecord.ncRecNum && this.ncRecord.ncRecNum == 1) {
-                this.ncRecord.ncQtyNc = this.ncRecord.ncRecNum;
-    }
+            this.ncRecord.ncQtyNc = this.ncRecord.ncRecNum;
+        }
     }
 
-    receiverModified(){
+    receiverModified() {
         this.loadPartNumberDetails(this.ncRecord.ncPn);
         this.dataModified();
-        
-                    }
+    }
 
     workOrderModified() {
         if (!this.dataLoading) {
             this.dataModified();
             if (this.ncRecord.workOrder) {
                 let params = {
-                    workOrder: this.ncRecord.workOrder,
-                    businessUnit: this.userData.businessUnit
-                }
+                    "workOrder":    this.ncRecord.workOrder,
+                    "businessUnit": this.userData.businessUnit
+                };
                 this.ncIdentificationService.getWorkOrder(params).then(data => {
                     if (data.message) {
                         //Do not display message otherwise it will bother the user while typing the workorder manually
@@ -1763,11 +1770,13 @@ class NcIdentificationController extends NonconformanceController {
                         this.dataLoading = true;
                         this.populateWorkOrderFields(workOrder);
                         this.ncRecord.ncPn = workOrder.partNumber;
-                        setTimeout(() => { this.dataLoading = false; }, 600);
+                        setTimeout(() => {
+                            this.dataLoading = false;
+                        }, 600);
                         this.loadPartNumberDetails(workOrder.partNumber);
-						this.dataModified();
+                        this.dataModified();
                         this.dataService.changeWorkOrderStatusToWIPIfRel(params).then(response => {
-                            if(!response.message){
+                            if (!response.message) {
                                 if (this.workOrder.workOrderStatus == 'REL') {
                                     this.workOrder.workOrderStatus = 'WIP';
                                 }
@@ -1778,7 +1787,7 @@ class NcIdentificationController extends NonconformanceController {
             }
         }
     }
-    
+
     populateWorkOrderFields(woData) {
         this.ncRecord.workOrder = woData.workOrder;
         this.ncRecord.ncPn = woData.partNumber;
@@ -1795,9 +1804,9 @@ class NcIdentificationController extends NonconformanceController {
 
     loadPartNumberDetails(partNumber) {
         let params1 = {
-            partNumber: partNumber,
-            businessUnit: this.userData.businessUnit,
-            RStatus: 'A'
+            "partNumber":   partNumber,
+            "businessUnit": this.userData.businessUnit,
+            "RStatus":      'A'
         };
         this.ncIdentificationService.getItemMasterList(params1).then(data1 => {
             if (data1.message) {
@@ -1878,1046 +1887,1046 @@ class NcIdentificationController extends NonconformanceController {
 
         ];
 
-        this.criticalView = [{
-            "id": "ncSummary",
-            "elementType": "textarea",
-            "displayLabelID": "NC_SUMMARY",
-            "isVisible": true,
-            "isReadOnly": false,
-            "isRequired": true,
-            "drawRedBorder": false,
-            "dataSourceName": "ncRecord",
-            "maxlength": 255,
-            "bindValue": "ncSummary",
-            "ngChangeEventName": "dataModified",
-            "zoomMemoEventName": "openZoomMemoForm",
-            "isLockIconVisible": false,
-            "isRequiredIconVisible": true,
-            "isLookupIconVisible": false,
-            "isNullIconVisible": false,
+        this.criticalView = [ {
+            "id":                      "ncSummary",
+            "elementType":             "textarea",
+            "displayLabelID":          "NC_SUMMARY",
+            "isVisible":               true,
+            "isReadOnly":              false,
+            "isRequired":              true,
+            "drawRedBorder":           false,
+            "dataSourceName":          "ncRecord",
+            "maxlength":               255,
+            "bindValue":               "ncSummary",
+            "ngChangeEventName":       "dataModified",
+            "zoomMemoEventName":       "openZoomMemoForm",
+            "isLockIconVisible":       false,
+            "isRequiredIconVisible":   true,
+            "isLookupIconVisible":     false,
+            "isNullIconVisible":       false,
             "isValidationIconVisible": false
         },
         {
-            "id": "workOrder",
-            "elementType": "searchableinputwithaddbutton",
-            "displayLabelID": "WORK_ORDER",
-            "isVisible": true,
-            "drawRedBorder": false,
-            "isReadOnly": false,
-            "dataSourceName": "ncRecord",
-            "bindValue": "workOrder",
-            "ngChangeEventName": "workOrderModified",
-            "ngClickEventName": "openWorkOrderFindForm",
-            "ngClickEvent2Name": "openAssociatedWorkOrdersForm",
-            "isAddButtonEnable": false,
-            "isLockIconVisible": false,
-            "isRequiredIconVisible": false,
-            "isLookupIconVisible": true,
-            "isNullIconVisible": true,
+            "id":                      "workOrder",
+            "elementType":             "searchableinputwithaddbutton",
+            "displayLabelID":          "WORK_ORDER",
+            "isVisible":               true,
+            "drawRedBorder":           false,
+            "isReadOnly":              false,
+            "dataSourceName":          "ncRecord",
+            "bindValue":               "workOrder",
+            "ngChangeEventName":       "workOrderModified",
+            "ngClickEventName":        "openWorkOrderFindForm",
+            "ngClickEvent2Name":       "openAssociatedWorkOrdersForm",
+            "isAddButtonEnable":       false,
+            "isLockIconVisible":       false,
+            "isRequiredIconVisible":   false,
+            "isLookupIconVisible":     true,
+            "isNullIconVisible":       true,
             "isValidationIconVisible": true
         },
         {
-            "id": "ncRecNum",
-            "elementType": "searchableinputwithaddbutton",
-            "displayLabelID": "RECEIVER_NUMBER",
-            "isVisible": true,
-            "drawRedBorder": false,
-            "isReadOnly": false,
-            "dataSourceName": "ncRecord",
-            "bindValue": "ncRecNum",
-            "ngChangeEventName": "receiverModified",
-            "ngClickEventName": "openNcReceiverFindForm",
-            "ngClickEvent2Name": "openAssociatedReceiverModal",
-            "isAddButtonEnable": false,
-            "isLockIconVisible": false,
-            "isRequiredIconVisible": false,
-            "isLookupIconVisible": true,
-            "isNullIconVisible": true,
+            "id":                      "ncRecNum",
+            "elementType":             "searchableinputwithaddbutton",
+            "displayLabelID":          "RECEIVER_NUMBER",
+            "isVisible":               true,
+            "drawRedBorder":           false,
+            "isReadOnly":              false,
+            "dataSourceName":          "ncRecord",
+            "bindValue":               "ncRecNum",
+            "ngChangeEventName":       "receiverModified",
+            "ngClickEventName":        "openNcReceiverFindForm",
+            "ngClickEvent2Name":       "openAssociatedReceiverModal",
+            "isAddButtonEnable":       false,
+            "isLockIconVisible":       false,
+            "isRequiredIconVisible":   false,
+            "isLookupIconVisible":     true,
+            "isNullIconVisible":       true,
             "isValidationIconVisible": true
         },
         {
-            "id": "ncPo",
-            "elementType": "searchableinput",
-            "displayLabelID": "PO_NUMBER",
-            "isVisible": true,
-            "drawRedBorder": false,
-            "isReadOnly": false,
-            "dataSourceName": "ncRecord",
-            "bindValue": "ncPo",
-            "cssClass": 'uppercase',
-            "ngChangeEventName": "poModified",
-            "ngBlurEventName": "lookUpPO",
-            "ngClickEventName": "insertPoNumber",
-            "isLockIconVisible": true,
-            "isRequiredIconVisible": false,
-            "isLookupIconVisible": true,
-            "isNullIconVisible": true,
+            "id":                      "ncPo",
+            "elementType":             "searchableinput",
+            "displayLabelID":          "PO_NUMBER",
+            "isVisible":               true,
+            "drawRedBorder":           false,
+            "isReadOnly":              false,
+            "dataSourceName":          "ncRecord",
+            "bindValue":               "ncPo",
+            "cssClass":                'uppercase',
+            "ngChangeEventName":       "poModified",
+            "ngBlurEventName":         "lookUpPO",
+            "ngClickEventName":        "insertPoNumber",
+            "isLockIconVisible":       true,
+            "isRequiredIconVisible":   false,
+            "isLookupIconVisible":     true,
+            "isNullIconVisible":       true,
             "isValidationIconVisible": true
         },
         {
-            "id": "ncLn",
-            "elementType": "number",
-            "displayLabelID": "PO_LINE_NUMBER",
-            "isVisible": true,
-            "drawRedBorder": false,
-            "isReadOnly": false,
-            "dataSourceName": "ncRecord",
-            "bindValue": "ncLn",
-            "ngBlurEventName": "lookUpPO",
-            "ngChangeEventName": "dataModified",
-            "isLockIconVisible": true,
-            "isRequiredIconVisible": false,
-            "isLookupIconVisible": false,
-            "isNullIconVisible": false,
+            "id":                      "ncLn",
+            "elementType":             "number",
+            "displayLabelID":          "PO_LINE_NUMBER",
+            "isVisible":               true,
+            "drawRedBorder":           false,
+            "isReadOnly":              false,
+            "dataSourceName":          "ncRecord",
+            "bindValue":               "ncLn",
+            "ngBlurEventName":         "lookUpPO",
+            "ngChangeEventName":       "dataModified",
+            "isLockIconVisible":       true,
+            "isRequiredIconVisible":   false,
+            "isLookupIconVisible":     false,
+            "isNullIconVisible":       false,
             "isValidationIconVisible": false
         },
         {
-            "id": "releaseNum",
-            "elementType": "number",
-            "displayLabelID": "RELEASE_NUM",
-            "isVisible": true,
-            "drawRedBorder": false,
-            "isReadOnly": false,
-            "dataSourceName": "ncRecord",
-            "bindValue": "releaseNum",
-            "ngBlurEventName": "lookUpPO",
-            "ngChangeEventName": "dataModified",
-            "minimum": 0,
-            "isLockIconVisible": false,
-            "isRequiredIconVisible": false,
-            "isLookupIconVisible": false,
-            "isNullIconVisible": false,
+            "id":                      "releaseNum",
+            "elementType":             "number",
+            "displayLabelID":          "RELEASE_NUM",
+            "isVisible":               true,
+            "drawRedBorder":           false,
+            "isReadOnly":              false,
+            "dataSourceName":          "ncRecord",
+            "bindValue":               "releaseNum",
+            "ngBlurEventName":         "lookUpPO",
+            "ngChangeEventName":       "dataModified",
+            "minimum":                 0,
+            "isLockIconVisible":       false,
+            "isRequiredIconVisible":   false,
+            "isLookupIconVisible":     false,
+            "isNullIconVisible":       false,
             "isValidationIconVisible": false
         },
         {
-            "id": "ncSupplier",
-            "elementType": this.userData.restrictSupplier ? "dropdown" : "searchableinput",
-            "displayLabelID": "SUPPLIER",
-            "isRequired": false,
-            "isVisible": true,
-            "isReadOnly": false,
-            "dataSourceName": "ncRecord",
-            "bindValue": "ncSupplier",
-            "dropdownselection": "supplierList",
-            "ngChangeEventName": "supplierEditUpdated",
-            "ngClickEventName": "openNcSupplierFindForm",
-            "isLockIconVisible": true,
-            "isRequiredIconVisible": false,
-            "isLookupIconVisible": true,
-            "isNullIconVisible": true,
+            "id":                      "ncSupplier",
+            "elementType":             this.userData.restrictSupplier ? "dropdown" : "searchableinput",
+            "displayLabelID":          "SUPPLIER",
+            "isRequired":              false,
+            "isVisible":               true,
+            "isReadOnly":              false,
+            "dataSourceName":          "ncRecord",
+            "bindValue":               "ncSupplier",
+            "dropdownselection":       "supplierList",
+            "ngChangeEventName":       "supplierEditUpdated",
+            "ngClickEventName":        "openNcSupplierFindForm",
+            "isLockIconVisible":       true,
+            "isRequiredIconVisible":   false,
+            "isLookupIconVisible":     true,
+            "isNullIconVisible":       true,
             "isValidationIconVisible": true
         },
         {
-            "id": "siteCode",
-            "elementType": "dropdown",
-            "displayLabelID": "SITE_CODE",
-            "isVisible": true,
-            "isReadOnly": false,
-            "dataSourceName": "ncRecord",
-            "bindValue": "siteCode",
-            "dropdownselection": "siteCodeList",
-            "ngChangeEventName": "dataModified",
-            "isLockIconVisible": true,
-            "isRequiredIconVisible": false,
-            "isLookupIconVisible": false,
-            "isNullIconVisible": false,
+            "id":                      "siteCode",
+            "elementType":             "dropdown",
+            "displayLabelID":          "SITE_CODE",
+            "isVisible":               true,
+            "isReadOnly":              false,
+            "dataSourceName":          "ncRecord",
+            "bindValue":               "siteCode",
+            "dropdownselection":       "siteCodeList",
+            "ngChangeEventName":       "dataModified",
+            "isLockIconVisible":       true,
+            "isRequiredIconVisible":   false,
+            "isLookupIconVisible":     false,
+            "isNullIconVisible":       false,
             "isValidationIconVisible": false
         },
         {
-            "id": "workSupervisor",
-            "elementType": "mixedcaseinput",
-            "displayLabelID": "WORK_SUPERVISOR",
-            "isVisible": true,
-            "isReadOnly": false,
-            "dataSourceName": "ncRecord",
-            "bindValue": "workSupervisor",
-            "ngChangeEventName": "dataModified",
-            "isDrilldown": true,
+            "id":                      "workSupervisor",
+            "elementType":             "mixedcaseinput",
+            "displayLabelID":          "WORK_SUPERVISOR",
+            "isVisible":               true,
+            "isReadOnly":              false,
+            "dataSourceName":          "ncRecord",
+            "bindValue":               "workSupervisor",
+            "ngChangeEventName":       "dataModified",
+            "isDrilldown":             true,
             "drilldownClickEventName": "drilldownSupervisor",
-            "isLockIconVisible": true,
-            "isRequiredIconVisible": false,
-            "isLookupIconVisible": true,
-            "isNullIconVisible": true,
+            "isLockIconVisible":       true,
+            "isRequiredIconVisible":   false,
+            "isLookupIconVisible":     true,
+            "isNullIconVisible":       true,
             "isValidationIconVisible": true
         },
         {
-            "id": "ncSupPn",
-            "elementType": "searchableinput",
-            "displayLabelID": "SUPPLIER_PART_NUMBER",
-            "isVisible": true,
-            "drawRedBorder": false,
-            "isReadOnly": false,
-            "dataSourceName": "ncRecord",
-            "bindValue": "ncSupPn",
-            "ngChangeEventName": "dataModified",
-            "ngClickEventName": "openSupPartFindForm",
-            "isLockIconVisible": false,
-            "isRequiredIconVisible": false,
-            "isLookupIconVisible": false,
-            "isNullIconVisible": false,
+            "id":                      "ncSupPn",
+            "elementType":             "searchableinput",
+            "displayLabelID":          "SUPPLIER_PART_NUMBER",
+            "isVisible":               true,
+            "drawRedBorder":           false,
+            "isReadOnly":              false,
+            "dataSourceName":          "ncRecord",
+            "bindValue":               "ncSupPn",
+            "ngChangeEventName":       "dataModified",
+            "ngClickEventName":        "openSupPartFindForm",
+            "isLockIconVisible":       false,
+            "isRequiredIconVisible":   false,
+            "isLookupIconVisible":     false,
+            "isNullIconVisible":       false,
             "isValidationIconVisible": false
         },
         {
-            "id": "mfgPartNumber",
-            "elementType": "searchableinput",
-            "displayLabelID": "MFG_PART_NUMBER",
-            "isVisible": true,
-            "drawRedBorder": false,
-            "isReadOnly": true,
-            "dataSourceName": "ncRecord",
-            "bindValue": "mfgPartNumber",
-            "ngChangeEventName": "dataModified",
-            "ngClickEventName": "openMfgPartFindForm",
-            "isLockIconVisible": false,
-            "isRequiredIconVisible": false,
-            "isLookupIconVisible": false,
-            "isNullIconVisible": false,
+            "id":                      "mfgPartNumber",
+            "elementType":             "searchableinput",
+            "displayLabelID":          "MFG_PART_NUMBER",
+            "isVisible":               true,
+            "drawRedBorder":           false,
+            "isReadOnly":              true,
+            "dataSourceName":          "ncRecord",
+            "bindValue":               "mfgPartNumber",
+            "ngChangeEventName":       "dataModified",
+            "ngClickEventName":        "openMfgPartFindForm",
+            "isLockIconVisible":       false,
+            "isRequiredIconVisible":   false,
+            "isLookupIconVisible":     false,
+            "isNullIconVisible":       false,
             "isValidationIconVisible": false
         },
         {
-            "id": "operationCode",
-            "elementType": "searchableinput",
-            "displayLabelID": "OPERATION_CODE",
-            "isVisible": true,
-            "drawRedBorder": false,
-            "isReadOnly": false,
-            "dataSourceName": "ncRecord",
-            "bindValue": "operationCode",
-            "ngClickEventName": "openOperationFindForm",
-            "ngChangeEventName": "dataModified",
-            "isLockIconVisible": true,
-            "isRequiredIconVisible": false,
-            "isLookupIconVisible": true,
-            "isNullIconVisible": true,
+            "id":                      "operationCode",
+            "elementType":             "searchableinput",
+            "displayLabelID":          "OPERATION_CODE",
+            "isVisible":               true,
+            "drawRedBorder":           false,
+            "isReadOnly":              false,
+            "dataSourceName":          "ncRecord",
+            "bindValue":               "operationCode",
+            "ngClickEventName":        "openOperationFindForm",
+            "ngChangeEventName":       "dataModified",
+            "isLockIconVisible":       true,
+            "isRequiredIconVisible":   false,
+            "isLookupIconVisible":     true,
+            "isNullIconVisible":       true,
             "isValidationIconVisible": true
         },
         {
-            "id": "stepOrder",
-            "elementType": "number",
-            "displayLabelID": "STEP_ORDER",
-            "isVisible": true,
-            "drawRedBorder": false,
-            "isReadOnly": false,
-            "dataSourceName": "ncRecord",
-            "bindValue": "stepOrder",
-            "ngChangeEventName": "dataModified",
-            "isLockIconVisible": false,
-            "isRequiredIconVisible": true,
-            "isLookupIconVisible": false,
-            "isNullIconVisible": false,
+            "id":                      "stepOrder",
+            "elementType":             "number",
+            "displayLabelID":          "STEP_ORDER",
+            "isVisible":               true,
+            "drawRedBorder":           false,
+            "isReadOnly":              false,
+            "dataSourceName":          "ncRecord",
+            "bindValue":               "stepOrder",
+            "ngChangeEventName":       "dataModified",
+            "isLockIconVisible":       false,
+            "isRequiredIconVisible":   true,
+            "isLookupIconVisible":     false,
+            "isNullIconVisible":       false,
             "isValidationIconVisible": false
         },
         {
-            "id": "stepOrderSub",
-            "elementType": "number",
-            "displayLabelID": "SUB_STEP_ORDER",
-            "isVisible": true,
-            "drawRedBorder": false,
-            "isReadOnly": false,
-            "dataSourceName": "ncRecord",
-            "bindValue": "stepOrderSub",
-            "ngChangeEventName": "dataModified",
-            "isLockIconVisible": false,
-            "isRequiredIconVisible": true,
-            "isLookupIconVisible": false,
-            "isNullIconVisible": false,
+            "id":                      "stepOrderSub",
+            "elementType":             "number",
+            "displayLabelID":          "SUB_STEP_ORDER",
+            "isVisible":               true,
+            "drawRedBorder":           false,
+            "isReadOnly":              false,
+            "dataSourceName":          "ncRecord",
+            "bindValue":               "stepOrderSub",
+            "ngChangeEventName":       "dataModified",
+            "isLockIconVisible":       false,
+            "isRequiredIconVisible":   true,
+            "isLookupIconVisible":     false,
+            "isNullIconVisible":       false,
             "isValidationIconVisible": false
         },
         {
-            "id": "workCenter",
-            "elementType": "searchableinput",
-            "displayLabelID": "WORK_CENTER",
-            "isVisible": true,
-            "drawRedBorder": false,
-            "isReadOnly": false,
-            "dataSourceName": "ncRecord",
-            "bindValue": "workCenter",
-            "ngChangeEventName": "dataModified",
-            "ngClickEventName": "openWorkCenterFindForm",
-            "isLockIconVisible": true,
-            "isRequiredIconVisible": false,
-            "isLookupIconVisible": true,
-            "isNullIconVisible": true,
+            "id":                      "workCenter",
+            "elementType":             "searchableinput",
+            "displayLabelID":          "WORK_CENTER",
+            "isVisible":               true,
+            "drawRedBorder":           false,
+            "isReadOnly":              false,
+            "dataSourceName":          "ncRecord",
+            "bindValue":               "workCenter",
+            "ngChangeEventName":       "dataModified",
+            "ngClickEventName":        "openWorkCenterFindForm",
+            "isLockIconVisible":       true,
+            "isRequiredIconVisible":   false,
+            "isLookupIconVisible":     true,
+            "isNullIconVisible":       true,
             "isValidationIconVisible": true
         },
         {
-            "id": "ncInspector",
-            "elementType": "input",
-            "displayLabelID": "AUTHOR",
-            "isVisible": true,
-            "drawRedBorder": false,
-            "isReadOnly": true, // never editable
-            "dataSourceName": "ncRecord",
-            "bindValue": "ncInspector",
-            "isDrilldown": true,
+            "id":                      "ncInspector",
+            "elementType":             "input",
+            "displayLabelID":          "AUTHOR",
+            "isVisible":               true,
+            "drawRedBorder":           false,
+            "isReadOnly":              true, // never editable
+            "dataSourceName":          "ncRecord",
+            "bindValue":               "ncInspector",
+            "isDrilldown":             true,
             "drilldownClickEventName": "drilldownAuthor",
-            "isLockIconVisible": false,
-            "isRequiredIconVisible": false,
-            "isLookupIconVisible": false,
-            "isNullIconVisible": false,
+            "isLockIconVisible":       false,
+            "isRequiredIconVisible":   false,
+            "isLookupIconVisible":     false,
+            "isNullIconVisible":       false,
             "isValidationIconVisible": false
         },
         {
-            "id": "ncDateCreat",
-            "elementType": "date",
-            "displayLabelID": "DATE_CREATED",
-            "isVisible": true,
-            "drawRedBorder": false,
-            "isReadOnly": true,
-            "dataSourceName": "ncRecord",
-            "bindValue": "ncDateCreat",
-            "ngChangeEventName": "dataModified",
-            "isLockIconVisible": true,
-            "isRequiredIconVisible": false,
-            "isLookupIconVisible": false,
-            "isNullIconVisible": false,
+            "id":                      "ncDateCreat",
+            "elementType":             "date",
+            "displayLabelID":          "DATE_CREATED",
+            "isVisible":               true,
+            "drawRedBorder":           false,
+            "isReadOnly":              true,
+            "dataSourceName":          "ncRecord",
+            "bindValue":               "ncDateCreat",
+            "ngChangeEventName":       "dataModified",
+            "isLockIconVisible":       true,
+            "isRequiredIconVisible":   false,
+            "isLookupIconVisible":     false,
+            "isNullIconVisible":       false,
             "isValidationIconVisible": false
         },
         {
-            "id": "dueDate",
-            "elementType": "date",
-            "displayLabelID": "DATE_DUE",
-            "isVisible": true,
-            "drawRedBorder": false,
-            "isReadOnly": true,
-            "dataSourceName": "ncRecord",
-            "bindValue": "dueDate",
-            "ngChangeEventName": "dataModified",
-            "isLockIconVisible": true,
-            "isRequiredIconVisible": false,
-            "isLookupIconVisible": false,
-            "isNullIconVisible": false,
+            "id":                      "dueDate",
+            "elementType":             "date",
+            "displayLabelID":          "DATE_DUE",
+            "isVisible":               true,
+            "drawRedBorder":           false,
+            "isReadOnly":              true,
+            "dataSourceName":          "ncRecord",
+            "bindValue":               "dueDate",
+            "ngChangeEventName":       "dataModified",
+            "isLockIconVisible":       true,
+            "isRequiredIconVisible":   false,
+            "isLookupIconVisible":     false,
+            "isNullIconVisible":       false,
             "isValidationIconVisible": false
         },
         {
-            "id": "ncDocumentPriority",
-            "elementType": "dropdown",
-            "displayLabelID": "PRIORITY",
-            "isVisible": true,
-            "drawRedBorder": false,
-            "isReadOnly": false,
-            "dataSourceName": "ncRecord",
-            "bindValue": "ncDocumentPriority",
-            "dropdownselection": "docPriorityList",
-            "ngChangeEventName": "dataModified",
-            "isLockIconVisible": false,
-            "isRequiredIconVisible": false,
-            "isLookupIconVisible": false,
-            "isNullIconVisible": false,
+            "id":                      "ncDocumentPriority",
+            "elementType":             "dropdown",
+            "displayLabelID":          "PRIORITY",
+            "isVisible":               true,
+            "drawRedBorder":           false,
+            "isReadOnly":              false,
+            "dataSourceName":          "ncRecord",
+            "bindValue":               "ncDocumentPriority",
+            "dropdownselection":       "docPriorityList",
+            "ngChangeEventName":       "dataModified",
+            "isLockIconVisible":       false,
+            "isRequiredIconVisible":   false,
+            "isLookupIconVisible":     false,
+            "isNullIconVisible":       false,
             "isValidationIconVisible": false
         },
         ];
-        this.quantityView = [{
-            "id": "ncLotQty",
-            "elementType": "number",
-            "displayLabelID": "LOT",
-            "isVisible": true,
-            "drawRedBorder": false,
-            "isReadOnly": false,
-            "dataSourceName": "ncRecord",
-            "bindValue": "ncLotQty",
-            "ngChangeEventName": "dataModified",
-            "isLockIconVisible": true,
-            "isRequiredIconVisible": false,
-            "isLookupIconVisible": false,
-            "isNullIconVisible": false,
+        this.quantityView = [ {
+            "id":                      "ncLotQty",
+            "elementType":             "number",
+            "displayLabelID":          "LOT",
+            "isVisible":               true,
+            "drawRedBorder":           false,
+            "isReadOnly":              false,
+            "dataSourceName":          "ncRecord",
+            "bindValue":               "ncLotQty",
+            "ngChangeEventName":       "dataModified",
+            "isLockIconVisible":       true,
+            "isRequiredIconVisible":   false,
+            "isLookupIconVisible":     false,
+            "isNullIconVisible":       false,
             "isValidationIconVisible": false,
-            "numMinValue": 0,
-            "ngBlurEventName": "positiveValue"
+            "numMinValue":             0,
+            "ngBlurEventName":         "positiveValue"
         },
         {
-            "id": "ncQtyInsp",
-            "elementType": "number",
-            "displayLabelID": "INSPECTED",
-            "isVisible": true,
-            "drawRedBorder": false,
-            "isReadOnly": false,
-            "dataSourceName": "ncRecord",
-            "bindValue": "ncQtyInsp",
-            "ngChangeEventName": "dataModified",
-            "isLockIconVisible": false,
-            "isRequiredIconVisible": true,
-            "isLookupIconVisible": false,
-            "isNullIconVisible": false,
+            "id":                      "ncQtyInsp",
+            "elementType":             "number",
+            "displayLabelID":          "INSPECTED",
+            "isVisible":               true,
+            "drawRedBorder":           false,
+            "isReadOnly":              false,
+            "dataSourceName":          "ncRecord",
+            "bindValue":               "ncQtyInsp",
+            "ngChangeEventName":       "dataModified",
+            "isLockIconVisible":       false,
+            "isRequiredIconVisible":   true,
+            "isLookupIconVisible":     false,
+            "isNullIconVisible":       false,
             "isValidationIconVisible": false,
-            "numMinValue": 0,
-            "ngBlurEventName": "positiveValue"
+            "numMinValue":             0,
+            "ngBlurEventName":         "positiveValue"
         },
         {
-            "id": "ncQtyNc",
-            "elementType": "number",
-            "displayLabelID": "NONCONFORMING",
-            "isVisible": true,
-            "drawRedBorder": false,
-            "isReadOnly": false,
-            "dataSourceName": "ncRecord",
-            "bindValue": "ncQtyNc",
-            "ngChangeEventName": "dataModified",
-            "isLockIconVisible": false,
-            "isRequiredIconVisible": false,
-            "isLookupIconVisible": false,
-            "isNullIconVisible": false,
+            "id":                      "ncQtyNc",
+            "elementType":             "number",
+            "displayLabelID":          "NONCONFORMING",
+            "isVisible":               true,
+            "drawRedBorder":           false,
+            "isReadOnly":              false,
+            "dataSourceName":          "ncRecord",
+            "bindValue":               "ncQtyNc",
+            "ngChangeEventName":       "dataModified",
+            "isLockIconVisible":       false,
+            "isRequiredIconVisible":   false,
+            "isLookupIconVisible":     false,
+            "isNullIconVisible":       false,
             "isValidationIconVisible": false,
-            "numMinValue": 0,
-            "ngBlurEventName": "positiveValue"
+            "numMinValue":             0,
+            "ngBlurEventName":         "positiveValue"
         },
         {
-            "id": "ncPnCost",
-            "elementType": "number",
-            "displayLabelID": "PART_STANDARD_COST",
-            "isVisible": true,
-            "drawRedBorder": false,
-            "isReadOnly": false, // never editable
-            "dataSourceName": "ncRecord",
-            "bindValue": "ncPnCost",
-            "ngChangeEventName": "dataModified",
-            "isLockIconVisible": false,
-            "isRequiredIconVisible": false,
-            "isLookupIconVisible": false,
-            "isNullIconVisible": false,
+            "id":                      "ncPnCost",
+            "elementType":             "number",
+            "displayLabelID":          "PART_STANDARD_COST",
+            "isVisible":               true,
+            "drawRedBorder":           false,
+            "isReadOnly":              false, // never editable
+            "dataSourceName":          "ncRecord",
+            "bindValue":               "ncPnCost",
+            "ngChangeEventName":       "dataModified",
+            "isLockIconVisible":       false,
+            "isRequiredIconVisible":   false,
+            "isLookupIconVisible":     false,
+            "isNullIconVisible":       false,
             "isValidationIconVisible": false
         },
         {
-            "id": "partExtendedCost",
-            "elementType": "number",
-            "displayLabelID": "PART_EXTENDED_COST",
-            "isVisible": true,
-            "drawRedBorder": false,
-            "isReadOnly": false, // never editable
-            "dataSourceName": "ncRecord",
-            "bindValue": "partExtendedCost",
-            "ngChangeEventName": "dataModified",
-            "isLockIconVisible": false,
-            "isRequiredIconVisible": false,
-            "isLookupIconVisible": false,
-            "isNullIconVisible": false,
+            "id":                      "partExtendedCost",
+            "elementType":             "number",
+            "displayLabelID":          "PART_EXTENDED_COST",
+            "isVisible":               true,
+            "drawRedBorder":           false,
+            "isReadOnly":              false, // never editable
+            "dataSourceName":          "ncRecord",
+            "bindValue":               "partExtendedCost",
+            "ngChangeEventName":       "dataModified",
+            "isLockIconVisible":       false,
+            "isRequiredIconVisible":   false,
+            "isLookupIconVisible":     false,
+            "isNullIconVisible":       false,
             "isValidationIconVisible": false
         }
 
         ];
-        this.partView = [{
-            "id": "ncPn",
-            "elementType": "searchableinput",
-            "displayLabelID": "PART_NUMBER",
-            "isVisible": true,
-            "drawRedBorder": false,
-            "isReadOnly": false,
-            "dataSourceName": "ncRecord",
-            "bindValue": "ncPn",
-            "ngClickEventName": "insertPartNumber",
-            "ngBlurEventName": "findPartNumberDetails",
-            "ngChangeEventName": "dataModified",
-            "isLockIconVisible": true,
-            "isRequiredIconVisible": false,
-            "isLookupIconVisible": true,
-            "isNullIconVisible": true,
+        this.partView = [ {
+            "id":                      "ncPn",
+            "elementType":             "searchableinput",
+            "displayLabelID":          "PART_NUMBER",
+            "isVisible":               true,
+            "drawRedBorder":           false,
+            "isReadOnly":              false,
+            "dataSourceName":          "ncRecord",
+            "bindValue":               "ncPn",
+            "ngClickEventName":        "insertPartNumber",
+            "ngBlurEventName":         "findPartNumberDetails",
+            "ngChangeEventName":       "dataModified",
+            "isLockIconVisible":       true,
+            "isRequiredIconVisible":   false,
+            "isLookupIconVisible":     true,
+            "isNullIconVisible":       true,
             "isValidationIconVisible": true
         },
         {
-            "id": "ncPnDesc",
-            "elementType": "input",
+            "id":             "ncPnDesc",
+            "elementType":    "input",
             "displayLabelID": "PART_DESCRIPTION",
-            "isVisible": true,
-            "drawRedBorder": false,
-            "isReadOnly": true, // never editable
+            "isVisible":      true,
+            "drawRedBorder":  false,
+            "isReadOnly":     true, // never editable
             "dataSourceName": "ncRecord",
-            "bindValue": "ncPnDesc",
+            "bindValue":      "ncPnDesc",
         },
         {
-            "id": "ncPnRev",
-            "elementType": "input",
-            "displayLabelID": "PART_REVISION",
-            "isVisible": true,
-            "drawRedBorder": false,
-            "isReadOnly": true, // never editable
-            "dataSourceName": "ncRecord",
-            "bindValue": "ncPnRev",
-            "isLockIconVisible": false,
-            "isRequiredIconVisible": true,
-            "isLookupIconVisible": false,
-            "isNullIconVisible": false,
+            "id":                      "ncPnRev",
+            "elementType":             "input",
+            "displayLabelID":          "PART_REVISION",
+            "isVisible":               true,
+            "drawRedBorder":           false,
+            "isReadOnly":              true, // never editable
+            "dataSourceName":          "ncRecord",
+            "bindValue":               "ncPnRev",
+            "isLockIconVisible":       false,
+            "isRequiredIconVisible":   true,
+            "isLookupIconVisible":     false,
+            "isNullIconVisible":       false,
             "isValidationIconVisible": false
         },
         {
-            "id": "ncCommodity",
-            "elementType": "input",
-            "displayLabelID": "COMMODITY_CODE",
-            "isVisible": true,
-            "drawRedBorder": false,
-            "isReadOnly": true, // never editable
-            "dataSourceName": "ncRecord",
-            "bindValue": "ncCommodity",
-            "isLockIconVisible": false,
-            "isRequiredIconVisible": false,
-            "isLookupIconVisible": false,
-            "isNullIconVisible": false,
+            "id":                      "ncCommodity",
+            "elementType":             "input",
+            "displayLabelID":          "COMMODITY_CODE",
+            "isVisible":               true,
+            "drawRedBorder":           false,
+            "isReadOnly":              true, // never editable
+            "dataSourceName":          "ncRecord",
+            "bindValue":               "ncCommodity",
+            "isLockIconVisible":       false,
+            "isRequiredIconVisible":   false,
+            "isLookupIconVisible":     false,
+            "isNullIconVisible":       false,
             "isValidationIconVisible": false
         },
         {
-            "id": "ncModelNumber",
-            "elementType": "input",
-            "displayLabelID": "NC_MODEL_NUMBER",
-            "isVisible": true,
-            "drawRedBorder": false,
-            "isReadOnly": true, // never editable
-            "dataSourceName": "ncRecord",
-            "bindValue": "ncModelNumber",
-            "isLockIconVisible": false,
-            "isRequiredIconVisible": false,
-            "isLookupIconVisible": false,
-            "isNullIconVisible": false,
+            "id":                      "ncModelNumber",
+            "elementType":             "input",
+            "displayLabelID":          "NC_MODEL_NUMBER",
+            "isVisible":               true,
+            "drawRedBorder":           false,
+            "isReadOnly":              true, // never editable
+            "dataSourceName":          "ncRecord",
+            "bindValue":               "ncModelNumber",
+            "isLockIconVisible":       false,
+            "isRequiredIconVisible":   false,
+            "isLookupIconVisible":     false,
+            "isNullIconVisible":       false,
             "isValidationIconVisible": false
         },
         {
-            "id": "ncPartCriticality",
-            "elementType": "dropdown",
-            "displayLabelID": "PART_CRITICALITY",
-            "isVisible": true,
-            "drawRedBorder": false,
-            "isReadOnly": false,
-            "dataSourceName": "ncRecord",
-            "bindValue": "ncPartCriticality",
-            "dropdownselection": "partCriticalityList",
-            "ngChangeEventName": "dataModified",
-            "isLockIconVisible": true,
-            "isRequiredIconVisible": false,
-            "isLookupIconVisible": true,
-            "isNullIconVisible": true,
+            "id":                      "ncPartCriticality",
+            "elementType":             "dropdown",
+            "displayLabelID":          "PART_CRITICALITY",
+            "isVisible":               true,
+            "drawRedBorder":           false,
+            "isReadOnly":              false,
+            "dataSourceName":          "ncRecord",
+            "bindValue":               "ncPartCriticality",
+            "dropdownselection":       "partCriticalityList",
+            "ngChangeEventName":       "dataModified",
+            "isLockIconVisible":       true,
+            "isRequiredIconVisible":   false,
+            "isLookupIconVisible":     true,
+            "isNullIconVisible":       true,
             "isValidationIconVisible": true
         },
         {
-            "id": "partFamily",
-            "elementType": "input",
-            "displayLabelID": "PART_FAMILY",
-            "isVisible": true,
-            "drawRedBorder": false,
-            "isReadOnly": false,
-            "dataSourceName": "ncRecord",
-            "bindValue": "partFamily",
-            "ngChangeEventName": "dataModified",
-            "isLockIconVisible": false,
-            "isRequiredIconVisible": false,
-            "isLookupIconVisible": true,
-            "isNullIconVisible": true,
+            "id":                      "partFamily",
+            "elementType":             "input",
+            "displayLabelID":          "PART_FAMILY",
+            "isVisible":               true,
+            "drawRedBorder":           false,
+            "isReadOnly":              false,
+            "dataSourceName":          "ncRecord",
+            "bindValue":               "partFamily",
+            "ngChangeEventName":       "dataModified",
+            "isLockIconVisible":       false,
+            "isRequiredIconVisible":   false,
+            "isLookupIconVisible":     true,
+            "isNullIconVisible":       true,
             "isValidationIconVisible": true
         },
         {
-            "id": "mslLevel",
-            "elementType": "input",
-            "displayLabelID": "MOISTURE",
-            "isVisible": true,
-            "drawRedBorder": false,
-            "isReadOnly": true, // never editable
-            "dataSourceName": "ncRecord",
-            "bindValue": "mslLevel",
-            "isLockIconVisible": false,
-            "isRequiredIconVisible": false,
-            "isLookupIconVisible": false,
-            "isNullIconVisible": false,
+            "id":                      "mslLevel",
+            "elementType":             "input",
+            "displayLabelID":          "MOISTURE",
+            "isVisible":               true,
+            "drawRedBorder":           false,
+            "isReadOnly":              true, // never editable
+            "dataSourceName":          "ncRecord",
+            "bindValue":               "mslLevel",
+            "isLockIconVisible":       false,
+            "isRequiredIconVisible":   false,
+            "isLookupIconVisible":     false,
+            "isNullIconVisible":       false,
             "isValidationIconVisible": false
         },
         {
-            "id": "unitOfMeasure",
-            "elementType": "input",
-            "displayLabelID": "UNIT_OF_MEASURE",
-            "isVisible": true,
-            "drawRedBorder": false,
-            "isReadOnly": true, // never editable
-            "dataSourceName": "ncRecord",
-            "bindValue": "unitOfMeasure",
-            "isLockIconVisible": false,
-            "isRequiredIconVisible": false,
-            "isLookupIconVisible": false,
-            "isNullIconVisible": false,
+            "id":                      "unitOfMeasure",
+            "elementType":             "input",
+            "displayLabelID":          "UNIT_OF_MEASURE",
+            "isVisible":               true,
+            "drawRedBorder":           false,
+            "isReadOnly":              true, // never editable
+            "dataSourceName":          "ncRecord",
+            "bindValue":               "unitOfMeasure",
+            "isLockIconVisible":       false,
+            "isRequiredIconVisible":   false,
+            "isLookupIconVisible":     false,
+            "isNullIconVisible":       false,
             "isValidationIconVisible": false
         },
         {
-            "id": "productGroup",
-            "elementType": "searchableinput",
-            "displayLabelID": "PRODUCT_GROUP",
-            "isVisible": true,
-            "drawRedBorder": false,
-            "isReadOnly": true, // never editable
-            "dataSourceName": "ncRecord",
-            "bindValue": "productGroup",
-            "ngChangeEventName": "dataModified",
-            "ngClickEventName": "openProductGroupFindForm",
-            "isLockIconVisible": false,
-            "isRequiredIconVisible": false,
-            "isLookupIconVisible": false,
-            "isNullIconVisible": false,
+            "id":                      "productGroup",
+            "elementType":             "searchableinput",
+            "displayLabelID":          "PRODUCT_GROUP",
+            "isVisible":               true,
+            "drawRedBorder":           false,
+            "isReadOnly":              true, // never editable
+            "dataSourceName":          "ncRecord",
+            "bindValue":               "productGroup",
+            "ngChangeEventName":       "dataModified",
+            "ngClickEventName":        "openProductGroupFindForm",
+            "isLockIconVisible":       false,
+            "isRequiredIconVisible":   false,
+            "isLookupIconVisible":     false,
+            "isNullIconVisible":       false,
             "isValidationIconVisible": false
         },
         {
-            "id": "productSubgroup",
-            "elementType": "searchableinput",
-            "displayLabelID": "PRODUCT_SUB_GROUP",
-            "isVisible": true,
-            "drawRedBorder": false,
-            "isReadOnly": true, // never editable
-            "dataSourceName": "ncRecord",
-            "bindValue": "productSubgroup",
-            "ngChangeEventName": "dataModified",
-            "ngClickEventName": "openProductSubGroupFindForm",
-            "isLockIconVisible": false,
-            "isRequiredIconVisible": false,
-            "isLookupIconVisible": false,
-            "isNullIconVisible": false,
+            "id":                      "productSubgroup",
+            "elementType":             "searchableinput",
+            "displayLabelID":          "PRODUCT_SUB_GROUP",
+            "isVisible":               true,
+            "drawRedBorder":           false,
+            "isReadOnly":              true, // never editable
+            "dataSourceName":          "ncRecord",
+            "bindValue":               "productSubgroup",
+            "ngChangeEventName":       "dataModified",
+            "ngClickEventName":        "openProductSubGroupFindForm",
+            "isLockIconVisible":       false,
+            "isRequiredIconVisible":   false,
+            "isLookupIconVisible":     false,
+            "isNullIconVisible":       false,
             "isValidationIconVisible": false
         },
         {
-            "id": "ncEndItemSn",
-            "elementType": "input",
-            "displayLabelID": "END_ITEM_SN",
-            "isVisible": true,
-            "drawRedBorder": false,
-            "isReadOnly": false,
-            "dataSourceName": "ncRecord",
-            "bindValue": "ncEndItemSn",
-            "ngChangeEventName": "dataModified",
-            "isLockIconVisible": false,
-            "isRequiredIconVisible": false,
-            "isLookupIconVisible": false,
-            "isNullIconVisible": false,
+            "id":                      "ncEndItemSn",
+            "elementType":             "input",
+            "displayLabelID":          "END_ITEM_SN",
+            "isVisible":               true,
+            "drawRedBorder":           false,
+            "isReadOnly":              false,
+            "dataSourceName":          "ncRecord",
+            "bindValue":               "ncEndItemSn",
+            "ngChangeEventName":       "dataModified",
+            "isLockIconVisible":       false,
+            "isRequiredIconVisible":   false,
+            "isLookupIconVisible":     false,
+            "isNullIconVisible":       false,
             "isValidationIconVisible": false
         },
         ];
-        this.standardView = [{
-            "id": "ncBuyer",
-            "elementType": "input",
-            "displayLabelID": "BUYER",
-            "isVisible": true,
-            "drawRedBorder": false,
-            "isReadOnly": false,
-            "dataSourceName": "ncRecord",
-            "bindValue": "ncBuyer",
-            "ngChangeEventName": "dataModified",
-            "isDrilldown": true,
+        this.standardView = [ {
+            "id":                      "ncBuyer",
+            "elementType":             "input",
+            "displayLabelID":          "BUYER",
+            "isVisible":               true,
+            "drawRedBorder":           false,
+            "isReadOnly":              false,
+            "dataSourceName":          "ncRecord",
+            "bindValue":               "ncBuyer",
+            "ngChangeEventName":       "dataModified",
+            "isDrilldown":             true,
             "drilldownClickEventName": "drilldownBuyer",
-            "isLockIconVisible": true,
-            "isRequiredIconVisible": false,
-            "isLookupIconVisible": false,
-            "isNullIconVisible": false,
+            "isLockIconVisible":       true,
+            "isRequiredIconVisible":   false,
+            "isLookupIconVisible":     false,
+            "isNullIconVisible":       false,
             "isValidationIconVisible": false
         },
         {
-            "id": "planner",
-            "elementType": "input",
-            "displayLabelID": "PLANNER",
-            "isVisible": true,
-            "drawRedBorder": false,
-            "isReadOnly": false,
-            "dataSourceName": "ncRecord",
-            "bindValue": "planner",
-            "ngChangeEventName": "dataModified",
-            "isDrilldown": true,
+            "id":                      "planner",
+            "elementType":             "input",
+            "displayLabelID":          "PLANNER",
+            "isVisible":               true,
+            "drawRedBorder":           false,
+            "isReadOnly":              false,
+            "dataSourceName":          "ncRecord",
+            "bindValue":               "planner",
+            "ngChangeEventName":       "dataModified",
+            "isDrilldown":             true,
             "drilldownClickEventName": "drilldownPlanner",
-            "isLockIconVisible": true,
-            "isRequiredIconVisible": false,
-            "isLookupIconVisible": false,
-            "isNullIconVisible": false,
+            "isLockIconVisible":       true,
+            "isRequiredIconVisible":   false,
+            "isLookupIconVisible":     false,
+            "isNullIconVisible":       false,
             "isValidationIconVisible": false
         },
         {
-            "id": "customerNumber",
-            "elementType": "searchableinput",
-            "displayLabelID": "CUSTOMER",
-            "isVisible": true,
-            "drawRedBorder": false,
-            "isReadOnly": true,
-            "dataSourceName": "ncRecord",
-            "bindValue": "customerNumber",
-            "ngClickEventName": "openCustomerFindForm",
-            "ngChangeEventName": "dataModified",
-            "isLockIconVisible": true,
-            "isRequiredIconVisible": false,
-            "isLookupIconVisible": true,
-            "isNullIconVisible": true,
+            "id":                      "customerNumber",
+            "elementType":             "searchableinput",
+            "displayLabelID":          "CUSTOMER",
+            "isVisible":               true,
+            "drawRedBorder":           false,
+            "isReadOnly":              true,
+            "dataSourceName":          "ncRecord",
+            "bindValue":               "customerNumber",
+            "ngClickEventName":        "openCustomerFindForm",
+            "ngChangeEventName":       "dataModified",
+            "isLockIconVisible":       true,
+            "isRequiredIconVisible":   false,
+            "isLookupIconVisible":     true,
+            "isNullIconVisible":       true,
             "isValidationIconVisible": true
         },
         {
-            "id": "customerNcnumber",
-            "elementType": "input",
-            "displayLabelID": "CUSTOMER_NC_NUM",
-            "isVisible": true,
-            "drawRedBorder": false,
-            "isReadOnly": false,
-            "dataSourceName": "ncRecord",
-            "bindValue": "customerNcnumber",
-            "ngChangeEventName": "dataModified",
-            "isLockIconVisible": false,
-            "isRequiredIconVisible": false,
-            "isLookupIconVisible": false,
-            "isNullIconVisible": false,
+            "id":                      "customerNcnumber",
+            "elementType":             "input",
+            "displayLabelID":          "CUSTOMER_NC_NUM",
+            "isVisible":               true,
+            "drawRedBorder":           false,
+            "isReadOnly":              false,
+            "dataSourceName":          "ncRecord",
+            "bindValue":               "customerNcnumber",
+            "ngChangeEventName":       "dataModified",
+            "isLockIconVisible":       false,
+            "isRequiredIconVisible":   false,
+            "isLookupIconVisible":     false,
+            "isNullIconVisible":       false,
             "isValidationIconVisible": false
         },
         {
-            "id": "ncDrawNum",
-            "elementType": "input",
-            "displayLabelID": "DRAWING_NUMBER",
-            "isVisible": true,
-            "drawRedBorder": false,
-            "isReadOnly": false,
-            "dataSourceName": "ncRecord",
-            "bindValue": "ncDrawNum",
-            "ngChangeEventName": "dataModified",
-            "isLockIconVisible": false,
-            "isRequiredIconVisible": true,
-            "isLookupIconVisible": false,
-            "isNullIconVisible": false,
+            "id":                      "ncDrawNum",
+            "elementType":             "input",
+            "displayLabelID":          "DRAWING_NUMBER",
+            "isVisible":               true,
+            "drawRedBorder":           false,
+            "isReadOnly":              false,
+            "dataSourceName":          "ncRecord",
+            "bindValue":               "ncDrawNum",
+            "ngChangeEventName":       "dataModified",
+            "isLockIconVisible":       false,
+            "isRequiredIconVisible":   true,
+            "isLookupIconVisible":     false,
+            "isNullIconVisible":       false,
             "isValidationIconVisible": false
         },
         {
-            "id": "ncDrawRev",
-            "elementType": "input",
-            "displayLabelID": "DRAWING_REVISION",
-            "isVisible": true,
-            "drawRedBorder": false,
-            "isReadOnly": false,
-            "dataSourceName": "ncRecord",
-            "bindValue": "ncDrawRev",
-            "ngChangeEventName": "dataModified",
-            "isLockIconVisible": false,
-            "isRequiredIconVisible": true,
-            "isLookupIconVisible": false,
-            "isNullIconVisible": false,
+            "id":                      "ncDrawRev",
+            "elementType":             "input",
+            "displayLabelID":          "DRAWING_REVISION",
+            "isVisible":               true,
+            "drawRedBorder":           false,
+            "isReadOnly":              false,
+            "dataSourceName":          "ncRecord",
+            "bindValue":               "ncDrawRev",
+            "ngChangeEventName":       "dataModified",
+            "isLockIconVisible":       false,
+            "isRequiredIconVisible":   true,
+            "isLookupIconVisible":     false,
+            "isNullIconVisible":       false,
             "isValidationIconVisible": false
         },
         {
-            "id": "ncReferenceDoc",
-            "elementType": "input",
-            "displayLabelID": "REFERENCE_DOCUMENT",
-            "isVisible": true,
-            "drawRedBorder": false,
-            "isReadOnly": false,
-            "dataSourceName": "ncRecord",
-            "bindValue": "ncReferenceDoc",
-            "ngChangeEventName": "dataModified",
-            "isLockIconVisible": false,
-            "isRequiredIconVisible": true,
-            "isLookupIconVisible": false,
-            "isNullIconVisible": false,
+            "id":                      "ncReferenceDoc",
+            "elementType":             "input",
+            "displayLabelID":          "REFERENCE_DOCUMENT",
+            "isVisible":               true,
+            "drawRedBorder":           false,
+            "isReadOnly":              false,
+            "dataSourceName":          "ncRecord",
+            "bindValue":               "ncReferenceDoc",
+            "ngChangeEventName":       "dataModified",
+            "isLockIconVisible":       false,
+            "isRequiredIconVisible":   true,
+            "isLookupIconVisible":     false,
+            "isNullIconVisible":       false,
             "isValidationIconVisible": false
         },
         {
-            "id": "manufacturer",
-            "elementType": "searchableinput",
-            "displayLabelID": "MANUFACTURER",
-            "isVisible": true,
-            "drawRedBorder": false,
-            "isReadOnly": false,
-            "dataSourceName": "ncRecord",
-            "bindValue": "manufacturer",
-            "ngChangeEventName": "dataModified",
-            "ngClickEventName": "openManufacturerFindForm",
-            "isLockIconVisible": true,
-            "isRequiredIconVisible": false,
-            "isLookupIconVisible": true,
-            "isNullIconVisible": true,
+            "id":                      "manufacturer",
+            "elementType":             "searchableinput",
+            "displayLabelID":          "MANUFACTURER",
+            "isVisible":               true,
+            "drawRedBorder":           false,
+            "isReadOnly":              false,
+            "dataSourceName":          "ncRecord",
+            "bindValue":               "manufacturer",
+            "ngChangeEventName":       "dataModified",
+            "ngClickEventName":        "openManufacturerFindForm",
+            "isLockIconVisible":       true,
+            "isRequiredIconVisible":   false,
+            "isLookupIconVisible":     true,
+            "isNullIconVisible":       true,
             "isValidationIconVisible": true
         },
         {
-            "id": "ncContract",
-            "elementType": "searchableinput",
-            "displayLabelID": "CONTRACT",
-            "isVisible": true,
-            "drawRedBorder": false,
-            "isReadOnly": false,
-            "dataSourceName": "ncRecord",
-            "bindValue": "ncContract",
-            "ngChangeEventName": "dataModified",
-            "ngClickEventName": "openContractFindForm",
-            "isLockIconVisible": true,
-            "isRequiredIconVisible": false,
-            "isLookupIconVisible": true,
-            "isNullIconVisible": true,
+            "id":                      "ncContract",
+            "elementType":             "searchableinput",
+            "displayLabelID":          "CONTRACT",
+            "isVisible":               true,
+            "drawRedBorder":           false,
+            "isReadOnly":              false,
+            "dataSourceName":          "ncRecord",
+            "bindValue":               "ncContract",
+            "ngChangeEventName":       "dataModified",
+            "ngClickEventName":        "openContractFindForm",
+            "isLockIconVisible":       true,
+            "isRequiredIconVisible":   false,
+            "isLookupIconVisible":     true,
+            "isNullIconVisible":       true,
             "isValidationIconVisible": true
         },
         {
-            "id": "ncProject",
-            "elementType": "searchableinput",
-            "displayLabelID": "PROJECT",
-            "isVisible": true,
-            "drawRedBorder": false,
-            "isReadOnly": false,
-            "dataSourceName": "ncRecord",
-            "bindValue": "ncProject",
-            "ngChangeEventName": "dataModified",
-            "ngClickEventName": "openProjectFindForm",
-            "isLockIconVisible": true,
-            "isRequiredIconVisible": false,
-            "isLookupIconVisible": true,
-            "isNullIconVisible": true,
+            "id":                      "ncProject",
+            "elementType":             "searchableinput",
+            "displayLabelID":          "PROJECT",
+            "isVisible":               true,
+            "drawRedBorder":           false,
+            "isReadOnly":              false,
+            "dataSourceName":          "ncRecord",
+            "bindValue":               "ncProject",
+            "ngChangeEventName":       "dataModified",
+            "ngClickEventName":        "openProjectFindForm",
+            "isLockIconVisible":       true,
+            "isRequiredIconVisible":   false,
+            "isLookupIconVisible":     true,
+            "isNullIconVisible":       true,
             "isValidationIconVisible": true
         },
         {
-            "id": "ncPriority",
-            "elementType": "input",
-            "displayLabelID": "PRIORITY_RATING",
-            "isVisible": true,
-            "drawRedBorder": false,
-            "isReadOnly": false,
-            "dataSourceName": "ncRecord",
-            "bindValue": "ncPriority",
-            "ngChangeEventName": "dataModified",
-            "isLockIconVisible": true,
-            "isRequiredIconVisible": false,
-            "isLookupIconVisible": false,
-            "isNullIconVisible": false,
+            "id":                      "ncPriority",
+            "elementType":             "input",
+            "displayLabelID":          "PRIORITY_RATING",
+            "isVisible":               true,
+            "drawRedBorder":           false,
+            "isReadOnly":              false,
+            "dataSourceName":          "ncRecord",
+            "bindValue":               "ncPriority",
+            "ngChangeEventName":       "dataModified",
+            "isLockIconVisible":       true,
+            "isRequiredIconVisible":   false,
+            "isLookupIconVisible":     false,
+            "isNullIconVisible":       false,
             "isValidationIconVisible": false
         },
         {
-            "id": "salesOrderNumber",
-            "elementType": "input",
-            "displayLabelID": "SALES_ORDER_NUM",
-            "isVisible": true,
-            "drawRedBorder": false,
-            "isReadOnly": false,
-            "dataSourceName": "ncRecord",
-            "bindValue": "salesOrderNumber",
-            "ngChangeEventName": "dataModified",
-            "isLockIconVisible": false,
-            "isRequiredIconVisible": false,
-            "isLookupIconVisible": false,
-            "isNullIconVisible": false,
+            "id":                      "salesOrderNumber",
+            "elementType":             "input",
+            "displayLabelID":          "SALES_ORDER_NUM",
+            "isVisible":               true,
+            "drawRedBorder":           false,
+            "isReadOnly":              false,
+            "dataSourceName":          "ncRecord",
+            "bindValue":               "salesOrderNumber",
+            "ngChangeEventName":       "dataModified",
+            "isLockIconVisible":       false,
+            "isRequiredIconVisible":   false,
+            "isLookupIconVisible":     false,
+            "isNullIconVisible":       false,
             "isValidationIconVisible": false
         },
         {
-            "id": "salesOrderLineNumber",
-            "elementType": "input",
-            "displayLabelID": "SALES_ORDER_LINE",
-            "isVisible": true,
-            "drawRedBorder": false,
-            "isReadOnly": false,
-            "dataSourceName": "ncRecord",
-            "bindValue": "salesOrderLineNumber",
-            "ngChangeEventName": "dataModified",
-            "isLockIconVisible": false,
-            "isRequiredIconVisible": false,
-            "isLookupIconVisible": false,
-            "isNullIconVisible": false,
+            "id":                      "salesOrderLineNumber",
+            "elementType":             "input",
+            "displayLabelID":          "SALES_ORDER_LINE",
+            "isVisible":               true,
+            "drawRedBorder":           false,
+            "isReadOnly":              false,
+            "dataSourceName":          "ncRecord",
+            "bindValue":               "salesOrderLineNumber",
+            "ngChangeEventName":       "dataModified",
+            "isLockIconVisible":       false,
+            "isRequiredIconVisible":   false,
+            "isLookupIconVisible":     false,
+            "isNullIconVisible":       false,
             "isValidationIconVisible": false
         },
         {
-            "id": "processCode",
-            "elementType": "searchableinput",
-            "displayLabelID": "PROCESS_CODE",
-            "isVisible": true,
-            "drawRedBorder": false,
-            "isReadOnly": false,
-            "dataSourceName": "ncRecord",
-            "bindValue": "processCode",
-            "ngChangeEventName": "dataModified",
-            "ngClickEventName": "openProcessCodeFindForm",
-            "isLockIconVisible": true,
-            "isRequiredIconVisible": false,
-            "isLookupIconVisible": true,
-            "isNullIconVisible": true,
+            "id":                      "processCode",
+            "elementType":             "searchableinput",
+            "displayLabelID":          "PROCESS_CODE",
+            "isVisible":               true,
+            "drawRedBorder":           false,
+            "isReadOnly":              false,
+            "dataSourceName":          "ncRecord",
+            "bindValue":               "processCode",
+            "ngChangeEventName":       "dataModified",
+            "ngClickEventName":        "openProcessCodeFindForm",
+            "isLockIconVisible":       true,
+            "isRequiredIconVisible":   false,
+            "isLookupIconVisible":     true,
+            "isNullIconVisible":       true,
             "isValidationIconVisible": true
         },
         {
-            "id": "fracasIdentifier",
-            "elementType": "dropdown",
-            "displayLabelID": "FRACAS_IDENTIFIER",
-            "isVisible": true,
-            "drawRedBorder": false,
-            "isReadOnly": false,
-            "dataSourceName": "ncRecord",
-            "bindValue": "fracasIdentifier",
-            "dropdownselection": "fracasIdentifierList",
-            "ngChangeEventName": "dataModified",
-            "isLockIconVisible": false,
-            "isRequiredIconVisible": false,
-            "isLookupIconVisible": true,
-            "isNullIconVisible": true,
+            "id":                      "fracasIdentifier",
+            "elementType":             "dropdown",
+            "displayLabelID":          "FRACAS_IDENTIFIER",
+            "isVisible":               true,
+            "drawRedBorder":           false,
+            "isReadOnly":              false,
+            "dataSourceName":          "ncRecord",
+            "bindValue":               "fracasIdentifier",
+            "dropdownselection":       "fracasIdentifierList",
+            "ngChangeEventName":       "dataModified",
+            "isLockIconVisible":       false,
+            "isRequiredIconVisible":   false,
+            "isLookupIconVisible":     true,
+            "isNullIconVisible":       true,
             "isValidationIconVisible": true
         },
         {
-            "id": "ncProgramcode",
-            "elementType": "searchableinput",
-            "displayLabelID": "PROGRAM_CODE",
-            "isVisible": true,
-            "drawRedBorder": false,
-            "isReadOnly": false,
-            "dataSourceName": "ncRecord",
-            "bindValue": "ncProgramcode",
-            "ngChangeEventName": "dataModified",
-            "ngClickEventName": "openProgramFindForm",
-            "isLockIconVisible": true,
-            "isRequiredIconVisible": false,
-            "isLookupIconVisible": true,
-            "isNullIconVisible": true,
+            "id":                      "ncProgramcode",
+            "elementType":             "searchableinput",
+            "displayLabelID":          "PROGRAM_CODE",
+            "isVisible":               true,
+            "drawRedBorder":           false,
+            "isReadOnly":              false,
+            "dataSourceName":          "ncRecord",
+            "bindValue":               "ncProgramcode",
+            "ngChangeEventName":       "dataModified",
+            "ngClickEventName":        "openProgramFindForm",
+            "isLockIconVisible":       true,
+            "isRequiredIconVisible":   false,
+            "isLookupIconVisible":     true,
+            "isNullIconVisible":       true,
             "isValidationIconVisible": true
         },
         {
-            "id": "ncLocation",
-            "elementType": "searchableinput",
-            "displayLabelID": "LOCATION_CODE",
-            "isVisible": true,
-            "drawRedBorder": false,
-            "isReadOnly": false,
-            "dataSourceName": "ncRecord",
-            "bindValue": "ncLocation",
-            "ngChangeEventName": "dataModified",
-            "ngClickEventName": "openLocationFindForm",
-            "isLockIconVisible": true,
-            "isRequiredIconVisible": false,
-            "isLookupIconVisible": true,
-            "isNullIconVisible": true,
+            "id":                      "ncLocation",
+            "elementType":             "searchableinput",
+            "displayLabelID":          "LOCATION_CODE",
+            "isVisible":               true,
+            "drawRedBorder":           false,
+            "isReadOnly":              false,
+            "dataSourceName":          "ncRecord",
+            "bindValue":               "ncLocation",
+            "ngChangeEventName":       "dataModified",
+            "ngClickEventName":        "openLocationFindForm",
+            "isLockIconVisible":       true,
+            "isRequiredIconVisible":   false,
+            "isLookupIconVisible":     true,
+            "isNullIconVisible":       true,
             "isValidationIconVisible": true
         },
         {
-            "id": "ncFactoryCode",
-            "elementType": "searchableinput",
-            "displayLabelID": "FACTORY_CODE",
-            "isVisible": true,
-            "drawRedBorder": false,
-            "isReadOnly": false,
-            "dataSourceName": "ncRecord",
-            "bindValue": "ncFactoryCode",
-            "ngChangeEventName": "dataModified",
-            "ngClickEventName": "openFactoryFindForm",
-            "isLockIconVisible": false,
-            "isRequiredIconVisible": false,
-            "isLookupIconVisible": true,
-            "isNullIconVisible": true,
+            "id":                      "ncFactoryCode",
+            "elementType":             "searchableinput",
+            "displayLabelID":          "FACTORY_CODE",
+            "isVisible":               true,
+            "drawRedBorder":           false,
+            "isReadOnly":              false,
+            "dataSourceName":          "ncRecord",
+            "bindValue":               "ncFactoryCode",
+            "ngChangeEventName":       "dataModified",
+            "ngClickEventName":        "openFactoryFindForm",
+            "isLockIconVisible":       false,
+            "isRequiredIconVisible":   false,
+            "isLookupIconVisible":     true,
+            "isNullIconVisible":       true,
             "isValidationIconVisible": true
         },
         {
-            "id": "ncToolNum",
-            "elementType": "input",
-            "displayLabelID": "TOOL_NUMBER",
-            "isVisible": true,
-            "drawRedBorder": false,
-            "isReadOnly": false,
-            "dataSourceName": "ncRecord",
-            "bindValue": "ncToolNum",
-            "ngChangeEventName": "dataModified",
-            "isLockIconVisible": true,
-            "isRequiredIconVisible": false,
-            "isLookupIconVisible": true,
-            "isNullIconVisible": true,
+            "id":                      "ncToolNum",
+            "elementType":             "input",
+            "displayLabelID":          "TOOL_NUMBER",
+            "isVisible":               true,
+            "drawRedBorder":           false,
+            "isReadOnly":              false,
+            "dataSourceName":          "ncRecord",
+            "bindValue":               "ncToolNum",
+            "ngChangeEventName":       "dataModified",
+            "isLockIconVisible":       true,
+            "isRequiredIconVisible":   false,
+            "isLookupIconVisible":     true,
+            "isNullIconVisible":       true,
             "isValidationIconVisible": true
         },
         {
-            "id": "gtCommRefNum",
-            "elementType": "input",
-            "displayLabelID": "PROCEDURE_CODE",
-            "isVisible": true,
-            "drawRedBorder": false,
-            "isReadOnly": true,
-            "dataSourceName": "ncRecord",
-            "bindValue": "gtCommRefNum",
-            "ngChangeEventName": "dataModified",
-            "isLockIconVisible": false,
-            "isRequiredIconVisible": false,
-            "isLookupIconVisible": false,
-            "isNullIconVisible": false,
+            "id":                      "gtCommRefNum",
+            "elementType":             "input",
+            "displayLabelID":          "PROCEDURE_CODE",
+            "isVisible":               true,
+            "drawRedBorder":           false,
+            "isReadOnly":              true,
+            "dataSourceName":          "ncRecord",
+            "bindValue":               "gtCommRefNum",
+            "ngChangeEventName":       "dataModified",
+            "isLockIconVisible":       false,
+            "isRequiredIconVisible":   false,
+            "isLookupIconVisible":     false,
+            "isNullIconVisible":       false,
             "isValidationIconVisible": false
         },
         {
-            "id": "binLocationCode",
-            "elementType": "input",
-            "displayLabelID": "BIN_LOC_CODE",
-            "isVisible": true,
-            "drawRedBorder": false,
-            "isReadOnly": false,
-            "dataSourceName": "ncRecord",
-            "bindValue": "binLocationCode",
-            "ngChangeEventName": "dataModified",
-            "isLockIconVisible": false,
-            "isRequiredIconVisible": false,
-            "isLookupIconVisible": true,
-            "isNullIconVisible": true,
+            "id":                      "binLocationCode",
+            "elementType":             "input",
+            "displayLabelID":          "BIN_LOC_CODE",
+            "isVisible":               true,
+            "drawRedBorder":           false,
+            "isReadOnly":              false,
+            "dataSourceName":          "ncRecord",
+            "bindValue":               "binLocationCode",
+            "ngChangeEventName":       "dataModified",
+            "isLockIconVisible":       false,
+            "isRequiredIconVisible":   false,
+            "isLookupIconVisible":     true,
+            "isNullIconVisible":       true,
             "isValidationIconVisible": true
         },
         {
-            "id": "ncFailChain",
-            "elementType": "input",
-            "displayLabelID": "FAIL_CHAIN",
-            "isVisible": true,
-            "drawRedBorder": false,
-            "isReadOnly": false,
-            "dataSourceName": "ncRecord",
-            "bindValue": "ncFailChain",
-            "ngChangeEventName": "dataModified",
-            "isLockIconVisible": false,
-            "isRequiredIconVisible": false,
-            "isLookupIconVisible": false,
-            "isNullIconVisible": false,
+            "id":                      "ncFailChain",
+            "elementType":             "input",
+            "displayLabelID":          "FAIL_CHAIN",
+            "isVisible":               true,
+            "drawRedBorder":           false,
+            "isReadOnly":              false,
+            "dataSourceName":          "ncRecord",
+            "bindValue":               "ncFailChain",
+            "ngChangeEventName":       "dataModified",
+            "isLockIconVisible":       false,
+            "isRequiredIconVisible":   false,
+            "isLookupIconVisible":     false,
+            "isNullIconVisible":       false,
             "isValidationIconVisible": false
         },
         {
-            "id": "ncFailChainLvl",
-            "elementType": "input",
-            "displayLabelID": "FAIL_CHAIN_LEVEL",
-            "isVisible": true,
-            "drawRedBorder": false,
-            "isReadOnly": true,
-            "dataSourceName": "ncRecord",
-            "bindValue": "ncFailChainLvl",
+            "id":                "ncFailChainLvl",
+            "elementType":       "input",
+            "displayLabelID":    "FAIL_CHAIN_LEVEL",
+            "isVisible":         true,
+            "drawRedBorder":     false,
+            "isReadOnly":        true,
+            "dataSourceName":    "ncRecord",
+            "bindValue":         "ncFailChainLvl",
             "ngChangeEventName": "dataModified"
         },
         {
-            "id": "modLinkFrom",
-            "elementType": "input",
-            "displayLabelID": "MODULE_CODE",
-            "isVisible": true,
-            "drawRedBorder": false,
-            "isReadOnly": true, // never editable
-            "dataSourceName": "ncRecord",
-            "bindValue": "modLinkFrom",
-            "isLockIconVisible": false,
-            "isRequiredIconVisible": false,
-            "isLookupIconVisible": false,
-            "isNullIconVisible": false,
+            "id":                      "modLinkFrom",
+            "elementType":             "input",
+            "displayLabelID":          "MODULE_CODE",
+            "isVisible":               true,
+            "drawRedBorder":           false,
+            "isReadOnly":              true, // never editable
+            "dataSourceName":          "ncRecord",
+            "bindValue":               "modLinkFrom",
+            "isLockIconVisible":       false,
+            "isRequiredIconVisible":   false,
+            "isLookupIconVisible":     false,
+            "isNullIconVisible":       false,
             "isValidationIconVisible": false
         },
         {
-            "id": "modLinkSn",
-            "elementType": "input",
-            "displayLabelID": "SEQUENCE_NUMBER",
-            "isVisible": true,
-            "drawRedBorder": false,
-            "isReadOnly": true, // never editable
-            "dataSourceName": "ncRecord",
-            "bindValue": "modLinkSn",
-            "isLockIconVisible": false,
-            "isRequiredIconVisible": false,
-            "isLookupIconVisible": false,
-            "isNullIconVisible": false,
+            "id":                      "modLinkSn",
+            "elementType":             "input",
+            "displayLabelID":          "SEQUENCE_NUMBER",
+            "isVisible":               true,
+            "drawRedBorder":           false,
+            "isReadOnly":              true, // never editable
+            "dataSourceName":          "ncRecord",
+            "bindValue":               "modLinkSn",
+            "isLockIconVisible":       false,
+            "isRequiredIconVisible":   false,
+            "isLookupIconVisible":     false,
+            "isNullIconVisible":       false,
             "isValidationIconVisible": false
         },
         {
-            "id": "dmDocRev",
-            "elementType": "input",
-            "displayLabelID": "DM_DOC_REV",
-            "isVisible": true,
-            "drawRedBorder": false,
-            "isReadOnly": true, // never editable
-            "dataSourceName": "ncRecord",
-            "bindValue": "dmDocRev",
-            "ngChangeEventName": "dataModified",
-            "isLockIconVisible": false,
-            "isRequiredIconVisible": false,
-            "isLookupIconVisible": false,
-            "isNullIconVisible": false,
+            "id":                      "dmDocRev",
+            "elementType":             "input",
+            "displayLabelID":          "DM_DOC_REV",
+            "isVisible":               true,
+            "drawRedBorder":           false,
+            "isReadOnly":              true, // never editable
+            "dataSourceName":          "ncRecord",
+            "bindValue":               "dmDocRev",
+            "ngChangeEventName":       "dataModified",
+            "isLockIconVisible":       false,
+            "isRequiredIconVisible":   false,
+            "isLookupIconVisible":     false,
+            "isNullIconVisible":       false,
             "isValidationIconVisible": false
         },
         {
-            "id": "originatingWorkOrder",
-            "elementType": "input",
-            "displayLabelID": "ORIGINATING_WORK_ORDER",
-            "isVisible": true,
-            "drawRedBorder": false,
-            "isReadOnly": true, // never editable
-            "dataSourceName": "ncRecord",
-            "bindValue": "originatingWorkOrder",
-            "ngChangeEventName": "dataModified",
-            "isLockIconVisible": false,
-            "isRequiredIconVisible": false,
-            "isLookupIconVisible": false,
-            "isNullIconVisible": false,
+            "id":                      "originatingWorkOrder",
+            "elementType":             "input",
+            "displayLabelID":          "ORIGINATING_WORK_ORDER",
+            "isVisible":               true,
+            "drawRedBorder":           false,
+            "isReadOnly":              true, // never editable
+            "dataSourceName":          "ncRecord",
+            "bindValue":               "originatingWorkOrder",
+            "ngChangeEventName":       "dataModified",
+            "isLockIconVisible":       false,
+            "isRequiredIconVisible":   false,
+            "isLookupIconVisible":     false,
+            "isNullIconVisible":       false,
             "isValidationIconVisible": false
         },
         ];
@@ -2936,7 +2945,7 @@ class NcIdentificationController extends NonconformanceController {
             this.ncRecord.businessUnit = this.userData.businessUnit;
             this.getDefaultContacts();
         }
-        if (this.domain.isNcCreating) {
+        if (this.domain.isNcCreating || this.dataService.childNcCreating) {
             this.ncRecord.ncInspector = this.userData.loginId;
             this.ncRecord.ncDateCreat = this.getCurrentDate();
             this.ncRecord.customerNumber = this.userData.restrictCustomer;
@@ -2952,26 +2961,26 @@ class NcIdentificationController extends NonconformanceController {
         this.isWorkflowReadOnly = !(this.isWorkflowEnabled && this.ncRecord.ncStatus == "WD" && this.domain.userHasEditAccess);
     }
 
-    serialTracebilityBtn(){
-        if(this.domain && this.domain.ncData && this.domain.ncData.ncStatus == "NEW" && !this.ncRecord.modLinkFrom){
-            if( this.domain.ncData.ncRecord.ncLotControlled == "T" && this.domain.ncData.ncRecord.ncSerials == "T" ){
+    serialTracebilityBtn() {
+        if (this.domain && this.domain.ncData && this.domain.ncData.ncStatus == "NEW" && !this.ncRecord.modLinkFrom) {
+            if ( this.domain.ncData.ncRecord.ncLotControlled == "T" && this.domain.ncData.ncRecord.ncSerials == "T" ) {
                 this.disTraceability = false;
                 this.disSerial = false;
                 this.isTraceBySerial = true;
                 this.isTraceByLotDateHeat = true;
-            }else if( this.domain.ncData.ncRecord.ncSerials == "T" ){
+            } else if ( this.domain.ncData.ncRecord.ncSerials == "T" ) {
                 this.disSerial = false;
                 this.disTraceability = true;
                 this.isTraceBySerial = true;
-            }else if( this.domain.ncData.ncRecord.ncLotControlled == "T" ){
+            } else if ( this.domain.ncData.ncRecord.ncLotControlled == "T" ) {
                 this.disTraceability = false;
                 this.disSerial = true;
                 this.isTraceByLotDateHeat = true;
-            }else{
+            } else {
                 this.disTraceability = true;
                 this.disSerial = true;
             }
-        }else{
+        } else {
             this.disTraceability = true;
             this.disSerial = true;
         }
@@ -3003,18 +3012,18 @@ class NcIdentificationController extends NonconformanceController {
             }
         }
 
-        this.ncRecord.docPriorityList = ["", "1", "2", "3", "4", "5", "6", "7", "8", "9"];
+        this.ncRecord.docPriorityList = [ "", "1", "2", "3", "4", "5", "6", "7", "8", "9" ];
 
         let self = this;
-        this.ncRecord.fracasIdentifierList = [""];
-        this.ncRecord.partCriticalityList = [""];
+        this.ncRecord.fracasIdentifierList = [ "" ];
+        this.ncRecord.partCriticalityList = [ "" ];
 
         if (!super.objectIsEmpty(this.ncData)) {
             if (this.ncData.gfracasIdentifierList) {
                 this.ncData.gfracasIdentifierList.forEach(function (code) {
                     self.ncRecord.fracasIdentifierList.push(code.fracasIdentifier);
                 });
-            } 
+            }
             if (this.ncData.gpartCriticalityList) {
                 this.ncData.gpartCriticalityList.forEach(function (code) {
                     self.ncRecord.partCriticalityList.push(code.partCriticalityCode);
@@ -3022,7 +3031,7 @@ class NcIdentificationController extends NonconformanceController {
             }
         } else {
             let params = {
-                "rStatus": "A",
+                "rStatus":      "A",
                 "businessUnit": this.userData.businessUnit
             };
             this.dataService.getFracasIdentifierList(params).then(data => {
@@ -3048,16 +3057,16 @@ class NcIdentificationController extends NonconformanceController {
     lookUpPO() {
         console.log('ngblur');
 
-        if ((!this.domain.isNcCreating && !this.domain.isNcUpdating) || event.relatedTarget == null || (["ncPo", "ncLn", "releaseNum", "cancel"].indexOf(event.relatedTarget.id) != -1)) {
+        if ((!this.domain.isNcCreating && !this.domain.isNcUpdating) || event.relatedTarget == null || ([ "ncPo", "ncLn", "releaseNum", "cancel" ].indexOf(event.relatedTarget.id) != -1)) {
             return;
         }
 
         if (this.ncRecord && this.ncRecord.ncPo && this.ncRecord.ncLn && (this.ncRecord.releaseNum || this.ncRecord.releaseNum == 0) && (this.ncType.poNumberValidate == "V" || this.ncType.poNumberValidate == "N")) {
             let params = {
                 "businessUnit": this.userData.businessUnit,
-                "poNumber": (this.ncRecord.ncPo).toUpperCase(),
-                "poLine": this.ncRecord.ncLn,
-                "releaseNum": this.ncRecord.releaseNum
+                "poNumber":     (this.ncRecord.ncPo).toUpperCase(),
+                "poLine":       this.ncRecord.ncLn,
+                "releaseNum":   this.ncRecord.releaseNum
             };
 
             this.ncIdentificationService.validatePO(params)
@@ -3146,10 +3155,10 @@ class NcIdentificationController extends NonconformanceController {
                 let uiLayoutString = angular.toJson(uiLayout); //Angular toJson strips out any $$ properties.
 
                 let params = {
-                    "loginId": this.userData.loginId,
-                    "screenName": this.name,
-                    "typeCode": ncType,
-                    "typeRev": typeRev,
+                    "loginId":      this.userData.loginId,
+                    "screenName":   this.name,
+                    "typeCode":     ncType,
+                    "typeRev":      typeRev,
                     "businessUnit": this.userData.businessUnit,
                     "layoutObject": uiLayoutString
                 };
@@ -3171,11 +3180,11 @@ class NcIdentificationController extends NonconformanceController {
             for (let i = 0; i < this.traceBySerialGridData.length; i++) {
                 let element = {
                     "serialNumber": this.traceBySerialGridData[i].serialNumber,
-                    "lotCode": this.traceBySerialGridData[i].lotCode ? this.traceBySerialGridData[i].lotCode : null,
-                    "dateCode": this.traceBySerialGridData[i].dateCode ? this.traceBySerialGridData[i].dateCode : null,
-                    "heatCode": this.traceBySerialGridData[i].heatCode ? this.traceBySerialGridData[i].heatCode : null,
-                    "quantity": this.isTraceBySerial ? 1 : (this.isTraceByLotDateHeat ? this.traceBySerialGridData[i].quantity : 1),
-                    "transactSn": this.traceBySerialGridData[i].transactSn ? this.traceBySerialGridData[i].transactSn : 0
+                    "lotCode":      this.traceBySerialGridData[i].lotCode ? this.traceBySerialGridData[i].lotCode : null,
+                    "dateCode":     this.traceBySerialGridData[i].dateCode ? this.traceBySerialGridData[i].dateCode : null,
+                    "heatCode":     this.traceBySerialGridData[i].heatCode ? this.traceBySerialGridData[i].heatCode : null,
+                    "quantity":     this.isTraceBySerial ? 1 : (this.isTraceByLotDateHeat ? this.traceBySerialGridData[i].quantity : 1),
+                    "transactSn":   this.traceBySerialGridData[i].transactSn ? this.traceBySerialGridData[i].transactSn : 0
                 };
                 this.traceByLotGridData.push(element);
             }
@@ -3226,14 +3235,14 @@ class NcIdentificationController extends NonconformanceController {
 
     saveWorkflow() {
         let params = {
-            "businessUnit": this.ncRecord.businessUnit,
-            "workOrder": this.ncRecord.workOrder,
-            "holdOperationCode": this.currentWorkflow.holdOperationCode,
-            "holdStepOrder": this.currentWorkflow.holdStepOrder,
-            "holdStepOrderSub": this.currentWorkflow.holdStepOrderSub,
+            "businessUnit":        this.ncRecord.businessUnit,
+            "workOrder":           this.ncRecord.workOrder,
+            "holdOperationCode":   this.currentWorkflow.holdOperationCode,
+            "holdStepOrder":       this.currentWorkflow.holdStepOrder,
+            "holdStepOrderSub":    this.currentWorkflow.holdStepOrderSub,
             "reworkOperationCode": this.currentWorkflow.reworkOperationCode,
-            "reworkStepOrder": this.currentWorkflow.reworkStepOrder,
-            "reworkStepOrderSub": this.currentWorkflow.reworkStepOrderSub,
+            "reworkStepOrder":     this.currentWorkflow.reworkStepOrder,
+            "reworkStepOrderSub":  this.currentWorkflow.reworkStepOrderSub,
         };
 
         this.dataService.validateNcWorkFlow(params).then(data => {
@@ -3274,9 +3283,9 @@ class NcIdentificationController extends NonconformanceController {
         if (this.ncRecord.physAccountMtsn) {
             let ncParams = {
                 "businessUnit": this.ncRecord.businessUnit,
-                "moduleType": 'NC',
-                "rStatus": 'A',
-                "mtsn": this.ncRecord.physAccountMtsn
+                "moduleType":   'NC',
+                "rStatus":      'A',
+                "mtsn":         this.ncRecord.physAccountMtsn
             };
             this.dataService.getMemoText(ncParams).then(data => {
                 if (data.data.message) {
@@ -3410,7 +3419,7 @@ class NcIdentificationController extends NonconformanceController {
         };
         gridConfig.height = 200;
         gridConfig.bindingOptions = {
-            "dataSource": 'vm.results',
+            "dataSource":            'vm.results',
             'editing.allowUpdating': 'vm.gridcanedit',
             //'editing.allowDeleting': 'vm.gridcanedit',
             //'editing.allowAdding':   'vm.gridcanedit',
@@ -3436,7 +3445,7 @@ class NcIdentificationController extends NonconformanceController {
                     this.columnValueChanged(e, 'dateCode');
                 }
             }
-        }
+        };
         gridConfig.onSelectionChanged = (e) => {
             $log.info('onSelectionChanged', e);
             //On grid data update this event is getting fired with null selected data
@@ -3476,11 +3485,11 @@ class NcIdentificationController extends NonconformanceController {
         this.loadTraceBySerialGridData();
     }
 
-    loadTraceBySerialGridData(){
+    loadTraceBySerialGridData() {
         if (this.workOrder) {
             this.traceBySerialGridData = this.workOrderSerials;
             this.numberOfSn = this.traceBySerialGridData.length;
-        }else if(this.domain.ncData.serialMaster){
+        } else if (this.domain.ncData.serialMaster) {
             this.traceBySerialGridData = this.domain.ncData.serialMaster;
             this.disOkRemoveSerialBtn = false;
         } else {
@@ -3496,10 +3505,10 @@ class NcIdentificationController extends NonconformanceController {
         };
         gridConfig.height = 350;
         gridConfig.bindingOptions = {
-            "dataSource": 'vm.results',
+            "dataSource":            'vm.results',
             'editing.allowUpdating': 'vm.gridcanedit',
             'editing.allowDeleting': 'vm.gridcanedit',
-            'editing.allowAdding': 'vm.gridcanedit',
+            'editing.allowAdding':   'vm.gridcanedit',
         };
         gridConfig.onEditingStart = (e) => {
             $log.info('onEditingStart', e);
@@ -3598,30 +3607,28 @@ class NcIdentificationController extends NonconformanceController {
     populateNcSerialMaster(gridData) {
         this.serialMasterList = [];
         for (let i = 0; i < gridData.length; i++) {
-            this.createAndUpdateNcSerialMasterList(
-                gridData[i].serialNumber, 
-                gridData[i].dateCode, 
-                gridData[i].heatCode, 
+            this.createAndUpdateNcSerialMasterList(gridData[i].serialNumber,
+                gridData[i].dateCode,
+                gridData[i].heatCode,
                 gridData[i].lotCode,
                 gridData[i].quantity,
                 gridData[i].transactSn);
         }
     }
     createAndUpdateNcSerialMasterList(serialNumber, dateCode, heatCode, lotCode, quantity, transactSn) {
-            let element = {
-                "businessUnit": this.userData.businessUnit,
-                "transactSn": transactSn ? transactSn : 0,
-                "serialNumber": serialNumber ? serialNumber : null,
-                "dateCode": dateCode ? dateCode : null,
-                "heatCode": heatCode ? heatCode : null,
-                "lotCode":  lotCode ? lotCode : null,
-                "quantity": quantity ? quantity : 1,
-                "modLinkTransactSn": null,
-                "modLinkFrom": null
-            };
-            this.serialMasterList.push(element);
-
-        }
+        let element = {
+            "businessUnit":      this.userData.businessUnit,
+            "transactSn":        transactSn ? transactSn : 0,
+            "serialNumber":      serialNumber ? serialNumber : null,
+            "dateCode":          dateCode ? dateCode : null,
+            "heatCode":          heatCode ? heatCode : null,
+            "lotCode":           lotCode ? lotCode : null,
+            "quantity":          quantity ? quantity : 1,
+            "modLinkTransactSn": null,
+            "modLinkFrom":       null
+        };
+        this.serialMasterList.push(element);
+    }
 
     defaultAll() {
         if (this.traceByLotGridData && this.traceByLotGridData.length > 0) {
@@ -3674,7 +3681,7 @@ class NcIdentificationController extends NonconformanceController {
         if (this.ncRecord && this.ncRecord.ncSupplier) {
             let params = {
                 "businessUnit": this.userData.businessUnit,
-                "supplier": this.ncRecord.ncSupplier
+                "supplier":     this.ncRecord.ncSupplier
             };
             this.ncIdentificationService.validateSupplier(params).then(data => {
                 this.ncRecord.siteCodeList = data.siteCodeList ? data.siteCodeList : [];
@@ -3765,7 +3772,7 @@ class NcIdentificationController extends NonconformanceController {
         this.ncRecord.unitOfMeasure = rec.unitOfMeasure;
         this.ncRecord.productGroup = rec.partGroup;
         this.ncRecord.productSubgroup = rec.productSubgroup;
-        this.ncRecord.ncEndItemSn = rec.endingSerialNumber; 
+        this.ncRecord.ncEndItemSn = rec.endingSerialNumber;
         this.loadedPn = this.ncRecord.ncPn;
         this.ncRecord.ncDrawNum = rec.drawingNumber;
     }
@@ -3848,13 +3855,14 @@ class NcIdentificationController extends NonconformanceController {
 
     openLocationForm() {
         angular.element('#locationQuery').modal('show');
+        this.locationFormFrom = "currentPhysAccountability";
         openLocationFindForm(this, this.enums.MODULE_NAME.NC);
     }
 
-    locationFindFormGridClickOK(selectedRow) {
-        this.currentPhysAccountability.ncLocation = selectedRow[0].locateCode;
-        angular.element('#locationQuery').modal('hide');
-    }
+    // locationFindFormGridClickOK(selectedRow) {
+    //     this.currentPhysAccountability.ncLocation = selectedRow[0].locateCode;
+    //     angular.element('#locationQuery').modal('hide');
+    // }
 
     openWorkOrderFindForm() {
         angular.element('#WorkOrderFind').modal('show');
@@ -3873,6 +3881,7 @@ class NcIdentificationController extends NonconformanceController {
     }
 
     openLocationFindForm() {
+        this.locationFormFrom = "iden";
         let findFormParams = {};
         findFormParams.moduleType = "NC";
         findFormParams.useContractToLocation = this.ncType.useContractToLocation;
@@ -3884,8 +3893,13 @@ class NcIdentificationController extends NonconformanceController {
 
     locationFindFormGridClickOK(selectedRow) {
         angular.element('#locationQuery').modal('hide');
-        this.ncRecord.ncLocation = selectedRow[0].locateCode;
-        this.dataModified();
+        if (this.locationFormFrom == "iden") {
+            this.ncRecord.ncLocation = selectedRow[0].locateCode;
+            this.dataModified();
+        } else if (this.locationFormFrom == "currentPhysAccountability") {
+            this.currentPhysAccountability.ncLocation = selectedRow[0].locateCode;
+        }
+        this.locationFormFrom = "";
     }
 
     openProcessCodeFindForm() {
@@ -3919,7 +3933,7 @@ class NcIdentificationController extends NonconformanceController {
 
     openOperationFindForm() {
         let findFormParams = {};
-        findFormParams.appliesTo = ["APPLIES_TO_NC"];
+        findFormParams.appliesTo = [ "APPLIES_TO_NC" ];
         findFormParams.useFactoryToOperation = this.ncType.useFactoryToOperation;
         findFormParams.factory = this.ncRecord.ncFactoryCode;
         findFormParams.workOrder = this.ncRecord.workOrder;
@@ -4020,7 +4034,7 @@ class NcIdentificationController extends NonconformanceController {
         angular.element('#contractQuery').modal('show');
         openContractFindForm(this);
     }
-    
+
     contractFindFormGridClickOK(selectedRow) {
         angular.element('#contractQuery').modal('hide');
         this.ncRecord.ncContract = selectedRow[0].contract;
@@ -4050,25 +4064,25 @@ class NcIdentificationController extends NonconformanceController {
         }
     }
 
-    getAssociatedReceivers(){
-                let params = {
-                    "ncsn": this.ncRecord.ncsn,
-                    "businessUnit": this.ncRecord.businessUnit
-                };
-                this.ncIdentificationService.getNcMutipleReceivers(params).then(data => {
-                    if (data.message) {
-                        angular.element("#associatedReceiverModal").modal("hide");
-                        this.warningMessage = data.message;
-                        angular.element("#warningMessNcIdent").modal("show");
-                    } else {
-                        if (data.ncMutipleReceiversList) {
-                            this.assocaitedReceiversGridData = data.ncMutipleReceiversList;
-                        } else {
-                            this.assocaitedReceiversGridData = [];
-                        }
-                    }
-                });
+    getAssociatedReceivers() {
+        let params = {
+            "ncsn":         this.ncRecord.ncsn,
+            "businessUnit": this.ncRecord.businessUnit
+        };
+        this.ncIdentificationService.getNcMutipleReceivers(params).then(data => {
+            if (data.message) {
+                angular.element("#associatedReceiverModal").modal("hide");
+                this.warningMessage = data.message;
+                angular.element("#warningMessNcIdent").modal("show");
+            } else {
+                if (data.ncMutipleReceiversList) {
+                    this.assocaitedReceiversGridData = data.ncMutipleReceiversList;
+                } else {
+                    this.assocaitedReceiversGridData = [];
+                }
             }
+        });
+    }
 
     getAssociatedReceiversGridConfig() {
         let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
@@ -4215,22 +4229,22 @@ class NcIdentificationController extends NonconformanceController {
         for (let i = 0; i < this.assocaitedReceiversGridData.length; i++) {
             let ncMutipleReceivers = {
                 "ncMultipleReceiversPk": this.assocaitedReceiversGridData[i].ncMultipleReceiversPk,
-                "ncsn": this.assocaitedReceiversGridData[i].ncsn,
-                "receiverNum": this.assocaitedReceiversGridData[i].receiverNum,
-                "poNumber": this.assocaitedReceiversGridData[i].poNumber,
-                "lineNumber": this.assocaitedReceiversGridData[i].lineNumber,
-                "businessUnit": this.assocaitedReceiversGridData[i].businessUnit,
-                "addedReceiverQty": this.assocaitedReceiversGridData[i].addedReceiverQty,
-                "releaseNum": this.assocaitedReceiversGridData[i].releaseNum,
-                "lotQty": this.assocaitedReceiversGridData[i].lotQty
+                "ncsn":                  this.assocaitedReceiversGridData[i].ncsn,
+                "receiverNum":           this.assocaitedReceiversGridData[i].receiverNum,
+                "poNumber":              this.assocaitedReceiversGridData[i].poNumber,
+                "lineNumber":            this.assocaitedReceiversGridData[i].lineNumber,
+                "businessUnit":          this.assocaitedReceiversGridData[i].businessUnit,
+                "addedReceiverQty":      this.assocaitedReceiversGridData[i].addedReceiverQty,
+                "releaseNum":            this.assocaitedReceiversGridData[i].releaseNum,
+                "lotQty":                this.assocaitedReceiversGridData[i].lotQty
             };
             ncMultipleReceiverList.push(ncMutipleReceivers);
         }
         let params = {
             "ncMultipleReceiverList": ncMultipleReceiverList,
-            "ncsn": this.ncRecord.ncsn,
-            "businessUnit": this.ncRecord.businessUnit,
-            "ncRecord": nonconform
+            "ncsn":                   this.ncRecord.ncsn,
+            "businessUnit":           this.ncRecord.businessUnit,
+            "ncRecord":               nonconform
         };
         this.ncIdentificationService.saveNcMutipleReceivers(params).then(data => {
             this.refreshAssociatedReceiverGridData(data);
@@ -4258,15 +4272,15 @@ class NcIdentificationController extends NonconformanceController {
         if (this.newlyAddedReceiverRow.isLotControlled || this.newlyAddedReceiverRow.isSerialized || this.newlyAddedReceiverRow.isLotAndSerialized) {
             this.tracebilityMode = 'RI';
             let params = {
-                "businessUnit": this.newlyAddedReceiverRow.businessUnit,
-                "receiverNum": this.newlyAddedReceiverRow.receiverNum,
-                "isLotControlled": this.newlyAddedReceiverRow.isLotControlled,
-                "isSerialized": this.newlyAddedReceiverRow.isSerialized,
+                "businessUnit":       this.newlyAddedReceiverRow.businessUnit,
+                "receiverNum":        this.newlyAddedReceiverRow.receiverNum,
+                "isLotControlled":    this.newlyAddedReceiverRow.isLotControlled,
+                "isSerialized":       this.newlyAddedReceiverRow.isSerialized,
                 "isLotAndSerialized": this.newlyAddedReceiverRow.isLotAndSerialized
             };
             this.ncIdentificationService.getReceiverTracebility(params).then(data => {
                 if (data.message) {
-
+                    //empty block linting fail
                 } else {
                     if (data.receiverTraceabilityList && data.receiverTraceabilityList.length > 0) {
                         angular.element("#allocateDeallocateTraceableGridModal").modal("show");
@@ -4456,26 +4470,26 @@ class NcIdentificationController extends NonconformanceController {
         for (let i = 0; i < this.assocaitedReceiversGridData.length; i++) {
             let ncMutipleReceivers = {
                 "ncMultipleReceiversPk": this.assocaitedReceiversGridData[i].ncMultipleReceiversPk,
-                "ncsn": this.assocaitedReceiversGridData[i].ncsn,
-                "receiverNum": this.assocaitedReceiversGridData[i].receiverNum,
-                "poNumber": this.assocaitedReceiversGridData[i].poNumber,
-                "lineNumber": this.assocaitedReceiversGridData[i].lineNumber,
-                "businessUnit": this.assocaitedReceiversGridData[i].businessUnit,
-                "addedReceiverQty": this.assocaitedReceiversGridData[i].addedReceiverQty,
-                "releaseNum": this.assocaitedReceiversGridData[i].releaseNum,
-                "lotQty": this.assocaitedReceiversGridData[i].lotQty
+                "ncsn":                  this.assocaitedReceiversGridData[i].ncsn,
+                "receiverNum":           this.assocaitedReceiversGridData[i].receiverNum,
+                "poNumber":              this.assocaitedReceiversGridData[i].poNumber,
+                "lineNumber":            this.assocaitedReceiversGridData[i].lineNumber,
+                "businessUnit":          this.assocaitedReceiversGridData[i].businessUnit,
+                "addedReceiverQty":      this.assocaitedReceiversGridData[i].addedReceiverQty,
+                "releaseNum":            this.assocaitedReceiversGridData[i].releaseNum,
+                "lotQty":                this.assocaitedReceiversGridData[i].lotQty
             };
             ncMultipleReceiverList.push(ncMutipleReceivers);
         }
         let params = {
-            "isAutoAllocate": false,
-            "ncsn": this.ncRecord.ncsn,
-            "modLinkFrom": this.ncRecord.modLinkFrom,
-            "businessUnit": this.ncRecord.businessUnit,
-            "ncMultipleReceiverList": ncMultipleReceiverList,
+            "isAutoAllocate":           false,
+            "ncsn":                     this.ncRecord.ncsn,
+            "modLinkFrom":              this.ncRecord.modLinkFrom,
+            "businessUnit":             this.ncRecord.businessUnit,
+            "ncMultipleReceiverList":   ncMultipleReceiverList,
             "receiverTraceabilityList": this.assignGridData,
-            "selectedNcLetterLines": selectedNcLetterLines,
-            "ncRecord": nonconform
+            "selectedNcLetterLines":    selectedNcLetterLines,
+            "ncRecord":                 nonconform
         };
         this.ncIdentificationService.saveReceiverTracebilityToNcSerialMasterAndNcSerialCreate(params).then(data => {
             this.refreshAssociatedReceiverGridData(data);
@@ -4490,27 +4504,27 @@ class NcIdentificationController extends NonconformanceController {
             for (let i = 0; i < this.assocaitedReceiversGridData.length; i++) {
                 let ncMutipleReceivers = {
                     "ncMultipleReceiversPk": this.assocaitedReceiversGridData[i].ncMultipleReceiversPk,
-                    "ncsn": this.assocaitedReceiversGridData[i].ncsn,
-                    "receiverNum": this.assocaitedReceiversGridData[i].receiverNum,
-                    "poNumber": this.assocaitedReceiversGridData[i].poNumber,
-                    "lineNumber": this.assocaitedReceiversGridData[i].lineNumber,
-                    "businessUnit": this.assocaitedReceiversGridData[i].businessUnit,
-                    "addedReceiverQty": this.assocaitedReceiversGridData[i].addedReceiverQty,
-                    "releaseNum": this.assocaitedReceiversGridData[i].releaseNum,
-                    "lotQty": this.assocaitedReceiversGridData[i].lotQty
+                    "ncsn":                  this.assocaitedReceiversGridData[i].ncsn,
+                    "receiverNum":           this.assocaitedReceiversGridData[i].receiverNum,
+                    "poNumber":              this.assocaitedReceiversGridData[i].poNumber,
+                    "lineNumber":            this.assocaitedReceiversGridData[i].lineNumber,
+                    "businessUnit":          this.assocaitedReceiversGridData[i].businessUnit,
+                    "addedReceiverQty":      this.assocaitedReceiversGridData[i].addedReceiverQty,
+                    "releaseNum":            this.assocaitedReceiversGridData[i].releaseNum,
+                    "lotQty":                this.assocaitedReceiversGridData[i].lotQty
                 };
                 ncMultipleReceiverList.push(ncMutipleReceivers);
             }
             let params = {
-                "businessUnit": this.newlyAddedReceiverRow.businessUnit,
-                "receiverNum": this.newlyAddedReceiverRow.receiverNum,
-                "isLotControlled": this.newlyAddedReceiverRow.isLotControlled,
-                "isSerialized": this.newlyAddedReceiverRow.isSerialized,
-                "isLotAndSerialized": this.newlyAddedReceiverRow.isLotAndSerialized,
-                "ncsn": this.ncRecord.ncsn,
-                "modLinkFrom": this.ncRecord.modLinkFrom,
+                "businessUnit":           this.newlyAddedReceiverRow.businessUnit,
+                "receiverNum":            this.newlyAddedReceiverRow.receiverNum,
+                "isLotControlled":        this.newlyAddedReceiverRow.isLotControlled,
+                "isSerialized":           this.newlyAddedReceiverRow.isSerialized,
+                "isLotAndSerialized":     this.newlyAddedReceiverRow.isLotAndSerialized,
+                "ncsn":                   this.ncRecord.ncsn,
+                "modLinkFrom":            this.ncRecord.modLinkFrom,
                 "ncMultipleReceiverList": ncMultipleReceiverList,
-                "ncRecord": nonconform
+                "ncRecord":               nonconform
             };
             this.ncIdentificationService.autoAllocateReceiverTracebility(params).then(data => {
                 this.refreshAssociatedReceiverGridData(data);
@@ -4544,28 +4558,28 @@ class NcIdentificationController extends NonconformanceController {
         }
     }
 
-    getAssociatedWo(){
-            let params = {
-                "ncsn": this.ncRecord.ncsn,
-                "businessUnit": this.ncRecord.businessUnit
-            };
+    getAssociatedWo() {
+        let params = {
+            "ncsn":         this.ncRecord.ncsn,
+            "businessUnit": this.ncRecord.businessUnit
+        };
 
-            this.dataService.getAssociatedWorkOrders(params).then(data => {
-                if (data.data.message) {
-                    this.warningMessage = data.data.message;
-                    angular.element('#warningMessNcIdent').modal('show');
-                } else {
-                    var statusArr = ['NEW', 'SPR', 'WPD', 'WD', 'WCA'];
-                    this.associatedWoListGridConfig = this.getAssociatedWoGridConfig();
-                    this.assocWoReadOnly = (!statusArr.includes(this.ncRecord.ncStatus));
-                    this.addingAssociatedWO = true;
-                    this.associatedWoListGridData = data.data.workOrderList;
-                    this.assocWoCount = this.associatedWoListGridData.length;
-                    this.assocWoIndex = 0;
-                    self.repaintGrid = true;
-                }
-            });
-        }
+        this.dataService.getAssociatedWorkOrders(params).then(data => {
+            if (data.data.message) {
+                this.warningMessage = data.data.message;
+                angular.element('#warningMessNcIdent').modal('show');
+            } else {
+                var statusArr = [ 'NEW', 'SPR', 'WPD', 'WD', 'WCA' ];
+                this.associatedWoListGridConfig = this.getAssociatedWoGridConfig();
+                this.assocWoReadOnly = (!statusArr.includes(this.ncRecord.ncStatus));
+                this.addingAssociatedWO = true;
+                this.associatedWoListGridData = data.data.workOrderList;
+                this.assocWoCount = this.associatedWoListGridData.length;
+                this.assocWoIndex = 0;
+                self.repaintGrid = true;
+            }
+        });
+    }
 
     navigateAssocWo(indexMove) {
         if (indexMove == 0) {
@@ -4581,7 +4595,7 @@ class NcIdentificationController extends NonconformanceController {
     selectWOGridRow(index) {
         if (index > -1) {
             this.assocWoIndex = index;
-            gridSelectRowsByIndexes(this.associatedWoListGridContainer, [this.assocWoIndex]);
+            gridSelectRowsByIndexes(this.associatedWoListGridContainer, [ this.assocWoIndex ]);
             this.currentAssocWo = gridGetSelectedRowsData(this.associatedWoListGridContainer);
         }
     }
@@ -4638,21 +4652,21 @@ class NcIdentificationController extends NonconformanceController {
 
     appendAssocWO(workOrder) {
         let element = {
-            "workOrder": workOrder.workOrder,
-            "partNumber": workOrder.partNumber,
-            "partRevision": workOrder.partRevision,
-            "orderQty": workOrder.orderQty,
-            "project": workOrder.project,
-            "planner": workOrder.planner,
-            "subjobNum": workOrder.subjobNum,
-            "customerId": workOrder.customerId,
-            "acctClassCode": workOrder.acctClassCode,
-            "workOrderType": workOrder.workOrderType,
-            "woOffset": workOrder.woOffset,
-            "woPriority": workOrder.woPriority,
+            "workOrder":      workOrder.workOrder,
+            "partNumber":     workOrder.partNumber,
+            "partRevision":   workOrder.partRevision,
+            "orderQty":       workOrder.orderQty,
+            "project":        workOrder.project,
+            "planner":        workOrder.planner,
+            "subjobNum":      workOrder.subjobNum,
+            "customerId":     workOrder.customerId,
+            "acctClassCode":  workOrder.acctClassCode,
+            "workOrderType":  workOrder.workOrderType,
+            "woOffset":       workOrder.woOffset,
+            "woPriority":     workOrder.woPriority,
             "workSupervisor": workOrder.workSupervisor,
-            "businessUnit": workOrder.businessUnit,
-            "addedWoQty": this.woQtyToAdd,
+            "businessUnit":   workOrder.businessUnit,
+            "addedWoQty":     this.woQtyToAdd,
         };
 
         if (workOrder.adddate) {
@@ -4718,8 +4732,8 @@ class NcIdentificationController extends NonconformanceController {
         angular.element("#allocateDeallocateTraceableModal").modal("show");
 
         let params = {
-            "partNumber": this.ncRecord.ncPn,
-            "workOrder": workOrder,
+            "partNumber":   this.ncRecord.ncPn,
+            "workOrder":    workOrder,
             "businessUnit": this.userData.businessUnit
         };
 
@@ -4734,10 +4748,14 @@ class NcIdentificationController extends NonconformanceController {
                 if (defaultAssigned) {
                     this.traceGridData = [];
                     this.assignGridData = data.data.serialAssignList;
-                    this.assignGridDataIndexMap = this.assignGridData.map(function (x) { return x.serialnum; });
+                    this.assignGridDataIndexMap = this.assignGridData.map(function (x) {
+                        return x.serialnum;
+                    });
                 } else {
                     this.traceGridData = data.data.serialAssignList;
-                    this.traceGridDataIndexMap = this.traceGridData.map(function (x) { return x.serialnum; });
+                    this.traceGridDataIndexMap = this.traceGridData.map(function (x) {
+                        return x.serialnum;
+                    });
                     this.assignGridData = [];
                 }
             }
@@ -4775,8 +4793,8 @@ class NcIdentificationController extends NonconformanceController {
     autoAllocateWorkOrderTracebility(workOrder) {
         $log.info("autoAllocateWorkOrderTracebility");
         let params = {
-            "partNumber": this.ncRecord.ncPn,
-            "workOrder": workOrder,
+            "partNumber":   this.ncRecord.ncPn,
+            "workOrder":    workOrder,
             "businessUnit": this.userData.businessUnit
         };
 
@@ -4816,13 +4834,13 @@ class NcIdentificationController extends NonconformanceController {
 
     updateAssociatedWO(selectedNcLetterLines, serialNumbers) {
         let params = {
-            "ncsn": this.ncRecord.ncsn,
-            "businessUnit": this.userData.businessUnit,
-            "workOrder": this.assocWo.workOrder,
-            "workOrderList": this.associatedWoListGridData,
+            "ncsn":                  this.ncRecord.ncsn,
+            "businessUnit":          this.userData.businessUnit,
+            "workOrder":             this.assocWo.workOrder,
+            "workOrderList":         this.associatedWoListGridData,
             "selectedNcLetterLines": selectedNcLetterLines,
-            "traceabilityList": serialNumbers,
-            "isSerialized": (this.ncRecord.ncSerials == 'T')
+            "traceabilityList":      serialNumbers,
+            "isSerialized":          (this.ncRecord.ncSerials == 'T')
         };
 
         this.ncIdentificationService.updateAssociatedWorkOrders(params).then(data => {
@@ -4833,11 +4851,11 @@ class NcIdentificationController extends NonconformanceController {
                 this.associatedWoListGridData = data.workOrderList;
 
                 let reqParams = {
-                    "ncnumber": this.ncRecord.ncnumber,
-                    "loginId": this.userData.loginId,
-                    "businessUnit": this.userData.businessUnit,
-                    "ncsn": this.ncRecord.ncsn,
-                    "siteCode": this.ncRecord.siteCode,
+                    "ncnumber":       this.ncRecord.ncnumber,
+                    "loginId":        this.userData.loginId,
+                    "businessUnit":   this.userData.businessUnit,
+                    "ncsn":           this.ncRecord.ncsn,
+                    "siteCode":       this.ncRecord.siteCode,
                     "supplierNumber": this.ncRecord.ncSupplier,
                     "securityGroups": this.userData.securityGroups
                 };
@@ -4895,7 +4913,7 @@ class NcIdentificationController extends NonconformanceController {
             }
         };
         let typeSrClass = this.domain.isShopFloorNc ? "P" : "";
-        let modLinkFrom = ""; 
+        let modLinkFrom = "";
 
         this.ncIdentificationService.getNcTypeList( modLinkFrom, typeSrClass )
             .then( data => {
@@ -4904,8 +4922,8 @@ class NcIdentificationController extends NonconformanceController {
                     this.$state.go( 'error', { "data": data.message } );
                 } else {
                     this.ncTypeListGridData = data.ncTypeList;
-                    for(let i = 0; i < this.ncTypeListGridData.length; i++) {
-                        if(this.ncTypeListGridData[i].typeCode == this.ncRecord.ncType) {
+                    for (let i = 0; i < this.ncTypeListGridData.length; i++) {
+                        if (this.ncTypeListGridData[i].typeCode == this.ncRecord.ncType) {
                             this.ncTypeListGridData.splice(i, 1);
                             break;
                         }
@@ -4919,7 +4937,7 @@ class NcIdentificationController extends NonconformanceController {
     changeDocumentType( confirm ) {
         angular.element( '#NcTypeChange' ).modal( 'hide' );
         angular.element( '#warningMessYesNoNcTypeChangeWarning' ).modal( 'hide' );
-        if( confirm ) {
+        if ( confirm ) {
             let dataGrid = getGridInstance( this.ncTypeUpdateListGridContainer );
             let selectedRows = dataGrid.getSelectedRowsData( 0 );
             if ( selectedRows.length > 0 ) {
@@ -4942,12 +4960,12 @@ class NcIdentificationController extends NonconformanceController {
 
     findPartNumberDetails () {
         //angular.element( '#fpnumResult' ).trigger( 'click' );
-        if(this.loadedPn !== this.ncRecord.ncPn) {
-            if(this.ncRecord.ncPn) {
+        if (this.loadedPn !== this.ncRecord.ncPn) {
+            if (this.ncRecord.ncPn) {
                 this.partNumberQueryData = [];
                 let params = {
-                    "partNumber":         this.ncRecord.ncPn ? ( this.ncRecord.ncPn ).toUpperCase() : this.ncRecord.ncPn,
-                    "businessUnit":       this.userData.businessUnit
+                    "partNumber":   this.ncRecord.ncPn ? ( this.ncRecord.ncPn ).toUpperCase() : this.ncRecord.ncPn,
+                    "businessUnit": this.userData.businessUnit
                 };
                 this.dataService.getPartNumberList( params ).then( data =>{
                     if ( data.data.message ) {
@@ -4964,12 +4982,12 @@ class NcIdentificationController extends NonconformanceController {
         }
     }
 
-    holdNc(){
+    holdNc() {
         this.warningMessage = this.vari[0].YES_NO_SELECTED_NC_HOLD;
         angular.element( '#warningMessYesNoNcHoldWarning' ).modal( 'show' );
     }
 
-    yesHoldNc(){
+    yesHoldNc() {
         let ncHoldRelParams = {};
         ncHoldRelParams.ncsn = this.ncRecord.ncsn;
         ncHoldRelParams.isOnHold = 'T';
@@ -4983,12 +5001,12 @@ class NcIdentificationController extends NonconformanceController {
         } );
     }
 
-    releaseHoldNc(){
+    releaseHoldNc() {
         this.warningMessage = this.vari[0].YES_NO_SELECTED_RELEASE_NC_HOLD;
         angular.element( '#warningMessYesNoReleaseNcHoldWarning' ).modal( 'show' );
     }
 
-    yesReleaseHoldNc(){
+    yesReleaseHoldNc() {
         let ncHoldRelParams = {};
         ncHoldRelParams.ncsn = this.ncRecord.ncsn;
         ncHoldRelParams.isOnHold = 'F';
@@ -5001,23 +5019,23 @@ class NcIdentificationController extends NonconformanceController {
             angular.element( '#warningMessYesNoReleaseNcHoldWarning' ).modal( 'hide' );
         } );
     }
-    
-    holdOrrelNc(req){
+
+    holdOrrelNc(req) {
         let params = {};
         params.ncHoldRel = req;
         this.ncIdentificationService.holdOrRelNc(params)
-        .then(data => {
-            $log.info('Received: ', data);
-            let message = data.message;
-            if (message) {
-                this.handleValidationErrors(message);
-            } else {
-                this.isNcUpdating = true;
-                this.domain.isNcUpdating = true;
-                this.domain.isNcHoldOrRelUpdating = true;
-                this.saveNcDataToDb();
-            }
-        });
+            .then(data => {
+                $log.info('Received: ', data);
+                let message = data.message;
+                if (message) {
+                    this.handleValidationErrors(message);
+                } else {
+                    this.isNcUpdating = true;
+                    this.domain.isNcUpdating = true;
+                    this.domain.isNcHoldOrRelUpdating = true;
+                    this.saveNcDataToDb();
+                }
+            });
     }
 }
 

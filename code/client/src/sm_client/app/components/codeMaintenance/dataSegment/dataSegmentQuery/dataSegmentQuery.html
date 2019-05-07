@@ -10,9 +10,8 @@
                 <input type="text" class="form-control" ng-model="vm.segmentName" maxlength="15">
             </div>
             <!---->
-            <div style="border: 1px solid #e2e0e1; padding: 10px;">
-                <label class="wrap-lablel equal-margin">{{ vm.vari[0].APPLIES_TO }} :</label>
-                <br>
+            <fieldset class="scheduler-border">
+                <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].APPLIES_TO}}">{{vm.vari[0].APPLIES_TO}}</legend>
                 <div class="row">
                     <div class="col-sm-4 col-md-4">
                         <div id="appliesToAM" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.appliesToAM"></div>
@@ -55,7 +54,28 @@
                         <label>SN</label>
                     </div>
                 </div>
-            </div>
+            </fieldset>
+            <fieldset class="scheduler-border">
+                <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].DATA_CAPTURE_LEVEL}}">{{vm.vari[0].DATA_CAPTURE_LEVEL}}<span class="required">*</span></legend>
+                <div class="row">
+                    <div class="col-md-12">
+                        <input type="radio" ng-model="vm.dataCaptureLevel" value="O"/>
+                        <label>{{vm.vari[0].OPERATION}}</label>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-12">
+                        <input type="radio" ng-model="vm.dataCaptureLevel" value="P"/>
+                        <label>{{vm.vari[0].PIECE}}</label>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-12">
+                        <input type="radio" ng-model="vm.dataCaptureLevel" value=""/>
+                        <label>{{vm.vari[0].IGNORE}}</label>
+                    </div>
+                </div>
+            </fieldset>
         </div>
         <div class="col-md-4 col-sm-4">
             <div class="pull-right">
