@@ -1,4 +1,4 @@
-// LINT_TAG A0CDF4FA921F50FBB0D222CA62CB8DAAFE90F34710E4E7B51705B12BFE7059F1
+// LINT_TAG 5B18CA76ED288B07291B83301804D42E72D1F0BE2B641E5556FE946F1C9EDA19
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -22,7 +22,6 @@ class OperationFindFormController extends ComponentController {
         this.isOKDisabled = true;
         this.vari = this.dataService.returnLanguage();
         ffo = this;
-        
     }
 
     setup () {
@@ -58,10 +57,8 @@ class OperationFindFormController extends ComponentController {
 
     findOperation () {
         $log.info( "findOperation" );
-        try{
-            angular.element('#findOperationQueryResultTab').trigger('click');
-        }catch(e){console.log(e)}
-       
+        angular.element('#ffoResultTab').trigger('click');
+
         this.operationListGridData = [];
 
         if ( this.findForm.operationCode ) {
@@ -115,7 +112,7 @@ class OperationFindFormController extends ComponentController {
                 getGridInstance( this.operationListGridContainer ).option( 'selection.mode', 'multiple' );
             } else {
                 getGridInstance( this.operationListGridContainer ).option( 'selection.mode', 'single' );
-            }   
+            }
             var dataGrid = getGridInstance( this.operationListGridContainer );
             var keys = dataGrid.getSelectedRowKeys();
             if ( keys.length == 0 ) {
@@ -240,9 +237,7 @@ export function openOperationFindForm ( pageScope, params,  selectionModeMultipl
     // ffo.setup();
     // ffo.appliesTo = applyModules;
     // angular.element( '#OperationFind' ).modal( 'show' );
-    try{
-        angular.element('#findOperationQueryTab').trigger('click');
-    }catch(e){console.log(e)}
+    angular.element('#ffoQueryTab').trigger('click');
 }
 
 export default OperationFindFormController;

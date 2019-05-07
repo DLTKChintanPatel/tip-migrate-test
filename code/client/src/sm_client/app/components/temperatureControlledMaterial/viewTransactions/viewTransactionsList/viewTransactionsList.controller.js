@@ -4,7 +4,7 @@ import $log from 'hlog';
 import ViewTransactionsController from '../viewTransactions.controller'
 import GridController from './../../../grid/grid.controller';
 import { getGridInstance, initGridStateStoring, getToolBarConfig, gridDoubleClick } from './../../../grid/grid.controller';
-
+import JsBarcode from 'jsbarcode';
 class ViewTransactionsListController extends ViewTransactionsController {
     constructor ( viewTransactionsListService, dataService, $state, viewtransactionsdomain, $stateParams, $q, $scope, $compile, $location, $timeout) {
         super( 'viewTransactionsList', dataService, viewtransactionsdomain, viewTransactionsListService, $state, $stateParams, $q, $scope, $timeout, $location );

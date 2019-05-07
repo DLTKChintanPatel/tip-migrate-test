@@ -1,5 +1,6 @@
 export const protocol = 'ws';
 export const baseURL = 'localhost:8080/TipQAWeb/connect';
+import Stomp from 'stompjs'
 
 export class NotificationService {
 

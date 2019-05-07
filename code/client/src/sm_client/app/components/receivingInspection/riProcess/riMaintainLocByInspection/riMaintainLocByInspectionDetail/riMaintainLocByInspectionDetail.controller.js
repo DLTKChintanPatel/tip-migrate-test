@@ -1,4 +1,4 @@
-// LINT_TAG 23B7FEAA7829EF716D604D0188DFCF613573C79272A549E0B52FF4757545CDFA
+// LINT_TAG 4E80F72B45F51062028B136EBC101E00CCCA1AE35153E91E9A7587192EB3C7B5
 'use strict';
 import $log from 'hlog';
 import RiMaintainLocByInspectionController from './../riMaintainLocByInspection.controller';
@@ -14,11 +14,11 @@ class RiMaintainLocByInspectionDetailController extends RiMaintainLocByInspectio
         this.riMaintainLocByInspectionDetailService = riMaintainLocByInspectionDetailService;
         this.parentScope = $scope.$parent.$parent.vm;
         this.riMaintainLocByInspectionService = rimaintainlocbyinspectionservice;
-        this.domain = rimaintainlocbyinspectiondomain
+        this.domain = rimaintainlocbyinspectiondomain;
         this.locationMRUValues = this.dataService.getMRUList('locationMRU');
         this.warehouseMRUValues = this.dataService.getMRUList('warehouseMRU');
         super.activate();
-        this.inspPriorities = ['0', '1', '2', '3', '4', '5', '6', '7', '8', '9'];
+        this.inspPriorities = [ '0', '1', '2', '3', '4', '5', '6', '7', '8', '9' ];
         $scope.$on( 'LANGUAGE_READY', ( event, arg ) => {
             this.vari = this.dataService.returnLanguage();
         } );
@@ -37,30 +37,32 @@ class RiMaintainLocByInspectionDetailController extends RiMaintainLocByInspectio
     loadData () {
         this.domain.dataLoading = true;
         this.updateReadOnly();
-        setTimeout(() => {this.domain.dataLoading = false;}, 100);
+        setTimeout(() => {
+            this.domain.dataLoading = false;
+        }, 100);
     }
 
     saveChanges () {
         this.updateMRUs();
         let params = {
-            risn: this.domain.currentSelectedRecord.risn,
-            businessUnit: this.domain.currentSelectedRecord.businessUnit,
-            location: this.domain.currentSelectedRecord.location,
-            warehouse: this.domain.currentSelectedRecord.warehouse
+            "risn":         this.domain.currentSelectedRecord.risn,
+            "businessUnit": this.domain.currentSelectedRecord.businessUnit,
+            "location":     this.domain.currentSelectedRecord.location,
+            "warehouse":    this.domain.currentSelectedRecord.warehouse
         };
         this.riMaintainLocByInspectionDetailService.updateRiRecordLocation(params).then(data => {
-            if(data.message) {
+            if (data.message) {
                 this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
                 angular.element('#warningModal').modal('show');
-            } else if(data.riMaintainLocByInsp) {
+            } else if (data.riMaintainLocByInsp) {
                 let newRecord = angular.copy(data.riMaintainLocByInsp);
-                for(let i = 0; i < this.domain.riMaintainLocByInspectionGridData.length; i++) {
-                    if(this.domain.riMaintainLocByInspectionGridData[i].risn == this.domain.currentSelectedRecord.risn) {
+                for (let i = 0; i < this.domain.riMaintainLocByInspectionGridData.length; i++) {
+                    if (this.domain.riMaintainLocByInspectionGridData[i].risn == this.domain.currentSelectedRecord.risn) {
                         this.domain.riMaintainLocByInspectionGridData.splice(i, 1, newRecord);
                     }
                 }
-                for(let i = 0; i < this.domain.originalGridData.length; i++) {
-                    if(this.domain.originalGridData[i].risn == this.domain.originalGridData.risn) {
+                for (let i = 0; i < this.domain.originalGridData.length; i++) {
+                    if (this.domain.originalGridData[i].risn == this.domain.originalGridData.risn) {
                         this.domain.originalGridData.splice(i, 1, newRecord);
                     }
                 }
@@ -69,12 +71,12 @@ class RiMaintainLocByInspectionDetailController extends RiMaintainLocByInspectio
             }
         });
     }
-    
+
     updateMRUs () {
-        if(this.domain.query.location) {
+        if (this.domain.query.location) {
             this.dataService.addMRUEntry('locationMRU', this.domain.query.location);
         }
-        if(this.domain.query.warehouse) {
+        if (this.domain.query.warehouse) {
             this.dataService.addMRUEntry('warehouseMRU', this.domain.query.warehouse);
         }
     }
@@ -87,13 +89,13 @@ class RiMaintainLocByInspectionDetailController extends RiMaintainLocByInspectio
     openLocationFindForm() {
         angular.element('#locationQuery').modal('show');
         let findFormParams = {};
-        findFormParams.moduleType = "AM";
+        findFormParams.moduleType = "RI";
         openLocationFindForm(this, findFormParams, false);
     }
 
     locationFindFormGridClickOK(data) {
         angular.element('#locationQuery').modal('hide');
-        if(data && data[0] && data[0].locateCode) {
+        if (data && data[0] && data[0].locateCode) {
             this.domain.currentSelectedRecord.location = data[0].locateCode;
             this.dataChanged();
         }
@@ -106,7 +108,7 @@ class RiMaintainLocByInspectionDetailController extends RiMaintainLocByInspectio
 
     warehouseFindFormGridClickOK(rowData) {
         angular.element('#warehouseQuery').modal('hide');
-        if(rowData && rowData.warehouse) {
+        if (rowData && rowData.warehouse) {
             this.domain.currentSelectedRecord.warehouse = rowData.warehouse;
             this.dataChanged();
         }
@@ -139,8 +141,6 @@ class RiMaintainLocByInspectionDetailController extends RiMaintainLocByInspectio
         }
         return doLogout;
     }
-    
-  
 }
 
 export default RiMaintainLocByInspectionDetailController;

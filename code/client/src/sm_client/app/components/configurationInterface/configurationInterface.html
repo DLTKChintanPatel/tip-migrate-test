@@ -1,26 +1,48 @@
 <div class="white-bk">
-    <!-- <fieldset class="scheduler-border"> -->
-        <!-- <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].AGENT}}">{{vm.vari[0].AGENT}}</legend> -->
     <div class="sidenav">
-        <ul style="list-style-type:none; padding-left: 0; padding-right:0;" ng-if="vm.domain.originalGridData">
-            <li ng-repeat="agents in vm.domain.originalGridData">
-                <div class="col-md-12">
-                    <div class="row">
-                        <div class="col-md-8">
-                            <a ng-click="vm.redirectToSchedule(agents)">{{agents.agentType}}</a>
-                        </div> 
-                        <div class="col-md-4" style="padding-top:10px">   
-                            <label class="switch">
-                                <input type="checkbox"/>
-                                <span class="slider round" style="color: #6A759B;"></span>
-                            </label>
-                        </div>   
-                    </div>     
-                </div>
-            </li>
-        </ul>
+        <fieldset> 
+           <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].INBOUND_AGENTS}}">{{vm.vari[0].INBOUND_AGENTS}}</legend> 
+            <ul style="list-style-type:none; margin: 0; padding: 0;" ng-if="vm.domain.originalGridData">
+                <!-- <li ng-repeat="agents in vm.domain.originalGridData | filter: { isInbound: 'T' }"> -->
+                <li ng-repeat="agents in vm.domain.originalGridData">
+                    <div class="col-md-12">
+                        <div class="row">
+                            <div class="col-md-8">
+                                <a ng-click="vm.redirectToSchedule(agents)">{{agents.agentType}}</a>
+                            </div> 
+                            <div class="col-md-4" style="padding-top:10px">   
+                                <label class="switch">
+                                    <input type="checkbox"/>
+                                    <span class="slider round" style="color: #6A759B;"></span>
+                                </label>
+                            </div>   
+                        </div>     
+                    </div>
+                </li>
+            </ul>
+        </fieldset> 
+        <fieldset> 
+            <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].OUTBOUND_AGENTS}}">{{vm.vari[0].OUTBOUND_AGENTS}}</legend> 
+             <ul style="list-style-type:none; margin: 0; padding: 0;" ng-if="vm.domain.originalGridData">
+                 <!-- <li ng-repeat="agents in vm.domain.originalGridData | filter: { isInbound: !'T' }"> -->
+                 <li ng-repeat="agents in vm.domain.originalGridData">
+                     <div class="col-md-12">
+                         <div class="row">
+                             <div class="col-md-8">
+                                 <a ng-click="vm.redirectToSchedule(agents)">{{agents.agentType}}</a>
+                             </div> 
+                             <div class="col-md-4" style="padding-top:10px">   
+                                 <label class="switch">
+                                     <input type="checkbox"/>
+                                     <span class="slider round" style="color: #6A759B;"></span>
+                                 </label>
+                             </div>   
+                         </div>     
+                     </div>
+                 </li>
+             </ul>
+         </fieldset>      
     </div>
-    <!-- </fieldset> -->
     <div class="main">
         <div class="Header-drawable-wrapper">
             <div class="row">
@@ -70,7 +92,7 @@
     }
 
     .sidenav a {
-        padding: 6px 8px 6px 16px;
+        padding: 6px 8px;
         text-decoration: none;
         font-size: 15px;
         color: #2196F3;
@@ -80,6 +102,14 @@
     .sidenav a:hover {
         color: black;
         /* color: #064579; */
+    }
+
+    .sidenav fieldset {
+        border: 2px solid #ebebe0 !important;
+        padding: 0 0.4em 0.4em 0.75em !important;
+        margin: 0 0 0 0 !important;
+        -webkit-box-shadow: 0px 0px 0px 0px #000;
+        box-shadow: 0px 0px 0px 0px #000; 
     }
 
     .main {

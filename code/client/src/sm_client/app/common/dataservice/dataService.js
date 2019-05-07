@@ -1,4 +1,4 @@
-// LINT_TAG E02EE755415ECE941530A4137050BE169BF56EF427B9073A615905632130A8DD
+// LINT_TAG 4A1F438BF37E84BAD550C28138840784E0C195F029BB2390F39744D023D809C0
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -7371,6 +7371,10 @@ class DataService {
 
     saveUpdateProductSubgroup(params) {
         return this.doPut("ch/saveUpdateProductSubgroup", params);
+    }
+
+    getNcValidateDispositionCodes(params) {
+        return this.doPut("nc/getNcValidateDispositionCodes", params);
     }
 
     static factory($q, $http, restService) {
