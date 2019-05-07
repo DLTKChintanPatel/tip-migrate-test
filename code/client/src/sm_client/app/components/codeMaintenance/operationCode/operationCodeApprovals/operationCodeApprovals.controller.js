@@ -1,4 +1,4 @@
-// LINT_TAG 2C362A1D582DCE14316398022158A6BC8ACEAB5997B1DEB533EB01DEB6C323D
+// LINT_TAG F3A75BA36D307DFCBC6DDCBFFC5A98F18520F60259BD4F710E6F934730038A3F
 'use strict';
 import $log from 'hlog';
 import OperationCodeController from '../operationCode.controller';
@@ -6,8 +6,8 @@ import GridController from '../../../grid/grid.controller';
 import { gridGetSelectedRowKeys, getGridInstance, gridDoubleClick, getQueryConfig, getToolBarConfig, initGridStateStoring } from '../../../grid/grid.controller';
 
 class OperationCodeApprovalsController extends OperationCodeController {
-    constructor(operationCodeApprovalsService, dataService, $state, operationcodedomain, $stateParams, $q, $scope, $location, $timeout) {
-        super('operationCodeApprovals', dataService, operationcodedomain, operationCodeApprovalsService, $state, $stateParams, $q, $scope, $timeout, $location);
+    constructor(operationCodeApprovalsService, dataService, $state, operationcodedomain, $stateParams, $q, $scope, $location, $timeout, mdManufacturingPlanDomain, messageDialogBoxService ) {
+        super('operationCodeApprovals', dataService, operationcodedomain, operationCodeApprovalsService, $state, $stateParams, $q, $scope, mdManufacturingPlanDomain, messageDialogBoxService, $timeout, $location);
         super.activate();
         this.parentScope = $scope.$parent.$parent.vm;
         this.operationCodeApprovalsService = operationCodeApprovalsService;

@@ -1,4 +1,4 @@
-// LINT_TAG 314BC9067303B1ED0CE32C7E9BD4C0183852B234526CC3D942EF5C6DA76D0793
+// LINT_TAG 146311F349A3AA19FD7E5EAB35BA9121EB176B7A99727121462D3820060C550A
 'use strict';
 import $log from 'hlog';
 import OperationCodeController from '../operationCode.controller';
@@ -6,8 +6,8 @@ import GridController from '../../../grid/grid.controller';
 import { gridGetSelectedRowKeys, getGridInstance, gridDoubleClick, getQueryConfig, getToolBarConfig, initGridStateStoring } from '../../../grid/grid.controller';
 
 class OperationCodeListController extends OperationCodeController {
-    constructor(operationCodeListService, dataService, $state, operationcodedomain, $stateParams, $q, $scope, $location, $timeout, operationCodeQueryService) {
-        super('operationCodeList', dataService, operationcodedomain, operationCodeListService, $state, $stateParams, $q, $scope, $timeout, $location);
+    constructor(operationCodeListService, dataService, $state, operationcodedomain, $stateParams, $q, $scope, $location, $timeout, operationCodeQueryService, mdManufacturingPlanDomain, messageDialogBoxService ) {
+        super('operationCodeList', dataService, operationcodedomain, operationCodeListService, $state, $stateParams, $q, $scope, mdManufacturingPlanDomain, messageDialogBoxService, $timeout, $location);
         super.activate();
         this.parentScope = $scope.$parent.$parent.vm;
         this.operationCodeListService = operationCodeListService;
@@ -22,7 +22,6 @@ class OperationCodeListController extends OperationCodeController {
         this.operationCodeListGridData = [];
         this.warningMessage = "";
         this.domain.createNewDisable = true;
-        this.loadData();
         let self1 = this;
         $scope.$on('LANGUAGE_READY', function (event, arg) {
             self1.vari = self.dataService.returnLanguage();
@@ -30,7 +29,22 @@ class OperationCodeListController extends OperationCodeController {
         $scope.$on('OPERATION_RECORD_CHANGED', function (event, arg) {
             self1.changeSelectedRow();
         });
+        $scope.$on('PLAN_ADDED_TO_OPERATION_CODE', function(event, arg) {
+            self1.loadData();
+        });
+        $scope.$on('MANUFACTURING_PLAN_RECORD_CHANGED', function(event, arg) {
+            self1.domain.clearDomain();
+            self1.loadData();
+        });
 
+        if (!this.$state.current.name.includes("app.operationcode")) {
+            if (!this.$state.previousState.name.includes("app.masterdata.mdmanufacturingplan.mdmanufacturingplanoperationcode")) {
+                this.domain.clearDomain();
+            }
+        } else if (!this.$state.previousState.name.includes("app.operationcode")) {
+            this.domain.clearDomain();
+        }
+        this.loadData();
         this.mapSource = new DevExpress.data.DataSource({
             "store":    this.domain.operationCodeGridData,
             "paginate": false
@@ -38,14 +52,14 @@ class OperationCodeListController extends OperationCodeController {
     }
 
     loadData() {
-        if (this.domain.operationCodeGridData) {
-            if (this.$state.current.name.includes("app.masterdata.mdmanufacturingplan.mdmanufacturingplanoperationcode")) {
-                this.initializeVariables();
-                this.performQuery();
-            }
-            this.timeout(() => {
+        if (this.$state.current.name.includes("app.masterdata.mdmanufacturingplan.mdmanufacturingplanoperationcode")) {
+            if (this.domain.operationCodeGridData && this.domain.operationCodeGridData.length < 1) {
+                this.getOperationCodeForPlan();
+            } else {
                 this.operationCodeListGridData = this.domain.operationCodeGridData;
-            }, 500);
+            }
+        } else if (this.domain.operationCodeGridData) {
+            this.operationCodeListGridData = this.domain.operationCodeGridData;
         } else {
             this.operationCodeListGridData = [];
         }
@@ -53,60 +67,11 @@ class OperationCodeListController extends OperationCodeController {
         this.operationCodeListGridConfig = this.listGetGridConfig(this);
     }
 
-    initializeVariables() {
-        this.operationMethodList = {
-            "":  this.vari[0].BLANK,
-            "I": this.vari[0].IN_PROCESS_INSPECTION,
-            "S": this.vari[0].SIMPLE_TEST_INSPECTION,
-            "N": this.vari[0].NORMAL_MANUFACTURING,
-        };
-        this.reqSfeWitnessList = [ '', 'N', 'M', 'P' ];
-        this.launchExternalType = "";
-        this.activeRecords = true;
-        this.appliesToIp = undefined;
-        this.appliesToNc = undefined;
-        this.appliesToRouting = undefined;
-        this.appliesToSpc = undefined;
-        this.useAsDevhistRec = undefined;
-        this.opControlFromHost = undefined;
-        this.opControlInspection = undefined;
-        this.opControlManufacturing = undefined;
-        this.opControlOsp = undefined;
-        this.reworkStep = undefined;
-        this.customDataCaptureEnabled = undefined;
-        this.operationCode = "";
-        this.operationDesc = "";
-        this.routeCode = "";
-        this.useForFaiProcessing = undefined;
-        this.segmentType = "";
-        this.segmentName = "";
-        this.domain.deleteDisable = true;
-        this.domain.createNewDisable = true;
-    }
-
-    performQuery() {
+    getOperationCodeForPlan() {
         let params = {
-            "operationCode":            this.operationCode ? this.operationCode.toUpperCase() : "",
-            "operationDesc":            this.operationDesc,
-            "rStatus":                  this.activeRecords == true ? 'A' : (this.activeRecords == false ? 'I' : this.activeRecords),
-            "appliesToIp":              this.appliesToIp == true ? 'T' : (this.appliesToIp == false ? 'F' : this.appliesToIp),
-            "appliesToRouting":         this.appliesToRouting == true ? 'T' : (this.appliesToRouting == false ? 'F' : this.appliesToRouting),
-            "customDataCaptureEnabled": this.customDataCaptureEnabled == true ? 'T' : (this.customDataCaptureEnabled == false ? 'F' : this.customDataCaptureEnabled),
-            "segmentType":              this.segmentType ? this.segmentType.id : "",
-            "segmentName":              this.segmentName,
-            "appliesToNc":              this.appliesToNc == true ? 'T' : (this.appliesToNc == false ? 'F' : this.appliesToNc),
-            "appliesToSpc":             this.appliesToSpc == true ? 'T' : (this.appliesToSpc == false ? 'F' : this.appliesToSpc),
-            "businessUnit":             this.userData.businessUnit,
-            "useAsDevhistRec":          this.useAsDevhistRec == true ? 'T' : (this.useAsDevhistRec == false ? 'F' : this.useAsDevhistRec),
-            "routeCode":                this.routeCode,
-            "launchExternalType":       this.launchExternalType,
-            "opControlFromHost":        this.opControlFromHost == true ? 'T' : (this.opControlFromHost == false ? 'F' : this.opControlFromHost),
-            "opControlInspection":      this.opControlInspection == true ? 'T' : (this.opControlInspection == false ? 'F' : this.opControlInspection),
-            "opControlManufacturing":   this.opControlManufacturing == true ? 'T' : (this.opControlManufacturing == false ? 'F' : this.opControlManufacturing),
-            "opControlOsp":             this.opControlOsp == true ? 'T' : (this.opControlOsp == false ? 'F' : this.opControlOsp),
-            "reworkStep":               this.reworkStep == true ? 'T' : (this.reworkStep == false ? 'F' : this.reworkStep),
-            "useForFaiProcessing":      this.useForFaiProcessing == true ? 'T' : (this.useForFaiProcessing == false ? 'F' : this.useForFaiProcessing),
-            "reqSfeWitness":            this.reqSfeWitness
+            "planNumber":   this.mdManufacturingPlanDomain.currentSelectedRecord.planNumber,
+            "planRevision": this.mdManufacturingPlanDomain.currentSelectedRecord.planRevision,
+            "businessUnit": this.mdManufacturingPlanDomain.currentSelectedRecord.businessUnit
         };
         this.operationCodeQueryService.getOperationCodeQueryResult(params).then(data => {
             if (data.message) {
@@ -118,6 +83,11 @@ class OperationCodeListController extends OperationCodeController {
                 } else {
                     this.domain.operationCodeGridData = [];
                 }
+                this.mapSource = new DevExpress.data.DataSource({
+                    "store":    this.domain.operationCodeGridData,
+                    "paginate": false
+                });
+                this.operationCodeListGridData = this.domain.operationCodeGridData;
                 this.domain.firstLoad = true;
                 this.domain.currentSelectedOperationRecord = {};
             }

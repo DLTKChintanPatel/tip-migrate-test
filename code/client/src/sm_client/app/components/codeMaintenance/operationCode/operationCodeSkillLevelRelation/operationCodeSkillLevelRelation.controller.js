@@ -1,4 +1,4 @@
-// LINT_TAG 8FAB493B5DF666BB843D7B6D0045A2CACFB300DD0913A176E63CB58410C2A6F5
+// LINT_TAG 52279EFD102E55A69D0A565E5C9527955E16E67855C0FC26DA96EAE709CA77EE
 'use strict';
 import $log from 'hlog';
 import OperationCodeController from '../operationCode.controller';
@@ -8,8 +8,8 @@ import { gridGetSelectedRowKeys, getGridInstance, gridDoubleClick, getQueryConfi
 //import SkillLevelFindFormController from '../../../common/skillLevelFindForm/skillLevelFindForm.controller'
 
 class OperationCodeSkillLevelController extends OperationCodeController {
-    constructor ( operationCodeSkillLevelRelationService, dataService, $state, operationcodedomain, $stateParams, $q, $scope, $location, $timeout ) {
-        super( 'operationCodeSkillLevelRelation', dataService, operationcodedomain, operationCodeSkillLevelRelationService, $state, $stateParams, $q, $scope, $timeout, $location );
+    constructor ( operationCodeSkillLevelRelationService, dataService, $state, operationcodedomain, $stateParams, $q, $scope, $location, $timeout, mdManufacturingPlanDomain, messageDialogBoxService ) {
+        super( 'operationCodeSkillLevelRelation', dataService, operationcodedomain, operationCodeSkillLevelRelationService, $state, $stateParams, $q, $scope, mdManufacturingPlanDomain, messageDialogBoxService, $timeout, $location );
         super.activate();
         this.operationCodeSkillLevelRelationService = operationCodeSkillLevelRelationService;
         this.domain = operationcodedomain;
@@ -143,7 +143,7 @@ class OperationCodeSkillLevelController extends OperationCodeController {
             let isSkillLevelExist = false;
             let duplicateSkill = "";
             parentLoop: for ( let j = 0;j < selectedRows.length;j++ ) {
-                childLoop: for ( let i = 0;i < this.operationCodeSkillRelationListData.length; i++ ) {
+                for ( let i = 0;i < this.operationCodeSkillRelationListData.length; i++ ) {
                     if ( selectedRows[j].skillLevel == this.operationCodeSkillRelationListData[i].gOperationToSkill.skillLevel ) {
                         isSkillLevelExist = true;
                         duplicateSkill = selectedRows[j].skillLevel;

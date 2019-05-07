@@ -1,4 +1,4 @@
-// LINT_TAG B862AF27C47E4D01BD155C577ADA81095544D405FE97AC11F1C5024E195F80B8
+// LINT_TAG 3234E6272EB950328DCE807C6D64FF1EF40F6930FF66055B837E48727DD51AE2
 'use strict';
 import $log from 'hlog';
 import OperationCodeController from '../operationCode.controller';
@@ -8,8 +8,8 @@ import { openOperationUpdateForm } from '../../../common/operationUpdateForm/ope
 import { getToolBarConfig, initGridStateStoring } from '../../../grid/grid.controller';
 
 class OperationCodeDetailsController extends OperationCodeController {
-    constructor ( operationCodeDetailsService, dataService, $state, operationcodedomain, $stateParams, $q, $scope, $location, $timeout ) {
-        super( 'operationCodeDetails', dataService, operationcodedomain, operationCodeDetailsService, $state, $stateParams, $q, $scope, $timeout, $location );
+    constructor ( operationCodeDetailsService, dataService, $state, operationcodedomain, $stateParams, $q, $scope, $location, $timeout, mdManufacturingPlanDomain, messageDialogBoxService  ) {
+        super( 'operationCodeDetails', dataService, operationcodedomain, operationCodeDetailsService, $state, $stateParams, $q, $scope, mdManufacturingPlanDomain, messageDialogBoxService, $timeout, $location );
         super.activate();
         this.operationCodeDetailsService = operationCodeDetailsService;
         this.domain = operationcodedomain;
@@ -196,13 +196,13 @@ class OperationCodeDetailsController extends OperationCodeController {
         return gridConfig;
     }
 
-    initializeDmTemplate(){
-        this.dmTemplateAttachmentSettings.businessUnit = this.operationRecord.businessUnit
-        this.dmTemplateAttachmentSettings.attachmentGrp = this.operationRecord.attachmentGrpTemplate
+    initializeDmTemplate() {
+        this.dmTemplateAttachmentSettings.businessUnit = this.operationRecord.businessUnit;
+        this.dmTemplateAttachmentSettings.attachmentGrp = this.operationRecord.attachmentGrpTemplate;
         this.dmTemplateAttachmentSettings.isViewOnly = this.screenIsViewOnly;
     }
 
-    dmTemplateAttachmentSaveEvent(attachmentGrp){
+    dmTemplateAttachmentSaveEvent(attachmentGrp) {
         this.operationRecord.attachmentGrpTemplate = attachmentGrp;
         this.operationRecord.isAttachmentGrpTemplateRevised = "T";
         this.dataModified();
@@ -276,8 +276,8 @@ class OperationCodeDetailsController extends OperationCodeController {
                             this.domain.deleteDisable = false;
                             this.domain.createNewDisable = false;
                             let formParams = {
-                                "operationRecord" : this.operationRecord
-                            }
+                                "operationRecord": this.operationRecord
+                            };
                             openOperationUpdateForm(this, formParams);
                         }
                     } );
@@ -322,15 +322,11 @@ class OperationCodeDetailsController extends OperationCodeController {
                     }
                 }
                 this.domain.currentSelectedOperationRecord = {};
-                if(this.$state.current.name.includes("app.masterdata.mdmanufacturingplan.mdmanufacturingplanoperationcode"))
-                {
+                if (this.$state.current.name.includes("app.masterdata.mdmanufacturingplan.mdmanufacturingplanoperationcode")) {
                     this.$state.go("app.masterdata.mdmanufacturingplan.mdmanufacturingplanoperationcode.mdmanufacturingplanoperationcodelist");
-                }
-                else
-                {
+                } else {
                     this.$state.go( "app.operationcode.operationcodelist" );
                 }
-                
             }
         } );
     }

@@ -1,4 +1,4 @@
-// LINT_TAG 59A9944805D3951BCD736D58191D79F835CEBB2B8FDA9D444ECC9DCDC89BA211
+// LINT_TAG 54BF2639EEB198D09A2373687A0585C891D85FDB329658C55AB14D5C25B3E350
 'use strict';
 import $log from 'hlog';
 import OperationCodeController from '../operationCode.controller';
@@ -8,8 +8,8 @@ import { gridGetSelectedRowKeys, getGridInstance, gridDoubleClick, getQueryConfi
 import { openDefectCodeFindForm } from '../../../common/defectCodeFindForm/defectCodeFindForm.controller';
 
 class OperationCodeDefectController extends OperationCodeController {
-    constructor ( operationCodeDefectRelationService, dataService, $state, operationcodedomain, $stateParams, $q, $scope, $location, $timeout ) {
-        super( 'operationCodeDefectRelation', dataService, operationcodedomain, operationCodeDefectRelationService, $state, $stateParams, $q, $scope, $timeout, $location );
+    constructor ( operationCodeDefectRelationService, dataService, $state, operationcodedomain, $stateParams, $q, $scope, $location, $timeout, mdManufacturingPlanDomain, messageDialogBoxService  ) {
+        super( 'operationCodeDefectRelation', dataService, operationcodedomain, operationCodeDefectRelationService, $state, $stateParams, $q, $scope, mdManufacturingPlanDomain, messageDialogBoxService, $timeout, $location );
         super.activate();
         this.operationCodeDefectRelationService = operationCodeDefectRelationService;
         this.domain = operationcodedomain;
@@ -63,10 +63,7 @@ class OperationCodeDefectController extends OperationCodeController {
         //simply refreshes the page, should remove temporary rows.
         this.loadData();
     }
-    defectCodeFindFormGridClickOK ( data ) {
-        $log.info( 'queryhit: ', data );
-        //TODO: take data from find form query and use create/update function
-    }
+
     defectRelationSetGridConfig ( self ) {
         let gridConfig = new GridController().getGridDefaultConfig();
         gridConfig.columns = this.operationCodeDefectRelationService.getDefectRelationGridColumns( this.vari[0] );
@@ -142,7 +139,7 @@ class OperationCodeDefectController extends OperationCodeController {
             let isDefectExist = false;
             let duplicateDefect = "";
             parentLoop: for ( let j = 0;j < selectedRows.length;j++ ) {
-                childLoop: for ( let i = 0;i < this.operationCodeDefectRelationListData.length; i++ ) {
+                for ( let i = 0;i < this.operationCodeDefectRelationListData.length; i++ ) {
                     if ( selectedRows[j].defectCode == this.operationCodeDefectRelationListData[i].gOperationDefect.defectCode ) {
                         isDefectExist = true;
                         duplicateDefect = selectedRows[j].defectCode;

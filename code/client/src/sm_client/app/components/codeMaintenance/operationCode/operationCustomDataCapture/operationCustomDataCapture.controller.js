@@ -1,4 +1,4 @@
-// LINT_TAG 764817F2A45E62F8D45ED54C1FAAFF0C04B3469E0572A0D064BF1E62E3C5C5C9
+// LINT_TAG F941347469D15FA2EE806605A4BC51816CA7DBFCC385000768586834DA1E40E0
 'use strict';
 import $log from 'hlog';
 import OperationCodeController from '../operationCode.controller';
@@ -6,8 +6,8 @@ import { openDataSegmentFindForm } from './../../../common/dataSegmentFindForm/d
 import { openOperationUpdateForm } from '../../../common/operationUpdateForm/operationUpdateForm.controller';
 
 class OperationCustomDataCaptureController extends OperationCodeController {
-    constructor ( operationCustomDataCaptureService, dataService, $state, operationcodedomain, $stateParams, $q, $scope, $location, $timeout ) {
-        super( 'operationCustomDataCapture', dataService, operationcodedomain, operationCustomDataCaptureService, $state, $stateParams, $q, $scope, $timeout, $location );
+    constructor ( operationCustomDataCaptureService, dataService, $state, operationcodedomain, $stateParams, $q, $scope, $location, $timeout, mdManufacturingPlanDomain, messageDialogBoxService ) {
+        super( 'operationCustomDataCapture', dataService, operationcodedomain, operationCustomDataCaptureService, $state, $stateParams, $q, $scope, mdManufacturingPlanDomain, messageDialogBoxService, $timeout, $location );
         super.activate();
         this.operationCustomDataCaptureService = operationCustomDataCaptureService;
         this.domain = operationcodedomain;
@@ -50,7 +50,7 @@ class OperationCustomDataCaptureController extends OperationCodeController {
 
     updateRecordsToElementsRelation () {
         let elementIds = {};
-        for ( let i =0; i< this.customDataCaptureView.length; i++ ) {
+        for ( let i = 0; i < this.customDataCaptureView.length; i++ ) {
             elementIds[this.customDataCaptureView[i].elementId] = this.customDataCaptureView[i].isRequired ? "T" : "F";
         }
         if ( this.isDataModified ) {
@@ -80,10 +80,10 @@ class OperationCustomDataCaptureController extends OperationCodeController {
                     this.domain.saveDataDisable = true;
                     this.operationRecord = data.operationRecord;
                     this.domain.currentSelectedOperationRecord = this.operationRecord;
-                    if(data.operationUpdated) {
+                    if (data.operationUpdated) {
                         let formParams = {
-                            "operationRecord" : this.operationRecord
-                        }
+                            "operationRecord": this.operationRecord
+                        };
                         openOperationUpdateForm(this, formParams);
                     }
                 }
@@ -94,8 +94,8 @@ class OperationCustomDataCaptureController extends OperationCodeController {
 
     loadElements () {
         let params = {
-            "moduleFk":  this.operationRecord.goperationPk,
-            "moduleRev": this.operationRecord.revision,
+            "moduleFk":   this.operationRecord.goperationPk,
+            "moduleRev":  this.operationRecord.revision,
             "moduleName": "SN",
         };
         this.customDataCaptureView = [];
@@ -200,8 +200,8 @@ class OperationCustomDataCaptureController extends OperationCodeController {
     clickPlus () {
         // this.initializeVariables();
         let findFormParams = {
-            appliesTo: "OPERATION"
-        }
+            "appliesTo": "OPERATION"
+        };
         openDataSegmentFindForm(this, false, findFormParams, this.$timeout);
     }
 
@@ -244,8 +244,8 @@ class OperationCustomDataCaptureController extends OperationCodeController {
 
     dataSegmentFindFormGridClickOK (selectedRow) {
         let selectedElements = selectedRow.length > 0 ? selectedRow : null;
-        if( selectedElements ) {
-            for(let i=0; i < selectedElements.length; i++){
+        if ( selectedElements ) {
+            for (let i = 0; i < selectedElements.length; i++) {
                 let duplicateElement = this.customDataCaptureView.find(x => x.elementId === selectedElements[i].elementId);
                 let isTimeDurationElementAlreadyExist = this.customDataCaptureView.find(x => x.elementType === 'timeControlled');
                 if ( duplicateElement ) {

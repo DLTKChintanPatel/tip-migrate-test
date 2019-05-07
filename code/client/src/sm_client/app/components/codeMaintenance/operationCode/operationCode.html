@@ -4,7 +4,7 @@
             <h4>{{ vm.vari[0].OPERATION_CODE}}</h4>
         </div>
         <div class="col-md-4 col-sm-4">
-            <button class="btn btn-md btn-primary" ng-disabled="" ng-click="" ng-hide="!vm.$state.current.name.includes('app.masterdata.mdmanufacturingplan.mdmanufacturingplanoperationcode')">{{vm.vari[0].ADD_TO_PLAN}}</button>
+            <button class="btn btn-md btn-primary" ng-disabled="vm.disableAddToPlan()" ng-click="vm.addPlanToOperationCode()" ng-hide="vm.hideAddToPlan()">{{vm.vari[0].ADD_TO_PLAN}}</button>
             <button class="btn btn-md btn-primary" ng-disabled=" vm.domain.accessType != 'E' || !vm.domain.currentSelectedOperationRecord.operationCode || vm.domain.currentSelectedOperationRecord.rstatus == 'I'" ng-click="vm.openCopyOperationModal()">{{vm.vari[0].COPY_OPERATION}}</button>
             <button class="btn btn-md btn-primary" ng-click="vm.reactiveOperationCode()" ng-disabled="vm.domain.accessType != 'E' || !vm.domain.currentSelectedOperationRecord || vm.domain.currentSelectedOperationRecord.rstatus != 'I'">{{vm.vari[0].REACTIVATE}}</button>
         </div>
